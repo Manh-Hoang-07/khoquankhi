@@ -1,0 +1,184 @@
+    body { padding-top: 70px; }
+
+    .navbar-inverse {
+      background: #2c3e50;
+      color: white;
+    }
+    .navbar-inverse .navbar-brand, .navbar-inverse a{
+      color:white;
+    }
+    .navbar-inverse .navbar-nav>li>a {
+      color: white;
+    }
+
+    .avatar {
+      vertical-align: middle;
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+    }
+
+    #bs-nav-demo .navbar-nav li.active > a {
+    	background-color: orange;
+    	color: #fff;
+    }
+
+    #lblBienSo {
+    font-size: x-large;
+    color: red;
+    vertical-align: middle;
+    }
+
+    .modal-header {
+      background-color: #5cb85c;
+      color:white !important;
+      text-align: center;
+      }
+
+    .modal-footer {
+      background-color: #f9f9f9;
+      text-align: center;
+    }
+
+    .modal-wide .modal-body {
+      overflow-y: auto;
+    }
+    .lephaitk {
+      text-align: right;
+      padding: 3px;
+      float: left;
+      width: 35%;
+    }
+    .letraitk {
+      text-align: left;
+      padding: 3px;
+      float: left;
+      width: 65%;
+    }
+    .letraitk60 {
+      text-align: left;
+      padding: 3px;
+      float: left;
+      width: 60%;
+    }
+    .lephai {
+      text-align: right;
+      padding: 3px;
+    }
+    .letrai {
+      text-align: left;
+      padding: 3px;
+    }
+    .letren {
+      margin-top: 7px
+    }
+    .dorong {
+      width:70%
+    }
+    #summaryTableDenDo th:nth-of-type(3) {  display: none;}
+    th:nth-of-type(7) {  display: none;}
+    th:nth-of-type(8) {  display: none;}
+    #summaryTableDenDo td:nth-of-type(3) {  display: none;}
+    td:nth-of-type(7) {  display: none;}
+    td:nth-of-type(8) {  display: none;}
+
+    #summaryTableDenDo2 th:nth-of-type(3) {  display: none;}
+    th:nth-of-type(6) {  display: none;}
+    th:nth-of-type(7) {  display: none;}
+    th:nth-of-type(8) {  display: none;}
+    th:nth-of-type(9) {  display: none;}
+    #summaryTableDenDo2 td:nth-of-type(3) {  display: none;}
+    td:nth-of-type(6) {  display: none;}
+    td:nth-of-type(7) {  display: none;}
+    td:nth-of-type(8) {  display: none;}
+    td:nth-of-type(9) {  display: none;}
+
+    #tableDSDoiTuong th:nth-of-type(3) {  display: none;}
+    th:nth-of-type(7) {  display: none;}
+    th:nth-of-type(8) {  display: none;}
+    #tableDSDoiTuong td:nth-of-type(3) {  display: none;}
+    td:nth-of-type(7) {  display: none;}
+    td:nth-of-type(8) {  display: none;}
+
+    .jumbotron {
+        padding: 0.5em 0.5em;
+        h1 {
+            font-size: 2em;
+        }
+        p {
+            font-size: 1.2em;
+            .btn {
+                padding: 0.5em;
+            }
+        }
+    }
+
+    /*
+      ##Device = Desktops
+      ##Screen = 1281px to higher resolution desktops
+    */
+
+    @media (min-width: 1281px) {
+
+
+      .modal.modal-wide .modal-dialog {
+        /* width: 60%; */
+        width: 70%;
+      }
+    }
+
+    /*
+      ##Device = Laptops, Desktops
+      ##Screen = B/w 1025px to 1280px
+    */
+
+    @media (min-width: 1025px) and (max-width: 1280px) {
+
+
+      .modal.modal-wide .modal-dialog {
+        /* width: 60%; */
+        width: 70%;
+      }
+    }
+
+    /*
+      ##Device = Tablets, Ipads (portrait)
+      ##Screen = B/w 768px to 1024px
+    */
+
+    @media (min-width: 768px) and (max-width: 1024px) {
+
+
+      .modal.modal-wide .modal-dialog {
+        /* width: 60%; */
+        width: 82%;
+      }
+    }
+
+    /*
+      ##Device = Tablets, Ipads (landscape)
+      ##Screen = B/w 768px to 1024px
+    */
+
+    @media (min-width: 768px) and (max-width: 1024px) and (orientation: landscape) {
+
+
+      .modal.modal-wide .modal-dialog {
+        /* width: 60%; */
+        width: 82%;
+      }
+    }
+
+    /*
+      ##Device = Low Resolution Tablets, Mobiles (Landscape)
+      ##Screen = B/w 481px to 767px
+    */
+
+    @media (min-width: 481px) and (max-width: 767px) {
+
+
+      .modal.modal-wide .modal-dialog {
+        /* width: 60%; */
+        width: 82%;
+      }
+    }

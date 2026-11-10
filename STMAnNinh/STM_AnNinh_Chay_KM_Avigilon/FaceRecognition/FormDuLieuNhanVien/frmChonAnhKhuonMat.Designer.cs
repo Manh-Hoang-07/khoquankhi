@@ -1,0 +1,149 @@
+﻿namespace STM_AnNinh
+{
+    partial class frmChonAnhKhuonMat
+    {
+        /// <summary>
+        /// Required designer variable.
+        /// </summary>
+        private System.ComponentModel.IContainer components = null;
+
+        /// <summary>
+        /// Clean up any resources being used.
+        /// </summary>
+        /// <param name="disposing">true if managed resources should be disposed; otherwise, false.</param>
+        protected override void Dispose(bool disposing)
+        {
+            if (disposing && (components != null))
+            {
+                components.Dispose();
+            }
+            base.Dispose(disposing);
+        }
+
+        #region Windows Form Designer generated code
+
+        /// <summary>
+        /// Required method for Designer support - do not modify
+        /// the contents of this method with the code editor.
+        /// </summary>
+        private void InitializeComponent()
+        {
+            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(frmChonAnhKhuonMat));
+            this.picAnhKM1 = new System.Windows.Forms.PictureBox();
+            this.lblTieuDe = new System.Windows.Forms.Label();
+            this.picAnhKM2 = new System.Windows.Forms.PictureBox();
+            this.picAnhKM3 = new System.Windows.Forms.PictureBox();
+            this.picAnhKM4 = new System.Windows.Forms.PictureBox();
+            this.picAnhKM5 = new System.Windows.Forms.PictureBox();
+            this.picAnhKM6 = new System.Windows.Forms.PictureBox();
+            this.panel1 = new System.Windows.Forms.Panel();
+            ((System.ComponentModel.ISupportInitialize)(this.picAnhKM1)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.picAnhKM2)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.picAnhKM3)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.picAnhKM4)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.picAnhKM5)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.picAnhKM6)).BeginInit();
+            this.panel1.SuspendLayout();
+            this.SuspendLayout();
+            // 
+            // picAnhKM1
+            // 
+            resources.ApplyResources(this.picAnhKM1, "picAnhKM1");
+            this.picAnhKM1.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.picAnhKM1.Name = "picAnhKM1";
+            this.picAnhKM1.TabStop = false;
+            this.picAnhKM1.DoubleClick += new System.EventHandler(this.picAnhKM1_DoubleClick);
+            // 
+            // lblTieuDe
+            // 
+            resources.ApplyResources(this.lblTieuDe, "lblTieuDe");
+            this.lblTieuDe.BackColor = System.Drawing.Color.White;
+            this.lblTieuDe.ForeColor = System.Drawing.Color.Purple;
+            this.lblTieuDe.Name = "lblTieuDe";
+            // 
+            // picAnhKM2
+            // 
+            resources.ApplyResources(this.picAnhKM2, "picAnhKM2");
+            this.picAnhKM2.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.picAnhKM2.Name = "picAnhKM2";
+            this.picAnhKM2.TabStop = false;
+            this.picAnhKM2.DoubleClick += new System.EventHandler(this.picAnhKM2_DoubleClick);
+            // 
+            // picAnhKM3
+            // 
+            resources.ApplyResources(this.picAnhKM3, "picAnhKM3");
+            this.picAnhKM3.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.picAnhKM3.Name = "picAnhKM3";
+            this.picAnhKM3.TabStop = false;
+            this.picAnhKM3.DoubleClick += new System.EventHandler(this.picAnhKM3_DoubleClick);
+            // 
+            // picAnhKM4
+            // 
+            resources.ApplyResources(this.picAnhKM4, "picAnhKM4");
+            this.picAnhKM4.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.picAnhKM4.Name = "picAnhKM4";
+            this.picAnhKM4.TabStop = false;
+            this.picAnhKM4.DoubleClick += new System.EventHandler(this.picAnhKM4_DoubleClick);
+            // 
+            // picAnhKM5
+            // 
+            resources.ApplyResources(this.picAnhKM5, "picAnhKM5");
+            this.picAnhKM5.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.picAnhKM5.Name = "picAnhKM5";
+            this.picAnhKM5.TabStop = false;
+            this.picAnhKM5.DoubleClick += new System.EventHandler(this.picAnhKM5_DoubleClick);
+            // 
+            // picAnhKM6
+            // 
+            resources.ApplyResources(this.picAnhKM6, "picAnhKM6");
+            this.picAnhKM6.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.picAnhKM6.Name = "picAnhKM6";
+            this.picAnhKM6.TabStop = false;
+            this.picAnhKM6.DoubleClick += new System.EventHandler(this.picAnhKM6_DoubleClick);
+            // 
+            // panel1
+            // 
+            resources.ApplyResources(this.panel1, "panel1");
+            this.panel1.BackColor = System.Drawing.Color.White;
+            this.panel1.Controls.Add(this.picAnhKM6);
+            this.panel1.Controls.Add(this.picAnhKM1);
+            this.panel1.Controls.Add(this.picAnhKM5);
+            this.panel1.Controls.Add(this.picAnhKM2);
+            this.panel1.Controls.Add(this.picAnhKM4);
+            this.panel1.Controls.Add(this.picAnhKM3);
+            this.panel1.Name = "panel1";
+            // 
+            // frmChonAnhKhuonMat
+            // 
+            resources.ApplyResources(this, "$this");
+            this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
+            this.Controls.Add(this.panel1);
+            this.Controls.Add(this.lblTieuDe);
+            this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedDialog;
+            this.MaximizeBox = false;
+            this.MinimizeBox = false;
+            this.Name = "frmChonAnhKhuonMat";
+            this.ShowIcon = false;
+            this.Load += new System.EventHandler(this.frmEditPlateNumber_Load);
+            ((System.ComponentModel.ISupportInitialize)(this.picAnhKM1)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.picAnhKM2)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.picAnhKM3)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.picAnhKM4)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.picAnhKM5)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.picAnhKM6)).EndInit();
+            this.panel1.ResumeLayout(false);
+            this.ResumeLayout(false);
+
+        }
+
+        #endregion
+        private System.Windows.Forms.PictureBox picAnhKM1;
+        private System.Windows.Forms.Label lblTieuDe;
+        private System.Windows.Forms.PictureBox picAnhKM2;
+        private System.Windows.Forms.PictureBox picAnhKM3;
+        private System.Windows.Forms.PictureBox picAnhKM4;
+        private System.Windows.Forms.PictureBox picAnhKM5;
+        private System.Windows.Forms.PictureBox picAnhKM6;
+        private System.Windows.Forms.Panel panel1;
+    }
+}

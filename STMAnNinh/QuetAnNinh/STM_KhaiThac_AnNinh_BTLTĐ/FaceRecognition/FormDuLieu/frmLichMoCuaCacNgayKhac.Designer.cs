@@ -1,0 +1,145 @@
+﻿namespace STM_KhaiThac_AnNinh
+{
+    partial class frmLichMoCuaCacNgayKhac
+    {
+        /// <summary>
+        /// Required designer variable.
+        /// </summary>
+        private System.ComponentModel.IContainer components = null;
+
+        /// <summary>
+        /// Clean up any resources being used.
+        /// </summary>
+        /// <param name="disposing">true if managed resources should be disposed; otherwise, false.</param>
+        protected override void Dispose(bool disposing)
+        {
+            if (disposing && (components != null))
+            {
+                components.Dispose();
+            }
+            base.Dispose(disposing);
+        }
+
+        #region Windows Form Designer generated code
+
+        /// <summary>
+        /// Required method for Designer support - do not modify
+        /// the contents of this method with the code editor.
+        /// </summary>
+        private void InitializeComponent()
+        {
+            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(frmLichMoCuaCacNgayKhac));
+            this.btnCancel = new System.Windows.Forms.Button();
+            this.btnOK = new System.Windows.Forms.Button();
+            this.lblTieuDe = new System.Windows.Forms.Label();
+            this.chkThu2 = new System.Windows.Forms.CheckBox();
+            this.chkThu3 = new System.Windows.Forms.CheckBox();
+            this.chkThu4 = new System.Windows.Forms.CheckBox();
+            this.chkThu5 = new System.Windows.Forms.CheckBox();
+            this.chkThu6 = new System.Windows.Forms.CheckBox();
+            this.chkThu7 = new System.Windows.Forms.CheckBox();
+            this.chkChuNhat = new System.Windows.Forms.CheckBox();
+            this.SuspendLayout();
+            // 
+            // btnCancel
+            // 
+            resources.ApplyResources(this.btnCancel, "btnCancel");
+            this.btnCancel.DialogResult = System.Windows.Forms.DialogResult.Cancel;
+            this.btnCancel.Name = "btnCancel";
+            this.btnCancel.UseVisualStyleBackColor = true;
+            // 
+            // btnOK
+            // 
+            resources.ApplyResources(this.btnOK, "btnOK");
+            this.btnOK.DialogResult = System.Windows.Forms.DialogResult.OK;
+            this.btnOK.Name = "btnOK";
+            this.btnOK.UseVisualStyleBackColor = true;
+            this.btnOK.Click += new System.EventHandler(this.btnOK_Click);
+            // 
+            // lblTieuDe
+            // 
+            resources.ApplyResources(this.lblTieuDe, "lblTieuDe");
+            this.lblTieuDe.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(2)))), ((int)(((byte)(68)))), ((int)(((byte)(141)))));
+            this.lblTieuDe.ForeColor = System.Drawing.Color.White;
+            this.lblTieuDe.Name = "lblTieuDe";
+            // 
+            // chkThu2
+            // 
+            resources.ApplyResources(this.chkThu2, "chkThu2");
+            this.chkThu2.Name = "chkThu2";
+            this.chkThu2.UseVisualStyleBackColor = true;
+            // 
+            // chkThu3
+            // 
+            resources.ApplyResources(this.chkThu3, "chkThu3");
+            this.chkThu3.Name = "chkThu3";
+            this.chkThu3.UseVisualStyleBackColor = true;
+            // 
+            // chkThu4
+            // 
+            resources.ApplyResources(this.chkThu4, "chkThu4");
+            this.chkThu4.Name = "chkThu4";
+            this.chkThu4.UseVisualStyleBackColor = true;
+            // 
+            // chkThu5
+            // 
+            resources.ApplyResources(this.chkThu5, "chkThu5");
+            this.chkThu5.Name = "chkThu5";
+            this.chkThu5.UseVisualStyleBackColor = true;
+            // 
+            // chkThu6
+            // 
+            resources.ApplyResources(this.chkThu6, "chkThu6");
+            this.chkThu6.Name = "chkThu6";
+            this.chkThu6.UseVisualStyleBackColor = true;
+            // 
+            // chkThu7
+            // 
+            resources.ApplyResources(this.chkThu7, "chkThu7");
+            this.chkThu7.Name = "chkThu7";
+            this.chkThu7.UseVisualStyleBackColor = true;
+            // 
+            // chkChuNhat
+            // 
+            resources.ApplyResources(this.chkChuNhat, "chkChuNhat");
+            this.chkChuNhat.Name = "chkChuNhat";
+            this.chkChuNhat.UseVisualStyleBackColor = true;
+            // 
+            // frmLichMoCuaCacNgayKhac
+            // 
+            resources.ApplyResources(this, "$this");
+            this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
+            this.Controls.Add(this.chkChuNhat);
+            this.Controls.Add(this.chkThu7);
+            this.Controls.Add(this.chkThu6);
+            this.Controls.Add(this.chkThu5);
+            this.Controls.Add(this.chkThu4);
+            this.Controls.Add(this.chkThu3);
+            this.Controls.Add(this.chkThu2);
+            this.Controls.Add(this.lblTieuDe);
+            this.Controls.Add(this.btnCancel);
+            this.Controls.Add(this.btnOK);
+            this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedDialog;
+            this.MaximizeBox = false;
+            this.MinimizeBox = false;
+            this.Name = "frmLichMoCuaCacNgayKhac";
+            this.ShowIcon = false;
+            this.Load += new System.EventHandler(this.frmEditPlateNumber_Load);
+            this.ResumeLayout(false);
+            this.PerformLayout();
+
+        }
+
+        #endregion
+        private System.Windows.Forms.Button btnCancel;
+        private System.Windows.Forms.Button btnOK;
+        private System.Windows.Forms.Label lblTieuDe;
+        private System.Windows.Forms.CheckBox chkThu2;
+        private System.Windows.Forms.CheckBox chkThu3;
+        private System.Windows.Forms.CheckBox chkThu4;
+        private System.Windows.Forms.CheckBox chkThu5;
+        private System.Windows.Forms.CheckBox chkThu6;
+        private System.Windows.Forms.CheckBox chkThu7;
+        private System.Windows.Forms.CheckBox chkChuNhat;
+    }
+}

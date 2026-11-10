@@ -1,0 +1,37 @@
+{
+  "name": "stmweb",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "author": "DoanChien",
+  "license": "ISC",
+  "dependencies": {
+    "@elastic/elasticsearch": "^8.2.1",
+    "axios": "^0.27.2",
+    "body-parser": "^1.19.0",
+    "connect-flash": "^0.1.1",
+    "cors": "^2.8.5",
+    "ejs": "^2.7.4",
+    "express": "^4.18.1",
+    "express-session": "^1.17.1",
+    "install": "^0.11.2",
+    "jfilestyle": "^2.1.0",
+    "jsonwebtoken": "^8.5.1",
+    "magnificent": "^2.2.4",
+    "mobile-detect": "^1.4.5",
+    "moment": "^2.26.0",
+    "mqtt": "^4.3.7",
+    "mssql": "^4.3.8",
+    "node-cmd": "^3.0.0",
+    "passport": "^0.4.1",
+    "passport-local": "^1.0.0",
+    "socket.io": "^4.5.2",
+    "sweetalert2": "^11.4.29",
+    "tedious": "^2.7.1",
+    "toastr": "^2.1.4",
+    "uid2": "^1.0.0"
+  }
+}

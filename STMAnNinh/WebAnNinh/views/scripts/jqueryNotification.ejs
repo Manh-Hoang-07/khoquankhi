@@ -1,0 +1,404 @@
+<!--
+<script src="/node_modules/toastr/toastr.js"></script>
+<script src="/node_modules/socket.io/client-dist/socket.io.js"></script>
+<script src="/node_modules/toastr/toastr.js"></script>
+<!-- <script src="/socket.io/socket.io.js"></script>
+<script>
+  var socket = io.connect();
+  toastr.options.closeButton = true;
+  toastr.options.newestOnTop = true;
+  toastr.options.progressBar = true;
+  toastr.options.tapToDismiss = false;
+  toastr.options.timeOut = 10000;
+  toastr.options.extendedTimeOut = 10000;
+
+  var i = -1;
+  var toastCount = 0;
+  var currentToast;
+  var dataToast = [];
+
+  //when we receive numClients, do this
+  socket.on('server-send-data', function(data){
+   var chkTamDung =  $('input[name="chkTamDung"]:checked')[0];
+    // <label>Thời gian: data.dateTime</label>
+    // <label>data.viTri</label>
+    toastr.options.onclick = function () {
+        for (var i = 0; i < dataToast.length; i++) {
+          if (dataToast[i].toastIndex == toastIndex) {
+            currentToast = dataToast[i];
+            MoThongBao();
+            break;
+          }
+        }
+    };
+    if (chkTamDung == undefined) {
+      if (dataToast.length > 20) {
+        dataToast.shift();
+      }
+
+      if (isIPNoiMang == false) {
+        var ipMayXuLy = data.fileAnh.substring(7, 23);
+        // alert(ipMayXuLy)
+        // alert('internet');
+        //alert(idbienso);
+        if (ipMayXuLy == ipKhuonMat.lan) {
+          data.fileAnh = data.fileAnh.replace(ipKhuonMat.lan, ipKhuonMat.internet);
+          if (data.fileAnhBS.length > 20) {
+            data.fileAnhBS = data.fileAnhBS.replace(ipKhuonMat.lan, ipKhuonMat.internet);
+          }
+          if (data.fileAnhAN.length > 20) {
+            data.fileAnhAN = data.fileAnhAN.replace(ipKhuonMat.lan, ipKhuonMat.internet);
+          }
+        }
+        else if (ipMayXuLy == ipAnNinh.lan) {
+          data.fileAnh = data.fileAnh.replace(ipAnNinh.lan, ipAnNinh.internet);
+          if (data.fileAnhBS.length > 20) {
+            data.fileAnhBS = data.fileAnhBS.replace(ipAnNinh.lan, ipAnNinh.internet);
+          }
+          if (data.fileAnhAN.length > 20) {
+            data.fileAnhAN = data.fileAnhAN.replace(ipAnNinh.lan, ipAnNinh.internet);
+          }
+        }
+        else if (ipMayXuLy == ipDenDo.lan) {
+          data.fileAnh = data.fileAnh.replace(ipDenDo.lan, ipDenDo.internet);
+          if (data.fileAnhBS.length > 20) {
+            data.fileAnhBS = data.fileAnhBS.replace(ipDenDo.lan, ipDenDo.internet);
+          }
+          if (data.fileAnhAN.length > 20) {
+            data.fileAnhAN = data.fileAnhAN.replace(ipDenDo.lan, ipDenDo.internet);
+          }
+        }
+        else if (ipMayXuLy == ipBienSo.lan) {
+          data.fileAnh = data.fileAnh.replace(ipBienSo.lan, ipBienSo.internet);
+          if (data.fileAnhBS.length > 20) {
+            data.fileAnhBS = data.fileAnhBS.replace(ipBienSo.lan, ipBienSo.internet);
+          }
+          if (data.fileAnhAN.length > 20) {
+            data.fileAnhAN = data.fileAnhAN.replace(ipBienSo.lan, ipBienSo.internet);
+          }
+        }
+      }
+
+      if (data.loiViPham == 'BienSoCanhBao') {
+        toastCount++;
+        var toastIndex = toastCount;
+        data.toastIndex = toastIndex;
+        dataToast.push(data);
+        var thongtin = '<div class="media">';
+          thongtin += '<div class="media-left media-middle">';
+          thongtin += '<img src=' + data.fileAnhBS + ' class="media-object" style="width:80px">';
+          thongtin += '</div>';
+          thongtin += '<div class="media-body">';
+          thongtin += '<div><label>' + data.hoTenDoiTuong + '</label></div>';
+          thongtin += '<div><label>' + data.thoiGian + '</label></div>';
+          thongtin += '<div><label>' + data.viTri + '</label></div>';
+          thongtin += '</div>';
+          thongtin += '</div>';
+
+          toastr.error(thongtin, "Cảnh báo biển số")
+        }
+      else if (data.loiViPham == 'KhuonMatCanhBao') {
+        toastCount++;
+        var toastIndex = toastCount;
+        data.toastIndex = toastIndex;
+        dataToast.push(data);
+        var thongtin = '<div class="media">';
+          thongtin += '<div class="media-left media-middle">';
+          thongtin += '<img src=' + data.fileAnhKM + ' class="media-object" style="width:80px">';
+          thongtin += '</div>';
+          thongtin += '<div class="media-body">';
+          thongtin += '<div><label>' + data.tenNhanVien + '</label></div>';
+          thongtin += '<div><label>' + data.thoiGian + '</label></div>';
+          thongtin += '<div><label>' + data.viTri + '</label></div>';
+          thongtin += '</div>';
+          thongtin += '</div>';
+
+          toastr.error(thongtin, "Cảnh báo khuôn mặt")
+        }
+      else if (data.loiViPham == 'DanhNhau') {
+          toastCount++;
+          var toastIndex = toastCount;
+          data.toastIndex = toastIndex;
+          dataToast.push(data);
+          var thongtin = '<div class="media">';
+            thongtin += '<div class="media-left media-middle">';
+            thongtin += '<img src=' + data.fileAnhAN + ' class="media-object" style="width:80px">';
+            thongtin += '</div>';
+            thongtin += '<div class="media-body">';
+            thongtin += '<div><label>' + data.thoiGian + '</label></div>';
+            thongtin += '<div><label>' + data.viTri + '</label></div>';
+            thongtin += '</div>';
+            thongtin += '</div>';
+
+            toastr.warning(thongtin, "Cảnh báo đánh nhau")
+          }
+      else if (data.loiViPham == 'VungCam') {
+          toastCount++;
+          var toastIndex = toastCount;
+          data.toastIndex = toastIndex;
+          dataToast.push(data);
+          var thongtin = '<div class="media">';
+            thongtin += '<div class="media-left media-middle">';
+            thongtin += '<img src=' + data.fileAnhAN + ' class="media-object" style="width:80px">';
+            thongtin += '</div>';
+            thongtin += '<div class="media-body">';
+            thongtin += '<div><label>' + data.thoiGian + '</label></div>';
+            thongtin += '<div><label>' + data.viTri + '</label></div>';
+            thongtin += '</div>';
+            thongtin += '</div>';
+
+            toastr.warning(thongtin, "Xâm nhập vùng cấm")
+          }
+      else if (data.loiViPham == 'DamDong') {
+          toastCount++;
+          var toastIndex = toastCount;
+          data.toastIndex = toastIndex;
+          dataToast.push(data);
+          var thongtin = '<div class="media">';
+            thongtin += '<div class="media-left media-middle">';
+            thongtin += '<img src=' + data.fileAnhAN + ' class="media-object" style="width:80px">';
+            thongtin += '</div>';
+            thongtin += '<div class="media-body">';
+            thongtin += '<div><label>' + data.thoiGian + '</label></div>';
+            thongtin += '<div><label>' + data.viTri + '</label></div>';
+            thongtin += '</div>';
+            thongtin += '</div>';
+
+            toastr.warning(thongtin, "Cảnh báo đám đông")
+          }
+      else if (data.loiViPham == 'VuKhi') {
+          toastCount++;
+          var toastIndex = toastCount;
+          data.toastIndex = toastIndex;
+          dataToast.push(data);
+          var thongtin = '<div class="media">';
+            thongtin += '<div class="media-left media-middle">';
+            thongtin += '<img src=' + data.fileAnhAN + ' class="media-object" style="width:80px">';
+            thongtin += '</div>';
+            thongtin += '<div class="media-body">';
+            thongtin += '<div><label>' + data.thoiGian + '</label></div>';
+            thongtin += '<div><label>' + data.viTri + '</label></div>';
+            thongtin += '</div>';
+            thongtin += '</div>';
+
+            toastr.warning(thongtin, "Cảnh báo vũ khí")
+          }
+      else if (data.loiViPham == 'Nga') {
+          toastCount++;
+          var toastIndex = toastCount;
+          data.toastIndex = toastIndex;
+          dataToast.push(data);
+          var thongtin = '<div class="media">';
+            thongtin += '<div class="media-left media-middle">';
+            thongtin += '<img src=' + data.fileAnhAN + ' class="media-object" style="width:80px">';
+            thongtin += '</div>';
+            thongtin += '<div class="media-body">';
+            thongtin += '<div><label>' + data.thoiGian + '</label></div>';
+            thongtin += '<div><label>' + data.viTri + '</label></div>';
+            thongtin += '</div>';
+            thongtin += '</div>';
+
+            toastr.warning(thongtin, "Cảnh báo ngã")
+          }
+      else if (data.loiViPham == 'KhoiChay') {
+          toastCount++;
+          var toastIndex = toastCount;
+          data.toastIndex = toastIndex;
+          dataToast.push(data);
+          var thongtin = '<div class="media">';
+            thongtin += '<div class="media-left media-middle">';
+            thongtin += '<img src=' + data.fileAnhAN + ' class="media-object" style="width:80px">';
+            thongtin += '</div>';
+            thongtin += '<div class="media-body">';
+            thongtin += '<div><label>' + data.thoiGian + '</label></div>';
+            thongtin += '<div><label>' + data.viTri + '</label></div>';
+            thongtin += '</div>';
+            thongtin += '</div>';
+
+            toastr.warning(thongtin, "Cảnh báo khói cháy")
+          }
+      else if (data.loiViPham == 'CamChe') {
+          toastCount++;
+          var toastIndex = toastCount;
+          data.toastIndex = toastIndex;
+          dataToast.push(data);
+          var thongtin = '<div class="media">';
+            thongtin += '<div class="media-left media-middle">';
+            thongtin += '<img src=' + data.fileAnhAN + ' class="media-object" style="width:80px">';
+            thongtin += '</div>';
+            thongtin += '<div class="media-body">';
+            thongtin += '<div><label>' + data.thoiGian + '</label></div>';
+            thongtin += '<div><label>' + data.viTri + '</label></div>';
+            thongtin += '</div>';
+            thongtin += '</div>';
+
+            toastr.warning(thongtin, "Cảnh báo cam che")
+          }
+      else if (data.loiViPham == 'TaiNan') {
+          toastCount++;
+          var toastIndex = toastCount;
+          data.toastIndex = toastIndex;
+          dataToast.push(data);
+          var thongtin = '<div class="media">';
+            thongtin += '<div class="media-left media-middle">';
+            thongtin += '<img src=' + data.fileAnhAN + ' class="media-object" style="width:80px">';
+            thongtin += '</div>';
+            thongtin += '<div class="media-body">';
+            thongtin += '<div><label>' + data.thoiGian + '</label></div>';
+            thongtin += '<div><label>' + data.viTri + '</label></div>';
+            thongtin += '</div>';
+            thongtin += '</div>';
+
+            toastr.warning(thongtin, "Cảnh báo tai nạn")
+          }
+
+      else if (data.loiViPham == 'DenXanhDo') {
+        toastCount++;
+        var toastIndex = toastCount;
+        data.toastIndex = toastIndex;
+        dataToast.push(data);
+        var thongtin = '<div class="media">';
+          thongtin += '<div class="media-left media-middle">';
+          thongtin += '<img src=' + data.fileAnhBS + ' class="media-object" style="width:80px">';
+          thongtin += '</div>';
+          thongtin += '<div class="media-body">';
+          thongtin += '<div><label>' + data.bienSo + '</label></div>';
+          thongtin += '<div><label>' + data.thoiGian + '</label></div>';
+          thongtin += '<div><label>' + data.viTri + '</label></div>';
+          thongtin += '</div>';
+          thongtin += '</div>';
+
+          toastr.error(thongtin, "Đèn xanh đỏ")
+        }
+      else if (data.loiViPham == 'DuongCam') {
+        toastCount++;
+        var toastIndex = toastCount;
+        data.toastIndex = toastIndex;
+        dataToast.push(data);
+        var thongtin = '<div class="media">';
+          thongtin += '<div class="media-left media-middle">';
+          thongtin += '<img src=' + data.fileAnhBS + ' class="media-object" style="width:80px">';
+          thongtin += '</div>';
+          thongtin += '<div class="media-body">';
+          thongtin += '<div><label>' + data.bienSo + '</label></div>';
+          thongtin += '<div><label>' + data.thoiGian + '</label></div>';
+          thongtin += '<div><label>' + data.viTri + '</label></div>';
+          thongtin += '</div>';
+          thongtin += '</div>';
+
+          toastr.error(thongtin, "Đường cấm")
+        }
+      else if (data.loiViPham == 'SaiLan') {
+        toastCount++;
+        var toastIndex = toastCount;
+        data.toastIndex = toastIndex;
+        dataToast.push(data);
+        var thongtin = '<div class="media">';
+          thongtin += '<div class="media-left media-middle">';
+          thongtin += '<img src=' + data.fileAnhBS + ' class="media-object" style="width:80px">';
+          thongtin += '</div>';
+          thongtin += '<div class="media-body">';
+          thongtin += '<div><label>' + data.bienSo + '</label></div>';
+          thongtin += '<div><label>' + data.thoiGian + '</label></div>';
+          thongtin += '<div><label>' + data.viTri + '</label></div>';
+          thongtin += '</div>';
+          thongtin += '</div>';
+
+          toastr.error(thongtin, "Sai làn")
+        }
+      else if (data.loiViPham == 'NguocChieu') {
+        toastCount++;
+        var toastIndex = toastCount;
+        data.toastIndex = toastIndex;
+        dataToast.push(data);
+        var thongtin = '<div class="media">';
+          thongtin += '<div class="media-left media-middle">';
+          thongtin += '<img src=' + data.fileAnhBS + ' class="media-object" style="width:80px">';
+          thongtin += '</div>';
+          thongtin += '<div class="media-body">';
+          thongtin += '<div><label>' + data.bienSo + '</label></div>';
+          thongtin += '<div><label>' + data.thoiGian + '</label></div>';
+          thongtin += '<div><label>' + data.viTri + '</label></div>';
+          thongtin += '</div>';
+          thongtin += '</div>';
+
+          toastr.error(thongtin, "Ngược chiều")
+        }
+      else if (data.loiViPham == 'DungDo') {
+        toastCount++;
+        var toastIndex = toastCount;
+        data.toastIndex = toastIndex;
+        dataToast.push(data);
+        var thongtin = '<div class="media">';
+          thongtin += '<div class="media-left media-middle">';
+          thongtin += '<img src=' + data.fileAnhBS + ' class="media-object" style="width:80px">';
+          thongtin += '</div>';
+          thongtin += '<div class="media-body">';
+          thongtin += '<div><label>' + data.bienSo + '</label></div>';
+          thongtin += '<div><label>' + data.thoiGian + '</label></div>';
+          thongtin += '<div><label>' + data.viTri + '</label></div>';
+          thongtin += '</div>';
+          thongtin += '</div>';
+
+          toastr.error(thongtin, "Dừng đỗ")
+        }
+      else if (data.loiViPham == 'MuBaoHiem') {
+        toastCount++;
+        var toastIndex = toastCount;
+        data.toastIndex = toastIndex;
+        dataToast.push(data);
+        var thongtin = '<div class="media">';
+          thongtin += '<div class="media-left media-middle">';
+          thongtin += '<img src=' + data.fileAnhBS + ' class="media-object" style="width:80px">';
+          thongtin += '</div>';
+          thongtin += '<div class="media-body">';
+          thongtin += '<div><label>' + data.bienSo + '</label></div>';
+          thongtin += '<div><label>' + data.thoiGian + '</label></div>';
+          thongtin += '<div><label>' + data.viTri + '</label></div>';
+          thongtin += '</div>';
+          thongtin += '</div>';
+
+          toastr.error(thongtin, "Không đội mũ bảo hiểm")
+        }
+      else if (data.loiViPham == 'QuaSoNguoi') {
+        toastCount++;
+        var toastIndex = toastCount;
+        data.toastIndex = toastIndex;
+        dataToast.push(data);
+        var thongtin = '<div class="media">';
+          thongtin += '<div class="media-left media-middle">';
+          thongtin += '<img src=' + data.fileAnhBS + ' class="media-object" style="width:80px">';
+          thongtin += '</div>';
+          thongtin += '<div class="media-body">';
+          thongtin += '<div><label>' + data.bienSo + '</label></div>';
+          thongtin += '<div><label>' + data.thoiGian + '</label></div>';
+          thongtin += '<div><label>' + data.viTri + '</label></div>';
+          thongtin += '</div>';
+          thongtin += '</div>';
+
+          toastr.error(thongtin, "Chở quá số người")
+        }
+      else if (data.loiViPham == 'DeVach') {
+        toastCount++;
+        var toastIndex = toastCount;
+        data.toastIndex = toastIndex;
+        dataToast.push(data);
+        var thongtin = '<div class="media">';
+          thongtin += '<div class="media-left media-middle">';
+          thongtin += '<img src=' + data.fileAnhBS + ' class="media-object" style="width:80px">';
+          thongtin += '</div>';
+          thongtin += '<div class="media-body">';
+          thongtin += '<div><label>' + data.bienSo + '</label></div>';
+          thongtin += '<div><label>' + data.thoiGian + '</label></div>';
+          thongtin += '<div><label>' + data.viTri + '</label></div>';
+          thongtin += '</div>';
+          thongtin += '</div>';
+
+          toastr.error(thongtin, "Vạch kẻ đường")
+        }
+
+    }
+  });
+
+</script>
+-->

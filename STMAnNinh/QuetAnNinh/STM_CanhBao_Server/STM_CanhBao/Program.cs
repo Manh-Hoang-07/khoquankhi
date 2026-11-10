@@ -1,0 +1,88 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Windows.Forms;
+using System.Threading;
+using SilverSea.Registration;
+using SilverSea.Untilities;
+using SilverSea.Databases;
+
+namespace STM_CanhBao
+{
+    static class Program
+    {
+        /// <summary>
+        /// The main entry point for the application.
+        /// </summary>
+        [STAThread]
+        static void Main()
+        {
+            Application.EnableVisualStyles();
+            Application.ThreadException += new System.Threading.ThreadExceptionEventHandler(Application_ThreadException);
+            // Set the unhandled exception mode to force all Windows Forms errors to go through our handler.
+            Application.SetUnhandledExceptionMode(UnhandledExceptionMode.CatchException);
+            // Add the event handler for handling non-UI thread exceptions to the event.
+            Thread.GetDomain().UnhandledException += new UnhandledExceptionEventHandler(CurrentDomain_UnhandledException);
+            Application.SetCompatibleTextRenderingDefault(false);
+            //Application.Run(new MainForm());
+            bool ownmutex;
+            using (Mutex mutex = new Mutex(true, Application.ProductName, out ownmutex))
+            {
+                if (ownmutex)
+                {
+                    // get current system setting as: dateSeparator, shortDateFormat, timeSeparator, ....
+                    SystemUntils.GetCurrentSystemSettings();
+                    // set standard setting
+                    SystemUntils.SetStandardSystemSetting();
+                    // check for register
+                    CryptorEngine.SetKey("STM - 2011 - 1");
+                    RegisterEx register = new RegisterEx(Environment.GetFolderPath(Environment.SpecialFolder.System) + "\\STM_KT_DC.ini", Environment.GetFolderPath(Environment.SpecialFolder.System) + "\\STM_KT_AT.ini", "RL");
+                    //register.HideDemoButton = true;
+                    //register.DayDemo = 0;
+                    RunType rt = register.ShowDialog();
+                    if (rt != RunType.Expired)
+                    {
+                        frmDelayStartLane frm = new frmDelayStartLane();
+                        frm.TimeDelay = Configuration.timeDemNguoc; //giay
+                        if (frm.ShowDialog() == DialogResult.OK)
+                        {
+                            // run app
+                            Application.Run(new MainForm());
+                        }
+                    }
+                    //else Application.Exit();
+                }
+                else
+                {
+                    frmMessage frmM = new frmMessage();
+                    frmM.Message = "Chương trình STM CanhBao đang được mở hoặc đang được chạy ngầm.";
+                    frmM.ShowDialog();
+                    Application.Exit();
+                }
+            }
+        }
+        static void CurrentDomain_UnhandledException(object sender, UnhandledExceptionEventArgs e)
+        {
+            try
+            {
+                Exception ex = (Exception)e.ExceptionObject;
+                Console.WriteLine(ex);
+                StaticPool.SaveToLogFile_AppUnhandle(ex.Message + "\n" + ex.StackTrace);
+            }
+            finally
+            {
+            }
+        }
+        public static void Application_ThreadException(object sender, System.Threading.ThreadExceptionEventArgs e)
+        {
+            try
+            {
+                Console.WriteLine(e);
+                StaticPool.SaveToLogFile_AppUnhandle(e.Exception.Message + "\n" + e.Exception.StackTrace);
+            }
+            finally
+            {
+            }
+        }
+    }
+}

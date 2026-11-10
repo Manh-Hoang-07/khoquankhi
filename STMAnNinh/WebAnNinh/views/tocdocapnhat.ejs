@@ -1,0 +1,275 @@
+<% include partials/header %>
+
+  <div class="container-fluid">
+
+    <div class="jumbotron text-center hidden-sm">
+      <h2>BÁO CÁO VI PHẠM TỐC ĐỘ CẬP NHẬT</h2>
+      <p>Hệ thống GSGT thông minh bằng hình ảnh tại tỉnh Cà Mau</p>
+    </div>
+
+    <div class="row">
+      <div class="col-sm-12 col-md-4" style="background-color: #eeeeee;">
+        <center>
+          <h4><label>DANH SÁCH VI PHẠM MỚI NHẤT</label>
+            <button type="button" class="btn btn-info btn-xs" onclick="moaudio()">(Kiểm tra âm thanh)</button>
+          </h4>
+          <h5>
+            <form class="form-inline" action="/tocdocapnhat" method="POST">
+                <div class="form-group">
+	                	<label for="select-diemgs">Vị trí: </label>
+	                  <select name="sldiemgiamsat" id="sldiemgiamsat" class="form-control">
+                      <option value="-1">Tất cả</option>
+        	        		<% if (diemGSs != null) { -%>
+        	        			<% diemGSs.forEach(function(diemGS){ %>
+        	        			<% if (reqbody.sldiemgiamsat == diemGS.MaSoDiemGS) { -%>
+        	        				<option selected="true" value="<%=diemGS.MaSoDiemGS%>"><%=diemGS.MoTaDiemGS%></option>
+        	        			<% } else { -%>
+        	        				<option value="<%=diemGS.MaSoDiemGS%>"><%=diemGS.MoTaDiemGS%></option>
+        	        			<% } -%>
+
+        	        			<% }); %>
+        	        		<% } else { -%>
+
+        	        		<% } -%>
+				    	      </select>
+                    <label hidden="true" id="maxID"><%=maxID%></label>
+			    	    </div>
+				    </form>
+          </h5>
+        </center>
+
+        <table id="summaryTable" data-toggle="table" class="table-responsive">
+          <thead>
+            <tr>
+              <!-- header cua table -->
+              <th data-field="stt" data-align="center" data-width="5%">STT</th>
+              <th data-field="bienso" data-align="center" data-width="25%">Biển số</th>
+              <th data-field="tocdo" data-align="center" data-width="15%">Tốc độ (km/h)</th>
+              <th data-field="ngaygio" data-align="center" data-width="15%">Thời gian</th>
+              <th data-field="diemgs" data-align="center" data-width="40%">Địa điểm</th>
+              <th data-field="anhbienso" data-align="center">Ảnh biển số</th>
+              <th data-field="anhtoancanh" data-align="center">Ảnh toàn cảnh</th>
+              <th data-field="video" data-align="center">Video</th>
+              <th data-field="idevent" data-align="center">IDEvent</th>
+            </tr>
+          </thead>
+          <tbody>
+
+            <% if (tocdos != null) { -%>
+              <% tocdos.forEach(function(tocdo, index){ %>
+                <tr>
+                  <td><%=tocdo.stt%></td>
+                  <td><%=tocdo.bienso%></td>
+                  <td><%=tocdo.tocdo%></td>
+                  <td><%=tocdo.ngaygio%></td>
+                  <td><%=tocdo.diemgs%></td>
+                  <td><%=tocdo.anhbienso%></td>
+                  <td><%=tocdo.anhtoancanh%></td>
+                  <td><%=tocdo.video%></td>
+                  <td><%=tocdo.id%></td>
+                </tr>
+                <% }); %>
+                  <% } else { -%>
+
+                    <% } -%>
+
+          </tbody>
+        </table>
+      </div>
+      </form>
+
+      <div class="col-sm-12 col-md-8" style="background-color: #F9E6D9;">
+        <div>
+          <div>
+            <p></p>
+            <label id="bienso"></label>
+            <button id="btnSuaBienSo" class="btn btn-default btn-xs" type="button" data-idevent="" data-anhbs="" data-toggle="modal" data-target="#modalSuaBienSo">
+              <i class="glyphicon glyphicon-pencil"></i>
+            </button>
+            <label id="tocdo"></label>
+            <button id="btnChiTiet" type="button" class="btn btn-info btn-xs" data-idevent="" data-anhbs="" data-anhtc="" data-video="" data-toggle="modal"
+              data-target="#modalChiTiet">Chi tiết</button>
+          </div>
+          <div>
+            <label id="thoigianvitri"></label>
+          </div>
+        </div>
+        <div>
+          <div id="divhienanh" class="col-md-6 lephai">
+            <img id="anhbs" src="" class="img-rounded" alt="Cinque Terre" width="100%">
+          </div>
+          <div class="col-md-6 lephai">
+            <img id="anhtc" src="" class="img-rounded" alt="Cinque Terre" width="100%">
+          </div>
+        </div>
+        <div>
+          <audio id="canhbao" controls>
+				  <source src="beep.mp3" type="audio/mpeg">
+				</audio>
+        </div>
+      </div>
+      </div>
+
+  </div>
+  <!-- Modal chi tiet -->
+  <% include modal/modal_chitiet %>
+  <!-- Modal chi tiet -->
+  <% include modal/modal_suabienso %>
+
+  <!-- function tocdo capnhat jquery -->
+  <% include scripts/jquerytocdocapnhat %>
+  <%# <script type="text/javascript">
+    window.onload = function() {
+
+      $(document).ready(function() {
+        //dat chieu cao cua modal co ding
+         $(".modal-wide").on("show.bs.modal", function() {
+           var height = $(window).height() - 200;
+           $(this).find(".modal-body").css("max-height", height);
+         });
+
+        //danh dau mau doi tuong dau tien
+        //if ($('.danger').length == 0)
+        $(document.getElementById("summaryTable").rows[1]).addClass('danger');
+        var row = $('#summaryTable tr.danger').find('td');
+        if (row.length > 1)
+        {
+            //hiện thông tin ảnh đầu tiên
+            var bienso = row.eq(1).text();
+            var tocdo = row.eq(2).text();
+            var ngaygio = row.eq(3).text();
+            var diemgs = row.eq(4).text();
+            var anhbienso = row.eq(5).text();
+            var anhtoancanh = row.eq(6).text();
+            var video = row.eq(7).text();
+            var idevent = row.eq(8).text();
+            hienanh(bienso, tocdo, ngaygio, diemgs, idevent, anhbienso, anhtoancanh, video)
+        }
+
+        //kich sua bien so
+        $('#modalSuaBienSo').on('show.bs.modal', function(e) {
+          var idevent = $(e.relatedTarget).data('idevent');
+          var anhbsOnly = $(e.relatedTarget).data('anhbs') + '.jpg';
+
+          $(e.currentTarget).find('input[name="idevent"]').val(idevent);
+          $('#anhBienSoOnly').attr('src',anhbsOnly);
+
+        });
+        //ham kich luu sua bien so
+        $("#btnLuuSuaBienSo").on("click", function(event) {
+          var biensomoi = $("#biensomoi").val().toUpperCase();
+          var idevent = $('input[name="idevent"]').val();
+
+          $("#modalSuaBienSo").modal("hide");
+
+          var datapost = {
+            biensomoi: biensomoi,
+            tenbangsql: '',
+            idevent: idevent
+          }
+
+          $.post("/suabienso", datapost, function(data, status) {
+            //alert("Data: " + data + "\nStatus: " + status);
+            if (data == 'ok') {
+              var idbienso = $('input[name="idbienso"]').val();
+              //sua vao label bien so
+              $('#bienso').text(biensomoi);
+              //sua vao bang danh search
+              $('#summaryTable tr.danger').find('td').eq(1).text(biensomoi);
+            }
+          });
+        });
+
+        //thay doi mau
+        $('#summaryTable').on('click-row.bs.table', function(e, row, $element) {
+            $('.danger').removeClass('danger');
+            $($element).addClass('danger');
+            hienanh(row.bienso, row.tocdo, row.ngaygio, row.diemgs, row.idevent, row.anhbienso, row.anhtoancanh, row.video);
+        });
+
+        function hienanh(bienso, tocdo, ngaygio, diemgs, idevent, anhbienso, anhtoancanh, video)
+        {
+            $("#anhbs").attr("src", anhbienso);
+            $("#anhtc").attr("src", anhtoancanh);
+            $('#anhbs').height($('#anhbs').width() * 0.60);
+            $('#anhtc').height($('#anhtc').width() * 0.60);
+
+            $("#bienso").text("Biển số: " + bienso);
+            $("#tocdo").text(", tốc độ xe: " + tocdo + " km/h");
+            $("#thoigianvitri").text("Thời gian: " + ngaygio + ", Vị trí: " + diemgs);
+
+            //đưa các giá trị vào data btnSuaBienSo
+            $('#btnSuaBienSo').data('idevent', idevent);
+            $('#btnSuaBienSo').data('anhbs', anhbienso);
+            //đưa các giá trị vào data btnChiTiet
+            $('#btnChiTiet').data('anhbs', anhbienso);
+            $('#btnChiTiet').data('anhtc', anhtoancanh);
+            $('#btnChiTiet').data('video', video);
+            $('#btnChiTiet').data('idevent', idevent);
+        }
+
+        //kich hien anh
+        $('#modalChiTiet').on('show.bs.modal', function(e) {
+          var anhbs = $(e.relatedTarget).data('anhbs');
+          var anhtc = $(e.relatedTarget).data('anhtc');
+          var video = $(e.relatedTarget).data('video');
+          var videomp4 = video.replace(".avi", ".mp4");
+          var tenbangsql = '';
+          var idevent = $(e.relatedTarget).data('idevent');
+          var canbokhaithac = $("#login li").eq(0).text().substring(10);
+
+          var datapost = {
+            video: video,
+            videomp4: videomp4,
+            tenbangsql: tenbangsql,
+            idevent: idevent,
+            canbokhaithac: canbokhaithac
+          }
+
+          $.post("/convertvideo", datapost, function(data, status) {
+          });
+
+          var xemAnh = $(e.currentTarget).find('#xemAnh');
+          var xemVideo = $(e.currentTarget).find('#xemVideo');
+
+          $(e.currentTarget).find('input[name="anhbs"]').val(anhbs);
+          $(e.currentTarget).find('input[name="anhtc"]').val(anhtc);
+          $(e.currentTarget).find('input[name="video"]').val(videomp4);
+
+          //hien ngay anh
+          xemAnh.attr("hidden", false);
+          xemVideo.attr("hidden", true);
+          xemAnh.attr("src", anhbs);
+        });
+
+        // Update the count down every 1 second
+        setInterval(function() {
+
+          var datapost = {
+            maxID: $("#maxID").text(),
+            sldiemgiamsat: $("#sldiemgiamsat").val()
+          }
+          $.post("/tocdocapnhat", datapost, function(data, status) {
+            //alert(data);
+            //alert("Data: " + data + "\nStatus: " + status);
+            if (data != 'no') {
+              document.getElementById("canhbao").play();
+              $("#maxID").text(data.maxID);
+              $('#summaryTable').bootstrapTable("load", data.table);
+              //$('.danger').removeClass('danger');
+              $(document.getElementById("summaryTable").rows[1]).addClass('danger');
+              // $("#anhbs").attr("src", data.table[0].anhbienso);
+              // $("#anhtc").attr("src", data.table[0].anhtoancanh);
+              hienanh(data.table[0].bienso, data.table[0].tocdo, data.table[0].ngaygio, data.table[0].diemgs, data.table[0].idevent, data.table[0].anhbienso, data.table[0].anhtoancanh, data.table[0].video);
+            }
+          });
+
+        }, 1000);
+
+      });
+
+    }
+    /*$("#anhbs").attr('height', $("#anhtc").height());*/
+  </script> %>
+
+  <% include partials/footer %>

@@ -1,0 +1,1320 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <assembly alias="System.Drawing" name="System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" />
+  <data name="picAnhKM35.Location" type="System.Drawing.Point, System.Drawing">
+    <value>287, 636</value>
+  </data>
+  <assembly alias="System.Windows.Forms" name="System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089" />
+  <data name="picAnhKM10.SizeMode" type="System.Windows.Forms.PictureBoxSizeMode, System.Windows.Forms">
+    <value>StretchImage</value>
+  </data>
+  <assembly alias="mscorlib" name="mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089" />
+  <data name="picAnhKM31.TabIndex" type="System.Int32, mscorlib">
+    <value>233</value>
+  </data>
+  <data name="picAnhKM2.Location" type="System.Drawing.Point, System.Drawing">
+    <value>146, 32</value>
+  </data>
+  <data name="picAnhKM26.Location" type="System.Drawing.Point, System.Drawing">
+    <value>146, 485</value>
+  </data>
+  <data name="picAnhKM27.Size" type="System.Drawing.Size, System.Drawing">
+    <value>135, 145</value>
+  </data>
+  <data name="picAnhKM39.Size" type="System.Drawing.Size, System.Drawing">
+    <value>135, 145</value>
+  </data>
+  <data name="picAnhKM8.SizeMode" type="System.Windows.Forms.PictureBoxSizeMode, System.Windows.Forms">
+    <value>StretchImage</value>
+  </data>
+  <data name="&gt;&gt;picAnhKM16.Type" xml:space="preserve">
+    <value>System.Windows.Forms.PictureBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="picAnhKM23.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
+    <value>NoControl</value>
+  </data>
+  <data name="&gt;&gt;picAnhKM37.ZOrder" xml:space="preserve">
+    <value>3</value>
+  </data>
+  <data name="&gt;&gt;picAnhKM40.ZOrder" xml:space="preserve">
+    <value>0</value>
+  </data>
+  <data name="&gt;&gt;picAnhKM25.ZOrder" xml:space="preserve">
+    <value>15</value>
+  </data>
+  <data name="&gt;&gt;picAnhKM35.Name" xml:space="preserve">
+    <value>picAnhKM35</value>
+  </data>
+  <data name="&gt;&gt;picAnhKM37.Type" xml:space="preserve">
+    <value>System.Windows.Forms.PictureBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="picAnhKM11.SizeMode" type="System.Windows.Forms.PictureBoxSizeMode, System.Windows.Forms">
+    <value>StretchImage</value>
+  </data>
+  <data name="picAnhKM24.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
+    <value>NoControl</value>
+  </data>
+  <data name="&gt;&gt;picAnhKM34.Name" xml:space="preserve">
+    <value>picAnhKM34</value>
+  </data>
+  <data name="&gt;&gt;picAnhKM3.Type" xml:space="preserve">
+    <value>System.Windows.Forms.PictureBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;picAnhKM39.ZOrder" xml:space="preserve">
+    <value>1</value>
+  </data>
+  <data name="&gt;&gt;picAnhKM9.ZOrder" xml:space="preserve">
+    <value>31</value>
+  </data>
+  <data name="&gt;&gt;picAnhKM18.ZOrder" xml:space="preserve">
+    <value>22</value>
+  </data>
+  <data name="picAnhKM13.SizeMode" type="System.Windows.Forms.PictureBoxSizeMode, System.Windows.Forms">
+    <value>StretchImage</value>
+  </data>
+  <data name="&gt;&gt;picAnhKM32.ZOrder" xml:space="preserve">
+    <value>8</value>
+  </data>
+  <data name="picAnhKM17.Location" type="System.Drawing.Point, System.Drawing">
+    <value>5, 334</value>
+  </data>
+  <data name="&gt;&gt;picAnhKM34.Type" xml:space="preserve">
+    <value>System.Windows.Forms.PictureBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;picAnhKM40.Parent" xml:space="preserve">
+    <value>panel1</value>
+  </data>
+  <data name="lblTieuDe.Text" xml:space="preserve">
+    <value>CHỌN KHUÔN MẶT</value>
+  </data>
+  <data name="&gt;&gt;picAnhKM40.Name" xml:space="preserve">
+    <value>picAnhKM40</value>
+  </data>
+  <data name="picAnhKM10.TabIndex" type="System.Int32, mscorlib">
+    <value>212</value>
+  </data>
+  <data name="picAnhKM16.Location" type="System.Drawing.Point, System.Drawing">
+    <value>992, 183</value>
+  </data>
+  <data name="picAnhKM29.Size" type="System.Drawing.Size, System.Drawing">
+    <value>135, 145</value>
+  </data>
+  <data name="$this.Font" type="System.Drawing.Font, System.Drawing">
+    <value>Arial, 9.75pt</value>
+  </data>
+  <data name="picAnhKM33.Location" type="System.Drawing.Point, System.Drawing">
+    <value>5, 636</value>
+  </data>
+  <data name="&gt;&gt;picAnhKM25.Name" xml:space="preserve">
+    <value>picAnhKM25</value>
+  </data>
+  <data name="&gt;&gt;picAnhKM27.Type" xml:space="preserve">
+    <value>System.Windows.Forms.PictureBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="label1.TabIndex" type="System.Int32, mscorlib">
+    <value>203</value>
+  </data>
+  <data name="&gt;&gt;picAnhKM10.Type" xml:space="preserve">
+    <value>System.Windows.Forms.PictureBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="picAnhKM31.Size" type="System.Drawing.Size, System.Drawing">
+    <value>135, 145</value>
+  </data>
+  <data name="&gt;&gt;picAnhKM24.Name" xml:space="preserve">
+    <value>picAnhKM24</value>
+  </data>
+  <data name="picAnhKM7.Location" type="System.Drawing.Point, System.Drawing">
+    <value>851, 32</value>
+  </data>
+  <data name="picAnhKM25.SizeMode" type="System.Windows.Forms.PictureBoxSizeMode, System.Windows.Forms">
+    <value>StretchImage</value>
+  </data>
+  <data name="picAnhKM21.TabIndex" type="System.Int32, mscorlib">
+    <value>223</value>
+  </data>
+  <data name="&gt;&gt;picAnhKM11.ZOrder" xml:space="preserve">
+    <value>29</value>
+  </data>
+  <data name="picAnhKM33.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
+    <value>NoControl</value>
+  </data>
+  <data name="&gt;&gt;picAnhKM24.Type" xml:space="preserve">
+    <value>System.Windows.Forms.PictureBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="picAnhKM18.Size" type="System.Drawing.Size, System.Drawing">
+    <value>135, 145</value>
+  </data>
+  <data name="&gt;&gt;picAnhKM2.Type" xml:space="preserve">
+    <value>System.Windows.Forms.PictureBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="picAnhKM17.TabIndex" type="System.Int32, mscorlib">
+    <value>219</value>
+  </data>
+  <data name="&gt;&gt;lblTieuDe.Parent" xml:space="preserve">
+    <value>$this</value>
+  </data>
+  <data name="picAnhKM14.TabIndex" type="System.Int32, mscorlib">
+    <value>216</value>
+  </data>
+  <data name="lblTieuDe.TabIndex" type="System.Int32, mscorlib">
+    <value>210</value>
+  </data>
+  <data name="picAnhKM11.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
+    <value>NoControl</value>
+  </data>
+  <data name="picAnhKM18.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
+    <value>NoControl</value>
+  </data>
+  <data name="&gt;&gt;picAnhKM17.Name" xml:space="preserve">
+    <value>picAnhKM17</value>
+  </data>
+  <data name="picAnhKM13.TabIndex" type="System.Int32, mscorlib">
+    <value>215</value>
+  </data>
+  <data name="&gt;&gt;picAnhKM16.Parent" xml:space="preserve">
+    <value>panel1</value>
+  </data>
+  <data name="&gt;&gt;picAnhKM16.Name" xml:space="preserve">
+    <value>picAnhKM16</value>
+  </data>
+  <data name="picAnhKM21.Size" type="System.Drawing.Size, System.Drawing">
+    <value>135, 145</value>
+  </data>
+  <data name="&gt;&gt;picAnhKM19.Type" xml:space="preserve">
+    <value>System.Windows.Forms.PictureBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="picAnhKM29.Location" type="System.Drawing.Point, System.Drawing">
+    <value>569, 485</value>
+  </data>
+  <data name="picAnhKM5.Location" type="System.Drawing.Point, System.Drawing">
+    <value>569, 32</value>
+  </data>
+  <data name="picAnhKM33.Size" type="System.Drawing.Size, System.Drawing">
+    <value>135, 145</value>
+  </data>
+  <data name="picAnhKM6.SizeMode" type="System.Windows.Forms.PictureBoxSizeMode, System.Windows.Forms">
+    <value>StretchImage</value>
+  </data>
+  <data name="&gt;&gt;picAnhKM1.ZOrder" xml:space="preserve">
+    <value>35</value>
+  </data>
+  <data name="&gt;&gt;picAnhKM36.Parent" xml:space="preserve">
+    <value>panel1</value>
+  </data>
+  <data name="picAnhKM18.SizeMode" type="System.Windows.Forms.PictureBoxSizeMode, System.Windows.Forms">
+    <value>StretchImage</value>
+  </data>
+  <data name="&gt;&gt;picAnhKM26.Parent" xml:space="preserve">
+    <value>panel1</value>
+  </data>
+  <data name="picAnhKM39.TabIndex" type="System.Int32, mscorlib">
+    <value>241</value>
+  </data>
+  <data name="picAnhKM22.Location" type="System.Drawing.Point, System.Drawing">
+    <value>710, 334</value>
+  </data>
+  <data name="&gt;&gt;picAnhKM12.Type" xml:space="preserve">
+    <value>System.Windows.Forms.PictureBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="picAnhKM25.Location" type="System.Drawing.Point, System.Drawing">
+    <value>5, 485</value>
+  </data>
+  <data name="picAnhKM10.Size" type="System.Drawing.Size, System.Drawing">
+    <value>135, 145</value>
+  </data>
+  <data name="$this.ClientSize" type="System.Drawing.Size, System.Drawing">
+    <value>1135, 823</value>
+  </data>
+  <data name="picAnhKM12.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
+    <value>NoControl</value>
+  </data>
+  <data name="&gt;&gt;picAnhKM33.Type" xml:space="preserve">
+    <value>System.Windows.Forms.PictureBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;picAnhKM6.Name" xml:space="preserve">
+    <value>picAnhKM6</value>
+  </data>
+  <data name="picAnhKM21.Location" type="System.Drawing.Point, System.Drawing">
+    <value>569, 334</value>
+  </data>
+  <data name="picAnhKM31.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
+    <value>NoControl</value>
+  </data>
+  <data name="picAnhKM34.SizeMode" type="System.Windows.Forms.PictureBoxSizeMode, System.Windows.Forms">
+    <value>StretchImage</value>
+  </data>
+  <data name="picAnhKM13.Size" type="System.Drawing.Size, System.Drawing">
+    <value>135, 145</value>
+  </data>
+  <data name="&gt;&gt;picAnhKM3.Name" xml:space="preserve">
+    <value>picAnhKM3</value>
+  </data>
+  <data name="picAnhKM7.SizeMode" type="System.Windows.Forms.PictureBoxSizeMode, System.Windows.Forms">
+    <value>StretchImage</value>
+  </data>
+  <data name="picAnhKM23.Size" type="System.Drawing.Size, System.Drawing">
+    <value>135, 145</value>
+  </data>
+  <data name="picAnhKM38.Location" type="System.Drawing.Point, System.Drawing">
+    <value>710, 636</value>
+  </data>
+  <data name="&gt;&gt;picAnhKM22.Type" xml:space="preserve">
+    <value>System.Windows.Forms.PictureBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;picAnhKM33.Name" xml:space="preserve">
+    <value>picAnhKM33</value>
+  </data>
+  <data name="picAnhKM36.SizeMode" type="System.Windows.Forms.PictureBoxSizeMode, System.Windows.Forms">
+    <value>StretchImage</value>
+  </data>
+  <data name="picAnhKM5.SizeMode" type="System.Windows.Forms.PictureBoxSizeMode, System.Windows.Forms">
+    <value>StretchImage</value>
+  </data>
+  <data name="picAnhKM5.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
+    <value>NoControl</value>
+  </data>
+  <data name="&gt;&gt;picAnhKM32.Name" xml:space="preserve">
+    <value>picAnhKM32</value>
+  </data>
+  <data name="&gt;&gt;picAnhKM8.ZOrder" xml:space="preserve">
+    <value>32</value>
+  </data>
+  <data name="&gt;&gt;picAnhKM21.Name" xml:space="preserve">
+    <value>picAnhKM21</value>
+  </data>
+  <data name="picAnhKM9.Size" type="System.Drawing.Size, System.Drawing">
+    <value>135, 145</value>
+  </data>
+  <data name="picAnhKM24.TabIndex" type="System.Int32, mscorlib">
+    <value>226</value>
+  </data>
+  <data name="picAnhKM34.Location" type="System.Drawing.Point, System.Drawing">
+    <value>146, 636</value>
+  </data>
+  <data name="label1.Text" xml:space="preserve">
+    <value>Kích đúp chuột chọn ảnh khuôn mặt</value>
+  </data>
+  <data name="picAnhKM23.TabIndex" type="System.Int32, mscorlib">
+    <value>225</value>
+  </data>
+  <data name="&gt;&gt;picAnhKM23.Type" xml:space="preserve">
+    <value>System.Windows.Forms.PictureBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;picAnhKM2.Parent" xml:space="preserve">
+    <value>panel1</value>
+  </data>
+  <data name="&gt;&gt;picAnhKM20.ZOrder" xml:space="preserve">
+    <value>20</value>
+  </data>
+  <data name="label1.Location" type="System.Drawing.Point, System.Drawing">
+    <value>3, 6</value>
+  </data>
+  <data name="&gt;&gt;picAnhKM5.Type" xml:space="preserve">
+    <value>System.Windows.Forms.PictureBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="picAnhKM30.Location" type="System.Drawing.Point, System.Drawing">
+    <value>710, 485</value>
+  </data>
+  <data name="&gt;&gt;picAnhKM12.Parent" xml:space="preserve">
+    <value>panel1</value>
+  </data>
+  <data name="picAnhKM34.Size" type="System.Drawing.Size, System.Drawing">
+    <value>135, 145</value>
+  </data>
+  <data name="picAnhKM37.SizeMode" type="System.Windows.Forms.PictureBoxSizeMode, System.Windows.Forms">
+    <value>StretchImage</value>
+  </data>
+  <data name="&gt;&gt;picAnhKM9.Type" xml:space="preserve">
+    <value>System.Windows.Forms.PictureBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;picAnhKM4.Parent" xml:space="preserve">
+    <value>panel1</value>
+  </data>
+  <data name="panel1.TabIndex" type="System.Int32, mscorlib">
+    <value>209</value>
+  </data>
+  <data name="&gt;&gt;picAnhKM23.Name" xml:space="preserve">
+    <value>picAnhKM23</value>
+  </data>
+  <data name="picAnhKM22.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
+    <value>NoControl</value>
+  </data>
+  <data name="&gt;&gt;picAnhKM39.Name" xml:space="preserve">
+    <value>picAnhKM39</value>
+  </data>
+  <data name="&gt;&gt;picAnhKM13.Type" xml:space="preserve">
+    <value>System.Windows.Forms.PictureBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="picAnhKM6.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
+    <value>NoControl</value>
+  </data>
+  <data name="&gt;&gt;picAnhKM22.Name" xml:space="preserve">
+    <value>picAnhKM22</value>
+  </data>
+  <data name="&gt;&gt;picAnhKM1.Type" xml:space="preserve">
+    <value>System.Windows.Forms.PictureBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;picAnhKM38.Name" xml:space="preserve">
+    <value>picAnhKM38</value>
+  </data>
+  <data name="picAnhKM16.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
+    <value>NoControl</value>
+  </data>
+  <data name="picAnhKM22.Size" type="System.Drawing.Size, System.Drawing">
+    <value>135, 145</value>
+  </data>
+  <data name="&gt;&gt;picAnhKM5.Name" xml:space="preserve">
+    <value>picAnhKM5</value>
+  </data>
+  <data name="picAnhKM4.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
+    <value>NoControl</value>
+  </data>
+  <data name="picAnhKM39.SizeMode" type="System.Windows.Forms.PictureBoxSizeMode, System.Windows.Forms">
+    <value>StretchImage</value>
+  </data>
+  <data name="picAnhKM29.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
+    <value>NoControl</value>
+  </data>
+  <data name="picAnhKM30.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
+    <value>NoControl</value>
+  </data>
+  <data name="picAnhKM19.Location" type="System.Drawing.Point, System.Drawing">
+    <value>287, 334</value>
+  </data>
+  <data name="picAnhKM12.SizeMode" type="System.Windows.Forms.PictureBoxSizeMode, System.Windows.Forms">
+    <value>StretchImage</value>
+  </data>
+  <data name="&gt;&gt;picAnhKM8.Name" xml:space="preserve">
+    <value>picAnhKM8</value>
+  </data>
+  <data name="&gt;&gt;picAnhKM30.ZOrder" xml:space="preserve">
+    <value>10</value>
+  </data>
+  <data name="picAnhKM24.Size" type="System.Drawing.Size, System.Drawing">
+    <value>135, 145</value>
+  </data>
+  <data name="&gt;&gt;picAnhKM13.Parent" xml:space="preserve">
+    <value>panel1</value>
+  </data>
+  <data name="picAnhKM3.Location" type="System.Drawing.Point, System.Drawing">
+    <value>287, 32</value>
+  </data>
+  <data name="picAnhKM18.TabIndex" type="System.Int32, mscorlib">
+    <value>220</value>
+  </data>
+  <data name="lblTieuDe.Dock" type="System.Windows.Forms.DockStyle, System.Windows.Forms">
+    <value>Top</value>
+  </data>
+  <data name="picAnhKM12.Location" type="System.Drawing.Point, System.Drawing">
+    <value>428, 183</value>
+  </data>
+  <data name="&gt;&gt;picAnhKM16.ZOrder" xml:space="preserve">
+    <value>24</value>
+  </data>
+  <data name="&gt;&gt;picAnhKM35.ZOrder" xml:space="preserve">
+    <value>5</value>
+  </data>
+  <data name="picAnhKM40.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
+    <value>NoControl</value>
+  </data>
+  <data name="picAnhKM17.Size" type="System.Drawing.Size, System.Drawing">
+    <value>135, 145</value>
+  </data>
+  <data name="picAnhKM15.Location" type="System.Drawing.Point, System.Drawing">
+    <value>851, 183</value>
+  </data>
+  <data name="picAnhKM3.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
+    <value>NoControl</value>
+  </data>
+  <data name="&gt;&gt;picAnhKM28.Name" xml:space="preserve">
+    <value>picAnhKM28</value>
+  </data>
+  <data name="picAnhKM6.TabIndex" type="System.Int32, mscorlib">
+    <value>208</value>
+  </data>
+  <data name="&gt;&gt;picAnhKM15.Name" xml:space="preserve">
+    <value>picAnhKM15</value>
+  </data>
+  <data name="&gt;&gt;picAnhKM17.Type" xml:space="preserve">
+    <value>System.Windows.Forms.PictureBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="picAnhKM11.Location" type="System.Drawing.Point, System.Drawing">
+    <value>287, 183</value>
+  </data>
+  <data name="picAnhKM36.TabIndex" type="System.Int32, mscorlib">
+    <value>238</value>
+  </data>
+  <data name="&gt;&gt;picAnhKM14.Name" xml:space="preserve">
+    <value>picAnhKM14</value>
+  </data>
+  <data name="&gt;&gt;picAnhKM5.Parent" xml:space="preserve">
+    <value>panel1</value>
+  </data>
+  <data name="$this.Text" xml:space="preserve">
+    <value>Chọn khuôn mặt</value>
+  </data>
+  <data name="picAnhKM9.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
+    <value>NoControl</value>
+  </data>
+  <data name="picAnhKM36.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
+    <value>NoControl</value>
+  </data>
+  <data name="picAnhKM20.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
+    <value>NoControl</value>
+  </data>
+  <data name="picAnhKM37.Location" type="System.Drawing.Point, System.Drawing">
+    <value>569, 636</value>
+  </data>
+  <data name="picAnhKM4.Location" type="System.Drawing.Point, System.Drawing">
+    <value>428, 32</value>
+  </data>
+  <data name="&gt;&gt;picAnhKM18.Parent" xml:space="preserve">
+    <value>panel1</value>
+  </data>
+  <data name="picAnhKM32.TabIndex" type="System.Int32, mscorlib">
+    <value>234</value>
+  </data>
+  <data name="&gt;&gt;picAnhKM14.Type" xml:space="preserve">
+    <value>System.Windows.Forms.PictureBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;picAnhKM32.Parent" xml:space="preserve">
+    <value>panel1</value>
+  </data>
+  <data name="picAnhKM26.SizeMode" type="System.Windows.Forms.PictureBoxSizeMode, System.Windows.Forms">
+    <value>StretchImage</value>
+  </data>
+  <data name="&gt;&gt;picAnhKM30.Type" xml:space="preserve">
+    <value>System.Windows.Forms.PictureBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="picAnhKM14.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
+    <value>NoControl</value>
+  </data>
+  <data name="&gt;&gt;picAnhKM22.Parent" xml:space="preserve">
+    <value>panel1</value>
+  </data>
+  <data name="picAnhKM1.Location" type="System.Drawing.Point, System.Drawing">
+    <value>5, 32</value>
+  </data>
+  <data name="picAnhKM30.SizeMode" type="System.Windows.Forms.PictureBoxSizeMode, System.Windows.Forms">
+    <value>StretchImage</value>
+  </data>
+  <data name="&gt;&gt;picAnhKM14.ZOrder" xml:space="preserve">
+    <value>26</value>
+  </data>
+  <data name="picAnhKM19.Size" type="System.Drawing.Size, System.Drawing">
+    <value>135, 145</value>
+  </data>
+  <data name="&gt;&gt;picAnhKM14.Parent" xml:space="preserve">
+    <value>panel1</value>
+  </data>
+  <data name="picAnhKM8.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
+    <value>NoControl</value>
+  </data>
+  <data name="label1.Size" type="System.Drawing.Size, System.Drawing">
+    <value>560, 23</value>
+  </data>
+  <data name="panel1.Location" type="System.Drawing.Point, System.Drawing">
+    <value>2, 35</value>
+  </data>
+  <data name="&gt;&gt;picAnhKM35.Type" xml:space="preserve">
+    <value>System.Windows.Forms.PictureBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="picAnhKM15.TabIndex" type="System.Int32, mscorlib">
+    <value>217</value>
+  </data>
+  <data name="&gt;&gt;picAnhKM3.Parent" xml:space="preserve">
+    <value>panel1</value>
+  </data>
+  <data name="&gt;&gt;picAnhKM38.ZOrder" xml:space="preserve">
+    <value>2</value>
+  </data>
+  <data name="picAnhKM2.TabIndex" type="System.Int32, mscorlib">
+    <value>204</value>
+  </data>
+  <data name="picAnhKM27.SizeMode" type="System.Windows.Forms.PictureBoxSizeMode, System.Windows.Forms">
+    <value>StretchImage</value>
+  </data>
+  <data name="picAnhKM25.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
+    <value>NoControl</value>
+  </data>
+  <data name="picAnhKM40.Location" type="System.Drawing.Point, System.Drawing">
+    <value>992, 636</value>
+  </data>
+  <data name="&gt;&gt;picAnhKM19.Parent" xml:space="preserve">
+    <value>panel1</value>
+  </data>
+  <data name="picAnhKM31.SizeMode" type="System.Windows.Forms.PictureBoxSizeMode, System.Windows.Forms">
+    <value>StretchImage</value>
+  </data>
+  <data name="picAnhKM11.TabIndex" type="System.Int32, mscorlib">
+    <value>213</value>
+  </data>
+  <data name="&gt;&gt;picAnhKM31.Name" xml:space="preserve">
+    <value>picAnhKM31</value>
+  </data>
+  <data name="&gt;&gt;picAnhKM33.Parent" xml:space="preserve">
+    <value>panel1</value>
+  </data>
+  <data name="picAnhKM4.Size" type="System.Drawing.Size, System.Drawing">
+    <value>135, 145</value>
+  </data>
+  <data name="picAnhKM28.TabIndex" type="System.Int32, mscorlib">
+    <value>230</value>
+  </data>
+  <data name="&gt;&gt;picAnhKM23.Parent" xml:space="preserve">
+    <value>panel1</value>
+  </data>
+  <data name="&gt;&gt;picAnhKM25.Type" xml:space="preserve">
+    <value>System.Windows.Forms.PictureBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;picAnhKM30.Name" xml:space="preserve">
+    <value>picAnhKM30</value>
+  </data>
+  <data name="picAnhKM33.SizeMode" type="System.Windows.Forms.PictureBoxSizeMode, System.Windows.Forms">
+    <value>StretchImage</value>
+  </data>
+  <data name="picAnhKM27.TabIndex" type="System.Int32, mscorlib">
+    <value>229</value>
+  </data>
+  <data name="picAnhKM34.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
+    <value>NoControl</value>
+  </data>
+  <data name="picAnhKM8.Location" type="System.Drawing.Point, System.Drawing">
+    <value>992, 32</value>
+  </data>
+  <data name="&gt;&gt;picAnhKM15.Parent" xml:space="preserve">
+    <value>panel1</value>
+  </data>
+  <data name="picAnhKM9.Location" type="System.Drawing.Point, System.Drawing">
+    <value>5, 183</value>
+  </data>
+  <data name="picAnhKM29.SizeMode" type="System.Windows.Forms.PictureBoxSizeMode, System.Windows.Forms">
+    <value>StretchImage</value>
+  </data>
+  <data name="picAnhKM16.Size" type="System.Drawing.Size, System.Drawing">
+    <value>135, 145</value>
+  </data>
+  <data name="picAnhKM11.Size" type="System.Drawing.Size, System.Drawing">
+    <value>135, 145</value>
+  </data>
+  <data name="&gt;&gt;picAnhKM38.Type" xml:space="preserve">
+    <value>System.Windows.Forms.PictureBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="picAnhKM39.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
+    <value>NoControl</value>
+  </data>
+  <data name="&gt;&gt;picAnhKM23.ZOrder" xml:space="preserve">
+    <value>17</value>
+  </data>
+  <data name="&gt;&gt;picAnhKM38.Parent" xml:space="preserve">
+    <value>panel1</value>
+  </data>
+  <data name="&gt;&gt;picAnhKM7.ZOrder" xml:space="preserve">
+    <value>33</value>
+  </data>
+  <data name="picAnhKM5.TabIndex" type="System.Int32, mscorlib">
+    <value>207</value>
+  </data>
+  <data name="&gt;&gt;picAnhKM20.Name" xml:space="preserve">
+    <value>picAnhKM20</value>
+  </data>
+  <data name="&gt;&gt;picAnhKM20.Type" xml:space="preserve">
+    <value>System.Windows.Forms.PictureBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;picAnhKM29.Name" xml:space="preserve">
+    <value>picAnhKM29</value>
+  </data>
+  <data name="panel1.Size" type="System.Drawing.Size, System.Drawing">
+    <value>1132, 791</value>
+  </data>
+  <data name="picAnhKM15.SizeMode" type="System.Windows.Forms.PictureBoxSizeMode, System.Windows.Forms">
+    <value>StretchImage</value>
+  </data>
+  <data name="&gt;&gt;picAnhKM34.Parent" xml:space="preserve">
+    <value>panel1</value>
+  </data>
+  <data name="picAnhKM3.Size" type="System.Drawing.Size, System.Drawing">
+    <value>135, 145</value>
+  </data>
+  <data name="&gt;&gt;picAnhKM1.Name" xml:space="preserve">
+    <value>picAnhKM1</value>
+  </data>
+  <data name="&gt;&gt;picAnhKM4.Type" xml:space="preserve">
+    <value>System.Windows.Forms.PictureBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;picAnhKM24.Parent" xml:space="preserve">
+    <value>panel1</value>
+  </data>
+  <data name="&gt;&gt;picAnhKM28.Type" xml:space="preserve">
+    <value>System.Windows.Forms.PictureBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="picAnhKM25.TabIndex" type="System.Int32, mscorlib">
+    <value>227</value>
+  </data>
+  <data name="label1.Font" type="System.Drawing.Font, System.Drawing">
+    <value>Arial, 9.75pt, style=Bold</value>
+  </data>
+  <data name="picAnhKM9.SizeMode" type="System.Windows.Forms.PictureBoxSizeMode, System.Windows.Forms">
+    <value>StretchImage</value>
+  </data>
+  <data name="lblTieuDe.TextAlign" type="System.Drawing.ContentAlignment, System.Drawing">
+    <value>MiddleCenter</value>
+  </data>
+  <data name="picAnhKM20.TabIndex" type="System.Int32, mscorlib">
+    <value>222</value>
+  </data>
+  <data name="&gt;&gt;picAnhKM33.ZOrder" xml:space="preserve">
+    <value>7</value>
+  </data>
+  <data name="&gt;&gt;picAnhKM13.Name" xml:space="preserve">
+    <value>picAnhKM13</value>
+  </data>
+  <data name="&gt;&gt;label1.Parent" xml:space="preserve">
+    <value>panel1</value>
+  </data>
+  <data name="&gt;&gt;picAnhKM12.ZOrder" xml:space="preserve">
+    <value>28</value>
+  </data>
+  <data name="&gt;&gt;picAnhKM21.ZOrder" xml:space="preserve">
+    <value>19</value>
+  </data>
+  <data name="picAnhKM20.SizeMode" type="System.Windows.Forms.PictureBoxSizeMode, System.Windows.Forms">
+    <value>StretchImage</value>
+  </data>
+  <data name="&gt;&gt;picAnhKM8.Type" xml:space="preserve">
+    <value>System.Windows.Forms.PictureBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;picAnhKM12.Name" xml:space="preserve">
+    <value>picAnhKM12</value>
+  </data>
+  <data name="&gt;&gt;picAnhKM29.Parent" xml:space="preserve">
+    <value>panel1</value>
+  </data>
+  <data name="&gt;&gt;picAnhKM31.Type" xml:space="preserve">
+    <value>System.Windows.Forms.PictureBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;picAnhKM6.Type" xml:space="preserve">
+    <value>System.Windows.Forms.PictureBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;picAnhKM2.Name" xml:space="preserve">
+    <value>picAnhKM2</value>
+  </data>
+  <data name="picAnhKM40.Size" type="System.Drawing.Size, System.Drawing">
+    <value>135, 145</value>
+  </data>
+  <data name="picAnhKM7.TabIndex" type="System.Int32, mscorlib">
+    <value>209</value>
+  </data>
+  <data name="picAnhKM38.SizeMode" type="System.Windows.Forms.PictureBoxSizeMode, System.Windows.Forms">
+    <value>StretchImage</value>
+  </data>
+  <data name="&gt;&gt;picAnhKM35.Parent" xml:space="preserve">
+    <value>panel1</value>
+  </data>
+  <data name="&gt;&gt;picAnhKM25.Parent" xml:space="preserve">
+    <value>panel1</value>
+  </data>
+  <data name="&gt;&gt;picAnhKM13.ZOrder" xml:space="preserve">
+    <value>27</value>
+  </data>
+  <data name="label1.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
+    <value>NoControl</value>
+  </data>
+  <data name="picAnhKM23.Location" type="System.Drawing.Point, System.Drawing">
+    <value>851, 334</value>
+  </data>
+  <data name="picAnhKM24.Location" type="System.Drawing.Point, System.Drawing">
+    <value>992, 334</value>
+  </data>
+  <data name="picAnhKM21.SizeMode" type="System.Windows.Forms.PictureBoxSizeMode, System.Windows.Forms">
+    <value>StretchImage</value>
+  </data>
+  <data name="picAnhKM40.TabIndex" type="System.Int32, mscorlib">
+    <value>242</value>
+  </data>
+  <data name="&gt;&gt;picAnhKM19.Name" xml:space="preserve">
+    <value>picAnhKM19</value>
+  </data>
+  <data name="&gt;&gt;picAnhKM31.ZOrder" xml:space="preserve">
+    <value>9</value>
+  </data>
+  <data name="picAnhKM23.SizeMode" type="System.Windows.Forms.PictureBoxSizeMode, System.Windows.Forms">
+    <value>StretchImage</value>
+  </data>
+  <data name="&gt;&gt;picAnhKM18.Name" xml:space="preserve">
+    <value>picAnhKM18</value>
+  </data>
+  <data name="&gt;&gt;picAnhKM21.Type" xml:space="preserve">
+    <value>System.Windows.Forms.PictureBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;picAnhKM10.Parent" xml:space="preserve">
+    <value>panel1</value>
+  </data>
+  <data name="picAnhKM19.TabIndex" type="System.Int32, mscorlib">
+    <value>221</value>
+  </data>
+  <data name="&gt;&gt;$this.Name" xml:space="preserve">
+    <value>frmChonAnhKhuonMat3</value>
+  </data>
+  <data name="&gt;&gt;picAnhKM17.ZOrder" xml:space="preserve">
+    <value>23</value>
+  </data>
+  <data name="&gt;&gt;picAnhKM5.ZOrder" xml:space="preserve">
+    <value>38</value>
+  </data>
+  <data name="&gt;&gt;label1.ZOrder" xml:space="preserve">
+    <value>34</value>
+  </data>
+  <data name="picAnhKM39.Location" type="System.Drawing.Point, System.Drawing">
+    <value>851, 636</value>
+  </data>
+  <data name="picAnhKM36.Location" type="System.Drawing.Point, System.Drawing">
+    <value>428, 636</value>
+  </data>
+  <data name="picAnhKM2.SizeMode" type="System.Windows.Forms.PictureBoxSizeMode, System.Windows.Forms">
+    <value>StretchImage</value>
+  </data>
+  <data name="&gt;&gt;picAnhKM19.ZOrder" xml:space="preserve">
+    <value>21</value>
+  </data>
+  <data name="picAnhKM36.Size" type="System.Drawing.Size, System.Drawing">
+    <value>135, 145</value>
+  </data>
+  <data name="picAnhKM14.Size" type="System.Drawing.Size, System.Drawing">
+    <value>135, 145</value>
+  </data>
+  <data name="picAnhKM32.Location" type="System.Drawing.Point, System.Drawing">
+    <value>992, 485</value>
+  </data>
+  <data name="picAnhKM37.TabIndex" type="System.Int32, mscorlib">
+    <value>239</value>
+  </data>
+  <data name="&gt;&gt;picAnhKM6.Parent" xml:space="preserve">
+    <value>panel1</value>
+  </data>
+  <data name="picAnhKM19.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
+    <value>NoControl</value>
+  </data>
+  <data name="picAnhKM34.TabIndex" type="System.Int32, mscorlib">
+    <value>236</value>
+  </data>
+  <data name="picAnhKM4.TabIndex" type="System.Int32, mscorlib">
+    <value>206</value>
+  </data>
+  <data name="&gt;&gt;picAnhKM7.Name" xml:space="preserve">
+    <value>picAnhKM7</value>
+  </data>
+  <data name="&gt;&gt;picAnhKM4.ZOrder" xml:space="preserve">
+    <value>40</value>
+  </data>
+  <data name="picAnhKM33.TabIndex" type="System.Int32, mscorlib">
+    <value>235</value>
+  </data>
+  <data name="picAnhKM13.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
+    <value>NoControl</value>
+  </data>
+  <data name="picAnhKM31.Location" type="System.Drawing.Point, System.Drawing">
+    <value>851, 485</value>
+  </data>
+  <data name="&gt;&gt;picAnhKM36.Type" xml:space="preserve">
+    <value>System.Windows.Forms.PictureBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;picAnhKM11.Parent" xml:space="preserve">
+    <value>panel1</value>
+  </data>
+  <data name="picAnhKM27.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
+    <value>NoControl</value>
+  </data>
+  <data name="picAnhKM30.TabIndex" type="System.Int32, mscorlib">
+    <value>232</value>
+  </data>
+  <data name="&gt;&gt;panel1.Parent" xml:space="preserve">
+    <value>$this</value>
+  </data>
+  <data name="picAnhKM17.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
+    <value>NoControl</value>
+  </data>
+  <data name="&gt;&gt;picAnhKM15.ZOrder" xml:space="preserve">
+    <value>25</value>
+  </data>
+  <data name="picAnhKM1.Size" type="System.Drawing.Size, System.Drawing">
+    <value>135, 145</value>
+  </data>
+  <data name="picAnhKM32.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
+    <value>NoControl</value>
+  </data>
+  <data name="picAnhKM26.Size" type="System.Drawing.Size, System.Drawing">
+    <value>135, 145</value>
+  </data>
+  <data name="&gt;&gt;panel1.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Panel, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;picAnhKM3.ZOrder" xml:space="preserve">
+    <value>39</value>
+  </data>
+  <data name="picAnhKM38.Size" type="System.Drawing.Size, System.Drawing">
+    <value>135, 145</value>
+  </data>
+  <data name="lblTieuDe.Size" type="System.Drawing.Size, System.Drawing">
+    <value>1135, 33</value>
+  </data>
+  <data name="picAnhKM8.Size" type="System.Drawing.Size, System.Drawing">
+    <value>135, 145</value>
+  </data>
+  <data name="&gt;&gt;picAnhKM15.Type" xml:space="preserve">
+    <value>System.Windows.Forms.PictureBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;picAnhKM24.ZOrder" xml:space="preserve">
+    <value>16</value>
+  </data>
+  <data name="picAnhKM3.SizeMode" type="System.Windows.Forms.PictureBoxSizeMode, System.Windows.Forms">
+    <value>StretchImage</value>
+  </data>
+  <data name="picAnhKM10.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
+    <value>NoControl</value>
+  </data>
+  <data name="picAnhKM9.TabIndex" type="System.Int32, mscorlib">
+    <value>211</value>
+  </data>
+  <data name="picAnhKM1.SizeMode" type="System.Windows.Forms.PictureBoxSizeMode, System.Windows.Forms">
+    <value>StretchImage</value>
+  </data>
+  <data name="picAnhKM1.TabIndex" type="System.Int32, mscorlib">
+    <value>202</value>
+  </data>
+  <data name="&gt;&gt;picAnhKM26.Type" xml:space="preserve">
+    <value>System.Windows.Forms.PictureBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="picAnhKM28.Location" type="System.Drawing.Point, System.Drawing">
+    <value>428, 485</value>
+  </data>
+  <data name="picAnhKM28.SizeMode" type="System.Windows.Forms.PictureBoxSizeMode, System.Windows.Forms">
+    <value>StretchImage</value>
+  </data>
+  <data name="picAnhKM29.TabIndex" type="System.Int32, mscorlib">
+    <value>231</value>
+  </data>
+  <data name="&gt;&gt;picAnhKM30.Parent" xml:space="preserve">
+    <value>panel1</value>
+  </data>
+  <data name="&gt;&gt;picAnhKM6.ZOrder" xml:space="preserve">
+    <value>36</value>
+  </data>
+  <data name="picAnhKM13.Location" type="System.Drawing.Point, System.Drawing">
+    <value>569, 183</value>
+  </data>
+  <data name="&gt;&gt;picAnhKM20.Parent" xml:space="preserve">
+    <value>panel1</value>
+  </data>
+  <data name="picAnhKM7.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
+    <value>NoControl</value>
+  </data>
+  <data name="picAnhKM6.Location" type="System.Drawing.Point, System.Drawing">
+    <value>710, 32</value>
+  </data>
+  <data name="&gt;&gt;picAnhKM9.Name" xml:space="preserve">
+    <value>picAnhKM9</value>
+  </data>
+  <data name="picAnhKM37.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
+    <value>NoControl</value>
+  </data>
+  <data name="picAnhKM21.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
+    <value>NoControl</value>
+  </data>
+  <data name="&gt;&gt;picAnhKM9.Parent" xml:space="preserve">
+    <value>panel1</value>
+  </data>
+  <data name="lblTieuDe.Font" type="System.Drawing.Font, System.Drawing">
+    <value>Arial, 9.75pt, style=Bold</value>
+  </data>
+  <data name="picAnhKM28.Size" type="System.Drawing.Size, System.Drawing">
+    <value>135, 145</value>
+  </data>
+  <data name="picAnhKM12.Size" type="System.Drawing.Size, System.Drawing">
+    <value>135, 145</value>
+  </data>
+  <data name="&gt;&gt;picAnhKM10.Name" xml:space="preserve">
+    <value>picAnhKM10</value>
+  </data>
+  <data name="picAnhKM20.Location" type="System.Drawing.Point, System.Drawing">
+    <value>428, 334</value>
+  </data>
+  <data name="&gt;&gt;picAnhKM34.ZOrder" xml:space="preserve">
+    <value>6</value>
+  </data>
+  <data name="picAnhKM15.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
+    <value>NoControl</value>
+  </data>
+  <data name="&gt;&gt;picAnhKM17.Parent" xml:space="preserve">
+    <value>panel1</value>
+  </data>
+  <data name="picAnhKM30.Size" type="System.Drawing.Size, System.Drawing">
+    <value>135, 145</value>
+  </data>
+  <data name="picAnhKM14.SizeMode" type="System.Windows.Forms.PictureBoxSizeMode, System.Windows.Forms">
+    <value>StretchImage</value>
+  </data>
+  <data name="&gt;&gt;picAnhKM37.Name" xml:space="preserve">
+    <value>picAnhKM37</value>
+  </data>
+  <data name="&gt;&gt;lblTieuDe.Name" xml:space="preserve">
+    <value>lblTieuDe</value>
+  </data>
+  <data name="picAnhKM4.SizeMode" type="System.Windows.Forms.PictureBoxSizeMode, System.Windows.Forms">
+    <value>StretchImage</value>
+  </data>
+  <data name="&gt;&gt;picAnhKM31.Parent" xml:space="preserve">
+    <value>panel1</value>
+  </data>
+  <data name="&gt;&gt;picAnhKM2.ZOrder" xml:space="preserve">
+    <value>37</value>
+  </data>
+  <data name="picAnhKM3.TabIndex" type="System.Int32, mscorlib">
+    <value>205</value>
+  </data>
+  <data name="&gt;&gt;picAnhKM18.Type" xml:space="preserve">
+    <value>System.Windows.Forms.PictureBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;picAnhKM21.Parent" xml:space="preserve">
+    <value>panel1</value>
+  </data>
+  <data name="&gt;&gt;picAnhKM36.Name" xml:space="preserve">
+    <value>picAnhKM36</value>
+  </data>
+  <data name="picAnhKM16.SizeMode" type="System.Windows.Forms.PictureBoxSizeMode, System.Windows.Forms">
+    <value>StretchImage</value>
+  </data>
+  <data name="picAnhKM6.Size" type="System.Drawing.Size, System.Drawing">
+    <value>135, 145</value>
+  </data>
+  <data name="picAnhKM1.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
+    <value>NoControl</value>
+  </data>
+  <data name="picAnhKM16.TabIndex" type="System.Int32, mscorlib">
+    <value>218</value>
+  </data>
+  <data name="picAnhKM38.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
+    <value>NoControl</value>
+  </data>
+  <data name="picAnhKM2.Size" type="System.Drawing.Size, System.Drawing">
+    <value>135, 145</value>
+  </data>
+  <data name="&gt;&gt;picAnhKM39.Type" xml:space="preserve">
+    <value>System.Windows.Forms.PictureBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="$this.StartPosition" type="System.Windows.Forms.FormStartPosition, System.Windows.Forms">
+    <value>CenterScreen</value>
+  </data>
+  <data name="picAnhKM7.Size" type="System.Drawing.Size, System.Drawing">
+    <value>135, 145</value>
+  </data>
+  <data name="&gt;&gt;label1.Name" xml:space="preserve">
+    <value>label1</value>
+  </data>
+  <data name="&gt;&gt;picAnhKM7.Parent" xml:space="preserve">
+    <value>panel1</value>
+  </data>
+  <data name="picAnhKM12.TabIndex" type="System.Int32, mscorlib">
+    <value>214</value>
+  </data>
+  <data name="&gt;&gt;picAnhKM40.Type" xml:space="preserve">
+    <value>System.Windows.Forms.PictureBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="picAnhKM15.Size" type="System.Drawing.Size, System.Drawing">
+    <value>135, 145</value>
+  </data>
+  <data name="&gt;&gt;lblTieuDe.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Label, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="lblTieuDe.Location" type="System.Drawing.Point, System.Drawing">
+    <value>0, 0</value>
+  </data>
+  <data name="&gt;&gt;panel1.ZOrder" xml:space="preserve">
+    <value>1</value>
+  </data>
+  <data name="label1.TextAlign" type="System.Drawing.ContentAlignment, System.Drawing">
+    <value>MiddleCenter</value>
+  </data>
+  <data name="&gt;&gt;picAnhKM39.Parent" xml:space="preserve">
+    <value>panel1</value>
+  </data>
+  <data name="picAnhKM20.Size" type="System.Drawing.Size, System.Drawing">
+    <value>135, 145</value>
+  </data>
+  <data name="&gt;&gt;picAnhKM32.Type" xml:space="preserve">
+    <value>System.Windows.Forms.PictureBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;picAnhKM4.Name" xml:space="preserve">
+    <value>picAnhKM4</value>
+  </data>
+  <data name="picAnhKM17.SizeMode" type="System.Windows.Forms.PictureBoxSizeMode, System.Windows.Forms">
+    <value>StretchImage</value>
+  </data>
+  <data name="&gt;&gt;picAnhKM27.Name" xml:space="preserve">
+    <value>picAnhKM27</value>
+  </data>
+  <data name="&gt;&gt;picAnhKM28.Parent" xml:space="preserve">
+    <value>panel1</value>
+  </data>
+  <data name="picAnhKM35.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
+    <value>NoControl</value>
+  </data>
+  <data name="picAnhKM24.SizeMode" type="System.Windows.Forms.PictureBoxSizeMode, System.Windows.Forms">
+    <value>StretchImage</value>
+  </data>
+  <data name="picAnhKM32.Size" type="System.Drawing.Size, System.Drawing">
+    <value>135, 145</value>
+  </data>
+  <data name="picAnhKM2.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
+    <value>NoControl</value>
+  </data>
+  <data name="&gt;&gt;picAnhKM7.Type" xml:space="preserve">
+    <value>System.Windows.Forms.PictureBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="picAnhKM35.Size" type="System.Drawing.Size, System.Drawing">
+    <value>135, 145</value>
+  </data>
+  <data name="picAnhKM38.TabIndex" type="System.Int32, mscorlib">
+    <value>240</value>
+  </data>
+  <data name="$this.AutoScaleDimensions" type="System.Drawing.SizeF, System.Drawing">
+    <value>7, 16</value>
+  </data>
+  <data name="&gt;&gt;picAnhKM22.ZOrder" xml:space="preserve">
+    <value>18</value>
+  </data>
+  <data name="&gt;&gt;picAnhKM26.ZOrder" xml:space="preserve">
+    <value>14</value>
+  </data>
+  <data name="picAnhKM40.SizeMode" type="System.Windows.Forms.PictureBoxSizeMode, System.Windows.Forms">
+    <value>StretchImage</value>
+  </data>
+  <data name="picAnhKM22.SizeMode" type="System.Windows.Forms.PictureBoxSizeMode, System.Windows.Forms">
+    <value>StretchImage</value>
+  </data>
+  <data name="&gt;&gt;lblTieuDe.ZOrder" xml:space="preserve">
+    <value>0</value>
+  </data>
+  <data name="picAnhKM27.Location" type="System.Drawing.Point, System.Drawing">
+    <value>287, 485</value>
+  </data>
+  <data name="&gt;&gt;picAnhKM11.Type" xml:space="preserve">
+    <value>System.Windows.Forms.PictureBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="picAnhKM18.Location" type="System.Drawing.Point, System.Drawing">
+    <value>146, 334</value>
+  </data>
+  <data name="picAnhKM19.SizeMode" type="System.Windows.Forms.PictureBoxSizeMode, System.Windows.Forms">
+    <value>StretchImage</value>
+  </data>
+  <data name="picAnhKM8.TabIndex" type="System.Int32, mscorlib">
+    <value>210</value>
+  </data>
+  <data name="&gt;&gt;$this.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Form, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;picAnhKM37.Parent" xml:space="preserve">
+    <value>panel1</value>
+  </data>
+  <data name="picAnhKM28.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
+    <value>NoControl</value>
+  </data>
+  <data name="&gt;&gt;picAnhKM27.Parent" xml:space="preserve">
+    <value>panel1</value>
+  </data>
+  <data name="picAnhKM14.Location" type="System.Drawing.Point, System.Drawing">
+    <value>710, 183</value>
+  </data>
+  <data name="&gt;&gt;picAnhKM10.ZOrder" xml:space="preserve">
+    <value>30</value>
+  </data>
+  <data name="picAnhKM32.SizeMode" type="System.Windows.Forms.PictureBoxSizeMode, System.Windows.Forms">
+    <value>StretchImage</value>
+  </data>
+  <data name="&gt;&gt;picAnhKM29.Type" xml:space="preserve">
+    <value>System.Windows.Forms.PictureBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="picAnhKM25.Size" type="System.Drawing.Size, System.Drawing">
+    <value>135, 145</value>
+  </data>
+  <data name="&gt;&gt;panel1.Name" xml:space="preserve">
+    <value>panel1</value>
+  </data>
+  <data name="picAnhKM26.TabIndex" type="System.Int32, mscorlib">
+    <value>228</value>
+  </data>
+  <data name="picAnhKM35.SizeMode" type="System.Windows.Forms.PictureBoxSizeMode, System.Windows.Forms">
+    <value>StretchImage</value>
+  </data>
+  <data name="&gt;&gt;picAnhKM28.ZOrder" xml:space="preserve">
+    <value>12</value>
+  </data>
+  <data name="picAnhKM10.Location" type="System.Drawing.Point, System.Drawing">
+    <value>146, 183</value>
+  </data>
+  <data name="&gt;&gt;picAnhKM11.Name" xml:space="preserve">
+    <value>picAnhKM11</value>
+  </data>
+  <data name="picAnhKM37.Size" type="System.Drawing.Size, System.Drawing">
+    <value>135, 145</value>
+  </data>
+  <data name="&gt;&gt;picAnhKM26.Name" xml:space="preserve">
+    <value>picAnhKM26</value>
+  </data>
+  <data name="picAnhKM22.TabIndex" type="System.Int32, mscorlib">
+    <value>224</value>
+  </data>
+  <data name="&gt;&gt;picAnhKM27.ZOrder" xml:space="preserve">
+    <value>13</value>
+  </data>
+  <data name="&gt;&gt;picAnhKM1.Parent" xml:space="preserve">
+    <value>panel1</value>
+  </data>
+  <data name="picAnhKM26.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
+    <value>NoControl</value>
+  </data>
+  <data name="picAnhKM5.Size" type="System.Drawing.Size, System.Drawing">
+    <value>135, 145</value>
+  </data>
+  <data name="&gt;&gt;picAnhKM8.Parent" xml:space="preserve">
+    <value>panel1</value>
+  </data>
+  <data name="picAnhKM35.TabIndex" type="System.Int32, mscorlib">
+    <value>237</value>
+  </data>
+  <data name="&gt;&gt;label1.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Label, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;picAnhKM36.ZOrder" xml:space="preserve">
+    <value>4</value>
+  </data>
+  <data name="&gt;&gt;picAnhKM29.ZOrder" xml:space="preserve">
+    <value>11</value>
+  </data>
+  <data name="lblTieuDe.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
+    <value>NoControl</value>
+  </data>
+  <metadata name="$this.Localizable" type="System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
+    <value>True</value>
+  </metadata>
+  <metadata name="$this.Language" type="System.Globalization.CultureInfo, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
+    <value>vi</value>
+  </metadata>
+</root>

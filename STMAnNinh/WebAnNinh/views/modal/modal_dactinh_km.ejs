@@ -1,0 +1,98 @@
+  <!-- Modal chi tiet -->
+  <div class="modal fade" id="modalDacTinhKM" role="dialog">
+    <div class="modal-dialog">
+
+      <!-- Modal content-->
+      <div class="modal-content">
+        <div class="modal-header">
+          <button type="button" class="close" data-dismiss="modal">&times;</button>
+          <h4 class="modal-title">ĐẶC TÍNH KHUÔN MẶT</h4>
+        </div>
+        <div class="modal-body">
+          <form role="form">
+
+            <div style="width:100%; margin: auto;">
+            			<div class="row letren">
+            					<div class="col-sm-4 lephai">Giới tính: </div>
+            				<div class="col-sm-8 letrai">
+            					<select class="dorong" name="slGioiTinh" id="slGioiTinh">
+            							<option value=0>Tất cả</option>
+            							<option value=1>Nam</option>
+            							<option value=2>Nữ</option>
+            				</select>
+            				</div>
+            			</div>
+                  <div class="row letren">
+                      <div class="col-sm-4 lephai">Tuổi: </div>
+                    <div class="col-sm-8 letrai">
+                      <select class="dorong" name="slTuoi" id="slTuoi">
+                          <option value=0>Tất cả</option>
+                          <option value=1>0-2</option>
+                          <option value=2>3-9</option>
+                          <option value=3>10-19</option>
+                          <option value=4>20-29</option>
+                          <option value=5>30-39</option>
+                          <option value=6>40-49</option>
+                          <option value=7>50-59</option>
+                          <option value=8>60-69</option>
+                          <option value=9>70-</option>
+                    </select>
+                    </div>
+                  </div>
+                  <div class="row letren">
+                    <div class="col-sm-4 lephai">Biểu cảm: </div>
+                    <div class="col-sm-8 letrai">
+                      <select class="dorong" name="slBieuCam" id="slBieuCam">
+                          <option value=0>Tất cả</option>
+                          <option value=1>Vui</option>
+                          <option value=2>Buồn</option>
+                          <option value=3>Tức giận</option>
+                          <option value=4>Ngạc nhiên</option>
+                    </select>
+                    </div>
+                  </div>
+                  <div class="row letren">
+                    <div class="col-sm-4 lephai">Khẩu trang: </div>
+                    <div class="col-sm-8 letrai">
+                      <select class="dorong" name="slKhauTrang" id="slKhauTrang">
+                          <option value=0>Tất cả</option>
+                          <option value=1>Có</option>
+                          <option value=2>Không</option>
+                    </select>
+                    </div>
+                  </div>
+                  <div class="row letren">
+                    <div class="col-sm-4 lephai">Râu ria: </div>
+                    <div class="col-sm-8 letrai">
+                      <select class="dorong" name="slRauRia" id="slRauRia">
+                          <option value=0>Tất cả</option>
+                          <option value=1>Có</option>
+                          <option value=2>Không</option>
+                    </select>
+                    </div>
+                  </div>
+                  <div class="row letren">
+                    <div class="col-sm-4 lephai">Đeo kính: </div>
+                    <div class="col-sm-8 letrai">
+                      <select class="dorong" name="slKinh" id="slKinh">
+                          <option value=0>Tất cả</option>
+                          <option value=1>Kính trắng</option>
+                          <option value=2>Kính râm</option>
+                          <option value=3>Kính trắng + râm</option>
+                          <option value=4>Không kính</option>
+                    </select>
+                    </div>
+                  </div>
+            </div>
+          </form>
+        </div>
+
+        <div class="modal-footer">
+          <div class="btn-group">
+            <button id="chonDacTinhKM" type="button" class="btn btn-primary" data-dismiss="modal">Chọn</button>
+            <button id="koChonDacTinhKM" type="button" class="btn btn-danger" data-dismiss="modal">Đóng</button>
+        </div>
+        </div>
+      </div>
+    </div>
+  </div>

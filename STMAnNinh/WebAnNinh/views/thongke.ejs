@@ -1,0 +1,93 @@
+<% include partials/header %>
+
+  <div class="container-fluid">
+
+    <div class="jumbotron text-center">
+      <h2>BÁO CÁO THỐNG KÊ</h2>
+      <!-- <p>Hệ thống GSGT thông minh bằng hình ảnh tại tỉnh Cà Mau</p> -->
+      <p>Hệ thống GSGT thông minh bằng hình ảnh</p>
+
+
+      <% include partials/panel_timkiem_thongke %>
+
+    </div>
+
+    <div class="row">
+      <div class="col-sm-12 col-md-12" style="background-color: #eeeeee;">
+
+        <table id="summaryTableTK" data-toggle="table" class="table-responsive">
+          <thead>
+            <tr>
+              <!-- header cua table -->
+              <th data-field="camera" data-align="center" data-width="15%">Camera</th>
+              <th data-field="gio0" data-align="center" data-width="3%">0 giờ</th>
+              <th data-field="gio1" data-align="center" data-width="3%">1 giờ</th>
+              <th data-field="gio2" data-align="center" data-width="3%">2 giờ</th>
+              <th data-field="gio3" data-align="center" data-width="3%">3 giờ</th>
+              <th data-field="gio4" data-align="center" data-width="3%">4 giờ</th>
+              <th data-field="gio5" data-align="center" data-width="3%">5 giờ</th>
+              <th data-field="gio6" data-align="center" data-width="3%">6 giờ</th>
+              <th data-field="gio7" data-align="center" data-width="3%">7 giờ</th>
+              <th data-field="gio8" data-align="center" data-width="3%">8 giờ</th>
+              <th data-field="gio9" data-align="center" data-width="3%">9 giờ</th>
+              <th data-field="gio10" data-align="center" data-width="3%">10 giờ</th>
+              <th data-field="gio11" data-align="center" data-width="3%">11 giờ</th>
+              <th data-field="gio12" data-align="center" data-width="3%">12 giờ</th>
+              <th data-field="gio13" data-align="center" data-width="3%">13 giờ</th>
+              <th data-field="gio14" data-align="center" data-width="3%">14 giờ</th>
+              <th data-field="gio15" data-align="center" data-width="3%">15 giờ</th>
+              <th data-field="gio16" data-align="center" data-width="3%">16 giờ</th>
+              <th data-field="gio17" data-align="center" data-width="3%">17 giờ</th>
+              <th data-field="gio18" data-align="center" data-width="3%">18 giờ</th>
+              <th data-field="gio19" data-align="center" data-width="3%">19 giờ</th>
+              <th data-field="gio20" data-align="center" data-width="3%">20 giờ</th>
+              <th data-field="gio21" data-align="center" data-width="3%">21 giờ</th>
+              <th data-field="gio22" data-align="center" data-width="3%">22 giờ</th>
+              <th data-field="gio23" data-align="center" data-width="3%">23 giờ</th>
+            </tr>
+          </thead>
+          <tbody>
+
+            <% if (tocdos != null) { -%>
+              <% tocdos.forEach(function(tocdo, index){ %>
+                <tr>
+                  <td><%=tocdo.diemgs%></td>
+                  <td><%=tocdo.gio0%></td>
+                  <td><%=tocdo.gio1%></td>
+                  <td><%=tocdo.gio2%></td>
+                  <td><%=tocdo.gio3%></td>
+                  <td><%=tocdo.gio4%></td>
+                  <td><%=tocdo.gio5%></td>
+                  <td><%=tocdo.gio6%></td>
+                  <td><%=tocdo.gio7%></td>
+                  <td><%=tocdo.gio8%></td>
+                  <td><%=tocdo.gio9%></td>
+                  <td><%=tocdo.gio10%></td>
+                  <td><%=tocdo.gio11%></td>
+                  <td><%=tocdo.gio12%></td>
+                  <td><%=tocdo.gio13%></td>
+                  <td><%=tocdo.gio14%></td>
+                  <td><%=tocdo.gio15%></td>
+                  <td><%=tocdo.gio16%></td>
+                  <td><%=tocdo.gio17%></td>
+                  <td><%=tocdo.gio18%></td>
+                  <td><%=tocdo.gio19%></td>
+                  <td><%=tocdo.gio20%></td>
+                  <td><%=tocdo.gio21%></td>
+                  <td><%=tocdo.gio22%></td>
+                  <td><%=tocdo.gio23%></td>
+                </tr>
+                <% }); %>
+                  <% } else { -%>
+
+                    <% } -%>
+
+          </tbody>
+        </table>
+      </div>
+
+      </div>
+
+  </div>
+
+  <% include partials/footer %>

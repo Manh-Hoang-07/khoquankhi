@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8">
+		<meta http-equiv="X-UA-Compatible" content="IE=edge">
+		<meta name="viewport" content="width=device-width, initial-scale=1">
+		<title>BAOCAOGIAOTHONG</title>
+		<link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.5/css/bootstrap.min.css">
+		<link rel="stylesheet" href="/stylesheets/landing.css">
+		<!-- <script src="https://cdnjs.cloudflare.com/ajax/libs/modernizr/2.8.3/modernizr.min.js" type="text/javascript" async></script> -->
+	</head>
+	<body>
+
+		<div id="landing-header">
+			<h2>Báo cáo</h2>
+			<h2>dữ liệu hệ thống camera</h2>
+			<h2>Huyện Duy Tiên</h2>
+
+			<!-- <a href="/campgrounds" class="btn btn-lg btn-default">Get Started</a> -->
+
+
+			<!-- <div class="container"> -->
+			<% if (currentUser.UserName == 'CATP PhatNong') { -%>
+
+				<div style="width:60%; margin: auto;padding-top:80px">
+				<!-- <a href="/dendo" class="btn btn-md btn-primary btn-block">Báo cáo đèn đỏ</a>
+				<a href="/dendocapnhat" class="btn btn-md btn-primary btn-block">Phạt nóng đèn đỏ</a> -->
+				<a href="/bienso" class="btn btn-md btn-primary btn-block">Biển số</a>
+				<a href="/dendo" class="btn btn-md btn-primary btn-block">Đèn đỏ</a>
+				<a href="/devach" class="btn btn-md btn-primary btn-block">Sai làn</a>
+				<a href="/dungdo" class="btn btn-md btn-primary btn-block">Dừng đỗ</a>
+				<a href="/retrai" class="btn btn-md btn-primary btn-block">Rẽ trái</a>
+				<a href="/mubaohiem" class="btn btn-md btn-primary btn-block">Mũ bảo hiểm</a>
+				<a href="/quasonguoi" class="btn btn-md btn-primary btn-block">Quá số người</a>
+			</div>
+			<% } else { -%>
+				<div style="width:60%; margin: auto;padding-top:80px">
+					<!-- <a href="/khuonmat" class="btn btn-md btn-primary btn-block">Khuôn mặt</a>
+					<a href="/bienso" class="btn btn-md btn-primary btn-block">Biển số</a>
+					<a href="/anninh" class="btn btn-md btn-primary btn-block">Cảnh báo an ninh</a>
+					<a href="/giaothong" class="btn btn-md btn-primary btn-block">Vi phạm giao thông</a>
+					<a href="/dendocapnhat" class="btn btn-md btn-primary btn-block">Phạt nóng giao thông</a> -->
+					<a href="/bienso" class="btn btn-md btn-primary btn-block">Biển số</a>
+					<a href="/dendo" class="btn btn-md btn-primary btn-block">Đèn đỏ</a>
+					<a href="/devach" class="btn btn-md btn-primary btn-block">Sai làn</a>
+					<a href="/dungdo" class="btn btn-md btn-primary btn-block">Dừng đỗ</a>
+					<a href="/retrai" class="btn btn-md btn-primary btn-block">Rẽ trái</a>
+					<a href="/mubaohiem" class="btn btn-md btn-primary btn-block">Mũ bảo hiểm</a>
+					<a href="/quasonguoi" class="btn btn-md btn-primary btn-block">Quá số người</a>
+				</div>
+				<% } -%>
+
+
+
+		</div>
+
+		<ul class="slideshow">
+			<li></li>
+			<li></li>
+			<li></li>
+			<li></li>
+		</ul>
+	</body>
+</html>

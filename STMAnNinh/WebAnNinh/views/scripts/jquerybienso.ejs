@@ -1,0 +1,666 @@
+<script type="text/javascript">
+  //set màu active cho chữ BCDenDo
+  $("#bs-nav-demo ul li").eq(0).addClass("active")
+  //dat chieu cao cua modal co ding
+  $(".modal-wide").on("show.bs.modal", function() {
+   var height = $(window).height() - 200;
+   $(this).find(".modal-body").css("max-height", height);
+  });
+
+  //kich hien anh
+  $('#modalChiTietBienSo').on('show.bs.modal', function(e) {
+    if (e.relatedTarget == undefined) {
+      if (currentToast.loiViPham == "BienSoCanhBao") {
+        $('#idthongtinchitiet').attr("hidden", false);
+
+        $('#idTieuDe').text("CẢNH BÁO BIỂN SỐ");
+        $('#idDacTinh').text("Đặc tính phương tiện");
+        $('#lblBienSo_modal').text("Biển số: " + currentToast.bienSo);
+        $('#lblThoiGian_modal').text(currentToast.thoiGian);
+        $('#lblViTri_modal').text(currentToast.viTri);
+        $('#lblLoaiXe_modal').text("Loại xe: " + currentToast.loaiXe);
+        $('#lblMauBien_modal').text("Màu biển: " + currentToast.mauBien);
+        $('#lblMauXe_modal').text("Màu xe: " + currentToast.mauXe);
+        $('#lblBienSoDen_modal').text("Cảnh báo: " + currentToast.bienSo);
+        $('#lblChuXe_modal').text("Chủ xe: " + currentToast.hoTenDoiTuong);
+        $('#lblDiaChi_modal').text("Biệt danh: " + currentToast.diaChiDoiTuong);
+        $('#lblGhiChu_modal').text("Vụ việc: " + currentToast.ghiChuDoiTuong);
+        $('#lblDonViCanCanhBao_modal').text(currentToast.donVi);
+        $('#lblDeltaTime_modal').text(currentToast.deltaTime);
+
+        $('#lblKhauTrang_modal').attr("hidden", true);
+        $('#lblRauRia_modal').attr("hidden", true);
+        $('#lblDeoKinh_modal').attr("hidden", true);
+        $('#anhKMDoiTuong_modal_trungkhop').attr("hidden", true);
+        $('#lblDiemDoiChieu_modal').attr("hidden", true);
+        $('#lblBienSoDen_modal').attr("hidden", false);
+        $('#lblChuXe_modal').attr("hidden", false);
+        $('#lblDiaChi_modal').attr("hidden", false);
+        $('#lblGhiChu_modal').attr("hidden", false);
+        $('#lblDonViCanCanhBao_modal_').attr("hidden", false);
+        $('#lblDonViCanCanhBao_modal').attr("hidden", false);
+
+        $('#xemVideo').attr("hidden", true);
+        $('#anhKMDoiTuong_modal').attr("src", currentToast.fileAnhBS);
+        $('#xemVideo').attr("src", currentToast.fileRec);
+
+         var xemAnh = $('#xemAnh');
+         var xemAnh2 = $('#xemAnh2');
+         var xemAnh3 = $('#xemAnh3');
+
+         $("#batzoom").removeClass("btn btn-warning")
+         $("#batzoom").removeClass("btn btn-primary")
+         $("#batzoom").addClass("btn btn-primary");
+
+         $("#xemAnh").attr("hidden", false);
+         $("#divZoomAnh").attr("hidden", true);
+         xemAnh.attr("src", currentToast.fileAnh);
+         xemAnh2.attr("src", currentToast.fileAnh);
+         xemAnh3.attr("src", currentToast.fileAnh);
+       }
+      else if (currentToast.loiViPham == "KhuonMatCanhBao") {
+        $('#idthongtinchitiet').attr("hidden", false);
+
+         $('#idTieuDe').text("CẢNH BÁO KHUÔN MẶT");
+         $('#idDacTinh').text("Đặc tính khuôn mặt");
+         $('#lblBienSo_modal').text("");
+         $('#lblThoiGian_modal').text(currentToast.thoiGian);
+         $('#lblViTri_modal').text(currentToast.viTri);
+         $('#anhKMDoiTuong_modal').attr("src", currentToast.fileAnhKM);
+
+         $('#lblLoaiXe_modal').text("Giới tính: " + currentToast.gioiTinh);
+         $('#lblMauBien_modal').text("Tuổi: " + currentToast.tuoi);
+         $('#lblMauXe_modal').text("Biểu cảm: " + currentToast.camXuc);
+         $('#lblKhauTrang_modal').text("Khẩu trang: " + currentToast.khauTrang);
+         $('#lblRauRia_modal').text("RauRia: " + currentToast.rauRia);
+         $('#lblDeoKinh_modal').text("Đeo kính: " + currentToast.deoKinh);
+
+         $('#anhKMDoiTuong_modal_trungkhop').attr("src", currentToast.fileAnhTrungKhop + "KM.jpg");
+
+         $('#lblBienSoDen_modal').text("Họ tên: " + currentToast.tenNhanVien);
+         $('#lblChuXe_modal').text("Năm sinh: " + currentToast.namSinh);
+         $('#lblDiaChi_modal').text("Biệt danh: " + currentToast.bietDanh);
+         $('#lblGhiChu_modal').text("Vụ việc: " + currentToast.vuViec);
+         $('#lblDiemDoiChieu_modal').text("Điểm: " + currentToast.diemDoiChieuHienThi);
+         $('#lblDonViCanCanhBao_modal').text(currentToast.donViCanCanhBao);
+         $('#lblDeltaTime_modal').text(currentToast.deltaTime);
+
+         $('#lblKhauTrang_modal').attr("hidden", false);
+         $('#lblRauRia_modal').attr("hidden", false);
+         $('#lblDeoKinh_modal').attr("hidden", false);
+         $('#anhKMDoiTuong_modal_trungkhop').attr("hidden", false);
+         $('#lblDiemDoiChieu_modal').attr("hidden", false);
+         $('#lblBienSoDen_modal').attr("hidden", false);
+         $('#lblChuXe_modal').attr("hidden", false);
+         $('#lblDiaChi_modal').attr("hidden", false);
+         $('#lblGhiChu_modal').attr("hidden", false);
+         $('#lblDonViCanCanhBao_modal_').attr("hidden", false);
+         $('#lblDonViCanCanhBao_modal').attr("hidden", false);
+
+         $('#xemVideo').attr("hidden", true);
+
+         $('#xemVideo').attr("src", currentToast.fileRec);
+
+          var xemAnh = $('#xemAnh');
+          var xemAnh2 = $('#xemAnh2');
+          var xemAnh3 = $('#xemAnh3');
+
+          $("#batzoom").removeClass("btn btn-warning")
+          $("#batzoom").removeClass("btn btn-primary")
+          $("#batzoom").addClass("btn btn-primary");
+
+          $("#xemAnh").attr("hidden", false);
+          $("#divZoomAnh").attr("hidden", true);
+          xemAnh.attr("src", currentToast.fileAnh);
+          xemAnh2.attr("src", currentToast.fileAnh);
+          xemAnh3.attr("src", currentToast.fileAnh);
+        }
+      // else if ((currentToast.loiViPham == 'DanhNhau') || (currentToast.loiViPham == 'VungCam') || (currentToast.loiViPham == 'DamDong') || (currentToast.loiViPham == 'VuKhi') || (currentToast.loiViPham == 'Nga') || (currentToast.loiViPham == 'KhoiChay') || (currentToast.loiViPham == 'CamChe') || (currentToast.loiViPham == 'TaiNan')) {
+      else {
+
+        if (currentToast.loiViPham == 'DanhNhau') {
+          $('#idTieuDe').text("Cảnh báo đánh nhau");
+          $('#idthongtinchitiet').attr("hidden", true);
+        }
+        else if (currentToast.loiViPham == 'VungCam') {
+          $('#idTieuDe').text("Xâm nhập vùng cấm");
+          $('#idthongtinchitiet').attr("hidden", false);
+        }
+        else if (currentToast.loiViPham == 'DamDong') {
+          $('#idTieuDe').text("Cảnh báo đám đông");
+          $('#idthongtinchitiet').attr("hidden", true);
+        }
+        else if (currentToast.loiViPham == 'VuKhi') {
+          $('#idTieuDe').text("Cảnh báo vũ khí");
+          $('#idthongtinchitiet').attr("hidden", false);
+        }
+        else if (currentToast.loiViPham == 'Nga') {
+          $('#idTieuDe').text("Cảnh báo ngã");
+          $('#idthongtinchitiet').attr("hidden", false);
+        }
+        else if (currentToast.loiViPham == 'KhoiChay') {
+          $('#idTieuDe').text("Cảnh báo khói cháy");
+          $('#idthongtinchitiet').attr("hidden", false);
+        }
+        else if (currentToast.loiViPham == 'CamChe') {
+          $('#idTieuDe').text("Cảnh báo cam che");
+          $('#idthongtinchitiet').attr("hidden", true);
+        }
+        else if (currentToast.loiViPham == 'TaiNan') {
+          $('#idTieuDe').text("Cảnh báo tai nạn");
+          $('#idthongtinchitiet').attr("hidden", false);
+        }
+
+        else if (currentToast.loiViPham == 'DenXanhDo') {
+          $('#idTieuDe').text("Vi phạm tín hiệu đèn giao thông");
+          $('#idthongtinchitiet').attr("hidden", false);
+        }
+        else if (currentToast.loiViPham == 'DuongCam') {
+          $('#idTieuDe').text("Vi phạm đường cấm");
+          $('#idthongtinchitiet').attr("hidden", false);
+        }
+        else if (currentToast.loiViPham == 'SaiLan') {
+          $('#idTieuDe').text("Vi phạm sai làn");
+          $('#idthongtinchitiet').attr("hidden", false);
+        }
+        else if (currentToast.loiViPham == 'NguocChieu') {
+          $('#idTieuDe').text("Vi phạm ngược chiều");
+          $('#idthongtinchitiet').attr("hidden", false);
+        }
+        else if (currentToast.loiViPham == 'DungDo') {
+          $('#idTieuDe').text("Vi phạm dừng đỗ");
+          $('#idthongtinchitiet').attr("hidden", false);
+        }
+        else if (currentToast.loiViPham == 'MuBaoHiem') {
+          $('#idTieuDe').text("Chạy xe không đội mũ bảo hiểm");
+          $('#idthongtinchitiet').attr("hidden", false);
+        }
+        else if (currentToast.loiViPham == 'QuaSoNguoi') {
+          $('#idTieuDe').text("Chạy xe chở từ 03 người trở lên");
+          $('#idthongtinchitiet').attr("hidden", false);
+        }
+        else if (currentToast.loiViPham == 'DeVach') {
+          $('#idTieuDe').text("Vi phạm vạch kẻ đường");
+          $('#idthongtinchitiet').attr("hidden", false);
+        }
+
+          $('#idDacTinh').text("Đặc tính cảnh báo");
+
+          $('#lblBienSo_modal').text("");
+          $('#lblThoiGian_modal').text(currentToast.thoiGian);
+          $('#lblViTri_modal').text(currentToast.viTri);
+
+          $('#lblLoaiXe_modal').text("Loại xe: " + currentToast.loaiXe);
+          $('#lblMauBien_modal').text("Màu biển: " + currentToast.mauBien);
+          $('#lblMauXe_modal').text("Màu xe: " + currentToast.mauXe);
+          $('#lblBienSoDen_modal').text("Cảnh báo: " + currentToast.bienSo);
+          $('#lblChuXe_modal').text("Chủ xe: " + currentToast.hoTenDoiTuong);
+          $('#lblDiaChi_modal').text("Biệt danh: " + currentToast.diaChiDoiTuong);
+          $('#lblGhiChu_modal').text("Vụ việc: " + currentToast.ghiChuDoiTuong);
+          $('#lblDonViCanCanhBao_modal').text(currentToast.donVi);
+          $('#lblDeltaTime_modal').text(currentToast.deltaTime);
+
+          $('#lblKhauTrang_modal').attr("hidden", true);
+          $('#lblRauRia_modal').attr("hidden", true);
+          $('#lblDeoKinh_modal').attr("hidden", true);
+          $('#anhKMDoiTuong_modal_trungkhop').attr("hidden", true);
+          $('#lblDiemDoiChieu_modal').attr("hidden", true);
+          $('#lblBienSoDen_modal').attr("hidden", true);
+          $('#lblChuXe_modal').attr("hidden", true);
+          $('#lblDiaChi_modal').attr("hidden", true);
+          $('#lblGhiChu_modal').attr("hidden", true);
+          $('#lblDonViCanCanhBao_modal_').attr("hidden", true);
+          $('#lblDonViCanCanhBao_modal').attr("hidden", true);
+
+          $('#xemVideo').attr("hidden", true);
+          $('#anhKMDoiTuong_modal').attr("src", currentToast.fileAnhAN);
+          $('#xemVideo').attr("src", currentToast.fileRec);
+
+           var xemAnh = $('#xemAnh');
+           var xemAnh2 = $('#xemAnh2');
+           var xemAnh3 = $('#xemAnh3');
+
+           $("#batzoom").removeClass("btn btn-warning")
+           $("#batzoom").removeClass("btn btn-primary")
+           $("#batzoom").addClass("btn btn-primary");
+
+           $("#xemAnh").attr("hidden", false);
+           $("#divZoomAnh").attr("hidden", true);
+           xemAnh.attr("src", currentToast.fileAnh);
+           xemAnh2.attr("src", currentToast.fileAnh);
+           xemAnh3.attr("src", currentToast.fileAnh);
+         }
+    }
+    else {
+      $('#idthongtinchitiet').attr("hidden", false);
+
+      $('#idTieuDe').text("THÔNG TIN BIỂN SỐ");
+
+      $('#idDacTinh').text("Đặc tính phương tiện");
+      $('#lblKhauTrang_modal').attr("hidden", true);
+      $('#lblRauRia_modal').attr("hidden", true);
+      $('#lblDeoKinh_modal').attr("hidden", true);
+      $('#anhKMDoiTuong_modal_trungkhop').attr("hidden", true);
+      $('#lblDiemDoiChieu_modal').attr("hidden", true);
+      $('#lblBienSoDen_modal').attr("hidden", true);
+      $('#lblChuXe_modal').attr("hidden", true);
+      $('#lblDiaChi_modal').attr("hidden", true);
+      $('#lblGhiChu_modal').attr("hidden", true);
+      $('#lblDonViCanCanhBao_modal_').attr("hidden", true);
+      $('#lblDonViCanCanhBao_modal').attr("hidden", true);
+
+      var tenbangsql = $(e.relatedTarget).data('tenbangsql');
+      var anhbs = $(e.relatedTarget).data('anhbs');
+      var anhbsonly = $(e.relatedTarget).data('anhbsonly');
+      var idevent = $(e.relatedTarget).data('idevent');
+      var ngaygio = $(e.relatedTarget).data('ngaygio');
+      var isDoiChieuThanhCong=$(e.relatedTarget).data('isdoichieuthanhcong');
+      // var canbokhaithac = "ADMIN";
+      // var canbokhaithac = $("#login li").eq(0).text().substring(10);
+
+      var datapost = {
+        isDoiChieuThanhCong: isDoiChieuThanhCong,
+        vehicleImagePath: anhbs,
+        tenbangsql: tenbangsql,
+        idevent: idevent,
+        canbokhaithac: "canbokhaithac",
+        ngaygio: ngaygio
+      }
+      $(e.currentTarget).find('#lblBienSo_modal').text("Biển số: " + $(e.relatedTarget).data('bienso'));
+      $(e.currentTarget).find('#lblThoiGian_modal').text($(e.relatedTarget).data('thoigian'));
+      $(e.currentTarget).find('#lblViTri_modal').text($(e.relatedTarget).data('vitri'));
+      $(e.currentTarget).find('#anhKMDoiTuong_modal').attr("src", anhbsonly);
+      $.post("/veTrenAnhBienSo", datapost, function(data, status) {
+        if (status == 'success') {
+
+          // alert("Data: " + data.gioiTinh + "\nStatus: " + status);
+          $(e.currentTarget).find('#lblLoaiXe_modal').text("Loại xe: " + data.loaiXe);
+          $(e.currentTarget).find('#lblMauBien_modal').text("Màu biển: " + data.mauBien);
+          $(e.currentTarget).find('#lblMauXe_modal').text("Màu xe: " + data.mauXe);
+
+          $(e.currentTarget).find('#lblKhauTrang_modal').text("Khẩu trang: " + data.khauTrang);
+          $(e.currentTarget).find('#lblRauRia_modal').text("Râu ria: " + data.rauRia);
+          $(e.currentTarget).find('#lblDeoKinh_modal').text("Đeo kính: " + data.deoKinh);
+
+          $(e.currentTarget).find('#lblBienSoDen_modal').text("Cảnh báo: " + $(e.relatedTarget).data('bienso'));
+          $(e.currentTarget).find('#lblChuXe_modal').text("Chủ xe: " + data.hoTenDoiTuong);
+          $(e.currentTarget).find('#lblDiaChi_modal').text("Biệt danh: " + data.diaChiDoiTuong);
+          $(e.currentTarget).find('#lblGhiChu_modal').text("Vụ việc: " + data.ghiChuDoiTuong);
+          $(e.currentTarget).find('#lblDonViCanCanhBao_modal').text(data.donVi);
+
+          $(e.currentTarget).find('#lblDeltaTime_modal').text(data.deltaTime);
+
+          $(e.currentTarget).find('#lblBienSoDen_modal').attr("hidden", !isDoiChieuThanhCong);
+          $(e.currentTarget).find('#lblChuXe_modal').attr("hidden", !isDoiChieuThanhCong);
+          $(e.currentTarget).find('#lblDiaChi_modal').attr("hidden", !isDoiChieuThanhCong);
+          $(e.currentTarget).find('#lblGhiChu_modal').attr("hidden", !isDoiChieuThanhCong);
+          $(e.currentTarget).find('#lblDonViCanCanhBao_modal_').attr("hidden", !isDoiChieuThanhCong);
+          $(e.currentTarget).find('#lblDonViCanCanhBao_modal').attr("hidden", !isDoiChieuThanhCong);
+
+          $(e.currentTarget).find('#xemVideo').attr("hidden", true);
+          $(e.currentTarget).find('#xemVideo').attr("src", data.fileRec);
+        }
+      });
+
+     var xemAnh = $(e.currentTarget).find('#xemAnh');
+     var xemAnh2 = $(e.currentTarget).find('#xemAnh2');
+     var xemAnh3 = $(e.currentTarget).find('#xemAnh3');
+
+     $("#batzoom").removeClass("btn btn-warning")
+     $("#batzoom").removeClass("btn btn-primary")
+     $("#batzoom").addClass("btn btn-primary");
+
+     $("#xemAnh").attr("hidden", false);
+     $("#divZoomAnh").attr("hidden", true);
+     xemAnh.attr("src", anhbs + ".VeHinhBS.jpg");
+     xemAnh2.attr("src", anhbs + ".VeHinhBS.jpg");
+     xemAnh3.attr("src", anhbs + ".VeHinhBS.jpg");
+    }
+  });
+
+  $('#modalChiTietBienSoMobile').on('show.bs.modal', function(e) {
+    if (e.relatedTarget == undefined) {
+      if (currentToast.loiViPham == "BienSoCanhBao") {
+        $('#idthongtinchitiet').attr("hidden", false);
+
+        $('#idTieuDe').text("CẢNH BÁO BIỂN SỐ");
+        $('#idDacTinh').text("Đặc tính phương tiện");
+        $('#lblBienSo_modal').text("Biển số: " + currentToast.bienSo);
+        $('#lblThoiGian_modal').text(currentToast.thoiGian);
+        $('#lblViTri_modal').text(currentToast.viTri);
+        $('#lblLoaiXe_modal').text("Loại xe: " + currentToast.loaiXe);
+        $('#lblMauBien_modal').text("Màu biển: " + currentToast.mauBien);
+        $('#lblMauXe_modal').text("Màu xe: " + currentToast.mauXe);
+        $('#lblBienSoDen_modal').text("Cảnh báo: " + currentToast.bienSo);
+        $('#lblChuXe_modal').text("Chủ xe: " + currentToast.hoTenDoiTuong);
+        $('#lblDiaChi_modal').text("Biệt danh: " + currentToast.diaChiDoiTuong);
+        $('#lblGhiChu_modal').text("Vụ việc: " + currentToast.ghiChuDoiTuong);
+        $('#lblDonViCanCanhBao_modal').text(currentToast.donVi);
+        $('#lblDeltaTime_modal').text(currentToast.deltaTime);
+
+        $('#lblKhauTrang_modal').attr("hidden", true);
+        $('#lblRauRia_modal').attr("hidden", true);
+        $('#lblDeoKinh_modal').attr("hidden", true);
+        $('#anhKMDoiTuong_modal_trungkhop').attr("hidden", true);
+        $('#lblDiemDoiChieu_modal').attr("hidden", true);
+        $('#lblBienSoDen_modal').attr("hidden", false);
+        $('#lblChuXe_modal').attr("hidden", false);
+        $('#lblDiaChi_modal').attr("hidden", false);
+        $('#lblGhiChu_modal').attr("hidden", false);
+        $('#lblDonViCanCanhBao_modal_').attr("hidden", false);
+        $('#lblDonViCanCanhBao_modal').attr("hidden", false);
+
+        $('#xemVideo').attr("hidden", true);
+        $('#anhKMDoiTuong_modal').attr("src", currentToast.fileAnhBS);
+        $('#xemVideo').attr("src", currentToast.fileRec);
+
+         var xemAnh = $('#xemAnh');
+         var xemAnh2 = $('#xemAnh2');
+         var xemAnh3 = $('#xemAnh3');
+
+         $("#batzoom").removeClass("btn btn-warning")
+         $("#batzoom").removeClass("btn btn-primary")
+         $("#batzoom").addClass("btn btn-primary");
+
+         $("#xemAnh").attr("hidden", false);
+         $("#divZoomAnh").attr("hidden", true);
+         xemAnh.attr("src", currentToast.fileAnh);
+         xemAnh2.attr("src", currentToast.fileAnh);
+         xemAnh3.attr("src", currentToast.fileAnh);
+       }
+      else {
+        if (currentToast.loiViPham == 'DanhNhau') {
+          $('#idTieuDe').text("Cảnh báo đánh nhau");
+          $('#idthongtinchitiet').attr("hidden", true);
+        }
+        else if (currentToast.loiViPham == 'VungCam') {
+          $('#idTieuDe').text("Xâm nhập vùng cấm");
+          $('#idthongtinchitiet').attr("hidden", false);
+        }
+        else if (currentToast.loiViPham == 'DamDong') {
+          $('#idTieuDe').text("Cảnh báo đám đông");
+          $('#idthongtinchitiet').attr("hidden", true);
+        }
+        else if (currentToast.loiViPham == 'VuKhi') {
+          $('#idTieuDe').text("Cảnh báo vũ khí");
+          $('#idthongtinchitiet').attr("hidden", false);
+        }
+        else if (currentToast.loiViPham == 'Nga') {
+          $('#idTieuDe').text("Cảnh báo ngã");
+          $('#idthongtinchitiet').attr("hidden", false);
+        }
+        else if (currentToast.loiViPham == 'KhoiChay') {
+          $('#idTieuDe').text("Cảnh báo khói cháy");
+          $('#idthongtinchitiet').attr("hidden", false);
+        }
+        else if (currentToast.loiViPham == 'CamChe') {
+          $('#idTieuDe').text("Cảnh báo cam che");
+          $('#idthongtinchitiet').attr("hidden", true);
+        }
+        else if (currentToast.loiViPham == 'TaiNan') {
+          $('#idTieuDe').text("Cảnh báo tai nạn");
+          $('#idthongtinchitiet').attr("hidden", false);
+        }
+
+        else if (currentToast.loiViPham == 'DenXanhDo') {
+          $('#idTieuDe').text("Vi phạm tín hiệu đèn giao thông");
+          $('#idthongtinchitiet').attr("hidden", false);
+        }
+        else if (currentToast.loiViPham == 'DuongCam') {
+          $('#idTieuDe').text("Vi phạm đường cấm");
+          $('#idthongtinchitiet').attr("hidden", false);
+        }
+        else if (currentToast.loiViPham == 'SaiLan') {
+          $('#idTieuDe').text("Vi phạm sai làn");
+          $('#idthongtinchitiet').attr("hidden", false);
+        }
+        else if (currentToast.loiViPham == 'NguocChieu') {
+          $('#idTieuDe').text("Vi phạm ngược chiều");
+          $('#idthongtinchitiet').attr("hidden", false);
+        }
+        else if (currentToast.loiViPham == 'DungDo') {
+          $('#idTieuDe').text("Vi phạm dừng đỗ");
+          $('#idthongtinchitiet').attr("hidden", false);
+        }
+        else if (currentToast.loiViPham == 'MuBaoHiem') {
+          $('#idTieuDe').text("Chạy xe không đội mũ bảo hiểm");
+          $('#idthongtinchitiet').attr("hidden", false);
+        }
+        else if (currentToast.loiViPham == 'QuaSoNguoi') {
+          $('#idTieuDe').text("Chạy xe chở từ 03 người trở lên");
+          $('#idthongtinchitiet').attr("hidden", false);
+        }
+        else if (currentToast.loiViPham == 'DeVach') {
+          $('#idTieuDe').text("Vi phạm vạch kẻ đường");
+          $('#idthongtinchitiet').attr("hidden", false);
+        }
+
+          $('#idDacTinh').text("Đặc tính cảnh báo");
+
+          $('#lblBienSo_modal').text("");
+          $('#lblThoiGian_modal').text(currentToast.thoiGian);
+          $('#lblViTri_modal').text(currentToast.viTri);
+
+          $('#lblLoaiXe_modal').text("Loại xe: " + currentToast.loaiXe);
+          $('#lblMauBien_modal').text("Màu biển: " + currentToast.mauBien);
+          $('#lblMauXe_modal').text("Màu xe: " + currentToast.mauXe);
+          $('#lblBienSoDen_modal').text("Cảnh báo: " + currentToast.bienSo);
+          $('#lblChuXe_modal').text("Chủ xe: " + currentToast.hoTenDoiTuong);
+          $('#lblDiaChi_modal').text("Biệt danh: " + currentToast.diaChiDoiTuong);
+          $('#lblGhiChu_modal').text("Vụ việc: " + currentToast.ghiChuDoiTuong);
+          $('#lblDonViCanCanhBao_modal').text(currentToast.donVi);
+          $('#lblDeltaTime_modal').text(currentToast.deltaTime);
+
+          $('#lblKhauTrang_modal').attr("hidden", true);
+          $('#lblRauRia_modal').attr("hidden", true);
+          $('#lblDeoKinh_modal').attr("hidden", true);
+          $('#anhKMDoiTuong_modal_trungkhop').attr("hidden", true);
+          $('#lblDiemDoiChieu_modal').attr("hidden", true);
+          $('#lblBienSoDen_modal').attr("hidden", true);
+          $('#lblChuXe_modal').attr("hidden", true);
+          $('#lblDiaChi_modal').attr("hidden", true);
+          $('#lblGhiChu_modal').attr("hidden", true);
+          $('#lblDonViCanCanhBao_modal_').attr("hidden", true);
+          $('#lblDonViCanCanhBao_modal').attr("hidden", true);
+
+          $('#xemVideo').attr("hidden", true);
+          $('#anhKMDoiTuong_modal').attr("src", currentToast.fileAnhAN);
+          $('#xemVideo').attr("src", currentToast.fileRec);
+
+           var xemAnh = $('#xemAnh');
+           var xemAnh2 = $('#xemAnh2');
+           var xemAnh3 = $('#xemAnh3');
+
+           $("#batzoom").removeClass("btn btn-warning")
+           $("#batzoom").removeClass("btn btn-primary")
+           $("#batzoom").addClass("btn btn-primary");
+
+           $("#xemAnh").attr("hidden", false);
+           $("#divZoomAnh").attr("hidden", true);
+           xemAnh.attr("src", currentToast.fileAnh);
+           xemAnh2.attr("src", currentToast.fileAnh);
+           xemAnh3.attr("src", currentToast.fileAnh);
+         }
+    }
+    else {
+      $('#idthongtinchitiet').attr("hidden", false);
+
+      $('#idTieuDe').text("THÔNG TIN BIỂN SỐ");
+
+      $('#idDacTinh').text("Đặc tính phương tiện");
+      $('#lblKhauTrang_modal').attr("hidden", true);
+      $('#lblRauRia_modal').attr("hidden", true);
+      $('#lblDeoKinh_modal').attr("hidden", true);
+      $('#anhKMDoiTuong_modal_trungkhop').attr("hidden", true);
+      $('#lblDiemDoiChieu_modal').attr("hidden", true);
+      $('#lblBienSoDen_modal').attr("hidden", true);
+      $('#lblChuXe_modal').attr("hidden", true);
+      $('#lblDiaChi_modal').attr("hidden", true);
+      $('#lblGhiChu_modal').attr("hidden", true);
+      $('#lblDonViCanCanhBao_modal_').attr("hidden", true);
+      $('#lblDonViCanCanhBao_modal').attr("hidden", true);
+
+      var tenbangsql = $(e.relatedTarget).data('tenbangsql');
+      var anhbs = $(e.relatedTarget).data('anhbs');
+      var anhbsonly = $(e.relatedTarget).data('anhbsonly');
+      var idevent = $(e.relatedTarget).data('idevent');
+      var ngaygio = $(e.relatedTarget).data('ngaygio');
+      var isDoiChieuThanhCong=$(e.relatedTarget).data('isdoichieuthanhcong');
+      // var canbokhaithac = "ADMIN";
+      // var canbokhaithac = $("#login li").eq(0).text().substring(10);
+
+      var datapost = {
+        isDoiChieuThanhCong: isDoiChieuThanhCong,
+        vehicleImagePath: anhbs,
+        tenbangsql: tenbangsql,
+        idevent: idevent,
+        canbokhaithac: "canbokhaithac",
+        ngaygio: ngaygio
+      }
+      $(e.currentTarget).find('#lblBienSo_modal').text("Biển số: " + $(e.relatedTarget).data('bienso'));
+      $(e.currentTarget).find('#lblThoiGian_modal').text($(e.relatedTarget).data('thoigian'));
+      $(e.currentTarget).find('#lblViTri_modal').text($(e.relatedTarget).data('vitri'));
+      $(e.currentTarget).find('#anhKMDoiTuong_modal').attr("src", anhbsonly);
+      $.post("/veTrenAnhBienSo", datapost, function(data, status) {
+        if (status == 'success') {
+
+          // alert("Data: " + data.gioiTinh + "\nStatus: " + status);
+          $(e.currentTarget).find('#lblLoaiXe_modal').text("Loại xe: " + data.loaiXe);
+          $(e.currentTarget).find('#lblMauBien_modal').text("Màu biển: " + data.mauBien);
+          $(e.currentTarget).find('#lblMauXe_modal').text("Màu xe: " + data.mauXe);
+
+          $(e.currentTarget).find('#lblKhauTrang_modal').text("Khẩu trang: " + data.khauTrang);
+          $(e.currentTarget).find('#lblRauRia_modal').text("Râu ria: " + data.rauRia);
+          $(e.currentTarget).find('#lblDeoKinh_modal').text("Đeo kính: " + data.deoKinh);
+
+          $(e.currentTarget).find('#lblBienSoDen_modal').text("Cảnh báo: " + $(e.relatedTarget).data('bienso'));
+          $(e.currentTarget).find('#lblChuXe_modal').text("Chủ xe: " + data.hoTenDoiTuong);
+          $(e.currentTarget).find('#lblDiaChi_modal').text("Biệt danh: " + data.diaChiDoiTuong);
+          $(e.currentTarget).find('#lblGhiChu_modal').text("Vụ việc: " + data.ghiChuDoiTuong);
+          $(e.currentTarget).find('#lblDonViCanCanhBao_modal').text(data.donVi);
+
+          $(e.currentTarget).find('#lblDeltaTime_modal').text(data.deltaTime);
+
+          $(e.currentTarget).find('#lblBienSoDen_modal').attr("hidden", !isDoiChieuThanhCong);
+          $(e.currentTarget).find('#lblChuXe_modal').attr("hidden", !isDoiChieuThanhCong);
+          $(e.currentTarget).find('#lblDiaChi_modal').attr("hidden", !isDoiChieuThanhCong);
+          $(e.currentTarget).find('#lblGhiChu_modal').attr("hidden", !isDoiChieuThanhCong);
+          $(e.currentTarget).find('#lblDonViCanCanhBao_modal_').attr("hidden", !isDoiChieuThanhCong);
+          $(e.currentTarget).find('#lblDonViCanCanhBao_modal').attr("hidden", !isDoiChieuThanhCong);
+
+          $(e.currentTarget).find('#xemVideo').attr("hidden", true);
+          $(e.currentTarget).find('#xemVideo').attr("src", data.fileRec);
+        }
+      });
+
+     var xemAnh = $(e.currentTarget).find('#xemAnh');
+     var xemAnh2 = $(e.currentTarget).find('#xemAnh2');
+     var xemAnh3 = $(e.currentTarget).find('#xemAnh3');
+
+     $("#batzoom").removeClass("btn btn-warning")
+     $("#batzoom").removeClass("btn btn-primary")
+     $("#batzoom").addClass("btn btn-primary");
+
+     $("#xemAnh").attr("hidden", false);
+     $("#divZoomAnh").attr("hidden", true);
+     xemAnh.attr("src", anhbs + ".VeHinh.jpg");
+     xemAnh2.attr("src", anhbs + ".VeHinh.jpg");
+     xemAnh3.attr("src", anhbs + ".VeHinh.jpg");
+    }
+  });
+
+
+  //kich sua bien so
+  $('#modalSuaBienSo').on('show.bs.modal', function(e) {
+   var tenbangsql = $(e.relatedTarget).data('tenbangsql');
+   var idevent = $(e.relatedTarget).data('idevent');
+   var idbienso = $(e.relatedTarget).data('idbienso');
+   var anhbsOnly = $(e.relatedTarget).data('anhbs') + ".jpg";
+
+   $(e.currentTarget).find('input[name="tenbangsql"]').val(tenbangsql);
+   $(e.currentTarget).find('input[name="idevent"]').val(idevent);
+   $(e.currentTarget).find('input[name="sotrang"]').val(<%=currentPage%>);
+   $(e.currentTarget).find('input[name="idbienso"]').val(idbienso);
+   $('#anhBienSoOnly').attr('src',anhbsOnly);
+
+  });
+  //ham kich luu sua bien so
+  $("#btnLuuSuaBienSo").on("click", function(event) {
+   var biensomoi = $("#biensomoi").val().toUpperCase();
+   var tenbangsql = $('input[name="tenbangsql"]').val();
+   var idevent = $('input[name="idevent"]').val();
+   // var sotrang = $('input[name="sotrang"]').val();
+   $("#modalSuaBienSo").modal("hide");
+
+   var datapost = {
+     biensomoi: biensomoi,
+     tenbangsql: tenbangsql,
+     idevent: idevent
+   }
+
+   $.post("/suabienso", datapost, function(data, status) {
+     //alert("Data: " + data + "\nStatus: " + status);
+     if (data == 'ok') {
+       var idbienso = $('input[name="idbienso"]').val();
+       //alert(idbienso);
+       $(document.getElementById(idbienso)).text(biensomoi);
+     }
+   });
+  });
+
+
+  //ham kich phan trang
+  $("ul").on("click", "li", function(event) {
+   if (this.id != 'trang...') {
+     if (this.id == 'trangdau')
+       $("input[name='page']").val(1);
+     else if (this.id == 'trangcuoi')
+       $("input[name='page']").val(<%=pageCount%>);
+     else
+       $("input[name='page']").val($(this).text());
+
+     if ($(this).attr('class') == undefined)
+     {
+        $("#timkiem2").click();
+       // var loaitimkiem = $("input[name='loaitimkiem']").val();
+       // if (loaitimkiem == 1)
+       //   $("#timkiem2").click();
+       // else
+       //   $("#timkiem1").click();
+     }
+   }
+  });
+
+  $(document).ready(function () {
+      var table = $('#tableDSDoiTuong').DataTable();
+
+      $('#tableDSDoiTuong tbody').on('click', 'tr', function () {
+
+          if ($(this).hasClass('selected')) {
+              $(this).removeClass('selected');
+          } else {
+                    table.$('tr.selected').removeClass('selected');
+              $(this).addClass('selected');
+          }
+
+          $("#lblIDDoiTuong").text(table.rows('.selected').data()[0][6]);
+          $("#lblTenDoiTuong").text(table.rows('.selected').data()[0][1]);
+      });
+  });
+
+  $("#chonDoiTuongBS").click(function() {
+    var lblIDDoiTuong = $('#lblIDDoiTuong').text();
+    var lblTenDoiTuong = $('#lblTenDoiTuong').text();
+
+    var thongTinDoiTuong = "";
+
+    if(lblIDDoiTuong > -1){
+      thongTinDoiTuong = lblTenDoiTuong + "; ID-" + lblIDDoiTuong;
+      $('#biensocanhbao').val(thongTinDoiTuong);
+    }
+  });
+  $("#koChonDoiTuongBS").click(function() {
+    $('#biensocanhbao').val("");
+  });
+
+</script>

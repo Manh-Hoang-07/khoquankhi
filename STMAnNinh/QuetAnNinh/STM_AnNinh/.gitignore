@@ -1,0 +1,10 @@
+References/FFmpeg
+Setup
+**/*.pdb
+**/*.xml
+.vs/
+.cr/
+FaceRecognition/bin
+packages
+*.nrproj
+Prerequisites

@@ -1,0 +1,96 @@
+# ============================================================
+# KhoQuanKhi_2024 - repository-wide ignore rules
+# This repository contains multiple Visual Studio/.NET projects
+# and one Node.js project. Keep rules path/type specific so that
+# proprietary runtime libraries under Reference(s) remain tracked.
+# ============================================================
+
+# Operating system files
+.DS_Store
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+._*
+
+# Visual Studio / .NET user-specific files
+**/.vs/
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+*.rsuser
+*.VC.db
+*.VC.VC.opendb
+
+# .NET build outputs and intermediate files
+**/[Bb]in/
+**/[Oo]bj/
+**/TestResults/
+**/BenchmarkDotNet.Artifacts/
+artifacts/
+*.cache
+*.ilk
+*.iobj
+*.ipdb
+*.pch
+*.pdb
+*.pgc
+*.pgd
+*.rsp
+*.tlog
+*.tlh
+*.tmp_proj
+
+# NuGet package caches (packages.config files remain tracked)
+**/[Pp]ackages/
+*.nupkg
+*.snupkg
+
+# Node.js dependencies and generated diagnostics
+**/node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+.npm/
+.yarn/cache/
+.eslintcache
+coverage/
+.nyc_output/
+
+# JetBrains IDE metadata
+**/.idea/
+*.sln.iml
+
+# Logs, temporary files and local backups
+*.log
+*.tmp
+*.temp
+*.bak
+*.old
+*.orig
+*.rej
+*~
+~$*
+
+# Local environment files and private keys
+.env
+.env.*
+!.env.example
+!.env.template
+*.key
+*.pfx
+*.p12
+
+# SQL Server local database data/log files
+*.mdf
+*.ldf
+*.ndf
+
+# Large third-party installers; download/install locally instead
+/STMAnNinh/File_setup/MICROSOFT_SQL_SERVER_2022_ENTERPRISE_EDITION.iso
+/STMAnNinh/File_setup/SSMS-Setup-ENU.exe
+
+# Large native ML runtime duplicated across projects/build outputs
+**/mklml.dll

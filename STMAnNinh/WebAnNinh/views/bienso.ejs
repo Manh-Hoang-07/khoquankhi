@@ -1,0 +1,130 @@
+<% include partials/header %>
+
+  <div class="container-fluid">
+
+    <div class="jumbotron text-center">
+      <h2>BÁO CÁO BIỂN SỐ</h2>
+      <p>Xưởng SCTH</p>
+
+      <% include partials/panel_timkiem_bienso %>
+
+    </div>
+
+    <div class="row">
+      <% if (biensos != null) { -%>
+        <% biensos.forEach(function(bienso, index){ %>
+          <div class="col-lg-2 col-sm-4">
+            <div class="thumbnail">
+              <!-- <h1> <%=bienso.index%></h1> -->
+              <div class="text-center">
+                <% if (bienso.IsDoiChieuThanhCong == true) { %>
+                  <button class="btn btn-default btn-xs" type="button" data-isdoichieuthanhcong="<%=bienso.IsDoiChieuThanhCong%>" data-ngaygio="<%=bienso.EventDateTimeRec%>" data-thoigian="<%=bienso.EventDateTime%>" data-vitri="<%=bienso.TenCam%>" data-bienso="<%=bienso.PlateNumber%>" data-tenbangsql="<%=bienso.Tenbangsql%>" data-idevent="<%=bienso.ID%>" data-anhbs="<%=bienso.FileAnhGoc%>" data-anhbsonly="<%=bienso.VehicleImagePath%>.jpg" data-video="<%=bienso.VehicleImagePath%>" data-toggle="modal" data-target="#modalChiTietBienSo">
+                    <i class="glyphicon glyphicon-alert" style="color:red"></i>
+                  </button>
+                  <label id="lblBienSo<%=index%>" style="color:red"><%=bienso.PlateNumber%></label>
+                  <% } else { -%>
+                      <label id="lblBienSo<%=index%>"><%=bienso.PlateNumber%></label>
+                    <% } -%>
+              </div>
+
+              <img src=<%=bienso.VehicleImagePath%>.jpg style="height:120px" data-isdoichieuthanhcong="<%=bienso.IsDoiChieuThanhCong%>" data-ngaygio="<%=bienso.EventDateTimeRec%>" data-thoigian="<%=bienso.EventDateTime%>" data-vitri="<%=bienso.TenCam%>" data-bienso="<%=bienso.PlateNumber%>" data-tenbangsql="<%=bienso.Tenbangsql%>" data-idevent="<%=bienso.ID%>" data-anhbs="<%=bienso.FileAnhGoc%>" data-anhbsonly="<%=bienso.VehicleImagePath%>.jpg" data-video="<%=bienso.VehicleImagePath%>" data-toggle="modal" data-target="#modalChiTietBienSo">
+              <div class="caption">
+                <div class="row text-center">
+                  <!-- <label id="lblBienSo<%=index%>">BS: <%=bienso.PlateNumber%></label> -->
+                    <% if (currentUser.UserName == "Supervisor") { %>
+                  <button class="btn btn-default btn-xs" type="button" data-tenbangsql="<%=bienso.Tenbangsql%>" data-idevent="<%=bienso.ID%>" data-ngaygio="<%=bienso.EventDateTimeRec%>" data-thoigian="<%=bienso.EventDateTime%>" data-vitri="<%=bienso.TenCam%>" data-anhbs="<%=bienso.VehicleImagePath%>" data-toggle="modal" data-target="#modalSuaBienSo" data-idbienso="lblBienSo<%=index%>">
+                    <i class="glyphicon glyphicon-pencil"></i>
+                  </button>
+                    <% } -%>
+                  <button type="button" class="btn btn-info btn-xs" data-isdoichieuthanhcong="<%=bienso.IsDoiChieuThanhCong%>" data-ngaygio="<%=bienso.EventDateTimeRec%>" data-thoigian="<%=bienso.EventDateTime%>" data-vitri="<%=bienso.TenCam%>" data-bienso="<%=bienso.PlateNumber%>" data-tenbangsql="<%=bienso.Tenbangsql%>" data-idevent="<%=bienso.ID%>" data-anhbs="<%=bienso.FileAnhGoc%>" data-anhbsonly="<%=bienso.VehicleImagePath%>.jpg" data-video="<%=bienso.VehicleImagePath%>" data-toggle="modal"
+                    data-target="#modalChiTietBienSo">Chi tiết</button>
+                </div>
+                <div>
+                  <label><%=bienso.EventDateTime%></label>
+                </div>
+                <div>
+                  <label><%=bienso.TenCam%></label>
+                </div>
+              </div>
+            </div>
+          </div>
+          <% }); %>
+            <% } else { -%>
+
+              <% } -%>
+
+    </div>
+    <!-- Pagging -->
+    <div>
+      <% if (pageCount > 1) { %>
+        <ul class="pagination pagination-lg text-center">
+          <% if (currentPage > 1) { %>
+            <li id="trangdau"><a>&laquo;</a></li>
+          <% } %>
+              <% var i = 1;
+	            if (currentPage > 5) {
+	                i = +currentPage - 4;
+	            } %>
+              <% if (i !== 1) { %>
+                <li class="disabled"><a href="#">...</a></li>
+              <% } %>
+              <% for (i; i<=pageCount; i++) { %>
+                  <% if (currentPage == i) { %>
+                    <li class="active"><span><%= i %> <span class="sr-only">(current)</span></span>
+                    </li>
+                    <% } else { %>
+                      <li>
+                        <a><%= i %></a>
+                      </li>
+                      <% } %>
+                  <% if (i == (+currentPage + 4)) { %>
+                    <li class="disabled" id="trang..."><a>...</a></li>
+                    <% break; } %>
+              <% } %>
+              <% if (currentPage != pageCount) { %>
+                    <li id="trangcuoi"><a>&raquo;</a></li>
+              <% } %>
+        </ul>
+        <% } %>
+    </div>
+
+    <!-- Modal chi tiet -->
+    <% include modal/modal_chitiet_bs %>
+    <!-- Modal chi tiet -->
+    <% include modal/modal_suabienso %>
+    <% include modal/modal_doituong_bs %>
+    <!-- function jquery -->
+    <% include scripts/jquerybienso %>
+
+    <script type="text/javascript">
+      var isIPNoiMang = <%-JSON.stringify(isIPNoiMang)%>;
+      var ipKhuonMat = <%-JSON.stringify(ipKhuonMat)%>;
+      var ipAnNinh = <%-JSON.stringify(ipAnNinh)%>;
+      var ipDenDo = <%-JSON.stringify(ipDenDo)%>;
+      var ipBienSo = <%-JSON.stringify(ipBienSo)%>;
+
+      function MoThongBao(){
+        $('#modalChiTietBienSo').modal('show');
+      }
+    </script>
+
+    <script src="/node_modules/sweetalert2/dist/sweetalert2.all.min.js"></script>
+    <!-- <script src="/bower_components/jquery.js"></script> -->
+    <script src="/bower_components/jquery.bridget.js"></script>
+    <script src="/bower_components/jquery.mousewheel.js"></script>
+    <script src="/bower_components/jquery.event.drag.js"></script>
+    <script src="/bower_components/screenfull.js"></script>
+    <script src="/bower_components/gajs.js"></script>
+    <script src="/bower_components/hammer.js"></script>
+    <script src="/bower_components/PreventGhostClick.js"></script>
+
+
+    <script src="/node_modules/magnificent/src/js/mag-analytics.js"></script>
+    <script src="/node_modules/magnificent/src/js/mag.js"></script>
+    <script src="/node_modules/magnificent/src/js/mag-jquery.js"></script>
+    <script src="/node_modules/magnificent/src/js/mag-control.js"></script>
+    <script src="/views/scripts/indexZoomAnh.js"></script>
+
+    <% include scripts/jqueryNotification %>
+
+    <% include partials/footer %>

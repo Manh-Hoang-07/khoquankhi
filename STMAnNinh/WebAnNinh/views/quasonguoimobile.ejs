@@ -1,0 +1,97 @@
+<% include partials/headerPhatNongmobile %>
+
+  <div class="container-fluid">
+
+    <div class="jumbotron text-center">
+      <h3>BÁO CÁO QUÁ SỐ NGƯỜI</h3>
+      <!-- <p>Hệ thống GSGT thông minh bằng hình ảnh tại tỉnh Duy Tiên</p> -->
+
+      <% include partials/panel_timkiem_quasonguoimobile %>
+
+    </div>
+
+    <div class="row">
+      <% if (quasonguois != null) { -%>
+        <% quasonguois.forEach(function(quasonguoi, index){ %>
+          <div class="col-lg-6 col-md-12 col-sm-12">
+            <div class="thumbnail">
+              <h1> <%=quasonguoi.index%></h1>
+              <img src=<%=quasonguoi.VehicleImagePath%> data-tenbangsql="<%=quasonguoi.Tenbangsql%>" data-idevent="<%=quasonguoi.ID%>" data-anhbs="<%=quasonguoi.VehicleImagePath%>" data-anhtc="<%=quasonguoi.PanoramaImagePath%>" data-video="<%=quasonguoi.RecordingPath%>" data-toggle="modal" data-target="#modalChiTiet">
+              <div class="caption">
+                <!-- Left-aligned media object -->
+                <div class="media">
+                  <div class="media-left">
+                    <img src=<%=quasonguoi.VehicleImagePath%>.jpg class="media-object" height="70px" width="100px" data-tenbangsql="<%=quasonguoi.Tenbangsql%>" data-idevent="<%=quasonguoi.ID%>" data-anhbs="<%=quasonguoi.VehicleImagePath%>" data-anhtc="<%=quasonguoi.PanoramaImagePath%>" data-video="<%=quasonguoi.RecordingPath%>" data-toggle="modal" data-target="#modalChiTiet">
+                  </div>
+                  <div class="media-body">
+
+                      <label id="lblBienSo<%=index%>">Biển số: <%=quasonguoi.PlateNumber%></label>
+                      <button class="btn btn-default btn-xs" type="button" data-tenbangsql="<%=quasonguoi.Tenbangsql%>" data-idevent="<%=quasonguoi.ID%>" data-anhbs="<%=quasonguoi.VehicleImagePath%>" data-toggle="modal" data-target="#modalSuaBienSo" data-idbienso="lblBienSo<%=index%>">
+                        <i class="glyphicon glyphicon-pencil"></i>
+                      </button>
+                      <!--
+                      <button id="btnPhatNong" class="btn btn-warning btn-xs" type="button" data-tenbangsql="<%=quasonguoi.Tenbangsql%>" data-idevent="<%=quasonguoi.ID%>" data-anhbs="<%=quasonguoi.VehicleImagePath%>" data-toggle="modal" data-target="#modalXacNhanPhatNong">
+                      Phạt nóng</button>
+                       -->
+
+                      <button type="button" class="btn btn-info btn-xs" data-tenbangsql="<%=quasonguoi.Tenbangsql%>" data-idevent="<%=quasonguoi.ID%>" data-anhbs="<%=quasonguoi.VehicleImagePath%>" data-anhtc="<%=quasonguoi.PanoramaImagePath%>" data-video="<%=quasonguoi.RecordingPath%>" data-toggle="modal"
+                        data-target="#modalChiTiet">Chi tiết</button>
+                    <br>
+                    <label>Thời gian: <%=quasonguoi.EventDateTime%></label>
+                    <br>
+                    <label>Vị trí: <%=quasonguoi.DiemGiamSat%></label>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <% }); %>
+            <% } else { -%>
+
+              <% } -%>
+
+    </div>
+    <!-- Pagging -->
+    <div>
+      <% if (pageCount > 1) { %>
+        <ul class="pagination pagination-lg text-center">
+          <% if (currentPage > 1) { %>
+            <li id="trangdau"><a>&laquo;</a></li>
+          <% } %>
+              <% var i = 1;
+	            if (currentPage > 5) {
+	                i = +currentPage - 4;
+	            } %>
+              <% if (i !== 1) { %>
+                <li class="disabled"><a href="#">...</a></li>
+              <% } %>
+              <% for (i; i<=pageCount; i++) { %>
+                  <% if (currentPage == i) { %>
+                    <li class="active"><span><%= i %> <span class="sr-only">(current)</span></span>
+                    </li>
+                    <% } else { %>
+                      <li>
+                        <a><%= i %></a>
+                      </li>
+                      <% } %>
+                  <% if (i == (+currentPage + 4)) { %>
+                    <li class="disabled" id="trang..."><a>...</a></li>
+                    <% break; } %>
+              <% } %>
+              <% if (currentPage != pageCount) { %>
+                    <li id="trangcuoi"><a>&raquo;</a></li>
+              <% } %>
+        </ul>
+        <% } %>
+    </div>
+
+    <!-- Modal chi tiet -->
+    <% include modal/modal_chitiet %>
+    <!-- Modal chi tiet -->
+    <% include modal/modal_suabienso %>
+    <% include modal/modal_xacnhanphatnong %>
+    <% include modal/modal_thongbao %>
+    <!-- function jquery -->
+    <% include scripts/jqueryquasonguoi %>
+
+    <% include partials/footer %>

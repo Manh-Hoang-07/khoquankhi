@@ -1,0 +1,144 @@
+<form>
+	<div class="input-group" style="width:90%; margin: auto;">
+	<div class="input-group-btn">
+    <button type="button" class="btn btn-info" data-toggle="collapse" data-target="#paneltimkiem">Điều kiện tìm kiếm</button>
+
+	</div>
+
+	<input id="lblThongTin" name="lblThongTin" type="text" class="form-control" readonly placeholder="Thông tin báo cáo khuôn mặt" value="<%=reqbody.lblThongTin%>">
+
+	</div>
+</form>
+
+
+<div id="paneltimkiem" class="collapse" style="width:90%; margin: auto; border: 1px solid black;">
+	<form class="form-horizontal" role="form" action="/khuonmat" method="post">
+        <div class="row letren">
+            <div class="lephaitk">Từ ngày: </div>
+		        <div class="letraitk">
+		        	<input type="date" id="datefrom" name="datefrom" value="<%=reqbody.datefrom%>">
+							<input hidden type="time" id="timefrom" name="timefrom" step="1" value="<%=reqbody.timefrom%>">
+		        </div>
+        </div>
+
+        <div class="row letren">
+            <div class="lephaitk">Đến ngày: </div>
+		        <div class="letraitk">
+		        	<input type="date" id="dateto" name="dateto" value="<%=reqbody.dateto%>">
+							<input hidden type="time" id="timeto" name="timeto" step="1" value="<%=reqbody.timeto%>">
+		        </div>
+        </div>
+
+		<div class="row letren">
+        <div class="lephaitk">Vị trí: </div>
+        <div class="letraitk">
+        	<select class="dorong" name="sldiemgiamsat" id="sldiemgiamsat">
+        		<option value="-1">Tất cả</option>
+        		<% if (diemGSs != null) { -%>
+        			<% diemGSs.forEach(function(diemGS){ %>
+        			<% if (reqbody.sldiemgiamsat == diemGS.MaSoDiemGS) { -%>
+        				<option selected="true" value="<%=diemGS.MaSoDiemGS%>"><%=diemGS.MoTaDiemGS%></option>
+        			<% } else { -%>
+        				<option value="<%=diemGS.MaSoDiemGS%>"><%=diemGS.MoTaDiemGS%></option>
+        			<% } -%>
+
+        			<% }); %>
+        		<% } else { -%>
+
+        		<% } -%>
+	    	</select>
+        </div>
+      </div>
+			<div class="row letren">
+					<div class="lephaitk">Hiển thị: </div>
+				<div class="letraitk">
+					<select class="dorong" name="slhienthi" id="slhienthi">
+						<% if (reqbody.slhienthi == "Không cảnh báo") { -%>
+							<option value="Tất cả">Tất cả</option>
+							<option value="Cảnh báo">Cảnh báo</option>
+							<option selected="true" value="Không cảnh báo">Không cảnh báo</option>
+						<% } else if (reqbody.slhienthi == "Cảnh báo") { -%>
+							<option value="Tất cả">Tất cả</option>
+							<option selected="true" value="Cảnh báo">Cảnh báo</option>
+							<option value="Không cảnh báo">Không cảnh báo</option>
+					<% } else { -%>
+						<option value="Tất cả">Tất cả</option>
+							<option value="Cảnh báo">Cảnh báo</option>
+							<option value="Không cảnh báo">Không cảnh báo</option>
+						<% } -%>
+
+				</select>
+				</div>
+			</div>
+			<div hidden class="row letren">
+					<div class="lephaitk">Đối tượng: </div>
+				<div class="letraitk">
+					<input id="txtIDDoiTuongKM" name="txtIDDoiTuongKM" class="dorong" type="text" readonly="true" placeholder="Tên đối tượng trong danh sách" value="<%=reqbody.txtIDDoiTuongKM%>">
+					<button type="button" data-toggle="modal" data-target="#modalDoiTuongKM">...</button>
+				</div>
+			</div>
+
+			<div class="row letren">
+					<div class="lephaitk">Đặc tính: </div>
+				<div class="letraitk">
+					<input id="txtDacTinhKM" name="txtDacTinhKM" class="dorong" type="text" readonly="true" placeholder="Đặc tính khuôn mặt" value="<%=reqbody.txtDacTinhKM%>">
+					<button type="button" data-toggle="modal" data-target="#modalDacTinhKM">...</button>
+				</div>
+			</div>
+			<div class="row letren">
+				<div class="lephaitk">
+				</div>
+				<div class="letraitk">
+					<div class="checkbox">
+						<% if (reqbody.chkTimKMTheoAnh == "1" && reqbody.fileAnhKMTimKiem != "") { -%>
+							<label><input type="checkbox" id="chkTimKMTheoAnh" checked name="chkTimKMTheoAnh" value="<%=reqbody.chkTimKMTheoAnh%>">Tìm KM theo ảnh</label>
+						<% } else { -%>
+							<label><input type="checkbox" id="chkTimKMTheoAnh" name="chkTimKMTheoAnh" value="<%=reqbody.chkTimKMTheoAnh%>">Tìm KM theo ảnh</label>
+							<% } -%>
+					</div>
+				</div>
+			</div>
+
+			<div class="row letren">
+					<div class="lephaitk">
+					</div>
+				<div class="letraitk">
+					<% if (reqbody.chkTimKMTheoAnh == "1" && reqbody.fileAnhKMTimKiem != "") { -%>
+						<input type="file" id="files" name="files"/>
+					<% } else { -%>
+						<input type="file" id="files" name="files" disabled/>
+						<% } -%>
+					<input type="text" id="fileAnhKMTimKiem" name="fileAnhKMTimKiem" value="<%=reqbody.fileAnhKMTimKiem%>" hidden>
+				</div>
+			</div>
+
+			<div class="row letren">
+				<% if (reqbody.fileAnhKMTimKiem == "") { -%>
+					<div class="lephaitk">Ngưỡng <label id="lblnguongfacesearch">5%</label> </div>
+					<div class="letraitk60">
+					<input type="range" min="1" max="99" id="rangenguongfacesearch" name="rangenguongfacesearch" value="5" disabled>
+					</div>
+				<% } else { -%>
+					<div class="lephaitk">Ngưỡng<label id="lblnguongfacesearch"><%=reqbody.rangenguongfacesearch%>%</label> </div>
+					<div class="letraitk60">
+						<input type="range" min="1" max="99" id="rangenguongfacesearch" name="rangenguongfacesearch" value="<%=reqbody.rangenguongfacesearch%>">
+						<label>abc</label>
+					</div>
+					<% } -%>
+			</div>
+
+      <div class="letren">
+      	<input name="page" type="hidden" class="form-control" value="1">
+          <button id="timkiem2" class="btn btn-md btn-primary btn-block" >Hiển thị báo cáo</button>
+      </div>
+
+			<div hidden class="row letren">
+					<div class="lephaitk"></div>
+				<div class="letraitk checkbox">
+						<label><input id="chkTamDung" name="chkTamDung" type="checkbox" value="1">Tạm dừng hiện cảnh báo</label>
+				</div>
+			</div>
+
+    </form>
+
+</div>

@@ -1,0 +1,95 @@
+﻿using STM_AnNinh.ObjectControl;
+using System;
+using System.Collections.Generic;
+using System.ComponentModel;
+using System.Data;
+using System.Drawing;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using System.Windows.Forms;
+
+namespace STM_AnNinh.ViewCamera
+{
+    public partial class frmViewCamera4 : Form
+    {
+        public List<ObjectCamera> listObjectCameras = new List<ObjectCamera>();
+
+        public frmViewCamera4()
+        {
+            InitializeComponent();
+        }
+
+        private void frmBlackList_Load(object sender, EventArgs e)
+        {
+            try
+            {
+                for (int i = 0; i < listObjectCameras.Count; i++)
+                {
+                    if (i == 0)
+                    {
+                        ucCameraView cameraControl = new ucCameraView(listObjectCameras[i].linkRTSP, listObjectCameras[i].tenCam);
+                        cameraControl.Dock = DockStyle.Fill;
+                        cameraControl.Start();
+                        panel1.Controls.Add(cameraControl);
+                    }
+                    else if (i == 1)
+                    {
+                        ucCameraView cameraControl = new ucCameraView(listObjectCameras[i].linkRTSP, listObjectCameras[i].tenCam);
+                        cameraControl.Dock = DockStyle.Fill;
+                        cameraControl.Start();
+                        panel2.Controls.Add(cameraControl);
+                    }
+                    else if (i == 2)
+                    {
+                        ucCameraView cameraControl = new ucCameraView(listObjectCameras[i].linkRTSP, listObjectCameras[i].tenCam);
+                        cameraControl.Dock = DockStyle.Fill;
+                        cameraControl.Start();
+                        panel3.Controls.Add(cameraControl);
+                    }
+                    else if (i == 3)
+                    {
+                        ucCameraView cameraControl = new ucCameraView(listObjectCameras[i].linkRTSP, listObjectCameras[i].tenCam);
+                        cameraControl.Dock = DockStyle.Fill;
+                        cameraControl.Start();
+                        panel4.Controls.Add(cameraControl);
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.ToString());
+            }
+
+        }
+
+        private void frmViewCamera_FormClosing(object sender, FormClosingEventArgs e)
+        {
+            foreach (Control controlCam in panel1.Controls)
+            {
+                //cap nhat vao control da co
+                ucCameraView obCam = (ucCameraView)controlCam;
+                obCam.Stop();
+            }
+            foreach (Control controlCam in panel2.Controls)
+            {
+                //cap nhat vao control da co
+                ucCameraView obCam = (ucCameraView)controlCam;
+                obCam.Stop();
+            }
+            foreach (Control controlCam in panel3.Controls)
+            {
+                //cap nhat vao control da co
+                ucCameraView obCam = (ucCameraView)controlCam;
+                obCam.Stop();
+            }
+            foreach (Control controlCam in panel4.Controls)
+            {
+                //cap nhat vao control da co
+                ucCameraView obCam = (ucCameraView)controlCam;
+                obCam.Stop();
+            }
+        }
+
+    }
+}

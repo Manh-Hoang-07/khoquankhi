@@ -1,0 +1,988 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <assembly alias="System.Drawing" name="System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" />
+  <data name="$this.ClientSize" type="System.Drawing.Size, System.Drawing">
+    <value>784, 446</value>
+  </data>
+  <assembly alias="mscorlib" name="mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089" />
+  <data name="label2.TabIndex" type="System.Int32, mscorlib">
+    <value>12</value>
+  </data>
+  <data name="&gt;&gt;iconPicKeyBoard.Parent" xml:space="preserve">
+    <value>panelLogin</value>
+  </data>
+  <data name="&gt;&gt;label2.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Label, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;txtLogin.Parent" xml:space="preserve">
+    <value>panelLogin</value>
+  </data>
+  <data name="&gt;&gt;txtLogin.Type" xml:space="preserve">
+    <value>System.Windows.Forms.TextBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <assembly alias="System.Windows.Forms" name="System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089" />
+  <data name="iconPictureBox2.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
+    <value>NoControl</value>
+  </data>
+  <data name="label1.Text" xml:space="preserve">
+    <value>Nhớ tên truy cập và mật khẩu</value>
+  </data>
+  <data name="&gt;&gt;panel2.Parent" xml:space="preserve">
+    <value>$this</value>
+  </data>
+  <data name="&gt;&gt;labelSystemDescription.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Label, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;iconPictureBox1.Type" xml:space="preserve">
+    <value>FontAwesome.Sharp.IconPictureBox, FontAwesome.Sharp, Version=6.3.0.0, Culture=neutral, PublicKeyToken=d16d1e4e568ec10f</value>
+  </data>
+  <data name="btnClose.TabIndex" type="System.Int32, mscorlib">
+    <value>23</value>
+  </data>
+  <data name="&gt;&gt;btnLogin.Name" xml:space="preserve">
+    <value>btnLogin</value>
+  </data>
+  <data name="labelSystemName.Text" xml:space="preserve">
+    <value>ViewPro_KhaiThac</value>
+  </data>
+  <data name="labelSystemDescription.Font" type="System.Drawing.Font, System.Drawing">
+    <value>Arial, 14.25pt, style=Bold</value>
+  </data>
+  <data name="checkRememberLogin.MinimumSize" type="System.Drawing.Size, System.Drawing">
+    <value>45, 22</value>
+  </data>
+  <data name="&gt;&gt;labelSystemName.Parent" xml:space="preserve">
+    <value>panel2</value>
+  </data>
+  <data name="&gt;&gt;panelLogin.Parent" xml:space="preserve">
+    <value>panel2</value>
+  </data>
+  <data name="&gt;&gt;miniToolStrip.Type" xml:space="preserve">
+    <value>System.Windows.Forms.MenuStrip, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="labelSystemDescription.Location" type="System.Drawing.Point, System.Drawing">
+    <value>50, 84</value>
+  </data>
+  <data name="&gt;&gt;panel2.Name" xml:space="preserve">
+    <value>panel2</value>
+  </data>
+  <data name="iconPictureBox1.Location" type="System.Drawing.Point, System.Drawing">
+    <value>97, 26</value>
+  </data>
+  <data name="panelLogin.TabIndex" type="System.Int32, mscorlib">
+    <value>0</value>
+  </data>
+  <data name="labelSystemDescription.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
+    <value>NoControl</value>
+  </data>
+  <data name="txtPassword.MaxLength" type="System.Int32, mscorlib">
+    <value>50</value>
+  </data>
+  <data name="btnClose.Size" type="System.Drawing.Size, System.Drawing">
+    <value>31, 23</value>
+  </data>
+  <data name="iconPictureBox3.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
+    <value>NoControl</value>
+  </data>
+  <data name="iconDropDownButton1.Size" type="System.Drawing.Size, System.Drawing">
+    <value>23, 23</value>
+  </data>
+  <data name="&gt;&gt;label1.Name" xml:space="preserve">
+    <value>label1</value>
+  </data>
+  <data name="&gt;&gt;iconPictureBox3.ZOrder" xml:space="preserve">
+    <value>3</value>
+  </data>
+  <data name="labelSystemDescription.Text" xml:space="preserve">
+    <value>PHẦN MỀM KHAI THÁC DỮ LIỆU AI</value>
+  </data>
+  <data name="labelSystemName.TabIndex" type="System.Int32, mscorlib">
+    <value>10</value>
+  </data>
+  <data name="&gt;&gt;iconPictureBox1.ZOrder" xml:space="preserve">
+    <value>8</value>
+  </data>
+  <data name="miniToolStrip.Size" type="System.Drawing.Size, System.Drawing">
+    <value>200, 24</value>
+  </data>
+  <data name="&gt;&gt;$this.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Form, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="labelSystemName.Size" type="System.Drawing.Size, System.Drawing">
+    <value>262, 32</value>
+  </data>
+  <data name="&gt;&gt;txtPassword.Name" xml:space="preserve">
+    <value>txtPassword</value>
+  </data>
+  <data name="btnLogin.Size" type="System.Drawing.Size, System.Drawing">
+    <value>206, 46</value>
+  </data>
+  <data name="&gt;&gt;$this.Name" xml:space="preserve">
+    <value>frmLogin</value>
+  </data>
+  <data name="&gt;&gt;panelLogin.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Panel, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="panel2.Location" type="System.Drawing.Point, System.Drawing">
+    <value>0, 0</value>
+  </data>
+  <data name="&gt;&gt;iconPictureBox1.Parent" xml:space="preserve">
+    <value>panelLogin</value>
+  </data>
+  <data name="btnClose.Location" type="System.Drawing.Point, System.Drawing">
+    <value>308, 3</value>
+  </data>
+  <data name="&gt;&gt;labelSystemDescription.ZOrder" xml:space="preserve">
+    <value>2</value>
+  </data>
+  <data name="btnLogin.FlatStyle" type="System.Windows.Forms.FlatStyle, System.Windows.Forms">
+    <value>Flat</value>
+  </data>
+  <data name="btnLogin.Location" type="System.Drawing.Point, System.Drawing">
+    <value>70, 343</value>
+  </data>
+  <data name="iconPicKeyBoard.Location" type="System.Drawing.Point, System.Drawing">
+    <value>441, 751</value>
+  </data>
+  <data name="&gt;&gt;panel2.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Panel, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="iconPictureBox2.Location" type="System.Drawing.Point, System.Drawing">
+    <value>5, 187</value>
+  </data>
+  <data name="miniToolStrip.Location" type="System.Drawing.Point, System.Drawing">
+    <value>0, 0</value>
+  </data>
+  <data name="iconPictureBox2.Size" type="System.Drawing.Size, System.Drawing">
+    <value>32, 32</value>
+  </data>
+  <data name="$this.StartPosition" type="System.Windows.Forms.FormStartPosition, System.Windows.Forms">
+    <value>CenterScreen</value>
+  </data>
+  <data name="iconPictureBox3.TabIndex" type="System.Int32, mscorlib">
+    <value>20</value>
+  </data>
+  <data name="txtLogin.Margin" type="System.Windows.Forms.Padding, System.Windows.Forms">
+    <value>5, 5, 5, 5</value>
+  </data>
+  <data name="panel2.BackgroundImageLayout" type="System.Windows.Forms.ImageLayout, System.Windows.Forms">
+    <value>Stretch</value>
+  </data>
+  <data name="iconPicKeyBoard.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
+    <value>NoControl</value>
+  </data>
+  <data name="label1.Size" type="System.Drawing.Size, System.Drawing">
+    <value>208, 18</value>
+  </data>
+  <data name="&gt;&gt;label2.Name" xml:space="preserve">
+    <value>label2</value>
+  </data>
+  <data name="&gt;&gt;txtPassword.ZOrder" xml:space="preserve">
+    <value>6</value>
+  </data>
+  <data name="&gt;&gt;iconDropDownButton1.Type" xml:space="preserve">
+    <value>FontAwesome.Sharp.IconDropDownButton, FontAwesome.Sharp, Version=6.3.0.0, Culture=neutral, PublicKeyToken=d16d1e4e568ec10f</value>
+  </data>
+  <data name="txtLogin.TextAlign" type="System.Windows.Forms.HorizontalAlignment, System.Windows.Forms">
+    <value>Center</value>
+  </data>
+  <data name="&gt;&gt;iconPicKeyBoard.Name" xml:space="preserve">
+    <value>iconPicKeyBoard</value>
+  </data>
+  <data name="&gt;&gt;btnLogin.Type" xml:space="preserve">
+    <value>RJCodeAdvance.RJControls.RJButton, RJCodeAdvance.RJControls, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null</value>
+  </data>
+  <data name="&gt;&gt;miniToolStrip.Name" xml:space="preserve">
+    <value>miniToolStrip</value>
+  </data>
+  <data name="$this.Text" xml:space="preserve">
+    <value>Đăng nhập</value>
+  </data>
+  <data name="&gt;&gt;btnClose.ZOrder" xml:space="preserve">
+    <value>10</value>
+  </data>
+  <data name="&gt;&gt;iconPicKeyBoard.ZOrder" xml:space="preserve">
+    <value>1</value>
+  </data>
+  <data name="&gt;&gt;checkRememberLogin.Type" xml:space="preserve">
+    <value>RJCodeAdvance.RJControls.RJToggleButton, RJCodeAdvance.RJControls, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null</value>
+  </data>
+  <data name="checkRememberLogin.Size" type="System.Drawing.Size, System.Drawing">
+    <value>45, 22</value>
+  </data>
+  <data name="$this.Font" type="System.Drawing.Font, System.Drawing">
+    <value>Arial, 12pt</value>
+  </data>
+  <data name="&gt;&gt;iconPictureBox2.ZOrder" xml:space="preserve">
+    <value>4</value>
+  </data>
+  <data name="labelSystemDescription.Margin" type="System.Windows.Forms.Padding, System.Windows.Forms">
+    <value>5, 0, 5, 0</value>
+  </data>
+  <data name="&gt;&gt;iconDropDownButton1.Name" xml:space="preserve">
+    <value>iconDropDownButton1</value>
+  </data>
+  <data name="iconPicKeyBoard.TabIndex" type="System.Int32, mscorlib">
+    <value>22</value>
+  </data>
+  <data name="&gt;&gt;label2.Parent" xml:space="preserve">
+    <value>panelLogin</value>
+  </data>
+  <data name="$this.AutoScaleDimensions" type="System.Drawing.SizeF, System.Drawing">
+    <value>9, 18</value>
+  </data>
+  <data name="labelSystemDescription.TabIndex" type="System.Int32, mscorlib">
+    <value>11</value>
+  </data>
+  <data name="&gt;&gt;btnClose.Parent" xml:space="preserve">
+    <value>panelLogin</value>
+  </data>
+  <data name="btnLogin.Text" xml:space="preserve">
+    <value>Đăng nhập</value>
+  </data>
+  <data name="iconPicKeyBoard.Anchor" type="System.Windows.Forms.AnchorStyles, System.Windows.Forms">
+    <value>Bottom, Right</value>
+  </data>
+  <data name="label1.AutoSize" type="System.Boolean, mscorlib">
+    <value>True</value>
+  </data>
+  <data name="panel2.Dock" type="System.Windows.Forms.DockStyle, System.Windows.Forms">
+    <value>Fill</value>
+  </data>
+  <data name="label1.TabIndex" type="System.Int32, mscorlib">
+    <value>21</value>
+  </data>
+  <data name="panelLogin.Size" type="System.Drawing.Size, System.Drawing">
+    <value>342, 444</value>
+  </data>
+  <data name="&gt;&gt;label1.Parent" xml:space="preserve">
+    <value>panelLogin</value>
+  </data>
+  <data name="btnClose.FlatStyle" type="System.Windows.Forms.FlatStyle, System.Windows.Forms">
+    <value>Flat</value>
+  </data>
+  <data name="labelSystemName.AutoSize" type="System.Boolean, mscorlib">
+    <value>True</value>
+  </data>
+  <data name="label2.Size" type="System.Drawing.Size, System.Drawing">
+    <value>100, 23</value>
+  </data>
+  <data name="&gt;&gt;label1.ZOrder" xml:space="preserve">
+    <value>2</value>
+  </data>
+  <data name="&gt;&gt;iconPictureBox2.Parent" xml:space="preserve">
+    <value>panelLogin</value>
+  </data>
+  <data name="&gt;&gt;panelLogin.ZOrder" xml:space="preserve">
+    <value>0</value>
+  </data>
+  <data name="checkRememberLogin.TabIndex" type="System.Int32, mscorlib">
+    <value>18</value>
+  </data>
+  <data name="&gt;&gt;labelSystemName.Name" xml:space="preserve">
+    <value>labelSystemName</value>
+  </data>
+  <data name="iconPictureBox1.BackgroundImageLayout" type="System.Windows.Forms.ImageLayout, System.Windows.Forms">
+    <value>Zoom</value>
+  </data>
+  <data name="labelSystemName.Location" type="System.Drawing.Point, System.Drawing">
+    <value>81, 35</value>
+  </data>
+  <data name="iconPictureBox3.Location" type="System.Drawing.Point, System.Drawing">
+    <value>5, 246</value>
+  </data>
+  <data name="&gt;&gt;iconPicKeyBoard.Type" xml:space="preserve">
+    <value>FontAwesome.Sharp.IconPictureBox, FontAwesome.Sharp, Version=6.3.0.0, Culture=neutral, PublicKeyToken=d16d1e4e568ec10f</value>
+  </data>
+  <data name="txtLogin.Font" type="System.Drawing.Font, System.Drawing">
+    <value>Arial, 15pt</value>
+  </data>
+  <data name="panel2.TabIndex" type="System.Int32, mscorlib">
+    <value>16</value>
+  </data>
+  <data name="txtLogin.Size" type="System.Drawing.Size, System.Drawing">
+    <value>271, 30</value>
+  </data>
+  <data name="txtPassword.Size" type="System.Drawing.Size, System.Drawing">
+    <value>271, 30</value>
+  </data>
+  <data name="&gt;&gt;panelLogin.Name" xml:space="preserve">
+    <value>panelLogin</value>
+  </data>
+  <data name="miniToolStrip.TabIndex" type="System.Int32, mscorlib">
+    <value>0</value>
+  </data>
+  <data name="&gt;&gt;checkRememberLogin.Parent" xml:space="preserve">
+    <value>panelLogin</value>
+  </data>
+  <data name="txtLogin.MaxLength" type="System.Int32, mscorlib">
+    <value>50</value>
+  </data>
+  <data name="iconPictureBox3.Size" type="System.Drawing.Size, System.Drawing">
+    <value>32, 32</value>
+  </data>
+  <data name="label1.Location" type="System.Drawing.Point, System.Drawing">
+    <value>41, 302</value>
+  </data>
+  <data name="&gt;&gt;btnClose.Type" xml:space="preserve">
+    <value>FontAwesome.Sharp.IconButton, FontAwesome.Sharp, Version=6.3.0.0, Culture=neutral, PublicKeyToken=d16d1e4e568ec10f</value>
+  </data>
+  <data name="txtPassword.Margin" type="System.Windows.Forms.Padding, System.Windows.Forms">
+    <value>5, 4, 5, 4</value>
+  </data>
+  <data name="labelSystemName.Margin" type="System.Windows.Forms.Padding, System.Windows.Forms">
+    <value>5, 0, 5, 0</value>
+  </data>
+  <data name="&gt;&gt;label1.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Label, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="labelSystemDescription.Size" type="System.Drawing.Size, System.Drawing">
+    <value>327, 22</value>
+  </data>
+  <data name="txtLogin.TabIndex" type="System.Int32, mscorlib">
+    <value>3</value>
+  </data>
+  <data name="btnLogin.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
+    <value>NoControl</value>
+  </data>
+  <data name="&gt;&gt;txtLogin.ZOrder" xml:space="preserve">
+    <value>9</value>
+  </data>
+  <data name="iconPictureBox1.Size" type="System.Drawing.Size, System.Drawing">
+    <value>148, 107</value>
+  </data>
+  <data name="iconPicKeyBoard.Size" type="System.Drawing.Size, System.Drawing">
+    <value>40, 40</value>
+  </data>
+  <data name="$this.Margin" type="System.Windows.Forms.Padding, System.Windows.Forms">
+    <value>5, 4, 5, 4</value>
+  </data>
+  <data name="&gt;&gt;txtPassword.Parent" xml:space="preserve">
+    <value>panelLogin</value>
+  </data>
+  <data name="labelSystemDescription.AutoSize" type="System.Boolean, mscorlib">
+    <value>True</value>
+  </data>
+  <data name="$this.Icon" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+    <value>
+        AAABAAYAMDAAAAEACACoDgAAZgAAACAgAAABAAgAqAgAAA4PAAAQEAAAAQAIAGgFAAC2FwAAMDAAAAEA
+        IACoJQAAHh0AACAgAAABACAAqBAAAMZCAAAQEAAAAQAgAGgEAABuUwAAKAAAADAAAABgAAAAAQAIAAAA
+        AACACgAAAAAAAAAAAAAAAQAAAAAAAAAAAAD///8AAP//AICAgACAAIAAAIAAAAAAgABgYGAAICAgAKCg
+        oADg4OAAwIBgAABgoACgYEAAIAAAAACgwACgwOAAgAAgAAAgYAAgQIAAIGCgAACg/wCoqKgAuLi4AJiY
+        mACIiIgAyMjIAHh4eADY2NgASEhIAOjo6AD4+PgAWFhYAACw2AAAuOAACAgIAGhoaADYuJAA4LiQAOjI
+        oADAyMgAGBgYADg4OAAoUHgA0KiAANCwiADYsIgAQGiQANiwkADguJgA6MCYAFB4oABYgKAAsLi4ALjA
+        wADI0NAA2ODgAAjI8AAoKCgAwJh4AMCgeADIoHgAKFiAADBYgAA4WIAAOGCAAMiogACAiIgASHCQAKig
+        oABYgKgAoKioAKiwsABokLgAAJi4AHigyAAAqMgAkLDYAAC42AAAwOgAKCAYAHBYQABASEgAgGBIAAhA
+        UACYcFAAoHhYAJh4YACogGAAsIhgALCIaAAoSHAAuJBwALiYcAAwWHgAgHh4AHiAgADIoIAASGiQAIiI
+        kACIkJAA6MCQAEhwmABQcJgAWHiYAJCYmADYuJgAmKCgAGiIqADoyKgAYIiwAACYsACAmLAAuLCwALi4
+        sABwkLgAcJi4AHiYwACAqMgAAKjQANjg2AAIAAAAKBAAAEggCABQMBgACBggADgoIAAgICgAQDgoAEg4
+        KABQQCgAaEgoAAgoMAAIMDAAODgwAFhAMABgSDAAWEg4AGBIOABgUDgAcFA4AHhQOABoWEAAeFhAAABA
+        SABQSEgAcFhIAHhYSACIaEgAKEhQADhIUABISFAAgGhQAAhIWABgYFgAiHBYAKCAWAA4SGAAWFhgAGho
+        YACYgGAAIEhoAEBYaABYYGgAcHhoALCQaAC4kGgAIEhwADBIcABYYHAAeHBwAIB4cACIeHAAqIhwAMCY
+        cAAwUHgAOFB4AEhgeAAocHgAYHB4AICAeACYiHgAqJB4ALiYeAAAaIAA6LCAAEBgiABIaIgAAHCIAGh4
+        iAAwgIgASICIAGCAiAB4gIgAkIiIAJiQiADQqIgAMGiQAAB4kABYeJAAYHiQAGCIkACAiJAAqKCQALig
+        kACgqJAAwKiQAOi4kAA4eJgAUHiYAGCAmABogJgAkJCYAEiYmABYmJgAqKCYALCgmADwyJgAAIigAAiI
+        oABwiKAAeIigALCooADAqKAAwLigAGCAqAAAiKgACIioAGCIqABwiKgAAJCoAIigqACQoKgAoKCoALCo
+        qACosKgAuLCoANCwqADYsKgA0MCoAPDIqADw0KgAaIiwAGiQsACImLAAqKiwALCosADAuLAA6MiwACCg
+        uABIsLgAsLC4AFi4uAAYmMAAcJjAAAigwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAVJkAAAAAAAAAAAAA
+        AAAAAAAAAAAAAAAAAAAAAAAAAAAAi1GSjokAAAAAAAC42m8PD2/mxpUgAx0AAAAAAAAAAAAAAAAAAAAA
+        AAAAAAAAkpxaXTxCQjxcrawAkNohTE4iIXcPSrJfFwkkIwAAAAAAAAAAAAAAAAAAAAAAAACCWjs9LC0u
+        JS4sau2k4kw5ISJPIk4PSr4WNxdIZB0AAAAAAAAAAAAAAAAAAAAAAACIXDs9LTAmJiUs+O7Vd0z6OSI5
+        T093Sr9xNygXFwkkIwAAAAAAAAAAAAAAAAAAAACHXDtCJTEyMiYs+O3WISH6ECI5OTkhb8lFNigaKHEJ
+        IwAAAAAAAAAAAAAAAAAAAACBWjvEajInJyYlCt/NIU/5EDlPOU9327MDSAlxNjZIIwAAAAAAAAAAAAAA
+        AAAAAAAAWDwtJ21tJyX4HtfP+jn/xdD/IiH/wAMJGhhkGHEXIwAAAAAAAAAAAAAAAAAAAAAAVq4tMW0n
+        MjIeHtgnJvz9sFtA2vnnRUg2NxcJGQPUIwAAAAAAAAAAAAAAAAAAAAAAAFk9MCUxJgnS08vxZcM/P15b
+        x+txNRcXNxcXSGQbIwAAAAAAAAAAAAAAAAAAAAAAALU7LC4uAz4+PszZ4GgvRGIrwQkZGRkZFgn7FxYJ
+        IwAAAAAAAAAAAAAAAAAAAAAAAABxzqWrPysrP0PsazRGRtEvohsbAxkJNhkDGBYWAAAAAAAAAAAAAAAA
+        AAAAAAAAABwaGve9K1s/QD671En+c+QzXgdISBc2HEjUGxvUAAAAAAAAAAAAAAAAAAAAAAAAAAocNxzo
+        oUEvL0Qv3HZNdklnlh01NjYoHBdxCQMbAAAAAAAAAAAAAAAAAAAAAAAAABwaNhpIr0RmMzQzbBAQEEto
+        KirUCRgYFxZxSAkYIwAAAAAAAAAAAAAAAAAAAAAAABwaGhqpumY0bvJubHZNduWpHSobAxkYFxkZCRYW
+        AAAAAAAAAAAAAAAAAAAAAAAAABw3ChuhZjNuc3V1c8oDGyQgHQcJFkg2NwkDGwMJAAAAAAAAAAAAAAAA
+        AAAAAAAAAAocHCCdsTRJS01NdvUWZAMbGfs2NigaHHEJGRsDAAAAAAAAAAAAAAAAAAAAAAAAAAocKFKG
+        l0ZzdhAQTTYaKDY2NhdxFxcXGnFIFhgYAAAAAAAAAAAAAAAAAAAAAAAAABw3KB0qUjRLTRAQTftICQkY
+        ZBkZGRlkFsIYFhZIAAAAAAAAAAAAAAAAAAAAAAAAAAo3HCAqHaPI3HBw9MIZGRkZGRnUCRYJF2SqG2RI
+        AAAAAAAAAAAAAAAAAAAAAAAAAB4cHhkqIJqfql9fZHEXFzYaGho3FxcaSDYXGSQZAAAAAAAAAAAAAAAA
+        AAAAAAAAAB4cNxqqICAkqhkYSCg3GhooNhc1AxkYA2v7FxYJAAAAAAAAAAAAAAAAAAAAAAAAAAo3NzgK
+        NxYYCRccKEgXFxc2NjYWBwkkA0MWaUcaAAAAAAAAAAAAAAAAAAAAAAAAAB4KHBwcGhcWcRoaGho2NjY2
+        +0gXAxYDCWkYAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAKHBc2FgkYGBYXNjYoKCg2NxdIAxYDCQAAAAAA
+        AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAYNhdIFxhHFjUYKBoAAAAAA0gDFgAAAAAAAAAAAAAAAAAAAAAA
+        AAAAAAAAAAAAAAAAGhdIFwAAAAAAAAAAAAAAGUgDcQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+        GjYXNgAAAAAAAAAAAAAAGUgZFwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAGjYXNgAAAAAAAAAA
+        AAAAGUgZFwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAANygXGgAAAAAAAAAAAAAAZEgZFwAAAAAA
+        AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAGhoXGgAAAAAAAAAAAAAAZEgZNgAAAAAAAAAAAAAAAAAAAAAA
+        AAAAAAAAAAAAAAAAGig2GgAAAAAAAAAAAAAAZEgZNgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+        Nhc2GgAAAAAAAAAAAAAAZEgZNgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAASBY2GgAAAAAAAAAA
+        AAAAZBZkKAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACdQXNwAAAAAAAAAAAAAAZAnUGgAAAAAA
+        AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAFhkWCjYAAAAAAAAAAAAJGRkJGgAAAAAAAAAAAAAAAAAAAAAA
+        AAAAAAAAAAAAAAAASBkDNxoAAAAAAAAAAAAYA6o2FwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+        ABgHFjcYAAAAAAAAAEgZIAM3AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABYbBxcaCQAAAAAA
+        FhiRHTZIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAXGwcWFwkYGAkJGSA6GBoAAAAAAAAA
+        AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAYGhYDZBgY1GQZ1AcDKGQAAAAAAAAAAAAAAAAAAAAAAAAA
+        AAAAAAAAAAAAAAAAAAAAGRoKNxoaGjcaGQMXGAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+        AAAAAAAJCh8KNxYbAxYAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEhkGRtk
+        AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+        AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+        AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD///z///8AAP4P
+        wAP//wAA8AEAAP//AADgAAAAf/8AAOAAAAAf/wAA4AAAAAf/AADgAAAAA/8AAPAAAAAB/wAA8AAAAAP/
+        AAD4AAAAA/8AAPgAAAAP/wAA/AAAAD//AAD4AAAAP/8AAPgAAAA//wAA+AAAAB//AAD4AAAAP/8AAPgA
+        AAA//wAA+AAAAD//AAD4AAAAP/8AAPgAAAA//wAA+AAAAD//AAD4AAAAP/8AAPgAAAA//wAA+AAAAD//
+        AAD4AAAB//8AAPwAAAf//wAA/4AHh///AAD/w/+H//8AAP/D/4f//wAA/8P/h///AAD/w/+H//8AAP/D
+        /4f//wAA/8P/h///AAD/w/+H//8AAP/D/4f//wAA/8P/h///AAD/wf8H//8AAP/B/wf//wAA/+D+D///
+        AAD/4HwP//8AAP/wAB///wAA//AAH///AAD/+AA///8AAP/+AP///wAA//+D////AAD///////8AAP//
+        /////wAA////////AAAoAAAAIAAAAEAAAAABAAgAAAAAAIAEAAAAAAAAAAAAAAABAAAAAAAAAAAAAP//
+        /wDIyMgArKysAIiIiAB4eHgAqKioANzc3ADQ0NAAwMDAAJSUlACQkJAApKSkAJiYmACgoKAAZGRkAIyM
+        jAC8vLwAfHx8ALi4uACAgIAAREREAHR0dACwsLAAcHBwAMTExADU1NQAtLS0AJycnACgoKQAwMTEAODg
+        4ADMzMwAxMjIALzAwACcoKAAzNDQANTY2AC4uLwApKSoAJygnAC4vLgAUExMAGBgYAB0dHAAuLy8AKSo
+        qACEhIQA2NzcADAwMABUXGgAbIikAISgvACIpMQAlJykAJSQkAB4fHwAMCwoAFBsiAB0nMgAmLzgAJzA
+        6ACouMgAKEBYAFB0mABojLQAfKDEAICkzACMnKwAlJCMAHh4dABsbGgAUGh8AERslABYgKQAZIywAGCI
+        sAB8lLAAiKC4AHCEnABMVFwAQEA8AJyYmACMmKQALFR4AEhwlABMdJgATHCUAHyk0ABMZHwAQDw8AMjM
+        zADIxLwAZHSIABxIcAA4XIAAMFiEAFhwjAB8lKwAcJjAAGiMsABAaIwASFRgAKysqAC4qJgAyKB8AJSI
+        dAAsVHwAGER0AGh4hADMuKAAbIigAEx0nAA8YIAAgHyAAHyAgACYdFgAxJx4ANy4lADkvJAArKCUAGSA
+        nAD4zJwAqJyMADRgiAAwVHgAMFB0AIicoAC0rKgAqKysAAQEBAC0jGgA0LCMAODEqADoxKQA6LyUAPzk
+        0ADMwLgA1LCQAFDAyAAQjLAANFB0ABSAoAAApMQAYJyoAGhQOAC4kGwA0KyIAOC8nADoxKAA4LiQANzA
+        tAB4oJgAALzoAEDA2ABAwOAAAMDoAATE7AAAnMAATHR8AJiUlAB0WEAAvJRwAMikgADYtJAA4LyUANy4
+        kADgvKwAPJyoAACs1ABIzOQAFMjoAADE7AAIxOwAAKjIADiImAC8tLAAaGhoAHRcRACwjGgA0KiEANiw
+        jADYsIgAzKiEANColABQfHwAGMDgAAC03AAAwOQAAKDEACCAlAC0sKwAwMDEAHhgSACYeFwAqIhoALCM
+        bACsjGwAmHxgAHxoXAAIWGgABJSwAACgwAAArMwAAJS0ABxoeACEfHwANDQ0AABsgAAAcIQAAFhsAK6u
+        rgB6enoAqqqqANLS0gCWlpYAmpqaAKKiogBmZmYAfn5+AIKCggBGRkYAdnZ2AMLCwgBycnIAioqKAKam
+        pgDW1tYAsrKyAL6+vgC2trYAxsbGALq6ugCSkpIAnp6eAKiqqgCioqQAwsTEAOLi4gDMzs4Azs7OAMbI
+        yADAwsIAvL6+AL7AwACeoKAAztDQANbY2AC4uroAuLq8AJSWlgCIiooApqaoAJ6gngC6vLoAUE5OAAAA
+        AAAAAAAAAAAAAAAA0NHSAAAAAAAAAAAAAAAAAAAAAAAAwcLDxMXGxwDIyY/Lj8zNzhDPAAAAAAAAAAAA
+        AAAAALKDdZO1tbS4ub26u5y7j76/HhzaAAAAAAAAAAAAAAAAoaK3dqWWpKeoqaqrna2ur7DxGdOxAAAA
+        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
+        AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+        AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+        AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+        AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+        AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+        AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+        AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAYAAA
+        YWJjZAAAAAAAAABWV1hZWltcXV5fAAAAAAAAS0xNTk9QUVJTVFUAAAAAAABCQ0RFRkdISQpKAAAAAAAA
+        ODk6Ozw9Pj9AQQAAAAAAAC4vMDEyMzQ1NjcAAAAAAAAmJygpKissBi0AAAAAAAAAHR4fICEiIyQlAAAA
+        AAAAABUWFxgZGhscAAAAAAAAAAAAEhMAAAAKFAAAAAAAAAAAAA8QAAAAEQcAAAAAAAAAAAAMDQAAAAoO
+        AAAAAAAAAAAAAAoAAAALAwAAAAAAAAAAAAAFBgcICQAAAAAAAAAAAAAAAAIDBAAAAAAAAAAAAAAAAAAA
+        AAAAAAAAAAAAAOw/AACAHwAAgA8AAMAPAADADwAAwA8AAMAfAADAHwAAwD8AAOc/AADnPwAA5z8AAPc/
+        AADwfwAA+P8AAP//AAAoAAAAMAAAAGAAAAABACAAAAAAAIAlAAAAAAAAAAAAAAAAAAAAAAAAAAAAAIZm
+        SgB+XkUA27CIATQqIQIAAAAAXEo4AH9mTQCYe14Amn1hAJR5XQBsV0MAKSEaAAAAAADPsJ8CAAAAAQBR
+        YQISAAAAAnOJAAG22wAIAAATBSkwPwVDUFgFSVVZBSwyNwD//wBJfokAAAAAAAAAAAnc2doAAAAAAQAA
+        AAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+        AAAAAAAAAAAAAHtaPQBqSSsAAAAAAKWCYQAAAAAWQTQoQWFOO2BsV0NxcFtGdWhVQWxVRDVWJR4YNAAA
+        AA/fwbAARBwHAAo9TAAEGx0RAml9bwKCnL0BlbPlAZ699gGdvPwBlLL8AY2p9gF3j9YrSU+xWldWy4GD
+        g9dGRUV+AAAAIwAAAAwhISEIAAAAAgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+        AAAAAAAAAAAAAAAAAAAAAAAAAAAAAHVSNABTMxgAim5VD3RbRZKff1/nr4xp/7uXc//En3v/yaSA/8mk
+        gP/EoHz/tpNw+quLcNmLeXGQJw4BSwI+S24Eh6HYDbHR/wCoyv8Atdr/ALje/wCz2P8Aq83/AZ+//wCZ
+        uf8rbHn/f3d2/7i5uv+jo6L/a2trzQ4ODmQAAAAkAAAAFAAAAAoAAAADAAAAAAAAAAAAAAAAAAAAAAAA
+        AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAALaWeQDQvaQAUDwrha6KZ//DnHX/xZ53/s6n
+        gfzUrYf82bOM/Nu0jvzYsoz9z6h//9m1m//Sr6D/cXdl/wCLq/8AqMn/KMno/AOx1PwAud79AL/k/gC7
+        4f4Atdn+AqPE/gCWt/0wfIv8rKak/cvNzvy3t7f8r6+v/4+PjvpJSUmrAAAATwAAAC8AAAAcAAAADQAA
+        AAQAAAABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAAAAD///8LXkczqLuU
+        cPzAmnT8xqF8/9Kuiv7Zs4/+3reS/t+5k/7btpD+z6h//uDArf3Ys6b9SpSW/wCs0/4Ap8r9P8vm/xrC
+        5P4AueD+Bcfu/wHE6/8AvuX/AqvN/wCUtP8+g5H+ubOx/s7Pz//Dw8P+vLy8/La2tv+jo6P/bW1t2QQE
+        BWEAAABHAAAAMgAAAB4AAAAQAAAABgAAAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAd3D
+        rAD///8MWUIwmbiRbP7Cm3X8y6eC/te1kv/eu5f/5L2Y/+W/mf/fuZT/06yE/uvQwv7RsaT+VpmY/gCt
+        1P4AsNX/Q8Da/m3k+/8AueD/B8nw/wvN9P8Ex+7/AbHU/wCSsv9ciZL/p6Cf/7/AwP7Dw8P/xcXF/8LB
+        wf2zs7P9oaCg9AkJCXkAAABlAAAAVwAAAEQAAAAwAAAAHgAAABAAAAAHAAAAAgAAAAAAAAAAAAAAAAAA
+        AAAAAAAAAAAAAJx4WAAAAAAESjcndLCKZv/DnHb+zquG/tu6mv/iwJ7/6cSf/+vFn//gupT/2bSQ//Xf
+        1//Cqp7/n6aP/wCu0/8Cw+r/K7XR/37n+v8fyuv/AMTs/wXG7f8Ev+X/AKzP/wWJpP9hcnb/fn5+/62t
+        rv+hoaH+s7Oz/sHBwf6+v7/+r6+v7wsLC3kAAABqAAAAYwAAAFcAAABKAAAAOwAAACsAAAAcAAAAEAAA
+        AAcAAAACAAAAAAAAAAAAAAAAAAAAAJZwUACrjXQAAAAAMqeBX/bDnXf+0K+L/d7Aov7lxqj/7Mmn/+vG
+        ov/ctY3/6cux//vq4/+ropn/5beP/0uwuf8A0P//CaPE/y9pjf83dJn/DKDC/wC53v8Asdf/BZ28/1yB
+        iP9/goL/oKGh/8fIyP+ZmZr/j4+P/5qbm/6xsbH/tLS08Q0NDXgAAABoAAAAYwAAAFoAAABRAAAARwAA
+        ADwAAAAwAAAAIwAAABcAAAANAAAABgAAAAIAAAAAAAAAAKB6VACUbk4A58ORAKF8W8LAmHP/z62J+9y9
+        nv/kxqj+58Wj/+S+mP/pwZr/9uXV//Pl2v+vo5j/68ai/963kf9ZtLb/F5u+/zZRd/8sS3L/NVp+/wGE
+        ov8enbb/h6Kn/6ykov+trq7/vb29/9HR0f+1tbX/pKSk/4mKiv5/f3//kJGR7w8PD3YAAABnAAAAYQAA
+        AFcAAABPAAAARwAAAD4AAAA2AAAALQAAACMAAAAZAAAAEAAAAAgAAAACAAAAAAAAAACshWED3b2gB3BQ
+        NkSwhmHvyqN7/dWyjv3bt5P/4bqV/+O6kf+koqD/YH2a/2qAlf+qnY7/886q/+W8j/+XkIn/NFuC/zRc
+        gf8uVHj/JEly/1p5jf+qrar/t7Gw/7O2tv+1trb/uLm6/83Nzf+6urr/uLi4/62trf6Njo7/eHd47QoL
+        CnMAAABkAAAAXQAAAFMAAABKAAAAQAAAADYAAAAvAAAAKQAAACQAAAAdAAAAFQAAAAsAAAAEAAAAAAAA
+        AADmsIACAAAAEv///wGUhXhwvJp7/9GnfvzYsYv+1q6G/3yBgv8oVID/LFV9/ytWgP+3o43/8seb/8C3
+        o/9WeZr/P2eQ/0dskv9FaY7/KVF4/3d/i/+koJ7/iYuM/4mKiv+EhYX/ioyM/6ipqf+dnp3/sLGx/7W1
+        tP6rq6v/nZyc7g0NDGkAAABWAAAATAAAAEAAAAA1AAAAKgAAACAAAAAbAAAAGgAAABsAAAAaAAAAFQAA
+        AA0AAAAHAAAAAAAAAACCY0gB////CQAAAACwt7xNtLSz/rynkv20jmr9g3ls/zBag/8rUHf/K1B1/zBX
+        ff99hIr/t7Gp/5meov9afqL/XIKp/1uApv9QdZv/RGqR/0JWaf94dnT/e3x8/4CAgf+JiYn/np+f/72+
+        vv+Ghob/goOC/5eYl/6lpaT/qaqq7RkZGUUAAAAtAAAAJgAAABwAAAAUAAAADQAAAAgAAAAGAAAACAAA
+        AAwAAAAPAAAADwAAAAwAAAAIAAAAAAAAAAAAAAAA09PTA93e3gDT09NUx8nJ/8XKzfzAuK/+ZneE/ydR
+        ev8kSW7/NFl9/zdcgf8nVID/RmWG/4yRlv9rj7T/cJe+/26Uuv9fhav/T3Wc/y9Ve/9cYGP/r6+u/62t
+        rv+1tbX/wMDA/9LS0v+urq7/kpKS/3d3d/51dXX/k5OT6Dw9PSQAAAALAAAACAAAAAMAAAACAAAAAAAA
+        AAAAAAAAAAAAAAAAAAIAAAAEAAAABgAAAAcAAAAHAAAAAAAAAAAAAAAA2dnYAdvc2wDg4eBf09PT/87O
+        zfvY19b+kJ2p/x5EbP86XoP/QWaM/0Jojv9JbpP/PGSM/3SKof+Lqsv/iq/U/4Clyv9rkrn/U3OV/ztF
+        Tv9HR0j/s7S0/729vf+9vb3/wsPD/9LS0v+7urr/sbCw/5+fn/59fn7/dXV15iEhITEAAAAVAAAACwAA
+        AAMAAAABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAAAAIAAAADAAAAAAAAAAAAAAAA39/fAtra
+        2gDc3Ntdx8jI/73AwPzLzMv+payy/y5Sdv9IbZL/SG6V/1J4nv9WfKL/UXif/2WEpP+cutn/pcjt/5i7
+        3/93n8j/VHWW/zs4Nv8+Pj3/kpOT/5+fn/+Zmpr/mpub/7W1tf+rq6v/srKx/6+vsP2ho6L/lZWW7BAQ
+        EFEAAAA4AAAAJwAAABcAAAANAAAABwAAAAMAAAABAAAAAQAAAAAAAAAAAAAAAAAAAAAAAAABAAAAAAAA
+        AAAAAAAA2NjYAtbX1wDX2dhYxMbG/8bJyv3FxsT+U2Nz/z1ih/9Mcpf/Vnyi/2GGrP9mjLL/ZIuy/2aH
+        qP+QqcP/jrHT/4SiwP9tiqb/VmJu/0dFRP8/Pz//dnd3/4GEhP+Gh4f/lZaW/7S1tf+JiIj/jIyM/56e
+        nv6nqKf/q6ur6xUVFUgEBAQ/AAAAPAAAADEAAAAmAAAAHAAAABQAAAAOAAAACgAAAAcAAAAFAAAABAAA
+        AAMAAAADAAAAAAAAAAAAAAAA1NTTAtra2gDb3NtbzM3N/93d3fx7fHz+IkRm/0dwmf9TeJ7/YYet/26U
+        uv91m8H/dZvC/2+Tuf+DipH/fH1+/3Z2d/9oZmX/W1pY/0hISP9jY2P/oKCh/6Wmpv+tra3/vL29/87O
+        zv+enZ3/g4OD/3V1df2CgoL/oqKi5kJCQiIAAAAgAAAAKgAAACsAAAAqAAAAJQAAAB8AAAAaAAAAFQAA
+        ABAAAAANAAAACQAAAAYAAAADAAAAAAAAAAAAAAAA3d3dAuLi4QDj4+Nh19bW/9ra2ftRUVL+Nkpd/0Ve
+        eP9YfqT/apC2/3mfxf+HrNH/jbDU/4Klyv+kqrH/qKak/46Ojv99fX7/dnZ3/4SFhf+xsrL/vb6+/7/A
+        wP/DxMX/ycnJ/9LT0/+0tLP/pKSk/4yLi/x0dHT/goKC3+Pj4wr9/PwDAAAADAAAAA8AAAATAAAAFAAA
+        ABQAAAATAAAAEQAAAA4AAAALAAAABwAAAAUAAAACAAAAAAAAAAAAAAAA4eHgAuDg3wDg4OBg1NXU/8HD
+        w/xDRET+ODQw/0RLU/9bgqr/bpO5/4apzf+cvd//ocLj/5Cy1f+6v8b/ycjG/8HDw//AwMD/wMDA/7/A
+        wP+3t7f/s7Oz/7a2tv+1tbb/tLS0/8TExP+ysbH/ra2t/6enp/2YmJj/mJiY4ODh4AbR0tIAAAAAAAAA
+        AAEAAAACAAAAAwAAAAQAAAAEAAAABQAAAAQAAAADAAAAAgAAAAEAAAAAAAAAAAAAAAAAAAAA4ODfAtrb
+        2wDb3NxXztDQ/7/Cw/1ERUX+ODc3/0FFSf9XfaL/dZ3F/46y1/+ew+n/osnw/5W32f+vsLL/ra2s/6Ok
+        pP+enZ3/mJeX/42Njf+Fhob/hYaG/4mJiP+IiYn/j4+Q/6ysrP+OjYz/l5eW/6Wlpf2mp6f/sLCw5eXl
+        5AjQ0dAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+        AAAAAAAA4+PiAtzd3ADd395b0dLS/9XV1vxUVVX+OTk5/0xLSv9VX2j/Y3uT/3KLo/99lKz/fpiz/4aZ
+        rP+Rj43/i4uL/4eHh/+GhoX/hYaG/4eHh/+KiYn/k5OS/52dnf+mpqb/oKGh/7q6uv+Pj4//cnJy/nl5
+        ef2Pj4//rq6u5ejo6Aje3t4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+        AAAAAAAAAAAAAAAAAAAAAAAA4uHgAuPk4wDl5eRs2dnY/+rq6vuKior+Nzc3/1dXV/9fXVv/aGVi/3Ry
+        cP9+e3n/f3x6/5CPjf+zs7P/tbW1/7q6uv/AwMD/xMXF/8fIyP/LzMz/z8/P/7e5uf+1trf/xMXF/q2t
+        rv68vb3+tLW1/4eHh/xtbW38iIeH3f///wb19fUAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+        AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA5uXlAuXl5ADm5+Zt1tbV/9DS0vzGyMj+cHBw/1JS
+        Uv9bW1z/Zmdn/3Nzc/+EhYX/mZqa/62ur//DxMT/y83N/8jLy//Fx8f/wMLD/7q8vf+5u7v/s7a1/4CC
+        gf+Fhof/lZWV/4KDg/+anZ38sLKy/La2t/+qqqr/nJyc7sLDwwbLzMwAAAAAAAAAAAAAAAAAAAAAAAAA
+        AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA5eLkAdvc3ADd3t5ozc7O+87Q
+        0frb3d394uPk/szNzf6lpaX+l5eX/qOjpP+4ubn/1tfX/sLDw/+usK/+ubq6/ri5uf64urr+ury9/ry9
+        vv6+wsL9qqys/WRkZP6ioqH/bGxs/oKCgv6ChIX/qaqq/5OVlfSjpaXHx8fHfKGiogO2trcAAAAAAAAA
+        AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA8PDxAuXl
+        5gDk5eVv3t/g/9PU1P/T09P91dXV/MbGxv60tbX/qaqq/7Ozs//Fx8b+xsfH/cXIyP3Fx8f8wMHB/Ly+
+        vvy8vr79ury9/q+xsv+rrq7/tbe3/35+fv+oqKj/fHx8/ZycnP6SlJShlpeYVIuPkCGFh4kAAAAAACMh
+        JQCzs7QAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+        AAAAAAAA9PT1APj4+ADx8fEj39/fjNLS0ua7u7v/vr+//6ampv+ioqL+lpaW/pWVlf+kpaT/uru7/729
+        vv+/wMD/wsTE/8HDxP/CxMT/u76+/9DQ0fq4uLjtrrGx14GBgfusq6z/fn5+/qGhof+SkpIfjIyMAJCQ
+        jwCIi40AkJKRArGysgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+        AAAAAAAAAAAAAAAAAAAAAAAA9PT0APDw8AD5+fkA19fXAO7u7w6ampo3mpqahsHBwfa4uLj+ra2t/bW1
+        tf6am5vsoqSl2aSmp8CxtbSnmJmZisLFxWzFxsZTxcfHNtvd3SOwsbESt7i4GoKCgvStra3/goKC/Kqq
+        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
+        AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+        AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACcnJwAnJycAZeXlwChoaEltLS0+nl5ef5iYmL9qqqq/be3
+        t/+ioqLYmJiYhZqammednZ2CoaGh1IyMjP9aWlr+Ly8v/Zubm/3FxcX9hYWFL5aWlgClpaUBl5eXAAAA
+        AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+        AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACfn58Anp6eAKWlpQGenp4Al5eXXsfH
+        x/+oqKj+fX19+4+Pj/yVlZX/lJSU/5OTk/+QkJD/jIyM/5KSkvtdXV37fX19/8PDw/+NjY1jl5eXAJyc
+        nAG1tbUAnp6eAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+        AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAoKCgAL+/
+        vwCVlZUCj4+PAIeHh2XKysr94uLi/87Ozv/FxcX6xcXF+cXFxfnNzc35x8fH+4eHh/+BgYH/ubm595ub
+        m2CLi4sAk5OTAgAAAAC+vr4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+        AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+        AAAAAAAAAAAAAMrKygB2dnYAh4eHAomJiQCDg4M3oaGhv+Li4v/09PT/3d3d/87Ozv+oqKj/dnZ2/4CA
+        gPupqamshISELZSUlACSkpIChoaGAHJycgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+        AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+        AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABbW1sAhYWFAMvLywGTk5MAfHx8AJmZmTetra15kJCQoYWF
+        haN3d3eajY2NapmZmSiampoAkZGRAAAAAAGOjo4AZ2dnAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+        AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+        AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAl5eXAJmZmQCQkJABgoKCAKqq
+        qgDPz88AoqKiAIyMjABubm4Ai4uLAJycnACioqIAkJCQAXFxcQCVlZUAAAAAAAAAAAAAAAAAAAAAAAAA
+        AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+        AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAJWV
+        lQCxsbEAt7e3AAAAAALc3NwDqKioA5OTkwN+fn4DlpaWA4yMjALQ0NAAlJSUAI2NjQAAAAAAAAAAAAAA
+        AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+        AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+        AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+        AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+        AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA///8////AAD+D8AD//8AAPABAAD//wAA4AAAAH//
+        AADgAAAAH/8AAOAAAAAH/wAA4AAAAAP/AADwAAAAAf8AAPAAAAAD/wAA+AAAAAP/AAD4AAAAD/8AAPwA
+        AAA//wAA+AAAAD//AAD4AAAAP/8AAPgAAAAf/wAA+AAAAD//AAD4AAAAP/8AAPgAAAA//wAA+AAAAD//
+        AAD4AAAAP/8AAPgAAAA//wAA+AAAAD//AAD4AAAAP/8AAPgAAAA//wAA+AAAAf//AAD8AAAH//8AAP+A
+        B4f//wAA/8P/h///AAD/w/+H//8AAP/D/4f//wAA/8P/h///AAD/w/+H//8AAP/D/4f//wAA/8P/h///
+        AAD/w/+H//8AAP/D/4f//wAA/8H/B///AAD/wf8H//8AAP/g/g///wAA/+B8D///AAD/8AAf//8AAP/w
+        AB///wAA//gAP///AAD//gD///8AAP//g////wAA////////AAD///////8AAP///////wAAKAAAACAA
+        AABAAAAAAQAgAAAAAACAEAAAAAAAAAAAAAAAAAAAAAAAAEk2JgBdPSYAoZKDAIdsUQDNpHsA/++3AP//
+        9gD/8LsA0KiAAIZyYgAZ3P8ANQAAAAAAAAAFS1lGAmyBhANwhpcDW2xnAAAAHQAAAD4AAAAYMzMyAAAA
+        AAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAARRoOAXRUOACYiXsIe2JKaZl6
+        XKupiWnFsI9vyqyMbb2bfWCafmpcVxF/kxwIW2pgBZazzgGjw/YArM/+AaPD/wCWtfwcaXjphH188oyO
+        jtU3NzdjAAAAE4KCggMAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACqimcExKeIAHVc
+        R4Szj2v/xJ54/9Grhf/Zs4z/2LKL/86phP/Sq5f/UH587gCfwv8bwOD/ALbc/wDA5/4Bt9z+AKPF/yOC
+        lv+3sa//wcPE/5ubm/9mZmW1ExMTTQUFBR8AAAAMAAAAAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAOPC
+        kgAAAAAAdFlBpb6XcfzLp4L42baT/OK8lvzfuZL82LWT++O9rv0+naj/AqzU/UrN5f0WyOv+Asbu/gjH
+        7f4BqMv+OIqb/ry0sv7GyMn9xMTE+6+vrv9paWm/AAAAVQUFBUIAAAAiAAAADQAAAAMAAAAAAAAAAAAA
+        AAAAAAAApnxaA/DTnwBrUTp9uZNu/tGui/vgv5//6sai/uC6k/7ixKj+38K3/nijm/4AvOr+QMHb/0HD
+        4f4Aw+r/BMXs/wCfwf9MdX3+mpaV/qiqqv+wsLD7w8PD/ImJicMAAABlBgYGYgAAAEwAAAA0AAAAHgAA
+        AA0AAAADAAAAAAAAAACZdFMDkmlKAHlcRi62j2r/0rCM/uLFqP7px6b/6r+V///m0P/Pwrn/17KR/1HC
+        yf8RjbL/NlB2/xaAo/8DpMX/Yp2o/52ZmP/AwsL/tba1/pCRkfyVlZX/fn5+wQAAAGEFBQVhAAAAUgAA
+        AEUAAAA2AAAAJQAAABQAAAAIAAAAAp58WQC0kWwB8ezpA5t3WJrHn3n+3LiU/Oe9k/6uoZT/ZIGe/5eW
+        lP/5zJ7/qp6O/zRjif8yVXv/MVN2/4ueo/+0rav/q6ys/7a3t/+9vb3/tra2/JaXl/9iYmK+BgYGXgYG
+        BlsAAABJAAAAOgAAAC4AAAAmAAAAHgAAABAAAAAFr4xmAL+IXwHz9vcDhImOJLipmvbIonz+l4h3/i1W
+        fv8YRnT/a3iF/8+6ov9uiaH/TXSd/050mv8/YYP/gH+B/4GCgv9/gID/n6Cg/5mZmf+Xl5b7rKys/4yM
+        jbIAAAA3AAAANAAAACEAAAAVAAAADgAAABAAAAAUAAAADwAAAAkAAAAAo3NQANna2gDV1tUlyMzP+cvF
+        vv9kdoj9H0lz/zlcgP8yW4T/WHGM/32Vrf9xmcD/aI2y/0Npjv9KVmL/rqyq/7S1tf/MzMz/urm5/4uL
+        i/p6enr/hIWFnP///wFiYmIHAAAAAAAAAAAAAAAAAAAAAAAAAAMAAAAGAAAABgAAAACzhmAB4ODfAOPj
+        4yfJy8v91dbU/oyapv4uVXv/S3CW/091m/9McZb/iafF/53C6P99ptD/TGR8/0A+PP+hoqL/qaqq/7Gy
+        sv+4uLj/s7Oz+pqbm/9xcnGr+vr6JTY2NhoAAAAIAAAAAgAAAAAAAAAAAAAAAAAAAAAAAAABAAAAAAAA
+        AAHc3dwA19jXJMjLy/rCwsD/U2l//kRslP9agKX/Z42z/2OKsf99l7H/i6K5/3GHnf9NVVz/QUA//4CC
+        gv+MjY3/qamp/5ybm/+JiYj6oKGg/5aXlql1dXUuAAAAOgAAACgAAAAbAAAAEQAAAAsAAAAHAAAABQAA
+        AAMAAAAAAAAAAeHi4QDP0M8n4ODg/ZeWlf4qQln+Unaa/2mPtf9+o8f/gKbN/4ydrv+VkYz/enl3/21s
+        a/+Njo7/urq7/76/v//Q0NH/urq6/42NjPl5eXn/jY2Njry8vAIyMjIcAAAAGwAAABoAAAAXAAAAEQAA
+        AAwAAAAHAAAAAwAAAAAAAAAB4+TjANDQzybb3Nz8e3x9/zEuK/5RbIj/dZ/I/5q84P+cwun/q7vL/8PC
+        wP+0trf/srKy/66urv+oqKj/p6an/7Gysv+vr6//qqqq+p6env+dnZ2LlZWVAJWVlQQAAAAAAAAAAgAA
+        AAMAAAADAAAAAgAAAAEAAAAAAAAAAAAAAAHf4OAAysvLJNvc3fuJiYr+MzEw/lRfav9uiqf/hqK9/4mn
+        xf+UnKT/lZOR/46Oj/+Li4v/h4eH/5CQkP+YmJn+p6eo/pqamv59fX35lZWV/bCwsIytra0ApaWlBAAA
+        AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAObm5gDe3t0t4eHg/ru8u/5FRUX9UU9O/2Ni
+        Yf90dHP/goKB/6urq/+7vLz/vb6+/r/AwP/DxMT+vL28/qeoqP+wsLD/rK2u/aipqfuGhYX/kpKSk4GB
+        gQCBgIAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAB4+PiAOTk5C7P0ND/1tjY+sHC
+        wvuUlZX/ioqL/qSkpP7Bw8P9ubu6/L/BwPu9wMD7ubu8+77AwfyVl5f+f39//319ff6Iiov/pqeo/amq
+        qtyfoJ9gvL29ALW1tQIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADp6ekA6+zsJeLj
+        4/DNzs7/z8/P/7i4uP6jo6T/tre2/8bIyf/GyMj/wMLC/72/v/++wMD/vL6//56goP+Tk5P7jY2N/pub
+        m5yjpKQtmJmZBmFkZAB/fn4AoqKiAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPv7
+        +wD+/v0AyMfHHMLCwmC0tLSysbGx/qampv2goaHwqaur16KjpMCtra2lwsTEiKysrXCcnJxRjI2NhZiY
+        mP2VlZX/qampXLW1tQCmpaUAaGpqALy+vgCnp6cAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+        AAAAAAAA8vLyAPj4+AChoaEAubm5ALS0tCrBwcH/tra2/re3t3a7u7sDqampAAAAAADBwsMAmpmZAHx8
+        fACNjY1bm5ub/5ubm/60tLRpwsLCAq+vrwMAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+        AAAAAAAAAAAAAAAAAADw8PAAAAAAAKysrAO+vr4Et7e3OcTExP66urr/ubm5bMHBwQC7u7sG////BL2/
+        wASjo6MHhoaGA5OTk2OcnJz+np6e/7m5uWfHx8cAtLS0AwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+        AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAsLCwAsHBwQC6uro1x8fH/r6+vv6+vr5uxcXFALy8
+        vAMAAAAAAAAAAKampgOJiYkAlpaWW52dnf+hoaH/vr6+ZczMzAC4uLgDAAAAAAAAAAAAAAAAAAAAAAAA
+        AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACurq4Bvb29ALe3tzXGxsb+wMDA/8DA
+        wG7JyckAwMDABAAAAAAAAAAAp6enA4qKigCXl5dcnJyc/6Ghof+/v79t0NDQALu7uwIAAAAAAAAAAAAA
+        AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAKioqAKwsLAAq6urNbe3
+        t//CwsL/wcHBbMjIyAC/v78DoaGhAAAAAACnp6cCiIiIAJeXl1qbm5v/o6Oj/r+/v3DS0tIAu7u7AwAA
+        AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAApKSkAamp
+        qQC3t7cpl5eX/L6+vv/IyMiC5eXlANPT0wSRkZEAn5+fAJubmwOJiYkBl5eXa5WVlf+pqan/wsLCXtPT
+        0wCysrICAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+        AACioqIA0tLSAKOjow2Kiorpp6en/tbW1s3AwMAA19fXBJSUlAEAAAABl5eXBHBwcACUlJS8gYGB/rKy
+        sv6np6cwtbW1AKWlpQEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+        AAAAAAAAAAAAAKKiogCpqakCa2trAJeXl6x2dnb9w8PD/6WlpWy7u7sAr6+vAJ2dnQCurq4AsLCwVXNz
+        c/57e3v8xcXFz8PDwwPHx8cBAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+        AAAAAAAAAAAAAAAAAAAAAAAAoqKiAKCgoAK1tbUAu7u7N4mJif9+fn75ubm5/qurq4KdnZ0mrKysIo2N
+        jXOCgoL4RkZG+a2trf+tra1SycnJALOzswOWlpYAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+        AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAwMDAAKKiogG3t7cAqqqqhKWlpf+YmJj+mpqa/5eX
+        l/egoKD0oqKi/2dnZ/+NjY3/vb29krS0tAClpaUCenp6AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+        AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAC6uroAnp6eAJ+fnwOUlJQAqqqqesnJ
+        yfTd3d3/0tLS/8DAwP+Wlpb/kZGR8qurq3ysrKwApaWlAp2dnQB9fX0AAAAAAAAAAAAAAAAAAAAAAAAA
+        AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAB+fn4AampqAKOj
+        owGWlpYAjo6OI8jIyHOvr6+biYmJmHt7e22Tk5Mgk5OTAIuLiwCrq6sAi4uLAJmZmQAAAAAAAAAAAAAA
+        AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+        AAAHBwcAnp6eAKWlpQKIiIgA5OTkANDQ0ACOjo4Ab29vAK2trQCenp4Ch4eHAAUFBQCYmJgAAAAAAAAA
+        AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+        AAAAAAAAAAAAAAAAAAC7u7sA/f39AAAAAAPs7OwIwMDACIKCggiEhIQIAAAAA729vQCdnZ0AAAAAAAAA
+        AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD//H//4CAH/8AA
+        A//AAAD/wAAAf+AAAD/gAAB/8AAB//AAAf/wAAH/8AAB//AAAf/wAAH/8AAB//AAAf/wAAH/8AAP//gA
+        D//+Pw///j8P//4/D//+Pw///j8P//4/D//+Px///h4f//8MH///AD///4B////h/////////////ygA
+        AAAQAAAAIAAAAAEAIAAAAAAAQAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAApZSDAFZDMDx9ZExVJRIAHQCV
+        pgAAepJ0AY6rxxBpe6FTR0V1EQ4NAJ+fngAAAAAAAAAAAAAAAAAAAAAAupRvAJN1WXu/mnfy1K6H+NOk
+        g+YslKfPB77i+gDA6P8VkKn+r6im+o6Mi7p6eno3AAAABgAAAAAAAAAAAAAAAL+XcQCVclSNz6yJ//TL
+        ov/4yav/YrW7/xuqz/8Bs9v/Q5yt/7itq/+trKz/MzMzlgAAAEgAAAAlAAAACQAAAACvg1sArXtEIc6q
+        iOq0oI3/f4qW/7ywnP8xXIT/UHGJ/6SjoP+vrq7/mpqa/0NDQ3xtbW05AAAAKQAAABkAAAAJzc7OAK+g
+        jgDVzsbOa36R/x5LeP9th6P/dp7J/01bbf+dmJX/sbGx/5WVlf9hYmFSnp6eAQAAAAAAAAADAAAABs/Q
+        0ABBS1IAysjF1F51jP9ah7P/fqDE/42bqf9hZGf/oqKh/7Kysv+Tk5P/aWlpUamqqhQAAAARAAAABwAA
+        AALT1NMAAAAAALm4ttQ+RUz/cZS3/5qyyf+loJv/oaCf/62trv+tra3/lZWU/6CgoDCdnZ0AAAAABQAA
+        AAMAAAAA2NjYAFFUVQDX2Njpjo2N/3t7e/+oqan/u7y8/7u9vf+cnZ3/lZaW/5aXl+ygoKAmnp6eAAAA
+        AAAAAAAAAAAAAN7e3wC7vLwAzMzMeMbGx92sq6v8wMHA27y+v8K1trekk5SU5Y+Pj7mQkJAPrrCxAAAA
+        AAAAAAAAAAAAAAAAAADZ2tsAn6GiAMDAwAC/v79+urq65NfX1wCqqqoAmZmZAJqamr2ioqKwnZ2dAKCh
+        owAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADHx8cAw8PDh8HBweDX19cAsrKyAJycnACcnJy9pqamuZ6e
+        ngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAApaWlAKWlpYK5ubnrlZWVALu7uwCVlZUAmpqayaio
+        qLaioqIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAJKSkgCEhIRAmpqa/8vLy0uqqqoAhoaGK4iI
+        iP++vr5trq6uAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACioqIAm5ubAKGhoaetra3/pqamzoaG
+        hv+Li4vCrKysBq2trQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAoqKiALS0tAC3t7cAysrKab6+
+        vqGOjo5yiIiIBJWVlQC+vr4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACurq4AxMTEANDQ
+        0ADIyMgAk5OTAH19fQCampoAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA7D8AAIAfAACADwAAwA8AAMAP
+        AADADwAAwB8AAMAfAADAPwAA5z8AAOc/AADnPwAA9z8AAPB/AAD4/wAA//8AAA==
+</value>
+  </data>
+  <data name="iconPictureBox2.TabIndex" type="System.Int32, mscorlib">
+    <value>19</value>
+  </data>
+  <data name="&gt;&gt;labelSystemDescription.Parent" xml:space="preserve">
+    <value>panel2</value>
+  </data>
+  <data name="panelLogin.Location" type="System.Drawing.Point, System.Drawing">
+    <value>440, 0</value>
+  </data>
+  <data name="checkRememberLogin.AutoSize" type="System.Boolean, mscorlib">
+    <value>True</value>
+  </data>
+  <data name="&gt;&gt;txtLogin.Name" xml:space="preserve">
+    <value>txtLogin</value>
+  </data>
+  <data name="labelSystemName.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
+    <value>NoControl</value>
+  </data>
+  <data name="&gt;&gt;txtPassword.Type" xml:space="preserve">
+    <value>System.Windows.Forms.TextBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="txtPassword.TabIndex" type="System.Int32, mscorlib">
+    <value>5</value>
+  </data>
+  <data name="&gt;&gt;iconPictureBox3.Type" xml:space="preserve">
+    <value>FontAwesome.Sharp.IconPictureBox, FontAwesome.Sharp, Version=6.3.0.0, Culture=neutral, PublicKeyToken=d16d1e4e568ec10f</value>
+  </data>
+  <data name="&gt;&gt;panel2.ZOrder" xml:space="preserve">
+    <value>0</value>
+  </data>
+  <data name="&gt;&gt;checkRememberLogin.Name" xml:space="preserve">
+    <value>checkRememberLogin</value>
+  </data>
+  <data name="iconPictureBox1.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
+    <value>NoControl</value>
+  </data>
+  <data name="&gt;&gt;iconPictureBox1.Name" xml:space="preserve">
+    <value>iconPictureBox1</value>
+  </data>
+  <data name="&gt;&gt;btnLogin.Parent" xml:space="preserve">
+    <value>panelLogin</value>
+  </data>
+  <data name="checkRememberLogin.Location" type="System.Drawing.Point, System.Drawing">
+    <value>269, 298</value>
+  </data>
+  <data name="&gt;&gt;labelSystemDescription.Name" xml:space="preserve">
+    <value>labelSystemDescription</value>
+  </data>
+  <data name="txtPassword.TextAlign" type="System.Windows.Forms.HorizontalAlignment, System.Windows.Forms">
+    <value>Center</value>
+  </data>
+  <data name="txtPassword.Font" type="System.Drawing.Font, System.Drawing">
+    <value>Arial, 15pt</value>
+  </data>
+  <data name="txtLogin.Location" type="System.Drawing.Point, System.Drawing">
+    <value>43, 187</value>
+  </data>
+  <data name="&gt;&gt;labelSystemName.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Label, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;label2.ZOrder" xml:space="preserve">
+    <value>0</value>
+  </data>
+  <data name="&gt;&gt;iconPictureBox3.Name" xml:space="preserve">
+    <value>iconPictureBox3</value>
+  </data>
+  <data name="&gt;&gt;btnLogin.ZOrder" xml:space="preserve">
+    <value>7</value>
+  </data>
+  <data name="panel2.Size" type="System.Drawing.Size, System.Drawing">
+    <value>784, 446</value>
+  </data>
+  <data name="checkRememberLogin.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
+    <value>NoControl</value>
+  </data>
+  <data name="panelLogin.Dock" type="System.Windows.Forms.DockStyle, System.Windows.Forms">
+    <value>Right</value>
+  </data>
+  <data name="iconPictureBox1.TabIndex" type="System.Int32, mscorlib">
+    <value>16</value>
+  </data>
+  <data name="labelSystemName.Font" type="System.Drawing.Font, System.Drawing">
+    <value>Arial, 20pt, style=Bold</value>
+  </data>
+  <data name="&gt;&gt;iconPictureBox3.Parent" xml:space="preserve">
+    <value>panelLogin</value>
+  </data>
+  <data name="&gt;&gt;btnClose.Name" xml:space="preserve">
+    <value>btnClose</value>
+  </data>
+  <data name="label1.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
+    <value>NoControl</value>
+  </data>
+  <data name="&gt;&gt;checkRememberLogin.ZOrder" xml:space="preserve">
+    <value>5</value>
+  </data>
+  <data name="&gt;&gt;iconPictureBox2.Name" xml:space="preserve">
+    <value>iconPictureBox2</value>
+  </data>
+  <data name="&gt;&gt;labelSystemName.ZOrder" xml:space="preserve">
+    <value>1</value>
+  </data>
+  <data name="label2.Location" type="System.Drawing.Point, System.Drawing">
+    <value>175, 299</value>
+  </data>
+  <data name="&gt;&gt;iconPictureBox2.Type" xml:space="preserve">
+    <value>FontAwesome.Sharp.IconPictureBox, FontAwesome.Sharp, Version=6.3.0.0, Culture=neutral, PublicKeyToken=d16d1e4e568ec10f</value>
+  </data>
+  <data name="txtPassword.Location" type="System.Drawing.Point, System.Drawing">
+    <value>43, 246</value>
+  </data>
+  <data name="btnLogin.TabIndex" type="System.Int32, mscorlib">
+    <value>17</value>
+  </data>
+  <metadata name="iconDropDownButton1.TrayLocation" type="System.Drawing.Point, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a">
+    <value>17, 17</value>
+  </metadata>
+  <metadata name="$this.Localizable" type="System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
+    <value>True</value>
+  </metadata>
+  <metadata name="$this.Language" type="System.Globalization.CultureInfo, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
+    <value>vi</value>
+  </metadata>
+  <metadata name="miniToolStrip.TrayLocation" type="System.Drawing.Point, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a">
+    <value>227, 17</value>
+  </metadata>
+</root>

@@ -1,0 +1,103 @@
+  <!-- Modal chi tiet -->
+  <div class="modal modal-wide fade" id="modalChiTietKhuonMat" role="dialog">
+    <div class="modal-dialog">
+
+      <!-- Modal content-->
+      <div class="modal-content">
+        <div class="modal-header">
+          <button type="button" class="close" data-dismiss="modal">&times;</button>
+          <label id="idTieuDe"><h4 class="modal-title">THÔNG TIN KHUÔN MẶT</h4></label>
+        </div>
+        <div class="modal-body">
+          <div class="media">
+          <div class="media-left">
+            <div><label id="lblBienSo_modal"></label></div>
+            <div><label id="lblThoiGian_modal"></label></div>
+            <div><label id="lblViTri_modal"></label></div>
+
+            <div id="idthongtinchitiet">
+            <img id="anhKMDoiTuong_modal" src="faceEmpty.jpg" class="media-object" style="width:150px">
+            <button id="idDacTinh" type="button" class="btn btn-info" data-toggle="collapse" data-target="#paneldactinhkm">Đặc tính khuôn mặt</button>
+            <div id="paneldactinhkm" class="collapse" style="width:100%;">
+              <div><label id="lblGioiTinh_modal">Giới tính: </label></div>
+              <div><label id="lblTuoi_modal">Tuổi: </label></div>
+              <div><label id="lblBieuCam_modal">Biểu cam: </label></div>
+              <div><label id="lblKhauTrang_modal">Khẩu trang: </label></div>
+              <div><label id="lblRauRia_modal">Râu ria: </label></div>
+              <div><label id="lblDeoKinh_modal">Đeo kính: </label></div>
+            </div>
+            </div>
+              <img id="anhKMDoiTuongDK_modal" src="faceEmpty.jpg" style="width:150px" hidden>
+              <div><label id="lblTenNhanVien_modal" hidden></label></div>
+              <div><label id="lblNamSinh_modal" hidden>Năm sinh: </label></div>
+              <div><label id="lblBietDanh_modal" hidden>Biệt danh: </label></div>
+              <div><label id="lblVuViec_modal"hidden>Vụ việc: </label></div>
+              <div><label id="lblDiemDoiChieu_modal"hidden>Điểm: </label></div>
+              <div><label id="lblDonViCanCanhBao_modal_"hidden>Đơn vị cần cảnh báo: </label></div>
+              <div><label id="lblDonViCanCanhBao_modal"hidden></label></div>
+          </div>
+          <div class="media-body">
+            <div>
+              <img id="xemAnh" style="width: 100%" src="142644_815_Cam2BBAI.jpg">
+              <label id="lblDeltaTime_modal" hidden>0</label>
+
+              <video id="xemVideo" hidden="true" width="100%" data-setup='{ "playbackRates": [0.5, 1, 1.5, 2, 4, 8] }' controls autoplay="false">
+                <source src="" type="video/mp4">
+              </video>
+
+            </div>
+
+              <div id="divZoomAnh" class="proportion">
+                <div mag-thumb="inner" class="mag-eg-el">
+                  <img id="xemAnh2" src="142644_815_Cam2BBAI.jpg"/>
+                </div>
+                <div mag-zoom="inner" class="mag-eg-el">
+                  <img id="xemAnh3" src="142644_815_Cam2BBAI.jpg"/>
+                </div>
+                <div class="filler"></div>
+              </div>
+          </div>
+        </div>
+
+        </div>
+
+        <div class="modal-footer">
+            <div class="btn-group">
+                  <!-- <button id="batzoom" onclick="batZoomClick()" type="button" class="btn btn-primary">Bật zoom</button> -->
+                  <button onclick="xemvideoClick()" type="button" class="btn btn-primary">Video</button>
+                  <button type="submit" class="btn btn-danger" data-dismiss="modal">Đóng</button>
+            </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script type="text/javascript">
+    var xemAnh = document.getElementById("xemAnh");
+    var xemVideo = document.getElementById('xemVideo');
+    var divZoomAnh = document.getElementById('divZoomAnh');
+
+    function batZoomClick(){
+      xemVideo.hidden = true;
+      var classBatZoom = $("#batzoom").attr("class");
+      if (classBatZoom == "btn btn-primary") {
+        $("#batzoom").removeClass("btn btn-primary").addClass("btn btn-warning");
+        $("#xemAnh").attr("hidden", true);
+        $("#divZoomAnh").attr("hidden", false);
+      }
+      else {
+        $("#batzoom").removeClass("btn btn-warning").addClass("btn btn-primary");
+        $("#xemAnh").attr("hidden", false);
+        $("#divZoomAnh").attr("hidden", true);
+      }
+    }
+  function xemvideoClick(){
+        divZoomAnh.hidden = true
+        xemAnh.hidden = true;
+        xemVideo.hidden = false;
+        // xemVideo.src = video;
+        xemVideo.play();
+        xemVideo.currentTime = $("#lblDeltaTime_modal").text();
+      }
+
+  </script>

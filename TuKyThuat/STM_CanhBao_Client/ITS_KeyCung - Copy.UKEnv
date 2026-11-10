@@ -1,0 +1,384 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<root>
+  <solution>
+    <solutionMode>1</solutionMode>
+    <solutionName>1111</solutionName>
+    <solutionPath>C:/Users/chien/Desktop</solutionPath>
+    <solutionInfo>Describe the solution here</solutionInfo>
+    <solutionType>UniKey Std</solutionType>
+    <moduleAnnotation>
+      <module number="0"></module>
+      <module number="1"></module>
+      <module number="2"></module>
+      <module number="3"></module>
+      <module number="4"></module>
+      <module number="5"></module>
+      <module number="6"></module>
+      <module number="7"></module>
+      <module number="8"></module>
+      <module number="9"></module>
+      <module number="10"></module>
+      <module number="11"></module>
+      <module number="12"></module>
+      <module number="13"></module>
+      <module number="14"></module>
+      <module number="15"></module>
+      <module number="16"></module>
+      <module number="17"></module>
+      <module number="18"></module>
+      <module number="19"></module>
+      <module number="20"></module>
+      <module number="21"></module>
+      <module number="22"></module>
+      <module number="23"></module>
+      <module number="24"></module>
+      <module number="25"></module>
+      <module number="26"></module>
+      <module number="27"></module>
+      <module number="28"></module>
+      <module number="29"></module>
+      <module number="30"></module>
+      <module number="31"></module>
+      <module number="32"></module>
+      <module number="33"></module>
+      <module number="34"></module>
+      <module number="35"></module>
+      <module number="36"></module>
+      <module number="37"></module>
+      <module number="38"></module>
+      <module number="39"></module>
+      <module number="40"></module>
+      <module number="41"></module>
+      <module number="42"></module>
+      <module number="43"></module>
+      <module number="44"></module>
+      <module number="45"></module>
+      <module number="46"></module>
+      <module number="47"></module>
+      <module number="48"></module>
+      <module number="49"></module>
+      <module number="50"></module>
+      <module number="51"></module>
+      <module number="52"></module>
+      <module number="53"></module>
+      <module number="54"></module>
+      <module number="55"></module>
+      <module number="56"></module>
+      <module number="57"></module>
+      <module number="58"></module>
+      <module number="59"></module>
+      <module number="60"></module>
+      <module number="61"></module>
+      <module number="62"></module>
+      <module number="63"></module>
+      <module number="64"></module>
+      <module number="65"></module>
+      <module number="66"></module>
+      <module number="67"></module>
+      <module number="68"></module>
+      <module number="69"></module>
+      <module number="70"></module>
+      <module number="71"></module>
+      <module number="72"></module>
+      <module number="73"></module>
+      <module number="74"></module>
+      <module number="75"></module>
+      <module number="76"></module>
+      <module number="77"></module>
+      <module number="78"></module>
+      <module number="79"></module>
+      <module number="80"></module>
+      <module number="81"></module>
+      <module number="82"></module>
+      <module number="83"></module>
+      <module number="84"></module>
+      <module number="85"></module>
+      <module number="86"></module>
+      <module number="87"></module>
+      <module number="88"></module>
+      <module number="89"></module>
+      <module number="90"></module>
+      <module number="91"></module>
+      <module number="92"></module>
+      <module number="93"></module>
+      <module number="94"></module>
+      <module number="95"></module>
+      <module number="96"></module>
+      <module number="97"></module>
+      <module number="98"></module>
+      <module number="99"></module>
+      <module number="100"></module>
+      <module number="101"></module>
+      <module number="102"></module>
+      <module number="103"></module>
+      <module number="104"></module>
+      <module number="105"></module>
+      <module number="106"></module>
+      <module number="107"></module>
+      <module number="108"></module>
+      <module number="109"></module>
+      <module number="110"></module>
+      <module number="111"></module>
+      <module number="112"></module>
+      <module number="113"></module>
+      <module number="114"></module>
+      <module number="115"></module>
+      <module number="116"></module>
+      <module number="117"></module>
+      <module number="118"></module>
+      <module number="119"></module>
+      <module number="120"></module>
+      <module number="121"></module>
+      <module number="122"></module>
+      <module number="123"></module>
+      <module number="124"></module>
+      <module number="125"></module>
+      <module number="126"></module>
+      <module number="127"></module>
+      <module number="128"></module>
+      <module number="129"></module>
+      <module number="130"></module>
+      <module number="131"></module>
+      <module number="132"></module>
+      <module number="133"></module>
+      <module number="134"></module>
+      <module number="135"></module>
+      <module number="136"></module>
+      <module number="137"></module>
+      <module number="138"></module>
+      <module number="139"></module>
+      <module number="140"></module>
+      <module number="141"></module>
+      <module number="142"></module>
+      <module number="143"></module>
+      <module number="144"></module>
+      <module number="145"></module>
+      <module number="146"></module>
+      <module number="147"></module>
+      <module number="148"></module>
+      <module number="149"></module>
+      <module number="150"></module>
+      <module number="151"></module>
+      <module number="152"></module>
+      <module number="153"></module>
+      <module number="154"></module>
+      <module number="155"></module>
+      <module number="156"></module>
+      <module number="157"></module>
+      <module number="158"></module>
+      <module number="159"></module>
+      <module number="160"></module>
+      <module number="161"></module>
+      <module number="162"></module>
+      <module number="163"></module>
+      <module number="164"></module>
+      <module number="165"></module>
+      <module number="166"></module>
+      <module number="167"></module>
+      <module number="168"></module>
+      <module number="169"></module>
+      <module number="170"></module>
+      <module number="171"></module>
+      <module number="172"></module>
+      <module number="173"></module>
+      <module number="174"></module>
+      <module number="175"></module>
+      <module number="176"></module>
+      <module number="177"></module>
+      <module number="178"></module>
+      <module number="179"></module>
+      <module number="180"></module>
+      <module number="181"></module>
+      <module number="182"></module>
+      <module number="183"></module>
+      <module number="184"></module>
+      <module number="185"></module>
+      <module number="186"></module>
+      <module number="187"></module>
+      <module number="188"></module>
+      <module number="189"></module>
+      <module number="190"></module>
+      <module number="191"></module>
+      <module number="192"></module>
+      <module number="193"></module>
+      <module number="194"></module>
+      <module number="195"></module>
+      <module number="196"></module>
+      <module number="197"></module>
+      <module number="198"></module>
+      <module number="199"></module>
+      <module number="200"></module>
+      <module number="201"></module>
+      <module number="202"></module>
+      <module number="203"></module>
+      <module number="204"></module>
+      <module number="205"></module>
+      <module number="206"></module>
+      <module number="207"></module>
+      <module number="208"></module>
+      <module number="209"></module>
+      <module number="210"></module>
+      <module number="211"></module>
+      <module number="212"></module>
+      <module number="213"></module>
+      <module number="214"></module>
+      <module number="215"></module>
+      <module number="216"></module>
+      <module number="217"></module>
+      <module number="218"></module>
+      <module number="219"></module>
+      <module number="220"></module>
+      <module number="221"></module>
+      <module number="222"></module>
+      <module number="223"></module>
+      <module number="224"></module>
+      <module number="225"></module>
+      <module number="226"></module>
+      <module number="227"></module>
+      <module number="228"></module>
+      <module number="229"></module>
+      <module number="230"></module>
+      <module number="231"></module>
+      <module number="232"></module>
+      <module number="233"></module>
+      <module number="234"></module>
+      <module number="235"></module>
+      <module number="236"></module>
+      <module number="237"></module>
+      <module number="238"></module>
+      <module number="239"></module>
+      <module number="240"></module>
+      <module number="241"></module>
+      <module number="242"></module>
+      <module number="243"></module>
+      <module number="244"></module>
+      <module number="245"></module>
+      <module number="246"></module>
+      <module number="247"></module>
+      <module number="248"></module>
+      <module number="249"></module>
+      <module number="250"></module>
+      <module number="251"></module>
+      <module number="252"></module>
+      <module number="253"></module>
+      <module number="254"></module>
+      <module number="255"></module>
+    </moduleAnnotation>
+    <timeAnnotation>
+      <time number="0"></time>
+      <time number="1"></time>
+      <time number="2"></time>
+      <time number="3"></time>
+      <time number="4"></time>
+      <time number="5"></time>
+      <time number="6"></time>
+      <time number="7"></time>
+      <time number="8"></time>
+      <time number="9"></time>
+      <time number="10"></time>
+      <time number="11"></time>
+      <time number="12"></time>
+      <time number="13"></time>
+      <time number="14"></time>
+      <time number="15"></time>
+    </timeAnnotation>
+    <project>
+      <projectname>1111_1</projectname>
+      <projectinfo></projectinfo>
+      <compressWarningOpen>1</compressWarningOpen>
+      <filelist>
+        <file>
+          <filename>C:\Users\chien\Desktop\Release\STM_TTP.exe</filename>
+          <fileOutputPath>C:\Users\chien\Desktop\Release\protected</fileOutputPath>
+          <datalist/>
+        </file>
+      </filelist>
+      <password>
+        <PW1>3052</PW1>
+        <PW2>54841</PW2>
+        <PW3>25641</PW3>
+        <PW4>1261</PW4>
+      </password>
+      <module>
+        <bindmodule>0</bindmodule>
+        <bindmodulenumber>0</bindmodulenumber>
+        <limitmodule>0</limitmodule>
+        <limitmodulenumber>1</limitmodulenumber>
+        <limitmodulecount>50</limitmodulecount>
+        <warnmodule>0</warnmodule>
+        <warnmodulenumber>3</warnmodulenumber>
+      </module>
+      <time>
+        <bindtime>0</bindtime>
+        <bindtimenumber>2</bindtimenumber>
+        <bindduration>0</bindduration>
+        <binddurationday>1637676</binddurationday>
+        <binddurationhour>2010574160</binddurationhour>
+        <bindexpiratedate>
+          <year>2016</year>
+          <month>06</month>
+          <day>22</day>
+        </bindexpiratedate>
+        <warntime>0</warntime>
+        <warntimedays>3</warntimedays>
+      </time>
+      <HID>
+        <bindhid>0</bindhid>
+        <usehardware>1</usehardware>
+        <addtolist>0</addtolist>
+        <usesinglehid>-1</usesinglehid>
+      </HID>
+      <SID>
+        <bindSID>1</bindSID>
+        <startSID>19872016</startSID>
+        <endSID>19872016</endSID>
+      </SID>
+      <background>
+        <enablebackground>1</enablebackground>
+        <backgroundlooptime>60</backgroundlooptime>
+      </background>
+      <debugger>
+        <enabledebugger>1</enabledebugger>
+        <basicdebugger>1</basicdebugger>
+        <higherdebugger>1</higherdebugger>
+        <compressed>0</compressed>
+        <kerneldebugger>0</kerneldebugger>
+        <idedebugger>0</idedebugger>
+        <virtualpc>0</virtualpc>
+        <obfuscated>1</obfuscated>
+      </debugger>
+      <network>
+        <enablenetwork>0</enablenetwork>
+        <workingmode>2</workingmode>
+        <accessmode>1</accessmode>
+        <searchingmode>2</searchingmode>
+        <serverIP>192.168.0.1</serverIP>
+        <serverport>5680</serverport>
+        <timeout>5</timeout>
+      </network>
+      <dotnet>
+        <outputx86>1</outputx86>
+        <outputx64>1</outputx64>
+        <comx86allow>1</comx86allow>
+      </dotnet>
+      <startdialog>
+        <enablestartdialog>0</enablestartdialog>
+      </startdialog>
+      <string>
+        <dialogtitle>CANH BAO</dialogtitle>
+        <errormessage>KHÔNG CÓ / SAI USB KEY</errormessage>
+        <erroroutofdate>Authorization is out of date!</erroroutofdate>
+        <warningoutcount>Authorization will become invalid after %d time(s)!</warningoutcount>
+        <warningouttime>Authorization will become invalid in %d day(s)!</warningouttime>
+        <enablecustomdll>0</enablecustomdll>
+        <outputmessagebox>1</outputmessagebox>
+        <outputwindowslog>0</outputwindowslog>
+        <outputconsole>0</outputconsole>
+        <nooutput>0</nooutput>
+      </string>
+    </project>
+  </solution>
+  <userType>
+    <lisencelist/>
+  </userType>
+</root>

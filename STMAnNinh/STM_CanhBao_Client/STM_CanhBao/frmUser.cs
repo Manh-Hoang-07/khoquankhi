@@ -1,0 +1,168 @@
+﻿using System;
+using System.Collections.Generic;
+using System.ComponentModel;
+using System.Data;
+using System.Drawing;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using System.Windows.Forms;
+
+namespace STM_CanhBao
+{
+    public partial class frmUser : Form
+    {
+        private User currentUser = null;
+        private bool isEditMode = false;
+
+        public frmUser()
+        {
+            InitializeComponent();
+        }
+
+        public frmUser(User user) : this()
+        {
+            currentUser = user;
+            isEditMode = true;
+            LoadUserData();
+        }
+
+        private void LoadUserData()
+        {
+            if (currentUser != null)
+            {
+                txtName.Text = currentUser.Name;
+                txtLogin.Text = currentUser.Login;
+                txtPassword.Text = currentUser.Password;
+                txtDescription.Text = currentUser.Description;
+                chkQuanLyNguoiDung.Checked = currentUser.QuanLyNguoiDung;
+                chkCauHinhHeThong.Checked = currentUser.CauHinhHeThong;
+                chkXemBaoCao.Checked = currentUser.BaoCaoLog;
+
+                // Disable login edit when editing
+                txtLogin.Enabled = false;
+            }
+        }
+
+        private void txtName_TextChanged(object sender, EventArgs e)
+        {
+            ValidateInputs();
+        }
+
+        private void txtLogin_TextChanged(object sender, EventArgs e)
+        {
+            ValidateInputs();
+        }
+
+        private void txtPassword_TextChanged(object sender, EventArgs e)
+        {
+            ValidateInputs();
+        }
+
+        private void ValidateInputs()
+        {
+            bool isValid = !string.IsNullOrWhiteSpace(txtName.Text) &&
+                          !string.IsNullOrWhiteSpace(txtLogin.Text) &&
+                          !string.IsNullOrWhiteSpace(txtPassword.Text);
+
+            btnOK.Enabled = isValid;
+        }
+
+        private void btnOK_Click(object sender, EventArgs e)
+        {
+            try
+            {
+                // Validate inputs
+                if (string.IsNullOrWhiteSpace(txtName.Text))
+                {
+                    MessageBox.Show("Vui lòng nhập tên người sử dụng!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    txtName.Focus();
+                    return;
+                }
+
+                if (string.IsNullOrWhiteSpace(txtLogin.Text))
+                {
+                    MessageBox.Show("Vui lòng nhập tên đăng nhập!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    txtLogin.Focus();
+                    return;
+                }
+
+                if (string.IsNullOrWhiteSpace(txtPassword.Text))
+                {
+                    MessageBox.Show("Vui lòng nhập mật khẩu!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    txtPassword.Focus();
+                    return;
+                }
+
+                // Check duplicate login when adding new user
+                if (!isEditMode)
+                {
+                    User existingUser = MainForm.configs.users.GetUserByLogin(txtLogin.Text);
+                    if (existingUser != null)
+                    {
+                        MessageBox.Show("Tên đăng nhập đã tồn tại! Vui lòng chọn tên khác.", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                        txtLogin.Focus();
+                        return;
+                    }
+                }
+
+                User user = new User();
+                if (isEditMode && currentUser != null)
+                {
+                    user.ID = currentUser.ID;
+                }
+
+                user.Name = txtName.Text.Trim();
+                user.Login = txtLogin.Text.Trim();
+                user.Password = txtPassword.Text;
+                user.Description = txtDescription.Text.Trim();
+                user.QuanLyNguoiDung = chkQuanLyNguoiDung.Checked;
+                user.CauHinhHeThong = chkCauHinhHeThong.Checked;
+                user.BaoCaoLog = chkXemBaoCao.Checked;
+
+                bool result = false;
+                if (isEditMode)
+                {
+                    result = MainForm.configs.EditUser(currentUser, user);
+                    if (result)
+                    {
+                        MessageBox.Show("Cập nhật người dùng thành công!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                        MainForm.configs.LoadUser();
+                        this.DialogResult = DialogResult.OK;
+                        this.Close();
+                    }
+                    else
+                    {
+                        MessageBox.Show("Cập nhật người dùng thất bại!", "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    }
+                }
+                else
+                {
+                    result = MainForm.configs.AddUser(user);
+                    if (result)
+                    {
+                        MessageBox.Show("Thêm người dùng thành công!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                        MainForm.configs.LoadUser();
+                        this.DialogResult = DialogResult.OK;
+                        this.Close();
+                    }
+                    else
+                    {
+                        MessageBox.Show("Thêm người dùng thất bại!", "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Lỗi: " + ex.Message, "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                Configuration.logger.Error(ex.ToString());
+            }
+        }
+
+        private void btnCancel_Click(object sender, EventArgs e)
+        {
+            this.DialogResult = DialogResult.Cancel;
+            this.Close();
+        }
+    }
+}

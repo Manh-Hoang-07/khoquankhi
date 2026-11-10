@@ -1,0 +1,145 @@
+<% include partials/headermobile %>
+
+  <div class="container-fluid">
+
+    <div class="jumbotron text-center">
+      <!-- Left-aligned -->
+      <form>
+
+        <div class="media"style="width:90%; margin: auto;">
+          <% if (reqbody.fileAnhKMTimKiem == "") { -%>
+            <div class="media-left media-middle">
+              <img id="anhKMTimKiem" src="faceEmpty.jpg" style="width:140px" hidden>
+            </div>
+          <% } else { -%>
+            <div class="media-left media-middle">
+              <img id="anhKMTimKiem" src=<%=reqbody.fileAnhKMTimKiem%> style="width:140px">
+            </div>
+            <% } -%>
+
+
+          <div class="media-body">
+            <h3>BÁO CÁO KHUÔN MẶT</h3>
+            <!-- <p>Hệ thống camera giám sát tại tỉnh Bắc Giang</p> -->
+          </div>
+        </div>
+      </form>
+
+
+
+      <% include partials/panel_timkiem_khuonmatmobile %>
+
+    </div>
+
+    <div class="row">
+
+      <% if (khuonmats != null) { -%>
+        <% khuonmats.forEach(function(khuonmat, index){ %>
+          <div class="col-lg-12 col-md-12 col-sm-12">
+            <div class="thumbnail">
+              <!-- <h1> <%=khuonmat.index%></h1> -->
+              <div class="media">
+                <div class="media-left">
+                  <img class="avatar media-object" src=<%=khuonmat.KhuonMatPath%> class="media-object" style="width:120px" data-isdoichieuthanhcong="<%=khuonmat.IsDoiChieuThanhCong%>" data-isfacesearch="<%=khuonmat.IsFaceSearch%>" data-thoigian="<%=khuonmat.EventDateTime%>" data-vitri="<%=khuonmat.TenCam%>" data-ngaygio="<%=khuonmat.EventDateTimeRec%>" data-vitri="<%=khuonmat.TenCam%>" data-tenbangsql="<%=khuonmat.Tenbangsql%>" data-idevent="<%=khuonmat.ID%>" data-anhbs="<%=khuonmat.VehicleImagePath%>" data-anhkm="<%=khuonmat.KhuonMatPath%>" data-video="<%=khuonmat.RecordingPath%>" data-toggle="modal" data-target="#modalChiTietKhuonMat">
+                </div>
+                <div class="media-body">
+                  <p class="media-heading">
+                    <% if (khuonmat.IsDoiChieuThanhCong == true) { %>
+                    <button type="button" class="btn btn-danger btn-xs" data-isdoichieuthanhcong="<%=khuonmat.IsDoiChieuThanhCong%>" data-isfacesearch="<%=khuonmat.IsFaceSearch%>" data-thoigian="<%=khuonmat.EventDateTime%>" data-vitri="<%=khuonmat.TenCam%>" data-ngaygio="<%=khuonmat.EventDateTimeRec%>" data-vitri="<%=khuonmat.TenCam%>" data-tenbangsql="<%=khuonmat.Tenbangsql%>" data-idevent="<%=khuonmat.ID%>" data-anhbs="<%=khuonmat.VehicleImagePath%>" data-anhkm="<%=khuonmat.KhuonMatPath%>" data-video="<%=khuonmat.RecordingPath%>" data-toggle="modal"
+                      data-target="#modalChiTietKhuonMat">Cảnh báo</button>
+                    <% } else { -%>
+                      <button type="button" class="btn btn-info btn-xs" data-isdoichieuthanhcong="<%=khuonmat.IsDoiChieuThanhCong%>" data-isfacesearch="<%=khuonmat.IsFaceSearch%>" data-thoigian="<%=khuonmat.EventDateTime%>" data-vitri="<%=khuonmat.TenCam%>" data-ngaygio="<%=khuonmat.EventDateTimeRec%>" data-vitri="<%=khuonmat.TenCam%>" data-tenbangsql="<%=khuonmat.Tenbangsql%>" data-idevent="<%=khuonmat.ID%>" data-anhbs="<%=khuonmat.VehicleImagePath%>" data-anhkm="<%=khuonmat.KhuonMatPath%>" data-video="<%=khuonmat.RecordingPath%>" data-toggle="modal"
+                        data-target="#modalChiTietKhuonMat">Chi tiết</button>
+                      <% } -%>
+                  </p>
+                  <p><%=khuonmat.EventDateTime%></p>
+                  <% if (khuonmat.DiemDoiChieu != "") { %>
+                    <p><%=khuonmat.TenCam%> - Điểm: <%=khuonmat.DiemDoiChieu%></p>
+                  <% } else { -%>
+                    <p><%=khuonmat.TenCam%></p>
+                      <% } -%>
+                </div>
+              </div>
+
+              <img src=<%=khuonmat.VehicleImagePath%> width=100% data-isdoichieuthanhcong="<%=khuonmat.IsDoiChieuThanhCong%>" data-isfacesearch="<%=khuonmat.IsFaceSearch%>" data-thoigian="<%=khuonmat.EventDateTime%>" data-vitri="<%=khuonmat.TenCam%>" data-ngaygio="<%=khuonmat.EventDateTimeRec%>" data-vitri="<%=khuonmat.TenCam%>" data-tenbangsql="<%=khuonmat.Tenbangsql%>" data-idevent="<%=khuonmat.ID%>" data-anhbs="<%=khuonmat.VehicleImagePath%>" data-anhkm="<%=khuonmat.KhuonMatPath%>" data-video="<%=khuonmat.RecordingPath%>" data-toggle="modal" data-target="#modalChiTietKhuonMat">
+            </div>
+
+          </div>
+          <% }); %>
+            <% } else { -%>
+
+              <% } -%>
+
+    </div>
+    <!-- Pagging -->
+    <div>
+      <% if (pageCount > 1) { %>
+        <ul class="pagination pagination-lg text-center">
+          <% if (currentPage > 1) { %>
+            <li id="trangdau"><a>&laquo;</a></li>
+          <% } %>
+              <% var i = 1;
+	            if (currentPage > 5) {
+	                i = +currentPage - 4;
+	            } %>
+              <% if (i !== 1) { %>
+                <li class="disabled"><a href="#">...</a></li>
+              <% } %>
+              <% for (i; i<=pageCount; i++) { %>
+                  <% if (currentPage == i) { %>
+                    <li class="active"><span><%= i %> <span class="sr-only">(current)</span></span>
+                    </li>
+                    <% } else { %>
+                      <li>
+                        <a><%= i %></a>
+                      </li>
+                      <% } %>
+                  <% if (i == (+currentPage + 4)) { %>
+                    <li class="disabled" id="trang..."><a>...</a></li>
+                    <% break; } %>
+              <% } %>
+              <% if (currentPage != pageCount) { %>
+                    <li id="trangcuoi"><a>&raquo;</a></li>
+              <% } %>
+        </ul>
+        <% } %>
+    </div>
+
+    <!-- Modal chi tiet -->
+    <% include modal/modal_chitiet_km_mobile %>
+    <% include modal/modal_chitiet_chonanh %>
+    <% include modal/modal_dactinh_km %>
+    <% include modal/modal_doituong_km %>
+    <!-- function jquery -->
+    <% include scripts/jquerykhuonmat %>
+    <script type="text/javascript">
+      var isIPNoiMang = <%-JSON.stringify(isIPNoiMang)%>;
+      var ipKhuonMat = <%-JSON.stringify(ipKhuonMat)%>;
+      var ipAnNinh = <%-JSON.stringify(ipAnNinh)%>;
+      var ipDenDo = <%-JSON.stringify(ipDenDo)%>;
+      var ipBienSo = <%-JSON.stringify(ipBienSo)%>;
+
+      function MoThongBao(){
+        $('#modalChiTietKhuonMat').modal('show');
+      }
+    </script>
+    <script src="/node_modules/sweetalert2/dist/sweetalert2.all.min.js"></script>
+    <!-- <script src="/bower_components/jquery.js"></script> -->
+    <script src="/bower_components/jquery.bridget.js"></script>
+    <script src="/bower_components/jquery.mousewheel.js"></script>
+    <script src="/bower_components/jquery.event.drag.js"></script>
+    <script src="/bower_components/screenfull.js"></script>
+    <script src="/bower_components/gajs.js"></script>
+    <script src="/bower_components/hammer.js"></script>
+    <script src="/bower_components/PreventGhostClick.js"></script>
+
+
+    <script src="/node_modules/magnificent/src/js/mag-analytics.js"></script>
+    <script src="/node_modules/magnificent/src/js/mag.js"></script>
+    <script src="/node_modules/magnificent/src/js/mag-jquery.js"></script>
+    <script src="/node_modules/magnificent/src/js/mag-control.js"></script>
+    <script src="/views/scripts/indexZoomAnh.js"></script>
+
+    <% include scripts/jqueryNotification %>
+
+    <% include partials/footer %>
