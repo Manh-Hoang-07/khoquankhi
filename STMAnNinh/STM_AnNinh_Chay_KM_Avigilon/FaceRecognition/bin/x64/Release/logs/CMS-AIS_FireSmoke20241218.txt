@@ -1,0 +1,63 @@
+2024-12-18 15:31:26.767 +07:00 [INF] ########################################################################################
+2024-12-18 15:31:26.902 +07:00 [INF] Start Application
+2024-12-18 15:31:34.575 +07:00 [ERR] CAM: 2-Camera2 start error: System.TypeInitializationException: The type initializer for '<Module>' threw an exception. ---> System.IO.FileLoadException: Could not load file or assembly 'System.Memory, Version=4.0.1.1, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51' or one of its dependencies. The located assembly's manifest definition does not match the assembly reference. (Exception from HRESULT: 0x80131040)
+   at SharpGen.Runtime.TypeDataRegistrationHelper.RegisterImpl()
+   at SharpGenModuleInitializer.Initialize() in D:\a\Vortice.Windows\Vortice.Windows\src\Vortice.MediaFoundation\SharpGen.Generator\SharpGen.Generator.SharpGenModuleGenerator\SharpGen.Module.g.cs:line 233
+   at .cctor()
+   --- End of inner exception stack trace ---
+   at SilverSea.VXVideoPlayer.Utils.GetAudioDevices()
+   at SilverSea.VXVideoPlayer.VXVideoPlayer.InitPlayer()
+   at SilverSea.VXVideoPlayer.VXVideoPlayer..ctor()
+   at SilverSea.Video.Tools.VXVideoPlayerCtrl..ctor()
+   at SilverSea.Video.Tools.Camera.CreateVideoPlayer(String videoURL, IVideoSource& videoStream, IVideoSourcePlayer& videoSourcePlayer, Boolean usingVPORT, Boolean usingVMS)
+   at SilverSea.Video.Tools.Camera.Start()
+   at STM_AnNinh.ucCamera.Start()
+2024-12-18 15:31:39.290 +07:00 [INF] Login: Admin
+2024-12-18 15:31:42.354 +07:00 [INF] Stop Lane Analyze - Camera2
+2024-12-18 15:31:55.242 +07:00 [ERR] CAM: 2-Camera2 start error: System.TypeInitializationException: The type initializer for '<Module>' threw an exception. ---> System.IO.FileLoadException: Could not load file or assembly 'System.Memory, Version=4.0.1.1, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51' or one of its dependencies. The located assembly's manifest definition does not match the assembly reference. (Exception from HRESULT: 0x80131040)
+   at SharpGen.Runtime.TypeDataRegistrationHelper.RegisterImpl()
+   at SharpGenModuleInitializer.Initialize() in D:\a\Vortice.Windows\Vortice.Windows\src\Vortice.MediaFoundation\SharpGen.Generator\SharpGen.Generator.SharpGenModuleGenerator\SharpGen.Module.g.cs:line 233
+   at .cctor()
+   --- End of inner exception stack trace ---
+   at SilverSea.VXVideoPlayer.Utils.GetAudioDevices()
+   at SilverSea.VXVideoPlayer.VXVideoPlayer.InitPlayer()
+   at SilverSea.VXVideoPlayer.VXVideoPlayer..ctor()
+   at SilverSea.Video.Tools.VXVideoPlayerCtrl..ctor()
+   at SilverSea.Video.Tools.Camera.CreateVideoPlayer(String videoURL, IVideoSource& videoStream, IVideoSourcePlayer& videoSourcePlayer, Boolean usingVPORT, Boolean usingVMS)
+   at SilverSea.Video.Tools.Camera.Start()
+   at STM_AnNinh.ucCamera.Start()
+2024-12-18 15:31:56.317 +07:00 [INF] Stop Lane Analyze - Camera2
+2024-12-18 15:31:56.352 +07:00 [INF] Stop Application
+2024-12-18 15:35:13.408 +07:00 [INF] ########################################################################################
+2024-12-18 15:35:13.435 +07:00 [INF] Start Application
+2024-12-18 15:35:19.828 +07:00 [INF] Login: Admin
+2024-12-18 15:35:26.500 +07:00 [INF] Stop Lane Analyze - Camera2
+2024-12-18 15:35:30.684 +07:00 [ERR] CAM: 2-Camera2 error: VXVideoPlayerCtrl reconnect 1 in progress!. rtsp://127.0.0.1:8554/view100/cam38_2024/12/18 08:35:30
+2024-12-18 15:35:30.804 +07:00 [ERR] CAM: 2-Camera2 error: VXVideoPlayerCtrl.
+Open input failed! Immediate exit requested
+2024-12-18 15:35:34.184 +07:00 [INF] Stop Lane Analyze - Camera2
+2024-12-18 15:35:34.207 +07:00 [ERR] CAM: 2-Camera2 error: VXVideoPlayerCtrl.
+Open input failed! Immediate exit requested
+2024-12-18 15:35:34.324 +07:00 [INF] Stop Application
+2024-12-18 15:38:59.893 +07:00 [INF] ########################################################################################
+2024-12-18 15:38:59.922 +07:00 [INF] Start Application
+2024-12-18 15:39:18.098 +07:00 [ERR] CAM: 2-Camera2 error: VXVideoPlayerCtrl reconnect 1 in progress!. rtsp://127.0.0.1:8554/view100/cam38_2024/12/18 08:39:18
+2024-12-18 15:39:18.224 +07:00 [ERR] CAM: 2-Camera2 error: VXVideoPlayerCtrl.
+Open input failed! Immediate exit requested
+2024-12-18 15:39:33.377 +07:00 [ERR] CAM: 2-Camera2 error: VXVideoPlayerCtrl reconnect 2 in progress!. rtsp://127.0.0.1:8554/view100/cam38_2024/12/18 08:39:33
+2024-12-18 15:39:33.502 +07:00 [ERR] CAM: 2-Camera2 error: VXVideoPlayerCtrl.
+Open input failed! Immediate exit requested
+2024-12-18 15:39:49.829 +07:00 [ERR] CAM: 2-Camera2 error: VXVideoPlayerCtrl.
+Open input failed! Error number -138 occurred
+2024-12-18 15:39:58.759 +07:00 [ERR] CAM: 2-Camera2 error: VXVideoPlayerCtrl reconnect 3 in progress!. rtsp://127.0.0.1:8554/view100/cam38_2024/12/18 08:39:58
+2024-12-18 15:40:10.294 +07:00 [INF] Login: Admin
+2024-12-18 15:40:15.085 +07:00 [ERR] CAM: 2-Camera2 error: VXVideoPlayerCtrl.
+Open input failed! Error number -138 occurred
+2024-12-18 15:40:34.055 +07:00 [ERR] CAM: 2-Camera2 error: VXVideoPlayerCtrl reconnect 4 in progress!. rtsp://127.0.0.1:8554/view100/cam38_2024/12/18 08:40:34
+2024-12-18 15:40:50.415 +07:00 [ERR] CAM: 2-Camera2 error: VXVideoPlayerCtrl.
+Open input failed! Error number -138 occurred
+2024-12-18 15:41:09.425 +07:00 [ERR] CAM: 2-Camera2 error: VXVideoPlayerCtrl reconnect 5 in progress!. rtsp://127.0.0.1:8554/view100/cam38_2024/12/18 08:41:09
+2024-12-18 15:41:10.040 +07:00 [INF] Stop Lane Analyze - Camera2
+2024-12-18 15:41:10.094 +07:00 [ERR] CAM: 2-Camera2 error: VXVideoPlayerCtrl.
+Open input failed! Immediate exit requested
+2024-12-18 15:41:10.197 +07:00 [INF] Stop Application

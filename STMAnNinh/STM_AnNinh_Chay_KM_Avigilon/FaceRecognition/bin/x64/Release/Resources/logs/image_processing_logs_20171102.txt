@@ -1,0 +1,6 @@
+
+Date: 02/11/2017 - Time: 13:05:56 - Message: Binary phase. Result: . Time: 23
+
+Date: 02/11/2017 - Time: 13:05:59 - Message: Binary phase. Result: 29-L5-6688. Time: 23
+
+Date: 02/11/2017 - Time: 22:54:33 - Message: Binary phase. Result: 30-L2-1296. Time: 31

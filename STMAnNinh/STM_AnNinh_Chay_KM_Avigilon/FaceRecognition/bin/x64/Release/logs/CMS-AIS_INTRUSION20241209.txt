@@ -1,0 +1,15 @@
+2024-12-09 13:49:32.920 +07:00 [INF] ########################################################################################
+2024-12-09 13:49:32.939 +07:00 [INF] Start Application
+2024-12-09 13:49:52.667 +07:00 [INF] Stop Lane Analyze - Camera1
+2024-12-09 13:49:52.672 +07:00 [ERR] System.NullReferenceException: Object reference not set to an instance of an object.
+   at STM_AnNinh.ucCamera.StopAnalyze() in E:\MyProjects\AI.AnNinh\STM_AnNinh_Chay_KM_Avigilon\FaceRecognition\ObjectControl\ucCamera.cs:line 393
+   at STM_AnNinh.MainForm.StopCamera() in E:\MyProjects\AI.AnNinh\STM_AnNinh_Chay_KM_Avigilon\FaceRecognition\FormGiaoDien\MainForm.cs:line 1166
+2024-12-09 13:49:52.674 +07:00 [INF] Stop Application
+2024-12-09 13:52:50.570 +07:00 [INF] ########################################################################################
+2024-12-09 13:52:50.604 +07:00 [INF] Start Application
+2024-12-09 13:52:54.782 +07:00 [INF] Stop Lane Analyze - Camera1
+2024-12-09 13:52:55.030 +07:00 [INF] Stop Application
+2024-12-09 13:54:14.130 +07:00 [INF] ########################################################################################
+2024-12-09 13:54:14.152 +07:00 [INF] Start Application
+2024-12-09 13:54:18.525 +07:00 [INF] Stop Lane Analyze - Camera1
+2024-12-09 13:54:18.662 +07:00 [INF] Stop Application

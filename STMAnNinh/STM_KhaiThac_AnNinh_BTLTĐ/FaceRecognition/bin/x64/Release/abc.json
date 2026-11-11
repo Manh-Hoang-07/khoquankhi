@@ -1,0 +1,50 @@
+[
+  {
+    "ngaygio": "2023-11-02T11:09:33",
+    "loaiBaoCao": 1,
+    "idEvent": -1,
+    "idElasticBienSo": "UGA4josBtuwQfLnC4MgW",
+    "bienSo": "90-D1-90644",
+    "tenbang": "tbleventbs_2023_11_02",
+    "vitri": "ĐGS Cam 01",
+    "vido": 21.046334969677,
+    "kinhdo": 105.798575878143,
+    "vehicleimagepath": "D:\\DuLieuAnh\\2023_Thang_11\\02_11_2023\\Cam1\\110933_431_Cam1_View100ID_12_12_1BBAI.jpg",
+    "recBienSo": "",
+    "fileAnhTrungKhop": "",
+    "fileAnhGoc": "",
+    "fileAnhKM": ""
+  },
+  {
+    "ngaygio": "2023-11-02T11:09:34",
+    "loaiBaoCao": 1,
+    "idEvent": -1,
+    "idElasticBienSo": "VmA4josBtuwQfLnC9Mgp",
+    "bienSo": "90-D1-41995",
+    "tenbang": "tbleventbs_2023_11_02",
+    "vitri": "ĐGS Cam 01",
+    "vido": 21.046334969677,
+    "kinhdo": 105.798575878143,
+    "vehicleimagepath": "D:\\DuLieuAnh\\2023_Thang_11\\02_11_2023\\Cam1\\110934_641_Cam1_View100ID_12_12_1BBAI.jpg",
+    "recBienSo": "",
+    "fileAnhTrungKhop": "",
+    "fileAnhGoc": "",
+    "fileAnhKM": ""
+  },
+  {
+    "ngaygio": "2023-11-02T11:09:41",
+    "loaiBaoCao": 1,
+    "idEvent": -1,
+    "idElasticBienSo": "XWA5josBtuwQfLnCA8gS",
+    "bienSo": "98C-29069",
+    "tenbang": "tbleventbs_2023_11_02",
+    "vitri": "ĐGS Cam 01",
+    "vido": 21.046334969677,
+    "kinhdo": 105.798575878143,
+    "vehicleimagepath": "D:\\DuLieuAnh\\2023_Thang_11\\02_11_2023\\Cam1\\110941_880_Cam1_View100ID_12_12_1BBAI.jpg",
+    "recBienSo": "",
+    "fileAnhTrungKhop": "",
+    "fileAnhGoc": "",
+    "fileAnhKM": ""
+  }
+]

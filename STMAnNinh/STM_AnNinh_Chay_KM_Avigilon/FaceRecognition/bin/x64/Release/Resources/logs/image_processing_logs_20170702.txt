@@ -1,0 +1,6 @@
+
+Date: 02/07/2017 - Time: 21:44:38 - Message: Binary phase. Result: 29U-72152. Time: 250
+
+Date: 02/07/2017 - Time: 21:44:52 - Message: Binary phase. Result: . Time: 234
+
+Date: 02/07/2017 - Time: 21:45:16 - Message: Binary phase. Result: 29-D1-54901. Time: 228

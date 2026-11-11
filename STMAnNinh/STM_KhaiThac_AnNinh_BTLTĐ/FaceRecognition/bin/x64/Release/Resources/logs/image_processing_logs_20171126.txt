@@ -1,0 +1,162 @@
+
+Date: 26/11/2017 - Time: 19:22:18 - Message: Binary phase. Result: . Time: 35
+
+Date: 26/11/2017 - Time: 19:22:20 - Message: Binary phase. Result: . Time: 22
+
+Date: 26/11/2017 - Time: 19:22:34 - Message: Binary phase. Result: . Time: 27
+
+Date: 26/11/2017 - Time: 19:51:23 - Message: Binary phase. Result: . Time: 22
+
+Date: 26/11/2017 - Time: 19:51:27 - Message: Binary phase. Result: . Time: 32
+
+Date: 26/11/2017 - Time: 19:51:32 - Message: Binary phase. Result: 29-L5-6688. Time: 26
+
+Date: 26/11/2017 - Time: 19:51:33 - Message: Binary phase. Result: . Time: 25
+
+Date: 26/11/2017 - Time: 20:14:01 - Message: Binary phase. Result: . Time: 19
+
+Date: 26/11/2017 - Time: 20:14:02 - Message: Binary phase. Result: . Time: 21
+
+Date: 26/11/2017 - Time: 20:14:03 - Message: Binary phase. Result: . Time: 19
+
+Date: 26/11/2017 - Time: 20:14:05 - Message: Binary phase. Result: . Time: 17
+
+Date: 26/11/2017 - Time: 20:16:59 - Message: Binary phase. Result: . Time: 22
+
+Date: 26/11/2017 - Time: 20:19:57 - Message: Binary phase. Result: . Time: 34
+
+Date: 26/11/2017 - Time: 20:20:22 - Message: Binary phase. Result: . Time: 22
+
+Date: 26/11/2017 - Time: 20:20:23 - Message: Binary phase. Result: . Time: 20
+
+Date: 26/11/2017 - Time: 20:50:50 - Message: Binary phase. Result: . Time: 20
+
+Date: 26/11/2017 - Time: 20:50:55 - Message: Binary phase. Result: 29-L5-6688. Time: 23
+
+Date: 26/11/2017 - Time: 20:51:01 - Message: Binary phase. Result: 42-TB1-10393. Time: 24
+
+Date: 26/11/2017 - Time: 20:51:11 - Message: Binary phase. Result: . Time: 20
+
+Date: 26/11/2017 - Time: 20:56:41 - Message: Binary phase. Result: . Time: 20
+
+Date: 26/11/2017 - Time: 20:56:45 - Message: Binary phase. Result: . Time: 20
+
+Date: 26/11/2017 - Time: 21:10:15 - Message: Binary phase. Result: . Time: 19
+
+Date: 26/11/2017 - Time: 22:21:19 - Message: Binary phase. Result: . Time: 20
+
+Date: 26/11/2017 - Time: 22:21:26 - Message: Binary phase. Result: 29-L5-6688. Time: 23
+
+Date: 26/11/2017 - Time: 22:32:35 - Message: Binary phase. Result: . Time: 20
+
+Date: 26/11/2017 - Time: 22:32:36 - Message: Binary phase. Result: . Time: 21
+
+Date: 26/11/2017 - Time: 22:32:38 - Message: Binary phase. Result: . Time: 31
+
+Date: 26/11/2017 - Time: 22:32:45 - Message: Binary phase. Result: 29Z-6114. Time: 26
+
+Date: 26/11/2017 - Time: 22:32:53 - Message: Binary phase. Result: . Time: 21
+
+Date: 26/11/2017 - Time: 22:32:54 - Message: Binary phase. Result: . Time: 21
+
+Date: 26/11/2017 - Time: 22:32:54 - Message: Binary phase. Result: . Time: 23
+
+Date: 26/11/2017 - Time: 22:32:55 - Message: Binary phase. Result: . Time: 17
+
+Date: 26/11/2017 - Time: 22:32:59 - Message: Binary phase. Result: 46D-487.47. Time: 30
+
+Date: 26/11/2017 - Time: 22:33:35 - Message: Binary phase. Result: 29Z-6114. Time: 25
+
+Date: 26/11/2017 - Time: 22:33:38 - Message: Binary phase. Result: . Time: 31
+
+Date: 26/11/2017 - Time: 22:35:02 - Message: Binary phase. Result: . Time: 28
+
+Date: 26/11/2017 - Time: 22:35:03 - Message: Binary phase. Result: . Time: 20
+
+Date: 26/11/2017 - Time: 22:35:06 - Message: Binary phase. Result: . Time: 30
+
+Date: 26/11/2017 - Time: 22:35:11 - Message: Binary phase. Result: 29-L5-6688. Time: 37
+
+Date: 26/11/2017 - Time: 22:35:12 - Message: Binary phase. Result: 29Z-6114. Time: 25
+
+Date: 26/11/2017 - Time: 22:39:13 - Message: Binary phase. Result: . Time: 23
+
+Date: 26/11/2017 - Time: 22:39:16 - Message: Binary phase. Result: . Time: 22
+
+Date: 26/11/2017 - Time: 22:39:17 - Message: Binary phase. Result: . Time: 19
+
+Date: 26/11/2017 - Time: 22:39:19 - Message: Binary phase. Result: . Time: 26
+
+Date: 26/11/2017 - Time: 22:39:19 - Message: Binary phase. Result: . Time: 20
+
+Date: 26/11/2017 - Time: 22:41:12 - Message: Binary phase. Result: . Time: 24
+
+Date: 26/11/2017 - Time: 22:41:13 - Message: Binary phase. Result: . Time: 22
+
+Date: 26/11/2017 - Time: 22:41:16 - Message: Binary phase. Result: . Time: 26
+
+Date: 26/11/2017 - Time: 22:41:20 - Message: Binary phase. Result: 29-L5-6688. Time: 23
+
+Date: 26/11/2017 - Time: 22:41:22 - Message: Binary phase. Result: 29Z-6114. Time: 25
+
+Date: 26/11/2017 - Time: 22:41:25 - Message: Binary phase. Result: . Time: 24
+
+Date: 26/11/2017 - Time: 22:41:31 - Message: Binary phase. Result: . Time: 23
+
+Date: 26/11/2017 - Time: 22:41:32 - Message: Binary phase. Result: . Time: 23
+
+Date: 26/11/2017 - Time: 22:41:32 - Message: Binary phase. Result: . Time: 21
+
+Date: 26/11/2017 - Time: 22:41:37 - Message: Binary phase. Result: . Time: 20
+
+Date: 26/11/2017 - Time: 22:42:12 - Message: Binary phase. Result: 29-L5-6688. Time: 27
+
+Date: 26/11/2017 - Time: 22:42:14 - Message: Binary phase. Result: 29Z-6114. Time: 29
+
+Date: 26/11/2017 - Time: 22:42:18 - Message: Binary phase. Result: . Time: 21
+
+Date: 26/11/2017 - Time: 22:42:23 - Message: Binary phase. Result: . Time: 23
+
+Date: 26/11/2017 - Time: 22:42:24 - Message: Binary phase. Result: . Time: 21
+
+Date: 26/11/2017 - Time: 22:42:28 - Message: Binary phase. Result: . Time: 20
+
+Date: 26/11/2017 - Time: 22:42:52 - Message: Binary phase. Result: . Time: 22
+
+Date: 26/11/2017 - Time: 22:42:54 - Message: Binary phase. Result: . Time: 22
+
+Date: 26/11/2017 - Time: 22:42:55 - Message: Binary phase. Result: . Time: 28
+
+Date: 26/11/2017 - Time: 22:42:55 - Message: Binary phase. Result: . Time: 25
+
+Date: 26/11/2017 - Time: 22:42:55 - Message: Binary phase. Result: . Time: 22
+
+Date: 26/11/2017 - Time: 22:42:58 - Message: Binary phase. Result: . Time: 20
+
+Date: 26/11/2017 - Time: 22:42:58 - Message: Binary phase. Result: . Time: 28
+
+Date: 26/11/2017 - Time: 22:42:58 - Message: Binary phase. Result: . Time: 28
+
+Date: 26/11/2017 - Time: 22:43:16 - Message: Binary phase. Result: . Time: 25
+
+Date: 26/11/2017 - Time: 22:43:18 - Message: Binary phase. Result: . Time: 23
+
+Date: 26/11/2017 - Time: 22:43:21 - Message: Binary phase. Result: . Time: 19
+
+Date: 26/11/2017 - Time: 22:43:25 - Message: Binary phase. Result: 29-L5-6688. Time: 23
+
+Date: 26/11/2017 - Time: 22:43:30 - Message: Binary phase. Result: . Time: 30
+
+Date: 26/11/2017 - Time: 22:43:35 - Message: Binary phase. Result: . Time: 23
+
+Date: 26/11/2017 - Time: 22:43:36 - Message: Binary phase. Result: . Time: 24
+
+Date: 26/11/2017 - Time: 22:43:36 - Message: Binary phase. Result: . Time: 18
+
+Date: 26/11/2017 - Time: 22:43:41 - Message: Binary phase. Result: 14D-487.47. Time: 24
+
+Date: 26/11/2017 - Time: 22:45:18 - Message: Binary phase. Result: . Time: 27
+
+Date: 26/11/2017 - Time: 22:45:21 - Message: Binary phase. Result: 23-T7-0516. Time: 24
+
+Date: 26/11/2017 - Time: 22:45:33 - Message: Binary phase. Result: 30-L2-1291. Time: 26

@@ -1,0 +1,10 @@
+
+Date: 06/08/2016 - Time: 16:30:17 - Message: Rotate phase 0. Result: 
+
+Date: 06/08/2016 - Time: 16:30:17 - Message: Rotate phase 1. Result: 
+
+Date: 06/08/2016 - Time: 16:30:17 - Message: Resize phase 0. Result: 
+
+Date: 06/08/2016 - Time: 16:30:17 - Message: Resize phase 1. Result: 
+
+Date: 06/08/2016 - Time: 16:30:17 - Message: engine 2 processing!

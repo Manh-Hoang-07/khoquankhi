@@ -1,0 +1,144 @@
+
+Date: 02/03/2018 - Time: 14:24:19 - Message: Binary phase. Result: 34C-001.72. Time: 35
+
+Date: 02/03/2018 - Time: 14:24:19 - Message: Binary phase. Result: . Time: 132
+
+Date: 02/03/2018 - Time: 14:25:10 - Message: Binary phase. Result: 30S-6661. Time: 31
+
+Date: 02/03/2018 - Time: 14:25:10 - Message: Binary phase. Result: . Time: 87
+
+Date: 02/03/2018 - Time: 14:25:19 - Message: Binary phase. Result: 51C-55693. Time: 30
+
+Date: 02/03/2018 - Time: 14:25:19 - Message: Binary phase. Result: . Time: 99
+
+Date: 02/03/2018 - Time: 14:25:27 - Message: Binary phase. Result: 34C-001.72. Time: 35
+
+Date: 02/03/2018 - Time: 14:25:27 - Message: Binary phase. Result: . Time: 95
+
+Date: 02/03/2018 - Time: 14:27:01 - Message: Binary phase. Result: 34C-001.72. Time: 37
+
+Date: 02/03/2018 - Time: 14:27:02 - Message: Binary phase. Result: . Time: 75
+
+Date: 02/03/2018 - Time: 14:27:12 - Message: Binary phase. Result: . Time: 49
+
+Date: 02/03/2018 - Time: 14:27:12 - Message: Binary phase. Result: . Time: 71
+
+Date: 02/03/2018 - Time: 14:28:03 - Message: Binary phase. Result: 34M-0693. Time: 32
+
+Date: 02/03/2018 - Time: 14:28:03 - Message: Binary phase. Result: . Time: 80
+
+Date: 02/03/2018 - Time: 14:29:21 - Message: Binary phase. Result: 90T-4381. Time: 43
+
+Date: 02/03/2018 - Time: 14:29:21 - Message: Binary phase. Result: . Time: 76
+
+Date: 02/03/2018 - Time: 14:35:03 - Message: Binary phase. Result: 90T-4381. Time: 49
+
+Date: 02/03/2018 - Time: 14:35:42 - Message: Binary phase. Result: 34C-001.72. Time: 38
+
+Date: 02/03/2018 - Time: 14:35:46 - Message: Binary phase. Result: 30S-6661. Time: 40
+
+Date: 02/03/2018 - Time: 14:35:56 - Message: Binary phase. Result: 51C-55693. Time: 38
+
+Date: 02/03/2018 - Time: 14:36:05 - Message: Binary phase. Result: 34M-0693. Time: 31
+
+Date: 02/03/2018 - Time: 14:36:20 - Message: Binary phase. Result: 90T-4381. Time: 41
+
+Date: 02/03/2018 - Time: 14:36:23 - Message: Binary phase. Result: 30S-6661. Time: 34
+
+Date: 02/03/2018 - Time: 14:36:27 - Message: Binary phase. Result: . Time: 48
+
+Date: 02/03/2018 - Time: 14:36:33 - Message: Binary phase. Result: 51C-55693. Time: 30
+
+Date: 02/03/2018 - Time: 15:33:52 - Message: Binary phase. Result: 90T-4381. Time: 42
+
+Date: 02/03/2018 - Time: 15:33:55 - Message: Binary phase. Result: 30S-6661. Time: 44
+
+Date: 02/03/2018 - Time: 15:33:59 - Message: Binary phase. Result: . Time: 48
+
+Date: 02/03/2018 - Time: 15:34:02 - Message: Binary phase. Result: . Time: 42
+
+Date: 02/03/2018 - Time: 15:34:08 - Message: Binary phase. Result: 51C-55693. Time: 32
+
+Date: 02/03/2018 - Time: 15:34:13 - Message: Binary phase. Result: 34M-0693. Time: 38
+
+Date: 02/03/2018 - Time: 15:34:29 - Message: Binary phase. Result: 30S-6661. Time: 32
+
+Date: 02/03/2018 - Time: 15:35:21 - Message: Binary phase. Result: 90T-4381. Time: 44
+
+Date: 02/03/2018 - Time: 15:36:00 - Message: Binary phase. Result: 70B-00403. Time: 174
+
+Date: 02/03/2018 - Time: 15:36:04 - Message: Binary phase. Result: 70B-00403. Time: 169
+
+Date: 02/03/2018 - Time: 15:36:14 - Message: Binary phase. Result: 70B-00403. Time: 165
+
+Date: 02/03/2018 - Time: 15:36:18 - Message: Binary phase. Result: 70B-00403. Time: 178
+
+Date: 02/03/2018 - Time: 15:36:24 - Message: Binary phase. Result: 51F-18168. Time: 84
+
+Date: 02/03/2018 - Time: 15:36:30 - Message: Binary phase. Result: 51F-18168. Time: 99
+
+Date: 02/03/2018 - Time: 15:39:07 - Message: Binary phase. Result: 30S-6661. Time: 34
+
+Date: 02/03/2018 - Time: 15:39:11 - Message: Binary phase. Result: 70B-00403. Time: 197
+
+Date: 02/03/2018 - Time: 15:45:10 - Message: Binary phase. Result: 34M-0693. Time: 36
+
+Date: 02/03/2018 - Time: 15:45:18 - Message: Binary phase. Result: 34C-001.72. Time: 33
+
+Date: 02/03/2018 - Time: 15:45:24 - Message: Binary phase. Result: 90T-4381. Time: 42
+
+Date: 02/03/2018 - Time: 15:45:54 - Message: Binary phase. Result: 34C-001.72. Time: 34
+
+Date: 02/03/2018 - Time: 15:46:11 - Message: Binary phase. Result: 90T-4381. Time: 41
+
+Date: 02/03/2018 - Time: 15:46:19 - Message: Binary phase. Result: 90T-4381. Time: 48
+
+Date: 02/03/2018 - Time: 15:46:41 - Message: Binary phase. Result: 51M-17399. Time: 91
+
+Date: 02/03/2018 - Time: 15:46:45 - Message: Binary phase. Result: 70B-00403. Time: 186
+
+Date: 02/03/2018 - Time: 15:46:49 - Message: Binary phase. Result: 70B-00403. Time: 172
+
+Date: 02/03/2018 - Time: 15:47:07 - Message: Binary phase. Result: 37D-2702. Time: 110
+
+Date: 02/03/2018 - Time: 15:47:22 - Message: Binary phase. Result: 51F-18168. Time: 76
+
+Date: 02/03/2018 - Time: 15:52:09 - Message: Binary phase. Result: . Time: 48
+
+Date: 02/03/2018 - Time: 15:52:16 - Message: Binary phase. Result: 51C-55693. Time: 40
+
+Date: 02/03/2018 - Time: 15:52:26 - Message: Binary phase. Result: 34C-001.72. Time: 39
+
+Date: 02/03/2018 - Time: 15:52:35 - Message: Binary phase. Result: 90T-4381. Time: 41
+
+Date: 02/03/2018 - Time: 15:59:56 - Message: Binary phase. Result: 90T-4381. Time: 63
+
+Date: 02/03/2018 - Time: 16:00:28 - Message: Binary phase. Result: 34C-001.72. Time: 36
+
+Date: 02/03/2018 - Time: 16:00:33 - Message: Binary phase. Result: 30S-6661. Time: 54
+
+Date: 02/03/2018 - Time: 16:00:38 - Message: Binary phase. Result: 70B-00403. Time: 170
+
+Date: 02/03/2018 - Time: 16:00:42 - Message: Binary phase. Result: 70B-00403. Time: 174
+
+Date: 02/03/2018 - Time: 16:09:43 - Message: Binary phase. Result: 90T-4381. Time: 49
+
+Date: 02/03/2018 - Time: 16:09:58 - Message: Binary phase. Result: 51C-55693. Time: 39
+
+Date: 02/03/2018 - Time: 16:13:05 - Message: Binary phase. Result: 34C-001.72. Time: 43
+
+Date: 02/03/2018 - Time: 16:15:03 - Message: Binary phase. Result: . Time: 53
+
+Date: 02/03/2018 - Time: 16:15:18 - Message: Binary phase. Result: . Time: 184
+
+Date: 02/03/2018 - Time: 16:15:48 - Message: Binary phase. Result: 70B-00403. Time: 180
+
+Date: 02/03/2018 - Time: 16:31:28 - Message: Binary phase. Result: 90T-4381. Time: 39
+
+Date: 02/03/2018 - Time: 16:31:32 - Message: Binary phase. Result: 30S-6661. Time: 38
+
+Date: 02/03/2018 - Time: 16:31:36 - Message: Binary phase. Result: 70B-00403. Time: 184
+
+Date: 02/03/2018 - Time: 16:31:41 - Message: Binary phase. Result: 70B-00403. Time: 166
+
+Date: 02/03/2018 - Time: 17:06:14 - Message: Binary phase. Result: . Time: 44

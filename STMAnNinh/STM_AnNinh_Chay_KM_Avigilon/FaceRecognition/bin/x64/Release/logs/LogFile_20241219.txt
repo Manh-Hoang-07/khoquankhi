@@ -1,0 +1,168 @@
+
+Date: 19/12/2024 - Time: 13:40:00 - Message: **************** START ****************
+
+Date: 19/12/2024 - Time: 13:40:04 - Message: LoadDatabaseConfigFile
+
+Date: 19/12/2024 - Time: 13:40:04 - Message: CheckDatabaseConnection
+
+Date: 19/12/2024 - Time: 13:42:53 - Message: **************** START ****************
+
+Date: 19/12/2024 - Time: 13:42:57 - Message: LoadDatabaseConfigFile
+
+Date: 19/12/2024 - Time: 13:42:57 - Message: CheckDatabaseConnection
+
+Date: 19/12/2024 - Time: 13:46:49 - Message: **************** START ****************
+
+Date: 19/12/2024 - Time: 13:46:52 - Message: LoadDatabaseConfigFile
+
+Date: 19/12/2024 - Time: 13:46:52 - Message: CheckDatabaseConnection
+
+Date: 19/12/2024 - Time: 13:49:35 - Message: **************** START ****************
+
+Date: 19/12/2024 - Time: 13:49:38 - Message: LoadDatabaseConfigFile
+
+Date: 19/12/2024 - Time: 13:49:38 - Message: CheckDatabaseConnection
+
+Date: 19/12/2024 - Time: 13:52:07 - Message: **************** START ****************
+
+Date: 19/12/2024 - Time: 13:52:10 - Message: LoadDatabaseConfigFile
+
+Date: 19/12/2024 - Time: 13:52:10 - Message: CheckDatabaseConnection
+
+Date: 19/12/2024 - Time: 13:54:53 - Message: **************** START ****************
+
+Date: 19/12/2024 - Time: 13:54:56 - Message: LoadDatabaseConfigFile
+
+Date: 19/12/2024 - Time: 13:54:56 - Message: CheckDatabaseConnection
+
+Date: 19/12/2024 - Time: 14:11:48 - Message: **************** START ****************
+
+Date: 19/12/2024 - Time: 14:11:51 - Message: LoadDatabaseConfigFile
+
+Date: 19/12/2024 - Time: 14:11:51 - Message: CheckDatabaseConnection
+
+Date: 19/12/2024 - Time: 14:20:31 - Message: **************** START ****************
+
+Date: 19/12/2024 - Time: 14:20:35 - Message: LoadDatabaseConfigFile
+
+Date: 19/12/2024 - Time: 14:20:35 - Message: CheckDatabaseConnection
+
+Date: 19/12/2024 - Time: 14:37:16 - Message: **************** START ****************
+
+Date: 19/12/2024 - Time: 14:37:20 - Message: LoadDatabaseConfigFile
+
+Date: 19/12/2024 - Time: 14:37:20 - Message: CheckDatabaseConnection
+
+Date: 19/12/2024 - Time: 14:41:22 - Message: **************** START ****************
+
+Date: 19/12/2024 - Time: 14:41:25 - Message: LoadDatabaseConfigFile
+
+Date: 19/12/2024 - Time: 14:41:25 - Message: CheckDatabaseConnection
+
+Date: 19/12/2024 - Time: 14:44:59 - Message: **************** START ****************
+
+Date: 19/12/2024 - Time: 14:45:03 - Message: LoadDatabaseConfigFile
+
+Date: 19/12/2024 - Time: 14:45:03 - Message: CheckDatabaseConnection
+
+Date: 19/12/2024 - Time: 14:48:13 - Message: **************** START ****************
+
+Date: 19/12/2024 - Time: 14:48:17 - Message: LoadDatabaseConfigFile
+
+Date: 19/12/2024 - Time: 14:48:17 - Message: CheckDatabaseConnection
+
+Date: 19/12/2024 - Time: 14:51:32 - Message: **************** START ****************
+
+Date: 19/12/2024 - Time: 14:51:36 - Message: LoadDatabaseConfigFile
+
+Date: 19/12/2024 - Time: 14:51:36 - Message: CheckDatabaseConnection
+
+Date: 19/12/2024 - Time: 15:00:11 - Message: **************** START ****************
+
+Date: 19/12/2024 - Time: 15:00:15 - Message: LoadDatabaseConfigFile
+
+Date: 19/12/2024 - Time: 15:00:15 - Message: CheckDatabaseConnection
+
+Date: 19/12/2024 - Time: 15:02:35 - Message: **************** START ****************
+
+Date: 19/12/2024 - Time: 15:02:39 - Message: LoadDatabaseConfigFile
+
+Date: 19/12/2024 - Time: 15:02:39 - Message: CheckDatabaseConnection
+
+Date: 19/12/2024 - Time: 15:04:23 - Message: **************** START ****************
+
+Date: 19/12/2024 - Time: 15:04:27 - Message: LoadDatabaseConfigFile
+
+Date: 19/12/2024 - Time: 15:04:27 - Message: CheckDatabaseConnection
+
+Date: 19/12/2024 - Time: 15:12:16 - Message: **************** START ****************
+
+Date: 19/12/2024 - Time: 15:12:19 - Message: LoadDatabaseConfigFile
+
+Date: 19/12/2024 - Time: 15:12:19 - Message: CheckDatabaseConnection
+
+Date: 19/12/2024 - Time: 15:15:16 - Message: **************** START ****************
+
+Date: 19/12/2024 - Time: 15:15:19 - Message: LoadDatabaseConfigFile
+
+Date: 19/12/2024 - Time: 15:15:19 - Message: CheckDatabaseConnection
+
+Date: 19/12/2024 - Time: 16:30:11 - Message: **************** START ****************
+
+Date: 19/12/2024 - Time: 16:30:16 - Message: LoadDatabaseConfigFile
+
+Date: 19/12/2024 - Time: 16:30:16 - Message: CheckDatabaseConnection
+
+Date: 19/12/2024 - Time: 16:32:04 - Message: **************** START ****************
+
+Date: 19/12/2024 - Time: 16:32:08 - Message: LoadDatabaseConfigFile
+
+Date: 19/12/2024 - Time: 16:32:08 - Message: CheckDatabaseConnection
+
+Date: 19/12/2024 - Time: 16:35:10 - Message: **************** START ****************
+
+Date: 19/12/2024 - Time: 16:35:14 - Message: LoadDatabaseConfigFile
+
+Date: 19/12/2024 - Time: 16:35:14 - Message: CheckDatabaseConnection
+
+Date: 19/12/2024 - Time: 16:36:27 - Message: **************** START ****************
+
+Date: 19/12/2024 - Time: 16:36:31 - Message: LoadDatabaseConfigFile
+
+Date: 19/12/2024 - Time: 16:36:31 - Message: CheckDatabaseConnection
+
+Date: 19/12/2024 - Time: 16:46:37 - Message: **************** START ****************
+
+Date: 19/12/2024 - Time: 16:46:42 - Message: LoadDatabaseConfigFile
+
+Date: 19/12/2024 - Time: 16:46:42 - Message: CheckDatabaseConnection
+
+Date: 19/12/2024 - Time: 16:48:28 - Message: **************** START ****************
+
+Date: 19/12/2024 - Time: 16:48:32 - Message: LoadDatabaseConfigFile
+
+Date: 19/12/2024 - Time: 16:48:32 - Message: CheckDatabaseConnection
+
+Date: 19/12/2024 - Time: 16:49:08 - Message: **************** START ****************
+
+Date: 19/12/2024 - Time: 16:49:12 - Message: LoadDatabaseConfigFile
+
+Date: 19/12/2024 - Time: 16:49:12 - Message: CheckDatabaseConnection
+
+Date: 19/12/2024 - Time: 16:57:31 - Message: **************** START ****************
+
+Date: 19/12/2024 - Time: 16:57:35 - Message: LoadDatabaseConfigFile
+
+Date: 19/12/2024 - Time: 16:57:35 - Message: CheckDatabaseConnection
+
+Date: 19/12/2024 - Time: 16:58:06 - Message: **************** START ****************
+
+Date: 19/12/2024 - Time: 16:58:09 - Message: LoadDatabaseConfigFile
+
+Date: 19/12/2024 - Time: 16:58:09 - Message: CheckDatabaseConnection
+
+Date: 19/12/2024 - Time: 16:59:42 - Message: **************** START ****************
+
+Date: 19/12/2024 - Time: 16:59:45 - Message: LoadDatabaseConfigFile
+
+Date: 19/12/2024 - Time: 16:59:45 - Message: CheckDatabaseConnection

@@ -1,0 +1,4 @@
+
+Date: 11/12/2024 - Time: 16:07:58 - Message: LoadDatabaseConfigFile
+
+Date: 11/12/2024 - Time: 16:07:58 - Message: CheckDatabaseConnection

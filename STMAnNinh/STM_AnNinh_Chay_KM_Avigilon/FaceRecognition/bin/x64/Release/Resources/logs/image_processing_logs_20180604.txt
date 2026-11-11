@@ -1,0 +1,64 @@
+
+Date: 04/06/2018 - Time: 00:52:26 - Message: Rotate phase 0. Result: 
+
+Date: 04/06/2018 - Time: 00:52:26 - Message: Rotate phase 1. Result: 
+
+Date: 04/06/2018 - Time: 00:52:26 - Message: Rotate phase 0. Result: 
+
+Date: 04/06/2018 - Time: 00:52:26 - Message: Rotate phase 1. Result: 
+
+Date: 04/06/2018 - Time: 01:11:13 - Message: Rotate phase 0. Result: 
+
+Date: 04/06/2018 - Time: 01:11:13 - Message: Rotate phase 1. Result: 
+
+Date: 04/06/2018 - Time: 01:11:13 - Message: Rotate phase 0. Result: 
+
+Date: 04/06/2018 - Time: 01:11:13 - Message: Rotate phase 1. Result: 
+
+Date: 04/06/2018 - Time: 01:15:19 - Message: Rotate phase 0. Result: 
+
+Date: 04/06/2018 - Time: 01:15:19 - Message: Rotate phase 1. Result: 
+
+Date: 04/06/2018 - Time: 01:15:19 - Message: Rotate phase 0. Result: 
+
+Date: 04/06/2018 - Time: 01:15:19 - Message: Rotate phase 1. Result: 
+
+Date: 04/06/2018 - Time: 01:18:21 - Message: Rotate phase 0. Result: 
+
+Date: 04/06/2018 - Time: 01:18:21 - Message: Rotate phase 1. Result: 
+
+Date: 04/06/2018 - Time: 01:18:21 - Message: Rotate phase 0. Result: 
+
+Date: 04/06/2018 - Time: 01:18:21 - Message: Rotate phase 1. Result: 
+
+Date: 04/06/2018 - Time: 01:20:40 - Message: Rotate phase 0. Result: 
+
+Date: 04/06/2018 - Time: 01:20:40 - Message: Rotate phase 1. Result: 
+
+Date: 04/06/2018 - Time: 01:20:40 - Message: Rotate phase 0. Result: 
+
+Date: 04/06/2018 - Time: 01:20:40 - Message: Rotate phase 1. Result: 
+
+Date: 04/06/2018 - Time: 01:21:20 - Message: Rotate phase 0. Result: 
+
+Date: 04/06/2018 - Time: 01:21:20 - Message: Rotate phase 1. Result: 
+
+Date: 04/06/2018 - Time: 01:21:20 - Message: Rotate phase 0. Result: 
+
+Date: 04/06/2018 - Time: 01:21:20 - Message: Rotate phase 1. Result: 
+
+Date: 04/06/2018 - Time: 08:38:11 - Message: Rotate phase 0. Result: 
+
+Date: 04/06/2018 - Time: 08:38:12 - Message: Rotate phase 1. Result: 
+
+Date: 04/06/2018 - Time: 08:38:12 - Message: Rotate phase 0. Result: 
+
+Date: 04/06/2018 - Time: 08:38:12 - Message: Rotate phase 1. Result: 
+
+Date: 04/06/2018 - Time: 08:38:47 - Message: Rotate phase 0. Result: 
+
+Date: 04/06/2018 - Time: 08:38:47 - Message: Rotate phase 1. Result: 
+
+Date: 04/06/2018 - Time: 08:38:47 - Message: Rotate phase 0. Result: 
+
+Date: 04/06/2018 - Time: 08:38:47 - Message: Rotate phase 1. Result: 

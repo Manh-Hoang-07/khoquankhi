@@ -1,0 +1,10 @@
+
+Date: 23/04/2018 - Time: 16:38:14 - Message: Rotate phase 0. Result: 30B-004.03
+
+Date: 23/04/2018 - Time: 16:38:48 - Message: Rotate phase 0. Result: 
+
+Date: 23/04/2018 - Time: 16:38:48 - Message: Rotate phase 1. Result: 
+
+Date: 23/04/2018 - Time: 16:38:49 - Message: Rotate phase 0. Result: 
+
+Date: 23/04/2018 - Time: 16:38:49 - Message: Rotate phase 1. Result: 

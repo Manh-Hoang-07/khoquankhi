@@ -1,0 +1,56 @@
+
+Date: 03/07/2017 - Time: 08:06:24 - Message: Binary phase. Result: 42-SB1-10393. Time: 32
+
+Date: 03/07/2017 - Time: 08:07:50 - Message: Binary phase. Result: . Time: 10
+
+Date: 03/07/2017 - Time: 08:11:11 - Message: Binary phase. Result: 29-CT-12678. Time: 282
+
+Date: 03/07/2017 - Time: 08:11:14 - Message: Binary phase. Result: 29-CT-12678. Time: 303
+
+Date: 03/07/2017 - Time: 08:11:15 - Message: Binary phase. Result: 29-CT-12678. Time: 286
+
+Date: 03/07/2017 - Time: 08:11:15 - Message: Binary phase. Result: 29-CT-12678. Time: 305
+
+Date: 03/07/2017 - Time: 08:11:31 - Message: Binary phase. Result: 29-V5-1329. Time: 271
+
+Date: 03/07/2017 - Time: 08:11:36 - Message: Binary phase. Result: 29-V5-1329. Time: 259
+
+Date: 03/07/2017 - Time: 08:12:11 - Message: Binary phase. Result: 30-F8-4435. Time: 239
+
+Date: 03/07/2017 - Time: 08:12:22 - Message: Binary phase. Result: 30-H5-0630. Time: 283
+
+Date: 03/07/2017 - Time: 08:20:27 - Message: Binary phase. Result: 42-VB1-10393. Time: 66
+
+Date: 03/07/2017 - Time: 08:21:23 - Message: Binary phase. Result: 30-H5-0630. Time: 310
+
+Date: 03/07/2017 - Time: 08:21:34 - Message: Binary phase. Result: 30-H5-0630. Time: 312
+
+Date: 03/07/2017 - Time: 08:21:44 - Message: Binary phase. Result: 30-K4-0934. Time: 273
+
+Date: 03/07/2017 - Time: 08:22:04 - Message: Binary phase. Result: 29-P7-9287. Time: 278
+
+Date: 03/07/2017 - Time: 08:22:19 - Message: Binary phase. Result: 29-H1-23518. Time: 313
+
+Date: 03/07/2017 - Time: 08:23:54 - Message: Binary phase. Result: . Time: 290
+
+Date: 03/07/2017 - Time: 08:24:20 - Message: Binary phase. Result: 29-B1-37639. Time: 316
+
+Date: 03/07/2017 - Time: 08:24:36 - Message: Binary phase. Result: . Time: 298
+
+Date: 03/07/2017 - Time: 08:24:47 - Message: Binary phase. Result: . Time: 378
+
+Date: 03/07/2017 - Time: 08:24:49 - Message: Binary phase. Result: 29-V1-93105. Time: 354
+
+Date: 03/07/2017 - Time: 08:24:53 - Message: Binary phase. Result: . Time: 378
+
+Date: 03/07/2017 - Time: 08:25:06 - Message: Binary phase. Result: 29-PB-3135. Time: 290
+
+Date: 03/07/2017 - Time: 09:09:11 - Message: Binary phase. Result: 13T-439.49. Time: 293
+
+Date: 03/07/2017 - Time: 09:09:12 - Message: Binary phase. Result: 29-Z1-31280. Time: 294
+
+Date: 03/07/2017 - Time: 09:09:16 - Message: Binary phase. Result: . Time: 359
+
+Date: 03/07/2017 - Time: 09:09:18 - Message: Binary phase. Result: 13T-439.49. Time: 304
+
+Date: 03/07/2017 - Time: 09:09:19 - Message: Binary phase. Result: . Time: 299

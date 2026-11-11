@@ -1,0 +1,1222 @@
+2024-12-14 08:32:23.095 +07:00 [INF] ########################################################################################
+2024-12-14 08:32:23.117 +07:00 [INF] Start Application
+2024-12-14 08:32:26.403 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\083225_283_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:32:26.409 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\083225_283_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:32:26.414 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\083225_283_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:32:31.433 +07:00 [INF] Login: Admin
+2024-12-14 08:32:31.884 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\083231_287_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:32:31.884 +07:00 [ERR] System.Runtime.InteropServices.ExternalException (0x80004005): A generic error occurred in GDI+.
+   at System.Drawing.Image.Save(String filename, ImageCodecInfo encoder, EncoderParameters encoderParams)
+   at STM_AnNinh.Configuration.SaveImage(Bitmap bmp, String path) in D:\SS Project\KhoQuanKhi\STM_AnNinh_Chay_KM_Avigilon\FaceRecognition\Configuration.cs:line 788
+2024-12-14 08:32:31.885 +07:00 [ERR] System.Runtime.InteropServices.ExternalException (0x80004005): A generic error occurred in GDI+.
+   at System.Drawing.Image.Save(String filename, ImageCodecInfo encoder, EncoderParameters encoderParams)
+   at STM_AnNinh.Configuration.SaveImage(Bitmap bmp, String path) in D:\SS Project\KhoQuanKhi\STM_AnNinh_Chay_KM_Avigilon\FaceRecognition\Configuration.cs:line 788
+2024-12-14 08:32:31.915 +07:00 [ERR] System.Runtime.InteropServices.ExternalException (0x80004005): A generic error occurred in GDI+.
+   at System.Drawing.Image.Save(String filename, ImageCodecInfo encoder, EncoderParameters encoderParams)
+   at STM_AnNinh.Configuration.SaveImage(Bitmap bmp, String path) in D:\SS Project\KhoQuanKhi\STM_AnNinh_Chay_KM_Avigilon\FaceRecognition\Configuration.cs:line 788
+2024-12-14 08:32:31.920 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\083231_287_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:32:31.924 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\083231_287_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:32:31.932 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\083231_287_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:32:33.857 +07:00 [ERR] System.Runtime.InteropServices.ExternalException (0x80004005): A generic error occurred in GDI+.
+   at System.Drawing.Image.Save(String filename, ImageCodecInfo encoder, EncoderParameters encoderParams)
+   at STM_AnNinh.Configuration.SaveImage(Bitmap bmp, String path) in D:\SS Project\KhoQuanKhi\STM_AnNinh_Chay_KM_Avigilon\FaceRecognition\Configuration.cs:line 788
+2024-12-14 08:32:33.872 +07:00 [ERR] System.Runtime.InteropServices.ExternalException (0x80004005): A generic error occurred in GDI+.
+   at System.Drawing.Image.Save(String filename, ImageCodecInfo encoder, EncoderParameters encoderParams)
+   at STM_AnNinh.Configuration.SaveImage(Bitmap bmp, String path) in D:\SS Project\KhoQuanKhi\STM_AnNinh_Chay_KM_Avigilon\FaceRecognition\Configuration.cs:line 788
+2024-12-14 08:32:33.875 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\083233_282_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:32:33.893 +07:00 [ERR] System.Runtime.InteropServices.ExternalException (0x80004005): A generic error occurred in GDI+.
+   at System.Drawing.Image.Save(String filename, ImageCodecInfo encoder, EncoderParameters encoderParams)
+   at STM_AnNinh.Configuration.SaveImage(Bitmap bmp, String path) in D:\SS Project\KhoQuanKhi\STM_AnNinh_Chay_KM_Avigilon\FaceRecognition\Configuration.cs:line 788
+2024-12-14 08:32:33.898 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\083233_282_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:32:33.913 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\083233_282_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:32:33.929 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\083233_282_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:32:35.880 +07:00 [ERR] System.Runtime.InteropServices.ExternalException (0x80004005): A generic error occurred in GDI+.
+   at System.Drawing.Image.Save(String filename, ImageCodecInfo encoder, EncoderParameters encoderParams)
+   at STM_AnNinh.Configuration.SaveImage(Bitmap bmp, String path) in D:\SS Project\KhoQuanKhi\STM_AnNinh_Chay_KM_Avigilon\FaceRecognition\Configuration.cs:line 788
+2024-12-14 08:32:35.898 +07:00 [ERR] System.Runtime.InteropServices.ExternalException (0x80004005): A generic error occurred in GDI+.
+   at System.Drawing.Image.Save(String filename, ImageCodecInfo encoder, EncoderParameters encoderParams)
+   at STM_AnNinh.Configuration.SaveImage(Bitmap bmp, String path) in D:\SS Project\KhoQuanKhi\STM_AnNinh_Chay_KM_Avigilon\FaceRecognition\Configuration.cs:line 788
+2024-12-14 08:32:35.900 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\083235_287_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:32:35.916 +07:00 [ERR] System.Runtime.InteropServices.ExternalException (0x80004005): A generic error occurred in GDI+.
+   at System.Drawing.Image.Save(String filename, ImageCodecInfo encoder, EncoderParameters encoderParams)
+   at STM_AnNinh.Configuration.SaveImage(Bitmap bmp, String path) in D:\SS Project\KhoQuanKhi\STM_AnNinh_Chay_KM_Avigilon\FaceRecognition\Configuration.cs:line 788
+2024-12-14 08:32:35.947 +07:00 [ERR] System.Runtime.InteropServices.ExternalException (0x80004005): A generic error occurred in GDI+.
+   at System.Drawing.Image.Save(String filename, ImageCodecInfo encoder, EncoderParameters encoderParams)
+   at STM_AnNinh.Configuration.SaveImage(Bitmap bmp, String path) in D:\SS Project\KhoQuanKhi\STM_AnNinh_Chay_KM_Avigilon\FaceRecognition\Configuration.cs:line 788
+2024-12-14 08:32:35.949 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\083235_287_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:32:35.959 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\083235_287_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:32:35.967 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\083235_287_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:32:37.937 +07:00 [ERR] System.Runtime.InteropServices.ExternalException (0x80004005): A generic error occurred in GDI+.
+   at System.Drawing.Image.Save(String filename, ImageCodecInfo encoder, EncoderParameters encoderParams)
+   at STM_AnNinh.Configuration.SaveImage(Bitmap bmp, String path) in D:\SS Project\KhoQuanKhi\STM_AnNinh_Chay_KM_Avigilon\FaceRecognition\Configuration.cs:line 788
+2024-12-14 08:32:37.945 +07:00 [ERR] System.Runtime.InteropServices.ExternalException (0x80004005): A generic error occurred in GDI+.
+   at System.Drawing.Image.Save(String filename, ImageCodecInfo encoder, EncoderParameters encoderParams)
+   at STM_AnNinh.Configuration.SaveImage(Bitmap bmp, String path) in D:\SS Project\KhoQuanKhi\STM_AnNinh_Chay_KM_Avigilon\FaceRecognition\Configuration.cs:line 788
+2024-12-14 08:32:37.952 +07:00 [ERR] System.Runtime.InteropServices.ExternalException (0x80004005): A generic error occurred in GDI+.
+   at System.Drawing.Image.Save(String filename, ImageCodecInfo encoder, EncoderParameters encoderParams)
+   at STM_AnNinh.Configuration.SaveImage(Bitmap bmp, String path) in D:\SS Project\KhoQuanKhi\STM_AnNinh_Chay_KM_Avigilon\FaceRecognition\Configuration.cs:line 788
+2024-12-14 08:32:37.952 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\083237_285_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:32:37.957 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\083237_285_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:32:37.965 +07:00 [ERR] System.Runtime.InteropServices.ExternalException (0x80004005): A generic error occurred in GDI+.
+   at System.Drawing.Image.Save(String filename, ImageCodecInfo encoder, EncoderParameters encoderParams)
+   at STM_AnNinh.Configuration.SaveImage(Bitmap bmp, String path) in D:\SS Project\KhoQuanKhi\STM_AnNinh_Chay_KM_Avigilon\FaceRecognition\Configuration.cs:line 788
+2024-12-14 08:32:37.968 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\083237_285_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:32:37.972 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\083237_285_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:32:40.105 +07:00 [ERR] System.Runtime.InteropServices.ExternalException (0x80004005): A generic error occurred in GDI+.
+   at System.Drawing.Image.Save(String filename, ImageCodecInfo encoder, EncoderParameters encoderParams)
+   at STM_AnNinh.Configuration.SaveImage(Bitmap bmp, String path) in D:\SS Project\KhoQuanKhi\STM_AnNinh_Chay_KM_Avigilon\FaceRecognition\Configuration.cs:line 788
+2024-12-14 08:32:40.109 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\083239_286_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:32:40.134 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\083239_286_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:32:40.148 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\083239_286_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:32:43.775 +07:00 [ERR] System.Runtime.InteropServices.ExternalException (0x80004005): A generic error occurred in GDI+.
+   at System.Drawing.Image.Save(String filename, ImageCodecInfo encoder, EncoderParameters encoderParams)
+   at STM_AnNinh.Configuration.SaveImage(Bitmap bmp, String path) in D:\SS Project\KhoQuanKhi\STM_AnNinh_Chay_KM_Avigilon\FaceRecognition\Configuration.cs:line 788
+2024-12-14 08:32:43.810 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\083242_775_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:32:43.810 +07:00 [ERR] System.Runtime.InteropServices.ExternalException (0x80004005): A generic error occurred in GDI+.
+   at System.Drawing.Image.Save(String filename, ImageCodecInfo encoder, EncoderParameters encoderParams)
+   at STM_AnNinh.Configuration.SaveImage(Bitmap bmp, String path) in D:\SS Project\KhoQuanKhi\STM_AnNinh_Chay_KM_Avigilon\FaceRecognition\Configuration.cs:line 788
+2024-12-14 08:32:43.835 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\083242_775_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:32:43.874 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\083242_775_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:32:43.903 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\083242_775_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:32:43.945 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\083242_775_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay2.jpg.jpg
+2024-12-14 08:32:43.966 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\083242_775_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay2.jpg.jpg
+2024-12-14 08:32:46.837 +07:00 [ERR] System.Runtime.InteropServices.ExternalException (0x80004005): A generic error occurred in GDI+.
+   at System.Drawing.Image.Save(String filename, ImageCodecInfo encoder, EncoderParameters encoderParams)
+   at STM_AnNinh.Configuration.SaveImage(Bitmap bmp, String path) in D:\SS Project\KhoQuanKhi\STM_AnNinh_Chay_KM_Avigilon\FaceRecognition\Configuration.cs:line 788
+2024-12-14 08:32:46.840 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\083246_303_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:32:46.872 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\083246_303_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:32:46.887 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\083246_303_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay2.jpg.jpg
+2024-12-14 08:32:46.977 +07:00 [ERR] System.Runtime.InteropServices.ExternalException (0x80004005): A generic error occurred in GDI+.
+   at System.Drawing.Image.Save(String filename, ImageCodecInfo encoder, EncoderParameters encoderParams)
+   at STM_AnNinh.Configuration.SaveImage(Bitmap bmp, String path) in D:\SS Project\KhoQuanKhi\STM_AnNinh_Chay_KM_Avigilon\FaceRecognition\Configuration.cs:line 788
+2024-12-14 08:32:46.990 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\083246_303_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:32:47.048 +07:00 [ERR] System.Runtime.InteropServices.ExternalException (0x80004005): A generic error occurred in GDI+.
+   at System.Drawing.Image.Save(String filename, ImageCodecInfo encoder, EncoderParameters encoderParams)
+   at STM_AnNinh.Configuration.SaveImage(Bitmap bmp, String path) in D:\SS Project\KhoQuanKhi\STM_AnNinh_Chay_KM_Avigilon\FaceRecognition\Configuration.cs:line 788
+2024-12-14 08:32:47.060 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\083246_303_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay2.jpg.jpg
+2024-12-14 08:32:48.937 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\083248_302_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:32:51.138 +07:00 [ERR] System.Runtime.InteropServices.ExternalException (0x80004005): A generic error occurred in GDI+.
+   at System.Drawing.Image.Save(String filename, ImageCodecInfo encoder, EncoderParameters encoderParams)
+   at STM_AnNinh.Configuration.SaveImage(Bitmap bmp, String path) in D:\SS Project\KhoQuanKhi\STM_AnNinh_Chay_KM_Avigilon\FaceRecognition\Configuration.cs:line 788
+2024-12-14 08:32:51.140 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\083250_292_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:32:51.163 +07:00 [ERR] System.Runtime.InteropServices.ExternalException (0x80004005): A generic error occurred in GDI+.
+   at System.Drawing.Image.Save(String filename, ImageCodecInfo encoder, EncoderParameters encoderParams)
+   at STM_AnNinh.Configuration.SaveImage(Bitmap bmp, String path) in D:\SS Project\KhoQuanKhi\STM_AnNinh_Chay_KM_Avigilon\FaceRecognition\Configuration.cs:line 788
+2024-12-14 08:32:51.180 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\083250_292_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:32:51.200 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\083250_292_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:32:51.219 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\083250_292_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:32:52.939 +07:00 [ERR] System.Runtime.InteropServices.ExternalException (0x80004005): A generic error occurred in GDI+.
+   at System.Drawing.Image.Save(String filename, ImageCodecInfo encoder, EncoderParameters encoderParams)
+   at STM_AnNinh.Configuration.SaveImage(Bitmap bmp, String path) in D:\SS Project\KhoQuanKhi\STM_AnNinh_Chay_KM_Avigilon\FaceRecognition\Configuration.cs:line 788
+2024-12-14 08:32:52.954 +07:00 [ERR] System.Runtime.InteropServices.ExternalException (0x80004005): A generic error occurred in GDI+.
+   at System.Drawing.Image.Save(String filename, ImageCodecInfo encoder, EncoderParameters encoderParams)
+   at STM_AnNinh.Configuration.SaveImage(Bitmap bmp, String path) in D:\SS Project\KhoQuanKhi\STM_AnNinh_Chay_KM_Avigilon\FaceRecognition\Configuration.cs:line 788
+2024-12-14 08:32:52.961 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\083252_292_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:32:52.977 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\083252_292_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:32:52.992 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\083252_292_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:32:53.014 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\083252_292_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay2.jpg.jpg
+2024-12-14 08:32:54.899 +07:00 [ERR] System.Runtime.InteropServices.ExternalException (0x80004005): A generic error occurred in GDI+.
+   at System.Drawing.Image.Save(String filename, ImageCodecInfo encoder, EncoderParameters encoderParams)
+   at STM_AnNinh.Configuration.SaveImage(Bitmap bmp, String path) in D:\SS Project\KhoQuanKhi\STM_AnNinh_Chay_KM_Avigilon\FaceRecognition\Configuration.cs:line 788
+2024-12-14 08:32:54.915 +07:00 [ERR] System.Runtime.InteropServices.ExternalException (0x80004005): A generic error occurred in GDI+.
+   at System.Drawing.Image.Save(String filename, ImageCodecInfo encoder, EncoderParameters encoderParams)
+   at STM_AnNinh.Configuration.SaveImage(Bitmap bmp, String path) in D:\SS Project\KhoQuanKhi\STM_AnNinh_Chay_KM_Avigilon\FaceRecognition\Configuration.cs:line 788
+2024-12-14 08:32:54.917 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\083254_291_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:32:54.934 +07:00 [ERR] System.Runtime.InteropServices.ExternalException (0x80004005): A generic error occurred in GDI+.
+   at System.Drawing.Image.Save(String filename, ImageCodecInfo encoder, EncoderParameters encoderParams)
+   at STM_AnNinh.Configuration.SaveImage(Bitmap bmp, String path) in D:\SS Project\KhoQuanKhi\STM_AnNinh_Chay_KM_Avigilon\FaceRecognition\Configuration.cs:line 788
+2024-12-14 08:32:54.948 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\083254_291_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:32:54.966 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\083254_291_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:32:54.985 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\083254_291_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:32:56.752 +07:00 [ERR] System.Runtime.InteropServices.ExternalException (0x80004005): A generic error occurred in GDI+.
+   at System.Drawing.Image.Save(String filename, ImageCodecInfo encoder, EncoderParameters encoderParams)
+   at STM_AnNinh.Configuration.SaveImage(Bitmap bmp, String path) in D:\SS Project\KhoQuanKhi\STM_AnNinh_Chay_KM_Avigilon\FaceRecognition\Configuration.cs:line 788
+2024-12-14 08:32:56.760 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\083256_294_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:32:56.771 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\083256_294_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:32:59.780 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\083259_298_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:33:23.510 +07:00 [INF] Cap nhat thong tin CMS-AIS_FireSmoke 14/12/2024 08:33:23
+2024-12-14 08:33:23.510 +07:00 [INF] Cap nhat thong tin CAM CMS-AIS_FireSmoke 14/12/2024 08:33:23
+2024-12-14 08:33:36.485 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\083336_292_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:33:38.587 +07:00 [ERR] System.Runtime.InteropServices.ExternalException (0x80004005): A generic error occurred in GDI+.
+   at System.Drawing.Image.Save(String filename, ImageCodecInfo encoder, EncoderParameters encoderParams)
+   at STM_AnNinh.Configuration.SaveImage(Bitmap bmp, String path) in D:\SS Project\KhoQuanKhi\STM_AnNinh_Chay_KM_Avigilon\FaceRecognition\Configuration.cs:line 788
+2024-12-14 08:33:38.589 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\083338_297_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:33:38.605 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\083338_297_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:33:39.919 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\083339_805_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:33:39.947 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\083339_805_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay2.jpg.jpg
+2024-12-14 08:33:40.010 +07:00 [ERR] System.Runtime.InteropServices.ExternalException (0x80004005): A generic error occurred in GDI+.
+   at System.Drawing.Image.Save(String filename, ImageCodecInfo encoder, EncoderParameters encoderParams)
+   at STM_AnNinh.Configuration.SaveImage(Bitmap bmp, String path) in D:\SS Project\KhoQuanKhi\STM_AnNinh_Chay_KM_Avigilon\FaceRecognition\Configuration.cs:line 788
+2024-12-14 08:33:40.018 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\083339_805_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:33:40.076 +07:00 [ERR] System.Runtime.InteropServices.ExternalException (0x80004005): A generic error occurred in GDI+.
+   at System.Drawing.Image.Save(String filename, ImageCodecInfo encoder, EncoderParameters encoderParams)
+   at STM_AnNinh.Configuration.SaveImage(Bitmap bmp, String path) in D:\SS Project\KhoQuanKhi\STM_AnNinh_Chay_KM_Avigilon\FaceRecognition\Configuration.cs:line 788
+2024-12-14 08:33:40.084 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\083339_805_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:33:40.141 +07:00 [ERR] System.Runtime.InteropServices.ExternalException (0x80004005): A generic error occurred in GDI+.
+   at System.Drawing.Image.Save(String filename, ImageCodecInfo encoder, EncoderParameters encoderParams)
+   at STM_AnNinh.Configuration.SaveImage(Bitmap bmp, String path) in D:\SS Project\KhoQuanKhi\STM_AnNinh_Chay_KM_Avigilon\FaceRecognition\Configuration.cs:line 788
+2024-12-14 08:33:40.147 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\083339_805_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:33:41.748 +07:00 [ERR] System.Runtime.InteropServices.ExternalException (0x80004005): A generic error occurred in GDI+.
+   at System.Drawing.Image.Save(String filename, ImageCodecInfo encoder, EncoderParameters encoderParams)
+   at STM_AnNinh.Configuration.SaveImage(Bitmap bmp, String path) in D:\SS Project\KhoQuanKhi\STM_AnNinh_Chay_KM_Avigilon\FaceRecognition\Configuration.cs:line 788
+2024-12-14 08:33:41.748 +07:00 [ERR] System.Runtime.InteropServices.ExternalException (0x80004005): A generic error occurred in GDI+.
+   at System.Drawing.Image.Save(String filename, ImageCodecInfo encoder, EncoderParameters encoderParams)
+   at STM_AnNinh.Configuration.SaveImage(Bitmap bmp, String path) in D:\SS Project\KhoQuanKhi\STM_AnNinh_Chay_KM_Avigilon\FaceRecognition\Configuration.cs:line 788
+2024-12-14 08:33:41.778 +07:00 [ERR] System.Runtime.InteropServices.ExternalException (0x80004005): A generic error occurred in GDI+.
+   at System.Drawing.Image.Save(String filename, ImageCodecInfo encoder, EncoderParameters encoderParams)
+   at STM_AnNinh.Configuration.SaveImage(Bitmap bmp, String path) in D:\SS Project\KhoQuanKhi\STM_AnNinh_Chay_KM_Avigilon\FaceRecognition\Configuration.cs:line 788
+2024-12-14 08:33:41.780 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\083341_298_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:33:41.796 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\083341_298_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:33:41.813 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\083341_298_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:33:41.826 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\083341_298_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:33:43.142 +07:00 [ERR] System.Runtime.InteropServices.ExternalException (0x80004005): A generic error occurred in GDI+.
+   at System.Drawing.Image.Save(String filename, ImageCodecInfo encoder, EncoderParameters encoderParams)
+   at STM_AnNinh.Configuration.SaveImage(Bitmap bmp, String path) in D:\SS Project\KhoQuanKhi\STM_AnNinh_Chay_KM_Avigilon\FaceRecognition\Configuration.cs:line 788
+2024-12-14 08:33:43.165 +07:00 [ERR] System.Runtime.InteropServices.ExternalException (0x80004005): A generic error occurred in GDI+.
+   at System.Drawing.Image.Save(String filename, ImageCodecInfo encoder, EncoderParameters encoderParams)
+   at STM_AnNinh.Configuration.SaveImage(Bitmap bmp, String path) in D:\SS Project\KhoQuanKhi\STM_AnNinh_Chay_KM_Avigilon\FaceRecognition\Configuration.cs:line 788
+2024-12-14 08:33:43.166 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\083342_795_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:33:43.195 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\083342_795_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:33:43.214 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\083342_795_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:33:43.229 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\083342_795_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:33:44.639 +07:00 [ERR] System.Runtime.InteropServices.ExternalException (0x80004005): A generic error occurred in GDI+.
+   at System.Drawing.Image.Save(String filename, ImageCodecInfo encoder, EncoderParameters encoderParams)
+   at STM_AnNinh.Configuration.SaveImage(Bitmap bmp, String path) in D:\SS Project\KhoQuanKhi\STM_AnNinh_Chay_KM_Avigilon\FaceRecognition\Configuration.cs:line 788
+2024-12-14 08:33:44.666 +07:00 [ERR] System.Runtime.InteropServices.ExternalException (0x80004005): A generic error occurred in GDI+.
+   at System.Drawing.Image.Save(String filename, ImageCodecInfo encoder, EncoderParameters encoderParams)
+   at STM_AnNinh.Configuration.SaveImage(Bitmap bmp, String path) in D:\SS Project\KhoQuanKhi\STM_AnNinh_Chay_KM_Avigilon\FaceRecognition\Configuration.cs:line 788
+2024-12-14 08:33:44.667 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\083344_298_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:33:44.685 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\083344_298_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:33:44.696 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\083344_298_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:33:44.719 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\083344_298_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:33:46.174 +07:00 [ERR] System.Runtime.InteropServices.ExternalException (0x80004005): A generic error occurred in GDI+.
+   at System.Drawing.Image.Save(String filename, ImageCodecInfo encoder, EncoderParameters encoderParams)
+   at STM_AnNinh.Configuration.SaveImage(Bitmap bmp, String path) in D:\SS Project\KhoQuanKhi\STM_AnNinh_Chay_KM_Avigilon\FaceRecognition\Configuration.cs:line 788
+2024-12-14 08:33:46.176 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\083345_798_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:33:46.191 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\083345_798_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:33:46.208 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\083345_798_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:33:46.230 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\083345_798_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:33:46.246 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\083345_798_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay2.jpg.jpg
+2024-12-14 08:33:47.563 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\083347_293_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:33:49.263 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\083348_816_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:33:49.283 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\083348_816_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:33:51.091 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\083350_322_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:33:51.104 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\083350_322_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:33:54.253 +07:00 [ERR] System.Runtime.InteropServices.ExternalException (0x80004005): A generic error occurred in GDI+.
+   at System.Drawing.Image.Save(String filename, ImageCodecInfo encoder, EncoderParameters encoderParams)
+   at STM_AnNinh.Configuration.SaveImage(Bitmap bmp, String path) in D:\SS Project\KhoQuanKhi\STM_AnNinh_Chay_KM_Avigilon\FaceRecognition\Configuration.cs:line 788
+2024-12-14 08:33:54.254 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\083353_830_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:33:54.267 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\083353_830_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:33:54.277 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\083353_830_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:33:54.477 +07:00 [ERR] System.Runtime.InteropServices.ExternalException (0x80004005): A generic error occurred in GDI+.
+   at System.Drawing.Image.Save(String filename, ImageCodecInfo encoder, EncoderParameters encoderParams)
+   at STM_AnNinh.Configuration.SaveImage(Bitmap bmp, String path) in D:\SS Project\KhoQuanKhi\STM_AnNinh_Chay_KM_Avigilon\FaceRecognition\Configuration.cs:line 788
+2024-12-14 08:33:54.485 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\083353_830_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:33:56.407 +07:00 [ERR] System.Runtime.InteropServices.ExternalException (0x80004005): A generic error occurred in GDI+.
+   at System.Drawing.Image.Save(String filename, ImageCodecInfo encoder, EncoderParameters encoderParams)
+   at STM_AnNinh.Configuration.SaveImage(Bitmap bmp, String path) in D:\SS Project\KhoQuanKhi\STM_AnNinh_Chay_KM_Avigilon\FaceRecognition\Configuration.cs:line 788
+2024-12-14 08:33:56.407 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\083355_826_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:33:56.424 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\083355_826_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:33:56.439 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\083355_826_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:33:56.451 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\083355_826_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay2.jpg.jpg
+2024-12-14 08:33:56.463 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\083355_826_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay3.jpg.jpg
+2024-12-14 08:33:58.458 +07:00 [ERR] System.Runtime.InteropServices.ExternalException (0x80004005): A generic error occurred in GDI+.
+   at System.Drawing.Image.Save(String filename, ImageCodecInfo encoder, EncoderParameters encoderParams)
+   at STM_AnNinh.Configuration.SaveImage(Bitmap bmp, String path) in D:\SS Project\KhoQuanKhi\STM_AnNinh_Chay_KM_Avigilon\FaceRecognition\Configuration.cs:line 788
+2024-12-14 08:33:58.470 +07:00 [ERR] System.Runtime.InteropServices.ExternalException (0x80004005): A generic error occurred in GDI+.
+   at System.Drawing.Image.Save(String filename, ImageCodecInfo encoder, EncoderParameters encoderParams)
+   at STM_AnNinh.Configuration.SaveImage(Bitmap bmp, String path) in D:\SS Project\KhoQuanKhi\STM_AnNinh_Chay_KM_Avigilon\FaceRecognition\Configuration.cs:line 788
+2024-12-14 08:33:58.471 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\083357_834_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:33:58.483 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\083357_834_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:33:58.498 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\083357_834_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:33:58.513 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\083357_834_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:34:00.361 +07:00 [ERR] System.Runtime.InteropServices.ExternalException (0x80004005): A generic error occurred in GDI+.
+   at System.Drawing.Image.Save(String filename, ImageCodecInfo encoder, EncoderParameters encoderParams)
+   at STM_AnNinh.Configuration.SaveImage(Bitmap bmp, String path) in D:\SS Project\KhoQuanKhi\STM_AnNinh_Chay_KM_Avigilon\FaceRecognition\Configuration.cs:line 788
+2024-12-14 08:34:00.377 +07:00 [ERR] System.Runtime.InteropServices.ExternalException (0x80004005): A generic error occurred in GDI+.
+   at System.Drawing.Image.Save(String filename, ImageCodecInfo encoder, EncoderParameters encoderParams)
+   at STM_AnNinh.Configuration.SaveImage(Bitmap bmp, String path) in D:\SS Project\KhoQuanKhi\STM_AnNinh_Chay_KM_Avigilon\FaceRecognition\Configuration.cs:line 788
+2024-12-14 08:34:00.380 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\083359_837_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:34:00.395 +07:00 [ERR] System.Runtime.InteropServices.ExternalException (0x80004005): A generic error occurred in GDI+.
+   at System.Drawing.Image.Save(String filename, ImageCodecInfo encoder, EncoderParameters encoderParams)
+   at STM_AnNinh.Configuration.SaveImage(Bitmap bmp, String path) in D:\SS Project\KhoQuanKhi\STM_AnNinh_Chay_KM_Avigilon\FaceRecognition\Configuration.cs:line 788
+2024-12-14 08:34:00.407 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\083359_837_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:34:00.418 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\083359_837_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:34:00.433 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\083359_837_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:34:01.884 +07:00 [ERR] System.Runtime.InteropServices.ExternalException (0x80004005): A generic error occurred in GDI+.
+   at System.Drawing.Image.Save(String filename, ImageCodecInfo encoder, EncoderParameters encoderParams)
+   at STM_AnNinh.Configuration.SaveImage(Bitmap bmp, String path) in D:\SS Project\KhoQuanKhi\STM_AnNinh_Chay_KM_Avigilon\FaceRecognition\Configuration.cs:line 788
+2024-12-14 08:34:01.900 +07:00 [ERR] System.Runtime.InteropServices.ExternalException (0x80004005): A generic error occurred in GDI+.
+   at System.Drawing.Image.Save(String filename, ImageCodecInfo encoder, EncoderParameters encoderParams)
+   at STM_AnNinh.Configuration.SaveImage(Bitmap bmp, String path) in D:\SS Project\KhoQuanKhi\STM_AnNinh_Chay_KM_Avigilon\FaceRecognition\Configuration.cs:line 788
+2024-12-14 08:34:01.901 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\083401_330_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:34:01.919 +07:00 [ERR] System.Runtime.InteropServices.ExternalException (0x80004005): A generic error occurred in GDI+.
+   at System.Drawing.Image.Save(String filename, ImageCodecInfo encoder, EncoderParameters encoderParams)
+   at STM_AnNinh.Configuration.SaveImage(Bitmap bmp, String path) in D:\SS Project\KhoQuanKhi\STM_AnNinh_Chay_KM_Avigilon\FaceRecognition\Configuration.cs:line 788
+2024-12-14 08:34:01.929 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\083401_330_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:34:01.939 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\083401_330_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:34:01.951 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\083401_330_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:34:04.047 +07:00 [ERR] System.Runtime.InteropServices.ExternalException (0x80004005): A generic error occurred in GDI+.
+   at System.Drawing.Image.Save(String filename, ImageCodecInfo encoder, EncoderParameters encoderParams)
+   at STM_AnNinh.Configuration.SaveImage(Bitmap bmp, String path) in D:\SS Project\KhoQuanKhi\STM_AnNinh_Chay_KM_Avigilon\FaceRecognition\Configuration.cs:line 788
+2024-12-14 08:34:04.062 +07:00 [ERR] System.Runtime.InteropServices.ExternalException (0x80004005): A generic error occurred in GDI+.
+   at System.Drawing.Image.Save(String filename, ImageCodecInfo encoder, EncoderParameters encoderParams)
+   at STM_AnNinh.Configuration.SaveImage(Bitmap bmp, String path) in D:\SS Project\KhoQuanKhi\STM_AnNinh_Chay_KM_Avigilon\FaceRecognition\Configuration.cs:line 788
+2024-12-14 08:34:04.064 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\083403_328_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:34:04.131 +07:00 [ERR] System.Runtime.InteropServices.ExternalException (0x80004005): A generic error occurred in GDI+.
+   at System.Drawing.Image.Save(String filename, ImageCodecInfo encoder, EncoderParameters encoderParams)
+   at STM_AnNinh.Configuration.SaveImage(Bitmap bmp, String path) in D:\SS Project\KhoQuanKhi\STM_AnNinh_Chay_KM_Avigilon\FaceRecognition\Configuration.cs:line 788
+2024-12-14 08:34:04.142 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\083403_328_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:34:04.155 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\083403_328_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:34:04.167 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\083403_328_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:34:04.181 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\083403_328_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay2.jpg.jpg
+2024-12-14 08:34:05.768 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\083405_334_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:34:07.284 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\083406_829_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:34:10.398 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\083409_827_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:34:10.411 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\083409_827_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:34:12.362 +07:00 [ERR] System.Runtime.InteropServices.ExternalException (0x80004005): A generic error occurred in GDI+.
+   at System.Drawing.Image.Save(String filename, ImageCodecInfo encoder, EncoderParameters encoderParams)
+   at STM_AnNinh.Configuration.SaveImage(Bitmap bmp, String path) in D:\SS Project\KhoQuanKhi\STM_AnNinh_Chay_KM_Avigilon\FaceRecognition\Configuration.cs:line 788
+2024-12-14 08:34:12.367 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\083411_831_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:34:12.394 +07:00 [ERR] System.Runtime.InteropServices.ExternalException (0x80004005): A generic error occurred in GDI+.
+   at System.Drawing.Image.Save(String filename, ImageCodecInfo encoder, EncoderParameters encoderParams)
+   at STM_AnNinh.Configuration.SaveImage(Bitmap bmp, String path) in D:\SS Project\KhoQuanKhi\STM_AnNinh_Chay_KM_Avigilon\FaceRecognition\Configuration.cs:line 788
+2024-12-14 08:34:12.408 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\083411_831_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:34:12.420 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\083411_831_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:34:12.436 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\083411_831_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:34:13.914 +07:00 [ERR] System.Runtime.InteropServices.ExternalException (0x80004005): A generic error occurred in GDI+.
+   at System.Drawing.Image.Save(String filename, ImageCodecInfo encoder, EncoderParameters encoderParams)
+   at STM_AnNinh.Configuration.SaveImage(Bitmap bmp, String path) in D:\SS Project\KhoQuanKhi\STM_AnNinh_Chay_KM_Avigilon\FaceRecognition\Configuration.cs:line 788
+2024-12-14 08:34:13.918 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\083413_324_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:34:13.931 +07:00 [ERR] System.Runtime.InteropServices.ExternalException (0x80004005): A generic error occurred in GDI+.
+   at System.Drawing.Image.Save(String filename, ImageCodecInfo encoder, EncoderParameters encoderParams)
+   at STM_AnNinh.Configuration.SaveImage(Bitmap bmp, String path) in D:\SS Project\KhoQuanKhi\STM_AnNinh_Chay_KM_Avigilon\FaceRecognition\Configuration.cs:line 788
+2024-12-14 08:34:13.943 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\083413_324_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:34:13.957 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\083413_324_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:34:13.969 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\083413_324_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:34:16.028 +07:00 [ERR] System.Runtime.InteropServices.ExternalException (0x80004005): A generic error occurred in GDI+.
+   at System.Drawing.Image.Save(String filename, ImageCodecInfo encoder, EncoderParameters encoderParams)
+   at STM_AnNinh.Configuration.SaveImage(Bitmap bmp, String path) in D:\SS Project\KhoQuanKhi\STM_AnNinh_Chay_KM_Avigilon\FaceRecognition\Configuration.cs:line 788
+2024-12-14 08:34:16.033 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\083415_348_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:34:16.080 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\083415_348_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:34:16.091 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\083415_348_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:34:16.101 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\083415_348_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay2.jpg.jpg
+2024-12-14 08:34:17.826 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\083417_351_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:34:17.839 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\083417_351_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:34:19.420 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\083418_839_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:34:22.855 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\083422_350_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:34:22.869 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\083422_350_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:34:24.381 +07:00 [ERR] System.Runtime.InteropServices.ExternalException (0x80004005): A generic error occurred in GDI+.
+   at System.Drawing.Image.Save(String filename, ImageCodecInfo encoder, EncoderParameters encoderParams)
+   at STM_AnNinh.Configuration.SaveImage(Bitmap bmp, String path) in D:\SS Project\KhoQuanKhi\STM_AnNinh_Chay_KM_Avigilon\FaceRecognition\Configuration.cs:line 788
+2024-12-14 08:34:24.382 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\083423_842_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:34:24.397 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\083423_842_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:34:24.411 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\083423_842_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:34:27.431 +07:00 [ERR] System.Runtime.InteropServices.ExternalException (0x80004005): A generic error occurred in GDI+.
+   at System.Drawing.Image.Save(String filename, ImageCodecInfo encoder, EncoderParameters encoderParams)
+   at STM_AnNinh.Configuration.SaveImage(Bitmap bmp, String path) in D:\SS Project\KhoQuanKhi\STM_AnNinh_Chay_KM_Avigilon\FaceRecognition\Configuration.cs:line 788
+2024-12-14 08:34:27.458 +07:00 [ERR] System.Runtime.InteropServices.ExternalException (0x80004005): A generic error occurred in GDI+.
+   at System.Drawing.Image.Save(String filename, ImageCodecInfo encoder, EncoderParameters encoderParams)
+   at STM_AnNinh.Configuration.SaveImage(Bitmap bmp, String path) in D:\SS Project\KhoQuanKhi\STM_AnNinh_Chay_KM_Avigilon\FaceRecognition\Configuration.cs:line 788
+2024-12-14 08:34:27.477 +07:00 [ERR] System.Runtime.InteropServices.ExternalException (0x80004005): A generic error occurred in GDI+.
+   at System.Drawing.Image.Save(String filename, ImageCodecInfo encoder, EncoderParameters encoderParams)
+   at STM_AnNinh.Configuration.SaveImage(Bitmap bmp, String path) in D:\SS Project\KhoQuanKhi\STM_AnNinh_Chay_KM_Avigilon\FaceRecognition\Configuration.cs:line 788
+2024-12-14 08:34:27.477 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\083426_865_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:34:27.516 +07:00 [ERR] System.Runtime.InteropServices.ExternalException (0x80004005): A generic error occurred in GDI+.
+   at System.Drawing.Image.Save(String filename, ImageCodecInfo encoder, EncoderParameters encoderParams)
+   at STM_AnNinh.Configuration.SaveImage(Bitmap bmp, String path) in D:\SS Project\KhoQuanKhi\STM_AnNinh_Chay_KM_Avigilon\FaceRecognition\Configuration.cs:line 788
+2024-12-14 08:34:27.531 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\083426_865_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:34:27.543 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\083426_865_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:34:27.563 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\083426_865_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:34:29.486 +07:00 [ERR] System.Runtime.InteropServices.ExternalException (0x80004005): A generic error occurred in GDI+.
+   at System.Drawing.Image.Save(String filename, ImageCodecInfo encoder, EncoderParameters encoderParams)
+   at STM_AnNinh.Configuration.SaveImage(Bitmap bmp, String path) in D:\SS Project\KhoQuanKhi\STM_AnNinh_Chay_KM_Avigilon\FaceRecognition\Configuration.cs:line 788
+2024-12-14 08:34:29.527 +07:00 [ERR] System.Runtime.InteropServices.ExternalException (0x80004005): A generic error occurred in GDI+.
+   at System.Drawing.Image.Save(String filename, ImageCodecInfo encoder, EncoderParameters encoderParams)
+   at STM_AnNinh.Configuration.SaveImage(Bitmap bmp, String path) in D:\SS Project\KhoQuanKhi\STM_AnNinh_Chay_KM_Avigilon\FaceRecognition\Configuration.cs:line 788
+2024-12-14 08:34:29.529 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\083428_863_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:34:29.541 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\083428_863_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:34:29.551 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\083428_863_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:34:29.563 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\083428_863_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:34:31.511 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\083430_863_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:34:31.534 +07:00 [ERR] System.Runtime.InteropServices.ExternalException (0x80004005): A generic error occurred in GDI+.
+   at System.Drawing.Image.Save(String filename, ImageCodecInfo encoder, EncoderParameters encoderParams)
+   at STM_AnNinh.Configuration.SaveImage(Bitmap bmp, String path) in D:\SS Project\KhoQuanKhi\STM_AnNinh_Chay_KM_Avigilon\FaceRecognition\Configuration.cs:line 788
+2024-12-14 08:34:31.544 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\083430_863_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:34:31.557 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\083430_863_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:34:33.490 +07:00 [ERR] System.Runtime.InteropServices.ExternalException (0x80004005): A generic error occurred in GDI+.
+   at System.Drawing.Image.Save(String filename, ImageCodecInfo encoder, EncoderParameters encoderParams)
+   at STM_AnNinh.Configuration.SaveImage(Bitmap bmp, String path) in D:\SS Project\KhoQuanKhi\STM_AnNinh_Chay_KM_Avigilon\FaceRecognition\Configuration.cs:line 788
+2024-12-14 08:34:33.508 +07:00 [ERR] System.Runtime.InteropServices.ExternalException (0x80004005): A generic error occurred in GDI+.
+   at System.Drawing.Image.Save(String filename, ImageCodecInfo encoder, EncoderParameters encoderParams)
+   at STM_AnNinh.Configuration.SaveImage(Bitmap bmp, String path) in D:\SS Project\KhoQuanKhi\STM_AnNinh_Chay_KM_Avigilon\FaceRecognition\Configuration.cs:line 788
+2024-12-14 08:34:33.511 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\083432_854_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:34:33.540 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\083432_854_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:34:33.551 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\083432_854_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:34:35.444 +07:00 [ERR] System.Runtime.InteropServices.ExternalException (0x80004005): A generic error occurred in GDI+.
+   at System.Drawing.Image.Save(String filename, ImageCodecInfo encoder, EncoderParameters encoderParams)
+   at STM_AnNinh.Configuration.SaveImage(Bitmap bmp, String path) in D:\SS Project\KhoQuanKhi\STM_AnNinh_Chay_KM_Avigilon\FaceRecognition\Configuration.cs:line 788
+2024-12-14 08:34:35.468 +07:00 [ERR] System.Runtime.InteropServices.ExternalException (0x80004005): A generic error occurred in GDI+.
+   at System.Drawing.Image.Save(String filename, ImageCodecInfo encoder, EncoderParameters encoderParams)
+   at STM_AnNinh.Configuration.SaveImage(Bitmap bmp, String path) in D:\SS Project\KhoQuanKhi\STM_AnNinh_Chay_KM_Avigilon\FaceRecognition\Configuration.cs:line 788
+2024-12-14 08:34:35.471 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\083434_859_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:34:35.495 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\083434_859_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:34:35.518 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\083434_859_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:34:35.531 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\083434_859_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:34:37.630 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\083436_859_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:34:37.640 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\083436_859_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:34:39.500 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\083438_856_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:34:39.520 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\083438_856_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:34:41.450 +07:00 [ERR] System.Runtime.InteropServices.ExternalException (0x80004005): A generic error occurred in GDI+.
+   at System.Drawing.Image.Save(String filename, ImageCodecInfo encoder, EncoderParameters encoderParams)
+   at STM_AnNinh.Configuration.SaveImage(Bitmap bmp, String path) in D:\SS Project\KhoQuanKhi\STM_AnNinh_Chay_KM_Avigilon\FaceRecognition\Configuration.cs:line 788
+2024-12-14 08:34:41.453 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\083440_871_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:34:41.465 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\083440_871_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:34:43.365 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\083442_871_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:34:43.383 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\083442_871_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:34:44.833 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\083444_379_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:34:46.448 +07:00 [ERR] System.Runtime.InteropServices.ExternalException (0x80004005): A generic error occurred in GDI+.
+   at System.Drawing.Image.Save(String filename, ImageCodecInfo encoder, EncoderParameters encoderParams)
+   at STM_AnNinh.Configuration.SaveImage(Bitmap bmp, String path) in D:\SS Project\KhoQuanKhi\STM_AnNinh_Chay_KM_Avigilon\FaceRecognition\Configuration.cs:line 788
+2024-12-14 08:34:46.450 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\083445_879_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:34:46.469 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\083445_879_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:34:46.481 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\083445_879_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:34:46.514 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\083445_879_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay2.jpg.jpg
+2024-12-14 08:34:49.933 +07:00 [ERR] System.Runtime.InteropServices.ExternalException (0x80004005): A generic error occurred in GDI+.
+   at System.Drawing.Image.Save(String filename, ImageCodecInfo encoder, EncoderParameters encoderParams)
+   at STM_AnNinh.Configuration.SaveImage(Bitmap bmp, String path) in D:\SS Project\KhoQuanKhi\STM_AnNinh_Chay_KM_Avigilon\FaceRecognition\Configuration.cs:line 788
+2024-12-14 08:34:49.950 +07:00 [ERR] System.Runtime.InteropServices.ExternalException (0x80004005): A generic error occurred in GDI+.
+   at System.Drawing.Image.Save(String filename, ImageCodecInfo encoder, EncoderParameters encoderParams)
+   at STM_AnNinh.Configuration.SaveImage(Bitmap bmp, String path) in D:\SS Project\KhoQuanKhi\STM_AnNinh_Chay_KM_Avigilon\FaceRecognition\Configuration.cs:line 788
+2024-12-14 08:34:49.952 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\083449_377_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:34:49.974 +07:00 [ERR] System.Runtime.InteropServices.ExternalException (0x80004005): A generic error occurred in GDI+.
+   at System.Drawing.Image.Save(String filename, ImageCodecInfo encoder, EncoderParameters encoderParams)
+   at STM_AnNinh.Configuration.SaveImage(Bitmap bmp, String path) in D:\SS Project\KhoQuanKhi\STM_AnNinh_Chay_KM_Avigilon\FaceRecognition\Configuration.cs:line 788
+2024-12-14 08:34:49.987 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\083449_377_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:34:50.002 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\083449_377_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:34:50.016 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\083449_377_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:34:52.118 +07:00 [ERR] System.Runtime.InteropServices.ExternalException (0x80004005): A generic error occurred in GDI+.
+   at System.Drawing.Image.Save(String filename, ImageCodecInfo encoder, EncoderParameters encoderParams)
+   at STM_AnNinh.Configuration.SaveImage(Bitmap bmp, String path) in D:\SS Project\KhoQuanKhi\STM_AnNinh_Chay_KM_Avigilon\FaceRecognition\Configuration.cs:line 788
+2024-12-14 08:34:52.118 +07:00 [ERR] System.Runtime.InteropServices.ExternalException (0x80004005): A generic error occurred in GDI+.
+   at System.Drawing.Image.Save(String filename, ImageCodecInfo encoder, EncoderParameters encoderParams)
+   at STM_AnNinh.Configuration.SaveImage(Bitmap bmp, String path) in D:\SS Project\KhoQuanKhi\STM_AnNinh_Chay_KM_Avigilon\FaceRecognition\Configuration.cs:line 788
+2024-12-14 08:34:52.126 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\083451_383_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:34:52.152 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\083451_383_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:34:52.167 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\083451_383_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:34:52.179 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\083451_383_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:34:54.057 +07:00 [ERR] System.Runtime.InteropServices.ExternalException (0x80004005): A generic error occurred in GDI+.
+   at System.Drawing.Image.Save(String filename, ImageCodecInfo encoder, EncoderParameters encoderParams)
+   at STM_AnNinh.Configuration.SaveImage(Bitmap bmp, String path) in D:\SS Project\KhoQuanKhi\STM_AnNinh_Chay_KM_Avigilon\FaceRecognition\Configuration.cs:line 788
+2024-12-14 08:34:54.073 +07:00 [ERR] System.Runtime.InteropServices.ExternalException (0x80004005): A generic error occurred in GDI+.
+   at System.Drawing.Image.Save(String filename, ImageCodecInfo encoder, EncoderParameters encoderParams)
+   at STM_AnNinh.Configuration.SaveImage(Bitmap bmp, String path) in D:\SS Project\KhoQuanKhi\STM_AnNinh_Chay_KM_Avigilon\FaceRecognition\Configuration.cs:line 788
+2024-12-14 08:34:54.074 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\083453_374_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:34:54.141 +07:00 [ERR] System.Runtime.InteropServices.ExternalException (0x80004005): A generic error occurred in GDI+.
+   at System.Drawing.Image.Save(String filename, ImageCodecInfo encoder, EncoderParameters encoderParams)
+   at STM_AnNinh.Configuration.SaveImage(Bitmap bmp, String path) in D:\SS Project\KhoQuanKhi\STM_AnNinh_Chay_KM_Avigilon\FaceRecognition\Configuration.cs:line 788
+2024-12-14 08:34:54.166 +07:00 [ERR] System.Runtime.InteropServices.ExternalException (0x80004005): A generic error occurred in GDI+.
+   at System.Drawing.Image.Save(String filename, ImageCodecInfo encoder, EncoderParameters encoderParams)
+   at STM_AnNinh.Configuration.SaveImage(Bitmap bmp, String path) in D:\SS Project\KhoQuanKhi\STM_AnNinh_Chay_KM_Avigilon\FaceRecognition\Configuration.cs:line 788
+2024-12-14 08:34:54.210 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\083453_374_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:34:54.222 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\083453_374_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:34:54.234 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\083453_374_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:34:54.246 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\083453_374_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay2.jpg.jpg
+2024-12-14 08:34:54.260 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\083453_374_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay2.jpg.jpg
+2024-12-14 08:34:57.355 +07:00 [ERR] System.Runtime.InteropServices.ExternalException (0x80004005): A generic error occurred in GDI+.
+   at System.Drawing.Image.Save(String filename, ImageCodecInfo encoder, EncoderParameters encoderParams)
+   at STM_AnNinh.Configuration.SaveImage(Bitmap bmp, String path) in D:\SS Project\KhoQuanKhi\STM_AnNinh_Chay_KM_Avigilon\FaceRecognition\Configuration.cs:line 788
+2024-12-14 08:34:57.356 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\083456_875_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:34:57.369 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\083456_875_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:34:57.380 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\083456_875_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:35:02.468 +07:00 [ERR] System.Runtime.InteropServices.ExternalException (0x80004005): A generic error occurred in GDI+.
+   at System.Drawing.Image.Save(String filename, ImageCodecInfo encoder, EncoderParameters encoderParams)
+   at STM_AnNinh.Configuration.SaveImage(Bitmap bmp, String path) in D:\SS Project\KhoQuanKhi\STM_AnNinh_Chay_KM_Avigilon\FaceRecognition\Configuration.cs:line 788
+2024-12-14 08:35:02.473 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\083501_875_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:35:02.497 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\083501_875_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:35:02.516 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\083501_875_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay2.jpg.jpg
+2024-12-14 08:35:04.403 +07:00 [ERR] System.Runtime.InteropServices.ExternalException (0x80004005): A generic error occurred in GDI+.
+   at System.Drawing.Image.Save(String filename, ImageCodecInfo encoder, EncoderParameters encoderParams)
+   at STM_AnNinh.Configuration.SaveImage(Bitmap bmp, String path) in D:\SS Project\KhoQuanKhi\STM_AnNinh_Chay_KM_Avigilon\FaceRecognition\Configuration.cs:line 788
+2024-12-14 08:35:04.419 +07:00 [ERR] System.Runtime.InteropServices.ExternalException (0x80004005): A generic error occurred in GDI+.
+   at System.Drawing.Image.Save(String filename, ImageCodecInfo encoder, EncoderParameters encoderParams)
+   at STM_AnNinh.Configuration.SaveImage(Bitmap bmp, String path) in D:\SS Project\KhoQuanKhi\STM_AnNinh_Chay_KM_Avigilon\FaceRecognition\Configuration.cs:line 788
+2024-12-14 08:35:04.422 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\083503_873_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:35:04.439 +07:00 [ERR] System.Runtime.InteropServices.ExternalException (0x80004005): A generic error occurred in GDI+.
+   at System.Drawing.Image.Save(String filename, ImageCodecInfo encoder, EncoderParameters encoderParams)
+   at STM_AnNinh.Configuration.SaveImage(Bitmap bmp, String path) in D:\SS Project\KhoQuanKhi\STM_AnNinh_Chay_KM_Avigilon\FaceRecognition\Configuration.cs:line 788
+2024-12-14 08:35:04.447 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\083503_873_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:35:04.457 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\083503_873_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:35:04.468 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\083503_873_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:35:05.877 +07:00 [ERR] System.Runtime.InteropServices.ExternalException (0x80004005): A generic error occurred in GDI+.
+   at System.Drawing.Image.Save(String filename, ImageCodecInfo encoder, EncoderParameters encoderParams)
+   at STM_AnNinh.Configuration.SaveImage(Bitmap bmp, String path) in D:\SS Project\KhoQuanKhi\STM_AnNinh_Chay_KM_Avigilon\FaceRecognition\Configuration.cs:line 788
+2024-12-14 08:35:05.879 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\083505_371_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:35:05.896 +07:00 [ERR] System.Runtime.InteropServices.ExternalException (0x80004005): A generic error occurred in GDI+.
+   at System.Drawing.Image.Save(String filename, ImageCodecInfo encoder, EncoderParameters encoderParams)
+   at STM_AnNinh.Configuration.SaveImage(Bitmap bmp, String path) in D:\SS Project\KhoQuanKhi\STM_AnNinh_Chay_KM_Avigilon\FaceRecognition\Configuration.cs:line 788
+2024-12-14 08:35:05.907 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\083505_371_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:35:05.921 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\083505_371_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:35:05.931 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\083505_371_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:35:07.466 +07:00 [ERR] System.Runtime.InteropServices.ExternalException (0x80004005): A generic error occurred in GDI+.
+   at System.Drawing.Image.Save(String filename, ImageCodecInfo encoder, EncoderParameters encoderParams)
+   at STM_AnNinh.Configuration.SaveImage(Bitmap bmp, String path) in D:\SS Project\KhoQuanKhi\STM_AnNinh_Chay_KM_Avigilon\FaceRecognition\Configuration.cs:line 788
+2024-12-14 08:35:07.484 +07:00 [ERR] System.Runtime.InteropServices.ExternalException (0x80004005): A generic error occurred in GDI+.
+   at System.Drawing.Image.Save(String filename, ImageCodecInfo encoder, EncoderParameters encoderParams)
+   at STM_AnNinh.Configuration.SaveImage(Bitmap bmp, String path) in D:\SS Project\KhoQuanKhi\STM_AnNinh_Chay_KM_Avigilon\FaceRecognition\Configuration.cs:line 788
+2024-12-14 08:35:07.486 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\083506_873_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:35:07.502 +07:00 [ERR] System.Runtime.InteropServices.ExternalException (0x80004005): A generic error occurred in GDI+.
+   at System.Drawing.Image.Save(String filename, ImageCodecInfo encoder, EncoderParameters encoderParams)
+   at STM_AnNinh.Configuration.SaveImage(Bitmap bmp, String path) in D:\SS Project\KhoQuanKhi\STM_AnNinh_Chay_KM_Avigilon\FaceRecognition\Configuration.cs:line 788
+2024-12-14 08:35:07.517 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\083506_873_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:35:07.530 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\083506_873_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:35:07.547 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\083506_873_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:35:09.555 +07:00 [ERR] System.Runtime.InteropServices.ExternalException (0x80004005): A generic error occurred in GDI+.
+   at System.Drawing.Image.Save(String filename, ImageCodecInfo encoder, EncoderParameters encoderParams)
+   at STM_AnNinh.Configuration.SaveImage(Bitmap bmp, String path) in D:\SS Project\KhoQuanKhi\STM_AnNinh_Chay_KM_Avigilon\FaceRecognition\Configuration.cs:line 788
+2024-12-14 08:35:09.571 +07:00 [ERR] System.Runtime.InteropServices.ExternalException (0x80004005): A generic error occurred in GDI+.
+   at System.Drawing.Image.Save(String filename, ImageCodecInfo encoder, EncoderParameters encoderParams)
+   at STM_AnNinh.Configuration.SaveImage(Bitmap bmp, String path) in D:\SS Project\KhoQuanKhi\STM_AnNinh_Chay_KM_Avigilon\FaceRecognition\Configuration.cs:line 788
+2024-12-14 08:35:09.590 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\083508_876_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:35:09.590 +07:00 [ERR] System.Runtime.InteropServices.ExternalException (0x80004005): A generic error occurred in GDI+.
+   at System.Drawing.Image.Save(String filename, ImageCodecInfo encoder, EncoderParameters encoderParams)
+   at STM_AnNinh.Configuration.SaveImage(Bitmap bmp, String path) in D:\SS Project\KhoQuanKhi\STM_AnNinh_Chay_KM_Avigilon\FaceRecognition\Configuration.cs:line 788
+2024-12-14 08:35:09.605 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\083508_876_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:35:09.616 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\083508_876_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:35:09.628 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\083508_876_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:35:11.323 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\083510_883_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:35:12.844 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\083512_370_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:35:12.861 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\083512_370_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:35:14.413 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\083513_879_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:35:14.425 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\083513_879_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:35:15.924 +07:00 [INF] Stop Lane Analyze - Camera1
+2024-12-14 08:35:16.608 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\083516_419_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:35:18.363 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\083517_927_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:35:20.829 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\083520_430_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:35:25.214 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\083524_930_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:35:25.235 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\083524_930_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay2.jpg.jpg
+2024-12-14 08:35:26.535 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\083526_425_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:35:29.545 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\083529_421_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:35:35.389 +07:00 [INF] Stop Lane Analyze - Camera1
+2024-12-14 08:35:39.840 +07:00 [INF] Stop Application
+2024-12-14 08:42:01.591 +07:00 [INF] ########################################################################################
+2024-12-14 08:42:01.615 +07:00 [INF] Start Application
+2024-12-14 08:42:03.339 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\084202_879_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:42:04.673 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\084204_369_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:42:06.017 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\084205_875_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:42:08.512 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\084208_381_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:42:09.962 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\084209_873_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:42:11.502 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\084211_373_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:42:14.543 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\084214_381_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:42:14.559 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\084214_381_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay2.jpg.jpg
+2024-12-14 08:42:15.996 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\084215_880_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:42:17.482 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\084217_377_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:42:18.969 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\084218_877_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:42:20.475 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\084220_374_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:42:23.247 +07:00 [INF] Login: Admin
+2024-12-14 08:42:23.818 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\084223_721_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:42:24.976 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\084224_882_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:42:28.060 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\084227_883_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:42:31.092 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\084230_870_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:42:31.105 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\084230_870_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay2.jpg.jpg
+2024-12-14 08:42:32.621 +07:00 [INF] Stop Lane Analyze - Camera1
+2024-12-14 08:42:32.624 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\084232_382_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:42:33.821 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\084233_632_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:42:33.972 +07:00 [ERR] System.Runtime.InteropServices.ExternalException (0x80004005): A generic error occurred in GDI+.
+   at System.Drawing.Image.Save(String filename, ImageCodecInfo encoder, EncoderParameters encoderParams)
+   at STM_AnNinh.Configuration.SaveImage(Bitmap bmp, String path) in D:\SS Project\KhoQuanKhi\STM_AnNinh_Chay_KM_Avigilon\FaceRecognition\Configuration.cs:line 788
+2024-12-14 08:42:33.979 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\084233_632_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:42:34.099 +07:00 [ERR] System.Runtime.InteropServices.ExternalException (0x80004005): A generic error occurred in GDI+.
+   at System.Drawing.Image.Save(String filename, ImageCodecInfo encoder, EncoderParameters encoderParams)
+   at STM_AnNinh.Configuration.SaveImage(Bitmap bmp, String path) in D:\SS Project\KhoQuanKhi\STM_AnNinh_Chay_KM_Avigilon\FaceRecognition\Configuration.cs:line 788
+2024-12-14 08:42:34.105 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\084233_632_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:42:34.121 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\084233_632_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay2.jpg.jpg
+2024-12-14 08:42:35.599 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\084235_130_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:42:36.846 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\084236_634_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:42:36.972 +07:00 [ERR] System.Runtime.InteropServices.ExternalException (0x80004005): A generic error occurred in GDI+.
+   at System.Drawing.Image.Save(String filename, ImageCodecInfo encoder, EncoderParameters encoderParams)
+   at STM_AnNinh.Configuration.SaveImage(Bitmap bmp, String path) in D:\SS Project\KhoQuanKhi\STM_AnNinh_Chay_KM_Avigilon\FaceRecognition\Configuration.cs:line 788
+2024-12-14 08:42:36.980 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\084236_634_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:42:38.433 +07:00 [ERR] System.Runtime.InteropServices.ExternalException (0x80004005): A generic error occurred in GDI+.
+   at System.Drawing.Image.Save(String filename, ImageCodecInfo encoder, EncoderParameters encoderParams)
+   at STM_AnNinh.Configuration.SaveImage(Bitmap bmp, String path) in D:\SS Project\KhoQuanKhi\STM_AnNinh_Chay_KM_Avigilon\FaceRecognition\Configuration.cs:line 788
+2024-12-14 08:42:38.434 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\084238_131_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:42:38.450 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\084238_131_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:42:38.462 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\084238_131_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:42:39.912 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\084239_631_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:42:39.924 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\084239_631_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:42:42.969 +07:00 [ERR] System.Runtime.InteropServices.ExternalException (0x80004005): A generic error occurred in GDI+.
+   at System.Drawing.Image.Save(String filename, ImageCodecInfo encoder, EncoderParameters encoderParams)
+   at STM_AnNinh.Configuration.SaveImage(Bitmap bmp, String path) in D:\SS Project\KhoQuanKhi\STM_AnNinh_Chay_KM_Avigilon\FaceRecognition\Configuration.cs:line 788
+2024-12-14 08:42:42.975 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\084242_634_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:42:42.991 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\084242_634_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:42:43.001 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\084242_634_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:42:43.010 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\084242_634_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay2.jpg.jpg
+2024-12-14 08:42:44.478 +07:00 [ERR] System.Runtime.InteropServices.ExternalException (0x80004005): A generic error occurred in GDI+.
+   at System.Drawing.Image.Save(String filename, ImageCodecInfo encoder, EncoderParameters encoderParams)
+   at STM_AnNinh.Configuration.SaveImage(Bitmap bmp, String path) in D:\SS Project\KhoQuanKhi\STM_AnNinh_Chay_KM_Avigilon\FaceRecognition\Configuration.cs:line 788
+2024-12-14 08:42:44.478 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\084244_132_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:42:44.495 +07:00 [ERR] System.Runtime.InteropServices.ExternalException (0x80004005): A generic error occurred in GDI+.
+   at System.Drawing.Image.Save(String filename, ImageCodecInfo encoder, EncoderParameters encoderParams)
+   at STM_AnNinh.Configuration.SaveImage(Bitmap bmp, String path) in D:\SS Project\KhoQuanKhi\STM_AnNinh_Chay_KM_Avigilon\FaceRecognition\Configuration.cs:line 788
+2024-12-14 08:42:44.510 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\084244_132_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:42:44.522 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\084244_132_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:42:44.544 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\084244_132_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:42:45.889 +07:00 [ERR] System.Runtime.InteropServices.ExternalException (0x80004005): A generic error occurred in GDI+.
+   at System.Drawing.Image.Save(String filename, ImageCodecInfo encoder, EncoderParameters encoderParams)
+   at STM_AnNinh.Configuration.SaveImage(Bitmap bmp, String path) in D:\SS Project\KhoQuanKhi\STM_AnNinh_Chay_KM_Avigilon\FaceRecognition\Configuration.cs:line 788
+2024-12-14 08:42:45.901 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\084245_622_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:42:45.916 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\084245_622_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:42:45.942 +07:00 [ERR] System.Runtime.InteropServices.ExternalException (0x80004005): A generic error occurred in GDI+.
+   at System.Drawing.Image.Save(String filename, ImageCodecInfo encoder, EncoderParameters encoderParams)
+   at STM_AnNinh.Configuration.SaveImage(Bitmap bmp, String path) in D:\SS Project\KhoQuanKhi\STM_AnNinh_Chay_KM_Avigilon\FaceRecognition\Configuration.cs:line 788
+2024-12-14 08:42:45.951 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\084245_622_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:42:45.970 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\084245_622_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:42:47.447 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\084247_122_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:42:47.469 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\084247_122_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:42:48.998 +07:00 [ERR] System.Runtime.InteropServices.ExternalException (0x80004005): A generic error occurred in GDI+.
+   at System.Drawing.Image.Save(String filename, ImageCodecInfo encoder, EncoderParameters encoderParams)
+   at STM_AnNinh.Configuration.SaveImage(Bitmap bmp, String path) in D:\SS Project\KhoQuanKhi\STM_AnNinh_Chay_KM_Avigilon\FaceRecognition\Configuration.cs:line 788
+2024-12-14 08:42:49.016 +07:00 [ERR] System.Runtime.InteropServices.ExternalException (0x80004005): A generic error occurred in GDI+.
+   at System.Drawing.Image.Save(String filename, ImageCodecInfo encoder, EncoderParameters encoderParams)
+   at STM_AnNinh.Configuration.SaveImage(Bitmap bmp, String path) in D:\SS Project\KhoQuanKhi\STM_AnNinh_Chay_KM_Avigilon\FaceRecognition\Configuration.cs:line 788
+2024-12-14 08:42:49.019 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\084248_619_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:42:49.036 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\084248_619_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:42:49.047 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\084248_619_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:42:49.061 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\084248_619_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:42:50.527 +07:00 [ERR] System.Runtime.InteropServices.ExternalException (0x80004005): A generic error occurred in GDI+.
+   at System.Drawing.Image.Save(String filename, ImageCodecInfo encoder, EncoderParameters encoderParams)
+   at STM_AnNinh.Configuration.SaveImage(Bitmap bmp, String path) in D:\SS Project\KhoQuanKhi\STM_AnNinh_Chay_KM_Avigilon\FaceRecognition\Configuration.cs:line 788
+2024-12-14 08:42:50.547 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\084250_128_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:42:50.547 +07:00 [ERR] System.Runtime.InteropServices.ExternalException (0x80004005): A generic error occurred in GDI+.
+   at System.Drawing.Image.Save(String filename, ImageCodecInfo encoder, EncoderParameters encoderParams)
+   at STM_AnNinh.Configuration.SaveImage(Bitmap bmp, String path) in D:\SS Project\KhoQuanKhi\STM_AnNinh_Chay_KM_Avigilon\FaceRecognition\Configuration.cs:line 788
+2024-12-14 08:42:50.566 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\084250_128_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:42:50.577 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\084250_128_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:42:50.592 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\084250_128_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:42:53.470 +07:00 [ERR] System.Runtime.InteropServices.ExternalException (0x80004005): A generic error occurred in GDI+.
+   at System.Drawing.Image.Save(String filename, ImageCodecInfo encoder, EncoderParameters encoderParams)
+   at STM_AnNinh.Configuration.SaveImage(Bitmap bmp, String path) in D:\SS Project\KhoQuanKhi\STM_AnNinh_Chay_KM_Avigilon\FaceRecognition\Configuration.cs:line 788
+2024-12-14 08:42:53.472 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\084253_130_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:42:53.524 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\084253_130_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:42:53.552 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\084253_130_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:42:54.924 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\084254_626_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:42:56.335 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\084256_121_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:42:56.423 +07:00 [ERR] System.Runtime.InteropServices.ExternalException (0x80004005): A generic error occurred in GDI+.
+   at System.Drawing.Image.Save(String filename, ImageCodecInfo encoder, EncoderParameters encoderParams)
+   at STM_AnNinh.Configuration.SaveImage(Bitmap bmp, String path) in D:\SS Project\KhoQuanKhi\STM_AnNinh_Chay_KM_Avigilon\FaceRecognition\Configuration.cs:line 788
+2024-12-14 08:42:56.434 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\084256_121_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:42:57.886 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\084257_631_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:42:59.439 +07:00 [ERR] System.Runtime.InteropServices.ExternalException (0x80004005): A generic error occurred in GDI+.
+   at System.Drawing.Image.Save(String filename, ImageCodecInfo encoder, EncoderParameters encoderParams)
+   at STM_AnNinh.Configuration.SaveImage(Bitmap bmp, String path) in D:\SS Project\KhoQuanKhi\STM_AnNinh_Chay_KM_Avigilon\FaceRecognition\Configuration.cs:line 788
+2024-12-14 08:42:59.459 +07:00 [ERR] System.Runtime.InteropServices.ExternalException (0x80004005): A generic error occurred in GDI+.
+   at System.Drawing.Image.Save(String filename, ImageCodecInfo encoder, EncoderParameters encoderParams)
+   at STM_AnNinh.Configuration.SaveImage(Bitmap bmp, String path) in D:\SS Project\KhoQuanKhi\STM_AnNinh_Chay_KM_Avigilon\FaceRecognition\Configuration.cs:line 788
+2024-12-14 08:42:59.461 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\084259_121_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:42:59.475 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\084259_121_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:42:59.486 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\084259_121_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:42:59.502 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\084259_121_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:43:00.954 +07:00 [ERR] System.Runtime.InteropServices.ExternalException (0x80004005): A generic error occurred in GDI+.
+   at System.Drawing.Image.Save(String filename, ImageCodecInfo encoder, EncoderParameters encoderParams)
+   at STM_AnNinh.Configuration.SaveImage(Bitmap bmp, String path) in D:\SS Project\KhoQuanKhi\STM_AnNinh_Chay_KM_Avigilon\FaceRecognition\Configuration.cs:line 788
+2024-12-14 08:43:01.006 +07:00 [ERR] System.Runtime.InteropServices.ExternalException (0x80004005): A generic error occurred in GDI+.
+   at System.Drawing.Image.Save(String filename, ImageCodecInfo encoder, EncoderParameters encoderParams)
+   at STM_AnNinh.Configuration.SaveImage(Bitmap bmp, String path) in D:\SS Project\KhoQuanKhi\STM_AnNinh_Chay_KM_Avigilon\FaceRecognition\Configuration.cs:line 788
+2024-12-14 08:43:01.009 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\084300_623_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:43:01.022 +07:00 [ERR] System.Runtime.InteropServices.ExternalException (0x80004005): A generic error occurred in GDI+.
+   at System.Drawing.Image.Save(String filename, ImageCodecInfo encoder, EncoderParameters encoderParams)
+   at STM_AnNinh.Configuration.SaveImage(Bitmap bmp, String path) in D:\SS Project\KhoQuanKhi\STM_AnNinh_Chay_KM_Avigilon\FaceRecognition\Configuration.cs:line 788
+2024-12-14 08:43:01.033 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\084300_623_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:43:01.043 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\084300_623_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:43:01.056 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\084300_623_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:43:02.528 +07:00 [ERR] System.Runtime.InteropServices.ExternalException (0x80004005): A generic error occurred in GDI+.
+   at System.Drawing.Image.Save(String filename, ImageCodecInfo encoder, EncoderParameters encoderParams)
+   at STM_AnNinh.Configuration.SaveImage(Bitmap bmp, String path) in D:\SS Project\KhoQuanKhi\STM_AnNinh_Chay_KM_Avigilon\FaceRecognition\Configuration.cs:line 788
+2024-12-14 08:43:02.544 +07:00 [ERR] System.Runtime.InteropServices.ExternalException (0x80004005): A generic error occurred in GDI+.
+   at System.Drawing.Image.Save(String filename, ImageCodecInfo encoder, EncoderParameters encoderParams)
+   at STM_AnNinh.Configuration.SaveImage(Bitmap bmp, String path) in D:\SS Project\KhoQuanKhi\STM_AnNinh_Chay_KM_Avigilon\FaceRecognition\Configuration.cs:line 788
+2024-12-14 08:43:02.545 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\084302_131_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:43:02.572 +07:00 [ERR] System.Runtime.InteropServices.ExternalException (0x80004005): A generic error occurred in GDI+.
+   at System.Drawing.Image.Save(String filename, ImageCodecInfo encoder, EncoderParameters encoderParams)
+   at STM_AnNinh.Configuration.SaveImage(Bitmap bmp, String path) in D:\SS Project\KhoQuanKhi\STM_AnNinh_Chay_KM_Avigilon\FaceRecognition\Configuration.cs:line 788
+2024-12-14 08:43:02.574 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\084302_131_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:43:02.584 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\084302_131_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:43:02.596 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\084302_131_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:43:03.949 +07:00 [ERR] System.Runtime.InteropServices.ExternalException (0x80004005): A generic error occurred in GDI+.
+   at System.Drawing.Image.Save(String filename, ImageCodecInfo encoder, EncoderParameters encoderParams)
+   at STM_AnNinh.Configuration.SaveImage(Bitmap bmp, String path) in D:\SS Project\KhoQuanKhi\STM_AnNinh_Chay_KM_Avigilon\FaceRecognition\Configuration.cs:line 788
+2024-12-14 08:43:03.969 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\084303_631_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:43:03.987 +07:00 [ERR] System.Runtime.InteropServices.ExternalException (0x80004005): A generic error occurred in GDI+.
+   at System.Drawing.Image.Save(String filename, ImageCodecInfo encoder, EncoderParameters encoderParams)
+   at STM_AnNinh.Configuration.SaveImage(Bitmap bmp, String path) in D:\SS Project\KhoQuanKhi\STM_AnNinh_Chay_KM_Avigilon\FaceRecognition\Configuration.cs:line 788
+2024-12-14 08:43:04.000 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\084303_631_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:43:04.024 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\084303_631_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:43:05.442 +07:00 [ERR] System.Runtime.InteropServices.ExternalException (0x80004005): A generic error occurred in GDI+.
+   at System.Drawing.Image.Save(String filename, ImageCodecInfo encoder, EncoderParameters encoderParams)
+   at STM_AnNinh.Configuration.SaveImage(Bitmap bmp, String path) in D:\SS Project\KhoQuanKhi\STM_AnNinh_Chay_KM_Avigilon\FaceRecognition\Configuration.cs:line 788
+2024-12-14 08:43:05.446 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\084305_121_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:43:05.462 +07:00 [ERR] System.Runtime.InteropServices.ExternalException (0x80004005): A generic error occurred in GDI+.
+   at System.Drawing.Image.Save(String filename, ImageCodecInfo encoder, EncoderParameters encoderParams)
+   at STM_AnNinh.Configuration.SaveImage(Bitmap bmp, String path) in D:\SS Project\KhoQuanKhi\STM_AnNinh_Chay_KM_Avigilon\FaceRecognition\Configuration.cs:line 788
+2024-12-14 08:43:05.486 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\084305_121_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:43:05.499 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\084305_121_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:43:05.511 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\084305_121_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:43:06.953 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\084306_623_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:43:06.976 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\084306_623_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:43:06.989 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\084306_623_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay2.jpg.jpg
+2024-12-14 08:43:09.946 +07:00 [ERR] System.Runtime.InteropServices.ExternalException (0x80004005): A generic error occurred in GDI+.
+   at System.Drawing.Image.Save(String filename, ImageCodecInfo encoder, EncoderParameters encoderParams)
+   at STM_AnNinh.Configuration.SaveImage(Bitmap bmp, String path) in D:\SS Project\KhoQuanKhi\STM_AnNinh_Chay_KM_Avigilon\FaceRecognition\Configuration.cs:line 788
+2024-12-14 08:43:09.947 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\084309_623_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:43:09.969 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\084309_623_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:43:09.978 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\084309_623_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:43:14.424 +07:00 [ERR] System.Runtime.InteropServices.ExternalException (0x80004005): A generic error occurred in GDI+.
+   at System.Drawing.Image.Save(String filename, ImageCodecInfo encoder, EncoderParameters encoderParams)
+   at STM_AnNinh.Configuration.SaveImage(Bitmap bmp, String path) in D:\SS Project\KhoQuanKhi\STM_AnNinh_Chay_KM_Avigilon\FaceRecognition\Configuration.cs:line 788
+2024-12-14 08:43:14.425 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\084314_122_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:43:14.439 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\084314_122_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:43:14.455 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\084314_122_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:43:15.942 +07:00 [ERR] System.Runtime.InteropServices.ExternalException (0x80004005): A generic error occurred in GDI+.
+   at System.Drawing.Image.Save(String filename, ImageCodecInfo encoder, EncoderParameters encoderParams)
+   at STM_AnNinh.Configuration.SaveImage(Bitmap bmp, String path) in D:\SS Project\KhoQuanKhi\STM_AnNinh_Chay_KM_Avigilon\FaceRecognition\Configuration.cs:line 788
+2024-12-14 08:43:15.943 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\084315_622_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:43:15.973 +07:00 [ERR] System.Runtime.InteropServices.ExternalException (0x80004005): A generic error occurred in GDI+.
+   at System.Drawing.Image.Save(String filename, ImageCodecInfo encoder, EncoderParameters encoderParams)
+   at STM_AnNinh.Configuration.SaveImage(Bitmap bmp, String path) in D:\SS Project\KhoQuanKhi\STM_AnNinh_Chay_KM_Avigilon\FaceRecognition\Configuration.cs:line 788
+2024-12-14 08:43:15.985 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\084315_622_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:43:15.995 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\084315_622_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:43:16.013 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\084315_622_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:43:17.454 +07:00 [ERR] System.Runtime.InteropServices.ExternalException (0x80004005): A generic error occurred in GDI+.
+   at System.Drawing.Image.Save(String filename, ImageCodecInfo encoder, EncoderParameters encoderParams)
+   at STM_AnNinh.Configuration.SaveImage(Bitmap bmp, String path) in D:\SS Project\KhoQuanKhi\STM_AnNinh_Chay_KM_Avigilon\FaceRecognition\Configuration.cs:line 788
+2024-12-14 08:43:17.455 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\084317_123_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:43:17.495 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\084317_123_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:43:17.507 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\084317_123_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:43:17.521 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\084317_123_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay2.jpg.jpg
+2024-12-14 08:43:18.958 +07:00 [ERR] System.Runtime.InteropServices.ExternalException (0x80004005): A generic error occurred in GDI+.
+   at System.Drawing.Image.Save(String filename, ImageCodecInfo encoder, EncoderParameters encoderParams)
+   at STM_AnNinh.Configuration.SaveImage(Bitmap bmp, String path) in D:\SS Project\KhoQuanKhi\STM_AnNinh_Chay_KM_Avigilon\FaceRecognition\Configuration.cs:line 788
+2024-12-14 08:43:18.958 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\084318_627_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:43:18.975 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\084318_627_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:43:18.988 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\084318_627_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:43:19.003 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\084318_627_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:43:20.480 +07:00 [ERR] System.Runtime.InteropServices.ExternalException (0x80004005): A generic error occurred in GDI+.
+   at System.Drawing.Image.Save(String filename, ImageCodecInfo encoder, EncoderParameters encoderParams)
+   at STM_AnNinh.Configuration.SaveImage(Bitmap bmp, String path) in D:\SS Project\KhoQuanKhi\STM_AnNinh_Chay_KM_Avigilon\FaceRecognition\Configuration.cs:line 788
+2024-12-14 08:43:20.482 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\084320_128_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:43:20.501 +07:00 [ERR] System.Runtime.InteropServices.ExternalException (0x80004005): A generic error occurred in GDI+.
+   at System.Drawing.Image.Save(String filename, ImageCodecInfo encoder, EncoderParameters encoderParams)
+   at STM_AnNinh.Configuration.SaveImage(Bitmap bmp, String path) in D:\SS Project\KhoQuanKhi\STM_AnNinh_Chay_KM_Avigilon\FaceRecognition\Configuration.cs:line 788
+2024-12-14 08:43:20.514 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\084320_128_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:43:20.533 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\084320_128_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:43:20.550 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\084320_128_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:43:21.984 +07:00 [ERR] System.Runtime.InteropServices.ExternalException (0x80004005): A generic error occurred in GDI+.
+   at System.Drawing.Image.Save(String filename, ImageCodecInfo encoder, EncoderParameters encoderParams)
+   at STM_AnNinh.Configuration.SaveImage(Bitmap bmp, String path) in D:\SS Project\KhoQuanKhi\STM_AnNinh_Chay_KM_Avigilon\FaceRecognition\Configuration.cs:line 788
+2024-12-14 08:43:21.991 +07:00 [ERR] System.Runtime.InteropServices.ExternalException (0x80004005): A generic error occurred in GDI+.
+   at System.Drawing.Image.Save(String filename, ImageCodecInfo encoder, EncoderParameters encoderParams)
+   at STM_AnNinh.Configuration.SaveImage(Bitmap bmp, String path) in D:\SS Project\KhoQuanKhi\STM_AnNinh_Chay_KM_Avigilon\FaceRecognition\Configuration.cs:line 788
+2024-12-14 08:43:21.997 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\084321_630_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:43:22.054 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\084321_630_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:43:22.070 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\084321_630_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:43:22.088 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\084321_630_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:43:23.436 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\084323_127_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:43:23.467 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\084323_127_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:43:23.485 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\084323_127_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay2.jpg.jpg
+2024-12-14 08:43:23.500 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\084323_127_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay2.jpg.jpg
+2024-12-14 08:43:26.409 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\084326_119_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:43:27.947 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\084327_633_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:43:32.413 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\084332_120_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:43:32.433 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\084332_120_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:43:32.450 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\084332_120_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay2.jpg.jpg
+2024-12-14 08:43:33.970 +07:00 [ERR] System.Runtime.InteropServices.ExternalException (0x80004005): A generic error occurred in GDI+.
+   at System.Drawing.Image.Save(String filename, ImageCodecInfo encoder, EncoderParameters encoderParams)
+   at STM_AnNinh.Configuration.SaveImage(Bitmap bmp, String path) in D:\SS Project\KhoQuanKhi\STM_AnNinh_Chay_KM_Avigilon\FaceRecognition\Configuration.cs:line 788
+2024-12-14 08:43:33.994 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\084333_622_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:43:34.014 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\084333_622_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:43:34.029 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\084333_622_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:43:34.048 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\084333_622_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay2.jpg.jpg
+2024-12-14 08:43:35.690 +07:00 [ERR] System.Runtime.InteropServices.ExternalException (0x80004005): A generic error occurred in GDI+.
+   at System.Drawing.Image.Save(String filename, ImageCodecInfo encoder, EncoderParameters encoderParams)
+   at STM_AnNinh.Configuration.SaveImage(Bitmap bmp, String path) in D:\SS Project\KhoQuanKhi\STM_AnNinh_Chay_KM_Avigilon\FaceRecognition\Configuration.cs:line 788
+2024-12-14 08:43:35.692 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\084335_119_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:43:35.709 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\084335_119_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:43:35.719 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\084335_119_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:43:35.730 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\084335_119_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:43:35.742 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\084335_119_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay2.jpg.jpg
+2024-12-14 08:43:37.699 +07:00 [ERR] System.Runtime.InteropServices.ExternalException (0x80004005): A generic error occurred in GDI+.
+   at System.Drawing.Image.Save(String filename, ImageCodecInfo encoder, EncoderParameters encoderParams)
+   at STM_AnNinh.Configuration.SaveImage(Bitmap bmp, String path) in D:\SS Project\KhoQuanKhi\STM_AnNinh_Chay_KM_Avigilon\FaceRecognition\Configuration.cs:line 788
+2024-12-14 08:43:37.715 +07:00 [ERR] System.Runtime.InteropServices.ExternalException (0x80004005): A generic error occurred in GDI+.
+   at System.Drawing.Image.Save(String filename, ImageCodecInfo encoder, EncoderParameters encoderParams)
+   at STM_AnNinh.Configuration.SaveImage(Bitmap bmp, String path) in D:\SS Project\KhoQuanKhi\STM_AnNinh_Chay_KM_Avigilon\FaceRecognition\Configuration.cs:line 788
+2024-12-14 08:43:37.719 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\084337_123_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:43:37.738 +07:00 [ERR] System.Runtime.InteropServices.ExternalException (0x80004005): A generic error occurred in GDI+.
+   at System.Drawing.Image.Save(String filename, ImageCodecInfo encoder, EncoderParameters encoderParams)
+   at STM_AnNinh.Configuration.SaveImage(Bitmap bmp, String path) in D:\SS Project\KhoQuanKhi\STM_AnNinh_Chay_KM_Avigilon\FaceRecognition\Configuration.cs:line 788
+2024-12-14 08:43:37.749 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\084337_123_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:43:37.760 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\084337_123_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:43:37.774 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\084337_123_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:43:39.632 +07:00 [ERR] System.Runtime.InteropServices.ExternalException (0x80004005): A generic error occurred in GDI+.
+   at System.Drawing.Image.Save(String filename, ImageCodecInfo encoder, EncoderParameters encoderParams)
+   at STM_AnNinh.Configuration.SaveImage(Bitmap bmp, String path) in D:\SS Project\KhoQuanKhi\STM_AnNinh_Chay_KM_Avigilon\FaceRecognition\Configuration.cs:line 788
+2024-12-14 08:43:39.633 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\084339_123_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:43:39.651 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\084339_123_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:43:39.664 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\084339_123_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:43:41.158 +07:00 [ERR] System.Runtime.InteropServices.ExternalException (0x80004005): A generic error occurred in GDI+.
+   at System.Drawing.Image.Save(String filename, ImageCodecInfo encoder, EncoderParameters encoderParams)
+   at STM_AnNinh.Configuration.SaveImage(Bitmap bmp, String path) in D:\SS Project\KhoQuanKhi\STM_AnNinh_Chay_KM_Avigilon\FaceRecognition\Configuration.cs:line 788
+2024-12-14 08:43:41.158 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\084340_626_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:43:41.178 +07:00 [ERR] System.Runtime.InteropServices.ExternalException (0x80004005): A generic error occurred in GDI+.
+   at System.Drawing.Image.Save(String filename, ImageCodecInfo encoder, EncoderParameters encoderParams)
+   at STM_AnNinh.Configuration.SaveImage(Bitmap bmp, String path) in D:\SS Project\KhoQuanKhi\STM_AnNinh_Chay_KM_Avigilon\FaceRecognition\Configuration.cs:line 788
+2024-12-14 08:43:41.196 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\084340_626_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:43:41.208 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\084340_626_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:43:41.221 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\084340_626_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:43:41.233 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\084340_626_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay2.jpg.jpg
+2024-12-14 08:43:42.584 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\084342_122_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:43:42.596 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\084342_122_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:43:44.206 +07:00 [ERR] System.Runtime.InteropServices.ExternalException (0x80004005): A generic error occurred in GDI+.
+   at System.Drawing.Image.Save(String filename, ImageCodecInfo encoder, EncoderParameters encoderParams)
+   at STM_AnNinh.Configuration.SaveImage(Bitmap bmp, String path) in D:\SS Project\KhoQuanKhi\STM_AnNinh_Chay_KM_Avigilon\FaceRecognition\Configuration.cs:line 788
+2024-12-14 08:43:44.222 +07:00 [ERR] System.Runtime.InteropServices.ExternalException (0x80004005): A generic error occurred in GDI+.
+   at System.Drawing.Image.Save(String filename, ImageCodecInfo encoder, EncoderParameters encoderParams)
+   at STM_AnNinh.Configuration.SaveImage(Bitmap bmp, String path) in D:\SS Project\KhoQuanKhi\STM_AnNinh_Chay_KM_Avigilon\FaceRecognition\Configuration.cs:line 788
+2024-12-14 08:43:44.222 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\084343_623_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:43:44.245 +07:00 [ERR] System.Runtime.InteropServices.ExternalException (0x80004005): A generic error occurred in GDI+.
+   at System.Drawing.Image.Save(String filename, ImageCodecInfo encoder, EncoderParameters encoderParams)
+   at STM_AnNinh.Configuration.SaveImage(Bitmap bmp, String path) in D:\SS Project\KhoQuanKhi\STM_AnNinh_Chay_KM_Avigilon\FaceRecognition\Configuration.cs:line 788
+2024-12-14 08:43:44.258 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\084343_623_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:43:44.274 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\084343_623_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:43:44.291 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\084343_623_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:43:47.878 +07:00 [ERR] System.Runtime.InteropServices.ExternalException (0x80004005): A generic error occurred in GDI+.
+   at System.Drawing.Image.Save(String filename, ImageCodecInfo encoder, EncoderParameters encoderParams)
+   at STM_AnNinh.Configuration.SaveImage(Bitmap bmp, String path) in D:\SS Project\KhoQuanKhi\STM_AnNinh_Chay_KM_Avigilon\FaceRecognition\Configuration.cs:line 788
+2024-12-14 08:43:47.897 +07:00 [ERR] System.Runtime.InteropServices.ExternalException (0x80004005): A generic error occurred in GDI+.
+   at System.Drawing.Image.Save(String filename, ImageCodecInfo encoder, EncoderParameters encoderParams)
+   at STM_AnNinh.Configuration.SaveImage(Bitmap bmp, String path) in D:\SS Project\KhoQuanKhi\STM_AnNinh_Chay_KM_Avigilon\FaceRecognition\Configuration.cs:line 788
+2024-12-14 08:43:47.897 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\084347_177_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:43:47.916 +07:00 [ERR] System.Runtime.InteropServices.ExternalException (0x80004005): A generic error occurred in GDI+.
+   at System.Drawing.Image.Save(String filename, ImageCodecInfo encoder, EncoderParameters encoderParams)
+   at STM_AnNinh.Configuration.SaveImage(Bitmap bmp, String path) in D:\SS Project\KhoQuanKhi\STM_AnNinh_Chay_KM_Avigilon\FaceRecognition\Configuration.cs:line 788
+2024-12-14 08:43:47.940 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\084347_177_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:43:47.959 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\084347_177_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:43:47.971 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\084347_177_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:43:47.996 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\084347_177_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay2.jpg.jpg
+2024-12-14 08:43:48.012 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\084347_177_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay3.jpg.jpg
+2024-12-14 08:43:49.641 +07:00 [ERR] System.Runtime.InteropServices.ExternalException (0x80004005): A generic error occurred in GDI+.
+   at System.Drawing.Image.Save(String filename, ImageCodecInfo encoder, EncoderParameters encoderParams)
+   at STM_AnNinh.Configuration.SaveImage(Bitmap bmp, String path) in D:\SS Project\KhoQuanKhi\STM_AnNinh_Chay_KM_Avigilon\FaceRecognition\Configuration.cs:line 788
+2024-12-14 08:43:49.644 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\084349_120_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:43:49.662 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\084349_120_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:43:49.673 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\084349_120_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:43:49.685 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\084349_120_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:43:51.133 +07:00 [ERR] System.Runtime.InteropServices.ExternalException (0x80004005): A generic error occurred in GDI+.
+   at System.Drawing.Image.Save(String filename, ImageCodecInfo encoder, EncoderParameters encoderParams)
+   at STM_AnNinh.Configuration.SaveImage(Bitmap bmp, String path) in D:\SS Project\KhoQuanKhi\STM_AnNinh_Chay_KM_Avigilon\FaceRecognition\Configuration.cs:line 788
+2024-12-14 08:43:51.148 +07:00 [ERR] System.Runtime.InteropServices.ExternalException (0x80004005): A generic error occurred in GDI+.
+   at System.Drawing.Image.Save(String filename, ImageCodecInfo encoder, EncoderParameters encoderParams)
+   at STM_AnNinh.Configuration.SaveImage(Bitmap bmp, String path) in D:\SS Project\KhoQuanKhi\STM_AnNinh_Chay_KM_Avigilon\FaceRecognition\Configuration.cs:line 788
+2024-12-14 08:43:51.149 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\084350_629_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:43:51.253 +07:00 [ERR] System.Runtime.InteropServices.ExternalException (0x80004005): A generic error occurred in GDI+.
+   at System.Drawing.Image.Save(String filename, ImageCodecInfo encoder, EncoderParameters encoderParams)
+   at STM_AnNinh.Configuration.SaveImage(Bitmap bmp, String path) in D:\SS Project\KhoQuanKhi\STM_AnNinh_Chay_KM_Avigilon\FaceRecognition\Configuration.cs:line 788
+2024-12-14 08:43:51.267 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\084350_629_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:43:51.279 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\084350_629_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:43:51.290 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\084350_629_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:43:51.303 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\084350_629_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay2.jpg.jpg
+2024-12-14 08:43:52.619 +07:00 [ERR] System.Runtime.InteropServices.ExternalException (0x80004005): A generic error occurred in GDI+.
+   at System.Drawing.Image.Save(String filename, ImageCodecInfo encoder, EncoderParameters encoderParams)
+   at STM_AnNinh.Configuration.SaveImage(Bitmap bmp, String path) in D:\SS Project\KhoQuanKhi\STM_AnNinh_Chay_KM_Avigilon\FaceRecognition\Configuration.cs:line 788
+2024-12-14 08:43:52.622 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\084352_119_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:43:52.636 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\084352_119_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:43:52.648 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\084352_119_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:43:52.660 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\084352_119_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:43:54.117 +07:00 [ERR] System.Runtime.InteropServices.ExternalException (0x80004005): A generic error occurred in GDI+.
+   at System.Drawing.Image.Save(String filename, ImageCodecInfo encoder, EncoderParameters encoderParams)
+   at STM_AnNinh.Configuration.SaveImage(Bitmap bmp, String path) in D:\SS Project\KhoQuanKhi\STM_AnNinh_Chay_KM_Avigilon\FaceRecognition\Configuration.cs:line 788
+2024-12-14 08:43:54.131 +07:00 [ERR] System.Runtime.InteropServices.ExternalException (0x80004005): A generic error occurred in GDI+.
+   at System.Drawing.Image.Save(String filename, ImageCodecInfo encoder, EncoderParameters encoderParams)
+   at STM_AnNinh.Configuration.SaveImage(Bitmap bmp, String path) in D:\SS Project\KhoQuanKhi\STM_AnNinh_Chay_KM_Avigilon\FaceRecognition\Configuration.cs:line 788
+2024-12-14 08:43:54.132 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\084353_625_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:43:54.149 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\084353_625_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:43:54.160 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\084353_625_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:43:54.172 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\084353_625_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:43:55.681 +07:00 [ERR] System.Runtime.InteropServices.ExternalException (0x80004005): A generic error occurred in GDI+.
+   at System.Drawing.Image.Save(String filename, ImageCodecInfo encoder, EncoderParameters encoderParams)
+   at STM_AnNinh.Configuration.SaveImage(Bitmap bmp, String path) in D:\SS Project\KhoQuanKhi\STM_AnNinh_Chay_KM_Avigilon\FaceRecognition\Configuration.cs:line 788
+2024-12-14 08:43:55.724 +07:00 [ERR] System.Runtime.InteropServices.ExternalException (0x80004005): A generic error occurred in GDI+.
+   at System.Drawing.Image.Save(String filename, ImageCodecInfo encoder, EncoderParameters encoderParams)
+   at STM_AnNinh.Configuration.SaveImage(Bitmap bmp, String path) in D:\SS Project\KhoQuanKhi\STM_AnNinh_Chay_KM_Avigilon\FaceRecognition\Configuration.cs:line 788
+2024-12-14 08:43:55.724 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\084355_121_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:43:55.744 +07:00 [ERR] System.Runtime.InteropServices.ExternalException (0x80004005): A generic error occurred in GDI+.
+   at System.Drawing.Image.Save(String filename, ImageCodecInfo encoder, EncoderParameters encoderParams)
+   at STM_AnNinh.Configuration.SaveImage(Bitmap bmp, String path) in D:\SS Project\KhoQuanKhi\STM_AnNinh_Chay_KM_Avigilon\FaceRecognition\Configuration.cs:line 788
+2024-12-14 08:43:55.753 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\084355_121_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:43:55.769 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\084355_121_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:43:55.781 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\084355_121_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:43:57.655 +07:00 [ERR] System.Runtime.InteropServices.ExternalException (0x80004005): A generic error occurred in GDI+.
+   at System.Drawing.Image.Save(String filename, ImageCodecInfo encoder, EncoderParameters encoderParams)
+   at STM_AnNinh.Configuration.SaveImage(Bitmap bmp, String path) in D:\SS Project\KhoQuanKhi\STM_AnNinh_Chay_KM_Avigilon\FaceRecognition\Configuration.cs:line 788
+2024-12-14 08:43:57.672 +07:00 [ERR] System.Runtime.InteropServices.ExternalException (0x80004005): A generic error occurred in GDI+.
+   at System.Drawing.Image.Save(String filename, ImageCodecInfo encoder, EncoderParameters encoderParams)
+   at STM_AnNinh.Configuration.SaveImage(Bitmap bmp, String path) in D:\SS Project\KhoQuanKhi\STM_AnNinh_Chay_KM_Avigilon\FaceRecognition\Configuration.cs:line 788
+2024-12-14 08:43:57.673 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\084357_124_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:43:57.689 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\084357_124_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:43:57.713 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\084357_124_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:43:57.728 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\084357_124_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:44:00.651 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\084400_124_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:44:00.663 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\084400_124_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:44:00.672 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\084400_124_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:44:02.181 +07:00 [ERR] System.Runtime.InteropServices.ExternalException (0x80004005): A generic error occurred in GDI+.
+   at System.Drawing.Image.Save(String filename, ImageCodecInfo encoder, EncoderParameters encoderParams)
+   at STM_AnNinh.Configuration.SaveImage(Bitmap bmp, String path) in D:\SS Project\KhoQuanKhi\STM_AnNinh_Chay_KM_Avigilon\FaceRecognition\Configuration.cs:line 788
+2024-12-14 08:44:02.182 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\084401_624_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:44:02.199 +07:00 [ERR] System.Runtime.InteropServices.ExternalException (0x80004005): A generic error occurred in GDI+.
+   at System.Drawing.Image.Save(String filename, ImageCodecInfo encoder, EncoderParameters encoderParams)
+   at STM_AnNinh.Configuration.SaveImage(Bitmap bmp, String path) in D:\SS Project\KhoQuanKhi\STM_AnNinh_Chay_KM_Avigilon\FaceRecognition\Configuration.cs:line 788
+2024-12-14 08:44:02.212 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\084401_624_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:44:02.225 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\084401_624_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:44:02.243 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\084401_624_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:44:04.079 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\084403_627_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:44:04.091 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\084403_627_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:44:05.574 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\084405_129_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:44:07.176 +07:00 [ERR] System.Runtime.InteropServices.ExternalException (0x80004005): A generic error occurred in GDI+.
+   at System.Drawing.Image.Save(String filename, ImageCodecInfo encoder, EncoderParameters encoderParams)
+   at STM_AnNinh.Configuration.SaveImage(Bitmap bmp, String path) in D:\SS Project\KhoQuanKhi\STM_AnNinh_Chay_KM_Avigilon\FaceRecognition\Configuration.cs:line 788
+2024-12-14 08:44:07.179 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\084406_627_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:44:07.229 +07:00 [ERR] System.Runtime.InteropServices.ExternalException (0x80004005): A generic error occurred in GDI+.
+   at System.Drawing.Image.Save(String filename, ImageCodecInfo encoder, EncoderParameters encoderParams)
+   at STM_AnNinh.Configuration.SaveImage(Bitmap bmp, String path) in D:\SS Project\KhoQuanKhi\STM_AnNinh_Chay_KM_Avigilon\FaceRecognition\Configuration.cs:line 788
+2024-12-14 08:44:07.243 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\084406_627_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:44:07.255 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\084406_627_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:44:07.266 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\084406_627_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:44:07.278 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\084406_627_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay2.jpg.jpg
+2024-12-14 08:44:09.294 +07:00 [ERR] System.Runtime.InteropServices.ExternalException (0x80004005): A generic error occurred in GDI+.
+   at System.Drawing.Image.Save(String filename, ImageCodecInfo encoder, EncoderParameters encoderParams)
+   at STM_AnNinh.Configuration.SaveImage(Bitmap bmp, String path) in D:\SS Project\KhoQuanKhi\STM_AnNinh_Chay_KM_Avigilon\FaceRecognition\Configuration.cs:line 788
+2024-12-14 08:44:09.312 +07:00 [ERR] System.Runtime.InteropServices.ExternalException (0x80004005): A generic error occurred in GDI+.
+   at System.Drawing.Image.Save(String filename, ImageCodecInfo encoder, EncoderParameters encoderParams)
+   at STM_AnNinh.Configuration.SaveImage(Bitmap bmp, String path) in D:\SS Project\KhoQuanKhi\STM_AnNinh_Chay_KM_Avigilon\FaceRecognition\Configuration.cs:line 788
+2024-12-14 08:44:09.312 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\084408_627_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:44:09.333 +07:00 [ERR] System.Runtime.InteropServices.ExternalException (0x80004005): A generic error occurred in GDI+.
+   at System.Drawing.Image.Save(String filename, ImageCodecInfo encoder, EncoderParameters encoderParams)
+   at STM_AnNinh.Configuration.SaveImage(Bitmap bmp, String path) in D:\SS Project\KhoQuanKhi\STM_AnNinh_Chay_KM_Avigilon\FaceRecognition\Configuration.cs:line 788
+2024-12-14 08:44:09.345 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\084408_627_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:44:09.355 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\084408_627_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:44:09.368 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\084408_627_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:44:11.159 +07:00 [ERR] System.Runtime.InteropServices.ExternalException (0x80004005): A generic error occurred in GDI+.
+   at System.Drawing.Image.Save(String filename, ImageCodecInfo encoder, EncoderParameters encoderParams)
+   at STM_AnNinh.Configuration.SaveImage(Bitmap bmp, String path) in D:\SS Project\KhoQuanKhi\STM_AnNinh_Chay_KM_Avigilon\FaceRecognition\Configuration.cs:line 788
+2024-12-14 08:44:11.191 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\084410_632_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:44:11.191 +07:00 [ERR] System.Runtime.InteropServices.ExternalException (0x80004005): A generic error occurred in GDI+.
+   at System.Drawing.Image.Save(String filename, ImageCodecInfo encoder, EncoderParameters encoderParams)
+   at STM_AnNinh.Configuration.SaveImage(Bitmap bmp, String path) in D:\SS Project\KhoQuanKhi\STM_AnNinh_Chay_KM_Avigilon\FaceRecognition\Configuration.cs:line 788
+2024-12-14 08:44:11.278 +07:00 [ERR] System.IO.IOException: The process cannot access the file 'D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\084410_632_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg' because it is being used by another process.
+   at System.IO.__Error.WinIOError(Int32 errorCode, String maybeFullPath)
+   at System.IO.FileStream.Init(String path, FileMode mode, FileAccess access, Int32 rights, Boolean useRights, FileShare share, Int32 bufferSize, FileOptions options, SECURITY_ATTRIBUTES secAttrs, String msgPath, Boolean bFromProxy, Boolean useLongPath, Boolean checkHost)
+   at System.IO.FileStream..ctor(String path, FileMode mode, FileAccess access, FileShare share, Int32 bufferSize, FileOptions options, String msgPath, Boolean bFromProxy, Boolean useLongPath, Boolean checkHost)
+   at System.IO.StreamReader..ctor(String path, Encoding encoding, Boolean detectEncodingFromByteOrderMarks, Int32 bufferSize, Boolean checkHost)
+   at System.IO.StreamReader..ctor(String path)
+   at System.Windows.Forms.PictureBox.Load()
+   at STM_AnNinh.Configuration.LoadAnh(String imgURL, PictureBox pic, String ipMayXuLy) in D:\SS Project\KhoQuanKhi\STM_AnNinh_Chay_KM_Avigilon\FaceRecognition\Configuration.cs:line 6392
+2024-12-14 08:44:11.295 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\084410_632_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:44:11.313 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\084410_632_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:44:11.325 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\084410_632_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:44:12.677 +07:00 [ERR] System.Runtime.InteropServices.ExternalException (0x80004005): A generic error occurred in GDI+.
+   at System.Drawing.Image.Save(String filename, ImageCodecInfo encoder, EncoderParameters encoderParams)
+   at STM_AnNinh.Configuration.SaveImage(Bitmap bmp, String path) in D:\SS Project\KhoQuanKhi\STM_AnNinh_Chay_KM_Avigilon\FaceRecognition\Configuration.cs:line 788
+2024-12-14 08:44:12.678 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\084412_128_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:44:12.701 +07:00 [ERR] System.Runtime.InteropServices.ExternalException (0x80004005): A generic error occurred in GDI+.
+   at System.Drawing.Image.Save(String filename, ImageCodecInfo encoder, EncoderParameters encoderParams)
+   at STM_AnNinh.Configuration.SaveImage(Bitmap bmp, String path) in D:\SS Project\KhoQuanKhi\STM_AnNinh_Chay_KM_Avigilon\FaceRecognition\Configuration.cs:line 788
+2024-12-14 08:44:12.713 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\084412_128_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:44:12.724 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\084412_128_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:44:12.741 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\084412_128_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:44:14.767 +07:00 [ERR] System.Runtime.InteropServices.ExternalException (0x80004005): A generic error occurred in GDI+.
+   at System.Drawing.Image.Save(String filename, ImageCodecInfo encoder, EncoderParameters encoderParams)
+   at STM_AnNinh.Configuration.SaveImage(Bitmap bmp, String path) in D:\SS Project\KhoQuanKhi\STM_AnNinh_Chay_KM_Avigilon\FaceRecognition\Configuration.cs:line 788
+2024-12-14 08:44:14.767 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\084414_133_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:44:14.841 +07:00 [ERR] System.IO.IOException: The process cannot access the file 'D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\084414_133_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg' because it is being used by another process.
+   at System.IO.__Error.WinIOError(Int32 errorCode, String maybeFullPath)
+   at System.IO.FileStream.Init(String path, FileMode mode, FileAccess access, Int32 rights, Boolean useRights, FileShare share, Int32 bufferSize, FileOptions options, SECURITY_ATTRIBUTES secAttrs, String msgPath, Boolean bFromProxy, Boolean useLongPath, Boolean checkHost)
+   at System.IO.FileStream..ctor(String path, FileMode mode, FileAccess access, FileShare share, Int32 bufferSize, FileOptions options, String msgPath, Boolean bFromProxy, Boolean useLongPath, Boolean checkHost)
+   at System.IO.StreamReader..ctor(String path, Encoding encoding, Boolean detectEncodingFromByteOrderMarks, Int32 bufferSize, Boolean checkHost)
+   at System.IO.StreamReader..ctor(String path)
+   at System.Windows.Forms.PictureBox.Load()
+   at STM_AnNinh.Configuration.LoadAnh(String imgURL, PictureBox pic, String ipMayXuLy) in D:\SS Project\KhoQuanKhi\STM_AnNinh_Chay_KM_Avigilon\FaceRecognition\Configuration.cs:line 6392
+2024-12-14 08:44:14.841 +07:00 [ERR] System.Runtime.InteropServices.ExternalException (0x80004005): A generic error occurred in GDI+.
+   at System.Drawing.Image.Save(String filename, ImageCodecInfo encoder, EncoderParameters encoderParams)
+   at STM_AnNinh.Configuration.SaveImage(Bitmap bmp, String path) in D:\SS Project\KhoQuanKhi\STM_AnNinh_Chay_KM_Avigilon\FaceRecognition\Configuration.cs:line 788
+2024-12-14 08:44:14.858 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\084414_133_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:44:14.870 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\084414_133_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:44:14.883 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\084414_133_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:44:14.894 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\084414_133_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay2.jpg.jpg
+2024-12-14 08:44:16.603 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\084416_129_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:44:16.616 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\084416_129_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:44:21.045 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\084420_689_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:44:24.197 +07:00 [ERR] System.Runtime.InteropServices.ExternalException (0x80004005): A generic error occurred in GDI+.
+   at System.Drawing.Image.Save(String filename, ImageCodecInfo encoder, EncoderParameters encoderParams)
+   at STM_AnNinh.Configuration.SaveImage(Bitmap bmp, String path) in D:\SS Project\KhoQuanKhi\STM_AnNinh_Chay_KM_Avigilon\FaceRecognition\Configuration.cs:line 788
+2024-12-14 08:44:24.217 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\084423_627_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:44:24.234 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\084423_627_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:44:24.247 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\084423_627_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:44:24.259 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\084423_627_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay2.jpg.jpg
+2024-12-14 08:44:26.292 +07:00 [ERR] System.Runtime.InteropServices.ExternalException (0x80004005): A generic error occurred in GDI+.
+   at System.Drawing.Image.Save(String filename, ImageCodecInfo encoder, EncoderParameters encoderParams)
+   at STM_AnNinh.Configuration.SaveImage(Bitmap bmp, String path) in D:\SS Project\KhoQuanKhi\STM_AnNinh_Chay_KM_Avigilon\FaceRecognition\Configuration.cs:line 788
+2024-12-14 08:44:26.295 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\084425_620_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:44:26.314 +07:00 [ERR] System.Runtime.InteropServices.ExternalException (0x80004005): A generic error occurred in GDI+.
+   at System.Drawing.Image.Save(String filename, ImageCodecInfo encoder, EncoderParameters encoderParams)
+   at STM_AnNinh.Configuration.SaveImage(Bitmap bmp, String path) in D:\SS Project\KhoQuanKhi\STM_AnNinh_Chay_KM_Avigilon\FaceRecognition\Configuration.cs:line 788
+2024-12-14 08:44:26.331 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\084425_620_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:44:26.348 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\084425_620_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:44:26.363 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\084425_620_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:44:28.213 +07:00 [ERR] System.Runtime.InteropServices.ExternalException (0x80004005): A generic error occurred in GDI+.
+   at System.Drawing.Image.Save(String filename, ImageCodecInfo encoder, EncoderParameters encoderParams)
+   at STM_AnNinh.Configuration.SaveImage(Bitmap bmp, String path) in D:\SS Project\KhoQuanKhi\STM_AnNinh_Chay_KM_Avigilon\FaceRecognition\Configuration.cs:line 788
+2024-12-14 08:44:28.214 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\084427_631_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:44:28.227 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\084427_631_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:44:28.243 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\084427_631_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:44:30.193 +07:00 [ERR] System.Runtime.InteropServices.ExternalException (0x80004005): A generic error occurred in GDI+.
+   at System.Drawing.Image.Save(String filename, ImageCodecInfo encoder, EncoderParameters encoderParams)
+   at STM_AnNinh.Configuration.SaveImage(Bitmap bmp, String path) in D:\SS Project\KhoQuanKhi\STM_AnNinh_Chay_KM_Avigilon\FaceRecognition\Configuration.cs:line 788
+2024-12-14 08:44:30.194 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\084429_633_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:44:30.213 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\084429_633_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:44:30.227 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\084429_633_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:44:30.238 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\084429_633_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:44:33.579 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\084433_120_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:44:33.594 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\084433_120_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:44:35.093 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\084434_633_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:44:35.106 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\084434_633_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:44:39.567 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\084439_124_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:44:39.583 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\084439_124_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:44:41.113 +07:00 [ERR] System.Runtime.InteropServices.ExternalException (0x80004005): A generic error occurred in GDI+.
+   at System.Drawing.Image.Save(String filename, ImageCodecInfo encoder, EncoderParameters encoderParams)
+   at STM_AnNinh.Configuration.SaveImage(Bitmap bmp, String path) in D:\SS Project\KhoQuanKhi\STM_AnNinh_Chay_KM_Avigilon\FaceRecognition\Configuration.cs:line 788
+2024-12-14 08:44:41.115 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\084440_622_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:44:41.151 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\084440_622_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:44:41.166 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\084440_622_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:44:41.177 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\084440_622_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay2.jpg.jpg
+2024-12-14 08:44:42.653 +07:00 [ERR] System.Runtime.InteropServices.ExternalException (0x80004005): A generic error occurred in GDI+.
+   at System.Drawing.Image.Save(String filename, ImageCodecInfo encoder, EncoderParameters encoderParams)
+   at STM_AnNinh.Configuration.SaveImage(Bitmap bmp, String path) in D:\SS Project\KhoQuanKhi\STM_AnNinh_Chay_KM_Avigilon\FaceRecognition\Configuration.cs:line 788
+2024-12-14 08:44:42.654 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\084442_120_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:44:42.671 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\084442_120_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:44:42.686 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\084442_120_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:44:42.700 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\084442_120_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:44:42.716 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\084442_120_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay2.jpg.jpg
+2024-12-14 08:44:44.202 +07:00 [ERR] System.Runtime.InteropServices.ExternalException (0x80004005): A generic error occurred in GDI+.
+   at System.Drawing.Image.Save(String filename, ImageCodecInfo encoder, EncoderParameters encoderParams)
+   at STM_AnNinh.Configuration.SaveImage(Bitmap bmp, String path) in D:\SS Project\KhoQuanKhi\STM_AnNinh_Chay_KM_Avigilon\FaceRecognition\Configuration.cs:line 788
+2024-12-14 08:44:44.217 +07:00 [ERR] System.Runtime.InteropServices.ExternalException (0x80004005): A generic error occurred in GDI+.
+   at System.Drawing.Image.Save(String filename, ImageCodecInfo encoder, EncoderParameters encoderParams)
+   at STM_AnNinh.Configuration.SaveImage(Bitmap bmp, String path) in D:\SS Project\KhoQuanKhi\STM_AnNinh_Chay_KM_Avigilon\FaceRecognition\Configuration.cs:line 788
+2024-12-14 08:44:44.218 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\084443_634_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:44:44.241 +07:00 [ERR] System.Runtime.InteropServices.ExternalException (0x80004005): A generic error occurred in GDI+.
+   at System.Drawing.Image.Save(String filename, ImageCodecInfo encoder, EncoderParameters encoderParams)
+   at STM_AnNinh.Configuration.SaveImage(Bitmap bmp, String path) in D:\SS Project\KhoQuanKhi\STM_AnNinh_Chay_KM_Avigilon\FaceRecognition\Configuration.cs:line 788
+2024-12-14 08:44:44.248 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\084443_634_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:44:44.258 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\084443_634_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:44:44.272 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\084443_634_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:44:46.150 +07:00 [ERR] System.Runtime.InteropServices.ExternalException (0x80004005): A generic error occurred in GDI+.
+   at System.Drawing.Image.Save(String filename, ImageCodecInfo encoder, EncoderParameters encoderParams)
+   at STM_AnNinh.Configuration.SaveImage(Bitmap bmp, String path) in D:\SS Project\KhoQuanKhi\STM_AnNinh_Chay_KM_Avigilon\FaceRecognition\Configuration.cs:line 788
+2024-12-14 08:44:46.166 +07:00 [ERR] System.Runtime.InteropServices.ExternalException (0x80004005): A generic error occurred in GDI+.
+   at System.Drawing.Image.Save(String filename, ImageCodecInfo encoder, EncoderParameters encoderParams)
+   at STM_AnNinh.Configuration.SaveImage(Bitmap bmp, String path) in D:\SS Project\KhoQuanKhi\STM_AnNinh_Chay_KM_Avigilon\FaceRecognition\Configuration.cs:line 788
+2024-12-14 08:44:46.167 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\084445_629_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:44:46.186 +07:00 [ERR] System.Runtime.InteropServices.ExternalException (0x80004005): A generic error occurred in GDI+.
+   at System.Drawing.Image.Save(String filename, ImageCodecInfo encoder, EncoderParameters encoderParams)
+   at STM_AnNinh.Configuration.SaveImage(Bitmap bmp, String path) in D:\SS Project\KhoQuanKhi\STM_AnNinh_Chay_KM_Avigilon\FaceRecognition\Configuration.cs:line 788
+2024-12-14 08:44:46.197 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\084445_629_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:44:46.206 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\084445_629_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:44:46.222 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\084445_629_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:44:47.745 +07:00 [ERR] System.Runtime.InteropServices.ExternalException (0x80004005): A generic error occurred in GDI+.
+   at System.Drawing.Image.Save(String filename, ImageCodecInfo encoder, EncoderParameters encoderParams)
+   at STM_AnNinh.Configuration.SaveImage(Bitmap bmp, String path) in D:\SS Project\KhoQuanKhi\STM_AnNinh_Chay_KM_Avigilon\FaceRecognition\Configuration.cs:line 788
+2024-12-14 08:44:47.761 +07:00 [ERR] System.Runtime.InteropServices.ExternalException (0x80004005): A generic error occurred in GDI+.
+   at System.Drawing.Image.Save(String filename, ImageCodecInfo encoder, EncoderParameters encoderParams)
+   at STM_AnNinh.Configuration.SaveImage(Bitmap bmp, String path) in D:\SS Project\KhoQuanKhi\STM_AnNinh_Chay_KM_Avigilon\FaceRecognition\Configuration.cs:line 788
+2024-12-14 08:44:47.762 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\084447_128_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:44:47.785 +07:00 [ERR] System.Runtime.InteropServices.ExternalException (0x80004005): A generic error occurred in GDI+.
+   at System.Drawing.Image.Save(String filename, ImageCodecInfo encoder, EncoderParameters encoderParams)
+   at STM_AnNinh.Configuration.SaveImage(Bitmap bmp, String path) in D:\SS Project\KhoQuanKhi\STM_AnNinh_Chay_KM_Avigilon\FaceRecognition\Configuration.cs:line 788
+2024-12-14 08:44:47.805 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\084447_128_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:44:47.818 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\084447_128_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:44:47.829 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\084447_128_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:44:47.848 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\084447_128_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay2.jpg.jpg
+2024-12-14 08:44:47.866 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\084447_128_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay2.jpg.jpg
+2024-12-14 08:44:49.866 +07:00 [INF] Stop Lane Analyze - Camera1
+2024-12-14 08:44:51.187 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\084450_866_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:44:51.204 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\084450_866_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:44:51.215 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\084450_866_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay2.jpg.jpg
+2024-12-14 08:44:52.703 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\084452_361_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:44:52.721 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\084452_361_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:44:54.211 +07:00 [ERR] System.Runtime.InteropServices.ExternalException (0x80004005): A generic error occurred in GDI+.
+   at System.Drawing.Image.Save(String filename, ImageCodecInfo encoder, EncoderParameters encoderParams)
+   at STM_AnNinh.Configuration.SaveImage(Bitmap bmp, String path) in D:\SS Project\KhoQuanKhi\STM_AnNinh_Chay_KM_Avigilon\FaceRecognition\Configuration.cs:line 788
+2024-12-14 08:44:54.212 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\084453_856_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:44:54.225 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\084453_856_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:44:54.238 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\084453_856_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:44:54.248 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\084453_856_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay2.jpg.jpg
+2024-12-14 08:44:55.718 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\084455_363_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:44:55.730 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\084455_363_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:44:57.211 +07:00 [ERR] System.Runtime.InteropServices.ExternalException (0x80004005): A generic error occurred in GDI+.
+   at System.Drawing.Image.Save(String filename, ImageCodecInfo encoder, EncoderParameters encoderParams)
+   at STM_AnNinh.Configuration.SaveImage(Bitmap bmp, String path) in D:\SS Project\KhoQuanKhi\STM_AnNinh_Chay_KM_Avigilon\FaceRecognition\Configuration.cs:line 788
+2024-12-14 08:44:57.225 +07:00 [ERR] System.Runtime.InteropServices.ExternalException (0x80004005): A generic error occurred in GDI+.
+   at System.Drawing.Image.Save(String filename, ImageCodecInfo encoder, EncoderParameters encoderParams)
+   at STM_AnNinh.Configuration.SaveImage(Bitmap bmp, String path) in D:\SS Project\KhoQuanKhi\STM_AnNinh_Chay_KM_Avigilon\FaceRecognition\Configuration.cs:line 788
+2024-12-14 08:44:57.227 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\084456_857_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:44:57.248 +07:00 [ERR] System.Runtime.InteropServices.ExternalException (0x80004005): A generic error occurred in GDI+.
+   at System.Drawing.Image.Save(String filename, ImageCodecInfo encoder, EncoderParameters encoderParams)
+   at STM_AnNinh.Configuration.SaveImage(Bitmap bmp, String path) in D:\SS Project\KhoQuanKhi\STM_AnNinh_Chay_KM_Avigilon\FaceRecognition\Configuration.cs:line 788
+2024-12-14 08:44:57.260 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\084456_857_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:44:57.272 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\084456_857_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:44:57.285 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\084456_857_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:44:57.296 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\084456_857_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay2.jpg.jpg
+2024-12-14 08:44:58.709 +07:00 [ERR] System.Runtime.InteropServices.ExternalException (0x80004005): A generic error occurred in GDI+.
+   at System.Drawing.Image.Save(String filename, ImageCodecInfo encoder, EncoderParameters encoderParams)
+   at STM_AnNinh.Configuration.SaveImage(Bitmap bmp, String path) in D:\SS Project\KhoQuanKhi\STM_AnNinh_Chay_KM_Avigilon\FaceRecognition\Configuration.cs:line 788
+2024-12-14 08:44:58.709 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\084458_366_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:44:58.722 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\084458_366_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:44:58.736 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\084458_366_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:45:00.238 +07:00 [ERR] System.Runtime.InteropServices.ExternalException (0x80004005): A generic error occurred in GDI+.
+   at System.Drawing.Image.Save(String filename, ImageCodecInfo encoder, EncoderParameters encoderParams)
+   at STM_AnNinh.Configuration.SaveImage(Bitmap bmp, String path) in D:\SS Project\KhoQuanKhi\STM_AnNinh_Chay_KM_Avigilon\FaceRecognition\Configuration.cs:line 788
+2024-12-14 08:45:00.240 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\084459_857_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:45:00.257 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\084459_857_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:45:00.269 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\084459_857_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:45:00.284 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\084459_857_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:45:00.300 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\084459_857_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay2.jpg.jpg
+2024-12-14 08:45:01.731 +07:00 [ERR] System.Runtime.InteropServices.ExternalException (0x80004005): A generic error occurred in GDI+.
+   at System.Drawing.Image.Save(String filename, ImageCodecInfo encoder, EncoderParameters encoderParams)
+   at STM_AnNinh.Configuration.SaveImage(Bitmap bmp, String path) in D:\SS Project\KhoQuanKhi\STM_AnNinh_Chay_KM_Avigilon\FaceRecognition\Configuration.cs:line 788
+2024-12-14 08:45:01.733 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\084501_361_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:45:01.750 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\084501_361_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:45:01.764 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\084501_361_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:45:01.777 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\084501_361_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:45:01.789 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\084501_361_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay2.jpg.jpg
+2024-12-14 08:45:03.145 +07:00 [ERR] System.Runtime.InteropServices.ExternalException (0x80004005): A generic error occurred in GDI+.
+   at System.Drawing.Image.Save(String filename, ImageCodecInfo encoder, EncoderParameters encoderParams)
+   at STM_AnNinh.Configuration.SaveImage(Bitmap bmp, String path) in D:\SS Project\KhoQuanKhi\STM_AnNinh_Chay_KM_Avigilon\FaceRecognition\Configuration.cs:line 788
+2024-12-14 08:45:03.149 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\084502_861_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:45:03.167 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\084502_861_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:45:03.178 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\084502_861_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:45:03.216 +07:00 [ERR] System.Runtime.InteropServices.ExternalException (0x80004005): A generic error occurred in GDI+.
+   at System.Drawing.Image.Save(String filename, ImageCodecInfo encoder, EncoderParameters encoderParams)
+   at STM_AnNinh.Configuration.SaveImage(Bitmap bmp, String path) in D:\SS Project\KhoQuanKhi\STM_AnNinh_Chay_KM_Avigilon\FaceRecognition\Configuration.cs:line 788
+2024-12-14 08:45:03.218 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\084502_861_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay2.jpg.jpg
+2024-12-14 08:45:03.232 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\084502_861_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:45:04.709 +07:00 [ERR] System.Runtime.InteropServices.ExternalException (0x80004005): A generic error occurred in GDI+.
+   at System.Drawing.Image.Save(String filename, ImageCodecInfo encoder, EncoderParameters encoderParams)
+   at STM_AnNinh.Configuration.SaveImage(Bitmap bmp, String path) in D:\SS Project\KhoQuanKhi\STM_AnNinh_Chay_KM_Avigilon\FaceRecognition\Configuration.cs:line 788
+2024-12-14 08:45:04.711 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\084504_356_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:45:04.735 +07:00 [ERR] System.Runtime.InteropServices.ExternalException (0x80004005): A generic error occurred in GDI+.
+   at System.Drawing.Image.Save(String filename, ImageCodecInfo encoder, EncoderParameters encoderParams)
+   at STM_AnNinh.Configuration.SaveImage(Bitmap bmp, String path) in D:\SS Project\KhoQuanKhi\STM_AnNinh_Chay_KM_Avigilon\FaceRecognition\Configuration.cs:line 788
+2024-12-14 08:45:04.755 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\084504_356_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:45:04.772 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\084504_356_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:45:04.784 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\084504_356_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay2.jpg.jpg
+2024-12-14 08:45:04.798 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\084504_356_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay2.jpg.jpg
+2024-12-14 08:45:06.216 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\084505_863_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:45:06.229 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\084505_863_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:45:07.737 +07:00 [ERR] System.Runtime.InteropServices.ExternalException (0x80004005): A generic error occurred in GDI+.
+   at System.Drawing.Image.Save(String filename, ImageCodecInfo encoder, EncoderParameters encoderParams)
+   at STM_AnNinh.Configuration.SaveImage(Bitmap bmp, String path) in D:\SS Project\KhoQuanKhi\STM_AnNinh_Chay_KM_Avigilon\FaceRecognition\Configuration.cs:line 788
+2024-12-14 08:45:07.755 +07:00 [ERR] System.Runtime.InteropServices.ExternalException (0x80004005): A generic error occurred in GDI+.
+   at System.Drawing.Image.Save(String filename, ImageCodecInfo encoder, EncoderParameters encoderParams)
+   at STM_AnNinh.Configuration.SaveImage(Bitmap bmp, String path) in D:\SS Project\KhoQuanKhi\STM_AnNinh_Chay_KM_Avigilon\FaceRecognition\Configuration.cs:line 788
+2024-12-14 08:45:07.756 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\084507_363_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:45:07.785 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\084507_363_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:45:07.814 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\084507_363_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:45:07.836 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\084507_363_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:45:07.850 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\084507_363_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay2.jpg.jpg
+2024-12-14 08:45:07.868 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\084507_363_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay2.jpg.jpg
+2024-12-14 08:45:09.214 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\084508_855_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:45:09.227 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\084508_855_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:45:10.712 +07:00 [ERR] System.Runtime.InteropServices.ExternalException (0x80004005): A generic error occurred in GDI+.
+   at System.Drawing.Image.Save(String filename, ImageCodecInfo encoder, EncoderParameters encoderParams)
+   at STM_AnNinh.Configuration.SaveImage(Bitmap bmp, String path) in D:\SS Project\KhoQuanKhi\STM_AnNinh_Chay_KM_Avigilon\FaceRecognition\Configuration.cs:line 788
+2024-12-14 08:45:10.729 +07:00 [ERR] System.Runtime.InteropServices.ExternalException (0x80004005): A generic error occurred in GDI+.
+   at System.Drawing.Image.Save(String filename, ImageCodecInfo encoder, EncoderParameters encoderParams)
+   at STM_AnNinh.Configuration.SaveImage(Bitmap bmp, String path) in D:\SS Project\KhoQuanKhi\STM_AnNinh_Chay_KM_Avigilon\FaceRecognition\Configuration.cs:line 788
+2024-12-14 08:45:10.729 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\084510_365_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:45:10.750 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\084510_365_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:45:10.764 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\084510_365_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:45:12.212 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\084511_854_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:45:12.235 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\084511_854_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:45:12.252 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\084511_854_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay2.jpg.jpg
+2024-12-14 08:46:23.483 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\084622_354_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:46:24.981 +07:00 [ERR] System.Runtime.InteropServices.ExternalException (0x80004005): A generic error occurred in GDI+.
+   at System.Drawing.Image.Save(String filename, ImageCodecInfo encoder, EncoderParameters encoderParams)
+   at STM_AnNinh.Configuration.SaveImage(Bitmap bmp, String path) in D:\SS Project\KhoQuanKhi\STM_AnNinh_Chay_KM_Avigilon\FaceRecognition\Configuration.cs:line 788
+2024-12-14 08:46:24.982 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\084624_868_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:46:24.998 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\084624_868_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:46:25.011 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\084624_868_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:46:26.437 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\084626_360_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:46:27.938 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\084627_856_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:46:29.452 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\084629_357_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:46:29.485 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\084629_357_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay2.jpg.jpg
+2024-12-14 08:46:30.941 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\084630_858_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:46:36.541 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\084636_368_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:46:39.044 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\084638_866_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:46:40.522 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\084640_360_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:46:40.547 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\084640_360_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:46:42.044 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\084641_859_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:46:43.529 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\084643_356_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:46:43.548 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\084643_356_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:46:44.679 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\084644_519_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:46:44.696 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\084644_519_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:46:46.012 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\084645_858_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:46:48.525 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\084648_359_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:46:49.588 +07:00 [INF] Stop Lane Analyze - Camera1
+2024-12-14 08:46:59.182 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\084659_102_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:47:06.138 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\084706_090_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:47:15.660 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\084715_589_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:47:33.154 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam1\084733_095_Cam1_View100ID_0_0_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:47:34.309 +07:00 [INF] Stop Lane Analyze - Camera1
+2024-12-14 08:48:31.794 +07:00 [INF] Cap nhat thong tin CMS-AIS_FireSmoke 14/12/2024 08:48:31
+2024-12-14 08:48:31.794 +07:00 [INF] Cap nhat thong tin CAM CMS-AIS_FireSmoke 14/12/2024 08:48:31
+2024-12-14 08:49:09.554 +07:00 [INF] Stop Lane Analyze - Camera2
+2024-12-14 08:49:36.802 +07:00 [INF] Cap nhat thong tin CMS-AIS_FireSmoke 14/12/2024 08:49:36
+2024-12-14 08:49:36.802 +07:00 [INF] Cap nhat thong tin CAM CMS-AIS_FireSmoke 14/12/2024 08:49:36
+2024-12-14 08:49:42.899 +07:00 [INF] Stop Lane Analyze - Camera2
+2024-12-14 08:51:07.579 +07:00 [INF] Stop Lane Analyze - Camera2
+2024-12-14 08:51:13.973 +07:00 [INF] Stop Lane Analyze - Camera2
+2024-12-14 08:51:14.137 +07:00 [INF] Stop Application
+2024-12-14 08:51:25.274 +07:00 [INF] ########################################################################################
+2024-12-14 08:51:25.295 +07:00 [INF] Start Application
+2024-12-14 08:51:28.647 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam2\085128_036_Cam2_View100ID_38_38_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:51:29.050 +07:00 [ERR] System.Runtime.InteropServices.ExternalException (0x80004005): A generic error occurred in GDI+.
+   at System.Drawing.Image.Save(String filename, ImageCodecInfo encoder, EncoderParameters encoderParams)
+   at STM_AnNinh.Configuration.SaveImage(Bitmap bmp, String path) in D:\SS Project\KhoQuanKhi\STM_AnNinh_Chay_KM_Avigilon\FaceRecognition\Configuration.cs:line 788
+2024-12-14 08:51:29.107 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam2\085128_036_Cam2_View100ID_38_38_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:51:36.592 +07:00 [INF] Login: Admin
+2024-12-14 08:51:45.753 +07:00 [INF] Stop Lane Analyze - Camera2
+2024-12-14 08:52:03.311 +07:00 [INF] Stop Lane Analyze - Camera2
+2024-12-14 08:52:03.457 +07:00 [INF] Stop Application
+2024-12-14 08:52:47.046 +07:00 [INF] ########################################################################################
+2024-12-14 08:52:47.067 +07:00 [INF] Start Application
+2024-12-14 08:53:15.959 +07:00 [INF] Login: Admin
+2024-12-14 08:53:24.160 +07:00 [INF] Stop Lane Analyze - Camera2
+2024-12-14 08:57:30.197 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam2\085729_691_Cam2_View100ID_38_38_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 08:57:41.263 +07:00 [ERR] System.IO.IOException: The process cannot access the file 'D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam2\085729_691_Cam2_View100ID_38_38_1BBAI.jpg' because it is being used by another process.
+   at System.IO.__Error.WinIOError(Int32 errorCode, String maybeFullPath)
+   at System.IO.File.InternalDelete(String path, Boolean checkHost)
+   at STM_AnNinh.RecycleController.deleteWorker1_DoWork(Object sender, DoWorkEventArgs e) in D:\SS Project\KhoQuanKhi\STM_AnNinh_Chay_KM_Avigilon\FaceRecognition\RecycleController.cs:line 346
+2024-12-14 09:02:42.438 +07:00 [INF] ########################################################################################
+2024-12-14 09:02:42.458 +07:00 [INF] Start Application
+2024-12-14 09:02:47.774 +07:00 [INF] Login: Admin
+2024-12-14 09:02:59.728 +07:00 [INF] Stop Lane Analyze - Camera2
+2024-12-14 09:03:03.228 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam2\090302_743_Cam2_View100ID_38_38_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 09:03:41.552 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\14_12_2024\Cam2\090341_229_Cam2_View100ID_38_38_1BBAI.jpgKhoiChay1.jpg.jpg
+2024-12-14 09:03:42.805 +07:00 [INF] Stop Lane Analyze - Camera2
+2024-12-14 09:04:22.877 +07:00 [INF] Stop Lane Analyze - Camera2
+2024-12-14 09:04:22.990 +07:00 [INF] Stop Application
+2024-12-14 09:06:18.368 +07:00 [INF] ########################################################################################
+2024-12-14 09:06:18.393 +07:00 [INF] Start Application
+2024-12-14 09:06:39.337 +07:00 [INF] Stop Lane Analyze - Camera2
+2024-12-14 09:06:39.455 +07:00 [INF] Stop Application

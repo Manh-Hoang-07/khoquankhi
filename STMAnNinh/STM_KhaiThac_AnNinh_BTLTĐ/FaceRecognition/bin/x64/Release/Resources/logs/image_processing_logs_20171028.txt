@@ -1,0 +1,22 @@
+
+Date: 28/10/2017 - Time: 07:58:48 - Message: Binary phase. Result: . Time: 26
+
+Date: 28/10/2017 - Time: 10:26:48 - Message: Binary phase. Result: . Time: 22
+
+Date: 28/10/2017 - Time: 10:27:25 - Message: Binary phase. Result: . Time: 32
+
+Date: 28/10/2017 - Time: 11:33:24 - Message: Binary phase. Result: . Time: 31
+
+Date: 28/10/2017 - Time: 13:14:13 - Message: Binary phase. Result: 79B-63211. Time: 29
+
+Date: 28/10/2017 - Time: 13:15:01 - Message: Binary phase. Result: . Time: 25
+
+Date: 28/10/2017 - Time: 14:37:04 - Message: Binary phase. Result: 30-L2-1296. Time: 28
+
+Date: 28/10/2017 - Time: 16:18:05 - Message: Binary phase. Result: . Time: 22
+
+Date: 28/10/2017 - Time: 16:18:11 - Message: Binary phase. Result: 29-Z4-4432. Time: 26
+
+Date: 28/10/2017 - Time: 16:48:15 - Message: Binary phase. Result: . Time: 24
+
+Date: 28/10/2017 - Time: 16:52:21 - Message: Binary phase. Result: . Time: 25

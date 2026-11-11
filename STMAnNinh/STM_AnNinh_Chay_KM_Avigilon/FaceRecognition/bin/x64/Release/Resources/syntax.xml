@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="iso-8859-2"?>
+<structure>
+  <!--<type name="30-L1-1234"> 
+    <char content="123456789"/>
+    <char content="0123456789"/>
+    <char content="abcdefghlmnprstuvxyz"/>
+    <char content="123456789"/>
+    <char content="0123456789"/>
+    <char content="0123456789"/>
+    <char content="0123456789"/>
+    <char content="0123456789"/>
+  </type>
+  <type name="30-L1-12345">
+    <char content="123456789"/>
+    <char content="0123456789"/>
+    <char content="abcdefghlmnprstuvxyz"/>
+    <char content="123456789"/>
+    <char content="0123456789"/>
+    <char content="0123456789"/>
+    <char content="0123456789"/>
+    <char content="0123456789"/>
+    <char content="0123456789"/>
+  </type>
+  <type name="30L-1234">
+    <char content="123456789"/>
+    <char content="0123456789"/>
+    <char content="abcdefghlmnprstuvxyz"/>
+    <char content="123456789"/>
+    <char content="0123456789"/>
+    <char content="0123456789"/>
+    <char content="0123456789"/>
+  </type>
+  <type name="30-L1">
+    <char content="123456789"/>
+    <char content="0123456789"/>
+    <char content="abcdefghlmnprstuvxyz"/>
+    <char content="123456789"/>
+  </type>
+  <type name="30L">
+    <char content="123456789"/>
+    <char content="0123456789"/>
+    <char content="abcdefghlmnprstuvxyz"/>
+  </type>-->
+  <type name="4_digit">
+    <char content="0123456789"/>
+    <char content="0123456789"/>
+    <char content="0123456789"/>
+    <char content="0123456789"/>
+  </type>
+  <type name="5_digit">
+      <char content="0123456789"/>
+      <char content="0123456789"/>
+      <char content="0123456789"/>
+      <char content="0123456789"/>
+      <char content="0123456789"/>
+  </type>
+</structure>

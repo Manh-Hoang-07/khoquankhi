@@ -1,0 +1,4 @@
+
+Date: 01/09/2017 - Time: 10:01:02 - Message: Binary phase. Result: . Time: 33
+
+Date: 01/09/2017 - Time: 22:44:14 - Message: Binary phase. Result: 91-P2-3517. Time: 27

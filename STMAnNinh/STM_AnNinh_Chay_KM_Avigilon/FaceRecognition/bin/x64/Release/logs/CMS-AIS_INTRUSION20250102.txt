@@ -1,0 +1,61 @@
+2025-01-02 11:38:12.425 +07:00 [INF] ########################################################################################
+2025-01-02 11:38:12.446 +07:00 [INF] Start Application
+2025-01-02 11:38:12.724 +07:00 [INF] Start Lane Analyze - Camera1
+2025-01-02 11:38:16.183 +07:00 [INF] Login: Admin
+2025-01-02 11:38:18.761 +07:00 [INF] Stop Lane Analyze - Camera1
+2025-01-02 11:38:37.375 +07:00 [INF] Start Lane Analyze - Camera1
+2025-01-02 11:38:42.661 +07:00 [INF] Cap nhat thong tin CMS-AIS_INTRUSION 02/01/2025 11:38:42
+2025-01-02 11:38:42.661 +07:00 [INF] Cap nhat thong tin CAM CMS-AIS_INTRUSION 02/01/2025 11:38:42
+2025-01-02 11:39:26.500 +07:00 [INF] Stop Lane Analyze - Camera1
+2025-01-02 11:40:37.909 +07:00 [INF] Stop Lane Analyze - Camera1
+2025-01-02 11:40:45.461 +07:00 [INF] Stop Lane Analyze - Camera1
+2025-01-02 11:40:45.585 +07:00 [INF] Stop Application
+2025-01-02 11:51:09.800 +07:00 [INF] ########################################################################################
+2025-01-02 11:51:09.822 +07:00 [INF] Start Application
+2025-01-02 11:51:15.839 +07:00 [INF] Login: Admin
+2025-01-02 11:51:23.406 +07:00 [INF] D:\DuLieuAnh\2025_Thang_01\02_01_2025\Cam1\115123_109_Cam1_View100ID_0_0_1BBAI.jpgVHVC1.jpg.jpg
+2025-01-02 11:51:24.274 +07:00 [INF] D:\DuLieuAnh\2025_Thang_01\02_01_2025\Cam1\115124_112_Cam1_View100ID_0_0_1BBAI.jpgVHVC1.jpg.jpg
+2025-01-02 11:51:25.775 +07:00 [INF] D:\DuLieuAnh\2025_Thang_01\02_01_2025\Cam1\115125_613_Cam1_View100ID_0_0_1BBAI.jpgVHVC1.jpg.jpg
+2025-01-02 11:51:27.276 +07:00 [INF] D:\DuLieuAnh\2025_Thang_01\02_01_2025\Cam1\115127_107_Cam1_View100ID_0_0_1BBAI.jpgVHVC1.jpg.jpg
+2025-01-02 11:51:32.883 +07:00 [INF] Stop Lane Analyze - Camera1
+2025-01-02 11:51:39.615 +07:00 [INF] D:\DuLieuAnh\2025_Thang_01\02_01_2025\Cam1\115139_427_Cam1_View100ID_0_0_1BBAI.jpgVHVC1.jpg.jpg
+2025-01-02 11:52:02.630 +07:00 [INF] D:\DuLieuAnh\2025_Thang_01\02_01_2025\Cam1\115202_447_Cam1_View100ID_0_0_1BBAI.jpgVHVC1.jpg.jpg
+2025-01-02 11:52:04.107 +07:00 [INF] D:\DuLieuAnh\2025_Thang_01\02_01_2025\Cam1\115203_938_Cam1_View100ID_0_0_1BBAI.jpgVHVC1.jpg.jpg
+2025-01-02 11:52:05.109 +07:00 [INF] D:\DuLieuAnh\2025_Thang_01\02_01_2025\Cam1\115204_943_Cam1_View100ID_0_0_1BBAI.jpgVHVC1.jpg.jpg
+2025-01-02 11:52:09.666 +07:00 [INF] Stop Lane Analyze - Camera1
+2025-01-02 11:52:09.779 +07:00 [INF] Stop Application
+2025-01-02 12:06:57.235 +07:00 [INF] ########################################################################################
+2025-01-02 12:06:57.256 +07:00 [INF] Start Application
+2025-01-02 12:07:10.859 +07:00 [INF] D:\DuLieuAnh\2025_Thang_01\02_01_2025\Cam1\120710_552_Cam1_View100ID_0_0_1BBAI.jpgVHVC1.jpg.jpg
+2025-01-02 12:07:12.228 +07:00 [INF] D:\DuLieuAnh\2025_Thang_01\02_01_2025\Cam1\120712_048_Cam1_View100ID_0_0_1BBAI.jpgVHVC1.jpg.jpg
+2025-01-02 12:07:13.230 +07:00 [INF] D:\DuLieuAnh\2025_Thang_01\02_01_2025\Cam1\120713_060_Cam1_View100ID_0_0_1BBAI.jpgVHVC1.jpg.jpg
+2025-01-02 12:07:14.738 +07:00 [INF] D:\DuLieuAnh\2025_Thang_01\02_01_2025\Cam1\120714_556_Cam1_View100ID_0_0_1BBAI.jpgVHVC1.jpg.jpg
+2025-01-02 12:07:26.728 +07:00 [INF] D:\DuLieuAnh\2025_Thang_01\02_01_2025\Cam1\120726_548_Cam1_View100ID_0_0_1BBAI.jpgVHVC1.jpg.jpg
+2025-01-02 12:07:32.922 +07:00 [INF] Stop Lane Analyze - Camera1
+2025-01-02 12:07:33.091 +07:00 [INF] Stop Application
+2025-01-02 12:09:02.107 +07:00 [INF] ########################################################################################
+2025-01-02 12:09:02.133 +07:00 [INF] Start Application
+2025-01-02 12:09:15.293 +07:00 [INF] D:\DuLieuAnh\2025_Thang_01\02_01_2025\Cam1\120914_960_Cam1_View100ID_0_0_1BBAI.jpgVHVC1.jpg.jpg
+2025-01-02 12:09:16.639 +07:00 [INF] D:\DuLieuAnh\2025_Thang_01\02_01_2025\Cam1\120916_460_Cam1_View100ID_0_0_1BBAI.jpgVHVC1.jpg.jpg
+2025-01-02 12:09:18.134 +07:00 [INF] D:\DuLieuAnh\2025_Thang_01\02_01_2025\Cam1\120917_964_Cam1_View100ID_0_0_1BBAI.jpgVHVC1.jpg.jpg
+2025-01-02 12:09:19.633 +07:00 [INF] D:\DuLieuAnh\2025_Thang_01\02_01_2025\Cam1\120919_457_Cam1_View100ID_0_0_1BBAI.jpgVHVC1.jpg.jpg
+2025-01-02 12:09:31.721 +07:00 [INF] D:\DuLieuAnh\2025_Thang_01\02_01_2025\Cam1\120931_541_Cam1_View100ID_0_0_1BBAI.jpgVHVC1.jpg.jpg
+2025-01-02 12:09:39.661 +07:00 [INF] Stop Lane Analyze - Camera1
+2025-01-02 12:09:39.824 +07:00 [INF] Stop Application
+2025-01-02 13:55:52.823 +07:00 [INF] ########################################################################################
+2025-01-02 13:55:52.847 +07:00 [INF] Start Application
+2025-01-02 13:56:03.084 +07:00 [INF] Login: Admin
+2025-01-02 13:56:15.662 +07:00 [INF] Stop Lane Analyze - Camera1
+2025-01-02 13:56:46.728 +07:00 [INF] D:\DuLieuAnh\2025_Thang_01\02_01_2025\Cam1\135646_217_Cam1_View100ID_0_0_1BBAI.jpgVHVC1.jpg.jpg
+2025-01-02 13:56:48.375 +07:00 [INF] D:\DuLieuAnh\2025_Thang_01\02_01_2025\Cam1\135648_243_Cam1_View100ID_0_0_1BBAI.jpgVHVC1.jpg.jpg
+2025-01-02 13:56:50.413 +07:00 [INF] D:\DuLieuAnh\2025_Thang_01\02_01_2025\Cam1\135650_251_Cam1_View100ID_0_0_1BBAI.jpgVHVC1.jpg.jpg
+2025-01-02 13:57:09.218 +07:00 [INF] Stop Lane Analyze - Camera1
+2025-01-02 13:57:13.388 +07:00 [INF] Stop Lane Analyze - Camera1
+2025-01-02 13:57:26.227 +07:00 [INF] Stop Lane Analyze - Camera1
+2025-01-02 13:58:14.260 +07:00 [INF] D:\DuLieuAnh\2025_Thang_01\02_01_2025\Cam1\135813_680_Cam1_View100ID_0_0_1BBAI.jpgVHDD.jpg.jpg
+2025-01-02 13:58:24.598 +07:00 [INF] Cap nhat thong tin CMS-AIS_INTRUSION 02/01/2025 13:58:24
+2025-01-02 13:58:24.598 +07:00 [INF] Cap nhat thong tin CAM CMS-AIS_INTRUSION 02/01/2025 13:58:24
+2025-01-02 13:58:24.887 +07:00 [INF] D:\DuLieuAnh\2025_Thang_01\02_01_2025\Cam1\135824_677_Cam1_View100ID_0_0_1BBAI.jpgVHDD.jpg.jpg
+2025-01-02 13:58:34.920 +07:00 [INF] D:\DuLieuAnh\2025_Thang_01\02_01_2025\Cam1\135834_724_Cam1_View100ID_0_0_1BBAI.jpgVHDD.jpg.jpg
+2025-01-02 13:58:42.457 +07:00 [INF] Stop Lane Analyze - Camera1
+2025-01-02 13:58:47.110 +07:00 [INF] Stop Application

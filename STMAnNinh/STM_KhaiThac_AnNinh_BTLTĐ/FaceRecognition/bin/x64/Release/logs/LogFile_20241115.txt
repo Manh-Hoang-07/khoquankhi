@@ -1,0 +1,12 @@
+
+Date: 15/11/2024 - Time: 14:35:42 - Message: LoadDatabaseConfigFile
+
+Date: 15/11/2024 - Time: 14:35:42 - Message: CheckDatabaseConnection
+
+Date: 15/11/2024 - Time: 14:41:20 - Message: LoadDatabaseConfigFile
+
+Date: 15/11/2024 - Time: 14:41:20 - Message: CheckDatabaseConnection
+
+Date: 15/11/2024 - Time: 14:52:12 - Message: LoadDatabaseConfigFile
+
+Date: 15/11/2024 - Time: 14:52:12 - Message: CheckDatabaseConnection

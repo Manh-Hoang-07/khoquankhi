@@ -1,0 +1,268 @@
+Begin Time:2016-08-26 08:25:27.557
+[2016-08-26 08:25:27.557][P:7940/T:4984][Manager.cpp:3497][Info][0] -------------Login device over--------------
+[2016-08-26 08:25:47.422][P:7940/T:4984][Manager.cpp:3497][Info][0] -------------Login device over--------------
+[2016-08-26 08:26:50.877][P:7940/T:4984][Manager.cpp:3497][Info][0] -------------Login device over--------------
+[2016-08-26 08:27:00.859][P:7940/T:4984][dhdevprob.cpp:839][Info][0] ----------Send login packet-----------
+[2016-08-26 08:27:00.859][P:7940/T:4984][dhdevprob.cpp:26][Info][0] -------------Build login packet--------------
+[2016-08-26 08:27:00.930][P:7940/T:4984][dhdevprob.cpp:26][Info][0] -------------Build login packet--------------
+[2016-08-26 08:27:00.990][P:7940/T:4984][Manager.cpp:3497][Info][0] -------------Login device over--------------
+[2016-08-26 08:27:01.100][P:7940/T:4984][DevConfigEx.cpp:8925][Info][0] IN SetupSession IP=0 and IP: 192.168.10.53
+[2016-08-26 08:27:13.689][P:7940/T:4984][dhdevprob.cpp:839][Info][0] ----------Send login packet-----------
+[2016-08-26 08:27:13.689][P:7940/T:4984][dhdevprob.cpp:26][Info][0] -------------Build login packet--------------
+[2016-08-26 08:27:13.751][P:7940/T:4984][dhdevprob.cpp:26][Info][0] -------------Build login packet--------------
+[2016-08-26 08:27:13.771][P:7940/T:4984][Manager.cpp:3497][Info][0] -------------Login device over--------------
+[2016-08-26 08:27:13.861][P:7940/T:4984][DevConfigEx.cpp:8925][Info][0] IN SetupSession IP=0 and IP: 192.168.10.53
+[2016-08-26 08:27:24.864][P:7940/T:4984][dhdevprob.cpp:839][Info][0] ----------Send login packet-----------
+[2016-08-26 08:27:24.864][P:7940/T:4984][dhdevprob.cpp:26][Info][0] -------------Build login packet--------------
+[2016-08-26 08:27:24.921][P:7940/T:4984][dhdevprob.cpp:26][Info][0] -------------Build login packet--------------
+[2016-08-26 08:27:24.935][P:7940/T:4984][Manager.cpp:3497][Info][0] -------------Login device over--------------
+[2016-08-26 08:27:25.031][P:7940/T:4984][DevConfigEx.cpp:8925][Info][0] IN SetupSession IP=0 and IP: 192.168.10.53
+[2016-08-26 08:38:31.129][P:7940/T:4984][dhdevprob.cpp:839][Info][0] ----------Send login packet-----------
+[2016-08-26 08:38:31.129][P:7940/T:4984][dhdevprob.cpp:26][Info][0] -------------Build login packet--------------
+[2016-08-26 08:38:31.188][P:7940/T:4984][dhdevprob.cpp:26][Info][0] -------------Build login packet--------------
+[2016-08-26 08:38:31.201][P:7940/T:4984][Manager.cpp:3497][Info][0] -------------Login device over--------------
+[2016-08-26 08:38:31.298][P:7940/T:4984][DevConfigEx.cpp:8925][Info][0] IN SetupSession IP=0 and IP: 192.168.10.53
+Begin Time:2016-08-26 08:40:11.747
+[2016-08-26 08:40:11.747][P:7640/T:8188][dhdevprob.cpp:839][Info][0] ----------Send login packet-----------
+[2016-08-26 08:40:11.747][P:7640/T:8188][dhdevprob.cpp:26][Info][0] -------------Build login packet--------------
+[2016-08-26 08:40:11.810][P:7640/T:8188][dhdevprob.cpp:26][Info][0] -------------Build login packet--------------
+[2016-08-26 08:40:11.820][P:7640/T:8188][Manager.cpp:3497][Info][0] -------------Login device over--------------
+[2016-08-26 08:40:11.920][P:7640/T:8188][DevConfigEx.cpp:8925][Info][0] IN SetupSession IP=0 and IP: 192.168.10.53
+[2016-08-26 08:40:31.448][P:7640/T:8188][dhdevprob.cpp:839][Info][0] ----------Send login packet-----------
+[2016-08-26 08:40:31.448][P:7640/T:8188][dhdevprob.cpp:26][Info][0] -------------Build login packet--------------
+[2016-08-26 08:40:31.511][P:7640/T:8188][dhdevprob.cpp:26][Info][0] -------------Build login packet--------------
+[2016-08-26 08:40:31.523][P:7640/T:8188][Manager.cpp:3497][Info][0] -------------Login device over--------------
+[2016-08-26 08:40:31.621][P:7640/T:8188][DevConfigEx.cpp:8925][Info][0] IN SetupSession IP=0 and IP: 192.168.10.53
+Begin Time:2016-08-26 08:43:43.705
+[2016-08-26 08:43:43.705][P:7852/T:8528][dhdevprob.cpp:839][Info][0] ----------Send login packet-----------
+[2016-08-26 08:43:43.705][P:7852/T:8528][dhdevprob.cpp:26][Info][0] -------------Build login packet--------------
+[2016-08-26 08:43:43.768][P:7852/T:8528][dhdevprob.cpp:26][Info][0] -------------Build login packet--------------
+[2016-08-26 08:43:43.798][P:7852/T:8528][Manager.cpp:3497][Info][0] -------------Login device over--------------
+[2016-08-26 08:43:43.908][P:7852/T:8528][DevConfigEx.cpp:8925][Info][0] IN SetupSession IP=0 and IP: 192.168.10.53
+Begin Time:2016-08-26 08:44:29.247
+[2016-08-26 08:44:29.247][P:8932/T:8356][dhdevprob.cpp:839][Info][0] ----------Send login packet-----------
+[2016-08-26 08:44:29.247][P:8932/T:8356][dhdevprob.cpp:26][Info][0] -------------Build login packet--------------
+[2016-08-26 08:44:29.300][P:8932/T:8356][dhdevprob.cpp:26][Info][0] -------------Build login packet--------------
+[2016-08-26 08:44:29.319][P:8932/T:8356][Manager.cpp:3497][Info][0] -------------Login device over--------------
+[2016-08-26 08:44:29.429][P:8932/T:8356][DevConfigEx.cpp:8925][Info][0] IN SetupSession IP=0 and IP: 192.168.10.53
+Begin Time:2016-08-26 08:49:42.141
+[2016-08-26 08:49:42.141][P:8788/T:7336][dhdevprob.cpp:839][Info][0] ----------Send login packet-----------
+[2016-08-26 08:49:42.141][P:8788/T:7336][dhdevprob.cpp:26][Info][0] -------------Build login packet--------------
+[2016-08-26 08:49:42.213][P:8788/T:7336][dhdevprob.cpp:26][Info][0] -------------Build login packet--------------
+[2016-08-26 08:49:42.223][P:8788/T:7336][Manager.cpp:3497][Info][0] -------------Login device over--------------
+[2016-08-26 08:49:42.333][P:8788/T:7336][DevConfigEx.cpp:8925][Info][0] IN SetupSession IP=0 and IP: 192.168.10.53
+Begin Time:2016-08-26 08:52:36.290
+[2016-08-26 08:52:36.290][P:5536/T:6712][dhdevprob.cpp:839][Info][0] ----------Send login packet-----------
+[2016-08-26 08:52:36.290][P:5536/T:6712][dhdevprob.cpp:26][Info][0] -------------Build login packet--------------
+[2016-08-26 08:52:36.350][P:5536/T:6712][dhdevprob.cpp:26][Info][0] -------------Build login packet--------------
+[2016-08-26 08:52:36.370][P:5536/T:6712][Manager.cpp:3497][Info][0] -------------Login device over--------------
+[2016-08-26 08:52:36.480][P:5536/T:6712][DevConfigEx.cpp:8925][Info][0] IN SetupSession IP=0 and IP: 192.168.10.53
+Begin Time:2016-08-26 08:59:56.956
+[2016-08-26 08:59:56.957][P:8220/T:7080][dhdevprob.cpp:839][Info][0] ----------Send login packet-----------
+[2016-08-26 08:59:56.957][P:8220/T:7080][dhdevprob.cpp:26][Info][0] -------------Build login packet--------------
+[2016-08-26 08:59:57.009][P:8220/T:7080][dhdevprob.cpp:26][Info][0] -------------Build login packet--------------
+[2016-08-26 08:59:57.029][P:8220/T:7080][Manager.cpp:3497][Info][0] -------------Login device over--------------
+[2016-08-26 08:59:57.139][P:8220/T:7080][DevConfigEx.cpp:8925][Info][0] IN SetupSession IP=0 and IP: 192.168.10.53
+Begin Time:2016-08-26 09:09:32.720
+[2016-08-26 09:09:32.720][P:7612/T:1976][dhdevprob.cpp:839][Info][0] ----------Send login packet-----------
+[2016-08-26 09:09:32.720][P:7612/T:1976][dhdevprob.cpp:26][Info][0] -------------Build login packet--------------
+[2016-08-26 09:09:32.782][P:7612/T:1976][dhdevprob.cpp:26][Info][0] -------------Build login packet--------------
+[2016-08-26 09:09:32.792][P:7612/T:1976][Manager.cpp:3497][Info][0] -------------Login device over--------------
+[2016-08-26 09:09:32.892][P:7612/T:1976][DevConfigEx.cpp:8925][Info][0] IN SetupSession IP=0 and IP: 192.168.10.53
+[2016-08-26 09:10:10.918][P:7612/T:1976][dhdevprob.cpp:839][Info][0] ----------Send login packet-----------
+[2016-08-26 09:10:10.918][P:7612/T:1976][dhdevprob.cpp:26][Info][0] -------------Build login packet--------------
+[2016-08-26 09:10:10.982][P:7612/T:1976][dhdevprob.cpp:26][Info][0] -------------Build login packet--------------
+[2016-08-26 09:10:10.998][P:7612/T:1976][Manager.cpp:3497][Info][0] -------------Login device over--------------
+[2016-08-26 09:10:11.092][P:7612/T:1976][DevConfigEx.cpp:8925][Info][0] IN SetupSession IP=0 and IP: 192.168.10.53
+Begin Time:2016-08-26 09:14:03.332
+[2016-08-26 09:14:03.332][P:5844/T:8748][dhdevprob.cpp:839][Info][0] ----------Send login packet-----------
+[2016-08-26 09:14:03.332][P:5844/T:8748][dhdevprob.cpp:26][Info][0] -------------Build login packet--------------
+[2016-08-26 09:14:03.393][P:5844/T:8748][dhdevprob.cpp:26][Info][0] -------------Build login packet--------------
+[2016-08-26 09:14:03.405][P:5844/T:8748][Manager.cpp:3497][Info][0] -------------Login device over--------------
+[2016-08-26 09:14:03.503][P:5844/T:8748][DevConfigEx.cpp:8925][Info][0] IN SetupSession IP=0 and IP: 192.168.10.53
+[2016-08-26 09:15:14.428][P:5844/T:8748][dhdevprob.cpp:839][Info][0] ----------Send login packet-----------
+[2016-08-26 09:15:14.428][P:5844/T:8748][dhdevprob.cpp:26][Info][0] -------------Build login packet--------------
+[2016-08-26 09:15:14.495][P:5844/T:8748][dhdevprob.cpp:26][Info][0] -------------Build login packet--------------
+[2016-08-26 09:15:14.512][P:5844/T:8748][Manager.cpp:3497][Info][0] -------------Login device over--------------
+[2016-08-26 09:15:14.622][P:5844/T:8748][DevConfigEx.cpp:8925][Info][0] IN SetupSession IP=0 and IP: 192.168.10.53
+Begin Time:2016-08-26 09:16:49.195
+[2016-08-26 09:16:49.195][P:5628/T:2200][dhdevprob.cpp:839][Info][0] ----------Send login packet-----------
+[2016-08-26 09:16:49.195][P:5628/T:2200][dhdevprob.cpp:26][Info][0] -------------Build login packet--------------
+[2016-08-26 09:16:49.255][P:5628/T:2200][dhdevprob.cpp:26][Info][0] -------------Build login packet--------------
+[2016-08-26 09:16:49.266][P:5628/T:2200][Manager.cpp:3497][Info][0] -------------Login device over--------------
+[2016-08-26 09:16:49.406][P:5628/T:2200][DevConfigEx.cpp:8925][Info][0] IN SetupSession IP=0 and IP: 192.168.10.53
+Begin Time:2016-08-26 09:19:33.248
+[2016-08-26 09:19:33.248][P:1076/T:8640][dhdevprob.cpp:839][Info][0] ----------Send login packet-----------
+[2016-08-26 09:19:33.248][P:1076/T:8640][dhdevprob.cpp:26][Info][0] -------------Build login packet--------------
+[2016-08-26 09:19:33.302][P:1076/T:8640][dhdevprob.cpp:26][Info][0] -------------Build login packet--------------
+[2016-08-26 09:19:33.333][P:1076/T:8640][Manager.cpp:3497][Info][0] -------------Login device over--------------
+[2016-08-26 09:19:33.462][P:1076/T:8640][DevConfigEx.cpp:8925][Info][0] IN SetupSession IP=0 and IP: 192.168.10.53
+Begin Time:2016-08-26 09:23:43.906
+[2016-08-26 09:23:43.906][P:7716/T:4508][dhdevprob.cpp:839][Info][0] ----------Send login packet-----------
+[2016-08-26 09:23:43.906][P:7716/T:4508][dhdevprob.cpp:26][Info][0] -------------Build login packet--------------
+[2016-08-26 09:23:43.969][P:7716/T:4508][dhdevprob.cpp:26][Info][0] -------------Build login packet--------------
+[2016-08-26 09:23:43.979][P:7716/T:4508][Manager.cpp:3497][Info][0] -------------Login device over--------------
+[2016-08-26 09:23:44.072][P:7716/T:4508][DevConfigEx.cpp:8925][Info][0] IN SetupSession IP=0 and IP: 192.168.10.53
+Begin Time:2016-08-26 09:28:23.627
+[2016-08-26 09:28:23.627][P:1764/T:2920][dhdevprob.cpp:839][Info][0] ----------Send login packet-----------
+[2016-08-26 09:28:23.627][P:1764/T:2920][dhdevprob.cpp:26][Info][0] -------------Build login packet--------------
+[2016-08-26 09:28:23.688][P:1764/T:2920][dhdevprob.cpp:26][Info][0] -------------Build login packet--------------
+[2016-08-26 09:28:23.720][P:1764/T:2920][Manager.cpp:3497][Info][0] -------------Login device over--------------
+[2016-08-26 09:28:23.816][P:1764/T:2920][DevConfigEx.cpp:8925][Info][0] IN SetupSession IP=0 and IP: 192.168.10.53
+Begin Time:2016-08-26 09:30:43.717
+[2016-08-26 09:30:43.718][P:5424/T:7228][dhdevprob.cpp:839][Info][0] ----------Send login packet-----------
+[2016-08-26 09:30:43.718][P:5424/T:7228][dhdevprob.cpp:26][Info][0] -------------Build login packet--------------
+[2016-08-26 09:30:43.783][P:5424/T:7228][dhdevprob.cpp:26][Info][0] -------------Build login packet--------------
+[2016-08-26 09:30:43.793][P:5424/T:7228][Manager.cpp:3497][Info][0] -------------Login device over--------------
+[2016-08-26 09:30:43.903][P:5424/T:7228][DevConfigEx.cpp:8925][Info][0] IN SetupSession IP=0 and IP: 192.168.10.53
+Begin Time:2016-08-26 09:31:45.240
+[2016-08-26 09:31:45.240][P:5456/T:8828][dhdevprob.cpp:839][Info][0] ----------Send login packet-----------
+[2016-08-26 09:31:45.240][P:5456/T:8828][dhdevprob.cpp:26][Info][0] -------------Build login packet--------------
+[2016-08-26 09:31:45.295][P:5456/T:8828][dhdevprob.cpp:26][Info][0] -------------Build login packet--------------
+[2016-08-26 09:31:45.325][P:5456/T:8828][Manager.cpp:3497][Info][0] -------------Login device over--------------
+[2016-08-26 09:31:45.415][P:5456/T:8828][DevConfigEx.cpp:8925][Info][0] IN SetupSession IP=0 and IP: 192.168.10.53
+Begin Time:2016-08-26 09:35:23.251
+[2016-08-26 09:35:23.251][P:5604/T:1028][dhdevprob.cpp:839][Info][0] ----------Send login packet-----------
+[2016-08-26 09:35:23.251][P:5604/T:1028][dhdevprob.cpp:26][Info][0] -------------Build login packet--------------
+[2016-08-26 09:35:23.321][P:5604/T:1028][dhdevprob.cpp:26][Info][0] -------------Build login packet--------------
+[2016-08-26 09:35:23.332][P:5604/T:1028][Manager.cpp:3497][Info][0] -------------Login device over--------------
+[2016-08-26 09:35:23.441][P:5604/T:1028][DevConfigEx.cpp:8925][Info][0] IN SetupSession IP=0 and IP: 192.168.10.53
+Begin Time:2016-08-26 09:40:03.615
+[2016-08-26 09:40:03.615][P:8128/T:9040][dhdevprob.cpp:839][Info][0] ----------Send login packet-----------
+[2016-08-26 09:40:03.615][P:8128/T:9040][dhdevprob.cpp:26][Info][0] -------------Build login packet--------------
+[2016-08-26 09:40:03.688][P:8128/T:9040][dhdevprob.cpp:26][Info][0] -------------Build login packet--------------
+[2016-08-26 09:40:03.698][P:8128/T:9040][Manager.cpp:3497][Info][0] -------------Login device over--------------
+[2016-08-26 09:40:03.808][P:8128/T:9040][DevConfigEx.cpp:8925][Info][0] IN SetupSession IP=0 and IP: 192.168.10.53
+Begin Time:2016-08-26 09:44:06.695
+[2016-08-26 09:44:06.695][P:6468/T:5320][dhdevprob.cpp:839][Info][0] ----------Send login packet-----------
+[2016-08-26 09:44:06.695][P:6468/T:5320][dhdevprob.cpp:26][Info][0] -------------Build login packet--------------
+[2016-08-26 09:44:06.751][P:6468/T:5320][dhdevprob.cpp:26][Info][0] -------------Build login packet--------------
+[2016-08-26 09:44:06.762][P:6468/T:5320][Manager.cpp:3497][Info][0] -------------Login device over--------------
+[2016-08-26 09:44:06.861][P:6468/T:5320][DevConfigEx.cpp:8925][Info][0] IN SetupSession IP=0 and IP: 192.168.10.53
+Begin Time:2016-08-26 09:47:54.502
+[2016-08-26 09:47:54.502][P:6912/T:1888][dhdevprob.cpp:839][Info][0] ----------Send login packet-----------
+[2016-08-26 09:47:54.502][P:6912/T:1888][dhdevprob.cpp:26][Info][0] -------------Build login packet--------------
+[2016-08-26 09:47:54.572][P:6912/T:1888][dhdevprob.cpp:26][Info][0] -------------Build login packet--------------
+[2016-08-26 09:47:54.592][P:6912/T:1888][Manager.cpp:3497][Info][0] -------------Login device over--------------
+[2016-08-26 09:47:54.682][P:6912/T:1888][DevConfigEx.cpp:8925][Info][0] IN SetupSession IP=0 and IP: 192.168.10.53
+Begin Time:2016-08-26 10:02:27.103
+[2016-08-26 10:02:27.103][P:7264/T:4052][dhdevprob.cpp:839][Info][0] ----------Send login packet-----------
+[2016-08-26 10:02:27.103][P:7264/T:4052][dhdevprob.cpp:26][Info][0] -------------Build login packet--------------
+[2016-08-26 10:02:27.164][P:7264/T:4052][dhdevprob.cpp:26][Info][0] -------------Build login packet--------------
+[2016-08-26 10:02:27.177][P:7264/T:4052][Manager.cpp:3497][Info][0] -------------Login device over--------------
+[2016-08-26 10:02:27.274][P:7264/T:4052][DevConfigEx.cpp:8925][Info][0] IN SetupSession IP=0 and IP: 192.168.10.53
+Begin Time:2016-11-05 11:16:23.450
+[2016-11-05 11:16:23.450][P:8132/T:9496][dhdevprob.cpp:839][Info][0] ----------Send login packet-----------
+[2016-11-05 11:16:23.451][P:8132/T:9496][dhdevprob.cpp:26][Info][0] -------------Build login packet--------------
+[2016-11-05 11:16:23.547][P:8132/T:9496][dhdevprob.cpp:26][Info][0] -------------Build login packet--------------
+[2016-11-05 11:16:23.934][P:8132/T:9496][Manager.cpp:3497][Info][0] -------------Login device over--------------
+[2016-11-05 11:17:02.392][P:8132/T:9496][dhdevprob.cpp:839][Info][0] ----------Send login packet-----------
+[2016-11-05 11:17:02.405][P:8132/T:9496][dhdevprob.cpp:26][Info][0] -------------Build login packet--------------
+[2016-11-05 11:17:02.546][P:8132/T:9496][dhdevprob.cpp:26][Info][0] -------------Build login packet--------------
+[2016-11-05 11:17:02.950][P:8132/T:9496][Manager.cpp:3497][Info][0] -------------Login device over--------------
+Begin Time:2016-11-08 16:52:13.300
+[2016-11-08 16:52:13.321][P:7592/T:7252][dhdevprob.cpp:839][Info][0] ----------Send login packet-----------
+[2016-11-08 16:52:13.321][P:7592/T:7252][dhdevprob.cpp:26][Info][0] -------------Build login packet--------------
+[2016-11-08 16:52:13.438][P:7592/T:7252][dhdevprob.cpp:26][Info][0] -------------Build login packet--------------
+[2016-11-08 16:52:13.713][P:7592/T:7252][Manager.cpp:3497][Info][0] -------------Login device over--------------
+[2016-11-08 16:53:18.288][P:7592/T:3628][dhdevprob.cpp:26][Info][0] -------------Build login packet--------------
+[2016-11-08 16:53:21.288][P:7592/T:3628][dhdevprob.cpp:26][Info][0] -------------Build login packet--------------
+[2016-11-08 16:53:22.288][P:7592/T:3628][dhdevprob.cpp:26][Info][0] -------------Build login packet--------------
+Begin Time:2016-11-08 17:25:35.734
+[2016-11-08 17:25:35.734][P:6428/T:5692][dhdevprob.cpp:839][Info][0] ----------Send login packet-----------
+[2016-11-08 17:25:35.734][P:6428/T:5692][dhdevprob.cpp:26][Info][0] -------------Build login packet--------------
+[2016-11-08 17:25:35.881][P:6428/T:5692][dhdevprob.cpp:26][Info][0] -------------Build login packet--------------
+[2016-11-08 17:25:36.146][P:6428/T:5692][Manager.cpp:3497][Info][0] -------------Login device over--------------
+Begin Time:2016-11-08 17:26:18.868
+[2016-11-08 17:26:18.868][P:2608/T:3712][dhdevprob.cpp:839][Info][0] ----------Send login packet-----------
+[2016-11-08 17:26:18.868][P:2608/T:3712][dhdevprob.cpp:26][Info][0] -------------Build login packet--------------
+[2016-11-08 17:26:18.974][P:2608/T:3712][dhdevprob.cpp:26][Info][0] -------------Build login packet--------------
+[2016-11-08 17:26:19.234][P:2608/T:3712][Manager.cpp:3497][Info][0] -------------Login device over--------------
+Begin Time:2016-11-08 20:17:55.429
+[2016-11-08 20:17:55.450][P:5756/T:6860][Manager.cpp:3497][Info][0] -------------Login device over--------------
+Begin Time:2017-02-11 10:46:31.903
+[2017-02-11 10:46:31.903][P:10024/T:9880][dhdevprob.cpp:839][Info][0] ----------Send login packet-----------
+[2017-02-11 10:46:31.903][P:10024/T:9880][dhdevprob.cpp:26][Info][0] -------------Build login packet--------------
+[2017-02-11 10:46:31.975][P:10024/T:9880][dhdevprob.cpp:26][Info][0] -------------Build login packet--------------
+[2017-02-11 10:46:32.085][P:10024/T:9880][Manager.cpp:3497][Info][0] -------------Login device over--------------
+[2017-02-11 10:46:32.195][P:10024/T:9880][DevConfigEx.cpp:8925][Info][0] IN SetupSession IP=0 and IP: 192.168.10.109
+Begin Time:2017-03-13 12:49:05.644
+[2017-03-13 12:49:05.644][P:11620/T:8784][dhdevprob.cpp:839][Info][0] ----------Send login packet-----------
+[2017-03-13 12:49:05.644][P:11620/T:8784][dhdevprob.cpp:26][Info][0] -------------Build login packet--------------
+[2017-03-13 12:49:05.721][P:11620/T:8784][dhdevprob.cpp:26][Info][0] -------------Build login packet--------------
+[2017-03-13 12:49:05.751][P:11620/T:8784][Manager.cpp:3497][Info][0] -------------Login device over--------------
+[2017-03-13 12:49:05.851][P:11620/T:8784][DevConfigEx.cpp:8925][Info][0] IN SetupSession IP=0 and IP: 192.168.10.109
+[2017-03-13 12:49:05.997][P:11620/T:8784][dhdevprob.cpp:839][Info][0] ----------Send login packet-----------
+[2017-03-13 12:49:05.997][P:11620/T:8784][dhdevprob.cpp:26][Info][0] -------------Build login packet--------------
+[2017-03-13 12:49:06.241][P:11620/T:8784][dhdevprob.cpp:26][Info][0] -------------Build login packet--------------
+[2017-03-13 12:49:06.469][P:11620/T:8784][Manager.cpp:3497][Info][0] -------------Login device over--------------
+Begin Time:2017-03-13 13:34:06.222
+[2017-03-13 13:34:06.222][P:13116/T:7756][dhdevprob.cpp:839][Info][0] ----------Send login packet-----------
+[2017-03-13 13:34:06.222][P:13116/T:7756][dhdevprob.cpp:26][Info][0] -------------Build login packet--------------
+[2017-03-13 13:34:06.285][P:13116/T:7756][dhdevprob.cpp:26][Info][0] -------------Build login packet--------------
+[2017-03-13 13:34:06.315][P:13116/T:7756][Manager.cpp:3497][Info][0] -------------Login device over--------------
+[2017-03-13 13:34:06.425][P:13116/T:7756][DevConfigEx.cpp:8925][Info][0] IN SetupSession IP=0 and IP: 192.168.10.109
+[2017-03-13 13:34:06.562][P:13116/T:7756][dhdevprob.cpp:839][Info][0] ----------Send login packet-----------
+[2017-03-13 13:34:06.563][P:13116/T:7756][dhdevprob.cpp:26][Info][0] -------------Build login packet--------------
+[2017-03-13 13:34:06.678][P:13116/T:7756][dhdevprob.cpp:26][Info][0] -------------Build login packet--------------
+[2017-03-13 13:34:06.882][P:13116/T:7756][Manager.cpp:3497][Info][0] -------------Login device over--------------
+[2017-03-13 13:34:28.823][P:13116/T:7756][dhdevprob.cpp:839][Info][0] ----------Send login packet-----------
+[2017-03-13 13:34:28.823][P:13116/T:7756][dhdevprob.cpp:26][Info][0] -------------Build login packet--------------
+[2017-03-13 13:34:28.890][P:13116/T:7756][dhdevprob.cpp:26][Info][0] -------------Build login packet--------------
+[2017-03-13 13:34:28.920][P:13116/T:7756][Manager.cpp:3497][Info][0] -------------Login device over--------------
+[2017-03-13 13:34:29.017][P:13116/T:7756][DevConfigEx.cpp:8925][Info][0] IN SetupSession IP=0 and IP: 192.168.10.109
+[2017-03-13 13:34:29.144][P:13116/T:7756][dhdevprob.cpp:839][Info][0] ----------Send login packet-----------
+[2017-03-13 13:34:29.144][P:13116/T:7756][dhdevprob.cpp:26][Info][0] -------------Build login packet--------------
+[2017-03-13 13:34:29.237][P:13116/T:7756][dhdevprob.cpp:26][Info][0] -------------Build login packet--------------
+[2017-03-13 13:34:33.204][P:13116/T:7756][Manager.cpp:3497][Info][0] -------------Login device over--------------
+[2017-03-13 13:35:02.042][P:13116/T:7756][dhdevprob.cpp:839][Info][0] ----------Send login packet-----------
+[2017-03-13 13:35:02.042][P:13116/T:7756][dhdevprob.cpp:26][Info][0] -------------Build login packet--------------
+[2017-03-13 13:35:02.123][P:13116/T:7756][dhdevprob.cpp:26][Info][0] -------------Build login packet--------------
+[2017-03-13 13:35:02.163][P:13116/T:7756][Manager.cpp:3497][Info][0] -------------Login device over--------------
+[2017-03-13 13:35:02.273][P:13116/T:7756][DevConfigEx.cpp:8925][Info][0] IN SetupSession IP=0 and IP: 192.168.10.109
+[2017-03-13 13:35:02.418][P:13116/T:7756][dhdevprob.cpp:839][Info][0] ----------Send login packet-----------
+[2017-03-13 13:35:02.418][P:13116/T:7756][dhdevprob.cpp:26][Info][0] -------------Build login packet--------------
+[2017-03-13 13:35:02.743][P:13116/T:7756][dhdevprob.cpp:26][Info][0] -------------Build login packet--------------
+[2017-03-13 13:35:03.840][P:13116/T:7756][Manager.cpp:3497][Info][0] -------------Login device over--------------
+Begin Time:2017-03-13 13:39:26.572
+[2017-03-13 13:39:26.572][P:9756/T:11316][dhdevprob.cpp:839][Info][0] ----------Send login packet-----------
+[2017-03-13 13:39:26.572][P:9756/T:11316][dhdevprob.cpp:26][Info][0] -------------Build login packet--------------
+[2017-03-13 13:39:26.647][P:9756/T:11316][dhdevprob.cpp:26][Info][0] -------------Build login packet--------------
+[2017-03-13 13:39:26.685][P:9756/T:11316][Manager.cpp:3497][Info][0] -------------Login device over--------------
+[2017-03-13 13:39:26.776][P:9756/T:11316][DevConfigEx.cpp:8925][Info][0] IN SetupSession IP=0 and IP: 192.168.10.109
+[2017-03-13 13:39:26.903][P:9756/T:11316][dhdevprob.cpp:839][Info][0] ----------Send login packet-----------
+[2017-03-13 13:39:26.903][P:9756/T:11316][dhdevprob.cpp:26][Info][0] -------------Build login packet--------------
+[2017-03-13 13:39:26.996][P:9756/T:11316][dhdevprob.cpp:26][Info][0] -------------Build login packet--------------
+[2017-03-13 13:39:27.225][P:9756/T:11316][Manager.cpp:3497][Info][0] -------------Login device over--------------
+[2017-03-13 13:39:54.272][P:9756/T:11316][dhdevprob.cpp:839][Info][0] ----------Send login packet-----------
+[2017-03-13 13:39:54.273][P:9756/T:11316][dhdevprob.cpp:26][Info][0] -------------Build login packet--------------
+[2017-03-13 13:39:54.353][P:9756/T:11316][dhdevprob.cpp:26][Info][0] -------------Build login packet--------------
+[2017-03-13 13:39:54.387][P:9756/T:11316][Manager.cpp:3497][Info][0] -------------Login device over--------------
+[2017-03-13 13:39:54.478][P:9756/T:11316][DevConfigEx.cpp:8925][Info][0] IN SetupSession IP=0 and IP: 192.168.10.109
+[2017-03-13 13:39:54.616][P:9756/T:11316][dhdevprob.cpp:839][Info][0] ----------Send login packet-----------
+[2017-03-13 13:39:54.616][P:9756/T:11316][dhdevprob.cpp:26][Info][0] -------------Build login packet--------------
+[2017-03-13 13:39:54.747][P:9756/T:11316][dhdevprob.cpp:26][Info][0] -------------Build login packet--------------
+[2017-03-13 13:39:55.009][P:9756/T:11316][Manager.cpp:3497][Info][0] -------------Login device over--------------
+[2017-03-13 13:40:45.325][P:9756/T:11316][dhdevprob.cpp:839][Info][0] ----------Send login packet-----------
+[2017-03-13 13:40:45.326][P:9756/T:11316][dhdevprob.cpp:26][Info][0] -------------Build login packet--------------
+[2017-03-13 13:40:45.400][P:9756/T:11316][dhdevprob.cpp:26][Info][0] -------------Build login packet--------------
+[2017-03-13 13:40:45.430][P:9756/T:11316][Manager.cpp:3497][Info][0] -------------Login device over--------------
+[2017-03-13 13:40:45.540][P:9756/T:11316][DevConfigEx.cpp:8925][Info][0] IN SetupSession IP=0 and IP: 192.168.10.109
+[2017-03-13 13:40:45.703][P:9756/T:11316][dhdevprob.cpp:839][Info][0] ----------Send login packet-----------
+[2017-03-13 13:40:45.703][P:9756/T:11316][dhdevprob.cpp:26][Info][0] -------------Build login packet--------------
+[2017-03-13 13:40:45.793][P:9756/T:11316][dhdevprob.cpp:26][Info][0] -------------Build login packet--------------
+[2017-03-13 13:40:45.984][P:9756/T:11316][Manager.cpp:3497][Info][0] -------------Login device over--------------
+Begin Time:2017-03-13 13:43:30.995
+[2017-03-13 13:43:30.995][P:10744/T:10548][dhdevprob.cpp:839][Info][0] ----------Send login packet-----------
+[2017-03-13 13:43:30.995][P:10744/T:10548][dhdevprob.cpp:26][Info][0] -------------Build login packet--------------
+[2017-03-13 13:43:31.071][P:10744/T:10548][dhdevprob.cpp:26][Info][0] -------------Build login packet--------------
+[2017-03-13 13:43:31.121][P:10744/T:10548][Manager.cpp:3497][Info][0] -------------Login device over--------------
+[2017-03-13 13:43:31.211][P:10744/T:10548][DevConfigEx.cpp:8925][Info][0] IN SetupSession IP=0 and IP: 192.168.10.109
+[2017-03-13 13:43:31.367][P:10744/T:10548][dhdevprob.cpp:839][Info][0] ----------Send login packet-----------
+[2017-03-13 13:43:31.367][P:10744/T:10548][dhdevprob.cpp:26][Info][0] -------------Build login packet--------------
+[2017-03-13 13:43:31.571][P:10744/T:10548][dhdevprob.cpp:26][Info][0] -------------Build login packet--------------
+[2017-03-13 13:43:31.819][P:10744/T:10548][Manager.cpp:3497][Info][0] -------------Login device over--------------
+[2017-03-13 13:43:57.081][P:10744/T:10548][dhdevprob.cpp:839][Info][0] ----------Send login packet-----------
+[2017-03-13 13:43:57.081][P:10744/T:10548][dhdevprob.cpp:26][Info][0] -------------Build login packet--------------
+[2017-03-13 13:43:57.176][P:10744/T:10548][dhdevprob.cpp:26][Info][0] -------------Build login packet--------------
+[2017-03-13 13:43:57.376][P:10744/T:10548][Manager.cpp:3497][Info][0] -------------Login device over--------------

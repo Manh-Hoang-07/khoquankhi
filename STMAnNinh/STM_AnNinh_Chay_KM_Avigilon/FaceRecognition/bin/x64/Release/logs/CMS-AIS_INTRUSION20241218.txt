@@ -1,0 +1,23 @@
+2024-12-18 15:50:50.432 +07:00 [INF] ########################################################################################
+2024-12-18 15:50:50.522 +07:00 [INF] Start Application
+2024-12-18 15:51:08.197 +07:00 [ERR] CAM: 2-Camera2 error: VXVideoPlayerCtrl reconnect 1 in progress!. rtsp://127.0.0.1:8554/view100/cam38_2024/12/18 08:51:08
+2024-12-18 15:51:08.326 +07:00 [ERR] CAM: 2-Camera2 error: VXVideoPlayerCtrl.
+Open input failed! Immediate exit requested
+2024-12-18 15:51:23.455 +07:00 [ERR] CAM: 2-Camera2 error: VXVideoPlayerCtrl reconnect 2 in progress!. rtsp://127.0.0.1:8554/view100/cam38_2024/12/18 08:51:23
+2024-12-18 15:51:23.567 +07:00 [ERR] CAM: 2-Camera2 error: VXVideoPlayerCtrl.
+Open input failed! Immediate exit requested
+2024-12-18 15:51:36.476 +07:00 [INF] Login: Admin
+2024-12-18 15:51:39.321 +07:00 [INF] Stop Lane Analyze - Camera2
+2024-12-18 15:51:39.449 +07:00 [ERR] CAM: 2-Camera2 error: VXVideoPlayerCtrl.
+Open input failed! Immediate exit requested
+2024-12-18 15:52:06.716 +07:00 [INF] Start Lane Analyze - Camera1
+2024-12-18 15:52:22.191 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\18_12_2024\Cam1\155221_520_Cam1_View100ID_0_0_1BBAI.jpgVHVC1.jpg.jpg
+2024-12-18 15:52:22.959 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\18_12_2024\Cam1\155222_800_Cam1_View100ID_0_0_1BBAI.jpgVHVC1.jpg.jpg
+2024-12-18 15:52:23.091 +07:00 [INF] Cap nhat thong tin CMS-AIS_INTRUSION 18/12/2024 15:52:23
+2024-12-18 15:52:23.091 +07:00 [INF] Cap nhat thong tin CAM CMS-AIS_INTRUSION 18/12/2024 15:52:23
+2024-12-18 15:52:24.030 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\18_12_2024\Cam1\155223_835_Cam1_View100ID_0_0_1BBAI.jpgVHVC1.jpg.jpg
+2024-12-18 15:52:33.146 +07:00 [INF] Stop Lane Analyze - Camera1
+2024-12-18 15:52:33.146 +07:00 [INF] Start Lane Analyze - Camera1
+2024-12-18 15:52:35.378 +07:00 [INF] D:\DuLieuAnh\2024_Thang_12\18_12_2024\Cam1\155235_232_Cam1_View100ID_0_0_1BBAI.jpgVHVC1.jpg.jpg
+2024-12-18 15:52:39.651 +07:00 [INF] Stop Lane Analyze - Camera1
+2024-12-18 15:52:39.775 +07:00 [INF] Stop Application
