@@ -52,6 +52,17 @@ router.get("/anninh", isLoggedIn, function (req, res) {
     }
     catch (err) {
         console.log(err);
+        renderEmptyAnninh(req, res, {
+            datefrom: moment().format("YYYY-MM-DD"),
+            dateto: moment().format("YYYY-MM-DD"),
+            timefrom: "00:00:00",
+            timeto: "23:59:59",
+            lblThongTin: "Dữ liệu xâm nhập vùng cấm",
+            sldiemgiamsat: "0",
+            slhienthi: "0",
+            slloaibaocao: "0",
+            loaitimkiem: 0
+        });
     }
 });
 
@@ -187,6 +198,7 @@ router.post("/anninh", function(req, res){
     }
     catch (err) {
         console.log(err);
+        renderEmptyAnninh(req, res, reqbody);
     }
 })
 
@@ -214,6 +226,33 @@ function CheckIpNoiMang(remoteIPAddress){
   }
 }
 
+function renderEmptyAnninh(req, res, reqbody)
+{
+    try {
+        if (res.headersSent) return;
+        var md = new MobileDetect(req.headers['user-agent']);
+        var view = (md.mobile() == null) ? "anninh" : "anninhmobile";
+        var isIPNoiMang = CheckIpNoiMang(req.socket.remoteAddress);
+        res.render(view, {
+            anninhs: null,
+            pageSize: 0,
+            totalViPhams: 0,
+            pageCount: 0,
+            currentPage: 0,
+            diemGSs: diemGS.GetListDiemGS_all(),
+            reqbody: reqbody,
+            isIPNoiMang: isIPNoiMang,
+            ipKhuonMat: configFile.ipKhuonMat,
+            ipAnNinh: configFile.ipAnNinh,
+            ipDenDo: configFile.ipDenDo,
+            ipBienSo: configFile.ipBienSo
+        });
+    } catch (e) {
+        console.log(e);
+        try { if (!res.headersSent) res.status(500).send("Lỗi tải dữ liệu"); } catch (e2) {}
+    }
+}
+
 function baocaoanninhTimKiem(req, res, commandString, reqbody, bangdbs, configFileDB, loaiBaoCao)
 {
     try{
@@ -229,11 +268,13 @@ function baocaoanninhTimKiem(req, res, commandString, reqbody, bangdbs, configFi
         const pool = new sql.ConnectionPool(configFileDB, err => {
             if (err) {
                 console.log(err);
+                renderEmptyAnninh(req, res, reqbody);
             } else {
                 pool.request() // or: new sql.Request(pool1)
                 .query(commandString, (err, recordset) => {
                     if (err) {
                         console.log(err);
+                        renderEmptyAnninh(req, res, reqbody);
                     } else {
                         if (recordset != null && recordset.recordsets.length > 0)
                         {
@@ -297,11 +338,13 @@ function baocaoanninhTimKiem(req, res, commandString, reqbody, bangdbs, configFi
                               const pool = new sql.ConnectionPool(configFileDB, err => {
                                   if (err) {
                                       console.log(err);
+                                      renderEmptyAnninh(req, res, reqbody);
                                   } else {
                                       pool.request() // or: new sql.Request(pool1)
                                       .query(commandTimKiem, (err, recordset) => {
                                           if (err) {
                                               console.log(err);
+                                              renderEmptyAnninh(req, res, reqbody);
                                           } else {
                                               if (recordset != null && recordset.recordsets.length > 0)
                                               {
@@ -380,6 +423,9 @@ function baocaoanninhTimKiem(req, res, commandString, reqbody, bangdbs, configFi
                                                      ipBienSo: configFile.ipBienSo
                                                   });
                                               }
+                                              else {
+                                                  renderEmptyAnninh(req, res, reqbody);
+                                              }
                                           }
 
                                       }
@@ -434,6 +480,7 @@ function baocaoanninhTimKiem(req, res, commandString, reqbody, bangdbs, configFi
     }
     catch (err) {
         console.log(err);
+        renderEmptyAnninh(req, res, reqbody);
     }
 }
 

@@ -15,21 +15,16 @@ var LoadUsers = function (configFile)
   		    } else {
   		        console.log("sql User ok");
   		        pool.request() // or: new sql.Request(pool1)
-  			    .query('select * from tblUser where [Right] < 10', (err, result) => {
+  			    .query('select * from tblUser', (err, result) => {
   			        if (err) {
-  		                console.log(err);
-  		            } else {
-  		                for (var i = 0; i < result.recordset.length; i++) {
-                        // console.log(result.recordset[i]);
-                        // console.log(result.recordset[i]);
+  			                console.log(err);
+  			            } else {
+  			                for (var i = 0; i < result.recordset.length; i++) {
   			                users.push({
   			                    ID: result.recordset[i].ID,
-  			                    // UserName: result.recordset[i].UserName,
                             UserName: result.recordset[i].Name,
-                            LoginWeb: result.recordset[i].Login,
-                            PasswordWeb: result.recordset[i].Password
-  			                    // LoginWeb: Decrypt(result.recordset[i].LoginWeb),
-  			                    // PasswordWeb: Decrypt(result.recordset[i].PasswordWeb)
+                            LoginWeb: Decrypt(result.recordset[i].LoginWeb),
+                            PasswordWeb: Decrypt(result.recordset[i].PasswordWeb)
   			                });
   			            }
   			            //console.log("User: " + users.length);

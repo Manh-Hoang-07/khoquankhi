@@ -167,7 +167,13 @@ async function baocaobiensoTimKiem (req, res, caulenhs, reqbody, bangdbs) {
       for (var i = 0; i < caulenhs.length ; i++) {
         var caulenh = caulenhs[i];
         var bangdb = bangdbs[i];
-        const result = await client.search(caulenh);
+        var result = null;
+        try {
+          result = await client.search(caulenh);
+        } catch (esErr) {
+          console.log("Elasticsearch search failed for index " + bangdb + ": " + (esErr && esErr.message ? esErr.message : esErr));
+          result = null;
+        }
         if(result != null && result.timed_out == false && result.hits.total.value > 0)
         {
           totalViPhams = totalViPhams + result.hits.total.value;
@@ -212,7 +218,13 @@ async function baocaobiensoTimKiem (req, res, caulenhs, reqbody, bangdbs) {
             }
             // console.log(caulenh);
             // Let's search!
-            const document = await client.get(caulenh)
+            var document = null;
+            try {
+              document = await client.get(caulenh)
+            } catch (esErr) {
+              console.log("Elasticsearch get failed for index " + bangdb + " id " + id + ": " + (esErr && esErr.message ? esErr.message : esErr));
+              continue;
+            }
            var ipMayXuLy = document._source.iPMay;
            var tencam = document._source.viTri;
            // if (md.mobile() == null){
@@ -1156,6 +1168,7 @@ router.post("/suabienso", function(req, res){
       res.send('ok');
     } catch (e) {
       console.log(e);
+      if (!res.headersSent) res.status(500).send('error');
     }
   }
 
