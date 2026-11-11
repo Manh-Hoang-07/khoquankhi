@@ -1,0 +1,284 @@
+ERROR 2016-05-30 16:22:07,601  -  Start ID tu 1_Connect to 192.168.10.19 failed
+ERROR 2016-05-30 16:35:59,279  -  Start ID tu 1_Connect to 192.168.10.26 failed
+ERROR 2024-10-04 09:30:09,602  -  System.Net.NetworkInformation.PingException: An exception occurred during a Ping request. ---> System.ComponentModel.Win32Exception: The network location cannot be reached. For information about network troubleshooting, see Windows Help
+   at System.Net.NetworkInformation.Ping.InternalSend(IPAddress address, Byte[] buffer, Int32 timeout, PingOptions options, Boolean async)
+   at System.Net.NetworkInformation.Ping.SendAsync(IPAddress address, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   --- End of inner exception stack trace ---
+   at System.Net.NetworkInformation.Ping.SendAsync(IPAddress address, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   at System.Net.NetworkInformation.Ping.SendAsync(String hostNameOrAddress, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   at System.Net.NetworkInformation.Ping.SendAsync(String hostNameOrAddress, Object userToken)
+   at System.Net.NetworkInformation.Ping.<>c__DisplayClass56_0.<SendPingAsync>b__0(TaskCompletionSource`1 tcs)
+   at System.Net.NetworkInformation.Ping.SendPingAsyncCore(Action`1 sendAsync)
+   at System.Net.NetworkInformation.Ping.SendPingAsync(String hostNameOrAddress)
+   at STM_CanhBao.TuKyThuatControl.<checkIPWorker_DoWork>d__25.MoveNext() in D:\Projects\KhoQuanKhi_2024\TuKyThuat\STM_CanhBao_Server\STM_CanhBao\TuKyThuatControl.cs:line 506
+ERROR 2024-10-04 09:30:09,602  -  System.Net.NetworkInformation.PingException: An exception occurred during a Ping request. ---> System.ComponentModel.Win32Exception: The network location cannot be reached. For information about network troubleshooting, see Windows Help
+   at System.Net.NetworkInformation.Ping.InternalSend(IPAddress address, Byte[] buffer, Int32 timeout, PingOptions options, Boolean async)
+   at System.Net.NetworkInformation.Ping.SendAsync(IPAddress address, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   --- End of inner exception stack trace ---
+   at System.Net.NetworkInformation.Ping.SendAsync(IPAddress address, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   at System.Net.NetworkInformation.Ping.SendAsync(String hostNameOrAddress, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   at System.Net.NetworkInformation.Ping.SendAsync(String hostNameOrAddress, Object userToken)
+   at System.Net.NetworkInformation.Ping.<>c__DisplayClass56_0.<SendPingAsync>b__0(TaskCompletionSource`1 tcs)
+   at System.Net.NetworkInformation.Ping.SendPingAsyncCore(Action`1 sendAsync)
+   at System.Net.NetworkInformation.Ping.SendPingAsync(String hostNameOrAddress)
+   at STM_CanhBao.TuKyThuatControl.<checkIPWorker_DoWork>d__25.MoveNext() in D:\Projects\KhoQuanKhi_2024\TuKyThuat\STM_CanhBao_Server\STM_CanhBao\TuKyThuatControl.cs:line 369
+ERROR 2024-10-04 09:30:09,629  -  System.Net.NetworkInformation.PingException: An exception occurred during a Ping request. ---> System.ComponentModel.Win32Exception: The network location cannot be reached. For information about network troubleshooting, see Windows Help
+   at System.Net.NetworkInformation.Ping.InternalSend(IPAddress address, Byte[] buffer, Int32 timeout, PingOptions options, Boolean async)
+   at System.Net.NetworkInformation.Ping.SendAsync(IPAddress address, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   --- End of inner exception stack trace ---
+   at System.Net.NetworkInformation.Ping.SendAsync(IPAddress address, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   at System.Net.NetworkInformation.Ping.SendAsync(String hostNameOrAddress, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   at System.Net.NetworkInformation.Ping.SendAsync(String hostNameOrAddress, Object userToken)
+   at System.Net.NetworkInformation.Ping.<>c__DisplayClass56_0.<SendPingAsync>b__0(TaskCompletionSource`1 tcs)
+   at System.Net.NetworkInformation.Ping.SendPingAsyncCore(Action`1 sendAsync)
+   at System.Net.NetworkInformation.Ping.SendPingAsync(String hostNameOrAddress)
+   at STM_CanhBao.TuKyThuatControl.<checkIPWorker_DoWork>d__25.MoveNext() in D:\Projects\KhoQuanKhi_2024\TuKyThuat\STM_CanhBao_Server\STM_CanhBao\TuKyThuatControl.cs:line 402
+ERROR 2024-10-04 09:30:09,658  -  System.Net.NetworkInformation.PingException: An exception occurred during a Ping request. ---> System.ComponentModel.Win32Exception: The network location cannot be reached. For information about network troubleshooting, see Windows Help
+   at System.Net.NetworkInformation.Ping.InternalSend(IPAddress address, Byte[] buffer, Int32 timeout, PingOptions options, Boolean async)
+   at System.Net.NetworkInformation.Ping.SendAsync(IPAddress address, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   --- End of inner exception stack trace ---
+   at System.Net.NetworkInformation.Ping.SendAsync(IPAddress address, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   at System.Net.NetworkInformation.Ping.SendAsync(String hostNameOrAddress, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   at System.Net.NetworkInformation.Ping.SendAsync(String hostNameOrAddress, Object userToken)
+   at System.Net.NetworkInformation.Ping.<>c__DisplayClass56_0.<SendPingAsync>b__0(TaskCompletionSource`1 tcs)
+   at System.Net.NetworkInformation.Ping.SendPingAsyncCore(Action`1 sendAsync)
+   at System.Net.NetworkInformation.Ping.SendPingAsync(String hostNameOrAddress)
+   at STM_CanhBao.TuKyThuatControl.<checkIPWorker_DoWork>d__25.MoveNext() in D:\Projects\KhoQuanKhi_2024\TuKyThuat\STM_CanhBao_Server\STM_CanhBao\TuKyThuatControl.cs:line 428
+ERROR 2024-10-04 09:30:09,680  -  System.Net.NetworkInformation.PingException: An exception occurred during a Ping request. ---> System.ComponentModel.Win32Exception: The network location cannot be reached. For information about network troubleshooting, see Windows Help
+   at System.Net.NetworkInformation.Ping.InternalSend(IPAddress address, Byte[] buffer, Int32 timeout, PingOptions options, Boolean async)
+   at System.Net.NetworkInformation.Ping.SendAsync(IPAddress address, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   --- End of inner exception stack trace ---
+   at System.Net.NetworkInformation.Ping.SendAsync(IPAddress address, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   at System.Net.NetworkInformation.Ping.SendAsync(String hostNameOrAddress, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   at System.Net.NetworkInformation.Ping.SendAsync(String hostNameOrAddress, Object userToken)
+   at System.Net.NetworkInformation.Ping.<>c__DisplayClass56_0.<SendPingAsync>b__0(TaskCompletionSource`1 tcs)
+   at System.Net.NetworkInformation.Ping.SendPingAsyncCore(Action`1 sendAsync)
+   at System.Net.NetworkInformation.Ping.SendPingAsync(String hostNameOrAddress)
+   at STM_CanhBao.TuKyThuatControl.<checkIPWorker_DoWork>d__25.MoveNext() in D:\Projects\KhoQuanKhi_2024\TuKyThuat\STM_CanhBao_Server\STM_CanhBao\TuKyThuatControl.cs:line 454
+ERROR 2024-10-04 09:30:10,551  -  System.Net.NetworkInformation.PingException: An exception occurred during a Ping request. ---> System.ComponentModel.Win32Exception: The network location cannot be reached. For information about network troubleshooting, see Windows Help
+   at System.Net.NetworkInformation.Ping.InternalSend(IPAddress address, Byte[] buffer, Int32 timeout, PingOptions options, Boolean async)
+   at System.Net.NetworkInformation.Ping.SendAsync(IPAddress address, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   --- End of inner exception stack trace ---
+   at System.Net.NetworkInformation.Ping.SendAsync(IPAddress address, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   at System.Net.NetworkInformation.Ping.SendAsync(String hostNameOrAddress, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   at System.Net.NetworkInformation.Ping.SendAsync(String hostNameOrAddress, Object userToken)
+   at System.Net.NetworkInformation.Ping.<>c__DisplayClass56_0.<SendPingAsync>b__0(TaskCompletionSource`1 tcs)
+   at System.Net.NetworkInformation.Ping.SendPingAsyncCore(Action`1 sendAsync)
+   at System.Net.NetworkInformation.Ping.SendPingAsync(String hostNameOrAddress)
+   at STM_CanhBao.TuKyThuatControl.<checkIPWorker_DoWork>d__25.MoveNext() in D:\Projects\KhoQuanKhi_2024\TuKyThuat\STM_CanhBao_Server\STM_CanhBao\TuKyThuatControl.cs:line 402
+ERROR 2024-10-04 09:30:10,582  -  System.Net.NetworkInformation.PingException: An exception occurred during a Ping request. ---> System.ComponentModel.Win32Exception: The network location cannot be reached. For information about network troubleshooting, see Windows Help
+   at System.Net.NetworkInformation.Ping.InternalSend(IPAddress address, Byte[] buffer, Int32 timeout, PingOptions options, Boolean async)
+   at System.Net.NetworkInformation.Ping.SendAsync(IPAddress address, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   --- End of inner exception stack trace ---
+   at System.Net.NetworkInformation.Ping.SendAsync(IPAddress address, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   at System.Net.NetworkInformation.Ping.SendAsync(String hostNameOrAddress, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   at System.Net.NetworkInformation.Ping.SendAsync(String hostNameOrAddress, Object userToken)
+   at System.Net.NetworkInformation.Ping.<>c__DisplayClass56_0.<SendPingAsync>b__0(TaskCompletionSource`1 tcs)
+   at System.Net.NetworkInformation.Ping.SendPingAsyncCore(Action`1 sendAsync)
+   at System.Net.NetworkInformation.Ping.SendPingAsync(String hostNameOrAddress)
+   at STM_CanhBao.TuKyThuatControl.<checkIPWorker_DoWork>d__25.MoveNext() in D:\Projects\KhoQuanKhi_2024\TuKyThuat\STM_CanhBao_Server\STM_CanhBao\TuKyThuatControl.cs:line 428
+ERROR 2024-10-04 09:30:10,595  -  System.Net.NetworkInformation.PingException: An exception occurred during a Ping request. ---> System.ComponentModel.Win32Exception: The network location cannot be reached. For information about network troubleshooting, see Windows Help
+   at System.Net.NetworkInformation.Ping.InternalSend(IPAddress address, Byte[] buffer, Int32 timeout, PingOptions options, Boolean async)
+   at System.Net.NetworkInformation.Ping.SendAsync(IPAddress address, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   --- End of inner exception stack trace ---
+   at System.Net.NetworkInformation.Ping.SendAsync(IPAddress address, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   at System.Net.NetworkInformation.Ping.SendAsync(String hostNameOrAddress, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   at System.Net.NetworkInformation.Ping.SendAsync(String hostNameOrAddress, Object userToken)
+   at System.Net.NetworkInformation.Ping.<>c__DisplayClass56_0.<SendPingAsync>b__0(TaskCompletionSource`1 tcs)
+   at System.Net.NetworkInformation.Ping.SendPingAsyncCore(Action`1 sendAsync)
+   at System.Net.NetworkInformation.Ping.SendPingAsync(String hostNameOrAddress)
+   at STM_CanhBao.TuKyThuatControl.<checkIPWorker_DoWork>d__25.MoveNext() in D:\Projects\KhoQuanKhi_2024\TuKyThuat\STM_CanhBao_Server\STM_CanhBao\TuKyThuatControl.cs:line 480
+ERROR 2024-10-04 09:30:10,623  -  System.Net.NetworkInformation.PingException: An exception occurred during a Ping request. ---> System.ComponentModel.Win32Exception: The network location cannot be reached. For information about network troubleshooting, see Windows Help
+   at System.Net.NetworkInformation.Ping.InternalSend(IPAddress address, Byte[] buffer, Int32 timeout, PingOptions options, Boolean async)
+   at System.Net.NetworkInformation.Ping.SendAsync(IPAddress address, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   --- End of inner exception stack trace ---
+   at System.Net.NetworkInformation.Ping.SendAsync(IPAddress address, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   at System.Net.NetworkInformation.Ping.SendAsync(String hostNameOrAddress, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   at System.Net.NetworkInformation.Ping.SendAsync(String hostNameOrAddress, Object userToken)
+   at System.Net.NetworkInformation.Ping.<>c__DisplayClass56_0.<SendPingAsync>b__0(TaskCompletionSource`1 tcs)
+   at System.Net.NetworkInformation.Ping.SendPingAsyncCore(Action`1 sendAsync)
+   at System.Net.NetworkInformation.Ping.SendPingAsync(String hostNameOrAddress)
+   at STM_CanhBao.TuKyThuatControl.<checkIPWorker_DoWork>d__25.MoveNext() in D:\Projects\KhoQuanKhi_2024\TuKyThuat\STM_CanhBao_Server\STM_CanhBao\TuKyThuatControl.cs:line 532
+ERROR 2024-10-04 09:30:11,520  -  System.Net.NetworkInformation.PingException: An exception occurred during a Ping request. ---> System.ComponentModel.Win32Exception: The network location cannot be reached. For information about network troubleshooting, see Windows Help
+   at System.Net.NetworkInformation.Ping.InternalSend(IPAddress address, Byte[] buffer, Int32 timeout, PingOptions options, Boolean async)
+   at System.Net.NetworkInformation.Ping.SendAsync(IPAddress address, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   --- End of inner exception stack trace ---
+   at System.Net.NetworkInformation.Ping.SendAsync(IPAddress address, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   at System.Net.NetworkInformation.Ping.SendAsync(String hostNameOrAddress, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   at System.Net.NetworkInformation.Ping.SendAsync(String hostNameOrAddress, Object userToken)
+   at System.Net.NetworkInformation.Ping.<>c__DisplayClass56_0.<SendPingAsync>b__0(TaskCompletionSource`1 tcs)
+   at System.Net.NetworkInformation.Ping.SendPingAsyncCore(Action`1 sendAsync)
+   at System.Net.NetworkInformation.Ping.SendPingAsync(String hostNameOrAddress)
+   at STM_CanhBao.TuKyThuatControl.<checkIPWorker_DoWork>d__25.MoveNext() in D:\Projects\KhoQuanKhi_2024\TuKyThuat\STM_CanhBao_Server\STM_CanhBao\TuKyThuatControl.cs:line 454
+ERROR 2024-10-04 09:30:11,540  -  System.Net.NetworkInformation.PingException: An exception occurred during a Ping request. ---> System.ComponentModel.Win32Exception: The network location cannot be reached. For information about network troubleshooting, see Windows Help
+   at System.Net.NetworkInformation.Ping.InternalSend(IPAddress address, Byte[] buffer, Int32 timeout, PingOptions options, Boolean async)
+   at System.Net.NetworkInformation.Ping.SendAsync(IPAddress address, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   --- End of inner exception stack trace ---
+   at System.Net.NetworkInformation.Ping.SendAsync(IPAddress address, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   at System.Net.NetworkInformation.Ping.SendAsync(String hostNameOrAddress, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   at System.Net.NetworkInformation.Ping.SendAsync(String hostNameOrAddress, Object userToken)
+   at System.Net.NetworkInformation.Ping.<>c__DisplayClass56_0.<SendPingAsync>b__0(TaskCompletionSource`1 tcs)
+   at System.Net.NetworkInformation.Ping.SendPingAsyncCore(Action`1 sendAsync)
+   at System.Net.NetworkInformation.Ping.SendPingAsync(String hostNameOrAddress)
+   at STM_CanhBao.TuKyThuatControl.<checkIPWorker_DoWork>d__25.MoveNext() in D:\Projects\KhoQuanKhi_2024\TuKyThuat\STM_CanhBao_Server\STM_CanhBao\TuKyThuatControl.cs:line 369
+ERROR 2024-10-04 09:30:11,560  -  System.Net.NetworkInformation.PingException: An exception occurred during a Ping request. ---> System.ComponentModel.Win32Exception: The network location cannot be reached. For information about network troubleshooting, see Windows Help
+   at System.Net.NetworkInformation.Ping.InternalSend(IPAddress address, Byte[] buffer, Int32 timeout, PingOptions options, Boolean async)
+   at System.Net.NetworkInformation.Ping.SendAsync(IPAddress address, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   --- End of inner exception stack trace ---
+   at System.Net.NetworkInformation.Ping.SendAsync(IPAddress address, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   at System.Net.NetworkInformation.Ping.SendAsync(String hostNameOrAddress, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   at System.Net.NetworkInformation.Ping.SendAsync(String hostNameOrAddress, Object userToken)
+   at System.Net.NetworkInformation.Ping.<>c__DisplayClass56_0.<SendPingAsync>b__0(TaskCompletionSource`1 tcs)
+   at System.Net.NetworkInformation.Ping.SendPingAsyncCore(Action`1 sendAsync)
+   at System.Net.NetworkInformation.Ping.SendPingAsync(String hostNameOrAddress)
+   at STM_CanhBao.TuKyThuatControl.<checkIPWorker_DoWork>d__25.MoveNext() in D:\Projects\KhoQuanKhi_2024\TuKyThuat\STM_CanhBao_Server\STM_CanhBao\TuKyThuatControl.cs:line 402
+ERROR 2024-10-04 09:30:11,565  -  System.Net.NetworkInformation.PingException: An exception occurred during a Ping request. ---> System.ComponentModel.Win32Exception: The network location cannot be reached. For information about network troubleshooting, see Windows Help
+   at System.Net.NetworkInformation.Ping.InternalSend(IPAddress address, Byte[] buffer, Int32 timeout, PingOptions options, Boolean async)
+   at System.Net.NetworkInformation.Ping.SendAsync(IPAddress address, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   --- End of inner exception stack trace ---
+   at System.Net.NetworkInformation.Ping.SendAsync(IPAddress address, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   at System.Net.NetworkInformation.Ping.SendAsync(String hostNameOrAddress, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   at System.Net.NetworkInformation.Ping.SendAsync(String hostNameOrAddress, Object userToken)
+   at System.Net.NetworkInformation.Ping.<>c__DisplayClass56_0.<SendPingAsync>b__0(TaskCompletionSource`1 tcs)
+   at System.Net.NetworkInformation.Ping.SendPingAsyncCore(Action`1 sendAsync)
+   at System.Net.NetworkInformation.Ping.SendPingAsync(String hostNameOrAddress)
+   at STM_CanhBao.TuKyThuatControl.<checkIPWorker_DoWork>d__25.MoveNext() in D:\Projects\KhoQuanKhi_2024\TuKyThuat\STM_CanhBao_Server\STM_CanhBao\TuKyThuatControl.cs:line 454
+ERROR 2024-10-04 09:30:11,597  -  System.Net.NetworkInformation.PingException: An exception occurred during a Ping request. ---> System.ComponentModel.Win32Exception: The network location cannot be reached. For information about network troubleshooting, see Windows Help
+   at System.Net.NetworkInformation.Ping.InternalSend(IPAddress address, Byte[] buffer, Int32 timeout, PingOptions options, Boolean async)
+   at System.Net.NetworkInformation.Ping.SendAsync(IPAddress address, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   --- End of inner exception stack trace ---
+   at System.Net.NetworkInformation.Ping.SendAsync(IPAddress address, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   at System.Net.NetworkInformation.Ping.SendAsync(String hostNameOrAddress, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   at System.Net.NetworkInformation.Ping.SendAsync(String hostNameOrAddress, Object userToken)
+   at System.Net.NetworkInformation.Ping.<>c__DisplayClass56_0.<SendPingAsync>b__0(TaskCompletionSource`1 tcs)
+   at System.Net.NetworkInformation.Ping.SendPingAsyncCore(Action`1 sendAsync)
+   at System.Net.NetworkInformation.Ping.SendPingAsync(String hostNameOrAddress)
+   at STM_CanhBao.TuKyThuatControl.<checkIPWorker_DoWork>d__25.MoveNext() in D:\Projects\KhoQuanKhi_2024\TuKyThuat\STM_CanhBao_Server\STM_CanhBao\TuKyThuatControl.cs:line 428
+ERROR 2024-10-04 09:30:11,605  -  System.Net.NetworkInformation.PingException: An exception occurred during a Ping request. ---> System.ComponentModel.Win32Exception: The network location cannot be reached. For information about network troubleshooting, see Windows Help
+   at System.Net.NetworkInformation.Ping.InternalSend(IPAddress address, Byte[] buffer, Int32 timeout, PingOptions options, Boolean async)
+   at System.Net.NetworkInformation.Ping.SendAsync(IPAddress address, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   --- End of inner exception stack trace ---
+   at System.Net.NetworkInformation.Ping.SendAsync(IPAddress address, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   at System.Net.NetworkInformation.Ping.SendAsync(String hostNameOrAddress, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   at System.Net.NetworkInformation.Ping.SendAsync(String hostNameOrAddress, Object userToken)
+   at System.Net.NetworkInformation.Ping.<>c__DisplayClass56_0.<SendPingAsync>b__0(TaskCompletionSource`1 tcs)
+   at System.Net.NetworkInformation.Ping.SendPingAsyncCore(Action`1 sendAsync)
+   at System.Net.NetworkInformation.Ping.SendPingAsync(String hostNameOrAddress)
+   at STM_CanhBao.TuKyThuatControl.<checkIPWorker_DoWork>d__25.MoveNext() in D:\Projects\KhoQuanKhi_2024\TuKyThuat\STM_CanhBao_Server\STM_CanhBao\TuKyThuatControl.cs:line 506
+ERROR 2024-10-04 09:30:36,602  -  ID tu 1_System.NullReferenceException: Object reference not set to an instance of an object.
+   at STM_CanhBao.TuKyThuatControl.RefreshDI() in D:\Projects\KhoQuanKhi_2024\TuKyThuat\STM_CanhBao_Server\STM_CanhBao\TuKyThuatControl.cs:line 247
+ERROR 2024-10-04 09:30:39,940  -  System.NullReferenceException: Object reference not set to an instance of an object.
+   at STM_CanhBao.TuKyThuatControl.timer1_Tick(Object sender, EventArgs e) in D:\Projects\KhoQuanKhi_2024\TuKyThuat\STM_CanhBao_Server\STM_CanhBao\TuKyThuatControl.cs:line 123
+ERROR 2024-10-12 15:48:17,777  -  System.ArgumentException: Column 'IsGiamSatCPU' does not belong to table Table.
+   at System.Data.DataRow.GetDataColumn(String columnName)
+   at System.Data.DataRow.get_Item(String columnName)
+   at STM_CanhBao.Configuration.LoadMayTinhGiamSat() in D:\Projects\KhoQuanKhi_2024\TuKyThuat\STM_CanhBao_Server\STM_CanhBao\Configuration.cs:line 816
+ERROR 2024-10-12 15:51:31,711  -  System.ArgumentException: Column 'IsGiamSatCPU' does not belong to table Table.
+   at System.Data.DataRow.GetDataColumn(String columnName)
+   at System.Data.DataRow.get_Item(String columnName)
+   at STM_CanhBao.Configuration.LoadMayTinhGiamSat() in D:\Projects\KhoQuanKhi_2024\TuKyThuat\STM_CanhBao_Server\STM_CanhBao\Configuration.cs:line 816
+ERROR 2024-10-15 10:59:57,272  -  System.InvalidOperationException: This BackgroundWorker states that it doesn't support cancellation. Modify WorkerSupportsCancellation to state that it does support cancellation.
+   at System.ComponentModel.BackgroundWorker.CancelAsync()
+   at STM_CanhBao.MainForm.MainForm_FormClosing(Object sender, FormClosingEventArgs e) in D:\Projects\KhoQuanKhi_2024\TuKyThuat\STM_CanhBao_Server\STM_CanhBao\MainForm.cs:line 351
+ERROR 2024-10-15 14:28:09,169  -  System.InvalidOperationException: This BackgroundWorker states that it doesn't support cancellation. Modify WorkerSupportsCancellation to state that it does support cancellation.
+   at System.ComponentModel.BackgroundWorker.CancelAsync()
+   at STM_CanhBao.MainForm.MainForm_FormClosing(Object sender, FormClosingEventArgs e) in D:\Projects\KhoQuanKhi_2024\TuKyThuat\STM_CanhBao_Client\STM_CanhBao\MainForm.cs:line 389
+ERROR 2024-10-15 15:10:55,290  -  System.InvalidOperationException: This BackgroundWorker states that it doesn't support cancellation. Modify WorkerSupportsCancellation to state that it does support cancellation.
+   at System.ComponentModel.BackgroundWorker.CancelAsync()
+   at STM_CanhBao.MainForm.MainForm_FormClosing(Object sender, FormClosingEventArgs e) in D:\Projects\KhoQuanKhi_2024\TuKyThuat\STM_CanhBao_Client\STM_CanhBao\MainForm.cs:line 390
+ERROR 2024-10-15 15:32:59,836  -  System.InvalidOperationException: This BackgroundWorker states that it doesn't support cancellation. Modify WorkerSupportsCancellation to state that it does support cancellation.
+   at System.ComponentModel.BackgroundWorker.CancelAsync()
+   at STM_CanhBao.MainForm.MainForm_FormClosing(Object sender, FormClosingEventArgs e) in D:\Projects\KhoQuanKhi_2024\TuKyThuat\STM_CanhBao_Client\STM_CanhBao\MainForm.cs:line 390
+ERROR 2024-10-15 16:18:28,485  -  System.InvalidOperationException: This BackgroundWorker states that it doesn't support cancellation. Modify WorkerSupportsCancellation to state that it does support cancellation.
+   at System.ComponentModel.BackgroundWorker.CancelAsync()
+   at STM_CanhBao.MainForm.MainForm_FormClosing(Object sender, FormClosingEventArgs e) in D:\Projects\KhoQuanKhi_2024\TuKyThuat\STM_CanhBao_Client\STM_CanhBao\MainForm.cs:line 390
+ERROR 2024-10-17 08:56:27,653  -  System.InvalidOperationException: This BackgroundWorker states that it doesn't support cancellation. Modify WorkerSupportsCancellation to state that it does support cancellation.
+   at System.ComponentModel.BackgroundWorker.CancelAsync()
+   at STM_CanhBao.MainForm.MainForm_FormClosing(Object sender, FormClosingEventArgs e) in D:\Projects\KhoQuanKhi_2024\TuKyThuat\STM_CanhBao_Client\STM_CanhBao\MainForm.cs:line 390
+ERROR 2024-10-17 09:01:03,658  -  System.InvalidOperationException: This BackgroundWorker states that it doesn't support cancellation. Modify WorkerSupportsCancellation to state that it does support cancellation.
+   at System.ComponentModel.BackgroundWorker.CancelAsync()
+   at STM_CanhBao.MainForm.MainForm_FormClosing(Object sender, FormClosingEventArgs e) in D:\Projects\KhoQuanKhi_2024\TuKyThuat\STM_CanhBao_Client\STM_CanhBao\MainForm.cs:line 390
+ERROR 2024-10-17 09:08:08,555  -  System.InvalidOperationException: This BackgroundWorker states that it doesn't support cancellation. Modify WorkerSupportsCancellation to state that it does support cancellation.
+   at System.ComponentModel.BackgroundWorker.CancelAsync()
+   at STM_CanhBao.MainForm.MainForm_FormClosing(Object sender, FormClosingEventArgs e) in D:\Projects\KhoQuanKhi_2024\TuKyThuat\STM_CanhBao_Client\STM_CanhBao\MainForm.cs:line 390
+ERROR 2024-10-17 09:28:24,690  -  System.InvalidOperationException: This BackgroundWorker states that it doesn't support cancellation. Modify WorkerSupportsCancellation to state that it does support cancellation.
+   at System.ComponentModel.BackgroundWorker.CancelAsync()
+   at STM_CanhBao.MainForm.MainForm_FormClosing(Object sender, FormClosingEventArgs e) in D:\15_10\STM_CanhBao_Client\STM_CanhBao\MainForm.cs:line 390
+ERROR 2024-10-17 09:36:50,468  -  System.InvalidOperationException: This BackgroundWorker states that it doesn't support cancellation. Modify WorkerSupportsCancellation to state that it does support cancellation.
+   at System.ComponentModel.BackgroundWorker.CancelAsync()
+   at STM_CanhBao.MainForm.MainForm_FormClosing(Object sender, FormClosingEventArgs e) in D:\15_10\STM_CanhBao_Client\STM_CanhBao\MainForm.cs:line 390
+ERROR 2024-10-17 09:39:04,431  -  System.InvalidOperationException: This BackgroundWorker states that it doesn't support cancellation. Modify WorkerSupportsCancellation to state that it does support cancellation.
+   at System.ComponentModel.BackgroundWorker.CancelAsync()
+   at STM_CanhBao.MainForm.MainForm_FormClosing(Object sender, FormClosingEventArgs e) in D:\15_10\STM_CanhBao_Client\STM_CanhBao\MainForm.cs:line 390
+ERROR 2024-10-17 10:16:37,104  -  System.InvalidOperationException: This BackgroundWorker states that it doesn't support cancellation. Modify WorkerSupportsCancellation to state that it does support cancellation.
+   at System.ComponentModel.BackgroundWorker.CancelAsync()
+   at STM_CanhBao.MainForm.MainForm_FormClosing(Object sender, FormClosingEventArgs e) in D:\15_10\STM_CanhBao_Client\STM_CanhBao\MainForm.cs:line 394
+ERROR 2024-10-17 11:13:38,629  -  System.InvalidOperationException: This BackgroundWorker states that it doesn't support cancellation. Modify WorkerSupportsCancellation to state that it does support cancellation.
+   at System.ComponentModel.BackgroundWorker.CancelAsync()
+   at STM_CanhBao.MainForm.MainForm_FormClosing(Object sender, FormClosingEventArgs e) in D:\15_10\STM_CanhBao_Client\STM_CanhBao\MainForm.cs:line 394
+ERROR 2024-10-17 11:22:51,403  -  System.InvalidOperationException: This BackgroundWorker states that it doesn't support cancellation. Modify WorkerSupportsCancellation to state that it does support cancellation.
+   at System.ComponentModel.BackgroundWorker.CancelAsync()
+   at STM_CanhBao.MainForm.MainForm_FormClosing(Object sender, FormClosingEventArgs e) in D:\15_10\STM_CanhBao_Client\STM_CanhBao\MainForm.cs:line 394
+ERROR 2024-10-17 14:03:27,899  -  System.InvalidOperationException: This BackgroundWorker states that it doesn't support cancellation. Modify WorkerSupportsCancellation to state that it does support cancellation.
+   at System.ComponentModel.BackgroundWorker.CancelAsync()
+   at STM_CanhBao.MainForm.MainForm_FormClosing(Object sender, FormClosingEventArgs e) in D:\15_10\STM_CanhBao_Client\STM_CanhBao\MainForm.cs:line 394
+ERROR 2024-10-17 14:12:30,997  -  System.InvalidOperationException: This BackgroundWorker states that it doesn't support cancellation. Modify WorkerSupportsCancellation to state that it does support cancellation.
+   at System.ComponentModel.BackgroundWorker.CancelAsync()
+   at STM_CanhBao.MainForm.MainForm_FormClosing(Object sender, FormClosingEventArgs e) in D:\15_10\STM_CanhBao_Client\STM_CanhBao\MainForm.cs:line 394
+ERROR 2024-10-17 14:13:22,869  -  System.InvalidOperationException: This BackgroundWorker states that it doesn't support cancellation. Modify WorkerSupportsCancellation to state that it does support cancellation.
+   at System.ComponentModel.BackgroundWorker.CancelAsync()
+   at STM_CanhBao.MainForm.MainForm_FormClosing(Object sender, FormClosingEventArgs e) in D:\15_10\STM_CanhBao_Client\STM_CanhBao\MainForm.cs:line 394
+ERROR 2024-10-17 14:19:40,677  -  System.InvalidOperationException: This BackgroundWorker states that it doesn't support cancellation. Modify WorkerSupportsCancellation to state that it does support cancellation.
+   at System.ComponentModel.BackgroundWorker.CancelAsync()
+   at STM_CanhBao.MainForm.MainForm_FormClosing(Object sender, FormClosingEventArgs e) in D:\15_10\STM_CanhBao_Client\STM_CanhBao\MainForm.cs:line 394
+ERROR 2024-10-17 14:37:41,875  -  System.InvalidOperationException: This BackgroundWorker states that it doesn't support cancellation. Modify WorkerSupportsCancellation to state that it does support cancellation.
+   at System.ComponentModel.BackgroundWorker.CancelAsync()
+   at STM_CanhBao.MainForm.MainForm_FormClosing(Object sender, FormClosingEventArgs e) in D:\15_10\STM_CanhBao_Client\STM_CanhBao\MainForm.cs:line 394
+ERROR 2024-10-17 15:09:45,753  -  System.InvalidOperationException: This BackgroundWorker states that it doesn't support cancellation. Modify WorkerSupportsCancellation to state that it does support cancellation.
+   at System.ComponentModel.BackgroundWorker.CancelAsync()
+   at STM_CanhBao.MainForm.MainForm_FormClosing(Object sender, FormClosingEventArgs e) in D:\15_10\STM_CanhBao_Client\STM_CanhBao\MainForm.cs:line 394
+ERROR 2024-10-18 09:10:07,124  -  System.InvalidOperationException: This BackgroundWorker states that it doesn't support cancellation. Modify WorkerSupportsCancellation to state that it does support cancellation.
+   at System.ComponentModel.BackgroundWorker.CancelAsync()
+   at STM_CanhBao.MainForm.MainForm_FormClosing(Object sender, FormClosingEventArgs e) in D:\15_10\STM_CanhBao_Client\STM_CanhBao\MainForm.cs:line 394
+ERROR 2024-10-18 09:17:41,984  -  System.InvalidOperationException: This BackgroundWorker states that it doesn't support cancellation. Modify WorkerSupportsCancellation to state that it does support cancellation.
+   at System.ComponentModel.BackgroundWorker.CancelAsync()
+   at STM_CanhBao.MainForm.MainForm_FormClosing(Object sender, FormClosingEventArgs e) in D:\15_10\STM_CanhBao_Client\STM_CanhBao\MainForm.cs:line 394
+ERROR 2024-10-18 09:20:01,229  -  System.InvalidOperationException: This BackgroundWorker states that it doesn't support cancellation. Modify WorkerSupportsCancellation to state that it does support cancellation.
+   at System.ComponentModel.BackgroundWorker.CancelAsync()
+   at STM_CanhBao.MainForm.MainForm_FormClosing(Object sender, FormClosingEventArgs e) in D:\15_10\STM_CanhBao_Client\STM_CanhBao\MainForm.cs:line 394
+ERROR 2024-10-18 09:21:10,623  -  System.InvalidOperationException: This BackgroundWorker states that it doesn't support cancellation. Modify WorkerSupportsCancellation to state that it does support cancellation.
+   at System.ComponentModel.BackgroundWorker.CancelAsync()
+   at STM_CanhBao.MainForm.MainForm_FormClosing(Object sender, FormClosingEventArgs e) in D:\15_10\STM_CanhBao_Client\STM_CanhBao\MainForm.cs:line 394
+ERROR 2024-10-18 09:27:19,592  -  System.InvalidOperationException: This BackgroundWorker states that it doesn't support cancellation. Modify WorkerSupportsCancellation to state that it does support cancellation.
+   at System.ComponentModel.BackgroundWorker.CancelAsync()
+   at STM_CanhBao.MainForm.MainForm_FormClosing(Object sender, FormClosingEventArgs e) in D:\15_10\STM_CanhBao_Client\STM_CanhBao\MainForm.cs:line 394
+ERROR 2024-10-18 09:28:10,240  -  System.InvalidOperationException: This BackgroundWorker states that it doesn't support cancellation. Modify WorkerSupportsCancellation to state that it does support cancellation.
+   at System.ComponentModel.BackgroundWorker.CancelAsync()
+   at STM_CanhBao.MainForm.MainForm_FormClosing(Object sender, FormClosingEventArgs e) in D:\15_10\STM_CanhBao_Client\STM_CanhBao\MainForm.cs:line 394
+ERROR 2024-10-18 15:59:02,118  -  System.InvalidOperationException: This BackgroundWorker states that it doesn't support cancellation. Modify WorkerSupportsCancellation to state that it does support cancellation.
+   at System.ComponentModel.BackgroundWorker.CancelAsync()
+   at STM_CanhBao.MainForm.MainForm_FormClosing(Object sender, FormClosingEventArgs e) in D:\15_10\STM_CanhBao_Client\STM_CanhBao\MainForm.cs:line 394
+ERROR 2024-10-18 15:59:26,247  -  System.InvalidOperationException: This BackgroundWorker states that it doesn't support cancellation. Modify WorkerSupportsCancellation to state that it does support cancellation.
+   at System.ComponentModel.BackgroundWorker.CancelAsync()
+   at STM_CanhBao.MainForm.MainForm_FormClosing(Object sender, FormClosingEventArgs e) in D:\15_10\STM_CanhBao_Client\STM_CanhBao\MainForm.cs:line 394
+ERROR 2024-10-18 16:02:21,393  -  System.InvalidOperationException: This BackgroundWorker states that it doesn't support cancellation. Modify WorkerSupportsCancellation to state that it does support cancellation.
+   at System.ComponentModel.BackgroundWorker.CancelAsync()
+   at STM_CanhBao.MainForm.MainForm_FormClosing(Object sender, FormClosingEventArgs e) in D:\15_10\STM_CanhBao_Client\STM_CanhBao\MainForm.cs:line 394
+ERROR 2024-10-18 16:14:04,920  -  System.InvalidOperationException: This BackgroundWorker states that it doesn't support cancellation. Modify WorkerSupportsCancellation to state that it does support cancellation.
+   at System.ComponentModel.BackgroundWorker.CancelAsync()
+   at STM_CanhBao.MainForm.MainForm_FormClosing(Object sender, FormClosingEventArgs e) in D:\15_10\STM_CanhBao_Client\STM_CanhBao\MainForm.cs:line 394
+ERROR 2024-10-18 17:30:48,965  -  System.InvalidOperationException: This BackgroundWorker states that it doesn't support cancellation. Modify WorkerSupportsCancellation to state that it does support cancellation.
+   at System.ComponentModel.BackgroundWorker.CancelAsync()
+   at STM_CanhBao.MainForm.MainForm_FormClosing(Object sender, FormClosingEventArgs e) in D:\15_10\STM_CanhBao_Client\STM_CanhBao\MainForm.cs:line 394
+ERROR 2024-10-19 12:05:37,859  -  System.InvalidOperationException: This BackgroundWorker states that it doesn't support cancellation. Modify WorkerSupportsCancellation to state that it does support cancellation.
+   at System.ComponentModel.BackgroundWorker.CancelAsync()
+   at STM_CanhBao.MainForm.MainForm_FormClosing(Object sender, FormClosingEventArgs e) in D:\15_10\STM_CanhBao_Client\STM_CanhBao\MainForm.cs:line 394
+ERROR 2024-10-21 09:51:41,600  -  System.InvalidOperationException: This BackgroundWorker states that it doesn't support cancellation. Modify WorkerSupportsCancellation to state that it does support cancellation.
+   at System.ComponentModel.BackgroundWorker.CancelAsync()
+   at STM_CanhBao.MainForm.MainForm_FormClosing(Object sender, FormClosingEventArgs e) in D:\15_10\STM_CanhBao_Client\STM_CanhBao\MainForm.cs:line 394
+ERROR 2024-10-21 11:42:53,079  -  System.InvalidOperationException: This BackgroundWorker states that it doesn't support cancellation. Modify WorkerSupportsCancellation to state that it does support cancellation.
+   at System.ComponentModel.BackgroundWorker.CancelAsync()
+   at STM_CanhBao.MainForm.MainForm_FormClosing(Object sender, FormClosingEventArgs e) in D:\15_10\STM_CanhBao_Client\STM_CanhBao\MainForm.cs:line 395
+ERROR 2024-10-21 17:35:44,610  -  System.InvalidOperationException: This BackgroundWorker states that it doesn't support cancellation. Modify WorkerSupportsCancellation to state that it does support cancellation.
+   at System.ComponentModel.BackgroundWorker.CancelAsync()
+   at STM_CanhBao.MainForm.MainForm_FormClosing(Object sender, FormClosingEventArgs e) in D:\15_10\STM_CanhBao_Client\STM_CanhBao\MainForm.cs:line 395
