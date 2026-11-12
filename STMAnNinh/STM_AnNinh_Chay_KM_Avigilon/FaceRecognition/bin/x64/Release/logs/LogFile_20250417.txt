@@ -1,6 +1,0 @@
-
-Date: 17/04/2025 - Time: 13:46:39 - Message: **************** START ****************
-
-Date: 17/04/2025 - Time: 13:46:44 - Message: LoadDatabaseConfigFile
-
-Date: 17/04/2025 - Time: 13:46:44 - Message: CheckDatabaseConnection

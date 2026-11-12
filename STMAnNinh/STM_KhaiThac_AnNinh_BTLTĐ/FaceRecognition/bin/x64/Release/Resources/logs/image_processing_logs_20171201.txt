@@ -1,8 +1,0 @@
-
-Date: 01/12/2017 - Time: 21:28:44 - Message: Binary phase. Result: . Time: 26
-
-Date: 01/12/2017 - Time: 21:31:34 - Message: Binary phase. Result: . Time: 23
-
-Date: 01/12/2017 - Time: 21:31:56 - Message: Binary phase. Result: . Time: 21
-
-Date: 01/12/2017 - Time: 21:32:01 - Message: Binary phase. Result: . Time: 25

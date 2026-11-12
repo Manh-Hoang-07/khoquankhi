@@ -1,8 +1,0 @@
-2024-10-22 14:06:43.192 +07:00 [ERR] System.InvalidOperationException: This BackgroundWorker states that it doesn't support cancellation. Modify WorkerSupportsCancellation to state that it does support cancellation.
-   at System.ComponentModel.BackgroundWorker.CancelAsync()
-   at STM_CanhBao.MainForm.MainForm_FormClosing(Object sender, FormClosingEventArgs e) in D:\15_10\STM_CanhBao_Client\STM_CanhBao\MainForm.cs:line 395
-2024-10-22 14:09:04.355 +07:00 [INF] Stop Application
-2024-10-22 17:01:17.398 +07:00 [INF] Login: Admin
-2024-10-22 17:01:31.768 +07:00 [INF] Stop Application
-2024-10-22 17:02:38.952 +07:00 [INF] Stop Application
-2024-10-22 17:32:21.737 +07:00 [INF] Stop Application

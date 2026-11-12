@@ -1,6 +1,0 @@
-2025-01-07 10:40:48.135 +07:00 [INF] ########################################################################################
-2025-01-07 10:40:48.156 +07:00 [INF] Start Application
-2025-01-07 10:40:58.768 +07:00 [INF] Stop Lane Analyze - Camera2
-2025-01-07 10:40:58.821 +07:00 [ERR] CAM: 2-Camera2 error: VXVideoPlayerCtrl.
-Open input failed! Immediate exit requested
-2025-01-07 10:40:58.896 +07:00 [INF] Stop Application
