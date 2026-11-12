@@ -1,0 +1,1512 @@
+2025-12-19 17:30:04.676 +07:00 [ERR] System.Net.NetworkInformation.PingException: An exception occurred during a Ping request. ---> System.ComponentModel.Win32Exception: The network location cannot be reached. For information about network troubleshooting, see Windows Help
+   at System.Net.NetworkInformation.Ping.InternalSend(IPAddress address, Byte[] buffer, Int32 timeout, PingOptions options, Boolean async)
+   at System.Net.NetworkInformation.Ping.SendAsync(IPAddress address, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   --- End of inner exception stack trace ---
+   at System.Net.NetworkInformation.Ping.SendAsync(IPAddress address, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   at System.Net.NetworkInformation.Ping.SendAsync(String hostNameOrAddress, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   at System.Net.NetworkInformation.Ping.SendAsync(String hostNameOrAddress, Object userToken)
+   at System.Net.NetworkInformation.Ping.<>c__DisplayClass56_0.<SendPingAsync>b__0(TaskCompletionSource`1 tcs)
+   at System.Net.NetworkInformation.Ping.SendPingAsyncCore(Action`1 sendAsync)
+   at System.Net.NetworkInformation.Ping.SendPingAsync(String hostNameOrAddress)
+   at STM_CanhBao.MayTinhControl.<checkIPWorker_DoWork>d__12.MoveNext() in E:\MyProjects\KhoQuanKhi_2024\KhoQuanKhi_Chien be\STM_CanhBao_Server\STM_CanhBao\MayTinhControl.cs:line 87
+2025-12-19 17:30:04.676 +07:00 [ERR] System.Net.NetworkInformation.PingException: An exception occurred during a Ping request. ---> System.ComponentModel.Win32Exception: The network location cannot be reached. For information about network troubleshooting, see Windows Help
+   at System.Net.NetworkInformation.Ping.InternalSend(IPAddress address, Byte[] buffer, Int32 timeout, PingOptions options, Boolean async)
+   at System.Net.NetworkInformation.Ping.SendAsync(IPAddress address, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   --- End of inner exception stack trace ---
+   at System.Net.NetworkInformation.Ping.SendAsync(IPAddress address, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   at System.Net.NetworkInformation.Ping.SendAsync(String hostNameOrAddress, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   at System.Net.NetworkInformation.Ping.SendAsync(String hostNameOrAddress, Object userToken)
+   at System.Net.NetworkInformation.Ping.<>c__DisplayClass56_0.<SendPingAsync>b__0(TaskCompletionSource`1 tcs)
+   at System.Net.NetworkInformation.Ping.SendPingAsyncCore(Action`1 sendAsync)
+   at System.Net.NetworkInformation.Ping.SendPingAsync(String hostNameOrAddress)
+   at STM_CanhBao.MayTinhControl.<checkIPWorker_DoWork>d__12.MoveNext() in E:\MyProjects\KhoQuanKhi_2024\KhoQuanKhi_Chien be\STM_CanhBao_Server\STM_CanhBao\MayTinhControl.cs:line 87
+2025-12-19 17:30:06.251 +07:00 [ERR] System.Net.NetworkInformation.PingException: An exception occurred during a Ping request. ---> System.ComponentModel.Win32Exception: The network location cannot be reached. For information about network troubleshooting, see Windows Help
+   at System.Net.NetworkInformation.Ping.InternalSend(IPAddress address, Byte[] buffer, Int32 timeout, PingOptions options, Boolean async)
+   at System.Net.NetworkInformation.Ping.SendAsync(IPAddress address, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   --- End of inner exception stack trace ---
+   at System.Net.NetworkInformation.Ping.SendAsync(IPAddress address, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   at System.Net.NetworkInformation.Ping.SendAsync(String hostNameOrAddress, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   at System.Net.NetworkInformation.Ping.SendAsync(String hostNameOrAddress, Object userToken)
+   at System.Net.NetworkInformation.Ping.<>c__DisplayClass56_0.<SendPingAsync>b__0(TaskCompletionSource`1 tcs)
+   at System.Net.NetworkInformation.Ping.SendPingAsyncCore(Action`1 sendAsync)
+   at System.Net.NetworkInformation.Ping.SendPingAsync(String hostNameOrAddress)
+   at STM_CanhBao.MayTinhControl.<checkIPWorker_DoWork>d__12.MoveNext() in E:\MyProjects\KhoQuanKhi_2024\KhoQuanKhi_Chien be\STM_CanhBao_Server\STM_CanhBao\MayTinhControl.cs:line 87
+2025-12-19 17:30:06.278 +07:00 [ERR] System.Net.NetworkInformation.PingException: An exception occurred during a Ping request. ---> System.ComponentModel.Win32Exception: The network location cannot be reached. For information about network troubleshooting, see Windows Help
+   at System.Net.NetworkInformation.Ping.InternalSend(IPAddress address, Byte[] buffer, Int32 timeout, PingOptions options, Boolean async)
+   at System.Net.NetworkInformation.Ping.SendAsync(IPAddress address, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   --- End of inner exception stack trace ---
+   at System.Net.NetworkInformation.Ping.SendAsync(IPAddress address, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   at System.Net.NetworkInformation.Ping.SendAsync(String hostNameOrAddress, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   at System.Net.NetworkInformation.Ping.SendAsync(String hostNameOrAddress, Object userToken)
+   at System.Net.NetworkInformation.Ping.<>c__DisplayClass56_0.<SendPingAsync>b__0(TaskCompletionSource`1 tcs)
+   at System.Net.NetworkInformation.Ping.SendPingAsyncCore(Action`1 sendAsync)
+   at System.Net.NetworkInformation.Ping.SendPingAsync(String hostNameOrAddress)
+   at STM_CanhBao.MayTinhControl.<checkIPWorker_DoWork>d__12.MoveNext() in E:\MyProjects\KhoQuanKhi_2024\KhoQuanKhi_Chien be\STM_CanhBao_Server\STM_CanhBao\MayTinhControl.cs:line 87
+2025-12-19 17:30:08.259 +07:00 [ERR] System.Net.NetworkInformation.PingException: An exception occurred during a Ping request. ---> System.ComponentModel.Win32Exception: The network location cannot be reached. For information about network troubleshooting, see Windows Help
+   at System.Net.NetworkInformation.Ping.InternalSend(IPAddress address, Byte[] buffer, Int32 timeout, PingOptions options, Boolean async)
+   at System.Net.NetworkInformation.Ping.SendAsync(IPAddress address, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   --- End of inner exception stack trace ---
+   at System.Net.NetworkInformation.Ping.SendAsync(IPAddress address, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   at System.Net.NetworkInformation.Ping.SendAsync(String hostNameOrAddress, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   at System.Net.NetworkInformation.Ping.SendAsync(String hostNameOrAddress, Object userToken)
+   at System.Net.NetworkInformation.Ping.<>c__DisplayClass56_0.<SendPingAsync>b__0(TaskCompletionSource`1 tcs)
+   at System.Net.NetworkInformation.Ping.SendPingAsyncCore(Action`1 sendAsync)
+   at System.Net.NetworkInformation.Ping.SendPingAsync(String hostNameOrAddress)
+   at STM_CanhBao.MayTinhControl.<checkIPWorker_DoWork>d__12.MoveNext() in E:\MyProjects\KhoQuanKhi_2024\KhoQuanKhi_Chien be\STM_CanhBao_Server\STM_CanhBao\MayTinhControl.cs:line 87
+2025-12-19 17:30:08.313 +07:00 [ERR] System.Net.NetworkInformation.PingException: An exception occurred during a Ping request. ---> System.ComponentModel.Win32Exception: The network location cannot be reached. For information about network troubleshooting, see Windows Help
+   at System.Net.NetworkInformation.Ping.InternalSend(IPAddress address, Byte[] buffer, Int32 timeout, PingOptions options, Boolean async)
+   at System.Net.NetworkInformation.Ping.SendAsync(IPAddress address, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   --- End of inner exception stack trace ---
+   at System.Net.NetworkInformation.Ping.SendAsync(IPAddress address, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   at System.Net.NetworkInformation.Ping.SendAsync(String hostNameOrAddress, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   at System.Net.NetworkInformation.Ping.SendAsync(String hostNameOrAddress, Object userToken)
+   at System.Net.NetworkInformation.Ping.<>c__DisplayClass56_0.<SendPingAsync>b__0(TaskCompletionSource`1 tcs)
+   at System.Net.NetworkInformation.Ping.SendPingAsyncCore(Action`1 sendAsync)
+   at System.Net.NetworkInformation.Ping.SendPingAsync(String hostNameOrAddress)
+   at STM_CanhBao.MayTinhControl.<checkIPWorker_DoWork>d__12.MoveNext() in E:\MyProjects\KhoQuanKhi_2024\KhoQuanKhi_Chien be\STM_CanhBao_Server\STM_CanhBao\MayTinhControl.cs:line 87
+2025-12-19 17:30:10.268 +07:00 [ERR] System.Net.NetworkInformation.PingException: An exception occurred during a Ping request. ---> System.ComponentModel.Win32Exception: The network location cannot be reached. For information about network troubleshooting, see Windows Help
+   at System.Net.NetworkInformation.Ping.InternalSend(IPAddress address, Byte[] buffer, Int32 timeout, PingOptions options, Boolean async)
+   at System.Net.NetworkInformation.Ping.SendAsync(IPAddress address, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   --- End of inner exception stack trace ---
+   at System.Net.NetworkInformation.Ping.SendAsync(IPAddress address, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   at System.Net.NetworkInformation.Ping.SendAsync(String hostNameOrAddress, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   at System.Net.NetworkInformation.Ping.SendAsync(String hostNameOrAddress, Object userToken)
+   at System.Net.NetworkInformation.Ping.<>c__DisplayClass56_0.<SendPingAsync>b__0(TaskCompletionSource`1 tcs)
+   at System.Net.NetworkInformation.Ping.SendPingAsyncCore(Action`1 sendAsync)
+   at System.Net.NetworkInformation.Ping.SendPingAsync(String hostNameOrAddress)
+   at STM_CanhBao.MayTinhControl.<checkIPWorker_DoWork>d__12.MoveNext() in E:\MyProjects\KhoQuanKhi_2024\KhoQuanKhi_Chien be\STM_CanhBao_Server\STM_CanhBao\MayTinhControl.cs:line 87
+2025-12-19 17:30:10.283 +07:00 [ERR] System.Net.NetworkInformation.PingException: An exception occurred during a Ping request. ---> System.ComponentModel.Win32Exception: The network location cannot be reached. For information about network troubleshooting, see Windows Help
+   at System.Net.NetworkInformation.Ping.InternalSend(IPAddress address, Byte[] buffer, Int32 timeout, PingOptions options, Boolean async)
+   at System.Net.NetworkInformation.Ping.SendAsync(IPAddress address, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   --- End of inner exception stack trace ---
+   at System.Net.NetworkInformation.Ping.SendAsync(IPAddress address, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   at System.Net.NetworkInformation.Ping.SendAsync(String hostNameOrAddress, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   at System.Net.NetworkInformation.Ping.SendAsync(String hostNameOrAddress, Object userToken)
+   at System.Net.NetworkInformation.Ping.<>c__DisplayClass56_0.<SendPingAsync>b__0(TaskCompletionSource`1 tcs)
+   at System.Net.NetworkInformation.Ping.SendPingAsyncCore(Action`1 sendAsync)
+   at System.Net.NetworkInformation.Ping.SendPingAsync(String hostNameOrAddress)
+   at STM_CanhBao.MayTinhControl.<checkIPWorker_DoWork>d__12.MoveNext() in E:\MyProjects\KhoQuanKhi_2024\KhoQuanKhi_Chien be\STM_CanhBao_Server\STM_CanhBao\MayTinhControl.cs:line 87
+2025-12-19 17:30:12.279 +07:00 [ERR] System.Net.NetworkInformation.PingException: An exception occurred during a Ping request. ---> System.ComponentModel.Win32Exception: The network location cannot be reached. For information about network troubleshooting, see Windows Help
+   at System.Net.NetworkInformation.Ping.InternalSend(IPAddress address, Byte[] buffer, Int32 timeout, PingOptions options, Boolean async)
+   at System.Net.NetworkInformation.Ping.SendAsync(IPAddress address, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   --- End of inner exception stack trace ---
+   at System.Net.NetworkInformation.Ping.SendAsync(IPAddress address, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   at System.Net.NetworkInformation.Ping.SendAsync(String hostNameOrAddress, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   at System.Net.NetworkInformation.Ping.SendAsync(String hostNameOrAddress, Object userToken)
+   at System.Net.NetworkInformation.Ping.<>c__DisplayClass56_0.<SendPingAsync>b__0(TaskCompletionSource`1 tcs)
+   at System.Net.NetworkInformation.Ping.SendPingAsyncCore(Action`1 sendAsync)
+   at System.Net.NetworkInformation.Ping.SendPingAsync(String hostNameOrAddress)
+   at STM_CanhBao.MayTinhControl.<checkIPWorker_DoWork>d__12.MoveNext() in E:\MyProjects\KhoQuanKhi_2024\KhoQuanKhi_Chien be\STM_CanhBao_Server\STM_CanhBao\MayTinhControl.cs:line 87
+2025-12-19 17:30:12.316 +07:00 [ERR] System.Net.NetworkInformation.PingException: An exception occurred during a Ping request. ---> System.ComponentModel.Win32Exception: The network location cannot be reached. For information about network troubleshooting, see Windows Help
+   at System.Net.NetworkInformation.Ping.InternalSend(IPAddress address, Byte[] buffer, Int32 timeout, PingOptions options, Boolean async)
+   at System.Net.NetworkInformation.Ping.SendAsync(IPAddress address, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   --- End of inner exception stack trace ---
+   at System.Net.NetworkInformation.Ping.SendAsync(IPAddress address, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   at System.Net.NetworkInformation.Ping.SendAsync(String hostNameOrAddress, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   at System.Net.NetworkInformation.Ping.SendAsync(String hostNameOrAddress, Object userToken)
+   at System.Net.NetworkInformation.Ping.<>c__DisplayClass56_0.<SendPingAsync>b__0(TaskCompletionSource`1 tcs)
+   at System.Net.NetworkInformation.Ping.SendPingAsyncCore(Action`1 sendAsync)
+   at System.Net.NetworkInformation.Ping.SendPingAsync(String hostNameOrAddress)
+   at STM_CanhBao.MayTinhControl.<checkIPWorker_DoWork>d__12.MoveNext() in E:\MyProjects\KhoQuanKhi_2024\KhoQuanKhi_Chien be\STM_CanhBao_Server\STM_CanhBao\MayTinhControl.cs:line 87
+2025-12-19 17:30:14.277 +07:00 [ERR] System.Net.NetworkInformation.PingException: An exception occurred during a Ping request. ---> System.ComponentModel.Win32Exception: The network location cannot be reached. For information about network troubleshooting, see Windows Help
+   at System.Net.NetworkInformation.Ping.InternalSend(IPAddress address, Byte[] buffer, Int32 timeout, PingOptions options, Boolean async)
+   at System.Net.NetworkInformation.Ping.SendAsync(IPAddress address, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   --- End of inner exception stack trace ---
+   at System.Net.NetworkInformation.Ping.SendAsync(IPAddress address, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   at System.Net.NetworkInformation.Ping.SendAsync(String hostNameOrAddress, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   at System.Net.NetworkInformation.Ping.SendAsync(String hostNameOrAddress, Object userToken)
+   at System.Net.NetworkInformation.Ping.<>c__DisplayClass56_0.<SendPingAsync>b__0(TaskCompletionSource`1 tcs)
+   at System.Net.NetworkInformation.Ping.SendPingAsyncCore(Action`1 sendAsync)
+   at System.Net.NetworkInformation.Ping.SendPingAsync(String hostNameOrAddress)
+   at STM_CanhBao.MayTinhControl.<checkIPWorker_DoWork>d__12.MoveNext() in E:\MyProjects\KhoQuanKhi_2024\KhoQuanKhi_Chien be\STM_CanhBao_Server\STM_CanhBao\MayTinhControl.cs:line 87
+2025-12-19 17:30:14.317 +07:00 [ERR] System.Net.NetworkInformation.PingException: An exception occurred during a Ping request. ---> System.ComponentModel.Win32Exception: The network location cannot be reached. For information about network troubleshooting, see Windows Help
+   at System.Net.NetworkInformation.Ping.InternalSend(IPAddress address, Byte[] buffer, Int32 timeout, PingOptions options, Boolean async)
+   at System.Net.NetworkInformation.Ping.SendAsync(IPAddress address, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   --- End of inner exception stack trace ---
+   at System.Net.NetworkInformation.Ping.SendAsync(IPAddress address, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   at System.Net.NetworkInformation.Ping.SendAsync(String hostNameOrAddress, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   at System.Net.NetworkInformation.Ping.SendAsync(String hostNameOrAddress, Object userToken)
+   at System.Net.NetworkInformation.Ping.<>c__DisplayClass56_0.<SendPingAsync>b__0(TaskCompletionSource`1 tcs)
+   at System.Net.NetworkInformation.Ping.SendPingAsyncCore(Action`1 sendAsync)
+   at System.Net.NetworkInformation.Ping.SendPingAsync(String hostNameOrAddress)
+   at STM_CanhBao.MayTinhControl.<checkIPWorker_DoWork>d__12.MoveNext() in E:\MyProjects\KhoQuanKhi_2024\KhoQuanKhi_Chien be\STM_CanhBao_Server\STM_CanhBao\MayTinhControl.cs:line 87
+2025-12-19 17:30:15.210 +07:00 [INF] tu adam loi ket noi 192.168.1.5
+2025-12-19 17:30:15.212 +07:00 [INF] tu adam loi ket noi 192.168.1.5
+2025-12-19 17:30:16.271 +07:00 [ERR] System.Net.NetworkInformation.PingException: An exception occurred during a Ping request. ---> System.ComponentModel.Win32Exception: The network location cannot be reached. For information about network troubleshooting, see Windows Help
+   at System.Net.NetworkInformation.Ping.InternalSend(IPAddress address, Byte[] buffer, Int32 timeout, PingOptions options, Boolean async)
+   at System.Net.NetworkInformation.Ping.SendAsync(IPAddress address, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   --- End of inner exception stack trace ---
+   at System.Net.NetworkInformation.Ping.SendAsync(IPAddress address, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   at System.Net.NetworkInformation.Ping.SendAsync(String hostNameOrAddress, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   at System.Net.NetworkInformation.Ping.SendAsync(String hostNameOrAddress, Object userToken)
+   at System.Net.NetworkInformation.Ping.<>c__DisplayClass56_0.<SendPingAsync>b__0(TaskCompletionSource`1 tcs)
+   at System.Net.NetworkInformation.Ping.SendPingAsyncCore(Action`1 sendAsync)
+   at System.Net.NetworkInformation.Ping.SendPingAsync(String hostNameOrAddress)
+   at STM_CanhBao.MayTinhControl.<checkIPWorker_DoWork>d__12.MoveNext() in E:\MyProjects\KhoQuanKhi_2024\KhoQuanKhi_Chien be\STM_CanhBao_Server\STM_CanhBao\MayTinhControl.cs:line 87
+2025-12-19 17:30:16.303 +07:00 [ERR] System.Net.NetworkInformation.PingException: An exception occurred during a Ping request. ---> System.ComponentModel.Win32Exception: The network location cannot be reached. For information about network troubleshooting, see Windows Help
+   at System.Net.NetworkInformation.Ping.InternalSend(IPAddress address, Byte[] buffer, Int32 timeout, PingOptions options, Boolean async)
+   at System.Net.NetworkInformation.Ping.SendAsync(IPAddress address, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   --- End of inner exception stack trace ---
+   at System.Net.NetworkInformation.Ping.SendAsync(IPAddress address, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   at System.Net.NetworkInformation.Ping.SendAsync(String hostNameOrAddress, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   at System.Net.NetworkInformation.Ping.SendAsync(String hostNameOrAddress, Object userToken)
+   at System.Net.NetworkInformation.Ping.<>c__DisplayClass56_0.<SendPingAsync>b__0(TaskCompletionSource`1 tcs)
+   at System.Net.NetworkInformation.Ping.SendPingAsyncCore(Action`1 sendAsync)
+   at System.Net.NetworkInformation.Ping.SendPingAsync(String hostNameOrAddress)
+   at STM_CanhBao.MayTinhControl.<checkIPWorker_DoWork>d__12.MoveNext() in E:\MyProjects\KhoQuanKhi_2024\KhoQuanKhi_Chien be\STM_CanhBao_Server\STM_CanhBao\MayTinhControl.cs:line 87
+2025-12-19 17:30:18.281 +07:00 [ERR] System.Net.NetworkInformation.PingException: An exception occurred during a Ping request. ---> System.ComponentModel.Win32Exception: The network location cannot be reached. For information about network troubleshooting, see Windows Help
+   at System.Net.NetworkInformation.Ping.InternalSend(IPAddress address, Byte[] buffer, Int32 timeout, PingOptions options, Boolean async)
+   at System.Net.NetworkInformation.Ping.SendAsync(IPAddress address, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   --- End of inner exception stack trace ---
+   at System.Net.NetworkInformation.Ping.SendAsync(IPAddress address, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   at System.Net.NetworkInformation.Ping.SendAsync(String hostNameOrAddress, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   at System.Net.NetworkInformation.Ping.SendAsync(String hostNameOrAddress, Object userToken)
+   at System.Net.NetworkInformation.Ping.<>c__DisplayClass56_0.<SendPingAsync>b__0(TaskCompletionSource`1 tcs)
+   at System.Net.NetworkInformation.Ping.SendPingAsyncCore(Action`1 sendAsync)
+   at System.Net.NetworkInformation.Ping.SendPingAsync(String hostNameOrAddress)
+   at STM_CanhBao.MayTinhControl.<checkIPWorker_DoWork>d__12.MoveNext() in E:\MyProjects\KhoQuanKhi_2024\KhoQuanKhi_Chien be\STM_CanhBao_Server\STM_CanhBao\MayTinhControl.cs:line 87
+2025-12-19 17:30:18.313 +07:00 [ERR] System.Net.NetworkInformation.PingException: An exception occurred during a Ping request. ---> System.ComponentModel.Win32Exception: The network location cannot be reached. For information about network troubleshooting, see Windows Help
+   at System.Net.NetworkInformation.Ping.InternalSend(IPAddress address, Byte[] buffer, Int32 timeout, PingOptions options, Boolean async)
+   at System.Net.NetworkInformation.Ping.SendAsync(IPAddress address, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   --- End of inner exception stack trace ---
+   at System.Net.NetworkInformation.Ping.SendAsync(IPAddress address, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   at System.Net.NetworkInformation.Ping.SendAsync(String hostNameOrAddress, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   at System.Net.NetworkInformation.Ping.SendAsync(String hostNameOrAddress, Object userToken)
+   at System.Net.NetworkInformation.Ping.<>c__DisplayClass56_0.<SendPingAsync>b__0(TaskCompletionSource`1 tcs)
+   at System.Net.NetworkInformation.Ping.SendPingAsyncCore(Action`1 sendAsync)
+   at System.Net.NetworkInformation.Ping.SendPingAsync(String hostNameOrAddress)
+   at STM_CanhBao.MayTinhControl.<checkIPWorker_DoWork>d__12.MoveNext() in E:\MyProjects\KhoQuanKhi_2024\KhoQuanKhi_Chien be\STM_CanhBao_Server\STM_CanhBao\MayTinhControl.cs:line 87
+2025-12-19 17:30:19.209 +07:00 [INF] tu adam loi ket noi 192.168.1.5
+2025-12-19 17:30:19.211 +07:00 [INF] tu adam loi ket noi 192.168.1.5
+2025-12-19 17:30:20.275 +07:00 [ERR] System.Net.NetworkInformation.PingException: An exception occurred during a Ping request. ---> System.ComponentModel.Win32Exception: The network location cannot be reached. For information about network troubleshooting, see Windows Help
+   at System.Net.NetworkInformation.Ping.InternalSend(IPAddress address, Byte[] buffer, Int32 timeout, PingOptions options, Boolean async)
+   at System.Net.NetworkInformation.Ping.SendAsync(IPAddress address, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   --- End of inner exception stack trace ---
+   at System.Net.NetworkInformation.Ping.SendAsync(IPAddress address, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   at System.Net.NetworkInformation.Ping.SendAsync(String hostNameOrAddress, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   at System.Net.NetworkInformation.Ping.SendAsync(String hostNameOrAddress, Object userToken)
+   at System.Net.NetworkInformation.Ping.<>c__DisplayClass56_0.<SendPingAsync>b__0(TaskCompletionSource`1 tcs)
+   at System.Net.NetworkInformation.Ping.SendPingAsyncCore(Action`1 sendAsync)
+   at System.Net.NetworkInformation.Ping.SendPingAsync(String hostNameOrAddress)
+   at STM_CanhBao.MayTinhControl.<checkIPWorker_DoWork>d__12.MoveNext() in E:\MyProjects\KhoQuanKhi_2024\KhoQuanKhi_Chien be\STM_CanhBao_Server\STM_CanhBao\MayTinhControl.cs:line 87
+2025-12-19 17:30:20.331 +07:00 [ERR] System.Net.NetworkInformation.PingException: An exception occurred during a Ping request. ---> System.ComponentModel.Win32Exception: The network location cannot be reached. For information about network troubleshooting, see Windows Help
+   at System.Net.NetworkInformation.Ping.InternalSend(IPAddress address, Byte[] buffer, Int32 timeout, PingOptions options, Boolean async)
+   at System.Net.NetworkInformation.Ping.SendAsync(IPAddress address, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   --- End of inner exception stack trace ---
+   at System.Net.NetworkInformation.Ping.SendAsync(IPAddress address, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   at System.Net.NetworkInformation.Ping.SendAsync(String hostNameOrAddress, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   at System.Net.NetworkInformation.Ping.SendAsync(String hostNameOrAddress, Object userToken)
+   at System.Net.NetworkInformation.Ping.<>c__DisplayClass56_0.<SendPingAsync>b__0(TaskCompletionSource`1 tcs)
+   at System.Net.NetworkInformation.Ping.SendPingAsyncCore(Action`1 sendAsync)
+   at System.Net.NetworkInformation.Ping.SendPingAsync(String hostNameOrAddress)
+   at STM_CanhBao.MayTinhControl.<checkIPWorker_DoWork>d__12.MoveNext() in E:\MyProjects\KhoQuanKhi_2024\KhoQuanKhi_Chien be\STM_CanhBao_Server\STM_CanhBao\MayTinhControl.cs:line 87
+2025-12-19 17:30:22.277 +07:00 [ERR] System.Net.NetworkInformation.PingException: An exception occurred during a Ping request. ---> System.ComponentModel.Win32Exception: The network location cannot be reached. For information about network troubleshooting, see Windows Help
+   at System.Net.NetworkInformation.Ping.InternalSend(IPAddress address, Byte[] buffer, Int32 timeout, PingOptions options, Boolean async)
+   at System.Net.NetworkInformation.Ping.SendAsync(IPAddress address, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   --- End of inner exception stack trace ---
+   at System.Net.NetworkInformation.Ping.SendAsync(IPAddress address, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   at System.Net.NetworkInformation.Ping.SendAsync(String hostNameOrAddress, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   at System.Net.NetworkInformation.Ping.SendAsync(String hostNameOrAddress, Object userToken)
+   at System.Net.NetworkInformation.Ping.<>c__DisplayClass56_0.<SendPingAsync>b__0(TaskCompletionSource`1 tcs)
+   at System.Net.NetworkInformation.Ping.SendPingAsyncCore(Action`1 sendAsync)
+   at System.Net.NetworkInformation.Ping.SendPingAsync(String hostNameOrAddress)
+   at STM_CanhBao.MayTinhControl.<checkIPWorker_DoWork>d__12.MoveNext() in E:\MyProjects\KhoQuanKhi_2024\KhoQuanKhi_Chien be\STM_CanhBao_Server\STM_CanhBao\MayTinhControl.cs:line 87
+2025-12-19 17:30:22.321 +07:00 [ERR] System.Net.NetworkInformation.PingException: An exception occurred during a Ping request. ---> System.ComponentModel.Win32Exception: The network location cannot be reached. For information about network troubleshooting, see Windows Help
+   at System.Net.NetworkInformation.Ping.InternalSend(IPAddress address, Byte[] buffer, Int32 timeout, PingOptions options, Boolean async)
+   at System.Net.NetworkInformation.Ping.SendAsync(IPAddress address, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   --- End of inner exception stack trace ---
+   at System.Net.NetworkInformation.Ping.SendAsync(IPAddress address, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   at System.Net.NetworkInformation.Ping.SendAsync(String hostNameOrAddress, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   at System.Net.NetworkInformation.Ping.SendAsync(String hostNameOrAddress, Object userToken)
+   at System.Net.NetworkInformation.Ping.<>c__DisplayClass56_0.<SendPingAsync>b__0(TaskCompletionSource`1 tcs)
+   at System.Net.NetworkInformation.Ping.SendPingAsyncCore(Action`1 sendAsync)
+   at System.Net.NetworkInformation.Ping.SendPingAsync(String hostNameOrAddress)
+   at STM_CanhBao.MayTinhControl.<checkIPWorker_DoWork>d__12.MoveNext() in E:\MyProjects\KhoQuanKhi_2024\KhoQuanKhi_Chien be\STM_CanhBao_Server\STM_CanhBao\MayTinhControl.cs:line 87
+2025-12-19 17:30:23.210 +07:00 [INF] tu adam loi ket noi 192.168.1.5
+2025-12-19 17:30:23.210 +07:00 [INF] tu adam loi ket noi 192.168.1.5
+2025-12-19 17:30:24.271 +07:00 [ERR] System.Net.NetworkInformation.PingException: An exception occurred during a Ping request. ---> System.ComponentModel.Win32Exception: The network location cannot be reached. For information about network troubleshooting, see Windows Help
+   at System.Net.NetworkInformation.Ping.InternalSend(IPAddress address, Byte[] buffer, Int32 timeout, PingOptions options, Boolean async)
+   at System.Net.NetworkInformation.Ping.SendAsync(IPAddress address, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   --- End of inner exception stack trace ---
+   at System.Net.NetworkInformation.Ping.SendAsync(IPAddress address, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   at System.Net.NetworkInformation.Ping.SendAsync(String hostNameOrAddress, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   at System.Net.NetworkInformation.Ping.SendAsync(String hostNameOrAddress, Object userToken)
+   at System.Net.NetworkInformation.Ping.<>c__DisplayClass56_0.<SendPingAsync>b__0(TaskCompletionSource`1 tcs)
+   at System.Net.NetworkInformation.Ping.SendPingAsyncCore(Action`1 sendAsync)
+   at System.Net.NetworkInformation.Ping.SendPingAsync(String hostNameOrAddress)
+   at STM_CanhBao.MayTinhControl.<checkIPWorker_DoWork>d__12.MoveNext() in E:\MyProjects\KhoQuanKhi_2024\KhoQuanKhi_Chien be\STM_CanhBao_Server\STM_CanhBao\MayTinhControl.cs:line 87
+2025-12-19 17:30:24.332 +07:00 [ERR] System.Net.NetworkInformation.PingException: An exception occurred during a Ping request. ---> System.ComponentModel.Win32Exception: The network location cannot be reached. For information about network troubleshooting, see Windows Help
+   at System.Net.NetworkInformation.Ping.InternalSend(IPAddress address, Byte[] buffer, Int32 timeout, PingOptions options, Boolean async)
+   at System.Net.NetworkInformation.Ping.SendAsync(IPAddress address, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   --- End of inner exception stack trace ---
+   at System.Net.NetworkInformation.Ping.SendAsync(IPAddress address, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   at System.Net.NetworkInformation.Ping.SendAsync(String hostNameOrAddress, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   at System.Net.NetworkInformation.Ping.SendAsync(String hostNameOrAddress, Object userToken)
+   at System.Net.NetworkInformation.Ping.<>c__DisplayClass56_0.<SendPingAsync>b__0(TaskCompletionSource`1 tcs)
+   at System.Net.NetworkInformation.Ping.SendPingAsyncCore(Action`1 sendAsync)
+   at System.Net.NetworkInformation.Ping.SendPingAsync(String hostNameOrAddress)
+   at STM_CanhBao.MayTinhControl.<checkIPWorker_DoWork>d__12.MoveNext() in E:\MyProjects\KhoQuanKhi_2024\KhoQuanKhi_Chien be\STM_CanhBao_Server\STM_CanhBao\MayTinhControl.cs:line 87
+2025-12-19 17:30:26.289 +07:00 [ERR] System.Net.NetworkInformation.PingException: An exception occurred during a Ping request. ---> System.ComponentModel.Win32Exception: The network location cannot be reached. For information about network troubleshooting, see Windows Help
+   at System.Net.NetworkInformation.Ping.InternalSend(IPAddress address, Byte[] buffer, Int32 timeout, PingOptions options, Boolean async)
+   at System.Net.NetworkInformation.Ping.SendAsync(IPAddress address, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   --- End of inner exception stack trace ---
+   at System.Net.NetworkInformation.Ping.SendAsync(IPAddress address, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   at System.Net.NetworkInformation.Ping.SendAsync(String hostNameOrAddress, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   at System.Net.NetworkInformation.Ping.SendAsync(String hostNameOrAddress, Object userToken)
+   at System.Net.NetworkInformation.Ping.<>c__DisplayClass56_0.<SendPingAsync>b__0(TaskCompletionSource`1 tcs)
+   at System.Net.NetworkInformation.Ping.SendPingAsyncCore(Action`1 sendAsync)
+   at System.Net.NetworkInformation.Ping.SendPingAsync(String hostNameOrAddress)
+   at STM_CanhBao.MayTinhControl.<checkIPWorker_DoWork>d__12.MoveNext() in E:\MyProjects\KhoQuanKhi_2024\KhoQuanKhi_Chien be\STM_CanhBao_Server\STM_CanhBao\MayTinhControl.cs:line 87
+2025-12-19 17:30:26.361 +07:00 [ERR] System.Net.NetworkInformation.PingException: An exception occurred during a Ping request. ---> System.ComponentModel.Win32Exception: The network location cannot be reached. For information about network troubleshooting, see Windows Help
+   at System.Net.NetworkInformation.Ping.InternalSend(IPAddress address, Byte[] buffer, Int32 timeout, PingOptions options, Boolean async)
+   at System.Net.NetworkInformation.Ping.SendAsync(IPAddress address, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   --- End of inner exception stack trace ---
+   at System.Net.NetworkInformation.Ping.SendAsync(IPAddress address, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   at System.Net.NetworkInformation.Ping.SendAsync(String hostNameOrAddress, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   at System.Net.NetworkInformation.Ping.SendAsync(String hostNameOrAddress, Object userToken)
+   at System.Net.NetworkInformation.Ping.<>c__DisplayClass56_0.<SendPingAsync>b__0(TaskCompletionSource`1 tcs)
+   at System.Net.NetworkInformation.Ping.SendPingAsyncCore(Action`1 sendAsync)
+   at System.Net.NetworkInformation.Ping.SendPingAsync(String hostNameOrAddress)
+   at STM_CanhBao.MayTinhControl.<checkIPWorker_DoWork>d__12.MoveNext() in E:\MyProjects\KhoQuanKhi_2024\KhoQuanKhi_Chien be\STM_CanhBao_Server\STM_CanhBao\MayTinhControl.cs:line 87
+2025-12-19 17:30:27.241 +07:00 [INF] tu adam loi ket noi 192.168.1.5
+2025-12-19 17:30:27.242 +07:00 [INF] tu adam loi ket noi 192.168.1.5
+2025-12-19 17:30:28.315 +07:00 [ERR] System.Net.NetworkInformation.PingException: An exception occurred during a Ping request. ---> System.ComponentModel.Win32Exception: The network location cannot be reached. For information about network troubleshooting, see Windows Help
+   at System.Net.NetworkInformation.Ping.InternalSend(IPAddress address, Byte[] buffer, Int32 timeout, PingOptions options, Boolean async)
+   at System.Net.NetworkInformation.Ping.SendAsync(IPAddress address, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   --- End of inner exception stack trace ---
+   at System.Net.NetworkInformation.Ping.SendAsync(IPAddress address, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   at System.Net.NetworkInformation.Ping.SendAsync(String hostNameOrAddress, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   at System.Net.NetworkInformation.Ping.SendAsync(String hostNameOrAddress, Object userToken)
+   at System.Net.NetworkInformation.Ping.<>c__DisplayClass56_0.<SendPingAsync>b__0(TaskCompletionSource`1 tcs)
+   at System.Net.NetworkInformation.Ping.SendPingAsyncCore(Action`1 sendAsync)
+   at System.Net.NetworkInformation.Ping.SendPingAsync(String hostNameOrAddress)
+   at STM_CanhBao.MayTinhControl.<checkIPWorker_DoWork>d__12.MoveNext() in E:\MyProjects\KhoQuanKhi_2024\KhoQuanKhi_Chien be\STM_CanhBao_Server\STM_CanhBao\MayTinhControl.cs:line 87
+2025-12-19 17:30:28.358 +07:00 [ERR] System.Net.NetworkInformation.PingException: An exception occurred during a Ping request. ---> System.ComponentModel.Win32Exception: The network location cannot be reached. For information about network troubleshooting, see Windows Help
+   at System.Net.NetworkInformation.Ping.InternalSend(IPAddress address, Byte[] buffer, Int32 timeout, PingOptions options, Boolean async)
+   at System.Net.NetworkInformation.Ping.SendAsync(IPAddress address, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   --- End of inner exception stack trace ---
+   at System.Net.NetworkInformation.Ping.SendAsync(IPAddress address, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   at System.Net.NetworkInformation.Ping.SendAsync(String hostNameOrAddress, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   at System.Net.NetworkInformation.Ping.SendAsync(String hostNameOrAddress, Object userToken)
+   at System.Net.NetworkInformation.Ping.<>c__DisplayClass56_0.<SendPingAsync>b__0(TaskCompletionSource`1 tcs)
+   at System.Net.NetworkInformation.Ping.SendPingAsyncCore(Action`1 sendAsync)
+   at System.Net.NetworkInformation.Ping.SendPingAsync(String hostNameOrAddress)
+   at STM_CanhBao.MayTinhControl.<checkIPWorker_DoWork>d__12.MoveNext() in E:\MyProjects\KhoQuanKhi_2024\KhoQuanKhi_Chien be\STM_CanhBao_Server\STM_CanhBao\MayTinhControl.cs:line 87
+2025-12-19 17:30:30.321 +07:00 [ERR] System.Net.NetworkInformation.PingException: An exception occurred during a Ping request. ---> System.ComponentModel.Win32Exception: The network location cannot be reached. For information about network troubleshooting, see Windows Help
+   at System.Net.NetworkInformation.Ping.InternalSend(IPAddress address, Byte[] buffer, Int32 timeout, PingOptions options, Boolean async)
+   at System.Net.NetworkInformation.Ping.SendAsync(IPAddress address, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   --- End of inner exception stack trace ---
+   at System.Net.NetworkInformation.Ping.SendAsync(IPAddress address, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   at System.Net.NetworkInformation.Ping.SendAsync(String hostNameOrAddress, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   at System.Net.NetworkInformation.Ping.SendAsync(String hostNameOrAddress, Object userToken)
+   at System.Net.NetworkInformation.Ping.<>c__DisplayClass56_0.<SendPingAsync>b__0(TaskCompletionSource`1 tcs)
+   at System.Net.NetworkInformation.Ping.SendPingAsyncCore(Action`1 sendAsync)
+   at System.Net.NetworkInformation.Ping.SendPingAsync(String hostNameOrAddress)
+   at STM_CanhBao.MayTinhControl.<checkIPWorker_DoWork>d__12.MoveNext() in E:\MyProjects\KhoQuanKhi_2024\KhoQuanKhi_Chien be\STM_CanhBao_Server\STM_CanhBao\MayTinhControl.cs:line 87
+2025-12-19 17:30:30.349 +07:00 [ERR] System.Net.NetworkInformation.PingException: An exception occurred during a Ping request. ---> System.ComponentModel.Win32Exception: The network location cannot be reached. For information about network troubleshooting, see Windows Help
+   at System.Net.NetworkInformation.Ping.InternalSend(IPAddress address, Byte[] buffer, Int32 timeout, PingOptions options, Boolean async)
+   at System.Net.NetworkInformation.Ping.SendAsync(IPAddress address, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   --- End of inner exception stack trace ---
+   at System.Net.NetworkInformation.Ping.SendAsync(IPAddress address, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   at System.Net.NetworkInformation.Ping.SendAsync(String hostNameOrAddress, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   at System.Net.NetworkInformation.Ping.SendAsync(String hostNameOrAddress, Object userToken)
+   at System.Net.NetworkInformation.Ping.<>c__DisplayClass56_0.<SendPingAsync>b__0(TaskCompletionSource`1 tcs)
+   at System.Net.NetworkInformation.Ping.SendPingAsyncCore(Action`1 sendAsync)
+   at System.Net.NetworkInformation.Ping.SendPingAsync(String hostNameOrAddress)
+   at STM_CanhBao.MayTinhControl.<checkIPWorker_DoWork>d__12.MoveNext() in E:\MyProjects\KhoQuanKhi_2024\KhoQuanKhi_Chien be\STM_CanhBao_Server\STM_CanhBao\MayTinhControl.cs:line 87
+2025-12-19 17:30:31.241 +07:00 [INF] tu adam loi ket noi 192.168.1.5
+2025-12-19 17:30:31.242 +07:00 [INF] tu adam loi ket noi 192.168.1.5
+2025-12-19 17:30:32.333 +07:00 [ERR] System.Net.NetworkInformation.PingException: An exception occurred during a Ping request. ---> System.ComponentModel.Win32Exception: The network location cannot be reached. For information about network troubleshooting, see Windows Help
+   at System.Net.NetworkInformation.Ping.InternalSend(IPAddress address, Byte[] buffer, Int32 timeout, PingOptions options, Boolean async)
+   at System.Net.NetworkInformation.Ping.SendAsync(IPAddress address, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   --- End of inner exception stack trace ---
+   at System.Net.NetworkInformation.Ping.SendAsync(IPAddress address, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   at System.Net.NetworkInformation.Ping.SendAsync(String hostNameOrAddress, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   at System.Net.NetworkInformation.Ping.SendAsync(String hostNameOrAddress, Object userToken)
+   at System.Net.NetworkInformation.Ping.<>c__DisplayClass56_0.<SendPingAsync>b__0(TaskCompletionSource`1 tcs)
+   at System.Net.NetworkInformation.Ping.SendPingAsyncCore(Action`1 sendAsync)
+   at System.Net.NetworkInformation.Ping.SendPingAsync(String hostNameOrAddress)
+   at STM_CanhBao.MayTinhControl.<checkIPWorker_DoWork>d__12.MoveNext() in E:\MyProjects\KhoQuanKhi_2024\KhoQuanKhi_Chien be\STM_CanhBao_Server\STM_CanhBao\MayTinhControl.cs:line 87
+2025-12-19 17:30:32.372 +07:00 [ERR] System.Net.NetworkInformation.PingException: An exception occurred during a Ping request. ---> System.ComponentModel.Win32Exception: The network location cannot be reached. For information about network troubleshooting, see Windows Help
+   at System.Net.NetworkInformation.Ping.InternalSend(IPAddress address, Byte[] buffer, Int32 timeout, PingOptions options, Boolean async)
+   at System.Net.NetworkInformation.Ping.SendAsync(IPAddress address, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   --- End of inner exception stack trace ---
+   at System.Net.NetworkInformation.Ping.SendAsync(IPAddress address, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   at System.Net.NetworkInformation.Ping.SendAsync(String hostNameOrAddress, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   at System.Net.NetworkInformation.Ping.SendAsync(String hostNameOrAddress, Object userToken)
+   at System.Net.NetworkInformation.Ping.<>c__DisplayClass56_0.<SendPingAsync>b__0(TaskCompletionSource`1 tcs)
+   at System.Net.NetworkInformation.Ping.SendPingAsyncCore(Action`1 sendAsync)
+   at System.Net.NetworkInformation.Ping.SendPingAsync(String hostNameOrAddress)
+   at STM_CanhBao.MayTinhControl.<checkIPWorker_DoWork>d__12.MoveNext() in E:\MyProjects\KhoQuanKhi_2024\KhoQuanKhi_Chien be\STM_CanhBao_Server\STM_CanhBao\MayTinhControl.cs:line 87
+2025-12-19 17:30:34.358 +07:00 [ERR] System.Net.NetworkInformation.PingException: An exception occurred during a Ping request. ---> System.ComponentModel.Win32Exception: The network location cannot be reached. For information about network troubleshooting, see Windows Help
+   at System.Net.NetworkInformation.Ping.InternalSend(IPAddress address, Byte[] buffer, Int32 timeout, PingOptions options, Boolean async)
+   at System.Net.NetworkInformation.Ping.SendAsync(IPAddress address, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   --- End of inner exception stack trace ---
+   at System.Net.NetworkInformation.Ping.SendAsync(IPAddress address, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   at System.Net.NetworkInformation.Ping.SendAsync(String hostNameOrAddress, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   at System.Net.NetworkInformation.Ping.SendAsync(String hostNameOrAddress, Object userToken)
+   at System.Net.NetworkInformation.Ping.<>c__DisplayClass56_0.<SendPingAsync>b__0(TaskCompletionSource`1 tcs)
+   at System.Net.NetworkInformation.Ping.SendPingAsyncCore(Action`1 sendAsync)
+   at System.Net.NetworkInformation.Ping.SendPingAsync(String hostNameOrAddress)
+   at STM_CanhBao.MayTinhControl.<checkIPWorker_DoWork>d__12.MoveNext() in E:\MyProjects\KhoQuanKhi_2024\KhoQuanKhi_Chien be\STM_CanhBao_Server\STM_CanhBao\MayTinhControl.cs:line 87
+2025-12-19 17:30:34.385 +07:00 [ERR] System.Net.NetworkInformation.PingException: An exception occurred during a Ping request. ---> System.ComponentModel.Win32Exception: The network location cannot be reached. For information about network troubleshooting, see Windows Help
+   at System.Net.NetworkInformation.Ping.InternalSend(IPAddress address, Byte[] buffer, Int32 timeout, PingOptions options, Boolean async)
+   at System.Net.NetworkInformation.Ping.SendAsync(IPAddress address, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   --- End of inner exception stack trace ---
+   at System.Net.NetworkInformation.Ping.SendAsync(IPAddress address, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   at System.Net.NetworkInformation.Ping.SendAsync(String hostNameOrAddress, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   at System.Net.NetworkInformation.Ping.SendAsync(String hostNameOrAddress, Object userToken)
+   at System.Net.NetworkInformation.Ping.<>c__DisplayClass56_0.<SendPingAsync>b__0(TaskCompletionSource`1 tcs)
+   at System.Net.NetworkInformation.Ping.SendPingAsyncCore(Action`1 sendAsync)
+   at System.Net.NetworkInformation.Ping.SendPingAsync(String hostNameOrAddress)
+   at STM_CanhBao.MayTinhControl.<checkIPWorker_DoWork>d__12.MoveNext() in E:\MyProjects\KhoQuanKhi_2024\KhoQuanKhi_Chien be\STM_CanhBao_Server\STM_CanhBao\MayTinhControl.cs:line 87
+2025-12-19 17:30:35.274 +07:00 [INF] tu adam loi ket noi 192.168.1.5
+2025-12-19 17:30:35.274 +07:00 [INF] tu adam loi ket noi 192.168.1.5
+2025-12-19 17:30:36.354 +07:00 [ERR] System.Net.NetworkInformation.PingException: An exception occurred during a Ping request. ---> System.ComponentModel.Win32Exception: The network location cannot be reached. For information about network troubleshooting, see Windows Help
+   at System.Net.NetworkInformation.Ping.InternalSend(IPAddress address, Byte[] buffer, Int32 timeout, PingOptions options, Boolean async)
+   at System.Net.NetworkInformation.Ping.SendAsync(IPAddress address, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   --- End of inner exception stack trace ---
+   at System.Net.NetworkInformation.Ping.SendAsync(IPAddress address, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   at System.Net.NetworkInformation.Ping.SendAsync(String hostNameOrAddress, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   at System.Net.NetworkInformation.Ping.SendAsync(String hostNameOrAddress, Object userToken)
+   at System.Net.NetworkInformation.Ping.<>c__DisplayClass56_0.<SendPingAsync>b__0(TaskCompletionSource`1 tcs)
+   at System.Net.NetworkInformation.Ping.SendPingAsyncCore(Action`1 sendAsync)
+   at System.Net.NetworkInformation.Ping.SendPingAsync(String hostNameOrAddress)
+   at STM_CanhBao.MayTinhControl.<checkIPWorker_DoWork>d__12.MoveNext() in E:\MyProjects\KhoQuanKhi_2024\KhoQuanKhi_Chien be\STM_CanhBao_Server\STM_CanhBao\MayTinhControl.cs:line 87
+2025-12-19 17:30:36.381 +07:00 [ERR] System.Net.NetworkInformation.PingException: An exception occurred during a Ping request. ---> System.ComponentModel.Win32Exception: The network location cannot be reached. For information about network troubleshooting, see Windows Help
+   at System.Net.NetworkInformation.Ping.InternalSend(IPAddress address, Byte[] buffer, Int32 timeout, PingOptions options, Boolean async)
+   at System.Net.NetworkInformation.Ping.SendAsync(IPAddress address, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   --- End of inner exception stack trace ---
+   at System.Net.NetworkInformation.Ping.SendAsync(IPAddress address, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   at System.Net.NetworkInformation.Ping.SendAsync(String hostNameOrAddress, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   at System.Net.NetworkInformation.Ping.SendAsync(String hostNameOrAddress, Object userToken)
+   at System.Net.NetworkInformation.Ping.<>c__DisplayClass56_0.<SendPingAsync>b__0(TaskCompletionSource`1 tcs)
+   at System.Net.NetworkInformation.Ping.SendPingAsyncCore(Action`1 sendAsync)
+   at System.Net.NetworkInformation.Ping.SendPingAsync(String hostNameOrAddress)
+   at STM_CanhBao.MayTinhControl.<checkIPWorker_DoWork>d__12.MoveNext() in E:\MyProjects\KhoQuanKhi_2024\KhoQuanKhi_Chien be\STM_CanhBao_Server\STM_CanhBao\MayTinhControl.cs:line 87
+2025-12-19 17:30:38.371 +07:00 [ERR] System.Net.NetworkInformation.PingException: An exception occurred during a Ping request. ---> System.ComponentModel.Win32Exception: The network location cannot be reached. For information about network troubleshooting, see Windows Help
+   at System.Net.NetworkInformation.Ping.InternalSend(IPAddress address, Byte[] buffer, Int32 timeout, PingOptions options, Boolean async)
+   at System.Net.NetworkInformation.Ping.SendAsync(IPAddress address, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   --- End of inner exception stack trace ---
+   at System.Net.NetworkInformation.Ping.SendAsync(IPAddress address, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   at System.Net.NetworkInformation.Ping.SendAsync(String hostNameOrAddress, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   at System.Net.NetworkInformation.Ping.SendAsync(String hostNameOrAddress, Object userToken)
+   at System.Net.NetworkInformation.Ping.<>c__DisplayClass56_0.<SendPingAsync>b__0(TaskCompletionSource`1 tcs)
+   at System.Net.NetworkInformation.Ping.SendPingAsyncCore(Action`1 sendAsync)
+   at System.Net.NetworkInformation.Ping.SendPingAsync(String hostNameOrAddress)
+   at STM_CanhBao.MayTinhControl.<checkIPWorker_DoWork>d__12.MoveNext() in E:\MyProjects\KhoQuanKhi_2024\KhoQuanKhi_Chien be\STM_CanhBao_Server\STM_CanhBao\MayTinhControl.cs:line 87
+2025-12-19 17:30:38.390 +07:00 [ERR] System.Net.NetworkInformation.PingException: An exception occurred during a Ping request. ---> System.ComponentModel.Win32Exception: The network location cannot be reached. For information about network troubleshooting, see Windows Help
+   at System.Net.NetworkInformation.Ping.InternalSend(IPAddress address, Byte[] buffer, Int32 timeout, PingOptions options, Boolean async)
+   at System.Net.NetworkInformation.Ping.SendAsync(IPAddress address, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   --- End of inner exception stack trace ---
+   at System.Net.NetworkInformation.Ping.SendAsync(IPAddress address, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   at System.Net.NetworkInformation.Ping.SendAsync(String hostNameOrAddress, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   at System.Net.NetworkInformation.Ping.SendAsync(String hostNameOrAddress, Object userToken)
+   at System.Net.NetworkInformation.Ping.<>c__DisplayClass56_0.<SendPingAsync>b__0(TaskCompletionSource`1 tcs)
+   at System.Net.NetworkInformation.Ping.SendPingAsyncCore(Action`1 sendAsync)
+   at System.Net.NetworkInformation.Ping.SendPingAsync(String hostNameOrAddress)
+   at STM_CanhBao.MayTinhControl.<checkIPWorker_DoWork>d__12.MoveNext() in E:\MyProjects\KhoQuanKhi_2024\KhoQuanKhi_Chien be\STM_CanhBao_Server\STM_CanhBao\MayTinhControl.cs:line 87
+2025-12-19 17:30:39.305 +07:00 [INF] tu adam loi ket noi 192.168.1.5
+2025-12-19 17:30:39.307 +07:00 [INF] tu adam loi ket noi 192.168.1.5
+2025-12-19 17:30:40.363 +07:00 [ERR] System.Net.NetworkInformation.PingException: An exception occurred during a Ping request. ---> System.ComponentModel.Win32Exception: The network location cannot be reached. For information about network troubleshooting, see Windows Help
+   at System.Net.NetworkInformation.Ping.InternalSend(IPAddress address, Byte[] buffer, Int32 timeout, PingOptions options, Boolean async)
+   at System.Net.NetworkInformation.Ping.SendAsync(IPAddress address, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   --- End of inner exception stack trace ---
+   at System.Net.NetworkInformation.Ping.SendAsync(IPAddress address, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   at System.Net.NetworkInformation.Ping.SendAsync(String hostNameOrAddress, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   at System.Net.NetworkInformation.Ping.SendAsync(String hostNameOrAddress, Object userToken)
+   at System.Net.NetworkInformation.Ping.<>c__DisplayClass56_0.<SendPingAsync>b__0(TaskCompletionSource`1 tcs)
+   at System.Net.NetworkInformation.Ping.SendPingAsyncCore(Action`1 sendAsync)
+   at System.Net.NetworkInformation.Ping.SendPingAsync(String hostNameOrAddress)
+   at STM_CanhBao.MayTinhControl.<checkIPWorker_DoWork>d__12.MoveNext() in E:\MyProjects\KhoQuanKhi_2024\KhoQuanKhi_Chien be\STM_CanhBao_Server\STM_CanhBao\MayTinhControl.cs:line 87
+2025-12-19 17:30:40.407 +07:00 [ERR] System.Net.NetworkInformation.PingException: An exception occurred during a Ping request. ---> System.ComponentModel.Win32Exception: The network location cannot be reached. For information about network troubleshooting, see Windows Help
+   at System.Net.NetworkInformation.Ping.InternalSend(IPAddress address, Byte[] buffer, Int32 timeout, PingOptions options, Boolean async)
+   at System.Net.NetworkInformation.Ping.SendAsync(IPAddress address, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   --- End of inner exception stack trace ---
+   at System.Net.NetworkInformation.Ping.SendAsync(IPAddress address, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   at System.Net.NetworkInformation.Ping.SendAsync(String hostNameOrAddress, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   at System.Net.NetworkInformation.Ping.SendAsync(String hostNameOrAddress, Object userToken)
+   at System.Net.NetworkInformation.Ping.<>c__DisplayClass56_0.<SendPingAsync>b__0(TaskCompletionSource`1 tcs)
+   at System.Net.NetworkInformation.Ping.SendPingAsyncCore(Action`1 sendAsync)
+   at System.Net.NetworkInformation.Ping.SendPingAsync(String hostNameOrAddress)
+   at STM_CanhBao.MayTinhControl.<checkIPWorker_DoWork>d__12.MoveNext() in E:\MyProjects\KhoQuanKhi_2024\KhoQuanKhi_Chien be\STM_CanhBao_Server\STM_CanhBao\MayTinhControl.cs:line 87
+2025-12-19 17:30:42.373 +07:00 [ERR] System.Net.NetworkInformation.PingException: An exception occurred during a Ping request. ---> System.ComponentModel.Win32Exception: The network location cannot be reached. For information about network troubleshooting, see Windows Help
+   at System.Net.NetworkInformation.Ping.InternalSend(IPAddress address, Byte[] buffer, Int32 timeout, PingOptions options, Boolean async)
+   at System.Net.NetworkInformation.Ping.SendAsync(IPAddress address, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   --- End of inner exception stack trace ---
+   at System.Net.NetworkInformation.Ping.SendAsync(IPAddress address, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   at System.Net.NetworkInformation.Ping.SendAsync(String hostNameOrAddress, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   at System.Net.NetworkInformation.Ping.SendAsync(String hostNameOrAddress, Object userToken)
+   at System.Net.NetworkInformation.Ping.<>c__DisplayClass56_0.<SendPingAsync>b__0(TaskCompletionSource`1 tcs)
+   at System.Net.NetworkInformation.Ping.SendPingAsyncCore(Action`1 sendAsync)
+   at System.Net.NetworkInformation.Ping.SendPingAsync(String hostNameOrAddress)
+   at STM_CanhBao.MayTinhControl.<checkIPWorker_DoWork>d__12.MoveNext() in E:\MyProjects\KhoQuanKhi_2024\KhoQuanKhi_Chien be\STM_CanhBao_Server\STM_CanhBao\MayTinhControl.cs:line 87
+2025-12-19 17:30:42.396 +07:00 [ERR] System.Net.NetworkInformation.PingException: An exception occurred during a Ping request. ---> System.ComponentModel.Win32Exception: The network location cannot be reached. For information about network troubleshooting, see Windows Help
+   at System.Net.NetworkInformation.Ping.InternalSend(IPAddress address, Byte[] buffer, Int32 timeout, PingOptions options, Boolean async)
+   at System.Net.NetworkInformation.Ping.SendAsync(IPAddress address, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   --- End of inner exception stack trace ---
+   at System.Net.NetworkInformation.Ping.SendAsync(IPAddress address, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   at System.Net.NetworkInformation.Ping.SendAsync(String hostNameOrAddress, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   at System.Net.NetworkInformation.Ping.SendAsync(String hostNameOrAddress, Object userToken)
+   at System.Net.NetworkInformation.Ping.<>c__DisplayClass56_0.<SendPingAsync>b__0(TaskCompletionSource`1 tcs)
+   at System.Net.NetworkInformation.Ping.SendPingAsyncCore(Action`1 sendAsync)
+   at System.Net.NetworkInformation.Ping.SendPingAsync(String hostNameOrAddress)
+   at STM_CanhBao.MayTinhControl.<checkIPWorker_DoWork>d__12.MoveNext() in E:\MyProjects\KhoQuanKhi_2024\KhoQuanKhi_Chien be\STM_CanhBao_Server\STM_CanhBao\MayTinhControl.cs:line 87
+2025-12-19 17:30:43.305 +07:00 [INF] tu adam loi ket noi 192.168.1.5
+2025-12-19 17:30:43.306 +07:00 [INF] tu adam loi ket noi 192.168.1.5
+2025-12-19 17:30:44.392 +07:00 [ERR] System.Net.NetworkInformation.PingException: An exception occurred during a Ping request. ---> System.ComponentModel.Win32Exception: The network location cannot be reached. For information about network troubleshooting, see Windows Help
+   at System.Net.NetworkInformation.Ping.InternalSend(IPAddress address, Byte[] buffer, Int32 timeout, PingOptions options, Boolean async)
+   at System.Net.NetworkInformation.Ping.SendAsync(IPAddress address, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   --- End of inner exception stack trace ---
+   at System.Net.NetworkInformation.Ping.SendAsync(IPAddress address, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   at System.Net.NetworkInformation.Ping.SendAsync(String hostNameOrAddress, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   at System.Net.NetworkInformation.Ping.SendAsync(String hostNameOrAddress, Object userToken)
+   at System.Net.NetworkInformation.Ping.<>c__DisplayClass56_0.<SendPingAsync>b__0(TaskCompletionSource`1 tcs)
+   at System.Net.NetworkInformation.Ping.SendPingAsyncCore(Action`1 sendAsync)
+   at System.Net.NetworkInformation.Ping.SendPingAsync(String hostNameOrAddress)
+   at STM_CanhBao.MayTinhControl.<checkIPWorker_DoWork>d__12.MoveNext() in E:\MyProjects\KhoQuanKhi_2024\KhoQuanKhi_Chien be\STM_CanhBao_Server\STM_CanhBao\MayTinhControl.cs:line 87
+2025-12-19 17:30:44.404 +07:00 [ERR] System.Net.NetworkInformation.PingException: An exception occurred during a Ping request. ---> System.ComponentModel.Win32Exception: The network location cannot be reached. For information about network troubleshooting, see Windows Help
+   at System.Net.NetworkInformation.Ping.InternalSend(IPAddress address, Byte[] buffer, Int32 timeout, PingOptions options, Boolean async)
+   at System.Net.NetworkInformation.Ping.SendAsync(IPAddress address, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   --- End of inner exception stack trace ---
+   at System.Net.NetworkInformation.Ping.SendAsync(IPAddress address, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   at System.Net.NetworkInformation.Ping.SendAsync(String hostNameOrAddress, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   at System.Net.NetworkInformation.Ping.SendAsync(String hostNameOrAddress, Object userToken)
+   at System.Net.NetworkInformation.Ping.<>c__DisplayClass56_0.<SendPingAsync>b__0(TaskCompletionSource`1 tcs)
+   at System.Net.NetworkInformation.Ping.SendPingAsyncCore(Action`1 sendAsync)
+   at System.Net.NetworkInformation.Ping.SendPingAsync(String hostNameOrAddress)
+   at STM_CanhBao.MayTinhControl.<checkIPWorker_DoWork>d__12.MoveNext() in E:\MyProjects\KhoQuanKhi_2024\KhoQuanKhi_Chien be\STM_CanhBao_Server\STM_CanhBao\MayTinhControl.cs:line 87
+2025-12-19 17:30:46.398 +07:00 [ERR] System.Net.NetworkInformation.PingException: An exception occurred during a Ping request. ---> System.ComponentModel.Win32Exception: The network location cannot be reached. For information about network troubleshooting, see Windows Help
+   at System.Net.NetworkInformation.Ping.InternalSend(IPAddress address, Byte[] buffer, Int32 timeout, PingOptions options, Boolean async)
+   at System.Net.NetworkInformation.Ping.SendAsync(IPAddress address, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   --- End of inner exception stack trace ---
+   at System.Net.NetworkInformation.Ping.SendAsync(IPAddress address, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   at System.Net.NetworkInformation.Ping.SendAsync(String hostNameOrAddress, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   at System.Net.NetworkInformation.Ping.SendAsync(String hostNameOrAddress, Object userToken)
+   at System.Net.NetworkInformation.Ping.<>c__DisplayClass56_0.<SendPingAsync>b__0(TaskCompletionSource`1 tcs)
+   at System.Net.NetworkInformation.Ping.SendPingAsyncCore(Action`1 sendAsync)
+   at System.Net.NetworkInformation.Ping.SendPingAsync(String hostNameOrAddress)
+   at STM_CanhBao.MayTinhControl.<checkIPWorker_DoWork>d__12.MoveNext() in E:\MyProjects\KhoQuanKhi_2024\KhoQuanKhi_Chien be\STM_CanhBao_Server\STM_CanhBao\MayTinhControl.cs:line 87
+2025-12-19 17:30:46.398 +07:00 [ERR] System.Net.NetworkInformation.PingException: An exception occurred during a Ping request. ---> System.ComponentModel.Win32Exception: The network location cannot be reached. For information about network troubleshooting, see Windows Help
+   at System.Net.NetworkInformation.Ping.InternalSend(IPAddress address, Byte[] buffer, Int32 timeout, PingOptions options, Boolean async)
+   at System.Net.NetworkInformation.Ping.SendAsync(IPAddress address, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   --- End of inner exception stack trace ---
+   at System.Net.NetworkInformation.Ping.SendAsync(IPAddress address, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   at System.Net.NetworkInformation.Ping.SendAsync(String hostNameOrAddress, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   at System.Net.NetworkInformation.Ping.SendAsync(String hostNameOrAddress, Object userToken)
+   at System.Net.NetworkInformation.Ping.<>c__DisplayClass56_0.<SendPingAsync>b__0(TaskCompletionSource`1 tcs)
+   at System.Net.NetworkInformation.Ping.SendPingAsyncCore(Action`1 sendAsync)
+   at System.Net.NetworkInformation.Ping.SendPingAsync(String hostNameOrAddress)
+   at STM_CanhBao.MayTinhControl.<checkIPWorker_DoWork>d__12.MoveNext() in E:\MyProjects\KhoQuanKhi_2024\KhoQuanKhi_Chien be\STM_CanhBao_Server\STM_CanhBao\MayTinhControl.cs:line 87
+2025-12-19 17:30:47.337 +07:00 [INF] tu adam loi ket noi 192.168.1.5
+2025-12-19 17:30:47.339 +07:00 [INF] tu adam loi ket noi 192.168.1.5
+2025-12-19 17:30:48.407 +07:00 [ERR] System.Net.NetworkInformation.PingException: An exception occurred during a Ping request. ---> System.ComponentModel.Win32Exception: The network location cannot be reached. For information about network troubleshooting, see Windows Help
+   at System.Net.NetworkInformation.Ping.InternalSend(IPAddress address, Byte[] buffer, Int32 timeout, PingOptions options, Boolean async)
+   at System.Net.NetworkInformation.Ping.SendAsync(IPAddress address, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   --- End of inner exception stack trace ---
+   at System.Net.NetworkInformation.Ping.SendAsync(IPAddress address, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   at System.Net.NetworkInformation.Ping.SendAsync(String hostNameOrAddress, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   at System.Net.NetworkInformation.Ping.SendAsync(String hostNameOrAddress, Object userToken)
+   at System.Net.NetworkInformation.Ping.<>c__DisplayClass56_0.<SendPingAsync>b__0(TaskCompletionSource`1 tcs)
+   at System.Net.NetworkInformation.Ping.SendPingAsyncCore(Action`1 sendAsync)
+   at System.Net.NetworkInformation.Ping.SendPingAsync(String hostNameOrAddress)
+   at STM_CanhBao.MayTinhControl.<checkIPWorker_DoWork>d__12.MoveNext() in E:\MyProjects\KhoQuanKhi_2024\KhoQuanKhi_Chien be\STM_CanhBao_Server\STM_CanhBao\MayTinhControl.cs:line 87
+2025-12-19 17:30:48.411 +07:00 [ERR] System.Net.NetworkInformation.PingException: An exception occurred during a Ping request. ---> System.ComponentModel.Win32Exception: The network location cannot be reached. For information about network troubleshooting, see Windows Help
+   at System.Net.NetworkInformation.Ping.InternalSend(IPAddress address, Byte[] buffer, Int32 timeout, PingOptions options, Boolean async)
+   at System.Net.NetworkInformation.Ping.SendAsync(IPAddress address, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   --- End of inner exception stack trace ---
+   at System.Net.NetworkInformation.Ping.SendAsync(IPAddress address, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   at System.Net.NetworkInformation.Ping.SendAsync(String hostNameOrAddress, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   at System.Net.NetworkInformation.Ping.SendAsync(String hostNameOrAddress, Object userToken)
+   at System.Net.NetworkInformation.Ping.<>c__DisplayClass56_0.<SendPingAsync>b__0(TaskCompletionSource`1 tcs)
+   at System.Net.NetworkInformation.Ping.SendPingAsyncCore(Action`1 sendAsync)
+   at System.Net.NetworkInformation.Ping.SendPingAsync(String hostNameOrAddress)
+   at STM_CanhBao.MayTinhControl.<checkIPWorker_DoWork>d__12.MoveNext() in E:\MyProjects\KhoQuanKhi_2024\KhoQuanKhi_Chien be\STM_CanhBao_Server\STM_CanhBao\MayTinhControl.cs:line 87
+2025-12-19 17:30:50.413 +07:00 [ERR] System.Net.NetworkInformation.PingException: An exception occurred during a Ping request. ---> System.ComponentModel.Win32Exception: The network location cannot be reached. For information about network troubleshooting, see Windows Help
+   at System.Net.NetworkInformation.Ping.InternalSend(IPAddress address, Byte[] buffer, Int32 timeout, PingOptions options, Boolean async)
+   at System.Net.NetworkInformation.Ping.SendAsync(IPAddress address, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   --- End of inner exception stack trace ---
+   at System.Net.NetworkInformation.Ping.SendAsync(IPAddress address, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   at System.Net.NetworkInformation.Ping.SendAsync(String hostNameOrAddress, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   at System.Net.NetworkInformation.Ping.SendAsync(String hostNameOrAddress, Object userToken)
+   at System.Net.NetworkInformation.Ping.<>c__DisplayClass56_0.<SendPingAsync>b__0(TaskCompletionSource`1 tcs)
+   at System.Net.NetworkInformation.Ping.SendPingAsyncCore(Action`1 sendAsync)
+   at System.Net.NetworkInformation.Ping.SendPingAsync(String hostNameOrAddress)
+   at STM_CanhBao.MayTinhControl.<checkIPWorker_DoWork>d__12.MoveNext() in E:\MyProjects\KhoQuanKhi_2024\KhoQuanKhi_Chien be\STM_CanhBao_Server\STM_CanhBao\MayTinhControl.cs:line 87
+2025-12-19 17:30:50.414 +07:00 [ERR] System.Net.NetworkInformation.PingException: An exception occurred during a Ping request. ---> System.ComponentModel.Win32Exception: The network location cannot be reached. For information about network troubleshooting, see Windows Help
+   at System.Net.NetworkInformation.Ping.InternalSend(IPAddress address, Byte[] buffer, Int32 timeout, PingOptions options, Boolean async)
+   at System.Net.NetworkInformation.Ping.SendAsync(IPAddress address, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   --- End of inner exception stack trace ---
+   at System.Net.NetworkInformation.Ping.SendAsync(IPAddress address, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   at System.Net.NetworkInformation.Ping.SendAsync(String hostNameOrAddress, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   at System.Net.NetworkInformation.Ping.SendAsync(String hostNameOrAddress, Object userToken)
+   at System.Net.NetworkInformation.Ping.<>c__DisplayClass56_0.<SendPingAsync>b__0(TaskCompletionSource`1 tcs)
+   at System.Net.NetworkInformation.Ping.SendPingAsyncCore(Action`1 sendAsync)
+   at System.Net.NetworkInformation.Ping.SendPingAsync(String hostNameOrAddress)
+   at STM_CanhBao.MayTinhControl.<checkIPWorker_DoWork>d__12.MoveNext() in E:\MyProjects\KhoQuanKhi_2024\KhoQuanKhi_Chien be\STM_CanhBao_Server\STM_CanhBao\MayTinhControl.cs:line 87
+2025-12-19 17:30:51.337 +07:00 [INF] tu adam loi ket noi 192.168.1.5
+2025-12-19 17:30:51.337 +07:00 [INF] tu adam loi ket noi 192.168.1.5
+2025-12-19 17:30:52.443 +07:00 [ERR] System.Net.NetworkInformation.PingException: An exception occurred during a Ping request. ---> System.ComponentModel.Win32Exception: The network location cannot be reached. For information about network troubleshooting, see Windows Help
+   at System.Net.NetworkInformation.Ping.InternalSend(IPAddress address, Byte[] buffer, Int32 timeout, PingOptions options, Boolean async)
+   at System.Net.NetworkInformation.Ping.SendAsync(IPAddress address, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   --- End of inner exception stack trace ---
+   at System.Net.NetworkInformation.Ping.SendAsync(IPAddress address, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   at System.Net.NetworkInformation.Ping.SendAsync(String hostNameOrAddress, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   at System.Net.NetworkInformation.Ping.SendAsync(String hostNameOrAddress, Object userToken)
+   at System.Net.NetworkInformation.Ping.<>c__DisplayClass56_0.<SendPingAsync>b__0(TaskCompletionSource`1 tcs)
+   at System.Net.NetworkInformation.Ping.SendPingAsyncCore(Action`1 sendAsync)
+   at System.Net.NetworkInformation.Ping.SendPingAsync(String hostNameOrAddress)
+   at STM_CanhBao.MayTinhControl.<checkIPWorker_DoWork>d__12.MoveNext() in E:\MyProjects\KhoQuanKhi_2024\KhoQuanKhi_Chien be\STM_CanhBao_Server\STM_CanhBao\MayTinhControl.cs:line 87
+2025-12-19 17:30:52.443 +07:00 [ERR] System.Net.NetworkInformation.PingException: An exception occurred during a Ping request. ---> System.ComponentModel.Win32Exception: The network location cannot be reached. For information about network troubleshooting, see Windows Help
+   at System.Net.NetworkInformation.Ping.InternalSend(IPAddress address, Byte[] buffer, Int32 timeout, PingOptions options, Boolean async)
+   at System.Net.NetworkInformation.Ping.SendAsync(IPAddress address, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   --- End of inner exception stack trace ---
+   at System.Net.NetworkInformation.Ping.SendAsync(IPAddress address, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   at System.Net.NetworkInformation.Ping.SendAsync(String hostNameOrAddress, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   at System.Net.NetworkInformation.Ping.SendAsync(String hostNameOrAddress, Object userToken)
+   at System.Net.NetworkInformation.Ping.<>c__DisplayClass56_0.<SendPingAsync>b__0(TaskCompletionSource`1 tcs)
+   at System.Net.NetworkInformation.Ping.SendPingAsyncCore(Action`1 sendAsync)
+   at System.Net.NetworkInformation.Ping.SendPingAsync(String hostNameOrAddress)
+   at STM_CanhBao.MayTinhControl.<checkIPWorker_DoWork>d__12.MoveNext() in E:\MyProjects\KhoQuanKhi_2024\KhoQuanKhi_Chien be\STM_CanhBao_Server\STM_CanhBao\MayTinhControl.cs:line 87
+2025-12-19 17:30:54.432 +07:00 [ERR] System.Net.NetworkInformation.PingException: An exception occurred during a Ping request. ---> System.ComponentModel.Win32Exception: The network location cannot be reached. For information about network troubleshooting, see Windows Help
+   at System.Net.NetworkInformation.Ping.InternalSend(IPAddress address, Byte[] buffer, Int32 timeout, PingOptions options, Boolean async)
+   at System.Net.NetworkInformation.Ping.SendAsync(IPAddress address, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   --- End of inner exception stack trace ---
+   at System.Net.NetworkInformation.Ping.SendAsync(IPAddress address, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   at System.Net.NetworkInformation.Ping.SendAsync(String hostNameOrAddress, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   at System.Net.NetworkInformation.Ping.SendAsync(String hostNameOrAddress, Object userToken)
+   at System.Net.NetworkInformation.Ping.<>c__DisplayClass56_0.<SendPingAsync>b__0(TaskCompletionSource`1 tcs)
+   at System.Net.NetworkInformation.Ping.SendPingAsyncCore(Action`1 sendAsync)
+   at System.Net.NetworkInformation.Ping.SendPingAsync(String hostNameOrAddress)
+   at STM_CanhBao.MayTinhControl.<checkIPWorker_DoWork>d__12.MoveNext() in E:\MyProjects\KhoQuanKhi_2024\KhoQuanKhi_Chien be\STM_CanhBao_Server\STM_CanhBao\MayTinhControl.cs:line 87
+2025-12-19 17:30:54.433 +07:00 [ERR] System.Net.NetworkInformation.PingException: An exception occurred during a Ping request. ---> System.ComponentModel.Win32Exception: The network location cannot be reached. For information about network troubleshooting, see Windows Help
+   at System.Net.NetworkInformation.Ping.InternalSend(IPAddress address, Byte[] buffer, Int32 timeout, PingOptions options, Boolean async)
+   at System.Net.NetworkInformation.Ping.SendAsync(IPAddress address, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   --- End of inner exception stack trace ---
+   at System.Net.NetworkInformation.Ping.SendAsync(IPAddress address, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   at System.Net.NetworkInformation.Ping.SendAsync(String hostNameOrAddress, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   at System.Net.NetworkInformation.Ping.SendAsync(String hostNameOrAddress, Object userToken)
+   at System.Net.NetworkInformation.Ping.<>c__DisplayClass56_0.<SendPingAsync>b__0(TaskCompletionSource`1 tcs)
+   at System.Net.NetworkInformation.Ping.SendPingAsyncCore(Action`1 sendAsync)
+   at System.Net.NetworkInformation.Ping.SendPingAsync(String hostNameOrAddress)
+   at STM_CanhBao.MayTinhControl.<checkIPWorker_DoWork>d__12.MoveNext() in E:\MyProjects\KhoQuanKhi_2024\KhoQuanKhi_Chien be\STM_CanhBao_Server\STM_CanhBao\MayTinhControl.cs:line 87
+2025-12-19 17:30:55.375 +07:00 [INF] tu adam loi ket noi 192.168.1.5
+2025-12-19 17:30:55.376 +07:00 [INF] tu adam loi ket noi 192.168.1.5
+2025-12-19 17:30:56.444 +07:00 [ERR] System.Net.NetworkInformation.PingException: An exception occurred during a Ping request. ---> System.ComponentModel.Win32Exception: The network location cannot be reached. For information about network troubleshooting, see Windows Help
+   at System.Net.NetworkInformation.Ping.InternalSend(IPAddress address, Byte[] buffer, Int32 timeout, PingOptions options, Boolean async)
+   at System.Net.NetworkInformation.Ping.SendAsync(IPAddress address, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   --- End of inner exception stack trace ---
+   at System.Net.NetworkInformation.Ping.SendAsync(IPAddress address, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   at System.Net.NetworkInformation.Ping.SendAsync(String hostNameOrAddress, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   at System.Net.NetworkInformation.Ping.SendAsync(String hostNameOrAddress, Object userToken)
+   at System.Net.NetworkInformation.Ping.<>c__DisplayClass56_0.<SendPingAsync>b__0(TaskCompletionSource`1 tcs)
+   at System.Net.NetworkInformation.Ping.SendPingAsyncCore(Action`1 sendAsync)
+   at System.Net.NetworkInformation.Ping.SendPingAsync(String hostNameOrAddress)
+   at STM_CanhBao.MayTinhControl.<checkIPWorker_DoWork>d__12.MoveNext() in E:\MyProjects\KhoQuanKhi_2024\KhoQuanKhi_Chien be\STM_CanhBao_Server\STM_CanhBao\MayTinhControl.cs:line 87
+2025-12-19 17:30:56.445 +07:00 [ERR] System.Net.NetworkInformation.PingException: An exception occurred during a Ping request. ---> System.ComponentModel.Win32Exception: The network location cannot be reached. For information about network troubleshooting, see Windows Help
+   at System.Net.NetworkInformation.Ping.InternalSend(IPAddress address, Byte[] buffer, Int32 timeout, PingOptions options, Boolean async)
+   at System.Net.NetworkInformation.Ping.SendAsync(IPAddress address, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   --- End of inner exception stack trace ---
+   at System.Net.NetworkInformation.Ping.SendAsync(IPAddress address, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   at System.Net.NetworkInformation.Ping.SendAsync(String hostNameOrAddress, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   at System.Net.NetworkInformation.Ping.SendAsync(String hostNameOrAddress, Object userToken)
+   at System.Net.NetworkInformation.Ping.<>c__DisplayClass56_0.<SendPingAsync>b__0(TaskCompletionSource`1 tcs)
+   at System.Net.NetworkInformation.Ping.SendPingAsyncCore(Action`1 sendAsync)
+   at System.Net.NetworkInformation.Ping.SendPingAsync(String hostNameOrAddress)
+   at STM_CanhBao.MayTinhControl.<checkIPWorker_DoWork>d__12.MoveNext() in E:\MyProjects\KhoQuanKhi_2024\KhoQuanKhi_Chien be\STM_CanhBao_Server\STM_CanhBao\MayTinhControl.cs:line 87
+2025-12-19 17:30:58.434 +07:00 [ERR] System.Net.NetworkInformation.PingException: An exception occurred during a Ping request. ---> System.ComponentModel.Win32Exception: The network location cannot be reached. For information about network troubleshooting, see Windows Help
+   at System.Net.NetworkInformation.Ping.InternalSend(IPAddress address, Byte[] buffer, Int32 timeout, PingOptions options, Boolean async)
+   at System.Net.NetworkInformation.Ping.SendAsync(IPAddress address, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   --- End of inner exception stack trace ---
+   at System.Net.NetworkInformation.Ping.SendAsync(IPAddress address, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   at System.Net.NetworkInformation.Ping.SendAsync(String hostNameOrAddress, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   at System.Net.NetworkInformation.Ping.SendAsync(String hostNameOrAddress, Object userToken)
+   at System.Net.NetworkInformation.Ping.<>c__DisplayClass56_0.<SendPingAsync>b__0(TaskCompletionSource`1 tcs)
+   at System.Net.NetworkInformation.Ping.SendPingAsyncCore(Action`1 sendAsync)
+   at System.Net.NetworkInformation.Ping.SendPingAsync(String hostNameOrAddress)
+   at STM_CanhBao.MayTinhControl.<checkIPWorker_DoWork>d__12.MoveNext() in E:\MyProjects\KhoQuanKhi_2024\KhoQuanKhi_Chien be\STM_CanhBao_Server\STM_CanhBao\MayTinhControl.cs:line 87
+2025-12-19 17:30:58.437 +07:00 [ERR] System.Net.NetworkInformation.PingException: An exception occurred during a Ping request. ---> System.ComponentModel.Win32Exception: The network location cannot be reached. For information about network troubleshooting, see Windows Help
+   at System.Net.NetworkInformation.Ping.InternalSend(IPAddress address, Byte[] buffer, Int32 timeout, PingOptions options, Boolean async)
+   at System.Net.NetworkInformation.Ping.SendAsync(IPAddress address, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   --- End of inner exception stack trace ---
+   at System.Net.NetworkInformation.Ping.SendAsync(IPAddress address, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   at System.Net.NetworkInformation.Ping.SendAsync(String hostNameOrAddress, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   at System.Net.NetworkInformation.Ping.SendAsync(String hostNameOrAddress, Object userToken)
+   at System.Net.NetworkInformation.Ping.<>c__DisplayClass56_0.<SendPingAsync>b__0(TaskCompletionSource`1 tcs)
+   at System.Net.NetworkInformation.Ping.SendPingAsyncCore(Action`1 sendAsync)
+   at System.Net.NetworkInformation.Ping.SendPingAsync(String hostNameOrAddress)
+   at STM_CanhBao.MayTinhControl.<checkIPWorker_DoWork>d__12.MoveNext() in E:\MyProjects\KhoQuanKhi_2024\KhoQuanKhi_Chien be\STM_CanhBao_Server\STM_CanhBao\MayTinhControl.cs:line 87
+2025-12-19 17:30:59.472 +07:00 [INF] tu adam loi ket noi 192.168.1.5
+2025-12-19 17:30:59.472 +07:00 [INF] tu adam loi ket noi 192.168.1.5
+2025-12-19 17:31:00.439 +07:00 [ERR] System.Net.NetworkInformation.PingException: An exception occurred during a Ping request. ---> System.ComponentModel.Win32Exception: The network location cannot be reached. For information about network troubleshooting, see Windows Help
+   at System.Net.NetworkInformation.Ping.InternalSend(IPAddress address, Byte[] buffer, Int32 timeout, PingOptions options, Boolean async)
+   at System.Net.NetworkInformation.Ping.SendAsync(IPAddress address, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   --- End of inner exception stack trace ---
+   at System.Net.NetworkInformation.Ping.SendAsync(IPAddress address, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   at System.Net.NetworkInformation.Ping.SendAsync(String hostNameOrAddress, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   at System.Net.NetworkInformation.Ping.SendAsync(String hostNameOrAddress, Object userToken)
+   at System.Net.NetworkInformation.Ping.<>c__DisplayClass56_0.<SendPingAsync>b__0(TaskCompletionSource`1 tcs)
+   at System.Net.NetworkInformation.Ping.SendPingAsyncCore(Action`1 sendAsync)
+   at System.Net.NetworkInformation.Ping.SendPingAsync(String hostNameOrAddress)
+   at STM_CanhBao.MayTinhControl.<checkIPWorker_DoWork>d__12.MoveNext() in E:\MyProjects\KhoQuanKhi_2024\KhoQuanKhi_Chien be\STM_CanhBao_Server\STM_CanhBao\MayTinhControl.cs:line 87
+2025-12-19 17:31:00.440 +07:00 [ERR] System.Net.NetworkInformation.PingException: An exception occurred during a Ping request. ---> System.ComponentModel.Win32Exception: The network location cannot be reached. For information about network troubleshooting, see Windows Help
+   at System.Net.NetworkInformation.Ping.InternalSend(IPAddress address, Byte[] buffer, Int32 timeout, PingOptions options, Boolean async)
+   at System.Net.NetworkInformation.Ping.SendAsync(IPAddress address, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   --- End of inner exception stack trace ---
+   at System.Net.NetworkInformation.Ping.SendAsync(IPAddress address, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   at System.Net.NetworkInformation.Ping.SendAsync(String hostNameOrAddress, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   at System.Net.NetworkInformation.Ping.SendAsync(String hostNameOrAddress, Object userToken)
+   at System.Net.NetworkInformation.Ping.<>c__DisplayClass56_0.<SendPingAsync>b__0(TaskCompletionSource`1 tcs)
+   at System.Net.NetworkInformation.Ping.SendPingAsyncCore(Action`1 sendAsync)
+   at System.Net.NetworkInformation.Ping.SendPingAsync(String hostNameOrAddress)
+   at STM_CanhBao.MayTinhControl.<checkIPWorker_DoWork>d__12.MoveNext() in E:\MyProjects\KhoQuanKhi_2024\KhoQuanKhi_Chien be\STM_CanhBao_Server\STM_CanhBao\MayTinhControl.cs:line 87
+2025-12-19 17:31:02.444 +07:00 [ERR] System.Net.NetworkInformation.PingException: An exception occurred during a Ping request. ---> System.ComponentModel.Win32Exception: The network location cannot be reached. For information about network troubleshooting, see Windows Help
+   at System.Net.NetworkInformation.Ping.InternalSend(IPAddress address, Byte[] buffer, Int32 timeout, PingOptions options, Boolean async)
+   at System.Net.NetworkInformation.Ping.SendAsync(IPAddress address, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   --- End of inner exception stack trace ---
+   at System.Net.NetworkInformation.Ping.SendAsync(IPAddress address, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   at System.Net.NetworkInformation.Ping.SendAsync(String hostNameOrAddress, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   at System.Net.NetworkInformation.Ping.SendAsync(String hostNameOrAddress, Object userToken)
+   at System.Net.NetworkInformation.Ping.<>c__DisplayClass56_0.<SendPingAsync>b__0(TaskCompletionSource`1 tcs)
+   at System.Net.NetworkInformation.Ping.SendPingAsyncCore(Action`1 sendAsync)
+   at System.Net.NetworkInformation.Ping.SendPingAsync(String hostNameOrAddress)
+   at STM_CanhBao.MayTinhControl.<checkIPWorker_DoWork>d__12.MoveNext() in E:\MyProjects\KhoQuanKhi_2024\KhoQuanKhi_Chien be\STM_CanhBao_Server\STM_CanhBao\MayTinhControl.cs:line 87
+2025-12-19 17:31:02.445 +07:00 [ERR] System.Net.NetworkInformation.PingException: An exception occurred during a Ping request. ---> System.ComponentModel.Win32Exception: The network location cannot be reached. For information about network troubleshooting, see Windows Help
+   at System.Net.NetworkInformation.Ping.InternalSend(IPAddress address, Byte[] buffer, Int32 timeout, PingOptions options, Boolean async)
+   at System.Net.NetworkInformation.Ping.SendAsync(IPAddress address, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   --- End of inner exception stack trace ---
+   at System.Net.NetworkInformation.Ping.SendAsync(IPAddress address, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   at System.Net.NetworkInformation.Ping.SendAsync(String hostNameOrAddress, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   at System.Net.NetworkInformation.Ping.SendAsync(String hostNameOrAddress, Object userToken)
+   at System.Net.NetworkInformation.Ping.<>c__DisplayClass56_0.<SendPingAsync>b__0(TaskCompletionSource`1 tcs)
+   at System.Net.NetworkInformation.Ping.SendPingAsyncCore(Action`1 sendAsync)
+   at System.Net.NetworkInformation.Ping.SendPingAsync(String hostNameOrAddress)
+   at STM_CanhBao.MayTinhControl.<checkIPWorker_DoWork>d__12.MoveNext() in E:\MyProjects\KhoQuanKhi_2024\KhoQuanKhi_Chien be\STM_CanhBao_Server\STM_CanhBao\MayTinhControl.cs:line 87
+2025-12-19 17:31:03.369 +07:00 [INF] tu adam loi ket noi 192.168.1.5
+2025-12-19 17:31:03.370 +07:00 [INF] tu adam loi ket noi 192.168.1.5
+2025-12-19 17:31:04.434 +07:00 [ERR] System.Net.NetworkInformation.PingException: An exception occurred during a Ping request. ---> System.ComponentModel.Win32Exception: The network location cannot be reached. For information about network troubleshooting, see Windows Help
+   at System.Net.NetworkInformation.Ping.InternalSend(IPAddress address, Byte[] buffer, Int32 timeout, PingOptions options, Boolean async)
+   at System.Net.NetworkInformation.Ping.SendAsync(IPAddress address, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   --- End of inner exception stack trace ---
+   at System.Net.NetworkInformation.Ping.SendAsync(IPAddress address, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   at System.Net.NetworkInformation.Ping.SendAsync(String hostNameOrAddress, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   at System.Net.NetworkInformation.Ping.SendAsync(String hostNameOrAddress, Object userToken)
+   at System.Net.NetworkInformation.Ping.<>c__DisplayClass56_0.<SendPingAsync>b__0(TaskCompletionSource`1 tcs)
+   at System.Net.NetworkInformation.Ping.SendPingAsyncCore(Action`1 sendAsync)
+   at System.Net.NetworkInformation.Ping.SendPingAsync(String hostNameOrAddress)
+   at STM_CanhBao.MayTinhControl.<checkIPWorker_DoWork>d__12.MoveNext() in E:\MyProjects\KhoQuanKhi_2024\KhoQuanKhi_Chien be\STM_CanhBao_Server\STM_CanhBao\MayTinhControl.cs:line 87
+2025-12-19 17:31:04.434 +07:00 [ERR] System.Net.NetworkInformation.PingException: An exception occurred during a Ping request. ---> System.ComponentModel.Win32Exception: The network location cannot be reached. For information about network troubleshooting, see Windows Help
+   at System.Net.NetworkInformation.Ping.InternalSend(IPAddress address, Byte[] buffer, Int32 timeout, PingOptions options, Boolean async)
+   at System.Net.NetworkInformation.Ping.SendAsync(IPAddress address, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   --- End of inner exception stack trace ---
+   at System.Net.NetworkInformation.Ping.SendAsync(IPAddress address, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   at System.Net.NetworkInformation.Ping.SendAsync(String hostNameOrAddress, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   at System.Net.NetworkInformation.Ping.SendAsync(String hostNameOrAddress, Object userToken)
+   at System.Net.NetworkInformation.Ping.<>c__DisplayClass56_0.<SendPingAsync>b__0(TaskCompletionSource`1 tcs)
+   at System.Net.NetworkInformation.Ping.SendPingAsyncCore(Action`1 sendAsync)
+   at System.Net.NetworkInformation.Ping.SendPingAsync(String hostNameOrAddress)
+   at STM_CanhBao.MayTinhControl.<checkIPWorker_DoWork>d__12.MoveNext() in E:\MyProjects\KhoQuanKhi_2024\KhoQuanKhi_Chien be\STM_CanhBao_Server\STM_CanhBao\MayTinhControl.cs:line 87
+2025-12-19 17:31:06.452 +07:00 [ERR] System.Net.NetworkInformation.PingException: An exception occurred during a Ping request. ---> System.ComponentModel.Win32Exception: The network location cannot be reached. For information about network troubleshooting, see Windows Help
+   at System.Net.NetworkInformation.Ping.InternalSend(IPAddress address, Byte[] buffer, Int32 timeout, PingOptions options, Boolean async)
+   at System.Net.NetworkInformation.Ping.SendAsync(IPAddress address, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   --- End of inner exception stack trace ---
+   at System.Net.NetworkInformation.Ping.SendAsync(IPAddress address, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   at System.Net.NetworkInformation.Ping.SendAsync(String hostNameOrAddress, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   at System.Net.NetworkInformation.Ping.SendAsync(String hostNameOrAddress, Object userToken)
+   at System.Net.NetworkInformation.Ping.<>c__DisplayClass56_0.<SendPingAsync>b__0(TaskCompletionSource`1 tcs)
+   at System.Net.NetworkInformation.Ping.SendPingAsyncCore(Action`1 sendAsync)
+   at System.Net.NetworkInformation.Ping.SendPingAsync(String hostNameOrAddress)
+   at STM_CanhBao.MayTinhControl.<checkIPWorker_DoWork>d__12.MoveNext() in E:\MyProjects\KhoQuanKhi_2024\KhoQuanKhi_Chien be\STM_CanhBao_Server\STM_CanhBao\MayTinhControl.cs:line 87
+2025-12-19 17:31:06.454 +07:00 [ERR] System.Net.NetworkInformation.PingException: An exception occurred during a Ping request. ---> System.ComponentModel.Win32Exception: The network location cannot be reached. For information about network troubleshooting, see Windows Help
+   at System.Net.NetworkInformation.Ping.InternalSend(IPAddress address, Byte[] buffer, Int32 timeout, PingOptions options, Boolean async)
+   at System.Net.NetworkInformation.Ping.SendAsync(IPAddress address, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   --- End of inner exception stack trace ---
+   at System.Net.NetworkInformation.Ping.SendAsync(IPAddress address, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   at System.Net.NetworkInformation.Ping.SendAsync(String hostNameOrAddress, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   at System.Net.NetworkInformation.Ping.SendAsync(String hostNameOrAddress, Object userToken)
+   at System.Net.NetworkInformation.Ping.<>c__DisplayClass56_0.<SendPingAsync>b__0(TaskCompletionSource`1 tcs)
+   at System.Net.NetworkInformation.Ping.SendPingAsyncCore(Action`1 sendAsync)
+   at System.Net.NetworkInformation.Ping.SendPingAsync(String hostNameOrAddress)
+   at STM_CanhBao.MayTinhControl.<checkIPWorker_DoWork>d__12.MoveNext() in E:\MyProjects\KhoQuanKhi_2024\KhoQuanKhi_Chien be\STM_CanhBao_Server\STM_CanhBao\MayTinhControl.cs:line 87
+2025-12-19 17:31:07.400 +07:00 [INF] tu adam loi ket noi 192.168.1.5
+2025-12-19 17:31:07.400 +07:00 [INF] tu adam loi ket noi 192.168.1.5
+2025-12-19 17:31:08.465 +07:00 [ERR] System.Net.NetworkInformation.PingException: An exception occurred during a Ping request. ---> System.ComponentModel.Win32Exception: The network location cannot be reached. For information about network troubleshooting, see Windows Help
+   at System.Net.NetworkInformation.Ping.InternalSend(IPAddress address, Byte[] buffer, Int32 timeout, PingOptions options, Boolean async)
+   at System.Net.NetworkInformation.Ping.SendAsync(IPAddress address, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   --- End of inner exception stack trace ---
+   at System.Net.NetworkInformation.Ping.SendAsync(IPAddress address, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   at System.Net.NetworkInformation.Ping.SendAsync(String hostNameOrAddress, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   at System.Net.NetworkInformation.Ping.SendAsync(String hostNameOrAddress, Object userToken)
+   at System.Net.NetworkInformation.Ping.<>c__DisplayClass56_0.<SendPingAsync>b__0(TaskCompletionSource`1 tcs)
+   at System.Net.NetworkInformation.Ping.SendPingAsyncCore(Action`1 sendAsync)
+   at System.Net.NetworkInformation.Ping.SendPingAsync(String hostNameOrAddress)
+   at STM_CanhBao.MayTinhControl.<checkIPWorker_DoWork>d__12.MoveNext() in E:\MyProjects\KhoQuanKhi_2024\KhoQuanKhi_Chien be\STM_CanhBao_Server\STM_CanhBao\MayTinhControl.cs:line 87
+2025-12-19 17:31:08.465 +07:00 [ERR] System.Net.NetworkInformation.PingException: An exception occurred during a Ping request. ---> System.ComponentModel.Win32Exception: The network location cannot be reached. For information about network troubleshooting, see Windows Help
+   at System.Net.NetworkInformation.Ping.InternalSend(IPAddress address, Byte[] buffer, Int32 timeout, PingOptions options, Boolean async)
+   at System.Net.NetworkInformation.Ping.SendAsync(IPAddress address, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   --- End of inner exception stack trace ---
+   at System.Net.NetworkInformation.Ping.SendAsync(IPAddress address, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   at System.Net.NetworkInformation.Ping.SendAsync(String hostNameOrAddress, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   at System.Net.NetworkInformation.Ping.SendAsync(String hostNameOrAddress, Object userToken)
+   at System.Net.NetworkInformation.Ping.<>c__DisplayClass56_0.<SendPingAsync>b__0(TaskCompletionSource`1 tcs)
+   at System.Net.NetworkInformation.Ping.SendPingAsyncCore(Action`1 sendAsync)
+   at System.Net.NetworkInformation.Ping.SendPingAsync(String hostNameOrAddress)
+   at STM_CanhBao.MayTinhControl.<checkIPWorker_DoWork>d__12.MoveNext() in E:\MyProjects\KhoQuanKhi_2024\KhoQuanKhi_Chien be\STM_CanhBao_Server\STM_CanhBao\MayTinhControl.cs:line 87
+2025-12-19 17:31:10.455 +07:00 [ERR] System.Net.NetworkInformation.PingException: An exception occurred during a Ping request. ---> System.ComponentModel.Win32Exception: The network location cannot be reached. For information about network troubleshooting, see Windows Help
+   at System.Net.NetworkInformation.Ping.InternalSend(IPAddress address, Byte[] buffer, Int32 timeout, PingOptions options, Boolean async)
+   at System.Net.NetworkInformation.Ping.SendAsync(IPAddress address, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   --- End of inner exception stack trace ---
+   at System.Net.NetworkInformation.Ping.SendAsync(IPAddress address, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   at System.Net.NetworkInformation.Ping.SendAsync(String hostNameOrAddress, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   at System.Net.NetworkInformation.Ping.SendAsync(String hostNameOrAddress, Object userToken)
+   at System.Net.NetworkInformation.Ping.<>c__DisplayClass56_0.<SendPingAsync>b__0(TaskCompletionSource`1 tcs)
+   at System.Net.NetworkInformation.Ping.SendPingAsyncCore(Action`1 sendAsync)
+   at System.Net.NetworkInformation.Ping.SendPingAsync(String hostNameOrAddress)
+   at STM_CanhBao.MayTinhControl.<checkIPWorker_DoWork>d__12.MoveNext() in E:\MyProjects\KhoQuanKhi_2024\KhoQuanKhi_Chien be\STM_CanhBao_Server\STM_CanhBao\MayTinhControl.cs:line 87
+2025-12-19 17:31:10.455 +07:00 [ERR] System.Net.NetworkInformation.PingException: An exception occurred during a Ping request. ---> System.ComponentModel.Win32Exception: The network location cannot be reached. For information about network troubleshooting, see Windows Help
+   at System.Net.NetworkInformation.Ping.InternalSend(IPAddress address, Byte[] buffer, Int32 timeout, PingOptions options, Boolean async)
+   at System.Net.NetworkInformation.Ping.SendAsync(IPAddress address, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   --- End of inner exception stack trace ---
+   at System.Net.NetworkInformation.Ping.SendAsync(IPAddress address, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   at System.Net.NetworkInformation.Ping.SendAsync(String hostNameOrAddress, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   at System.Net.NetworkInformation.Ping.SendAsync(String hostNameOrAddress, Object userToken)
+   at System.Net.NetworkInformation.Ping.<>c__DisplayClass56_0.<SendPingAsync>b__0(TaskCompletionSource`1 tcs)
+   at System.Net.NetworkInformation.Ping.SendPingAsyncCore(Action`1 sendAsync)
+   at System.Net.NetworkInformation.Ping.SendPingAsync(String hostNameOrAddress)
+   at STM_CanhBao.MayTinhControl.<checkIPWorker_DoWork>d__12.MoveNext() in E:\MyProjects\KhoQuanKhi_2024\KhoQuanKhi_Chien be\STM_CanhBao_Server\STM_CanhBao\MayTinhControl.cs:line 87
+2025-12-19 17:31:11.400 +07:00 [INF] tu adam loi ket noi 192.168.1.5
+2025-12-19 17:31:11.401 +07:00 [INF] tu adam loi ket noi 192.168.1.5
+2025-12-19 17:31:12.470 +07:00 [ERR] System.Net.NetworkInformation.PingException: An exception occurred during a Ping request. ---> System.ComponentModel.Win32Exception: The network location cannot be reached. For information about network troubleshooting, see Windows Help
+   at System.Net.NetworkInformation.Ping.InternalSend(IPAddress address, Byte[] buffer, Int32 timeout, PingOptions options, Boolean async)
+   at System.Net.NetworkInformation.Ping.SendAsync(IPAddress address, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   --- End of inner exception stack trace ---
+   at System.Net.NetworkInformation.Ping.SendAsync(IPAddress address, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   at System.Net.NetworkInformation.Ping.SendAsync(String hostNameOrAddress, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   at System.Net.NetworkInformation.Ping.SendAsync(String hostNameOrAddress, Object userToken)
+   at System.Net.NetworkInformation.Ping.<>c__DisplayClass56_0.<SendPingAsync>b__0(TaskCompletionSource`1 tcs)
+   at System.Net.NetworkInformation.Ping.SendPingAsyncCore(Action`1 sendAsync)
+   at System.Net.NetworkInformation.Ping.SendPingAsync(String hostNameOrAddress)
+   at STM_CanhBao.MayTinhControl.<checkIPWorker_DoWork>d__12.MoveNext() in E:\MyProjects\KhoQuanKhi_2024\KhoQuanKhi_Chien be\STM_CanhBao_Server\STM_CanhBao\MayTinhControl.cs:line 87
+2025-12-19 17:31:12.470 +07:00 [ERR] System.Net.NetworkInformation.PingException: An exception occurred during a Ping request. ---> System.ComponentModel.Win32Exception: The network location cannot be reached. For information about network troubleshooting, see Windows Help
+   at System.Net.NetworkInformation.Ping.InternalSend(IPAddress address, Byte[] buffer, Int32 timeout, PingOptions options, Boolean async)
+   at System.Net.NetworkInformation.Ping.SendAsync(IPAddress address, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   --- End of inner exception stack trace ---
+   at System.Net.NetworkInformation.Ping.SendAsync(IPAddress address, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   at System.Net.NetworkInformation.Ping.SendAsync(String hostNameOrAddress, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   at System.Net.NetworkInformation.Ping.SendAsync(String hostNameOrAddress, Object userToken)
+   at System.Net.NetworkInformation.Ping.<>c__DisplayClass56_0.<SendPingAsync>b__0(TaskCompletionSource`1 tcs)
+   at System.Net.NetworkInformation.Ping.SendPingAsyncCore(Action`1 sendAsync)
+   at System.Net.NetworkInformation.Ping.SendPingAsync(String hostNameOrAddress)
+   at STM_CanhBao.MayTinhControl.<checkIPWorker_DoWork>d__12.MoveNext() in E:\MyProjects\KhoQuanKhi_2024\KhoQuanKhi_Chien be\STM_CanhBao_Server\STM_CanhBao\MayTinhControl.cs:line 87
+2025-12-19 17:31:14.478 +07:00 [ERR] System.Net.NetworkInformation.PingException: An exception occurred during a Ping request. ---> System.ComponentModel.Win32Exception: The network location cannot be reached. For information about network troubleshooting, see Windows Help
+   at System.Net.NetworkInformation.Ping.InternalSend(IPAddress address, Byte[] buffer, Int32 timeout, PingOptions options, Boolean async)
+   at System.Net.NetworkInformation.Ping.SendAsync(IPAddress address, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   --- End of inner exception stack trace ---
+   at System.Net.NetworkInformation.Ping.SendAsync(IPAddress address, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   at System.Net.NetworkInformation.Ping.SendAsync(String hostNameOrAddress, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   at System.Net.NetworkInformation.Ping.SendAsync(String hostNameOrAddress, Object userToken)
+   at System.Net.NetworkInformation.Ping.<>c__DisplayClass56_0.<SendPingAsync>b__0(TaskCompletionSource`1 tcs)
+   at System.Net.NetworkInformation.Ping.SendPingAsyncCore(Action`1 sendAsync)
+   at System.Net.NetworkInformation.Ping.SendPingAsync(String hostNameOrAddress)
+   at STM_CanhBao.MayTinhControl.<checkIPWorker_DoWork>d__12.MoveNext() in E:\MyProjects\KhoQuanKhi_2024\KhoQuanKhi_Chien be\STM_CanhBao_Server\STM_CanhBao\MayTinhControl.cs:line 87
+2025-12-19 17:31:14.478 +07:00 [ERR] System.Net.NetworkInformation.PingException: An exception occurred during a Ping request. ---> System.ComponentModel.Win32Exception: The network location cannot be reached. For information about network troubleshooting, see Windows Help
+   at System.Net.NetworkInformation.Ping.InternalSend(IPAddress address, Byte[] buffer, Int32 timeout, PingOptions options, Boolean async)
+   at System.Net.NetworkInformation.Ping.SendAsync(IPAddress address, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   --- End of inner exception stack trace ---
+   at System.Net.NetworkInformation.Ping.SendAsync(IPAddress address, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   at System.Net.NetworkInformation.Ping.SendAsync(String hostNameOrAddress, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   at System.Net.NetworkInformation.Ping.SendAsync(String hostNameOrAddress, Object userToken)
+   at System.Net.NetworkInformation.Ping.<>c__DisplayClass56_0.<SendPingAsync>b__0(TaskCompletionSource`1 tcs)
+   at System.Net.NetworkInformation.Ping.SendPingAsyncCore(Action`1 sendAsync)
+   at System.Net.NetworkInformation.Ping.SendPingAsync(String hostNameOrAddress)
+   at STM_CanhBao.MayTinhControl.<checkIPWorker_DoWork>d__12.MoveNext() in E:\MyProjects\KhoQuanKhi_2024\KhoQuanKhi_Chien be\STM_CanhBao_Server\STM_CanhBao\MayTinhControl.cs:line 87
+2025-12-19 17:31:15.432 +07:00 [INF] tu adam loi ket noi 192.168.1.5
+2025-12-19 17:31:15.432 +07:00 [INF] tu adam loi ket noi 192.168.1.5
+2025-12-19 17:31:16.488 +07:00 [ERR] System.Net.NetworkInformation.PingException: An exception occurred during a Ping request. ---> System.ComponentModel.Win32Exception: The network location cannot be reached. For information about network troubleshooting, see Windows Help
+   at System.Net.NetworkInformation.Ping.InternalSend(IPAddress address, Byte[] buffer, Int32 timeout, PingOptions options, Boolean async)
+   at System.Net.NetworkInformation.Ping.SendAsync(IPAddress address, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   --- End of inner exception stack trace ---
+   at System.Net.NetworkInformation.Ping.SendAsync(IPAddress address, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   at System.Net.NetworkInformation.Ping.SendAsync(String hostNameOrAddress, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   at System.Net.NetworkInformation.Ping.SendAsync(String hostNameOrAddress, Object userToken)
+   at System.Net.NetworkInformation.Ping.<>c__DisplayClass56_0.<SendPingAsync>b__0(TaskCompletionSource`1 tcs)
+   at System.Net.NetworkInformation.Ping.SendPingAsyncCore(Action`1 sendAsync)
+   at System.Net.NetworkInformation.Ping.SendPingAsync(String hostNameOrAddress)
+   at STM_CanhBao.MayTinhControl.<checkIPWorker_DoWork>d__12.MoveNext() in E:\MyProjects\KhoQuanKhi_2024\KhoQuanKhi_Chien be\STM_CanhBao_Server\STM_CanhBao\MayTinhControl.cs:line 87
+2025-12-19 17:31:16.488 +07:00 [ERR] System.Net.NetworkInformation.PingException: An exception occurred during a Ping request. ---> System.ComponentModel.Win32Exception: The network location cannot be reached. For information about network troubleshooting, see Windows Help
+   at System.Net.NetworkInformation.Ping.InternalSend(IPAddress address, Byte[] buffer, Int32 timeout, PingOptions options, Boolean async)
+   at System.Net.NetworkInformation.Ping.SendAsync(IPAddress address, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   --- End of inner exception stack trace ---
+   at System.Net.NetworkInformation.Ping.SendAsync(IPAddress address, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   at System.Net.NetworkInformation.Ping.SendAsync(String hostNameOrAddress, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   at System.Net.NetworkInformation.Ping.SendAsync(String hostNameOrAddress, Object userToken)
+   at System.Net.NetworkInformation.Ping.<>c__DisplayClass56_0.<SendPingAsync>b__0(TaskCompletionSource`1 tcs)
+   at System.Net.NetworkInformation.Ping.SendPingAsyncCore(Action`1 sendAsync)
+   at System.Net.NetworkInformation.Ping.SendPingAsync(String hostNameOrAddress)
+   at STM_CanhBao.MayTinhControl.<checkIPWorker_DoWork>d__12.MoveNext() in E:\MyProjects\KhoQuanKhi_2024\KhoQuanKhi_Chien be\STM_CanhBao_Server\STM_CanhBao\MayTinhControl.cs:line 87
+2025-12-19 17:31:18.494 +07:00 [ERR] System.Net.NetworkInformation.PingException: An exception occurred during a Ping request. ---> System.ComponentModel.Win32Exception: The network location cannot be reached. For information about network troubleshooting, see Windows Help
+   at System.Net.NetworkInformation.Ping.InternalSend(IPAddress address, Byte[] buffer, Int32 timeout, PingOptions options, Boolean async)
+   at System.Net.NetworkInformation.Ping.SendAsync(IPAddress address, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   --- End of inner exception stack trace ---
+   at System.Net.NetworkInformation.Ping.SendAsync(IPAddress address, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   at System.Net.NetworkInformation.Ping.SendAsync(String hostNameOrAddress, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   at System.Net.NetworkInformation.Ping.SendAsync(String hostNameOrAddress, Object userToken)
+   at System.Net.NetworkInformation.Ping.<>c__DisplayClass56_0.<SendPingAsync>b__0(TaskCompletionSource`1 tcs)
+   at System.Net.NetworkInformation.Ping.SendPingAsyncCore(Action`1 sendAsync)
+   at System.Net.NetworkInformation.Ping.SendPingAsync(String hostNameOrAddress)
+   at STM_CanhBao.MayTinhControl.<checkIPWorker_DoWork>d__12.MoveNext() in E:\MyProjects\KhoQuanKhi_2024\KhoQuanKhi_Chien be\STM_CanhBao_Server\STM_CanhBao\MayTinhControl.cs:line 87
+2025-12-19 17:31:18.494 +07:00 [ERR] System.Net.NetworkInformation.PingException: An exception occurred during a Ping request. ---> System.ComponentModel.Win32Exception: The network location cannot be reached. For information about network troubleshooting, see Windows Help
+   at System.Net.NetworkInformation.Ping.InternalSend(IPAddress address, Byte[] buffer, Int32 timeout, PingOptions options, Boolean async)
+   at System.Net.NetworkInformation.Ping.SendAsync(IPAddress address, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   --- End of inner exception stack trace ---
+   at System.Net.NetworkInformation.Ping.SendAsync(IPAddress address, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   at System.Net.NetworkInformation.Ping.SendAsync(String hostNameOrAddress, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   at System.Net.NetworkInformation.Ping.SendAsync(String hostNameOrAddress, Object userToken)
+   at System.Net.NetworkInformation.Ping.<>c__DisplayClass56_0.<SendPingAsync>b__0(TaskCompletionSource`1 tcs)
+   at System.Net.NetworkInformation.Ping.SendPingAsyncCore(Action`1 sendAsync)
+   at System.Net.NetworkInformation.Ping.SendPingAsync(String hostNameOrAddress)
+   at STM_CanhBao.MayTinhControl.<checkIPWorker_DoWork>d__12.MoveNext() in E:\MyProjects\KhoQuanKhi_2024\KhoQuanKhi_Chien be\STM_CanhBao_Server\STM_CanhBao\MayTinhControl.cs:line 87
+2025-12-19 17:31:19.433 +07:00 [INF] tu adam loi ket noi 192.168.1.5
+2025-12-19 17:31:19.433 +07:00 [INF] tu adam loi ket noi 192.168.1.5
+2025-12-19 17:31:20.480 +07:00 [ERR] System.Net.NetworkInformation.PingException: An exception occurred during a Ping request. ---> System.ComponentModel.Win32Exception: The network location cannot be reached. For information about network troubleshooting, see Windows Help
+   at System.Net.NetworkInformation.Ping.InternalSend(IPAddress address, Byte[] buffer, Int32 timeout, PingOptions options, Boolean async)
+   at System.Net.NetworkInformation.Ping.SendAsync(IPAddress address, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   --- End of inner exception stack trace ---
+   at System.Net.NetworkInformation.Ping.SendAsync(IPAddress address, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   at System.Net.NetworkInformation.Ping.SendAsync(String hostNameOrAddress, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   at System.Net.NetworkInformation.Ping.SendAsync(String hostNameOrAddress, Object userToken)
+   at System.Net.NetworkInformation.Ping.<>c__DisplayClass56_0.<SendPingAsync>b__0(TaskCompletionSource`1 tcs)
+   at System.Net.NetworkInformation.Ping.SendPingAsyncCore(Action`1 sendAsync)
+   at System.Net.NetworkInformation.Ping.SendPingAsync(String hostNameOrAddress)
+   at STM_CanhBao.MayTinhControl.<checkIPWorker_DoWork>d__12.MoveNext() in E:\MyProjects\KhoQuanKhi_2024\KhoQuanKhi_Chien be\STM_CanhBao_Server\STM_CanhBao\MayTinhControl.cs:line 87
+2025-12-19 17:31:20.480 +07:00 [ERR] System.Net.NetworkInformation.PingException: An exception occurred during a Ping request. ---> System.ComponentModel.Win32Exception: The network location cannot be reached. For information about network troubleshooting, see Windows Help
+   at System.Net.NetworkInformation.Ping.InternalSend(IPAddress address, Byte[] buffer, Int32 timeout, PingOptions options, Boolean async)
+   at System.Net.NetworkInformation.Ping.SendAsync(IPAddress address, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   --- End of inner exception stack trace ---
+   at System.Net.NetworkInformation.Ping.SendAsync(IPAddress address, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   at System.Net.NetworkInformation.Ping.SendAsync(String hostNameOrAddress, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   at System.Net.NetworkInformation.Ping.SendAsync(String hostNameOrAddress, Object userToken)
+   at System.Net.NetworkInformation.Ping.<>c__DisplayClass56_0.<SendPingAsync>b__0(TaskCompletionSource`1 tcs)
+   at System.Net.NetworkInformation.Ping.SendPingAsyncCore(Action`1 sendAsync)
+   at System.Net.NetworkInformation.Ping.SendPingAsync(String hostNameOrAddress)
+   at STM_CanhBao.MayTinhControl.<checkIPWorker_DoWork>d__12.MoveNext() in E:\MyProjects\KhoQuanKhi_2024\KhoQuanKhi_Chien be\STM_CanhBao_Server\STM_CanhBao\MayTinhControl.cs:line 87
+2025-12-19 17:31:22.498 +07:00 [ERR] System.Net.NetworkInformation.PingException: An exception occurred during a Ping request. ---> System.ComponentModel.Win32Exception: The network location cannot be reached. For information about network troubleshooting, see Windows Help
+   at System.Net.NetworkInformation.Ping.InternalSend(IPAddress address, Byte[] buffer, Int32 timeout, PingOptions options, Boolean async)
+   at System.Net.NetworkInformation.Ping.SendAsync(IPAddress address, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   --- End of inner exception stack trace ---
+   at System.Net.NetworkInformation.Ping.SendAsync(IPAddress address, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   at System.Net.NetworkInformation.Ping.SendAsync(String hostNameOrAddress, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   at System.Net.NetworkInformation.Ping.SendAsync(String hostNameOrAddress, Object userToken)
+   at System.Net.NetworkInformation.Ping.<>c__DisplayClass56_0.<SendPingAsync>b__0(TaskCompletionSource`1 tcs)
+   at System.Net.NetworkInformation.Ping.SendPingAsyncCore(Action`1 sendAsync)
+   at System.Net.NetworkInformation.Ping.SendPingAsync(String hostNameOrAddress)
+   at STM_CanhBao.MayTinhControl.<checkIPWorker_DoWork>d__12.MoveNext() in E:\MyProjects\KhoQuanKhi_2024\KhoQuanKhi_Chien be\STM_CanhBao_Server\STM_CanhBao\MayTinhControl.cs:line 87
+2025-12-19 17:31:22.499 +07:00 [ERR] System.Net.NetworkInformation.PingException: An exception occurred during a Ping request. ---> System.ComponentModel.Win32Exception: The network location cannot be reached. For information about network troubleshooting, see Windows Help
+   at System.Net.NetworkInformation.Ping.InternalSend(IPAddress address, Byte[] buffer, Int32 timeout, PingOptions options, Boolean async)
+   at System.Net.NetworkInformation.Ping.SendAsync(IPAddress address, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   --- End of inner exception stack trace ---
+   at System.Net.NetworkInformation.Ping.SendAsync(IPAddress address, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   at System.Net.NetworkInformation.Ping.SendAsync(String hostNameOrAddress, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   at System.Net.NetworkInformation.Ping.SendAsync(String hostNameOrAddress, Object userToken)
+   at System.Net.NetworkInformation.Ping.<>c__DisplayClass56_0.<SendPingAsync>b__0(TaskCompletionSource`1 tcs)
+   at System.Net.NetworkInformation.Ping.SendPingAsyncCore(Action`1 sendAsync)
+   at System.Net.NetworkInformation.Ping.SendPingAsync(String hostNameOrAddress)
+   at STM_CanhBao.MayTinhControl.<checkIPWorker_DoWork>d__12.MoveNext() in E:\MyProjects\KhoQuanKhi_2024\KhoQuanKhi_Chien be\STM_CanhBao_Server\STM_CanhBao\MayTinhControl.cs:line 87
+2025-12-19 17:31:23.432 +07:00 [INF] tu adam loi ket noi 192.168.1.5
+2025-12-19 17:31:23.433 +07:00 [INF] tu adam loi ket noi 192.168.1.5
+2025-12-19 17:31:24.518 +07:00 [ERR] System.Net.NetworkInformation.PingException: An exception occurred during a Ping request. ---> System.ComponentModel.Win32Exception: The network location cannot be reached. For information about network troubleshooting, see Windows Help
+   at System.Net.NetworkInformation.Ping.InternalSend(IPAddress address, Byte[] buffer, Int32 timeout, PingOptions options, Boolean async)
+   at System.Net.NetworkInformation.Ping.SendAsync(IPAddress address, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   --- End of inner exception stack trace ---
+   at System.Net.NetworkInformation.Ping.SendAsync(IPAddress address, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   at System.Net.NetworkInformation.Ping.SendAsync(String hostNameOrAddress, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   at System.Net.NetworkInformation.Ping.SendAsync(String hostNameOrAddress, Object userToken)
+   at System.Net.NetworkInformation.Ping.<>c__DisplayClass56_0.<SendPingAsync>b__0(TaskCompletionSource`1 tcs)
+   at System.Net.NetworkInformation.Ping.SendPingAsyncCore(Action`1 sendAsync)
+   at System.Net.NetworkInformation.Ping.SendPingAsync(String hostNameOrAddress)
+   at STM_CanhBao.MayTinhControl.<checkIPWorker_DoWork>d__12.MoveNext() in E:\MyProjects\KhoQuanKhi_2024\KhoQuanKhi_Chien be\STM_CanhBao_Server\STM_CanhBao\MayTinhControl.cs:line 87
+2025-12-19 17:31:24.518 +07:00 [ERR] System.Net.NetworkInformation.PingException: An exception occurred during a Ping request. ---> System.ComponentModel.Win32Exception: The network location cannot be reached. For information about network troubleshooting, see Windows Help
+   at System.Net.NetworkInformation.Ping.InternalSend(IPAddress address, Byte[] buffer, Int32 timeout, PingOptions options, Boolean async)
+   at System.Net.NetworkInformation.Ping.SendAsync(IPAddress address, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   --- End of inner exception stack trace ---
+   at System.Net.NetworkInformation.Ping.SendAsync(IPAddress address, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   at System.Net.NetworkInformation.Ping.SendAsync(String hostNameOrAddress, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   at System.Net.NetworkInformation.Ping.SendAsync(String hostNameOrAddress, Object userToken)
+   at System.Net.NetworkInformation.Ping.<>c__DisplayClass56_0.<SendPingAsync>b__0(TaskCompletionSource`1 tcs)
+   at System.Net.NetworkInformation.Ping.SendPingAsyncCore(Action`1 sendAsync)
+   at System.Net.NetworkInformation.Ping.SendPingAsync(String hostNameOrAddress)
+   at STM_CanhBao.MayTinhControl.<checkIPWorker_DoWork>d__12.MoveNext() in E:\MyProjects\KhoQuanKhi_2024\KhoQuanKhi_Chien be\STM_CanhBao_Server\STM_CanhBao\MayTinhControl.cs:line 87
+2025-12-19 17:31:26.508 +07:00 [ERR] System.Net.NetworkInformation.PingException: An exception occurred during a Ping request. ---> System.ComponentModel.Win32Exception: The network location cannot be reached. For information about network troubleshooting, see Windows Help
+   at System.Net.NetworkInformation.Ping.InternalSend(IPAddress address, Byte[] buffer, Int32 timeout, PingOptions options, Boolean async)
+   at System.Net.NetworkInformation.Ping.SendAsync(IPAddress address, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   --- End of inner exception stack trace ---
+   at System.Net.NetworkInformation.Ping.SendAsync(IPAddress address, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   at System.Net.NetworkInformation.Ping.SendAsync(String hostNameOrAddress, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   at System.Net.NetworkInformation.Ping.SendAsync(String hostNameOrAddress, Object userToken)
+   at System.Net.NetworkInformation.Ping.<>c__DisplayClass56_0.<SendPingAsync>b__0(TaskCompletionSource`1 tcs)
+   at System.Net.NetworkInformation.Ping.SendPingAsyncCore(Action`1 sendAsync)
+   at System.Net.NetworkInformation.Ping.SendPingAsync(String hostNameOrAddress)
+   at STM_CanhBao.MayTinhControl.<checkIPWorker_DoWork>d__12.MoveNext() in E:\MyProjects\KhoQuanKhi_2024\KhoQuanKhi_Chien be\STM_CanhBao_Server\STM_CanhBao\MayTinhControl.cs:line 87
+2025-12-19 17:31:26.509 +07:00 [ERR] System.Net.NetworkInformation.PingException: An exception occurred during a Ping request. ---> System.ComponentModel.Win32Exception: The network location cannot be reached. For information about network troubleshooting, see Windows Help
+   at System.Net.NetworkInformation.Ping.InternalSend(IPAddress address, Byte[] buffer, Int32 timeout, PingOptions options, Boolean async)
+   at System.Net.NetworkInformation.Ping.SendAsync(IPAddress address, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   --- End of inner exception stack trace ---
+   at System.Net.NetworkInformation.Ping.SendAsync(IPAddress address, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   at System.Net.NetworkInformation.Ping.SendAsync(String hostNameOrAddress, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   at System.Net.NetworkInformation.Ping.SendAsync(String hostNameOrAddress, Object userToken)
+   at System.Net.NetworkInformation.Ping.<>c__DisplayClass56_0.<SendPingAsync>b__0(TaskCompletionSource`1 tcs)
+   at System.Net.NetworkInformation.Ping.SendPingAsyncCore(Action`1 sendAsync)
+   at System.Net.NetworkInformation.Ping.SendPingAsync(String hostNameOrAddress)
+   at STM_CanhBao.MayTinhControl.<checkIPWorker_DoWork>d__12.MoveNext() in E:\MyProjects\KhoQuanKhi_2024\KhoQuanKhi_Chien be\STM_CanhBao_Server\STM_CanhBao\MayTinhControl.cs:line 87
+2025-12-19 17:31:28.514 +07:00 [ERR] System.Net.NetworkInformation.PingException: An exception occurred during a Ping request. ---> System.ComponentModel.Win32Exception: The network location cannot be reached. For information about network troubleshooting, see Windows Help
+   at System.Net.NetworkInformation.Ping.InternalSend(IPAddress address, Byte[] buffer, Int32 timeout, PingOptions options, Boolean async)
+   at System.Net.NetworkInformation.Ping.SendAsync(IPAddress address, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   --- End of inner exception stack trace ---
+   at System.Net.NetworkInformation.Ping.SendAsync(IPAddress address, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   at System.Net.NetworkInformation.Ping.SendAsync(String hostNameOrAddress, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   at System.Net.NetworkInformation.Ping.SendAsync(String hostNameOrAddress, Object userToken)
+   at System.Net.NetworkInformation.Ping.<>c__DisplayClass56_0.<SendPingAsync>b__0(TaskCompletionSource`1 tcs)
+   at System.Net.NetworkInformation.Ping.SendPingAsyncCore(Action`1 sendAsync)
+   at System.Net.NetworkInformation.Ping.SendPingAsync(String hostNameOrAddress)
+   at STM_CanhBao.MayTinhControl.<checkIPWorker_DoWork>d__12.MoveNext() in E:\MyProjects\KhoQuanKhi_2024\KhoQuanKhi_Chien be\STM_CanhBao_Server\STM_CanhBao\MayTinhControl.cs:line 87
+2025-12-19 17:31:28.514 +07:00 [ERR] System.Net.NetworkInformation.PingException: An exception occurred during a Ping request. ---> System.ComponentModel.Win32Exception: The network location cannot be reached. For information about network troubleshooting, see Windows Help
+   at System.Net.NetworkInformation.Ping.InternalSend(IPAddress address, Byte[] buffer, Int32 timeout, PingOptions options, Boolean async)
+   at System.Net.NetworkInformation.Ping.SendAsync(IPAddress address, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   --- End of inner exception stack trace ---
+   at System.Net.NetworkInformation.Ping.SendAsync(IPAddress address, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   at System.Net.NetworkInformation.Ping.SendAsync(String hostNameOrAddress, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   at System.Net.NetworkInformation.Ping.SendAsync(String hostNameOrAddress, Object userToken)
+   at System.Net.NetworkInformation.Ping.<>c__DisplayClass56_0.<SendPingAsync>b__0(TaskCompletionSource`1 tcs)
+   at System.Net.NetworkInformation.Ping.SendPingAsyncCore(Action`1 sendAsync)
+   at System.Net.NetworkInformation.Ping.SendPingAsync(String hostNameOrAddress)
+   at STM_CanhBao.MayTinhControl.<checkIPWorker_DoWork>d__12.MoveNext() in E:\MyProjects\KhoQuanKhi_2024\KhoQuanKhi_Chien be\STM_CanhBao_Server\STM_CanhBao\MayTinhControl.cs:line 87
+2025-12-19 17:31:29.386 +07:00 [INF] tu adam loi ket noi 192.168.1.5
+2025-12-19 17:31:30.533 +07:00 [ERR] System.Net.NetworkInformation.PingException: An exception occurred during a Ping request. ---> System.ComponentModel.Win32Exception: The network location cannot be reached. For information about network troubleshooting, see Windows Help
+   at System.Net.NetworkInformation.Ping.InternalSend(IPAddress address, Byte[] buffer, Int32 timeout, PingOptions options, Boolean async)
+   at System.Net.NetworkInformation.Ping.SendAsync(IPAddress address, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   --- End of inner exception stack trace ---
+   at System.Net.NetworkInformation.Ping.SendAsync(IPAddress address, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   at System.Net.NetworkInformation.Ping.SendAsync(String hostNameOrAddress, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   at System.Net.NetworkInformation.Ping.SendAsync(String hostNameOrAddress, Object userToken)
+   at System.Net.NetworkInformation.Ping.<>c__DisplayClass56_0.<SendPingAsync>b__0(TaskCompletionSource`1 tcs)
+   at System.Net.NetworkInformation.Ping.SendPingAsyncCore(Action`1 sendAsync)
+   at System.Net.NetworkInformation.Ping.SendPingAsync(String hostNameOrAddress)
+   at STM_CanhBao.MayTinhControl.<checkIPWorker_DoWork>d__12.MoveNext() in E:\MyProjects\KhoQuanKhi_2024\KhoQuanKhi_Chien be\STM_CanhBao_Server\STM_CanhBao\MayTinhControl.cs:line 87
+2025-12-19 17:31:30.533 +07:00 [ERR] System.Net.NetworkInformation.PingException: An exception occurred during a Ping request. ---> System.ComponentModel.Win32Exception: The network location cannot be reached. For information about network troubleshooting, see Windows Help
+   at System.Net.NetworkInformation.Ping.InternalSend(IPAddress address, Byte[] buffer, Int32 timeout, PingOptions options, Boolean async)
+   at System.Net.NetworkInformation.Ping.SendAsync(IPAddress address, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   --- End of inner exception stack trace ---
+   at System.Net.NetworkInformation.Ping.SendAsync(IPAddress address, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   at System.Net.NetworkInformation.Ping.SendAsync(String hostNameOrAddress, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   at System.Net.NetworkInformation.Ping.SendAsync(String hostNameOrAddress, Object userToken)
+   at System.Net.NetworkInformation.Ping.<>c__DisplayClass56_0.<SendPingAsync>b__0(TaskCompletionSource`1 tcs)
+   at System.Net.NetworkInformation.Ping.SendPingAsyncCore(Action`1 sendAsync)
+   at System.Net.NetworkInformation.Ping.SendPingAsync(String hostNameOrAddress)
+   at STM_CanhBao.MayTinhControl.<checkIPWorker_DoWork>d__12.MoveNext() in E:\MyProjects\KhoQuanKhi_2024\KhoQuanKhi_Chien be\STM_CanhBao_Server\STM_CanhBao\MayTinhControl.cs:line 87
+2025-12-19 17:31:31.388 +07:00 [INF] tu adam loi ket noi 192.168.1.5
+2025-12-19 17:31:31.464 +07:00 [INF] tu adam loi ket noi 192.168.1.5
+2025-12-19 17:31:31.465 +07:00 [INF] tu adam loi ket noi 192.168.1.5
+2025-12-19 17:31:32.530 +07:00 [ERR] System.Net.NetworkInformation.PingException: An exception occurred during a Ping request. ---> System.ComponentModel.Win32Exception: The network location cannot be reached. For information about network troubleshooting, see Windows Help
+   at System.Net.NetworkInformation.Ping.InternalSend(IPAddress address, Byte[] buffer, Int32 timeout, PingOptions options, Boolean async)
+   at System.Net.NetworkInformation.Ping.SendAsync(IPAddress address, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   --- End of inner exception stack trace ---
+   at System.Net.NetworkInformation.Ping.SendAsync(IPAddress address, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   at System.Net.NetworkInformation.Ping.SendAsync(String hostNameOrAddress, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   at System.Net.NetworkInformation.Ping.SendAsync(String hostNameOrAddress, Object userToken)
+   at System.Net.NetworkInformation.Ping.<>c__DisplayClass56_0.<SendPingAsync>b__0(TaskCompletionSource`1 tcs)
+   at System.Net.NetworkInformation.Ping.SendPingAsyncCore(Action`1 sendAsync)
+   at System.Net.NetworkInformation.Ping.SendPingAsync(String hostNameOrAddress)
+   at STM_CanhBao.MayTinhControl.<checkIPWorker_DoWork>d__12.MoveNext() in E:\MyProjects\KhoQuanKhi_2024\KhoQuanKhi_Chien be\STM_CanhBao_Server\STM_CanhBao\MayTinhControl.cs:line 87
+2025-12-19 17:31:32.534 +07:00 [ERR] System.Net.NetworkInformation.PingException: An exception occurred during a Ping request. ---> System.ComponentModel.Win32Exception: The network location cannot be reached. For information about network troubleshooting, see Windows Help
+   at System.Net.NetworkInformation.Ping.InternalSend(IPAddress address, Byte[] buffer, Int32 timeout, PingOptions options, Boolean async)
+   at System.Net.NetworkInformation.Ping.SendAsync(IPAddress address, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   --- End of inner exception stack trace ---
+   at System.Net.NetworkInformation.Ping.SendAsync(IPAddress address, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   at System.Net.NetworkInformation.Ping.SendAsync(String hostNameOrAddress, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   at System.Net.NetworkInformation.Ping.SendAsync(String hostNameOrAddress, Object userToken)
+   at System.Net.NetworkInformation.Ping.<>c__DisplayClass56_0.<SendPingAsync>b__0(TaskCompletionSource`1 tcs)
+   at System.Net.NetworkInformation.Ping.SendPingAsyncCore(Action`1 sendAsync)
+   at System.Net.NetworkInformation.Ping.SendPingAsync(String hostNameOrAddress)
+   at STM_CanhBao.MayTinhControl.<checkIPWorker_DoWork>d__12.MoveNext() in E:\MyProjects\KhoQuanKhi_2024\KhoQuanKhi_Chien be\STM_CanhBao_Server\STM_CanhBao\MayTinhControl.cs:line 87
+2025-12-19 17:31:34.536 +07:00 [ERR] System.Net.NetworkInformation.PingException: An exception occurred during a Ping request. ---> System.ComponentModel.Win32Exception: The network location cannot be reached. For information about network troubleshooting, see Windows Help
+   at System.Net.NetworkInformation.Ping.InternalSend(IPAddress address, Byte[] buffer, Int32 timeout, PingOptions options, Boolean async)
+   at System.Net.NetworkInformation.Ping.SendAsync(IPAddress address, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   --- End of inner exception stack trace ---
+   at System.Net.NetworkInformation.Ping.SendAsync(IPAddress address, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   at System.Net.NetworkInformation.Ping.SendAsync(String hostNameOrAddress, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   at System.Net.NetworkInformation.Ping.SendAsync(String hostNameOrAddress, Object userToken)
+   at System.Net.NetworkInformation.Ping.<>c__DisplayClass56_0.<SendPingAsync>b__0(TaskCompletionSource`1 tcs)
+   at System.Net.NetworkInformation.Ping.SendPingAsyncCore(Action`1 sendAsync)
+   at System.Net.NetworkInformation.Ping.SendPingAsync(String hostNameOrAddress)
+   at STM_CanhBao.MayTinhControl.<checkIPWorker_DoWork>d__12.MoveNext() in E:\MyProjects\KhoQuanKhi_2024\KhoQuanKhi_Chien be\STM_CanhBao_Server\STM_CanhBao\MayTinhControl.cs:line 87
+2025-12-19 17:31:34.536 +07:00 [ERR] System.Net.NetworkInformation.PingException: An exception occurred during a Ping request. ---> System.ComponentModel.Win32Exception: The network location cannot be reached. For information about network troubleshooting, see Windows Help
+   at System.Net.NetworkInformation.Ping.InternalSend(IPAddress address, Byte[] buffer, Int32 timeout, PingOptions options, Boolean async)
+   at System.Net.NetworkInformation.Ping.SendAsync(IPAddress address, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   --- End of inner exception stack trace ---
+   at System.Net.NetworkInformation.Ping.SendAsync(IPAddress address, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   at System.Net.NetworkInformation.Ping.SendAsync(String hostNameOrAddress, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   at System.Net.NetworkInformation.Ping.SendAsync(String hostNameOrAddress, Object userToken)
+   at System.Net.NetworkInformation.Ping.<>c__DisplayClass56_0.<SendPingAsync>b__0(TaskCompletionSource`1 tcs)
+   at System.Net.NetworkInformation.Ping.SendPingAsyncCore(Action`1 sendAsync)
+   at System.Net.NetworkInformation.Ping.SendPingAsync(String hostNameOrAddress)
+   at STM_CanhBao.MayTinhControl.<checkIPWorker_DoWork>d__12.MoveNext() in E:\MyProjects\KhoQuanKhi_2024\KhoQuanKhi_Chien be\STM_CanhBao_Server\STM_CanhBao\MayTinhControl.cs:line 87
+2025-12-19 17:31:35.529 +07:00 [INF] tu adam loi ket noi 192.168.1.5
+2025-12-19 17:31:35.532 +07:00 [INF] tu adam loi ket noi 192.168.1.5
+2025-12-19 17:31:36.552 +07:00 [ERR] System.Net.NetworkInformation.PingException: An exception occurred during a Ping request. ---> System.ComponentModel.Win32Exception: The network location cannot be reached. For information about network troubleshooting, see Windows Help
+   at System.Net.NetworkInformation.Ping.InternalSend(IPAddress address, Byte[] buffer, Int32 timeout, PingOptions options, Boolean async)
+   at System.Net.NetworkInformation.Ping.SendAsync(IPAddress address, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   --- End of inner exception stack trace ---
+   at System.Net.NetworkInformation.Ping.SendAsync(IPAddress address, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   at System.Net.NetworkInformation.Ping.SendAsync(String hostNameOrAddress, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   at System.Net.NetworkInformation.Ping.SendAsync(String hostNameOrAddress, Object userToken)
+   at System.Net.NetworkInformation.Ping.<>c__DisplayClass56_0.<SendPingAsync>b__0(TaskCompletionSource`1 tcs)
+   at System.Net.NetworkInformation.Ping.SendPingAsyncCore(Action`1 sendAsync)
+   at System.Net.NetworkInformation.Ping.SendPingAsync(String hostNameOrAddress)
+   at STM_CanhBao.MayTinhControl.<checkIPWorker_DoWork>d__12.MoveNext() in E:\MyProjects\KhoQuanKhi_2024\KhoQuanKhi_Chien be\STM_CanhBao_Server\STM_CanhBao\MayTinhControl.cs:line 87
+2025-12-19 17:31:36.552 +07:00 [ERR] System.Net.NetworkInformation.PingException: An exception occurred during a Ping request. ---> System.ComponentModel.Win32Exception: The network location cannot be reached. For information about network troubleshooting, see Windows Help
+   at System.Net.NetworkInformation.Ping.InternalSend(IPAddress address, Byte[] buffer, Int32 timeout, PingOptions options, Boolean async)
+   at System.Net.NetworkInformation.Ping.SendAsync(IPAddress address, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   --- End of inner exception stack trace ---
+   at System.Net.NetworkInformation.Ping.SendAsync(IPAddress address, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   at System.Net.NetworkInformation.Ping.SendAsync(String hostNameOrAddress, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   at System.Net.NetworkInformation.Ping.SendAsync(String hostNameOrAddress, Object userToken)
+   at System.Net.NetworkInformation.Ping.<>c__DisplayClass56_0.<SendPingAsync>b__0(TaskCompletionSource`1 tcs)
+   at System.Net.NetworkInformation.Ping.SendPingAsyncCore(Action`1 sendAsync)
+   at System.Net.NetworkInformation.Ping.SendPingAsync(String hostNameOrAddress)
+   at STM_CanhBao.MayTinhControl.<checkIPWorker_DoWork>d__12.MoveNext() in E:\MyProjects\KhoQuanKhi_2024\KhoQuanKhi_Chien be\STM_CanhBao_Server\STM_CanhBao\MayTinhControl.cs:line 87
+2025-12-19 17:31:38.555 +07:00 [ERR] System.Net.NetworkInformation.PingException: An exception occurred during a Ping request. ---> System.ComponentModel.Win32Exception: The network location cannot be reached. For information about network troubleshooting, see Windows Help
+   at System.Net.NetworkInformation.Ping.InternalSend(IPAddress address, Byte[] buffer, Int32 timeout, PingOptions options, Boolean async)
+   at System.Net.NetworkInformation.Ping.SendAsync(IPAddress address, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   --- End of inner exception stack trace ---
+   at System.Net.NetworkInformation.Ping.SendAsync(IPAddress address, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   at System.Net.NetworkInformation.Ping.SendAsync(String hostNameOrAddress, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   at System.Net.NetworkInformation.Ping.SendAsync(String hostNameOrAddress, Object userToken)
+   at System.Net.NetworkInformation.Ping.<>c__DisplayClass56_0.<SendPingAsync>b__0(TaskCompletionSource`1 tcs)
+   at System.Net.NetworkInformation.Ping.SendPingAsyncCore(Action`1 sendAsync)
+   at System.Net.NetworkInformation.Ping.SendPingAsync(String hostNameOrAddress)
+   at STM_CanhBao.MayTinhControl.<checkIPWorker_DoWork>d__12.MoveNext() in E:\MyProjects\KhoQuanKhi_2024\KhoQuanKhi_Chien be\STM_CanhBao_Server\STM_CanhBao\MayTinhControl.cs:line 87
+2025-12-19 17:31:38.558 +07:00 [ERR] System.Net.NetworkInformation.PingException: An exception occurred during a Ping request. ---> System.ComponentModel.Win32Exception: The network location cannot be reached. For information about network troubleshooting, see Windows Help
+   at System.Net.NetworkInformation.Ping.InternalSend(IPAddress address, Byte[] buffer, Int32 timeout, PingOptions options, Boolean async)
+   at System.Net.NetworkInformation.Ping.SendAsync(IPAddress address, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   --- End of inner exception stack trace ---
+   at System.Net.NetworkInformation.Ping.SendAsync(IPAddress address, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   at System.Net.NetworkInformation.Ping.SendAsync(String hostNameOrAddress, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   at System.Net.NetworkInformation.Ping.SendAsync(String hostNameOrAddress, Object userToken)
+   at System.Net.NetworkInformation.Ping.<>c__DisplayClass56_0.<SendPingAsync>b__0(TaskCompletionSource`1 tcs)
+   at System.Net.NetworkInformation.Ping.SendPingAsyncCore(Action`1 sendAsync)
+   at System.Net.NetworkInformation.Ping.SendPingAsync(String hostNameOrAddress)
+   at STM_CanhBao.MayTinhControl.<checkIPWorker_DoWork>d__12.MoveNext() in E:\MyProjects\KhoQuanKhi_2024\KhoQuanKhi_Chien be\STM_CanhBao_Server\STM_CanhBao\MayTinhControl.cs:line 87
+2025-12-19 17:31:39.496 +07:00 [INF] tu adam loi ket noi 192.168.1.5
+2025-12-19 17:31:39.497 +07:00 [INF] tu adam loi ket noi 192.168.1.5
+2025-12-19 17:31:40.542 +07:00 [ERR] System.Net.NetworkInformation.PingException: An exception occurred during a Ping request. ---> System.ComponentModel.Win32Exception: The network location cannot be reached. For information about network troubleshooting, see Windows Help
+   at System.Net.NetworkInformation.Ping.InternalSend(IPAddress address, Byte[] buffer, Int32 timeout, PingOptions options, Boolean async)
+   at System.Net.NetworkInformation.Ping.SendAsync(IPAddress address, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   --- End of inner exception stack trace ---
+   at System.Net.NetworkInformation.Ping.SendAsync(IPAddress address, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   at System.Net.NetworkInformation.Ping.SendAsync(String hostNameOrAddress, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   at System.Net.NetworkInformation.Ping.SendAsync(String hostNameOrAddress, Object userToken)
+   at System.Net.NetworkInformation.Ping.<>c__DisplayClass56_0.<SendPingAsync>b__0(TaskCompletionSource`1 tcs)
+   at System.Net.NetworkInformation.Ping.SendPingAsyncCore(Action`1 sendAsync)
+   at System.Net.NetworkInformation.Ping.SendPingAsync(String hostNameOrAddress)
+   at STM_CanhBao.MayTinhControl.<checkIPWorker_DoWork>d__12.MoveNext() in E:\MyProjects\KhoQuanKhi_2024\KhoQuanKhi_Chien be\STM_CanhBao_Server\STM_CanhBao\MayTinhControl.cs:line 87
+2025-12-19 17:31:40.542 +07:00 [ERR] System.Net.NetworkInformation.PingException: An exception occurred during a Ping request. ---> System.ComponentModel.Win32Exception: The network location cannot be reached. For information about network troubleshooting, see Windows Help
+   at System.Net.NetworkInformation.Ping.InternalSend(IPAddress address, Byte[] buffer, Int32 timeout, PingOptions options, Boolean async)
+   at System.Net.NetworkInformation.Ping.SendAsync(IPAddress address, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   --- End of inner exception stack trace ---
+   at System.Net.NetworkInformation.Ping.SendAsync(IPAddress address, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   at System.Net.NetworkInformation.Ping.SendAsync(String hostNameOrAddress, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   at System.Net.NetworkInformation.Ping.SendAsync(String hostNameOrAddress, Object userToken)
+   at System.Net.NetworkInformation.Ping.<>c__DisplayClass56_0.<SendPingAsync>b__0(TaskCompletionSource`1 tcs)
+   at System.Net.NetworkInformation.Ping.SendPingAsyncCore(Action`1 sendAsync)
+   at System.Net.NetworkInformation.Ping.SendPingAsync(String hostNameOrAddress)
+   at STM_CanhBao.MayTinhControl.<checkIPWorker_DoWork>d__12.MoveNext() in E:\MyProjects\KhoQuanKhi_2024\KhoQuanKhi_Chien be\STM_CanhBao_Server\STM_CanhBao\MayTinhControl.cs:line 87
+2025-12-19 17:31:42.551 +07:00 [ERR] System.Net.NetworkInformation.PingException: An exception occurred during a Ping request. ---> System.ComponentModel.Win32Exception: The network location cannot be reached. For information about network troubleshooting, see Windows Help
+   at System.Net.NetworkInformation.Ping.InternalSend(IPAddress address, Byte[] buffer, Int32 timeout, PingOptions options, Boolean async)
+   at System.Net.NetworkInformation.Ping.SendAsync(IPAddress address, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   --- End of inner exception stack trace ---
+   at System.Net.NetworkInformation.Ping.SendAsync(IPAddress address, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   at System.Net.NetworkInformation.Ping.SendAsync(String hostNameOrAddress, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   at System.Net.NetworkInformation.Ping.SendAsync(String hostNameOrAddress, Object userToken)
+   at System.Net.NetworkInformation.Ping.<>c__DisplayClass56_0.<SendPingAsync>b__0(TaskCompletionSource`1 tcs)
+   at System.Net.NetworkInformation.Ping.SendPingAsyncCore(Action`1 sendAsync)
+   at System.Net.NetworkInformation.Ping.SendPingAsync(String hostNameOrAddress)
+   at STM_CanhBao.MayTinhControl.<checkIPWorker_DoWork>d__12.MoveNext() in E:\MyProjects\KhoQuanKhi_2024\KhoQuanKhi_Chien be\STM_CanhBao_Server\STM_CanhBao\MayTinhControl.cs:line 87
+2025-12-19 17:31:42.551 +07:00 [ERR] System.Net.NetworkInformation.PingException: An exception occurred during a Ping request. ---> System.ComponentModel.Win32Exception: The network location cannot be reached. For information about network troubleshooting, see Windows Help
+   at System.Net.NetworkInformation.Ping.InternalSend(IPAddress address, Byte[] buffer, Int32 timeout, PingOptions options, Boolean async)
+   at System.Net.NetworkInformation.Ping.SendAsync(IPAddress address, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   --- End of inner exception stack trace ---
+   at System.Net.NetworkInformation.Ping.SendAsync(IPAddress address, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   at System.Net.NetworkInformation.Ping.SendAsync(String hostNameOrAddress, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   at System.Net.NetworkInformation.Ping.SendAsync(String hostNameOrAddress, Object userToken)
+   at System.Net.NetworkInformation.Ping.<>c__DisplayClass56_0.<SendPingAsync>b__0(TaskCompletionSource`1 tcs)
+   at System.Net.NetworkInformation.Ping.SendPingAsyncCore(Action`1 sendAsync)
+   at System.Net.NetworkInformation.Ping.SendPingAsync(String hostNameOrAddress)
+   at STM_CanhBao.MayTinhControl.<checkIPWorker_DoWork>d__12.MoveNext() in E:\MyProjects\KhoQuanKhi_2024\KhoQuanKhi_Chien be\STM_CanhBao_Server\STM_CanhBao\MayTinhControl.cs:line 87
+2025-12-19 17:31:43.496 +07:00 [INF] tu adam loi ket noi 192.168.1.5
+2025-12-19 17:31:43.497 +07:00 [INF] tu adam loi ket noi 192.168.1.5
+2025-12-19 17:31:44.540 +07:00 [ERR] System.Net.NetworkInformation.PingException: An exception occurred during a Ping request. ---> System.ComponentModel.Win32Exception: The network location cannot be reached. For information about network troubleshooting, see Windows Help
+   at System.Net.NetworkInformation.Ping.InternalSend(IPAddress address, Byte[] buffer, Int32 timeout, PingOptions options, Boolean async)
+   at System.Net.NetworkInformation.Ping.SendAsync(IPAddress address, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   --- End of inner exception stack trace ---
+   at System.Net.NetworkInformation.Ping.SendAsync(IPAddress address, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   at System.Net.NetworkInformation.Ping.SendAsync(String hostNameOrAddress, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   at System.Net.NetworkInformation.Ping.SendAsync(String hostNameOrAddress, Object userToken)
+   at System.Net.NetworkInformation.Ping.<>c__DisplayClass56_0.<SendPingAsync>b__0(TaskCompletionSource`1 tcs)
+   at System.Net.NetworkInformation.Ping.SendPingAsyncCore(Action`1 sendAsync)
+   at System.Net.NetworkInformation.Ping.SendPingAsync(String hostNameOrAddress)
+   at STM_CanhBao.MayTinhControl.<checkIPWorker_DoWork>d__12.MoveNext() in E:\MyProjects\KhoQuanKhi_2024\KhoQuanKhi_Chien be\STM_CanhBao_Server\STM_CanhBao\MayTinhControl.cs:line 87
+2025-12-19 17:31:44.540 +07:00 [ERR] System.Net.NetworkInformation.PingException: An exception occurred during a Ping request. ---> System.ComponentModel.Win32Exception: The network location cannot be reached. For information about network troubleshooting, see Windows Help
+   at System.Net.NetworkInformation.Ping.InternalSend(IPAddress address, Byte[] buffer, Int32 timeout, PingOptions options, Boolean async)
+   at System.Net.NetworkInformation.Ping.SendAsync(IPAddress address, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   --- End of inner exception stack trace ---
+   at System.Net.NetworkInformation.Ping.SendAsync(IPAddress address, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   at System.Net.NetworkInformation.Ping.SendAsync(String hostNameOrAddress, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   at System.Net.NetworkInformation.Ping.SendAsync(String hostNameOrAddress, Object userToken)
+   at System.Net.NetworkInformation.Ping.<>c__DisplayClass56_0.<SendPingAsync>b__0(TaskCompletionSource`1 tcs)
+   at System.Net.NetworkInformation.Ping.SendPingAsyncCore(Action`1 sendAsync)
+   at System.Net.NetworkInformation.Ping.SendPingAsync(String hostNameOrAddress)
+   at STM_CanhBao.MayTinhControl.<checkIPWorker_DoWork>d__12.MoveNext() in E:\MyProjects\KhoQuanKhi_2024\KhoQuanKhi_Chien be\STM_CanhBao_Server\STM_CanhBao\MayTinhControl.cs:line 87
+2025-12-19 17:31:46.538 +07:00 [ERR] System.Net.NetworkInformation.PingException: An exception occurred during a Ping request. ---> System.ComponentModel.Win32Exception: The network location cannot be reached. For information about network troubleshooting, see Windows Help
+   at System.Net.NetworkInformation.Ping.InternalSend(IPAddress address, Byte[] buffer, Int32 timeout, PingOptions options, Boolean async)
+   at System.Net.NetworkInformation.Ping.SendAsync(IPAddress address, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   --- End of inner exception stack trace ---
+   at System.Net.NetworkInformation.Ping.SendAsync(IPAddress address, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   at System.Net.NetworkInformation.Ping.SendAsync(String hostNameOrAddress, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   at System.Net.NetworkInformation.Ping.SendAsync(String hostNameOrAddress, Object userToken)
+   at System.Net.NetworkInformation.Ping.<>c__DisplayClass56_0.<SendPingAsync>b__0(TaskCompletionSource`1 tcs)
+   at System.Net.NetworkInformation.Ping.SendPingAsyncCore(Action`1 sendAsync)
+   at System.Net.NetworkInformation.Ping.SendPingAsync(String hostNameOrAddress)
+   at STM_CanhBao.MayTinhControl.<checkIPWorker_DoWork>d__12.MoveNext() in E:\MyProjects\KhoQuanKhi_2024\KhoQuanKhi_Chien be\STM_CanhBao_Server\STM_CanhBao\MayTinhControl.cs:line 87
+2025-12-19 17:31:46.538 +07:00 [ERR] System.Net.NetworkInformation.PingException: An exception occurred during a Ping request. ---> System.ComponentModel.Win32Exception: The network location cannot be reached. For information about network troubleshooting, see Windows Help
+   at System.Net.NetworkInformation.Ping.InternalSend(IPAddress address, Byte[] buffer, Int32 timeout, PingOptions options, Boolean async)
+   at System.Net.NetworkInformation.Ping.SendAsync(IPAddress address, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   --- End of inner exception stack trace ---
+   at System.Net.NetworkInformation.Ping.SendAsync(IPAddress address, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   at System.Net.NetworkInformation.Ping.SendAsync(String hostNameOrAddress, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   at System.Net.NetworkInformation.Ping.SendAsync(String hostNameOrAddress, Object userToken)
+   at System.Net.NetworkInformation.Ping.<>c__DisplayClass56_0.<SendPingAsync>b__0(TaskCompletionSource`1 tcs)
+   at System.Net.NetworkInformation.Ping.SendPingAsyncCore(Action`1 sendAsync)
+   at System.Net.NetworkInformation.Ping.SendPingAsync(String hostNameOrAddress)
+   at STM_CanhBao.MayTinhControl.<checkIPWorker_DoWork>d__12.MoveNext() in E:\MyProjects\KhoQuanKhi_2024\KhoQuanKhi_Chien be\STM_CanhBao_Server\STM_CanhBao\MayTinhControl.cs:line 87
+2025-12-19 17:31:47.528 +07:00 [INF] tu adam loi ket noi 192.168.1.5
+2025-12-19 17:31:47.529 +07:00 [INF] tu adam loi ket noi 192.168.1.5
+2025-12-19 17:31:48.561 +07:00 [ERR] System.Net.NetworkInformation.PingException: An exception occurred during a Ping request. ---> System.ComponentModel.Win32Exception: The network location cannot be reached. For information about network troubleshooting, see Windows Help
+   at System.Net.NetworkInformation.Ping.InternalSend(IPAddress address, Byte[] buffer, Int32 timeout, PingOptions options, Boolean async)
+   at System.Net.NetworkInformation.Ping.SendAsync(IPAddress address, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   --- End of inner exception stack trace ---
+   at System.Net.NetworkInformation.Ping.SendAsync(IPAddress address, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   at System.Net.NetworkInformation.Ping.SendAsync(String hostNameOrAddress, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   at System.Net.NetworkInformation.Ping.SendAsync(String hostNameOrAddress, Object userToken)
+   at System.Net.NetworkInformation.Ping.<>c__DisplayClass56_0.<SendPingAsync>b__0(TaskCompletionSource`1 tcs)
+   at System.Net.NetworkInformation.Ping.SendPingAsyncCore(Action`1 sendAsync)
+   at System.Net.NetworkInformation.Ping.SendPingAsync(String hostNameOrAddress)
+   at STM_CanhBao.MayTinhControl.<checkIPWorker_DoWork>d__12.MoveNext() in E:\MyProjects\KhoQuanKhi_2024\KhoQuanKhi_Chien be\STM_CanhBao_Server\STM_CanhBao\MayTinhControl.cs:line 87
+2025-12-19 17:31:48.561 +07:00 [ERR] System.Net.NetworkInformation.PingException: An exception occurred during a Ping request. ---> System.ComponentModel.Win32Exception: The network location cannot be reached. For information about network troubleshooting, see Windows Help
+   at System.Net.NetworkInformation.Ping.InternalSend(IPAddress address, Byte[] buffer, Int32 timeout, PingOptions options, Boolean async)
+   at System.Net.NetworkInformation.Ping.SendAsync(IPAddress address, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   --- End of inner exception stack trace ---
+   at System.Net.NetworkInformation.Ping.SendAsync(IPAddress address, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   at System.Net.NetworkInformation.Ping.SendAsync(String hostNameOrAddress, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   at System.Net.NetworkInformation.Ping.SendAsync(String hostNameOrAddress, Object userToken)
+   at System.Net.NetworkInformation.Ping.<>c__DisplayClass56_0.<SendPingAsync>b__0(TaskCompletionSource`1 tcs)
+   at System.Net.NetworkInformation.Ping.SendPingAsyncCore(Action`1 sendAsync)
+   at System.Net.NetworkInformation.Ping.SendPingAsync(String hostNameOrAddress)
+   at STM_CanhBao.MayTinhControl.<checkIPWorker_DoWork>d__12.MoveNext() in E:\MyProjects\KhoQuanKhi_2024\KhoQuanKhi_Chien be\STM_CanhBao_Server\STM_CanhBao\MayTinhControl.cs:line 87
+2025-12-19 17:31:50.556 +07:00 [ERR] System.Net.NetworkInformation.PingException: An exception occurred during a Ping request. ---> System.ComponentModel.Win32Exception: The network location cannot be reached. For information about network troubleshooting, see Windows Help
+   at System.Net.NetworkInformation.Ping.InternalSend(IPAddress address, Byte[] buffer, Int32 timeout, PingOptions options, Boolean async)
+   at System.Net.NetworkInformation.Ping.SendAsync(IPAddress address, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   --- End of inner exception stack trace ---
+   at System.Net.NetworkInformation.Ping.SendAsync(IPAddress address, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   at System.Net.NetworkInformation.Ping.SendAsync(String hostNameOrAddress, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   at System.Net.NetworkInformation.Ping.SendAsync(String hostNameOrAddress, Object userToken)
+   at System.Net.NetworkInformation.Ping.<>c__DisplayClass56_0.<SendPingAsync>b__0(TaskCompletionSource`1 tcs)
+   at System.Net.NetworkInformation.Ping.SendPingAsyncCore(Action`1 sendAsync)
+   at System.Net.NetworkInformation.Ping.SendPingAsync(String hostNameOrAddress)
+   at STM_CanhBao.MayTinhControl.<checkIPWorker_DoWork>d__12.MoveNext() in E:\MyProjects\KhoQuanKhi_2024\KhoQuanKhi_Chien be\STM_CanhBao_Server\STM_CanhBao\MayTinhControl.cs:line 87
+2025-12-19 17:31:50.557 +07:00 [ERR] System.Net.NetworkInformation.PingException: An exception occurred during a Ping request. ---> System.ComponentModel.Win32Exception: The network location cannot be reached. For information about network troubleshooting, see Windows Help
+   at System.Net.NetworkInformation.Ping.InternalSend(IPAddress address, Byte[] buffer, Int32 timeout, PingOptions options, Boolean async)
+   at System.Net.NetworkInformation.Ping.SendAsync(IPAddress address, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   --- End of inner exception stack trace ---
+   at System.Net.NetworkInformation.Ping.SendAsync(IPAddress address, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   at System.Net.NetworkInformation.Ping.SendAsync(String hostNameOrAddress, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   at System.Net.NetworkInformation.Ping.SendAsync(String hostNameOrAddress, Object userToken)
+   at System.Net.NetworkInformation.Ping.<>c__DisplayClass56_0.<SendPingAsync>b__0(TaskCompletionSource`1 tcs)
+   at System.Net.NetworkInformation.Ping.SendPingAsyncCore(Action`1 sendAsync)
+   at System.Net.NetworkInformation.Ping.SendPingAsync(String hostNameOrAddress)
+   at STM_CanhBao.MayTinhControl.<checkIPWorker_DoWork>d__12.MoveNext() in E:\MyProjects\KhoQuanKhi_2024\KhoQuanKhi_Chien be\STM_CanhBao_Server\STM_CanhBao\MayTinhControl.cs:line 87
+2025-12-19 17:31:51.527 +07:00 [INF] tu adam loi ket noi 192.168.1.5
+2025-12-19 17:31:51.528 +07:00 [INF] tu adam loi ket noi 192.168.1.5
+2025-12-19 17:31:52.556 +07:00 [ERR] System.Net.NetworkInformation.PingException: An exception occurred during a Ping request. ---> System.ComponentModel.Win32Exception: The network location cannot be reached. For information about network troubleshooting, see Windows Help
+   at System.Net.NetworkInformation.Ping.InternalSend(IPAddress address, Byte[] buffer, Int32 timeout, PingOptions options, Boolean async)
+   at System.Net.NetworkInformation.Ping.SendAsync(IPAddress address, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   --- End of inner exception stack trace ---
+   at System.Net.NetworkInformation.Ping.SendAsync(IPAddress address, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   at System.Net.NetworkInformation.Ping.SendAsync(String hostNameOrAddress, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   at System.Net.NetworkInformation.Ping.SendAsync(String hostNameOrAddress, Object userToken)
+   at System.Net.NetworkInformation.Ping.<>c__DisplayClass56_0.<SendPingAsync>b__0(TaskCompletionSource`1 tcs)
+   at System.Net.NetworkInformation.Ping.SendPingAsyncCore(Action`1 sendAsync)
+   at System.Net.NetworkInformation.Ping.SendPingAsync(String hostNameOrAddress)
+   at STM_CanhBao.MayTinhControl.<checkIPWorker_DoWork>d__12.MoveNext() in E:\MyProjects\KhoQuanKhi_2024\KhoQuanKhi_Chien be\STM_CanhBao_Server\STM_CanhBao\MayTinhControl.cs:line 87
+2025-12-19 17:31:52.556 +07:00 [ERR] System.Net.NetworkInformation.PingException: An exception occurred during a Ping request. ---> System.ComponentModel.Win32Exception: The network location cannot be reached. For information about network troubleshooting, see Windows Help
+   at System.Net.NetworkInformation.Ping.InternalSend(IPAddress address, Byte[] buffer, Int32 timeout, PingOptions options, Boolean async)
+   at System.Net.NetworkInformation.Ping.SendAsync(IPAddress address, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   --- End of inner exception stack trace ---
+   at System.Net.NetworkInformation.Ping.SendAsync(IPAddress address, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   at System.Net.NetworkInformation.Ping.SendAsync(String hostNameOrAddress, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   at System.Net.NetworkInformation.Ping.SendAsync(String hostNameOrAddress, Object userToken)
+   at System.Net.NetworkInformation.Ping.<>c__DisplayClass56_0.<SendPingAsync>b__0(TaskCompletionSource`1 tcs)
+   at System.Net.NetworkInformation.Ping.SendPingAsyncCore(Action`1 sendAsync)
+   at System.Net.NetworkInformation.Ping.SendPingAsync(String hostNameOrAddress)
+   at STM_CanhBao.MayTinhControl.<checkIPWorker_DoWork>d__12.MoveNext() in E:\MyProjects\KhoQuanKhi_2024\KhoQuanKhi_Chien be\STM_CanhBao_Server\STM_CanhBao\MayTinhControl.cs:line 87
+2025-12-19 17:31:54.551 +07:00 [ERR] System.Net.NetworkInformation.PingException: An exception occurred during a Ping request. ---> System.ComponentModel.Win32Exception: The network location cannot be reached. For information about network troubleshooting, see Windows Help
+   at System.Net.NetworkInformation.Ping.InternalSend(IPAddress address, Byte[] buffer, Int32 timeout, PingOptions options, Boolean async)
+   at System.Net.NetworkInformation.Ping.SendAsync(IPAddress address, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   --- End of inner exception stack trace ---
+   at System.Net.NetworkInformation.Ping.SendAsync(IPAddress address, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   at System.Net.NetworkInformation.Ping.SendAsync(String hostNameOrAddress, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   at System.Net.NetworkInformation.Ping.SendAsync(String hostNameOrAddress, Object userToken)
+   at System.Net.NetworkInformation.Ping.<>c__DisplayClass56_0.<SendPingAsync>b__0(TaskCompletionSource`1 tcs)
+   at System.Net.NetworkInformation.Ping.SendPingAsyncCore(Action`1 sendAsync)
+   at System.Net.NetworkInformation.Ping.SendPingAsync(String hostNameOrAddress)
+   at STM_CanhBao.MayTinhControl.<checkIPWorker_DoWork>d__12.MoveNext() in E:\MyProjects\KhoQuanKhi_2024\KhoQuanKhi_Chien be\STM_CanhBao_Server\STM_CanhBao\MayTinhControl.cs:line 87
+2025-12-19 17:31:54.552 +07:00 [ERR] System.Net.NetworkInformation.PingException: An exception occurred during a Ping request. ---> System.ComponentModel.Win32Exception: The network location cannot be reached. For information about network troubleshooting, see Windows Help
+   at System.Net.NetworkInformation.Ping.InternalSend(IPAddress address, Byte[] buffer, Int32 timeout, PingOptions options, Boolean async)
+   at System.Net.NetworkInformation.Ping.SendAsync(IPAddress address, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   --- End of inner exception stack trace ---
+   at System.Net.NetworkInformation.Ping.SendAsync(IPAddress address, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   at System.Net.NetworkInformation.Ping.SendAsync(String hostNameOrAddress, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   at System.Net.NetworkInformation.Ping.SendAsync(String hostNameOrAddress, Object userToken)
+   at System.Net.NetworkInformation.Ping.<>c__DisplayClass56_0.<SendPingAsync>b__0(TaskCompletionSource`1 tcs)
+   at System.Net.NetworkInformation.Ping.SendPingAsyncCore(Action`1 sendAsync)
+   at System.Net.NetworkInformation.Ping.SendPingAsync(String hostNameOrAddress)
+   at STM_CanhBao.MayTinhControl.<checkIPWorker_DoWork>d__12.MoveNext() in E:\MyProjects\KhoQuanKhi_2024\KhoQuanKhi_Chien be\STM_CanhBao_Server\STM_CanhBao\MayTinhControl.cs:line 87
+2025-12-19 17:31:55.528 +07:00 [INF] tu adam loi ket noi 192.168.1.5
+2025-12-19 17:31:55.529 +07:00 [INF] tu adam loi ket noi 192.168.1.5
+2025-12-19 17:31:56.561 +07:00 [ERR] System.Net.NetworkInformation.PingException: An exception occurred during a Ping request. ---> System.ComponentModel.Win32Exception: The network location cannot be reached. For information about network troubleshooting, see Windows Help
+   at System.Net.NetworkInformation.Ping.InternalSend(IPAddress address, Byte[] buffer, Int32 timeout, PingOptions options, Boolean async)
+   at System.Net.NetworkInformation.Ping.SendAsync(IPAddress address, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   --- End of inner exception stack trace ---
+   at System.Net.NetworkInformation.Ping.SendAsync(IPAddress address, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   at System.Net.NetworkInformation.Ping.SendAsync(String hostNameOrAddress, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   at System.Net.NetworkInformation.Ping.SendAsync(String hostNameOrAddress, Object userToken)
+   at System.Net.NetworkInformation.Ping.<>c__DisplayClass56_0.<SendPingAsync>b__0(TaskCompletionSource`1 tcs)
+   at System.Net.NetworkInformation.Ping.SendPingAsyncCore(Action`1 sendAsync)
+   at System.Net.NetworkInformation.Ping.SendPingAsync(String hostNameOrAddress)
+   at STM_CanhBao.MayTinhControl.<checkIPWorker_DoWork>d__12.MoveNext() in E:\MyProjects\KhoQuanKhi_2024\KhoQuanKhi_Chien be\STM_CanhBao_Server\STM_CanhBao\MayTinhControl.cs:line 87
+2025-12-19 17:31:56.563 +07:00 [ERR] System.Net.NetworkInformation.PingException: An exception occurred during a Ping request. ---> System.ComponentModel.Win32Exception: The network location cannot be reached. For information about network troubleshooting, see Windows Help
+   at System.Net.NetworkInformation.Ping.InternalSend(IPAddress address, Byte[] buffer, Int32 timeout, PingOptions options, Boolean async)
+   at System.Net.NetworkInformation.Ping.SendAsync(IPAddress address, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   --- End of inner exception stack trace ---
+   at System.Net.NetworkInformation.Ping.SendAsync(IPAddress address, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   at System.Net.NetworkInformation.Ping.SendAsync(String hostNameOrAddress, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   at System.Net.NetworkInformation.Ping.SendAsync(String hostNameOrAddress, Object userToken)
+   at System.Net.NetworkInformation.Ping.<>c__DisplayClass56_0.<SendPingAsync>b__0(TaskCompletionSource`1 tcs)
+   at System.Net.NetworkInformation.Ping.SendPingAsyncCore(Action`1 sendAsync)
+   at System.Net.NetworkInformation.Ping.SendPingAsync(String hostNameOrAddress)
+   at STM_CanhBao.MayTinhControl.<checkIPWorker_DoWork>d__12.MoveNext() in E:\MyProjects\KhoQuanKhi_2024\KhoQuanKhi_Chien be\STM_CanhBao_Server\STM_CanhBao\MayTinhControl.cs:line 87
+2025-12-19 17:31:58.566 +07:00 [ERR] System.Net.NetworkInformation.PingException: An exception occurred during a Ping request. ---> System.ComponentModel.Win32Exception: The network location cannot be reached. For information about network troubleshooting, see Windows Help
+   at System.Net.NetworkInformation.Ping.InternalSend(IPAddress address, Byte[] buffer, Int32 timeout, PingOptions options, Boolean async)
+   at System.Net.NetworkInformation.Ping.SendAsync(IPAddress address, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   --- End of inner exception stack trace ---
+   at System.Net.NetworkInformation.Ping.SendAsync(IPAddress address, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   at System.Net.NetworkInformation.Ping.SendAsync(String hostNameOrAddress, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   at System.Net.NetworkInformation.Ping.SendAsync(String hostNameOrAddress, Object userToken)
+   at System.Net.NetworkInformation.Ping.<>c__DisplayClass56_0.<SendPingAsync>b__0(TaskCompletionSource`1 tcs)
+   at System.Net.NetworkInformation.Ping.SendPingAsyncCore(Action`1 sendAsync)
+   at System.Net.NetworkInformation.Ping.SendPingAsync(String hostNameOrAddress)
+   at STM_CanhBao.MayTinhControl.<checkIPWorker_DoWork>d__12.MoveNext() in E:\MyProjects\KhoQuanKhi_2024\KhoQuanKhi_Chien be\STM_CanhBao_Server\STM_CanhBao\MayTinhControl.cs:line 87
+2025-12-19 17:31:58.567 +07:00 [ERR] System.Net.NetworkInformation.PingException: An exception occurred during a Ping request. ---> System.ComponentModel.Win32Exception: The network location cannot be reached. For information about network troubleshooting, see Windows Help
+   at System.Net.NetworkInformation.Ping.InternalSend(IPAddress address, Byte[] buffer, Int32 timeout, PingOptions options, Boolean async)
+   at System.Net.NetworkInformation.Ping.SendAsync(IPAddress address, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   --- End of inner exception stack trace ---
+   at System.Net.NetworkInformation.Ping.SendAsync(IPAddress address, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   at System.Net.NetworkInformation.Ping.SendAsync(String hostNameOrAddress, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   at System.Net.NetworkInformation.Ping.SendAsync(String hostNameOrAddress, Object userToken)
+   at System.Net.NetworkInformation.Ping.<>c__DisplayClass56_0.<SendPingAsync>b__0(TaskCompletionSource`1 tcs)
+   at System.Net.NetworkInformation.Ping.SendPingAsyncCore(Action`1 sendAsync)
+   at System.Net.NetworkInformation.Ping.SendPingAsync(String hostNameOrAddress)
+   at STM_CanhBao.MayTinhControl.<checkIPWorker_DoWork>d__12.MoveNext() in E:\MyProjects\KhoQuanKhi_2024\KhoQuanKhi_Chien be\STM_CanhBao_Server\STM_CanhBao\MayTinhControl.cs:line 87
+2025-12-19 17:31:59.559 +07:00 [INF] tu adam loi ket noi 192.168.1.5
+2025-12-19 17:31:59.559 +07:00 [INF] tu adam loi ket noi 192.168.1.5
+2025-12-19 17:32:00.564 +07:00 [ERR] System.Net.NetworkInformation.PingException: An exception occurred during a Ping request. ---> System.ComponentModel.Win32Exception: The network location cannot be reached. For information about network troubleshooting, see Windows Help
+   at System.Net.NetworkInformation.Ping.InternalSend(IPAddress address, Byte[] buffer, Int32 timeout, PingOptions options, Boolean async)
+   at System.Net.NetworkInformation.Ping.SendAsync(IPAddress address, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   --- End of inner exception stack trace ---
+   at System.Net.NetworkInformation.Ping.SendAsync(IPAddress address, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   at System.Net.NetworkInformation.Ping.SendAsync(String hostNameOrAddress, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   at System.Net.NetworkInformation.Ping.SendAsync(String hostNameOrAddress, Object userToken)
+   at System.Net.NetworkInformation.Ping.<>c__DisplayClass56_0.<SendPingAsync>b__0(TaskCompletionSource`1 tcs)
+   at System.Net.NetworkInformation.Ping.SendPingAsyncCore(Action`1 sendAsync)
+   at System.Net.NetworkInformation.Ping.SendPingAsync(String hostNameOrAddress)
+   at STM_CanhBao.MayTinhControl.<checkIPWorker_DoWork>d__12.MoveNext() in E:\MyProjects\KhoQuanKhi_2024\KhoQuanKhi_Chien be\STM_CanhBao_Server\STM_CanhBao\MayTinhControl.cs:line 87
+2025-12-19 17:32:00.565 +07:00 [ERR] System.Net.NetworkInformation.PingException: An exception occurred during a Ping request. ---> System.ComponentModel.Win32Exception: The network location cannot be reached. For information about network troubleshooting, see Windows Help
+   at System.Net.NetworkInformation.Ping.InternalSend(IPAddress address, Byte[] buffer, Int32 timeout, PingOptions options, Boolean async)
+   at System.Net.NetworkInformation.Ping.SendAsync(IPAddress address, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   --- End of inner exception stack trace ---
+   at System.Net.NetworkInformation.Ping.SendAsync(IPAddress address, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   at System.Net.NetworkInformation.Ping.SendAsync(String hostNameOrAddress, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   at System.Net.NetworkInformation.Ping.SendAsync(String hostNameOrAddress, Object userToken)
+   at System.Net.NetworkInformation.Ping.<>c__DisplayClass56_0.<SendPingAsync>b__0(TaskCompletionSource`1 tcs)
+   at System.Net.NetworkInformation.Ping.SendPingAsyncCore(Action`1 sendAsync)
+   at System.Net.NetworkInformation.Ping.SendPingAsync(String hostNameOrAddress)
+   at STM_CanhBao.MayTinhControl.<checkIPWorker_DoWork>d__12.MoveNext() in E:\MyProjects\KhoQuanKhi_2024\KhoQuanKhi_Chien be\STM_CanhBao_Server\STM_CanhBao\MayTinhControl.cs:line 87
+2025-12-19 17:32:02.571 +07:00 [ERR] System.Net.NetworkInformation.PingException: An exception occurred during a Ping request. ---> System.ComponentModel.Win32Exception: The network location cannot be reached. For information about network troubleshooting, see Windows Help
+   at System.Net.NetworkInformation.Ping.InternalSend(IPAddress address, Byte[] buffer, Int32 timeout, PingOptions options, Boolean async)
+   at System.Net.NetworkInformation.Ping.SendAsync(IPAddress address, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   --- End of inner exception stack trace ---
+   at System.Net.NetworkInformation.Ping.SendAsync(IPAddress address, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   at System.Net.NetworkInformation.Ping.SendAsync(String hostNameOrAddress, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   at System.Net.NetworkInformation.Ping.SendAsync(String hostNameOrAddress, Object userToken)
+   at System.Net.NetworkInformation.Ping.<>c__DisplayClass56_0.<SendPingAsync>b__0(TaskCompletionSource`1 tcs)
+   at System.Net.NetworkInformation.Ping.SendPingAsyncCore(Action`1 sendAsync)
+   at System.Net.NetworkInformation.Ping.SendPingAsync(String hostNameOrAddress)
+   at STM_CanhBao.MayTinhControl.<checkIPWorker_DoWork>d__12.MoveNext() in E:\MyProjects\KhoQuanKhi_2024\KhoQuanKhi_Chien be\STM_CanhBao_Server\STM_CanhBao\MayTinhControl.cs:line 87
+2025-12-19 17:32:02.571 +07:00 [ERR] System.Net.NetworkInformation.PingException: An exception occurred during a Ping request. ---> System.ComponentModel.Win32Exception: The network location cannot be reached. For information about network troubleshooting, see Windows Help
+   at System.Net.NetworkInformation.Ping.InternalSend(IPAddress address, Byte[] buffer, Int32 timeout, PingOptions options, Boolean async)
+   at System.Net.NetworkInformation.Ping.SendAsync(IPAddress address, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   --- End of inner exception stack trace ---
+   at System.Net.NetworkInformation.Ping.SendAsync(IPAddress address, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   at System.Net.NetworkInformation.Ping.SendAsync(String hostNameOrAddress, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   at System.Net.NetworkInformation.Ping.SendAsync(String hostNameOrAddress, Object userToken)
+   at System.Net.NetworkInformation.Ping.<>c__DisplayClass56_0.<SendPingAsync>b__0(TaskCompletionSource`1 tcs)
+   at System.Net.NetworkInformation.Ping.SendPingAsyncCore(Action`1 sendAsync)
+   at System.Net.NetworkInformation.Ping.SendPingAsync(String hostNameOrAddress)
+   at STM_CanhBao.MayTinhControl.<checkIPWorker_DoWork>d__12.MoveNext() in E:\MyProjects\KhoQuanKhi_2024\KhoQuanKhi_Chien be\STM_CanhBao_Server\STM_CanhBao\MayTinhControl.cs:line 87
+2025-12-19 17:32:03.592 +07:00 [INF] tu adam loi ket noi 192.168.1.5
+2025-12-19 17:32:03.593 +07:00 [INF] tu adam loi ket noi 192.168.1.5
+2025-12-19 17:32:04.584 +07:00 [ERR] System.Net.NetworkInformation.PingException: An exception occurred during a Ping request. ---> System.ComponentModel.Win32Exception: The network location cannot be reached. For information about network troubleshooting, see Windows Help
+   at System.Net.NetworkInformation.Ping.InternalSend(IPAddress address, Byte[] buffer, Int32 timeout, PingOptions options, Boolean async)
+   at System.Net.NetworkInformation.Ping.SendAsync(IPAddress address, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   --- End of inner exception stack trace ---
+   at System.Net.NetworkInformation.Ping.SendAsync(IPAddress address, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   at System.Net.NetworkInformation.Ping.SendAsync(String hostNameOrAddress, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   at System.Net.NetworkInformation.Ping.SendAsync(String hostNameOrAddress, Object userToken)
+   at System.Net.NetworkInformation.Ping.<>c__DisplayClass56_0.<SendPingAsync>b__0(TaskCompletionSource`1 tcs)
+   at System.Net.NetworkInformation.Ping.SendPingAsyncCore(Action`1 sendAsync)
+   at System.Net.NetworkInformation.Ping.SendPingAsync(String hostNameOrAddress)
+   at STM_CanhBao.MayTinhControl.<checkIPWorker_DoWork>d__12.MoveNext() in E:\MyProjects\KhoQuanKhi_2024\KhoQuanKhi_Chien be\STM_CanhBao_Server\STM_CanhBao\MayTinhControl.cs:line 87
+2025-12-19 17:32:04.584 +07:00 [ERR] System.Net.NetworkInformation.PingException: An exception occurred during a Ping request. ---> System.ComponentModel.Win32Exception: The network location cannot be reached. For information about network troubleshooting, see Windows Help
+   at System.Net.NetworkInformation.Ping.InternalSend(IPAddress address, Byte[] buffer, Int32 timeout, PingOptions options, Boolean async)
+   at System.Net.NetworkInformation.Ping.SendAsync(IPAddress address, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   --- End of inner exception stack trace ---
+   at System.Net.NetworkInformation.Ping.SendAsync(IPAddress address, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   at System.Net.NetworkInformation.Ping.SendAsync(String hostNameOrAddress, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   at System.Net.NetworkInformation.Ping.SendAsync(String hostNameOrAddress, Object userToken)
+   at System.Net.NetworkInformation.Ping.<>c__DisplayClass56_0.<SendPingAsync>b__0(TaskCompletionSource`1 tcs)
+   at System.Net.NetworkInformation.Ping.SendPingAsyncCore(Action`1 sendAsync)
+   at System.Net.NetworkInformation.Ping.SendPingAsync(String hostNameOrAddress)
+   at STM_CanhBao.MayTinhControl.<checkIPWorker_DoWork>d__12.MoveNext() in E:\MyProjects\KhoQuanKhi_2024\KhoQuanKhi_Chien be\STM_CanhBao_Server\STM_CanhBao\MayTinhControl.cs:line 87
+2025-12-19 17:32:06.576 +07:00 [ERR] System.Net.NetworkInformation.PingException: An exception occurred during a Ping request. ---> System.ComponentModel.Win32Exception: The network location cannot be reached. For information about network troubleshooting, see Windows Help
+   at System.Net.NetworkInformation.Ping.InternalSend(IPAddress address, Byte[] buffer, Int32 timeout, PingOptions options, Boolean async)
+   at System.Net.NetworkInformation.Ping.SendAsync(IPAddress address, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   --- End of inner exception stack trace ---
+   at System.Net.NetworkInformation.Ping.SendAsync(IPAddress address, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   at System.Net.NetworkInformation.Ping.SendAsync(String hostNameOrAddress, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   at System.Net.NetworkInformation.Ping.SendAsync(String hostNameOrAddress, Object userToken)
+   at System.Net.NetworkInformation.Ping.<>c__DisplayClass56_0.<SendPingAsync>b__0(TaskCompletionSource`1 tcs)
+   at System.Net.NetworkInformation.Ping.SendPingAsyncCore(Action`1 sendAsync)
+   at System.Net.NetworkInformation.Ping.SendPingAsync(String hostNameOrAddress)
+   at STM_CanhBao.MayTinhControl.<checkIPWorker_DoWork>d__12.MoveNext() in E:\MyProjects\KhoQuanKhi_2024\KhoQuanKhi_Chien be\STM_CanhBao_Server\STM_CanhBao\MayTinhControl.cs:line 87
+2025-12-19 17:32:06.576 +07:00 [ERR] System.Net.NetworkInformation.PingException: An exception occurred during a Ping request. ---> System.ComponentModel.Win32Exception: The network location cannot be reached. For information about network troubleshooting, see Windows Help
+   at System.Net.NetworkInformation.Ping.InternalSend(IPAddress address, Byte[] buffer, Int32 timeout, PingOptions options, Boolean async)
+   at System.Net.NetworkInformation.Ping.SendAsync(IPAddress address, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   --- End of inner exception stack trace ---
+   at System.Net.NetworkInformation.Ping.SendAsync(IPAddress address, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   at System.Net.NetworkInformation.Ping.SendAsync(String hostNameOrAddress, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   at System.Net.NetworkInformation.Ping.SendAsync(String hostNameOrAddress, Object userToken)
+   at System.Net.NetworkInformation.Ping.<>c__DisplayClass56_0.<SendPingAsync>b__0(TaskCompletionSource`1 tcs)
+   at System.Net.NetworkInformation.Ping.SendPingAsyncCore(Action`1 sendAsync)
+   at System.Net.NetworkInformation.Ping.SendPingAsync(String hostNameOrAddress)
+   at STM_CanhBao.MayTinhControl.<checkIPWorker_DoWork>d__12.MoveNext() in E:\MyProjects\KhoQuanKhi_2024\KhoQuanKhi_Chien be\STM_CanhBao_Server\STM_CanhBao\MayTinhControl.cs:line 87
+2025-12-19 17:32:07.671 +07:00 [INF] tu adam loi ket noi 192.168.1.5
+2025-12-19 17:32:07.671 +07:00 [INF] tu adam loi ket noi 192.168.1.5
+2025-12-19 17:32:08.573 +07:00 [ERR] System.Net.NetworkInformation.PingException: An exception occurred during a Ping request. ---> System.ComponentModel.Win32Exception: The network location cannot be reached. For information about network troubleshooting, see Windows Help
+   at System.Net.NetworkInformation.Ping.InternalSend(IPAddress address, Byte[] buffer, Int32 timeout, PingOptions options, Boolean async)
+   at System.Net.NetworkInformation.Ping.SendAsync(IPAddress address, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   --- End of inner exception stack trace ---
+   at System.Net.NetworkInformation.Ping.SendAsync(IPAddress address, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   at System.Net.NetworkInformation.Ping.SendAsync(String hostNameOrAddress, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   at System.Net.NetworkInformation.Ping.SendAsync(String hostNameOrAddress, Object userToken)
+   at System.Net.NetworkInformation.Ping.<>c__DisplayClass56_0.<SendPingAsync>b__0(TaskCompletionSource`1 tcs)
+   at System.Net.NetworkInformation.Ping.SendPingAsyncCore(Action`1 sendAsync)
+   at System.Net.NetworkInformation.Ping.SendPingAsync(String hostNameOrAddress)
+   at STM_CanhBao.MayTinhControl.<checkIPWorker_DoWork>d__12.MoveNext() in E:\MyProjects\KhoQuanKhi_2024\KhoQuanKhi_Chien be\STM_CanhBao_Server\STM_CanhBao\MayTinhControl.cs:line 87
+2025-12-19 17:32:08.573 +07:00 [ERR] System.Net.NetworkInformation.PingException: An exception occurred during a Ping request. ---> System.ComponentModel.Win32Exception: The network location cannot be reached. For information about network troubleshooting, see Windows Help
+   at System.Net.NetworkInformation.Ping.InternalSend(IPAddress address, Byte[] buffer, Int32 timeout, PingOptions options, Boolean async)
+   at System.Net.NetworkInformation.Ping.SendAsync(IPAddress address, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   --- End of inner exception stack trace ---
+   at System.Net.NetworkInformation.Ping.SendAsync(IPAddress address, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   at System.Net.NetworkInformation.Ping.SendAsync(String hostNameOrAddress, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   at System.Net.NetworkInformation.Ping.SendAsync(String hostNameOrAddress, Object userToken)
+   at System.Net.NetworkInformation.Ping.<>c__DisplayClass56_0.<SendPingAsync>b__0(TaskCompletionSource`1 tcs)
+   at System.Net.NetworkInformation.Ping.SendPingAsyncCore(Action`1 sendAsync)
+   at System.Net.NetworkInformation.Ping.SendPingAsync(String hostNameOrAddress)
+   at STM_CanhBao.MayTinhControl.<checkIPWorker_DoWork>d__12.MoveNext() in E:\MyProjects\KhoQuanKhi_2024\KhoQuanKhi_Chien be\STM_CanhBao_Server\STM_CanhBao\MayTinhControl.cs:line 87
+2025-12-19 17:32:10.579 +07:00 [ERR] System.Net.NetworkInformation.PingException: An exception occurred during a Ping request. ---> System.ComponentModel.Win32Exception: The network location cannot be reached. For information about network troubleshooting, see Windows Help
+   at System.Net.NetworkInformation.Ping.InternalSend(IPAddress address, Byte[] buffer, Int32 timeout, PingOptions options, Boolean async)
+   at System.Net.NetworkInformation.Ping.SendAsync(IPAddress address, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   --- End of inner exception stack trace ---
+   at System.Net.NetworkInformation.Ping.SendAsync(IPAddress address, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   at System.Net.NetworkInformation.Ping.SendAsync(String hostNameOrAddress, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   at System.Net.NetworkInformation.Ping.SendAsync(String hostNameOrAddress, Object userToken)
+   at System.Net.NetworkInformation.Ping.<>c__DisplayClass56_0.<SendPingAsync>b__0(TaskCompletionSource`1 tcs)
+   at System.Net.NetworkInformation.Ping.SendPingAsyncCore(Action`1 sendAsync)
+   at System.Net.NetworkInformation.Ping.SendPingAsync(String hostNameOrAddress)
+   at STM_CanhBao.MayTinhControl.<checkIPWorker_DoWork>d__12.MoveNext() in E:\MyProjects\KhoQuanKhi_2024\KhoQuanKhi_Chien be\STM_CanhBao_Server\STM_CanhBao\MayTinhControl.cs:line 87
+2025-12-19 17:32:10.580 +07:00 [ERR] System.Net.NetworkInformation.PingException: An exception occurred during a Ping request. ---> System.ComponentModel.Win32Exception: The network location cannot be reached. For information about network troubleshooting, see Windows Help
+   at System.Net.NetworkInformation.Ping.InternalSend(IPAddress address, Byte[] buffer, Int32 timeout, PingOptions options, Boolean async)
+   at System.Net.NetworkInformation.Ping.SendAsync(IPAddress address, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   --- End of inner exception stack trace ---
+   at System.Net.NetworkInformation.Ping.SendAsync(IPAddress address, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   at System.Net.NetworkInformation.Ping.SendAsync(String hostNameOrAddress, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   at System.Net.NetworkInformation.Ping.SendAsync(String hostNameOrAddress, Object userToken)
+   at System.Net.NetworkInformation.Ping.<>c__DisplayClass56_0.<SendPingAsync>b__0(TaskCompletionSource`1 tcs)
+   at System.Net.NetworkInformation.Ping.SendPingAsyncCore(Action`1 sendAsync)
+   at System.Net.NetworkInformation.Ping.SendPingAsync(String hostNameOrAddress)
+   at STM_CanhBao.MayTinhControl.<checkIPWorker_DoWork>d__12.MoveNext() in E:\MyProjects\KhoQuanKhi_2024\KhoQuanKhi_Chien be\STM_CanhBao_Server\STM_CanhBao\MayTinhControl.cs:line 87
+2025-12-19 17:32:11.592 +07:00 [INF] tu adam loi ket noi 192.168.1.5
+2025-12-19 17:32:11.592 +07:00 [INF] tu adam loi ket noi 192.168.1.5
+2025-12-19 17:32:12.618 +07:00 [ERR] System.Net.NetworkInformation.PingException: An exception occurred during a Ping request. ---> System.ComponentModel.Win32Exception: The network location cannot be reached. For information about network troubleshooting, see Windows Help
+   at System.Net.NetworkInformation.Ping.InternalSend(IPAddress address, Byte[] buffer, Int32 timeout, PingOptions options, Boolean async)
+   at System.Net.NetworkInformation.Ping.SendAsync(IPAddress address, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   --- End of inner exception stack trace ---
+   at System.Net.NetworkInformation.Ping.SendAsync(IPAddress address, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   at System.Net.NetworkInformation.Ping.SendAsync(String hostNameOrAddress, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   at System.Net.NetworkInformation.Ping.SendAsync(String hostNameOrAddress, Object userToken)
+   at System.Net.NetworkInformation.Ping.<>c__DisplayClass56_0.<SendPingAsync>b__0(TaskCompletionSource`1 tcs)
+   at System.Net.NetworkInformation.Ping.SendPingAsyncCore(Action`1 sendAsync)
+   at System.Net.NetworkInformation.Ping.SendPingAsync(String hostNameOrAddress)
+   at STM_CanhBao.MayTinhControl.<checkIPWorker_DoWork>d__12.MoveNext() in E:\MyProjects\KhoQuanKhi_2024\KhoQuanKhi_Chien be\STM_CanhBao_Server\STM_CanhBao\MayTinhControl.cs:line 87
+2025-12-19 17:32:12.618 +07:00 [ERR] System.Net.NetworkInformation.PingException: An exception occurred during a Ping request. ---> System.ComponentModel.Win32Exception: The network location cannot be reached. For information about network troubleshooting, see Windows Help
+   at System.Net.NetworkInformation.Ping.InternalSend(IPAddress address, Byte[] buffer, Int32 timeout, PingOptions options, Boolean async)
+   at System.Net.NetworkInformation.Ping.SendAsync(IPAddress address, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   --- End of inner exception stack trace ---
+   at System.Net.NetworkInformation.Ping.SendAsync(IPAddress address, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   at System.Net.NetworkInformation.Ping.SendAsync(String hostNameOrAddress, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   at System.Net.NetworkInformation.Ping.SendAsync(String hostNameOrAddress, Object userToken)
+   at System.Net.NetworkInformation.Ping.<>c__DisplayClass56_0.<SendPingAsync>b__0(TaskCompletionSource`1 tcs)
+   at System.Net.NetworkInformation.Ping.SendPingAsyncCore(Action`1 sendAsync)
+   at System.Net.NetworkInformation.Ping.SendPingAsync(String hostNameOrAddress)
+   at STM_CanhBao.MayTinhControl.<checkIPWorker_DoWork>d__12.MoveNext() in E:\MyProjects\KhoQuanKhi_2024\KhoQuanKhi_Chien be\STM_CanhBao_Server\STM_CanhBao\MayTinhControl.cs:line 87
+2025-12-19 17:32:14.576 +07:00 [ERR] System.Net.NetworkInformation.PingException: An exception occurred during a Ping request. ---> System.ComponentModel.Win32Exception: The network location cannot be reached. For information about network troubleshooting, see Windows Help
+   at System.Net.NetworkInformation.Ping.InternalSend(IPAddress address, Byte[] buffer, Int32 timeout, PingOptions options, Boolean async)
+   at System.Net.NetworkInformation.Ping.SendAsync(IPAddress address, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   --- End of inner exception stack trace ---
+   at System.Net.NetworkInformation.Ping.SendAsync(IPAddress address, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   at System.Net.NetworkInformation.Ping.SendAsync(String hostNameOrAddress, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   at System.Net.NetworkInformation.Ping.SendAsync(String hostNameOrAddress, Object userToken)
+   at System.Net.NetworkInformation.Ping.<>c__DisplayClass56_0.<SendPingAsync>b__0(TaskCompletionSource`1 tcs)
+   at System.Net.NetworkInformation.Ping.SendPingAsyncCore(Action`1 sendAsync)
+   at System.Net.NetworkInformation.Ping.SendPingAsync(String hostNameOrAddress)
+   at STM_CanhBao.MayTinhControl.<checkIPWorker_DoWork>d__12.MoveNext() in E:\MyProjects\KhoQuanKhi_2024\KhoQuanKhi_Chien be\STM_CanhBao_Server\STM_CanhBao\MayTinhControl.cs:line 87
+2025-12-19 17:32:14.576 +07:00 [ERR] System.Net.NetworkInformation.PingException: An exception occurred during a Ping request. ---> System.ComponentModel.Win32Exception: The network location cannot be reached. For information about network troubleshooting, see Windows Help
+   at System.Net.NetworkInformation.Ping.InternalSend(IPAddress address, Byte[] buffer, Int32 timeout, PingOptions options, Boolean async)
+   at System.Net.NetworkInformation.Ping.SendAsync(IPAddress address, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   --- End of inner exception stack trace ---
+   at System.Net.NetworkInformation.Ping.SendAsync(IPAddress address, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   at System.Net.NetworkInformation.Ping.SendAsync(String hostNameOrAddress, Int32 timeout, Byte[] buffer, PingOptions options, Object userToken)
+   at System.Net.NetworkInformation.Ping.SendAsync(String hostNameOrAddress, Object userToken)
+   at System.Net.NetworkInformation.Ping.<>c__DisplayClass56_0.<SendPingAsync>b__0(TaskCompletionSource`1 tcs)
+   at System.Net.NetworkInformation.Ping.SendPingAsyncCore(Action`1 sendAsync)
+   at System.Net.NetworkInformation.Ping.SendPingAsync(String hostNameOrAddress)
+   at STM_CanhBao.MayTinhControl.<checkIPWorker_DoWork>d__12.MoveNext() in E:\MyProjects\KhoQuanKhi_2024\KhoQuanKhi_Chien be\STM_CanhBao_Server\STM_CanhBao\MayTinhControl.cs:line 87
