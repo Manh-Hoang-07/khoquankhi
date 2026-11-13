@@ -115,3 +115,4 @@ coverage/
 **/[Bb]in/x86/[Rr]elease/Database_AnNinh_KhoQuanKhi/DBSTMANNINH_KhoQuanKhi.mdf
 
 **/*.txt
+database.config
