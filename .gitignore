@@ -113,3 +113,5 @@ coverage/
 **/[Bb]in/x64/[Rr]elease/mklml.dll
 **/[Bb]in/x64/[Rr]elease/Release.rar
 **/[Bb]in/x86/[Rr]elease/Database_AnNinh_KhoQuanKhi/DBSTMANNINH_KhoQuanKhi.mdf
+
+**/*.txt
