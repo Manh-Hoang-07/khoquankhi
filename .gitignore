@@ -116,3 +116,5 @@ coverage/
 
 **/*.txt
 database.config
+# FaceRecognition build output
+**/FaceRecognition/bin/

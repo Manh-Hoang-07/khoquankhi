@@ -1,1 +1,0 @@
-C:\Windows\SysWOW64\SQLServerManager12.msc
