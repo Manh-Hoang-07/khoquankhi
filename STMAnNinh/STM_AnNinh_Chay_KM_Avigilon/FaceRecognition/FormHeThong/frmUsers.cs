@@ -189,7 +189,7 @@ namespace STM_AnNinh
                     else
                     {
                         frmMessage frm = new frmMessage();
-                        frm.Message = StaticPool.language != "en-US" ? "Tài khoản đang sử dụng nằm trong nhóm này, do đó không xóa được" : "The account currently in use is in this group, so it cannot be deleted";
+                        frm.Message = StaticPool.language != "en-US" ? "Tài khoản đang sử dụng nằm trong vai trò này, do đó không xóa được" : "The account currently in use has this role, so it cannot be deleted";
                         frm.ShowDialog();
                     }
                 }

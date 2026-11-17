@@ -4485,6 +4485,7 @@ namespace STM_AnNinh
             if (!connection.Open())
             {
                 ret = false;
+                StaticPool.SaveToLogFile("CheckDatabaseConnection lỗi: " + connection.LastError); // ghi nguyên nhân thật vào log
             }
             else
             {
@@ -4531,9 +4532,8 @@ namespace STM_AnNinh
         #endregion
 
         #region RBAC (tbl_users, tbl_roles, tbl_permissions, tbl_role_permissions, tbl_user_roles)
-        // Nhóm người dùng (NhomUser) = vai trò (tbl_roles). Người dùng có đúng 1 vai trò:
-        //  - dùng chung vai trò nhóm (code legacy_x / role_x), hoặc
-        //  - vai trò riêng code "user_<id>" (mô tả "group:<id nhóm>") khi quyền riêng khác quyền nhóm.
+        // RBAC: NhomUser (tên cũ) = Vai trò (tbl_roles). Mỗi người dùng có đúng 1 vai trò (tbl_user_roles) và
+        // quyền của người dùng = quyền của vai trò (tbl_role_permissions), KHÔNG chỉnh riêng cho từng người dùng.
         // Các trường quyền kiểu cũ trong User/NhomUser (QuanLyNhanVien = "Xem=True;Them=True;..." ...)
         // vẫn được giữ để các form không phải đổi; chúng được tính từ mã quyền ở tbl_permissions.
 
@@ -4632,12 +4632,23 @@ namespace STM_AnNinh
             }
         }
 
-        // truy vấn người dùng kèm vai trò đang dùng: group_id = nhóm hiển thị trên UI, perms = mã quyền (phân tách bằng dấu phẩy)
+        // Ô "Xem" là điều kiện của Thêm/Sửa/Xóa: tick Thêm/Sửa/Xóa thì tự tick Xem; bỏ tick Xem thì bỏ các ô còn lại cùng hàng.
+        public static void LinkViewCheckbox(CheckBox xem, params CheckBox[] others)
+        {
+            foreach (CheckBox o in others)
+            {
+                CheckBox c = o;
+                c.CheckedChanged += (s, e) => { if (c.Checked && !xem.Checked) xem.Checked = true; };
+            }
+            xem.CheckedChanged += (s, e) => { if (!xem.Checked) foreach (CheckBox o in others) o.Checked = false; };
+        }
+
+        // truy vấn người dùng kèm vai trò: group_id = id vai trò (tên cũ là nhóm), perms = mã quyền của vai trò (phân tách bằng dấu phẩy)
         const string UserSelect =
             "select u.id, u.name, u.login, u.password_hash, u.description, g.role_id, g.group_id, g.perms " +
             "from tbl_users u left join lateral (" +
             "select r.id as role_id, " +
-            "case when left(r.code, 5) = 'user_' then nullif(substring(r.description from 7), '')::int else r.id end as group_id, " +
+            "r.id as group_id, " +
             "coalesce((select string_agg(p.code, ',') from tbl_role_permissions rp join tbl_permissions p on p.id = rp.permission_id where rp.role_id = r.id), '') as perms " +
             "from tbl_user_roles ur join tbl_roles r on r.id = ur.role_id where ur.user_id = u.id order by ur.role_id limit 1) g on true ";
 
@@ -4651,11 +4662,11 @@ namespace STM_AnNinh
             nhomUsers.Clear();
             try
             {
-                // chỉ các vai trò nhóm (không lấy vai trò riêng của từng user: code user_*)
+                // tất cả vai trò
                 DataTable dt = databaseConnection.GetTable(
                     "select r.id, r.name, r.description, " +
                     "coalesce((select string_agg(p.code, ',') from tbl_role_permissions rp join tbl_permissions p on p.id = rp.permission_id where rp.role_id = r.id), '') as perms " +
-                    "from tbl_roles r where left(r.code, 5) <> 'user_' order by r.id");
+                    "from tbl_roles r order by r.id");
                 if (dt != null)
                 {
                     foreach (DataRow dtr in dt.Rows)
@@ -4685,7 +4696,7 @@ namespace STM_AnNinh
             {
 
                 dataGridView.Rows.Clear();
-                DataTable dt = databaseConnection.GetTable("select name, description from tbl_roles where left(code, 5) <> 'user_' order by name");
+                DataTable dt = databaseConnection.GetTable("select name, description from tbl_roles order by name");
                 if (dt != null)
                 {
                     int i = 1;
@@ -4712,7 +4723,7 @@ namespace STM_AnNinh
             try
             {
                 cbxTenNhom.Items.Clear();
-                DataTable dt = databaseConnection.GetTable("select name from tbl_roles where left(code, 5) <> 'user_' order by name");
+                DataTable dt = databaseConnection.GetTable("select name from tbl_roles order by name");
                 if (dt != null)
                 {
                     foreach (DataRow dtr in dt.Rows)
@@ -4742,7 +4753,7 @@ namespace STM_AnNinh
                     nhomUsers.Add(nhomUser);
                     nextNhomUserID = nhomUser.ID + 1;
 
-                    string mota = "Thêm nhóm tài khoản mới " + nhomUser.TenNhom;
+                    string mota = "Thêm vai trò mới " + nhomUser.TenNhom;
                     ExecuteCommand("insert into tbl_logs (computer_ip, logged_at, login_name, full_name, description, note) values ('" + thisComputerIP + "', '" + MainForm.configs.GetDateTimeFromServer().ToString("yyyy-MM-dd HH:mm:ss") + "', '" + SqlStr(MainForm.configs.currentUser.Login) + "', '" + SqlStr(MainForm.configs.currentUser.Name) + "', '" + SqlStr(mota) + "', '')");
 
                     return true;
@@ -4763,7 +4774,7 @@ namespace STM_AnNinh
             {
                 SaveRolePermissions(nhomUser.ID, PermissionCodes(nhomUser));
                 nhomUser = nhomUserNew;
-                string mota = "Sửa nhóm User " + nhomUser.TenNhom;
+                string mota = "Sửa vai trò " + nhomUser.TenNhom;
                 ExecuteCommand("insert into tbl_logs (computer_ip, logged_at, login_name, full_name, description, note) values ('" + thisComputerIP + "', '" + MainForm.configs.GetDateTimeFromServer().ToString("yyyy-MM-dd HH:mm:ss") + "', '" + SqlStr(MainForm.configs.currentUser.Login) + "', '" + SqlStr(MainForm.configs.currentUser.Name) + "', '" + SqlStr(mota) + "', '')");
 
                 return true;
@@ -4776,16 +4787,16 @@ namespace STM_AnNinh
         {
             if (nhomUser == nhomUsers.GetNhomUserByID(currentUser.IdNhomUser))
             {
-                MessageBox.Show("Không thể xóa Nhóm sử dụng đang đăng nhập.", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                MessageBox.Show("Không thể xóa Vai trò đang đăng nhập.", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
             }
             else
             {
-                if (MessageBox.Show("Bạn có thực sự muốn xóa Nhóm sử dụng này?", "Thông báo", MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.Yes)
+                if (MessageBox.Show("Bạn có thực sự muốn xóa Vai trò này?", "Thông báo", MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.Yes)
                 {
                     if (ExecuteCommand("delete from tbl_roles where id = " + nhomUser.ID + ""))
                     {
                         nhomUsers.Remove(nhomUser);
-                        string mota = "Xóa Nhóm user " + nhomUser.TenNhom;
+                        string mota = "Xóa vai trò " + nhomUser.TenNhom;
                         ExecuteCommand("insert into tbl_logs (computer_ip, logged_at, login_name, full_name, description, note) values ('" + thisComputerIP + "', '" + MainForm.configs.GetDateTimeFromServer().ToString("yyyy-MM-dd HH:mm:ss") + "', '" + SqlStr(MainForm.configs.currentUser.Login) + "', '" + SqlStr(MainForm.configs.currentUser.Name) + "', '" + SqlStr(mota) + "', '')");
 
                         return true;
@@ -4796,20 +4807,16 @@ namespace STM_AnNinh
             return false;
         }
 
-        // xóa toàn bộ người dùng thuộc 1 nhóm (dùng khi xóa nhóm)
+        // xóa toàn bộ người dùng thuộc 1 vai trò (dùng khi xóa vai trò)
         public bool DeleteUsersOfGroup(int idNhomUser)
         {
-            bool ok = ExecuteCommand("delete from tbl_roles where left(code, 5) = 'user_' and description = 'group:" + idNhomUser + "'");
-            ok &= ExecuteCommand("delete from tbl_users where id in (select user_id from tbl_user_roles where role_id = " + idNhomUser + ")");
-            return ok;
+            return ExecuteCommand("delete from tbl_users where id in (select user_id from tbl_user_roles where role_id = " + idNhomUser + ")");
         }
 
-        // chuyển toàn bộ người dùng của nhóm cũ sang nhóm mới (dùng khi xóa nhóm)
+        // chuyển toàn bộ người dùng của vai trò cũ sang vai trò mới (dùng khi xóa vai trò)
         public bool MoveUsersToGroup(int idNhomUserCu, int idNhomUserMoi)
         {
-            bool ok = ExecuteCommand("update tbl_user_roles set role_id = " + idNhomUserMoi + " where role_id = " + idNhomUserCu);
-            ok &= ExecuteCommand("update tbl_roles set description = 'group:" + idNhomUserMoi + "' where left(code, 5) = 'user_' and description = 'group:" + idNhomUserCu + "'");
-            return ok;
+            return ExecuteCommand("update tbl_user_roles set role_id = " + idNhomUserMoi + " where role_id = " + idNhomUserCu);
         }
 
         #endregion
@@ -4909,36 +4916,14 @@ namespace STM_AnNinh
             }
         }
 
-        // gắn vai trò cho người dùng: dùng vai trò nhóm nếu quyền riêng = quyền nhóm, ngược lại tạo/cập nhật vai trò riêng user_<id>
+        // gắn vai trò cho người dùng (1 người dùng = 1 vai trò; quyền lấy theo vai trò, không lưu riêng)
         void SaveUserRole(User user)
         {
             ExecuteCommand("delete from tbl_user_roles where user_id = " + user.ID);
-            HashSet<string> own = PermissionCodes(user);
+            ExecuteCommand("insert into tbl_user_roles (user_id, role_id) values (" + user.ID + ", " + user.IdNhomUser + ")");
+            // đồng bộ quyền đang giữ trong bộ nhớ theo vai trò vừa gán
             NhomUser nhom = nhomUsers.GetNhomUserByID(user.IdNhomUser);
-            string personalCode = "user_" + user.ID;
-            if (nhom != null && own.SetEquals(PermissionCodes(nhom)))
-            {
-                ExecuteCommand("delete from tbl_roles where code = '" + personalCode + "'");
-                ExecuteCommand("insert into tbl_user_roles (user_id, role_id) values (" + user.ID + ", " + nhom.ID + ")");
-            }
-            else
-            {
-                object roleId = GetValue("select id from tbl_roles where code = '" + personalCode + "'");
-                long id;
-                if (roleId == null || roleId == DBNull.Value)
-                {
-                    Int64 newId = 0;
-                    ExecuteCommand("insert into tbl_roles (code, name, description) values ('" + personalCode + "', '" + SqlStr("Quyền riêng của " + user.Name) + "', 'group:" + user.IdNhomUser + "')", ref newId);
-                    id = newId;
-                }
-                else
-                {
-                    id = Convert.ToInt64(roleId);
-                    ExecuteCommand("update tbl_roles set name = '" + SqlStr("Quyền riêng của " + user.Name) + "', description = 'group:" + user.IdNhomUser + "' where id = " + id);
-                }
-                SaveRolePermissions(id, own);
-                ExecuteCommand("insert into tbl_user_roles (user_id, role_id) values (" + user.ID + ", " + id + ")");
-            }
+            if (nhom != null) ApplyPermissions(user, PermissionCodes(nhom));
         }
 
         // Add User
@@ -4992,7 +4977,6 @@ namespace STM_AnNinh
                 {
                     if (ExecuteCommand("delete from tbl_users where id = " + user.ID + ""))
                     {
-                        ExecuteCommand("delete from tbl_roles where code = 'user_" + user.ID + "'");
                         users.Remove(user);
                         string mota = "Xóa tài khoản mới " + user.Name;
                         ExecuteCommand("insert into tbl_logs (computer_ip, logged_at, login_name, full_name, description, note) values ('" + thisComputerIP + "','" + MainForm.configs.GetDateTimeFromServer().ToString("yyyy-MM-dd HH:mm:ss") + "', '" + SqlStr(MainForm.configs.currentUser.Login) + "', '" + SqlStr(MainForm.configs.currentUser.Name) + "', '" + SqlStr(mota) + "', '')");

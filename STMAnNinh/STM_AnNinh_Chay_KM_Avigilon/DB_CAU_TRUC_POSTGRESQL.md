@@ -79,7 +79,7 @@ Cột nguồn bỏ: `IDNhomUser` (→ `tbl_user_roles`), `QuanLyNguoiDung`, `Cau
 | BCAnhThumbnail `Xem/Sua/Xoa=True` | thumbnail_report.view / update |
 | BCDoiChieu `Xem/Sua/Xoa=True` | match_report.view / update |
 
-Dữ liệu nguồn hiện tại: 1 nhóm "Cán bộ quản trị" (đủ quyền) và 3 user (Admin, quantri, thanh). Migrate: nhóm → role `legacy_0`; user có quyền riêng khác quyền nhóm (`thanh`) → role riêng `user_<id>` (mô tả `group:<id nhóm>`, là role duy nhất của user đó). Code app (Configuration.LoadUsers/SaveUserRole) dựa vào quy ước này để giữ chức năng "quyền riêng từng user".
+Dữ liệu nguồn hiện tại: 1 nhóm "Cán bộ quản trị" (đủ quyền) và 3 user (Admin, quantri, thanh). Migrate: nhóm → role `legacy_0`; user có quyền riêng khác quyền nhóm (`thanh`) → role riêng `legacy_user_<id>`. Mỗi người dùng có đúng 1 vai trò (`tbl_user_roles`); quyền của người dùng = quyền của vai trò, app không cho chỉnh quyền riêng từng người dùng.
 
 ## 4. Bảng dữ liệu (sinh từ cấu trúc thật SQL Server)
 Cột "Cột cũ" là tên gốc ở SQL Server. Với bảng sự kiện, cột cũ lấy từ bảng mẫu `..._2026_11`.
@@ -1020,6 +1020,6 @@ Không có view, stored procedure hay function. Không có khóa ngoại.
 ## 7. Việc còn lại / cần chốt
 1. Chủ module xác nhận nhóm "module khác" (mục 2): giữ, đổi tên hay bỏ.
 2. `tblTuKyThuat` có cột lặp 1..6 (camera, bộ báo động): nên chuẩn hóa thành bảng con khi viết lại module đó; bản này giữ nguyên để migrate nhanh.
-3. Chốt có thêm `tbl_user_permissions` (quyền riêng từng user) hay không.
+3. ĐÃ CHỐT: không có quyền riêng từng người dùng; quyền theo vai trò.
 4. Băm lại mật khẩu: nguồn mã hóa đảo ngược bằng CryptorEngine, cần giải mã khi migrate hoặc buộc đặt lại mật khẩu.
 5. Siết `NOT NULL`/`DEFAULT` sau khi migrate.

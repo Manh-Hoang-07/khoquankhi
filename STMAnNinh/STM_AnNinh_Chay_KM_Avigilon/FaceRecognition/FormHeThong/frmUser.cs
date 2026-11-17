@@ -14,6 +14,17 @@ namespace STM_AnNinh
         public frmUser()
         {
             InitializeComponent();
+            // Quyền đi theo vai trò: chỉ hiển thị, không cho chỉnh riêng từng người dùng (muốn đổi quyền thì sửa Vai trò)
+            ToolTip tipQuyen = new ToolTip();
+            foreach (CheckBox c in new CheckBox[] { chkQuanLyNguoiDung, chkCauHinhHeThong, chkBaoCaoLOG, chkBaoCaoWeb,
+                chkQuanLyNhanVienXem, chkQuanLyNhanVienThem, chkQuanLyNhanVienSua, chkQuanLyNhanVienXoa,
+                chkBaoCaoSuKienXem, chkBaoCaoSuKienSua, chkBaoCaoSuKienXoa,
+                chkBaoCaoAnhThumbnailXem, chkBaoCaoAnhThumbnailSua, chkBaoCaoAnhThumbnailXoa,
+                chkBaoCaoDoiChieuXem, chkBaoCaoDoiChieuSua, chkBaoCaoDoiChieuXoa })
+            {
+                c.AutoCheck = false;
+                tipQuyen.SetToolTip(c, "Quyền được quy định theo Vai trò, không chỉnh riêng cho từng người dùng. Muốn đổi quyền, hãy sửa Vai trò.");
+            }
         }
         private User user = new User();
         public User User

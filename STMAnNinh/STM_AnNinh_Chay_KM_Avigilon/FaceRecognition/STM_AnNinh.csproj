@@ -1448,4 +1448,11 @@
       <Name>Databases.PostgreSql</Name>
     </ProjectReference>
   </ItemGroup>
+  <!-- Npgsql 8 (qua Databases.PostgreSql) cần thêm System.Text.Json, Collections.Immutable, DiagnosticSource 8... mà project .NET Framework cũ không tự chép: chép từ thư mục build của thư viện. -->
+  <Target Name="CopyPostgreSqlDependencies" AfterTargets="Build">
+    <ItemGroup>
+      <PgDependencyFiles Include="../Databases.PostgreSql/bin/$(Configuration)/net48/*.dll" />
+    </ItemGroup>
+    <Copy SourceFiles="@(PgDependencyFiles)" DestinationFolder="$(OutDir)" SkipUnchangedFiles="true" />
+  </Target>
 </Project>

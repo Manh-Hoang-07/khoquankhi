@@ -14,6 +14,11 @@ namespace STM_AnNinh
         public frmNhomUser()
         {
             InitializeComponent();
+            // Xem là điều kiện của Thêm/Sửa/Xóa
+            Configuration.LinkViewCheckbox(chkQuanLyNhanVienXem, chkQuanLyNhanVienThem, chkQuanLyNhanVienSua, chkQuanLyNhanVienXoa);
+            Configuration.LinkViewCheckbox(chkBaoCaoSuKienXem, chkBaoCaoSuKienSua, chkBaoCaoSuKienXoa);
+            Configuration.LinkViewCheckbox(chkBaoCaoAnhThumbnailXem, chkBaoCaoAnhThumbnailSua, chkBaoCaoAnhThumbnailXoa);
+            Configuration.LinkViewCheckbox(chkBaoCaoDoiChieuXem, chkBaoCaoDoiChieuSua, chkBaoCaoDoiChieuXoa);
 
  
         }
@@ -61,7 +66,7 @@ namespace STM_AnNinh
             {
                 if (MainForm.configs.nhomUsers.GetNhomUserByName(txtTenNhom.Text) != null)
                 {
-                    MessageBox.Show(StaticPool.language != "en-US" ? "Đã tồn tại Nhóm người sử dụng này. Hãy nhập tên khác." : "This User Group already exists. Please enter another name.", StaticPool.Information, MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    MessageBox.Show(StaticPool.language != "en-US" ? "Đã tồn tại Vai trò này. Hãy nhập tên khác." : "This Role already exists. Please enter another name.", StaticPool.Information, MessageBoxButtons.OK, MessageBoxIcon.Warning);
                     return;
                 }
             }

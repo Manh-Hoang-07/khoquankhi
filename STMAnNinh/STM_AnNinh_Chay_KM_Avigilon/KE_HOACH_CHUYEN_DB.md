@@ -39,7 +39,7 @@ DB nguồn: SQL Server `DBSTMANNINH_KhoQuanKhi`. Đích: PostgreSQL `dbstmanninh
 
 ## 4. Điểm còn mở
 1. Nhóm bảng của module khác (`tbl_cabinet_alerts`, `tbl_technical_cabinets`, `tbl_monitored_computers`, `tbl_command_strings`, `tbl_recordings`, `tbl_file_deletions`, `tbl_video_logs`, `tbl_plate_video_logs`, `tbl_temp_snapshot_events`): giữ, đổi tên hay bỏ; cần chủ các module đó xác nhận.
-2. Có thêm `tbl_user_permissions` (quyền riêng từng user) hay RBAC thuần.
+2. ĐÃ CHỐT: RBAC thuần, quyền theo vai trò, không có quyền riêng từng người dùng.
 3. Mật khẩu: nguồn mã hóa đảo ngược bằng `CryptorEngine`; giải mã rồi băm một chiều (bcrypt/argon2) lúc migrate, hoặc buộc đặt lại mật khẩu.
 4. Tách quyền `vehicle.*`, `monitoring_point.*`, `door_schedule.*` khỏi `employee.*` hay không.
 5. Siết `NOT NULL`/`DEFAULT` sau khi migrate (hiện giữ NULL như nguồn).
@@ -53,14 +53,14 @@ DB nguồn: SQL Server `DBSTMANNINH_KhoQuanKhi`. Đích: PostgreSQL `dbstmanninh
 
 ### Đã xong và kiểm thử được (PostgreSQL 18 tạm, không đụng DB thật)
 - `Database/01..04_*.sql`: schema 31 bảng + RBAC + partition + trigger, chạy liền mạch.
-- `Tools/DbMigrator`: chép dữ liệu SQL Server → PostgreSQL, số dòng khớp ở mọi bảng. User có quyền riêng khác nhóm (`thanh`) được giữ bằng role riêng `user_<id>` (mô tả `group:<id nhóm>`).
+- `Tools/DbMigrator`: chép dữ liệu SQL Server → PostgreSQL, số dòng khớp ở mọi bảng. User có quyền riêng khác nhóm (`thanh`) được giữ bằng một vai trò riêng `legacy_user_<id>` (mỗi người dùng đúng 1 vai trò).
 - Kiểm tra tự động: mọi tên bảng/cột trong các câu SQL của code C# đối chiếu với cột thật trong PostgreSQL: 0 lỗi; mọi `dtr["..."]` đều có cột tương ứng (trừ form sinh viên cũ); cú pháp C# của 13 file đã sửa hợp lệ (Roslyn).
 
 ### Đã sửa trong code C# (project `FaceRecognition`) – CHƯA build/chạy thử
 - Thêm `Databases.PostgreSql` vào solution và tham chiếu từ `STM_AnNinh.csproj`; `Configuration` dùng `PgConnection` (`ThrowOnError = false` giữ hành vi cũ), bỏ `net start MSSQL...`, tự bật dịch vụ `postgresql*` nếu DB ở máy này; `ExecuteCommand(..., ref id)` dùng `RETURNING id`.
 - ~555 chuỗi SQL đổi tên bảng/cột + bỏ tiền tố `N'`; ~300 chỗ `dtr["..."]` đổi tên cột; ngày giờ trong SQL luôn định dạng ISO (`yyyy-MM-dd HH:mm:ss`) thay vì phụ thuộc văn hóa máy.
 - Sự kiện: bỏ ghép tên bảng theo tháng (`tbl_face_events`, `tbl_crowd_events`, ...); xóa `TaoBangSQL`, thay bằng `select fn_create_all_event_partitions(12)`; `select top 1` → `limit 1`; xóa code bãi xe cũ (`tblEvent_Oto`...).
-- RBAC: viết lại khối user/nhóm trong `Configuration` (đọc/ghi `tbl_users`, `tbl_roles`, `tbl_role_permissions`, `tbl_user_roles`), giữ các lớp `User`/`NhomUser` và các trường quyền kiểu cũ nên các form không phải đổi; thêm `DeleteUsersOfGroup`, `MoveUsersToGroup` cho `frmXoaNhomNguoiDung`.
+- RBAC: viết lại khối user/nhóm trong `Configuration` (đọc/ghi `tbl_users`, `tbl_roles`, `tbl_role_permissions`, `tbl_user_roles`), giữ các lớp `User`/`NhomUser` và các trường quyền kiểu cũ nên các form không phải đổi; **mỗi người dùng đúng 1 vai trò và quyền đi theo vai trò, không chỉnh riêng từng người dùng** (form Người dùng chỉ hiển thị quyền, sửa quyền ở form Vai trò); giao diện đổi "Nhóm người dùng" thành "Vai trò"; thêm `DeleteUsersOfGroup`, `MoveUsersToGroup` cho `frmXoaNhomNguoiDung`.
 
 ### Lưu ý / rủi ro cần xử lý khi build
 - Phải build và chạy thử bằng Visual Studio (máy này không có MSBuild .NET Framework). Thư viện Npgsql 8 trên .NET Framework 4.8 có thể cần binding redirect.

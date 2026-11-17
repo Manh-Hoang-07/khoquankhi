@@ -5743,7 +5743,7 @@
     <value>5</value>
   </data>
   <data name="radXoa.Text" xml:space="preserve">
-    <value>Xóa toàn bộ Tài Khoản đang trong nhóm này</value>
+    <value>Xóa toàn bộ Tài Khoản đang có vai trò này</value>
   </data>
   <data name="radXoa.AutoSize" type="System.Boolean, mscorlib">
     <value>True</value>
@@ -5785,7 +5785,7 @@
     <value>NoControl</value>
   </data>
   <data name="radChuyen.Text" xml:space="preserve">
-    <value>Chuyển toàn bộ Tài Khoản đang trong nhóm này sang nhóm</value>
+    <value>Chuyển toàn bộ Tài Khoản đang có vai trò này sang vai trò</value>
   </data>
   <data name="&gt;&gt;btnCancel.Type" xml:space="preserve">
     <value>System.Windows.Forms.Button, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>

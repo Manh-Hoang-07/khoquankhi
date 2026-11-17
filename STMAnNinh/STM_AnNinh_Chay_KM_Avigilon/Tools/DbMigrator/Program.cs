@@ -29,9 +29,12 @@ static class Program
         string Arg(string n) { int i = Array.IndexOf(args, n); return i >= 0 && i + 1 < args.Length ? args[i + 1] : null; }
         string sqlCs = Arg("--sql"), pgCs = Arg("--pg");
         bool truncate = args.Contains("--truncate");
+        // --pg-config <database.config>: lấy kết nối PostgreSQL từ file cấu hình của app (giải mã user/mật khẩu)
+        string pgConfig = Arg("--pg-config");
+        if (pgCs == null && pgConfig != null) pgCs = PgFromConfig(pgConfig);
         if (sqlCs == null || pgCs == null)
         {
-            Console.WriteLine("Cú pháp: DbMigrator --sql <chuỗi kết nối SQL Server> --pg <chuỗi kết nối PostgreSQL> [--truncate]");
+            Console.WriteLine("Cú pháp: DbMigrator --sql <chuỗi kết nối SQL Server> (--pg <chuỗi kết nối PostgreSQL> | --pg-config <database.config>) [--truncate]");
             return 2;
         }
 
@@ -68,6 +71,26 @@ static class Program
 
         Console.WriteLine($"\nXong. Cảnh báo: {warnings}");
         return 0;
+    }
+
+    // Giải mã giá trị trong database.config (CryptorEngine: TripleDES-ECB, khóa MD5 của "Le Hong Thai STM - 2011 - 1")
+    static string DecryptConfig(string cipher)
+    {
+        var key = System.Security.Cryptography.MD5.HashData(System.Text.Encoding.UTF8.GetBytes("Le Hong Thai STM - 2011 - 1"));
+        using var tdes = System.Security.Cryptography.TripleDES.Create();
+        tdes.Key = key; tdes.Mode = System.Security.Cryptography.CipherMode.ECB; tdes.Padding = System.Security.Cryptography.PaddingMode.PKCS7;
+        var data = Convert.FromBase64String(cipher);
+        return System.Text.Encoding.UTF8.GetString(tdes.CreateDecryptor().TransformFinalBlock(data, 0, data.Length));
+    }
+
+    static string PgFromConfig(string path)
+    {
+        var xml = File.ReadAllText(path);
+        string Attr(string tag, string attr) => Regex.Match(xml, "<" + tag + @"\s+" + attr + "=\"([^\"]*)\"").Groups[1].Value;
+        var server = Attr("Server", "server");
+        string host = server, port = "5432";
+        if (server.Contains(':')) { host = server.Split(':')[0]; port = server.Split(':')[1]; }
+        return $"Host={host};Port={port};Database={Attr("Database", "database")};Username={DecryptConfig(Attr("UserName", "username"))};Password={DecryptConfig(Attr("Password", "password"))}";
     }
 
     static List<TableMap> LoadMap(string path)
@@ -253,10 +276,10 @@ static class Program
                     {
                         // quyền riêng khác nhóm: tạo vai trò riêng cho user để giữ đúng quyền cũ
                         roleId = await Scalar(dst, "INSERT INTO tbl_roles (code, name, description, is_system) VALUES (@c, @n, @d, false) RETURNING id",
-                            ("c", "user_" + id), ("n", "Quyền riêng của " + r["Name"]), ("d", "group:" + roleIds[gid]));
+                            ("c", "legacy_user_" + id), ("n", "Quyền riêng của " + r["Name"]), ("d", "Tạo khi migrate: quyền khác vai trò " + gid));
                         foreach (var p in up)
                             await Exec(dst, "INSERT INTO tbl_role_permissions (role_id, permission_id) SELECT @r, id FROM tbl_permissions WHERE code = @p", ("r", roleId), ("p", p));
-                        Warn($"tblUser {id} ({r["Name"]}): quyền khác nhóm {gid} -> tạo vai trò riêng user_{id}");
+                        Warn($"tblUser {id} ({r["Name"]}): quyền khác nhóm {gid} -> tạo vai trò riêng legacy_user_{id}");
                     }
                     await Exec(dst, "INSERT INTO tbl_user_roles (user_id, role_id) VALUES (@u, @r)", ("u", id), ("r", roleId));
                 }
