@@ -5,7 +5,7 @@ using System.Threading.Tasks;
 using Dapper;
 using Npgsql;
 
-namespace STM.Databases.PostgreSql
+namespace Databases.PostgreSql
 {
     /// <summary>
     /// Kết nối PostgreSQL dùng chung (Npgsql + Dapper). Mỗi lời gọi mượn một NpgsqlConnection từ pool

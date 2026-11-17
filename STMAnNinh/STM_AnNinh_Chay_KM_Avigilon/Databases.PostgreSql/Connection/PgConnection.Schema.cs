@@ -1,7 +1,7 @@
 using System;
 using Dapper;
 
-namespace STM.Databases.PostgreSql
+namespace Databases.PostgreSql
 {
     public partial class PgConnection
     {

@@ -1,7 +1,7 @@
 using System;
 using Npgsql;
 
-namespace STM.Databases.PostgreSql
+namespace Databases.PostgreSql
 {
     /// <summary>
     /// Lỗi khi làm việc với PostgreSQL. Giữ đủ thông tin để debug: thao tác nào, câu SQL nào,

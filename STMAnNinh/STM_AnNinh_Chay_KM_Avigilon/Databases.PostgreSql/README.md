@@ -1,4 +1,4 @@
-# STM.Databases.PostgreSql
+# Databases.PostgreSql
 
 Lớp kết nối PostgreSQL dùng chung (Npgsql + Dapper). **Độc lập**: chỉ phụ thuộc 2 gói NuGet
 `Npgsql` và `Dapper`, không tham chiếu project/DLL nào khác. Target `net48` và `net8.0`.
@@ -9,7 +9,7 @@ Lớp kết nối PostgreSQL dùng chung (Npgsql + Dapper). **Độc lập**: ch
 2. Dùng:
 
 ```csharp
-using STM.Databases.PostgreSql;
+using Databases.PostgreSql;
 
 IPgConnection db = new PgConnection("localhost", "mydb", "user", "pass");   // hoặc new PgConnection(connectionString)
 db.Open();                                                                  // ném PgException nếu không kết nối được
@@ -60,7 +60,7 @@ Code mới dùng `IPgConnection` và tham số `@ten`. Xóa file `IPgConnectionC
 | `Identifiers/` | Tự đặt ngoặc kép tên bảng/cột (tùy chọn): `IdentifierQuoter.cs`, `PgConnection.Identifiers.cs` |
 | `Internal/` | Hỗ trợ nội bộ: `DateTimeHandler.cs`, `ResultReader.cs` |
 
-Namespace giữ phẳng (`STM.Databases.PostgreSql`), thư mục chỉ để dễ tìm file.
+Namespace giữ phẳng (`Databases.PostgreSql`), thư mục chỉ để dễ tìm file.
 
 ## Lưu ý khác
 - Một đối tượng dùng chung nhiều luồng được: mỗi lệnh mượn connection từ pool rồi trả ngay.
@@ -70,4 +70,3 @@ Namespace giữ phẳng (`STM.Databases.PostgreSql`), thư mục chỉ để d�
 - `Close()`/`Dispose()` không đóng pool dùng chung; dùng `ClearPool()` nếu thật sự cần.
 - `ApplicationName` mặc định là tên assembly đang chạy.
 - `ConnectionString` có thể gán thẳng chuỗi Npgsql đầy đủ (SslMode, Search Path...).
-- Test: thư mục `STM.Databases.PostgreSql.Tests` (cạnh thư viện, không cần copy theo): `dotnet test`.

@@ -1,7 +1,7 @@
 using System.Collections.Generic;
 using Npgsql;
 
-namespace STM.Databases.PostgreSql
+namespace Databases.PostgreSql
 {
     /// <summary>
     /// Tự đặt ngoặc kép đúng hoa/thường cho tên bảng/cột (tùy chọn, mặc định tắt).

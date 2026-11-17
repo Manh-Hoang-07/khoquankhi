@@ -4,7 +4,7 @@ using System.Data;
 using System.Linq;
 using NpgsqlTypes;
 
-namespace STM.Databases.PostgreSql
+namespace Databases.PostgreSql
 {
     public partial class PgConnection
     {

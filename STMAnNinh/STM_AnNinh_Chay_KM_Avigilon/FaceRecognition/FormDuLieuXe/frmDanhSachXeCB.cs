@@ -449,17 +449,17 @@ namespace STM_AnNinh
 
                     if (txtBienSo.Text != "")
                     {
-                        commandDK += " and PlateNumber like N'%" + txtBienSo.Text + "%'";
+                        commandDK += " and plate_number like '%" + txtBienSo.Text + "%'";
                     }
 
                     if (txtHoTen.Text != "")
                     {
-                        commandDK += " and OwnerName like N'%" + txtHoTen.Text + "%'";
+                        commandDK += " and owner_name like '%" + txtHoTen.Text + "%'";
                     }
 
                     #endregion
 
-                    currentCommand = "select * from tblVehicle where Status = 0 " + commandDK + " order by ID";
+                    currentCommand = "select * from tbl_vehicles where status = 0 " + commandDK + " order by ID";
 
                     isStopTaiDuLieu = true;
                     tongsoBanGhi = 0;
@@ -467,7 +467,7 @@ namespace STM_AnNinh
                     currentDataTable = new DataTable();
 
                     //lay gia tri cua tong;
-                    object ob = MainForm.configs.GetValue("Select count(ID) from tblVehicle where Status = 0" + commandDK + "");
+                    object ob = MainForm.configs.GetValue("Select count(ID) from tbl_vehicles where status = 0" + commandDK + "");
                     if (ob != null)
                     {
                         tongsoBanGhi = Convert.ToInt32(ob.ToString());
@@ -622,9 +622,9 @@ namespace STM_AnNinh
 
 
                     string tempStrOwnerSex = "";
-                    if (!string.IsNullOrEmpty(dtr["OwnerSex"].ToString()))
+                    if (!string.IsNullOrEmpty(dtr["owner_gender"].ToString()))
                     {
-                        int tempOwnerSe = Convert.ToInt16(dtr["OwnerSex"].ToString());
+                        int tempOwnerSe = Convert.ToInt16(dtr["owner_gender"].ToString());
                         switch (tempOwnerSe)
                         {
                             case 0:
@@ -644,55 +644,55 @@ namespace STM_AnNinh
                     }
 
                     DateTime tempOwnerBirthday = new DateTime(1970, 1, 1);
-                    if (!string.IsNullOrEmpty(dtr["OwnerBirthday"].ToString()))
+                    if (!string.IsNullOrEmpty(dtr["owner_birthday"].ToString()))
                     {
-                        tempOwnerBirthday = Convert.ToDateTime(dtr["OwnerBirthday"].ToString());
+                        tempOwnerBirthday = Convert.ToDateTime(dtr["owner_birthday"].ToString());
                     }
 
                     DateTime tempNgayPhatLenhTruyTim = new DateTime(1970, 1, 1);
-                    if (!string.IsNullOrEmpty(dtr["NgayPhatLenhTruyTim"].ToString()))
+                    if (!string.IsNullOrEmpty(dtr["wanted_order_date"].ToString()))
                     {
-                        tempNgayPhatLenhTruyTim = Convert.ToDateTime(dtr["NgayPhatLenhTruyTim"].ToString());
+                        tempNgayPhatLenhTruyTim = Convert.ToDateTime(dtr["wanted_order_date"].ToString());
                     }
 
                     dataGridView1.Rows.Add((i + 1).ToString(),
-                                            dtr["ID"].ToString(),
-                                            dtr["PlateNumber"].ToString(),
-                                            dtr["VehicleType"].ToString(),
-                                            dtr["VehicleColor"].ToString(),
-                                            dtr["VehicleBrand"].ToString(),
-                                            dtr["VehicleModel"].ToString(),
-                                            dtr["VehicleGroup"].ToString(),
-                                            dtr["VehicleDetailInfo"].ToString(),
+                                            dtr["id"].ToString(),
+                                            dtr["plate_number"].ToString(),
+                                            dtr["vehicle_type"].ToString(),
+                                            dtr["vehicle_color"].ToString(),
+                                            dtr["vehicle_brand"].ToString(),
+                                            dtr["vehicle_model"].ToString(),
+                                            dtr["vehicle_group"].ToString(),
+                                            dtr["vehicle_detail_info"].ToString(),
 
-                                            dtr["OwnerCode"].ToString(),
-                                            dtr["OwnerName"].ToString(),
+                                            dtr["owner_code"].ToString(),
+                                            dtr["owner_name"].ToString(),
                                             tempOwnerBirthday.ToString("dd/MM/yyyy"),
                                             tempStrOwnerSex,
-                                            dtr["OwnerPhone"].ToString(),
-                                            dtr["OwnerAddress"].ToString(),
-                                            dtr["OwnerGroup"].ToString(),
-                                            dtr["OwnerCompany"].ToString(),
-                                            dtr["OwnerDepartment"].ToString(),
-                                            dtr["OwnerDetailInfo"].ToString(),
+                                            dtr["owner_phone"].ToString(),
+                                            dtr["owner_address"].ToString(),
+                                            dtr["owner_group"].ToString(),
+                                            dtr["owner_company"].ToString(),
+                                            dtr["owner_department"].ToString(),
+                                            dtr["owner_detail_info"].ToString(),
 
-                                            dtr["Nhom"].ToString(),
+                                            dtr["group_name"].ToString(),
                                             tempNgayPhatLenhTruyTim.ToString("dd/MM/yyyy HH:mm:ss"),
-                                            dtr["DonViTruyTim"].ToString(),
-                                            dtr["LyDoTruyTim"].ToString(),
-                                            dtr["DonViCanCanhBao"].ToString(),
+                                            dtr["wanted_unit"].ToString(),
+                                            dtr["wanted_reason"].ToString(),
+                                            dtr["alert_unit"].ToString(),
 
-                                            dtr["BlackList"].ToString(),
-                                            dtr["BlackListGroupName"].ToString(),
-                                            dtr["WhiteList"].ToString(),
-                                            dtr["WhiteListGroupName"].ToString(),
+                                            dtr["is_blacklist"].ToString(),
+                                            dtr["blacklist_group_name"].ToString(),
+                                            dtr["is_whitelist"].ToString(),
+                                            dtr["whitelist_group_name"].ToString(),
 
-                                            dtr["Status"].ToString(),
-                                            dtr["Description"].ToString());
+                                            dtr["status"].ToString(),
+                                            dtr["description"].ToString());
 
 
 
-                    //if (Convert.ToBoolean(dtr["IsKhoaNhanVien"].ToString()))
+                    //if (Convert.ToBoolean(dtr["is_locked"].ToString()))
                     //    dataGridView1.Rows[dataGridView1.RowCount - 1].DefaultCellStyle.BackColor = Color.DarkGray;
 
                 }

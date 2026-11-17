@@ -38,21 +38,21 @@ namespace STM_AnNinh
                 if (radXoa.Checked)
                 {
                     //xoa tài khoản user
-                    MainForm.configs.ExecuteCommand("Delete from tblUser where IDNhomUser = " + nhomUser.ID + "");
+                    MainForm.configs.DeleteUsersOfGroup(nhomUser.ID);
                     //xoa tài khoản nhóm user
-                    MainForm.configs.ExecuteCommand("Delete from tblNhomUser where ID = " + nhomUser.ID + "");
+                    MainForm.configs.ExecuteCommand("delete from tbl_roles where id = " + nhomUser.ID + "");
                     string mota = StaticPool.language != "en-US" ? "Xóa toàn bộ tài khoản liên quan nhóm " : "Delete all accounts related to the group" + nhomUser.TenNhom;
-                    MainForm.configs.ExecuteCommand("insert into tblLog (IPMayTinh, NgayGio, TenDangNhap, TenDayDu, MoTa, GhiChu) values ('" + MainForm.configs.thisComputerIP + "','" + MainForm.configs.GetDateTimeFromServer() + "', '" + MainForm.configs.currentUser.Login + "', N'" + MainForm.configs.currentUser.Name + "', N'" + mota + "', '')");
+                    MainForm.configs.ExecuteCommand("insert into tbl_logs (computer_ip, logged_at, login_name, full_name, description, note) values ('" + MainForm.configs.thisComputerIP + "','" + MainForm.configs.GetDateTimeFromServer().ToString("yyyy-MM-dd HH:mm:ss") + "', '" + MainForm.configs.currentUser.Login + "', '" + MainForm.configs.currentUser.Name + "', '" + mota + "', '')");
                 }
                 else if (radChuyen.Checked)
                 {
                     //chuyen IDuser sang nhóm ID khac
                     NhomUser nhomUserChuyen = MainForm.configs.nhomUsers.GetNhomUserByName(cbxTenNhomUser.Text);
-                    MainForm.configs.ExecuteCommand("Update tblUser set IDNhomUser = " + nhomUserChuyen.ID + " where IDNhomUser = " + nhomUser.ID + "");
+                    MainForm.configs.MoveUsersToGroup(nhomUser.ID, nhomUserChuyen.ID);
                     //xoa tài khoản nhóm user
-                    MainForm.configs.ExecuteCommand("Delete from tblNhomUser where ID = " + nhomUser.ID + "");
+                    MainForm.configs.ExecuteCommand("delete from tbl_roles where id = " + nhomUser.ID + "");
                     string mota = StaticPool.language != "en-US" ? "Chuyển toàn bộ tài khoản liên quan nhóm " : "Transfer all related accounts to group " + nhomUser.TenNhom + StaticPool.language != "en-US" ? "; sang nhóm " : "; to group: " + nhomUserChuyen.TenNhom ;
-                    MainForm.configs.ExecuteCommand("insert into tblLog (IPMayTinh, NgayGio, TenDangNhap, TenDayDu, MoTa, GhiChu) values ('" + MainForm.configs.thisComputerIP + "','" + MainForm.configs.GetDateTimeFromServer() + "', '" + MainForm.configs.currentUser.Login + "', N'" + MainForm.configs.currentUser.Name + "', N'" + mota + "', '')");
+                    MainForm.configs.ExecuteCommand("insert into tbl_logs (computer_ip, logged_at, login_name, full_name, description, note) values ('" + MainForm.configs.thisComputerIP + "','" + MainForm.configs.GetDateTimeFromServer().ToString("yyyy-MM-dd HH:mm:ss") + "', '" + MainForm.configs.currentUser.Login + "', '" + MainForm.configs.currentUser.Name + "', '" + mota + "', '')");
                 }
             }
             catch (Exception ex)

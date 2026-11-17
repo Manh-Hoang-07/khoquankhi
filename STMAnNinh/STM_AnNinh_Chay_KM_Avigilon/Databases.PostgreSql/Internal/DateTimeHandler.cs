@@ -2,7 +2,7 @@ using System;
 using System.Data;
 using Dapper;
 
-namespace STM.Databases.PostgreSql
+namespace Databases.PostgreSql
 {
     /// <summary>
     /// Bỏ Kind của DateTime khi ghi: cột timestamp không có múi giờ nên lưu đúng giờ địa phương

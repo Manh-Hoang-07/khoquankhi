@@ -418,70 +418,70 @@ namespace STM_AnNinh
                     #region commandDK
                     if (cbxChucVu.SelectedIndex > 0)
                     {
-                        commandDK += " and ChucVu = N'" + cbxChucVu.Text + "'";
+                        commandDK += " and position = '" + cbxChucVu.Text + "'";
                     }
                     if (cbxPhongBan.SelectedIndex > 0)
                     {
-                        commandDK += " and PhongBan = N'" + cbxPhongBan.Text + "'";
+                        commandDK += " and department = '" + cbxPhongBan.Text + "'";
                     }
                     if (cbxNhom.SelectedIndex > 0)
                     {
-                        commandDK += " and Nhom = N'" + cbxNhom.Text + "'";
+                        commandDK += " and group_name = '" + cbxNhom.Text + "'";
                     }
 
                     if (txtHoTen.Text != "")
                     {
-                        commandDK += " and HoTen like N'%" + txtHoTen.Text + "%'";
+                        commandDK += " and full_name like '%" + txtHoTen.Text + "%'";
                     }
                     if (txtNamSinh.Text != "")
                     {
-                        commandDK += " and NamSinh like N'%" + txtNamSinh.Text + "%'";
+                        commandDK += " and birth_year like '%" + txtNamSinh.Text + "%'";
                     }
                     if (txtBietDanh.Text != "")
                     {
-                        commandDK += " and BietDanh like N'%" + txtBietDanh.Text + "%'";
+                        commandDK += " and alias like '%" + txtBietDanh.Text + "%'";
                     }
                     if (txtVuViec.Text != "")
                     {
-                        commandDK += " and VuViec like N'%" + txtVuViec.Text + "%'";
+                        commandDK += " and case_name like '%" + txtVuViec.Text + "%'";
                     }
                     if (txtDonViCanCanhBao.Text != "")
                     {
-                        commandDK += " and DonViCanCanhBao like N'%" + txtDonViCanCanhBao.Text + "%'";
+                        commandDK += " and alert_unit like '%" + txtDonViCanCanhBao.Text + "%'";
                     }
                     if (txtGhiChu.Text != "")
                     {
-                        commandDK += " and GhiChu like N'%" + txtGhiChu.Text + "%'";
+                        commandDK += " and note like '%" + txtGhiChu.Text + "%'";
                     }
 
 
 
                     if (txtDienThoai.Text != "")
                     {
-                        commandDK += " and DienThoai like N'%" + txtDienThoai.Text + "%'";
+                        commandDK += " and phone like '%" + txtDienThoai.Text + "%'";
                     }
                     if (txtMSNV.Text != "")
                     {
-                        commandDK += " and MaSoNhanVien like N'%" + txtMSNV.Text + "%'";
+                        commandDK += " and employee_code like '%" + txtMSNV.Text + "%'";
                     }
 
                     if (cbxTrangThai.SelectedIndex > 0)
                     {
                         if (cbxTrangThai.SelectedIndex == 1)//bình thường
-                            commandDK += " and IsKhoaNhanVien = '0'";
+                            commandDK += " and is_locked = '0'";
                         else if (cbxTrangThai.SelectedIndex == 2)//bị khoá
-                            commandDK += " and IsKhoaNhanVien = '1'";
+                            commandDK += " and is_locked = '1'";
                     }
 
                     if (txtDiaChi.Text != "")
                     {
-                        commandDK += " and DiaChi like '%" + txtDiaChi.Text + "%'";
+                        commandDK += " and address like '%" + txtDiaChi.Text + "%'";
                     }
 
                     
                     #endregion
 
-                    currentCommand = "select * from tblNhanVien where ID >= 0 " + commandDK + " order by ID";
+                    currentCommand = "select * from tbl_employees where ID >= 0 " + commandDK + " order by ID";
 
                     isStopTaiDuLieu = true;
                     tongsoBanGhi = 0;
@@ -489,7 +489,7 @@ namespace STM_AnNinh
                     currentDataTable = new DataTable();
 
                     //lay gia tri cua tong;
-                    object ob = MainForm.configs.GetValue("Select count(ID) from tblNhanVien where ID >= 0 " + commandDK + "");
+                    object ob = MainForm.configs.GetValue("Select count(ID) from tbl_employees where ID >= 0 " + commandDK + "");
                     if (ob != null)
                     {
                         tongsoBanGhi = Convert.ToInt32(ob.ToString());
@@ -675,37 +675,37 @@ namespace STM_AnNinh
 
                     DataRow dtr = currentDataTable.Rows[i];
                     string trangThai = "";
-                    if (Convert.ToBoolean(dtr["IsKhoaNhanVien"].ToString()))
+                    if (Convert.ToBoolean(dtr["is_locked"].ToString()))
                         trangThai = StaticPool.language != "en-US" ? "Bị khoá" : "Locked";
                     string gioiTinh = StaticPool.language != "en-US" ? "Nam" : "Male";
-                    if (Convert.ToInt16(dtr["GioiTinh"].ToString()) == 0)
+                    if (Convert.ToInt16(dtr["gender"].ToString()) == 0)
                     {
                         gioiTinh = StaticPool.language != "en-US" ? "Chưa xác định" : "None";
                     }
-                    else if(Convert.ToInt16(dtr["GioiTinh"].ToString()) == 1)
+                    else if(Convert.ToInt16(dtr["gender"].ToString()) == 1)
                     {
                         gioiTinh = StaticPool.language != "en-US" ? "Nam" : "Male";
                     }
-                    else if (Convert.ToInt16(dtr["GioiTinh"].ToString()) == 2)
+                    else if (Convert.ToInt16(dtr["gender"].ToString()) == 2)
                     {
                         gioiTinh = StaticPool.language != "en-US" ? "Nữ" : "Female";
                     }
 
                     string lichMoCuaString = "Lịch chung";
-                    if (dtr["IDLichMoCua"].ToString() != "-1")
+                    if (dtr["door_schedule_id"].ToString() != "-1")
                     {
-                        LichMoCua lichMoCua = MainForm.configs.lichMoCuas.GetLichMoCuaByID(Convert.ToInt32(dtr["IDLichMoCua"].ToString()));
+                        LichMoCua lichMoCua = MainForm.configs.lichMoCuas.GetLichMoCuaByID(Convert.ToInt32(dtr["door_schedule_id"].ToString()));
                         if (lichMoCua != null)
                             lichMoCuaString = lichMoCua.TenLich;
                     }
-                    string namSinh = dtr["NamSinh"].ToString();
-                    string bietDanh = dtr["BietDanh"].ToString();
-                    string vuViec = dtr["VuViec"].ToString();
-                    string donViCanCanhBao = dtr["DonViCanCanhBao"].ToString();
-                    string tenNhom = dtr["Nhom"].ToString();
-                    dataGridView.Rows.Add((i+1).ToString(), dtr["ID"].ToString(), dtr["HoTen"].ToString(), dtr["BienSo"].ToString(), namSinh, bietDanh, vuViec, donViCanCanhBao, dtr["DienThoai"].ToString(), dtr["MaSoNhanVien"].ToString(), gioiTinh, dtr["ChucVu"].ToString(), dtr["PhongBan"].ToString(), lichMoCuaString, dtr["DiaChi"].ToString(), trangThai, dtr["ADAcount"].ToString(), dtr["GhiChu"].ToString(), dtr["FileAnhKhuonMatChinh"].ToString(), tenNhom);
+                    string namSinh = dtr["birth_year"].ToString();
+                    string bietDanh = dtr["alias"].ToString();
+                    string vuViec = dtr["case_name"].ToString();
+                    string donViCanCanhBao = dtr["alert_unit"].ToString();
+                    string tenNhom = dtr["group_name"].ToString();
+                    dataGridView.Rows.Add((i+1).ToString(), dtr["id"].ToString(), dtr["full_name"].ToString(), dtr["plate_number"].ToString(), namSinh, bietDanh, vuViec, donViCanCanhBao, dtr["phone"].ToString(), dtr["employee_code"].ToString(), gioiTinh, dtr["position"].ToString(), dtr["department"].ToString(), lichMoCuaString, dtr["address"].ToString(), trangThai, dtr["ad_account"].ToString(), dtr["note"].ToString(), dtr["main_face_image_file"].ToString(), tenNhom);
 
-                    if (Convert.ToBoolean(dtr["IsKhoaNhanVien"].ToString()))
+                    if (Convert.ToBoolean(dtr["is_locked"].ToString()))
                         dataGridView.Rows[dataGridView.RowCount - 1].DefaultCellStyle.BackColor = Color.DarkGray;
 
                 }
@@ -1175,7 +1175,7 @@ namespace STM_AnNinh
                                 }
                                 //MessageBox.Show("chinh: " + fileAnhKMChinhMoi);
                                 string stringUpdate = JsonConvert.SerializeObject(nhanVien.ThongTinKhuonMat, Formatting.Indented);
-                                MainForm.configs.ExecuteCommand("update tblNhanVien set ThongTinKhuonMat = N'" + stringUpdate + "', FileAnhKhuonMatChinh = N'" + fileAnhKMChinhMoi + "' where ID = " + nhanVien.ID + "");
+                                MainForm.configs.ExecuteCommand("update tbl_employees set face_info_json = '" + stringUpdate + "', main_face_image_file = '" + fileAnhKMChinhMoi + "' where ID = " + nhanVien.ID + "");
                             }
                         }
                         frmMessage frmM = new frmMessage();
@@ -1307,16 +1307,16 @@ namespace STM_AnNinh
             {
                 int countNhanVien = 0;
                 int countFileAnh = 0;
-                string command = "select ID, HoTen, ThongTinKhuonMat from tblNhanVien";
+                string command = "select ID, full_name, face_info_json from tbl_employees";
                 DataTable dt = MainForm.configs.GetTable(command);
                 if(dt != null && dt.Rows.Count > 0)
                 {
                     countNhanVien = dt.Rows.Count;
                     foreach (DataRow dtr in dt.Rows)
                     {
-                        string iddoituong = dtr["ID"].ToString();
-                        string tendoituong = dtr["HoTen"].ToString();
-                        string thongtinkhuonmat = dtr["ThongTinKhuonMat"].ToString();
+                        string iddoituong = dtr["id"].ToString();
+                        string tendoituong = dtr["full_name"].ToString();
+                        string thongtinkhuonmat = dtr["face_info_json"].ToString();
                         if(thongtinkhuonmat != "")
                         {
                             List<JsonAnhKhuonMat> listTTKMs = JsonConvert.DeserializeObject<List<JsonAnhKhuonMat>>(thongtinkhuonmat);

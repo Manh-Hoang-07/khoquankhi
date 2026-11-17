@@ -562,7 +562,7 @@ namespace STM_AnNinh
                         Configuration.logger.Information(listCommd[i]);
                         string commandUpdate = listCommd[i];
                         if (commandUpdate.Contains("andPlateNumber"))
-                            commandUpdate = commandUpdate.Replace("andPlateNumber", "and PlateNumber");
+                            commandUpdate = commandUpdate.Replace("andPlateNumber", "and plate_number");
                         if (commandUpdate.Contains("  and"))
                             commandUpdate = commandUpdate.Replace("  and", " and");
                         MainForm.configs.ExecuteCommand(commandUpdate);
@@ -969,7 +969,7 @@ namespace STM_AnNinh
                 {
                     //DayDuLieuVeTrungTam request = JsonConvert.DeserializeObject<DayDuLieuVeTrungTam>(context.Request.Payload);
                     //XuLyDuLieuBienSoGuiVe(request);
-                    string commandSQL = "select ThoiGianCoUpdate from tblOption where ID = 0";
+                    string commandSQL = "select updated_at from tbl_options where ID = 0";
                     //luu vao sql
                     object ob = MainForm.configs.GetValue(commandSQL);
                     if(ob != null && ob.ToString() != "")

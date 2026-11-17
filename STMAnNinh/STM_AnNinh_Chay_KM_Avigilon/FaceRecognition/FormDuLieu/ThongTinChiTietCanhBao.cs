@@ -105,7 +105,7 @@ namespace STM_AnNinh
 
                 //lay du lieu ảnh hiện tại
                 //string tblTenBang = "tblEventBS_" + dtEvent.ToString("yyyy_MM");
-                string commandString = "select top 1 * from " + tblTenBang + " where ID = " + IDEvent + "";
+                string commandString = "select * from " + tblTenBang + " where ID = " + IDEvent + " limit 1";
 
                 DataTable table = new DataTable();
                 if (loaiBaoCao < 9)
@@ -125,7 +125,7 @@ namespace STM_AnNinh
                             DataRow dtr = table.Rows[0];
                             if (loaiBaoCao == 5 || loaiBaoCao == 7)
                             {
-                                string NoiDungCanhBao = dtr["NoiDungCanhBao"].ToString();
+                                string NoiDungCanhBao = dtr["alert_content"].ToString();
                                 if (NoiDungCanhBao == "sung")
                                     lblTieuDe.Text += StaticPool.language != "en-US" ? " SÚNG" : "";
                                 else if (NoiDungCanhBao == "smoke")
@@ -134,13 +134,13 @@ namespace STM_AnNinh
                                     lblTieuDe.Text += StaticPool.language != "en-US" ? " CHÁY" : "";
                             }
 
-                            DateTime dtTime = Convert.ToDateTime(dtr["EventDateTime"].ToString());
-                            string vitri = dtr["ViTri"].ToString();
+                            DateTime dtTime = Convert.ToDateTime(dtr["event_time"].ToString());
+                            string vitri = dtr["camera_name"].ToString();
                             lblNgayGio.Text = vitri + " " + dtTime.ToString("dd/MM/yyyy HH:mm:ss");
 
                             if (loaiBaoCao < 9)
                             {
-                                imageFile = dtr["FileAnh"].ToString();
+                                imageFile = dtr["image_file"].ToString();
                                 if (imageFile.Contains("100ID"))
                                 {                               
                                     int index_view100id = imageFile.IndexOf("100ID");
@@ -157,7 +157,7 @@ namespace STM_AnNinh
                             else if (loaiBaoCao == 9 || loaiBaoCao == 10 || loaiBaoCao == 11)
                             {
                                 imageFile = dtr["VehicleImagePath"].ToString();
-                                string bienso = dtr["PlateNumber"].ToString();
+                                string bienso = dtr["plate_number"].ToString();
                                 if (bienso != "")
                                     lblNgayGio.Text = vitri + " " + dtTime.ToString("dd/MM/yyyy HH:mm:ss") + " " + bienso;
                                 if (imageFile.Contains("100ID"))
@@ -177,7 +177,7 @@ namespace STM_AnNinh
                             }
 
                             fileAnhGoc = imageFile;
-                            ipMayXuLy = dtr["IPMayXuLy"].ToString();
+                            ipMayXuLy = dtr["processing_ip"].ToString();
                             recodingPath = imageFile + ".mp4";
                             //MessageBox.Show(imageFile);
                             MainForm.configs.hienAnh(imageFile, picAnhDoiTuong, ipMayXuLy);
@@ -284,7 +284,7 @@ namespace STM_AnNinh
                         string lido = StaticPool.language != "en-US" ? "Bỏ qua" : "Skip";
                         if (frm.LyDo == lido)
                         {
-                            string command = "update " + bangEvent + " set TrangThaiKiemDuyet = 2, NguoiKiemDuyet = N'" + MainForm.configs.currentUser.Name + "' where ID = " + idFaceEvent + "";
+                            string command = "update " + bangEvent + " set review_status = 2, reviewer = '" + MainForm.configs.currentUser.Name + "' where ID = " + idFaceEvent + "";
                             if (loaiBaoCao == 9 || loaiBaoCao == 10 || loaiBaoCao == 11)//tai nan, giao thong
                             {
                                 if (MainForm.configs.databaseConnection.ExecuteCommand(command))
@@ -302,7 +302,7 @@ namespace STM_AnNinh
                         }
                         else
                         {
-                            string command = "update " + bangEvent + " set TrangThaiKiemDuyet = 1, NguoiKiemDuyet = N'" + MainForm.configs.currentUser.Name + "', GhiChuKiemDuyet = N'" + frm.LyDo + "' where ID = " + idFaceEvent + "";
+                            string command = "update " + bangEvent + " set review_status = 1, reviewer = '" + MainForm.configs.currentUser.Name + "', review_note = '" + frm.LyDo + "' where ID = " + idFaceEvent + "";
                             if (loaiBaoCao == 9)//tai nan, giao thong
                             {
                                 if (MainForm.configs.databaseConnection.ExecuteCommand(command))

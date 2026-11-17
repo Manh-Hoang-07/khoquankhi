@@ -2,7 +2,7 @@ using System;
 using System.Reflection;
 using Npgsql;
 
-namespace STM.Databases.PostgreSql
+namespace Databases.PostgreSql
 {
     public partial class PgConnection
     {
@@ -90,11 +90,11 @@ namespace STM.Databases.PostgreSql
             try
             {
                 var asm = Assembly.GetEntryAssembly();
-                return asm != null ? asm.GetName().Name : "STM.Databases.PostgreSql";
+                return asm != null ? asm.GetName().Name : "Databases.PostgreSql";
             }
             catch
             {
-                return "STM.Databases.PostgreSql";
+                return "Databases.PostgreSql";
             }
         }
     }

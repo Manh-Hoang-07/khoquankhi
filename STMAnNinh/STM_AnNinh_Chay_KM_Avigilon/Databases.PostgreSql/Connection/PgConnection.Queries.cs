@@ -5,7 +5,7 @@ using System.Linq;
 using System.Text.RegularExpressions;
 using Dapper;
 
-namespace STM.Databases.PostgreSql
+namespace Databases.PostgreSql
 {
     public partial class PgConnection
     {

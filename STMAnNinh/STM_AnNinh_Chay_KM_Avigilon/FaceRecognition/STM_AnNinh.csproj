@@ -1442,4 +1442,10 @@
   <Target Name="AfterBuild">
   </Target>
   -->
+  <ItemGroup>
+    <ProjectReference Include="..\Databases.PostgreSql\Databases.PostgreSql.csproj">
+      <Project>{0866C8AF-050F-4FBF-A78C-3E5BB59D4446}</Project>
+      <Name>Databases.PostgreSql</Name>
+    </ProjectReference>
+  </ItemGroup>
 </Project>

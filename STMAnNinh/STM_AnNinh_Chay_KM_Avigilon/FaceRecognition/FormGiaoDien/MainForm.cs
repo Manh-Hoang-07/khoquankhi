@@ -1289,7 +1289,7 @@ namespace STM_AnNinh
         {
             try
             {
-                string tenBang = "tblEvent_" + DateTime.Now.ToString("yyyy_MM");
+                string tenBang = "tbl_face_events";
                 if (ketQuaKhuonMats != null && ketQuaKhuonMats.Count > 0)
                 {
                     for (int i = 0; i < ketQuaKhuonMats.Count; i++)
@@ -1321,7 +1321,7 @@ namespace STM_AnNinh
                                                     //update mauid vao sql
                                                     if (!ucKhuonMatCanhBao.isDaLuuUIDLanDau)
                                                     {
-                                                        configs.ExecuteCommand("update " + tenBang + " set MaUID = N'" + ucKhuonMatCanhBao.MaUID + "', CountLapLai = " + ucKhuonMatCanhBao.countLapLai + " where ID = " + ucKhuonMatCanhBao.ObjectKM.IdEvent);
+                                                        configs.ExecuteCommand("update " + tenBang + " set uid_code = '" + ucKhuonMatCanhBao.MaUID + "', repeat_count = " + ucKhuonMatCanhBao.countLapLai + " where ID = " + ucKhuonMatCanhBao.ObjectKM.IdEvent);
                                                         ucKhuonMatCanhBao.isDaLuuUIDLanDau = true;
                                                     }
                                                     ucKhuonMatCanhBao.countLapLai++;
@@ -1329,7 +1329,7 @@ namespace STM_AnNinh
                                                     ucKhuonMatCanhBao.ObjectKM = ketQuaKhuonMat;
                                                     ketQuaKhuonMat.MaUID = ucKhuonMatCanhBao.MaUID;
 
-                                                    configs.ExecuteCommand("update " + tenBang + " set MaUID = N'" + ucKhuonMatCanhBao.MaUID + "', CountLapLai = " + ucKhuonMatCanhBao.countLapLai + " where ID = " + ucKhuonMatCanhBao.ObjectKM.IdEvent);
+                                                    configs.ExecuteCommand("update " + tenBang + " set uid_code = '" + ucKhuonMatCanhBao.MaUID + "', repeat_count = " + ucKhuonMatCanhBao.countLapLai + " where ID = " + ucKhuonMatCanhBao.ObjectKM.IdEvent);
 
                                                     isThemMoiXuLy = false;
                                                     control = ucKhuonMatCanhBao;
@@ -1349,7 +1349,7 @@ namespace STM_AnNinh
                                                 //update mauid vao sql
                                                 if (!ucKmCanhBao.isDaLuuUIDLanDau)
                                                 {
-                                                    configs.ExecuteCommand("update " + tenBang + " set MaUID = N'" + ucKmCanhBao.MaUID + "', CountLapLai = " + ucKmCanhBao.countLapLai + " where ID = " + ucKmCanhBao.ObjectKM.IdEvent);
+                                                    configs.ExecuteCommand("update " + tenBang + " set uid_code = '" + ucKmCanhBao.MaUID + "', repeat_count = " + ucKmCanhBao.countLapLai + " where ID = " + ucKmCanhBao.ObjectKM.IdEvent);
                                                     ucKmCanhBao.isDaLuuUIDLanDau = true;
                                                 }
                                                 ucKmCanhBao.countLapLai++;
@@ -1357,7 +1357,7 @@ namespace STM_AnNinh
                                                 ucKmCanhBao.ObjectKM = ketQuaKhuonMat;
                                                 ketQuaKhuonMat.MaUID = ucKmCanhBao.MaUID;
 
-                                                configs.ExecuteCommand("update " + tenBang + " set MaUID = N'" + ucKmCanhBao.MaUID + "', CountLapLai = " + ucKmCanhBao.countLapLai + " where ID = " + ucKmCanhBao.ObjectKM.IdEvent);
+                                                configs.ExecuteCommand("update " + tenBang + " set uid_code = '" + ucKmCanhBao.MaUID + "', repeat_count = " + ucKmCanhBao.countLapLai + " where ID = " + ucKmCanhBao.ObjectKM.IdEvent);
                                                 //faceControl_MaDuyNhat = ucKmCanhBao.MaUID;
                                                 isThemMoiXuLy = false;
                                                 control = ucKmCanhBao;
@@ -1396,7 +1396,7 @@ namespace STM_AnNinh
                                             //update mauid vao sql
                                             if (!faceKMControl.isDaLuuUIDLanDau)
                                             {
-                                                configs.ExecuteCommand("update " + tenBang + " set MaUID = N'" + faceKMControl.MaUID + "', CountLapLai = " + faceKMControl.countLapLai + " where ID = " + ketQuaKhuonMat.IdEvent);
+                                                configs.ExecuteCommand("update " + tenBang + " set uid_code = '" + faceKMControl.MaUID + "', repeat_count = " + faceKMControl.countLapLai + " where ID = " + ketQuaKhuonMat.IdEvent);
                                                 faceKMControl.isDaLuuUIDLanDau = true;
                                             }
 
@@ -1407,7 +1407,7 @@ namespace STM_AnNinh
                                             faceKMControl.countLapLai++;
                                             faceKMControl.PathAnhKhuonMat = ketQuaKhuonMat.PathImageAIObj;
 
-                                            configs.ExecuteCommand("update " + tenBang + " set MaUID = N'" + faceKMControl.MaUID + "', CountLapLai = " + faceKMControl.countLapLai + " where ID = " + ketQuaKhuonMat.IdEvent);
+                                            configs.ExecuteCommand("update " + tenBang + " set uid_code = '" + faceKMControl.MaUID + "', repeat_count = " + faceKMControl.countLapLai + " where ID = " + ketQuaKhuonMat.IdEvent);
 
                                             isThemMoiXuLy = false;
                                             //faceControl_MaDuyNhat = faceKMControl.MaUID;
@@ -3003,13 +3003,13 @@ namespace STM_AnNinh
                 try
                 {
                     //kiểm tra biến update
-                    string command = "select ThoiGianCoUpdate, ThoiGianCoUpdateCamera from tblOption where ID = 0";
+                    string command = "select updated_at, camera_updated_at from tbl_options where ID = 0";
                     DataTable dt = configs.GetTable(command);
                     if (dt != null && dt.Rows.Count > 0)
                     {
                         DataRow dtr = dt.Rows[0];
-                        DateTime thoiGianUpdate = Convert.ToDateTime(dtr["ThoiGianCoUpdate"].ToString());
-                        DateTime thoiGianUpdateCamera = Convert.ToDateTime(dtr["ThoiGianCoUpdateCamera"].ToString());
+                        DateTime thoiGianUpdate = Convert.ToDateTime(dtr["updated_at"].ToString());
+                        DateTime thoiGianUpdateCamera = Convert.ToDateTime(dtr["camera_updated_at"].ToString());
 
                         if (thoiGianAutoUpdate != thoiGianUpdate)
                         {

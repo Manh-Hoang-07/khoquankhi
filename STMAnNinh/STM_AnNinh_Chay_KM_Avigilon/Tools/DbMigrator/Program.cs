@@ -1,0 +1,291 @@
+﻿// Chuyển dữ liệu SQL Server (DBSTMANNINH_KhoQuanKhi) -> PostgreSQL theo Database/*.sql và column_map.tsv.
+// Chạy sau khi đã tạo schema (01_rbac.sql .. 04_triggers.sql). Chỉ ĐỌC từ SQL Server.
+//
+//   dotnet run -- --sql "Server=localhost;Database=DBSTMANNINH_KhoQuanKhi;Integrated Security=true;TrustServerCertificate=true" \
+//                 --pg  "Host=localhost;Port=5432;Database=dbstmanninh_test;Username=postgres;Password=..." [--truncate]
+using System.Data;
+using System.Globalization;
+using System.Text.RegularExpressions;
+using Microsoft.Data.SqlClient;
+using Npgsql;
+using NpgsqlTypes;
+
+namespace DbMigrator;
+
+record ColMap(string OldCol, string NewCol, string PgType);
+class TableMap
+{
+    public string OldTable, NewTable;
+    public bool Partitioned;
+    public List<ColMap> Cols = new();
+}
+
+static class Program
+{
+    static int warnings;
+
+    static async Task<int> Main(string[] args)
+    {
+        string Arg(string n) { int i = Array.IndexOf(args, n); return i >= 0 && i + 1 < args.Length ? args[i + 1] : null; }
+        string sqlCs = Arg("--sql"), pgCs = Arg("--pg");
+        bool truncate = args.Contains("--truncate");
+        if (sqlCs == null || pgCs == null)
+        {
+            Console.WriteLine("Cú pháp: DbMigrator --sql <chuỗi kết nối SQL Server> --pg <chuỗi kết nối PostgreSQL> [--truncate]");
+            return 2;
+        }
+
+        var maps = LoadMap(Path.Combine(AppContext.BaseDirectory, "column_map.tsv"));
+        await using var src = new SqlConnection(sqlCs);
+        await using var dst = new NpgsqlConnection(pgCs);
+        await src.OpenAsync();
+        await dst.OpenAsync();
+
+        var srcTables = new List<string>();
+        using (var cmd = new SqlCommand("SELECT name FROM sys.tables", src))
+        using (var r = await cmd.ExecuteReaderAsync())
+            while (await r.ReadAsync()) srcTables.Add(r.GetString(0));
+
+        if (truncate)
+        {
+            foreach (var m in maps)
+                await Exec(dst, $"TRUNCATE TABLE {m.NewTable} CASCADE");
+            await Exec(dst, "TRUNCATE TABLE tbl_user_roles, tbl_users, tbl_role_permissions CASCADE");
+            await Exec(dst, "DELETE FROM tbl_roles");
+        }
+
+        // 1. Bảng dữ liệu thường + bảng sự kiện (gom bảng tháng cũ vào bảng partition)
+        foreach (var m in maps)
+            await CopyTable(src, dst, m, srcTables);
+
+        // 2. Người dùng / phân quyền -> RBAC
+        await MigrateRbac(src, dst);
+
+        // 3. Đặt lại sequence identity
+        foreach (var m in maps) await ResetSequence(dst, m.NewTable);
+        await ResetSequence(dst, "tbl_users");
+        await ResetSequence(dst, "tbl_roles");
+
+        Console.WriteLine($"\nXong. Cảnh báo: {warnings}");
+        return 0;
+    }
+
+    static List<TableMap> LoadMap(string path)
+    {
+        var dict = new Dictionary<string, TableMap>();
+        var list = new List<TableMap>();
+        foreach (var line in File.ReadAllLines(path))
+        {
+            if (string.IsNullOrWhiteSpace(line)) continue;
+            var p = line.Split('\t');
+            if (!dict.TryGetValue(p[0], out var tm))
+            {
+                tm = new TableMap { OldTable = p[0], NewTable = p[1], Partitioned = p[5] == "1" };
+                dict[p[0]] = tm; list.Add(tm);
+            }
+            tm.Cols.Add(new ColMap(p[2], p[3], p[4]));
+        }
+        return list;
+    }
+
+    // Tên bảng nguồn thực tế ứng với một bảng mẫu (bảng tháng: tblEvent_2026_11 -> mọi tblEvent_yyyy_MM)
+    static List<(string table, short? slot)> ResolveSources(TableMap m, List<string> existing)
+    {
+        var res = new List<(string, short?)>();
+        var monthly = Regex.Match(m.OldTable, @"^(.*)_\d{4}_\d{2}$");
+        if (monthly.Success)
+        {
+            var re = new Regex("^" + Regex.Escape(monthly.Groups[1].Value) + @"_\d{4}_\d{2}$");
+            foreach (var t in existing.Where(t => re.IsMatch(t)).OrderBy(t => t)) res.Add((t, null));
+        }
+        else if (m.OldTable == "tblEventChupAnhTemp0")
+        {
+            var re = new Regex(@"^tblEventChupAnhTemp(\d+)$");
+            foreach (var t in existing)
+            {
+                var mm = re.Match(t);
+                if (mm.Success) res.Add((t, short.Parse(mm.Groups[1].Value)));
+            }
+        }
+        else if (existing.Contains(m.OldTable)) res.Add((m.OldTable, null));
+        return res;
+    }
+
+    static async Task CopyTable(SqlConnection src, NpgsqlConnection dst, TableMap m, List<string> existing)
+    {
+        var sources = ResolveSources(m, existing);
+        long total = 0, srcTotal = 0;
+        bool hasSlot = m.NewTable == "tbl_temp_snapshot_events";
+        foreach (var (table, slot) in sources)
+        {
+            var srcCols = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+            using (var cmd = new SqlCommand("SELECT c.name FROM sys.columns c WHERE c.object_id = OBJECT_ID(@t)", src))
+            {
+                cmd.Parameters.AddWithValue("@t", "dbo." + table);
+                using var r = await cmd.ExecuteReaderAsync();
+                while (await r.ReadAsync()) srcCols.Add(r.GetString(0));
+            }
+            // chỉ copy cột có ở cả nguồn lẫn ánh xạ (bảng tháng cũ có thể thiếu cột)
+            var cols = m.Cols.Where(c => srcCols.Contains(c.OldCol)).ToList();
+            foreach (var c in m.Cols.Where(c => !srcCols.Contains(c.OldCol)))
+                Warn($"{table}: thiếu cột nguồn {c.OldCol} (bỏ qua)");
+
+            long n;
+            using (var cmd = new SqlCommand($"SELECT COUNT_BIG(*) FROM [{table}]", src)) n = (long)await cmd.ExecuteScalarAsync();
+            srcTotal += n;
+            if (n == 0) continue;
+
+            var colList = string.Join(", ", cols.Select(c => c.NewCol)) + (hasSlot ? ", slot" : "");
+            var sel = string.Join(", ", cols.Select(c => $"[{c.OldCol}]"));
+            using var scmd = new SqlCommand($"SELECT {sel} FROM [{table}]", src) { CommandTimeout = 0 };
+            using var reader = await scmd.ExecuteReaderAsync();
+            await using var writer = await dst.BeginBinaryImportAsync($"COPY {m.NewTable} ({colList}) FROM STDIN (FORMAT BINARY)");
+            while (await reader.ReadAsync())
+            {
+                await writer.StartRowAsync();
+                for (int i = 0; i < cols.Count; i++)
+                    await WriteValue(writer, cols[i], reader.GetValue(i), table);
+                if (hasSlot) await writer.WriteAsync(slot ?? 0, NpgsqlDbType.Smallint);
+                total++;
+            }
+            await writer.CompleteAsync();
+        }
+        Console.WriteLine($"{m.OldTable,-28} -> {m.NewTable,-34} nguồn {srcTotal,6}  đã chép {total,6}  ({sources.Count} bảng nguồn)");
+        if (srcTotal != total) Warn($"{m.NewTable}: số dòng không khớp");
+    }
+
+    static async Task WriteValue(NpgsqlBinaryImporter w, ColMap c, object v, string table)
+    {
+        if (v == null || v is DBNull) { await w.WriteNullAsync(); return; }
+        switch (c.PgType)
+        {
+            case "integer":
+                if (v is string si)
+                {
+                    if (int.TryParse(si.Trim(), NumberStyles.Integer, CultureInfo.InvariantCulture, out var iv)) await w.WriteAsync(iv, NpgsqlDbType.Integer);
+                    else { if (si.Trim().Length > 0) Warn($"{table}.{c.OldCol}: '{si}' không phải số -> NULL"); await w.WriteNullAsync(); }
+                }
+                else await w.WriteAsync(Convert.ToInt32(v), NpgsqlDbType.Integer);
+                break;
+            case "bigint": await w.WriteAsync(Convert.ToInt64(v), NpgsqlDbType.Bigint); break;
+            case "boolean": await w.WriteAsync(Convert.ToBoolean(v), NpgsqlDbType.Boolean); break;
+            case "double precision":
+                if (v is string sd)
+                {
+                    var t = sd.Trim().Replace(',', '.');
+                    if (double.TryParse(t, NumberStyles.Float, CultureInfo.InvariantCulture, out var dv)) await w.WriteAsync(dv, NpgsqlDbType.Double);
+                    else { if (t.Length > 0) Warn($"{table}.{c.OldCol}: '{sd}' không phải số -> NULL"); await w.WriteNullAsync(); }
+                }
+                else await w.WriteAsync(Convert.ToDouble(v), NpgsqlDbType.Double);
+                break;
+            case "timestamp": await w.WriteAsync(Convert.ToDateTime(v), NpgsqlDbType.Timestamp); break;
+            case "bytea": await w.WriteAsync((byte[])v, NpgsqlDbType.Bytea); break;
+            default: // varchar / text
+                await w.WriteAsync(Convert.ToString(v, CultureInfo.InvariantCulture).Replace("\0", ""), NpgsqlDbType.Text);
+                break;
+        }
+    }
+
+    // ---------------- RBAC ----------------
+    static HashSet<string> Perms(IDataRecord r)
+    {
+        var s = new HashSet<string>();
+        bool B(string n) => r[n] != DBNull.Value && Convert.ToBoolean(r[n]);
+        string T(string n) => r[n] == DBNull.Value ? "" : r[n].ToString();
+        if (B("QuanLyNguoiDung")) s.Add("user.manage");
+        if (B("CauHinhHeThong")) s.Add("system.manage");
+        if (B("BaoCaoLog")) s.Add("log_report.view");
+        if (B("BaoCaoThongKe")) s.Add("statistic_report.view");
+        if (B("BaoCaoWeb")) s.Add("web_report.view");
+        var nv = T("QuanLyNhanVien");
+        if (nv.Contains("Xem=True")) s.Add("employee.view");
+        if (nv.Contains("Them=True")) s.Add("employee.create");
+        if (nv.Contains("Sua=True")) s.Add("employee.update");
+        if (nv.Contains("Xoa=True")) s.Add("employee.delete");
+        foreach (var (col, res) in new[] { ("BCSuKien", "event_report"), ("BCAnhThumbnail", "thumbnail_report"), ("BCDoiChieu", "match_report") })
+        {
+            var v = T(col);
+            if (v.Contains("Xem=True")) s.Add(res + ".view");
+            if (v.Contains("Sua=True")) s.Add(res + ".update");
+            if (v.Contains("Xoa=True")) s.Add(res + ".delete");
+        }
+        return s;
+    }
+
+    static async Task MigrateRbac(SqlConnection src, NpgsqlConnection dst)
+    {
+        var rolePerms = new Dictionary<int, HashSet<string>>();
+        var roleIds = new Dictionary<int, int>();   // id nhóm cũ -> id role mới (tránh trùng id với role seed)
+        int roles = 0, users = 0;
+
+        using (var cmd = new SqlCommand("SELECT * FROM tblNhomUser", src))
+        using (var r = await cmd.ExecuteReaderAsync())
+            while (await r.ReadAsync())
+            {
+                int id = Convert.ToInt32(r["ID"]);
+                var perms = Perms(r);
+                rolePerms[id] = perms;
+                int newId = await Scalar(dst, "INSERT INTO tbl_roles (code, name, description, is_system) VALUES (@c, @n, @d, @s) RETURNING id",
+                    ("c", "legacy_" + id), ("n", r["TenNhom"].ToString()), ("d", r["GhiChu"] == DBNull.Value ? null : r["GhiChu"].ToString()), ("s", id == 0));
+                roleIds[id] = newId;
+                foreach (var p in perms)
+                    await Exec(dst, "INSERT INTO tbl_role_permissions (role_id, permission_id) SELECT @r, id FROM tbl_permissions WHERE code = @p", ("r", newId), ("p", p));
+                roles++;
+            }
+
+        using (var cmd = new SqlCommand("SELECT * FROM tblUser", src))
+        using (var r = await cmd.ExecuteReaderAsync())
+            while (await r.ReadAsync())
+            {
+                int id = Convert.ToInt32(r["ID"]);
+                // password_hash tạm giữ nguyên chuỗi mã hóa CryptorEngine của hệ cũ (xem KE_HOACH_CHUYEN_DB.md)
+                await Exec(dst, "INSERT INTO tbl_users (id, name, login, password_hash, web_login, web_password_hash, description) VALUES (@id,@n,@l,@p,@wl,@wp,@d)",
+                    ("id", id), ("n", r["Name"].ToString()), ("l", r["Logins"].ToString()), ("p", r["Passwords"].ToString()),
+                    ("wl", r["LoginWeb"] == DBNull.Value || r["LoginWeb"].ToString() == "" ? null : r["LoginWeb"].ToString()),
+                    ("wp", r["PasswordWeb"] == DBNull.Value ? null : r["PasswordWeb"].ToString()),
+                    ("d", r["Description"] == DBNull.Value ? null : r["Description"].ToString()));
+                if (r["IDNhomUser"] != DBNull.Value && rolePerms.TryGetValue(Convert.ToInt32(r["IDNhomUser"]), out var gp))
+                {
+                    int gid = Convert.ToInt32(r["IDNhomUser"]);
+                    var up = Perms(r);
+                    int roleId = roleIds[gid];
+                    if (!gp.SetEquals(up))
+                    {
+                        // quyền riêng khác nhóm: tạo vai trò riêng cho user để giữ đúng quyền cũ
+                        roleId = await Scalar(dst, "INSERT INTO tbl_roles (code, name, description, is_system) VALUES (@c, @n, @d, false) RETURNING id",
+                            ("c", "user_" + id), ("n", "Quyền riêng của " + r["Name"]), ("d", "group:" + roleIds[gid]));
+                        foreach (var p in up)
+                            await Exec(dst, "INSERT INTO tbl_role_permissions (role_id, permission_id) SELECT @r, id FROM tbl_permissions WHERE code = @p", ("r", roleId), ("p", p));
+                        Warn($"tblUser {id} ({r["Name"]}): quyền khác nhóm {gid} -> tạo vai trò riêng user_{id}");
+                    }
+                    await Exec(dst, "INSERT INTO tbl_user_roles (user_id, role_id) VALUES (@u, @r)", ("u", id), ("r", roleId));
+                }
+                else Warn($"tblUser {id}: nhóm {r["IDNhomUser"]} không tồn tại - user không có vai trò");
+                users++;
+            }
+        Console.WriteLine($"{"tblNhomUser/tblUser",-28} -> RBAC                              vai trò {roles}, người dùng {users}");
+    }
+
+    static async Task ResetSequence(NpgsqlConnection dst, string table)
+    {
+        await using var cmd = new NpgsqlCommand(
+            $"SELECT setval(pg_get_serial_sequence('{table}', 'id'), COALESCE((SELECT MAX(id) FROM {table}), 0) + 1, false) WHERE pg_get_serial_sequence('{table}', 'id') IS NOT NULL", dst);
+        await cmd.ExecuteNonQueryAsync();
+    }
+
+    static async Task<int> Scalar(NpgsqlConnection c, string sql, params (string, object)[] ps)
+    {
+        await using var cmd = new NpgsqlCommand(sql, c);
+        foreach (var (n, v) in ps) cmd.Parameters.AddWithValue(n, v ?? DBNull.Value);
+        return Convert.ToInt32(await cmd.ExecuteScalarAsync());
+    }
+
+    static async Task Exec(NpgsqlConnection c, string sql, params (string, object)[] ps)
+    {
+        await using var cmd = new NpgsqlCommand(sql, c);
+        foreach (var (n, v) in ps) cmd.Parameters.AddWithValue(n, v ?? DBNull.Value);
+        await cmd.ExecuteNonQueryAsync();
+    }
+
+    static void Warn(string msg) { warnings++; Console.WriteLine("  [CẢNH BÁO] " + msg); }
+}

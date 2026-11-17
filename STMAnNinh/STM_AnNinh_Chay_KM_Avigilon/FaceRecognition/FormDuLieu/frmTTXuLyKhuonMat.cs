@@ -35,9 +35,9 @@ namespace STM_AnNinh
             lblTieuDe.Text = "CAMERA: " + MainForm.configs.cameras[indexCamera].TextOverlay;
 
             //lay du lieu ảnh hiện tại
-            tblTenBang = "tblEvent_" + DateTime.Now.ToString("yyyy_MM");
+            tblTenBang = "tbl_face_events";
 
-            commandString = "select top 1 EventDateTime, FileAnhGoc, ListRec, ChiTietJson from " + tblTenBang + " where indexCamera = " + indexCamera + " and ChiTietJson is not null order by id desc";
+            commandString = "select event_time, original_image_file, rec_list_json, detail_json from " + tblTenBang + " where camera_index = " + indexCamera + " and detail_json is not null order by id desc limit 1";
 
             timerSQL.Start();
         }
@@ -59,9 +59,9 @@ namespace STM_AnNinh
                             labelMessage.Visible = false;
 
                             DataRow dtr = table.Rows[0];
-                            lastDateTime = Convert.ToDateTime(dtr["EventDateTime"].ToString());
-                            string imageFile = dtr["FileAnhGoc"].ToString();
-                            string chitietJson = dtr["ChiTietJson"].ToString();
+                            lastDateTime = Convert.ToDateTime(dtr["event_time"].ToString());
+                            string imageFile = dtr["original_image_file"].ToString();
+                            string chitietJson = dtr["detail_json"].ToString();
 
                             if (File.Exists(imageFile))
                             {
@@ -79,7 +79,7 @@ namespace STM_AnNinh
                                 using (Graphics g = Graphics.FromImage(image))
                                 {
                                     //ve hcn face
-                                    string listRecString = dtr["ListRec"].ToString();
+                                    string listRecString = dtr["rec_list_json"].ToString();
                                     List<Rectangle> listRecs = JsonConvert.DeserializeObject<List<Rectangle>>(listRecString);
                                     Rectangle[] recs = listRecs.ToArray();
                                     g.DrawRectangles(penGreen, recs);

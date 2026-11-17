@@ -3,7 +3,7 @@ using System.Collections.Concurrent;
 using System.Collections.Generic;
 using System.Text;
 
-namespace STM.Databases.PostgreSql
+namespace Databases.PostgreSql
 {
     /// <summary>
     /// Đặt ngoặc kép đúng chữ hoa/thường cho tên bảng/cột trong câu SQL.

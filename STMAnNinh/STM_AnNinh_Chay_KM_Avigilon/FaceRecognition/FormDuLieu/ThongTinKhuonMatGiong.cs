@@ -72,11 +72,11 @@ namespace STM_AnNinh
 
                     if (listRecs.Count > 1)
                     {
-                        string tblTenBang = "tblEvent_" + objectKM.EventDateTime.ToString("yyyy_MM");
+                        string tblTenBang = "tbl_face_events";
 
-                        string commandTimTen = "select TenNhanVien, FaceRecX, FaceRecY, FaceRecHeight from " + tblTenBang + " where ID >= " + (objectKM.IdEvent - 30) + " and ID <= " + (objectKM.IdEvent + 30) + " and ListRec = N'" + listRecString + "'";
+                        string commandTimTen = "select employee_name, face_rec_x, face_rec_y, face_rec_height from " + tblTenBang + " where ID >= " + (objectKM.IdEvent - 30) + " and ID <= " + (objectKM.IdEvent + 30) + " and rec_list_json = '" + listRecString + "'";
                         if (MainForm.configs.isTuoiGioiTinh)
-                            commandTimTen = "select TenNhanVien, FaceRecX, FaceRecY, FaceRecHeight, GioiTinh, Tuoi from " + tblTenBang + " where ID >= " + (objectKM.IdEvent - 30) + " and ID <= " + (objectKM.IdEvent + 30) + " and ListRec = N'" + listRecString + "'";
+                            commandTimTen = "select employee_name, face_rec_x, face_rec_y, face_rec_height, gender, age from " + tblTenBang + " where ID >= " + (objectKM.IdEvent - 30) + " and ID <= " + (objectKM.IdEvent + 30) + " and rec_list_json = '" + listRecString + "'";
 
                         DataTable dt2 = MainForm.configs.GetTable(commandTimTen);
                         if (dt2 != null && dt2.Rows.Count > 0)
@@ -84,11 +84,11 @@ namespace STM_AnNinh
                             for (int i = 0; i < dt2.Rows.Count; i++)
                             {
                                 DataRow dtr2 = dt2.Rows[i];
-                                string hoTen = dtr2["TenNhanVien"].ToString();
+                                string hoTen = dtr2["employee_name"].ToString();
                                 if (hoTen != "")
                                 {
-                                    int recx = Convert.ToInt32(dtr2["FaceRecX"].ToString());
-                                    int recy = Convert.ToInt32(dtr2["FaceRecY"].ToString());
+                                    int recx = Convert.ToInt32(dtr2["face_rec_x"].ToString());
+                                    int recy = Convert.ToInt32(dtr2["face_rec_y"].ToString());
                                     g.DrawString(hoTen, font, Brushes.Yellow, recx, recy - fontSize);
                                 }
                                 //else
@@ -261,7 +261,7 @@ namespace STM_AnNinh
 
         private void picKhuonMatTemp_DoubleClick(object sender, EventArgs e)
         {
-            //string fileAnhTrungKhop = dtr["FileAnhTrungKhop"].ToString();
+            //string fileAnhTrungKhop = dtr["matched_image_file"].ToString();
             //if (File.Exists(fileAnhTrungKhop + "KM.jpg"))
             //{
             //currentKMTemp = fileAnhTrungKhop + "KM.jpg";
@@ -359,12 +359,12 @@ namespace STM_AnNinh
                     frmXacNhanXuLyCanhBao frm = new frmXacNhanXuLyCanhBao();
                     if (frm.ShowDialog() == DialogResult.OK)
                     {
-                        string bangEvent = "tblEvent_" + objectKM.EventDateTime.ToString("yyyy_MM");
+                        string bangEvent = "tbl_face_events";
                         Int64 idFaceEvent = objectKM.IdEvent;
                         string lido = StaticPool.language != "en-US" ? "Bỏ qua" : "Skip";
                         if (frm.LyDo == lido)
                         {
-                            string command = "update " + bangEvent + " set TrangThaiKiemDuyet = 2, NguoiKiemDuyet = N'" + MainForm.configs.currentUser.Name + "' where ID = " + idFaceEvent + "";
+                            string command = "update " + bangEvent + " set review_status = 2, reviewer = '" + MainForm.configs.currentUser.Name + "' where ID = " + idFaceEvent + "";
                             if (MainForm.configs.ExecuteCommand(command))
                             {
 
@@ -372,7 +372,7 @@ namespace STM_AnNinh
                         }
                         else
                         {
-                            string command = "update " + bangEvent + " set TrangThaiKiemDuyet = 1, NguoiKiemDuyet = N'" + MainForm.configs.currentUser.Name + "', GhiChuKiemDuyet = N'" + frm.LyDo + "' where ID = " + idFaceEvent + "";
+                            string command = "update " + bangEvent + " set review_status = 1, reviewer = '" + MainForm.configs.currentUser.Name + "', review_note = '" + frm.LyDo + "' where ID = " + idFaceEvent + "";
                             if (MainForm.configs.ExecuteCommand(command))
                             {
                             }

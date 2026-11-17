@@ -4,7 +4,7 @@ using System.Data;
 using System.Threading;
 using System.Threading.Tasks;
 
-namespace STM.Databases.PostgreSql
+namespace Databases.PostgreSql
 {
     /// <summary>Delegate của <see cref="IPgConnection.DatabaseConnectionErrorEvent"/>; tham số là nội dung lỗi (kèm câu SQL).</summary>
     public delegate void PgErrorEventHandler(string errorMessage);

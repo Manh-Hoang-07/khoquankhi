@@ -51,8 +51,8 @@ namespace STM_AnNinh
                 lblNgay.Text = StaticPool.language != "en-US" ? "Ngày " : "Date: " + evDateTime.ToString("dd/MM/yyyy");
                 DateTime dtFrom = new DateTime(evDateTime.Year, evDateTime.Month, evDateTime.Day, 0, 0, 0);
                 DateTime dtTo = new DateTime(evDateTime.Year, evDateTime.Month, evDateTime.Day, 23, 59, 59);
-                string tenBang = "tblEvent_" + dtFrom.ToString("yyyy_MM");
-                string commmand = "select * from " + tenBang + " where ID >= " + (idEventMin - MainForm.configs.bienDoID_GomNhom) + " and ID <= " + (idEventMin + MainForm.configs.bienDoID_GomNhom) + " and MaUID = N'" + maUID + "'";
+                string tenBang = "tbl_face_events";
+                string commmand = "select * from " + tenBang + " where ID >= " + (idEventMin - MainForm.configs.bienDoID_GomNhom) + " and ID <= " + (idEventMin + MainForm.configs.bienDoID_GomNhom) + " and uid_code = '" + maUID + "'";
                 if(MaUID.Trim() == "")
                     commmand = "select * from " + tenBang + " where ID = " + idEventMin + "";
                 DataTable dt = MainForm.configs.GetTable(commmand);
@@ -64,11 +64,11 @@ namespace STM_AnNinh
                     for (int i = 0; i < dt.Rows.Count; i++)
                     {
                         DataRow dtr = dt.Rows[i];
-                        string fileAnh = dtr["FileAnh"].ToString();
-                        string fileAnhGoc = dtr["FileAnhGoc"].ToString();
+                        string fileAnh = dtr["image_file"].ToString();
+                        string fileAnhGoc = dtr["original_image_file"].ToString();
 
-                        string tenDoiTuong = dtr["TenNhanVien"].ToString();
-                        DateTime dateTime = Convert.ToDateTime(dtr["EventDateTime"].ToString());
+                        string tenDoiTuong = dtr["employee_name"].ToString();
+                        DateTime dateTime = Convert.ToDateTime(dtr["event_time"].ToString());
 
                         listFileAnh.Add(fileAnhGoc);
                         if (i == 0)

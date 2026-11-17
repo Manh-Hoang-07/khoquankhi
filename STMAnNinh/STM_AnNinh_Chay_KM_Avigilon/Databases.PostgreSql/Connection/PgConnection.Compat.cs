@@ -1,6 +1,6 @@
 using Dapper;
 
-namespace STM.Databases.PostgreSql
+namespace Databases.PostgreSql
 {
     /// <summary>
     /// Các hàm kiểu cũ (xem <see cref="IPgConnectionCompat"/>), giữ để code cũ không phải đổi.

@@ -1,4 +1,4 @@
-namespace STM.Databases.PostgreSql
+namespace Databases.PostgreSql
 {
     /// <summary>
     /// Các hàm kiểu cũ (tương thích với SilverSea SqlServerConnection) để code cũ không phải đổi.
