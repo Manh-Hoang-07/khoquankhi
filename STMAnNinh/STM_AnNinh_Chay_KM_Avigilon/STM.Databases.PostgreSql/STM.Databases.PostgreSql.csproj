@@ -1,0 +1,33 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    Thu vien doc lap: chi phu thuoc Npgsql + Dapper (NuGet). Khong tham chieu project/DLL nao khac.
+    Dung o project khac: copy nguyen thu muc nay vao solution roi Add Project Reference
+    (hoac chay `dotnet pack` de lay file .nupkg).
+  -->
+  <PropertyGroup>
+    <TargetFrameworks>net48;net8.0</TargetFrameworks>
+    <Platforms>AnyCPU;x64</Platforms>
+    <LangVersion>10.0</LangVersion>
+    <Nullable>disable</Nullable>
+    <RootNamespace>STM.Databases.PostgreSql</RootNamespace>
+    <AssemblyName>STM.Databases.PostgreSql</AssemblyName>
+    <AppendPlatformToOutputPath>false</AppendPlatformToOutputPath>
+    <GenerateAssemblyInfo>true</GenerateAssemblyInfo>
+    <Version>2.0.0</Version>
+    <Description>Lop ket noi PostgreSQL dung chung (Npgsql + Dapper): pooling, tham so hoa, DataTable, bulk copy, transaction, async.</Description>
+    <PackageId>STM.Databases.PostgreSql</PackageId>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Npgsql" Version="8.0.8" />
+    <PackageReference Include="Dapper" Version="2.1.35" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="STM.Databases.PostgreSql.Tests" />
+    <None Include="README.md" Pack="true" PackagePath="\" />
+  </ItemGroup>
+
+</Project>
