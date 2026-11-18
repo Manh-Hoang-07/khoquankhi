@@ -643,11 +643,12 @@ namespace STM_AnNinh
             try
             {
                 Stopwatch sw = new Stopwatch();
-                if (currentCamera.Description != "")
+                // Description chỉ là URL snapshot khi chứa "http"; nếu chứa chữ khác (vd còn sót mô tả nguồn video
+                // "D:\...mp4 - [ VideoFile ]") thì chụp từ luồng video như bình thường
+                if (!string.IsNullOrEmpty(currentCamera.Description) && currentCamera.Description.Contains("http"))
                 {
                     Bitmap bmp = null;
                     sw.Start();
-                    if (currentCamera.Description.Contains("http"))
                     {
                         if (currentCamera.CameraType == CameraType.AvigilonH264)
                         {

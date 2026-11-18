@@ -153,9 +153,6 @@
     <Reference Include="EntityFramework, Version=6.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089, processorArchitecture=MSIL">
       <HintPath>..\packages\EntityFramework.6.4.4\lib\net45\EntityFramework.dll</HintPath>
     </Reference>
-    <Reference Include="EntityFramework.SqlServer, Version=6.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089, processorArchitecture=MSIL">
-      <HintPath>..\packages\EntityFramework.6.4.4\lib\net45\EntityFramework.SqlServer.dll</HintPath>
-    </Reference>
     <Reference Include="EPPlus, Version=5.8.2.0, Culture=neutral, PublicKeyToken=ea159fdaa78159a1, processorArchitecture=MSIL">
       <HintPath>..\packages\EPPlus.5.8.2\lib\net45\EPPlus.dll</HintPath>
     </Reference>
@@ -210,9 +207,6 @@
     <Reference Include="SilverSea.AccessControlX64">
       <HintPath>..\References\Release_X64\SilverSea.AccessControlX64.dll</HintPath>
     </Reference>
-    <Reference Include="SilverSea.DatabasesX64">
-      <HintPath>..\References\Release_X64\SilverSea.DatabasesX64.dll</HintPath>
-    </Reference>
     <Reference Include="SilverSea.IODeviceX64">
       <HintPath>..\References\Release_X64\SilverSea.IODeviceX64.dll</HintPath>
     </Reference>
@@ -243,9 +237,6 @@
     <Reference Include="System.configuration" />
     <Reference Include="System.Data" />
     <Reference Include="System.Data.DataSetExtensions" />
-    <Reference Include="System.Data.SqlClient, Version=4.6.1.3, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
-      <HintPath>..\packages\System.Data.SqlClient.4.8.3\lib\net461\System.Data.SqlClient.dll</HintPath>
-    </Reference>
     <Reference Include="System.Data.SQLite, Version=1.0.115.5, Culture=neutral, PublicKeyToken=db937bc2d44ff139, processorArchitecture=MSIL">
       <HintPath>..\packages\Stub.System.Data.SQLite.Core.NetFramework.1.0.115.5\lib\net46\System.Data.SQLite.dll</HintPath>
     </Reference>
@@ -292,6 +283,7 @@
     <Reference Include="System.Windows.Forms.DataVisualization" />
     <Reference Include="System.Xaml" />
     <Reference Include="System.Xml" />
+    <Reference Include="System.Xml.Linq" />
     <Reference Include="Ulid, Version=1.2.6.0, Culture=neutral, PublicKeyToken=5635ede1d450abf5, processorArchitecture=MSIL">
       <HintPath>..\packages\Ulid.1.2.6\lib\netstandard2.0\Ulid.dll</HintPath>
     </Reference>
@@ -613,6 +605,8 @@
     <Compile Include="ObjectClass\NhanVien.cs" />
     <Compile Include="ObjectClass\NhanVienCollection.cs" />
     <Compile Include="Configuration.cs" />
+    <Compile Include="CameraRepository.cs" />
+    <Compile Include="RepoMap.cs" />
     <Compile Include="Enums.cs" />
     <Compile Include="FormThietLapCauHinh\frmImageSetting.cs">
       <SubType>Form</SubType>
@@ -1446,6 +1440,10 @@
     <ProjectReference Include="..\Databases.PostgreSql\Databases.PostgreSql.csproj">
       <Project>{0866C8AF-050F-4FBF-A78C-3E5BB59D4446}</Project>
       <Name>Databases.PostgreSql</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\STM.Data\STM.Data.csproj">
+      <Project>{2BCADFD5-9399-488E-A24D-14503C460E73}</Project>
+      <Name>STM.Data</Name>
     </ProjectReference>
   </ItemGroup>
   <!-- Npgsql 8 (qua Databases.PostgreSql) cần thêm System.Text.Json, Collections.Immutable, DiagnosticSource 8... mà project .NET Framework cũ không tự chép: chép từ thư mục build của thư viện. -->

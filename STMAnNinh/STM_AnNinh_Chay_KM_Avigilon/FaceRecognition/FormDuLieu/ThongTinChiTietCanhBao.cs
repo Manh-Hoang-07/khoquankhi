@@ -284,7 +284,7 @@ namespace STM_AnNinh
                         string lido = StaticPool.language != "en-US" ? "Bỏ qua" : "Skip";
                         if (frm.LyDo == lido)
                         {
-                            string command = "update " + bangEvent + " set review_status = 2, reviewer = '" + MainForm.configs.currentUser.Name + "' where ID = " + idFaceEvent + "";
+                            string command = "update " + bangEvent + " set review_status = 2, reviewer = @reviewer where ID = " + idFaceEvent + "";
                             if (loaiBaoCao == 9 || loaiBaoCao == 10 || loaiBaoCao == 11)//tai nan, giao thong
                             {
                                 if (MainForm.configs.databaseConnection.ExecuteCommand(command))
@@ -294,7 +294,7 @@ namespace STM_AnNinh
                             }
                             else
                             {
-                                if (MainForm.configs.ExecuteCommand(command))
+                                if (MainForm.configs.ExecuteCommand(command, new { reviewer = MainForm.configs.currentUser.Name }))
                                 {
 
                                 }
@@ -302,7 +302,7 @@ namespace STM_AnNinh
                         }
                         else
                         {
-                            string command = "update " + bangEvent + " set review_status = 1, reviewer = '" + MainForm.configs.currentUser.Name + "', review_note = '" + frm.LyDo + "' where ID = " + idFaceEvent + "";
+                            string command = "update " + bangEvent + " set review_status = 1, reviewer = @reviewer, review_note = @note where ID = " + idFaceEvent + "";
                             if (loaiBaoCao == 9)//tai nan, giao thong
                             {
                                 if (MainForm.configs.databaseConnection.ExecuteCommand(command))
@@ -312,7 +312,7 @@ namespace STM_AnNinh
                             }
                             else
                             {
-                                if (MainForm.configs.ExecuteCommand(command))
+                                if (MainForm.configs.ExecuteCommand(command, new { reviewer = MainForm.configs.currentUser.Name, note = frm.LyDo }))
                                 {
 
                                 }

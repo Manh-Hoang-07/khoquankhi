@@ -863,3 +863,30 @@ CREATE TABLE tbl_temp_plate_video_logs (
     PRIMARY KEY (id)
 );
 
+
+-- Cấu hình camera theo từng máy (machine_id = idMayTinh, lưu cục bộ ở configFile\machine.config). Mỗi camera một dòng;
+-- cột chính tách riêng để truy vấn, còn lại (vùng nhận diện, ngưỡng, ANPR/report server...) nằm trong settings_json.
+-- Ứng dụng cũng tự CREATE TABLE IF NOT EXISTS khi khởi động (CameraRepository.EnsureTables) và import lane.config cũ một lần.
+CREATE TABLE IF NOT EXISTS tbl_cameras (
+    machine_id    integer NOT NULL,
+    camera_no     integer NOT NULL,
+    enable        boolean NOT NULL DEFAULT false,
+    name          text,
+    video_source  text,
+    camera_type   text,
+    lane_id       integer,
+    gate_id       integer,
+    settings_json text,
+    updated_at    timestamp NOT NULL DEFAULT now(),
+    PRIMARY KEY (machine_id, camera_no)
+);
+
+-- Thiết bị IO theo từng máy (tối đa 10 như cũ)
+CREATE TABLE IF NOT EXISTS tbl_io_devices (
+    machine_id    integer NOT NULL,
+    device_no     integer NOT NULL,
+    enable        boolean NOT NULL DEFAULT false,
+    settings_json text,
+    updated_at    timestamp NOT NULL DEFAULT now(),
+    PRIMARY KEY (machine_id, device_no)
+);

@@ -476,6 +476,31 @@ namespace STM_AnNinh
 
         private void btnXacNhanXuLy_Click(object sender, EventArgs e)
         {
+            try
+            {
+                if (MainForm.configs.currentUser == null)
+                {
+                    frmMessage frmMsg = new frmMessage();
+                    frmMsg.Message = StaticPool.language != "en-US" ? "Chưa đăng nhập" : "Not Logged In";
+                    frmMsg.ShowDialog();
+                    return;
+                }
+
+                frmXacNhanXuLyCanhBao frm = new frmXacNhanXuLyCanhBao();
+                if (frm.ShowDialog() == DialogResult.OK)
+                {
+                    // Sự kiện biển số lưu ở Elasticsearch (không có cột review như khuôn mặt) nên ghi nhận vào log
+                    Configuration.logger.Information("Xac nhan xu ly bien so " + (objectBS != null ? objectBS.BienSo : "") +
+                        ", nguoi xu ly: " + MainForm.configs.currentUser.Name + ", ly do: " + frm.LyDo);
+                    this.Close();
+                }
+            }
+            catch (Exception ex)
+            {
+                Configuration.logger.Error(ex.ToString());
+            }
+            return;
+
             //try
             //{
             //    //if (MainForm.configs.currentUser.BCSuKien.Contains("Sua=True"))
@@ -534,8 +559,8 @@ namespace STM_AnNinh
                         btnDacTinh_Click(sender, e);
                         frmChiTietXeCB frm = new frmChiTietXeCB();
                         frm.PlateNumber = lblBienSo.Text;
-                        frm.VehicleType = lblLoaiXe.Text.Split(':')[1];
-                        frm.VehicleColor = lblMauXe.Text.Split(':')[1];
+                        frm.VehicleType = LayGiaTriSauDauHaiCham(lblLoaiXe.Text);
+                        frm.VehicleColor = LayGiaTriSauDauHaiCham(lblMauXe.Text);
                         if (checkStatus == 0)
                             frm.IsXeBienSoDen = true;
                         else frm.IsXeBienSoDen = false;
@@ -610,7 +635,17 @@ namespace STM_AnNinh
             catch (Exception ex)
             {
                 Configuration.logger.Error(ex.ToString());
+                MessageBox.Show("Không thêm được đối tượng: " + ex.Message, StaticPool.Information, MessageBoxButtons.OK, MessageBoxIcon.Warning);
             }
+        }
+
+        // Lấy phần sau dấu ':' của nhãn dạng "Loại xe: Ôtô con". Không có ':' thì trả về chuỗi rỗng
+        // (trước đây Split(':')[1] ném IndexOutOfRange và bị nuốt lỗi nên bấm nút không thấy gì).
+        private static string LayGiaTriSauDauHaiCham(string text)
+        {
+            if (string.IsNullOrEmpty(text)) return "";
+            int i = text.IndexOf(':');
+            return i < 0 ? "" : text.Substring(i + 1).Trim();
         }
     }
 }

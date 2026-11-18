@@ -33,7 +33,6 @@ using Microsoft.VisualBasic.ApplicationServices;
 using System.Runtime.InteropServices;
 using static System.Windows.Forms.VisualStyles.VisualStyleElement.StartPanel;
 using OfficeOpenXml.FormulaParsing.Excel.Functions.Database;
-using static System.Data.Entity.Infrastructure.Design.Executor;
 using OfficeOpenXml.FormulaParsing.LexicalAnalysis;
 using System.Collections;
 using System.Threading;
@@ -63,6 +62,9 @@ namespace STM_AnNinh
         // database connection
         public ElasticClient clientES = null;
         public IPgConnectionCompat databaseConnection = null;
+        Repositories repo;
+        /// <summary>CÃ¡c repository (nhÃ¢n viÃªn, xe, Ä‘iá»ƒm giÃ¡m sÃ¡t, nháº­t kÃ½, ngÆ°á»i dÃ¹ng/vai trÃ²) dÃ¹ng chung káº¿t ná»‘i chÃ­nh.</summary>
+        public Repositories Repo { get { return repo ?? (repo = new Repositories(databaseConnection)); } }
         // ip server computer
         public static string IPMayChu = "192.168.1.1";
         public string thisComputerIP = "127.0.0.1";
@@ -72,7 +74,7 @@ namespace STM_AnNinh
         public static bool nhanDangNhieuKM = true;
 
         // database config
-        public static int databaseType = 0; // 0: sql server, 1: ms access
+        public static int databaseType = 0; // không còn dùng (giữ để đọc file database.config cũ); CSDL luôn là PostgreSQL
         public static string databaseServerName = "Microsoft.Jet.OLEDB.4.0"; // with access database, this is jet engine
         public static string databaseName = Application.StartupPath + "\\RedLightViolation.mdb"; // with access database, this is database path
         public static int databaseAuthentication = 0;
@@ -254,7 +256,7 @@ namespace STM_AnNinh
 
         #region lane setting
         public int idMayTinh = 0;
-        public Camera[] cameras = new Camera[] { new Camera(), new Camera(), new Camera(), new Camera(), new Camera(), new Camera(), new Camera(), new Camera(), new Camera(), new Camera() };
+        public CameraList cameras = new CameraList();
         public IODeviceSource[] ioDevices = new IODeviceSource[] { 
                     new IODeviceSource(), new IODeviceSource(), 
                     new IODeviceSource(), new IODeviceSource(),
@@ -309,7 +311,7 @@ namespace STM_AnNinh
             if (!databaseConnection.Open())
             {
                 frmMessage frm = new frmMessage();
-                frm.Message = "Lỗi kết nối tới CSDL SQL";
+                frm.Message = "Lỗi kết nối tới CSDL PostgreSQL";
                 frm.ShowDialog();
 
                 Application.Exit();
@@ -408,6 +410,46 @@ namespace STM_AnNinh
             return ret;
         }
 
+        // Các hàm có tham số @x (Dapper/Npgsql): dùng cho mọi giá trị do người dùng nhập, tránh lỗi dấu ' và SQL injection
+        /// <summary>Ghi nhật ký thao tác của người dùng hiện tại vào tbl_logs (dùng tham số, an toàn với dấu ').</summary>
+        public bool GhiLog(string mota)
+        {
+            User u = MainForm.configs.currentUser;
+            return Repo.Logs.Write(thisComputerIP, GetDateTimeFromServer(), u != null ? u.Login : "", u != null ? u.Name : "", mota);
+        }
+
+        public DataTable GetTable(string commandString, object param)
+        {
+            return databaseConnection.GetTable(commandString, param);
+        }
+
+        public Object GetValue(string commandString, object param)
+        {
+            return databaseConnection.GetValue(commandString, param);
+        }
+
+        public bool ExecuteCommand(string commandString, object param)
+        {
+            return databaseConnection.ExecuteCommand(commandString, param);
+        }
+
+        // INSERT có tham số, lấy id vừa chèn bằng RETURNING id
+        public bool ExecuteCommand(string commandString, object param, ref Int64 idTable)
+        {
+            commandString = commandString.TrimEnd(' ', ';');
+            object ob = databaseConnection.GetValue(commandString + " RETURNING id", param);
+            if (ob == null)
+                return false;
+            idTable = Int64.Parse(ob.ToString());
+            return true;
+        }
+
+        // lệnh có tham số thường kèm 1 tham số nhị phân (ảnh)
+        public bool ExecuteCommand(string commandString, object param, string blobParam, byte[] blob)
+        {
+            return databaseConnection.ExecuteCommand(commandString, param, blobParam, blob);
+        }
+
         public DataTable GetTable(string commandString)
         {
             return databaseConnection.GetTable(commandString);
@@ -420,25 +462,8 @@ namespace STM_AnNinh
 
         public bool IsMainDatabaseConnected()
         {
-            //bool ret = true;
-
-            //if (databaseConnection != null)
-            //{
-            //    if (databaseConnection.State == ConnectionState.Closed || databaseConnection.State == ConnectionState.Broken)
-            //        ret = false;
-            //}
-            //else
-            //    ret = false;
-
-            //return ret;
-
-            if (databaseConnection != null)
-            {
-                if (databaseConnection.State == ConnectionState.Open)
-                    return true;
-            }
-
-            return true;
+            // Broken = lần truy vấn gần nhất lỗi do mất kết nối tới PostgreSQL (tự về Open khi truy vấn thành công)
+            return databaseConnection != null && databaseConnection.State != ConnectionState.Broken;
         }
 
         public void OpenMainDatabaseConnection()
@@ -498,36 +523,12 @@ namespace STM_AnNinh
                 //xoa du lieu bang temp ngay hom truoc
                 DateTime now_0gio = new DateTime(DateTime.Now.Year, DateTime.Now.Month, DateTime.Now.Day, 0, 0, 0);
 
-                string command = "";
-
-                if (File.Exists("taobangsql_DamDong.txt"))
+                // Xóa dữ liệu các bảng tạm của những ngày trước (không còn phụ thuộc file taobangsql_*.txt cũ)
+                string[] bangTam = { "tbl_temp_crowd_events", "tbl_temp_restricted_area_events", "tbl_temp_fire_smoke_events",
+                                     "tbl_temp_fight_events", "tbl_temp_fall_events", "tbl_temp_weapon_events" };
+                foreach (string bang in bangTam)
                 {
-                    command = "delete from tbl_temp_crowd_events where event_time < '" + now_0gio.ToString("yyyy-MM-dd HH:mm:ss") + "'";
-                    databaseConnection.ExecuteCommand(command);
-                }
-
-                if (File.Exists("taobangsql_VungCam.txt"))
-                {
-                    command = "delete from tbl_temp_restricted_area_events where event_time < '" + now_0gio.ToString("yyyy-MM-dd HH:mm:ss") + "'";
-                    databaseConnection.ExecuteCommand(command);
-                }
-
-                if (File.Exists("taobangsql_KhoiChay.txt"))
-                {
-                    command = "delete from tbl_temp_fire_smoke_events where event_time < '" + now_0gio.ToString("yyyy-MM-dd HH:mm:ss") + "'";
-                    databaseConnection.ExecuteCommand(command);
-                }
-
-                if (File.Exists("taobangsql_DanhNhau.txt"))
-                {
-                    command = "delete from tbl_temp_fight_events where event_time < '" + now_0gio.ToString("yyyy-MM-dd HH:mm:ss") + "'";
-                    databaseConnection.ExecuteCommand(command);
-                }
-
-                if (File.Exists("taobangsql_Nga.txt"))
-                {
-                    command = "delete from tbl_temp_fall_events where event_time < '" + now_0gio.ToString("yyyy-MM-dd HH:mm:ss") + "'";
-                    databaseConnection.ExecuteCommand(command);
+                    databaseConnection.ExecuteCommand("delete from " + bang + " where event_time < @t", new { t = now_0gio });
                 }
                 //string command = "delete from tblEventTempCamChe where EventDateTime < '" + now_0gio + "'";
                 //configs.databaseConnection.ExecuteCommand(command);
@@ -769,8 +770,9 @@ namespace STM_AnNinh
                 //string imageFolder_save = @"D:\" + imageFolder;
                 string imageFolder_save = imageFolder;
 
-
-                if (Directory.Exists(imageFolder_save))
+                // thư mục gốc chưa có thì tự tạo (CreateDirectory tạo cả các cấp cha); nếu không, hàm trả "" và
+                // tên file ảnh bị ghép thành "\xxx.jpg" tức là ghi thẳng vào gốc ổ đĩa -> UnauthorizedAccessException
+                if (!string.IsNullOrEmpty(imageFolder_save) && (Directory.Exists(imageFolder_save) || CreateDirectory(imageFolder_save)))
                 {
                     DateTime now = GetDateTimeFromServer();
                     // create source directory
@@ -903,2810 +905,111 @@ namespace STM_AnNinh
         }
 
         #region Camera config
-        // Load lane config file
+        // Cấu hình camera / thiết bị IO lưu trong PostgreSQL (tbl_cameras, tbl_io_devices) theo từng máy (idMayTinh).
+        // idMayTinh lưu cục bộ: configFile\machine.config. File lane.config cũ chỉ còn dùng để import một lần.
         public bool isCoKM = false;
         public bool isCoBS = false;
         public bool isCoDD = false;
+
+        private string configDirectory
+        {
+            get { return Path.GetDirectoryName(laneConfigFile); }
+        }
+
         public void LoadCameraConfigFile()
         {
-            // check file existance
-            if (File.Exists(laneConfigFile))
+            try
             {
-                FileStream fs = null;
-                XmlTextReader xmlIn = null;
+                idMayTinh = CameraRepository.LoadMachineId(configDirectory, laneConfigFile);
+                // ghi ra machine.config ngay (lần đầu lấy từ lane.config cũ, file này sẽ bị đổi tên sau khi import)
+                CameraRepository.SaveMachineId(configDirectory, idMayTinh);
 
-                try
+                CameraRepository.EnsureTables(databaseConnection);
+
+                // lần đầu chuyển sang DB: import từ lane.config cũ
+                bool? daCoDuLieu = CameraRepository.HasCameras(databaseConnection, idMayTinh);
+                if (daCoDuLieu == false && File.Exists(laneConfigFile))
+                    ImportLaneConfigVaoDB();
+
+                if (!CameraRepository.LoadCameras(databaseConnection, idMayTinh, cameras))
+                    logger.Error("Không đọc được cấu hình camera từ DB: " + databaseConnection.LastError);
+                if (!CameraRepository.LoadIODevices(databaseConnection, idMayTinh, ioDevices))
+                    logger.Error("Không đọc được cấu hình thiết bị IO từ DB: " + databaseConnection.LastError);
+
+                // Description chỉ dùng cho URL snapshot (chứa "http"). Dữ liệu import từ lane.config cũ có thể còn sót
+                // chuỗi mô tả nguồn video (vd "D:\...\TEST.mp4 - [ VideoFile ]") -> xóa rỗng và ghi lại DB cho gọn
+                bool daDonDescription = false;
+                for (int i = 0; i < cameras.Count; i++)
                 {
-                    // open file
-                    fs = new FileStream(laneConfigFile, FileMode.Open);
-                    // create XML reader
-                    xmlIn = new XmlTextReader(fs);
-
-                    xmlIn.WhitespaceHandling = WhitespaceHandling.None;
-                    xmlIn.MoveToContent();
-
-                    // check for main node
-                    if (xmlIn.Name != "configuration")
+                    string moTa = cameras[i].Description;
+                    if (!string.IsNullOrEmpty(moTa) && !moTa.Contains("http"))
                     {
-                        logger.Error("Can not find configuration node");
-                        throw new ApplicationException("Can not find configuration node");
+                        cameras[i].Description = "";
+                        daDonDescription = true;
                     }
-
-                    // move to next node
-                    xmlIn.Read();
-                    if (xmlIn.NodeType == XmlNodeType.EndElement)
-                        xmlIn.Read();
-
-                    // check for LaneSetting node
-                    if (xmlIn.Name != "CameraSetting")
-                        throw new ApplicationException("can't find CameraSetting node in config file.");
-
-                    // read lane display
-                    idMayTinh = Convert.ToInt32(xmlIn.GetAttribute("idMayTinh"));
-
-                    // move to next node
-                    xmlIn.Read();
-                    if (xmlIn.NodeType == XmlNodeType.EndElement)
-                        xmlIn.Read();
-
-
-                    #region check for Camera1 node
-                    if (xmlIn.Name == "Camera1")
-                    {
-                        if (!string.IsNullOrEmpty(xmlIn.GetAttribute("enable")))
-                            cameras[0].Enable = Convert.ToBoolean(xmlIn.GetAttribute("enable"));
-
-                        cameras[0].ID = Convert.ToInt32(xmlIn.GetAttribute("id"));
-                        cameras[0].Name = xmlIn.GetAttribute("name");
-                        cameras[0].VideoSource = xmlIn.GetAttribute("videoSource");
-                        cameras[0].Chanel = Convert.ToInt32(xmlIn.GetAttribute("chanel"));
-                        cameras[0].StreamIndex = Convert.ToInt32(xmlIn.GetAttribute("streamIndex"));
-                        cameras[0].Login = xmlIn.GetAttribute("login");
-                        cameras[0].Password = xmlIn.GetAttribute("password");
-                        cameras[0].CameraType = CameraTypes.GetType(xmlIn.GetAttribute("cameraType"));
-                        cameras[0].StreamType = StreamTypes.GetType(xmlIn.GetAttribute("streamType"));
-                        cameras[0].ProtocolType = ProtocolTypes.GetType(xmlIn.GetAttribute("protocolType"));
-                        cameras[0].Resolution = xmlIn.GetAttribute("resolution");
-                        cameras[0].Quality = xmlIn.GetAttribute("quality");
-                        cameras[0].FrameRate = Convert.ToInt32(xmlIn.GetAttribute("frameRate"));
-                        cameras[0].EnableDualStream = Convert.ToBoolean(xmlIn.GetAttribute("enableDualStream"));
-                        cameras[0].StreamType2 = StreamTypes.GetType(xmlIn.GetAttribute("streamType2"));
-
-                        cameras[0].FlipX = Convert.ToBoolean(xmlIn.GetAttribute("flipX"));
-                        cameras[0].FlipY = Convert.ToBoolean(xmlIn.GetAttribute("flipY"));
-                        cameras[0].Rotare90 = Convert.ToBoolean(xmlIn.GetAttribute("rotare90"));
-                        cameras[0].TextOverlay = xmlIn.GetAttribute("textOverlay");
-                        cameras[0].TextOverlayColor = System.Drawing.Color.FromName(xmlIn.GetAttribute("textOverlayColor"));
-                        cameras[0].TextOverlayLocation = (TextOverlayLocation)int.Parse(xmlIn.GetAttribute("textOverlayLocation"));
-                        cameras[0].TextOverlaySize = int.Parse(xmlIn.GetAttribute("textOverlaySize"));
-                        cameras[0].ShowOverlayFrameRate = Convert.ToBoolean(xmlIn.GetAttribute("showOverlayFrameRate"));
-                        cameras[0].DisplayRate = Convert.ToInt32(xmlIn.GetAttribute("displayRate"));
-                        if (!string.IsNullOrEmpty(xmlIn.GetAttribute("displayStream")))
-                            cameras[0].DisplayStream = Convert.ToInt32(xmlIn.GetAttribute("displayStream"));
-
-                        cameras[0].EnableMotionDetection = Convert.ToBoolean(xmlIn.GetAttribute("enableMotionDetection"));
-                        cameras[0].MotionDetectionInterval = Convert.ToInt32(xmlIn.GetAttribute("motionDetectionInterval"));
-                        if (cameras[0].MotionDetectionInterval < 100)
-                            cameras[0].MotionDetectionInterval = 100;
-                        cameras[0].MotionAlarmLevel = Convert.ToInt32(xmlIn.GetAttribute("motionAlarmLevel"));
-                        cameras[0].MotionRegions = xmlIn.GetAttribute("motionRegions");
-                        cameras[0].DisplayMotionRegion = Convert.ToBoolean(xmlIn.GetAttribute("displayMotionRegion"));
-
-                        cameras[0].UsingDeinterlaceFilter = Convert.ToBoolean(xmlIn.GetAttribute("usingDeinterlaceFilter"));
-                        cameras[0].DeinterlaceFilterName = xmlIn.GetAttribute("deinterlaceFilterName");
-                        cameras[0].UsingPlugins = Convert.ToInt32(xmlIn.GetAttribute("usingPlugins"));
-                        cameras[0].Description = xmlIn.GetAttribute("description");
-
-                        if (!string.IsNullOrEmpty(xmlIn.GetAttribute("motionPolygonPointString")))
-                            cameras[0].MotionPolygonPointString = xmlIn.GetAttribute("motionPolygonPointString");
-                        if (!string.IsNullOrEmpty(xmlIn.GetAttribute("motionPolygonColor")))
-                            cameras[0].MotionPolygonColor = System.Drawing.Color.FromName(xmlIn.GetAttribute("motionPolygonColor"));
-                        if (!string.IsNullOrEmpty(xmlIn.GetAttribute("displayMotionPolygon")))
-                            cameras[0].DisplayMotionPolygon = Convert.ToBoolean(xmlIn.GetAttribute("displayMotionPolygon"));
-
-                        cameras[0].LPRRegions = xmlIn.GetAttribute("lprRegions");
-                        if (!string.IsNullOrEmpty(xmlIn.GetAttribute("lprRegionColor")))
-                            cameras[0].LPRRegionColor = System.Drawing.Color.FromName(xmlIn.GetAttribute("lprRegionColor"));
-                        if (!string.IsNullOrEmpty(xmlIn.GetAttribute("displayLPRRegion")))
-                            cameras[0].DisplayLPRRegion = Convert.ToBoolean(xmlIn.GetAttribute("displayLPRRegion"));
-
-                        cameras[0].RecognitionRegions = xmlIn.GetAttribute("recognitionRegions");
-                        if (!string.IsNullOrEmpty(xmlIn.GetAttribute("recognitionRegionColor")))
-                            cameras[0].RecognitionRegionColor = System.Drawing.Color.FromName(xmlIn.GetAttribute("recognitionRegionColor"));
-                        if (!string.IsNullOrEmpty(xmlIn.GetAttribute("displayRecognitionRegion")))
-                            cameras[0].DisplayRecognitionRegion = Convert.ToBoolean(xmlIn.GetAttribute("displayRecognitionRegion"));
-
-                        cameras[0].MinPlateWidth = Convert.ToInt32(xmlIn.GetAttribute("minPlateWidth"));
-                        cameras[0].MinPlateHeight = Convert.ToInt32(xmlIn.GetAttribute("minPlateHeight"));
-                        cameras[0].MaxPlateWidth = Convert.ToInt32(xmlIn.GetAttribute("maxPlateWidth"));
-                        cameras[0].MaxPlateHeight = Convert.ToInt32(xmlIn.GetAttribute("maxPlateHeight"));
-
-                        cameras[0].MinFaceWidth = Convert.ToInt32(xmlIn.GetAttribute("minFaceWidth"));
-                        cameras[0].MinFaceHeight = Convert.ToInt32(xmlIn.GetAttribute("minFaceHeight"));
-                        cameras[0].MaxFaceWidth = Convert.ToInt32(xmlIn.GetAttribute("maxFaceWidth"));
-                        cameras[0].MaxFaceHeight = Convert.ToInt32(xmlIn.GetAttribute("maxFaceHeight"));
-
-                        cameras[0].MinConfidenceDay = (float)double.Parse(xmlIn.GetAttribute("minConfidenceDay"), System.Globalization.CultureInfo.InvariantCulture);
-                        cameras[0].MinConfidenceNight = (float)double.Parse(xmlIn.GetAttribute("minConfidenceNight"), System.Globalization.CultureInfo.InvariantCulture);
-
-                        if (!string.IsNullOrEmpty(xmlIn.GetAttribute("gateID")))
-                            cameras[0].GateID = Convert.ToInt32(xmlIn.GetAttribute("gateID"));
-                        cameras[0].LaneID = Convert.ToInt32(xmlIn.GetAttribute("laneID"));
-                        cameras[0].LaneDirection = Convert.ToInt32(xmlIn.GetAttribute("laneDirection"));
-                        if (!string.IsNullOrEmpty(xmlIn.GetAttribute("laneLocation")))
-                        {
-                            cameras[0].LaneLocation = xmlIn.GetAttribute("laneLocation");
-                            cameras[0].LaneDescription = xmlIn.GetAttribute("laneDescription");                            
-                        }
-                        cameras[0].GPS = xmlIn.GetAttribute("gps");
-                        cameras[0].CaptureMode = Convert.ToInt32(xmlIn.GetAttribute("captureMode"));
-                        if (!string.IsNullOrEmpty(xmlIn.GetAttribute("captureInterval")))
-                            cameras[0].CaptureInterval = Convert.ToInt32(xmlIn.GetAttribute("captureInterval"));
-                        if (cameras[0].CaptureInterval < 200)
-                            cameras[0].CaptureInterval = 200;
-
-                        if (!string.IsNullOrEmpty(xmlIn.GetAttribute("ioDevice")))
-                            cameras[0].Input = Convert.ToInt32(xmlIn.GetAttribute("ioDevice"));
-                        if (!string.IsNullOrEmpty(xmlIn.GetAttribute("output")))
-                            cameras[0].Output = Convert.ToInt32(xmlIn.GetAttribute("output"));
-                        if (!string.IsNullOrEmpty(xmlIn.GetAttribute("tgtd")))
-                            cameras[0].TGTD = Convert.ToInt32(xmlIn.GetAttribute("tgtd"));
-
-                        if (!string.IsNullOrEmpty(xmlIn.GetAttribute("input")))
-                            cameras[0].Input = Convert.ToInt32(xmlIn.GetAttribute("input"));
-                        if (!string.IsNullOrEmpty(xmlIn.GetAttribute("tgcx")))
-                            cameras[0].TGCX = Convert.ToInt32(xmlIn.GetAttribute("tgcx"));
-                        if (!string.IsNullOrEmpty(xmlIn.GetAttribute("tgn")))
-                            cameras[0].TGN = Convert.ToInt32(xmlIn.GetAttribute("tgn"));
-
-                        if (!string.IsNullOrEmpty(xmlIn.GetAttribute("enableExternalANPRServer")))
-                            cameras[0].EnableExternalANPRServer = Convert.ToBoolean(xmlIn.GetAttribute("enableExternalANPRServer"));
-                        if (!string.IsNullOrEmpty(xmlIn.GetAttribute("externalANPRServerIP")))
-                            cameras[0].ExternalANPRServerIP = xmlIn.GetAttribute("externalANPRServerIP");
-                        if (!string.IsNullOrEmpty(xmlIn.GetAttribute("externalANPRServerPort")))
-                            cameras[0].ExternalANPRServerPort = Convert.ToInt32(xmlIn.GetAttribute("externalANPRServerPort"));
-
-                        if (!string.IsNullOrEmpty(xmlIn.GetAttribute("reportServerIP")))
-                            cameras[0].ReportServerIP = xmlIn.GetAttribute("reportServerIP");
-                        if (!string.IsNullOrEmpty(xmlIn.GetAttribute("reportServerPort")))
-                            cameras[0].ReportServerPort = Convert.ToInt32(xmlIn.GetAttribute("reportServerPort"));
-                        if (!string.IsNullOrEmpty(xmlIn.GetAttribute("reportServerPath")))
-                            cameras[0].ReportServerPath = xmlIn.GetAttribute("reportServerPath");
-
-                        if (!string.IsNullOrEmpty(xmlIn.GetAttribute("videoPath")))
-                            cameras[0].VideoPath = xmlIn.GetAttribute("videoPath");
-                        if (!string.IsNullOrEmpty(xmlIn.GetAttribute("videoPath2")))
-                            cameras[0].VideoPath2 = xmlIn.GetAttribute("videoPath2");
-
-                        // move to next node
-                        xmlIn.Read();
-                        if (xmlIn.NodeType == XmlNodeType.EndElement)
-                            xmlIn.Read();
-                    }
-                    #endregion
-
-                    #region check for Camera2 node
-                    if (xmlIn.Name == "Camera2")
-                    {
-                        if (!string.IsNullOrEmpty(xmlIn.GetAttribute("enable")))
-                            cameras[1].Enable = Convert.ToBoolean(xmlIn.GetAttribute("enable"));
-                        cameras[1].ID = Convert.ToInt32(xmlIn.GetAttribute("id"));
-                        cameras[1].Name = xmlIn.GetAttribute("name");
-                        cameras[1].VideoSource = xmlIn.GetAttribute("videoSource");
-                        cameras[1].Chanel = Convert.ToInt32(xmlIn.GetAttribute("chanel"));
-                        cameras[1].StreamIndex = Convert.ToInt32(xmlIn.GetAttribute("streamIndex"));
-                        cameras[1].Login = xmlIn.GetAttribute("login");
-                        cameras[1].Password = xmlIn.GetAttribute("password");
-                        cameras[1].CameraType = CameraTypes.GetType(xmlIn.GetAttribute("cameraType"));
-                        cameras[1].StreamType = StreamTypes.GetType(xmlIn.GetAttribute("streamType"));
-                        cameras[1].ProtocolType = ProtocolTypes.GetType(xmlIn.GetAttribute("protocolType"));
-                        cameras[1].Resolution = xmlIn.GetAttribute("resolution");
-                        cameras[1].Quality = xmlIn.GetAttribute("quality");
-                        cameras[1].FrameRate = Convert.ToInt32(xmlIn.GetAttribute("frameRate"));
-                        cameras[1].EnableDualStream = Convert.ToBoolean(xmlIn.GetAttribute("enableDualStream"));
-                        cameras[1].StreamType2 = StreamTypes.GetType(xmlIn.GetAttribute("streamType2"));
-
-                        cameras[1].FlipX = Convert.ToBoolean(xmlIn.GetAttribute("flipX"));
-                        cameras[1].FlipY = Convert.ToBoolean(xmlIn.GetAttribute("flipY"));
-                        cameras[1].Rotare90 = Convert.ToBoolean(xmlIn.GetAttribute("rotare90"));
-                        cameras[1].TextOverlay = xmlIn.GetAttribute("textOverlay");
-                        cameras[1].TextOverlayColor = System.Drawing.Color.FromName(xmlIn.GetAttribute("textOverlayColor"));
-                        cameras[1].TextOverlayLocation = (TextOverlayLocation)int.Parse(xmlIn.GetAttribute("textOverlayLocation"));
-                        cameras[1].TextOverlaySize = int.Parse(xmlIn.GetAttribute("textOverlaySize"));
-                        cameras[1].ShowOverlayFrameRate = Convert.ToBoolean(xmlIn.GetAttribute("showOverlayFrameRate"));
-                        cameras[1].DisplayRate = Convert.ToInt32(xmlIn.GetAttribute("displayRate"));
-                        if (!string.IsNullOrEmpty(xmlIn.GetAttribute("displayStream")))
-                            cameras[1].DisplayStream = Convert.ToInt32(xmlIn.GetAttribute("displayStream"));
-
-                        cameras[1].EnableMotionDetection = Convert.ToBoolean(xmlIn.GetAttribute("enableMotionDetection"));
-                        cameras[1].MotionDetectionInterval = Convert.ToInt32(xmlIn.GetAttribute("motionDetectionInterval"));
-                        if (cameras[1].MotionDetectionInterval < 100)
-                            cameras[1].MotionDetectionInterval = 100;
-                        cameras[1].MotionAlarmLevel = Convert.ToInt32(xmlIn.GetAttribute("motionAlarmLevel"));
-                        cameras[1].MotionRegions = xmlIn.GetAttribute("motionRegions");
-                        cameras[1].DisplayMotionRegion = Convert.ToBoolean(xmlIn.GetAttribute("displayMotionRegion"));
-
-                        cameras[1].UsingDeinterlaceFilter = Convert.ToBoolean(xmlIn.GetAttribute("usingDeinterlaceFilter"));
-                        cameras[1].DeinterlaceFilterName = xmlIn.GetAttribute("deinterlaceFilterName");
-                        cameras[1].UsingPlugins = Convert.ToInt32(xmlIn.GetAttribute("usingPlugins"));
-                        cameras[1].Description = xmlIn.GetAttribute("description");
-
-                        if (!string.IsNullOrEmpty(xmlIn.GetAttribute("motionPolygonPointString")))
-                            cameras[1].MotionPolygonPointString = xmlIn.GetAttribute("motionPolygonPointString");
-                        if (!string.IsNullOrEmpty(xmlIn.GetAttribute("motionPolygonColor")))
-                            cameras[1].MotionPolygonColor = System.Drawing.Color.FromName(xmlIn.GetAttribute("motionPolygonColor"));
-                        if (!string.IsNullOrEmpty(xmlIn.GetAttribute("displayMotionPolygon")))
-                            cameras[1].DisplayMotionPolygon = Convert.ToBoolean(xmlIn.GetAttribute("displayMotionPolygon"));
-
-                        cameras[1].LPRRegions = xmlIn.GetAttribute("lprRegions");
-                        if (!string.IsNullOrEmpty(xmlIn.GetAttribute("lprRegionColor")))
-                            cameras[1].LPRRegionColor = System.Drawing.Color.FromName(xmlIn.GetAttribute("lprRegionColor"));
-                        if (!string.IsNullOrEmpty(xmlIn.GetAttribute("displayLPRRegion")))
-                            cameras[1].DisplayLPRRegion = Convert.ToBoolean(xmlIn.GetAttribute("displayLPRRegion"));
-
-                        cameras[1].RecognitionRegions = xmlIn.GetAttribute("recognitionRegions");
-                        if (!string.IsNullOrEmpty(xmlIn.GetAttribute("recognitionRegionColor")))
-                            cameras[1].RecognitionRegionColor = System.Drawing.Color.FromName(xmlIn.GetAttribute("recognitionRegionColor"));
-                        if (!string.IsNullOrEmpty(xmlIn.GetAttribute("displayRecognitionRegion")))
-                            cameras[1].DisplayRecognitionRegion = Convert.ToBoolean(xmlIn.GetAttribute("displayRecognitionRegion"));
-
-                        cameras[1].MinPlateWidth = Convert.ToInt32(xmlIn.GetAttribute("minPlateWidth"));
-                        cameras[1].MinPlateHeight = Convert.ToInt32(xmlIn.GetAttribute("minPlateHeight"));
-                        cameras[1].MaxPlateWidth = Convert.ToInt32(xmlIn.GetAttribute("maxPlateWidth"));
-                        cameras[1].MaxPlateHeight = Convert.ToInt32(xmlIn.GetAttribute("maxPlateHeight"));
-
-                        cameras[1].MinFaceWidth = Convert.ToInt32(xmlIn.GetAttribute("minFaceWidth"));
-                        cameras[1].MinFaceHeight = Convert.ToInt32(xmlIn.GetAttribute("minFaceHeight"));
-                        cameras[1].MaxFaceWidth = Convert.ToInt32(xmlIn.GetAttribute("maxFaceWidth"));
-                        cameras[1].MaxFaceHeight = Convert.ToInt32(xmlIn.GetAttribute("maxFaceHeight"));
-
-                        cameras[1].MinConfidenceDay = (float)double.Parse(xmlIn.GetAttribute("minConfidenceDay"), System.Globalization.CultureInfo.InvariantCulture);
-                        cameras[1].MinConfidenceNight = (float)double.Parse(xmlIn.GetAttribute("minConfidenceNight"), System.Globalization.CultureInfo.InvariantCulture);
-
-                        if (!string.IsNullOrEmpty(xmlIn.GetAttribute("gateID")))
-                            cameras[1].GateID = Convert.ToInt32(xmlIn.GetAttribute("gateID"));
-                        cameras[1].LaneID = Convert.ToInt32(xmlIn.GetAttribute("laneID"));
-                        cameras[1].LaneDirection = Convert.ToInt32(xmlIn.GetAttribute("laneDirection"));
-                        if (!string.IsNullOrEmpty(xmlIn.GetAttribute("laneLocation")))
-                        {
-                            cameras[1].LaneLocation = xmlIn.GetAttribute("laneLocation");
-                            cameras[1].LaneDescription = xmlIn.GetAttribute("laneDescription");
-                        }
-                        cameras[1].GPS = xmlIn.GetAttribute("gps");
-                        cameras[1].CaptureMode = Convert.ToInt32(xmlIn.GetAttribute("captureMode"));
-                        if (!string.IsNullOrEmpty(xmlIn.GetAttribute("captureInterval")))
-                            cameras[1].CaptureInterval = Convert.ToInt32(xmlIn.GetAttribute("captureInterval"));
-                        if (cameras[1].CaptureInterval < 200)
-                            cameras[1].CaptureInterval = 200;
-
-                        if (!string.IsNullOrEmpty(xmlIn.GetAttribute("ioDevice")))
-                            cameras[1].Input = Convert.ToInt32(xmlIn.GetAttribute("ioDevice"));
-                        if (!string.IsNullOrEmpty(xmlIn.GetAttribute("output")))
-                            cameras[1].Output = Convert.ToInt32(xmlIn.GetAttribute("output"));
-                        if (!string.IsNullOrEmpty(xmlIn.GetAttribute("tgtd")))
-                            cameras[1].TGTD = Convert.ToInt32(xmlIn.GetAttribute("tgtd"));
-
-                        if (!string.IsNullOrEmpty(xmlIn.GetAttribute("input")))
-                            cameras[1].Input = Convert.ToInt32(xmlIn.GetAttribute("input"));
-                        if (!string.IsNullOrEmpty(xmlIn.GetAttribute("tgcx")))
-                            cameras[1].TGCX = Convert.ToInt32(xmlIn.GetAttribute("tgcx"));
-                        if (!string.IsNullOrEmpty(xmlIn.GetAttribute("tgn")))
-                            cameras[1].TGN = Convert.ToInt32(xmlIn.GetAttribute("tgn"));
-
-                        if (!string.IsNullOrEmpty(xmlIn.GetAttribute("enableExternalANPRServer")))
-                            cameras[1].EnableExternalANPRServer = Convert.ToBoolean(xmlIn.GetAttribute("enableExternalANPRServer"));
-                        if (!string.IsNullOrEmpty(xmlIn.GetAttribute("externalANPRServerIP")))
-                            cameras[1].ExternalANPRServerIP = xmlIn.GetAttribute("externalANPRServerIP");
-                        if (!string.IsNullOrEmpty(xmlIn.GetAttribute("externalANPRServerPort")))
-                            cameras[1].ExternalANPRServerPort = Convert.ToInt32(xmlIn.GetAttribute("externalANPRServerPort"));
-
-                        if (!string.IsNullOrEmpty(xmlIn.GetAttribute("reportServerIP")))
-                            cameras[1].ReportServerIP = xmlIn.GetAttribute("reportServerIP");
-                        if (!string.IsNullOrEmpty(xmlIn.GetAttribute("reportServerPort")))
-                            cameras[1].ReportServerPort = Convert.ToInt32(xmlIn.GetAttribute("reportServerPort"));
-                        if (!string.IsNullOrEmpty(xmlIn.GetAttribute("reportServerPath")))
-                            cameras[1].ReportServerPath = xmlIn.GetAttribute("reportServerPath");
-
-                        if (!string.IsNullOrEmpty(xmlIn.GetAttribute("videoPath")))
-                            cameras[1].VideoPath = xmlIn.GetAttribute("videoPath");
-                        if (!string.IsNullOrEmpty(xmlIn.GetAttribute("videoPath2")))
-                            cameras[1].VideoPath2 = xmlIn.GetAttribute("videoPath2");
-
-                        // move to next node
-                        xmlIn.Read();
-                        if (xmlIn.NodeType == XmlNodeType.EndElement)
-                            xmlIn.Read();
-                    }
-                    #endregion
-
-                    #region check for Camera3 node
-                    if (xmlIn.Name == "Camera3")
-                    {
-                        if (!string.IsNullOrEmpty(xmlIn.GetAttribute("enable")))
-                            cameras[2].Enable = Convert.ToBoolean(xmlIn.GetAttribute("enable"));
-                        cameras[2].ID = Convert.ToInt32(xmlIn.GetAttribute("id"));
-                        cameras[2].Name = xmlIn.GetAttribute("name");
-                        cameras[2].VideoSource = xmlIn.GetAttribute("videoSource");
-                        cameras[2].Chanel = Convert.ToInt32(xmlIn.GetAttribute("chanel"));
-                        cameras[2].StreamIndex = Convert.ToInt32(xmlIn.GetAttribute("streamIndex"));
-                        cameras[2].Login = xmlIn.GetAttribute("login");
-                        cameras[2].Password = xmlIn.GetAttribute("password");
-                        cameras[2].CameraType = CameraTypes.GetType(xmlIn.GetAttribute("cameraType"));
-                        cameras[2].StreamType = StreamTypes.GetType(xmlIn.GetAttribute("streamType"));
-                        cameras[2].ProtocolType = ProtocolTypes.GetType(xmlIn.GetAttribute("protocolType"));
-                        cameras[2].Resolution = xmlIn.GetAttribute("resolution");
-                        cameras[2].Quality = xmlIn.GetAttribute("quality");
-                        cameras[2].FrameRate = Convert.ToInt32(xmlIn.GetAttribute("frameRate"));
-                        cameras[2].EnableDualStream = Convert.ToBoolean(xmlIn.GetAttribute("enableDualStream"));
-                        cameras[2].StreamType2 = StreamTypes.GetType(xmlIn.GetAttribute("streamType2"));
-
-                        cameras[2].FlipX = Convert.ToBoolean(xmlIn.GetAttribute("flipX"));
-                        cameras[2].FlipY = Convert.ToBoolean(xmlIn.GetAttribute("flipY"));
-                        cameras[2].Rotare90 = Convert.ToBoolean(xmlIn.GetAttribute("rotare90"));
-                        cameras[2].TextOverlay = xmlIn.GetAttribute("textOverlay");
-                        cameras[2].TextOverlayColor = System.Drawing.Color.FromName(xmlIn.GetAttribute("textOverlayColor"));
-                        cameras[2].TextOverlayLocation = (TextOverlayLocation)int.Parse(xmlIn.GetAttribute("textOverlayLocation"));
-                        cameras[2].TextOverlaySize = int.Parse(xmlIn.GetAttribute("textOverlaySize"));
-                        cameras[2].ShowOverlayFrameRate = Convert.ToBoolean(xmlIn.GetAttribute("showOverlayFrameRate"));
-                        cameras[2].DisplayRate = Convert.ToInt32(xmlIn.GetAttribute("displayRate"));
-                        if (!string.IsNullOrEmpty(xmlIn.GetAttribute("displayStream")))
-                            cameras[2].DisplayStream = Convert.ToInt32(xmlIn.GetAttribute("displayStream"));
-
-                        cameras[2].EnableMotionDetection = Convert.ToBoolean(xmlIn.GetAttribute("enableMotionDetection"));
-                        cameras[2].MotionDetectionInterval = Convert.ToInt32(xmlIn.GetAttribute("motionDetectionInterval"));
-                        if (cameras[2].MotionDetectionInterval < 100)
-                            cameras[2].MotionDetectionInterval = 100;
-                        cameras[2].MotionAlarmLevel = Convert.ToInt32(xmlIn.GetAttribute("motionAlarmLevel"));
-                        cameras[2].MotionRegions = xmlIn.GetAttribute("motionRegions");
-                        cameras[2].DisplayMotionRegion = Convert.ToBoolean(xmlIn.GetAttribute("displayMotionRegion"));
-
-                        cameras[2].UsingDeinterlaceFilter = Convert.ToBoolean(xmlIn.GetAttribute("usingDeinterlaceFilter"));
-                        cameras[2].DeinterlaceFilterName = xmlIn.GetAttribute("deinterlaceFilterName");
-                        cameras[2].UsingPlugins = Convert.ToInt32(xmlIn.GetAttribute("usingPlugins"));
-                        cameras[2].Description = xmlIn.GetAttribute("description");
-
-                        if (!string.IsNullOrEmpty(xmlIn.GetAttribute("motionPolygonPointString")))
-                            cameras[2].MotionPolygonPointString = xmlIn.GetAttribute("motionPolygonPointString");
-                        if (!string.IsNullOrEmpty(xmlIn.GetAttribute("motionPolygonColor")))
-                            cameras[2].MotionPolygonColor = System.Drawing.Color.FromName(xmlIn.GetAttribute("motionPolygonColor"));
-                        if (!string.IsNullOrEmpty(xmlIn.GetAttribute("displayMotionPolygon")))
-                            cameras[2].DisplayMotionPolygon = Convert.ToBoolean(xmlIn.GetAttribute("displayMotionPolygon"));
-
-                        cameras[2].LPRRegions = xmlIn.GetAttribute("lprRegions");
-                        if (!string.IsNullOrEmpty(xmlIn.GetAttribute("lprRegionColor")))
-                            cameras[2].LPRRegionColor = System.Drawing.Color.FromName(xmlIn.GetAttribute("lprRegionColor"));
-                        if (!string.IsNullOrEmpty(xmlIn.GetAttribute("displayLPRRegion")))
-                            cameras[2].DisplayLPRRegion = Convert.ToBoolean(xmlIn.GetAttribute("displayLPRRegion"));
-
-                        cameras[2].RecognitionRegions = xmlIn.GetAttribute("recognitionRegions");
-                        if (!string.IsNullOrEmpty(xmlIn.GetAttribute("recognitionRegionColor")))
-                            cameras[2].RecognitionRegionColor = System.Drawing.Color.FromName(xmlIn.GetAttribute("recognitionRegionColor"));
-                        if (!string.IsNullOrEmpty(xmlIn.GetAttribute("displayRecognitionRegion")))
-                            cameras[2].DisplayRecognitionRegion = Convert.ToBoolean(xmlIn.GetAttribute("displayRecognitionRegion"));
-
-                        cameras[2].MinPlateWidth = Convert.ToInt32(xmlIn.GetAttribute("minPlateWidth"));
-                        cameras[2].MinPlateHeight = Convert.ToInt32(xmlIn.GetAttribute("minPlateHeight"));
-                        cameras[2].MaxPlateWidth = Convert.ToInt32(xmlIn.GetAttribute("maxPlateWidth"));
-                        cameras[2].MaxPlateHeight = Convert.ToInt32(xmlIn.GetAttribute("maxPlateHeight"));
-
-                        cameras[2].MinFaceWidth = Convert.ToInt32(xmlIn.GetAttribute("minFaceWidth"));
-                        cameras[2].MinFaceHeight = Convert.ToInt32(xmlIn.GetAttribute("minFaceHeight"));
-                        cameras[2].MaxFaceWidth = Convert.ToInt32(xmlIn.GetAttribute("maxFaceWidth"));
-                        cameras[2].MaxFaceHeight = Convert.ToInt32(xmlIn.GetAttribute("maxFaceHeight"));
-
-                        cameras[2].MinConfidenceDay = (float)double.Parse(xmlIn.GetAttribute("minConfidenceDay"), System.Globalization.CultureInfo.InvariantCulture);
-                        cameras[2].MinConfidenceNight = (float)double.Parse(xmlIn.GetAttribute("minConfidenceNight"), System.Globalization.CultureInfo.InvariantCulture);
-
-                        if (!string.IsNullOrEmpty(xmlIn.GetAttribute("gateID")))
-                            cameras[2].GateID = Convert.ToInt32(xmlIn.GetAttribute("gateID"));
-                        cameras[2].LaneID = Convert.ToInt32(xmlIn.GetAttribute("laneID"));
-                        cameras[2].LaneDirection = Convert.ToInt32(xmlIn.GetAttribute("laneDirection"));
-                        if (!string.IsNullOrEmpty(xmlIn.GetAttribute("laneLocation")))
-                        {
-                            cameras[2].LaneLocation = xmlIn.GetAttribute("laneLocation");
-                            cameras[2].LaneDescription = xmlIn.GetAttribute("laneDescription");
-                            
-                        }
-                        cameras[2].GPS = xmlIn.GetAttribute("gps");
-                        cameras[2].CaptureMode = Convert.ToInt32(xmlIn.GetAttribute("captureMode"));
-                        if (!string.IsNullOrEmpty(xmlIn.GetAttribute("captureInterval")))
-                            cameras[2].CaptureInterval = Convert.ToInt32(xmlIn.GetAttribute("captureInterval"));
-                        if (cameras[2].CaptureInterval < 200)
-                            cameras[2].CaptureInterval = 200;
-
-                        if (!string.IsNullOrEmpty(xmlIn.GetAttribute("ioDevice")))
-                            cameras[2].Input = Convert.ToInt32(xmlIn.GetAttribute("ioDevice"));
-                        if (!string.IsNullOrEmpty(xmlIn.GetAttribute("output")))
-                            cameras[2].Output = Convert.ToInt32(xmlIn.GetAttribute("output"));
-                        if (!string.IsNullOrEmpty(xmlIn.GetAttribute("tgtd")))
-                            cameras[2].TGTD = Convert.ToInt32(xmlIn.GetAttribute("tgtd"));
-
-                        if (!string.IsNullOrEmpty(xmlIn.GetAttribute("input")))
-                            cameras[2].Input = Convert.ToInt32(xmlIn.GetAttribute("input"));
-                        if (!string.IsNullOrEmpty(xmlIn.GetAttribute("tgcx")))
-                            cameras[2].TGCX = Convert.ToInt32(xmlIn.GetAttribute("tgcx"));
-                        if (!string.IsNullOrEmpty(xmlIn.GetAttribute("tgn")))
-                            cameras[2].TGN = Convert.ToInt32(xmlIn.GetAttribute("tgn"));
-
-                        if (!string.IsNullOrEmpty(xmlIn.GetAttribute("enableExternalANPRServer")))
-                            cameras[2].EnableExternalANPRServer = Convert.ToBoolean(xmlIn.GetAttribute("enableExternalANPRServer"));
-                        if (!string.IsNullOrEmpty(xmlIn.GetAttribute("externalANPRServerIP")))
-                            cameras[2].ExternalANPRServerIP = xmlIn.GetAttribute("externalANPRServerIP");
-                        if (!string.IsNullOrEmpty(xmlIn.GetAttribute("externalANPRServerPort")))
-                            cameras[2].ExternalANPRServerPort = Convert.ToInt32(xmlIn.GetAttribute("externalANPRServerPort"));
-
-                        if (!string.IsNullOrEmpty(xmlIn.GetAttribute("reportServerIP")))
-                            cameras[2].ReportServerIP = xmlIn.GetAttribute("reportServerIP");
-                        if (!string.IsNullOrEmpty(xmlIn.GetAttribute("reportServerPort")))
-                            cameras[2].ReportServerPort = Convert.ToInt32(xmlIn.GetAttribute("reportServerPort"));
-                        if (!string.IsNullOrEmpty(xmlIn.GetAttribute("reportServerPath")))
-                            cameras[2].ReportServerPath = xmlIn.GetAttribute("reportServerPath");
-
-                        if (!string.IsNullOrEmpty(xmlIn.GetAttribute("videoPath")))
-                            cameras[2].VideoPath = xmlIn.GetAttribute("videoPath");
-                        if (!string.IsNullOrEmpty(xmlIn.GetAttribute("videoPath2")))
-                            cameras[2].VideoPath2 = xmlIn.GetAttribute("videoPath2");
-
-                        // move to next node
-                        xmlIn.Read();
-                        if (xmlIn.NodeType == XmlNodeType.EndElement)
-                            xmlIn.Read();
-                    }
-                    #endregion
-
-                    #region check for Camera4 node
-                    if (xmlIn.Name == "Camera4")
-                    {
-                        if (!string.IsNullOrEmpty(xmlIn.GetAttribute("enable")))
-                            cameras[3].Enable = Convert.ToBoolean(xmlIn.GetAttribute("enable"));
-                        cameras[3].ID = Convert.ToInt32(xmlIn.GetAttribute("id"));
-                        cameras[3].Name = xmlIn.GetAttribute("name");
-                        cameras[3].VideoSource = xmlIn.GetAttribute("videoSource");
-                        cameras[3].Chanel = Convert.ToInt32(xmlIn.GetAttribute("chanel"));
-                        cameras[3].StreamIndex = Convert.ToInt32(xmlIn.GetAttribute("streamIndex"));
-                        cameras[3].Login = xmlIn.GetAttribute("login");
-                        cameras[3].Password = xmlIn.GetAttribute("password");
-                        cameras[3].CameraType = CameraTypes.GetType(xmlIn.GetAttribute("cameraType"));
-                        cameras[3].StreamType = StreamTypes.GetType(xmlIn.GetAttribute("streamType"));
-                        cameras[3].ProtocolType = ProtocolTypes.GetType(xmlIn.GetAttribute("protocolType"));
-                        cameras[3].Resolution = xmlIn.GetAttribute("resolution");
-                        cameras[3].Quality = xmlIn.GetAttribute("quality");
-                        cameras[3].FrameRate = Convert.ToInt32(xmlIn.GetAttribute("frameRate"));
-                        cameras[3].EnableDualStream = Convert.ToBoolean(xmlIn.GetAttribute("enableDualStream"));
-                        cameras[3].StreamType2 = StreamTypes.GetType(xmlIn.GetAttribute("streamType2"));
-
-                        cameras[3].FlipX = Convert.ToBoolean(xmlIn.GetAttribute("flipX"));
-                        cameras[3].FlipY = Convert.ToBoolean(xmlIn.GetAttribute("flipY"));
-                        cameras[3].Rotare90 = Convert.ToBoolean(xmlIn.GetAttribute("rotare90"));
-                        cameras[3].TextOverlay = xmlIn.GetAttribute("textOverlay");
-                        cameras[3].TextOverlayColor = System.Drawing.Color.FromName(xmlIn.GetAttribute("textOverlayColor"));
-                        cameras[3].TextOverlayLocation = (TextOverlayLocation)int.Parse(xmlIn.GetAttribute("textOverlayLocation"));
-                        cameras[3].TextOverlaySize = int.Parse(xmlIn.GetAttribute("textOverlaySize"));
-                        cameras[3].ShowOverlayFrameRate = Convert.ToBoolean(xmlIn.GetAttribute("showOverlayFrameRate"));
-                        cameras[3].DisplayRate = Convert.ToInt32(xmlIn.GetAttribute("displayRate"));
-                        if (!string.IsNullOrEmpty(xmlIn.GetAttribute("displayStream")))
-                            cameras[3].DisplayStream = Convert.ToInt32(xmlIn.GetAttribute("displayStream"));
-
-                        cameras[3].EnableMotionDetection = Convert.ToBoolean(xmlIn.GetAttribute("enableMotionDetection"));
-                        cameras[3].MotionDetectionInterval = Convert.ToInt32(xmlIn.GetAttribute("motionDetectionInterval"));
-                        if (cameras[3].MotionDetectionInterval < 100)
-                            cameras[3].MotionDetectionInterval = 100;
-                        cameras[3].MotionAlarmLevel = Convert.ToInt32(xmlIn.GetAttribute("motionAlarmLevel"));
-                        cameras[3].MotionRegions = xmlIn.GetAttribute("motionRegions");
-                        cameras[3].DisplayMotionRegion = Convert.ToBoolean(xmlIn.GetAttribute("displayMotionRegion"));
-
-                        cameras[3].UsingDeinterlaceFilter = Convert.ToBoolean(xmlIn.GetAttribute("usingDeinterlaceFilter"));
-                        cameras[3].DeinterlaceFilterName = xmlIn.GetAttribute("deinterlaceFilterName");
-                        cameras[3].UsingPlugins = Convert.ToInt32(xmlIn.GetAttribute("usingPlugins"));
-                        cameras[3].Description = xmlIn.GetAttribute("description");
-
-                        if (!string.IsNullOrEmpty(xmlIn.GetAttribute("motionPolygonPointString")))
-                            cameras[3].MotionPolygonPointString = xmlIn.GetAttribute("motionPolygonPointString");
-                        if (!string.IsNullOrEmpty(xmlIn.GetAttribute("motionPolygonColor")))
-                            cameras[3].MotionPolygonColor = System.Drawing.Color.FromName(xmlIn.GetAttribute("motionPolygonColor"));
-                        if (!string.IsNullOrEmpty(xmlIn.GetAttribute("displayMotionPolygon")))
-                            cameras[3].DisplayMotionPolygon = Convert.ToBoolean(xmlIn.GetAttribute("displayMotionPolygon"));
-
-                        cameras[3].LPRRegions = xmlIn.GetAttribute("lprRegions");
-                        if (!string.IsNullOrEmpty(xmlIn.GetAttribute("lprRegionColor")))
-                            cameras[3].LPRRegionColor = System.Drawing.Color.FromName(xmlIn.GetAttribute("lprRegionColor"));
-                        if (!string.IsNullOrEmpty(xmlIn.GetAttribute("displayLPRRegion")))
-                            cameras[3].DisplayLPRRegion = Convert.ToBoolean(xmlIn.GetAttribute("displayLPRRegion"));
-
-                        cameras[3].RecognitionRegions = xmlIn.GetAttribute("recognitionRegions");
-                        if (!string.IsNullOrEmpty(xmlIn.GetAttribute("recognitionRegionColor")))
-                            cameras[3].RecognitionRegionColor = System.Drawing.Color.FromName(xmlIn.GetAttribute("recognitionRegionColor"));
-                        if (!string.IsNullOrEmpty(xmlIn.GetAttribute("displayRecognitionRegion")))
-                            cameras[3].DisplayRecognitionRegion = Convert.ToBoolean(xmlIn.GetAttribute("displayRecognitionRegion"));
-
-                        cameras[3].MinPlateWidth = Convert.ToInt32(xmlIn.GetAttribute("minPlateWidth"));
-                        cameras[3].MinPlateHeight = Convert.ToInt32(xmlIn.GetAttribute("minPlateHeight"));
-                        cameras[3].MaxPlateWidth = Convert.ToInt32(xmlIn.GetAttribute("maxPlateWidth"));
-                        cameras[3].MaxPlateHeight = Convert.ToInt32(xmlIn.GetAttribute("maxPlateHeight"));
-
-                        cameras[3].MinFaceWidth = Convert.ToInt32(xmlIn.GetAttribute("minFaceWidth"));
-                        cameras[3].MinFaceHeight = Convert.ToInt32(xmlIn.GetAttribute("minFaceHeight"));
-                        cameras[3].MaxFaceWidth = Convert.ToInt32(xmlIn.GetAttribute("maxFaceWidth"));
-                        cameras[3].MaxFaceHeight = Convert.ToInt32(xmlIn.GetAttribute("maxFaceHeight"));
-
-                        cameras[3].MinConfidenceDay = (float)double.Parse(xmlIn.GetAttribute("minConfidenceDay"), System.Globalization.CultureInfo.InvariantCulture);
-                        cameras[3].MinConfidenceNight = (float)double.Parse(xmlIn.GetAttribute("minConfidenceNight"), System.Globalization.CultureInfo.InvariantCulture);
-
-                        if (!string.IsNullOrEmpty(xmlIn.GetAttribute("gateID")))
-                            cameras[3].GateID = Convert.ToInt32(xmlIn.GetAttribute("gateID"));
-                        cameras[3].LaneID = Convert.ToInt32(xmlIn.GetAttribute("laneID"));
-                        cameras[3].LaneDirection = Convert.ToInt32(xmlIn.GetAttribute("laneDirection"));
-                        if (!string.IsNullOrEmpty(xmlIn.GetAttribute("laneLocation")))
-                        {
-                            cameras[3].LaneLocation = xmlIn.GetAttribute("laneLocation");
-                            cameras[3].LaneDescription = xmlIn.GetAttribute("laneDescription");
-                            
-                        }
-                        cameras[3].GPS = xmlIn.GetAttribute("gps");
-                        cameras[3].CaptureMode = Convert.ToInt32(xmlIn.GetAttribute("captureMode"));
-                        if (!string.IsNullOrEmpty(xmlIn.GetAttribute("captureInterval")))
-                            cameras[3].CaptureInterval = Convert.ToInt32(xmlIn.GetAttribute("captureInterval"));
-                        if (cameras[3].CaptureInterval < 200)
-                            cameras[3].CaptureInterval = 200;
-
-                        if (!string.IsNullOrEmpty(xmlIn.GetAttribute("ioDevice")))
-                            cameras[3].Input = Convert.ToInt32(xmlIn.GetAttribute("ioDevice"));
-                        if (!string.IsNullOrEmpty(xmlIn.GetAttribute("output")))
-                            cameras[3].Output = Convert.ToInt32(xmlIn.GetAttribute("output"));
-                        if (!string.IsNullOrEmpty(xmlIn.GetAttribute("tgtd")))
-                            cameras[3].TGTD = Convert.ToInt32(xmlIn.GetAttribute("tgtd"));
-
-                        if (!string.IsNullOrEmpty(xmlIn.GetAttribute("input")))
-                            cameras[3].Input = Convert.ToInt32(xmlIn.GetAttribute("input"));
-                        if (!string.IsNullOrEmpty(xmlIn.GetAttribute("tgcx")))
-                            cameras[3].TGCX = Convert.ToInt32(xmlIn.GetAttribute("tgcx"));
-                        if (!string.IsNullOrEmpty(xmlIn.GetAttribute("tgn")))
-                            cameras[3].TGN = Convert.ToInt32(xmlIn.GetAttribute("tgn"));
-
-                        if (!string.IsNullOrEmpty(xmlIn.GetAttribute("enableExternalANPRServer")))
-                            cameras[3].EnableExternalANPRServer = Convert.ToBoolean(xmlIn.GetAttribute("enableExternalANPRServer"));
-                        if (!string.IsNullOrEmpty(xmlIn.GetAttribute("externalANPRServerIP")))
-                            cameras[3].ExternalANPRServerIP = xmlIn.GetAttribute("externalANPRServerIP");
-                        if (!string.IsNullOrEmpty(xmlIn.GetAttribute("externalANPRServerPort")))
-                            cameras[3].ExternalANPRServerPort = Convert.ToInt32(xmlIn.GetAttribute("externalANPRServerPort"));
-
-                        if (!string.IsNullOrEmpty(xmlIn.GetAttribute("reportServerIP")))
-                            cameras[3].ReportServerIP = xmlIn.GetAttribute("reportServerIP");
-                        if (!string.IsNullOrEmpty(xmlIn.GetAttribute("reportServerPort")))
-                            cameras[3].ReportServerPort = Convert.ToInt32(xmlIn.GetAttribute("reportServerPort"));
-                        if (!string.IsNullOrEmpty(xmlIn.GetAttribute("reportServerPath")))
-                            cameras[3].ReportServerPath = xmlIn.GetAttribute("reportServerPath");
-
-                        if (!string.IsNullOrEmpty(xmlIn.GetAttribute("videoPath")))
-                            cameras[3].VideoPath = xmlIn.GetAttribute("videoPath");
-                        if (!string.IsNullOrEmpty(xmlIn.GetAttribute("videoPath2")))
-                            cameras[3].VideoPath2 = xmlIn.GetAttribute("videoPath2");
-
-                        // move to next node
-                        xmlIn.Read();
-                        if (xmlIn.NodeType == XmlNodeType.EndElement)
-                            xmlIn.Read();
-                    }
-                    #endregion
-
-                    #region check for Camera5 node
-                    if (xmlIn.Name == "Camera5")
-                    {
-                        if (!string.IsNullOrEmpty(xmlIn.GetAttribute("enable")))
-                            cameras[4].Enable = Convert.ToBoolean(xmlIn.GetAttribute("enable"));
-                        cameras[4].ID = Convert.ToInt32(xmlIn.GetAttribute("id"));
-                        cameras[4].Name = xmlIn.GetAttribute("name");
-                        cameras[4].VideoSource = xmlIn.GetAttribute("videoSource");
-                        cameras[4].Chanel = Convert.ToInt32(xmlIn.GetAttribute("chanel"));
-                        cameras[4].StreamIndex = Convert.ToInt32(xmlIn.GetAttribute("streamIndex"));
-                        cameras[4].Login = xmlIn.GetAttribute("login");
-                        cameras[4].Password = xmlIn.GetAttribute("password");
-                        cameras[4].CameraType = CameraTypes.GetType(xmlIn.GetAttribute("cameraType"));
-                        cameras[4].StreamType = StreamTypes.GetType(xmlIn.GetAttribute("streamType"));
-                        cameras[4].ProtocolType = ProtocolTypes.GetType(xmlIn.GetAttribute("protocolType"));
-                        cameras[4].Resolution = xmlIn.GetAttribute("resolution");
-                        cameras[4].Quality = xmlIn.GetAttribute("quality");
-                        cameras[4].FrameRate = Convert.ToInt32(xmlIn.GetAttribute("frameRate"));
-                        cameras[4].EnableDualStream = Convert.ToBoolean(xmlIn.GetAttribute("enableDualStream"));
-                        cameras[4].StreamType2 = StreamTypes.GetType(xmlIn.GetAttribute("streamType2"));
-
-                        cameras[4].FlipX = Convert.ToBoolean(xmlIn.GetAttribute("flipX"));
-                        cameras[4].FlipY = Convert.ToBoolean(xmlIn.GetAttribute("flipY"));
-                        cameras[4].Rotare90 = Convert.ToBoolean(xmlIn.GetAttribute("rotare90"));
-                        cameras[4].TextOverlay = xmlIn.GetAttribute("textOverlay");
-                        cameras[4].TextOverlayColor = System.Drawing.Color.FromName(xmlIn.GetAttribute("textOverlayColor"));
-                        cameras[4].TextOverlayLocation = (TextOverlayLocation)int.Parse(xmlIn.GetAttribute("textOverlayLocation"));
-                        cameras[4].TextOverlaySize = int.Parse(xmlIn.GetAttribute("textOverlaySize"));
-                        cameras[4].ShowOverlayFrameRate = Convert.ToBoolean(xmlIn.GetAttribute("showOverlayFrameRate"));
-                        cameras[4].DisplayRate = Convert.ToInt32(xmlIn.GetAttribute("displayRate"));
-                        if (!string.IsNullOrEmpty(xmlIn.GetAttribute("displayStream")))
-                            cameras[4].DisplayStream = Convert.ToInt32(xmlIn.GetAttribute("displayStream"));
-
-                        cameras[4].EnableMotionDetection = Convert.ToBoolean(xmlIn.GetAttribute("enableMotionDetection"));
-                        cameras[4].MotionDetectionInterval = Convert.ToInt32(xmlIn.GetAttribute("motionDetectionInterval"));
-                        if (cameras[4].MotionDetectionInterval < 100)
-                            cameras[4].MotionDetectionInterval = 100;
-                        cameras[4].MotionAlarmLevel = Convert.ToInt32(xmlIn.GetAttribute("motionAlarmLevel"));
-                        cameras[4].MotionRegions = xmlIn.GetAttribute("motionRegions");
-                        cameras[4].DisplayMotionRegion = Convert.ToBoolean(xmlIn.GetAttribute("displayMotionRegion"));
-
-                        cameras[4].UsingDeinterlaceFilter = Convert.ToBoolean(xmlIn.GetAttribute("usingDeinterlaceFilter"));
-                        cameras[4].DeinterlaceFilterName = xmlIn.GetAttribute("deinterlaceFilterName");
-                        cameras[4].UsingPlugins = Convert.ToInt32(xmlIn.GetAttribute("usingPlugins"));
-                        cameras[4].Description = xmlIn.GetAttribute("description");
-
-                        if (!string.IsNullOrEmpty(xmlIn.GetAttribute("motionPolygonPointString")))
-                            cameras[4].MotionPolygonPointString = xmlIn.GetAttribute("motionPolygonPointString");
-                        if (!string.IsNullOrEmpty(xmlIn.GetAttribute("motionPolygonColor")))
-                            cameras[4].MotionPolygonColor = System.Drawing.Color.FromName(xmlIn.GetAttribute("motionPolygonColor"));
-                        if (!string.IsNullOrEmpty(xmlIn.GetAttribute("displayMotionPolygon")))
-                            cameras[4].DisplayMotionPolygon = Convert.ToBoolean(xmlIn.GetAttribute("displayMotionPolygon"));
-
-                        cameras[4].LPRRegions = xmlIn.GetAttribute("lprRegions");
-                        if (!string.IsNullOrEmpty(xmlIn.GetAttribute("lprRegionColor")))
-                            cameras[4].LPRRegionColor = System.Drawing.Color.FromName(xmlIn.GetAttribute("lprRegionColor"));
-                        if (!string.IsNullOrEmpty(xmlIn.GetAttribute("displayLPRRegion")))
-                            cameras[4].DisplayLPRRegion = Convert.ToBoolean(xmlIn.GetAttribute("displayLPRRegion"));
-
-                        cameras[4].RecognitionRegions = xmlIn.GetAttribute("recognitionRegions");
-                        if (!string.IsNullOrEmpty(xmlIn.GetAttribute("recognitionRegionColor")))
-                            cameras[4].RecognitionRegionColor = System.Drawing.Color.FromName(xmlIn.GetAttribute("recognitionRegionColor"));
-                        if (!string.IsNullOrEmpty(xmlIn.GetAttribute("displayRecognitionRegion")))
-                            cameras[4].DisplayRecognitionRegion = Convert.ToBoolean(xmlIn.GetAttribute("displayRecognitionRegion"));
-
-                        cameras[4].MinPlateWidth = Convert.ToInt32(xmlIn.GetAttribute("minPlateWidth"));
-                        cameras[4].MinPlateHeight = Convert.ToInt32(xmlIn.GetAttribute("minPlateHeight"));
-                        cameras[4].MaxPlateWidth = Convert.ToInt32(xmlIn.GetAttribute("maxPlateWidth"));
-                        cameras[4].MaxPlateHeight = Convert.ToInt32(xmlIn.GetAttribute("maxPlateHeight"));
-
-                        cameras[4].MinFaceWidth = Convert.ToInt32(xmlIn.GetAttribute("minFaceWidth"));
-                        cameras[4].MinFaceHeight = Convert.ToInt32(xmlIn.GetAttribute("minFaceHeight"));
-                        cameras[4].MaxFaceWidth = Convert.ToInt32(xmlIn.GetAttribute("maxFaceWidth"));
-                        cameras[4].MaxFaceHeight = Convert.ToInt32(xmlIn.GetAttribute("maxFaceHeight"));
-
-                        cameras[4].MinConfidenceDay = (float)double.Parse(xmlIn.GetAttribute("minConfidenceDay"), System.Globalization.CultureInfo.InvariantCulture);
-                        cameras[4].MinConfidenceNight = (float)double.Parse(xmlIn.GetAttribute("minConfidenceNight"), System.Globalization.CultureInfo.InvariantCulture);
-
-                        if (!string.IsNullOrEmpty(xmlIn.GetAttribute("gateID")))
-                            cameras[4].GateID = Convert.ToInt32(xmlIn.GetAttribute("gateID"));
-                        cameras[4].LaneID = Convert.ToInt32(xmlIn.GetAttribute("laneID"));
-                        cameras[4].LaneDirection = Convert.ToInt32(xmlIn.GetAttribute("laneDirection"));
-                        if (!string.IsNullOrEmpty(xmlIn.GetAttribute("laneLocation")))
-                        {
-                            cameras[4].LaneLocation = xmlIn.GetAttribute("laneLocation");
-                            cameras[4].LaneDescription = xmlIn.GetAttribute("laneDescription");
-                        }
-                        cameras[4].GPS = xmlIn.GetAttribute("gps");
-
-                        cameras[4].CaptureMode = Convert.ToInt32(xmlIn.GetAttribute("captureMode"));
-                        if (!string.IsNullOrEmpty(xmlIn.GetAttribute("captureInterval")))
-                            cameras[4].CaptureInterval = Convert.ToInt32(xmlIn.GetAttribute("captureInterval"));
-                        if (cameras[4].CaptureInterval < 200)
-                            cameras[4].CaptureInterval = 200;
-
-                        if (!string.IsNullOrEmpty(xmlIn.GetAttribute("ioDevice")))
-                            cameras[4].Input = Convert.ToInt32(xmlIn.GetAttribute("ioDevice"));
-                        if (!string.IsNullOrEmpty(xmlIn.GetAttribute("output")))
-                            cameras[4].Output = Convert.ToInt32(xmlIn.GetAttribute("output"));
-                        if (!string.IsNullOrEmpty(xmlIn.GetAttribute("tgtd")))
-                            cameras[4].TGTD = Convert.ToInt32(xmlIn.GetAttribute("tgtd"));
-
-                        if (!string.IsNullOrEmpty(xmlIn.GetAttribute("input")))
-                            cameras[4].Input = Convert.ToInt32(xmlIn.GetAttribute("input"));
-                        if (!string.IsNullOrEmpty(xmlIn.GetAttribute("tgcx")))
-                            cameras[4].TGCX = Convert.ToInt32(xmlIn.GetAttribute("tgcx"));
-                        if (!string.IsNullOrEmpty(xmlIn.GetAttribute("tgn")))
-                            cameras[4].TGN = Convert.ToInt32(xmlIn.GetAttribute("tgn"));
-
-                        if (!string.IsNullOrEmpty(xmlIn.GetAttribute("enableExternalANPRServer")))
-                            cameras[4].EnableExternalANPRServer = Convert.ToBoolean(xmlIn.GetAttribute("enableExternalANPRServer"));
-                        if (!string.IsNullOrEmpty(xmlIn.GetAttribute("externalANPRServerIP")))
-                            cameras[4].ExternalANPRServerIP = xmlIn.GetAttribute("externalANPRServerIP");
-                        if (!string.IsNullOrEmpty(xmlIn.GetAttribute("externalANPRServerPort")))
-                            cameras[4].ExternalANPRServerPort = Convert.ToInt32(xmlIn.GetAttribute("externalANPRServerPort"));
-
-                        if (!string.IsNullOrEmpty(xmlIn.GetAttribute("reportServerIP")))
-                            cameras[4].ReportServerIP = xmlIn.GetAttribute("reportServerIP");
-                        if (!string.IsNullOrEmpty(xmlIn.GetAttribute("reportServerPort")))
-                            cameras[4].ReportServerPort = Convert.ToInt32(xmlIn.GetAttribute("reportServerPort"));
-                        if (!string.IsNullOrEmpty(xmlIn.GetAttribute("reportServerPath")))
-                            cameras[4].ReportServerPath = xmlIn.GetAttribute("reportServerPath");
-
-                        if (!string.IsNullOrEmpty(xmlIn.GetAttribute("videoPath")))
-                            cameras[4].VideoPath = xmlIn.GetAttribute("videoPath");
-                        if (!string.IsNullOrEmpty(xmlIn.GetAttribute("videoPath2")))
-                            cameras[4].VideoPath2 = xmlIn.GetAttribute("videoPath2");
-
-                        // move to next node
-                        xmlIn.Read();
-                        if (xmlIn.NodeType == XmlNodeType.EndElement)
-                            xmlIn.Read();
-                    }
-                    #endregion
-
-                    #region check for Camera6 node
-                    if (xmlIn.Name == "Camera6")
-                    {
-                        if (!string.IsNullOrEmpty(xmlIn.GetAttribute("enable")))
-                            cameras[5].Enable = Convert.ToBoolean(xmlIn.GetAttribute("enable"));
-                        cameras[5].ID = Convert.ToInt32(xmlIn.GetAttribute("id"));
-                        cameras[5].Name = xmlIn.GetAttribute("name");
-                        cameras[5].VideoSource = xmlIn.GetAttribute("videoSource");
-                        cameras[5].Chanel = Convert.ToInt32(xmlIn.GetAttribute("chanel"));
-                        cameras[5].StreamIndex = Convert.ToInt32(xmlIn.GetAttribute("streamIndex"));
-                        cameras[5].Login = xmlIn.GetAttribute("login");
-                        cameras[5].Password = xmlIn.GetAttribute("password");
-                        cameras[5].CameraType = CameraTypes.GetType(xmlIn.GetAttribute("cameraType"));
-                        cameras[5].StreamType = StreamTypes.GetType(xmlIn.GetAttribute("streamType"));
-                        cameras[5].ProtocolType = ProtocolTypes.GetType(xmlIn.GetAttribute("protocolType"));
-                        cameras[5].Resolution = xmlIn.GetAttribute("resolution");
-                        cameras[5].Quality = xmlIn.GetAttribute("quality");
-                        cameras[5].FrameRate = Convert.ToInt32(xmlIn.GetAttribute("frameRate"));
-                        cameras[5].EnableDualStream = Convert.ToBoolean(xmlIn.GetAttribute("enableDualStream"));
-                        cameras[5].StreamType2 = StreamTypes.GetType(xmlIn.GetAttribute("streamType2"));
-
-                        cameras[5].FlipX = Convert.ToBoolean(xmlIn.GetAttribute("flipX"));
-                        cameras[5].FlipY = Convert.ToBoolean(xmlIn.GetAttribute("flipY"));
-                        cameras[5].Rotare90 = Convert.ToBoolean(xmlIn.GetAttribute("rotare90"));
-                        cameras[5].TextOverlay = xmlIn.GetAttribute("textOverlay");
-                        cameras[5].TextOverlayColor = System.Drawing.Color.FromName(xmlIn.GetAttribute("textOverlayColor"));
-                        cameras[5].TextOverlayLocation = (TextOverlayLocation)int.Parse(xmlIn.GetAttribute("textOverlayLocation"));
-                        cameras[5].TextOverlaySize = int.Parse(xmlIn.GetAttribute("textOverlaySize"));
-                        cameras[5].ShowOverlayFrameRate = Convert.ToBoolean(xmlIn.GetAttribute("showOverlayFrameRate"));
-                        cameras[5].DisplayRate = Convert.ToInt32(xmlIn.GetAttribute("displayRate"));
-                        if (!string.IsNullOrEmpty(xmlIn.GetAttribute("displayStream")))
-                            cameras[5].DisplayStream = Convert.ToInt32(xmlIn.GetAttribute("displayStream"));
-
-                        cameras[5].EnableMotionDetection = Convert.ToBoolean(xmlIn.GetAttribute("enableMotionDetection"));
-                        cameras[5].MotionDetectionInterval = Convert.ToInt32(xmlIn.GetAttribute("motionDetectionInterval"));
-                        if (cameras[5].MotionDetectionInterval < 100)
-                            cameras[5].MotionDetectionInterval = 100;
-                        cameras[5].MotionAlarmLevel = Convert.ToInt32(xmlIn.GetAttribute("motionAlarmLevel"));
-                        cameras[5].MotionRegions = xmlIn.GetAttribute("motionRegions");
-                        cameras[5].DisplayMotionRegion = Convert.ToBoolean(xmlIn.GetAttribute("displayMotionRegion"));
-
-                        cameras[5].UsingDeinterlaceFilter = Convert.ToBoolean(xmlIn.GetAttribute("usingDeinterlaceFilter"));
-                        cameras[5].DeinterlaceFilterName = xmlIn.GetAttribute("deinterlaceFilterName");
-                        cameras[5].UsingPlugins = Convert.ToInt32(xmlIn.GetAttribute("usingPlugins"));
-                        cameras[5].Description = xmlIn.GetAttribute("description");
-
-                        if (!string.IsNullOrEmpty(xmlIn.GetAttribute("motionPolygonPointString")))
-                            cameras[5].MotionPolygonPointString = xmlIn.GetAttribute("motionPolygonPointString");
-                        if (!string.IsNullOrEmpty(xmlIn.GetAttribute("motionPolygonColor")))
-                            cameras[5].MotionPolygonColor = System.Drawing.Color.FromName(xmlIn.GetAttribute("motionPolygonColor"));
-                        if (!string.IsNullOrEmpty(xmlIn.GetAttribute("displayMotionPolygon")))
-                            cameras[5].DisplayMotionPolygon = Convert.ToBoolean(xmlIn.GetAttribute("displayMotionPolygon"));
-
-                        cameras[5].LPRRegions = xmlIn.GetAttribute("lprRegions");
-                        if (!string.IsNullOrEmpty(xmlIn.GetAttribute("lprRegionColor")))
-                            cameras[5].LPRRegionColor = System.Drawing.Color.FromName(xmlIn.GetAttribute("lprRegionColor"));
-                        if (!string.IsNullOrEmpty(xmlIn.GetAttribute("displayLPRRegion")))
-                            cameras[5].DisplayLPRRegion = Convert.ToBoolean(xmlIn.GetAttribute("displayLPRRegion"));
-
-                        cameras[5].RecognitionRegions = xmlIn.GetAttribute("recognitionRegions");
-                        if (!string.IsNullOrEmpty(xmlIn.GetAttribute("recognitionRegionColor")))
-                            cameras[5].RecognitionRegionColor = System.Drawing.Color.FromName(xmlIn.GetAttribute("recognitionRegionColor"));
-                        if (!string.IsNullOrEmpty(xmlIn.GetAttribute("displayRecognitionRegion")))
-                            cameras[5].DisplayRecognitionRegion = Convert.ToBoolean(xmlIn.GetAttribute("displayRecognitionRegion"));
-
-                        cameras[5].MinPlateWidth = Convert.ToInt32(xmlIn.GetAttribute("minPlateWidth"));
-                        cameras[5].MinPlateHeight = Convert.ToInt32(xmlIn.GetAttribute("minPlateHeight"));
-                        cameras[5].MaxPlateWidth = Convert.ToInt32(xmlIn.GetAttribute("maxPlateWidth"));
-                        cameras[5].MaxPlateHeight = Convert.ToInt32(xmlIn.GetAttribute("maxPlateHeight"));
-
-                        cameras[5].MinFaceWidth = Convert.ToInt32(xmlIn.GetAttribute("minFaceWidth"));
-                        cameras[5].MinFaceHeight = Convert.ToInt32(xmlIn.GetAttribute("minFaceHeight"));
-                        cameras[5].MaxFaceWidth = Convert.ToInt32(xmlIn.GetAttribute("maxFaceWidth"));
-                        cameras[5].MaxFaceHeight = Convert.ToInt32(xmlIn.GetAttribute("maxFaceHeight"));
-
-                        cameras[5].MinConfidenceDay = (float)double.Parse(xmlIn.GetAttribute("minConfidenceDay"), System.Globalization.CultureInfo.InvariantCulture);
-                        cameras[5].MinConfidenceNight = (float)double.Parse(xmlIn.GetAttribute("minConfidenceNight"), System.Globalization.CultureInfo.InvariantCulture);
-
-                        if (!string.IsNullOrEmpty(xmlIn.GetAttribute("gateID")))
-                            cameras[5].GateID = Convert.ToInt32(xmlIn.GetAttribute("gateID"));
-                        cameras[5].LaneID = Convert.ToInt32(xmlIn.GetAttribute("laneID"));
-                        cameras[5].LaneDirection = Convert.ToInt32(xmlIn.GetAttribute("laneDirection"));
-                        if (!string.IsNullOrEmpty(xmlIn.GetAttribute("laneLocation")))
-                        {
-                            cameras[5].LaneLocation = xmlIn.GetAttribute("laneLocation");
-                            cameras[5].LaneDescription = xmlIn.GetAttribute("laneDescription");
-                        }
-                        cameras[5].GPS = xmlIn.GetAttribute("gps");
-
-                        cameras[5].CaptureMode = Convert.ToInt32(xmlIn.GetAttribute("captureMode"));
-                        if (!string.IsNullOrEmpty(xmlIn.GetAttribute("captureInterval")))
-                            cameras[5].CaptureInterval = Convert.ToInt32(xmlIn.GetAttribute("captureInterval"));
-                        if (cameras[5].CaptureInterval < 200)
-                            cameras[5].CaptureInterval = 200;
-
-                        if (!string.IsNullOrEmpty(xmlIn.GetAttribute("ioDevice")))
-                            cameras[5].Input = Convert.ToInt32(xmlIn.GetAttribute("ioDevice"));
-                        if (!string.IsNullOrEmpty(xmlIn.GetAttribute("output")))
-                            cameras[5].Output = Convert.ToInt32(xmlIn.GetAttribute("output"));
-                        if (!string.IsNullOrEmpty(xmlIn.GetAttribute("tgtd")))
-                            cameras[5].TGTD = Convert.ToInt32(xmlIn.GetAttribute("tgtd"));
-
-                        if (!string.IsNullOrEmpty(xmlIn.GetAttribute("input")))
-                            cameras[5].Input = Convert.ToInt32(xmlIn.GetAttribute("input"));
-                        if (!string.IsNullOrEmpty(xmlIn.GetAttribute("tgcx")))
-                            cameras[5].TGCX = Convert.ToInt32(xmlIn.GetAttribute("tgcx"));
-                        if (!string.IsNullOrEmpty(xmlIn.GetAttribute("tgn")))
-                            cameras[5].TGN = Convert.ToInt32(xmlIn.GetAttribute("tgn"));
-
-                        if (!string.IsNullOrEmpty(xmlIn.GetAttribute("enableExternalANPRServer")))
-                            cameras[5].EnableExternalANPRServer = Convert.ToBoolean(xmlIn.GetAttribute("enableExternalANPRServer"));
-                        if (!string.IsNullOrEmpty(xmlIn.GetAttribute("externalANPRServerIP")))
-                            cameras[5].ExternalANPRServerIP = xmlIn.GetAttribute("externalANPRServerIP");
-                        if (!string.IsNullOrEmpty(xmlIn.GetAttribute("externalANPRServerPort")))
-                            cameras[5].ExternalANPRServerPort = Convert.ToInt32(xmlIn.GetAttribute("externalANPRServerPort"));
-
-                        if (!string.IsNullOrEmpty(xmlIn.GetAttribute("reportServerIP")))
-                            cameras[5].ReportServerIP = xmlIn.GetAttribute("reportServerIP");
-                        if (!string.IsNullOrEmpty(xmlIn.GetAttribute("reportServerPort")))
-                            cameras[5].ReportServerPort = Convert.ToInt32(xmlIn.GetAttribute("reportServerPort"));
-                        if (!string.IsNullOrEmpty(xmlIn.GetAttribute("reportServerPath")))
-                            cameras[5].ReportServerPath = xmlIn.GetAttribute("reportServerPath");
-
-                        if (!string.IsNullOrEmpty(xmlIn.GetAttribute("videoPath")))
-                            cameras[5].VideoPath = xmlIn.GetAttribute("videoPath");
-                        if (!string.IsNullOrEmpty(xmlIn.GetAttribute("videoPath2")))
-                            cameras[5].VideoPath2 = xmlIn.GetAttribute("videoPath2");
-
-                        // move to next node
-                        xmlIn.Read();
-                        if (xmlIn.NodeType == XmlNodeType.EndElement)
-                            xmlIn.Read();
-                    }
-                    #endregion
-
-                    #region check for Camera7 node
-                    if (xmlIn.Name == "Camera7")
-                    {
-                        if (!string.IsNullOrEmpty(xmlIn.GetAttribute("enable")))
-                            cameras[6].Enable = Convert.ToBoolean(xmlIn.GetAttribute("enable"));
-                        cameras[6].ID = Convert.ToInt32(xmlIn.GetAttribute("id"));
-                        cameras[6].Name = xmlIn.GetAttribute("name");
-                        cameras[6].VideoSource = xmlIn.GetAttribute("videoSource");
-                        cameras[6].Chanel = Convert.ToInt32(xmlIn.GetAttribute("chanel"));
-                        cameras[6].StreamIndex = Convert.ToInt32(xmlIn.GetAttribute("streamIndex"));
-                        cameras[6].Login = xmlIn.GetAttribute("login");
-                        cameras[6].Password = xmlIn.GetAttribute("password");
-                        cameras[6].CameraType = CameraTypes.GetType(xmlIn.GetAttribute("cameraType"));
-                        cameras[6].StreamType = StreamTypes.GetType(xmlIn.GetAttribute("streamType"));
-                        cameras[6].ProtocolType = ProtocolTypes.GetType(xmlIn.GetAttribute("protocolType"));
-                        cameras[6].Resolution = xmlIn.GetAttribute("resolution");
-                        cameras[6].Quality = xmlIn.GetAttribute("quality");
-                        cameras[6].FrameRate = Convert.ToInt32(xmlIn.GetAttribute("frameRate"));
-                        cameras[6].EnableDualStream = Convert.ToBoolean(xmlIn.GetAttribute("enableDualStream"));
-                        cameras[6].StreamType2 = StreamTypes.GetType(xmlIn.GetAttribute("streamType2"));
-
-                        cameras[6].FlipX = Convert.ToBoolean(xmlIn.GetAttribute("flipX"));
-                        cameras[6].FlipY = Convert.ToBoolean(xmlIn.GetAttribute("flipY"));
-                        cameras[6].Rotare90 = Convert.ToBoolean(xmlIn.GetAttribute("rotare90"));
-                        cameras[6].TextOverlay = xmlIn.GetAttribute("textOverlay");
-                        cameras[6].TextOverlayColor = System.Drawing.Color.FromName(xmlIn.GetAttribute("textOverlayColor"));
-                        cameras[6].TextOverlayLocation = (TextOverlayLocation)int.Parse(xmlIn.GetAttribute("textOverlayLocation"));
-                        cameras[6].TextOverlaySize = int.Parse(xmlIn.GetAttribute("textOverlaySize"));
-                        cameras[6].ShowOverlayFrameRate = Convert.ToBoolean(xmlIn.GetAttribute("showOverlayFrameRate"));
-                        cameras[6].DisplayRate = Convert.ToInt32(xmlIn.GetAttribute("displayRate"));
-                        if (!string.IsNullOrEmpty(xmlIn.GetAttribute("displayStream")))
-                            cameras[6].DisplayStream = Convert.ToInt32(xmlIn.GetAttribute("displayStream"));
-
-                        cameras[6].EnableMotionDetection = Convert.ToBoolean(xmlIn.GetAttribute("enableMotionDetection"));
-                        cameras[6].MotionDetectionInterval = Convert.ToInt32(xmlIn.GetAttribute("motionDetectionInterval"));
-                        if (cameras[6].MotionDetectionInterval < 100)
-                            cameras[6].MotionDetectionInterval = 100;
-                        cameras[6].MotionAlarmLevel = Convert.ToInt32(xmlIn.GetAttribute("motionAlarmLevel"));
-                        cameras[6].MotionRegions = xmlIn.GetAttribute("motionRegions");
-                        cameras[6].DisplayMotionRegion = Convert.ToBoolean(xmlIn.GetAttribute("displayMotionRegion"));
-
-                        cameras[6].UsingDeinterlaceFilter = Convert.ToBoolean(xmlIn.GetAttribute("usingDeinterlaceFilter"));
-                        cameras[6].DeinterlaceFilterName = xmlIn.GetAttribute("deinterlaceFilterName");
-                        cameras[6].UsingPlugins = Convert.ToInt32(xmlIn.GetAttribute("usingPlugins"));
-                        cameras[6].Description = xmlIn.GetAttribute("description");
-
-                        if (!string.IsNullOrEmpty(xmlIn.GetAttribute("motionPolygonPointString")))
-                            cameras[6].MotionPolygonPointString = xmlIn.GetAttribute("motionPolygonPointString");
-                        if (!string.IsNullOrEmpty(xmlIn.GetAttribute("motionPolygonColor")))
-                            cameras[6].MotionPolygonColor = System.Drawing.Color.FromName(xmlIn.GetAttribute("motionPolygonColor"));
-                        if (!string.IsNullOrEmpty(xmlIn.GetAttribute("displayMotionPolygon")))
-                            cameras[6].DisplayMotionPolygon = Convert.ToBoolean(xmlIn.GetAttribute("displayMotionPolygon"));
-
-                        cameras[6].LPRRegions = xmlIn.GetAttribute("lprRegions");
-                        if (!string.IsNullOrEmpty(xmlIn.GetAttribute("lprRegionColor")))
-                            cameras[6].LPRRegionColor = System.Drawing.Color.FromName(xmlIn.GetAttribute("lprRegionColor"));
-                        if (!string.IsNullOrEmpty(xmlIn.GetAttribute("displayLPRRegion")))
-                            cameras[6].DisplayLPRRegion = Convert.ToBoolean(xmlIn.GetAttribute("displayLPRRegion"));
-
-                        cameras[6].RecognitionRegions = xmlIn.GetAttribute("recognitionRegions");
-                        if (!string.IsNullOrEmpty(xmlIn.GetAttribute("recognitionRegionColor")))
-                            cameras[6].RecognitionRegionColor = System.Drawing.Color.FromName(xmlIn.GetAttribute("recognitionRegionColor"));
-                        if (!string.IsNullOrEmpty(xmlIn.GetAttribute("displayRecognitionRegion")))
-                            cameras[6].DisplayRecognitionRegion = Convert.ToBoolean(xmlIn.GetAttribute("displayRecognitionRegion"));
-
-                        cameras[6].MinPlateWidth = Convert.ToInt32(xmlIn.GetAttribute("minPlateWidth"));
-                        cameras[6].MinPlateHeight = Convert.ToInt32(xmlIn.GetAttribute("minPlateHeight"));
-                        cameras[6].MaxPlateWidth = Convert.ToInt32(xmlIn.GetAttribute("maxPlateWidth"));
-                        cameras[6].MaxPlateHeight = Convert.ToInt32(xmlIn.GetAttribute("maxPlateHeight"));
-
-                        cameras[6].MinFaceWidth = Convert.ToInt32(xmlIn.GetAttribute("minFaceWidth"));
-                        cameras[6].MinFaceHeight = Convert.ToInt32(xmlIn.GetAttribute("minFaceHeight"));
-                        cameras[6].MaxFaceWidth = Convert.ToInt32(xmlIn.GetAttribute("maxFaceWidth"));
-                        cameras[6].MaxFaceHeight = Convert.ToInt32(xmlIn.GetAttribute("maxFaceHeight"));
-
-                        cameras[6].MinConfidenceDay = (float)double.Parse(xmlIn.GetAttribute("minConfidenceDay"), System.Globalization.CultureInfo.InvariantCulture);
-                        cameras[6].MinConfidenceNight = (float)double.Parse(xmlIn.GetAttribute("minConfidenceNight"), System.Globalization.CultureInfo.InvariantCulture);
-
-                        if (!string.IsNullOrEmpty(xmlIn.GetAttribute("gateID")))
-                            cameras[6].GateID = Convert.ToInt32(xmlIn.GetAttribute("gateID"));
-                        cameras[6].LaneID = Convert.ToInt32(xmlIn.GetAttribute("laneID"));
-                        cameras[6].LaneDirection = Convert.ToInt32(xmlIn.GetAttribute("laneDirection"));
-                        if (!string.IsNullOrEmpty(xmlIn.GetAttribute("laneLocation")))
-                        {
-                            cameras[6].LaneLocation = xmlIn.GetAttribute("laneLocation");
-                            cameras[6].LaneDescription = xmlIn.GetAttribute("laneDescription");
-                        }
-                        cameras[6].GPS = xmlIn.GetAttribute("gps");
-
-                        cameras[6].CaptureMode = Convert.ToInt32(xmlIn.GetAttribute("captureMode"));
-                        if (!string.IsNullOrEmpty(xmlIn.GetAttribute("captureInterval")))
-                            cameras[6].CaptureInterval = Convert.ToInt32(xmlIn.GetAttribute("captureInterval"));
-                        if (cameras[6].CaptureInterval < 200)
-                            cameras[6].CaptureInterval = 200;
-
-                        if (!string.IsNullOrEmpty(xmlIn.GetAttribute("ioDevice")))
-                            cameras[6].Input = Convert.ToInt32(xmlIn.GetAttribute("ioDevice"));
-                        if (!string.IsNullOrEmpty(xmlIn.GetAttribute("output")))
-                            cameras[6].Output = Convert.ToInt32(xmlIn.GetAttribute("output"));
-                        if (!string.IsNullOrEmpty(xmlIn.GetAttribute("tgtd")))
-                            cameras[6].TGTD = Convert.ToInt32(xmlIn.GetAttribute("tgtd"));
-
-                        if (!string.IsNullOrEmpty(xmlIn.GetAttribute("input")))
-                            cameras[6].Input = Convert.ToInt32(xmlIn.GetAttribute("input"));
-                        if (!string.IsNullOrEmpty(xmlIn.GetAttribute("tgcx")))
-                            cameras[6].TGCX = Convert.ToInt32(xmlIn.GetAttribute("tgcx"));
-                        if (!string.IsNullOrEmpty(xmlIn.GetAttribute("tgn")))
-                            cameras[6].TGN = Convert.ToInt32(xmlIn.GetAttribute("tgn"));
-
-                        if (!string.IsNullOrEmpty(xmlIn.GetAttribute("enableExternalANPRServer")))
-                            cameras[6].EnableExternalANPRServer = Convert.ToBoolean(xmlIn.GetAttribute("enableExternalANPRServer"));
-                        if (!string.IsNullOrEmpty(xmlIn.GetAttribute("externalANPRServerIP")))
-                            cameras[6].ExternalANPRServerIP = xmlIn.GetAttribute("externalANPRServerIP");
-                        if (!string.IsNullOrEmpty(xmlIn.GetAttribute("externalANPRServerPort")))
-                            cameras[6].ExternalANPRServerPort = Convert.ToInt32(xmlIn.GetAttribute("externalANPRServerPort"));
-
-                        if (!string.IsNullOrEmpty(xmlIn.GetAttribute("reportServerIP")))
-                            cameras[6].ReportServerIP = xmlIn.GetAttribute("reportServerIP");
-                        if (!string.IsNullOrEmpty(xmlIn.GetAttribute("reportServerPort")))
-                            cameras[6].ReportServerPort = Convert.ToInt32(xmlIn.GetAttribute("reportServerPort"));
-                        if (!string.IsNullOrEmpty(xmlIn.GetAttribute("reportServerPath")))
-                            cameras[6].ReportServerPath = xmlIn.GetAttribute("reportServerPath");
-
-                        if (!string.IsNullOrEmpty(xmlIn.GetAttribute("videoPath")))
-                            cameras[6].VideoPath = xmlIn.GetAttribute("videoPath");
-                        if (!string.IsNullOrEmpty(xmlIn.GetAttribute("videoPath2")))
-                            cameras[6].VideoPath2 = xmlIn.GetAttribute("videoPath2");
-
-                        // move to next node
-                        xmlIn.Read();
-                        if (xmlIn.NodeType == XmlNodeType.EndElement)
-                            xmlIn.Read();
-                    }
-                    #endregion
-
-                    #region check for Camera8 node
-                    if (xmlIn.Name == "Camera8")
-                    {
-                        if (!string.IsNullOrEmpty(xmlIn.GetAttribute("enable")))
-                            cameras[7].Enable = Convert.ToBoolean(xmlIn.GetAttribute("enable"));
-                        cameras[7].ID = Convert.ToInt32(xmlIn.GetAttribute("id"));
-                        cameras[7].Name = xmlIn.GetAttribute("name");
-                        cameras[7].VideoSource = xmlIn.GetAttribute("videoSource");
-                        cameras[7].Chanel = Convert.ToInt32(xmlIn.GetAttribute("chanel"));
-                        cameras[7].StreamIndex = Convert.ToInt32(xmlIn.GetAttribute("streamIndex"));
-                        cameras[7].Login = xmlIn.GetAttribute("login");
-                        cameras[7].Password = xmlIn.GetAttribute("password");
-                        cameras[7].CameraType = CameraTypes.GetType(xmlIn.GetAttribute("cameraType"));
-                        cameras[7].StreamType = StreamTypes.GetType(xmlIn.GetAttribute("streamType"));
-                        cameras[7].ProtocolType = ProtocolTypes.GetType(xmlIn.GetAttribute("protocolType"));
-                        cameras[7].Resolution = xmlIn.GetAttribute("resolution");
-                        cameras[7].Quality = xmlIn.GetAttribute("quality");
-                        cameras[7].FrameRate = Convert.ToInt32(xmlIn.GetAttribute("frameRate"));
-                        cameras[7].EnableDualStream = Convert.ToBoolean(xmlIn.GetAttribute("enableDualStream"));
-                        cameras[7].StreamType2 = StreamTypes.GetType(xmlIn.GetAttribute("streamType2"));
-
-                        cameras[7].FlipX = Convert.ToBoolean(xmlIn.GetAttribute("flipX"));
-                        cameras[7].FlipY = Convert.ToBoolean(xmlIn.GetAttribute("flipY"));
-                        cameras[7].Rotare90 = Convert.ToBoolean(xmlIn.GetAttribute("rotare90"));
-                        cameras[7].TextOverlay = xmlIn.GetAttribute("textOverlay");
-                        cameras[7].TextOverlayColor = System.Drawing.Color.FromName(xmlIn.GetAttribute("textOverlayColor"));
-                        cameras[7].TextOverlayLocation = (TextOverlayLocation)int.Parse(xmlIn.GetAttribute("textOverlayLocation"));
-                        cameras[7].TextOverlaySize = int.Parse(xmlIn.GetAttribute("textOverlaySize"));
-                        cameras[7].ShowOverlayFrameRate = Convert.ToBoolean(xmlIn.GetAttribute("showOverlayFrameRate"));
-                        cameras[7].DisplayRate = Convert.ToInt32(xmlIn.GetAttribute("displayRate"));
-                        if (!string.IsNullOrEmpty(xmlIn.GetAttribute("displayStream")))
-                            cameras[7].DisplayStream = Convert.ToInt32(xmlIn.GetAttribute("displayStream"));
-
-                        cameras[7].EnableMotionDetection = Convert.ToBoolean(xmlIn.GetAttribute("enableMotionDetection"));
-                        cameras[7].MotionDetectionInterval = Convert.ToInt32(xmlIn.GetAttribute("motionDetectionInterval"));
-                        if (cameras[7].MotionDetectionInterval < 100)
-                            cameras[7].MotionDetectionInterval = 100;
-                        cameras[7].MotionAlarmLevel = Convert.ToInt32(xmlIn.GetAttribute("motionAlarmLevel"));
-                        cameras[7].MotionRegions = xmlIn.GetAttribute("motionRegions");
-                        cameras[7].DisplayMotionRegion = Convert.ToBoolean(xmlIn.GetAttribute("displayMotionRegion"));
-
-                        cameras[7].UsingDeinterlaceFilter = Convert.ToBoolean(xmlIn.GetAttribute("usingDeinterlaceFilter"));
-                        cameras[7].DeinterlaceFilterName = xmlIn.GetAttribute("deinterlaceFilterName");
-                        cameras[7].UsingPlugins = Convert.ToInt32(xmlIn.GetAttribute("usingPlugins"));
-                        cameras[7].Description = xmlIn.GetAttribute("description");
-
-                        if (!string.IsNullOrEmpty(xmlIn.GetAttribute("motionPolygonPointString")))
-                            cameras[7].MotionPolygonPointString = xmlIn.GetAttribute("motionPolygonPointString");
-                        if (!string.IsNullOrEmpty(xmlIn.GetAttribute("motionPolygonColor")))
-                            cameras[7].MotionPolygonColor = System.Drawing.Color.FromName(xmlIn.GetAttribute("motionPolygonColor"));
-                        if (!string.IsNullOrEmpty(xmlIn.GetAttribute("displayMotionPolygon")))
-                            cameras[7].DisplayMotionPolygon = Convert.ToBoolean(xmlIn.GetAttribute("displayMotionPolygon"));
-
-                        cameras[7].LPRRegions = xmlIn.GetAttribute("lprRegions");
-                        if (!string.IsNullOrEmpty(xmlIn.GetAttribute("lprRegionColor")))
-                            cameras[7].LPRRegionColor = System.Drawing.Color.FromName(xmlIn.GetAttribute("lprRegionColor"));
-                        if (!string.IsNullOrEmpty(xmlIn.GetAttribute("displayLPRRegion")))
-                            cameras[7].DisplayLPRRegion = Convert.ToBoolean(xmlIn.GetAttribute("displayLPRRegion"));
-
-                        cameras[7].RecognitionRegions = xmlIn.GetAttribute("recognitionRegions");
-                        if (!string.IsNullOrEmpty(xmlIn.GetAttribute("recognitionRegionColor")))
-                            cameras[7].RecognitionRegionColor = System.Drawing.Color.FromName(xmlIn.GetAttribute("recognitionRegionColor"));
-                        if (!string.IsNullOrEmpty(xmlIn.GetAttribute("displayRecognitionRegion")))
-                            cameras[7].DisplayRecognitionRegion = Convert.ToBoolean(xmlIn.GetAttribute("displayRecognitionRegion"));
-
-                        cameras[7].MinPlateWidth = Convert.ToInt32(xmlIn.GetAttribute("minPlateWidth"));
-                        cameras[7].MinPlateHeight = Convert.ToInt32(xmlIn.GetAttribute("minPlateHeight"));
-                        cameras[7].MaxPlateWidth = Convert.ToInt32(xmlIn.GetAttribute("maxPlateWidth"));
-                        cameras[7].MaxPlateHeight = Convert.ToInt32(xmlIn.GetAttribute("maxPlateHeight"));
-
-                        cameras[7].MinFaceWidth = Convert.ToInt32(xmlIn.GetAttribute("minFaceWidth"));
-                        cameras[7].MinFaceHeight = Convert.ToInt32(xmlIn.GetAttribute("minFaceHeight"));
-                        cameras[7].MaxFaceWidth = Convert.ToInt32(xmlIn.GetAttribute("maxFaceWidth"));
-                        cameras[7].MaxFaceHeight = Convert.ToInt32(xmlIn.GetAttribute("maxFaceHeight"));
-
-                        cameras[7].MinConfidenceDay = (float)double.Parse(xmlIn.GetAttribute("minConfidenceDay"), System.Globalization.CultureInfo.InvariantCulture);
-                        cameras[7].MinConfidenceNight = (float)double.Parse(xmlIn.GetAttribute("minConfidenceNight"), System.Globalization.CultureInfo.InvariantCulture);
-
-                        if (!string.IsNullOrEmpty(xmlIn.GetAttribute("gateID")))
-                            cameras[7].GateID = Convert.ToInt32(xmlIn.GetAttribute("gateID"));
-                        cameras[7].LaneID = Convert.ToInt32(xmlIn.GetAttribute("laneID"));
-                        cameras[7].LaneDirection = Convert.ToInt32(xmlIn.GetAttribute("laneDirection"));
-                        if (!string.IsNullOrEmpty(xmlIn.GetAttribute("laneLocation")))
-                        {
-                            cameras[7].LaneLocation = xmlIn.GetAttribute("laneLocation");
-                            cameras[7].LaneDescription = xmlIn.GetAttribute("laneDescription");
-                        }
-                        cameras[7].GPS = xmlIn.GetAttribute("gps");
-
-                        cameras[7].CaptureMode = Convert.ToInt32(xmlIn.GetAttribute("captureMode"));
-                        if (!string.IsNullOrEmpty(xmlIn.GetAttribute("captureInterval")))
-                            cameras[7].CaptureInterval = Convert.ToInt32(xmlIn.GetAttribute("captureInterval"));
-                        if (cameras[7].CaptureInterval < 200)
-                            cameras[7].CaptureInterval = 200;
-
-                        if (!string.IsNullOrEmpty(xmlIn.GetAttribute("ioDevice")))
-                            cameras[7].Input = Convert.ToInt32(xmlIn.GetAttribute("ioDevice"));
-                        if (!string.IsNullOrEmpty(xmlIn.GetAttribute("output")))
-                            cameras[7].Output = Convert.ToInt32(xmlIn.GetAttribute("output"));
-                        if (!string.IsNullOrEmpty(xmlIn.GetAttribute("tgtd")))
-                            cameras[7].TGTD = Convert.ToInt32(xmlIn.GetAttribute("tgtd"));
-
-                        if (!string.IsNullOrEmpty(xmlIn.GetAttribute("input")))
-                            cameras[7].Input = Convert.ToInt32(xmlIn.GetAttribute("input"));
-                        if (!string.IsNullOrEmpty(xmlIn.GetAttribute("tgcx")))
-                            cameras[7].TGCX = Convert.ToInt32(xmlIn.GetAttribute("tgcx"));
-                        if (!string.IsNullOrEmpty(xmlIn.GetAttribute("tgn")))
-                            cameras[7].TGN = Convert.ToInt32(xmlIn.GetAttribute("tgn"));
-
-                        if (!string.IsNullOrEmpty(xmlIn.GetAttribute("enableExternalANPRServer")))
-                            cameras[7].EnableExternalANPRServer = Convert.ToBoolean(xmlIn.GetAttribute("enableExternalANPRServer"));
-                        if (!string.IsNullOrEmpty(xmlIn.GetAttribute("externalANPRServerIP")))
-                            cameras[7].ExternalANPRServerIP = xmlIn.GetAttribute("externalANPRServerIP");
-                        if (!string.IsNullOrEmpty(xmlIn.GetAttribute("externalANPRServerPort")))
-                            cameras[7].ExternalANPRServerPort = Convert.ToInt32(xmlIn.GetAttribute("externalANPRServerPort"));
-
-                        if (!string.IsNullOrEmpty(xmlIn.GetAttribute("reportServerIP")))
-                            cameras[7].ReportServerIP = xmlIn.GetAttribute("reportServerIP");
-                        if (!string.IsNullOrEmpty(xmlIn.GetAttribute("reportServerPort")))
-                            cameras[7].ReportServerPort = Convert.ToInt32(xmlIn.GetAttribute("reportServerPort"));
-                        if (!string.IsNullOrEmpty(xmlIn.GetAttribute("reportServerPath")))
-                            cameras[7].ReportServerPath = xmlIn.GetAttribute("reportServerPath");
-
-                        if (!string.IsNullOrEmpty(xmlIn.GetAttribute("videoPath")))
-                            cameras[7].VideoPath = xmlIn.GetAttribute("videoPath");
-                        if (!string.IsNullOrEmpty(xmlIn.GetAttribute("videoPath2")))
-                            cameras[7].VideoPath2 = xmlIn.GetAttribute("videoPath2");
-
-                        // move to next node
-                        xmlIn.Read();
-                        if (xmlIn.NodeType == XmlNodeType.EndElement)
-                            xmlIn.Read();
-                    }
-                    #endregion
-
-                    #region check for Camera9 node
-                    if (xmlIn.Name == "Camera9")
-                    {
-                        if (!string.IsNullOrEmpty(xmlIn.GetAttribute("enable")))
-                            cameras[8].Enable = Convert.ToBoolean(xmlIn.GetAttribute("enable"));
-                        cameras[8].ID = Convert.ToInt32(xmlIn.GetAttribute("id"));
-                        cameras[8].Name = xmlIn.GetAttribute("name");
-                        cameras[8].VideoSource = xmlIn.GetAttribute("videoSource");
-                        cameras[8].Chanel = Convert.ToInt32(xmlIn.GetAttribute("chanel"));
-                        cameras[8].StreamIndex = Convert.ToInt32(xmlIn.GetAttribute("streamIndex"));
-                        cameras[8].Login = xmlIn.GetAttribute("login");
-                        cameras[8].Password = xmlIn.GetAttribute("password");
-                        cameras[8].CameraType = CameraTypes.GetType(xmlIn.GetAttribute("cameraType"));
-                        cameras[8].StreamType = StreamTypes.GetType(xmlIn.GetAttribute("streamType"));
-                        cameras[8].ProtocolType = ProtocolTypes.GetType(xmlIn.GetAttribute("protocolType"));
-                        cameras[8].Resolution = xmlIn.GetAttribute("resolution");
-                        cameras[8].Quality = xmlIn.GetAttribute("quality");
-                        cameras[8].FrameRate = Convert.ToInt32(xmlIn.GetAttribute("frameRate"));
-                        cameras[8].EnableDualStream = Convert.ToBoolean(xmlIn.GetAttribute("enableDualStream"));
-                        cameras[8].StreamType2 = StreamTypes.GetType(xmlIn.GetAttribute("streamType2"));
-
-                        cameras[8].FlipX = Convert.ToBoolean(xmlIn.GetAttribute("flipX"));
-                        cameras[8].FlipY = Convert.ToBoolean(xmlIn.GetAttribute("flipY"));
-                        cameras[8].Rotare90 = Convert.ToBoolean(xmlIn.GetAttribute("rotare90"));
-                        cameras[8].TextOverlay = xmlIn.GetAttribute("textOverlay");
-                        cameras[8].TextOverlayColor = System.Drawing.Color.FromName(xmlIn.GetAttribute("textOverlayColor"));
-                        cameras[8].TextOverlayLocation = (TextOverlayLocation)int.Parse(xmlIn.GetAttribute("textOverlayLocation"));
-                        cameras[8].TextOverlaySize = int.Parse(xmlIn.GetAttribute("textOverlaySize"));
-                        cameras[8].ShowOverlayFrameRate = Convert.ToBoolean(xmlIn.GetAttribute("showOverlayFrameRate"));
-                        cameras[8].DisplayRate = Convert.ToInt32(xmlIn.GetAttribute("displayRate"));
-                        if (!string.IsNullOrEmpty(xmlIn.GetAttribute("displayStream")))
-                            cameras[8].DisplayStream = Convert.ToInt32(xmlIn.GetAttribute("displayStream"));
-
-                        cameras[8].EnableMotionDetection = Convert.ToBoolean(xmlIn.GetAttribute("enableMotionDetection"));
-                        cameras[8].MotionDetectionInterval = Convert.ToInt32(xmlIn.GetAttribute("motionDetectionInterval"));
-                        if (cameras[8].MotionDetectionInterval < 100)
-                            cameras[8].MotionDetectionInterval = 100;
-                        cameras[8].MotionAlarmLevel = Convert.ToInt32(xmlIn.GetAttribute("motionAlarmLevel"));
-                        cameras[8].MotionRegions = xmlIn.GetAttribute("motionRegions");
-                        cameras[8].DisplayMotionRegion = Convert.ToBoolean(xmlIn.GetAttribute("displayMotionRegion"));
-
-                        cameras[8].UsingDeinterlaceFilter = Convert.ToBoolean(xmlIn.GetAttribute("usingDeinterlaceFilter"));
-                        cameras[8].DeinterlaceFilterName = xmlIn.GetAttribute("deinterlaceFilterName");
-                        cameras[8].UsingPlugins = Convert.ToInt32(xmlIn.GetAttribute("usingPlugins"));
-                        cameras[8].Description = xmlIn.GetAttribute("description");
-
-                        if (!string.IsNullOrEmpty(xmlIn.GetAttribute("motionPolygonPointString")))
-                            cameras[8].MotionPolygonPointString = xmlIn.GetAttribute("motionPolygonPointString");
-                        if (!string.IsNullOrEmpty(xmlIn.GetAttribute("motionPolygonColor")))
-                            cameras[8].MotionPolygonColor = System.Drawing.Color.FromName(xmlIn.GetAttribute("motionPolygonColor"));
-                        if (!string.IsNullOrEmpty(xmlIn.GetAttribute("displayMotionPolygon")))
-                            cameras[8].DisplayMotionPolygon = Convert.ToBoolean(xmlIn.GetAttribute("displayMotionPolygon"));
-
-                        cameras[8].LPRRegions = xmlIn.GetAttribute("lprRegions");
-                        if (!string.IsNullOrEmpty(xmlIn.GetAttribute("lprRegionColor")))
-                            cameras[8].LPRRegionColor = System.Drawing.Color.FromName(xmlIn.GetAttribute("lprRegionColor"));
-                        if (!string.IsNullOrEmpty(xmlIn.GetAttribute("displayLPRRegion")))
-                            cameras[8].DisplayLPRRegion = Convert.ToBoolean(xmlIn.GetAttribute("displayLPRRegion"));
-
-                        cameras[8].RecognitionRegions = xmlIn.GetAttribute("recognitionRegions");
-                        if (!string.IsNullOrEmpty(xmlIn.GetAttribute("recognitionRegionColor")))
-                            cameras[8].RecognitionRegionColor = System.Drawing.Color.FromName(xmlIn.GetAttribute("recognitionRegionColor"));
-                        if (!string.IsNullOrEmpty(xmlIn.GetAttribute("displayRecognitionRegion")))
-                            cameras[8].DisplayRecognitionRegion = Convert.ToBoolean(xmlIn.GetAttribute("displayRecognitionRegion"));
-
-                        cameras[8].MinPlateWidth = Convert.ToInt32(xmlIn.GetAttribute("minPlateWidth"));
-                        cameras[8].MinPlateHeight = Convert.ToInt32(xmlIn.GetAttribute("minPlateHeight"));
-                        cameras[8].MaxPlateWidth = Convert.ToInt32(xmlIn.GetAttribute("maxPlateWidth"));
-                        cameras[8].MaxPlateHeight = Convert.ToInt32(xmlIn.GetAttribute("maxPlateHeight"));
-
-                        cameras[8].MinFaceWidth = Convert.ToInt32(xmlIn.GetAttribute("minFaceWidth"));
-                        cameras[8].MinFaceHeight = Convert.ToInt32(xmlIn.GetAttribute("minFaceHeight"));
-                        cameras[8].MaxFaceWidth = Convert.ToInt32(xmlIn.GetAttribute("maxFaceWidth"));
-                        cameras[8].MaxFaceHeight = Convert.ToInt32(xmlIn.GetAttribute("maxFaceHeight"));
-
-                        cameras[8].MinConfidenceDay = (float)double.Parse(xmlIn.GetAttribute("minConfidenceDay"), System.Globalization.CultureInfo.InvariantCulture);
-                        cameras[8].MinConfidenceNight = (float)double.Parse(xmlIn.GetAttribute("minConfidenceNight"), System.Globalization.CultureInfo.InvariantCulture);
-
-                        if (!string.IsNullOrEmpty(xmlIn.GetAttribute("gateID")))
-                            cameras[8].GateID = Convert.ToInt32(xmlIn.GetAttribute("gateID"));
-                        cameras[8].LaneID = Convert.ToInt32(xmlIn.GetAttribute("laneID"));
-                        cameras[8].LaneDirection = Convert.ToInt32(xmlIn.GetAttribute("laneDirection"));
-                        if (!string.IsNullOrEmpty(xmlIn.GetAttribute("laneLocation")))
-                        {
-                            cameras[8].LaneLocation = xmlIn.GetAttribute("laneLocation");
-                            cameras[8].LaneDescription = xmlIn.GetAttribute("laneDescription");
-                        }
-                        cameras[8].GPS = xmlIn.GetAttribute("gps");
-
-                        cameras[8].CaptureMode = Convert.ToInt32(xmlIn.GetAttribute("captureMode"));
-                        if (!string.IsNullOrEmpty(xmlIn.GetAttribute("captureInterval")))
-                            cameras[8].CaptureInterval = Convert.ToInt32(xmlIn.GetAttribute("captureInterval"));
-                        if (cameras[8].CaptureInterval < 200)
-                            cameras[8].CaptureInterval = 200;
-
-                        if (!string.IsNullOrEmpty(xmlIn.GetAttribute("ioDevice")))
-                            cameras[8].Input = Convert.ToInt32(xmlIn.GetAttribute("ioDevice"));
-                        if (!string.IsNullOrEmpty(xmlIn.GetAttribute("output")))
-                            cameras[8].Output = Convert.ToInt32(xmlIn.GetAttribute("output"));
-                        if (!string.IsNullOrEmpty(xmlIn.GetAttribute("tgtd")))
-                            cameras[8].TGTD = Convert.ToInt32(xmlIn.GetAttribute("tgtd"));
-
-                        if (!string.IsNullOrEmpty(xmlIn.GetAttribute("input")))
-                            cameras[8].Input = Convert.ToInt32(xmlIn.GetAttribute("input"));
-                        if (!string.IsNullOrEmpty(xmlIn.GetAttribute("tgcx")))
-                            cameras[8].TGCX = Convert.ToInt32(xmlIn.GetAttribute("tgcx"));
-                        if (!string.IsNullOrEmpty(xmlIn.GetAttribute("tgn")))
-                            cameras[8].TGN = Convert.ToInt32(xmlIn.GetAttribute("tgn"));
-
-                        if (!string.IsNullOrEmpty(xmlIn.GetAttribute("enableExternalANPRServer")))
-                            cameras[8].EnableExternalANPRServer = Convert.ToBoolean(xmlIn.GetAttribute("enableExternalANPRServer"));
-                        if (!string.IsNullOrEmpty(xmlIn.GetAttribute("externalANPRServerIP")))
-                            cameras[8].ExternalANPRServerIP = xmlIn.GetAttribute("externalANPRServerIP");
-                        if (!string.IsNullOrEmpty(xmlIn.GetAttribute("externalANPRServerPort")))
-                            cameras[8].ExternalANPRServerPort = Convert.ToInt32(xmlIn.GetAttribute("externalANPRServerPort"));
-
-                        if (!string.IsNullOrEmpty(xmlIn.GetAttribute("reportServerIP")))
-                            cameras[8].ReportServerIP = xmlIn.GetAttribute("reportServerIP");
-                        if (!string.IsNullOrEmpty(xmlIn.GetAttribute("reportServerPort")))
-                            cameras[8].ReportServerPort = Convert.ToInt32(xmlIn.GetAttribute("reportServerPort"));
-                        if (!string.IsNullOrEmpty(xmlIn.GetAttribute("reportServerPath")))
-                            cameras[8].ReportServerPath = xmlIn.GetAttribute("reportServerPath");
-
-                        if (!string.IsNullOrEmpty(xmlIn.GetAttribute("videoPath")))
-                            cameras[8].VideoPath = xmlIn.GetAttribute("videoPath");
-                        if (!string.IsNullOrEmpty(xmlIn.GetAttribute("videoPath2")))
-                            cameras[8].VideoPath2 = xmlIn.GetAttribute("videoPath2");
-
-                        // move to next node
-                        xmlIn.Read();
-                        if (xmlIn.NodeType == XmlNodeType.EndElement)
-                            xmlIn.Read();
-                    }
-                    #endregion
-
-                    #region check for Camera10 node
-                    if (xmlIn.Name == "Camera10")
-                    {
-                        if (!string.IsNullOrEmpty(xmlIn.GetAttribute("enable")))
-                            cameras[9].Enable = Convert.ToBoolean(xmlIn.GetAttribute("enable"));
-                        cameras[9].ID = Convert.ToInt32(xmlIn.GetAttribute("id"));
-                        cameras[9].Name = xmlIn.GetAttribute("name");
-                        cameras[9].VideoSource = xmlIn.GetAttribute("videoSource");
-                        cameras[9].Chanel = Convert.ToInt32(xmlIn.GetAttribute("chanel"));
-                        cameras[9].StreamIndex = Convert.ToInt32(xmlIn.GetAttribute("streamIndex"));
-                        cameras[9].Login = xmlIn.GetAttribute("login");
-                        cameras[9].Password = xmlIn.GetAttribute("password");
-                        cameras[9].CameraType = CameraTypes.GetType(xmlIn.GetAttribute("cameraType"));
-                        cameras[9].StreamType = StreamTypes.GetType(xmlIn.GetAttribute("streamType"));
-                        cameras[9].ProtocolType = ProtocolTypes.GetType(xmlIn.GetAttribute("protocolType"));
-                        cameras[9].Resolution = xmlIn.GetAttribute("resolution");
-                        cameras[9].Quality = xmlIn.GetAttribute("quality");
-                        cameras[9].FrameRate = Convert.ToInt32(xmlIn.GetAttribute("frameRate"));
-                        cameras[9].EnableDualStream = Convert.ToBoolean(xmlIn.GetAttribute("enableDualStream"));
-                        cameras[9].StreamType2 = StreamTypes.GetType(xmlIn.GetAttribute("streamType2"));
-
-                        cameras[9].FlipX = Convert.ToBoolean(xmlIn.GetAttribute("flipX"));
-                        cameras[9].FlipY = Convert.ToBoolean(xmlIn.GetAttribute("flipY"));
-                        cameras[9].Rotare90 = Convert.ToBoolean(xmlIn.GetAttribute("rotare90"));
-                        cameras[9].TextOverlay = xmlIn.GetAttribute("textOverlay");
-                        cameras[9].TextOverlayColor = System.Drawing.Color.FromName(xmlIn.GetAttribute("textOverlayColor"));
-                        cameras[9].TextOverlayLocation = (TextOverlayLocation)int.Parse(xmlIn.GetAttribute("textOverlayLocation"));
-                        cameras[9].TextOverlaySize = int.Parse(xmlIn.GetAttribute("textOverlaySize"));
-                        cameras[9].ShowOverlayFrameRate = Convert.ToBoolean(xmlIn.GetAttribute("showOverlayFrameRate"));
-                        cameras[9].DisplayRate = Convert.ToInt32(xmlIn.GetAttribute("displayRate"));
-                        if (!string.IsNullOrEmpty(xmlIn.GetAttribute("displayStream")))
-                            cameras[9].DisplayStream = Convert.ToInt32(xmlIn.GetAttribute("displayStream"));
-
-                        cameras[9].EnableMotionDetection = Convert.ToBoolean(xmlIn.GetAttribute("enableMotionDetection"));
-                        cameras[9].MotionDetectionInterval = Convert.ToInt32(xmlIn.GetAttribute("motionDetectionInterval"));
-                        if (cameras[9].MotionDetectionInterval < 100)
-                            cameras[9].MotionDetectionInterval = 100;
-                        cameras[9].MotionAlarmLevel = Convert.ToInt32(xmlIn.GetAttribute("motionAlarmLevel"));
-                        cameras[9].MotionRegions = xmlIn.GetAttribute("motionRegions");
-                        cameras[9].DisplayMotionRegion = Convert.ToBoolean(xmlIn.GetAttribute("displayMotionRegion"));
-
-                        cameras[9].UsingDeinterlaceFilter = Convert.ToBoolean(xmlIn.GetAttribute("usingDeinterlaceFilter"));
-                        cameras[9].DeinterlaceFilterName = xmlIn.GetAttribute("deinterlaceFilterName");
-                        cameras[9].UsingPlugins = Convert.ToInt32(xmlIn.GetAttribute("usingPlugins"));
-                        cameras[9].Description = xmlIn.GetAttribute("description");
-
-                        if (!string.IsNullOrEmpty(xmlIn.GetAttribute("motionPolygonPointString")))
-                            cameras[9].MotionPolygonPointString = xmlIn.GetAttribute("motionPolygonPointString");
-                        if (!string.IsNullOrEmpty(xmlIn.GetAttribute("motionPolygonColor")))
-                            cameras[9].MotionPolygonColor = System.Drawing.Color.FromName(xmlIn.GetAttribute("motionPolygonColor"));
-                        if (!string.IsNullOrEmpty(xmlIn.GetAttribute("displayMotionPolygon")))
-                            cameras[9].DisplayMotionPolygon = Convert.ToBoolean(xmlIn.GetAttribute("displayMotionPolygon"));
-
-                        cameras[9].LPRRegions = xmlIn.GetAttribute("lprRegions");
-                        if (!string.IsNullOrEmpty(xmlIn.GetAttribute("lprRegionColor")))
-                            cameras[9].LPRRegionColor = System.Drawing.Color.FromName(xmlIn.GetAttribute("lprRegionColor"));
-                        if (!string.IsNullOrEmpty(xmlIn.GetAttribute("displayLPRRegion")))
-                            cameras[9].DisplayLPRRegion = Convert.ToBoolean(xmlIn.GetAttribute("displayLPRRegion"));
-
-                        cameras[9].RecognitionRegions = xmlIn.GetAttribute("recognitionRegions");
-                        if (!string.IsNullOrEmpty(xmlIn.GetAttribute("recognitionRegionColor")))
-                            cameras[9].RecognitionRegionColor = System.Drawing.Color.FromName(xmlIn.GetAttribute("recognitionRegionColor"));
-                        if (!string.IsNullOrEmpty(xmlIn.GetAttribute("displayRecognitionRegion")))
-                            cameras[9].DisplayRecognitionRegion = Convert.ToBoolean(xmlIn.GetAttribute("displayRecognitionRegion"));
-
-                        cameras[9].MinPlateWidth = Convert.ToInt32(xmlIn.GetAttribute("minPlateWidth"));
-                        cameras[9].MinPlateHeight = Convert.ToInt32(xmlIn.GetAttribute("minPlateHeight"));
-                        cameras[9].MaxPlateWidth = Convert.ToInt32(xmlIn.GetAttribute("maxPlateWidth"));
-                        cameras[9].MaxPlateHeight = Convert.ToInt32(xmlIn.GetAttribute("maxPlateHeight"));
-
-                        cameras[9].MinFaceWidth = Convert.ToInt32(xmlIn.GetAttribute("minFaceWidth"));
-                        cameras[9].MinFaceHeight = Convert.ToInt32(xmlIn.GetAttribute("minFaceHeight"));
-                        cameras[9].MaxFaceWidth = Convert.ToInt32(xmlIn.GetAttribute("maxFaceWidth"));
-                        cameras[9].MaxFaceHeight = Convert.ToInt32(xmlIn.GetAttribute("maxFaceHeight"));
-
-                        cameras[9].MinConfidenceDay = (float)double.Parse(xmlIn.GetAttribute("minConfidenceDay"), System.Globalization.CultureInfo.InvariantCulture);
-                        cameras[9].MinConfidenceNight = (float)double.Parse(xmlIn.GetAttribute("minConfidenceNight"), System.Globalization.CultureInfo.InvariantCulture);
-
-                        if (!string.IsNullOrEmpty(xmlIn.GetAttribute("gateID")))
-                            cameras[9].GateID = Convert.ToInt32(xmlIn.GetAttribute("gateID"));
-                        cameras[9].LaneID = Convert.ToInt32(xmlIn.GetAttribute("laneID"));
-                        cameras[9].LaneDirection = Convert.ToInt32(xmlIn.GetAttribute("laneDirection"));
-                        if (!string.IsNullOrEmpty(xmlIn.GetAttribute("laneLocation")))
-                        {
-                            cameras[9].LaneLocation = xmlIn.GetAttribute("laneLocation");
-                            cameras[9].LaneDescription = xmlIn.GetAttribute("laneDescription");
-                        }
-                        cameras[9].GPS = xmlIn.GetAttribute("gps");
-
-                        cameras[9].CaptureMode = Convert.ToInt32(xmlIn.GetAttribute("captureMode"));
-                        if (!string.IsNullOrEmpty(xmlIn.GetAttribute("captureInterval")))
-                            cameras[9].CaptureInterval = Convert.ToInt32(xmlIn.GetAttribute("captureInterval"));
-                        if (cameras[9].CaptureInterval < 200)
-                            cameras[9].CaptureInterval = 200;
-
-                        if (!string.IsNullOrEmpty(xmlIn.GetAttribute("ioDevice")))
-                            cameras[9].Input = Convert.ToInt32(xmlIn.GetAttribute("ioDevice"));
-                        if (!string.IsNullOrEmpty(xmlIn.GetAttribute("output")))
-                            cameras[9].Output = Convert.ToInt32(xmlIn.GetAttribute("output"));
-                        if (!string.IsNullOrEmpty(xmlIn.GetAttribute("tgtd")))
-                            cameras[9].TGTD = Convert.ToInt32(xmlIn.GetAttribute("tgtd"));
-
-                        if (!string.IsNullOrEmpty(xmlIn.GetAttribute("input")))
-                            cameras[9].Input = Convert.ToInt32(xmlIn.GetAttribute("input"));
-                        if (!string.IsNullOrEmpty(xmlIn.GetAttribute("tgcx")))
-                            cameras[9].TGCX = Convert.ToInt32(xmlIn.GetAttribute("tgcx"));
-                        if (!string.IsNullOrEmpty(xmlIn.GetAttribute("tgn")))
-                            cameras[9].TGN = Convert.ToInt32(xmlIn.GetAttribute("tgn"));
-
-                        if (!string.IsNullOrEmpty(xmlIn.GetAttribute("enableExternalANPRServer")))
-                            cameras[9].EnableExternalANPRServer = Convert.ToBoolean(xmlIn.GetAttribute("enableExternalANPRServer"));
-                        if (!string.IsNullOrEmpty(xmlIn.GetAttribute("externalANPRServerIP")))
-                            cameras[9].ExternalANPRServerIP = xmlIn.GetAttribute("externalANPRServerIP");
-                        if (!string.IsNullOrEmpty(xmlIn.GetAttribute("externalANPRServerPort")))
-                            cameras[9].ExternalANPRServerPort = Convert.ToInt32(xmlIn.GetAttribute("externalANPRServerPort"));
-
-                        if (!string.IsNullOrEmpty(xmlIn.GetAttribute("reportServerIP")))
-                            cameras[9].ReportServerIP = xmlIn.GetAttribute("reportServerIP");
-                        if (!string.IsNullOrEmpty(xmlIn.GetAttribute("reportServerPort")))
-                            cameras[9].ReportServerPort = Convert.ToInt32(xmlIn.GetAttribute("reportServerPort"));
-                        if (!string.IsNullOrEmpty(xmlIn.GetAttribute("reportServerPath")))
-                            cameras[9].ReportServerPath = xmlIn.GetAttribute("reportServerPath");
-
-                        if (!string.IsNullOrEmpty(xmlIn.GetAttribute("videoPath")))
-                            cameras[9].VideoPath = xmlIn.GetAttribute("videoPath");
-                        if (!string.IsNullOrEmpty(xmlIn.GetAttribute("videoPath2")))
-                            cameras[9].VideoPath2 = xmlIn.GetAttribute("videoPath2");
-
-                        // move to next node
-                        xmlIn.Read();
-                        if (xmlIn.NodeType == XmlNodeType.EndElement)
-                            xmlIn.Read();
-                    }
-                    #endregion
-
-                    #region io device 1
-                    if (xmlIn.Name == "IODevice1")
-                    {
-                        ioDevices[0].Enable = Convert.ToBoolean(xmlIn.GetAttribute("enable"));
-                        ioDevices[0].ID = Convert.ToInt32(xmlIn.GetAttribute("id"));
-                        ioDevices[0].Name = xmlIn.GetAttribute("name");
-                        ioDevices[0].DeviceID = Convert.ToInt32(xmlIn.GetAttribute("deviceID"));
-                        ioDevices[0].DeviceType = Convert.ToInt32(xmlIn.GetAttribute("deviceType"));
-                        ioDevices[0].DeviceModel = xmlIn.GetAttribute("deviceModel");
-                        ioDevices[0].CommType = (int)CommunicationTypes.GetType(xmlIn.GetAttribute("commType"));
-                        ioDevices[0].ComPort = xmlIn.GetAttribute("comPort");
-                        ioDevices[0].BaudRate = Convert.ToInt32(xmlIn.GetAttribute("baudRate"));
-                        ioDevices[0].NormalState = Convert.ToInt32(xmlIn.GetAttribute("ioNormalState"));
-                        ioDevices[0].Description = xmlIn.GetAttribute("description");
-
-                        // move to next node
-                        xmlIn.Read();
-                        if (xmlIn.NodeType == XmlNodeType.EndElement)
-                            xmlIn.Read();
-                    }
-                    #endregion
-
-                    #region io device 2
-                    if (xmlIn.Name == "IODevice2")
-                    {
-                        ioDevices[1].Enable = Convert.ToBoolean(xmlIn.GetAttribute("enable"));
-                        ioDevices[1].ID = Convert.ToInt32(xmlIn.GetAttribute("id"));
-                        ioDevices[1].Name = xmlIn.GetAttribute("name");
-                        ioDevices[1].DeviceID = Convert.ToInt32(xmlIn.GetAttribute("deviceID"));
-                        ioDevices[1].DeviceType = Convert.ToInt32(xmlIn.GetAttribute("deviceType"));
-                        ioDevices[1].DeviceModel = xmlIn.GetAttribute("deviceModel");
-                        ioDevices[1].CommType = (int)CommunicationTypes.GetType(xmlIn.GetAttribute("commType"));
-                        ioDevices[1].ComPort = xmlIn.GetAttribute("comPort");
-                        ioDevices[1].BaudRate = Convert.ToInt32(xmlIn.GetAttribute("baudRate"));
-                        ioDevices[1].NormalState = Convert.ToInt32(xmlIn.GetAttribute("ioNormalState"));
-                        ioDevices[1].Description = xmlIn.GetAttribute("description");
-
-                        // move to next node
-                        xmlIn.Read();
-                        if (xmlIn.NodeType == XmlNodeType.EndElement)
-                            xmlIn.Read();
-                    }
-                    #endregion
-
-                    #region io device 3
-                    if (xmlIn.Name == "IODevice3")
-                    {
-                        ioDevices[2].Enable = Convert.ToBoolean(xmlIn.GetAttribute("enable"));
-                        ioDevices[2].ID = Convert.ToInt32(xmlIn.GetAttribute("id"));
-                        ioDevices[2].Name = xmlIn.GetAttribute("name");
-                        ioDevices[2].DeviceID = Convert.ToInt32(xmlIn.GetAttribute("deviceID"));
-                        ioDevices[2].DeviceType = Convert.ToInt32(xmlIn.GetAttribute("deviceType"));
-                        ioDevices[2].DeviceModel = xmlIn.GetAttribute("deviceModel");
-                        ioDevices[2].CommType = (int)CommunicationTypes.GetType(xmlIn.GetAttribute("commType"));
-                        ioDevices[2].ComPort = xmlIn.GetAttribute("comPort");
-                        ioDevices[2].BaudRate = Convert.ToInt32(xmlIn.GetAttribute("baudRate"));
-                        ioDevices[2].NormalState = Convert.ToInt32(xmlIn.GetAttribute("ioNormalState"));
-                        ioDevices[2].Description = xmlIn.GetAttribute("description");
-
-                        // move to next node
-                        xmlIn.Read();
-                        if (xmlIn.NodeType == XmlNodeType.EndElement)
-                            xmlIn.Read();
-                    }
-                    #endregion
-
-                    #region io device 4
-                    if (xmlIn.Name == "IODevice4")
-                    {
-                        ioDevices[3].Enable = Convert.ToBoolean(xmlIn.GetAttribute("enable"));
-                        ioDevices[3].ID = Convert.ToInt32(xmlIn.GetAttribute("id"));
-                        ioDevices[3].Name = xmlIn.GetAttribute("name");
-                        ioDevices[3].DeviceID = Convert.ToInt32(xmlIn.GetAttribute("deviceID"));
-                        ioDevices[3].DeviceType = Convert.ToInt32(xmlIn.GetAttribute("deviceType"));
-                        ioDevices[3].DeviceModel = xmlIn.GetAttribute("deviceModel");
-                        ioDevices[3].CommType = (int)CommunicationTypes.GetType(xmlIn.GetAttribute("commType"));
-                        ioDevices[3].ComPort = xmlIn.GetAttribute("comPort");
-                        ioDevices[3].BaudRate = Convert.ToInt32(xmlIn.GetAttribute("baudRate"));
-                        ioDevices[3].NormalState = Convert.ToInt32(xmlIn.GetAttribute("ioNormalState"));
-                        ioDevices[3].Description = xmlIn.GetAttribute("description");
-
-                        // move to next node
-                        xmlIn.Read();
-                        if (xmlIn.NodeType == XmlNodeType.EndElement)
-                            xmlIn.Read();
-                    }
-                    #endregion
-
-                    #region io device 5
-                    if (xmlIn.Name == "IODevice5")
-                    {
-                        ioDevices[4].Enable = Convert.ToBoolean(xmlIn.GetAttribute("enable"));
-                        ioDevices[4].ID = Convert.ToInt32(xmlIn.GetAttribute("id"));
-                        ioDevices[4].Name = xmlIn.GetAttribute("name");
-                        ioDevices[4].DeviceID = Convert.ToInt32(xmlIn.GetAttribute("deviceID"));
-                        ioDevices[4].DeviceType = Convert.ToInt32(xmlIn.GetAttribute("deviceType"));
-                        ioDevices[4].DeviceModel = xmlIn.GetAttribute("deviceModel");
-                        ioDevices[4].CommType = (int)CommunicationTypes.GetType(xmlIn.GetAttribute("commType"));
-                        ioDevices[4].ComPort = xmlIn.GetAttribute("comPort");
-                        ioDevices[4].BaudRate = Convert.ToInt32(xmlIn.GetAttribute("baudRate"));
-                        ioDevices[4].NormalState = Convert.ToInt32(xmlIn.GetAttribute("ioNormalState"));
-                        ioDevices[4].Description = xmlIn.GetAttribute("description");
-
-                        // move to next node
-                        xmlIn.Read();
-                        if (xmlIn.NodeType == XmlNodeType.EndElement)
-                            xmlIn.Read();
-                    }
-                    #endregion
-
-                    #region io device 6
-                    if (xmlIn.Name == "IODevice6")
-                    {
-                        ioDevices[5].Enable = Convert.ToBoolean(xmlIn.GetAttribute("enable"));
-                        ioDevices[5].ID = Convert.ToInt32(xmlIn.GetAttribute("id"));
-                        ioDevices[5].Name = xmlIn.GetAttribute("name");
-                        ioDevices[5].DeviceID = Convert.ToInt32(xmlIn.GetAttribute("deviceID"));
-                        ioDevices[5].DeviceType = Convert.ToInt32(xmlIn.GetAttribute("deviceType"));
-                        ioDevices[5].DeviceModel = xmlIn.GetAttribute("deviceModel");
-                        ioDevices[5].CommType = (int)CommunicationTypes.GetType(xmlIn.GetAttribute("commType"));
-                        ioDevices[5].ComPort = xmlIn.GetAttribute("comPort");
-                        ioDevices[5].BaudRate = Convert.ToInt32(xmlIn.GetAttribute("baudRate"));
-                        ioDevices[5].NormalState = Convert.ToInt32(xmlIn.GetAttribute("ioNormalState"));
-                        ioDevices[5].Description = xmlIn.GetAttribute("description");
-
-                        // move to next node
-                        xmlIn.Read();
-                        if (xmlIn.NodeType == XmlNodeType.EndElement)
-                            xmlIn.Read();
-                    }
-                    #endregion
-
-                    #region io device 7
-                    if (xmlIn.Name == "IODevice7")
-                    {
-                        ioDevices[6].Enable = Convert.ToBoolean(xmlIn.GetAttribute("enable"));
-                        ioDevices[6].ID = Convert.ToInt32(xmlIn.GetAttribute("id"));
-                        ioDevices[6].Name = xmlIn.GetAttribute("name");
-                        ioDevices[6].DeviceID = Convert.ToInt32(xmlIn.GetAttribute("deviceID"));
-                        ioDevices[6].DeviceType = Convert.ToInt32(xmlIn.GetAttribute("deviceType"));
-                        ioDevices[6].DeviceModel = xmlIn.GetAttribute("deviceModel");
-                        ioDevices[6].CommType = (int)CommunicationTypes.GetType(xmlIn.GetAttribute("commType"));
-                        ioDevices[6].ComPort = xmlIn.GetAttribute("comPort");
-                        ioDevices[6].BaudRate = Convert.ToInt32(xmlIn.GetAttribute("baudRate"));
-                        ioDevices[6].NormalState = Convert.ToInt32(xmlIn.GetAttribute("ioNormalState"));
-                        ioDevices[6].Description = xmlIn.GetAttribute("description");
-
-                        // move to next node
-                        xmlIn.Read();
-                        if (xmlIn.NodeType == XmlNodeType.EndElement)
-                            xmlIn.Read();
-                    }
-                    #endregion
-
-                    #region io device 8
-                    if (xmlIn.Name == "IODevice8")
-                    {
-                        ioDevices[7].Enable = Convert.ToBoolean(xmlIn.GetAttribute("enable"));
-                        ioDevices[7].ID = Convert.ToInt32(xmlIn.GetAttribute("id"));
-                        ioDevices[7].Name = xmlIn.GetAttribute("name");
-                        ioDevices[7].DeviceID = Convert.ToInt32(xmlIn.GetAttribute("deviceID"));
-                        ioDevices[7].DeviceType = Convert.ToInt32(xmlIn.GetAttribute("deviceType"));
-                        ioDevices[7].DeviceModel = xmlIn.GetAttribute("deviceModel");
-                        ioDevices[7].CommType = (int)CommunicationTypes.GetType(xmlIn.GetAttribute("commType"));
-                        ioDevices[7].ComPort = xmlIn.GetAttribute("comPort");
-                        ioDevices[7].BaudRate = Convert.ToInt32(xmlIn.GetAttribute("baudRate"));
-                        ioDevices[7].NormalState = Convert.ToInt32(xmlIn.GetAttribute("ioNormalState"));
-                        ioDevices[7].Description = xmlIn.GetAttribute("description");
-
-                        // move to next node
-                        xmlIn.Read();
-                        if (xmlIn.NodeType == XmlNodeType.EndElement)
-                            xmlIn.Read();
-                    }
-                    #endregion
-
-                    #region io device 9
-                    if (xmlIn.Name == "IODevice9")
-                    {
-                        ioDevices[8].Enable = Convert.ToBoolean(xmlIn.GetAttribute("enable"));
-                        ioDevices[8].ID = Convert.ToInt32(xmlIn.GetAttribute("id"));
-                        ioDevices[8].Name = xmlIn.GetAttribute("name");
-                        ioDevices[8].DeviceID = Convert.ToInt32(xmlIn.GetAttribute("deviceID"));
-                        ioDevices[8].DeviceType = Convert.ToInt32(xmlIn.GetAttribute("deviceType"));
-                        ioDevices[8].DeviceModel = xmlIn.GetAttribute("deviceModel");
-                        ioDevices[8].CommType = (int)CommunicationTypes.GetType(xmlIn.GetAttribute("commType"));
-                        ioDevices[8].ComPort = xmlIn.GetAttribute("comPort");
-                        ioDevices[8].BaudRate = Convert.ToInt32(xmlIn.GetAttribute("baudRate"));
-                        ioDevices[8].NormalState = Convert.ToInt32(xmlIn.GetAttribute("ioNormalState"));
-                        ioDevices[8].Description = xmlIn.GetAttribute("description");
-
-                        // move to next node
-                        xmlIn.Read();
-                        if (xmlIn.NodeType == XmlNodeType.EndElement)
-                            xmlIn.Read();
-                    }
-                    #endregion
-
-                    #region io device 10
-                    if (xmlIn.Name == "IODevice10")
-                    {
-                        ioDevices[9].Enable = Convert.ToBoolean(xmlIn.GetAttribute("enable"));
-                        ioDevices[9].ID = Convert.ToInt32(xmlIn.GetAttribute("id"));
-                        ioDevices[9].Name = xmlIn.GetAttribute("name");
-                        ioDevices[9].DeviceID = Convert.ToInt32(xmlIn.GetAttribute("deviceID"));
-                        ioDevices[9].DeviceType = Convert.ToInt32(xmlIn.GetAttribute("deviceType"));
-                        ioDevices[9].DeviceModel = xmlIn.GetAttribute("deviceModel");
-                        ioDevices[9].CommType = (int)CommunicationTypes.GetType(xmlIn.GetAttribute("commType"));
-                        ioDevices[9].ComPort = xmlIn.GetAttribute("comPort");
-                        ioDevices[9].BaudRate = Convert.ToInt32(xmlIn.GetAttribute("baudRate"));
-                        ioDevices[9].NormalState = Convert.ToInt32(xmlIn.GetAttribute("ioNormalState"));
-                        ioDevices[9].Description = xmlIn.GetAttribute("description");
-
-                        // move to next node
-                        xmlIn.Read();
-                        if (xmlIn.NodeType == XmlNodeType.EndElement)
-                            xmlIn.Read();
-                    }
-                    #endregion
-
                 }
-                // catch any exceptions
-                catch (Exception ex)
+                if (daDonDescription)
                 {
-                    //MessageBox.Show("Error while reading config file: " + ex.ToString());
-                    logger.Error(ex.ToString());
-                    Application.Restart();
-                }
-                finally
-                {
-                    if (xmlIn != null)
-                        xmlIn.Close();
+                    logger.Information("Đã xóa Description không phải URL của camera và ghi lại DB");
+                    SaveCameraConfigFile();
                 }
 
-                fs.Close();
+                // ghi log nguồn của từng camera để dễ kiểm tra khi camera không chạy (không ghi mật khẩu)
+                for (int i = 0; i < cameras.Count; i++)
+                    logger.Information("Camera " + (i + 1) + ": enable=" + cameras[i].Enable + ", type=" + cameras[i].CameraType + ", source=" + cameras[i].VideoSource);
             }
-            else
+            catch (Exception ex)
             {
-                MessageBox.Show("Không tìm thấy file cấu hình hệ thống.", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                logger.Error("The config file can not found.");
-                //Creat Lane Config
-                SaveCameraConfigFile();
+                logger.Error(ex.ToString());
             }
         }
 
-        // save lane config file
+        private void ImportLaneConfigVaoDB()
+        {
+            try
+            {
+                CameraList camsCu = new CameraList();
+                IODeviceSource[] ioCu = new IODeviceSource[ioDevices.Length];
+                for (int i = 0; i < ioCu.Length; i++)
+                    ioCu[i] = new IODeviceSource();
+
+                CameraRepository.ImportFromLaneConfig(laneConfigFile, camsCu, ioCu);
+
+                if (!CameraRepository.SaveAll(databaseConnection, idMayTinh, camsCu, ioCu))
+                {
+                    logger.Error("Import lane.config vào DB thất bại: " + databaseConnection.LastError);
+                    return;
+                }
+
+                // giữ file cũ làm bản sao lưu, không đọc lại nữa
+                string backup = laneConfigFile + ".migrated";
+                if (File.Exists(backup))
+                    backup = laneConfigFile + "." + DateTime.Now.ToString("yyyyMMddHHmmss") + ".migrated";
+                File.Move(laneConfigFile, backup);
+                logger.Information("Đã import cấu hình camera từ lane.config vào DB (" + camsCu.Count + " camera). File cũ: " + backup);
+            }
+            catch (Exception ex)
+            {
+                logger.Error(ex.ToString());
+            }
+        }
+
         public void SaveCameraConfigFile()
         {
             try
             {
-                // open file
-                FileStream fs = new FileStream(laneConfigFile, FileMode.Create);
-                // create XML writer
-                XmlTextWriter xmlOut = new XmlTextWriter(fs, Encoding.UTF8);
-
-                // use indenting for readability
-                xmlOut.Formatting = System.Xml.Formatting.Indented;
-
-                // start document
-                xmlOut.WriteStartDocument();
-
-                // main node
-                xmlOut.WriteStartElement("configuration");
-
-                // CHECK LANE SETTING node
-                xmlOut.WriteStartElement("CameraSetting");
-                xmlOut.WriteAttributeString("idMayTinh", idMayTinh.ToString());
-
-                xmlOut.WriteEndElement();
-
-                #region Camera1 node
-                xmlOut.WriteStartElement("Camera1");
-                xmlOut.WriteAttributeString("enable", cameras[0].Enable.ToString());
-                xmlOut.WriteAttributeString("id", cameras[0].ID.ToString());
-                xmlOut.WriteAttributeString("name", cameras[0].Name);
-                xmlOut.WriteAttributeString("videoSource", cameras[0].VideoSource);
-                xmlOut.WriteAttributeString("chanel", cameras[0].Chanel.ToString());
-                xmlOut.WriteAttributeString("streamIndex", cameras[0].StreamIndex.ToString());
-                xmlOut.WriteAttributeString("login", cameras[0].Login);
-                xmlOut.WriteAttributeString("password", cameras[0].Password);
-                xmlOut.WriteAttributeString("cameraType", cameras[0].CameraType.ToString());
-                xmlOut.WriteAttributeString("streamType", cameras[0].StreamType.ToString());
-                xmlOut.WriteAttributeString("protocolType", cameras[0].ProtocolType.ToString());
-                xmlOut.WriteAttributeString("resolution", cameras[0].Resolution);
-                xmlOut.WriteAttributeString("quality", cameras[0].Quality);
-                xmlOut.WriteAttributeString("frameRate", cameras[0].FrameRate.ToString());
-                xmlOut.WriteAttributeString("enableDualStream", cameras[0].EnableDualStream.ToString());
-                xmlOut.WriteAttributeString("streamType2", cameras[0].StreamType2.ToString());
-
-                xmlOut.WriteAttributeString("flipX", cameras[0].FlipX.ToString());
-                xmlOut.WriteAttributeString("flipY", cameras[0].FlipY.ToString());
-                xmlOut.WriteAttributeString("rotare90", cameras[0].Rotare90.ToString());
-                xmlOut.WriteAttributeString("textOverlay", cameras[0].TextOverlay.ToString());
-                xmlOut.WriteAttributeString("textOverlayColor", cameras[0].TextOverlayColor.Name);
-                xmlOut.WriteAttributeString("textOverlayLocation", ((int)cameras[0].TextOverlayLocation).ToString());
-                xmlOut.WriteAttributeString("textOverlaySize", cameras[0].TextOverlaySize.ToString());
-                xmlOut.WriteAttributeString("showOverlayFrameRate", cameras[0].ShowOverlayFrameRate.ToString());
-                xmlOut.WriteAttributeString("displayRate", cameras[0].DisplayRate.ToString());
-                xmlOut.WriteAttributeString("displayStream", cameras[0].DisplayStream.ToString());
-
-                xmlOut.WriteAttributeString("enableMotionDetection", cameras[0].EnableMotionDetection.ToString());
-                xmlOut.WriteAttributeString("motionDetectionInterval", cameras[0].MotionDetectionInterval.ToString());
-                xmlOut.WriteAttributeString("motionAlarmLevel", cameras[0].MotionAlarmLevel.ToString());
-                xmlOut.WriteAttributeString("motionRegions", cameras[0].MotionRegions.ToString());
-                xmlOut.WriteAttributeString("displayMotionRegion", cameras[0].DisplayMotionRegion.ToString());
-
-                xmlOut.WriteAttributeString("usingDeinterlaceFilter", cameras[0].UsingDeinterlaceFilter.ToString());
-                xmlOut.WriteAttributeString("deinterlaceFilterName", cameras[0].DeinterlaceFilterName.ToString());
-                xmlOut.WriteAttributeString("usingPlugins", cameras[0].UsingPlugins.ToString());
-                xmlOut.WriteAttributeString("description", cameras[0].Description);
-
-                xmlOut.WriteAttributeString("motionPolygonPointString", cameras[0].MotionPolygonPointString.ToString());
-                xmlOut.WriteAttributeString("motionPolygonColor", cameras[0].MotionPolygonColor.Name);
-                xmlOut.WriteAttributeString("displayMotionPolygon", cameras[0].DisplayMotionPolygon.ToString());
-
-                xmlOut.WriteAttributeString("lprRegions", cameras[0].LPRRegions.ToString());
-                xmlOut.WriteAttributeString("lprRegionColor", cameras[0].LPRRegionColor.Name);
-                xmlOut.WriteAttributeString("displayLPRRegion", cameras[0].DisplayLPRRegion.ToString());
-
-                xmlOut.WriteAttributeString("recognitionRegions", cameras[0].RecognitionRegions.ToString());
-                xmlOut.WriteAttributeString("recognitionRegionColor", cameras[0].RecognitionRegionColor.Name);
-                xmlOut.WriteAttributeString("displayRecognitionRegion", cameras[0].DisplayRecognitionRegion.ToString());
-
-                xmlOut.WriteAttributeString("minPlateWidth", cameras[0].MinPlateWidth.ToString());
-                xmlOut.WriteAttributeString("minPlateHeight", cameras[0].MinPlateHeight.ToString());
-                xmlOut.WriteAttributeString("maxPlateWidth", cameras[0].MaxPlateWidth.ToString());
-                xmlOut.WriteAttributeString("maxPlateHeight", cameras[0].MaxPlateHeight.ToString());
-
-                xmlOut.WriteAttributeString("minFaceWidth", cameras[0].MinFaceWidth.ToString());
-                xmlOut.WriteAttributeString("minFaceHeight", cameras[0].MinFaceHeight.ToString());
-                xmlOut.WriteAttributeString("maxFaceWidth", cameras[0].MaxFaceWidth.ToString());
-                xmlOut.WriteAttributeString("maxFaceHeight", cameras[0].MaxFaceHeight.ToString());
-
-                xmlOut.WriteAttributeString("minConfidenceDay", cameras[0].MinConfidenceDay.ToString());
-                xmlOut.WriteAttributeString("minConfidenceNight", cameras[0].MinConfidenceNight.ToString());
-
-                xmlOut.WriteAttributeString("gateID", cameras[0].GateID.ToString());
-                xmlOut.WriteAttributeString("laneID", cameras[0].LaneID.ToString());
-                xmlOut.WriteAttributeString("laneDirection", cameras[0].LaneDirection.ToString());
-                xmlOut.WriteAttributeString("laneLocation", cameras[0].LaneLocation.ToString());
-                xmlOut.WriteAttributeString("laneDescription", cameras[0].LaneDescription.ToString());
-                xmlOut.WriteAttributeString("gps", cameras[0].GPS.ToString());
-                xmlOut.WriteAttributeString("captureMode", cameras[0].CaptureMode.ToString());
-                xmlOut.WriteAttributeString("captureInterval", cameras[0].CaptureInterval.ToString());
-
-                xmlOut.WriteAttributeString("ioDevice", cameras[0].IODevice.ToString());
-                xmlOut.WriteAttributeString("output", cameras[0].Output.ToString());
-                xmlOut.WriteAttributeString("tgtd", cameras[0].TGTD.ToString());
-
-                xmlOut.WriteAttributeString("input", cameras[0].Input.ToString());
-                xmlOut.WriteAttributeString("tgcx", cameras[0].TGCX.ToString());
-                xmlOut.WriteAttributeString("tgn", cameras[0].TGN.ToString());
-
-                xmlOut.WriteAttributeString("enableExternalANPRServer", cameras[0].EnableExternalANPRServer.ToString());
-                xmlOut.WriteAttributeString("externalANPRServerIP", cameras[0].ExternalANPRServerIP.ToString());
-                xmlOut.WriteAttributeString("externalANPRServerPort", cameras[0].ExternalANPRServerPort.ToString());
-
-                xmlOut.WriteAttributeString("reportServerIP", cameras[0].ReportServerIP.ToString());
-                xmlOut.WriteAttributeString("reportServerPort", cameras[0].ReportServerPort.ToString());
-                xmlOut.WriteAttributeString("reportServerPath", cameras[0].ReportServerPath.ToString());
-
-                xmlOut.WriteAttributeString("videoPath", cameras[0].VideoPath);
-                xmlOut.WriteAttributeString("videoPath2", cameras[0].VideoPath2);
-
-                xmlOut.WriteEndElement();
-                #endregion
-
-                #region Camera2 node
-                xmlOut.WriteStartElement("Camera2");
-                xmlOut.WriteAttributeString("enable", cameras[1].Enable.ToString());
-                xmlOut.WriteAttributeString("id", cameras[1].ID.ToString());
-                xmlOut.WriteAttributeString("name", cameras[1].Name);
-                xmlOut.WriteAttributeString("videoSource", cameras[1].VideoSource);
-                xmlOut.WriteAttributeString("chanel", cameras[1].Chanel.ToString());
-                xmlOut.WriteAttributeString("streamIndex", cameras[1].StreamIndex.ToString());
-                xmlOut.WriteAttributeString("login", cameras[1].Login);
-                xmlOut.WriteAttributeString("password", cameras[1].Password);
-                xmlOut.WriteAttributeString("cameraType", cameras[1].CameraType.ToString());
-                xmlOut.WriteAttributeString("streamType", cameras[1].StreamType.ToString());
-                xmlOut.WriteAttributeString("protocolType", cameras[1].ProtocolType.ToString());
-                xmlOut.WriteAttributeString("resolution", cameras[1].Resolution);
-                xmlOut.WriteAttributeString("quality", cameras[1].Quality);
-                xmlOut.WriteAttributeString("frameRate", cameras[1].FrameRate.ToString());
-                xmlOut.WriteAttributeString("enableDualStream", cameras[1].EnableDualStream.ToString());
-                xmlOut.WriteAttributeString("streamType2", cameras[1].StreamType2.ToString());
-
-                xmlOut.WriteAttributeString("flipX", cameras[1].FlipX.ToString());
-                xmlOut.WriteAttributeString("flipY", cameras[1].FlipY.ToString());
-                xmlOut.WriteAttributeString("rotare90", cameras[1].Rotare90.ToString());
-                xmlOut.WriteAttributeString("textOverlay", cameras[1].TextOverlay.ToString());
-                xmlOut.WriteAttributeString("textOverlayColor", cameras[1].TextOverlayColor.Name);
-                xmlOut.WriteAttributeString("textOverlayLocation", ((int)cameras[1].TextOverlayLocation).ToString());
-                xmlOut.WriteAttributeString("textOverlaySize", cameras[1].TextOverlaySize.ToString());
-                xmlOut.WriteAttributeString("showOverlayFrameRate", cameras[1].ShowOverlayFrameRate.ToString());
-                xmlOut.WriteAttributeString("displayRate", cameras[1].DisplayRate.ToString());
-                xmlOut.WriteAttributeString("displayStream", cameras[1].DisplayStream.ToString());
-
-                xmlOut.WriteAttributeString("enableMotionDetection", cameras[1].EnableMotionDetection.ToString());
-                xmlOut.WriteAttributeString("motionDetectionInterval", cameras[1].MotionDetectionInterval.ToString());
-                xmlOut.WriteAttributeString("motionAlarmLevel", cameras[1].MotionAlarmLevel.ToString());
-                xmlOut.WriteAttributeString("motionRegions", cameras[1].MotionRegions.ToString());
-                xmlOut.WriteAttributeString("displayMotionRegion", cameras[1].DisplayMotionRegion.ToString());
-
-                xmlOut.WriteAttributeString("usingDeinterlaceFilter", cameras[1].UsingDeinterlaceFilter.ToString());
-                xmlOut.WriteAttributeString("deinterlaceFilterName", cameras[1].DeinterlaceFilterName.ToString());
-                xmlOut.WriteAttributeString("usingPlugins", cameras[1].UsingPlugins.ToString());
-                xmlOut.WriteAttributeString("description", cameras[1].Description);
-
-                xmlOut.WriteAttributeString("motionPolygonPointString", cameras[1].MotionPolygonPointString.ToString());
-                xmlOut.WriteAttributeString("motionPolygonColor", cameras[1].MotionPolygonColor.Name);
-                xmlOut.WriteAttributeString("displayMotionPolygon", cameras[1].DisplayMotionPolygon.ToString());
-
-                xmlOut.WriteAttributeString("lprRegions", cameras[1].LPRRegions.ToString());
-                xmlOut.WriteAttributeString("lprRegionColor", cameras[1].LPRRegionColor.Name);
-                xmlOut.WriteAttributeString("displayLPRRegion", cameras[1].DisplayLPRRegion.ToString());
-
-                xmlOut.WriteAttributeString("recognitionRegions", cameras[1].RecognitionRegions.ToString());
-                xmlOut.WriteAttributeString("recognitionRegionColor", cameras[1].RecognitionRegionColor.Name);
-                xmlOut.WriteAttributeString("displayRecognitionRegion", cameras[1].DisplayRecognitionRegion.ToString());
-
-                xmlOut.WriteAttributeString("minPlateWidth", cameras[1].MinPlateWidth.ToString());
-                xmlOut.WriteAttributeString("minPlateHeight", cameras[1].MinPlateHeight.ToString());
-                xmlOut.WriteAttributeString("maxPlateWidth", cameras[1].MaxPlateWidth.ToString());
-                xmlOut.WriteAttributeString("maxPlateHeight", cameras[1].MaxPlateHeight.ToString());
-
-                xmlOut.WriteAttributeString("minFaceWidth", cameras[1].MinFaceWidth.ToString());
-                xmlOut.WriteAttributeString("minFaceHeight", cameras[1].MinFaceHeight.ToString());
-                xmlOut.WriteAttributeString("maxFaceWidth", cameras[1].MaxFaceWidth.ToString());
-                xmlOut.WriteAttributeString("maxFaceHeight", cameras[1].MaxFaceHeight.ToString());
-
-                xmlOut.WriteAttributeString("minConfidenceDay", cameras[1].MinConfidenceDay.ToString());
-                xmlOut.WriteAttributeString("minConfidenceNight", cameras[1].MinConfidenceNight.ToString());
-
-                xmlOut.WriteAttributeString("gateID", cameras[1].GateID.ToString());
-                xmlOut.WriteAttributeString("laneID", cameras[1].LaneID.ToString());
-                xmlOut.WriteAttributeString("laneDirection", cameras[1].LaneDirection.ToString());
-                xmlOut.WriteAttributeString("laneLocation", cameras[1].LaneLocation.ToString());
-                xmlOut.WriteAttributeString("laneDescription", cameras[1].LaneDescription.ToString());
-                xmlOut.WriteAttributeString("gps", cameras[1].GPS.ToString());
-                xmlOut.WriteAttributeString("captureMode", cameras[1].CaptureMode.ToString());
-                xmlOut.WriteAttributeString("captureInterval", cameras[1].CaptureInterval.ToString());
-
-                xmlOut.WriteAttributeString("ioDevice", cameras[1].IODevice.ToString());
-                xmlOut.WriteAttributeString("output", cameras[1].Output.ToString());
-                xmlOut.WriteAttributeString("tgtd", cameras[1].TGTD.ToString());
-
-                xmlOut.WriteAttributeString("input", cameras[1].Input.ToString());
-                xmlOut.WriteAttributeString("tgcx", cameras[1].TGCX.ToString());
-                xmlOut.WriteAttributeString("tgn", cameras[1].TGN.ToString());
-
-                xmlOut.WriteAttributeString("enableExternalANPRServer", cameras[1].EnableExternalANPRServer.ToString());
-                xmlOut.WriteAttributeString("externalANPRServerIP", cameras[1].ExternalANPRServerIP.ToString());
-                xmlOut.WriteAttributeString("externalANPRServerPort", cameras[1].ExternalANPRServerPort.ToString());
-
-                xmlOut.WriteAttributeString("reportServerIP", cameras[1].ReportServerIP.ToString());
-                xmlOut.WriteAttributeString("reportServerPort", cameras[1].ReportServerPort.ToString());
-                xmlOut.WriteAttributeString("reportServerPath", cameras[1].ReportServerPath.ToString());
-
-                xmlOut.WriteAttributeString("videoPath", cameras[1].VideoPath);
-                xmlOut.WriteAttributeString("videoPath2", cameras[1].VideoPath2);
-
-                xmlOut.WriteEndElement();
-                #endregion
-
-                #region Camera3 node
-                xmlOut.WriteStartElement("Camera3");
-                xmlOut.WriteAttributeString("enable", cameras[2].Enable.ToString());
-                xmlOut.WriteAttributeString("id", cameras[2].ID.ToString());
-                xmlOut.WriteAttributeString("name", cameras[2].Name);
-                xmlOut.WriteAttributeString("videoSource", cameras[2].VideoSource);
-                xmlOut.WriteAttributeString("chanel", cameras[2].Chanel.ToString());
-                xmlOut.WriteAttributeString("streamIndex", cameras[2].StreamIndex.ToString());
-                xmlOut.WriteAttributeString("login", cameras[2].Login);
-                xmlOut.WriteAttributeString("password", cameras[2].Password);
-                xmlOut.WriteAttributeString("cameraType", cameras[2].CameraType.ToString());
-                xmlOut.WriteAttributeString("streamType", cameras[2].StreamType.ToString());
-                xmlOut.WriteAttributeString("protocolType", cameras[2].ProtocolType.ToString());
-                xmlOut.WriteAttributeString("resolution", cameras[2].Resolution);
-                xmlOut.WriteAttributeString("quality", cameras[2].Quality);
-                xmlOut.WriteAttributeString("frameRate", cameras[2].FrameRate.ToString());
-                xmlOut.WriteAttributeString("enableDualStream", cameras[2].EnableDualStream.ToString());
-                xmlOut.WriteAttributeString("streamType2", cameras[2].StreamType2.ToString());
-
-                xmlOut.WriteAttributeString("flipX", cameras[2].FlipX.ToString());
-                xmlOut.WriteAttributeString("flipY", cameras[2].FlipY.ToString());
-                xmlOut.WriteAttributeString("rotare90", cameras[2].Rotare90.ToString());
-                xmlOut.WriteAttributeString("textOverlay", cameras[2].TextOverlay.ToString());
-                xmlOut.WriteAttributeString("textOverlayColor", cameras[2].TextOverlayColor.Name);
-                xmlOut.WriteAttributeString("textOverlayLocation", ((int)cameras[2].TextOverlayLocation).ToString());
-                xmlOut.WriteAttributeString("textOverlaySize", cameras[2].TextOverlaySize.ToString());
-                xmlOut.WriteAttributeString("showOverlayFrameRate", cameras[2].ShowOverlayFrameRate.ToString());
-                xmlOut.WriteAttributeString("displayRate", cameras[2].DisplayRate.ToString());
-                xmlOut.WriteAttributeString("displayStream", cameras[2].DisplayStream.ToString());
-
-                xmlOut.WriteAttributeString("enableMotionDetection", cameras[2].EnableMotionDetection.ToString());
-                xmlOut.WriteAttributeString("motionDetectionInterval", cameras[2].MotionDetectionInterval.ToString());
-                xmlOut.WriteAttributeString("motionAlarmLevel", cameras[2].MotionAlarmLevel.ToString());
-                xmlOut.WriteAttributeString("motionRegions", cameras[2].MotionRegions.ToString());
-                xmlOut.WriteAttributeString("displayMotionRegion", cameras[2].DisplayMotionRegion.ToString());
-
-                xmlOut.WriteAttributeString("usingDeinterlaceFilter", cameras[2].UsingDeinterlaceFilter.ToString());
-                xmlOut.WriteAttributeString("deinterlaceFilterName", cameras[2].DeinterlaceFilterName.ToString());
-                xmlOut.WriteAttributeString("usingPlugins", cameras[2].UsingPlugins.ToString());
-                xmlOut.WriteAttributeString("description", cameras[2].Description);
-
-                xmlOut.WriteAttributeString("motionPolygonPointString", cameras[2].MotionPolygonPointString.ToString());
-                xmlOut.WriteAttributeString("motionPolygonColor", cameras[2].MotionPolygonColor.Name);
-                xmlOut.WriteAttributeString("displayMotionPolygon", cameras[2].DisplayMotionPolygon.ToString());
-
-                xmlOut.WriteAttributeString("lprRegions", cameras[2].LPRRegions.ToString());
-                xmlOut.WriteAttributeString("lprRegionColor", cameras[2].LPRRegionColor.Name);
-                xmlOut.WriteAttributeString("displayLPRRegion", cameras[2].DisplayLPRRegion.ToString());
-
-                xmlOut.WriteAttributeString("recognitionRegions", cameras[2].RecognitionRegions.ToString());
-                xmlOut.WriteAttributeString("recognitionRegionColor", cameras[2].RecognitionRegionColor.Name);
-                xmlOut.WriteAttributeString("displayRecognitionRegion", cameras[2].DisplayRecognitionRegion.ToString());
-
-                xmlOut.WriteAttributeString("minPlateWidth", cameras[2].MinPlateWidth.ToString());
-                xmlOut.WriteAttributeString("minPlateHeight", cameras[2].MinPlateHeight.ToString());
-                xmlOut.WriteAttributeString("maxPlateWidth", cameras[2].MaxPlateWidth.ToString());
-                xmlOut.WriteAttributeString("maxPlateHeight", cameras[2].MaxPlateHeight.ToString());
-
-                xmlOut.WriteAttributeString("minFaceWidth", cameras[2].MinFaceWidth.ToString());
-                xmlOut.WriteAttributeString("minFaceHeight", cameras[2].MinFaceHeight.ToString());
-                xmlOut.WriteAttributeString("maxFaceWidth", cameras[2].MaxFaceWidth.ToString());
-                xmlOut.WriteAttributeString("maxFaceHeight", cameras[2].MaxFaceHeight.ToString());
-
-                xmlOut.WriteAttributeString("minConfidenceDay", cameras[2].MinConfidenceDay.ToString());
-                xmlOut.WriteAttributeString("minConfidenceNight", cameras[2].MinConfidenceNight.ToString());
-
-                xmlOut.WriteAttributeString("gateID", cameras[2].GateID.ToString());
-                xmlOut.WriteAttributeString("laneID", cameras[2].LaneID.ToString());
-                xmlOut.WriteAttributeString("laneDirection", cameras[2].LaneDirection.ToString());
-                xmlOut.WriteAttributeString("laneLocation", cameras[2].LaneLocation.ToString());
-                xmlOut.WriteAttributeString("laneDescription", cameras[2].LaneDescription.ToString());
-                xmlOut.WriteAttributeString("gps", cameras[2].GPS.ToString());
-                xmlOut.WriteAttributeString("captureMode", cameras[2].CaptureMode.ToString());
-                xmlOut.WriteAttributeString("captureInterval", cameras[2].CaptureInterval.ToString());
-
-                xmlOut.WriteAttributeString("ioDevice", cameras[2].IODevice.ToString());
-                xmlOut.WriteAttributeString("output", cameras[2].Output.ToString());
-                xmlOut.WriteAttributeString("tgtd", cameras[2].TGTD.ToString());
-
-                xmlOut.WriteAttributeString("input", cameras[2].Input.ToString());
-                xmlOut.WriteAttributeString("tgcx", cameras[2].TGCX.ToString());
-                xmlOut.WriteAttributeString("tgn", cameras[2].TGN.ToString());
-
-                xmlOut.WriteAttributeString("enableExternalANPRServer", cameras[2].EnableExternalANPRServer.ToString());
-                xmlOut.WriteAttributeString("externalANPRServerIP", cameras[2].ExternalANPRServerIP.ToString());
-                xmlOut.WriteAttributeString("externalANPRServerPort", cameras[2].ExternalANPRServerPort.ToString());
-
-                xmlOut.WriteAttributeString("reportServerIP", cameras[2].ReportServerIP.ToString());
-                xmlOut.WriteAttributeString("reportServerPort", cameras[2].ReportServerPort.ToString());
-                xmlOut.WriteAttributeString("reportServerPath", cameras[2].ReportServerPath.ToString());
-
-                xmlOut.WriteAttributeString("videoPath", cameras[2].VideoPath);
-                xmlOut.WriteAttributeString("videoPath2", cameras[2].VideoPath2);
-
-                xmlOut.WriteEndElement();
-                #endregion
-
-                #region Camera4 node
-                xmlOut.WriteStartElement("Camera4");
-                xmlOut.WriteAttributeString("enable", cameras[3].Enable.ToString());
-                xmlOut.WriteAttributeString("id", cameras[3].ID.ToString());
-                xmlOut.WriteAttributeString("name", cameras[3].Name);
-                xmlOut.WriteAttributeString("videoSource", cameras[3].VideoSource);
-                xmlOut.WriteAttributeString("chanel", cameras[3].Chanel.ToString());
-                xmlOut.WriteAttributeString("streamIndex", cameras[3].StreamIndex.ToString());
-                xmlOut.WriteAttributeString("login", cameras[3].Login);
-                xmlOut.WriteAttributeString("password", cameras[3].Password);
-                xmlOut.WriteAttributeString("cameraType", cameras[3].CameraType.ToString());
-                xmlOut.WriteAttributeString("streamType", cameras[3].StreamType.ToString());
-                xmlOut.WriteAttributeString("protocolType", cameras[3].ProtocolType.ToString());
-                xmlOut.WriteAttributeString("resolution", cameras[3].Resolution);
-                xmlOut.WriteAttributeString("quality", cameras[3].Quality);
-                xmlOut.WriteAttributeString("frameRate", cameras[3].FrameRate.ToString());
-                xmlOut.WriteAttributeString("enableDualStream", cameras[3].EnableDualStream.ToString());
-                xmlOut.WriteAttributeString("streamType2", cameras[3].StreamType2.ToString());
-
-                xmlOut.WriteAttributeString("flipX", cameras[3].FlipX.ToString());
-                xmlOut.WriteAttributeString("flipY", cameras[3].FlipY.ToString());
-                xmlOut.WriteAttributeString("rotare90", cameras[3].Rotare90.ToString());
-                xmlOut.WriteAttributeString("textOverlay", cameras[3].TextOverlay.ToString());
-                xmlOut.WriteAttributeString("textOverlayColor", cameras[3].TextOverlayColor.Name);
-                xmlOut.WriteAttributeString("textOverlayLocation", ((int)cameras[3].TextOverlayLocation).ToString());
-                xmlOut.WriteAttributeString("textOverlaySize", cameras[3].TextOverlaySize.ToString());
-                xmlOut.WriteAttributeString("showOverlayFrameRate", cameras[3].ShowOverlayFrameRate.ToString());
-                xmlOut.WriteAttributeString("displayRate", cameras[3].DisplayRate.ToString());
-                xmlOut.WriteAttributeString("displayStream", cameras[3].DisplayStream.ToString());
-
-                xmlOut.WriteAttributeString("enableMotionDetection", cameras[3].EnableMotionDetection.ToString());
-                xmlOut.WriteAttributeString("motionDetectionInterval", cameras[3].MotionDetectionInterval.ToString());
-                xmlOut.WriteAttributeString("motionAlarmLevel", cameras[3].MotionAlarmLevel.ToString());
-                xmlOut.WriteAttributeString("motionRegions", cameras[3].MotionRegions.ToString());
-                xmlOut.WriteAttributeString("displayMotionRegion", cameras[3].DisplayMotionRegion.ToString());
-
-                xmlOut.WriteAttributeString("usingDeinterlaceFilter", cameras[3].UsingDeinterlaceFilter.ToString());
-                xmlOut.WriteAttributeString("deinterlaceFilterName", cameras[3].DeinterlaceFilterName.ToString());
-                xmlOut.WriteAttributeString("usingPlugins", cameras[3].UsingPlugins.ToString());
-                xmlOut.WriteAttributeString("description", cameras[3].Description);
-
-                xmlOut.WriteAttributeString("motionPolygonPointString", cameras[3].MotionPolygonPointString.ToString());
-                xmlOut.WriteAttributeString("motionPolygonColor", cameras[3].MotionPolygonColor.Name);
-                xmlOut.WriteAttributeString("displayMotionPolygon", cameras[3].DisplayMotionPolygon.ToString());
-
-                xmlOut.WriteAttributeString("lprRegions", cameras[3].LPRRegions.ToString());
-                xmlOut.WriteAttributeString("lprRegionColor", cameras[3].LPRRegionColor.Name);
-                xmlOut.WriteAttributeString("displayLPRRegion", cameras[3].DisplayLPRRegion.ToString());
-
-                xmlOut.WriteAttributeString("recognitionRegions", cameras[3].RecognitionRegions.ToString());
-                xmlOut.WriteAttributeString("recognitionRegionColor", cameras[3].RecognitionRegionColor.Name);
-                xmlOut.WriteAttributeString("displayRecognitionRegion", cameras[3].DisplayRecognitionRegion.ToString());
-
-                xmlOut.WriteAttributeString("minPlateWidth", cameras[3].MinPlateWidth.ToString());
-                xmlOut.WriteAttributeString("minPlateHeight", cameras[3].MinPlateHeight.ToString());
-                xmlOut.WriteAttributeString("maxPlateWidth", cameras[3].MaxPlateWidth.ToString());
-                xmlOut.WriteAttributeString("maxPlateHeight", cameras[3].MaxPlateHeight.ToString());
-
-                xmlOut.WriteAttributeString("minFaceWidth", cameras[3].MinFaceWidth.ToString());
-                xmlOut.WriteAttributeString("minFaceHeight", cameras[3].MinFaceHeight.ToString());
-                xmlOut.WriteAttributeString("maxFaceWidth", cameras[3].MaxFaceWidth.ToString());
-                xmlOut.WriteAttributeString("maxFaceHeight", cameras[3].MaxFaceHeight.ToString());
-
-                xmlOut.WriteAttributeString("minConfidenceDay", cameras[3].MinConfidenceDay.ToString());
-                xmlOut.WriteAttributeString("minConfidenceNight", cameras[3].MinConfidenceNight.ToString());
-
-                xmlOut.WriteAttributeString("gateID", cameras[3].GateID.ToString());
-                xmlOut.WriteAttributeString("laneID", cameras[3].LaneID.ToString());
-                xmlOut.WriteAttributeString("laneDirection", cameras[3].LaneDirection.ToString());
-                xmlOut.WriteAttributeString("laneLocation", cameras[3].LaneLocation.ToString());
-                xmlOut.WriteAttributeString("laneDescription", cameras[3].LaneDescription.ToString());
-                xmlOut.WriteAttributeString("gps", cameras[3].GPS.ToString());
-                xmlOut.WriteAttributeString("captureMode", cameras[3].CaptureMode.ToString());
-                xmlOut.WriteAttributeString("captureInterval", cameras[3].CaptureInterval.ToString());
-
-                xmlOut.WriteAttributeString("ioDevice", cameras[3].IODevice.ToString());
-                xmlOut.WriteAttributeString("output", cameras[3].Output.ToString());
-                xmlOut.WriteAttributeString("tgtd", cameras[3].TGTD.ToString());
-
-                xmlOut.WriteAttributeString("input", cameras[3].Input.ToString());
-                xmlOut.WriteAttributeString("tgcx", cameras[3].TGCX.ToString());
-                xmlOut.WriteAttributeString("tgn", cameras[3].TGN.ToString());
-
-                xmlOut.WriteAttributeString("enableExternalANPRServer", cameras[3].EnableExternalANPRServer.ToString());
-                xmlOut.WriteAttributeString("externalANPRServerIP", cameras[3].ExternalANPRServerIP.ToString());
-                xmlOut.WriteAttributeString("externalANPRServerPort", cameras[3].ExternalANPRServerPort.ToString());
-
-                xmlOut.WriteAttributeString("reportServerIP", cameras[3].ReportServerIP.ToString());
-                xmlOut.WriteAttributeString("reportServerPort", cameras[3].ReportServerPort.ToString());
-                xmlOut.WriteAttributeString("reportServerPath", cameras[3].ReportServerPath.ToString());
-
-                xmlOut.WriteAttributeString("videoPath", cameras[3].VideoPath);
-                xmlOut.WriteAttributeString("videoPath2", cameras[3].VideoPath2);
-                xmlOut.WriteEndElement();
-                #endregion
-
-                #region Camera5 node
-                xmlOut.WriteStartElement("Camera5");
-                xmlOut.WriteAttributeString("enable", cameras[4].Enable.ToString());
-                xmlOut.WriteAttributeString("id", cameras[4].ID.ToString());
-                xmlOut.WriteAttributeString("name", cameras[4].Name);
-                xmlOut.WriteAttributeString("videoSource", cameras[4].VideoSource);
-                xmlOut.WriteAttributeString("chanel", cameras[4].Chanel.ToString());
-                xmlOut.WriteAttributeString("streamIndex", cameras[4].StreamIndex.ToString());
-                xmlOut.WriteAttributeString("login", cameras[4].Login);
-                xmlOut.WriteAttributeString("password", cameras[4].Password);
-                xmlOut.WriteAttributeString("cameraType", cameras[4].CameraType.ToString());
-                xmlOut.WriteAttributeString("streamType", cameras[4].StreamType.ToString());
-                xmlOut.WriteAttributeString("protocolType", cameras[4].ProtocolType.ToString());
-                xmlOut.WriteAttributeString("resolution", cameras[4].Resolution);
-                xmlOut.WriteAttributeString("quality", cameras[4].Quality);
-                xmlOut.WriteAttributeString("frameRate", cameras[4].FrameRate.ToString());
-                xmlOut.WriteAttributeString("enableDualStream", cameras[4].EnableDualStream.ToString());
-                xmlOut.WriteAttributeString("streamType2", cameras[4].StreamType2.ToString());
-
-                xmlOut.WriteAttributeString("flipX", cameras[4].FlipX.ToString());
-                xmlOut.WriteAttributeString("flipY", cameras[4].FlipY.ToString());
-                xmlOut.WriteAttributeString("rotare90", cameras[4].Rotare90.ToString());
-                xmlOut.WriteAttributeString("textOverlay", cameras[4].TextOverlay.ToString());
-                xmlOut.WriteAttributeString("textOverlayColor", cameras[4].TextOverlayColor.Name);
-                xmlOut.WriteAttributeString("textOverlayLocation", ((int)cameras[4].TextOverlayLocation).ToString());
-                xmlOut.WriteAttributeString("textOverlaySize", cameras[4].TextOverlaySize.ToString());
-                xmlOut.WriteAttributeString("showOverlayFrameRate", cameras[4].ShowOverlayFrameRate.ToString());
-                xmlOut.WriteAttributeString("displayRate", cameras[4].DisplayRate.ToString());
-                xmlOut.WriteAttributeString("displayStream", cameras[4].DisplayStream.ToString());
-
-                xmlOut.WriteAttributeString("enableMotionDetection", cameras[4].EnableMotionDetection.ToString());
-                xmlOut.WriteAttributeString("motionDetectionInterval", cameras[4].MotionDetectionInterval.ToString());
-                xmlOut.WriteAttributeString("motionAlarmLevel", cameras[4].MotionAlarmLevel.ToString());
-                xmlOut.WriteAttributeString("motionRegions", cameras[4].MotionRegions.ToString());
-                xmlOut.WriteAttributeString("displayMotionRegion", cameras[4].DisplayMotionRegion.ToString());
-
-                xmlOut.WriteAttributeString("usingDeinterlaceFilter", cameras[4].UsingDeinterlaceFilter.ToString());
-                xmlOut.WriteAttributeString("deinterlaceFilterName", cameras[4].DeinterlaceFilterName.ToString());
-                xmlOut.WriteAttributeString("usingPlugins", cameras[4].UsingPlugins.ToString());
-                xmlOut.WriteAttributeString("description", cameras[4].Description);
-
-                xmlOut.WriteAttributeString("motionPolygonPointString", cameras[4].MotionPolygonPointString.ToString());
-                xmlOut.WriteAttributeString("motionPolygonColor", cameras[4].MotionPolygonColor.Name);
-                xmlOut.WriteAttributeString("displayMotionPolygon", cameras[4].DisplayMotionPolygon.ToString());
-
-                xmlOut.WriteAttributeString("lprRegions", cameras[4].LPRRegions.ToString());
-                xmlOut.WriteAttributeString("lprRegionColor", cameras[4].LPRRegionColor.Name);
-                xmlOut.WriteAttributeString("displayLPRRegion", cameras[4].DisplayLPRRegion.ToString());
-
-                xmlOut.WriteAttributeString("recognitionRegions", cameras[4].RecognitionRegions.ToString());
-                xmlOut.WriteAttributeString("recognitionRegionColor", cameras[4].RecognitionRegionColor.Name);
-                xmlOut.WriteAttributeString("displayRecognitionRegion", cameras[4].DisplayRecognitionRegion.ToString());
-
-                xmlOut.WriteAttributeString("minPlateWidth", cameras[4].MinPlateWidth.ToString());
-                xmlOut.WriteAttributeString("minPlateHeight", cameras[4].MinPlateHeight.ToString());
-                xmlOut.WriteAttributeString("maxPlateWidth", cameras[4].MaxPlateWidth.ToString());
-                xmlOut.WriteAttributeString("maxPlateHeight", cameras[4].MaxPlateHeight.ToString());
-
-                xmlOut.WriteAttributeString("minFaceWidth", cameras[4].MinFaceWidth.ToString());
-                xmlOut.WriteAttributeString("minFaceHeight", cameras[4].MinFaceHeight.ToString());
-                xmlOut.WriteAttributeString("maxFaceWidth", cameras[4].MaxFaceWidth.ToString());
-                xmlOut.WriteAttributeString("maxFaceHeight", cameras[4].MaxFaceHeight.ToString());
-
-                xmlOut.WriteAttributeString("minConfidenceDay", cameras[4].MinConfidenceDay.ToString());
-                xmlOut.WriteAttributeString("minConfidenceNight", cameras[4].MinConfidenceNight.ToString());
-
-                xmlOut.WriteAttributeString("gateID", cameras[4].GateID.ToString());
-                xmlOut.WriteAttributeString("laneID", cameras[4].LaneID.ToString());
-                xmlOut.WriteAttributeString("laneDirection", cameras[4].LaneDirection.ToString());
-                xmlOut.WriteAttributeString("laneLocation", cameras[4].LaneLocation.ToString());
-                xmlOut.WriteAttributeString("laneDescription", cameras[4].LaneDescription.ToString());
-                xmlOut.WriteAttributeString("gps", cameras[4].GPS.ToString());
-                xmlOut.WriteAttributeString("captureMode", cameras[4].CaptureMode.ToString());
-                xmlOut.WriteAttributeString("captureInterval", cameras[4].CaptureInterval.ToString());
-
-                xmlOut.WriteAttributeString("ioDevice", cameras[4].IODevice.ToString());
-                xmlOut.WriteAttributeString("output", cameras[4].Output.ToString());
-                xmlOut.WriteAttributeString("tgtd", cameras[4].TGTD.ToString());
-
-                xmlOut.WriteAttributeString("input", cameras[4].Input.ToString());
-                xmlOut.WriteAttributeString("tgcx", cameras[4].TGCX.ToString());
-                xmlOut.WriteAttributeString("tgn", cameras[4].TGN.ToString());
-
-                xmlOut.WriteAttributeString("enableExternalANPRServer", cameras[4].EnableExternalANPRServer.ToString());
-                xmlOut.WriteAttributeString("externalANPRServerIP", cameras[4].ExternalANPRServerIP.ToString());
-                xmlOut.WriteAttributeString("externalANPRServerPort", cameras[4].ExternalANPRServerPort.ToString());
-
-                xmlOut.WriteAttributeString("reportServerIP", cameras[4].ReportServerIP.ToString());
-                xmlOut.WriteAttributeString("reportServerPort", cameras[4].ReportServerPort.ToString());
-                xmlOut.WriteAttributeString("reportServerPath", cameras[4].ReportServerPath.ToString());
-
-                xmlOut.WriteAttributeString("videoPath", cameras[4].VideoPath);
-                xmlOut.WriteAttributeString("videoPath2", cameras[4].VideoPath2);
-
-                xmlOut.WriteEndElement();
-                #endregion
-
-                #region Camera6 node
-                xmlOut.WriteStartElement("Camera6");
-                xmlOut.WriteAttributeString("enable", cameras[5].Enable.ToString());
-                xmlOut.WriteAttributeString("id", cameras[5].ID.ToString());
-                xmlOut.WriteAttributeString("name", cameras[5].Name);
-                xmlOut.WriteAttributeString("videoSource", cameras[5].VideoSource);
-                xmlOut.WriteAttributeString("chanel", cameras[5].Chanel.ToString());
-                xmlOut.WriteAttributeString("streamIndex", cameras[5].StreamIndex.ToString());
-                xmlOut.WriteAttributeString("login", cameras[5].Login);
-                xmlOut.WriteAttributeString("password", cameras[5].Password);
-                xmlOut.WriteAttributeString("cameraType", cameras[5].CameraType.ToString());
-                xmlOut.WriteAttributeString("streamType", cameras[5].StreamType.ToString());
-                xmlOut.WriteAttributeString("protocolType", cameras[5].ProtocolType.ToString());
-                xmlOut.WriteAttributeString("resolution", cameras[5].Resolution);
-                xmlOut.WriteAttributeString("quality", cameras[5].Quality);
-                xmlOut.WriteAttributeString("frameRate", cameras[5].FrameRate.ToString());
-                xmlOut.WriteAttributeString("enableDualStream", cameras[5].EnableDualStream.ToString());
-                xmlOut.WriteAttributeString("streamType2", cameras[5].StreamType2.ToString());
-
-                xmlOut.WriteAttributeString("flipX", cameras[5].FlipX.ToString());
-                xmlOut.WriteAttributeString("flipY", cameras[5].FlipY.ToString());
-                xmlOut.WriteAttributeString("rotare90", cameras[5].Rotare90.ToString());
-                xmlOut.WriteAttributeString("textOverlay", cameras[5].TextOverlay.ToString());
-                xmlOut.WriteAttributeString("textOverlayColor", cameras[5].TextOverlayColor.Name);
-                xmlOut.WriteAttributeString("textOverlayLocation", ((int)cameras[5].TextOverlayLocation).ToString());
-                xmlOut.WriteAttributeString("textOverlaySize", cameras[5].TextOverlaySize.ToString());
-                xmlOut.WriteAttributeString("showOverlayFrameRate", cameras[5].ShowOverlayFrameRate.ToString());
-                xmlOut.WriteAttributeString("displayRate", cameras[5].DisplayRate.ToString());
-                xmlOut.WriteAttributeString("displayStream", cameras[5].DisplayStream.ToString());
-
-                xmlOut.WriteAttributeString("enableMotionDetection", cameras[5].EnableMotionDetection.ToString());
-                xmlOut.WriteAttributeString("motionDetectionInterval", cameras[5].MotionDetectionInterval.ToString());
-                xmlOut.WriteAttributeString("motionAlarmLevel", cameras[5].MotionAlarmLevel.ToString());
-                xmlOut.WriteAttributeString("motionRegions", cameras[5].MotionRegions.ToString());
-                xmlOut.WriteAttributeString("displayMotionRegion", cameras[5].DisplayMotionRegion.ToString());
-
-                xmlOut.WriteAttributeString("usingDeinterlaceFilter", cameras[5].UsingDeinterlaceFilter.ToString());
-                xmlOut.WriteAttributeString("deinterlaceFilterName", cameras[5].DeinterlaceFilterName.ToString());
-                xmlOut.WriteAttributeString("usingPlugins", cameras[5].UsingPlugins.ToString());
-                xmlOut.WriteAttributeString("description", cameras[5].Description);
-
-                xmlOut.WriteAttributeString("motionPolygonPointString", cameras[5].MotionPolygonPointString.ToString());
-                xmlOut.WriteAttributeString("motionPolygonColor", cameras[5].MotionPolygonColor.Name);
-                xmlOut.WriteAttributeString("displayMotionPolygon", cameras[5].DisplayMotionPolygon.ToString());
-
-                xmlOut.WriteAttributeString("lprRegions", cameras[5].LPRRegions.ToString());
-                xmlOut.WriteAttributeString("lprRegionColor", cameras[5].LPRRegionColor.Name);
-                xmlOut.WriteAttributeString("displayLPRRegion", cameras[5].DisplayLPRRegion.ToString());
-
-                xmlOut.WriteAttributeString("recognitionRegions", cameras[5].RecognitionRegions.ToString());
-                xmlOut.WriteAttributeString("recognitionRegionColor", cameras[5].RecognitionRegionColor.Name);
-                xmlOut.WriteAttributeString("displayRecognitionRegion", cameras[5].DisplayRecognitionRegion.ToString());
-
-                xmlOut.WriteAttributeString("minPlateWidth", cameras[5].MinPlateWidth.ToString());
-                xmlOut.WriteAttributeString("minPlateHeight", cameras[5].MinPlateHeight.ToString());
-                xmlOut.WriteAttributeString("maxPlateWidth", cameras[5].MaxPlateWidth.ToString());
-                xmlOut.WriteAttributeString("maxPlateHeight", cameras[5].MaxPlateHeight.ToString());
-
-                xmlOut.WriteAttributeString("minFaceWidth", cameras[5].MinFaceWidth.ToString());
-                xmlOut.WriteAttributeString("minFaceHeight", cameras[5].MinFaceHeight.ToString());
-                xmlOut.WriteAttributeString("maxFaceWidth", cameras[5].MaxFaceWidth.ToString());
-                xmlOut.WriteAttributeString("maxFaceHeight", cameras[5].MaxFaceHeight.ToString());
-
-                xmlOut.WriteAttributeString("minConfidenceDay", cameras[5].MinConfidenceDay.ToString());
-                xmlOut.WriteAttributeString("minConfidenceNight", cameras[5].MinConfidenceNight.ToString());
-
-                xmlOut.WriteAttributeString("gateID", cameras[5].GateID.ToString());
-                xmlOut.WriteAttributeString("laneID", cameras[5].LaneID.ToString());
-                xmlOut.WriteAttributeString("laneDirection", cameras[5].LaneDirection.ToString());
-                xmlOut.WriteAttributeString("laneLocation", cameras[5].LaneLocation.ToString());
-                xmlOut.WriteAttributeString("laneDescription", cameras[5].LaneDescription.ToString());
-                xmlOut.WriteAttributeString("gps", cameras[5].GPS.ToString());
-                xmlOut.WriteAttributeString("captureMode", cameras[5].CaptureMode.ToString());
-                xmlOut.WriteAttributeString("captureInterval", cameras[5].CaptureInterval.ToString());
-
-                xmlOut.WriteAttributeString("ioDevice", cameras[5].IODevice.ToString());
-                xmlOut.WriteAttributeString("output", cameras[5].Output.ToString());
-                xmlOut.WriteAttributeString("tgtd", cameras[5].TGTD.ToString());
-
-                xmlOut.WriteAttributeString("input", cameras[5].Input.ToString());
-                xmlOut.WriteAttributeString("tgcx", cameras[5].TGCX.ToString());
-                xmlOut.WriteAttributeString("tgn", cameras[5].TGN.ToString());
-
-                xmlOut.WriteAttributeString("enableExternalANPRServer", cameras[5].EnableExternalANPRServer.ToString());
-                xmlOut.WriteAttributeString("externalANPRServerIP", cameras[5].ExternalANPRServerIP.ToString());
-                xmlOut.WriteAttributeString("externalANPRServerPort", cameras[5].ExternalANPRServerPort.ToString());
-
-                xmlOut.WriteAttributeString("reportServerIP", cameras[5].ReportServerIP.ToString());
-                xmlOut.WriteAttributeString("reportServerPort", cameras[5].ReportServerPort.ToString());
-                xmlOut.WriteAttributeString("reportServerPath", cameras[5].ReportServerPath.ToString());
-
-                xmlOut.WriteAttributeString("videoPath", cameras[5].VideoPath);
-                xmlOut.WriteAttributeString("videoPath2", cameras[5].VideoPath2);
-
-                xmlOut.WriteEndElement();
-                #endregion
-
-                #region Camera7 node
-                xmlOut.WriteStartElement("Camera7");
-                xmlOut.WriteAttributeString("enable", cameras[6].Enable.ToString());
-                xmlOut.WriteAttributeString("id", cameras[6].ID.ToString());
-                xmlOut.WriteAttributeString("name", cameras[6].Name);
-                xmlOut.WriteAttributeString("videoSource", cameras[6].VideoSource);
-                xmlOut.WriteAttributeString("chanel", cameras[6].Chanel.ToString());
-                xmlOut.WriteAttributeString("streamIndex", cameras[6].StreamIndex.ToString());
-                xmlOut.WriteAttributeString("login", cameras[6].Login);
-                xmlOut.WriteAttributeString("password", cameras[6].Password);
-                xmlOut.WriteAttributeString("cameraType", cameras[6].CameraType.ToString());
-                xmlOut.WriteAttributeString("streamType", cameras[6].StreamType.ToString());
-                xmlOut.WriteAttributeString("protocolType", cameras[6].ProtocolType.ToString());
-                xmlOut.WriteAttributeString("resolution", cameras[6].Resolution);
-                xmlOut.WriteAttributeString("quality", cameras[6].Quality);
-                xmlOut.WriteAttributeString("frameRate", cameras[6].FrameRate.ToString());
-                xmlOut.WriteAttributeString("enableDualStream", cameras[6].EnableDualStream.ToString());
-                xmlOut.WriteAttributeString("streamType2", cameras[6].StreamType2.ToString());
-
-                xmlOut.WriteAttributeString("flipX", cameras[6].FlipX.ToString());
-                xmlOut.WriteAttributeString("flipY", cameras[6].FlipY.ToString());
-                xmlOut.WriteAttributeString("rotare90", cameras[6].Rotare90.ToString());
-                xmlOut.WriteAttributeString("textOverlay", cameras[6].TextOverlay.ToString());
-                xmlOut.WriteAttributeString("textOverlayColor", cameras[6].TextOverlayColor.Name);
-                xmlOut.WriteAttributeString("textOverlayLocation", ((int)cameras[6].TextOverlayLocation).ToString());
-                xmlOut.WriteAttributeString("textOverlaySize", cameras[6].TextOverlaySize.ToString());
-                xmlOut.WriteAttributeString("showOverlayFrameRate", cameras[6].ShowOverlayFrameRate.ToString());
-                xmlOut.WriteAttributeString("displayRate", cameras[6].DisplayRate.ToString());
-                xmlOut.WriteAttributeString("displayStream", cameras[6].DisplayStream.ToString());
-
-                xmlOut.WriteAttributeString("enableMotionDetection", cameras[6].EnableMotionDetection.ToString());
-                xmlOut.WriteAttributeString("motionDetectionInterval", cameras[6].MotionDetectionInterval.ToString());
-                xmlOut.WriteAttributeString("motionAlarmLevel", cameras[6].MotionAlarmLevel.ToString());
-                xmlOut.WriteAttributeString("motionRegions", cameras[6].MotionRegions.ToString());
-                xmlOut.WriteAttributeString("displayMotionRegion", cameras[6].DisplayMotionRegion.ToString());
-
-                xmlOut.WriteAttributeString("usingDeinterlaceFilter", cameras[6].UsingDeinterlaceFilter.ToString());
-                xmlOut.WriteAttributeString("deinterlaceFilterName", cameras[6].DeinterlaceFilterName.ToString());
-                xmlOut.WriteAttributeString("usingPlugins", cameras[6].UsingPlugins.ToString());
-                xmlOut.WriteAttributeString("description", cameras[6].Description);
-
-                xmlOut.WriteAttributeString("motionPolygonPointString", cameras[6].MotionPolygonPointString.ToString());
-                xmlOut.WriteAttributeString("motionPolygonColor", cameras[6].MotionPolygonColor.Name);
-                xmlOut.WriteAttributeString("displayMotionPolygon", cameras[6].DisplayMotionPolygon.ToString());
-
-                xmlOut.WriteAttributeString("lprRegions", cameras[6].LPRRegions.ToString());
-                xmlOut.WriteAttributeString("lprRegionColor", cameras[6].LPRRegionColor.Name);
-                xmlOut.WriteAttributeString("displayLPRRegion", cameras[6].DisplayLPRRegion.ToString());
-
-                xmlOut.WriteAttributeString("recognitionRegions", cameras[6].RecognitionRegions.ToString());
-                xmlOut.WriteAttributeString("recognitionRegionColor", cameras[6].RecognitionRegionColor.Name);
-                xmlOut.WriteAttributeString("displayRecognitionRegion", cameras[6].DisplayRecognitionRegion.ToString());
-
-                xmlOut.WriteAttributeString("minPlateWidth", cameras[6].MinPlateWidth.ToString());
-                xmlOut.WriteAttributeString("minPlateHeight", cameras[6].MinPlateHeight.ToString());
-                xmlOut.WriteAttributeString("maxPlateWidth", cameras[6].MaxPlateWidth.ToString());
-                xmlOut.WriteAttributeString("maxPlateHeight", cameras[6].MaxPlateHeight.ToString());
-
-                xmlOut.WriteAttributeString("minFaceWidth", cameras[6].MinFaceWidth.ToString());
-                xmlOut.WriteAttributeString("minFaceHeight", cameras[6].MinFaceHeight.ToString());
-                xmlOut.WriteAttributeString("maxFaceWidth", cameras[6].MaxFaceWidth.ToString());
-                xmlOut.WriteAttributeString("maxFaceHeight", cameras[6].MaxFaceHeight.ToString());
-
-                xmlOut.WriteAttributeString("minConfidenceDay", cameras[6].MinConfidenceDay.ToString());
-                xmlOut.WriteAttributeString("minConfidenceNight", cameras[6].MinConfidenceNight.ToString());
-
-                xmlOut.WriteAttributeString("gateID", cameras[6].GateID.ToString());
-                xmlOut.WriteAttributeString("laneID", cameras[6].LaneID.ToString());
-                xmlOut.WriteAttributeString("laneDirection", cameras[6].LaneDirection.ToString());
-                xmlOut.WriteAttributeString("laneLocation", cameras[6].LaneLocation.ToString());
-                xmlOut.WriteAttributeString("laneDescription", cameras[6].LaneDescription.ToString());
-                xmlOut.WriteAttributeString("gps", cameras[6].GPS.ToString());
-                xmlOut.WriteAttributeString("captureMode", cameras[6].CaptureMode.ToString());
-                xmlOut.WriteAttributeString("captureInterval", cameras[6].CaptureInterval.ToString());
-
-                xmlOut.WriteAttributeString("ioDevice", cameras[6].IODevice.ToString());
-                xmlOut.WriteAttributeString("output", cameras[6].Output.ToString());
-                xmlOut.WriteAttributeString("tgtd", cameras[6].TGTD.ToString());
-
-                xmlOut.WriteAttributeString("input", cameras[6].Input.ToString());
-                xmlOut.WriteAttributeString("tgcx", cameras[6].TGCX.ToString());
-                xmlOut.WriteAttributeString("tgn", cameras[6].TGN.ToString());
-
-                xmlOut.WriteAttributeString("enableExternalANPRServer", cameras[6].EnableExternalANPRServer.ToString());
-                xmlOut.WriteAttributeString("externalANPRServerIP", cameras[6].ExternalANPRServerIP.ToString());
-                xmlOut.WriteAttributeString("externalANPRServerPort", cameras[6].ExternalANPRServerPort.ToString());
-
-                xmlOut.WriteAttributeString("reportServerIP", cameras[6].ReportServerIP.ToString());
-                xmlOut.WriteAttributeString("reportServerPort", cameras[6].ReportServerPort.ToString());
-                xmlOut.WriteAttributeString("reportServerPath", cameras[6].ReportServerPath.ToString());
-
-                xmlOut.WriteAttributeString("videoPath", cameras[6].VideoPath);
-                xmlOut.WriteAttributeString("videoPath2", cameras[6].VideoPath2);
-
-                xmlOut.WriteEndElement();
-                #endregion
-
-                #region Camera8 node
-                xmlOut.WriteStartElement("Camera8");
-                xmlOut.WriteAttributeString("enable", cameras[7].Enable.ToString());
-                xmlOut.WriteAttributeString("id", cameras[7].ID.ToString());
-                xmlOut.WriteAttributeString("name", cameras[7].Name);
-                xmlOut.WriteAttributeString("videoSource", cameras[7].VideoSource);
-                xmlOut.WriteAttributeString("chanel", cameras[7].Chanel.ToString());
-                xmlOut.WriteAttributeString("streamIndex", cameras[7].StreamIndex.ToString());
-                xmlOut.WriteAttributeString("login", cameras[7].Login);
-                xmlOut.WriteAttributeString("password", cameras[7].Password);
-                xmlOut.WriteAttributeString("cameraType", cameras[7].CameraType.ToString());
-                xmlOut.WriteAttributeString("streamType", cameras[7].StreamType.ToString());
-                xmlOut.WriteAttributeString("protocolType", cameras[7].ProtocolType.ToString());
-                xmlOut.WriteAttributeString("resolution", cameras[7].Resolution);
-                xmlOut.WriteAttributeString("quality", cameras[7].Quality);
-                xmlOut.WriteAttributeString("frameRate", cameras[7].FrameRate.ToString());
-                xmlOut.WriteAttributeString("enableDualStream", cameras[7].EnableDualStream.ToString());
-                xmlOut.WriteAttributeString("streamType2", cameras[7].StreamType2.ToString());
-
-                xmlOut.WriteAttributeString("flipX", cameras[7].FlipX.ToString());
-                xmlOut.WriteAttributeString("flipY", cameras[7].FlipY.ToString());
-                xmlOut.WriteAttributeString("rotare90", cameras[7].Rotare90.ToString());
-                xmlOut.WriteAttributeString("textOverlay", cameras[7].TextOverlay.ToString());
-                xmlOut.WriteAttributeString("textOverlayColor", cameras[7].TextOverlayColor.Name);
-                xmlOut.WriteAttributeString("textOverlayLocation", ((int)cameras[7].TextOverlayLocation).ToString());
-                xmlOut.WriteAttributeString("textOverlaySize", cameras[7].TextOverlaySize.ToString());
-                xmlOut.WriteAttributeString("showOverlayFrameRate", cameras[7].ShowOverlayFrameRate.ToString());
-                xmlOut.WriteAttributeString("displayRate", cameras[7].DisplayRate.ToString());
-                xmlOut.WriteAttributeString("displayStream", cameras[7].DisplayStream.ToString());
-
-                xmlOut.WriteAttributeString("enableMotionDetection", cameras[7].EnableMotionDetection.ToString());
-                xmlOut.WriteAttributeString("motionDetectionInterval", cameras[7].MotionDetectionInterval.ToString());
-                xmlOut.WriteAttributeString("motionAlarmLevel", cameras[7].MotionAlarmLevel.ToString());
-                xmlOut.WriteAttributeString("motionRegions", cameras[7].MotionRegions.ToString());
-                xmlOut.WriteAttributeString("displayMotionRegion", cameras[7].DisplayMotionRegion.ToString());
-
-                xmlOut.WriteAttributeString("usingDeinterlaceFilter", cameras[7].UsingDeinterlaceFilter.ToString());
-                xmlOut.WriteAttributeString("deinterlaceFilterName", cameras[7].DeinterlaceFilterName.ToString());
-                xmlOut.WriteAttributeString("usingPlugins", cameras[7].UsingPlugins.ToString());
-                xmlOut.WriteAttributeString("description", cameras[7].Description);
-
-                xmlOut.WriteAttributeString("motionPolygonPointString", cameras[7].MotionPolygonPointString.ToString());
-                xmlOut.WriteAttributeString("motionPolygonColor", cameras[7].MotionPolygonColor.Name);
-                xmlOut.WriteAttributeString("displayMotionPolygon", cameras[7].DisplayMotionPolygon.ToString());
-
-                xmlOut.WriteAttributeString("lprRegions", cameras[7].LPRRegions.ToString());
-                xmlOut.WriteAttributeString("lprRegionColor", cameras[7].LPRRegionColor.Name);
-                xmlOut.WriteAttributeString("displayLPRRegion", cameras[7].DisplayLPRRegion.ToString());
-
-                xmlOut.WriteAttributeString("recognitionRegions", cameras[7].RecognitionRegions.ToString());
-                xmlOut.WriteAttributeString("recognitionRegionColor", cameras[7].RecognitionRegionColor.Name);
-                xmlOut.WriteAttributeString("displayRecognitionRegion", cameras[7].DisplayRecognitionRegion.ToString());
-
-                xmlOut.WriteAttributeString("minPlateWidth", cameras[7].MinPlateWidth.ToString());
-                xmlOut.WriteAttributeString("minPlateHeight", cameras[7].MinPlateHeight.ToString());
-                xmlOut.WriteAttributeString("maxPlateWidth", cameras[7].MaxPlateWidth.ToString());
-                xmlOut.WriteAttributeString("maxPlateHeight", cameras[7].MaxPlateHeight.ToString());
-
-                xmlOut.WriteAttributeString("minFaceWidth", cameras[7].MinFaceWidth.ToString());
-                xmlOut.WriteAttributeString("minFaceHeight", cameras[7].MinFaceHeight.ToString());
-                xmlOut.WriteAttributeString("maxFaceWidth", cameras[7].MaxFaceWidth.ToString());
-                xmlOut.WriteAttributeString("maxFaceHeight", cameras[7].MaxFaceHeight.ToString());
-
-                xmlOut.WriteAttributeString("minConfidenceDay", cameras[7].MinConfidenceDay.ToString());
-                xmlOut.WriteAttributeString("minConfidenceNight", cameras[7].MinConfidenceNight.ToString());
-
-                xmlOut.WriteAttributeString("gateID", cameras[7].GateID.ToString());
-                xmlOut.WriteAttributeString("laneID", cameras[7].LaneID.ToString());
-                xmlOut.WriteAttributeString("laneDirection", cameras[7].LaneDirection.ToString());
-                xmlOut.WriteAttributeString("laneLocation", cameras[7].LaneLocation.ToString());
-                xmlOut.WriteAttributeString("laneDescription", cameras[7].LaneDescription.ToString());
-                xmlOut.WriteAttributeString("gps", cameras[7].GPS.ToString());
-                xmlOut.WriteAttributeString("captureMode", cameras[7].CaptureMode.ToString());
-                xmlOut.WriteAttributeString("captureInterval", cameras[7].CaptureInterval.ToString());
-
-                xmlOut.WriteAttributeString("ioDevice", cameras[7].IODevice.ToString());
-                xmlOut.WriteAttributeString("output", cameras[7].Output.ToString());
-                xmlOut.WriteAttributeString("tgtd", cameras[7].TGTD.ToString());
-
-                xmlOut.WriteAttributeString("input", cameras[7].Input.ToString());
-                xmlOut.WriteAttributeString("tgcx", cameras[7].TGCX.ToString());
-                xmlOut.WriteAttributeString("tgn", cameras[7].TGN.ToString());
-
-                xmlOut.WriteAttributeString("enableExternalANPRServer", cameras[7].EnableExternalANPRServer.ToString());
-                xmlOut.WriteAttributeString("externalANPRServerIP", cameras[7].ExternalANPRServerIP.ToString());
-                xmlOut.WriteAttributeString("externalANPRServerPort", cameras[7].ExternalANPRServerPort.ToString());
-
-                xmlOut.WriteAttributeString("reportServerIP", cameras[7].ReportServerIP.ToString());
-                xmlOut.WriteAttributeString("reportServerPort", cameras[7].ReportServerPort.ToString());
-                xmlOut.WriteAttributeString("reportServerPath", cameras[7].ReportServerPath.ToString());
-
-                xmlOut.WriteAttributeString("videoPath", cameras[7].VideoPath);
-                xmlOut.WriteAttributeString("videoPath2", cameras[7].VideoPath2);
-
-                xmlOut.WriteEndElement();
-                #endregion
-
-                #region Camera9 node
-                xmlOut.WriteStartElement("Camera9");
-                xmlOut.WriteAttributeString("enable", cameras[9].Enable.ToString());
-                xmlOut.WriteAttributeString("id", cameras[8].ID.ToString());
-                xmlOut.WriteAttributeString("name", cameras[8].Name);
-                xmlOut.WriteAttributeString("videoSource", cameras[8].VideoSource);
-                xmlOut.WriteAttributeString("chanel", cameras[8].Chanel.ToString());
-                xmlOut.WriteAttributeString("streamIndex", cameras[8].StreamIndex.ToString());
-                xmlOut.WriteAttributeString("login", cameras[8].Login);
-                xmlOut.WriteAttributeString("password", cameras[8].Password);
-                xmlOut.WriteAttributeString("cameraType", cameras[8].CameraType.ToString());
-                xmlOut.WriteAttributeString("streamType", cameras[8].StreamType.ToString());
-                xmlOut.WriteAttributeString("protocolType", cameras[8].ProtocolType.ToString());
-                xmlOut.WriteAttributeString("resolution", cameras[8].Resolution);
-                xmlOut.WriteAttributeString("quality", cameras[8].Quality);
-                xmlOut.WriteAttributeString("frameRate", cameras[8].FrameRate.ToString());
-                xmlOut.WriteAttributeString("enableDualStream", cameras[8].EnableDualStream.ToString());
-                xmlOut.WriteAttributeString("streamType2", cameras[8].StreamType2.ToString());
-
-                xmlOut.WriteAttributeString("flipX", cameras[8].FlipX.ToString());
-                xmlOut.WriteAttributeString("flipY", cameras[8].FlipY.ToString());
-                xmlOut.WriteAttributeString("rotare90", cameras[8].Rotare90.ToString());
-                xmlOut.WriteAttributeString("textOverlay", cameras[8].TextOverlay.ToString());
-                xmlOut.WriteAttributeString("textOverlayColor", cameras[8].TextOverlayColor.Name);
-                xmlOut.WriteAttributeString("textOverlayLocation", ((int)cameras[8].TextOverlayLocation).ToString());
-                xmlOut.WriteAttributeString("textOverlaySize", cameras[8].TextOverlaySize.ToString());
-                xmlOut.WriteAttributeString("showOverlayFrameRate", cameras[8].ShowOverlayFrameRate.ToString());
-                xmlOut.WriteAttributeString("displayRate", cameras[8].DisplayRate.ToString());
-                xmlOut.WriteAttributeString("displayStream", cameras[8].DisplayStream.ToString());
-
-                xmlOut.WriteAttributeString("enableMotionDetection", cameras[8].EnableMotionDetection.ToString());
-                xmlOut.WriteAttributeString("motionDetectionInterval", cameras[8].MotionDetectionInterval.ToString());
-                xmlOut.WriteAttributeString("motionAlarmLevel", cameras[8].MotionAlarmLevel.ToString());
-                xmlOut.WriteAttributeString("motionRegions", cameras[8].MotionRegions.ToString());
-                xmlOut.WriteAttributeString("displayMotionRegion", cameras[8].DisplayMotionRegion.ToString());
-
-                xmlOut.WriteAttributeString("usingDeinterlaceFilter", cameras[8].UsingDeinterlaceFilter.ToString());
-                xmlOut.WriteAttributeString("deinterlaceFilterName", cameras[8].DeinterlaceFilterName.ToString());
-                xmlOut.WriteAttributeString("usingPlugins", cameras[8].UsingPlugins.ToString());
-                xmlOut.WriteAttributeString("description", cameras[8].Description);
-
-                xmlOut.WriteAttributeString("motionPolygonPointString", cameras[8].MotionPolygonPointString.ToString());
-                xmlOut.WriteAttributeString("motionPolygonColor", cameras[8].MotionPolygonColor.Name);
-                xmlOut.WriteAttributeString("displayMotionPolygon", cameras[8].DisplayMotionPolygon.ToString());
-
-                xmlOut.WriteAttributeString("lprRegions", cameras[8].LPRRegions.ToString());
-                xmlOut.WriteAttributeString("lprRegionColor", cameras[8].LPRRegionColor.Name);
-                xmlOut.WriteAttributeString("displayLPRRegion", cameras[8].DisplayLPRRegion.ToString());
-
-                xmlOut.WriteAttributeString("recognitionRegions", cameras[8].RecognitionRegions.ToString());
-                xmlOut.WriteAttributeString("recognitionRegionColor", cameras[8].RecognitionRegionColor.Name);
-                xmlOut.WriteAttributeString("displayRecognitionRegion", cameras[8].DisplayRecognitionRegion.ToString());
-
-                xmlOut.WriteAttributeString("minPlateWidth", cameras[8].MinPlateWidth.ToString());
-                xmlOut.WriteAttributeString("minPlateHeight", cameras[8].MinPlateHeight.ToString());
-                xmlOut.WriteAttributeString("maxPlateWidth", cameras[8].MaxPlateWidth.ToString());
-                xmlOut.WriteAttributeString("maxPlateHeight", cameras[8].MaxPlateHeight.ToString());
-
-                xmlOut.WriteAttributeString("minFaceWidth", cameras[8].MinFaceWidth.ToString());
-                xmlOut.WriteAttributeString("minFaceHeight", cameras[8].MinFaceHeight.ToString());
-                xmlOut.WriteAttributeString("maxFaceWidth", cameras[8].MaxFaceWidth.ToString());
-                xmlOut.WriteAttributeString("maxFaceHeight", cameras[8].MaxFaceHeight.ToString());
-
-                xmlOut.WriteAttributeString("minConfidenceDay", cameras[8].MinConfidenceDay.ToString());
-                xmlOut.WriteAttributeString("minConfidenceNight", cameras[8].MinConfidenceNight.ToString());
-
-                xmlOut.WriteAttributeString("gateID", cameras[8].GateID.ToString());
-                xmlOut.WriteAttributeString("laneID", cameras[8].LaneID.ToString());
-                xmlOut.WriteAttributeString("laneDirection", cameras[8].LaneDirection.ToString());
-                xmlOut.WriteAttributeString("laneLocation", cameras[8].LaneLocation.ToString());
-                xmlOut.WriteAttributeString("laneDescription", cameras[8].LaneDescription.ToString());
-                xmlOut.WriteAttributeString("gps", cameras[8].GPS.ToString());
-                xmlOut.WriteAttributeString("captureMode", cameras[8].CaptureMode.ToString());
-                xmlOut.WriteAttributeString("captureInterval", cameras[8].CaptureInterval.ToString());
-
-                xmlOut.WriteAttributeString("ioDevice", cameras[8].IODevice.ToString());
-                xmlOut.WriteAttributeString("output", cameras[8].Output.ToString());
-                xmlOut.WriteAttributeString("tgtd", cameras[8].TGTD.ToString());
-
-                xmlOut.WriteAttributeString("input", cameras[8].Input.ToString());
-                xmlOut.WriteAttributeString("tgcx", cameras[8].TGCX.ToString());
-                xmlOut.WriteAttributeString("tgn", cameras[8].TGN.ToString());
-
-                xmlOut.WriteAttributeString("enableExternalANPRServer", cameras[8].EnableExternalANPRServer.ToString());
-                xmlOut.WriteAttributeString("externalANPRServerIP", cameras[8].ExternalANPRServerIP.ToString());
-                xmlOut.WriteAttributeString("externalANPRServerPort", cameras[8].ExternalANPRServerPort.ToString());
-
-                xmlOut.WriteAttributeString("reportServerIP", cameras[8].ReportServerIP.ToString());
-                xmlOut.WriteAttributeString("reportServerPort", cameras[8].ReportServerPort.ToString());
-                xmlOut.WriteAttributeString("reportServerPath", cameras[8].ReportServerPath.ToString());
-
-                xmlOut.WriteAttributeString("videoPath", cameras[8].VideoPath);
-                xmlOut.WriteAttributeString("videoPath2", cameras[8].VideoPath2);
-
-                xmlOut.WriteEndElement();
-                #endregion
-
-                #region Camera10 node
-                xmlOut.WriteStartElement("Camera10");
-                xmlOut.WriteAttributeString("enable", cameras[9].Enable.ToString());
-                xmlOut.WriteAttributeString("id", cameras[9].ID.ToString());
-                xmlOut.WriteAttributeString("name", cameras[9].Name);
-                xmlOut.WriteAttributeString("videoSource", cameras[9].VideoSource);
-                xmlOut.WriteAttributeString("chanel", cameras[9].Chanel.ToString());
-                xmlOut.WriteAttributeString("streamIndex", cameras[9].StreamIndex.ToString());
-                xmlOut.WriteAttributeString("login", cameras[9].Login);
-                xmlOut.WriteAttributeString("password", cameras[9].Password);
-                xmlOut.WriteAttributeString("cameraType", cameras[9].CameraType.ToString());
-                xmlOut.WriteAttributeString("streamType", cameras[9].StreamType.ToString());
-                xmlOut.WriteAttributeString("protocolType", cameras[9].ProtocolType.ToString());
-                xmlOut.WriteAttributeString("resolution", cameras[9].Resolution);
-                xmlOut.WriteAttributeString("quality", cameras[9].Quality);
-                xmlOut.WriteAttributeString("frameRate", cameras[9].FrameRate.ToString());
-                xmlOut.WriteAttributeString("enableDualStream", cameras[9].EnableDualStream.ToString());
-                xmlOut.WriteAttributeString("streamType2", cameras[9].StreamType2.ToString());
-
-                xmlOut.WriteAttributeString("flipX", cameras[9].FlipX.ToString());
-                xmlOut.WriteAttributeString("flipY", cameras[9].FlipY.ToString());
-                xmlOut.WriteAttributeString("rotare90", cameras[9].Rotare90.ToString());
-                xmlOut.WriteAttributeString("textOverlay", cameras[9].TextOverlay.ToString());
-                xmlOut.WriteAttributeString("textOverlayColor", cameras[9].TextOverlayColor.Name);
-                xmlOut.WriteAttributeString("textOverlayLocation", ((int)cameras[9].TextOverlayLocation).ToString());
-                xmlOut.WriteAttributeString("textOverlaySize", cameras[9].TextOverlaySize.ToString());
-                xmlOut.WriteAttributeString("showOverlayFrameRate", cameras[9].ShowOverlayFrameRate.ToString());
-                xmlOut.WriteAttributeString("displayRate", cameras[9].DisplayRate.ToString());
-                xmlOut.WriteAttributeString("displayStream", cameras[9].DisplayStream.ToString());
-
-                xmlOut.WriteAttributeString("enableMotionDetection", cameras[9].EnableMotionDetection.ToString());
-                xmlOut.WriteAttributeString("motionDetectionInterval", cameras[9].MotionDetectionInterval.ToString());
-                xmlOut.WriteAttributeString("motionAlarmLevel", cameras[9].MotionAlarmLevel.ToString());
-                xmlOut.WriteAttributeString("motionRegions", cameras[9].MotionRegions.ToString());
-                xmlOut.WriteAttributeString("displayMotionRegion", cameras[9].DisplayMotionRegion.ToString());
-
-                xmlOut.WriteAttributeString("usingDeinterlaceFilter", cameras[9].UsingDeinterlaceFilter.ToString());
-                xmlOut.WriteAttributeString("deinterlaceFilterName", cameras[9].DeinterlaceFilterName.ToString());
-                xmlOut.WriteAttributeString("usingPlugins", cameras[9].UsingPlugins.ToString());
-                xmlOut.WriteAttributeString("description", cameras[9].Description);
-
-                xmlOut.WriteAttributeString("motionPolygonPointString", cameras[9].MotionPolygonPointString.ToString());
-                xmlOut.WriteAttributeString("motionPolygonColor", cameras[9].MotionPolygonColor.Name);
-                xmlOut.WriteAttributeString("displayMotionPolygon", cameras[9].DisplayMotionPolygon.ToString());
-
-                xmlOut.WriteAttributeString("lprRegions", cameras[9].LPRRegions.ToString());
-                xmlOut.WriteAttributeString("lprRegionColor", cameras[9].LPRRegionColor.Name);
-                xmlOut.WriteAttributeString("displayLPRRegion", cameras[9].DisplayLPRRegion.ToString());
-
-                xmlOut.WriteAttributeString("recognitionRegions", cameras[9].RecognitionRegions.ToString());
-                xmlOut.WriteAttributeString("recognitionRegionColor", cameras[9].RecognitionRegionColor.Name);
-                xmlOut.WriteAttributeString("displayRecognitionRegion", cameras[9].DisplayRecognitionRegion.ToString());
-
-                xmlOut.WriteAttributeString("minPlateWidth", cameras[9].MinPlateWidth.ToString());
-                xmlOut.WriteAttributeString("minPlateHeight", cameras[9].MinPlateHeight.ToString());
-                xmlOut.WriteAttributeString("maxPlateWidth", cameras[9].MaxPlateWidth.ToString());
-                xmlOut.WriteAttributeString("maxPlateHeight", cameras[9].MaxPlateHeight.ToString());
-
-                xmlOut.WriteAttributeString("minFaceWidth", cameras[9].MinFaceWidth.ToString());
-                xmlOut.WriteAttributeString("minFaceHeight", cameras[9].MinFaceHeight.ToString());
-                xmlOut.WriteAttributeString("maxFaceWidth", cameras[9].MaxFaceWidth.ToString());
-                xmlOut.WriteAttributeString("maxFaceHeight", cameras[9].MaxFaceHeight.ToString());
-
-                xmlOut.WriteAttributeString("minConfidenceDay", cameras[9].MinConfidenceDay.ToString());
-                xmlOut.WriteAttributeString("minConfidenceNight", cameras[9].MinConfidenceNight.ToString());
-
-                xmlOut.WriteAttributeString("gateID", cameras[9].GateID.ToString());
-                xmlOut.WriteAttributeString("laneID", cameras[9].LaneID.ToString());
-                xmlOut.WriteAttributeString("laneDirection", cameras[9].LaneDirection.ToString());
-                xmlOut.WriteAttributeString("laneLocation", cameras[9].LaneLocation.ToString());
-                xmlOut.WriteAttributeString("laneDescription", cameras[9].LaneDescription.ToString());
-                xmlOut.WriteAttributeString("gps", cameras[9].GPS.ToString());
-                xmlOut.WriteAttributeString("captureMode", cameras[9].CaptureMode.ToString());
-                xmlOut.WriteAttributeString("captureInterval", cameras[9].CaptureInterval.ToString());
-
-                xmlOut.WriteAttributeString("ioDevice", cameras[9].IODevice.ToString());
-                xmlOut.WriteAttributeString("output", cameras[9].Output.ToString());
-                xmlOut.WriteAttributeString("tgtd", cameras[9].TGTD.ToString());
-
-                xmlOut.WriteAttributeString("input", cameras[9].Input.ToString());
-                xmlOut.WriteAttributeString("tgcx", cameras[9].TGCX.ToString());
-                xmlOut.WriteAttributeString("tgn", cameras[9].TGN.ToString());
-
-                xmlOut.WriteAttributeString("enableExternalANPRServer", cameras[9].EnableExternalANPRServer.ToString());
-                xmlOut.WriteAttributeString("externalANPRServerIP", cameras[9].ExternalANPRServerIP.ToString());
-                xmlOut.WriteAttributeString("externalANPRServerPort", cameras[9].ExternalANPRServerPort.ToString());
-
-                xmlOut.WriteAttributeString("reportServerIP", cameras[9].ReportServerIP.ToString());
-                xmlOut.WriteAttributeString("reportServerPort", cameras[9].ReportServerPort.ToString());
-                xmlOut.WriteAttributeString("reportServerPath", cameras[9].ReportServerPath.ToString());
-
-                xmlOut.WriteAttributeString("videoPath", cameras[9].VideoPath);
-                xmlOut.WriteAttributeString("videoPath2", cameras[9].VideoPath2);
-
-                xmlOut.WriteEndElement();
-                #endregion
-
-                #region io device1
-                xmlOut.WriteStartElement("IODevice1");
-                xmlOut.WriteAttributeString("enable", ioDevices[0].Enable.ToString());
-                xmlOut.WriteAttributeString("id", ioDevices[0].ID.ToString());
-                xmlOut.WriteAttributeString("name", ioDevices[0].Name);
-                xmlOut.WriteAttributeString("deviceID", ioDevices[0].DeviceID.ToString());
-                xmlOut.WriteAttributeString("deviceType", ioDevices[0].DeviceType.ToString());
-                xmlOut.WriteAttributeString("deviceModel", ioDevices[0].DeviceModel.ToString());
-                xmlOut.WriteAttributeString("commType", ioDevices[0].CommType.ToString());
-                xmlOut.WriteAttributeString("comPort", ioDevices[0].ComPort);
-                xmlOut.WriteAttributeString("baudRate", ioDevices[0].BaudRate.ToString());
-                xmlOut.WriteAttributeString("ioNormalState", ioDevices[0].NormalState.ToString());
-                xmlOut.WriteAttributeString("description", ioDevices[0].Description);
-                xmlOut.WriteEndElement();
-                #endregion
-
-                #region io device2
-                xmlOut.WriteStartElement("IODevice2");
-                xmlOut.WriteAttributeString("enable", ioDevices[1].Enable.ToString());
-                xmlOut.WriteAttributeString("id", ioDevices[1].ID.ToString());
-                xmlOut.WriteAttributeString("name", ioDevices[1].Name);
-                xmlOut.WriteAttributeString("deviceID", ioDevices[1].DeviceID.ToString());
-                xmlOut.WriteAttributeString("deviceType", ioDevices[1].DeviceType.ToString());
-                xmlOut.WriteAttributeString("deviceModel", ioDevices[1].DeviceModel.ToString());
-                xmlOut.WriteAttributeString("commType", ioDevices[1].CommType.ToString());
-                xmlOut.WriteAttributeString("comPort", ioDevices[1].ComPort);
-                xmlOut.WriteAttributeString("baudRate", ioDevices[1].BaudRate.ToString());
-                xmlOut.WriteAttributeString("ioNormalState", ioDevices[1].NormalState.ToString());
-                xmlOut.WriteAttributeString("description", ioDevices[1].Description);
-                xmlOut.WriteEndElement();
-                #endregion
-
-                #region io device3
-                xmlOut.WriteStartElement("IODevice3");
-                xmlOut.WriteAttributeString("enable", ioDevices[2].Enable.ToString());
-                xmlOut.WriteAttributeString("id", ioDevices[2].ID.ToString());
-                xmlOut.WriteAttributeString("name", ioDevices[2].Name);
-                xmlOut.WriteAttributeString("deviceID", ioDevices[2].DeviceID.ToString());
-                xmlOut.WriteAttributeString("deviceType", ioDevices[2].DeviceType.ToString());
-                xmlOut.WriteAttributeString("deviceModel", ioDevices[2].DeviceModel.ToString());
-                xmlOut.WriteAttributeString("commType", ioDevices[2].CommType.ToString());
-                xmlOut.WriteAttributeString("comPort", ioDevices[2].ComPort);
-                xmlOut.WriteAttributeString("baudRate", ioDevices[2].BaudRate.ToString());
-                xmlOut.WriteAttributeString("ioNormalState", ioDevices[2].NormalState.ToString());
-                xmlOut.WriteAttributeString("description", ioDevices[2].Description);
-                xmlOut.WriteEndElement();
-                #endregion
-
-                #region io device4
-                xmlOut.WriteStartElement("IODevice4");
-                xmlOut.WriteAttributeString("enable", ioDevices[3].Enable.ToString());
-                xmlOut.WriteAttributeString("id", ioDevices[3].ID.ToString());
-                xmlOut.WriteAttributeString("name", ioDevices[3].Name);
-                xmlOut.WriteAttributeString("deviceID", ioDevices[3].DeviceID.ToString());
-                xmlOut.WriteAttributeString("deviceType", ioDevices[3].DeviceType.ToString());
-                xmlOut.WriteAttributeString("deviceModel", ioDevices[3].DeviceModel.ToString());
-                xmlOut.WriteAttributeString("commType", ioDevices[3].CommType.ToString());
-                xmlOut.WriteAttributeString("comPort", ioDevices[3].ComPort);
-                xmlOut.WriteAttributeString("baudRate", ioDevices[3].BaudRate.ToString());
-                xmlOut.WriteAttributeString("ioNormalState", ioDevices[3].NormalState.ToString());
-                xmlOut.WriteAttributeString("description", ioDevices[3].Description);
-                xmlOut.WriteEndElement();
-                #endregion
-
-                #region io device5
-                xmlOut.WriteStartElement("IODevice5");
-                xmlOut.WriteAttributeString("enable", ioDevices[4].Enable.ToString());
-                xmlOut.WriteAttributeString("id", ioDevices[4].ID.ToString());
-                xmlOut.WriteAttributeString("name", ioDevices[4].Name);
-                xmlOut.WriteAttributeString("deviceID", ioDevices[4].DeviceID.ToString());
-                xmlOut.WriteAttributeString("deviceType", ioDevices[4].DeviceType.ToString());
-                xmlOut.WriteAttributeString("deviceModel", ioDevices[4].DeviceModel.ToString());
-                xmlOut.WriteAttributeString("commType", ioDevices[4].CommType.ToString());
-                xmlOut.WriteAttributeString("comPort", ioDevices[4].ComPort);
-                xmlOut.WriteAttributeString("baudRate", ioDevices[4].BaudRate.ToString());
-                xmlOut.WriteAttributeString("ioNormalState", ioDevices[4].NormalState.ToString());
-                xmlOut.WriteAttributeString("description", ioDevices[4].Description);
-                xmlOut.WriteEndElement();
-                #endregion
-
-                #region io device6
-                xmlOut.WriteStartElement("IODevice6");
-                xmlOut.WriteAttributeString("enable", ioDevices[5].Enable.ToString());
-                xmlOut.WriteAttributeString("id", ioDevices[5].ID.ToString());
-                xmlOut.WriteAttributeString("name", ioDevices[5].Name);
-                xmlOut.WriteAttributeString("deviceID", ioDevices[5].DeviceID.ToString());
-                xmlOut.WriteAttributeString("deviceType", ioDevices[5].DeviceType.ToString());
-                xmlOut.WriteAttributeString("deviceModel", ioDevices[5].DeviceModel.ToString());
-                xmlOut.WriteAttributeString("commType", ioDevices[5].CommType.ToString());
-                xmlOut.WriteAttributeString("comPort", ioDevices[5].ComPort);
-                xmlOut.WriteAttributeString("baudRate", ioDevices[5].BaudRate.ToString());
-                xmlOut.WriteAttributeString("ioNormalState", ioDevices[5].NormalState.ToString());
-                xmlOut.WriteAttributeString("description", ioDevices[5].Description);
-                xmlOut.WriteEndElement();
-                #endregion
-
-                #region io device7
-                xmlOut.WriteStartElement("IODevice7");
-                xmlOut.WriteAttributeString("enable", ioDevices[6].Enable.ToString());
-                xmlOut.WriteAttributeString("id", ioDevices[6].ID.ToString());
-                xmlOut.WriteAttributeString("name", ioDevices[6].Name);
-                xmlOut.WriteAttributeString("deviceID", ioDevices[6].DeviceID.ToString());
-                xmlOut.WriteAttributeString("deviceType", ioDevices[6].DeviceType.ToString());
-                xmlOut.WriteAttributeString("deviceModel", ioDevices[6].DeviceModel.ToString());
-                xmlOut.WriteAttributeString("commType", ioDevices[6].CommType.ToString());
-                xmlOut.WriteAttributeString("comPort", ioDevices[6].ComPort);
-                xmlOut.WriteAttributeString("baudRate", ioDevices[6].BaudRate.ToString());
-                xmlOut.WriteAttributeString("ioNormalState", ioDevices[6].NormalState.ToString());
-                xmlOut.WriteAttributeString("description", ioDevices[6].Description);
-                xmlOut.WriteEndElement();
-                #endregion
-
-                #region io device8
-                xmlOut.WriteStartElement("IODevice8");
-                xmlOut.WriteAttributeString("enable", ioDevices[7].Enable.ToString());
-                xmlOut.WriteAttributeString("id", ioDevices[7].ID.ToString());
-                xmlOut.WriteAttributeString("name", ioDevices[7].Name);
-                xmlOut.WriteAttributeString("deviceID", ioDevices[7].DeviceID.ToString());
-                xmlOut.WriteAttributeString("deviceType", ioDevices[7].DeviceType.ToString());
-                xmlOut.WriteAttributeString("deviceModel", ioDevices[7].DeviceModel.ToString());
-                xmlOut.WriteAttributeString("commType", ioDevices[7].CommType.ToString());
-                xmlOut.WriteAttributeString("comPort", ioDevices[7].ComPort);
-                xmlOut.WriteAttributeString("baudRate", ioDevices[7].BaudRate.ToString());
-                xmlOut.WriteAttributeString("ioNormalState", ioDevices[7].NormalState.ToString());
-                xmlOut.WriteAttributeString("description", ioDevices[7].Description);
-                xmlOut.WriteEndElement();
-                #endregion
-
-                #region io device9
-                xmlOut.WriteStartElement("IODevice9");
-                xmlOut.WriteAttributeString("enable", ioDevices[8].Enable.ToString());
-                xmlOut.WriteAttributeString("id", ioDevices[8].ID.ToString());
-                xmlOut.WriteAttributeString("name", ioDevices[8].Name);
-                xmlOut.WriteAttributeString("deviceID", ioDevices[8].DeviceID.ToString());
-                xmlOut.WriteAttributeString("deviceType", ioDevices[8].DeviceType.ToString());
-                xmlOut.WriteAttributeString("deviceModel", ioDevices[8].DeviceModel.ToString());
-                xmlOut.WriteAttributeString("commType", ioDevices[8].CommType.ToString());
-                xmlOut.WriteAttributeString("comPort", ioDevices[8].ComPort);
-                xmlOut.WriteAttributeString("baudRate", ioDevices[8].BaudRate.ToString());
-                xmlOut.WriteAttributeString("ioNormalState", ioDevices[8].NormalState.ToString());
-                xmlOut.WriteAttributeString("description", ioDevices[8].Description);
-                xmlOut.WriteEndElement();
-                #endregion
-
-                #region io device10
-                xmlOut.WriteStartElement("IODevice10");
-                xmlOut.WriteAttributeString("enable", ioDevices[9].Enable.ToString());
-                xmlOut.WriteAttributeString("id", ioDevices[9].ID.ToString());
-                xmlOut.WriteAttributeString("name", ioDevices[9].Name);
-                xmlOut.WriteAttributeString("deviceID", ioDevices[9].DeviceID.ToString());
-                xmlOut.WriteAttributeString("deviceType", ioDevices[9].DeviceType.ToString());
-                xmlOut.WriteAttributeString("deviceModel", ioDevices[9].DeviceModel.ToString());
-                xmlOut.WriteAttributeString("commType", ioDevices[9].CommType.ToString());
-                xmlOut.WriteAttributeString("comPort", ioDevices[9].ComPort);
-                xmlOut.WriteAttributeString("baudRate", ioDevices[9].BaudRate.ToString());
-                xmlOut.WriteAttributeString("ioNormalState", ioDevices[9].NormalState.ToString());
-                xmlOut.WriteAttributeString("description", ioDevices[9].Description);
-                xmlOut.WriteEndElement();
-                #endregion
-
-                xmlOut.WriteEndElement();
-
-                // close file
-                xmlOut.Close();
+                CameraRepository.SaveMachineId(configDirectory, idMayTinh);
+
+                if (!CameraRepository.SaveAll(databaseConnection, idMayTinh, cameras, ioDevices))
+                {
+                    logger.Error("Không lưu được cấu hình camera vào DB: " + databaseConnection.LastError);
+                    MessageBox.Show("Không lưu được cấu hình camera vào CSDL.", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                }
             }
             catch (Exception ex)
             {
-                MessageBox.Show(ex.ToString());
                 logger.Error(ex.ToString());
+                MessageBox.Show(ex.ToString());
             }
         }
         #endregion
@@ -4093,36 +1396,37 @@ namespace STM_AnNinh
                 string luuDSDiaDiem = JsonConvert.SerializeObject(dsDiaDiem, Newtonsoft.Json.Formatting.Indented);
                 string ttMQTTServer = JsonConvert.SerializeObject(thongTinMQTTServer, Newtonsoft.Json.Formatting.Indented);
 
+                var prm = new Dictionary<string, object>();
                 if (!ExecuteCommand("update tbl_options set " +
-                    "page_record_count = " + soBanGhiPhanTrang + ", " +
-                    "page_face_count = " + soKhuonMatPhanTrang + " , " +
-                    "departments_json = '" + luuDSPhongBan + "', " +
-                    "positions_json = '" + luuDSChucVu + "', " +
-                    "groups_json = '" + luuDSNhom + "', " +
-                    "locations_json = '" + luuDSDiaDiem + "', " +
-                    "min_face_detect_width = " + minChieuRongKMPhatHien + ", " +
-                    "max_face_detect_width = " + maxChieuRongKMPhatHien + ", " +
-                    "group_merge_seconds = " + tgGomNhom + ", " +
-                    "is_save_face_without_feature = '" + isLuuKMKhongCoDacTrung + "', " +
-                    "min_score_threshold = " + nguongScoreThapNhat + ", " +
-                    "max_score_threshold = " + nguongScoreCaoNhat + ", " +
-                    "elasticsearch_result_limit = " + ghKetQuaTrongElasticSearch + ", " +
-                    "face_search_retention_months = " + soThangLuuDuLieuFaceSearch + ", " +
-                    "match_trackbar_threshold = " + nguongChonTrackbarDoiChieu + ", " +
-                    "match_trackbar_threshold2 = " + nguongChonTrackbarDoiChieu2 + ", " +
-                    "is_group_similar_match = '" + isGomNhomDoiChieuGiong + "', " +
-                    "is_group_different_match = '" + isGomNhomDoiChieuKhac + "', " +
-                    "different_match_group_score_limit = " + diemGHGomNhomDoiChieuKhac + ", " +
-                    "is_age_gender = '" + isTuoiGioiTinh + "', " +
-                    "is_show_registered_image = '" + isHienKemAnhDangKy + "', " +
-                    "is_separate_threshold_for_clear_face = '" + isDatNguongRiengChoMatRoNet + "', " +
-                    "face_width_threshold2 = " + doRongKMNguong2 + ", " +
-                    "mqtt_server_json = '" + ttMQTTServer + "', " +
-                    "alert_countdown_seconds = " + thoiGianHienCanhBaoPopup + ", " +         
-                    "is_emotion = '" + isFaceEmotion + "', " +
-                    "extra_recognition_face_count = '" + gioiHanSoHangDoiGuiDenAi + "', " +
-                    "lock_recognition_after_open_seconds = '" + gioiHanTongThoiGianNhanDang + "', " +                    
-                    "is_mask_glasses_beard = '" + isFaceKhauTrangKinhRau + "' where ID = 0"))
+                    "page_record_count = " + P(prm, soBanGhiPhanTrang) + ", " +
+                    "page_face_count = " + P(prm, soKhuonMatPhanTrang) + " , " +
+                    "departments_json = " + P(prm, luuDSPhongBan) + ", " +
+                    "positions_json = " + P(prm, luuDSChucVu) + ", " +
+                    "groups_json = " + P(prm, luuDSNhom) + ", " +
+                    "locations_json = " + P(prm, luuDSDiaDiem) + ", " +
+                    "min_face_detect_width = " + P(prm, minChieuRongKMPhatHien) + ", " +
+                    "max_face_detect_width = " + P(prm, maxChieuRongKMPhatHien) + ", " +
+                    "group_merge_seconds = " + P(prm, tgGomNhom) + ", " +
+                    "is_save_face_without_feature = " + P(prm, isLuuKMKhongCoDacTrung) + ", " +
+                    "min_score_threshold = " + P(prm, nguongScoreThapNhat) + ", " +
+                    "max_score_threshold = " + P(prm, nguongScoreCaoNhat) + ", " +
+                    "elasticsearch_result_limit = " + P(prm, ghKetQuaTrongElasticSearch) + ", " +
+                    "face_search_retention_months = " + P(prm, soThangLuuDuLieuFaceSearch) + ", " +
+                    "match_trackbar_threshold = " + P(prm, nguongChonTrackbarDoiChieu) + ", " +
+                    "match_trackbar_threshold2 = " + P(prm, nguongChonTrackbarDoiChieu2) + ", " +
+                    "is_group_similar_match = " + P(prm, isGomNhomDoiChieuGiong) + ", " +
+                    "is_group_different_match = " + P(prm, isGomNhomDoiChieuKhac) + ", " +
+                    "different_match_group_score_limit = " + P(prm, diemGHGomNhomDoiChieuKhac) + ", " +
+                    "is_age_gender = " + P(prm, isTuoiGioiTinh) + ", " +
+                    "is_show_registered_image = " + P(prm, isHienKemAnhDangKy) + ", " +
+                    "is_separate_threshold_for_clear_face = " + P(prm, isDatNguongRiengChoMatRoNet) + ", " +
+                    "face_width_threshold2 = " + P(prm, doRongKMNguong2) + ", " +
+                    "mqtt_server_json = " + P(prm, ttMQTTServer) + ", " +
+                    "alert_countdown_seconds = " + P(prm, thoiGianHienCanhBaoPopup) + ", " +         
+                    "is_emotion = " + P(prm, isFaceEmotion) + ", " +
+                    "extra_recognition_face_count = " + P(prm, gioiHanSoHangDoiGuiDenAi) + ", " +
+                    "lock_recognition_after_open_seconds = " + P(prm, gioiHanTongThoiGianNhanDang) + ", " +                    
+                    "is_mask_glasses_beard = " + P(prm, isFaceKhauTrangKinhRau) + " where ID = 0", prm))
                 {
                     MessageBox.Show("Có lỗi lưu dữ liệu");
                 }
@@ -4224,7 +1528,9 @@ namespace STM_AnNinh
             byte[] logoCompanyByte = SilverSea.Untilities.ByteUntils.GetByteArray(logoImage);
             #endregion
 
-            if (ExecuteCommand("update tbl_company_infos set company_name = '" + companyName1 + "', company_address = '" + companyAddress1 + "', company_tel = '" + tel + "', website = '" + website1 + "', logo_company_image = @LogoCompanyByte, company_name_report = '" + companyNameReport1 + "', company_address_report = '" + companyAddressReport1 + "' where ID = 0 ", "LogoCompanyByte", logoCompanyByte))
+            if (ExecuteCommand("update tbl_company_infos set company_name = @name, company_address = @addr, company_tel = @tel, website = @web, logo_company_image = @LogoCompanyByte, company_name_report = @nameRep, company_address_report = @addrRep where id = 0",
+                new { name = companyName1, addr = companyAddress1, tel = tel, web = website1, nameRep = companyNameReport1, addrRep = companyAddressReport1 },
+                "LogoCompanyByte", logoCompanyByte))
             {
                 this.companyName = companyName;
                 this.companyAddress = companyAddress;
@@ -4537,9 +1843,13 @@ namespace STM_AnNinh
         // Các trường quyền kiểu cũ trong User/NhomUser (QuanLyNhanVien = "Xem=True;Them=True;..." ...)
         // vẫn được giữ để các form không phải đổi; chúng được tính từ mã quyền ở tbl_permissions.
 
-        static string SqlStr(string s)
+        // Đăng ký 1 giá trị làm tham số @pN trong từ điển prm và trả về tên tham số để ghép vào câu SQL.
+        // Dùng thay cho việc nối trực tiếp dữ liệu người dùng vào chuỗi SQL (an toàn với dấu ' và SQL injection).
+        public static string P(Dictionary<string, object> prm, object value)
         {
-            return (s ?? "").Replace("'", "''");
+            string name = "p" + prm.Count;
+            prm[name] = value ?? "";
+            return "@" + name;
         }
 
         // lấy 1 cờ trong chuỗi quyền kiểu cũ, ví dụ Flag("Xem=True;Sua=False", "Xem")
@@ -4622,15 +1932,7 @@ namespace STM_AnNinh
         }
 
         // ghi lại toàn bộ quyền của 1 vai trò
-        void SaveRolePermissions(long roleId, HashSet<string> perms)
-        {
-            ExecuteCommand("delete from tbl_role_permissions where role_id = " + roleId);
-            if (perms.Count > 0)
-            {
-                string list = string.Join(",", perms.Select(p => "'" + SqlStr(p) + "'"));
-                ExecuteCommand("insert into tbl_role_permissions (role_id, permission_id) select " + roleId + ", id from tbl_permissions where code in (" + list + ")");
-            }
-        }
+
 
         // Ô "Xem" là điều kiện của Thêm/Sửa/Xóa: tick Thêm/Sửa/Xóa thì tự tick Xem; bỏ tick Xem thì bỏ các ô còn lại cùng hàng.
         public static void LinkViewCheckbox(CheckBox xem, params CheckBox[] others)
@@ -4643,14 +1945,6 @@ namespace STM_AnNinh
             xem.CheckedChanged += (s, e) => { if (!xem.Checked) foreach (CheckBox o in others) o.Checked = false; };
         }
 
-        // truy vấn người dùng kèm vai trò: group_id = id vai trò (tên cũ là nhóm), perms = mã quyền của vai trò (phân tách bằng dấu phẩy)
-        const string UserSelect =
-            "select u.id, u.name, u.login, u.password_hash, u.description, g.role_id, g.group_id, g.perms " +
-            "from tbl_users u left join lateral (" +
-            "select r.id as role_id, " +
-            "r.id as group_id, " +
-            "coalesce((select string_agg(p.code, ',') from tbl_role_permissions rp join tbl_permissions p on p.id = rp.permission_id where rp.role_id = r.id), '') as perms " +
-            "from tbl_user_roles ur join tbl_roles r on r.id = ur.role_id where ur.user_id = u.id order by ur.role_id limit 1) g on true ";
 
         #endregion
 
@@ -4662,25 +1956,16 @@ namespace STM_AnNinh
             nhomUsers.Clear();
             try
             {
-                // tất cả vai trò
-                DataTable dt = databaseConnection.GetTable(
-                    "select r.id, r.name, r.description, " +
-                    "coalesce((select string_agg(p.code, ',') from tbl_role_permissions rp join tbl_permissions p on p.id = rp.permission_id where rp.role_id = r.id), '') as perms " +
-                    "from tbl_roles r order by r.id");
-                if (dt != null)
+                foreach (STM.Data.RoleRecord r in Repo.Rbac.GetRoles())
                 {
-                    foreach (DataRow dtr in dt.Rows)
-                    {
-                        NhomUser nhomUser = new NhomUser();
-                        nhomUser.ID = Convert.ToInt32(dtr["id"].ToString());
-                        nhomUser.TenNhom = dtr["name"].ToString();
-                        nhomUser.GhiChu = dtr["description"].ToString();
-                        ApplyPermissions(nhomUser, SplitPermissions(dtr["perms"].ToString()));
+                    NhomUser nhomUser = new NhomUser();
+                    nhomUser.ID = r.Id;
+                    nhomUser.TenNhom = r.Name;
+                    nhomUser.GhiChu = r.Description ?? "";
+                    ApplyPermissions(nhomUser, r.Permissions);
 
-                        nhomUsers.Add(nhomUser);
-                        nextNhomUserID = nhomUser.ID + 1;
-                    }
-                    dt.Dispose();
+                    nhomUsers.Add(nhomUser);
+                    nextNhomUserID = nhomUser.ID + 1;
                 }
             }
             catch (Exception ex)
@@ -4694,22 +1979,16 @@ namespace STM_AnNinh
         {
             try
             {
-
                 dataGridView.Rows.Clear();
-                DataTable dt = databaseConnection.GetTable("select name, description from tbl_roles order by name");
-                if (dt != null)
+                int i = 1;
+                dataGridView.Rows.Add(i.ToString(), StaticPool.language != "en-US" ? "TẤT CẢ" : "ALL", "");
+                foreach (STM.Data.RoleRecord r in Repo.Rbac.GetRoles().OrderBy(x => x.Name, StringComparer.CurrentCulture))
                 {
-                    int i = 1;
-                    dataGridView.Rows.Add(i.ToString(), StaticPool.language != "en-US" ? "TẤT CẢ" : "ALL", "");
-                    foreach (DataRow dtr in dt.Rows)
-                    {
-                        i++;
-                        dataGridView.Rows.Add(i.ToString(), dtr["name"].ToString(), dtr["description"].ToString());
+                    i++;
+                    dataGridView.Rows.Add(i.ToString(), r.Name, r.Description ?? "");
 
-                        if (dtr["name"].ToString() == currentTenNhom)
-                            dataGridView.CurrentCell = dataGridView[0, i - 1];
-                    }
-                    dt.Dispose();
+                    if (r.Name == currentTenNhom)
+                        dataGridView.CurrentCell = dataGridView[0, i - 1];
                 }
             }
             catch (Exception ex)
@@ -4723,15 +2002,8 @@ namespace STM_AnNinh
             try
             {
                 cbxTenNhom.Items.Clear();
-                DataTable dt = databaseConnection.GetTable("select name from tbl_roles order by name");
-                if (dt != null)
-                {
-                    foreach (DataRow dtr in dt.Rows)
-                    {
-                        cbxTenNhom.Items.Add(dtr["name"].ToString());
-                    }
-                    dt.Dispose();
-                }
+                foreach (STM.Data.RoleRecord r in Repo.Rbac.GetRoles().OrderBy(x => x.Name, StringComparer.CurrentCulture))
+                    cbxTenNhom.Items.Add(r.Name);
             }
             catch (Exception ex)
             {
@@ -4744,17 +2016,15 @@ namespace STM_AnNinh
         {
             try
             {
-                Int64 newId = 0;
-                string code = "role_" + Guid.NewGuid().ToString("N").Substring(0, 8);
-                if (ExecuteCommand("insert into tbl_roles (code, name, description) values ('" + code + "', '" + SqlStr(nhomUser.TenNhom) + "', '" + SqlStr(nhomUser.GhiChu) + "')", ref newId))
+                int newId = Repo.Rbac.AddRole(nhomUser.TenNhom, nhomUser.GhiChu, PermissionCodes(nhomUser));
+                if (newId > 0)
                 {
-                    SaveRolePermissions(newId, PermissionCodes(nhomUser));
-                    nhomUser.ID = (int)newId;
+                    nhomUser.ID = newId;
                     nhomUsers.Add(nhomUser);
                     nextNhomUserID = nhomUser.ID + 1;
 
                     string mota = "Thêm vai trò mới " + nhomUser.TenNhom;
-                    ExecuteCommand("insert into tbl_logs (computer_ip, logged_at, login_name, full_name, description, note) values ('" + thisComputerIP + "', '" + MainForm.configs.GetDateTimeFromServer().ToString("yyyy-MM-dd HH:mm:ss") + "', '" + SqlStr(MainForm.configs.currentUser.Login) + "', '" + SqlStr(MainForm.configs.currentUser.Name) + "', '" + SqlStr(mota) + "', '')");
+                    MainForm.configs.GhiLog(mota);
 
                     return true;
                 }
@@ -4770,12 +2040,11 @@ namespace STM_AnNinh
         public bool EditNhomUser(NhomUser nhomUser, NhomUser nhomUserNew)
         {
             // tên/ghi chú lấy từ nhomUserNew, quyền lấy từ nhomUser (giữ đúng ngữ nghĩa cũ)
-            if (ExecuteCommand("update tbl_roles set name = '" + SqlStr(nhomUserNew.TenNhom) + "', description = '" + SqlStr(nhomUserNew.GhiChu) + "' where id = " + nhomUser.ID + ""))
+            if (Repo.Rbac.UpdateRole(nhomUser.ID, nhomUserNew.TenNhom, nhomUserNew.GhiChu, PermissionCodes(nhomUser)))
             {
-                SaveRolePermissions(nhomUser.ID, PermissionCodes(nhomUser));
                 nhomUser = nhomUserNew;
                 string mota = "Sửa vai trò " + nhomUser.TenNhom;
-                ExecuteCommand("insert into tbl_logs (computer_ip, logged_at, login_name, full_name, description, note) values ('" + thisComputerIP + "', '" + MainForm.configs.GetDateTimeFromServer().ToString("yyyy-MM-dd HH:mm:ss") + "', '" + SqlStr(MainForm.configs.currentUser.Login) + "', '" + SqlStr(MainForm.configs.currentUser.Name) + "', '" + SqlStr(mota) + "', '')");
+                MainForm.configs.GhiLog(mota);
 
                 return true;
             }
@@ -4793,11 +2062,11 @@ namespace STM_AnNinh
             {
                 if (MessageBox.Show("Bạn có thực sự muốn xóa Vai trò này?", "Thông báo", MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.Yes)
                 {
-                    if (ExecuteCommand("delete from tbl_roles where id = " + nhomUser.ID + ""))
+                    if (Repo.Rbac.DeleteRole(nhomUser.ID))
                     {
                         nhomUsers.Remove(nhomUser);
                         string mota = "Xóa vai trò " + nhomUser.TenNhom;
-                        ExecuteCommand("insert into tbl_logs (computer_ip, logged_at, login_name, full_name, description, note) values ('" + thisComputerIP + "', '" + MainForm.configs.GetDateTimeFromServer().ToString("yyyy-MM-dd HH:mm:ss") + "', '" + SqlStr(MainForm.configs.currentUser.Login) + "', '" + SqlStr(MainForm.configs.currentUser.Name) + "', '" + SqlStr(mota) + "', '')");
+                        MainForm.configs.GhiLog(mota);
 
                         return true;
                     }
@@ -4810,13 +2079,13 @@ namespace STM_AnNinh
         // xóa toàn bộ người dùng thuộc 1 vai trò (dùng khi xóa vai trò)
         public bool DeleteUsersOfGroup(int idNhomUser)
         {
-            return ExecuteCommand("delete from tbl_users where id in (select user_id from tbl_user_roles where role_id = " + idNhomUser + ")");
+            return Repo.Rbac.DeleteUsersOfRole(idNhomUser);
         }
 
         // chuyển toàn bộ người dùng của vai trò cũ sang vai trò mới (dùng khi xóa vai trò)
         public bool MoveUsersToGroup(int idNhomUserCu, int idNhomUserMoi)
         {
-            return ExecuteCommand("update tbl_user_roles set role_id = " + idNhomUserMoi + " where role_id = " + idNhomUserCu);
+            return Repo.Rbac.MoveUsers(idNhomUserCu, idNhomUserMoi);
         }
 
         #endregion
@@ -4834,24 +2103,19 @@ namespace STM_AnNinh
             users.Clear();
             try
             {
-                DataTable dt = databaseConnection.GetTable(UserSelect + "order by u.id");
-                if (dt != null)
+                foreach (STM.Data.UserRecord r in Repo.Rbac.GetUsers())
                 {
-                    foreach (DataRow dtr in dt.Rows)
-                    {
-                        User user = new User();
-                        user.ID = Convert.ToInt32(dtr["id"].ToString());
-                        user.Name = dtr["name"].ToString();
-                        user.Login = CryptorEngine.Decrypt(dtr["login"].ToString(), true);
-                        user.Password = CryptorEngine.Decrypt(dtr["password_hash"].ToString(), true);
-                        user.IdNhomUser = dtr["group_id"] == DBNull.Value ? -1 : Convert.ToInt32(dtr["group_id"].ToString());
-                        user.Description = dtr["description"].ToString();
-                        ApplyPermissions(user, SplitPermissions(dtr["perms"].ToString()));
+                    User user = new User();
+                    user.ID = r.Id;
+                    user.Name = r.Name;
+                    user.Login = CryptorEngine.Decrypt(r.Login, true);
+                    user.Password = CryptorEngine.Decrypt(r.PasswordHash, true);
+                    user.IdNhomUser = r.RoleId;
+                    user.Description = r.Description ?? "";
+                    ApplyPermissions(user, r.Permissions);
 
-                        users.Add(user);
-                        nextUserID = user.ID + 1;
-                    }
-                    dt.Dispose();
+                    users.Add(user);
+                    nextUserID = user.ID + 1;
                 }
             }
             catch (Exception ex)
@@ -4867,21 +2131,16 @@ namespace STM_AnNinh
             try
             {
                 dataGridView.Rows.Clear();
-                DataTable dt = databaseConnection.GetTable(UserSelect + "order by u.name");
-                if (dt != null)
+                int i = 0;
+                foreach (STM.Data.UserRecord r in Repo.Rbac.GetUsers().OrderBy(x => x.Name, StringComparer.CurrentCulture))
                 {
-                    int i = 0;
-                    foreach (DataRow dtr in dt.Rows)
-                    {
-                        i++;
-                        int idNhomUser = dtr["group_id"] == DBNull.Value ? -1 : Convert.ToInt32(dtr["group_id"].ToString());
-                        NhomUser nhom = nhomUsers.GetNhomUserByID(idNhomUser);
-                        dataGridView.Rows.Add(i.ToString(), dtr["name"].ToString(), CryptorEngine.Decrypt(dtr["login"].ToString(), true), nhom != null ? nhom.TenNhom : "", dtr["description"].ToString());
+                    i++;
+                    NhomUser nhom = nhomUsers.GetNhomUserByID(r.RoleId);
+                    string login = CryptorEngine.Decrypt(r.Login, true);
+                    dataGridView.Rows.Add(i.ToString(), r.Name, login, nhom != null ? nhom.TenNhom : "", r.Description ?? "");
 
-                        if (CryptorEngine.Decrypt(dtr["login"].ToString(), true) == currentLogin)
-                            dataGridView.CurrentCell = dataGridView[0, i - 1];
-                    }
-                    dt.Dispose();
+                    if (login == currentLogin)
+                        dataGridView.CurrentCell = dataGridView[0, i - 1];
                 }
             }
             catch (Exception ex)
@@ -4895,19 +2154,15 @@ namespace STM_AnNinh
             try
             {
                 dataGridView.Rows.Clear();
-                DataTable dt = databaseConnection.GetTable("select * from (" + UserSelect + ") x where x.group_id = " + idNhomUser + " order by x.name");
-                if (dt != null)
+                int i = 0;
+                foreach (STM.Data.UserRecord r in Repo.Rbac.GetUsersOfRole(idNhomUser))
                 {
-                    int i = 0;
-                    foreach (DataRow dtr in dt.Rows)
-                    {
-                        i++;
-                        dataGridView.Rows.Add(i.ToString(), dtr["name"].ToString(), CryptorEngine.Decrypt(dtr["login"].ToString(), true), nhomUsers.GetNhomUserByID(idNhomUser).TenNhom, dtr["description"].ToString());
+                    i++;
+                    string login = CryptorEngine.Decrypt(r.Login, true);
+                    dataGridView.Rows.Add(i.ToString(), r.Name, login, nhomUsers.GetNhomUserByID(idNhomUser).TenNhom, r.Description ?? "");
 
-                        if (CryptorEngine.Decrypt(dtr["login"].ToString(), true) == currentLogin)
-                            dataGridView.CurrentCell = dataGridView[0, i - 1];
-                    }
-                    dt.Dispose();
+                    if (login == currentLogin)
+                        dataGridView.CurrentCell = dataGridView[0, i - 1];
                 }
             }
             catch (Exception ex)
@@ -4917,28 +2172,40 @@ namespace STM_AnNinh
         }
 
         // gắn vai trò cho người dùng (1 người dùng = 1 vai trò; quyền lấy theo vai trò, không lưu riêng)
-        void SaveUserRole(User user)
+        // đồng bộ quyền đang giữ trong bộ nhớ theo vai trò của người dùng
+        void SyncUserPermissions(User user)
         {
-            ExecuteCommand("delete from tbl_user_roles where user_id = " + user.ID);
-            ExecuteCommand("insert into tbl_user_roles (user_id, role_id) values (" + user.ID + ", " + user.IdNhomUser + ")");
-            // đồng bộ quyền đang giữ trong bộ nhớ theo vai trò vừa gán
             NhomUser nhom = nhomUsers.GetNhomUserByID(user.IdNhomUser);
             if (nhom != null) ApplyPermissions(user, PermissionCodes(nhom));
+        }
+
+        STM.Data.UserRecord ToUserRecord(User u)
+        {
+            return new STM.Data.UserRecord
+            {
+                Id = u.ID,
+                Name = u.Name,
+                Login = CryptorEngine.Encrypt(u.Login, true),
+                PasswordHash = CryptorEngine.Encrypt(u.Password, true),
+                Description = u.Description,
+                WebLogin = NodeJSWebEncrypt(u.Login),
+                WebPasswordHash = NodeJSWebEncrypt(u.Password)
+            };
         }
 
         // Add User
         public bool AddUser(User user)
         {
-            Int64 newId = 0;
-            if (ExecuteCommand("insert into tbl_users (name, login, password_hash, description, web_login, web_password_hash) values ('" + SqlStr(user.Name) + "', '" + SqlStr(CryptorEngine.Encrypt(user.Login, true)) + "', '" + SqlStr(CryptorEngine.Encrypt(user.Password, true)) + "', '" + SqlStr(user.Description) + "', '" + SqlStr(NodeJSWebEncrypt(user.Login)) + "', '" + SqlStr(NodeJSWebEncrypt(user.Password)) + "')", ref newId))
+            int newId = Repo.Rbac.AddUser(ToUserRecord(user), user.IdNhomUser);
+            if (newId > 0)
             {
-                user.ID = (int)newId;
-                SaveUserRole(user);
+                user.ID = newId;
+                SyncUserPermissions(user);
                 users.Add(user);
                 nextUserID = user.ID + 1;
 
                 string mota = "Thêm tài khoản mới " + user.Name;
-                ExecuteCommand("insert into tbl_logs (computer_ip, logged_at, login_name, full_name, description, note) values ('" + thisComputerIP + "','" + MainForm.configs.GetDateTimeFromServer().ToString("yyyy-MM-dd HH:mm:ss") + "', '" + SqlStr(MainForm.configs.currentUser.Login) + "', '" + SqlStr(MainForm.configs.currentUser.Name) + "', '" + SqlStr(mota) + "', '')");
+                MainForm.configs.GhiLog(mota);
 
                 return true;
             }
@@ -4949,14 +2216,16 @@ namespace STM_AnNinh
         // Edit User
         public bool EditUser(User user, User userNew)
         {
-            if (ExecuteCommand("update tbl_users set name = '" + SqlStr(userNew.Name) + "', login = '" + SqlStr(CryptorEngine.Encrypt(userNew.Login, true)) + "', password_hash = '" + SqlStr(CryptorEngine.Encrypt(userNew.Password, true)) + "', description = '" + SqlStr(userNew.Description) + "', web_login = '" + SqlStr(NodeJSWebEncrypt(userNew.Login)) + "', web_password_hash = '" + SqlStr(NodeJSWebEncrypt(userNew.Password)) + "', updated_at = '" + MainForm.configs.GetDateTimeFromServer().ToString("yyyy-MM-dd HH:mm:ss") + "' where id = " + user.ID + ""))
+            STM.Data.UserRecord rec = ToUserRecord(userNew);
+            rec.Id = user.ID;
+            if (Repo.Rbac.UpdateUser(rec, userNew.IdNhomUser))
             {
-                // quyền: lấy từ user (giữ ngữ nghĩa cũ), nhóm: lấy từ userNew
+                // quyền: lấy theo vai trò mới (giữ ngữ nghĩa cũ), nhóm: lấy từ userNew
                 user.IdNhomUser = userNew.IdNhomUser;
-                SaveUserRole(user);
+                SyncUserPermissions(user);
                 user = userNew;
                 string mota = "Sửa tài khoản " + user.Name;
-                ExecuteCommand("insert into tbl_logs (computer_ip, logged_at, login_name, full_name, description, note) values ('" + thisComputerIP + "','" + MainForm.configs.GetDateTimeFromServer().ToString("yyyy-MM-dd HH:mm:ss") + "', '" + SqlStr(MainForm.configs.currentUser.Login) + "', '" + SqlStr(MainForm.configs.currentUser.Name) + "', '" + SqlStr(mota) + "', '')");
+                MainForm.configs.GhiLog(mota);
 
                 return true;
             }
@@ -4975,11 +2244,11 @@ namespace STM_AnNinh
             {
                 if (MessageBox.Show("Bạn có thực sự muốn xóa Người sử dụng này?", "Thông báo", MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.Yes)
                 {
-                    if (ExecuteCommand("delete from tbl_users where id = " + user.ID + ""))
+                    if (Repo.Rbac.DeleteUser(user.ID))
                     {
                         users.Remove(user);
                         string mota = "Xóa tài khoản mới " + user.Name;
-                        ExecuteCommand("insert into tbl_logs (computer_ip, logged_at, login_name, full_name, description, note) values ('" + thisComputerIP + "','" + MainForm.configs.GetDateTimeFromServer().ToString("yyyy-MM-dd HH:mm:ss") + "', '" + SqlStr(MainForm.configs.currentUser.Login) + "', '" + SqlStr(MainForm.configs.currentUser.Name) + "', '" + SqlStr(mota) + "', '')");
+                        MainForm.configs.GhiLog(mota);
 
                         return true;
                     }
@@ -4992,11 +2261,11 @@ namespace STM_AnNinh
         // ChangePassword
         public bool ChangePassword(string newPassword)
         {
-            if (ExecuteCommand("update tbl_users set password_hash = '" + SqlStr(CryptorEngine.Encrypt(newPassword, true)) + "' where id = " + currentUser.ID + ""))
+            if (Repo.Rbac.ChangePassword(currentUser.ID, CryptorEngine.Encrypt(newPassword, true)))
             {
                 currentUser.Password = newPassword;
                 string mota = "Đổi mật khẩu " + currentUser.Name;
-                ExecuteCommand("insert into tbl_logs (computer_ip, logged_at, login_name, full_name, description, note) values ('" + thisComputerIP + "','" + MainForm.configs.GetDateTimeFromServer().ToString("yyyy-MM-dd HH:mm:ss") + "', '" + SqlStr(MainForm.configs.currentUser.Login) + "', '" + SqlStr(MainForm.configs.currentUser.Name) + "', '" + SqlStr(mota) + "', '')");
+                MainForm.configs.GhiLog(mota);
 
                 return true;
             }
@@ -5012,15 +2281,8 @@ namespace STM_AnNinh
                 if (isHienTatCa)
                     cbxUser.Items.Add("Tất cả");
 
-                DataTable dt = databaseConnection.GetTable("select name from tbl_users order by name");
-                if (dt != null)
-                {
-                    foreach (DataRow dtr in dt.Rows)
-                    {
-                        cbxUser.Items.Add(dtr["name"].ToString());
-                    }
-                    dt.Dispose();
-                }
+                foreach (string name in Repo.Rbac.GetUserNames())
+                    cbxUser.Items.Add(name);
             }
             catch (Exception ex)
             {
@@ -5134,94 +2396,14 @@ namespace STM_AnNinh
             try
             {
 
-                string commandString = "INSERT INTO tbl_employees (" +
-                                    "identity_code, " +
-                                    "full_name, " +
-                                    "birth_year, " +
-                                    "gender, " +
-                                    "phone, " +
-                                    "address, " +
-                                    "employee_code, " +
-                                    "position, " +
-                                    "department, " +
-                                    "unit, " +
-                                    "note, " +
-                                    "main_face_image_file, " +
-                                    "face_info_json, " +
-                                    "match_trackbar_threshold, " +
-                                    "match_score_limit, " +
-                                    "repeat_recognition_count, " +
-                                    "is_skip_deviation_compare, " +
-                                    "is_locked, " +
-                                    "is_door_limited, " +
-                                    "door_camera_indexes, " +
-                                    "door_schedule_id, " +
-                                    "ad_account, " +
-                                    "plate_number, " +
-                                    "alias, " +
-                                    "case_name, " +
-                                    "group_name, " +
-                                    "wanted_order_date," +
-                                    "wanted_unit, " +
-                                    "wanted_reason, " +
-                                    "alert_unit, " +
-                                    "is_blacklist, " +
-                                    "blacklist_group_name, " +
-                                    "is_whitelist, " +
-                                    "whitelist_group_name, " +
-                                    "status," +
-                                    " description) VALUES (" +
-                                    "'" + nhanVien.MaDinhDanh + "', " +
-                                    "'" + nhanVien.HoTen + "', " +
-                                    "'" + nhanVien.NamSinh + "', " +
-                                    "  " + nhanVien.GioiTinh + ", " +
-                                    " '" + nhanVien.DienThoai + "', " +
-                                    "'" + nhanVien.DiaChi + "', " +
-                                    "'" + nhanVien.MaSoNhanVien + "', " +
-                                    "'" + nhanVien.ChucVu + "', " +
-                                    "'" + nhanVien.PhongBan + "', " +
-                                    "'" + nhanVien.DonVi + "', " +
-                                    "'" + nhanVien.GhiChu + "', " +
-                                    "'" + nhanVien.FileAnhKhuonMatChinh + "', " +
-                                    "'" + JsonConvert.SerializeObject(nhanVien.ThongTinKhuonMat, Newtonsoft.Json.Formatting.Indented) + "', " +
-                                    "  " + nhanVien.NguongChonTrackbarDoiChieu + ", " +
-                                    "  " + nhanVien.GioiHanDiemDoiChieu + ", " +
-                                    "  " + nhanVien.SoLanNhanDangLapLai + ", " +
-                                    " '" + nhanVien.KhongSoSanhSaiLech + "', " +
-                                    " '" + nhanVien.IsKhoaNhanVien + "', " +
-                                    " '" + nhanVien.IsGioiHanMoCua + "', " +
-                                    "'" + nhanVien.ListIndexCameraMoCua + "', " +
-                                    "  " + nhanVien.IDLichMoCua + ", " +
-                                    "'" + nhanVien.ADAcount + "', " +
-                                    "'" + nhanVien.BienSo + "', " +
-                                    "'" + nhanVien.BietDanh + "', " +
-                                    "'" + nhanVien.VuViec + "', " +
-                                    "'" + nhanVien.Nhom + "', " +
-                                    " '" + nhanVien.NgayPhatLenhTruyTim.ToString("yyyy-MM-dd HH:mm:ss.000") + "'," +
-                                    "'" + nhanVien.DonViTruyTim + "' ," +
-                                    "'" + nhanVien.LyDoTruyTim + "' ," +
-                                    "'" + nhanVien.DonViCanCanhBao + "', " +
-                                    "  " + nhanVien.BlackList + ", " +
-                                    "'" + nhanVien.BlackListGroupName + "' ," +
-                                    "  " + nhanVien.WhiteList + ", " +
-                                    "'" + nhanVien.WhiteListGroupName + "' ," +
-                                    "  " + nhanVien.Status + ", " +
-                                    "'" + nhanVien.Description + "')";
-
-
-                Int64 idTable = -1;
-                if (ExecuteCommand(commandString + "", ref idTable))
+                Int64 idTable = Repo.Employees.Insert(RepoMap.ToRecord(nhanVien));
+                if (idTable > 0)
                 {
                     nhanVien.ID = (Int32)idTable;
                     nhanViens.Add(nhanVien);      
 
                     string mota = "Thêm mới thông tin nhân viên, họ tên " + nhanVien.HoTen + ", điện thoại: " + nhanVien.DienThoai + ", phòng ban: " + nhanVien.PhongBan;
-                    MainForm.configs.ExecuteCommand("INSERT INTO tbl_logs (computer_ip, logged_at, login_name, full_name, description, note) VALUES (" +
-                                                        " '" + MainForm.configs.thisComputerIP + "'," +
-                                                        " '" + MainForm.configs.GetDateTimeFromServer().ToString("yyyy-MM-dd HH:mm:ss") + "'," +
-                                                        " '" + MainForm.configs.currentUser.Login + "', " +
-                                                        "'" + MainForm.configs.currentUser.Name + "', " +
-                                                        "'" + mota + "', '')");
+                    MainForm.configs.GhiLog(mota);
 
                     //luu vao ElasticSearch
                     if (nhanVien.ThongTinKhuonMat != null && nhanVien.ThongTinKhuonMat.Count > 0)
@@ -5389,16 +2571,11 @@ namespace STM_AnNinh
         {
             try
             {
-                if (ExecuteCommand("UPDATE tbl_employees SET group_name = '" + nhanVien_Moi.Nhom + "' WHERE ID = " + nhanVien_Moi.ID + ""))
+                if (Repo.Employees.SetGroup(nhanVien_Moi.ID, nhanVien_Moi.Nhom))
                 {
                     //Log
                     string mota = "Sửa thông tin nhóm, họ tên " + nhanVien_Moi.HoTen;
-                    MainForm.configs.ExecuteCommand("INSERT INTO tbl_logs (computer_ip, logged_at, login_name, full_name, description, note) VALUES (" +
-                                                       " '" + MainForm.configs.thisComputerIP + "'," +
-                                                       " '" + MainForm.configs.GetDateTimeFromServer().ToString("yyyy-MM-dd HH:mm:ss") + "'," +
-                                                       " '" + MainForm.configs.currentUser.Login + "', " +
-                                                       "'" + MainForm.configs.currentUser.Name + "', " +
-                                                       "'" + mota + "', '')");
+                    MainForm.configs.GhiLog(mota);
                     return true;
                 }
 
@@ -5417,54 +2594,11 @@ namespace STM_AnNinh
             try
             {
                 string thongTinKhuonMat = JsonConvert.SerializeObject(nhanVien_Moi.ThongTinKhuonMat, Newtonsoft.Json.Formatting.Indented);
-                string commandString = "UPDATE tbl_employees SET " +
-                                    "identity_code = '" + nhanVien_Moi.MaDinhDanh + "', " +
-                                    "full_name = '" + nhanVien_Moi.HoTen + "', " +
-                                    "birth_year = '" + nhanVien_Moi.NamSinh + "', " +
-                                    "gender = " + nhanVien_Moi.GioiTinh + ", " +
-                                    "phone = '" + nhanVien_Moi.DienThoai + "', " +
-                                    "address = '" + nhanVien_Moi.DiaChi + "', " +
-                                    "employee_code = '" + nhanVien_Moi.MaSoNhanVien + "', " +
-                                    "position = '" + nhanVien_Moi.ChucVu + "', " +
-                                    "department = '" + nhanVien_Moi.PhongBan + "', " +
-                                    "unit = '" + nhanVien_Moi.DonVi + "', " +
-                                    "note = '" + nhanVien_Moi.GhiChu + "', " +
-                                    "main_face_image_file = '" + nhanVien_Moi.FileAnhKhuonMatChinh + "', " +
-                                    "face_info_json = '" + JsonConvert.SerializeObject(nhanVien_Moi.ThongTinKhuonMat, Newtonsoft.Json.Formatting.Indented) + "', " +
-                                    "match_trackbar_threshold = " + nhanVien_Moi.NguongChonTrackbarDoiChieu + ", " +
-                                    "match_score_limit = " + nhanVien_Moi.GioiHanDiemDoiChieu + ", " +
-                                    "repeat_recognition_count = " + nhanVien_Moi.SoLanNhanDangLapLai + ", " +
-                                    "is_skip_deviation_compare = '" + nhanVien_Moi.KhongSoSanhSaiLech + "', " +
-                                    "is_locked = '" + nhanVien_Moi.IsKhoaNhanVien + "', " +
-                                    "is_door_limited = '" + nhanVien_Moi.IsGioiHanMoCua + "', " +
-                                    "door_camera_indexes = '" + nhanVien_Moi.ListIndexCameraMoCua + "', " +
-                                    "door_schedule_id = " + nhanVien_Moi.IDLichMoCua + ", " +
-                                    "ad_account = '" + nhanVien_Moi.ADAcount + "', " +
-                                    "plate_number = '" + nhanVien_Moi.BienSo + "', " +
-                                    "alias = '" + nhanVien_Moi.BietDanh + "', " +
-                                    "case_name = '" + nhanVien_Moi.VuViec + "', " +
-                                    "group_name = '" + nhanVien_Moi.Nhom + "', " +
-                                    "wanted_order_date = '" + nhanVien_Moi.NgayPhatLenhTruyTim.ToString("yyyy-MM-dd HH:mm:ss.000") + "'," +
-                                    "wanted_unit = '" + nhanVien_Moi.DonViTruyTim + "' ," +
-                                    "wanted_reason = '" + nhanVien_Moi.LyDoTruyTim + "' ," +
-                                    "alert_unit = '" + nhanVien_Moi.DonViCanCanhBao + "', " +
-                                    "is_blacklist = " + nhanVien_Moi.BlackList + ", " +
-                                    "blacklist_group_name = '" + nhanVien_Moi.BlackListGroupName + "' ," +
-                                    "is_whitelist = " + nhanVien_Moi.WhiteList + ", " +
-                                    "whitelist_group_name = '" + nhanVien_Moi.WhiteListGroupName + "' ," +
-                                    "status = " + nhanVien_Moi.Status + ", " +
-                                    "description = '" + nhanVien_Moi.Description + "' " +
-                                    "WHERE ID = " + nhanVien_Moi.ID + "";
-                if (ExecuteCommand(commandString))
+                if (Repo.Employees.Update(RepoMap.ToRecord(nhanVien_Moi)))
                 {
                     //Log
                     string mota = "Sửa thông tin nhân viên, họ tên " + nhanVien_Moi.HoTen;
-                    MainForm.configs.ExecuteCommand("INSERT INTO tbl_logs (computer_ip, logged_at, login_name, full_name, description, note) VALUES (" +
-                                                       " '" + MainForm.configs.thisComputerIP + "'," +
-                                                       " '" + MainForm.configs.GetDateTimeFromServer().ToString("yyyy-MM-dd HH:mm:ss") + "'," +
-                                                       " '" + MainForm.configs.currentUser.Login + "', " +
-                                                       "'" + MainForm.configs.currentUser.Name + "', " +
-                                                       "'" + mota + "', '')");
+                    MainForm.configs.GhiLog(mota);
                     //luu vao ElasticSearch
                     if (nhanVien_Moi.ThongTinKhuonMat != null && nhanVien_Moi.ThongTinKhuonMat.Count > 0)
                     {
@@ -5495,18 +2629,13 @@ namespace STM_AnNinh
 
         public bool DeleteNhanVien(NhanVien nhanVien)
         {
-            if (ExecuteCommand("DELETE FROM tbl_employees WHERE ID = " + nhanVien.ID + ""))
+            if (Repo.Employees.Delete(nhanVien.ID))
             {
 
                 nhanViens.Remove(nhanVien);
 
                 string mota = "Xoá thông tin nhân viên, họ tên " + nhanVien.HoTen;
-                MainForm.configs.ExecuteCommand("INSERT INTO tbl_logs (computer_ip, logged_at, login_name, full_name, description, note) VALUES (" +
-                                                       " '" + MainForm.configs.thisComputerIP + "'," +
-                                                       " '" + MainForm.configs.GetDateTimeFromServer().ToString("yyyy-MM-dd HH:mm:ss") + "'," +
-                                                       " '" + MainForm.configs.currentUser.Login + "', " +
-                                                       "'" + MainForm.configs.currentUser.Name + "', " +
-                                                       "'" + mota + "', '')");
+                MainForm.configs.GhiLog(mota);
 
                 XoaFaceDangKyElastic(nhanVien.ID.ToString());
 
@@ -5623,20 +2752,12 @@ namespace STM_AnNinh
 
 
                 string mota = "Thêm điểm giám sát " + diemGiamSat.MaSoDiemGS.ToString() + "--" + diemGiamSat.TenDiemGS;
-                MainForm.configs.databaseConnection.ExecuteCommand("insert into tbl_logs (computer_ip, logged_at, login_name, full_name, description, note) values ('" + MainForm.configs.thisComputerIP + "','" + MainForm.configs.GetDateTimeFromServer().ToString("yyyy-MM-dd HH:mm:ss.000") + "', '" + MainForm.configs.currentUser.Login + "', '" + MainForm.configs.currentUser.Name + "', '" + mota + "', '')");
+                MainForm.configs.GhiLog(mota);
 
 
 
-                string commandString = "insert into tbl_monitoring_points (point_code, name, description, direction_code, direction_description," +
-                        " managing_unit, note,province_name,district_name,ward_name,street_name," +
-                        " map_image,has_gps_text,google_gps_address,gps_coordinates,longitude,latitude,operating_unit," +
-                        " point_ip,vms_ip,processing_ip,image_folder,status) values ("
-                        + maSoDiemGS + ", '" + tenDiemGS + "', '" + moTaDiemGS + "'," + maSoHuongGS + ", '" + moTaHuongGS + "', '"
-                        + donViQuanLy + "', '" + ghiChu + "', '" + tenTinhThanh + "','" + tenQuanHuyen + "', '" + tenPhuongXa + "', '" + tenTuyenDuong 
-                        + "',@pAnhBanDoByte," + coChuGPS + ",'" + diaChiGPSGoogle + "', '" + toaDoGPS + "', '" + kinhDo  +"', '" + viDo + "', '" + donViKhaiThac 
-                        + "','" + ipDiemGiamSat + "', '" + ipMayVMS + "', '" + ipMayXuLy + "',  '" + thuMucLuuAnh + "', " + trangThaiSuDung + ")";
-
-                if (ExecuteCommand(commandString,"pAnhBanDoByte", anhBanDo))
+                var pRec = RepoMap.Point(0, maSoDiemGS, tenDiemGS, moTaDiemGS, maSoHuongGS, moTaHuongGS, donViQuanLy, ghiChu, tenTinhThanh, tenQuanHuyen, tenPhuongXa, tenTuyenDuong, anhBanDo, coChuGPS, diaChiGPSGoogle, toaDoGPS, kinhDo, viDo, donViKhaiThac, ipDiemGiamSat, ipMayVMS, ipMayXuLy, thuMucLuuAnh, trangThaiSuDung);
+                if (Repo.Points.Insert(pRec) > 0)
                 {
                     return true;
                 }
@@ -5684,36 +2805,12 @@ namespace STM_AnNinh
                 string thuMucLuuAnh = diemGiamSatNew.ThuMucLuuAnh;
                 int trangThaiSuDung = diemGiamSatNew.TrangThaiSuDung;
 
-                string commandString = "update tbl_monitoring_points set "+
-                    "point_code = " + maSoDiemGS + ","+
-                    "name = '" + tenDiemGS + "'," +
-                    "description = '" + moTaDiemGS + "'," +
-                    "direction_code = " + maSoHuongGS + "," +
-                    "direction_description = '" + moTaHuongGS + "'," +
-                    "managing_unit = '" + donViQuanLy + "'," +
-                    "note = '" + ghiChu + "'," +
-                    "province_name = '" + tenTinhThanh + "'," +
-                    "district_name = '" + tenQuanHuyen + "'," +
-                    "ward_name = '" + tenPhuongXa + "'," +
-                    "street_name = '" + tenTuyenDuong + "'," +
-                    "map_image = @pAnhBanDo," +
-                    "has_gps_text = " + coChuGPS + "," +
-                    "google_gps_address = '" + diaChiGPSGoogle + "'," +
-                    "gps_coordinates = '" + toaDoGPS + "'," +
-                    "longitude = '" + kinhDo + "'," +
-                    "latitude = '" + viDo + "'," +
-                    "operating_unit = '" + donViKhaiThac + "'," +
-                    "point_ip = '" + ipDiemGiamSat + "'," +
-                    "vms_ip = '" + ipMayVMS + "'," +
-                    "processing_ip = '" + ipMayXuLy + "'," +
-                    "image_folder = '" + thuMucLuuAnh + "'," +
-                    "status = " + trangThaiSuDung + " where ID = " + diemGiamSat.ID + "";
-
-                if (ExecuteCommand(commandString, "pAnhBanDo", anhBanDo))
+                var pRec = RepoMap.Point(diemGiamSat.ID, maSoDiemGS, tenDiemGS, moTaDiemGS, maSoHuongGS, moTaHuongGS, donViQuanLy, ghiChu, tenTinhThanh, tenQuanHuyen, tenPhuongXa, tenTuyenDuong, anhBanDo, coChuGPS, diaChiGPSGoogle, toaDoGPS, kinhDo, viDo, donViKhaiThac, ipDiemGiamSat, ipMayVMS, ipMayXuLy, thuMucLuuAnh, trangThaiSuDung);
+                if (Repo.Points.Update(pRec))
                 {
                     diemGiamSat = diemGiamSatNew;
                     string mota = "Sửa điểm giám sát " + diemGiamSat.TenDiemGS;
-                    ExecuteCommand("insert into tbl_logs (computer_ip, logged_at, login_name, full_name, description, note) values ('" + thisComputerIP + "','" + MainForm.configs.GetDateTimeFromServer().ToString("yyyy-MM-dd HH:mm:ss") + "', '" + MainForm.configs.currentUser.Login + "', '" + MainForm.configs.currentUser.Name + "', '" + mota + "', '')");
+                    MainForm.configs.GhiLog(mota);
                     return true;
                 }
                 return false;
@@ -5732,9 +2829,9 @@ namespace STM_AnNinh
             try
             {
                 string mota = "xóa điểm giám sát " + diemGiamSat.MaSoDiemGS.ToString() +"--" + diemGiamSat.TenDiemGS;
-                MainForm.configs.databaseConnection.ExecuteCommand("insert into tbl_logs (computer_ip, logged_at, login_name, full_name, description, note) values ('" + MainForm.configs.thisComputerIP + "','" + MainForm.configs.GetDateTimeFromServer().ToString("yyyy-MM-dd HH:mm:ss.000") + "', '" + MainForm.configs.currentUser.Login + "', '" + MainForm.configs.currentUser.Name + "', '" + mota + "', '')");
-                string commandString = "delete from tbl_monitoring_points where ID = " + diemGiamSat.ID + "";
-                if (ExecuteCommand(commandString))
+                MainForm.configs.GhiLog(mota);
+
+                if (Repo.Points.Delete(diemGiamSat.ID))
                 {
                     diemGSs.Remove(diemGiamSat);
                     return true;
@@ -5856,48 +2953,15 @@ namespace STM_AnNinh
                 if (status == 0)
                 {
                     string mota = "thêm biển số đen " + plateNumber;
-                    MainForm.configs.databaseConnection.ExecuteCommand("insert into tbl_logs (computer_ip, logged_at, login_name, full_name, description, note) values ('" + MainForm.configs.thisComputerIP + "','" + MainForm.configs.GetDateTimeFromServer().ToString("yyyy-MM-dd HH:mm:ss.000") + "', '" + MainForm.configs.currentUser.Login + "', '" + MainForm.configs.currentUser.Name + "', '" + mota + "', '')");
+                    MainForm.configs.GhiLog(mota);
                 }
                 else
                 {
                     string mota = "thêm biển số đặc biệt " + plateNumber;
-                    MainForm.configs.databaseConnection.ExecuteCommand("insert into tbl_logs (computer_ip, logged_at, login_name, full_name, description, note) values ('" + MainForm.configs.thisComputerIP + "','" + MainForm.configs.GetDateTimeFromServer().ToString("yyyy-MM-dd HH:mm:ss.000") + "', '" + MainForm.configs.currentUser.Login + "', '" + MainForm.configs.currentUser.Name + "', '" + mota + "', '')");
+                    MainForm.configs.GhiLog(mota);
                 }
-                string commandString = "INSERT INTO tbl_vehicles (plate_number, vehicle_type, vehicle_color, vehicle_brand, vehicle_model, vehicle_group, vehicle_detail_info, "+
-                                                                "owner_code, owner_name,owner_birthday,owner_gender, owner_phone, owner_address, owner_group, owner_company, owner_department, owner_detail_info, " +
-                                                                "group_name, wanted_order_date, wanted_unit, wanted_reason,alert_unit, is_blacklist, blacklist_group_name, is_whitelist, whitelist_group_name, status, description) "+
-                                         "VALUES ('" + plateNumber + "',"+
-                                                " '" + vehicleType + "'," +
-                                                " '" + vehicleColor + "'," +
-                                                " '" + vehicleBrand + "'," +
-                                                " '" + vehicleModel + "'," +
-                                                " '" + vehicleGroup + "'," +
-                                                " '" + vehicleDetailInfo + "'," +
-                                                " '" + ownerCode + "'," +
-                                                " '" + ownerName + "',"+
-                                                "  '" + ownerBirthday.ToString("yyyy-MM-dd HH:mm:ss") + "'," +
-                                                "   " + ownerSex + ", " +
-                                                " '" + ownerPhone + "'," +
-                                                " '" + ownerAddress + "',"+
-                                                " '" + ownerGroup + "'," +
-                                                " '" + ownerCompany + "', " +
-                                                " '" + ownerDepartment + "', " +
-                                                " '" + ownerDetailInfo + "', " +
-                                                " '" + nhom + "' , " +
-                                                "  '" + ngayPhatLenhTruyTim.ToString("yyyy-MM-dd HH:mm:ss") + "',"+
-                                                " '" + donViTruyTim + "' ,"+
-                                                " '" + lyDoTruyTim + "' ,"+
-                                                " '" + donViCanCanhBao + "' ," +
-                                                "   " + blackList + ", " +
-                                                " '" + blackListGroupName + "' ," +
-                                                "   " + whiteList + ", " +
-                                                " '" + whiteListGroupName + "' ," +
-                                                "   " + status + ", "+
-                                                " '" + description + "')";
-                //Console.WriteLine(commandString);
-                logger.Information(commandString);
-                
-                if (ExecuteCommand(commandString))
+                var vRec = RepoMap.Vehicle(0, plateNumber, vehicleType, vehicleColor, vehicleBrand, vehicleModel, vehicleGroup, vehicleDetailInfo, ownerCode, ownerName, ownerBirthday, ownerSex, ownerPhone, ownerAddress, ownerGroup, ownerCompany, ownerDepartment, ownerDetailInfo, nhom, ngayPhatLenhTruyTim, donViTruyTim, lyDoTruyTim, donViCanCanhBao, blackList, blackListGroupName, whiteList, whiteListGroupName, status, description);
+                if (Repo.Vehicles.Insert(vRec) > 0)
                 {
                     return true;
                 }
@@ -5947,48 +3011,17 @@ namespace STM_AnNinh
                 if (status == 0)
                 {
                     string mota = "thêm biển số đen " + plateNumber;
-                    MainForm.configs.databaseConnection.ExecuteCommand("insert into tbl_logs (computer_ip, logged_at, login_name, full_name, description, note) values ('" + MainForm.configs.thisComputerIP + "','" + MainForm.configs.GetDateTimeFromServer().ToString("yyyy-MM-dd HH:mm:ss.000") + "', '" + MainForm.configs.currentUser.Login + "', '" + MainForm.configs.currentUser.Name + "', '" + mota + "', '')");
+                    MainForm.configs.GhiLog(mota);
 
                 }
                 else
                 {
                     string mota = "thêm biển số đặc biệt " + plateNumber;
-                    MainForm.configs.databaseConnection.ExecuteCommand("insert into tbl_logs (computer_ip, logged_at, login_name, full_name, description, note) values ('" + MainForm.configs.thisComputerIP + "','" + MainForm.configs.GetDateTimeFromServer().ToString("yyyy-MM-dd HH:mm:ss.000") + "', '" + MainForm.configs.currentUser.Login + "', '" + MainForm.configs.currentUser.Name + "', '" + mota + "', '')");
+                    MainForm.configs.GhiLog(mota);
 
                 }
-                string commandString = "INSERT INTO tbl_vehicles (plate_number, vehicle_type, vehicle_color, vehicle_brand, vehicle_model, vehicle_group, vehicle_detail_info, " +
-                                                                               "owner_code, owner_name, owner_birthday, owner_gender, owner_phone, owner_address, owner_group, owner_company, owner_department, owner_detail_info, " +
-                                                                               "group_name, wanted_order_date, wanted_unit, wanted_reason, alert_unit, is_blacklist, blacklist_group_name, is_whitelist, whitelist_group_name, status, description) " +
-                                                        "VALUES ('" + plateNumber + "'," +
-                                                               " '" + vehicleType + "'," +
-                                                               " '" + vehicleColor + "'," +
-                                                               " '" + vehicleBrand + "'," +
-                                                               " '" + vehicleModel + "'," +
-                                                               " '" + vehicleGroup + "'," +
-                                                               " '" + vehicleDetailInfo + "'," +
-                                                               " '" + ownerCode + "'," +
-                                                               " '" + ownerName + "'," +
-                                                               "  '" + ownerBirthday.ToString("yyyy-MM-dd HH:mm:ss.000") + "'," +
-                                                               "   " + ownerSex + ", " +
-                                                               " '" + ownerPhone + "'," +
-                                                               " '" + ownerAddress + "'," +
-                                                               " '" + ownerGroup + "'," +
-                                                               " '" + ownerCompany + "', " +
-                                                               " '" + ownerDepartment + "', " +
-                                                               " '" + ownerDetailInfo + "', " +
-                                                               " '" + nhom + "', " +
-                                                               "  '" + ngayPhatLenhTruyTim.ToString("yyyy-MM-dd HH:mm:ss.000") + "'," +
-                                                               " '" + donViTruyTim + "' ," +
-                                                               " '" + lyDoTruyTim + "' ," +
-                                                               " '" + donViCanCanhBao + "' ," +
-                                                               "   " + blackList + ", " +
-                                                               " '" + blackListGroupName + "' ," +
-                                                               "   " + whiteList + ", " +
-                                                               " '" + whiteListGroupName + "' ," +
-                                                               "   " + status + ", " +
-                                                               " '" + description + "')";                //Console.WriteLine(commandString);
-                //logger.Warn(commandString);
-                if (ExecuteCommand(commandString))
+                var vRec = RepoMap.Vehicle(0, plateNumber, vehicleType, vehicleColor, vehicleBrand, vehicleModel, vehicleGroup, vehicleDetailInfo, ownerCode, ownerName, ownerBirthday, ownerSex, ownerPhone, ownerAddress, ownerGroup, ownerCompany, ownerDepartment, ownerDetailInfo, nhom, ngayPhatLenhTruyTim, donViTruyTim, lyDoTruyTim, donViCanCanhBao, blackList, blackListGroupName, whiteList, whiteListGroupName, status, description);
+                if (Repo.Vehicles.Insert(vRec) > 0)
                 {
 
                     return true;
@@ -6015,56 +3048,18 @@ namespace STM_AnNinh
                 if (status == 0)
                 {
                     string mota = "sửa biển số đen " + plateNumber;
-                    MainForm.configs.databaseConnection.ExecuteCommand("insert into tbl_logs (computer_ip, logged_at, login_name, full_name, description, note) values ('" + MainForm.configs.thisComputerIP + "','" + MainForm.configs.GetDateTimeFromServer().ToString("yyyy-MM-dd HH:mm:ss.000") + "', '" + MainForm.configs.currentUser.Login + "', '" + MainForm.configs.currentUser.Name + "', '" + mota + "', '')");
+                    MainForm.configs.GhiLog(mota);
 
                 }
                 else
                 {
                     string mota = "sửa biển số đặc biệt " + plateNumber;
-                    MainForm.configs.databaseConnection.ExecuteCommand("insert into tbl_logs (computer_ip, logged_at, login_name, full_name, description, note) values ('" + MainForm.configs.thisComputerIP + "','" + MainForm.configs.GetDateTimeFromServer().ToString("yyyy-MM-dd HH:mm:ss.000") + "', '" + MainForm.configs.currentUser.Login + "', '" + MainForm.configs.currentUser.Name + "', '" + mota + "', '')");
+                    MainForm.configs.GhiLog(mota);
 
                 }
 
-                string commandString = "UPDATE tbl_vehicles SET " +
-                                            "plate_number = '" + plateNumber + "'," +
-                                            "vehicle_type = '" + vehicleType + "'," +
-                                            "vehicle_color = '" + vehicleColor + "'," +
-                                            "vehicle_brand = '" + vehicleBrand + "'," +
-                                            "vehicle_model = '" + vehicleModel + "'," +
-                                            "vehicle_group = '" + vehicleGroup + "'," +
-                                            "vehicle_detail_info = '" + vehicleDetailInfo + "'," +
-
-                                            "owner_code = '" + ownerCode + "', " +
-                                            "owner_name = '" + ownerName + "', " +
-                                            "owner_birthday = '" + ownerBirthday.ToString("yyyy-MM-dd HH:mm:ss.000") + "', " +
-                                            "owner_gender = " + ownerSex + ", " +
-                                            "owner_phone = '" + ownerPhone + "', " +
-                                            "owner_address = '" + ownerAddress + "', " +
-                                            "owner_group = '" + ownerGroup + "', " +
-                                            "owner_company = '" + ownerCompany + "', " +
-                                            "owner_department = '" + ownerDepartment + "', " +
-                                            "owner_detail_info = '" + ownerDetailInfo + "', " +
-
-                                            "group_name = '" + nhom + "', " +
-                                            "wanted_order_date = '" + ngayPhatLenhTruyTim.ToString("yyyy-MM-dd HH:mm:ss.000") + "', " +
-                                            "wanted_unit = '" + donViTruyTim + "'," +
-                                            "wanted_reason = '" + lyDoTruyTim + "'," +
-                                            "alert_unit = '" + donViCanCanhBao + "', " +
-
-                                            "is_blacklist = " + blackList + ", " +
-                                            "blacklist_group_name = '" + blackListGroupName + "', " +
-                                            "is_whitelist = " + whiteList + ", " +
-                                            "whitelist_group_name = '" + whiteListGroupName + "', " +
-
-                                            "status = " + status + ", " +
-                                            "description = '" + description + "' " +
-                                            "where ID = " + currentVehicle.ID + "";
-
-
-
-
-
-                if (ExecuteCommand(commandString))
+                var vRec = RepoMap.Vehicle(currentVehicle.ID, plateNumber, vehicleType, vehicleColor, vehicleBrand, vehicleModel, vehicleGroup, vehicleDetailInfo, ownerCode, ownerName, ownerBirthday, ownerSex, ownerPhone, ownerAddress, ownerGroup, ownerCompany, ownerDepartment, ownerDetailInfo, nhom, ngayPhatLenhTruyTim, donViTruyTim, lyDoTruyTim, donViCanCanhBao, blackList, blackListGroupName, whiteList, whiteListGroupName, status, description);
+                if (Repo.Vehicles.Update(vRec))
                 {
                     currentVehicle.PlateNumber = plateNumber ;
 
@@ -6119,18 +3114,18 @@ namespace STM_AnNinh
                 if (vehicle.Status == 0)
                 {
                     string mota = "xóa biển số đen " + vehicle.PlateNumber;
-                    MainForm.configs.databaseConnection.ExecuteCommand("insert into tbl_logs (computer_ip, logged_at, login_name, full_name, description, note) values ('" + MainForm.configs.thisComputerIP + "','" + MainForm.configs.GetDateTimeFromServer().ToString("yyyy-MM-dd HH:mm:ss.000") + "', '" + MainForm.configs.currentUser.Login + "', '" + MainForm.configs.currentUser.Name + "', '" + mota + "', '')");
+                    MainForm.configs.GhiLog(mota);
 
                 }
                 else
                 {
                     string mota = "xóa biển số đặc biệt " + vehicle.PlateNumber;
-                    MainForm.configs.databaseConnection.ExecuteCommand("insert into tbl_logs (computer_ip, logged_at, login_name, full_name, description, note) values ('" + MainForm.configs.thisComputerIP + "','" + MainForm.configs.GetDateTimeFromServer().ToString("yyyy-MM-dd HH:mm:ss.000") + "', '" + MainForm.configs.currentUser.Login + "', '" + MainForm.configs.currentUser.Name + "', '" + mota + "', '')");
+                    MainForm.configs.GhiLog(mota);
 
                 }
 
-                string commandString = "DELETE FROM tbl_vehicles WHERE ID = " + vehicle.ID + "";
-                if (ExecuteCommand(commandString))
+
+                if (Repo.Vehicles.Delete(vehicle.ID))
                 {
                     vehicles.Remove(vehicle);
 

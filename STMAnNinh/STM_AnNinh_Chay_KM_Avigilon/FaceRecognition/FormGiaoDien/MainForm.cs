@@ -692,6 +692,13 @@ namespace STM_AnNinh
             }
             else icbDL_DSBienSoCB.Visible = false;
 
+            // panel menu "Dữ liệu" có chiều cao cố định trong designer, co lại theo số nút đang hiển thị
+            // (không đọc Control.Visible vì panel cha đang ẩn thì mọi nút con đều trả về false)
+            int chieuCaoMenuDuLieu = icbDL_DuLieuHeThong.Height + icbDL_DSDiemGS.Height;
+            if (StaticPool.isCoKhuonMat) chieuCaoMenuDuLieu += icbDL_DSKhuonMatCB.Height;
+            if (StaticPool.isCoBienSo) chieuCaoMenuDuLieu += icbDL_DSBienSoCB.Height;
+            panelSubMenuDuLieu.Height = chieuCaoMenuDuLieu;
+
             chkGomNhomGiong.Checked = configs.isGomNhomDoiChieuGiong;
             chkGomNhomKhac.Checked = configs.isGomNhomDoiChieuKhac;
 
@@ -1321,7 +1328,7 @@ namespace STM_AnNinh
                                                     //update mauid vao sql
                                                     if (!ucKhuonMatCanhBao.isDaLuuUIDLanDau)
                                                     {
-                                                        configs.ExecuteCommand("update " + tenBang + " set uid_code = '" + ucKhuonMatCanhBao.MaUID + "', repeat_count = " + ucKhuonMatCanhBao.countLapLai + " where ID = " + ucKhuonMatCanhBao.ObjectKM.IdEvent);
+                                                        configs.ExecuteCommand("update " + tenBang + " set uid_code = @uid, repeat_count = @cnt where id = @id", new { uid = ucKhuonMatCanhBao.MaUID, cnt = ucKhuonMatCanhBao.countLapLai, id = ucKhuonMatCanhBao.ObjectKM.IdEvent });
                                                         ucKhuonMatCanhBao.isDaLuuUIDLanDau = true;
                                                     }
                                                     ucKhuonMatCanhBao.countLapLai++;
@@ -1329,7 +1336,7 @@ namespace STM_AnNinh
                                                     ucKhuonMatCanhBao.ObjectKM = ketQuaKhuonMat;
                                                     ketQuaKhuonMat.MaUID = ucKhuonMatCanhBao.MaUID;
 
-                                                    configs.ExecuteCommand("update " + tenBang + " set uid_code = '" + ucKhuonMatCanhBao.MaUID + "', repeat_count = " + ucKhuonMatCanhBao.countLapLai + " where ID = " + ucKhuonMatCanhBao.ObjectKM.IdEvent);
+                                                    configs.ExecuteCommand("update " + tenBang + " set uid_code = @uid, repeat_count = @cnt where id = @id", new { uid = ucKhuonMatCanhBao.MaUID, cnt = ucKhuonMatCanhBao.countLapLai, id = ucKhuonMatCanhBao.ObjectKM.IdEvent });
 
                                                     isThemMoiXuLy = false;
                                                     control = ucKhuonMatCanhBao;
@@ -1349,7 +1356,7 @@ namespace STM_AnNinh
                                                 //update mauid vao sql
                                                 if (!ucKmCanhBao.isDaLuuUIDLanDau)
                                                 {
-                                                    configs.ExecuteCommand("update " + tenBang + " set uid_code = '" + ucKmCanhBao.MaUID + "', repeat_count = " + ucKmCanhBao.countLapLai + " where ID = " + ucKmCanhBao.ObjectKM.IdEvent);
+                                                    configs.ExecuteCommand("update " + tenBang + " set uid_code = @uid, repeat_count = @cnt where id = @id", new { uid = ucKmCanhBao.MaUID, cnt = ucKmCanhBao.countLapLai, id = ucKmCanhBao.ObjectKM.IdEvent });
                                                     ucKmCanhBao.isDaLuuUIDLanDau = true;
                                                 }
                                                 ucKmCanhBao.countLapLai++;
@@ -1357,7 +1364,7 @@ namespace STM_AnNinh
                                                 ucKmCanhBao.ObjectKM = ketQuaKhuonMat;
                                                 ketQuaKhuonMat.MaUID = ucKmCanhBao.MaUID;
 
-                                                configs.ExecuteCommand("update " + tenBang + " set uid_code = '" + ucKmCanhBao.MaUID + "', repeat_count = " + ucKmCanhBao.countLapLai + " where ID = " + ucKmCanhBao.ObjectKM.IdEvent);
+                                                configs.ExecuteCommand("update " + tenBang + " set uid_code = @uid, repeat_count = @cnt where id = @id", new { uid = ucKmCanhBao.MaUID, cnt = ucKmCanhBao.countLapLai, id = ucKmCanhBao.ObjectKM.IdEvent });
                                                 //faceControl_MaDuyNhat = ucKmCanhBao.MaUID;
                                                 isThemMoiXuLy = false;
                                                 control = ucKmCanhBao;
@@ -1396,7 +1403,7 @@ namespace STM_AnNinh
                                             //update mauid vao sql
                                             if (!faceKMControl.isDaLuuUIDLanDau)
                                             {
-                                                configs.ExecuteCommand("update " + tenBang + " set uid_code = '" + faceKMControl.MaUID + "', repeat_count = " + faceKMControl.countLapLai + " where ID = " + ketQuaKhuonMat.IdEvent);
+                                                configs.ExecuteCommand("update " + tenBang + " set uid_code = @uid, repeat_count = @cnt where id = @id", new { uid = faceKMControl.MaUID, cnt = faceKMControl.countLapLai, id = ketQuaKhuonMat.IdEvent });
                                                 faceKMControl.isDaLuuUIDLanDau = true;
                                             }
 
@@ -1407,7 +1414,7 @@ namespace STM_AnNinh
                                             faceKMControl.countLapLai++;
                                             faceKMControl.PathAnhKhuonMat = ketQuaKhuonMat.PathImageAIObj;
 
-                                            configs.ExecuteCommand("update " + tenBang + " set uid_code = '" + faceKMControl.MaUID + "', repeat_count = " + faceKMControl.countLapLai + " where ID = " + ketQuaKhuonMat.IdEvent);
+                                            configs.ExecuteCommand("update " + tenBang + " set uid_code = @uid, repeat_count = @cnt where id = @id", new { uid = faceKMControl.MaUID, cnt = faceKMControl.countLapLai, id = ketQuaKhuonMat.IdEvent });
 
                                             isThemMoiXuLy = false;
                                             //faceControl_MaDuyNhat = faceKMControl.MaUID;
@@ -1793,24 +1800,33 @@ namespace STM_AnNinh
                                         //frm.ObjectBS = kqBienSo;
                                         //frm.CountDemNguoc = configs.thoiGianHienCanhBaoPopup;
                                         //frm.ShowDialog(this);
-                                        Task.Run(() =>
+                                        // Popup phải tạo/hiển thị trên luồng giao diện (tránh lỗi cross-thread).
+                                        // Dùng BeginInvoke để ShowDialog (modal) không chặn luồng xử lý biển số.
+                                        this.BeginInvoke((MethodInvoker)delegate
                                         {
-                                            if (frmThongTinBienSo == null || frmThongTinBienSo.IsDisposed)
+                                            try
                                             {
-                                                // Nếu form chưa được tạo hoặc đã bị dispose, tạo form mới
-                                                frmThongTinBienSo = new ThongTinBienSo
+                                                if (frmThongTinBienSo == null || frmThongTinBienSo.IsDisposed)
                                                 {
-                                                    ObjectBS = kqBienSo,
-                                                    CountDemNguoc = configs.thoiGianHienCanhBaoPopup
-                                                };
-                                                frmThongTinBienSo.ShowDialog(this);
+                                                    // Nếu form chưa được tạo hoặc đã bị dispose, tạo form mới
+                                                    frmThongTinBienSo = new ThongTinBienSo
+                                                    {
+                                                        ObjectBS = kqBienSo,
+                                                        CountDemNguoc = configs.thoiGianHienCanhBaoPopup
+                                                    };
+                                                    frmThongTinBienSo.ShowDialog(this);
+                                                }
+                                                else
+                                                {
+                                                    // Nếu form đã tồn tại, chỉ cập nhật thông tin
+                                                    frmThongTinBienSo.ObjectBS = kqBienSo;
+                                                    frmThongTinBienSo.CountDemNguoc = configs.thoiGianHienCanhBaoPopup;
+                                                    frmThongTinBienSo.BringToFront(); // Đưa form ra trước nếu đang bị che
+                                                }
                                             }
-                                            else
+                                            catch (Exception exPopup)
                                             {
-                                                // Nếu form đã tồn tại, chỉ cập nhật thông tin
-                                                frmThongTinBienSo.ObjectBS = kqBienSo;
-                                                frmThongTinBienSo.CountDemNguoc = configs.thoiGianHienCanhBaoPopup;
-                                                frmThongTinBienSo.BringToFront(); // Đưa form ra trước nếu đang bị che
+                                                Configuration.logger.Error("Popup biển số error: " + exPopup.ToString());
                                             }
                                         });
                                     }
@@ -3478,8 +3494,17 @@ namespace STM_AnNinh
             StopMqttClient();
             StopCamera();
 
-            frmSystemConfiguration frm = new frmSystemConfiguration();
-            frm.ShowDialog();
+            try
+            {
+                frmSystemConfiguration frm = new frmSystemConfiguration();
+                frm.ShowDialog(this);
+            }
+            catch (Exception ex)
+            {
+                // lỗi khi mở form cấu hình: ghi log và báo để không bị "bấm không thấy gì"
+                Configuration.logger.Error("Mở form cấu hình hệ thống lỗi: " + ex.ToString());
+                MessageBox.Show("Không mở được form cấu hình hệ thống:\r\n" + ex.ToString(), "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
 
             StartCamera();
             StartMqttClient();

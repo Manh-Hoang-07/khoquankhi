@@ -70,11 +70,11 @@ namespace STM_AnNinh
                     {
                         string tblTenBang = "tbl_face_events";
 
-                        string commandTimTen = "select employee_name, face_rec_x, face_rec_y, face_rec_height from " + tblTenBang + " where ID >= " + (objectKM.IdEvent - 30) + " and ID <= " + (objectKM.IdEvent + 30) + " and rec_list_json = '" + listRecString + "'";
+                        string commandTimTen = "select employee_name, face_rec_x, face_rec_y, face_rec_height from " + tblTenBang + " where ID >= " + (objectKM.IdEvent - 30) + " and ID <= " + (objectKM.IdEvent + 30) + " and rec_list_json = @rec";
                         if (MainForm.configs.isTuoiGioiTinh)
-                            commandTimTen = "select employee_name, face_rec_x, face_rec_y, face_rec_height, gender, age from " + tblTenBang + " where ID >= " + (objectKM.IdEvent - 30) + " and ID <= " + (objectKM.IdEvent + 30) + " and rec_list_json = '" + listRecString + "'";
+                            commandTimTen = "select employee_name, face_rec_x, face_rec_y, face_rec_height, gender, age from " + tblTenBang + " where ID >= " + (objectKM.IdEvent - 30) + " and ID <= " + (objectKM.IdEvent + 30) + " and rec_list_json = @rec";
 
-                        DataTable dt2 = MainForm.configs.GetTable(commandTimTen);
+                        DataTable dt2 = MainForm.configs.GetTable(commandTimTen, new { rec = listRecString });
                         if (dt2 != null && dt2.Rows.Count > 0)
                         {
                             for (int i = 0; i < dt2.Rows.Count; i++)
@@ -534,16 +534,16 @@ namespace STM_AnNinh
                         string lido = StaticPool.language != "en-US" ? "Bỏ qua" : "Skip";
                         if (frm.LyDo == lido)
                         {
-                            string command = "update " + bangEvent + " set review_status = 2, reviewer = '" + MainForm.configs.currentUser.Name + "' where ID = " + idFaceEvent + "";
-                            if (MainForm.configs.ExecuteCommand(command))
+                            string command = "update " + bangEvent + " set review_status = 2, reviewer = @reviewer where ID = " + idFaceEvent + "";
+                            if (MainForm.configs.ExecuteCommand(command, new { reviewer = MainForm.configs.currentUser.Name }))
                             {
 
                             }
                         }
                         else
                         {
-                            string command = "update " + bangEvent + " set review_status = 1, reviewer = '" + MainForm.configs.currentUser.Name + "', review_note = '" + frm.LyDo + "' where ID = " + idFaceEvent + "";
-                            if (MainForm.configs.ExecuteCommand(command))
+                            string command = "update " + bangEvent + " set review_status = 1, reviewer = @reviewer, review_note = @note where ID = " + idFaceEvent + "";
+                            if (MainForm.configs.ExecuteCommand(command, new { reviewer = MainForm.configs.currentUser.Name, note = frm.LyDo }))
                             {
                             }
                         }

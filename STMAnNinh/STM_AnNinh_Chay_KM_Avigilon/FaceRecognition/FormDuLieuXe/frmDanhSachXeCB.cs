@@ -359,6 +359,7 @@ namespace STM_AnNinh
         private int tongsoBanGhi = 0;
         private bool isStopTaiDuLieu = false;
         private string currentCommand = "";
+        private Dictionary<string, object> currentParams = new Dictionary<string, object>();
         private DataTable currentDataTable = new DataTable();
 
         // Display
@@ -445,21 +446,23 @@ namespace STM_AnNinh
                     dataGridView1.Rows.Clear();
                     currentDataTable.Clear();
                     string commandDK = "";
+                    var prm = new Dictionary<string, object>();
                     #region commandDK
 
                     if (txtBienSo.Text != "")
                     {
-                        commandDK += " and plate_number like '%" + txtBienSo.Text + "%'";
+                        commandDK += " and plate_number ilike @p1"; prm["p1"] = "%" + txtBienSo.Text + "%";
                     }
 
                     if (txtHoTen.Text != "")
                     {
-                        commandDK += " and owner_name like '%" + txtHoTen.Text + "%'";
+                        commandDK += " and owner_name ilike @p2"; prm["p2"] = "%" + txtHoTen.Text + "%";
                     }
 
                     #endregion
 
                     currentCommand = "select * from tbl_vehicles where status = 0 " + commandDK + " order by ID";
+                    currentParams = prm;
 
                     isStopTaiDuLieu = true;
                     tongsoBanGhi = 0;
@@ -467,7 +470,7 @@ namespace STM_AnNinh
                     currentDataTable = new DataTable();
 
                     //lay gia tri cua tong;
-                    object ob = MainForm.configs.GetValue("Select count(ID) from tbl_vehicles where status = 0" + commandDK + "");
+                    object ob = MainForm.configs.GetValue("Select count(ID) from tbl_vehicles where status = 0" + commandDK + "", prm);
                     if (ob != null)
                     {
                         tongsoBanGhi = Convert.ToInt32(ob.ToString());
@@ -543,7 +546,7 @@ namespace STM_AnNinh
                 {
                     if (currentCommand != "")
                     {
-                        currentDataTable = MainForm.configs.GetTable(currentCommand);
+                        currentDataTable = MainForm.configs.GetTable(currentCommand, currentParams);
 
                         if (currentDataTable == null)
                             currentDataTable = new DataTable();

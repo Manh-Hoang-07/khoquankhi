@@ -334,6 +334,21 @@ namespace STM_AnNinh
         }
         #endregion
 
+        #region xóa file ảnh an toàn
+        // Ảnh gốc có thể đang được luồng khác giữ/đã ở trạng thái chờ xóa -> Windows trả "Access denied".
+        // Bỏ qua lỗi này (file còn sót sẽ được dọn theo cơ chế xóa dữ liệu định kỳ), không làm hỏng luồng nhận dạng.
+        private static void XoaFileAnToan(string path)
+        {
+            try
+            {
+                if (!string.IsNullOrEmpty(path) && File.Exists(path))
+                    File.Delete(path);
+            }
+            catch (UnauthorizedAccessException) { }
+            catch (IOException) { }
+        }
+        #endregion
+
         #region camera event
         private void camera_CameraError(object sender, string errorString)
         {
@@ -956,6 +971,16 @@ namespace STM_AnNinh
 
                     Interlocked.Increment(ref numOfANPRTask);
 
+                    // Đánh dấu ảnh đang được xử lý biển số ngay từ đầu để worker dọn file (xóa ảnh sau 10s)
+                    // không xóa mất ảnh khi AI phản hồi chậm.
+                    listFileCoDuLieu_BSs.TryAdd(anhChupYeuCauNDBS.pathAnhChup, anhChupYeuCauNDBS.pathAnhChup);
+
+                    if (!File.Exists(anhChupYeuCauNDBS.pathAnhChup))
+                    {
+                        LogInfo_Debug("CAM: " + currentCamera.ID + "-" + currentCamera.Name + " NDBS bỏ qua, ảnh đã bị xóa: " + anhChupYeuCauNDBS.pathAnhChup);
+                        return;
+                    }
+
                     #region send request to ANPR server
                     string diaChiAPI = "http://" + MainForm.configs.apiBienSoIP + ":" + MainForm.configs.apiBienSoPort.ToString();
                     if (hieuUngAIs.isChayAiBS2)
@@ -1108,6 +1133,11 @@ namespace STM_AnNinh
                                 string pathAnhGoc = anhChupYeuCauNDBS.pathAnhChup;
                                 string pathAnhTC2 = anhChupYeuCauNDBS.pathAnhChupTC;
                                 string pathAnhVeHinh = pathAnhGoc + string.Format(".VeHinhBS.jpg");
+                                if (!File.Exists(pathAnhGoc))
+                                {
+                                    LogInfo_Debug("CAM: " + currentCamera.ID + "-" + currentCamera.Name + " NDBS bỏ qua, ảnh gốc đã bị xóa trước khi xử lý kết quả: " + pathAnhGoc);
+                                    return;
+                                }
                                 Bitmap bmpAnhGoc = new Bitmap(Image.FromFile(pathAnhGoc));
                                 int max_width = bmpAnhGoc.Width;
                                 int max_height = bmpAnhGoc.Height;
@@ -1303,17 +1333,17 @@ namespace STM_AnNinh
                             }
                             else
                             {
-                                File.Delete(anhChupYeuCauNDBS.pathAnhChup);
+                                XoaFileAnToan(anhChupYeuCauNDBS.pathAnhChup);
                             }
                         }
                         else
                         {
-                            File.Delete(anhChupYeuCauNDBS.pathAnhChup);
+                            XoaFileAnToan(anhChupYeuCauNDBS.pathAnhChup);
                         }
                     }
                     else
                     {
-                        File.Delete(anhChupYeuCauNDBS.pathAnhChup);
+                        XoaFileAnToan(anhChupYeuCauNDBS.pathAnhChup);
                     }
                     #endregion
 
@@ -2307,10 +2337,11 @@ namespace STM_AnNinh
 
                                                 #region lưu vào CSDL SQLServer
                                                 string tenBangEvent = "tbl_face_events";
-                                                string commandString = "insert into " + tenBangEvent + " (event_time, camera_index, original_image_file, image_file, face_rec_x, face_rec_y, face_rec_width, face_rec_height, gender, age, rec_list_json, is_match_success, employee_id, employee_name, address, employee_code, department, position, main_face_image_file, matched_image_file, note, match_score, display_match_score, match_score_limit, match_trackbar_threshold, min_score_setting, max_score_setting, is_linked_event, is_locked, is_door_opened, door_not_open_code, detect_confidence, detail_json, camera_name, birth_year, alias, case_name, alert_unit, is_frontal_face, gate_id, lane_location, camera_id, processing_ip, longitude, latitude) values ('"
-                                                        + anhChupYeuCauNDKM.ngayGio.ToString("yyyy-MM-dd HH:mm:ss.fff") + "', " + currentCamera.ID + ", '" + anhChupYeuCauNDKM.pathAnhChup + "', '" + fileAnhKM + "', " + x_ + ", " + y_ + ", " + w_ + ", " + h_ + ", '" + gioitinh + "', " + tuoi + ", '" + listRecSQL + "', '" + isDoiChieuThanhCong + "', " + idNhanVien + ", '" + tenNhanVien + "', '" + diaChi + "', '" + masoNhanVien + "', '" + phongBan + "', '" + chucVu + "', '" + fileAnhKhuonMatChinh + "', '" + fileAnhTrungKhop + "', '" + ghiChuSQL + "', " + scoreNhanDang + ", " + diemSoHienThi + ", " + scorelimit + ", " + nguongChonTrackbarDoiChieu + ", " + MainForm.configs.nguongScoreThapNhat + ", " + MainForm.configs.nguongScoreCaoNhat + ", '" + isSuKienLienKet + "', '" + isNhanVienBiKhoa + "', '" + isMoCua + "', '" + tenNhom_NhanVien + "', " + scoreDetectFace + ", '" + ChiTietJsonLuuSQL + "', '" + tencam + "', '" + namSinh + "', '" + bietDanh + "', '" + vuViec + "', '" + dienThoai + "', '" + isMatTrucDien + "', " + gateID + ", '" + diaDiem + "', " + cameraID + ", '" + ipMayXuLy + "', '" + kinhDo + "', '" + viDo + "')";
+                                                var prm_commandString = new Dictionary<string, object>();
+                                                string commandString = "insert into " + tenBangEvent + " (event_time, camera_index, original_image_file, image_file, face_rec_x, face_rec_y, face_rec_width, face_rec_height, gender, age, rec_list_json, is_match_success, employee_id, employee_name, address, employee_code, department, position, main_face_image_file, matched_image_file, note, match_score, display_match_score, match_score_limit, match_trackbar_threshold, min_score_setting, max_score_setting, is_linked_event, is_locked, is_door_opened, door_not_open_code, detect_confidence, detail_json, camera_name, birth_year, alias, case_name, alert_unit, is_frontal_face, gate_id, lane_location, camera_id, processing_ip, longitude, latitude) values ("
+                                                        + Configuration.P(prm_commandString, anhChupYeuCauNDKM.ngayGio) + ", " + Configuration.P(prm_commandString, currentCamera.ID) + ", " + Configuration.P(prm_commandString, anhChupYeuCauNDKM.pathAnhChup) + ", " + Configuration.P(prm_commandString, fileAnhKM) + ", " + Configuration.P(prm_commandString, x_) + ", " + Configuration.P(prm_commandString, y_) + ", " + Configuration.P(prm_commandString, w_) + ", " + Configuration.P(prm_commandString, h_) + ", " + Configuration.P(prm_commandString, gioitinh) + ", " + Configuration.P(prm_commandString, tuoi) + ", " + Configuration.P(prm_commandString, listRecSQL) + ", " + Configuration.P(prm_commandString, isDoiChieuThanhCong) + ", " + Configuration.P(prm_commandString, idNhanVien) + ", " + Configuration.P(prm_commandString, tenNhanVien) + ", " + Configuration.P(prm_commandString, diaChi) + ", " + Configuration.P(prm_commandString, masoNhanVien) + ", " + Configuration.P(prm_commandString, phongBan) + ", " + Configuration.P(prm_commandString, chucVu) + ", " + Configuration.P(prm_commandString, fileAnhKhuonMatChinh) + ", " + Configuration.P(prm_commandString, fileAnhTrungKhop) + ", " + Configuration.P(prm_commandString, ghiChuSQL) + ", " + Configuration.P(prm_commandString, scoreNhanDang) + ", " + Configuration.P(prm_commandString, diemSoHienThi) + ", " + Configuration.P(prm_commandString, scorelimit) + ", " + Configuration.P(prm_commandString, nguongChonTrackbarDoiChieu) + ", " + Configuration.P(prm_commandString, MainForm.configs.nguongScoreThapNhat) + ", " + Configuration.P(prm_commandString, MainForm.configs.nguongScoreCaoNhat) + ", " + Configuration.P(prm_commandString, isSuKienLienKet) + ", " + Configuration.P(prm_commandString, isNhanVienBiKhoa) + ", " + Configuration.P(prm_commandString, isMoCua) + ", " + Configuration.P(prm_commandString, tenNhom_NhanVien) + ", " + Configuration.P(prm_commandString, scoreDetectFace) + ", " + Configuration.P(prm_commandString, ChiTietJsonLuuSQL) + ", " + Configuration.P(prm_commandString, tencam) + ", " + Configuration.P(prm_commandString, namSinh) + ", " + Configuration.P(prm_commandString, bietDanh) + ", " + Configuration.P(prm_commandString, vuViec) + ", " + Configuration.P(prm_commandString, dienThoai) + ", " + Configuration.P(prm_commandString, isMatTrucDien) + ", " + Configuration.P(prm_commandString, gateID) + ", " + Configuration.P(prm_commandString, diaDiem) + ", " + Configuration.P(prm_commandString, cameraID) + ", " + Configuration.P(prm_commandString, ipMayXuLy) + ", " + Configuration.P(prm_commandString, kinhDo) + ", " + Configuration.P(prm_commandString, viDo) + ")";
 
-                                                object ob = MainForm.configs.GetValue(commandString + " RETURNING id");
+                                                object ob = MainForm.configs.GetValue(commandString + " RETURNING id", prm_commandString);
                                                 if (ob != null)
                                                 {
                                                     Int64 idEvent = Int64.Parse(ob.ToString());
@@ -2583,8 +2614,9 @@ namespace STM_AnNinh
                 string ketqua = CamXuc + KhauTrang + DeoKinh + RauRia;
                 if (ketqua != "")
                 {
-                    string commandUpdate = "update " + tenBang + " set emotion_text = '" + CamXuc + "', mask = '" + KhauTrang + "', glasses = '" + DeoKinh + "', beard = '" + RauRia + "' where ID = " + idEvent;
-                    MainForm.configs.ExecuteCommand(commandUpdate);
+                    var prm_commandUpdate = new Dictionary<string, object>();
+                    string commandUpdate = "update " + tenBang + " set emotion_text = " + Configuration.P(prm_commandUpdate, CamXuc) + ", mask = " + Configuration.P(prm_commandUpdate, KhauTrang) + ", glasses = " + Configuration.P(prm_commandUpdate, DeoKinh) + ", beard = " + Configuration.P(prm_commandUpdate, RauRia) + " where ID = " + idEvent;
+                    MainForm.configs.ExecuteCommand(commandUpdate, prm_commandUpdate);
                     LogInfo_Debug(commandUpdate);
                 }
             }
@@ -2680,7 +2712,7 @@ namespace STM_AnNinh
                                 }
                                 else
                                 {
-                                    File.Delete(anhChupYeuCauNDNguoi);
+                                    XoaFileAnToan(anhChupYeuCauNDNguoi);
                                 }
                             }
 
@@ -2691,17 +2723,17 @@ namespace STM_AnNinh
                         }
                         else
                         {
-                            File.Delete(anhChupYeuCauNDNguoi);
+                            XoaFileAnToan(anhChupYeuCauNDNguoi);
                         }
                     }
                     else
                     {
-                        File.Delete(anhChupYeuCauNDNguoi);
+                        XoaFileAnToan(anhChupYeuCauNDNguoi);
                     }
                 }
                 else
                 {
-                    File.Delete(anhChupYeuCauNDNguoi);
+                    XoaFileAnToan(anhChupYeuCauNDNguoi);
                 }
 
                 LogInfo_Debug("CAM " + currentCamera.ID + "-" + currentCamera.Name + " end NDNGUOI, " + ngayGio.ToString("dd/MM/yyyy HH:mm:ss.fff"));
@@ -2881,8 +2913,9 @@ namespace STM_AnNinh
 
                     //lưu SQL
                     string tenBang = "tbl_crowd_events";
-                    string commandString = "insert into " + tenBang + " (event_time, camera_index, original_image_file, image_file, recognize_time, is_confirmed_delete, thumbnail_time, temp_delete_reason, alert_coordinates, alert_content, point_code, direction_code, detect_confidence, ai_response_json, monitoring_limit_area, rec_list_json, person_count, camera_name, processing_ip, longitude, latitude) values ('" + viPham.EventDateTime.ToString("yyyy-MM-dd HH:mm:ss.fff") + "', " + viPham.indexCamera + ", '" + viPham.FileAnhGoc + "', '" + viPham.FileAnh + "', " + viPham.RecognizeTime + ", '" + viPham.XacNhanXoa + "', '" + viPham.ThumbnailTime + "', '" + viPham.LyDoXoaTam + "', '" + viPham.ToaDoCanhBao + "', '" + viPham.NoiDungCanhBao + "', " + hieuUngAIs.maSoDiemGS + ", " + hieuUngAIs.maSoHuongGS + ", " + viPham.Confidence + ", '" + viPham.TraLoiFullAI + "', '" + viPham.VungGioiHanGiamSat + "', '" + viPham.ListRecCanhBao + "', '" + viPham.SoNguoi + "', '" + tenCameras + "', '" + MainForm.configs.ipMayTinh + "', '" + currentDiemGS.KinhDo.ToString() + "', '" + currentDiemGS.ViDo.ToString() + "')";
-                    object ob = MainForm.configs.GetValue(commandString + " RETURNING id");
+                    var prm_commandString = new Dictionary<string, object>();
+                    string commandString = "insert into " + tenBang + " (event_time, camera_index, original_image_file, image_file, recognize_time, is_confirmed_delete, thumbnail_time, temp_delete_reason, alert_coordinates, alert_content, point_code, direction_code, detect_confidence, ai_response_json, monitoring_limit_area, rec_list_json, person_count, camera_name, processing_ip, longitude, latitude) values (" + Configuration.P(prm_commandString, viPham.EventDateTime) + ", " + Configuration.P(prm_commandString, viPham.indexCamera) + ", " + Configuration.P(prm_commandString, viPham.FileAnhGoc) + ", " + Configuration.P(prm_commandString, viPham.FileAnh) + ", " + Configuration.P(prm_commandString, viPham.RecognizeTime) + ", " + Configuration.P(prm_commandString, viPham.XacNhanXoa) + ", " + Configuration.P(prm_commandString, viPham.ThumbnailTime) + ", " + Configuration.P(prm_commandString, viPham.LyDoXoaTam) + ", " + Configuration.P(prm_commandString, viPham.ToaDoCanhBao) + ", " + Configuration.P(prm_commandString, viPham.NoiDungCanhBao) + ", " + Configuration.P(prm_commandString, hieuUngAIs.maSoDiemGS) + ", " + Configuration.P(prm_commandString, hieuUngAIs.maSoHuongGS) + ", " + Configuration.P(prm_commandString, viPham.Confidence) + ", " + Configuration.P(prm_commandString, viPham.TraLoiFullAI) + ", " + Configuration.P(prm_commandString, viPham.VungGioiHanGiamSat) + ", " + Configuration.P(prm_commandString, viPham.ListRecCanhBao) + ", " + Configuration.P(prm_commandString, viPham.SoNguoi) + ", " + Configuration.P(prm_commandString, tenCameras) + ", " + Configuration.P(prm_commandString, MainForm.configs.ipMayTinh) + ", " + Configuration.P(prm_commandString, currentDiemGS.KinhDo.ToString()) + ", " + Configuration.P(prm_commandString, currentDiemGS.ViDo.ToString()) + ")";
+                    object ob = MainForm.configs.GetValue(commandString + " RETURNING id", prm_commandString);
 
                     Int64 idEvent = 0;
                     if (ob != null && !XacNhanXoa)
@@ -2890,9 +2923,10 @@ namespace STM_AnNinh
                         idEvent = Int64.Parse(ob.ToString());
 
                         //luu thong tin vao bang temp
-                        string commandTemp = "insert into tbl_temp_crowd_events (ID, event_time, camera_index, original_image_file, image_file, recognize_time, is_confirmed_delete, thumbnail_time, temp_delete_reason, alert_coordinates, alert_content, point_code, direction_code, detect_confidence, ai_response_json, monitoring_limit_area, rec_list_json, person_count, camera_name, processing_ip, longitude, latitude) values (" + idEvent + ", '" + viPham.EventDateTime.ToString("yyyy-MM-dd HH:mm:ss.fff") + "', " + viPham.indexCamera + ", '" + viPham.FileAnhGoc + "', '" + viPham.FileAnh + "', " + viPham.RecognizeTime + ", '" + viPham.XacNhanXoa + "', '" + viPham.ThumbnailTime + "', '" + viPham.LyDoXoaTam + "', '" + viPham.ToaDoCanhBao + "', '" + viPham.NoiDungCanhBao + "', " + hieuUngAIs.maSoDiemGS + ", " + hieuUngAIs.maSoHuongGS + ", " + viPham.Confidence + ", '" + viPham.TraLoiFullAI + "', '" + viPham.VungGioiHanGiamSat + "', '" + viPham.ListRecCanhBao + "', '" + viPham.SoNguoi + "', '" + tenCameras + "', '" + MainForm.configs.ipMayTinh + "', '" + currentDiemGS.KinhDo.ToString() + "', '" + currentDiemGS.ViDo.ToString() + "')";
+                        var prm_commandTemp = new Dictionary<string, object>();
+                        string commandTemp = "insert into tbl_temp_crowd_events (ID, event_time, camera_index, original_image_file, image_file, recognize_time, is_confirmed_delete, thumbnail_time, temp_delete_reason, alert_coordinates, alert_content, point_code, direction_code, detect_confidence, ai_response_json, monitoring_limit_area, rec_list_json, person_count, camera_name, processing_ip, longitude, latitude) values (" + Configuration.P(prm_commandTemp, idEvent) + ", " + Configuration.P(prm_commandTemp, viPham.EventDateTime) + ", " + Configuration.P(prm_commandTemp, viPham.indexCamera) + ", " + Configuration.P(prm_commandTemp, viPham.FileAnhGoc) + ", " + Configuration.P(prm_commandTemp, viPham.FileAnh) + ", " + Configuration.P(prm_commandTemp, viPham.RecognizeTime) + ", " + Configuration.P(prm_commandTemp, viPham.XacNhanXoa) + ", " + Configuration.P(prm_commandTemp, viPham.ThumbnailTime) + ", " + Configuration.P(prm_commandTemp, viPham.LyDoXoaTam) + ", " + Configuration.P(prm_commandTemp, viPham.ToaDoCanhBao) + ", " + Configuration.P(prm_commandTemp, viPham.NoiDungCanhBao) + ", " + Configuration.P(prm_commandTemp, hieuUngAIs.maSoDiemGS) + ", " + Configuration.P(prm_commandTemp, hieuUngAIs.maSoHuongGS) + ", " + Configuration.P(prm_commandTemp, viPham.Confidence) + ", " + Configuration.P(prm_commandTemp, viPham.TraLoiFullAI) + ", " + Configuration.P(prm_commandTemp, viPham.VungGioiHanGiamSat) + ", " + Configuration.P(prm_commandTemp, viPham.ListRecCanhBao) + ", " + Configuration.P(prm_commandTemp, viPham.SoNguoi) + ", " + Configuration.P(prm_commandTemp, tenCameras) + ", " + Configuration.P(prm_commandTemp, MainForm.configs.ipMayTinh) + ", " + Configuration.P(prm_commandTemp, currentDiemGS.KinhDo.ToString()) + ", " + Configuration.P(prm_commandTemp, currentDiemGS.ViDo.ToString()) + ")";
 
-                        MainForm.configs.ExecuteCommand(commandTemp);
+                        MainForm.configs.ExecuteCommand(commandTemp, prm_commandTemp);
 
                         //ghi hình
                         Task.Run(() => MainForm.configs.ghiHinhFileMp4(hieuUngAIs.linkGhiHinh, viPham.FileAnh + ".mp4"));
@@ -3794,9 +3828,10 @@ namespace STM_AnNinh
 
                 //lưu SQL
                 string tenBang = "tbl_restricted_area_events";
-                string commandString = "insert into " + tenBang + " (event_time, camera_index, original_image_file, image_file, recognize_time, is_confirmed_delete, thumbnail_time, temp_delete_reason, alert_coordinates, alert_content, point_code, direction_code, detect_confidence, ai_response_json, monitoring_limit_area, rec_list_json, camera_name, processing_ip, longitude, latitude) values ('" + 
-                                                                    viPham.EventDateTime.ToString("yyyy-MM-dd HH:mm:ss.fff") + "', " + viPham.indexCamera + ", '" + viPham.FileAnhGoc + "', '" + viPham.FileAnh + "', " + viPham.RecognizeTime + ", '" + viPham.XacNhanXoa + "', '" + viPham.ThumbnailTime + "', '" + viPham.LyDoXoaTam + "', '" + viPham.ToaDoCanhBao + "', '" + viPham.NoiDungCanhBao + "', " + hieuUngAIs.maSoDiemGS + ", " + hieuUngAIs.maSoHuongGS + ", " + viPham.Confidence + ", '" + viPham.TraLoiFullAI + "', '" + viPham.VungGioiHanGiamSat + "', '" + viPham.ListRecCanhBao + "', '" + tenCameras + "', '" + MainForm.configs.ipMayTinh + "', '" + currentDiemGS.KinhDo.ToString() + "', '" + currentDiemGS.ViDo.ToString() + "')";
-                object ob = MainForm.configs.GetValue(commandString + " RETURNING id");
+                var prm_commandString = new Dictionary<string, object>();
+                string commandString = "insert into " + tenBang + " (event_time, camera_index, original_image_file, image_file, recognize_time, is_confirmed_delete, thumbnail_time, temp_delete_reason, alert_coordinates, alert_content, point_code, direction_code, detect_confidence, ai_response_json, monitoring_limit_area, rec_list_json, camera_name, processing_ip, longitude, latitude) values (" + 
+                                                                    Configuration.P(prm_commandString, viPham.EventDateTime) + ", " + Configuration.P(prm_commandString, viPham.indexCamera) + ", " + Configuration.P(prm_commandString, viPham.FileAnhGoc) + ", " + Configuration.P(prm_commandString, viPham.FileAnh) + ", " + Configuration.P(prm_commandString, viPham.RecognizeTime) + ", " + Configuration.P(prm_commandString, viPham.XacNhanXoa) + ", " + Configuration.P(prm_commandString, viPham.ThumbnailTime) + ", " + Configuration.P(prm_commandString, viPham.LyDoXoaTam) + ", " + Configuration.P(prm_commandString, viPham.ToaDoCanhBao) + ", " + Configuration.P(prm_commandString, viPham.NoiDungCanhBao) + ", " + Configuration.P(prm_commandString, hieuUngAIs.maSoDiemGS) + ", " + Configuration.P(prm_commandString, hieuUngAIs.maSoHuongGS) + ", " + Configuration.P(prm_commandString, viPham.Confidence) + ", " + Configuration.P(prm_commandString, viPham.TraLoiFullAI) + ", " + Configuration.P(prm_commandString, viPham.VungGioiHanGiamSat) + ", " + Configuration.P(prm_commandString, viPham.ListRecCanhBao) + ", " + Configuration.P(prm_commandString, tenCameras) + ", " + Configuration.P(prm_commandString, MainForm.configs.ipMayTinh) + ", " + Configuration.P(prm_commandString, currentDiemGS.KinhDo.ToString()) + ", " + Configuration.P(prm_commandString, currentDiemGS.ViDo.ToString()) + ")";
+                object ob = MainForm.configs.GetValue(commandString + " RETURNING id", prm_commandString);
 
                 Int64 idEvent = 0;
                 if (ob != null)
@@ -3804,9 +3839,10 @@ namespace STM_AnNinh
                     idEvent = Int64.Parse(ob.ToString());
 
                     //luu thong tin vao bang temp
-                    string commandTemp = "insert into tbl_temp_restricted_area_events (ID, event_time, camera_index, original_image_file, image_file, recognize_time, is_confirmed_delete, thumbnail_time, temp_delete_reason, alert_coordinates, alert_content, point_code, direction_code, detect_confidence, ai_response_json, monitoring_limit_area, rec_list_json, camera_name, processing_ip, longitude, latitude) values (" + idEvent + ", '" + viPham.EventDateTime.ToString("yyyy-MM-dd HH:mm:ss.fff") + "', " + viPham.indexCamera + ", '" + viPham.FileAnhGoc + "', '" + viPham.FileAnh + "', " + viPham.RecognizeTime + ", '" + viPham.XacNhanXoa + "', '" + viPham.ThumbnailTime + "', '" + viPham.LyDoXoaTam + "', '" + viPham.ToaDoCanhBao + "', '" + viPham.NoiDungCanhBao + "', " + hieuUngAIs.maSoDiemGS + ", " + hieuUngAIs.maSoHuongGS + ", " + viPham.Confidence + ", '" + viPham.TraLoiFullAI + "', '" + viPham.VungGioiHanGiamSat + "', '" + viPham.ListRecCanhBao + "', '" + tenCameras + "', '" + MainForm.configs.ipMayTinh + "', '" + currentDiemGS.KinhDo.ToString() + "', '" + currentDiemGS.ViDo.ToString() + "')";
+                    var prm_commandTemp = new Dictionary<string, object>();
+                    string commandTemp = "insert into tbl_temp_restricted_area_events (ID, event_time, camera_index, original_image_file, image_file, recognize_time, is_confirmed_delete, thumbnail_time, temp_delete_reason, alert_coordinates, alert_content, point_code, direction_code, detect_confidence, ai_response_json, monitoring_limit_area, rec_list_json, camera_name, processing_ip, longitude, latitude) values (" + Configuration.P(prm_commandTemp, idEvent) + ", " + Configuration.P(prm_commandTemp, viPham.EventDateTime) + ", " + Configuration.P(prm_commandTemp, viPham.indexCamera) + ", " + Configuration.P(prm_commandTemp, viPham.FileAnhGoc) + ", " + Configuration.P(prm_commandTemp, viPham.FileAnh) + ", " + Configuration.P(prm_commandTemp, viPham.RecognizeTime) + ", " + Configuration.P(prm_commandTemp, viPham.XacNhanXoa) + ", " + Configuration.P(prm_commandTemp, viPham.ThumbnailTime) + ", " + Configuration.P(prm_commandTemp, viPham.LyDoXoaTam) + ", " + Configuration.P(prm_commandTemp, viPham.ToaDoCanhBao) + ", " + Configuration.P(prm_commandTemp, viPham.NoiDungCanhBao) + ", " + Configuration.P(prm_commandTemp, hieuUngAIs.maSoDiemGS) + ", " + Configuration.P(prm_commandTemp, hieuUngAIs.maSoHuongGS) + ", " + Configuration.P(prm_commandTemp, viPham.Confidence) + ", " + Configuration.P(prm_commandTemp, viPham.TraLoiFullAI) + ", " + Configuration.P(prm_commandTemp, viPham.VungGioiHanGiamSat) + ", " + Configuration.P(prm_commandTemp, viPham.ListRecCanhBao) + ", " + Configuration.P(prm_commandTemp, tenCameras) + ", " + Configuration.P(prm_commandTemp, MainForm.configs.ipMayTinh) + ", " + Configuration.P(prm_commandTemp, currentDiemGS.KinhDo.ToString()) + ", " + Configuration.P(prm_commandTemp, currentDiemGS.ViDo.ToString()) + ")";
 
-                    MainForm.configs.ExecuteCommand(commandTemp);
+                    MainForm.configs.ExecuteCommand(commandTemp, prm_commandTemp);
 
                     if (idEvent > 0 && !isXoaTam)
                     {
@@ -3991,25 +4027,25 @@ namespace STM_AnNinh
                                     }
                                     else
                                     {
-                                        File.Delete(anhChupYeuCauNDKhoiChay);
+                                        XoaFileAnToan(anhChupYeuCauNDKhoiChay);
                                     }
                                 }
 
                             }
                             else
                             {
-                                File.Delete(anhChupYeuCauNDKhoiChay);
+                                XoaFileAnToan(anhChupYeuCauNDKhoiChay);
                             }
                         }
                     }
                     else
                     {
-                        File.Delete(anhChupYeuCauNDKhoiChay);
+                        XoaFileAnToan(anhChupYeuCauNDKhoiChay);
                     }
                 }
                 else
                 {
-                    File.Delete(anhChupYeuCauNDKhoiChay);
+                    XoaFileAnToan(anhChupYeuCauNDKhoiChay);
                 }
 
                 LogInfo_Debug("CAM " + currentCamera.ID + "-" + currentCamera.Name + " end NDNGUOI, " + ngayGio.ToString("dd/MM/yyyy HH:mm:ss.fff"));
@@ -4120,14 +4156,15 @@ namespace STM_AnNinh
 
                 //lưu SQL
                 string tenBang = "tbl_fire_smoke_events";
+                var prm_commandString = new Dictionary<string, object>();
                 string commandString = "insert into " + tenBang + " (event_time, camera_index, original_image_file, image_file, recognize_time, is_confirmed_delete, thumbnail_time, temp_delete_reason, alert_coordinates, alert_content, point_code, direction_code, detect_confidence, ai_response_json, monitoring_limit_area, rec_list_json, " +
                     "camera_name, processing_ip, " +
-                    "longitude, latitude) values ('" + viPham.EventDateTime.ToString("yyyy-MM-dd HH:mm:ss.fff") + "', " + viPham.indexCamera + ", '" + viPham.FileAnhGoc + "', '" + viPham.FileAnh + "', " + viPham.RecognizeTime + ", '" + viPham.XacNhanXoa + "', '" + viPham.ThumbnailTime + "', '" + viPham.LyDoXoaTam + "', '" + viPham.ToaDoCanhBao + "', '" + viPham.NoiDungCanhBao + "', " + viPham.MaSoDiemGS + ", " + viPham.MaSoHuongGS + ", " + viPham.Confidence + ", '" + viPham.TraLoiFullAI + "', '" + viPham.VungGioiHanGiamSat + "', " +
-                    "'" + viPham.ListRecCanhBao + "', " +
-                    "'" + tenCameras + "', " +
-                    "'" + MainForm.configs.ipMayTinh + "', " +
-                    "'" + hieuUngAIs.kinhDo + "', '" + hieuUngAIs.viDo + "')";
-                object ob = MainForm.configs.GetValue(commandString + " RETURNING id");
+                    "longitude, latitude) values (" + Configuration.P(prm_commandString, viPham.EventDateTime) + ", " + Configuration.P(prm_commandString, viPham.indexCamera) + ", " + Configuration.P(prm_commandString, viPham.FileAnhGoc) + ", " + Configuration.P(prm_commandString, viPham.FileAnh) + ", " + Configuration.P(prm_commandString, viPham.RecognizeTime) + ", " + Configuration.P(prm_commandString, viPham.XacNhanXoa) + ", " + Configuration.P(prm_commandString, viPham.ThumbnailTime) + ", " + Configuration.P(prm_commandString, viPham.LyDoXoaTam) + ", " + Configuration.P(prm_commandString, viPham.ToaDoCanhBao) + ", " + Configuration.P(prm_commandString, viPham.NoiDungCanhBao) + ", " + Configuration.P(prm_commandString, viPham.MaSoDiemGS) + ", " + Configuration.P(prm_commandString, viPham.MaSoHuongGS) + ", " + Configuration.P(prm_commandString, viPham.Confidence) + ", " + Configuration.P(prm_commandString, viPham.TraLoiFullAI) + ", " + Configuration.P(prm_commandString, viPham.VungGioiHanGiamSat) + ", " +
+                    "" + Configuration.P(prm_commandString, viPham.ListRecCanhBao) + ", " +
+                    "" + Configuration.P(prm_commandString, tenCameras) + ", " +
+                    "" + Configuration.P(prm_commandString, MainForm.configs.ipMayTinh) + ", " +
+                    "" + Configuration.P(prm_commandString, hieuUngAIs.kinhDo) + ", " + Configuration.P(prm_commandString, hieuUngAIs.viDo) + ")";
+                object ob = MainForm.configs.GetValue(commandString + " RETURNING id", prm_commandString);
 
                 Int64 idEvent = 0;
                 if (ob != null)
@@ -4135,9 +4172,10 @@ namespace STM_AnNinh
                     idEvent = Int64.Parse(ob.ToString());
 
                     //luu thong tin vao bang temp
-                    string commandTemp = "insert into tbl_temp_fire_smoke_events (ID, event_time, camera_index, original_image_file, image_file, recognize_time, is_confirmed_delete, thumbnail_time, temp_delete_reason, alert_coordinates, alert_content, point_code, direction_code, detect_confidence, ai_response_json, monitoring_limit_area, rec_list_json, camera_name, longitude, latitude) values (" + idEvent + ", '" + viPham.EventDateTime.ToString("yyyy-MM-dd HH:mm:ss.fff") + "', " + viPham.indexCamera + ", '" + viPham.FileAnhGoc + "', '" + viPham.FileAnh + "', " + viPham.RecognizeTime + ", '" + viPham.XacNhanXoa + "', '" + viPham.ThumbnailTime + "', '" + viPham.LyDoXoaTam + "', '" + viPham.ToaDoCanhBao + "', '" + viPham.NoiDungCanhBao + "', " + viPham.MaSoDiemGS + ", " + viPham.MaSoHuongGS + ", " + viPham.Confidence + ", '" + viPham.TraLoiFullAI + "', '" + viPham.VungGioiHanGiamSat + "', '" + viPham.ListRecCanhBao + "', '" + tenCameras + "', '" + hieuUngAIs.kinhDo + "', '" + hieuUngAIs.viDo + "')";
+                    var prm_commandTemp = new Dictionary<string, object>();
+                    string commandTemp = "insert into tbl_temp_fire_smoke_events (ID, event_time, camera_index, original_image_file, image_file, recognize_time, is_confirmed_delete, thumbnail_time, temp_delete_reason, alert_coordinates, alert_content, point_code, direction_code, detect_confidence, ai_response_json, monitoring_limit_area, rec_list_json, camera_name, longitude, latitude) values (" + Configuration.P(prm_commandTemp, idEvent) + ", " + Configuration.P(prm_commandTemp, viPham.EventDateTime) + ", " + Configuration.P(prm_commandTemp, viPham.indexCamera) + ", " + Configuration.P(prm_commandTemp, viPham.FileAnhGoc) + ", " + Configuration.P(prm_commandTemp, viPham.FileAnh) + ", " + Configuration.P(prm_commandTemp, viPham.RecognizeTime) + ", " + Configuration.P(prm_commandTemp, viPham.XacNhanXoa) + ", " + Configuration.P(prm_commandTemp, viPham.ThumbnailTime) + ", " + Configuration.P(prm_commandTemp, viPham.LyDoXoaTam) + ", " + Configuration.P(prm_commandTemp, viPham.ToaDoCanhBao) + ", " + Configuration.P(prm_commandTemp, viPham.NoiDungCanhBao) + ", " + Configuration.P(prm_commandTemp, viPham.MaSoDiemGS) + ", " + Configuration.P(prm_commandTemp, viPham.MaSoHuongGS) + ", " + Configuration.P(prm_commandTemp, viPham.Confidence) + ", " + Configuration.P(prm_commandTemp, viPham.TraLoiFullAI) + ", " + Configuration.P(prm_commandTemp, viPham.VungGioiHanGiamSat) + ", " + Configuration.P(prm_commandTemp, viPham.ListRecCanhBao) + ", " + Configuration.P(prm_commandTemp, tenCameras) + ", " + Configuration.P(prm_commandTemp, hieuUngAIs.kinhDo) + ", " + Configuration.P(prm_commandTemp, hieuUngAIs.viDo) + ")";
 
-                    MainForm.configs.ExecuteCommand(commandTemp);
+                    MainForm.configs.ExecuteCommand(commandTemp, prm_commandTemp);
 
                     //ghi hình
                     Task.Run(() => MainForm.configs.ghiHinhFileMp4(hieuUngAIs.linkGhiHinh, viPham.FileAnh + ".mp4"));
@@ -4612,8 +4650,9 @@ namespace STM_AnNinh
 
                 //lưu SQL
                 string tenBang = "tbl_fall_events";
-                string commandString = "insert into " + tenBang + " (event_time, camera_index, original_image_file, image_file, recognize_time, is_confirmed_delete, thumbnail_time, temp_delete_reason, alert_coordinates, alert_content, point_code, direction_code, detect_confidence, ai_response_json, monitoring_limit_area, rec_list_json, left_angle, right_angle, limit_angle, camera_name, longitude, latitude) values ('" + viPham.EventDateTime.ToString("yyyy-MM-dd HH:mm:ss.fff") + "', " + viPham.indexCamera + ", '" + viPham.FileAnhGoc + "', '" + viPham.FileAnh + "', " + viPham.RecognizeTime + ", '" + viPham.XacNhanXoa + "', '" + viPham.ThumbnailTime + "', '" + viPham.LyDoXoaTam + "', '" + viPham.ToaDoCanhBao + "', '" + viPham.NoiDungCanhBao + "', " + hieuUngAIs.maSoDiemGS + ", " + hieuUngAIs.maSoHuongGS + ", " + viPham.Confidence + ", '" + viPham.TraLoiFullAI + "', '" + viPham.VungGioiHanGiamSat + "', '" + viPham.ListRecCanhBao + "', " + viPham.GocTrai + ", " + viPham.GocPhai + ", " + viPham.GocGioiHan + ", '" + tenCameras + "', '" + hieuUngAIs.kinhDo + "', '" + hieuUngAIs.viDo + "')";
-                object ob = MainForm.configs.GetValue(commandString + " RETURNING id");
+                var prm_commandString = new Dictionary<string, object>();
+                string commandString = "insert into " + tenBang + " (event_time, camera_index, original_image_file, image_file, recognize_time, is_confirmed_delete, thumbnail_time, temp_delete_reason, alert_coordinates, alert_content, point_code, direction_code, detect_confidence, ai_response_json, monitoring_limit_area, rec_list_json, left_angle, right_angle, limit_angle, camera_name, longitude, latitude) values (" + Configuration.P(prm_commandString, viPham.EventDateTime) + ", " + Configuration.P(prm_commandString, viPham.indexCamera) + ", " + Configuration.P(prm_commandString, viPham.FileAnhGoc) + ", " + Configuration.P(prm_commandString, viPham.FileAnh) + ", " + Configuration.P(prm_commandString, viPham.RecognizeTime) + ", " + Configuration.P(prm_commandString, viPham.XacNhanXoa) + ", " + Configuration.P(prm_commandString, viPham.ThumbnailTime) + ", " + Configuration.P(prm_commandString, viPham.LyDoXoaTam) + ", " + Configuration.P(prm_commandString, viPham.ToaDoCanhBao) + ", " + Configuration.P(prm_commandString, viPham.NoiDungCanhBao) + ", " + Configuration.P(prm_commandString, hieuUngAIs.maSoDiemGS) + ", " + Configuration.P(prm_commandString, hieuUngAIs.maSoHuongGS) + ", " + Configuration.P(prm_commandString, viPham.Confidence) + ", " + Configuration.P(prm_commandString, viPham.TraLoiFullAI) + ", " + Configuration.P(prm_commandString, viPham.VungGioiHanGiamSat) + ", " + Configuration.P(prm_commandString, viPham.ListRecCanhBao) + ", " + Configuration.P(prm_commandString, viPham.GocTrai) + ", " + Configuration.P(prm_commandString, viPham.GocPhai) + ", " + Configuration.P(prm_commandString, viPham.GocGioiHan) + ", " + Configuration.P(prm_commandString, tenCameras) + ", " + Configuration.P(prm_commandString, hieuUngAIs.kinhDo) + ", " + Configuration.P(prm_commandString, hieuUngAIs.viDo) + ")";
+                object ob = MainForm.configs.GetValue(commandString + " RETURNING id", prm_commandString);
 
                 Int64 idEvent = 0;
                 if (ob != null)
@@ -4621,9 +4660,10 @@ namespace STM_AnNinh
                     idEvent = Int64.Parse(ob.ToString());
 
                     //luu thong tin vao bang temp
-                    string commandTemp = "insert into tbl_temp_fall_events (ID, event_time, camera_index, original_image_file, image_file, recognize_time, is_confirmed_delete, thumbnail_time, temp_delete_reason, alert_coordinates, alert_content, point_code, direction_code, detect_confidence, ai_response_json, monitoring_limit_area, rec_list_json, left_angle, right_angle, limit_angle, camera_name, longitude, latitude) values (" + idEvent + ", '" + viPham.EventDateTime.ToString("yyyy-MM-dd HH:mm:ss.fff") + "', " + viPham.indexCamera + ", '" + viPham.FileAnhGoc + "', '" + viPham.FileAnh + "', " + viPham.RecognizeTime + ", '" + viPham.XacNhanXoa + "', '" + viPham.ThumbnailTime + "', '" + viPham.LyDoXoaTam + "', '" + viPham.ToaDoCanhBao + "', '" + viPham.NoiDungCanhBao + "', " + hieuUngAIs.maSoDiemGS + ", " + hieuUngAIs.maSoHuongGS + ", " + viPham.Confidence + ", '" + viPham.TraLoiFullAI + "', '" + viPham.VungGioiHanGiamSat + "', '" + viPham.ListRecCanhBao + "', " + viPham.GocTrai + ", " + viPham.GocPhai + ", " + viPham.GocGioiHan + ", '" + tenCameras + "', '" + hieuUngAIs.kinhDo + "', '" + hieuUngAIs.viDo + "')";
+                    var prm_commandTemp = new Dictionary<string, object>();
+                    string commandTemp = "insert into tbl_temp_fall_events (ID, event_time, camera_index, original_image_file, image_file, recognize_time, is_confirmed_delete, thumbnail_time, temp_delete_reason, alert_coordinates, alert_content, point_code, direction_code, detect_confidence, ai_response_json, monitoring_limit_area, rec_list_json, left_angle, right_angle, limit_angle, camera_name, longitude, latitude) values (" + Configuration.P(prm_commandTemp, idEvent) + ", " + Configuration.P(prm_commandTemp, viPham.EventDateTime) + ", " + Configuration.P(prm_commandTemp, viPham.indexCamera) + ", " + Configuration.P(prm_commandTemp, viPham.FileAnhGoc) + ", " + Configuration.P(prm_commandTemp, viPham.FileAnh) + ", " + Configuration.P(prm_commandTemp, viPham.RecognizeTime) + ", " + Configuration.P(prm_commandTemp, viPham.XacNhanXoa) + ", " + Configuration.P(prm_commandTemp, viPham.ThumbnailTime) + ", " + Configuration.P(prm_commandTemp, viPham.LyDoXoaTam) + ", " + Configuration.P(prm_commandTemp, viPham.ToaDoCanhBao) + ", " + Configuration.P(prm_commandTemp, viPham.NoiDungCanhBao) + ", " + Configuration.P(prm_commandTemp, hieuUngAIs.maSoDiemGS) + ", " + Configuration.P(prm_commandTemp, hieuUngAIs.maSoHuongGS) + ", " + Configuration.P(prm_commandTemp, viPham.Confidence) + ", " + Configuration.P(prm_commandTemp, viPham.TraLoiFullAI) + ", " + Configuration.P(prm_commandTemp, viPham.VungGioiHanGiamSat) + ", " + Configuration.P(prm_commandTemp, viPham.ListRecCanhBao) + ", " + Configuration.P(prm_commandTemp, viPham.GocTrai) + ", " + Configuration.P(prm_commandTemp, viPham.GocPhai) + ", " + Configuration.P(prm_commandTemp, viPham.GocGioiHan) + ", " + Configuration.P(prm_commandTemp, tenCameras) + ", " + Configuration.P(prm_commandTemp, hieuUngAIs.kinhDo) + ", " + Configuration.P(prm_commandTemp, hieuUngAIs.viDo) + ")";
 
-                    MainForm.configs.ExecuteCommand(commandTemp);
+                    MainForm.configs.ExecuteCommand(commandTemp, prm_commandTemp);
 
                     //ghi hình
                     Task.Run(() => MainForm.configs.ghiHinhFileMp4(hieuUngAIs.linkGhiHinh, viPham.FileAnh + ".mp4"));

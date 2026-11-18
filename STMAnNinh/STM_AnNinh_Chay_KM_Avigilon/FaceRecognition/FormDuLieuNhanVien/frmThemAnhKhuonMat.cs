@@ -14,13 +14,11 @@ using System.Diagnostics;
 using System.Security;
 using System.Collections;
 using System.Threading;
-using SilverSea.Databases;
 using System.Drawing.Imaging;
 using SilverSea.Untilities;
 using Newtonsoft.Json;
 using System.Net;
 using System.Text.RegularExpressions;
-using System.Data.Entity.Core.Common.CommandTrees.ExpressionBuilder;
 
 namespace STM_AnNinh
 {
