@@ -57,7 +57,7 @@ DB nguồn: SQL Server `DBSTMANNINH_KhoQuanKhi`. Đích: PostgreSQL `dbstmanninh
 - Kiểm tra tự động: mọi tên bảng/cột trong các câu SQL của code C# đối chiếu với cột thật trong PostgreSQL: 0 lỗi; mọi `dtr["..."]` đều có cột tương ứng (trừ form sinh viên cũ); cú pháp C# của 13 file đã sửa hợp lệ (Roslyn).
 
 ### Đã sửa trong code C# (project `FaceRecognition`) – CHƯA build/chạy thử
-- Thêm `Databases.PostgreSql` vào solution và tham chiếu từ `STM_AnNinh.csproj`; `Configuration` dùng `PgConnection` (`ThrowOnError = false` giữ hành vi cũ), bỏ `net start MSSQL...`, tự bật dịch vụ `postgresql*` nếu DB ở máy này; `ExecuteCommand(..., ref id)` dùng `RETURNING id`.
+- (Đã thay bằng `PgDb` — xem mục "Làm gọn lớp PG" bên dưới.) `Configuration` dùng `Db` (hàm bọc bắt lỗi, trả false/null cho giao diện), bỏ `net start MSSQL...`, tự bật dịch vụ `postgresql*` nếu DB ở máy này; `ExecuteCommand(..., ref id)` dùng `RETURNING id`.
 - ~555 chuỗi SQL đổi tên bảng/cột + bỏ tiền tố `N'`; ~300 chỗ `dtr["..."]` đổi tên cột; ngày giờ trong SQL luôn định dạng ISO (`yyyy-MM-dd HH:mm:ss`) thay vì phụ thuộc văn hóa máy.
 - Sự kiện: bỏ ghép tên bảng theo tháng (`tbl_face_events`, `tbl_crowd_events`, ...); xóa `TaoBangSQL`, thay bằng `select fn_create_all_event_partitions(12)`; `select top 1` → `limit 1`; xóa code bãi xe cũ (`tblEvent_Oto`...).
 - RBAC: viết lại khối user/nhóm trong `Configuration` (đọc/ghi `tbl_users`, `tbl_roles`, `tbl_role_permissions`, `tbl_user_roles`), giữ các lớp `User`/`NhomUser` và các trường quyền kiểu cũ nên các form không phải đổi; **mỗi người dùng đúng 1 vai trò và quyền đi theo vai trò, không chỉnh riêng từng người dùng** (form Người dùng chỉ hiển thị quyền, sửa quyền ở form Vai trò); giao diện đổi "Nhóm người dùng" thành "Vai trò"; thêm `DeleteUsersOfGroup`, `MoveUsersToGroup` cho `frmXoaNhomNguoiDung`.
@@ -67,10 +67,17 @@ DB nguồn: SQL Server `DBSTMANNINH_KhoQuanKhi`. Đích: PostgreSQL `dbstmanninh
 - `longitude/latitude/person_count` giữ `varchar` như nguồn vì app ghi chuỗi (`person_count` dạng "3/10", tọa độ ghi bằng `double.ToString()` theo văn hóa máy).
 - Truy vấn theo `ID` trên bảng sự kiện partition sẽ quét mọi partition (PK là `(id, event_time)`); chấp nhận được với ~12–24 partition, nên thêm `event_time` vào điều kiện khi có thể.
 - `RESTServer.cs` (nhận câu SQL mã hóa từ máy trạm, `Replace("tblEvent", ...)`) và các form biển số/sinh viên cũ (`frmThongTinSinhVien`, `frmRevenuesReport`, nhánh `loaiBaoCao 9–11`) không thuộc DB này: chưa đổi; máy trạm gửi SQL kiểu cũ cần cập nhật riêng.
-- Tool `DatabaseConfig` (quản trị SQL Server) và `database.config` (server/DB/user/mật khẩu) cần trỏ sang PostgreSQL: `server` = `host` hoặc `host:port`, `username`/`password` vẫn mã hóa `CryptorEngine`.
+- Tool `DatabaseConfig` (quản trị SQL Server) đã xóa; `database.config` (server/DB/user/mật khẩu) cần trỏ sang PostgreSQL: `server` = `host` hoặc `host:port`, `username`/`password` vẫn mã hóa `CryptorEngine`.
 - Mật khẩu vẫn mã hóa đảo ngược bằng `CryptorEngine` (cột `password_hash` chỉ là tên); băm một chiều để làm sau.
 
 ### Còn lại
 1. Build bằng Visual Studio, sửa lỗi biên dịch nếu có, chạy thử: đăng nhập, quản lý user/nhóm/quyền, nhân viên, xe, điểm giám sát, lịch mở cửa, báo cáo, ghi từng loại sự kiện.
 2. Chạy schema + `DbMigrator` trên `dbstmanninh_test` thật (cần tài khoản PostgreSQL).
 3. Chốt các điểm mở ở mục 4.
+
+### Làm gọn lớp PostgreSQL (2026-11-18, chi tiết: `KE_HOACH_GON_PG.md`)
+- Bỏ project `Databases.PostgreSql` và `STM.Data`, xóa `DatabaseConfig`. Thay bằng thư mục nguồn trong `FaceRecognition\`: `Pg\` (Db, PgOptions, PgSetup, Crud), `Rbac\` (RbacRepository), `Data\` (Entities, Repositories). Mỗi project độc lập, không có thư mục chung: project khác cần thì tự copy `Pg\`, `Rbac\` sang.
+- NuGet: Npgsql 8.0.8 + Dapper 2.1.35 (+ phụ thuộc) qua `packages.config`; bỏ target chép DLL.
+- Lỗi DB nay luôn ném exception; `Configuration` giữ các hàm bọc (`ExecuteCommand/GetTable/GetValue/Try`) trả false/null cho giao diện, nguyên nhân ghi log qua `db_Error` và `lastDbError`.
+- Chưa build trong Visual Studio; test `Tests\STM.Data.Tests` biên dịch được, chưa chạy với DB thật.
+- Đã gom toàn bộ SQL của form/`Configuration`/`ucCamera`/`MainForm`/`RESTServer` vào `FaceRecognition\Repository` (chi tiết: `KE_HOACH_GON_PG.md` mục 8). Biên dịch thử toàn bộ ứng dụng bằng project tạm: sạch, trừ 2 lỗi thiếu Excel Interop trên máy này.

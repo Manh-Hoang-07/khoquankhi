@@ -50,11 +50,7 @@ namespace STM_AnNinh
                 lblNgay.Text = StaticPool.language != "en-US" ? "Ngày " : "Date: " + evDateTime.ToString("dd/MM/yyyy");
                 DateTime dtFrom = new DateTime(evDateTime.Year, evDateTime.Month, evDateTime.Day, 0, 0, 0);
                 DateTime dtTo = new DateTime(evDateTime.Year, evDateTime.Month, evDateTime.Day, 23, 59, 59);
-                string tenBang = "tbl_face_events";
-                string commmand = "select * from " + tenBang + " where ID >= " + (idEventMin - MainForm.configs.bienDoID_GomNhom) + " and ID <= " + (idEventMin + MainForm.configs.bienDoID_GomNhom) + " and uid_code = @uid";
-                if(MaUID.Trim() == "")
-                    commmand = "select * from " + tenBang + " where ID = " + idEventMin + "";
-                DataTable dt = MainForm.configs.GetTable(commmand, new { uid = maUID });
+                DataTable dt = MainForm.configs.Try(() => MainForm.configs.Repo.Events.GetFaceGroup(idEventMin, MainForm.configs.bienDoID_GomNhom, maUID), (DataTable)null);
                 // Clipboard.SetText("select * from " + tenBang + " where ID >= " + (idEventMin - 20) + " and ID <= " + (idEventMin + 20) + " and MaUID = N'" + maUID + "'");
                 //MessageBox.Show("select * from " + tenBang + " where ID >= " + (idEventMin - 20) + " and ID <= " + (idEventMin + 20) + " and MaUID = N'" + maUID + "'");
 

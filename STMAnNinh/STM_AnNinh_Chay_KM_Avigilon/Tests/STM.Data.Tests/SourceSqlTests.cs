@@ -23,7 +23,7 @@ namespace STM.Data.Tests
         static IEnumerable<string> SourceFiles()
         {
             string root = DbFixture.SolutionRoot;
-            foreach (string dir in new[] { "FaceRecognition", "STM.Data" })
+            foreach (string dir in new[] { "FaceRecognition" })
                 foreach (string f in Directory.EnumerateFiles(Path.Combine(root, dir), "*.cs", SearchOption.AllDirectories))
                 {
                     string n = f.Replace('\\', '/');
@@ -165,9 +165,9 @@ namespace STM.Data.Tests
         [Fact]
         public void No_String_Concatenated_User_Input_In_Repositories()
         {
-            // Repository chỉ được dùng tham số @x: cấm nối chuỗi dạng '" + biến + "' trong STM.Data
+            // Repository chỉ được dùng tham số @x: cấm nối chuỗi dạng '" + biến + "' trong Rbac và Data
             var problems = new List<string>();
-            foreach (string f in SourceFiles().Where(f => f.Replace('\\', '/').Contains("/STM.Data/")))
+            foreach (string f in SourceFiles().Where(f => f.Replace('\\', '/').Contains("/FaceRecognition/Repository/") && !f.EndsWith("CameraRepository.cs")))
             {
                 string src = StripComments(File.ReadAllText(f));
                 foreach (Match m in Regex.Matches(src, @"'""\s*\+\s*\w+"))

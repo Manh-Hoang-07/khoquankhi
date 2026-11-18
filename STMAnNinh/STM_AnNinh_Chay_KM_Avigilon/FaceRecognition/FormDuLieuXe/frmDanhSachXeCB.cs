@@ -358,8 +358,9 @@ namespace STM_AnNinh
 
         private int tongsoBanGhi = 0;
         private bool isStopTaiDuLieu = false;
-        private string currentCommand = "";
-        private Dictionary<string, object> currentParams = new Dictionary<string, object>();
+        private string currentPlate = "";
+        private string currentOwner = "";
+        private bool hasFilter = false;
         private DataTable currentDataTable = new DataTable();
 
         // Display
@@ -445,24 +446,9 @@ namespace STM_AnNinh
                     MainForm.configs.LoadVehicle();
                     dataGridView1.Rows.Clear();
                     currentDataTable.Clear();
-                    string commandDK = "";
-                    var prm = new Dictionary<string, object>();
-                    #region commandDK
-
-                    if (txtBienSo.Text != "")
-                    {
-                        commandDK += " and plate_number ilike @p1"; prm["p1"] = "%" + txtBienSo.Text + "%";
-                    }
-
-                    if (txtHoTen.Text != "")
-                    {
-                        commandDK += " and owner_name ilike @p2"; prm["p2"] = "%" + txtHoTen.Text + "%";
-                    }
-
-                    #endregion
-
-                    currentCommand = "select * from tbl_vehicles where status = 0 " + commandDK + " order by ID";
-                    currentParams = prm;
+                    currentPlate = txtBienSo.Text;
+                    currentOwner = txtHoTen.Text;
+                    hasFilter = true;
 
                     isStopTaiDuLieu = true;
                     tongsoBanGhi = 0;
@@ -470,11 +456,7 @@ namespace STM_AnNinh
                     currentDataTable = new DataTable();
 
                     //lay gia tri cua tong;
-                    object ob = MainForm.configs.GetValue("Select count(ID) from tbl_vehicles where status = 0" + commandDK + "", prm);
-                    if (ob != null)
-                    {
-                        tongsoBanGhi = Convert.ToInt32(ob.ToString());
-                    }
+                    tongsoBanGhi = MainForm.configs.Try(() => MainForm.configs.Repo.Vehicles.Count(currentPlate, currentOwner), 0);
 
                     if (tongsoBanGhi > 0)
                     {
@@ -544,9 +526,9 @@ namespace STM_AnNinh
                 BackgroundWorker worker = sender as BackgroundWorker;
                 if (!worker.CancellationPending)
                 {
-                    if (currentCommand != "")
+                    if (hasFilter)
                     {
-                        currentDataTable = MainForm.configs.GetTable(currentCommand, currentParams);
+                        currentDataTable = MainForm.configs.Try(() => MainForm.configs.Repo.Vehicles.Search(currentPlate, currentOwner), (DataTable)null);
 
                         if (currentDataTable == null)
                             currentDataTable = new DataTable();

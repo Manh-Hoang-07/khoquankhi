@@ -40,7 +40,7 @@ namespace STM_AnNinh
                     //xoa tài khoản user
                     MainForm.configs.DeleteUsersOfGroup(nhomUser.ID);
                     //xoa tài khoản nhóm user
-                    MainForm.configs.Repo.Rbac.DeleteRole(nhomUser.ID);
+                    MainForm.configs.Try(() => MainForm.configs.Repo.Rbac.DeleteRole(nhomUser.ID));
                     string mota = StaticPool.language != "en-US" ? "Xóa toàn bộ tài khoản liên quan vai trò " : "Delete all accounts related to the role" + nhomUser.TenNhom;
                     MainForm.configs.GhiLog(mota);
                 }
@@ -50,7 +50,7 @@ namespace STM_AnNinh
                     NhomUser nhomUserChuyen = MainForm.configs.nhomUsers.GetNhomUserByName(cbxTenNhomUser.Text);
                     MainForm.configs.MoveUsersToGroup(nhomUser.ID, nhomUserChuyen.ID);
                     //xoa tài khoản nhóm user
-                    MainForm.configs.Repo.Rbac.DeleteRole(nhomUser.ID);
+                    MainForm.configs.Try(() => MainForm.configs.Repo.Rbac.DeleteRole(nhomUser.ID));
                     string mota = StaticPool.language != "en-US" ? "Chuyển toàn bộ tài khoản liên quan vai trò " : "Transfer all related accounts to role " + nhomUser.TenNhom + StaticPool.language != "en-US" ? "; sang vai trò " : "; to group: " + nhomUserChuyen.TenNhom ;
                     MainForm.configs.GhiLog(mota);
                 }

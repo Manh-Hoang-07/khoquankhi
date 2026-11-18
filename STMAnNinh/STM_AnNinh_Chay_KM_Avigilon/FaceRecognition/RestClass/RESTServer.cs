@@ -565,7 +565,7 @@ namespace STM_AnNinh
                             commandUpdate = commandUpdate.Replace("andPlateNumber", "and plate_number");
                         if (commandUpdate.Contains("  and"))
                             commandUpdate = commandUpdate.Replace("  and", " and");
-                        MainForm.configs.ExecuteCommand(commandUpdate);
+                        MainForm.configs.Try(() => { MainForm.configs.Repo.Raw.Execute(commandUpdate); return true; });
                     }
 
                 }               
@@ -950,7 +950,7 @@ namespace STM_AnNinh
                     string commandSQL = CryptorEngine.Decrypt(request.commandMaHoa, true).Replace("tblEvent", request.tenBangTrungTam);
                     //Configuration.logger.Information(commandSQL);
                     //luu vao sql
-                    MainForm.configs.ExecuteCommand(commandSQL);
+                    MainForm.configs.Try(() => { MainForm.configs.Repo.Raw.Execute(commandSQL); return true; });
                 }
             }
             catch (Exception ex)
@@ -969,12 +969,10 @@ namespace STM_AnNinh
                 {
                     //DayDuLieuVeTrungTam request = JsonConvert.DeserializeObject<DayDuLieuVeTrungTam>(context.Request.Payload);
                     //XuLyDuLieuBienSoGuiVe(request);
-                    string commandSQL = "select updated_at from tbl_options where ID = 0";
-                    //luu vao sql
-                    object ob = MainForm.configs.GetValue(commandSQL);
-                    if(ob != null && ob.ToString() != "")
+                    DateTime? updatedAt = MainForm.configs.Try(() => MainForm.configs.Repo.Options.GetUpdatedAt(), (DateTime?)null);
+                    if (updatedAt != null)
                     {
-                        traloi = Convert.ToDateTime(ob.ToString()).ToString("dd/MM/yyyy HH:mm:ss");
+                        traloi = updatedAt.Value.ToString("dd/MM/yyyy HH:mm:ss");
                     }    
                 }
                 context.Response.SendResponse(traloi);

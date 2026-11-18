@@ -1328,7 +1328,7 @@ namespace STM_AnNinh
                                                     //update mauid vao sql
                                                     if (!ucKhuonMatCanhBao.isDaLuuUIDLanDau)
                                                     {
-                                                        configs.ExecuteCommand("update " + tenBang + " set uid_code = @uid, repeat_count = @cnt where id = @id", new { uid = ucKhuonMatCanhBao.MaUID, cnt = ucKhuonMatCanhBao.countLapLai, id = ucKhuonMatCanhBao.ObjectKM.IdEvent });
+                                                        configs.Try(() => { configs.Repo.Events.SetUid(tenBang, ucKhuonMatCanhBao.ObjectKM.IdEvent, ucKhuonMatCanhBao.MaUID, ucKhuonMatCanhBao.countLapLai); return true; });
                                                         ucKhuonMatCanhBao.isDaLuuUIDLanDau = true;
                                                     }
                                                     ucKhuonMatCanhBao.countLapLai++;
@@ -1336,7 +1336,7 @@ namespace STM_AnNinh
                                                     ucKhuonMatCanhBao.ObjectKM = ketQuaKhuonMat;
                                                     ketQuaKhuonMat.MaUID = ucKhuonMatCanhBao.MaUID;
 
-                                                    configs.ExecuteCommand("update " + tenBang + " set uid_code = @uid, repeat_count = @cnt where id = @id", new { uid = ucKhuonMatCanhBao.MaUID, cnt = ucKhuonMatCanhBao.countLapLai, id = ucKhuonMatCanhBao.ObjectKM.IdEvent });
+                                                    configs.Try(() => { configs.Repo.Events.SetUid(tenBang, ucKhuonMatCanhBao.ObjectKM.IdEvent, ucKhuonMatCanhBao.MaUID, ucKhuonMatCanhBao.countLapLai); return true; });
 
                                                     isThemMoiXuLy = false;
                                                     control = ucKhuonMatCanhBao;
@@ -1356,7 +1356,7 @@ namespace STM_AnNinh
                                                 //update mauid vao sql
                                                 if (!ucKmCanhBao.isDaLuuUIDLanDau)
                                                 {
-                                                    configs.ExecuteCommand("update " + tenBang + " set uid_code = @uid, repeat_count = @cnt where id = @id", new { uid = ucKmCanhBao.MaUID, cnt = ucKmCanhBao.countLapLai, id = ucKmCanhBao.ObjectKM.IdEvent });
+                                                    configs.Try(() => { configs.Repo.Events.SetUid(tenBang, ucKmCanhBao.ObjectKM.IdEvent, ucKmCanhBao.MaUID, ucKmCanhBao.countLapLai); return true; });
                                                     ucKmCanhBao.isDaLuuUIDLanDau = true;
                                                 }
                                                 ucKmCanhBao.countLapLai++;
@@ -1364,7 +1364,7 @@ namespace STM_AnNinh
                                                 ucKmCanhBao.ObjectKM = ketQuaKhuonMat;
                                                 ketQuaKhuonMat.MaUID = ucKmCanhBao.MaUID;
 
-                                                configs.ExecuteCommand("update " + tenBang + " set uid_code = @uid, repeat_count = @cnt where id = @id", new { uid = ucKmCanhBao.MaUID, cnt = ucKmCanhBao.countLapLai, id = ucKmCanhBao.ObjectKM.IdEvent });
+                                                configs.Try(() => { configs.Repo.Events.SetUid(tenBang, ucKmCanhBao.ObjectKM.IdEvent, ucKmCanhBao.MaUID, ucKmCanhBao.countLapLai); return true; });
                                                 //faceControl_MaDuyNhat = ucKmCanhBao.MaUID;
                                                 isThemMoiXuLy = false;
                                                 control = ucKmCanhBao;
@@ -1403,7 +1403,7 @@ namespace STM_AnNinh
                                             //update mauid vao sql
                                             if (!faceKMControl.isDaLuuUIDLanDau)
                                             {
-                                                configs.ExecuteCommand("update " + tenBang + " set uid_code = @uid, repeat_count = @cnt where id = @id", new { uid = faceKMControl.MaUID, cnt = faceKMControl.countLapLai, id = ketQuaKhuonMat.IdEvent });
+                                                configs.Try(() => { configs.Repo.Events.SetUid(tenBang, ketQuaKhuonMat.IdEvent, faceKMControl.MaUID, faceKMControl.countLapLai); return true; });
                                                 faceKMControl.isDaLuuUIDLanDau = true;
                                             }
 
@@ -1414,7 +1414,7 @@ namespace STM_AnNinh
                                             faceKMControl.countLapLai++;
                                             faceKMControl.PathAnhKhuonMat = ketQuaKhuonMat.PathImageAIObj;
 
-                                            configs.ExecuteCommand("update " + tenBang + " set uid_code = @uid, repeat_count = @cnt where id = @id", new { uid = faceKMControl.MaUID, cnt = faceKMControl.countLapLai, id = ketQuaKhuonMat.IdEvent });
+                                            configs.Try(() => { configs.Repo.Events.SetUid(tenBang, ketQuaKhuonMat.IdEvent, faceKMControl.MaUID, faceKMControl.countLapLai); return true; });
 
                                             isThemMoiXuLy = false;
                                             //faceControl_MaDuyNhat = faceKMControl.MaUID;
@@ -3019,8 +3019,7 @@ namespace STM_AnNinh
                 try
                 {
                     //kiểm tra biến update
-                    string command = "select updated_at, camera_updated_at from tbl_options where ID = 0";
-                    DataTable dt = configs.GetTable(command);
+                    DataTable dt = configs.Try(() => configs.Repo.Options.GetUpdateTimes(), (DataTable)null);
                     if (dt != null && dt.Rows.Count > 0)
                     {
                         DataRow dtr = dt.Rows[0];

@@ -50,8 +50,7 @@ namespace STM_AnNinh
             }
 
             #region load lịch mở cửa
-            string command = "select * from tbl_door_schedules where ID >= 0 order by id";
-            DataTable dt = MainForm.configs.GetTable(command);
+            DataTable dt = MainForm.configs.Try(() => MainForm.configs.Repo.Schedules.GetAllTable(), (DataTable)null);
             if (dt != null && dt.Rows.Count > 0)
             {
                 for (int i = 0; i < dt.Rows.Count; i++)
@@ -93,8 +92,7 @@ namespace STM_AnNinh
                         //DateTime now = MainForm.configs.ServerTimeNow;
                         //while ((now.Year * 12 + now.Month) >= (2018*12 + 12))
                         //{
-                        string commandUpdate = "update tbl_employees set department = @moi where department = @cu";
-                        MainForm.configs.ExecuteCommand(commandUpdate, new { moi = listSuaPhongBan[i].tenMoi, cu = listSuaPhongBan[i].tenCu });
+                        MainForm.configs.Try(() => MainForm.configs.Repo.Employees.RenameValue("department", listSuaPhongBan[i].tenCu, listSuaPhongBan[i].tenMoi));
                         //    now = now.AddMonths(-1);
                         //}
                     }
@@ -111,8 +109,7 @@ namespace STM_AnNinh
                         //DateTime now = MainForm.configs.ServerTimeNow;
                         //while ((now.Year * 12 + now.Month) >= (2018 * 12 + 12))
                         //{
-                        string commandUpdate = "update tbl_employees set position = @moi where position = @cu";
-                        MainForm.configs.ExecuteCommand(commandUpdate, new { moi = listSuaChucVu[i].tenMoi, cu = listSuaChucVu[i].tenCu });
+                        MainForm.configs.Try(() => MainForm.configs.Repo.Employees.RenameValue("position", listSuaChucVu[i].tenCu, listSuaChucVu[i].tenMoi));
                         //    now = now.AddMonths(-1);
                         //}
                     }
@@ -129,8 +126,7 @@ namespace STM_AnNinh
                         //DateTime now = MainForm.configs.ServerTimeNow;
                         //while ((now.Year * 12 + now.Month) >= (2018 * 12 + 12))
                         //{
-                        string commandUpdate = "update tbl_employees set group_name = @moi where group_name = @cu";
-                        MainForm.configs.ExecuteCommand(commandUpdate, new { moi = listSuaNhom[i].tenMoi, cu = listSuaNhom[i].tenCu });
+                        MainForm.configs.Try(() => MainForm.configs.Repo.Employees.RenameValue("group_name", listSuaNhom[i].tenCu, listSuaNhom[i].tenMoi));
                         //now = now.AddMonths(-1);
                         //}
                     }
@@ -569,7 +565,7 @@ namespace STM_AnNinh
                 }
 
                 Int64 idEvent = Convert.ToInt64(dataGridViewLichMoCua.CurrentRow.Cells["IDColumn"].Value.ToString());
-                DataTable dt = MainForm.configs.GetTable("select * from tbl_door_schedules where ID = " + idEvent);
+                DataTable dt = MainForm.configs.Try(() => MainForm.configs.Repo.Schedules.GetTableById(idEvent), (DataTable)null);
                 if (dt != null && dt.Rows.Count > 0)
                 {
                     DataRow dtr = dt.Rows[0];
@@ -709,7 +705,7 @@ namespace STM_AnNinh
                 if (frm.ShowDialog() == DialogResult.OK)
                 {
                     string tenLich = dataGridViewLichMoCua.CurrentRow.Cells["TenLichColumn"].Value.ToString();
-                    if (MainForm.configs.ExecuteCommand("delete from tbl_door_schedules where ID = " + idEvent))
+                    if (MainForm.configs.Try(() => MainForm.configs.Repo.Schedules.Delete(idEvent)))
                     {
                         string mota = StaticPool.language != "en-US" ? "Xoá lịch mở cửa : " : "Delete schedule: " + tenLich + "; " + MainForm.configs.currentUser.Name;
                         MainForm.configs.GhiLog(mota);
@@ -883,7 +879,7 @@ namespace STM_AnNinh
                     if (chkActive.Checked)
                     {
                         //reset tất cả lịch active bằng lịch active mới
-                        MainForm.configs.ExecuteCommand("update tbl_door_schedules set is_active = '0'");
+                        MainForm.configs.Try(() => { MainForm.configs.Repo.Schedules.DeactivateAll(); return true; });
                         //xoá hết trạng thái kích hoạt
                         for (int i = 0; i < dataGridViewLichMoCua.Rows.Count; i++)
                         {
@@ -908,10 +904,7 @@ namespace STM_AnNinh
                         }
 
                         //lưu mới
-                        string commandString = "insert into tbl_door_schedules(name, created_at, created_by, is_active, monday_schedule, tuesday_schedule, wednesday_schedule, thursday_schedule, friday_schedule, saturday_schedule, sunday_schedule, note) values (@name, @at, @by, @active, @t2, @t3, @t4, @t5, @t6, @t7, @cn, '')";
-
-                        var lichParams = new { name = txtTenLich.Text, at = MainForm.configs.ServerTimeNow, by = MainForm.configs.currentUser.Name, active = chkActive.Checked, t2 = thu2, t3 = thu3, t4 = thu4, t5 = thu5, t6 = thu6, t7 = thu7, cn = chuNhat };
-                        object ob = MainForm.configs.GetValue(commandString + " RETURNING id", lichParams);
+                        object ob = MainForm.configs.Try(() => (object)MainForm.configs.Repo.Schedules.Insert(new DoorScheduleRecord { Name = txtTenLich.Text, CreatedAt = MainForm.configs.ServerTimeNow, CreatedBy = MainForm.configs.currentUser.Name, IsActive = chkActive.Checked, MondaySchedule = thu2, TuesdaySchedule = thu3, WednesdaySchedule = thu4, ThursdaySchedule = thu5, FridaySchedule = thu6, SaturdaySchedule = thu7, SundaySchedule = chuNhat, Note = "" }), (object)null);
                         if (ob != null)
                         {
                             string mota = StaticPool.language != "en-US" ? "Thêm lịch mở cửa mới : " : "Add new schedule: " + txtTenLich.Text + "; " + MainForm.configs.currentUser.Name;
@@ -941,10 +934,7 @@ namespace STM_AnNinh
 
                         //lưu sửa
                         Int64 idEvent = Convert.ToInt64(dataGridViewLichMoCua.CurrentRow.Cells["IDColumn"].Value.ToString());
-                        string commandString = "update tbl_door_schedules set name = @name, created_at = @at, created_by = @by, is_active = @active, monday_schedule = @t2, tuesday_schedule = @t3, wednesday_schedule = @t4, thursday_schedule = @t5, friday_schedule = @t6, saturday_schedule = @t7, sunday_schedule = @cn where id = @id";
-
-                        var lichParams = new { name = txtTenLich.Text, at = MainForm.configs.ServerTimeNow, by = MainForm.configs.currentUser.Name, active = chkActive.Checked, t2 = thu2, t3 = thu3, t4 = thu4, t5 = thu5, t6 = thu6, t7 = thu7, cn = chuNhat, id = idEvent };
-                        if (MainForm.configs.ExecuteCommand(commandString, lichParams))
+                        if (MainForm.configs.Try(() => { var lich = MainForm.configs.Repo.Schedules.Get(idEvent); if (lich == null) return false; lich.Name = txtTenLich.Text; lich.CreatedAt = MainForm.configs.ServerTimeNow; lich.CreatedBy = MainForm.configs.currentUser.Name; lich.IsActive = chkActive.Checked; lich.MondaySchedule = thu2; lich.TuesdaySchedule = thu3; lich.WednesdaySchedule = thu4; lich.ThursdaySchedule = thu5; lich.FridaySchedule = thu6; lich.SaturdaySchedule = thu7; lich.SundaySchedule = chuNhat; return MainForm.configs.Repo.Schedules.Update(lich); }))
                         {
                             string mota = StaticPool.language != "en-US" ? "Sửa lịch mở cửa: " : "Update schedule: " + txtTenLich.Text + "; " + MainForm.configs.currentUser.Name;
                             MainForm.configs.GhiLog(mota);

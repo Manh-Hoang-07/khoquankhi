@@ -1,6 +1,7 @@
 using System;
 using System.Linq;
-using Databases.PostgreSql;
+using Pg;
+using Pg.Crud;
 using Xunit;
 
 namespace STM.Data.Tests
@@ -183,14 +184,16 @@ namespace STM.Data.Tests
         }
 
         [SkippableFact]
-        public void Insert_Failure_With_ThrowOnError_False_Returns_Minus1()
+        public void Insert_Failure_Throws_And_Raises_Error_Event()
         {
             fx.RequireDb();
             // tên quá dài cho varchar(50) trong tbl_door_schedules.name => lỗi, kiểu hành vi của app (không ném)
-            var repo = new DoorScheduleRepository(fx.Lenient);
-            long id = repo.Insert(new DoorScheduleRecord { Name = new string('x', 500) });
-            Assert.Equal(-1, id);
-            Assert.NotNull(fx.Lenient.LastError);
+            var repo = new DoorScheduleRepository(fx.Strict);
+            string raised = null;
+            var db = new Db(fx.ConnectionString);
+            db.Error += (sql, ex) => raised = sql;
+            Assert.ThrowsAny<Exception>(() => new DoorScheduleRepository(db).Insert(new DoorScheduleRecord { Name = new string('x', 500) }));
+            Assert.NotNull(raised);
         }
     }
 }

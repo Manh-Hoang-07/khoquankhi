@@ -403,8 +403,7 @@ namespace STM_AnNinh
 
         private int tongsoBanGhi = 0;
         private bool isStopTaiDuLieu = false;
-        private string currentCommand = "";
-        private Dictionary<string, object> currentParams = new Dictionary<string, object>();
+        private EmployeeFilter currentFilter = null;
         private DataTable currentDataTable = new DataTable();
         private void btnFind_Click(object sender, EventArgs e)
         {
@@ -415,76 +414,24 @@ namespace STM_AnNinh
                     dataGridView.Rows.Clear();
                     picAnhKM.Image = null;
                     currentDataTable.Clear();
-                    string commandDK = "";
-                    var prm = new Dictionary<string, object>();
-                    #region commandDK
-                    if (cbxChucVu.SelectedIndex > 0)
-                    {
-                        commandDK += " and position = @p10"; prm["p10"] = cbxChucVu.Text;
-                    }
-                    if (cbxPhongBan.SelectedIndex > 0)
-                    {
-                        commandDK += " and department = @p11"; prm["p11"] = cbxPhongBan.Text;
-                    }
-                    if (cbxNhom.SelectedIndex > 0)
-                    {
-                        commandDK += " and group_name = @p12"; prm["p12"] = cbxNhom.Text;
-                    }
-
-                    if (txtHoTen.Text != "")
-                    {
-                        commandDK += " and full_name ilike @p1"; prm["p1"] = "%" + txtHoTen.Text + "%";
-                    }
-                    if (txtNamSinh.Text != "")
-                    {
-                        commandDK += " and birth_year ilike @p2"; prm["p2"] = "%" + txtNamSinh.Text + "%";
-                    }
-                    if (txtBietDanh.Text != "")
-                    {
-                        commandDK += " and alias ilike @p3"; prm["p3"] = "%" + txtBietDanh.Text + "%";
-                    }
-                    if (txtVuViec.Text != "")
-                    {
-                        commandDK += " and case_name ilike @p4"; prm["p4"] = "%" + txtVuViec.Text + "%";
-                    }
-                    if (txtDonViCanCanhBao.Text != "")
-                    {
-                        commandDK += " and alert_unit ilike @p5"; prm["p5"] = "%" + txtDonViCanCanhBao.Text + "%";
-                    }
-                    if (txtGhiChu.Text != "")
-                    {
-                        commandDK += " and note ilike @p6"; prm["p6"] = "%" + txtGhiChu.Text + "%";
-                    }
-
-
-
-                    if (txtDienThoai.Text != "")
-                    {
-                        commandDK += " and phone ilike @p7"; prm["p7"] = "%" + txtDienThoai.Text + "%";
-                    }
-                    if (txtMSNV.Text != "")
-                    {
-                        commandDK += " and employee_code ilike @p8"; prm["p8"] = "%" + txtMSNV.Text + "%";
-                    }
-
-                    if (cbxTrangThai.SelectedIndex > 0)
-                    {
-                        if (cbxTrangThai.SelectedIndex == 1)//bình thường
-                            commandDK += " and is_locked = '0'";
-                        else if (cbxTrangThai.SelectedIndex == 2)//bị khoá
-                            commandDK += " and is_locked = '1'";
-                    }
-
-                    if (txtDiaChi.Text != "")
-                    {
-                        commandDK += " and address ilike @p9"; prm["p9"] = "%" + txtDiaChi.Text + "%";
-                    }
-
-                    
+                    var filter = new EmployeeFilter();
+                    #region bộ lọc
+                    if (cbxChucVu.SelectedIndex > 0) filter.Position = cbxChucVu.Text;
+                    if (cbxPhongBan.SelectedIndex > 0) filter.Department = cbxPhongBan.Text;
+                    if (cbxNhom.SelectedIndex > 0) filter.Group = cbxNhom.Text;
+                    filter.FullName = txtHoTen.Text;
+                    filter.BirthYear = txtNamSinh.Text;
+                    filter.Alias = txtBietDanh.Text;
+                    filter.CaseName = txtVuViec.Text;
+                    filter.AlertUnit = txtDonViCanCanhBao.Text;
+                    filter.Note = txtGhiChu.Text;
+                    filter.Phone = txtDienThoai.Text;
+                    filter.EmployeeCode = txtMSNV.Text;
+                    filter.Address = txtDiaChi.Text;
+                    filter.Status = cbxTrangThai.SelectedIndex > 0 ? cbxTrangThai.SelectedIndex : 0;   // 1 bình thường, 2 bị khóa
                     #endregion
 
-                    currentCommand = "select * from tbl_employees where ID >= 0 " + commandDK + " order by ID";
-                    currentParams = prm;
+                    currentFilter = filter;
 
                     isStopTaiDuLieu = true;
                     tongsoBanGhi = 0;
@@ -492,11 +439,7 @@ namespace STM_AnNinh
                     currentDataTable = new DataTable();
 
                     //lay gia tri cua tong;
-                    object ob = MainForm.configs.GetValue("Select count(ID) from tbl_employees where ID >= 0 " + commandDK + "", prm);
-                    if (ob != null)
-                    {
-                        tongsoBanGhi = Convert.ToInt32(ob.ToString());
-                    }
+                    tongsoBanGhi = MainForm.configs.Try(() => MainForm.configs.Repo.Employees.Count(currentFilter), 0);
 
                     if (tongsoBanGhi > 0)
                     {
@@ -507,8 +450,7 @@ namespace STM_AnNinh
                         //    taiDuLieuTuSQL_Worker.RunWorkerAsync();
                         //timerTaiDuLieu.Start();
 
-                        currentDataTable = MainForm.configs.GetTable(currentCommand, currentParams);
-
+                        currentDataTable = MainForm.configs.Try(() => MainForm.configs.Repo.Employees.Search(currentFilter), (DataTable)null);
                         if (currentDataTable == null)
                             currentDataTable = new DataTable();
 
@@ -854,11 +796,9 @@ namespace STM_AnNinh
                 BackgroundWorker worker = sender as BackgroundWorker;
                 if (!worker.CancellationPending)
                 {
-                    if (currentCommand != "")
+                    if (currentFilter != null)
                     {
-                        Configuration.logger.Information(currentCommand);
-                        currentDataTable = MainForm.configs.GetTable(currentCommand, currentParams);      
-
+                        currentDataTable = MainForm.configs.Try(() => MainForm.configs.Repo.Employees.Search(currentFilter), (DataTable)null);
                         if (currentDataTable == null)
                             currentDataTable = new DataTable();
 
@@ -1178,7 +1118,7 @@ namespace STM_AnNinh
                                 }
                                 //MessageBox.Show("chinh: " + fileAnhKMChinhMoi);
                                 string stringUpdate = JsonConvert.SerializeObject(nhanVien.ThongTinKhuonMat, Formatting.Indented);
-                                MainForm.configs.ExecuteCommand("update tbl_employees set face_info_json = @info, main_face_image_file = @file where id = @id", new { info = stringUpdate, file = fileAnhKMChinhMoi, id = nhanVien.ID });
+                                MainForm.configs.Try(() => MainForm.configs.Repo.Employees.SetFaceInfo(nhanVien.ID, stringUpdate, fileAnhKMChinhMoi));
                             }
                         }
                         frmMessage frmM = new frmMessage();
@@ -1310,8 +1250,7 @@ namespace STM_AnNinh
             {
                 int countNhanVien = 0;
                 int countFileAnh = 0;
-                string command = "select ID, full_name, face_info_json from tbl_employees";
-                DataTable dt = MainForm.configs.GetTable(command);
+                DataTable dt = MainForm.configs.Try(() => MainForm.configs.Repo.Employees.GetFaceInfoForSync(), (DataTable)null);
                 if(dt != null && dt.Rows.Count > 0)
                 {
                     countNhanVien = dt.Rows.Count;

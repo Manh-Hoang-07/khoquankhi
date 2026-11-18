@@ -1,6 +1,7 @@
 ﻿using Newtonsoft.Json;
 
-using Databases.PostgreSql;
+using Pg;
+using Dapper;
 using SilverSea.Registration;
 using SilverSea.Untilities;
 using SilverSea.Video.Tools;
@@ -61,10 +62,12 @@ namespace STM_AnNinh
         #region database connection info
         // database connection
         public ElasticClient clientES = null;
-        public IPgConnectionCompat databaseConnection = null;
+        /// <summary>Kết nối PostgreSQL dùng chung (Pg\Db): lệnh nào lỗi thì ném exception; lỗi cuối cùng nằm ở <see cref="lastDbError"/>.</summary>
+        public Db db = null;
+        public string lastDbError = "";
         Repositories repo;
         /// <summary>CÃ¡c repository (nhÃ¢n viÃªn, xe, Ä‘iá»ƒm giÃ¡m sÃ¡t, nháº­t kÃ½, ngÆ°á»i dÃ¹ng/vai trÃ²) dÃ¹ng chung káº¿t ná»‘i chÃ­nh.</summary>
-        public Repositories Repo { get { return repo ?? (repo = new Repositories(databaseConnection)); } }
+        public Repositories Repo { get { return repo ?? (repo = new Repositories(db)); } }
         // ip server computer
         public static string IPMayChu = "192.168.1.1";
         public string thisComputerIP = "127.0.0.1";
@@ -299,17 +302,15 @@ namespace STM_AnNinh
             LoadAppSettingFile();
 
             // create database connection
-            // PostgreSQL: ServerName có thể là "host" hoặc "host:port"; Authentication/EnableMARS không còn dùng
-            databaseConnection = new PgConnection();
-            databaseConnection.ServerName = databaseServerName;
-            databaseConnection.DatabaseName = databaseName;
-            databaseConnection.UserName = databaseUserName;
-            databaseConnection.Password = databasePassword;
-            databaseConnection.ThrowOnError = false; // giữ hành vi cũ: lỗi -> trả null/false, ghi log qua sự kiện
-            databaseConnection.DatabaseConnectionErrorEvent += new PgErrorEventHandler(databaseConnection_DatabaseConnectionErrorEvent);
+            // PostgreSQL: databaseServerName có thể là "host" hoặc "host:port"
+            db = new Db(new PgOptions { Host = databaseServerName, Database = databaseName, Username = databaseUserName, Password = databasePassword });
+            db.Error += db_Error;
 
-            if (!databaseConnection.Open())
+            string dbError;
+            if (!db.Ping(out dbError))
             {
+                lastDbError = dbError;
+                logger.Error("Không kết nối được CSDL PostgreSQL: " + dbError);
                 frmMessage frm = new frmMessage();
                 frm.Message = "Lỗi kết nối tới CSDL PostgreSQL";
                 frm.ShowDialog();
@@ -370,118 +371,48 @@ namespace STM_AnNinh
         #endregion
 
         #region Database
-        public bool ExecuteCommand(string commandString, ref Int64 idTable)
-        {
-            bool ret = false;
-            // PostgreSQL: lấy id vừa chèn bằng RETURNING (thay cho SELECT SCOPE_IDENTITY() của SQL Server)
-            commandString = commandString.TrimEnd(' ', ';');
-            object ob = databaseConnection.GetValue(commandString + " RETURNING id");
-            if (ob != null)
-            {
-                idTable = Int64.Parse(ob.ToString());
-                
-                ret = true;
-            }
-
-            return ret;
-        }
-
-        public bool ExecuteCommand(string commandString)
-        {
-            bool ret = false;
-
-            if (databaseConnection.ExecuteCommand(commandString))
-            {
-                ret = true;
-            }
-
-            return ret;
-        }
-
-        public bool ExecuteCommand(string commandString, string param1, byte[] value1)
-        {
-            bool ret = false;
-
-            if (databaseConnection.ExecuteCommand(commandString, param1, value1))
-            {                
-                ret = true;
-            }
-
-            return ret;
-        }
-
-        // Các hàm có tham số @x (Dapper/Npgsql): dùng cho mọi giá trị do người dùng nhập, tránh lỗi dấu ' và SQL injection
         /// <summary>Ghi nhật ký thao tác của người dùng hiện tại vào tbl_logs (dùng tham số, an toàn với dấu ').</summary>
         public bool GhiLog(string mota)
         {
             User u = MainForm.configs.currentUser;
-            return Repo.Logs.Write(thisComputerIP, GetDateTimeFromServer(), u != null ? u.Login : "", u != null ? u.Name : "", mota);
+            return Try(() => Repo.Logs.Write(thisComputerIP, GetDateTimeFromServer(), u != null ? u.Login : "", u != null ? u.Name : "", mota));
         }
 
-        public DataTable GetTable(string commandString, object param)
+        /// <summary>Chạy thao tác DB, lỗi thì trả false (lỗi đã được ghi log qua db_Error). Dùng cho luồng giao diện cần chạy tiếp khi DB lỗi.</summary>
+        public bool Try(Func<bool> action)
         {
-            return databaseConnection.GetTable(commandString, param);
+            return Try(action, false);
         }
 
-        public Object GetValue(string commandString, object param)
+        public T Try<T>(Func<T> action, T onError)
         {
-            return databaseConnection.GetValue(commandString, param);
-        }
-
-        public bool ExecuteCommand(string commandString, object param)
-        {
-            return databaseConnection.ExecuteCommand(commandString, param);
-        }
-
-        // INSERT có tham số, lấy id vừa chèn bằng RETURNING id
-        public bool ExecuteCommand(string commandString, object param, ref Int64 idTable)
-        {
-            commandString = commandString.TrimEnd(' ', ';');
-            object ob = databaseConnection.GetValue(commandString + " RETURNING id", param);
-            if (ob == null)
-                return false;
-            idTable = Int64.Parse(ob.ToString());
-            return true;
-        }
-
-        // lệnh có tham số thường kèm 1 tham số nhị phân (ảnh)
-        public bool ExecuteCommand(string commandString, object param, string blobParam, byte[] blob)
-        {
-            return databaseConnection.ExecuteCommand(commandString, param, blobParam, blob);
-        }
-
-        public DataTable GetTable(string commandString)
-        {
-            return databaseConnection.GetTable(commandString);
-        }
-
-        public Object GetValue(string commandString)
-        {
-            return databaseConnection.GetValue(commandString);
+            try { return action(); }
+            catch { return onError; }
         }
 
         public bool IsMainDatabaseConnected()
         {
-            // Broken = lần truy vấn gần nhất lỗi do mất kết nối tới PostgreSQL (tự về Open khi truy vấn thành công)
-            return databaseConnection != null && databaseConnection.State != ConnectionState.Broken;
+            string err;
+            return db != null && db.Ping(out err);
         }
 
+        // Kết nối lấy từ pool theo từng lệnh nên không còn "mở/đóng": chỉ kiểm tra lại được hay chưa
         public void OpenMainDatabaseConnection()
         {
-            if (databaseConnection != null)
-                databaseConnection.Open();
+            string err;
+            if (db != null && !db.Ping(out err))
+                lastDbError = err;
         }
 
         public void CloseDatabaseConnection()
         {
-            if (databaseConnection != null)
-                databaseConnection.Close();
         }
 
-        // database connection errror event
-        public void databaseConnection_DatabaseConnectionErrorEvent(string errorEvent)
+        // Db bắn sự kiện trước khi ném lỗi: ghi log + nhớ lỗi cuối
+        void db_Error(string sql, Exception ex)
         {
-            logger.Error(errorEvent);
+            lastDbError = ex.Message;
+            logger.Error("SQL lỗi: " + ex.Message + " | " + sql);
         }
 
 
@@ -491,7 +422,7 @@ namespace STM_AnNinh
             DateTime dateTime = DateTime.Now;
             //try
             //{
-            //    DataTable dt = MainForm.configs.databaseConnection.GetTable("SELECT GETDATE() AS CurrentDateTime");
+            //    DataTable dt = MainForm.configs.GetTable("SELECT GETDATE() AS CurrentDateTime");
             //    if (dt != null && dt.Rows.Count == 1)
             //    {
             //        dateTime = Convert.ToDateTime(dt.Rows[0]["CurrentDateTime"].ToString());
@@ -504,16 +435,6 @@ namespace STM_AnNinh
             return dateTime;
         }
 
-        public bool IsTableExist(string tableName)
-        {
-            return databaseConnection.IsTableExist(tableName);
-        }
-
-        public bool IsColumnExist(string columnName, string tableName)
-        {
-            return databaseConnection.IsColumnExist(columnName, tableName);
-        }
-
 
         #region tạo bảng lưu dữ liệu trong database
         public void taoBangLuuDuLieu()
@@ -523,27 +444,9 @@ namespace STM_AnNinh
                 //xoa du lieu bang temp ngay hom truoc
                 DateTime now_0gio = new DateTime(DateTime.Now.Year, DateTime.Now.Month, DateTime.Now.Day, 0, 0, 0);
 
-                // Xóa dữ liệu các bảng tạm của những ngày trước (không còn phụ thuộc file taobangsql_*.txt cũ)
-                string[] bangTam = { "tbl_temp_crowd_events", "tbl_temp_restricted_area_events", "tbl_temp_fire_smoke_events",
-                                     "tbl_temp_fight_events", "tbl_temp_fall_events", "tbl_temp_weapon_events" };
-                foreach (string bang in bangTam)
-                {
-                    databaseConnection.ExecuteCommand("delete from " + bang + " where event_time < @t", new { t = now_0gio });
-                }
-                //string command = "delete from tblEventTempCamChe where EventDateTime < '" + now_0gio + "'";
-                //configs.databaseConnection.ExecuteCommand(command);
-                //command = "delete from tblEventTempDanhNhau where EventDateTime < '" + now_0gio + "'";
-                //configs.databaseConnection.ExecuteCommand(command);
-                //command = "delete from tblEventTempKhoiChay where EventDateTime < '" + now_0gio + "'";
-                //configs.databaseConnection.ExecuteCommand(command);
-                //command = "delete from tblEventTempNga where EventDateTime < '" + now_0gio + "'";
-                //configs.databaseConnection.ExecuteCommand(command);
-                //command = "delete from tblEventTempVuKhi where EventDateTime < '" + now_0gio + "'";
-                //configs.databaseConnection.ExecuteCommand(command);
-
-                // Tạo trước partition tháng cho 6 bảng sự kiện (hàm fn_create_all_event_partitions: Database/03_partitions.sql)
-                databaseConnection.GetValue("select fn_create_all_event_partitions(12)");
-
+                // Xóa dữ liệu các bảng tạm của những ngày trước và tạo trước partition 12 tháng cho các bảng sự kiện
+                Repo.Events.CleanTempBefore(now_0gio);
+                Repo.Events.CreatePartitions(12);
             }
             catch (Exception ex)
             {
@@ -924,17 +827,17 @@ namespace STM_AnNinh
                 // ghi ra machine.config ngay (lần đầu lấy từ lane.config cũ, file này sẽ bị đổi tên sau khi import)
                 CameraRepository.SaveMachineId(configDirectory, idMayTinh);
 
-                CameraRepository.EnsureTables(databaseConnection);
+                CameraRepository.EnsureTables(db);
 
                 // lần đầu chuyển sang DB: import từ lane.config cũ
-                bool? daCoDuLieu = CameraRepository.HasCameras(databaseConnection, idMayTinh);
+                bool? daCoDuLieu = CameraRepository.HasCameras(db, idMayTinh);
                 if (daCoDuLieu == false && File.Exists(laneConfigFile))
                     ImportLaneConfigVaoDB();
 
-                if (!CameraRepository.LoadCameras(databaseConnection, idMayTinh, cameras))
-                    logger.Error("Không đọc được cấu hình camera từ DB: " + databaseConnection.LastError);
-                if (!CameraRepository.LoadIODevices(databaseConnection, idMayTinh, ioDevices))
-                    logger.Error("Không đọc được cấu hình thiết bị IO từ DB: " + databaseConnection.LastError);
+                if (!CameraRepository.LoadCameras(db, idMayTinh, cameras))
+                    logger.Error("Không đọc được cấu hình camera từ DB: " + lastDbError);
+                if (!CameraRepository.LoadIODevices(db, idMayTinh, ioDevices))
+                    logger.Error("Không đọc được cấu hình thiết bị IO từ DB: " + lastDbError);
 
                 // Description chỉ dùng cho URL snapshot (chứa "http"). Dữ liệu import từ lane.config cũ có thể còn sót
                 // chuỗi mô tả nguồn video (vd "D:\...\TEST.mp4 - [ VideoFile ]") -> xóa rỗng và ghi lại DB cho gọn
@@ -975,9 +878,9 @@ namespace STM_AnNinh
 
                 CameraRepository.ImportFromLaneConfig(laneConfigFile, camsCu, ioCu);
 
-                if (!CameraRepository.SaveAll(databaseConnection, idMayTinh, camsCu, ioCu))
+                if (!CameraRepository.SaveAll(db, idMayTinh, camsCu, ioCu))
                 {
-                    logger.Error("Import lane.config vào DB thất bại: " + databaseConnection.LastError);
+                    logger.Error("Import lane.config vào DB thất bại: " + lastDbError);
                     return;
                 }
 
@@ -1000,9 +903,9 @@ namespace STM_AnNinh
             {
                 CameraRepository.SaveMachineId(configDirectory, idMayTinh);
 
-                if (!CameraRepository.SaveAll(databaseConnection, idMayTinh, cameras, ioDevices))
+                if (!CameraRepository.SaveAll(db, idMayTinh, cameras, ioDevices))
                 {
-                    logger.Error("Không lưu được cấu hình camera vào DB: " + databaseConnection.LastError);
+                    logger.Error("Không lưu được cấu hình camera vào DB: " + lastDbError);
                     MessageBox.Show("Không lưu được cấu hình camera vào CSDL.", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 }
             }
@@ -1302,7 +1205,7 @@ namespace STM_AnNinh
         {
             try
             {
-                DataTable dt = MainForm.configs.databaseConnection.GetTable("select * from tbl_options where ID = 0");
+                DataTable dt = Repo.Options.GetTable();
                 if (dt != null && dt.Rows.Count > 0)
                 {
                     DataRow dtr = dt.Rows[0];            
@@ -1396,37 +1299,39 @@ namespace STM_AnNinh
                 string luuDSDiaDiem = JsonConvert.SerializeObject(dsDiaDiem, Newtonsoft.Json.Formatting.Indented);
                 string ttMQTTServer = JsonConvert.SerializeObject(thongTinMQTTServer, Newtonsoft.Json.Formatting.Indented);
 
-                var prm = new Dictionary<string, object>();
-                if (!ExecuteCommand("update tbl_options set " +
-                    "page_record_count = " + P(prm, soBanGhiPhanTrang) + ", " +
-                    "page_face_count = " + P(prm, soKhuonMatPhanTrang) + " , " +
-                    "departments_json = " + P(prm, luuDSPhongBan) + ", " +
-                    "positions_json = " + P(prm, luuDSChucVu) + ", " +
-                    "groups_json = " + P(prm, luuDSNhom) + ", " +
-                    "locations_json = " + P(prm, luuDSDiaDiem) + ", " +
-                    "min_face_detect_width = " + P(prm, minChieuRongKMPhatHien) + ", " +
-                    "max_face_detect_width = " + P(prm, maxChieuRongKMPhatHien) + ", " +
-                    "group_merge_seconds = " + P(prm, tgGomNhom) + ", " +
-                    "is_save_face_without_feature = " + P(prm, isLuuKMKhongCoDacTrung) + ", " +
-                    "min_score_threshold = " + P(prm, nguongScoreThapNhat) + ", " +
-                    "max_score_threshold = " + P(prm, nguongScoreCaoNhat) + ", " +
-                    "elasticsearch_result_limit = " + P(prm, ghKetQuaTrongElasticSearch) + ", " +
-                    "face_search_retention_months = " + P(prm, soThangLuuDuLieuFaceSearch) + ", " +
-                    "match_trackbar_threshold = " + P(prm, nguongChonTrackbarDoiChieu) + ", " +
-                    "match_trackbar_threshold2 = " + P(prm, nguongChonTrackbarDoiChieu2) + ", " +
-                    "is_group_similar_match = " + P(prm, isGomNhomDoiChieuGiong) + ", " +
-                    "is_group_different_match = " + P(prm, isGomNhomDoiChieuKhac) + ", " +
-                    "different_match_group_score_limit = " + P(prm, diemGHGomNhomDoiChieuKhac) + ", " +
-                    "is_age_gender = " + P(prm, isTuoiGioiTinh) + ", " +
-                    "is_show_registered_image = " + P(prm, isHienKemAnhDangKy) + ", " +
-                    "is_separate_threshold_for_clear_face = " + P(prm, isDatNguongRiengChoMatRoNet) + ", " +
-                    "face_width_threshold2 = " + P(prm, doRongKMNguong2) + ", " +
-                    "mqtt_server_json = " + P(prm, ttMQTTServer) + ", " +
-                    "alert_countdown_seconds = " + P(prm, thoiGianHienCanhBaoPopup) + ", " +         
-                    "is_emotion = " + P(prm, isFaceEmotion) + ", " +
-                    "extra_recognition_face_count = " + P(prm, gioiHanSoHangDoiGuiDenAi) + ", " +
-                    "lock_recognition_after_open_seconds = " + P(prm, gioiHanTongThoiGianNhanDang) + ", " +                    
-                    "is_mask_glasses_beard = " + P(prm, isFaceKhauTrangKinhRau) + " where ID = 0", prm))
+                var cols = new Dictionary<string, object>
+                {
+                    { "page_record_count", soBanGhiPhanTrang },
+                    { "page_face_count", soKhuonMatPhanTrang },
+                    { "departments_json", luuDSPhongBan },
+                    { "positions_json", luuDSChucVu },
+                    { "groups_json", luuDSNhom },
+                    { "locations_json", luuDSDiaDiem },
+                    { "min_face_detect_width", minChieuRongKMPhatHien },
+                    { "max_face_detect_width", maxChieuRongKMPhatHien },
+                    { "group_merge_seconds", tgGomNhom },
+                    { "is_save_face_without_feature", isLuuKMKhongCoDacTrung },
+                    { "min_score_threshold", nguongScoreThapNhat },
+                    { "max_score_threshold", nguongScoreCaoNhat },
+                    { "elasticsearch_result_limit", ghKetQuaTrongElasticSearch },
+                    { "face_search_retention_months", soThangLuuDuLieuFaceSearch },
+                    { "match_trackbar_threshold", nguongChonTrackbarDoiChieu },
+                    { "match_trackbar_threshold2", nguongChonTrackbarDoiChieu2 },
+                    { "is_group_similar_match", isGomNhomDoiChieuGiong },
+                    { "is_group_different_match", isGomNhomDoiChieuKhac },
+                    { "different_match_group_score_limit", diemGHGomNhomDoiChieuKhac },
+                    { "is_age_gender", isTuoiGioiTinh },
+                    { "is_show_registered_image", isHienKemAnhDangKy },
+                    { "is_separate_threshold_for_clear_face", isDatNguongRiengChoMatRoNet },
+                    { "face_width_threshold2", doRongKMNguong2 },
+                    { "mqtt_server_json", ttMQTTServer },
+                    { "alert_countdown_seconds", thoiGianHienCanhBaoPopup },
+                    { "is_emotion", isFaceEmotion },
+                    { "extra_recognition_face_count", gioiHanSoHangDoiGuiDenAi },
+                    { "lock_recognition_after_open_seconds", gioiHanTongThoiGianNhanDang },
+                    { "is_mask_glasses_beard", isFaceKhauTrangKinhRau },
+                };
+                if (!Try(() => { Repo.Options.Update(cols); return true; }))
                 {
                     MessageBox.Show("Có lỗi lưu dữ liệu");
                 }
@@ -1442,7 +1347,7 @@ namespace STM_AnNinh
         {
             try
             {
-                if (!ExecuteCommand("update tbl_options set updated_at = '" + GetDateTimeFromServer().ToString("yyyy-MM-dd HH:mm:ss") + "', camera_updated_at = '" + GetDateTimeFromServer().ToString("yyyy-MM-dd HH:mm:ss") + "' where ID = 0"))
+                if (!Try(() => { Repo.Options.Touch(GetDateTimeFromServer(), true); return true; }))
                 {
                     MessageBox.Show("Có lỗi lưu dữ liệu");
                 }
@@ -1457,7 +1362,7 @@ namespace STM_AnNinh
         {
             try
             {
-                if (!ExecuteCommand("update tbl_options set camera_updated_at = '" + GetDateTimeFromServer().ToString("yyyy-MM-dd HH:mm:ss") + "' where ID = 0"))
+                if (!Try(() => { Repo.Options.Touch(GetDateTimeFromServer(), false); return true; }))
                 {
                     MessageBox.Show("Có lỗi lưu dữ liệu");
                 }
@@ -1474,7 +1379,7 @@ namespace STM_AnNinh
         {
             try
             {
-                DataTable dt = MainForm.configs.databaseConnection.GetTable("select * from tbl_company_infos where ID = 0");
+                DataTable dt = Repo.Company.GetTable();
                 if (dt != null && dt.Rows.Count > 0)
                 {
                     DataRow dtr = dt.Rows[0];
@@ -1528,9 +1433,7 @@ namespace STM_AnNinh
             byte[] logoCompanyByte = SilverSea.Untilities.ByteUntils.GetByteArray(logoImage);
             #endregion
 
-            if (ExecuteCommand("update tbl_company_infos set company_name = @name, company_address = @addr, company_tel = @tel, website = @web, logo_company_image = @LogoCompanyByte, company_name_report = @nameRep, company_address_report = @addrRep where id = 0",
-                new { name = companyName1, addr = companyAddress1, tel = tel, web = website1, nameRep = companyNameReport1, addrRep = companyAddressReport1 },
-                "LogoCompanyByte", logoCompanyByte))
+            if (Try(() => { Repo.Company.Update(companyName1, companyAddress1, tel, website1, logoCompanyByte, companyNameReport1, companyAddressReport1); return true; }))
             {
                 this.companyName = companyName;
                 this.companyAddress = companyAddress;
@@ -1781,24 +1684,11 @@ namespace STM_AnNinh
             }
 
             // database connection
-            IPgConnection connection = new PgConnection();
-            connection.ServerName = databaseServerName;
-            connection.DatabaseName = databaseName;
-            connection.UserName = databaseUserName;
-            connection.Password = databasePassword;
-            connection.ThrowOnError = false;
-
-            if (!connection.Open())
-            {
-                ret = false;
-                StaticPool.SaveToLogFile("CheckDatabaseConnection lỗi: " + connection.LastError); // ghi nguyên nhân thật vào log
-            }
-            else
-            {
-                // Closed connection
-                connection.Close();
-                ret = true;
-            }
+            var checkDb = new Db(new PgOptions { Host = databaseServerName, Database = databaseName, Username = databaseUserName, Password = databasePassword });
+            string checkError;
+            ret = checkDb.Ping(out checkError);
+            if (!ret)
+                StaticPool.SaveToLogFile("CheckDatabaseConnection lỗi: " + checkError); // ghi nguyên nhân thật vào log
 
             return ret;
         }
@@ -1843,14 +1733,6 @@ namespace STM_AnNinh
         // Các trường quyền kiểu cũ trong User/NhomUser (QuanLyNhanVien = "Xem=True;Them=True;..." ...)
         // vẫn được giữ để các form không phải đổi; chúng được tính từ mã quyền ở tbl_permissions.
 
-        // Đăng ký 1 giá trị làm tham số @pN trong từ điển prm và trả về tên tham số để ghép vào câu SQL.
-        // Dùng thay cho việc nối trực tiếp dữ liệu người dùng vào chuỗi SQL (an toàn với dấu ' và SQL injection).
-        public static string P(Dictionary<string, object> prm, object value)
-        {
-            string name = "p" + prm.Count;
-            prm[name] = value ?? "";
-            return "@" + name;
-        }
 
         // lấy 1 cờ trong chuỗi quyền kiểu cũ, ví dụ Flag("Xem=True;Sua=False", "Xem")
         static bool Flag(string legacy, string name)
@@ -1956,7 +1838,7 @@ namespace STM_AnNinh
             nhomUsers.Clear();
             try
             {
-                foreach (STM.Data.RoleRecord r in Repo.Rbac.GetRoles())
+                foreach (RoleRecord r in Repo.Rbac.GetRoles())
                 {
                     NhomUser nhomUser = new NhomUser();
                     nhomUser.ID = r.Id;
@@ -1982,7 +1864,7 @@ namespace STM_AnNinh
                 dataGridView.Rows.Clear();
                 int i = 1;
                 dataGridView.Rows.Add(i.ToString(), StaticPool.language != "en-US" ? "TẤT CẢ" : "ALL", "");
-                foreach (STM.Data.RoleRecord r in Repo.Rbac.GetRoles().OrderBy(x => x.Name, StringComparer.CurrentCulture))
+                foreach (RoleRecord r in Repo.Rbac.GetRoles().OrderBy(x => x.Name, StringComparer.CurrentCulture))
                 {
                     i++;
                     dataGridView.Rows.Add(i.ToString(), r.Name, r.Description ?? "");
@@ -2002,7 +1884,7 @@ namespace STM_AnNinh
             try
             {
                 cbxTenNhom.Items.Clear();
-                foreach (STM.Data.RoleRecord r in Repo.Rbac.GetRoles().OrderBy(x => x.Name, StringComparer.CurrentCulture))
+                foreach (RoleRecord r in Repo.Rbac.GetRoles().OrderBy(x => x.Name, StringComparer.CurrentCulture))
                     cbxTenNhom.Items.Add(r.Name);
             }
             catch (Exception ex)
@@ -2040,7 +1922,7 @@ namespace STM_AnNinh
         public bool EditNhomUser(NhomUser nhomUser, NhomUser nhomUserNew)
         {
             // tên/ghi chú lấy từ nhomUserNew, quyền lấy từ nhomUser (giữ đúng ngữ nghĩa cũ)
-            if (Repo.Rbac.UpdateRole(nhomUser.ID, nhomUserNew.TenNhom, nhomUserNew.GhiChu, PermissionCodes(nhomUser)))
+            if (Try(() => { Repo.Rbac.UpdateRole(nhomUser.ID, nhomUserNew.TenNhom, nhomUserNew.GhiChu, PermissionCodes(nhomUser)); return true; }))
             {
                 nhomUser = nhomUserNew;
                 string mota = "Sửa vai trò " + nhomUser.TenNhom;
@@ -2062,7 +1944,7 @@ namespace STM_AnNinh
             {
                 if (MessageBox.Show("Bạn có thực sự muốn xóa Vai trò này?", "Thông báo", MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.Yes)
                 {
-                    if (Repo.Rbac.DeleteRole(nhomUser.ID))
+                    if (Try(() => Repo.Rbac.DeleteRole(nhomUser.ID)))
                     {
                         nhomUsers.Remove(nhomUser);
                         string mota = "Xóa vai trò " + nhomUser.TenNhom;
@@ -2079,13 +1961,13 @@ namespace STM_AnNinh
         // xóa toàn bộ người dùng thuộc 1 vai trò (dùng khi xóa vai trò)
         public bool DeleteUsersOfGroup(int idNhomUser)
         {
-            return Repo.Rbac.DeleteUsersOfRole(idNhomUser);
+            return Try(() => { Repo.Rbac.DeleteUsersOfRole(idNhomUser); return true; });
         }
 
         // chuyển toàn bộ người dùng của vai trò cũ sang vai trò mới (dùng khi xóa vai trò)
         public bool MoveUsersToGroup(int idNhomUserCu, int idNhomUserMoi)
         {
-            return Repo.Rbac.MoveUsers(idNhomUserCu, idNhomUserMoi);
+            return Try(() => { Repo.Rbac.MoveUsers(idNhomUserCu, idNhomUserMoi); return true; });
         }
 
         #endregion
@@ -2103,7 +1985,7 @@ namespace STM_AnNinh
             users.Clear();
             try
             {
-                foreach (STM.Data.UserRecord r in Repo.Rbac.GetUsers())
+                foreach (UserRecord r in Repo.Rbac.GetUsers())
                 {
                     User user = new User();
                     user.ID = r.Id;
@@ -2132,7 +2014,7 @@ namespace STM_AnNinh
             {
                 dataGridView.Rows.Clear();
                 int i = 0;
-                foreach (STM.Data.UserRecord r in Repo.Rbac.GetUsers().OrderBy(x => x.Name, StringComparer.CurrentCulture))
+                foreach (UserRecord r in Repo.Rbac.GetUsers().OrderBy(x => x.Name, StringComparer.CurrentCulture))
                 {
                     i++;
                     NhomUser nhom = nhomUsers.GetNhomUserByID(r.RoleId);
@@ -2155,7 +2037,7 @@ namespace STM_AnNinh
             {
                 dataGridView.Rows.Clear();
                 int i = 0;
-                foreach (STM.Data.UserRecord r in Repo.Rbac.GetUsersOfRole(idNhomUser))
+                foreach (UserRecord r in Repo.Rbac.GetUsersOfRole(idNhomUser))
                 {
                     i++;
                     string login = CryptorEngine.Decrypt(r.Login, true);
@@ -2179,9 +2061,9 @@ namespace STM_AnNinh
             if (nhom != null) ApplyPermissions(user, PermissionCodes(nhom));
         }
 
-        STM.Data.UserRecord ToUserRecord(User u)
+        UserRecord ToUserRecord(User u)
         {
-            return new STM.Data.UserRecord
+            return new UserRecord
             {
                 Id = u.ID,
                 Name = u.Name,
@@ -2196,7 +2078,7 @@ namespace STM_AnNinh
         // Add User
         public bool AddUser(User user)
         {
-            int newId = Repo.Rbac.AddUser(ToUserRecord(user), user.IdNhomUser);
+            int newId = Try(() => Repo.Rbac.AddUser(ToUserRecord(user), user.IdNhomUser), -1);
             if (newId > 0)
             {
                 user.ID = newId;
@@ -2216,9 +2098,9 @@ namespace STM_AnNinh
         // Edit User
         public bool EditUser(User user, User userNew)
         {
-            STM.Data.UserRecord rec = ToUserRecord(userNew);
+            UserRecord rec = ToUserRecord(userNew);
             rec.Id = user.ID;
-            if (Repo.Rbac.UpdateUser(rec, userNew.IdNhomUser))
+            if (Try(() => { Repo.Rbac.UpdateUser(rec, userNew.IdNhomUser); return true; }))
             {
                 // quyền: lấy theo vai trò mới (giữ ngữ nghĩa cũ), nhóm: lấy từ userNew
                 user.IdNhomUser = userNew.IdNhomUser;
@@ -2244,7 +2126,7 @@ namespace STM_AnNinh
             {
                 if (MessageBox.Show("Bạn có thực sự muốn xóa Người sử dụng này?", "Thông báo", MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.Yes)
                 {
-                    if (Repo.Rbac.DeleteUser(user.ID))
+                    if (Try(() => { Repo.Rbac.DeleteUser(user.ID); return true; }))
                     {
                         users.Remove(user);
                         string mota = "Xóa tài khoản mới " + user.Name;
@@ -2261,7 +2143,7 @@ namespace STM_AnNinh
         // ChangePassword
         public bool ChangePassword(string newPassword)
         {
-            if (Repo.Rbac.ChangePassword(currentUser.ID, CryptorEngine.Encrypt(newPassword, true)))
+            if (Try(() => { Repo.Rbac.ChangePassword(currentUser.ID, CryptorEngine.Encrypt(newPassword, true)); return true; }))
             {
                 currentUser.Password = newPassword;
                 string mota = "Đổi mật khẩu " + currentUser.Name;
@@ -2298,7 +2180,7 @@ namespace STM_AnNinh
             nhanViens.Clear();
             try
             {
-                DataTable dt = databaseConnection.GetTable("select * from tbl_employees order by ID");
+                DataTable dt = Repo.Employees.GetAllTable();
                 if (dt != null && dt.Rows.Count > 0)
                 {
                     foreach (DataRow dtr in dt.Rows)
@@ -2571,7 +2453,7 @@ namespace STM_AnNinh
         {
             try
             {
-                if (Repo.Employees.SetGroup(nhanVien_Moi.ID, nhanVien_Moi.Nhom))
+                if (Try(() => Repo.Employees.SetGroup(nhanVien_Moi.ID, nhanVien_Moi.Nhom)))
                 {
                     //Log
                     string mota = "Sửa thông tin nhóm, họ tên " + nhanVien_Moi.HoTen;
@@ -2594,7 +2476,7 @@ namespace STM_AnNinh
             try
             {
                 string thongTinKhuonMat = JsonConvert.SerializeObject(nhanVien_Moi.ThongTinKhuonMat, Newtonsoft.Json.Formatting.Indented);
-                if (Repo.Employees.Update(RepoMap.ToRecord(nhanVien_Moi)))
+                if (Try(() => Repo.Employees.Update(RepoMap.ToRecord(nhanVien_Moi))))
                 {
                     //Log
                     string mota = "Sửa thông tin nhân viên, họ tên " + nhanVien_Moi.HoTen;
@@ -2629,7 +2511,7 @@ namespace STM_AnNinh
 
         public bool DeleteNhanVien(NhanVien nhanVien)
         {
-            if (Repo.Employees.Delete(nhanVien.ID))
+            if (Try(() => Repo.Employees.Delete(nhanVien.ID)))
             {
 
                 nhanViens.Remove(nhanVien);
@@ -2653,8 +2535,7 @@ namespace STM_AnNinh
             try
             {
                 diemGSs.Clear();
-                string commandString = "select * from tbl_monitoring_points order by ID";
-                DataTable table = databaseConnection.GetTable(commandString);
+                DataTable table = Repo.Points.GetAllTable();
                 if (table != null)
                 {
                     int numRows = table.Rows.Count;
@@ -2757,7 +2638,7 @@ namespace STM_AnNinh
 
 
                 var pRec = RepoMap.Point(0, maSoDiemGS, tenDiemGS, moTaDiemGS, maSoHuongGS, moTaHuongGS, donViQuanLy, ghiChu, tenTinhThanh, tenQuanHuyen, tenPhuongXa, tenTuyenDuong, anhBanDo, coChuGPS, diaChiGPSGoogle, toaDoGPS, kinhDo, viDo, donViKhaiThac, ipDiemGiamSat, ipMayVMS, ipMayXuLy, thuMucLuuAnh, trangThaiSuDung);
-                if (Repo.Points.Insert(pRec) > 0)
+                if (Try(() => Repo.Points.Insert(pRec) > 0))
                 {
                     return true;
                 }
@@ -2806,7 +2687,7 @@ namespace STM_AnNinh
                 int trangThaiSuDung = diemGiamSatNew.TrangThaiSuDung;
 
                 var pRec = RepoMap.Point(diemGiamSat.ID, maSoDiemGS, tenDiemGS, moTaDiemGS, maSoHuongGS, moTaHuongGS, donViQuanLy, ghiChu, tenTinhThanh, tenQuanHuyen, tenPhuongXa, tenTuyenDuong, anhBanDo, coChuGPS, diaChiGPSGoogle, toaDoGPS, kinhDo, viDo, donViKhaiThac, ipDiemGiamSat, ipMayVMS, ipMayXuLy, thuMucLuuAnh, trangThaiSuDung);
-                if (Repo.Points.Update(pRec))
+                if (Try(() => Repo.Points.Update(pRec)))
                 {
                     diemGiamSat = diemGiamSatNew;
                     string mota = "Sửa điểm giám sát " + diemGiamSat.TenDiemGS;
@@ -2831,7 +2712,7 @@ namespace STM_AnNinh
                 string mota = "xóa điểm giám sát " + diemGiamSat.MaSoDiemGS.ToString() +"--" + diemGiamSat.TenDiemGS;
                 MainForm.configs.GhiLog(mota);
 
-                if (Repo.Points.Delete(diemGiamSat.ID))
+                if (Try(() => Repo.Points.Delete(diemGiamSat.ID)))
                 {
                     diemGSs.Remove(diemGiamSat);
                     return true;
@@ -2854,8 +2735,7 @@ namespace STM_AnNinh
             try
             {
                 vehicles.Clear();
-                string commandString = "select * from tbl_vehicles where status = 0 order by ID";
-                DataTable table = databaseConnection.GetTable(commandString);
+                DataTable table = Repo.Vehicles.GetActiveTable();
                 if (table != null)
                 {
                     int numRows = table.Rows.Count;
@@ -2961,7 +2841,7 @@ namespace STM_AnNinh
                     MainForm.configs.GhiLog(mota);
                 }
                 var vRec = RepoMap.Vehicle(0, plateNumber, vehicleType, vehicleColor, vehicleBrand, vehicleModel, vehicleGroup, vehicleDetailInfo, ownerCode, ownerName, ownerBirthday, ownerSex, ownerPhone, ownerAddress, ownerGroup, ownerCompany, ownerDepartment, ownerDetailInfo, nhom, ngayPhatLenhTruyTim, donViTruyTim, lyDoTruyTim, donViCanCanhBao, blackList, blackListGroupName, whiteList, whiteListGroupName, status, description);
-                if (Repo.Vehicles.Insert(vRec) > 0)
+                if (Try(() => Repo.Vehicles.Insert(vRec) > 0))
                 {
                     return true;
                 }
@@ -3021,7 +2901,7 @@ namespace STM_AnNinh
 
                 }
                 var vRec = RepoMap.Vehicle(0, plateNumber, vehicleType, vehicleColor, vehicleBrand, vehicleModel, vehicleGroup, vehicleDetailInfo, ownerCode, ownerName, ownerBirthday, ownerSex, ownerPhone, ownerAddress, ownerGroup, ownerCompany, ownerDepartment, ownerDetailInfo, nhom, ngayPhatLenhTruyTim, donViTruyTim, lyDoTruyTim, donViCanCanhBao, blackList, blackListGroupName, whiteList, whiteListGroupName, status, description);
-                if (Repo.Vehicles.Insert(vRec) > 0)
+                if (Try(() => Repo.Vehicles.Insert(vRec) > 0))
                 {
 
                     return true;
@@ -3059,7 +2939,7 @@ namespace STM_AnNinh
                 }
 
                 var vRec = RepoMap.Vehicle(currentVehicle.ID, plateNumber, vehicleType, vehicleColor, vehicleBrand, vehicleModel, vehicleGroup, vehicleDetailInfo, ownerCode, ownerName, ownerBirthday, ownerSex, ownerPhone, ownerAddress, ownerGroup, ownerCompany, ownerDepartment, ownerDetailInfo, nhom, ngayPhatLenhTruyTim, donViTruyTim, lyDoTruyTim, donViCanCanhBao, blackList, blackListGroupName, whiteList, whiteListGroupName, status, description);
-                if (Repo.Vehicles.Update(vRec))
+                if (Try(() => Repo.Vehicles.Update(vRec)))
                 {
                     currentVehicle.PlateNumber = plateNumber ;
 
@@ -3125,7 +3005,7 @@ namespace STM_AnNinh
                 }
 
 
-                if (Repo.Vehicles.Delete(vehicle.ID))
+                if (Try(() => Repo.Vehicles.Delete(vehicle.ID)))
                 {
                     vehicles.Remove(vehicle);
 
@@ -3152,7 +3032,7 @@ namespace STM_AnNinh
 
             try
             {
-                DataTable dt = databaseConnection.GetTable("select * from tbl_door_schedules order by ID");
+                DataTable dt = Repo.Schedules.GetAllTable();
                 if (dt != null && dt.Rows.Count > 0)
                 {
                     foreach (DataRow dtr in dt.Rows)

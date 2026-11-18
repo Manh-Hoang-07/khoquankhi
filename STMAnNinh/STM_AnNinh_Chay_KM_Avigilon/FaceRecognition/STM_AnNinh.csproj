@@ -248,8 +248,38 @@
     </Reference>
     <Reference Include="System.Deployment" />
     <Reference Include="System.Design" />
-    <Reference Include="System.Diagnostics.DiagnosticSource, Version=5.0.0.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
-      <HintPath>..\packages\System.Diagnostics.DiagnosticSource.5.0.0\lib\net46\System.Diagnostics.DiagnosticSource.dll</HintPath>
+    <Reference Include="System.Diagnostics.DiagnosticSource, Version=8.0.0.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Diagnostics.DiagnosticSource.8.0.0\lib\net462\System.Diagnostics.DiagnosticSource.dll</HintPath>
+    </Reference>
+    <Reference Include="Dapper, Version=2.0.0.0, Culture=neutral, PublicKeyToken=null">
+      <HintPath>..\packages\Dapper.2.1.35\lib\net461\Dapper.dll</HintPath>
+    </Reference>
+    <Reference Include="Npgsql, Version=8.0.8.0, Culture=neutral, PublicKeyToken=5d8b90d52f46fda7">
+      <HintPath>..\packages\Npgsql.8.0.8\lib\netstandard2.0\Npgsql.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Bcl.AsyncInterfaces, Version=8.0.0.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Bcl.AsyncInterfaces.8.0.0\lib\net462\Microsoft.Bcl.AsyncInterfaces.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Bcl.HashCode, Version=1.0.0.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Bcl.HashCode.1.1.1\lib\net461\Microsoft.Bcl.HashCode.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Extensions.DependencyInjection.Abstractions, Version=8.0.0.0, Culture=neutral, PublicKeyToken=adb9793829ddae60, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Extensions.DependencyInjection.Abstractions.8.0.0\lib\net462\Microsoft.Extensions.DependencyInjection.Abstractions.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Extensions.Logging.Abstractions, Version=8.0.0.0, Culture=neutral, PublicKeyToken=adb9793829ddae60, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Extensions.Logging.Abstractions.8.0.0\lib\net462\Microsoft.Extensions.Logging.Abstractions.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Collections.Immutable, Version=8.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Collections.Immutable.8.0.0\lib\net462\System.Collections.Immutable.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Text.Encodings.Web, Version=8.0.0.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Text.Encodings.Web.8.0.0\lib\net462\System.Text.Encodings.Web.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Text.Json, Version=8.0.0.5, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Text.Json.8.0.5\lib\net462\System.Text.Json.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Threading.Channels, Version=8.0.0.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Threading.Channels.8.0.0\lib\net462\System.Threading.Channels.dll</HintPath>
     </Reference>
     <Reference Include="System.DirectoryServices" />
     <Reference Include="System.Drawing" />
@@ -605,8 +635,18 @@
     <Compile Include="ObjectClass\NhanVien.cs" />
     <Compile Include="ObjectClass\NhanVienCollection.cs" />
     <Compile Include="Configuration.cs" />
-    <Compile Include="CameraRepository.cs" />
-    <Compile Include="RepoMap.cs" />
+    <Compile Include="Repository\CameraRepository.cs" />
+    <Compile Include="Repository\RepoMap.cs" />
+    <Compile Include="Repository\Entities.cs" />
+    <Compile Include="Repository\Repositories.cs" />
+    <Compile Include="Repository\ConfigRepository.cs" />
+    <Compile Include="Repository\EventRepository.cs" />
+    <Compile Include="Repository\RbacRepository.cs" />
+    <Compile Include="Pg\Db.cs" />
+    <Compile Include="Pg\PgOptions.cs" />
+    <Compile Include="Pg\PgSetup.cs" />
+    <Compile Include="Pg\Crud\EntityMap.cs" />
+    <Compile Include="Pg\Crud\EntityRepository.cs" />
     <Compile Include="Enums.cs" />
     <Compile Include="FormThietLapCauHinh\frmImageSetting.cs">
       <SubType>Form</SubType>
@@ -1436,21 +1476,4 @@
   <Target Name="AfterBuild">
   </Target>
   -->
-  <ItemGroup>
-    <ProjectReference Include="..\Databases.PostgreSql\Databases.PostgreSql.csproj">
-      <Project>{0866C8AF-050F-4FBF-A78C-3E5BB59D4446}</Project>
-      <Name>Databases.PostgreSql</Name>
-    </ProjectReference>
-    <ProjectReference Include="..\STM.Data\STM.Data.csproj">
-      <Project>{2BCADFD5-9399-488E-A24D-14503C460E73}</Project>
-      <Name>STM.Data</Name>
-    </ProjectReference>
-  </ItemGroup>
-  <!-- Npgsql 8 (qua Databases.PostgreSql) cần thêm System.Text.Json, Collections.Immutable, DiagnosticSource 8... mà project .NET Framework cũ không tự chép: chép từ thư mục build của thư viện. -->
-  <Target Name="CopyPostgreSqlDependencies" AfterTargets="Build">
-    <ItemGroup>
-      <PgDependencyFiles Include="../Databases.PostgreSql/bin/$(Configuration)/net48/*.dll" />
-    </ItemGroup>
-    <Copy SourceFiles="@(PgDependencyFiles)" DestinationFolder="$(OutDir)" SkipUnchangedFiles="true" />
-  </Target>
 </Project>

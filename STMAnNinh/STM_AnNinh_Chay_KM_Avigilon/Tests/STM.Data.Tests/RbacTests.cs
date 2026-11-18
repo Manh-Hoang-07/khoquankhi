@@ -40,13 +40,13 @@ namespace STM.Data.Tests
             Assert.False(r.IsSystem);
             Assert.True(new[] { "employee.view", "employee.create", "user.manage" }.OrderBy(x => x).SequenceEqual(r.Permissions.OrderBy(x => x)));
 
-            Assert.True(repo.UpdateRole(id, "Tên khác", "gc", new[] { "event_report.view" }));
+            repo.UpdateRole(id, "Tên khác", "gc", new[] { "event_report.view" });
             r = repo.GetRole(id);
             Assert.Equal("Tên khác", r.Name);
             Assert.Equal(new[] { "event_report.view" }, r.Permissions.ToArray());
 
             // mã quyền không tồn tại bị bỏ qua, không làm hỏng giao dịch
-            Assert.True(repo.SetRolePermissions(id, new[] { "log_report.view", "khong.ton.tai" }));
+            repo.SetRolePermissions(id, new[] { "log_report.view", "khong.ton.tai" });
             Assert.Equal(new[] { "log_report.view" }, repo.GetRole(id).Permissions.ToArray());
 
             Assert.True(repo.GetRoles().Any(x => x.Id == id));
@@ -81,7 +81,7 @@ namespace STM.Data.Tests
             // sửa + đổi vai trò
             int role2 = repo.AddRole("R2 " + U(), "", new[] { "match_report.view" });
             u.Name = "Tên ' mới";
-            Assert.True(repo.UpdateUser(u, role2));
+            repo.UpdateUser(u, role2);
             var u2 = repo.GetUser(uid);
             Assert.Equal("Tên ' mới", u2.Name);
             Assert.Equal(role2, u2.RoleId);
@@ -89,16 +89,16 @@ namespace STM.Data.Tests
 
             // sửa không đổi vai trò
             u2.Description = "d2";
-            Assert.True(repo.UpdateUser(u2, -1));
+            repo.UpdateUser(u2, -1);
             Assert.Equal(role2, repo.GetUser(uid).RoleId);
 
-            Assert.True(repo.ChangePassword(uid, "mk-moi'"));
+            repo.ChangePassword(uid, "mk-moi'");
             Assert.Equal("mk-moi'", repo.GetUser(uid).PasswordHash);
 
             Assert.Contains(uid, repo.GetUsersOfRole(role2).Select(x => x.Id));
             Assert.DoesNotContain(uid, repo.GetUsersOfRole(role).Select(x => x.Id));
 
-            Assert.True(repo.DeleteUser(uid));
+            repo.DeleteUser(uid);
             Assert.Null(repo.GetUser(uid));
         }
 
@@ -106,15 +106,14 @@ namespace STM.Data.Tests
         public void User_Duplicate_Login_Is_Rejected_And_Leaves_No_Orphans()
         {
             fx.RequireDb();
-            var repo = new RbacRepository(fx.Lenient);
+            var repo = new RbacRepository(fx.Strict);
             int role = repo.AddRole("R " + U(), "", new string[0]);
             string tag = U();
             int first = repo.AddUser(NewUser(tag), role);
             Assert.True(first > 0);
 
             int before = repo.CountUsersOfRole(role);
-            int dup = repo.AddUser(NewUser(tag), role); // trùng login (UNIQUE)
-            Assert.Equal(-1, dup);
+            Assert.ThrowsAny<Exception>(() => repo.AddUser(NewUser(tag), role)); // trùng login (UNIQUE)
             Assert.Equal(before, repo.CountUsersOfRole(role)); // không để lại dòng nửa vời
         }
 
@@ -122,14 +121,14 @@ namespace STM.Data.Tests
         public void Role_Delete_Blocked_While_Users_Exist_Then_Allowed()
         {
             fx.RequireDb();
-            var repo = new RbacRepository(fx.Lenient);
+            var repo = new RbacRepository(fx.Strict);
             int role = repo.AddRole("R " + U(), "", new[] { "employee.view" });
             int uid = repo.AddUser(NewUser(U()), role);
 
             Assert.False(repo.DeleteRole(role)); // còn người dùng
             Assert.NotNull(repo.GetRole(role));
 
-            Assert.True(repo.DeleteUsersOfRole(role));
+            repo.DeleteUsersOfRole(role);
             Assert.Null(repo.GetUser(uid));
             Assert.True(repo.DeleteRole(role));
             Assert.Null(repo.GetRole(role));
@@ -145,7 +144,7 @@ namespace STM.Data.Tests
             int u1 = repo.AddUser(NewUser(U()), from);
             int u2 = repo.AddUser(NewUser(U()), from);
 
-            Assert.True(repo.MoveUsers(from, to));
+            repo.MoveUsers(from, to);
             Assert.Equal(0, repo.CountUsersOfRole(from));
             Assert.Equal(2, repo.CountUsersOfRole(to));
             Assert.Equal(to, repo.GetUser(u1).RoleId);
@@ -157,9 +156,9 @@ namespace STM.Data.Tests
         public void System_Role_Cannot_Be_Deleted()
         {
             fx.RequireDb();
-            var repo = new RbacRepository(fx.Lenient);
+            var repo = new RbacRepository(fx.Strict);
             int id = repo.AddRole("Hệ thống " + U(), "", new string[0]);
-            fx.Strict.ExecuteCommand("update tbl_roles set is_system = true where id = @id", new { id });
+            fx.Strict.Execute("update tbl_roles set is_system = true where id = @id", new { id });
             Assert.False(repo.DeleteRole(id));
             Assert.NotNull(repo.GetRole(id));
         }

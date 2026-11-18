@@ -5,10 +5,6 @@ VisualStudioVersion = 17.5.33516.290
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "STM_AnNinh", "FaceRecognition\STM_AnNinh.csproj", "{8313E701-C600-4CEC-BC6D-FF5FB09AE027}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Databases.PostgreSql", "Databases.PostgreSql\Databases.PostgreSql.csproj", "{0866C8AF-050F-4FBF-A78C-3E5BB59D4446}"
-EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "STM.Data", "STM.Data\STM.Data.csproj", "{2BCADFD5-9399-488E-A24D-14503C460E73}"
-EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -31,30 +27,6 @@ Global
 		{8313E701-C600-4CEC-BC6D-FF5FB09AE027}.Release|x64.Build.0 = Release|x64
 		{8313E701-C600-4CEC-BC6D-FF5FB09AE027}.Release|x86.ActiveCfg = Release|x86
 		{8313E701-C600-4CEC-BC6D-FF5FB09AE027}.Release|x86.Build.0 = Release|x86
-		{0866C8AF-050F-4FBF-A78C-3E5BB59D4446}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
-		{0866C8AF-050F-4FBF-A78C-3E5BB59D4446}.Debug|Any CPU.Build.0 = Debug|Any CPU
-		{0866C8AF-050F-4FBF-A78C-3E5BB59D4446}.Debug|x64.ActiveCfg = Debug|x64
-		{0866C8AF-050F-4FBF-A78C-3E5BB59D4446}.Debug|x64.Build.0 = Debug|x64
-		{0866C8AF-050F-4FBF-A78C-3E5BB59D4446}.Debug|x86.ActiveCfg = Debug|Any CPU
-		{0866C8AF-050F-4FBF-A78C-3E5BB59D4446}.Debug|x86.Build.0 = Debug|Any CPU
-		{0866C8AF-050F-4FBF-A78C-3E5BB59D4446}.Release|Any CPU.ActiveCfg = Release|Any CPU
-		{0866C8AF-050F-4FBF-A78C-3E5BB59D4446}.Release|Any CPU.Build.0 = Release|Any CPU
-		{0866C8AF-050F-4FBF-A78C-3E5BB59D4446}.Release|x64.ActiveCfg = Release|x64
-		{0866C8AF-050F-4FBF-A78C-3E5BB59D4446}.Release|x64.Build.0 = Release|x64
-		{0866C8AF-050F-4FBF-A78C-3E5BB59D4446}.Release|x86.ActiveCfg = Release|Any CPU
-		{0866C8AF-050F-4FBF-A78C-3E5BB59D4446}.Release|x86.Build.0 = Release|Any CPU
-		{2BCADFD5-9399-488E-A24D-14503C460E73}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
-		{2BCADFD5-9399-488E-A24D-14503C460E73}.Debug|Any CPU.Build.0 = Debug|Any CPU
-		{2BCADFD5-9399-488E-A24D-14503C460E73}.Debug|x64.ActiveCfg = Debug|x64
-		{2BCADFD5-9399-488E-A24D-14503C460E73}.Debug|x64.Build.0 = Debug|x64
-		{2BCADFD5-9399-488E-A24D-14503C460E73}.Debug|x86.ActiveCfg = Debug|Any CPU
-		{2BCADFD5-9399-488E-A24D-14503C460E73}.Debug|x86.Build.0 = Debug|Any CPU
-		{2BCADFD5-9399-488E-A24D-14503C460E73}.Release|Any CPU.ActiveCfg = Release|Any CPU
-		{2BCADFD5-9399-488E-A24D-14503C460E73}.Release|Any CPU.Build.0 = Release|Any CPU
-		{2BCADFD5-9399-488E-A24D-14503C460E73}.Release|x64.ActiveCfg = Release|x64
-		{2BCADFD5-9399-488E-A24D-14503C460E73}.Release|x64.Build.0 = Release|x64
-		{2BCADFD5-9399-488E-A24D-14503C460E73}.Release|x86.ActiveCfg = Release|Any CPU
-		{2BCADFD5-9399-488E-A24D-14503C460E73}.Release|x86.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

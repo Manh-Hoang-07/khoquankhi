@@ -27,17 +27,13 @@ namespace STM_AnNinh
         Pen penBlue = new Pen(Color.Yellow, 5);
         Pen penGreen = new Pen(Color.Green, 5);
 
-        string tblTenBang = "";
-        string commandString = "";
         //string imageFileDangKy = "";
         private void ThongTinDoiTuong_Load(object sender, EventArgs e)
         {
             lblTieuDe.Text = "CAMERA: " + MainForm.configs.cameras[indexCamera].TextOverlay;
 
             //lay du lieu ảnh hiện tại
-            tblTenBang = "tbl_face_events";
 
-            commandString = "select event_time, original_image_file, rec_list_json, detail_json from " + tblTenBang + " where camera_index = " + indexCamera + " and detail_json is not null order by id desc limit 1";
 
             timerSQL.Start();
         }
@@ -47,7 +43,7 @@ namespace STM_AnNinh
         {
             try
             {
-                DataTable table = MainForm.configs.GetTable(commandString);
+                DataTable table = MainForm.configs.Try(() => MainForm.configs.Repo.Events.GetLatestFaceWithDetail(indexCamera), (DataTable)null);
 
                 if (table != null)
                 {

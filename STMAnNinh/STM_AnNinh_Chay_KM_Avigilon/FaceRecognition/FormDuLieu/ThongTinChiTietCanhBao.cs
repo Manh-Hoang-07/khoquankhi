@@ -105,13 +105,9 @@ namespace STM_AnNinh
 
                 //lay du lieu ảnh hiện tại
                 //string tblTenBang = "tblEventBS_" + dtEvent.ToString("yyyy_MM");
-                string commandString = "select * from " + tblTenBang + " where ID = " + IDEvent + " limit 1";
-
                 DataTable table = new DataTable();
-                if (loaiBaoCao < 9)
-                    table = MainForm.configs.GetTable(commandString);
-                else if(loaiBaoCao == 9 || loaiBaoCao == 10 || loaiBaoCao == 11)
-                    table = MainForm.configs.databaseConnection.GetTable(commandString);
+                if (loaiBaoCao <= 11)
+                    table = MainForm.configs.Try(() => MainForm.configs.Repo.Events.GetTableById(tblTenBang, IDEvent), (DataTable)null);
 
                 //MessageBox.Show(commandString);
                 //MessageBox.Show(loaiBaoCao.ToString());
@@ -282,42 +278,10 @@ namespace STM_AnNinh
                         Int64 idFaceEvent = IDEvent;
                         string bangEvent = tblTenBang;
                         string lido = StaticPool.language != "en-US" ? "Bỏ qua" : "Skip";
-                        if (frm.LyDo == lido)
-                        {
-                            string command = "update " + bangEvent + " set review_status = 2, reviewer = @reviewer where ID = " + idFaceEvent + "";
-                            if (loaiBaoCao == 9 || loaiBaoCao == 10 || loaiBaoCao == 11)//tai nan, giao thong
-                            {
-                                if (MainForm.configs.databaseConnection.ExecuteCommand(command))
-                                {
-
-                                }
-                            }
-                            else
-                            {
-                                if (MainForm.configs.ExecuteCommand(command, new { reviewer = MainForm.configs.currentUser.Name }))
-                                {
-
-                                }
-                            }
-                        }
-                        else
-                        {
-                            string command = "update " + bangEvent + " set review_status = 1, reviewer = @reviewer, review_note = @note where ID = " + idFaceEvent + "";
-                            if (loaiBaoCao == 9)//tai nan, giao thong
-                            {
-                                if (MainForm.configs.databaseConnection.ExecuteCommand(command))
-                                {
-
-                                }
-                            }
-                            else
-                            {
-                                if (MainForm.configs.ExecuteCommand(command, new { reviewer = MainForm.configs.currentUser.Name, note = frm.LyDo }))
-                                {
-
-                                }
-                            }
-                        }
+                        string reviewer = MainForm.configs.currentUser.Name;
+                        bool isSkip = frm.LyDo == lido;
+                        string reviewNote = frm.LyDo;
+                        MainForm.configs.Try(() => { MainForm.configs.Repo.Events.SetReview(bangEvent, idFaceEvent, isSkip ? 2 : 1, reviewer, isSkip ? null : reviewNote); return true; });
 
                         MainForm.configs.thongTinObjectKhongHienThi.idEvent = IDEvent;
                         MainForm.configs.thongTinObjectKhongHienThi.bangEvent = bangEvent;

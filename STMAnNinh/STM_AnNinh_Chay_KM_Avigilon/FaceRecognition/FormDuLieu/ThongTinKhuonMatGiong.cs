@@ -72,13 +72,7 @@ namespace STM_AnNinh
 
                     if (listRecs.Count > 1)
                     {
-                        string tblTenBang = "tbl_face_events";
-
-                        string commandTimTen = "select employee_name, face_rec_x, face_rec_y, face_rec_height from " + tblTenBang + " where ID >= " + (objectKM.IdEvent - 30) + " and ID <= " + (objectKM.IdEvent + 30) + " and rec_list_json = @rec";
-                        if (MainForm.configs.isTuoiGioiTinh)
-                            commandTimTen = "select employee_name, face_rec_x, face_rec_y, face_rec_height, gender, age from " + tblTenBang + " where ID >= " + (objectKM.IdEvent - 30) + " and ID <= " + (objectKM.IdEvent + 30) + " and rec_list_json = @rec";
-
-                        DataTable dt2 = MainForm.configs.GetTable(commandTimTen, new { rec = listRecString });
+                        DataTable dt2 = MainForm.configs.Try(() => MainForm.configs.Repo.Events.GetFacesInSameFrame(objectKM.IdEvent, MainForm.configs.isTuoiGioiTinh, listRecString), (DataTable)null);
                         if (dt2 != null && dt2.Rows.Count > 0)
                         {
                             for (int i = 0; i < dt2.Rows.Count; i++)
@@ -362,21 +356,12 @@ namespace STM_AnNinh
                         string bangEvent = "tbl_face_events";
                         Int64 idFaceEvent = objectKM.IdEvent;
                         string lido = StaticPool.language != "en-US" ? "Bỏ qua" : "Skip";
-                        if (frm.LyDo == lido)
-                        {
-                            string command = "update " + bangEvent + " set review_status = 2, reviewer = @reviewer where ID = " + idFaceEvent + "";
-                            if (MainForm.configs.ExecuteCommand(command, new { reviewer = MainForm.configs.currentUser.Name }))
-                            {
-
-                            }
-                        }
-                        else
-                        {
-                            string command = "update " + bangEvent + " set review_status = 1, reviewer = @reviewer, review_note = @note where ID = " + idFaceEvent + "";
-                            if (MainForm.configs.ExecuteCommand(command, new { reviewer = MainForm.configs.currentUser.Name, note = frm.LyDo }))
-                            {
-                            }
-                        }
+                        string reviewer = MainForm.configs.currentUser.Name;
+                        bool isSkip = frm.LyDo == lido;
+                        string reviewNote = frm.LyDo;
+                        Int64 reviewId = idFaceEvent;
+                        string reviewTable = bangEvent;
+                        MainForm.configs.Try(() => { MainForm.configs.Repo.Events.SetReview(reviewTable, reviewId, isSkip ? 2 : 1, reviewer, isSkip ? null : reviewNote); return true; });
 
                         MainForm.configs.thongTinObjectKhongHienThi.idEvent = objectKM.IdEvent;
                         MainForm.configs.thongTinObjectKhongHienThi.bangEvent = bangEvent;

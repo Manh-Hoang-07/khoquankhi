@@ -1,6 +1,6 @@
 using System;
 using System.IO;
-using Databases.PostgreSql;
+using Pg;
 using Npgsql;
 using Xunit;
 
@@ -18,10 +18,8 @@ namespace STM.Data.Tests
         readonly string adminCs;
         readonly string dbName;
 
-        /// <summary>Kết nối ném lỗi (PgException) khi SQL sai: dùng cho phần lớn test để lộ lỗi SQL.</summary>
-        public PgConnection Strict { get; private set; }
-        /// <summary>Kết nối giống app (ThrowOnError = false): lỗi trả false/-1.</summary>
-        public PgConnection Lenient { get; private set; }
+        /// <summary>Kết nối Db dùng chung cho cả bộ test (lỗi SQL ném exception).</summary>
+        public Db Strict { get; private set; }
         public string ConnectionString { get; private set; }
         public bool Available { get; private set; }
 
@@ -58,8 +56,7 @@ namespace STM.Data.Tests
                 Exec(c, "select fn_create_all_event_partitions(12)");
             }
 
-            Strict = new PgConnection(ConnectionString) { ThrowOnError = true };
-            Lenient = new PgConnection(ConnectionString) { ThrowOnError = false };
+            Strict = new Db(ConnectionString);
             Available = true;
         }
 
