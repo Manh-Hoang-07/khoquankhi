@@ -9,7 +9,6 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 using SilverSea.Untilities;
-using SilverSea.Databases;
 using log4net;
 using log4net.Config;
 using log4net.Core;
@@ -53,7 +52,7 @@ namespace STM_CanhBao
             PrintDGV_Direct_ThongKe.PrintTitle = "THỐNG KÊ SỰ KIỆN CẢNH BÁO";
 
             PrintDGV_Direct_ThongKe.PrintTitleDetail1 = printTitle1;
-            PrintDGV_Direct_ThongKe.PrintTitleDetail2 = printTitle2;
+            PrintDGV_Direct_ThongKe.PrintTitleDetail2 = printTitle2; 
 
             PrintDGV_Direct_ThongKe.PrintTongXe = lblResult.Text;
             PrintDGV_Direct_ThongKe.IsLandscape = false;
@@ -87,7 +86,7 @@ namespace STM_CanhBao
                 SaveFileDialog saveDialog = new SaveFileDialog();
                 saveDialog.Filter = "CSV files (*.csv)|*.csv|All files (*.*)|*.*";
                 saveDialog.FileName = "BaoCaoCanhBao_" + DateTime.Now.ToString("yyyyMMdd_HHmmss") + ".csv";
-
+                
                 if (saveDialog.ShowDialog() == DialogResult.OK)
                 {
                     ExportToExcel(saveDialog.FileName);
@@ -108,7 +107,7 @@ namespace STM_CanhBao
                 SaveFileDialog saveDialog = new SaveFileDialog();
                 saveDialog.Filter = "PDF files (*.pdf)|*.pdf";
                 saveDialog.FileName = "BaoCaoCanhBao_" + DateTime.Now.ToString("yyyyMMdd_HHmmss") + ".pdf";
-
+                
                 if (saveDialog.ShowDialog() == DialogResult.OK)
                 {
                     ExportToPDF(saveDialog.FileName);
@@ -129,61 +128,61 @@ namespace STM_CanhBao
             {
                 // Write BOM for UTF-8 để Excel nhận diện encoding
                 sw.Write('\uFEFF');
-
+                
                 // Export TuKyThuat data
                 if (chkBaoCaoTuKyThuat.Checked && allTuKyThuatData.Count > 0)
                 {
                     sw.WriteLine("TỦ KỸ THUẬT");
                     sw.WriteLine("STT\tNGÀY GIỜ\tTỦ KỸ THUẬT\tVỊ TRÍ\tCẢNH BÁO BỘ BÁO ĐỘNG\tCHI TIẾT CB BỘ BÁO ĐỘNG\tCẢNH BÁO IP\tCHI TIẾT CẢNH BÁO IP");
-
+                    
                     for (int i = 0; i < allTuKyThuatData.Count; i++)
                     {
                         DataRow dtr = allTuKyThuatData[i];
-                        bool CanhBaoBaoDong = Convert.ToBoolean(dtr["CanhBaoBoBaoDong"].ToString());
+                        bool CanhBaoBaoDong = Convert.ToBoolean(dtr["is_alarm_unit_alert"].ToString());
                         string CanhBaoBaoDongString = CanhBaoBaoDong ? "Lỗi nguồn" : "";
-                        bool CanhBaoIP = Convert.ToBoolean(dtr["CanhBaoIP"].ToString());
+                        bool CanhBaoIP = Convert.ToBoolean(dtr["is_ip_alert"].ToString());
                         string CanhBaoIPString = CanhBaoIP ? "Lỗi IP" : "";
-                        int matu = Convert.ToInt16(dtr["MaTu"].ToString());
+                        int matu = Convert.ToInt16(dtr["cabinet_code"].ToString());
                         string tenTuKyThuat = "Tủ kỹ thuật " + matu.ToString();
-
+                        
                         sw.WriteLine(string.Format("{0}\t{1}\t{2}\t{3}\t{4}\t{5}\t{6}\t{7}",
                             (i + 1).ToString(),
-                            Convert.ToDateTime(dtr["NgayGio"].ToString()).ToString("dd/MM/yyyy HH:mm:ss"),
+                            Convert.ToDateTime(dtr["alert_time"].ToString()).ToString("dd/MM/yyyy HH:mm:ss"),
                             tenTuKyThuat,
-                            dtr["ViTri"].ToString(),
+                            dtr["location"].ToString(),
                             CanhBaoBaoDongString,
-                            dtr["GiaiThichCBBaoDong"].ToString(),
+                            dtr["alarm_unit_alert_reason"].ToString(),
                             CanhBaoIPString,
-                            dtr["GiaiThichCBIP"].ToString()));
+                            dtr["ip_alert_reason"].ToString()));
                     }
                     sw.WriteLine();
                 }
-
+                
                 // Export MayTinh data
                 if (chkBaoCaoMayTinhGiamSat.Checked && allMayTinhData.Count > 0)
                 {
                     sw.WriteLine("MÁY TÍNH GIÁM SÁT");
                     sw.WriteLine("STT\tNGÀY GIỜ\tMÃ SỐ\tTÊN MÁY TÍNH\tCẢNH BÁO PHẦN CỨNG\tCHI TIẾT CB PHẦN CỨNG\tCẢNH BÁO PHẦN MỀM\tCHI TIẾT CB PHẦN MỀM");
-
+                    
                     for (int i = 0; i < allMayTinhData.Count; i++)
                     {
                         DataRow dtr = allMayTinhData[i];
-                        bool CanhBaoPhanCung = Convert.ToBoolean(dtr["CanhBaoPhanCung"].ToString());
+                        bool CanhBaoPhanCung = Convert.ToBoolean(dtr["is_hardware_alert"].ToString());
                         string CanhBaoPhanCungString = CanhBaoPhanCung ? "Cảnh báo phần cứng" : "";
-                        bool CanhBaoPhanMem = Convert.ToBoolean(dtr["CanhBaoPhanMem"].ToString());
+                        bool CanhBaoPhanMem = Convert.ToBoolean(dtr["is_software_alert"].ToString());
                         string CanhBaoPhanMemString = CanhBaoPhanMem ? "Cảnh báo phần mềm" : "";
-                        int maSo = Convert.ToInt16(dtr["MaSo"].ToString());
+                        int maSo = Convert.ToInt16(dtr["computer_code"].ToString());
                         string maSoString = "Máy tính " + maSo.ToString();
-
+                        
                         sw.WriteLine(string.Format("{0}\t{1}\t{2}\t{3}\t{4}\t{5}\t{6}\t{7}",
                             (i + 1).ToString(),
-                            Convert.ToDateTime(dtr["NgayGio"].ToString()).ToString("dd/MM/yyyy HH:mm:ss"),
+                            Convert.ToDateTime(dtr["alert_time"].ToString()).ToString("dd/MM/yyyy HH:mm:ss"),
                             maSoString,
-                            dtr["TenMayTinh"].ToString(),
+                            dtr["computer_name"].ToString(),
                             CanhBaoPhanCungString,
-                            dtr["GiaiThichCBPhanCung"].ToString(),
+                            dtr["hardware_alert_reason"].ToString(),
                             CanhBaoPhanMemString,
-                            dtr["GiaiThichCBPhanMem"].ToString()));
+                            dtr["software_alert_reason"].ToString()));
                     }
                 }
             }
@@ -194,7 +193,7 @@ namespace STM_CanhBao
             // For PDF export, we'll use the existing print functionality
             // Save as PDF requires additional libraries, so we'll create a simple text-based approach
             // or use the print to PDF feature
-
+            
             try
             {
                 // Use PrintDGV_Direct_ThongKe to print, then user can save as PDF
@@ -207,11 +206,11 @@ namespace STM_CanhBao
                 PrintDGV_Direct_ThongKe.HeaderHeight = 45;
                 PrintDGV_Direct_ThongKe.DisplayPrintOption = false;
                 PrintDGV_Direct_ThongKe.PrintDateTime = true;
-
+                
                 // Show print dialog and let user save as PDF
-                MessageBox.Show("Vui lòng chọn 'Microsoft Print to PDF' trong hộp thoại in để xuất file PDF.",
+                MessageBox.Show("Vui lòng chọn 'Microsoft Print to PDF' trong hộp thoại in để xuất file PDF.", 
                     "Hướng dẫn", MessageBoxButtons.OK, MessageBoxIcon.Information);
-
+                
                 PrintDGV_Direct_ThongKe.Print(dataGridViewTuKyThuat, false);
                 PrintDGV_Direct_ThongKe.Print(dataGridViewMayTinh, false);
             }
@@ -255,7 +254,7 @@ namespace STM_CanhBao
 
             // Initialize pagination controls
             InitializePaginationControls();
-
+            
             // Setup resize handler to divide screen equally
             this.Resize += FrmBaoCaoCanhBao_Resize;
             AdjustLayoutForSplitScreen();
@@ -338,7 +337,7 @@ namespace STM_CanhBao
             {
                 btnRunReport.Enabled = false;
                 btnRunReport.Text = "Đang tải...";
-
+                
                 dataGridViewTuKyThuat.Rows.Clear();
                 dataGridViewMayTinh.Rows.Clear();
                 lblResult.Text = "";
@@ -369,7 +368,7 @@ namespace STM_CanhBao
                 if (dateTo > dateFrom)
                 {
                     // Load data asynchronously
-                    if (chkBaoCaoTuKyThuat.Checked)
+                    if(chkBaoCaoTuKyThuat.Checked)
                         await LoadTuKyThuatDataAsync(dateFrom, dateTo);
                     else
                     {
@@ -377,8 +376,8 @@ namespace STM_CanhBao
                         currentPageTuKyThuat = 1;
                         totalPagesTuKyThuat = 1;
                     }
-
-                    if (chkBaoCaoMayTinhGiamSat.Checked)
+                    
+                    if(chkBaoCaoMayTinhGiamSat.Checked)
                         await LoadMayTinhDataAsync(dateFrom, dateTo);
                     else
                     {
@@ -411,7 +410,7 @@ namespace STM_CanhBao
                 {
                     btnExport.Enabled = btnPrintPreview.Enabled = btnExportExcel.Enabled = btnExportPDF.Enabled = true;
                 }
-                else
+                else 
                 {
                     btnExport.Enabled = btnPrintPreview.Enabled = btnExportExcel.Enabled = btnExportPDF.Enabled = false;
                 }
@@ -427,7 +426,7 @@ namespace STM_CanhBao
                 btnRunReport.Text = "&Hiển thị báo cáo";
             }
         }
-
+    
 
         private async Task LoadTuKyThuatDataAsync(DateTime dateFrom, DateTime dateTo)
         {
@@ -435,7 +434,7 @@ namespace STM_CanhBao
             int selectedTuKyThuatIndex = 0;
             string selectedTuKyThuatText = "";
             int selectedOrderIndex = 0;
-
+            
             if (this.InvokeRequired)
             {
                 this.Invoke((MethodInvoker)delegate
@@ -456,22 +455,17 @@ namespace STM_CanhBao
             {
                 try
                 {
-                    string getTableFromSQL = "select * from tblCanhBaoTu where NgayGio >= '" + dateFrom + "' and NgayGio <= '" + dateTo + "'";
+                    long? cabinetId = null;
                     if (selectedTuKyThuatIndex > 0)
                     {
                         TuKyThuatObject tuKyThuat = MainForm.configs.tuKyThuats.GetTuKyThuatByViTri(selectedTuKyThuatText);
                         if (tuKyThuat != null)
-                            getTableFromSQL += " and IDTuKyThuat = " + tuKyThuat.ID;
+                            cabinetId = tuKyThuat.ID;
                     }
 
-                    // Apply ordering
-                    if (selectedOrderIndex == 1) // Order by TuKyThuat
-                        getTableFromSQL += " order by MaTu, NgayGio";
-                    else // Order by time
-                        getTableFromSQL += " order by NgayGio";
-
-                    DataTable dtTable = MainForm.configs.connectionDD.GetTable(getTableFromSQL);
-
+                    // selectedOrderIndex == 1: sắp theo tủ kỹ thuật, ngược lại theo thời gian
+                    DataTable dtTable = MainForm.configs.Repo.CabinetAlerts.Search(dateFrom, dateTo, cabinetId, selectedOrderIndex == 1);
+                    
                     this.Invoke((MethodInvoker)delegate
                     {
                         allTuKyThuatData.Clear();
@@ -499,7 +493,7 @@ namespace STM_CanhBao
         {
             // Tối ưu hiệu suất khi hiển thị nhiều dòng (>1000 rows)
             bool isLargeDataset = pageSizeTuKyThuat > 1000;
-
+            
             if (isLargeDataset)
             {
                 // Tắt các tính năng tốn tài nguyên khi hiển thị nhiều dòng
@@ -507,7 +501,7 @@ namespace STM_CanhBao
                 dataGridViewTuKyThuat.AutoSizeRowsMode = DataGridViewAutoSizeRowsMode.None;
                 dataGridViewTuKyThuat.RowsDefaultCellStyle.WrapMode = DataGridViewTriState.False;
                 // Tắt DoubleBuffered để giảm memory usage
-                typeof(DataGridView).InvokeMember("DoubleBuffered",
+                typeof(DataGridView).InvokeMember("DoubleBuffered", 
                     System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.SetProperty,
                     null, dataGridViewTuKyThuat, new object[] { false });
             }
@@ -517,11 +511,11 @@ namespace STM_CanhBao
                 dataGridViewTuKyThuat.AutoSizeRowsMode = DataGridViewAutoSizeRowsMode.AllCellsExceptHeaders;
                 dataGridViewTuKyThuat.RowsDefaultCellStyle.WrapMode = DataGridViewTriState.True;
             }
-
+            
             try
             {
                 dataGridViewTuKyThuat.Rows.Clear();
-
+                
                 if (allTuKyThuatData.Count == 0)
                 {
                     UpdatePaginationControlsTuKyThuat();
@@ -530,49 +524,49 @@ namespace STM_CanhBao
 
                 int startIndex = (currentPageTuKyThuat - 1) * pageSizeTuKyThuat;
                 int endIndex = Math.Min(startIndex + pageSizeTuKyThuat, allTuKyThuatData.Count);
-
+                
                 // Tạo danh sách rows trước để tối ưu
                 List<object[]> rowsToAdd = new List<object[]>();
                 List<Color> rowColors = new List<Color>();
-
+                
                 Color backColor = Color.White;
                 for (int i = startIndex; i < endIndex; i++)
                 {
                     DataRow dtr = allTuKyThuatData[i];
 
-                    bool CanhBaoBaoDong = Convert.ToBoolean(dtr["CanhBaoBoBaoDong"].ToString());
+                    bool CanhBaoBaoDong = Convert.ToBoolean(dtr["is_alarm_unit_alert"].ToString());
                     string CanhBaoBaoDongString = "";
                     if (CanhBaoBaoDong)
                         CanhBaoBaoDongString = "Lỗi nguồn";
 
-                    bool CanhBaoIP = Convert.ToBoolean(dtr["CanhBaoIP"].ToString());
+                    bool CanhBaoIP = Convert.ToBoolean(dtr["is_ip_alert"].ToString());
                     string CanhBaoIPString = "";
                     if (CanhBaoIP)
                         CanhBaoIPString = "Lỗi IP";
 
-                    int matu = Convert.ToInt16(dtr["MaTu"].ToString());
+                    int matu = Convert.ToInt16(dtr["cabinet_code"].ToString());
                     string tenTuKyThuat = "Tủ kỹ thuật " + matu.ToString();
                     int num = i + 1; // Số thứ tự từ đầu danh sách
-
+                    
                     rowsToAdd.Add(new object[] {
-                        num.ToString(),
-                        Convert.ToDateTime(dtr["NgayGio"].ToString()).ToString("dd/MM/yyyy HH:mm:ss"),
-                        tenTuKyThuat,
-                        dtr["ViTri"].ToString(),
-                        CanhBaoBaoDongString,
-                        dtr["GiaiThichCBBaoDong"].ToString(),
-                        CanhBaoIPString,
-                        dtr["GiaiThichCBIP"].ToString()
+                        num.ToString(), 
+                        Convert.ToDateTime(dtr["alert_time"].ToString()).ToString("dd/MM/yyyy HH:mm:ss"), 
+                        tenTuKyThuat, 
+                        dtr["location"].ToString(), 
+                        CanhBaoBaoDongString, 
+                        dtr["alarm_unit_alert_reason"].ToString(), 
+                        CanhBaoIPString, 
+                        dtr["ip_alert_reason"].ToString()
                     });
 
                     if ((i - startIndex) % 2 == 0)
                         backColor = Color.Beige;
                     else
                         backColor = Color.White;
-
+                    
                     rowColors.Add(backColor);
                 }
-
+                
                 // Thêm tất cả rows cùng lúc để tối ưu
                 for (int i = 0; i < rowsToAdd.Count; i++)
                 {
@@ -587,17 +581,17 @@ namespace STM_CanhBao
                     dataGridViewTuKyThuat.ResumeLayout();
                 }
             }
-
+            
             UpdatePaginationControlsTuKyThuat();
         }
 
         private void UpdatePaginationControlsTuKyThuat()
         {
-            lblPageInfoTuKyThuat.Text = string.Format("Trang {0}/{1} (Tổng: {2} bản ghi)",
+            lblPageInfoTuKyThuat.Text = string.Format("Trang {0}/{1} (Tổng: {2} bản ghi)", 
                 currentPageTuKyThuat, totalPagesTuKyThuat, allTuKyThuatData.Count);
             btnPrevTuKyThuat.Enabled = currentPageTuKyThuat > 1;
             btnNextTuKyThuat.Enabled = currentPageTuKyThuat < totalPagesTuKyThuat;
-
+            
             // Show/hide pagination panel based on data
             panelPaginationTuKyThuat.Visible = chkBaoCaoTuKyThuat.Checked;
             cbxPageSizeTuKyThuat.Enabled = allTuKyThuatData.Count > 0;
@@ -609,7 +603,7 @@ namespace STM_CanhBao
             int selectedMayTinhIndex = 0;
             string selectedMayTinhText = "";
             int selectedOrderIndex = 0;
-
+            
             if (this.InvokeRequired)
             {
                 this.Invoke((MethodInvoker)delegate
@@ -630,22 +624,17 @@ namespace STM_CanhBao
             {
                 try
                 {
-                    string getTableFromSQL = "select * from tblCanhBaoMayTinh where NgayGio >= '" + dateFrom + "' and NgayGio <= '" + dateTo + "'";
+                    int? computerCode = null;
                     if (selectedMayTinhIndex > 0)
                     {
                         MayTinhObject mayTinhGiamSat = MainForm.configs.mayTinhs.GetMayTinhByTenMayTinh(selectedMayTinhText);
                         if (mayTinhGiamSat != null)
-                            getTableFromSQL += " and MaSo = " + mayTinhGiamSat.MaSo;
+                            computerCode = mayTinhGiamSat.MaSo;
                     }
 
-                    // Apply ordering
-                    if (selectedOrderIndex == 1) // Order by MayTinh
-                        getTableFromSQL += " order by MaSo, NgayGio";
-                    else // Order by time
-                        getTableFromSQL += " order by NgayGio";
-
-                    DataTable dtTable = MainForm.configs.connectionDD.GetTable(getTableFromSQL);
-
+                    // selectedOrderIndex == 1: sắp theo máy tính, ngược lại theo thời gian
+                    DataTable dtTable = MainForm.configs.Repo.ComputerAlerts.Search(dateFrom, dateTo, computerCode, selectedOrderIndex == 1);
+                    
                     this.Invoke((MethodInvoker)delegate
                     {
                         allMayTinhData.Clear();
@@ -673,7 +662,7 @@ namespace STM_CanhBao
         {
             // Tối ưu hiệu suất khi hiển thị nhiều dòng (>1000 rows)
             bool isLargeDataset = pageSizeMayTinh > 1000;
-
+            
             if (isLargeDataset)
             {
                 // Tắt các tính năng tốn tài nguyên khi hiển thị nhiều dòng
@@ -681,7 +670,7 @@ namespace STM_CanhBao
                 dataGridViewMayTinh.AutoSizeRowsMode = DataGridViewAutoSizeRowsMode.None;
                 dataGridViewMayTinh.RowsDefaultCellStyle.WrapMode = DataGridViewTriState.False;
                 // Tắt DoubleBuffered để giảm memory usage
-                typeof(DataGridView).InvokeMember("DoubleBuffered",
+                typeof(DataGridView).InvokeMember("DoubleBuffered", 
                     System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.SetProperty,
                     null, dataGridViewMayTinh, new object[] { false });
             }
@@ -691,11 +680,11 @@ namespace STM_CanhBao
                 dataGridViewMayTinh.AutoSizeRowsMode = DataGridViewAutoSizeRowsMode.AllCellsExceptHeaders;
                 dataGridViewMayTinh.RowsDefaultCellStyle.WrapMode = DataGridViewTriState.True;
             }
-
+            
             try
             {
                 dataGridViewMayTinh.Rows.Clear();
-
+                
                 if (allMayTinhData.Count == 0)
                 {
                     UpdatePaginationControlsMayTinh();
@@ -704,49 +693,49 @@ namespace STM_CanhBao
 
                 int startIndex = (currentPageMayTinh - 1) * pageSizeMayTinh;
                 int endIndex = Math.Min(startIndex + pageSizeMayTinh, allMayTinhData.Count);
-
+                
                 // Tạo danh sách rows trước để tối ưu
                 List<object[]> rowsToAdd = new List<object[]>();
                 List<Color> rowColors = new List<Color>();
-
+                
                 Color backColor = Color.White;
                 for (int i = startIndex; i < endIndex; i++)
                 {
                     DataRow dtr = allMayTinhData[i];
 
-                    bool CanhBaoPhanCung = Convert.ToBoolean(dtr["CanhBaoPhanCung"].ToString());
+                    bool CanhBaoPhanCung = Convert.ToBoolean(dtr["is_hardware_alert"].ToString());
                     string CanhBaoPhanCungString = "";
                     if (CanhBaoPhanCung)
                         CanhBaoPhanCungString = "Cảnh báo phần cứng";
 
-                    bool CanhBaoPhanMem = Convert.ToBoolean(dtr["CanhBaoPhanMem"].ToString());
+                    bool CanhBaoPhanMem = Convert.ToBoolean(dtr["is_software_alert"].ToString());
                     string CanhBaoPhanMemString = "";
                     if (CanhBaoPhanMem)
                         CanhBaoPhanMemString = "Cảnh báo phần mềm";
 
-                    int maSo = Convert.ToInt16(dtr["MaSo"].ToString());
+                    int maSo = Convert.ToInt16(dtr["computer_code"].ToString());
                     string maSoString = "Máy tính " + maSo.ToString();
                     int num = i + 1; // Số thứ tự từ đầu danh sách
-
+                    
                     rowsToAdd.Add(new object[] {
-                        num.ToString(),
-                        Convert.ToDateTime(dtr["NgayGio"].ToString()).ToString("dd/MM/yyyy HH:mm:ss"),
-                        maSoString,
-                        dtr["TenMayTinh"].ToString(),
-                        CanhBaoPhanCungString,
-                        dtr["GiaiThichCBPhanCung"].ToString(),
-                        CanhBaoPhanMemString,
-                        dtr["GiaiThichCBPhanMem"].ToString()
+                        num.ToString(), 
+                        Convert.ToDateTime(dtr["alert_time"].ToString()).ToString("dd/MM/yyyy HH:mm:ss"), 
+                        maSoString, 
+                        dtr["computer_name"].ToString(), 
+                        CanhBaoPhanCungString, 
+                        dtr["hardware_alert_reason"].ToString(), 
+                        CanhBaoPhanMemString, 
+                        dtr["software_alert_reason"].ToString()
                     });
 
                     if ((i - startIndex) % 2 == 0)
                         backColor = Color.Beige;
                     else
                         backColor = Color.White;
-
+                    
                     rowColors.Add(backColor);
                 }
-
+                
                 // Thêm tất cả rows cùng lúc để tối ưu
                 for (int i = 0; i < rowsToAdd.Count; i++)
                 {
@@ -761,17 +750,17 @@ namespace STM_CanhBao
                     dataGridViewMayTinh.ResumeLayout();
                 }
             }
-
+            
             UpdatePaginationControlsMayTinh();
         }
 
         private void UpdatePaginationControlsMayTinh()
         {
-            lblPageInfoMayTinh.Text = string.Format("Trang {0}/{1} (Tổng: {2} bản ghi)",
+            lblPageInfoMayTinh.Text = string.Format("Trang {0}/{1} (Tổng: {2} bản ghi)", 
                 currentPageMayTinh, totalPagesMayTinh, allMayTinhData.Count);
             btnPrevMayTinh.Enabled = currentPageMayTinh > 1;
             btnNextMayTinh.Enabled = currentPageMayTinh < totalPagesMayTinh;
-
+            
             // Show/hide pagination panel based on data
             panelPaginationMayTinh.Visible = chkBaoCaoMayTinhGiamSat.Checked;
             cbxPageSizeMayTinh.Enabled = allMayTinhData.Count > 0;

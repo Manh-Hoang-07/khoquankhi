@@ -28,11 +28,11 @@ namespace STM_CanhBao
             try
             {
                 // Kiểm tra kết nối database trước khi load
-                if (!MainForm.configs.IsRLDatabaseConnected())
+                if (!MainForm.configs.IsDatabaseConnected())
                 {
                     try
                     {
-                        MainForm.configs.OpenRLDatabaseConnection();
+                        MainForm.configs.OpenDatabase();
                     }
                     catch (Exception dbEx)
                     {
@@ -143,7 +143,7 @@ namespace STM_CanhBao
                 }
 
                 // Kiểm tra không cho phép xóa admin
-                if (selectedUser.IdNhomUser == 0 || selectedUser.Login.ToLower() == "admin")
+                if (selectedUser.IsSystemRole || selectedUser.Login.ToLower() == "admin")
                 {
                     MessageBox.Show("Không được phép xóa tài khoản admin!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                     return;

@@ -48,14 +48,47 @@ namespace STM_CanhBao
                     btnEdit.Enabled = btnDelete.Enabled = dataGridView.RowCount > 0;
                     cmiEdit.Enabled = cmiDelete.Enabled = dataGridView.RowCount > 0;
                 }
+                else
+                    Console.WriteLine("Lỗi thêm tủ kỹ thuật");
             }
         }
 
         private void btnEdit_Click(object sender, EventArgs e)
         {
-            try
+            if (dataGridView.RowCount > 0)
             {
-                if (dataGridView.RowCount > 0)
+                DataGridViewRow row = dataGridView.CurrentRow;
+                int ID = Convert.ToInt16(row.Cells["ID"].Value.ToString());
+                TuKyThuatObject tuKyThuat = MainForm.configs.tuKyThuats.GetTuKyThuatByID(ID);
+                
+                if (tuKyThuat != null)
+                {
+                    frmTuKyThuat frm = new frmTuKyThuat();
+                    frm.TuKyThuat = tuKyThuat;
+
+                    if (frm.ShowDialog(this) == DialogResult.OK)
+                    {
+                        if (MainForm.configs.EditTuKyThuat(tuKyThuat, frm.TuKyThuat))
+                        {
+                            isCoThayDoi = true;
+                            MainForm.configs.DisplayTuKyThuat(dataGridView);
+
+                            btnEdit.Enabled = btnDelete.Enabled = dataGridView.RowCount > 0;
+                            cmiEdit.Enabled = cmiDelete.Enabled = dataGridView.RowCount > 0;
+                        }                        
+                    }
+                }
+                else MessageBox.Show("Lỗi sửa tủ kỹ thuật");
+            }
+        }
+
+        private void btnDelete_Click(object sender, EventArgs e)
+        {            
+            if (dataGridView.RowCount > 0)
+            {
+                frmQuestion frm = new frmQuestion();
+                frm.Message = "Bạn muốn xóa dữ liệu này?";
+                if (frm.ShowDialog() == DialogResult.OK)
                 {
                     DataGridViewRow row = dataGridView.CurrentRow;
                     int ID = Convert.ToInt16(row.Cells["ID"].Value.ToString());
@@ -63,65 +96,17 @@ namespace STM_CanhBao
 
                     if (tuKyThuat != null)
                     {
-                        frmTuKyThuat frm = new frmTuKyThuat();
-                        frm.TuKyThuat = tuKyThuat;
+                        //logger.Info("Xoa du lieu TuKyThuat: " + tuKyThuat.MoTaDiemGS + " _ " + diemGiamSat.MoTaHuongGS + " boi : " + MainForm.configs.currentUser.Name + " luc " + DateTime.Now.ToString("dd/MM/yyyy HH:mm:ss"));
 
-                        if (frm.ShowDialog(this) == DialogResult.OK)
+                        if (MainForm.configs.DeleteTuKyThuat(tuKyThuat))
                         {
-                            if (MainForm.configs.EditTuKyThuat(tuKyThuat, frm.TuKyThuat))
-                            {
-                                isCoThayDoi = true;
-                                MainForm.configs.DisplayTuKyThuat(dataGridView);
-
-                                btnEdit.Enabled = btnDelete.Enabled = dataGridView.RowCount > 0;
-                                cmiEdit.Enabled = cmiDelete.Enabled = dataGridView.RowCount > 0;
-                            }
-                        }
-                    }
-                    else MessageBox.Show("Lỗi sửa tủ kỹ thuật");
-                }
-            }
-            catch (Exception ex)
-            {
-                StaticPool.SaveToLogFile(ex.ToString());
-            }
-           
-        }
-
-        private void btnDelete_Click(object sender, EventArgs e)
-        {
-            try
-            {
-                if (dataGridView.RowCount > 0)
-                {
-                    frmQuestion frm = new frmQuestion();
-                    frm.Message = "Bạn muốn xóa dữ liệu này?";
-                    if (frm.ShowDialog() == DialogResult.OK)
-                    {
-                        DataGridViewRow row = dataGridView.CurrentRow;
-                        int ID = Convert.ToInt16(row.Cells["ID"].Value.ToString());
-                        TuKyThuatObject tuKyThuat = MainForm.configs.tuKyThuats.GetTuKyThuatByID(ID);
-
-                        if (tuKyThuat != null)
-                        {
-                            //logger.Info("Xoa du lieu TuKyThuat: " + tuKyThuat.MoTaDiemGS + " _ " + diemGiamSat.MoTaHuongGS + " boi : " + MainForm.configs.currentUser.Name + " luc " + DateTime.Now.ToString("dd/MM/yyyy HH:mm:ss"));
-
-                            if (MainForm.configs.DeleteTuKyThuat(tuKyThuat))
-                            {
-                                isCoThayDoi = true;
-                                dataGridView.Rows.RemoveAt(row.Index);
-                                MainForm.configs.LoadTuKyThuat();
-                            }
+                            isCoThayDoi = true;
+                            dataGridView.Rows.RemoveAt(row.Index);
+                            MainForm.configs.LoadTuKyThuat();
                         }
                     }
                 }
             }
-            catch (Exception ex)
-            {
-                StaticPool.SaveToLogFile(ex.ToString());
-            }
-
-            
         }
 
         private void btnClose_Click(object sender, EventArgs e)

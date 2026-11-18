@@ -5,7 +5,6 @@ using System.Windows.Forms;
 using System.Threading;
 using SilverSea.Registration;
 using SilverSea.Untilities;
-using SilverSea.Databases;
 
 namespace STM_CanhBao
 {

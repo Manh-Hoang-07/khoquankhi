@@ -41,6 +41,14 @@ namespace STM_CanhBao
         public string serverIP { get; set; }
         public int serverPort { get; set; }
     }
+    /// <summary>Trạng thái của một thiết bị (bộ IO, điểm báo động, camera) trong bản tin của Server: 0 chưa biết, 1 có cảnh báo, 2 bình thường.</summary>
+    public class MQTT_TrangThaiThietBi
+    {
+        public string ten { get; set; }
+        public string ip { get; set; }
+        public int trangThai { get; set; }
+    }
+
     public class MQTT_TuKyThuat_Object
     {
         // Constructor
@@ -48,6 +56,9 @@ namespace STM_CanhBao
         {
             thoiGian = DateTime.Now;
             isCoCanhBao = false;
+            boIO = new List<MQTT_TrangThaiThietBi>();
+            baoDong = new List<MQTT_TrangThaiThietBi>();
+            cam = new List<MQTT_TrangThaiThietBi>();
             trangThaiAdam = 0;//0-khởi tạo, 1-có cảnh báo, 2-không cảnh báo
             trangThaiBaoDong1 = 0;//0-khởi tạo, 1-có cảnh báo, 2-không cảnh báo
             trangThaiBaoDong2 = 0;//0-khởi tạo, 1-có cảnh báo, 2-không cảnh báo
@@ -64,6 +75,13 @@ namespace STM_CanhBao
         public DateTime thoiGian { get; set; }
         public bool isCoCanhBao { get; set; }
         public int trangThaiAdam { get; set; }
+
+        // Danh sách đầy đủ do Server gửi (số lượng tùy ý), cùng thứ tự với cấu hình tủ
+        public List<MQTT_TrangThaiThietBi> boIO { get; set; }
+        public List<MQTT_TrangThaiThietBi> baoDong { get; set; }
+        public List<MQTT_TrangThaiThietBi> cam { get; set; }
+
+        // Các trường cũ (5 báo động đầu, 6 camera đầu): dùng khi nhận bản tin của Server đời cũ chưa có danh sách
         public int trangThaiBaoDong1 { get; set; }
         public int trangThaiBaoDong2 { get; set; }
         public int trangThaiBaoDong3 { get; set; }

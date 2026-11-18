@@ -84,7 +84,7 @@ namespace STM_CanhBao
         {
             foreach (User user in InnerList)
             {
-                if (user.IdNhomUser == 0)
+                if (user.IsSystemRole)
                 {
                     return user;
                 }

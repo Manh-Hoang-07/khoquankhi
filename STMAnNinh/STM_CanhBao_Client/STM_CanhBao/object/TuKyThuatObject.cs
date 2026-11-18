@@ -6,6 +6,67 @@ using System.Web.UI.WebControls;
 
 namespace STM_CanhBao
 {
+    /// <summary>Bộ IO (vd Adam-6060): khai báo riêng, tủ kỹ thuật chỉ tham chiếu.</summary>
+    public class IoModuleObject
+    {
+        public IoModuleObject()
+        {
+            ID = -1;
+            Name = "";
+            IP = "";
+            Port = 502;
+            ModuleType = "";
+            ChannelCount = 6;
+        }
+
+        public int ID { get; set; }
+        public string Name { get; set; }
+        public string IP { get; set; }
+        public int Port { get; set; }
+        public string ModuleType { get; set; }
+        public int ChannelCount { get; set; }
+
+        public string DisplayName
+        {
+            get { return ToString(); }
+        }
+
+        public override string ToString()
+        {
+            return string.IsNullOrEmpty(Name) ? IP : Name;
+        }
+    }
+
+    /// <summary>Điểm báo động của tủ: tên + kênh input trên 1 bộ IO.</summary>
+    public class AlarmPointObject
+    {
+        public AlarmPointObject()
+        {
+            ID = -1;
+            IoModuleID = -1;
+            Channel = 0;
+            Name = "";
+        }
+
+        public int ID { get; set; }
+        public int IoModuleID { get; set; }
+        public int Channel { get; set; }
+        public string Name { get; set; }
+    }
+
+    /// <summary>Camera của tủ.</summary>
+    public class CabinetCameraObject
+    {
+        public CabinetCameraObject()
+        {
+            Name = "";
+            IP = "";
+        }
+
+        public string Name { get; set; }
+        public string IP { get; set; }
+    }
+
     public class TuKyThuatObject
     {
         // Constructor
@@ -14,32 +75,8 @@ namespace STM_CanhBao
             ID = -1;
             MaTu = 0;
             ViTri = "";
-
-            IPIOAdam = "";
-            TenBoBaoDong1 = "";
-            InputIOBaoDong1 = 0;
-            TenBoBaoDong2 = "";
-            InputIOBaoDong2 = 0;
-            TenBoBaoDong3 = "";
-            InputIOBaoDong3 = 0;
-
-            TenBoBaoDong4 = "";
-            InputIOBaoDong4 = 0;
-            TenBoBaoDong5 = "";
-            InputIOBaoDong5 = 0;
-
-            IPCam1 = "";
-            TenCam1 = "";
-            IPCam2 = "";
-            TenCam2 = "";
-            IPCam3 = "";
-            TenCam3 = "";
-            IPCam4 = "";
-            TenCam4 = "";
-            IPCam5 = "";
-            TenCam5 = "";
-            IPCam6 = "";
-            TenCam6 = "";
+            AlarmPoints = new List<AlarmPointObject>();
+            Cameras = new List<CabinetCameraObject>();
             listDataMQTT = new ConcurrentQueue<string>();
         }
 
@@ -48,33 +85,12 @@ namespace STM_CanhBao
         public int MaTu { get; set; }
         public string ViTri { get; set; }
 
-        public string IPIOAdam { get; set; }
-        public string TenBoBaoDong1 { get; set; }
-        public int InputIOBaoDong1 { get; set; }
-        public string TenBoBaoDong2 { get; set; }
-        public int InputIOBaoDong2 { get; set; }
-        public string TenBoBaoDong3 { get; set; }
-        public int InputIOBaoDong3 { get; set; }
+        /// <summary>Các điểm báo động của tủ (số lượng tùy ý).</summary>
+        public List<AlarmPointObject> AlarmPoints { get; set; }
+        /// <summary>Các camera của tủ (số lượng tùy ý).</summary>
+        public List<CabinetCameraObject> Cameras { get; set; }
 
-        public string TenBoBaoDong4 { get; set; }
-        public int InputIOBaoDong4 { get; set; }
-
-        public string TenBoBaoDong5 { get; set; }
-        public int InputIOBaoDong5 { get; set; }
-
-        public string IPCam1 { get; set; }
-        public string TenCam1 { get; set; }
-        public string IPCam2 { get; set; }
-        public string TenCam2 { get; set; }
-        public string IPCam3 { get; set; }
-        public string TenCam3 { get; set; }
-        public string IPCam4 { get; set; }
-        public string TenCam4 { get; set; }
-        public string IPCam5 { get; set; }
-        public string TenCam5 { get; set; }
-        public string IPCam6 { get; set; }
-        public string TenCam6 { get; set; }
-
+        /// <summary>Hàng đợi bản tin MQTT nhận từ Server cho tủ này.</summary>
         public ConcurrentQueue<string> listDataMQTT { get; set; }
     }
 
@@ -87,12 +103,12 @@ namespace STM_CanhBao
             MaSo = 0;
             TenMayTinh = "";
             ThoiGianUpdate = DateTime.Now;
-            IPMayTinh = "";          
-            trangThaiCPU = "";      
-            trangThaiRam = "";       
+            IPMayTinh = "";
+            trangThaiCPU = "";
+            trangThaiRam = "";
             trangThaiDownload = "";
-            trangThaiUpload = "";           
-            trangThaiOssd = "";          
+            trangThaiUpload = "";
+            trangThaiOssd = "";
             trangThaiOdata = "";
 
             tenPM1 = "";

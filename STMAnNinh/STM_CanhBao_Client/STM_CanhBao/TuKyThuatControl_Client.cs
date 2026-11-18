@@ -5,117 +5,190 @@ using System.Drawing;
 using System.Data;
 using System.Linq;
 using System.Text;
-using System.Threading.Tasks;
 using System.Windows.Forms;
-using Advantech.Adam;
-using System.Net.Sockets;
-using log4net;
-using log4net.Config;
-using log4net.Core;
-using System.Net.NetworkInformation;
 using Newtonsoft.Json;
 
 namespace STM_CanhBao
 {
+    /// <summary>
+    /// Một tủ kỹ thuật trên màn hình Client: bộ IO, điểm báo động và camera vẽ động theo số lượng khai báo trong CSDL.
+    /// Trạng thái nhận qua MQTT từ Server (topic "TuKyThuat" + mã tủ), ghép theo thứ tự với danh sách Server gửi
+    /// (boIO, baoDong, cam). Bản tin đời cũ (chưa có danh sách) dùng các trường trangThaiBaoDong1..5 / trangThaiCam1..6.
+    /// </summary>
     public partial class TuKyThuatControl_Client : UserControl
     {
-        private bool m_bStart;
-        private AdamSocket adamModbus;
-        private Adam6000Type m_Adam6000Type;
-        private string m_szIP;
-        private int m_iPort;
-        private int m_iDoTotal, m_iDiTotal, m_iCount;
+        const int RowHeight = 24;
 
-        // Configuration.logger
-        //private ILog Configuration.logger = LogManager.GetConfiguration.logger(System.Reflection.MethodBase.GetCurrentMethod().DeclaringType);
+        // Một dòng hiển thị (biểu tượng + tên)
+        class ItemRow
+        {
+            public PictureBox Pic;
+            public Label Lbl;
+            public string Name;      // tên gốc (chưa kèm hậu tố trạng thái)
+            public string Ip;        // IP bộ IO / camera, để đối chiếu với bản tin
+        }
+
+        readonly List<ItemRow> moduleRows = new List<ItemRow>();
+        readonly List<ItemRow> alarmRows = new List<ItemRow>();
+        readonly List<ItemRow> camRows = new List<ItemRow>();
+
+        bool daBaoLechCauHinh = false;   // chỉ ghi log lệch cấu hình Server/Client một lần cho mỗi lần dựng
 
         private TuKyThuatObject tuKyThuatObject = new TuKyThuatObject();
         public TuKyThuatObject TuKyThuatObject
         {
-            //Trang thai cua: False la Đóng, True là Mở
-            //Trang thai quat: False là tắt, True là Mở
             get { return tuKyThuatObject; }
             set
             {
                 tuKyThuatObject = value;
-                if(tuKyThuatObject.MaTu == 0)
-                    lblTenTu.Text = "TỦ TRUNG TÂM";
+                if (tuKyThuatObject.MaTu == 0)
+                    lblTenTu.SafeInvoke(d => d.Text = "TỦ TRUNG TÂM");
                 else
-                    lblTenTu.Text = "TỦ KỸ THUẬT " + tuKyThuatObject.MaTu;
-                //lblViTri.Text = tuKyThuatObject.ViTri;
-                lblViTri.Text = tuKyThuatObject.ViTri;
+                    lblTenTu.SafeInvoke(d => d.Text = "TỦ KỸ THUẬT " + tuKyThuatObject.MaTu);
+                lblViTri.SafeInvoke(d => d.Text = tuKyThuatObject.ViTri);
 
-                if (tuKyThuatObject.IPIOAdam == "127.0.0.1" || tuKyThuatObject.IPIOAdam == "")
-                {
-                    lblIODev.Text = "";
-                    picIO.Image = null;
-                    picIO.Visible = false;
-                    lblBaoDong1.Text = "";
-                    picBaoDong1.Image = null;
-                    picBaoDong1.Visible = false;
-
-                    lblBaoDong2.Text = "";
-                    picBaoDong2.Image = null;
-                    picBaoDong2.Visible = false;
-
-                    lblBaoDong3.Text = "";
-                    picBaoDong3.Image = null;
-                    picBaoDong3.Visible = false;
-
-                    lblBaoDong4.Text = "";
-                    picBaoDong4.Image = null;
-                    picBaoDong4.Visible = false;
-
-                    lblBaoDong5.Text = "";
-                    picBaoDong5.Image = null;
-                    picBaoDong5.Visible = false;
-                }
-                else
-                {
-                    lblIODev.Text = "Thiết bị IO";
-                    //picIO.Image = null;
-                    lblBaoDong1.Text = tuKyThuatObject.TenBoBaoDong1;
-                    //picBaoDong1.Image = null;
-                    lblBaoDong2.Text = tuKyThuatObject.TenBoBaoDong2;
-                    lblBaoDong3.Text = tuKyThuatObject.TenBoBaoDong3;
-                    lblBaoDong4.Text = tuKyThuatObject.TenBoBaoDong4;
-                    lblBaoDong5.Text = tuKyThuatObject.TenBoBaoDong5;
-                    //picBaoDong2.Image = null;
-                }
-
-                //check IP CamTC1
-                if (tuKyThuatObject.IPCam1 == "127.0.0.1" || tuKyThuatObject.IPCam1 == "")
-                {
-                    lblTenCam1.Visible = picCam1.Visible = false;
-                }
-                if (tuKyThuatObject.IPCam2 == "127.0.0.1" || tuKyThuatObject.IPCam2 == "")
-                {
-                    lblTenCam2.Visible = picCam2.Visible = false;
-                }
-                if (tuKyThuatObject.IPCam3 == "127.0.0.1" || tuKyThuatObject.IPCam3 == "")
-                {
-                    lblTenCam3.Visible = picCam3.Visible = false;
-                }
-                if (tuKyThuatObject.IPCam4 == "127.0.0.1" || tuKyThuatObject.IPCam4 == "")
-                {
-                    lblTenCam4.Visible = picCam4.Visible = false;
-                }
-                if (tuKyThuatObject.IPCam5 == "127.0.0.1" || tuKyThuatObject.IPCam5 == "")
-                {
-                    lblTenCam5.Visible = picCam5.Visible = false;
-                }
-                if (tuKyThuatObject.IPCam6 == "127.0.0.1" || tuKyThuatObject.IPCam6 == "")
-                {
-                    lblTenCam6.Visible = picCam6.Visible = false;
-                }
-
+                this.SafeInvoke(c => c.BuildItems());
             }
         }
 
         public TuKyThuatControl_Client()
         {
             InitializeComponent();
-            
+        }
+
+        #region Vẽ danh sách thiết bị (giống Server: bộ IO đang dùng, điểm báo động, camera có IP thật)
+        private void BuildItems()
+        {
+            pnlItems.SuspendLayout();
+            foreach (Control c in pnlItems.Controls.Cast<Control>().ToList())
+                c.Dispose();
+            pnlItems.Controls.Clear();
+            moduleRows.Clear();
+            alarmRows.Clear();
+            camRows.Clear();
+            daBaoLechCauHinh = false;
+
+            int y = 2;
+
+            // các bộ IO mà tủ đang dùng (mỗi bộ IO một dòng), theo thứ tự xuất hiện ở điểm báo động
+            var usedModules = new List<IoModuleObject>();
+            foreach (AlarmPointObject a in tuKyThuatObject.AlarmPoints)
+            {
+                IoModuleObject m = MainForm.configs.GetIoModule(a.IoModuleID);
+                if (m != null && !usedModules.Contains(m)) usedModules.Add(m);
+            }
+            foreach (IoModuleObject m in usedModules)
+            {
+                var row = new ItemRow { Name = "Bộ IO " + m.ToString(), Ip = m.IP };
+                AddRow(row, row.Name, ref y);
+                SetRow(row, STM_CanhBao1.Properties.Resources.NA, row.Name, Color.Black);
+                moduleRows.Add(row);
+            }
+
+            // các điểm báo động
+            foreach (AlarmPointObject a in tuKyThuatObject.AlarmPoints)
+            {
+                IoModuleObject m = MainForm.configs.GetIoModule(a.IoModuleID);
+                var row = new ItemRow { Name = a.Name, Ip = m != null ? m.IP : "" };
+                AddRow(row, row.Name, ref y);
+                SetRow(row, STM_CanhBao1.Properties.Resources.NA, row.Name, Color.Black);
+                alarmRows.Add(row);
+            }
+
+            // camera (bỏ qua camera chưa có IP thật)
+            foreach (CabinetCameraObject c in tuKyThuatObject.Cameras)
+            {
+                if (string.IsNullOrWhiteSpace(c.IP) || c.IP == "127.0.0.1") continue;
+                var row = new ItemRow { Name = c.Name, Ip = c.IP };
+                AddRow(row, row.Name, ref y);
+                SetRow(row, STM_CanhBao1.Properties.Resources.NA, row.Name, Color.Black);
+                camRows.Add(row);
+            }
+
+            pnlItems.Height = y + 2;
+            lblUpdateTime.Top = pnlItems.Bottom + 2;
+            this.Height = lblUpdateTime.Bottom + 4;
+            pnlItems.ResumeLayout(true);
+        }
+
+        private void AddRow(ItemRow row, string text, ref int y)
+        {
+            row.Pic = new PictureBox();
+            row.Pic.Location = new Point(9, y);
+            row.Pic.Size = new Size(25, 25);
+            row.Pic.SizeMode = PictureBoxSizeMode.StretchImage;
+            row.Pic.TabStop = false;
+
+            row.Lbl = new Label();
+            row.Lbl.AutoSize = false;
+            row.Lbl.AutoEllipsis = true;
+            row.Lbl.Font = new Font("Times New Roman", 12F, FontStyle.Regular, GraphicsUnit.Point, ((byte)(0)));
+            row.Lbl.ForeColor = Color.Black;
+            row.Lbl.Location = new Point(37, y + 3);
+            row.Lbl.Size = new Size(200, 21);
+            row.Lbl.Text = text;
+
+            pnlItems.Controls.Add(row.Pic);
+            pnlItems.Controls.Add(row.Lbl);
+            y += RowHeight;
+        }
+
+        // an toàn đa luồng (BackgroundWorker): đi qua SetControlPropertyValue như các điều khiển khác
+        private void SetRow(ItemRow r, Image image, string text, Color color)
+        {
+            MainForm.configs.SetControlPropertyValue(r.Pic, "Image", image);
+            MainForm.configs.SetControlPropertyValue(r.Lbl, "Text", text);
+            MainForm.configs.SetControlPropertyValue(r.Lbl, "ForeColor", color);
+        }
+        #endregion
+
+        #region Hiển thị trạng thái nhận từ MQTT
+        // trangThai: 0 chưa biết, 1 có cảnh báo, 2 bình thường
+        private void HienThiTrangThai(ItemRow r, int trangThai, string hauToLoi)
+        {
+            if (trangThai == 2)
+                SetRow(r, STM_CanhBao1.Properties.Resources.OK, r.Name, Color.Black);
+            else if (trangThai == 1)
+                SetRow(r, STM_CanhBao1.Properties.Resources.NG, r.Name + hauToLoi, Color.Red);
+            else
+                SetRow(r, STM_CanhBao1.Properties.Resources.NA, r.Name, Color.Black);
+        }
+
+        private void HienThiDanhSach(List<ItemRow> rows, List<MQTT_TrangThaiThietBi> list, string hauToLoi, string loai)
+        {
+            // ghép theo thứ tự với danh sách Server gửi; kiểm tra IP để phát hiện lệch cấu hình giữa Server và Client
+            if (list.Count != rows.Count)
+                BaoLech(loai + ": Server gửi " + list.Count + " mục, Client có " + rows.Count + " mục");
+            for (int i = 0; i < rows.Count && i < list.Count; i++)
+            {
+                if (!string.IsNullOrEmpty(list[i].ip) && !string.IsNullOrEmpty(rows[i].Ip) && list[i].ip != rows[i].Ip)
+                    BaoLech(loai + " #" + (i + 1) + ": Server '" + list[i].ten + "' (" + list[i].ip + ") khác Client '" + rows[i].Name + "' (" + rows[i].Ip + ")");
+                HienThiTrangThai(rows[i], list[i].trangThai, hauToLoi);
+            }
+        }
+
+        private void HienThiTrangThai(ItemRow r, int trangThai) { HienThiTrangThai(r, trangThai, ""); }
+
+        private void BaoLech(string noiDung)
+        {
+            if (daBaoLechCauHinh) return;
+            daBaoLechCauHinh = true;
+            Configuration.logger.Warning("Tủ " + tuKyThuatObject.MaTu + ": cấu hình tủ ở Server và Client lệch nhau (" + noiDung + "). Mở lại Client sau khi Server cập nhật cấu hình.");
+        }
+
+        // bản tin đời cũ: chỉ có trangThaiAdam, trangThaiBaoDong1..5, trangThaiCam1..6
+        private void HienThiTruongCu(MQTT_TuKyThuat_Object m)
+        {
+            foreach (ItemRow r in moduleRows)
+                HienThiTrangThai(r, m.trangThaiAdam);
+
+            int[] bd = { m.trangThaiBaoDong1, m.trangThaiBaoDong2, m.trangThaiBaoDong3, m.trangThaiBaoDong4, m.trangThaiBaoDong5 };
+            for (int i = 0; i < alarmRows.Count; i++)
+                HienThiTrangThai(alarmRows[i], i < bd.Length ? bd[i] : 0, " - Bất thường");
+
+            int[] cam = { m.trangThaiCam1, m.trangThaiCam2, m.trangThaiCam3, m.trangThaiCam4, m.trangThaiCam5, m.trangThaiCam6 };
+            for (int i = 0; i < camRows.Count; i++)
+                HienThiTrangThai(camRows[i], i < cam.Length ? cam[i] : 0, " - Lỗi");
         }
 
         private void Form1_FormClosing(object sender, FormClosingEventArgs e)
@@ -125,17 +198,12 @@ namespace STM_CanhBao
 
         private void timer1_Tick(object sender, EventArgs e)
         {
-            
             lblUpdateTime.SafeInvoke(d => d.Text = DateTime.Now.ToString("HH:mm:ss"));
             try
             {
-                //if(countTimer >= 3)
+                if (!LayThongTinTuMQTTWorker.IsBusy)
                 {
-                    //countTimer = 0;
-                    if (!LayThongTinTuMQTTWorker.IsBusy)
-                    {
-                        LayThongTinTuMQTTWorker.RunWorkerAsync();
-                    }
+                    LayThongTinTuMQTTWorker.RunWorkerAsync();
                 }
             }
             catch (Exception ex)
@@ -143,7 +211,6 @@ namespace STM_CanhBao
                 Configuration.logger.Error(ex.ToString());
             }
         }
-
 
         DateTime lastEventXuLy = DateTime.Now.AddMinutes(-2);
 
@@ -154,271 +221,29 @@ namespace STM_CanhBao
             {
                 try
                 {
-                    if (tuKyThuatObject.listDataMQTT.Count > 0 && tuKyThuatObject.listDataMQTT.TryDequeue(out string datastring))
+                    string datastring;
+                    if (tuKyThuatObject.listDataMQTT.Count > 0 && tuKyThuatObject.listDataMQTT.TryDequeue(out datastring))
                     {
                         lastEventXuLy = DateTime.Now;
-                        //Configuration.Configuration.logger.Information(datastring);
-                        MQTT_TuKyThuat_Object tukythuat_Object = JsonConvert.DeserializeObject<MQTT_TuKyThuat_Object>(datastring);
+                        MQTT_TuKyThuat_Object m = JsonConvert.DeserializeObject<MQTT_TuKyThuat_Object>(datastring);
 
-                        if (picIO.Visible)
+                        if (m.boIO.Count == 0 && m.baoDong.Count == 0 && m.cam.Count == 0)
                         {
-                            if (tukythuat_Object.trangThaiAdam == 2)//ok
-                            {
-                                MainForm.configs.SetControlPropertyValue(picIO, "Image", STM_CanhBao1.Properties.Resources.OK);
-                               
-                            }
-                            else if (tukythuat_Object.trangThaiAdam == 1)//loi
-                            {
-                                MainForm.configs.SetControlPropertyValue(picIO, "Image", STM_CanhBao1.Properties.Resources.NG);
-       
-                            }
-                            else if (tukythuat_Object.trangThaiAdam == 0)//chua lam gi
-                            {
-                                MainForm.configs.SetControlPropertyValue(picIO, "Image", STM_CanhBao1.Properties.Resources.NA);
-                                
-                            }
+                            HienThiTruongCu(m);
                         }
-                        if (picBaoDong1.Visible)
+                        else
                         {
-                            if (tukythuat_Object.trangThaiBaoDong1 == 2)//ok
-                            {
-                                MainForm.configs.SetControlPropertyValue(picBaoDong1, "Image", STM_CanhBao1.Properties.Resources.OK);
-                                MainForm.configs.SetControlPropertyValue(lblBaoDong1, "Text", tuKyThuatObject.TenBoBaoDong1);
-                                MainForm.configs.SetControlPropertyValue(lblBaoDong1, "ForeColor", Color.Black);
-                            }
-                            else if (tukythuat_Object.trangThaiBaoDong1 == 1)//loi
-                            {
-                                MainForm.configs.SetControlPropertyValue(picBaoDong1, "Image", STM_CanhBao1.Properties.Resources.NG);
-                                MainForm.configs.SetControlPropertyValue(lblBaoDong1, "Text", tuKyThuatObject.TenBoBaoDong1 + " - Bất thường");
-                                MainForm.configs.SetControlPropertyValue(lblBaoDong1, "ForeColor", Color.Red);
-                            }
-                            else if (tukythuat_Object.trangThaiBaoDong1 == 0)//chua lam gi
-                            {
-                                MainForm.configs.SetControlPropertyValue(picBaoDong1, "Image", STM_CanhBao1.Properties.Resources.NA);
-                                MainForm.configs.SetControlPropertyValue(lblBaoDong1, "Text", tuKyThuatObject.TenBoBaoDong1);
-                                MainForm.configs.SetControlPropertyValue(lblBaoDong1, "ForeColor", Color.Black);
-                            }
-                        }
-                        if (picBaoDong2.Visible)
-                        {
-                            //Console.WriteLine(tukythuat_Object.trangThaiBaoDong2);
-                            if (tukythuat_Object.trangThaiBaoDong2 == 2)//ok
-                            {
-                                MainForm.configs.SetControlPropertyValue(picBaoDong2, "Image", STM_CanhBao1.Properties.Resources.OK);
-                                MainForm.configs.SetControlPropertyValue(lblBaoDong2, "Text", tuKyThuatObject.TenBoBaoDong2);
-                                MainForm.configs.SetControlPropertyValue(lblBaoDong2, "ForeColor", Color.Black);
-                            }
-                            else if (tukythuat_Object.trangThaiBaoDong2 == 1)//loi
-                            {
-                                MainForm.configs.SetControlPropertyValue(picBaoDong2, "Image", STM_CanhBao1.Properties.Resources.NG);
-                                MainForm.configs.SetControlPropertyValue(lblBaoDong2, "Text", tuKyThuatObject.TenBoBaoDong2 + " - Bất thường");
-                                MainForm.configs.SetControlPropertyValue(lblBaoDong2, "ForeColor", Color.Red);
-                            }
-                            else if (tukythuat_Object.trangThaiBaoDong2 == 0)//chua lam gi
-                            {
-                                MainForm.configs.SetControlPropertyValue(picBaoDong2, "Image", STM_CanhBao1.Properties.Resources.NA);
-                                MainForm.configs.SetControlPropertyValue(lblBaoDong2, "Text", tuKyThuatObject.TenBoBaoDong2);
-                                MainForm.configs.SetControlPropertyValue(lblBaoDong2, "ForeColor", Color.Black);
-                            }
-                        }
-                        if (picBaoDong3.Visible)
-                        {
-                            //Console.WriteLine(tukythuat_Object.trangThaiBaoDong2);
-                            if (tukythuat_Object.trangThaiBaoDong3 == 2)//ok
-                            {
-                                MainForm.configs.SetControlPropertyValue(picBaoDong3, "Image", STM_CanhBao1.Properties.Resources.OK);
-                                MainForm.configs.SetControlPropertyValue(lblBaoDong3, "Text", tuKyThuatObject.TenBoBaoDong3);
-                                MainForm.configs.SetControlPropertyValue(lblBaoDong3, "ForeColor", Color.Black);
-                            }
-                            else if (tukythuat_Object.trangThaiBaoDong3 == 1)//loi
-                            {
-                                MainForm.configs.SetControlPropertyValue(picBaoDong3, "Image", STM_CanhBao1.Properties.Resources.NG);
-                                MainForm.configs.SetControlPropertyValue(lblBaoDong3, "Text", tuKyThuatObject.TenBoBaoDong3 + " - Bất thường");
-                                MainForm.configs.SetControlPropertyValue(lblBaoDong3, "ForeColor", Color.Red);
-                            }
-                            else if (tukythuat_Object.trangThaiBaoDong3 == 0)//chua lam gi
-                            {
-                                MainForm.configs.SetControlPropertyValue(picBaoDong3, "Image", STM_CanhBao1.Properties.Resources.NA);
-                                MainForm.configs.SetControlPropertyValue(lblBaoDong3, "Text", tuKyThuatObject.TenBoBaoDong3);
-                                MainForm.configs.SetControlPropertyValue(lblBaoDong3, "ForeColor", Color.Black);
-                            }
+                            // bộ IO: Server gửi theo từng bộ IO của tủ; nếu thiếu danh sách thì dùng trạng thái tổng hợp trangThaiAdam
+                            if (m.boIO.Count > 0)
+                                HienThiDanhSach(moduleRows, m.boIO, "", "Bộ IO");
+                            else
+                                foreach (ItemRow r in moduleRows) HienThiTrangThai(r, m.trangThaiAdam);
+
+                            HienThiDanhSach(alarmRows, m.baoDong, " - Bất thường", "Báo động");
+                            HienThiDanhSach(camRows, m.cam, " - Lỗi", "Camera");
                         }
 
-                        if (picBaoDong4.Visible)
-                        {
-                            //Console.WriteLine(tukythuat_Object.trangThaiBaoDong2);
-                            if (tukythuat_Object.trangThaiBaoDong4 == 2)//ok
-                            {
-                                MainForm.configs.SetControlPropertyValue(picBaoDong4, "Image", STM_CanhBao1.Properties.Resources.OK);
-                                MainForm.configs.SetControlPropertyValue(lblBaoDong4, "Text", tuKyThuatObject.TenBoBaoDong4);
-                                MainForm.configs.SetControlPropertyValue(lblBaoDong4, "ForeColor", Color.Black);
-                            }
-                            else if (tukythuat_Object.trangThaiBaoDong4 == 1)//loi
-                            {
-                                MainForm.configs.SetControlPropertyValue(picBaoDong4, "Image", STM_CanhBao1.Properties.Resources.NG);
-                                MainForm.configs.SetControlPropertyValue(lblBaoDong4, "Text", tuKyThuatObject.TenBoBaoDong4 + " - Bất thường");
-                                MainForm.configs.SetControlPropertyValue(lblBaoDong4, "ForeColor", Color.Red);
-                            }
-                            else if (tukythuat_Object.trangThaiBaoDong4 == 0)//chua lam gi
-                            {
-                                MainForm.configs.SetControlPropertyValue(picBaoDong4, "Image", STM_CanhBao1.Properties.Resources.NA);
-                                MainForm.configs.SetControlPropertyValue(lblBaoDong4, "Text", tuKyThuatObject.TenBoBaoDong4);
-                                MainForm.configs.SetControlPropertyValue(lblBaoDong4, "ForeColor", Color.Black);
-                            }
-                        }
-
-                        if (picBaoDong5.Visible)
-                        {
-                            //Console.WriteLine(tukythuat_Object.trangThaiBaoDong2);
-                            if (tukythuat_Object.trangThaiBaoDong5 == 2)//ok
-                            {
-                                MainForm.configs.SetControlPropertyValue(picBaoDong5, "Image", STM_CanhBao1.Properties.Resources.OK);
-                                MainForm.configs.SetControlPropertyValue(lblBaoDong5, "Text", tuKyThuatObject.TenBoBaoDong5);
-                                MainForm.configs.SetControlPropertyValue(lblBaoDong5, "ForeColor", Color.Black);
-                            }
-                            else if (tukythuat_Object.trangThaiBaoDong5 == 1)//loi
-                            {
-                                MainForm.configs.SetControlPropertyValue(picBaoDong5, "Image", STM_CanhBao1.Properties.Resources.NG);
-                                MainForm.configs.SetControlPropertyValue(lblBaoDong5, "Text", tuKyThuatObject.TenBoBaoDong5 + " - Bất thường");
-                                MainForm.configs.SetControlPropertyValue(lblBaoDong5, "ForeColor", Color.Red);
-                            }
-                            else if (tukythuat_Object.trangThaiBaoDong5 == 0)//chua lam gi
-                            {
-                                MainForm.configs.SetControlPropertyValue(picBaoDong5, "Image", STM_CanhBao1.Properties.Resources.NA);
-                                MainForm.configs.SetControlPropertyValue(lblBaoDong5, "Text", tuKyThuatObject.TenBoBaoDong5);
-                                MainForm.configs.SetControlPropertyValue(lblBaoDong5, "ForeColor", Color.Black);
-                            }
-                        }
-
-                        #region ping Cam
-                        if (picCam1.Visible)
-                        {
-                            if (tukythuat_Object.trangThaiCam1 == 2)//ok
-                            {
-                                MainForm.configs.SetControlPropertyValue(picCam1, "Image", STM_CanhBao1.Properties.Resources.OK);
-                                MainForm.configs.SetControlPropertyValue(lblTenCam1, "Text", tuKyThuatObject.TenCam1);
-                                MainForm.configs.SetControlPropertyValue(lblTenCam1, "ForeColor", Color.Black);
-                            }
-                            else if (tukythuat_Object.trangThaiCam1 == 1)//loi
-                            {                  
-                                MainForm.configs.SetControlPropertyValue(picCam1, "Image", STM_CanhBao1.Properties.Resources.NG);
-                                MainForm.configs.SetControlPropertyValue(lblTenCam1, "Text", tuKyThuatObject.TenCam1 + " - Lỗi");
-                                MainForm.configs.SetControlPropertyValue(lblTenCam1, "ForeColor", Color.Red);                    
-                            }
-                            else if (tukythuat_Object.trangThaiCam1 == 0)//chua lam gi
-                            {
-                                MainForm.configs.SetControlPropertyValue(picCam1, "Image", STM_CanhBao1.Properties.Resources.NA);
-                                MainForm.configs.SetControlPropertyValue(lblTenCam1, "Text", tuKyThuatObject.TenCam1);
-                                MainForm.configs.SetControlPropertyValue(lblTenCam1, "ForeColor", Color.Black);
-                            }
-                        }
-
-                        if (picCam2.Visible)
-                        {
-                            if (tukythuat_Object.trangThaiCam2 == 2)//ok
-                            {
-                                MainForm.configs.SetControlPropertyValue(picCam2, "Image", STM_CanhBao1.Properties.Resources.OK);
-                                MainForm.configs.SetControlPropertyValue(lblTenCam2, "Text", tuKyThuatObject.TenCam2);
-                                MainForm.configs.SetControlPropertyValue(lblTenCam2, "ForeColor", Color.Black);
-                            }
-                            else if (tukythuat_Object.trangThaiCam2 == 1)//loi
-                            {
-                                MainForm.configs.SetControlPropertyValue(picCam2, "Image", STM_CanhBao1.Properties.Resources.NG);
-                                MainForm.configs.SetControlPropertyValue(lblTenCam2, "Text", tuKyThuatObject.TenCam2 + " - Lỗi");
-                                MainForm.configs.SetControlPropertyValue(lblTenCam2, "ForeColor", Color.Red);
-                            }
-                            else if (tukythuat_Object.trangThaiCam2 == 0)//chua lam gi
-                            {
-                                MainForm.configs.SetControlPropertyValue(picCam2, "Image", STM_CanhBao1.Properties.Resources.NA);
-                                MainForm.configs.SetControlPropertyValue(lblTenCam2, "Text", tuKyThuatObject.TenCam2);
-                                MainForm.configs.SetControlPropertyValue(lblTenCam2, "ForeColor", Color.Black);
-                            }
-                        }
-                        if (picCam3.Visible)
-                        {
-                            if (tukythuat_Object.trangThaiCam3 == 2)//ok
-                            {
-                                MainForm.configs.SetControlPropertyValue(picCam3, "Image", STM_CanhBao1.Properties.Resources.OK);
-                                MainForm.configs.SetControlPropertyValue(lblTenCam3, "Text", tuKyThuatObject.TenCam3);
-                                MainForm.configs.SetControlPropertyValue(lblTenCam3, "ForeColor", Color.Black);
-                            }
-                            else if (tukythuat_Object.trangThaiCam3 == 1)//loi
-                            {
-                                MainForm.configs.SetControlPropertyValue(picCam3, "Image", STM_CanhBao1.Properties.Resources.NG);
-                                MainForm.configs.SetControlPropertyValue(lblTenCam3, "Text", tuKyThuatObject.TenCam3 + " - Lỗi");
-                                MainForm.configs.SetControlPropertyValue(lblTenCam3, "ForeColor", Color.Red);
-                            }
-                            else if (tukythuat_Object.trangThaiCam3 == 0)//chua lam gi
-                            {
-                                MainForm.configs.SetControlPropertyValue(picCam3, "Image", STM_CanhBao1.Properties.Resources.NA);
-                                MainForm.configs.SetControlPropertyValue(lblTenCam3, "Text", tuKyThuatObject.TenCam3);
-                                MainForm.configs.SetControlPropertyValue(lblTenCam3, "ForeColor", Color.Black);
-                            }
-                        }
-                        if (picCam4.Visible)
-                        {
-                            if (tukythuat_Object.trangThaiCam4 == 2)//ok
-                            {
-                                MainForm.configs.SetControlPropertyValue(picCam4, "Image", STM_CanhBao1.Properties.Resources.OK);
-                                MainForm.configs.SetControlPropertyValue(lblTenCam4, "Text", tuKyThuatObject.TenCam4);
-                                MainForm.configs.SetControlPropertyValue(lblTenCam4, "ForeColor", Color.Black);
-                            }
-                            else if (tukythuat_Object.trangThaiCam4 == 1)//loi
-                            {
-                                MainForm.configs.SetControlPropertyValue(picCam4, "Image", STM_CanhBao1.Properties.Resources.NG);
-                                MainForm.configs.SetControlPropertyValue(lblTenCam4, "Text", tuKyThuatObject.TenCam4 + " - Lỗi");
-                                MainForm.configs.SetControlPropertyValue(lblTenCam4, "ForeColor", Color.Red);
-                            }
-                            else if (tukythuat_Object.trangThaiCam4 == 0)//chua lam gi
-                            {
-                                MainForm.configs.SetControlPropertyValue(picCam4, "Image", STM_CanhBao1.Properties.Resources.NA);
-                                MainForm.configs.SetControlPropertyValue(lblTenCam4, "Text", tuKyThuatObject.TenCam4);
-                                MainForm.configs.SetControlPropertyValue(lblTenCam4, "ForeColor", Color.Black);
-                            }
-                        }
-                        if (picCam5.Visible)
-                        {
-                            if (tukythuat_Object.trangThaiCam5 == 2)//ok
-                            {
-                                MainForm.configs.SetControlPropertyValue(picCam5, "Image", STM_CanhBao1.Properties.Resources.OK);
-                                MainForm.configs.SetControlPropertyValue(lblTenCam5, "Text", tuKyThuatObject.TenCam5);
-                                MainForm.configs.SetControlPropertyValue(lblTenCam5, "ForeColor", Color.Black);
-                            }
-                            else if (tukythuat_Object.trangThaiCam5 == 1)//loi
-                            {
-                                MainForm.configs.SetControlPropertyValue(picCam5, "Image", STM_CanhBao1.Properties.Resources.NG);
-                                MainForm.configs.SetControlPropertyValue(lblTenCam5, "Text", tuKyThuatObject.TenCam5 + " - Lỗi");
-                                MainForm.configs.SetControlPropertyValue(lblTenCam5, "ForeColor", Color.Red);
-                            }
-                            else if (tukythuat_Object.trangThaiCam5 == 0)//chua lam gi
-                            {
-                                MainForm.configs.SetControlPropertyValue(picCam5, "Image", STM_CanhBao1.Properties.Resources.NA);
-                                MainForm.configs.SetControlPropertyValue(lblTenCam5, "Text", tuKyThuatObject.TenCam5);
-                                MainForm.configs.SetControlPropertyValue(lblTenCam5, "ForeColor", Color.Black);
-                            }
-                        }
-                        if (picCam6.Visible)
-                        {
-                            if (tukythuat_Object.trangThaiCam6 == 2)//ok
-                            {
-                                MainForm.configs.SetControlPropertyValue(picCam6, "Image", STM_CanhBao1.Properties.Resources.OK);
-                                MainForm.configs.SetControlPropertyValue(lblTenCam6, "Text", tuKyThuatObject.TenCam6);
-                                MainForm.configs.SetControlPropertyValue(lblTenCam6, "ForeColor", Color.Black);
-                            }
-                            else if (tukythuat_Object.trangThaiCam6 == 1)//loi
-                            {
-                                MainForm.configs.SetControlPropertyValue(picCam6, "Image", STM_CanhBao1.Properties.Resources.NG);
-                                MainForm.configs.SetControlPropertyValue(lblTenCam6, "Text", tuKyThuatObject.TenCam6 + " - Lỗi");
-                                MainForm.configs.SetControlPropertyValue(lblTenCam6, "ForeColor", Color.Red);
-                            }
-                            else if (tukythuat_Object.trangThaiCam6 == 0)//chua lam gi
-                            {
-                                MainForm.configs.SetControlPropertyValue(picCam6, "Image", STM_CanhBao1.Properties.Resources.NA);
-                                MainForm.configs.SetControlPropertyValue(lblTenCam6, "Text", tuKyThuatObject.TenCam6);
-                                MainForm.configs.SetControlPropertyValue(lblTenCam6, "ForeColor", Color.Black);
-                            }
-                        }
-                        if (tukythuat_Object.isCoCanhBao)
+                        if (m.isCoCanhBao)
                         {
                             MainForm.configs.SetControlPropertyValue(lblTenTu, "BackColor", Color.Red);
                             MainForm.configs.SetControlPropertyValue(lblTenTu, "ForeColor", Color.Yellow);
@@ -428,82 +253,13 @@ namespace STM_CanhBao
                             MainForm.configs.SetControlPropertyValue(lblTenTu, "BackColor", Color.LightGreen);
                             MainForm.configs.SetControlPropertyValue(lblTenTu, "ForeColor", Color.Black);
                         }
-                        #endregion
                     }
 
+                    // quá 1 phút không có bản tin: chuyển về "chưa biết"
                     if (lastEventXuLy.AddMinutes(1) <= DateTime.Now)
                     {
-                        #region ping Cam
-                        if (picIO.Visible)
-                        {
-                            MainForm.configs.SetControlPropertyValue(picIO, "Image", STM_CanhBao1.Properties.Resources.NA);
-                        }
-
-                        if (picBaoDong1.Visible)
-                        {
-                            MainForm.configs.SetControlPropertyValue(picBaoDong1, "Image", STM_CanhBao1.Properties.Resources.NA);
-                            MainForm.configs.SetControlPropertyValue(lblBaoDong1, "Text", tuKyThuatObject.TenBoBaoDong1);
-                            MainForm.configs.SetControlPropertyValue(lblBaoDong1, "ForeColor", Color.Black);
-                        }
-
-                        if (picBaoDong2.Visible)
-                        {
-                            MainForm.configs.SetControlPropertyValue(picBaoDong2, "Image", STM_CanhBao1.Properties.Resources.NA);
-                            MainForm.configs.SetControlPropertyValue(lblBaoDong2, "Text", tuKyThuatObject.TenBoBaoDong2);
-                            MainForm.configs.SetControlPropertyValue(lblBaoDong2, "ForeColor", Color.Black);
-                        }
-
-                        if (picCam1.Visible)
-                        {
-
-                            MainForm.configs.SetControlPropertyValue(picCam1, "Image", STM_CanhBao1.Properties.Resources.NA);
-                            MainForm.configs.SetControlPropertyValue(lblTenCam1, "Text", tuKyThuatObject.TenCam1);
-                            MainForm.configs.SetControlPropertyValue(lblTenCam1, "ForeColor", Color.Black);
-
-                        }
-
-                        if (picCam2.Visible)
-                        {
-
-                            MainForm.configs.SetControlPropertyValue(picCam2, "Image", STM_CanhBao1.Properties.Resources.NA);
-                            MainForm.configs.SetControlPropertyValue(lblTenCam2, "Text", tuKyThuatObject.TenCam2);
-                            MainForm.configs.SetControlPropertyValue(lblTenCam2, "ForeColor", Color.Black);
-
-                        }
-                        if (picCam3.Visible)
-                        {
-
-                            MainForm.configs.SetControlPropertyValue(picCam3, "Image", STM_CanhBao1.Properties.Resources.NA);
-                            MainForm.configs.SetControlPropertyValue(lblTenCam3, "Text", tuKyThuatObject.TenCam3);
-                            MainForm.configs.SetControlPropertyValue(lblTenCam3, "ForeColor", Color.Black);
-
-                        }
-                        if (picCam4.Visible)
-                        {
-
-                            MainForm.configs.SetControlPropertyValue(picCam4, "Image", STM_CanhBao1.Properties.Resources.NA);
-                            MainForm.configs.SetControlPropertyValue(lblTenCam4, "Text", tuKyThuatObject.TenCam4);
-                            MainForm.configs.SetControlPropertyValue(lblTenCam4, "ForeColor", Color.Black);
-
-                        }
-                        if (picCam5.Visible)
-                        {
-
-                            MainForm.configs.SetControlPropertyValue(picCam5, "Image", STM_CanhBao1.Properties.Resources.NA);
-                            MainForm.configs.SetControlPropertyValue(lblTenCam5, "Text", tuKyThuatObject.TenCam5);
-                            MainForm.configs.SetControlPropertyValue(lblTenCam5, "ForeColor", Color.Black);
-
-                        }
-                        if (picCam6.Visible)
-                        {
-
-                            MainForm.configs.SetControlPropertyValue(picCam6, "Image", STM_CanhBao1.Properties.Resources.NA);
-                            MainForm.configs.SetControlPropertyValue(lblTenCam6, "Text", tuKyThuatObject.TenCam6);
-                            MainForm.configs.SetControlPropertyValue(lblTenCam6, "ForeColor", Color.Black);
-
-                        }
-
-                        #endregion
+                        foreach (ItemRow r in moduleRows.Concat(alarmRows).Concat(camRows).ToList())
+                            SetRow(r, STM_CanhBao1.Properties.Resources.NA, r.Name, Color.Black);
                     }
                 }
                 catch (Exception ex)
@@ -512,6 +268,6 @@ namespace STM_CanhBao
                 }
             }
         }
-
+        #endregion
     }
 }
