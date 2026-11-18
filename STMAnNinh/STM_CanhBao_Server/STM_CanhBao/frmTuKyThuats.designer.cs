@@ -50,15 +50,6 @@
             this.MoTaDiemGS = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.MaSoHuongGS = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.MoTaHuongGS = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.Baodong3 = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.Baodong4 = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.Baodong5 = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.ThanhPhoTinh = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.DonViQuanLy = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.GhiChu = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.IPCamBS4 = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.IPCamBS5 = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.IPCamBS6 = new System.Windows.Forms.DataGridViewTextBoxColumn();
             ((System.ComponentModel.ISupportInitialize)(this.dataGridView)).BeginInit();
             this.contextMenuStrip1.SuspendLayout();
             this.SuspendLayout();
@@ -122,16 +113,7 @@
             this.LoiGS,
             this.MoTaDiemGS,
             this.MaSoHuongGS,
-            this.MoTaHuongGS,
-            this.Baodong3,
-            this.Baodong4,
-            this.Baodong5,
-            this.ThanhPhoTinh,
-            this.DonViQuanLy,
-            this.GhiChu,
-            this.IPCamBS4,
-            this.IPCamBS5,
-            this.IPCamBS6});
+            this.MoTaHuongGS});
             this.dataGridView.ContextMenuStrip = this.contextMenuStrip1;
             dataGridViewCellStyle1.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
             dataGridViewCellStyle1.BackColor = System.Drawing.SystemColors.Window;
@@ -263,89 +245,25 @@
             // 
             // MoTaDiemGS
             // 
-            this.MoTaDiemGS.HeaderText = "IP Adam";
+            this.MoTaDiemGS.HeaderText = "Bộ IO";
             this.MoTaDiemGS.Name = "MoTaDiemGS";
             this.MoTaDiemGS.ReadOnly = true;
             this.MoTaDiemGS.SortMode = System.Windows.Forms.DataGridViewColumnSortMode.NotSortable;
             // 
             // MaSoHuongGS
             // 
-            this.MaSoHuongGS.HeaderText = "Bộ báo động 1";
+            this.MaSoHuongGS.HeaderText = "Điểm báo động";
             this.MaSoHuongGS.Name = "MaSoHuongGS";
             this.MaSoHuongGS.ReadOnly = true;
-            this.MaSoHuongGS.Width = 200;
+            this.MaSoHuongGS.Width = 450;
             // 
             // MoTaHuongGS
             // 
-            this.MoTaHuongGS.HeaderText = "Bộ báo động 2";
+            this.MoTaHuongGS.HeaderText = "Camera";
             this.MoTaHuongGS.Name = "MoTaHuongGS";
             this.MoTaHuongGS.ReadOnly = true;
             this.MoTaHuongGS.SortMode = System.Windows.Forms.DataGridViewColumnSortMode.NotSortable;
-            this.MoTaHuongGS.Width = 200;
-            // 
-            // Baodong3
-            // 
-            this.Baodong3.HeaderText = "Bộ báo động 3";
-            this.Baodong3.Name = "Baodong3";
-            this.Baodong3.ReadOnly = true;
-            this.Baodong3.SortMode = System.Windows.Forms.DataGridViewColumnSortMode.NotSortable;
-            this.Baodong3.Width = 200;
-            // 
-            // Baodong4
-            // 
-            this.Baodong4.HeaderText = "Bộ báo động 4";
-            this.Baodong4.Name = "Baodong4";
-            this.Baodong4.ReadOnly = true;
-            this.Baodong4.Width = 200;
-            // 
-            // Baodong5
-            // 
-            this.Baodong5.HeaderText = "Bộ báo động 5";
-            this.Baodong5.Name = "Baodong5";
-            this.Baodong5.ReadOnly = true;
-            this.Baodong5.Width = 200;
-            // 
-            // ThanhPhoTinh
-            // 
-            this.ThanhPhoTinh.HeaderText = "Cam 1";
-            this.ThanhPhoTinh.Name = "ThanhPhoTinh";
-            this.ThanhPhoTinh.ReadOnly = true;
-            this.ThanhPhoTinh.Width = 150;
-            // 
-            // DonViQuanLy
-            // 
-            this.DonViQuanLy.HeaderText = "Cam 2";
-            this.DonViQuanLy.Name = "DonViQuanLy";
-            this.DonViQuanLy.ReadOnly = true;
-            this.DonViQuanLy.Width = 150;
-            // 
-            // GhiChu
-            // 
-            this.GhiChu.HeaderText = "Cam 3";
-            this.GhiChu.Name = "GhiChu";
-            this.GhiChu.ReadOnly = true;
-            this.GhiChu.Width = 150;
-            // 
-            // IPCamBS4
-            // 
-            this.IPCamBS4.HeaderText = "Cam 4";
-            this.IPCamBS4.Name = "IPCamBS4";
-            this.IPCamBS4.ReadOnly = true;
-            this.IPCamBS4.Width = 150;
-            // 
-            // IPCamBS5
-            // 
-            this.IPCamBS5.HeaderText = "Cam 5";
-            this.IPCamBS5.Name = "IPCamBS5";
-            this.IPCamBS5.ReadOnly = true;
-            this.IPCamBS5.Width = 150;
-            // 
-            // IPCamBS6
-            // 
-            this.IPCamBS6.HeaderText = "Cam 6";
-            this.IPCamBS6.Name = "IPCamBS6";
-            this.IPCamBS6.ReadOnly = true;
-            this.IPCamBS6.Width = 150;
+            this.MoTaHuongGS.Width = 450;
             // 
             // frmTuKyThuats
             // 
@@ -395,14 +313,5 @@
         private System.Windows.Forms.DataGridViewTextBoxColumn MoTaDiemGS;
         private System.Windows.Forms.DataGridViewTextBoxColumn MaSoHuongGS;
         private System.Windows.Forms.DataGridViewTextBoxColumn MoTaHuongGS;
-        private System.Windows.Forms.DataGridViewTextBoxColumn Baodong3;
-        private System.Windows.Forms.DataGridViewTextBoxColumn Baodong4;
-        private System.Windows.Forms.DataGridViewTextBoxColumn Baodong5;
-        private System.Windows.Forms.DataGridViewTextBoxColumn ThanhPhoTinh;
-        private System.Windows.Forms.DataGridViewTextBoxColumn DonViQuanLy;
-        private System.Windows.Forms.DataGridViewTextBoxColumn GhiChu;
-        private System.Windows.Forms.DataGridViewTextBoxColumn IPCamBS4;
-        private System.Windows.Forms.DataGridViewTextBoxColumn IPCamBS5;
-        private System.Windows.Forms.DataGridViewTextBoxColumn IPCamBS6;
     }
 }

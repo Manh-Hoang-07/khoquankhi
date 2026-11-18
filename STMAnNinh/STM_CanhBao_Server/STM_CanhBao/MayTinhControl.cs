@@ -201,10 +201,8 @@ namespace STM_CanhBao
                         lastEventLuuSQL = DateTime.Now;         
                         Last_MoTaLoiKetNoi = MoTaLoiKetNoi;
 
-                        string commandString = "insert into tblCanhBaoMayTinh (NgayGio, IDMayTinh, MaSo, TenMayTinh, HuongGS, CanhBaoIP, GiaiThichCBIP) values ('" + DateTime.Now + "', '" + mayTinhGSObject.IPMayTinh + "', " + mayTinhGSObject.MaSo + ", N'" + mayTinhGSObject.TenMayTinh + "', N'', '" + isLoiKetNoiIP + "', N'" + MoTaLoiKetNoi + "')";
-                        //MessageBox.Show(commandString);
-                        //Clipboard.SetText(commandString);
-                        MainForm.configs.connectionDD.ExecuteCommand(commandString);
+                        // ghi cảnh báo mất kết nối IP của máy tính giám sát
+                        MainForm.configs.Try(() => MainForm.configs.Repo.ComputerAlerts.Insert(new ComputerAlertRecord { AlertTime = DateTime.Now, ComputerIp = mayTinhGSObject.IPMayTinh, ComputerCode = mayTinhGSObject.MaSo, ComputerName = mayTinhGSObject.TenMayTinh, DirectionDescription = "", IsIpAlert = isLoiKetNoiIP, IpAlertReason = MoTaLoiKetNoi }) > 0);
                     }    
                 }
 
@@ -271,21 +269,19 @@ namespace STM_CanhBao
                     if (!isLoiKetNoiIP)
                     {
                         //đọc thông tin info từ SQL
-                        string command = "select top(1) * from tblMayTinhGiamSat where ID = " + mayTinhGSObject.ID + " and ThoiGianUpdate >= '" + DateTime.Now.AddSeconds(-10) + "' order by id desc";
-                        DataTable dt = MainForm.configs.connectionDD.GetTable(command);
-                        if (dt != null && dt.Rows.Count > 0)
+                        MonitoredComputerRecord trangThai = MainForm.configs.Try(() => MainForm.configs.Repo.Computers.GetRecentStatus(mayTinhGSObject.ID, 10), (MonitoredComputerRecord)null);
+                        if (trangThai != null)
                         {
-                            DataRow dtr = dt.Rows[0];
-                            string cpu = dtr["TrangThaiCPU"].ToString();
-                            string ram = dtr["TrangThaiRam"].ToString();
-                            string download = dtr["TrangThaiDownload"].ToString();
-                            string upload = dtr["TrangThaiUpload"].ToString();
-                            string ssd = dtr["TrangThaiOssd"].ToString();
-                            string data = dtr["TrangThaiOdata"].ToString();
+                            string cpu = (trangThai.CpuStatus ?? "");
+                            string ram = (trangThai.RamStatus ?? "");
+                            string download = (trangThai.DownloadStatus ?? "");
+                            string upload = (trangThai.UploadStatus ?? "");
+                            string ssd = (trangThai.SsdDiskStatus ?? "");
+                            string data = (trangThai.DataDiskStatus ?? "");
 
-                            string trangThaiPM1 = dtr["TrangThaiPM1"].ToString();
-                            string trangThaiPM2 = dtr["TrangThaiPM2"].ToString();
-                            string trangThaiPM3 = dtr["TrangThaiPM3"].ToString();
+                            string trangThaiPM1 = (trangThai.Software1Status ?? "");
+                            string trangThaiPM2 = (trangThai.Software2Status ?? "");
+                            string trangThaiPM3 = (trangThai.Software3Status ?? "");
 
                             mqtt_MayTinh_Object.isCoCanhBao = false;
                             MainForm.configs.SetControlPropertyValue(lblCPU, "Text", "CPU - " + cpu);

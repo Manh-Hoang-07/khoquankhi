@@ -90,9 +90,6 @@
     <Reference Include="Serilog.Sinks.File, Version=6.0.0.0, Culture=neutral, PublicKeyToken=24c2f752a8e58a10, processorArchitecture=MSIL">
       <HintPath>..\packages\Serilog.Sinks.File.6.0.0\lib\net471\Serilog.Sinks.File.dll</HintPath>
     </Reference>
-    <Reference Include="SilverSea.Databases">
-      <HintPath>..\Reference\SilverSea.Databases.dll</HintPath>
-    </Reference>
     <Reference Include="SilverSea.Registration, Version=0.0.0.0, Culture=neutral, processorArchitecture=x86">
       <SpecificVersion>False</SpecificVersion>
       <HintPath>..\Reference\SilverSea.Registration.dll</HintPath>
@@ -139,6 +136,33 @@
     <Reference Include="System.Drawing" />
     <Reference Include="System.Windows.Forms" />
     <Reference Include="System.Xml" />
+    <Reference Include="Dapper, Version=2.0.0.0, Culture=neutral, PublicKeyToken=null">
+      <HintPath>..\packages\Dapper.2.1.35\lib\net461\Dapper.dll</HintPath>
+    </Reference>
+    <Reference Include="Npgsql, Version=8.0.8.0, Culture=neutral, PublicKeyToken=5d8b90d52f46fda7">
+      <HintPath>..\packages\Npgsql.8.0.8\lib\netstandard2.0\Npgsql.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Bcl.AsyncInterfaces, Version=8.0.0.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Bcl.AsyncInterfaces.8.0.0\lib\net462\Microsoft.Bcl.AsyncInterfaces.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Bcl.HashCode, Version=1.0.0.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Bcl.HashCode.1.1.1\lib\net461\Microsoft.Bcl.HashCode.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Extensions.DependencyInjection.Abstractions, Version=8.0.0.0, Culture=neutral, PublicKeyToken=adb9793829ddae60, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Extensions.DependencyInjection.Abstractions.8.0.0\lib\net462\Microsoft.Extensions.DependencyInjection.Abstractions.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Extensions.Logging.Abstractions, Version=8.0.0.0, Culture=neutral, PublicKeyToken=adb9793829ddae60, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Extensions.Logging.Abstractions.8.0.0\lib\net462\Microsoft.Extensions.Logging.Abstractions.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Collections.Immutable, Version=8.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Collections.Immutable.8.0.0\lib\net462\System.Collections.Immutable.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Text.Encodings.Web, Version=8.0.0.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Text.Encodings.Web.8.0.0\lib\net462\System.Text.Encodings.Web.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Text.Json, Version=8.0.0.5, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Text.Json.8.0.5\lib\net462\System.Text.Json.dll</HintPath>
+    </Reference>
     <Reference Include="vnConvert">
       <HintPath>..\Reference\vnConvert.dll</HintPath>
     </Reference>
@@ -151,7 +175,30 @@
       <DependentUpon>AnalogClockNew.cs</DependentUpon>
     </Compile>
     <Compile Include="Configuration.cs" />
-    <Compile Include="Connection.cs" />
+    <Compile Include="frmBoIO.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmBoIO.designer.cs">
+      <DependentUpon>frmBoIO.cs</DependentUpon>
+    </Compile>
+    <Compile Include="frmBoIOEdit.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmBoIOEdit.designer.cs">
+      <DependentUpon>frmBoIOEdit.cs</DependentUpon>
+    </Compile>
+    <Compile Include="RowIcons.cs" />
+    <Compile Include="Pg\Db.cs" />
+    <Compile Include="Pg\PgOptions.cs" />
+    <Compile Include="Pg\PgSetup.cs" />
+    <Compile Include="Pg\Migrator.cs" />
+    <Compile Include="IoModuleHub.cs" />
+    <Compile Include="Pg\Crud\EntityMap.cs" />
+    <Compile Include="Pg\Crud\EntityRepository.cs" />
+    <Compile Include="Repository\Entities.cs" />
+    <Compile Include="Repository\Repositories.cs" />
+    <Compile Include="Repository\RepoMap.cs" />
+    <Compile Include="Repository\RbacRepository.cs" />
     <Compile Include="ExtensionMethod.cs" />
     <Compile Include="frmBaoCaoCanhBao.cs">
       <SubType>Form</SubType>
@@ -277,6 +324,15 @@
       <DependentUpon>TuKyThuatControl.cs</DependentUpon>
     </Compile>
     <Compile Include="Win32.cs" />
+    <EmbeddedResource Include="Migrations\V001__io_modules_va_camera.sql">
+      <LogicalName>Migrations.V001__io_modules_va_camera.sql</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\V002__chuyen_du_lieu_tu_cot_cu.sql">
+      <LogicalName>Migrations.V002__chuyen_du_lieu_tu_cot_cu.sql</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\V003__danh_dau_cot_cu_deprecated.sql">
+      <LogicalName>Migrations.V003__danh_dau_cot_cu_deprecated.sql</LogicalName>
+    </EmbeddedResource>
     <EmbeddedResource Include="AnalogClockNew.resx">
       <DependentUpon>AnalogClockNew.cs</DependentUpon>
     </EmbeddedResource>

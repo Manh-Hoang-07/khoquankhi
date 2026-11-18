@@ -6,7 +6,6 @@ using System.Drawing;
 using System.Linq;
 using System.Text;
 using System.Windows.Forms;
-using SilverSea.Databases;
 using log4net;
 using log4net.Config;
 using log4net.Core;
@@ -36,13 +35,14 @@ namespace STM_CanhBao
             configs.LoadAppSettingFile();
             configs.LoadDatabaseConfigFile();
 
-            configs.connectionDD.ServerName = MainForm.configs.databaseServerName;
-            configs.connectionDD.DatabaseName = MainForm.configs.databaseName;
-            configs.connectionDD.Authentication = MainForm.configs.databaseAuthentication;
-            configs.connectionDD.UserName = MainForm.configs.databaseUserName;
-            configs.connectionDD.Password = MainForm.configs.databasePassword;
-            configs.connectionDD.EnableMARS = true;
-            configs.connectionDD.Open();
+            // kiểm tra kết nối PostgreSQL và version CSDL. Phần mềm KHÔNG tự nâng cấp CSDL:
+            // chạy "STM_CanhBao.exe --migrate" hoặc các script trong thư mục Migrations để nâng cấp.
+            if (configs.OpenDatabase())
+            {
+                string loiVersion = configs.CheckSchemaVersion();
+                if (loiVersion != null)
+                    MessageBox.Show(loiVersion + Environment.NewLine + Environment.NewLine + "CSDL cần được nâng cấp trước khi dùng đủ chức năng. Chạy \"" + System.IO.Path.GetFileName(Application.ExecutablePath) + " --migrate\" (bằng tài khoản PostgreSQL có quyền tạo bảng) hoặc nhờ quản trị viên chạy các script trong thư mục Migrations.", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+            }
                      
             if (configs.isPhanMemServer)
             {
@@ -283,12 +283,11 @@ namespace STM_CanhBao
                 BackgroundWorker worker = sender as BackgroundWorker;
                 if (!worker.CancellationPending)
                 {
-                    if (!configs.IsRLDatabaseConnected())
+                    if (!configs.IsDatabaseConnected())
                     {
                         countKetNoiLaiDatabase++;
-                        configs.CloseRLDatabaseConnection();
-                        // kết nối lại
-                        configs.OpenRLDatabaseConnection();
+                        // kết nối lại (kết nối lấy từ pool theo từng lệnh nên chỉ cần kiểm tra lại)
+                        configs.OpenDatabase();
                     }
                 }
             }
@@ -365,14 +364,32 @@ namespace STM_CanhBao
             frm.ShowDialog();
             if (frm.isCoThayDoi)
             {
-                flpTrafficeBox.Controls.Clear();
-                configs.LoadTuKyThuat();
-                for (int i = 0; i < configs.tuKyThuats.Count; i++)
-                {
-                    TuKyThuatControl tukythuat = new TuKyThuatControl();
-                    tukythuat.TuKyThuatObject = configs.tuKyThuats[i];
-                    flpTrafficeBox.Controls.Add(tukythuat);
-                }
+                ReloadTuKyThuatControls();
+            }
+        }
+
+        private void miBoIO_Click(object sender, EventArgs e)
+        {
+            frmBoIO frm = new frmBoIO();
+            frm.ShowDialog();
+            if (frm.isCoThayDoi)
+            {
+                ReloadTuKyThuatControls();
+            }
+        }
+
+        // Nạp lại bộ IO + tủ kỹ thuật từ CSDL rồi vẽ lại các ô tủ (giải phóng ô cũ để dừng timer của chúng)
+        private void ReloadTuKyThuatControls()
+        {
+            foreach (Control c in flpTrafficeBox.Controls.Cast<Control>().ToList())
+                c.Dispose();
+            flpTrafficeBox.Controls.Clear();
+            configs.LoadTuKyThuat();
+            for (int i = 0; i < configs.tuKyThuats.Count; i++)
+            {
+                TuKyThuatControl tukythuat = new TuKyThuatControl();
+                tukythuat.TuKyThuatObject = configs.tuKyThuats[i];
+                flpTrafficeBox.Controls.Add(tukythuat);
             }
         }
 
@@ -406,9 +423,7 @@ namespace STM_CanhBao
                 if (configs.isDaySuKienLenMQTT)
                     configs.mqtt_publisher_WebBaoCao.Stop();
 
-                // Ngắt kết nối đến CSDL
-                if (configs.connectionDD != null)
-                    configs.connectionDD.Close();
+                configs.ioHub.Stop();   // dừng các luồng đọc bộ IO
 
                 Configuration.logger.Information("Stop Application");
             }

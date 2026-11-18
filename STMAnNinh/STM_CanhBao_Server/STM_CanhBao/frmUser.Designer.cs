@@ -30,6 +30,8 @@
         {
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(frmUser));
             this.lblTieuDe = new System.Windows.Forms.Label();
+            this.cbxVaiTro = new System.Windows.Forms.ComboBox();
+            this.lblVaiTro = new System.Windows.Forms.Label();
             this.chkQuanLyNguoiDung = new System.Windows.Forms.CheckBox();
             this.chkCauHinhHeThong = new System.Windows.Forms.CheckBox();
             this.btnCancel = new System.Windows.Forms.Button();
@@ -66,7 +68,7 @@
             this.chkQuanLyNguoiDung.AutoSize = true;
             this.chkQuanLyNguoiDung.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.chkQuanLyNguoiDung.ImeMode = System.Windows.Forms.ImeMode.NoControl;
-            this.chkQuanLyNguoiDung.Location = new System.Drawing.Point(158, 160);
+            this.chkQuanLyNguoiDung.Location = new System.Drawing.Point(158, 196);
             this.chkQuanLyNguoiDung.Name = "chkQuanLyNguoiDung";
             this.chkQuanLyNguoiDung.Size = new System.Drawing.Size(137, 20);
             this.chkQuanLyNguoiDung.TabIndex = 14;
@@ -78,7 +80,7 @@
             this.chkCauHinhHeThong.AutoSize = true;
             this.chkCauHinhHeThong.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.chkCauHinhHeThong.ImeMode = System.Windows.Forms.ImeMode.NoControl;
-            this.chkCauHinhHeThong.Location = new System.Drawing.Point(158, 186);
+            this.chkCauHinhHeThong.Location = new System.Drawing.Point(158, 222);
             this.chkCauHinhHeThong.Name = "chkCauHinhHeThong";
             this.chkCauHinhHeThong.Size = new System.Drawing.Size(128, 20);
             this.chkCauHinhHeThong.TabIndex = 15;
@@ -92,7 +94,7 @@
             this.btnCancel.Image = ((System.Drawing.Image)(resources.GetObject("btnCancel.Image")));
             this.btnCancel.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
             this.btnCancel.ImeMode = System.Windows.Forms.ImeMode.NoControl;
-            this.btnCancel.Location = new System.Drawing.Point(397, 248);
+            this.btnCancel.Location = new System.Drawing.Point(397, 284);
             this.btnCancel.Margin = new System.Windows.Forms.Padding(4);
             this.btnCancel.Name = "btnCancel";
             this.btnCancel.Size = new System.Drawing.Size(90, 33);
@@ -107,7 +109,7 @@
             this.btnOK.Image = ((System.Drawing.Image)(resources.GetObject("btnOK.Image")));
             this.btnOK.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
             this.btnOK.ImeMode = System.Windows.Forms.ImeMode.NoControl;
-            this.btnOK.Location = new System.Drawing.Point(299, 248);
+            this.btnOK.Location = new System.Drawing.Point(299, 284);
             this.btnOK.Margin = new System.Windows.Forms.Padding(4);
             this.btnOK.Name = "btnOK";
             this.btnOK.Size = new System.Drawing.Size(90, 33);
@@ -119,6 +121,8 @@
             // panel2
             // 
             this.panel2.BackColor = System.Drawing.Color.White;
+            this.panel2.Controls.Add(this.cbxVaiTro);
+            this.panel2.Controls.Add(this.lblVaiTro);
             this.panel2.Controls.Add(this.chkXemBaoCao);
             this.panel2.Controls.Add(this.chkQuanLyNguoiDung);
             this.panel2.Controls.Add(this.chkCauHinhHeThong);
@@ -134,7 +138,7 @@
             this.panel2.Controls.Add(this.label5);
             this.panel2.Location = new System.Drawing.Point(3, 40);
             this.panel2.Name = "panel2";
-            this.panel2.Size = new System.Drawing.Size(503, 299);
+            this.panel2.Size = new System.Drawing.Size(503, 335);
             this.panel2.TabIndex = 133;
             // 
             // label1
@@ -226,12 +230,32 @@
             this.label5.TabIndex = 8;
             this.label5.Text = "Ghi chú";
             // 
+            // lblVaiTro
+            // 
+            this.lblVaiTro.AutoSize = true;
+            this.lblVaiTro.ImeMode = System.Windows.Forms.ImeMode.NoControl;
+            this.lblVaiTro.Location = new System.Drawing.Point(19, 163);
+            this.lblVaiTro.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            this.lblVaiTro.Name = "lblVaiTro";
+            this.lblVaiTro.Size = new System.Drawing.Size(47, 16);
+            this.lblVaiTro.TabIndex = 18;
+            this.lblVaiTro.Text = "Vai trò";
+            // 
+            // cbxVaiTro
+            // 
+            this.cbxVaiTro.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+            this.cbxVaiTro.FormattingEnabled = true;
+            this.cbxVaiTro.Location = new System.Drawing.Point(158, 160);
+            this.cbxVaiTro.Name = "cbxVaiTro";
+            this.cbxVaiTro.Size = new System.Drawing.Size(329, 24);
+            this.cbxVaiTro.TabIndex = 19;
+            this.cbxVaiTro.SelectedIndexChanged += new System.EventHandler(this.cbxVaiTro_SelectedIndexChanged);
             // chkXemBaoCao
             // 
             this.chkXemBaoCao.AutoSize = true;
             this.chkXemBaoCao.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.chkXemBaoCao.ImeMode = System.Windows.Forms.ImeMode.NoControl;
-            this.chkXemBaoCao.Location = new System.Drawing.Point(158, 212);
+            this.chkXemBaoCao.Location = new System.Drawing.Point(158, 248);
             this.chkXemBaoCao.Name = "chkXemBaoCao";
             this.chkXemBaoCao.Size = new System.Drawing.Size(103, 20);
             this.chkXemBaoCao.TabIndex = 17;
@@ -242,7 +266,7 @@
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(509, 341);
+            this.ClientSize = new System.Drawing.Size(509, 377);
             this.Controls.Add(this.lblTieuDe);
             this.Controls.Add(this.panel2);
             this.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F);
@@ -260,6 +284,8 @@
         #endregion
 
         private System.Windows.Forms.Label lblTieuDe;
+        private System.Windows.Forms.ComboBox cbxVaiTro;
+        private System.Windows.Forms.Label lblVaiTro;
         private System.Windows.Forms.CheckBox chkQuanLyNguoiDung;
         private System.Windows.Forms.CheckBox chkCauHinhHeThong;
         private System.Windows.Forms.Button btnCancel;

@@ -9,7 +9,6 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 using SilverSea.Untilities;
-using SilverSea.Databases;
 using log4net;
 using log4net.Config;
 using log4net.Core;
@@ -139,22 +138,22 @@ namespace STM_CanhBao
                     for (int i = 0; i < allTuKyThuatData.Count; i++)
                     {
                         DataRow dtr = allTuKyThuatData[i];
-                        bool CanhBaoBaoDong = Convert.ToBoolean(dtr["CanhBaoBoBaoDong"].ToString());
+                        bool CanhBaoBaoDong = Convert.ToBoolean(dtr["is_alarm_unit_alert"].ToString());
                         string CanhBaoBaoDongString = CanhBaoBaoDong ? "Lỗi nguồn" : "";
-                        bool CanhBaoIP = Convert.ToBoolean(dtr["CanhBaoIP"].ToString());
+                        bool CanhBaoIP = Convert.ToBoolean(dtr["is_ip_alert"].ToString());
                         string CanhBaoIPString = CanhBaoIP ? "Lỗi IP" : "";
-                        int matu = Convert.ToInt16(dtr["MaTu"].ToString());
+                        int matu = Convert.ToInt16(dtr["cabinet_code"].ToString());
                         string tenTuKyThuat = "Tủ kỹ thuật " + matu.ToString();
                         
                         sw.WriteLine(string.Format("{0}\t{1}\t{2}\t{3}\t{4}\t{5}\t{6}\t{7}",
                             (i + 1).ToString(),
-                            Convert.ToDateTime(dtr["NgayGio"].ToString()).ToString("dd/MM/yyyy HH:mm:ss"),
+                            Convert.ToDateTime(dtr["alert_time"].ToString()).ToString("dd/MM/yyyy HH:mm:ss"),
                             tenTuKyThuat,
-                            dtr["ViTri"].ToString(),
+                            dtr["location"].ToString(),
                             CanhBaoBaoDongString,
-                            dtr["GiaiThichCBBaoDong"].ToString(),
+                            dtr["alarm_unit_alert_reason"].ToString(),
                             CanhBaoIPString,
-                            dtr["GiaiThichCBIP"].ToString()));
+                            dtr["ip_alert_reason"].ToString()));
                     }
                     sw.WriteLine();
                 }
@@ -168,22 +167,22 @@ namespace STM_CanhBao
                     for (int i = 0; i < allMayTinhData.Count; i++)
                     {
                         DataRow dtr = allMayTinhData[i];
-                        bool CanhBaoPhanCung = Convert.ToBoolean(dtr["CanhBaoPhanCung"].ToString());
+                        bool CanhBaoPhanCung = Convert.ToBoolean(dtr["is_hardware_alert"].ToString());
                         string CanhBaoPhanCungString = CanhBaoPhanCung ? "Cảnh báo phần cứng" : "";
-                        bool CanhBaoPhanMem = Convert.ToBoolean(dtr["CanhBaoPhanMem"].ToString());
+                        bool CanhBaoPhanMem = Convert.ToBoolean(dtr["is_software_alert"].ToString());
                         string CanhBaoPhanMemString = CanhBaoPhanMem ? "Cảnh báo phần mềm" : "";
-                        int maSo = Convert.ToInt16(dtr["MaSo"].ToString());
+                        int maSo = Convert.ToInt16(dtr["computer_code"].ToString());
                         string maSoString = "Máy tính " + maSo.ToString();
                         
                         sw.WriteLine(string.Format("{0}\t{1}\t{2}\t{3}\t{4}\t{5}\t{6}\t{7}",
                             (i + 1).ToString(),
-                            Convert.ToDateTime(dtr["NgayGio"].ToString()).ToString("dd/MM/yyyy HH:mm:ss"),
+                            Convert.ToDateTime(dtr["alert_time"].ToString()).ToString("dd/MM/yyyy HH:mm:ss"),
                             maSoString,
-                            dtr["TenMayTinh"].ToString(),
+                            dtr["computer_name"].ToString(),
                             CanhBaoPhanCungString,
-                            dtr["GiaiThichCBPhanCung"].ToString(),
+                            dtr["hardware_alert_reason"].ToString(),
                             CanhBaoPhanMemString,
-                            dtr["GiaiThichCBPhanMem"].ToString()));
+                            dtr["software_alert_reason"].ToString()));
                     }
                 }
             }
@@ -456,21 +455,16 @@ namespace STM_CanhBao
             {
                 try
                 {
-                    string getTableFromSQL = "select * from tblCanhBaoTu where NgayGio >= '" + dateFrom + "' and NgayGio <= '" + dateTo + "'";
+                    long? cabinetId = null;
                     if (selectedTuKyThuatIndex > 0)
                     {
                         TuKyThuatObject tuKyThuat = MainForm.configs.tuKyThuats.GetTuKyThuatByViTri(selectedTuKyThuatText);
                         if (tuKyThuat != null)
-                            getTableFromSQL += " and IDTuKyThuat = " + tuKyThuat.ID;
+                            cabinetId = tuKyThuat.ID;
                     }
 
-                    // Apply ordering
-                    if (selectedOrderIndex == 1) // Order by TuKyThuat
-                        getTableFromSQL += " order by MaTu, NgayGio";
-                    else // Order by time
-                        getTableFromSQL += " order by NgayGio";
-
-                    DataTable dtTable = MainForm.configs.connectionDD.GetTable(getTableFromSQL);
+                    // selectedOrderIndex == 1: sắp theo tủ kỹ thuật, ngược lại theo thời gian
+                    DataTable dtTable = MainForm.configs.Repo.CabinetAlerts.Search(dateFrom, dateTo, cabinetId, selectedOrderIndex == 1);
                     
                     this.Invoke((MethodInvoker)delegate
                     {
@@ -540,29 +534,29 @@ namespace STM_CanhBao
                 {
                     DataRow dtr = allTuKyThuatData[i];
 
-                    bool CanhBaoBaoDong = Convert.ToBoolean(dtr["CanhBaoBoBaoDong"].ToString());
+                    bool CanhBaoBaoDong = Convert.ToBoolean(dtr["is_alarm_unit_alert"].ToString());
                     string CanhBaoBaoDongString = "";
                     if (CanhBaoBaoDong)
                         CanhBaoBaoDongString = "Lỗi nguồn";
 
-                    bool CanhBaoIP = Convert.ToBoolean(dtr["CanhBaoIP"].ToString());
+                    bool CanhBaoIP = Convert.ToBoolean(dtr["is_ip_alert"].ToString());
                     string CanhBaoIPString = "";
                     if (CanhBaoIP)
                         CanhBaoIPString = "Lỗi IP";
 
-                    int matu = Convert.ToInt16(dtr["MaTu"].ToString());
+                    int matu = Convert.ToInt16(dtr["cabinet_code"].ToString());
                     string tenTuKyThuat = "Tủ kỹ thuật " + matu.ToString();
                     int num = i + 1; // Số thứ tự từ đầu danh sách
                     
                     rowsToAdd.Add(new object[] {
                         num.ToString(), 
-                        Convert.ToDateTime(dtr["NgayGio"].ToString()).ToString("dd/MM/yyyy HH:mm:ss"), 
+                        Convert.ToDateTime(dtr["alert_time"].ToString()).ToString("dd/MM/yyyy HH:mm:ss"), 
                         tenTuKyThuat, 
-                        dtr["ViTri"].ToString(), 
+                        dtr["location"].ToString(), 
                         CanhBaoBaoDongString, 
-                        dtr["GiaiThichCBBaoDong"].ToString(), 
+                        dtr["alarm_unit_alert_reason"].ToString(), 
                         CanhBaoIPString, 
-                        dtr["GiaiThichCBIP"].ToString()
+                        dtr["ip_alert_reason"].ToString()
                     });
 
                     if ((i - startIndex) % 2 == 0)
@@ -630,21 +624,16 @@ namespace STM_CanhBao
             {
                 try
                 {
-                    string getTableFromSQL = "select * from tblCanhBaoMayTinh where NgayGio >= '" + dateFrom + "' and NgayGio <= '" + dateTo + "'";
+                    int? computerCode = null;
                     if (selectedMayTinhIndex > 0)
                     {
                         MayTinhObject mayTinhGiamSat = MainForm.configs.mayTinhs.GetMayTinhByTenMayTinh(selectedMayTinhText);
                         if (mayTinhGiamSat != null)
-                            getTableFromSQL += " and MaSo = " + mayTinhGiamSat.MaSo;
+                            computerCode = mayTinhGiamSat.MaSo;
                     }
 
-                    // Apply ordering
-                    if (selectedOrderIndex == 1) // Order by MayTinh
-                        getTableFromSQL += " order by MaSo, NgayGio";
-                    else // Order by time
-                        getTableFromSQL += " order by NgayGio";
-
-                    DataTable dtTable = MainForm.configs.connectionDD.GetTable(getTableFromSQL);
+                    // selectedOrderIndex == 1: sắp theo máy tính, ngược lại theo thời gian
+                    DataTable dtTable = MainForm.configs.Repo.ComputerAlerts.Search(dateFrom, dateTo, computerCode, selectedOrderIndex == 1);
                     
                     this.Invoke((MethodInvoker)delegate
                     {
@@ -714,29 +703,29 @@ namespace STM_CanhBao
                 {
                     DataRow dtr = allMayTinhData[i];
 
-                    bool CanhBaoPhanCung = Convert.ToBoolean(dtr["CanhBaoPhanCung"].ToString());
+                    bool CanhBaoPhanCung = Convert.ToBoolean(dtr["is_hardware_alert"].ToString());
                     string CanhBaoPhanCungString = "";
                     if (CanhBaoPhanCung)
                         CanhBaoPhanCungString = "Cảnh báo phần cứng";
 
-                    bool CanhBaoPhanMem = Convert.ToBoolean(dtr["CanhBaoPhanMem"].ToString());
+                    bool CanhBaoPhanMem = Convert.ToBoolean(dtr["is_software_alert"].ToString());
                     string CanhBaoPhanMemString = "";
                     if (CanhBaoPhanMem)
                         CanhBaoPhanMemString = "Cảnh báo phần mềm";
 
-                    int maSo = Convert.ToInt16(dtr["MaSo"].ToString());
+                    int maSo = Convert.ToInt16(dtr["computer_code"].ToString());
                     string maSoString = "Máy tính " + maSo.ToString();
                     int num = i + 1; // Số thứ tự từ đầu danh sách
                     
                     rowsToAdd.Add(new object[] {
                         num.ToString(), 
-                        Convert.ToDateTime(dtr["NgayGio"].ToString()).ToString("dd/MM/yyyy HH:mm:ss"), 
+                        Convert.ToDateTime(dtr["alert_time"].ToString()).ToString("dd/MM/yyyy HH:mm:ss"), 
                         maSoString, 
-                        dtr["TenMayTinh"].ToString(), 
+                        dtr["computer_name"].ToString(), 
                         CanhBaoPhanCungString, 
-                        dtr["GiaiThichCBPhanCung"].ToString(), 
+                        dtr["hardware_alert_reason"].ToString(), 
                         CanhBaoPhanMemString, 
-                        dtr["GiaiThichCBPhanMem"].ToString()
+                        dtr["software_alert_reason"].ToString()
                     });
 
                     if ((i - startIndex) % 2 == 0)

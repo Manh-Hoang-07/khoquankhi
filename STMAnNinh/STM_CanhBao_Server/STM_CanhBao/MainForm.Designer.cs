@@ -69,6 +69,7 @@
             this.toolStripSeparator1 = new System.Windows.Forms.ToolStripSeparator();
             this.miExit = new System.Windows.Forms.ToolStripMenuItem();
             this.miKhaiBao = new System.Windows.Forms.ToolStripMenuItem();
+            this.miBoIO = new System.Windows.Forms.ToolStripMenuItem();
             this.miTuKyThuat = new System.Windows.Forms.ToolStripMenuItem();
             this.miMayTinhCanGiamSat = new System.Windows.Forms.ToolStripMenuItem();
             this.msReport = new System.Windows.Forms.ToolStripMenuItem();
@@ -477,6 +478,7 @@
             // miKhaiBao
             // 
             this.miKhaiBao.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] {
+            this.miBoIO,
             this.miTuKyThuat,
             this.miMayTinhCanGiamSat});
             this.miKhaiBao.Enabled = false;
@@ -484,6 +486,13 @@
             this.miKhaiBao.Size = new System.Drawing.Size(72, 20);
             this.miKhaiBao.Text = "Khai báo";
             this.miKhaiBao.Click += new System.EventHandler(this.miTuKyThuat_Click);
+            // 
+            // miBoIO
+            // 
+            this.miBoIO.Name = "miBoIO";
+            this.miBoIO.Size = new System.Drawing.Size(202, 22);
+            this.miBoIO.Text = "Bộ IO";
+            this.miBoIO.Click += new System.EventHandler(this.miBoIO_Click);
             // 
             // miTuKyThuat
             // 
@@ -636,6 +645,7 @@
         private System.Windows.Forms.FlowLayoutPanel flpTrafficeBox;
         private System.Windows.Forms.ToolStripStatusLabel tsUserName;
         private System.Windows.Forms.FlowLayoutPanel flpMayTinhBox;
+        private System.Windows.Forms.ToolStripMenuItem miBoIO;
         private System.Windows.Forms.ToolStripMenuItem miTuKyThuat;
         private System.Windows.Forms.ToolStripMenuItem miMayTinhCanGiamSat;
         private System.Windows.Forms.ToolStripMenuItem miOption;

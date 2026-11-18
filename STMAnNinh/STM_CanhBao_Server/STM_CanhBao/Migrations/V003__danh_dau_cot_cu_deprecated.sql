@@ -1,0 +1,26 @@
+-- Đánh dấu các cột cố định cũ là deprecated (chưa xóa: các phần mềm khác dùng chung DB có thể còn đọc). Xóa ở version sau.
+COMMENT ON COLUMN tbl_technical_cabinets.alarm_unit1_name IS 'DEPRECATED (V003): dùng tbl_cabinet_alarm_points';
+COMMENT ON COLUMN tbl_technical_cabinets.alarm_unit1_input_io IS 'DEPRECATED (V003): dùng tbl_cabinet_alarm_points';
+COMMENT ON COLUMN tbl_technical_cabinets.camera1_ip IS 'DEPRECATED (V003): dùng tbl_cabinet_cameras';
+COMMENT ON COLUMN tbl_technical_cabinets.camera1_name IS 'DEPRECATED (V003): dùng tbl_cabinet_cameras';
+COMMENT ON COLUMN tbl_technical_cabinets.alarm_unit2_name IS 'DEPRECATED (V003): dùng tbl_cabinet_alarm_points';
+COMMENT ON COLUMN tbl_technical_cabinets.alarm_unit2_input_io IS 'DEPRECATED (V003): dùng tbl_cabinet_alarm_points';
+COMMENT ON COLUMN tbl_technical_cabinets.camera2_ip IS 'DEPRECATED (V003): dùng tbl_cabinet_cameras';
+COMMENT ON COLUMN tbl_technical_cabinets.camera2_name IS 'DEPRECATED (V003): dùng tbl_cabinet_cameras';
+COMMENT ON COLUMN tbl_technical_cabinets.alarm_unit3_name IS 'DEPRECATED (V003): dùng tbl_cabinet_alarm_points';
+COMMENT ON COLUMN tbl_technical_cabinets.alarm_unit3_input_io IS 'DEPRECATED (V003): dùng tbl_cabinet_alarm_points';
+COMMENT ON COLUMN tbl_technical_cabinets.camera3_ip IS 'DEPRECATED (V003): dùng tbl_cabinet_cameras';
+COMMENT ON COLUMN tbl_technical_cabinets.camera3_name IS 'DEPRECATED (V003): dùng tbl_cabinet_cameras';
+COMMENT ON COLUMN tbl_technical_cabinets.alarm_unit4_name IS 'DEPRECATED (V003): dùng tbl_cabinet_alarm_points';
+COMMENT ON COLUMN tbl_technical_cabinets.alarm_unit4_input_io IS 'DEPRECATED (V003): dùng tbl_cabinet_alarm_points';
+COMMENT ON COLUMN tbl_technical_cabinets.camera4_ip IS 'DEPRECATED (V003): dùng tbl_cabinet_cameras';
+COMMENT ON COLUMN tbl_technical_cabinets.camera4_name IS 'DEPRECATED (V003): dùng tbl_cabinet_cameras';
+COMMENT ON COLUMN tbl_technical_cabinets.alarm_unit5_name IS 'DEPRECATED (V003): dùng tbl_cabinet_alarm_points';
+COMMENT ON COLUMN tbl_technical_cabinets.alarm_unit5_input_io IS 'DEPRECATED (V003): dùng tbl_cabinet_alarm_points';
+COMMENT ON COLUMN tbl_technical_cabinets.camera5_ip IS 'DEPRECATED (V003): dùng tbl_cabinet_cameras';
+COMMENT ON COLUMN tbl_technical_cabinets.camera5_name IS 'DEPRECATED (V003): dùng tbl_cabinet_cameras';
+COMMENT ON COLUMN tbl_technical_cabinets.alarm_unit6_name IS 'DEPRECATED (V003): dùng tbl_cabinet_alarm_points';
+COMMENT ON COLUMN tbl_technical_cabinets.alarm_unit6_input_io IS 'DEPRECATED (V003): dùng tbl_cabinet_alarm_points';
+COMMENT ON COLUMN tbl_technical_cabinets.camera6_ip IS 'DEPRECATED (V003): dùng tbl_cabinet_cameras';
+COMMENT ON COLUMN tbl_technical_cabinets.camera6_name IS 'DEPRECATED (V003): dùng tbl_cabinet_cameras';
+COMMENT ON COLUMN tbl_technical_cabinets.io_adam_ip IS 'DEPRECATED (V003): dùng tbl_io_modules';

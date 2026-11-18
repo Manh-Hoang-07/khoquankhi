@@ -14,10 +14,44 @@ namespace STM_CanhBao
     {
         private User currentUser = null;
         private bool isEditMode = false;
+        private List<RoleRecord> roles = new List<RoleRecord>();
 
         public frmUser()
         {
             InitializeComponent();
+            LoadRoles();
+        }
+
+        // Vai trò lấy từ CSDL; người dùng có đúng 1 vai trò, quyền đi theo vai trò (ba ô dưới chỉ hiển thị quyền của vai trò đang chọn)
+        private void LoadRoles()
+        {
+            chkQuanLyNguoiDung.Enabled = chkCauHinhHeThong.Enabled = chkXemBaoCao.Enabled = false;
+            try
+            {
+                roles = MainForm.configs.Repo.Rbac.GetRoles();
+            }
+            catch (Exception ex)
+            {
+                Configuration.logger.Error(ex.ToString());
+                roles = new List<RoleRecord>();
+            }
+            cbxVaiTro.Items.Clear();
+            foreach (RoleRecord r in roles)
+                cbxVaiTro.Items.Add(r.Name);
+        }
+
+        private RoleRecord SelectedRole
+        {
+            get { return cbxVaiTro.SelectedIndex >= 0 && cbxVaiTro.SelectedIndex < roles.Count ? roles[cbxVaiTro.SelectedIndex] : null; }
+        }
+
+        private void cbxVaiTro_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            RoleRecord role = SelectedRole;
+            chkQuanLyNguoiDung.Checked = role != null && role.Permissions.Contains("user.manage");
+            chkCauHinhHeThong.Checked = role != null && role.Permissions.Contains("system.manage");
+            chkXemBaoCao.Checked = role != null && role.Permissions.Contains("log_report.view");
+            ValidateInputs();
         }
 
         public frmUser(User user) : this()
@@ -35,9 +69,7 @@ namespace STM_CanhBao
                 txtLogin.Text = currentUser.Login;
                 txtPassword.Text = currentUser.Password;
                 txtDescription.Text = currentUser.Description;
-                chkQuanLyNguoiDung.Checked = currentUser.QuanLyNguoiDung;
-                chkCauHinhHeThong.Checked = currentUser.CauHinhHeThong;
-                chkXemBaoCao.Checked = currentUser.BaoCaoLog;
+                cbxVaiTro.SelectedIndex = roles.FindIndex(r => r.Id == currentUser.IdNhomUser);   // cập nhật luôn 3 ô quyền
                 
                 // Disable login edit when editing
                 txtLogin.Enabled = false;
@@ -63,7 +95,8 @@ namespace STM_CanhBao
         {
             bool isValid = !string.IsNullOrWhiteSpace(txtName.Text) &&
                           !string.IsNullOrWhiteSpace(txtLogin.Text) &&
-                          !string.IsNullOrWhiteSpace(txtPassword.Text);
+                          !string.IsNullOrWhiteSpace(txtPassword.Text) &&
+                          cbxVaiTro.SelectedIndex >= 0;
             
             btnOK.Enabled = isValid;
         }
@@ -94,6 +127,13 @@ namespace STM_CanhBao
                     return;
                 }
 
+                if (SelectedRole == null)
+                {
+                    MessageBox.Show("Vui lòng chọn vai trò!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    cbxVaiTro.Focus();
+                    return;
+                }
+
                 // Check duplicate login when adding new user
                 if (!isEditMode)
                 {
@@ -116,6 +156,8 @@ namespace STM_CanhBao
                 user.Login = txtLogin.Text.Trim();
                 user.Password = txtPassword.Text;
                 user.Description = txtDescription.Text.Trim();
+                RoleRecord role = SelectedRole;
+                user.IdNhomUser = role.Id;
                 user.QuanLyNguoiDung = chkQuanLyNguoiDung.Checked;
                 user.CauHinhHeThong = chkCauHinhHeThong.Checked;
                 user.BaoCaoLog = chkXemBaoCao.Checked;

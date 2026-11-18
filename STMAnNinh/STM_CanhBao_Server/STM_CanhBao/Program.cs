@@ -5,7 +5,6 @@ using System.Windows.Forms;
 using System.Threading;
 using SilverSea.Registration;
 using SilverSea.Untilities;
-using SilverSea.Databases;
 
 namespace STM_CanhBao
 {
@@ -15,8 +14,15 @@ namespace STM_CanhBao
         /// The main entry point for the application.
         /// </summary>
         [STAThread]
-        static void Main()
+        static void Main(string[] args)
         {
+            // "STM_CanhBao.exe --migrate": chỉ nâng cấp CSDL theo version rồi thoát (phần mềm không tự nâng cấp khi khởi động)
+            if (args != null && args.Any(a => string.Equals(a, "--migrate", StringComparison.OrdinalIgnoreCase)))
+            {
+                ChayMigrate();
+                return;
+            }
+
             Application.EnableVisualStyles();
             Application.ThreadException += new System.Threading.ThreadExceptionEventHandler(Application_ThreadException);
             // Set the unhandled exception mode to force all Windows Forms errors to go through our handler.
@@ -61,6 +67,23 @@ namespace STM_CanhBao
                 }
             }
         }
+        static void ChayMigrate()
+        {
+            Application.EnableVisualStyles();
+            CryptorEngine.SetKey("STM - 2011 - 1");   // để đọc được mật khẩu mã hóa trong database.config
+            Configuration cfg = MainForm.configs;
+            cfg.LoadDatabaseConfigFile();
+            string ketQua;
+            if (!cfg.OpenDatabase())
+                ketQua = "Không kết nối được CSDL: " + cfg.lastDbError;
+            else
+            {
+                string loi = cfg.MigrateDatabase();
+                ketQua = loi == null ? "CSDL đã ở version " + cfg.GetSchemaVersion() + "." : "Nâng cấp CSDL thất bại:" + Environment.NewLine + loi;
+            }
+            MessageBox.Show(ketQua, "Nâng cấp CSDL", MessageBoxButtons.OK, MessageBoxIcon.Information);
+        }
+
         static void CurrentDomain_UnhandledException(object sender, UnhandledExceptionEventArgs e)
         {
             try

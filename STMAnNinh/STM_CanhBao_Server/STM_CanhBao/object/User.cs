@@ -13,7 +13,7 @@ namespace STM_CanhBao
             Name = "";
             Login = "";
             Password = "";
-            IdNhomUser = 0;
+            IdNhomUser = -1;
             Description = "";
             QuanLyNguoiDung = false;
             CauHinhHeThong = false;
@@ -30,7 +30,10 @@ namespace STM_CanhBao
         public string Name { get; set; }
         public string Login { get; set; }
         public string Password { get; set; }
+        /// <summary>Id vai trò của người dùng (-1 nếu chưa có).</summary>
         public int IdNhomUser { get; set; }
+        /// <summary>Vai trò hệ thống (không cho xóa người dùng thuộc vai trò này).</summary>
+        public bool IsSystemRole { get; set; }
         public string Description { get; set; }
         public bool QuanLyNguoiDung { get; set; }
         public bool CauHinhHeThong { get; set; }
