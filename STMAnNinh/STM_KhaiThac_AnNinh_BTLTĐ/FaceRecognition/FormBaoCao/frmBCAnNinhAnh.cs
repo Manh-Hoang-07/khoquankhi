@@ -134,7 +134,7 @@ namespace STM_KhaiThac_AnNinh
         bool xacNhanXoa = false;
         string tencamtimkiem = "";
         int indexChonSapXep = 0;
-        string commandStringDK = "";
+        List<EventCond> commandStringDK = new List<EventCond>();
 
         private class TongHopTimKiemCBAnNinh
         {
@@ -184,11 +184,11 @@ namespace STM_KhaiThac_AnNinh
                 //const int BAOCAO_DAMDONG = 0;
                 //const int BAOCAO_VUNGCAM = 1;
 
-                commandStringDK = "";
+                commandStringDK = new List<EventCond>();
 
                 if (cbxCamera.SelectedIndex > 0)//không phải tất cả
                 {
-                    commandStringDK += " and ViTri = N'" + cbxCamera.Text + "'";
+                    commandStringDK.Add(new EventCond("ViTri", "=", cbxCamera.Text));
                 }
 
                 dsTongHopCBAnNinh.Clear();
@@ -296,41 +296,35 @@ namespace STM_KhaiThac_AnNinh
                     {
                         for (int j = 0; j < listDateTimeTimKiems.Count; j++)
                         {
-                            string bangDatabase = "tblEvent_" + listDateTimeTimKiems[j].dateTimeFrom.ToString("yyyy_MM");
+                            string bangDatabase = EventTables.Face;
                             string loiCanhBao = "";
                             if (loaiBaoCaoAnh == BAOCAO_DAMDONG)
                             {
                                 loiCanhBao = StaticPool.language != "en-US" ? "Đám đông" : "CROWD";
-                                bangDatabase = "tblEventDamDong_" + listDateTimeTimKiems[j].dateTimeFrom.ToString("yyyy_MM");
+                                bangDatabase = EventTables.Crowd;
                             }
                             else if (loaiBaoCaoAnh == BAOCAO_VUNGCAM)
                             {
                                 loiCanhBao = StaticPool.language != "en-US" ? "VÙNG CẤM" : "PROHIBITED ZONE";
-                                bangDatabase = "tblEventVungCam_" + listDateTimeTimKiems[j].dateTimeFrom.ToString("yyyy_MM");
+                                bangDatabase = EventTables.RestrictedArea;
                             }
                             else if (loaiBaoCaoAnh == BAOCAO_KHOICHAY)
                             {
                                 loiCanhBao = StaticPool.language != "en-US" ? "KHÓI CHÁY" : "FIRE SMOKE";
-                                bangDatabase = "tblEventKhoiChay_" + listDateTimeTimKiems[j].dateTimeFrom.ToString("yyyy_MM");
+                                bangDatabase = EventTables.FireSmoke;
                             }
                             else if (loaiBaoCaoAnh == BAOCAO_DANHNHAU)
                             {
                                 loiCanhBao = StaticPool.language != "en-US" ? "ĐÁNH NHAU" : "FIGHT WARNING"; ;
-                                bangDatabase = "tblEventDanhNhau_" + listDateTimeTimKiems[j].dateTimeFrom.ToString("yyyy_MM");
+                                bangDatabase = EventTables.Fight;
                             }
                             else if (loaiBaoCaoAnh == BAOCAO_NGA)
                             {
                                 loiCanhBao = StaticPool.language != "en-US" ? "VÙNG CẤM" : "PROHIBITED ZONE";
-                                bangDatabase = "tblEventVungCam_" + listDateTimeTimKiems[j].dateTimeFrom.ToString("yyyy_MM");
+                                bangDatabase = EventTables.RestrictedArea;
                             }
-                            string commandString = "select CAST(EventDateTime AS DATE), count(ID) from " + bangDatabase + " where XacNhanXoa = '" + xacNhanXoa + "' and EventDateTime >= '" + listDateTimeTimKiems[j].dateTimeFrom.ToString("yyyy-MM-dd HH:mm:ss") + "' and EventDateTime <= '" + listDateTimeTimKiems[j].dateTimeTo.ToString("yyyy-MM-dd HH:mm:ss") + "'";
-                            commandString += commandStringDK + " GROUP BY CAST(EventDateTime AS DATE) ORDER BY CAST(EventDateTime AS DATE)";
-
-                            DataTable table = new DataTable();
-                            if (loaiBaoCaoAnh != 9)
-                                table = MainForm.configs.GetTable(commandString);
-                            else if (loaiBaoCaoAnh == 9)
-                                table = MainForm.configs.databaseConnection.GetTable(commandString);
+                            var dieuKien = new List<EventCond>(commandStringDK); dieuKien.Add(new EventCond("XacNhanXoa", "=", xacNhanXoa));
+                            DataTable table = MainForm.configs.Repo.Reports.CountByDate(bangDatabase, listDateTimeTimKiems[j].dateTimeFrom, listDateTimeTimKiems[j].dateTimeTo, dieuKien, false);
 
                             if (table != null)
                             {
@@ -560,17 +554,8 @@ namespace STM_KhaiThac_AnNinh
 
                         string tenBang = dataGridView1.CurrentRow.Cells["BangEventColumn"].Value.ToString();
                         //string commandString = "select * from tblEventBS_" + dtFrom.ToString("yyyy_MM") + " where XacNhanXoa = '" + xacNhanXoa + "' and EventDateTime >= '" + dtFrom + "' and EventDateTime <= '" + dtTo + "'" + commandStringDK + " order by ID";
-                        string commandString = "select * from " + tenBang + " where XacNhanXoa = '" + xacNhanXoa + "' and EventDateTime >= '" + dtFrom + "' and EventDateTime <= '" + dtTo + "'" + commandStringDK;
-                        if (indexChonSapXep == 0)//giam dan
-                            commandString += " order by EventDateTime desc";
-                        else if (indexChonSapXep == 1)//tang dan
-                            commandString += " order by EventDateTime";
-
-                        DataTable table = new DataTable();
-                        if (loaiBaoCaoAnh < 9)
-                            table = MainForm.configs.GetTable(commandString);
-                        else if (loaiBaoCaoAnh == 9)//tai nan
-                            table = MainForm.configs.databaseConnection.GetTable(commandString);
+                        var dieuKien = new List<EventCond>(commandStringDK); dieuKien.Add(new EventCond("XacNhanXoa", "=", xacNhanXoa));
+                        DataTable table = MainForm.configs.Repo.Reports.Events(tenBang, dtFrom, dtTo, dieuKien, null, indexChonSapXep == 0);
 
                         if (table != null)
                         {

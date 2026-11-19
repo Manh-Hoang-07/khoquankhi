@@ -391,7 +391,7 @@ namespace STM_KhaiThac_AnNinh
 
         private int tongsoBanGhi = 0;
         private bool isStopTaiDuLieu = false;
-        private string currentCommand = "";
+        private string[] currentFilter = null;   // { biển số, chủ xe }
         private DataTable currentDataTable = new DataTable();
 
         // Display
@@ -475,22 +475,9 @@ namespace STM_KhaiThac_AnNinh
                     MainForm.configs.LoadVehicle();
                     dataGridView1.Rows.Clear();
                     currentDataTable.Clear();
-                    string commandDK = "";
-                    #region commandDK
+                    string bienSoLoc = txtBienSo.Text, chuXeLoc = txtHoTen.Text;
 
-                    if (txtBienSo.Text != "")
-                    {
-                        commandDK += " and PlateNumber like N'%" + txtBienSo.Text + "%'";
-                    }
-
-                    if (txtHoTen.Text != "")
-                    {
-                        commandDK += " and OwnerName like N'%" + txtHoTen.Text + "%'";
-                    }
-
-                    #endregion
-
-                    currentCommand = "select * from tblVehicle where Status = 0 " + commandDK + " order by ID";
+                    currentFilter = new[] { bienSoLoc, chuXeLoc };
 
                     isStopTaiDuLieu = true;
                     tongsoBanGhi = 0;
@@ -498,10 +485,10 @@ namespace STM_KhaiThac_AnNinh
                     currentDataTable = new DataTable();
 
                     //lay gia tri cua tong;
-                    object ob = MainForm.configs.GetValue("Select count(ID) from tblVehicle where Status = 0" + commandDK + "");
-                    if (ob != null)
+                    long ob = MainForm.configs.Try(() => (long)MainForm.configs.Repo.Reports.VehicleCount(currentFilter[0], currentFilter[1]), 0L);
+                    if (ob > 0)
                     {
-                        tongsoBanGhi = Convert.ToInt32(ob.ToString());
+                        tongsoBanGhi = Convert.ToInt32(ob);
                     }
 
                     if (tongsoBanGhi > 0)
@@ -572,9 +559,9 @@ namespace STM_KhaiThac_AnNinh
                 BackgroundWorker worker = sender as BackgroundWorker;
                 if (!worker.CancellationPending)
                 {
-                    if (currentCommand != "")
+                    if (currentFilter != null)
                     {
-                        currentDataTable = MainForm.configs.GetTable(currentCommand);
+                        currentDataTable = MainForm.configs.Try(() => MainForm.configs.Repo.Reports.Vehicles(currentFilter[0], currentFilter[1]), (DataTable)null);
 
                         if (currentDataTable == null)
                             currentDataTable = new DataTable();

@@ -50,16 +50,10 @@ namespace STM_KhaiThac_AnNinh
             btnEdit.Enabled = true;
 
             //lay du lieu ảnh hiện tại
-            string tblTenBang = "tblEvent_" + dtEvent.ToString("yyyy_MM");
-            if(fileAnhAI != "" && fileAnhAI.Contains("Video"))
-                tblTenBang = "tblEventVideo_" + dtEvent.ToString("yyyy_MM");
-
-            string commandString = "select top 1 * from " + tblTenBang + " where ID = " + IDEvent + "";
-            if (IDEvent == -1 && fileAnhAI != "")
-                commandString = "select top 1 * from " + tblTenBang + " where FileAnh = N'" + fileAnhAI + "'";
-
-            //Configuration.logger.Information(commandString);     
-            DataTable table = MainForm.configs.GetTable(commandString);
+            string tblTenBang = EventTables.Face;   // (nhánh "tblEventVideo_" cũ không còn: PostgreSQL không có bảng này, đọc tbl_face_events)
+            DataTable table = IDEvent == -1 && fileAnhAI != ""
+                ? MainForm.configs.Repo.Reports.EventByImage(tblTenBang, fileAnhAI, dtEvent)
+                : MainForm.configs.Repo.Reports.Event(tblTenBang, IDEvent, null, dtEvent);
             //Clipboard.SetText(commandString);
             //MessageBox.Show(commandString);
             if (table != null)

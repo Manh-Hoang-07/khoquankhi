@@ -115,8 +115,8 @@ namespace STM_KhaiThac_AnNinh
                     printTitle1 = StaticPool.language != "en-US" ? "Quý " : "Quarter " + cbxQuy.Text + StaticPool.language != "en-US" ? " năm " : " year " + cbxYear.Text;
                 }
 
-                string command = "select * from tblLog where ngayGio >= '" + dateFrom + "' and ngayGio <= '" + dateTo + "' order by ID desc";
-                baoCaoLog(dataGridView, command);
+                DataTable dtLog = MainForm.configs.Repo.Reports.Logs(dateFrom, dateTo, "", "", true);
+                baoCaoLog(dataGridView, dtLog);
             }
             catch (Exception ex)
             {
@@ -124,13 +124,12 @@ namespace STM_KhaiThac_AnNinh
             }
         }
 
-        private void baoCaoLog(DataGridView dataGridView, string command)
+        private void baoCaoLog(DataGridView dataGridView, DataTable dt)
         {
             try
             {
                 dataGridView.Rows.Clear();
 
-                DataTable dt = MainForm.configs.GetTable(command);
                 if (dt != null && dt.Rows.Count > 0)
                 {
                     for (int i = 0; i < dt.Rows.Count; i++)

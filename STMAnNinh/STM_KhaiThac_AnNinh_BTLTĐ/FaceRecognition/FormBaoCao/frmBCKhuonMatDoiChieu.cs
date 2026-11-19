@@ -14,7 +14,6 @@ using System.Diagnostics;
 using System.Security;
 using System.Collections;
 using System.Threading;
-using SilverSea.Databases;
 using SilverSea.Untilities;
 using Newtonsoft.Json;
 using System.Drawing.Imaging;
@@ -296,7 +295,7 @@ namespace STM_KhaiThac_AnNinh
                     if (picFileAnh.Image != null && isContinue)
                     {
                         //tinh so event so sanh
-                        List<string> listComands = new List<string>();
+                        List<DateTime[]> listComands = new List<DateTime[]>();
                         for (int j = 0; j < listDateTimeTimKiems.Count; j++)
                         {
 
@@ -304,13 +303,13 @@ namespace STM_KhaiThac_AnNinh
                             if (!listDateTimeTimKiems[j].isghthoigian)
                             {
                                 // Không giới hạn ngày, chọn toàn bộ các ngày
-                                string commandI = "select count(id) from " + listDateTimeTimKiems[j].tenBang;
-                                listComands.Add(commandI);
+                                DateTime dauThang = new DateTime(listDateTimeTimKiems[j].dateTimeFrom.Year, listDateTimeTimKiems[j].dateTimeFrom.Month, 1);
+                                listComands.Add(new[] { dauThang, dauThang.AddMonths(1).AddSeconds(-1) });
                             }
                             else
                             {
                                 // Có giới hạn ngày, chọn từ ngày đến ngày
-                                string commandI = "select count(id) from " + listDateTimeTimKiems[j].tenBang + " where EventDateTime >= '" + listDateTimeTimKiems[j].dateTimeFrom.ToString("yyyy-MM-dd HH:mm:ss") + "' and EventDateTime <= '" + listDateTimeTimKiems[j].dateTimeTo.ToString("yyyy-MM-dd HH:mm:ss") + "'";
+                                DateTime[] commandI = new[] { listDateTimeTimKiems[j].dateTimeFrom, listDateTimeTimKiems[j].dateTimeTo };
                                 listComands.Add(commandI);
                             }
                             #endregion
@@ -433,19 +432,15 @@ namespace STM_KhaiThac_AnNinh
             }
         }
 
-        private void LoadCountEventTimKiem(List<string> listCommands)
+        private void LoadCountEventTimKiem(List<DateTime[]> listCommands)
         {
             try
             {
                 long count = 0;
                 for (int i = 0; i < listCommands.Count; i++)
                 {
-                    Configuration.logger.Information(listCommands[i]);
-                    object ob = MainForm.configs.GetValue(listCommands[i]);
-                    if (ob != null && ob.ToString() != "")
-                    {
-                        count += Convert.ToInt64(ob.ToString());
-                    }
+                    long ob = MainForm.configs.Try(() => MainForm.configs.Repo.Reports.CountEvents(EventTables.Face, listCommands[i][0], listCommands[i][1]), 0L);
+                    count += ob;
                 }
                 MainForm.configs.SetControlPropertyValue(lblKhuonMatDaDoiChieu, "Text", count.ToString("n0"));
             }
@@ -978,12 +973,9 @@ namespace STM_KhaiThac_AnNinh
                                             ketQuaSoSanh.face_img_path + "KM.jpg");
                     }
 
-                    string tblTenBang = "tblEvent_" + evDateTime.ToString("yyyy_MM");
+                    string tblTenBang = EventTables.Face;
                    
-                    string commandString = "select top 1 * from " + tblTenBang + " where FileAnh = N'" + ketQuaSoSanh.face_img_path.ToString() + "KM.jpg'";
-                    //Clipboard.SetText(commandString);
-                    //MessageBox.Show(commandString);
-                    DataTable table = MainForm.configs.GetTable(commandString);
+                    DataTable table = MainForm.configs.Repo.Reports.EventByImage(tblTenBang, ketQuaSoSanh.face_img_path.ToString() + "KM.jpg", evDateTime);
                     if (table != null)
                     {
                         int numRows = table.Rows.Count;
@@ -1198,17 +1190,15 @@ namespace STM_KhaiThac_AnNinh
                             string ngayGioString = dataGridView.Rows[i].Cells["DateColumn"].Value.ToString();
                             doiTuongChonTracking.ngaygio = DateTime.ParseExact(ngayGioString, "dd/MM/yyyy HH:mm:ss", CultureInfo.InvariantCulture);
                        
-                            string bangEvent = "tblEvent_" + doiTuongChonTracking.ngaygio.ToString("yyyy_MM");
+                            string bangEvent = EventTables.Face;
 
                             string fileAnh = dataGridView.Rows[i].Cells["FileAnhColumn"].Value.ToString();
                             doiTuongChonTracking.bienSo = dataGridView.Rows[i].Cells["CameraColumn"].Value.ToString();
 
                             try
                             {
-                                string commandString = "select top 1 * from " + bangEvent + " where FileAnh = N'" + fileAnh + "'";
-                                Configuration.logger.Information(commandString);
 
-                                DataTable table = MainForm.configs.GetTable(commandString);
+                                DataTable table = MainForm.configs.Repo.Reports.EventByImage(EventTables.Face, fileAnh);
 
                                 if (table != null)
                                 {

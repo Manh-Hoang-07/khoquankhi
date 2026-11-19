@@ -3,9 +3,9 @@ using System.Collections.Generic;
 using System.Windows.Forms;
 using System.Threading;
 using SilverSea.Registration;
-using SilverSea.Databases;
 using SilverSea.Untilities;
 using System.IO;
+using System.Linq;
 
 namespace STM_KhaiThac_AnNinh
 {
@@ -15,8 +15,15 @@ namespace STM_KhaiThac_AnNinh
         /// The main entry point for the application.
         /// </summary>
         [STAThread]
-        static void Main()
+        static void Main(string[] args)
         {
+            // "--migrate": chỉ nâng cấp CSDL (module khaithac) rồi thoát; phần mềm không tự nâng cấp khi khởi động
+            if (args != null && args.Any(a => string.Equals(a, "--migrate", StringComparison.OrdinalIgnoreCase)))
+            {
+                ChayMigrate();
+                return;
+            }
+
             // Add the event handler for handling UI thread exceptions to the event.
             Application.ThreadException += new System.Threading.ThreadExceptionEventHandler(Application_ThreadException);
             // Set the unhandled exception mode to force all Windows Forms errors to go through our handler.
@@ -94,7 +101,6 @@ namespace STM_KhaiThac_AnNinh
 
                                     StaticPool.SaveToLogFile("LoadDatabaseConfigFile");
                                     Configuration.LoadDatabaseConfigFile(Configuration.databaseConfigFile);
-                                    Configuration.LoadDatabaseConfigFile_Cam(Configuration.databaseConfigFile_Cam);
 
                                     StaticPool.SaveToLogFile("CheckDatabaseConnection");
                                     if (Configuration.CheckDatabaseConnection())
@@ -112,7 +118,7 @@ namespace STM_KhaiThac_AnNinh
                                     }
                                     else
                                     {
-                                        MessageBox.Show("Không kết nối được đến Cơ sở dữ liệu, vui lòng kiểm tra lại. SQL Server: [" + Configuration.databaseServerName + ", Database: " + Configuration.databaseName + "]", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                                        MessageBox.Show("Không kết nối được đến Cơ sở dữ liệu, vui lòng kiểm tra lại. PostgreSQL: [" + Configuration.databaseServerName + ", Database: " + Configuration.databaseName + "]", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                                         System.Diagnostics.Process.Start(Application.StartupPath + "\\DatabaseConfig.exe");
 
                                         Application.Exit();
@@ -144,6 +150,31 @@ namespace STM_KhaiThac_AnNinh
             {
                 MessageBox.Show("Error: " + ex.Message);
             }
+        }
+
+        static void ChayMigrate()
+        {
+            Application.EnableVisualStyles();
+            CryptorEngine.SetKey("STM - 2011 - 1");   // để đọc được tài khoản mã hóa trong database_AnNinh.config
+            string ketQua;
+            try
+            {
+                Configuration.LoadDatabaseConfigFile(Configuration.databaseConfigFile);
+                var db = new Pg.Db(new Pg.PgOptions { Host = Configuration.databaseServerName, Database = Configuration.databaseName, Username = Configuration.databaseUserName, Password = Configuration.databasePassword });
+                string loiKetNoi;
+                if (!db.Ping(out loiKetNoi))
+                    ketQua = "Không kết nối được CSDL: " + loiKetNoi;
+                else
+                {
+                    var r = Pg.Migrator.Run(db, Configuration.SchemaModuleKhaiThac, Pg.Migrator.LoadEmbedded(typeof(Program).Assembly, "Migrations."));
+                    ketQua = "CSDL (module '" + Configuration.SchemaModuleKhaiThac + "') đang ở version " + r.CurrentVersion + (r.Applied.Count > 0 ? ", đã áp dụng: " + string.Join(", ", r.Applied) : ", đã là mới nhất.");
+                }
+            }
+            catch (Exception ex)
+            {
+                ketQua = "Nâng cấp CSDL thất bại:" + Environment.NewLine + ex.Message;
+            }
+            MessageBox.Show(ketQua, "Nâng cấp CSDL", MessageBoxButtons.OK, MessageBoxIcon.Information);
         }
 
         static void CurrentDomain_UnhandledException(object sender, UnhandledExceptionEventArgs e)

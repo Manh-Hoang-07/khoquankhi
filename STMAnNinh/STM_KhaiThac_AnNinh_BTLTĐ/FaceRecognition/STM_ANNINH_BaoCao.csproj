@@ -233,10 +233,6 @@
       <SpecificVersion>False</SpecificVersion>
       <HintPath>..\References\Release_X64\SilverSea.AccessControlX64.dll</HintPath>
     </Reference>
-    <Reference Include="SilverSea.DatabasesX64, Version=3.0.1.1, Culture=neutral, processorArchitecture=AMD64">
-      <SpecificVersion>False</SpecificVersion>
-      <HintPath>..\References\Release_X64\SilverSea.DatabasesX64.dll</HintPath>
-    </Reference>
     <Reference Include="SilverSea.IODeviceX64, Version=1.2.2.8, Culture=neutral, processorArchitecture=AMD64">
       <SpecificVersion>False</SpecificVersion>
       <HintPath>..\References\Release_X64\SilverSea.IODeviceX64.dll</HintPath>
@@ -286,8 +282,8 @@
       <HintPath>..\packages\System.Data.SQLite.Linq.1.0.115.5\lib\net46\System.Data.SQLite.Linq.dll</HintPath>
     </Reference>
     <Reference Include="System.Deployment" />
-    <Reference Include="System.Diagnostics.DiagnosticSource, Version=5.0.0.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
-      <HintPath>..\packages\System.Diagnostics.DiagnosticSource.5.0.0\lib\net46\System.Diagnostics.DiagnosticSource.dll</HintPath>
+    <Reference Include="System.Diagnostics.DiagnosticSource, Version=8.0.0.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Diagnostics.DiagnosticSource.8.0.0\lib\net462\System.Diagnostics.DiagnosticSource.dll</HintPath>
     </Reference>
     <Reference Include="System.DirectoryServices" />
     <Reference Include="System.Drawing" />
@@ -315,6 +311,37 @@
     </Reference>
     <Reference Include="System.Web" />
     <Reference Include="System.Web.Services" />
+    <Reference Include="Dapper, Version=2.0.0.0, Culture=neutral, PublicKeyToken=null">
+      <HintPath>..\packages\Dapper.2.1.35\lib\net461\Dapper.dll</HintPath>
+    </Reference>
+    <Reference Include="Npgsql, Version=8.0.8.0, Culture=neutral, PublicKeyToken=5d8b90d52f46fda7">
+      <HintPath>..\packages\Npgsql.8.0.8\lib\netstandard2.0\Npgsql.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Bcl.AsyncInterfaces, Version=8.0.0.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Bcl.AsyncInterfaces.8.0.0\lib\net462\Microsoft.Bcl.AsyncInterfaces.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Bcl.HashCode, Version=1.0.0.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Bcl.HashCode.1.1.1\lib\net461\Microsoft.Bcl.HashCode.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Extensions.DependencyInjection.Abstractions, Version=8.0.0.0, Culture=neutral, PublicKeyToken=adb9793829ddae60, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Extensions.DependencyInjection.Abstractions.8.0.0\lib\net462\Microsoft.Extensions.DependencyInjection.Abstractions.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Extensions.Logging.Abstractions, Version=8.0.0.0, Culture=neutral, PublicKeyToken=adb9793829ddae60, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Extensions.Logging.Abstractions.8.0.0\lib\net462\Microsoft.Extensions.Logging.Abstractions.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Collections.Immutable, Version=8.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Collections.Immutable.8.0.0\lib\net462\System.Collections.Immutable.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Text.Encodings.Web, Version=8.0.0.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Text.Encodings.Web.8.0.0\lib\net462\System.Text.Encodings.Web.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Text.Json, Version=8.0.0.5, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Text.Json.8.0.5\lib\net462\System.Text.Json.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Threading.Channels, Version=8.0.0.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Threading.Channels.8.0.0\lib\net462\System.Threading.Channels.dll</HintPath>
+    </Reference>
+    <Reference Include="System.ServiceProcess" />
     <Reference Include="System.Windows.Forms" />
     <Reference Include="System.Windows.Forms.DataVisualization" />
     <Reference Include="System.Xaml" />
@@ -501,36 +528,6 @@
     <Compile Include="FormBaoCao\frmBCKhuonMatAnh.designer.cs">
       <DependentUpon>frmBCKhuonMatAnh.cs</DependentUpon>
     </Compile>
-    <Compile Include="FormBaoCaoKhac\frmGiamSatBienSoLuuThongTheoGio.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="FormBaoCaoKhac\frmGiamSatBienSoLuuThongTheoGio.designer.cs">
-      <DependentUpon>frmGiamSatBienSoLuuThongTheoGio.cs</DependentUpon>
-    </Compile>
-    <Compile Include="FormBaoCaoKhac\frmBaoCaoThongKeBienSo.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="FormBaoCaoKhac\frmBaoCaoThongKeBienSo.designer.cs">
-      <DependentUpon>frmBaoCaoThongKeBienSo.cs</DependentUpon>
-    </Compile>
-    <Compile Include="FormBaoCaoKhac\frmBaoCaoUnTacChiTiet.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="FormBaoCaoKhac\frmBaoCaoUnTacChiTiet.designer.cs">
-      <DependentUpon>frmBaoCaoUnTacChiTiet.cs</DependentUpon>
-    </Compile>
-    <Compile Include="FormBaoCaoKhac\frmBaoCaoCacDiemPhatHienViPhamGT.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="FormBaoCaoKhac\frmBaoCaoCacDiemPhatHienViPhamGT.designer.cs">
-      <DependentUpon>frmBaoCaoCacDiemPhatHienViPhamGT.cs</DependentUpon>
-    </Compile>
-    <Compile Include="FormBaoCaoKhac\frmBaoCaoUnTacHienTai.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="FormBaoCaoKhac\frmBaoCaoUnTacHienTai.designer.cs">
-      <DependentUpon>frmBaoCaoUnTacHienTai.cs</DependentUpon>
-    </Compile>
     <Compile Include="FormBaoCao\frmBCBienSo.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -542,24 +539,6 @@
     </Compile>
     <Compile Include="FormBaoCao\frmBCKhuonMat.designer.cs">
       <DependentUpon>frmBCKhuonMat.cs</DependentUpon>
-    </Compile>
-    <Compile Include="FormBaoCaoKhac\frmBaoCaoThongKeTinhHinhGiaoThong.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="FormBaoCaoKhac\frmBaoCaoThongKeTinhHinhGiaoThong.designer.cs">
-      <DependentUpon>frmBaoCaoThongKeTinhHinhGiaoThong.cs</DependentUpon>
-    </Compile>
-    <Compile Include="FormBaoCaoKhac\frmBaoCaoThongKe.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="FormBaoCaoKhac\frmBaoCaoThongKe.designer.cs">
-      <DependentUpon>frmBaoCaoThongKe.cs</DependentUpon>
-    </Compile>
-    <Compile Include="FormBaoCaoKhac\frmBanDoCanhBaoLuuLuong.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="FormBaoCaoKhac\frmBanDoCanhBaoLuuLuong.designer.cs">
-      <DependentUpon>frmBanDoCanhBaoLuuLuong.cs</DependentUpon>
     </Compile>
     <Compile Include="FormBaoCaoKhac\frmTimNguoiTiepXuc.cs">
       <SubType>Form</SubType>
@@ -639,23 +618,11 @@
     <Compile Include="FormDuLieu\frmChonDiemGiamSat.designer.cs">
       <DependentUpon>frmChonDiemGiamSat.cs</DependentUpon>
     </Compile>
-    <Compile Include="FormDuLieu\frmDanhSachNguoiCB_bak.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="FormDuLieu\frmDanhSachNguoiCB_bak.designer.cs">
-      <DependentUpon>frmDanhSachNguoiCB_bak.cs</DependentUpon>
-    </Compile>
     <Compile Include="FormDuLieu\frmXacNhanXuLyCanhBao.cs">
       <SubType>Form</SubType>
     </Compile>
     <Compile Include="FormDuLieu\frmXacNhanXuLyCanhBao.designer.cs">
       <DependentUpon>frmXacNhanXuLyCanhBao.cs</DependentUpon>
-    </Compile>
-    <Compile Include="FormDuLieu\frmChiTietNguoiCB_bak.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="FormDuLieu\frmChiTietNguoiCB_bak.designer.cs">
-      <DependentUpon>frmChiTietNguoiCB_bak.cs</DependentUpon>
     </Compile>
     <Compile Include="FormDuLieu\frmChonCamMoCua.cs">
       <SubType>Form</SubType>
@@ -865,6 +832,27 @@
     <Compile Include="ObjectClass\NhanVien.cs" />
     <Compile Include="ObjectClass\NhanVienCollection.cs" />
     <Compile Include="Configuration.cs" />
+    <EmbeddedResource Include="Migrations\V001__recording_files.sql">
+      <LogicalName>Migrations.V001__recording_files.sql</LogicalName>
+    </EmbeddedResource>
+    <Compile Include="Pg\Db.cs" />
+    <Compile Include="Pg\PgOptions.cs" />
+    <Compile Include="Pg\PgSetup.cs" />
+    <Compile Include="Pg\Migrator.cs" />
+    <Compile Include="Pg\Crud\EntityMap.cs" />
+    <Compile Include="Pg\Crud\EntityRepository.cs" />
+    <Compile Include="Repository\Entities.cs" />
+    <Compile Include="Repository\ConfigRepository.cs" />
+    <Compile Include="Repository\Repositories.cs" />
+    <Compile Include="Repository\RepoMap.cs" />
+    <Compile Include="Repository\RbacRepository.cs" />
+    <Compile Include="Repository\EventRepository.cs" />
+    <Compile Include="Repository\CabinetEntities.cs" />
+    <Compile Include="Repository\CabinetRepositories.cs" />
+    <Compile Include="Repository\CabinetMap.cs" />
+    <Compile Include="Repository\KhaiThacRepositories.cs" />
+    <Compile Include="Repository\ReportRepository.cs" />
+    <Compile Include="Repository\LegacyColumns.cs" />
     <Compile Include="Enums.cs" />
     <Compile Include="FormThietLapCauHinh\frmImageSetting.cs">
       <SubType>Form</SubType>
@@ -901,12 +889,6 @@
     </Compile>
     <Compile Include="FormGiaoDien\MainForm.Designer.cs">
       <DependentUpon>MainForm.cs</DependentUpon>
-    </Compile>
-    <Compile Include="FormDuLieu\ThongTinChiTietLuuLuong.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="FormDuLieu\ThongTinChiTietLuuLuong.designer.cs">
-      <DependentUpon>ThongTinChiTietLuuLuong.cs</DependentUpon>
     </Compile>
     <Compile Include="FormBaoCao\ThongTinKhuonMatKhac2.cs">
       <SubType>Form</SubType>
@@ -1282,35 +1264,11 @@
     <EmbeddedResource Include="FormBaoCao\frmBCKhuonMatAnh.resx">
       <DependentUpon>frmBCKhuonMatAnh.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="FormBaoCaoKhac\frmGiamSatBienSoLuuThongTheoGio.resx">
-      <DependentUpon>frmGiamSatBienSoLuuThongTheoGio.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="FormBaoCaoKhac\frmBaoCaoThongKeBienSo.resx">
-      <DependentUpon>frmBaoCaoThongKeBienSo.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="FormBaoCaoKhac\frmBaoCaoUnTacChiTiet.resx">
-      <DependentUpon>frmBaoCaoUnTacChiTiet.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="FormBaoCaoKhac\frmBaoCaoCacDiemPhatHienViPhamGT.resx">
-      <DependentUpon>frmBaoCaoCacDiemPhatHienViPhamGT.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="FormBaoCaoKhac\frmBaoCaoUnTacHienTai.resx">
-      <DependentUpon>frmBaoCaoUnTacHienTai.cs</DependentUpon>
-    </EmbeddedResource>
     <EmbeddedResource Include="FormBaoCao\frmBCBienSo.resx">
       <DependentUpon>frmBCBienSo.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="FormBaoCao\frmBCKhuonMat.resx">
       <DependentUpon>frmBCKhuonMat.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="FormBaoCaoKhac\frmBaoCaoThongKeTinhHinhGiaoThong.resx">
-      <DependentUpon>frmBaoCaoThongKeTinhHinhGiaoThong.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="FormBaoCaoKhac\frmBaoCaoThongKe.resx">
-      <DependentUpon>frmBaoCaoThongKe.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="FormBaoCaoKhac\frmBanDoCanhBaoLuuLuong.resx">
-      <DependentUpon>frmBanDoCanhBaoLuuLuong.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="FormBaoCaoKhac\frmTimNguoiTiepXuc.resx">
       <DependentUpon>frmTimNguoiTiepXuc.cs</DependentUpon>
@@ -1351,20 +1309,8 @@
     <EmbeddedResource Include="FormDuLieu\frmChonDiemGiamSat.resx">
       <DependentUpon>frmChonDiemGiamSat.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="FormDuLieu\frmDanhSachNguoiCB_bak.en-US.resx">
-      <DependentUpon>frmDanhSachNguoiCB_bak.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="FormDuLieu\frmDanhSachNguoiCB_bak.resx">
-      <DependentUpon>frmDanhSachNguoiCB_bak.cs</DependentUpon>
-    </EmbeddedResource>
     <EmbeddedResource Include="FormDuLieu\frmXacNhanXuLyCanhBao.resx">
       <DependentUpon>frmXacNhanXuLyCanhBao.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="FormDuLieu\frmChiTietNguoiCB_bak.en-US.resx">
-      <DependentUpon>frmChiTietNguoiCB_bak.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="FormDuLieu\frmChiTietNguoiCB_bak.resx">
-      <DependentUpon>frmChiTietNguoiCB_bak.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="FormDuLieu\frmChonCamMoCua.en-US.resx">
       <DependentUpon>frmChonCamMoCua.cs</DependentUpon>
@@ -1582,9 +1528,6 @@
     </EmbeddedResource>
     <EmbeddedResource Include="FormThietLapCauHinh\frmIODevice.resx">
       <DependentUpon>frmIODevice.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="FormDuLieu\ThongTinChiTietLuuLuong.resx">
-      <DependentUpon>ThongTinChiTietLuuLuong.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="FormBaoCao\ThongTinKhuonMatKhac2.resx">
       <DependentUpon>ThongTinKhuonMatKhac2.cs</DependentUpon>

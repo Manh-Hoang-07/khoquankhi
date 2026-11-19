@@ -163,28 +163,15 @@ namespace STM_KhaiThac_AnNinh.FormBaoCao
             try
             {
                 //string bangDatabase = "tblEventSP_" + dateFrom.Year.ToString() + "_" + dateFrom.Month.ToString();
-                string getTableFromSQL = "select * from tblCanhBaoTu where NgayGio >= '" + dateFrom + "' and NgayGio <= '" + dateTo + "'";
+                long? cabinetId = null;
                 if (cbxTuKyThuat.SelectedIndex > 0)
                 {
                     //lay du lieu tu ky thuat
                     TuKyThuatObject tuKyThuat = MainForm.configs.tuKyThuats.GetTuKyThuatByViTri(cbxTuKyThuat.Text);
                     if (tuKyThuat != null)
-                        getTableFromSQL += " and IDTuKyThuat = " + tuKyThuat.ID;
+                        cabinetId = tuKyThuat.ID;
                 }
-                //if (cbxLoaiBaoCao.SelectedIndex > 0)
-                //{
-                //    int matu = 1;
-                //    //if (cbxLoiViPham.Text == "Chỉ Tốc Độ")
-                //    //    matu = 1;
-                //    if (cbxLoaiBaoCao.Text == "Chỉ Dừng Đỗ")
-                //        matu = 3;
-                //    else if (cbxLoaiBaoCao.Text == "Chỉ Trạm Thu Phí")
-                //        matu = 4;
-
-                //    getTableFromSQL += " and MaTu = " + matu.ToString();
-                //}
-
-                DataTable dtTable = MainForm.configs.databaseConnection.GetTable(getTableFromSQL);
+                DataTable dtTable = MainForm.configs.Repo.CabinetAlerts.Search(dateFrom, dateTo, cabinetId, false);
                 if (dtTable != null)
                 {
                     int numRows = dtTable.Rows.Count;
@@ -195,20 +182,20 @@ namespace STM_KhaiThac_AnNinh.FormBaoCao
                         {
                             DataRow dtr = dtTable.Rows[i];
 
-                            bool CanhBaoBaoDong = Convert.ToBoolean(dtr["CanhBaoBoBaoDong"].ToString());
+                            bool CanhBaoBaoDong = Convert.ToBoolean(dtr["is_alarm_unit_alert"].ToString());
                             string CanhBaoBaoDongString = "";
                             if (CanhBaoBaoDong)
                                 CanhBaoBaoDongString = "Lỗi nguồn";
 
-                            bool CanhBaoIP = Convert.ToBoolean(dtr["CanhBaoIP"].ToString());
+                            bool CanhBaoIP = Convert.ToBoolean(dtr["is_ip_alert"].ToString());
                             string CanhBaoIPString = "";
                             if (CanhBaoIP)
                                 CanhBaoIPString = "Lỗi IP";
 
-                            int matu = Convert.ToInt16(dtr["MaTu"].ToString());
+                            int matu = Convert.ToInt16(dtr["cabinet_code"].ToString());
                             string tenTuKyThuat = "Tủ kỹ thuật " + matu.ToString();
                             int num = i + 1;
-                            dataGridViewTuKyThuat.Rows.Add(num.ToString(), Convert.ToDateTime(dtr["NgayGio"].ToString()).ToString("dd/MM/yyyy HH:mm:ss"), tenTuKyThuat, dtr["ViTri"].ToString(), CanhBaoBaoDongString, dtr["GiaiThichCBBaoDong"].ToString(), CanhBaoIPString, dtr["GiaiThichCBIP"].ToString());
+                            dataGridViewTuKyThuat.Rows.Add(num.ToString(), Convert.ToDateTime(dtr["alert_time"].ToString()).ToString("dd/MM/yyyy HH:mm:ss"), tenTuKyThuat, dtr["location"].ToString(), CanhBaoBaoDongString, dtr["alarm_unit_alert_reason"].ToString(), CanhBaoIPString, dtr["ip_alert_reason"].ToString());
 
                             if (i % 2 == 0)
                                 backColor = Color.Beige;
@@ -232,16 +219,14 @@ namespace STM_KhaiThac_AnNinh.FormBaoCao
             try
             {
 
-                string getTableFromSQL = "select * from tblCanhBaoMayTinh where NgayGio >= '" + dateFrom + "' and NgayGio <= '" + dateTo + "'";
+                int? computerCode = null;
                 if (cbxMayTinhGiamSat.SelectedIndex > 0)
                 {
-                    //lay du lieu tu ky thuat
                     MayTinhObject mayTinhGiamSat = MainForm.configs.mayTinhs.GetMayTinhByTenMayTinh(cbxMayTinhGiamSat.Text);
                     if (mayTinhGiamSat != null)
-                        getTableFromSQL += " and MaSo = " + mayTinhGiamSat.MaSo;
+                        computerCode = mayTinhGiamSat.MaSo;
                 }
-
-                DataTable dtTable = MainForm.configs.databaseConnection.GetTable(getTableFromSQL);
+                DataTable dtTable = MainForm.configs.Repo.ComputerAlerts.Search(dateFrom, dateTo, computerCode, false);
                 if (dtTable != null)
                 {
                     int numRows = dtTable.Rows.Count;
@@ -252,20 +237,20 @@ namespace STM_KhaiThac_AnNinh.FormBaoCao
                         {
                             DataRow dtr = dtTable.Rows[i];
 
-                            bool CanhBaoPhanCung = Convert.ToBoolean(dtr["CanhBaoPhanCung"].ToString());
+                            bool CanhBaoPhanCung = Convert.ToBoolean(dtr["is_hardware_alert"].ToString());
                             string CanhBaoPhanCungString = "";
                             if (CanhBaoPhanCung)
                                 CanhBaoPhanCungString = "Cảnh báo phần cứng";
 
-                            bool CanhBaoPhanMem = Convert.ToBoolean(dtr["CanhBaoPhanMem"].ToString());
+                            bool CanhBaoPhanMem = Convert.ToBoolean(dtr["is_software_alert"].ToString());
                             string CanhBaoPhanMemString = "";
                             if (CanhBaoPhanMem)
                                 CanhBaoPhanMemString = "Cảnh báo phần mềm";
 
-                            int maSo = Convert.ToInt16(dtr["MaSo"].ToString());
+                            int maSo = Convert.ToInt16(dtr["computer_code"].ToString());
                             string maSoString = "Máy tính " + maSo.ToString();
                             int num = i + 1;
-                            dataGridViewMayTinh.Rows.Add(num.ToString(), Convert.ToDateTime(dtr["NgayGio"].ToString()).ToString("dd/MM/yyyy HH:mm:ss"), maSoString, dtr["TenMayTinh"].ToString(), CanhBaoPhanCungString, dtr["GiaiThichCBPhanCung"].ToString(), CanhBaoPhanMemString, dtr["GiaiThichCBPhanMem"].ToString());
+                            dataGridViewMayTinh.Rows.Add(num.ToString(), Convert.ToDateTime(dtr["alert_time"].ToString()).ToString("dd/MM/yyyy HH:mm:ss"), maSoString, dtr["computer_name"].ToString(), CanhBaoPhanCungString, dtr["hardware_alert_reason"].ToString(), CanhBaoPhanMemString, dtr["software_alert_reason"].ToString());
 
                             if (i % 2 == 0)
                                 backColor = Color.Beige;

@@ -24,6 +24,8 @@ namespace STM_KhaiThac_AnNinh
             BCSuKien = "";
             BCAnhThumbnail = "";
             BCDoiChieu = "";
+            WebLogin = "";
+            WebPassword = "";
         }
 
         public int ID { get; set; }
@@ -41,6 +43,8 @@ namespace STM_KhaiThac_AnNinh
         public string BCSuKien { get; set; }
         public string BCAnhThumbnail { get; set; }
         public string BCDoiChieu { get; set; }
+        public string WebLogin { get; set; }
+        public string WebPassword { get; set; }
 
     }
 }

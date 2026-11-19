@@ -141,7 +141,7 @@ namespace STM_KhaiThac_AnNinh
 
         string printTitle1 = "";
         string printTitle2 = ""; 
-        string commandStringDK = "";
+        List<EventCond> commandStringDK = new List<EventCond>();
         List<TongHopTimKiemKhuonMat> dsTongHopKhuonMat = new List<TongHopTimKiemKhuonMat>();
         //List<DanhSachBaoCaoThumbnail2> dsChiTietKhuonMat = new List<DanhSachBaoCaoThumbnail2>();
         List<KetQuaObjectAI> dsChiTietKhuonMat = new List<KetQuaObjectAI>();
@@ -201,12 +201,12 @@ namespace STM_KhaiThac_AnNinh
                 listDateTimeTimKiems.Clear();
                 indexChonSapXep = cbxSapXep.SelectedIndex;
 
-                commandStringDK = "";
+                commandStringDK = new List<EventCond>();
                 if (txtTenNhanVienTimKiem.Text != "")
-                    commandStringDK += " and IDNhanVien = " + idNhanVien;
+                    commandStringDK.Add(new EventCond("IDNhanVien", "=", (long)idNhanVien));
 
                 if (cbxCamera.SelectedIndex > 0)//không phải tất cả
-                    commandStringDK += " and TenCam = N'" + cbxCamera.Text + "'";
+                    commandStringDK.Add(new EventCond("TenCam", "=", cbxCamera.Text));
 
                 //Tất cả khuôn mặt          
                 //Đối tượng cảnh báo
@@ -218,19 +218,19 @@ namespace STM_KhaiThac_AnNinh
                 }
                 else if (cbxHienThi.SelectedIndex == 1)//Đối tượng cảnh báo
                 {
-                    commandStringDK += " and IsDoiChieuThanhCong = '1'";
+                    commandStringDK.Add(new EventCond("IsDoiChieuThanhCong", "=", true));
                 }
                 else if (cbxHienThi.SelectedIndex == 2)//Đối tượng không cảnh báo
                 {
-                    commandStringDK += " and IsDoiChieuThanhCong = '0'";
+                    commandStringDK.Add(new EventCond("IsDoiChieuThanhCong", "=", false));
                 }
 
                 if (chkGomNhom.Checked)
-                    commandStringDK += " and CountLapLai <= 1";
+                    commandStringDK.Add(new EventCond("CountLapLai", "<=", 1));
                 #region ĐK về nhóm
                 if (cboNhom.SelectedIndex > 0)//không phải tất cả
                 {
-                    commandStringDK += " and MaKhongMoCua = N'" + cboNhom.Text + "'";
+                    commandStringDK.Add(new EventCond("MaKhongMoCua", "=", cboNhom.Text));
                 }
                 #endregion
 
@@ -238,20 +238,20 @@ namespace STM_KhaiThac_AnNinh
                 if (chonKhauTrang > 0)
                 {
                     if (chonKhauTrang == 1)
-                        commandStringDK += " and KhauTrang = 'khau_trang'";
+                        commandStringDK.Add(new EventCond("KhauTrang", "=", "khau_trang"));
                     else if (chonKhauTrang == 2)
-                        commandStringDK += " and KhauTrang = ''";
+                        commandStringDK.Add(new EventCond("KhauTrang", "=", ""));
                 }
                 if (chonKinh > 0)
                 {
                     if (chonKinh == 1)
-                        commandStringDK += " and DeoKinh = 'kinh'";
+                        commandStringDK.Add(new EventCond("DeoKinh", "=", "kinh"));
                     else if (chonKinh == 2)
-                        commandStringDK += " and DeoKinh = 'kinh_ram'";
+                        commandStringDK.Add(new EventCond("DeoKinh", "=", "kinh_ram"));
                     else if (chonKinh == 3)
-                        commandStringDK += " and (DeoKinh = 'kinh' or DeoKinh = 'kinh_ram')";
+                        commandStringDK.Add(new EventCond("DeoKinh", "in", new[] { "kinh", "kinh_ram" }));
                     else if (chonKinh == 4)
-                        commandStringDK += " and DeoKinh = ''";
+                        commandStringDK.Add(new EventCond("DeoKinh", "=", ""));
                 }
                 #endregion
 
@@ -500,16 +500,12 @@ namespace STM_KhaiThac_AnNinh
 
                         for (int j = 0; j < listDateTimeTimKiems.Count; j++)
                         {
-                            string bangDatabase = "tblEvent_" + listDateTimeTimKiems[j].dateTimeFrom.ToString("yyyy_MM");
-                            string commandString = "select CAST(EventDateTime AS DATE), count(ID), IsDoiChieuThanhCong from " + bangDatabase + " where isXoaTam = '0' and EventDateTime >= '" + listDateTimeTimKiems[j].dateTimeFrom.ToString("yyyy-MM-dd HH:mm:ss") + "' and EventDateTime <= '" + listDateTimeTimKiems[j].dateTimeTo.ToString("yyyy-MM-dd HH:mm:ss") + "'";
-                            commandString += commandStringDK + " GROUP BY CAST(EventDateTime AS DATE), IsDoiChieuThanhCong ORDER BY CAST(EventDateTime AS DATE)";
+                            string bangDatabase = EventTables.Face;
+                            var dieuKien = new List<EventCond>(commandStringDK);
+                            dieuKien.Add(new EventCond("isXoaTam", "=", false));
                             if (isCoGomNhom)
-                            {
-                                commandString = "select CAST(EventDateTime AS DATE), count(ID), IsDoiChieuThanhCong from " + bangDatabase + " where isXoaTam = '0' and CountLapLai< 1 and EventDateTime >= '" + listDateTimeTimKiems[j].dateTimeFrom.ToString("yyyy-MM-dd HH:mm:ss") + "' and EventDateTime <= '" + listDateTimeTimKiems[j].dateTimeTo.ToString("yyyy-MM-dd HH:mm:ss") + "'";
-                                commandString += commandStringDK + " GROUP BY CAST(EventDateTime AS DATE), IsDoiChieuThanhCong ORDER BY CAST(EventDateTime AS DATE)";
-                            }
-
-                            DataTable table = MainForm.configs.GetTable(commandString);
+                                dieuKien.Add(new EventCond("CountLapLai", "<", 1));
+                            DataTable table = MainForm.configs.Repo.Reports.CountByDate(bangDatabase, listDateTimeTimKiems[j].dateTimeFrom, listDateTimeTimKiems[j].dateTimeTo, dieuKien, true);
                             if (table != null)
                             {
                                 int numRows = table.Rows.Count;
@@ -606,15 +602,11 @@ namespace STM_KhaiThac_AnNinh
                         if (dtTo.Date == dateTo_timkiem.Date)
                             dtTo = dateTo_timkiem;
 
-                        string commandString = "select ID, IPMayXuLy, EventDateTime, TenNhanVien, FileAnh, FileAnhTrungKhop, TenCam, MaKhongMoCua from tblEvent_" + dtFrom.ToString("yyyy_MM") + " where isXoaTam = '0' and EventDateTime >= '" + dtFrom.ToString("yyyy-MM-dd HH:mm:ss") + "' and CountLapLai < 1 and EventDateTime <= '" + dtTo.ToString("yyyy-MM-dd HH:mm:ss") + "'" + commandStringDK;
-                        if (!isCoGomNhom)
-                            commandString = "select ID, IPMayXuLy, EventDateTime, TenNhanVien, FileAnh, FileAnhTrungKhop, TenCam, MaKhongMoCua from tblEvent_" + dtFrom.ToString("yyyy_MM") + " where isXoaTam = '0' and EventDateTime >= '" + dtFrom.ToString("yyyy-MM-dd HH:mm:ss") + "' and EventDateTime <= '" + dtTo.ToString("yyyy-MM-dd HH:mm:ss") + "'" + commandStringDK;
-                        if (indexChonSapXep == 0)
-                            commandString += " order by EventDateTime desc";
-                        else
-                            commandString += " order by EventDateTime";
-
-                        DataTable table = MainForm.configs.GetTable(commandString);
+                        var dieuKien2 = new List<EventCond>(commandStringDK);
+                        dieuKien2.Add(new EventCond("isXoaTam", "=", false));
+                        if (isCoGomNhom)
+                            dieuKien2.Add(new EventCond("CountLapLai", "<", 1));
+                        DataTable table = MainForm.configs.Repo.Reports.Events(EventTables.Face, dtFrom, dtTo, dieuKien2, new[] { "ID", "IPMayXuLy", "EventDateTime", "TenNhanVien", "FileAnh", "FileAnhTrungKhop", "TenCam", "MaKhongMoCua" }, indexChonSapXep == 0);
                         if (table != null)
                         {
                             int numRows = table.Rows.Count;

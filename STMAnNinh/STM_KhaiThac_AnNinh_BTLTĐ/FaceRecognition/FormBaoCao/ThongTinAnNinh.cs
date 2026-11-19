@@ -378,8 +378,7 @@ namespace STM_KhaiThac_AnNinh
         {
             try
             {
-                string commandGetinfor_GhiHinh = "select top(1) * from tblRecordingFile where CameraID = " + objectAN.MaSoDiemGS + " and CreationTime <= '" + objectAN.EventDateTime + "' order by id desc";
-                DataTable dt = MainForm.configs.databaseConnection_Cam.GetTable(commandGetinfor_GhiHinh);
+                DataTable dt = MainForm.configs.Repo.RecordingFiles.GetLatestBefore(Convert.ToInt32(objectAN.MaSoDiemGS), Convert.ToDateTime(objectAN.EventDateTime));
                 if (dt != null && dt.Rows.Count > 0)
                 {
                     DataRow dtr = dt.Rows[0];

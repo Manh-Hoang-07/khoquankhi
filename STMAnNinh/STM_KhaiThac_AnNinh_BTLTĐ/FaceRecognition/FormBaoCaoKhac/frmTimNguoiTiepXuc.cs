@@ -14,7 +14,6 @@ using System.Diagnostics;
 using System.Security;
 using System.Collections;
 using System.Threading;
-using SilverSea.Databases;
 using SilverSea.Untilities;
 using Newtonsoft.Json;
 using System.Drawing.Imaging;
@@ -393,9 +392,7 @@ namespace STM_KhaiThac_AnNinh
 
                         if(isLoadTuSQL)
                         {
-                            string tenBang = "tblEvent_" + FaceInfoPanel_RED.ObjectKM.EventDateTime.ToString("yyyy_MM");
-                            string command = "select top(" + count1 + ") FileAnh from " + tenBang + " where FileAnhGoc = N'" + imageFileToanCanh + "'";
-                            DataTable dt = MainForm.configs.GetTable(command);
+                            DataTable dt = MainForm.configs.Repo.Reports.FaceImagesOfOriginal(imageFileToanCanh, count1);
                             if(dt != null && dt.Rows.Count > 0)
                             {
                                 foreach (DataRow dtr in dt.Rows)
@@ -872,17 +869,17 @@ namespace STM_KhaiThac_AnNinh
                     if (picFileAnh.Image != null && isContinue)
                     {
                         //tinh so event so sanh
-                        List<string> listComands = new List<string>();
+                        List<DateTime[]> listComands = new List<DateTime[]>();
                         for (int j = 0; j < listDateTimeTimKiems.Count; j++)
                         {
                             if (!listDateTimeTimKiems[j].isghthoigian)
                             {
-                                string commandI = "select count(id) from " + listDateTimeTimKiems[j].tenBang;
-                                listComands.Add(commandI);
+                                DateTime dauThang = new DateTime(listDateTimeTimKiems[j].dateTimeFrom.Year, listDateTimeTimKiems[j].dateTimeFrom.Month, 1);
+                                listComands.Add(new[] { dauThang, dauThang.AddMonths(1).AddSeconds(-1) });
                             }
                             else
                             {
-                                string commandI = "select count(id) from " + listDateTimeTimKiems[j].tenBang + " where EventDateTime >= '" + listDateTimeTimKiems[j].dateTimeFrom.ToString("yyyy-MM-dd HH:mm:ss") + "' and EventDateTime <= '" + listDateTimeTimKiems[j].dateTimeTo.ToString("yyyy-MM-dd HH:mm:ss") + "'";
+                                DateTime[] commandI = new[] { listDateTimeTimKiems[j].dateTimeFrom, listDateTimeTimKiems[j].dateTimeTo };
                                 listComands.Add(commandI);
                             }
                             //doi chieu song song                        
@@ -929,17 +926,15 @@ namespace STM_KhaiThac_AnNinh
             rebindGridForPageChange();
         }
 
-        private void LoadCountEventTimKiem(List<string> listCommands)
+        private void LoadCountEventTimKiem(List<DateTime[]> listCommands)
         {
             try
             {
                 long count = 0;
                 for (int i = 0; i < listCommands.Count; i++)
                 {
-                    Configuration.logger.Information(listCommands[i]);
-                    object ob = MainForm.configs.GetValue(listCommands[i]);
-                    if (ob != null && ob.ToString() != "")
-                        count += Convert.ToInt64(ob.ToString());
+                    long ob = MainForm.configs.Try(() => MainForm.configs.Repo.Reports.CountEvents(EventTables.Face, listCommands[i][0], listCommands[i][1]), 0L);
+                    count += ob;
                 }
 
                 MainForm.configs.SetControlPropertyValue(lblKhuonMatDaDoiChieu, "Text", count.ToString("n0"));
@@ -1031,10 +1026,7 @@ namespace STM_KhaiThac_AnNinh
                                 if (listKQSoSanhs2[i].cam_name != "themanh" && evDateTime >= dateFrom && evDateTime <= dateTo)
                                 {
                                     string fileAnh = listKQSoSanhs2[i].face_img_path;
-                                    string tenBang_ = "tblEvent_" + evDateTime.ToString("yyyy_MM");
-                                    string command = "select top(1) ChiTietJson from " + tenBang_ + " where FileAnh = N'" + fileAnh + "'";
-                      
-                                    object ob = MainForm.configs.GetValue(command);
+                                    object ob = MainForm.configs.Try(() => (object)MainForm.configs.Repo.Reports.FaceDetailJsonByImage(fileAnh), null);
                                     if (ob != null)
                                     {
                                         string ChiTietJson = ob.ToString();
@@ -1218,9 +1210,7 @@ namespace STM_KhaiThac_AnNinh
                     }
                     else
                     {
-                        string tenBang = "tblEvent_" + evDateTime.ToString("yyyy_MM");
-                        string command = "select top(" + count1 + ") FileAnh from " + tenBang + " where FileAnhGoc = N'" + imageFileToanCanh + "'";
-                        DataTable dt = MainForm.configs.GetTable(command);
+                        DataTable dt = MainForm.configs.Repo.Reports.FaceImagesOfOriginal(imageFileToanCanh, count1);
                         if (dt != null && dt.Rows.Count > 0)
                         {
                             foreach (DataRow dtr in dt.Rows)

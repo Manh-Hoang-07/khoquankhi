@@ -38,7 +38,7 @@ namespace STM_KhaiThac_AnNinh
 
         private string printTitle1 = "";
         private string printTitle2 = "";
-        private string commandDK = "";
+        private List<EventCond> commandDK = new List<EventCond>();
 
         private string currentMaUID = "";
         private Int64 currentIDEvent = 0;
@@ -154,7 +154,7 @@ namespace STM_KhaiThac_AnNinh
                 if (cbxCamera.SelectedIndex > 0)//không phải tất cả
                 {
                     //commandDK += " and indexCamera = " + (cbxCamera.SelectedIndex - 1);
-                    commandDK += " and ViTri = N'" + cbxCamera.Text + "'";
+                    commandDK.Add(new EventCond("ViTri", "=", cbxCamera.Text));
                 }
 
 
@@ -164,10 +164,10 @@ namespace STM_KhaiThac_AnNinh
 
 
                 if (doTinCayTimKiem > 0)
-                    commandDK += " and Confidence >= " + doTinCayTimKiem;
+                    commandDK.Add(new EventCond("Confidence", ">=", (double)doTinCayTimKiem));
 
                 if (cbxKiemDuyet.SelectedIndex > 0)
-                    commandDK += " and TrangThaiKiemDuyet = " + (cbxKiemDuyet.SelectedIndex - 1);
+                    commandDK.Add(new EventCond("TrangThaiKiemDuyet", "=", cbxKiemDuyet.SelectedIndex - 1));
 
                 indexSapXep = cbxSapXep.SelectedIndex;
 
@@ -329,38 +329,39 @@ namespace STM_KhaiThac_AnNinh
                         for (int i = 0; i < listDateTimeTimKiems.Count; i++)
                         {
                             string loiCanhBao = "";
-                            string bangEvent = "tblEventBS_" + listDateTimeTimKiems[i].dateTimeFrom.ToString("yyyy_MM");
+                            string bangEvent = "";
 
                             switch(loaiBaoCaoAnNinh)
                             {
                                 case BAOCAO_DAMDONG:
                                     loiCanhBao = StaticPool.language != "en-US" ? "Đám đông" : "CROWD";
-                                    bangEvent = "tblEventDamDong_" + listDateTimeTimKiems[i].dateTimeFrom.ToString("yyyy_MM");
+                                    bangEvent = EventTables.Crowd;
                                     break;
                                 case BAOCAO_VUNGCAM:
                                     loiCanhBao = StaticPool.language != "en-US" ? "VÙNG CẤM (KHUÔN MẶT)" : "PROHIBITED ZONE";
-                                    bangEvent = "tblEventVungCam_" + listDateTimeTimKiems[i].dateTimeFrom.ToString("yyyy_MM");
+                                    bangEvent = EventTables.RestrictedArea;
                                     break;
                                 case BAOCAO_KHOICHAY:
                                     loiCanhBao = StaticPool.language != "en-US" ? "KHÓI CHÁY" : "FIRE SMOKE";
-                                    bangEvent = "tblEventKhoiChay_" + listDateTimeTimKiems[i].dateTimeFrom.ToString("yyyy_MM");
+                                    bangEvent = EventTables.FireSmoke;
                                     break;
                                 case BAOCAO_DANHNHAU:
                                     loiCanhBao = StaticPool.language != "en-US" ? "ĐÁNH NHAU" : "FIGHT WARNING";
-                                    bangEvent = "tblEventDanhNhau_" + listDateTimeTimKiems[i].dateTimeFrom.ToString("yyyy_MM");
+                                    bangEvent = EventTables.Fight;
                                     break;
                                 case BAOCAO_NGA:
                                     loiCanhBao = StaticPool.language != "en-US" ? "VÙNG CẤM" : "PROHIBITED ZONE";
-                                    bangEvent = "tblEventVungCam_" + listDateTimeTimKiems[i].dateTimeFrom.ToString("yyyy_MM");
+                                    bangEvent = EventTables.RestrictedArea;
                                     break;
                                 default:
                                     break;
                             }
 
-                            string commandString = "select * from " + bangEvent + " where XacNhanXoa = '" + xacNhanXoa + "' and EventDateTime >= '" + listDateTimeTimKiems[i].dateTimeFrom.ToString("yyyy-MM-dd HH:mm:ss") + "' and EventDateTime <= '" + listDateTimeTimKiems[i].dateTimeTo.ToString("yyyy-MM-dd HH:mm:ss") + "'" + commandDK;
-                            Configuration.logger.Error(commandString);
-                            DataTable dt = new DataTable();
-                            dt = MainForm.configs.GetTable(commandString);
+                            if (bangEvent == "")
+                                continue;   // loại báo cáo không có bảng sự kiện
+                            var dieuKien = new List<EventCond>(commandDK);
+                            dieuKien.Add(new EventCond("XacNhanXoa", "=", xacNhanXoa));
+                            DataTable dt = MainForm.configs.Repo.Reports.Events(bangEvent, listDateTimeTimKiems[i].dateTimeFrom, listDateTimeTimKiems[i].dateTimeTo, dieuKien);
 
                             if (dt != null && dt.Rows.Count > 0)
                             {
@@ -627,8 +628,7 @@ namespace STM_KhaiThac_AnNinh
                 //D:\DuLieuAnh\2023_Thang_05\30_05_2023\Cam3\095732_338_Cam3_View100ID_63_63_1BBAI.jpgVHDD.jpg              SQL[FileAnh]
                 //D:\DuLieuAnh\2023_Thang_05\30_05_2023\Cam3\095732_338_Cam3_View100ID_63_63_1BBAI.jpgVHDD.jpg.jpg          Ko lưu đường dẫn
 
-                string command = "select top(1) FileAnhGoc, FileAnh, EventDateTime, ViTri, IPMayXuLy, MaSoDiemGS from " + bangEvent + " where ID = " + idEvent;
-                DataTable dt = MainForm.configs.GetTable(command);
+                DataTable dt = MainForm.configs.Repo.Reports.Event(bangEvent, idEvent, new[] { "FileAnhGoc", "FileAnh", "EventDateTime", "ViTri", "IPMayXuLy", "MaSoDiemGS" });
                 if (dt != null && dt.Rows.Count > 0)
                 {
 
@@ -708,7 +708,7 @@ namespace STM_KhaiThac_AnNinh
 
                 printTitle1 = "";
                 printTitle2 = "";
-                commandDK = "";
+                commandDK = new List<EventCond>();
 
                 lblTotal.Text = "Total: 0";
                 dataGridView.Rows.Clear();
@@ -838,9 +838,9 @@ namespace STM_KhaiThac_AnNinh
                         {
                             Int64 idFaceEvent = Convert.ToInt64(row.Cells["IDEventColumn"].Value.ToString());
                             string bangEvent = dataGridView.CurrentRow.Cells["BangEventColumn"].Value.ToString();
-                            string command = "update " + bangEvent + " set XacNhanXoa = '1' where ID = " + idFaceEvent + "";
+                            var sets = new Dictionary<string, object> { { "XacNhanXoa", true } };
 
-                            if (MainForm.configs.ExecuteCommand(command))
+                            if (MainForm.configs.Try(() => MainForm.configs.Repo.Reports.UpdateEvent(bangEvent, idFaceEvent, sets)))
                             {
                                 dataGridView.Rows.RemoveAt(row.Index);
                             }
@@ -879,8 +879,8 @@ namespace STM_KhaiThac_AnNinh
                             string bangEvent = row.Cells["BangEventColumn"].Value.ToString();
                             if (frm.LyDo == "Bỏ qua")
                             {
-                                string command = "update " + bangEvent + " set TrangThaiKiemDuyet = 2, NguoiKiemDuyet = N'" + MainForm.configs.currentUser.Name + "' where ID = " + idFaceEvent + "";
-                                if (MainForm.configs.ExecuteCommand(command))
+                                var sets = new Dictionary<string, object> { { "TrangThaiKiemDuyet", 2 }, { "NguoiKiemDuyet", MainForm.configs.currentUser.Name } };
+                                if (MainForm.configs.Try(() => MainForm.configs.Repo.Reports.UpdateEvent(bangEvent, idFaceEvent, sets)))
                                 {
                                     row.Cells["NguoiXuLyColumn"].Value = MainForm.configs.currentUser.Name;
                                     row.Cells["TrangThaiColumn"].Value = "Bỏ qua";
@@ -889,8 +889,8 @@ namespace STM_KhaiThac_AnNinh
                             }
                             else
                             {
-                                string command = "update " + bangEvent + " set TrangThaiKiemDuyet = 1, NguoiKiemDuyet = N'" + MainForm.configs.currentUser.Name + "', GhiChuKiemDuyet = N'" + frm.LyDo + "' where ID = " + idFaceEvent + "";
-                                if (MainForm.configs.ExecuteCommand(command))
+                                var sets = new Dictionary<string, object> { { "TrangThaiKiemDuyet", 1 }, { "NguoiKiemDuyet", MainForm.configs.currentUser.Name }, { "GhiChuKiemDuyet", frm.LyDo } };
+                                if (MainForm.configs.Try(() => MainForm.configs.Repo.Reports.UpdateEvent(bangEvent, idFaceEvent, sets)))
                                 {
                                     row.Cells["NguoiXuLyColumn"].Value = MainForm.configs.currentUser.Name;
                                     row.Cells["TrangThaiColumn"].Value = "Đã xử lý";
@@ -927,10 +927,10 @@ namespace STM_KhaiThac_AnNinh
                         {
                             Int64 idFaceEvent = Convert.ToInt64(row.Cells["IDEventColumn"].Value.ToString());
                             string bangEvent = row.Cells["BangEventColumn"].Value.ToString();
-                            string command = "update " + bangEvent + " set TrangThaiKiemDuyet = 2, NguoiKiemDuyet = N'" + MainForm.configs.currentUser.Name + "' where ID = " + idFaceEvent + "";
+                            var sets = new Dictionary<string, object> { { "TrangThaiKiemDuyet", 2 }, { "NguoiKiemDuyet", MainForm.configs.currentUser.Name } };
                             if (cbxLoaiBaoCao.SelectedIndex == 7)//tai nan, giao thong
                             {
-                                if (MainForm.configs.databaseConnection.ExecuteCommand(command))
+                                if (MainForm.configs.Try(() => MainForm.configs.Repo.Reports.UpdateEvent(bangEvent, idFaceEvent, sets)))
                                 {
                                     row.Cells["NguoiXuLyColumn"].Value = MainForm.configs.currentUser.Name;
                                     row.Cells["TrangThaiColumn"].Value = StaticPool.language != "en-US" ? "Bỏ qua" : "Ignored";
@@ -939,7 +939,7 @@ namespace STM_KhaiThac_AnNinh
                             }
                             else
                             {
-                                if (MainForm.configs.ExecuteCommand(command))
+                                if (MainForm.configs.Try(() => MainForm.configs.Repo.Reports.UpdateEvent(bangEvent, idFaceEvent, sets)))
                                 {
                                     row.Cells["NguoiXuLyColumn"].Value = MainForm.configs.currentUser.Name;
                                     row.Cells["TrangThaiColumn"].Value = StaticPool.language != "en-US" ? "Bỏ qua" : "Ignored";
@@ -973,8 +973,7 @@ namespace STM_KhaiThac_AnNinh
                     {
                         Int64 idEvent = Convert.ToInt64(dataGridView.CurrentRow.Cells["IDEventColumn"].Value.ToString());
                         string tenBang = dataGridView.CurrentRow.Cells["BangEventColumn"].Value.ToString();
-                        string command = "select KiemDuyetKM, GhiChuKiemDuyet from " + tenBang + " where ID = " + idEvent;
-                        DataTable dt = MainForm.configs.GetTable(command);
+                        DataTable dt = MainForm.configs.Repo.Reports.Event(tenBang, idEvent, new[] { "KiemDuyetKM", "GhiChuKiemDuyet" });
                         if (dt != null && dt.Rows.Count > 0)
                         {
                             DataRow dtr = dt.Rows[0];
@@ -985,10 +984,10 @@ namespace STM_KhaiThac_AnNinh
                             frm.LyDoKiemDuyet = ghiChuKiemDuyet;
                             if (frm.ShowDialog() == DialogResult.OK)
                             {
-                                string command_update = "update " + tenBang + " set KiemDuyetKM = " + frm.KiemDuyetKM + ", GhiChuKiemDuyet = N'" + frm.LyDoKiemDuyet + "' where ID = " + idEvent;
+                                var sets = new Dictionary<string, object> { { "KiemDuyetKM", frm.KiemDuyetKM }, { "GhiChuKiemDuyet", frm.LyDoKiemDuyet } };
                                 //Clipboard.SetText(command_update);
                                 //MessageBox.Show(command_update);
-                                if (!MainForm.configs.ExecuteCommand(command_update))
+                                if (!MainForm.configs.Try(() => MainForm.configs.Repo.Reports.UpdateEvent(tenBang, idEvent, sets)))
                                 {
                                     frmMessage frmM = new frmMessage();
                                     frmM.Message = StaticPool.language != "en-US" ? "Lỗi lưu dữ liệu SQL" : "Error saving data";
@@ -1013,8 +1012,8 @@ namespace STM_KhaiThac_AnNinh
                                     Int64 idEvent = Convert.ToInt64(row.Cells["IDEventColumn"].Value.ToString());
                                     string tenBang = row.Cells["BangEventColumn"].Value.ToString();
 
-                                    string command_update = "update " + tenBang + " set KiemDuyetKM = " + frm.KiemDuyetKM + ", GhiChuKiemDuyet = N'" + frm.LyDoKiemDuyet + "' where ID = " + idEvent;
-                                    if (!MainForm.configs.ExecuteCommand(command_update))
+                                    var sets = new Dictionary<string, object> { { "KiemDuyetKM", frm.KiemDuyetKM }, { "GhiChuKiemDuyet", frm.LyDoKiemDuyet } };
+                                    if (!MainForm.configs.Try(() => MainForm.configs.Repo.Reports.UpdateEvent(tenBang, idEvent, sets)))
                                     {
                                         frmMessage frmM = new frmMessage();
                                         frmM.Message = StaticPool.language != "en-US" ? "Lỗi lưu dữ liệu SQL" : "Error saving data";
@@ -1348,8 +1347,7 @@ namespace STM_KhaiThac_AnNinh
         {
             try
             {
-                string commandGetinfor_GhiHinh = "select top(1) * from tblRecordingFile where CameraID = " + MaSoDiemGS_current + " and CreationTime <= '" + EventDateTime_current + "' order by id desc";
-                DataTable dt = MainForm.configs.databaseConnection_Cam.GetTable(commandGetinfor_GhiHinh);
+                DataTable dt = MainForm.configs.Repo.RecordingFiles.GetLatestBefore(MaSoDiemGS_current, EventDateTime_current);
                 if (dt != null && dt.Rows.Count > 0)
                 {
                     DataRow dtr = dt.Rows[0];

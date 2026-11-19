@@ -1,6 +1,7 @@
 ﻿
 using Newtonsoft.Json;
-using SilverSea.Databases;
+using Pg;
+using System.ServiceProcess;
 using SilverSea.Registration;
 using SilverSea.Untilities;
 using SilverSea.Video.Tools;
@@ -75,8 +76,11 @@ namespace STM_KhaiThac_AnNinh
         public ElasticClient clientES = null;
         #region database connection info
         // database connection
-        public IConnection databaseConnection = null;
-        public IConnection databaseConnection_Cam = null;
+        /// <summary>Kết nối PostgreSQL dùng chung (Pg.Db): lệnh nào lỗi thì ném exception; lỗi cuối cùng nằm ở lastDbError.</summary>
+        public Db db = null;
+        public string lastDbError = "";
+        Repositories repo;
+        public Repositories Repo { get { return repo ?? (repo = new Repositories(db)); } }
         // ip server computer
         public static string IPMayChu = "192.168.1.1";
         public string ipMayChuLuuAnh = "127.0.0.1";
@@ -88,8 +92,8 @@ namespace STM_KhaiThac_AnNinh
 
         // database config
         public static int databaseType = 0; // 0: sql server, 1: ms access
-        public static string databaseServerName = "Microsoft.Jet.OLEDB.4.0"; // with access database, this is jet engine
-        public static string databaseName = Application.StartupPath + "\\RedLightViolation.mdb"; // with access database, this is database path
+        public static string databaseServerName = "localhost"; // PostgreSQL: host hoặc host:port
+        public static string databaseName = "dbstmanninh_test";
         public static int databaseAuthentication = 0;
         public static string databaseUserName = "";
         public static string databasePassword = "spthai";
@@ -244,47 +248,32 @@ namespace STM_KhaiThac_AnNinh
         {
             LoadAppSettingFile();
 
-            
             // create database connection
-            databaseConnection = new SqlServerConnection();
-            databaseConnection.ServerName = databaseServerName;
-            databaseConnection.DatabaseName = databaseName;
-            databaseConnection.Authentication = databaseAuthentication;
-            databaseConnection.UserName = databaseUserName;
-            databaseConnection.Password = databasePassword;
-            databaseConnection.EnableMARS = databaseEnableMARS;
-            databaseConnection.DatabaseConnectionErrorEvent += new DatabaseConnectionErrorEventHandler(databaseConnection_DatabaseConnectionErrorEvent);
+            // PostgreSQL: databaseServerName có thể là "host" hoặc "host:port"
+            db = new Db(new PgOptions { Host = databaseServerName, Database = databaseName, Username = databaseUserName, Password = databasePassword });
+            db.Error += db_Error;
 
-            if (!databaseConnection.Open())
+            string dbError;
+            if (!db.Ping(out dbError))
             {
+                lastDbError = dbError;
+                logger.Error("Không kết nối được CSDL PostgreSQL: " + dbError);
                 frmMessage frm = new frmMessage();
-                frm.Message = "Lỗi kết nối tới CSDL AN NINH";
+                frm.Message = "Lỗi kết nối tới CSDL PostgreSQL";
                 frm.ShowDialog();
 
                 Application.Exit();
+            }
+            else
+            {
+                // KHÔNG tự nâng cấp CSDL khi khởi động: chỉ báo nếu thiếu version
+                string loiVersion = CheckSchemaVersion();
+                if (loiVersion != null)
+                    MessageBox.Show(loiVersion + Environment.NewLine + Environment.NewLine + "Chạy \"" + Path.GetFileName(Application.ExecutablePath) + " --migrate\" (module khaithac) hoặc nhờ quản trị viên chạy \"--migrate\" của STM_CanhBao_Server (module canhbao) trước khi dùng đủ chức năng.", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
             }
 
             LoadOEMinfo();
             CheckLocalReport();
-
-            databaseConnection_Cam = new SqlServerConnection();
-            databaseConnection_Cam.ServerName = databaseServerName_Cam;
-            databaseConnection_Cam.DatabaseName = databaseName_Cam;
-            databaseConnection_Cam.Authentication = databaseAuthentication_Cam;
-            databaseConnection_Cam.UserName = databaseUserName_Cam;
-            databaseConnection_Cam.Password = databasePassword_Cam;
-            databaseConnection_Cam.EnableMARS = databaseEnableMARS_Cam;
-            databaseConnection_Cam.DatabaseConnectionErrorEvent += new DatabaseConnectionErrorEventHandler(databaseConnection_DatabaseConnectionErrorEvent);
-
-
-            if (!databaseConnection_Cam.Open())
-            {
-                frmMessage frm = new frmMessage();
-                frm.Message = "Lỗi kết nối tới CSDL ViewPro";
-                frm.ShowDialog();
-
-                Application.Exit();
-            }
         }
         #endregion
 
@@ -305,253 +294,143 @@ namespace STM_KhaiThac_AnNinh
         #endregion
 
         #region Database
-        public bool ExecuteCommand(string commandString, ref Int64 idTable)
+        /// <summary>Ghi nhật ký thao tác của người dùng hiện tại vào tbl_logs (dùng tham số, an toàn với dấu ').</summary>
+        public bool GhiLog(string mota)
         {
-            bool ret = false;
-            object ob = databaseConnection.GetValue(commandString + ";SELECT SCOPE_IDENTITY()");
-            if (ob != null)
-            {
-                idTable = Int64.Parse(ob.ToString());
-
-                ret = true;
-            }
-
-            return ret;
+            User u = MainForm.configs.currentUser;
+            return Try(() => Repo.Logs.Write(thisComputerIP, GetDateTimeFromServer(), u != null ? u.Login : "", u != null ? u.Name : "", mota));
         }
 
-        public bool ExecuteCommand(string commandString)
+        /// <summary>Chạy thao tác DB, lỗi thì trả false (lỗi đã được ghi log qua db_Error). Dùng cho luồng giao diện cần chạy tiếp khi DB lỗi.</summary>
+        public bool Try(Func<bool> action)
         {
-            bool ret = false;
-
-            if (databaseConnection.ExecuteCommand(commandString))
-            {
-                ret = true;
-            }
-
-            return ret;
+            return Try(action, false);
         }
 
-        public bool ExecuteCommand(string commandString, string param1, byte[] value1)
+        public T Try<T>(Func<T> action, T onError)
         {
-            bool ret = false;
-
-            if (databaseConnection.ExecuteCommand(commandString, param1, value1))
-            {
-                ret = true;
-            }
-
-            return ret;
-        }
-
-        public DataTable GetTable(string commandString)
-        {
-            return databaseConnection.GetTable(commandString);
-        }
-
-        public Object GetValue(string commandString)
-        {
-            return databaseConnection.GetValue(commandString);
+            try { return action(); }
+            catch { return onError; }
         }
 
         public bool IsMainDatabaseConnected()
         {
-            //bool ret = true;
-
-            //if (databaseConnection != null)
-            //{
-            //    if (databaseConnection.State == ConnectionState.Closed || databaseConnection.State == ConnectionState.Broken)
-            //        ret = false;
-            //}
-            //else
-            //    ret = false;
-
-            //return ret;
-
-            if (databaseConnection != null)
-            {
-                if (databaseConnection.State == ConnectionState.Open)
-                    return true;
-            }
-
-            return true;
+            string err;
+            return db != null && db.Ping(out err);
         }
 
-
-
+        // Kết nối lấy từ pool theo từng lệnh nên không còn "mở/đóng": chỉ kiểm tra lại được hay chưa
         public void OpenMainDatabaseConnection()
         {
-            if (databaseConnection != null)
-                databaseConnection.Open();
+            string err;
+            if (db != null && !db.Ping(out err))
+                lastDbError = err;
         }
-
-
 
         public void CloseDatabaseConnection()
         {
-            if (databaseConnection != null)
-                databaseConnection.Close();
         }
 
-        // database connection errror event
-        public void databaseConnection_DatabaseConnectionErrorEvent(string errorEvent)
+        // Db bắn sự kiện trước khi ném lỗi: ghi log + nhớ lỗi cuối
+        void db_Error(string sql, Exception ex)
         {
-            logger.Error(errorEvent);
+            lastDbError = ex.Message;
+            logger.Error("SQL lỗi: " + ex.Message + " | " + sql);
         }
 
+        /// <summary>Version CSDL cao nhất đã áp dụng của một module trong tbl_schema_versions (0 nếu chưa có).</summary>
+        public int GetSchemaVersion(string module)
+        {
+            bool exists = db.Scalar<bool>("select to_regclass('tbl_schema_versions') is not null");
+            if (!exists) return 0;
+            return db.Scalar<int?>("select max(version) from tbl_schema_versions where module = @module", new { module = module }) ?? 0;
+        }
+
+        /// <summary>Thông báo (hoặc null nếu đủ) khi CSDL chưa được nâng cấp. Phần mềm KHÔNG tự nâng cấp khi khởi động: chạy "--migrate" của phần mềm sở hữu module.</summary>
+        public string CheckSchemaVersion()
+        {
+            try
+            {
+                var thieu = new List<string>();
+                int khaithac = GetSchemaVersion(SchemaModuleKhaiThac);
+                if (khaithac < MinSchemaKhaiThac) thieu.Add("module '" + SchemaModuleKhaiThac + "' version " + khaithac + " (cần >= " + MinSchemaKhaiThac + ", chạy \"--migrate\" của phần mềm này)");
+                int canhbao = GetSchemaVersion(SchemaModuleCanhBao);
+                if (canhbao < MinSchemaCanhBao) thieu.Add("module '" + SchemaModuleCanhBao + "' version " + canhbao + " (cần >= " + MinSchemaCanhBao + ", chạy \"--migrate\" của STM_CanhBao_Server)");
+                return thieu.Count == 0 ? null : "CSDL chưa được nâng cấp: " + string.Join("; ", thieu) + ".";
+            }
+            catch (Exception ex)
+            {
+                logger.Error("Kiểm tra version CSDL lỗi: " + ex);
+                return "Không kiểm tra được version CSDL: " + ex.Message;
+            }
+        }
+
+        public const string SchemaModuleKhaiThac = "khaithac";
+        public const int MinSchemaKhaiThac = 1;
+        /// <summary>Module của STM_CanhBao_Server (bộ IO, điểm báo động, camera của tủ kỹ thuật).</summary>
+        public const string SchemaModuleCanhBao = "canhbao";
+        public const int MinSchemaCanhBao = 3;
 
         // get current datetime
         public DateTime GetDateTimeFromServer()
         {
-            DateTime dateTime = DateTime.Now;
-            try
-            {
-                DataTable dt = MainForm.configs.databaseConnection.GetTable("SELECT GETDATE() AS CurrentDateTime");
-                if (dt != null && dt.Rows.Count == 1)
-                {
-                    dateTime = Convert.ToDateTime(dt.Rows[0]["CurrentDateTime"].ToString());
-                }
-            }
-            catch
-            {
-                return dateTime;
-            }
-
-
-            return dateTime;
-        }
-
-        public bool IsColumnExist(string columnName, string tableName)
-        {
-            return databaseConnection.IsColumnExist(columnName, tableName);
-        }
-
-        public bool IsTableExist(string tableName)
-        {
-            return databaseConnection.IsTableExist(tableName);
+            return DateTime.Now;
         }
 
         #endregion
 
-        #region Tủ kỹ thuật
+        #region Bộ IO, tủ kỹ thuật, máy tính giám sát (trạng thái thiết bị: dữ liệu cấu hình từ PostgreSQL, trạng thái nhận qua MQTT)
+        /// <summary>Danh sách bộ IO (khai báo ở STM_CanhBao_Server / STM_CanhBao_Client); tủ kỹ thuật chỉ tham chiếu.</summary>
+        public List<IoModuleObject> ioModules = new List<IoModuleObject>();
+
+        public IoModuleObject GetIoModule(int id)
+        {
+            return ioModules.FirstOrDefault(m => m.ID == id);
+        }
+
+        public void LoadIoModules()
+        {
+            try
+            {
+                var list = new List<IoModuleObject>();
+                foreach (IoModuleRecord r in Repo.IoModules.GetAll())
+                    list.Add(CabinetMap.ToObject(r));
+                ioModules = list;
+            }
+            catch (Exception ex)
+            {
+                logger.Error("Error while loading table IoModules: " + ex.Message);
+            }
+        }
+
+        // load tủ kỹ thuật (kèm điểm báo động và camera); nạp bộ IO trước để tham chiếu
         public void LoadTuKyThuat()
         {
             try
             {
+                LoadIoModules();
                 tuKyThuats.Clear();
-                string commandString = "select * from tblTuKyThuat order by ID";
-                DataTable table = databaseConnection.GetTable(commandString);
-                if (table != null)
-                {
-                    int numRows = table.Rows.Count;
-                    if (numRows > 0)
-                    {
-                        try
-                        {
-                            for (int i = 0; i < numRows; i++)
-                            {
-                                DataRow dtr = table.Rows[i];
-
-                                TuKyThuatObject tuKyThuat = new TuKyThuatObject();
-                                tuKyThuat.ID = Convert.ToInt32(dtr["ID"].ToString());
-                                tuKyThuat.MaTu = Convert.ToInt16(dtr["MaTu"].ToString());
-                                tuKyThuat.ViTri = dtr["ViTri"].ToString();
-
-                                tuKyThuat.IPIOAdam = dtr["IPIOAdam"].ToString();
-                                tuKyThuat.TenBoBaoDong1 = dtr["TenBoBaoDong1"].ToString();
-                                tuKyThuat.InputIOBaoDong1 = Convert.ToInt32(dtr["InputIOBaoDong1"].ToString());
-                                tuKyThuat.TenBoBaoDong2 = dtr["TenBoBaoDong2"].ToString();
-                                tuKyThuat.InputIOBaoDong2 = Convert.ToInt32(dtr["InputIOBaoDong2"].ToString());
-
-                                tuKyThuat.IPCam1 = dtr["IPCam1"].ToString();
-                                tuKyThuat.TenCam1 = dtr["TenCam1"].ToString();
-                                tuKyThuat.IPCam2 = dtr["IPCam2"].ToString();
-                                tuKyThuat.TenCam2 = dtr["TenCam2"].ToString();
-                                tuKyThuat.IPCam3 = dtr["IPCam3"].ToString();
-                                tuKyThuat.TenCam3 = dtr["TenCam3"].ToString();
-                                tuKyThuat.IPCam4 = dtr["IPCam4"].ToString();
-                                tuKyThuat.TenCam4 = dtr["TenCam4"].ToString();
-                                tuKyThuat.IPCam5 = dtr["IPCam5"].ToString();
-                                tuKyThuat.TenCam5 = dtr["TenCam5"].ToString();
-                                tuKyThuat.IPCam6 = dtr["IPCam6"].ToString();
-                                tuKyThuat.TenCam6 = dtr["TenCam6"].ToString();
-
-                                tuKyThuats.Add(tuKyThuat);
-                            }
-                        }
-                        catch (Exception ex)
-                        {
-                            //MessageBox.Show("Lỗi truy cập CSDL/Load Diem Giam Sat: " + ex.Message);
-                            logger.Error(ex.ToString());
-                        }
-                    }
-                }
+                foreach (CabinetDetail d in Repo.Cabinets.GetAllWithDevices())
+                    tuKyThuats.Add(CabinetMap.ToObject(d));
             }
             catch (Exception ex)
             {
-                //MessageBox.Show("Error while loading and diplay table User: " + ex.Message, "Message", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                logger.Error("Error while loading and diplay table DiemGiamSat: " + ex.Message);
+                logger.Error("Error while loading table TuKyThuat: " + ex.Message);
             }
         }
-        #endregion
 
-        #region Máy tính giám sát
+        // load máy tính giám sát
         public void LoadMayTinhGiamSat()
         {
             try
             {
                 mayTinhs.Clear();
-                string commandString = "select * from tblMayTinhGiamSat order by ID";
-                DataTable table = databaseConnection.GetTable(commandString);
-                if (table != null)
-                {
-                    int numRows = table.Rows.Count;
-                    if (numRows > 0)
-                    {
-                        try
-                        {
-                            for (int i = 0; i < numRows; i++)
-                            {
-                                DataRow dtr = table.Rows[i];
-
-                                MayTinhObject mayTinhGS = new MayTinhObject();
-                                mayTinhGS.ID = Convert.ToInt32(dtr["ID"].ToString());
-                                mayTinhGS.MaSo = Convert.ToInt16(dtr["MaSo"].ToString());
-                                mayTinhGS.TenMayTinh = dtr["TenMayTinh"].ToString();
-
-                                mayTinhGS.IPMayTinh = dtr["IPMayTinh"].ToString();
-                                mayTinhGS.ThoiGianUpdate = Convert.ToDateTime(dtr["ThoiGianUpdate"].ToString());
-
-
-                                mayTinhGS.trangThaiCPU = dtr["TrangThaiCPU"].ToString();
-                                mayTinhGS.trangThaiRam = dtr["TrangThaiRam"].ToString();
-                                mayTinhGS.trangThaiDownload = dtr["TrangThaiDownload"].ToString();
-                                mayTinhGS.trangThaiUpload = dtr["TrangThaiUpload"].ToString();
-                                mayTinhGS.trangThaiOssd = dtr["TrangThaiOssd"].ToString();
-                                mayTinhGS.trangThaiOdata = dtr["TrangThaiOdata"].ToString();
-
-                                mayTinhGS.tenPM1 = dtr["TenPM1"].ToString();
-                                mayTinhGS.trangThaiPM1 = dtr["trangThaiPM1"].ToString();
-                                mayTinhGS.tenPM2 = dtr["TenPM2"].ToString();
-                                mayTinhGS.trangThaiPM2 = dtr["trangThaiPM2"].ToString();
-                                mayTinhGS.tenPM3 = dtr["TenPM3"].ToString();
-                                mayTinhGS.trangThaiPM3 = dtr["trangThaiPM3"].ToString();
-
-                                mayTinhs.Add(mayTinhGS);
-                            }
-                        }
-                        catch (Exception ex)
-                        {
-                            //MessageBox.Show(ex.ToString());
-                            //MessageBox.Show("Lỗi truy cập CSDL/Load Diem Giam Sat: " + ex.Message);
-                            logger.Error(ex.ToString());
-                        }
-                    }
-                }
+                foreach (MonitoredComputerRecord r in Repo.Computers.GetAll())
+                    mayTinhs.Add(CabinetMap.ToObject(r));
             }
             catch (Exception ex)
             {
-                //MessageBox.Show("Error while loading and diplay table User: " + ex.Message, "Message", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                logger.Error("Error while loading and diplay table DiemGiamSat: " + ex.Message);
+                logger.Error("Error while loading table MayTinhGiamSat: " + ex.Message);
             }
         }
         #endregion
@@ -1882,66 +1761,64 @@ namespace STM_KhaiThac_AnNinh
         {
             try
             {
-                DataTable dt = MainForm.configs.databaseConnection.GetTable("select * from tblOption where ID = 0");
+                DataTable dt = Repo.Options.GetTable();
                 if (dt != null && dt.Rows.Count > 0)
                 {
                     DataRow dtr = dt.Rows[0];
-                    soBanGhiPhanTrang = Convert.ToInt32(dtr["SoBanGhiPhanTrang"].ToString());
-                    soKhuonMatPhanTrang = Convert.ToInt32(dtr["SoKhuonMatPhanTrang"].ToString());
-                    string list_SQL = dtr["ListPhongBan"].ToString();
+                    soBanGhiPhanTrang = Convert.ToInt32(dtr["page_record_count"].ToString());
+                    soKhuonMatPhanTrang = Convert.ToInt32(dtr["page_face_count"].ToString());
+                    string list_SQL = dtr["departments_json"].ToString();
                     dsPhongBan = JsonConvert.DeserializeObject<List<string>>(list_SQL);
-                    list_SQL = dtr["ListChucVu"].ToString();
+                    list_SQL = dtr["positions_json"].ToString();
                     dsChucVu = JsonConvert.DeserializeObject<List<string>>(list_SQL);
-                    list_SQL = dtr["ListNhom"].ToString();
+                    list_SQL = dtr["groups_json"].ToString();
                     dsNhom = JsonConvert.DeserializeObject<List<string>>(list_SQL);
-                    list_SQL = dtr["ListDiaDiem"].ToString();
+                    list_SQL = dtr["locations_json"].ToString();
                     dsDiaDiem = JsonConvert.DeserializeObject<List<string>>(list_SQL);
-                    thongTinMQTTServer = JsonConvert.DeserializeObject<MQTTCauHinh>(dtr["ThongTinMQTTServer"].ToString());
+                    thongTinMQTTServer = JsonConvert.DeserializeObject<MQTTCauHinh>(dtr["mqtt_server_json"].ToString());
 
-                    list_SQL = dtr["ListGhiChuXuLyCanhBao"].ToString();
+                    list_SQL = dtr["alert_handling_notes_json"].ToString();
                     dsGhiChuXuLyCanhBao = JsonConvert.DeserializeObject<List<string>>(list_SQL);
 
-                    gioiHanLicenseCam = Convert.ToInt32(dtr["GioiHanLicenseCam"].ToString());
+                    gioiHanLicenseCam = Convert.ToInt32(dtr["camera_license_limit"].ToString());
 
-                    minChieuRongKMPhatHien = Convert.ToInt32(dtr["MinChieuRongKMPhatHien"].ToString());
-                    maxChieuRongKMPhatHien = Convert.ToInt32(dtr["MaxChieuRongKMPhatHien"].ToString());
+                    minChieuRongKMPhatHien = Convert.ToInt32(dtr["min_face_detect_width"].ToString());
+                    maxChieuRongKMPhatHien = Convert.ToInt32(dtr["max_face_detect_width"].ToString());
 
-                    isKhoaAdamKhiKhongCoSuKien = Convert.ToBoolean(dtr["IsKhoaAdamKhiKhongCoSuKien"].ToString());
-                    isLuuFileAnhTruocKhiNhanDang = Convert.ToBoolean(dtr["IsLuuFileAnhTruocKhiNhanDang"].ToString());
+                    isKhoaAdamKhiKhongCoSuKien = Convert.ToBoolean(dtr["is_lock_adam_when_no_event"].ToString());
+                    isLuuFileAnhTruocKhiNhanDang = Convert.ToBoolean(dtr["is_save_image_before_recognition"].ToString());
 
-                    //string result_XaBon = JsonConvert.SerializeObject(nguongConfidenceEmotion, Newtonsoft.Json.Formatting.Indented);
-                    //MessageBox.Show(result_XaBon);
-                    string gioiHanEmotion = dtr["NguongConfidenceEmotion"].ToString();
+                    string gioiHanEmotion = dtr["emotion_confidence_threshold_json"].ToString();
                     if (gioiHanEmotion != "")
                         nguongConfidenceEmotion = JsonConvert.DeserializeObject<NguongConfidenceEmotion>(gioiHanEmotion);
 
-                    tgGomNhom = Convert.ToInt32(dtr["TGGomNhom"].ToString());
-                    isLuuKMKhongCoDacTrung = Convert.ToBoolean(dtr["LuuKMKhongCoDacTrung"].ToString());
+                    tgGomNhom = Convert.ToInt32(dtr["group_merge_seconds"].ToString());
+                    isLuuKMKhongCoDacTrung = Convert.ToBoolean(dtr["is_save_face_without_feature"].ToString());
 
-                    nguongScoreThapNhat = Convert.ToDouble(dtr["NguongScoreThapNhat"].ToString());
-                    nguongScoreCaoNhat = Convert.ToDouble(dtr["NguongScoreCaoNhat"].ToString());
-                    nguongChonTrackbarDoiChieu = Convert.ToInt32(dtr["NguongChonTrackbarDoiChieu"].ToString());
-                    nguongChonTrackbarDoiChieu2 = Convert.ToInt32(dtr["NguongChonTrackbarDoiChieu2"].ToString());
+                    nguongScoreThapNhat = Convert.ToDouble(dtr["min_score_threshold"].ToString());
+                    nguongScoreCaoNhat = Convert.ToDouble(dtr["max_score_threshold"].ToString());
+                    nguongChonTrackbarDoiChieu = Convert.ToInt32(dtr["match_trackbar_threshold"].ToString());
+                    nguongChonTrackbarDoiChieu2 = Convert.ToInt32(dtr["match_trackbar_threshold2"].ToString());
 
-                    ghKetQuaTrongElasticSearch = Convert.ToInt32(dtr["GHKetQuaTrongElasticSearch"].ToString());
-                    soThangLuuDuLieuFaceSearch = Convert.ToInt32(dtr["SoThangLuuDuLieuFaceSearch"].ToString());
-                    isGomNhomDoiChieuGiong = Convert.ToBoolean(dtr["IsGomNhomDoiChieuGiong"].ToString());
-                    isGomNhomDoiChieuKhac = Convert.ToBoolean(dtr["IsGomNhomDoiChieuKhac"].ToString());
-                    diemGHGomNhomDoiChieuKhac = Convert.ToDouble(dtr["DiemGHGomNhomDoiChieuKhac"].ToString());
-                    isTuoiGioiTinh = Convert.ToBoolean(dtr["IsTuoiGioiTinh"].ToString());
-                    isHienKemAnhDangKy = Convert.ToBoolean(dtr["IsHienKemAnhDangKy"].ToString());
-                    isDatNguongRiengChoMatRoNet = Convert.ToBoolean(dtr["IsDatNguongRiengChoMatRoNet"].ToString());
-                    doRongKMNguong2 = Convert.ToInt32(dtr["DoRongKMNguong2"].ToString());
-                    isFaceEmotion = Convert.ToBoolean(dtr["IsCamXuc"].ToString());
-                    isFaceKhauTrangKinhRau = Convert.ToBoolean(dtr["IsKhauTrangKinhRau"].ToString());
+                    ghKetQuaTrongElasticSearch = Convert.ToInt32(dtr["elasticsearch_result_limit"].ToString());
+                    soThangLuuDuLieuFaceSearch = Convert.ToInt32(dtr["face_search_retention_months"].ToString());
+                    isGomNhomDoiChieuGiong = Convert.ToBoolean(dtr["is_group_similar_match"].ToString());
+                    isGomNhomDoiChieuKhac = Convert.ToBoolean(dtr["is_group_different_match"].ToString());
+                    diemGHGomNhomDoiChieuKhac = Convert.ToDouble(dtr["different_match_group_score_limit"].ToString());
+                    isTuoiGioiTinh = Convert.ToBoolean(dtr["is_age_gender"].ToString());
+                    isHienKemAnhDangKy = Convert.ToBoolean(dtr["is_show_registered_image"].ToString());
+                    isDatNguongRiengChoMatRoNet = Convert.ToBoolean(dtr["is_separate_threshold_for_clear_face"].ToString());
+                    doRongKMNguong2 = Convert.ToInt32(dtr["face_width_threshold2"].ToString());
+                    isFaceEmotion = Convert.ToBoolean(dtr["is_emotion"].ToString());
+                    isFaceKhauTrangKinhRau = Convert.ToBoolean(dtr["is_mask_glasses_beard"].ToString());
 
-                    isHienMauDoiTuongCanhBao = Convert.ToBoolean(dtr["IsHienMauDoiTuongCanhBao"].ToString());
-                    thoiGianHienCanhBaoPopup = Convert.ToInt32(dtr["TGDemNguocCB"].ToString());
+                    isHienMauDoiTuongCanhBao = Convert.ToBoolean(dtr["is_show_alert_color"].ToString());
+                    thoiGianHienCanhBaoPopup = Convert.ToInt32(dtr["alert_countdown_seconds"].ToString());
                 }
             }
             catch (Exception ex)
             {
-                MessageBox.Show("Error while get information from tblOption: " + ex.ToString(), "Message", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                MessageBox.Show("Error while get information from tbl_options: " + ex.ToString(), "Message", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 logger.Error(ex.ToString());
             }
         }
@@ -1957,39 +1834,41 @@ namespace STM_KhaiThac_AnNinh
                 string luuDSDiaDiem = JsonConvert.SerializeObject(dsDiaDiem, Newtonsoft.Json.Formatting.Indented);
                 string luuDSGhiChuXuLyCanhBao = JsonConvert.SerializeObject(dsGhiChuXuLyCanhBao, Newtonsoft.Json.Formatting.Indented);
 
-                if (!ExecuteCommand("update tblOption set " +
-                    "SoBanGhiPhanTrang = " + soBanGhiPhanTrang + ", " +
-                    "SoKhuonMatPhanTrang = " + soKhuonMatPhanTrang + " , " +
-                    "ListPhongBan = N'" + luuDSPhongBan + "', " +
-                    "ListChucVu = N'" + luuDSChucVu + "', " +
-                    "ListNhom = N'" + luuDSNhom + "', " +
-                    "ListDiaDiem = N'" + luuDSDiaDiem + "', " +
-                    "ListGhiChuXuLyCanhBao = N'" + luuDSGhiChuXuLyCanhBao + "', " +
-                    "MinChieuRongKMPhatHien = " + minChieuRongKMPhatHien + ", " +
-                    "MaxChieuRongKMPhatHien = " + maxChieuRongKMPhatHien + ", " +
-                    "TGGomNhom = " + tgGomNhom + ", " +
-                    "LuuKMKhongCoDacTrung = '" + isLuuKMKhongCoDacTrung + "', " +
-                    "NguongScoreThapNhat = " + nguongScoreThapNhat + ", " +
-                    "NguongScoreCaoNhat = " + nguongScoreCaoNhat + ", " +
-                    "GHKetQuaTrongElasticSearch = " + ghKetQuaTrongElasticSearch + ", " +
-                    "SoThangLuuDuLieuFaceSearch = " + soThangLuuDuLieuFaceSearch + ", " +
-                    "NguongChonTrackbarDoiChieu = " + nguongChonTrackbarDoiChieu + ", " +
-                    "NguongChonTrackbarDoiChieu2 = " + nguongChonTrackbarDoiChieu2 + ", " +
-                    "IsGomNhomDoiChieuGiong = '" + isGomNhomDoiChieuGiong + "', " +
-                    "IsGomNhomDoiChieuKhac = '" + isGomNhomDoiChieuKhac + "', " +
-                    "DiemGHGomNhomDoiChieuKhac = " + diemGHGomNhomDoiChieuKhac + ", " +
-                    "IsTuoiGioiTinh = '" + isTuoiGioiTinh + "', " +
-                    "IsHienKemAnhDangKy = '" + isHienKemAnhDangKy + "', " +
-                    "IsDatNguongRiengChoMatRoNet = '" + isDatNguongRiengChoMatRoNet + "', " +
-                    "DoRongKMNguong2 = " + doRongKMNguong2 + ", " +
-                    "IsHienMauDoiTuongCanhBao = '" + isHienMauDoiTuongCanhBao + "', " +
-                    "IsCamXuc = '" + isFaceEmotion + "', " +
-                    "IsKhauTrangKinhRau = '" + isFaceKhauTrangKinhRau + "', " +
-                    "TGDemNguocCB = " + thoiGianHienCanhBaoPopup + " where ID = 0"))
+                var cols = new Dictionary<string, object>
+                {
+                    { "page_record_count", soBanGhiPhanTrang },
+                    { "page_face_count", soKhuonMatPhanTrang },
+                    { "departments_json", luuDSPhongBan },
+                    { "positions_json", luuDSChucVu },
+                    { "groups_json", luuDSNhom },
+                    { "locations_json", luuDSDiaDiem },
+                    { "alert_handling_notes_json", luuDSGhiChuXuLyCanhBao },
+                    { "min_face_detect_width", minChieuRongKMPhatHien },
+                    { "max_face_detect_width", maxChieuRongKMPhatHien },
+                    { "group_merge_seconds", tgGomNhom },
+                    { "is_save_face_without_feature", isLuuKMKhongCoDacTrung },
+                    { "min_score_threshold", nguongScoreThapNhat },
+                    { "max_score_threshold", nguongScoreCaoNhat },
+                    { "elasticsearch_result_limit", ghKetQuaTrongElasticSearch },
+                    { "face_search_retention_months", soThangLuuDuLieuFaceSearch },
+                    { "match_trackbar_threshold", nguongChonTrackbarDoiChieu },
+                    { "match_trackbar_threshold2", nguongChonTrackbarDoiChieu2 },
+                    { "is_group_similar_match", isGomNhomDoiChieuGiong },
+                    { "is_group_different_match", isGomNhomDoiChieuKhac },
+                    { "different_match_group_score_limit", diemGHGomNhomDoiChieuKhac },
+                    { "is_age_gender", isTuoiGioiTinh },
+                    { "is_show_registered_image", isHienKemAnhDangKy },
+                    { "is_separate_threshold_for_clear_face", isDatNguongRiengChoMatRoNet },
+                    { "face_width_threshold2", doRongKMNguong2 },
+                    { "is_show_alert_color", isHienMauDoiTuongCanhBao },
+                    { "is_emotion", isFaceEmotion },
+                    { "is_mask_glasses_beard", isFaceKhauTrangKinhRau },
+                    { "alert_countdown_seconds", thoiGianHienCanhBaoPopup },
+                };
+                if (!Try(() => { Repo.Options.Update(cols); return true; }))
                 {
                     MessageBox.Show("Có lỗi lưu dữ liệu");
                 }
-
             }
             catch (Exception ex)
             {
@@ -2000,9 +1879,9 @@ namespace STM_KhaiThac_AnNinh
         {
             try
             {
-                if (!ExecuteCommand("update tblOption set ThoiGianCoUpdate = '" + GetDateTimeFromServer().ToString("yyyy-MM-dd HH:mm:ss") + "' where ID = 0"))
+                if (!Try(() => { Repo.Options.Touch(GetDateTimeFromServer(), true); return true; }))
                 {
-                    //MessageBox.Show("Có lỗi lưu dữ liệu");
+                    MessageBox.Show("Có lỗi lưu dữ liệu");
                 }
             }
             catch (Exception ex)
@@ -2014,10 +1893,7 @@ namespace STM_KhaiThac_AnNinh
         {
             try
             {
-                if (!databaseConnection.ExecuteCommand("update tblOption set ThoiGianCoUpdate = '" + GetDateTimeFromServer().ToString("yyyy-MM-dd HH:mm:ss") + "' where ID = 0"))
-                {
-                    //MessageBox.Show("Có lỗi lưu dữ liệu");
-                }
+                Try(() => { Repo.Options.Touch(GetDateTimeFromServer(), true); return true; });
             }
             catch (Exception ex)
             {
@@ -2028,148 +1904,50 @@ namespace STM_KhaiThac_AnNinh
 
         #endregion
 
-        public void LoadDiemGiamSat_GiaoThong(ref DiemGiamSatCollection diemGiamSats_GiaoThong)
+        // Điểm giám sát (cũ tblDiemGiamSat, nay gộp vào tbl_monitoring_points). Các thuộc tính chỉ có ở bảng cũ (LoaiGiamSat, LoiGiamSat, ThanhPhoTinh, TenMayBatViPham) để mặc định.
+        private void NapDiemGiamSat(DiemGiamSatCollection diemGiamSats)
         {
             try
             {
-                diemGiamSats_GiaoThong.Clear();
-
-                string commandString = "select * from tblDiemGiamSat order by ID";
-                DataTable table = databaseConnection.GetTable(commandString);
-                if (table != null)
+                diemGiamSats.Clear();
+                foreach (MonitoringPointRecord p in Repo.Points.GetAll().OrderBy(x => x.Id))
                 {
-                    int numRows = table.Rows.Count;
-                    if (numRows > 0)
-                    {
-                        try
-                        {
-                            for (int i = 0; i < numRows; i++)
-                            {
-                                DataRow dtr = table.Rows[i];
-
-                                DiemGiamSat diemGiamSat = new DiemGiamSat();
-                                diemGiamSat.ID = Convert.ToInt32(dtr["ID"].ToString());
-                                diemGiamSat.LoaiGiamSat = Convert.ToInt32(dtr["LoaiGiamSat"].ToString());
-                                diemGiamSat.LoiGiamSat = dtr["LoiGiamSat"].ToString();
-                                diemGiamSat.MaSoDiemGS = Convert.ToInt32(dtr["MaSoDiemGS"].ToString());
-                                diemGiamSat.MoTaDiemGS = dtr["MoTaDiemGS"].ToString();
-                                diemGiamSat.MaSoHuongGS = Convert.ToInt32(dtr["MaSoHuongGS"].ToString());
-                                diemGiamSat.MoTaHuongGS = dtr["MoTaHuongGS"].ToString();
-                                diemGiamSat.ThanhPhoTinh = dtr["ThanhPhoTinh"].ToString();
-                                diemGiamSat.DonViQuanLy = dtr["DonViQuanLy"].ToString();
-                                diemGiamSat.TenMayBatViPham = dtr["TenMayBatViPham"].ToString();
-                                diemGiamSat.KinhDo = dtr["KinhDo"].ToString();
-                                diemGiamSat.ViDo = dtr["ViDo"].ToString();
-                                diemGiamSat.IPMayVMS = dtr["IPMayVMS"].ToString();
-
-                                //if (dtr["AnhBanDo"] != DBNull.Value)
-                                //{
-                                //    diemGiamSat.AnhBanDo = SilverSea.AccessControl.ByteUntils.GetImage((byte[])dtr["AnhBanDo"]);
-                                //}
-                                //else
-                                //    diemGiamSat.AnhBanDo = Image.FromFile("map.png");
-
-                                diemGiamSat.GhiChu = dtr["GhiChu"].ToString();
-                                diemGiamSat.IPDiemGiamSat = dtr["IPDiemGiamSat"].ToString();
-                                diemGiamSat.ThuMucLuuAnh = dtr["ThuMucLuuAnh"].ToString();
-                                diemGiamSat.ToaDoGPS = dtr["ToaDoGPS"].ToString();
-                                diemGiamSat.CoChuGPS = Convert.ToInt32(dtr["CoChuGPS"].ToString());
-                                diemGiamSat.IPMayXuLy = dtr["IPMayXuLy"].ToString();
-                                diemGiamSat.DonViKhaiThac = Convert.ToInt32(dtr["DonViKhaiThac"].ToString());
-
-                                int gioiHanLuuLuong = 1000;
-                                int.TryParse(dtr["GioiHanLuuLuong"].ToString(), out gioiHanLuuLuong);
-                                diemGiamSat.GioiHanLuuLuong = gioiHanLuuLuong;
-
-                                diemGiamSats_GiaoThong.Add(diemGiamSat);
-                            }
-                        }
-                        catch (Exception ex)
-                        {
-                            //MessageBox.Show("Lỗi truy cập CSDL/Load Diem Giam Sat: " + ex.Message);
-                            logger.Error(ex.ToString());
-                        }
-                    }
+                    DiemGiamSat d = new DiemGiamSat();
+                    d.ID = (int)p.Id;
+                    d.MaSoDiemGS = p.PointCode;
+                    d.MoTaDiemGS = p.Description ?? "";
+                    d.MaSoHuongGS = p.DirectionCode;
+                    d.MoTaHuongGS = p.DirectionDescription ?? "";
+                    d.DonViQuanLy = p.ManagingUnit ?? "";
+                    d.KinhDo = p.Longitude ?? "";
+                    d.ViDo = p.Latitude ?? "";
+                    d.IPMayVMS = p.VmsIp ?? "";
+                    d.GhiChu = p.Note ?? "";
+                    d.IPDiemGiamSat = p.PointIp ?? "";
+                    d.ThuMucLuuAnh = p.ImageFolder ?? "";
+                    d.ToaDoGPS = p.GpsCoordinates ?? "";
+                    d.CoChuGPS = p.HasGpsText;
+                    d.IPMayXuLy = p.ProcessingIp ?? "";
+                    int donViKhaiThac;
+                    int.TryParse(p.OperatingUnit, out donViKhaiThac);
+                    d.DonViKhaiThac = donViKhaiThac;
+                    diemGiamSats.Add(d);
                 }
-
             }
             catch (Exception ex)
             {
-                //MessageBox.Show("Error while loading and diplay table User: " + ex.Message, "Message", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 logger.Error("Error while loading and diplay table DiemGiamSat: " + ex.Message);
             }
         }
 
+        public void LoadDiemGiamSat_GiaoThong(ref DiemGiamSatCollection diemGiamSats_GiaoThong)
+        {
+            NapDiemGiamSat(diemGiamSats_GiaoThong);
+        }
+
         public void LoadDiemGiamSat_AnNinh(ref DiemGiamSatCollection diemGiamSats_GiaoThong)
         {
-            try
-            {
-                diemGiamSats_GiaoThong.Clear();
-
-                string commandString = "select * from tblDiemGiamSat order by ID";
-                DataTable table = databaseConnection.GetTable(commandString);
-                if (table != null)
-                {
-                    int numRows = table.Rows.Count;
-                    if (numRows > 0)
-                    {
-                        try
-                        {
-                            for (int i = 0; i < numRows; i++)
-                            {
-                                DataRow dtr = table.Rows[i];
-
-                                DiemGiamSat diemGiamSat = new DiemGiamSat();
-                                diemGiamSat.ID = Convert.ToInt32(dtr["ID"].ToString());
-                                diemGiamSat.LoaiGiamSat = Convert.ToInt32(dtr["LoaiGiamSat"].ToString());
-                                diemGiamSat.LoiGiamSat = dtr["LoiGiamSat"].ToString();
-                                diemGiamSat.MaSoDiemGS = Convert.ToInt32(dtr["MaSoDiemGS"].ToString());
-                                diemGiamSat.MoTaDiemGS = dtr["MoTaDiemGS"].ToString();
-                                diemGiamSat.MaSoHuongGS = Convert.ToInt32(dtr["MaSoHuongGS"].ToString());
-                                diemGiamSat.MoTaHuongGS = dtr["MoTaHuongGS"].ToString();
-                                diemGiamSat.ThanhPhoTinh = dtr["ThanhPhoTinh"].ToString();
-                                diemGiamSat.DonViQuanLy = dtr["DonViQuanLy"].ToString();
-                                diemGiamSat.TenMayBatViPham = dtr["TenMayBatViPham"].ToString();
-                                diemGiamSat.KinhDo = dtr["KinhDo"].ToString();
-                                diemGiamSat.ViDo = dtr["ViDo"].ToString();
-                                diemGiamSat.IPMayVMS = dtr["IPMayVMS"].ToString();
-
-                                //if (dtr["AnhBanDo"] != DBNull.Value)
-                                //{
-                                //    diemGiamSat.AnhBanDo = SilverSea.AccessControl.ByteUntils.GetImage((byte[])dtr["AnhBanDo"]);
-                                //}
-                                //else
-                                //    diemGiamSat.AnhBanDo = Image.FromFile("map.png");
-
-                                diemGiamSat.GhiChu = dtr["GhiChu"].ToString();
-                                diemGiamSat.IPDiemGiamSat = dtr["IPDiemGiamSat"].ToString();
-                                diemGiamSat.ThuMucLuuAnh = dtr["ThuMucLuuAnh"].ToString();
-                                diemGiamSat.ToaDoGPS = dtr["ToaDoGPS"].ToString();
-                                diemGiamSat.CoChuGPS = Convert.ToInt32(dtr["CoChuGPS"].ToString());
-                                diemGiamSat.IPMayXuLy = dtr["IPMayXuLy"].ToString();
-                                diemGiamSat.DonViKhaiThac = Convert.ToInt32(dtr["DonViKhaiThac"].ToString());
-
-                                int gioiHanLuuLuong = 1000;
-                                int.TryParse(dtr["GioiHanLuuLuong"].ToString(), out gioiHanLuuLuong);
-                                diemGiamSat.GioiHanLuuLuong = gioiHanLuuLuong;
-
-                                diemGiamSats_GiaoThong.Add(diemGiamSat);
-                            }
-                        }
-                        catch (Exception ex)
-                        {
-                            //MessageBox.Show("Lỗi truy cập CSDL/Load Diem Giam Sat: " + ex.Message);
-                            logger.Error(ex.ToString());
-                        }
-                    }
-                }
-
-            }
-            catch (Exception ex)
-            {
-                //MessageBox.Show("Error while loading and diplay table User: " + ex.Message, "Message", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                logger.Error("Error while loading and diplay table DiemGiamSat: " + ex.Message);
-            }
+            NapDiemGiamSat(diemGiamSats_GiaoThong);
         }
 
 
@@ -2178,30 +1956,30 @@ namespace STM_KhaiThac_AnNinh
         {
             try
             {
-                DataTable dt = MainForm.configs.databaseConnection.GetTable("select * from tblCompanyInfo where ID = 0");
+                DataTable dt = Repo.Company.GetTable();
                 if (dt != null && dt.Rows.Count > 0)
                 {
                     DataRow dtr = dt.Rows[0];
 
                     // read setting
-                    companyName = SilverSea.Registration.CryptorEngine.Decrypt(dtr["companyName"].ToString(), true);
-                    companyAddress = SilverSea.Registration.CryptorEngine.Decrypt(dtr["companyAddress"].ToString(), true);
-                    companyTel = dtr["companyTel"].ToString();
+                    companyName = SilverSea.Registration.CryptorEngine.Decrypt(dtr["company_name"].ToString(), true);
+                    companyAddress = SilverSea.Registration.CryptorEngine.Decrypt(dtr["company_address"].ToString(), true);
+                    companyTel = dtr["company_tel"].ToString();
                     companyWebsite = SilverSea.Registration.CryptorEngine.Decrypt(dtr["website"].ToString(), true);
-                    if (dtr["logoCompanyImage"] != DBNull.Value)
+                    if (dtr["logo_company_image"] != DBNull.Value)
                     {
-                        logoCompanyImage = byteArrayToImage((byte[])dtr["logoCompanyImage"]);
+                        logoCompanyImage = byteArrayToImage((byte[])dtr["logo_company_image"]);
                     }
                     else
                         logoCompanyImage = null;
 
-                    companyNameReport = SilverSea.Registration.CryptorEngine.Decrypt(dtr["companyNameReport"].ToString(), true);
-                    companyAddressReport = SilverSea.Registration.CryptorEngine.Decrypt(dtr["companyAddressReport"].ToString(), true);
+                    companyNameReport = SilverSea.Registration.CryptorEngine.Decrypt(dtr["company_name_report"].ToString(), true);
+                    companyAddressReport = SilverSea.Registration.CryptorEngine.Decrypt(dtr["company_address_report"].ToString(), true);
                 }
             }
             catch (Exception ex)
             {
-                MessageBox.Show("Error while get information from tblCompanyInfo: " + ex.ToString(), "Message", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                MessageBox.Show("Error while get information from tbl_company_infos: " + ex.ToString(), "Message", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 logger.Error(ex.ToString());
             }
         }
@@ -2232,7 +2010,7 @@ namespace STM_KhaiThac_AnNinh
             byte[] logoCompanyByte = SilverSea.Untilities.ByteUntils.GetByteArray(logoImage);
             #endregion
 
-            if (ExecuteCommand("update tblCompanyInfo set companyName = N'" + companyName1 + "', companyAddress = N'" + companyAddress1 + "', companyTel = N'" + tel + "', website = N'" + website1 + "', logoCompanyImage = @LogoCompanyByte, companyNameReport = N'" + companyNameReport1 + "', companyAddressReport = N'" + companyAddressReport1 + "' where ID = 0 ", "LogoCompanyByte", logoCompanyByte))
+            if (Try(() => { Repo.Company.Update(companyName1, companyAddress1, tel, website1, logoCompanyByte, companyNameReport1, companyAddressReport1); return true; }))
             {
                 this.companyName = companyName;
                 this.companyAddress = companyAddress;
@@ -2584,36 +2362,33 @@ namespace STM_KhaiThac_AnNinh
         {
             bool ret = false;
 
-            int index = databaseServerName.IndexOf(@"\");
-            if (index >= 0)
+            // Nếu CSDL PostgreSQL nằm trên máy này thì bật dịch vụ postgresql* đang dừng
+            string host = databaseServerName.Split(':')[0].Trim().ToLower();
+            if (host == "localhost" || host == "127.0.0.1" || host == "." || host == "::1")
             {
-                ExecuteCommandSync("net start MSSQL$" + databaseServerName.Substring(index + 1));
-            }
-            else
-            {
-                ExecuteCommandSync("net start mssqlserver");
+                try
+                {
+                    foreach (ServiceController sc in ServiceController.GetServices())
+                    {
+                        if (sc.ServiceName.StartsWith("postgresql", StringComparison.OrdinalIgnoreCase) && sc.Status == ServiceControllerStatus.Stopped)
+                        {
+                            sc.Start();
+                            sc.WaitForStatus(ServiceControllerStatus.Running, TimeSpan.FromSeconds(30));
+                        }
+                    }
+                }
+                catch (Exception ex)
+                {
+                    logger.Error(ex.ToString());
+                }
             }
 
             // database connection
-            IConnection connection = null;
-            connection = new SqlServerConnection();
-            connection.ServerName = databaseServerName;
-            connection.DatabaseName = databaseName;
-            connection.Authentication = databaseAuthentication;
-            connection.UserName = databaseUserName;
-            connection.Password = databasePassword;
-            connection.EnableMARS = databaseEnableMARS;
-
-            if (!connection.Open())
-            {
-                ret = false;
-            }
-            else
-            {
-                // Closed connection
-                connection.Close();
-                ret = true;
-            }
+            var checkDb = new Db(new PgOptions { Host = databaseServerName, Database = databaseName, Username = databaseUserName, Password = databasePassword });
+            string checkError;
+            ret = checkDb.Ping(out checkError);
+            if (!ret)
+                StaticPool.SaveToLogFile("CheckDatabaseConnection lỗi: " + checkError); // ghi nguyên nhân thật vào log
 
             return ret;
         }
@@ -2652,6 +2427,109 @@ namespace STM_KhaiThac_AnNinh
         }
         #endregion
 
+        #region RBAC (tbl_users, tbl_roles, tbl_permissions, tbl_role_permissions, tbl_user_roles)
+        // RBAC: NhomUser (tên cũ) = Vai trò (tbl_roles). Mỗi người dùng có đúng 1 vai trò (tbl_user_roles) và
+        // quyền của người dùng = quyền của vai trò (tbl_role_permissions), KHÔNG chỉnh riêng cho từng người dùng.
+        // Các trường quyền kiểu cũ trong User/NhomUser (QuanLyNhanVien = "Xem=True;Them=True;..." ...)
+        // vẫn được giữ để các form không phải đổi; chúng được tính từ mã quyền ở tbl_permissions.
+
+
+        // lấy 1 cờ trong chuỗi quyền kiểu cũ, ví dụ Flag("Xem=True;Sua=False", "Xem")
+        static bool Flag(string legacy, string name)
+        {
+            return legacy != null && legacy.Contains(name + "=True");
+        }
+
+        static HashSet<string> PermissionCodes(bool quanLyNguoiDung, bool cauHinhHeThong, bool baoCaoLog, bool baoCaoThongKe, bool baoCaoWeb,
+            string quanLyNhanVien, string bcSuKien, string bcAnhThumbnail, string bcDoiChieu)
+        {
+            var s = new HashSet<string>();
+            if (quanLyNguoiDung) s.Add("user.manage");
+            if (cauHinhHeThong) s.Add("system.manage");
+            if (baoCaoLog) s.Add("log_report.view");
+            if (baoCaoThongKe) s.Add("statistic_report.view");
+            if (baoCaoWeb) s.Add("web_report.view");
+            if (Flag(quanLyNhanVien, "Xem")) s.Add("employee.view");
+            if (Flag(quanLyNhanVien, "Them")) s.Add("employee.create");
+            if (Flag(quanLyNhanVien, "Sua")) s.Add("employee.update");
+            if (Flag(quanLyNhanVien, "Xoa")) s.Add("employee.delete");
+            foreach (var r in new[] { new[] { "event_report", bcSuKien }, new[] { "thumbnail_report", bcAnhThumbnail }, new[] { "match_report", bcDoiChieu } })
+            {
+                if (Flag(r[1], "Xem")) s.Add(r[0] + ".view");
+                if (Flag(r[1], "Sua")) s.Add(r[0] + ".update");
+                if (Flag(r[1], "Xoa")) s.Add(r[0] + ".delete");
+            }
+            return s;
+        }
+
+        static string EmployeeString(HashSet<string> p)
+        {
+            return "Xem=" + p.Contains("employee.view") + ";Them=" + p.Contains("employee.create") + ";Sua=" + p.Contains("employee.update") + ";Xoa=" + p.Contains("employee.delete");
+        }
+
+        static string ReportString(HashSet<string> p, string resource)
+        {
+            return "Xem=" + p.Contains(resource + ".view") + ";Sua=" + p.Contains(resource + ".update") + ";Xoa=" + p.Contains(resource + ".delete");
+        }
+
+        static HashSet<string> PermissionCodes(NhomUser n)
+        {
+            return PermissionCodes(n.QuanLyNguoiDung, n.CauHinhHeThong, n.BaoCaoLog, n.BaoCaoThongKe, n.BaoCaoWeb, n.QuanLyNhanVien, n.BCSuKien, n.BCAnhThumbnail, n.BCDoiChieu);
+        }
+
+        static HashSet<string> PermissionCodes(User u)
+        {
+            return PermissionCodes(u.QuanLyNguoiDung, u.CauHinhHeThong, u.BaoCaoLog, u.BaoCaoThongKe, u.BaoCaoWeb, u.QuanLyNhanVien, u.BCSuKien, u.BCAnhThumbnail, u.BCDoiChieu);
+        }
+
+        static HashSet<string> SplitPermissions(string csv)
+        {
+            return new HashSet<string>((csv ?? "").Split(new[] { ',' }, StringSplitOptions.RemoveEmptyEntries));
+        }
+
+        static void ApplyPermissions(NhomUser n, HashSet<string> p)
+        {
+            n.QuanLyNguoiDung = p.Contains("user.manage");
+            n.CauHinhHeThong = p.Contains("system.manage");
+            n.BaoCaoLog = p.Contains("log_report.view");
+            n.BaoCaoThongKe = p.Contains("statistic_report.view");
+            n.BaoCaoWeb = p.Contains("web_report.view");
+            n.QuanLyNhanVien = EmployeeString(p);
+            n.BCSuKien = ReportString(p, "event_report");
+            n.BCAnhThumbnail = ReportString(p, "thumbnail_report");
+            n.BCDoiChieu = ReportString(p, "match_report");
+        }
+
+        static void ApplyPermissions(User u, HashSet<string> p)
+        {
+            u.QuanLyNguoiDung = p.Contains("user.manage");
+            u.CauHinhHeThong = p.Contains("system.manage");
+            u.BaoCaoLog = p.Contains("log_report.view");
+            u.BaoCaoThongKe = p.Contains("statistic_report.view");
+            u.BaoCaoWeb = p.Contains("web_report.view");
+            u.QuanLyNhanVien = EmployeeString(p);
+            u.BCSuKien = ReportString(p, "event_report");
+            u.BCAnhThumbnail = ReportString(p, "thumbnail_report");
+            u.BCDoiChieu = ReportString(p, "match_report");
+        }
+
+        // ghi lại toàn bộ quyền của 1 vai trò
+
+
+        // Ô "Xem" là điều kiện của Thêm/Sửa/Xóa: tick Thêm/Sửa/Xóa thì tự tick Xem; bỏ tick Xem thì bỏ các ô còn lại cùng hàng.
+        public static void LinkViewCheckbox(CheckBox xem, params CheckBox[] others)
+        {
+            foreach (CheckBox o in others)
+            {
+                CheckBox c = o;
+                c.CheckedChanged += (s, e) => { if (c.Checked && !xem.Checked) xem.Checked = true; };
+            }
+            xem.CheckedChanged += (s, e) => { if (!xem.Checked) foreach (CheckBox o in others) o.Checked = false; };
+        }
+
+
+        #endregion
+
         #region nhom user load từ DB_AnNinh
 
         public int nextNhomUserID = 0;
@@ -2660,32 +2538,16 @@ namespace STM_KhaiThac_AnNinh
             nhomUsers.Clear();
             try
             {
-                DataTable dt = databaseConnection.GetTable("select * from tblNhomUser order by ID");
-                if (dt != null)
+                foreach (RoleRecord r in Repo.Rbac.GetRoles())
                 {
-                    foreach (DataRow dtr in dt.Rows)
-                    {
-                        NhomUser nhomUser = new NhomUser();
-                        nhomUser.ID = Convert.ToInt32(dtr["ID"].ToString());
-                        nhomUser.TenNhom = dtr["TenNhom"].ToString();
-                        nhomUser.GhiChu = dtr["GhiChu"].ToString();
-                        nhomUser.QuanLyNguoiDung = Convert.ToBoolean(dtr["QuanLyNguoiDung"].ToString());
-                        nhomUser.CauHinhHeThong = Convert.ToBoolean(dtr["CauHinhHeThong"].ToString());
-                        nhomUser.BaoCaoLog = Convert.ToBoolean(dtr["BaoCaoLog"].ToString());
-                        nhomUser.BaoCaoThongKe = Convert.ToBoolean(dtr["BaoCaoThongKe"].ToString());
-                        nhomUser.BaoCaoWeb = Convert.ToBoolean(dtr["BaoCaoWeb"].ToString());
-                        nhomUser.QuanLyNhanVien = dtr["QuanLyNhanVien"].ToString();
+                    NhomUser nhomUser = new NhomUser();
+                    nhomUser.ID = r.Id;
+                    nhomUser.TenNhom = r.Name;
+                    nhomUser.GhiChu = r.Description ?? "";
+                    ApplyPermissions(nhomUser, r.Permissions);
 
-                        nhomUser.BCSuKien = dtr["BCSuKien"].ToString();
-                        nhomUser.BCAnhThumbnail = dtr["BCAnhThumbnail"].ToString();
-                        nhomUser.BCAnhThumbnail = dtr["BCAnhThumbnail"].ToString();
-                        nhomUser.BCDoiChieu = dtr["BCDoiChieu"].ToString();
-
-
-                        nhomUsers.Add(nhomUser);
-                        nextNhomUserID = nhomUser.ID + 1;
-                    }
-                    dt.Dispose();
+                    nhomUsers.Add(nhomUser);
+                    nextNhomUserID = nhomUser.ID + 1;
                 }
             }
             catch (Exception ex)
@@ -2699,22 +2561,16 @@ namespace STM_KhaiThac_AnNinh
         {
             try
             {
-
                 dataGridView.Rows.Clear();
-                DataTable dt = databaseConnection.GetTable("select * from tblNhomUser order by TenNhom");
-                if (dt != null)
+                int i = 1;
+                dataGridView.Rows.Add(i.ToString(), StaticPool.language != "en-US" ? "TẤT CẢ" : "ALL", "");
+                foreach (RoleRecord r in Repo.Rbac.GetRoles().OrderBy(x => x.Name, StringComparer.CurrentCulture))
                 {
-                    int i = 1;
-                    dataGridView.Rows.Add(i.ToString(), "TẤT CẢ", "");
-                    foreach (DataRow dtr in dt.Rows)
-                    {
-                        i++;
-                        dataGridView.Rows.Add(i.ToString(), dtr["TenNhom"].ToString(), dtr["GhiChu"].ToString());
+                    i++;
+                    dataGridView.Rows.Add(i.ToString(), r.Name, r.Description ?? "");
 
-                        if (dtr["TenNhom"].ToString() == currentTenNhom)
-                            dataGridView.CurrentCell = dataGridView[0, i - 1];
-                    }
-                    dt.Dispose();
+                    if (r.Name == currentTenNhom)
+                        dataGridView.CurrentCell = dataGridView[0, i - 1];
                 }
             }
             catch (Exception ex)
@@ -2728,15 +2584,8 @@ namespace STM_KhaiThac_AnNinh
             try
             {
                 cbxTenNhom.Items.Clear();
-                DataTable dt = databaseConnection.GetTable("select TenNhom from tblNhomUser order by TenNhom");
-                if (dt != null)
-                {
-                    foreach (DataRow dtr in dt.Rows)
-                    {
-                        cbxTenNhom.Items.Add(dtr["TenNhom"].ToString());
-                    }
-                    dt.Dispose();
-                }
+                foreach (RoleRecord r in Repo.Rbac.GetRoles().OrderBy(x => x.Name, StringComparer.CurrentCulture))
+                    cbxTenNhom.Items.Add(r.Name);
             }
             catch (Exception ex)
             {
@@ -2749,14 +2598,15 @@ namespace STM_KhaiThac_AnNinh
         {
             try
             {
-                if (ExecuteCommand("insert into tblNhomUser(ID, TenNhom, GhiChu, QuanLyNguoiDung, CauHinhHeThong, BaoCaoLog, BaoCaoThongKe, BaoCaoWeb, QuanLyNhanVien, BCSuKien, BCAnhThumbnail, BCDoiChieu) values (" + nextNhomUserID + ", N'" + nhomUser.TenNhom + "', N'" + nhomUser.GhiChu + "', '" + nhomUser.QuanLyNguoiDung + "', '" + nhomUser.CauHinhHeThong + "', '" + nhomUser.BaoCaoLog + "', '" + nhomUser.BaoCaoThongKe + "', '" + nhomUser.BaoCaoWeb + "', N'" + nhomUser.QuanLyNhanVien + "', N'" + nhomUser.BCSuKien + "', N'" + nhomUser.BCAnhThumbnail + "', N'" + nhomUser.BCDoiChieu + "')"))
+                int newId = Repo.Rbac.AddRole(nhomUser.TenNhom, nhomUser.GhiChu, PermissionCodes(nhomUser));
+                if (newId > 0)
                 {
-                    nhomUser.ID = nextNhomUserID;
+                    nhomUser.ID = newId;
                     nhomUsers.Add(nhomUser);
-                    nextNhomUserID++;
+                    nextNhomUserID = nhomUser.ID + 1;
 
-                    string mota = "Thêm nhóm tài khoản mới " + nhomUser.TenNhom;
-                    ExecuteCommand("insert into tblLog (IPMayTinh, NgayGio, TenDangNhap, TenDayDu, MoTa, GhiChu) values ('" + thisComputerIP + "', '" + MainForm.configs.GetDateTimeFromServer() + "', '" + MainForm.configs.currentUser.Login + "', N'" + MainForm.configs.currentUser.Name + "', N'" + mota + "', '')");
+                    string mota = "Thêm vai trò mới " + nhomUser.TenNhom;
+                    MainForm.configs.GhiLog(mota);
 
                     return true;
                 }
@@ -2771,11 +2621,12 @@ namespace STM_KhaiThac_AnNinh
 
         public bool EditNhomUser(NhomUser nhomUser, NhomUser nhomUserNew)
         {
-            if (ExecuteCommand("update tblNhomUser set TenNhom = N'" + nhomUserNew.TenNhom + "', GhiChu = N'" + nhomUserNew.GhiChu + "', QuanLyNguoiDung = '" + nhomUser.QuanLyNguoiDung + "', CauHinhHeThong = '" + nhomUser.CauHinhHeThong + "', BaoCaoLog = '" + nhomUser.BaoCaoLog + "', BaoCaoThongKe = '" + nhomUser.BaoCaoThongKe + "', BaoCaoWeb = '" + nhomUser.BaoCaoWeb + "', QuanLyNhanVien = N'" + nhomUser.QuanLyNhanVien + "', BCSuKien = N'" + nhomUser.BCSuKien + "', BCAnhThumbnail = N'" + nhomUser.BCAnhThumbnail + "', BCDoiChieu = N'" + nhomUser.BCDoiChieu + "' where ID = " + nhomUser.ID + ""))
+            // tên/ghi chú lấy từ nhomUserNew, quyền lấy từ nhomUser (giữ đúng ngữ nghĩa cũ)
+            if (Try(() => { Repo.Rbac.UpdateRole(nhomUser.ID, nhomUserNew.TenNhom, nhomUserNew.GhiChu, PermissionCodes(nhomUser)); return true; }))
             {
                 nhomUser = nhomUserNew;
-                string mota = "Sửa nhóm User " + nhomUser.TenNhom;
-                ExecuteCommand("insert into tblLog (IPMayTinh, NgayGio, TenDangNhap, TenDayDu, MoTa, GhiChu) values ('" + thisComputerIP + "', '" + MainForm.configs.GetDateTimeFromServer() + "', '" + MainForm.configs.currentUser.Login + "', N'" + MainForm.configs.currentUser.Name + "', N'" + mota + "', '')");
+                string mota = "Sửa vai trò " + nhomUser.TenNhom;
+                MainForm.configs.GhiLog(mota);
 
                 return true;
             }
@@ -2787,17 +2638,17 @@ namespace STM_KhaiThac_AnNinh
         {
             if (nhomUser == nhomUsers.GetNhomUserByID(currentUser.IdNhomUser))
             {
-                MessageBox.Show("Không thể xóa Nhóm sử dụng đang đăng nhập.", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                MessageBox.Show("Không thể xóa Vai trò đang đăng nhập.", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
             }
             else
             {
-                if (MessageBox.Show("Bạn có thực sự muốn xóa Nhóm sử dụng này?", "Thông báo", MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.Yes)
+                if (MessageBox.Show("Bạn có thực sự muốn xóa Vai trò này?", "Thông báo", MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.Yes)
                 {
-                    if (ExecuteCommand("delete from tblNhomUser where ID = " + nhomUser.ID + ""))
+                    if (Try(() => Repo.Rbac.DeleteRole(nhomUser.ID)))
                     {
                         nhomUsers.Remove(nhomUser);
-                        string mota = "Xóa Nhóm user " + nhomUser.TenNhom;
-                        ExecuteCommand("insert into tblLog (IPMayTinh, NgayGio, TenDangNhap, TenDayDu, MoTa, GhiChu) values ('" + thisComputerIP + "', '" + MainForm.configs.GetDateTimeFromServer() + "', '" + MainForm.configs.currentUser.Login + "', N'" + MainForm.configs.currentUser.Name + "', N'" + mota + "', '')");
+                        string mota = "Xóa vai trò " + nhomUser.TenNhom;
+                        MainForm.configs.GhiLog(mota);
 
                         return true;
                     }
@@ -2805,6 +2656,17 @@ namespace STM_KhaiThac_AnNinh
                 }
             }
             return false;
+        }
+
+        public bool DeleteUsersOfGroup(int idNhomUser)
+        {
+            return Try(() => { Repo.Rbac.DeleteUsersOfRole(idNhomUser); return true; });
+        }
+
+        // chuyển toàn bộ người dùng của vai trò cũ sang vai trò mới (dùng khi xóa vai trò)
+        public bool MoveUsersToGroup(int idNhomUserCu, int idNhomUserMoi)
+        {
+            return Try(() => { Repo.Rbac.MoveUsers(idNhomUserCu, idNhomUserMoi); return true; });
         }
 
         #endregion
@@ -2822,33 +2684,19 @@ namespace STM_KhaiThac_AnNinh
             users.Clear();
             try
             {
-                DataTable dt = databaseConnection.GetTable("select * from tblUser order by ID");
-                if (dt != null)
+                foreach (UserRecord r in Repo.Rbac.GetUsers())
                 {
-                    foreach (DataRow dtr in dt.Rows)
-                    {
-                        User user = new User();
-                        user.ID = Convert.ToInt32(dtr["ID"].ToString());
-                        user.Name = dtr["Name"].ToString();
-                        user.Login = CryptorEngine.Decrypt(dtr["Logins"].ToString(), true);
-                        user.Password = CryptorEngine.Decrypt(dtr["Passwords"].ToString(), true);
-                        user.IdNhomUser = Convert.ToInt32(dtr["IDNhomUser"].ToString());
-                        user.Description = dtr["Description"].ToString();
+                    User user = new User();
+                    user.ID = r.Id;
+                    user.Name = r.Name;
+                    user.Login = CryptorEngine.Decrypt(r.Login, true);
+                    user.Password = CryptorEngine.Decrypt(r.PasswordHash, true);
+                    user.IdNhomUser = r.RoleId;
+                    user.Description = r.Description ?? "";
+                    ApplyPermissions(user, r.Permissions);
 
-                        user.QuanLyNguoiDung = Convert.ToBoolean(dtr["QuanLyNguoiDung"].ToString());
-                        user.CauHinhHeThong = Convert.ToBoolean(dtr["CauHinhHeThong"].ToString());
-                        user.BaoCaoLog = Convert.ToBoolean(dtr["BaoCaoLog"].ToString());
-                        user.BaoCaoThongKe = Convert.ToBoolean(dtr["BaoCaoThongKe"].ToString());
-                        user.BaoCaoWeb = Convert.ToBoolean(dtr["BaoCaoWeb"].ToString());
-                        user.QuanLyNhanVien = dtr["QuanLyNhanVien"].ToString();
-                        user.BCSuKien = dtr["BCSuKien"].ToString();
-                        user.BCAnhThumbnail = dtr["BCAnhThumbnail"].ToString();
-                        user.BCDoiChieu = dtr["BCDoiChieu"].ToString();
-
-                        users.Add(user);
-                        nextUserID = user.ID + 1;
-                    }
-                    dt.Dispose();
+                    users.Add(user);
+                    nextUserID = user.ID + 1;
                 }
             }
             catch (Exception ex)
@@ -2864,20 +2712,16 @@ namespace STM_KhaiThac_AnNinh
             try
             {
                 dataGridView.Rows.Clear();
-                DataTable dt = databaseConnection.GetTable("select * from tblUser order by Name");
-                if (dt != null)
+                int i = 0;
+                foreach (UserRecord r in Repo.Rbac.GetUsers().OrderBy(x => x.Name, StringComparer.CurrentCulture))
                 {
-                    int i = 0;
-                    foreach (DataRow dtr in dt.Rows)
-                    {
-                        i++;
-                        int idNhomUser = Convert.ToInt32(dtr["IDNhomUser"].ToString());
-                        dataGridView.Rows.Add(i.ToString(), dtr["Name"].ToString(), CryptorEngine.Decrypt(dtr["Logins"].ToString(), true), nhomUsers.GetNhomUserByID(idNhomUser).TenNhom, dtr["Description"].ToString());
+                    i++;
+                    NhomUser nhom = nhomUsers.GetNhomUserByID(r.RoleId);
+                    string login = CryptorEngine.Decrypt(r.Login, true);
+                    dataGridView.Rows.Add(i.ToString(), r.Name, login, nhom != null ? nhom.TenNhom : "", r.Description ?? "");
 
-                        if (CryptorEngine.Decrypt(dtr["Logins"].ToString(), true) == currentLogin)
-                            dataGridView.CurrentCell = dataGridView[0, i - 1];
-                    }
-                    dt.Dispose();
+                    if (login == currentLogin)
+                        dataGridView.CurrentCell = dataGridView[0, i - 1];
                 }
             }
             catch (Exception ex)
@@ -2891,19 +2735,15 @@ namespace STM_KhaiThac_AnNinh
             try
             {
                 dataGridView.Rows.Clear();
-                DataTable dt = databaseConnection.GetTable("select * from tblUser where IDNhomUser = " + idNhomUser + " order by Name");
-                if (dt != null)
+                int i = 0;
+                foreach (UserRecord r in Repo.Rbac.GetUsersOfRole(idNhomUser))
                 {
-                    int i = 0;
-                    foreach (DataRow dtr in dt.Rows)
-                    {
-                        i++;
-                        dataGridView.Rows.Add(i.ToString(), dtr["Name"].ToString(), CryptorEngine.Decrypt(dtr["Logins"].ToString(), true), nhomUsers.GetNhomUserByID(idNhomUser).TenNhom, dtr["Description"].ToString());
+                    i++;
+                    string login = CryptorEngine.Decrypt(r.Login, true);
+                    dataGridView.Rows.Add(i.ToString(), r.Name, login, nhomUsers.GetNhomUserByID(idNhomUser).TenNhom, r.Description ?? "");
 
-                        if (CryptorEngine.Decrypt(dtr["Logins"].ToString(), true) == currentLogin)
-                            dataGridView.CurrentCell = dataGridView[0, i - 1];
-                    }
-                    dt.Dispose();
+                    if (login == currentLogin)
+                        dataGridView.CurrentCell = dataGridView[0, i - 1];
                 }
             }
             catch (Exception ex)
@@ -2913,16 +2753,42 @@ namespace STM_KhaiThac_AnNinh
         }
 
         // Add User
+        // gắn vai trò cho người dùng (1 người dùng = 1 vai trò; quyền lấy theo vai trò, không lưu riêng)
+        // đồng bộ quyền đang giữ trong bộ nhớ theo vai trò của người dùng
+        void SyncUserPermissions(User user)
+        {
+            NhomUser nhom = nhomUsers.GetNhomUserByID(user.IdNhomUser);
+            if (nhom != null) ApplyPermissions(user, PermissionCodes(nhom));
+        }
+
+        UserRecord ToUserRecord(User u)
+        {
+            return new UserRecord
+            {
+                Id = u.ID,
+                Name = u.Name,
+                Login = CryptorEngine.Encrypt(u.Login, true),
+                PasswordHash = CryptorEngine.Encrypt(u.Password, true),
+                Description = u.Description,
+                WebLogin = NodeJSWebEncrypt(u.Login),
+                WebPasswordHash = NodeJSWebEncrypt(u.Password)
+            };
+        }
+
+        // Add User
+
         public bool AddUser(User user)
         {
-            if (ExecuteCommand("insert into tblUser(ID, Name, Logins, Passwords, IDNhomUser, Description, QuanLyNguoiDung, CauHinhHeThong, BaoCaoLog, BaoCaoThongKe, BaoCaoWeb, QuanLyNhanVien, BCSuKien, BCAnhThumbnail, BCDoiChieu) values (" + nextUserID + ", N'" + user.Name + "', N'" + CryptorEngine.Encrypt(user.Login, true) + "', N'" + CryptorEngine.Encrypt(user.Password, true) + "', " + user.IdNhomUser + ", N'" + user.Description + "', '" + user.QuanLyNguoiDung + "', '" + user.CauHinhHeThong + "', '" + user.BaoCaoLog + "', '" + user.BaoCaoThongKe + "', '" + user.BaoCaoWeb + "', N'" + user.QuanLyNhanVien + "', N'" + user.BCSuKien + "', N'" + user.BCAnhThumbnail + "', N'" + user.BCDoiChieu + "')"))
+            int newId = Try(() => Repo.Rbac.AddUser(ToUserRecord(user), user.IdNhomUser), -1);
+            if (newId > 0)
             {
-                user.ID = nextUserID;
+                user.ID = newId;
+                SyncUserPermissions(user);
                 users.Add(user);
-                nextUserID++;
+                nextUserID = user.ID + 1;
 
                 string mota = "Thêm tài khoản mới " + user.Name;
-                ExecuteCommand("insert into tblLog (IPMayTinh, NgayGio, TenDangNhap, TenDayDu, MoTa, GhiChu) values ('" + thisComputerIP + "','" + MainForm.configs.GetDateTimeFromServer() + "', '" + MainForm.configs.currentUser.Login + "', N'" + MainForm.configs.currentUser.Name + "', N'" + mota + "', '')");
+                MainForm.configs.GhiLog(mota);
 
                 return true;
             }
@@ -2933,11 +2799,16 @@ namespace STM_KhaiThac_AnNinh
         // Edit User
         public bool EditUser(User user, User userNew)
         {
-            if (ExecuteCommand("update tblUser set Name = N'" + userNew.Name + "', Logins = N'" + CryptorEngine.Encrypt(userNew.Login, true) + "', Passwords = N'" + CryptorEngine.Encrypt(userNew.Password, true) + "', IDNhomUser = " + userNew.IdNhomUser + ", Description = N'" + userNew.Description + "', QuanLyNguoiDung = '" + user.QuanLyNguoiDung + "', CauHinhHeThong = '" + user.CauHinhHeThong + "', BaoCaoLog = '" + user.BaoCaoLog + "', BaoCaoThongKe = '" + user.BaoCaoThongKe + "', BaoCaoWeb = '" + user.BaoCaoWeb + "', QuanLyNhanVien = N'" + user.QuanLyNhanVien + "', BCSuKien = N'" + user.BCSuKien + "', BCAnhThumbnail = N'" + user.BCAnhThumbnail + "', BCDoiChieu = N'" + user.BCDoiChieu + "' where ID = " + user.ID + ""))
+            UserRecord rec = ToUserRecord(userNew);
+            rec.Id = user.ID;
+            if (Try(() => { Repo.Rbac.UpdateUser(rec, userNew.IdNhomUser); return true; }))
             {
+                // quyền: lấy theo vai trò mới (giữ ngữ nghĩa cũ), nhóm: lấy từ userNew
+                user.IdNhomUser = userNew.IdNhomUser;
+                SyncUserPermissions(user);
                 user = userNew;
                 string mota = "Sửa tài khoản " + user.Name;
-                ExecuteCommand("insert into tblLog (IPMayTinh, NgayGio, TenDangNhap, TenDayDu, MoTa, GhiChu) values ('" + thisComputerIP + "','" + MainForm.configs.GetDateTimeFromServer() + "', '" + MainForm.configs.currentUser.Login + "', N'" + MainForm.configs.currentUser.Name + "', N'" + mota + "', '')");
+                MainForm.configs.GhiLog(mota);
 
                 return true;
             }
@@ -2950,17 +2821,17 @@ namespace STM_KhaiThac_AnNinh
         {
             if (user == currentUser)
             {
-                SilverSeaMessageBox.Show("Không thể xóa Người sử dụng đang đăng nhập.", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                MessageBox.Show("Không thể xóa Người sử dụng đang đăng nhập.", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
             }
             else
             {
-                if (SilverSeaMessageBox.Show("Bạn có thực sự muốn xóa Người sử dụng này?", "Thông báo", MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.Yes)
+                if (MessageBox.Show("Bạn có thực sự muốn xóa Người sử dụng này?", "Thông báo", MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.Yes)
                 {
-                    if (ExecuteCommand("delete from tblUser where ID = " + user.ID + ""))
+                    if (Try(() => { Repo.Rbac.DeleteUser(user.ID); return true; }))
                     {
                         users.Remove(user);
                         string mota = "Xóa tài khoản mới " + user.Name;
-                        ExecuteCommand("insert into tblLog (IPMayTinh, NgayGio, TenDangNhap, TenDayDu, MoTa, GhiChu) values ('" + thisComputerIP + "','" + MainForm.configs.GetDateTimeFromServer() + "', '" + MainForm.configs.currentUser.Login + "', N'" + MainForm.configs.currentUser.Name + "', N'" + mota + "', '')");
+                        MainForm.configs.GhiLog(mota);
 
                         return true;
                     }
@@ -2973,11 +2844,11 @@ namespace STM_KhaiThac_AnNinh
         // ChangePassword
         public bool ChangePassword(string newPassword)
         {
-            if (ExecuteCommand("update tblUser set Passwords = N'" + CryptorEngine.Encrypt(newPassword, true) + "' where ID = " + currentUser.ID + ""))
+            if (Try(() => { Repo.Rbac.ChangePassword(currentUser.ID, CryptorEngine.Encrypt(newPassword, true)); return true; }))
             {
                 currentUser.Password = newPassword;
                 string mota = "Đổi mật khẩu " + currentUser.Name;
-                ExecuteCommand("insert into tblLog (IPMayTinh, NgayGio, TenDangNhap, TenDayDu, MoTa, GhiChu) values ('" + thisComputerIP + "','" + MainForm.configs.GetDateTimeFromServer() + "', '" + MainForm.configs.currentUser.Login + "', N'" + MainForm.configs.currentUser.Name + "', N'" + mota + "', '')");
+                MainForm.configs.GhiLog(mota);
 
                 return true;
             }
@@ -2992,28 +2863,26 @@ namespace STM_KhaiThac_AnNinh
             nhanViens.Clear();
             try
             {
-                DataTable dt = databaseConnection.GetTable("select * from tblNhanVien order by ID");
+                DataTable dt = Repo.Employees.GetAllTable();
                 if (dt != null && dt.Rows.Count > 0)
                 {
                     foreach (DataRow dtr in dt.Rows)
                     {
                         NhanVien nhanVien = new NhanVien();
-                        nhanVien.ID = Convert.ToInt32(dtr["ID"].ToString());
-                        nhanVien.HoTen = dtr["HoTen"].ToString();
-                        nhanVien.BienSo = dtr["BienSo"].ToString();
-                        nhanVien.DienThoai = dtr["DienThoai"].ToString();
-                        nhanVien.DiaChi = dtr["DiaChi"].ToString();
-                        nhanVien.MaSoNhanVien = dtr["MaSoNhanVien"].ToString();
-                        nhanVien.PhongBan = dtr["PhongBan"].ToString();
-                        nhanVien.ChucVu = dtr["ChucVu"].ToString();
-                        nhanVien.Nhom = dtr["Nhom"].ToString();
+                        nhanVien.ID = Convert.ToInt32(dtr["id"].ToString());
+                        nhanVien.MaDinhDanh = dtr["identity_code"].ToString();
+                        nhanVien.HoTen = dtr["full_name"].ToString();
+                        nhanVien.NamSinh = dtr["birth_year"].ToString();
+                        nhanVien.GioiTinh = Convert.ToInt16(dtr["gender"].ToString());
+                        nhanVien.DienThoai = dtr["phone"].ToString();
+                        nhanVien.DiaChi = dtr["address"].ToString();
+                        nhanVien.MaSoNhanVien = dtr["employee_code"].ToString();
+                        nhanVien.ChucVu = dtr["position"].ToString();
+                        nhanVien.PhongBan = dtr["department"].ToString();
+                        nhanVien.DonVi = dtr["unit"].ToString();
+                        nhanVien.GhiChu = dtr["note"].ToString();
 
-                        nhanVien.GhiChu = dtr["GhiChu"].ToString();
-                        nhanVien.IsKhoaNhanVien = Convert.ToBoolean(dtr["IsKhoaNhanVien"].ToString());
-                        nhanVien.GioiTinh = Convert.ToInt16(dtr["GioiTinh"].ToString());
-                        nhanVien.ADAcount = dtr["ADAcount"].ToString();
-                        string thongTinKhuonMat = dtr["ThongTinKhuonMat"].ToString();
-                        #region thông tin khuôn mặt
+                        string thongTinKhuonMat = dtr["face_info_json"].ToString();
                         if (thongTinKhuonMat != "" && thongTinKhuonMat.Contains('[') && thongTinKhuonMat.Contains(']'))
                         {
                             nhanVien.ThongTinKhuonMat = JsonConvert.DeserializeObject<List<JsonAnhKhuonMat>>(thongTinKhuonMat);
@@ -3028,25 +2897,53 @@ namespace STM_KhaiThac_AnNinh
                                 }
                             }
                         }
-                        #endregion 
-                        nhanVien.IsGioiHanMoCua = Convert.ToBoolean(dtr["IsGioiHanMoCua"].ToString());
-                        nhanVien.ListIndexCameraMoCua = dtr["ListIndexCameraMoCua"].ToString();
-                        nhanVien.IDLichMoCua = Convert.ToInt32(dtr["IDLichMoCua"].ToString());
-                        nhanVien.NguongChonTrackbarDoiChieu = Convert.ToInt32(dtr["NguongChonTrackbarDoiChieu"].ToString());
+
+                        nhanVien.NguongChonTrackbarDoiChieu = Convert.ToInt32(dtr["match_trackbar_threshold"].ToString());
                         if (nhanVien.NguongChonTrackbarDoiChieu == 0)
                             nhanVien.NguongChonTrackbarDoiChieu = 1;
                         if (nhanVien.NguongChonTrackbarDoiChieu > 99)
                             nhanVien.NguongChonTrackbarDoiChieu = 99;
 
-                        nhanVien.SoLanNhanDangLapLai = Convert.ToInt32(dtr["SoLanNhanDangLapLai"].ToString());
+                        nhanVien.GioiHanDiemDoiChieu = Convert.ToInt32(dtr["match_score_limit"].ToString());
 
-                        nhanVien.NamSinh = dtr["NamSinh"].ToString();
-                        nhanVien.BietDanh = dtr["BietDanh"].ToString();
-                        nhanVien.VuViec = dtr["VuViec"].ToString();
-                        nhanVien.DonViCanCanhBao = dtr["DonViCanCanhBao"].ToString();
+                        if (!string.IsNullOrEmpty(dtr["repeat_recognition_count"].ToString()))
+                        {
+                            nhanVien.SoLanNhanDangLapLai = Convert.ToInt32(dtr["repeat_recognition_count"].ToString());
+                        }
+                            
+                        nhanVien.KhongSoSanhSaiLech = Convert.ToBoolean(dtr["is_skip_deviation_compare"].ToString()); 
+                        nhanVien.IsKhoaNhanVien = Convert.ToBoolean(dtr["is_locked"].ToString());
+                        nhanVien.IsGioiHanMoCua = Convert.ToBoolean(dtr["is_door_limited"].ToString());
+                        nhanVien.ListIndexCameraMoCua = dtr["door_camera_indexes"].ToString();
+                        nhanVien.IDLichMoCua = Convert.ToInt32(dtr["door_schedule_id"].ToString());
+                        nhanVien.ADAcount = dtr["ad_account"].ToString();
+                        nhanVien.BienSo = dtr["plate_number"].ToString();
+                        nhanVien.BietDanh = dtr["alias"].ToString();
+                        nhanVien.VuViec = dtr["case_name"].ToString();
+                        nhanVien.Nhom = dtr["group_name"].ToString();
+                        nhanVien.NgayPhatLenhTruyTim = DateTime.Now;
+                        nhanVien.DonViTruyTim = dtr["wanted_unit"].ToString();
+                        nhanVien.LyDoTruyTim = dtr["wanted_reason"].ToString();
+                        nhanVien.DonViCanCanhBao = dtr["alert_unit"].ToString();
 
-                        nhanViens.Add(nhanVien);
+                        if (!string.IsNullOrEmpty(dtr["is_blacklist"].ToString()))
+                        {
+                            nhanVien.BlackList = Convert.ToInt16(dtr["is_blacklist"].ToString());
+                        }
+                        nhanVien.BlackListGroupName = dtr["blacklist_group_name"].ToString();
+                        if (!string.IsNullOrEmpty(dtr["is_whitelist"].ToString()))
+                        {
+                            nhanVien.WhiteList = Convert.ToInt16(dtr["is_whitelist"].ToString());
+                        }
+                        nhanVien.WhiteListGroupName = dtr["whitelist_group_name"].ToString();
+                        if (!string.IsNullOrEmpty(dtr["status"].ToString()))
+                        {
+                            nhanVien.Status = Convert.ToInt16(dtr["status"].ToString());
+                        }
+                        nhanVien.Description = dtr["description"].ToString();
 
+
+                        nhanViens.Add(nhanVien);                  
                     }
 
                     dt.Dispose();
@@ -3063,19 +2960,15 @@ namespace STM_KhaiThac_AnNinh
         {
             try
             {
-                string thongTinKhuonMat = JsonConvert.SerializeObject(nhanVien.ThongTinKhuonMat, Newtonsoft.Json.Formatting.Indented);
 
-                string commandString = "insert into tblNhanVien(HoTen, BienSo, DienThoai, DiaChi, MaSoNhanVien, PhongBan, ChucVu, GhiChu, FileAnhKhuonMatChinh, ThongTinKhuonMat, IsKhoaNhanVien, GioiTinh, ADAcount, IsGioiHanMoCua, ListIndexCameraMoCua, IDLichMoCua, NguongChonTrackbarDoiChieu, SoLanNhanDangLapLai, NamSinh, BietDanh, VuViec, DonViCanCanhBao, Nhom) values (N'" + nhanVien.HoTen + "', N'" + nhanVien.BienSo + "', '" + nhanVien.DienThoai + "', N'" + nhanVien.DiaChi + "', N'" + nhanVien.MaSoNhanVien + "', N'" + nhanVien.PhongBan + "', N'" + nhanVien.ChucVu + "', N'" + nhanVien.GhiChu + "', N'" + nhanVien.FileAnhKhuonMatChinh + "', N'" + thongTinKhuonMat + "', '" + nhanVien.IsKhoaNhanVien + "', " + nhanVien.GioiTinh + ", N'" + nhanVien.ADAcount + "', '" + nhanVien.IsGioiHanMoCua + "', N'" + nhanVien.ListIndexCameraMoCua + "', " + nhanVien.IDLichMoCua + ", " + nhanVien.NguongChonTrackbarDoiChieu + ", " + nhanVien.SoLanNhanDangLapLai + ", N'" + nhanVien.NamSinh + "', N'" + nhanVien.BietDanh + "', N'" + nhanVien.VuViec + "', N'" + nhanVien.DonViCanCanhBao + "', N'" + nhanVien.Nhom + "')";
-
-                Int64 idTable = -1;
-                if (ExecuteCommand(commandString + ";SELECT SCOPE_IDENTITY()", ref idTable))
+                Int64 idTable = Repo.Employees.Insert(RepoMap.ToRecord(nhanVien));
+                if (idTable > 0)
                 {
                     nhanVien.ID = (Int32)idTable;
-                    nhanViens.Add(nhanVien);
-
+                    nhanViens.Add(nhanVien);      
 
                     string mota = "Thêm mới thông tin nhân viên, họ tên " + nhanVien.HoTen + ", điện thoại: " + nhanVien.DienThoai + ", phòng ban: " + nhanVien.PhongBan;
-                    MainForm.configs.ExecuteCommand("insert into tblLog (IPMayTinh, NgayGio, TenDangNhap, TenDayDu, MoTa, GhiChu) values ('" + MainForm.configs.thisComputerIP + "','" + MainForm.configs.GetDateTimeFromServer() + "', '" + MainForm.configs.currentUser.Login + "', N'" + MainForm.configs.currentUser.Name + "', N'" + mota + "', '')");
+                    MainForm.configs.GhiLog(mota);
 
                     //luu vao ElasticSearch
                     if (nhanVien.ThongTinKhuonMat != null && nhanVien.ThongTinKhuonMat.Count > 0)
@@ -3083,12 +2976,12 @@ namespace STM_KhaiThac_AnNinh
                         //xoa thong tin khuon mat da luu truoc
                         if (XoaFaceDangKyElastic(nhanVien.ID.ToString()))
                         {
-
+                      
                             for (int i = 0; i < nhanVien.ThongTinKhuonMat.Count; i++)
                             {
                                 string fileanh = nhanVien.ThongTinKhuonMat[i].fileAnh;
                                 if (fileanh != "" && File.Exists(fileanh + "DacDiemAI"))
-                                {
+                                {                                 
                                     ThemDuLieuDoiTuongVaoElastic(fileanh, nhanVien.ID.ToString(), nhanVien.HoTen);
                                 }
                             }
@@ -3238,12 +3131,11 @@ namespace STM_KhaiThac_AnNinh
         {
             try
             {
-                if (ExecuteCommand("update tblNhanVien set Nhom = N'" + nhanVien_Moi.Nhom + "' where ID = " + nhanVien_Moi.ID + ""))
+                if (Try(() => Repo.Employees.SetGroup(nhanVien_Moi.ID, nhanVien_Moi.Nhom)))
                 {
                     //Log
                     string mota = "Sửa thông tin nhóm, họ tên " + nhanVien_Moi.HoTen;
-                    MainForm.configs.ExecuteCommand("insert into tblLog (IPMayTinh, NgayGio, TenDangNhap, TenDayDu, MoTa, GhiChu) values ('" + MainForm.configs.thisComputerIP + "','" + MainForm.configs.GetDateTimeFromServer() + "', '" + MainForm.configs.currentUser.Login + "', N'" + MainForm.configs.currentUser.Name + "', N'" + mota + "', '')");
-
+                    MainForm.configs.GhiLog(mota);
                     return true;
                 }
 
@@ -3262,13 +3154,11 @@ namespace STM_KhaiThac_AnNinh
             try
             {
                 string thongTinKhuonMat = JsonConvert.SerializeObject(nhanVien_Moi.ThongTinKhuonMat, Newtonsoft.Json.Formatting.Indented);
-
-                if (ExecuteCommand("update tblNhanVien set HoTen = N'" + nhanVien_Moi.HoTen + "', BienSo = N'" + nhanVien_Moi.BienSo + "', DienThoai = N'" + nhanVien_Moi.DienThoai + "', DiaChi = N'" + nhanVien_Moi.DiaChi + "', MaSoNhanVien=N'" + nhanVien_Moi.MaSoNhanVien + "', PhongBan=N'" + nhanVien_Moi.PhongBan + "', ChucVu=N'" + nhanVien_Moi.ChucVu + "', GhiChu=N'" + nhanVien_Moi.GhiChu + "', FileAnhKhuonMatChinh = N'" + nhanVien_Moi.FileAnhKhuonMatChinh + "', ThongTinKhuonMat=N'" + thongTinKhuonMat + "', IsKhoaNhanVien = '" + nhanVien_Moi.IsKhoaNhanVien + "', GioiTinh = " + nhanVien_Moi.GioiTinh + ", ADAcount = N'" + nhanVien_Moi.ADAcount + "', IsGioiHanMoCua = '" + nhanVien_Moi.IsGioiHanMoCua + "', ListIndexCameraMoCua = N'" + nhanVien_Moi.ListIndexCameraMoCua + "', IDLichMoCua = " + nhanVien_Moi.IDLichMoCua + ", NguongChonTrackbarDoiChieu = " + nhanVien_Moi.NguongChonTrackbarDoiChieu + ", SoLanNhanDangLapLai = " + nhanVien_Moi.SoLanNhanDangLapLai + ", NamSinh = N'" + nhanVien_Moi.NamSinh + "', BietDanh = N'" + nhanVien_Moi.BietDanh + "', VuViec = N'" + nhanVien_Moi.VuViec + "', DonViCanCanhBao = N'" + nhanVien_Moi.DonViCanCanhBao + "', Nhom = N'" + nhanVien_Moi.Nhom + "' where ID = " + nhanVien_Moi.ID + ""))
+                if (Try(() => Repo.Employees.Update(RepoMap.ToRecord(nhanVien_Moi))))
                 {
                     //Log
                     string mota = "Sửa thông tin nhân viên, họ tên " + nhanVien_Moi.HoTen;
-                    MainForm.configs.ExecuteCommand("insert into tblLog (IPMayTinh, NgayGio, TenDangNhap, TenDayDu, MoTa, GhiChu) values ('" + MainForm.configs.thisComputerIP + "','" + MainForm.configs.GetDateTimeFromServer() + "', '" + MainForm.configs.currentUser.Login + "', N'" + MainForm.configs.currentUser.Name + "', N'" + mota + "', '')");
-
+                    MainForm.configs.GhiLog(mota);
                     //luu vao ElasticSearch
                     if (nhanVien_Moi.ThongTinKhuonMat != null && nhanVien_Moi.ThongTinKhuonMat.Count > 0)
                     {
@@ -3299,13 +3189,13 @@ namespace STM_KhaiThac_AnNinh
 
         public bool DeleteNhanVien(NhanVien nhanVien)
         {
-            if (ExecuteCommand("delete from tblNhanVien where ID = " + nhanVien.ID + ""))
+            if (Try(() => Repo.Employees.Delete(nhanVien.ID)))
             {
 
                 nhanViens.Remove(nhanVien);
 
                 string mota = "Xoá thông tin nhân viên, họ tên " + nhanVien.HoTen;
-                MainForm.configs.ExecuteCommand("insert into tblLog (IPMayTinh, NgayGio, TenDangNhap, TenDayDu, MoTa, GhiChu) values ('" + MainForm.configs.thisComputerIP + "','" + MainForm.configs.GetDateTimeFromServer() + "', '" + MainForm.configs.currentUser.Login + "', N'" + MainForm.configs.currentUser.Name + "', N'" + mota + "', '')");
+                MainForm.configs.GhiLog(mota);
 
                 XoaFaceDangKyElastic(nhanVien.ID.ToString());
 
@@ -3324,33 +3214,11 @@ namespace STM_KhaiThac_AnNinh
             try
             {
                 diemGSs.Clear();
-                string commandString = "select * from tblCamera order by ID";
-                DataTable table = databaseConnection.GetTable(commandString);
-                if (table != null)
-                {
-                    int numRows = table.Rows.Count;
-                    if (numRows > 0)
-                    {
-                        try
-                        {
-                            for (int i = 0; i < numRows; i++)
-                            {
-                                DataRow dtr = table.Rows[i];
-                                strings.Add(dtr["Name"].ToString());
-                            }
-                        }
-                        catch (Exception ex)
-                        {
-                            Console.WriteLine(ex);
-                            logger.Error(ex.ToString());
-                        }
-                    }
-                }
-
+                strings = Repo.Cameras.GetNames();
             }
             catch (Exception ex)
             {
-                logger.Error("Error while loading and diplay table tblDiemGS: " + ex.Message);
+                logger.Error("Error while loading camera names: " + ex.Message);
             }
             return strings;
         }
@@ -3359,8 +3227,7 @@ namespace STM_KhaiThac_AnNinh
             try
             {
                 diemGSs.Clear();
-                string commandString = "select * from tblDiemGS order by ID";
-                DataTable table = databaseConnection.GetTable(commandString);
+                DataTable table = Repo.Points.GetAllTable();
                 if (table != null)
                 {
                     int numRows = table.Rows.Count;
@@ -3373,39 +3240,39 @@ namespace STM_KhaiThac_AnNinh
                                 DataRow dtr = table.Rows[i];
 
                                 DiemGS diemGiamSat = new DiemGS();
-                                diemGiamSat.ID = Convert.ToInt32(dtr["ID"].ToString());
-                                diemGiamSat.MaSoDiemGS = Convert.ToInt32(dtr["MaSoDiemGS"].ToString());
-                                diemGiamSat.TenDiemGS = dtr["TenDiemGS"].ToString();
-                                diemGiamSat.MoTaDiemGS = dtr["MoTaDiemGS"].ToString();
-                                diemGiamSat.MaSoHuongGS = Convert.ToInt32(dtr["MaSoHuongGS"].ToString());
-                                diemGiamSat.MoTaHuongGS = dtr["MoTaHuongGS"].ToString();
-                                diemGiamSat.DonViQuanLy = dtr["DonViQuanLy"].ToString();
-                                diemGiamSat.GhiChu = dtr["GhiChu"].ToString();
-                                diemGiamSat.TenTinhThanh = dtr["TenTinhThanh"].ToString();
-                                diemGiamSat.TenQuanHuyen = dtr["TenQuanHuyen"].ToString();
-                                diemGiamSat.TenPhuongXa = dtr["TenPhuongXa"].ToString();
-                                diemGiamSat.TenTuyenDuong = dtr["TenTuyenDuong"].ToString();
+                                diemGiamSat.ID = Convert.ToInt32(dtr["id"].ToString());
+                                diemGiamSat.MaSoDiemGS =  Convert.ToInt32(dtr["point_code"].ToString());
+                                diemGiamSat.TenDiemGS =  dtr["name"].ToString();
+                                diemGiamSat.MoTaDiemGS =  dtr["description"].ToString();
+                                diemGiamSat.MaSoHuongGS = Convert.ToInt32(dtr["direction_code"].ToString());
+                                diemGiamSat.MoTaHuongGS =  dtr["direction_description"].ToString();
+                                diemGiamSat.DonViQuanLy =  dtr["managing_unit"].ToString();
+                                diemGiamSat.GhiChu =  dtr["note"].ToString();
+                                diemGiamSat.TenTinhThanh =  dtr["province_name"].ToString();
+                                diemGiamSat.TenQuanHuyen =  dtr["district_name"].ToString();
+                                diemGiamSat.TenPhuongXa =  dtr["ward_name"].ToString();
+                                diemGiamSat.TenTuyenDuong =  dtr["street_name"].ToString();
 
-                                diemGiamSat.DiaChiGPSGoogle = dtr["DiaChiGPSGoogle"].ToString();
-                                diemGiamSat.ToaDoGPS = dtr["ToaDoGPS"].ToString();
-                                diemGiamSat.KinhDo = Convert.ToDouble(dtr["KinhDo"].ToString());
-                                diemGiamSat.ViDo = Convert.ToDouble(dtr["ViDo"].ToString());
+                                diemGiamSat.DiaChiGPSGoogle =  dtr["google_gps_address"].ToString();
+                                diemGiamSat.ToaDoGPS =  dtr["gps_coordinates"].ToString();
+                                diemGiamSat.KinhDo = Convert.ToDouble(dtr["longitude"].ToString());
+                                diemGiamSat.ViDo = Convert.ToDouble(dtr["latitude"].ToString());
 
-                                if (dtr["AnhBanDo"] != DBNull.Value)
+                                if (dtr["map_image"] != DBNull.Value)
                                 {
-                                    diemGiamSat.AnhBanDo = byteArrayToImage((byte[])dtr["AnhBanDo"]);
+                                    diemGiamSat.AnhBanDo = byteArrayToImage((byte[])dtr["map_image"]);
                                 }
                                 else
                                     diemGiamSat.AnhBanDo = null;
 
-                                diemGiamSat.CoChuGPS = Convert.ToInt32(dtr["CoChuGPS"].ToString());
+                                diemGiamSat.CoChuGPS = Convert.ToInt32(dtr["has_gps_text"].ToString());
 
-                                diemGiamSat.DonViKhaiThac = dtr["DonViKhaiThac"].ToString();
-                                diemGiamSat.IPDiemGiamSat = dtr["IPDiemGiamSat"].ToString();
-                                diemGiamSat.IPMayVMS = dtr["IPMayVMS"].ToString();
-                                diemGiamSat.IPMayXuLy = dtr["IPMayXuLy"].ToString();
-                                diemGiamSat.ThuMucLuuAnh = dtr["ThuMucLuuAnh"].ToString();
-                                diemGiamSat.TrangThaiSuDung = Convert.ToInt32(dtr["TrangThaiSuDung"].ToString());
+                                diemGiamSat.DonViKhaiThac =  dtr["operating_unit"].ToString();
+                                diemGiamSat.IPDiemGiamSat =  dtr["point_ip"].ToString();
+                                diemGiamSat.IPMayVMS =  dtr["vms_ip"].ToString();
+                                diemGiamSat.IPMayXuLy =  dtr["processing_ip"].ToString();
+                                diemGiamSat.ThuMucLuuAnh =  dtr["image_folder"].ToString();
+                                diemGiamSat.TrangThaiSuDung = Convert.ToInt32(dtr["status"].ToString());
 
                                 diemGSs.Add(diemGiamSat);
                             }
@@ -3421,7 +3288,7 @@ namespace STM_KhaiThac_AnNinh
             }
             catch (Exception ex)
             {
-                logger.Error("Error while loading and diplay table tblDiemGS: " + ex.Message);
+                logger.Error("Error while loading and diplay table tbl_monitoring_points: " + ex.Message);
             }
         }
         public bool AddDiemGS(DiemGS diemGiamSat)
@@ -3441,7 +3308,7 @@ namespace STM_KhaiThac_AnNinh
                 string tenTuyenDuong = diemGiamSat.TenTuyenDuong;
 
                 byte[] anhBanDo = SilverSea.Untilities.ByteUntils.GetByteArray(diemGiamSat.AnhBanDo);
-                int coChuGPS = diemGiamSat.MaSoDiemGS;
+                int coChuGPS = diemGiamSat.CoChuGPS;
 
                 string diaChiGPSGoogle = diemGiamSat.DiaChiGPSGoogle;
                 string toaDoGPS = diemGiamSat.ToaDoGPS;
@@ -3458,20 +3325,12 @@ namespace STM_KhaiThac_AnNinh
 
 
                 string mota = "Thêm điểm giám sát " + diemGiamSat.MaSoDiemGS.ToString() + "--" + diemGiamSat.TenDiemGS;
-                MainForm.configs.databaseConnection.ExecuteCommand("insert into tblLog (IPMayTinh, NgayGio, TenDangNhap, TenDayDu, MoTa, GhiChu) values ('" + MainForm.configs.thisComputerIP + "','" + MainForm.configs.GetDateTimeFromServer().ToString("yyyy-MM-dd HH:mm:ss.000") + "', '" + MainForm.configs.currentUser.Login + "', N'" + MainForm.configs.currentUser.Name + "', N'" + mota + "', '')");
+                MainForm.configs.GhiLog(mota);
 
 
 
-                string commandString = "insert into tblDiemGS (MaSoDiemGS, TenDiemGS, MoTaDiemGS, MaSoHuongGS, MoTaHuongGS," +
-                        " DonViQuanLy, GhiChu,TenTinhThanh,TenQuanHuyen,TenPhuongXa,TenTuyenDuong," +
-                        " AnhBanDo,CoChuGPS,DiaChiGPSGoogle,ToaDoGPS,KinhDo,ViDo,DonViKhaiThac," +
-                        " IPDiemGiamSat,IPMayVMS,IPMayXuLy,ThuMucLuuAnh,TrangThaiSuDung) values ("
-                        + maSoDiemGS + ", N'" + tenDiemGS + "', N'" + moTaDiemGS + "'," + maSoHuongGS + ", N'" + moTaHuongGS + "', N'"
-                        + donViQuanLy + "', N'" + ghiChu + "', N'" + tenTinhThanh + "',N'" + tenQuanHuyen + "', N'" + tenPhuongXa + "', N'" + tenTuyenDuong
-                        + "',@pAnhBanDoByte," + coChuGPS + ",N'" + diaChiGPSGoogle + "', N'" + toaDoGPS + "', N'" + kinhDo + "', N'" + viDo + "', N'" + donViKhaiThac
-                        + "',N'" + ipDiemGiamSat + "', N'" + ipMayVMS + "', N'" + ipMayXuLy + "',  N'" + thuMucLuuAnh + "', " + trangThaiSuDung + ")";
-
-                if (ExecuteCommand(commandString, "pAnhBanDoByte", anhBanDo))
+                var pRec = RepoMap.Point(0, maSoDiemGS, tenDiemGS, moTaDiemGS, maSoHuongGS, moTaHuongGS, donViQuanLy, ghiChu, tenTinhThanh, tenQuanHuyen, tenPhuongXa, tenTuyenDuong, anhBanDo, coChuGPS, diaChiGPSGoogle, toaDoGPS, kinhDo, viDo, donViKhaiThac, ipDiemGiamSat, ipMayVMS, ipMayXuLy, thuMucLuuAnh, trangThaiSuDung);
+                if (Try(() => Repo.Points.Insert(pRec) > 0))
                 {
                     return true;
                 }
@@ -3489,8 +3348,7 @@ namespace STM_KhaiThac_AnNinh
         // edit vehicle
         public bool EditDiemGS(DiemGS diemGiamSat, DiemGS diemGiamSatNew)
         {
-            try
-            {
+            try {
 
                 int maSoDiemGS = diemGiamSatNew.MaSoDiemGS;
                 string tenDiemGS = diemGiamSatNew.TenDiemGS;
@@ -3505,7 +3363,7 @@ namespace STM_KhaiThac_AnNinh
                 string tenTuyenDuong = diemGiamSatNew.TenTuyenDuong;
 
                 byte[] anhBanDo = SilverSea.Untilities.ByteUntils.GetByteArray(diemGiamSatNew.AnhBanDo);
-                int coChuGPS = diemGiamSatNew.MaSoDiemGS;
+                int coChuGPS = diemGiamSatNew.CoChuGPS;
 
                 string diaChiGPSGoogle = diemGiamSatNew.DiaChiGPSGoogle;
                 string toaDoGPS = diemGiamSatNew.ToaDoGPS;
@@ -3516,40 +3374,16 @@ namespace STM_KhaiThac_AnNinh
                 string donViKhaiThac = diemGiamSatNew.DonViKhaiThac;
                 string ipDiemGiamSat = diemGiamSatNew.IPDiemGiamSat;
                 string ipMayVMS = diemGiamSatNew.IPMayVMS;
-                string ipMayXuLy = diemGiamSatNew.IPMayXuLy;
+                string ipMayXuLy = diemGiamSat.IPMayXuLy;
                 string thuMucLuuAnh = diemGiamSatNew.ThuMucLuuAnh;
                 int trangThaiSuDung = diemGiamSatNew.TrangThaiSuDung;
 
-                string commandString = "update tblDiemGS set " +
-                    "MaSoDiemGS = " + maSoDiemGS + "," +
-                    "TenDiemGS = N'" + tenDiemGS + "'," +
-                    "MoTaDiemGS = N'" + moTaDiemGS + "'," +
-                    "MaSoHuongGS = " + maSoHuongGS + "," +
-                    "MoTaHuongGS = N'" + moTaHuongGS + "'," +
-                    "DonViQuanLy = N'" + donViQuanLy + "'," +
-                    "GhiChu = N'" + ghiChu + "'," +
-                    "TenTinhThanh = N'" + tenTinhThanh + "'," +
-                    "TenQuanHuyen = N'" + tenQuanHuyen + "'," +
-                    "TenPhuongXa = N'" + tenPhuongXa + "'," +
-                    "TenTuyenDuong = N'" + tenTuyenDuong + "'," +
-                    "AnhBanDo = @pAnhBanDo," +
-                    "CoChuGPS = " + coChuGPS + "," +
-                    "DiaChiGPSGoogle = N'" + diaChiGPSGoogle + "'," +
-                    "ToaDoGPS = N'" + toaDoGPS + "'," +
-                    "KinhDo = N'" + kinhDo + "'," +
-                    "ViDo = N'" + viDo + "'," +
-                    "DonViKhaiThac = N'" + donViKhaiThac + "'," +
-                    "IPDiemGiamSat = N'" + ipDiemGiamSat + "'," +
-                    "IPMayVMS = N'" + ipMayVMS + "'," +
-                    "IPMayXuLy = N'" + ipMayXuLy + "'," +
-                    "ThuMucLuuAnh = N'" + thuMucLuuAnh + "'," +
-                    "TrangThaiSuDung = " + trangThaiSuDung + " where ID = " + diemGiamSat.ID + "";
-
-                if (ExecuteCommand(commandString, "pAnhBanDo", anhBanDo))
+                var pRec = RepoMap.Point(diemGiamSat.ID, maSoDiemGS, tenDiemGS, moTaDiemGS, maSoHuongGS, moTaHuongGS, donViQuanLy, ghiChu, tenTinhThanh, tenQuanHuyen, tenPhuongXa, tenTuyenDuong, anhBanDo, coChuGPS, diaChiGPSGoogle, toaDoGPS, kinhDo, viDo, donViKhaiThac, ipDiemGiamSat, ipMayVMS, ipMayXuLy, thuMucLuuAnh, trangThaiSuDung);
+                if (Try(() => Repo.Points.Update(pRec)))
                 {
                     diemGiamSat = diemGiamSatNew;
                     string mota = "Sửa điểm giám sát " + diemGiamSat.TenDiemGS;
-                    ExecuteCommand("insert into tblLog (IPMayTinh, NgayGio, TenDangNhap, TenDayDu, MoTa, GhiChu) values ('" + thisComputerIP + "','" + MainForm.configs.GetDateTimeFromServer() + "', '" + MainForm.configs.currentUser.Login + "', N'" + MainForm.configs.currentUser.Name + "', N'" + mota + "', '')");
+                    MainForm.configs.GhiLog(mota);
                     return true;
                 }
                 return false;
@@ -3567,10 +3401,10 @@ namespace STM_KhaiThac_AnNinh
         {
             try
             {
-                string mota = "xóa điểm giám sát " + diemGiamSat.MaSoDiemGS.ToString() + "--" + diemGiamSat.TenDiemGS;
-                MainForm.configs.databaseConnection.ExecuteCommand("insert into tblLog (IPMayTinh, NgayGio, TenDangNhap, TenDayDu, MoTa, GhiChu) values ('" + MainForm.configs.thisComputerIP + "','" + MainForm.configs.GetDateTimeFromServer().ToString("yyyy-MM-dd HH:mm:ss.000") + "', '" + MainForm.configs.currentUser.Login + "', N'" + MainForm.configs.currentUser.Name + "', N'" + mota + "', '')");
-                string commandString = "delete from tblDiemGS where ID = " + diemGiamSat.ID + "";
-                if (ExecuteCommand(commandString))
+                string mota = "xóa điểm giám sát " + diemGiamSat.MaSoDiemGS.ToString() +"--" + diemGiamSat.TenDiemGS;
+                MainForm.configs.GhiLog(mota);
+
+                if (Try(() => Repo.Points.Delete(diemGiamSat.ID)))
                 {
                     diemGSs.Remove(diemGiamSat);
                     return true;
@@ -3579,7 +3413,7 @@ namespace STM_KhaiThac_AnNinh
             }
             catch (Exception ex)
             {
-                logger.Error("Error while loading and diplay tblDiemGS: " + ex.Message);
+                logger.Error("Error while loading and diplay tbl_monitoring_points: " + ex.Message);
                 return false;
             }
         }
@@ -3595,63 +3429,63 @@ namespace STM_KhaiThac_AnNinh
 
             try
             {
-                DataTable dt = databaseConnection.GetTable("select * from tblLichMoCua order by ID");
+                DataTable dt = Repo.Schedules.GetAllTable();
                 if (dt != null && dt.Rows.Count > 0)
                 {
                     foreach (DataRow dtr in dt.Rows)
                     {
                         LichMoCua lichMoCua = new LichMoCua();
-                        lichMoCua.ID = Convert.ToInt32(dtr["ID"].ToString());
-                        lichMoCua.TenLich = dtr["TenLich"].ToString();
-                        lichMoCua.NgayGio = Convert.ToDateTime(dtr["NgayGio"].ToString());
-                        lichMoCua.NguoiLapLich = dtr["NguoiLapLich"].ToString();
-                        lichMoCua.IsActive = Convert.ToBoolean(dtr["IsActive"].ToString());
-                        lichMoCua.GhiChu = dtr["GhiChu"].ToString();
+                        lichMoCua.ID = Convert.ToInt32(dtr["id"].ToString());
+                        lichMoCua.TenLich = dtr["name"].ToString();
+                        lichMoCua.NgayGio = Convert.ToDateTime(dtr["created_at"].ToString());
+                        lichMoCua.NguoiLapLich = dtr["created_by"].ToString();
+                        lichMoCua.IsActive = Convert.ToBoolean(dtr["is_active"].ToString());
+                        lichMoCua.GhiChu = dtr["note"].ToString();
 
                         #region lịch thứ 2
-                        string thu2SQL = dtr["Thu2"].ToString();
+                        string thu2SQL = dtr["monday_schedule"].ToString();
                         if (thu2SQL != "" && thu2SQL.Contains("[") && thu2SQL.Contains("]"))
                         {
                             lichMoCua.ListLichThu2 = JsonConvert.DeserializeObject<List<JsonLichMoCua>>(thu2SQL);
                         }
                         #endregion
                         #region lịch thứ 3
-                        string thu3SQL = dtr["Thu3"].ToString();
+                        string thu3SQL = dtr["tuesday_schedule"].ToString();
                         if (thu3SQL != "" && thu3SQL.Contains("[") && thu3SQL.Contains("]"))
                         {
                             lichMoCua.ListLichThu3 = JsonConvert.DeserializeObject<List<JsonLichMoCua>>(thu3SQL);
                         }
                         #endregion
                         #region lịch thứ 4
-                        string thu4SQL = dtr["Thu4"].ToString();
+                        string thu4SQL = dtr["wednesday_schedule"].ToString();
                         if (thu4SQL != "" && thu4SQL.Contains("[") && thu4SQL.Contains("]"))
                         {
                             lichMoCua.ListLichThu4 = JsonConvert.DeserializeObject<List<JsonLichMoCua>>(thu4SQL);
                         }
                         #endregion
                         #region lịch thứ 5
-                        string thu5SQL = dtr["Thu5"].ToString();
+                        string thu5SQL = dtr["thursday_schedule"].ToString();
                         if (thu5SQL != "" && thu5SQL.Contains("[") && thu5SQL.Contains("]"))
                         {
                             lichMoCua.ListLichThu5 = JsonConvert.DeserializeObject<List<JsonLichMoCua>>(thu5SQL);
                         }
                         #endregion
                         #region lịch thứ 6
-                        string thu6SQL = dtr["Thu6"].ToString();
+                        string thu6SQL = dtr["friday_schedule"].ToString();
                         if (thu6SQL != "" && thu6SQL.Contains("[") && thu6SQL.Contains("]"))
                         {
                             lichMoCua.ListLichThu6 = JsonConvert.DeserializeObject<List<JsonLichMoCua>>(thu6SQL);
                         }
                         #endregion
                         #region lịch thứ 7
-                        string thu7SQL = dtr["Thu7"].ToString();
+                        string thu7SQL = dtr["saturday_schedule"].ToString();
                         if (thu7SQL != "" && thu7SQL.Contains("[") && thu7SQL.Contains("]"))
                         {
                             lichMoCua.ListLichThu7 = JsonConvert.DeserializeObject<List<JsonLichMoCua>>(thu7SQL);
                         }
                         #endregion
                         #region lịch chủ nhật
-                        string chuNhatSQL = dtr["ChuNhat"].ToString();
+                        string chuNhatSQL = dtr["sunday_schedule"].ToString();
                         if (chuNhatSQL != "" && chuNhatSQL.Contains("[") && chuNhatSQL.Contains("]"))
                         {
                             lichMoCua.ListLichChuNhat = JsonConvert.DeserializeObject<List<JsonLichMoCua>>(chuNhatSQL);
@@ -3664,49 +3498,49 @@ namespace STM_KhaiThac_AnNinh
                         {
                             #region lịch Active
                             #region lịch thứ 2
-                            //string thu2SQL = dtr["Thu2"].ToString();
+                            //string thu2SQL = dtr["monday_schedule"].ToString();
                             if (thu2SQL != "" && thu2SQL.Contains("[") && thu2SQL.Contains("]"))
                             {
                                 listLichThu2 = JsonConvert.DeserializeObject<List<JsonLichMoCua>>(thu2SQL);
                             }
                             #endregion
                             #region lịch thứ 3
-                            //string thu3SQL = dtr["Thu3"].ToString();
+                            //string thu3SQL = dtr["tuesday_schedule"].ToString();
                             if (thu3SQL != "" && thu3SQL.Contains("[") && thu3SQL.Contains("]"))
                             {
                                 listLichThu3 = JsonConvert.DeserializeObject<List<JsonLichMoCua>>(thu3SQL);
                             }
                             #endregion
                             #region lịch thứ 4
-                            //string thu4SQL = dtr["Thu4"].ToString();
+                            //string thu4SQL = dtr["wednesday_schedule"].ToString();
                             if (thu4SQL != "" && thu4SQL.Contains("[") && thu4SQL.Contains("]"))
                             {
                                 listLichThu4 = JsonConvert.DeserializeObject<List<JsonLichMoCua>>(thu4SQL);
                             }
                             #endregion
                             #region lịch thứ 5
-                            //string thu5SQL = dtr["Thu5"].ToString();
+                            //string thu5SQL = dtr["thursday_schedule"].ToString();
                             if (thu5SQL != "" && thu5SQL.Contains("[") && thu5SQL.Contains("]"))
                             {
                                 listLichThu5 = JsonConvert.DeserializeObject<List<JsonLichMoCua>>(thu5SQL);
                             }
                             #endregion
                             #region lịch thứ 6
-                            //string thu6SQL = dtr["Thu6"].ToString();
+                            //string thu6SQL = dtr["friday_schedule"].ToString();
                             if (thu6SQL != "" && thu6SQL.Contains("[") && thu6SQL.Contains("]"))
                             {
                                 listLichThu6 = JsonConvert.DeserializeObject<List<JsonLichMoCua>>(thu6SQL);
                             }
                             #endregion
                             #region lịch thứ 7
-                            //string thu7SQL = dtr["Thu7"].ToString();
+                            //string thu7SQL = dtr["saturday_schedule"].ToString();
                             if (thu7SQL != "" && thu7SQL.Contains("[") && thu7SQL.Contains("]"))
                             {
                                 listLichThu7 = JsonConvert.DeserializeObject<List<JsonLichMoCua>>(thu7SQL);
                             }
                             #endregion
                             #region lịch chủ nhật
-                            //string chuNhatSQL = dtr["ChuNhat"].ToString();
+                            //string chuNhatSQL = dtr["sunday_schedule"].ToString();
                             if (chuNhatSQL != "" && chuNhatSQL.Contains("[") && chuNhatSQL.Contains("]"))
                             {
                                 listLichCN = JsonConvert.DeserializeObject<List<JsonLichMoCua>>(chuNhatSQL);
@@ -3733,8 +3567,7 @@ namespace STM_KhaiThac_AnNinh
             try
             {
                 vehicles.Clear();
-                string commandString = "select * from tblVehicle where Status = 0 order by ID";
-                DataTable table = databaseConnection.GetTable(commandString);
+                DataTable table = Repo.Vehicles.GetActiveTable();
                 if (table != null)
                 {
                     int numRows = table.Rows.Count;
@@ -3747,60 +3580,60 @@ namespace STM_KhaiThac_AnNinh
                                 DataRow dtr = table.Rows[i];
                                 Vehicle vehicle = new Vehicle();
 
-                                vehicle.ID = Convert.ToInt32(dtr["ID"].ToString());
-                                vehicle.PlateNumber = dtr["PlateNumber"].ToString();
+                                vehicle.ID = Convert.ToInt32(dtr["id"].ToString());
+                                vehicle.PlateNumber = dtr["plate_number"].ToString();
 
-                                vehicle.VehicleType = dtr["VehicleType"].ToString();
-                                vehicle.VehicleColor = dtr["VehicleColor"].ToString();
-                                vehicle.VehicleBrand = dtr["VehicleBrand"].ToString();
-                                vehicle.VehicleModel = dtr["VehicleModel"].ToString();
-                                vehicle.VehicleGroup = dtr["VehicleGroup"].ToString();
-                                vehicle.VehicleDetailInfo = dtr["VehicleDetailInfo"].ToString();
+                                vehicle.VehicleType = dtr["vehicle_type"].ToString();
+                                vehicle.VehicleColor = dtr["vehicle_color"].ToString();
+                                vehicle.VehicleBrand = dtr["vehicle_brand"].ToString();
+                                vehicle.VehicleModel = dtr["vehicle_model"].ToString();
+                                vehicle.VehicleGroup = dtr["vehicle_group"].ToString();
+                                vehicle.VehicleDetailInfo = dtr["vehicle_detail_info"].ToString();
 
-                                vehicle.OwnerCode = dtr["OwnerCode"].ToString();
-                                vehicle.OwnerName = dtr["OwnerName"].ToString();
+                                vehicle.OwnerCode = dtr["owner_code"].ToString();
+                                vehicle.OwnerName = dtr["owner_name"].ToString();
 
 
-                                vehicle.OwnerBirthday = new DateTime(1970, 1, 1);
-                                if (!string.IsNullOrEmpty(dtr["OwnerBirthday"].ToString()))
+                                vehicle.OwnerBirthday = new DateTime (1970,1,1);
+                                if (!string.IsNullOrEmpty(dtr["owner_birthday"].ToString()))
                                 {
-                                    vehicle.OwnerBirthday = Convert.ToDateTime(dtr["OwnerBirthday"].ToString());
+                                    vehicle.OwnerBirthday = Convert.ToDateTime(dtr["owner_birthday"].ToString());
                                 }
-
-
-                                if (dtr["OwnerSex"].ToString() != null && dtr["OwnerSex"].ToString() != "")
+                                    
+                                    
+                                if (dtr["owner_gender"].ToString() != null && dtr["owner_gender"].ToString() != "")
                                 {
-                                    vehicle.OwnerSex = Convert.ToInt16(dtr["OwnerSex"].ToString());
+                                    vehicle.OwnerSex = Convert.ToInt16(dtr["owner_gender"].ToString());
                                 }
-                                vehicle.OwnerPhone = dtr["OwnerPhone"].ToString();
-                                vehicle.OwnerAddress = dtr["OwnerAddress"].ToString();
-                                vehicle.OwnerGroup = dtr["OwnerGroup"].ToString();
-                                vehicle.OwnerCompany = dtr["OwnerCompany"].ToString();
-                                vehicle.OwnerDepartment = dtr["OwnerDepartment"].ToString();
-                                vehicle.OwnerDetailInfo = dtr["OwnerDetailInfo"].ToString();
-                                vehicle.Nhom = dtr["Nhom"].ToString();
-                                vehicle.DatePhatLenhTruyTim = Convert.ToDateTime(dtr["NgayPhatLenhTruyTim"].ToString());
-                                vehicle.DonViTruyTim = dtr["DonViTruyTim"].ToString();
-                                vehicle.LyDoTruyTim = dtr["LyDoTruyTim"].ToString();
-                                vehicle.DonViCanCanhBao = dtr["DonViCanCanhBao"].ToString();
+                                vehicle.OwnerPhone = dtr["owner_phone"].ToString();
+                                vehicle.OwnerAddress = dtr["owner_address"].ToString();
+                                vehicle.OwnerGroup = dtr["owner_group"].ToString();
+                                vehicle.OwnerCompany = dtr["owner_company"].ToString();
+                                vehicle.OwnerDepartment = dtr["owner_department"].ToString();
+                                vehicle.OwnerDetailInfo = dtr["owner_detail_info"].ToString();
+                                vehicle.Nhom = dtr["group_name"].ToString();
+                                vehicle.DatePhatLenhTruyTim = Convert.ToDateTime(dtr["wanted_order_date"].ToString());
+                                vehicle.DonViTruyTim = dtr["wanted_unit"].ToString();
+                                vehicle.LyDoTruyTim = dtr["wanted_reason"].ToString();
+                                vehicle.DonViCanCanhBao = dtr["alert_unit"].ToString();
 
-                                if (dtr["BlackList"].ToString() != null && dtr["BlackList"].ToString() != "")
+                                if (dtr["is_blacklist"].ToString() != null && dtr["is_blacklist"].ToString() != "")
                                 {
-                                    vehicle.BlackList = Convert.ToInt16(dtr["BlackList"].ToString());
+                                    vehicle.BlackList = Convert.ToInt16(dtr["is_blacklist"].ToString());
                                 }
-                                vehicle.BlackListGroupName = dtr["BlackListGroupName"].ToString();
+                                vehicle.BlackListGroupName = dtr["blacklist_group_name"].ToString();
 
-                                if (dtr["WhiteList"].ToString() != null && dtr["WhiteList"].ToString() != "")
+                                if (dtr["is_whitelist"].ToString() != null && dtr["is_whitelist"].ToString() != "")
                                 {
-                                    vehicle.WhiteList = Convert.ToInt16(dtr["WhiteList"].ToString());
+                                    vehicle.WhiteList = Convert.ToInt16(dtr["is_whitelist"].ToString());
                                 }
-                                vehicle.WhiteListGroupName = dtr["WhiteListGroupName"].ToString();
+                                vehicle.WhiteListGroupName = dtr["whitelist_group_name"].ToString();
 
-                                if (dtr["Status"].ToString() != null && dtr["Status"].ToString() != "")
-                                {
-                                    vehicle.Status = Convert.ToInt16(dtr["Status"].ToString());
+                                if (dtr["status"].ToString() != null && dtr["status"].ToString() != "") 
+                                { 
+                                    vehicle.Status = Convert.ToInt16(dtr["status"].ToString()); 
                                 }
-                                vehicle.Description = dtr["Description"].ToString();
+                                vehicle.Description = dtr["description"].ToString();
 
                                 vehicles.Add(vehicle);
                             }
@@ -3821,7 +3654,7 @@ namespace STM_KhaiThac_AnNinh
         }
 
         // add vehicle
-        public bool AddVehicle(string plateNumber, string vehicleType, string vehicleColor, string vehicleBrand, string vehicleModel, string vehicleGroup, string vehicleDetailInfo,
+        public bool AddVehicle(string plateNumber, string vehicleType, string vehicleColor, string vehicleBrand, string vehicleModel, string vehicleGroup, string vehicleDetailInfo, 
             string ownerCode, string ownerName, DateTime ownerBirthday, int ownerSex, string ownerPhone, string ownerAddress, string ownerGroup, string ownerCompany, string ownerDepartment, string ownerDetailInfo,
             string nhom, DateTime ngayPhatLenhTruyTim, string donViTruyTim, string lyDoTruyTim, string donViCanCanhBao, int blackList, string blackListGroupName, int whiteList, string whiteListGroupName, int status, string description)
         {
@@ -3832,47 +3665,15 @@ namespace STM_KhaiThac_AnNinh
                 if (status == 0)
                 {
                     string mota = "thêm biển số đen " + plateNumber;
-                    MainForm.configs.databaseConnection.ExecuteCommand("insert into tblLog (IPMayTinh, NgayGio, TenDangNhap, TenDayDu, MoTa, GhiChu) values ('" + MainForm.configs.thisComputerIP + "','" + MainForm.configs.GetDateTimeFromServer().ToString("yyyy-MM-dd HH:mm:ss.000") + "', '" + MainForm.configs.currentUser.Login + "', N'" + MainForm.configs.currentUser.Name + "', N'" + mota + "', '')");
+                    MainForm.configs.GhiLog(mota);
                 }
                 else
                 {
                     string mota = "thêm biển số đặc biệt " + plateNumber;
-                    MainForm.configs.databaseConnection.ExecuteCommand("insert into tblLog (IPMayTinh, NgayGio, TenDangNhap, TenDayDu, MoTa, GhiChu) values ('" + MainForm.configs.thisComputerIP + "','" + MainForm.configs.GetDateTimeFromServer().ToString("yyyy-MM-dd HH:mm:ss.000") + "', '" + MainForm.configs.currentUser.Login + "', N'" + MainForm.configs.currentUser.Name + "', N'" + mota + "', '')");
+                    MainForm.configs.GhiLog(mota);
                 }
-                string commandString = "INSERT INTO tblVehicle (PlateNumber, VehicleType, VehicleColor, VehicleBrand, VehicleModel, VehicleGroup, VehicleDetailInfo, " +
-                                                                "OwnerCode, OwnerName,OwnerBirthday,OwnerSex, OwnerPhone, OwnerAddress, OwnerGroup, OwnerCompany, OwnerDepartment, OwnerDetailInfo, " +
-                                                                "Nhom, NgayPhatLenhTruyTim, DonViTruyTim, LyDoTruyTim,DonViCanCanhBao, BlackList, BlackListGroupName, WhiteList, WhiteListGroupName, Status, Description) " +
-                                         "VALUES ('" + plateNumber + "'," +
-                                                " N'" + vehicleType + "'," +
-                                                " N'" + vehicleColor + "'," +
-                                                " N'" + vehicleBrand + "'," +
-                                                " N'" + vehicleModel + "'," +
-                                                " N'" + vehicleGroup + "'," +
-                                                " N'" + vehicleDetailInfo + "'," +
-                                                " N'" + ownerCode + "'," +
-                                                " N'" + ownerName + "'," +
-                                                "  '" + ownerBirthday.ToString("yyyy-MM-dd HH:mm:ss.000") + "'," +
-                                                "   " + ownerSex + ", " +
-                                                " N'" + ownerPhone + "'," +
-                                                " N'" + ownerAddress + "'," +
-                                                " N'" + ownerGroup + "'," +
-                                                " N'" + ownerCompany + "', " +
-                                                " N'" + ownerDepartment + "', " +
-                                                " N'" + ownerDetailInfo + "', " +
-                                                " N'" + nhom + "' , " +
-                                                "  '" + ngayPhatLenhTruyTim.ToString("yyyy-MM-dd HH:mm:ss.000") + "'," +
-                                                " N'" + donViTruyTim + "' ," +
-                                                " N'" + lyDoTruyTim + "' ," +
-                                                " N'" + donViCanCanhBao + "' ," +
-                                                "   " + blackList + ", " +
-                                                " N'" + blackListGroupName + "' ," +
-                                                "   " + whiteList + ", " +
-                                                " N'" + whiteListGroupName + "' ," +
-                                                "   " + status + ", " +
-                                                " N'" + description + "')";
-                //Console.WriteLine(commandString);
-                //logger.Warn(commandString);
-                if (ExecuteCommand(commandString))
+                var vRec = RepoMap.Vehicle(0, plateNumber, vehicleType, vehicleColor, vehicleBrand, vehicleModel, vehicleGroup, vehicleDetailInfo, ownerCode, ownerName, ownerBirthday, ownerSex, ownerPhone, ownerAddress, ownerGroup, ownerCompany, ownerDepartment, ownerDetailInfo, nhom, ngayPhatLenhTruyTim, donViTruyTim, lyDoTruyTim, donViCanCanhBao, blackList, blackListGroupName, whiteList, whiteListGroupName, status, description);
+                if (Try(() => Repo.Vehicles.Insert(vRec) > 0))
                 {
                     return true;
                 }
@@ -3918,52 +3719,21 @@ namespace STM_KhaiThac_AnNinh
                 int status = vehicle.Status;
                 string description = vehicle.Description;
 
-
+                
                 if (status == 0)
                 {
                     string mota = "thêm biển số đen " + plateNumber;
-                    MainForm.configs.databaseConnection.ExecuteCommand("insert into tblLog (IPMayTinh, NgayGio, TenDangNhap, TenDayDu, MoTa, GhiChu) values ('" + MainForm.configs.thisComputerIP + "','" + MainForm.configs.GetDateTimeFromServer().ToString("yyyy-MM-dd HH:mm:ss.000") + "', '" + MainForm.configs.currentUser.Login + "', N'" + MainForm.configs.currentUser.Name + "', N'" + mota + "', '')");
+                    MainForm.configs.GhiLog(mota);
 
                 }
                 else
                 {
                     string mota = "thêm biển số đặc biệt " + plateNumber;
-                    MainForm.configs.databaseConnection.ExecuteCommand("insert into tblLog (IPMayTinh, NgayGio, TenDangNhap, TenDayDu, MoTa, GhiChu) values ('" + MainForm.configs.thisComputerIP + "','" + MainForm.configs.GetDateTimeFromServer().ToString("yyyy-MM-dd HH:mm:ss.000") + "', '" + MainForm.configs.currentUser.Login + "', N'" + MainForm.configs.currentUser.Name + "', N'" + mota + "', '')");
+                    MainForm.configs.GhiLog(mota);
 
                 }
-                string commandString = "INSERT INTO tblVehicle (PlateNumber, VehicleType, VehicleColor, VehicleBrand, VehicleModel, VehicleGroup, VehicleDetailInfo, " +
-                                                                               "OwnerCode, OwnerName, OwnerBirthday, OwnerSex, OwnerPhone, OwnerAddress, OwnerGroup, OwnerCompany, OwnerDepartment, OwnerDetailInfo, " +
-                                                                               "Nhom, NgayPhatLenhTruyTim, DonViTruyTim, LyDoTruyTim, DonViCanCanhBao, BlackList, BlackListGroupName, WhiteList, WhiteListGroupName, Status, Description) " +
-                                                        "VALUES ('" + plateNumber + "'," +
-                                                               " N'" + vehicleType + "'," +
-                                                               " N'" + vehicleColor + "'," +
-                                                               " N'" + vehicleBrand + "'," +
-                                                               " N'" + vehicleModel + "'," +
-                                                               " N'" + vehicleGroup + "'," +
-                                                               " N'" + vehicleDetailInfo + "'," +
-                                                               " N'" + ownerCode + "'," +
-                                                               " N'" + ownerName + "'," +
-                                                               "  '" + ownerBirthday.ToString("yyyy-MM-dd HH:mm:ss.000") + "'," +
-                                                               "   " + ownerSex + ", " +
-                                                               " N'" + ownerPhone + "'," +
-                                                               " N'" + ownerAddress + "'," +
-                                                               " N'" + ownerGroup + "'," +
-                                                               " N'" + ownerCompany + "', " +
-                                                               " N'" + ownerDepartment + "', " +
-                                                               " N'" + ownerDetailInfo + "', " +
-                                                               " N'" + nhom + "', " +
-                                                               "  '" + ngayPhatLenhTruyTim.ToString("yyyy-MM-dd HH:mm:ss.000") + "'," +
-                                                               " N'" + donViTruyTim + "' ," +
-                                                               " N'" + lyDoTruyTim + "' ," +
-                                                               " N'" + donViCanCanhBao + "' ," +
-                                                               "   " + blackList + ", " +
-                                                               " N'" + blackListGroupName + "' ," +
-                                                               "   " + whiteList + ", " +
-                                                               " N'" + whiteListGroupName + "' ," +
-                                                               "   " + status + ", " +
-                                                               " N'" + description + "')";                //Console.WriteLine(commandString);
-                //logger.Warn(commandString);
-                if (ExecuteCommand(commandString))
+                var vRec = RepoMap.Vehicle(0, plateNumber, vehicleType, vehicleColor, vehicleBrand, vehicleModel, vehicleGroup, vehicleDetailInfo, ownerCode, ownerName, ownerBirthday, ownerSex, ownerPhone, ownerAddress, ownerGroup, ownerCompany, ownerDepartment, ownerDetailInfo, nhom, ngayPhatLenhTruyTim, donViTruyTim, lyDoTruyTim, donViCanCanhBao, blackList, blackListGroupName, whiteList, whiteListGroupName, status, description);
+                if (Try(() => Repo.Vehicles.Insert(vRec) > 0))
                 {
 
                     return true;
@@ -3981,7 +3751,7 @@ namespace STM_KhaiThac_AnNinh
         // edit vehicle
         public bool EditVehicle(Vehicle currentVehicle,
                                 string plateNumber, string vehicleType, string vehicleColor, string vehicleBrand, string vehicleModel, string vehicleGroup, string vehicleDetailInfo,
-                                string ownerCode, string ownerName, DateTime ownerBirthday, int ownerSex, string ownerPhone, string ownerAddress, string ownerGroup, string ownerCompany, string ownerDepartment, string ownerDetailInfo,
+                                string ownerCode, string ownerName,DateTime ownerBirthday, int ownerSex, string ownerPhone, string ownerAddress, string ownerGroup, string ownerCompany, string ownerDepartment, string ownerDetailInfo,
                                 string nhom, DateTime ngayPhatLenhTruyTim, string donViTruyTim, string lyDoTruyTim, string donViCanCanhBao, int blackList, string blackListGroupName, int whiteList, string whiteListGroupName, int status, string description
                                 )
         {
@@ -3990,89 +3760,51 @@ namespace STM_KhaiThac_AnNinh
                 if (status == 0)
                 {
                     string mota = "sửa biển số đen " + plateNumber;
-                    MainForm.configs.databaseConnection.ExecuteCommand("insert into tblLog (IPMayTinh, NgayGio, TenDangNhap, TenDayDu, MoTa, GhiChu) values ('" + MainForm.configs.thisComputerIP + "','" + MainForm.configs.GetDateTimeFromServer().ToString("yyyy-MM-dd HH:mm:ss.000") + "', '" + MainForm.configs.currentUser.Login + "', N'" + MainForm.configs.currentUser.Name + "', N'" + mota + "', '')");
+                    MainForm.configs.GhiLog(mota);
 
                 }
                 else
                 {
                     string mota = "sửa biển số đặc biệt " + plateNumber;
-                    MainForm.configs.databaseConnection.ExecuteCommand("insert into tblLog (IPMayTinh, NgayGio, TenDangNhap, TenDayDu, MoTa, GhiChu) values ('" + MainForm.configs.thisComputerIP + "','" + MainForm.configs.GetDateTimeFromServer().ToString("yyyy-MM-dd HH:mm:ss.000") + "', '" + MainForm.configs.currentUser.Login + "', N'" + MainForm.configs.currentUser.Name + "', N'" + mota + "', '')");
+                    MainForm.configs.GhiLog(mota);
 
                 }
 
-                string commandString = "UPDATE tblVehicle SET " +
-                                            "PlateNumber = '" + plateNumber + "'," +
-                                            "VehicleType = N'" + vehicleType + "'," +
-                                            "VehicleColor = N'" + vehicleColor + "'," +
-                                            "VehicleBrand = N'" + vehicleBrand + "'," +
-                                            "VehicleModel = N'" + vehicleModel + "'," +
-                                            "VehicleGroup = N'" + vehicleGroup + "'," +
-                                            "VehicleDetailInfo = N'" + vehicleDetailInfo + "'," +
-
-                                            "OwnerCode = N'" + ownerCode + "', " +
-                                            "OwnerName = N'" + ownerName + "', " +
-                                            "OwnerBirthday = '" + ownerBirthday.ToString("yyyy-MM-dd HH:mm:ss.000") + "', " +
-                                            "OwnerSex = " + ownerSex + ", " +
-                                            "OwnerPhone = N'" + ownerPhone + "', " +
-                                            "OwnerAddress = N'" + ownerAddress + "', " +
-                                            "OwnerGroup = N'" + ownerGroup + "', " +
-                                            "OwnerCompany = N'" + ownerCompany + "', " +
-                                            "OwnerDepartment = N'" + ownerDepartment + "', " +
-                                            "OwnerDetailInfo = N'" + ownerDetailInfo + "', " +
-
-                                            "Nhom = N'" + nhom + "', " +
-                                            "NgayPhatLenhTruyTim = '" + ngayPhatLenhTruyTim.ToString("yyyy-MM-dd HH:mm:ss.000") + "', " +
-                                            "DonViTruyTim = N'" + donViTruyTim + "'," +
-                                            "LyDoTruyTim = N'" + lyDoTruyTim + "'," +
-                                            "DonViCanCanhBao = N'" + donViCanCanhBao + "', " +
-
-                                            "BlackList = " + blackList + ", " +
-                                            "BlackListGroupName = N'" + blackListGroupName + "', " +
-                                            "WhiteList = " + whiteList + ", " +
-                                            "WhiteListGroupName = N'" + whiteListGroupName + "', " +
-
-                                            "Status = " + status + ", " +
-                                            "Description = N'" + description + "' " +
-                                            "where ID = " + currentVehicle.ID + "";
-
-
-
-
-
-                if (ExecuteCommand(commandString))
+                var vRec = RepoMap.Vehicle(currentVehicle.ID, plateNumber, vehicleType, vehicleColor, vehicleBrand, vehicleModel, vehicleGroup, vehicleDetailInfo, ownerCode, ownerName, ownerBirthday, ownerSex, ownerPhone, ownerAddress, ownerGroup, ownerCompany, ownerDepartment, ownerDetailInfo, nhom, ngayPhatLenhTruyTim, donViTruyTim, lyDoTruyTim, donViCanCanhBao, blackList, blackListGroupName, whiteList, whiteListGroupName, status, description);
+                if (Try(() => Repo.Vehicles.Update(vRec)))
                 {
-                    currentVehicle.PlateNumber = plateNumber;
+                    currentVehicle.PlateNumber = plateNumber ;
 
-                    currentVehicle.VehicleType = vehicleType;
+                    currentVehicle.VehicleType = vehicleType ;
                     currentVehicle.VehicleColor = vehicleColor;
-                    currentVehicle.VehicleBrand = vehicleBrand;
-                    currentVehicle.VehicleModel = vehicleModel;
-                    currentVehicle.VehicleGroup = vehicleGroup;
-                    currentVehicle.VehicleDetailInfo = vehicleDetailInfo;
+                    currentVehicle.VehicleBrand = vehicleBrand ;
+                    currentVehicle.VehicleModel = vehicleModel ;
+                    currentVehicle.VehicleGroup = vehicleGroup ;
+                    currentVehicle.VehicleDetailInfo =  vehicleDetailInfo ;
 
-                    currentVehicle.OwnerCode = ownerCode;
-                    currentVehicle.OwnerName = ownerName;
+                    currentVehicle.OwnerCode =  ownerCode  ;
+                    currentVehicle.OwnerName =  ownerName  ;
                     currentVehicle.OwnerBirthday = ownerBirthday;
                     currentVehicle.OwnerSex = ownerSex;
-                    currentVehicle.OwnerPhone = ownerPhone;
-                    currentVehicle.OwnerAddress = ownerAddress;
-                    currentVehicle.OwnerGroup = ownerGroup;
-                    currentVehicle.OwnerCompany = ownerCompany;
-                    currentVehicle.OwnerDepartment = ownerDepartment;
-                    currentVehicle.OwnerDetailInfo = ownerDetailInfo;
+                    currentVehicle.OwnerPhone =  ownerPhone ;
+                    currentVehicle.OwnerAddress =  ownerAddress  ;
+                    currentVehicle.OwnerGroup =  ownerGroup  ;
+                    currentVehicle.OwnerCompany =  ownerCompany  ;
+                    currentVehicle.OwnerDepartment =  ownerDepartment  ;
+                    currentVehicle.OwnerDetailInfo =  ownerDetailInfo  ;
 
                     currentVehicle.Nhom = nhom;
-                    currentVehicle.DatePhatLenhTruyTim = ngayPhatLenhTruyTim;
-                    currentVehicle.DonViTruyTim = donViTruyTim;
-                    currentVehicle.LyDoTruyTim = lyDoTruyTim;
+                    currentVehicle.DatePhatLenhTruyTim =  ngayPhatLenhTruyTim  ;
+                    currentVehicle.DonViTruyTim =  donViTruyTim ;
+                    currentVehicle.LyDoTruyTim =  lyDoTruyTim ;
                     currentVehicle.DonViCanCanhBao = donViCanCanhBao;
 
-                    currentVehicle.BlackList = blackList;
-                    currentVehicle.BlackListGroupName = blackListGroupName;
-                    currentVehicle.WhiteList = whiteList;
-                    currentVehicle.WhiteListGroupName = whiteListGroupName;
+                    currentVehicle.BlackList =  blackList  ;
+                    currentVehicle.BlackListGroupName = blackListGroupName ;
+                    currentVehicle.WhiteList =  whiteList ;
+                    currentVehicle.WhiteListGroupName =  whiteListGroupName ;
 
-                    currentVehicle.Status = status;
+                    currentVehicle.Status =  status ;
                     currentVehicle.Description = description;
                     return true;
                 }
@@ -4094,18 +3826,18 @@ namespace STM_KhaiThac_AnNinh
                 if (vehicle.Status == 0)
                 {
                     string mota = "xóa biển số đen " + vehicle.PlateNumber;
-                    MainForm.configs.databaseConnection.ExecuteCommand("insert into tblLog (IPMayTinh, NgayGio, TenDangNhap, TenDayDu, MoTa, GhiChu) values ('" + MainForm.configs.thisComputerIP + "','" + MainForm.configs.GetDateTimeFromServer().ToString("yyyy-MM-dd HH:mm:ss.000") + "', '" + MainForm.configs.currentUser.Login + "', N'" + MainForm.configs.currentUser.Name + "', N'" + mota + "', '')");
+                    MainForm.configs.GhiLog(mota);
 
                 }
                 else
                 {
                     string mota = "xóa biển số đặc biệt " + vehicle.PlateNumber;
-                    MainForm.configs.databaseConnection.ExecuteCommand("insert into tblLog (IPMayTinh, NgayGio, TenDangNhap, TenDayDu, MoTa, GhiChu) values ('" + MainForm.configs.thisComputerIP + "','" + MainForm.configs.GetDateTimeFromServer().ToString("yyyy-MM-dd HH:mm:ss.000") + "', '" + MainForm.configs.currentUser.Login + "', N'" + MainForm.configs.currentUser.Name + "', N'" + mota + "', '')");
+                    MainForm.configs.GhiLog(mota);
 
                 }
 
-                string commandString = "DELETE FROM tblVehicle WHERE ID = " + vehicle.ID + "";
-                if (ExecuteCommand(commandString))
+
+                if (Try(() => Repo.Vehicles.Delete(vehicle.ID)))
                 {
                     vehicles.Remove(vehicle);
 
@@ -4127,24 +3859,6 @@ namespace STM_KhaiThac_AnNinh
 
         #region delete check in event
         // xóa sự kiện vào
-        public bool DeleteEvent_IN_Oto(string currentCardNumber)
-        {
-            if (ExecuteCommand("DELETE FROM tblEvent_Oto WHERE CardNumber = '" + currentCardNumber + "' order by id desc"))
-            {
-                //dữ liệu bảng Temp được xoá tương ứng theo Trigger
-                //LogEvent_DeleteVehicleIn(lanXe, ticketName, plateNumber, gioVao);
-                return true;
-            }
-            return false;
-        }
-        public bool DeleteEvent_IN_Xemay_Dibo(string currentCardNumber)
-        {
-            if (ExecuteCommand("DELETE top(1) FROM tblEvent_Xemay_DiBo WHERE CardNumber = '" + currentCardNumber + "' order by id desc"))
-            {
-                return true;
-            }
-            return false;
-        }
         #endregion
 
         #region play sound file
@@ -4864,13 +4578,50 @@ namespace STM_KhaiThac_AnNinh
             catch { return false; }
         }
 
-        public void DisplaySummary(DataGridView dataGridView, string commandString, string gioBatDau, string gioKetThuc)
+        private string NodeJSWebEncrypt(string toEncrypt)
+        {
+            try
+            {
+                string keyString = "toiyeubienbac0000000000000000000"; //replace with your key
+                string ivString = "toiyeubienbac000"; //replace with your iv
+
+                byte[] key = Encoding.ASCII.GetBytes(keyString);
+                byte[] iv = Encoding.ASCII.GetBytes(ivString);
+
+
+
+                using (var rijndaelManaged = new RijndaelManaged { Key = key, IV = iv, Mode = CipherMode.CBC })
+                {
+                    rijndaelManaged.BlockSize = 128;
+                    rijndaelManaged.KeySize = 256;
+
+                    //key = File.ReadAllBytes("key");
+                    //iv = File.ReadAllBytes("iv");
+
+                    var encryptor = rijndaelManaged.CreateEncryptor(key, iv);
+                    var msEncrypt = new MemoryStream();
+                    using (var csEncrypt = new CryptoStream(msEncrypt, encryptor, CryptoStreamMode.Write))
+                    using (var swEncrypt = new StreamWriter(csEncrypt))
+                    {
+                        swEncrypt.Write(toEncrypt);
+                    }
+
+                    return Convert.ToBase64String(msEncrypt.ToArray());
+                }
+            }
+            catch (Exception)
+            {
+                return "";
+            }
+        }
+
+
+        public void DisplaySummary(DataGridView dataGridView, DataTable dt, string gioBatDau, string gioKetThuc)
         {
             try
             {
                 dataGridView.SafeInvoke(d => d.DataSource = null);
 
-                DataTable dt = GetTable(commandString);
                 if (dt != null)
                 {
                     int n = dt.Rows.Count;
@@ -5141,15 +4892,8 @@ namespace STM_KhaiThac_AnNinh
             List<string> listTen = new List<string>();
             try
             {
-                string command = "select * from tblDiemGiamSat order by id";
-                DataTable dt = databaseConnection.GetTable(command);
-                if (dt != null && dt.Rows.Count > 0)
-                {
-                    for (int i = 0; i < dt.Rows.Count; i++)
-                    {
-                        listTen.Add(dt.Rows[i]["MoTaDiemGS"].ToString());
-                    }
-                }
+                foreach (MonitoringPointRecord p in Repo.Points.GetAll().OrderBy(x => x.Id))
+                    listTen.Add(p.Description ?? "");
             }
             catch (Exception ex)
             {

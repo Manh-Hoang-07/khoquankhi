@@ -59,9 +59,8 @@ namespace STM_KhaiThac_AnNinh
                 btnAdd.Enabled = true;
                 btnEdit.Enabled = true;
 
-                string commandString = "select top(1) * from tblEvent_" + objectKM.EventDateTime.ToString("yyyy_MM") + " where ID = " + objectKM.IdEvent;
+                DataTable table = MainForm.configs.Repo.Reports.Event(EventTables.Face, objectKM.IdEvent, null, objectKM.EventDateTime);
 
-                DataTable table = MainForm.configs.GetTable(commandString);
                 if (table != null)
                 {
 
@@ -174,13 +173,9 @@ namespace STM_KhaiThac_AnNinh
 
                         if (listRecs.Count > 1)
                         {
-                            string tblTenBang = "tblEvent_" + objectKM.EventDateTime.ToString("yyyy_MM");
+                            string tblTenBang = EventTables.Face;
 
-                            string commandTimTen = "select TenNhanVien, FaceRecX, FaceRecY, FaceRecHeight from " + tblTenBang + " where ID >= " + (objectKM.IdEvent - 30) + " and ID <= " + (objectKM.IdEvent + 30) + " and ListRec = N'" + listRecString + "'";
-                            if (MainForm.configs.isTuoiGioiTinh)
-                                commandTimTen = "select TenNhanVien, FaceRecX, FaceRecY, FaceRecHeight, GioiTinh, Tuoi from " + tblTenBang + " where ID >= " + (objectKM.IdEvent - 30) + " and ID <= " + (objectKM.IdEvent + 30) + " and ListRec = N'" + listRecString + "'";
-
-                            DataTable dt2 = MainForm.configs.GetTable(commandTimTen);
+                            DataTable dt2 = MainForm.configs.Repo.Reports.FacesInSameFrame(objectKM.IdEvent, MainForm.configs.isTuoiGioiTinh, listRecString);
                             if (dt2 != null && dt2.Rows.Count > 0)
                             {
                                 for (int i = 0; i < dt2.Rows.Count; i++)
@@ -625,9 +620,7 @@ namespace STM_KhaiThac_AnNinh
         {
             try
             {
-                string commandGetinfor_GhiHinh = "select top(1) * from tblRecordingFile where CameraID = " + objectKM.MaSoDiemGS + " and CreationTime <= '" + objectKM.EventDateTime + "' order by id desc";
-                //MessageBox.Show(commandGetinfor_GhiHinh);
-                DataTable dt = MainForm.configs.databaseConnection_Cam.GetTable(commandGetinfor_GhiHinh);
+                DataTable dt = MainForm.configs.Repo.RecordingFiles.GetLatestBefore(objectKM.MaSoDiemGS, objectKM.EventDateTime);
                 if (dt != null && dt.Rows.Count > 0)
                 {
                     DataRow dtr = dt.Rows[0];
@@ -653,21 +646,21 @@ namespace STM_KhaiThac_AnNinh
                     frmXacNhanXuLyCanhBao frm = new frmXacNhanXuLyCanhBao();
                     if (frm.ShowDialog() == DialogResult.OK)
                     {
-                        string bangEvent = "tblEvent_" + objectKM.EventDateTime.ToString("yyyy_MM");
+                        string bangEvent = EventTables.Face;
                         Int64 idFaceEvent = objectKM.IdEvent;
                         string lido = StaticPool.language != "en-US" ? "Bỏ qua" : "Skip";
                         if (frm.LyDo == lido)
                         {
-                            string command = "update " + bangEvent + " set TrangThaiKiemDuyet = 2, NguoiKiemDuyet = N'" + MainForm.configs.currentUser.Name + "' where ID = " + idFaceEvent + "";
-                            if (MainForm.configs.ExecuteCommand(command))
+                            var sets = new Dictionary<string, object> { { "TrangThaiKiemDuyet", 2 }, { "NguoiKiemDuyet", MainForm.configs.currentUser.Name } };
+                            if (MainForm.configs.Try(() => MainForm.configs.Repo.Reports.UpdateEvent(bangEvent, idFaceEvent, sets)))
                             {
 
                             }
                         }
                         else
                         {
-                            string command = "update " + bangEvent + " set TrangThaiKiemDuyet = 1, NguoiKiemDuyet = N'" + MainForm.configs.currentUser.Name + "', GhiChuKiemDuyet = N'" + frm.LyDo + "' where ID = " + idFaceEvent + "";
-                            if (MainForm.configs.ExecuteCommand(command))
+                            var sets = new Dictionary<string, object> { { "TrangThaiKiemDuyet", 1 }, { "NguoiKiemDuyet", MainForm.configs.currentUser.Name }, { "GhiChuKiemDuyet", frm.LyDo } };
+                            if (MainForm.configs.Try(() => MainForm.configs.Repo.Reports.UpdateEvent(bangEvent, idFaceEvent, sets)))
                             {
                             }
                         }

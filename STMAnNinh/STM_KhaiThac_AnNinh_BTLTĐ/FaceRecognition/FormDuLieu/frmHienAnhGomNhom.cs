@@ -14,7 +14,6 @@ using System.Diagnostics;
 using System.Security;
 using System.Collections;
 using System.Threading;
-using SilverSea.Databases;
 
 namespace STM_KhaiThac_AnNinh
 {
@@ -51,12 +50,7 @@ namespace STM_KhaiThac_AnNinh
                 lblNgay.Text = "Ngày " + evDateTime.ToString("dd/MM/yyyy");
                 DateTime dtFrom = new DateTime(evDateTime.Year, evDateTime.Month, evDateTime.Day, 0, 0, 0);
                 DateTime dtTo = new DateTime(evDateTime.Year, evDateTime.Month, evDateTime.Day, 23, 59, 59);
-                string tenBang = "tblEvent_" + dtFrom.ToString("yyyy_MM");
-                string commmand = "select * from " + tenBang + " where ID >= " + (idEventMin - MainForm.configs.bienDoID_GomNhom) + " and ID <= " + (idEventMin + MainForm.configs.bienDoID_GomNhom) + " and MaUID = N'" + maUID + "'";
-                if(MaUID.Trim() == "")
-                    commmand = "select * from " + tenBang + " where ID = " + idEventMin + "";
-                DataTable dt = MainForm.configs.GetTable(commmand);
-                // Clipboard.SetText("select * from " + tenBang + " where ID >= " + (idEventMin - 20) + " and ID <= " + (idEventMin + 20) + " and MaUID = N'" + maUID + "'");
+                DataTable dt = MainForm.configs.Repo.Reports.FaceGroup(idEventMin, MainForm.configs.bienDoID_GomNhom, maUID);
                 //MessageBox.Show("select * from " + tenBang + " where ID >= " + (idEventMin - 20) + " and ID <= " + (idEventMin + 20) + " and MaUID = N'" + maUID + "'");
 
                 if (dt != null && dt.Rows.Count > 0)

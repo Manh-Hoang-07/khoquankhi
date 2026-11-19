@@ -2354,9 +2354,7 @@ namespace STM_KhaiThac_AnNinh
         {
             try
             {
-                string commandGetinfor_GhiHinh = "select top(1) * from tblRecordingFile where CameraID = " + MaSoDiemGS_current + " and CreationTime <= '" + EventDateTime_current + "' order by id desc";
-                Configuration.logger.Information(commandGetinfor_GhiHinh);
-                DataTable dt = MainForm.configs.databaseConnection_Cam.GetTable(commandGetinfor_GhiHinh);
+                DataTable dt = MainForm.configs.Repo.RecordingFiles.GetLatestBefore(MaSoDiemGS_current, EventDateTime_current);
                 if (dt != null && dt.Rows.Count > 0)
                 {
                     DataRow dtr = dt.Rows[0];

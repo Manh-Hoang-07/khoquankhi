@@ -157,19 +157,18 @@ namespace STM_KhaiThac_AnNinh
             }
 
             #region load lịch mở cửa
-            string command = "select * from tblLichMoCua where ID >= 0 order by id";
-            DataTable dt = MainForm.configs.GetTable(command);
+            DataTable dt = MainForm.configs.Try(() => MainForm.configs.Repo.Schedules.GetAllTable(), (DataTable)null);
             if (dt != null && dt.Rows.Count > 0)
             {
                 for (int i = 0; i < dt.Rows.Count; i++)
                 {
                     DataRow dtr = dt.Rows[i];
                     string trangThai = "";
-                    if (Convert.ToBoolean(dtr["IsActive"].ToString()))
+                    if (Convert.ToBoolean(dtr["is_active"].ToString()))
                     {
                         trangThai = StaticPool.language != "en-US" ? "Kích hoạt" : "Actived";
                     }
-                    dataGridViewLichMoCua.Rows.Add(i + 1, dtr["ID"].ToString(), dtr["TenLich"].ToString(), trangThai);
+                    dataGridViewLichMoCua.Rows.Add(i + 1, dtr["id"].ToString(), dtr["name"].ToString(), trangThai);
                 }
             }
             #endregion
@@ -200,8 +199,7 @@ namespace STM_KhaiThac_AnNinh
                         //DateTime now = MainForm.configs.ServerTimeNow;
                         //while ((now.Year * 12 + now.Month) >= (2018*12 + 12))
                         //{
-                        string commandUpdate = "update tblNhanVien set PhongBan = N'" + listSuaPhongBan[i].tenMoi + "' where PhongBan = N'" + listSuaPhongBan[i].tenCu + "'";
-                        MainForm.configs.ExecuteCommand(commandUpdate);
+                        MainForm.configs.Try(() => MainForm.configs.Repo.Employees.RenameValue("department", listSuaPhongBan[i].tenCu, listSuaPhongBan[i].tenMoi));
                         //    now = now.AddMonths(-1);
                         //}
                     }
@@ -218,8 +216,7 @@ namespace STM_KhaiThac_AnNinh
                         //DateTime now = MainForm.configs.ServerTimeNow;
                         //while ((now.Year * 12 + now.Month) >= (2018 * 12 + 12))
                         //{
-                        string commandUpdate = "update tblNhanVien set ChucVu = N'" + listSuaChucVu[i].tenMoi + "' where ChucVu = N'" + listSuaChucVu[i].tenCu + "'";
-                        MainForm.configs.ExecuteCommand(commandUpdate);
+                        MainForm.configs.Try(() => MainForm.configs.Repo.Employees.RenameValue("position", listSuaChucVu[i].tenCu, listSuaChucVu[i].tenMoi));
                         //    now = now.AddMonths(-1);
                         //}
                     }
@@ -236,8 +233,7 @@ namespace STM_KhaiThac_AnNinh
                         //DateTime now = MainForm.configs.ServerTimeNow;
                         //while ((now.Year * 12 + now.Month) >= (2018 * 12 + 12))
                         //{
-                        string commandUpdate = "update tblNhanVien set Nhom = N'" + listSuaNhom[i].tenMoi + "' where Nhom = N'" + listSuaNhom[i].tenCu + "'";
-                        MainForm.configs.ExecuteCommand(commandUpdate);
+                        MainForm.configs.Try(() => MainForm.configs.Repo.Employees.RenameValue("group_name", listSuaNhom[i].tenCu, listSuaNhom[i].tenMoi));
                         //now = now.AddMonths(-1);
                         //}
                     }
@@ -767,15 +763,15 @@ namespace STM_KhaiThac_AnNinh
                 }
 
                 Int64 idEvent = Convert.ToInt64(dataGridViewLichMoCua.CurrentRow.Cells["IDColumn"].Value.ToString());
-                DataTable dt = MainForm.configs.GetTable("select * from tblLichMoCua where ID = " + idEvent);
+                DataTable dt = MainForm.configs.Try(() => MainForm.configs.Repo.Schedules.GetTableById(idEvent), (DataTable)null);
                 if (dt != null && dt.Rows.Count > 0)
                 {
                     DataRow dtr = dt.Rows[0];
-                    txtTenLich.Text = dtr["TenLich"].ToString();
-                    tenLichSua = dtr["TenLich"].ToString();
-                    chkActive.Checked = Convert.ToBoolean(dtr["IsActive"].ToString());
+                    txtTenLich.Text = dtr["name"].ToString();
+                    tenLichSua = dtr["name"].ToString();
+                    chkActive.Checked = Convert.ToBoolean(dtr["is_active"].ToString());
                     #region lịch thứ 2
-                    string thu2SQL = dtr["Thu2"].ToString();
+                    string thu2SQL = dtr["monday_schedule"].ToString();
                     if (thu2SQL != "" && thu2SQL.Contains("[") && thu2SQL.Contains("]"))
                     {
                         List<JsonLichMoCua> listLichMoCua = JsonConvert.DeserializeObject<List<JsonLichMoCua>>(thu2SQL);
@@ -790,7 +786,7 @@ namespace STM_KhaiThac_AnNinh
                     }
                     #endregion
                     #region lịch thứ 3
-                    string thu3SQL = dtr["Thu3"].ToString();
+                    string thu3SQL = dtr["tuesday_schedule"].ToString();
                     if (thu3SQL != "" && thu3SQL.Contains("[") && thu3SQL.Contains("]"))
                     {
                         List<JsonLichMoCua> listLichMoCua = JsonConvert.DeserializeObject<List<JsonLichMoCua>>(thu3SQL);
@@ -805,7 +801,7 @@ namespace STM_KhaiThac_AnNinh
                     }
                     #endregion
                     #region lịch thứ 4
-                    string thu4SQL = dtr["Thu4"].ToString();
+                    string thu4SQL = dtr["wednesday_schedule"].ToString();
                     if (thu4SQL != "" && thu4SQL.Contains("[") && thu4SQL.Contains("]"))
                     {
                         List<JsonLichMoCua> listLichMoCua = JsonConvert.DeserializeObject<List<JsonLichMoCua>>(thu4SQL);
@@ -820,7 +816,7 @@ namespace STM_KhaiThac_AnNinh
                     }
                     #endregion
                     #region lịch thứ 5
-                    string thu5SQL = dtr["Thu5"].ToString();
+                    string thu5SQL = dtr["thursday_schedule"].ToString();
                     if (thu5SQL != "" && thu5SQL.Contains("[") && thu5SQL.Contains("]"))
                     {
                         List<JsonLichMoCua> listLichMoCua = JsonConvert.DeserializeObject<List<JsonLichMoCua>>(thu5SQL);
@@ -835,7 +831,7 @@ namespace STM_KhaiThac_AnNinh
                     }
                     #endregion
                     #region lịch thứ 6
-                    string thu6SQL = dtr["Thu6"].ToString();
+                    string thu6SQL = dtr["friday_schedule"].ToString();
                     if (thu6SQL != "" && thu6SQL.Contains("[") && thu6SQL.Contains("]"))
                     {
                         List<JsonLichMoCua> listLichMoCua = JsonConvert.DeserializeObject<List<JsonLichMoCua>>(thu6SQL);
@@ -850,7 +846,7 @@ namespace STM_KhaiThac_AnNinh
                     }
                     #endregion
                     #region lịch thứ 7
-                    string thu7SQL = dtr["Thu7"].ToString();
+                    string thu7SQL = dtr["saturday_schedule"].ToString();
                     if (thu7SQL != "" && thu7SQL.Contains("[") && thu7SQL.Contains("]"))
                     {
                         List<JsonLichMoCua> listLichMoCua = JsonConvert.DeserializeObject<List<JsonLichMoCua>>(thu7SQL);
@@ -865,7 +861,7 @@ namespace STM_KhaiThac_AnNinh
                     }
                     #endregion
                     #region lịch chủ nhật
-                    string chuNhatSQL = dtr["ChuNhat"].ToString();
+                    string chuNhatSQL = dtr["sunday_schedule"].ToString();
                     if (chuNhatSQL != "" && chuNhatSQL.Contains("[") && chuNhatSQL.Contains("]"))
                     {
                         List<JsonLichMoCua> listLichMoCua = JsonConvert.DeserializeObject<List<JsonLichMoCua>>(chuNhatSQL);
@@ -907,10 +903,10 @@ namespace STM_KhaiThac_AnNinh
                 if (frm.ShowDialog() == DialogResult.OK)
                 {
                     string tenLich = dataGridViewLichMoCua.CurrentRow.Cells["TenLichColumn"].Value.ToString();
-                    if (MainForm.configs.ExecuteCommand("delete from tblLichMoCua where ID = " + idEvent))
+                    if (MainForm.configs.Try(() => MainForm.configs.Repo.Schedules.Delete(idEvent)))
                     {
                         string mota = StaticPool.language != "en-US" ? "Xoá lịch mở cửa : " : "Delete schedule: " + tenLich + "; " + MainForm.configs.currentUser.Name;
-                        MainForm.configs.ExecuteCommand("insert into tblLog (IPMayTinh, NgayGio, TenDangNhap, TenDayDu, MoTa, GhiChu) values ('" + MainForm.configs.thisComputerIP + "','" + MainForm.configs.GetDateTimeFromServer() + "', '" + MainForm.configs.currentUser.Login + "', N'" + MainForm.configs.currentUser.Name + "', N'" + mota + "', '')");
+                        MainForm.configs.GhiLog(mota);
 
                         dataGridViewLichMoCua.Rows.RemoveAt(dataGridViewLichMoCua.CurrentRow.Index);
                         for (int i = 0; i < MainForm.configs.nhanViens.Count; i++)
@@ -1082,7 +1078,7 @@ namespace STM_KhaiThac_AnNinh
                     if (chkActive.Checked)
                     {
                         //reset tất cả lịch active bằng lịch active mới
-                        MainForm.configs.ExecuteCommand("update tblLichMoCua set IsActive = '0'");
+                        MainForm.configs.Try(() => { MainForm.configs.Repo.Schedules.DeactivateAll(); return true; });
                         //xoá hết trạng thái kích hoạt
                         for (int i = 0; i < dataGridViewLichMoCua.Rows.Count; i++)
                         {
@@ -1093,7 +1089,8 @@ namespace STM_KhaiThac_AnNinh
                     if (chkActive.Checked)
                         trangThai = StaticPool.language != "en-US" ? "Kích hoạt" : "Actived";
 
-                    if (btnLuu.Text == "Lưu mới")
+                    string nameBtn = StaticPool.language != "en-US" ? "Lưu mới" : "Add";
+                    if (btnLuu.Text == nameBtn)
                     {
                         //kiểm tra tên lịch với các tên lịch đã lưu
                         LichMoCua lichMoCua = MainForm.configs.lichMoCuas.GetLichMoCuaByTenLich(txtTenLich.Text);
@@ -1106,13 +1103,11 @@ namespace STM_KhaiThac_AnNinh
                         }
 
                         //lưu mới
-                        string commandString = "insert into tblLichMoCua(TenLich, NgayGio, NguoiLapLich, IsActive, Thu2, Thu3, Thu4, Thu5, Thu6, Thu7, ChuNhat, GhiChu) values (N'" + txtTenLich.Text + "', '" + MainForm.configs.ServerTimeNow + "', N'" + MainForm.configs.currentUser.Name + "', '" + chkActive.Checked + "', N'" + thu2 + "', N'" + thu3 + "', N'" + thu4 + "', N'" + thu5 + "', N'" + thu6 + "', N'" + thu7 + "', N'" + chuNhat + "', '')";
-
-                        object ob = MainForm.configs.GetValue(commandString + ";SELECT SCOPE_IDENTITY()");
+                        object ob = MainForm.configs.Try(() => (object)MainForm.configs.Repo.Schedules.Insert(new DoorScheduleRecord { Name = txtTenLich.Text, CreatedAt = MainForm.configs.ServerTimeNow, CreatedBy = MainForm.configs.currentUser.Name, IsActive = chkActive.Checked, MondaySchedule = thu2, TuesdaySchedule = thu3, WednesdaySchedule = thu4, ThursdaySchedule = thu5, FridaySchedule = thu6, SaturdaySchedule = thu7, SundaySchedule = chuNhat, Note = "" }), (object)null);
                         if (ob != null)
                         {
                             string mota = StaticPool.language != "en-US" ? "Thêm lịch mở cửa mới : " : "Add new schedule: " + txtTenLich.Text + "; " + MainForm.configs.currentUser.Name;
-                            MainForm.configs.ExecuteCommand("insert into tblLog (IPMayTinh, NgayGio, TenDangNhap, TenDayDu, MoTa, GhiChu) values ('" + MainForm.configs.thisComputerIP + "','" + MainForm.configs.GetDateTimeFromServer() + "', '" + MainForm.configs.currentUser.Login + "', N'" + MainForm.configs.currentUser.Name + "', N'" + mota + "', '')");
+                            MainForm.configs.GhiLog(mota);
 
                             //Int64 idEvent = Convert.ToInt64(ob.ToString());
                             //thêm vào datagridview
@@ -1138,12 +1133,10 @@ namespace STM_KhaiThac_AnNinh
 
                         //lưu sửa
                         Int64 idEvent = Convert.ToInt64(dataGridViewLichMoCua.CurrentRow.Cells["IDColumn"].Value.ToString());
-                        string commandString = "update tblLichMoCua set TenLich = N'" + txtTenLich.Text + "', NgayGio = '" + MainForm.configs.ServerTimeNow + "', NguoiLapLich = N'" + MainForm.configs.currentUser.Name + "', IsActive = '" + chkActive.Checked + "', Thu2 = N'" + thu2 + "', Thu3 = N'" + thu3 + "', Thu4 = N'" + thu4 + "', Thu5 = N'" + thu5 + "', Thu6 = N'" + thu6 + "', Thu7 = N'" + thu7 + "', ChuNhat = N'" + chuNhat + "' where ID = " + idEvent;
-
-                        if (MainForm.configs.ExecuteCommand(commandString))
+                        if (MainForm.configs.Try(() => { var lich = MainForm.configs.Repo.Schedules.Get(idEvent); if (lich == null) return false; lich.Name = txtTenLich.Text; lich.CreatedAt = MainForm.configs.ServerTimeNow; lich.CreatedBy = MainForm.configs.currentUser.Name; lich.IsActive = chkActive.Checked; lich.MondaySchedule = thu2; lich.TuesdaySchedule = thu3; lich.WednesdaySchedule = thu4; lich.ThursdaySchedule = thu5; lich.FridaySchedule = thu6; lich.SaturdaySchedule = thu7; lich.SundaySchedule = chuNhat; return MainForm.configs.Repo.Schedules.Update(lich); }))
                         {
                             string mota = StaticPool.language != "en-US" ? "Sửa lịch mở cửa: " : "Update schedule: " + txtTenLich.Text + "; " + MainForm.configs.currentUser.Name;
-                            MainForm.configs.ExecuteCommand("insert into tblLog (IPMayTinh, NgayGio, TenDangNhap, TenDayDu, MoTa, GhiChu) values ('" + MainForm.configs.thisComputerIP + "','" + MainForm.configs.GetDateTimeFromServer() + "', '" + MainForm.configs.currentUser.Login + "', N'" + MainForm.configs.currentUser.Name + "', N'" + mota + "', '')");
+                            MainForm.configs.GhiLog(mota);
 
                             //Int64 idEvent = Convert.ToInt64(ob.ToString());
                             //thêm vào datagridview

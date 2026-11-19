@@ -79,6 +79,18 @@ namespace STM_KhaiThac_AnNinh
             }
             return null;
         }
+
+        public User GetUserWeb(string webLogin, string webPassword)
+        {
+            foreach (User user in InnerList)
+            {
+                if (user.WebLogin == webLogin && user.WebPassword == webPassword)
+                {
+                    return user;
+                }
+            }
+            return null;
+        }
         // Get user admin
         public User GetUserAdmin()
         {
@@ -91,5 +103,7 @@ namespace STM_KhaiThac_AnNinh
             }
             return null;
         }
+
+
     }
 }

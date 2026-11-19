@@ -105,14 +105,9 @@ namespace STM_KhaiThac_AnNinh
 
                 //lay du lieu ảnh hiện tại
                 //string tblTenBang = "tblEventBS_" + dtEvent.ToString("yyyy_MM");
-                string commandString = "select top 1 * from " + tblTenBang + " where ID = " + IDEvent + "";
-
-                DataTable table = new DataTable();
-                if (loaiBaoCao < 9)
-                    table = MainForm.configs.GetTable(commandString);
-                else if(loaiBaoCao == 9 || loaiBaoCao == 10 || loaiBaoCao == 11)
-                    table = MainForm.configs.databaseConnection.GetTable(commandString);
-
+                DataTable table = null;
+                try { table = MainForm.configs.Repo.Reports.Event(EventTables.FromLegacy(tblTenBang), IDEvent); }
+                catch (ArgumentException) { /* không xác định được bảng sự kiện: bỏ qua */ }
                 //MessageBox.Show(commandString);
                 //MessageBox.Show(loaiBaoCao.ToString());
                 if (table != null)
@@ -283,20 +278,20 @@ namespace STM_KhaiThac_AnNinh
 
 
                         Int64 idFaceEvent = IDEvent;
-                        string bangEvent = tblTenBang;
+                        string bangEvent = EventTables.FromLegacy(tblTenBang);
                         if (frm.LyDo == "Bỏ qua")
                         {
-                            string command = "update " + bangEvent + " set TrangThaiKiemDuyet = 2, NguoiKiemDuyet = N'" + MainForm.configs.currentUser.Name + "' where ID = " + idFaceEvent + "";
+                            var sets = new Dictionary<string, object> { { "TrangThaiKiemDuyet", 2 }, { "NguoiKiemDuyet", MainForm.configs.currentUser.Name } };
                             if (loaiBaoCao == 9 || loaiBaoCao == 10 || loaiBaoCao == 11)//tai nan, giao thong
                             {
-                                if (MainForm.configs.databaseConnection.ExecuteCommand(command))
+                                if (MainForm.configs.Try(() => MainForm.configs.Repo.Reports.UpdateEvent(bangEvent, idFaceEvent, sets)))
                                 {
 
                                 }
                             }
                             else
                             {
-                                if (MainForm.configs.ExecuteCommand(command))
+                                if (MainForm.configs.Try(() => MainForm.configs.Repo.Reports.UpdateEvent(bangEvent, idFaceEvent, sets)))
                                 {
 
                                 }
@@ -304,17 +299,17 @@ namespace STM_KhaiThac_AnNinh
                         }
                         else
                         {
-                            string command = "update " + bangEvent + " set TrangThaiKiemDuyet = 1, NguoiKiemDuyet = N'" + MainForm.configs.currentUser.Name + "', GhiChuKiemDuyet = N'" + frm.LyDo + "' where ID = " + idFaceEvent + "";
+                            var sets = new Dictionary<string, object> { { "TrangThaiKiemDuyet", 1 }, { "NguoiKiemDuyet", MainForm.configs.currentUser.Name }, { "GhiChuKiemDuyet", frm.LyDo } };
                             if (loaiBaoCao == 9)//tai nan, giao thong
                             {
-                                if (MainForm.configs.databaseConnection.ExecuteCommand(command))
+                                if (MainForm.configs.Try(() => MainForm.configs.Repo.Reports.UpdateEvent(bangEvent, idFaceEvent, sets)))
                                 {
 
                                 }
                             }
                             else
                             {
-                                if (MainForm.configs.ExecuteCommand(command))
+                                if (MainForm.configs.Try(() => MainForm.configs.Repo.Reports.UpdateEvent(bangEvent, idFaceEvent, sets)))
                                 {
 
                                 }

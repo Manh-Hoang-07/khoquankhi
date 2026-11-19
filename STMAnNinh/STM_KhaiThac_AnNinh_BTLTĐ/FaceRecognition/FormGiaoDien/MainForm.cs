@@ -16,7 +16,6 @@ using System.Threading.Tasks;
 
 using SilverSea.Untilities;
 using SilverSea.Registration;
-using SilverSea.Databases;
 using SilverSea.Video.Tools;
 using SilverSea.Sockets;
 using Newtonsoft.Json;
@@ -670,9 +669,7 @@ namespace STM_KhaiThac_AnNinh
             {
                 try
                 {
-                    //kiểm tra biến update
-                    string command = "select ThoiGianCoUpdate from tblOption where ID = 0";
-                    object ob = configs.GetValue(command);
+                    object ob = configs.Try(() => (object)configs.Repo.Options.GetUpdatedAt(), null);
                     if (ob != null)
                     {
                         DateTime thoiGianUpdate = Convert.ToDateTime(ob.ToString());
@@ -1191,55 +1188,6 @@ namespace STM_KhaiThac_AnNinh
             }
         }
 
-        private void btnBCTinhHinhGiaoThong_Click(object sender, EventArgs e)
-        {
-            MainForm.configs.isDangChayBaoCaoCapNhat = false;
-            MainForm.configs.isDangChayBaoCaoCapNhatBanDoSo = false;
-            MainForm.configs.isDangChayBaoCaoBieuDo = true;
-
-            btnBaoCaoSuKienBienSo.BackColor = Color.Transparent;
-            btnBaoCaoSuKienKhuonMat.BackColor = Color.Transparent;
-            btnBaoCaoSuKienAnNinh.BackColor = Color.Transparent;
-            btnBaoCaoAnhKhuonMat.BackColor = Color.Transparent;
-            btnBaoCaoDoiChieu.BackColor = Color.Transparent;
-            btnBaoCaoLog.BackColor = Color.Transparent;
-
-
-
-            btnBaoCaoCapNhat.BackColor = Color.Transparent;
-
-
-            //btnDSNhanVien.BackColor = Color.Transparent;
-            if (Screen.PrimaryScreen.Bounds.Width < 1900)
-            {
-                //this.WindowState = FormWindowState.Maximized;
-                frmBaoCaoThongKeTinhHinhGiaoThong frm = new frmBaoCaoThongKeTinhHinhGiaoThong();
-                frm.ShowDialog();
-            }
-            else
-            {
-                bool exist = false;
-                foreach (Form frm in panelBaoCao.Controls)
-                {
-                    if (frm is frmBaoCaoThongKeTinhHinhGiaoThong)
-                    {
-                        frm.Show();
-                        //frm.Activate();
-                        exist = true;
-                        //break;
-                    }
-                    else frm.Hide();
-                }
-                if (!exist)
-                {
-                    frmBaoCaoThongKeTinhHinhGiaoThong f = new frmBaoCaoThongKeTinhHinhGiaoThong();
-
-                    f.TopLevel = false;
-                    panelBaoCao.Controls.Add(f);
-                    f.Show();
-                }
-            }
-        }
 
         private void btnBanDoSo_Click(object sender, EventArgs e)
         {

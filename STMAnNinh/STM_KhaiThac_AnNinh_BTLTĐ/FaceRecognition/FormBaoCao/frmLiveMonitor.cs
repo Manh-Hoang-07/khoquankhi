@@ -49,10 +49,9 @@ namespace STM_KhaiThac_AnNinh
                 string tenBang = "tblEvent_" + DateTime.Now.ToString("yyyy_MM");
                 DateTime dateFrom_ = new DateTime(DateTime.Now.Year, DateTime.Now.Month, DateTime.Now.Day, 0, 0, 0);
 
-                string command = "select top(20) * from " + tenBang + " where EventDateTime >= '" + dateFrom_ + "' and IsDoiChieuThanhCong = '1' order by id desc";
 
 
-                DataTable dt = MainForm.configs.databaseConnection.GetTable(command);
+                DataTable dt = MainForm.configs.Repo.Reports.LatestMatchedFaces(dateFrom_, 20);
                 if (dt != null && dt.Rows.Count > 0)
                 {
                     for (int i = 0; i < dt.Rows.Count; i++)

@@ -243,7 +243,6 @@ namespace STM_KhaiThac_AnNinh
                         doiTuongChonTracking.bienSo = dataGridView.Rows[i].Cells["BienSoColumn"].Value.ToString();
                         doiTuongChonTracking.vitri = dataGridView.Rows[i].Cells["ViTriColumn"].Value.ToString();
                         //doiTuongChonTracking.vehicleimagepath = dataGridView.Rows[i].Cells["FileAnhColumn"].Value.ToString();
-                        string command = "select top(1) VehicleImagePath from tblEventVuViecTracking where ID = " + dataGridView.Rows[i].Cells["IDEventColumn"].Value.ToString();
                         //object ob = MainForm.configs.databaseConnection_AN.GetValue(command);
                         //if (ob != null && ob.ToString() != "")
                         //    doiTuongChonTracking.vehicleimagepath = ob.ToString();

@@ -108,61 +108,15 @@ namespace STM_KhaiThac_AnNinh
             printTitle2 = "";
             printTitle3 = "Giờ hành chính: " + dtpCa1From.Text + " - " + dtpCa1To.Text;
 
-            string tenBang = "tblEvent_" + dateFrom.ToString("yyyy_MM");
-            string commandString = "SELECT " +
-                "TenNhanVien, " +
-                "PhongBan, " +
-                "CAST(EventDateTime AS Date) AS Ngay, " +
-                "MIN(EventDateTime) as GioDen, " +
-                "MAX(EventDateTime) as GioVe ";
-
-            commandString += "FROM " + tenBang + " " +
-                "WHERE " +
-                "TenNhanVien <> '' AND " +
-                "TenNhanVien IS NOT NULL AND " +
-                "EventDateTime >= '" + dateFrom + "' AND " +
-                "EventDateTime <= '" + dateTo + "' AND ";
-
+            printTitle2 += "";
             if (txtTenNhanVienTimKiem.Text != "")
-            {
-                commandString += "TenNhanVien like N'%" + txtTenNhanVienTimKiem.Text + "%' AND ";
-
                 printTitle2 += "Tên ~ " + txtTenNhanVienTimKiem.Text + "; ";
-            }
-
             if (cbxPhongBan.SelectedIndex > 0)
-            {
-                commandString += "PhongBan like N'%" + cbxPhongBan.Text + "%' AND ";
-
                 printTitle2 += "Phòng ban ~ " + cbxPhongBan.Text + "; ";
-            }
 
-            commandString += " ID > 0 ";
-
-            commandString += "GROUP BY " +
-            "TenNhanVien, " +
-            "PhongBan, " +
-            "CAST(EventDateTime AS Date) ";
-
-            if (cbxBaoCao.SelectedIndex == 1) // đi muộn
-            {
-                commandString += "HAVING CAST(MIN(EventDateTime) AS Time) > '" + dtpCa1From.Text + "' ";
-            }
-            else if (cbxBaoCao.SelectedIndex == 2) // về sớm
-            {
-                commandString += "HAVING CAST(MAX(EventDateTime) AS Time) < '" + dtpCa1To.Text + "' ";
-            }
-            else if (cbxBaoCao.SelectedIndex == 3) // đi muộn + về sớm
-            {
-                commandString += "HAVING CAST(MIN(EventDateTime) AS Time) > '" + dtpCa1From.Text + "' AND CAST(MAX(EventDateTime) AS Time) < '" + dtpCa1To.Text + "' ";
-            }
-
-            commandString += "ORDER BY " +
-                "Ngay, " +
-                "PhongBan, " +
-                "TenNhanVien";
-         
-            MainForm.configs.DisplaySummary(dataGridView1, commandString, dtpCa1From.Text, dtpCa1To.Text);
+            DataTable dtTongHop = MainForm.configs.Repo.Reports.AttendanceSummary(dateFrom, dateTo, txtTenNhanVienTimKiem.Text,
+                cbxPhongBan.SelectedIndex > 0 ? cbxPhongBan.Text : "", cbxBaoCao.SelectedIndex, dtpCa1From.Value.TimeOfDay, dtpCa1To.Value.TimeOfDay);
+            MainForm.configs.DisplaySummary(dataGridView1, dtTongHop, dtpCa1From.Text, dtpCa1To.Text);
 
             btnExport.Enabled = btnPrintPreview.Enabled = dataGridView1.RowCount > 0;
         }
