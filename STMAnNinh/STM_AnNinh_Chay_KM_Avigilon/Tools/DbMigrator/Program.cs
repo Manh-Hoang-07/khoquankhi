@@ -62,8 +62,20 @@ static class Program
         if (only != null) maps = maps.Where(m => Regex.IsMatch(m.NewTable, only)).ToList();
         await using var src = new SqlConnection(sqlCs);
         await using var dst = new NpgsqlConnection(pgCs);
-        await src.OpenAsync();
-        await dst.OpenAsync();
+        try { await src.OpenAsync(); }
+        catch (Exception ex)
+        {
+            Console.WriteLine("LỖI: không kết nối được SQL Server (nguồn). Kiểm tra dịch vụ SQL Server đã chạy chưa (services.msc → SQL Server (MSSQLSERVER) → Start), tên server/instance trong chuỗi kết nối.");
+            Console.WriteLine("Chi tiết: " + ex.Message);
+            return 1;
+        }
+        try { await dst.OpenAsync(); }
+        catch (Exception ex)
+        {
+            Console.WriteLine("LỖI: không kết nối được PostgreSQL (đích). Kiểm tra dịch vụ PostgreSQL, host/port/database/user/mật khẩu trong chuỗi kết nối.");
+            Console.WriteLine("Chi tiết: " + ex.Message);
+            return 1;
+        }
 
         var srcTables = new List<string>();
         using (var cmd = new SqlCommand("SELECT name FROM sys.tables", src))
@@ -80,7 +92,15 @@ static class Program
 
         // 1. Bảng dữ liệu thường + bảng sự kiện (gom bảng tháng cũ vào bảng partition)
         foreach (var m in maps)
-            await CopyTable(src, dst, m, srcTables);
+        {
+            try { await CopyTable(src, dst, m, srcTables); }
+            catch (PostgresException ex) when (ex.SqlState == PostgresErrorCodes.UniqueViolation)
+            {
+                Console.WriteLine($"\nLỖI: bảng '{ex.TableName}' trong PostgreSQL đã có dữ liệu trùng khóa ({ex.ConstraintName}).");
+                Console.WriteLine("PostgreSQL đích không rỗng. Chạy lại và trả lời 'y' ở câu hỏi xóa dữ liệu cũ (tham số --truncate) để xóa rồi chép lại từ đầu.");
+                return 1;
+            }
+        }
 
         // 2. Người dùng / phân quyền -> RBAC
         if (only == null) await MigrateRbac(src, dst);

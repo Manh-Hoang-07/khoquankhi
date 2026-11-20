@@ -4,6 +4,7 @@ setlocal
 rem ============================================================================
 rem  Nang cap CSDL va chuyen du lieu cho bo STM An Ninh (PostgreSQL).
 rem  Phan mem KHONG tu nang cap khi khoi dong; chay file nay khi can.
+rem  Huong dan chi tiet (hoi gi, ket qua ra sao, loi thuong gap): xem HUONG_DAN_MIGRATE.md cung thu muc.
 rem  Chay bang quyen Administrator, tai khoan PostgreSQL trong database_*.config phai co quyen tao bang.
 rem
 rem  Buoc 1: STM_CanhBao_Server  --migrate   (module canhbao: tbl_events, bo IO, tu ky thuat...)
