@@ -15,7 +15,7 @@ using System.ComponentModel;
 using System.Diagnostics;
 using System.Net;
 using System.Threading.Tasks;
-using SilverSea.Databases;
+using Pg;
 using SilverSea.Registration;
 
 namespace STM_Monitor
@@ -28,8 +28,8 @@ namespace STM_Monitor
 
         // database config
         public int databaseType = 0; // 0: sql server, 1: access
-        public string databaseServerName = "Microsoft.Jet.OLEDB.4.0"; // with access database, this is jet engine
-        public string databaseName = Application.StartupPath + "\\RedLightViolation.mdb"; // with access database, this is database path
+        public string databaseServerName = "localhost"; // PostgreSQL: host hoặc host:port
+        public string databaseName = "dbstmanninh_test";
         public int databaseAuthentication = 0;
         public string databaseUserName = "";
         public string databasePassword = "spthai";
@@ -37,7 +37,7 @@ namespace STM_Monitor
         //hien thi bang dem nguoc khi khoi dong phan mem
         public static int timeDemNguoc = 20;
 
-        public IConnection connectionDD = new SqlServerConnection();
+
 
         public bool isLogin = false;
         public string PassWord = "12345";
@@ -266,90 +266,77 @@ namespace STM_Monitor
             }
         }
 
-        #region Command SQL
-        public bool ExecuteCommand(IConnection databaseConnection, string commandString)
-        {
-            bool ret = false;
-
-            if (databaseConnection.ExecuteCommand(commandString))
-            {
-                //dua cac cau lenh update vao bang tblCommandString de dong bo du lieu voi C67
-                if (commandString.Contains("update top (1)"))
-                {
-                    //MessageBox.Show("insert into tblCommandString (CommandString) values ('" + commandString + "')");
-                    databaseConnection.ExecuteCommand("insert into tblCommandString (CommandString) values ('" + commandString + "')");
-                }
-                ret = true;
-            }
-
-            return ret;
-        }
-
-        #endregion
-
         #endregion
 
         #region Database
-        //RL
-        public bool IsRLDatabaseConnected()
-        {
-            bool ret = true;
+        // Kết nối PostgreSQL dùng chung (Pg\Db): lấy từ pool theo từng lệnh, lỗi được ném lên; lỗi cuối ở lastDbError
+        public Db db = null;
+        public string lastDbError = "";
+        MonitorRepository monitorRepo;
 
-            if (connectionDD != null)
+        public MonitorRepository Monitor
+        {
+            get
             {
-                if (connectionDD.State == ConnectionState.Closed || connectionDD.State == ConnectionState.Broken)
-                    ret = false;
+                EnsureDb();
+                return monitorRepo ?? (monitorRepo = new MonitorRepository(db));
             }
-            else
-                ret = false;
-
-            return ret;
         }
 
-        public void OpenRLDatabaseConnection()
+        /// <summary>Tạo kết nối nếu chưa có, từ cấu hình đã nạp (databaseServerName là host hoặc host:port). Timeout ngắn để vòng giám sát không bị treo khi mạng/DB chết.</summary>
+        void EnsureDb()
         {
-            if (connectionDD != null)
-                connectionDD.Open();
-        }
-        public void CloseRLDatabaseConnection()
-        {
-            if (connectionDD != null)
-                connectionDD.Close();
-        }
-        //SP
-        public bool IsSPDatabaseConnected()
-        {
-            bool ret = true;
-
-            if (connectionDD != null)
+            if (db != null) return;
+            db = new Db(new PgOptions
             {
-                if (connectionDD.State == ConnectionState.Closed || connectionDD.State == ConnectionState.Broken)
-                    ret = false;
+                Host = databaseServerName,
+                Database = databaseName,
+                Username = databaseUserName,
+                Password = databasePassword,
+                MaxPoolSize = 2,
+                ConnectTimeoutSeconds = 5,
+                CommandTimeoutSeconds = 10,
+                ApplicationName = "STM_Monitor"
+            });
+            db.Error += db_Error;
+            monitorRepo = null;
+        }
+
+        /// <summary>Kiểm tra kết nối được CSDL hay không; lý do lỗi ở lastDbError.</summary>
+        public bool OpenDatabase()
+        {
+            EnsureDb();
+            string err;
+            bool ok = db.Ping(out err);
+            if (!ok)
+            {
+                lastDbError = err;
+                logger.Error("Không kết nối được CSDL PostgreSQL: " + err);
             }
-            else
-                ret = false;
-
-            return ret;
+            return ok;
         }
 
-        public void OpenSPDatabaseConnection()
+        public bool IsDatabaseConnected()
         {
-            if (connectionDD != null)
-                connectionDD.Open();
-        }
-        public void CloseSPDatabaseConnection()
-        {
-            if (connectionDD != null)
-                connectionDD.Close();
+            if (db == null) return false;
+            string err;
+            return db.Ping(out err);
         }
 
+        // Db bắn sự kiện trước khi ném lỗi: ghi log + nhớ lỗi cuối
+        void db_Error(string sql, Exception ex)
+        {
+            lastDbError = ex.Message;
+            logger.Error("SQL lỗi: " + ex.Message + " | " + sql);
+        }
+
+        /// <summary>Chạy thao tác DB, lỗi thì trả giá trị mặc định (lỗi đã ghi log qua db_Error): vòng giám sát cần chạy tiếp khi DB lỗi.</summary>
+        public T Try<T>(Func<T> action, T onError)
+        {
+            try { return action(); }
+            catch { return onError; }
+        }
         #endregion
-
-        // database connection error
-        private void databaseConnection_DatabaseConnectionErrorEvent(string errorEvent)
-        {
-            logger.Error(errorEvent);
-        }
 
         public void LoadSetting()
         {

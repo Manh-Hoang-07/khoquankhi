@@ -59,12 +59,6 @@ namespace STM_Monitor
                 configs.LoadDatabaseConfigFile();
                 configs.LoadSetting();
 
-                configs.connectionDD.ServerName = MainForm.configs.databaseServerName;
-                configs.connectionDD.DatabaseName = MainForm.configs.databaseName;
-                configs.connectionDD.Authentication = MainForm.configs.databaseAuthentication;
-                configs.connectionDD.UserName = MainForm.configs.databaseUserName;
-                configs.connectionDD.Password = MainForm.configs.databasePassword;
-                configs.connectionDD.EnableMARS = true;
                 // cập nhật trạng thái CSDL
                 tsMainDatabaseStatus.Text = "CSDL: " + configs.databaseServerName + "\\" + MainForm.configs.databaseName;
                 Task.Run(() => KetNoiSQL());
@@ -228,7 +222,7 @@ namespace STM_Monitor
         {
             try
             {
-                if(configs.connectionDD.Open())
+                if (configs.OpenDatabase())
                 {
                     isKetNoiSQL_OK = true;
                     SetStatusStripMainDatabase(Color.Green);
@@ -1550,19 +1544,21 @@ namespace STM_Monitor
                         {
                             lastEventLuuSQL = DateTime.Now;                           
 
-                            string commandString = "insert into tblCanhBaoMayTinh (NgayGio, IPMayTinh, MaSo, TenMayTinh, HuongGS, CanhBaoPhanCung, GiaiThichCBPhanCung, CanhBaoPhanMem, GiaiThichCBPhanMem) values ('" + DateTime.Now + "', '" + configs.IPMayTinh + "', " + configs.masoMayTinh + ", N'" + configs.TenMayTinh + "', N'', '" + isLuuCanhBaoPhanCung + "', N'" + GiaiThichCBPhanCung + "', '" + isLuuCanhBaoPhanMem + "', N'" + GiaiThichCBPhanMem + "')";
-                            //MessageBox.Show(commandString);
-                            //Clipboard.SetText(commandString);
-                            Configuration.logger.Information(commandString);
-                            if(isKetNoiSQL_OK)
-                                MainForm.configs.connectionDD.ExecuteCommand(commandString);
+                            // ghi cảnh báo (lỗi DB đã được ghi log, vòng giám sát vẫn chạy tiếp)
+                            MainForm.configs.Try(() => { MainForm.configs.Monitor.InsertAlert(configs.IPMayTinh, configs.masoMayTinh, configs.TenMayTinh, isLuuCanhBaoPhanCung, GiaiThichCBPhanCung, isLuuCanhBaoPhanMem, GiaiThichCBPhanMem); return true; }, false);
                         }
                     }
-                    //cập nhật info vào SQL
-                    string commandString_update = "update top(1) tblMayTinhGiamSat set ThoiGianUpdate = '" + DateTime.Now + "', TrangThaiCPU = '" + cpu_sql + "', TrangThaiRam = '" + ram_sql + "', TrangThaiDownload = '" + download_sql + "', TrangThaiUpload = '" + upload_sql + "', TrangThaiOssd = '" + ssd_sql + "', TrangThaiOdata = '" + data_sql + "', TenPM1 = N'" + configs.tenPhanMemLuuSQL1 + "', TrangThaiPM1 = N'" + TrangThaiPM1 + "', TenPM2 = N'" + configs.tenPhanMemLuuSQL2 + "', TrangThaiPM2 = N'" + TrangThaiPM2 + "', TenPM3 = N'" + configs.tenPhanMemLuuSQL3 + "', TrangThaiPM3 = N'" + TrangThaiPM3 + "' where MaSo = " + configs.masoMayTinh;
-                    Configuration.logger.Information(commandString_update);
-                    if (isKetNoiSQL_OK)
-                        MainForm.configs.connectionDD.ExecuteCommand(commandString_update);
+                    //cập nhật trạng thái máy vào CSDL (giờ cập nhật lấy theo đồng hồ máy chủ PostgreSQL)
+                    var trangThai = new MonitorStatus
+                    {
+                        Cpu = cpu_sql, Ram = ram_sql, Download = download_sql, Upload = upload_sql, SsdDisk = ssd_sql, DataDisk = data_sql,
+                        Software1Name = configs.tenPhanMemLuuSQL1, Software1Status = TrangThaiPM1,
+                        Software2Name = configs.tenPhanMemLuuSQL2, Software2Status = TrangThaiPM2,
+                        Software3Name = configs.tenPhanMemLuuSQL3, Software3Status = TrangThaiPM3
+                    };
+                    int soDong = MainForm.configs.Try(() => MainForm.configs.Monitor.UpdateStatus(configs.masoMayTinh, trangThai), -1);
+                    if (soDong == 0)
+                        Configuration.logger.Warning("Máy mã số " + configs.masoMayTinh + " chưa được khai báo trong tbl_monitored_computers (khai báo ở STM_CanhBao_Server/Client).");
                 }
                 catch (Exception ex)
                 {
@@ -1946,7 +1942,7 @@ namespace STM_Monitor
                 BackgroundWorker worker = sender as BackgroundWorker;
                 if (!worker.CancellationPending)
                 {
-                    if (!configs.IsRLDatabaseConnected())
+                    if (!configs.OpenDatabase())
                     {
                         //countSoLanLoiKetNoi++;
                         //if (countSoLanLoiKetNoi >= 5)
@@ -1954,9 +1950,6 @@ namespace STM_Monitor
 
                         SetStatusStripMainDatabase(Color.Red);
                         isKetNoiSQL_OK = false;
-                        configs.CloseRLDatabaseConnection();
-                        // kết nối lại
-                        configs.OpenRLDatabaseConnection();
                     }
                     else
                     {
