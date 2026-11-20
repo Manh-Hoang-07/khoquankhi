@@ -38,7 +38,7 @@
             this.label3 = new System.Windows.Forms.Label();
             this.label5 = new System.Windows.Forms.Label();
             this.label4 = new System.Windows.Forms.Label();
-            this.cbxTenNhom = new System.Windows.Forms.ComboBox();
+            this.cbxRole = new System.Windows.Forms.ComboBox();
             this.btnCancel = new System.Windows.Forms.Button();
             this.btnOK = new System.Windows.Forms.Button();
             this.panel1 = new System.Windows.Forms.Panel();
@@ -122,13 +122,13 @@
             resources.ApplyResources(this.label4, "label4");
             this.label4.Name = "label4";
             // 
-            // cbxTenNhom
+            // cbxRole
             // 
-            resources.ApplyResources(this.cbxTenNhom, "cbxTenNhom");
-            this.cbxTenNhom.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
-            this.cbxTenNhom.FormattingEnabled = true;
-            this.cbxTenNhom.Name = "cbxTenNhom";
-            this.cbxTenNhom.SelectedIndexChanged += new System.EventHandler(this.cbxTenhNhom_SelectedIndexChanged);
+            resources.ApplyResources(this.cbxRole, "cbxRole");
+            this.cbxRole.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+            this.cbxRole.FormattingEnabled = true;
+            this.cbxRole.Name = "cbxRole";
+            this.cbxRole.SelectedIndexChanged += new System.EventHandler(this.cbxTenhNhom_SelectedIndexChanged);
             // 
             // btnCancel
             // 
@@ -318,7 +318,7 @@
             this.panel2.Controls.Add(this.txtName);
             this.panel2.Controls.Add(this.panel1);
             this.panel2.Controls.Add(this.txtDescription);
-            this.panel2.Controls.Add(this.cbxTenNhom);
+            this.panel2.Controls.Add(this.cbxRole);
             this.panel2.Controls.Add(this.label2);
             this.panel2.Controls.Add(this.label4);
             this.panel2.Controls.Add(this.txtLogin);
@@ -364,7 +364,7 @@
         private System.Windows.Forms.Button btnOK;
         private System.Windows.Forms.Button btnCancel;
         private System.Windows.Forms.Label label4;
-        private System.Windows.Forms.ComboBox cbxTenNhom;
+        private System.Windows.Forms.ComboBox cbxRole;
         private System.Windows.Forms.Panel panel1;
         private System.Windows.Forms.CheckBox chkQuanLyNhanVienXoa;
         private System.Windows.Forms.CheckBox chkQuanLyNhanVienSua;

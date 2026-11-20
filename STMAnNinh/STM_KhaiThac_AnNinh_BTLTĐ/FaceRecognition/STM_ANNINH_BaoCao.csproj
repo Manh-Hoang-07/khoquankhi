@@ -702,11 +702,11 @@
     <Compile Include="FormGiaoDien\frmThongBao.Designer.cs">
       <DependentUpon>frmThongBao.cs</DependentUpon>
     </Compile>
-    <Compile Include="FormHeThong\frmNhomUser.cs">
+    <Compile Include="FormHeThong\frmRole.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="FormHeThong\frmNhomUser.designer.cs">
-      <DependentUpon>frmNhomUser.cs</DependentUpon>
+    <Compile Include="FormHeThong\frmRole.designer.cs">
+      <DependentUpon>frmRole.cs</DependentUpon>
     </Compile>
     <Compile Include="FormThietLapCauHinh\frmOption.cs">
       <SubType>Form</SubType>
@@ -726,11 +726,11 @@
     <Compile Include="FormHeThong\frmUsers.designer.cs">
       <DependentUpon>frmUsers.cs</DependentUpon>
     </Compile>
-    <Compile Include="FormHeThong\frmXoaNhomNguoiDung.cs">
+    <Compile Include="FormHeThong\frmDeleteRole.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="FormHeThong\frmXoaNhomNguoiDung.designer.cs">
-      <DependentUpon>frmXoaNhomNguoiDung.cs</DependentUpon>
+    <Compile Include="FormHeThong\frmDeleteRole.designer.cs">
+      <DependentUpon>frmDeleteRole.cs</DependentUpon>
     </Compile>
     <Compile Include="FormGiaoDien\frmDelayStartLane.cs">
       <SubType>Form</SubType>
@@ -827,8 +827,8 @@
     </Compile>
     <Compile Include="ObjectClass\LichMoCua.cs" />
     <Compile Include="ObjectClass\LichMoCuaCollection.cs" />
-    <Compile Include="ObjectClass\NhomUser.cs" />
-    <Compile Include="ObjectClass\NhomUserCollection.cs" />
+    <Compile Include="ObjectClass\Role.cs" />
+    <Compile Include="ObjectClass\RoleCollection.cs" />
     <Compile Include="ObjectClass\NhanVien.cs" />
     <Compile Include="ObjectClass\NhanVienCollection.cs" />
     <Compile Include="Configuration.cs" />
@@ -1224,11 +1224,11 @@
     <EmbeddedResource Include="FormHeThong\frmUsers.aa.resx">
       <DependentUpon>frmUsers.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="FormHeThong\frmXoaNhomNguoiDung.en-US.resx">
-      <DependentUpon>frmXoaNhomNguoiDung.cs</DependentUpon>
+    <EmbeddedResource Include="FormHeThong\frmDeleteRole.en-US.resx">
+      <DependentUpon>frmDeleteRole.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="FormHeThong\frmXoaNhomNguoiDung.vi.resx">
-      <DependentUpon>frmXoaNhomNguoiDung.cs</DependentUpon>
+    <EmbeddedResource Include="FormHeThong\frmDeleteRole.vi.resx">
+      <DependentUpon>frmDeleteRole.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="FormThietLapCauHinh\frmImageSetting.vi.resx">
       <DependentUpon>frmImageSetting.cs</DependentUpon>
@@ -1390,14 +1390,14 @@
     <EmbeddedResource Include="FormGiaoDien\frmThongBao.resx">
       <DependentUpon>frmThongBao.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="FormHeThong\frmNhomUser.en-US.resx">
-      <DependentUpon>frmNhomUser.cs</DependentUpon>
+    <EmbeddedResource Include="FormHeThong\frmRole.en-US.resx">
+      <DependentUpon>frmRole.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="FormHeThong\frmNhomUser.resx">
-      <DependentUpon>frmNhomUser.cs</DependentUpon>
+    <EmbeddedResource Include="FormHeThong\frmRole.resx">
+      <DependentUpon>frmRole.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="FormHeThong\frmNhomUser.vi.resx">
-      <DependentUpon>frmNhomUser.cs</DependentUpon>
+    <EmbeddedResource Include="FormHeThong\frmRole.vi.resx">
+      <DependentUpon>frmRole.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="FormThietLapCauHinh\frmOption.bin.resx">
       <DependentUpon>frmOption.cs</DependentUpon>
@@ -1426,8 +1426,8 @@
     <EmbeddedResource Include="FormHeThong\frmUsers.vi.resx">
       <DependentUpon>frmUsers.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="FormHeThong\frmXoaNhomNguoiDung.resx">
-      <DependentUpon>frmXoaNhomNguoiDung.cs</DependentUpon>
+    <EmbeddedResource Include="FormHeThong\frmDeleteRole.resx">
+      <DependentUpon>frmDeleteRole.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="FormGiaoDien\frmDelayStartLane.resx">
       <DependentUpon>frmDelayStartLane.cs</DependentUpon>

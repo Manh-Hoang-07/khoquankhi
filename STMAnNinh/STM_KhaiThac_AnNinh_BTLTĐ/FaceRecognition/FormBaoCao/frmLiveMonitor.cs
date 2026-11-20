@@ -562,11 +562,16 @@ namespace STM_KhaiThac_AnNinh
                 {
                     this.Invoke((MethodInvoker)delegate
                     {
+                        // chỉ giải mã khung hình mới nhất, bỏ các khung cũ; giải phóng ảnh trước
+                        string data = null;
                         while (MainForm.configs.listImage.Count > 0)
+                            data = (string)MainForm.configs.listImage.Dequeue();
+                        if (data != null)
                         {
-                            string data = (string)MainForm.configs.listImage.Dequeue();
                             Image img = Base64ToImage(data);
+                            Image old = pictureBox1.Image;
                             pictureBox1.Image = img;
+                            if (old != null) old.Dispose();
                         }
                     });
                 }

@@ -4,14 +4,14 @@ using System.Text;
 
 namespace STM_KhaiThac_AnNinh
 {
-    public class NhomUser
+    public class Role
     {
         // Constructor
-        public NhomUser()
+        public Role()
         {
 
             ID = 0;
-            TenNhom = "";
+            RoleName = "";
             GhiChu = "";
             QuanLyNguoiDung = false;
             CauHinhHeThong = false;
@@ -26,7 +26,7 @@ namespace STM_KhaiThac_AnNinh
         }
 
         public int ID { get; set; }
-        public string TenNhom { get; set; }
+        public string RoleName { get; set; }
         public string GhiChu { get; set; }
         public bool QuanLyNguoiDung { get; set; }
         public bool CauHinhHeThong { get; set; }

@@ -1686,7 +1686,6 @@ namespace STM_KhaiThac_AnNinh
 
                             try
                             {    
-                                string commandString = "select top 1 * from " + bangEvent + " where ID = " + idEvent + "";
                                 DataTable table = MainForm.configs.Repo.Reports.Event(bangEvent, idEvent);
 
                                 if (table != null)

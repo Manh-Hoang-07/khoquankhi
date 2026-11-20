@@ -29,7 +29,7 @@ namespace STM_KhaiThac_AnNinh
         public CabinetAlertRepository CabinetAlerts { get; private set; }
         public ComputerAlertRepository ComputerAlerts { get; private set; }
 
-        public Repositories(Db db)
+        public Repositories(Db db, Func<Db> vmsProvider = null)
         {
             Employees = new EmployeeRepository(db);
             Vehicles = new VehicleRepository(db);
@@ -43,7 +43,7 @@ namespace STM_KhaiThac_AnNinh
             Raw = new RawSqlRepository(db);
             Cameras = new CameraNameRepository(db);
             Reports = new ReportRepository(db);
-            RecordingFiles = new RecordingFileRepository(db);
+            RecordingFiles = new RecordingFileRepository(db, vmsProvider);
             IoModules = new IoModuleRepository(db);
             Cabinets = new CabinetRepository(db);
             Computers = new ComputerRepository(db);

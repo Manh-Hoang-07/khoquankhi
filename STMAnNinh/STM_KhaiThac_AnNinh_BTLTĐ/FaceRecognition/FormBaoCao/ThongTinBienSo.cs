@@ -568,8 +568,11 @@ namespace STM_KhaiThac_AnNinh
                         btnDacTinh_Click(sender, e);
                         frmChiTietXeCB frm = new frmChiTietXeCB();
                         frm.PlateNumber = lblBienSo.Text;
-                        frm.VehicleType = lblLoaiXe.Text.Split(':')[1];
-                        frm.VehicleColor = lblMauXe.Text.Split(':')[1];
+                        // nhãn có dạng "Loại xe: Ôtô con"; nhãn chưa có giá trị (không có dấu ':') thì để trống, không văng lỗi
+                        string[] loaiXeParts = lblLoaiXe.Text.Split(':');
+                        string[] mauXeParts = lblMauXe.Text.Split(':');
+                        frm.VehicleType = loaiXeParts.Length > 1 ? loaiXeParts[1] : "";
+                        frm.VehicleColor = mauXeParts.Length > 1 ? mauXeParts[1] : "";
                         if (checkStatus == 0)
                             frm.IsXeBienSoDen = true;
                         else frm.IsXeBienSoDen = false;

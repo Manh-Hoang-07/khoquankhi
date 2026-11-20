@@ -5,37 +5,37 @@ using System.Text;
 
 namespace STM_KhaiThac_AnNinh
 {
-    public class NhomUserCollection : CollectionBase
+    public class RoleCollection : CollectionBase
     {
         // Constructor
-        public NhomUserCollection()
+        public RoleCollection()
         {
 
         }
 
-        public NhomUser this[int index]
+        public Role this[int index]
         {
-            get { return (NhomUser)InnerList[index]; }
+            get { return (Role)InnerList[index]; }
         }
 
         // Add
-        public void Add(NhomUser user)
+        public void Add(Role user)
         {
             InnerList.Add(user);
         }
 
         // Remove
-        public void Remove(NhomUser user)
+        public void Remove(Role user)
         {
             InnerList.Remove(user);
         }
 
         // Get User by it's Name
-        public NhomUser GetNhomUserByName(string name)
+        public Role GetRoleByName(string name)
         {
-            foreach (NhomUser user in InnerList)
+            foreach (Role user in InnerList)
             {
-                if (user.TenNhom == name)
+                if (user.RoleName == name)
                 {
                     return user;
                 }
@@ -43,9 +43,9 @@ namespace STM_KhaiThac_AnNinh
             return null;
         }
         // Get User by it's ID
-        public NhomUser GetNhomUserByID(int ID)
+        public Role GetRoleById(int ID)
         {
-            foreach (NhomUser user in InnerList)
+            foreach (Role user in InnerList)
             {
                 if (user.ID == ID)
                 {

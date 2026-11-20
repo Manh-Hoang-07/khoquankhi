@@ -193,3 +193,11 @@ Như Server/Client Bước 3: `Repo.Rbac`; `LoadUser/AddUser/EditUser/DeleteUser
 - **Bước 5:** `Migrations\V001__recording_files.sql` (module `khaithac`, `tbl_recording_files`), `RecordingFileRepository.GetLatestBefore` cho 7 nơi "Xem video", `--migrate` trong `Program.cs`.
 - **Bước 6:** loại khỏi build (file vẫn còn trên đĩa) các form giao thông/lưu lượng và `_bak`; xóa handler `btnBCTinhHinhGiaoThong_Click`, hàm Oto/Xe máy. Biên dịch thử toàn bộ project (SDK net48 x64, mọi `<Compile>` trong `.csproj`): **không còn lỗi nào liên quan DB**; chỉ còn 6 lỗi `Microsoft.Office.Interop.Excel` do project tạm không có `COMReference` (không liên quan). Tên bảng/cột trong SQL mới đối chiếu với `02_tables.sql`: khớp.
 - **Chưa làm / cần bạn:** build bằng Visual Studio (khôi phục NuGet), chạy `--migrate` rồi thử từng báo cáo với PostgreSQL có dữ liệu thật do Avigilon ghi; **chốt ai ghi `tbl_recording_files`** (mục 4.2), nếu không nút Xem video báo không có bản ghi; cập nhật `configFile\database_AnNinh.config` (host, DB PG, tài khoản mã hóa); xóa hẳn file form đã loại khỏi build nếu muốn gọn; `ghKetQua`/camera filter dùng tên camera từ `tbl_cameras` (thay `tblCamera` của VMS) nên danh sách có thể khác trước.
+
+## 8. Cập nhật 2026-11-20: sự kiện cảnh báo AI gộp vào `tbl_events`
+
+Các bảng `tbl_crowd_events`, `tbl_restricted_area_events`, `tbl_fire_smoke_events`, `tbl_fight_events`, `tbl_fall_events` (và `tbl_temp_*`) đã gộp thành `tbl_events` / `tbl_temp_events` (cột `event_type`; thiết kế: `docs\KE_HOACH_GOP_BANG_SU_KIEN.md`). Khuôn mặt vẫn `tbl_face_events`.
+- `EventTables`: `Face` là bảng thật; `Crowd`, `RestrictedArea`, `FireSmoke`, `Fight`, `Fall` (và `Weapon`, `CameraTamper`) là **khóa loại**, qua `EventTables.Source()` / `TypeFilter()` thành `tbl_events ... and event_type = N`.
+- `LegacyColumns`: cột chung giống trước; cột riêng đọc từ `extra` (`SoNguoi`, `TraLoiFullAINguoi`, `RecCropImage`, `GocTrai/GocPhai/GocGioiHan`...); chỉ đọc/lọc được, `UpdateEvent` từ chối ghi các cột này.
+- `Configuration.MinSchemaCanhBao = 4` (cần chạy `--migrate` của STM_CanhBao_Server, V004).
+- Các form báo cáo không đổi.

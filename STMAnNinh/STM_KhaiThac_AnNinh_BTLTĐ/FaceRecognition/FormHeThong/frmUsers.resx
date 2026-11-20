@@ -122,16 +122,16 @@
     <value>1084, 561</value>
   </data>
   <assembly alias="System.Windows.Forms" name="System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089" />
-  <data name="btnThemNhomUser.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
+  <data name="btnThemRole.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
     <value>NoControl</value>
   </data>
   <data name="dataGridViewTextBoxColumn1.HeaderText" xml:space="preserve">
     <value>Stt</value>
   </data>
-  <data name="btnSuaNhomUser.ImageAlign" type="System.Drawing.ContentAlignment, System.Drawing">
+  <data name="btnSuaRole.ImageAlign" type="System.Drawing.ContentAlignment, System.Drawing">
     <value>MiddleLeft</value>
   </data>
-  <data name="&gt;&gt;btnXoaNhomUser.Parent" xml:space="preserve">
+  <data name="&gt;&gt;btnXoaRole.Parent" xml:space="preserve">
     <value>panel1</value>
   </data>
   <assembly alias="mscorlib" name="mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089" />
@@ -156,7 +156,7 @@
   <data name="btnSuaUser.Location" type="System.Drawing.Point, System.Drawing">
     <value>430, 523</value>
   </data>
-  <data name="dataGridViewNhomUser.Location" type="System.Drawing.Point, System.Drawing">
+  <data name="dataGridViewRole.Location" type="System.Drawing.Point, System.Drawing">
     <value>5, 64</value>
   </data>
   <data name="dataGridViewTextBoxColumn1.Width" type="System.Int32, mscorlib">
@@ -165,8 +165,8 @@
   <data name="&gt;&gt;Stt.Name" xml:space="preserve">
     <value>Stt</value>
   </data>
-  <data name="btnXoaNhomUser.Text" xml:space="preserve">
-    <value>Xóa Nhóm</value>
+  <data name="btnXoaRole.Text" xml:space="preserve">
+    <value>Xóa Vai trò</value>
   </data>
   <data name="panel1.TabIndex" type="System.Int32, mscorlib">
     <value>277</value>
@@ -177,13 +177,13 @@
   <data name="btnXoaUser.TabIndex" type="System.Int32, mscorlib">
     <value>3</value>
   </data>
-  <data name="btnThemNhomUser.TabIndex" type="System.Int32, mscorlib">
+  <data name="btnThemRole.TabIndex" type="System.Int32, mscorlib">
     <value>18</value>
   </data>
   <data name="&gt;&gt;dataGridViewTextBoxColumn1.Name" xml:space="preserve">
     <value>dataGridViewTextBoxColumn1</value>
   </data>
-  <data name="btnThemNhomUser.Size" type="System.Drawing.Size, System.Drawing">
+  <data name="btnThemRole.Size" type="System.Drawing.Size, System.Drawing">
     <value>111, 28</value>
   </data>
   <data name="&gt;&gt;dataGridViewTextBoxColumn1.Type" xml:space="preserve">
@@ -192,8 +192,8 @@
   <data name="&gt;&gt;UserName.Name" xml:space="preserve">
     <value>UserName</value>
   </data>
-  <data name="&gt;&gt;dataGridViewNhomUser.Name" xml:space="preserve">
-    <value>dataGridViewNhomUser</value>
+  <data name="&gt;&gt;dataGridViewRole.Name" xml:space="preserve">
+    <value>dataGridViewRole</value>
   </data>
   <data name="btnSuaUser.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
     <value>
@@ -229,7 +229,7 @@
   <data name="&gt;&gt;label1.Name" xml:space="preserve">
     <value>label1</value>
   </data>
-  <data name="btnXoaNhomUser.FlatStyle" type="System.Windows.Forms.FlatStyle, System.Windows.Forms">
+  <data name="btnXoaRole.FlatStyle" type="System.Windows.Forms.FlatStyle, System.Windows.Forms">
     <value>Flat</value>
   </data>
   <data name="btnClose.Size" type="System.Drawing.Size, System.Drawing">
@@ -261,28 +261,28 @@
         zD8s9bXOsss7GQAAAABJRU5ErkJggg==
 </value>
   </data>
-  <data name="&gt;&gt;dataGridViewNhomUser.Type" xml:space="preserve">
+  <data name="&gt;&gt;dataGridViewRole.Type" xml:space="preserve">
     <value>System.Windows.Forms.DataGridView, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;$this.Type" xml:space="preserve">
     <value>System.Windows.Forms.Form, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
-  <data name="btnThemNhomUser.ImageAlign" type="System.Drawing.ContentAlignment, System.Drawing">
+  <data name="btnThemRole.ImageAlign" type="System.Drawing.ContentAlignment, System.Drawing">
     <value>MiddleLeft</value>
   </data>
   <data name="panel1.Location" type="System.Drawing.Point, System.Drawing">
     <value>0, 0</value>
   </data>
-  <data name="&gt;&gt;btnThemNhomUser.Name" xml:space="preserve">
-    <value>btnThemNhomUser</value>
+  <data name="&gt;&gt;btnThemRole.Name" xml:space="preserve">
+    <value>btnThemRole</value>
   </data>
-  <data name="btnXoaNhomUser.Margin" type="System.Windows.Forms.Padding, System.Windows.Forms">
+  <data name="btnXoaRole.Margin" type="System.Windows.Forms.Padding, System.Windows.Forms">
     <value>4, 4, 4, 4</value>
   </data>
   <data name="&gt;&gt;label4.Type" xml:space="preserve">
     <value>System.Windows.Forms.Label, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
-  <data name="btnXoaNhomUser.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
+  <data name="btnXoaRole.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
     <value>NoControl</value>
   </data>
   <data name="label1.Text" xml:space="preserve">
@@ -291,8 +291,8 @@
   <data name="&gt;&gt;$this.Name" xml:space="preserve">
     <value>frmUsers</value>
   </data>
-  <data name="btnThemNhomUser.Text" xml:space="preserve">
-    <value>Thêm Nhóm</value>
+  <data name="btnThemRole.Text" xml:space="preserve">
+    <value>Thêm Vai trò</value>
   </data>
   <data name="btnXoaUser.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
     <value>
@@ -313,19 +313,19 @@
   <data name="btnThemUser.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
     <value>NoControl</value>
   </data>
-  <data name="btnXoaNhomUser.Anchor" type="System.Windows.Forms.AnchorStyles, System.Windows.Forms">
+  <data name="btnXoaRole.Anchor" type="System.Windows.Forms.AnchorStyles, System.Windows.Forms">
     <value>Bottom, Left</value>
   </data>
   <data name="btnSuaUser.Anchor" type="System.Windows.Forms.AnchorStyles, System.Windows.Forms">
     <value>Bottom, Left</value>
   </data>
-  <data name="btnThemNhomUser.Margin" type="System.Windows.Forms.Padding, System.Windows.Forms">
+  <data name="btnThemRole.Margin" type="System.Windows.Forms.Padding, System.Windows.Forms">
     <value>4, 4, 4, 4</value>
   </data>
-  <data name="btnXoaNhomUser.Location" type="System.Drawing.Point, System.Drawing">
+  <data name="btnXoaRole.Location" type="System.Drawing.Point, System.Drawing">
     <value>222, 523</value>
   </data>
-  <data name="btnXoaNhomUser.ImageAlign" type="System.Drawing.ContentAlignment, System.Drawing">
+  <data name="btnXoaRole.ImageAlign" type="System.Drawing.ContentAlignment, System.Drawing">
     <value>MiddleLeft</value>
   </data>
   <data name="btnSuaUser.FlatStyle" type="System.Windows.Forms.FlatStyle, System.Windows.Forms">
@@ -340,8 +340,8 @@
   <data name="btnThemUser.Anchor" type="System.Windows.Forms.AnchorStyles, System.Windows.Forms">
     <value>Bottom, Left</value>
   </data>
-  <data name="&gt;&gt;TenNhomUser.Name" xml:space="preserve">
-    <value>TenNhomUser</value>
+  <data name="&gt;&gt;RoleName.Name" xml:space="preserve">
+    <value>RoleName</value>
   </data>
   <data name="$this.StartPosition" type="System.Windows.Forms.FormStartPosition, System.Windows.Forms">
     <value>CenterScreen</value>
@@ -352,7 +352,7 @@
   <data name="&gt;&gt;lblTieuDe.Type" xml:space="preserve">
     <value>System.Windows.Forms.Label, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
-  <data name="btnThemNhomUser.FlatStyle" type="System.Windows.Forms.FlatStyle, System.Windows.Forms">
+  <data name="btnThemRole.FlatStyle" type="System.Windows.Forms.FlatStyle, System.Windows.Forms">
     <value>Flat</value>
   </data>
   <data name="dataGridViewUser.ColumnHeadersHeight" type="System.Int32, mscorlib">
@@ -389,7 +389,7 @@
     <value>Danh sách Người sử dụng</value>
   </data>
   <data name="Level.HeaderText" xml:space="preserve">
-    <value>Nhóm sử dụng</value>
+    <value>Vai trò</value>
   </data>
   <data name="&gt;&gt;Level.Name" xml:space="preserve">
     <value>Level</value>
@@ -397,28 +397,28 @@
   <data name="&gt;&gt;dataGridViewTextBoxColumn5.Name" xml:space="preserve">
     <value>dataGridViewTextBoxColumn5</value>
   </data>
-  <data name="&gt;&gt;dataGridViewNhomUser.Parent" xml:space="preserve">
+  <data name="&gt;&gt;dataGridViewRole.Parent" xml:space="preserve">
     <value>panel1</value>
   </data>
-  <data name="btnThemNhomUser.Location" type="System.Drawing.Point, System.Drawing">
+  <data name="btnThemRole.Location" type="System.Drawing.Point, System.Drawing">
     <value>5, 523</value>
   </data>
-  <data name="dataGridViewNhomUser.TabIndex" type="System.Int32, mscorlib">
+  <data name="dataGridViewRole.TabIndex" type="System.Int32, mscorlib">
     <value>7</value>
   </data>
-  <data name="&gt;&gt;dataGridViewNhomUser.ZOrder" xml:space="preserve">
+  <data name="&gt;&gt;dataGridViewRole.ZOrder" xml:space="preserve">
     <value>5</value>
   </data>
   <data name="&gt;&gt;label4.Parent" xml:space="preserve">
     <value>panel1</value>
   </data>
-  <data name="btnSuaNhomUser.TabIndex" type="System.Int32, mscorlib">
+  <data name="btnSuaRole.TabIndex" type="System.Int32, mscorlib">
     <value>19</value>
   </data>
   <data name="btnXoaUser.Anchor" type="System.Windows.Forms.AnchorStyles, System.Windows.Forms">
     <value>Bottom, Left</value>
   </data>
-  <data name="&gt;&gt;btnSuaNhomUser.ZOrder" xml:space="preserve">
+  <data name="&gt;&gt;btnSuaRole.ZOrder" xml:space="preserve">
     <value>10</value>
   </data>
   <data name="Logins.HeaderText" xml:space="preserve">
@@ -439,16 +439,16 @@
   <data name="&gt;&gt;btnXoaUser.Name" xml:space="preserve">
     <value>btnXoaUser</value>
   </data>
-  <data name="btnSuaNhomUser.Margin" type="System.Windows.Forms.Padding, System.Windows.Forms">
+  <data name="btnSuaRole.Margin" type="System.Windows.Forms.Padding, System.Windows.Forms">
     <value>4, 4, 4, 4</value>
   </data>
   <data name="btnThemUser.Location" type="System.Drawing.Point, System.Drawing">
     <value>332, 523</value>
   </data>
-  <data name="&gt;&gt;btnXoaNhomUser.Name" xml:space="preserve">
-    <value>btnXoaNhomUser</value>
+  <data name="&gt;&gt;btnXoaRole.Name" xml:space="preserve">
+    <value>btnXoaRole</value>
   </data>
-  <data name="btnXoaNhomUser.TabIndex" type="System.Int32, mscorlib">
+  <data name="btnXoaRole.TabIndex" type="System.Int32, mscorlib">
     <value>20</value>
   </data>
   <data name="&gt;&gt;dataGridViewUser.Parent" xml:space="preserve">
@@ -460,7 +460,7 @@
   <data name="lblTieuDe.Dock" type="System.Windows.Forms.DockStyle, System.Windows.Forms">
     <value>Top</value>
   </data>
-  <data name="dataGridViewNhomUser.ColumnHeadersHeight" type="System.Int32, mscorlib">
+  <data name="dataGridViewRole.ColumnHeadersHeight" type="System.Int32, mscorlib">
     <value>25</value>
   </data>
   <data name="btnSuaUser.Margin" type="System.Windows.Forms.Padding, System.Windows.Forms">
@@ -493,13 +493,13 @@
   <data name="&gt;&gt;label1.ZOrder" xml:space="preserve">
     <value>0</value>
   </data>
-  <data name="dataGridViewNhomUser.Margin" type="System.Windows.Forms.Padding, System.Windows.Forms">
+  <data name="dataGridViewRole.Margin" type="System.Windows.Forms.Padding, System.Windows.Forms">
     <value>4, 4, 4, 4</value>
   </data>
-  <data name="btnSuaNhomUser.Text" xml:space="preserve">
-    <value>Sửa Nhóm</value>
+  <data name="btnSuaRole.Text" xml:space="preserve">
+    <value>Sửa Vai trò</value>
   </data>
-  <data name="&gt;&gt;btnThemNhomUser.Type" xml:space="preserve">
+  <data name="&gt;&gt;btnThemRole.Type" xml:space="preserve">
     <value>System.Windows.Forms.Button, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="btnSuaUser.TabIndex" type="System.Int32, mscorlib">
@@ -514,7 +514,7 @@
   <data name="panel1.Size" type="System.Drawing.Size, System.Drawing">
     <value>1084, 561</value>
   </data>
-  <data name="btnSuaNhomUser.Anchor" type="System.Windows.Forms.AnchorStyles, System.Windows.Forms">
+  <data name="btnSuaRole.Anchor" type="System.Windows.Forms.AnchorStyles, System.Windows.Forms">
     <value>Bottom, Left</value>
   </data>
   <data name="label4.Location" type="System.Drawing.Point, System.Drawing">
@@ -529,16 +529,16 @@
   <data name="btnSuaUser.Size" type="System.Drawing.Size, System.Drawing">
     <value>90, 28</value>
   </data>
-  <data name="dataGridViewNhomUser.Size" type="System.Drawing.Size, System.Drawing">
+  <data name="dataGridViewRole.Size" type="System.Drawing.Size, System.Drawing">
     <value>319, 446</value>
   </data>
-  <data name="&gt;&gt;btnXoaNhomUser.ZOrder" xml:space="preserve">
+  <data name="&gt;&gt;btnXoaRole.ZOrder" xml:space="preserve">
     <value>6</value>
   </data>
   <data name="&gt;&gt;dataGridViewUser.Name" xml:space="preserve">
     <value>dataGridViewUser</value>
   </data>
-  <data name="&gt;&gt;btnThemNhomUser.ZOrder" xml:space="preserve">
+  <data name="&gt;&gt;btnThemRole.ZOrder" xml:space="preserve">
     <value>7</value>
   </data>
   <data name="&gt;&gt;btnXoaUser.Type" xml:space="preserve">
@@ -553,7 +553,7 @@
   <data name="&gt;&gt;Description.Name" xml:space="preserve">
     <value>Description</value>
   </data>
-  <data name="&gt;&gt;btnXoaNhomUser.Type" xml:space="preserve">
+  <data name="&gt;&gt;btnXoaRole.Type" xml:space="preserve">
     <value>System.Windows.Forms.Button, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="Logins.Width" type="System.Int32, mscorlib">
@@ -571,7 +571,7 @@
   <data name="&gt;&gt;btnSuaUser.Parent" xml:space="preserve">
     <value>panel1</value>
   </data>
-  <data name="btnSuaNhomUser.Location" type="System.Drawing.Point, System.Drawing">
+  <data name="btnSuaRole.Location" type="System.Drawing.Point, System.Drawing">
     <value>118, 523</value>
   </data>
   <data name="label1.AutoSize" type="System.Boolean, mscorlib">
@@ -3169,7 +3169,7 @@
   <data name="dataGridViewUser.Margin" type="System.Windows.Forms.Padding, System.Windows.Forms">
     <value>4, 4, 4, 4</value>
   </data>
-  <data name="&gt;&gt;btnThemNhomUser.Parent" xml:space="preserve">
+  <data name="&gt;&gt;btnThemRole.Parent" xml:space="preserve">
     <value>panel1</value>
   </data>
   <data name="&gt;&gt;btnSuaUser.Name" xml:space="preserve">
@@ -3181,7 +3181,7 @@
   <data name="btnThemUser.TabIndex" type="System.Int32, mscorlib">
     <value>1</value>
   </data>
-  <data name="btnSuaNhomUser.Size" type="System.Drawing.Size, System.Drawing">
+  <data name="btnSuaRole.Size" type="System.Drawing.Size, System.Drawing">
     <value>102, 28</value>
   </data>
   <data name="&gt;&gt;Logins.Name" xml:space="preserve">
@@ -3193,7 +3193,7 @@
   <data name="btnXoaUser.FlatStyle" type="System.Windows.Forms.FlatStyle, System.Windows.Forms">
     <value>Flat</value>
   </data>
-  <data name="btnThemNhomUser.Anchor" type="System.Windows.Forms.AnchorStyles, System.Windows.Forms">
+  <data name="btnThemRole.Anchor" type="System.Windows.Forms.AnchorStyles, System.Windows.Forms">
     <value>Bottom, Left</value>
   </data>
   <data name="lblTieuDe.Location" type="System.Drawing.Point, System.Drawing">
@@ -3202,7 +3202,7 @@
   <data name="&gt;&gt;Logins.Type" xml:space="preserve">
     <value>System.Windows.Forms.DataGridViewTextBoxColumn, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
-  <data name="dataGridViewNhomUser.Anchor" type="System.Windows.Forms.AnchorStyles, System.Windows.Forms">
+  <data name="dataGridViewRole.Anchor" type="System.Windows.Forms.AnchorStyles, System.Windows.Forms">
     <value>Top, Bottom, Left</value>
   </data>
   <data name="btnClose.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
@@ -3228,14 +3228,14 @@
   <data name="label4.Text" xml:space="preserve">
     <value>DANH SÁCH NGƯỜI DÙNG</value>
   </data>
-  <data name="btnXoaNhomUser.Size" type="System.Drawing.Size, System.Drawing">
+  <data name="btnXoaRole.Size" type="System.Drawing.Size, System.Drawing">
     <value>102, 28</value>
   </data>
   <data name="btnSuaUser.ImageAlign" type="System.Drawing.ContentAlignment, System.Drawing">
     <value>MiddleLeft</value>
   </data>
-  <data name="TenNhomUser.HeaderText" xml:space="preserve">
-    <value>Nhóm sử dụng</value>
+  <data name="RoleName.HeaderText" xml:space="preserve">
+    <value>Vai trò</value>
   </data>
   <data name="lblTieuDe.TextAlign" type="System.Drawing.ContentAlignment, System.Drawing">
     <value>MiddleCenter</value>
@@ -3249,22 +3249,22 @@
   <data name="&gt;&gt;btnClose.ZOrder" xml:space="preserve">
     <value>8</value>
   </data>
-  <data name="btnSuaNhomUser.FlatStyle" type="System.Windows.Forms.FlatStyle, System.Windows.Forms">
+  <data name="btnSuaRole.FlatStyle" type="System.Windows.Forms.FlatStyle, System.Windows.Forms">
     <value>Flat</value>
   </data>
-  <data name="&gt;&gt;btnSuaNhomUser.Type" xml:space="preserve">
+  <data name="&gt;&gt;btnSuaRole.Type" xml:space="preserve">
     <value>System.Windows.Forms.Button, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="label1.Font" type="System.Drawing.Font, System.Drawing">
     <value>Arial, 9.75pt, style=Bold</value>
   </data>
-  <data name="&gt;&gt;btnSuaNhomUser.Name" xml:space="preserve">
-    <value>btnSuaNhomUser</value>
+  <data name="&gt;&gt;btnSuaRole.Name" xml:space="preserve">
+    <value>btnSuaRole</value>
   </data>
   <data name="btnThemUser.Margin" type="System.Windows.Forms.Padding, System.Windows.Forms">
     <value>4, 4, 4, 4</value>
   </data>
-  <data name="btnSuaNhomUser.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
+  <data name="btnSuaRole.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
     <value>NoControl</value>
   </data>
   <data name="dataGridViewTextBoxColumn5.HeaderText" xml:space="preserve">
@@ -3303,7 +3303,7 @@
   <data name="lblTieuDe.TabIndex" type="System.Int32, mscorlib">
     <value>129</value>
   </data>
-  <data name="TenNhomUser.Width" type="System.Int32, mscorlib">
+  <data name="RoleName.Width" type="System.Int32, mscorlib">
     <value>250</value>
   </data>
   <data name="btnXoaUser.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
@@ -3312,7 +3312,7 @@
   <data name="&gt;&gt;Stt.Type" xml:space="preserve">
     <value>System.Windows.Forms.DataGridViewTextBoxColumn, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
-  <data name="&gt;&gt;TenNhomUser.Type" xml:space="preserve">
+  <data name="&gt;&gt;RoleName.Type" xml:space="preserve">
     <value>System.Windows.Forms.DataGridViewTextBoxColumn, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;label1.Type" xml:space="preserve">
@@ -3321,7 +3321,7 @@
   <data name="&gt;&gt;panel1.Type" xml:space="preserve">
     <value>System.Windows.Forms.Panel, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
-  <data name="&gt;&gt;btnSuaNhomUser.Parent" xml:space="preserve">
+  <data name="&gt;&gt;btnSuaRole.Parent" xml:space="preserve">
     <value>panel1</value>
   </data>
   <data name="&gt;&gt;btnThemUser.Name" xml:space="preserve">
@@ -3357,7 +3357,7 @@
   <metadata name="UserName.UserAddedColumn" type="System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
     <value>True</value>
   </metadata>
-  <metadata name="TenNhomUser.UserAddedColumn" type="System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
+  <metadata name="RoleName.UserAddedColumn" type="System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
     <value>True</value>
   </metadata>
 </root>

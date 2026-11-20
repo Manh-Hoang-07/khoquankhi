@@ -128,13 +128,13 @@
     <value>326, 22</value>
   </data>
   <data name="radChuyen.Text" xml:space="preserve">
-    <value>Move all Accounts in this group to this group</value>
+    <value>Move all Accounts with this role to role</value>
   </data>
   <data name="radXoa.Size" type="System.Drawing.Size, System.Drawing">
     <value>245, 22</value>
   </data>
   <data name="radXoa.Text" xml:space="preserve">
-    <value>Delete all Accounts in this group</value>
+    <value>Delete all Accounts with this role</value>
   </data>
   <data name="$this.Icon" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
     <value>

@@ -127,7 +127,7 @@
   <data name="&gt;&gt;radChuyen.ZOrder" xml:space="preserve">
     <value>2</value>
   </data>
-  <data name="cbxTenNhomUser.Location" type="System.Drawing.Point, System.Drawing">
+  <data name="cbxTargetRole.Location" type="System.Drawing.Point, System.Drawing">
     <value>126, 156</value>
   </data>
   <assembly alias="System.Windows.Forms" name="System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089" />
@@ -146,7 +146,7 @@
   <data name="&gt;&gt;btnOK.ZOrder" xml:space="preserve">
     <value>5</value>
   </data>
-  <data name="&gt;&gt;cbxTenNhomUser.Type" xml:space="preserve">
+  <data name="&gt;&gt;cbxTargetRole.Type" xml:space="preserve">
     <value>System.Windows.Forms.ComboBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="labelMessage.Font" type="System.Drawing.Font, System.Drawing">
@@ -5625,7 +5625,7 @@
   <data name="&gt;&gt;radChuyen.Parent" xml:space="preserve">
     <value>$this</value>
   </data>
-  <data name="&gt;&gt;cbxTenNhomUser.ZOrder" xml:space="preserve">
+  <data name="&gt;&gt;cbxTargetRole.ZOrder" xml:space="preserve">
     <value>0</value>
   </data>
   <data name="radChuyen.Size" type="System.Drawing.Size, System.Drawing">
@@ -5646,7 +5646,7 @@
   <data name="btnCancel.Size" type="System.Drawing.Size, System.Drawing">
     <value>118, 37</value>
   </data>
-  <data name="cbxTenNhomUser.Font" type="System.Drawing.Font, System.Drawing">
+  <data name="cbxTargetRole.Font" type="System.Drawing.Font, System.Drawing">
     <value>Arial, 12pt</value>
   </data>
   <data name="&gt;&gt;radXoa.ZOrder" xml:space="preserve">
@@ -5655,7 +5655,7 @@
   <data name="btnCancel.Location" type="System.Drawing.Point, System.Drawing">
     <value>454, 227</value>
   </data>
-  <data name="&gt;&gt;cbxTenNhomUser.Parent" xml:space="preserve">
+  <data name="&gt;&gt;cbxTargetRole.Parent" xml:space="preserve">
     <value>$this</value>
   </data>
   <data name="&gt;&gt;btnCancel.Parent" xml:space="preserve">
@@ -5688,7 +5688,7 @@
   <data name="&gt;&gt;labelMessage.Type" xml:space="preserve">
     <value>System.Windows.Forms.Label, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
-  <data name="cbxTenNhomUser.TabIndex" type="System.Int32, mscorlib">
+  <data name="cbxTargetRole.TabIndex" type="System.Int32, mscorlib">
     <value>144</value>
   </data>
   <data name="$this.Font" type="System.Drawing.Font, System.Drawing">
@@ -5704,13 +5704,13 @@
     <value>radXoa</value>
   </data>
   <data name="radChuyen.Text" xml:space="preserve">
-    <value>Chuyển toàn bộ Tài Khoản đang trong nhóm này sang nhóm</value>
+    <value>Chuyển toàn bộ Tài Khoản đang có vai trò này sang vai trò</value>
   </data>
   <data name="radChuyen.TabIndex" type="System.Int32, mscorlib">
     <value>5</value>
   </data>
   <data name="radXoa.Text" xml:space="preserve">
-    <value>Xóa toàn bộ Tài Khoản đang trong nhóm này</value>
+    <value>Xóa toàn bộ Tài Khoản đang có vai trò này</value>
   </data>
   <data name="radXoa.AutoSize" type="System.Boolean, mscorlib">
     <value>True</value>
@@ -5734,10 +5734,10 @@
     <value>3</value>
   </data>
   <data name="&gt;&gt;$this.Name" xml:space="preserve">
-    <value>frmXoaNhomNguoiDung</value>
+    <value>frmDeleteRole</value>
   </data>
-  <data name="&gt;&gt;cbxTenNhomUser.Name" xml:space="preserve">
-    <value>cbxTenNhomUser</value>
+  <data name="&gt;&gt;cbxTargetRole.Name" xml:space="preserve">
+    <value>cbxTargetRole</value>
   </data>
   <data name="btnOK.Text" xml:space="preserve">
     <value>Đồng ý</value>
@@ -5748,7 +5748,7 @@
   <data name="&gt;&gt;radChuyen.Name" xml:space="preserve">
     <value>radChuyen</value>
   </data>
-  <data name="cbxTenNhomUser.Size" type="System.Drawing.Size, System.Drawing">
+  <data name="cbxTargetRole.Size" type="System.Drawing.Size, System.Drawing">
     <value>358, 26</value>
   </data>
   <data name="btnOK.FlatStyle" type="System.Windows.Forms.FlatStyle, System.Windows.Forms">

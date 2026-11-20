@@ -13,7 +13,7 @@ namespace STM_KhaiThac_AnNinh
             Name = "";
             Login = "";
             Password = "";
-            IdNhomUser = 0;
+            RoleId = 0;
             Description = "";
             QuanLyNguoiDung = false;
             CauHinhHeThong = false;
@@ -32,7 +32,7 @@ namespace STM_KhaiThac_AnNinh
         public string Name { get; set; }
         public string Login { get; set; }
         public string Password { get; set; }
-        public int IdNhomUser { get; set; }
+        public int RoleId { get; set; }
         public string Description { get; set; }        
         public bool QuanLyNguoiDung { get; set; }        
         public bool CauHinhHeThong { get; set; }        

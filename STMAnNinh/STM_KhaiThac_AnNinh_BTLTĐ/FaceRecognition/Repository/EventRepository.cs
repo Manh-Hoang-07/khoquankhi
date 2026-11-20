@@ -8,12 +8,12 @@ using Pg;
 namespace STM_KhaiThac_AnNinh
 {
     /// <summary>
-    /// Các bảng sự kiện (tbl_face_events, tbl_crowd_events, ... và bảng tạm tbl_temp_*_events).
+    /// Các bảng sự kiện: tbl_face_events (khuôn mặt) và tbl_events / tbl_temp_events (cảnh báo AI gộp theo event_type).
     /// Tên bảng/cột là định danh được kiểm tra chặt; mọi giá trị đều là tham số. Lỗi DB được ném lên.
     /// </summary>
     public class EventRepository
     {
-        static readonly Regex TableName = new Regex("^tbl_(temp_)?[a-z_]+_events$", RegexOptions.Compiled);
+        static readonly HashSet<string> Tables = new HashSet<string> { EventTables.Face, EventTables.AiEvents, "tbl_temp_events" };
         static readonly Regex ColumnName = new Regex("^[a-z][a-z0-9_]*$", RegexOptions.Compiled);
         readonly Db db;
 
@@ -24,7 +24,7 @@ namespace STM_KhaiThac_AnNinh
 
         static string Table(string table)
         {
-            if (table == null || !TableName.IsMatch(table)) throw new ArgumentException("Tên bảng sự kiện không hợp lệ: " + table);
+            if (table == null || !Tables.Contains(table)) throw new ArgumentException("Tên bảng sự kiện không hợp lệ: " + table);
             return table;
         }
 
@@ -77,17 +77,10 @@ namespace STM_KhaiThac_AnNinh
             db.Execute("update " + Table(table) + " set uid_code = @uid, repeat_count = @cnt where id = @id", new { uid, cnt = repeatCount, id });
         }
 
-        static readonly string[] TempTables =
-        {
-            "tbl_temp_crowd_events", "tbl_temp_restricted_area_events", "tbl_temp_fire_smoke_events",
-            "tbl_temp_fight_events", "tbl_temp_fall_events", "tbl_temp_weapon_events"
-        };
-
-        /// <summary>Xóa dữ liệu các bảng tạm có event_time trước mốc cho trước.</summary>
+        /// <summary>Xóa dữ liệu bảng tạm tbl_temp_events có event_time trước mốc cho trước (mọi loại sự kiện).</summary>
         public void CleanTempBefore(DateTime before)
         {
-            foreach (string table in TempTables)
-                db.Execute("delete from " + table + " where event_time < @t", new { t = before });
+            db.Execute("delete from tbl_temp_events where event_time < @t", new { t = before });
         }
 
         /// <summary>Tạo trước partition theo tháng cho các bảng sự kiện (hàm fn_create_all_event_partitions trong Database\03_partitions.sql).</summary>

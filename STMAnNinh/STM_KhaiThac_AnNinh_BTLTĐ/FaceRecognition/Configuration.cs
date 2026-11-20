@@ -80,7 +80,32 @@ namespace STM_KhaiThac_AnNinh
         public Db db = null;
         public string lastDbError = "";
         Repositories repo;
-        public Repositories Repo { get { return repo ?? (repo = new Repositories(db)); } }
+        public Repositories Repo { get { return repo ?? (repo = new Repositories(db, GetVmsDb)); } }
+
+        // CSDL ghi hình ViewPro/VMS (configFile\database_Cam.config): chỉ để tra file video khi bấm "Xem video". Không có file cấu hình thì null.
+        Db dbVms;
+        bool vmsDaNap;
+        public Db GetVmsDb()
+        {
+            if (!vmsDaNap)
+            {
+                vmsDaNap = true;
+                try
+                {
+                    if (File.Exists(databaseConfigFile_Cam))
+                    {
+                        LoadDatabaseConfigFile_Cam(databaseConfigFile_Cam);
+                        if (!string.IsNullOrWhiteSpace(databaseName_Cam) && databaseName_Cam.IndexOf('\\') < 0)
+                            dbVms = new Db(new PgOptions { Host = databaseServerName_Cam, Database = databaseName_Cam, Username = databaseUserName_Cam, Password = databasePassword_Cam, ApplicationName = "STM-KhaiThac-VMS" });
+                    }
+                }
+                catch (Exception ex)
+                {
+                    logger.Error("Không đọc được database_Cam.config: " + ex.ToString());
+                }
+            }
+            return dbVms;
+        }
         // ip server computer
         public static string IPMayChu = "192.168.1.1";
         public string ipMayChuLuuAnh = "127.0.0.1";
@@ -227,7 +252,7 @@ namespace STM_KhaiThac_AnNinh
 
         // information about ticket
         public UserCollection users = new UserCollection();
-        public NhomUserCollection nhomUsers = new NhomUserCollection();
+        public RoleCollection roles = new RoleCollection();
         public NhanVienCollection nhanViens = new NhanVienCollection();
         public VehicleCollection vehicles = new VehicleCollection();
         public DiemGSCollection diemGSs = new DiemGSCollection();
@@ -369,7 +394,7 @@ namespace STM_KhaiThac_AnNinh
         public const int MinSchemaKhaiThac = 1;
         /// <summary>Module của STM_CanhBao_Server (bộ IO, điểm báo động, camera của tủ kỹ thuật).</summary>
         public const string SchemaModuleCanhBao = "canhbao";
-        public const int MinSchemaCanhBao = 3;
+        public const int MinSchemaCanhBao = 4;   // V004: tbl_events (gộp sự kiện cảnh báo AI)
 
         // get current datetime
         public DateTime GetDateTimeFromServer()
@@ -2428,9 +2453,9 @@ namespace STM_KhaiThac_AnNinh
         #endregion
 
         #region RBAC (tbl_users, tbl_roles, tbl_permissions, tbl_role_permissions, tbl_user_roles)
-        // RBAC: NhomUser (tên cũ) = Vai trò (tbl_roles). Mỗi người dùng có đúng 1 vai trò (tbl_user_roles) và
+        // RBAC: Role (tên cũ) = Vai trò (tbl_roles). Mỗi người dùng có đúng 1 vai trò (tbl_user_roles) và
         // quyền của người dùng = quyền của vai trò (tbl_role_permissions), KHÔNG chỉnh riêng cho từng người dùng.
-        // Các trường quyền kiểu cũ trong User/NhomUser (QuanLyNhanVien = "Xem=True;Them=True;..." ...)
+        // Các trường quyền kiểu cũ trong User/Role (QuanLyNhanVien = "Xem=True;Them=True;..." ...)
         // vẫn được giữ để các form không phải đổi; chúng được tính từ mã quyền ở tbl_permissions.
 
 
@@ -2472,7 +2497,7 @@ namespace STM_KhaiThac_AnNinh
             return "Xem=" + p.Contains(resource + ".view") + ";Sua=" + p.Contains(resource + ".update") + ";Xoa=" + p.Contains(resource + ".delete");
         }
 
-        static HashSet<string> PermissionCodes(NhomUser n)
+        static HashSet<string> PermissionCodes(Role n)
         {
             return PermissionCodes(n.QuanLyNguoiDung, n.CauHinhHeThong, n.BaoCaoLog, n.BaoCaoThongKe, n.BaoCaoWeb, n.QuanLyNhanVien, n.BCSuKien, n.BCAnhThumbnail, n.BCDoiChieu);
         }
@@ -2487,7 +2512,7 @@ namespace STM_KhaiThac_AnNinh
             return new HashSet<string>((csv ?? "").Split(new[] { ',' }, StringSplitOptions.RemoveEmptyEntries));
         }
 
-        static void ApplyPermissions(NhomUser n, HashSet<string> p)
+        static void ApplyPermissions(Role n, HashSet<string> p)
         {
             n.QuanLyNguoiDung = p.Contains("user.manage");
             n.CauHinhHeThong = p.Contains("system.manage");
@@ -2532,32 +2557,32 @@ namespace STM_KhaiThac_AnNinh
 
         #region nhom user load từ DB_AnNinh
 
-        public int nextNhomUserID = 0;
-        public void LoadNhomUsers()
+        public int nextRoleId = 0;
+        public void LoadRoles()
         {
-            nhomUsers.Clear();
+            roles.Clear();
             try
             {
                 foreach (RoleRecord r in Repo.Rbac.GetRoles())
                 {
-                    NhomUser nhomUser = new NhomUser();
-                    nhomUser.ID = r.Id;
-                    nhomUser.TenNhom = r.Name;
-                    nhomUser.GhiChu = r.Description ?? "";
-                    ApplyPermissions(nhomUser, r.Permissions);
+                    Role role = new Role();
+                    role.ID = r.Id;
+                    role.RoleName = r.Name;
+                    role.GhiChu = r.Description ?? "";
+                    ApplyPermissions(role, r.Permissions);
 
-                    nhomUsers.Add(nhomUser);
-                    nextNhomUserID = nhomUser.ID + 1;
+                    roles.Add(role);
+                    nextRoleId = role.ID + 1;
                 }
             }
             catch (Exception ex)
             {
-                MessageBox.Show("Error while loading table NhomUser: " + ex.Message, "Message", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                MessageBox.Show("Error while loading table Role: " + ex.Message, "Message", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 logger.Error(ex.ToString());
             }
         }
 
-        public void DisplayNhomUsers(DataGridView dataGridView, string currentTenNhom)
+        public void DisplayRoles(DataGridView dataGridView, string currentRoleName)
         {
             try
             {
@@ -2569,43 +2594,43 @@ namespace STM_KhaiThac_AnNinh
                     i++;
                     dataGridView.Rows.Add(i.ToString(), r.Name, r.Description ?? "");
 
-                    if (r.Name == currentTenNhom)
+                    if (r.Name == currentRoleName)
                         dataGridView.CurrentCell = dataGridView[0, i - 1];
                 }
             }
             catch (Exception ex)
             {
-                MessageBox.Show("Error while loading and diplay table NhomUser: " + ex.Message, "Message", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                MessageBox.Show("Error while loading and diplay table Role: " + ex.Message, "Message", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 logger.Error(ex.ToString());
             }
         }
-        public void DisplayNhomUsers(ComboBox cbxTenNhom)
+        public void DisplayRoles(ComboBox cbxRole)
         {
             try
             {
-                cbxTenNhom.Items.Clear();
+                cbxRole.Items.Clear();
                 foreach (RoleRecord r in Repo.Rbac.GetRoles().OrderBy(x => x.Name, StringComparer.CurrentCulture))
-                    cbxTenNhom.Items.Add(r.Name);
+                    cbxRole.Items.Add(r.Name);
             }
             catch (Exception ex)
             {
-                MessageBox.Show("Error while loading and diplay table NhomUser: " + ex.Message, "Message", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                MessageBox.Show("Error while loading and diplay table Role: " + ex.Message, "Message", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 logger.Error(ex.ToString());
             }
         }
 
-        public bool AddNhomUser(NhomUser nhomUser)
+        public bool AddRole(Role role)
         {
             try
             {
-                int newId = Repo.Rbac.AddRole(nhomUser.TenNhom, nhomUser.GhiChu, PermissionCodes(nhomUser));
+                int newId = Repo.Rbac.AddRole(role.RoleName, role.GhiChu, PermissionCodes(role));
                 if (newId > 0)
                 {
-                    nhomUser.ID = newId;
-                    nhomUsers.Add(nhomUser);
-                    nextNhomUserID = nhomUser.ID + 1;
+                    role.ID = newId;
+                    roles.Add(role);
+                    nextRoleId = role.ID + 1;
 
-                    string mota = "Thêm vai trò mới " + nhomUser.TenNhom;
+                    string mota = "Thêm vai trò mới " + role.RoleName;
                     MainForm.configs.GhiLog(mota);
 
                     return true;
@@ -2619,13 +2644,13 @@ namespace STM_KhaiThac_AnNinh
             return false;
         }
 
-        public bool EditNhomUser(NhomUser nhomUser, NhomUser nhomUserNew)
+        public bool EditRole(Role role, Role roleNew)
         {
-            // tên/ghi chú lấy từ nhomUserNew, quyền lấy từ nhomUser (giữ đúng ngữ nghĩa cũ)
-            if (Try(() => { Repo.Rbac.UpdateRole(nhomUser.ID, nhomUserNew.TenNhom, nhomUserNew.GhiChu, PermissionCodes(nhomUser)); return true; }))
+            // tên/ghi chú lấy từ roleNew, quyền lấy từ role (giữ đúng ngữ nghĩa cũ)
+            if (Try(() => { Repo.Rbac.UpdateRole(role.ID, roleNew.RoleName, roleNew.GhiChu, PermissionCodes(role)); return true; }))
             {
-                nhomUser = nhomUserNew;
-                string mota = "Sửa vai trò " + nhomUser.TenNhom;
+                role = roleNew;
+                string mota = "Sửa vai trò " + role.RoleName;
                 MainForm.configs.GhiLog(mota);
 
                 return true;
@@ -2634,9 +2659,9 @@ namespace STM_KhaiThac_AnNinh
             return false;
         }
 
-        public bool DeleteNhomUser(NhomUser nhomUser)
+        public bool DeleteRole(Role role)
         {
-            if (nhomUser == nhomUsers.GetNhomUserByID(currentUser.IdNhomUser))
+            if (role == roles.GetRoleById(currentUser.RoleId))
             {
                 MessageBox.Show("Không thể xóa Vai trò đang đăng nhập.", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
             }
@@ -2644,10 +2669,10 @@ namespace STM_KhaiThac_AnNinh
             {
                 if (MessageBox.Show("Bạn có thực sự muốn xóa Vai trò này?", "Thông báo", MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.Yes)
                 {
-                    if (Try(() => Repo.Rbac.DeleteRole(nhomUser.ID)))
+                    if (Try(() => Repo.Rbac.DeleteRole(role.ID)))
                     {
-                        nhomUsers.Remove(nhomUser);
-                        string mota = "Xóa vai trò " + nhomUser.TenNhom;
+                        roles.Remove(role);
+                        string mota = "Xóa vai trò " + role.RoleName;
                         MainForm.configs.GhiLog(mota);
 
                         return true;
@@ -2658,15 +2683,15 @@ namespace STM_KhaiThac_AnNinh
             return false;
         }
 
-        public bool DeleteUsersOfGroup(int idNhomUser)
+        public bool DeleteUsersOfRole(int roleId)
         {
-            return Try(() => { Repo.Rbac.DeleteUsersOfRole(idNhomUser); return true; });
+            return Try(() => { Repo.Rbac.DeleteUsersOfRole(roleId); return true; });
         }
 
         // chuyển toàn bộ người dùng của vai trò cũ sang vai trò mới (dùng khi xóa vai trò)
-        public bool MoveUsersToGroup(int idNhomUserCu, int idNhomUserMoi)
+        public bool MoveUsersToRole(int oldRoleId, int newRoleId)
         {
-            return Try(() => { Repo.Rbac.MoveUsers(idNhomUserCu, idNhomUserMoi); return true; });
+            return Try(() => { Repo.Rbac.MoveUsers(oldRoleId, newRoleId); return true; });
         }
 
         #endregion
@@ -2679,7 +2704,7 @@ namespace STM_KhaiThac_AnNinh
         public int nextUserID = 0;
         public void LoadUsers()
         {
-            LoadNhomUsers();
+            LoadRoles();
 
             users.Clear();
             try
@@ -2691,7 +2716,7 @@ namespace STM_KhaiThac_AnNinh
                     user.Name = r.Name;
                     user.Login = CryptorEngine.Decrypt(r.Login, true);
                     user.Password = CryptorEngine.Decrypt(r.PasswordHash, true);
-                    user.IdNhomUser = r.RoleId;
+                    user.RoleId = r.RoleId;
                     user.Description = r.Description ?? "";
                     ApplyPermissions(user, r.Permissions);
 
@@ -2716,9 +2741,9 @@ namespace STM_KhaiThac_AnNinh
                 foreach (UserRecord r in Repo.Rbac.GetUsers().OrderBy(x => x.Name, StringComparer.CurrentCulture))
                 {
                     i++;
-                    NhomUser nhom = nhomUsers.GetNhomUserByID(r.RoleId);
+                    Role nhom = roles.GetRoleById(r.RoleId);
                     string login = CryptorEngine.Decrypt(r.Login, true);
-                    dataGridView.Rows.Add(i.ToString(), r.Name, login, nhom != null ? nhom.TenNhom : "", r.Description ?? "");
+                    dataGridView.Rows.Add(i.ToString(), r.Name, login, nhom != null ? nhom.RoleName : "", r.Description ?? "");
 
                     if (login == currentLogin)
                         dataGridView.CurrentCell = dataGridView[0, i - 1];
@@ -2730,17 +2755,17 @@ namespace STM_KhaiThac_AnNinh
             }
         }
 
-        public void DisplayUsers(DataGridView dataGridView, string currentLogin, int idNhomUser)
+        public void DisplayUsers(DataGridView dataGridView, string currentLogin, int roleId)
         {
             try
             {
                 dataGridView.Rows.Clear();
                 int i = 0;
-                foreach (UserRecord r in Repo.Rbac.GetUsersOfRole(idNhomUser))
+                foreach (UserRecord r in Repo.Rbac.GetUsersOfRole(roleId))
                 {
                     i++;
                     string login = CryptorEngine.Decrypt(r.Login, true);
-                    dataGridView.Rows.Add(i.ToString(), r.Name, login, nhomUsers.GetNhomUserByID(idNhomUser).TenNhom, r.Description ?? "");
+                    dataGridView.Rows.Add(i.ToString(), r.Name, login, roles.GetRoleById(roleId).RoleName, r.Description ?? "");
 
                     if (login == currentLogin)
                         dataGridView.CurrentCell = dataGridView[0, i - 1];
@@ -2757,7 +2782,7 @@ namespace STM_KhaiThac_AnNinh
         // đồng bộ quyền đang giữ trong bộ nhớ theo vai trò của người dùng
         void SyncUserPermissions(User user)
         {
-            NhomUser nhom = nhomUsers.GetNhomUserByID(user.IdNhomUser);
+            Role nhom = roles.GetRoleById(user.RoleId);
             if (nhom != null) ApplyPermissions(user, PermissionCodes(nhom));
         }
 
@@ -2779,7 +2804,7 @@ namespace STM_KhaiThac_AnNinh
 
         public bool AddUser(User user)
         {
-            int newId = Try(() => Repo.Rbac.AddUser(ToUserRecord(user), user.IdNhomUser), -1);
+            int newId = Try(() => Repo.Rbac.AddUser(ToUserRecord(user), user.RoleId), -1);
             if (newId > 0)
             {
                 user.ID = newId;
@@ -2801,10 +2826,10 @@ namespace STM_KhaiThac_AnNinh
         {
             UserRecord rec = ToUserRecord(userNew);
             rec.Id = user.ID;
-            if (Try(() => { Repo.Rbac.UpdateUser(rec, userNew.IdNhomUser); return true; }))
+            if (Try(() => { Repo.Rbac.UpdateUser(rec, userNew.RoleId); return true; }))
             {
                 // quyền: lấy theo vai trò mới (giữ ngữ nghĩa cũ), nhóm: lấy từ userNew
-                user.IdNhomUser = userNew.IdNhomUser;
+                user.RoleId = userNew.RoleId;
                 SyncUserPermissions(user);
                 user = userNew;
                 string mota = "Sửa tài khoản " + user.Name;
@@ -2951,8 +2976,7 @@ namespace STM_KhaiThac_AnNinh
             }
             catch (Exception ex)
             {
-                MessageBox.Show(ex.ToString());
-                //logger.Error(ex.ToString());
+                logger.Error(ex.ToString());   // không MessageBox: hàm này chạy cả ở luồng nền
             }
         }
 
@@ -4066,7 +4090,6 @@ namespace STM_KhaiThac_AnNinh
                     string path2 = path.Substring(13);
 
                     path2 = "http://" + ipMayXuLy + ":85/" + path2;
-                    logger.Information(path2);
                     return path2;
                 }
                 else
@@ -4203,23 +4226,34 @@ namespace STM_KhaiThac_AnNinh
             }
         }
 
+        static readonly System.Runtime.CompilerServices.ConditionalWeakTable<PictureBox, object> picDaGanLog = new System.Runtime.CompilerServices.ConditionalWeakTable<PictureBox, object>();
+
+        /// <summary>Tải ảnh nền (không chặn giao diện) và ghi log nếu tải lỗi.</summary>
+        static void LoadAnhNen(PictureBox pic, string url)
+        {
+            object daGan;
+            if (!picDaGanLog.TryGetValue(pic, out daGan))
+            {
+                picDaGanLog.Add(pic, new object());   // chỉ gắn handler một lần cho mỗi PictureBox
+                pic.LoadCompleted += (s, e) =>
+                {
+                    if (e.Error != null)
+                        logger.Error("Tải ảnh lỗi: " + e.Error.Message + " | " + (s as PictureBox)?.ImageLocation);
+                };
+            }
+            pic.WaitOnLoad = false;
+            pic.LoadAsync(url);
+        }
+
         public void LoadAnh(string imgURL, PictureBox pic)
         {
             try
             {
-                
-                bool useLoaddAsync = false;
+                // tải nền, không chặn giao diện
                 if (imgURL.Length > 10)
                 {
-                    if (!useLoaddAsync)
-                    {
-                        pic.Load(imgURL);
-                    }
-                    else
-                    {
-                        pic.WaitOnLoad = false;
-                        pic.LoadAsync(imgURL);
-                    }
+                    pic.WaitOnLoad = false;
+                    LoadAnhNen(pic, imgURL);
                 }
             }
             catch (Exception ex)
@@ -4231,7 +4265,6 @@ namespace STM_KhaiThac_AnNinh
         {
             try
             {
-                Configuration.logger.Information(imgURL);
                 //MessageBox.Show(imgURL + " " + ipMayXuLy + "=" + IPMayChu);
                 if (ipMayXuLy == IPMayChu)
                 {
@@ -4260,24 +4293,19 @@ namespace STM_KhaiThac_AnNinh
                         //}
                         //else
                         //{
-                        Configuration.logger.Information(path2);
-                        pic.Load(path2);
-                    }
-                    else
-                        pic.Load(path2);
-                }
-                else
-                {
-                    bool useLoaddAsync = false;
-                    if (!useLoaddAsync)
-                    {
-                        pic.Load(imgURL);
+                        pic.WaitOnLoad = false;
+                        LoadAnhNen(pic, path2);
                     }
                     else
                     {
                         pic.WaitOnLoad = false;
-                        pic.LoadAsync(imgURL);
+                        LoadAnhNen(pic, path2);
                     }
+                }
+                else
+                {
+                    pic.WaitOnLoad = false;
+                    LoadAnhNen(pic, imgURL);
                 }
             }
             catch (Exception ex)
@@ -4515,7 +4543,6 @@ namespace STM_KhaiThac_AnNinh
             }
             catch (Exception ex)
             {
-                MessageBox.Show(ex.ToString());
                 logger.Error(ex.ToString());
             }
         }

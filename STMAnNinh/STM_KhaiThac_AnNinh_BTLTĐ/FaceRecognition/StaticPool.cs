@@ -29,7 +29,7 @@ namespace STM_KhaiThac_AnNinh
         public static string Information = "Thông báo";
         public static string License = "";
 
-        public static bool isCoKhuonMat = false;
+        public static bool isCoKhuonMat = true;
         public static bool isCoBienSo = true;
         public static bool isCoAnNinh = true;
         //Save event

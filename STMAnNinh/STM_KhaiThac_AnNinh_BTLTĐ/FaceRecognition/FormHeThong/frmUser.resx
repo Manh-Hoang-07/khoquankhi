@@ -207,7 +207,7 @@
   <data name="&gt;&gt;chkBaoCaoAnhThumbnailXem.Type" xml:space="preserve">
     <value>System.Windows.Forms.CheckBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
-  <data name="cbxTenNhom.Location" type="System.Drawing.Point, System.Drawing">
+  <data name="cbxRole.Location" type="System.Drawing.Point, System.Drawing">
     <value>158, 103</value>
   </data>
   <data name="label5.TabIndex" type="System.Int32, mscorlib">
@@ -309,7 +309,7 @@
   <data name="label3.Margin" type="System.Windows.Forms.Padding, System.Windows.Forms">
     <value>4, 0, 4, 0</value>
   </data>
-  <data name="&gt;&gt;cbxTenNhom.Type" xml:space="preserve">
+  <data name="&gt;&gt;cbxRole.Type" xml:space="preserve">
     <value>System.Windows.Forms.ComboBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="btnCancel.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
@@ -375,7 +375,7 @@
   <data name="label9.Text" xml:space="preserve">
     <value>Báo cáo ảnh thumbnail</value>
   </data>
-  <data name="&gt;&gt;cbxTenNhom.ZOrder" xml:space="preserve">
+  <data name="&gt;&gt;cbxRole.ZOrder" xml:space="preserve">
     <value>4</value>
   </data>
   <data name="&gt;&gt;chkQuanLyNhanVienSua.Name" xml:space="preserve">
@@ -441,7 +441,7 @@
   <data name="&gt;&gt;chkQuanLyNhanVienXem.Parent" xml:space="preserve">
     <value>panel1</value>
   </data>
-  <data name="&gt;&gt;cbxTenNhom.Parent" xml:space="preserve">
+  <data name="&gt;&gt;cbxRole.Parent" xml:space="preserve">
     <value>panel2</value>
   </data>
   <data name="&gt;&gt;chkBaoCaoSuKienSua.Type" xml:space="preserve">
@@ -603,7 +603,7 @@
     <value>131</value>
   </data>
   <data name="label4.Text" xml:space="preserve">
-    <value>Tên Nhóm</value>
+    <value>Vai trò</value>
   </data>
   <data name="label5.AutoSize" type="System.Boolean, mscorlib">
     <value>True</value>
@@ -3296,7 +3296,7 @@
   <data name="chkQuanLyNguoiDung.FlatStyle" type="System.Windows.Forms.FlatStyle, System.Windows.Forms">
     <value>Flat</value>
   </data>
-  <data name="cbxTenNhom.Size" type="System.Drawing.Size, System.Drawing">
+  <data name="cbxRole.Size" type="System.Drawing.Size, System.Drawing">
     <value>329, 24</value>
   </data>
   <data name="btnOK.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
@@ -3485,8 +3485,8 @@
   <data name="chkBaoCaoDoiChieuXem.TabIndex" type="System.Int32, mscorlib">
     <value>82</value>
   </data>
-  <data name="&gt;&gt;cbxTenNhom.Name" xml:space="preserve">
-    <value>cbxTenNhom</value>
+  <data name="&gt;&gt;cbxRole.Name" xml:space="preserve">
+    <value>cbxRole</value>
   </data>
   <data name="chkQuanLyNhanVienXoa.Location" type="System.Drawing.Point, System.Drawing">
     <value>383, 64</value>
@@ -3614,7 +3614,7 @@
   <data name="chkBaoCaoSuKienXem.Text" xml:space="preserve">
     <value>Xem</value>
   </data>
-  <data name="cbxTenNhom.TabIndex" type="System.Int32, mscorlib">
+  <data name="cbxRole.TabIndex" type="System.Int32, mscorlib">
     <value>13</value>
   </data>
   <data name="label1.Text" xml:space="preserve">

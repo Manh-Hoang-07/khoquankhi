@@ -18,15 +18,107 @@ namespace STM_KhaiThac_AnNinh
         }
     }
 
-    /// <summary>Bản ghi file ghi hình (tbl_recording_files, cũ tblRecordingFile của ViewPro). Dữ liệu do phần mềm ghi hình ghi vào PostgreSQL (hoặc công cụ đồng bộ).</summary>
+    /// <summary>
+    /// Bản ghi file ghi hình. Ưu tiên đọc từ CSDL ViewPro/VMS khai báo trong configFile\database_Cam.config (bảng tblRecordingFile hoặc tbl_recording_files,
+    /// tự nhận cột theo tên); không có file cấu hình đó thì đọc tbl_recording_files trong CSDL chính.
+    /// </summary>
     public class RecordingFileRepository
     {
         readonly Db db;
-        public RecordingFileRepository(Db db) { this.db = db; }
+        readonly Func<Db> vmsProvider;
+        public RecordingFileRepository(Db db, Func<Db> vmsProvider = null) { this.db = db; this.vmsProvider = vmsProvider; }
+
+        // cột của bảng ghi hình trong DB VMS, nhận một lần
+        string vmsTable;                         // đã trích dẫn, vd "public"."tblRecordingFile"
+        Dictionary<string, string> vmsColumns;   // tên chuẩn (cameraid, creationtime...) -> tên cột thật (đã trích dẫn)
+
+        static string Quote(string s) { return "\"" + s.Replace("\"", "\"\"") + "\""; }
+        static string Norm(string s) { return s.Replace("_", "").ToLowerInvariant(); }
+
+        void ResolveVms(Db v)
+        {
+            if (vmsTable != null) return;
+            var rows = v.Query<ColumnInfo>(
+                "select table_schema as Schema, table_name as TableName, column_name as ColumnName from information_schema.columns " +
+                "where lower(table_name) in ('tblrecordingfile', 'tbl_recording_files') order by table_schema, table_name, ordinal_position");
+            if (rows.Count == 0)
+                throw new InvalidOperationException("Không tìm thấy bảng tblRecordingFile hoặc tbl_recording_files trong CSDL ghi hình (database_Cam.config).");
+            string schema = rows[0].Schema, table = rows[0].TableName;
+            var cols = new Dictionary<string, string>();
+            foreach (ColumnInfo c in rows)
+                if (c.Schema == schema && c.TableName == table) cols[Norm(c.ColumnName)] = Quote(c.ColumnName);
+            string[] need = { "location" };
+            foreach (string n in need)
+                if (!cols.ContainsKey(n)) throw new InvalidOperationException("Bảng " + table + " không có cột " + n + ".");
+            if (!cols.ContainsKey("cameraid"))
+                throw new InvalidOperationException("Bảng " + table + " không có cột CameraID/camera_id.");
+            if (!cols.ContainsKey("creationtime") && !cols.ContainsKey("createdat"))
+                throw new InvalidOperationException("Bảng " + table + " không có cột CreationTime/created_at.");
+            vmsColumns = cols;
+            vmsTable = Quote(schema) + "." + Quote(table);
+        }
+
+        class ColumnInfo { public string Schema { get; set; } public string TableName { get; set; } public string ColumnName { get; set; } }
+
+        string Col(params string[] names)
+        {
+            foreach (string n in names) if (vmsColumns.ContainsKey(n)) return vmsColumns[n];
+            return null;
+        }
+
+        string Alias(string legacy, params string[] names)
+        {
+            string c = Col(names);
+            return (c ?? "null") + " as \"" + legacy + "\"";
+        }
+
+        /// <summary>
+        /// uuid camera trong vms.tbl_cameras ứng với điểm giám sát số <paramref name="pointCode"/>: khớp IP camera (tbl_monitoring_points.point_ip = tbl_cameras.ip_address),
+        /// không thấy thì khớp tên điểm giám sát với tên camera. Không tìm được thì ném lỗi nói rõ.
+        /// </summary>
+        Guid FindVmsCamera(Db v, int pointCode)
+        {
+            var point = db.QueryFirstOrDefault<PointInfo>("select point_ip as Ip, name as Name from tbl_monitoring_points where point_code = @c order by id limit 1", new { c = pointCode });
+            if (point == null)
+                throw new InvalidOperationException("Không có điểm giám sát số " + pointCode + " trong CSDL chính.");
+
+            string ip = (point.Ip ?? "").Trim(), name = (point.Name ?? "").Trim();
+            if (ip != "")
+            {
+                Guid? byIp = v.QueryFirstOrDefault<Guid?>("select id from tbl_cameras where ip_address = @ip limit 1", new { ip });
+                if (byIp.HasValue) return byIp.Value;
+            }
+            if (name != "")
+            {
+                Guid? byName = v.QueryFirstOrDefault<Guid?>("select id from tbl_cameras where lower(name) = lower(@n) limit 1", new { n = name });
+                if (byName.HasValue) return byName.Value;
+            }
+            throw new InvalidOperationException("Không tìm thấy camera trong CSDL ghi hình (vms.tbl_cameras) ứng với điểm giám sát số " + pointCode +
+                " (IP camera '" + ip + "', tên '" + name + "'). Cần khai báo camera này trong VMS với đúng IP hoặc tên.");
+        }
+
+        class PointInfo { public string Ip { get; set; } public string Name { get; set; } }
 
         /// <summary>File ghi hình gần nhất của camera có thời điểm bắt đầu &lt;= thời điểm sự kiện. Cột trả về theo tên cũ: ID, CameraID, CreationTime, LastWriteTime, Location, VideoSize, IsProtected, Description, RecordingServerID.</summary>
         public DataTable GetLatestBefore(int cameraId, DateTime at)
         {
+            Db v = vmsProvider != null ? vmsProvider() : null;
+            if (v != null)
+            {
+                ResolveVms(v);
+                string cam = Col("cameraid"), created = Col("creationtime", "createdat");
+                string select = string.Join(", ", new[]
+                {
+                    Alias("ID", "id"), Alias("CameraID", "cameraid"), Alias("CreationTime", "creationtime", "createdat"),
+                    Alias("LastWriteTime", "lastwritetime"), Alias("Location", "location"), Alias("VideoSize", "videosize"),
+                    Alias("IsProtected", "isprotected"), Alias("Description", "description"), Alias("RecordingServerID", "recordingserverid")
+                });
+                // VMS mới dùng uuid cho camera: đổi điểm giám sát (số) sang uuid camera trong vms.tbl_cameras (theo IP camera, không có thì theo tên)
+                Guid camGuid = FindVmsCamera(v, cameraId);
+                return v.GetTable("select " + select + " from " + vmsTable + " where " + cam + " = @cam and " + created + " <= @at order by " + created + " desc limit 1",
+                    new { cam = camGuid, at = at });
+            }
+
             return db.GetTable(
                 "select id as \"ID\", camera_id as \"CameraID\", created_at as \"CreationTime\", last_write_time as \"LastWriteTime\", " +
                 "location as \"Location\", video_size as \"VideoSize\", is_protected as \"IsProtected\", description as \"Description\", recording_server_id as \"RecordingServerID\" " +

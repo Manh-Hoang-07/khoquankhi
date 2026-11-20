@@ -59,9 +59,6 @@ namespace STM_KhaiThac_AnNinh
                 //{
                 //}
 
-                Configuration.logger.Information("km TK " + value.FileAnhTrungKhop + "KM.jpg");
-                Configuration.logger.Information("km " + value.PathImageAIObj);
-
                 MainForm.configs.LoadAnh(value.FileAnhTrungKhop + "KM.jpg", picDangKy);
                 MainForm.configs.LoadAnh(value.PathImageAIObj, pictureBoxFaceImage);
 

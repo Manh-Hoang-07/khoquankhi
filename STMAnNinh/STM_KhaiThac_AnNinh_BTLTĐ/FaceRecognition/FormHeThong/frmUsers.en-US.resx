@@ -127,7 +127,7 @@
     <value>Login</value>
   </data>
   <data name="Level.HeaderText" xml:space="preserve">
-    <value>User group</value>
+    <value>Role</value>
   </data>
   <data name="Description.HeaderText" xml:space="preserve">
     <value>Description</value>
@@ -220,20 +220,20 @@
   <data name="btnThemUser.Text" xml:space="preserve">
     <value>Add</value>
   </data>
-  <data name="btnXoaNhomUser.Text" xml:space="preserve">
-    <value>Delete group</value>
+  <data name="btnXoaRole.Text" xml:space="preserve">
+    <value>Delete role</value>
   </data>
-  <data name="btnSuaNhomUser.Text" xml:space="preserve">
-    <value>Edit group</value>
+  <data name="btnSuaRole.Text" xml:space="preserve">
+    <value>Edit role</value>
   </data>
-  <data name="btnThemNhomUser.Text" xml:space="preserve">
-    <value>Add group</value>
+  <data name="btnThemRole.Text" xml:space="preserve">
+    <value>Add role</value>
   </data>
   <data name="dataGridViewTextBoxColumn1.HeaderText" xml:space="preserve">
     <value>No</value>
   </data>
-  <data name="TenNhomUser.HeaderText" xml:space="preserve">
-    <value>User group</value>
+  <data name="RoleName.HeaderText" xml:space="preserve">
+    <value>Role</value>
   </data>
   <data name="dataGridViewTextBoxColumn5.HeaderText" xml:space="preserve">
     <value>Description</value>
@@ -245,7 +245,7 @@
     <value>126, 16</value>
   </data>
   <data name="label1.Text" xml:space="preserve">
-    <value>USER GROUP LIST</value>
+    <value>ROLE LIST</value>
   </data>
   <data name="lblTieuDe.Text" xml:space="preserve">
     <value> USERS</value>

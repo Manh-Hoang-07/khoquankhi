@@ -35,12 +35,14 @@ namespace STM_KhaiThac_AnNinh
                 {
                     if (File.Exists(objectBS.PathImagePhuongTien))
                     {
-                        pictureBoxFaceImage.Load(objectBS.PathImagePhuongTien);
+                        pictureBoxFaceImage.WaitOnLoad = false;
+                        pictureBoxFaceImage.LoadAsync(objectBS.PathImagePhuongTien);
 
                     }
                     else if (File.Exists(objectBS.PathImageAIObj))
                     {
-                        pictureBoxFaceImage.Load(objectBS.PathImageAIObj);
+                        pictureBoxFaceImage.WaitOnLoad = false;
+                        pictureBoxFaceImage.LoadAsync(objectBS.PathImageAIObj);
                     }
                 }
 

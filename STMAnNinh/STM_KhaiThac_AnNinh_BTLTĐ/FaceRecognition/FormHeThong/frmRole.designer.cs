@@ -1,6 +1,6 @@
 ﻿namespace STM_KhaiThac_AnNinh
 {
-    partial class frmNhomUser
+    partial class frmRole
     {
         /// <summary>
         /// Required designer variable.
@@ -28,9 +28,9 @@
         /// </summary>
         private void InitializeComponent()
         {
-            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(frmNhomUser));
+            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(frmRole));
             this.label1 = new System.Windows.Forms.Label();
-            this.txtTenNhom = new System.Windows.Forms.TextBox();
+            this.txtRoleName = new System.Windows.Forms.TextBox();
             this.txtDescription = new System.Windows.Forms.TextBox();
             this.label5 = new System.Windows.Forms.Label();
             this.btnCancel = new System.Windows.Forms.Button();
@@ -67,12 +67,12 @@
             resources.ApplyResources(this.label1, "label1");
             this.label1.Name = "label1";
             // 
-            // txtTenNhom
+            // txtRoleName
             // 
-            resources.ApplyResources(this.txtTenNhom, "txtTenNhom");
-            this.txtTenNhom.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.txtTenNhom.Name = "txtTenNhom";
-            this.txtTenNhom.TextChanged += new System.EventHandler(this.txtName_TextChanged);
+            resources.ApplyResources(this.txtRoleName, "txtRoleName");
+            this.txtRoleName.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.txtRoleName.Name = "txtRoleName";
+            this.txtRoleName.TextChanged += new System.EventHandler(this.txtName_TextChanged);
             // 
             // txtDescription
             // 
@@ -260,7 +260,7 @@
             this.checkBox1.Name = "checkBox1";
             this.checkBox1.UseVisualStyleBackColor = true;
             // 
-            // frmNhomUser
+            // frmRole
             // 
             resources.ApplyResources(this, "$this");
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
@@ -272,12 +272,12 @@
             this.Controls.Add(this.btnOK);
             this.Controls.Add(this.label5);
             this.Controls.Add(this.txtDescription);
-            this.Controls.Add(this.txtTenNhom);
+            this.Controls.Add(this.txtRoleName);
             this.Controls.Add(this.label1);
             this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedDialog;
             this.MaximizeBox = false;
             this.MinimizeBox = false;
-            this.Name = "frmNhomUser";
+            this.Name = "frmRole";
             this.ShowInTaskbar = false;
             this.Load += new System.EventHandler(this.frmUser_Load);
             this.panel1.ResumeLayout(false);
@@ -290,7 +290,7 @@
         #endregion
 
         private System.Windows.Forms.Label label1;
-        private System.Windows.Forms.TextBox txtTenNhom;
+        private System.Windows.Forms.TextBox txtRoleName;
         private System.Windows.Forms.TextBox txtDescription;
         private System.Windows.Forms.Label label5;
         private System.Windows.Forms.Button btnOK;

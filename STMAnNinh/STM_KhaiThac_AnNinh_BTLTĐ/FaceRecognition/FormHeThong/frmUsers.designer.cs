@@ -40,18 +40,18 @@
             this.btnXoaUser = new System.Windows.Forms.Button();
             this.btnSuaUser = new System.Windows.Forms.Button();
             this.btnThemUser = new System.Windows.Forms.Button();
-            this.btnXoaNhomUser = new System.Windows.Forms.Button();
-            this.btnSuaNhomUser = new System.Windows.Forms.Button();
-            this.btnThemNhomUser = new System.Windows.Forms.Button();
-            this.dataGridViewNhomUser = new System.Windows.Forms.DataGridView();
+            this.btnXoaRole = new System.Windows.Forms.Button();
+            this.btnSuaRole = new System.Windows.Forms.Button();
+            this.btnThemRole = new System.Windows.Forms.Button();
+            this.dataGridViewRole = new System.Windows.Forms.DataGridView();
             this.dataGridViewTextBoxColumn1 = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.TenNhomUser = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.RoleName = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.dataGridViewTextBoxColumn5 = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.label1 = new System.Windows.Forms.Label();
             this.lblTieuDe = new System.Windows.Forms.Label();
             this.panel1 = new System.Windows.Forms.Panel();
             ((System.ComponentModel.ISupportInitialize)(this.dataGridViewUser)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.dataGridViewNhomUser)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.dataGridViewRole)).BeginInit();
             this.panel1.SuspendLayout();
             this.SuspendLayout();
             // 
@@ -146,45 +146,45 @@
             this.btnThemUser.UseVisualStyleBackColor = true;
             this.btnThemUser.Click += new System.EventHandler(this.btnThemUser_Click);
             // 
-            // btnXoaNhomUser
+            // btnXoaRole
             // 
-            resources.ApplyResources(this.btnXoaNhomUser, "btnXoaNhomUser");
-            this.btnXoaNhomUser.Name = "btnXoaNhomUser";
-            this.btnXoaNhomUser.UseVisualStyleBackColor = true;
-            this.btnXoaNhomUser.Click += new System.EventHandler(this.btnXoaNhomUser_Click);
+            resources.ApplyResources(this.btnXoaRole, "btnXoaRole");
+            this.btnXoaRole.Name = "btnXoaRole";
+            this.btnXoaRole.UseVisualStyleBackColor = true;
+            this.btnXoaRole.Click += new System.EventHandler(this.btnXoaRole_Click);
             // 
-            // btnSuaNhomUser
+            // btnSuaRole
             // 
-            resources.ApplyResources(this.btnSuaNhomUser, "btnSuaNhomUser");
-            this.btnSuaNhomUser.Name = "btnSuaNhomUser";
-            this.btnSuaNhomUser.UseVisualStyleBackColor = true;
-            this.btnSuaNhomUser.Click += new System.EventHandler(this.btnSuaNhomUser_Click);
+            resources.ApplyResources(this.btnSuaRole, "btnSuaRole");
+            this.btnSuaRole.Name = "btnSuaRole";
+            this.btnSuaRole.UseVisualStyleBackColor = true;
+            this.btnSuaRole.Click += new System.EventHandler(this.btnSuaRole_Click);
             // 
-            // btnThemNhomUser
+            // btnThemRole
             // 
-            resources.ApplyResources(this.btnThemNhomUser, "btnThemNhomUser");
-            this.btnThemNhomUser.Name = "btnThemNhomUser";
-            this.btnThemNhomUser.UseVisualStyleBackColor = true;
-            this.btnThemNhomUser.Click += new System.EventHandler(this.btnThemNhomUser_Click);
+            resources.ApplyResources(this.btnThemRole, "btnThemRole");
+            this.btnThemRole.Name = "btnThemRole";
+            this.btnThemRole.UseVisualStyleBackColor = true;
+            this.btnThemRole.Click += new System.EventHandler(this.btnThemRole_Click);
             // 
-            // dataGridViewNhomUser
+            // dataGridViewRole
             // 
-            resources.ApplyResources(this.dataGridViewNhomUser, "dataGridViewNhomUser");
-            this.dataGridViewNhomUser.AllowUserToAddRows = false;
-            this.dataGridViewNhomUser.AllowUserToDeleteRows = false;
-            this.dataGridViewNhomUser.AllowUserToResizeRows = false;
-            this.dataGridViewNhomUser.BackgroundColor = System.Drawing.Color.White;
-            this.dataGridViewNhomUser.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.DisableResizing;
-            this.dataGridViewNhomUser.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] {
+            resources.ApplyResources(this.dataGridViewRole, "dataGridViewRole");
+            this.dataGridViewRole.AllowUserToAddRows = false;
+            this.dataGridViewRole.AllowUserToDeleteRows = false;
+            this.dataGridViewRole.AllowUserToResizeRows = false;
+            this.dataGridViewRole.BackgroundColor = System.Drawing.Color.White;
+            this.dataGridViewRole.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.DisableResizing;
+            this.dataGridViewRole.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] {
             this.dataGridViewTextBoxColumn1,
-            this.TenNhomUser,
+            this.RoleName,
             this.dataGridViewTextBoxColumn5});
-            this.dataGridViewNhomUser.MultiSelect = false;
-            this.dataGridViewNhomUser.Name = "dataGridViewNhomUser";
-            this.dataGridViewNhomUser.ReadOnly = true;
-            this.dataGridViewNhomUser.RowHeadersVisible = false;
-            this.dataGridViewNhomUser.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
-            this.dataGridViewNhomUser.CellClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dataGridViewNhomUser_CellClick);
+            this.dataGridViewRole.MultiSelect = false;
+            this.dataGridViewRole.Name = "dataGridViewRole";
+            this.dataGridViewRole.ReadOnly = true;
+            this.dataGridViewRole.RowHeadersVisible = false;
+            this.dataGridViewRole.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
+            this.dataGridViewRole.CellClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dataGridViewRole_CellClick);
             // 
             // dataGridViewTextBoxColumn1
             // 
@@ -193,12 +193,12 @@
             this.dataGridViewTextBoxColumn1.ReadOnly = true;
             this.dataGridViewTextBoxColumn1.SortMode = System.Windows.Forms.DataGridViewColumnSortMode.NotSortable;
             // 
-            // TenNhomUser
+            // RoleName
             // 
-            resources.ApplyResources(this.TenNhomUser, "TenNhomUser");
-            this.TenNhomUser.Name = "TenNhomUser";
-            this.TenNhomUser.ReadOnly = true;
-            this.TenNhomUser.SortMode = System.Windows.Forms.DataGridViewColumnSortMode.NotSortable;
+            resources.ApplyResources(this.RoleName, "RoleName");
+            this.RoleName.Name = "RoleName";
+            this.RoleName.ReadOnly = true;
+            this.RoleName.SortMode = System.Windows.Forms.DataGridViewColumnSortMode.NotSortable;
             // 
             // dataGridViewTextBoxColumn5
             // 
@@ -230,12 +230,12 @@
             this.panel1.Controls.Add(this.btnSuaUser);
             this.panel1.Controls.Add(this.dataGridViewUser);
             this.panel1.Controls.Add(this.btnXoaUser);
-            this.panel1.Controls.Add(this.dataGridViewNhomUser);
-            this.panel1.Controls.Add(this.btnXoaNhomUser);
-            this.panel1.Controls.Add(this.btnThemNhomUser);
+            this.panel1.Controls.Add(this.dataGridViewRole);
+            this.panel1.Controls.Add(this.btnXoaRole);
+            this.panel1.Controls.Add(this.btnThemRole);
             this.panel1.Controls.Add(this.btnClose);
             this.panel1.Controls.Add(this.label4);
-            this.panel1.Controls.Add(this.btnSuaNhomUser);
+            this.panel1.Controls.Add(this.btnSuaRole);
             this.panel1.Name = "panel1";
             // 
             // frmUsers
@@ -249,7 +249,7 @@
             this.Name = "frmUsers";
             this.Load += new System.EventHandler(this.frmUsers_Load);
             ((System.ComponentModel.ISupportInitialize)(this.dataGridViewUser)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.dataGridViewNhomUser)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.dataGridViewRole)).EndInit();
             this.panel1.ResumeLayout(false);
             this.panel1.PerformLayout();
             this.ResumeLayout(false);
@@ -264,10 +264,10 @@
         private System.Windows.Forms.Button btnXoaUser;
         private System.Windows.Forms.Button btnClose;
         private System.Windows.Forms.Label label4;
-        private System.Windows.Forms.Button btnXoaNhomUser;
-        private System.Windows.Forms.Button btnSuaNhomUser;
-        private System.Windows.Forms.Button btnThemNhomUser;
-        private System.Windows.Forms.DataGridView dataGridViewNhomUser;
+        private System.Windows.Forms.Button btnXoaRole;
+        private System.Windows.Forms.Button btnSuaRole;
+        private System.Windows.Forms.Button btnThemRole;
+        private System.Windows.Forms.DataGridView dataGridViewRole;
         private System.Windows.Forms.Label label1;
         private System.Windows.Forms.Label lblTieuDe;
         private System.Windows.Forms.Panel panel1;
@@ -277,7 +277,7 @@
         private System.Windows.Forms.DataGridViewTextBoxColumn Level;
         private System.Windows.Forms.DataGridViewTextBoxColumn Description;
         private System.Windows.Forms.DataGridViewTextBoxColumn dataGridViewTextBoxColumn1;
-        private System.Windows.Forms.DataGridViewTextBoxColumn TenNhomUser;
+        private System.Windows.Forms.DataGridViewTextBoxColumn RoleName;
         private System.Windows.Forms.DataGridViewTextBoxColumn dataGridViewTextBoxColumn5;
     }
 }

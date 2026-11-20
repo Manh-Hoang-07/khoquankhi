@@ -96,7 +96,7 @@ namespace STM_KhaiThac_AnNinh
         {
             foreach (User user in InnerList)
             {
-                if (user.IdNhomUser == 0)
+                if (user.RoleId == 0)
                 {
                     return user;
                 }

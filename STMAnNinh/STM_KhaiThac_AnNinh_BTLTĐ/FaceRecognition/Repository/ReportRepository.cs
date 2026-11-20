@@ -6,25 +6,51 @@ using Pg;
 
 namespace STM_KhaiThac_AnNinh
 {
-    /// <summary>Tên bảng sự kiện PostgreSQL (bảng cha partition theo tháng theo event_time). Thay cho tên bảng ghép theo tháng "tblEventXxx_yyyy_MM".</summary>
+    /// <summary>
+    /// Loại sự kiện báo cáo. Khuôn mặt là bảng riêng tbl_face_events; mọi cảnh báo AI (đám đông, vùng cấm, khói lửa, đánh nhau, ngã, vũ khí, camera bị che)
+    /// nằm chung trong tbl_events, phân biệt bằng cột event_type (xem Source / TypeFilter). Giá trị hằng là khóa nội bộ (cũng là khóa của LegacyColumns), không phải tên bảng.
+    /// </summary>
     public static class EventTables
     {
         public const string Face = "tbl_face_events";
-        public const string Crowd = "tbl_crowd_events";
-        public const string RestrictedArea = "tbl_restricted_area_events";
-        public const string FireSmoke = "tbl_fire_smoke_events";
-        public const string Fight = "tbl_fight_events";
-        public const string Fall = "tbl_fall_events";
+        public const string Crowd = "ai_crowd";
+        public const string RestrictedArea = "ai_restricted_area";
+        public const string FireSmoke = "ai_fire_smoke";
+        public const string Fight = "ai_fight";
+        public const string Fall = "ai_fall";
+        public const string Weapon = "ai_weapon";
+        public const string CameraTamper = "ai_camera_tamper";
 
-        static readonly HashSet<string> known = new HashSet<string> { Face, Crowd, RestrictedArea, FireSmoke, Fight, Fall };
+        /// <summary>Bảng cảnh báo AI gộp (cha partition tháng theo event_time).</summary>
+        public const string AiEvents = "tbl_events";
 
-        /// <summary>true nếu là tên bảng sự kiện hợp lệ (danh sách cố định, dùng để chặn tên bảng tùy ý đi vào SQL).</summary>
-        public static bool IsKnown(string table) { return table != null && known.Contains(table); }
+        // khóa → mã loại (cột event_type, khớp tbl_event_types)
+        static readonly Dictionary<string, int> typeCodes = new Dictionary<string, int>
+        {
+            { FireSmoke, 1 }, { Crowd, 2 }, { RestrictedArea, 3 }, { Fight, 4 }, { Fall, 5 }, { Weapon, 6 }, { CameraTamper, 7 }
+        };
+
+        /// <summary>true nếu là loại sự kiện hợp lệ (danh sách cố định, dùng để chặn tên bảng tùy ý đi vào SQL).</summary>
+        public static bool IsKnown(string table) { return table != null && (table == Face || typeCodes.ContainsKey(table)); }
 
         public static string Check(string table)
         {
             if (!IsKnown(table)) throw new ArgumentException("Bảng sự kiện không hợp lệ: " + table);
             return table;
+        }
+
+        /// <summary>Bảng thật chứa loại này (tbl_face_events hoặc tbl_events).</summary>
+        public static string Source(string table)
+        {
+            Check(table);
+            return table == Face ? Face : AiEvents;
+        }
+
+        /// <summary>Điều kiện lọc loại cho cảnh báo AI (" and event_type = N"); khuôn mặt thì rỗng. Mã loại là hằng số, không đến từ người dùng.</summary>
+        public static string TypeFilter(string table)
+        {
+            Check(table);
+            return table == Face ? "" : " and event_type = " + typeCodes[table];
         }
 
         /// <summary>Bảng sự kiện cũ (tiền tố tblEventXxx_) → bảng mới. Truyền chuỗi bất kỳ bắt đầu bằng tiền tố cũ, ví dụ "tblEventDamDong_2026_11".</summary>
@@ -36,6 +62,8 @@ namespace STM_KhaiThac_AnNinh
             if (n.StartsWith("tbleventkhoichay")) return FireSmoke;
             if (n.StartsWith("tbleventdanhnhau")) return Fight;
             if (n.StartsWith("tbleventnga")) return Fall;
+            if (n.StartsWith("tbleventvukhi")) return Weapon;
+            if (n.StartsWith("tbleventcamche")) return CameraTamper;
             if (n.StartsWith("tblevent_") || n == "tblevent") return Face;
             if (IsKnown(legacyName)) return legacyName;
             throw new ArgumentException("Không có bảng PostgreSQL tương ứng với " + legacyName);
@@ -100,7 +128,7 @@ namespace STM_KhaiThac_AnNinh
             var p = new Dictionary<string, object> { { "from", from }, { "to", to } };
             string where = BuildWhere(table, conds, p);
             string select = cols == null ? LegacyColumns.SelectList(table) : string.Join(", ", cols.Select(c => LegacyColumns.Column(table, c) + " as \"" + c + "\""));
-            string sql = "select " + select + " from " + table + " where event_time >= @from and event_time <= @to" + where +
+            string sql = "select " + select + " from " + EventTables.Source(table) + " where event_time >= @from and event_time <= @to" + EventTables.TypeFilter(table) + where +
                          " order by event_time " + (desc ? "desc" : "asc") + ", id " + (desc ? "desc" : "asc") +
                          (limit.HasValue ? " limit " + limit.Value : "");
             return db.GetTable(sql, p);
@@ -112,9 +140,11 @@ namespace STM_KhaiThac_AnNinh
             EventTables.Check(table);
             var p = new Dictionary<string, object> { { "from", from }, { "to", to } };
             string where = BuildWhere(table, conds, p);
+            string src = EventTables.Source(table);
+            string type = EventTables.TypeFilter(table);
             string sql = withMatch
-                ? "select cast(event_time as date) as \"Ngay\", count(id) as \"SoLuong\", is_match_success as \"IsDoiChieuThanhCong\" from " + table + " where event_time >= @from and event_time <= @to" + where + " group by cast(event_time as date), is_match_success order by cast(event_time as date)"
-                : "select cast(event_time as date) as \"Ngay\", count(id) as \"SoLuong\" from " + table + " where event_time >= @from and event_time <= @to" + where + " group by cast(event_time as date) order by cast(event_time as date)";
+                ? "select cast(event_time as date) as \"Ngay\", count(id) as \"SoLuong\", is_match_success as \"IsDoiChieuThanhCong\" from " + src + " where event_time >= @from and event_time <= @to" + type + where + " group by cast(event_time as date), is_match_success order by cast(event_time as date)"
+                : "select cast(event_time as date) as \"Ngay\", count(id) as \"SoLuong\" from " + src + " where event_time >= @from and event_time <= @to" + type + where + " group by cast(event_time as date) order by cast(event_time as date)";
             return db.GetTable(sql, p);
         }
 
@@ -131,7 +161,7 @@ namespace STM_KhaiThac_AnNinh
                 p["t0"] = m; p["t1"] = m.AddMonths(1);
                 time = " and event_time >= @t0 and event_time < @t1";
             }
-            return db.GetTable("select " + select + " from " + table + " where id = @id" + time + " order by event_time desc limit 1", p);
+            return db.GetTable("select " + select + " from " + EventTables.Source(table) + " where id = @id" + EventTables.TypeFilter(table) + time + " order by event_time desc limit 1", p);
         }
 
         /// <summary>Một sự kiện theo tên file ảnh.</summary>
@@ -146,7 +176,7 @@ namespace STM_KhaiThac_AnNinh
                 p["t0"] = m; p["t1"] = m.AddMonths(1);
                 time = " and event_time >= @t0 and event_time < @t1";
             }
-            return db.GetTable("select " + LegacyColumns.SelectList(table) + " from " + table + " where image_file = @f" + time + " limit 1", p);
+            return db.GetTable("select " + LegacyColumns.SelectList(table) + " from " + EventTables.Source(table) + " where image_file = @f" + EventTables.TypeFilter(table) + time + " limit 1", p);
         }
 
         /// <summary>Số sự kiện của bảng trong khoảng thời gian (from/to null = tất cả).</summary>
@@ -157,7 +187,7 @@ namespace STM_KhaiThac_AnNinh
             string where = "";
             if (from.HasValue) { where += " and event_time >= @from"; p["from"] = from.Value; }
             if (to.HasValue) { where += " and event_time <= @to"; p["to"] = to.Value; }
-            return db.Scalar<long>("select count(*) from " + table + " where 1 = 1" + where, p);
+            return db.Scalar<long>("select count(*) from " + EventTables.Source(table) + " where 1 = 1" + EventTables.TypeFilter(table) + where, p);
         }
 
         /// <summary>Sửa cột của một sự kiện (tên cột cũ → giá trị). Trả true nếu có dòng được sửa.</summary>
@@ -169,6 +199,8 @@ namespace STM_KhaiThac_AnNinh
             int i = 0;
             foreach (var kv in setByOldColumn)
             {
+                if (table != EventTables.Face && LegacyColumns.IsExtra(table, kv.Key))
+                    throw new ArgumentException("Cột " + kv.Key + " nằm trong extra (jsonb), không sửa trực tiếp được.");
                 string name = "s" + (i++);
                 sets.Add(LegacyColumns.Column(table, kv.Key) + " = @" + name);
                 p[name] = kv.Value;
@@ -180,7 +212,7 @@ namespace STM_KhaiThac_AnNinh
                 p["t0"] = m; p["t1"] = m.AddMonths(1);
                 time = " and event_time >= @t0 and event_time < @t1";
             }
-            return db.Execute("update " + table + " set " + string.Join(", ", sets) + " where id = @id" + time, p) > 0;
+            return db.Execute("update " + EventTables.Source(table) + " set " + string.Join(", ", sets) + " where id = @id" + EventTables.TypeFilter(table) + time, p) > 0;
         }
 
         /// <summary>Các khuôn mặt cùng khung hình (cùng ListRec) quanh một sự kiện (id ± 30). Cột cũ: TenNhanVien, FaceRecX, FaceRecY, FaceRecHeight [, GioiTinh, Tuoi].</summary>

@@ -153,7 +153,7 @@
   <data name="label10.TabIndex" type="System.Int32, mscorlib">
     <value>40</value>
   </data>
-  <data name="&gt;&gt;txtTenNhom.ZOrder" xml:space="preserve">
+  <data name="&gt;&gt;txtRoleName.ZOrder" xml:space="preserve">
     <value>6</value>
   </data>
   <data name="chkBaoCaoWeb.FlatStyle" type="System.Windows.Forms.FlatStyle, System.Windows.Forms">
@@ -279,7 +279,7 @@
   <data name="btnCancel.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
     <value>NoControl</value>
   </data>
-  <data name="&gt;&gt;txtTenNhom.Type" xml:space="preserve">
+  <data name="&gt;&gt;txtRoleName.Type" xml:space="preserve">
     <value>System.Windows.Forms.TextBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="chkBaoCaoSuKienSua.AutoSize" type="System.Boolean, mscorlib">
@@ -364,7 +364,7 @@
     <value>panel1</value>
   </data>
   <data name="label1.Text" xml:space="preserve">
-    <value>Tên nhóm</value>
+    <value>Tên vai trò</value>
   </data>
   <data name="chkBaoCaoDoiChieuXoa.AutoSize" type="System.Boolean, mscorlib">
     <value>True</value>
@@ -408,7 +408,7 @@
   <data name="&gt;&gt;btnCancel.Name" xml:space="preserve">
     <value>btnCancel</value>
   </data>
-  <data name="txtTenNhom.TabIndex" type="System.Int32, mscorlib">
+  <data name="txtRoleName.TabIndex" type="System.Int32, mscorlib">
     <value>1</value>
   </data>
   <data name="chkBaoCaoWeb.Size" type="System.Drawing.Size, System.Drawing">
@@ -497,7 +497,7 @@
   <data name="&gt;&gt;chkBaoCaoDoiChieuXem.Type" xml:space="preserve">
     <value>System.Windows.Forms.CheckBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
-  <data name="txtTenNhom.MaxLength" type="System.Int32, mscorlib">
+  <data name="txtRoleName.MaxLength" type="System.Int32, mscorlib">
     <value>255</value>
   </data>
   <data name="chkBaoCaoDoiChieuXoa.TabIndex" type="System.Int32, mscorlib">
@@ -3287,7 +3287,7 @@
   <data name="&gt;&gt;chkBaoCaoWeb.Type" xml:space="preserve">
     <value>System.Windows.Forms.CheckBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
-  <data name="txtTenNhom.Margin" type="System.Windows.Forms.Padding, System.Windows.Forms">
+  <data name="txtRoleName.Margin" type="System.Windows.Forms.Padding, System.Windows.Forms">
     <value>4, 4, 4, 4</value>
   </data>
   <data name="&gt;&gt;chkBaoCaoSuKienXem.Name" xml:space="preserve">
@@ -3333,9 +3333,9 @@
     <value>True</value>
   </data>
   <data name="&gt;&gt;$this.Name" xml:space="preserve">
-    <value>frmNhomUser</value>
+    <value>frmRole</value>
   </data>
-  <data name="txtTenNhom.Location" type="System.Drawing.Point, System.Drawing">
+  <data name="txtRoleName.Location" type="System.Drawing.Point, System.Drawing">
     <value>92, 15</value>
   </data>
   <data name="chkBaoCaoAnhThumbnailSua.AutoSize" type="System.Boolean, mscorlib">
@@ -3348,7 +3348,7 @@
     <value>4, 4, 4, 4</value>
   </data>
   <data name="label2.Text" xml:space="preserve">
-    <value>Chọn phân quyền cho nhóm tài khoản</value>
+    <value>Chọn quyền cho vai trò</value>
   </data>
   <data name="chkBaoCaoSuKienXoa.TabIndex" type="System.Int32, mscorlib">
     <value>43</value>
@@ -3449,7 +3449,7 @@
   <data name="label10.Size" type="System.Drawing.Size, System.Drawing">
     <value>103, 16</value>
   </data>
-  <data name="&gt;&gt;txtTenNhom.Parent" xml:space="preserve">
+  <data name="&gt;&gt;txtRoleName.Parent" xml:space="preserve">
     <value>$this</value>
   </data>
   <data name="chkBaoCaoSuKienXem.Text" xml:space="preserve">
@@ -3641,7 +3641,7 @@
   <data name="chkCauHinhHeThong.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
     <value>NoControl</value>
   </data>
-  <data name="txtTenNhom.Size" type="System.Drawing.Size, System.Drawing">
+  <data name="txtRoleName.Size" type="System.Drawing.Size, System.Drawing">
     <value>390, 22</value>
   </data>
   <data name="&gt;&gt;chkQuanLyNguoiDung.Parent" xml:space="preserve">
@@ -3663,7 +3663,7 @@
     <value>System.Windows.Forms.CheckBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="$this.Text" xml:space="preserve">
-    <value>Nhóm người sử dụng</value>
+    <value>Vai trò</value>
   </data>
   <data name="chkQuanLyNhanVienThem.Size" type="System.Drawing.Size, System.Drawing">
     <value>58, 20</value>
@@ -3674,8 +3674,8 @@
   <data name="&gt;&gt;chkBaoCaoWeb.ZOrder" xml:space="preserve">
     <value>17</value>
   </data>
-  <data name="&gt;&gt;txtTenNhom.Name" xml:space="preserve">
-    <value>txtTenNhom</value>
+  <data name="&gt;&gt;txtRoleName.Name" xml:space="preserve">
+    <value>txtRoleName</value>
   </data>
   <data name="&gt;&gt;checkBox1.Type" xml:space="preserve">
     <value>System.Windows.Forms.CheckBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
