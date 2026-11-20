@@ -1,15 +1,13 @@
 var express     = require("express"),
-    passport    = require("passport"),
-    sql         = require("mssql"),
     fs          = require('fs'),
     moment      = require('moment'),
     diemGS      = require("../models/diemgs"),
-    User        = require("../models/user"),
-    cmd         = require('node-cmd')
+    db          = require("../db"),
+    events      = require("../db/events")
 
 var router      = express.Router();
 const middleware = require("../middleware");
-const { isLoggedIn, isLoggedInBegin } = middleware;
+const { isLoggedIn } = middleware;
 const axios = require('axios').default;
 const uid = require('uid2');
 var MobileDetect = require('mobile-detect');
@@ -21,56 +19,38 @@ var configFile = JSON.parse(fs.readFileSync('config.json', 'utf8'));
 const a = (0.9*100 - 0.45*100) / (99 - 1);
 const b = 0.45 * 100 - 1 * a;
 
-//bao cao tốc độ khi gõ trên trinh duyệt http://baocao/dendo
-router.get("/khuonmat", isLoggedIn, function (req, res) {
+//bao cao khuon mat khi go tren trinh duyet http://baocao/khuonmat
+router.get("/khuonmat", isLoggedIn, async function (req, res) {
+    var reqbody = {
+        datefrom: moment().format("YYYY-MM-DD"),
+        dateto: moment().format("YYYY-MM-DD"),
+        timefrom: "00:00:00",
+        timeto: "23:59:59",
+        lblThongTin: "Dữ liệu khuôn mặt ngày " + moment().format("DD/MM/YYYY"),
+        sldiemgiamsat: "",
+        slhienthi: "",
+        txtIDDoiTuongKM: "",
+        txtDacTinhKM: "",
+        chkTimKMTheoAnh: "0",
+        fileAnhKMTimKiem: "",
+        rangenguongfacesearch: '5',
+        loaitimkiem: 0
+    }
     try
     {
-        // console.log(req.query);
-        // console.log(req.body.chkTimKMTheoAnh);
-        var reqbody = {
-            datefrom: moment().format("YYYY-MM-DD"),
-            dateto: moment().format("YYYY-MM-DD"),
-            timefrom: "00:00:00",
-            timeto: "23:59:59",
-            lblThongTin: "Dữ liệu khuôn mặt ngày " + moment().format("DD/MM/YYYY"),
-            sldiemgiamsat: "",
-            slhienthi: "",
-            txtIDDoiTuongKM: "",
-            txtDacTinhKM: "",
-            chkTimKMTheoAnh: "0",
-            fileAnhKMTimKiem: "",
-            rangenguongfacesearch: '5',
-            loaitimkiem: 0
-        }
-
-        // //kich vao dau tien
-        // if (req.query.biensomoi == undefined)
-        // {
-            var bangdb = "tblEvent_" + moment().format("YYYY_MM");  //tblEvent_2016_06
-            var dateFrom = moment({hour: 0}).format("YYYY-MM-DD HH:mm:ss");
-            var dateTo = moment({hour: 23, minute: 59, seconds: 59}).format("YYYY-MM-DD HH:mm:ss");
-            // var commandstring_MaxID = "select Max(ID) as MaxID from " + bangdb + " where EventDateTime >= '" + dateFrom + "' and EventDateTime <= '" + dateTo + "'";
-            // var maxidEvent = GetMaxIDEvent(commandstring_MaxID);
-            // console.log(maxidEvent);
-            //var commandstring = "select top(" + configFile.pageSizeKM + ") * from " + bangdb + " where EventDateTime >= '" + dateFrom + "' and EventDateTime <= '" + dateTo + "' order by id desc";
-            var commandstring = "select ID from " + bangdb + " where EventDateTime >= '" + dateFrom + "' and EventDateTime <= '" + dateTo + "' order by id desc";
-            var bangdbs = [];
-            bangdbs.push({
-                bangdb: bangdb
-            });
-            var commandstring_DSDoiTuong = "select * from tblNhanVien order by HoTen";
-            baocaokhuonmatTimKiem(req, res, commandstring_DSDoiTuong + ";" + commandstring, reqbody, bangdbs);
-        // }
+        var dateFrom = moment({hour: 0}).format("YYYY-MM-DD HH:mm:ss");
+        var dateTo = moment({hour: 23, minute: 59, seconds: 59}).format("YYYY-MM-DD HH:mm:ss");
+        await baocaokhuonmatTimKiem(req, res, dateFrom, dateTo, {}, 1, reqbody);
     }
     catch (err) {
         console.log(err);
+        renderEmptyKhuonMat(req, res, reqbody, []);
     }
 });
 
 function CheckIpNoiMang(remoteIPAddress){
   try {
     var isNoiMang = true;
-     //var kiemtraIPstring = req.connection.remoteAddress;
      // một số trương hợp có firewall nên remoteIpAddress không phải là public ip mà địa chỉ của router: 192.168.1.1
      if (remoteIPAddress != '::1' && remoteIPAddress.length > 14)
      {
@@ -91,236 +71,116 @@ function CheckIpNoiMang(remoteIPAddress){
   }
 }
 
-function baocaokhuonmatTimKiem(req, res, commandString, reqbody, bangdbs)
+function viewName(req)
 {
-    try{
-      md = new MobileDetect(req.headers['user-agent']);
-      var tenGiaoDienHienThi = "khuonmat"
-      if (md.mobile() == null)
-        tenGiaoDienHienThi = "khuonmat"
-      else {
-        tenGiaoDienHienThi = "khuonmatmobile"
-      }
-      const isIPNoiMang = CheckIpNoiMang(req.socket.remoteAddress);
-        console.log(commandString);
-        const pool = new sql.ConnectionPool(configFile.configDBAN, err => {
-            if (err) {
-                console.log(err);
-            } else {
-                pool.request() // or: new sql.Request(pool1)
-                .query(commandString, (err, recordset) => {
-                    if (err) {
-                        console.log(err);
-                    } else {
-                        if (recordset != null && recordset.recordsets.length > 0)
-                        {
-                            var totalViPhams = 0,
-                                pageSize = configFile.pageSizeKM,
-                                pageCount = 0,
-                                currentPage = 1,
-                                lastIDEvent = -1,
-                                totalViPhams = 0,
-                                viphams = [],
-                                dsdoituongs = [],
-                                viphamsArrays = [],
-                                viphamsList = [],
-                                viphamHienThis = []
+    var md = new MobileDetect(req.headers['user-agent']);
+    return (md.mobile() == null) ? "khuonmat" : "khuonmatmobile";
+}
 
-                            for (var j = 1; j < recordset.recordsets.length; j++) {
-                                  //set default variables
-                                  var datas = recordset.recordsets[j];
+function viewData(req, extra)
+{
+    var base = {
+        diemGSs: diemGS.GetListDiemGS_all(),
+        isIPNoiMang: CheckIpNoiMang(req.socket.remoteAddress),
+        ipKhuonMat: configFile.ipKhuonMat,
+        ipAnNinh: configFile.ipAnNinh,
+        ipDenDo: configFile.ipDenDo,
+        ipBienSo: configFile.ipBienSo
+    };
+    for (var k in extra) base[k] = extra[k];
+    return base;
+}
 
-                                  totalViPhams += datas.length;
-                                  //genreate list of viphams
-                                  for (var i = 0; i < datas.length; i++) {
-                                      viphams.push({
-                                          ID: datas[i].ID,
-                                          bangdb: bangdbs[j-1].bangdb
-                                      });
-                                  }
-                              }
-
-                            var data_DoiTuongs = recordset.recordsets[0];
-                            for (var i = 0; i < data_DoiTuongs.length; i++) {
-                                dsdoituongs.push({
-                                    stt: i+1,
-                                    id: data_DoiTuongs[i].ID,
-                                    HoTen: data_DoiTuongs[i].HoTen,
-                                    FileAnhKhuonMatChinh: data_DoiTuongs[i].FileAnhKhuonMatChinh,
-                                    NamSinh: data_DoiTuongs[i].NamSinh,
-                                    BietDanh: data_DoiTuongs[i].BietDanh,
-                                    VuViec: data_DoiTuongs[i].VuViec,
-                                    DonViCanCanhBao: data_DoiTuongs[i].DonViCanCanhBao
-                                });
-                            }
-
-                            pageCount = parseInt(totalViPhams/pageSize);
-                            if (pageCount*pageSize < totalViPhams) {
-                                    pageCount = pageCount+1;
-                                }
-
-                            //split list into groups
-                            while (viphams.length > 0) {
-                                viphamsArrays.push(viphams.splice(0, pageSize));
-                            }
-
-                            if (typeof req.body.page !== 'undefined') {
-                                currentPage = +req.body.page;
-                            }
-
-                            //show list of viphams from group
-                            viphamsList = viphamsArrays[+currentPage - 1];
-
-                            var commandTimKiem = '';
-                            if(viphamsList != undefined && viphamsList.length > 0)
-                            {
-                              for (var i = 0; i < viphamsList.length; i++) {
-                                var id = viphamsList[i].ID;
-                                var bangdb = viphamsList[i].bangdb;
-                                var command_sql = "select * from " + bangdb + " where ID = " + id;
-                                if(commandTimKiem == "")
-                                    commandTimKiem = command_sql;
-                                else
-                                    commandTimKiem += command_sql;
-                              }
-
-                              const pool = new sql.ConnectionPool(configFile.configDBAN, err => {
-                                  if (err) {
-                                      console.log(err);
-                                  } else {
-                                      pool.request() // or: new sql.Request(pool1)
-                                      .query(commandTimKiem, (err, recordset) => {
-                                          if (err) {
-                                              console.log(err);
-                                          } else {
-                                              if (recordset != null && recordset.recordsets.length > 0)
-                                              {
-                                                for (var j = 0; j < recordset.recordsets.length; j++) {
-                                                      //set default variables
-                                                      // var datas = recordset.recordsets[j];
-                                                      var datas2 = recordset.recordsets[j];
-                                                       var ipMayXuLy = datas2[0].IPMayXuLy
-                                                       var tencam = datas2[0].TenCam
-                                                       if (md.mobile() == null){
-                                                         if (tencam.length < 14) {
-                                                           while (tencam.length < 14) {
-                                                             tencam = tencam + '_'
-                                                           }
-                                                         }
-                                                         else if(tencam.length > 22)
-                                                        {
-                                                          tencam = tencam.substr(0, 22)
-                                                        }
-                                                       }
-
-                                                      viphamHienThis.push({
-                                                          ID: datas2[0].ID,
-                                                          EventDateTime: moment(datas2[0].EventDateTime).utc().format('DD/MM/YYYY HH:mm:ss'),
-                                                          EventDateTimeRec: moment(datas2[0].EventDateTime).utc().format('YYYY-MM-DD HH:mm:ss'),
-                                                          //EventDateTime: dendos[i].EventDateTime,
-                                                          PlateNumber: datas2[0].TenNhanVien,
-                                                          IsDoiChieuThanhCong: datas2[0].IsDoiChieuThanhCong,
-                                                          IsFaceSearch: 0,
-                                                          // Speed: dendos[i].Speed,
-                                                          // SpeedLimit: dendos[i].SpeedLimit,
-                                                          // SpeedOver: dendos[i].SpeedOver,
-                                                          // VehicleImagePath: datas[i].VehicleImagePath.substring(12),
-                                                          // PanoramaImagePath: datas[i].PanoramaImagePath.substring(12),
-                                                          // RecordingPath: datas[i].RecodingPath.substring(12),
-                                                          VehicleImagePath: GetLinkAnh(datas2[0].FileAnhGoc, ipMayXuLy, isIPNoiMang),
-                                                          PanoramaImagePath: GetLinkAnh(datas2[0].FileAnh, ipMayXuLy, isIPNoiMang),
-                                                          KhuonMatPath: GetLinkAnh(datas2[0].FileAnh + "KM.jpg", ipMayXuLy, isIPNoiMang),
-                                                          RecordingPath: '',
-                                                          TenCam: tencam,
-                                                          LaneLocation: datas2[0].LaneLocation,
-                                                          DiemGiamSat: diemGS.GetThongTinDiemGS_all(1, 1),
-                                                          Tenbangsql: bangdb,
-                                                          DiemDoiChieu: ""
-                                                      });
-
-                                                  }
-                                                  reqbody.lblThongTin = totalViPhams.toLocaleString("en-US") + " sự kiện; " + reqbody.lblThongTin;
-                                                  res.render(tenGiaoDienHienThi, {
-                                                     khuonmats: viphamHienThis,
-                                                     pageSize: pageSize,
-                                                     totalViPhams: totalViPhams,
-                                                     pageCount: pageCount,
-                                                     currentPage: currentPage,
-                                                     currentUser: req.user,
-                                                     diemGSs: diemGS.GetListDiemGS_all(),
-                                                     reqbody: reqbody,
-                                                     dsdoituongs: dsdoituongs,
-                                                     isIPNoiMang: isIPNoiMang,
-                                                     ipKhuonMat: configFile.ipKhuonMat,
-                                                     ipAnNinh: configFile.ipAnNinh,
-                                                     ipDenDo: configFile.ipDenDo,
-                                                     ipBienSo: configFile.ipBienSo
-                                                  });
-                                              }
-                                          }
-
-                                      }
-                                      );
-                                  }
-                              })
-                            }
-                            else {
-                              res.render(tenGiaoDienHienThi, {
-                                  khuonmats: null,
-                                  pageSize: 0,
-                                  totalViPhams: 0,
-                                  pageCount: 0,
-                                  currentPage: 0,
-                                  diemGSs: diemGS.GetListDiemGS_all(),
-                                  reqbody: reqbody,
-                                  dsdoituongs: dsdoituongs,
-                                  isIPNoiMang: isIPNoiMang,
-                                  ipKhuonMat: configFile.ipKhuonMat,
-                                  ipAnNinh: configFile.ipAnNinh,
-                                  ipDenDo: configFile.ipDenDo,
-                                  ipBienSo: configFile.ipBienSo
-                                  });
-                            }
-                        }
-                        else
-                        {
-                            res.render(tenGiaoDienHienThi, {
-                                khuonmats: null,
-                                pageSize: 0,
-                                totalViPhams: 0,
-                                pageCount: 0,
-                                currentPage: 0,
-                                diemGSs: diemGS.GetListDiemGS_all(),
-                                reqbody: reqbody,
-                                dsdoituongs: dsdoituongs,
-                                isIPNoiMang: isIPNoiMang,
-                                ipKhuonMat: configFile.ipKhuonMat,
-                                ipAnNinh: configFile.ipAnNinh,
-                                ipDenDo: configFile.ipDenDo,
-                                ipBienSo: configFile.ipBienSo
-                                });
-                        }
-                    }
-
-                }
-                );
-            }
-        })
-
-        sql.close();
-
-
-    }
-    catch (err) {
-        console.log(err);
+function renderEmptyKhuonMat(req, res, reqbody, dsdoituongs)
+{
+    try {
+        if (res.headersSent) return;
+        res.render(viewName(req), viewData(req, {
+            khuonmats: null,
+            pageSize: 0,
+            totalViPhams: 0,
+            pageCount: 0,
+            currentPage: 0,
+            reqbody: reqbody,
+            dsdoituongs: dsdoituongs
+        }));
+    } catch (e) {
+        console.log(e);
+        try { if (!res.headersSent) res.status(500).send("Lỗi tải dữ liệu"); } catch (e2) {}
     }
 }
+
+// from/to: 'YYYY-MM-DD HH:mm:ss'; opts: { cameraId, match, traits, employeeRef }
+async function baocaokhuonmatTimKiem(req, res, from, to, opts, page, reqbody)
+{
+    var isMobile = new MobileDetect(req.headers['user-agent']).mobile() != null;
+    const isIPNoiMang = CheckIpNoiMang(req.socket.remoteAddress);
+    var pageSize = configFile.pageSizeKM;
+
+    var dsdoituongs = await diemGS.GetListDoiTuongs();
+    var result = await events.searchFace(from, to, opts, page, pageSize);
+    var totalViPhams = result.total;
+    var pageCount = Math.ceil(totalViPhams / pageSize);
+    var currentPage = (+page > 0) ? +page : 1;
+
+    if (result.rows.length == 0) {
+        renderEmptyKhuonMat(req, res, reqbody, dsdoituongs);
+        return;
+    }
+
+    var viphamHienThis = [];
+    for (var i = 0; i < result.rows.length; i++) {
+        var r = result.rows[i];
+        var ipMayXuLy = r.IPMayXuLy;
+        var tencam = r.TenCam == null ? "" : r.TenCam;
+        if (!isMobile) {
+            if (tencam.length < 14) {
+                while (tencam.length < 14) {
+                    tencam = tencam + '_'
+                }
+            }
+            else if (tencam.length > 22)
+            {
+                tencam = tencam.substr(0, 22)
+            }
+        }
+        viphamHienThis.push({
+            ID: r.ID,
+            EventDateTime: db.formatTime(r.EventDateTime, 'DD/MM/YYYY HH:mm:ss'),
+            EventDateTimeRec: db.formatTime(r.EventDateTime, 'YYYY-MM-DD HH:mm:ss'),
+            PlateNumber: r.TenNhanVien,
+            IsDoiChieuThanhCong: r.IsDoiChieuThanhCong === true,
+            IsFaceSearch: 0,
+            VehicleImagePath: GetLinkAnh(r.FileAnhGoc, ipMayXuLy, isIPNoiMang),
+            PanoramaImagePath: GetLinkAnh(r.FileAnh, ipMayXuLy, isIPNoiMang),
+            KhuonMatPath: GetLinkAnh(r.FileAnh + "KM.jpg", ipMayXuLy, isIPNoiMang),
+            RecordingPath: '',
+            TenCam: tencam,
+            LaneLocation: r.LaneLocation,
+            DiemGiamSat: diemGS.GetThongTinDiemGS_all(1, 1),
+            // giá trị này trình duyệt gửi lại: mã loại (khuonmat), không phải tên bảng
+            Tenbangsql: "khuonmat",
+            DiemDoiChieu: ""
+        });
+    }
+    reqbody.lblThongTin = totalViPhams.toLocaleString("en-US") + " sự kiện; " + reqbody.lblThongTin;
+    res.render(viewName(req), viewData(req, {
+        khuonmats: viphamHienThis,
+        pageSize: pageSize,
+        totalViPhams: totalViPhams,
+        pageCount: pageCount,
+        currentPage: currentPage,
+        currentUser: req.user,
+        reqbody: reqbody,
+        dsdoituongs: dsdoituongs
+    }));
+}
+
 function GetLinkAnh(path, ipMayXuLy, isIPNoiMang)
 {
   try {
     var path1 = path.substring(13);
     var path2 = path.substring(15);
-    // console.log(isCharNumber(path1[0]));
     if (isCharNumber(path1[0]))
         path2 = path1;
 
@@ -349,221 +209,85 @@ function isCharNumber(c) {
   return c >= '0' && c <= '9';
 }
 
-router.post("/khuonmat", function(req, res){
+// (giữ nguyên như bản cũ: POST không yêu cầu đăng nhập; xem mục rủi ro trong kế hoạch)
+router.post("/khuonmat", async function(req, res){
+    var reqbody = {
+        datefrom: moment().format("YYYY-MM-DD"),
+        dateto: moment().format("YYYY-MM-DD"),
+        timefrom: "00:00:00",
+        timeto: "23:59:59",
+        lblThongTin: "Dữ liệu khuôn mặt ngày " + moment().format("DD/MM/YYYY"),
+        sldiemgiamsat: "",
+        slhienthi: "",
+        txtIDDoiTuongKM: "",
+        txtDacTinhKM: "",
+        chkTimKMTheoAnh: "0",
+        fileAnhKMTimKiem: "",
+        rangenguongfacesearch: '5',
+        loaitimkiem: 0
+    }
     try{
-     //  console.log("req.query");
-     // console.log(req.query);
-     // console.log("req.body");
-     // console.log(req.body);
+        var datefrom = moment(req.body.datefrom + " " + req.body.timefrom).format("YYYY-MM-DD HH:mm:ss");
+        var dateto = moment(req.body.dateto + " " + req.body.timeto).format("YYYY-MM-DD HH:mm:ss");
 
-        var reqbody = {
-            datefrom: moment().format("YYYY-MM-DD"),
-            dateto: moment().format("YYYY-MM-DD"),
-            timefrom: "00:00:00",
-            timeto: "23:59:59",
-            lblThongTin: "Dữ liệu khuôn mặt ngày " + moment().format("DD\MM\YYYY"),
-            sldiemgiamsat: "",
-            slhienthi: "",
-            txtIDDoiTuongKM: "",
-            txtDacTinhKM: "",
-            chkTimKMTheoAnh: "0",
-            fileAnhKMTimKiem: "",
-            rangenguongfacesearch: '5',
-            loaitimkiem: 0
+        var sldiemgiamsat = req.body.sldiemgiamsat;
+        var slhienthi = req.body.slhienthi;
+
+        reqbody.datefrom = req.body.datefrom;
+        reqbody.dateto = req.body.dateto;
+        reqbody.sldiemgiamsat = sldiemgiamsat;
+        reqbody.slhienthi = slhienthi;
+        reqbody.loaitimkiem = 1;
+        reqbody.lblThongTin = req.body.lblThongTin;
+        reqbody.txtIDDoiTuongKM = req.body.txtIDDoiTuongKM;
+        reqbody.txtDacTinhKM = req.body.txtDacTinhKM;
+        reqbody.fileAnhKMTimKiem = req.body.fileAnhKMTimKiem;
+        reqbody.rangenguongfacesearch = req.body.rangenguongfacesearch;
+        if (req.body.chkTimKMTheoAnh != undefined ) {
+          reqbody.chkTimKMTheoAnh = req.body.chkTimKMTheoAnh;
         }
-        var ngayDauTienCoDuLieu = moment("2020-08-01 00:00:00").format("YYYY-MM-DD HH:mm:ss");
 
-            //console.log(req.body);
-            var datefrom = moment(req.body.datefrom + " " + req.body.timefrom).format("YYYY-MM-DD HH:mm:ss");
-            var dateto = moment(req.body.dateto + " " + req.body.timeto).format("YYYY-MM-DD HH:mm:ss");
-            var datefrom_DateTime = moment(req.body.datefrom + " " + req.body.timefrom);
-            var dateto_DateTime = moment(req.body.dateto + " " + req.body.timeto);
+        var lblThongTin = "TG: " + datefrom + "->" + dateto;
+        var cam = events.toInt(sldiemgiamsat, null);
+        if (cam !== null && cam !== -1) {
+            lblThongTin += "; " + cam;
+        }
+        if (slhienthi === 'Cảnh báo') {
+            lblThongTin += "; KM cảnh báo";
+        }
+        else if (slhienthi === 'Không cảnh báo') {
+            lblThongTin += "; KM không cảnh báo";
+        }
+        reqbody.lblThongTin = lblThongTin;
 
-
-            var sldiemgiamsat = req.body.sldiemgiamsat;
-            var slhienthi = req.body.slhienthi;
-
-            reqbody.datefrom = req.body.datefrom;
-            reqbody.dateto = req.body.dateto;
-            reqbody.sldiemgiamsat = sldiemgiamsat;
-            reqbody.slhienthi = slhienthi;
-            reqbody.loaitimkiem = 1;
-            reqbody.lblThongTin = req.body.lblThongTin;
-            reqbody.txtIDDoiTuongKM = req.body.txtIDDoiTuongKM;
-            reqbody.txtDacTinhKM = req.body.txtDacTinhKM;
-            reqbody.fileAnhKMTimKiem = req.body.fileAnhKMTimKiem;
-            reqbody.rangenguongfacesearch = req.body.rangenguongfacesearch;
-            if (req.body.chkTimKMTheoAnh != undefined ) {
-              reqbody.chkTimKMTheoAnh = req.body.chkTimKMTheoAnh;
-            }
-
-            var lblThongTin = "TG: " + datefrom + "->" + dateto;
-            //console.log(moment(datefrom).format("YYYY-MM-DD HH:mm:ss") +"   "+moment(dateto).format("YYYY-MM-DD HH:mm:ss"));
-            var listDateTimeTimKiems = getListDateTimeTimKiems(datefrom, dateto);//so thang tim kiem bat dau tu 0
-            var commandTimKiem = "";
-            var conditionString2 = "";
-            if (sldiemgiamsat != -1)
-            {
-                conditionString2 += " and (CameraID = " + sldiemgiamsat + ")";
-                lblThongTin += "; " + sldiemgiamsat;
-              }
-            // // if (tocdoxe !== '')
-            // //     conditionString2 += " and Speed >= " + tocdoxe + "";
-            if (slhienthi === 'Cảnh báo')
-            {
-                conditionString2 += " and (IsDoiChieuThanhCong = '1')";
-                lblThongTin += "; KM cảnh báo";
-            }
-            else if (slhienthi === 'Không cảnh báo')
-            {
-                conditionString2 += " and (IsDoiChieuThanhCong = '0')";
-                lblThongTin += "; KM không cảnh báo";
-            }
-
-            var txtDacTinhKM = req.body.txtDacTinhKM;
-            var slGioiTinh = 0;
-            var slTuoi = 0;
-            var slBieuCam = 0;
-            var slKhauTrang = 0;
-            var slRauRia = 0;
-            var slKinh = 0;
-
-
-            if(txtDacTinhKM.includes("Nam")){
-              slGioiTinh = 1;
-              conditionString2 += " and GioiTinh = 'M'";
-            }else if(txtDacTinhKM.includes("Nữ")){
-              slGioiTinh = 2;
-              conditionString2 += " and GioiTinh = 'F'";
-            }
-
-            if(txtDacTinhKM.includes("tuổi: 0-2")){
-              slTuoi = 1;
-              conditionString2 += " and Tuoi <= 2";
-            }else if(txtDacTinhKM.includes("tuổi: 3-9")){
-              slTuoi = 2;
-              conditionString2 += " and Tuoi >= 3 and Tuoi <= 9";
-            }else if(txtDacTinhKM.includes("tuổi: 10-19")){
-              slTuoi = 3;
-              conditionString2 += " and Tuoi >= 10 and Tuoi <= 19";
-            }else if(txtDacTinhKM.includes("tuổi: 20-29")){
-              slTuoi = 4;
-              conditionString2 += " and Tuoi >= 20 and Tuoi <= 29";
-            }else if(txtDacTinhKM.includes("tuổi: 30-39")){
-              slTuoi = 5;
-              conditionString2 += " and Tuoi >= 30 and Tuoi <= 39";
-            }else if(txtDacTinhKM.includes("tuổi: 40-49")){
-              slTuoi = 6;
-              conditionString2 += " and Tuoi >= 40 and Tuoi <= 49";
-            }else if(txtDacTinhKM.includes("tuổi: 50-59")){
-              slTuoi = 7;
-              conditionString2 += " and Tuoi >= 50 and Tuoi <= 59";
-            }else if(txtDacTinhKM.includes("tuổi: 60-69")){
-              slTuoi = 8;
-              conditionString2 += " and Tuoi >= 60 and Tuoi <= 69";
-            }else if(txtDacTinhKM.includes("tuổi: 70-")){
-              slTuoi = 9;
-              conditionString2 += " and Tuoi >= 70";
-            }
-
-            if(txtDacTinhKM.includes("Vui")){
-              slBieuCam = 1;
-              conditionString2 += " and CamXuc = 'vui'";
-            }else if(txtDacTinhKM.includes("Buồn")){
-              slBieuCam = 2;
-              conditionString2 += " and CamXuc = 'buon'";
-            }else if(txtDacTinhKM.includes("Tức giận")){
-              slBieuCam = 3;
-              conditionString2 += " and CamXuc = 'tuc_gian'";
-            }else if(txtDacTinhKM.includes("Ngạc nhiên")){
-              slBieuCam = 4;
-              conditionString2 += " and CamXuc = 'ngac_nhien'";
-            }
-
-            if(txtDacTinhKM.includes("Có khẩu trang")){
-              slKhauTrang = 1;
-              conditionString2 += " and KhauTrang = 'khau_trang'";
-            }else if(txtDacTinhKM.includes("Không khẩu trang")){
-              slKhauTrang = 2;
-              conditionString2 += " and KhauTrang = ''";
-            }
-
-            if(txtDacTinhKM.includes("Có râu ria")){
-              slRauRia = 1;
-              conditionString2 += " and RauRia = 'rau'";
-            }else if(txtDacTinhKM.includes("Không râu ria")){
-              slRauRia = 2;
-              conditionString2 += " and RauRia = ''";
-            }
-
-            if(txtDacTinhKM.includes("Kính trắng")){
-              slKinh = 1;
-              conditionString2 += " and DeoKinh = 'kinh'";
-            }else if(txtDacTinhKM.includes("Kính râm")){
-              slKinh = 2;
-              conditionString2 += " and DeoKinh = 'kinh_ram'";
-            }else if(txtDacTinhKM.includes("Có kính")){
-              slKinh = 3;
-              conditionString2 += " and (DeoKinh = 'kinh' or DeoKinh = 'kinh_ram')";
-            }else if(txtDacTinhKM.includes("Không kính")){
-              slKinh = 4;
-              conditionString2 += " and DeoKinh = ''";
-            }
-
-            var txtIDDoiTuongKM = req.body.txtIDDoiTuongKM;
-            if(txtIDDoiTuongKM != ""){
-              var indexIDKM = txtIDDoiTuongKM.indexOf("ID-");
-              if(indexIDKM > -1){
-                var idDoiTuongKM = txtIDDoiTuongKM.substring(indexIDKM + 3)
-                conditionString2 += " and IsDoiChieuThanhCong = '1' and IDNhanVien = " + idDoiTuongKM;
-              }
-            }
-            reqbody.lblThongTin = lblThongTin;
-
-            if(req.body.fileAnhKMTimKiem == undefined || req.body.fileAnhKMTimKiem == ""){
-              var bangdbs = [];
-              for (var i = listDateTimeTimKiems.length - 1; i >= 0; i--)
-              {
-                  var dateFromTimKiem = moment(listDateTimeTimKiems[i].dateTimeFrom).format("YYYY-MM-DD HH:mm:ss");
-                  var dateToTimKiem = moment(listDateTimeTimKiems[i].dateTimeTo).format("YYYY-MM-DD HH:mm:ss")
-                  if(dateFromTimKiem >= ngayDauTienCoDuLieu){
-                    var conditionString = "isXoaTam = 0 and EventDateTime >= '" + dateFromTimKiem + "' and EventDateTime <= '" + dateToTimKiem + "'";
-
-                    var bangDatabase = "tblEvent_" + moment(listDateTimeTimKiems[i].dateTimeFrom).format("YYYY_MM");
-                    bangdbs.push({
-                        bangdb: bangDatabase
-                    });
-                    if(commandTimKiem == "")
-                        commandTimKiem = "Select ID from " + bangDatabase + " where " + conditionString + conditionString2 + " order by id desc";
-                    else
-                        commandTimKiem += "; Select ID from " + bangDatabase + " where " + conditionString + conditionString2 + " order by id desc";
-                  }
-              }
-              var commandstring_DSDoiTuong = "select * from tblNhanVien order by HoTen";
-              baocaokhuonmatTimKiem(req, res, commandstring_DSDoiTuong + ";" + commandTimKiem, reqbody, bangdbs);
-            }
-            else {
-              //chuc nang facesearch
-              doiChieuKhuonMat(req, res, listDateTimeTimKiems, reqbody);
-            }
-
+        if(req.body.fileAnhKMTimKiem == undefined || req.body.fileAnhKMTimKiem == ""){
+          var page = (typeof req.body.page !== 'undefined') ? +req.body.page : 1;
+          await baocaokhuonmatTimKiem(req, res, datefrom, dateto, {
+              cameraId: cam,
+              match: slhienthi,
+              traits: req.body.txtDacTinhKM,
+              employeeRef: req.body.txtIDDoiTuongKM
+          }, page, reqbody);
+        }
+        else {
+          //chuc nang facesearch (dịch vụ ngoài, tìm theo vector trong Elasticsearch)
+          var listDateTimeTimKiems = getListDateTimeTimKiems(datefrom, dateto);
+          doiChieuKhuonMat(req, res, listDateTimeTimKiems, reqbody);
+        }
     }
     catch (err) {
         console.log(err);
+        renderEmptyKhuonMat(req, res, reqbody, []);
     }
 })
 
-router.post("/veTrenAnhKhuonMat", function(req, res){
+router.post("/veTrenAnhKhuonMat", async function(req, res){
     try{
-     //  console.log("req.query");
-     // console.log(req.query);
-     // console.log(req.body);
      const isIPNoiMang = CheckIpNoiMang(req.socket.remoteAddress);
 
      var isDoiChieuThanhCong = req.body.isDoiChieuThanhCong;
      var isFaceSearch = req.body.isFaceSearch;
      var ngaygio = req.body.ngaygio;
-     // console.log(isDoiChieuThanhCong);
 
       var vehicleImagePath = req.body.vehicleImagePath;
       if (!isIPNoiMang) {
@@ -572,240 +296,188 @@ router.post("/veTrenAnhKhuonMat", function(req, res){
 
       vehicleImagePath = vehicleImagePath.replace("http://10.82.160.131:85/", "D:\\DuLieuAnhKM\\");
 
-
-      var commandstring = "select ChiTietJson, GioiTinh, Tuoi, CamXuc, KhauTrang, DeoKinh, RauRia, DiemDoiChieuHienThi, NguongChonTrackbarDoiChieu from " + req.body.tenbangsql + " where ID = " + req.body.idevent;
-      if (isDoiChieuThanhCong) {
-        commandstring = "select ChiTietJson, GioiTinh, Tuoi, CamXuc, KhauTrang, DeoKinh, RauRia, TenNhanVien, NamSinh, BietDanh, VuViec, DonViCanCanhBao, FileAnhTrungKhop, DiemDoiChieuHienThi, NguongChonTrackbarDoiChieu from " + req.body.tenbangsql + " where ID = " + req.body.idevent;
-      }
-
+      // tên bảng không còn lấy từ trình duyệt: luôn là tbl_face_events; id/tên file là tham số
+      // (isDoiChieuThanhCong từ form là chuỗi 'true'/'false': chỉ 'true' mới là đối chiếu thành công)
+      var isMatch = (isDoiChieuThanhCong === true || isDoiChieuThanhCong === 'true' || isDoiChieuThanhCong === '1' || isDoiChieuThanhCong === 1);
+      var r;
       if (isFaceSearch == 1) {
         var fileAnhSQL = req.body.fileAnhSQL;
         if (!isIPNoiMang) {
           fileAnhSQL = fileAnhSQL.replace(configFile.ipKhuonMat.internet, configFile.ipKhuonMat.lan);
         }
         fileAnhSQL = fileAnhSQL.replace("http://10.82.160.131:85/", "D:\\DuLieuAnhKM\\");
-        commandstring = "select ChiTietJson, GioiTinh, Tuoi, CamXuc, KhauTrang, DeoKinh, RauRia, DiemDoiChieuHienThi, NguongChonTrackbarDoiChieu from " + req.body.tenbangsql + " where FileAnh = N'" + fileAnhSQL + "'";
+        r = await events.faceDetail({ imageFile: fileAnhSQL }, false);
+      } else {
+        r = await events.faceDetail({ id: req.body.idevent }, isMatch);
+      }
+      if (r == null) {
+        res.send('');
+        return;
       }
 
-      const pool = new sql.ConnectionPool(configFile.configDBAN, err => {
-        const isIPNoiMang = CheckIpNoiMang(req.socket.remoteAddress);
-          if (err) {
-              console.log(err);
-          } else {
-              pool.request() // or: new sql.Request(pool1)
-              .query(commandstring, (err, recordset) => {
-                  if (err) {
-                      console.log(err);
-                  } else {
-                      // insert thanh cong
-                      if (recordset != null && recordset.recordsets.length > 0)
-                      {
+      var ipMayXuLy = "10.82.160.131";
+      var chiTietJson = r.ChiTietJson;
+      var datapost = {
+         vehicleImagePath : vehicleImagePath,
+         chiTietJson : chiTietJson
+      }
+      var gioiTinh = r.GioiTinh;
+      if (gioiTinh == 'M') {
+        gioiTinh = "Nam"
+      }
+      else if(gioiTinh == "F"){
+        gioiTinh = "Nữ";
+      }
 
+      var tuoiInt = r.Tuoi;
+      var tuoi = "0-2";
+      //"0–2", "3–9", "10–19", "20–29", "30–39", "40–49", "50–59", "60–69", "70–"
+      if (tuoiInt <= 2)
+          tuoi = "0-2";
+      else if (3 <= tuoiInt && tuoiInt <= 9)
+          tuoi = "3-9";
+      else if (10 <= tuoiInt && tuoiInt <= 19)
+          tuoi = "10-19";
+      else if (20 <= tuoiInt && tuoiInt <= 29)
+          tuoi = "20-29";
+      else if (30 <= tuoiInt && tuoiInt <= 39)
+          tuoi = "30-39";
+      else if (40 <= tuoiInt && tuoiInt <= 49)
+          tuoi = "40-49";
+      else if (50 <= tuoiInt && tuoiInt <= 59)
+          tuoi = "50-59";
+      else if (60 <= tuoiInt && tuoiInt <= 69)
+          tuoi = "60-69";
+      else if (70 <= tuoiInt)
+          tuoi = "70-";
 
-                        var ipMayXuLy = "10.82.160.131";
-                          //set default variables
-                          // var datas = recordset.recordsets[j];
-                          var chiTietJson = recordset.recordsets[0][0].ChiTietJson;
-                          var datapost = {
-                             vehicleImagePath : vehicleImagePath,
-                             chiTietJson : chiTietJson
-                          }
-                          var gioiTinh = recordset.recordsets[0][0].GioiTinh;
-                          if (gioiTinh == 'M') {
-                            gioiTinh = "Nam"
-                          }
-                          else if(gioiTinh == "F"){
-                            gioiTinh = "Nữ";
-                          }
+      var camXuc = r.CamXuc;
+      if (camXuc == "vui")
+      {
 
-                          var tuoiInt = recordset.recordsets[0][0].Tuoi;
-                          var tuoi = "0-2";
-                          //"0–2", "3–9", "10–19", "20–29", "30–39", "40–49", "50–59", "60–69", "70–"
-                          if (tuoiInt <= 2)
-                              tuoi = "0-2";
-                          else if (3 <= tuoiInt && tuoiInt <= 9)
-                              tuoi = "3-9";
-                          else if (10 <= tuoiInt && tuoiInt <= 19)
-                              tuoi = "10-19";
-                          else if (20 <= tuoiInt && tuoiInt <= 29)
-                              tuoi = "20-29";
-                          else if (30 <= tuoiInt && tuoiInt <= 39)
-                              tuoi = "30-39";
-                          else if (40 <= tuoiInt && tuoiInt <= 49)
-                              tuoi = "40-49";
-                          else if (50 <= tuoiInt && tuoiInt <= 59)
-                              tuoi = "50-59";
-                          else if (60 <= tuoiInt && tuoiInt <= 69)
-                              tuoi = "60-69";
-                          else if (70 <= tuoiInt)
-                              tuoi = "70-";
+      }
+      else if (camXuc == "buon")
+          camXuc = "buồn";
+      else if (camXuc == "tuc_gian")
+          camXuc = "tức giận";
+      else if (camXuc == "ngac_nhien")
+          camXuc = "ngạc nhiên";
+      else
+          camXuc = "không";
 
-                          var camXuc = recordset.recordsets[0][0].CamXuc;
-                           if (camXuc == "vui")
-                           {
+      var khauTrang = r.KhauTrang;
+      var deoKinh = r.DeoKinh;
+      var rauRia = r.RauRia;
+      if (khauTrang == "khau_trang")
+        khauTrang = "có";
+      else
+        khauTrang = "không";
 
-                           }
-                           else if (camXuc == "buon")
-                               camXuc = "buồn";
-                           else if (camXuc == "tuc_gian")
-                               camXuc = "tức giận";
-                           else if (camXuc == "ngac_nhien")
-                               camXuc = "ngạc nhiên";
-                           else
-                               camXuc = "không";
+      if (deoKinh == "kinh")
+        deoKinh = "kính trắng";
+      else if (deoKinh == "kinh_ram")
+        deoKinh = "kính râm";
+      else
+        deoKinh = "không";
 
+      if (rauRia == "rau")
+        rauRia = "có";
+      else
+        rauRia = "không";
 
-                          var khauTrang = recordset.recordsets[0][0].KhauTrang;
-                          var deoKinh = recordset.recordsets[0][0].DeoKinh;
-                          var rauRia = recordset.recordsets[0][0].RauRia;
-                          if (khauTrang == "khau_trang")
-                            khauTrang = "có";
-                          else
-                            khauTrang = "không";
+      var tenNhanVien = "";
+      var namSinh = "";
+      var bietDanh = "";
+      var vuViec = "";
+      var donViCanCanhBao = "";
+      var fileAnhTrungKhop = "";
+      var diemDoiChieuHienThi = 0;
+      var diemDoiChieuGH = 0;
 
-                          if (deoKinh == "kinh")
-                            deoKinh = "kính trắng";
-                          else if (deoKinh == "kinh_ram")
-                            deoKinh = "kính râm";
-                          else
-                            deoKinh = "không";
+      if(isMatch){
+        tenNhanVien = r.TenNhanVien;
+        namSinh = r.NamSinh;
+        bietDanh = r.BietDanh;
+        vuViec = r.VuViec;
+        donViCanCanhBao = r.DonViCanCanhBao;
+        fileAnhTrungKhop = r.FileAnhTrungKhop;
+        diemDoiChieuHienThi = (r.DiemDoiChieuHienThi == null ? 0 : r.DiemDoiChieuHienThi).toFixed(2);
+        diemDoiChieuGH = r.NguongChonTrackbarDoiChieu;
+      }
 
-                          if (rauRia == "rau")
-                            rauRia = "có";
-                          else
-                            rauRia = "không";
+      var traloi = {
+         gioiTinh : gioiTinh,
+         tuoi : tuoi,
+         camXuc: camXuc,
+         khauTrang: khauTrang,
+         deoKinh: deoKinh,
+         rauRia: rauRia,
+         tenNhanVien : tenNhanVien,
+         namSinh : namSinh,
+         bietDanh : bietDanh,
+         vuViec : vuViec,
+         donViCanCanhBao : donViCanCanhBao,
+         fileAnhTrungKhop : GetLinkAnh(fileAnhTrungKhop || "", ipMayXuLy, isIPNoiMang),
+         diemDoiChieuHienThi : diemDoiChieuHienThi + "/" + diemDoiChieuGH,
+         fileRec: "",
+         deltaTime : 0
+      }
+      var indexView100 = vehicleImagePath.indexOf('_View100ID_')
+      var indexBBAI = vehicleImagePath.indexOf("_BBAI");
+      var cameraID = vehicleImagePath.substring(indexView100 + 11, indexBBAI)
+      var datapostView100 = {
+         cameraID : cameraID,
+         dateStart : ngaygio,
+         dateStop: ngaygio
+      }
 
-                          var tenNhanVien = "";
-                          var namSinh = "";
-                          var bietDanh = "";
-                          var vuViec = "";
-                          var donViCanCanhBao = "";
-                          var fileAnhTrungKhop = "";
-                          var diemDoiChieuHienThi =0;
-                          var diemDoiChieuGH = 0;
-
-                          if(isDoiChieuThanhCong){
-                            tenNhanVien = recordset.recordsets[0][0].TenNhanVien;
-                            namSinh = recordset.recordsets[0][0].NamSinh;
-                            bietDanh = recordset.recordsets[0][0].BietDanh;
-                            vuViec = recordset.recordsets[0][0].VuViec;
-                            donViCanCanhBao = recordset.recordsets[0][0].DonViCanCanhBao;
-                            fileAnhTrungKhop = recordset.recordsets[0][0].FileAnhTrungKhop;
-                            diemDoiChieuHienThi =recordset.recordsets[0][0].DiemDoiChieuHienThi.toFixed(2);
-                            diemDoiChieuGH = recordset.recordsets[0][0].NguongChonTrackbarDoiChieu;
-                          }
-
-                          var traloi = {
-                             gioiTinh : gioiTinh,
-                             tuoi : tuoi,
-                             camXuc: camXuc,
-                             khauTrang: khauTrang,
-                             deoKinh: deoKinh,
-                             rauRia: rauRia,
-                             tenNhanVien : tenNhanVien,
-                             namSinh : namSinh,
-                             bietDanh : bietDanh,
-                             vuViec : vuViec,
-                             donViCanCanhBao : donViCanCanhBao,
-                             fileAnhTrungKhop : GetLinkAnh(fileAnhTrungKhop, ipMayXuLy, isIPNoiMang),
-                             diemDoiChieuHienThi : diemDoiChieuHienThi + "/" + diemDoiChieuGH,
-                             fileRec: "",
-                             deltaTime : 0
-                          }
-                          // console.log(vehicleImagePath);
-                          var indexView100 = vehicleImagePath.indexOf('_View100ID_')
-                          var indexBBAI = vehicleImagePath.indexOf("_BBAI");
-                          var cameraID = vehicleImagePath.substring(indexView100 + 11, indexBBAI)
-                          // console.log(cameraID);
-                          // console.log('aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa');
-                          var datapostView100 = {
-                             cameraID : cameraID,
-                             dateStart : ngaygio,
-                             dateStop: ngaygio
-                          }
-
-                          axios.post('http://10.82.160.131:8080/veTrenAnhKhuonMat0', datapost)
-                          .then(function (response) {
-                            // console.log(response.data);
-                              // console.log(response.data.length);
-                          })
-                          .catch(function (error) {
-                            console.log(error);
-                            // res.send('Lỗi');
-                            // return viphamHienThis;
-                          });
-
-                          axios.post('http://10.82.160.112:10243/view100/playback', datapostView100)
-                          .then(function (response) {
-                            // console.log(response.data);
-                            if (response.data != '') {
-
-                              var dataRec = response.data.videoFiles[0];
-                              var timestart = dataRec.creationTime;
-                              // console.log(ngaygio);
-                              // console.log(timestart);
-                              var ipserver = dataRec.recordingServer.IPAddress;
-                              var httpport = dataRec.recordingServer.HttpPort + 8;
-                              fileRec = "http://" + ipserver + ":" + httpport + "/record/" + dataRec.fileName;
-                              if (!isIPNoiMang) {
-                                if (fileRec.includes(configFile.ipVMS1.lan)) {
-                                  fileRec = fileRec.replace(configFile.ipVMS1.lan, configFile.ipVMS1.internet);
-                                }
-                                else if (fileRec.includes(configFile.ipVMS2.lan)) {
-                                  fileRec = fileRec.replace(configFile.ipVMS2.lan, configFile.ipVMS2.internet);
-                                }
-                                else if (fileRec.includes(configFile.ipVMS3.lan)) {
-                                  fileRec = fileRec.replace(configFile.ipVMS3.lan, configFile.ipVMS3.internet);
-                                }
-                                else if (fileRec.includes(configFile.ipVMS4.lan)) {
-                                  fileRec = fileRec.replace(configFile.ipVMS4.lan, configFile.ipVMS4.internet);
-                                }
-                                else if (fileRec.includes(configFile.ipVMS5.lan)) {
-                                  fileRec = fileRec.replace(configFile.ipVMS5.lan, configFile.ipVMS5.internet);
-                                }
-                                else if (fileRec.includes(configFile.ipVMS6.lan)) {
-                                  fileRec = fileRec.replace(configFile.ipVMS6.lan, configFile.ipVMS6.internet);
-                                }
-                                else if (fileRec.includes(configFile.ipVMS7.lan)) {
-                                  fileRec = fileRec.replace(configFile.ipVMS7.lan, configFile.ipVMS7.internet);
-                                }
-                              }
-
-                              var tg1 = moment(ngaygio).utc();
-                              var tg2 = moment(timestart).utc();
-
-                              var deltaTime = tg1.diff(tg2, 'seconds')
-
-                              traloi.fileRec = fileRec;
-                              traloi.deltaTime = deltaTime - 10
-                              res.send(traloi);
-                            }
-                            else{
-                              res.send(traloi);
-                            }
-                          })
-                          .catch(function (error) {
-                            console.log(error);
-                              res.send(traloi);
-                            // return viphamHienThis;
-                          });
-
-
-                          // console.log("aaaaaaaaaaaaaaaaa");
-                          // console.log(fileRec);
-                          // console.log("aaaaaaaaaaaaaaaaa");
-                          // res.send(traloi);
-                      }
-                  }
-              });
-          }
+      axios.post('http://10.82.160.131:8080/veTrenAnhKhuonMat0', datapost)
+      .then(function (response) {
       })
-      sql.close();
+      .catch(function (error) {
+        console.log(error);
+      });
 
-      // res.send('ok');
+      axios.post('http://10.82.160.112:10243/view100/playback', datapostView100)
+      .then(function (response) {
+        if (response.data != '') {
+
+          var dataRec = response.data.videoFiles[0];
+          var timestart = dataRec.creationTime;
+          var ipserver = dataRec.recordingServer.IPAddress;
+          var httpport = dataRec.recordingServer.HttpPort + 8;
+          var fileRec = "http://" + ipserver + ":" + httpport + "/record/" + dataRec.fileName;
+          if (!isIPNoiMang) {
+            for (var n = 1; n <= 7; n++) {
+              var vms = configFile["ipVMS" + n];
+              if (vms && fileRec.includes(vms.lan)) {
+                fileRec = fileRec.replace(vms.lan, vms.internet);
+                break;
+              }
+            }
+          }
+
+          var tg1 = moment(ngaygio).utc();
+          var tg2 = moment(timestart).utc();
+
+          var deltaTime = tg1.diff(tg2, 'seconds')
+
+          traloi.fileRec = fileRec;
+          traloi.deltaTime = deltaTime - 10
+          res.send(traloi);
+        }
+        else{
+          res.send(traloi);
+        }
+      })
+      .catch(function (error) {
+        console.log(error);
+          res.send(traloi);
+      });
     }
     catch (err) {
         console.log(err);
+        if (!res.headersSent) res.send('');
     }
 })
 
@@ -862,11 +534,11 @@ function doiChieuKhuonMat(req, res, listDateTimeTimKiems, reqbody)
                cam_group_name : "",
                max_result : 50,
                min_score : nguongChinhXac,
-               key : "grx6Zm/QkhDmf7Nyi6IEc6r8C1r9A/dzEew69tvbIW8="
+               key : process.env.FACE_API_KEY
             }
 
             axios.post('http://10.82.160.131:8080/faceSearch0', datapost)
-            .then(function (response) {
+            .then(async function (response) {
               var ipMayXuLy = "10.82.160.131";
               console.log(response.data);
                 // console.log(response.data.length);
@@ -940,7 +612,7 @@ function doiChieuKhuonMat(req, res, listDateTimeTimKiems, reqbody)
                  currentUser: req.user,
                  diemGSs: diemGS.GetListDiemGS_all(),
                  reqbody: reqbody,
-                 dsdoituongs: diemGS.GetListDoiTuongs(configFile),
+                 dsdoituongs: await diemGS.GetListDoiTuongs(),
                  isIPNoiMang: isIPNoiMang,
                  ipKhuonMat: configFile.ipKhuonMat,
                  ipAnNinh: configFile.ipAnNinh,
@@ -1086,7 +758,7 @@ router.post("/detectfacesearch", function(req, res){
            face_h_max : 0,
            faceAI_mode : 0,
            save_database : 0,
-           key : "grx6Zm/QkhDmf7Nyi6IEc6r8C1r9A/dzEew69tvbIW8="
+           key : process.env.FACE_API_KEY
         }
 
         var ipMayXuLy = "10.82.160.131";

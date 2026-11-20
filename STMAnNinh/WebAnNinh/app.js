@@ -1,31 +1,23 @@
+try { require('./config').validate(); }   // thiếu biến môi trường bí mật: dừng ngay với thông báo rõ (không in giá trị)
+catch (err) { console.error(err.message); process.exit(1); }
 var express     = require("express"),
     app         = express(),
-    moment      = require('moment'),
     bodyParser  = require("body-parser"),
     passport    = require("passport"),
     LocalStrategy = require("passport-local"),
     diemGS      = require("./models/diemgs"),
     User        = require("./models/user"),
+    db          = require("./db"),
     fs          = require('fs'),
-    jwt         = require('jsonwebtoken'),
-    sql         = require("mssql"),
     flash       = require("connect-flash"),
-    mqtt        = require('mqtt'),
     cors        = require('cors'),
     https = require('https')
 
 
-//requiring routes
+//requiring routes (chỉ phần an ninh/khuôn mặt/biển số; phần giao thông không thuộc hệ thống này)
 var indexRoutes = require("./routes/index"),
     biensoRoutes = require("./routes/bienso"),
     anninhRoutes = require("./routes/anninh"),
-    giaothongRoutes = require("./routes/giaothong"),
-    dendoRoutes = require("./routes/dendo"),
-    devachRoutes = require("./routes/devach"),
-    retraiRoutes = require("./routes/retrai"),
-    dungdoRoutes = require("./routes/dungdo"),
-    mubaohiemRoutes = require("./routes/mubaohiem"),
-    quasonguoiRoutes = require("./routes/quasonguoi"),
     khuonmatRoutes = require("./routes/khuonmat")
 
 //doc thong tin tu config file
@@ -47,18 +39,12 @@ app.use(express.static('E:/DuLieuAnhBS/'));
 app.use(express.static('E:/DuLieuAnhKM/'));
 
 app.use(flash());
-// app.use(express.json({limit: '25mb'}));
-// app.use(express.urlencoded({limit: '25mb'}));
-
-diemGS.LoadDiemGS(configFile);
-diemGS.LoadBienSoDen(configFile);
-User.LoadUsers(configFile);
 
 app.use(cors())
 
 // PASSPORT CONFIGURATION
 app.use(require("express-session")({
-    secret: "Once again Rusty wins cutest dog!",
+    secret: process.env.SESSION_SECRET,
     resave: false,
     saveUninitialized: false
 }));
@@ -72,20 +58,18 @@ passport.serializeUser(function(user, done) {
 passport.deserializeUser(function(id, done) {
     try{
         var getUser = User.GetUserByID(id);
-        if (getUser != null)
-        {
-            done(null, getUser);
-        }
+        // phiên của tài khoản đã bị xóa/đổi: coi như chưa đăng nhập (không để request treo)
+        done(null, getUser != null ? getUser : false);
     }
     catch (err) {
-        console.log(err);
+        done(err);
     }
 });
 
 passport.use('local', new LocalStrategy(
-    function (username,password,done) {
+    async function (username,password,done) {
         try{
-            var getUser = User.GetUser(username, password);
+            var getUser = await User.Authenticate(username, password);
             if (getUser != null)
             {
                return done(null, getUser);
@@ -122,29 +106,30 @@ app.use( function (req, res, next) {
 app.use("/", indexRoutes);
 app.use("/", biensoRoutes);
 app.use("/", anninhRoutes);
-app.use("/", giaothongRoutes);
-app.use("/", dendoRoutes);
-app.use("/", devachRoutes);
-app.use("/", retraiRoutes);
-app.use("/", dungdoRoutes);
-app.use("/", mubaohiemRoutes);
-app.use("/", quasonguoiRoutes);
 app.use("/", khuonmatRoutes);
 
-const optionsSSL = {
-     key: fs.readFileSync("ssl/private.key"),
-     cert: fs.readFileSync("ssl/cert.crt")
-     // ca: [
-     //          fs.readFileSync("ssl/ca.crt")
-     // ]
- }
-// var httpServer = http.createServer(app);
-// var httpsServer = https.createServer(options, app);
+async function start()
+{
+    // kết nối PostgreSQL trước: sai cấu hình thì thoát với thông báo rõ, không chạy web "nửa vời"
+    try {
+        await db.ping();
+    } catch (err) {
+        console.error(err.message);
+        process.exit(1);
+    }
+    await User.LoadUsers();
+    await diemGS.LoadBienSoDen();
 
-// httpServer.listen(8080);
-// httpsServer.listen(8443);
+    const optionsSSL = {
+         key: fs.readFileSync("ssl/private.key"),
+         cert: fs.readFileSync("ssl/cert.crt")
+     }
 
-https.createServer(optionsSSL, app)
-   .listen(configFile.portweb, ()=>{
-     console.log("Bao cao web HTTPS dang chay o cong: " + configFile.portweb)
-   });
+    var port = process.env.PORTWEB || configFile.portweb;   // PORTWEB: ghi đè cổng (dùng khi chạy test)
+    https.createServer(optionsSSL, app)
+       .listen(port, ()=>{
+         console.log("Bao cao web HTTPS dang chay o cong: " + port)
+       });
+}
+
+start();

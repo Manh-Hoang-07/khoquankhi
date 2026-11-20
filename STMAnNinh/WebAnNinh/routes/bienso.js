@@ -1,6 +1,5 @@
 var express     = require("express"),
     passport    = require("passport"),
-    sql         = require("mssql"),
     fs          = require('fs'),
     moment      = require('moment'),
     diemGS      = require("../models/diemgs"),
@@ -1083,57 +1082,6 @@ async function LayThongTinTuElasticSearch (req, res, caulenh) {
     res.send(traloi);
   }
 }
-
-//bao cao toc do cap nhat
-router.get("/biensocapnhat", isLoggedIn, function (req, res) {
-   try
-    {
-        var reqbody = {
-            sldiemgiamsat: ""
-        }
-        var bangdb = "tblEventRL_" + moment().format("YYYY_M");  //tblEventSP_2016_6
-        var dateFrom = moment({hour: 0}).format("YYYY-MM-DD HH:mm:ss");
-        var dateTo = moment({hour: 23, minute: 59, seconds: 59}).format("YYYY-MM-DD HH:mm:ss");
-
-        var commandstring = "select top(9) * from " + bangdb + " where EventDateTime >= '" + dateFrom + "' and EventDateTime <= '" + dateTo + "' order by id desc";
-
-        //baocaotocdoTimKiem(req, res, commandstring, reqbody);
-        baocaobiensocapnhat(req, res, commandstring, -1, reqbody);
-         // res.render("tocdocapnhat");
-    }
-    catch (err) {
-        console.log(err);
-    }
-});
-//update toc do cap nhat theo timer
-router.post("/biensocapnhat", function(req, res){
-    try{
-        //console.log(req.body);
-        var reqbody = {
-            sldiemgiamsat: req.body.sldiemgiamsat
-        }
-
-        if (req.body.maxID != undefined) //su kien search ngay o ngoai
-        {
-            var maxID = req.body.maxID;
-
-            var bangdb = "tblEventRL_" + moment().format("YYYY_M");  //tblEventSP_2016_6
-            var dateFrom = moment({hour: 0}).format("YYYY-MM-DD HH:mm:ss");
-            var dateTo = moment({hour: 23, minute: 59, seconds: 59}).format("YYYY-MM-DD HH:mm:ss");
-
-            var commandstring = "select top(9) * from " + bangdb + " where EventDateTime >= '" + dateFrom + "' and EventDateTime <= '" + dateTo + "' order by id desc";
-            if (req.body.sldiemgiamsat != -1)
-                commandstring = "select top(9) * from " + bangdb + " where EventDateTime >= '" + dateFrom + "' and EventDateTime <= '" + dateTo + "' and MaSoDiemGS = " + req.body.sldiemgiamsat + " order by id desc";
-            //baocaotocdoTimKiem(req, res, commandstring, reqbody);
-            baocaobiensocapnhat(req, res, commandstring, maxID, reqbody);
-        }
-
-
-    }
-    catch (err) {
-        console.log(err);
-    }
-})
 
 router.post("/suabienso", function(req, res){
   try{

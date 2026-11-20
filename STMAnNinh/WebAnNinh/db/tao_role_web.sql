@@ -1,0 +1,14 @@
+-- Tài khoản PostgreSQL chỉ-đọc cho WebAnNinh (web chỉ đọc: không INSERT/UPDATE/DELETE).
+-- Chạy bằng tài khoản quản trị, trong đúng database của hệ thống (đổi tên database ở dòng GRANT CONNECT nếu khác).
+-- Sau đó đặt biến môi trường PGUSER=webanninh và PGPASSWORD (xem .env.example); mật khẩu không nằm trong file cấu hình.
+
+-- 1) tạo tài khoản (đổi mật khẩu); bỏ dòng này nếu đã có
+CREATE ROLE webanninh LOGIN PASSWORD 'DOI_MAT_KHAU_O_DAY' NOSUPERUSER NOCREATEDB NOCREATEROLE;
+
+-- 2) quyền
+GRANT CONNECT ON DATABASE dbstmanninh_test TO webanninh;
+GRANT USAGE ON SCHEMA public TO webanninh;
+
+-- đăng nhập web, xe cần chú ý, đối tượng khuôn mặt, sự kiện cảnh báo AI (mọi loại), sự kiện khuôn mặt
+-- (quyền trên bảng cha partition đủ cho truy vấn qua bảng cha; partition tháng mới tạo không cần cấp lại)
+GRANT SELECT ON tbl_users, tbl_vehicles, tbl_employees, tbl_events, tbl_face_events TO webanninh;
