@@ -1,4 +1,4 @@
--- Tao partition thang cho 6 bang su kien. Chay sau 02_tables.sql.
+-- Tao partition thang cho 2 bang su kien (tbl_face_events, tbl_events). Chay sau 02_tables.sql.
 -- 3. Ham tao partition thang cho MOT bang (thay TaoBangSQL + taobangsql_*.txt) ---------------
 CREATE OR REPLACE FUNCTION fn_create_month_partitions(parent regclass, months_ahead int DEFAULT 12) RETURNS void AS $$
 DECLARE m date; part text;
@@ -16,8 +16,7 @@ END $$ LANGUAGE plpgsql;
 CREATE OR REPLACE FUNCTION fn_create_all_event_partitions(months_ahead int DEFAULT 12) RETURNS void AS $$
 DECLARE t text;
 BEGIN
-  FOREACH t IN ARRAY ARRAY['tbl_face_events','tbl_crowd_events','tbl_restricted_area_events',
-                           'tbl_fight_events','tbl_fire_smoke_events','tbl_fall_events'] LOOP
+  FOREACH t IN ARRAY ARRAY['tbl_face_events','tbl_events'] LOOP
     PERFORM fn_create_month_partitions(t::regclass, months_ahead);
     EXECUTE format('CREATE TABLE IF NOT EXISTS %I PARTITION OF %I DEFAULT', t || '_default', t);
   END LOOP;

@@ -1017,7 +1017,7 @@ namespace STM_AnNinh
         #region START STOP
         ucCamera[] ucCameras = new ucCamera[10] {new ucCamera(), new ucCamera(), new ucCamera(), new ucCamera(), new ucCamera(),
                                                  new ucCamera(), new ucCamera(), new ucCamera(), new ucCamera(), new ucCamera() };
-        public const int maxCamera = 10;
+        public const int maxCamera = 4;
         // start lane
         private void StartCamera()
         {

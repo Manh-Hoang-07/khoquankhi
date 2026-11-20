@@ -2957,8 +2957,6 @@ namespace STM_AnNinh
                     //viPham.ListRecCanhBao = JsonConvert.SerializeObject(listRecTaiNans, Formatting.Indented);
 
                     //lưu SQL
-                    string tenBang = "tbl_crowd_events";
-                    string tableInsert_commandString = tenBang;
                     var cols_commandString = new Dictionary<string, object>
                     {
                         { "event_time", viPham.EventDateTime },
@@ -2983,7 +2981,7 @@ namespace STM_AnNinh
                         { "longitude", currentDiemGS.KinhDo.ToString() },
                         { "latitude", currentDiemGS.ViDo.ToString() },
                     };
-                    object ob = MainForm.configs.Try(() => (object)MainForm.configs.Repo.Events.Insert(tableInsert_commandString, cols_commandString), (object)null);
+                    object ob = MainForm.configs.Try(() => (object)MainForm.configs.Repo.Events.InsertEvent(EventTypes.Crowd, cols_commandString), (object)null);
 
                     Int64 idEvent = 0;
                     if (ob != null && !XacNhanXoa)
@@ -2991,7 +2989,6 @@ namespace STM_AnNinh
                         idEvent = Int64.Parse(ob.ToString());
 
                         //luu thong tin vao bang temp
-                        string tableInsert_commandTemp = "tbl_temp_crowd_events";
                         var cols_commandTemp = new Dictionary<string, object>
                         {
                             { "id", idEvent },
@@ -3018,7 +3015,7 @@ namespace STM_AnNinh
                             { "latitude", currentDiemGS.ViDo.ToString() },
                         };
 
-                        MainForm.configs.Try(() => { MainForm.configs.Repo.Events.Insert(tableInsert_commandTemp, cols_commandTemp); return true; });
+                        MainForm.configs.Try(() => { MainForm.configs.Repo.Events.InsertTemp(EventTypes.Crowd, cols_commandTemp); return true; });
 
                         //ghi hình
                         Task.Run(() => MainForm.configs.ghiHinhFileMp4(hieuUngAIs.linkGhiHinh, viPham.FileAnh + ".mp4"));
@@ -3919,8 +3916,6 @@ namespace STM_AnNinh
                 //viPham.ListRecCanhBao = JsonConvert.SerializeObject(listRecTaiNans, Formatting.Indented);
 
                 //lưu SQL
-                string tenBang = "tbl_restricted_area_events";
-                string tableInsert_commandString = tenBang;
                 var cols_commandString = new Dictionary<string, object>
                 {
                     { "event_time", viPham.EventDateTime },
@@ -3944,7 +3939,7 @@ namespace STM_AnNinh
                     { "longitude", currentDiemGS.KinhDo.ToString() },
                     { "latitude", currentDiemGS.ViDo.ToString() },
                 };
-                object ob = MainForm.configs.Try(() => (object)MainForm.configs.Repo.Events.Insert(tableInsert_commandString, cols_commandString), (object)null);
+                object ob = MainForm.configs.Try(() => (object)MainForm.configs.Repo.Events.InsertEvent(EventTypes.RestrictedArea, cols_commandString), (object)null);
 
                 Int64 idEvent = 0;
                 if (ob != null)
@@ -3952,7 +3947,6 @@ namespace STM_AnNinh
                     idEvent = Int64.Parse(ob.ToString());
 
                     //luu thong tin vao bang temp
-                    string tableInsert_commandTemp = "tbl_temp_restricted_area_events";
                     var cols_commandTemp = new Dictionary<string, object>
                     {
                         { "id", idEvent },
@@ -3978,7 +3972,7 @@ namespace STM_AnNinh
                         { "latitude", currentDiemGS.ViDo.ToString() },
                     };
 
-                    MainForm.configs.Try(() => { MainForm.configs.Repo.Events.Insert(tableInsert_commandTemp, cols_commandTemp); return true; });
+                    MainForm.configs.Try(() => { MainForm.configs.Repo.Events.InsertTemp(EventTypes.RestrictedArea, cols_commandTemp); return true; });
 
                     if (idEvent > 0 && !isXoaTam)
                     {
@@ -4291,8 +4285,6 @@ namespace STM_AnNinh
                 viPham.ListRecCanhBao = JsonConvert.SerializeObject(listRecTaiNans, Formatting.Indented);
 
                 //lưu SQL
-                string tenBang = "tbl_fire_smoke_events";
-                string tableInsert_commandString = tenBang;
                 var cols_commandString = new Dictionary<string, object>
                 {
                     { "event_time", viPham.EventDateTime },
@@ -4318,7 +4310,7 @@ namespace STM_AnNinh
                     "longitude", hieuUngAIs.kinhDo },
                     { "latitude", hieuUngAIs.viDo },
                 };
-                object ob = MainForm.configs.Try(() => (object)MainForm.configs.Repo.Events.Insert(tableInsert_commandString, cols_commandString), (object)null);
+                object ob = MainForm.configs.Try(() => (object)MainForm.configs.Repo.Events.InsertEvent(EventTypes.FireSmoke, cols_commandString), (object)null);
 
                 Int64 idEvent = 0;
                 if (ob != null)
@@ -4326,7 +4318,6 @@ namespace STM_AnNinh
                     idEvent = Int64.Parse(ob.ToString());
 
                     //luu thong tin vao bang temp
-                    string tableInsert_commandTemp = "tbl_temp_fire_smoke_events";
                     var cols_commandTemp = new Dictionary<string, object>
                     {
                         { "id", idEvent },
@@ -4351,7 +4342,7 @@ namespace STM_AnNinh
                         { "latitude", hieuUngAIs.viDo },
                     };
 
-                    MainForm.configs.Try(() => { MainForm.configs.Repo.Events.Insert(tableInsert_commandTemp, cols_commandTemp); return true; });
+                    MainForm.configs.Try(() => { MainForm.configs.Repo.Events.InsertTemp(EventTypes.FireSmoke, cols_commandTemp); return true; });
 
                     //ghi hình
                     Task.Run(() => MainForm.configs.ghiHinhFileMp4(hieuUngAIs.linkGhiHinh, viPham.FileAnh + ".mp4"));
@@ -4825,8 +4816,6 @@ namespace STM_AnNinh
                 viPham.GocGioiHan = poseChayAI.gocgioihan;
 
                 //lưu SQL
-                string tenBang = "tbl_fall_events";
-                string tableInsert_commandString = tenBang;
                 var cols_commandString = new Dictionary<string, object>
                 {
                     { "event_time", viPham.EventDateTime },
@@ -4852,7 +4841,7 @@ namespace STM_AnNinh
                     { "longitude", hieuUngAIs.kinhDo },
                     { "latitude", hieuUngAIs.viDo },
                 };
-                object ob = MainForm.configs.Try(() => (object)MainForm.configs.Repo.Events.Insert(tableInsert_commandString, cols_commandString), (object)null);
+                object ob = MainForm.configs.Try(() => (object)MainForm.configs.Repo.Events.InsertEvent(EventTypes.Fall, cols_commandString), (object)null);
 
                 Int64 idEvent = 0;
                 if (ob != null)
@@ -4860,7 +4849,6 @@ namespace STM_AnNinh
                     idEvent = Int64.Parse(ob.ToString());
 
                     //luu thong tin vao bang temp
-                    string tableInsert_commandTemp = "tbl_temp_fall_events";
                     var cols_commandTemp = new Dictionary<string, object>
                     {
                         { "id", idEvent },
@@ -4888,7 +4876,7 @@ namespace STM_AnNinh
                         { "latitude", hieuUngAIs.viDo },
                     };
 
-                    MainForm.configs.Try(() => { MainForm.configs.Repo.Events.Insert(tableInsert_commandTemp, cols_commandTemp); return true; });
+                    MainForm.configs.Try(() => { MainForm.configs.Repo.Events.InsertTemp(EventTypes.Fall, cols_commandTemp); return true; });
 
                     //ghi hình
                     Task.Run(() => MainForm.configs.ghiHinhFileMp4(hieuUngAIs.linkGhiHinh, viPham.FileAnh + ".mp4"));

@@ -122,7 +122,8 @@ namespace STM.Data.Tests
                     }
                 }
             }
-            Assert.True(checkedStatements > 30, "Quét được quá ít câu lệnh (" + checkedStatements + "), regex có thể hỏng");
+            // Phần lớn câu lệnh ghi sự kiện đã chuyển sang EventRepository (từ điển cột), được kiểm bằng EventTests.AppEventColumns_*; còn lại là SQL viết tay
+            Assert.True(checkedStatements > 10, "Quét được quá ít câu lệnh (" + checkedStatements + "), regex có thể hỏng");
             Assert.True(problems.Count == 0, string.Join("\n", problems.Distinct()));
         }
 

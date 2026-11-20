@@ -24,6 +24,24 @@ static class Program
 {
     static int warnings;
 
+    // Sự kiện cảnh báo AI đã gộp vào tbl_events (docs\KE_HOACH_GOP_BANG_SU_KIEN.md): column_map.tsv vẫn dùng tên bảng cũ làm khóa,
+    // khi chép được đổi đích sang tbl_events + event_type, cột riêng của loại vào extra (jsonb), id cũ vào legacy_id.
+    // Bảng tạm tbl_temp_*_events không chuyển (dữ liệu trong ngày, tự xóa hàng ngày).
+    static readonly Dictionary<string, (short Type, string[] Extra)> AiTables = new()
+    {
+        ["tbl_fire_smoke_events"] = (1, Array.Empty<string>()),
+        ["tbl_crowd_events"] = (2, new[] { "person_count" }),
+        ["tbl_restricted_area_events"] = (3, Array.Empty<string>()),
+        ["tbl_fight_events"] = (4, new[] { "ai_person_response_json", "rec_crop_image" }),
+        ["tbl_fall_events"] = (5, new[] { "left_angle", "right_angle", "limit_angle" }),
+    };
+    static readonly HashSet<string> RetiredTempTables = new()
+    {
+        "tbl_temp_crowd_events", "tbl_temp_restricted_area_events", "tbl_temp_fight_events", "tbl_temp_fire_smoke_events", "tbl_temp_fall_events", "tbl_temp_weapon_events"
+    };
+    static bool IsSkipped(TableMap m) => RetiredTempTables.Contains(m.NewTable);
+    static string Target(TableMap m) => AiTables.ContainsKey(m.NewTable) ? "tbl_events" : m.NewTable;
+
     static async Task<int> Main(string[] args)
     {
         string Arg(string n) { int i = Array.IndexOf(args, n); return i >= 0 && i + 1 < args.Length ? args[i + 1] : null; }
@@ -39,6 +57,9 @@ static class Program
         }
 
         var maps = LoadMap(Path.Combine(AppContext.BaseDirectory, "column_map.tsv"));
+        // --only <regex theo tên bảng PostgreSQL cũ trong column_map.tsv>: chỉ chuyển các bảng khớp (không chuyển RBAC), vd --only "_events$"
+        string only = Arg("--only");
+        if (only != null) maps = maps.Where(m => Regex.IsMatch(m.NewTable, only)).ToList();
         await using var src = new SqlConnection(sqlCs);
         await using var dst = new NpgsqlConnection(pgCs);
         await src.OpenAsync();
@@ -51,8 +72,8 @@ static class Program
 
         if (truncate)
         {
-            foreach (var m in maps)
-                await Exec(dst, $"TRUNCATE TABLE {m.NewTable} CASCADE");
+            foreach (var t in maps.Where(m => !IsSkipped(m)).Select(Target).Distinct())
+                await Exec(dst, $"TRUNCATE TABLE {t} CASCADE");
             await Exec(dst, "TRUNCATE TABLE tbl_user_roles, tbl_users, tbl_role_permissions CASCADE");
             await Exec(dst, "DELETE FROM tbl_roles");
         }
@@ -62,12 +83,15 @@ static class Program
             await CopyTable(src, dst, m, srcTables);
 
         // 2. Người dùng / phân quyền -> RBAC
-        await MigrateRbac(src, dst);
+        if (only == null) await MigrateRbac(src, dst);
 
         // 3. Đặt lại sequence identity
-        foreach (var m in maps) await ResetSequence(dst, m.NewTable);
-        await ResetSequence(dst, "tbl_users");
-        await ResetSequence(dst, "tbl_roles");
+        foreach (var t in maps.Where(m => !IsSkipped(m)).Select(Target).Distinct()) await ResetSequence(dst, t);
+        if (only == null)
+        {
+            await ResetSequence(dst, "tbl_users");
+            await ResetSequence(dst, "tbl_roles");
+        }
 
         Console.WriteLine($"\nXong. Cảnh báo: {warnings}");
         return 0;
@@ -134,11 +158,27 @@ static class Program
         return res;
     }
 
+    // Tạo partition tháng cho tbl_events từ tháng của dữ liệu cũ nhất đến 12 tháng tới (dữ liệu cũ không vào partition DEFAULT)
+    static async Task EnsureEventPartitions(NpgsqlConnection dst, DateTime from)
+    {
+        await Exec(dst, @"DO $$ DECLARE m date := date_trunc('month', @from::timestamp)::date; part text; BEGIN
+            WHILE m <= (date_trunc('month', now()) + interval '12 months')::date LOOP
+              part := 'tbl_events_' || to_char(m, 'YYYY_MM');
+              IF to_regclass(part) IS NULL THEN
+                EXECUTE format('CREATE TABLE %I PARTITION OF tbl_events FOR VALUES FROM (%L) TO (%L)', part, m, (m + interval '1 month')::date);
+              END IF;
+              m := (m + interval '1 month')::date;
+            END LOOP; END $$;".Replace("@from::timestamp", "'" + from.ToString("yyyy-MM-dd") + "'::timestamp"));
+    }
+
     static async Task CopyTable(SqlConnection src, NpgsqlConnection dst, TableMap m, List<string> existing)
     {
+        if (IsSkipped(m)) { Console.WriteLine($"{m.OldTable,-28} -> (bỏ qua: bảng tạm, không chuyển)"); return; }
         var sources = ResolveSources(m, existing);
         long total = 0, srcTotal = 0;
         bool hasSlot = m.NewTable == "tbl_temp_snapshot_events";
+        bool ai = AiTables.TryGetValue(m.NewTable, out var aiInfo);
+        string target = Target(m);
         foreach (var (table, slot) in sources)
         {
             var srcCols = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
@@ -158,23 +198,53 @@ static class Program
             srcTotal += n;
             if (n == 0) continue;
 
-            var colList = string.Join(", ", cols.Select(c => c.NewCol)) + (hasSlot ? ", slot" : "");
+            if (ai)
+            {
+                var minCol = cols.FirstOrDefault(c => c.NewCol == "event_time");
+                if (minCol != null)
+                {
+                    using var mc = new SqlCommand($"SELECT MIN([{minCol.OldCol}]) FROM [{table}]", src);
+                    var min = await mc.ExecuteScalarAsync();
+                    if (min is DateTime dtMin) await EnsureEventPartitions(dst, dtMin);
+                }
+            }
+
+            // AI: id cũ -> legacy_id (id mới do identity của tbl_events cấp), cột riêng của loại -> extra, thêm event_type
+            var write = ai ? cols.Where(c => c.NewCol != "id" && !aiInfo.Extra.Contains(c.NewCol)).ToList() : cols;
+            var colList = string.Join(", ", write.Select(c => c.NewCol)) + (hasSlot ? ", slot" : "") + (ai ? ", event_type, extra, legacy_id" : "");
             var sel = string.Join(", ", cols.Select(c => $"[{c.OldCol}]"));
             using var scmd = new SqlCommand($"SELECT {sel} FROM [{table}]", src) { CommandTimeout = 0 };
             using var reader = await scmd.ExecuteReaderAsync();
-            await using var writer = await dst.BeginBinaryImportAsync($"COPY {m.NewTable} ({colList}) FROM STDIN (FORMAT BINARY)");
+            await using var writer = await dst.BeginBinaryImportAsync($"COPY {target} ({colList}) FROM STDIN (FORMAT BINARY)");
             while (await reader.ReadAsync())
             {
                 await writer.StartRowAsync();
                 for (int i = 0; i < cols.Count; i++)
-                    await WriteValue(writer, cols[i], reader.GetValue(i), table);
+                    if (write.Contains(cols[i])) await WriteValue(writer, cols[i], reader.GetValue(i), table);
                 if (hasSlot) await writer.WriteAsync(slot ?? 0, NpgsqlDbType.Smallint);
+                if (ai)
+                {
+                    await writer.WriteAsync(aiInfo.Type, NpgsqlDbType.Smallint);
+                    var extra = new Dictionary<string, object>();
+                    long? legacyId = null;
+                    for (int i = 0; i < cols.Count; i++)
+                    {
+                        object v = reader.GetValue(i);
+                        if (cols[i].NewCol == "id" && v is not DBNull) legacyId = Convert.ToInt64(v);
+                        else if (aiInfo.Extra.Contains(cols[i].NewCol) && v is not DBNull)
+                            extra[cols[i].NewCol] = cols[i].PgType == "double precision" && double.TryParse(Convert.ToString(v, CultureInfo.InvariantCulture)?.Replace(',', '.'), NumberStyles.Float, CultureInfo.InvariantCulture, out var dv)
+                                ? dv : Convert.ToString(v, CultureInfo.InvariantCulture).Replace("\0", "");
+                    }
+                    if (extra.Count == 0) await writer.WriteNullAsync();
+                    else await writer.WriteAsync(System.Text.Json.JsonSerializer.Serialize(extra), NpgsqlDbType.Jsonb);
+                    if (legacyId.HasValue) await writer.WriteAsync(legacyId.Value, NpgsqlDbType.Bigint); else await writer.WriteNullAsync();
+                }
                 total++;
             }
             await writer.CompleteAsync();
         }
-        Console.WriteLine($"{m.OldTable,-28} -> {m.NewTable,-34} nguồn {srcTotal,6}  đã chép {total,6}  ({sources.Count} bảng nguồn)");
-        if (srcTotal != total) Warn($"{m.NewTable}: số dòng không khớp");
+        Console.WriteLine($"{m.OldTable,-28} -> {target,-34} nguồn {srcTotal,6}  đã chép {total,6}  ({sources.Count} bảng nguồn)");
+        if (srcTotal != total) Warn($"{target}: số dòng không khớp");
     }
 
     static async Task WriteValue(NpgsqlBinaryImporter w, ColMap c, object v, string table)

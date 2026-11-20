@@ -22,6 +22,9 @@ namespace STM.Data.Tests
             Assert.Throws<ArgumentException>(() => repo.Insert("tbl_users", cols));
             Assert.Throws<ArgumentException>(() => repo.Insert("tbl_face_events", new Dictionary<string, object> { { "a; drop", 1 } }));
             Assert.Throws<ArgumentException>(() => repo.SetReview("users", 1, 1, "r", null));
+            Assert.Throws<ArgumentException>(() => repo.SetReview("tbl_crowd_events", 1, 1, "r", null));   // bảng cũ đã gộp vào tbl_events
+            Assert.Throws<ArgumentException>(() => repo.InsertEvent(99, cols));                           // loại không có
+            Assert.Throws<ArgumentException>(() => repo.InsertEvent(EventTypes.Fall, new Dictionary<string, object> { { "person_count", "3" } }));   // person_count chỉ hợp lệ với đám đông
         }
 
         [Fact]
@@ -72,12 +75,16 @@ namespace STM.Data.Tests
         {
             fx.RequireDb();
             var repo = new EventRepository(fx.Strict);
-            long id = repo.Insert("tbl_crowd_events", new Dictionary<string, object> { { "event_time", DateTime.Now }, { "person_count", "3/10" } });
-            repo.Insert("tbl_temp_crowd_events", new Dictionary<string, object> { { "id", id }, { "event_time", DateTime.Now.AddDays(-2) }, { "person_count", "3/10" } });
-            Assert.Equal(1, fx.Strict.Scalar<int>("select count(*) from tbl_temp_crowd_events where id = @id", new { id }));
+            long id = repo.InsertEvent(EventTypes.Crowd, new Dictionary<string, object> { { "event_time", DateTime.Now }, { "person_count", "3/10" } });
+            repo.InsertTemp(EventTypes.Crowd, new Dictionary<string, object> { { "id", id }, { "event_time", DateTime.Now.AddDays(-2) }, { "person_count", "3/10" } });
+            Assert.Equal(1, fx.Strict.Scalar<int>("select count(*) from tbl_temp_events where id = @id", new { id }));
+            // person_count nằm trong extra (jsonb), event_type = 2
+            var row = fx.Strict.GetTable("select event_type, extra->>'person_count' as pc from tbl_events where id = @id", new { id });
+            Assert.Equal(2, Convert.ToInt32(row.Rows[0]["event_type"]));
+            Assert.Equal("3/10", row.Rows[0]["pc"]);
 
             repo.CleanTempBefore(DateTime.Now.AddDays(-1));
-            Assert.Equal(0, fx.Strict.Scalar<int>("select count(*) from tbl_temp_crowd_events where id = @id", new { id }));
+            Assert.Equal(0, fx.Strict.Scalar<int>("select count(*) from tbl_temp_events where id = @id", new { id }));
 
             repo.CreatePartitions(12);   // gọi lại không lỗi
         }

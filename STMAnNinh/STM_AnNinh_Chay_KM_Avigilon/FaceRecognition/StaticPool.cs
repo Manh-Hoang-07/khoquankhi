@@ -26,18 +26,18 @@ namespace STM_AnNinh
         public static bool isRestartAppByError = false;
         public static bool prepareToRestartOrShutdown = false;
 
-        public static bool isCoKhuonMat = false;
+        public static bool isCoKhuonMat = true;
         public static bool isCoBienSo = true;
         public static bool isCoDamDong = true;
-        public static bool isCoVungCam = false;
-        public static bool isCoVuKhi = false;
-        public static bool isCoNga = false;
-        public static bool isCoKhoiChay = false;
-        public static bool isCoCamChe = false;
-        public static bool isCoDanhNhau = false;
-        public static bool isCoNguoiRoiViTri = false;
+        public static bool isCoVungCam = true;
+        public static bool isCoVuKhi = true;
+        public static bool isCoNga = true;
+        public static bool isCoKhoiChay = true;
+        public static bool isCoCamChe = true;
+        public static bool isCoDanhNhau = true;
+        public static bool isCoNguoiRoiViTri = true;
 
-        public static bool allowCamToanCanh = false;
+        public static bool allowCamToanCanh = true;
         public static bool showAbout = true;
 
         public static string SystemName = "CMS-AIS_ANPR";

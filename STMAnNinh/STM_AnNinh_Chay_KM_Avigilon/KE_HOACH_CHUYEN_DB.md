@@ -81,3 +81,6 @@ DB nguồn: SQL Server `DBSTMANNINH_KhoQuanKhi`. Đích: PostgreSQL `dbstmanninh
 - Lỗi DB nay luôn ném exception; `Configuration` giữ các hàm bọc (`ExecuteCommand/GetTable/GetValue/Try`) trả false/null cho giao diện, nguyên nhân ghi log qua `db_Error` và `lastDbError`.
 - Chưa build trong Visual Studio; test `Tests\STM.Data.Tests` biên dịch được, chưa chạy với DB thật.
 - Đã gom toàn bộ SQL của form/`Configuration`/`ucCamera`/`MainForm`/`RESTServer` vào `FaceRecognition\Repository` (chi tiết: `KE_HOACH_GON_PG.md` mục 8). Biên dịch thử toàn bộ ứng dụng bằng project tạm: sạch, trừ 2 lỗi thiếu Excel Interop trên máy này.
+
+## Cập nhật 2026-11-20: gộp sự kiện cảnh báo AI vào `tbl_events`
+Xem `docs\KE_HOACH_GOP_BANG_SU_KIEN.md` (mục 13: trạng thái). Mã ghi: `EventRepository.InsertEvent/InsertTemp(EventTypes.X, ...)`; DDL: `Database\02_tables.sql`, `03_partitions.sql`; chuyển dữ liệu: Server `Migrations\V004`; xóa bảng cũ: `Database\06_xoa_bang_su_kien_cu.sql`. `Tools\DbMigrator` (SQL Server → PostgreSQL) chưa đổi đích sang `tbl_events`.
