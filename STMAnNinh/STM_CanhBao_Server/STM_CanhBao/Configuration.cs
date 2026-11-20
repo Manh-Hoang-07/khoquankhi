@@ -352,22 +352,6 @@ namespace STM_CanhBao
             return Try(() => Migrator.GetCurrentVersion(db, SchemaModule), 0);
         }
 
-        /// <summary>Phần mềm không tự nâng cấp CSDL: chỉ so version hiện tại với version mới nhất của các script nhúng. Trả null nếu đủ, ngược lại là thông báo.</summary>
-        public string CheckSchemaVersion()
-        {
-            try
-            {
-                int can = Migrator.LoadEmbedded(typeof(Configuration).Assembly, "Migrations.").Select(s => s.Version).DefaultIfEmpty(0).Max();
-                int hien = Migrator.GetCurrentVersion(db, SchemaModule);
-                return hien >= can ? null : "CSDL đang ở version " + hien + ", phần mềm cần version " + can + ".";
-            }
-            catch (Exception ex)
-            {
-                logger.Error("Kiểm tra version CSDL lỗi: " + ex);
-                return "Không kiểm tra được version CSDL: " + ex.Message;
-            }
-        }
-
 
         /// <summary>Áp dụng các script trong thư mục Migrations (nhúng trong exe) chưa chạy. Chỉ gọi khi người dùng yêu cầu rõ (tham số --migrate). Trả null nếu thành công, ngược lại là thông báo lỗi.</summary>
         public string MigrateDatabase()
