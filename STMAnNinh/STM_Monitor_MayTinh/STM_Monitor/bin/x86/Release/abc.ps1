@@ -1,1 +1,0 @@
-xcopy E:\elastic8\elasticsearch-8.3.3 D:\Backup_Database\25_11_2022\elasticsearch-8.3.3 /c /s
