@@ -35,14 +35,8 @@ namespace STM_CanhBao
             configs.LoadAppSettingFile();
             configs.LoadDatabaseConfigFile();
 
-            // kiểm tra kết nối PostgreSQL và version CSDL. Client KHÔNG tự nâng cấp CSDL: chạy "STM_CanhBao.exe --migrate" của STM_CanhBao_Server.
-            if (configs.OpenDatabase())
-            {
-                string loiVersion = configs.CheckSchemaVersion();
-                if (loiVersion != null)
-                    MessageBox.Show(loiVersion + Environment.NewLine + Environment.NewLine + "Hãy nâng cấp CSDL bằng STM_CanhBao_Server (STM_CanhBao.exe --migrate, tài khoản PostgreSQL có quyền tạo bảng) trước khi dùng Client.", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-            }
-            else
+            // kiểm tra kết nối PostgreSQL (không kiểm tra version CSDL)
+            if (!configs.OpenDatabase())
                 MessageBox.Show("Không kết nối được CSDL PostgreSQL:" + Environment.NewLine + configs.lastDbError, "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                      
             if (configs.isPhanMemServer)

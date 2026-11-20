@@ -344,34 +344,6 @@ namespace STM_CanhBao
             return ok;
         }
 
-        /// <summary>Tên module trong tbl_schema_versions (lịch sử migrate của STM_CanhBao_Server; Client dùng chung CSDL và chỉ kiểm tra).</summary>
-        public const string SchemaModule = "canhbao";
-        /// <summary>Version CSDL tối thiểu Client cần (V003: bộ IO, điểm báo động, camera). Client không tự nâng cấp CSDL: chạy "STM_CanhBao.exe --migrate" của Server.</summary>
-        public const int MinSchemaVersion = 3;
-
-        /// <summary>Version CSDL cao nhất đã áp dụng của module canhbao (0 nếu chưa có).</summary>
-        public int GetSchemaVersion()
-        {
-            bool exists = db.Scalar<bool>("select to_regclass('tbl_schema_versions') is not null");
-            if (!exists) return 0;
-            return db.Scalar<int?>("select max(version) from tbl_schema_versions where module = @module", new { module = SchemaModule }) ?? 0;
-        }
-
-        /// <summary>Trả null nếu CSDL đủ version, ngược lại là thông báo (không sửa gì trong CSDL).</summary>
-        public string CheckSchemaVersion()
-        {
-            try
-            {
-                int hien = GetSchemaVersion();
-                return hien >= MinSchemaVersion ? null : "CSDL đang ở version " + hien + ", phần mềm cần tối thiểu version " + MinSchemaVersion + ".";
-            }
-            catch (Exception ex)
-            {
-                logger.Error("Kiểm tra version CSDL lỗi: " + ex);
-                return "Không kiểm tra được version CSDL: " + ex.Message;
-            }
-        }
-
         public bool IsDatabaseConnected()
         {
             if (db == null) return false;
