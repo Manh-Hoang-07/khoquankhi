@@ -141,8 +141,8 @@ namespace STM_CanhBao
         public MonitoredComputerRecord GetRecentStatus(long id, int seconds)
         {
             return Db.QueryFirstOrDefault<MonitoredComputerRecord>(
-                "select * from tbl_monitored_computers where id = @id and updated_at >= @t order by id desc limit 1",
-                new { id, t = DateTime.Now.AddSeconds(-seconds) });
+                "select * from tbl_monitored_computers where id = @id and updated_at >= localtimestamp - make_interval(secs => @secs) order by id desc limit 1",
+                new { id, secs = (double)seconds });
         }
     }
 

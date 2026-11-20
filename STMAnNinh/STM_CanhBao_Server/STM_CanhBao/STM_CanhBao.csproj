@@ -333,6 +333,9 @@
     <EmbeddedResource Include="Migrations\V003__danh_dau_cot_cu_deprecated.sql">
       <LogicalName>Migrations.V003__danh_dau_cot_cu_deprecated.sql</LogicalName>
     </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\V004__gop_su_kien_tbl_events.sql">
+      <LogicalName>Migrations.V004__gop_su_kien_tbl_events.sql</LogicalName>
+    </EmbeddedResource>
     <EmbeddedResource Include="AnalogClockNew.resx">
       <DependentUpon>AnalogClockNew.cs</DependentUpon>
     </EmbeddedResource>
