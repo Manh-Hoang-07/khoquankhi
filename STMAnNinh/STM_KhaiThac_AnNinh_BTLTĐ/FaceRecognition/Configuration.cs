@@ -289,13 +289,6 @@ namespace STM_KhaiThac_AnNinh
 
                 Application.Exit();
             }
-            else
-            {
-                // KHÔNG tự nâng cấp CSDL khi khởi động: chỉ báo nếu thiếu version
-                string loiVersion = CheckSchemaVersion();
-                if (loiVersion != null)
-                    MessageBox.Show(loiVersion + Environment.NewLine + Environment.NewLine + "Chạy \"" + Path.GetFileName(Application.ExecutablePath) + " --migrate\" (module khaithac) hoặc nhờ quản trị viên chạy \"--migrate\" của STM_CanhBao_Server (module canhbao) trước khi dùng đủ chức năng.", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-            }
 
             LoadOEMinfo();
             CheckLocalReport();
@@ -363,38 +356,7 @@ namespace STM_KhaiThac_AnNinh
             logger.Error("SQL lỗi: " + ex.Message + " | " + sql);
         }
 
-        /// <summary>Version CSDL cao nhất đã áp dụng của một module trong tbl_schema_versions (0 nếu chưa có).</summary>
-        public int GetSchemaVersion(string module)
-        {
-            bool exists = db.Scalar<bool>("select to_regclass('tbl_schema_versions') is not null");
-            if (!exists) return 0;
-            return db.Scalar<int?>("select max(version) from tbl_schema_versions where module = @module", new { module = module }) ?? 0;
-        }
-
-        /// <summary>Thông báo (hoặc null nếu đủ) khi CSDL chưa được nâng cấp. Phần mềm KHÔNG tự nâng cấp khi khởi động: chạy "--migrate" của phần mềm sở hữu module.</summary>
-        public string CheckSchemaVersion()
-        {
-            try
-            {
-                var thieu = new List<string>();
-                int khaithac = GetSchemaVersion(SchemaModuleKhaiThac);
-                if (khaithac < MinSchemaKhaiThac) thieu.Add("module '" + SchemaModuleKhaiThac + "' version " + khaithac + " (cần >= " + MinSchemaKhaiThac + ", chạy \"--migrate\" của phần mềm này)");
-                int canhbao = GetSchemaVersion(SchemaModuleCanhBao);
-                if (canhbao < MinSchemaCanhBao) thieu.Add("module '" + SchemaModuleCanhBao + "' version " + canhbao + " (cần >= " + MinSchemaCanhBao + ", chạy \"--migrate\" của STM_CanhBao_Server)");
-                return thieu.Count == 0 ? null : "CSDL chưa được nâng cấp: " + string.Join("; ", thieu) + ".";
-            }
-            catch (Exception ex)
-            {
-                logger.Error("Kiểm tra version CSDL lỗi: " + ex);
-                return "Không kiểm tra được version CSDL: " + ex.Message;
-            }
-        }
-
         public const string SchemaModuleKhaiThac = "khaithac";
-        public const int MinSchemaKhaiThac = 1;
-        /// <summary>Module của STM_CanhBao_Server (bộ IO, điểm báo động, camera của tủ kỹ thuật).</summary>
-        public const string SchemaModuleCanhBao = "canhbao";
-        public const int MinSchemaCanhBao = 4;   // V004: tbl_events (gộp sự kiện cảnh báo AI)
 
         // get current datetime
         public DateTime GetDateTimeFromServer()

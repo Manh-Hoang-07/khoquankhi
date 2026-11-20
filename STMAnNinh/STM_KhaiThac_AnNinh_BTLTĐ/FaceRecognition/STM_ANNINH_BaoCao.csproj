@@ -353,12 +353,6 @@
     </Reference>
   </ItemGroup>
   <ItemGroup>
-    <Compile Include="Form1.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="Form1.Designer.cs">
-      <DependentUpon>Form1.cs</DependentUpon>
-    </Compile>
     <Compile Include="FormBaoCao\frmBaoCaoVuViecTracking2.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -933,9 +927,6 @@
       <DependentUpon>Resources.resx</DependentUpon>
     </Compile>
     <Compile Include="Win32.cs" />
-    <EmbeddedResource Include="Form1.resx">
-      <DependentUpon>Form1.cs</DependentUpon>
-    </EmbeddedResource>
     <EmbeddedResource Include="FormBaoCao\frmBaoCaoVuViecTracking2.en-US.resx">
       <DependentUpon>frmBaoCaoVuViecTracking2.cs</DependentUpon>
     </EmbeddedResource>
