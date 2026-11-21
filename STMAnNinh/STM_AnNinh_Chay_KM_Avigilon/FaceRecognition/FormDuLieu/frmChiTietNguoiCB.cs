@@ -474,6 +474,10 @@ namespace STM_AnNinh
                 picAnhDoiTuongPhu.Image = null;
                 picAnhKMPhu.Image = null;
 
+                // Click vào tiêu đề cột / vùng trống / grid chưa có dòng thì CurrentRow = null
+                if (dataGridViewKM.CurrentRow == null || e.RowIndex < 0)
+                    return;
+
                 if (dataGridViewKM.CurrentRow.Cells["LoaiAnhColumn"].Value.ToString() == "")
                 {
                     string fileAnh = dataGridViewKM.CurrentRow.Cells["FileAnhColumn"].Value.ToString();

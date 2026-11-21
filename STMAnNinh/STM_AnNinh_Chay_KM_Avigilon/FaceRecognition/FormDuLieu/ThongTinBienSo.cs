@@ -288,7 +288,7 @@ namespace STM_AnNinh
             if (panelXemAnh.Visible == false)
             {
                 panelXemAnh.Visible = true;
-                chromiumWebBrowser1.LoadUrl("file:///" + Application.StartupPath + "/XemAnh/XemAnh.html");
+                StaticPool.MoXemAnh(chromiumWebBrowser1, picAnhToanCanh.Image);
                 btnBatZoom.Text = "Tắt Zoom";
                 return;
             }

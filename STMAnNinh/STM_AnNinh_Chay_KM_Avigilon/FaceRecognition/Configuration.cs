@@ -387,7 +387,12 @@ namespace STM_AnNinh
         public T Try<T>(Func<T> action, T onError)
         {
             try { return action(); }
-            catch { return onError; }
+            catch (Exception ex)
+            {
+                // Trước đây nuốt lỗi im lặng → lỗi DB (ví dụ insert sự kiện) không ai biết. Giờ ghi log.
+                try { logger.Error("DB/Try error: " + ex.ToString()); } catch { }
+                return onError;
+            }
         }
 
         public bool IsMainDatabaseConnected()

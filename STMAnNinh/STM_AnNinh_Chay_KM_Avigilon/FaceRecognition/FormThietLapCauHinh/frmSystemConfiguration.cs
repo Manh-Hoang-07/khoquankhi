@@ -10,6 +10,7 @@ using SilverSea.Video.Tools;
 using SilverSea.IODevice;
 using System.Diagnostics;
 using System.Runtime.InteropServices;
+using Newtonsoft.Json.Linq;
 
 namespace STM_AnNinh
 {
@@ -26,6 +27,7 @@ namespace STM_AnNinh
             public TextBox Info;
             public Button ThietLap;
             public Button Play;
+            public Button Xoa;
         }
         private readonly List<CameraRow> cameraRows = new List<CameraRow>();
         private Panel pnlCameraRows;
@@ -73,6 +75,7 @@ namespace STM_AnNinh
             btnAddCamera.Click += btnAddCamera_Click;
             this.Controls.Add(btnAddCamera);
             btnAddCamera.BringToFront();
+
         }
 
         private void HienThiDanhSachCamera()
@@ -84,6 +87,9 @@ namespace STM_AnNinh
                 r.Panel.Dispose();
             }
             cameraRows.Clear();
+
+            // đã đạt số camera tối đa thì ẩn nút thêm mới
+            btnAddCamera.Visible = MainForm.configs.cameras.Count < MainForm.maxCamera;
 
             for (int i = 0; i < MainForm.configs.cameras.Count; i++)
                 cameraRows.Add(TaoDongCamera(i));
@@ -114,7 +120,25 @@ namespace STM_AnNinh
             row.Play = (Button)SaoChep(btnCamera1_Setting);
             row.Play.Click += delegate { CaiDatAnhCamera(cameraRows.IndexOf(row)); };
 
+            // nút xóa ở cuối dòng: thu hẹp ô thông tin và dời 2 nút sang trái để lấy chỗ
+            const int choNutXoa = 32;
+            row.Info.Width -= choNutXoa;
+            row.ThietLap.Left -= choNutXoa;
+            row.Play.Left -= choNutXoa;
+            row.Xoa = new Button();
+            row.Xoa.Text = "✕";
+            row.Xoa.ForeColor = Color.Firebrick;
+            row.Xoa.Font = new Font(row.Play.Font.FontFamily, 10f, FontStyle.Bold);
+            row.Xoa.Size = new Size(28, row.Play.Height);
+            row.Xoa.Location = new Point(row.Play.Right + 4, row.Play.Top);
+            row.Xoa.Anchor = row.Play.Anchor;
+            row.Xoa.UseVisualStyleBackColor = true;
+            row.Xoa.Enabled = MainForm.configs.currentUser.CauHinhHeThong;
+            row.Xoa.Click += delegate { XoaCamera(cameraRows.IndexOf(row)); };
+            new ToolTip().SetToolTip(row.Xoa, "Xóa camera này");
+
             row.Panel.Controls.Add(row.Info);
+            row.Panel.Controls.Add(row.Xoa);
             row.Panel.Controls.Add(row.ThietLap);
             row.Panel.Controls.Add(row.Check);
             row.Panel.Controls.Add(row.Play);
@@ -180,9 +204,118 @@ namespace STM_AnNinh
                 "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
         }
 
+        private void XoaCamera(int index)
+        {
+            if (index < 0 || index >= MainForm.configs.cameras.Count)
+                return;
+
+            string ten = "Camera " + (index + 1).ToString("00");
+            string noiDung = "Xóa " + ten + " khỏi cấu hình?\nThao tác này không thể hoàn tác. Cần khởi động lại phần mềm để áp dụng.";
+            if (index < MainForm.configs.cameras.Count - 1)
+                noiDung += "\nCác camera phía sau sẽ được dồn lên (số thứ tự đổi, ID camera giữ nguyên).";
+
+            if (MessageBox.Show(noiDung, "Xác nhận xóa camera", MessageBoxButtons.YesNo,
+                    MessageBoxIcon.Warning, MessageBoxDefaultButton.Button2) != DialogResult.Yes)
+                return;
+
+            // các dữ liệu khác tham chiếu camera theo số thứ tự phải được cập nhật trước khi xóa
+            // (kể cả camera cuối: có thể đang là cam toàn cảnh / cam mở cửa của ai đó)
+            if (!CapNhatThamChieuChiSoCamera(index))
+                return;
+
+            MainForm.configs.cameras.RemoveAt(index);
+            MainForm.configs.SaveCameraConfigFile();
+            Configuration.logger.Information("Đã xóa " + ten + " khỏi cấu hình");
+
+            HienThiDanhSachCamera();
+        }
+
+        /// <summary>Quy tắc dịch chỉ số sau khi xóa camera ở viTriXoa: trùng -> -1 (bỏ), lớn hơn -> trừ 1.</summary>
+        private static int DichChiSo(int chiSo, int viTriXoa)
+        {
+            if (chiSo == viTriXoa) return -1;
+            return chiSo > viTriXoa ? chiSo - 1 : chiSo;
+        }
+
+        /// <summary>
+        /// Cập nhật các tham chiếu theo số thứ tự camera: "Index Cam Toàn Cảnh" của các camera còn lại
+        /// (trong JSON GPS) và danh sách camera được mở cửa của từng người (tbl_employees.door_camera_indexes).
+        /// Trả về false nếu lỗi (khi đó không xóa camera).
+        /// </summary>
+        private bool CapNhatThamChieuChiSoCamera(int viTriXoa)
+        {
+            try
+            {
+                // 1) danh sách cửa của từng người, định dạng "0=2=3" (chỉ số bắt đầu từ 0)
+                var capNhat = new List<KeyValuePair<long, string>>();
+                DataTable dt = MainForm.configs.db.GetTable(
+                    "select id, door_camera_indexes from tbl_employees where door_camera_indexes is not null and door_camera_indexes <> ''");
+                foreach (DataRow row in dt.Rows)
+                {
+                    string cu = Convert.ToString(row["door_camera_indexes"]);
+                    var moi = new List<string>();
+                    foreach (string s in cu.Split('='))
+                    {
+                        int v;
+                        if (!int.TryParse(s.Trim(), out v)) continue;
+                        v = DichChiSo(v, viTriXoa);
+                        if (v >= 0) moi.Add(v.ToString());
+                    }
+                    string chuoiMoi = string.Join("=", moi.ToArray());
+                    if (chuoiMoi != cu)
+                        capNhat.Add(new KeyValuePair<long, string>(Convert.ToInt64(row["id"]), chuoiMoi));
+                }
+
+                if (capNhat.Count > 0)
+                {
+                    MainForm.configs.db.InTransaction(tx =>
+                    {
+                        foreach (var kv in capNhat)
+                            tx.Execute("update tbl_employees set door_camera_indexes = @d where id = @id", new { d = kv.Value, id = kv.Key });
+                    });
+                    Configuration.logger.Information("Xóa camera: đã cập nhật quyền mở cửa của " + capNhat.Count + " người");
+                }
+
+                // 2) Index Cam Toàn Cảnh của các camera khác (nằm trong JSON ở trường GPS)
+                for (int i = 0; i < MainForm.configs.cameras.Count; i++)
+                {
+                    if (i == viTriXoa) continue;
+                    Camera cam = MainForm.configs.cameras[i];
+                    if (string.IsNullOrEmpty(cam.GPS)) continue;
+
+                    JObject jo;
+                    try { jo = JObject.Parse(cam.GPS); }
+                    catch { continue; } // GPS không phải JSON cấu hình AI
+
+                    JToken tk = jo["indexCamToanCanh"];
+                    if (tk == null || tk.Type != JTokenType.Integer) continue;
+                    int cu = (int)tk;
+                    if (cu < 0) continue;
+                    int moi = DichChiSo(cu, viTriXoa);
+                    if (moi != cu)
+                    {
+                        jo["indexCamToanCanh"] = moi;
+                        cam.GPS = jo.ToString(Newtonsoft.Json.Formatting.None);
+                    }
+                }
+                return true;
+            }
+            catch (Exception ex)
+            {
+                Configuration.logger.Error("Xóa camera - cập nhật chỉ số tham chiếu lỗi: " + ex.ToString());
+                MessageBox.Show("Không cập nhật được dữ liệu tham chiếu camera (quyền mở cửa / cam toàn cảnh), đã hủy xóa camera.\n" + ex.Message,
+                    "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MainForm.configs.LoadCameraConfigFile(); // hoàn lại các chỉnh sửa GPS trong bộ nhớ
+                return false;
+            }
+        }
+
         private static Camera TaoCameraTrong(int index)
         {
+            // ID mới = ID lớn nhất hiện có + 1 (không dùng lại ID của camera đã xóa, tránh gắn nhầm sự kiện cũ)
             int n = index + 1;
+            foreach (Camera c in MainForm.configs.cameras)
+                if (c.ID >= n) n = c.ID + 1;
             Camera camera = new Camera();
             camera.Enable = false;
             camera.ID = n;

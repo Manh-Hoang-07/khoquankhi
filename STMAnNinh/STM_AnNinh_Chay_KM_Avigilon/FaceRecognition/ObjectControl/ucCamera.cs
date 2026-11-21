@@ -51,8 +51,26 @@ namespace STM_AnNinh
         private System.Timers.Timer saveESTimer = new System.Timers.Timer();
         private System.Windows.Forms.Timer autoCaptureTimer = new System.Windows.Forms.Timer();
 
+        private DateTime lastDiagKC = DateTime.MinValue;
         private string selected_ai = "";
         private HieuUngAI hieuUngAIs = new HieuUngAI();
+
+        /// <summary>Đọc cấu hình AI từ JSON; GPS rỗng/null/sai định dạng thì trả về cấu hình mặc định (không bao giờ null).</summary>
+        private static HieuUngAI DocHieuUngAI(string json)
+        {
+            try
+            {
+                if (!string.IsNullOrWhiteSpace(json))
+                {
+                    HieuUngAI kq = JsonConvert.DeserializeObject<HieuUngAI>(json);
+                    if (kq != null) return kq;
+                }
+            }
+            catch (JsonException)
+            {
+            }
+            return new HieuUngAI();
+        }
 
         private string tenCameras = "Chưa thiết lập";
         private DiemGS currentDiemGS = new DiemGS();
@@ -124,7 +142,7 @@ namespace STM_AnNinh
                     prepareToStop = false;
 
                     // lấy các setting AI của camera
-                    hieuUngAIs = JsonConvert.DeserializeObject<HieuUngAI>(currentCamera.GPS);
+                    hieuUngAIs = DocHieuUngAI(currentCamera.GPS);
 
                     selected_ai = get_selected_ai_description(hieuUngAIs);
                     labelCameraName.Text = "CAM" + (indexCamera + 1) + " [" + selected_ai + "]";
@@ -163,7 +181,8 @@ namespace STM_AnNinh
                         tenCameras = currentCamera.LaneLocation;
 
                     // lay cac thong tin ve diem giam sat
-                    currentDiemGS = MainForm.configs.diemGSs.GetDiemGiamSatByTenDiemGS(tenCameras);
+                    // camera chưa gán điểm giám sát -> GetDiemGiamSatByTenDiemGS trả null, các chỗ dùng currentDiemGS.* sẽ lỗi và bị nuốt (không hiện cảnh báo)
+                    currentDiemGS = MainForm.configs.diemGSs.GetDiemGiamSatByTenDiemGS(tenCameras) ?? new DiemGS();
 
                     {
                         currentCamera.Start();
@@ -370,6 +389,7 @@ namespace STM_AnNinh
         List<RangeTime> RangeTimesVungCam = new List<RangeTime>();   
         public void StartAnalyze()
         {
+            Configuration.logger.Information("[KC-DIAG] CAM " + currentCamera.ID + " StartAnalyze: CaptureMode=" + currentCamera.CaptureMode + " (0=Khong chup, 1=Chuyen dong, 2=Chu ky), isChay=" + (hieuUngAIs != null && hieuUngAIs.isChay) + ", GPS rong=" + string.IsNullOrEmpty(currentCamera.GPS));
             if (currentCamera.CaptureMode == 1)
             {
                 currentCamera.DisplayMotionRegion = true;
@@ -600,6 +620,7 @@ namespace STM_AnNinh
         #endregion
 
         #region Task Chup Anh
+        private DateTime lastDiagKM = DateTime.UtcNow.AddDays(-1);
         private DateTime lastTimeXuLyKhuonMat = DateTime.UtcNow;
         private DateTime lastTimeXuLyBienSo = DateTime.UtcNow;
         private DateTime lastTimeXuLyDamDong = DateTime.UtcNow;
@@ -636,6 +657,18 @@ namespace STM_AnNinh
 
                         Stopwatch st = new Stopwatch();
                         st.Start();
+
+                        if (hieuUngAIs.isNDKhuonMat && DateTime.UtcNow.Subtract(lastDiagKM).TotalSeconds >= 30)
+                        {
+                            lastDiagKM = DateTime.UtcNow;
+                            Configuration.logger.Information("[KM-DIAG] CAM " + currentCamera.ID + ": FPS=" + currentCamera.FPS + ", GPS='" + currentCamera.GPS + "', isKichHienThongTinBS=" + MainForm.configs.isKichHienThongTinBS + ", isTamDungXuLyDoMoDSKhuonMatCanhBao=" + MainForm.configs.isTamDungXuLyDoMoDSKhuonMatCanhBao + ", thoigianTamHoanXuLy=" + MainForm.configs.thoigianTamHoanXuLy.ToString("HH:mm:ss"));
+                        }
+
+                        if (hieuUngAIs.isChay && DateTime.UtcNow.Subtract(lastDiagKC).TotalSeconds >= 30)
+                        {
+                            lastDiagKC = DateTime.UtcNow;
+                            Configuration.logger.Information("[KC-DIAG] CAM " + currentCamera.ID + ": FPS=" + currentCamera.FPS + ", GPS rong=" + (currentCamera.GPS == "") + ", isKichHienThongTinBS=" + MainForm.configs.isKichHienThongTinBS + ", isTamDungXuLyDoMoDSKhuonMatCanhBao=" + MainForm.configs.isTamDungXuLyDoMoDSKhuonMatCanhBao + ", timerKhoiChay=" + hieuUngAIs.timerKhoiChay + ", tgKhoa=" + hieuUngAIs.tgKhoaGiua2CBKhoiChayLienTiep + ", API=" + MainForm.configs.apiVuKhiIP + ":" + MainForm.configs.apiVuKhiPort);
+                        }
 
                         if (currentCamera.FPS >= 1)
                         {
@@ -2128,6 +2161,7 @@ namespace STM_AnNinh
                         {
                             // Gửi Request tới server nhận dạng khuôn mặt
                             var response = client.Execute(request);
+                            Configuration.logger.Information("[KM-DIAG] CAM " + currentCamera.ID + " AI face " + diaChiAPI + " -> " + response.StatusCode + " len=" + (response.Content == null ? -1 : response.Content.Length) + (response.ErrorMessage != null ? " err=" + response.ErrorMessage : ""));
 
                             #endregion
 
@@ -2388,6 +2422,7 @@ namespace STM_AnNinh
                                                 };
 
                                                 object ob = MainForm.configs.Try(() => (object)MainForm.configs.Repo.Events.Insert(tableInsert_commandString, cols_commandString), (object)null);
+                                                Configuration.logger.Information("[KM-DIAG] CAM " + currentCamera.ID + " insert tbl_face_events -> id=" + (ob == null ? "NULL (lỗi, xem DB/Try error)" : ob.ToString()));
                                                 if (ob != null)
                                                 {
                                                     Int64 idEvent = Int64.Parse(ob.ToString());
@@ -4088,13 +4123,20 @@ namespace STM_AnNinh
 
                 stopwatch.Stop();
 
+                Configuration.logger.Information("[KC-DIAG] CAM " + currentCamera.ID + " AI khoi chay " + diaChiAPI + " -> " + response.StatusCode + " " + stopwatch.ElapsedMilliseconds + "ms len=" + (response.Content == null ? -1 : response.Content.Length) + " noidung=" + (response.Content == null ? "" : (response.Content.Length > 300 ? response.Content.Substring(0, 300) : response.Content)));
+
                 if (response.StatusCode == System.Net.HttpStatusCode.OK)
                 {
                     string retStr = response.Content;
                     if (retStr != "" && retStr.Length > 3)
                     {
                         TraLoiFull_AI_KhoiChay traLoiFull_AI_AnNinh = JsonConvert.DeserializeObject<TraLoiFull_AI_KhoiChay>(retStr);
-                        if (traLoiFull_AI_AnNinh.message == "ok")
+                        if (traLoiFull_AI_AnNinh == null || traLoiFull_AI_AnNinh.message != "ok")
+                        {
+                            LogError("CAM: " + currentCamera.ID + " AI khói cháy (" + diaChiAPI + ") trả message không phải ok: " + retStr);
+                            XoaFileAnToan(anhChupYeuCauNDKhoiChay);
+                        }
+                        else
                         {
                             List<VuKhiChayAI> listKhoiChays = traLoiFull_AI_AnNinh.ketquaNDKhoiChay;
                             if (listKhoiChays != null && listKhoiChays.Count > 0)
@@ -4175,6 +4217,7 @@ namespace STM_AnNinh
                 }
                 else
                 {
+                    LogError("CAM: " + currentCamera.ID + " gọi AI khói cháy " + diaChiAPI + "/NhanDangKhoiChayAI thất bại, status=" + response.StatusCode + ", lỗi=" + response.ErrorMessage);
                     XoaFileAnToan(anhChupYeuCauNDKhoiChay);
                 }
 
@@ -4400,7 +4443,8 @@ namespace STM_AnNinh
             }
             catch (Exception ex)
             {
-                //MessageBox.Show(ex.ToString());
+                // trước đây nuốt lỗi im lặng -> AI báo có cháy nhưng không hiện lên giao diện mà không biết lý do
+                LogError("CAM: " + currentCamera.ID + "-" + currentCamera.Name + ", XuLyKhoiChay error: " + ex.ToString());
             }
         }
         #endregion
@@ -4957,7 +5001,7 @@ namespace STM_AnNinh
                         StopAnalyze();
 
                         // lấy các setting AI của camera
-                        hieuUngAIs = JsonConvert.DeserializeObject<HieuUngAI>(currentCamera.GPS);
+                        hieuUngAIs = DocHieuUngAI(currentCamera.GPS);
                         selected_ai = get_selected_ai_description(hieuUngAIs);
                         labelCameraName.Text = "CAM" + (indexCamera + 1) + " [" + selected_ai + "]";
 

@@ -263,7 +263,7 @@ namespace STM_AnNinh
         private void btnBatZoom_Click(object sender, EventArgs e)
         {
             panelXemAnh.Visible = true;
-            chromiumWebBrowser1.LoadUrl("file:///" + Application.StartupPath + "/XemAnh/XemAnh.html");
+            StaticPool.MoXemAnh(chromiumWebBrowser1, picAnhDoiTuong.Image);
         }
 
         private void btnXacNhanXuLy_Click(object sender, EventArgs e)

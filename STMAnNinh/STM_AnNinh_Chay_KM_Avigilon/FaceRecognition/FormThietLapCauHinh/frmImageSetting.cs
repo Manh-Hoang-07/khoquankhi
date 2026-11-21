@@ -343,12 +343,53 @@ namespace STM_AnNinh
                     panelCAMTC.Visible = false;
                     numIndexCamToanCanh.Value = -1;
                 }
+
+                DonCacPanelChucNangAI();
             }
             catch (Exception ex)
             {
                 MessageBox.Show(ex.ToString());
             }
-            
+
+        }
+
+        /// <summary>
+        /// Dồn các panel chức năng AI đang hiển thị lên sát nhau (bỏ khoảng trống của panel bị ẩn).
+        /// </summary>
+        private void DonCacPanelChucNangAI()
+        {
+            // Không dùng p.Visible để kiểm tra vì khi form chưa hiển thị (Load) nó luôn trả về false.
+            var panels = new (Panel panel, bool hienThi)[]
+            {
+                (panelFace, StaticPool.isCoKhuonMat),
+                (panelBS, StaticPool.isCoBienSo),
+                (panelDD, StaticPool.isCoDamDong),
+                (panelVC, StaticPool.isCoVungCam),
+                (panelVK, StaticPool.isCoVuKhi),
+                (panelNga, StaticPool.isCoNga),
+                (panelKhoiChay, StaticPool.isCoKhoiChay),
+                (panelCamChe, StaticPool.isCoCamChe),
+                (panelDanhNhau, StaticPool.isCoDanhNhau),
+                (panelNguoiRoiVT, StaticPool.isCoNguoiRoiViTri),
+                (panelCAMTC, StaticPool.allowCamToanCanh),
+            };
+
+            // Căn thẳng hàng: tất cả ô nhập số cùng một cột, nhãn "Index Cam Toàn Cảnh" thẳng với text checkbox
+            const int cotInput = 280; // toạ độ X (trong panel) của các ô nhập số
+            numTGKM.Left = cotInput;
+            numTGBS.Left = cotInput;
+            numIndexCamToanCanh.Left = cotInput;
+            label38.Left = 22;
+            numCamID.Left = panelBS.Left + cotInput;
+            label5.Left = numCamID.Left - 3 - label5.Width; // nhãn Camera ID canh phải sát ô nhập
+
+            int y = panelFace.Top; // vị trí bắt đầu theo thiết kế
+            foreach (var item in panels)
+            {
+                if (!item.hienThi) continue;
+                item.panel.Top = y;
+                y += item.panel.Height - 1; // giữ khoảng cách như thiết kế gốc
+            }
         }
 
         private void btnClose_Click(object sender, EventArgs e)
@@ -466,8 +507,12 @@ namespace STM_AnNinh
                     //hieuUngAI.isVungKiemTraCamChe = chkVungKiemTraCamChe.Checked;
                     //hieuUngAI.recVungKiemTraCamChe = recVungKiemTraCamChe;
 
-                    hieuUngAI.kinhDo = diemGS_current.KinhDo.ToString();
-                    hieuUngAI.viDo = diemGS_current.ViDo.ToString();
+                    // chưa chọn địa điểm giám sát (diemGS_current = null) thì giữ nguyên kinh độ/vĩ độ cũ
+                    if (diemGS_current != null)
+                    {
+                        hieuUngAI.kinhDo = diemGS_current.KinhDo.ToString();
+                        hieuUngAI.viDo = diemGS_current.ViDo.ToString();
+                    }
                     hieuUngAI.linkGhiHinh = txtLinkGhiHinh.Text;
 
                     hieuUngAI.isChayAiKM2 = chkChayAi2.Checked;
