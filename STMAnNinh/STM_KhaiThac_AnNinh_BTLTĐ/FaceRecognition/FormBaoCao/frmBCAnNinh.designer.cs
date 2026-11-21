@@ -65,7 +65,7 @@
             this.numDoTinCay = new System.Windows.Forms.NumericUpDown();
             this.label1 = new System.Windows.Forms.Label();
             this.picObject = new System.Windows.Forms.PictureBox();
-            this.cbxLoaiBaoCao = new System.Windows.Forms.ComboBox();
+            this.cbxLoaiBaoCao = new STM_KhaiThac_AnNinh.ComboLoc();
             this.label2 = new System.Windows.Forms.Label();
             this.btnFind = new System.Windows.Forms.Button();
             this.cbxCamera = new System.Windows.Forms.ComboBox();
@@ -709,7 +709,7 @@
         private System.Windows.Forms.ToolStripButton toolStripButton5;
         private System.Windows.Forms.ToolStripButton btnForward;
         private System.Windows.Forms.ToolStripButton btnLast;
-        private System.Windows.Forms.ComboBox cbxLoaiBaoCao;
+        private STM_KhaiThac_AnNinh.ComboLoc cbxLoaiBaoCao;
         private System.Windows.Forms.Label label2;
         private System.Windows.Forms.CheckBox chkDuLieuLuuTam;
         private System.Windows.Forms.Label label1;

@@ -8,6 +8,21 @@ using static System.Windows.Forms.VisualStyles.VisualStyleElement.StartPanel;
 
 namespace STM_KhaiThac_AnNinh
 {
+    #region Loại cảnh báo an ninh
+    /// <summary>
+    /// Loại cảnh báo an ninh = chỉ số item của combo "Loại báo cáo" (frmBCAnNinh, frmBCAnNinhAnh).
+    /// Giá trị trùng hằng BAOCAO_* trong hai form đó; đừng đổi số vì logic dựa theo chỉ số này.
+    /// </summary>
+    public enum LoaiCanhBaoAnNinh
+    {
+        DamDong = 0,    // Cảnh báo đám đông
+        VungCam = 1,    // Xâm nhập vùng cấm
+        KhoiChay = 2,   // Cảnh báo khói/cháy
+        Nga = 3,        // Vùng cấm (khuôn mặt) / dừng đỗ (tùy form, theo BAOCAO_NGA)
+        DanhNhau = 4
+    }
+    #endregion
+
     #region Lane Direction Type
     public enum LaneDirectionType
     {

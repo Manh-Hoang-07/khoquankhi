@@ -76,6 +76,7 @@ namespace STM_KhaiThac_AnNinh
                     cbxLoaiBaoCao.Items.Add("Cảnh báo khói/cháy");
                     cbxLoaiBaoCao.Items.Add("Cảnh báo dừng đỗ");
                 }
+                StaticPool.LocItemCombo(cbxLoaiBaoCao, StaticPool.loaiAnNinhHienThi);
                 lblTieuDe.BackColor = 
                 lblDieuKienTimKiem.BackColor =
                 btnCopyAnhGoc.BackColor =
@@ -604,6 +605,7 @@ namespace STM_KhaiThac_AnNinh
             try
             {
                 panelXemAnh.Visible = false;
+                btnBatZoom.Text = StaticPool.language != "en-US" ? "Bật Zoom" : "Zoom";
                 fileAnhDoiTuong = "";
                 fileAnhToanCanh = "";
                 fileAnhToanCanhVeHinh = "";
@@ -1195,10 +1197,20 @@ namespace STM_KhaiThac_AnNinh
 
         private void btnBatZoom_Click(object sender, EventArgs e)
         {
+            if (panelXemAnh.Visible) // bấm lần nữa: tắt zoom
+            {
+                panelXemAnh.Visible = false;
+                btnBatZoom.Text = StaticPool.language != "en-US" ? "Bật Zoom" : "Zoom";
+                return;
+            }
             if (picAnh.Image != null)
             {
+                btnBatZoom.Text = StaticPool.language != "en-US" ? "Tắt Zoom" : "Close zoom";
+                btnBatZoom.BringToFront();
+                // ảnh được tải nền (LoadAsync) nên phải lưu ảnh HIỆN TẠI ngay lúc bấm Zoom, không lưu lúc chọn dòng
+                MainForm.configs.SaveImage((Bitmap)picAnh.Image, Application.StartupPath + "/XemAnh/XemAnh.jpg");
                 panelXemAnh.Visible = true;
-                chromiumWebBrowser1.LoadUrl("file:///" + Application.StartupPath + "/XemAnh/XemAnh.html");
+                chromiumWebBrowser1.LoadUrl("file:///" + Application.StartupPath + "/XemAnh/XemAnh.html?t=" + DateTime.Now.Ticks);
             }
         }
 

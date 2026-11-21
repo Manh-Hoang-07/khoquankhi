@@ -64,7 +64,7 @@
             this.dtpDateFrom = new System.Windows.Forms.DateTimePicker();
             this.lblDieuKienTimKiem = new System.Windows.Forms.Label();
             this.panel2 = new System.Windows.Forms.Panel();
-            this.cbxLoaiBaoCao = new System.Windows.Forms.ComboBox();
+            this.cbxLoaiBaoCao = new STM_KhaiThac_AnNinh.ComboLoc();
             this.label1 = new System.Windows.Forms.Label();
             this.dtpTimeFrom = new System.Windows.Forms.DateTimePicker();
             this.dtpTimeTo = new System.Windows.Forms.DateTimePicker();
@@ -476,7 +476,7 @@
         private System.Windows.Forms.Button btnFind;
         private System.Windows.Forms.DateTimePicker dtpTimeFrom;
         private System.Windows.Forms.DateTimePicker dtpTimeTo;
-        private System.Windows.Forms.ComboBox cbxLoaiBaoCao;
+        private STM_KhaiThac_AnNinh.ComboLoc cbxLoaiBaoCao;
         private System.Windows.Forms.Label label1;
         private System.Windows.Forms.Label label9;
         private System.Windows.Forms.ComboBox cbxSapXep;

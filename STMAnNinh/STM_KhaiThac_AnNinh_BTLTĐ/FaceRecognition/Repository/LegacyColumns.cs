@@ -229,7 +229,8 @@ namespace STM_KhaiThac_AnNinh
         {
             string[][] m;
             if (!maps.TryGetValue(table, out m)) throw new ArgumentException("Bảng không có ánh xạ cột: " + table);
-            return string.Join(", ", m.Select(x => x[1] + " as \"" + x[0] + "\""));
+            // review_status NULL (sự kiện chưa duyệt) → 0, để form đọc Convert.ToInt32 không lỗi như bản SQL Server (bit/int NOT NULL)
+            return string.Join(", ", m.Select(x => (x[1] == "review_status" ? "coalesce(review_status, 0)" : x[1]) + " as \"" + x[0] + "\""));
         }
 
         /// <summary>Tên cột mới từ tên cột cũ (không phân biệt hoa/thường). Ném lỗi nếu không có: ngăn đưa tên cột tùy ý vào SQL.</summary>

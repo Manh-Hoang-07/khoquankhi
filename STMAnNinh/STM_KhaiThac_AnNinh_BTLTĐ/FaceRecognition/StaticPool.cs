@@ -29,7 +29,43 @@ namespace STM_KhaiThac_AnNinh
         public static string Information = "Thông báo";
         public static string License = "";
 
-        public static bool isCoKhuonMat = true;
+        // Khai thác chỉ dùng biển số + khói cháy; muốn bật lại khuôn mặt thì đổi thành true
+        public static bool isCoKhuonMat = false;
+
+        // Các loại cảnh báo an ninh được HIỂN THỊ ở combo "Loại báo cáo" (chỉ về giao diện, logic theo chỉ số giữ nguyên).
+        // Muốn hiện thêm loại nào thì thêm vào mảng; null = hiện tất cả.
+        public static LoaiCanhBaoAnNinh[] loaiAnNinhHienThi = { LoaiCanhBaoAnNinh.KhoiChay };
+
+        /// <summary>Chỉ hiện các loại trong danh sách; item còn lại bị ẩn về mặt hiển thị (vẫn giữ chỉ số): cao 0, không chọn được.</summary>
+        public static void LocItemCombo(ComboLoc cbx, LoaiCanhBaoAnNinh[] loaiHienThi)
+        {
+            if (loaiHienThi == null) return;
+            var anList = new List<int>();
+            for (int i = 0; i < cbx.Items.Count; i++)
+                if (Array.IndexOf(loaiHienThi, (LoaiCanhBaoAnNinh)i) < 0) anList.Add(i);
+            AnItemTheoChiSo(cbx, anList.ToArray());
+        }
+
+        /// <summary>Loại cảnh báo an ninh (chuỗi LoaiBaoCao của KetQuaObjectAI) có đang được hiển thị không.</summary>
+        public static bool CoHienLoaiAnNinh(string loaiBaoCao)
+        {
+            LoaiCanhBaoAnNinh loai;
+            switch (loaiBaoCao)
+            {
+                case "dam_dong": loai = LoaiCanhBaoAnNinh.DamDong; break;
+                case "vung_cam": loai = LoaiCanhBaoAnNinh.VungCam; break;
+                case "vung_cam_km": loai = LoaiCanhBaoAnNinh.Nga; break;
+                case "khoi_chay": loai = LoaiCanhBaoAnNinh.KhoiChay; break;
+                default: return false;
+            }
+            return loaiAnNinhHienThi == null || Array.IndexOf(loaiAnNinhHienThi, loai) >= 0;
+        }
+
+        /// <summary>Ẩn các item combo theo chỉ số (chỉ về hiển thị, vẫn giữ chỉ số): cao 0, không chọn được.</summary>
+        public static void AnItemTheoChiSo(ComboLoc cbx, int[] anIndex)
+        {
+            cbx.AnItem(anIndex);
+        }
         public static bool isCoBienSo = true;
         public static bool isCoAnNinh = true;
         //Save event
@@ -127,6 +163,49 @@ namespace STM_KhaiThac_AnNinh
 
             public static Color Color_FontMenuActive = Color.FromArgb(249, 88, 155);
 
+        }
+    }
+
+    /// <summary>
+    /// ComboBox có thể bỏ hẳn một số item khỏi danh sách hiển thị (không để lại khoảng trống) nhưng
+    /// SelectedIndex vẫn trả/nhận chỉ số GỐC, nên logic cũ dựa theo chỉ số không bị ảnh hưởng.
+    /// </summary>
+    public class ComboLoc : ComboBox
+    {
+        private List<int> chiSoGoc;      // vị trí hiển thị -> chỉ số gốc (null = chưa lọc)
+
+        /// <summary>Ẩn các item có chỉ số gốc trong danh sách (gọi sau khi đã nạp Items).</summary>
+        public void AnItem(int[] anIndex)
+        {
+            if (anIndex == null || anIndex.Length == 0) return;
+            if (chiSoGoc != null) return; // đã lọc rồi
+            List<int> giu = new List<int>();
+            List<object> text = new List<object>();
+            for (int i = 0; i < Items.Count; i++)
+            {
+                if (Array.IndexOf(anIndex, i) >= 0) continue;
+                giu.Add(i);
+                text.Add(Items[i]);
+            }
+            chiSoGoc = giu;
+            Items.Clear();
+            Items.AddRange(text.ToArray());
+        }
+
+        public new int SelectedIndex
+        {
+            get
+            {
+                int p = base.SelectedIndex;
+                return (chiSoGoc == null || p < 0 || p >= chiSoGoc.Count) ? p : chiSoGoc[p];
+            }
+            set
+            {
+                if (chiSoGoc == null) { base.SelectedIndex = value; return; }
+                int p = chiSoGoc.IndexOf(value);
+                // chỉ số gốc đã bị ẩn -> chọn item hiển thị đầu tiên
+                base.SelectedIndex = (p < 0 && value >= 0 && Items.Count > 0) ? 0 : p;
+            }
         }
     }
 }

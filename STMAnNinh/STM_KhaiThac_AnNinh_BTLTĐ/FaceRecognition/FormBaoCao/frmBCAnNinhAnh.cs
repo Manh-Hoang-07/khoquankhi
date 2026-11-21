@@ -54,6 +54,7 @@ namespace STM_KhaiThac_AnNinh
                 cbxLoaiBaoCao.Items.Add("Cảnh báo khói/cháy");
                 cbxLoaiBaoCao.Items.Add("Xâm nhập vùng cấm (Khuôn mặt)");
             }
+            StaticPool.LocItemCombo(cbxLoaiBaoCao, StaticPool.loaiAnNinhHienThi);
             lblTieuDe.BackColor = 
             lblDieuKienTimKiem.BackColor = 
             StaticPool.SilverSeaColors.Color_PanelTop;

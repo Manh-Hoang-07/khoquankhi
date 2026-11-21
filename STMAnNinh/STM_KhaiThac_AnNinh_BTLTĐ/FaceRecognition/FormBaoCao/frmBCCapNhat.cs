@@ -30,6 +30,9 @@ namespace STM_KhaiThac_AnNinh
        
         private void frmBaoCaoCapNhat_Load(object sender, EventArgs e)
         {
+            // Khuôn mặt tắt: ẩn các lựa chọn có khuôn mặt (0: KM+BS+AN, 1: KM+BS, 2: KM+AN, 4: KM)
+            if (!StaticPool.isCoKhuonMat)
+                StaticPool.AnItemTheoChiSo(cbxLoaiHienThi, new[] { 0, 1, 2, 4 });
             cbxLoaiHienThi.SelectedIndex = 5;
             //LoadCanhBaoKhuonMat();
 
@@ -347,6 +350,11 @@ namespace STM_KhaiThac_AnNinh
                     MainForm.configs.isAnNinhBCCapNhat = true;
                 }
 
+                if (!StaticPool.isCoKhuonMat)
+                {
+                    styleKhuonMat.Width = 0;
+                    MainForm.configs.isKhuonMatBCCapNhat = false;
+                }
             }
             catch (Exception ex)
             {
@@ -585,6 +593,8 @@ namespace STM_KhaiThac_AnNinh
 
                             string data = (string)MainForm.configs.listAnNinhsBCCapNhat.Dequeue();
                             KetQuaObjectAI mqtt_WebBaoCao_AN = JsonConvert.DeserializeObject<KetQuaObjectAI>(data);
+                            if (!StaticPool.CoHienLoaiAnNinh(mqtt_WebBaoCao_AN.LoaiBaoCao))
+                                continue; // loại cảnh báo an ninh đang ẩn
                             if (!MainForm.configs.localReport)
                             {
                                 mqtt_WebBaoCao_AN.PathImageAIObj = MainForm.configs.ConvertPathImageToNetworkLink(mqtt_WebBaoCao_AN.PathImageAIObj, mqtt_WebBaoCao_AN.IpMayXuLy);

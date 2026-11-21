@@ -33,7 +33,7 @@
             this.saveFileDialog1 = new System.Windows.Forms.SaveFileDialog();
             this.lblKhuonMatCB = new System.Windows.Forms.Label();
             this.flpKhuonMat = new System.Windows.Forms.FlowLayoutPanel();
-            this.cbxLoaiHienThi = new System.Windows.Forms.ComboBox();
+            this.cbxLoaiHienThi = new STM_KhaiThac_AnNinh.ComboLoc();
             this.btnHienLuaChon = new System.Windows.Forms.Button();
             this.btnThemAnhHangLoat = new System.Windows.Forms.Button();
             this.tableLayoutPanelTong = new System.Windows.Forms.TableLayoutPanel();
@@ -234,7 +234,7 @@
         private System.Windows.Forms.FlowLayoutPanel flpKhuonMat;
         private System.Windows.Forms.Button btnHienLuaChon;
         private System.Windows.Forms.Button btnThemAnhHangLoat;
-        private System.Windows.Forms.ComboBox cbxLoaiHienThi;
+        private STM_KhaiThac_AnNinh.ComboLoc cbxLoaiHienThi;
         private System.Windows.Forms.TableLayoutPanel tableLayoutPanelTong;
         private System.Windows.Forms.FlowLayoutPanel flpBienSo;
         private System.Windows.Forms.FlowLayoutPanel flpKMCanhBao;

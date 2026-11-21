@@ -135,11 +135,7 @@ namespace STM_KhaiThac_AnNinh
                 //        picAnhToanCanh.Image = null;
                 //    }
                 //}
-                if (picAnhToanCanh.Image != null)
-                {
-                    btnBatZoom.Visible = true;
-                    MainForm.configs.SaveImage((Bitmap)picAnhToanCanh.Image, Application.StartupPath + "/XemAnh/XemAnh.jpg");
-                }
+                btnBatZoom.Visible = true; // ảnh tải nền nên chưa có Image ở đây; ảnh được lưu khi bấm Zoom
                 txtTenDiemGS.Text = StaticPool.language != "en-US" ? "Tên điểm GS: " : "Location: " + objectAN.TenCam;
                 txtKinhDo.Text = StaticPool.language != "en-US" ? "Kinh độ : " : "Longitude: " + objectAN.KinhDo;
                 txtViDo.Text = StaticPool.language != "en-US" ? "Vĩ độ : " : "Latitude: " + objectAN.ViDo;
@@ -345,8 +341,19 @@ namespace STM_KhaiThac_AnNinh
 
         private void btnBatZoom_Click(object sender, EventArgs e)
         {
+            // ảnh được tải nền (LoadAsync) nên lưu ảnh HIỆN TẠI ngay lúc bấm Zoom
+            if (panelXemAnh.Visible) // bấm lần nữa: tắt zoom
+            {
+                panelXemAnh.Visible = false;
+                btnBatZoom.Text = StaticPool.language != "en-US" ? "Bật Zoom" : "Zoom";
+                return;
+            }
+            if (picAnhToanCanh.Image == null) return;
+            btnBatZoom.Text = StaticPool.language != "en-US" ? "Tắt Zoom" : "Close zoom";
+            btnBatZoom.BringToFront();
+            MainForm.configs.SaveImage((Bitmap)picAnhToanCanh.Image, Application.StartupPath + "/XemAnh/XemAnh.jpg");
             panelXemAnh.Visible = true;
-            chromiumWebBrowser1.LoadUrl("file:///" + Application.StartupPath + "/XemAnh/XemAnh.html");
+            chromiumWebBrowser1.LoadUrl("file:///" + Application.StartupPath + "/XemAnh/XemAnh.html?t=" + DateTime.Now.Ticks);
         }
 
         private void picBienSo_Click(object sender, EventArgs e)
