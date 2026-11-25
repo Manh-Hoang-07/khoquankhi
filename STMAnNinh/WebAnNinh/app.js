@@ -119,6 +119,7 @@ async function start()
     }
     await User.LoadUsers();
     await diemGS.LoadBienSoDen();
+    await diemGS.LoadCamera();
 
     const optionsSSL = {
          key: fs.readFileSync("ssl/private.key"),

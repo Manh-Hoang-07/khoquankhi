@@ -95,8 +95,10 @@ function countMatches(s, re) { return (s.match(re) || []).length; }
             await db.query("insert into tbl_events (event_type, event_time, camera_index, camera_name, image_file, original_image_file) values ($1,'2026-04-10 10:00:00',1,'Cam T4','D:\\DuLieuAnh\\2026\\t4_" + type + ".jpg','D:\\DuLieuAnh\\2026\\t4g_" + type + ".jpg')", [type]);
             await db.query("insert into tbl_events (event_type, event_time, camera_index, camera_name, image_file, is_confirmed_delete) values ($1,'2026-03-04 07:00:00',1,'Đã xóa','D:\\DuLieuAnh\\2026\\del.jpg', true)", [type]);
         }
+        // camera khai báo ở phần mềm Avigilon
+        await db.query("insert into tbl_cameras (machine_id, camera_no, enable, name) values (0, 4, true, 'Cổng chính'), (0, 5, false, 'Kho')");
         // id lớn (bigint) và vùng thời gian
-        await db.query("insert into tbl_events (id, event_type, event_time, camera_index, camera_name, image_file) overriding system value values (5000000001, 3, '2026-03-05 00:00:00', 9, 'Cam lớn', 'D:\\DuLieuAnh\\2026\\big.jpg')");
+        await db.query("insert into tbl_events (id, event_type, event_time, camera_index, camera_name, image_file) overriding system value values (5000000001, 1, '2026-03-05 00:00:00', 9, 'Cam lớn', 'D:\\DuLieuAnh\\2026\\big.jpg')");
 
         // khuôn mặt: 8 dòng
         var faces = [
@@ -178,7 +180,7 @@ function countMatches(s, re) { return (s.match(re) || []).length; }
         });
 
         // ---- báo cáo an ninh ----
-        var types = [['0', 'vungcam', 3], ['1', 'danhnhau', 4], ['2', 'damdong', 2], ['3', 'vukhi', 6], ['4', 'nga', 5], ['5', 'khoichay', 1], ['6', 'camche', 7]];
+        var types = [['1', 'danhnhau', 4], ['3', 'vukhi', 6], ['4', 'nga', 5], ['5', 'khoichay', 1], ['6', 'camche', 7]];
         for (const t of types) {
             await test('an ninh loại ' + t[0] + ' (' + t[1] + '): chỉ đúng loại, không lẫn dòng đã xóa', async function () {
                 var r = await request('POST', '/anninh', { cookie: cookie, form: { datefrom: '2026-03-04', timefrom: '00:00:00', dateto: '2026-03-04', timeto: '23:59:59', sldiemgiamsat: '-1', slloaibaocao: t[0] } });
@@ -192,13 +194,18 @@ function countMatches(s, re) { return (s.match(re) || []).length; }
             });
         }
         await test('an ninh qua 2 tháng + id bigint lớn', async function () {
-            var r = await request('POST', '/anninh', { cookie: cookie, form: { datefrom: '2026-03-04', timefrom: '00:00:00', dateto: '2026-04-30', timeto: '23:59:59', sldiemgiamsat: '-1', slloaibaocao: '0' } });
-            assert.ok(r.body.includes('7 sự kiện'), 'vùng cấm: 5 + 1 (id lớn) + 1 (tháng 4) = 7');
+            var r = await request('POST', '/anninh', { cookie: cookie, form: { datefrom: '2026-03-04', timefrom: '00:00:00', dateto: '2026-04-30', timeto: '23:59:59', sldiemgiamsat: '-1', slloaibaocao: '5' } });
+            assert.ok(r.body.includes('7 sự kiện'), 'khói cháy: 5 + 1 (id lớn) + 1 (tháng 4) = 7');
             assert.ok(r.body.includes('data-idevent="5000000001"'), 'id bigint không bị làm tròn/đổi kiểu');
         });
         await test('an ninh lọc camera', async function () {
-            var r = await request('POST', '/anninh', { cookie: cookie, form: { datefrom: '2026-03-04', timefrom: '00:00:00', dateto: '2026-03-04', timeto: '23:59:59', sldiemgiamsat: '3', slloaibaocao: '2' } });
+            var r = await request('POST', '/anninh', { cookie: cookie, form: { datefrom: '2026-03-04', timefrom: '00:00:00', dateto: '2026-03-04', timeto: '23:59:59', sldiemgiamsat: '3', slloaibaocao: '5' } });
             assert.ok(r.body.includes('1 sự kiện'));
+        });
+        await test('ô camera lấy từ tbl_cameras', async function () {
+            var r = await request('GET', '/anninh', { cookie: cookie });
+            assert.ok(r.body.includes('<option value="4">4 - Cổng chính</option>'), 'camera 4');
+            assert.ok(r.body.includes('5 - Kho (tắt)'), 'camera tắt có ghi chú');
         });
         await test('an ninh GET mặc định (hôm nay, không có dữ liệu) vẫn hiển thị trang', async function () {
             var r = await request('GET', '/anninh', { cookie: cookie }); assert.strictEqual(r.status, 200);
@@ -210,7 +217,7 @@ function countMatches(s, re) { return (s.match(re) || []).length; }
             }
             var n = (await db.query('select count(*)::int as n from tbl_events')).rows[0].n;
             assert.ok(n > 40, 'tbl_events còn nguyên');
-            var r2 = await request('POST', '/anninh', { cookie: cookie, form: { datefrom: 'không phải ngày', timefrom: 'x', dateto: '2026-03-04', timeto: '23:59:59', slloaibaocao: '0' } });
+            var r2 = await request('POST', '/anninh', { cookie: cookie, form: { datefrom: 'không phải ngày', timefrom: 'x', dateto: '2026-03-04', timeto: '23:59:59', slloaibaocao: '5' } });
             assert.ok(r2.status === 200 || r2.status === 500, 'ngày sai không làm sập tiến trình');
             var alive = await request('GET', '/login'); assert.strictEqual(alive.status, 200, 'web vẫn sống');
         });

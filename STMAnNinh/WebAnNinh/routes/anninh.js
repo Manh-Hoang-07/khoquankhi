@@ -20,17 +20,17 @@ router.get("/anninh", isLoggedIn, async function (req, res) {
         dateto: moment().format("YYYY-MM-DD"),
         timefrom: "00:00:00",
         timeto: "23:59:59",
-        lblThongTin: "Dữ liệu xâm nhập vùng cấm ngày " + moment().format("DD/MM/YYYY"),
+        lblThongTin: "Dữ liệu khói cháy ngày " + moment().format("DD/MM/YYYY"),
         sldiemgiamsat: "0",
         slhienthi: "0",
-        slloaibaocao: "0",
+        slloaibaocao: "5",
         loaitimkiem: 0
     }
     try
     {
         var dateFrom = moment({hour: 0}).format("YYYY-MM-DD HH:mm:ss");
         var dateTo = moment({hour: 23, minute: 59, seconds: 59}).format("YYYY-MM-DD HH:mm:ss");
-        await baocaoanninhTimKiem(req, res, "vungcam", dateFrom, dateTo, null, 1, reqbody, "Xâm nhập vùng cấm");
+        await baocaoanninhTimKiem(req, res, "khoichay", dateFrom, dateTo, null, 1, reqbody, "Khói cháy");
     }
     catch (err) {
         console.log(err);
@@ -48,7 +48,7 @@ router.post("/anninh", async function(req, res){
       lblThongTin: "Dữ liệu ngày " + moment().format("DD/MM/YYYY"),
       sldiemgiamsat: "0",
       slhienthi: "0",
-      slloaibaocao: "0",
+      slloaibaocao: "5",
       loaitimkiem: 0
     }
     try{
@@ -57,20 +57,22 @@ router.post("/anninh", async function(req, res){
 
         var sldiemgiamsat = req.body.sldiemgiamsat;
         var slloaibaocao = req.body.slloaibaocao;
+        // vùng cấm (0) và đám đông (2) đang ẩn khỏi ô chọn: nếu trình duyệt còn gửi giá trị cũ thì coi như khói cháy để ô chọn và dữ liệu khớp nhau
+        if (String(slloaibaocao) === "0" || String(slloaibaocao) === "2") slloaibaocao = "5";
 
         reqbody.datefrom = req.body.datefrom;
         reqbody.dateto = req.body.dateto;
         reqbody.sldiemgiamsat = sldiemgiamsat;
         reqbody.timefrom = req.body.timefrom;
         reqbody.timeto = req.body.timeto;
-        reqbody.slloaibaocao = req.body.slloaibaocao;
+        reqbody.slloaibaocao = slloaibaocao;
         reqbody.loaitimkiem = 1;
 
         var lblThongTin = "TG: " + datefrom + "->" + dateto;
 
         // loại báo cáo: chỉ nhận chỉ số 0..6 trong danh sách cố định
         var typeKey = events.typeKeyOfReportIndex(slloaibaocao);
-        if (typeKey === undefined) typeKey = "vungcam";
+        if (typeKey === undefined) typeKey = "khoichay";
         var loaiBaoCao = events.aiType(typeKey).name;
 
         // camera: -1 hoặc rỗng = tất cả (cột LaneLocation của bảng cũ không còn ở bảng sự kiện AI)
