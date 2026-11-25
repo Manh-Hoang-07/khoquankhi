@@ -1,0 +1,13 @@
+{
+  "khuonMat": false,
+  "bienSo": true,
+  "anNinh": ["khoi_chay", "dam_dong", "vung_cam", "vung_cam_km", "danh_nhau"],
+
+  "_ghiChu_anNinh": {
+    "dam_dong":    "Cảnh báo đám đông",
+    "vung_cam":    "Xâm nhập vùng cấm (khuôn mặt)",
+    "khoi_chay":   "Cảnh báo khói/cháy",
+    "vung_cam_km": "Vùng cấm (khuôn mặt) - cùng bảng sự kiện với vung_cam; nhãn \"Xâm nhập vùng cấm (Khuôn mặt)\"",
+    "danh_nhau":   "Cảnh báo đánh nhau"
+  }
+}
