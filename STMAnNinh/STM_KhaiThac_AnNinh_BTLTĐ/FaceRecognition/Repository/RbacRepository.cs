@@ -6,6 +6,16 @@ using Pg;
 
 namespace STM_KhaiThac_AnNinh
 {
+    public class PermissionRecord
+    {
+        public int Id { get; set; }
+        /// <summary>Dạng &lt;resource&gt;.&lt;action&gt;, vd. employee.update.</summary>
+        public string Code { get; set; }
+        public string Resource { get; set; }
+        public string Action { get; set; }
+        public string Description { get; set; }
+    }
+
     public class RoleRecord
     {
         public int Id { get; set; }
@@ -50,6 +60,13 @@ namespace STM_KhaiThac_AnNinh
         public List<string> GetAllPermissionCodes()
         {
             return db.Query<string>("select code from tbl_permissions order by id");
+        }
+
+        /// <summary>Toàn bộ quyền trong tbl_permissions (mỗi dòng = 1 hành động trên 1 chức năng).</summary>
+        public List<PermissionRecord> GetPermissions()
+        {
+            return db.Query<PermissionRecord>(
+                "select id as Id, code as Code, resource as Resource, action as Action, coalesce(description, '') as Description from tbl_permissions order by id");
         }
 
         #endregion

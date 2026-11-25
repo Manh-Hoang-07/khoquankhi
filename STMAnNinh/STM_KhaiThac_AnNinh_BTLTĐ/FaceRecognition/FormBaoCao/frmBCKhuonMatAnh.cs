@@ -72,15 +72,6 @@ namespace STM_KhaiThac_AnNinh
             dataGridView1.RowsDefaultCellStyle.WrapMode = DataGridViewTriState.True;
             dataGridView1.AutoSizeRowsMode = DataGridViewAutoSizeRowsMode.AllCellsExceptHeaders;
 
-            //DiemGiamSatCollection diemGS_GiaoThong = new DiemGiamSatCollection();
-            //MainForm.configs.LoadDiemGiamSat_GiaoThong(ref diemGS_GiaoThong);
-            //cbxCamera.Items.Clear();
-            //cbxCamera.Items.Add("Tất cả");
-            //for (int i = 0; i < diemGS_GiaoThong.Count; i++)
-            //{
-            //    cbxCamera.Items.Add(diemGS_GiaoThong[i].MoTaDiemGS);
-            //}
-            //cbxCamera.SelectedIndex = 0;
 
             MainForm.configs.LoadDiemGS();
             DiemGSCollection collectionDiemGS = MainForm.configs.diemGSs;
@@ -96,7 +87,6 @@ namespace STM_KhaiThac_AnNinh
                 btnRunReport_Click(null, null);
             }
 
-            //SetDoubleBuffered(flpDoiChieu);
             cbxCamera.SelectedIndex = 0;
  
             cbxSapXep.SelectedIndex = 0;
@@ -143,7 +133,6 @@ namespace STM_KhaiThac_AnNinh
         string printTitle2 = ""; 
         List<EventCond> commandStringDK = new List<EventCond>();
         List<TongHopTimKiemKhuonMat> dsTongHopKhuonMat = new List<TongHopTimKiemKhuonMat>();
-        //List<DanhSachBaoCaoThumbnail2> dsChiTietKhuonMat = new List<DanhSachBaoCaoThumbnail2>();
         List<KetQuaObjectAI> dsChiTietKhuonMat = new List<KetQuaObjectAI>();
 
         List<ListDateTimeTimKiem> listDateTimeTimKiems = new List<ListDateTimeTimKiem>();
@@ -173,7 +162,6 @@ namespace STM_KhaiThac_AnNinh
         DateTime dateFrom_timkiem = DateTime.Now;
         DateTime dateTo_timkiem = DateTime.Now;
 
-        //int chonHienThiBS = 0;
         string chonIsDoiChieuThanhCong_BS = "";
 
         string tencamtimkiem = "";
@@ -484,7 +472,6 @@ namespace STM_KhaiThac_AnNinh
             }
             catch (Exception ex)
             {
-                //logger.Error(ex.ToString());
             }
         }
 
@@ -623,31 +610,19 @@ namespace STM_KhaiThac_AnNinh
        
 
                                     chiTietKhuonMat.LoaiBaoCao = "khuon_mat";
-                                    //chiTietKhuonMat.IndexCam = Convert.ToInt32(dtr["indexCamera"].ToString());
                                     chiTietKhuonMat.TenCam = dtr["TenCam"].ToString();
 
                                     chiTietKhuonMat.EventDateTime = Convert.ToDateTime(dtr["EventDateTime"].ToString());
-                                    //chiTietKhuonMat.MaSoDiemGS = Convert.ToInt32(dtr["CameraID"].ToString());
 
-                                    //chiTietKhuonMat.IsDoiChieuOK = Convert.ToBoolean(dtr["IsDoiChieuThanhCong"].ToString());
                                     chiTietKhuonMat.IdEvent = Convert.ToInt64(dtr["ID"].ToString());
 
                                     chiTietKhuonMat.TenDoiTuong = dtr["TenNhanVien"].ToString();
                                     if (chiTietKhuonMat.TenDoiTuong != "")
                                         chiTietKhuonMat.IsDoiChieuOK = true;
 
-                                    //chiTietKhuonMat.IdDoiTuong = idNhanVien;
 
-                                    //chiTietKhuonMat.PhongBan = dtr["PhongBan"].ToString();
-                                    //chiTietKhuonMat.ChucVu = dtr["ChucVu"].ToString();
 
-                                    //chiTietKhuonMat.NamSinh =  dtr["NamSinh"].ToString(); 
-                                    //chiTietKhuonMat.VuViec = dtr["VuViec"].ToString();
-                                    //chiTietKhuonMat.BietDanh = dtr["BietDanh"].ToString();
-                                    //chiTietKhuonMat.DoViCanCanhBao = dtr["DonViCanCanhBao"].ToString();
-                                    //chiTietKhuonMat.DiaChi = dtr["DiaChi"].ToString(); ;
                                     chiTietKhuonMat.Nhom = dtr["MaKhongMoCua"].ToString();
-                                    //chiTietKhuonMat.GhiChu = dtr["GhiChu"].ToString();
 
                                     //080915_674_Cam2_View100ID_94_94_1BBAI.jpg0.jpgKM.jpg
                                     //080915_674_Cam2_View100ID_94_94_1BBAI.jpg1.jpgDacDiemAI
@@ -657,54 +632,27 @@ namespace STM_KhaiThac_AnNinh
                                         chiTietKhuonMat.FileAnh = dtr["FileAnh"].ToString();
 
                                         chiTietKhuonMat.PathImageAIObj = dtr["FileAnh"].ToString();
-                                        //chiTietKhuonMat.PathImageToanCanh = dtr["FileAnhGoc"].ToString();
-                                        //chiTietKhuonMat.PathImageToanCanhVeHinh = dtr["FileAnh"].ToString() + ".VeHinhKM.jpg";
-                                        //chiTietKhuonMat.PathAIDacTinhKM = dtr["FileAnh"].ToString().Replace("KM.jpg", "DacDiemAI");
                                     }
                                     else
                                     {
-                                        //chiTietKhuonMat.FileAnhTrungKhop = MainForm.configs.ConvertPathImageToNetworkLink(dtr["FileAnhTrungKhop"].ToString(), dtr["IPMayXuLy"].ToString());
                                         chiTietKhuonMat.FileAnhTrungKhop = MainForm.configs.ConvertPathImageToNetworkLink(dtr["FileAnhTrungKhop"].ToString(), MainForm.configs.ipMayCATP);
 
                                         chiTietKhuonMat.FileAnh = MainForm.configs.ConvertPathImageToNetworkLink(dtr["FileAnh"].ToString(), dtr["IPMayXuLy"].ToString());
 
                                         chiTietKhuonMat.PathImageAIObj = MainForm.configs.ConvertPathImageToNetworkLink(dtr["FileAnh"].ToString(), dtr["IPMayXuLy"].ToString());
-                                        //chiTietKhuonMat.PathImageToanCanh = MainForm.configs.ConvertPathImageToNetworkLink(dtr["FileAnhGoc"].ToString(), dtr["IPMayXuLy"].ToString());
-                                        //chiTietKhuonMat.PathImageToanCanhVeHinh = MainForm.configs.ConvertPathImageToNetworkLink(dtr["FileAnh"].ToString() + ".VeHinhKM.jpg", dtr["IPMayXuLy"].ToString());
-                                        //chiTietKhuonMat.PathAIDacTinhKM = MainForm.configs.ConvertPathImageToNetworkLink(dtr["FileAnh"].ToString().Replace("KM.jpg", "DacDiemAI"), dtr["IPMayXuLy"].ToString());
 
                                     }
 
-                                    //chiTietKhuonMat.FaceRecX = Convert.ToInt32(dtr["FaceRecX"].ToString());
-                                    //chiTietKhuonMat.FaceRecY = Convert.ToInt32(dtr["FaceRecY"].ToString());
-                                    //chiTietKhuonMat.FaceRecWidth = Convert.ToInt32(dtr["FaceRecWidth"].ToString());
-                                    //chiTietKhuonMat.FaceRecHeight = Convert.ToInt32(dtr["FaceRecHeight"].ToString());
-                                    //chiTietKhuonMat.ListFaceRecs = dtr["ListRec"].ToString();
 
-                                    //chiTietKhuonMat.MaKhongMoCua = dtr["MaKhongMoCua"].ToString();
 
-                                    //if (dtr["IsMoCua"].ToString() != "")
-                                    //{
-                                    //    chiTietKhuonMat.IsMoCua = Convert.ToBoolean(dtr["IsMoCua"].ToString());
 
-                                    //}
 
-                                    //chiTietKhuonMat.GioiTinh = dtr["GioiTinh"].ToString();
-                                    //chiTietKhuonMat.Tuoi =Convert.ToInt32( dtr["Tuoi"].ToString());
 
-                                    //chiTietKhuonMat.CamXuc = dtr["CamXuc"].ToString();
-                                    //chiTietKhuonMat.KhauTrang = dtr["KhauTrang"].ToString();
-                                    //chiTietKhuonMat.DeoKinh = dtr["DeoKinh"].ToString();
-                                    //chiTietKhuonMat.RauRia = dtr["RauRia"].ToString();
 
                                     chiTietKhuonMat.IpMayXuLy = dtr["IPMayXuLy"].ToString();
 
 
-                                    //chiTietKhuonMat.RecBienSo = new Rectangle(chiTietKhuonMat.FaceRecX, chiTietKhuonMat.FaceRecY, chiTietKhuonMat.FaceRecWidth, chiTietKhuonMat.FaceRecHeight);
 
-                                    //chiTietKhuonMat.KinhDo = dtr["KinhDo"].ToString();
-                                    //chiTietKhuonMat.ViDo = dtr["ViDo"].ToString();
-                                    //chiTietKhuonMat.MaUID = dtr["MaUID"].ToString();                          
 
                                     dsChiTietKhuonMat.Add(chiTietKhuonMat);
                                 }
@@ -716,7 +664,6 @@ namespace STM_KhaiThac_AnNinh
                 }
                 catch (Exception ex)
                 {
-                    //MessageBox.Show(ex.ToString());
                     Configuration.logger.Error(ex.ToString());
                 }
             }
@@ -736,7 +683,6 @@ namespace STM_KhaiThac_AnNinh
             catch (Exception ex)
             {
                 MessageBox.Show(ex.ToString());
-                //logger.Error(ex.ToString());
             }
         }
 
@@ -749,7 +695,6 @@ namespace STM_KhaiThac_AnNinh
         {
             try
             {
-                //dataGridView1.Rows.Clear();
                 flpDoiChieu.Controls.Clear();
                 flpDoiChieu.WrapContents = true;
                 flpDoiChieu.AutoScroll = true;
@@ -788,24 +733,16 @@ namespace STM_KhaiThac_AnNinh
 
                         faceInfo.Tag = i;
 
-                        //if (chiTietKhuonMat.MaKhongMoCua.Contains("999"))
-                        //    faceInfo.IsGiaMao = true;
 
-                        //if (btnHienLuaChon.Text == "Ẩn lựa chọn")
-                        //{
-                        //    faceInfo.HienLuaChon = true;
-                        //}
 
                         flpDoiChieu.Controls.Add(faceInfo);
                     }
 
                 }
-                //UpdateStatus();
             }
             catch (Exception ex)
             {
                 MessageBox.Show(ex.ToString());
-                //logger.Error(ex.ToString());
             }
         }
 
@@ -945,7 +882,7 @@ namespace STM_KhaiThac_AnNinh
                 }
                 else
                 {
-                    if (MainForm.configs.currentUser.QuanLyNhanVien.Contains("Sua=True"))
+                    if (MainForm.configs.currentUser.Has("employee.update"))
                     {
                         string tienTo = "NV_";
                         DateTime now = MainForm.configs.GetDateTimeFromServer();
@@ -981,9 +918,6 @@ namespace STM_KhaiThac_AnNinh
                                 File.Copy(imageFileAnhKM, pathFileAnh + "KM.jpg", true);
                                 File.Copy(fileDactinh, pathFileAnh + "DacDiemAI", true);
 
-                                //frmDanhSachNhanVien frm = new frmDanhSachNhanVien();
-                                //frm.fileAnhBoSungNhanh = imageFile;
-                                //frm.ShowDialog();
                                 listFileAnhBSNhanh.Add(pathFileAnh);
                             }
                         }
@@ -1019,7 +953,6 @@ namespace STM_KhaiThac_AnNinh
 
         }
 
-        // if a key press
         protected override bool ProcessCmdKey(ref Message msg, Keys keyData)
         {
             const int WM_KEYDOWN = 0x100;

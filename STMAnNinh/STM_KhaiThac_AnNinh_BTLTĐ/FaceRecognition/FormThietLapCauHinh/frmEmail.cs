@@ -99,30 +99,10 @@ namespace STM_KhaiThac_AnNinh
 
         private void frmReader_Load(object sender, EventArgs e)
         {
-            //txtReaderName.Text = ioDeviceName;
-            //numDeviceID.Value = deviceID;
 
             cbxReaderType.SelectedIndex = ioDeviceType;
-            //cbxDeviceModel.Text = ioDeviceModel;
-            //cbxCommType.SelectedIndex = (int)commType;
-            //cbxNormalState.SelectedIndex = ioNormalState;
 
-            //if (cbxCommType.SelectedIndex == 0)
-            //{
-            //    grxSerial.Enabled = true;
-            //    grxTCPIP.Enabled = false;
-            //    cbxCOM.Text = comPort;
-                //cbxBaudRate.Text = baudRate.ToString();
-            //}
-            //else
-            //{
-            //    grxSerial.Enabled = false;
-            //    grxTCPIP.Enabled = true;
-            //    txtIPAddress.Text = comPort;
-            //    txtPortNumber.Text = baudRate.ToString();
-            //}
 
-            //txtSMTP.Text = description;
 
             UpdateState();
         }
@@ -134,28 +114,7 @@ namespace STM_KhaiThac_AnNinh
 
         private void btnOK_Click(object sender, EventArgs e)
         {
-            //ioDeviceName = txtReaderName.Text;
-            //deviceID = Convert.ToInt32(numDeviceID.Value);
-            //ioDeviceType = cbxReaderType.SelectedIndex;
-            //ioDeviceModel = cbxDeviceModel.Text;
-            //commType = CommunicationTypes.GetType(cbxCommType.SelectedIndex);
-            //ioNormalState = cbxNormalState.SelectedIndex;
-            //if (cbxCommType.SelectedIndex == 0)
-            //{
-                //if (cbxCOM.Text == "")
-                //{
-                //    MessageBox.Show("Bạn hãy chọn cổng COM.", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                //    return;
-                //}
 
-                //comPort = cbxCOM.Text;
-                //baudRate = Convert.ToInt32(cbxBaudRate.Text);
-            //}
-            //else
-            //{
-            //    comPort = txtIPAddress.Text;
-            //    baudRate = Convert.ToInt32(txtPortNumber.Text);
-            //}
 
             description = txtSMTP.Text;
 
@@ -165,26 +124,12 @@ namespace STM_KhaiThac_AnNinh
 
         private void UpdateState()
         {
-            //if (cbxCommType.SelectedIndex == 0)
-            //{
-            //    grxSerial.Enabled = true;
-            //    grxTCPIP.Enabled = false;
 
                 if (txtSMTP.Text != "" && txtAcc.Text != "" && txtEmail.Text != "" && txtMailNhan.Text != "" && txtName.Text != "" && txtPass.Text != "" && txtPort.Text != "")
                 btnOK.Enabled = true;
             else
                 btnOK.Enabled = false;
-            //}
-            //else
-            //{
-            //    grxSerial.Enabled = false;
-            //    grxTCPIP.Enabled = true;
 
-            //    if (txtReaderName.Text != "" && txtIPAddress.Text != "" && txtPortNumber.Text != "")
-            //        btnOK.Enabled = true;
-            //    else
-            //        btnOK.Enabled = false;
-            //}
         }
 
         private void txtPortNumber_KeyPress(object sender, KeyPressEventArgs e)
@@ -202,7 +147,6 @@ namespace STM_KhaiThac_AnNinh
 
         private void cbxReaderType_SelectedIndexChanged(object sender, EventArgs e)
         {
-            //cbxDeviceModel.Items.Clear();
             if (cbxReaderType.SelectedIndex == 0) // adam60xx
             {
                 txtSMTP.Text = "smtp.gmail.com";
@@ -237,13 +181,6 @@ namespace STM_KhaiThac_AnNinh
                 txtPort.Enabled = true;
                 cbxSSL.Enabled = true;
             }
-            //else if (cbxReaderType.SelectedIndex == 4)
-            //{
-            //    cbxDeviceModel.Items.Add("TSA");
-            //    cbxDeviceModel.SelectedIndex = 0;
-            //    cbxCommType.SelectedIndex = 0;
-            //    cbxCommType.Enabled = false;
-            //}
 
             UpdateState();
         }
@@ -269,7 +206,6 @@ namespace STM_KhaiThac_AnNinh
 
             this._MinButton.Visible = false;
             this._MaxButton.Visible = false;
-            // this._CloseButton.Visible = false;
 
             lblTieuDe.MouseDown += new System.Windows.Forms.MouseEventHandler(this.panelTitleBar_MouseDown);
 

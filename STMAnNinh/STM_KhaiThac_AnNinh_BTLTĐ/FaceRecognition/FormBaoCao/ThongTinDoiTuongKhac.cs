@@ -36,7 +36,6 @@ namespace STM_KhaiThac_AnNinh
         string imageFileToanCanh_link = "";
         string fileAnhGoc = "";
         string maUID = "";
-        //string imageFileDangKy = "";
         string currentFileAnhTrungKhop = "";
         string diemDoiChieuHienThi = "";
         string ipMayXuLy = "";
@@ -45,7 +44,6 @@ namespace STM_KhaiThac_AnNinh
             int fontSize = 30;
             Font font = new Font("Arial", fontSize, FontStyle.Bold, GraphicsUnit.Pixel);
       
-            //btnDoiAnhGomNhom.Visible = true;
             btnAdd.Enabled = true;
             btnEdit.Enabled = true;
 
@@ -54,8 +52,6 @@ namespace STM_KhaiThac_AnNinh
             DataTable table = IDEvent == -1 && fileAnhAI != ""
                 ? MainForm.configs.Repo.Reports.EventByImage(tblTenBang, fileAnhAI, dtEvent)
                 : MainForm.configs.Repo.Reports.Event(tblTenBang, IDEvent, null, dtEvent);
-            //Clipboard.SetText(commandString);
-            //MessageBox.Show(commandString);
             if (table != null)
             {
                 int numRows = table.Rows.Count;
@@ -80,80 +76,24 @@ namespace STM_KhaiThac_AnNinh
 
                         ipMayXuLy = dtr["IPMayXuLy"].ToString();
                         imageFile = dtr["FileAnh"].ToString();
-                        //if (imageFile.Contains("100ID"))
-                        //{
-                        //    //D:\DuLieuAnhBS\2022_Thang_10\01_10_2022\Cam10\110642_384_TN_Cam10_View100ID_999_2_10BBAI.jpgTN0.jpg
-                        //    int index_view100id = imageFile.IndexOf("100ID");
-                        //    string imageFile_crop = imageFile.Substring(index_view100id + 6);
-                        //    int index_ = imageFile_crop.IndexOf("_");
-                        //    string CameraID = imageFile_crop.Substring(0, index_);
 
-                        //    if (CameraID != "")
-                        //    {
-                        //        MainForm.configs.LoadDiemGiamSat_RTSP(MainForm.configs.databaseConnection_AN, CameraID, ref rtspLink, ref tenCam);
-                        //    }
-                        //}
 
                         imageFileToanCanh = dtr["FileAnhGoc"].ToString();
                         fileAnhGoc = dtr["FileAnhGoc"].ToString();
 
-                        //Configuration.logger.Information("imageFile " + imageFile);
-                        //Configuration.logger.Information("imageFileToanCanh " + imageFileToanCanh);
                         imageFileToanCanh_link = MainForm.configs.ConvertPathImageToNetworkLink(imageFileToanCanh, ipMayXuLy);
 
                         await MainForm.configs.hienAnh(imageFile, picMatDoiTuong0, ipMayXuLy);
 
                         await MainForm.configs.hienAnh(imageFileToanCanh + ".VeHinhKM.jpg", picAnhDoiTuong, ipMayXuLy);
 
-                        //Image image = picAnhDoiTuong.Image;
-                        //Font arialFont = new Font("Arial", 30);
-                        //Pen penRed = new Pen(Color.Yellow, 2);
-                        //Pen pen = new Pen(Color.Yellow, 2);
-
-                        //using (Graphics g = Graphics.FromImage(image))
-                        //{
-                        //    string listRecString = dtr["ListRec"].ToString();
-                        //    List<Rectangle> listRecs = JsonConvert.DeserializeObject<List<Rectangle>>(listRecString);
-                        //    Rectangle[] recs = listRecs.ToArray();
-                        //    g.DrawRectangles(pen, recs);
-
-                        //    if (listRecs.Count > 1)
-                        //    {
-                        //        string path = imageFile.Substring(0, imageFile.LastIndexOf('_'));
-                        //        string path0 = path + "_0.jpgKM.jpg";
-                        //        //string path1 = path + "_1.jpgKM.jpg";
-                        //        //string path2 = path + "_2.jpgKM.jpg";
-                        //        //string path3 = path + "_3.jpgKM.jpg";
-                        //        //string path4 = path + "_4.jpgKM.jpg";
-                        //        //string path5 = path + "_5.jpgKM.jpg";
-                        //        //string ipMayXuLy = dtr["IPMayXuLy"].ToString();
-                        //        await MainForm.configs.hienAnh(path0, picMatDoiTuong0, ipMayXuLy);
 
 
-                        //        string commandTimTen = "select TenNhanVien, FaceRecX, FaceRecY, FaceRecHeight from " + tblTenBang + " where ID >= " + (IDEvent - 30) + " and ID <= " + (IDEvent + 30) + " and ListRec = N'" + listRecString + "'";
-                        //        if (MainForm.configs.isTuoiGioiTinh)
-                        //            commandTimTen = "select TenNhanVien, FaceRecX, FaceRecY, FaceRecHeight, GioiTinh, Tuoi from " + tblTenBang + " where ID >= " + (IDEvent - 30) + " and ID <= " + (IDEvent + 30) + " and ListRec = N'" + listRecString + "'";
-
-                        //        DataTable dt2 = MainForm.configs.GetTable(commandTimTen);
-                        //        if (dt2 != null && dt2.Rows.Count > 0)
-                        //        {
-                        //            for (int i = 0; i < dt2.Rows.Count; i++)
-                        //            {
-                        //                DataRow dtr2 = dt2.Rows[i];
-                        //                string hoTen = dtr2["TenNhanVien"].ToString();
-                        //                if (hoTen != "")
-                        //                {
-                        //                    int recx = Convert.ToInt32(dtr2["FaceRecX"].ToString());
-                        //                    int recy = Convert.ToInt32(dtr2["FaceRecY"].ToString());
-                        //                    g.DrawString(hoTen, font, Brushes.Yellow, recx, recy - fontSize);
-                        //                }
-                        //            }
-                        //        }
-                        //    }
-                        //}
 
 
-                        //btnDoiAnhGomNhom.Visible = File.Exists(imageFile + "DacDiemAI");
+
+
+
 
                         int countLapLai = Convert.ToInt32(dtr["CountLapLai"].ToString());
                         maUID = dtr["MaUID"].ToString();
@@ -234,7 +174,6 @@ namespace STM_KhaiThac_AnNinh
                     }
                     catch (Exception ex)
                     {
-                        //Logger.ERROR("Lỗi truy cập CSDL/DisplayEventReport(): " + ex.ToString());
                     }
                 }
             }
@@ -263,147 +202,32 @@ namespace STM_KhaiThac_AnNinh
             {
                 Bitmap bmp = (Bitmap)picAnhDoiTuong.Image;
                 saveFileDialog1.FileName = fileAnhGoc.Substring(fileAnhGoc.LastIndexOf("\\") + 1);
-                //saveFileDialog1.FileName = "anh" + DateTime.Now.ToString("dd_MM_yyyy_HH_mm_ss");
                 if (saveFileDialog1.ShowDialog() == DialogResult.OK)
                 {
                     // create video source
                     string copyAdrress = saveFileDialog1.FileName;
-                    //System.IO.File.Copy(fileAnhGoc, copyAdrress);
                     MainForm.configs.SaveImage(bmp, copyAdrress);
                 }
             }
             catch (Exception ex)
             {
-                //logger.Error(ex.ToString());
             }
         }
 
         private void btnAdd_Click(object sender, EventArgs e)
         {
-            //try
-            //{
-            //    if (MainForm.configs.currentUser == null)
-            //    {
-            //        frmMessage frm = new frmMessage();
-            //        frm.Message = StaticPool.language != "en-US" ? "Bạn chưa đăng nhập" : "You are not logged in yet";
-            //        frm.ShowDialog();
-            //        return;
-            //    }
-            //    else
-            //    {
-            //        MessageBox.Show(imageFileToanCanh);
-            //        MessageBox.Show(imageFile);
 
-            //        if (MainForm.configs.currentUser.QuanLyNhanVien.Contains("Them=True"))
-            //        {
 
-            //            string tienTo = "NV_";
-            //            DateTime now = MainForm.configs.GetDateTimeFromServer();
-            //            string pathFileAnh = "";
-            //            pathFileAnh = MainForm.configs.CreateImageFolder_DKXeThang() + "\\" + tienTo + now.ToString("HH_mm_ss_tttt") + "_KhuonMat.jpg";
-            //            if (File.Exists(imageFile + "DacDiemAI"))
-            //            {
-            //                File.Copy(imageFileToanCanh, pathFileAnh, true);
-            //                File.Copy(imageFile + "KM.jpg", pathFileAnh + "KM.jpg", true);
-            //                File.Copy(imageFile + "DacDiemAI", pathFileAnh + "DacDiemAI", true);
 
-            //                frmThongTinDoiTuongTruyNa frm = new frmThongTinDoiTuongTruyNa();
-            //                //frm.hienAnhDangKyNhanh(imageFile);
-            //                frm.hienAnhDangKyNhanh(pathFileAnh);
 
-            //                if (frm.ShowDialog() == DialogResult.OK)
-            //                {
-            //                    if (MainForm.configs.AddNhanVien(frm.ThongTinNhanVien))
-            //                    {
-            //                        MainForm.configs.LoadNhanviens();
-            //                        if (MainForm.configs.nhanViens.Count >= 10000)
-            //                        {
-            //                            frmQuestion frmNew = new frmQuestion();
-            //                            frmNew.Message = "Bạn có muốn đồng bộ dữ liệu không?";
-            //                            if (frmNew.ShowDialog() == DialogResult.OK)
-            //                            {
-            //                                MainForm.configs.UpdateCapNhapThongTin();
-            //                                //gui lenh cap nhat du lieu sang FaceVerifyBienBac                                    
-            //                            }
-            //                        }
-            //                        else
-            //                            MainForm.configs.UpdateCapNhapThongTin();
-            //                    }
-            //                }
-            //            }
-            //            else
-            //            {
-            //                frmMessage frm = new frmMessage();
-            //                frm.Message = StaticPool.language != "en-US" ? "Ảnh không đủ chất lượng đăng ký mẫu" : "The face image is not of good enough quality for sample registration";
-            //                frm.ShowDialog();
-            //            }
 
-            //        }
-            //        else
-            //        {
-            //            frmMessage frm = new frmMessage();
-            //            frm.Message = StaticPool.language != "en-US" ?  "Tài khoản của bạn không được quyền thao tác này" : "Your account is not authorized to do this";
-            //            frm.ShowDialog();
-            //        }
-            //    }
-            //}
-            //catch (Exception ex)
-            //{
-            //    Configuration.logger.Error(ex.ToString());
-            //}
         }
 
         private void btnEdit_Click(object sender, EventArgs e)
         {
-            //try
-            //{
-            //    if (MainForm.configs.currentUser == null)
-            //    {
-            //        frmMessage frm = new frmMessage();
-            //        frm.Message = StaticPool.language != "en-US" ? "Bạn chưa đăng nhập" : "You are not logged in yet";
-            //        frm.ShowDialog();
-            //        return;
-            //    }
-            //    else
-            //    { 
-            //        if (MainForm.configs.currentUser.QuanLyNhanVien.Contains("Sua=True"))
-            //        {
-            //            string tienTo = "NV_";
-            //            DateTime now = MainForm.configs.GetDateTimeFromServer();
-            //            string pathFileAnh = "";
-            //            pathFileAnh = MainForm.configs.CreateImageFolder_DKXeThang() + "\\" + tienTo + now.ToString("HH_mm_ss_tttt") + "_KhuonMat.jpg";
-            //            if (File.Exists(imageFile + "DacDiemAI"))
-            //            {
-            //                File.Copy(imageFileToanCanh, pathFileAnh, true);
-            //                File.Copy(imageFile + "KM.jpg", pathFileAnh + "KM.jpg", true);
-            //                File.Copy(imageFile + "DacDiemAI", pathFileAnh + "DacDiemAI", true);
 
-            //                frmDanhSachDoiTuongTruyNa frm = new frmDanhSachDoiTuongTruyNa();
 
-            //                //frm.fileAnhBoSungNhanh = imageFile;
-            //                frm.fileAnhBoSungNhanh = pathFileAnh;
-            //                frm.ShowDialog();
 
-            //            }
-            //            else
-            //            {
-            //                frmMessage frm = new frmMessage();
-            //                frm.Message = StaticPool.language != "en-US" ? "Ảnh không đủ chất lượng đăng ký mẫu" : "The face image is not of good enough quality for sample registration";
-            //                frm.ShowDialog();
-            //            }
-            //        }
-            //        else
-            //        {
-            //            frmMessage frm = new frmMessage();
-            //            frm.Message = StaticPool.language != "en-US" ?  "Tài khoản của bạn không được quyền thao tác này" : "Your account is not authorized to do this";
-            //            frm.ShowDialog();
-            //        }
-            //    }
-            //}
-            //catch (Exception ex)
-            //{
-            //    Configuration.logger.Error(ex.ToString());
-            //}
         }
 
         private void btnDoiAnhGomNhom_Click(object sender, EventArgs e)
@@ -443,21 +267,6 @@ namespace STM_KhaiThac_AnNinh
         {
             try
             {
-                //string tenFile = Path.GetFileName(fileAnhGoc);
-                //Bitmap bmp = MainForm.configs.taiAnh(fileAnhGoc, ipMayXuLy);
-                //if (bmp != null)
-                //{
-                //    string filePath = fileAnhGoc;
-                //    //CopyFileAnh(filePath);
-                //    saveFileDialog1.FileName = filePath.Substring(filePath.LastIndexOf("\\") + 1);
-                //    if (saveFileDialog1.ShowDialog() == DialogResult.OK)
-                //    {
-                //        // create video source
-                //        string copyAdrress = saveFileDialog1.FileName;
-                //        MainForm.configs.SaveImage(bmp, copyAdrress);
-                //        //System.IO.File.Copy(filePath, copyAdrress);
-                //    }
-                //}
                 if (picAnhDoiTuong.Image != null && imageFileToanCanh_link != "")
                 {
                     saveFileDialog1.FileName = imageFileToanCanh_link.Substring(imageFileToanCanh_link.LastIndexOf("\\") + 1);

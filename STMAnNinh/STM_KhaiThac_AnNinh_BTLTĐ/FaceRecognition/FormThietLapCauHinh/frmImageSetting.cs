@@ -326,7 +326,6 @@ namespace STM_KhaiThac_AnNinh
                 linkLabel1.Enabled = chkEnablePlateLocation.Checked;
                 currentCamera.DisplayMotionRegion = chkEnablePlateLocation.Checked;
                 MainForm.configs.SaveCameraConfigFile();
-                //MainForm.configs.LoadLaneConfigFile();
             }
         }
 
@@ -360,7 +359,6 @@ namespace STM_KhaiThac_AnNinh
                         currentCamera.MotionRegions = currentCamera.GetMotionRegions(rects);
 
                         MainForm.configs.SaveCameraConfigFile();
-                        //MainForm.configs.LoadLaneConfigFile();
                     }
                 }
             }

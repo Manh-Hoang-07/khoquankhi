@@ -22,12 +22,7 @@ namespace STM_KhaiThac_AnNinh
     public partial class frmBCAnNinh : Form
     {
 
-        private int loaiBaoCaoAnNinh = 0; //0-DamDong, 1-VungCam, 2-Đánh nhau
-        private const int BAOCAO_DAMDONG = 0;
-        private const int BAOCAO_VUNGCAM = 1;
-        private const int BAOCAO_KHOICHAY = 2;
-        private const int BAOCAO_NGA = 3;
-        private const int BAOCAO_DANHNHAU = 4;
+        private LoaiCanhBaoAnNinh loaiBaoCaoAnNinh = LoaiCanhBaoAnNinh.DamDong;
 
 
         private DateTime dateFrom = DateTime.Now;
@@ -43,8 +38,6 @@ namespace STM_KhaiThac_AnNinh
         private string currentMaUID = "";
         private Int64 currentIDEvent = 0;
         private DateTime currentDateTime = DateTime.Now;
-        //private string currentFileAnh = "";
-        //private string currentFileAnhGoc = "";
 
         private string fileAnhDoiTuong = "";
         private string fileAnhToanCanh = "";
@@ -64,20 +57,42 @@ namespace STM_KhaiThac_AnNinh
 
         }
 
+        /// <summary>Tên cảnh báo hiển thị trên lưới / tiêu đề ảnh.</summary>
+        private static string TenCanhBao(LoaiCanhBaoAnNinh loai)
+        {
+            bool vi = StaticPool.language != "en-US";
+            switch (loai)
+            {
+                case LoaiCanhBaoAnNinh.DamDong: return vi ? "Đám đông" : "CROWD";
+                case LoaiCanhBaoAnNinh.VungCam: return vi ? "VÙNG CẤM" : "PROHIBITED ZONE";
+                case LoaiCanhBaoAnNinh.KhoiChay: return vi ? "KHÓI CHÁY" : "FIRE SMOKE";
+                case LoaiCanhBaoAnNinh.VungCamKM: return vi ? "VÙNG CẤM (KHUÔN MẶT)" : "PROHIBITED ZONE";
+                case LoaiCanhBaoAnNinh.DanhNhau: return vi ? "ĐÁNH NHAU" : "FIGHT WARNING";
+                default: return "";
+            }
+        }
+
+        /// <summary>Tên hiển thị của từng loại trong combo "Loại báo cáo" (theo bản OEM).</summary>
+        private static string TenLoaiTrongCombo(LoaiCanhBaoAnNinh loai)
+        {
+            bool btltd = StaticPool.oemInfo == "BTLTD";
+            switch (loai)
+            {
+                case LoaiCanhBaoAnNinh.DamDong: return "Cảnh báo đám đông";
+                case LoaiCanhBaoAnNinh.VungCam: return "Người xâm nhập vùng cấm";
+                case LoaiCanhBaoAnNinh.KhoiChay: return "Cảnh báo khói/cháy";
+                case LoaiCanhBaoAnNinh.VungCamKM: return btltd ? "Xâm nhập vùng cấm (Khuôn mặt)" : "Người nằm xuống";
+                case LoaiCanhBaoAnNinh.DanhNhau: return "Cảnh báo đánh nhau";
+                default: return loai.ToString();
+            }
+        }
+
         private void frmBaoCaoAN_Load(object sender, EventArgs e)
         {
             try
             {
-                if (StaticPool.oemInfo == "BTLTD")
-                {
-                    cbxLoaiBaoCao.Items.Clear();
-                    cbxLoaiBaoCao.Items.Add("Cảnh báo đám đông");
-                    cbxLoaiBaoCao.Items.Add("Xâm nhập vùng cấm (khuôn mặt)");
-                    cbxLoaiBaoCao.Items.Add("Cảnh báo khói/cháy");
-                    cbxLoaiBaoCao.Items.Add("Cảnh báo dừng đỗ");
-                }
-                StaticPool.LocItemCombo(cbxLoaiBaoCao, StaticPool.loaiAnNinhHienThi);
-                lblTieuDe.BackColor = 
+                StaticPool.NapComboLoaiAnNinh(cbxLoaiBaoCao, TenLoaiTrongCombo);
+                lblTieuDe.BackColor =
                 lblDieuKienTimKiem.BackColor =
                 btnCopyAnhGoc.BackColor =
                 btnCopyAnh.BackColor =
@@ -95,14 +110,6 @@ namespace STM_KhaiThac_AnNinh
                     dataGridView.Height += 31;
                 }
 
-                //List<string> listTenCamAN = MainForm.configs.LoadTenCamAnNinh();
-                //for (int i = 0; i < listTenCamAN.Count; i++)
-                //{
-                //    if (MainForm.configs.isSuDungCams[i])
-                //    {
-                //        cbxCamera.Items.Add(listTenCamAN[i]);
-                //    }
-                //}
 
                 MainForm.configs.LoadDiemGS();
                 DiemGSCollection collectionDiemGS = MainForm.configs.diemGSs;
@@ -113,7 +120,6 @@ namespace STM_KhaiThac_AnNinh
                     cbxCamera.Items.Add(collectionDiemGS[i].TenDiemGS);
                 }
 
-                //cbxXuatNhap.SelectedIndex = 0;
                 cbxCamera.SelectedIndex = 0;
 
                 cbxSapXep.SelectedIndex = 0;
@@ -137,11 +143,7 @@ namespace STM_KhaiThac_AnNinh
         {
             try
             {
-                loaiBaoCaoAnNinh = cbxLoaiBaoCao.SelectedIndex;
-                if (StaticPool.oemInfo == "BTLTD")
-                {
-                    //loaiBaoCaoAnNinh += 1;
-                }
+                loaiBaoCaoAnNinh = (LoaiCanhBaoAnNinh)cbxLoaiBaoCao.SelectedIndex;
                 xacNhanXoa = chkDuLieuLuuTam.Checked;
 
                 resetThongTin();
@@ -154,7 +156,6 @@ namespace STM_KhaiThac_AnNinh
 
                 if (cbxCamera.SelectedIndex > 0)//không phải tất cả
                 {
-                    //commandDK += " and indexCamera = " + (cbxCamera.SelectedIndex - 1);
                     commandDK.Add(new EventCond("ViTri", "=", cbxCamera.Text));
                 }
 
@@ -324,42 +325,11 @@ namespace STM_KhaiThac_AnNinh
                     {
                         hienThiDTGrids = new List<HienThiDTGrid>();
 
-                        //0: Người xâm nhập vùng cấm
-                        //1: Cảnh báo đám đông
 
                         for (int i = 0; i < listDateTimeTimKiems.Count; i++)
                         {
-                            string loiCanhBao = "";
-                            string bangEvent = "";
-
-                            switch(loaiBaoCaoAnNinh)
-                            {
-                                case BAOCAO_DAMDONG:
-                                    loiCanhBao = StaticPool.language != "en-US" ? "Đám đông" : "CROWD";
-                                    bangEvent = EventTables.Crowd;
-                                    break;
-                                case BAOCAO_VUNGCAM:
-                                    loiCanhBao = StaticPool.language != "en-US" ? "VÙNG CẤM (KHUÔN MẶT)" : "PROHIBITED ZONE";
-                                    bangEvent = EventTables.RestrictedArea;
-                                    break;
-                                case BAOCAO_KHOICHAY:
-                                    loiCanhBao = StaticPool.language != "en-US" ? "KHÓI CHÁY" : "FIRE SMOKE";
-                                    bangEvent = EventTables.FireSmoke;
-                                    break;
-                                case BAOCAO_DANHNHAU:
-                                    loiCanhBao = StaticPool.language != "en-US" ? "ĐÁNH NHAU" : "FIGHT WARNING";
-                                    bangEvent = EventTables.Fight;
-                                    break;
-                                case BAOCAO_NGA:
-                                    loiCanhBao = StaticPool.language != "en-US" ? "VÙNG CẤM" : "PROHIBITED ZONE";
-                                    bangEvent = EventTables.RestrictedArea;
-                                    break;
-                                default:
-                                    break;
-                            }
-
-                            if (bangEvent == "")
-                                continue;   // loại báo cáo không có bảng sự kiện
+                            string loiCanhBao = TenCanhBao(loaiBaoCaoAnNinh);
+                            string bangEvent = StaticPool.BangSuKienCuaLoai(loaiBaoCaoAnNinh);
                             var dieuKien = new List<EventCond>(commandDK);
                             dieuKien.Add(new EventCond("XacNhanXoa", "=", xacNhanXoa));
                             DataTable dt = MainForm.configs.Repo.Reports.Events(bangEvent, listDateTimeTimKiems[i].dateTimeFrom, listDateTimeTimKiems[i].dateTimeTo, dieuKien);
@@ -373,10 +343,6 @@ namespace STM_KhaiThac_AnNinh
 
                                     hienThiDTGrid.eventDateTime = Convert.ToDateTime(dtr["EventDateTime"].ToString());
                                     hienThiDTGrid.tenNhanVien = loiCanhBao;
-                                    //if(loiCanhBao == "Đám đông")
-                                    //{
-                                    //    hienThiDTGrid.tenNhanVien = loiCanhBao + " (" + dtr["SoNguoi"] + ")";
-                                    //}    
                                     hienThiDTGrid.idEvent = Convert.ToInt64(dtr["ID"].ToString());
                                     hienThiDTGrid.bangEvent = bangEvent;
 
@@ -385,36 +351,8 @@ namespace STM_KhaiThac_AnNinh
                                     hienThiDTGrid.nguoiKiemDuyet = dtr["NguoiKiemDuyet"].ToString();
                                     hienThiDTGrid.ghiChuKiemDuyet = dtr["GhiChuKiemDuyet"].ToString();
 
-                                    //if (dtr["Confidence"].ToString() != "")
-                                    //{
-                                    //    if(loaiBaoCao == 0)
-                                    //    {
-                                    //        string confidence_action = dtr["Confidence"].ToString();
-                                    //        string aiYoloDanhNhau = dtr["TraLoiFullAINguoi"].ToString();
-                                    //        string confidence_aiYolo = "0";
-                                    //        if(aiYoloDanhNhau != "")
-                                    //        {
-                                    //            TraLoiFull_AI_DanhNhauNguoiColor traLoiFull_AI_AnNinh = JsonConvert.DeserializeObject<TraLoiFull_AI_DanhNhauNguoiColor>(aiYoloDanhNhau);
-                                    //            if (traLoiFull_AI_AnNinh.listDanhNhaus.Count > 0)
-                                    //            {
-                                    //                Rectangle recDanhNhau = new Rectangle(0, 0, 0, 0);
 
-                                    //                for (int k = 0; k < traLoiFull_AI_AnNinh.listDanhNhaus.Count; k++)
-                                    //                {
-                                    //                    if (traLoiFull_AI_AnNinh.listDanhNhaus[i].rec_w > recDanhNhau.Width)
-                                    //                    {                                                    
-                                    //                        recDanhNhau = new Rectangle(traLoiFull_AI_AnNinh.listDanhNhaus[i].rec_x, traLoiFull_AI_AnNinh.listDanhNhaus[i].rec_y, traLoiFull_AI_AnNinh.listDanhNhaus[i].rec_w, traLoiFull_AI_AnNinh.listDanhNhaus[i].rec_h);
-                                    //                        hienThiDTGrid.confidence_yoloDanhNhau = traLoiFull_AI_AnNinh.listDanhNhaus[i].confident;
-                                    //                    }
-                                    //                }
-                                    //            }
-                                    //        }
-                                    //        hienThiDTGrid.confidence = Convert.ToDouble(confidence_action);
 
-                                    //    }
-                                    //    else
-                                    //        hienThiDTGrid.confidence = Convert.ToDouble(dtr["Confidence"].ToString());
-                                    //}
 
                                     hienThiDTGrids.Add(hienThiDTGrid);
                                 }
@@ -479,7 +417,6 @@ namespace STM_KhaiThac_AnNinh
 
                     HienThiDTGrid dtr = hienThiDTGrids[i];
 
-                    //string stt = (dataGridView.RowCount + 1).ToString("N0");
                     string stt = (i + 1).ToString("n0");                      
                     DateTime evDateTime = dtr.eventDateTime;
                     string ngay = evDateTime.ToString("dd/MM/yyyy");
@@ -496,18 +433,14 @@ namespace STM_KhaiThac_AnNinh
                     {
                         kiemduyet = StaticPool.language != "en-US" ? "Bỏ qua" : "Ignored";
                     }
-                    //else if (dtr.kiemDuyetKM == 3)
-                    //    kiemduyet = "Kiểm duyệt không xác định được";
                     string doTinCay = dtr.confidence.ToString();
                     dataGridView.Rows.Add(stt, ngay, gio, dtr.tenCam, doTinCay, dtr.tenNhanVien, dtr.idEvent, dtr.bangEvent, dtr.bietDanh, dtr.vuViec, dtr.donViCanCanhBao, dtr.maKhongMoCua, kiemduyet, ghiChuKiemDuyet, dtr.nguoiKiemDuyet);
 
                     
                 }
-                //UpdateStatus();
             }
             catch (Exception ex)
             {
-                //MessageBox.Show(ex.ToString());
                 Configuration.logger.Error(ex.ToString());
             }
         }
@@ -611,11 +544,6 @@ namespace STM_KhaiThac_AnNinh
                 fileAnhToanCanhVeHinh = "";
                 ////Font font = new Font("Arial", 30, FontStyle.Bold, GraphicsUnit.Pixel);
 
-                //Font font = new Font("Arial", 20, FontStyle.Bold, GraphicsUnit.Pixel);
-                //Font fontNho = new Font("Arial", 14, FontStyle.Bold, GraphicsUnit.Pixel);
-                //SolidBrush blueBrush = new SolidBrush(Color.Yellow);
-                //Pen penBlue = new Pen(Color.Yellow, 5);
-                //Pen penGreen = new Pen(Color.Green, 5);
 
 
                 Int64 idEvent = Convert.ToInt64(dataGridView.CurrentRow.Cells["IDEventColumn"].Value.ToString());
@@ -639,28 +567,14 @@ namespace STM_KhaiThac_AnNinh
                     EventDateTime_current = DateTime.Parse(dtr["EventDateTime"].ToString());
                     MaSoDiemGS_current = Convert.ToInt32(dtr["MaSoDiemGS"].ToString());
 
-                    string loiCanhBao = "";
-                    switch (loaiBaoCaoAnNinh)
-                    {
-                        case BAOCAO_DAMDONG:
-                            loiCanhBao = StaticPool.language != "en-US" ? "Đám đông" : "CROWD";
-                            break;
-                        case BAOCAO_VUNGCAM:
-                            loiCanhBao = StaticPool.language != "en-US" ? "VÙNG CẤM" : "PROHIBITED ZONE";
-                            break;
-                        case BAOCAO_DANHNHAU:
-                            loiCanhBao = StaticPool.language != "en-US" ? "ĐÁNH NHAU" : "FIGHT WARNING";
-                            break;
-                        default:
-                            break;
-                    }
+                    string loiCanhBao = TenCanhBao(loaiBaoCaoAnNinh);
 
                     lblNgayGio.Text = loiCanhBao + " -- " + dtr["ViTri"].ToString() + " -- " + DateTime.Parse(dtr["EventDateTime"].ToString()).ToString("dd/MM/yyyy HH:mm:ss");
 
                     ipMayXuLy = dtr["IPMayXuLy"].ToString();
                     if (MainForm.configs.localReport)
                     {
-                        if (loaiBaoCaoAnNinh == BAOCAO_VUNGCAM) fileAnhDoiTuong = dtr["FileAnh"].ToString() + "KM.jpg";
+                        if (loaiBaoCaoAnNinh == LoaiCanhBaoAnNinh.VungCam) fileAnhDoiTuong = dtr["FileAnh"].ToString() + "KM.jpg";
                         else fileAnhDoiTuong = dtr["FileAnh"].ToString() + ".jpg";
                         fileAnhToanCanh = dtr["FileAnhGoc"].ToString(); ;
                         fileAnhToanCanhVeHinh = dtr["FileAnh"].ToString();
@@ -669,20 +583,13 @@ namespace STM_KhaiThac_AnNinh
                     }
                     else
                     {
-                        if (loaiBaoCaoAnNinh == BAOCAO_VUNGCAM) fileAnhDoiTuong = MainForm.configs.ConvertPathImageToNetworkLink(dtr["FileAnh"].ToString() + "KM.jpg", dtr["IPMayXuLy"].ToString());
+                        if (loaiBaoCaoAnNinh == LoaiCanhBaoAnNinh.VungCam) fileAnhDoiTuong = MainForm.configs.ConvertPathImageToNetworkLink(dtr["FileAnh"].ToString() + "KM.jpg", dtr["IPMayXuLy"].ToString());
                         else fileAnhDoiTuong = MainForm.configs.ConvertPathImageToNetworkLink(dtr["FileAnh"].ToString() + ".jpg", dtr["IPMayXuLy"].ToString());
                         fileAnhToanCanh = MainForm.configs.ConvertPathImageToNetworkLink(dtr["FileAnhGoc"].ToString(), dtr["IPMayXuLy"].ToString());
                         fileAnhToanCanhVeHinh = MainForm.configs.ConvertPathImageToNetworkLink(dtr["FileAnh"].ToString(), dtr["IPMayXuLy"].ToString());
 
-                        //if (!MainForm.configs.DoesImageExistRemotely(fileAnhDoiTuong) || !MainForm.configs.DoesImageExistRemotely(fileAnhToanCanhVeHinh))
-                        //{
-                        //    MessageBox.Show("Kiểm tra server public ảnh qua mạng", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
-                        //}
-                        //else
-                        //{
                             MainForm.configs.LoadAnh(fileAnhDoiTuong, picObject);
                             MainForm.configs.LoadAnh(fileAnhToanCanhVeHinh, picAnh);
-                        //}
                     }
                 }
                 if (fileAnhToanCanhVeHinh!="")
@@ -758,70 +665,6 @@ namespace STM_KhaiThac_AnNinh
 
         private void dataGridView1_CellValueNeeded(object sender, DataGridViewCellValueEventArgs e)
         {
-            //try
-            //{
-            //    if (bienSoBaoCaos.Count > e.RowIndex)
-            //    {
-            //        if (e.ColumnIndex == 0)
-            //        {
-            //            e.Value = bienSoBaoCaos[e.RowIndex].stt.ToString("#,##0");
-            //        }
-            //        else if (e.ColumnIndex == 1)
-            //        {
-            //            e.Value = bienSoBaoCaos[e.RowIndex].eventDateTime.ToString("dd/MM/yyyy");
-            //        }
-            //        else if (e.ColumnIndex == 2)
-            //        {
-            //            e.Value = bienSoBaoCaos[e.RowIndex].eventDateTime.ToString("HH:mm:ss");
-            //        }
-            //        else if (e.ColumnIndex == 3)
-            //        {
-            //            e.Value = bienSoBaoCaos[e.RowIndex].faceID;
-            //        }
-            //        else if (e.ColumnIndex == 4)
-            //        {                        
-            //            if (bienSoBaoCaos[e.RowIndex].trangThaiPhanTich == "Ok")
-            //                e.Value = "Chất lượng tốt";
-            //            else e.Value = "Chất lượng khá";
-            //        }
-            //        else if (e.ColumnIndex == 5)
-            //        {
-            //            e.Value = bienSoBaoCaos[e.RowIndex].imageFile;
-            //        }
-            //        else if (e.ColumnIndex == 6)
-            //        {
-            //            e.Value = bienSoBaoCaos[e.RowIndex].faceRectangleX;
-            //        }
-            //        else if (e.ColumnIndex == 7)
-            //        {
-            //            e.Value = bienSoBaoCaos[e.RowIndex].faceRectangleY;
-            //        }
-            //        else if (e.ColumnIndex == 8)
-            //        {
-            //            e.Value = bienSoBaoCaos[e.RowIndex].faceRectangleWidth;
-            //        }
-            //        else if (e.ColumnIndex == 9)
-            //        {
-            //            e.Value = bienSoBaoCaos[e.RowIndex].faceRectangleHeight;
-            //        }
-            //        else if (e.ColumnIndex == 10)
-            //        {
-            //            e.Value = bienSoBaoCaos[e.RowIndex].idEvent;
-            //        }
-            //        else if (e.ColumnIndex == 11)
-            //        {
-            //            e.Value = bienSoBaoCaos[e.RowIndex].idFaceTemplate;
-            //        }
-            //        else if (e.ColumnIndex == 12)
-            //        {
-            //            e.Value = bienSoBaoCaos[e.RowIndex].eventDateTime.ToString();
-            //        }
-            //    }
-            //}
-            //catch (Exception ex)
-            //{
-            //    Logger.ERROR(ex.ToString());
-            //}
         }
 
 
@@ -830,7 +673,7 @@ namespace STM_KhaiThac_AnNinh
         {
             try
             {
-                if (MainForm.configs.currentUser.BCSuKien.Contains("Xoa=True"))
+                if (MainForm.configs.currentUser.Has("event_report.delete"))
                 {
                     frmQuestion frm = new frmQuestion();
                     frm.Message = StaticPool.language != "en-US" ? "Bạn có chắc muốn xóa thông tin này ?" : "Are you sure you want to delete this information?";
@@ -870,7 +713,7 @@ namespace STM_KhaiThac_AnNinh
         {
             try
             {
-                if (MainForm.configs.currentUser.BCSuKien.Contains("Sua=True"))
+                if (MainForm.configs.currentUser.Has("event_report.update"))
                 {
                     frmXacNhanXuLyCanhBao frm = new frmXacNhanXuLyCanhBao();
                     if (frm.ShowDialog() == DialogResult.OK)
@@ -919,7 +762,7 @@ namespace STM_KhaiThac_AnNinh
         {
             try
             {
-                if (MainForm.configs.currentUser.BCSuKien.Contains("Sua=True"))
+                if (MainForm.configs.currentUser.Has("event_report.update"))
                 {
                     frmQuestion frm = new frmQuestion();
                     frm.Message = StaticPool.language != "en-US" ? "Bạn có chắc muốn xác nhận BỎ QUA thông tin này ?" : "Are you sure you want to confirm SKIP this information?";
@@ -930,23 +773,11 @@ namespace STM_KhaiThac_AnNinh
                             Int64 idFaceEvent = Convert.ToInt64(row.Cells["IDEventColumn"].Value.ToString());
                             string bangEvent = row.Cells["BangEventColumn"].Value.ToString();
                             var sets = new Dictionary<string, object> { { "TrangThaiKiemDuyet", 2 }, { "NguoiKiemDuyet", MainForm.configs.currentUser.Name } };
-                            if (cbxLoaiBaoCao.SelectedIndex == 7)//tai nan, giao thong
+                            if (MainForm.configs.Try(() => MainForm.configs.Repo.Reports.UpdateEvent(bangEvent, idFaceEvent, sets)))
                             {
-                                if (MainForm.configs.Try(() => MainForm.configs.Repo.Reports.UpdateEvent(bangEvent, idFaceEvent, sets)))
-                                {
-                                    row.Cells["NguoiXuLyColumn"].Value = MainForm.configs.currentUser.Name;
-                                    row.Cells["TrangThaiColumn"].Value = StaticPool.language != "en-US" ? "Bỏ qua" : "Ignored";
-                                    row.Cells["GhiChuXuLyColumn"].Value = "";
-                                }
-                            }
-                            else
-                            {
-                                if (MainForm.configs.Try(() => MainForm.configs.Repo.Reports.UpdateEvent(bangEvent, idFaceEvent, sets)))
-                                {
-                                    row.Cells["NguoiXuLyColumn"].Value = MainForm.configs.currentUser.Name;
-                                    row.Cells["TrangThaiColumn"].Value = StaticPool.language != "en-US" ? "Bỏ qua" : "Ignored";
-                                    row.Cells["GhiChuXuLyColumn"].Value = "";
-                                }
+                                row.Cells["NguoiXuLyColumn"].Value = MainForm.configs.currentUser.Name;
+                                row.Cells["TrangThaiColumn"].Value = StaticPool.language != "en-US" ? "Bỏ qua" : "Ignored";
+                                row.Cells["GhiChuXuLyColumn"].Value = "";
                             }
                         }
                     }
@@ -968,9 +799,8 @@ namespace STM_KhaiThac_AnNinh
         {
             try
             {
-                if (MainForm.configs.currentUser.QuanLyNhanVien.Contains("Them=True"))
+                if (MainForm.configs.currentUser.Has("employee.create"))
                 {
-                    //foreach (DataGridViewRow row in dataGridView.SelectedRows)
                     if (dataGridView.SelectedRows.Count == 1)
                     {
                         Int64 idEvent = Convert.ToInt64(dataGridView.CurrentRow.Cells["IDEventColumn"].Value.ToString());
@@ -987,8 +817,6 @@ namespace STM_KhaiThac_AnNinh
                             if (frm.ShowDialog() == DialogResult.OK)
                             {
                                 var sets = new Dictionary<string, object> { { "KiemDuyetKM", frm.KiemDuyetKM }, { "GhiChuKiemDuyet", frm.LyDoKiemDuyet } };
-                                //Clipboard.SetText(command_update);
-                                //MessageBox.Show(command_update);
                                 if (!MainForm.configs.Try(() => MainForm.configs.Repo.Reports.UpdateEvent(tenBang, idEvent, sets)))
                                 {
                                     frmMessage frmM = new frmMessage();
@@ -1005,8 +833,6 @@ namespace STM_KhaiThac_AnNinh
                         if (frmQ.ShowDialog() == DialogResult.OK)
                         {
                             frmKiemDuyetKhuonMat frm = new frmKiemDuyetKhuonMat();
-                            //frm.KiemDuyetKM = kiemDuyetKM;
-                            //frm.LyDoKiemDuyet = ghiChuKiemDuyet;
                             if (frm.ShowDialog() == DialogResult.OK)
                             {
                                 foreach (DataGridViewRow row in dataGridView.SelectedRows)
@@ -1125,75 +951,12 @@ namespace STM_KhaiThac_AnNinh
             }
         }
 
-        //private void btnCopyAnhGoc2_Click(object sender, EventArgs e)
-        //{
-        //    try
-        //    {
-        //        for (int i = 0; i < dataGridView.Rows.Count; i++)
-        //        {
-        //            Int64 idEvent = Convert.ToInt64(dataGridView.Rows[i].Cells["IDEventColumn"].Value.ToString());
-        //            currentIDEvent = idEvent;
-        //            string bangEvent = dataGridView.Rows[i].Cells["BangEventColumn"].Value.ToString();
-        //            string command = "select top(1) FileAnhGoc, FileAnh, EventDateTime, IPMayXuLy, ListRecCanhBao from " + bangEvent + " where ID = " + idEvent;
-
-        //            DataTable dt = MainForm.configs.GetTable(command);
-        //            if (dt != null && dt.Rows.Count > 0)
-        //            {
-        //                DataRow dtr = dt.Rows[0];
-        //                string ipMayXuLy = dtr["IPMayXuLy"].ToString();
-        //                string imageFile = dtr["FileAnh"].ToString();
-
-        //                switch (loaiBaoCaoAnNinh)
-        //                {
-        //                    case BAOCAO_DAMDONG:
-        //                        imageFile = imageFile.Replace("DamDong.jpg", "");
-        //                        break;
-        //                    case BAOCAO_VUNGCAM:
-        //                        imageFile = imageFile.Replace("VungCam0.jpg", "");
-        //                        imageFile = imageFile.Replace("VungCam1.jpg", "");
-        //                        imageFile = imageFile.Replace("VungCam2.jpg", "");
-        //                        imageFile = imageFile.Replace("VungCam3.jpg", "");
-        //                        imageFile = imageFile.Replace("VungCam4.jpg", "");
-        //                        imageFile = imageFile.Replace("VungCam5.jpg", "");
-        //                        imageFile = imageFile.Replace("VungCam6.jpg", "");
-        //                        break;
-        //                    default:
-        //                        break;
-        //                }
 
 
-        //                Bitmap bmp = MainForm.configs.taiAnh(imageFile, ipMayXuLy);
 
-        //                if (bmp != null)
-        //                {
-        //                    string tenFile = Path.GetFileName(imageFile);
-        //                    string outPut = "";
-        //                    switch (loaiBaoCaoAnNinh)
-        //                    {
-        //                        case BAOCAO_DAMDONG:
-        //                            outPut = "C:\\anhCopy\\DamDong\\" + tenFile;
-        //                            break;
-        //                        case BAOCAO_VUNGCAM:
-        //                            outPut = "C:\\anhCopy\\VungCam\\" + tenFile;
-        //                            break;
-        //                        default:
-        //                            break;
-        //                    }
 
-        //                    if (!File.Exists(outPut))
-        //                    {
-        //                        MainForm.configs.SaveImage(bmp, outPut);
-        //                    }
-        //                }
-        //            }
-        //        }
-        //        MessageBox.Show("daxong");
-        //    }
-        //    catch (Exception ex)
-        //    {
-        //        MessageBox.Show(ex.ToString());
-        //    }
-        //}
+
+
 
         private void btnBatZoom_Click(object sender, EventArgs e)
         {
@@ -1249,59 +1012,9 @@ namespace STM_KhaiThac_AnNinh
             }
         }
 
-        //private void button2_Click(object sender, EventArgs e)
-        //{
-        //    try
-        //    {
-        //        for (int i = 0; i < dataGridView.Rows.Count; i++)
-        //        {
-        //            Int64 idEvent = Convert.ToInt64(dataGridView.Rows[i].Cells["IDEventColumn"].Value.ToString());
-        //            currentIDEvent = idEvent;
-        //            string bangEvent = dataGridView.Rows[i].Cells["BangEventColumn"].Value.ToString();
-
-        //            string command = "select top(1) FileAnhGoc, FileAnh, EventDateTime, IPMayXuLy from " + bangEvent + " where ID = " + idEvent;
-        //            DataTable dt = MainForm.configs.GetTable(command);
-        //            if (dt != null && dt.Rows.Count > 0)
-        //            {
-        //                DataRow dtr = dt.Rows[0];
-        //                string ipMayXuLy = dtr["IPMayXuLy"].ToString();
-        //                string imageFile = dtr["FileAnh"].ToString();
-        //                if (loaiBaoCaoAnNinh == BAOCAO_DAMDONG)
-        //                {
-        //                    imageFile = imageFile.Replace("DamDong.jpg", "");
-        //                }
-        //                else if (loaiBaoCaoAnNinh == BAOCAO_VUNGCAM)
-        //                {
-        //                    imageFile = imageFile.Replace("VungCam0.jpg", "");
-        //                    imageFile = imageFile.Replace("VungCam1.jpg", "");
-        //                    imageFile = imageFile.Replace("VungCam2.jpg", "");
-        //                    imageFile = imageFile.Replace("VungCam3.jpg", "");
-        //                    imageFile = imageFile.Replace("VungCam4.jpg", "");
-        //                    imageFile = imageFile.Replace("VungCam5.jpg", "");
-        //                    imageFile = imageFile.Replace("VungCam6.jpg", "");
-        //                }
 
 
-        //                string tenFile = Path.GetFileName(imageFile);
-        //                if (loaiBaoCaoAnNinh == BAOCAO_DAMDONG)
-        //                {
-        //                    string outPut = "C:\\anhCopy\\DamDong\\" + tenFile;
-        //                    MainForm.configs.DownloadVideo(imageFile + ".mp4", outPut + ".mp4", ipMayXuLy);
-        //                }
-        //                else if (loaiBaoCaoAnNinh == BAOCAO_VUNGCAM)
-        //                {
-        //                    string outPut = "C:\\anhCopy\\VungCam\\" + tenFile;
-        //                    MainForm.configs.DownloadVideo(imageFile + ".mp4", outPut + ".mp4", ipMayXuLy);
-        //                }
-        //            }
-        //        }
-        //        MessageBox.Show("daxong");
-        //    }
-        //    catch (Exception ex)
-        //    {
-        //        MessageBox.Show(ex.ToString());
-        //    }
-        //}
+
 
         private class BaoCaoSuKien
         {
@@ -1316,7 +1029,6 @@ namespace STM_KhaiThac_AnNinh
             public List<ListDateTimeTimKiem> listDateTimeTimKiems { get; set; }
         }
 
-        // if a key press
         protected override bool ProcessCmdKey(ref Message msg, Keys keyData)
         {
             const int WM_KEYDOWN = 0x100;

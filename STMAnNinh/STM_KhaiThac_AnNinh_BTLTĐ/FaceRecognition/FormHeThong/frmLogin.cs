@@ -77,7 +77,6 @@ namespace STM_KhaiThac_AnNinh
 
         private void iconPicKeyBoard_Click(object sender, EventArgs e)
         {
-            //System.Diagnostics.Process.Start(@"C:\Windows\System32\osk.exe");
             string windir = Environment.GetEnvironmentVariable("WINDIR");
             string osk = null;
 

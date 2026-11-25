@@ -16,7 +16,6 @@ namespace STM_KhaiThac_AnNinh
         {
             InitializeComponent();
 
-            //dtpDateFrom.Value = DateTime.Now.AddDays(-7);
             dtpDateFrom.Value = DateTime.Now;
             dtpDateTo.Value = DateTime.Now;
 
@@ -133,7 +132,6 @@ namespace STM_KhaiThac_AnNinh
             SilverSea.Untilities.ExportDGV.PrintTitleDetail2 = printTitle2;
             SilverSea.Untilities.ExportDGV.PrintTitleDetail3 = printTitle3;
             SilverSea.Untilities.ExportDGV.IsLanscape = true;
-            //ExportDGV.ZoomSize = 90;
             SilverSea.Untilities.ExportDGV.HeaderHeight = 30;
             SilverSea.Untilities.ExportDGV.DisplayPrintOption = true;
             SilverSea.Untilities.ExportDGV.PrintDateTime = true;
@@ -143,15 +141,9 @@ namespace STM_KhaiThac_AnNinh
             SilverSea.Untilities.ExportDGV.CompanyName = "";
             SilverSea.Untilities.ExportDGV.CompanyAddress = "";
 
-            //SilverSea.Untilities.ExportDGV.SelectedColumns = MainForm.configs.sumaryReportTheoThangColumns;
 
             SilverSea.Untilities.ExportDGV.Export(dataGridView1);
 
-            //if (SilverSea.Untilities.ExportDGV.SelectedColumns.Count > 0)
-            //{
-            //    MainForm.configs.sumaryReportTheoThangColumns = SilverSea.Untilities.ExportDGV.SelectedColumns;
-            //    MainForm.configs.UpdateSumaryReportTheoThangColumns();
-            //}
         }
 
         private void btnPrintPreview_Click(object sender, EventArgs e)
@@ -169,15 +161,9 @@ namespace STM_KhaiThac_AnNinh
             SilverSea.Untilities.PrintDGV.CompanyName = "";
             SilverSea.Untilities.PrintDGV.CompanyAddress = "";
 
-            //SilverSea.Untilities.PrintDGV.SelectedColumns = MainForm.configs.sumaryReportTheoThangColumns;
 
             SilverSea.Untilities.PrintDGV.Print(dataGridView1);
 
-            //if (SilverSea.Untilities.PrintDGV.SelectedColumns.Count > 0)
-            //{
-            //    MainForm.configs.sumaryReportTheoThangColumns = SilverSea.Untilities.PrintDGV.SelectedColumns;
-            //    MainForm.configs.UpdateSumaryReportTheoThangColumns();
-            //}
         }
 
         private void btnClose_Click(object sender, EventArgs e)
@@ -193,15 +179,12 @@ namespace STM_KhaiThac_AnNinh
             {
                 if (frm.nhanVien != null)
                 {
-                    //txtTenNhanVienTimKiem.Text = frm.nhanVien.HoTen + "; Mã số: " + frm.nhanVien.MaSoNhanVien + "; Phòng ban: " + frm.nhanVien.PhongBan;
-                    //idNhanVien = frm.nhanVien.ID;
                     txtTenNhanVienTimKiem.Text = frm.nhanVien.HoTen;
 
                 }
                 else
                 {
                     txtTenNhanVienTimKiem.Text = "";
-                    //idNhanVien = -1;
                 }
             }
             else

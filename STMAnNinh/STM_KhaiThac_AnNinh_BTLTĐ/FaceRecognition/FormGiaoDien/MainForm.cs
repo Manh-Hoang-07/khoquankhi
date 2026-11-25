@@ -114,25 +114,10 @@ namespace STM_KhaiThac_AnNinh
 
         private void SetActiveButton(object sender)
         {
-            //this.btnBaoCaoSuKienKhuonMat.BackColor = Color.Transparent;
-            //this.btnBaoCaoAnhKhuonMat.BackColor = Color.Transparent;
-            //this.btnBaoCaoDoiChieu.BackColor = Color.Transparent;
 
-            //this.btnBaoCaoSuKienBienSo.BackColor = Color.Transparent;
-            //this.btnBaoCaoAnhBienSo.BackColor = Color.Transparent;
 
-            //this.btnBaoCaoSuKienAnNinh.BackColor = Color.Transparent;
-            //this.btnBaoCaoAnhAnNinh.BackColor = Color.Transparent;
 
-            //this.btnLiveMonitor.BackColor = Color.Transparent;
-            //this.btnBaoCaoCapNhat.BackColor = Color.Transparent;
-            //this.btnBaoCaoLog.BackColor = Color.Transparent;
 
-            //if (sender is Button)
-            //{
-            //    Button button = sender as Button;
-            //    button.BackColor = Color.DodgerBlue;
-            //}
         }
 
         private void GiaoDienOemInfor()
@@ -141,33 +126,14 @@ namespace STM_KhaiThac_AnNinh
 
         private void GoiGiaoDienWelcome()
         {
-            //if (configs.oemInfo == "")
-            //{
-            //    /*Bật màn hình lên là giao diện khuôn mặt*/
 
-            //    //btnBaoCaoSuKienKhuonMat_Click(this.btnBaoCaoSuKienKhuonMat, null);
-            //    icbHome_Click(this.icbTrangChu, null);
 
-            //}
-            //else if (configs.oemInfo == "PMH")
-            //{
-            //    /*Bật màn hình lên là giao diện biển số*/
-            //    btnBaoCaoSuKienBienSo_Click(this.btnBaoCaoSuKienBienSo, null);
-            //}
-            //else
-            //{
 
                 icbHome_Click(this.icbTrangChu, null);
-               // btnBaoCaoSuKienKhuonMat_Click(this.btnBaoCaoSuKienKhuonMat, null);
-            //}
 
 
-            //if (configs.oemInfo == "MOBIFONE")
-            //{
 
-            //    labelWelcome.Text = "mFace";
 
-            //}
         }
 
         #region load main form
@@ -203,7 +169,6 @@ namespace STM_KhaiThac_AnNinh
             {
                 tsStatus.Text = MainForm.configs.companyName;
             }
-            //lblTenCongTy.Text = configs.companyNameReport;
 
             // cập nhật trạng thái CSDL
             tsMainDatabaseStatus.Text = "Database: " + Configuration.IPMayChu + "\\" + Configuration.databaseName;
@@ -218,27 +183,7 @@ namespace STM_KhaiThac_AnNinh
 
             #region login
             Login(null);
-            //if (MainForm.configs.rememberLogin)
-            //{
-            //    configs.LoadUsers();
-            //    User us = configs.users.GetUser(MainForm.configs.login, MainForm.configs.password);
-            //    if (us != null)
-            //    {
-            //        configs.currentUser = configs.users.GetUser(MainForm.configs.login, MainForm.configs.password);
-            //        Login(configs.currentUser);
-            //    }
-            //    else
-            //    {
-            //        // Open Login Form
-            //        tsLogin.Text = StaticPool.language == "vi-VN" ? "Đăng nhập hệ thống" : "Please login ";
-            //        miLogin_Click(null, null);
-            //    }
-            //}
-            //else
-            //{
-            // Open Login Form
             tsLogin.Text = StaticPool.language == "vi-VN" ? "Đăng nhập hệ thống" : "Please login ";
-            //miLogin_Click(null, null);
             Stopwatch st2 = new Stopwatch();
             st2.Start();
             btnMaximize_Click(this.btnMaximize, null);
@@ -248,13 +193,11 @@ namespace STM_KhaiThac_AnNinh
             st2.Stop();
             Configuration.logger.Information("aa " + st2.ElapsedMilliseconds.ToString());
 
-            //}
             #endregion
 
             Stopwatch st = new Stopwatch();
             st.Start();
             #region ket noi Elasticsearch Bien So
-            //string text = File.ReadAllText(Application.StartupPath + "/configFile/dbelasticsearch.json");
             string text = File.ReadAllText(Configuration.dbelasticsearch);
             List<NodeElastic> listNodeElastics = JsonConvert.DeserializeObject<List<NodeElastic>>(text);
             if (listNodeElastics.Count > 0)
@@ -406,7 +349,6 @@ namespace STM_KhaiThac_AnNinh
                 configs.UpdateCapNhapThongTin();
             }
             ////load lại lịch mở cửa
-            //configs.LoadLichMoCua();
         }
         #endregion
 
@@ -454,28 +396,30 @@ namespace STM_KhaiThac_AnNinh
             {
                 // Bao cao
 
-                icbBaoCao.Enabled = user.QuanLyNhanVien.Contains("Xem=True");
-                icbBCCapNhat.Enabled = user.BCSuKien.Contains("Xem=True");
-                icbKMSuKien.Enabled = user.BCSuKien.Contains("Xem=True");
-                icbKMDoiChieu.Enabled = user.BCSuKien.Contains("Xem=True");
-                icbKMAnh.Enabled = user.BCSuKien.Contains("Xem=True");
-                icbBSSuKien.Enabled = user.BCSuKien.Contains("Xem=True");
-                icbBSAnh.Enabled = user.BCSuKien.Contains("Xem=True");
-                icbANSuKien.Enabled = user.BCSuKien.Contains("Xem=True");
-                icbANAnh.Enabled = user.BCSuKien.Contains("Xem=True");
+                // nhóm Báo cáo mở khi có ít nhất 1 quyền xem báo cáo
+                icbBaoCao.Enabled = user.Has("event_report.view") || user.Has("thumbnail_report.view") || user.Has("match_report.view");
+                icbBCCapNhat.Enabled = user.Has("event_report.view");
+                icbKMSuKien.Enabled = user.Has("event_report.view");
+                icbBSSuKien.Enabled = user.Has("event_report.view");
+                icbANSuKien.Enabled = user.Has("event_report.view");
+                icbKMAnh.Enabled = user.Has("thumbnail_report.view");
+                icbBSAnh.Enabled = user.Has("thumbnail_report.view");
+                icbANAnh.Enabled = user.Has("thumbnail_report.view");
+                icbKMDoiChieu.Enabled = user.Has("match_report.view");
 
                 // He thong
                 icbHeThong.Enabled = true;
-                icbHT_QuantriNguoiDung.Enabled = user.QuanLyNguoiDung;
+                icbBCLog.Enabled = user.Has("log_report.view");
+                icbHT_QuantriNguoiDung.Enabled = user.Has("user.manage");
                 icbHT_DoiMatKhau.Enabled = true;
-                icbHT_TuyChon.Enabled = user.CauHinhHeThong;
+                icbHT_TuyChon.Enabled = user.Has("system.manage");
 
                 // Du lieu
-                icbDuLieu.Enabled = user.QuanLyNhanVien.Contains("Xem=True");
-                icbDL_DuLieuHeThong.Enabled = user.QuanLyNhanVien.Contains("Xem=True");
-                icbDL_DSDiemGS.Enabled = user.QuanLyNhanVien.Contains("Xem=True");
-                icbDL_DSKhuonMatCB.Enabled = user.QuanLyNhanVien.Contains("Xem=True");
-                icbDL_DSBienSoCB.Enabled = user.QuanLyNhanVien.Contains("Xem=True");
+                icbDuLieu.Enabled = user.Has("employee.view");
+                icbDL_DuLieuHeThong.Enabled = user.Has("employee.view");
+                icbDL_DSDiemGS.Enabled = user.Has("employee.view");
+                icbDL_DSKhuonMatCB.Enabled = user.Has("employee.view");
+                icbDL_DSBienSoCB.Enabled = user.Has("employee.view");
 
 
                 // Dang nhap & Dang xuat
@@ -484,26 +428,26 @@ namespace STM_KhaiThac_AnNinh
 
 
                 // He thong
-                miOperator.Enabled = user.QuanLyNguoiDung;
-                miOption.Enabled = user.CauHinhHeThong;
+                miOperator.Enabled = user.Has("user.manage");
+                miOption.Enabled = user.Has("system.manage");
                 miChangePassword.Enabled = true;
                 miLogin.Enabled = false;
                 miLogout.Enabled = true;
                 // Du lieu
-                miDuLieu.Enabled = user.QuanLyNhanVien.Contains("Xem=True");
+                miDuLieu.Enabled = user.Has("employee.view");
 
                 btnBaoCaoSuKienKhuonMat.Enabled =
                 btnBaoCaoSuKienBienSo.Enabled =
-                btnBaoCaoSuKienAnNinh.Enabled = user.BCSuKien.Contains("Xem=True");
+                btnBaoCaoSuKienAnNinh.Enabled = user.Has("event_report.view");
 
                 btnLiveMonitor.Enabled =
                 btnBaoCaoCapNhat.Enabled =
                 btnBaoCaoAnhKhuonMat.Enabled =
                 btnBaoCaoAnhBienSo.Enabled =
-                btnBaoCaoAnhAnNinh.Enabled = user.BCAnhThumbnail.Contains("Xem=True");
+                btnBaoCaoAnhAnNinh.Enabled = user.Has("thumbnail_report.view");
 
-                btnBaoCaoDoiChieu.Enabled = user.BCDoiChieu.Contains("Xem=True");
-                btnBaoCaoLog.Enabled = user.BaoCaoLog;
+                btnBaoCaoDoiChieu.Enabled = user.Has("match_report.view");
+                btnBaoCaoLog.Enabled = user.Has("log_report.view");
 
                 tsLogin.Text = (StaticPool.language == "vi-VN" ? "Đăng nhập: " : "Login as: ") + MainForm.configs.currentUser.Name;
           
@@ -525,6 +469,7 @@ namespace STM_KhaiThac_AnNinh
 
                 // He thong
                 icbHeThong.Enabled = false;
+                icbBCLog.Enabled = false;
                 icbHT_QuantriNguoiDung.Enabled = false;
                 icbHT_DoiMatKhau.Enabled = false;
                 icbHT_TuyChon.Enabled = false;
@@ -583,7 +528,6 @@ namespace STM_KhaiThac_AnNinh
             lblUserName.ForeColor = Color.Red;
 
             configs.currentUser = null;
-            //miLogin_Click(null, null);
         }
         #endregion
 
@@ -651,7 +595,6 @@ namespace STM_KhaiThac_AnNinh
                 if (configs.isGuiLenhCapNhatThongTin)
                 {
                     configs.isGuiLenhCapNhatThongTin = false;
-                    // Task.Run(() => SendCapNhatThongTin());
                 }
             }
             catch (Exception ex)
@@ -727,11 +670,6 @@ namespace STM_KhaiThac_AnNinh
                     CheckConnectionToMainDatabase();
 
                     ////SFTP Server
-                    //if (!configs.sftp.IsConnected)
-                    //{
-                    //    configs.sftp.Disconnect();
-                    //    configs.sftp.Connect();
-                    //}                    
                 }
             }
             catch (Exception ex)
@@ -790,22 +728,7 @@ namespace STM_KhaiThac_AnNinh
 
         #endregion
 
-        //#region win32 API for recall mainform
-        //protected override void WndProc(ref Message message)
-        //{
-        //    if (message.Msg == SilverSea.Untilities.Win32.WM_SHOWFIRSTINSTANCE)
-        //    {
-        //        ShowWindow();
-        //    }
-        //    base.WndProc(ref message);
-        //}
 
-        //public void ShowWindow()
-        //{
-        //    // Insert code here to make your form show itself.
-        //    SilverSea.Untilities.Win32.ShowToFront(this.Handle);
-        //}
-        //#endregion
 
 
 
@@ -862,8 +785,6 @@ namespace STM_KhaiThac_AnNinh
 
             SetActiveButton(sender);
 
-            //ChuyenHetCacNutVeMauBinhThuong();
-            //btnBaoCaoSuKienKhuonMat.BackColor = Color.DodgerBlue;
 
 
             bool exist = false;
@@ -935,18 +856,13 @@ namespace STM_KhaiThac_AnNinh
                 if (frm is frmBCKhuonMatDoiChieu)
                 {
                     frm.Show();
-                    //frm.Activate();
                     exist = true;
-                    //break;
                 }
                 else frm.Hide();
             }
             if (!exist)
             {
                 frmBCKhuonMatDoiChieu f = new frmBCKhuonMatDoiChieu();
-                //f.TopLevel = false;
-                //panelBaoCao.Controls.Add(f);
-                //f.Show();
 
                 f.TopLevel = false;
                 f.FormBorderStyle = FormBorderStyle.None;
@@ -1114,16 +1030,13 @@ namespace STM_KhaiThac_AnNinh
             SetActiveButton(sender);
 
 
-            //btnDSNhanVien.BackColor = Color.Transparent;
             bool exist = false;
             foreach (Form frm in panelBaoCao.Controls)
             {
                 if (frm is frmBCLogHeThong)
                 {
                     frm.Show();
-                    //frm.Activate();
                     exist = true;
-                    //break;
                 }
                 else frm.Hide();
             }
@@ -1140,14 +1053,6 @@ namespace STM_KhaiThac_AnNinh
 
         private void miDSNhanVien_Click(object sender, EventArgs e)
         {
-            //frmDanhSachNhanVien frm = new frmDanhSachNhanVien();
-            //frm.ShowDialog();
-            //if (frm.isCoThayDoi)
-            //{
-            //    configs.UpdateCapNhapThongTin();
-            //    //gui lenh cap nhat du lieu sang FaceVerifyBienBac
-            //    configs.isGuiLenhCapNhatThongTin = true;
-            //}
         }
 
         #region Khong su dung
@@ -1157,10 +1062,8 @@ namespace STM_KhaiThac_AnNinh
             btnBaoCaoAnhKhuonMat.BackColor = Color.Transparent;
             btnBaoCaoDoiChieu.BackColor = Color.Transparent;
             btnBaoCaoLog.BackColor = Color.Transparent;
-            //btnDSNhanVien.BackColor = Color.Transparent;
             if (Screen.PrimaryScreen.Bounds.Width < 1900)
             {
-                //this.WindowState = FormWindowState.Maximized;
                 frmBaoCaoTongHop frm = new frmBaoCaoTongHop();
                 frm.ShowDialog();
             }
@@ -1172,9 +1075,7 @@ namespace STM_KhaiThac_AnNinh
                     if (frm is frmBaoCaoTongHop)
                     {
                         frm.Show();
-                        //frm.Activate();
                         exist = true;
-                        //break;
                     }
                     else frm.Hide();
                 }
@@ -1212,9 +1113,7 @@ namespace STM_KhaiThac_AnNinh
                 if (frm is frmBanDoSo)
                 {
                     frm.Show();
-                    //frm.Activate();
                     exist = true;
-                    //break;
                 }
                 else frm.Hide();
             }
@@ -1248,7 +1147,6 @@ namespace STM_KhaiThac_AnNinh
 
             if (Screen.PrimaryScreen.Bounds.Width < 1900)
             {
-                //this.WindowState = FormWindowState.Maximized;
                 frmPhanTichVideo2 frm = new frmPhanTichVideo2();
                 frm.ShowDialog();
             }
@@ -1260,9 +1158,7 @@ namespace STM_KhaiThac_AnNinh
                     if (frm is frmPhanTichVideo2)
                     {
                         frm.Show();
-                        //frm.Activate();
                         exist = true;
-                        //break;
                     }
                     else frm.Hide();
                 }
@@ -1285,11 +1181,9 @@ namespace STM_KhaiThac_AnNinh
             btnBaoCaoLog.BackColor = Color.Transparent;
 
 
-            //btnDSNhanVien.BackColor = Color.Transparent;
 
             if (Screen.PrimaryScreen.Bounds.Width < 1900)
             {
-                //this.WindowState = FormWindowState.Maximized;
                 frmTimNguoiTiepXuc frm = new frmTimNguoiTiepXuc();
                 frm.ShowDialog();
             }
@@ -1301,9 +1195,7 @@ namespace STM_KhaiThac_AnNinh
                     if (frm is frmTimNguoiTiepXuc)
                     {
                         frm.Show();
-                        //frm.Activate();
                         exist = true;
-                        //break;
                     }
                     else frm.Hide();
                 }
@@ -1342,14 +1234,6 @@ namespace STM_KhaiThac_AnNinh
 
         private void cmiKhaiBaoBienSo_Click(object sender, EventArgs e)
         {
-            //frmBlackLists frm = new frmBlackLists();
-            //frm.ShowDialog();
-            //if (frm.isCoThayDoi)
-            //{
-            //    configs.UpdateCapNhapThongTinBS();
-            //    //gui lenh cap nhat du lieu sang FaceVerifyBienBac
-            //    configs.isGuiLenhCapNhatThongTin = true;
-            //}
 
             frmDanhSachXeCB frm = new frmDanhSachXeCB();
             frm.ShowDialog();
@@ -1380,9 +1264,6 @@ namespace STM_KhaiThac_AnNinh
             ////SendCapNhatThongTin();
 
             ////MessageBox.Show("cam an ninh");
-            //frmViewCamera frm = new frmViewCamera();
-            //frm.LinkRTSP1 = "rtsp://192.168.40.4:8554/view100/cam106";
-            //frm.ShowDialog();
         }
 
         private void btnLiveMonitor_Click(object sender, EventArgs e)
@@ -1397,25 +1278,6 @@ namespace STM_KhaiThac_AnNinh
             f.FormBorderStyle = FormBorderStyle.Sizable;
             f.Show();
 
-            //bool exist = false;
-            //foreach (Form frm in panelBaoCao.Controls)
-            //{
-            //    if (frm is frmLiveMonitor)
-            //    {
-            //        frm.Show();
-            //        exist = true;
-            //    }
-            //    else frm.Hide();
-            //}
-            //if (!exist)
-            //{
-            //    frmLiveMonitor f = new frmLiveMonitor();
-            //    f.TopLevel = false;
-            //    f.FormBorderStyle = FormBorderStyle.None;
-            //    f.Dock = DockStyle.Fill;
-            //    panelBaoCao.Controls.Add(f);
-            //    f.Show();
-            //}
         }
 
 
@@ -1471,10 +1333,7 @@ namespace STM_KhaiThac_AnNinh
             MainForm.configs.isDangChayBaoCaoCapNhatBanDoSo = false;
             MainForm.configs.isDangChayBaoCaoBieuDo = false;
 
-            //SetActiveButton(sender);
 
-            //ChuyenHetCacNutVeMauBinhThuong();
-            //btnBaoCaoSuKienKhuonMat.BackColor = Color.DodgerBlue;
 
 
             bool exist = false;
@@ -1614,7 +1473,6 @@ namespace STM_KhaiThac_AnNinh
             MainForm.configs.isDangChayBaoCaoCapNhatBanDoSo = false;
             MainForm.configs.isDangChayBaoCaoBieuDo = false;
 
-            //SetActiveButton(sender);
 
             bool exist = false;
             foreach (Form frm in panelBaoCao.Controls)
@@ -1622,18 +1480,13 @@ namespace STM_KhaiThac_AnNinh
                 if (frm is frmBCKhuonMatDoiChieu)
                 {
                     frm.Show();
-                    //frm.Activate();
                     exist = true;
-                    //break;
                 }
                 else frm.Hide();
             }
             if (!exist)
             {
                 frmBCKhuonMatDoiChieu f = new frmBCKhuonMatDoiChieu();
-                //f.TopLevel = false;
-                //panelBaoCao.Controls.Add(f);
-                //f.Show();
 
                 f.TopLevel = false;
                 f.FormBorderStyle = FormBorderStyle.None;
@@ -1651,7 +1504,6 @@ namespace STM_KhaiThac_AnNinh
             MainForm.configs.isDangChayBaoCaoCapNhat = false;
             MainForm.configs.isDangChayBaoCaoCapNhatBanDoSo = false;
             MainForm.configs.isDangChayBaoCaoBieuDo = false;
-            //SetActiveButton(sender);
 
             bool exist = false;
             foreach (Form frm in panelBaoCao.Controls)
@@ -1684,7 +1536,6 @@ namespace STM_KhaiThac_AnNinh
             MainForm.configs.isDangChayBaoCaoCapNhatBanDoSo = false;
             MainForm.configs.isDangChayBaoCaoBieuDo = false;
 
-            //SetActiveButton(sender);
 
             bool exist = false;
             foreach (Form frm in panelBaoCao.Controls)
@@ -1716,7 +1567,6 @@ namespace STM_KhaiThac_AnNinh
             MainForm.configs.isDangChayBaoCaoCapNhatBanDoSo = false;
             MainForm.configs.isDangChayBaoCaoBieuDo = false;
 
-            //SetActiveButton(sender);
 
 
             bool exist = false;
@@ -1748,7 +1598,6 @@ namespace STM_KhaiThac_AnNinh
             MainForm.configs.isDangChayBaoCaoCapNhatBanDoSo = false;
             MainForm.configs.isDangChayBaoCaoBieuDo = false;
 
-            //SetActiveButton(sender);
 
             bool exist = false;
             foreach (Form frm in panelBaoCao.Controls)
@@ -1778,7 +1627,6 @@ namespace STM_KhaiThac_AnNinh
             MainForm.configs.isDangChayBaoCaoCapNhat = false;
             MainForm.configs.isDangChayBaoCaoCapNhatBanDoSo = false;
             MainForm.configs.isDangChayBaoCaoBieuDo = false;
-            // SetActiveButton(sender);
 
             bool exist = false;
             foreach (Form frm in panelBaoCao.Controls)
@@ -1800,8 +1648,6 @@ namespace STM_KhaiThac_AnNinh
                 f.Show();
             }
 
-            //frmBaoCaoVuViecTracking2 frm2 = new frmBaoCaoVuViecTracking2();
-            //frm2.ShowDialog();
         }
 
         private void iconButton10_Click(object sender, EventArgs e)
@@ -1956,10 +1802,6 @@ namespace STM_KhaiThac_AnNinh
                 currentBtn = (IconButton)senderBtn;
 
                 //// left border button
-                //leftBoderBtn.BackColor = Color.Orange;
-                //leftBoderBtn.Location = new Point(0, currentBtn.Location.Y);
-                //leftBoderBtn.Visible = true;
-                //leftBoderBtn.BringToFront();
 
                 //icon current child form
 
@@ -1975,7 +1817,6 @@ namespace STM_KhaiThac_AnNinh
                 DefaultColorForPrevButton();
                 //Button
                 currentBtn = (IconButton)senderBtn;
-                //currentBtn.BackColor = Color.FromArgb(37,36,88);
                 currentBtn.ForeColor = color;
                 currentBtn.IconColor = color;
                 // left border button
@@ -2189,8 +2030,6 @@ namespace STM_KhaiThac_AnNinh
 
         private void icbDL_DSKhuonMatCB_Click(object sender, EventArgs e)
         {
-            //ActivateSubMenuButton(sender, StaticPool.SilverSeaColors.Color_SubMenuActive);
-            //foreach (Form f in panelBaoCao.Controls) { f.Hide(); }
 
             frmDanhSachNguoiCB frm = new frmDanhSachNguoiCB();
             frm.ShowDialog();
@@ -2201,24 +2040,13 @@ namespace STM_KhaiThac_AnNinh
                 configs.isGuiLenhCapNhatThongTin = true;
             }
 
-            //icbHome_Click(this.icbTrangChu, null);
         }
 
 
 
         private void icbDL_DSBienSoCB_Click(object sender, EventArgs e)
         {
-            //ActivateSubMenuButton(sender, StaticPool.SilverSeaColors.Color_SubMenuActive);
-            //foreach (Form f in panelBaoCao.Controls) { f.Hide(); }
 
-            //frmBlackLists frm = new frmBlackLists();
-            //frm.ShowDialog();
-            //if (frm.isCoThayDoi)
-            //{
-            //    configs.UpdateCapNhapThongTinBS();
-            //    //gui lenh cap nhat du lieu sang FaceVerifyBienBac
-            //    configs.isGuiLenhCapNhatThongTin = true;
-            //}
 
             frmDanhSachXeCB frm = new frmDanhSachXeCB();
             frm.ShowDialog();
@@ -2229,7 +2057,6 @@ namespace STM_KhaiThac_AnNinh
                 configs.isGuiLenhCapNhatThongTin = true;
             }
 
-            //icbHome_Click(this.icbTrangChu, null);
 
         }
 
@@ -2291,7 +2118,6 @@ namespace STM_KhaiThac_AnNinh
         {
             Reset();
             hideSubMenu();
-            //CollapseMenu();
             ActivateMenuButtonBottom(sender, StaticPool.SilverSeaColors.Color_SubMenuActive);
 
             icbHome_Click(this.icbTrangChu, null);
@@ -2336,7 +2162,6 @@ namespace STM_KhaiThac_AnNinh
                 configs.UpdateCapNhapThongTin();
             }
             ////load lại lịch mở cửa
-            //configs.LoadLichMoCua();
             icbHome_Click(this.icbTrangChu, null);
 
         }
@@ -2408,7 +2233,6 @@ namespace STM_KhaiThac_AnNinh
             MainForm.configs.isDangChayBaoCaoCapNhat = false;
             MainForm.configs.isDangChayBaoCaoCapNhatBanDoSo = false;
             MainForm.configs.isDangChayBaoCaoBieuDo = false;
-            // SetActiveButton(sender);
 
             bool exist = false;
             foreach (Form frm in panelBaoCao.Controls)
@@ -2416,9 +2240,7 @@ namespace STM_KhaiThac_AnNinh
                 if (frm is frmBCLogHeThong)
                 {
                     frm.Show();
-                    //frm.Activate();
                     exist = true;
-                    //break;
                 }
                 else frm.Hide();
             }

@@ -89,7 +89,6 @@ namespace STM_KhaiThac_AnNinh
                     {
                         this.Location = _normalWindowLocation;
                         this.Size = _normalWindowSize;
-                        //_MaxButton.CFormState = MinMaxButton.CustomFormState.Normal;
                         isWindowMaximized = false;
                     }
                 }
@@ -109,7 +108,6 @@ namespace STM_KhaiThac_AnNinh
                     Rectangle rect = Screen.PrimaryScreen.WorkingArea;
                     this.Location = new Point(0, 0);
                     this.Size = new System.Drawing.Size(rect.Width, rect.Height);
-                    //_MaxButton.CFormState = MinMaxButton.CustomFormState.Maximize;
                     isWindowMaximized = true;
                 }
             }
@@ -123,24 +121,7 @@ namespace STM_KhaiThac_AnNinh
 
         private void _MaxButton_Click(object sender, EventArgs e)
         {
-            //if (isWindowMaximized)
-            //{
-            //    this.Location = _normalWindowLocation;
-            //    this.Size = _normalWindowSize;
-            //    //_MaxButton.CFormState = MinMaxButton.CustomFormState.Normal;
-            //    isWindowMaximized = false;
-            //}
-            //else
-            //{
-            //    _normalWindowSize = this.Size;
-            //    _normalWindowLocation = this.Location;
 
-            //    Rectangle rect = Screen.PrimaryScreen.WorkingArea;
-            //    this.Location = new Point(0, 0);
-            //    this.Size = new System.Drawing.Size(rect.Width, rect.Height);
-            //    //_MaxButton.CFormState = MinMaxButton.CustomFormState.Maximize;
-            //    isWindowMaximized = true;
-            //}
         }
 
         private void _MinButton_Click(object sender, EventArgs e)

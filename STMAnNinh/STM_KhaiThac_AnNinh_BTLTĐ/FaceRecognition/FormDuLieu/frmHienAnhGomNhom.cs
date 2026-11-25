@@ -51,7 +51,6 @@ namespace STM_KhaiThac_AnNinh
                 DateTime dtFrom = new DateTime(evDateTime.Year, evDateTime.Month, evDateTime.Day, 0, 0, 0);
                 DateTime dtTo = new DateTime(evDateTime.Year, evDateTime.Month, evDateTime.Day, 23, 59, 59);
                 DataTable dt = MainForm.configs.Repo.Reports.FaceGroup(idEventMin, MainForm.configs.bienDoID_GomNhom, maUID);
-                //MessageBox.Show("select * from " + tenBang + " where ID >= " + (idEventMin - 20) + " and ID <= " + (idEventMin + 20) + " and MaUID = N'" + maUID + "'");
 
                 if (dt != null && dt.Rows.Count > 0)
                 {
@@ -67,7 +66,6 @@ namespace STM_KhaiThac_AnNinh
                         listFileAnh.Add(fileAnhGoc);
                         if (i == 0)
                         {
-                            //picAnhKM1.Image = Image.FromFile(fileAnh + "KM.jpg");
                             picAnhKM1.Image = Image.FromFile(fileAnh);
 
                             picAnhTongThe.Image = Image.FromFile(fileAnhGoc);
@@ -79,7 +77,6 @@ namespace STM_KhaiThac_AnNinh
                         else if (i == 1)
                         {
                             picAnhKM2.Image = Image.FromFile(fileAnh);
-                            //picAnhTongThe.Image = Image.FromFile(fileAnh);
                             if (tenDoiTuong != "")
                                 lblMoTa2.Text = tenDoiTuong + " - " + dateTime.ToString("HH:mm:ss");
                             else
@@ -88,7 +85,6 @@ namespace STM_KhaiThac_AnNinh
                         else if (i == 2)
                         {
                             picAnhKM3.Image = Image.FromFile(fileAnh);
-                            //picAnhTongThe.Image = Image.FromFile(fileAnh);
                             if (tenDoiTuong != "")
                                 lblMoTa3.Text = tenDoiTuong + " - " + dateTime.ToString("HH:mm:ss");
                             else
@@ -97,7 +93,6 @@ namespace STM_KhaiThac_AnNinh
                         else if (i == 3)
                         {
                             picAnhKM4.Image = Image.FromFile(fileAnh);
-                            //picAnhTongThe.Image = Image.FromFile(fileAnh);
                             if (tenDoiTuong != "")
                                 lblMoTa4.Text = tenDoiTuong + " - " + dateTime.ToString("HH:mm:ss");
                             else
@@ -106,7 +101,6 @@ namespace STM_KhaiThac_AnNinh
                         else if (i == 4)
                         {
                             picAnhKM5.Image = Image.FromFile(fileAnh);
-                            //picAnhTongThe.Image = Image.FromFile(fileAnh);
                             if (tenDoiTuong != "")
                                 lblMoTa5.Text = tenDoiTuong + " - " + dateTime.ToString("HH:mm:ss");
                             else
@@ -115,7 +109,6 @@ namespace STM_KhaiThac_AnNinh
                         else if (i == 5)
                         {
                             picAnhKM6.Image = Image.FromFile(fileAnh);
-                            //picAnhTongThe.Image = Image.FromFile(fileAnh);
                             if (tenDoiTuong != "")
                                 lblMoTa6.Text = tenDoiTuong + " - " + dateTime.ToString("HH:mm:ss");
                             else
@@ -124,7 +117,6 @@ namespace STM_KhaiThac_AnNinh
                         else if (i == 6)
                         {
                             picAnhKM7.Image = Image.FromFile(fileAnh);
-                            //picAnhTongThe.Image = Image.FromFile(fileAnh);
                  
                             if (tenDoiTuong != "")
                                 lblMoTa7.Text = tenDoiTuong + " - " + dateTime.ToString("HH:mm:ss");
@@ -134,7 +126,6 @@ namespace STM_KhaiThac_AnNinh
                         else if (i == 7)
                         {
                             picAnhKM8.Image = Image.FromFile(fileAnh);
-                            //picAnhTongThe.Image = Image.FromFile(fileAnh);                            
                             if (tenDoiTuong != "")
                                 lblMoTa8.Text = tenDoiTuong + " - " + dateTime.ToString("HH:mm:ss");
                             else

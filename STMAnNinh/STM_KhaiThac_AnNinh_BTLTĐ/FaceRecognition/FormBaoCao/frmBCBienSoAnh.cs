@@ -36,36 +36,9 @@ namespace STM_KhaiThac_AnNinh
             dataGridView.AutoSizeRowsMode = DataGridViewAutoSizeRowsMode.AllCellsExceptHeaders;
 
 
-            //if(isDayManHinh)
-            //    FullScreen();
-            //if (Screen.PrimaryScreen.Bounds.Width < 1900)
-            //{
-            //    //dataGridView1.Anchor = AnchorStyles.Left | AnchorStyles.Top | AnchorStyles.Right | AnchorStyles.Bottom;
-            //    //flpDoiChieu.Anchor = AnchorStyles.Left | AnchorStyles.Top | AnchorStyles.Right | AnchorStyles.Bottom;
-            //    //PagingPanel.Anchor = AnchorStyles.Left | AnchorStyles.Top;
 
-            //    this.WindowState = FormWindowState.Maximized;
-            //}
-            //else
-            //    FullScreen();
 
-            //for (int i = 0; i < 8; i++)
-            //{
-            //    //if (MainForm.configs.isSuDungCams[i])
-            //    {
-            //        cbxCamera.Items.Add(MainForm.configs.cameras[i].TextOverlay);
-            //    }
-            //}
-            //DiemGiamSatCollection diemGS_GiaoThong = new DiemGiamSatCollection();
-            //MainForm.configs.LoadDiemGiamSat_GiaoThong(ref diemGS_GiaoThong);
 
-            //for (int i = 0; i < diemGS_GiaoThong.Count; i++)
-            //{
-            //    cbxCamera.Items.Add(diemGS_GiaoThong[i].MoTaDiemGS);
-            //}
-            //cbxCamera.SelectedIndex = 0;
-            //MainForm.configs.LoadDiemGS();
-            //DiemGSCollection collectionDiemGS = MainForm.configs.diemGSs;
             cbxCamera.Items.Clear();
             cbxCamera.Items.Add(StaticPool.language != "en-US" ? "Tất cả" : "All");
             var collectionDiemGS = MainForm.configs.LoadCamera();
@@ -80,7 +53,6 @@ namespace STM_KhaiThac_AnNinh
             }
 
 
-            //SetDoubleBuffered(flpDoiChieu);
             cbxCamera.SelectedIndex = 0;
             cbxLoaiXe.SelectedIndex = 0;
             cbxMauBien.SelectedIndex = 0;
@@ -165,7 +137,6 @@ namespace STM_KhaiThac_AnNinh
                 chonMauBienTimKiem = "";
                 chonLoaiXeTimKiem_term = new int[] { };
 
-                //chonHienThiBS = cbxHienThi_BS.SelectedIndex;
                 dataGridView.Rows.Clear();
                 xacNhanXoa = "false";
 
@@ -239,13 +210,11 @@ namespace STM_KhaiThac_AnNinh
                         xacNhanXoa = "true";
                         chonIsDoiChieuThanhCong_BS = "";
                         chonIsDungDinhDang_BS = "";
-                        //btnLayLaiDuLieu.Visible = true;
                         break;
                     case 5:
                         xacNhanXoa = "false";
                         chonIsDoiChieuThanhCong_BS = "";
                         chonIsDungDinhDang_BS = "";
-                        //btnLayLaiDuLieu.Visible = true;
                         break;
                 }
 
@@ -300,14 +269,12 @@ namespace STM_KhaiThac_AnNinh
                 }
                 else if (chonLoaiXe == 1)//xe may
                 {
-                    //chonLoaiXeTimKiem = "-1 0 1";
                     chonLoaiXeTimKiem = "";
                     chonLoaiXeOto = "";
                     chonLoaiXeTimKiem_term = new int[] { -1, 0, 1 };
                 }
                 else if (chonLoaiXe == 2)//oto
                 {
-                    //chonLoaiXeTimKiem = "2 3 4";
                     chonLoaiXeTimKiem = "2";
                     chonLoaiXeOto = "";
                     chonLoaiXeTimKiem_term = new int[] { };
@@ -435,7 +402,6 @@ namespace STM_KhaiThac_AnNinh
                 }
                 else if (chonMauXe == 13)//tim
                 {
-                    //chonMauXeTimKiem = "purple violet";     
                     chonMauXeTimKiem_term = new string[] { "purple", "violet" };
                 }
                 else if (chonMauXe == 14)//hong
@@ -578,9 +544,6 @@ namespace STM_KhaiThac_AnNinh
                                 #region Gửi lệnh Query Dữ liệu trong Elastic Seach
                                 // Bước 1 Query lấy tổng bản ghi phù hợp với tiêu chí "chonIsDoiChieuThanhCong_BS" đã chọn
                                 ISearchResponse<BienSoLuuES> response = null;
-                                //chonIsDoiChieuThanhCong_BS = ""       //Tat ca
-                                //chonIsDoiChieuThanhCong_BS = "true"   //canh bao
-                                //chonIsDoiChieuThanhCong_BS = "false"  / /khong canh bao
                                 response = MainForm.configs.clientES.Search<BienSoLuuES>(s => s
                                    .Index(tenBang)
                                    .TrackTotalHits(true)
@@ -599,7 +562,6 @@ namespace STM_KhaiThac_AnNinh
                                                     mu => mu.Match(m => m.Field(f => f.XacNhanXoa).Query(xacNhanXoa)),
                                                     mu => mu.Match(m => m.Field(f => f.IsDoiChieuThanhCong).Query(chonIsDoiChieuThanhCong_BS)),
                                                     mu => mu.Match(m => m.Field(f => f.IsDungDinhDangBS).Query(chonIsDungDinhDang_BS)),
-                                                    //mu => mu.Match(m => m.Field(f => f.ViTri).Query(tencamtimkiem)),
                                                     mu => mu.QueryString(qs => qs.DefaultField(f => f.ViTri).Query(tencamtimkiem).DefaultOperator(Operator.And)),
                                                     mu => mu.DateRange(r => r.Field(f => f.EventDateTime).GreaterThanOrEquals(dateFrom_).LessThanOrEquals(dateTo_).TimeZone("+07:00"))
                                                     )//endMust
@@ -625,8 +587,6 @@ namespace STM_KhaiThac_AnNinh
                                     }
                                     else if (chonIsDoiChieuThanhCong_BS == "false")
                                     {
-                                        // Nếu chọn hiển thị các biển số đối chiếu khác thì 
-                                        // countDoiChieuGiong = 0
                                         countDoiChieuGiong = 0;
                                     }
                                     else if (chonIsDoiChieuThanhCong_BS == "")
@@ -864,7 +824,6 @@ namespace STM_KhaiThac_AnNinh
                 }
                 catch (Exception ex)
                 {
-                    //MessageBox.Show(ex.ToString());
                     Configuration.logger.Error(ex.ToString());
                 }
             }
@@ -883,7 +842,6 @@ namespace STM_KhaiThac_AnNinh
             }
             catch (Exception ex)
             {
-                //MessageBox.Show(ex.ToString());
                 Configuration.logger.Error(ex.ToString());
             }
         }
@@ -941,7 +899,6 @@ namespace STM_KhaiThac_AnNinh
                                             mu => mu.Match(m => m.Field(f => f.XacNhanXoa).Query(xacNhanXoa)), 
                                             mu => mu.Match(m => m.Field(f => f.IsDoiChieuThanhCong).Query(chonIsDoiChieuThanhCong_BS)),
                                             mu => mu.Match(m => m.Field(f => f.IsDungDinhDangBS).Query(chonIsDungDinhDang_BS)),
-                                            //mu => mu.Match(m => m.Field(f => f.ViTri).Query(tencamtimkiem)),
                                             mu => mu.QueryString(qs => qs.DefaultField(f => f.ViTri).Query(tencamtimkiem).DefaultOperator(Operator.And)),
                                             mu => mu.DateRange(r => r.Field(f => f.EventDateTime).GreaterThanOrEquals(dtFrom).LessThanOrEquals(dtTo).TimeZone("+07:00"))
                                         )//endMust
@@ -973,7 +930,6 @@ namespace STM_KhaiThac_AnNinh
                                             mu => mu.Match(m => m.Field(f => f.XacNhanXoa).Query(xacNhanXoa)), 
                                             mu => mu.Match(m => m.Field(f => f.IsDoiChieuThanhCong).Query(chonIsDoiChieuThanhCong_BS)),
                                             mu => mu.Match(m => m.Field(f => f.IsDungDinhDangBS).Query(chonIsDungDinhDang_BS)),
-                                            //mu => mu.Match(m => m.Field(f => f.ViTri).Query(tencamtimkiem)),
                                             mu => mu.QueryString(qs => qs.DefaultField(f => f.ViTri).Query(tencamtimkiem).DefaultOperator(Operator.And)),
                                             mu => mu.DateRange(r => r.Field(f => f.EventDateTime).GreaterThanOrEquals(dtFrom).LessThanOrEquals(dtTo).TimeZone("+07:00"))
                                        )//endMust
@@ -1043,7 +999,6 @@ namespace STM_KhaiThac_AnNinh
                         chiTietBienSo.LoaiXe = item.Source.VehicleType;
                         chiTietBienSo.LoaiXeByAI = item.Source.VehicleTypeByAI;
 
-                        //chiTietBienSo.chiTietJsonBienSoAI = item.Source.chiTietJsonBienSoAI;
                         chiTietBienSo.IsMoCua = false;// kiểm tra đối tượng không có trong danh sách cảnh báo theo nhóm
                         chiTietBienSo.DonViTruyTim = item.Source.DonVi;
                         chiTietBienSo.GhiChuBienSoDen = item.Source.GhiChuDoiTuong;
@@ -1071,7 +1026,6 @@ namespace STM_KhaiThac_AnNinh
             catch (Exception ex)
             {
                 MessageBox.Show(ex.ToString());
-                //logger.Error(ex.ToString());
             }
         }
 
@@ -1171,17 +1125,13 @@ namespace STM_KhaiThac_AnNinh
             }
             catch (Exception ex)
             {
-                //logger.Error(ex.ToString());
             }
         }
 
         private void btnSave_Click(object sender, EventArgs e)
         {
-            //MainForm.configs.soKhuonMatTrong1Trang = (int)numSoKhuonMatTrong1Trang.Value;
-            //MainForm.configs.SaveSettings();
         }
 
-        // if a key press
         protected override bool ProcessCmdKey(ref Message msg, Keys keyData)
         {
             const int WM_KEYDOWN = 0x100;

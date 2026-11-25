@@ -145,7 +145,6 @@ namespace STM_KhaiThac_AnNinh
             }
             catch (Exception ex)
             {
-                //MainForm.configs.ErrorLog(ex.ToString());
                 Configuration.logger.Error(ex.ToString());
             }
         }
@@ -164,7 +163,6 @@ namespace STM_KhaiThac_AnNinh
             }
             catch (Exception ex)
             {
-                //   MainForm.configs.ErrorLog(ex.ToString());
                 Configuration.logger.Error(ex.ToString());
             }
         }
@@ -193,8 +191,6 @@ namespace STM_KhaiThac_AnNinh
         /// <param name="x">The MQTT client connected event args.</param>
         private void OnSubscriberConnected(MqttClientConnectedEventArgs x)
         {
-            //MessageBox.Show("Subscriber Connected", "ConnectHandler", MessageBoxButtons.OK, MessageBoxIcon.Information);
-            //this.BeginInvoke((MethodInvoker)delegate { label1.Text = "Subscriber Connected"; });
         }
 
         /// <summary>
@@ -203,10 +199,6 @@ namespace STM_KhaiThac_AnNinh
         /// <param name="x">The MQTT client disconnected event args.</param>
         private void OnSubscriberDisconnected(MqttClientDisconnectedEventArgs x)
         {
-            //MessageBox.Show("Subscriber Disconnected", "ConnectHandler", MessageBoxButtons.OK, MessageBoxIcon.Information);
-            //this.BeginInvoke((MethodInvoker)delegate {
-            //    label1.Text = "Subscriber Connected";
-            //});
         }
 
         /// <summary>
@@ -215,25 +207,12 @@ namespace STM_KhaiThac_AnNinh
         /// <param name="x">The MQTT application message received event args.</param>
         private void OnSubscriberMessageReceived(MqttApplicationMessageReceivedEventArgs x)
         {
-            //var item = $"Timestamp: {DateTime.Now:O} | Topic: {x.ApplicationMessage.Topic} | Payload: {x.ApplicationMessage.ConvertPayloadToString()} | QoS: {x.ApplicationMessage.QualityOfServiceLevel}";
-            //this.BeginInvoke((MethodInvoker)delegate { this.TextBoxSubscriber.Text = item + Environment.NewLine + this.TextBoxSubscriber.Text; });
             string item = x.ApplicationMessage.ConvertPayloadToString();
             string topic = x.ApplicationMessage.Topic;
 
             if (NewAIEvent != null)
                 NewAIEvent(this, topic, item);
 
-            //MainForm.configs.mqtt_Subscriber.Subscribe("BienSo");
-            //MainForm.configs.mqtt_Subscriber.Subscribe("BienSoCanhBao");
-            //MainForm.configs.mqtt_Subscriber.Subscribe("KhuonMat");
-            //MainForm.configs.mqtt_Subscriber.Subscribe("KhuonMatCanhBao");
-            //MainForm.configs.mqtt_Subscriber.Subscribe("DanhNhau");
-            //MainForm.configs.mqtt_Subscriber.Subscribe("DamDong");
-            //MainForm.configs.mqtt_Subscriber.Subscribe("VuKhi");
-            //MainForm.configs.mqtt_Subscriber.Subscribe("Nga");
-            //MainForm.configs.mqtt_Subscriber.Subscribe("KhoiChay");
-            //MainForm.configs.mqtt_Subscriber.Subscribe("CamChe");
-            //MainForm.configs.mqtt_Subscriber.Subscribe("TaiNan");
 
             ////MainForm.configs.mqtt_Subscriber.Subscribe("DenXanhDo");
             ////MainForm.configs.mqtt_Subscriber.Subscribe("DuongCam");

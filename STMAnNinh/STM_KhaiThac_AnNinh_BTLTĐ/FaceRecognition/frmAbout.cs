@@ -24,8 +24,6 @@ namespace STM_KhaiThac_AnNinh
             labelInfo2.Text = StaticPool.SystemDescription;
 
             lblLicense.Text = $"License key: {StaticPool.License}";
-            //labelSystemName.Text = StaticPool.SystemName;
-            //labelSystemDescription.Text = StaticPool.SystemDescription;
             labelCopyright.Text = StaticPool.copyright;
             labelBuildDate.Text = StaticPool.buildDate;
         }

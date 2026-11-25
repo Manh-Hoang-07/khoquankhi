@@ -53,7 +53,6 @@ namespace STM_KhaiThac_AnNinh
             
         }
 
-        // if a key press
         protected override bool ProcessCmdKey(ref Message msg, Keys keyData)
         {
             const int WM_KEYDOWN = 0x100;

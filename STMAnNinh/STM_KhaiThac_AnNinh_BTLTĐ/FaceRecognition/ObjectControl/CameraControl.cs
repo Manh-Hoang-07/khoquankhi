@@ -66,7 +66,6 @@ namespace STM_KhaiThac_AnNinh
             endPos.X = e.X;
             endPos.Y = e.Y;
             drawing = false;
-            //timer1.Stop();
 
             startPos.X = 0;
             startPos.Y = 0;
@@ -139,9 +138,6 @@ namespace STM_KhaiThac_AnNinh
 
             drawing = false;
 
-            //timer1.Stop();
-            //timer1.Interval = 10;
-            //timer1.Start();
         }
         int zoomRatio = 0;
         private void VxVideoPayer_MouseWheel(object sender, MouseEventArgs e)

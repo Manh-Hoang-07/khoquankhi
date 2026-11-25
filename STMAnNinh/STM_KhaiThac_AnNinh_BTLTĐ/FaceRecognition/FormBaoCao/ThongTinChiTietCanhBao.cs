@@ -43,7 +43,6 @@ namespace STM_KhaiThac_AnNinh
         string imageFileToanCanh = "";
         string fileAnhGoc = "";
         string maUID = "";
-        //string imageFileDangKy = "";
         string currentFileAnhTrungKhop = "";
         string diemDoiChieuHienThi = "";
 
@@ -54,7 +53,6 @@ namespace STM_KhaiThac_AnNinh
         {
             try
             {
-                //btnXemCamera.Visible = MainForm.configs.isDangChayBaoCaoCapNhat;
                 int fontSize = 30;
                 Font font = new Font("Arial", fontSize, FontStyle.Bold, GraphicsUnit.Pixel);
 
@@ -103,13 +101,9 @@ namespace STM_KhaiThac_AnNinh
                     lblTieuDe.Text = "XE QUÁ KHỔ";
                 }
 
-                //lay du lieu ảnh hiện tại
-                //string tblTenBang = "tblEventBS_" + dtEvent.ToString("yyyy_MM");
                 DataTable table = null;
                 try { table = MainForm.configs.Repo.Reports.Event(EventTables.FromLegacy(tblTenBang), IDEvent); }
                 catch (ArgumentException) { /* không xác định được bảng sự kiện: bỏ qua */ }
-                //MessageBox.Show(commandString);
-                //MessageBox.Show(loaiBaoCao.ToString());
                 if (table != null)
                 {
                     int numRows = table.Rows.Count;
@@ -143,10 +137,6 @@ namespace STM_KhaiThac_AnNinh
                                     int index_ = imageFile_crop.IndexOf("_");
                                     CameraID = imageFile_crop.Substring(0, index_);
 
-                                    //if (CameraID != "")
-                                    //{
-                                    //    MainForm.configs.LoadDiemGiamSat_RTSP(MainForm.configs.databaseConnection_AN, CameraID, ref rtspLink, ref tenCam);
-                                    //}
                                 }
                             }
                             else if (loaiBaoCao == 9 || loaiBaoCao == 10 || loaiBaoCao == 11)
@@ -163,10 +153,6 @@ namespace STM_KhaiThac_AnNinh
                                     int index_ = imageFile_crop.IndexOf("_");
                                     CameraID = imageFile_crop.Substring(0, index_);
 
-                                    //if (CameraID != "")
-                                    //{
-                                    //    MainForm.configs.LoadDiemGiamSat_RTSP(MainForm.configs.databaseConnection_GT, CameraID, ref rtspLink, ref tenCam);
-                                    //}
                                 }
 
                             }
@@ -174,9 +160,7 @@ namespace STM_KhaiThac_AnNinh
                             fileAnhGoc = imageFile;
                             ipMayXuLy = dtr["IPMayXuLy"].ToString();
                             recodingPath = imageFile + ".mp4";
-                            //MessageBox.Show(imageFile);
                             MainForm.configs.hienAnh(imageFile, picAnhDoiTuong, ipMayXuLy);
-                            //await MainForm.configs.hienAnh(imageFile, picAnhDoiTuong, ipMayXuLy);
 
                             if (loaiBaoCao == 7 || loaiBaoCao == 1)
                             {
@@ -188,7 +172,6 @@ namespace STM_KhaiThac_AnNinh
                         }
                         catch (Exception ex)
                         {
-                            //MessageBox.Show(ex.ToString());
                         }
                     }
                 }
@@ -220,18 +203,15 @@ namespace STM_KhaiThac_AnNinh
             {
                 Bitmap bmp = (Bitmap)picAnhDoiTuong.Image;
                 saveFileDialog1.FileName = fileAnhGoc.Substring(fileAnhGoc.LastIndexOf("\\") + 1);
-                //saveFileDialog1.FileName = "anh" + DateTime.Now.ToString("dd_MM_yyyy_HH_mm_ss");
                 if (saveFileDialog1.ShowDialog() == DialogResult.OK)
                 {
                     // create video source
                     string copyAdrress = saveFileDialog1.FileName;
-                    //System.IO.File.Copy(fileAnhGoc, copyAdrress);
                     MainForm.configs.SaveImage(bmp, copyAdrress);
                 }        
             }
             catch (Exception ex)
             {
-                //logger.Error(ex.ToString());
             }
         }
 
@@ -244,19 +224,8 @@ namespace STM_KhaiThac_AnNinh
             ////string ipMayXuLy = dataGridView1.CurrentRow.Cells["IPMayXuLyColumn"].Value.ToString();
 
             ////string fileDownload = "video\\" + recodingPath.Substring(recodingPath.LastIndexOf('\\') + 1);
-            //string fileDownload = Application.StartupPath + "\\video\\" + recodingPath.Substring(recodingPath.LastIndexOf('\\') + 1);
 
-            //if (!System.IO.File.Exists(fileDownload))
-            //{
-            //    MainForm.configs.DownloadVideo(recodingPath, fileDownload, ipMayXuLy);
-            //}
 
-            //if (System.IO.File.Exists(fileDownload))
-            //{
-            //    System.Diagnostics.Process process = new System.Diagnostics.Process();
-            //    process.StartInfo.FileName = fileDownload;
-            //    process.Start();
-            //}
         }
 
         private void btnBatZoom_Click(object sender, EventArgs e)
@@ -269,7 +238,7 @@ namespace STM_KhaiThac_AnNinh
         {
             try
             {
-                if (MainForm.configs.currentUser.BCSuKien.Contains("Sua=True"))
+                if (MainForm.configs.currentUser.Has("event_report.update"))
                 {
                     frmXacNhanXuLyCanhBao frm = new frmXacNhanXuLyCanhBao();
                     if (frm.ShowDialog() == DialogResult.OK)
@@ -382,19 +351,6 @@ namespace STM_KhaiThac_AnNinh
 
         private void btnXemCamera_Click(object sender, EventArgs e)
         {
-            //try
-            //{
-            //    ObjectCamera objectCamera = new ObjectCamera();
-            //    objectCamera.tenCam = tenCam;
-            //    objectCamera.linkRTSP = rtspLink;
-            //    frmViewCamera frm = new frmViewCamera();
-            //    frm.objectCamera = objectCamera;
-            //    frm.ShowDialog();
-            //}
-            //catch (Exception ex)
-            //{
-            //    Configuration.logger.Error(ex.ToString());
-            //}
         }
     }
 }

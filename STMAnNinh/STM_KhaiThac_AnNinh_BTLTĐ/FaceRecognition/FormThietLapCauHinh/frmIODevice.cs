@@ -118,8 +118,6 @@ namespace STM_KhaiThac_AnNinh
             {
                 grxSerial.Enabled = false;
                 grxTCPIP.Enabled = true;
-                //txtIPAddress.Text = comPort;
-                //txtPortNumber.Text = baudRate.ToString();
             }
 
             txtDescription.Text = description;
@@ -259,7 +257,6 @@ namespace STM_KhaiThac_AnNinh
 
             this._MinButton.Visible = false;
             this._MaxButton.Visible = false;
-            // this._CloseButton.Visible = false;
 
             lblTieuDe.MouseDown += new System.Windows.Forms.MouseEventHandler(this.panelTitleBar_MouseDown);
 

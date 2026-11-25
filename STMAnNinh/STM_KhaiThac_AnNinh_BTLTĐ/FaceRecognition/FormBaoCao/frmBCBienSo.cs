@@ -22,7 +22,6 @@ using System.Runtime.InteropServices;
 using SilverSea.VXVideoPlayer;
 using Advantech.Common;
 
-//using Microsoft.Office.Interop.Excel;
 
 namespace STM_KhaiThac_AnNinh
 {
@@ -89,13 +88,6 @@ namespace STM_KhaiThac_AnNinh
                     dataGridView.Height += 31;
                 }
 
-                //DiemGiamSatCollection diemGS_GiaoThong = new DiemGiamSatCollection();
-                //MainForm.configs.LoadDiemGiamSat_GiaoThong(ref diemGS_GiaoThong);
-                //for (int i = 0; i < diemGS_GiaoThong.Count; i++)
-                //{
-                //    cbxCamera.Items.Add(diemGS_GiaoThong[i].MoTaDiemGS);
-                //}
-                //MainForm.configs.LoadDiemGS();
 
                 var collectionDiemGS = MainForm.configs.LoadCamera();
 
@@ -104,10 +96,6 @@ namespace STM_KhaiThac_AnNinh
                     cbxCamera.Items.Add(collectionDiemGS[i]);
                 }
 
-                //for (int i = 0; i < MainForm.configs.dsDiaDiem.Count; i++)
-                //{
-                //    cbxTinh.Items.Add(MainForm.configs.dsDiaDiem[i]);
-                //}
 
                 cbxCamera.SelectedIndex = 0;
                 cbxTinh.SelectedIndex = 0;
@@ -767,17 +755,11 @@ namespace STM_KhaiThac_AnNinh
 
                                     foreach (IHit<BienSoLuuES> item in response.Hits)
                                     {
-                                        //    item.Id.ToString();
-                                        //    item.Source.KinhDo.ToString();
-                                        //    item.Source.ViDo.ToString();
 
                                         HienThiDTGrid_BS hienThiDTGrid = new HienThiDTGrid_BS();
                                         hienThiDTGrid.IdEvent = item.Id;
                                         hienThiDTGrid.TenTable = item.Index;
 
-                                        //hienThiDTGrid.tenCamera = item.Source.ViTri;
-                                        //hienThiDTGrid.tenDoiTuong = item.Source.PlateNumber;
-                                        //hienThiDTGrid.idDoiTuong = item.Source.IDDoiTuong;
 
                                         bool isFound = false;  // Biến kiểm tra có khớp mã tỉnh không
 
@@ -881,21 +863,12 @@ namespace STM_KhaiThac_AnNinh
 
                                     foreach (IHit<BienSoLuuES> item in response.Hits)
                                     {
-                                        //    item.Id.ToString();
-                                        //    item.Source.KinhDo.ToString();
-                                        //    item.Source.ViDo.ToString();
 
                                         HienThiDTGrid_BS hienThiDTGrid = new HienThiDTGrid_BS();
                                         hienThiDTGrid.IdEvent = item.Id;
-                                        //hienThiDTGrid.eventDateTime = item.Source.EventDateTime.ToString();
                                         hienThiDTGrid.TenTable = item.Index;
 
-                                        //hienThiDTGrid.tenCamera = item.Source.ViTri;
-                                        //hienThiDTGrid.tenDoiTuong = item.Source.PlateNumber;
-                                        //hienThiDTGrid.idDoiTuong = item.Source.IDDoiTuong;
 
-                                        //hienThiDTGrid.fileAnh = item.Source.VehicleImagePath;
-                                        //Console.WriteLine(cbxTinh.Text);
 
                                         bool isFound = false;  // Biến kiểm tra có khớp mã tỉnh không
 
@@ -996,7 +969,6 @@ namespace STM_KhaiThac_AnNinh
                         break;
                     HienThiDTGrid_BS dtr = hienThiDTGrids[i];
 
-                    //string stt = (dataGridView.RowCount + 1).ToString("N0");
                     string idEvent = dtr.IdEvent;
                     string bangEvent = dtr.TenTable;
 
@@ -1007,7 +979,6 @@ namespace STM_KhaiThac_AnNinh
 
                     DateTime eventDateTime = source.EventDateTime;
                     string ngay = eventDateTime.ToString("dd/MM/yyyy");
-                    //string gio = eventDateTime.ToString("HH:mm:ss ffff");
                     string gio = eventDateTime.ToString("HH:mm:ss");
 
 
@@ -1222,11 +1193,9 @@ namespace STM_KhaiThac_AnNinh
                         dataGridView.Rows[dataGridView.RowCount - 1].DefaultCellStyle.ForeColor = Color.Red;
                     }
                 }
-                //UpdateStatus();
             }
             catch (Exception ex)
             {
-                //MessageBox.Show(ex.ToString());
                 Console.WriteLine(ex);
                 Configuration.logger.Error(ex.ToString());
             }
@@ -1327,7 +1296,6 @@ namespace STM_KhaiThac_AnNinh
 
                 panelXemAnh.Visible = false;
 
-                //btnVideo.Visible = false;
                 string bienso = dataGridView.CurrentRow.Cells["PlateNumberColumn"].Value.ToString();
                 string fileAnhBienSoTimKiem = dataGridView.CurrentRow.Cells["PathImageToanCanhVeHinhColum"].Value.ToString();
                 string idEvent = dataGridView.CurrentRow.Cells["IDEventColumn"].Value.ToString();
@@ -1358,8 +1326,6 @@ namespace STM_KhaiThac_AnNinh
                 if (response.IsValid)
                 {
 
-                    //st.Start();
-                    //BienSoLuuES bienSoLuuES = (BienSoLuuES)response. .Source;
 
                     foreach (IHit<BienSoLuuES> item in response.Hits)
                     {
@@ -1389,14 +1355,6 @@ namespace STM_KhaiThac_AnNinh
                         string bienSo = item.Source.PlateNumber;
                         lblNgayGio.Text = bienSo + " " + dtTime.ToString("dd/MM/yyyy HH:mm:ss");
 
-                        //evuviecTracking.EventDateTime = dtTime;
-                        //evuviecTracking.PlateNumber = bienSo;
-                        //evuviecTracking.ViTri = item.Source.ViTri;
-                        //evuviecTracking.KinhDo = item.Source.KinhDo.ToString();
-                        //evuviecTracking.ViDo = item.Source.ViDo.ToString();
-                        //evuviecTracking.VehicleImagePath = item.Source.VehicleImagePath;
-                        //evuviecTracking.IPMayXuLy = item.Source.IPMay;
-                        //evuviecTracking.MaSoDiemGS = item.Source.MaSoDiemGS;
 
                         //0-biển trắng 1-biển xanh 2-biển đỏ 3-biển vàng
                         lblChiTietMauBien.BackColor = Color.Transparent;
@@ -1435,10 +1393,6 @@ namespace STM_KhaiThac_AnNinh
                             loaixe = "Xe mô tô";
                         else if (item.Source.VehicleType >= 2)
                             loaixe = "Ôtô";
-                        //else if (item.Source.VehicleType == 3)
-                        //    loaixe = "Ôtô tải";
-                        //else if (item.Source.VehicleType == 4)
-                        //    loaixe = "Ôtô khách";
                         if (item.Source.VehicleTypeByAI == "motor")
                         {
                             loaixe = "Xe mô tô";
@@ -1553,7 +1507,6 @@ namespace STM_KhaiThac_AnNinh
                         }
                         else
                         {
-                            //lblChiTietMauXe.Visible = false;
                         }
 
 
@@ -1577,28 +1530,16 @@ namespace STM_KhaiThac_AnNinh
 
                             MainForm.configs.LoadAnh(fileAnhBienSo, picBienSo);
                             MainForm.configs.LoadAnh(fileAnhToanCanhVeHinh, picAnh);
-                            //if (!MainForm.configs.DoesImageExistRemotely(fileAnhBienSo) || !MainForm.configs.DoesImageExistRemotely(fileAnhToanCanhVeHinh))
-                            //{
-                            //    MessageBox.Show("Kiểm tra server public ảnh qua mạng", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
-                            //}
-                            //else
-                            //{
-                            //    MainForm.configs.LoadAnh(fileAnhBienSo, picBienSo);
-                            //    MainForm.configs.LoadAnh(fileAnhToanCanhVeHinh, picAnh);
-                            //}
                         }
 
 
                         recodingPath = fileAnhToanCanh + ".mp4";
-                        //btnVideo.Visible = item.Source.IsDoiChieuThanhCong;
 
                         if (picAnh.Image != null)
                         {
                             System.Drawing.Image image = picAnh.Image;
                             using (Graphics g = Graphics.FromImage(image))
                             {
-                                //Font font = new Font("Arial", 20, FontStyle.Bold, GraphicsUnit.Pixel);
-                                //Font fontNho = new Font("Arial", 14, FontStyle.Bold, GraphicsUnit.Pixel);
                                 SolidBrush blueBrush = new SolidBrush(Color.Red);
                                 Pen penRed = new Pen(Color.Red, 5);
 
@@ -1628,7 +1569,6 @@ namespace STM_KhaiThac_AnNinh
                                     recVePhuongTien = new System.Drawing.Rectangle(rec_x, rec_y, rec_w, rec_h);
                                     g.DrawRectangle(penRed, recVePhuongTien);
 
-                                    //g.DrawString("cao/rong " + (double)rec_h / rec_w, drawFont, drawBrush, rec_x, rec_y);
                                 }
                             }
                         }
@@ -1688,30 +1628,7 @@ namespace STM_KhaiThac_AnNinh
 
         private async void btnXuatExcell_Click(object sender, EventArgs e)
         {
-            //try
-            //{
-            //    dataGridView.Columns["RecognizeTimeColumn"].Visible = false;
-            //    ExportDGV.PrintTitle = "BÁO CÁO SỰ KIỆN BIỂN SỐ";                
 
-            //    ExportDGV.PrintTitleDetail1 = printTitle1;
-            //    ExportDGV.PrintTitleDetail2 = printTitle2;
-            //    //ExportDGV.CompanyName = MainForm.configs.companyName;
-            //    //ExportDGV.CompanyAddress = MainForm.configs.companyAddress;
-            //    ExportDGV.IsLanscape = true;
-            //    ExportDGV.FastExport = true;
-            //    //ExportDGV.ZoomSize = 90;
-            //    ExportDGV.HeaderHeight = 50;
-            //    ExportDGV.DisplayPrintOption = true;
-            //    ExportDGV.PrintDateTime = true;
-            //    ExportDGV.PrintNotice = true;
-            //    ExportDGV.FitToPageWidth = false;
-            //    ExportDGV.Export(dataGridView);
-            //    dataGridView.Columns["RecognizeTimeColumn"].Visible = true;
-            //}
-            //catch (Exception ex)
-            //{
-            //    MessageBox.Show(ex.ToString());
-            //}
             try
             {
                 frmQuestion frm = new frmQuestion();
@@ -1872,20 +1789,14 @@ namespace STM_KhaiThac_AnNinh
                                             picture.SetPosition(cell.Start.Row - 1, 0, cell.Start.Column - 1, 0);
                                             picture.SetSize((int)targetColumnWidthInPixels, (int)targetRowHeightInPixels);
                                         };
-                                        //worksheet.Cells[3 + i, j].Value = hienThiDTGrids[i].PathImageToanCanhVeHinh;
                                         j++;
                                     }
-                                    //worksheet.Cells[3 + i, 10].Value = hienThiDTGrids[i].BietDanhDoiTuong;
 
                                 }
-                                //worksheet.Cells[worksheet.Dimension.Address].AutoFitColumns();
                                 saveFileDialog2.FileName = "BaoCaoBS_" + DateTime.Now.ToString("dd_MM_yyyy_HH_mm_ss");
-                                //string anhSave = MainForm.configs.CreateImageFolderSaveAnh();
                                 if (saveFileDialog2.ShowDialog() == DialogResult.OK)
                                 {
                                     string filePath = saveFileDialog2.FileName;
-                                    //string fileAnh = anhSave + "/TocDo_" + DateTime.Now.ToString("dd_MM_yyyy") + ".xlsx";
-                                    //string fileAnh = System.Windows.Forms.Application.StartupPath + "/Excel/BaoCaoBS_" + DateTime.Now.ToString("dd_MM_yyyy_HH_mm_ss") + ".xlsx";
 
 
                                     //save the changes
@@ -1897,7 +1808,6 @@ namespace STM_KhaiThac_AnNinh
                                         startInfo.WindowStyle = ProcessWindowStyle.Hidden;
                                         startInfo.FileName = "cmd.exe";
 
-                                        //startInfo.Arguments = "/c ffmpeg.exe -i " + input + " -t 12 -c:v libx264 -preset veryfast " + output;
                                         startInfo.Arguments = "/c " + filePath;
                                         //ffmpeg.exe -i 
                                         process.StartInfo = startInfo;
@@ -1927,7 +1837,6 @@ namespace STM_KhaiThac_AnNinh
                     {
                         HienThiDTGrid_BS dtr = hienThiDTGrids[i];
 
-                        //string stt = (dataGridView.RowCount + 1).ToString("N0");
                         string idEvent = dtr.IdEvent;
                         string bangEvent = dtr.TenTable;
 
@@ -1938,7 +1847,6 @@ namespace STM_KhaiThac_AnNinh
 
                         DateTime eventDateTime = source.EventDateTime;
                         string ngay = eventDateTime.ToString("dd/MM/yyyy");
-                        //string gio = eventDateTime.ToString("HH:mm:ss ffff");
                         string gio = eventDateTime.ToString("HH:mm:ss");
 
 
@@ -2052,10 +1960,7 @@ namespace STM_KhaiThac_AnNinh
 
 
 
-                        //string dauXeDuoiXe = source.DauXeDuoiXe;
 
-                        //string logoXe = source.LogoXe.ToString();
-                        //string tocDoXe = source.TocDoXe.ToString();
 
                         string pathImageBienSo = source.PathImageBienSo;
                         string pathImagePhuongTien = source.PathImagePhuongTien;
@@ -2095,8 +2000,6 @@ namespace STM_KhaiThac_AnNinh
                         string vuViec = source.VuViec;
 
 
-                        //string kinhDo = source.KinhDo.ToString();
-                        //string viDo = source.ViDo.ToString();
                         string ipMay = source.IPMay;
                         hienThiDTGrids[i].EventDateTime = eventDateTime;
                         hienThiDTGrids[i].PlateNumber = plateNumber;
@@ -2146,8 +2049,6 @@ namespace STM_KhaiThac_AnNinh
                 {
                     string idEvent = dataGridView.CurrentRow.Cells["IDEventColumn"].Value.ToString();
                     string bangEvent = dataGridView.CurrentRow.Cells["BangEventColumn"].Value.ToString();
-                    //string bienso = dataGridView.CurrentRow.Cells["PlateNumberColumn"].Value.ToString();
-                    //string vehicleImagePath = dataGridView.CurrentRow.Cells["PathImageToanCanhColumn"].Value.ToString();
 
                     var response = MainForm.configs.clientES.Update<BienSoLuuES, BienSoLuuES_update>(idEvent, d => d
                                                                 .Index(bangEvent)
@@ -2178,23 +2079,9 @@ namespace STM_KhaiThac_AnNinh
                     //                )
                     //            )
 
-                    //        )
-                    //    )
-                    //);
 
-                    //if (response.IsValid)
-                    //{
-                    //    foreach (IHit<BienSoLuuES> item in response.Hits)
-                    //    {
-                    //        BienSoLuuES bienSoLuuES = (BienSoLuuES)item.Source;
-                    //        bienSoLuuES.PlateNumber = frm.ThongTin;
 
-                    //        MainForm.configs.clientES.UpdateAsync<BienSoLuuES>(idEvent, u => u.Index(bangEvent).Doc(bienSoLuuES));
 
-                    //        dataGridView.CurrentRow.Cells["PlateNumberColumn"].Value = frm.ThongTin;
-                    //        break;
-                    //    }
-                    //}
 
                 }
             }
@@ -2209,7 +2096,6 @@ namespace STM_KhaiThac_AnNinh
         {
             try
             {
-                //if (MainForm.configs.currentUser.BCSuKien.Contains("Xoa=True"))
                 {
                     frmQuestion frm = new frmQuestion();
                     frm.Message = "Bạn có chắc muốn xóa thông tin này ?";
@@ -2222,7 +2108,6 @@ namespace STM_KhaiThac_AnNinh
                                 string idEvent = row.Cells["IDEventColumn"].Value.ToString();
                                 string bangEvent = row.Cells["BangEventColumn"].Value.ToString();
                                 string bienso = row.Cells["PlateNumberColumn"].Value.ToString();
-                                //string vehicleImagePath = row.Cells["PathImageToanCanhColumn"].Value.ToString();                 
                                 var response = MainForm.configs.clientES.Update<BienSoLuuES, BienSoLuuES_update>(idEvent, d => d
                                 .Index(bangEvent)
                                 .Doc(new BienSoLuuES_update
@@ -2251,27 +2136,10 @@ namespace STM_KhaiThac_AnNinh
                                 //                )
                                 //            )
 
-                                //        )
-                                //    )
-                                //);
 
-                                //if (response.IsValid)
-                                //{
-                                //    //st.Start();
-                                //    //BienSoLuuES bienSoLuuES = (BienSoLuuES)response. .Source;
 
-                                //    foreach (IHit<BienSoLuuES> item in response.Hits)
-                                //    {
-                                //        BienSoLuuES bienSoLuuES = (BienSoLuuES)item.Source;
-                                //        bienSoLuuES.XacNhanXoa = true;
 
-                                //        MainForm.configs.clientES.UpdateAsync<BienSoLuuES>(idEvent, u => u.Index(bangEvent).Doc(bienSoLuuES));
-                                //        break;
-                                //    }
-                                //}
 
-                                //dataGridView1.CurrentRow.DefaultCellStyle.BackColor = Color.Green;
-                                //dataGridView.Rows.RemoveAt(row.Index);
                             }
 
                         }
@@ -2300,7 +2168,6 @@ namespace STM_KhaiThac_AnNinh
         {
             try
             {
-                //if (MainForm.configs.currentUser.BCSuKien.Contains("Xoa=True"))
                 {
                     frmQuestion frm = new frmQuestion();
                     frm.Message = "Bạn có chắc muốn lấy lại thông tin này ?";
@@ -2313,7 +2180,6 @@ namespace STM_KhaiThac_AnNinh
                                 string idEvent = row.Cells["IDEventColumn"].Value.ToString();
                                 string bangEvent = row.Cells["BangEventColumn"].Value.ToString();
                                 string bienso = row.Cells["PlateNumberColumn"].Value.ToString();
-                                //string vehicleImagePath = row.Cells["PathImageToanCanhColumn"].Value.ToString();                 
                                 var response = MainForm.configs.clientES.Update<BienSoLuuES, BienSoLuuES_update>(idEvent, d => d
                                 .Index(bangEvent)
                                 .Doc(new BienSoLuuES_update
@@ -2382,7 +2248,6 @@ namespace STM_KhaiThac_AnNinh
 
                     MainForm.configs.MoVideoTuView100(deltatime, fileGhiHinh, MaSoDiemGS_current);
                 }
-                //MainForm.configs.MoVideoTuView100(5);
             }
             catch (Exception ex)
             {
@@ -2451,8 +2316,6 @@ namespace STM_KhaiThac_AnNinh
                     {
                         //xắp xếp lại theo ngày giờ
                         doiTuongChonTrackings = doiTuongChonTrackings.OrderBy(o => (o.ngaygio)).ToList();
-                        //string result_XaBon = JsonConvert.SerializeObject(doiTuongChonTrackings, Formatting.Indented);
-                        //Clipboard.SetText(result_XaBon);
 
                         frmBaoCaoVuViecTracking2 frm = new frmBaoCaoVuViecTracking2();
                         frm.isCoBienSo = true;
@@ -2567,10 +2430,6 @@ namespace STM_KhaiThac_AnNinh
                     string fileAnh = fileAnhGoc;
                     string tenFile = Path.GetFileName(fileAnh);
                     string output = "C:\\anhCopy\\BienSo\\" + tenFile;
-                    //if (File.Exists(fileAnh) && !File.Exists(output))
-                    //{
-                    //    File.Copy(fileAnh, "C:\\anhCopy\\BienSo\\" + tenFile);
-                    //}
                     Bitmap bmp = MainForm.configs.taiAnh(fileAnh, Configuration.ipMayXuLyBienSo);
                     if (bmp != null && !File.Exists(output))
                     {
@@ -2601,7 +2460,6 @@ namespace STM_KhaiThac_AnNinh
             }
             catch (Exception ex)
             {
-                //logger.Error(ex.ToString());
             }
         }
         #endregion
@@ -2615,7 +2473,6 @@ namespace STM_KhaiThac_AnNinh
         }
 
 
-        // if a key press
         protected override bool ProcessCmdKey(ref Message msg, Keys keyData)
         {
             const int WM_KEYDOWN = 0x100;
@@ -2881,17 +2738,11 @@ namespace STM_KhaiThac_AnNinh
                                             picture.SetPosition(cell.Start.Row - 1, 0, cell.Start.Column - 1, 0);
                                             picture.SetSize((int)targetColumnWidthInPixels, (int)targetRowHeightInPixels);
                                         };
-                                        //worksheet.Cells[3 + i, j].Value = hienThiDTGrids[i].PathImageToanCanhVeHinh;
                                         j++;
                                     }
-                                    //worksheet.Cells[3 + i, 10].Value = hienThiDTGrids[i].BietDanhDoiTuong;
 
                                 }
-                                //worksheet.Cells[worksheet.Dimension.Address].AutoFitColumns();
-                                //string anhSave = MainForm.configs.CreateImageFolderSaveAnh();
 
-                                //string filePath = saveFileDialog2.FileName;
-                                //string fileAnh = anhSave + "/TocDo_" + DateTime.Now.ToString("dd_MM_yyyy") + ".xlsx";
 
 
 
@@ -2936,7 +2787,6 @@ namespace STM_KhaiThac_AnNinh
                                         startInfo.WindowStyle = ProcessWindowStyle.Hidden;
                                         startInfo.FileName = "cmd.exe";
 
-                                        //startInfo.Arguments = "/c ffmpeg.exe -i " + input + " -t 12 -c:v libx264 -preset veryfast " + output;
                                         startInfo.Arguments = "/c " + pdfFilePath;
                                         //ffmpeg.exe -i 
                                         process.StartInfo = startInfo;

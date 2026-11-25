@@ -95,35 +95,15 @@ namespace STM_KhaiThac_AnNinh
             options.ApplicationMessageInterceptor = new MqttServerApplicationMessageInterceptorDelegate(
                 c =>
                 {
-                    //if (c.ApplicationMessage.Topic == "my/custom/topic")
-                    //{
-                    //    c.ApplicationMessage.Payload = Encoding.UTF8.GetBytes("The server injected payload.");
-                    //}
 
                     //// It is possible to disallow the sending of messages for a certain client id like this:
-                    //if (c.ClientId != "Someone")
-                    //{
-                    //    c.AcceptPublish = false;
-                    //    return;
-                    //}
-                    // It is also possible to read the payload and extend it. For example by adding a timestamp in a JSON document.
-                    // This is useful when the IoT device has no own clock and the creation time of the message might be important.
                 });
 
             // cho phép/không cho phép client subscribe
             options.SubscriptionInterceptor = new MqttServerSubscriptionInterceptorDelegate(
                 c =>
                 {
-                    //if (c.ClientId != "theAdmin")
-                    //{
-                    //    c.AcceptSubscription = false;
-                    //}
 
-                    //if (c.TopicFilter.Topic.StartsWith("the/secret/stuff") && c.ClientId != "Imperator")
-                    //{
-                    //    c.AcceptSubscription = false;
-                    //    c.CloseConnection = true;
-                    //}
                 });
 
             mqttServer.ApplicationMessageReceivedHandler = new MqttApplicationMessageReceivedHandlerDelegate(this.OnMessageReceived);
@@ -134,7 +114,6 @@ namespace STM_KhaiThac_AnNinh
             }
             catch (Exception ex)
             {
-                //MessageBox.Show(ex.Message, "Error Occurs", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 Configuration.logger.Error(ex.ToString());
                 await this.mqttServer.StopAsync();
                 this.mqttServer = null;
@@ -161,8 +140,6 @@ namespace STM_KhaiThac_AnNinh
 
         private void OnMessageReceived(MqttApplicationMessageReceivedEventArgs x)
         {
-            //var item = $"Timestamp: {DateTime.Now:O} | Topic: {x.ApplicationMessage.Topic} | Payload: {x.ApplicationMessage.ConvertPayloadToString()} | QoS: {x.ApplicationMessage.QualityOfServiceLevel}";
-            //this.BeginInvoke((MethodInvoker)delegate { this.TextBoxSubscriber.Text = item + Environment.NewLine + this.TextBoxSubscriber.Text; });
         }
     }
 
@@ -206,7 +183,6 @@ namespace STM_KhaiThac_AnNinh
 
             try
             {
-                //var json = await File.ReadAllTextAsync(this.filename);
                 var json = File.ReadAllText(this.filename);
                 return JsonConvert.DeserializeObject<List<MqttApplicationMessage>>(json);
             }
@@ -227,7 +203,6 @@ namespace STM_KhaiThac_AnNinh
         {
             await Task.CompletedTask;
             var json = JsonConvert.SerializeObject(messages);
-            //await File.WriteAllTextAsync(this.filename, json);
             File.WriteAllText(this.filename, json);
         }
     }

@@ -32,7 +32,6 @@ namespace STM_KhaiThac_AnNinh
         public static bool PrintDateTime = false;
         private static bool isPrintDateTime = false;
         private static string dateTimeString = "Ngày .... tháng .... năm ....";
-        //private static string personCheck = "Người kiểm tra";
         private static string personReview = "Người thống kê";
         private static bool isPrintLastPageNumber = false;
 
@@ -212,8 +211,6 @@ namespace STM_KhaiThac_AnNinh
                         else
                             tmpWidth = GridCol.Width;
 
-                        // Chiều cao của cell header
-                        //HeaderHeight = (int)(e.Graphics.MeasureString(GridCol.HeaderText, GridCol.InheritedStyle.Font, tmpWidth).Height) + 10;
 
                         // Lưu lại chiều rộng, vị trí, kiểu của mỗi cell
                         ColumnLefts.Add(tmpLeft);
@@ -439,16 +436,10 @@ namespace STM_KhaiThac_AnNinh
                     }
                     else
                     {
-                        //e.Graphics.DrawString(dateTimeString, new Font(font, FontStyle.Italic), Brushes.Black,
-                        //e.MarginBounds.Left + (e.MarginBounds.Width) / 2 + 20, tmpTop + 15);
 
                         e.Graphics.DrawString(dateTimeString, new Font(font, FontStyle.Italic), Brushes.Black,
                         e.MarginBounds.Left + (e.MarginBounds.Width - e.Graphics.MeasureString(dateTimeString, dgv.Font, e.MarginBounds.Width).Width - 50), tmpTop + 15);
 
-                        //e.Graphics.DrawString(personCheck, font, Brushes.Black,
-                        //e.MarginBounds.Left + (e.MarginBounds.Width + e.Graphics.MeasureString(dateTimeString, font,
-                        //e.MarginBounds.Width).Width) / 2 - e.Graphics.MeasureString(personCheck, font,
-                        //e.MarginBounds.Width).Width / 2 + 20, tmpTop + 30);
 
                         e.Graphics.DrawString(personReview, font, Brushes.Black,
                        e.MarginBounds.Left + (e.MarginBounds.Width -
@@ -489,7 +480,6 @@ namespace STM_KhaiThac_AnNinh
                 }
 
                 ////ghi chú
-                //e.Graphics.DrawString("Ghi chú:", font1, Brushes.Black, e.MarginBounds.Left, tmpTop + 10);
 
                 e.HasMorePages = false;
             }

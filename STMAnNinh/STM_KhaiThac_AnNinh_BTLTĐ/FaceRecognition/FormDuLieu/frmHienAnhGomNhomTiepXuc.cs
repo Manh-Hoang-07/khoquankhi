@@ -54,35 +54,11 @@ namespace STM_KhaiThac_AnNinh
         {
             try
             {
-                //panelKhuonMat1Anh faceInfoPanel = new panelKhuonMat1Anh();
-                //faceInfoPanel.TenCam = tenCam;
-                //faceInfoPanel.FaceDateTime = faceDateTime;
-                //faceInfoPanel.FaceImageFile = fileAnh + "KM.jpg";
-                //faceInfoPanel.fileAnh = fileAnh;
                 ////faceInfoPanel.fileAnhGoc = ketQuaSoSanh.;
-                //faceInfoPanel.ThongTin = tenCam + " - " + faceDateTime.ToString("HH:mm:ss");
                 ////faceInfoPanel.listChiTietJsons = FaceInfoPanel_RED.listChiTietJsons;
-                //faceInfoPanel.IDEvent = -1;
 
-                //flpTiepXucGan.Controls.Add(faceInfoPanel);
 
-                //if(listFileAnhs.Count > 0)
-                //{
-                //    for (int i = 0; i < listFileAnhs.Count; i++)
-                //    {
-                //        panelKhuonMat1Anh faceInfoPanel_ = new panelKhuonMat1Anh();
-                //        faceInfoPanel_.TenCam = tenCam;
-                //        faceInfoPanel_.FaceDateTime = faceDateTime;
-                //        faceInfoPanel_.FaceImageFile = listFileAnhs[i] + "KM.jpg";
-                //        faceInfoPanel_.fileAnh = listFileAnhs[i];
-                //        //faceInfoPanel.fileAnhGoc = ketQuaSoSanh.;
-                //        faceInfoPanel_.ThongTin = tenCam + " - " + faceDateTime.ToString("HH:mm:ss");
-                //        //faceInfoPanel.listChiTietJsons = FaceInfoPanel_RED.listChiTietJsons;
-                //        faceInfoPanel_.IDEvent = -1;
 
-                //        flpTiepXucGan.Controls.Add(faceInfoPanel_);
-                //    }
-                //}    
             }
             catch (Exception ex)
             {

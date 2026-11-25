@@ -31,28 +31,20 @@ namespace STM_KhaiThac_AnNinh
         }
         private void frmEditPlateNumber_Load(object sender, EventArgs e)
         {
-            //chkCam1.Enabled = MainForm.configs.isSuDungCams[0];
             chkCam1.Text = MainForm.configs.cameras[0].TextOverlay;
 
-            //chkCam2.Enabled = MainForm.configs.isSuDungCams[1];
             chkCam2.Text = MainForm.configs.cameras[1].TextOverlay;
 
-            //chkCam3.Enabled = MainForm.configs.isSuDungCams[2];
             chkCam3.Text = MainForm.configs.cameras[2].TextOverlay;
 
-            //chkCam4.Enabled = MainForm.configs.isSuDungCams[3];
             chkCam4.Text = MainForm.configs.cameras[3].TextOverlay;
 
-            //chkCam5.Enabled = MainForm.configs.isSuDungCams[4];
             chkCam5.Text = MainForm.configs.cameras[4].TextOverlay;
 
-            //chkCam6.Enabled = MainForm.configs.isSuDungCams[5];
             chkCam6.Text = MainForm.configs.cameras[5].TextOverlay;
 
-            //chkCam7.Enabled = MainForm.configs.isSuDungCams[6];
             chkCam7.Text = MainForm.configs.cameras[6].TextOverlay;
 
-            //chkCam8.Enabled = MainForm.configs.isSuDungCams[7];
             chkCam8.Text = MainForm.configs.cameras[7].TextOverlay;
             
             if (listIndexCameraMoCua != "")

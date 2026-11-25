@@ -69,13 +69,8 @@ namespace STM_KhaiThac_AnNinh
         /// <param name="filesFolder"></param>
         public string ConvertXLS_XLSX(FileInfo file)
         {
-            //var app = new Microsoft.Office.Interop.Excel.Application();
             var xlsFile = file.FullName;
-            //var wb = app.Workbooks.Open(xlsFile);
             var xlsxFile = xlsFile + "x";
-            //wb.SaveAs(Filename: xlsxFile, FileFormat: Microsoft.Office.Interop.Excel.XlFileFormat.xlOpenXMLWorkbook);
-            //wb.Close();
-            //app.Quit();
             return xlsxFile;
         }
 
@@ -238,10 +233,8 @@ namespace STM_KhaiThac_AnNinh
                                         Bitmap AnhThe = null;
 
                                         string pathAnhThe1 = txtFileName.Text.Substring(0, txtFileName.Text.LastIndexOf("\\") + 1) + tenThuMucAnh + "\\" + hoTenNhanVien + ".jpg";
-                                        //MessageBox.Show(pathAnhThe1);
                                         string pathAnhThe2 = pathAnhThe1.Replace(".jpg", ".png");
                                         string pathAnhThe3 = pathAnhThe2.Replace(".png", ".bmp");
-                                        //MessageBox.Show(pathAnhThe1);
                                         if (System.IO.File.Exists(pathAnhThe1))
                                             AnhThe = (Bitmap)Image.FromFile(pathAnhThe1);
                                         else if (System.IO.File.Exists(pathAnhThe2))
@@ -271,13 +264,11 @@ namespace STM_KhaiThac_AnNinh
                                         jsonAnhThe.anhChinh = true;
                                         nhanVien.ThongTinKhuonMat.Add(jsonAnhThe);
                                         #endregion
-                                        //nhanVien.GioiHanDiemDoiChieu = 40;
 
                                         if (fileAnhMoi != "")
                                         {
                                             rowCompleteCount++;
 
-                                            //MainForm.configs.AddTheThangSinhVien(theThangSinhVien);
                                             MainForm.configs.AddNhanVien(nhanVien);
                                             System.Threading.Thread.Sleep(1);
                                             UISync.Execute(() => row.DefaultCellStyle.BackColor = Color.Green);
@@ -290,10 +281,6 @@ namespace STM_KhaiThac_AnNinh
 
                                 }
                             }
-                            //else
-                            //{
-                            //    backgroundWorker1.ReportProgress(i, "Cells [" + i + "] is NULL");
-                            //}
                         }
                         catch (Exception ex)
                         {
@@ -308,7 +295,6 @@ namespace STM_KhaiThac_AnNinh
                 {
                     MessageBox.Show("Do Work: " + ex.ToString());
                     labelImportStatus.SafeInvoke(d => d.Text = ex.Message);
-                   // MainForm.configs.LogError("Import Data: " + ex.ToString());
                 }
                 finally
                 {
@@ -332,8 +318,6 @@ namespace STM_KhaiThac_AnNinh
                     Resource = "/NhanDangKhuonMatAI0",
                     Method = RestSharp.Method.POST
                 };
-                //request.AddHeader("Content-Type", "application/json; charset=utf-8");
-                //request.RequestFormat = DataFormat.Json;
 
                 ObjectRequestAIFace ttRequet = new ObjectRequestAIFace();
                 ttRequet.input_img_path = fileAnh;
@@ -349,7 +333,6 @@ namespace STM_KhaiThac_AnNinh
                     List<Bitmap> listAnhDoiTuongCrops = new List<Bitmap>();
                     List<string> listFileVectors = new List<string>();
 
-                    //MessageBox.Show(response.Content);
                     List<ObjectResponseAIFace> ob = JsonConvert.DeserializeObject<List<ObjectResponseAIFace>>(response.Content);
                     if (ob.Count > 0)
                     {
@@ -384,7 +367,6 @@ namespace STM_KhaiThac_AnNinh
 
         private void backgroundWorker1_RunWorkerCompleted(object sender, RunWorkerCompletedEventArgs e)
         {
-            //MainForm.configs.LoadSite();
             MainForm.configs.LoadNhanviens();
 
             labelImportStatus.SafeInvoke(d => d.Text = StaticPool.language != "en-US" ? "ĐÃ NHẬP XONG " + rowCompleteCount + " ĐỐI TƯỢNG" : rowCompleteCount + " SUBJECTS HAVE IMPORTED");

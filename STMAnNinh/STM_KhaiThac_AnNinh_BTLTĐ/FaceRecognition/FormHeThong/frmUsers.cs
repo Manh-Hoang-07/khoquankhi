@@ -49,17 +49,7 @@ namespace STM_KhaiThac_AnNinh
             if (role != null)
             {
                 userNew.RoleId = role.ID;
-                userNew.QuanLyNguoiDung = role.QuanLyNguoiDung;
-                userNew.CauHinhHeThong = role.CauHinhHeThong;
-                userNew.BaoCaoLog = role.BaoCaoLog;
-                userNew.BaoCaoThongKe = role.BaoCaoThongKe;
-                userNew.BaoCaoWeb = role.BaoCaoWeb;
-
-                userNew.QuanLyNhanVien = role.QuanLyNhanVien;
-
-                userNew.BCSuKien = role.BCSuKien;
-                userNew.BCAnhThumbnail = role.BCAnhThumbnail;
-                userNew.BCDoiChieu = role.BCDoiChieu;
+                userNew.Permissions = new HashSet<string>(role.Permissions);
             }
 
             frm.User = userNew;
@@ -71,7 +61,6 @@ namespace STM_KhaiThac_AnNinh
                         MainForm.configs.DisplayUsers(dataGridViewUser, frm.User.Login);
                     else
                     {
-                        //Role role = MainForm.configs.roles.GetRoleByName(dataGridViewRole.CurrentRow.Cells["RoleName"].Value.ToString());
                         if (role != null)
                         {
                             MainForm.configs.DisplayUsers(dataGridViewUser, frm.User.Login, role.ID);

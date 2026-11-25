@@ -41,7 +41,6 @@ namespace STM_KhaiThac_AnNinh
         public List<string> listFileAnhBoSungNhanh = new List<string>();
         public void isChiXem()
         {
-            //panel1.Enabled = panel2.Enabled = panel3.Enabled = panel5.Enabled = false;
             panel2.Enabled = false;
             btnCancel.Enabled = btnOK.Enabled = false;
         }
@@ -319,7 +318,6 @@ namespace STM_KhaiThac_AnNinh
 
                 nhanVien.SoLanNhanDangLapLai = cbxSoLanNhanDangThanhCong.SelectedIndex + 1;
 
-                //MainForm.configs.UpdateCapNhapThongTin();
 
                 this.DialogResult = DialogResult.OK;
                 this.Close();
@@ -360,7 +358,6 @@ namespace STM_KhaiThac_AnNinh
 
         private void txtName_TextChanged(object sender, EventArgs e)
         {
-            //UpdateState();
         }
 
         #region update state
@@ -499,8 +496,6 @@ namespace STM_KhaiThac_AnNinh
                         chatLuongAnh = StaticPool.language != "en-US" ? "Tốt" : "Good";
 
 
-                    //cập nhật vào thông tin cũ
-                    //dataGridViewKM.Rows.Add(dataGridViewKM.RowCount + 1, loaiAnh, loaiAnh, chatLuongAnh, frm.JsonAnhXeThang.fileAnh);
                     dataGridViewKM.CurrentRow.Cells["ChatLuongAnhColumn"].Value = chatLuongAnh;
                     dataGridViewKM.CurrentRow.Cells["LoaiAnhColumn"].Value = loaiAnh;
                     dataGridViewKM.CurrentRow.Cells["FileAnhColumn"].Value = frm.JsonAnhKhuonMat.fileAnh;
@@ -601,21 +596,6 @@ namespace STM_KhaiThac_AnNinh
 
         private void label22_DoubleClick(object sender, EventArgs e)
         {
-            //try
-            //{
-            //    for (int i = 0; i < dataGridViewKM.Rows.Count; i++)
-            //    {
-            //        string fileAnh = dataGridViewKM.Rows[i].Cells["FileAnhColumn"].Value.ToString();
-            //        string fileAnh2 = "c:\\anh\\" + DateTime.Now.ToString("HH_mm_ss_tttt") + ".jpg";
-            //        File.Copy(fileAnh, fileAnh2);
-            //        System.Threading.Thread.Sleep(1000);
-            //    }
-            //    MessageBox.Show("ok");
-            //}
-            //catch (Exception ex)
-            //{
-            //    MessageBox.Show(ex.ToString());
-            //}
         }
 
         private void trackBar1_Scroll(object sender, EventArgs e)

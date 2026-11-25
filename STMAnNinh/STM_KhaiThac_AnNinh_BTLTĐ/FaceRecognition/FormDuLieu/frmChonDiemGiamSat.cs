@@ -21,13 +21,11 @@ namespace STM_KhaiThac_AnNinh
         public string KetQuaTraVe
         {
             get { return ketQuaTraVe; }
-            //set { ketQuaTraVe = value; }
         }
         private List<int> listketQuaTraVe = new List<int>();
         public List<int> ListketQuaTraVe
         {
             get { return listketQuaTraVe; }
-            //set { ketQuaTraVe = value; }
         }
         public DiemGiamSatCollection diemGS_GiaoThong = new DiemGiamSatCollection();
         private void frmChonDiemGiamSat_Load(object sender, EventArgs e)
@@ -35,10 +33,6 @@ namespace STM_KhaiThac_AnNinh
             dataGridView.Rows.Clear();
 
             string[] listIDDiemGSSplit = null;
-            //if (MainForm.configs.currentUser.Lever >= 1 && !MainForm.configs.currentUser.IsKhaiThacAll)
-            //{
-            //    listIDDiemGSSplit = MainForm.configs.currentUser.ListIDDiemGS.Split('-');
-            //}
 
             if (diemGS_GiaoThong.Count > 0)
             {              
@@ -82,19 +76,6 @@ namespace STM_KhaiThac_AnNinh
 
         private void dataGridView_CellDoubleClick(object sender, DataGridViewCellEventArgs e)
         {
-            //if (e.RowIndex >= 0)
-            //{
-            //    if (chonGS == 0) //chọn điểm giám sát
-            //    {
-            //        ketQuaTraVe = dataGridView.CurrentRow.Cells["MoTaDiemGS"].Value.ToString();  
-            //    }
-            //    else //chon hướng GS
-            //    {
-            //        ketQuaTraVe = dataGridView.CurrentRow.Cells["MoTaHuongGS"].Value.ToString();               
-            //    }
-            //    this.DialogResult = System.Windows.Forms.DialogResult.OK;
-            //    this.Close();
-            //}
         }
 
         private void btnCancel_Click(object sender, EventArgs e)
@@ -104,8 +85,6 @@ namespace STM_KhaiThac_AnNinh
 
         private void btnChonTatCa_Click(object sender, EventArgs e)
         {
-            //ketQuaTraVe = "TẤT CẢ";
-            //this.DialogResult = System.Windows.Forms.DialogResult.OK;
             this.Close();
         }
 
@@ -123,10 +102,6 @@ namespace STM_KhaiThac_AnNinh
                     {
                         isCoTichChon = true;
                         int masoDiemGS = Convert.ToInt32(dataGridView.Rows[i].Cells["MaSoDiemGSColumn"].Value.ToString());
-                        //int masoHuongGS = Convert.ToInt32(dataGridView.Rows[i].Cells["MaSoHuongGSColumn"].Value.ToString());
-                        //MaSoViTriGS ketquatrave = new MaSoViTriGS();
-                        //ketquatrave.masoDiemGS = masoDiemGS;
-                        //ketquatrave.masoHuongGS = masoHuongGS;
                         listketQuaTraVe.Add(masoDiemGS);
                     }
                 }

@@ -430,22 +430,17 @@ namespace STM_KhaiThac_AnNinh
             {
                 if (bmp != null)
                 {
-                    //MessageBox.Show(path);
                     bmp.Save(path, ImageFormat.Jpeg);
 
                     //// thay vì việc lưu ảnh trực tiếp và ổ đĩa mạng
                     //// thì lưu tạm vào ổ local sau đó copy vào ổ đĩa mạng
-                    //string tmp = Application.StartupPath + path.Substring(path.LastIndexOf("\\"));
-                    //bmp.Save(tmp, ImageFormat.Jpeg);
 
-                    //File.Move(tmp, path);
 
                     return true;
                 }
             }
             catch (Exception ex)
             {
-                //MessageBox.Show(ex.ToString());
                 logger.Error(ex.ToString());
             }
             return false;
@@ -473,7 +468,6 @@ namespace STM_KhaiThac_AnNinh
             }
             catch (Exception ex)
             {
-                //MessageBox.Show(ex.ToString());
                 logger.Error(ex.ToString());
             }
 
@@ -489,7 +483,6 @@ namespace STM_KhaiThac_AnNinh
             }
             catch (Exception ex)
             {
-                //MessageBox.Show(ex.ToString());
                 logger.Error(ex.ToString());
             }
 
@@ -516,7 +509,6 @@ namespace STM_KhaiThac_AnNinh
             }
             catch (Exception ex)
             {
-                //MessageBox.Show(ex.ToString());
                 logger.Error(ex.ToString());
             }
 
@@ -542,7 +534,6 @@ namespace STM_KhaiThac_AnNinh
             }
             catch (Exception ex)
             {
-                //MessageBox.Show(ex.ToString());
                 logger.Error(ex.ToString());
             }
 
@@ -559,7 +550,6 @@ namespace STM_KhaiThac_AnNinh
             }
             catch (Exception ex)
             {
-                //MessageBox.Show(ex.ToString());
                 logger.Error(ex.ToString());
             }
 
@@ -592,33 +582,12 @@ namespace STM_KhaiThac_AnNinh
 
         public void LoadOEMinfo()
         {
-            //oemInfo = "";
             //// check file existance
-            //if (File.Exists(oemInfoFilePath))
-            //{
-            //    oemInfo = File.ReadAllText(oemInfoFilePath);
-            //}
 
-            //if (oemInfo == "PMH")
-            //{
-            //    StaticPool.SystemName = "STM AI AN NINH BIỂN BẠC";
-            //    StaticPool.SystemDescription = "M KHAI THÁC DỮ LIỆU AI AN NINH";
-            //    StaticPool.copyright = "Copyright © Silver Sea Software 2010 - 2023";
-            //    StaticPool.buildDate = "Buid Date: 19/04/2023";
-            //}
-            //else if (oemInfo == "MOBIFONE")
-            //{
-            //    StaticPool.SystemName = "mFACE RECOGNITION";
-            //    StaticPool.SystemDescription = "PHẦN MỀM KHAI THÁC DỮ LIỆU AI AN NINH";
-            //    StaticPool.copyright = "Copyright © Mobifone Global - 2023";
-            //    StaticPool.buildDate = "Buid Date: 19/04/2023";
-            //}
         }
 
         public void CheckLocalReport()
         {
-            //localReport = false;
-            //localReport = true;
 
             if (File.Exists(localReportFilePath))
             {
@@ -1054,10 +1023,8 @@ namespace STM_KhaiThac_AnNinh
                         xmlIn.Read();
                     #endregion
                 }
-                // catch any exceptions
                 catch (Exception ex)
                 {
-                    //MessageBox.Show("Error while reading config file: " + ex.ToString());
                     logger.Error(ex.ToString());
                     Application.Restart();
                 }
@@ -1079,488 +1046,79 @@ namespace STM_KhaiThac_AnNinh
         // save lane config file
         public void SaveCameraConfigFile()
         {
-            //try
-            //{
-            //    // open file
-            //    FileStream fs = new FileStream(laneConfigFile, FileMode.Create);
-            //    // create XML writer
-            //    XmlTextWriter xmlOut = new XmlTextWriter(fs, Encoding.UTF8);
-
-            //    // use indenting for readability
-            //    xmlOut.Formatting = System.Xml.Formatting.Indented;
-
-            //    // start document
-            //    xmlOut.WriteStartDocument();
-
-            //    // main node
-            //    xmlOut.WriteStartElement("configuration");
-
-            //    // CHECK LANE SETTING node
-            //    xmlOut.WriteStartElement("CameraSetting");
-            //    xmlOut.WriteAttributeString("idMayTinh", idMayTinh.ToString());
-
-            //    xmlOut.WriteEndElement();
-
-            //    #region camera1
-            //    xmlOut.WriteStartElement("camera1");
-            //    xmlOut.WriteAttributeString("id", cameras[0].ID.ToString());
-            //    xmlOut.WriteAttributeString("name", cameras[0].Name);
-            //    xmlOut.WriteAttributeString("videoSource", cameras[0].VideoSource);
-            //    xmlOut.WriteAttributeString("chanel", cameras[0].Chanel.ToString());
-
-            //    xmlOut.WriteAttributeString("streamIndex", cameras[0].StreamIndex.ToString());
-
-            //    xmlOut.WriteAttributeString("login", cameras[0].Login);
-            //    xmlOut.WriteAttributeString("password", cameras[0].Password);
-            //    xmlOut.WriteAttributeString("cameraType", cameras[0].CameraType.ToString());
-            //    xmlOut.WriteAttributeString("streamType", cameras[0].StreamType.ToString());
-            //    xmlOut.WriteAttributeString("protocolType", cameras[0].ProtocolType.ToString());
-            //    xmlOut.WriteAttributeString("resolution", cameras[0].Resolution);
-            //    xmlOut.WriteAttributeString("quality", cameras[0].Quality);
-            //    xmlOut.WriteAttributeString("frameRate", cameras[0].FrameRate.ToString());
-
-            //    xmlOut.WriteAttributeString("enableDualStream", cameras[0].EnableDualStream.ToString());
-            //    xmlOut.WriteAttributeString("streamType2", cameras[0].StreamType2.ToString());
-
-            //    xmlOut.WriteAttributeString("flipX", cameras[0].FlipX.ToString());
-            //    xmlOut.WriteAttributeString("flipY", cameras[0].FlipY.ToString());
-            //    xmlOut.WriteAttributeString("rotare90", cameras[0].Rotare90.ToString());
-            //    xmlOut.WriteAttributeString("textOverlay", cameras[0].TextOverlay.ToString());
-            //    xmlOut.WriteAttributeString("textOverlayColor", cameras[0].TextOverlayColor.Name);
-            //    xmlOut.WriteAttributeString("textOverlayLocation", ((int)cameras[0].TextOverlayLocation).ToString());
-            //    xmlOut.WriteAttributeString("textOverlaySize", cameras[0].TextOverlaySize.ToString());
-
-            //    xmlOut.WriteAttributeString("displayRate", cameras[0].DisplayRate.ToString());
-
-            //    xmlOut.WriteAttributeString("motionRegions", cameras[0].MotionRegions.ToString());
-            //    xmlOut.WriteAttributeString("displayMotionRegion", cameras[0].DisplayMotionRegion.ToString());
-
-            //    xmlOut.WriteAttributeString("usingDeinterlaceFilter", cameras[0].UsingDeinterlaceFilter.ToString());
-            //    xmlOut.WriteAttributeString("deinterlaceFilterName", cameras[0].DeinterlaceFilterName.ToString());
-            //    xmlOut.WriteAttributeString("usingPlugins", cameras[0].UsingPlugins.ToString());
-            //    xmlOut.WriteAttributeString("description", cameras[0].Description);               
-
-            //    xmlOut.WriteEndElement();
-            //    #endregion
-
-            //    #region camera2
-            //    xmlOut.WriteStartElement("camera2");
-            //    xmlOut.WriteAttributeString("id", cameras[1].ID.ToString());
-            //    xmlOut.WriteAttributeString("name", cameras[1].Name);
-            //    xmlOut.WriteAttributeString("videoSource", cameras[1].VideoSource);
-            //    xmlOut.WriteAttributeString("chanel", cameras[1].Chanel.ToString());
-            //    xmlOut.WriteAttributeString("streamIndex", cameras[1].StreamIndex.ToString());
-            //    xmlOut.WriteAttributeString("login", cameras[1].Login);
-            //    xmlOut.WriteAttributeString("password", cameras[1].Password);
-            //    xmlOut.WriteAttributeString("cameraType", cameras[1].CameraType.ToString());
-            //    xmlOut.WriteAttributeString("streamType", cameras[1].StreamType.ToString());
-            //    xmlOut.WriteAttributeString("protocolType", cameras[1].ProtocolType.ToString());
-            //    xmlOut.WriteAttributeString("resolution", cameras[1].Resolution);
-            //    xmlOut.WriteAttributeString("quality", cameras[1].Quality);
-            //    xmlOut.WriteAttributeString("frameRate", cameras[1].FrameRate.ToString());
-
-            //    xmlOut.WriteAttributeString("enableDualStream", cameras[1].EnableDualStream.ToString());
-            //    xmlOut.WriteAttributeString("streamType2", cameras[1].StreamType2.ToString());
-
-            //    xmlOut.WriteAttributeString("flipX", cameras[1].FlipX.ToString());
-            //    xmlOut.WriteAttributeString("flipY", cameras[1].FlipY.ToString());
-            //    xmlOut.WriteAttributeString("rotare90", cameras[1].Rotare90.ToString());
-            //    xmlOut.WriteAttributeString("textOverlay", cameras[1].TextOverlay.ToString());
-            //    xmlOut.WriteAttributeString("textOverlayColor", cameras[1].TextOverlayColor.Name);
-            //    xmlOut.WriteAttributeString("textOverlayLocation", ((int)cameras[1].TextOverlayLocation).ToString());
-            //    xmlOut.WriteAttributeString("textOverlaySize", cameras[1].TextOverlaySize.ToString());
-
-            //    xmlOut.WriteAttributeString("displayRate", cameras[1].DisplayRate.ToString());
-
-            //    xmlOut.WriteAttributeString("motionRegions", cameras[1].MotionRegions.ToString());
-            //    xmlOut.WriteAttributeString("displayMotionRegion", cameras[1].DisplayMotionRegion.ToString());
-
-            //    xmlOut.WriteAttributeString("usingDeinterlaceFilter", cameras[1].UsingDeinterlaceFilter.ToString());
-            //    xmlOut.WriteAttributeString("deinterlaceFilterName", cameras[1].DeinterlaceFilterName.ToString());
-            //    xmlOut.WriteAttributeString("usingPlugins", cameras[1].UsingPlugins.ToString());
-            //    xmlOut.WriteAttributeString("description", cameras[1].Description);
-
-            //    xmlOut.WriteEndElement();
-            //    #endregion
-
-            //    #region camera3
-            //    xmlOut.WriteStartElement("camera3");
-            //    xmlOut.WriteAttributeString("id", cameras[2].ID.ToString());
-            //    xmlOut.WriteAttributeString("name", cameras[2].Name);
-            //    xmlOut.WriteAttributeString("videoSource", cameras[2].VideoSource);
-            //    xmlOut.WriteAttributeString("chanel", cameras[2].Chanel.ToString());
-            //    xmlOut.WriteAttributeString("streamIndex", cameras[2].StreamIndex.ToString());
-            //    xmlOut.WriteAttributeString("login", cameras[2].Login);
-            //    xmlOut.WriteAttributeString("password", cameras[2].Password);
-            //    xmlOut.WriteAttributeString("cameraType", cameras[2].CameraType.ToString());
-            //    xmlOut.WriteAttributeString("streamType", cameras[2].StreamType.ToString());
-            //    xmlOut.WriteAttributeString("protocolType", cameras[2].ProtocolType.ToString());
-            //    xmlOut.WriteAttributeString("resolution", cameras[2].Resolution);
-            //    xmlOut.WriteAttributeString("quality", cameras[2].Quality);
-            //    xmlOut.WriteAttributeString("frameRate", cameras[2].FrameRate.ToString());
-
-            //    xmlOut.WriteAttributeString("enableDualStream", cameras[2].EnableDualStream.ToString());
-            //    xmlOut.WriteAttributeString("streamType2", cameras[2].StreamType2.ToString());
-
-            //    xmlOut.WriteAttributeString("flipX", cameras[2].FlipX.ToString());
-            //    xmlOut.WriteAttributeString("flipY", cameras[2].FlipY.ToString());
-            //    xmlOut.WriteAttributeString("rotare90", cameras[2].Rotare90.ToString());
-            //    xmlOut.WriteAttributeString("textOverlay", cameras[2].TextOverlay.ToString());
-            //    xmlOut.WriteAttributeString("textOverlayColor", cameras[2].TextOverlayColor.Name);
-            //    xmlOut.WriteAttributeString("textOverlayLocation", ((int)cameras[2].TextOverlayLocation).ToString());
-            //    xmlOut.WriteAttributeString("textOverlaySize", cameras[2].TextOverlaySize.ToString());
-
-            //    xmlOut.WriteAttributeString("displayRate", cameras[2].DisplayRate.ToString());
-
-            //    xmlOut.WriteAttributeString("motionRegions", cameras[2].MotionRegions.ToString());
-            //    xmlOut.WriteAttributeString("displayMotionRegion", cameras[2].DisplayMotionRegion.ToString());
-
-            //    xmlOut.WriteAttributeString("usingDeinterlaceFilter", cameras[2].UsingDeinterlaceFilter.ToString());
-            //    xmlOut.WriteAttributeString("deinterlaceFilterName", cameras[2].DeinterlaceFilterName.ToString());
-            //    xmlOut.WriteAttributeString("usingPlugins", cameras[2].UsingPlugins.ToString());
-            //    xmlOut.WriteAttributeString("description", cameras[2].Description);
-
-            //    xmlOut.WriteEndElement();
-            //    #endregion
-
-            //    #region camera4
-            //    xmlOut.WriteStartElement("camera4");
-            //    xmlOut.WriteAttributeString("id", cameras[3].ID.ToString());
-            //    xmlOut.WriteAttributeString("name", cameras[3].Name);
-            //    xmlOut.WriteAttributeString("videoSource", cameras[3].VideoSource);
-            //    xmlOut.WriteAttributeString("chanel", cameras[3].Chanel.ToString());
-            //    xmlOut.WriteAttributeString("streamIndex", cameras[3].StreamIndex.ToString());
-            //    xmlOut.WriteAttributeString("login", cameras[3].Login);
-            //    xmlOut.WriteAttributeString("password", cameras[3].Password);
-            //    xmlOut.WriteAttributeString("cameraType", cameras[3].CameraType.ToString());
-            //    xmlOut.WriteAttributeString("streamType", cameras[3].StreamType.ToString());
-            //    xmlOut.WriteAttributeString("protocolType", cameras[3].ProtocolType.ToString());
-            //    xmlOut.WriteAttributeString("resolution", cameras[3].Resolution);
-            //    xmlOut.WriteAttributeString("quality", cameras[3].Quality);
-            //    xmlOut.WriteAttributeString("frameRate", cameras[3].FrameRate.ToString());
-
-            //    xmlOut.WriteAttributeString("enableDualStream", cameras[3].EnableDualStream.ToString());
-            //    xmlOut.WriteAttributeString("streamType2", cameras[3].StreamType2.ToString());
-
-            //    xmlOut.WriteAttributeString("flipX", cameras[3].FlipX.ToString());
-            //    xmlOut.WriteAttributeString("flipY", cameras[3].FlipY.ToString());
-            //    xmlOut.WriteAttributeString("rotare90", cameras[3].Rotare90.ToString());
-            //    xmlOut.WriteAttributeString("textOverlay", cameras[3].TextOverlay.ToString());
-            //    xmlOut.WriteAttributeString("textOverlayColor", cameras[3].TextOverlayColor.Name);
-            //    xmlOut.WriteAttributeString("textOverlayLocation", ((int)cameras[3].TextOverlayLocation).ToString());
-            //    xmlOut.WriteAttributeString("textOverlaySize", cameras[3].TextOverlaySize.ToString());
-
-            //    xmlOut.WriteAttributeString("displayRate", cameras[3].DisplayRate.ToString());
-
-            //    xmlOut.WriteAttributeString("motionRegions", cameras[3].MotionRegions.ToString());
-            //    xmlOut.WriteAttributeString("displayMotionRegion", cameras[3].DisplayMotionRegion.ToString());
-
-            //    xmlOut.WriteAttributeString("usingDeinterlaceFilter", cameras[3].UsingDeinterlaceFilter.ToString());
-            //    xmlOut.WriteAttributeString("deinterlaceFilterName", cameras[3].DeinterlaceFilterName.ToString());
-            //    xmlOut.WriteAttributeString("usingPlugins", cameras[3].UsingPlugins.ToString());
-            //    xmlOut.WriteAttributeString("description", cameras[3].Description);
-
-            //    xmlOut.WriteEndElement();
-            //    #endregion
-
-            //    #region camera5
-            //    xmlOut.WriteStartElement("camera5");
-            //    xmlOut.WriteAttributeString("id", cameras[4].ID.ToString());
-            //    xmlOut.WriteAttributeString("name", cameras[4].Name);
-            //    xmlOut.WriteAttributeString("videoSource", cameras[4].VideoSource);
-            //    xmlOut.WriteAttributeString("chanel", cameras[4].Chanel.ToString());
-            //    xmlOut.WriteAttributeString("streamIndex", cameras[4].StreamIndex.ToString());
-            //    xmlOut.WriteAttributeString("login", cameras[4].Login);
-            //    xmlOut.WriteAttributeString("password", cameras[4].Password);
-            //    xmlOut.WriteAttributeString("cameraType", cameras[4].CameraType.ToString());
-            //    xmlOut.WriteAttributeString("streamType", cameras[4].StreamType.ToString());
-            //    xmlOut.WriteAttributeString("protocolType", cameras[4].ProtocolType.ToString());
-            //    xmlOut.WriteAttributeString("resolution", cameras[4].Resolution);
-            //    xmlOut.WriteAttributeString("quality", cameras[4].Quality);
-            //    xmlOut.WriteAttributeString("frameRate", cameras[4].FrameRate.ToString());
-
-            //    xmlOut.WriteAttributeString("enableDualStream", cameras[4].EnableDualStream.ToString());
-            //    xmlOut.WriteAttributeString("streamType2", cameras[4].StreamType2.ToString());
-
-            //    xmlOut.WriteAttributeString("flipX", cameras[4].FlipX.ToString());
-            //    xmlOut.WriteAttributeString("flipY", cameras[4].FlipY.ToString());
-            //    xmlOut.WriteAttributeString("rotare90", cameras[4].Rotare90.ToString());
-            //    xmlOut.WriteAttributeString("textOverlay", cameras[4].TextOverlay.ToString());
-            //    xmlOut.WriteAttributeString("textOverlayColor", cameras[4].TextOverlayColor.Name);
-            //    xmlOut.WriteAttributeString("textOverlayLocation", ((int)cameras[4].TextOverlayLocation).ToString());
-            //    xmlOut.WriteAttributeString("textOverlaySize", cameras[4].TextOverlaySize.ToString());
-
-            //    xmlOut.WriteAttributeString("displayRate", cameras[4].DisplayRate.ToString());
-
-            //    xmlOut.WriteAttributeString("motionRegions", cameras[4].MotionRegions.ToString());
-            //    xmlOut.WriteAttributeString("displayMotionRegion", cameras[4].DisplayMotionRegion.ToString());
-
-            //    xmlOut.WriteAttributeString("usingDeinterlaceFilter", cameras[4].UsingDeinterlaceFilter.ToString());
-            //    xmlOut.WriteAttributeString("deinterlaceFilterName", cameras[4].DeinterlaceFilterName.ToString());
-            //    xmlOut.WriteAttributeString("usingPlugins", cameras[4].UsingPlugins.ToString());
-            //    xmlOut.WriteAttributeString("description", cameras[4].Description);
-
-            //    xmlOut.WriteEndElement();
-            //    #endregion
-
-            //    #region camera6
-            //    xmlOut.WriteStartElement("camera6");
-            //    xmlOut.WriteAttributeString("id", cameras[5].ID.ToString());
-            //    xmlOut.WriteAttributeString("name", cameras[5].Name);
-            //    xmlOut.WriteAttributeString("videoSource", cameras[5].VideoSource);
-            //    xmlOut.WriteAttributeString("chanel", cameras[5].Chanel.ToString());
-            //    xmlOut.WriteAttributeString("streamIndex", cameras[5].StreamIndex.ToString());
-            //    xmlOut.WriteAttributeString("login", cameras[5].Login);
-            //    xmlOut.WriteAttributeString("password", cameras[5].Password);
-            //    xmlOut.WriteAttributeString("cameraType", cameras[5].CameraType.ToString());
-            //    xmlOut.WriteAttributeString("streamType", cameras[5].StreamType.ToString());
-            //    xmlOut.WriteAttributeString("protocolType", cameras[5].ProtocolType.ToString());
-            //    xmlOut.WriteAttributeString("resolution", cameras[5].Resolution);
-            //    xmlOut.WriteAttributeString("quality", cameras[5].Quality);
-            //    xmlOut.WriteAttributeString("frameRate", cameras[5].FrameRate.ToString());
-
-            //    xmlOut.WriteAttributeString("enableDualStream", cameras[5].EnableDualStream.ToString());
-            //    xmlOut.WriteAttributeString("streamType2", cameras[5].StreamType2.ToString());
-
-            //    xmlOut.WriteAttributeString("flipX", cameras[5].FlipX.ToString());
-            //    xmlOut.WriteAttributeString("flipY", cameras[5].FlipY.ToString());
-            //    xmlOut.WriteAttributeString("rotare90", cameras[5].Rotare90.ToString());
-            //    xmlOut.WriteAttributeString("textOverlay", cameras[5].TextOverlay.ToString());
-            //    xmlOut.WriteAttributeString("textOverlayColor", cameras[5].TextOverlayColor.Name);
-            //    xmlOut.WriteAttributeString("textOverlayLocation", ((int)cameras[5].TextOverlayLocation).ToString());
-            //    xmlOut.WriteAttributeString("textOverlaySize", cameras[5].TextOverlaySize.ToString());
-
-            //    xmlOut.WriteAttributeString("displayRate", cameras[5].DisplayRate.ToString());
-
-            //    xmlOut.WriteAttributeString("motionRegions", cameras[5].MotionRegions.ToString());
-            //    xmlOut.WriteAttributeString("displayMotionRegion", cameras[5].DisplayMotionRegion.ToString());
-
-            //    xmlOut.WriteAttributeString("usingDeinterlaceFilter", cameras[5].UsingDeinterlaceFilter.ToString());
-            //    xmlOut.WriteAttributeString("deinterlaceFilterName", cameras[5].DeinterlaceFilterName.ToString());
-            //    xmlOut.WriteAttributeString("usingPlugins", cameras[5].UsingPlugins.ToString());
-            //    xmlOut.WriteAttributeString("description", cameras[5].Description);
-
-            //    xmlOut.WriteEndElement();
-            //    #endregion
-
-            //    #region camera7
-            //    xmlOut.WriteStartElement("camera7");
-            //    xmlOut.WriteAttributeString("id", cameras[6].ID.ToString());
-            //    xmlOut.WriteAttributeString("name", cameras[6].Name);
-            //    xmlOut.WriteAttributeString("videoSource", cameras[6].VideoSource);
-            //    xmlOut.WriteAttributeString("chanel", cameras[6].Chanel.ToString());
-            //    xmlOut.WriteAttributeString("streamIndex", cameras[6].StreamIndex.ToString());
-            //    xmlOut.WriteAttributeString("login", cameras[6].Login);
-            //    xmlOut.WriteAttributeString("password", cameras[6].Password);
-            //    xmlOut.WriteAttributeString("cameraType", cameras[6].CameraType.ToString());
-            //    xmlOut.WriteAttributeString("streamType", cameras[6].StreamType.ToString());
-            //    xmlOut.WriteAttributeString("protocolType", cameras[6].ProtocolType.ToString());
-            //    xmlOut.WriteAttributeString("resolution", cameras[6].Resolution);
-            //    xmlOut.WriteAttributeString("quality", cameras[6].Quality);
-            //    xmlOut.WriteAttributeString("frameRate", cameras[6].FrameRate.ToString());
-
-            //    xmlOut.WriteAttributeString("enableDualStream", cameras[6].EnableDualStream.ToString());
-            //    xmlOut.WriteAttributeString("streamType2", cameras[6].StreamType2.ToString());
-
-            //    xmlOut.WriteAttributeString("flipX", cameras[6].FlipX.ToString());
-            //    xmlOut.WriteAttributeString("flipY", cameras[6].FlipY.ToString());
-            //    xmlOut.WriteAttributeString("rotare90", cameras[6].Rotare90.ToString());
-            //    xmlOut.WriteAttributeString("textOverlay", cameras[6].TextOverlay.ToString());
-            //    xmlOut.WriteAttributeString("textOverlayColor", cameras[6].TextOverlayColor.Name);
-            //    xmlOut.WriteAttributeString("textOverlayLocation", ((int)cameras[6].TextOverlayLocation).ToString());
-            //    xmlOut.WriteAttributeString("textOverlaySize", cameras[6].TextOverlaySize.ToString());
-
-            //    xmlOut.WriteAttributeString("displayRate", cameras[6].DisplayRate.ToString());
-
-            //    xmlOut.WriteAttributeString("motionRegions", cameras[6].MotionRegions.ToString());
-            //    xmlOut.WriteAttributeString("displayMotionRegion", cameras[6].DisplayMotionRegion.ToString());
-
-            //    xmlOut.WriteAttributeString("usingDeinterlaceFilter", cameras[6].UsingDeinterlaceFilter.ToString());
-            //    xmlOut.WriteAttributeString("deinterlaceFilterName", cameras[6].DeinterlaceFilterName.ToString());
-            //    xmlOut.WriteAttributeString("usingPlugins", cameras[6].UsingPlugins.ToString());
-            //    xmlOut.WriteAttributeString("description", cameras[6].Description);
-
-            //    xmlOut.WriteEndElement();
-            //    #endregion
-
-            //    #region camera8
-            //    xmlOut.WriteStartElement("camera8");
-            //    xmlOut.WriteAttributeString("id", cameras[7].ID.ToString());
-            //    xmlOut.WriteAttributeString("name", cameras[7].Name);
-            //    xmlOut.WriteAttributeString("videoSource", cameras[7].VideoSource);
-            //    xmlOut.WriteAttributeString("chanel", cameras[7].Chanel.ToString());
-            //    xmlOut.WriteAttributeString("streamIndex", cameras[7].StreamIndex.ToString());
-            //    xmlOut.WriteAttributeString("login", cameras[7].Login);
-            //    xmlOut.WriteAttributeString("password", cameras[7].Password);
-            //    xmlOut.WriteAttributeString("cameraType", cameras[7].CameraType.ToString());
-            //    xmlOut.WriteAttributeString("streamType", cameras[7].StreamType.ToString());
-            //    xmlOut.WriteAttributeString("protocolType", cameras[7].ProtocolType.ToString());
-            //    xmlOut.WriteAttributeString("resolution", cameras[7].Resolution);
-            //    xmlOut.WriteAttributeString("quality", cameras[7].Quality);
-            //    xmlOut.WriteAttributeString("frameRate", cameras[7].FrameRate.ToString());
-
-            //    xmlOut.WriteAttributeString("enableDualStream", cameras[7].EnableDualStream.ToString());
-            //    xmlOut.WriteAttributeString("streamType2", cameras[7].StreamType2.ToString());
-
-            //    xmlOut.WriteAttributeString("flipX", cameras[7].FlipX.ToString());
-            //    xmlOut.WriteAttributeString("flipY", cameras[7].FlipY.ToString());
-            //    xmlOut.WriteAttributeString("rotare90", cameras[7].Rotare90.ToString());
-            //    xmlOut.WriteAttributeString("textOverlay", cameras[7].TextOverlay.ToString());
-            //    xmlOut.WriteAttributeString("textOverlayColor", cameras[7].TextOverlayColor.Name);
-            //    xmlOut.WriteAttributeString("textOverlayLocation", ((int)cameras[7].TextOverlayLocation).ToString());
-            //    xmlOut.WriteAttributeString("textOverlaySize", cameras[7].TextOverlaySize.ToString());
-
-            //    xmlOut.WriteAttributeString("displayRate", cameras[7].DisplayRate.ToString());
-
-            //    xmlOut.WriteAttributeString("motionRegions", cameras[7].MotionRegions.ToString());
-            //    xmlOut.WriteAttributeString("displayMotionRegion", cameras[7].DisplayMotionRegion.ToString());
-
-            //    xmlOut.WriteAttributeString("usingDeinterlaceFilter", cameras[7].UsingDeinterlaceFilter.ToString());
-            //    xmlOut.WriteAttributeString("deinterlaceFilterName", cameras[7].DeinterlaceFilterName.ToString());
-            //    xmlOut.WriteAttributeString("usingPlugins", cameras[7].UsingPlugins.ToString());
-            //    xmlOut.WriteAttributeString("description", cameras[7].Description);
-
-            //    xmlOut.WriteEndElement();
-            //    #endregion
-
-            //    #region io device1
-            //    xmlOut.WriteStartElement("IODevice1");
-            //    xmlOut.WriteAttributeString("enable", ioDevices[0].Enable.ToString());
-            //    xmlOut.WriteAttributeString("id", ioDevices[0].ID.ToString());
-            //    xmlOut.WriteAttributeString("name", ioDevices[0].Name);
-            //    xmlOut.WriteAttributeString("deviceID", ioDevices[0].DeviceID.ToString());
-            //    xmlOut.WriteAttributeString("deviceType", ioDevices[0].DeviceType.ToString());
-            //    xmlOut.WriteAttributeString("deviceModel", ioDevices[0].DeviceModel.ToString());
-            //    xmlOut.WriteAttributeString("commType", ioDevices[0].CommType.ToString());
-            //    xmlOut.WriteAttributeString("comPort", ioDevices[0].ComPort);
-            //    xmlOut.WriteAttributeString("baudRate", ioDevices[0].BaudRate.ToString());
-            //    xmlOut.WriteAttributeString("ioNormalState", ioDevices[0].NormalState.ToString());
-            //    xmlOut.WriteAttributeString("description", ioDevices[0].Description);
-            //    xmlOut.WriteEndElement();
-            //    #endregion
-
-            //    #region io device2
-            //    xmlOut.WriteStartElement("IODevice2");
-            //    xmlOut.WriteAttributeString("enable", ioDevices[1].Enable.ToString());
-            //    xmlOut.WriteAttributeString("id", ioDevices[1].ID.ToString());
-            //    xmlOut.WriteAttributeString("name", ioDevices[1].Name);
-            //    xmlOut.WriteAttributeString("deviceID", ioDevices[1].DeviceID.ToString());
-            //    xmlOut.WriteAttributeString("deviceType", ioDevices[1].DeviceType.ToString());
-            //    xmlOut.WriteAttributeString("deviceModel", ioDevices[1].DeviceModel.ToString());
-            //    xmlOut.WriteAttributeString("commType", ioDevices[1].CommType.ToString());
-            //    xmlOut.WriteAttributeString("comPort", ioDevices[1].ComPort);
-            //    xmlOut.WriteAttributeString("baudRate", ioDevices[1].BaudRate.ToString());
-            //    xmlOut.WriteAttributeString("ioNormalState", ioDevices[1].NormalState.ToString());
-            //    xmlOut.WriteAttributeString("description", ioDevices[1].Description);
-            //    xmlOut.WriteEndElement();
-            //    #endregion
-
-            //    #region io device3
-            //    xmlOut.WriteStartElement("IODevice3");
-            //    xmlOut.WriteAttributeString("enable", ioDevices[2].Enable.ToString());
-            //    xmlOut.WriteAttributeString("id", ioDevices[2].ID.ToString());
-            //    xmlOut.WriteAttributeString("name", ioDevices[2].Name);
-            //    xmlOut.WriteAttributeString("deviceID", ioDevices[2].DeviceID.ToString());
-            //    xmlOut.WriteAttributeString("deviceType", ioDevices[2].DeviceType.ToString());
-            //    xmlOut.WriteAttributeString("deviceModel", ioDevices[2].DeviceModel.ToString());
-            //    xmlOut.WriteAttributeString("commType", ioDevices[2].CommType.ToString());
-            //    xmlOut.WriteAttributeString("comPort", ioDevices[2].ComPort);
-            //    xmlOut.WriteAttributeString("baudRate", ioDevices[2].BaudRate.ToString());
-            //    xmlOut.WriteAttributeString("ioNormalState", ioDevices[2].NormalState.ToString());
-            //    xmlOut.WriteAttributeString("description", ioDevices[2].Description);
-            //    xmlOut.WriteEndElement();
-            //    #endregion
-
-            //    #region io device4
-            //    xmlOut.WriteStartElement("IODevice4");
-            //    xmlOut.WriteAttributeString("enable", ioDevices[3].Enable.ToString());
-            //    xmlOut.WriteAttributeString("id", ioDevices[3].ID.ToString());
-            //    xmlOut.WriteAttributeString("name", ioDevices[3].Name);
-            //    xmlOut.WriteAttributeString("deviceID", ioDevices[3].DeviceID.ToString());
-            //    xmlOut.WriteAttributeString("deviceType", ioDevices[3].DeviceType.ToString());
-            //    xmlOut.WriteAttributeString("deviceModel", ioDevices[3].DeviceModel.ToString());
-            //    xmlOut.WriteAttributeString("commType", ioDevices[3].CommType.ToString());
-            //    xmlOut.WriteAttributeString("comPort", ioDevices[3].ComPort);
-            //    xmlOut.WriteAttributeString("baudRate", ioDevices[3].BaudRate.ToString());
-            //    xmlOut.WriteAttributeString("ioNormalState", ioDevices[3].NormalState.ToString());
-            //    xmlOut.WriteAttributeString("description", ioDevices[3].Description);
-            //    xmlOut.WriteEndElement();
-            //    #endregion
-
-            //    #region io device5
-            //    xmlOut.WriteStartElement("IODevice5");
-            //    xmlOut.WriteAttributeString("enable", ioDevices[4].Enable.ToString());
-            //    xmlOut.WriteAttributeString("id", ioDevices[4].ID.ToString());
-            //    xmlOut.WriteAttributeString("name", ioDevices[4].Name);
-            //    xmlOut.WriteAttributeString("deviceID", ioDevices[4].DeviceID.ToString());
-            //    xmlOut.WriteAttributeString("deviceType", ioDevices[4].DeviceType.ToString());
-            //    xmlOut.WriteAttributeString("deviceModel", ioDevices[4].DeviceModel.ToString());
-            //    xmlOut.WriteAttributeString("commType", ioDevices[4].CommType.ToString());
-            //    xmlOut.WriteAttributeString("comPort", ioDevices[4].ComPort);
-            //    xmlOut.WriteAttributeString("baudRate", ioDevices[4].BaudRate.ToString());
-            //    xmlOut.WriteAttributeString("ioNormalState", ioDevices[4].NormalState.ToString());
-            //    xmlOut.WriteAttributeString("description", ioDevices[4].Description);
-            //    xmlOut.WriteEndElement();
-            //    #endregion
-
-            //    #region io device6
-            //    xmlOut.WriteStartElement("IODevice6");
-            //    xmlOut.WriteAttributeString("enable", ioDevices[5].Enable.ToString());
-            //    xmlOut.WriteAttributeString("id", ioDevices[5].ID.ToString());
-            //    xmlOut.WriteAttributeString("name", ioDevices[5].Name);
-            //    xmlOut.WriteAttributeString("deviceID", ioDevices[5].DeviceID.ToString());
-            //    xmlOut.WriteAttributeString("deviceType", ioDevices[5].DeviceType.ToString());
-            //    xmlOut.WriteAttributeString("deviceModel", ioDevices[5].DeviceModel.ToString());
-            //    xmlOut.WriteAttributeString("commType", ioDevices[5].CommType.ToString());
-            //    xmlOut.WriteAttributeString("comPort", ioDevices[5].ComPort);
-            //    xmlOut.WriteAttributeString("baudRate", ioDevices[5].BaudRate.ToString());
-            //    xmlOut.WriteAttributeString("ioNormalState", ioDevices[5].NormalState.ToString());
-            //    xmlOut.WriteAttributeString("description", ioDevices[5].Description);
-            //    xmlOut.WriteEndElement();
-            //    #endregion
-
-            //    #region io device7
-            //    xmlOut.WriteStartElement("IODevice7");
-            //    xmlOut.WriteAttributeString("enable", ioDevices[6].Enable.ToString());
-            //    xmlOut.WriteAttributeString("id", ioDevices[6].ID.ToString());
-            //    xmlOut.WriteAttributeString("name", ioDevices[6].Name);
-            //    xmlOut.WriteAttributeString("deviceID", ioDevices[6].DeviceID.ToString());
-            //    xmlOut.WriteAttributeString("deviceType", ioDevices[6].DeviceType.ToString());
-            //    xmlOut.WriteAttributeString("deviceModel", ioDevices[6].DeviceModel.ToString());
-            //    xmlOut.WriteAttributeString("commType", ioDevices[6].CommType.ToString());
-            //    xmlOut.WriteAttributeString("comPort", ioDevices[6].ComPort);
-            //    xmlOut.WriteAttributeString("baudRate", ioDevices[6].BaudRate.ToString());
-            //    xmlOut.WriteAttributeString("ioNormalState", ioDevices[6].NormalState.ToString());
-            //    xmlOut.WriteAttributeString("description", ioDevices[6].Description);
-            //    xmlOut.WriteEndElement();
-            //    #endregion
-
-            //    #region io device8
-            //    xmlOut.WriteStartElement("IODevice8");
-            //    xmlOut.WriteAttributeString("enable", ioDevices[7].Enable.ToString());
-            //    xmlOut.WriteAttributeString("id", ioDevices[7].ID.ToString());
-            //    xmlOut.WriteAttributeString("name", ioDevices[7].Name);
-            //    xmlOut.WriteAttributeString("deviceID", ioDevices[7].DeviceID.ToString());
-            //    xmlOut.WriteAttributeString("deviceType", ioDevices[7].DeviceType.ToString());
-            //    xmlOut.WriteAttributeString("deviceModel", ioDevices[7].DeviceModel.ToString());
-            //    xmlOut.WriteAttributeString("commType", ioDevices[7].CommType.ToString());
-            //    xmlOut.WriteAttributeString("comPort", ioDevices[7].ComPort);
-            //    xmlOut.WriteAttributeString("baudRate", ioDevices[7].BaudRate.ToString());
-            //    xmlOut.WriteAttributeString("ioNormalState", ioDevices[7].NormalState.ToString());
-            //    xmlOut.WriteAttributeString("description", ioDevices[7].Description);
-            //    xmlOut.WriteEndElement();
-            //    #endregion
-
-            //    xmlOut.WriteEndElement();
-
-            //    // close file
-            //    xmlOut.Close();
-            //}
-            //catch (Exception ex)
-            //{
-            //    MessageBox.Show(ex.ToString());
-            //    logger.Error(ex);
-            //}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
         }
         #endregion
 
@@ -1660,7 +1218,6 @@ namespace STM_KhaiThac_AnNinh
                         xmlIn.Read();
 
                 }
-                // catch any exceptions
                 catch (Exception ex)
                 {
                     MessageBox.Show("Error while reading config file: " + ex.ToString());
@@ -2124,11 +1681,6 @@ namespace STM_KhaiThac_AnNinh
                         xmlIn.Read();
 
                     ////giai ma username va password cua Database
-                    //string key = CryptorEngine.key;
-                    //CryptorEngine.key = "@#$Le Hong Thai$#@";
-                    //databaseUserName = CryptorEngine.Decrypt(databaseUserName, true);
-                    //databasePassword = CryptorEngine.Decrypt(databasePassword, true);
-                    //CryptorEngine.key = key;
 
                     // check for enable MARS node
                     if (xmlIn.Name != "IPMayChu")
@@ -2197,10 +1749,8 @@ namespace STM_KhaiThac_AnNinh
                         xmlIn.Read();
 
                 }
-                // catch any exceptions
                 catch (Exception ex)
                 {
-                    //MessageBox.Show("Error while reading database config file: " + ex.ToString());
                     logger.Error(ex.ToString());
                     Application.Restart();
                 }
@@ -2225,10 +1775,6 @@ namespace STM_KhaiThac_AnNinh
 
                 try
                 {
-                    //string abc = CryptorEngine.Encrypt("Admin123456", true);
-                    //Clipboard.SetText(abc);
-                    //MessageBox.Show(abc);
-                    // open file
                     fs = new FileStream(path, FileMode.Open);
                     // create XML reader
                     xmlIn = new XmlTextReader(fs);
@@ -2326,10 +1872,8 @@ namespace STM_KhaiThac_AnNinh
                         xmlIn.Read();
 
                 }
-                // catch any exceptions
                 catch (Exception ex)
                 {
-                    //MessageBox.Show("Error while reading database config file: " + ex.ToString());
                     logger.Error(ex.ToString());
                     Application.Restart();
                 }
@@ -2379,141 +1923,16 @@ namespace STM_KhaiThac_AnNinh
 
             return ret;
         }
-
-        public static void ExecuteCommandSync(object command)
-        {
-            try
-            {
-                // create the ProcessStartInfo using "cmd" as the program to be run,
-                // and "/c " as the parameters.
-                // Incidentally, /c tells cmd that we want it to execute the command that follows,
-                // and then exit.
-                System.Diagnostics.ProcessStartInfo procStartInfo =
-                    new System.Diagnostics.ProcessStartInfo("cmd", "/c " + command);
-
-                // The following commands are needed to redirect the standard output.
-                // This means that it will be redirected to the Process.StandardOutput StreamReader.
-                procStartInfo.RedirectStandardOutput = true;
-                procStartInfo.UseShellExecute = false;
-                // Do not create the black window.
-                procStartInfo.CreateNoWindow = true;
-                // Now we create a process, assign its ProcessStartInfo and start it
-                System.Diagnostics.Process proc = new System.Diagnostics.Process();
-                proc.StartInfo = procStartInfo;
-                proc.Start();
-                // Get the output into a string
-                string result = proc.StandardOutput.ReadToEnd();
-                // Display the command output.
-                Console.WriteLine(result);
-            }
-            catch (Exception objException)
-            {
-                // Log the exception
-                StaticPool.SaveToLogFile("ExecuteCommandSync error: " + objException.ToString());
-            }
-        }
         #endregion
 
         #region RBAC (tbl_users, tbl_roles, tbl_permissions, tbl_role_permissions, tbl_user_roles)
-        // RBAC: Role (tên cũ) = Vai trò (tbl_roles). Mỗi người dùng có đúng 1 vai trò (tbl_user_roles) và
-        // quyền của người dùng = quyền của vai trò (tbl_role_permissions), KHÔNG chỉnh riêng cho từng người dùng.
-        // Các trường quyền kiểu cũ trong User/Role (QuanLyNhanVien = "Xem=True;Them=True;..." ...)
-        // vẫn được giữ để các form không phải đổi; chúng được tính từ mã quyền ở tbl_permissions.
+        // Quyền là mã thật trong tbl_permissions (vd. "employee.view"); quyền đi theo vai trò, không lưu riêng từng người dùng.
 
-
-        // lấy 1 cờ trong chuỗi quyền kiểu cũ, ví dụ Flag("Xem=True;Sua=False", "Xem")
-        static bool Flag(string legacy, string name)
+        /// <summary>Toàn bộ quyền khai báo trong DB (dùng dựng form phân quyền).</summary>
+        public List<PermissionRecord> GetAllPermissions()
         {
-            return legacy != null && legacy.Contains(name + "=True");
+            return Try(() => Repo.Rbac.GetPermissions(), new List<PermissionRecord>());
         }
-
-        static HashSet<string> PermissionCodes(bool quanLyNguoiDung, bool cauHinhHeThong, bool baoCaoLog, bool baoCaoThongKe, bool baoCaoWeb,
-            string quanLyNhanVien, string bcSuKien, string bcAnhThumbnail, string bcDoiChieu)
-        {
-            var s = new HashSet<string>();
-            if (quanLyNguoiDung) s.Add("user.manage");
-            if (cauHinhHeThong) s.Add("system.manage");
-            if (baoCaoLog) s.Add("log_report.view");
-            if (baoCaoThongKe) s.Add("statistic_report.view");
-            if (baoCaoWeb) s.Add("web_report.view");
-            if (Flag(quanLyNhanVien, "Xem")) s.Add("employee.view");
-            if (Flag(quanLyNhanVien, "Them")) s.Add("employee.create");
-            if (Flag(quanLyNhanVien, "Sua")) s.Add("employee.update");
-            if (Flag(quanLyNhanVien, "Xoa")) s.Add("employee.delete");
-            foreach (var r in new[] { new[] { "event_report", bcSuKien }, new[] { "thumbnail_report", bcAnhThumbnail }, new[] { "match_report", bcDoiChieu } })
-            {
-                if (Flag(r[1], "Xem")) s.Add(r[0] + ".view");
-                if (Flag(r[1], "Sua")) s.Add(r[0] + ".update");
-                if (Flag(r[1], "Xoa")) s.Add(r[0] + ".delete");
-            }
-            return s;
-        }
-
-        static string EmployeeString(HashSet<string> p)
-        {
-            return "Xem=" + p.Contains("employee.view") + ";Them=" + p.Contains("employee.create") + ";Sua=" + p.Contains("employee.update") + ";Xoa=" + p.Contains("employee.delete");
-        }
-
-        static string ReportString(HashSet<string> p, string resource)
-        {
-            return "Xem=" + p.Contains(resource + ".view") + ";Sua=" + p.Contains(resource + ".update") + ";Xoa=" + p.Contains(resource + ".delete");
-        }
-
-        static HashSet<string> PermissionCodes(Role n)
-        {
-            return PermissionCodes(n.QuanLyNguoiDung, n.CauHinhHeThong, n.BaoCaoLog, n.BaoCaoThongKe, n.BaoCaoWeb, n.QuanLyNhanVien, n.BCSuKien, n.BCAnhThumbnail, n.BCDoiChieu);
-        }
-
-        static HashSet<string> PermissionCodes(User u)
-        {
-            return PermissionCodes(u.QuanLyNguoiDung, u.CauHinhHeThong, u.BaoCaoLog, u.BaoCaoThongKe, u.BaoCaoWeb, u.QuanLyNhanVien, u.BCSuKien, u.BCAnhThumbnail, u.BCDoiChieu);
-        }
-
-        static HashSet<string> SplitPermissions(string csv)
-        {
-            return new HashSet<string>((csv ?? "").Split(new[] { ',' }, StringSplitOptions.RemoveEmptyEntries));
-        }
-
-        static void ApplyPermissions(Role n, HashSet<string> p)
-        {
-            n.QuanLyNguoiDung = p.Contains("user.manage");
-            n.CauHinhHeThong = p.Contains("system.manage");
-            n.BaoCaoLog = p.Contains("log_report.view");
-            n.BaoCaoThongKe = p.Contains("statistic_report.view");
-            n.BaoCaoWeb = p.Contains("web_report.view");
-            n.QuanLyNhanVien = EmployeeString(p);
-            n.BCSuKien = ReportString(p, "event_report");
-            n.BCAnhThumbnail = ReportString(p, "thumbnail_report");
-            n.BCDoiChieu = ReportString(p, "match_report");
-        }
-
-        static void ApplyPermissions(User u, HashSet<string> p)
-        {
-            u.QuanLyNguoiDung = p.Contains("user.manage");
-            u.CauHinhHeThong = p.Contains("system.manage");
-            u.BaoCaoLog = p.Contains("log_report.view");
-            u.BaoCaoThongKe = p.Contains("statistic_report.view");
-            u.BaoCaoWeb = p.Contains("web_report.view");
-            u.QuanLyNhanVien = EmployeeString(p);
-            u.BCSuKien = ReportString(p, "event_report");
-            u.BCAnhThumbnail = ReportString(p, "thumbnail_report");
-            u.BCDoiChieu = ReportString(p, "match_report");
-        }
-
-        // ghi lại toàn bộ quyền của 1 vai trò
-
-
-        // Ô "Xem" là điều kiện của Thêm/Sửa/Xóa: tick Thêm/Sửa/Xóa thì tự tick Xem; bỏ tick Xem thì bỏ các ô còn lại cùng hàng.
-        public static void LinkViewCheckbox(CheckBox xem, params CheckBox[] others)
-        {
-            foreach (CheckBox o in others)
-            {
-                CheckBox c = o;
-                c.CheckedChanged += (s, e) => { if (c.Checked && !xem.Checked) xem.Checked = true; };
-            }
-            xem.CheckedChanged += (s, e) => { if (!xem.Checked) foreach (CheckBox o in others) o.Checked = false; };
-        }
-
 
         #endregion
 
@@ -2531,7 +1950,8 @@ namespace STM_KhaiThac_AnNinh
                     role.ID = r.Id;
                     role.RoleName = r.Name;
                     role.GhiChu = r.Description ?? "";
-                    ApplyPermissions(role, r.Permissions);
+                    role.IsSystem = r.IsSystem;
+                    role.Permissions = new HashSet<string>(r.Permissions);
 
                     roles.Add(role);
                     nextRoleId = role.ID + 1;
@@ -2585,7 +2005,7 @@ namespace STM_KhaiThac_AnNinh
         {
             try
             {
-                int newId = Repo.Rbac.AddRole(role.RoleName, role.GhiChu, PermissionCodes(role));
+                int newId = Repo.Rbac.AddRole(role.RoleName, role.GhiChu, role.Permissions);
                 if (newId > 0)
                 {
                     role.ID = newId;
@@ -2609,9 +2029,14 @@ namespace STM_KhaiThac_AnNinh
         public bool EditRole(Role role, Role roleNew)
         {
             // tên/ghi chú lấy từ roleNew, quyền lấy từ role (giữ đúng ngữ nghĩa cũ)
-            if (Try(() => { Repo.Rbac.UpdateRole(role.ID, roleNew.RoleName, roleNew.GhiChu, PermissionCodes(role)); return true; }))
+            if (Try(() => { Repo.Rbac.UpdateRole(role.ID, roleNew.RoleName, roleNew.GhiChu, roleNew.Permissions); return true; }))
             {
                 role = roleNew;
+                // quyền đi theo vai trò: cập nhật quyền đang giữ trong bộ nhớ của mọi người dùng thuộc vai trò này
+                foreach (User u in users)
+                    if (u.RoleId == role.ID) u.Permissions = new HashSet<string>(role.Permissions);
+                if (currentUser != null && currentUser.RoleId == role.ID)
+                    currentUser.Permissions = new HashSet<string>(role.Permissions);
                 string mota = "Sửa vai trò " + role.RoleName;
                 MainForm.configs.GhiLog(mota);
 
@@ -2680,7 +2105,7 @@ namespace STM_KhaiThac_AnNinh
                     user.Password = CryptorEngine.Decrypt(r.PasswordHash, true);
                     user.RoleId = r.RoleId;
                     user.Description = r.Description ?? "";
-                    ApplyPermissions(user, r.Permissions);
+                    user.Permissions = new HashSet<string>(r.Permissions);
 
                     users.Add(user);
                     nextUserID = user.ID + 1;
@@ -2745,7 +2170,7 @@ namespace STM_KhaiThac_AnNinh
         void SyncUserPermissions(User user)
         {
             Role nhom = roles.GetRoleById(user.RoleId);
-            if (nhom != null) ApplyPermissions(user, PermissionCodes(nhom));
+            user.Permissions = nhom != null ? new HashSet<string>(nhom.Permissions) : new HashSet<string>();
         }
 
         UserRecord ToUserRecord(User u)
@@ -2880,7 +2305,6 @@ namespace STM_KhaiThac_AnNinh
                                 if (jsonAnhXeThang.anhChinh)
                                 {
                                     nhanVien.FileAnhKhuonMatChinh = jsonAnhXeThang.fileAnh;
-                                    //break;
                                 }
                             }
                         }
@@ -2988,7 +2412,6 @@ namespace STM_KhaiThac_AnNinh
         {
             try
             {
-                //string diaChi = "http://" + Configuration.IPMayChu + ":5500/api/";
                 string diaChi = "http://" + apiFaceIP + ":" + apiFacePort.ToString();
                 var client = new RestSharp.RestClient(diaChi);
 
@@ -3010,7 +2433,6 @@ namespace STM_KhaiThac_AnNinh
 
                 if (response.StatusCode == System.Net.HttpStatusCode.OK && response.Content == "ok")
                 {
-                    //MessageBox.Show(response.Content);
                     return true;
                 }
                 else
@@ -3030,7 +2452,6 @@ namespace STM_KhaiThac_AnNinh
         {
             try
             {
-                //string diaChi = "http://" + Configuration.IPMayChu + ":5500/api/";
                 string diaChi = "http://" + apiFaceIP + ":" + apiFacePort.ToString();
 
                 var client = new RestSharp.RestClient(diaChi);
@@ -3043,7 +2464,6 @@ namespace STM_KhaiThac_AnNinh
                 };
 
                 ObjectRequestRegAIFace ttRequet = new ObjectRequestRegAIFace();
-                //ttRequet.reg_img_path = fileanh;
                 ttRequet.face_id = iddoituong;
                 ttRequet.face_name = "";
                 ttRequet.reg_mode = 2;
@@ -3074,7 +2494,6 @@ namespace STM_KhaiThac_AnNinh
         {
             try
             {
-                //string diaChi = "http://" + Configuration.IPMayChu + ":5500/api/";
                 string diaChi = "http://" + apiFaceIP + ":" + apiFacePort.ToString();
                 var client = new RestSharp.RestClient(diaChi);
 
@@ -3086,9 +2505,6 @@ namespace STM_KhaiThac_AnNinh
                 };
 
                 ObjectRequestRegAIFace ttRequet = new ObjectRequestRegAIFace();
-                //ttRequet.reg_img_path = fileanh;
-                //ttRequet.face_id = iddoituong;
-                //ttRequet.face_name = "";
                 ttRequet.reg_mode = 3;
 
                 request.AddJsonBody(ttRequet);
@@ -3484,49 +2900,42 @@ namespace STM_KhaiThac_AnNinh
                         {
                             #region lịch Active
                             #region lịch thứ 2
-                            //string thu2SQL = dtr["monday_schedule"].ToString();
                             if (thu2SQL != "" && thu2SQL.Contains("[") && thu2SQL.Contains("]"))
                             {
                                 listLichThu2 = JsonConvert.DeserializeObject<List<JsonLichMoCua>>(thu2SQL);
                             }
                             #endregion
                             #region lịch thứ 3
-                            //string thu3SQL = dtr["tuesday_schedule"].ToString();
                             if (thu3SQL != "" && thu3SQL.Contains("[") && thu3SQL.Contains("]"))
                             {
                                 listLichThu3 = JsonConvert.DeserializeObject<List<JsonLichMoCua>>(thu3SQL);
                             }
                             #endregion
                             #region lịch thứ 4
-                            //string thu4SQL = dtr["wednesday_schedule"].ToString();
                             if (thu4SQL != "" && thu4SQL.Contains("[") && thu4SQL.Contains("]"))
                             {
                                 listLichThu4 = JsonConvert.DeserializeObject<List<JsonLichMoCua>>(thu4SQL);
                             }
                             #endregion
                             #region lịch thứ 5
-                            //string thu5SQL = dtr["thursday_schedule"].ToString();
                             if (thu5SQL != "" && thu5SQL.Contains("[") && thu5SQL.Contains("]"))
                             {
                                 listLichThu5 = JsonConvert.DeserializeObject<List<JsonLichMoCua>>(thu5SQL);
                             }
                             #endregion
                             #region lịch thứ 6
-                            //string thu6SQL = dtr["friday_schedule"].ToString();
                             if (thu6SQL != "" && thu6SQL.Contains("[") && thu6SQL.Contains("]"))
                             {
                                 listLichThu6 = JsonConvert.DeserializeObject<List<JsonLichMoCua>>(thu6SQL);
                             }
                             #endregion
                             #region lịch thứ 7
-                            //string thu7SQL = dtr["saturday_schedule"].ToString();
                             if (thu7SQL != "" && thu7SQL.Contains("[") && thu7SQL.Contains("]"))
                             {
                                 listLichThu7 = JsonConvert.DeserializeObject<List<JsonLichMoCua>>(thu7SQL);
                             }
                             #endregion
                             #region lịch chủ nhật
-                            //string chuNhatSQL = dtr["sunday_schedule"].ToString();
                             if (chuNhatSQL != "" && chuNhatSQL.Contains("[") && chuNhatSQL.Contains("]"))
                             {
                                 listLichCN = JsonConvert.DeserializeObject<List<JsonLichMoCua>>(chuNhatSQL);
@@ -3541,7 +2950,6 @@ namespace STM_KhaiThac_AnNinh
             }
             catch (Exception ex)
             {
-                //MessageBox.Show(ex.ToString());
                 logger.Error(ex.ToString());
             }
         }
@@ -3634,7 +3042,6 @@ namespace STM_KhaiThac_AnNinh
             }
             catch (Exception ex)
             {
-                //MessageBox.Show("Error while loading and diplay table User: " + ex.Message, "Message", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 logger.Error("Error while loading and diplay table User: " + ex.Message);
             }
         }
@@ -3833,7 +3240,6 @@ namespace STM_KhaiThac_AnNinh
             }
             catch (Exception ex)
             {
-                //MessageBox.Show("Error while loading and diplay table User: " + ex.Message, "Message", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 logger.Error("Error while loading and diplay table User: " + ex.Message);
                 return false;
             }
@@ -3976,19 +3382,6 @@ namespace STM_KhaiThac_AnNinh
         {
             try
             {
-                //lock (img)
-                //{
-                //    if (img != null && cropArea != Rectangle.Empty)
-                //    {
-                //        Bitmap bmp = new Bitmap(img);
-                //        Bitmap bmpCrop = bmp.Clone(cropArea, img.PixelFormat);
-                //        //Bitmap bmpCrop = ;
-                //        if (bmpCrop != null)
-                //            return bmpCrop;
-                //        else return img;
-                //    }
-                //    else return img;
-                //}
                 Bitmap bmpCrop = null;
                 if (img != null && cropArea != Rectangle.Empty)
                 {
@@ -4023,12 +3416,8 @@ namespace STM_KhaiThac_AnNinh
                 if (path != "" && path.Length > 13)
                 {
                     string path2 = path.Substring(13);
-                    //string path2 = path.Substring(15);
 
-                    //if (char.IsDigit(path1[0]))
-                    //    path2 = path1;
 
-                    //string path2 = path.Replace("\\DuLieuAnh\\", ":85/");
                     path2 = "http://" + ipMayXuLy + ":85/" + path2;
                     return path2;
                 }
@@ -4067,30 +3456,9 @@ namespace STM_KhaiThac_AnNinh
         public bool DoesImageExistRemotely(string uriToImage)
         {
             return true;
-            //HttpWebRequest request = (HttpWebRequest)WebRequest.Create(uriToImage);
 
-            //request.Method = "HEAD";
 
-            //try
-            //{
-            //    using (HttpWebResponse response = (HttpWebResponse)request.GetResponse())
-            //    {
 
-            //        if (response.StatusCode == HttpStatusCode.OK)
-            //        {
-            //            return true;
-            //        }
-            //        else
-            //        {
-            //            return false;
-            //        }
-            //    }
-            //}
-            //catch (WebException) { return false; }
-            //catch
-            //{
-            //    return false;
-            //}
         }
 
         public void LoadAnhTuanTu(string imgURL, PictureBox pic)
@@ -4103,31 +3471,19 @@ namespace STM_KhaiThac_AnNinh
                 {
                     if (isMayNoiBoCATP && imgURL.Contains(ipMayThuDuc))
                     {
-                        //http://192.168.0.19:85/2024_Thang_07\04_07_2024\Cam3\134451_777_Cam3_View100ID_0_0_1BBAI.jpg
-                        //public string ipMayCATP = "172.16.100.129";
-                        //public string ipMayThuDuc = "172.16.120.7";
                         string path = @"D:\DuLieuAnh\" + imgURL.Substring(11 + ipMayThuDuc.Length);
-                        //MessageBox.Show(path);
                         string ipMayXuLy = ipMayThuDuc;
                         string path2 = path;
-                        //Bitmap bmp = null;
-                        //path = "D:\DuLieuAnhKM\2022_Thang_07\13_07_2022\Cam5\214441_889_Cam5BBAI.jpg0.jpg";
-                        //path = "D:\DuLieuAnh\2022_Thang_07\13_07_2022\Cam5\214441_889_Cam5BBAI.jpg0.jpg";
                         if (ipMayXuLy != "" && ipMayXuLy != "127.0.0.1")
                         {
-                            //string path1 = path.Substring(13);
                             path2 = path.Substring(13);
 
-                            //if (char.IsDigit(path1[0]) || path.Contains("BienSoVideo"))
-                            //    path2 = path1;
 
 
-                            //string path2 = path.Replace("\\DuLieuAnh\\", ":85/");
                             path2 = "http://" + ipMayXuLy + ":85/" + path2;
                         }
 
                         string diaChi = "http://" + MainForm.configs.ipMayCATP + ":5500";
-                        //string diaChi = "http://127.0.0.1:5500";
 
 
                         var client = new RestSharp.RestClient(diaChi);
@@ -4139,12 +3495,8 @@ namespace STM_KhaiThac_AnNinh
                             Method = RestSharp.Method.POST
                         };
 
-                        //request.AddHeader("Content-Type", "application/json; charset=utf-8");
-                        //request.RequestFormat = DataFormat.Json;
 
                         TaiAnhMayThuDucObject ttRequet = new TaiAnhMayThuDucObject();
-                        //ttRequet.input_img_path = currentFileAnh_AI;
-                        //ttRequet.input_img_path = Convert.ToBase64String(File.ReadAllBytes(currentFileAnh_AI));
                         ttRequet.fileAnhLocal = path;
                         ttRequet.tenThuMucAnh = System.IO.Path.GetDirectoryName(path);
                         ttRequet.linkAnhHttp = path2;
@@ -4152,8 +3504,6 @@ namespace STM_KhaiThac_AnNinh
                         request.AddJsonBody(ttRequet);
 
                         var response = client.Execute(request);
-                        //Configuration.logger.Information(response.Content);
-                        //MessageBox.Show(response.Content);
                         if (response.StatusCode == System.Net.HttpStatusCode.OK)
                         {
                             if (response.Content == "ok")
@@ -4170,13 +3520,11 @@ namespace STM_KhaiThac_AnNinh
                     {
                         if (!useLoaddAsync)
                         {
-                            //Configuration.logger.Information("loadanh1: " + imgURL);
                             pic.Load(imgURL);
                         }
                         else
                         {
                             pic.WaitOnLoad = false;
-                            //Configuration.logger.Information("loadanh2: " + imgURL);
                             pic.LoadAsync(imgURL);
                         }
                     }
@@ -4227,34 +3575,17 @@ namespace STM_KhaiThac_AnNinh
         {
             try
             {
-                //MessageBox.Show(imgURL + " " + ipMayXuLy + "=" + IPMayChu);
                 if (ipMayXuLy == IPMayChu)
                 {
                     string path = imgURL;
                     string path2 = path;
-                    //Bitmap bmp = null;
-                    //path = "D:\DuLieuAnhKM\2022_Thang_07\13_07_2022\Cam5\214441_889_Cam5BBAI.jpg0.jpg";
-                    //path = "D:\DuLieuAnh\2022_Thang_07\13_07_2022\Cam5\214441_889_Cam5BBAI.jpg0.jpg";
                     if (ipMayXuLy != "" && ipMayXuLy != "127.0.0.1")
                     {
-                        //string path1 = path.Substring(13);
                         path2 = path.Substring(13);
 
-                        //if (char.IsDigit(path1[0]) || path.Contains("BienSoVideo"))
-                        //    path2 = path1;
 
 
-                        //string path2 = path.Replace("\\DuLieuAnh\\", ":85/");
                         path2 = "http://" + ipMayXuLy + ":85/" + path2;
-                        //MessageBox.Show(path2);
-                        //pic.LoadAsync(path2);
-                        //MessageBox.Show(path2);
-                        //if (isHienAnhAsyn)
-                        //{
-                        //    pic.LoadAsync(path2);
-                        //}
-                        //else
-                        //{
                         pic.WaitOnLoad = false;
                         LoadAnhNen(pic, path2);
                     }
@@ -4282,9 +3613,6 @@ namespace STM_KhaiThac_AnNinh
                 {
                     if (path != "" && path.Length > 15)
                     {
-                        //Bitmap bmp = null;
-                        //path = "D:\DuLieuAnhKM\2022_Thang_07\13_07_2022\Cam5\214441_889_Cam5BBAI.jpg0.jpg";
-                        //path = "D:\DuLieuAnh\2022_Thang_07\13_07_2022\Cam5\214441_889_Cam5BBAI.jpg0.jpg";
 
                         string path1 = path.Substring(13);
                         string path2 = path.Substring(15);
@@ -4293,7 +3621,6 @@ namespace STM_KhaiThac_AnNinh
                             path2 = path1;
 
 
-                        //string path2 = path.Replace("\\DuLieuAnh\\", ":85/");
                         path2 = "http://" + ipMayXuLy + ":85/" + path2;
 
                         Configuration.logger.Information(path2);
@@ -4345,19 +3672,13 @@ namespace STM_KhaiThac_AnNinh
                     ////path = "D:\DuLieuAnhKM\2022_Thang_07\13_07_2022\Cam5\214441_889_Cam5BBAI.jpg0.jpg";
                     ////path = "D:\DuLieuAnh\2022_Thang_07\13_07_2022\Cam5\214441_889_Cam5BBAI.jpg0.jpg";
 
-                    //string path1 = path.Substring(13);
-                    //string path2 = path.Substring(15);
 
-                    //if (char.IsDigit(path1[0]))
-                    //    path2 = path1;
 
                     ////string path2 = path.Replace("\\DuLieuAnh\\", ":85/");
-                    //path2 = "http://" + ipMayXuLy + ":85/" + path2;
                     ////pic.LoadAsync(path2);
                     ////MessageBox.Show(path2);
                     ////pic.Load(path2);
                     ////MessageBox.Show(path2);
-                    //bmp = DownloadImage(path2, "", "");
 
                     ////SetImagePictureBox(pic, bmp);
 
@@ -4376,31 +3697,16 @@ namespace STM_KhaiThac_AnNinh
             try
             {
                 File.Copy(url, path);
-                //string path1 = url.Substring(13);
-                //string path2 = url.Substring(15);
 
-                //if (char.IsDigit(path1[0]))
-                //    path2 = path1;
 
                 ////string path2 = path.Replace("\\DuLieuAnh\\", ":85/");
-                //path2 = "http://" + ipMayXuLy + ":85/" + path2;
 
-                //WebRequest req = WebRequest.Create(path2);
-                //req.Credentials = new System.Net.NetworkCredential("", "");
-                //WebResponse response = req.GetResponse();
-                //Stream stream = response.GetResponseStream();
-                //using (FileStream outputFileStream = new FileStream(path, FileMode.Create))
-                //{
-                //    stream.CopyTo(outputFileStream);
-                //}
 
             }
             catch (Exception ex)
             {
-                //MessageBox.Show(ex.ToString());
                 logger.Error(ex.ToString());
             }
-            //return null;
         }
         public async Task DownloadFileAsync(string path, string ipMayXuLy)
         {
@@ -4411,16 +3717,10 @@ namespace STM_KhaiThac_AnNinh
                     {
                         //D:\DuLieuAnh\2023_Thang_03\13_03_2023\Cam4\044053_000_Cam4_50_1BBAIBS1.jpg
                         string url = path;
-                        //string path1 = url.Substring(13);
                         string path2 = url.Substring(13);
 
-                        //if (char.IsDigit(path1[0]))
-                        //    path2 = path1;
 
-                        //string path2 = path.Replace("\\DuLieuAnh\\", ":85/");
                         path2 = "http://" + ipMayXuLy + ":85/" + path2;
-                        //Configuration.logger.Information(path2);
-                        //Configuration.logger.Information(path);
 
                         WebRequest req = WebRequest.Create(path2);
                         req.Credentials = new System.Net.NetworkCredential("", "");
@@ -4436,8 +3736,6 @@ namespace STM_KhaiThac_AnNinh
                 catch (Exception ex)
                 {
                     Configuration.logger.Error(ex.ToString());
-                    //MessageBox.Show(ex.ToString());
-                    //logger.Error(ex.ToString());
                 }
             };
             Task task = new Task(myaction);
@@ -4453,15 +3751,7 @@ namespace STM_KhaiThac_AnNinh
                 if (path != "" && File.Exists(path))
                 {
                     dacDiemKM = File.ReadAllBytes(path);
-                    //D:\DuLieuAnh\2018_Thang_02\27_02_2018\115829_996_Oto_LanSPM.Lane.jpg
-                    //string path2 = path.Substring(3);
-                    //int index = path2.IndexOf(@"\");
-                    //path = path2.Substring(index + 1);
                     ////MessageBox.Show(vehicleImagePath);
-                    //if (MainForm.configs.sftp.Exists(path))
-                    //{
-                    //   dacDiemKM = MainForm.configs.sftp.ReadAllBytes(path);
-                    //}
                 }
             }
             catch (Exception ex)
@@ -4530,13 +3820,11 @@ namespace STM_KhaiThac_AnNinh
         {
             try
             {
-                //DriveInfo di = new DriveInfo("D");
                 DriveInfo di = new DriveInfo(tenOCung);
 
                 if (di.IsReady)
                 {
                     freespace = di.TotalFreeSpace / 1024.00 / 1024.00 / 1024.00; //don vi Gb
-                    //lblTotalFreeSize.Text = freespace.ToString();
                     return true;
                 }
                 else
@@ -4550,13 +3838,11 @@ namespace STM_KhaiThac_AnNinh
         {
             try
             {
-                //DriveInfo di = new DriveInfo("D");
                 DriveInfo di = new DriveInfo(tenOCung);
 
                 if (di.IsReady)
                 {
                     fullspace = di.TotalSize / 1024.00 / 1024.00 / 1024.00; //don vi Gb
-                    //lblTotalFreeSize.Text = freespace.ToString();
                     return true;
                 }
                 else
@@ -4584,8 +3870,6 @@ namespace STM_KhaiThac_AnNinh
                     rijndaelManaged.BlockSize = 128;
                     rijndaelManaged.KeySize = 256;
 
-                    //key = File.ReadAllBytes("key");
-                    //iv = File.ReadAllBytes("iv");
 
                     var encryptor = rijndaelManaged.CreateEncryptor(key, iv);
                     var msEncrypt = new MemoryStream();
@@ -4792,7 +4076,6 @@ namespace STM_KhaiThac_AnNinh
             //dispose of our Graphics object
             gfx.Dispose();
 
-            //return the image
             return bmp;
         }
 
@@ -4814,8 +4097,6 @@ namespace STM_KhaiThac_AnNinh
                     rijndaelManaged.BlockSize = 128;
                     rijndaelManaged.KeySize = 256;
 
-                    //key = File.ReadAllBytes("key");
-                    //iv = File.ReadAllBytes("iv");
 
                     var encryptor = rijndaelManaged.CreateEncryptor(key, iv);
                     var msEncrypt = new MemoryStream();
@@ -4900,14 +4181,7 @@ namespace STM_KhaiThac_AnNinh
                     deltatime = 0;
 
                 logger.Information(deltatime + " " + fileVideo);
-                //string vlcLink = @"C:\Program Files (x86)\VideoLAN\VLC\vlc.exe";
-                //System.Diagnostics.Process proc = new System.Diagnostics.Process();
-                //proc.StartInfo.WorkingDirectory = Path.GetDirectoryName(vlcFile);
-                //proc.StartInfo.FileName = configs.duongDanPM5; ;
-                //proc.Start();
 
-                //int deltatime = 100;//giay
-                //string fileVideo = @"D:\Projects\STM_AI_AnNinh_ThanhBinh\STM_KhaiThac_AnNinh\FaceRecognition\bin\x64\Release\abc.mp4";
                 Process process = new Process();
                 ProcessStartInfo startInfo = new ProcessStartInfo();
                 startInfo.WindowStyle = ProcessWindowStyle.Hidden;
@@ -4995,7 +4269,6 @@ namespace STM_KhaiThac_AnNinh
                 string sData = IDCamera.ToString();
 
                 request.AddParameter("text/xml", sData, ParameterType.RequestBody); ;
-                // request.Timeout = 10000;
                 var response = client.Execute(request);
                 if (response.StatusCode == System.Net.HttpStatusCode.OK)
                 {
@@ -5078,7 +4351,6 @@ namespace STM_KhaiThac_AnNinh
                             listBienSosBCCapNhat.Enqueue(data);
                         }
                     }
-                    //else if (topic == "DanhNhau" || topic == "DamDong" || topic == "VuKhi" || topic == "Nga" || topic == "KhoiChay" || topic == "CamChe" || topic == "TaiNan" || topic == "VungCam")
                     else if (topic == "STM_AnNinh/AnNinh")
                     {
                         if (isAnNinhBCCapNhat)
@@ -5091,39 +4363,7 @@ namespace STM_KhaiThac_AnNinh
                     }
                 }
 
-                //if (isDangChayBaoCaoCapNhatBanDoSo)
-                //{
-                //    if (topic == "KhuonMatCanhBao")
-                //    {
-                //        if (isKhuonMatBCCapNhatBanDoSo)
-                //            listKhuonMatsBCCapNhatBanDoSo.Enqueue(data);
-                //    }
-                //    else if (topic == "BienSoCanhBao")
-                //    {
-                //        if (isBienSoBCCapNhatBanDoSo)
-                //        {
-                //            listBienSosBCCapNhatBanDoSo.Enqueue(data);
-                //        }
-                //    }
-                //    //else if (topic == "DanhNhau" || topic == "DamDong" || topic == "VuKhi" || topic == "Nga" || topic == "KhoiChay" || topic == "CamChe" || topic == "TaiNan" || topic == "VungCam")
-                //    else
-                //    {
-                //        if (isAnNinhBCCapNhatBanDoSo)
-                //            listAnNinhsBCCapNhatBanDoSo.Enqueue(data);
-                //    }
-                //}
 
-                //if (isDangChayBaoCaoBieuDo)
-                //{
-                //    if (topic == "CountBienSoTucThoi")
-                //    {
-                //        Int64.TryParse(data, out CountBienSoTucThoi);
-                //    }
-                //    else if (topic == "CountLuuLuongTucThoiTatCa")
-                //    {
-                //        listLuuLuongTucThois = JsonConvert.DeserializeObject<List<ObjectResponseLuuLuongSearch>>(data);
-                //    }
-                //}
             }
             catch (Exception ex)
             {
@@ -5132,11 +4372,8 @@ namespace STM_KhaiThac_AnNinh
         }
         #endregion
 
-        //public string ipMayCATP = "172.16.100.129";
         ////public string ipMayCATP = "192.168.0.19";
-        //public string ipMayThuDuc = "172.16.120.7";
         public string ipMayCATP = "127.0.0.1";
-        //public string ipMayCATP = "192.168.0.19";
         public string ipMayThuDuc = "127.0.0.1";
         public async Task hienAnh(string path, PictureBox pic, string ipMayXuLy = "127.0.0.1")
         {
@@ -5148,19 +4385,12 @@ namespace STM_KhaiThac_AnNinh
                         if (isMayNoiBoCATP && ipMayXuLy != ipMayThuDuc)
                         {
                             string path2 = path;
-                            //Bitmap bmp = null;
-                            //path = "D:\DuLieuAnhKM\2022_Thang_07\13_07_2022\Cam5\214441_889_Cam5BBAI.jpg0.jpg";
-                            //path = "D:\DuLieuAnh\2022_Thang_07\13_07_2022\Cam5\214441_889_Cam5BBAI.jpg0.jpg";
                             if (ipMayXuLy != "" && ipMayXuLy != "127.0.0.1")
                             {
-                                //string path1 = path.Substring(13);
                                 path2 = path.Substring(13);
 
-                                //if (char.IsDigit(path1[0]) || path.Contains("BienSoVideo"))
-                                //    path2 = path1;
 
 
-                                //string path2 = path.Replace("\\DuLieuAnh\\", ":85/");
                                 path2 = "http://" + ipMayXuLy + ":85/" + path2;
                             }
 
@@ -5175,17 +4405,12 @@ namespace STM_KhaiThac_AnNinh
                             };
 
                             TaiAnhMayThuDucObject ttRequet = new TaiAnhMayThuDucObject();
-                            //ttRequet.input_img_path = currentFileAnh_AI;
-                            //ttRequet.input_img_path = Convert.ToBase64String(File.ReadAllBytes(currentFileAnh_AI));
                             ttRequet.fileAnhLocal = path;
                             ttRequet.tenThuMucAnh = System.IO.Path.GetDirectoryName(path);
                             ttRequet.linkAnhHttp = path2;
-                            //Configuration.logger.Information(JsonConvert.SerializeObject(ttRequet, Newtonsoft.Json.Formatting.Indented));
                             request.AddJsonBody(ttRequet);
 
                             var response = client.Execute(request);
-                            //Configuration.logger.Information(response.Content);
-                            //MessageBox.Show(response.Content);
                             if (response.StatusCode == System.Net.HttpStatusCode.OK)
                             {                           
                                 if (response.Content == "ok")
@@ -5201,40 +4426,20 @@ namespace STM_KhaiThac_AnNinh
                         else
                         {                
                             string path2 = path;
-                            //Bitmap bmp = null;
-                            //path = "D:\DuLieuAnhKM\2022_Thang_07\13_07_2022\Cam5\214441_889_Cam5BBAI.jpg0.jpg";
-                            //path = "D:\DuLieuAnh\2022_Thang_07\13_07_2022\Cam5\214441_889_Cam5BBAI.jpg0.jpg";
                             if (ipMayXuLy != "" && ipMayXuLy != "127.0.0.1")
                             {
-                                //string path1 = path.Substring(13);
                                 path2 = path.Substring(13);
 
-                                //if (char.IsDigit(path1[0]) || path.Contains("BienSoVideo"))
-                                //    path2 = path1;
 
 
-                                //string path2 = path.Replace("\\DuLieuAnh\\", ":85/");
                                 path2 = "http://" + ipMayXuLy + ":85/" + path2;
-                                //pic.LoadAsync(path2);
-                                //MessageBox.Show(path2);
-                                //if (isHienAnhAsyn)
-                                //{
-                                //    pic.LoadAsync(path2);
-                                //}
-                                //else
-                                //{
                                 Configuration.logger.Information(path2);
                                 pic.Load(path2);
                             }
                             else
                                 pic.Load(path2);
-                            //}
-                            //MessageBox.Show(path2);
-                            //bmp = DownloadImage(path2, "", "");
 
-                            //SetImagePictureBox(pic, bmp);
 
-                            //pic.Load(path);
                         }
                     }
                     else

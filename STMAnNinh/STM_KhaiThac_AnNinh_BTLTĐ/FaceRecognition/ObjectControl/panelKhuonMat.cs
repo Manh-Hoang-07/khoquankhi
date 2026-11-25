@@ -20,12 +20,6 @@ namespace STM_KhaiThac_AnNinh
 
         public Bitmap FaceImage
         {
-            //get
-            //{
-            //    if (pictureBoxFaceImage.Image != null)
-            //        return (Bitmap)pictureBoxFaceImage.Image;
-            //    return null;
-            //}
             set
             {
                 MainForm.configs.SetControlPropertyValue(pictureBoxFaceImage, "Image", value);
@@ -34,24 +28,14 @@ namespace STM_KhaiThac_AnNinh
         public string ipMayXuLy = "";
         public string FileAnhKM
         {
-            //get
-            //{
-            //    if (pictureBoxFaceImage.Image != null)
-            //        return (Bitmap)pictureBoxFaceImage.Image;
-            //    return null;
-            //}
             set
             {
                 if (ipMayXuLy != "" && ipMayXuLy != "127.0.0.1")
                 {
                     string path = value;
                     string path2 = path.Substring(13);
-                    //string path2 = path.Substring(15);
 
-                    //if (char.IsDigit(path1[0]))
-                    //    path2 = path1;
 
-                    //string path2 = path.Replace("\\DuLieuAnh\\", ":85/");
                     path2 = "http://" + ipMayXuLy + ":85/" + path2;
                     pictureBoxFaceImage.LoadAsync(path2);
                 }
@@ -61,23 +45,6 @@ namespace STM_KhaiThac_AnNinh
         }
         private void kichDupChuot(object sender, EventArgs e)
         {
-            //if (IDEvent > -1 && pictureBoxFaceImage.Image != null)
-            //{
-            //    if (isDoiChieuOK)
-            //    {
-            //        ThongTinDoiTuongGiong frm = new ThongTinDoiTuongGiong();
-            //        frm.IDEvent = IDEvent;
-            //        frm.dtEvent = faceDateTime;
-            //        frm.ShowDialog();
-            //    }
-            //    else
-            //    {
-            //        ThongTinDoiTuongKhac frm = new ThongTinDoiTuongKhac();
-            //        frm.IDEvent = IDEvent;
-            //        frm.dtEvent = faceDateTime;
-            //        frm.ShowDialog();
-            //    }
-            //}
         }
     }
 }

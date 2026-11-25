@@ -70,7 +70,6 @@ namespace STM_KhaiThac_AnNinh
             }
             if (dataGridView1.RowCount > 0)
                 dataGridView1.CurrentCell = dataGridView1[0, dataGridView1.RowCount - 1];
-            //btnEdit.Enabled = btnDelete.Enabled = (dataGridView1.RowCount > 0);
         }
 
         private void btnAdd_Click(object sender, EventArgs e)

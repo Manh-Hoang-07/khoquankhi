@@ -94,7 +94,6 @@ namespace DatabaseConfig
 
             SaveDatabaseConfigFile();
 
-            //MessageBox.Show("Đã lưu thiết lập Cơ sở dữ liệu!", "Thông báo");
             this.Close();
         }
 
@@ -228,11 +227,6 @@ namespace DatabaseConfig
                         xmlIn.Read();
 
                     ////giai ma username va password cua Database
-                    //string key = CryptorEngine.key;
-                    //CryptorEngine.key = "@#$Le Hong Thai$#@";
-                    //databaseUserName = CryptorEngine.Decrypt(databaseUserName, true);
-                    //databasePassword = CryptorEngine.Decrypt(databasePassword, true);
-                    //CryptorEngine.key = key;
 
                     // check for enable MARS node
                     if (xmlIn.Name != "IPMayChu")
@@ -300,10 +294,8 @@ namespace DatabaseConfig
                     if (xmlIn.NodeType == XmlNodeType.EndElement)
                         xmlIn.Read();
                 }
-                // catch any exceptions
                 catch (Exception ex)
                 {
-                    //MessageBox.Show("Error while reading database config file: " + ex.ToString());
                     SaveToLogFile(ex.ToString());
                     Application.Restart();
                 }
@@ -337,8 +329,6 @@ namespace DatabaseConfig
                     rijndaelManaged.BlockSize = 128;
                     rijndaelManaged.KeySize = 256;
 
-                    //key = File.ReadAllBytes("key");
-                    //iv = File.ReadAllBytes("iv");
 
                     var encryptor = rijndaelManaged.CreateEncryptor(key, iv);
                     var msEncrypt = new MemoryStream();

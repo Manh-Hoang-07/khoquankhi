@@ -129,24 +129,10 @@ namespace STM_KhaiThac_AnNinh
         public bool isChonXe = false;
         private void frmDanhSachXeCB_Load(object sender, EventArgs e)
         {
-            //if (checkStatus == 0)
-            //{
-            //    this.Text = "Danh sách xe Đen";
-            //    this.BackColor = Color.DarkGray;                
-            //    DisplayBlackLists();
-            //}
-            //else
-            //{
-            //    this.Text = "Danh sách xe Đặc Biệt";
-            //    this.BackColor = Color.LightPink;
-            //    dataGridView1.Columns["NgayPhatLenhTim"].Visible = false;
-            //    dataGridView1.Columns["DonViTruyTim"].Visible = false;
-            //    DisplayBlackLists();
-            //}
 
-            btnAdd.Enabled = btnImportFromExcels.Enabled = MainForm.configs.currentUser.QuanLyNhanVien.Contains("Them=True");
-            btnEdit.Enabled = btnDoiTenNhom.Enabled = MainForm.configs.currentUser.QuanLyNhanVien.Contains("Sua=True");
-            btnDelete.Enabled = MainForm.configs.currentUser.QuanLyNhanVien.Contains("Xoa=True");
+            btnAdd.Enabled = btnImportFromExcels.Enabled = MainForm.configs.currentUser.Has("employee.create");
+            btnEdit.Enabled = btnDoiTenNhom.Enabled = MainForm.configs.currentUser.Has("employee.update");
+            btnDelete.Enabled = MainForm.configs.currentUser.Has("employee.delete");
 
             panelTacVu.Enabled = true;
 
@@ -380,11 +366,8 @@ namespace STM_KhaiThac_AnNinh
 
         private void btnImportFromExcels_Click(object sender, EventArgs e)
         {
-            //frmImportDSNV frm = new frmImportDSNV();
             frmImportDataBlackList frm = new frmImportDataBlackList();
-            //frm.isDSNhanVien = true;
             frm.ShowDialog();
-            //btnFind_Click(null, null);
             btnFind_Click(null, null);
             isCoThayDoi = true;
         }
@@ -462,7 +445,6 @@ namespace STM_KhaiThac_AnNinh
             }
             if (dataGridView1.RowCount > 0)
                 dataGridView1.CurrentCell = dataGridView1[0, dataGridView1.RowCount - 1];
-            //btnEdit.Enabled = btnDelete.Enabled = (dataGridView1.RowCount > 0);
         }
 
         private void btnFind_Click(object sender, EventArgs e)
@@ -484,7 +466,6 @@ namespace STM_KhaiThac_AnNinh
                     toolStripPaging.Enabled = false;
                     currentDataTable = new DataTable();
 
-                    //lay gia tri cua tong;
                     long ob = MainForm.configs.Try(() => (long)MainForm.configs.Repo.Reports.VehicleCount(currentFilter[0], currentFilter[1]), 0L);
                     if (ob > 0)
                     {
@@ -605,13 +586,13 @@ namespace STM_KhaiThac_AnNinh
         #region update status
         private void UpdateStatus()
         {
-            btnAdd.Enabled = MainForm.configs.currentUser.QuanLyNhanVien.Contains("Them=True");
-            btnImportFromExcels.Enabled = MainForm.configs.currentUser.QuanLyNhanVien.Contains("Them=True");
+            btnAdd.Enabled = MainForm.configs.currentUser.Has("employee.create");
+            btnImportFromExcels.Enabled = MainForm.configs.currentUser.Has("employee.create");
 
             if (dataGridView1.RowCount > 0)
             {
-                btnEdit.Enabled = btnDoiTenNhom.Enabled = MainForm.configs.currentUser.QuanLyNhanVien.Contains("Sua=True");
-                btnDelete.Enabled = MainForm.configs.currentUser.QuanLyNhanVien.Contains("Xoa=True");
+                btnEdit.Enabled = btnDoiTenNhom.Enabled = MainForm.configs.currentUser.Has("employee.update");
+                btnDelete.Enabled = MainForm.configs.currentUser.Has("employee.delete");
                 btnExcel.Enabled = true;
 
             }
@@ -708,8 +689,6 @@ namespace STM_KhaiThac_AnNinh
 
 
 
-                    //if (Convert.ToBoolean(dtr["IsKhoaNhanVien"].ToString()))
-                    //    dataGridView1.Rows[dataGridView1.RowCount - 1].DefaultCellStyle.BackColor = Color.DarkGray;
 
                 }
                 UpdateStatus();

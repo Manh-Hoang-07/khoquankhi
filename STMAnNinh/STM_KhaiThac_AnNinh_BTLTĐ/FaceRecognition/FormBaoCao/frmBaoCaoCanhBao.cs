@@ -51,7 +51,6 @@ namespace STM_KhaiThac_AnNinh.FormBaoCao
             ExportDGV.PrintTitleDetail2 = printTitle2;
             ExportDGV.IsLanscape = false;
             PrintDGV_Direct_ThongKe.FitToPageWidth = true;
-            //ExportDGV.ZoomSize = 90;
             ExportDGV.HeaderHeight = 45;
             ExportDGV.DisplayPrintOption = false;
             ExportDGV.FastExport = true;
@@ -61,7 +60,6 @@ namespace STM_KhaiThac_AnNinh.FormBaoCao
 
         private void frmRevenuesReports_Load(object sender, EventArgs e)
         {
-            //FullScreen();
             cbxReportType.SelectedIndex = 0;
             cbxOrderTuKyThuat.SelectedIndex = 0;
             cbxOrderMayTinhGiamSat.SelectedIndex = 0;
@@ -152,7 +150,6 @@ namespace STM_KhaiThac_AnNinh.FormBaoCao
             }
             catch (Exception ex)
             {
-                //MessageBox.Show("Error while loading and diplay tblEvent: " + ex.Message, "Message", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 Configuration.logger.Error(ex.ToString());
             }
         }
@@ -162,7 +159,6 @@ namespace STM_KhaiThac_AnNinh.FormBaoCao
         {
             try
             {
-                //string bangDatabase = "tblEventSP_" + dateFrom.Year.ToString() + "_" + dateFrom.Month.ToString();
                 long? cabinetId = null;
                 if (cbxTuKyThuat.SelectedIndex > 0)
                 {
@@ -209,7 +205,6 @@ namespace STM_KhaiThac_AnNinh.FormBaoCao
             }
             catch (Exception ex)
             {
-                //MessageBox.Show("Error while loading and diplay tblEvent: " + ex.Message, "Message", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 Configuration.logger.Error(ex.ToString());
             }
         }
@@ -264,7 +259,6 @@ namespace STM_KhaiThac_AnNinh.FormBaoCao
             }
             catch (Exception ex)
             {
-                //MessageBox.Show("Error while loading and diplay tblEvent: " + ex.Message, "Message", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 Configuration.logger.Error(ex.ToString());
             }
         }
@@ -281,7 +275,6 @@ namespace STM_KhaiThac_AnNinh.FormBaoCao
                 cbxMonth.Enabled = false;
                 labelYear.Enabled = false;
                 cbxYear.Enabled = false;
-                //panelLoiViPham.Enabled = true;
                 dataGridViewTuKyThuat.Rows.Clear();
             }
             else if (cbxReportType.SelectedIndex == 1)  // folow Month
@@ -294,7 +287,6 @@ namespace STM_KhaiThac_AnNinh.FormBaoCao
                 cbxMonth.Enabled = true;
                 labelYear.Enabled = true;
                 cbxYear.Enabled = true;
-                //panelLoiViPham.Enabled = true;
                 dataGridViewTuKyThuat.Rows.Clear();
             }
             else if (cbxReportType.SelectedIndex == 2)  // folow Year
@@ -307,7 +299,6 @@ namespace STM_KhaiThac_AnNinh.FormBaoCao
                 cbxMonth.Enabled = false;
                 labelYear.Enabled = true;
                 cbxYear.Enabled = true;
-                //panelLoiViPham.Enabled = false;
                 cbxTuKyThuat.SelectedIndex = 0;
                 cbxOrderTuKyThuat.SelectedIndex = 0;
                 dataGridViewTuKyThuat.Rows.Clear();
@@ -316,7 +307,6 @@ namespace STM_KhaiThac_AnNinh.FormBaoCao
 
         private void frmSummaryReports_FormClosing(object sender, FormClosingEventArgs e)
         {
-            //this.Close();
         }
 
         private void cbxDisplay_SelectedIndexChanged(object sender, EventArgs e)

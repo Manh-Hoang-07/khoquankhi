@@ -43,13 +43,9 @@ namespace STM_KhaiThac_AnNinh
 
         private void FullScreen()
         {
-            //flpDoiChieu.Anchor = AnchorStyles.Left | AnchorStyles.Top;
             dataGridView.Anchor = AnchorStyles.Left | AnchorStyles.Top;
 
             //// save window position
-            //this.FormBorderStyle = FormBorderStyle.None;
-            //this.WindowState = FormWindowState.Maximized;
-            //Win32.SetWinFullScreen(this.Handle, 0, 0);
 
         }
         private void frmEventList_Load(object sender, EventArgs e)
@@ -91,48 +87,8 @@ namespace STM_KhaiThac_AnNinh
 
                 Tracking();
 
-                //for (int i = 0; i < 5; i++)
-                //{
-                //    int stt = i + 1;
-                //    Int64 idEvent = Convert.ToInt64(stt);
-                //    DateTime EventDateTime = DateTime.Now;
-                //    string ngay = EventDateTime.ToString("dd/MM/yyyy");
-                //    string gio = EventDateTime.ToString("HH:mm:ss");
-                //    string bienso = "30A-12346";
-                //    string vitri = "Vị trí " + i.ToString();
-                //    string kinhdo = "106.230712";
-                //    string vido = "21.286865";
-                //    string ghichu = "";
-                //    string trangthai = "";
 
-                //    if (i == 0)
-                //    {
-                //        kinhdo = "106.230712";
-                //        vido = "21.286865";
-                //    }
-                //    else if (i == 1)
-                //    {
-                //        kinhdo = "106.107819";
-                //        vido = "21.228603";
-                //    }
-                //    else if (i == 2)
-                //    {
-                //        kinhdo = "106.108753";
-                //        vido = "21.229654";
-                //    }
-                //    else if (i == 3)
-                //    {
-                //        kinhdo = "106.384018";
-                //        vido = "21.301852";
-                //    }
-                //    else if (i == 4)
-                //    {
-                //        kinhdo = "106.19724";
-                //        vido = "21.273578";
-                //    }
-                //    dataGridView.Rows.Add(stt.ToString(), true, idEvent, ngay, gio, bienso, vitri, kinhdo, vido, ghichu, trangthai);
 
-                //}
             }
         }
 
@@ -168,8 +124,6 @@ namespace STM_KhaiThac_AnNinh
                 listViTriHienThi_4.Clear();
                 if (dataGridView.Width < 1000)
                 {
-                    //idCurrentCamSetActive = Convert.ToInt32(dataGridView1.CurrentRow.Cells["IDColumn"].Value.ToString());
-                    //btnHienBanDo_Click(null, null);
                     if (dataGridView.CurrentRow.Cells["ViDoColumn"].Value.ToString() != "" && dataGridView.CurrentRow.Cells["KinhDoColumn"].Value.ToString() != "")
                     {
                         sttCurrentCamSetActive = dataGridView.CurrentRow.Cells["STTColumn"].Value.ToString();
@@ -242,10 +196,6 @@ namespace STM_KhaiThac_AnNinh
                         doiTuongChonTracking.idElasticBienSo = dataGridView.Rows[i].Cells["IDEventColumn"].Value.ToString();
                         doiTuongChonTracking.bienSo = dataGridView.Rows[i].Cells["BienSoColumn"].Value.ToString();
                         doiTuongChonTracking.vitri = dataGridView.Rows[i].Cells["ViTriColumn"].Value.ToString();
-                        //doiTuongChonTracking.vehicleimagepath = dataGridView.Rows[i].Cells["FileAnhColumn"].Value.ToString();
-                        //object ob = MainForm.configs.databaseConnection_AN.GetValue(command);
-                        //if (ob != null && ob.ToString() != "")
-                        //    doiTuongChonTracking.vehicleimagepath = ob.ToString();
 
                         double kinhDoDouble = 0;
                         double.TryParse(dataGridView.Rows[i].Cells["KinhDoColumn"].Value.ToString(), out kinhDoDouble);
@@ -263,23 +213,10 @@ namespace STM_KhaiThac_AnNinh
                     //xắp xếp lại theo ngày giờ
                     listDoiTuongChonTrackings = listDoiTuongChonTrackings.OrderBy(o => (o.ngaygio)).ToList();
 
-                    //dataGridView.Width = 828;
 
-                    //frmBaoCaoTracking3 f = new frmBaoCaoTracking3();
-                    //f.isFullscreen = true;
-                    //f.ListDoiTuongChonTrackings = listDoiTuongChonTrackings;
-                    //f.TopLevel = false;
-                    //panelBanDo.Controls.Add(f);
-                    //f.Show();
                     map.Zoom = 12;
                     Tracking();
                 }
-                //else
-                //{
-                //    frmMessage frm = new frmMessage();
-                //    frm.Message = StaticPool.language != "en-US" ? "Chưa chọn đối tượng tracking" : "You need to choose an object to track";
-                //    frm.ShowDialog();
-                //}
 
 
 
@@ -310,39 +247,6 @@ namespace STM_KhaiThac_AnNinh
             {
                 dataGridView.Rows.Clear();
 
-                //if (currentIDVuViec >= 0)
-                //{
-                //    string command = "select * from tblEventVuViecTracking where IDVuViec = " + currentIDVuViec + " order by EventDateTime";
-                //    DataTable dt = MainForm.configs.databaseConnection_AN.GetTable(command);
-                //    if (dt != null && dt.Rows.Count > 0)
-                //    {
-                //        for (int i = 0; i < dt.Rows.Count; i++)
-                //        {
-                //            DataRow dtr = dt.Rows[i];
-                //            int stt = i + 1;
-                //            Int64 idEvent = Convert.ToInt64(dtr["ID"].ToString());
-                //            DateTime EventDateTime = Convert.ToDateTime(dtr["EventDateTime"].ToString());
-                //            string ngay = EventDateTime.ToString("dd/MM/yyyy");
-                //            string gio = EventDateTime.ToString("HH:mm:ss");
-                //            string bienso = dtr["PlateNumber"].ToString();
-                //            string vitri = dtr["ViTri"].ToString();
-                //            string kinhdo = dtr["KinhDo"].ToString();
-                //            string vido = dtr["ViDo"].ToString();
-                //            string ghichu = dtr["GhiChu"].ToString();
-                //            string trangthai = "Cam AI";
-                //            if (dtr["ThongTinDuLieu"].ToString() == "1")
-                //            {
-                //                trangthai = "";
-                //            }
-                //            dataGridView.Rows.Add(stt.ToString(), true, idEvent, ngay, gio, bienso, vitri, kinhdo, vido, ghichu, trangthai);
-                //            dataGridView.CurrentCell = dataGridView[0, dataGridView.RowCount - 1];
-                //            if(trangthai == "")
-                //                dataGridView.CurrentRow.DefaultCellStyle.BackColor = Color.DarkGray;
-                //            else
-                //                dataGridView.CurrentRow.DefaultCellStyle.BackColor = Color.White;
-                //        }
-                //    }
-                //}
             }
             catch (Exception ex)
             {
@@ -360,7 +264,6 @@ namespace STM_KhaiThac_AnNinh
 
         }
 
-        //private List<DoiTuongChonTracking> listDoiTuongChonTrackings = new List<DoiTuongChonTracking>();
         public void RefreshMap()
         {
             map.Zoom--;
@@ -385,7 +288,6 @@ namespace STM_KhaiThac_AnNinh
             try
             {
                 count_TrungLap = 0;
-                //Bitmap bmpMarker = (Bitmap)Image.FromFile("img/location.png");
                 Bitmap bmpMarker = Properties.Resources.vitri;
 
                 //check trung lap toa do
@@ -493,7 +395,6 @@ namespace STM_KhaiThac_AnNinh
 
 
                 MarkerTooltipMode ToolTipMode = MarkerTooltipMode.OnMouseOver;
-                //Bitmap bmpMarker = (Bitmap)Image.FromFile("img/location.png");  
                 if (sttCurrentCamSetActive != "" && sttCurrentCamSetActive == stt)
                 {
                     ToolTipMode = MarkerTooltipMode.Always;
@@ -502,7 +403,6 @@ namespace STM_KhaiThac_AnNinh
 
                 var marker = new GMarkerGoogle(pointToAdd, bmpMarker)
                 {
-                    //ToolTipText = $"{tenCam}, \nVĩ độ: {pointToAdd.Lat}, \nKinh độ: {pointToAdd.Lng}, \nIP: {ipCam}"
                     ToolTipText = $"{tenCam}, \nTime: {ngayGio}, No: {stt}",
                     ToolTipMode = ToolTipMode
 
@@ -515,10 +415,6 @@ namespace STM_KhaiThac_AnNinh
                     Offset = new Point(30, -30),
                     Stroke = new Pen(new SolidBrush(Color.Red))
                 };
-                //toolTip.Fill = new SolidBrush(Color.DarkBlue);
-                //toolTip.Foreground = new SolidBrush(Color.White);
-                //toolTip.Offset = new Point(30, 30);
-                //toolTip.Stroke = new Pen(new SolidBrush(Color.Red));
 
                 marker.ToolTip = toolTip;
 
@@ -533,11 +429,9 @@ namespace STM_KhaiThac_AnNinh
                     listViTriHienThi_3.Add(marker);
                 else if (count_TrungLap == 4)
                     listViTriHienThi_4.Add(marker);
-                //map.Overlays.Add(markers);
             }
             catch (Exception ex)
             {
-                //MessageBox.Show(ex.ToString());
             }
 
         }
@@ -547,7 +441,6 @@ namespace STM_KhaiThac_AnNinh
             try
             {
 
-                //Bitmap bmpMarker = (Bitmap)Image.FromFile("img/location.png");
                 Bitmap bmpMarker = Properties.Resources.vitri;
 
                 //check trung lap toa do
@@ -624,7 +517,6 @@ namespace STM_KhaiThac_AnNinh
 
 
                 MarkerTooltipMode ToolTipMode = MarkerTooltipMode.OnMouseOver;
-                //Bitmap bmpMarker = (Bitmap)Image.FromFile("img/location.png");  
                 if (sttCurrentCamSetActive != "" && sttCurrentCamSetActive == stt)
                 {
                     ToolTipMode = MarkerTooltipMode.Always;
@@ -633,7 +525,6 @@ namespace STM_KhaiThac_AnNinh
 
                 var marker = new GMarkerGoogle(pointToAdd, bmpMarker)
                 {
-                    //ToolTipText = $"{tenCam}, \nVĩ độ: {pointToAdd.Lat}, \nKinh độ: {pointToAdd.Lng}, \nIP: {ipCam}"
                     ToolTipText = $"{tenCam}, \nTime: {ngayGio}, No: {stt}",
                     ToolTipMode = ToolTipMode
 
@@ -646,19 +537,13 @@ namespace STM_KhaiThac_AnNinh
                     Offset = new Point(30, -30),
                     Stroke = new Pen(new SolidBrush(Color.Red))
                 };
-                //toolTip.Fill = new SolidBrush(Color.DarkBlue);
-                //toolTip.Foreground = new SolidBrush(Color.White);
-                //toolTip.Offset = new Point(30, 30);
-                //toolTip.Stroke = new Pen(new SolidBrush(Color.Red));
 
                 marker.ToolTip = toolTip;
 
                 markers.Markers.Add(marker);
-                //map.Overlays.Add(markers);
             }
             catch (Exception ex)
             {
-                //MessageBox.Show(ex.ToString());
             }
 
         }
@@ -668,12 +553,10 @@ namespace STM_KhaiThac_AnNinh
             try
             {
 
-                //MessageBox.Show(item.ToolTipText);
 
                 bool isCoDuLieu = false;
                 for (int i = 0; i < listDoiTuongChonTrackings.Count; i++)
                 {
-                    //string tenCam = MainForm.configs.khaiBaoCameras[listDoiTuongChonTrackings[j].camerajsonIndex].tenCam;
                     string tenCam = listDoiTuongChonTrackings[i].vitri;
                     string ngayGio = listDoiTuongChonTrackings[i].ngaygio.ToString("dd/MM/yyyy HH:mm:ss");
 
@@ -681,12 +564,6 @@ namespace STM_KhaiThac_AnNinh
                     {
                         if (listDoiTuongChonTrackings[i].loaiBaoCao == 0)
                         {
-                            //ThongTinDoiTuongKhac frm = new ThongTinDoiTuongKhac();
-                            //frm.IDEvent = listDoiTuongChonTrackings[i].idEvent;
-                            //frm.dtEvent = listDoiTuongChonTrackings[i].ngaygio;
-                            //frm.fileAnhAI = listDoiTuongChonTrackings[i].fileAnhGoc;
-                            //frm.loaiBaoCao = listDoiTuongChonTrackings[i].loaiBaoCao;
-                            //frm.ShowDialog();
                             ThongTinDoiTuongKhac frm = new ThongTinDoiTuongKhac();
                             frm.IDEvent = listDoiTuongChonTrackings[i].idEvent;
                             frm.dtEvent = listDoiTuongChonTrackings[i].ngaygio;
@@ -696,30 +573,8 @@ namespace STM_KhaiThac_AnNinh
                         }
                         else if (listDoiTuongChonTrackings[i].loaiBaoCao == 1)
                         {
-                            //if (listDoiTuongChonTrackings[i].tenbang == "tblEventVuViecTracking")
-                            //{
-                            //    ThongTinBienSo_VuViecTracking frm = new ThongTinBienSo_VuViecTracking();
 
-                            //    frm.thongtin = listDoiTuongChonTrackings[i].ngaygio.ToString("dd/MM/yyyy HH:mm:ss") + " " + listDoiTuongChonTrackings[i].vitri;
-                            //    frm.loaiBaoCao = "bs";
-                            //    frm.tenBang = listDoiTuongChonTrackings[i].tenbang;
-                            //    frm.idElasticBienSo = listDoiTuongChonTrackings[i].idElasticBienSo;
-                            //    frm.bienso = listDoiTuongChonTrackings[i].bienSo;
-                            //    frm.vehicleImagePath = listDoiTuongChonTrackings[i].vehicleimagepath;
-                            //    frm.ShowDialog();
-                            //}
-                            //else
-                            //{
-                            //    ThongTinBienSo frm = new ThongTinBienSo();
 
-                            //    frm.thongtin = listDoiTuongChonTrackings[i].ngaygio.ToString("dd/MM/yyyy HH:mm:ss") + " " + listDoiTuongChonTrackings[i].vitri;
-                            //    frm.loaiBaoCao = "bs";
-                            //    frm.tenBang = listDoiTuongChonTrackings[i].tenbang;
-                            //    frm.idElasticBienSo = listDoiTuongChonTrackings[i].idElasticBienSo;
-                            //    frm.bienso = listDoiTuongChonTrackings[i].bienSo;
-                            //    frm.vehicleImagePath = listDoiTuongChonTrackings[i].vehicleimagepath;
-                            //    frm.ShowDialog();
-                            //}
                             ThongTinBienSo2 frm = new ThongTinBienSo2();
 
                             frm.thongtin = listDoiTuongChonTrackings[i].ngaygio.ToString("dd/MM/yyyy HH:mm:ss") + " " + listDoiTuongChonTrackings[i].vitri;
@@ -755,12 +610,9 @@ namespace STM_KhaiThac_AnNinh
 
                     for (int i = 0; i < listDoiTuongChonTrackings.Count; i++)
                     {
-                        //MessageBox.Show(listDoiTuongChonTrackings[i].camerajsonIndex.ToString());
-                        //KhaiBaoCamera khaiBaoCamera = MainForm.configs.khaiBaoCameras[listDoiTuongChonTrackings[i].camerajsonIndex];
                         PointLatLng point_ = new PointLatLng(Convert.ToDouble(listDoiTuongChonTrackings[i].vido), Convert.ToDouble(listDoiTuongChonTrackings[i].kinhdo));
 
                         AddMarker2(point_, listDoiTuongChonTrackings[i].stt, listDoiTuongChonTrackings[i].ngaygio.ToString("dd/MM/yyyy HH:mm:ss"), listDoiTuongChonTrackings[i].vitri, i + 1);
-                        //_points.Add(point);
                         if (i > 0)
                         {
                             PointLatLng point1_ = new PointLatLng(Convert.ToDouble(listDoiTuongChonTrackings[i - 1].vido), Convert.ToDouble(listDoiTuongChonTrackings[i - 1].kinhdo));
@@ -814,15 +666,9 @@ namespace STM_KhaiThac_AnNinh
 
                     var pen_muiten = new Pen(Color.DarkBlue, 5);
                     var pen2 = new Pen(Color.DarkBlue, 5);
-                    //pen.EndCap = LineCap.Round;
                     pen_muiten.CustomStartCap = new AdjustableArrowCap(4, 7);
                     pen_muiten.EndCap = LineCap.Round;
                     pen2.EndCap = LineCap.Round;
-                    //Pen p = new Pen(Color.Black, 10);
-                    //pen.StartCap = LineCap.Round;
-                    //pen.en = LineCap.ArrowAnchor;
-                    //g.DrawLine(p, 30, 30, 80, 30);
-                    //p.Dispose();
 
                     //ve khong co mui ten
                     for (int i = 0; i < _points_Tam.Length; i++)
@@ -881,7 +727,6 @@ namespace STM_KhaiThac_AnNinh
             }
             catch (Exception ex)
             {
-                //MessageBox.Show(ex.ToString());
                 Configuration.logger.Error(ex.ToString());
             }
         }
@@ -899,8 +744,6 @@ namespace STM_KhaiThac_AnNinh
                     PointLatLng[] _points_Tam = new PointLatLng[listDoiTuongChonTrackings.Count - 1];
                     for (int i = 0; i < listDoiTuongChonTrackings.Count; i++)
                     {
-                        //MessageBox.Show(listDoiTuongChonTrackings[i].camerajsonIndex.ToString());
-                        //KhaiBaoCamera khaiBaoCamera = MainForm.configs.khaiBaoCameras[listDoiTuongChonTrackings[i].camerajsonIndex];
                         PointLatLng point = new PointLatLng(Convert.ToDouble(listDoiTuongChonTrackings[i].vido), Convert.ToDouble(listDoiTuongChonTrackings[i].kinhdo));
 
                         AddMarker2(point, listDoiTuongChonTrackings[i].stt, listDoiTuongChonTrackings[i].ngaygio.ToString("dd/MM/yyyy HH:mm:ss"), listDoiTuongChonTrackings[i].vitri, i + 1);
@@ -962,15 +805,9 @@ namespace STM_KhaiThac_AnNinh
                     #region ve mui ten
                     var pen_muiten = new Pen(Color.DarkBlue, 5);
                     var pen2 = new Pen(Color.DarkBlue, 5);
-                    //pen.EndCap = LineCap.Round;
                     pen_muiten.CustomStartCap = new AdjustableArrowCap(4, 7);
                     pen_muiten.EndCap = LineCap.Round;
                     pen2.EndCap = LineCap.Round;
-                    //Pen p = new Pen(Color.Black, 10);
-                    //pen.StartCap = LineCap.Round;
-                    //pen.en = LineCap.ArrowAnchor;
-                    //g.DrawLine(p, 30, 30, 80, 30);
-                    //p.Dispose();
 
                     //ve khong co mui ten
                     for (int i = 0; i < _points_Tam.Length; i++)
@@ -1019,7 +856,6 @@ namespace STM_KhaiThac_AnNinh
             }
             catch (Exception ex)
             {
-                //MessageBox.Show(ex.ToString());
                 Configuration.logger.Error(ex.ToString());
             }
         }

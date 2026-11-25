@@ -40,12 +40,6 @@ namespace STM_KhaiThac_AnNinh
         }
 
 
-        //phuong trinh duong thang ap dung cho thanh truong phan tram chinh xac
-        // y = ax+b
-        // Trong do :
-        //  a = delta (y) - delta (x)
-        //  b = y_min - a * x_min
-        // thanh truot 50-99 tuong ung nguong 45-90
         double a = 0;
         double b = 0;
         private void frmBaoCaoKMDoiChieu_Load(object sender, EventArgs e)
@@ -59,25 +53,10 @@ namespace STM_KhaiThac_AnNinh
             b = (double)(MainForm.configs.nguongScoreThapNhat * 100 -   a*50);
 
             pageRows = MainForm.configs.soKhuonMatPhanTrang;
-            //if (Screen.PrimaryScreen.Bounds.Width < 1900)
-            //{
-            //    this.WindowState = FormWindowState.Maximized;
-            //}
-            //else
-            //FullScreen();
 
-            //flowLayoutPanel1.Controls.Add(faceInfoPanel_DK1);
 
             MainForm.configs.id_FaceInfo_DK_BaoCao = -1;
-            //for (int i = 0; i < 21; i++)
-            //{
-            //    //if (MainForm.configs.isSuDungCams[i])
-            //    {
-            //        cbxCamera.Items.Add(MainForm.configs.cameras[i].TextOverlay);
-            //    }
-            //}
 
-            //cbxXuatNhap.SelectedIndex = 0;
             cbxCamera.SelectedIndex = 0;
 
             trackBarScoreDoiChieu_MouseUp(null, null);
@@ -100,29 +79,13 @@ namespace STM_KhaiThac_AnNinh
                 {
                     if (loaiBaoCao == 0)
                         dataGridView.Rows.Add(dataGridView.RowCount + 1, false, ketQuaSoSanh.eventDateTime.ToString("dd/MM/yyyy HH:mm:ss"), ketQuaSoSanh.score, ketQuaSoSanh.idEvent, MainForm.configs.cameras[ketQuaSoSanh.indexCamera].TextOverlay, MainForm.configs.cameras[ketQuaSoSanh.indexCamera].VideoSource);
-                    //else if (loaiBaoCao == 1)
-                    //{
-                    //    dataGridView.Rows.Add(
-                    //    dataGridView.RowCount + 1,
-                    //    ketQuaSoSanh.eventDateTime.ToString("dd/MM/yyyy HH:mm:ss"),
-                    //    ketQuaSoSanh.scoreString,
-                    //    ketQuaSoSanh.idEvent,
-                    //    ketQuaSoSanh.tenCamera,
-                    //    ketQuaSoSanh.ipCam);
 
-                    //}
-                    //panelKhuonMat1Anh faceInfoPanel = new panelKhuonMat1Anh(); // Panel hien thi cac doi tuong phat hien
-                    //faceInfoPanel.Tag = dataGridView.RowCount + 1;
-                    //faceInfoPanel.ObjectKM.IdEvent = ketQuaSoSanh.idEvent;
-                    //faceInfoPanel.ObjectKM.EventDateTime = ketQuaSoSanh.eventDateTime;
-                    //faceInfoPanel.ObjectKM.PathImageToanCanh = ketQuaSoSanh.imageFile;
 
 
                 }
             }
             catch (Exception ex)
             {
-                //logger.Error(ex);
             }
         }
         private delegate void AddToDataGridViewCallback(KetQuaSoSanh ketQuaSoSanh);
@@ -146,7 +109,6 @@ namespace STM_KhaiThac_AnNinh
                 btnHienChonTracking.Enabled = false;
                 dataGridView.Columns["ChonColumn"].Visible = btnTracking.Visible = false;
 
-                //gioiHanDiem = (int)numGioiHanDiemScore.Value;
 
                 if (picKM.Image == null)
                 {
@@ -378,7 +340,6 @@ namespace STM_KhaiThac_AnNinh
         {
             try
             {
-                //string diaChi = "http://" + Configuration.IPMayChu + ":5500/api/";
                 string diaChi = "http://" + MainForm.configs.apiFaceIP + ":" + MainForm.configs.apiFacePort.ToString();
 
                 var client = new RestSharp.RestClient(diaChi);
@@ -389,8 +350,6 @@ namespace STM_KhaiThac_AnNinh
                     Resource = "/faceSearch0",
                     Method = RestSharp.Method.POST
                 };
-                //request.AddHeader("Content-Type", "application/json; charset=utf-8");
-                //request.RequestFormat = DataFormat.Json;
 
                 ObjectRequestFaceSearch ttRequet = new ObjectRequestFaceSearch();
                 ttRequet.face_vector = filevector;
@@ -406,7 +365,6 @@ namespace STM_KhaiThac_AnNinh
 
                 if (response.StatusCode == System.Net.HttpStatusCode.OK)
                 {
-                    //Configuration.logger.Information(response.Content);
                     List<ObjectResponseFaceSearch> listKQSoSanhs2 = JsonConvert.DeserializeObject<List<ObjectResponseFaceSearch>>(response.Content);
                     if (listKQSoSanhs2.Count > 0)
                     {
@@ -628,10 +586,7 @@ namespace STM_KhaiThac_AnNinh
 
                     DateTime ngayGio = DateTime.Now;
                     //// create image folder
-                    //string imageFolder = MainForm.configs.CreateImageFolder();
                     //// get vehicle & owner image
-                    //string currentFileAnh_AI = imageFolder + "\\" + ngayGio.ToString("HHmmss") + "_" + ngayGio.Millisecond + "_BCDoiChieu.jpg";
-                    //bmp.Save(currentFileAnh_AI, ImageFormat.Jpeg);
 
                     string diaChi = "http://" + MainForm.configs.apiFaceIP + ":" + MainForm.configs.apiFacePort.ToString();
                     var client = new RestSharp.RestClient(diaChi);
@@ -646,12 +601,8 @@ namespace STM_KhaiThac_AnNinh
                     List<Bitmap> listAnhDoiTuongCrops = new List<Bitmap>();
                     List<string> listFileVectors = new List<string>();
 
-                    //request.AddHeader("Content-Type", "application/json; charset=utf-8");
-                    //request.RequestFormat = DataFormat.Json;
 
                     ObjectRequestAIFace ttRequet = new ObjectRequestAIFace();
-                    //ttRequet.input_img_path = currentFileAnh_AI;
-                    //ttRequet.input_img_path = Convert.ToBase64String(File.ReadAllBytes(currentFileAnh_AI));
                     ttRequet.input_img_path = Convert.ToBase64String(ByteUntils.GetByteArray(bmp));
                     ttRequet.output_img_path = MainForm.configs.GetFolder("AnhFaceSearch") + "\\" + ngayGio.ToString("HHmmss") + "_" + ngayGio.Millisecond + "_BCDoiChieu.jpg";
                     ttRequet.faceAI_mode = 0;
@@ -660,20 +611,16 @@ namespace STM_KhaiThac_AnNinh
                     request.AddJsonBody(ttRequet);
 
                     var response = client.Execute(request);
-                    //Configuration.logger.Information(response.Content);
-                    //MessageBox.Show(response.Content);
                     if (response.StatusCode == System.Net.HttpStatusCode.OK)
                     {
                         if (response.Content != "" && response.Content.Length > 3)
                         {
-                            //MessageBox.Show(response.Content);
                             List<ObjectResponseAIFace> ob = JsonConvert.DeserializeObject<List<ObjectResponseAIFace>>(response.Content);
                             if (ob.Count > 0)
                             {
                                 for (int i = 0; i < ob.Count; i++)
                                 {
                                     string fileanhxuly = ob[i].face_img_path;
-                                    //Bitmap bmpCrop1 = (Bitmap)Image.FromFile(fileanhxuly + "KM.jpg");
                                     Bitmap bmpCrop1 = MainForm.configs.CropImage(bmp, new Rectangle(ob[i].x, ob[i].y, ob[i].w, ob[i].h));
                                     listFileVectors.Add(fileanhxuly + "DacDiemAI");
                                     listAnhDoiTuongCrops.Add(bmpCrop1);
@@ -826,10 +773,7 @@ namespace STM_KhaiThac_AnNinh
 
                     DateTime ngayGio = DateTime.Now;
                     //// create image folder
-                    //string imageFolder = MainForm.configs.CreateImageFolder();
                     //// get vehicle & owner image
-                    //string currentFileAnh_AI = imageFolder + "\\" + ngayGio.ToString("HHmmss") + "_" + ngayGio.Millisecond + "_BCDoiChieu.jpg";
-                    //bmp.Save(currentFileAnh_AI, ImageFormat.Jpeg);
 
                     string diaChi = "http://" + MainForm.configs.apiFaceIP + ":" + MainForm.configs.apiFacePort.ToString();
                     var client = new RestSharp.RestClient(diaChi);
@@ -844,12 +788,8 @@ namespace STM_KhaiThac_AnNinh
                     List<Bitmap> listAnhDoiTuongCrops = new List<Bitmap>();
                     List<string> listFileVectors = new List<string>();
 
-                    //request.AddHeader("Content-Type", "application/json; charset=utf-8");
-                    //request.RequestFormat = DataFormat.Json;
 
                     ObjectRequestAIFace ttRequet = new ObjectRequestAIFace();
-                    //ttRequet.input_img_path = currentFileAnh_AI;
-                    //ttRequet.input_img_path = Convert.ToBase64String(File.ReadAllBytes(currentFileAnh_AI));
                     ttRequet.input_img_path = Convert.ToBase64String(ByteUntils.GetByteArray(bmp));
                     ttRequet.output_img_path = MainForm.configs.GetFolder("AnhFaceSearch") + "\\" + ngayGio.ToString("HHmmss") + "_" + ngayGio.Millisecond + "_BCDoiChieu.jpg";
 
@@ -859,20 +799,16 @@ namespace STM_KhaiThac_AnNinh
                     request.AddJsonBody(ttRequet);
 
                     var response = client.Execute(request);
-                    //Configuration.logger.Information(response.Content);
-                    //MessageBox.Show(response.Content);
                     if (response.StatusCode == System.Net.HttpStatusCode.OK)
                     {
                         if (response.Content != "" && response.Content.Length > 3)
                         {
-                            //MessageBox.Show(response.Content);
                             List<ObjectResponseAIFace> ob = JsonConvert.DeserializeObject<List<ObjectResponseAIFace>>(response.Content);
                             if (ob.Count > 0)
                             {
                                 for (int i = 0; i < ob.Count; i++)
                                 {
                                     string fileanhxuly = ob[i].face_img_path;
-                                    //Bitmap bmpCrop1 = (Bitmap)Image.FromFile(fileanhxuly + "KM.jpg");
                                     Bitmap bmpCrop1 = MainForm.configs.CropImage(bmp, new Rectangle(ob[i].x, ob[i].y, ob[i].w, ob[i].h));
                                     listFileVectors.Add(fileanhxuly + "DacDiemAI");
                                     listAnhDoiTuongCrops.Add(bmpCrop1);
@@ -956,7 +892,6 @@ namespace STM_KhaiThac_AnNinh
                     double diemSoHienThi = (double)((ketQuaSoSanh.score * 100 - b) / a);
                     if (loaiBaoCao == 0)
                     {
-                        //ketQuaSoSanh.tenCamera = MainForm.configs.cameras[ketQuaSoSanh.indexCamera].TextOverlay;
 
                         if (diemSoHienThi > 99.99)
                         {
@@ -1021,7 +956,6 @@ namespace STM_KhaiThac_AnNinh
                             }
                             else
                             {
-                                //chiTietKhuonMat.FileAnhTrungKhop = MainForm.configs.ConvertPathImageToNetworkLink(dtr["FileAnhTrungKhop"].ToString(), dtr["IPMayXuLy"].ToString());
                                 chiTietKhuonMat.FileAnhTrungKhop = MainForm.configs.ConvertPathImageToNetworkLink(dtr["FileAnhTrungKhop"].ToString(), MainForm.configs.ipMayCATP);
 
                                 chiTietKhuonMat.FileAnh = MainForm.configs.ConvertPathImageToNetworkLink(dtr["FileAnh"].ToString(), dtr["IPMayXuLy"].ToString());
@@ -1073,12 +1007,10 @@ namespace STM_KhaiThac_AnNinh
                         }
                     }
                 }
-                //UpdateStatus();
             }
             catch (Exception ex)
             {
                 MessageBox.Show(ex.ToString());
-                //logger.Error(ex.ToString());
             }
         }
 
@@ -1230,7 +1162,6 @@ namespace STM_KhaiThac_AnNinh
                                             {
                                                 doiTuongChonTracking.fileAnhGoc = MainForm.configs.layLinkAnh(fileAnhGoc, ipMayXuLy);
                                             }
-                                            //string fileAnh = dtr["FileAnh"].ToString();
                                             if (MainForm.configs.localReport)
                                             {
                                                 doiTuongChonTracking.fileAnhKM = fileAnh + "KM.jpg";
@@ -1260,9 +1191,6 @@ namespace STM_KhaiThac_AnNinh
 
                                             doiTuongChonTrackings.Add(doiTuongChonTracking);
 
-                                            //doiTuongChonTracking.vehicleimagepath = imageFile;
-                                            //doiTuongChonTracking.recBienSo = dtr["RecBienSo"].ToString();
-                                            //string ChiTietJsonBienSos = dtr["ChiTietJsonBienSos"].ToString();
 
                                         }
                                         catch (Exception ex)
@@ -1285,7 +1213,6 @@ namespace STM_KhaiThac_AnNinh
                         //xắp xếp lại theo ngày giờ
                         doiTuongChonTrackings = doiTuongChonTrackings.OrderBy(o => (o.ngaygio)).ToList();
 
-                        //frmBCTracking3 frm = new frmBCTracking3();
                         frmBaoCaoVuViecTracking2 frm = new frmBaoCaoVuViecTracking2();
                         frm.ListDoiTuongChonTrackings = doiTuongChonTrackings;
                         frm.ShowDialog();

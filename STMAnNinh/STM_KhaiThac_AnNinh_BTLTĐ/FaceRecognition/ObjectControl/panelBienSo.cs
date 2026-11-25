@@ -46,21 +46,11 @@ namespace STM_KhaiThac_AnNinh
                     }
                 }
 
-                //if (!MainForm.configs.DoesImageExistRemotely(objectBS.PathImagePhuongTien))
-                //{
-                //    //MessageBox.Show("Kiểm tra server public ảnh qua mạng", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
-                //}
-                //else
-                //{
-                //    MainForm.configs.LoadAnh(objectBS.PathImagePhuongTien, pictureBoxFaceImage,true);
-                //    //MainForm.configs.LoadAnh(objectBS.PathImageAIObj, pictureBoxFaceImage, true);
-                //}
 
                 #endregion
             }
         }
 
-        //public string MaUID = Ulid.NewUlid().ToString();
         public bool isDaLuuUIDLanDau = false;
         public Int64 countLapLai = 0;
 
@@ -84,22 +74,12 @@ namespace STM_KhaiThac_AnNinh
             if (pictureBoxFaceImage.Image != null)
             {
                 ThongTinBienSo frm = new ThongTinBienSo();
-                //frm.MaUID = this.MaUID;
                 frm.countLapLai = this.countLapLai;
                 frm.ObjectBS = this.objectBS;
                 frm.ShowDialog();
             }
         }
 
-        //private void hienThiChiTiet(object sender, EventArgs e)
-        //{
-        //    if (pictureBoxFaceImage.Image != null)
-        //    {
-        //        ThongTinBienSo frm = new ThongTinBienSo();
-        //        frm.ObjectBS = objectBS;
-        //        frm.ShowDialog();
-        //    }
-        //}
     }
 
 

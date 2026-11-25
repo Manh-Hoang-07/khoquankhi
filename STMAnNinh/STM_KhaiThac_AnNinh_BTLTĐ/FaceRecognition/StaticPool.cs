@@ -29,45 +29,147 @@ namespace STM_KhaiThac_AnNinh
         public static string Information = "Thông báo";
         public static string License = "";
 
-        // Khai thác chỉ dùng biển số + khói cháy; muốn bật lại khuôn mặt thì đổi thành true
-        public static bool isCoKhuonMat = false;
+        // Bật/tắt các nhóm báo cáo và loại cảnh báo an ninh: cấu hình trong file baocao.json cạnh exe
+        // (xem LoadBaoCaoConfig). Mặc định BẬT HẾT khi không có file / file lỗi / thiếu khóa;
+        // muốn tắt thì chỉnh trong baocao.json.
+        public static bool isCoKhuonMat = true;
+        public static bool isCoBienSo = true;
+        public static bool isCoAnNinh = true;
 
-        // Các loại cảnh báo an ninh được HIỂN THỊ ở combo "Loại báo cáo" (chỉ về giao diện, logic theo chỉ số giữ nguyên).
-        // Muốn hiện thêm loại nào thì thêm vào mảng; null = hiện tất cả.
-        public static LoaiCanhBaoAnNinh[] loaiAnNinhHienThi = { LoaiCanhBaoAnNinh.KhoiChay };
+        // Các loại cảnh báo an ninh được HIỂN THỊ ở combo "Loại báo cáo". null = hiện tất cả.
+        public static LoaiCanhBaoAnNinh[] loaiAnNinhHienThi = null;
 
-        /// <summary>Chỉ hiện các loại trong danh sách; item còn lại bị ẩn về mặt hiển thị (vẫn giữ chỉ số): cao 0, không chọn được.</summary>
-        public static void LocItemCombo(ComboLoc cbx, LoaiCanhBaoAnNinh[] loaiHienThi)
+        /// <summary>Một loại cảnh báo an ninh: khóa (baocao.json, KetQuaObjectAI.LoaiBaoCao) và bảng sự kiện tương ứng.</summary>
+        public sealed class ThongTinLoaiAnNinh
         {
-            if (loaiHienThi == null) return;
-            var anList = new List<int>();
-            for (int i = 0; i < cbx.Items.Count; i++)
-                if (Array.IndexOf(loaiHienThi, (LoaiCanhBaoAnNinh)i) < 0) anList.Add(i);
-            AnItemTheoChiSo(cbx, anList.ToArray());
+            public readonly LoaiCanhBaoAnNinh Loai;
+            public readonly string Khoa;
+            public readonly string BangSuKien;
+            public ThongTinLoaiAnNinh(LoaiCanhBaoAnNinh loai, string khoa, string bangSuKien)
+            {
+                Loai = loai; Khoa = khoa; BangSuKien = bangSuKien;
+            }
         }
 
-        /// <summary>Loại cảnh báo an ninh (chuỗi LoaiBaoCao của KetQuaObjectAI) có đang được hiển thị không.</summary>
-        public static bool CoHienLoaiAnNinh(string loaiBaoCao)
+        /// <summary>Danh sách mọi loại cảnh báo an ninh, theo đúng thứ tự giá trị enum (= vị trí item trong combo).</summary>
+        public static readonly ThongTinLoaiAnNinh[] dsLoaiAnNinh = new[]
         {
-            LoaiCanhBaoAnNinh loai;
-            switch (loaiBaoCao)
+            new ThongTinLoaiAnNinh(LoaiCanhBaoAnNinh.DamDong,   "dam_dong",    EventTables.Crowd),
+            new ThongTinLoaiAnNinh(LoaiCanhBaoAnNinh.VungCam,   "vung_cam",    EventTables.RestrictedArea),
+            new ThongTinLoaiAnNinh(LoaiCanhBaoAnNinh.KhoiChay,  "khoi_chay",   EventTables.FireSmoke),
+            new ThongTinLoaiAnNinh(LoaiCanhBaoAnNinh.VungCamKM, "vung_cam_km", EventTables.RestrictedArea),
+            new ThongTinLoaiAnNinh(LoaiCanhBaoAnNinh.DanhNhau,  "danh_nhau",   EventTables.Fight)
+        };
+
+        public static ThongTinLoaiAnNinh ThongTinLoai(LoaiCanhBaoAnNinh loai) { return dsLoaiAnNinh[(int)loai]; }
+        public static string KhoaCuaLoai(LoaiCanhBaoAnNinh loai) { return ThongTinLoai(loai).Khoa; }
+        public static string BangSuKienCuaLoai(LoaiCanhBaoAnNinh loai) { return ThongTinLoai(loai).BangSuKien; }
+
+        /// <summary>Đổi khóa (vd "danh_nhau") sang loại; false nếu không phải loại cảnh báo an ninh được quản lý ở đây.</summary>
+        public static bool TryLayLoai(string khoa, out LoaiCanhBaoAnNinh loai)
+        {
+            khoa = (khoa ?? "").Trim();
+            foreach (ThongTinLoaiAnNinh t in dsLoaiAnNinh)
             {
-                case "dam_dong": loai = LoaiCanhBaoAnNinh.DamDong; break;
-                case "vung_cam": loai = LoaiCanhBaoAnNinh.VungCam; break;
-                case "vung_cam_km": loai = LoaiCanhBaoAnNinh.Nga; break;
-                case "khoi_chay": loai = LoaiCanhBaoAnNinh.KhoiChay; break;
-                default: return false;
+                if (string.Equals(t.Khoa, khoa, StringComparison.OrdinalIgnoreCase)) { loai = t.Loai; return true; }
             }
+            loai = default(LoaiCanhBaoAnNinh);
+            return false;
+        }
+
+        /// <summary>
+        /// Đọc baocao.json cạnh exe: { "khuonMat": bool, "bienSo": bool, "anNinh": ["dam_dong","vung_cam","khoi_chay","vung_cam_km","danh_nhau"] }.
+        /// anNinh = true / "all" hiện tất cả. Thiếu file / thiếu khóa / lỗi -> giữ giá trị mặc định. Khóa không nhận ra được ghi vào log.
+        /// </summary>
+        public static void LoadBaoCaoConfig()
+        {
+            try
+            {
+                string path = Path.Combine(Application.StartupPath, "baocao.json");
+                if (!File.Exists(path)) return;
+                var cfg = Newtonsoft.Json.Linq.JObject.Parse(File.ReadAllText(path));
+
+                var km = cfg["khuonMat"]; if (km != null && km.Type == Newtonsoft.Json.Linq.JTokenType.Boolean) isCoKhuonMat = (bool)km;
+                var bs = cfg["bienSo"]; if (bs != null && bs.Type == Newtonsoft.Json.Linq.JTokenType.Boolean) isCoBienSo = (bool)bs;
+
+                var an = cfg["anNinh"];
+                if (an == null) return;
+                if (an.Type == Newtonsoft.Json.Linq.JTokenType.Boolean)
+                {
+                    isCoAnNinh = (bool)an;
+                    loaiAnNinhHienThi = null;
+                }
+                else if (an.Type == Newtonsoft.Json.Linq.JTokenType.String)
+                {
+                    if (string.Equals((string)an, "all", StringComparison.OrdinalIgnoreCase)) { isCoAnNinh = true; loaiAnNinhHienThi = null; }
+                    else SaveToLogFile("LoadBaoCaoConfig: giá trị anNinh không hợp lệ '" + (string)an + "' (dùng true/false, \"all\" hoặc danh sách)");
+                }
+                else if (an.Type == Newtonsoft.Json.Linq.JTokenType.Array)
+                {
+                    var ds = new List<LoaiCanhBaoAnNinh>();
+                    foreach (var t in an)
+                    {
+                        LoaiCanhBaoAnNinh loai;
+                        if (TryLayLoai((string)t, out loai)) { if (!ds.Contains(loai)) ds.Add(loai); }
+                        else SaveToLogFile("LoadBaoCaoConfig: bỏ qua loại an ninh không nhận ra '" + (string)t + "'");
+                    }
+                    loaiAnNinhHienThi = ds.ToArray();
+                    isCoAnNinh = ds.Count > 0; // không bật loại nào -> ẩn luôn menu báo cáo an ninh
+                }
+            }
+            catch (Exception ex)
+            {
+                SaveToLogFile("LoadBaoCaoConfig: " + ex.Message);
+            }
+        }
+
+        /// <summary>Loại cảnh báo an ninh có đang được bật hiển thị không (null = bật tất cả).</summary>
+        public static bool CoHienLoaiAnNinh(LoaiCanhBaoAnNinh loai)
+        {
             return loaiAnNinhHienThi == null || Array.IndexOf(loaiAnNinhHienThi, loai) >= 0;
         }
 
-        /// <summary>Ẩn các item combo theo chỉ số (chỉ về hiển thị, vẫn giữ chỉ số): cao 0, không chọn được.</summary>
-        public static void AnItemTheoChiSo(ComboLoc cbx, int[] anIndex)
+        /// <summary>Theo chuỗi LoaiBaoCao của KetQuaObjectAI; chuỗi không phải loại an ninh quản lý ở đây -> false.</summary>
+        public static bool CoHienLoaiAnNinh(string loaiBaoCao)
         {
-            cbx.AnItem(anIndex);
+            LoaiCanhBaoAnNinh loai;
+            return TryLayLoai(loaiBaoCao, out loai) && CoHienLoaiAnNinh(loai);
         }
-        public static bool isCoBienSo = true;
-        public static bool isCoAnNinh = true;
+
+        /// <summary>
+        /// Nạp combo "Loại báo cáo" với đủ mọi loại cảnh báo an ninh theo thứ tự enum (tên do form quyết định),
+        /// rồi ẩn các loại đang tắt trong baocao.json. SelectedIndex vẫn là giá trị enum.
+        /// </summary>
+        public static void NapComboLoaiAnNinh(ComboLoc cbx, Func<LoaiCanhBaoAnNinh, string> tenHienThi)
+        {
+            var items = new List<object>();
+            var an = new List<int>();
+            foreach (ThongTinLoaiAnNinh t in dsLoaiAnNinh)
+            {
+                items.Add(tenHienThi(t.Loai));
+                if (!CoHienLoaiAnNinh(t.Loai)) an.Add((int)t.Loai);
+            }
+            cbx.NapItem(items.ToArray());
+            cbx.AnItem(an.ToArray());
+        }
+
+        /// <summary>
+        /// Ẩn các item của combo đòi hỏi tính năng đang tắt. tinhNangCuaItem[i] = các tính năng item gốc thứ i hiển thị
+        /// (vd KhuonMat | AnNinh cho "Khuôn mặt + An ninh"). Tính năng bật/tắt theo baocao.json.
+        /// </summary>
+        public static void LocComboTheoTinhNang(ComboLoc cbx, TinhNangBaoCao[] tinhNangCuaItem)
+        {
+            TinhNangBaoCao bat = 0;
+            if (isCoKhuonMat) bat |= TinhNangBaoCao.KhuonMat;
+            if (isCoBienSo) bat |= TinhNangBaoCao.BienSo;
+            if (isCoAnNinh) bat |= TinhNangBaoCao.AnNinh;
+
+            var an = new List<int>();
+            for (int i = 0; i < tinhNangCuaItem.Length && i < cbx.Items.Count; i++)
+                if ((tinhNangCuaItem[i] & ~bat) != 0) an.Add(i);
+            cbx.AnItem(an.ToArray());
+        }
+
         //Save event
         public static void SaveToLogFile(string logEvent)
         {
@@ -149,8 +251,6 @@ namespace STM_KhaiThac_AnNinh
         {
             public static Color Color_MainFormBackground = Color.FromArgb(51,53,71);
             public static Color Color_MainFormBackground2 = Color.FromArgb(70, 70, 70);
-            //0, 79, 159 //31,31,31
-            //public static Color Color_PanelTop = Color.FromArgb(0, 79, 159
             public static Color Color_PanelTop = Color.FromArgb(0, 80, 160);
             public static Color Color_PanelLeft = Color.FromArgb(51, 51, 51);
 
@@ -173,6 +273,14 @@ namespace STM_KhaiThac_AnNinh
     public class ComboLoc : ComboBox
     {
         private List<int> chiSoGoc;      // vị trí hiển thị -> chỉ số gốc (null = chưa lọc)
+
+        /// <summary>Nạp lại toàn bộ item và xóa trạng thái lọc cũ (chỉ số gốc = vị trí trong mảng).</summary>
+        public void NapItem(object[] items)
+        {
+            chiSoGoc = null;
+            Items.Clear();
+            Items.AddRange(items);
+        }
 
         /// <summary>Ẩn các item có chỉ số gốc trong danh sách (gọi sau khi đã nạp Items).</summary>
         public void AnItem(int[] anIndex)

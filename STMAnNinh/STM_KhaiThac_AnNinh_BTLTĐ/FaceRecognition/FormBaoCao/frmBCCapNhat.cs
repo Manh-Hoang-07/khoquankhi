@@ -30,19 +30,13 @@ namespace STM_KhaiThac_AnNinh
        
         private void frmBaoCaoCapNhat_Load(object sender, EventArgs e)
         {
-            // Khuôn mặt tắt: ẩn các lựa chọn có khuôn mặt (0: KM+BS+AN, 1: KM+BS, 2: KM+AN, 4: KM)
-            if (!StaticPool.isCoKhuonMat)
-                StaticPool.AnItemTheoChiSo(cbxLoaiHienThi, new[] { 0, 1, 2, 4 });
-            cbxLoaiHienThi.SelectedIndex = 5;
-            //LoadCanhBaoKhuonMat();
+            // Ẩn các lựa chọn có chứa nhóm báo cáo đang tắt trong baocao.json (thứ tự theo item gốc của combo)
+            const TinhNangBaoCao KM = TinhNangBaoCao.KhuonMat, BS = TinhNangBaoCao.BienSo, AN = TinhNangBaoCao.AnNinh;
+            StaticPool.LocComboTheoTinhNang(cbxLoaiHienThi, new[] { KM | BS | AN, KM | BS, KM | AN, BS | AN, KM, BS, AN });
+            cbxLoaiHienThi.SelectedIndex = 5; // mặc định "Biển số"; nếu đang bị ẩn thì tự chọn mục hiển thị đầu tiên
 
             DateTime dateFrom_ = new DateTime(DateTime.Now.Year, DateTime.Now.Month, DateTime.Now.Day, 0, 0, 0);
             Int64 countBS_CanhBao = 0;
-            //LoadCanhBaoBienSo(dateFrom_, ref countBS_CanhBao);
-            //if(countBS_CanhBao == 0)
-            //{
-            //    LoadCanhBaoBienSo(dateFrom_.AddDays(-1), ref countBS_CanhBao);
-            //}
 
             timer1.Start();
             timer2.Start();
@@ -103,7 +97,6 @@ namespace STM_KhaiThac_AnNinh
                         }
                         else
                         {
-                            //chiTietKhuonMat.FileAnhTrungKhop = MainForm.configs.ConvertPathImageToNetworkLink(dtr["FileAnhTrungKhop"].ToString(), dtr["IPMayXuLy"].ToString());
                             chiTietKhuonMat.FileAnhTrungKhop = MainForm.configs.ConvertPathImageToNetworkLink(dtr["FileAnhTrungKhop"].ToString(), MainForm.configs.ipMayCATP);
 
                             chiTietKhuonMat.FileAnh = MainForm.configs.ConvertPathImageToNetworkLink(dtr["FileAnh"].ToString(), dtr["IPMayXuLy"].ToString());
@@ -230,7 +223,6 @@ namespace STM_KhaiThac_AnNinh
                         chiTietBienSo.MauXe = item.Source.MauXe;
                         chiTietBienSo.LoaiXe = item.Source.VehicleType;
 
-                        //chiTietBienSo.chiTietJsonBienSoAI = item.Source.chiTietJsonBienSoAI;
                         chiTietBienSo.IsMoCua = false;// kiểm tra đối tượng không có trong danh sách cảnh báo theo nhóm
                         chiTietBienSo.DonViTruyTim = item.Source.DonVi;
                         chiTietBienSo.GhiChuBienSoDen = item.Source.GhiChuDoiTuong;
@@ -416,16 +408,9 @@ namespace STM_KhaiThac_AnNinh
                                         }
                                         Task.Run(() => MainForm.configs.PlaySoundFile(Application.StartupPath + "\\sound\\redalert.wav"));
                                     }
-                                    //MessageBox.Show(configs.thoiGianHienCanhBaoPopup.ToString());
-                                    //if (configs.thoiGianHienCanhBaoPopup > 0 && configs.isGomNhomDoiChieuGiong) /*Hiển thị popup cảnh báo*/
                                     if (MainForm.configs.thoiGianHienCanhBaoPopup > 0) /*Hiển thị popup cảnh báo*/
                                     {
                                         ThongTinKhuonMatGiong frm = new ThongTinKhuonMatGiong();
-                                        //if (this.MaUID != "")
-                                        //    frm.MaUID = this.MaUID;
-                                        //else if (this.objectKM.MaUID != "")
-                                        //    frm.MaUID = this.objectKM.MaUID;
-                                        //frm.countLapLai = this.countLapLai;
                                         frm.ObjectKM = mqtt_WebBaoCao_KM;
                                         frm.CountDemNguoc = MainForm.configs.thoiGianHienCanhBaoPopup;
 
@@ -458,13 +443,7 @@ namespace STM_KhaiThac_AnNinh
                                         {
                                             faceKMControl.ObjectKM = mqtt_WebBaoCao_KM;
 
-                                            //faceKMControl.IDEvent = mqtt_WebBaoCao_KM.IDEvent;
-                                            //faceKMControl.fileAnh = mqtt_WebBaoCao_KM.fileAnh;
-                                            //faceKMControl.FileAnhTrungKhop = mqtt_WebBaoCao_KM.fileAnhTrungKhop + "KM.jpg";
 
-                                            //faceKMControl.ThongTin = mqtt_WebBaoCao_KM.viTri + " - " + mqtt_WebBaoCao_KM.tenNhanVien + " - " + mqtt_WebBaoCao_KM.thoiGian;
-                                            //faceKMControl.FaceDateTime = DateTime.ParseExact(mqtt_WebBaoCao_KM.thoiGian, "dd/MM/yyyy HH:mm:ss", CultureInfo.InvariantCulture);
-                                            //faceKMControl.idDoiTuong = ketQuaKhuonMat.IDDoiTuong;
                                             break;
                                         }
                                     }
@@ -479,12 +458,8 @@ namespace STM_KhaiThac_AnNinh
                                         {
                                             faceKMControl.ObjectKM = mqtt_WebBaoCao_KM;
 
-                                            //faceKMControl.IDEvent = mqtt_WebBaoCao_KM.IDEvent;
-                                            //faceKMControl.fileAnh = mqtt_WebBaoCao_KM.fileAnh;
                                             ////faceKMControl.FileAnhTrungKhop = mqtt_WebBaoCao_KM.fileAnhTrungKhop + "KM.jpg";
 
-                                            //faceKMControl.ThongTin = mqtt_WebBaoCao_KM.viTri + " - " + mqtt_WebBaoCao_KM.thoiGian;
-                                            //faceKMControl.FaceDateTime = DateTime.ParseExact(mqtt_WebBaoCao_KM.thoiGian, "dd/MM/yyyy HH:mm:ss", CultureInfo.InvariantCulture);
                                             ////faceKMControl.idDoiTuong = ketQuaKhuonMat.IDDoiTuong;
                                             break;
                                         }
@@ -531,7 +506,6 @@ namespace STM_KhaiThac_AnNinh
 
                             if (ucBienSo.ObjectBS.IsDoiChieuOK)
                             {
-                                // faceInfo.setColor(Color.Red);
                                 flpBSCanhBao.Controls.Add(ucBienSo);
                                 flpBSCanhBao.SafeInvoke(d => d.Controls.SetChildIndex(ucBienSo, 0));
                                 if (flpBSCanhBao.Controls.Count >= 20)
@@ -548,13 +522,6 @@ namespace STM_KhaiThac_AnNinh
                                     Task.Run(() => MainForm.configs.PlaySoundFile(Application.StartupPath + "\\sound\\redalert.wav"));
                                 }
 
-                                //if (MainForm.configs.thoiGianHienCanhBaoPopup > 0) /*Hiển thị popup cảnh báo*/
-                                //{
-                                //    ThongTinBienSo frm = new ThongTinBienSo();
-                                //    frm.ObjectBS = mqtt_WebBaoCao_BS;
-                                //    frm.CountDemNguoc = MainForm.configs.thoiGianHienCanhBaoPopup;
-                                //    frm.ShowDialog(this);
-                                //}
                             }
                             else
                             {
@@ -574,7 +541,6 @@ namespace STM_KhaiThac_AnNinh
             }
             catch (Exception ex)
             {
-                //MessageBox.Show(ex.ToString());
                 Configuration.logger.Error(ex.ToString());
             }
         }
@@ -621,120 +587,15 @@ namespace STM_KhaiThac_AnNinh
                                 Task.Run(() => MainForm.configs.PlaySoundFile(Application.StartupPath + "\\sound\\redalert.wav"));
                             }
 
-                            //ThongTinAnNinh frm = new ThongTinAnNinh();
-                            //frm.ObjectAN = mqtt_WebBaoCao_AN;
-                            //frm.CountDemNguoc = MainForm.configs.thoiGianHienCanhBaoPopup;
-                            //frm.ShowDialog(this);
                         }
                     });
 
-                    //this.Invoke((MethodInvoker)delegate
-                    //{
-                    //    while (MainForm.configs.listAnNinhsBCCapNhat_DN.Count > 0)
-                    //    {
-                    //        try
-                    //        {
-                    //            string data = (string)MainForm.configs.listAnNinhsBCCapNhat_DN.Dequeue();
-                    //            MQTT_WebBaoCao_BS mqtt_WebBaoCao_AN = JsonConvert.DeserializeObject<MQTT_WebBaoCao_BS>(data);
-                    //            //bool isTiepTuc = false;
-                    //            //if (MainForm.configs.currentUser.Lever == 0 || MainForm.configs.currentUser.IsKhaiThacAll)
-                    //            //{
-                    //            //    isTiepTuc = true;
-                    //            //}
-                    //            //else
-                    //            //{
-                    //            //    List<string> listIDDiemGSSplit = MainForm.configs.currentUser.ListIDDiemGS.Split('-').ToList();
-                    //            //    if (listIDDiemGSSplit.Contains(mqtt_WebBaoCao_AN.maSoDiemGS.ToString()))
-                    //            //    {
-                    //            //        isTiepTuc = true;
-                    //            //    }
-                    //            //}
-                    //            //if (isTiepTuc)
-                    //            {
-                    //                FaceInfoPanel_AnNinh faceInfo = new FaceInfoPanel_AnNinh();
-                    //                //faceInfo.Tag = i;
-                    //                faceInfo.TenCam = mqtt_WebBaoCao_AN.viTri;
-                    //                faceInfo.FaceDateTime = DateTime.ParseExact(mqtt_WebBaoCao_AN.thoiGian, "dd/MM/yyyy HH:mm:ss", CultureInfo.InvariantCulture);
-                    //                faceInfo.FaceImageFile = mqtt_WebBaoCao_AN.fileAnhAN;
-                    //                faceInfo.fileAnh = mqtt_WebBaoCao_AN.fileAnh;
-                    //                faceInfo.fileAnhGoc = mqtt_WebBaoCao_AN.fileAnh;
 
-                    //                faceInfo.ThongTin = mqtt_WebBaoCao_AN.bienSo + " - " + faceInfo.TenCam + " - " + faceInfo.FaceDateTime.ToString("HH:mm:ss");
-                    //                if (mqtt_WebBaoCao_AN.loiViPham == "DanhNhau")
-                    //                {
-                    //                    faceInfo.TieuDe = "Đánh nhau";
-                    //                    faceInfo.loaiBaoCao = 2;
-                    //                    faceInfo.tblTenBang = "tblEventDanhNhau_" + faceInfo.FaceDateTime.ToString("yyyy_MM");
-                    //                }
-                    //                else if (mqtt_WebBaoCao_AN.loiViPham == "VungCam")
-                    //                {
-                    //                    faceInfo.TieuDe = "Vùng cấm";
-                    //                    faceInfo.loaiBaoCao = 3;
-                    //                    faceInfo.tblTenBang = "tblEventVungCam_" + faceInfo.FaceDateTime.ToString("yyyy_MM");
-                    //                }
-                    //                else if (mqtt_WebBaoCao_AN.loiViPham == "DamDong")
-                    //                {
-                    //                    faceInfo.TieuDe = "Đám đông";
-                    //                    faceInfo.loaiBaoCao = 4;
-                    //                    faceInfo.tblTenBang = "tblEventDamDong_" + faceInfo.FaceDateTime.ToString("yyyy_MM");
-                    //                }
-                    //                else if (mqtt_WebBaoCao_AN.loiViPham == "VuKhi")
-                    //                {
-                    //                    faceInfo.TieuDe = "Vũ khí";
-                    //                    faceInfo.loaiBaoCao = 5;
-                    //                    faceInfo.tblTenBang = "tblEventVuKhi_" + faceInfo.FaceDateTime.ToString("yyyy_MM");
-                    //                }
-                    //                else if (mqtt_WebBaoCao_AN.loiViPham == "Nga")
-                    //                {
-                    //                    faceInfo.TieuDe = "Cảnh báo Ngã";
-                    //                    faceInfo.loaiBaoCao = 6;
-                    //                    faceInfo.tblTenBang = "tblEventNga_" + faceInfo.FaceDateTime.ToString("yyyy_MM");
-                    //                }
-                    //                else if (mqtt_WebBaoCao_AN.loiViPham == "KhoiChay")
-                    //                {
-                    //                    faceInfo.TieuDe = "Khói cháy";
-                    //                    faceInfo.loaiBaoCao = 7;
-                    //                    faceInfo.tblTenBang = "tblEventKhoiChay_" + faceInfo.FaceDateTime.ToString("yyyy_MM");
-                    //                }
-                    //                else if (mqtt_WebBaoCao_AN.loiViPham == "CamChe")
-                    //                {
-                    //                    faceInfo.TieuDe = "Cam che";
-                    //                    faceInfo.loaiBaoCao = 8;
-                    //                    faceInfo.tblTenBang = "tblEventCamChe_" + faceInfo.FaceDateTime.ToString("yyyy_MM");
-                    //                }
-                    //                else if (mqtt_WebBaoCao_AN.loiViPham == "TaiNan")
-                    //                {
-                    //                    faceInfo.TieuDe = "Tai nạn";
-                    //                    faceInfo.loaiBaoCao = 9;
-                    //                    faceInfo.tblTenBang = "tblEventTN_" + faceInfo.FaceDateTime.ToString("yyyy_M");
-                    //                }
-                    //                else if (mqtt_WebBaoCao_AN.loiViPham == "KhongBS")
-                    //                {
-                    //                    faceInfo.TieuDe = "Xe không biển số";
-                    //                    faceInfo.loaiBaoCao = 10;
-                    //                    faceInfo.tblTenBang = "tblEventKhongBS_" + faceInfo.FaceDateTime.ToString("yyyy_M");
-                    //                }
 
-                    //                faceInfo.IDEvent = mqtt_WebBaoCao_AN.IDEvent;
-                    //                flpANCanhBao.Controls.Add(faceInfo);
-                    //                flpANCanhBao.SafeInvoke(d => d.Controls.SetChildIndex(faceInfo, 0));
-                    //                if (flpANCanhBao.Controls.Count >= MainForm.configs.soKhuonMatPhanTrang)
-                    //                {
-                    //                    flpANCanhBao.Controls.RemoveAt(flpANCanhBao.Controls.Count - 1);
-                    //                }
-                    //            }
-                    //        }
-                    //        catch (Exception ex)
-                    //        {
-                    //            Configuration.logger.Error(ex.ToString());
-                    //        }
-                    //    }
-                    //});
                 }
             }
             catch (Exception ex)
             {
-                //MessageBox.Show(ex.ToString());
                 Configuration.logger.Error(ex.ToString());
             }
 
@@ -760,7 +621,6 @@ namespace STM_KhaiThac_AnNinh
             }
             catch (Exception ex)
             {
-                //MessageBox.Show(ex.ToString());
                 Configuration.logger.Error(ex.ToString());
             }
         }

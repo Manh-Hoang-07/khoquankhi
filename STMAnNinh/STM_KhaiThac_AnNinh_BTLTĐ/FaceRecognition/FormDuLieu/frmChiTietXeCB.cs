@@ -333,12 +333,6 @@ namespace STM_KhaiThac_AnNinh
 
             if (!isXeBienSoDen)
             {
-                //panel1.Visible = false;
-                //txtDescription.Location = new Point(txtDescription.Location.X, txtDescription.Location.Y - 80);
-                //lblGhiChu.Location = new Point(lblGhiChu.Location.X, lblGhiChu.Location.Y - 80);
-                //btnOK.Location = new Point(btnOK.Location.X, btnOK.Location.Y - 80);
-                //btnCancel.Location = new Point(btnCancel.Location.X, btnCancel.Location.Y - 80);
-                //this.Height = this.Height - 80;                
             }
 
             if (checkDisplayOnly)
@@ -512,7 +506,6 @@ namespace STM_KhaiThac_AnNinh
                     {
                         this.Location = _normalWindowLocation;
                         this.Size = _normalWindowSize;
-                        //_MaxButton.CFormState = MinMaxButton.CustomFormState.Normal;
                         isWindowMaximized = false;
                     }
                 }
@@ -532,7 +525,6 @@ namespace STM_KhaiThac_AnNinh
                     Rectangle rect = Screen.PrimaryScreen.WorkingArea;
                     this.Location = new Point(0, 0);
                     this.Size = new System.Drawing.Size(rect.Width, rect.Height);
-                    //_MaxButton.CFormState = MinMaxButton.CustomFormState.Maximize;
                     isWindowMaximized = true;
                 }
             }
@@ -546,24 +538,7 @@ namespace STM_KhaiThac_AnNinh
 
         private void _MaxButton_Click(object sender, EventArgs e)
         {
-            //if (isWindowMaximized)
-            //{
-            //    this.Location = _normalWindowLocation;
-            //    this.Size = _normalWindowSize;
-            //    _MaxButton.CFormState = MinMaxButton.CustomFormState.Normal;
-            //    isWindowMaximized = false;
-            //}
-            //else
-            //{
-            //    _normalWindowSize = this.Size;
-            //    _normalWindowLocation = this.Location;
 
-            //    Rectangle rect = Screen.PrimaryScreen.WorkingArea;
-            //    this.Location = new Point(0, 0);
-            //    this.Size = new System.Drawing.Size(rect.Width, rect.Height);
-            //    _MaxButton.CFormState = MinMaxButton.CustomFormState.Maximize;
-            //    isWindowMaximized = true;
-            //}
         }
 
         private void _MinButton_Click(object sender, EventArgs e)

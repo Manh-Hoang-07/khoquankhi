@@ -93,23 +93,7 @@ namespace STM_KhaiThac_AnNinh
 
                         idElasticBienSo_LoadDatabase = item.Id;
 
-                        //string imageFile = item.Source.VehicleImagePath;
-                        //string fileAnhGoc = imageFile;
 
-                        //if (imageFile.Contains("BBAI"))
-                        //{
-                        //    int indexBBAI = imageFile.IndexOf("BBAI");
-                        //    fileAnhGoc = fileAnhGoc.Substring(0, indexBBAI) + "BBAI.jpg";
-                        //}
-                        //string ipMayXuLy = Configuration.ipMayXuLyBienSo;
-                        //if (dtTime.AddDays(1).Date >= DateTime.Now.Date)
-                        //{
-                        //    ipMayXuLy = item.Source.IPMay;
-                        //}
-                        //currentIPMay = ipMayXuLy;
-                        //currentFileAnhGoc = fileAnhGoc;
-                        //MainForm.configs.LoadAnh(imageFile + ".jpg", picMatDoiTuong0);
-                        //MainForm.configs.LoadAnh(fileAnhGoc + ".VeHinh.jpg", picAnhDoiTuong);
 
                         string pathImageBienSo = item.Source.PathImageBienSo;
                         string pathImagePhuongTien = item.Source.PathImagePhuongTien;
@@ -260,8 +244,6 @@ namespace STM_KhaiThac_AnNinh
                             System.Drawing.Image image = picAnhDoiTuong.Image;
                             using (Graphics g = Graphics.FromImage(image))
                             {
-                                //Font font = new Font("Arial", 20, FontStyle.Bold, GraphicsUnit.Pixel);
-                                //Font fontNho = new Font("Arial", 14, FontStyle.Bold, GraphicsUnit.Pixel);
                                 SolidBrush blueBrush = new SolidBrush(Color.Red);
                                 Pen penRed = new Pen(Color.Red, 5);
 
@@ -291,7 +273,6 @@ namespace STM_KhaiThac_AnNinh
                                     recVePhuongTien = new Rectangle(rec_x, rec_y, rec_w, rec_h);
                                     g.DrawRectangle(penRed, recVePhuongTien);
 
-                                    //g.DrawString("cao/rong " + (double)rec_h / rec_w, drawFont, drawBrush, rec_x, rec_y);
                                 }
                             }
                         }
@@ -328,19 +309,16 @@ namespace STM_KhaiThac_AnNinh
             {
                 Bitmap bmp = new Bitmap(picAnhDoiTuong.Image);
                 saveFileDialog1.FileName = fileAnhGoc.Substring(fileAnhGoc.LastIndexOf("\\") + 1);
-                //saveFileDialog1.FileName = "anh" + DateTime.Now.ToString("dd_MM_yyyy_HH_mm_ss");
                 if (saveFileDialog1.ShowDialog() == DialogResult.OK)
                 {
                     // create video source
                     string copyAdrress = saveFileDialog1.FileName;
-                    //System.IO.File.Copy(fileAnhGoc, copyAdrress);              
                     bmp.Save(copyAdrress, ImageFormat.Jpeg);
                 }
              
             }
             catch (Exception ex)
             {
-                //logger.Error(ex.ToString());
             }
         }
 
@@ -394,14 +372,11 @@ namespace STM_KhaiThac_AnNinh
         {
             try
             {
-                if (MainForm.configs.currentUser.BCSuKien.Contains("Sua=True"))
+                if (MainForm.configs.currentUser.Has("event_report.update"))
                 {
                     frmXacNhanXuLyCanhBao frm = new frmXacNhanXuLyCanhBao();
                     if (frm.ShowDialog() == DialogResult.OK)
                     {
-                        //TocDoXe = 2, //tuong ung TrangThaiKiemDuyet
-                        //LyDoBoBienSo = frm.LyDo,//tuong ung GhiChuKiemDuyet
-                        //ChucVu = MainForm.configs.currentUser.Name //tuong ung NguoiKiemDuyet
 
                         string idEvent = idElasticBienSo;
                         string bangEvent = tenBang;

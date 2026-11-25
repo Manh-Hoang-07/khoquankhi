@@ -63,15 +63,11 @@ namespace STM_KhaiThac_AnNinh
 
                     objectKM.LoaiBaoCao = "khuon_mat";
                     objectKM.IndexCam = Convert.ToInt32(dtr["indexCamera"].ToString());
-                    //objectKM.TenCam = dtr["TenCam"].ToString();
 
-                    //objectKM.EventDateTime = Convert.ToDateTime(dtr["EventDateTime"].ToString());
                     objectKM.MaSoDiemGS = Convert.ToInt32(dtr["CameraID"].ToString());
 
                     objectKM.IsDoiChieuOK = Convert.ToBoolean(dtr["IsDoiChieuThanhCong"].ToString());
-                    //objectKM.IdEvent = Convert.ToInt64(dtr["ID"].ToString());
 
-                    //objectKM.TenDoiTuong = dtr["TenNhanVien"].ToString();
                     objectKM.IdDoiTuong = Convert.ToInt32(dtr["IDNhanVien"].ToString());
 
                     objectKM.PhongBan = dtr["PhongBan"].ToString();
@@ -120,13 +116,8 @@ namespace STM_KhaiThac_AnNinh
                     objectKM.FaceRecHeight = Convert.ToInt32(dtr["FaceRecHeight"].ToString());
                     objectKM.ListFaceRecs = dtr["ListRec"].ToString();
 
-                    //objectKM.MaKhongMoCua = dtr["MaKhongMoCua"].ToString();
 
-                    //if (dtr["IsMoCua"].ToString() != "")
-                    //{
-                    //    objectKM.IsMoCua = Convert.ToBoolean(dtr["IsMoCua"].ToString());
 
-                    //}
 
                     objectKM.GioiTinh = dtr["GioiTinh"].ToString();
                     objectKM.Tuoi = Convert.ToInt32(dtr["Tuoi"].ToString());
@@ -144,7 +135,6 @@ namespace STM_KhaiThac_AnNinh
                     objectKM.ViDo = dtr["ViDo"].ToString();
                     objectKM.MaUID = dtr["MaUID"].ToString();
                     countLapLai = Convert.ToInt32(dtr["CountLapLai"].ToString());
-                    //dsChiTietKhuonMat.Add(objectKM);
                 }
                 table.Dispose();
 
@@ -154,8 +144,6 @@ namespace STM_KhaiThac_AnNinh
 
 
 
-                //Clipboard.SetText(commandString);
-                //MessageBox.Show(commandString);
 
                 bmpAnhGoc = new Bitmap(picAnhDoiTuong.Image);
 
@@ -190,12 +178,6 @@ namespace STM_KhaiThac_AnNinh
                                     int recy = Convert.ToInt32(dtr2["FaceRecY"].ToString());
                                     g.DrawString(hoTen, font, Brushes.Yellow, recx, recy - fontSize);
                                 }
-                                //else
-                                //{
-                                //    int recx = objectKM.FaceRecX;
-                                //    int recy = objectKM.FaceRecY;
-                                //    g.DrawString("KM", font, Brushes.Green, recx, recy - fontSize);
-                                //}
                             }
                         }
                     }
@@ -220,12 +202,6 @@ namespace STM_KhaiThac_AnNinh
                         int recy = objectKM.FaceRecY;
                         g2.DrawString(hoTen, font2, Brushes.Red, recx, recy - fontSize);
                     }
-                    //else
-                    //{
-                    //    int recx = objectKM.FaceRecX;
-                    //    int recy = objectKM.FaceRecY;
-                    //    g2.DrawString("KM", font2, Brushes.Red, recx, recy - fontSize);
-                    //}
                 }
 
                 #endregion
@@ -259,11 +235,8 @@ namespace STM_KhaiThac_AnNinh
                             for (int i = 0; i < nhanVien.ThongTinKhuonMat.Count; i++)
                             {
                                 JsonAnhKhuonMat json = nhanVien.ThongTinKhuonMat[i];
-                                //MessageBox.Show(json.fileAnh + "KM.jpg");
-                                //if (File.Exists(json.fileAnh + "KM.jpg"))
                                 {
                                     PictureBox pic = new PictureBox();
-                                    //pic.Image = Image.FromFile(json.fileAnh + "KM.jpg");
                                     pic.SizeMode = PictureBoxSizeMode.StretchImage;
                                     pic.Height = picKhuonMatTemp.Height;
                                     pic.Width = picKhuonMatTemp.Width;
@@ -284,11 +257,6 @@ namespace STM_KhaiThac_AnNinh
                 }
                 #endregion
 
-                //string maKhongMoCua = objectKM.MaKhongMoCua;
-                //if (maKhongMoCua.Contains("999"))
-                //{
-                //    lblTieuDe.Text += " - NGHI NGỜ GIẢ MẠO";
-                //}
 
 
                 btnDoiAnhGomNhom.Visible = File.Exists(objectKM.PathAIDacTinhKM);
@@ -305,12 +273,8 @@ namespace STM_KhaiThac_AnNinh
                 txtKinhDo.Text = StaticPool.language != "en-US" ? "Kinh độ : " : "Longitude: " + objectKM.KinhDo;
                 txtViDo.Text = StaticPool.language != "en-US" ? "Vĩ độ : " : "Latitude: " + objectKM.ViDo;
 
-                //khoiTaoMapControl();
 
-                //hienViTriCamera();
 
-                //panelXemAnh.Width = panelXemAnh.Width + map.Width + 5;
-                //picAnhDoiTuong.Width = panelXemAnh.Width;
 
                 if (picAnhDoiTuong.Image != null)
                 {
@@ -371,7 +335,6 @@ namespace STM_KhaiThac_AnNinh
                 markers.Markers.Add(marker);
                 map.Overlays.Add(markers);
 
-                //map.ZoomAndCenterMarkers("markers");
                 map.Position = pointCam;
 
                 map.Zoom--;
@@ -401,7 +364,6 @@ namespace STM_KhaiThac_AnNinh
             try
             {
                 saveFileDialog1.FileName = objectKM.PathImageToanCanh;
-                //saveFileDialog1.FileName = "anh" + DateTime.Now.ToString("dd_MM_yyyy_HH_mm_ss");
                 if (saveFileDialog1.ShowDialog() == DialogResult.OK)
                 {
                     // create video source
@@ -411,7 +373,6 @@ namespace STM_KhaiThac_AnNinh
             }
             catch (Exception ex)
             {
-                //logger.Error(ex.ToString());
             }
         }
 
@@ -433,22 +394,8 @@ namespace STM_KhaiThac_AnNinh
 
         private void picKhuonMatTemp_DoubleClick(object sender, EventArgs e)
         {
-            //string fileAnhTrungKhop = dtr["FileAnhTrungKhop"].ToString();
-            //if (File.Exists(fileAnhTrungKhop + "KM.jpg"))
-            //{
-            //currentKMTemp = fileAnhTrungKhop + "KM.jpg";
-            //currentDacDiemTemp = fileAnhTrungKhop + "DacDiemAI";
 
-            //try
-            //{
 
-            //    File.Copy(currentDacDiemTemp, "c:\\temp");
-            //    File.Copy(currentKMTemp, "c:\\temp.jpg");
-            //}
-            //catch (Exception ex)
-            //{
-            //    MessageBox.Show(ex.ToString());
-            //}
 
 
         }
@@ -505,7 +452,6 @@ namespace STM_KhaiThac_AnNinh
             try
             {
                 saveFileDialog1.FileName = objectKM.PathImageToanCanh;
-                //saveFileDialog1.FileName = "anh" + DateTime.Now.ToString("dd_MM_yyyy_HH_mm_ss");
                 if (saveFileDialog1.ShowDialog() == DialogResult.OK)
                 {
                     // create video source
@@ -515,7 +461,6 @@ namespace STM_KhaiThac_AnNinh
             }
             catch (Exception ex)
             {
-                //logger.Error(ex.ToString());
             }
         }
 
@@ -543,7 +488,6 @@ namespace STM_KhaiThac_AnNinh
         {
             try
             {
-                //if (MainForm.configs.currentUser.BCSuKien.Contains("Sua=True"))
                 if (MainForm.configs.currentUser != null)
                 {
                     frmXacNhanXuLyCanhBao frm = new frmXacNhanXuLyCanhBao();
@@ -577,7 +521,6 @@ namespace STM_KhaiThac_AnNinh
                 else
                 {
                     frmMessage frm = new frmMessage();
-                    //frm.Message = StaticPool.language != "en-US" ?  "Tài khoản của bạn không được quyền thao tác này" : "Your account is not authorized to do this";
                     frm.Message = StaticPool.language != "en-US" ? "Chưa đăng nhập" : "Not Logged In";
                     frm.ShowDialog();
                 }

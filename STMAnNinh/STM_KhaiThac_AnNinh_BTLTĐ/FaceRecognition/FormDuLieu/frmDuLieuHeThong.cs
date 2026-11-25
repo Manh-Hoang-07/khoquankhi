@@ -76,7 +76,6 @@ namespace STM_KhaiThac_AnNinh
                     {
                         this.Location = _normalWindowLocation;
                         this.Size = _normalWindowSize;
-                        //_MaxButton.CFormState = MinMaxButton.CustomFormState.Normal;
                         isWindowMaximized = false;
                     }
                 }
@@ -96,7 +95,6 @@ namespace STM_KhaiThac_AnNinh
                     Rectangle rect = Screen.PrimaryScreen.WorkingArea;
                     this.Location = new Point(0, 0);
                     this.Size = new System.Drawing.Size(rect.Width, rect.Height);
-                    //_MaxButton.CFormState = MinMaxButton.CustomFormState.Maximize;
                     isWindowMaximized = true;
                 }
             }
@@ -114,7 +112,6 @@ namespace STM_KhaiThac_AnNinh
             {
                 this.Location = _normalWindowLocation;
                 this.Size = _normalWindowSize;
-                //_MaxButton.CFormState = MinMaxButton.CustomFormState.Normal;
                 isWindowMaximized = false;
             }
             else
@@ -125,7 +122,6 @@ namespace STM_KhaiThac_AnNinh
                 Rectangle rect = Screen.PrimaryScreen.WorkingArea;
                 this.Location = new Point(0, 0);
                 this.Size = new System.Drawing.Size(rect.Width, rect.Height);
-                //_MaxButton.CFormState = MinMaxButton.CustomFormState.Maximize;
                 isWindowMaximized = true;
             }
         }
@@ -196,12 +192,7 @@ namespace STM_KhaiThac_AnNinh
                     frm.Message = StaticPool.language != "en-US" ? "Bạn có muốn chuyển dữ liệu Phòng Ban đã lưu với tên " : "Do you want to change saved Department data with the name " + listSuaPhongBan[i].tenCu + StaticPool.language != "en-US" ? " sang tên mới " : " to the new name " + listSuaPhongBan[i].tenMoi;
                     if (frm.ShowDialog() == DialogResult.OK)
                     {
-                        //DateTime now = MainForm.configs.ServerTimeNow;
-                        //while ((now.Year * 12 + now.Month) >= (2018*12 + 12))
-                        //{
                         MainForm.configs.Try(() => MainForm.configs.Repo.Employees.RenameValue("department", listSuaPhongBan[i].tenCu, listSuaPhongBan[i].tenMoi));
-                        //    now = now.AddMonths(-1);
-                        //}
                     }
                 }
             }
@@ -213,12 +204,7 @@ namespace STM_KhaiThac_AnNinh
                     frm.Message = StaticPool.language != "en-US" ? "Bạn có muốn chuyển dữ liệu Chức Vụ đã lưu với tên " : "Do you want to change saved Position data with name " + listSuaChucVu[i].tenCu + StaticPool.language != "en-US" ? " sang tên mới " : " to the new name " + listSuaChucVu[i].tenMoi;
                     if (frm.ShowDialog() == DialogResult.OK)
                     {
-                        //DateTime now = MainForm.configs.ServerTimeNow;
-                        //while ((now.Year * 12 + now.Month) >= (2018 * 12 + 12))
-                        //{
                         MainForm.configs.Try(() => MainForm.configs.Repo.Employees.RenameValue("position", listSuaChucVu[i].tenCu, listSuaChucVu[i].tenMoi));
-                        //    now = now.AddMonths(-1);
-                        //}
                     }
                 }
             }
@@ -230,34 +216,11 @@ namespace STM_KhaiThac_AnNinh
                     frm.Message = StaticPool.language != "en-US" ? "Bạn có muốn chuyển dữ liệu Nhóm đã lưu với tên " : "Do you want to change saved Group data with name" + listSuaNhom[i].tenCu + StaticPool.language != "en-US" ? " sang tên mới " : " to the new name " + listSuaNhom[i].tenMoi;
                     if (frm.ShowDialog() == DialogResult.OK)
                     {
-                        //DateTime now = MainForm.configs.ServerTimeNow;
-                        //while ((now.Year * 12 + now.Month) >= (2018 * 12 + 12))
-                        //{
                         MainForm.configs.Try(() => MainForm.configs.Repo.Employees.RenameValue("group_name", listSuaNhom[i].tenCu, listSuaNhom[i].tenMoi));
-                        //now = now.AddMonths(-1);
-                        //}
                     }
                 }
             }
 
-            //if (listSuaDiaDiem.Count > 0)
-            //{
-            //for (int i = 0; i < listSuaDiaDiem.Count; i++)
-            //{
-            //    frmQuestion frm = new frmQuestion();
-            //    frm.Message = "Bạn có muốn chuyển dữ liệu Địa điểm đã lưu với tên " + listSuaDiaDiem[i].tenCu + " sang tên mới " + listSuaDiaDiem[i].tenMoi;
-            //    if (frm.ShowDialog() == DialogResult.OK)
-            //    {
-            //        //DateTime now = MainForm.configs.ServerTimeNow;
-            //        //while ((now.Year * 12 + now.Month) >= (2018 * 12 + 12))
-            //        //{
-            //        string commandUpdate = "update tblNhanVien set Nhom = N'" + listSuaNhom[i].tenMoi + "' where Nhom = N'" + listSuaNhom[i].tenCu + "'";
-            //        MainForm.configs.ExecuteCommand(commandUpdate);
-            //        //now = now.AddMonths(-1);
-            //        //}
-            //    }
-            //}
-            //}
 
             //kiểm tra lịch mở cửa
             if (dataGridViewLichMoCua.Rows.Count == 0)
@@ -685,10 +648,6 @@ namespace STM_KhaiThac_AnNinh
                         int index = listGhiChu.FindStringExact(frm.ThongTin);
                         if (index == -1) //sửa tên
                         {
-                            //SuaTenThongTin suaTenThongTin = new SuaTenThongTin();
-                            //suaTenThongTin.tenCu = listGhiChu.SelectedItem.ToString();
-                            //suaTenThongTin.tenMoi = frm.ThongTin;
-                            //listSuaGhiChuXuLy.Add(suaTenThongTin);
 
                             listGhiChu.Items[listGhiChu.SelectedIndex] = frm.ThongTin;
                         }
@@ -1109,8 +1068,6 @@ namespace STM_KhaiThac_AnNinh
                             string mota = StaticPool.language != "en-US" ? "Thêm lịch mở cửa mới : " : "Add new schedule: " + txtTenLich.Text + "; " + MainForm.configs.currentUser.Name;
                             MainForm.configs.GhiLog(mota);
 
-                            //Int64 idEvent = Convert.ToInt64(ob.ToString());
-                            //thêm vào datagridview
 
                             dataGridViewLichMoCua.Rows.Add(dataGridViewLichMoCua.RowCount + 1, ob.ToString(), txtTenLich.Text, trangThai);
                             dataGridViewLichMoCua.CurrentCell = dataGridViewLichMoCua[0, dataGridViewLichMoCua.RowCount - 1];
@@ -1138,8 +1095,6 @@ namespace STM_KhaiThac_AnNinh
                             string mota = StaticPool.language != "en-US" ? "Sửa lịch mở cửa: " : "Update schedule: " + txtTenLich.Text + "; " + MainForm.configs.currentUser.Name;
                             MainForm.configs.GhiLog(mota);
 
-                            //Int64 idEvent = Convert.ToInt64(ob.ToString());
-                            //thêm vào datagridview
                             dataGridViewLichMoCua.CurrentRow.Cells["TenLichColumn"].Value = txtTenLich.Text;
                             dataGridViewLichMoCua.CurrentRow.Cells["TrangThaiColumn"].Value = trangThai;
                             resetLichMoCua();

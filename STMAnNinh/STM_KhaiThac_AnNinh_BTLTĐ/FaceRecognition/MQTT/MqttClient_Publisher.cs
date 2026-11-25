@@ -138,7 +138,6 @@ namespace STM_KhaiThac_AnNinh
             }
             catch (Exception ex)
             {
-                //MainForm.configs.ErrorLog(ex.ToString());
                 Configuration.logger.Error(ex.ToString());
             }
         }
@@ -157,7 +156,6 @@ namespace STM_KhaiThac_AnNinh
             }
             catch (Exception ex)
             {
-                //MainForm.configs.ErrorLog(ex.ToString());
                 Configuration.logger.Error(ex.ToString());
             }
         }
@@ -169,7 +167,6 @@ namespace STM_KhaiThac_AnNinh
                 if (!string.IsNullOrEmpty(data))
                 {
                     var payload = Encoding.UTF8.GetBytes(data);
-                    //var message = new MqttApplicationMessageBuilder().WithTopic("view100/anpr").WithPayload(payload).WithQualityOfServiceLevel(MqttQualityOfServiceLevel.AtLeastOnce).WithRetainFlag().Build();
                     var message = new MqttApplicationMessageBuilder()
                         .WithTopic(topic)
                         .WithPayload(payload)
@@ -197,7 +194,6 @@ namespace STM_KhaiThac_AnNinh
             }
             catch (Exception ex)
             {
-                //MainForm.configs.ErrorLog(ex.ToString());
                 Configuration.logger.Error(ex.ToString());
             }
         }
@@ -209,8 +205,6 @@ namespace STM_KhaiThac_AnNinh
         /// <param name="x">The MQTT client connected event args.</param>
         private void OnPublisherConnected(MqttClientConnectedEventArgs x)
         {
-            //MessageBox.Show("Publisher Connected", "ConnectHandler", MessageBoxButtons.OK, MessageBoxIcon.Information);
-            //this.BeginInvoke((MethodInvoker)delegate { label1.Text = "Publisher Connected"; });
         }
 
         /// <summary>
@@ -219,8 +213,6 @@ namespace STM_KhaiThac_AnNinh
         /// <param name="x">The MQTT client disconnected event args.</param>
         private void OnPublisherDisconnected(MqttClientDisconnectedEventArgs x)
         {
-            //MessageBox.Show("Publisher Disconnected", "ConnectHandler", MessageBoxButtons.OK, MessageBoxIcon.Information);
-            //this.BeginInvoke((MethodInvoker)delegate { label1.Text = "Publisher Disconnected"; });
         }
 
         /// <summary>
@@ -229,8 +221,6 @@ namespace STM_KhaiThac_AnNinh
         /// <param name="x">The MQTT application message received event args.</param>
         private void HandleReceivedApplicationMessage(MqttApplicationMessageReceivedEventArgs x)
         {
-            //var item = $"Timestamp: {DateTime.Now:O} | Topic: {x.ApplicationMessage.Topic} | Payload: {x.ApplicationMessage.ConvertPayloadToString()} | QoS: {x.ApplicationMessage.QualityOfServiceLevel}";
-            //this.BeginInvoke((MethodInvoker)delegate { this.TextBoxSubscriber.Text = item + Environment.NewLine + this.TextBoxSubscriber.Text; });
         }
     }
 }

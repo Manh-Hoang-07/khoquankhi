@@ -9,7 +9,6 @@ using System.Windows.Forms;
 using System.Xml;
 using System.IO;
 using Microsoft.SqlServer.Management.Smo;
-//using Microsoft.SqlServer.Management.Common;
 
 namespace DatabaseConfig
 {
@@ -51,15 +50,6 @@ namespace DatabaseConfig
                 databaseFolderNode.Nodes.Add(databaseNode);
             }
             databaseFolderNode.Expand();
-            // create login node
-            //TreeNode loginFolderNode = new TreeNode("Logins", 3, 3);
-            //treeView.Nodes.Add(loginFolderNode);
-            //foreach (Login login in sqlServer.Logins)
-            //{
-            //    TreeNode loginNode = new TreeNode(login.Name, 4, 4);
-            //    loginFolderNode.Nodes.Add(loginNode);
-            //}
-            //loginFolderNode.Expand();
         }
 
         private void treeView_NodeMouseClick(object sender, TreeNodeMouseClickEventArgs e)

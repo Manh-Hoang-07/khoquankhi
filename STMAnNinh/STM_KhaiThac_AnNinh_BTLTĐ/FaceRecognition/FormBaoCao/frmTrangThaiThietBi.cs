@@ -65,7 +65,6 @@ namespace STM_KhaiThac_AnNinh.FormBaoCao
                     {
                         if (topic == "TuKyThuat" + MainForm.configs.tuKyThuats[i].MaTu)
                         {
-                            //Console.WriteLine(data);
                             MainForm.configs.tuKyThuats[i].listDataMQTT.Enqueue(eventString);
                         }
                     }

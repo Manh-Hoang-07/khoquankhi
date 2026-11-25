@@ -43,7 +43,6 @@ namespace STM_KhaiThac_AnNinh
             // save window position
             this.FormBorderStyle = FormBorderStyle.None;
             this.WindowState = FormWindowState.Maximized;
-            //Win32.SetWinFullScreen(this.Handle, 0, 0);
 
         }
         public bool isFullScreen = true;
@@ -87,64 +86,21 @@ namespace STM_KhaiThac_AnNinh
         }
         public void LoadCanhBaoKhuonMat()
         {
-            //try
-            //{
-            //    string tenBang = "tblEvent_" + DateTime.Now.ToString("yyyy_MM");
-            //    DateTime dateFrom_ = new DateTime(DateTime.Now.Year, DateTime.Now.Month, DateTime.Now.Day, 0, 0, 0);
 
 
-            //    //string command = "select top(20) * from " + tenBang + " where EventDateTime >= '" + dateFrom_.AddDays(-1) + "' and IsDoiChieuThanhCong = '1' order by id desc";
-            //    string command = "select top(20) * from " + tenBang + " where EventDateTime >= '" + dateFrom_ + "' and IsDoiChieuThanhCong = '1' order by id desc";
 
 
-            //    DataTable dt = MainForm.configs.databaseConnection.GetTable(command);
-            //    if (dt != null && dt.Rows.Count > 0)
-            //    {
-            //        for (int i = 0; i < dt.Rows.Count; i++)
-            //        {
-            //            DataRow dtr = dt.Rows[i];
-            //            panelKhuonMat2Anh faceInfo = new panelKhuonMat2Anh();
-            //            faceInfo.ipMayXuLy = dtr["IPMayXuLy"].ToString();
 
-            //            //faceInfo.Tag = i;
-            //            faceInfo.TenCam = dtr["TenCam"].ToString();
-            //            faceInfo.IDEvent = Convert.ToInt64(dtr["ID"].ToString());
-            //            faceInfo.FaceDateTime = Convert.ToDateTime(dtr["EventDateTime"].ToString());
-            //            faceInfo.FaceImageFile = dtr["FileAnh"].ToString() + "KM.jpg";
-            //            faceInfo.FileAnhTrungKhop = dtr["FileAnhTrungKhop"].ToString();
 
-            //            faceInfo.fileAnh = dtr["FileAnh"].ToString();
-            //            faceInfo.fileAnhGoc = dtr["FileAnhGoc"].ToString();
 
-            //            faceInfo.isDoiChieuOK = true;
-            //            faceInfo.ThongTin = dtr["TenCam"].ToString() + " - " + dtr["TenNhanVien"].ToString() + " - " + faceInfo.FaceDateTime.ToString("HH:mm:ss");
-            //            faceInfo.setColor(Color.Red);
-            //            faceInfo.MaDuyNhat = dtr["MaUID"].ToString();
-            //            flpKMCanhBao.Controls.Add(faceInfo);
-            //            //flpDSNguoiLa.AutoScrollPosition = new Point(
-            //            //            flpDSNguoiLa.AutoScrollPosition.X,
-            //            //            faceXuLy.Location.Y - flpDSNguoiLa.AutoScrollPosition.Y);
-            //            flpKMCanhBao.SafeInvoke(d => d.Controls.SetChildIndex(faceInfo, 0));
 
-            //            //if (flpKMCanhBao.Controls.Count >= 20)
-            //            //{
-            //            //    flpKMCanhBao.Controls.RemoveAt(flpKMCanhBao.Controls.Count - 1);
-            //            //}
-            //        }
-            //    }
-            //}
-            //catch (Exception ex)
-            //{
 
-            //    Configuration.logger.Error(ex.ToString());
-            //}
         }
 
         public void LoadCanhBaoBienSo(DateTime dateFrom_, ref Int64 countBS_CanhBao)
         {
             try
             {
-                //DateTime dateFrom_ = new DateTime(DateTime.Now.Year, DateTime.Now.Month, DateTime.Now.Day, 0, 0, 0);
 
 
                 string tenBang = "tbleventbs_" + dateFrom_.ToString("yyyy_MM_dd");
@@ -180,23 +136,11 @@ namespace STM_KhaiThac_AnNinh
                         panelKhuonMat1Anh faceInfo = new panelKhuonMat1Anh();
                         flpBSCanhBao.Controls.Add(faceInfo);
                         ////faceInfo.Tag = i;                   
-                        //faceInfo.ipMayXuLy = item.Source.IPMay;
-                        //faceInfo.TenCam = item.Source.ViTri;
-                        //faceInfo.FaceDateTime = item.Source.EventDateTime;
-                        //faceInfo.FaceImageFile = item.Source.PathImageBienSo;
 
-                        //faceInfo.fileAnh = item.Source.PathImageToanCanhVeHinh;
-                        //faceInfo.fileAnhGoc = item.Source.PathImageToanCanh;
-                        //faceInfo.tblTenBang = tenBang;
 
-                        //faceInfo.ThongTin = item.Source.PlateNumber + " - " + faceInfo.TenCam + " - " + faceInfo.FaceDateTime.ToString("HH:mm:ss");
 
                         ////faceInfo.IDEvent = kmtd.idEvent;
-                        //faceInfo.loaiBaoCao = 1;
                         ////faceInfo.tblTenBang = mqtt_WebBaoCao_BS..tenBang;
-                        //faceInfo.idElasticBienSo = item.Source.PlateNumber;
-                        //faceInfo.isDoiChieuOK = true;
-                        //faceInfo.setColor(Color.Red);
                         flpBSCanhBao.Controls.Add(faceInfo);
 
                         flpBSCanhBao.SafeInvoke(d => d.Controls.SetChildIndex(faceInfo, 0));
@@ -223,10 +167,8 @@ namespace STM_KhaiThac_AnNinh
         //private void AddMarker(PointLatLng pointToAdd, string ipCam, string tenCam, GMarkerGoogleType markerType = GMarkerGoogleType.arrow)
         private void AddMarker(PointLatLng pointToAdd, string idCam, string tenCam, Bitmap bmpMarker, string loaiCam)
         {
-            //Bitmap bmpMarker = (Bitmap)Image.FromFile("img/location.png");  
             var marker = new GMarkerGoogle(pointToAdd, bmpMarker)
             {
-                //ToolTipText = $"{tenCam}, \nVĩ độ: {pointToAdd.Lat}, \nKinh độ: {pointToAdd.Lng}, \nIP: {ipCam}"
                 ToolTipText = $"{tenCam}, \n{loaiCam}, ID: {idCam}"
             };
            
@@ -237,15 +179,10 @@ namespace STM_KhaiThac_AnNinh
                 Offset = new Point(30, -30),
                 Stroke = new Pen(new SolidBrush(Color.Red))
             };
-            //toolTip.Fill = new SolidBrush(Color.DarkBlue);
-            //toolTip.Foreground = new SolidBrush(Color.White);
-            //toolTip.Offset = new Point(30, 30);
-            //toolTip.Stroke = new Pen(new SolidBrush(Color.Red));
 
             marker.ToolTip = toolTip;
 
             markers.Markers.Add(marker);
-            //map.Overlays.Add(markers);
         }
 
         private void hienViTri(int loaiHienThi)//0: tat ca, 1:an ninh, 2:giao thong
@@ -318,7 +255,6 @@ namespace STM_KhaiThac_AnNinh
                             break;
                         }
                     }
-                    //MessageBox.Show("cam an ninh");
                     frmViewCamera frm = new frmViewCamera();                    
                     ObjectCamera ob = new ObjectCamera();               
                     ob.tenCam = "Cam an ninh " + tenCam;
@@ -328,7 +264,6 @@ namespace STM_KhaiThac_AnNinh
                 }
                 else
                 {
-                    //MessageBox.Show("cam giao thong");
                     string ipMayVMS = "";
                     string tenCam = "";
                     for (int i = 0; i < diemGiamSats_GT.Count; i++)
@@ -340,7 +275,6 @@ namespace STM_KhaiThac_AnNinh
                             break;
                         }
                     }
-                    //MessageBox.Show("cam an ninh");
                     frmViewCamera frm = new frmViewCamera();
                     ObjectCamera ob = new ObjectCamera();
                     ob.tenCam = "Cam an ninh " + tenCam;
@@ -359,20 +293,12 @@ namespace STM_KhaiThac_AnNinh
         {
 
         }
-        //RectLatLng SelectedArea;
-        //PointLatLng _selectionStart;
-        //PointLatLng _selectionEnd;
         private void map_MouseDown(object sender, MouseEventArgs e)
         {
-            //SelectedArea = RectLatLng.Empty;
-            //_selectionEnd = PointLatLng.Empty;
-            //_selectionStart = map.FromLocalToLatLng(e.X, e.Y);
         }
 
         private void map_MouseUp(object sender, MouseEventArgs e)
         {
-            //string text = "lat " + map.SelectedArea.Lat.ToString() + " lng " + map.SelectedArea.Lng.ToString() + " widthLng " + map.SelectedArea.WidthLng.ToString() + " heightLat " + map.SelectedArea.HeightLat.ToString();
-            //MessageBox.Show(text);
             if (map.SelectedArea.WidthLng > 0 && map.SelectedArea.HeightLat > 0)
             {
                 List<ObjectCamera> listObjectCameras = new List<ObjectCamera>();
@@ -407,7 +333,6 @@ namespace STM_KhaiThac_AnNinh
                             }
                             else
                             {
-                                //MessageBox.Show("cam giao thong");
                                 string ipMayVMS = "";
                                 string tenCam = "";
                                 for (int i = 0; i < diemGiamSats_GT.Count; i++)
@@ -647,24 +572,9 @@ namespace STM_KhaiThac_AnNinh
                                 if (mqtt_WebBaoCao_KM.isDoiChieuOK)
                                 {
                                     panelKhuonMat2Anh faceInfo = new panelKhuonMat2Anh();
-                                    //faceInfo.Tag = i;
-                                    //faceInfo.TenCam = mqtt_WebBaoCao_KM.viTri;
-                                    //faceInfo.IDEvent = mqtt_WebBaoCao_KM.IDEvent;
-                                    //faceInfo.FaceDateTime = DateTime.ParseExact(mqtt_WebBaoCao_KM.thoiGian, "dd/MM/yyyy HH:mm:ss", CultureInfo.InvariantCulture);
-                                    //faceInfo.FaceImageFile = mqtt_WebBaoCao_KM.fileAnhKM;
-                                    //faceInfo.FileAnhTrungKhop = mqtt_WebBaoCao_KM.fileAnhTrungKhop;
 
-                                    //faceInfo.fileAnh = mqtt_WebBaoCao_KM.fileAnh;
-                                    //faceInfo.fileAnhGoc = mqtt_WebBaoCao_KM.fileAnh;
 
-                                    //faceInfo.isDoiChieuOK = mqtt_WebBaoCao_KM.isDoiChieuOK;
-                                    //faceInfo.ThongTin = mqtt_WebBaoCao_KM.viTri + " - " + mqtt_WebBaoCao_KM.tenNhanVien + " - " + faceInfo.FaceDateTime.ToString("HH:mm:ss");
-                                    //faceInfo.setColor(Color.Red);
-                                    //faceInfo.MaDuyNhat = mqtt_WebBaoCao_KM.faceControl_MaDuyNhat;
                                     flpKMCanhBao.Controls.Add(faceInfo);
-                                    //flpDSNguoiLa.AutoScrollPosition = new Point(
-                                    //            flpDSNguoiLa.AutoScrollPosition.X,
-                                    //            faceXuLy.Location.Y - flpDSNguoiLa.AutoScrollPosition.Y);
                                     flpKMCanhBao.SafeInvoke(d => d.Controls.SetChildIndex(faceInfo, 0));
 
                                     if (flpKMCanhBao.Controls.Count >= 20)
@@ -690,18 +600,8 @@ namespace STM_KhaiThac_AnNinh
                                     {
                                         //cap nhat vao control da co
                                         panelKhuonMat2Anh faceKMControl = (panelKhuonMat2Anh)controlKM;
-                                        //if (faceKMControl.MaDuyNhat == mqtt_WebBaoCao_KM.faceControl_MaDuyNhat)
-                                        //{
 
-                                        //    faceKMControl.IDEvent = mqtt_WebBaoCao_KM.IDEvent;
-                                        //    faceKMControl.fileAnh = mqtt_WebBaoCao_KM.fileAnh;
-                                        //    faceKMControl.FileAnhTrungKhop = mqtt_WebBaoCao_KM.fileAnhTrungKhop + "KM.jpg";
 
-                                        //    faceKMControl.ThongTin = mqtt_WebBaoCao_KM.viTri + " - " + mqtt_WebBaoCao_KM.tenNhanVien + " - " + mqtt_WebBaoCao_KM.thoiGian;
-                                        //    faceKMControl.FaceDateTime = DateTime.ParseExact(mqtt_WebBaoCao_KM.thoiGian, "dd/MM/yyyy HH:mm:ss", CultureInfo.InvariantCulture);
-                                        //    //faceKMControl.idDoiTuong = ketQuaKhuonMat.IDDoiTuong;
-                                        //    break;
-                                        //}
                                     }
                                 }
                            
@@ -734,45 +634,11 @@ namespace STM_KhaiThac_AnNinh
 
                             panelKhuonMat1Anh faceInfo = new panelKhuonMat1Anh();
 
-                          //  //faceInfo.Tag = i;
-                          //  faceInfo.TenCam = mqtt_WebBaoCao_BS.TenCam;
-                          //  faceInfo.FaceDateTime = mqtt_WebBaoCao_BS.FaceDateTime;
                           ////  faceInfo.FaceImageFile = mqtt_WebBaoCao_BS.fileAnh;
 
-                          // // faceInfo.fileAnh = mqtt_WebBaoCao_BS.fileAnh;
-                          // // faceInfo.fileAnhGoc = mqtt_WebBaoCao_BS.fileAnh;
-                          //  //faceInfo.tblTenBang = "tbleventbs_" + faceInfo.FaceDateTime.ToString("yyyy_MM_dd");
 
-                          //  faceInfo.ThongTin = mqtt_WebBaoCao_BS.BienSo + " - " + faceInfo.TenCam + " - " + faceInfo.FaceDateTime.ToString("dd/MM/yyyy HH:mm:ss");
 
-                          //  //faceInfo.IDEvent = kmtd.idEvent;
-                          //  //faceInfo.loaiBaoCao = 1;
-                          //  //faceInfo.tblTenBang = mqtt_WebBaoCao_BS..tenBang;
-                          // // faceInfo.idElasticBienSo = mqtt_WebBaoCao_BS.BienSo;
-                          //  faceInfo.isDoiChieuOK = mqtt_WebBaoCao_BS.isDoiChieuOK;
-                          //  if (faceInfo.isDoiChieuOK)
-                          //  {
-                          //   //   faceInfo.setColor(Color.Red);
-                          //      flpBSCanhBao.Controls.Add(faceInfo);
-                          //      flpBSCanhBao.SafeInvoke(d => d.Controls.SetChildIndex(faceInfo, 0));
-                          //      if (flpBSCanhBao.Controls.Count >= 20)
-                          //      {
-                          //          flpBSCanhBao.Controls.RemoveAt(flpBSCanhBao.Controls.Count - 1);
-                          //      }
 
-                          //      if (MainForm.configs.thoiGianHienCanhBaoPopup > 0)
-                          //      {
-                          //          ThongTinBienSo2 frm = new ThongTinBienSo2();
-                          //          frm.thongtin = mqtt_WebBaoCao_BS.BienSo + " - " + faceInfo.TenCam + " - " + faceInfo.FaceDateTime.ToString("HH:mm:ss");
-                          //          frm.loaiBaoCao = "bs";
-                          //          frm.tenBang = "tbleventbs_" + faceInfo.FaceDateTime.ToString("yyyy_MM_dd");
-                          //          frm.idElasticBienSo = mqtt_WebBaoCao_BS.BienSo;
-                          //          frm.bienso = mqtt_WebBaoCao_BS.BienSo;
-                          //          frm.vehicleImagePath = mqtt_WebBaoCao_BS.fileAnh;
-                          //          frm.CountDemNguoc = MainForm.configs.thoiGianHienCanhBaoPopup;
-                          //          frm.ShowDialog();
-                          //      }
-                          //  }
                   
                         }
                         catch (Exception ex)
@@ -803,44 +669,18 @@ namespace STM_KhaiThac_AnNinh
                             panelKhuonMat1Anh faceInfo = new panelKhuonMat1Anh();
 
                             ////faceInfo.Tag = i;
-                            //faceInfo.TenCam = mqtt_WebBaoCao_BS.viTri;
-                            //faceInfo.FaceDateTime = DateTime.ParseExact(mqtt_WebBaoCao_BS.thoiGian, "dd/MM/yyyy HH:mm:ss", CultureInfo.InvariantCulture);
                             ////faceInfo.FaceImageFile = mqtt_WebBaoCao_BS.fileAnhBS;
 
                             ////faceInfo.fileAnh = mqtt_WebBaoCao_BS.fileAnhBS;
                             ////faceInfo.fileAnhGoc = mqtt_WebBaoCao_BS.fileAnh;
                             ////faceInfo.tblTenBang = "tbleventbs_" + faceInfo.FaceDateTime.ToString("yyyy_MM_dd");
 
-                            //faceInfo.ThongTin = mqtt_WebBaoCao_BS.bienSo + " - " + faceInfo.TenCam + " - " + faceInfo.FaceDateTime.ToString("HH:mm:ss");
 
                             ////faceInfo.IDEvent = kmtd.idEvent;
                             ////faceInfo.loaiBaoCao = 1;
                             ////faceInfo.tblTenBang = mqtt_WebBaoCao_BS..tenBang;
                             ////faceInfo.idElasticBienSo = mqtt_WebBaoCao_BS.bienSo;
-                            //faceInfo.isDoiChieuOK = mqtt_WebBaoCao_BS.isDoiChieuOK;
-                            //if (faceInfo.isDoiChieuOK)
-                            //{
-                            //   // faceInfo.setColor(Color.Red);
-                            //    flpBSCanhBao.Controls.Add(faceInfo);
-                            //    flpBSCanhBao.SafeInvoke(d => d.Controls.SetChildIndex(faceInfo, 0));
-                            //    if (flpBSCanhBao.Controls.Count >= 20)
-                            //    {
-                            //        flpBSCanhBao.Controls.RemoveAt(flpBSCanhBao.Controls.Count - 1);
-                            //    }
 
-                            //    if (MainForm.configs.thoiGianHienCanhBaoPopup > 0)
-                            //    {
-                            //        ThongTinBienSo2 frm = new ThongTinBienSo2();
-                            //        frm.thongtin = mqtt_WebBaoCao_BS.bienSo + " - " + faceInfo.TenCam + " - " + faceInfo.FaceDateTime.ToString("HH:mm:ss");
-                            //        frm.loaiBaoCao = "bs";
-                            //        frm.tenBang = "tbleventbs_" + faceInfo.FaceDateTime.ToString("yyyy_MM_dd");
-                            //        frm.idElasticBienSo = mqtt_WebBaoCao_BS.bienSo;
-                            //        frm.bienso = mqtt_WebBaoCao_BS.bienSo;
-                            //        frm.vehicleImagePath = mqtt_WebBaoCao_BS.fileAnhBS;
-                            //        frm.CountDemNguoc = MainForm.configs.thoiGianHienCanhBaoPopup;
-                            //        frm.ShowDialog();
-                            //    }
-                            //}
 
                         }
                         catch (Exception ex)
@@ -860,84 +700,9 @@ namespace STM_KhaiThac_AnNinh
             {
                 this.Invoke((MethodInvoker)delegate
                 {
-                    //while (MainForm.configs.listAnNinhsBCCapNhat.Count > 0)
-                    //{
-                    //    try
-                    //    {
-                    //        string data = (string)MainForm.configs.listAnNinhsBCCapNhat.Dequeue();
-                    //        MQTT_WebBaoCao_BS mqtt_WebBaoCao_AN = JsonConvert.DeserializeObject<MQTT_WebBaoCao_BS>(data);
 
-                    //        FaceInfoPanel_AnNinh faceInfo = new FaceInfoPanel_AnNinh();
-                    //        //faceInfo.Tag = i;
-                    //        faceInfo.TenCam = mqtt_WebBaoCao_AN.viTri;
-                    //        faceInfo.FaceDateTime = DateTime.ParseExact(mqtt_WebBaoCao_AN.thoiGian, "dd/MM/yyyy HH:mm:ss", CultureInfo.InvariantCulture);
-                    //        faceInfo.FaceImageFile = mqtt_WebBaoCao_AN.fileAnhAN;
-                    //        faceInfo.fileAnh = mqtt_WebBaoCao_AN.fileAnh;
-                    //        faceInfo.fileAnhGoc = mqtt_WebBaoCao_AN.fileAnh;
 
-                    //        faceInfo.ThongTin = mqtt_WebBaoCao_AN.bienSo + " - " + faceInfo.TenCam + " - " + faceInfo.FaceDateTime.ToString("HH:mm:ss");
-                    //        if (mqtt_WebBaoCao_AN.loiViPham == "DanhNhau")
-                    //        {
-                    //            faceInfo.TieuDe = "Đánh nhau";
-                    //            faceInfo.loaiBaoCao = 2;
-                    //            faceInfo.tblTenBang = "tblEventDanhNhau_" + faceInfo.FaceDateTime.ToString("yyyy_MM");
-                    //        }
-                    //        else if (mqtt_WebBaoCao_AN.loiViPham == "VungCam")
-                    //        {
-                    //            faceInfo.TieuDe = "Vùng cấm";
-                    //            faceInfo.loaiBaoCao = 3;
-                    //            faceInfo.tblTenBang = "tblEventVungCam_" + faceInfo.FaceDateTime.ToString("yyyy_MM");
-                    //        }
-                    //        else if (mqtt_WebBaoCao_AN.loiViPham == "DamDong")
-                    //        {
-                    //            faceInfo.TieuDe = "Đám đông";
-                    //            faceInfo.loaiBaoCao = 4;
-                    //            faceInfo.tblTenBang = "tblEventDamDong_" + faceInfo.FaceDateTime.ToString("yyyy_MM");
-                    //        }
-                    //        else if (mqtt_WebBaoCao_AN.loiViPham == "VuKhi")
-                    //        {
-                    //            faceInfo.TieuDe = "Vũ khí";
-                    //            faceInfo.loaiBaoCao = 5;
-                    //            faceInfo.tblTenBang = "tblEventVuKhi_" + faceInfo.FaceDateTime.ToString("yyyy_MM");
-                    //        }
-                    //        else if (mqtt_WebBaoCao_AN.loiViPham == "Nga")
-                    //        {
-                    //            faceInfo.TieuDe = "Cảnh báo Ngã";
-                    //            faceInfo.loaiBaoCao = 6;
-                    //            faceInfo.tblTenBang = "tblEventNga_" + faceInfo.FaceDateTime.ToString("yyyy_MM");
-                    //        }
-                    //        else if (mqtt_WebBaoCao_AN.loiViPham == "KhoiChay")
-                    //        {
-                    //            faceInfo.TieuDe = "Khói cháy";
-                    //            faceInfo.loaiBaoCao = 7;
-                    //            faceInfo.tblTenBang = "tblEventKhoiChay_" + faceInfo.FaceDateTime.ToString("yyyy_MM");
-                    //        }
-                    //        else if (mqtt_WebBaoCao_AN.loiViPham == "CamChe")
-                    //        {
-                    //            faceInfo.TieuDe = "Cam che";
-                    //            faceInfo.loaiBaoCao = 8;
-                    //            faceInfo.tblTenBang = "tblEventCamChe_" + faceInfo.FaceDateTime.ToString("yyyy_MM");
-                    //        }
-                    //        else if (mqtt_WebBaoCao_AN.loiViPham == "TaiNan")
-                    //        {
-                    //            faceInfo.TieuDe = "Tai nạn";
-                    //            faceInfo.loaiBaoCao = 9;
-                    //            faceInfo.tblTenBang = "tblEventTN_" + faceInfo.FaceDateTime.ToString("yyyy_M");
-                    //        }
 
-                    //        faceInfo.IDEvent = mqtt_WebBaoCao_AN.IDEvent;
-                    //        flpANCanhBao.Controls.Add(faceInfo);
-                    //        flpANCanhBao.SafeInvoke(d => d.Controls.SetChildIndex(faceInfo, 0));
-                    //        if (flpANCanhBao.Controls.Count >= MainForm.configs.soKhuonMatPhanTrang)
-                    //        {
-                    //            flpANCanhBao.Controls.RemoveAt(flpANCanhBao.Controls.Count - 1);
-                    //        }
-                    //    }
-                    //    catch (Exception ex)
-                    //    {
-                    //        Configuration.logger.Error(ex.ToString());
-                    //    }
-                    //}
                 });
             }
         }

@@ -18,17 +18,21 @@ namespace STM_KhaiThac_AnNinh
             lblTieuDe.BackColor = StaticPool.SilverSeaColors.Color_PanelTop;
             this.BackColor = StaticPool.SilverSeaColors.Color_PanelTop;
 
-            // Quyền đi theo vai trò: chỉ hiển thị, không cho chỉnh riêng từng người dùng (muốn đổi quyền thì sửa Vai trò)
-            ToolTip tipQuyen = new ToolTip();
-            foreach (CheckBox c in new CheckBox[] { chkQuanLyNguoiDung, chkCauHinhHeThong, chkBaoCaoLOG, chkBaoCaoWeb,
-                chkQuanLyNhanVienXem, chkQuanLyNhanVienThem, chkQuanLyNhanVienSua, chkQuanLyNhanVienXoa,
-                chkBaoCaoSuKienXem, chkBaoCaoSuKienSua, chkBaoCaoSuKienXoa,
-                chkBaoCaoAnhThumbnailXem, chkBaoCaoAnhThumbnailSua, chkBaoCaoAnhThumbnailXoa,
-                chkBaoCaoDoiChieuXem, chkBaoCaoDoiChieuSua, chkBaoCaoDoiChieuXoa })
+            // Quyền đi theo vai trò (RBAC): bảng quyền chỉ để xem, muốn đổi quyền thì sửa Vai trò
+            if (StaticPool.language == "en-US")
             {
-                c.AutoCheck = false;
-                tipQuyen.SetToolTip(c, "Quyền được quy định theo Vai trò, không chỉnh riêng cho từng người dùng. Muốn đổi quyền, hãy sửa Vai trò.");
+                lblTieuDe.Text = "User";
+                label1.Text = "Full name";
+                label2.Text = "Login";
+                label3.Text = "Password";
+                label4.Text = "Role";
+                label5.Text = "Description";
+                lblQuyen.Text = "Permissions of the role";
+                lblHint.Text = "(read only - edit the Role to change permissions)";
+                btnOK.Text = "OK";
+                btnCancel.Text = "Cancel";
             }
+            lblHint.Left = lblQuyen.Right + 8;
         }
         #region FOr customize form
         bool isTopPanelDragged = false;
@@ -79,7 +83,6 @@ namespace STM_KhaiThac_AnNinh
                     {
                         this.Location = _normalWindowLocation;
                         this.Size = _normalWindowSize;
-                       // _MaxButton.CFormState = MinMaxButton.CustomFormState.Normal;
                         isWindowMaximized = false;
                     }
                 }
@@ -99,7 +102,6 @@ namespace STM_KhaiThac_AnNinh
                     Rectangle rect = Screen.PrimaryScreen.WorkingArea;
                     this.Location = new Point(0, 0);
                     this.Size = new System.Drawing.Size(rect.Width, rect.Height);
-                    //_MaxButton.CFormState = MinMaxButton.CustomFormState.Maximize;
                     isWindowMaximized = true;
                 }
             }
@@ -113,24 +115,7 @@ namespace STM_KhaiThac_AnNinh
 
         private void _MaxButton_Click(object sender, EventArgs e)
         {
-            //if (isWindowMaximized)
-            //{
-            //    this.Location = _normalWindowLocation;
-            //    this.Size = _normalWindowSize;
-            //    //_MaxButton.CFormState = MinMaxButton.CustomFormState.Normal;
-            //    isWindowMaximized = false;
-            //}
-            //else
-            //{
-            //    _normalWindowSize = this.Size;
-            //    _normalWindowLocation = this.Location;
 
-            //    Rectangle rect = Screen.PrimaryScreen.WorkingArea;
-            //    this.Location = new Point(0, 0);
-            //    this.Size = new System.Drawing.Size(rect.Width, rect.Height);
-            //    //_MaxButton.CFormState = MinMaxButton.CustomFormState.Maximize;
-            //    isWindowMaximized = true;
-            //}
         }
 
         private void _MinButton_Click(object sender, EventArgs e)
@@ -162,30 +147,10 @@ namespace STM_KhaiThac_AnNinh
                 txtPassword.Text = user.Password;
                 txtDescription.Text = user.Description;
 
-                //hien tich chon quyen
-                chkQuanLyNguoiDung.Checked = user.QuanLyNguoiDung;
-                chkCauHinhHeThong.Checked = user.CauHinhHeThong;
-                chkBaoCaoLOG.Checked = user.BaoCaoLog;
-                //chkBaoCaoThongKe.Checked = user.BaoCaoThongKe;
-                chkBaoCaoWeb.Checked = user.BaoCaoWeb;
-                //quản lý thẻ tháng sinh viên
-                chkQuanLyNhanVienXem.Checked = user.QuanLyNhanVien.Contains("Xem=True");
-                chkQuanLyNhanVienThem.Checked = user.QuanLyNhanVien.Contains("Them=True");
-                chkQuanLyNhanVienSua.Checked = user.QuanLyNhanVien.Contains("Sua=True");
-                chkQuanLyNhanVienXoa.Checked = user.QuanLyNhanVien.Contains("Xoa=True");
-                //báo cáo quan ly hoc vien
-                chkBaoCaoSuKienXem.Checked = user.BCSuKien.Contains("Xem=True");
-                chkBaoCaoSuKienSua.Checked = user.BCSuKien.Contains("Sua=True");
-                chkBaoCaoSuKienXoa.Checked = user.BCSuKien.Contains("Xoa=True");
-                //báo cáo quan ly can bo
-                chkBaoCaoAnhThumbnailXem.Checked = user.BCAnhThumbnail.Contains("Xem=True");
-                chkBaoCaoAnhThumbnailSua.Checked = user.BCAnhThumbnail.Contains("Sua=True");
-                chkBaoCaoAnhThumbnailXoa.Checked = user.BCAnhThumbnail.Contains("Xoa=True");
-                //báo cáo doi chieu
-                chkBaoCaoDoiChieuXem.Checked = user.BCDoiChieu.Contains("Xem=True");
-                chkBaoCaoDoiChieuSua.Checked = user.BCDoiChieu.Contains("Sua=True");
-                chkBaoCaoDoiChieuXoa.Checked = user.BCDoiChieu.Contains("Xoa=True");
-
+                // dựng bảng quyền từ DB rồi hiện quyền của vai trò đang chọn
+                dgvPermissions.Bind(MainForm.configs.GetAllPermissions(), role != null ? role.Permissions : null);
+                dgvPermissions.ClearSelection();
+                btnOK.Enabled = txtName.Text != "" && txtLogin.Text != "" && cbxRole.SelectedIndex >= 0;
             }
             catch (Exception ex)
             {
@@ -216,20 +181,15 @@ namespace STM_KhaiThac_AnNinh
             user.Name = txtName.Text;
             user.Login = txtLogin.Text;
             user.Password = txtPassword.Text;
-            user.RoleId = MainForm.configs.roles.GetRoleByName(cbxRole.Text).ID;
+            Role selected = MainForm.configs.roles.GetRoleByName(cbxRole.Text);
+            if (selected == null)
+            {
+                MessageBox.Show(StaticPool.language != "en-US" ? "Hãy chọn Vai trò cho người dùng." : "Please select a Role for the user.", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+            user.RoleId = selected.ID;
             user.Description = txtDescription.Text;
-
-            user.QuanLyNguoiDung = chkQuanLyNguoiDung.Checked;
-            user.CauHinhHeThong = chkCauHinhHeThong.Checked;
-            user.BaoCaoLog = chkBaoCaoLOG.Checked;
-            //user.BaoCaoThongKe = chkBaoCaoThongKe.Checked;
-            user.BaoCaoWeb = chkBaoCaoWeb.Checked;
-                        
-            user.QuanLyNhanVien = "Xem=" + chkQuanLyNhanVienXem.Checked.ToString() + ";Them=" + chkQuanLyNhanVienThem.Checked.ToString() + ";Sua=" + chkQuanLyNhanVienSua.Checked.ToString() + ";Xoa=" + chkQuanLyNhanVienXoa.Checked.ToString();
-            
-            user.BCSuKien = "Xem=" + chkBaoCaoSuKienXem.Checked.ToString() + ";Sua=" + chkBaoCaoSuKienSua.Checked.ToString() + ";Xoa=" + chkBaoCaoSuKienXoa.Checked.ToString();
-            user.BCAnhThumbnail = "Xem=" + chkBaoCaoAnhThumbnailXem.Checked.ToString() + ";Sua=" + chkBaoCaoAnhThumbnailSua.Checked.ToString() + ";Xoa=" + chkBaoCaoAnhThumbnailXoa.Checked.ToString();
-            user.BCDoiChieu = "Xem=" + chkBaoCaoDoiChieuXem.Checked.ToString() + ";Sua=" + chkBaoCaoDoiChieuSua.Checked.ToString() + ";Xoa=" + chkBaoCaoDoiChieuXoa.Checked.ToString();
+            user.Permissions = new HashSet<string>(selected.Permissions); // quyền theo vai trò
 
             this.DialogResult = DialogResult.OK;
             this.Close();
@@ -243,36 +203,11 @@ namespace STM_KhaiThac_AnNinh
                 btnOK.Enabled = false;
         }
 
-        private void cbxTenhNhom_SelectedIndexChanged(object sender, EventArgs e)
+        private void cbxRole_SelectedIndexChanged(object sender, EventArgs e)
         {
             Role role = MainForm.configs.roles.GetRoleByName(cbxRole.Text);
-            if (role != null)
-            {
-                //hien tich chon quyen
-                chkQuanLyNguoiDung.Checked = role.QuanLyNguoiDung;
-                chkCauHinhHeThong.Checked = role.CauHinhHeThong;
-                chkBaoCaoLOG.Checked = role.BaoCaoLog;
-                //chkBaoCaoThongKe.Checked = role.BaoCaoThongKe;
-                chkBaoCaoWeb.Checked = role.BaoCaoWeb;
-
-                //quản lý thẻ tháng sinh viên
-                chkQuanLyNhanVienXem.Checked = role.QuanLyNhanVien.Contains("Xem=True");
-                chkQuanLyNhanVienThem.Checked = role.QuanLyNhanVien.Contains("Them=True");
-                chkQuanLyNhanVienSua.Checked = role.QuanLyNhanVien.Contains("Sua=True");
-                chkQuanLyNhanVienXoa.Checked = role.QuanLyNhanVien.Contains("Xoa=True");
-                //báo cáo quan ly hoc vien
-                chkBaoCaoSuKienXem.Checked = role.BCSuKien.Contains("Xem=True");
-                chkBaoCaoSuKienSua.Checked = role.BCSuKien.Contains("Sua=True");
-                chkBaoCaoSuKienXoa.Checked = role.BCSuKien.Contains("Xoa=True");
-                //báo cáo quan ly can bo
-                chkBaoCaoAnhThumbnailXem.Checked = role.BCAnhThumbnail.Contains("Xem=True");
-                chkBaoCaoAnhThumbnailSua.Checked = role.BCAnhThumbnail.Contains("Sua=True");
-                chkBaoCaoAnhThumbnailXoa.Checked = role.BCAnhThumbnail.Contains("Xoa=True");
-                //báo cáo đối chiếu
-                chkBaoCaoDoiChieuXem.Checked = role.BCDoiChieu.Contains("Xem=True");
-                chkBaoCaoDoiChieuSua.Checked = role.BCDoiChieu.Contains("Sua=True");
-                chkBaoCaoDoiChieuXoa.Checked = role.BCDoiChieu.Contains("Xoa=True");
-            }
+            dgvPermissions.SetSelected(role != null ? role.Permissions : null);
+            txtName_TextChanged(null, null);
         }
     }
 }

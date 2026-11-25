@@ -42,25 +42,11 @@ namespace STM_KhaiThac_AnNinh
             b = MainForm.configs.nguongScoreThapNhat * 100 - 1 * a;
 
             pageRows = MainForm.configs.soKhuonMatPhanTrang;
-            //if (Screen.PrimaryScreen.Bounds.Width < 1900)
-            //{
-            //    this.WindowState = FormWindowState.Maximized;
-            //}
-            //else
             FullScreen();
 
-            //flowLayoutPanel1.Controls.Add(faceInfoPanel_DK1);
 
             MainForm.configs.id_FaceInfo_DK_BaoCao = -1;
-            //for (int i = 0; i < 21; i++)
-            //{
-            //    //if (MainForm.configs.isSuDungCams[i])
-            //    {
-            //        cbxCamera.Items.Add(MainForm.configs.cameras[i].TextOverlay);
-            //    }
-            //}
 
-            //cbxXuatNhap.SelectedIndex = 0;
             cbxCamera.SelectedIndex = 0;
 
             trackBar1_MouseUp(null, null);
@@ -121,12 +107,8 @@ namespace STM_KhaiThac_AnNinh
 
                     }
                     ////dataGridView1.CurrentCell = dataGridView1[0, dataGridView1.RowCount - 1];
-                    //panelKhuonMat1Anh faceInfoPanel = new panelKhuonMat1Anh(); // Panel hien thi cac doi tuong phat hien
-                    //faceInfoPanel.Tag = dataGridView1.RowCount + 1;
                     ////faceInfoPanel.Width = MainForm.configs.faceInfoPanelWidth;
                     ////faceInfoPanel.Height = MainForm.configs.faceInfoPanelHeight;
-                    //faceInfoPanel.IDEvent = ketQuaSoSanh.idEvent;
-                    //faceInfoPanel.FaceDateTime = ketQuaSoSanh.eventDateTime;
                     ////faceInfoPanel.FaceImage = (Bitmap)Image.FromFile(ketQuaSoSanh.imageFile + ".Face00.jpg");                 
                     ////faceInfoPanel.FaceImageFile = ketQuaSoSanh.imageFile;
                     ////faceInfoPanel.FaceImage = ketQuaSoSanh.faceImage;
@@ -138,7 +120,6 @@ namespace STM_KhaiThac_AnNinh
             }
             catch (Exception ex)
             {
-                //logger.Error(ex);
             }
         }
         bool isHienMoi = false;
@@ -156,16 +137,10 @@ namespace STM_KhaiThac_AnNinh
                         for (int i = 0; i < listKQNguoiTiepXucs.Count; i++)
                         {
                             panelKhuonMat1Anh faceInfoPanel = new panelKhuonMat1Anh(); // Panel hien thi cac doi tuong phat hien
-                                                                                         //faceInfoPanel.Tag = listKQNguoiTiepXucs[i].thongTinResponse.id_elastic;
-                            //                                                             //faceInfoPanel.IDEvent = ketQuaSoSanh.idEvent;         
-                            //faceInfoPanel.TenCam = listKQNguoiTiepXucs[i].tencamera;
-                            //faceInfoPanel.FaceDateTime = listKQNguoiTiepXucs[i].ngaygio;
                             ////faceInfoPanel.FaceImageFile = listKQNguoiTiepXucs[i].fileanh + "KM.jpg";
                             ////faceInfoPanel.fileAnh = listKQNguoiTiepXucs[i].fileanh;
                             ////faceInfoPanel.fileAnhGoc = ketQuaSoSanh.;
-                            //faceInfoPanel.ThongTin = listKQNguoiTiepXucs[i].tencamera + " - " + listKQNguoiTiepXucs[i].ngaygio.ToString("HH:mm:ss");
                             ////faceInfoPanel.listChiTietJsons = FaceInfoPanel_RED.listChiTietJsons;
-                            //faceInfoPanel.IDEvent = -1;
 
                             flpTiepXucGan.Controls.Add(faceInfoPanel);
                         }
@@ -176,17 +151,7 @@ namespace STM_KhaiThac_AnNinh
                         for (int i = 0; i < listKQNguoiTiepXucsGomNhom.Count; i++)
                         {
                             panelKhuonMat1Anh faceInfoPanel = new panelKhuonMat1Anh(); // Panel hien thi cac doi tuong phat hien
-                                                                                         //faceInfoPanel.Tag = listKQNguoiTiepXucs[i].thongTinResponse.id_elastic;
-                                                                                         //faceInfoPanel.IDEvent = ketQuaSoSanh.idEvent;         
-                           // faceInfoPanel.TenCam = listKQNguoiTiepXucsGomNhom[i].tencamera;
-                           // faceInfoPanel.FaceDateTime = listKQNguoiTiepXucsGomNhom[i].ngaygio;
                            //// faceInfoPanel.FaceImageFile = listKQNguoiTiepXucsGomNhom[i].fileanh + "KM.jpg";
-                           // //faceInfoPanel.fileAnh = listKQNguoiTiepXucsGomNhom[i].fileanh;
-                           // //faceInfoPanel.fileAnhGoc = ketQuaSoSanh.;
-                           // faceInfoPanel.ThongTin = listKQNguoiTiepXucsGomNhom[i].tencamera + " - " + listKQNguoiTiepXucsGomNhom[i].ngaygio.ToString("HH:mm:ss");
-                           // //faceInfoPanel.listChiTietJsons = FaceInfoPanel_RED.listChiTietJsons;
-                           // faceInfoPanel.IDEvent = -1;
-                           // //faceInfoPanel.ListFileAnhs = listKQNguoiTiepXucsGomNhom[i].listFileAnhGomNhom;
                             flpTiepXucGan.Controls.Add(faceInfoPanel);
                         }
                     }    
@@ -222,7 +187,6 @@ namespace STM_KhaiThac_AnNinh
 
                 isHienMoi = false;
 
-                //gioiHanDiem = (int)numGioiHanDiemScore.Value;
 
                 if (picKM.Image == null)
                 {
@@ -310,8 +274,6 @@ namespace STM_KhaiThac_AnNinh
                 {
                     if (control is panelKhuonMat1Anh)
                     {
-                        //reset màu về Gray
-                        //((panelKhuonMat1Anh)control).setColor(Color.Gray);
 
                         //set màu lên đỏ
                         if (FaceInfoPanel_RED == null && ((panelKhuonMat1Anh)control).Tag.ToString() == id_elastic)
@@ -324,14 +286,10 @@ namespace STM_KhaiThac_AnNinh
                 {
                     picAnhDoiTuong.Visible = true;
 
-                    //FaceInfoPanel_RED.setColor(Color.Red);
                     flpDoiChieu.AutoScrollPosition = new Point(
                     flpDoiChieu.AutoScrollPosition.X,
                     FaceInfoPanel_RED.Location.Y - flpDoiChieu.AutoScrollPosition.Y);
 
-                    //flpDoiChieu.AutoScrollPosition = new Point(
-                    // FaceInfoPanel_RED.Right - flpDoiChieu.AutoScrollPosition.X,
-                    // FaceInfoPanel_RED.Bottom - flpDoiChieu.AutoScrollPosition.Y);
 
                     #region hiện hình ảnh
                     string fileanh = "";//FaceInfoPanel_RED.fileAnh;
@@ -414,15 +372,7 @@ namespace STM_KhaiThac_AnNinh
                     {
                         panelKhuonMat1Anh faceInfoPanel = new panelKhuonMat1Anh(); // Panel hien thi cac doi tuong phat hien
                         faceInfoPanel.Tag = FaceInfoPanel_RED.Tag;
-                        //faceInfoPanel.IDEvent = ketQuaSoSanh.idEvent;         
-                        //faceInfoPanel.TenCam = FaceInfoPanel_RED.TenCam;
-                        //faceInfoPanel.FaceDateTime = FaceInfoPanel_RED.FaceDateTime;
-                        //faceInfoPanel.FaceImageFile = listFileAnhs[i] + "KM.jpg";
-                        //faceInfoPanel.fileAnh = listFileAnhs[i];
                         ////faceInfoPanel.fileAnhGoc = ketQuaSoSanh.;
-                        //faceInfoPanel.ThongTin = FaceInfoPanel_RED.TenCam + " - " + FaceInfoPanel_RED.FaceDateTime.ToString("HH:mm:ss");
-                        //faceInfoPanel.listChiTietJsons = FaceInfoPanel_RED.listChiTietJsons;
-                        //faceInfoPanel.IDEvent = -1;
 
                         flpTiepXucGan.Controls.Add(faceInfoPanel);
                     }
@@ -498,8 +448,6 @@ namespace STM_KhaiThac_AnNinh
                     List<Bitmap> listAnhDoiTuongCrops = new List<Bitmap>();
                     List<string> listFileVectors = new List<string>();
 
-                    //request.AddHeader("Content-Type", "application/json; charset=utf-8");
-                    //request.RequestFormat = DataFormat.Json;
 
                     ObjectRequestAIFace ttRequet = new ObjectRequestAIFace();
                     ttRequet.input_img_path = currentFileAnh_AI;
@@ -512,7 +460,6 @@ namespace STM_KhaiThac_AnNinh
 
                     if (response.StatusCode == System.Net.HttpStatusCode.OK)
                     {
-                        //MessageBox.Show(response.Content);
                         List<ObjectResponseAIFace> ob = JsonConvert.DeserializeObject<List<ObjectResponseAIFace>>(response.Content);
                         if (ob.Count > 0)
                         {
@@ -557,7 +504,6 @@ namespace STM_KhaiThac_AnNinh
                             frm.ShowDialog();
                         }
 
-                        //fileToDelete.Enqueue(fileAnh);
                     }
                     else
                     {
@@ -637,7 +583,6 @@ namespace STM_KhaiThac_AnNinh
                     double diemSoHienThi = (double)((ketQuaSoSanh.thongTinResponse.score * 100 - b) / a);
                     if (loaiBaoCao == 0)
                     {
-                        //ketQuaSoSanh.tenCamera = MainForm.configs.cameras[ketQuaSoSanh.indexCamera].TextOverlay;
 
                         if (diemSoHienThi > 99.99)
                             diemSoHienThi = 99.99;
@@ -653,27 +598,17 @@ namespace STM_KhaiThac_AnNinh
 
                     panelKhuonMat1Anh faceInfoPanel = new panelKhuonMat1Anh(); // Panel hien thi cac doi tuong phat hien
                     faceInfoPanel.Tag = ketQuaSoSanh.thongTinResponse.event_id;
-                    //faceInfoPanel.IDEvent = ketQuaSoSanh.idEvent;         
-                    //faceInfoPanel.TenCam = ketQuaSoSanh.thongTinResponse.cam_name;
-                    //faceInfoPanel.FaceDateTime = evDateTime;
-                    //faceInfoPanel.FaceImageFile = ketQuaSoSanh.thongTinResponse.face_img_path + "KM.jpg";
-                    //faceInfoPanel.fileAnh = ketQuaSoSanh.thongTinResponse.face_img_path;
                     ////faceInfoPanel.fileAnhGoc = ketQuaSoSanh.;
-                    //faceInfoPanel.ThongTin = ketQuaSoSanh.thongTinResponse.cam_name + " - " + evDateTime.ToString("HH:mm:ss");
-                    //faceInfoPanel.listChiTietJsons = ketQuaSoSanh.listChiTietJsons;
-                    //faceInfoPanel.IDEvent = -1;
 
                     flpDoiChieu.Controls.Add(faceInfoPanel);
                
                 }
-                //UpdateStatus();
 
                 btnHienTatCa_Click(null, null);
             }
             catch (Exception ex)
             {
                 MessageBox.Show(ex.ToString());
-                //logger.Error(ex.ToString());
             }
         }
 
@@ -800,7 +735,6 @@ namespace STM_KhaiThac_AnNinh
                         isContinue = true;
                         soThangTimKiem = GetMonthDifference(dateFrom, dateTo);
                     }
-                    //MessageBox.Show(soThangTimKiem.ToString());
                     if (soThangTimKiem == 0)
                     {
                         //tim trong cung 1 thang
@@ -915,7 +849,6 @@ namespace STM_KhaiThac_AnNinh
             picLoading.Visible = false;
             progressBar1.Visible = false;
             picLoading2.Visible = false;
-            //btnSapXepTheoDiemSo_Click(null, null);
             int numRows = listKQSoSanhs.Count;
             pagesCount = Convert.ToInt32(Math.Ceiling(numRows * 1.0 / pageRows));
 
@@ -956,9 +889,7 @@ namespace STM_KhaiThac_AnNinh
         {
             try
             {
-                //string diaChi = "http://" + Configuration.IPMayChu + ":5500/api/";
                 string diaChi = "http://" + MainForm.configs.apiFaceIP + ":" + MainForm.configs.apiFacePort.ToString();
-                //MessageBox.Show(diaChi);
 
                 var client = new RestSharp.RestClient(diaChi);
 
@@ -968,8 +899,6 @@ namespace STM_KhaiThac_AnNinh
                     Resource = "/faceSearch0",
                     Method = RestSharp.Method.POST
                 };
-                //request.AddHeader("Content-Type", "application/json; charset=utf-8");
-                //request.RequestFormat = DataFormat.Json;
 
 
                 ObjectRequestFaceSearch ttRequet = new ObjectRequestFaceSearch();
@@ -988,29 +917,10 @@ namespace STM_KhaiThac_AnNinh
                 if (response.StatusCode == System.Net.HttpStatusCode.OK)
                 {
                     List<ObjectResponseFaceSearch> ttResponses = JsonConvert.DeserializeObject<List<ObjectResponseFaceSearch>>(response.Content);
-                    //MessageBox.Show(ttResponses.Count.ToString());
 
-                    //if (ttResponses.Count > 0)
-                    //{
                     ////listKQSoSanhs = listKQSoSanhs.Concat(ttResponses).ToList();
-                    //List<ObjectResponseFaceSearch> listKQSoSanhs2 = new List<ObjectResponseFaceSearch>();
-                    //listKQSoSanhs2 = listKQSoSanhs2.Concat(ttResponses).ToList();
 
-                    //#region tìm người tiep xuc gan
-                    //if (listKQSoSanhs2.Count > 0)
-                    //{
-                    //    for (int i = 0; i < listKQSoSanhs2.Count; i++)
-                    //    {
-                    //        DateTime evDateTime = DateTime.ParseExact(listKQSoSanhs2[i].event_date_time, "yyyy-MM-dd HH:mm:ss", CultureInfo.InvariantCulture);
-                    //        if (listKQSoSanhs2[i].cam_name != "themanh" && evDateTime >= dateFrom && evDateTime <= dateTo)
-                    //        {
-                    //            listKQSoSanhs.Add(listKQSoSanhs2[i]);
-                    //        }
-                    //    }
-                    //}
-                    //#endregion
 
-                    //}
 
                     if (ttResponses.Count > 0)
                     {
@@ -1079,7 +989,6 @@ namespace STM_KhaiThac_AnNinh
 
         private void timkiemBienSoWorker_ProgressChanged(object sender, ProgressChangedEventArgs e)
         {
-            //progressBar1.Value = e.ProgressPercentage;
         }
 
         private void dataGridView1_CellMouseUp(object sender, DataGridViewCellMouseEventArgs e)
@@ -1123,19 +1032,13 @@ namespace STM_KhaiThac_AnNinh
 
         private void trackBar1_Scroll(object sender, EventArgs e)
         {
-            //MessageBox.Show(trackBar1.Value.ToString());
         }
 
         double nguongChinhXac = 0;
         private void trackBar1_MouseUp(object sender, MouseEventArgs e)
         {            
             lblNguongChinhXac.Text = trackBar1.Value.ToString() + "%";
-            //nguongChinhXac = trackBar1.Value * 0.01;
-            //if(nguongChinhXac < 0.45)
-            //    nguongChinhXac = 0.45
-            //y = ax+b
             nguongChinhXac = (trackBar1.Value * a + b)*0.01;
-            //MessageBox.Show(nguongChinhXac.ToString());
         }
 
         private void trackBar1_Scroll_1(object sender, EventArgs e)
@@ -1152,7 +1055,6 @@ namespace STM_KhaiThac_AnNinh
                 if(listKQNguoiTiepXucs.Count == 0)
                 {
                     picAnhDoiTuong.Visible = false;
-                    //picLoading2.Visible = true;
 
                     Task.Run(() => TimTatCaTiepXucGan());     
                 }
@@ -1286,7 +1188,6 @@ namespace STM_KhaiThac_AnNinh
             catch (Exception ex)
             {
                 MainForm.configs.SetControlPropertyValue(picLoading2, "Visible", false);
-                //MessageBox.Show(ex.ToString());
                 Configuration.logger.Error(ex.ToString());
             }
         }
@@ -1314,7 +1215,6 @@ namespace STM_KhaiThac_AnNinh
             }
             catch (Exception ex)
             {
-                //logger.Error("hien thi len Flowlayout: " + ex.ToString());
             }
         }
 
@@ -1323,7 +1223,6 @@ namespace STM_KhaiThac_AnNinh
             try
             {
                 min_index = -1;
-                //string diaChi = "http://" + Configuration.IPMayChu + ":5500/api/";
                 string diaChi = "http://" + MainForm.configs.apiFaceIP + ":" + MainForm.configs.apiFacePort.ToString();
 
                 var client = new RestSharp.RestClient(diaChi);
@@ -1334,8 +1233,6 @@ namespace STM_KhaiThac_AnNinh
                     Resource = "/faceGroupVerify0",
                     Method = RestSharp.Method.POST
                 };
-                //request.AddHeader("Content-Type", "application/json; charset=utf-8");
-                //request.RequestFormat = DataFormat.Json;
 
                 ObjectRequestFaceGroupVerify ttRequet = new ObjectRequestFaceGroupVerify();
                 ttRequet.input_img_path = fileanhdoichieu;
@@ -1347,8 +1244,6 @@ namespace STM_KhaiThac_AnNinh
 
                 if (response.StatusCode == System.Net.HttpStatusCode.OK && response.Content != "")
                 {
-                    //MessageBox.Show(response.Content);
-                    //Console.WriteLine(response.Content);
                     double score = 0;
                     ThongTinTraLoi ketqua = JsonConvert.DeserializeObject<ThongTinTraLoi>(response.Content);
 
@@ -1369,7 +1264,6 @@ namespace STM_KhaiThac_AnNinh
         {
             try
             {
-                //string diaChi = "http://" + Configuration.IPMayChu + ":5500/api/";
                 string diaChi = "http://" + MainForm.configs.apiFaceIP + ":" + MainForm.configs.apiFacePort.ToString();
 
                 var client = new RestSharp.RestClient(diaChi);
@@ -1380,8 +1274,6 @@ namespace STM_KhaiThac_AnNinh
                     Resource = "/faceVerify0",
                     Method = RestSharp.Method.POST
                 };
-                //request.AddHeader("Content-Type", "application/json; charset=utf-8");
-                //request.RequestFormat = DataFormat.Json;
 
                 ObjectRequestFaceVerify ttRequet = new ObjectRequestFaceVerify();
                 ttRequet.face_vector1 = fileDacDiemAI1;
@@ -1393,7 +1285,6 @@ namespace STM_KhaiThac_AnNinh
 
                 if (response.StatusCode == System.Net.HttpStatusCode.OK && response.Content != "")
                 {
-                    //Console.WriteLine(response.Content);
                     double score = 0;
                     double.TryParse(response.Content, out score);
                     if (score < MainForm.configs.diemGHGomNhomDoiChieuKhac)

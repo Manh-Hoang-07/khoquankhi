@@ -311,8 +311,6 @@ namespace DatabaseConfig
                     rijndaelManaged.BlockSize = 128;
                     rijndaelManaged.KeySize = 256;
 
-                    //key = File.ReadAllBytes("key");
-                    //iv = File.ReadAllBytes("iv");
 
                     var encryptor = rijndaelManaged.CreateEncryptor(key, iv);
                     var msEncrypt = new MemoryStream();

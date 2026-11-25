@@ -109,32 +109,9 @@ namespace STM_KhaiThac_AnNinh
                 }
 
                 MainForm.configs.LoadAnh(objectAN.PathImageAIObj, picObject);
-                //if (File.Exists(objectAN.PathImageAIObj))
-                //{
-                //    picObject.Image = new Bitmap(Image.FromFile(objectAN.PathImageAIObj));
-                //}
-                //else
-                //{
-                //    picObject.Image = null;
-                //}
                 MainForm.configs.LoadAnh(objectAN.PathImageToanCanhVeHinh, picAnhToanCanh);
                 MainForm.configs.LoadAnh(objectAN.PathImageToanCanhVeHinh + "KM.jpg", picKM);
 
-                //if (File.Exists(objectAN.PathImageToanCanhVeHinh))
-                //{
-                //    picAnhToanCanh.Image = VeHinhChuNhatLenAnh(objectAN.PathImageToanCanhVeHinh);
-                //}
-                //else
-                //{
-                //    if (File.Exists(objectAN.PathImageToanCanh))
-                //    {
-                //        picAnhToanCanh.Image = Image.FromFile(objectAN.PathImageToanCanh);
-                //    }
-                //    else
-                //    {
-                //        picAnhToanCanh.Image = null;
-                //    }
-                //}
                 btnBatZoom.Visible = true; // ảnh tải nền nên chưa có Image ở đây; ảnh được lưu khi bấm Zoom
                 txtTenDiemGS.Text = StaticPool.language != "en-US" ? "Tên điểm GS: " : "Location: " + objectAN.TenCam;
                 txtKinhDo.Text = StaticPool.language != "en-US" ? "Kinh độ : " : "Longitude: " + objectAN.KinhDo;
@@ -147,7 +124,6 @@ namespace STM_KhaiThac_AnNinh
             catch (Exception ex)
             {
                 StaticPool.SaveToLogFile(ex.ToString());
-                //MessageBox.Show(ex.ToString());
             }
         }
 
@@ -177,26 +153,7 @@ namespace STM_KhaiThac_AnNinh
             }
         }
 
-        //private void btnCopyAnh_Click(object sender, EventArgs e)
-        //{
-        //    try
-        //    {
-        //        if (System.IO.File.Exists(objectAN.PathImageToanCanh))
-        //        {
-        //            saveFileDialog1.FileName = objectAN.PathImageToanCanh;// fileAnhGoc.Substring(fileAnhGoc.LastIndexOf("\\") + 1);
-        //            if (saveFileDialog1.ShowDialog() == DialogResult.OK)
-        //            {
-        //                string copyAdrress = saveFileDialog1.FileName;
-        //                System.IO.File.Copy(objectAN.PathImageToanCanh, copyAdrress);
-        //            }
-        //        }
 
-        //    }
-        //    catch (Exception ex)
-        //    {
-        //        //logger.Error(ex.ToString());
-        //    }
-        //}
 
 
         private void btnCopyAnh_Click(object sender, EventArgs e)
@@ -227,27 +184,7 @@ namespace STM_KhaiThac_AnNinh
 
         private void btnCopyAnhGoc_Click(object sender, EventArgs e)
         {
-            //try
-            //{
-            //    if (picAnh.Image != null && fileAnhToanCanh != "")
-            //    {
-            //        saveFileDialog1.FileName = fileAnhToanCanh.Substring(fileAnhToanCanh.LastIndexOf("\\") + 1);
-            //        if (saveFileDialog1.ShowDialog() == DialogResult.OK)
-            //        {
 
-            //            Bitmap currentPicAnh = MainForm.configs.DownloadImage(fileAnhToanCanh, "", "");
-            //            if (currentPicAnh != null)
-            //            {
-            //                string copyAdrress = saveFileDialog1.FileName;
-            //                MainForm.configs.SaveImage(currentPicAnh, copyAdrress);
-            //            }
-            //        }
-            //    }
-            //}
-            //catch (Exception ex)
-            //{
-            //    Configuration.logger.Error(ex.ToString());
-            //}
         }
 
         #region Map
@@ -372,7 +309,6 @@ namespace STM_KhaiThac_AnNinh
             }
             catch (Exception ex)
             {
-                //logger.Error(ex.ToString());
             }
         }
 

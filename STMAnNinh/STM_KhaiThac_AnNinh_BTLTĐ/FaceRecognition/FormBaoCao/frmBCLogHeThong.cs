@@ -27,16 +27,9 @@ namespace STM_KhaiThac_AnNinh
             this.FormBorderStyle = FormBorderStyle.None;
             this.WindowState = FormWindowState.Maximized;
             Win32.SetWinFullScreen(this.Handle, 0, 0);
-            //flpDoiChieu.Anchor = AnchorStyles.Left | AnchorStyles.Top;
         }
         private void frmBaoCaoLog_Load(object sender, EventArgs e)
         {
-            //if (Screen.PrimaryScreen.Bounds.Width < 1900)
-            //{
-            //    this.WindowState = FormWindowState.Maximized;
-            //}
-            //else
-            //    FullScreen();
 
             dataGridView.RowsDefaultCellStyle.WrapMode = DataGridViewTriState.True;
             dataGridView.AutoSizeRowsMode = DataGridViewAutoSizeRowsMode.AllCellsExceptHeaders;
@@ -153,7 +146,6 @@ namespace STM_KhaiThac_AnNinh
             ExportDGV.PrintTitleDetail1 = printTitle1;
             ExportDGV.PrintTitleDetail2 = printTitle2;
             ExportDGV.IsLanscape = true;
-            //ExportDGV.ZoomSize = 90;
             ExportDGV.HeaderHeight = 30;
             ExportDGV.DisplayPrintOption = true;
             ExportDGV.PrintDateTime = true;

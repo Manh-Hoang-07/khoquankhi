@@ -33,10 +33,6 @@ namespace STM_KhaiThac_AnNinh
             DateTime dateFrom_ = new DateTime(DateTime.Now.Year, DateTime.Now.Month, DateTime.Now.Day, 0, 0, 0);
             Int64 countBS_CanhBao = 0;
             LoadCanhBaoBienSo(dateFrom_, ref countBS_CanhBao);
-            //if(countBS_CanhBao == 0)
-            //{
-            //    LoadCanhBaoBienSo(dateFrom_.AddDays(-1), ref countBS_CanhBao);
-            //}
 
             timer1.Start();
             timer2.Start();
@@ -94,7 +90,6 @@ namespace STM_KhaiThac_AnNinh
 
 
 
-                        //chiTietKhuonMat.FileAnhTrungKhop = MainForm.configs.ConvertPathImageToNetworkLink(dtr["FileAnhTrungKhop"].ToString(), dtr["IPMayXuLy"].ToString());
                         chiTietKhuonMat.FileAnhTrungKhop = MainForm.configs.ConvertPathImageToNetworkLink(dtr["FileAnhTrungKhop"].ToString(), MainForm.configs.ipMayCATP);
 
                         chiTietKhuonMat.FileAnh = MainForm.configs.ConvertPathImageToNetworkLink(dtr["FileAnh"].ToString(), dtr["IPMayXuLy"].ToString());
@@ -214,7 +209,6 @@ namespace STM_KhaiThac_AnNinh
                         chiTietBienSo.MauXe = item.Source.MauXe;
                         chiTietBienSo.LoaiXe = item.Source.VehicleType;
 
-                        //chiTietBienSo.chiTietJsonBienSoAI = item.Source.chiTietJsonBienSoAI;
                         chiTietBienSo.IsMoCua = false;// kiểm tra đối tượng không có trong danh sách cảnh báo theo nhóm
                         chiTietBienSo.DonViTruyTim = item.Source.DonVi;
                         chiTietBienSo.GhiChuBienSoDen = item.Source.GhiChuDoiTuong;
@@ -409,13 +403,7 @@ namespace STM_KhaiThac_AnNinh
                                         {
                                             faceKMControl.ObjectKM = mqtt_WebBaoCao_KM;
 
-                                            //faceKMControl.IDEvent = mqtt_WebBaoCao_KM.IDEvent;
-                                            //faceKMControl.fileAnh = mqtt_WebBaoCao_KM.fileAnh;
-                                            //faceKMControl.FileAnhTrungKhop = mqtt_WebBaoCao_KM.fileAnhTrungKhop + "KM.jpg";
 
-                                            //faceKMControl.ThongTin = mqtt_WebBaoCao_KM.viTri + " - " + mqtt_WebBaoCao_KM.tenNhanVien + " - " + mqtt_WebBaoCao_KM.thoiGian;
-                                            //faceKMControl.FaceDateTime = DateTime.ParseExact(mqtt_WebBaoCao_KM.thoiGian, "dd/MM/yyyy HH:mm:ss", CultureInfo.InvariantCulture);
-                                            //faceKMControl.idDoiTuong = ketQuaKhuonMat.IDDoiTuong;
                                             break;
                                         }
                                     }
@@ -430,12 +418,8 @@ namespace STM_KhaiThac_AnNinh
                                         {
                                             faceKMControl.ObjectKM = mqtt_WebBaoCao_KM;
 
-                                            //faceKMControl.IDEvent = mqtt_WebBaoCao_KM.IDEvent;
-                                            //faceKMControl.fileAnh = mqtt_WebBaoCao_KM.fileAnh;
                                             ////faceKMControl.FileAnhTrungKhop = mqtt_WebBaoCao_KM.fileAnhTrungKhop + "KM.jpg";
 
-                                            //faceKMControl.ThongTin = mqtt_WebBaoCao_KM.viTri + " - " + mqtt_WebBaoCao_KM.thoiGian;
-                                            //faceKMControl.FaceDateTime = DateTime.ParseExact(mqtt_WebBaoCao_KM.thoiGian, "dd/MM/yyyy HH:mm:ss", CultureInfo.InvariantCulture);
                                             ////faceKMControl.idDoiTuong = ketQuaKhuonMat.IDDoiTuong;
                                             break;
                                         }
@@ -480,7 +464,6 @@ namespace STM_KhaiThac_AnNinh
 
                             if (ucBienSo.ObjectBS.IsDoiChieuOK)
                             {
-                                // faceInfo.setColor(Color.Red);
                                 flpBSCanhBao.Controls.Add(ucBienSo);
                                 flpBSCanhBao.SafeInvoke(d => d.Controls.SetChildIndex(ucBienSo, 0));
                                 if (flpBSCanhBao.Controls.Count >= 20)
@@ -507,7 +490,6 @@ namespace STM_KhaiThac_AnNinh
             }
             catch (Exception ex)
             {
-                //MessageBox.Show(ex.ToString());
                 Configuration.logger.Error(ex.ToString());
             }
         }
@@ -546,7 +528,6 @@ namespace STM_KhaiThac_AnNinh
             }
             catch (Exception ex)
             {
-                //MessageBox.Show(ex.ToString());
                 Configuration.logger.Error(ex.ToString());
             }
 
@@ -578,7 +559,6 @@ namespace STM_KhaiThac_AnNinh
             }
             catch (Exception ex)
             {
-                //MessageBox.Show(ex.ToString());
                 Configuration.logger.Error(ex.ToString());
             }
         }
@@ -649,42 +629,15 @@ namespace STM_KhaiThac_AnNinh
                                 {
                                     if (control is panelKhuonMat1Anh)
                                     {
-                                        //if (((panelKhuonMat1Anh)control).idElasticBienSo == MainForm.configs.thongTinObjectKhongHienThi.idElasticBienSo)
-                                        //{
-                                        //    flpBSCanhBao.Controls.Remove(control);
-                                        //    break;
-                                        //}
                                     }
                                 }
                             }
                             else if (MainForm.configs.thongTinObjectKhongHienThi.loaiCanhBaoChiTiet == "BienSo")
                             {
-                                //foreach (Control control in flpBSCanhBao.Controls)
-                                //{
-                                //    if (control is FaceInfoPanel_XuLy)
-                                //    {
-                                //        if (((FaceInfoPanel_XuLy)control).idElasticBienSo == MainForm.configs.thongTinObjectKhongHienThi.idElasticBienSo)
-                                //        {
-                                //            flpBSCanhBao.Controls.Remove(control);
-                                //            break;
-                                //        }
-                                //    }
-                                //}
                             }
                             break;
                         case 3://an ninh
 
-                            //foreach (Control control in flpANCanhBao.Controls)
-                            //{
-                            //    if (control is FaceInfoPanel_AnNinh)
-                            //    {
-                            //        if ((((FaceInfoPanel_AnNinh)control).IDEvent == MainForm.configs.thongTinObjectKhongHienThi.idEvent) && (((FaceInfoPanel_AnNinh)control).tblTenBang == MainForm.configs.thongTinObjectKhongHienThi.bangEvent))
-                            //        {
-                            //            flpANCanhBao.Controls.Remove(control);
-                            //            break;
-                            //        }
-                            //    }
-                            //}
 
                             break;
                     }

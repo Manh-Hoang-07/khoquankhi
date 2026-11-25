@@ -30,21 +30,7 @@ namespace STM_KhaiThac_AnNinh
                 cameraControl.ob = objectCamera;
                 this.Controls.Add(cameraControl);
                 
-                //bool enableDebug = false;
-                //lblTieuDe.Text = objectCamera.tenCam;
-                //vxVideoPayer1 = new VXVideoPlayer(enableDebug);
-                //vxVideoPayer1.Dock = DockStyle.Fill;
-                //panel1.Controls.Add(vxVideoPayer1);
-                //vxVideoPayer1.MediaURL = objectCamera.linkRTSP;
-                //vxVideoPayer1.EnableAudio = true;
-                //vxVideoPayer1.EnableHWDecoding = true;
-                //vxVideoPayer1.EnableNoBuffer = false;
-                //vxVideoPayer1.MouseWheel += VxVideoPayer_MouseWheel;
-                //vxVideoPayer1.MouseDown += VxVideoPayer_MouseDown;
-                //vxVideoPayer1.MouseMove += VxVideoPayer_MouseMove;
-                //vxVideoPayer1.MouseUp += VxVideoPayer_MouseUp;
 
-                //vxVideoPayer1.Play();
             }
             catch (Exception ex)
             {

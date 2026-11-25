@@ -696,6 +696,9 @@
     <Compile Include="FormGiaoDien\frmThongBao.Designer.cs">
       <DependentUpon>frmThongBao.cs</DependentUpon>
     </Compile>
+    <Compile Include="FormHeThong\PermissionMatrix.cs">
+      <SubType>Component</SubType>
+    </Compile>
     <Compile Include="FormHeThong\frmRole.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -1381,15 +1384,6 @@
     <EmbeddedResource Include="FormGiaoDien\frmThongBao.resx">
       <DependentUpon>frmThongBao.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="FormHeThong\frmRole.en-US.resx">
-      <DependentUpon>frmRole.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="FormHeThong\frmRole.resx">
-      <DependentUpon>frmRole.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="FormHeThong\frmRole.vi.resx">
-      <DependentUpon>frmRole.cs</DependentUpon>
-    </EmbeddedResource>
     <EmbeddedResource Include="FormThietLapCauHinh\frmOption.bin.resx">
       <DependentUpon>frmOption.cs</DependentUpon>
     </EmbeddedResource>
@@ -1398,15 +1392,6 @@
     </EmbeddedResource>
     <EmbeddedResource Include="FormThietLapCauHinh\frmOption.resx">
       <DependentUpon>frmOption.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="FormHeThong\frmUser.en-US.resx">
-      <DependentUpon>frmUser.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="FormHeThong\frmUser.resx">
-      <DependentUpon>frmUser.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="FormHeThong\frmUser.vi.resx">
-      <DependentUpon>frmUser.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="FormHeThong\frmUsers.en-US.resx">
       <DependentUpon>frmUsers.cs</DependentUpon>
@@ -1535,6 +1520,9 @@
       <LastGenOutput>Resources.Designer.cs</LastGenOutput>
     </EmbeddedResource>
     <None Include="App.config" />
+    <Content Include="baocao.json">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
     <None Include="app.manifest" />
     <None Include="packages.config" />
     <None Include="Properties\Settings.settings">

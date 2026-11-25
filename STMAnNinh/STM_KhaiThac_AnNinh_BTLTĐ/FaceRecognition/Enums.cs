@@ -10,16 +10,25 @@ namespace STM_KhaiThac_AnNinh
 {
     #region Loại cảnh báo an ninh
     /// <summary>
-    /// Loại cảnh báo an ninh = chỉ số item của combo "Loại báo cáo" (frmBCAnNinh, frmBCAnNinhAnh).
-    /// Giá trị trùng hằng BAOCAO_* trong hai form đó; đừng đổi số vì logic dựa theo chỉ số này.
+    /// Loại cảnh báo an ninh = chỉ số item của combo "Loại báo cáo" (frmBCAnNinh, frmBCAnNinhAnh),
+    /// do <see cref="StaticPool.NapComboLoaiAnNinh"/> nạp theo đúng thứ tự enum. Khóa chuỗi và bảng sự kiện: <see cref="StaticPool.dsLoaiAnNinh"/>.
     /// </summary>
     public enum LoaiCanhBaoAnNinh
     {
-        DamDong = 0,    // Cảnh báo đám đông
-        VungCam = 1,    // Xâm nhập vùng cấm
-        KhoiChay = 2,   // Cảnh báo khói/cháy
-        Nga = 3,        // Vùng cấm (khuôn mặt) / dừng đỗ (tùy form, theo BAOCAO_NGA)
-        DanhNhau = 4
+        DamDong = 0,    // "dam_dong"    Cảnh báo đám đông
+        VungCam = 1,    // "vung_cam"    Xâm nhập vùng cấm
+        KhoiChay = 2,   // "khoi_chay"   Cảnh báo khói/cháy
+        VungCamKM = 3,  // "vung_cam_km" Vùng cấm (khuôn mặt)
+        DanhNhau = 4    // "danh_nhau"   Cảnh báo đánh nhau
+    }
+
+    /// <summary>Nhóm báo cáo bật/tắt trong baocao.json (dùng để lọc combo "Loại hiển thị").</summary>
+    [Flags]
+    public enum TinhNangBaoCao
+    {
+        KhuonMat = 1,
+        BienSo = 2,
+        AnNinh = 4
     }
     #endregion
 
@@ -77,7 +86,6 @@ namespace STM_KhaiThac_AnNinh
             listScoreDetectFace = new List<float>();
 
             listFileAnhs = new List<string>();
-            //listIDEvents = new List<Int64>();
             isDoiChieuThanhCong = false;
             diemDoiChieu = 0;        
             idNhanVienDoiChieu = -1;
@@ -104,7 +112,6 @@ namespace STM_KhaiThac_AnNinh
         public string fileAnhTrungKhop { get; set; }
         public long thoiGianNhanDang { get; set; }
         public int cameraidTruyenveView100 { get; set; }
-        //public List<Int64> listIDEvents { get; set; }
         public List<float> listScoreDetectFace { get; set; }
 
     }
@@ -1513,8 +1520,6 @@ namespace STM_KhaiThac_AnNinh
         public float Confidence { get; set; }
         public int RecognizeTime { get; set; }
         public int ReCheckAIBB { get; set; }
-        //public string ChiTietJsonBienSoAI { get; set; }       
-        //public string ChiTietJsonLoaiXeAI { get; set; }
 
     }
 
@@ -1647,8 +1652,6 @@ namespace STM_KhaiThac_AnNinh
         public string Base64StringImgBienSo { get; set; }
         public string Base64StringImgPhuongTien { get; set; }
 
-        //public string ChiTietJsonBienSoAI { get; set; }
-        //public string ChiTietJsonLoaiXeAI { get; set; }
 
     }
 
@@ -1672,16 +1675,13 @@ namespace STM_KhaiThac_AnNinh
         {
             dateTimeFrom = DateTime.Now;
             dateTimeTo = DateTime.Now;
-            //xemay = 0;
             otocon = 0;
             otokhach = 0;
-            //ototai = 0;
             tatca = 0;
         }
 
         public DateTime dateTimeFrom { get; set; }
         public DateTime dateTimeTo { get; set; }
-        //public Int64 xemay { get; set; }
         public Int64 otocon { get; set; }
         public Int64 otokhach { get; set; }
         public Int64 ototai { get; set; }
@@ -1808,7 +1808,6 @@ namespace STM_KhaiThac_AnNinh
             idEvent = -1;
             idElasticBienSo = "";
             bienSo = "";
-            //tenbang = "DBBienSoLienTuc.dbo.";
             tenbang = "DBBienSoLienTuc.dbo.tblEventBS_1_1_2022_03";
             vitri = "";
             kinhdo = 0;

@@ -21,7 +21,6 @@ namespace STM_KhaiThac_AnNinh
     public partial class ThongTinBienSo : Form
     {
 
-        //public string MaUID = Ulid.NewUlid().ToString();
         public bool isDaLuuUIDLanDau = false;
         public Int64 countLapLai = 0;
 
@@ -78,7 +77,6 @@ namespace STM_KhaiThac_AnNinh
                 }
 
                 MainForm.configs.LoadAnh(objectBS.PathImageAIObj, picBienSo);
-                //MainForm.configs.LoadAnh(objectBS.PathImageToanCanhVeHinh, picAnhToanCanh);
 
                 WebClient client = new WebClient();
                 Stream stream = client.OpenRead(objectBS.PathImageToanCanhVeHinh);
@@ -97,23 +95,7 @@ namespace STM_KhaiThac_AnNinh
                 client.Dispose();
 
 
-                //if (File.Exists(objectBS.PathImageAIObj))
-                //{
-                //    picBienSo.Image = new Bitmap(Image.FromFile(objectBS.PathImageAIObj));
-                //}
-                //else
-                //{
-                //    picBienSo.Image = null;
-                //}
 
-                //if (File.Exists(objectBS.PathImageToanCanhVeHinh))
-                //{
-                //    picAnhToanCanh.Image = VeHinhChuNhatLenAnh(objectBS.PathImageToanCanhVeHinh);
-                //}
-                //else
-                //{
-                //    picAnhToanCanh.Image = null;
-                //}
 
                 if (picAnhToanCanh.Image != null)
                 {
@@ -150,11 +132,6 @@ namespace STM_KhaiThac_AnNinh
                 #region loaixe
                 string loaiXe = objectBS.LoaiXeByAI;
                 string tenloaixe = "Xe mô tô";
-                //-1 xe may dien, 0-xe gan may, 1-xe moto, 2-xe oto con, 3-oto tai, 4-bus
-                //if (loaiXe == "")
-                //    tenloaixe = "Xe máy điện";
-                //else if (loaiXe == "")
-                //    tenloaixe = "Xe gắn máy";
                 if (loaiXe == "motor")
                     tenloaixe = "Xe mô tô";
                 else if (loaiXe == "car")
@@ -264,7 +241,6 @@ namespace STM_KhaiThac_AnNinh
             }
             catch (Exception ex)
             {
-                //MessageBox.Show(ex.ToString());
             }
 
 
@@ -478,7 +454,6 @@ namespace STM_KhaiThac_AnNinh
         {
             try
             {
-                //if (MainForm.configs.currentUser.BCSuKien.Contains("Sua=True"))
                 if (MainForm.configs.currentUser != null)
                 {
                     frmXacNhanXuLyCanhBao frm = new frmXacNhanXuLyCanhBao();
@@ -487,9 +462,6 @@ namespace STM_KhaiThac_AnNinh
                         string idEvent = objectBS.idElasticBienSo;
                         string bangEvent = "tbleventbs_" + objectBS.EventDateTime.ToString("yyyy_MM");
 
-                        //TocDoXe = 2, //tuong ung TrangThaiKiemDuyet
-                        //LyDoBoBienSo = frm.LyDo,//tuong ung GhiChuKiemDuyet
-                        //ChucVu = MainForm.configs.currentUser.Name //tuong ung NguoiKiemDuyet
 
 
                         if (frm.LyDo == "Bỏ qua")
@@ -563,7 +535,7 @@ namespace STM_KhaiThac_AnNinh
                 }
                 else
                 {
-                    if (MainForm.configs.currentUser.QuanLyNhanVien.Contains("Them=True"))
+                    if (MainForm.configs.currentUser.Has("employee.create"))
                     {
                         btnDacTinh_Click(sender, e);
                         frmChiTietXeCB frm = new frmChiTietXeCB();

@@ -30,7 +30,6 @@ namespace STM_KhaiThac_AnNinh
             Application.SetUnhandledExceptionMode(UnhandledExceptionMode.CatchException);
             // Add the event handler for handling non-UI thread exceptions to the event.
             Thread.GetDomain().UnhandledException += new UnhandledExceptionEventHandler(CurrentDomain_UnhandledException);
-            //AppDomain.CurrentDomain.UnhandledException += new UnhandledExceptionEventHandler(CurrentDomain_UnhandledException);
 
             try
             {
@@ -70,17 +69,11 @@ namespace STM_KhaiThac_AnNinh
                                 RunType rt = register.ShowDialog();
                                 if (rt != RunType.Expired)
                                 {
-                                    //bool isDemo = true;
-                                    //if (rt == RunType.Demo)
-                                    //    isDemo = true;
-                                    //else
-                                    //    isDemo = false;
                                     StaticPool.userCode = register.UserCode;
                                     StaticPool.activationKey = register.ActivationKey;
                                     StaticPool.productKey = register.ProductKey;
                                     StaticPool.isDemo = false;
                                     StaticPool.isMaster = register.IsServer;
-                                    //StaticPool.isPlateRecognize = register.ProductKey != "";
 
                                     flag = true;
                                 }
@@ -113,6 +106,7 @@ namespace STM_KhaiThac_AnNinh
                                         }
                                         StaticPool.LoadLicense();
                                         StaticPool.LoadOEMInfo();
+                                        StaticPool.LoadBaoCaoConfig();
                                         // run app
                                         Application.Run(new MainForm());
                                     }
@@ -139,8 +133,6 @@ namespace STM_KhaiThac_AnNinh
                     }
                     else
                     {
-                        //MessageBox.Show("Chương trình SPM đang được mở hoặc đang được chạy ngầm. Bạn hãy kiểm tra trong 'Task Manager / Processes'.", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                        //Application.Exit();
 
                         SilverSea.Untilities.Win32.ShowFirstInstance();
                     }
@@ -186,12 +178,8 @@ namespace STM_KhaiThac_AnNinh
             }
             finally
             {
-                //Application.Exit();
                 ////MainForm.prepareToRestartOrShutdown = true;
                 ////Application.Exit();
-                //StaticPool.isRestartAppByError = true;
-                //Application.Restart();
-                //Environment.Exit(-1);
             }
         }
 
@@ -203,12 +191,8 @@ namespace STM_KhaiThac_AnNinh
             }
             finally
             {
-                //Application.Exit();
                 ////MainForm.prepareToRestartOrShutdown = true;
                 ////Application.Exit();
-                //StaticPool.isRestartAppByError = true;
-                //Application.Restart();
-                //Environment.Exit(-1);
             }
         }
 

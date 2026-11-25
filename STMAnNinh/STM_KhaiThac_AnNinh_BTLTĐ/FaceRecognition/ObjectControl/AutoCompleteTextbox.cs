@@ -43,14 +43,12 @@
             // the listbox used for suggestions
             this.listBox = new ListBox();
             this.listBox.Name = "SuggestionListBox";
-            //this.listBox.Font = this.Font;
             this.listBox.Font = new System.Drawing.Font("Arial", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.listBox.Visible = true;
 
             // the panel to hold the listbox later on
             this.panel = new Panel();
             this.panel.Visible = false;
-            //this.panel.Font = this.Font;
             this.panel.Font = new System.Drawing.Font("Arial", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
 
             // to be able to fit to changing sizes of the parent form
@@ -89,8 +87,6 @@
             this.CurrentAutoCompleteList = new List<string>();
 
             #region Excursus: DataSource vs. AddRange
-            // using DataSource is faster than adding items (see
-            // uncommented listBox.Items.AddRange method below)
             #endregion Excursus: DataSource vs. AddRange
             // Bind the CurrentAutoCompleteList as DataSource to the listbox
             listBox.DataSource = CurrentAutoCompleteList;
@@ -110,7 +106,6 @@
             set;
         }
 
-        // case sensitivity
         public bool CaseSensitive
         {
             get;
@@ -174,7 +169,6 @@
 
         protected override void OnKeyDown(KeyEventArgs args)
         {
-            // if user presses key.up
             if ((args.KeyCode == Keys.Up))
             {
                 // move the selection in listbox one up
@@ -215,7 +209,6 @@
             }
         }
 
-        // if the user leaves the TextBox, the ListBox and the panel ist hidden
         protected override void OnLostFocus(System.EventArgs e)
         {
             if (!panel.ContainsFocus)
@@ -227,7 +220,6 @@
             }
         }
 
-        // if the input changes, call ShowSuggests()
         protected override void OnTextChanged(EventArgs args)
         {
             // avoids crashing the designer
@@ -284,7 +276,6 @@
         // selects the current item
         private bool SelectItem()
         {
-            // if the ListBox is not empty
             if (((this.listBox.Items.Count > 0) && (this.SelectedIndex > -1)))
             {
                 // set the Text of the TextBox to the selected item of the ListBox
@@ -304,8 +295,6 @@
                 // show only if MinTypedCharacters have been typed
                 if (this.Text.Length >= MinTypedCharacters)
                 {
-                    // prevent overlapping problems with other controls
-                    // while loading data there is nothing to draw, so suspend layout
                     panel.SuspendLayout();
                     // user is typing forward, char has been added at the end of the former input
                     if ((this.Text.Length > 0) && (this.oldText == this.Text.Substring(0, this.Text.Length - 1)))
@@ -328,8 +317,6 @@
 
                     if (((CurrentAutoCompleteList != null) && CurrentAutoCompleteList.Count > 0))
                     {
-                        // finally show Panel and ListBox
-                        // (but after refresh to prevent drawing empty rectangles)
                         panel.Show();
                         // at the top of all controls
                         panel.BringToFront();
@@ -387,7 +374,6 @@
                 CurrentAutoCompleteList.Clear();
                 Stopwatch stopWatch = new Stopwatch();
                 stopWatch.Start();
-                // using Linq query seems to be slower (twice as slow)
                 var query =
                     from expression in this.AutoCompleteList
                     where expression.ToLower().Contains(this.Text.ToLower())
@@ -397,7 +383,6 @@
                     CurrentAutoCompleteList.Add(searchTerm);
                 }
                 stopWatch.Stop();
-                // method (see below) for printing the performance values to console
                 PrintStopwatch(stopWatch, "Linq - Contains");
                 */
                 #endregion Excursus: Performance measuring of Linq queries
@@ -428,7 +413,6 @@
                     */
                 #endregion Excursus: DataSource vs. AddRange
 
-                // if there is a ParentForm
                 if ((ParentForm != null))
                 {
                     // get its width

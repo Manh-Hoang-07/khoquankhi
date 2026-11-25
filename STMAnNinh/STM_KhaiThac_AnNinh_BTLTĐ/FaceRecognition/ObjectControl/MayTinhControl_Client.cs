@@ -41,16 +41,12 @@ namespace STM_KhaiThac_AnNinh.ObjectControl
 
         }
 
-        //int countTimer = 0;
         private void timer1_Tick(object sender, EventArgs e)
         {
-            //countTimer++;
             lblUpdateTime.Text = DateTime.Now.ToString("HH:mm:ss");
             try
             {
-                //if(countTimer >= 3)
                 {
-                    //countTimer = 0;
                     if (!LayThongTinTuMQTTWorker.IsBusy)
                     {
                         LayThongTinTuMQTTWorker.RunWorkerAsync();
@@ -75,10 +71,8 @@ namespace STM_KhaiThac_AnNinh.ObjectControl
                     if (mayTinhGSObject.listDataMQTT.Count > 0 && mayTinhGSObject.listDataMQTT.TryDequeue(out string datastring))
                     {
                         lastEventXuLy = DateTime.Now;
-                        //Configuration.Configuration.logger.Information(datastring);
                         MQTT_MayTinh_Object mayTinh_Object = JsonConvert.DeserializeObject<MQTT_MayTinh_Object>(datastring);
 
-                        //if (picIO.Visible)
                         {
                             if (mayTinh_Object.trangThaiIP == 2)//ok
                             {
