@@ -390,37 +390,67 @@ namespace STM_KhaiThac_AnNinh
         #endregion
 
         #region login
+        // Hiện/ẩn chức năng theo quyền (đã đăng nhập thì cho bấm được, không có quyền thì ẩn hẳn)
+        static void ShowIf(Control c, bool visible) { c.Enabled = true; c.Visible = visible; }
+        static void ShowIf(ToolStripItem c, bool visible) { c.Enabled = true; c.Visible = visible; }
+
+        static readonly System.Reflection.MethodInfo getControlState = typeof(Control).GetMethod("GetState",
+            System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance, null, new[] { typeof(int) }, null);
+
+        // Control.Visible của nút con trả về false khi panel cha đang ẩn, nên đọc cờ hiển thị của riêng nút (STATE_VISIBLE = 2)
+        static bool OwnVisible(Control c)
+        {
+            try { return (bool)getControlState.Invoke(c, new object[] { 2 }); }
+            catch { return c.Visible; }
+        }
+
+        // Panel menu con có chiều cao cố định: co lại theo số mục đang hiển thị để không chừa khoảng trống
+        static void FitSubMenu(Panel panel)
+        {
+            int h = 0;
+            foreach (Control c in panel.Controls)
+                if (OwnVisible(c)) h += c.Height;
+            panel.Height = h;
+        }
         private void Login(User user)
         {
             if (user != null)
             {
-                // Bao cao
+                // Chức năng không có quyền thì ẩn hẳn (không chỉ làm mờ). Menu theo tính năng
+                // (khuôn mặt / biển số / an ninh) vẫn ẩn nếu tính năng đó đang tắt trong cấu hình.
+                bool ev = user.Has("event_report.view"), th = user.Has("thumbnail_report.view"), ma = user.Has("match_report.view");
+                bool lg = user.Has("log_report.view"), emp = user.Has("employee.view");
+                bool um = user.Has("user.manage"), sm = user.Has("system.manage");
+                bool km = StaticPool.isCoKhuonMat, bs = StaticPool.isCoBienSo, an = StaticPool.isCoAnNinh;
 
-                // nhóm Báo cáo mở khi có ít nhất 1 quyền xem báo cáo
-                icbBaoCao.Enabled = user.Has("event_report.view") || user.Has("thumbnail_report.view") || user.Has("match_report.view");
-                icbBCCapNhat.Enabled = user.Has("event_report.view");
-                icbKMSuKien.Enabled = user.Has("event_report.view");
-                icbBSSuKien.Enabled = user.Has("event_report.view");
-                icbANSuKien.Enabled = user.Has("event_report.view");
-                icbKMAnh.Enabled = user.Has("thumbnail_report.view");
-                icbBSAnh.Enabled = user.Has("thumbnail_report.view");
-                icbANAnh.Enabled = user.Has("thumbnail_report.view");
-                icbKMDoiChieu.Enabled = user.Has("match_report.view");
+                // Bao cao (nhóm Báo cáo hiện khi có ít nhất 1 quyền xem báo cáo)
+                ShowIf(icbBaoCao, ev || th || ma);
+                ShowIf(icbBCCapNhat, ev);
+                ShowIf(icbKMSuKien, ev && km);
+                ShowIf(icbBSSuKien, ev && bs);
+                ShowIf(icbANSuKien, ev && an);
+                ShowIf(icbKMAnh, th && km);
+                ShowIf(icbBSAnh, th && bs);
+                ShowIf(icbANAnh, th && an);
+                ShowIf(icbKMDoiChieu, ma && km);
 
                 // He thong
                 icbHeThong.Enabled = true;
-                icbBCLog.Enabled = user.Has("log_report.view");
-                icbHT_QuantriNguoiDung.Enabled = user.Has("user.manage");
+                ShowIf(icbBCLog, lg);
+                ShowIf(icbHT_QuantriNguoiDung, um);
                 icbHT_DoiMatKhau.Enabled = true;
-                icbHT_TuyChon.Enabled = user.Has("system.manage");
+                ShowIf(icbHT_TuyChon, sm);
 
                 // Du lieu
-                icbDuLieu.Enabled = user.Has("employee.view");
-                icbDL_DuLieuHeThong.Enabled = user.Has("employee.view");
-                icbDL_DSDiemGS.Enabled = user.Has("employee.view");
-                icbDL_DSKhuonMatCB.Enabled = user.Has("employee.view");
-                icbDL_DSBienSoCB.Enabled = user.Has("employee.view");
+                ShowIf(icbDuLieu, emp);
+                ShowIf(icbDL_DuLieuHeThong, emp);
+                ShowIf(icbDL_DSDiemGS, emp);
+                ShowIf(icbDL_DSKhuonMatCB, emp && km);
+                ShowIf(icbDL_DSBienSoCB, emp && bs);
 
+                FitSubMenu(panelSubMenuBaoCao);
+                FitSubMenu(panelSubMenuHeThong);
+                FitSubMenu(panelSubMenuDuLieu);
 
                 // Dang nhap & Dang xuat
                 icbDangNhap.Enabled = false;
@@ -428,13 +458,13 @@ namespace STM_KhaiThac_AnNinh
 
 
                 // He thong
-                miOperator.Enabled = user.Has("user.manage");
-                miOption.Enabled = user.Has("system.manage");
+                ShowIf(miOperator, um);
+                ShowIf(miOption, sm);
                 miChangePassword.Enabled = true;
                 miLogin.Enabled = false;
                 miLogout.Enabled = true;
                 // Du lieu
-                miDuLieu.Enabled = user.Has("employee.view");
+                ShowIf(miDuLieu, emp);
 
                 btnBaoCaoSuKienKhuonMat.Enabled =
                 btnBaoCaoSuKienBienSo.Enabled =

@@ -4,9 +4,9 @@ using System.Text;
 
 namespace STM_CanhBao
 {
+    /// <summary>Người dùng (tbl_users). Quyền đi theo vai trò (tbl_user_roles → tbl_role_permissions), không lưu riêng.</summary>
     public class User
     {
-        // Constructor
         public User()
         {
             ID = 0;
@@ -15,15 +15,7 @@ namespace STM_CanhBao
             Password = "";
             IdNhomUser = -1;
             Description = "";
-            QuanLyNguoiDung = false;
-            CauHinhHeThong = false;
-            BaoCaoLog = false;
-            BaoCaoThongKe = false;
-            BaoCaoWeb = false;
-            QuanLyNhanVien = "";
-            BCSuKien = "";
-            BCAnhThumbnail = "";
-            BCDoiChieu = "";
+            Permissions = new HashSet<string>();
         }
 
         public int ID { get; set; }
@@ -35,15 +27,12 @@ namespace STM_CanhBao
         /// <summary>Vai trò hệ thống (không cho xóa người dùng thuộc vai trò này).</summary>
         public bool IsSystemRole { get; set; }
         public string Description { get; set; }
-        public bool QuanLyNguoiDung { get; set; }
-        public bool CauHinhHeThong { get; set; }
-        public bool BaoCaoLog { get; set; }
-        public bool BaoCaoThongKe { get; set; }
-        public bool BaoCaoWeb { get; set; }
-        public string QuanLyNhanVien { get; set; }
-        public string BCSuKien { get; set; }
-        public string BCAnhThumbnail { get; set; }
-        public string BCDoiChieu { get; set; }
+        /// <summary>Mã quyền hiệu lực của người dùng (lấy từ vai trò).</summary>
+        public HashSet<string> Permissions { get; set; }
 
+        public bool Has(string permissionCode)
+        {
+            return Permissions != null && Permissions.Contains(permissionCode);
+        }
     }
 }

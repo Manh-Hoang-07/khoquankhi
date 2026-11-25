@@ -60,7 +60,7 @@ namespace STM_KhaiThac_AnNinh
                 txtTextOverlay.Text = currentCamera.TextOverlay;
                 cbxFontColor.Text = currentCamera.TextOverlayColor.Name;
                 cbxTextOverlayLocation.SelectedIndex = (int)currentCamera.TextOverlayLocation;
-                numOverlayFontSize.Value = currentCamera.TextOverlaySize;
+                StaticPool.SetValue(numOverlayFontSize, currentCamera.TextOverlaySize);
 
                 cbxDisplayRate.SelectedIndex = currentCamera.DisplayRate;
 

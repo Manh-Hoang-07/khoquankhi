@@ -23,7 +23,6 @@ using Serilog.Core;
 using System.ServiceProcess;
 using System.Runtime.InteropServices;
 using CefSharp.DevTools.SystemInfo;
-using CrystalDecisions.CrystalReports.ViewerObjectModel;
 using OfficeOpenXml.FormulaParsing.ExpressionGraph.FunctionCompilers;
 using static System.Windows.Forms.VisualStyles.VisualStyleElement.Window;
 using FontAwesome.Sharp;
@@ -2350,25 +2349,54 @@ namespace STM_AnNinh
         #endregion
 
         #region login
+        // Hiện/ẩn chức năng theo quyền (đã đăng nhập thì cho bấm được, không có quyền thì ẩn hẳn)
+        static void ShowIf(Control c, bool visible) { c.Enabled = true; c.Visible = visible; }
+        static void ShowIf(ToolStripItem c, bool visible) { c.Enabled = true; c.Visible = visible; }
+
+        static readonly System.Reflection.MethodInfo getControlState = typeof(Control).GetMethod("GetState",
+            System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance, null, new[] { typeof(int) }, null);
+
+        // Control.Visible của nút con trả về false khi panel cha đang ẩn, nên đọc cờ hiển thị của riêng nút (STATE_VISIBLE = 2)
+        static bool OwnVisible(Control c)
+        {
+            try { return (bool)getControlState.Invoke(c, new object[] { 2 }); }
+            catch { return c.Visible; }
+        }
+
+        // Panel menu con có chiều cao cố định: co lại theo số mục đang hiển thị để không chừa khoảng trống
+        static void FitSubMenu(Panel panel)
+        {
+            int h = 0;
+            foreach (Control c in panel.Controls)
+                if (OwnVisible(c)) h += c.Height;
+            panel.Height = h;
+        }
         private void Login(User user)
         {
             if (user != null)
             {
 
+                // Chức năng không có quyền thì ẩn hẳn (không chỉ làm mờ). Menu theo tính năng
+                // (khuôn mặt / biển số) vẫn ẩn nếu tính năng đó đang tắt trong cấu hình.
+                bool um = user.Has("user.manage"), sm = user.Has("system.manage"), cam = user.Has("camera.manage"), emp = user.Has("employee.view");
+                bool km = StaticPool.isCoKhuonMat, bs = StaticPool.isCoBienSo;
+
                 // He thong
                 icbHeThong.Enabled = true;
-                icbHT_QuantriNguoiDung.Enabled = user.QuanLyNguoiDung;
+                ShowIf(icbHT_QuantriNguoiDung, um);
                 icbHT_DoiMatKhau.Enabled = true;
-                icbCamSetting.Enabled = user.CauHinhHeThong;
-                icbHT_TuyChon.Enabled = user.CauHinhHeThong;
+                ShowIf(icbCamSetting, cam);
+                ShowIf(icbHT_TuyChon, sm);
 
                 // Du lieu
-                icbDuLieu.Enabled = user.QuanLyNhanVien.Contains("Xem=True");
-                icbDL_DuLieuHeThong.Enabled = user.QuanLyNhanVien.Contains("Xem=True");
-                icbDL_DSDiemGS.Enabled = user.QuanLyNhanVien.Contains("Xem=True");
-                icbDL_DSKhuonMatCB.Enabled = user.QuanLyNhanVien.Contains("Xem=True");
-                icbDL_DSBienSoCB.Enabled = user.QuanLyNhanVien.Contains("Xem=True");
+                ShowIf(icbDuLieu, emp);
+                ShowIf(icbDL_DuLieuHeThong, emp);
+                ShowIf(icbDL_DSDiemGS, emp);
+                ShowIf(icbDL_DSKhuonMatCB, emp && km);
+                ShowIf(icbDL_DSBienSoCB, emp && bs);
 
+                FitSubMenu(panelSubMenuHeThong);
+                FitSubMenu(panelSubMenuDuLieu);
 
                 // Dang nhap & Dang xuat
                 icbDangNhap.Enabled = false;
@@ -2376,22 +2404,18 @@ namespace STM_AnNinh
 
 
                 // He thong
-                miOperator.Enabled = user.QuanLyNguoiDung;
-                miConfiguration.Enabled = user.CauHinhHeThong;
-                miOption.Enabled = user.CauHinhHeThong;
+                ShowIf(miOperator, um);
+                ShowIf(miConfiguration, cam);
+                ShowIf(miOption, sm);
                 miChangePassword.Enabled = true;
                 miLogin.Enabled = false;
                 miLogout.Enabled = true;
 
                 // Du lieu
-                if (user.QuanLyNhanVien.Contains("Xem=False"))
-                {
-                    msData.Enabled = false;
-                }
-                else msData.Enabled = true;
+                ShowIf(msData, emp);
 
                 // Bao cao
-                if (user.BCSuKien.Contains("Xem=False") && user.BCAnhThumbnail.Contains("Xem=False") && !user.BaoCaoThongKe && !user.BaoCaoLog)
+                if (!user.Has("event_report.view") && !user.Has("thumbnail_report.view") && !user.Has("log_report.view"))
                     msReport.Enabled = false;
                 else
                     msReport.Enabled = true;

@@ -61,12 +61,12 @@ namespace STM_AnNinh
             try
             {
                 tabElasticSearch.TabPages.RemoveAt(4);
-                numTGDemNguocCanhBao.Value = MainForm.configs.thoiGianHienCanhBaoPopup;
+                StaticPool.SetValue(numTGDemNguocCanhBao, MainForm.configs.thoiGianHienCanhBaoPopup);
                 chkHienThiPopup.Checked = MainForm.configs.hienThiPopup;
                 chkPhatAmThanh.Checked = MainForm.configs.phatAmThanh;
                 txtIPMayTinh.Text = MainForm.configs.ipMayTinh;
                 // permission to save settings
-                btnSave.Enabled = MainForm.configs.currentUser.CauHinhHeThong;
+                btnSave.Enabled = MainForm.configs.currentUser.Has("system.manage");
 
                 // khởi động cùng với windows
                 chkAutoStartWithWindows.Checked = SystemUntils.IsProgramStartWithWindows(this.ProductName);
@@ -74,7 +74,7 @@ namespace STM_AnNinh
                 chkPermitMaxMinProgram.Checked = MainForm.configs.isLockMaxMinProgram;
                 chkKhoiDongLaiPMLuc0Gio.Checked = MainForm.configs.isKhoiDongLaiPMLuc0Gio;
 
-                numNDTDKhuonMat.Value = MainForm.configs.timerNDKM;
+                StaticPool.SetValue(numNDTDKhuonMat, MainForm.configs.timerNDKM);
 
                 #region company info
                 groupBoxCompany.Enabled = StaticPool.isMaster;
@@ -111,26 +111,26 @@ namespace STM_AnNinh
                 #region thông tin Option
                 // thông tin về thời gian hiện thị ảnh sau khi quẹt thẻ
 
-                numSoBanGhiPhanTrang.Value = MainForm.configs.soBanGhiPhanTrang;
+                StaticPool.SetValue(numSoBanGhiPhanTrang, MainForm.configs.soBanGhiPhanTrang);
 
-                numTGGomNhom.Value = MainForm.configs.tgGomNhom;
+                StaticPool.SetValue(numTGGomNhom, MainForm.configs.tgGomNhom);
         
-                numNguongScoreThapNhat.Value = (decimal)MainForm.configs.nguongScoreThapNhat;
-                numNguongScoreCaoNhat.Value = (decimal)MainForm.configs.nguongScoreCaoNhat;
-                trackBar1.Value = MainForm.configs.nguongChonTrackbarDoiChieu;
+                StaticPool.SetValue(numNguongScoreThapNhat, (decimal)MainForm.configs.nguongScoreThapNhat);
+                StaticPool.SetValue(numNguongScoreCaoNhat, (decimal)MainForm.configs.nguongScoreCaoNhat);
+                StaticPool.SetValue(trackBar1, MainForm.configs.nguongChonTrackbarDoiChieu);
                 if(MainForm.configs.nguongChonTrackbarDoiChieu2 > 0)
                 {
-                    trackBar2.Value = MainForm.configs.nguongChonTrackbarDoiChieu2;
+                    StaticPool.SetValue(trackBar2, MainForm.configs.nguongChonTrackbarDoiChieu2);
                 }
 
-                numDoRongKMNguong2.Value = MainForm.configs.doRongKMNguong2;
+                StaticPool.SetValue(numDoRongKMNguong2, MainForm.configs.doRongKMNguong2);
 
-                numGHKetQuaTrongElasticSearch.Value = MainForm.configs.ghKetQuaTrongElasticSearch;
-                numSoThangLuuDuLieuFaceSearch.Value = MainForm.configs.soThangLuuDuLieuFaceSearch;
+                StaticPool.SetValue(numGHKetQuaTrongElasticSearch, MainForm.configs.ghKetQuaTrongElasticSearch);
+                StaticPool.SetValue(numSoThangLuuDuLieuFaceSearch, MainForm.configs.soThangLuuDuLieuFaceSearch);
                 chkGomNhomDoiChieuGiong.Checked = MainForm.configs.isGomNhomDoiChieuGiong;
                 chkGomNhomDoiChieuKhac.Checked = MainForm.configs.isGomNhomDoiChieuKhac;
                 chkCanhBaoFormat.Checked = MainForm.configs.isCanhBaoFormat;
-                numScoreGHGomNhomNguoiLa.Value = (decimal)MainForm.configs.diemGHGomNhomDoiChieuKhac;
+                StaticPool.SetValue(numScoreGHGomNhomNguoiLa, (decimal)MainForm.configs.diemGHGomNhomDoiChieuKhac);
                 chkTuoiGioiTinh.Checked = MainForm.configs.isTuoiGioiTinh;
                 chkHienKemAnhDK.Checked = MainForm.configs.isHienKemAnhDangKy;
                 chkDatNguongRiengChoMatRoNet.Checked = MainForm.configs.isDatNguongRiengChoMatRoNet;
@@ -140,10 +140,10 @@ namespace STM_AnNinh
            
                 chkDaySuKienLenMQTT.Checked = MainForm.configs.thongTinMQTTServer.isSuDungMQTT;
                 txtIPServerMQ.Text = MainForm.configs.thongTinMQTTServer.serverIP;
-                numPortServerMQ.Value = MainForm.configs.thongTinMQTTServer.serverPort;
+                StaticPool.SetValue(numPortServerMQ, MainForm.configs.thongTinMQTTServer.serverPort);
 
-                numGHSoHangDoiGuiDenAi.Value = MainForm.configs.gioiHanSoHangDoiGuiDenAi;
-                numGioiHanTongThoiGianAi.Value = MainForm.configs.gioiHanTongThoiGianNhanDang;
+                StaticPool.SetValue(numGHSoHangDoiGuiDenAi, MainForm.configs.gioiHanSoHangDoiGuiDenAi);
+                StaticPool.SetValue(numGioiHanTongThoiGianAi, MainForm.configs.gioiHanTongThoiGianNhanDang);
                 #endregion
 
                 #region xoa du lieu cu
@@ -160,69 +160,69 @@ namespace STM_AnNinh
                         break;
                 }
 
-                numSoNgayXoaDuLieuTuDong.Value = MainForm.configs.soNgayTuDongXoaDuLieu;
+                StaticPool.SetValue(numSoNgayXoaDuLieuTuDong, MainForm.configs.soNgayTuDongXoaDuLieu);
                 if (MainForm.configs.dungLuongXoaTran <= 0)
                     MainForm.configs.dungLuongXoaTran = 1;
 
-                numDungLuongXoaTran.Value = MainForm.configs.dungLuongXoaTran;
+                StaticPool.SetValue(numDungLuongXoaTran, MainForm.configs.dungLuongXoaTran);
                 #endregion
 
-                numSoKMCanhBaoHienThi.Value = MainForm.configs.soKMCanhBaoHienThi;
-                numSoKMXuLyHienThi.Value = MainForm.configs.soKMXuLyHienThi;
+                StaticPool.SetValue(numSoKMCanhBaoHienThi, MainForm.configs.soKMCanhBaoHienThi);
+                StaticPool.SetValue(numSoKMXuLyHienThi, MainForm.configs.soKMXuLyHienThi);
 
                 #region ai server
-                numCongServiceKhauTrang.Value = MainForm.configs.congServiceKhauTrang;
+                StaticPool.SetValue(numCongServiceKhauTrang, MainForm.configs.congServiceKhauTrang);
 
                 txtAPIFaceIP.Text = MainForm.configs.apiFaceIP;
-                numAPIFacePort.Value = MainForm.configs.apiFacePort;
+                StaticPool.SetValue(numAPIFacePort, MainForm.configs.apiFacePort);
                 txtAPIFaceKey.Text = MainForm.configs.apiFaceKey;
                 if (!string.IsNullOrEmpty(MainForm.configs.apiFacePath))
                     txtFacePath.Text = MainForm.configs.apiFacePath;
 
                 txtAPIFaceEmotionIP.Text = MainForm.configs.apiFaceEmotionIP;
-                numAPIFaceEmotionPort.Value = MainForm.configs.apiFaceEmotionPort;
+                StaticPool.SetValue(numAPIFaceEmotionPort, MainForm.configs.apiFaceEmotionPort);
                 txtAPIFaceEmotionKey.Text = MainForm.configs.apiFaceEmotionKey;
                 if (!string.IsNullOrEmpty(MainForm.configs.apiFaceEmotionPath))
                     txtFaceEmotionPath.Text = MainForm.configs.apiFaceEmotionPath;
 
                 txtAPIHeadIP.Text = MainForm.configs.apiHeadIP;
-                numAPIHeadPort.Value = MainForm.configs.apiHeadPort;
+                StaticPool.SetValue(numAPIHeadPort, MainForm.configs.apiHeadPort);
                 txtAPIHeadKey.Text = MainForm.configs.apiHeadKey;
                 if (!string.IsNullOrEmpty(MainForm.configs.apiHeadPath))
                     txtHeadPath.Text = MainForm.configs.apiHeadPath;
 
                 txtAPIVuKhiIP.Text = MainForm.configs.apiVuKhiIP;
-                numAPIVuKhiPort.Value = MainForm.configs.apiVuKhiPort;
+                StaticPool.SetValue(numAPIVuKhiPort, MainForm.configs.apiVuKhiPort);
                 txtAPIVuKhiKey.Text = MainForm.configs.apiVuKhiKey;
                 if (!string.IsNullOrEmpty(MainForm.configs.apiVuKhiPath))
                     txtVuKhiPath.Text = MainForm.configs.apiVuKhiPath;
 
                 txtAPIDanhNhauIP.Text = MainForm.configs.apiDanhNhauIP;
-                numAPIDanhNhauPort.Value = MainForm.configs.apiDanhNhauPort;
+                StaticPool.SetValue(numAPIDanhNhauPort, MainForm.configs.apiDanhNhauPort);
                 txtAPIDanhNhauKey.Text = MainForm.configs.apiDanhNhauKey;
                 if (!string.IsNullOrEmpty(MainForm.configs.apiDanhNhauPath))
                     txtDanhNhauPath.Text = MainForm.configs.apiDanhNhauPath;
 
                 txtAPIPoseIP.Text = MainForm.configs.apiPoseIP;
-                numAPIPosePort.Value = MainForm.configs.apiPosePort;
+                StaticPool.SetValue(numAPIPosePort, MainForm.configs.apiPosePort);
                 txtAPIPoseKey.Text = MainForm.configs.apiPoseKey;
                 if (!string.IsNullOrEmpty(MainForm.configs.apiPosePath))
                     txtPosePath.Text = MainForm.configs.apiPosePath;
 
                 txtAPIBienSoIP.Text = MainForm.configs.apiBienSoIP;
-                numAPIBienSoPort.Value = MainForm.configs.apiBienSoPort;
+                StaticPool.SetValue(numAPIBienSoPort, MainForm.configs.apiBienSoPort);
                 txtAPIBienSoKey.Text = MainForm.configs.apiBienSoKey;
                 if (!string.IsNullOrEmpty(MainForm.configs.apiBienSoPath))
                     txtBienSoPath.Text = MainForm.configs.apiBienSoPath;
                 #endregion
 
-                numValCamera.Value = Convert.ToDecimal(MainForm.configs.rongPanelCamera);
+                StaticPool.SetValue(numValCamera, Convert.ToDecimal(MainForm.configs.rongPanelCamera));
    
-                numValDoiTuong.Value = Convert.ToDecimal(MainForm.configs.caoPanelDoiTuong);
-                numValKhuonMat.Value = Convert.ToDecimal(MainForm.configs.rongPanelKhuonMat);
-                numValBienSo.Value = Convert.ToDecimal(MainForm.configs.rongPanelBienSo);
+                StaticPool.SetValue(numValDoiTuong, Convert.ToDecimal(MainForm.configs.caoPanelDoiTuong));
+                StaticPool.SetValue(numValKhuonMat, Convert.ToDecimal(MainForm.configs.rongPanelKhuonMat));
+                StaticPool.SetValue(numValBienSo, Convert.ToDecimal(MainForm.configs.rongPanelBienSo));
 
-                numValDamDong.Value = 100 - Convert.ToDecimal(MainForm.configs.rongPanelBienSo) - Convert.ToDecimal(MainForm.configs.rongPanelKhuonMat);
+                StaticPool.SetValue(numValDamDong, 100 - Convert.ToDecimal(MainForm.configs.rongPanelBienSo) - Convert.ToDecimal(MainForm.configs.rongPanelKhuonMat));
 
                 labelImageFolder.Text = Configuration.imageFolder;
 
@@ -421,7 +421,7 @@ namespace STM_AnNinh
 
         private void btnDiemMacDinh_Click(object sender, EventArgs e)
         {
-            trackBar1.Value = 53;
+            StaticPool.SetValue(trackBar1, 53);
             lblNguongChinhXac.Text = trackBar1.Value.ToString() + "%";
             double tempNguongChinhXac = (trackBar1.Value * MainForm.configs.ptdt_a + MainForm.configs.ptdt_b) * 0.01;
             lblScoreQuydoi.Text = "[Score: " + tempNguongChinhXac.ToString() + " ] ";
@@ -429,7 +429,7 @@ namespace STM_AnNinh
 
         private void btnDiemMacDinh2_Click(object sender, EventArgs e)
         {
-            trackBar2.Value = 57;
+            StaticPool.SetValue(trackBar2, 57);
             lblNguongChinhXac2.Text = trackBar2.Value.ToString() + "%";
             double tempNguongChinhXac = (trackBar2.Value * MainForm.configs.ptdt_a + MainForm.configs.ptdt_b) * 0.01;
             lblScoreQuydoi2.Text = "[Score: " + tempNguongChinhXac.ToString() + " ] ";
@@ -470,11 +470,11 @@ namespace STM_AnNinh
 
         private void btnMacDinh_Click(object sender, EventArgs e)
         {
-            numValCamera.Value = (decimal)18;      
-            numValDoiTuong.Value = (decimal)20;
-            numValKhuonMat.Value = 30;
-            numValBienSo.Value = 30;
-            numValDamDong.Value = 30;
+            StaticPool.SetValue(numValCamera, (decimal)18);
+            StaticPool.SetValue(numValDoiTuong, (decimal)20);
+            StaticPool.SetValue(numValKhuonMat, 30);
+            StaticPool.SetValue(numValBienSo, 30);
+            StaticPool.SetValue(numValDamDong, 30);
 
         }
 

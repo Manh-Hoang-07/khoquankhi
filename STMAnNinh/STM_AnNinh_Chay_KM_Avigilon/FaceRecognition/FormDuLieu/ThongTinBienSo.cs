@@ -503,7 +503,7 @@ namespace STM_AnNinh
 
             //try
             //{
-            //    //if (MainForm.configs.currentUser.BCSuKien.Contains("Sua=True"))
+            //    //if (MainForm.configs.currentUser.Has("event_report.update"))
             //    {
             //        //frmXacNhanXuLyCanhBao frm = new frmXacNhanXuLyCanhBao();
             //        //if (frm.ShowDialog() == DialogResult.OK)
@@ -554,7 +554,7 @@ namespace STM_AnNinh
                 }
                 else
                 {
-                    if (MainForm.configs.currentUser.QuanLyNhanVien.Contains("Them=True"))
+                    if (MainForm.configs.currentUser.Has("employee.create"))
                     {
                         btnDacTinh_Click(sender, e);
                         frmChiTietXeCB frm = new frmChiTietXeCB();

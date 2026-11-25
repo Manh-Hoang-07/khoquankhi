@@ -25,10 +25,9 @@ namespace STM_CanhBao
         // Vai trò lấy từ CSDL; người dùng có đúng 1 vai trò, quyền đi theo vai trò (ba ô dưới chỉ hiển thị quyền của vai trò đang chọn)
         private void LoadRoles()
         {
-            chkQuanLyNguoiDung.Enabled = chkCauHinhHeThong.Enabled = chkXemBaoCao.Enabled = false;
             try
             {
-                roles = MainForm.configs.Repo.Rbac.GetRoles();
+                roles = MainForm.configs.VisibleRoles();
             }
             catch (Exception ex)
             {
@@ -38,6 +37,10 @@ namespace STM_CanhBao
             cbxVaiTro.Items.Clear();
             foreach (RoleRecord r in roles)
                 cbxVaiTro.Items.Add(r.Name);
+
+            // bảng quyền dựng từ tbl_permissions, chỉ xem (quyền do Vai trò quyết định)
+            try { dgvPermissions.Bind(MainForm.configs.Repo.Rbac.GetPermissions().Where(p => Configuration.AppModules.Contains(p.Module)).ToList(), null); }
+            catch (Exception ex) { Configuration.logger.Error(ex.ToString()); }
         }
 
         private RoleRecord SelectedRole
@@ -48,9 +51,7 @@ namespace STM_CanhBao
         private void cbxVaiTro_SelectedIndexChanged(object sender, EventArgs e)
         {
             RoleRecord role = SelectedRole;
-            chkQuanLyNguoiDung.Checked = role != null && role.Permissions.Contains("user.manage");
-            chkCauHinhHeThong.Checked = role != null && role.Permissions.Contains("system.manage");
-            chkXemBaoCao.Checked = role != null && role.Permissions.Contains("log_report.view");
+            dgvPermissions.SetSelected(role != null ? role.Permissions : null);
             ValidateInputs();
         }
 
@@ -158,9 +159,7 @@ namespace STM_CanhBao
                 user.Description = txtDescription.Text.Trim();
                 RoleRecord role = SelectedRole;
                 user.IdNhomUser = role.Id;
-                user.QuanLyNguoiDung = chkQuanLyNguoiDung.Checked;
-                user.CauHinhHeThong = chkCauHinhHeThong.Checked;
-                user.BaoCaoLog = chkXemBaoCao.Checked;
+                user.Permissions = new HashSet<string>(role.Permissions);
 
                 bool result = false;
                 if (isEditMode)

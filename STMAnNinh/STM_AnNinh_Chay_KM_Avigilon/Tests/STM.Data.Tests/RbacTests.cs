@@ -18,11 +18,11 @@ namespace STM.Data.Tests
         }
 
         [SkippableFact]
-        public void Seed_Has_18_Permissions()
+        public void Seed_Has_13_Permissions()
         {
             fx.RequireDb();
             var codes = new RbacRepository(fx.Strict).GetAllPermissionCodes();
-            Assert.Equal(18, codes.Count); // gồm thumbnail_report.delete và match_report.delete (tài liệu cũ ghi 16)
+            Assert.Equal(13, codes.Count); // bộ quyền mặc định ở Database/05_rbac_seed.sql
             Assert.Contains("user.manage", codes);
             Assert.Contains("employee.delete", codes);
         }

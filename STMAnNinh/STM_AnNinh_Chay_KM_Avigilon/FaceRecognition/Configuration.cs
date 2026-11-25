@@ -168,10 +168,10 @@ namespace STM_AnNinh
         public int soBanGhiPhanTrang = 1000;
         public int soKhuonMatPhanTrang = 1000;
 
-        public List<string> dsPhongBan = null;
-        public List<string> dsChucVu = null;
-        public List<string> dsNhom = null;
-        public List<string> dsDiaDiem = null;
+        public List<string> dsPhongBan = new List<string>();
+        public List<string> dsChucVu = new List<string>();
+        public List<string> dsNhom = new List<string>();
+        public List<string> dsDiaDiem = new List<string>();
 
         public List<string> dsGhiChuXuLyCanhBao = new List<string>();
 
@@ -1217,16 +1217,16 @@ namespace STM_AnNinh
                     soBanGhiPhanTrang = Convert.ToInt32(dtr["page_record_count"].ToString());
                     soKhuonMatPhanTrang = Convert.ToInt32(dtr["page_face_count"].ToString());
                     string list_SQL = dtr["departments_json"].ToString();
-                    dsPhongBan = JsonConvert.DeserializeObject<List<string>>(list_SQL);
+                    dsPhongBan = JsonConvert.DeserializeObject<List<string>>(list_SQL) ?? new List<string>();
                     list_SQL = dtr["positions_json"].ToString();
-                    dsChucVu = JsonConvert.DeserializeObject<List<string>>(list_SQL);
+                    dsChucVu = JsonConvert.DeserializeObject<List<string>>(list_SQL) ?? new List<string>();
                     list_SQL = dtr["groups_json"].ToString();
-                    dsNhom = JsonConvert.DeserializeObject<List<string>>(list_SQL);
+                    dsNhom = JsonConvert.DeserializeObject<List<string>>(list_SQL) ?? new List<string>();
                     list_SQL = dtr["locations_json"].ToString();
-                    dsDiaDiem = JsonConvert.DeserializeObject<List<string>>(list_SQL);
+                    dsDiaDiem = JsonConvert.DeserializeObject<List<string>>(list_SQL) ?? new List<string>();
 
                     list_SQL = dtr["alert_handling_notes_json"].ToString();
-                    dsGhiChuXuLyCanhBao = JsonConvert.DeserializeObject<List<string>>(list_SQL);
+                    dsGhiChuXuLyCanhBao = JsonConvert.DeserializeObject<List<string>>(list_SQL) ?? new List<string>();
 
                     thongTinMQTTServer = JsonConvert.DeserializeObject<MQTTCauHinh>(dtr["mqtt_server_json"].ToString());
 
@@ -1733,105 +1733,32 @@ namespace STM_AnNinh
         #endregion
 
         #region RBAC (tbl_users, tbl_roles, tbl_permissions, tbl_role_permissions, tbl_user_roles)
-        // RBAC: NhomUser (tên cũ) = Vai trò (tbl_roles). Mỗi người dùng có đúng 1 vai trò (tbl_user_roles) và
-        // quyền của người dùng = quyền của vai trò (tbl_role_permissions), KHÔNG chỉnh riêng cho từng người dùng.
-        // Các trường quyền kiểu cũ trong User/NhomUser (QuanLyNhanVien = "Xem=True;Them=True;..." ...)
-        // vẫn được giữ để các form không phải đổi; chúng được tính từ mã quyền ở tbl_permissions.
+        // NhomUser = Vai trò (tbl_roles). Quyền là mã thật trong tbl_permissions (vd. "employee.view");
+        // quyền đi theo vai trò, không lưu riêng từng người dùng.
 
+        // Server giám sát: quyền, vai trò, người dùng dùng chung + giám sát + chỉ có ở server (thiết lập camera)
+        public static readonly string[] AppModules = { "common", "giamsat", "giamsat_server" };
+        // module gán cho vai trò tạo mới trong ứng dụng này
+        const string OwnModule = "giamsat";
 
-        // lấy 1 cờ trong chuỗi quyền kiểu cũ, ví dụ Flag("Xem=True;Sua=False", "Xem")
-        static bool Flag(string legacy, string name)
+        /// <summary>Toàn bộ quyền khai báo trong DB thuộc module của ứng dụng (dùng dựng form phân quyền).</summary>
+        public List<PermissionRecord> GetAllPermissions()
         {
-            return legacy != null && legacy.Contains(name + "=True");
+            return Try(() => Repo.Rbac.GetPermissions().Where(p => AppModules.Contains(p.Module)).ToList(), new List<PermissionRecord>());
         }
 
-        static HashSet<string> PermissionCodes(bool quanLyNguoiDung, bool cauHinhHeThong, bool baoCaoLog, bool baoCaoThongKe, bool baoCaoWeb,
-            string quanLyNhanVien, string bcSuKien, string bcAnhThumbnail, string bcDoiChieu)
+        /// <summary>Vai trò thuộc module của ứng dụng (vai trò của module khác không hiển thị).</summary>
+        public List<RoleRecord> VisibleRoles()
         {
-            var s = new HashSet<string>();
-            if (quanLyNguoiDung) s.Add("user.manage");
-            if (cauHinhHeThong) s.Add("system.manage");
-            if (baoCaoLog) s.Add("log_report.view");
-            if (baoCaoThongKe) s.Add("statistic_report.view");
-            if (baoCaoWeb) s.Add("web_report.view");
-            if (Flag(quanLyNhanVien, "Xem")) s.Add("employee.view");
-            if (Flag(quanLyNhanVien, "Them")) s.Add("employee.create");
-            if (Flag(quanLyNhanVien, "Sua")) s.Add("employee.update");
-            if (Flag(quanLyNhanVien, "Xoa")) s.Add("employee.delete");
-            foreach (var r in new[] { new[] { "event_report", bcSuKien }, new[] { "thumbnail_report", bcAnhThumbnail }, new[] { "match_report", bcDoiChieu } })
-            {
-                if (Flag(r[1], "Xem")) s.Add(r[0] + ".view");
-                if (Flag(r[1], "Sua")) s.Add(r[0] + ".update");
-                if (Flag(r[1], "Xoa")) s.Add(r[0] + ".delete");
-            }
-            return s;
+            return Repo.Rbac.GetRoles().Where(r => AppModules.Contains(r.Module)).ToList();
         }
 
-        static string EmployeeString(HashSet<string> p)
+        /// <summary>Người dùng có vai trò hiển thị trong ứng dụng này (người dùng của module khác không hiển thị, không đăng nhập được).</summary>
+        public List<UserRecord> VisibleUsers()
         {
-            return "Xem=" + p.Contains("employee.view") + ";Them=" + p.Contains("employee.create") + ";Sua=" + p.Contains("employee.update") + ";Xoa=" + p.Contains("employee.delete");
+            var ids = new HashSet<int>(VisibleRoles().Select(r => r.Id));
+            return Repo.Rbac.GetUsers().Where(u => ids.Contains(u.RoleId)).ToList();
         }
-
-        static string ReportString(HashSet<string> p, string resource)
-        {
-            return "Xem=" + p.Contains(resource + ".view") + ";Sua=" + p.Contains(resource + ".update") + ";Xoa=" + p.Contains(resource + ".delete");
-        }
-
-        static HashSet<string> PermissionCodes(NhomUser n)
-        {
-            return PermissionCodes(n.QuanLyNguoiDung, n.CauHinhHeThong, n.BaoCaoLog, n.BaoCaoThongKe, n.BaoCaoWeb, n.QuanLyNhanVien, n.BCSuKien, n.BCAnhThumbnail, n.BCDoiChieu);
-        }
-
-        static HashSet<string> PermissionCodes(User u)
-        {
-            return PermissionCodes(u.QuanLyNguoiDung, u.CauHinhHeThong, u.BaoCaoLog, u.BaoCaoThongKe, u.BaoCaoWeb, u.QuanLyNhanVien, u.BCSuKien, u.BCAnhThumbnail, u.BCDoiChieu);
-        }
-
-        static HashSet<string> SplitPermissions(string csv)
-        {
-            return new HashSet<string>((csv ?? "").Split(new[] { ',' }, StringSplitOptions.RemoveEmptyEntries));
-        }
-
-        static void ApplyPermissions(NhomUser n, HashSet<string> p)
-        {
-            n.QuanLyNguoiDung = p.Contains("user.manage");
-            n.CauHinhHeThong = p.Contains("system.manage");
-            n.BaoCaoLog = p.Contains("log_report.view");
-            n.BaoCaoThongKe = p.Contains("statistic_report.view");
-            n.BaoCaoWeb = p.Contains("web_report.view");
-            n.QuanLyNhanVien = EmployeeString(p);
-            n.BCSuKien = ReportString(p, "event_report");
-            n.BCAnhThumbnail = ReportString(p, "thumbnail_report");
-            n.BCDoiChieu = ReportString(p, "match_report");
-        }
-
-        static void ApplyPermissions(User u, HashSet<string> p)
-        {
-            u.QuanLyNguoiDung = p.Contains("user.manage");
-            u.CauHinhHeThong = p.Contains("system.manage");
-            u.BaoCaoLog = p.Contains("log_report.view");
-            u.BaoCaoThongKe = p.Contains("statistic_report.view");
-            u.BaoCaoWeb = p.Contains("web_report.view");
-            u.QuanLyNhanVien = EmployeeString(p);
-            u.BCSuKien = ReportString(p, "event_report");
-            u.BCAnhThumbnail = ReportString(p, "thumbnail_report");
-            u.BCDoiChieu = ReportString(p, "match_report");
-        }
-
-        // ghi lại toàn bộ quyền của 1 vai trò
-
-
-        // Ô "Xem" là điều kiện của Thêm/Sửa/Xóa: tick Thêm/Sửa/Xóa thì tự tick Xem; bỏ tick Xem thì bỏ các ô còn lại cùng hàng.
-        public static void LinkViewCheckbox(CheckBox xem, params CheckBox[] others)
-        {
-            foreach (CheckBox o in others)
-            {
-                CheckBox c = o;
-                c.CheckedChanged += (s, e) => { if (c.Checked && !xem.Checked) xem.Checked = true; };
-            }
-            xem.CheckedChanged += (s, e) => { if (!xem.Checked) foreach (CheckBox o in others) o.Checked = false; };
-        }
-
 
         #endregion
 
@@ -1843,13 +1770,14 @@ namespace STM_AnNinh
             nhomUsers.Clear();
             try
             {
-                foreach (RoleRecord r in Repo.Rbac.GetRoles())
+                foreach (RoleRecord r in VisibleRoles())
                 {
                     NhomUser nhomUser = new NhomUser();
                     nhomUser.ID = r.Id;
                     nhomUser.TenNhom = r.Name;
                     nhomUser.GhiChu = r.Description ?? "";
-                    ApplyPermissions(nhomUser, r.Permissions);
+                    nhomUser.IsSystem = r.IsSystem;
+                    nhomUser.Permissions = new HashSet<string>(r.Permissions);
 
                     nhomUsers.Add(nhomUser);
                     nextNhomUserID = nhomUser.ID + 1;
@@ -1869,7 +1797,7 @@ namespace STM_AnNinh
                 dataGridView.Rows.Clear();
                 int i = 1;
                 dataGridView.Rows.Add(i.ToString(), StaticPool.language != "en-US" ? "TẤT CẢ" : "ALL", "");
-                foreach (RoleRecord r in Repo.Rbac.GetRoles().OrderBy(x => x.Name, StringComparer.CurrentCulture))
+                foreach (RoleRecord r in VisibleRoles().OrderBy(x => x.Name, StringComparer.CurrentCulture))
                 {
                     i++;
                     dataGridView.Rows.Add(i.ToString(), r.Name, r.Description ?? "");
@@ -1889,7 +1817,7 @@ namespace STM_AnNinh
             try
             {
                 cbxTenNhom.Items.Clear();
-                foreach (RoleRecord r in Repo.Rbac.GetRoles().OrderBy(x => x.Name, StringComparer.CurrentCulture))
+                foreach (RoleRecord r in VisibleRoles().OrderBy(x => x.Name, StringComparer.CurrentCulture))
                     cbxTenNhom.Items.Add(r.Name);
             }
             catch (Exception ex)
@@ -1903,7 +1831,7 @@ namespace STM_AnNinh
         {
             try
             {
-                int newId = Repo.Rbac.AddRole(nhomUser.TenNhom, nhomUser.GhiChu, PermissionCodes(nhomUser));
+                int newId = Repo.Rbac.AddRole(nhomUser.TenNhom, nhomUser.GhiChu, nhomUser.Permissions, OwnModule);
                 if (newId > 0)
                 {
                     nhomUser.ID = newId;
@@ -1927,9 +1855,14 @@ namespace STM_AnNinh
         public bool EditNhomUser(NhomUser nhomUser, NhomUser nhomUserNew)
         {
             // tên/ghi chú lấy từ nhomUserNew, quyền lấy từ nhomUser (giữ đúng ngữ nghĩa cũ)
-            if (Try(() => { Repo.Rbac.UpdateRole(nhomUser.ID, nhomUserNew.TenNhom, nhomUserNew.GhiChu, PermissionCodes(nhomUser)); return true; }))
+            if (Try(() => { Repo.Rbac.UpdateRole(nhomUser.ID, nhomUserNew.TenNhom, nhomUserNew.GhiChu, nhomUserNew.Permissions); return true; }))
             {
                 nhomUser = nhomUserNew;
+                // quyền đi theo vai trò: cập nhật quyền đang giữ trong bộ nhớ của mọi người dùng thuộc vai trò này
+                foreach (User u in users)
+                    if (u.IdNhomUser == nhomUser.ID) u.Permissions = new HashSet<string>(nhomUser.Permissions);
+                if (currentUser != null && currentUser.IdNhomUser == nhomUser.ID)
+                    currentUser.Permissions = new HashSet<string>(nhomUser.Permissions);
                 string mota = "Sửa vai trò " + nhomUser.TenNhom;
                 MainForm.configs.GhiLog(mota);
 
@@ -1990,7 +1923,7 @@ namespace STM_AnNinh
             users.Clear();
             try
             {
-                foreach (UserRecord r in Repo.Rbac.GetUsers())
+                foreach (UserRecord r in VisibleUsers())
                 {
                     User user = new User();
                     user.ID = r.Id;
@@ -1999,7 +1932,7 @@ namespace STM_AnNinh
                     user.Password = CryptorEngine.Decrypt(r.PasswordHash, true);
                     user.IdNhomUser = r.RoleId;
                     user.Description = r.Description ?? "";
-                    ApplyPermissions(user, r.Permissions);
+                    user.Permissions = new HashSet<string>(r.Permissions);
 
                     users.Add(user);
                     nextUserID = user.ID + 1;
@@ -2019,7 +1952,7 @@ namespace STM_AnNinh
             {
                 dataGridView.Rows.Clear();
                 int i = 0;
-                foreach (UserRecord r in Repo.Rbac.GetUsers().OrderBy(x => x.Name, StringComparer.CurrentCulture))
+                foreach (UserRecord r in VisibleUsers().OrderBy(x => x.Name, StringComparer.CurrentCulture))
                 {
                     i++;
                     NhomUser nhom = nhomUsers.GetNhomUserByID(r.RoleId);
@@ -2063,7 +1996,7 @@ namespace STM_AnNinh
         void SyncUserPermissions(User user)
         {
             NhomUser nhom = nhomUsers.GetNhomUserByID(user.IdNhomUser);
-            if (nhom != null) ApplyPermissions(user, PermissionCodes(nhom));
+            user.Permissions = nhom != null ? new HashSet<string>(nhom.Permissions) : new HashSet<string>();
         }
 
         UserRecord ToUserRecord(User u)

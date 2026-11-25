@@ -85,9 +85,7 @@ namespace STM_CanhBao
                 updatedUser.Login = currentUser.Login;
                 updatedUser.Password = txtMatKhauMoi.Text;
                 updatedUser.Description = currentUser.Description;
-                updatedUser.QuanLyNguoiDung = currentUser.QuanLyNguoiDung;
-                updatedUser.CauHinhHeThong = currentUser.CauHinhHeThong;
-                updatedUser.BaoCaoLog = currentUser.BaoCaoLog;
+                updatedUser.Permissions = new HashSet<string>(currentUser.Permissions);
 
                 bool result = MainForm.configs.ChangePassword(currentUser, updatedUser);
                 if (result)

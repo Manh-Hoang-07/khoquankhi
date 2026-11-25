@@ -236,6 +236,9 @@
     <Compile Include="frmMayTinhGiamSats.designer.cs">
       <DependentUpon>frmMayTinhGiamSats.cs</DependentUpon>
     </Compile>
+    <Compile Include="PermissionMatrix.cs">
+      <SubType>Component</SubType>
+    </Compile>
     <Compile Include="frmUser.cs">
       <SubType>Form</SubType>
     </Compile>

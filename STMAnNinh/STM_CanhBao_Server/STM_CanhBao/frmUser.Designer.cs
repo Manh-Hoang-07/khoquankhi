@@ -32,8 +32,7 @@
             this.lblTieuDe = new System.Windows.Forms.Label();
             this.cbxVaiTro = new System.Windows.Forms.ComboBox();
             this.lblVaiTro = new System.Windows.Forms.Label();
-            this.chkQuanLyNguoiDung = new System.Windows.Forms.CheckBox();
-            this.chkCauHinhHeThong = new System.Windows.Forms.CheckBox();
+            this.dgvPermissions = new STM_CanhBao.PermissionMatrix();
             this.btnCancel = new System.Windows.Forms.Button();
             this.btnOK = new System.Windows.Forms.Button();
             this.panel2 = new System.Windows.Forms.Panel();
@@ -45,7 +44,7 @@
             this.label3 = new System.Windows.Forms.Label();
             this.txtPassword = new System.Windows.Forms.TextBox();
             this.label5 = new System.Windows.Forms.Label();
-            this.chkXemBaoCao = new System.Windows.Forms.CheckBox();
+            ((System.ComponentModel.ISupportInitialize)(this.dgvPermissions)).BeginInit();
             this.panel2.SuspendLayout();
             this.SuspendLayout();
             // 
@@ -63,29 +62,7 @@
             this.lblTieuDe.Text = "THÔNG TIN NGƯỜI DÙNG";
             this.lblTieuDe.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             // 
-            // chkQuanLyNguoiDung
             // 
-            this.chkQuanLyNguoiDung.AutoSize = true;
-            this.chkQuanLyNguoiDung.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.chkQuanLyNguoiDung.ImeMode = System.Windows.Forms.ImeMode.NoControl;
-            this.chkQuanLyNguoiDung.Location = new System.Drawing.Point(158, 196);
-            this.chkQuanLyNguoiDung.Name = "chkQuanLyNguoiDung";
-            this.chkQuanLyNguoiDung.Size = new System.Drawing.Size(137, 20);
-            this.chkQuanLyNguoiDung.TabIndex = 14;
-            this.chkQuanLyNguoiDung.Text = "Quản lý người dùng";
-            this.chkQuanLyNguoiDung.UseVisualStyleBackColor = true;
-            // 
-            // chkCauHinhHeThong
-            // 
-            this.chkCauHinhHeThong.AutoSize = true;
-            this.chkCauHinhHeThong.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.chkCauHinhHeThong.ImeMode = System.Windows.Forms.ImeMode.NoControl;
-            this.chkCauHinhHeThong.Location = new System.Drawing.Point(158, 222);
-            this.chkCauHinhHeThong.Name = "chkCauHinhHeThong";
-            this.chkCauHinhHeThong.Size = new System.Drawing.Size(128, 20);
-            this.chkCauHinhHeThong.TabIndex = 15;
-            this.chkCauHinhHeThong.Text = "Cấu hình hệ thống";
-            this.chkCauHinhHeThong.UseVisualStyleBackColor = true;
             // 
             // btnCancel
             // 
@@ -94,7 +71,7 @@
             this.btnCancel.Image = ((System.Drawing.Image)(resources.GetObject("btnCancel.Image")));
             this.btnCancel.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
             this.btnCancel.ImeMode = System.Windows.Forms.ImeMode.NoControl;
-            this.btnCancel.Location = new System.Drawing.Point(397, 284);
+            this.btnCancel.Location = new System.Drawing.Point(397, 462);
             this.btnCancel.Margin = new System.Windows.Forms.Padding(4);
             this.btnCancel.Name = "btnCancel";
             this.btnCancel.Size = new System.Drawing.Size(90, 33);
@@ -109,7 +86,7 @@
             this.btnOK.Image = ((System.Drawing.Image)(resources.GetObject("btnOK.Image")));
             this.btnOK.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
             this.btnOK.ImeMode = System.Windows.Forms.ImeMode.NoControl;
-            this.btnOK.Location = new System.Drawing.Point(299, 284);
+            this.btnOK.Location = new System.Drawing.Point(299, 462);
             this.btnOK.Margin = new System.Windows.Forms.Padding(4);
             this.btnOK.Name = "btnOK";
             this.btnOK.Size = new System.Drawing.Size(90, 33);
@@ -121,11 +98,9 @@
             // panel2
             // 
             this.panel2.BackColor = System.Drawing.Color.White;
+            this.panel2.Controls.Add(this.dgvPermissions);
             this.panel2.Controls.Add(this.cbxVaiTro);
             this.panel2.Controls.Add(this.lblVaiTro);
-            this.panel2.Controls.Add(this.chkXemBaoCao);
-            this.panel2.Controls.Add(this.chkQuanLyNguoiDung);
-            this.panel2.Controls.Add(this.chkCauHinhHeThong);
             this.panel2.Controls.Add(this.label1);
             this.panel2.Controls.Add(this.txtName);
             this.panel2.Controls.Add(this.txtDescription);
@@ -138,7 +113,7 @@
             this.panel2.Controls.Add(this.label5);
             this.panel2.Location = new System.Drawing.Point(3, 40);
             this.panel2.Name = "panel2";
-            this.panel2.Size = new System.Drawing.Size(503, 335);
+            this.panel2.Size = new System.Drawing.Size(503, 513);
             this.panel2.TabIndex = 133;
             // 
             // label1
@@ -250,23 +225,20 @@
             this.cbxVaiTro.Size = new System.Drawing.Size(329, 24);
             this.cbxVaiTro.TabIndex = 19;
             this.cbxVaiTro.SelectedIndexChanged += new System.EventHandler(this.cbxVaiTro_SelectedIndexChanged);
-            // chkXemBaoCao
-            // 
-            this.chkXemBaoCao.AutoSize = true;
-            this.chkXemBaoCao.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.chkXemBaoCao.ImeMode = System.Windows.Forms.ImeMode.NoControl;
-            this.chkXemBaoCao.Location = new System.Drawing.Point(158, 248);
-            this.chkXemBaoCao.Name = "chkXemBaoCao";
-            this.chkXemBaoCao.Size = new System.Drawing.Size(103, 20);
-            this.chkXemBaoCao.TabIndex = 17;
-            this.chkXemBaoCao.Text = "Xem báo cáo";
-            this.chkXemBaoCao.UseVisualStyleBackColor = true;
-            // 
+            //
+            // dgvPermissions
+            //
+            this.dgvPermissions.Location = new System.Drawing.Point(22, 196);
+            this.dgvPermissions.Name = "dgvPermissions";
+            this.dgvPermissions.Size = new System.Drawing.Size(465, 250);
+            this.dgvPermissions.TabIndex = 14;
+            this.dgvPermissions.ViewOnly = true;
+            //
             // frmUser
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(509, 377);
+            this.ClientSize = new System.Drawing.Size(509, 555);
             this.Controls.Add(this.lblTieuDe);
             this.Controls.Add(this.panel2);
             this.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F);
@@ -275,6 +247,7 @@
             this.ShowIcon = false;
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Text = "Người sử dụng ";
+            ((System.ComponentModel.ISupportInitialize)(this.dgvPermissions)).EndInit();
             this.panel2.ResumeLayout(false);
             this.panel2.PerformLayout();
             this.ResumeLayout(false);
@@ -283,11 +256,10 @@
 
         #endregion
 
+        private STM_CanhBao.PermissionMatrix dgvPermissions;
         private System.Windows.Forms.Label lblTieuDe;
         private System.Windows.Forms.ComboBox cbxVaiTro;
         private System.Windows.Forms.Label lblVaiTro;
-        private System.Windows.Forms.CheckBox chkQuanLyNguoiDung;
-        private System.Windows.Forms.CheckBox chkCauHinhHeThong;
         private System.Windows.Forms.Button btnCancel;
         private System.Windows.Forms.Button btnOK;
         private System.Windows.Forms.Panel panel2;
@@ -299,6 +271,5 @@
         private System.Windows.Forms.Label label3;
         private System.Windows.Forms.TextBox txtPassword;
         private System.Windows.Forms.Label label5;
-        private System.Windows.Forms.CheckBox chkXemBaoCao;
     }
 }

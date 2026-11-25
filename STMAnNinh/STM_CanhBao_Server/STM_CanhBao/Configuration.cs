@@ -877,14 +877,27 @@ namespace STM_CanhBao
         #region Users
         public User currentUser = null;
 
+        // Quyền, vai trò, người dùng thuộc các module này mới hiển thị / đăng nhập được trong ứng dụng
+        public static readonly string[] AppModules = { "common", "canhbao", "canhbao_server" };
+
+        public List<RoleRecord> VisibleRoles()
+        {
+            return Repo.Rbac.GetRoles().Where(r => AppModules.Contains(r.Module)).ToList();
+        }
+
+        public List<UserRecord> VisibleUsers()
+        {
+            var ids = new HashSet<int>(VisibleRoles().Select(r => r.Id));
+            return Repo.Rbac.GetUsers().Where(u => ids.Contains(u.RoleId)).ToList();
+        }
         // Load Users (đăng nhập và mật khẩu lưu mã hóa bằng CryptorEngine; quyền lấy từ vai trò)
         public void LoadUser()
         {
             users.Clear();
             try
             {
-                List<RoleRecord> roles = Repo.Rbac.GetRoles();
-                foreach (UserRecord r in Repo.Rbac.GetUsers())
+                List<RoleRecord> roles = VisibleRoles();
+                foreach (UserRecord r in VisibleUsers())
                 {
                     User user = new User();
                     user.ID = r.Id;
@@ -897,9 +910,7 @@ namespace STM_CanhBao
                     RoleRecord role = roles.Find(x => x.Id == r.RoleId);
                     user.IsSystemRole = role != null && role.IsSystem;
 
-                    user.QuanLyNguoiDung = r.Permissions.Contains("user.manage");
-                    user.CauHinhHeThong = r.Permissions.Contains("system.manage");
-                    user.BaoCaoLog = r.Permissions.Contains("log_report.view");
+                    user.Permissions = new HashSet<string>(r.Permissions);
 
                     users.Add(user);
                 }

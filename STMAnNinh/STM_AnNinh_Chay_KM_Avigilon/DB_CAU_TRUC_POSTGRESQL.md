@@ -58,9 +58,10 @@ Cột nguồn bỏ: `IDNhomUser` (→ `tbl_user_roles`), `QuanLyNguoiDung`, `Cau
 | 2 | `code` | `varchar(100)` | NOT NULL | UNIQUE | dạng `resource.action` |
 | 3 | `resource` | `varchar(50)` | NOT NULL | | user, system, employee, event_report... |
 | 4 | `action` | `varchar(20)` | NOT NULL | | view, create, update, delete, manage |
-| 5 | `description` | `text` | NULL | | |
+| 5 | `module` | `varchar(50)` | NOT NULL | | nhóm chức năng, mỗi ứng dụng chỉ hiển thị quyền thuộc module của nó: `common` (dùng chung), `giamsat` (giám sát server+client), `giamsat_server` (chỉ server giám sát), `canhbao`, `canhbao_server`. Default `common` |
+| 6 | `description` | `text` | NULL | | |
 
-16 quyền seed: `user.manage`, `system.manage`, `log_report.view`, `statistic_report.view`, `web_report.view`, `employee.view/create/update/delete`, `event_report.view/update/delete`, `thumbnail_report.view/update`, `match_report.view/update`.
+Bộ quyền mặc định (13) nằm ở `Database/05_rbac_seed.sql`: `common` = `user.manage`, `system.manage`, `log_report.view`; `giamsat` = `employee.view/create/update/delete`, `event_report.view/update/delete`, `thumbnail_report.view`, `match_report.view`; `giamsat_server` = `camera.manage`. Vai trò mặc định `admin` (toàn quyền), `khaithac`, `canhbao`; tài khoản `admin` / `khaithac` / `canhbao` (mật khẩu `123456`, nên đổi).
 
 ### tbl_role_permissions  (mới, N-N)
 `role_id` → tbl_roles.id (ON DELETE CASCADE), `permission_id` → tbl_permissions.id (ON DELETE CASCADE); PK (role_id, permission_id).

@@ -20,7 +20,6 @@ using AForge.Vision.Motion;
 using CefSharp.DevTools.SystemInfo;
 using ClipperLib;
 using Microsoft.VisualBasic.Devices;
-using Microsoft.Web.Administration;
 using Nest;
 using Newtonsoft.Json;
 using RestSharp;

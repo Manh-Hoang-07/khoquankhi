@@ -2,15 +2,8 @@
 {
     partial class frmNhomUser
     {
-        /// <summary>
-        /// Required designer variable.
-        /// </summary>
         private System.ComponentModel.IContainer components = null;
 
-        /// <summary>
-        /// Clean up any resources being used.
-        /// </summary>
-        /// <param name="disposing">true if managed resources should be disposed; otherwise, false.</param>
         protected override void Dispose(bool disposing)
         {
             if (disposing && (components != null))
@@ -22,13 +15,8 @@
 
         #region Windows Form Designer generated code
 
-        /// <summary>
-        /// Required method for Designer support - do not modify
-        /// the contents of this method with the code editor.
-        /// </summary>
         private void InitializeComponent()
         {
-            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(frmNhomUser));
             this.label1 = new System.Windows.Forms.Label();
             this.txtTenNhom = new System.Windows.Forms.TextBox();
             this.txtDescription = new System.Windows.Forms.TextBox();
@@ -36,245 +24,115 @@
             this.btnCancel = new System.Windows.Forms.Button();
             this.btnOK = new System.Windows.Forms.Button();
             this.label2 = new System.Windows.Forms.Label();
-            this.panel1 = new System.Windows.Forms.Panel();
-            this.chkBaoCaoDoiChieuXoa = new System.Windows.Forms.CheckBox();
-            this.chkBaoCaoDoiChieuSua = new System.Windows.Forms.CheckBox();
-            this.chkBaoCaoDoiChieuXem = new System.Windows.Forms.CheckBox();
-            this.label6 = new System.Windows.Forms.Label();
-            this.chkQuanLyNhanVienXoa = new System.Windows.Forms.CheckBox();
-            this.chkQuanLyNhanVienSua = new System.Windows.Forms.CheckBox();
-            this.chkQuanLyNhanVienThem = new System.Windows.Forms.CheckBox();
-            this.label17 = new System.Windows.Forms.Label();
-            this.chkQuanLyNhanVienXem = new System.Windows.Forms.CheckBox();
-            this.chkBaoCaoAnhThumbnailXoa = new System.Windows.Forms.CheckBox();
-            this.chkBaoCaoAnhThumbnailSua = new System.Windows.Forms.CheckBox();
-            this.chkBaoCaoAnhThumbnailXem = new System.Windows.Forms.CheckBox();
-            this.label9 = new System.Windows.Forms.Label();
-            this.chkBaoCaoSuKienXoa = new System.Windows.Forms.CheckBox();
-            this.chkBaoCaoSuKienSua = new System.Windows.Forms.CheckBox();
-            this.chkBaoCaoSuKienXem = new System.Windows.Forms.CheckBox();
-            this.label10 = new System.Windows.Forms.Label();
-            this.chkBaoCaoWeb = new System.Windows.Forms.CheckBox();
-            this.chkQuanLyNguoiDung = new System.Windows.Forms.CheckBox();
-            this.chkCauHinhHeThong = new System.Windows.Forms.CheckBox();
-            this.chkBaoCaoLOG = new System.Windows.Forms.CheckBox();
-            this.panel1.SuspendLayout();
+            this.lblHint = new System.Windows.Forms.Label();
+            this.dgvPermissions = new STM_AnNinh.PermissionMatrix();
+            ((System.ComponentModel.ISupportInitialize)(this.dgvPermissions)).BeginInit();
             this.SuspendLayout();
-            // 
+            //
             // label1
-            // 
-            resources.ApplyResources(this.label1, "label1");
+            //
+            this.label1.AutoSize = true;
+            this.label1.Location = new System.Drawing.Point(16, 19);
             this.label1.Name = "label1";
-            // 
+            this.label1.Text = "Tên vai trò";
+            //
             // txtTenNhom
-            // 
-            resources.ApplyResources(this.txtTenNhom, "txtTenNhom");
+            //
+            this.txtTenNhom.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) | System.Windows.Forms.AnchorStyles.Right)));
             this.txtTenNhom.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.txtTenNhom.Location = new System.Drawing.Point(110, 16);
             this.txtTenNhom.Name = "txtTenNhom";
+            this.txtTenNhom.Size = new System.Drawing.Size(494, 20);
+            this.txtTenNhom.TabIndex = 0;
             this.txtTenNhom.TextChanged += new System.EventHandler(this.txtName_TextChanged);
-            // 
-            // txtDescription
-            // 
-            resources.ApplyResources(this.txtDescription, "txtDescription");
-            this.txtDescription.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.txtDescription.Name = "txtDescription";
-            // 
+            //
             // label5
-            // 
-            resources.ApplyResources(this.label5, "label5");
+            //
+            this.label5.AutoSize = true;
+            this.label5.Location = new System.Drawing.Point(16, 49);
             this.label5.Name = "label5";
-            // 
+            this.label5.Text = "Mô tả";
+            //
+            // txtDescription
+            //
+            this.txtDescription.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) | System.Windows.Forms.AnchorStyles.Right)));
+            this.txtDescription.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.txtDescription.Location = new System.Drawing.Point(110, 46);
+            this.txtDescription.Name = "txtDescription";
+            this.txtDescription.Size = new System.Drawing.Size(494, 20);
+            this.txtDescription.TabIndex = 1;
+            //
+            // label2
+            //
+            this.label2.AutoSize = true;
+            this.label2.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Bold);
+            this.label2.Location = new System.Drawing.Point(16, 84);
+            this.label2.Name = "label2";
+            this.label2.Text = "Quyền của vai trò";
+            //
+            // lblHint
+            //
+            this.lblHint.AutoSize = true;
+            this.lblHint.ForeColor = System.Drawing.Color.DimGray;
+            this.lblHint.Location = new System.Drawing.Point(140, 84);
+            this.lblHint.Name = "lblHint";
+            this.lblHint.Text = "(tick Thêm/Sửa/Xóa sẽ tự tick Xem)";
+            //
+            // dgvPermissions
+            //
+            this.dgvPermissions.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) | System.Windows.Forms.AnchorStyles.Left) | System.Windows.Forms.AnchorStyles.Right)));
+            this.dgvPermissions.Location = new System.Drawing.Point(16, 106);
+            this.dgvPermissions.Name = "dgvPermissions";
+            this.dgvPermissions.Size = new System.Drawing.Size(588, 300);
+            this.dgvPermissions.TabIndex = 2;
+            //
             // btnCancel
-            // 
-            resources.ApplyResources(this.btnCancel, "btnCancel");
+            //
+            this.btnCancel.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Right)));
             this.btnCancel.DialogResult = System.Windows.Forms.DialogResult.Cancel;
+            this.btnCancel.Location = new System.Drawing.Point(529, 420);
             this.btnCancel.Name = "btnCancel";
+            this.btnCancel.Size = new System.Drawing.Size(75, 27);
+            this.btnCancel.TabIndex = 4;
+            this.btnCancel.Text = "Hủy";
             this.btnCancel.UseVisualStyleBackColor = true;
-            // 
+            //
             // btnOK
-            // 
-            resources.ApplyResources(this.btnOK, "btnOK");
+            //
+            this.btnOK.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Right)));
+            this.btnOK.Location = new System.Drawing.Point(448, 420);
             this.btnOK.Name = "btnOK";
+            this.btnOK.Size = new System.Drawing.Size(75, 27);
+            this.btnOK.TabIndex = 3;
+            this.btnOK.Text = "Đồng ý";
             this.btnOK.UseVisualStyleBackColor = true;
             this.btnOK.Click += new System.EventHandler(this.btnOK_Click);
-            // 
-            // label2
-            // 
-            resources.ApplyResources(this.label2, "label2");
-            this.label2.Name = "label2";
-            // 
-            // panel1
-            // 
-            resources.ApplyResources(this.panel1, "panel1");
-            this.panel1.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.panel1.Controls.Add(this.chkBaoCaoDoiChieuXoa);
-            this.panel1.Controls.Add(this.chkBaoCaoDoiChieuSua);
-            this.panel1.Controls.Add(this.chkBaoCaoDoiChieuXem);
-            this.panel1.Controls.Add(this.label6);
-            this.panel1.Controls.Add(this.chkQuanLyNhanVienXoa);
-            this.panel1.Controls.Add(this.chkQuanLyNhanVienSua);
-            this.panel1.Controls.Add(this.chkQuanLyNhanVienThem);
-            this.panel1.Controls.Add(this.label17);
-            this.panel1.Controls.Add(this.chkQuanLyNhanVienXem);
-            this.panel1.Controls.Add(this.chkBaoCaoAnhThumbnailXoa);
-            this.panel1.Controls.Add(this.chkBaoCaoAnhThumbnailSua);
-            this.panel1.Controls.Add(this.chkBaoCaoAnhThumbnailXem);
-            this.panel1.Controls.Add(this.label9);
-            this.panel1.Controls.Add(this.chkBaoCaoSuKienXoa);
-            this.panel1.Controls.Add(this.chkBaoCaoSuKienSua);
-            this.panel1.Controls.Add(this.chkBaoCaoSuKienXem);
-            this.panel1.Controls.Add(this.label10);
-            this.panel1.Controls.Add(this.chkBaoCaoWeb);
-            this.panel1.Controls.Add(this.chkQuanLyNguoiDung);
-            this.panel1.Controls.Add(this.chkCauHinhHeThong);
-            this.panel1.Controls.Add(this.chkBaoCaoLOG);
-            this.panel1.Name = "panel1";
-            // 
-            // chkBaoCaoDoiChieuXoa
-            // 
-            resources.ApplyResources(this.chkBaoCaoDoiChieuXoa, "chkBaoCaoDoiChieuXoa");
-            this.chkBaoCaoDoiChieuXoa.Name = "chkBaoCaoDoiChieuXoa";
-            this.chkBaoCaoDoiChieuXoa.UseVisualStyleBackColor = true;
-            // 
-            // chkBaoCaoDoiChieuSua
-            // 
-            resources.ApplyResources(this.chkBaoCaoDoiChieuSua, "chkBaoCaoDoiChieuSua");
-            this.chkBaoCaoDoiChieuSua.Name = "chkBaoCaoDoiChieuSua";
-            this.chkBaoCaoDoiChieuSua.UseVisualStyleBackColor = true;
-            // 
-            // chkBaoCaoDoiChieuXem
-            // 
-            resources.ApplyResources(this.chkBaoCaoDoiChieuXem, "chkBaoCaoDoiChieuXem");
-            this.chkBaoCaoDoiChieuXem.Name = "chkBaoCaoDoiChieuXem";
-            this.chkBaoCaoDoiChieuXem.UseVisualStyleBackColor = true;
-            // 
-            // label6
-            // 
-            resources.ApplyResources(this.label6, "label6");
-            this.label6.Name = "label6";
-            // 
-            // chkQuanLyNhanVienXoa
-            // 
-            resources.ApplyResources(this.chkQuanLyNhanVienXoa, "chkQuanLyNhanVienXoa");
-            this.chkQuanLyNhanVienXoa.Name = "chkQuanLyNhanVienXoa";
-            this.chkQuanLyNhanVienXoa.UseVisualStyleBackColor = true;
-            // 
-            // chkQuanLyNhanVienSua
-            // 
-            resources.ApplyResources(this.chkQuanLyNhanVienSua, "chkQuanLyNhanVienSua");
-            this.chkQuanLyNhanVienSua.Name = "chkQuanLyNhanVienSua";
-            this.chkQuanLyNhanVienSua.UseVisualStyleBackColor = true;
-            // 
-            // chkQuanLyNhanVienThem
-            // 
-            resources.ApplyResources(this.chkQuanLyNhanVienThem, "chkQuanLyNhanVienThem");
-            this.chkQuanLyNhanVienThem.Name = "chkQuanLyNhanVienThem";
-            this.chkQuanLyNhanVienThem.UseVisualStyleBackColor = true;
-            // 
-            // label17
-            // 
-            resources.ApplyResources(this.label17, "label17");
-            this.label17.Name = "label17";
-            // 
-            // chkQuanLyNhanVienXem
-            // 
-            resources.ApplyResources(this.chkQuanLyNhanVienXem, "chkQuanLyNhanVienXem");
-            this.chkQuanLyNhanVienXem.Name = "chkQuanLyNhanVienXem";
-            this.chkQuanLyNhanVienXem.UseVisualStyleBackColor = true;
-            // 
-            // chkBaoCaoAnhThumbnailXoa
-            // 
-            resources.ApplyResources(this.chkBaoCaoAnhThumbnailXoa, "chkBaoCaoAnhThumbnailXoa");
-            this.chkBaoCaoAnhThumbnailXoa.Name = "chkBaoCaoAnhThumbnailXoa";
-            this.chkBaoCaoAnhThumbnailXoa.UseVisualStyleBackColor = true;
-            // 
-            // chkBaoCaoAnhThumbnailSua
-            // 
-            resources.ApplyResources(this.chkBaoCaoAnhThumbnailSua, "chkBaoCaoAnhThumbnailSua");
-            this.chkBaoCaoAnhThumbnailSua.Name = "chkBaoCaoAnhThumbnailSua";
-            this.chkBaoCaoAnhThumbnailSua.UseVisualStyleBackColor = true;
-            // 
-            // chkBaoCaoAnhThumbnailXem
-            // 
-            resources.ApplyResources(this.chkBaoCaoAnhThumbnailXem, "chkBaoCaoAnhThumbnailXem");
-            this.chkBaoCaoAnhThumbnailXem.Name = "chkBaoCaoAnhThumbnailXem";
-            this.chkBaoCaoAnhThumbnailXem.UseVisualStyleBackColor = true;
-            // 
-            // label9
-            // 
-            resources.ApplyResources(this.label9, "label9");
-            this.label9.Name = "label9";
-            // 
-            // chkBaoCaoSuKienXoa
-            // 
-            resources.ApplyResources(this.chkBaoCaoSuKienXoa, "chkBaoCaoSuKienXoa");
-            this.chkBaoCaoSuKienXoa.Name = "chkBaoCaoSuKienXoa";
-            this.chkBaoCaoSuKienXoa.UseVisualStyleBackColor = true;
-            // 
-            // chkBaoCaoSuKienSua
-            // 
-            resources.ApplyResources(this.chkBaoCaoSuKienSua, "chkBaoCaoSuKienSua");
-            this.chkBaoCaoSuKienSua.Name = "chkBaoCaoSuKienSua";
-            this.chkBaoCaoSuKienSua.UseVisualStyleBackColor = true;
-            // 
-            // chkBaoCaoSuKienXem
-            // 
-            resources.ApplyResources(this.chkBaoCaoSuKienXem, "chkBaoCaoSuKienXem");
-            this.chkBaoCaoSuKienXem.Name = "chkBaoCaoSuKienXem";
-            this.chkBaoCaoSuKienXem.UseVisualStyleBackColor = true;
-            // 
-            // label10
-            // 
-            resources.ApplyResources(this.label10, "label10");
-            this.label10.Name = "label10";
-            // 
-            // chkBaoCaoWeb
-            // 
-            resources.ApplyResources(this.chkBaoCaoWeb, "chkBaoCaoWeb");
-            this.chkBaoCaoWeb.Name = "chkBaoCaoWeb";
-            this.chkBaoCaoWeb.UseVisualStyleBackColor = true;
-            // 
-            // chkQuanLyNguoiDung
-            // 
-            resources.ApplyResources(this.chkQuanLyNguoiDung, "chkQuanLyNguoiDung");
-            this.chkQuanLyNguoiDung.Name = "chkQuanLyNguoiDung";
-            this.chkQuanLyNguoiDung.UseVisualStyleBackColor = true;
-            // 
-            // chkCauHinhHeThong
-            // 
-            resources.ApplyResources(this.chkCauHinhHeThong, "chkCauHinhHeThong");
-            this.chkCauHinhHeThong.Name = "chkCauHinhHeThong";
-            this.chkCauHinhHeThong.UseVisualStyleBackColor = true;
-            // 
-            // chkBaoCaoLOG
-            // 
-            resources.ApplyResources(this.chkBaoCaoLOG, "chkBaoCaoLOG");
-            this.chkBaoCaoLOG.Name = "chkBaoCaoLOG";
-            this.chkBaoCaoLOG.UseVisualStyleBackColor = true;
-            // 
+            //
             // frmNhomUser
-            // 
-            resources.ApplyResources(this, "$this");
+            //
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.BackColor = System.Drawing.Color.White;
+            this.BackColor = System.Drawing.SystemColors.Control;
             this.CancelButton = this.btnCancel;
-            this.Controls.Add(this.panel1);
-            this.Controls.Add(this.label1);
-            this.Controls.Add(this.txtTenNhom);
-            this.Controls.Add(this.btnCancel);
-            this.Controls.Add(this.txtDescription);
+            this.ClientSize = new System.Drawing.Size(620, 461);
+            this.Controls.Add(this.dgvPermissions);
+            this.Controls.Add(this.lblHint);
             this.Controls.Add(this.label2);
-            this.Controls.Add(this.label5);
+            this.Controls.Add(this.btnCancel);
             this.Controls.Add(this.btnOK);
-            this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedDialog;
+            this.Controls.Add(this.label5);
+            this.Controls.Add(this.txtDescription);
+            this.Controls.Add(this.txtTenNhom);
+            this.Controls.Add(this.label1);
+            this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.Sizable;
             this.MaximizeBox = false;
             this.MinimizeBox = false;
+            this.MinimumSize = new System.Drawing.Size(520, 420);
             this.Name = "frmNhomUser";
-            this.ShowIcon = false;
             this.ShowInTaskbar = false;
-            this.Load += new System.EventHandler(this.frmUser_Load);
-            this.panel1.ResumeLayout(false);
-            this.panel1.PerformLayout();
+            this.StartPosition = System.Windows.Forms.FormStartPosition.CenterParent;
+            this.Text = "Vai trò";
+            this.Load += new System.EventHandler(this.frmNhomUser_Load);
+            ((System.ComponentModel.ISupportInitialize)(this.dgvPermissions)).EndInit();
             this.ResumeLayout(false);
             this.PerformLayout();
 
@@ -289,27 +147,7 @@
         private System.Windows.Forms.Button btnOK;
         private System.Windows.Forms.Button btnCancel;
         private System.Windows.Forms.Label label2;
-        private System.Windows.Forms.Panel panel1;
-        private System.Windows.Forms.CheckBox chkQuanLyNhanVienXoa;
-        private System.Windows.Forms.CheckBox chkQuanLyNhanVienSua;
-        private System.Windows.Forms.CheckBox chkQuanLyNhanVienThem;
-        private System.Windows.Forms.Label label17;
-        private System.Windows.Forms.CheckBox chkQuanLyNhanVienXem;
-        private System.Windows.Forms.CheckBox chkBaoCaoAnhThumbnailXoa;
-        private System.Windows.Forms.CheckBox chkBaoCaoAnhThumbnailSua;
-        private System.Windows.Forms.CheckBox chkBaoCaoAnhThumbnailXem;
-        private System.Windows.Forms.Label label9;
-        private System.Windows.Forms.CheckBox chkBaoCaoSuKienXoa;
-        private System.Windows.Forms.CheckBox chkBaoCaoSuKienSua;
-        private System.Windows.Forms.CheckBox chkBaoCaoSuKienXem;
-        private System.Windows.Forms.Label label10;
-        private System.Windows.Forms.CheckBox chkBaoCaoWeb;
-        private System.Windows.Forms.CheckBox chkQuanLyNguoiDung;
-        private System.Windows.Forms.CheckBox chkCauHinhHeThong;
-        private System.Windows.Forms.CheckBox chkBaoCaoLOG;
-        private System.Windows.Forms.CheckBox chkBaoCaoDoiChieuXoa;
-        private System.Windows.Forms.CheckBox chkBaoCaoDoiChieuSua;
-        private System.Windows.Forms.CheckBox chkBaoCaoDoiChieuXem;
-        private System.Windows.Forms.Label label6;
+        private System.Windows.Forms.Label lblHint;
+        private STM_AnNinh.PermissionMatrix dgvPermissions;
     }
 }

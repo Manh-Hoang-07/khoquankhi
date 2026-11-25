@@ -170,10 +170,10 @@ namespace STM_KhaiThac_AnNinh
         public int soBanGhiPhanTrang = 1000;
         public int soKhuonMatPhanTrang = 1000;
 
-        public List<string> dsPhongBan = null;
-        public List<string> dsChucVu = null;
-        public List<string> dsNhom = null;
-        public List<string> dsDiaDiem = null;
+        public List<string> dsPhongBan = new List<string>();
+        public List<string> dsChucVu = new List<string>();
+        public List<string> dsNhom = new List<string>();
+        public List<string> dsDiaDiem = new List<string>();
         public List<string> dsGhiChuXuLyCanhBao = new List<string>();
         public MQTTCauHinh thongTinMQTTServer = new MQTTCauHinh();
 
@@ -1312,17 +1312,17 @@ namespace STM_KhaiThac_AnNinh
                     soBanGhiPhanTrang = Convert.ToInt32(dtr["page_record_count"].ToString());
                     soKhuonMatPhanTrang = Convert.ToInt32(dtr["page_face_count"].ToString());
                     string list_SQL = dtr["departments_json"].ToString();
-                    dsPhongBan = JsonConvert.DeserializeObject<List<string>>(list_SQL);
+                    dsPhongBan = JsonConvert.DeserializeObject<List<string>>(list_SQL) ?? new List<string>();
                     list_SQL = dtr["positions_json"].ToString();
-                    dsChucVu = JsonConvert.DeserializeObject<List<string>>(list_SQL);
+                    dsChucVu = JsonConvert.DeserializeObject<List<string>>(list_SQL) ?? new List<string>();
                     list_SQL = dtr["groups_json"].ToString();
-                    dsNhom = JsonConvert.DeserializeObject<List<string>>(list_SQL);
+                    dsNhom = JsonConvert.DeserializeObject<List<string>>(list_SQL) ?? new List<string>();
                     list_SQL = dtr["locations_json"].ToString();
-                    dsDiaDiem = JsonConvert.DeserializeObject<List<string>>(list_SQL);
+                    dsDiaDiem = JsonConvert.DeserializeObject<List<string>>(list_SQL) ?? new List<string>();
                     thongTinMQTTServer = JsonConvert.DeserializeObject<MQTTCauHinh>(dtr["mqtt_server_json"].ToString());
 
                     list_SQL = dtr["alert_handling_notes_json"].ToString();
-                    dsGhiChuXuLyCanhBao = JsonConvert.DeserializeObject<List<string>>(list_SQL);
+                    dsGhiChuXuLyCanhBao = JsonConvert.DeserializeObject<List<string>>(list_SQL) ?? new List<string>();
 
                     gioiHanLicenseCam = Convert.ToInt32(dtr["camera_license_limit"].ToString());
 
@@ -1928,10 +1928,28 @@ namespace STM_KhaiThac_AnNinh
         #region RBAC (tbl_users, tbl_roles, tbl_permissions, tbl_role_permissions, tbl_user_roles)
         // Quyền là mã thật trong tbl_permissions (vd. "employee.view"); quyền đi theo vai trò, không lưu riêng từng người dùng.
 
-        /// <summary>Toàn bộ quyền khai báo trong DB (dùng dựng form phân quyền).</summary>
+        // Ứng dụng khai thác (client giám sát): quyền, vai trò, người dùng dùng chung + giám sát
+        public static readonly string[] AppModules = { "common", "giamsat" };
+        // module gán cho vai trò tạo mới trong ứng dụng này
+        const string OwnModule = "giamsat";
+
+        /// <summary>Toàn bộ quyền khai báo trong DB thuộc module của ứng dụng (dùng dựng form phân quyền).</summary>
         public List<PermissionRecord> GetAllPermissions()
         {
-            return Try(() => Repo.Rbac.GetPermissions(), new List<PermissionRecord>());
+            return Try(() => Repo.Rbac.GetPermissions().Where(p => AppModules.Contains(p.Module)).ToList(), new List<PermissionRecord>());
+        }
+
+        /// <summary>Vai trò thuộc module của ứng dụng (vai trò của module khác không hiển thị).</summary>
+        public List<RoleRecord> VisibleRoles()
+        {
+            return Repo.Rbac.GetRoles().Where(r => AppModules.Contains(r.Module)).ToList();
+        }
+
+        /// <summary>Người dùng có vai trò hiển thị trong ứng dụng này (người dùng của module khác không hiển thị, không đăng nhập được).</summary>
+        public List<UserRecord> VisibleUsers()
+        {
+            var ids = new HashSet<int>(VisibleRoles().Select(r => r.Id));
+            return Repo.Rbac.GetUsers().Where(u => ids.Contains(u.RoleId)).ToList();
         }
 
         #endregion
@@ -1944,7 +1962,7 @@ namespace STM_KhaiThac_AnNinh
             roles.Clear();
             try
             {
-                foreach (RoleRecord r in Repo.Rbac.GetRoles())
+                foreach (RoleRecord r in VisibleRoles())
                 {
                     Role role = new Role();
                     role.ID = r.Id;
@@ -1971,7 +1989,7 @@ namespace STM_KhaiThac_AnNinh
                 dataGridView.Rows.Clear();
                 int i = 1;
                 dataGridView.Rows.Add(i.ToString(), StaticPool.language != "en-US" ? "TẤT CẢ" : "ALL", "");
-                foreach (RoleRecord r in Repo.Rbac.GetRoles().OrderBy(x => x.Name, StringComparer.CurrentCulture))
+                foreach (RoleRecord r in VisibleRoles().OrderBy(x => x.Name, StringComparer.CurrentCulture))
                 {
                     i++;
                     dataGridView.Rows.Add(i.ToString(), r.Name, r.Description ?? "");
@@ -1991,7 +2009,7 @@ namespace STM_KhaiThac_AnNinh
             try
             {
                 cbxRole.Items.Clear();
-                foreach (RoleRecord r in Repo.Rbac.GetRoles().OrderBy(x => x.Name, StringComparer.CurrentCulture))
+                foreach (RoleRecord r in VisibleRoles().OrderBy(x => x.Name, StringComparer.CurrentCulture))
                     cbxRole.Items.Add(r.Name);
             }
             catch (Exception ex)
@@ -2005,7 +2023,7 @@ namespace STM_KhaiThac_AnNinh
         {
             try
             {
-                int newId = Repo.Rbac.AddRole(role.RoleName, role.GhiChu, role.Permissions);
+                int newId = Repo.Rbac.AddRole(role.RoleName, role.GhiChu, role.Permissions, OwnModule);
                 if (newId > 0)
                 {
                     role.ID = newId;
@@ -2096,7 +2114,7 @@ namespace STM_KhaiThac_AnNinh
             users.Clear();
             try
             {
-                foreach (UserRecord r in Repo.Rbac.GetUsers())
+                foreach (UserRecord r in VisibleUsers())
                 {
                     User user = new User();
                     user.ID = r.Id;
@@ -2125,7 +2143,7 @@ namespace STM_KhaiThac_AnNinh
             {
                 dataGridView.Rows.Clear();
                 int i = 0;
-                foreach (UserRecord r in Repo.Rbac.GetUsers().OrderBy(x => x.Name, StringComparer.CurrentCulture))
+                foreach (UserRecord r in VisibleUsers().OrderBy(x => x.Name, StringComparer.CurrentCulture))
                 {
                     i++;
                     Role nhom = roles.GetRoleById(r.RoleId);

@@ -20,7 +20,6 @@ using GMap.NET;
 using GMap.NET.WindowsForms.Markers;
 using GMap.NET.WindowsForms;
 using System.Drawing.Drawing2D;
-using AnalogClock;
 using LiveCharts.Configurations;
 
 namespace STM_KhaiThac_AnNinh

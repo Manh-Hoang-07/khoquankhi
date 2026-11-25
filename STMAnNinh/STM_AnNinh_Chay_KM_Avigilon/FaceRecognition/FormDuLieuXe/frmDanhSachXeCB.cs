@@ -122,9 +122,9 @@ namespace STM_AnNinh
         public bool isChonXe = false;
         private void frmDanhSachXeCB_Load(object sender, EventArgs e)
         {            
-             btnAdd.Enabled = btnImportFromExcels.Enabled = MainForm.configs.currentUser.QuanLyNhanVien.Contains("Them=True");
-            btnEdit.Enabled = btnDoiTenNhom.Enabled = MainForm.configs.currentUser.QuanLyNhanVien.Contains("Sua=True");
-            btnDelete.Enabled = MainForm.configs.currentUser.QuanLyNhanVien.Contains("Xoa=True");
+             btnAdd.Enabled = btnImportFromExcels.Enabled = MainForm.configs.currentUser.Has("employee.create");
+            btnEdit.Enabled = btnDoiTenNhom.Enabled = MainForm.configs.currentUser.Has("employee.update");
+            btnDelete.Enabled = MainForm.configs.currentUser.Has("employee.delete");
 
             panelTacVu.Enabled = true;
 
@@ -572,13 +572,13 @@ namespace STM_AnNinh
         #region update status
         private void UpdateStatus()
         {
-            btnAdd.Enabled = MainForm.configs.currentUser.QuanLyNhanVien.Contains("Them=True");
-            btnImportFromExcels.Enabled = MainForm.configs.currentUser.QuanLyNhanVien.Contains("Them=True");
+            btnAdd.Enabled = MainForm.configs.currentUser.Has("employee.create");
+            btnImportFromExcels.Enabled = MainForm.configs.currentUser.Has("employee.create");
 
             if (dataGridView1.RowCount > 0)
             {
-                btnEdit.Enabled = btnDoiTenNhom.Enabled = MainForm.configs.currentUser.QuanLyNhanVien.Contains("Sua=True");
-                btnDelete.Enabled = MainForm.configs.currentUser.QuanLyNhanVien.Contains("Xoa=True");
+                btnEdit.Enabled = btnDoiTenNhom.Enabled = MainForm.configs.currentUser.Has("employee.update");
+                btnDelete.Enabled = MainForm.configs.currentUser.Has("employee.delete");
                 btnExcel.Enabled = true;
 
             }

@@ -339,7 +339,7 @@ namespace STM_AnNinh
                 }
                 else
                 {
-                    if (MainForm.configs.currentUser.QuanLyNhanVien.Contains("Them=True"))
+                    if (MainForm.configs.currentUser.Has("employee.create"))
                     {
 
                         string tienTo = "NV_";
@@ -410,7 +410,7 @@ namespace STM_AnNinh
                 }
                 else
                 { 
-                    if (MainForm.configs.currentUser.QuanLyNhanVien.Contains("Sua=True"))
+                    if (MainForm.configs.currentUser.Has("employee.update"))
                     {
                         string tienTo = "NV_";
                         DateTime now = MainForm.configs.GetDateTimeFromServer();
@@ -517,7 +517,7 @@ namespace STM_AnNinh
         {
             try
             {
-                //if (MainForm.configs.currentUser.BCSuKien.Contains("Sua=True"))
+                //if (MainForm.configs.currentUser.Has("event_report.update"))
                 if (MainForm.configs.currentUser != null)
                 {
                     frmXacNhanXuLyCanhBao frm = new frmXacNhanXuLyCanhBao();

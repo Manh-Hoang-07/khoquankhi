@@ -270,7 +270,7 @@ namespace STM_AnNinh
         {
             try
             {
-                if (MainForm.configs.currentUser.BCSuKien.Contains("Sua=True"))
+                if (MainForm.configs.currentUser.Has("event_report.update"))
                 {
                     frmXacNhanXuLyCanhBao frm = new frmXacNhanXuLyCanhBao();
                     if (frm.ShowDialog() == DialogResult.OK)

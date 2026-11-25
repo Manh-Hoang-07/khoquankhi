@@ -12,6 +12,18 @@ namespace STM_AnNinh
 {
     public static class StaticPool
     {
+        // Gán giá trị cho ô số / thanh trượt, tự kẹp vào khoảng Minimum..Maximum. Dữ liệu cấu hình trống hoặc cũ có thể
+        // nằm ngoài khoảng, gán thẳng sẽ ném ArgumentOutOfRangeException làm form không mở được.
+        public static void SetValue(NumericUpDown control, decimal value)
+        {
+            control.Value = Math.Max(control.Minimum, Math.Min(control.Maximum, value));
+        }
+
+        public static void SetValue(TrackBar control, int value)
+        {
+            control.Value = Math.Max(control.Minimum, Math.Min(control.Maximum, value));
+        }
+
         /// <summary>
         /// Mở trang zoom ảnh (XemAnh.html) cho đúng ảnh của form gọi. Trước đây mọi form ghi chung 1 file XemAnh.jpg lúc mở form,
         /// nên khi có nhiều popup cảnh báo thì ảnh popup sau đè ảnh popup trước (bấm Zoom ra ảnh khác), và trình duyệt còn cache lại ảnh cũ.

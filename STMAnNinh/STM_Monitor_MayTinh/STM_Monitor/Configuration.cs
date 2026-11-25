@@ -29,7 +29,7 @@ namespace STM_Monitor
         // database config
         public int databaseType = 0; // 0: sql server, 1: access
         public string databaseServerName = "localhost"; // PostgreSQL: host hoặc host:port
-        public string databaseName = "dbstmanninh_test";
+        public string databaseName = "dbstmanninh";
         public int databaseAuthentication = 0;
         public string databaseUserName = "";
         public string databasePassword = "spthai";

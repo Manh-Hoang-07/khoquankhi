@@ -38,16 +38,7 @@ namespace STM_AnNinh
             if (nhomUser != null)
             {
                 userNew.IdNhomUser = nhomUser.ID;
-                userNew.QuanLyNguoiDung = nhomUser.QuanLyNguoiDung;
-                userNew.CauHinhHeThong = nhomUser.CauHinhHeThong;
-                userNew.BaoCaoLog = nhomUser.BaoCaoLog;
-                userNew.BaoCaoThongKe = nhomUser.BaoCaoThongKe;
-                userNew.BaoCaoWeb = nhomUser.BaoCaoWeb;
-
-                userNew.QuanLyNhanVien = nhomUser.QuanLyNhanVien;
-
-                userNew.BCSuKien = nhomUser.BCSuKien;
-                userNew.BCAnhThumbnail = nhomUser.BCAnhThumbnail;
+                userNew.Permissions = new HashSet<string>(nhomUser.Permissions);
             }
 
             frm.User = userNew;

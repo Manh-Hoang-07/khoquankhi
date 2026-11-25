@@ -49,9 +49,9 @@ namespace STM_AnNinh
         private void frmRegisterMonthlyTickets_Load(object sender, EventArgs e)
         {
             cbxCuaDuocMo.SelectedIndex = 0;
-            btnAdd.Enabled = btnImportFromExcels.Enabled = MainForm.configs.currentUser.QuanLyNhanVien.Contains("Them=True");
-            btnEdit.Enabled = btnDoiTenNhom.Enabled = MainForm.configs.currentUser.QuanLyNhanVien.Contains("Sua=True");
-            btnDelete.Enabled = MainForm.configs.currentUser.QuanLyNhanVien.Contains("Xoa=True");
+            btnAdd.Enabled = btnImportFromExcels.Enabled = MainForm.configs.currentUser.Has("employee.create");
+            btnEdit.Enabled = btnDoiTenNhom.Enabled = MainForm.configs.currentUser.Has("employee.update");
+            btnDelete.Enabled = MainForm.configs.currentUser.Has("employee.delete");
 
             panelTacVu.Enabled = true;
 
@@ -126,7 +126,7 @@ namespace STM_AnNinh
         #region add
         private void btnAdd_Click(object sender, EventArgs e)
         {
-            if (MainForm.configs.currentUser.QuanLyNhanVien.Contains("Them=True"))
+            if (MainForm.configs.currentUser.Has("employee.create"))
             {
                 frmChiTietNguoiCB frm = new frmChiTietNguoiCB();
 
@@ -147,7 +147,7 @@ namespace STM_AnNinh
         {
             try
             {
-                if (MainForm.configs.currentUser.QuanLyNhanVien.Contains("Sua=True"))
+                if (MainForm.configs.currentUser.Has("employee.update"))
                 {
                     if (dataGridView.RowCount > 0)
                     {
@@ -183,7 +183,7 @@ namespace STM_AnNinh
         #region delete
         private void btnDelete_Click(object sender, EventArgs e)
         {
-            if (MainForm.configs.currentUser.QuanLyNhanVien.Contains("Xoa=True"))
+            if (MainForm.configs.currentUser.Has("employee.delete"))
             {
                 if (dataGridView.RowCount > 0)
                 {
@@ -283,13 +283,13 @@ namespace STM_AnNinh
         #region update status
         private void UpdateStatus()
         {
-            btnAdd.Enabled = MainForm.configs.currentUser.QuanLyNhanVien.Contains("Them=True");
-            btnImportFromExcels.Enabled = MainForm.configs.currentUser.QuanLyNhanVien.Contains("Them=True");
+            btnAdd.Enabled = MainForm.configs.currentUser.Has("employee.create");
+            btnImportFromExcels.Enabled = MainForm.configs.currentUser.Has("employee.create");
 
             if (dataGridView.RowCount > 0)
             {
-                btnEdit.Enabled = btnDoiTenNhom.Enabled = MainForm.configs.currentUser.QuanLyNhanVien.Contains("Sua=True");
-                btnDelete.Enabled = MainForm.configs.currentUser.QuanLyNhanVien.Contains("Xoa=True");
+                btnEdit.Enabled = btnDoiTenNhom.Enabled = MainForm.configs.currentUser.Has("employee.update");
+                btnDelete.Enabled = MainForm.configs.currentUser.Has("employee.delete");
                 btnExcel.Enabled = true;
                 if (dataGridView.CurrentRow != null)
                 {
@@ -867,7 +867,7 @@ namespace STM_AnNinh
         {
             try
             {
-                if (MainForm.configs.currentUser.QuanLyNhanVien.Contains("Sua=True"))
+                if (MainForm.configs.currentUser.Has("employee.update"))
                 {
                     string tieuDe = (StaticPool.language != "en-US" ? "MỞ/KHOÁ THÔNG TIN " : "LOCK/UNLOCK ") + dataGridView.CurrentRow.Cells["HoTenColumn"].Value.ToString();
                     if (dataGridView.SelectedRows.Count > 1)
@@ -930,7 +930,7 @@ namespace STM_AnNinh
         {
             try
             {
-                if (MainForm.configs.currentUser.QuanLyNhanVien.Contains("Sua=True"))
+                if (MainForm.configs.currentUser.Has("employee.update"))
                 {
                     string tieuDe = StaticPool.language != "en-US" ? "GIỚI HẠN MỞ CỬA ĐỐI TƯỢNG " : "Opening Limit of " + dataGridView.CurrentRow.Cells["HoTenColumn"].Value.ToString();
                     if (dataGridView.SelectedRows.Count > 1)
@@ -989,7 +989,7 @@ namespace STM_AnNinh
         {
             try
             {
-                if (MainForm.configs.currentUser.QuanLyNhanVien.Contains("Sua=True"))
+                if (MainForm.configs.currentUser.Has("employee.update"))
                 {
                     frmChonLichMoCua frm = new frmChonLichMoCua();
 
@@ -1069,7 +1069,7 @@ namespace STM_AnNinh
         {
             try
             {
-                if (MainForm.configs.currentUser.CauHinhHeThong)
+                if (MainForm.configs.currentUser.Has("system.manage"))
                 {
                     frmQuestion frm = new frmQuestion();
                     frm.Message = StaticPool.language != "en-US" ? "Bạn muốn copy ảnh đăng ký sang ổ " + tenOCung + " của các đối tượng vừa chọn" : "Do you want to copy the registration image to drive " + tenOCung + " of the objects you just selected";
@@ -1147,7 +1147,7 @@ namespace STM_AnNinh
                         //MessageBox.Show(fbd.SelectedPath);
                         string folderChonLuu = fbd.SelectedPath;
 
-                        if (MainForm.configs.currentUser.CauHinhHeThong)
+                        if (MainForm.configs.currentUser.Has("system.manage"))
                         {
                             frmQuestion frm = new frmQuestion();
                             frm.Message = StaticPool.language != "en-US" ? "Bạn muốn copy ảnh đăng ký của các đối tượng vừa chọn" : "Do you want to copy the registration images of the objects you just selected?";
@@ -1289,7 +1289,7 @@ namespace STM_AnNinh
         {
             try
             {
-                if (MainForm.configs.currentUser.QuanLyNhanVien.Contains("Sua=True"))
+                if (MainForm.configs.currentUser.Has("employee.update"))
                 {
                     string tieuDe = StaticPool.language != "en-US" ? "ĐỔI TÊN NHÓM CỦA " : "CHANGE GROUP NAME: " + dataGridView.CurrentRow.Cells["HoTenColumn"].Value.ToString();
                     string tenNhomCu = dataGridView.CurrentRow.Cells["NhomColumn"].Value.ToString();

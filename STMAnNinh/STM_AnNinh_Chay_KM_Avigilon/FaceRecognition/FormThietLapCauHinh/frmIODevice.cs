@@ -96,7 +96,7 @@ namespace STM_AnNinh
         private void frmReader_Load(object sender, EventArgs e)
         {
             txtReaderName.Text = ioDeviceName;
-            numDeviceID.Value = deviceID;
+            StaticPool.SetValue(numDeviceID, deviceID);
 
             cbxReaderType.SelectedIndex = ioDeviceType;
             cbxDeviceModel.Text = ioDeviceModel;

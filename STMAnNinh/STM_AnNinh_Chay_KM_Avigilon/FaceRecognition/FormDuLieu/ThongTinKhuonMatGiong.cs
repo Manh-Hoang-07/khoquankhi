@@ -347,7 +347,7 @@ namespace STM_AnNinh
         {
             try
             {
-                //if (MainForm.configs.currentUser.BCSuKien.Contains("Sua=True"))
+                //if (MainForm.configs.currentUser.Has("event_report.update"))
                 if(MainForm.configs.currentUser != null)
                 {
                     frmXacNhanXuLyCanhBao frm = new frmXacNhanXuLyCanhBao();

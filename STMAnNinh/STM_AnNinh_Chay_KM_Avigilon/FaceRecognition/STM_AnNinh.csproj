@@ -519,6 +519,9 @@
     <Compile Include="FormGiaoDien\MainForm.Designer.cs">
       <DependentUpon>MainForm.cs</DependentUpon>
     </Compile>
+    <Compile Include="FormHeThong\PermissionMatrix.cs">
+      <SubType>Component</SubType>
+    </Compile>
     <Compile Include="FormHeThong\frmNhomUser.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -943,15 +946,6 @@
     <EmbeddedResource Include="FormHeThong\frmLogin.vi-VN.resx">
       <DependentUpon>frmLogin.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="FormHeThong\frmNhomUser.vi-VN.resx">
-      <DependentUpon>frmNhomUser.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="FormHeThong\frmUser.aa.resx">
-      <DependentUpon>frmUser.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="FormHeThong\frmUser.vi-VN.resx">
-      <DependentUpon>frmUser.cs</DependentUpon>
-    </EmbeddedResource>
     <EmbeddedResource Include="FormHeThong\frmUsers.en-UM.resx">
       <DependentUpon>frmUsers.cs</DependentUpon>
     </EmbeddedResource>
@@ -1153,30 +1147,12 @@
       <DependentUpon>MainForm.cs</DependentUpon>
       <SubType>Designer</SubType>
     </EmbeddedResource>
-    <EmbeddedResource Include="FormHeThong\frmNhomUser.en-US.resx">
-      <DependentUpon>frmNhomUser.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="FormHeThong\frmNhomUser.resx">
-      <DependentUpon>frmNhomUser.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="FormHeThong\frmNhomUser.vi.resx">
-      <DependentUpon>frmNhomUser.cs</DependentUpon>
-    </EmbeddedResource>
     <EmbeddedResource Include="FormThietLapCauHinh\frmSystemConfiguration.en-US.resx">
       <DependentUpon>frmSystemConfiguration.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="FormThietLapCauHinh\frmSystemConfiguration.resx">
       <DependentUpon>frmSystemConfiguration.cs</DependentUpon>
       <SubType>Designer</SubType>
-    </EmbeddedResource>
-    <EmbeddedResource Include="FormHeThong\frmUser.en-US.resx">
-      <DependentUpon>frmUser.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="FormHeThong\frmUser.resx">
-      <DependentUpon>frmUser.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="FormHeThong\frmUser.vi.resx">
-      <DependentUpon>frmUser.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="FormHeThong\frmUsers.en-US.resx">
       <DependentUpon>frmUsers.cs</DependentUpon>

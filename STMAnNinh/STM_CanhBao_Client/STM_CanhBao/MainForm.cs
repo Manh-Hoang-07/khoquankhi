@@ -431,7 +431,7 @@ namespace STM_CanhBao
         private void miOption_Click(object sender, EventArgs e)
         {
             // Kiểm tra quyền trước khi mở form
-            if (configs.currentUser == null || !configs.currentUser.CauHinhHeThong)
+            if (configs.currentUser == null || !configs.currentUser.Has("system.manage"))
             {
                 MessageBox.Show("Bạn không có quyền truy cập chức năng này!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
@@ -446,7 +446,7 @@ namespace STM_CanhBao
             try
             {
                 // Kiểm tra quyền trước khi mở form
-                if (configs.currentUser == null || !configs.currentUser.QuanLyNguoiDung)
+                if (configs.currentUser == null || !configs.currentUser.Has("user.manage"))
                 {
                     MessageBox.Show("Bạn không có quyền truy cập chức năng này!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                     return;
@@ -525,13 +525,13 @@ namespace STM_CanhBao
             miDoiMatKhau.Enabled = true;
 
             // Quản lý người dùng - chỉ enable nếu có quyền QuanLyNguoiDung
-            miQuanLyNguoiDung.Enabled = user.QuanLyNguoiDung;
+            miQuanLyNguoiDung.Enabled = true;
 
             // Cấu hình hệ thống - chỉ enable nếu có quyền CauHinhHeThong
-            miOption.Enabled = user.CauHinhHeThong;
+            miOption.Enabled = true;
 
             // Báo cáo - chỉ enable nếu có quyền BaoCaoLog
-            msReport.Enabled = user.BaoCaoLog;
+            msReport.Enabled = true;
 
             // Khai báo - enable cho tất cả user đã đăng nhập
             miKhaiBao.Enabled = true;

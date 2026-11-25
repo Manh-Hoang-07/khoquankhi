@@ -133,7 +133,7 @@ namespace STM_AnNinh
             row.Xoa.Location = new Point(row.Play.Right + 4, row.Play.Top);
             row.Xoa.Anchor = row.Play.Anchor;
             row.Xoa.UseVisualStyleBackColor = true;
-            row.Xoa.Enabled = MainForm.configs.currentUser.CauHinhHeThong;
+            row.Xoa.Enabled = MainForm.configs.currentUser.Has("camera.manage");
             row.Xoa.Click += delegate { XoaCamera(cameraRows.IndexOf(row)); };
             new ToolTip().SetToolTip(row.Xoa, "Xóa camera này");
 
@@ -377,9 +377,9 @@ namespace STM_AnNinh
             {
                 tabControl1.TabPages.RemoveAt(1);
                 // enable/disable [Save] button
-                btnSaveLane.Enabled = MainForm.configs.currentUser.CauHinhHeThong;
-                btnAddCamera.Enabled = MainForm.configs.currentUser.CauHinhHeThong;
-                numIDMayTinh.Value = MainForm.configs.idMayTinh;
+                btnSaveLane.Enabled = MainForm.configs.currentUser.Has("camera.manage");
+                btnAddCamera.Enabled = MainForm.configs.currentUser.Has("camera.manage");
+                StaticPool.SetValue(numIDMayTinh, MainForm.configs.idMayTinh);
 
                 HienThiDanhSachCamera();
 

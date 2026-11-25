@@ -6,6 +6,18 @@ using Pg;
 
 namespace STM_AnNinh
 {
+    public class PermissionRecord
+    {
+        public int Id { get; set; }
+        /// <summary>Dạng &lt;resource&gt;.&lt;action&gt;, vd. employee.update.</summary>
+        public string Code { get; set; }
+        public string Resource { get; set; }
+        public string Action { get; set; }
+        /// <summary>Nhóm chức năng của quyền (common, giamsat, giamsat_server, canhbao...) để mỗi ứng dụng chỉ hiển thị quyền của nó.</summary>
+        public string Module { get; set; }
+        public string Description { get; set; }
+    }
+
     public class RoleRecord
     {
         public int Id { get; set; }
@@ -13,6 +25,8 @@ namespace STM_AnNinh
         public string Name { get; set; }
         public string Description { get; set; }
         public bool IsSystem { get; set; }
+        /// <summary>Nhóm ứng dụng dùng vai trò này (cùng bộ giá trị với quyền: common, giamsat, canhbao...).</summary>
+        public string Module { get; set; }
         /// <summary>Mã quyền của vai trò (tbl_permissions.code).</summary>
         public HashSet<string> Permissions { get; set; } = new HashSet<string>();
     }
@@ -52,14 +66,21 @@ namespace STM_AnNinh
             return db.Query<string>("select code from tbl_permissions order by id");
         }
 
+        /// <summary>Toàn bộ quyền trong tbl_permissions (mỗi dòng = 1 hành động trên 1 chức năng).</summary>
+        public List<PermissionRecord> GetPermissions()
+        {
+            return db.Query<PermissionRecord>(
+                "select id as Id, code as Code, resource as Resource, action as Action, coalesce(module, 'common') as Module, coalesce(description, '') as Description from tbl_permissions order by id");
+        }
+
         #endregion
 
         #region Vai trò
 
-        class RoleRow { public int Id { get; set; } public string Code { get; set; } public string Name { get; set; } public string Description { get; set; } public bool IsSystem { get; set; } public string Perms { get; set; } }
+        class RoleRow { public int Id { get; set; } public string Code { get; set; } public string Name { get; set; } public string Description { get; set; } public bool IsSystem { get; set; } public string Module { get; set; } public string Perms { get; set; } }
 
         const string RoleSelect =
-            "select r.id as Id, r.code as Code, r.name as Name, r.description as Description, r.is_system as IsSystem, " +
+            "select r.id as Id, r.code as Code, r.name as Name, r.description as Description, r.is_system as IsSystem, r.module as Module, " +
             "coalesce((select string_agg(p.code, ',' order by p.code) from tbl_role_permissions rp join tbl_permissions p on p.id = rp.permission_id where rp.role_id = r.id), '') as Perms " +
             "from tbl_roles r ";
 
@@ -67,7 +88,7 @@ namespace STM_AnNinh
         {
             return new RoleRecord
             {
-                Id = r.Id, Code = r.Code, Name = r.Name, Description = r.Description, IsSystem = r.IsSystem,
+                Id = r.Id, Code = r.Code, Name = r.Name, Description = r.Description, IsSystem = r.IsSystem, Module = r.Module,
                 Permissions = SplitCodes(r.Perms)
             };
         }
@@ -90,18 +111,18 @@ namespace STM_AnNinh
         }
 
         /// <summary>Thêm vai trò + quyền (1 câu SQL duy nhất). Trả id mới; lỗi thì ném exception.</summary>
-        public int AddRole(string name, string description, IEnumerable<string> permissions)
+        public int AddRole(string name, string description, IEnumerable<string> permissions, string module = "common")
         {
             string code = "role_" + Guid.NewGuid().ToString("N").Substring(0, 8);
             var prm = new Dictionary<string, object>
             {
-                { "code", code }, { "name", name }, { "desc", description ?? "" }
+                { "code", code }, { "name", name }, { "desc", description ?? "" }, { "module", module ?? "common" }
             };
             var codes = (permissions ?? Enumerable.Empty<string>()).Distinct().ToList();
             string inList = codes.Count == 0 ? "null" : string.Join(",", codes.Select((c, i) => { prm["c" + i] = c; return "@c" + i; }));
             // 1 câu duy nhất (CTE): thêm vai trò kèm quyền, lỗi thì không có gì được ghi
             return db.Scalar<int>(
-                "with r as (insert into tbl_roles (code, name, description) values (@code, @name, @desc) returning id), " +
+                "with r as (insert into tbl_roles (code, name, description, module) values (@code, @name, @desc, @module) returning id), " +
                 "p as (insert into tbl_role_permissions (role_id, permission_id) select r.id, perm.id from r, tbl_permissions perm where perm.code in (" + inList + ")) " +
                 "select id from r", prm);
         }

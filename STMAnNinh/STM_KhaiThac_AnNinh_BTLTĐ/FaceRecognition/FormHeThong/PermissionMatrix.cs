@@ -21,6 +21,8 @@ namespace STM_KhaiThac_AnNinh
         readonly Dictionary<string, string> codeByCell = new Dictionary<string, string>(); // "dòng|hành động" -> mã quyền
         readonly Dictionary<string, DataGridViewCheckBoxCell> cellByCode = new Dictionary<string, DataGridViewCheckBoxCell>();
         bool binding;
+        // quyền của vai trò không thuộc danh sách đang hiển thị (module khác): giữ nguyên khi lưu
+        readonly HashSet<string> hiddenKept = new HashSet<string>();
 
         public PermissionMatrix()
         {
@@ -138,6 +140,10 @@ namespace STM_KhaiThac_AnNinh
                 Rows.Clear();
                 codeByCell.Clear();
                 cellByCode.Clear();
+                hiddenKept.Clear();
+                if (selected != null)
+                    foreach (string c in selected)
+                        if (!all.Any(x => x.Code == c)) hiddenKept.Add(c);
 
                 var actions = all.Select(p => p.Action).Distinct()
                     .OrderBy(a => { int i = Array.IndexOf(ActionOrder, a); return i < 0 ? int.MaxValue : i; })
@@ -218,6 +224,7 @@ namespace STM_KhaiThac_AnNinh
             var set = new HashSet<string>();
             foreach (var kv in cellByCode)
                 if (kv.Value.Value is bool && (bool)kv.Value.Value) set.Add(kv.Key);
+            set.UnionWith(hiddenKept);
             return set;
         }
 

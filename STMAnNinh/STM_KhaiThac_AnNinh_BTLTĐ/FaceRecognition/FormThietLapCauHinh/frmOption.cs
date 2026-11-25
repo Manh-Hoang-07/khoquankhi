@@ -82,25 +82,25 @@ namespace STM_KhaiThac_AnNinh
                 #region thông tin Option
                 // thông tin về thời gian hiện thị ảnh sau khi quẹt thẻ
 
-                numSoBanGhiPhanTrang.Value = MainForm.configs.soBanGhiPhanTrang;
-                numSoKhuonMatPhanTrang.Value = MainForm.configs.soKhuonMatPhanTrang;
+                StaticPool.SetValue(numSoBanGhiPhanTrang, MainForm.configs.soBanGhiPhanTrang);
+                StaticPool.SetValue(numSoKhuonMatPhanTrang, MainForm.configs.soKhuonMatPhanTrang);
 
-                numTGGomNhom.Value = MainForm.configs.tgGomNhom;
+                StaticPool.SetValue(numTGGomNhom, MainForm.configs.tgGomNhom);
                 chkLuuKMKhongCoDacTrung.Checked = MainForm.configs.isLuuKMKhongCoDacTrung;
         
-                numNguongScoreThapNhat.Value = (decimal)MainForm.configs.nguongScoreThapNhat;
-                numNguongScoreCaoNhat.Value = (decimal)MainForm.configs.nguongScoreCaoNhat;
-                trackBar1.Value = MainForm.configs.nguongChonTrackbarDoiChieu;
+                StaticPool.SetValue(numNguongScoreThapNhat, (decimal)MainForm.configs.nguongScoreThapNhat);
+                StaticPool.SetValue(numNguongScoreCaoNhat, (decimal)MainForm.configs.nguongScoreCaoNhat);
+                StaticPool.SetValue(trackBar1, MainForm.configs.nguongChonTrackbarDoiChieu);
                 if(MainForm.configs.nguongChonTrackbarDoiChieu2 > 0)
-                    trackBar2.Value = MainForm.configs.nguongChonTrackbarDoiChieu2;
+                    StaticPool.SetValue(trackBar2, MainForm.configs.nguongChonTrackbarDoiChieu2);
 
-                numDoRongKMNguong2.Value = MainForm.configs.doRongKMNguong2;
+                StaticPool.SetValue(numDoRongKMNguong2, MainForm.configs.doRongKMNguong2);
 
-                numGHKetQuaTrongElasticSearch.Value = MainForm.configs.ghKetQuaTrongElasticSearch;
-                numSoThangLuuDuLieuFaceSearch.Value = MainForm.configs.soThangLuuDuLieuFaceSearch;
+                StaticPool.SetValue(numGHKetQuaTrongElasticSearch, MainForm.configs.ghKetQuaTrongElasticSearch);
+                StaticPool.SetValue(numSoThangLuuDuLieuFaceSearch, MainForm.configs.soThangLuuDuLieuFaceSearch);
                 chkGomNhomDoiChieuGiong.Checked = MainForm.configs.isGomNhomDoiChieuGiong;
                 chkGomNhomDoiChieuKhac.Checked = MainForm.configs.isGomNhomDoiChieuKhac;
-                numScoreGHGomNhomNguoiLa.Value = (decimal)MainForm.configs.diemGHGomNhomDoiChieuKhac;
+                StaticPool.SetValue(numScoreGHGomNhomNguoiLa, (decimal)MainForm.configs.diemGHGomNhomDoiChieuKhac);
                 chkTuoiGioiTinh.Checked = MainForm.configs.isTuoiGioiTinh;
                 chkHienKemAnhDK.Checked = MainForm.configs.isHienKemAnhDangKy;
                 chkDatNguongRiengChoMatRoNet.Checked = MainForm.configs.isDatNguongRiengChoMatRoNet;
@@ -109,7 +109,7 @@ namespace STM_KhaiThac_AnNinh
                 chkFaceKhauTrang.Checked = MainForm.configs.isFaceKhauTrangKinhRau;
                              
                 chkHienMauDoiTuong.Checked = MainForm.configs.isHienMauDoiTuongCanhBao;
-                numTGHienCanhBao.Value = MainForm.configs.thoiGianHienCanhBaoPopup;
+                StaticPool.SetValue(numTGHienCanhBao, MainForm.configs.thoiGianHienCanhBaoPopup);
 
                 #endregion
 
@@ -126,16 +126,16 @@ namespace STM_KhaiThac_AnNinh
                         break;
                 }
 
-                numSoNgayXoaDuLieuTuDong.Value = MainForm.configs.soNgayTuDongXoaDuLieu;
+                StaticPool.SetValue(numSoNgayXoaDuLieuTuDong, MainForm.configs.soNgayTuDongXoaDuLieu);
                 if (MainForm.configs.dungLuongXoaTran <= 0)
                     MainForm.configs.dungLuongXoaTran = 1;
 
-                numDungLuongXoaTran.Value = MainForm.configs.dungLuongXoaTran;
+                StaticPool.SetValue(numDungLuongXoaTran, MainForm.configs.dungLuongXoaTran);
                 chkIO.Checked = MainForm.configs.isIO;
                 chkSMS.Checked = MainForm.configs.isSMS;
                 chkEmail.Checked = MainForm.configs.isEmail;
                 txtAPIFaceIP.Text = MainForm.configs.apiFaceIP;
-                numAPIFacePort.Value = MainForm.configs.apiFacePort;
+                StaticPool.SetValue(numAPIFacePort, MainForm.configs.apiFacePort);
                 txtAPIFaceKey.Text = MainForm.configs.apiFaceKey;
                 txtDuongDanVLC.Text = MainForm.configs.vlcLink;
                 chkMayNoiBoCATP.Checked = MainForm.configs.isMayNoiBoCATP;
@@ -278,13 +278,13 @@ namespace STM_KhaiThac_AnNinh
 
         private void btnDiemMacDinh_Click(object sender, EventArgs e)
         {
-            trackBar1.Value = 8;
+            StaticPool.SetValue(trackBar1, 8);
             lblNguongChinhXac.Text = trackBar1.Value.ToString() + "%";
         }
 
         private void btnDiemMacDinh2_Click(object sender, EventArgs e)
         {
-            trackBar2.Value = 9;
+            StaticPool.SetValue(trackBar2, 9);
             lblNguongChinhXac2.Text = trackBar2.Value.ToString() + "%";
         }
 

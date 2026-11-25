@@ -125,22 +125,22 @@ namespace STM_AnNinh
 
                     cbxFontColor.Text = currentCamera.TextOverlayColor.Name;
                     cbxTextOverlayLocation.SelectedIndex = (int)currentCamera.TextOverlayLocation;
-                    numOverlayFontSize.Value = currentCamera.TextOverlaySize;
+                    StaticPool.SetValue(numOverlayFontSize, currentCamera.TextOverlaySize);
 
-                    numCamID.Value = currentCamera.ID;
-                    numGateID.Value = currentCamera.GateID;
+                    StaticPool.SetValue(numCamID, currentCamera.ID);
+                    StaticPool.SetValue(numGateID, currentCamera.GateID);
                     //numCamID.Value = currentCamera.Chanel;
                     //numGateID.Value = currentCamera.Chanel;
 
-                    numMinBSCao.Value = currentCamera.MinPlateHeight;
-                    numMaxBSCao.Value = currentCamera.MaxPlateHeight;
-                    numMinBSRong.Value = currentCamera.MinPlateWidth;
-                    numMaxBSRong.Value = currentCamera.MaxPlateWidth;
+                    StaticPool.SetValue(numMinBSCao, currentCamera.MinPlateHeight);
+                    StaticPool.SetValue(numMaxBSCao, currentCamera.MaxPlateHeight);
+                    StaticPool.SetValue(numMinBSRong, currentCamera.MinPlateWidth);
+                    StaticPool.SetValue(numMaxBSRong, currentCamera.MaxPlateWidth);
 
-                    numMinKMCao.Value = currentCamera.MinFaceHeight;
-                    numMaxKMCao.Value = currentCamera.MaxFaceHeight;
-                    numMinKMRong.Value = currentCamera.MinFaceWidth;
-                    numMaxKMRong.Value = currentCamera.MaxFaceWidth;
+                    StaticPool.SetValue(numMinKMCao, currentCamera.MinFaceHeight);
+                    StaticPool.SetValue(numMaxKMCao, currentCamera.MaxFaceHeight);
+                    StaticPool.SetValue(numMinKMRong, currentCamera.MinFaceWidth);
+                    StaticPool.SetValue(numMaxKMRong, currentCamera.MaxFaceWidth);
 
                     cbxDisplayRate.SelectedIndex = currentCamera.DisplayRate;
 
@@ -168,8 +168,8 @@ namespace STM_AnNinh
                     //motion seting
                     gbxMotionSetting.Enabled = cbxCaptureMode.SelectedIndex == 1;
                     btnConfigMotion.Enabled = true;
-                    numMotionAlarmLevel.Value = currentCamera.MotionAlarmLevel;
-                    numMotionDetectionInterval.Value = currentCamera.MotionDetectionInterval;
+                    StaticPool.SetValue(numMotionAlarmLevel, currentCamera.MotionAlarmLevel);
+                    StaticPool.SetValue(numMotionDetectionInterval, currentCamera.MotionDetectionInterval);
 
                     if (currentCamera.GPS != "")
                     {                        
@@ -182,7 +182,7 @@ namespace STM_AnNinh
                             radDiemDoiChieuRieng.Checked = false;
                             panelGioiHan.Enabled = false;
 
-                            trackBar1.Value = MainForm.configs.nguongChonTrackbarDoiChieu;
+                            StaticPool.SetValue(trackBar1, MainForm.configs.nguongChonTrackbarDoiChieu);
                             lblNguongChinhXac.Text = trackBar1.Value.ToString() + "%";
                         }
                         else
@@ -190,31 +190,31 @@ namespace STM_AnNinh
                             radDiemDoiChieuMacDinh.Checked = false;
                             radDiemDoiChieuRieng.Checked = true;
                             panelGioiHan.Enabled = true;
-                            trackBar1.Value = hieuUngAI_current.nguongChonTrackbarDoiChieu;
+                            StaticPool.SetValue(trackBar1, hieuUngAI_current.nguongChonTrackbarDoiChieu);
                             lblNguongChinhXac.Text = trackBar1.Value.ToString() + "%";
                         }
 
 
                         chkNDKhuonMat.Checked = hieuUngAI_current.isNDKhuonMat;
                         chkNDBienSo.Checked = hieuUngAI_current.isNDBienSo;
-                        numTGBS.Value = hieuUngAI_current.timerBienSo;
+                        StaticPool.SetValue(numTGBS, hieuUngAI_current.timerBienSo);
 
-                        numIndexCamToanCanh.Value = hieuUngAI_current.indexCamToanCanh;
+                        StaticPool.SetValue(numIndexCamToanCanh, hieuUngAI_current.indexCamToanCanh);
 
-                        numMinNguoiRong.Value = hieuUngAI_current.minNguoiRong;
-                        numMaxNguoiRong.Value = hieuUngAI_current.maxNguoiRong;
+                        StaticPool.SetValue(numMinNguoiRong, hieuUngAI_current.minNguoiRong);
+                        StaticPool.SetValue(numMaxNguoiRong, hieuUngAI_current.maxNguoiRong);
 
                         //numIDDiemXuLy.Value = hieuUngAI_current.maSoDiemGS;
                         //numHuongGiamSat.Value = hieuUngAI_current.maSoHuongGS;
                         //txtViTriCamera.Text = hieuUngAI_current.viTriCamera;
-                        numIDDiemXuLy.Value = currentCamera.Chanel;
-                        numHuongGiamSat.Value = 1;
+                        StaticPool.SetValue(numIDDiemXuLy, currentCamera.Chanel);
+                        StaticPool.SetValue(numHuongGiamSat, 1);
 
                         chkHienLogo.Checked = hieuUngAI_current.isHienLogo;
 
                         chkVungCam.Checked = btnCauHinhVungCam.Visible = hieuUngAI_current.isVungCam;
                         chkDamDong.Checked = btnCauHinhDamDong.Visible = hieuUngAI_current.isDamDong;
-                        numTGKM.Value = hieuUngAI_current.timerKhuonMat;
+                        StaticPool.SetValue(numTGKM, hieuUngAI_current.timerKhuonMat);
                         chkVuKhi.Checked = btnCauHinhVuKhi.Visible = hieuUngAI_current.isVuKhi;
                         chkDanhNhau.Checked = btnCauHinhDanhNhau.Visible = hieuUngAI_current.isDanhNhau;
                         chkRoiViTri.Checked = btnCauHinhRoiViTri.Visible = hieuUngAI_current.isRoiDi;
@@ -236,7 +236,7 @@ namespace STM_AnNinh
                         radDiemDoiChieuRieng.Checked = false;
                         panelGioiHan.Enabled = false;
 
-                        trackBar1.Value = MainForm.configs.nguongChonTrackbarDoiChieu;
+                        StaticPool.SetValue(trackBar1, MainForm.configs.nguongChonTrackbarDoiChieu);
                         lblNguongChinhXac.Text = trackBar1.Value.ToString() + "%";
                         double tempNguongChinhXac = (trackBar1.Value * MainForm.configs.ptdt_a + MainForm.configs.ptdt_b) * 0.01;
                         lblScoreQuydoi.Text = StaticPool.language != "en-US" ? "[Score quy đổi: " : "[Score: "+ tempNguongChinhXac.ToString() + "] ";
@@ -341,7 +341,7 @@ namespace STM_AnNinh
                 else
                 {
                     panelCAMTC.Visible = false;
-                    numIndexCamToanCanh.Value = -1;
+                    StaticPool.SetValue(numIndexCamToanCanh, -1);
                 }
 
                 DonCacPanelChucNangAI();
@@ -779,7 +779,7 @@ namespace STM_AnNinh
 
         private void btnDiemMacDinh_Click(object sender, EventArgs e)
         {
-            trackBar1.Value = 55;
+            StaticPool.SetValue(trackBar1, 55);
             lblNguongChinhXac.Text = trackBar1.Value.ToString() + "%";
             double tempNguongChinhXac = (trackBar1.Value * MainForm.configs.ptdt_a + MainForm.configs.ptdt_b) * 0.01;
             lblScoreQuydoi.Text = "[Score: " + tempNguongChinhXac.ToString() + " ] ";
