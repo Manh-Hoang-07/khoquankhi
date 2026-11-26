@@ -1,17 +1,60 @@
 ﻿using System;
-using System.Collections.Generic;
-using System.Text;
-using System.Net;
-using System.IO;
-using System.Windows.Forms;
 using System.Diagnostics;
 using System.Drawing;
-using System.Runtime.InteropServices;
+using System.IO;
+using System.Text;
+using System.Windows.Forms;
 
 namespace STM_AnNinh
 {
     public static class StaticPool
     {
+        #region Fields
+
+        // ngôn ngữ giao diện
+        public static string language = "en-US";
+
+        // thông tin đăng ký / bản quyền
+        public static string userCode = "";
+        public static string activationKey = "";
+        public static string productKey = "";
+        public static string demoCode = "";
+        public static bool isDemo = false;
+        public static bool isMaster = false;
+        public static bool isUSBKey = false;
+
+        // trạng thái chạy của chương trình
+        public static bool enableDebug = false;
+        public static bool isRestartAppByError = false;
+        public static bool prepareToRestartOrShutdown = false;
+
+        // các chức năng AI được bật
+        public static bool isCoKhuonMat = false;
+        public static bool isCoBienSo = true;
+        public static bool isCoDamDong = false;
+        public static bool isCoVungCam = false;
+        public static bool isCoVuKhi = false;
+        public static bool isCoNga = false;
+        public static bool isCoKhoiChay = true;
+        public static bool isCoCamChe = false;
+        public static bool isCoDanhNhau = false;
+        public static bool isCoNguoiRoiViTri = false;
+
+        public static bool allowCamToanCanh = true;
+        public static bool showAbout = true;
+
+        // thông tin hệ thống hiển thị
+        public static string SystemName = "CMS-AIS_ANPR";
+        public static string SystemDescription = "CMS-AIS_ANPR Software";
+        public static string copyright = "Copyright © Silver Sea Software 2010 - 2025";
+        public static string buildDate = "Buid Date: 17/11/2025";
+        public static string Information = "Thông báo";
+        public static string License = "";
+
+        #endregion
+
+        #region Control helpers
+
         // Gán giá trị cho ô số / thanh trượt, tự kẹp vào khoảng Minimum..Maximum. Dữ liệu cấu hình trống hoặc cũ có thể
         // nằm ngoài khoảng, gán thẳng sẽ ném ArgumentOutOfRangeException làm form không mở được.
         public static void SetValue(NumericUpDown control, decimal value)
@@ -23,6 +66,10 @@ namespace STM_AnNinh
         {
             control.Value = Math.Max(control.Minimum, Math.Min(control.Maximum, value));
         }
+
+        #endregion
+
+        #region Xem ảnh (zoom)
 
         /// <summary>
         /// Mở trang zoom ảnh (XemAnh.html) cho đúng ảnh của form gọi. Trước đây mọi form ghi chung 1 file XemAnh.jpg lúc mở form,
@@ -68,42 +115,10 @@ namespace STM_AnNinh
             }
         }
 
-        //public static string language = "vi";
-        public static string language = "en-US";
-        public static string userCode = "";
-        public static string activationKey = "";
-        public static string productKey = "";
-        public static bool isDemo = false;
-        public static bool isMaster = false;
-        public static string demoCode = "";
-        public static bool isUSBKey = false;
+        #endregion
 
-        public static bool enableDebug = false;
-        public static bool isRestartAppByError = false;
-        public static bool prepareToRestartOrShutdown = false;
+        #region Kill process
 
-        public static bool isCoKhuonMat = false;
-        public static bool isCoBienSo = true;
-        public static bool isCoDamDong = false;
-        public static bool isCoVungCam = false;
-        public static bool isCoVuKhi = false;
-        public static bool isCoNga = false;
-        public static bool isCoKhoiChay = true;
-        public static bool isCoCamChe = false;
-        public static bool isCoDanhNhau = false;
-        public static bool isCoNguoiRoiViTri = false;
-
-        public static bool allowCamToanCanh = true;
-        public static bool showAbout = true;
-
-        public static string SystemName = "CMS-AIS_ANPR";
-        public static string SystemDescription = "CMS-AIS_ANPR Software";
-        public static string copyright = "Copyright © Silver Sea Software 2010 - 2025";
-        public static string buildDate = "Buid Date: 17/11/2025";
-        public static string Information = "Thông báo";
-        public static string License = "";
-
-        #region kill process
         public static void KillProcess(string processName)
         {
             try
@@ -122,18 +137,22 @@ namespace STM_AnNinh
                 SaveToLogFile(ex.ToString());
             }
         }
+
         #endregion
 
-        //Save event
-        public static void SaveToLogFile(string logEvent)
+        #region Log file
+
+        // Ghi log ra file logs\<tiền tố>_yyyyMMdd.txt cạnh file chạy; lỗi khi ghi log bị bỏ qua
+        private static void GhiLog(string tienToFile, string logEvent)
         {
             try
             {
                 string pathFile = Path.GetDirectoryName(Application.ExecutablePath);
-                pathFile += @"\logs\LogFile_" + DateTime.Now.ToString("yyyyMMdd") + ".txt";
+                pathFile += @"\logs\" + tienToFile + "_" + DateTime.Now.ToString("yyyyMMdd") + ".txt";
 
+                // append (true): không ghi đè nội dung cũ trong file
                 using (StreamWriter writer = new StreamWriter(pathFile, true))
-                { //false means: textfile is overwritten
+                {
                     writer.WriteLine();
                     writer.Write("Date: " + DateTime.Now.ToString("dd/MM/yyyy") + " - " + "Time: " + DateTime.Now.ToString("HH:mm:ss") + " - " + "Message: " + logEvent);
                     writer.WriteLine();
@@ -141,29 +160,22 @@ namespace STM_AnNinh
             }
             catch
             {
-
             }
+        }
+
+        public static void SaveToLogFile(string logEvent)
+        {
+            GhiLog("LogFile", logEvent);
         }
 
         public static void SaveToLogFile_AppUnhandle(string logEvent)
         {
-            try
-            {
-                string pathFile = Path.GetDirectoryName(Application.ExecutablePath);
-                pathFile += @"\logs\AppUnhandle_" + DateTime.Now.ToString("yyyyMMdd") + ".txt";
-
-                using (StreamWriter writer = new StreamWriter(pathFile, true))
-                { //false means: textfile is overwritten
-                    writer.WriteLine();
-                    writer.Write("Date: " + DateTime.Now.ToString("dd/MM/yyyy") + " - " + "Time: " + DateTime.Now.ToString("HH:mm:ss") + " - " + "Message: " + logEvent);
-                    writer.WriteLine();
-                }
-            }
-            catch
-            {
-
-            }
+            GhiLog("AppUnhandle", logEvent);
         }
+
+        #endregion
+
+        #region License
 
         public static void LoadLicense()
         {
@@ -179,33 +191,32 @@ namespace STM_AnNinh
                         License = strings[1];
                     }
                 }
-
             }
             catch
             {
             }
         }
 
+        #endregion
+
+        #region Màu giao diện
+
         public struct SilverSeaColors
         {
             public static Color Color_MainFormBackground = Color.FromArgb(51, 53, 71);
             public static Color Color_MainFormBackground2 = Color.FromArgb(70, 70, 70);
-            //25, 31, 65 //31,31,31
-            //public static Color Color_PanelTop = Color.FromArgb(25, 31, 65
             public static Color Color_PanelTop = Color.FromArgb(0, 80, 160);
             public static Color Color_PanelLeft = Color.FromArgb(51, 51, 51);
 
-
-
             public static Color Color_LeftMenuButton = Color.FromArgb(50, 79, 159);
             public static Color Color_LeftSubMenuButton = Color.FromArgb(253, 138, 114);
-
 
             public static Color Color_MenuActive = Color.FromArgb(24, 161, 251);
             public static Color Color_SubMenuActive = Color.FromArgb(24, 161, 251);
 
             public static Color Color_FontMenuActive = Color.FromArgb(249, 88, 155);
-
         }
+
+        #endregion
     }
 }

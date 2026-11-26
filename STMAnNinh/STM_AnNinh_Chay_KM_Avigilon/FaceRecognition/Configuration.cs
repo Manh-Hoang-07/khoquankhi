@@ -1,44 +1,29 @@
-﻿using Newtonsoft.Json;
-
-using Pg;
-using Dapper;
-using SilverSea.Registration;
-using SilverSea.Untilities;
-using SilverSea.Video.Tools;
-using SilverSea.IODevice;
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Data;
+using System.Diagnostics;
 using System.Drawing;
 using System.Drawing.Imaging;
-using System.Globalization;
 using System.IO;
 using System.Linq;
 using System.Net;
 using System.Reflection;
+using System.Security.Cryptography;
+using System.ServiceProcess;
 using System.Text;
+using System.Text.RegularExpressions;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 using System.Xml;
-using SilverSea.AccessControl;
-using System.Security.Cryptography;
-using System.Diagnostics;
-using Serilog;
-using Nest;
-using System.Text.RegularExpressions;
 using AForge.Vision.Motion;
-using System.ServiceProcess;
-using CefSharp.DevTools.BackgroundService;
-using AForge.Imaging.Filters;
-using Microsoft.VisualBasic.ApplicationServices;
-using System.Runtime.InteropServices;
-using static System.Windows.Forms.VisualStyles.VisualStyleElement.StartPanel;
-using OfficeOpenXml.FormulaParsing.Excel.Functions.Database;
-using OfficeOpenXml.FormulaParsing.LexicalAnalysis;
-using System.Collections;
-using System.Threading;
-//using Microsoft.Web.Administration;
-//using System.Windows.Media.Media3D;
+using Nest;
+using Newtonsoft.Json;
+using Pg;
+using Serilog;
+using SilverSea.IODevice;
+using SilverSea.Registration;
+using SilverSea.Untilities;
+using SilverSea.Video.Tools;
 
 namespace STM_AnNinh
 {
@@ -108,8 +93,6 @@ namespace STM_AnNinh
         public bool isKhoiDongLaiPMLuc0Gio = true;
 
         public int timerNDKM = 0;
-        //public JsonLuaChonCamera jsonLuaChonCamera = new JsonLuaChonCamera();
-        //public JsonLuaChonIODevice jsonLuaChonIODevice = new JsonLuaChonIODevice();
 
 
         public int CheDoXoaDuLieu = 0;//0 la khong xoa, 1 la xoa theo thoi gian, 2 la xoa tran dung luong
@@ -226,7 +209,6 @@ namespace STM_AnNinh
         public List<JsonLichMoCua> listLichThu7 = new List<JsonLichMoCua>();
         public List<JsonLichMoCua> listLichCN = new List<JsonLichMoCua>();
 
-        //public MqttClient_Subscriber mqtt_Subscriber = new MqttClient_Subscriber();
         public ThongTinObjectKhongHienThi thongTinObjectKhongHienThi = new ThongTinObjectKhongHienThi();
 
         public DateTime thoigianStartPhanMem = DateTime.Now;
@@ -285,9 +267,28 @@ namespace STM_AnNinh
         //phuong trinh duong thang ap dung cho thanh truong phan tram chinh xac
         //y = ax+b
         //thanh truot 50-100 tuong ung nguong 45-90
-        //public double ptdt_a = (double)(MainForm.configs.nguongScoreCaoNhat * 100 - MainForm.configs.nguongScoreThapNhat * 100) / (100 - 50);
         public double ptdt_a = 0;
         public double ptdt_b = 0;
+
+        // ElasticSearch service
+        private readonly string Elasticsearch_serviceName = "elasticsearch-service-x64";
+        private readonly int Elasticsearch_serviceTimeOut = 5000;
+
+        // các AI được bật theo cấu hình camera
+        public bool isCoKM = false;
+        public bool isCoBS = false;
+        public bool isCoDD = false;
+
+        // Server giám sát: quyền, vai trò, người dùng dùng chung + giám sát + chỉ có ở server (thiết lập camera)
+        public static readonly string[] AppModules = { "common", "giamsat", "giamsat_server" };
+        // module gán cho vai trò tạo mới trong ứng dụng này
+        const string OwnModule = "giamsat";
+
+        // nhóm người dùng / người dùng
+        public int nextNhomUserID = 0;
+        public int nextUserID = 0;
+        // Current User
+        public User currentUser = null;
 
         // logger
         public static ILogger logger = new LoggerConfiguration()
@@ -337,10 +338,6 @@ namespace STM_AnNinh
             }
             else
             {
-                //var node = new Uri("http://127.0.0.1:9200");
-                //var node = new Uri("http://192.168.100.23:9200");
-                //var node = new Uri(uriES);
-                //var settings = new ConnectionSettings(node);
                 var settings = new ConnectionSettings(new Uri(uriES))
                     .BasicAuthentication(userES, passES);
 
@@ -425,18 +422,6 @@ namespace STM_AnNinh
         public DateTime GetDateTimeFromServer()
         {
             DateTime dateTime = DateTime.Now;
-            //try
-            //{
-            //    DataTable dt = MainForm.configs.GetTable("SELECT GETDATE() AS CurrentDateTime");
-            //    if (dt != null && dt.Rows.Count == 1)
-            //    {
-            //        dateTime = Convert.ToDateTime(dt.Rows[0]["CurrentDateTime"].ToString());
-            //    }
-            //}
-            //catch
-            //{
-            //    return dateTime;
-            //}
             return dateTime;
         }
 
@@ -461,10 +446,7 @@ namespace STM_AnNinh
         #endregion
         #endregion
 
-        #region ElasticSearch 
-
-        private readonly string Elasticsearch_serviceName = "elasticsearch-service-x64";
-        private readonly int Elasticsearch_serviceTimeOut = 5000;
+        #region ElasticSearch
 
         public async Task Start_Elasticsearch_service_asynAsync()
         {
@@ -512,7 +494,6 @@ namespace STM_AnNinh
                 }
                 catch (Exception ex)
                 {
-                    //MessageBox.Show("Error while start service ["+ serviceName + "]"+ ex.ToString(), "Message", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                     logger.Error("Error while start service [" + serviceName + "]" + ex.ToString());
                 }
             };
@@ -541,7 +522,6 @@ namespace STM_AnNinh
             }
             catch (Exception ex)
             {
-                //MessageBox.Show("Error while start service ["+ serviceName + "]"+ ex.ToString(), "Message", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 logger.Error("Error while start service [" + serviceName + "]" + ex.ToString());
             }
         }
@@ -631,7 +611,6 @@ namespace STM_AnNinh
             }
             catch (Exception ex)
             {
-                //MessageBox.Show("Error while get status service [" + serviceName + "]" + ex.ToString(), "Message", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 logger.Error("Error while get status service [" + serviceName + "]" + ex.ToString());
             }
 
@@ -648,22 +627,15 @@ namespace STM_AnNinh
             {
                 if (bmp != null)
                 {
-                    //MessageBox.Show(path);
                     bmp.Save(path, ImageFormat.Jpeg);
 
-                    //// thay vì việc lưu ảnh trực tiếp và ổ đĩa mạng
-                    //// thì lưu tạm vào ổ local sau đó copy vào ổ đĩa mạng
-                    //string tmp = Application.StartupPath + path.Substring(path.LastIndexOf("\\"));
-                    //bmp.Save(tmp, ImageFormat.Jpeg);
 
-                    //File.Move(tmp, path);
 
                     return true;
                 }
             }
             catch (Exception ex)
             {
-                //MessageBox.Show(ex.ToString());
                 logger.Error(ex.ToString());
             }
             return false;
@@ -675,7 +647,6 @@ namespace STM_AnNinh
         {
             try
             {
-                //string imageFolder_save = @"D:\" + imageFolder;
                 string imageFolder_save = imageFolder;
 
                 // thư mục gốc chưa có thì tự tạo (CreateDirectory tạo cả các cấp cha); nếu không, hàm trả "" và
@@ -697,7 +668,6 @@ namespace STM_AnNinh
             }
             catch (Exception ex)
             {
-                //MessageBox.Show(ex.ToString());
                 logger.Error(ex.ToString());
             }
 
@@ -707,7 +677,6 @@ namespace STM_AnNinh
         {
             try
             {
-                //string imageFolder_save = @"D:\" + imageFolder;
                 string imageFolder_save = imageFolder;
 
 
@@ -727,7 +696,6 @@ namespace STM_AnNinh
             }
             catch (Exception ex)
             {
-                //MessageBox.Show(ex.ToString());
                 logger.Error(ex.ToString());
             }
 
@@ -803,22 +771,11 @@ namespace STM_AnNinh
                 StaticPool.copyright = "Copyright © Mobifone Global - 2023";
                 StaticPool.buildDate = "Buid Date: 19/04/2023";
             }
-            else
-            {
-                //StaticPool.SystemName = "STM AI AN NINH BIỂN BẠC";
-                //StaticPool.SystemDescription = "PHẦN MỀM NHẬN DẠNG AI AN NINH";
-                //StaticPool.copyright = "Copyright © Silver Sea Software 2010 - 2023";
-                //StaticPool.buildDate = "Buid Date: 19/04/2023";
-            }
         }
 
         #region Camera config
         // Cấu hình camera / thiết bị IO lưu trong PostgreSQL (tbl_cameras, tbl_io_devices) theo từng máy (idMayTinh).
         // idMayTinh lưu cục bộ: configFile\machine.config. File lane.config cũ chỉ còn dùng để import một lần.
-        public bool isCoKM = false;
-        public bool isCoBS = false;
-        public bool isCoDD = false;
-
         private string configDirectory
         {
             get { return Path.GetDirectoryName(laneConfigFile); }
@@ -970,18 +927,8 @@ namespace STM_AnNinh
                     timerNDKM = Convert.ToInt32(xmlIn.GetAttribute("timerNDKM"));
                     if (timerNDKM == 0)
                         timerNDKM = 300;
-                    //string jsonString = xmlIn.GetAttribute("jsonLuaChonCamera");
-                    //if (jsonString != "")
-                    //    jsonLuaChonCamera = JsonConvert.DeserializeObject<JsonLuaChonCamera>(jsonString);
-                    //else
-                    //    jsonLuaChonCamera = new JsonLuaChonCamera();
 
 
-                    //jsonString = xmlIn.GetAttribute("jsonLuaChonIODevice");
-                    //if (jsonString != "")
-                    //    jsonLuaChonIODevice = JsonConvert.DeserializeObject<JsonLuaChonIODevice>(jsonString);
-                    //else
-                    //    jsonLuaChonIODevice = new JsonLuaChonIODevice();
 
                     // Tuy chon canh bao
                     hienThiPopup = Convert.ToBoolean(xmlIn.GetAttribute("hienThiPopup"));
@@ -1074,7 +1021,6 @@ namespace STM_AnNinh
                 // catch any exceptions
                 catch (Exception ex)
                 {
-                    //MessageBox.Show("Error while reading config file: " + ex.ToString());
                     logger.Error(ex.ToString());
                     Application.Restart();
                 }
@@ -1119,8 +1065,6 @@ namespace STM_AnNinh
                 xmlOut.WriteAttributeString("isLockMaxMinProgram", isLockMaxMinProgram.ToString());
                 xmlOut.WriteAttributeString("isKhoiDongLaiPMLuc0Gio", isKhoiDongLaiPMLuc0Gio.ToString());
                 xmlOut.WriteAttributeString("timerNDKM", timerNDKM.ToString());
-                //xmlOut.WriteAttributeString("jsonLuaChonCamera", JsonConvert.SerializeObject(jsonLuaChonCamera, Newtonsoft.Json.Formatting.Indented));
-                //xmlOut.WriteAttributeString("jsonLuaChonIODevice", JsonConvert.SerializeObject(jsonLuaChonIODevice, Newtonsoft.Json.Formatting.Indented));
 
                 // Tuy chon canh bao
                 xmlOut.WriteAttributeString("hienThiPopup", hienThiPopup.ToString());
@@ -1238,8 +1182,6 @@ namespace STM_AnNinh
                     isKhoaAdamKhiKhongCoSuKien = Convert.ToBoolean(dtr["is_lock_adam_when_no_event"].ToString());
                     isLuuFileAnhTruocKhiNhanDang = Convert.ToBoolean(dtr["is_save_image_before_recognition"].ToString());
 
-                    //string result_XaBon = JsonConvert.SerializeObject(nguongConfidenceEmotion, Newtonsoft.Json.Formatting.Indented);
-                    //MessageBox.Show(result_XaBon);
                     string gioiHanEmotion = dtr["emotion_confidence_threshold_json"].ToString();
                     if (gioiHanEmotion != "")
                         nguongConfidenceEmotion = JsonConvert.DeserializeObject<NguongConfidenceEmotion>(gioiHanEmotion);
@@ -1564,11 +1506,6 @@ namespace STM_AnNinh
                         xmlIn.Read();
 
                     ////giai ma username va password cua Database
-                    //string key = CryptorEngine.key;
-                    //CryptorEngine.key = "@#$Le Hong Thai$#@";
-                    //databaseUserName = CryptorEngine.Decrypt(databaseUserName, true);
-                    //databasePassword = CryptorEngine.Decrypt(databasePassword, true);
-                    //CryptorEngine.key = key;
 
                     // check for enable MARS node
                     if (xmlIn.Name != "IPMayChu")
@@ -1646,7 +1583,6 @@ namespace STM_AnNinh
                 // catch any exceptions
                 catch (Exception ex)
                 {
-                    //MessageBox.Show("Error while reading database config file: " + ex.ToString());
                     logger.Error(ex.ToString());
                     Application.Restart();
                 }
@@ -1736,11 +1672,6 @@ namespace STM_AnNinh
         // NhomUser = Vai trò (tbl_roles). Quyền là mã thật trong tbl_permissions (vd. "employee.view");
         // quyền đi theo vai trò, không lưu riêng từng người dùng.
 
-        // Server giám sát: quyền, vai trò, người dùng dùng chung + giám sát + chỉ có ở server (thiết lập camera)
-        public static readonly string[] AppModules = { "common", "giamsat", "giamsat_server" };
-        // module gán cho vai trò tạo mới trong ứng dụng này
-        const string OwnModule = "giamsat";
-
         /// <summary>Toàn bộ quyền khai báo trong DB thuộc module của ứng dụng (dùng dựng form phân quyền).</summary>
         public List<PermissionRecord> GetAllPermissions()
         {
@@ -1764,7 +1695,6 @@ namespace STM_AnNinh
 
         #region nhom user
 
-        public int nextNhomUserID = 0;
         public void LoadNhomUsers()
         {
             nhomUsers.Clear();
@@ -1911,11 +1841,7 @@ namespace STM_AnNinh
         #endregion
 
         #region user
-        // Current User
-        public User currentUser = null;
-
         // Load Users
-        public int nextUserID = 0;
         public void LoadUsers()
         {
             LoadNhomUsers();
@@ -2148,7 +2074,6 @@ namespace STM_AnNinh
                                 if (jsonAnhXeThang.anhChinh)
                                 {
                                     nhanVien.FileAnhKhuonMatChinh = jsonAnhXeThang.fileAnh;
-                                    //break;
                                 }
                             }
                         }
@@ -2207,7 +2132,6 @@ namespace STM_AnNinh
             catch (Exception ex)
             {
                 MessageBox.Show(ex.ToString());
-                //logger.Error(ex.ToString());
             }
         }
 
@@ -2259,7 +2183,6 @@ namespace STM_AnNinh
             {
                 Stopwatch st = new Stopwatch();
                 st.Start();
-                //string diaChi = "http://" + Configuration.IPMayChu + ":5500/api/";
                 string diaChi = "http://" + apiFaceIP + ":" + apiFacePort.ToString();
                 var client = new RestSharp.RestClient(diaChi);
 
@@ -2281,7 +2204,6 @@ namespace STM_AnNinh
 
                 if (response.StatusCode == System.Net.HttpStatusCode.OK && response.Content.Trim('"') == "ok")
                 {
-                    //MessageBox.Show(response.Content);
                     st.Stop();
                     logger.Information("ThemDuLieuDoiTuongVaoElastic " + st.ElapsedMilliseconds.ToString());
                     return true;
@@ -2305,7 +2227,6 @@ namespace STM_AnNinh
         {
             try
             {
-                //string diaChi = "http://" + Configuration.IPMayChu + ":5500/api/";
                 string diaChi = "http://" + apiFaceIP + ":" + apiFacePort.ToString();         
                 var client = new RestSharp.RestClient(diaChi);
 
@@ -2317,7 +2238,6 @@ namespace STM_AnNinh
                 };
 
                 ObjectRequestRegAIFace ttRequet = new ObjectRequestRegAIFace();
-                //ttRequet.reg_img_path = fileanh;
                 ttRequet.face_id = iddoituong;
                 ttRequet.face_name = "";
                 ttRequet.reg_mode = 2;
@@ -2348,7 +2268,6 @@ namespace STM_AnNinh
         {
             try
             {
-                //string diaChi = "http://" + Configuration.IPMayChu + ":5500/api/";
                 string diaChi = "http://" + apiFaceIP + ":" + apiFacePort.ToString();
                 var client = new RestSharp.RestClient(diaChi);
 
@@ -2360,9 +2279,6 @@ namespace STM_AnNinh
                 };
 
                 ObjectRequestRegAIFace ttRequet = new ObjectRequestRegAIFace();
-                //ttRequet.reg_img_path = fileanh;
-                //ttRequet.face_id = iddoituong;
-                //ttRequet.face_name = "";
                 ttRequet.reg_mode = 3;
 
                 request.AddJsonBody(ttRequet);
@@ -2754,7 +2670,6 @@ namespace STM_AnNinh
             }
             catch (Exception ex)
             {
-                //MessageBox.Show("Error while loading and diplay table User: " + ex.Message, "Message", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 logger.Error("Error while loading and diplay table User: " + ex.Message);
             }
         }
@@ -2953,7 +2868,6 @@ namespace STM_AnNinh
             }
             catch (Exception ex)
             {
-                //MessageBox.Show("Error while loading and diplay table User: " + ex.Message, "Message", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 logger.Error("Error while loading and diplay table User: " + ex.Message);
                 return false;
             }
@@ -3039,49 +2953,42 @@ namespace STM_AnNinh
                         {
                             #region lịch Active
                             #region lịch thứ 2
-                            //string thu2SQL = dtr["monday_schedule"].ToString();
                             if (thu2SQL != "" && thu2SQL.Contains("[") && thu2SQL.Contains("]"))
                             {
                                 listLichThu2 = JsonConvert.DeserializeObject<List<JsonLichMoCua>>(thu2SQL);
                             }
                             #endregion
                             #region lịch thứ 3
-                            //string thu3SQL = dtr["tuesday_schedule"].ToString();
                             if (thu3SQL != "" && thu3SQL.Contains("[") && thu3SQL.Contains("]"))
                             {
                                 listLichThu3 = JsonConvert.DeserializeObject<List<JsonLichMoCua>>(thu3SQL);
                             }
                             #endregion
                             #region lịch thứ 4
-                            //string thu4SQL = dtr["wednesday_schedule"].ToString();
                             if (thu4SQL != "" && thu4SQL.Contains("[") && thu4SQL.Contains("]"))
                             {
                                 listLichThu4 = JsonConvert.DeserializeObject<List<JsonLichMoCua>>(thu4SQL);
                             }
                             #endregion
                             #region lịch thứ 5
-                            //string thu5SQL = dtr["thursday_schedule"].ToString();
                             if (thu5SQL != "" && thu5SQL.Contains("[") && thu5SQL.Contains("]"))
                             {
                                 listLichThu5 = JsonConvert.DeserializeObject<List<JsonLichMoCua>>(thu5SQL);
                             }
                             #endregion
                             #region lịch thứ 6
-                            //string thu6SQL = dtr["friday_schedule"].ToString();
                             if (thu6SQL != "" && thu6SQL.Contains("[") && thu6SQL.Contains("]"))
                             {
                                 listLichThu6 = JsonConvert.DeserializeObject<List<JsonLichMoCua>>(thu6SQL);
                             }
                             #endregion
                             #region lịch thứ 7
-                            //string thu7SQL = dtr["saturday_schedule"].ToString();
                             if (thu7SQL != "" && thu7SQL.Contains("[") && thu7SQL.Contains("]"))
                             {
                                 listLichThu7 = JsonConvert.DeserializeObject<List<JsonLichMoCua>>(thu7SQL);
                             }
                             #endregion
                             #region lịch chủ nhật
-                            //string chuNhatSQL = dtr["sunday_schedule"].ToString();
                             if (chuNhatSQL != "" && chuNhatSQL.Contains("[") && chuNhatSQL.Contains("]"))
                             {
                                 listLichCN = JsonConvert.DeserializeObject<List<JsonLichMoCua>>(chuNhatSQL);
@@ -3096,7 +3003,6 @@ namespace STM_AnNinh
             }
             catch (Exception ex)
             {
-                //MessageBox.Show(ex.ToString());
                 logger.Error(ex.ToString());
             }
         }
@@ -3264,34 +3170,17 @@ namespace STM_AnNinh
             try
             {
                 Configuration.logger.Information(imgURL);
-                //MessageBox.Show(imgURL + " " + ipMayXuLy + "=" + IPMayChu);
                 if (ipMayXuLy == IPMayChu)
                 {
                     string path = imgURL;
                     string path2 = path;
-                    //Bitmap bmp = null;
-                    //path = "D:\DuLieuAnhKM\2022_Thang_07\13_07_2022\Cam5\214441_889_Cam5BBAI.jpg0.jpg";
-                    //path = "D:\DuLieuAnh\2022_Thang_07\13_07_2022\Cam5\214441_889_Cam5BBAI.jpg0.jpg";
                     if (ipMayXuLy != "" && ipMayXuLy != "127.0.0.1")
                     {
-                        //string path1 = path.Substring(13);
                         path2 = path.Substring(13);
 
-                        //if (char.IsDigit(path1[0]) || path.Contains("BienSoVideo"))
-                        //    path2 = path1;
 
 
-                        //string path2 = path.Replace("\\DuLieuAnh\\", ":85/");
                         path2 = "http://" + ipMayXuLy + ":85/" + path2;
-                        //MessageBox.Show(path2);
-                        //pic.LoadAsync(path2);
-                        //MessageBox.Show(path2);
-                        //if (isHienAnhAsyn)
-                        //{
-                        //    pic.LoadAsync(path2);
-                        //}
-                        //else
-                        //{
                         Configuration.logger.Information(path2);
                         pic.Load(path2);
                     }
@@ -3319,41 +3208,10 @@ namespace STM_AnNinh
         }
 
 
-        //public void hienAnh(string path, PictureBox pic, string ipMayXuLy = "127.0.0.1")
-        //{
-        //    try
-        //    {
-        //        if (path != "")
-        //        {
-        //            pic.Load(path);
-        //            ////Bitmap bmp = null;
-        //            ////path = "D:\DuLieuAnhKM\2022_Thang_07\13_07_2022\Cam5\214441_889_Cam5BBAI.jpg0.jpg";
-        //            ////path = "D:\DuLieuAnh\2022_Thang_07\13_07_2022\Cam5\214441_889_Cam5BBAI.jpg0.jpg";
 
-        //            //string path1 = path.Substring(13);
-        //            //string path2 = path.Substring(15);
 
-        //            //if (char.IsDigit(path1[0]))
-        //            //    path2 = path1;
 
-        //            ////string path2 = path.Replace("\\DuLieuAnh\\", ":85/");
-        //            //path2 = "http://" + ipMayXuLy + ":85/" + path2;
-        //            ////pic.LoadAsync(path2);
-        //            ////MessageBox.Show(path2);
-        //            //pic.Load(path2);
-        //            ////MessageBox.Show(path2);
-        //            ////bmp = DownloadImage(path2, "", "");
 
-        //            ////SetImagePictureBox(pic, bmp);
-        //        }
-        //        else
-        //            SetImagePictureBox(pic, null);
-        //    }
-        //    catch (Exception ex)
-        //    {
-        //        logger.Error(ex.ToString());
-        //    }
-        //}
         public Bitmap taiAnh(string path, string ipMayXuLy = "127.0.0.1")
         {
             try
@@ -3362,25 +3220,14 @@ namespace STM_AnNinh
                 if (path != "")
                 {
 
-                    //path = "D:\DuLieuAnhKM\2022_Thang_07\13_07_2022\Cam5\214441_889_Cam5BBAI.jpg0.jpg";
-                    //path = "D:\DuLieuAnh\2022_Thang_07\13_07_2022\Cam5\214441_889_Cam5BBAI.jpg0.jpg";
 
                     string path2 = path.Substring(13);//mac dinh thu muc la DuLieuAnh
-                    //string path2 = path.Substring(15);
 
-                    //if (char.IsDigit(path1[0]))
-                    //    path2 = path1;
 
-                    //string path2 = path.Replace("\\DuLieuAnh\\", ":85/");
                     path2 = "http://" + ipMayXuLy + ":85/" + path2;
-                    //pic.LoadAsync(path2);
-                    //MessageBox.Show(path2);
-                    //pic.Load(path2);
-                    //MessageBox.Show(path2);
                     Configuration.logger.Information(path2);
                     bmp = DownloadImage(path2, "", "");
 
-                    //SetImagePictureBox(pic, bmp);
                 }
                 return bmp;
             }
@@ -3398,18 +3245,11 @@ namespace STM_AnNinh
                 {
                     if (!File.Exists(path))
                     {
-                        //D:\DuLieuAnh\2023_Thang_03\13_03_2023\Cam4\044053_000_Cam4_50_1BBAIBS1.jpg
                         string url = path;
-                        //string path1 = url.Substring(13);
                         string path2 = url.Substring(13);
 
-                        //if (char.IsDigit(path1[0]))
-                        //    path2 = path1;
 
-                        //string path2 = path.Replace("\\DuLieuAnh\\", ":85/");
                         path2 = "http://" + ipMayXuLy + ":85/" + path2;
-                        //Configuration.logger.Information(path2);
-                        //Configuration.logger.Information(path);
 
                         WebRequest req = WebRequest.Create(path2);
                         req.Credentials = new System.Net.NetworkCredential("", "");
@@ -3425,8 +3265,6 @@ namespace STM_AnNinh
                 catch (Exception ex)
                 {
                     Configuration.logger.Error(ex.ToString());
-                    //MessageBox.Show(ex.ToString());
-                    //logger.Error(ex.ToString());
                 }
             };
             Task task = new Task(myaction);
@@ -3443,15 +3281,6 @@ namespace STM_AnNinh
                 if (path != "" && System.IO.File.Exists(path))
                 {
                     dacDiemKM = File.ReadAllBytes(path);
-                    ////D:\DuLieuAnh\2018_Thang_02\27_02_2018\115829_996_Oto_LanSPM.Lane.jpg
-                    //string path2 = path.Substring(3);
-                    //int index = path2.IndexOf(@"\");
-                    //path = path2.Substring(index + 1);
-                    ////MessageBox.Show(vehicleImagePath);
-                    //if (MainForm.configs.sftp.Exists(path))
-                    //{
-                    //   dacDiemKM = MainForm.configs.sftp.ReadAllBytes(path);
-                    //}
                 }
             }
             catch (Exception ex)
@@ -3539,13 +3368,11 @@ namespace STM_AnNinh
         {
             try
             {
-                //DriveInfo di = new DriveInfo("D");
                 DriveInfo di = new DriveInfo(tenOCung);
 
                 if (di.IsReady)
                 {
                     freespace = di.TotalFreeSpace / 1024.00 / 1024.00 / 1024.00; //don vi Gb
-                    //lblTotalFreeSize.Text = freespace.ToString();
                     return true;
                 }
                 else
@@ -3559,13 +3386,11 @@ namespace STM_AnNinh
         {
             try
             {
-                //DriveInfo di = new DriveInfo("D");
                 DriveInfo di = new DriveInfo(tenOCung);
 
                 if (di.IsReady)
                 {
                     fullspace = di.TotalSize / 1024.00 / 1024.00 / 1024.00; //don vi Gb
-                    //lblTotalFreeSize.Text = freespace.ToString();
                     return true;
                 }
                 else
@@ -3647,7 +3472,6 @@ namespace STM_AnNinh
                         else
                         {
                             string[] folderXoas = System.IO.Directory.GetDirectories(folderCuNhat, "*", System.IO.SearchOption.TopDirectoryOnly);
-                            //MessageBox.Show(folderXoas.Length.ToString());
                             if (folderXoas.Length > 0)
                             {
                                 int count = folderXoas.Length;
@@ -3656,21 +3480,18 @@ namespace STM_AnNinh
                                     count = 3;
                                     for (int i = 0; i < count; i++)
                                     {
-                                        //imagePathDel.Enqueue(folderXoas[i]);
                                         MainForm.recycleController.AddFolder(folderXoas[i]);
                                         logger.Information("Xoa du lieu tu dong theo dung luong1: " + folderXoas[i]);
                                     }
                                 }
                                 else //xoa ca thu muc thang
                                 {
-                                    //imagePathDel.Enqueue(folderCuNhat);
                                     MainForm.recycleController.AddFolder(folderCuNhat);
                                     logger.Information("Xoa du lieu tu dong theo dung luong2: " + folderCuNhat);
                                 }
                             }
                             else //xoa thu muc thang
                             {
-                                //imagePathDel.Enqueue(folderCuNhat);
                                 MainForm.recycleController.AddFolder(folderCuNhat);
                                 logger.Information("1_Xoa du lieu tu dong theo dung luong3: " + folderCuNhat);
                             }
@@ -3754,8 +3575,6 @@ namespace STM_AnNinh
             try
             {
                 //trễ 1giây
-                //Thread.Sleep(1500);
-                //string input = "http://192.168.10.22:10248/view100/cam1/hls.m3u8";       
                 if (input != "" && !File.Exists(output))
                 {
                     Process process = new Process();
@@ -3763,7 +3582,6 @@ namespace STM_AnNinh
                     startInfo.WindowStyle = ProcessWindowStyle.Hidden;
                     startInfo.FileName = "cmd.exe";
 
-                    //startInfo.Arguments = "/c ffmpeg.exe -i " + input + " -t 12 -c:v libx264 -preset veryfast " + output;
                     startInfo.Arguments = "/c ffmpeg.exe -i " + input + " -t 12 -c copy " + output;
                     //ffmpeg.exe -i 
                     process.StartInfo = startInfo;
@@ -4075,8 +3893,6 @@ namespace STM_AnNinh
                     rijndaelManaged.BlockSize = 128;
                     rijndaelManaged.KeySize = 256;
 
-                    //key = File.ReadAllBytes("key");
-                    //iv = File.ReadAllBytes("iv");
 
                     var encryptor = rijndaelManaged.CreateEncryptor(key, iv);
                     var msEncrypt = new MemoryStream();
@@ -4278,8 +4094,6 @@ namespace STM_AnNinh
                     rijndaelManaged.BlockSize = 128;
                     rijndaelManaged.KeySize = 256;
 
-                    //key = File.ReadAllBytes("key");
-                    //iv = File.ReadAllBytes("iv");
 
                     var encryptor = rijndaelManaged.CreateEncryptor(key, iv);
                     var msEncrypt = new MemoryStream();
@@ -4339,37 +4153,15 @@ namespace STM_AnNinh
                     if (path != "" && path.Length > 15)
                     {
                         string path2 = path;
-                        ////Bitmap bmp = null;
-                        ////path = "D:\DuLieuAnhKM\2022_Thang_07\13_07_2022\Cam5\214441_889_Cam5BBAI.jpg0.jpg";
-                        ////path = "D:\DuLieuAnh\2022_Thang_07\13_07_2022\Cam5\214441_889_Cam5BBAI.jpg0.jpg";
-
-                        //string path1 = path.Substring(13);
-                        //string path2 = path.Substring(15);
-
-                        //if (char.IsDigit(path1[0]) || path.Contains("BienSoVideo"))
-                        //    path2 = path1;
 
 
-                        ////string path2 = path.Replace("\\DuLieuAnh\\", ":85/");
-                        //path2 = "http://" + ipMayXuLy + ":85/" + path2;
-                        ////pic.LoadAsync(path2);
-                        ////MessageBox.Show(path2);
-                        ////if (isHienAnhAsyn)
-                        ////{
-                        ////    pic.LoadAsync(path2);
-                        ////}
-                        ////else
-                        ////{
+
+
                         Configuration.logger.Information(path2);
                         pic.Load(path2);
 
-                        //}
-                        //MessageBox.Show(path2);
-                        //bmp = DownloadImage(path2, "", "");
 
-                        //SetImagePictureBox(pic, bmp);
 
-                        //pic.Load(path);
                     }
                     else
                         SetImagePictureBox(pic, null);

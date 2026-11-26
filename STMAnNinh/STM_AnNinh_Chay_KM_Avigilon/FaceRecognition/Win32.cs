@@ -1,32 +1,18 @@
 ﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+using System.Runtime.InteropServices;
 
 namespace STM_AnNinh
 {
-    using System;
-    using System.Runtime.InteropServices;
-
     /// <summary>
     /// Windows API functions and structures.
     /// </summary>
-    /// 
+    ///
     /// <remarks>The class provides Video for Windows and some other Win32 functions and structurs.</remarks>
-    /// 
+    ///
     internal static class Win32
     {
-        // GetSystemMetrics - retrieve various system metrics and
-        // system configuration settings
-        [DllImport("user32.dll")]
-        public static extern int GetSystemMetrics(
-            [MarshalAs(UnmanagedType.I4)] SystemMetrics metric);
-
-        [DllImport("user32.dll")]
-        public static extern void
-            SetWindowPos(IntPtr hwnd, IntPtr hwndInsertAfter,
-                         int X, int Y, int width, int height, uint flags);
+        private static IntPtr HWND_TOP = IntPtr.Zero;
+        private const int SWP_SHOWWINDOW = 64; // 0x0040
 
         // System metrics
         public enum SystemMetrics
@@ -39,28 +25,36 @@ namespace STM_AnNinh
             CYFRAME = 33
         }
 
-        private static IntPtr HWND_TOP = IntPtr.Zero;
-        private const int SWP_SHOWWINDOW = 64; // 0x0040
+        // GetSystemMetrics - retrieve various system metrics and
+        // system configuration settings
+        [DllImport("user32.dll")]
+        public static extern int GetSystemMetrics(
+            [MarshalAs(UnmanagedType.I4)] SystemMetrics metric);
 
-        public static void SetWinFullScreen(IntPtr hwnd, int x, int y)
-        {
-            SetWindowPos(hwnd, HWND_TOP, x, y, GetSystemMetrics(SystemMetrics.CXSCREEN), GetSystemMetrics(SystemMetrics.CYSCREEN), SWP_SHOWWINDOW);
-        }
+        [DllImport("user32.dll")]
+        public static extern void
+            SetWindowPos(IntPtr hwnd, IntPtr hwndInsertAfter,
+                         int X, int Y, int width, int height, uint flags);
 
         /// <summary>
         /// Copy a block of memory.
         /// </summary>
-        /// 
+        ///
         /// <param name="dst">Destination pointer.</param>
         /// <param name="src">Source pointer.</param>
         /// <param name="count">Memory block's length to copy.</param>
-        /// 
+        ///
         /// <returns>Return's the value of <b>dst</b> - pointer to destination.</returns>
-        /// 
+        ///
         [DllImport("ntdll.dll")]
         public static extern int memcpy(
             int dst,
             int src,
             int count);
+
+        public static void SetWinFullScreen(IntPtr hwnd, int x, int y)
+        {
+            SetWindowPos(hwnd, HWND_TOP, x, y, GetSystemMetrics(SystemMetrics.CXSCREEN), GetSystemMetrics(SystemMetrics.CYSCREEN), SWP_SHOWWINDOW);
+        }
     }
 }

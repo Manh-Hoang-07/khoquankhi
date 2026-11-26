@@ -1,12 +1,5 @@
 ﻿using System;
-using System.Collections.Generic;
-using System.ComponentModel;
-using System.Data;
-using System.Drawing;
-using System.Runtime.InteropServices;
-using System.Text;
 using System.Windows.Forms;
-using System.IO;
 
 namespace STM_AnNinh
 {
@@ -21,14 +14,7 @@ namespace STM_AnNinh
         {
             this.TopMost = true;
             lblVersion.Text = "Version " + Application.ProductVersion;
-            //if (File.Exists("key.lic"))
-            //{
-            //    string license = File.ReadAllText("key.lic");
-            //    if (license != "" && license.Length > 10)
-            //        lblKey.Text = license;
-            //}
-            //labelSystemName.Text = StaticPool.SystemName;
-            //labelSystemDescription.Text = StaticPool.SystemDescription;
+
             labelCopyright.Text = StaticPool.copyright;
             labelBuildDate.Text = StaticPool.buildDate;
             labelInfo1.Text = StaticPool.SystemName;
@@ -36,6 +22,5 @@ namespace STM_AnNinh
 
             lblLicense.Text = $"License key: {StaticPool.License}";
         }
-
     }
 }
