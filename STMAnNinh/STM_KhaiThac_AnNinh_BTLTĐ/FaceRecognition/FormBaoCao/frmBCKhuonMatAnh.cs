@@ -73,12 +73,8 @@ namespace STM_KhaiThac_AnNinh
             dataGridView1.AutoSizeRowsMode = DataGridViewAutoSizeRowsMode.AllCellsExceptHeaders;
 
 
-            MainForm.configs.LoadDiemGS();
-            DiemGSCollection collectionDiemGS = MainForm.configs.diemGSs;
-            for (int i = 0; i < collectionDiemGS.Count; i++)
-            {
-                cbxCamera.Items.Add(collectionDiemGS[i].TenDiemGS);
-            }
+            foreach (CameraItem cam in MainForm.configs.LoadCameraItems())
+                cbxCamera.Items.Add(cam);
 
             cbxHienThi.SelectedIndex = 0;
             if (isTimDuLieuXuLyVideo)
@@ -194,7 +190,7 @@ namespace STM_KhaiThac_AnNinh
                     commandStringDK.Add(new EventCond("IDNhanVien", "=", (long)idNhanVien));
 
                 if (cbxCamera.SelectedIndex > 0)//không phải tất cả
-                    commandStringDK.Add(new EventCond("TenCam", "=", cbxCamera.Text));
+                    commandStringDK.Add(new EventCond("indexCamera", "=", ((CameraItem)cbxCamera.SelectedItem).No));
 
                 //Tất cả khuôn mặt          
                 //Đối tượng cảnh báo

@@ -152,6 +152,10 @@ namespace STM_KhaiThac_AnNinh
                 listDiaDiem.Items.Add(MainForm.configs.dsDiaDiem[i]);
             }
 
+            // Danh sách Nhóm chỉ dùng cho nhận dạng khuôn mặt: ẩn tab khi tắt khuôn mặt (danh sách vẫn được giữ và lưu như cũ)
+            if (!StaticPool.isCoKhuonMat)
+                tabControl1.TabPages.Remove(tabPage2);
+
             #region load lịch mở cửa
             DataTable dt = MainForm.configs.Try(() => MainForm.configs.Repo.Schedules.GetAllTable(), (DataTable)null);
             if (dt != null && dt.Rows.Count > 0)

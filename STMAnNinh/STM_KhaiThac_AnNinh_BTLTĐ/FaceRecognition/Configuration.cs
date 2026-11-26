@@ -2642,6 +2642,16 @@ namespace STM_KhaiThac_AnNinh
             }
             return strings;
         }
+        /// <summary>Camera khai báo ở phần mềm Avigilon (tbl_cameras) cho ô lọc camera của báo cáo an ninh / khuôn mặt; lọc theo camera_index.</summary>
+        public List<CameraItem> LoadCameraItems()
+        {
+            try { return Repo.Cameras.GetItems(); }
+            catch (Exception ex)
+            {
+                logger.Error("Error while loading cameras: " + ex.Message);
+                return new List<CameraItem>();
+            }
+        }
         public void LoadDiemGS()
         {
             try

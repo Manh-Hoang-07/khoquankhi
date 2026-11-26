@@ -68,14 +68,10 @@ namespace STM_KhaiThac_AnNinh
             cbxLoaiBaoCao.SelectedIndex = 0;
             GiaoDienBaoCaoAnhThumbnailTheoOemInfor();
 
-            MainForm.configs.LoadDiemGS();
-            DiemGSCollection collectionDiemGS = MainForm.configs.diemGSs;
             cbxCamera.Items.Clear();
             cbxCamera.Items.Add(StaticPool.language != "en-US" ? "Tất cả" : "All");
-            for (int i = 0; i < collectionDiemGS.Count; i++)
-            {
-                cbxCamera.Items.Add(collectionDiemGS[i].TenDiemGS);
-            }
+            foreach (CameraItem cam in MainForm.configs.LoadCameraItems())
+                cbxCamera.Items.Add(cam);
             cbxCamera.SelectedIndex = 0;
 
             cbxCamera.SelectedIndex = 0;
@@ -87,14 +83,10 @@ namespace STM_KhaiThac_AnNinh
 
             flpDoiChieu.Controls.Clear();
             dataGridView1.Rows.Clear();
-            MainForm.configs.LoadDiemGS();
-            DiemGSCollection collectionDiemGS = MainForm.configs.diemGSs;
             cbxCamera.Items.Clear();
             cbxCamera.Items.Add(StaticPool.language != "en-US" ? "Tất cả" : "All");
-            for (int i = 0; i < collectionDiemGS.Count; i++)
-            {
-                cbxCamera.Items.Add(collectionDiemGS[i].TenDiemGS);
-            }
+            foreach (CameraItem cam in MainForm.configs.LoadCameraItems())
+                cbxCamera.Items.Add(cam);
             cbxCamera.SelectedIndex = 0;
 
             //Cảnh báo đám đông
@@ -179,7 +171,7 @@ namespace STM_KhaiThac_AnNinh
 
                 if (cbxCamera.SelectedIndex > 0)//không phải tất cả
                 {
-                    commandStringDK.Add(new EventCond("ViTri", "=", cbxCamera.Text));
+                    commandStringDK.Add(new EventCond("indexCamera", "=", ((CameraItem)cbxCamera.SelectedItem).No));
                 }
 
                 dsTongHopCBAnNinh.Clear();

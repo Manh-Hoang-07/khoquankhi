@@ -5,11 +5,26 @@ using Pg;
 
 namespace STM_KhaiThac_AnNinh
 {
+    /// <summary>Một camera đã khai báo ở phần mềm nhận dạng (tbl_cameras): số camera (= camera_index lưu trong sự kiện) và tên. Dùng làm mục trong ô lọc camera.</summary>
+    public class CameraItem
+    {
+        public int No { get; set; }
+        public string Name { get; set; }
+        public bool Enable { get; set; }
+        public override string ToString() { return No + " - " + (string.IsNullOrWhiteSpace(Name) ? "Camera" : Name) + (Enable ? "" : " (tắt)"); }
+    }
+
     /// <summary>Tên camera đã cấu hình ở phần mềm nhận dạng (tbl_cameras), dùng cho các ô lọc camera ở báo cáo.</summary>
     public class CameraNameRepository
     {
         readonly Db db;
         public CameraNameRepository(Db db) { this.db = db; }
+
+        /// <summary>Camera theo số camera (nhiều máy cùng số thì lấy máy nhỏ nhất). Lọc báo cáo theo camera_index = No.</summary>
+        public List<CameraItem> GetItems()
+        {
+            return db.Query<CameraItem>("select distinct on (camera_no) camera_no as No, name as Name, enable as Enable from tbl_cameras order by camera_no, machine_id");
+        }
 
         /// <summary>Tên camera không trùng, theo thứ tự máy/camera; bỏ camera không có tên.</summary>
         public List<string> GetNames()

@@ -253,6 +253,9 @@ namespace STM_AnNinh
                     }
                 }
 
+                // khung "Nhận dạng" (nhóm cảnh báo, điểm đối chiếu) chỉ dùng cho nhận dạng khuôn mặt
+                groupBox5.Visible = StaticPool.isCoKhuonMat;
+
                 if (StaticPool.isCoKhuonMat)
                 {
                     panelFace.Visible = true;
@@ -1011,6 +1014,15 @@ namespace STM_AnNinh
 
         private void btnThongTinDiemGS_Click(object sender, EventArgs e)
         {
+            if (diemGS_current == null)
+            {
+                // tên vị trí của camera không trùng điểm giám sát nào (điểm giám sát là danh mục riêng, tbl_monitoring_points)
+                MessageBox.Show(StaticPool.language != "en-US"
+                    ? "Vị trí camera này chưa có trong danh sách điểm giám sát nên không có thông tin chi tiết."
+                    : "This camera location is not in the monitoring point list, so there is no detail to show.",
+                    StaticPool.Information, MessageBoxButtons.OK, MessageBoxIcon.Information);
+                return;
+            }
             frmChiTietDiemGS frm = new frmChiTietDiemGS();
             frm.DiemGiamSat = diemGS_current;
             frm.OnlyDisplayInform = true;

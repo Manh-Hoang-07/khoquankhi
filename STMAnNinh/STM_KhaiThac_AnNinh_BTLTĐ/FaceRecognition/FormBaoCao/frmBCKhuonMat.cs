@@ -55,12 +55,8 @@ namespace STM_KhaiThac_AnNinh
                     dataGridView.Height += 31;
                 }
 
-                MainForm.configs.LoadDiemGS();
-                DiemGSCollection collectionDiemGS = MainForm.configs.diemGSs;
-                for (int i = 0; i < collectionDiemGS.Count; i++)
-                {
-                    cbxCamera.Items.Add(collectionDiemGS[i].TenDiemGS);
-                }
+                foreach (CameraItem cam in MainForm.configs.LoadCameraItems())
+                    cbxCamera.Items.Add(cam);
 
 
                 cbxCamera.SelectedIndex = 0;
@@ -131,7 +127,7 @@ namespace STM_KhaiThac_AnNinh
                     #region ĐK lọc về camera
                     if (cbxCamera.SelectedIndex > 0)//không phải tất cả
                     {
-                        commandDK.Add(new EventCond("LaneLocation", "=", cbxCamera.Text));
+                        commandDK.Add(new EventCond("indexCamera", "=", ((CameraItem)cbxCamera.SelectedItem).No));
                     }
                     #endregion
 

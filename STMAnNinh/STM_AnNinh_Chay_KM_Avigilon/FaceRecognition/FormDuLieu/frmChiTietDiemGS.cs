@@ -16,7 +16,7 @@ namespace STM_AnNinh
     {
         #region Properties
         private DiemGS diemGiamSat = new DiemGS();
-        public DiemGS DiemGiamSat { get { return diemGiamSat; } set {diemGiamSat = value; } }
+        public DiemGS DiemGiamSat { get { return diemGiamSat; } set { diemGiamSat = value ?? new DiemGS(); } }
 
         private bool onlyDisplayInform = false;
         public bool OnlyDisplayInform { get { return onlyDisplayInform; } set { onlyDisplayInform = value; } }

@@ -111,14 +111,10 @@ namespace STM_KhaiThac_AnNinh
                 }
 
 
-                MainForm.configs.LoadDiemGS();
-                DiemGSCollection collectionDiemGS = MainForm.configs.diemGSs;
                 cbxCamera.Items.Clear();
                 cbxCamera.Items.Add(StaticPool.language != "en-US" ? "Tất cả" : "All");
-                for (int i = 0; i < collectionDiemGS.Count; i++)
-                {
-                    cbxCamera.Items.Add(collectionDiemGS[i].TenDiemGS);
-                }
+                foreach (CameraItem cam in MainForm.configs.LoadCameraItems())
+                    cbxCamera.Items.Add(cam);
 
                 cbxCamera.SelectedIndex = 0;
 
@@ -156,7 +152,7 @@ namespace STM_KhaiThac_AnNinh
 
                 if (cbxCamera.SelectedIndex > 0)//không phải tất cả
                 {
-                    commandDK.Add(new EventCond("ViTri", "=", cbxCamera.Text));
+                    commandDK.Add(new EventCond("indexCamera", "=", ((CameraItem)cbxCamera.SelectedItem).No));
                 }
 
 
