@@ -1,14 +1,9 @@
 ﻿using System;
 using System.Collections.Generic;
-using System.ComponentModel;
-using System.Data;
 using System.Drawing;
-using System.Text;
 using System.Windows.Forms;
-using System.Threading;
 using SilverSea.Video.Tools;
 using System.IO;
-using Newtonsoft.Json;
 
 namespace STM_AnNinh
 {
@@ -26,6 +21,9 @@ namespace STM_AnNinh
         #endregion
 
         #region constructor
+        public string fileAnhBoSungNhanh = "";
+        public List<string> listFileAnhBoSungNhanh = new List<string>();
+
         public frmChiTietNguoiCB()
         {
             InitializeComponent();
@@ -33,26 +31,20 @@ namespace STM_AnNinh
             lblTieuDe.BackColor = StaticPool.SilverSeaColors.Color_PanelTop;
 
             this.BackColor = StaticPool.SilverSeaColors.Color_PanelTop;
-
         }
         #endregion
 
-        public string fileAnhBoSungNhanh = "";
-        public List<string> listFileAnhBoSungNhanh = new List<string>();
         public void isChiXem()
         {
-            //panel1.Enabled = panel2.Enabled = panel3.Enabled = panel5.Enabled = false;
             panel2.Enabled = false;
             btnCancel.Enabled = btnOK.Enabled = false;
         }
-
 
         #region form load
         private void frmRegisterMonthlyTicket_Load(object sender, EventArgs e)
         {
             try
             {
-                
                 #region hiện đơn vị, chức vụ, niên khoá
                 if (MainForm.configs.dsPhongBan.Count > 0)
                 {
@@ -71,7 +63,6 @@ namespace STM_AnNinh
                             cbxChucVu.Items.Add(MainForm.configs.dsChucVu[i]);
                     }
                     cbxChucVu.Items.Insert(0, "");
-                    //cbxNhom.cbxChucVu = 0;
                 }
                 if (MainForm.configs.dsNhom.Count > 0)
                 {
@@ -86,7 +77,7 @@ namespace STM_AnNinh
                 #endregion
 
                 txtHoTen.Text = nhanVien.HoTen; // tên chủ thuê bao
-   
+
                 txtDienThoai.Text = nhanVien.DienThoai; // số điện thoại
                 txtDiaChi.Text = nhanVien.DiaChi;
                 txtMSSV.Text = nhanVien.MaSoNhanVien;
@@ -103,7 +94,6 @@ namespace STM_AnNinh
                 txtAdacount.Text = nhanVien.ADAcount;
                 txtNamSinh.Text = nhanVien.NamSinh;
                 txtMaDinhDanh.Text = nhanVien.BietDanh;
-                //txtVuViec.Text = nhanVien.VuViec;
                 txtEmail.Text = nhanVien.VuViec + "";
                 txtDonViCanCanhBao.Text = nhanVien.DonViCanCanhBao;
 
@@ -115,7 +105,7 @@ namespace STM_AnNinh
                     {
                         JsonAnhKhuonMat jsonAnhXeThang = listThongTinKM[i];
                         string loaiAnh = "";
-           
+
                         if (jsonAnhXeThang.anhChinh)
                         {
                             loaiAnh = StaticPool.language != "en-US" ? "Ảnh chính" : "Main image";
@@ -149,7 +139,6 @@ namespace STM_AnNinh
                         picAnhKMPhu.Image = Image.FromFile(listFileAnhBoSungNhanh[i] + "KM.jpg");
                     }
                     dataGridViewKM.CurrentCell = dataGridViewKM.Rows[dataGridViewKM.RowCount - 1].Cells[0];
-
                 }
 
                 if (nhanVien.IsGioiHanMoCua)
@@ -205,7 +194,6 @@ namespace STM_AnNinh
                 }
                 else
                 {
-                    
                     radDiemDoiChieuMacDinh.Checked = false;
                     radDiemDoiChieuRieng.Checked = true;
                     panelGioiHan.Enabled = true;
@@ -226,31 +214,7 @@ namespace STM_AnNinh
         #endregion
 
         #region hienAnh Thumbnail
-        //private void HienAnhThumbnail()
-        //{
-        //    try
-        //    {
-        //        flpDSAnhKM.Controls.Clear();
 
-        //        if(dataGridViewKM.Rows.Count > 0)
-        //        {
-        //            for (int i = 0; i < dataGridViewKM.Rows.Count; i++)
-        //            {
-        //                string fileAnh = dataGridViewKM.Rows[i].Cells["FileAnhColumn"].Value.ToString();
-                
-        //                panelKhuonMat faceInfo = new panelKhuonMat();
-        //                //faceInfo.ipMayXuLy = "127.0.0.1";
-        //                faceInfo.FileAnhKM = fileAnh + "KM.jpg";
-        //                flpDSAnhKM.Controls.Add(faceInfo);
-                        
-        //            }
-        //        }    
-        //    }
-        //    catch (Exception ex)
-        //    {
-        //        Configuration.logger.Error(ex.ToString());
-        //    }
-        //}
         private void HienAnhThumbnail()
         {
             try
@@ -264,10 +228,8 @@ namespace STM_AnNinh
                         string fileAnh = dataGridViewKM.Rows[i].Cells["FileAnhColumn"].Value.ToString();
 
                         panelKhuonMat faceInfo = new panelKhuonMat();
-                        //faceInfo.ipMayXuLy = "127.0.0.1";
                         faceInfo.FileAnhKM = fileAnh + "KM.jpg";
                         flpDSAnhKM.Controls.Add(faceInfo);
-
                     }
                 }
             }
@@ -282,7 +244,6 @@ namespace STM_AnNinh
         #region form closing
         private void frmRegisterMonthlyTicket_FormClosing(object sender, FormClosingEventArgs e)
         {
-   
         }
         #endregion
 
@@ -291,12 +252,11 @@ namespace STM_AnNinh
         {
             try
             {
-                nhanVien.HoTen = txtHoTen.Text; 
+                nhanVien.HoTen = txtHoTen.Text;
                 nhanVien.DienThoai = txtDienThoai.Text;
                 nhanVien.DiaChi = txtDiaChi.Text;
                 nhanVien.MaSoNhanVien = txtMSSV.Text;
                 nhanVien.ChucVu = cbxChucVu.Text;//cbxChucVu.Text;
-                //nhanVien.ChucVu = txtEmail.Text;//cbxChucVu.Text;
                 nhanVien.Nhom = cbxNhom.Text;
 
                 nhanVien.PhongBan = cbxPhongBan.Text;
@@ -351,11 +311,8 @@ namespace STM_AnNinh
 
                 nhanVien.SoLanNhanDangLapLai = cbxSoLanNhanDangThanhCong.SelectedIndex + 1;
 
-                //MainForm.configs.UpdateCapNhapThongTin();
-
                 this.DialogResult = DialogResult.OK;
                 this.Close();
-
             }
             catch (Exception ex)
             {
@@ -392,7 +349,6 @@ namespace STM_AnNinh
 
         private void txtName_TextChanged(object sender, EventArgs e)
         {
-            //UpdateState();
         }
 
         #region update state
@@ -401,7 +357,6 @@ namespace STM_AnNinh
             btnOK.Enabled = txtHoTen.Text != "";
         }
         #endregion
-
 
         private void btnCancel_Click(object sender, EventArgs e)
         {
@@ -431,7 +386,7 @@ namespace STM_AnNinh
                 frm.idTheThang = nhanVien.ID;
                 if (frm.ShowDialog() == DialogResult.OK)
                 {
-                    string loaiAnh = "";           
+                    string loaiAnh = "";
                     if (frm.JsonAnhKhuonMat.anhChinh || dataGridViewKM.RowCount == 0)
                     {
                         loaiAnh = StaticPool.language != "en-US" ? "Ảnh chính" : "Main image";
@@ -447,7 +402,7 @@ namespace STM_AnNinh
                             MainForm.configs.LoadAnh(frm.JsonAnhKhuonMat.fileAnh + "KM.jpg", picAnhKMChinh, Configuration.IPMayChu);
                         }
                     }
-  
+
                     dataGridViewKM.Rows.Add(dataGridViewKM.RowCount + 1, loaiAnh, frm.JsonAnhKhuonMat.fileAnh);
 
                     if (loaiAnh == "")
@@ -457,9 +412,7 @@ namespace STM_AnNinh
                     }
 
                     HienAnhThumbnail();
-
                 }
-
             }
             catch (Exception ex)
             {
@@ -534,9 +487,7 @@ namespace STM_AnNinh
                     if (dacdiemAnh != null)
                         chatLuongAnh = StaticPool.language != "en-US" ? "Tốt" : "Good";
 
-
                     //cập nhật vào thông tin cũ
-                    //dataGridViewKM.Rows.Add(dataGridViewKM.RowCount + 1, loaiAnh, loaiAnh, chatLuongAnh, frm.JsonAnhXeThang.fileAnh);
                     dataGridViewKM.CurrentRow.Cells["ChatLuongAnhColumn"].Value = chatLuongAnh;
                     dataGridViewKM.CurrentRow.Cells["LoaiAnhColumn"].Value = loaiAnh;
                     dataGridViewKM.CurrentRow.Cells["FileAnhColumn"].Value = frm.JsonAnhKhuonMat.fileAnh;
@@ -548,9 +499,7 @@ namespace STM_AnNinh
                     }
 
                     HienAnhThumbnail();
-
                 }
-
             }
             catch (Exception ex)
             {
@@ -574,9 +523,7 @@ namespace STM_AnNinh
                     }
 
                     HienAnhThumbnail();
-
                 }
-
             }
             catch (Exception ex)
             {
@@ -637,21 +584,6 @@ namespace STM_AnNinh
 
         private void label22_DoubleClick(object sender, EventArgs e)
         {
-            //try
-            //{
-            //    for (int i = 0; i < dataGridViewKM.Rows.Count; i++)
-            //    {
-            //        string fileAnh = dataGridViewKM.Rows[i].Cells["FileAnhColumn"].Value.ToString();
-            //        string fileAnh2 = "c:\\anh\\" + DateTime.Now.ToString("HH_mm_ss_tttt") + ".jpg";
-            //        File.Copy(fileAnh, fileAnh2);
-            //        System.Threading.Thread.Sleep(1000);
-            //    }
-            //    MessageBox.Show("ok");
-            //}
-            //catch (Exception ex)
-            //{
-            //    MessageBox.Show(ex.ToString());
-            //}
         }
 
         private void trackBar1_Scroll(object sender, EventArgs e)
@@ -672,7 +604,6 @@ namespace STM_AnNinh
 
         private void panel4_Paint(object sender, PaintEventArgs e)
         {
-
         }
     }
 }

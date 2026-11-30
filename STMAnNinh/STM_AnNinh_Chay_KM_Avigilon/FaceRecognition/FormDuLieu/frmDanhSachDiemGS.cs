@@ -1,33 +1,21 @@
 ﻿using System;
-using System.Collections.Generic;
-using System.ComponentModel;
-using System.Data;
-using System.Drawing;
-using System.Linq;
-using System.Runtime.InteropServices;
-using System.Text;
-using System.Threading.Tasks;
 using System.Windows.Forms;
 
 namespace STM_AnNinh
 {
     public partial class frmDanhSachDiemGS : Form
     {
-
         public bool isCoThayDoi = false;
 
         public frmDanhSachDiemGS()
         {
             InitializeComponent();
-
-
         }
 
         private void frmDanhSachDiemGS_Load(object sender, EventArgs e)
         {
             btnAdd.Enabled = btnEdit.Enabled = btnDelete.Enabled = true;
             DisplayDiemGiamSat();
-
         }
 
         // Display
@@ -38,7 +26,6 @@ namespace STM_AnNinh
             int i = 0;
             foreach (DiemGS diemGiamSat in MainForm.configs.diemGSs)
             {
-
                 i++;
                 dataGridView1.Rows.Add(i.ToString(),
                     diemGiamSat.ID.ToString(),
@@ -59,7 +46,6 @@ namespace STM_AnNinh
             }
             if (dataGridView1.RowCount > 0)
                 dataGridView1.CurrentCell = dataGridView1[0, dataGridView1.RowCount - 1];
-            //btnEdit.Enabled = btnDelete.Enabled = (dataGridView1.RowCount > 0);
         }
 
         private void btnAdd_Click(object sender, EventArgs e)
@@ -140,7 +126,7 @@ namespace STM_AnNinh
                 }
             }
         }
-        
+
         private void btnDelete_Click(object sender, EventArgs e)
         {
             if (dataGridView1.RowCount > 0)
@@ -150,7 +136,6 @@ namespace STM_AnNinh
                 DiemGS diemGS = MainForm.configs.diemGSs.GetDiemGiamSatByID(id);
                 if (diemGS != null)
                 {
-
                     if (MessageBox.Show(StaticPool.language != "en-US" ? "Bạn có thực sự muốn xóa không?" : "Do you really want to delete?", StaticPool.Information, MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.Yes)
                     {
                         if (MainForm.configs.DeleteDiemGS(diemGS))
@@ -161,7 +146,6 @@ namespace STM_AnNinh
                     }
                 }
             }
-
         }
 
         private void dataGridView1_CellDoubleClick(object sender, DataGridViewCellEventArgs e)
@@ -182,6 +166,5 @@ namespace STM_AnNinh
         {
             this.Close();
         }
-
     }
 }

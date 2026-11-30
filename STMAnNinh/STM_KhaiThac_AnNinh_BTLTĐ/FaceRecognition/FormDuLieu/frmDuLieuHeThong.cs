@@ -151,6 +151,10 @@ namespace STM_KhaiThac_AnNinh
             {
                 listDiaDiem.Items.Add(MainForm.configs.dsDiaDiem[i]);
             }
+            for (int i = 0; i < MainForm.configs.dsGhiChuXuLyCanhBao.Count; i++)
+            {
+                listGhiChu.Items.Add(MainForm.configs.dsGhiChuXuLyCanhBao[i]);
+            }
 
             // Danh sách Nhóm chỉ dùng cho nhận dạng khuôn mặt: ẩn tab khi tắt khuôn mặt (danh sách vẫn được giữ và lưu như cũ)
             if (!StaticPool.isCoKhuonMat)
@@ -173,9 +177,13 @@ namespace STM_KhaiThac_AnNinh
             }
             #endregion
 
-            tabControl1.TabPages.RemoveAt(3);
-            tabControl1.TabPages.RemoveAt(3);
-            tabControl1.TabPages.RemoveAt(3);
+            // Xóa theo tên tab (không theo chỉ số, vì tab Nhóm có thể đã bị ẩn ở trên)
+            tabControl1.TabPages.Remove(tabPage3);
+            tabControl1.TabPages.Remove(tabPage4);
+            tabControl1.TabPages.Remove(tabPage5);
+
+            // Ẩn tab Danh sách Địa điểm (danh sách vẫn được giữ và lưu như cũ)
+            tabControl1.TabPages.Remove(tabPage1);
         }
 
         private void btnSave_Click(object sender, EventArgs e)
@@ -226,35 +234,7 @@ namespace STM_KhaiThac_AnNinh
             }
 
 
-            //kiểm tra lịch mở cửa
-            if (dataGridViewLichMoCua.Rows.Count == 0)
-            {
-                frmMessage frm = new frmMessage();
-                frm.Message = StaticPool.language != "en-US" ? "Chưa có lịch mở cửa" : "There is no schedule yet";
-
-                frm.ShowDialog(this);
-                return;
-            }
-            else
-            {
-                bool isCoActive = false;
-                for (int i = 0; i < dataGridViewLichMoCua.Rows.Count; i++)
-                {
-                    if (dataGridViewLichMoCua.Rows[i].Cells["TrangThaiColumn"].Value.ToString() != "")
-                    {
-                        isCoActive = true;
-                        break;
-                    }
-                }
-                if (!isCoActive)
-                {
-                    frmMessage frm = new frmMessage();
-                    frm.Message = StaticPool.language != "en-US" ? "Chưa kích hoạt lịch mở cửa" : "Opening schedule has not been activated yet";
-
-                    frm.ShowDialog();
-                    return;
-                }
-            }
+            // Tab Lịch mở cửa đã bị ẩn nên không còn kiểm tra lịch khi lưu.
         }
 
         private void btnClose_Click(object sender, EventArgs e)

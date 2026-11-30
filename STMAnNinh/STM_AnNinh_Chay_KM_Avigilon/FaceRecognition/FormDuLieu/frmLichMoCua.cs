@@ -1,16 +1,13 @@
 ﻿using System;
-using System.Collections.Generic;
-using System.ComponentModel;
-using System.Data;
-using System.Drawing;
-using System.Linq;
-using System.Text;
 using System.Windows.Forms;
 
 namespace STM_AnNinh
 {
     public partial class frmLichMoCua : Form
     {
+        private DateTime ngayGioFrom = DateTime.Now;
+        private DateTime ngayGioTo = DateTime.Now;
+
         public frmLichMoCua()
         {
             InitializeComponent();
@@ -18,14 +15,12 @@ namespace STM_AnNinh
 
 
 
-        private DateTime ngayGioFrom = DateTime.Now;
         public DateTime NgayGioFrom
         {
             get { return ngayGioFrom; }
             set { ngayGioFrom = value; }
         }
 
-        private DateTime ngayGioTo = DateTime.Now;
         public DateTime NgayGioTo
         {
             get { return ngayGioTo; }

@@ -6,12 +6,12 @@ using System.Runtime.InteropServices;
 // set of attributes. Change these attribute values to modify the information
 // associated with an assembly.
 //[assembly: AssemblyTitle("FaceRecognition_T17")]
-[assembly: AssemblyTitle("CMS-AIS_ANPR")]
+[assembly: AssemblyTitle("CMS-AIS")]
 [assembly: AssemblyDescription("Silver Sea Software")]
 [assembly: AssemblyConfiguration("")]
 [assembly: AssemblyCompany("Silver Sea Software")]
-[assembly: AssemblyProduct("CMS-AIS_ANPR")]
-[assembly: AssemblyCopyright("Copyright © Silver Sea Software 2010 - 2025")]
+[assembly: AssemblyProduct("CMS-AIS")]
+[assembly: AssemblyCopyright("Copyright © Silver Sea Software 2010 - 2026")]
 [assembly: AssemblyTrademark("")]
 [assembly: AssemblyCulture("")]
 

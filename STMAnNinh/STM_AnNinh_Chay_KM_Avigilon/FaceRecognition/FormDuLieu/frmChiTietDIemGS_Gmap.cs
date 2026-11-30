@@ -1,18 +1,9 @@
 ﻿using GMap.NET.MapProviders;
 using GMap.NET;
 using System;
-using System.Collections.Generic;
-using System.ComponentModel;
-using System.Data;
-using System.Drawing;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using System.Windows.Forms;
 using GMap.NET.WindowsForms.Markers;
 using GMap.NET.WindowsForms;
-using System.Web.UI.WebControls;
-using System.Runtime.InteropServices;
 
 namespace STM_AnNinh
 {
@@ -30,13 +21,14 @@ namespace STM_AnNinh
         private bool onlyDisplayInform = false;
         public bool OnlyDisplayInform { get { return onlyDisplayInform; } set { onlyDisplayInform = value; } }
 
+        GMapOverlay markers = new GMapOverlay("markers");
+
         public frmChiTietDIemGS_Gmap()
         {
             InitializeComponent();
         }
 
 
-        GMapOverlay markers = new GMapOverlay("markers");
 
         private void frmChiTietDIemGS_Gmap_Load(object sender, EventArgs e)
         {

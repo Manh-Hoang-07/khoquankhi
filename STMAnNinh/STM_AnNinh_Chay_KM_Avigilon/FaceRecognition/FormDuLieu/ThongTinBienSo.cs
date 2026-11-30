@@ -1,23 +1,15 @@
 ﻿
 
 using System;
-using System.Collections.Generic;
 using System.Drawing;
 using System.Windows.Forms;
 using System.IO;
-//using GMap.NET.MapProviders;
-//using GMap.NET;
-//using GMap.NET.WindowsForms.Markers;
-//using GMap.NET.WindowsForms;
 using SilverSea.Video.Tools;
-using System.Runtime.InteropServices;
-using Nest;
 
 namespace STM_AnNinh
 {
     public partial class ThongTinBienSo : Form
     {
-
         public string MaUID = Ulid.NewUlid().ToString();
         public bool isDaLuuUIDLanDau = false;
         public Int64 countLapLai = 0;
@@ -53,7 +45,6 @@ namespace STM_AnNinh
 
                 if (File.Exists(objectBS.PathImageAIObj))
                 {
-                    //picBienSo.Image = new Bitmap(Image.FromFile(objectBS.PathImageAIObj));
                     MainForm.configs.LoadAnh(objectBS.PathImageAIObj, picBienSo);
                 }
                 else
@@ -72,6 +63,7 @@ namespace STM_AnNinh
             }
         }
 
+        private int checkStatus = 0; //0 la blacklist, 1 là speciallist
 
         public ThongTinBienSo()
         {
@@ -82,7 +74,6 @@ namespace STM_AnNinh
         {
             try
             {
-
                 int fontSize = 30;
                 Font font = new Font("Arial", fontSize, FontStyle.Bold, GraphicsUnit.Pixel);
                 lblThongTin.Text = objectBS.BienSo + " - " + objectBS.TenCam + " - " + objectBS.EventDateTime.ToString("dd/MM/yyyy HH:mm:ss");
@@ -107,7 +98,6 @@ namespace STM_AnNinh
 
                 if (File.Exists(objectBS.PathImageAIObj))
                 {
-                    //picBienSo.Image = new Bitmap(Image.FromFile(objectBS.PathImageAIObj));
                     MainForm.configs.LoadAnh(objectBS.PathImageAIObj, picBienSo);
                 }
                 else
@@ -133,19 +123,13 @@ namespace STM_AnNinh
                 txtTenDiemGS.Text = "Tên điểm GS: " + objectBS.TenCam;
                 txtKinhDo.Text = "Kinh độ : " + objectBS.KinhDo;
                 txtViDo.Text = "Vĩ độ : " + objectBS.ViDo;
-
-                khoiTaoMapControl();
-
-                hienViTriCamera();
             }
             catch (Exception ex)
             {
-                //MessageBox.Show(ex.ToString());
             }
         }
         private Bitmap VeHinhChuNhatLenAnh (string  pathFile)
         {
-
             Bitmap image =  new Bitmap(Image.FromFile(pathFile));
 
             Pen penRed = new Pen(Color.Red, 4);
@@ -158,7 +142,6 @@ namespace STM_AnNinh
                 g.DrawRectangle(penRed, objectBS.RecPhuongTien);
             }
             return image;
-
         }
 
         private void picAnhDoiTuong_DoubleClick(object sender, EventArgs e)
@@ -184,76 +167,11 @@ namespace STM_AnNinh
                         System.IO.File.Copy(objectBS.PathImageToanCanh, copyAdrress);
                     }
                 }
-
             }
             catch (Exception ex)
             {
-                //logger.Error(ex.ToString());
             }
         }
-        #region Map
-        //GMapOverlay markers = new GMapOverlay("markers");
-
-        private void khoiTaoMapControl()
-        {
-            //map.MinZoom = 5;//Minimum Zoom
-            //map.MaxZoom = 100;//Maximum Zoom
-            //map.Zoom = 12;
-
-
-            //GMapProviders.GoogleMap.ApiKey = @"AIzaSyBCUP74RlosyRb1fwtY3o6taoY7sUFaPs8";
-            //GMaps.Instance.Mode = AccessMode.ServerAndCache;
-            //map.CacheLocation = @"cache";
-            //map.DragButton = MouseButtons.Left;
-            //map.MapProvider = GMapProviders.GoogleMap;
-            //map.ShowCenter = false;
-
-            //map.SetPositionByKeywords("Hanoi, Vietnam");
-
-        }
-
-        private void hienViTriCamera()
-        {
-            //try
-            //{
-            //    map.Overlays.Clear();
-            //    markers.Clear();
-
-            //    double _vido = Convert.ToDouble(objectBS.ViDo);
-            //    double _kinhDo = Convert.ToDouble(objectBS.KinhDo);
-
-            //    PointLatLng pointCam = new PointLatLng(_vido, _kinhDo);
-            //    Bitmap iconCam = Properties.Resources.blue;
-
-            //    GMarkerGoogle marker = new GMarkerGoogle(pointCam, iconCam);
-            //    marker.ToolTip   = new GMapToolTip(marker);
-            //    marker.ToolTip.Fill = new SolidBrush(Color.DarkOrange);
-            //    marker.ToolTip.Foreground = new SolidBrush(Color.White);
-            //    marker.ToolTip.Stroke = new Pen(new SolidBrush(Color.Red));
-            //    marker.ToolTip.Offset = new Point(30, -30);
-
-            //    marker.ToolTipMode = MarkerTooltipMode.Always;
-            //    marker.ToolTipText = $"BIỂN SỐ XE: {objectBS.BienSo}.\n - Tên điểm GS: {objectBS.TenCam}.\n - Vĩ độ: {pointCam.Lat}.\n - Kinh độ: {pointCam.Lng}";
-
-
-
-            //    markers.Markers.Add(marker);
-            //    map.Overlays.Add(markers);
-
-            //    map.Position = pointCam;
-
-            //    map.Zoom--;
-            //    map.Zoom++;
-
-            //}
-            //catch (Exception ex)
-            //{
-            //    Configuration.logger.Error(ex.ToString());
-            //}
-        }
-
-        #endregion
-
         #region Dem nguoc Popup
         private int countDemNguoc = 0;
         public int CountDemNguoc
@@ -274,7 +192,6 @@ namespace STM_AnNinh
             {
                 lblTime.Text = countDemNguoc.ToString();
                 countDemNguoc--;
-
             }
             else
             {
@@ -301,14 +218,12 @@ namespace STM_AnNinh
             }
         }
 
-
         private void btnDacTinh_Click(object sender, EventArgs e)
         {
             panelDacTinh.Visible = !panelDacTinh.Visible;
             if (panelDacTinh.Visible)
             {
                 panelBienSoDen.Top = panelDacTinh.Top + panelDacTinh.Height + 2;
-
 
                 panelBienSoDen.Height = (panelXemAnh.Top + panelXemAnh.Height) - panelBienSoDen.Top - 2;
             }
@@ -318,7 +233,6 @@ namespace STM_AnNinh
 
                 panelBienSoDen.Height = (panelXemAnh.Top + panelXemAnh.Height) - panelDacTinh.Top - 2;
             }
-
 
             #region  Màubiển
             int mauBien = objectBS.MauBien;
@@ -348,15 +262,9 @@ namespace STM_AnNinh
             lblMauBien.Text = "Màu biển: " + tenMaubien;
             #endregion
 
-
             #region loaixe
             string loaiXe = objectBS.LoaiXeByAI;
             string tenloaixe = "Xe mô tô";
-            //-1 xe may dien, 0-xe gan may, 1-xe moto, 2-xe oto con, 3-oto tai, 4-bus
-            //if (loaiXe == "")
-            //    tenloaixe = "Xe máy điện";
-            //else if (loaiXe == "")
-            //    tenloaixe = "Xe gắn máy";
             if (loaiXe == "motor")
                 tenloaixe = "Xe mô tô";
             else if (loaiXe == "car")
@@ -434,19 +342,16 @@ namespace STM_AnNinh
                 {
                     tenmauxe = "vàng";
                     lblMauXe.BackColor = Color.Yellow;
-
                 }
                 else if (mauXe.Contains("orange"))//cam
                 {
                     tenmauxe = "cam";
                     lblMauXe.BackColor = Color.Orange;
-
                 }
                 else if (mauXe.Contains("purple") || mauXe.Contains("violet"))//tim
                 {
                     tenmauxe = "tím";
                     lblMauXe.BackColor = Color.Purple;
-
                 }
                 else if (mauXe.Contains("pink"))//hong
                 {
@@ -500,47 +405,11 @@ namespace STM_AnNinh
                 Configuration.logger.Error(ex.ToString());
             }
             return;
-
-            //try
-            //{
-            //    //if (MainForm.configs.currentUser.Has("event_report.update"))
-            //    {
-            //        //frmXacNhanXuLyCanhBao frm = new frmXacNhanXuLyCanhBao();
-            //        //if (frm.ShowDialog() == DialogResult.OK)
-            //        {
-
-
-
-            //            Int64 idFaceEvent = IDEvent;
-            //            string bangEvent = tblTenBang;
-
-
-            //            MainForm.configs.thongTinObjectKhongHienThi.idEvent = IDEvent;
-            //            MainForm.configs.thongTinObjectKhongHienThi.bangEvent = bangEvent;
-            //            MainForm.configs.thongTinObjectKhongHienThi.canhbaoKMBSAN = 3;
-            //            lblTieuDe.Text = "BIỂN SỐ";
-            //            MainForm.configs.thongTinObjectKhongHienThi.loaiCanhBaoChiTiet = "BienSo";
-            //        }
-            //        //}
-            //        //else
-            //        //{
-            //        //    frmMessage frm = new frmMessage();
-            //        //    frm.Message = "Tài khoản của bạn không được quyền thao tác này";
-            //        //    frm.ShowDialog();
-            //    }
-            //}
-            //catch (Exception ex)
-            //{
-            //    Configuration.logger.Error(ex.ToString());
-            //}
-            //this.Close();
         }
 
         private void label3_Click(object sender, EventArgs e)
         {
-
         }
-        private int checkStatus = 0; //0 la blacklist, 1 là speciallist
         private void btnAdd_Click(object sender, EventArgs e)
         {
             try

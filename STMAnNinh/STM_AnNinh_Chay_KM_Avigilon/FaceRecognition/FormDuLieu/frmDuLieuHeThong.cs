@@ -1,14 +1,9 @@
 ﻿using Newtonsoft.Json;
 using System;
 using System.Collections.Generic;
-using System.ComponentModel;
 using System.Data;
-using System.Drawing;
 using System.Globalization;
 using System.Linq;
-using System.Runtime.InteropServices;
-using System.Text;
-using System.Threading.Tasks;
 using System.Windows.Forms;
 
 namespace STM_AnNinh
@@ -20,13 +15,11 @@ namespace STM_AnNinh
         List<SuaTenThongTin> listSuaNhom = new List<SuaTenThongTin>();
         public bool isCoThayDoi = false;
 
+        string tenLichSua = "";
+
         public frmDuLieuHeThong()
         {
             InitializeComponent();
-
-            //CustomizeForm();
-            //this.Height = this.Height - 35;
-            //this.Width = this.Width - 10;
         }
 
         private void frmDuLieuHeThong_Load(object sender, EventArgs e)
@@ -89,12 +82,7 @@ namespace STM_AnNinh
                     frm.Message = StaticPool.language != "en-US" ? "Bạn có muốn chuyển dữ liệu Phòng Ban đã lưu với tên " : "Do you want to change saved Department data with the name " + listSuaPhongBan[i].tenCu + StaticPool.language != "en-US" ? " sang tên mới " : " to the new name " + listSuaPhongBan[i].tenMoi;
                     if (frm.ShowDialog() == DialogResult.OK)
                     {
-                        //DateTime now = MainForm.configs.ServerTimeNow;
-                        //while ((now.Year * 12 + now.Month) >= (2018*12 + 12))
-                        //{
                         MainForm.configs.Try(() => MainForm.configs.Repo.Employees.RenameValue("department", listSuaPhongBan[i].tenCu, listSuaPhongBan[i].tenMoi));
-                        //    now = now.AddMonths(-1);
-                        //}
                     }
                 }
             }
@@ -106,12 +94,7 @@ namespace STM_AnNinh
                     frm.Message = StaticPool.language != "en-US" ? "Bạn có muốn chuyển dữ liệu Chức Vụ đã lưu với tên " : "Do you want to change saved Position data with name " + listSuaChucVu[i].tenCu + StaticPool.language != "en-US" ? " sang tên mới " : " to the new name " + listSuaChucVu[i].tenMoi;
                     if (frm.ShowDialog() == DialogResult.OK)
                     {
-                        //DateTime now = MainForm.configs.ServerTimeNow;
-                        //while ((now.Year * 12 + now.Month) >= (2018 * 12 + 12))
-                        //{
                         MainForm.configs.Try(() => MainForm.configs.Repo.Employees.RenameValue("position", listSuaChucVu[i].tenCu, listSuaChucVu[i].tenMoi));
-                        //    now = now.AddMonths(-1);
-                        //}
                     }
                 }
             }
@@ -123,34 +106,10 @@ namespace STM_AnNinh
                     frm.Message = StaticPool.language != "en-US" ? "Bạn có muốn chuyển dữ liệu Nhóm đã lưu với tên " : "Do you want to change saved Group data with name" + listSuaNhom[i].tenCu + StaticPool.language != "en-US" ? " sang tên mới " : " to the new name " + listSuaNhom[i].tenMoi;
                     if (frm.ShowDialog() == DialogResult.OK)
                     {
-                        //DateTime now = MainForm.configs.ServerTimeNow;
-                        //while ((now.Year * 12 + now.Month) >= (2018 * 12 + 12))
-                        //{
                         MainForm.configs.Try(() => MainForm.configs.Repo.Employees.RenameValue("group_name", listSuaNhom[i].tenCu, listSuaNhom[i].tenMoi));
-                        //now = now.AddMonths(-1);
-                        //}
                     }
                 }
             }
-
-            //if (listSuaDiaDiem.Count > 0)
-            //{
-            //for (int i = 0; i < listSuaDiaDiem.Count; i++)
-            //{
-            //    frmQuestion frm = new frmQuestion();
-            //    frm.Message = "Bạn có muốn chuyển dữ liệu Địa điểm đã lưu với tên " + listSuaDiaDiem[i].tenCu + " sang tên mới " + listSuaDiaDiem[i].tenMoi;
-            //    if (frm.ShowDialog() == DialogResult.OK)
-            //    {
-            //        //DateTime now = MainForm.configs.ServerTimeNow;
-            //        //while ((now.Year * 12 + now.Month) >= (2018 * 12 + 12))
-            //        //{
-            //        string commandUpdate = "update tblNhanVien set Nhom = N'" + listSuaNhom[i].tenMoi + "' where Nhom = N'" + listSuaNhom[i].tenCu + "'";
-            //        MainForm.configs.ExecuteCommand(commandUpdate);
-            //        //now = now.AddMonths(-1);
-            //        //}
-            //    }
-            //}
-            //}
 
             //kiểm tra lịch mở cửa
             if (dataGridViewLichMoCua.Rows.Count == 0)
@@ -234,7 +193,6 @@ namespace STM_AnNinh
                             listSuaPhongBan.Add(suaTenThongTin);
 
                             listPhongBan.Items[listPhongBan.SelectedIndex] = frm.ThongTin;
-
                         }
                         else
                         {
@@ -443,7 +401,6 @@ namespace STM_AnNinh
                 {
                     listNhom.Items.RemoveAt(listNhom.SelectedIndex);
                 }
-
             }
             catch (Exception ex)
             {
@@ -521,7 +478,6 @@ namespace STM_AnNinh
                 {
                     listDiaDiem.Items.RemoveAt(listDiaDiem.SelectedIndex);
                 }
-
             }
             catch (Exception ex)
             {
@@ -549,13 +505,11 @@ namespace STM_AnNinh
             }
         }
 
-        string tenLichSua = "";
         private void btnSuaLich_Click(object sender, EventArgs e)
         {
             try
             {
                 resetLichMoCua();
-
 
                 panelLichMoCua.Enabled = true;
                 btnLuu.Text = StaticPool.language != "en-US" ? "Lưu sửa" : "Save";
@@ -910,7 +864,6 @@ namespace STM_AnNinh
                             string mota = StaticPool.language != "en-US" ? "Thêm lịch mở cửa mới : " : "Add new schedule: " + txtTenLich.Text + "; " + MainForm.configs.currentUser.Name;
                             MainForm.configs.GhiLog(mota);
 
-                            //Int64 idEvent = Convert.ToInt64(ob.ToString());
                             //thêm vào datagridview
 
                             dataGridViewLichMoCua.Rows.Add(dataGridViewLichMoCua.RowCount + 1, ob.ToString(), txtTenLich.Text, trangThai);
@@ -939,7 +892,6 @@ namespace STM_AnNinh
                             string mota = StaticPool.language != "en-US" ? "Sửa lịch mở cửa: " : "Update schedule: " + txtTenLich.Text + "; " + MainForm.configs.currentUser.Name;
                             MainForm.configs.GhiLog(mota);
 
-                            //Int64 idEvent = Convert.ToInt64(ob.ToString());
                             //thêm vào datagridview
                             dataGridViewLichMoCua.CurrentRow.Cells["TenLichColumn"].Value = txtTenLich.Text;
                             dataGridViewLichMoCua.CurrentRow.Cells["TrangThaiColumn"].Value = trangThai;
@@ -955,7 +907,6 @@ namespace STM_AnNinh
                     frm.Message = StaticPool.language != "en-US" ? "Chưa có tên lịch" : "No schedule name yet";
                     frm.ShowDialog(this);
                 }
-
             }
             catch (Exception ex)
             {
@@ -1029,7 +980,6 @@ namespace STM_AnNinh
                                 dataGridViewT2.CurrentRow.Cells["LichThu2Column"].Value = lichMoCua;
                                 dataGridViewT2.CurrentRow.Cells["dateTimeFromThu2Column"].Value = frm.NgayGioFrom.ToString("dd/MM/yyyy HH:mm:ss");
                                 dataGridViewT2.CurrentRow.Cells["dateTimeToThu2Column"].Value = frm.NgayGioTo.ToString("dd/MM/yyyy HH:mm:ss");
-
                             }
                         }
                         break;
@@ -1044,7 +994,6 @@ namespace STM_AnNinh
                                 dataGridViewT3.CurrentRow.Cells["LichThu3Column"].Value = lichMoCua;
                                 dataGridViewT3.CurrentRow.Cells["dateTimeFromThu3Column"].Value = frm.NgayGioFrom.ToString("dd/MM/yyyy HH:mm:ss");
                                 dataGridViewT3.CurrentRow.Cells["dateTimeToThu3Column"].Value = frm.NgayGioTo.ToString("dd/MM/yyyy HH:mm:ss");
-
                             }
                         }
                         break;
@@ -1059,7 +1008,6 @@ namespace STM_AnNinh
                                 dataGridViewT4.CurrentRow.Cells["LichThu4Column"].Value = lichMoCua;
                                 dataGridViewT4.CurrentRow.Cells["dateTimeFromThu4Column"].Value = frm.NgayGioFrom.ToString("dd/MM/yyyy HH:mm:ss");
                                 dataGridViewT4.CurrentRow.Cells["dateTimeToThu4Column"].Value = frm.NgayGioTo.ToString("dd/MM/yyyy HH:mm:ss");
-
                             }
                         }
                         break;
@@ -1074,7 +1022,6 @@ namespace STM_AnNinh
                                 dataGridViewT5.CurrentRow.Cells["LichThu5Column"].Value = lichMoCua;
                                 dataGridViewT5.CurrentRow.Cells["dateTimeFromThu5Column"].Value = frm.NgayGioFrom.ToString("dd/MM/yyyy HH:mm:ss");
                                 dataGridViewT5.CurrentRow.Cells["dateTimeToThu5Column"].Value = frm.NgayGioTo.ToString("dd/MM/yyyy HH:mm:ss");
-
                             }
                         }
                         break;
@@ -1089,7 +1036,6 @@ namespace STM_AnNinh
                                 dataGridViewT6.CurrentRow.Cells["LichThu6Column"].Value = lichMoCua;
                                 dataGridViewT6.CurrentRow.Cells["dateTimeFromThu6Column"].Value = frm.NgayGioFrom.ToString("dd/MM/yyyy HH:mm:ss");
                                 dataGridViewT6.CurrentRow.Cells["dateTimeToThu6Column"].Value = frm.NgayGioTo.ToString("dd/MM/yyyy HH:mm:ss");
-
                             }
                         }
                         break;
@@ -1104,7 +1050,6 @@ namespace STM_AnNinh
                                 dataGridViewT7.CurrentRow.Cells["LichThu7Column"].Value = lichMoCua;
                                 dataGridViewT7.CurrentRow.Cells["dateTimeFromThu7Column"].Value = frm.NgayGioFrom.ToString("dd/MM/yyyy HH:mm:ss");
                                 dataGridViewT7.CurrentRow.Cells["dateTimeToThu7Column"].Value = frm.NgayGioTo.ToString("dd/MM/yyyy HH:mm:ss");
-
                             }
                         }
                         break;
@@ -1119,13 +1064,10 @@ namespace STM_AnNinh
                                 dataGridViewCN.CurrentRow.Cells["LichCNColumn"].Value = lichMoCua;
                                 dataGridViewCN.CurrentRow.Cells["dateTimeFromCNColumn"].Value = frm.NgayGioFrom.ToString("dd/MM/yyyy HH:mm:ss");
                                 dataGridViewCN.CurrentRow.Cells["dateTimeToCNColumn"].Value = frm.NgayGioTo.ToString("dd/MM/yyyy HH:mm:ss");
-
                             }
                         }
                         break;
-
                 }
-
             }
             catch (Exception ex)
             {
@@ -1353,7 +1295,6 @@ namespace STM_AnNinh
                         }
                     }
                 }
-
             }
             catch (Exception ex)
             {
@@ -1368,7 +1309,6 @@ namespace STM_AnNinh
 
         private void label28_Click(object sender, EventArgs e)
         {
-
         }
     }
 }

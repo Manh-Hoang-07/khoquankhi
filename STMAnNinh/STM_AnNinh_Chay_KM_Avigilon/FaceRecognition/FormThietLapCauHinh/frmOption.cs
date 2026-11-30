@@ -28,9 +28,25 @@ namespace STM_AnNinh
                 groupBoxKM.Visible = true;
                 groupBoxRauKinh.Visible = true;
             }
+            else
+            {
+                // không có khuôn mặt -> ẩn tab "Nhận dạng" (chỉ chứa cài đặt khuôn mặt)
+                tabElasticSearch.TabPages.Remove(tabPage2);
+            }
             if (StaticPool.isCoBienSo)
             {
                 groupBoxBienSo.Visible = true;
+            }
+
+            // "Kích cỡ các vùng hiển thị": ẩn ô Khuôn mặt / Biển số nếu không dùng
+            label61.Visible = numValKhuonMat.Visible = StaticPool.isCoKhuonMat;
+            label62.Visible = numValBienSo.Visible = StaticPool.isCoBienSo;
+            panel8.Visible = StaticPool.isCoKhuonMat || StaticPool.isCoBienSo;
+            if (!StaticPool.isCoKhuonMat && StaticPool.isCoBienSo)
+            {
+                // dồn ô Biển số sang vị trí của ô Khuôn mặt (bên trái)
+                label62.Location = label61.Location;
+                numValBienSo.Location = numValKhuonMat.Location;
             }
             if (StaticPool.isCoVungCam || StaticPool.isCoDamDong || StaticPool.isCoDanhNhau || StaticPool.isCoNguoiRoiViTri || StaticPool.isCoNga)
             {
@@ -60,7 +76,7 @@ namespace STM_AnNinh
         {
             try
             {
-                tabElasticSearch.TabPages.RemoveAt(4);
+                tabElasticSearch.TabPages.Remove(tabPageElasticSearch);
                 StaticPool.SetValue(numTGDemNguocCanhBao, MainForm.configs.thoiGianHienCanhBaoPopup);
                 chkHienThiPopup.Checked = MainForm.configs.hienThiPopup;
                 chkPhatAmThanh.Checked = MainForm.configs.phatAmThanh;
@@ -80,18 +96,10 @@ namespace STM_AnNinh
                 groupBoxCompany.Enabled = StaticPool.isMaster;
                 txtCompanyName.ReadOnly = txtCompanyAddress.ReadOnly = StaticPool.isDemo;
                 btnOpenLogoFile.Enabled = !StaticPool.isDemo;
-                if (MainForm.configs.companyName != "")
-                    txtCompanyName.Text = MainForm.configs.companyName;
-                else
-                    txtCompanyName.Text = StaticPool.language != "en-US" ? "CÔNG TY CỔ PHẦN BIỂN BẠC" : "SILVER SEA JSC";
-                if (MainForm.configs.companyAddress != "")
-                    txtCompanyAddress.Text = MainForm.configs.companyAddress;
-                else
-                    txtCompanyAddress.Text = StaticPool.language != "en-US" ? "15 B19 NGHĨA TÂN, CẦU GIẤY, HÀ NỘI" : "18th Floor, 789 Tower Building 147 Hoang Quoc Viet, Cau Giay, Hanoi";
-                if (MainForm.configs.companyWebsite != "")
-                    txtWebsite.Text = MainForm.configs.companyWebsite;
-                else
-                    txtWebsite.Text = @"https://silversea.vn/";
+                // hiển thị đúng giá trị đã lưu (kể cả rỗng), không tự điền lại giá trị mặc định
+                txtCompanyName.Text = MainForm.configs.companyName;
+                txtCompanyAddress.Text = MainForm.configs.companyAddress;
+                txtWebsite.Text = MainForm.configs.companyWebsite;
                 txtTel.Text = MainForm.configs.companyTel;
 
                 txtCompanyAddressReport.Text = MainForm.configs.companyAddressReport;

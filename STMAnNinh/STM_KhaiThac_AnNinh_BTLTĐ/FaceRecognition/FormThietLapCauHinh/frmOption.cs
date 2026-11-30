@@ -51,18 +51,10 @@ namespace STM_KhaiThac_AnNinh
                 groupBoxCompany.Enabled = StaticPool.isMaster;
                 txtCompanyName.ReadOnly = txtCompanyAddress.ReadOnly = StaticPool.isDemo;
                 btnOpenLogoFile.Enabled = !StaticPool.isDemo;
-                if (MainForm.configs.companyName != "")
-                    txtCompanyName.Text = MainForm.configs.companyName;
-                else
-                    txtCompanyName.Text = StaticPool.language != "en-US" ? "CÔNG TY CỔ PHẦN BIỂN BẠC" : "SILVER SEA JSC";
-                if (MainForm.configs.companyAddress != "")
-                    txtCompanyAddress.Text = MainForm.configs.companyAddress;
-                else
-                    txtCompanyAddress.Text = StaticPool.language != "en-US" ? "15 B19 NGHĨA TÂN, CẦU GIẤY, HÀ NỘI" : "18th Floor, 789 Tower Building 147 Hoang Quoc Viet, Cau Giay, Hanoi";
-                if (MainForm.configs.companyWebsite != "")
-                    txtWebsite.Text = MainForm.configs.companyWebsite;
-                else
-                    txtWebsite.Text = @"https://silversea.vn/";
+                // nhập rỗng thì lưu rỗng và hiển thị rỗng (không tự điền giá trị mặc định)
+                txtCompanyName.Text = MainForm.configs.companyName;
+                txtCompanyAddress.Text = MainForm.configs.companyAddress;
+                txtWebsite.Text = MainForm.configs.companyWebsite;
                 txtTel.Text = MainForm.configs.companyTel;
 
                 txtCompanyAddressReport.Text = MainForm.configs.companyAddressReport;
@@ -141,6 +133,26 @@ namespace STM_KhaiThac_AnNinh
                 chkMayNoiBoCATP.Checked = MainForm.configs.isMayNoiBoCATP;
                 trackBar1_Scroll(null, null);
                 trackBar2_Scroll(null, null);
+
+                // Không có khuôn mặt: ẩn tab Nhận dạng, tab Thông tin máy chủ (service nhận dạng khuôn mặt)
+                // và các ô nhận dạng khuôn mặt trong tab Thiết lập (giữ lại đường dẫn VLC, xóa dữ liệu, IO/SMS/Email...)
+                // (giá trị các điều khiển vẫn được nạp và lưu như cũ)
+                if (!StaticPool.isCoKhuonMat)
+                {
+                    // chuyển các ô không phải khuôn mặt (VLC...) ra khỏi khung "Nhận dạng khuôn mặt" rồi ẩn cả khung
+                    foreach (Control c in new Control[] { label6, txtDuongDanVLC, chkMayNoiBoCATP })
+                    {
+                        Point pt = new Point(c.Left + groupBox3.Left, c.Top + groupBox3.Top);
+                        groupBox3.Controls.Remove(c);
+                        tabPageSetting1.Controls.Add(c);
+                        c.Location = pt;
+                        c.BringToFront();
+                    }
+                    groupBox3.Visible = false;
+                    chkHienKichThuocKM.Visible = false;
+                    tabControl1.TabPages.Remove(tabPage2);
+                    tabControl1.TabPages.Remove(tabPage3);
+                }
             }
             catch (Exception ex)
             {

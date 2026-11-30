@@ -693,7 +693,10 @@ namespace STM_AnNinh
 
             // panel menu "Dữ liệu" có chiều cao cố định trong designer, co lại theo số nút đang hiển thị
             // (không đọc Control.Visible vì panel cha đang ẩn thì mọi nút con đều trả về false)
-            int chieuCaoMenuDuLieu = icbDL_DuLieuHeThong.Height + icbDL_DSDiemGS.Height;
+            // "Dữ liệu hệ thống" (chỉ còn danh sách Địa điểm, không nơi nào dùng) bị ẩn khỏi menu
+            icbDL_DuLieuHeThong.Visible = false;
+            miDuLieuHeThong.Visible = false;
+            int chieuCaoMenuDuLieu = icbDL_DSDiemGS.Height;
             if (StaticPool.isCoKhuonMat) chieuCaoMenuDuLieu += icbDL_DSKhuonMatCB.Height;
             if (StaticPool.isCoBienSo) chieuCaoMenuDuLieu += icbDL_DSBienSoCB.Height;
             panelSubMenuDuLieu.Height = chieuCaoMenuDuLieu;
@@ -2390,7 +2393,7 @@ namespace STM_AnNinh
 
                 // Du lieu
                 ShowIf(icbDuLieu, emp);
-                ShowIf(icbDL_DuLieuHeThong, emp);
+                ShowIf(icbDL_DuLieuHeThong, false); // ẩn: chỉ chứa danh sách Địa điểm
                 ShowIf(icbDL_DSDiemGS, emp);
                 ShowIf(icbDL_DSKhuonMatCB, emp && km);
                 ShowIf(icbDL_DSBienSoCB, emp && bs);

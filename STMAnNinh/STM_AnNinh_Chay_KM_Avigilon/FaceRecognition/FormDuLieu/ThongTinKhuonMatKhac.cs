@@ -1,17 +1,12 @@
 ﻿//using GMap.NET.MapProviders;
-//using GMap.NET.WindowsForms.Markers;
-//using GMap.NET.WindowsForms;
-//using GMap.NET;
 using Newtonsoft.Json;
 using SilverSea.Video.Tools;
 using System;
 using System.Collections.Generic;
 using System.Data;
 using System.Drawing;
-using System.Drawing.Imaging;
 using System.IO;
 using System.Windows.Forms;
-using System.Runtime.InteropServices;
 
 namespace STM_AnNinh
 {
@@ -31,20 +26,18 @@ namespace STM_AnNinh
             }
         }
 
+        Bitmap bmpGoc = null;
+
         public ThongTinKhuonMatKhac()
         {
             InitializeComponent();
-
-
         }
 
-        Bitmap bmpGoc = null;
 
         private void ThongTinKhuonMatKhac_Load(object sender, EventArgs e)
         {
             try
             {
-               
                 btnAdd.Enabled = true;
                 btnEdit.Enabled = true;
                 lblNgayGio.Text = objectKM.TenCam + " " + objectKM.EventDateTime.ToString("dd/MM/yyyy HH:mm:ss");
@@ -81,12 +74,6 @@ namespace STM_AnNinh
                                     int recy = Convert.ToInt32(dtr2["face_rec_y"].ToString());
                                     g.DrawString(hoTen, font, Brushes.Green, recx, recy - fontSize);
                                 }
-                                //else
-                                //{
-                                //    int recx = objectKM.FaceRecX;
-                                //    int recy = objectKM.FaceRecY;
-                                //    g.DrawString("KM", font, Brushes.Green, recx, recy - fontSize);
-                                //}
                             }
                         }
                     }
@@ -110,16 +97,9 @@ namespace STM_AnNinh
                         int recy = objectKM.FaceRecY;
                         g2.DrawString(hoTen, font2, Brushes.Red, recx, recy - fontSize);
                     }
-                    //else
-                    //{
-                    //    int recx = objectKM.FaceRecX;
-                    //    int recy = objectKM.FaceRecY;
-                    //    g2.DrawString("KM", font2, Brushes.Red, recx, recy - fontSize);
-                    //}
                 }
 
                 #endregion
-
 
                 btnDoiAnhGomNhom.Visible = File.Exists(objectKM.PathAIDacTinhKM);
 
@@ -173,8 +153,7 @@ namespace STM_AnNinh
                 else
                     camXuc = StaticPool.language != "en-US" ? "không" : "";
 
-
-                var khauTrang = objectKM.KhauTrang + ""; 
+                var khauTrang = objectKM.KhauTrang + "";
                 var deoKinh = objectKM.DeoKinh + "";
                 var rauRia = objectKM.RauRia + "";
                 if (khauTrang == "khau_trang")
@@ -207,13 +186,6 @@ namespace STM_AnNinh
                 txtKinhDo.Text = StaticPool.language != "en-US" ? "Kinh độ: " : "Longitude: " + objectKM.KinhDo;
                 txtViDo.Text = StaticPool.language != "en-US" ? "Vĩ độ : " : "Latitude: " + objectKM.ViDo;
 
-
-                //khoiTaoMapControl();
-                //hienViTriCamera();
-
-                //panelXemAnh.Width = panelXemAnh.Width + map.Width + 5;
-                //picAnhDoiTuong.Width = picAnhDoiTuong.Width + map.Width + 5;
-
                 if (picAnhDoiTuong.Image != null)
                 {
                     btnBatZoom.Visible = true;
@@ -224,81 +196,8 @@ namespace STM_AnNinh
             }
             catch (Exception ex)
             {
-                //Logger.ERROR("Lỗi truy cập CSDL/DisplayEventReport(): " + ex.ToString());
             }
-
-
-   
         }
-        #region Map
-        //GMapOverlay markers = new GMapOverlay("markers");
-
-        private void khoiTaoMapControl()
-        {
-            //map.MinZoom = 5;//Minimum Zoom
-            //map.MaxZoom = 100;//Maximum Zoom
-            //map.Zoom = 12;
-
-
-            //GMapProviders.GoogleMap.ApiKey = @"AIzaSyBCUP74RlosyRb1fwtY3o6taoY7sUFaPs8";
-            //GMaps.Instance.Mode = AccessMode.ServerAndCache;
-            //map.CacheLocation = @"cache";
-            //map.DragButton = MouseButtons.Left;
-            //map.MapProvider = GMapProviders.GoogleMap;
-            //map.ShowCenter = false;
-
-            //map.SetPositionByKeywords("Hanoi, Vietnam");
-
-        }
-        private void hienViTriCamera()
-        {
-            //try
-            //{
-
-
-
-
-
-            //    map.Overlays.Clear();
-            //    markers.Clear();
-
-            //    double _vido = Convert.ToDouble(objectKM.ViDo);
-            //    double _kinhDo = Convert.ToDouble(objectKM.KinhDo);
-
-            //    PointLatLng pointCam = new PointLatLng(_vido, _kinhDo);
-            //    Bitmap iconCam = Properties.Resources.blue;
-
-            //    GMarkerGoogle marker = new GMarkerGoogle(pointCam, iconCam);
-            //    marker.ToolTip = new GMapToolTip(marker);
-            //    marker.ToolTip.Fill = new SolidBrush(Color.DarkOrange);
-            //    marker.ToolTip.Foreground = new SolidBrush(Color.White);
-            //    marker.ToolTip.Stroke = new Pen(new SolidBrush(Color.Red));
-            //    marker.ToolTip.Offset = new Point(30, -30);
-
-            //    marker.ToolTipMode = MarkerTooltipMode.Always;
-            //    marker.ToolTipText = $" - Tên điểm GS: {objectKM.TenCam}.\n - Vĩ độ: {pointCam.Lat}.\n - Kinh độ: {pointCam.Lng}";
-
-
-
-
-            //    markers.Markers.Add(marker);
-            //    map.Overlays.Add(markers);
-
-            //    //map.ZoomAndCenterMarkers("markers");
-            //    map.Position = pointCam;
-
-            //    map.Zoom--;
-            //    map.Zoom++;
-
-            //}
-            //catch (Exception ex)
-            //{
-            //    Configuration.logger.Error(ex.ToString());
-            //}
-        }
-
-        #endregion
-
         private void picAnhDoiTuong_DoubleClick(object sender, EventArgs e)
         {
             if (picAnhDoiTuong.Image != null)
@@ -322,7 +221,6 @@ namespace STM_AnNinh
             }
             catch (Exception ex)
             {
-                //logger.Error(ex.ToString());
             }
         }
 
@@ -341,7 +239,6 @@ namespace STM_AnNinh
                 {
                     if (MainForm.configs.currentUser.Has("employee.create"))
                     {
-
                         string tienTo = "NV_";
                         DateTime now = MainForm.configs.GetDateTimeFromServer();
                         string pathFileAnh = "";
@@ -353,7 +250,6 @@ namespace STM_AnNinh
                             File.Copy(objectKM.PathAIDacTinhKM, pathFileAnh + "DacDiemAI", true);
 
                             frmChiTietNguoiCB frm = new frmChiTietNguoiCB();
-                            //frm.hienAnhDangKyNhanh(imageFile);
                             frm.hienAnhDangKyNhanh(pathFileAnh);
 
                             if (frm.ShowDialog() == DialogResult.OK)
@@ -368,7 +264,7 @@ namespace STM_AnNinh
                                         if (frmNew.ShowDialog() == DialogResult.OK)
                                         {
                                             MainForm.configs.UpdateCapNhapThongTin();
-                                            //gui lenh cap nhat du lieu sang FaceVerifyBienBac                                    
+                                            //gui lenh cap nhat du lieu sang FaceVerifyBienBac
                                         }
                                     }
                                     else
@@ -409,7 +305,7 @@ namespace STM_AnNinh
                     return;
                 }
                 else
-                { 
+                {
                     if (MainForm.configs.currentUser.Has("employee.update"))
                     {
                         string tienTo = "NV_";
@@ -424,10 +320,8 @@ namespace STM_AnNinh
 
                             frmDanhSachNguoiCB frm = new frmDanhSachNguoiCB();
 
-                            //frm.fileAnhBoSungNhanh = imageFile;
                             frm.fileAnhBoSungNhanh = pathFileAnh;
                             frm.ShowDialog();
-
                         }
                         else
                         {
@@ -474,7 +368,6 @@ namespace STM_AnNinh
 
         private void btnBatZoom_Click(object sender, EventArgs e)
         {
-
             if (panelXemAnh.Visible == false)
             {
                 panelXemAnh.Visible = true;
@@ -509,7 +402,6 @@ namespace STM_AnNinh
             }
             catch (Exception ex)
             {
-                //logger.Error(ex.ToString());
             }
         }
 
@@ -517,7 +409,6 @@ namespace STM_AnNinh
         {
             try
             {
-                //if (MainForm.configs.currentUser.Has("event_report.update"))
                 if (MainForm.configs.currentUser != null)
                 {
                     frmXacNhanXuLyCanhBao frm = new frmXacNhanXuLyCanhBao();
@@ -542,7 +433,6 @@ namespace STM_AnNinh
                 else
                 {
                     frmMessage frm = new frmMessage();
-                    //frm.Message = "Tài khoản của bạn không được quyền thao tác này";
                     frm.Message = StaticPool.language != "en-US" ? "Bạn chưa đăng nhập" : "You are not logged in yet";
                     frm.ShowDialog();
                 }

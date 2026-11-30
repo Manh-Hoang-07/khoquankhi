@@ -12,7 +12,7 @@
     <OutputType>WinExe</OutputType>
     <AppDesignerFolder>Properties</AppDesignerFolder>
     <RootNamespace>STM_AnNinh</RootNamespace>
-    <AssemblyName>CMS-AIS_ANPR</AssemblyName>
+    <AssemblyName>CMS-AIS</AssemblyName>
     <FileUpgradeFlags>
     </FileUpgradeFlags>
     <UpgradeBackupLocation>

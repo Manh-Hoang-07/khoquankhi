@@ -3,20 +3,12 @@ using System;
 using System.Windows.Forms;
 using System.Drawing;
 using System.IO;
-using System.Collections.Generic;
 using SilverSea.Video.Tools;
-//using GMap.NET;
-//using GMap.NET.MapProviders;
-//using GMap.NET.WindowsForms;
-//using GMap.NET.WindowsForms.Markers;
-using OfficeOpenXml;
-using System.Runtime.InteropServices;
 
 namespace STM_AnNinh
 {
     public partial class ThongTinAnNinh : Form
     {
-
         public string MaUID = Ulid.NewUlid().ToString();
         public bool isDaLuuUIDLanDau = false;
         public Int64 countLapLai = 0;
@@ -124,12 +116,9 @@ namespace STM_AnNinh
             }
         }
 
-
         public ThongTinAnNinh()
         {
             InitializeComponent();
-
-
         }
 
         private void ThongTinAnNinh_Load(object sender, EventArgs e)
@@ -226,14 +215,10 @@ namespace STM_AnNinh
                 txtKinhDo.Text = StaticPool.language != "en-US" ? "Kinh độ : " : "Longitude: " + objectAN.KinhDo;
                 txtViDo.Text = StaticPool.language != "en-US" ? "Vĩ độ : " : "Latitude: " + objectAN.ViDo;
 
-                khoiTaoMapControl();
-
-                hienViTriCamera();
                 MainForm.configs.isKichHienThongTinBS = false;
             }
             catch (Exception ex)
             {
-                //MessageBox.Show(ex.ToString());
             }
         }
         private Bitmap VeHinhChuNhatLenAnh(string pathFile)
@@ -264,7 +249,6 @@ namespace STM_AnNinh
 
         private void btnCopyAnh_Click(object sender, EventArgs e)
         {
-
             try
             {
                 if (System.IO.File.Exists(objectAN.PathImageToanCanh))
@@ -276,84 +260,11 @@ namespace STM_AnNinh
                         System.IO.File.Copy(objectAN.PathImageToanCanh, copyAdrress);
                     }
                 }
-
             }
             catch (Exception ex)
             {
-                //logger.Error(ex.ToString());
             }
         }
-
-        #region Map
-        //GMapOverlay markers = new GMapOverlay("markers");
-        private void khoiTaoMapControl()
-        {
-            //map.MinZoom = 5;//Minimum Zoom
-            //map.MaxZoom = 100;//Maximum Zoom
-            //map.Zoom = 12;
-
-            //GMapProviders.GoogleMap.ApiKey = @"AIzaSyBCUP74RlosyRb1fwtY3o6taoY7sUFaPs8";
-            //GMaps.Instance.Mode = AccessMode.ServerAndCache;
-            //map.CacheLocation = @"cache";
-            //map.DragButton = MouseButtons.Left;
-            //map.MapProvider = GMapProviders.GoogleMap;
-            //map.ShowCenter = false;
-
-            //map.SetPositionByKeywords("Hanoi, Vietnam");
-        }
-
-        private void hienViTriCamera()
-        {
-            //try
-            //{
-            //    map.Overlays.Clear();
-            //    markers.Clear();
-
-            //    double _vido = Convert.ToDouble(objectAN.ViDo);
-            //    double _kinhDo = Convert.ToDouble(objectAN.KinhDo);
-
-            //    PointLatLng pointCam = new PointLatLng(_vido, _kinhDo);
-            //    Bitmap iconCam = Properties.Resources.blue;
-
-            //    GMarkerGoogle marker = new GMarkerGoogle(pointCam, iconCam);
-            //    marker.ToolTip = new GMapToolTip(marker);
-            //    marker.ToolTip.Fill = new SolidBrush(Color.DarkOrange);
-            //    marker.ToolTip.Foreground = new SolidBrush(Color.White);
-            //    marker.ToolTip.Stroke = new Pen(new SolidBrush(Color.Red));
-            //    marker.ToolTip.Offset = new Point(30, -30);
-
-            //    marker.ToolTipMode = MarkerTooltipMode.Always;
-
-            //    if (objectAN.LoaiBaoCao == "dam_dong")
-            //    {
-            //        marker.ToolTipText = $" - CẢNH BÁO ĐÁM ĐÔNG \n - Tên điểm GS: {objectAN.TenCam}.\n - Vĩ độ: {pointCam.Lat}.\n - Kinh độ: {pointCam.Lng}";
-            //    }
-            //    else if (objectAN.LoaiBaoCao == "vung_cam")
-            //    {
-            //        marker.ToolTipText = $" - CẢNH BÁO VÙNG CẤM \n - Tên điểm GS: {objectAN.TenCam}.\n - Vĩ độ: {pointCam.Lat}.\n - Kinh độ: {pointCam.Lng}";
-            //    }
-            //    else
-            //    {
-            //        marker.ToolTipText = $" - CẢNH BÁO AN NINH \n - Tên điểm GS: {objectAN.TenCam}.\n - Vĩ độ: {pointCam.Lat}.\n - Kinh độ: {pointCam.Lng}";
-            //    }
-
-            //    markers.Markers.Add(marker);
-            //    map.Overlays.Add(markers);
-
-            //    map.Position = pointCam;
-
-            //    map.Zoom--;
-            //    map.Zoom++;
-
-            //}
-            //catch (Exception ex)
-            //{
-            //    Configuration.logger.Error(ex.ToString());
-            //}
-        }
-
-        #endregion
-
 
         private void timerAutoClose_Tick(object sender, EventArgs e)
         {
@@ -361,7 +272,6 @@ namespace STM_AnNinh
             {
                 lblTime.Text = countDemNguoc.ToString();
                 countDemNguoc--;
-
             }
             else
             {
@@ -386,9 +296,5 @@ namespace STM_AnNinh
                 return;
             }
         }
-
-
-        
-
     }
 }

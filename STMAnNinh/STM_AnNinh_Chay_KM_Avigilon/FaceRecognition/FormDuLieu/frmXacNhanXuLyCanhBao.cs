@@ -1,22 +1,17 @@
 ﻿using System;
-using System.Collections.Generic;
-using System.ComponentModel;
-using System.Data;
-using System.Drawing;
-using System.Linq;
-using System.Text;
 using System.Windows.Forms;
 
 namespace STM_AnNinh
 {
     public partial class frmXacNhanXuLyCanhBao : Form
     {
+        // ghi chu
+        private string lydo = "";
+
         public frmXacNhanXuLyCanhBao()
         {
             InitializeComponent();
         }
-        // ghi chu
-        private string lydo = "";
         public string LyDo
         {
             get { return lydo; }

@@ -1,16 +1,12 @@
 ﻿using System;
-using System.Collections.Generic;
-using System.ComponentModel;
-using System.Data;
-using System.Drawing;
-using System.Linq;
-using System.Text;
 using System.Windows.Forms;
 
 namespace STM_AnNinh
 {
     public partial class frmChonCamMoCua : Form
     {
+        private string listIndexCameraMoCua = "";
+
         public frmChonCamMoCua()
         {
             InitializeComponent();
@@ -23,7 +19,6 @@ namespace STM_AnNinh
         {
             get { return chkTatCa.Checked; }
         }
-        private string listIndexCameraMoCua = "";
         public string ListIndexCameraMoCua
         {
             get { return listIndexCameraMoCua; }

@@ -1,16 +1,15 @@
 ﻿using System;
-using System.Collections.Generic;
-using System.ComponentModel;
-using System.Data;
 using System.Drawing;
-using System.Linq;
-using System.Text;
 using System.Windows.Forms;
 
 namespace STM_AnNinh
 {
     public partial class frmReplatePlateImage : Form
     {
+        private Bitmap vehicleImage = null;
+        private Rectangle rect = new Rectangle();
+        private Bitmap imageOut = null;
+
         public frmReplatePlateImage()
         {
             InitializeComponent();
@@ -18,16 +17,13 @@ namespace STM_AnNinh
             this.DoubleBuffered = true;
         }
 
-        private Bitmap vehicleImage = null;
         public Bitmap VehicleImage
         {
             get { return vehicleImage; }
             set { vehicleImage = value; }
         }
 
-        private Rectangle rect = new Rectangle();
 
-        private Bitmap imageOut = null;
         public Bitmap ImageOut
         {
             get { return imageOut; }

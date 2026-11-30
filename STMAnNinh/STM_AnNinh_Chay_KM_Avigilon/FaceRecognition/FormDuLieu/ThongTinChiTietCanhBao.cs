@@ -1,34 +1,16 @@
-﻿using Newtonsoft.Json;
-using SilverSea.Video.Tools;
+﻿using SilverSea.Video.Tools;
 using System;
-using System.Collections.Generic;
-using System.ComponentModel;
 using System.Data;
 using System.Drawing;
-using System.Drawing.Imaging;
-using System.IO;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using System.Windows.Forms;
 
 namespace STM_AnNinh
 {
     public partial class ThongTinChiTietCanhBao : Form
     {
-        public ThongTinChiTietCanhBao()
-        {
-            InitializeComponent();
-            if (Screen.PrimaryScreen.Bounds.Width < 1900)
-            {
-                this.WindowState = FormWindowState.Maximized;
-            }
-        }
-
         public Int64 IDEvent = -1;
         public string fileAnhAI = "";
         public string tblTenBang = "";
-        
         public DateTime dtEvent = DateTime.Now;
         //0-Khuôn mặt
         //1-Cảnh báo đánh nhau
@@ -43,18 +25,29 @@ namespace STM_AnNinh
         string imageFileToanCanh = "";
         string fileAnhGoc = "";
         string maUID = "";
-        //string imageFileDangKy = "";
         string currentFileAnhTrungKhop = "";
         string diemDoiChieuHienThi = "";
-
         string CameraID = "";
         string rtspLink = "";
         string tenCam = "";
+        string ipMayXuLy = "";
+        string recodingPath = "";
+
+        public ThongTinChiTietCanhBao()
+        {
+            InitializeComponent();
+            if (Screen.PrimaryScreen.Bounds.Width < 1900)
+            {
+                this.WindowState = FormWindowState.Maximized;
+            }
+        }
+
+
+
         private async void ThongTinDoiTuong_Load(object sender, EventArgs e)
         {
             try
             {
-                //btnXemCamera.Visible = MainForm.configs.isDangChayBaoCaoCapNhat;
                 int fontSize = 30;
                 Font font = new Font("Arial", fontSize, FontStyle.Bold, GraphicsUnit.Pixel);
 
@@ -104,13 +97,10 @@ namespace STM_AnNinh
                 }
 
                 //lay du lieu ảnh hiện tại
-                //string tblTenBang = "tblEventBS_" + dtEvent.ToString("yyyy_MM");
                 DataTable table = new DataTable();
                 if (loaiBaoCao <= 11)
                     table = MainForm.configs.Try(() => MainForm.configs.Repo.Events.GetTableById(tblTenBang, IDEvent), (DataTable)null);
 
-                //MessageBox.Show(commandString);
-                //MessageBox.Show(loaiBaoCao.ToString());
                 if (table != null)
                 {
                     int numRows = table.Rows.Count;
@@ -138,16 +128,11 @@ namespace STM_AnNinh
                             {
                                 imageFile = dtr["image_file"].ToString();
                                 if (imageFile.Contains("100ID"))
-                                {                               
+                                {
                                     int index_view100id = imageFile.IndexOf("100ID");
                                     string imageFile_crop = imageFile.Substring(index_view100id + 6);
                                     int index_ = imageFile_crop.IndexOf("_");
                                     CameraID = imageFile_crop.Substring(0, index_);
-
-                                    //if (CameraID != "")
-                                    //{
-                                    //    MainForm.configs.LoadDiemGiamSat_RTSP(MainForm.configs.databaseConnection_AN, CameraID, ref rtspLink, ref tenCam);
-                                    //}
                                 }
                             }
                             else if (loaiBaoCao == 9 || loaiBaoCao == 10 || loaiBaoCao == 11)
@@ -158,26 +143,17 @@ namespace STM_AnNinh
                                     lblNgayGio.Text = vitri + " " + dtTime.ToString("dd/MM/yyyy HH:mm:ss") + " " + bienso;
                                 if (imageFile.Contains("100ID"))
                                 {
-                                    //D:\DuLieuAnhBS\2022_Thang_10\01_10_2022\Cam10\110642_384_TN_Cam10_View100ID_999_2_10BBAI.jpgTN0.jpg
                                     int index_view100id = imageFile.IndexOf("100ID");
                                     string imageFile_crop = imageFile.Substring(index_view100id + 6);
                                     int index_ = imageFile_crop.IndexOf("_");
                                     CameraID = imageFile_crop.Substring(0, index_);
-
-                                    //if (CameraID != "")
-                                    //{
-                                    //    MainForm.configs.LoadDiemGiamSat_RTSP(MainForm.configs.databaseConnection_GT, CameraID, ref rtspLink, ref tenCam);
-                                    //}
                                 }
-
                             }
 
                             fileAnhGoc = imageFile;
                             ipMayXuLy = dtr["processing_ip"].ToString();
                             recodingPath = imageFile + ".mp4";
-                            //MessageBox.Show(imageFile);
                             MainForm.configs.hienAnh(imageFile, picAnhDoiTuong, ipMayXuLy);
-                            //await MainForm.configs.hienAnh(imageFile, picAnhDoiTuong, ipMayXuLy);
 
                             if (loaiBaoCao == 7 || loaiBaoCao == 1)
                             {
@@ -185,11 +161,9 @@ namespace STM_AnNinh
                             }
                             else
                                 await MainForm.configs.hienAnh(imageFile + ".jpg", picMatDoiTuong0, ipMayXuLy);
-
                         }
                         catch (Exception ex)
                         {
-                            //MessageBox.Show(ex.ToString());
                         }
                     }
                 }
@@ -221,43 +195,21 @@ namespace STM_AnNinh
             {
                 Bitmap bmp = (Bitmap)picAnhDoiTuong.Image;
                 saveFileDialog1.FileName = fileAnhGoc.Substring(fileAnhGoc.LastIndexOf("\\") + 1);
-                //saveFileDialog1.FileName = "anh" + DateTime.Now.ToString("dd_MM_yyyy_HH_mm_ss");
                 if (saveFileDialog1.ShowDialog() == DialogResult.OK)
                 {
                     // create video source
                     string copyAdrress = saveFileDialog1.FileName;
-                    //System.IO.File.Copy(fileAnhGoc, copyAdrress);
                     MainForm.configs.SaveImage(bmp, copyAdrress);
-                }        
+                }
             }
             catch (Exception ex)
             {
-                //logger.Error(ex.ToString());
             }
         }
 
-        string ipMayXuLy = "";
-        string recodingPath = "";
 
         private void btnVideo_Click(object sender, EventArgs e)
         {
-            ////string recodingPath = dataGridView1.CurrentRow.Cells["RecodingPathColumn"].Value.ToString();
-            ////string ipMayXuLy = dataGridView1.CurrentRow.Cells["IPMayXuLyColumn"].Value.ToString();
-
-            ////string fileDownload = "video\\" + recodingPath.Substring(recodingPath.LastIndexOf('\\') + 1);
-            //string fileDownload = Application.StartupPath + "\\video\\" + recodingPath.Substring(recodingPath.LastIndexOf('\\') + 1);
-
-            //if (!System.IO.File.Exists(fileDownload))
-            //{
-            //    MainForm.configs.DownloadVideo(recodingPath, fileDownload, ipMayXuLy);
-            //}
-
-            //if (System.IO.File.Exists(fileDownload))
-            //{
-            //    System.Diagnostics.Process process = new System.Diagnostics.Process();
-            //    process.StartInfo.FileName = fileDownload;
-            //    process.Start();
-            //}
         }
 
         private void btnBatZoom_Click(object sender, EventArgs e)
@@ -349,19 +301,6 @@ namespace STM_AnNinh
 
         private void btnXemCamera_Click(object sender, EventArgs e)
         {
-            //try
-            //{
-            //    ObjectCamera objectCamera = new ObjectCamera();
-            //    objectCamera.tenCam = tenCam;
-            //    objectCamera.linkRTSP = rtspLink;
-            //    frmViewCamera frm = new frmViewCamera();
-            //    frm.objectCamera = objectCamera;
-            //    frm.ShowDialog();
-            //}
-            //catch (Exception ex)
-            //{
-            //    Configuration.logger.Error(ex.ToString());
-            //}
         }
     }
 }

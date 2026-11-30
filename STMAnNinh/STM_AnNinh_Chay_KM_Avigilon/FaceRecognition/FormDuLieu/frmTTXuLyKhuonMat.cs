@@ -2,43 +2,37 @@
 using SilverSea.Video.Tools;
 using System;
 using System.Collections.Generic;
-using System.ComponentModel;
 using System.Data;
 using System.Drawing;
-using System.Drawing.Imaging;
 using System.IO;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using System.Windows.Forms;
 
 namespace STM_AnNinh
 {
     public partial class frmTTXuLyKhuonMat : Form
     {
-        public frmTTXuLyKhuonMat()
-        {
-            InitializeComponent();
-        }
-
         public int indexCamera = 0;
         Font font = new Font("Arial", 30);
         SolidBrush blueBrush = new SolidBrush(Color.Yellow);
         Pen penBlue = new Pen(Color.Yellow, 5);
         Pen penGreen = new Pen(Color.Green, 5);
+        DateTime lastDateTime = DateTime.Now;
 
-        //string imageFileDangKy = "";
+        public frmTTXuLyKhuonMat()
+        {
+            InitializeComponent();
+        }
+
+
         private void ThongTinDoiTuong_Load(object sender, EventArgs e)
         {
             lblTieuDe.Text = "CAMERA: " + MainForm.configs.cameras[indexCamera].TextOverlay;
 
             //lay du lieu ảnh hiện tại
 
-
             timerSQL.Start();
         }
 
-        DateTime lastDateTime = DateTime.Now;
         private void LoadDuLieu()
         {
             try
@@ -92,8 +86,6 @@ namespace STM_AnNinh
                                         }
                                     }
                                 }
-
-
                             }
                             else
                                 picAnhDoiTuong.Image = null;
@@ -131,7 +123,6 @@ namespace STM_AnNinh
 
         private void dateTimePicker1_ValueChanged(object sender, EventArgs e)
         {
-
         }
 
         private void timerSQL_Tick(object sender, EventArgs e)

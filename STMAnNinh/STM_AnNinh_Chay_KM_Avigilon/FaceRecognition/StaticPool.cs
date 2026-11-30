@@ -29,7 +29,7 @@ namespace STM_AnNinh
         public static bool prepareToRestartOrShutdown = false;
 
         // các chức năng AI được bật
-        public static bool isCoKhuonMat = false;
+        public static bool isCoKhuonMat = true;
         public static bool isCoBienSo = true;
         public static bool isCoDamDong = false;
         public static bool isCoVungCam = false;
@@ -44,10 +44,10 @@ namespace STM_AnNinh
         public static bool showAbout = true;
 
         // thông tin hệ thống hiển thị
-        public static string SystemName = "CMS-AIS_ANPR";
-        public static string SystemDescription = "CMS-AIS_ANPR Software";
-        public static string copyright = "Copyright © Silver Sea Software 2010 - 2025";
-        public static string buildDate = "Buid Date: 17/11/2025";
+        public static string SystemName = "CMS-AIS";
+        public static string SystemDescription = "CMS-AIS Software";
+        public static string copyright = "Copyright © Silver Sea Software 2010 - 2026";
+        public static string buildDate = "Buid Date: 26/11/2026";
         public static string Information = "Thông báo";
         public static string License = "";
 

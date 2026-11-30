@@ -1,16 +1,13 @@
 ﻿using System;
-using System.Collections.Generic;
-using System.ComponentModel;
-using System.Data;
-using System.Drawing;
-using System.Linq;
-using System.Text;
 using System.Windows.Forms;
 
 namespace STM_AnNinh
 {
     public partial class frmThongTin : Form
     {
+        private string thongTin = "";
+        private int thongTinSoTien = 0;
+
         public frmThongTin()
         {
             InitializeComponent();
@@ -21,14 +18,12 @@ namespace STM_AnNinh
             set { lblTieuDe.Text = value; }
         }
 
-        private string thongTin = "";
         public string ThongTin
         {
             get { return thongTin; }
             set { thongTin = value; }
         }
 
-        private int thongTinSoTien = 0;
         public int ThongTinSoTien
         {
             get { return thongTinSoTien; }
@@ -40,16 +35,8 @@ namespace STM_AnNinh
             txtThongTin.Text = thongTin;
             numThongTin.Value = thongTinSoTien;
 
-            //if (lblTieuDe.Text.ToUpper().Contains("MỨC TIỀN"))
-            //{
-            //    numThongTin.Visible = true;
-            //    txtThongTin.Visible = false;
-            //}
-            //else
-            {
-                numThongTin.Visible = false;
-                txtThongTin.Visible = true;
-            }
+            numThongTin.Visible = false;
+            txtThongTin.Visible = true;
         }
 
         private void btnOK_Click(object sender, EventArgs e)
@@ -80,6 +67,5 @@ namespace STM_AnNinh
 
             return base.ProcessCmdKey(ref msg, keyData);
         }
-        
     }
 }
