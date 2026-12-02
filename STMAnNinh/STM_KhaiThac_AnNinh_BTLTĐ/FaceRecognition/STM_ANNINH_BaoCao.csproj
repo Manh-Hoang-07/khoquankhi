@@ -829,6 +829,12 @@
     <Compile Include="ObjectClass\NhanVien.cs" />
     <Compile Include="ObjectClass\NhanVienCollection.cs" />
     <Compile Include="Configuration.cs" />
+    <Compile Include="FormThietLapCauHinh\frmCauHinhThongBao.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <EmbeddedResource Include="Migrations\V002__thong_bao.sql">
+      <LogicalName>Migrations.V002__thong_bao.sql</LogicalName>
+    </EmbeddedResource>
     <EmbeddedResource Include="Migrations\V001__recording_files.sql">
       <LogicalName>Migrations.V001__recording_files.sql</LogicalName>
     </EmbeddedResource>

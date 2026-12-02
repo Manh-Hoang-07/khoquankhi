@@ -1,5 +1,5 @@
 {
-  "khuonMat": true,
+  "khuonMat": false,
   "bienSo": true,
   "anNinh": ["khoi_chay", "dam_dong", "vung_cam", "vung_cam_km", "danh_nhau"],
 

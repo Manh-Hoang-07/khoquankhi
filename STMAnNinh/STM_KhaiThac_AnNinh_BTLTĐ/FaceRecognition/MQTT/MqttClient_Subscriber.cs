@@ -191,6 +191,7 @@ namespace STM_KhaiThac_AnNinh
         /// <param name="x">The MQTT client connected event args.</param>
         private void OnSubscriberConnected(MqttClientConnectedEventArgs x)
         {
+            Configuration.logger.Information("MQTT subscriber đã kết nối " + serverIP + ":" + serverPort);
         }
 
         /// <summary>
@@ -199,6 +200,7 @@ namespace STM_KhaiThac_AnNinh
         /// <param name="x">The MQTT client disconnected event args.</param>
         private void OnSubscriberDisconnected(MqttClientDisconnectedEventArgs x)
         {
+            Configuration.logger.Warning("MQTT subscriber mất kết nối " + serverIP + ":" + serverPort + (x != null && x.Exception != null ? ": " + x.Exception.Message : ""));
         }
 
         /// <summary>
@@ -207,6 +209,7 @@ namespace STM_KhaiThac_AnNinh
         /// <param name="x">The MQTT application message received event args.</param>
         private void OnSubscriberMessageReceived(MqttApplicationMessageReceivedEventArgs x)
         {
+            Configuration.logger.Debug("MQTT nhận topic " + x.ApplicationMessage.Topic);
             string item = x.ApplicationMessage.ConvertPayloadToString();
             string topic = x.ApplicationMessage.Topic;
 

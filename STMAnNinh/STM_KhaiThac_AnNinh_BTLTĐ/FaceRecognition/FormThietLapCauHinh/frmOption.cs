@@ -359,18 +359,13 @@ namespace STM_KhaiThac_AnNinh
 
         private void btnSMS_Click(object sender, EventArgs e)
         {
-            frmSMS frm = new frmSMS();
-            if (frm.ShowDialog() == DialogResult.OK)
-            {
-            }
+            // Cấu hình gửi tin (Email/Zalo/SMS) dùng chung một form; việc gửi do CMS-AIS thực hiện
+            new frmCauHinhThongBao().ShowDialog();
         }
 
         private void btnEmail_Click(object sender, EventArgs e)
         {
-            frmEmail frm = new frmEmail();
-            if (frm.ShowDialog() == DialogResult.OK)
-            {
-            }
+            new frmCauHinhThongBao().ShowDialog();
         }
 
 

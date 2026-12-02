@@ -31,7 +31,7 @@ try {
     }
     Run-Psql "postgres" @("-c", "create database `"$Database`" encoding 'UTF8'")
 
-    foreach ($f in "01_rbac.sql", "02_tables.sql", "03_partitions.sql", "04_triggers.sql", "05_rbac_seed.sql", "07_seed_cau_hinh.sql") {
+    foreach ($f in "01_rbac.sql", "02_tables.sql", "03_partitions.sql", "04_triggers.sql", "05_rbac_seed.sql", "07_seed_cau_hinh.sql", "09_thong_bao.sql") {
         Write-Host "Nạp $f ..."
         Run-Psql $Database @("-f", (Join-Path $PSScriptRoot $f))
     }

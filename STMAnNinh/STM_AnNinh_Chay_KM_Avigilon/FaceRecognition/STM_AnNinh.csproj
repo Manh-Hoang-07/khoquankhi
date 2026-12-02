@@ -267,6 +267,7 @@
     </Reference>
     <Reference Include="System.DirectoryServices" />
     <Reference Include="System.Drawing" />
+    <Reference Include="System.Net.Http" />
     <Reference Include="System.Management" />
     <Reference Include="System.Memory, Version=4.0.1.2, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
       <HintPath>..\packages\System.Memory.4.5.5\lib\net461\System.Memory.dll</HintPath>
@@ -622,6 +623,12 @@
     <Compile Include="ObjectClass\NhanVien.cs" />
     <Compile Include="ObjectClass\NhanVienCollection.cs" />
     <Compile Include="Configuration.cs" />
+    <Compile Include="Notify\NotifyChannels.cs" />
+    <Compile Include="Notify\NotifyService.cs" />
+    <EmbeddedResource Include="..\Database\09_thong_bao.sql">
+      <LogicalName>Notify.09_thong_bao.sql</LogicalName>
+      <Link>Notify\09_thong_bao.sql</Link>
+    </EmbeddedResource>
     <Compile Include="Repository\CameraRepository.cs" />
     <Compile Include="Repository\RepoMap.cs" />
     <Compile Include="Repository\Entities.cs" />

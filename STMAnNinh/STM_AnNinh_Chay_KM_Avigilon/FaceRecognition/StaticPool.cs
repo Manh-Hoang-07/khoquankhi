@@ -29,7 +29,7 @@ namespace STM_AnNinh
         public static bool prepareToRestartOrShutdown = false;
 
         // các chức năng AI được bật
-        public static bool isCoKhuonMat = true;
+        public static bool isCoKhuonMat = false;
         public static bool isCoBienSo = true;
         public static bool isCoDamDong = false;
         public static bool isCoVungCam = false;

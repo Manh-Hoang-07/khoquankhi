@@ -619,8 +619,21 @@ namespace STM_AnNinh
         #endregion
 
         #region load main form        
+        private Notify.NotifyService notifyService;
+
         private void MainForm_Load(object sender, EventArgs e)
         {
+            // Luồng gửi cảnh báo Email/Zalo/SMS; chỉ máy được chọn trong tbl_notify_settings.sender_machine mới gửi
+            try
+            {
+                notifyService = new Notify.NotifyService(configs.db);
+                notifyService.Start();
+            }
+            catch (Exception ex)
+            {
+                Configuration.logger.Error("Không khởi động được NotifyService: " + ex.Message);
+            }
+
             if (StaticPool.language == "vi")
             {
                 icbTG_NgonNgu.Tag = "English";
@@ -1689,6 +1702,9 @@ namespace STM_AnNinh
         private ThongTinAnNinh frmThongTinAnNinh;
         private void HienThiCanhBaoLenGiaoDien(KetQuaObjectAI ketQuaDamDongVungCam, string sound)
         {
+            // Gửi sự kiện sang BTLTĐ (báo cáo cập nhật) trước và KHÔNG phụ thuộc việc có hiện ảnh/popup trên màn hình này:
+            // trước đây lệnh này nằm sau popup ShowDialog và trong điều kiện isHienThiAnh nên tắt "Hiển thị ảnh" là BTLTĐ mất sự kiện.
+            GuiMQTTEventAN(ketQuaDamDongVungCam);
             try
             {
                 if (isHienThiAnh && !configs.isKichHienThongTinBS)
@@ -1740,7 +1756,6 @@ namespace STM_AnNinh
                                 }
                             //});
                         }
-                        GuiMQTTEventAN(ketQuaDamDongVungCam);
                         //// gửi về viewpro
 
                         //Task.Run(() => SendAnNinhEventToViewPro(ketQuaDamDongVungCam));
@@ -2004,8 +2019,7 @@ namespace STM_AnNinh
             {
                 try
                 {
-                    mqtt_publisher.Topic = "STM_AnNinh/BienSo";
-                    mqtt_publisher.Publish(JsonConvert.SerializeObject(kqObjectAI));
+                    mqtt_publisher.Publish("STM_AnNinh/BienSo", JsonConvert.SerializeObject(kqObjectAI));
 
                 }
                 catch (Exception ex)
@@ -2033,8 +2047,7 @@ namespace STM_AnNinh
                         // Convert byte[] to Base64 String
                         base64String = Convert.ToBase64String(imageBytes);
                     }
-                    mqtt_publisher.Topic = "STM_AnNinh/Cam";
-                    mqtt_publisher.Publish(base64String);
+                    mqtt_publisher.Publish("STM_AnNinh/Cam", base64String);
 
                 }
                 catch (Exception ex)
@@ -2052,8 +2065,7 @@ namespace STM_AnNinh
             {
                 try
                 {
-                    mqtt_publisher.Topic = "STM_AnNinh/KhuonMat";
-                    mqtt_publisher.Publish(JsonConvert.SerializeObject(kqObjectAI));
+                    mqtt_publisher.Publish("STM_AnNinh/KhuonMat", JsonConvert.SerializeObject(kqObjectAI));
 
                 }
                 catch (Exception ex)
@@ -2071,8 +2083,7 @@ namespace STM_AnNinh
             {
                 try
                 {
-                    mqtt_publisher.Topic = "STM_AnNinh/AnNinh";
-                    mqtt_publisher.Publish(JsonConvert.SerializeObject(kqObjectAI));
+                    mqtt_publisher.Publish("STM_AnNinh/AnNinh", JsonConvert.SerializeObject(kqObjectAI));
 
                 }
                 catch (Exception ex)
@@ -2196,6 +2207,7 @@ namespace STM_AnNinh
                         StaticPool.prepareToRestartOrShutdown = true;
                         // stop update status
                         timerStatus.Stop();
+                        if (notifyService != null) notifyService.Stop();
                         backgroundWorkerReloadDatabase.CancelAsync();
 
 

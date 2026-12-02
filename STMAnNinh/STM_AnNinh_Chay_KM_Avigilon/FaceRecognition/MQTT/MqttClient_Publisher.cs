@@ -163,7 +163,13 @@ namespace STM_AnNinh
             }
         }
 
-        public async void Publish(string data)
+        public void Publish(string data)
+        {
+            Publish(topic, data);
+        }
+
+        /// <summary>Gửi với topic truyền vào theo từng lần (an toàn khi nhiều luồng cùng gửi; không dùng thuộc tính Topic dùng chung).</summary>
+        public async void Publish(string messageTopic, string data)
         {
             try
             {
@@ -172,7 +178,7 @@ namespace STM_AnNinh
                     var payload = Encoding.UTF8.GetBytes(data);
                     //var message = new MqttApplicationMessageBuilder().WithTopic("view100/anpr").WithPayload(payload).WithQualityOfServiceLevel(MqttQualityOfServiceLevel.AtLeastOnce).WithRetainFlag().Build();
                     var message = new MqttApplicationMessageBuilder()
-                        .WithTopic(topic)
+                        .WithTopic(messageTopic)
                         .WithPayload(payload)
                         .WithQualityOfServiceLevel(qosMode == 2 ? MqttQualityOfServiceLevel.ExactlyOnce : (qosMode == 1 ? MqttQualityOfServiceLevel.AtLeastOnce : MqttQualityOfServiceLevel.AtMostOnce))
                         //.WithRetainFlag() // 
@@ -210,8 +216,7 @@ namespace STM_AnNinh
         /// <param name="x">The MQTT client connected event args.</param>
         private void OnPublisherConnected(MqttClientConnectedEventArgs x)
         {
-            //MessageBox.Show("Publisher Connected", "ConnectHandler", MessageBoxButtons.OK, MessageBoxIcon.Information);
-            //this.BeginInvoke((MethodInvoker)delegate { label1.Text = "Publisher Connected"; });
+            Configuration.logger.Information("MQTT publisher đã kết nối " + serverIP + ":" + serverPort);
         }
 
         /// <summary>
@@ -220,8 +225,7 @@ namespace STM_AnNinh
         /// <param name="x">The MQTT client disconnected event args.</param>
         private void OnPublisherDisconnected(MqttClientDisconnectedEventArgs x)
         {
-            //MessageBox.Show("Publisher Disconnected", "ConnectHandler", MessageBoxButtons.OK, MessageBoxIcon.Information);
-            //this.BeginInvoke((MethodInvoker)delegate { label1.Text = "Publisher Disconnected"; });
+            Configuration.logger.Warning("MQTT publisher mất kết nối " + serverIP + ":" + serverPort + (x != null && x.Exception != null ? ": " + x.Exception.Message : ""));
         }
 
         /// <summary>
