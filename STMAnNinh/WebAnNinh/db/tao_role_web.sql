@@ -12,3 +12,5 @@ GRANT USAGE ON SCHEMA public TO webanninh;
 -- đăng nhập web, xe cần chú ý, đối tượng khuôn mặt, sự kiện cảnh báo AI (mọi loại), sự kiện khuôn mặt
 -- (quyền trên bảng cha partition đủ cho truy vấn qua bảng cha; partition tháng mới tạo không cần cấp lại)
 GRANT SELECT ON tbl_users, tbl_vehicles, tbl_employees, tbl_events, tbl_face_events TO webanninh;
+-- phân quyền (bắt buộc, thiếu thì web không khởi động) và danh sách camera cho ô chọn
+GRANT SELECT ON tbl_roles, tbl_permissions, tbl_role_permissions, tbl_user_roles, tbl_cameras TO webanninh;

@@ -85,7 +85,8 @@
 					<button type="button" data-toggle="modal" data-target="#modalDacTinhKM">...</button>
 				</div>
 			</div>
-			<div class="row letren">
+			<div <% if (!quyen.doiChieu) { %>hidden<% } %>>
+      <div class="row letren">
 				<div class="lephaitk">
 				</div>
 				<div class="letraitk">
@@ -127,6 +128,7 @@
 					<% } -%>
 			</div>
 
+      </div>
       <div class="letren">
       	<input name="page" type="hidden" class="form-control" value="1">
           <button id="timkiem2" class="btn btn-md btn-primary btn-block" >Hiển thị báo cáo</button>

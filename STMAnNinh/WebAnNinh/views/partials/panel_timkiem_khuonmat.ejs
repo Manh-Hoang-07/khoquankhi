@@ -86,7 +86,7 @@
 				</div>
 			</div>
 
-			<div class="row letren">
+			<div class="row letren" <% if (!quyen.doiChieu) { %>hidden<% } %>>
 					<div class="col-sm-4 lephai checkbox">
 						<% if (reqbody.chkTimKMTheoAnh == "1" && reqbody.fileAnhKMTimKiem != "") { -%>
 							<label><input type="checkbox" id="chkTimKMTheoAnh" checked name="chkTimKMTheoAnh" value="<%=reqbody.chkTimKMTheoAnh%>">Tìm KM theo ảnh</label>
@@ -103,7 +103,7 @@
 					<input type="text" id="fileAnhKMTimKiem" name="fileAnhKMTimKiem" value="<%=reqbody.fileAnhKMTimKiem%>" hidden>
 				</div>
 			</div>
-			<div class="row letren">
+			<div class="row letren" <% if (!quyen.doiChieu) { %>hidden<% } %>>
 				<% if (reqbody.fileAnhKMTimKiem == "") { -%>
 					<div class="col-sm-4 lephai">Ngưỡng <label id="lblnguongfacesearch">5%</label> </div>
 					<div class="col-sm-7 letrai">

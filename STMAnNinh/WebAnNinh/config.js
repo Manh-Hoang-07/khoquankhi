@@ -11,6 +11,7 @@
 // Tùy chọn:
 //   PORTWEB (5100)                                    cổng HTTPS
 //   PAGE_SIZE (36)                                    số kết quả mỗi trang
+//   NAP_LAI_QUYEN_GIAY (60)                           chu kỳ nạp lại tài khoản và quyền
 //   TEN_DON_VI (Xưởng SCTH)                           tên đơn vị hiện trên các trang; để rỗng thì không hiện
 //   ES_URL (http://127.0.0.1:9200), FACE_API_URL (http://10.82.160.131:8080)
 //   IP_KHUONMAT_LAN/_INTERNET, IP_ANNINH_..., IP_DENDO_..., IP_BIENSO_...   địa chỉ máy ảnh khi truy cập từ ngoài mạng nội bộ
@@ -67,6 +68,7 @@ function addressPair(prefix) {
 const web = {
     port: positiveInt('PORTWEB', 5100),
     pageSize: positiveInt('PAGE_SIZE', 36),
+    napLaiQuyenGiay: positiveInt('NAP_LAI_QUYEN_GIAY', 60),
     tenDonVi: process.env.TEN_DON_VI !== undefined ? process.env.TEN_DON_VI : 'Xưởng SCTH',
     ipKhuonMat: addressPair('IP_KHUONMAT'),
     ipAnNinh: addressPair('IP_ANNINH'),

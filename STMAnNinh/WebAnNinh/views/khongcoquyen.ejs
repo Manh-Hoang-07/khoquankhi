@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Không có quyền<% if (tenDonVi) { %> - <%=tenDonVi%><% } %></title>
+    <link rel="icon" type="image/svg+xml" href="/images/favicon.svg">
+    <link rel="stylesheet" href="/node_modules/bootstrap/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="/css/theme.css">
+</head>
+<body>
+    <div class="container" style="padding-top:12vh; max-width:560px">
+        <div class="jumbotron text-center">
+            <h2>KHÔNG CÓ QUYỀN</h2>
+            <p><%=thongBao%></p>
+            <a href="/index" class="btn btn-primary">Về trang chủ</a>
+            <a href="/logout" class="btn btn-default">Đăng nhập tài khoản khác</a>
+        </div>
+    </div>
+</body>
+</html>

@@ -23,9 +23,10 @@
 
 			<!-- <div class="container"> -->
 			<div style="max-width:320px; margin: auto; padding-top:28px">
-				<a href="/khuonmat" class="btn btn-md btn-primary btn-block">Khuôn mặt</a>
-				<a href="/bienso" class="btn btn-md btn-primary btn-block">Biển số</a>
-				<a href="/anninh" class="btn btn-md btn-primary btn-block">Cảnh báo an ninh</a>
+				<% if (quyen.khuonMat) { %><a href="/khuonmat" class="btn btn-md btn-primary btn-block">Khuôn mặt</a><% } %>
+				<% if (quyen.bienSo) { %><a href="/bienso" class="btn btn-md btn-primary btn-block">Biển số</a><% } %>
+				<% if (quyen.anNinh) { %><a href="/anninh" class="btn btn-md btn-primary btn-block">Cảnh báo an ninh</a><% } %>
+				<% if (!quyen.bienSo && !quyen.khuonMat && !quyen.anNinh) { %><h2>Tài khoản chưa được cấp quyền xem báo cáo.</h2><% } %>
 			</div>
 
 

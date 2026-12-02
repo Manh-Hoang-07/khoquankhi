@@ -19,7 +19,7 @@ const DBNAME = 'web_test_' + Math.random().toString(36).slice(2, 10);
 process.env.PGDATABASE = DBNAME;   // db/index.js (cả trong tiến trình test) đọc PGDATABASE
 // bí mật của web lấy từ môi trường (config.js): đặt giá trị thử cho cả tiến trình test lẫn web được spawn
 Object.assign(process.env, { SESSION_SECRET: 'test-session-secret', JWT_SECRET: 'test-jwt-secret', FACE_API_KEY: 'test-face-key', ES_USER: 'test-es-user', ES_PASSWORD: 'test-es-pass',
-    PAGE_SIZE: '3', TEN_DON_VI: 'Đơn vị <thử>', IP_BIENSO_LAN: '10.0.0.1:85', IP_BIENSO_INTERNET: '1.2.3.4:85', IP_ANNINH_LAN: '10.0.0.2:85', IP_ANNINH_INTERNET: '',
+    PAGE_SIZE: '3', NAP_LAI_QUYEN_GIAY: '1', TEN_DON_VI: 'Đơn vị <thử>', IP_BIENSO_LAN: '10.0.0.1:85', IP_BIENSO_INTERNET: '1.2.3.4:85', IP_ANNINH_LAN: '10.0.0.2:85', IP_ANNINH_INTERNET: '',
     ES_URL: 'http://127.0.0.1:1',                              // không gọi Elasticsearch thật
     FACE_API_URL: 'http://127.0.0.1:' + (PORT + 1000) });     // dịch vụ khuôn mặt giả bên dưới
 const User = require('../models/user');
@@ -43,6 +43,7 @@ function request(method, p, opts) {
         if (body) { headers['Content-Type'] = 'application/x-www-form-urlencoded'; headers['Content-Length'] = Buffer.byteLength(body); }
         if (opts.cookie) headers['Cookie'] = opts.cookie;
         if (opts.userAgent) headers['User-Agent'] = opts.userAgent;
+        Object.assign(headers, opts.headers || {});
         var req = https.request({ host: '127.0.0.1', port: PORT, path: p, method: method, headers: headers, rejectUnauthorized: false, timeout: 20000 }, function (res) {
             var chunks = [];
             res.on('data', function (c) { chunks.push(c); });
@@ -101,9 +102,17 @@ function countMatches(s, re) { return (s.match(re) || []).length; }
         for (const f of ['01_rbac.sql', '02_tables.sql', '03_partitions.sql', '04_triggers.sql'])
             await db.query(fs.readFileSync(path.join(DBDIR, f), 'utf8'));
 
+        // quyền và vai trò mặc định như phần mềm C#; bỏ các tài khoản mẫu của file seed, test tự tạo
+        await db.query(fs.readFileSync(path.join(DBDIR, '05_rbac_seed.sql'), 'utf8'));
+        await db.query('delete from tbl_user_roles'); await db.query('delete from tbl_users');
+        async function ganVaiTro(login, role) {
+            await db.query('insert into tbl_user_roles (user_id, role_id) select u.id, r.id from tbl_users u, tbl_roles r where u.login = $1 and r.code = $2', [login, role]);
+        }
+
         // ---- dữ liệu mẫu ----
         await db.query("insert into tbl_users (name, login, password) values ($1,$2,$3)", ['Quản trị', ('admin'), await User.HashPassword('P@ss w0rd')]);
         await db.query("insert into tbl_users (name, login, password, is_active) values ('Ngừng', $1, $2, false)", [('u2'), await User.HashPassword('x')]);
+        await ganVaiTro('admin', 'admin');
         await db.query("insert into tbl_employees (full_name, main_face_image_file, birth_year, alias, case_name, alert_unit) values ('Nguyễn Văn A','a.jpg','1990','A','Vụ 1','Đơn vị 1'), ('Trần B','b.jpg','1985','B','','')");
         await db.query("insert into tbl_vehicles (plate_number, owner_name, status) values ('30A-12345','Chủ xe 1',0), ('29B-9999','Đã xóa',1)");
 
@@ -302,6 +311,65 @@ function countMatches(s, re) { return (s.match(re) || []).length; }
             var c2 = (r.headers['set-cookie'] || []).map(function (x) { return x.split(';')[0]; }).join('; ');
             assert.ok((await request('GET', '/login', { cookie: c2 })).body.includes('Bạn cần đăng nhập vào hệ thống.'));
             assert.ok(!/DeprecationWarning/.test(app.out()), app.out());
+        });
+
+        // ---- phân quyền ----
+        async function taoNguoiDung(login, role) {
+            await db.query('insert into tbl_users (name, login, password) values ($1, $1, $2)', [login, await User.HashPassword('mk')]);
+            if (role) await ganVaiTro(login, role);
+            return (await dangNhap(login)).cookie;
+        }
+        function dangNhap(u) { return login(u, 'mk'); }
+        async function ma(method, p, c, form, headers) { return (await request(method, p, { cookie: c, form: form, headers: headers })).status; }
+        var ajax = { 'X-Requested-With': 'XMLHttpRequest' };
+        var cKhaiThac, cCanhBao, cKhong, cChiXem;
+        await db.query("insert into tbl_roles (code, name) values ('chixem', 'Chỉ xem')");
+        await db.query("insert into tbl_role_permissions (role_id, permission_id) select r.id, p.id from tbl_roles r, tbl_permissions p where r.code = 'chixem' and p.code = 'event_report.view'");
+        cKhaiThac = await taoNguoiDung('kt', 'khaithac');
+        cCanhBao = await taoNguoiDung('cb', 'canhbao');
+        cKhong = await taoNguoiDung('khongvaitro', null);
+        cChiXem = await taoNguoiDung('chixem', 'chixem');
+        await test('trang báo cáo theo vai trò: admin/khaithac vào được hết, canhbao chỉ an ninh, không vai trò thì không', async function () {
+            var bang = [[cookie, 200, 200, 200], [cKhaiThac, 200, 200, 200], [cCanhBao, 403, 403, 200], [cKhong, 403, 403, 403], [cChiXem, 200, 200, 200]];
+            for (var i = 0; i < bang.length; i++) {
+                var ps = ['/bienso', '/khuonmat', '/anninh'];
+                for (var j = 0; j < ps.length; j++) {
+                    assert.strictEqual(await ma('GET', ps[j], bang[i][0]), bang[i][j + 1], 'GET ' + ps[j] + ' người ' + i);
+                    assert.strictEqual(await ma('POST', ps[j], bang[i][0], { datefrom: '2026-03-04', timefrom: '00:00:00', dateto: '2026-03-04', timeto: '23:59:59' }), bang[i][j + 1], 'POST ' + ps[j] + ' người ' + i);
+                }
+            }
+            assert.ok((await request('GET', '/bienso', { cookie: cCanhBao })).body.includes('không có quyền'));
+        });
+        await test('sửa biển số cần event_report.update; tên index lạ bị từ chối', async function () {
+            var f = { tenbangsql: 'tbleventbs_2026_03', idevent: '1', biensomoi: 'x' };
+            assert.strictEqual(await ma('POST', '/suabienso', cCanhBao, f, ajax), 403);
+            assert.strictEqual(await ma('POST', '/suabienso', cChiXem, f, ajax), 403);
+            assert.strictEqual(await ma('POST', '/suabienso', cKhaiThac, f, ajax), 500, 'qua được phân quyền, lỗi vì không có Elasticsearch');
+            for (const p of ['/suabienso', '/veTrenAnhBienSo']) assert.strictEqual(await ma('POST', p, cookie, { tenbangsql: '.security', idevent: '1' }, ajax), 400, p);
+        });
+        await test('không có match_report.view: không tìm theo ảnh, không lộ đối tượng', async function () {
+            assert.strictEqual(await ma('POST', '/detectfacesearch', cChiXem, { fileanhfacesearch: 'x' }, ajax), 403);
+            assert.strictEqual(await ma('POST', '/veTrenAnhKhuonMat', cChiXem, { isFaceSearch: '1', vehicleImagePath: 'x' }, ajax), 403);
+            assert.strictEqual(await ma('POST', '/khuonmat', cChiXem, { datefrom: '2026-03-04', timefrom: '00:00:00', dateto: '2026-03-04', timeto: '23:59:59', fileAnhKMTimKiem: 'a.jpgKM.jpg' }), 403);
+            var form = { datefrom: '2026-03-04', timefrom: '00:00:00', dateto: '2026-03-04', timeto: '23:59:59', sldiemgiamsat: '-1', txtIDDoiTuongKM: 'ID-1' };
+            var it = (await request('POST', '/khuonmat', { cookie: cChiXem, form: form })).body;
+            assert.ok(!it.includes('Nguyễn Văn A') && !it.includes('Trần B'), 'không lộ tên');
+            assert.ok(it.includes('6 sự kiện'), 'bỏ qua lọc theo đối tượng');
+            assert.ok((await request('POST', '/khuonmat', { cookie: cKhaiThac, form: form })).body.includes('Nguyễn Văn A'));
+        });
+        await test('menu và trang chủ chỉ hiện mục được phép', async function () {
+            var cb = (await request('GET', '/anninh', { cookie: cCanhBao })).body;
+            assert.ok(cb.includes('<a href="/anninh">') && !cb.includes('<a href="/bienso">'));
+            var home = (await request('GET', '/index', { cookie: cCanhBao })).body;
+            assert.ok(home.includes('href="/anninh"') && !home.includes('<a href="/bienso" class'));
+            assert.ok((await request('GET', '/index', { cookie: cKhong })).body.includes('chưa được cấp quyền'));
+        });
+        await test('đổi quyền hoặc khóa tài khoản có hiệu lực khi đang đăng nhập', async function () {
+            var doi = function () { return new Promise(function (r) { setTimeout(r, 2200); }); };
+            await db.query("delete from tbl_user_roles where user_id = (select id from tbl_users where login = 'kt')"); await doi();
+            assert.strictEqual(await ma('GET', '/anninh', cKhaiThac), 403);
+            await db.query("update tbl_users set is_active = false where login = 'cb'"); await doi();
+            var r = await request('GET', '/anninh', { cookie: cCanhBao }); assert.strictEqual(r.headers.location, '/login');
         });
 
         // ---- báo cáo an ninh ----

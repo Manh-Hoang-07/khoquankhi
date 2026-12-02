@@ -14,6 +14,14 @@ async function findUserByLogin(login) {
     return rows.length ? rows[0] : null;
 }
 
+// Quyền của người dùng theo vai trò (tbl_user_roles -> tbl_role_permissions -> tbl_permissions). userId = null: tất cả.
+async function listUserPermissions(userId) {
+    return db.query(
+        'select distinct ur.user_id as "UserID", p.code as "Code" from tbl_user_roles ur ' +
+        'join tbl_role_permissions rp on rp.role_id = ur.role_id join tbl_permissions p on p.id = rp.permission_id ' +
+        'where $1::int is null or ur.user_id = $1::int', [userId === undefined ? null : userId]);
+}
+
 // Xe cần chú ý (tbl_vehicles, status = 0)
 async function listVehicles() {
     return db.query(
@@ -38,4 +46,4 @@ async function listCameras() {
         'from tbl_cameras order by camera_no, machine_id');
 }
 
-module.exports = { listUsers, findUserByLogin, listVehicles, listEmployees, listCameras };
+module.exports = { listUsers, findUserByLogin, listUserPermissions, listVehicles, listEmployees, listCameras };

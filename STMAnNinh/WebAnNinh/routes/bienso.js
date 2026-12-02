@@ -9,6 +9,17 @@ var express     = require("express"),
 var router      = express.Router();
 const middleware = require("../middleware");
 const { isLoggedIn, isLoggedInApi } = middleware;
+const { yeuCau, duocDung } = require("../middleware/quyen");
+
+// tên index sự kiện biển số do trình duyệt gửi lại: chỉ nhận đúng dạng tbleventbs_yyyy_MM
+function indexHopLe(req, res, next) {
+    if (/^tbleventbs_\d{4}(_\d{2}){1,2}$/.test(String(req.body.tenbangsql || ''))) return next();
+    res.status(400).send('Tên dữ liệu không hợp lệ');
+}
+// danh sách xe cần chú ý (kèm chủ xe) chỉ đưa cho người có quyền xem đối chiếu
+function dsXeChuY(res) {
+    return res.locals.quyen.doiChieu ? diemGS.GetListDoiTuongBSs() : [];
+}
 var MobileDetect = require('mobile-detect');
 const { Client } = require('@elastic/elasticsearch');
 // địa chỉ và tài khoản Elasticsearch lấy từ biến môi trường (xem config.js / .env.example)
@@ -25,7 +36,7 @@ const axios = require('axios').default;
 var configFile = require("../config").web;
 
 //bao cao tốc độ khi gõ trên trinh duyệt http://baocao/bienso
-router.get("/bienso", isLoggedIn, function (req, res) {
+router.get("/bienso", isLoggedIn, yeuCau("bienSo"), function (req, res) {
     try
     {
         // console.log(req.query);
@@ -132,7 +143,7 @@ function renderEmptyBienSo(req, res, reqbody)
             pageCount: 0,
             currentPage: 0,
             diemGSs: diemGS.GetListDiemGS_all(),
-            dsdoituongs: diemGS.GetListDoiTuongBSs(),
+            dsdoituongs: dsXeChuY(res),
             reqbody: reqbody,
             isIPNoiMang: true,
             ipKhuonMat: configFile.ipKhuonMat,
@@ -299,7 +310,7 @@ async function baocaobiensoTimKiem (req, res, caulenhs, reqbody, bangdbs) {
            currentPage: currentPage,
            // currentUser: User.GetUser,
            diemGSs: diemGS.GetListDiemGS_all(),
-           dsdoituongs: diemGS.GetListDoiTuongBSs(),
+           dsdoituongs: dsXeChuY(res),
            reqbody: reqbody,
            isIPNoiMang: isIPNoiMang,
            ipKhuonMat: configFile.ipKhuonMat,
@@ -317,7 +328,7 @@ async function baocaobiensoTimKiem (req, res, caulenhs, reqbody, bangdbs) {
             pageCount: 0,
             currentPage: 0,
             diemGSs: diemGS.GetListDiemGS_all(),
-            dsdoituongs: diemGS.GetListDoiTuongBSs(),
+            dsdoituongs: dsXeChuY(res),
             reqbody: reqbody,
             isIPNoiMang: isIPNoiMang,
             ipKhuonMat: configFile.ipKhuonMat,
@@ -336,7 +347,7 @@ async function baocaobiensoTimKiem (req, res, caulenhs, reqbody, bangdbs) {
         pageCount: 0,
         currentPage: 0,
         diemGSs: diemGS.GetListDiemGS_all(),
-        dsdoituongs: diemGS.GetListDoiTuongBSs(),
+        dsdoituongs: dsXeChuY(res),
         reqbody: reqbody,
         isIPNoiMang: isIPNoiMang,
         ipKhuonMat: configFile.ipKhuonMat,
@@ -399,7 +410,7 @@ function onlyNumbers(str) {// true or false
   return /^[0-9]+$/.test(str);
 }
 
-router.post("/bienso", isLoggedIn, function(req, res){
+router.post("/bienso", isLoggedIn, yeuCau("bienSo"), function(req, res){
     try{
         /*console.log(req.body);*/
         var reqbody = {
@@ -868,7 +879,7 @@ router.post("/bienso", isLoggedIn, function(req, res){
     }
 })
 
-router.post("/veTrenAnhBienSo", isLoggedInApi, function(req, res){
+router.post("/veTrenAnhBienSo", isLoggedInApi, yeuCau("bienSo"), indexHopLe, function(req, res){
 try{
      //  console.log("req.query");
      // console.log(req.query);
@@ -1010,6 +1021,9 @@ async function LayThongTinTuElasticSearch (req, res, caulenh) {
            deltaTime : 0
         }
 
+        if (!duocDung(req.user, "doiChieu")) {
+            traloi.hoTenDoiTuong = traloi.diaChiDoiTuong = traloi.ghiChuDoiTuong = traloi.donVi = "";
+        }
         res.send(traloi);
 
         // var indexView100 = vehicleImagePath.indexOf('_View100ID_')
@@ -1113,7 +1127,7 @@ async function LayThongTinTuElasticSearch (req, res, caulenh) {
   }
 }
 
-router.post("/suabienso", isLoggedInApi, function(req, res){
+router.post("/suabienso", isLoggedInApi, yeuCau("suaBienSo"), indexHopLe, function(req, res){
   try{
        //  console.log("req.query");
        // console.log(req.query);

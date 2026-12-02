@@ -50,8 +50,8 @@
             </div>
             <div class="collapse navbar-collapse" id="bs-nav-demo">
                 <ul class="nav navbar-nav">
-                    <li><a href="/bienso">Biển số</a></li>
-                    <li><a href="/anninh">An Ninh</a></li>
+                    <% if (quyen.bienSo) { %><li><a href="/bienso">Biển số</a></li><% } %>
+                    <% if (quyen.anNinh) { %><li><a href="/anninh">An Ninh</a></li><% } %>
                 </ul>
                 <ul id="login" class="nav navbar-nav navbar-right">
                     <% if(!currentUser){ %>

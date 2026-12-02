@@ -11,6 +11,8 @@ var express     = require("express"),
     fs          = require('fs'),
     path        = require('path'),
     flash       = require("./middleware/flash"),
+    quyen       = require("./middleware/quyen"),
+    catalog     = require("./db/catalog"),
     cors        = require('cors'),
     https = require('https')
 
@@ -98,6 +100,7 @@ app.use(function(req, res, next){
    res.locals.tenTrang = TEN_TRANG[req.path.toLowerCase().replace(/(.)\/+$/, '$1')] || 'Báo cáo';
    res.locals.tenDonVi = configWeb.tenDonVi;
    res.locals.currentUser = req.user;
+   res.locals.quyen = quyen.bangQuyen(req.user);
    res.locals.error = req.flash("error");
    next();
 });
@@ -128,7 +131,15 @@ async function start()
         console.error(err.message);
         process.exit(1);
     }
+    // phân quyền cần đọc được các bảng vai trò/quyền: thiếu quyền CSDL thì dừng với hướng dẫn rõ
+    try {
+        await catalog.listUserPermissions(null);
+    } catch (err) {
+        console.error('Không đọc được bảng phân quyền: ' + err.message + '. Chạy lại phần GRANT trong db/tao_role_web.sql cho tài khoản PostgreSQL của web.');
+        process.exit(1);
+    }
     await User.LoadUsers();
+    setInterval(function () { User.LoadUsers(true); }, configWeb.napLaiQuyenGiay * 1000).unref();
     await diemGS.LoadBienSoDen();
     await diemGS.LoadCamera();
 

@@ -35,14 +35,20 @@ async function VerifyPassword(password, stored) {
 // Người dùng đang hoạt động theo ID, để passport nạp lại phiên (đồng bộ). Nạp lúc khởi động và bổ sung khi đăng nhập.
 var users = new Map();
 
-var LoadUsers = async function ()
+// Nạp tài khoản đang hoạt động kèm quyền. Gọi lúc khởi động và định kỳ, nên đổi quyền / khóa tài khoản ở phần mềm C# có hiệu lực trên web.
+var LoadUsers = async function (imLang)
 {
 	try {
 		var rows = await catalog.listUsers();
+		var quyen = await catalog.listUserPermissions(null);
 		var m = new Map();
-		for (var i = 0; i < rows.length; i++) m.set(rows[i].ID, { ID: rows[i].ID, UserName: rows[i].Name });
+		for (var i = 0; i < rows.length; i++) m.set(rows[i].ID, { ID: rows[i].ID, UserName: rows[i].Name, Quyen: [] });
+		for (var j = 0; j < quyen.length; j++) {
+			var u = m.get(quyen[j].UserID);
+			if (u) u.Quyen.push(quyen[j].Code);
+		}
 		users = m;
-		console.log("Tài khoản đăng nhập: " + users.size);
+		if (!imLang) console.log("Tài khoản đăng nhập: " + users.size);
 	}
 	catch (err) {
 		console.log("Không nạp được tài khoản đăng nhập: " + err.message);
@@ -55,7 +61,8 @@ var Authenticate = async function (login, password)
 	if (typeof login !== "string" || typeof password !== "string" || login === "" || password === "") return null;
 	var row = await catalog.findUserByLogin(login);
 	if (!row || !(await VerifyPassword(password, row.PasswordHash))) return null;
-	var u = { ID: row.ID, UserName: row.Name };
+	var quyen = await catalog.listUserPermissions(row.ID);
+	var u = { ID: row.ID, UserName: row.Name, Quyen: quyen.map(function (q) { return q.Code; }) };
 	users.set(u.ID, u);
 	return u;
 }

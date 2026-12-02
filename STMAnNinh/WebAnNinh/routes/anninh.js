@@ -8,13 +8,14 @@ var express     = require("express"),
 var router      = express.Router();
 const middleware = require("../middleware");
 const { isLoggedIn } = middleware;
+const { yeuCau } = require("../middleware/quyen");
 var MobileDetect = require('mobile-detect');
 
 // thông số vận hành (xem config.js)
 var configFile = require("../config").web;
 
 // Báo cáo an ninh: xâm nhập vùng cấm, đánh nhau, đám đông, vũ khí, ngã, khói cháy, camera bị che (tất cả trong tbl_events, lọc theo loại)
-router.get("/anninh", isLoggedIn, async function (req, res) {
+router.get("/anninh", isLoggedIn, yeuCau("anNinh"), async function (req, res) {
     var reqbody = {
         datefrom: moment().format("YYYY-MM-DD"),
         dateto: moment().format("YYYY-MM-DD"),
@@ -38,7 +39,7 @@ router.get("/anninh", isLoggedIn, async function (req, res) {
     }
 });
 
-router.post("/anninh", isLoggedIn, async function(req, res){
+router.post("/anninh", isLoggedIn, yeuCau("anNinh"), async function(req, res){
     var reqbody = {
       datefrom: moment().format("YYYY-MM-DD"),
       dateto: moment().format("YYYY-MM-DD"),

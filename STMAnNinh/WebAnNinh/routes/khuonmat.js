@@ -8,6 +8,7 @@ var express     = require("express"),
 var router      = express.Router();
 const middleware = require("../middleware");
 const { isLoggedIn, isLoggedInApi } = middleware;
+const { yeuCau, duocDung } = require("../middleware/quyen");
 const axios = require('axios').default;
 const uid = require('uid2');
 var MobileDetect = require('mobile-detect');
@@ -23,8 +24,15 @@ const PLAYBACK_TIMEOUT = 10000;
 const a = (0.9*100 - 0.45*100) / (99 - 1);
 const b = 0.45 * 100 - 1 * a;
 
+// các yêu cầu thuộc chức năng tìm theo ảnh cần thêm quyền xem đối chiếu
+const yeuCauDoiChieu = yeuCau("doiChieu");
+function timTheoAnhCanQuyen(req, res, next) {
+    if (req.body.fileAnhKMTimKiem || req.body.isFaceSearch == 1) return yeuCauDoiChieu(req, res, next);
+    next();
+}
+
 //bao cao khuon mat khi go tren trinh duyet http://baocao/khuonmat
-router.get("/khuonmat", isLoggedIn, async function (req, res) {
+router.get("/khuonmat", isLoggedIn, yeuCau("khuonMat"), async function (req, res) {
     var reqbody = {
         datefrom: moment().format("YYYY-MM-DD"),
         dateto: moment().format("YYYY-MM-DD"),
@@ -121,7 +129,9 @@ async function baocaokhuonmatTimKiem(req, res, from, to, opts, page, reqbody)
     const isIPNoiMang = CheckIpNoiMang(req.socket.remoteAddress);
     var pageSize = configFile.pageSize;
 
-    var dsdoituongs = await diemGS.GetListDoiTuongs();
+    var coDoiChieu = duocDung(req.user, "doiChieu");
+    if (!coDoiChieu) opts = Object.assign({}, opts, { employeeRef: "" });
+    var dsdoituongs = coDoiChieu ? await diemGS.GetListDoiTuongs() : [];
     var result = await events.searchFace(from, to, opts, page, pageSize);
     var totalViPhams = result.total;
     var pageCount = Math.ceil(totalViPhams / pageSize);
@@ -152,7 +162,7 @@ async function baocaokhuonmatTimKiem(req, res, from, to, opts, page, reqbody)
             ID: r.ID,
             EventDateTime: db.formatTime(r.EventDateTime, 'DD/MM/YYYY HH:mm:ss'),
             EventDateTimeRec: db.formatTime(r.EventDateTime, 'YYYY-MM-DD HH:mm:ss'),
-            PlateNumber: r.TenNhanVien,
+            PlateNumber: coDoiChieu ? r.TenNhanVien : "",
             IsDoiChieuThanhCong: r.IsDoiChieuThanhCong === true,
             IsFaceSearch: 0,
             VehicleImagePath: GetLinkAnh(r.FileAnhGoc, ipMayXuLy, isIPNoiMang),
@@ -213,7 +223,7 @@ function isCharNumber(c) {
   return c >= '0' && c <= '9';
 }
 
-router.post("/khuonmat", isLoggedIn, async function(req, res){
+router.post("/khuonmat", isLoggedIn, yeuCau("khuonMat"), timTheoAnhCanQuyen, async function(req, res){
     var reqbody = {
         datefrom: moment().format("YYYY-MM-DD"),
         dateto: moment().format("YYYY-MM-DD"),
@@ -284,7 +294,7 @@ router.post("/khuonmat", isLoggedIn, async function(req, res){
     }
 })
 
-router.post("/veTrenAnhKhuonMat", isLoggedInApi, async function(req, res){
+router.post("/veTrenAnhKhuonMat", isLoggedInApi, yeuCau("khuonMat"), timTheoAnhCanQuyen, async function(req, res){
     try{
      const isIPNoiMang = CheckIpNoiMang(req.socket.remoteAddress);
 
@@ -301,7 +311,8 @@ router.post("/veTrenAnhKhuonMat", isLoggedInApi, async function(req, res){
 
       // tên bảng không còn lấy từ trình duyệt: luôn là tbl_face_events; id/tên file là tham số
       // (isDoiChieuThanhCong từ form là chuỗi 'true'/'false': chỉ 'true' mới là đối chiếu thành công)
-      var isMatch = (isDoiChieuThanhCong === true || isDoiChieuThanhCong === 'true' || isDoiChieuThanhCong === '1' || isDoiChieuThanhCong === 1);
+      var isMatch = (isDoiChieuThanhCong === true || isDoiChieuThanhCong === 'true' || isDoiChieuThanhCong === '1' || isDoiChieuThanhCong === 1)
+                    && duocDung(req.user, "doiChieu");   // không có quyền: chỉ trả đặc tính khuôn mặt
       var r;
       if (isFaceSearch == 1) {
         var fileAnhSQL = req.body.fileAnhSQL;
@@ -682,7 +693,7 @@ function getListDateTimeTimKiems(dateFrom, dateTo)
     return listDateTimeTimKiems;
 }
 
-router.post("/detectfacesearch", isLoggedInApi, function(req, res){
+router.post("/detectfacesearch", isLoggedInApi, yeuCau("doiChieu"), function(req, res){
   try{
         // console.log(req.body);
         const isIPNoiMang = CheckIpNoiMang(req.socket.remoteAddress);

@@ -31,7 +31,7 @@
               <div class="caption">
                 <div class="row text-center">
                   <!-- <label id="lblBienSo<%=index%>">BS: <%=bienso.PlateNumber%></label> -->
-                    <% if (currentUser.UserName == "Supervisor") { %>
+                    <% if (quyen.suaBienSo) { %>
                   <button class="btn btn-default btn-xs" type="button" data-tenbangsql="<%=bienso.Tenbangsql%>" data-idevent="<%=bienso.ID%>" data-ngaygio="<%=bienso.EventDateTimeRec%>" data-thoigian="<%=bienso.EventDateTime%>" data-vitri="<%=bienso.TenCam%>" data-anhbs="<%=bienso.VehicleImagePath%>" data-toggle="modal" data-target="#modalSuaBienSo" data-idbienso="lblBienSo<%=index%>">
                     <i class="glyphicon glyphicon-pencil"></i>
                   </button>
