@@ -10,7 +10,7 @@ var express     = require("express"),
     db          = require("./db"),
     fs          = require('fs'),
     path        = require('path'),
-    flash       = require("connect-flash"),
+    flash       = require("./middleware/flash"),
     cors        = require('cors'),
     https = require('https')
 
@@ -92,7 +92,11 @@ passport.use('local', new LocalStrategy(
     }
 ))
 
+// tiêu đề tab theo trang và tên đơn vị (dùng trong views)
+const TEN_TRANG = { '/': 'Trang chủ', '/index': 'Trang chủ', '/login': 'Đăng nhập', '/bienso': 'Báo cáo biển số', '/anninh': 'Báo cáo an ninh', '/khuonmat': 'Báo cáo khuôn mặt' };
 app.use(function(req, res, next){
+   res.locals.tenTrang = TEN_TRANG[req.path.toLowerCase().replace(/(.)\/+$/, '$1')] || 'Báo cáo';
+   res.locals.tenDonVi = configWeb.tenDonVi;
    res.locals.currentUser = req.user;
    res.locals.error = req.flash("error");
    next();

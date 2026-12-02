@@ -19,7 +19,7 @@ const DBNAME = 'web_test_' + Math.random().toString(36).slice(2, 10);
 process.env.PGDATABASE = DBNAME;   // db/index.js (cả trong tiến trình test) đọc PGDATABASE
 // bí mật của web lấy từ môi trường (config.js): đặt giá trị thử cho cả tiến trình test lẫn web được spawn
 Object.assign(process.env, { SESSION_SECRET: 'test-session-secret', JWT_SECRET: 'test-jwt-secret', FACE_API_KEY: 'test-face-key', ES_USER: 'test-es-user', ES_PASSWORD: 'test-es-pass',
-    PAGE_SIZE: '3', IP_BIENSO_LAN: '10.0.0.1:85', IP_BIENSO_INTERNET: '1.2.3.4:85', IP_ANNINH_LAN: '10.0.0.2:85', IP_ANNINH_INTERNET: '',
+    PAGE_SIZE: '3', TEN_DON_VI: 'Đơn vị <thử>', IP_BIENSO_LAN: '10.0.0.1:85', IP_BIENSO_INTERNET: '1.2.3.4:85', IP_ANNINH_LAN: '10.0.0.2:85', IP_ANNINH_INTERNET: '',
     ES_URL: 'http://127.0.0.1:1',                              // không gọi Elasticsearch thật
     FACE_API_URL: 'http://127.0.0.1:' + (PORT + 1000) });     // dịch vụ khuôn mặt giả bên dưới
 const User = require('../models/user');
@@ -283,6 +283,25 @@ function countMatches(s, re) { return (s.match(re) || []).length; }
             assert.strictEqual(countMatches(r.body, /<img src=[^>]*data-idevent=/g), 3, 'PAGE_SIZE=3');
             assert.ok(r.body.includes('var ipBienSo = {"lan":"10.0.0.1:85","internet":"1.2.3.4:85"};'));
             assert.ok(r.body.includes('var ipAnNinh = {"lan":"","internet":""};'), 'khai một đầu thì bỏ qua');
+        });
+
+        await test('tiêu đề tab theo từng trang, tên đơn vị lấy từ TEN_DON_VI (được mã hóa HTML)', async function () {
+            for (const t of [['/login', 'Đăng nhập'], ['/index', 'Trang chủ'], ['/bienso', 'Báo cáo biển số'], ['/anninh', 'Báo cáo an ninh'], ['/khuonmat', 'Báo cáo khuôn mặt']]) {
+                var r = await request('GET', t[0], { cookie: cookie });
+                assert.ok(r.body.includes('<title>' + t[1] + ' - Đơn vị &lt;thử&gt;</title>'), t[0]);
+                assert.ok(!/Xưởng SCTH|Duy Tiên|Bắc Giang/.test(r.body.replace(/<!--[\s\S]*?-->/g, '')), t[0] + ' còn tên viết cứng');
+            }
+        });
+
+        await test('thông báo đăng nhập hiện đúng một lần; log không có cảnh báo lỗi thời của Node', async function () {
+            var bad = await request('POST', '/login', { form: { username: 'admin', password: 'sai' } });
+            var c = (bad.headers['set-cookie'] || []).map(function (x) { return x.split(';')[0]; }).join('; ');
+            assert.ok((await request('GET', '/login', { cookie: c })).body.includes('Thông tin đăng nhập không đúng.'));
+            assert.ok(!(await request('GET', '/login', { cookie: c })).body.includes('Thông tin đăng nhập không đúng.'), 'chỉ hiện một lần');
+            var r = await request('GET', '/anninh');
+            var c2 = (r.headers['set-cookie'] || []).map(function (x) { return x.split(';')[0]; }).join('; ');
+            assert.ok((await request('GET', '/login', { cookie: c2 })).body.includes('Bạn cần đăng nhập vào hệ thống.'));
+            assert.ok(!/DeprecationWarning/.test(app.out()), app.out());
         });
 
         // ---- báo cáo an ninh ----

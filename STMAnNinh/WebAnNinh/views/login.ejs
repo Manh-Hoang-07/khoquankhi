@@ -3,7 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>BAO CAO</title>
+    <title><%=tenTrang%><% if (tenDonVi) { %> - <%=tenDonVi%><% } %></title>
+    <link rel="icon" type="image/svg+xml" href="/images/favicon.svg">
     <link rel="stylesheet" type="text/css" href="/node_modules/bootstrap/dist/css/bootstrap.min.css">
     <link rel="stylesheet" type="text/css" href="/node_modules/font-awesome/css/font-awesome.min.css">
     <style>
@@ -26,7 +27,7 @@
 	<div class="container-fluid">
 		<div class="jumbotron text-center">
     	    <h2>BÁO CÁO DỮ LIỆU HỆ THỐNG CAMERA</h2>
-    	    <p>Xưởng SCTH</p>
+    	    <% if (tenDonVi) { %><p><%=tenDonVi%></p><% } %>
 	    </div>
 	</div>
 
