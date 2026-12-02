@@ -14,7 +14,6 @@ using Newtonsoft.Json;
 using SilverSea.Untilities;
 using Nest;
 using System.Diagnostics;
-using System.Data.Entity.Core.Common.CommandTrees.ExpressionBuilder;
 using GMap.NET.MapProviders;
 using GMap.NET;
 using GMap.NET.WindowsForms.Markers;

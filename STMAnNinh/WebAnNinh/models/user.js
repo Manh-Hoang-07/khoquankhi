@@ -1,105 +1,76 @@
-// Tài khoản đăng nhập web, lấy từ tbl_users (cột web_login / web_password_hash do phần mềm C# ghi, mã hóa AES).
-// Danh sách được nạp lại định kỳ và khi đăng nhập không khớp, để tài khoản mới tạo ở phần mềm C# vào được mà không phải khởi động lại web.
+// Tài khoản đăng nhập web: dùng CHUNG login/password với phần mềm C# (tbl_users.login, tbl_users.password).
+//  - login: tên đăng nhập dạng chữ thường (vd. admin).
+//  - password: chuỗi băm PBKDF2-SHA256 "pbkdf2$sha256$<lặp>$<muối b64>$<băm b64>" (cùng định dạng PasswordHasher của phần mềm C#).
+//    Phần mềm C# là nơi tạo/đổi tài khoản; web chỉ đọc. Dữ liệu cũ (login/mật khẩu mã hóa) do phần mềm C# tự chuyển khi khởi động.
 const crypto = require("crypto");
 const catalog = require("../db/catalog");
 
-var users = [];
-var lastLoad = 0;
-const RELOAD_MS = 60 * 1000;
+const PREFIX = "pbkdf2$";
+
+function pbkdf2(password, salt, iterations, length) {
+	return new Promise(function (resolve, reject) {
+		crypto.pbkdf2(password, salt, iterations, length, "sha256", function (err, key) { err ? reject(err) : resolve(key); });
+	});
+}
+
+// Băm mật khẩu (dùng cho test/công cụ; phần mềm C# là nơi tạo/đổi mật khẩu)
+async function HashPassword(password) {
+	var salt = crypto.randomBytes(16), iterations = 210000;
+	var key = await pbkdf2(password, salt, iterations, 32);
+	return PREFIX + "sha256$" + iterations + "$" + salt.toString("base64") + "$" + key.toString("base64");
+}
+
+async function VerifyPassword(password, stored) {
+	if (!stored) return false;
+	if (stored.indexOf(PREFIX) !== 0) return false;   // chưa được phần mềm C# chuyển sang băm
+	var p = stored.split("$");   // pbkdf2, sha256, lặp, muối, băm
+	if (p.length !== 5 || p[1] !== "sha256") return false;
+	var iterations = parseInt(p[2], 10);
+	if (!(iterations > 0)) return false;
+	var expected = Buffer.from(p[4], "base64");
+	var actual = await pbkdf2(password, Buffer.from(p[3], "base64"), iterations, expected.length);
+	return expected.length > 0 && crypto.timingSafeEqual(expected, actual);
+}
+
+// Người dùng đang hoạt động theo ID, để passport nạp lại phiên (đồng bộ). Nạp lúc khởi động và bổ sung khi đăng nhập.
+var users = new Map();
 
 var LoadUsers = async function ()
 {
 	try {
-		var rows = await catalog.listWebUsers();
-		var list = [];
-		for (var i = 0; i < rows.length; i++) {
-			var login, password;
-			try {
-				login = Decrypt(rows[i].LoginWeb);
-				password = Decrypt(rows[i].PasswordWeb);
-			} catch (e) {
-				console.log("Bỏ qua tài khoản web id " + rows[i].ID + ": không giải mã được (" + e.message + ")");
-				continue;
-			}
-			list.push({ ID: rows[i].ID, UserName: rows[i].Name, LoginWeb: login, PasswordWeb: password });
-		}
-		users = list;
-		lastLoad = Date.now();
-		console.log("Tài khoản web: " + users.length);
+		var rows = await catalog.listUsers();
+		var m = new Map();
+		for (var i = 0; i < rows.length; i++) m.set(rows[i].ID, { ID: rows[i].ID, UserName: rows[i].Name });
+		users = m;
+		console.log("Tài khoản đăng nhập: " + users.size);
 	}
 	catch (err) {
-		console.log("Không nạp được tài khoản web: " + err.message);
+		console.log("Không nạp được tài khoản đăng nhập: " + err.message);
 	}
 }
 
-function Find(login, password)
-{
-	for (var i = 0; i < users.length; i++) {
-		if (users[i].LoginWeb == login && users[i].PasswordWeb == password)
-			return users[i];
-	}
-	return null;
-}
-
-// Đồng bộ (passport gọi đồng bộ): dùng danh sách đang có; nếu đã quá hạn hoặc không khớp thì nạp lại nền để lần sau đúng.
-var CheckUser = function (login, password)
-{
-	return Find(login, password) != null;
-}
-var GetUser = function (login, password)
-{
-	var u = Find(login, password);
-	if (u == null || Date.now() - lastLoad > RELOAD_MS) LoadUsers();
-	return u;
-}
-// Đăng nhập: không khớp thì nạp lại danh sách từ DB (tối đa 1 lần / 5 giây, tránh bị đăng nhập sai liên tục làm quá tải DB) rồi thử lại
-var lastRetry = 0;
+// Đăng nhập: tìm theo login đã mã hóa rồi kiểm tra mật khẩu; trả về người dùng hoặc null.
 var Authenticate = async function (login, password)
 {
-	var u = Find(login, password);
-	if (u == null && Date.now() - lastRetry > 5000) {
-		lastRetry = Date.now();
-		await LoadUsers();
-		u = Find(login, password);
-	}
+	if (typeof login !== "string" || typeof password !== "string" || login === "" || password === "") return null;
+	var row = await catalog.findUserByLogin(login);
+	if (!row || !(await VerifyPassword(password, row.PasswordHash))) return null;
+	var u = { ID: row.ID, UserName: row.Name };
+	users.set(u.ID, u);
 	return u;
 }
+
+var CheckUser = Authenticate;
+
 let GetUserByID = function (id) {
-	for (var i = 0; i < users.length; i++) {
-		if (users[i].ID === id)
-			return users[i];
-	}
-	return null;
+	return users.get(id) || null;
 };
-
-// Mã hóa/giải mã khớp NodeJSWebEncrypt của phần mềm C# (AES-256-CBC, cùng khóa/IV)
-function Encrypt(toEncrypt)
-{
-	var key = process.env.WEB_AES_KEY;   // khóa/IV lấy từ môi trường, phải giống phần mềm C# (config.js)
-	var iv = process.env.WEB_AES_IV;
-	var cipher = crypto.createCipheriv('aes256', key, iv)
-	var crypted = cipher.update(toEncrypt, 'utf8', 'base64')
-	crypted += cipher.final('base64');
-	return crypted;
-}
-
-function Decrypt(toDecrypt)
-{
-	var key = process.env.WEB_AES_KEY;
-	var iv = process.env.WEB_AES_IV;
-	var decipher = crypto.createDecipheriv('aes256', key, iv);
-	var encrypted = Buffer.from(toDecrypt, 'base64');
-	var decoded = decipher.update(encrypted, 'binary', 'utf8');
-	decoded += decipher.final('utf8');
-	return decoded;
-}
 
 module.exports = {
   LoadUsers,
   CheckUser,
-  GetUser,
   Authenticate,
   GetUserByID,
-  Encrypt,
-  Decrypt
+  HashPassword,
+  VerifyPassword
 };

@@ -67,7 +67,7 @@ namespace STM_AnNinh
         public static string databaseName = Application.StartupPath + "\\RedLightViolation.mdb"; // with access database, this is database path
         public static int databaseAuthentication = 0;
         public static string databaseUserName = "";
-        public static string databasePassword = "spthai";
+        public static string databasePassword = "";
         public static bool databaseEnableMARS = false;
         //hien thi bang dem nguoc khi khoi dong phan mem
         public static int timeDemNguoc = 20;
@@ -217,8 +217,8 @@ namespace STM_AnNinh
         public bool isTamDungXuLyDoMoDSKhuonMatCanhBao = false;
         #region remember login
         public bool rememberLogin = true;
-        public string login = "admin";
-        public string password = "12345";
+        public string login = "";
+        public string password = "";   // mật khẩu ghi nhớ: dạng rõ chỉ trong bộ nhớ, trong file được mã hóa DPAPI (LocalSecret)
         #endregion
 
         #region layout hiển thị đơn vị %
@@ -997,7 +997,7 @@ namespace STM_AnNinh
                     // read setting
                     rememberLogin = Convert.ToBoolean(xmlIn.GetAttribute("rememberLogin"));
                     login = xmlIn.GetAttribute("login");
-                    password = xmlIn.GetAttribute("password");
+                    password = LocalSecret.Unprotect(xmlIn.GetAttribute("passwordProtected"));
 
                     // move to next node
                     xmlIn.Read();
@@ -1124,7 +1124,7 @@ namespace STM_AnNinh
                 xmlOut.WriteStartElement("RememberLogin");
                 xmlOut.WriteAttributeString("rememberLogin", rememberLogin.ToString());
                 xmlOut.WriteAttributeString("login", login);
-                xmlOut.WriteAttributeString("password", password);
+                xmlOut.WriteAttributeString("passwordProtected", rememberLogin ? LocalSecret.Protect(password) : "");
                 xmlOut.WriteEndElement();
 
                 xmlOut.WriteStartElement("LayoutHienThi");
@@ -1846,6 +1846,8 @@ namespace STM_AnNinh
         {
             LoadNhomUsers();
 
+            UpgradeLegacyCredentials();
+
             users.Clear();
             try
             {
@@ -1854,8 +1856,8 @@ namespace STM_AnNinh
                     User user = new User();
                     user.ID = r.Id;
                     user.Name = r.Name;
-                    user.Login = CryptorEngine.Decrypt(r.Login, true);
-                    user.Password = CryptorEngine.Decrypt(r.PasswordHash, true);
+                    user.Login = r.Login;
+                    user.PasswordHash = r.PasswordHash;   // chỉ giữ chuỗi băm, không có mật khẩu dạng rõ trong bộ nhớ
                     user.IdNhomUser = r.RoleId;
                     user.Description = r.Description ?? "";
                     user.Permissions = new HashSet<string>(r.Permissions);
@@ -1882,7 +1884,7 @@ namespace STM_AnNinh
                 {
                     i++;
                     NhomUser nhom = nhomUsers.GetNhomUserByID(r.RoleId);
-                    string login = CryptorEngine.Decrypt(r.Login, true);
+                    string login = r.Login;
                     dataGridView.Rows.Add(i.ToString(), r.Name, login, nhom != null ? nhom.TenNhom : "", r.Description ?? "");
 
                     if (login == currentLogin)
@@ -1904,7 +1906,7 @@ namespace STM_AnNinh
                 foreach (UserRecord r in Repo.Rbac.GetUsersOfRole(idNhomUser))
                 {
                     i++;
-                    string login = CryptorEngine.Decrypt(r.Login, true);
+                    string login = r.Login;
                     dataGridView.Rows.Add(i.ToString(), r.Name, login, nhomUsers.GetNhomUserByID(idNhomUser).TenNhom, r.Description ?? "");
 
                     if (login == currentLogin)
@@ -1931,17 +1933,17 @@ namespace STM_AnNinh
             {
                 Id = u.ID,
                 Name = u.Name,
-                Login = CryptorEngine.Encrypt(u.Login, true),
-                PasswordHash = CryptorEngine.Encrypt(u.Password, true),
-                Description = u.Description,
-                WebLogin = NodeJSWebEncrypt(u.Login),
-                WebPasswordHash = NodeJSWebEncrypt(u.Password)
+                Login = u.Login,
+                // mật khẩu dạng rõ chỉ có khi tạo mới / đổi mật khẩu; rỗng = giữ mật khẩu đang lưu trong DB
+                PasswordHash = string.IsNullOrEmpty(u.Password) ? "" : PasswordHasher.Hash(u.Password),
+                Description = u.Description
             };
         }
 
         // Add User
         public bool AddUser(User user)
         {
+            if (string.IsNullOrEmpty(user.Password)) return false;   // tài khoản mới bắt buộc có mật khẩu
             int newId = Try(() => Repo.Rbac.AddUser(ToUserRecord(user), user.IdNhomUser), -1);
             if (newId > 0)
             {
@@ -1966,6 +1968,8 @@ namespace STM_AnNinh
             rec.Id = user.ID;
             if (Try(() => { Repo.Rbac.UpdateUser(rec, userNew.IdNhomUser); return true; }))
             {
+                if (!string.IsNullOrEmpty(rec.PasswordHash)) user.PasswordHash = rec.PasswordHash;
+                user.Password = "";
                 // quyền: lấy theo vai trò mới (giữ ngữ nghĩa cũ), nhóm: lấy từ userNew
                 user.IdNhomUser = userNew.IdNhomUser;
                 SyncUserPermissions(user);
@@ -2004,12 +2008,61 @@ namespace STM_AnNinh
             return false;
         }
 
+        #region Mật khẩu (băm PBKDF2)
+        /// <summary>Chuyển login/mật khẩu cũ (mã hóa hai chiều của CryptorEngine) sang login chữ thường + mật khẩu PBKDF2; chạy khi nạp người dùng. Lỗi chỉ ghi log.</summary>
+        void UpgradeLegacyCredentials()
+        {
+            try
+            {
+                int n = Repo.Rbac.UpgradeLegacyCredentials(s => CryptorEngine.Decrypt(s, true));
+                if (n > 0) logger.Information("Đã chuyển " + n + " tài khoản sang định dạng mới (login chữ thường, mật khẩu PBKDF2).");
+            }
+            catch (Exception ex)
+            {
+                logger.Error("Không nâng cấp được mật khẩu người dùng: " + ex.Message);
+            }
+        }
+
+        /// <summary>
+        /// Kiểm tra mật khẩu của người dùng đã nạp. Mật khẩu được so với chuỗi băm PBKDF2; mật khẩu cũ chưa được nâng cấp
+        /// (ví dụ DB vừa chuyển sang) vẫn so được và được băm lại ngay khi đúng.
+        /// </summary>
+        public bool CheckPassword(User user, string password)
+        {
+            if (user == null || password == null) return false;
+            if (PasswordHasher.IsHash(user.PasswordHash)) return PasswordHasher.Verify(password, user.PasswordHash);
+
+            string plain = CryptorEngine.Decrypt(user.PasswordHash ?? "", true);
+            if (plain == "" || plain != password) return false;
+            try
+            {
+                string hash = PasswordHasher.Hash(password);
+                Repo.Rbac.ChangePassword(user.ID, hash);
+                user.PasswordHash = hash;
+            }
+            catch (Exception ex)
+            {
+                logger.Error("Không băm lại được mật khẩu người dùng " + user.ID + ": " + ex.Message);
+            }
+            return true;
+        }
+
+        /// <summary>Đăng nhập: trả người dùng nếu đúng tên đăng nhập và mật khẩu, ngược lại null.</summary>
+        public User Authenticate(string login, string password)
+        {
+            User u = users.GetUserByLogin(login);
+            return CheckPassword(u, password) ? u : null;
+        }
+        #endregion
+
         // ChangePassword
         public bool ChangePassword(string newPassword)
         {
-            if (Try(() => { Repo.Rbac.ChangePassword(currentUser.ID, CryptorEngine.Encrypt(newPassword, true)); return true; }))
+            string hash = PasswordHasher.Hash(newPassword);
+            if (Try(() => { Repo.Rbac.ChangePassword(currentUser.ID, hash); return true; }))
             {
-                currentUser.Password = newPassword;
+                currentUser.PasswordHash = hash;
+                currentUser.Password = "";
                 string mota = "Đổi mật khẩu " + currentUser.Name;
                 MainForm.configs.GhiLog(mota);
 
@@ -4077,40 +4130,6 @@ namespace STM_AnNinh
         #endregion
 
         #region mã hoá đồng bộ với Nodejs
-        private string NodeJSWebEncrypt(string toEncrypt)
-        {
-            try
-            {
-                string keyString = "toiyeubienbac0000000000000000000"; //replace with your key
-                string ivString = "toiyeubienbac000"; //replace with your iv
-
-                byte[] key = Encoding.ASCII.GetBytes(keyString);
-                byte[] iv = Encoding.ASCII.GetBytes(ivString);
-
-
-
-                using (var rijndaelManaged = new RijndaelManaged { Key = key, IV = iv, Mode = CipherMode.CBC })
-                {
-                    rijndaelManaged.BlockSize = 128;
-                    rijndaelManaged.KeySize = 256;
-
-
-                    var encryptor = rijndaelManaged.CreateEncryptor(key, iv);
-                    var msEncrypt = new MemoryStream();
-                    using (var csEncrypt = new CryptoStream(msEncrypt, encryptor, CryptoStreamMode.Write))
-                    using (var swEncrypt = new StreamWriter(csEncrypt))
-                    {
-                        swEncrypt.Write(toEncrypt);
-                    }
-
-                    return Convert.ToBase64String(msEncrypt.ToArray());
-                }
-            }
-            catch (Exception)
-            {
-                return "";
-            }
-        }
 
         private string NodeJSWebDecrypt(string toDecrypt)
         {

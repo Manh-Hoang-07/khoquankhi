@@ -13,6 +13,7 @@ namespace STM_CanhBao
             Name = "";
             Login = "";
             Password = "";
+            PasswordHash = "";
             IdNhomUser = -1;
             Description = "";
             Permissions = new HashSet<string>();
@@ -21,7 +22,10 @@ namespace STM_CanhBao
         public int ID { get; set; }
         public string Name { get; set; }
         public string Login { get; set; }
+        /// <summary>Mật khẩu dạng rõ, CHỈ dùng khi tạo người dùng / đổi mật khẩu (không bao giờ nạp từ DB). Để trống khi sửa = giữ mật khẩu cũ.</summary>
         public string Password { get; set; }
+        /// <summary>Mật khẩu đã băm PBKDF2 đúng như lưu trong DB (xem PasswordHasher).</summary>
+        public string PasswordHash { get; set; }
         /// <summary>Id vai trò của người dùng (-1 nếu chưa có).</summary>
         public int IdNhomUser { get; set; }
         /// <summary>Vai trò hệ thống (không cho xóa người dùng thuộc vai trò này).</summary>

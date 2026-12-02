@@ -22,7 +22,7 @@ namespace STM_AnNinh
 
         private void btnOK_Click(object sender, EventArgs e)
         {
-            if (txtOldPassword.Text != MainForm.configs.currentUser.Password)
+            if (!MainForm.configs.CheckPassword(MainForm.configs.currentUser, txtOldPassword.Text))
             {
                 MessageBox.Show(StaticPool.language != "en-US" ? "Mật khẩu cũ không đúng." : "The old password is incorrect", StaticPool.Information, MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;

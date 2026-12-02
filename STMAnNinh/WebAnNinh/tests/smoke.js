@@ -16,7 +16,7 @@ const PORT = 5100 + Math.floor(Math.random() * 800);
 const DBNAME = 'web_test_' + Math.random().toString(36).slice(2, 10);
 process.env.PGDATABASE = DBNAME;   // db/index.js (cả trong tiến trình test) đọc PGDATABASE
 // bí mật của web lấy từ môi trường (config.js): đặt giá trị thử cho cả tiến trình test lẫn web được spawn
-Object.assign(process.env, { SESSION_SECRET: 'test-session-secret', JWT_SECRET: 'test-jwt-secret', WEB_AES_KEY: 'toiyeubienbac0000000000000000000', WEB_AES_IV: 'toiyeubienbac000', FACE_API_KEY: 'test-face-key' });
+Object.assign(process.env, { SESSION_SECRET: 'test-session-secret', JWT_SECRET: 'test-jwt-secret', FACE_API_KEY: 'test-face-key' });
 const User = require('../models/user');
 
 var passed = 0, failed = 0;
@@ -81,8 +81,8 @@ function countMatches(s, re) { return (s.match(re) || []).length; }
             await db.query(fs.readFileSync(path.join(DBDIR, f), 'utf8'));
 
         // ---- dữ liệu mẫu ----
-        await db.query("insert into tbl_users (name, login, password_hash, web_login, web_password_hash) values ($1,'u1','x',$2,$3), ($4,'u2','x',null,null)",
-            ['Quản trị', User.Encrypt('admin'), User.Encrypt('P@ss w0rd'), 'Không web']);
+        await db.query("insert into tbl_users (name, login, password) values ($1,$2,$3)", ['Quản trị', ('admin'), await User.HashPassword('P@ss w0rd')]);
+        await db.query("insert into tbl_users (name, login, password, is_active) values ('Ngừng', $1, $2, false)", [('u2'), await User.HashPassword('x')]);
         await db.query("insert into tbl_employees (full_name, main_face_image_file, birth_year, alias, case_name, alert_unit) values ('Nguyễn Văn A','a.jpg','1990','A','Vụ 1','Đơn vị 1'), ('Trần B','b.jpg','1985','B','','')");
         await db.query("insert into tbl_vehicles (plate_number, owner_name, status) values ('30A-12345','Chủ xe 1',0), ('29B-9999','Đã xóa',1)");
 
@@ -129,31 +129,27 @@ function countMatches(s, re) { return (s.match(re) || []).length; }
             assert.ok(!/sai-mat-khau-xyz/.test(bad.out()), 'không được in mật khẩu ra log');
         });
         await test('thiếu biến môi trường bí mật: web thoát, nêu tên biến, không in giá trị', async function () {
-            var bad = await startApp({ SESSION_SECRET: '', JWT_SECRET: '', WEB_AES_KEY: '' });
+            var bad = await startApp({ SESSION_SECRET: '', JWT_SECRET: '', FACE_API_KEY: '' });
             assert.strictEqual(bad.exited, 1, 'phải thoát mã 1: ' + bad.out());
-            assert.ok(/Thiếu biến môi trường: SESSION_SECRET, JWT_SECRET, WEB_AES_KEY/.test(bad.out()), bad.out());
+            assert.ok(/Thiếu biến môi trường: SESSION_SECRET, JWT_SECRET, FACE_API_KEY/.test(bad.out()), bad.out());
             assert.ok(!/test-face-key|test-session-secret/.test(bad.out()), 'không in giá trị bí mật');
-        });
-        await test('khóa AES sai độ dài: web thoát với thông báo rõ', async function () {
-            var bad = await startApp({ WEB_AES_KEY: 'ngan' });
-            assert.strictEqual(bad.exited, 1); assert.ok(/WEB_AES_KEY phải đúng 32 byte/.test(bad.out()), bad.out());
         });
         app = await startApp();
         assert.ok(!app.exited, 'web không khởi động: ' + app.out());
         await test('khởi động: nối PG, nạp tài khoản và xe', async function () {
             assert.ok(/PostgreSQL ok/.test(app.out()));
-            assert.ok(/Tài khoản web: 1/.test(app.out()), app.out());   // chỉ tài khoản có web_login
+            assert.ok(/Tài khoản đăng nhập: 1/.test(app.out()), app.out());   // chỉ tài khoản đang hoạt động
             assert.ok(/Xe cần chú ý: 1/.test(app.out()), app.out());    // status = 0
         });
 
         // ---- đăng nhập ----
         var cookie = '';
-        await test('đăng nhập đúng (tài khoản mã hóa AES) -> /index', async function () {
+        await test('đăng nhập đúng (login chữ, mật khẩu PBKDF2) -> /index', async function () {
             var r = await login('admin', 'P@ss w0rd');
             assert.strictEqual(r.status, 302); assert.strictEqual(r.location, '/index');
             cookie = r.cookie;
         });
-        await test('đăng nhập sai / tài khoản không có web_login -> /login', async function () {
+        await test('đăng nhập sai / tài khoản ngừng hoạt động -> /login', async function () {
             var r = await login('admin', 'sai'); assert.strictEqual(r.location, '/login');
             r = await login('u2', 'x'); assert.strictEqual(r.location, '/login');
         });
@@ -163,8 +159,7 @@ function countMatches(s, re) { return (s.match(re) || []).length; }
             }
         });
         await test('tài khoản tạo sau khi web chạy vẫn đăng nhập được (nạp lại từ DB)', async function () {
-            await db.query("insert into tbl_users (name, login, password_hash, web_login, web_password_hash) values ('Mới','u3','x',$1,$2)", [User.Encrypt('moi'), User.Encrypt('mk-moi')]);
-            await new Promise(function (res) { setTimeout(res, 5200); });   // chống nạp lại dồn dập: tối đa 1 lần / 5 giây
+            await db.query("insert into tbl_users (name, login, password) values ('Mới', $1, $2)", [('moi'), await User.HashPassword('mk-moi')]);
             var r = await login('moi', 'mk-moi'); assert.strictEqual(r.location, '/index');
         });
         await test('/checkuser trả token / từ chối', async function () {

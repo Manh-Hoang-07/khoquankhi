@@ -17,6 +17,9 @@ namespace STM_KhaiThac_AnNinh
         {
             InitializeComponent();
 
+            // label2 chỉ có chữ ở bản tiếng Anh; để trống thì nó nằm đè lên và che mất đuôi chữ "Nhớ tên truy cập và mật khẩu"
+            label2.Visible = !string.IsNullOrEmpty(label2.Text);
+
             labelSystemName.Text = StaticPool.SystemName;
             labelSystemDescription.Text = StaticPool.SystemDescription;
         }
@@ -46,7 +49,7 @@ namespace STM_KhaiThac_AnNinh
         private void btnLogin_Click(object sender, EventArgs e)
         {
             User user = null;
-            user = MainForm.configs.users.GetUser(txtLogin.Text, txtPassword.Text);
+            user = MainForm.configs.Authenticate(txtLogin.Text, txtPassword.Text);
 
             if (user == null)
             {
@@ -57,7 +60,7 @@ namespace STM_KhaiThac_AnNinh
             {
                 MainForm.configs.rememberLogin = this.checkRememberLogin.Checked;
                 MainForm.configs.login = this.txtLogin.Text;
-                MainForm.configs.password = this.txtPassword.Text;
+                MainForm.configs.password = this.checkRememberLogin.Checked ? this.txtPassword.Text : "";
 
                 MainForm.configs.SaveAppSettingFile();
 

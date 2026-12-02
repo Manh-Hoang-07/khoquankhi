@@ -13,21 +13,21 @@ namespace STM_KhaiThac_AnNinh
             Name = "";
             Login = "";
             Password = "";
+            PasswordHash = "";
             RoleId = 0;
             Description = "";
-            WebLogin = "";
-            WebPassword = "";
             Permissions = new HashSet<string>();
         }
 
         public int ID { get; set; }
         public string Name { get; set; }
         public string Login { get; set; }
+        /// <summary>Mật khẩu dạng rõ, CHỈ dùng khi tạo người dùng / đổi mật khẩu (không bao giờ nạp từ DB). Để trống khi sửa = giữ mật khẩu cũ.</summary>
         public string Password { get; set; }
+        /// <summary>Mật khẩu đã băm PBKDF2 đúng như lưu trong DB (xem PasswordHasher).</summary>
+        public string PasswordHash { get; set; }
         public int RoleId { get; set; }
         public string Description { get; set; }
-        public string WebLogin { get; set; }
-        public string WebPassword { get; set; }
         /// <summary>Mã quyền hiệu lực của người dùng (lấy từ vai trò).</summary>
         public HashSet<string> Permissions { get; set; }
 

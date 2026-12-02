@@ -636,6 +636,7 @@
     <Compile Include="Repository\ConfigRepository.cs" />
     <Compile Include="Repository\EventRepository.cs" />
     <Compile Include="Repository\RbacRepository.cs" />
+    <Compile Include="Repository\PasswordHasher.cs" />
     <Compile Include="Pg\Db.cs" />
     <Compile Include="Pg\PgOptions.cs" />
     <Compile Include="Pg\PgSetup.cs" />

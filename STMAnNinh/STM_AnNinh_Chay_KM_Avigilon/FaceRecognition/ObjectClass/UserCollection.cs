@@ -67,30 +67,6 @@ namespace STM_AnNinh
             }
             return null;
         }
-        // Get user by it's login and it's password
-        public User GetUser(string login, string password)
-        {
-            foreach (User user in InnerList)
-            {
-                if (user.Login == login && user.Password == password)
-                {
-                    return user;
-                }
-            }
-            return null;
-        }
-
-        public User GetUserWeb(string webLogin, string webPassword)
-        {
-            foreach (User user in InnerList)
-            {
-                if (user.WebLogin == webLogin && user.WebPassword == webPassword)
-                {
-                    return user;
-                }
-            }
-            return null;
-        }
         // Get user admin
         public User GetUserAdmin()
         {

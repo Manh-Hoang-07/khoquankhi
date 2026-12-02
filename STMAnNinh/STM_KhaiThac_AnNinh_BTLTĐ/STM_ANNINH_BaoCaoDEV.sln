@@ -5,8 +5,6 @@ VisualStudioVersion = 17.5.33516.290
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "STM_ANNINH_BaoCao", "FaceRecognition\STM_ANNINH_BaoCao.csproj", "{8313E701-C600-4CEC-BC6D-FF5FB09AE027}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "DatabaseConfig_KhaiThac", "DatabaseConfig\DatabaseConfig_KhaiThac.csproj", "{BF441BB4-5E7C-4265-A980-B9FEAA4A295C}"
-EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -29,17 +27,6 @@ Global
 		{8313E701-C600-4CEC-BC6D-FF5FB09AE027}.Release|x64.Build.0 = Release|x64
 		{8313E701-C600-4CEC-BC6D-FF5FB09AE027}.Release|x86.ActiveCfg = Release|x86
 		{8313E701-C600-4CEC-BC6D-FF5FB09AE027}.Release|x86.Build.0 = Release|x86
-		{BF441BB4-5E7C-4265-A980-B9FEAA4A295C}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
-		{BF441BB4-5E7C-4265-A980-B9FEAA4A295C}.Debug|Any CPU.Build.0 = Debug|Any CPU
-		{BF441BB4-5E7C-4265-A980-B9FEAA4A295C}.Debug|x64.ActiveCfg = Debug|x64
-		{BF441BB4-5E7C-4265-A980-B9FEAA4A295C}.Debug|x64.Build.0 = Debug|x64
-		{BF441BB4-5E7C-4265-A980-B9FEAA4A295C}.Debug|x86.ActiveCfg = Debug|x86
-		{BF441BB4-5E7C-4265-A980-B9FEAA4A295C}.Debug|x86.Build.0 = Debug|x86
-		{BF441BB4-5E7C-4265-A980-B9FEAA4A295C}.Release|Any CPU.ActiveCfg = Release|Any CPU
-		{BF441BB4-5E7C-4265-A980-B9FEAA4A295C}.Release|Any CPU.Build.0 = Release|Any CPU
-		{BF441BB4-5E7C-4265-A980-B9FEAA4A295C}.Release|x64.ActiveCfg = Release|x64
-		{BF441BB4-5E7C-4265-A980-B9FEAA4A295C}.Release|x86.ActiveCfg = Release|x86
-		{BF441BB4-5E7C-4265-A980-B9FEAA4A295C}.Release|x86.Build.0 = Release|x86
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

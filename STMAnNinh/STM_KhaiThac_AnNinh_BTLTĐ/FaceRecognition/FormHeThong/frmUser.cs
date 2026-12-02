@@ -144,7 +144,9 @@ namespace STM_KhaiThac_AnNinh
                 }
                 txtName.Text = user.Name;
                 txtLogin.Text = user.Login;
-                txtPassword.Text = user.Password;
+                // mật khẩu chỉ lưu dạng băm nên không hiển thị được; để trống khi sửa = giữ mật khẩu hiện tại
+                txtPassword.Text = "";
+                if (user.ID > 0) new ToolTip().SetToolTip(txtPassword, "Để trống nếu không đổi mật khẩu");
                 txtDescription.Text = user.Description;
 
                 // dựng bảng quyền từ DB rồi hiện quyền của vai trò đang chọn
@@ -176,6 +178,12 @@ namespace STM_KhaiThac_AnNinh
                     MessageBox.Show("Đã tồn tại Người sử dụng với tên truy cập này. Hãy nhập tên truy cập khác.", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                     return;
                 }
+            }
+
+            if (user.ID <= 0 && txtPassword.Text == "")
+            {
+                MessageBox.Show(StaticPool.language != "en-US" ? "Hãy nhập mật khẩu cho người dùng mới." : "Please enter a password for the new user.", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
             }
 
             user.Name = txtName.Text;

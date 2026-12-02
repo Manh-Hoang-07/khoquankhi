@@ -43,7 +43,7 @@ namespace STM_AnNinh
         private void btnOK_Click(object sender, EventArgs e)
         {
             User user = null;
-                user = MainForm.configs.users.GetUser(txtLogin.Text, txtPassword.Text);
+                user = MainForm.configs.Authenticate(txtLogin.Text, txtPassword.Text);
 
             if (user == null)
             {
@@ -54,7 +54,7 @@ namespace STM_AnNinh
             {
                 MainForm.configs.rememberLogin = this.chkRememberLogin.Checked;
                 MainForm.configs.login = this.txtLogin.Text;
-                MainForm.configs.password = this.txtPassword.Text;
+                MainForm.configs.password = this.chkRememberLogin.Checked ? this.txtPassword.Text : "";
 
                 MainForm.configs.SaveAppSettingFile();
             }

@@ -37,10 +37,9 @@ namespace STM_KhaiThac_AnNinh
         public string Name { get; set; }
         /// <summary>Tên đăng nhập đã mã hóa (đúng như lưu trong DB).</summary>
         public string Login { get; set; }
+        /// <summary>Mật khẩu đã băm PBKDF2 (xem PasswordHasher). Rỗng khi sửa người dùng = giữ mật khẩu hiện tại.</summary>
         public string PasswordHash { get; set; }
         public string Description { get; set; }
-        public string WebLogin { get; set; }
-        public string WebPasswordHash { get; set; }
         /// <summary>Vai trò của người dùng; -1 nếu chưa có.</summary>
         public int RoleId { get; set; } = -1;
         public HashSet<string> Permissions { get; set; } = new HashSet<string>();
@@ -184,13 +183,13 @@ namespace STM_KhaiThac_AnNinh
         class UserRow
         {
             public int Id { get; set; } public string Name { get; set; } public string Login { get; set; } public string PasswordHash { get; set; }
-            public string Description { get; set; } public string WebLogin { get; set; } public string WebPasswordHash { get; set; }
+            public string Description { get; set; }
             public int? RoleId { get; set; } public string Perms { get; set; }
         }
 
         const string UserSelect =
-            "select u.id as Id, u.name as Name, u.login as Login, u.password_hash as PasswordHash, u.description as Description, " +
-            "u.web_login as WebLogin, u.web_password_hash as WebPasswordHash, g.role_id as RoleId, g.perms as Perms " +
+            "select u.id as Id, u.name as Name, u.login as Login, u.password as PasswordHash, u.description as Description, " +
+            "g.role_id as RoleId, g.perms as Perms " +
             "from tbl_users u left join lateral (" +
             "select r.id as role_id, " +
             "coalesce((select string_agg(p.code, ',' order by p.code) from tbl_role_permissions rp join tbl_permissions p on p.id = rp.permission_id where rp.role_id = r.id), '') as perms " +
@@ -201,7 +200,6 @@ namespace STM_KhaiThac_AnNinh
             return new UserRecord
             {
                 Id = r.Id, Name = r.Name, Login = r.Login, PasswordHash = r.PasswordHash, Description = r.Description,
-                WebLogin = r.WebLogin, WebPasswordHash = r.WebPasswordHash,
                 RoleId = r.RoleId ?? -1, Permissions = SplitCodes(r.Perms)
             };
         }
@@ -233,10 +231,10 @@ namespace STM_KhaiThac_AnNinh
         public int AddUser(UserRecord u, int roleId)
         {
             return db.Scalar<int>(
-                "with u as (insert into tbl_users (name, login, password_hash, description, web_login, web_password_hash) " +
-                "values (@Name, @Login, @PasswordHash, @Description, @WebLogin, @WebPasswordHash) returning id) " +
+                "with u as (insert into tbl_users (name, login, password, description) " +
+                "values (@Name, @Login, @PasswordHash, @Description) returning id) " +
                 "insert into tbl_user_roles (user_id, role_id) select id, @rid from u returning user_id",
-                new { u.Name, u.Login, u.PasswordHash, Description = u.Description ?? "", u.WebLogin, u.WebPasswordHash, rid = roleId });
+                new { u.Name, u.Login, u.PasswordHash, Description = u.Description ?? "", rid = roleId });
         }
 
         /// <summary>Sửa người dùng; roleId &gt; 0 thì đổi luôn vai trò. Cả hai trong 1 giao dịch.</summary>
@@ -244,9 +242,9 @@ namespace STM_KhaiThac_AnNinh
         {
             db.InTransaction(tx =>
             {
-                tx.Execute("update tbl_users set name = @Name, login = @Login, password_hash = @PasswordHash, description = @Description, " +
-                           "web_login = @WebLogin, web_password_hash = @WebPasswordHash, updated_at = now() where id = @Id",
-                    new { u.Name, u.Login, u.PasswordHash, Description = u.Description ?? "", u.WebLogin, u.WebPasswordHash, u.Id });
+                tx.Execute("update tbl_users set name = @Name, login = @Login, password = coalesce(nullif(@PasswordHash, ''), password), description = @Description, " +
+                           "updated_at = now() where id = @Id",
+                    new { u.Name, u.Login, u.PasswordHash, Description = u.Description ?? "", u.Id });
                 if (roleId > 0)
                 {
                     tx.Execute("delete from tbl_user_roles where user_id = @uid", new { uid = u.Id });
@@ -260,9 +258,53 @@ namespace STM_KhaiThac_AnNinh
             db.Execute("delete from tbl_users where id = @id", new { id });
         }
 
+        /// <summary>
+        /// Chuyển tài khoản cũ sang định dạng mới: login (chuỗi mã hóa 3DES của CryptorEngine) về chữ thường, mật khẩu (mã hóa hai chiều) về băm PBKDF2.
+        /// <paramref name="legacyDecrypt"/> giải mã chuỗi cũ, trả rỗng nếu không phải chuỗi mã hóa (login/mật khẩu đã ở định dạng mới thì giữ nguyên).
+        /// Chạy được nhiều lần / nhiều máy cùng lúc: chỉ cập nhật dòng còn nguyên giá trị cũ. Trả số tài khoản đã chuyển.
+        /// </summary>
+        public int UpgradeLegacyCredentials(Func<string, string> legacyDecrypt)
+        {
+            int n = 0;
+            foreach (var row in db.Query<LegacyUserRow>("select id as Id, login as Login, password as Password from tbl_users order by id"))
+            {
+                string newLogin = null, newPassword = null;
+
+                string plainLogin = legacyDecrypt(row.Login ?? "");
+                if (IsPlainText(plainLogin) && plainLogin != row.Login) newLogin = plainLogin;
+
+                if (!string.IsNullOrEmpty(row.Password) && !PasswordHasher.IsHash(row.Password))
+                {
+                    string plain = legacyDecrypt(row.Password);
+                    if (!string.IsNullOrEmpty(plain)) newPassword = PasswordHasher.Hash(plain);
+                }
+                if (newLogin == null && newPassword == null) continue;
+
+                try
+                {
+                    n += db.Execute("update tbl_users set login = coalesce(@newLogin::varchar, login), password = coalesce(@newPassword::text, password), updated_at = now() " +
+                                    "where id = @id and login = @oldLogin and password = @oldPassword",
+                        new { newLogin, newPassword, id = row.Id, oldLogin = row.Login, oldPassword = row.Password });
+                }
+                catch (Npgsql.PostgresException)
+                {
+                    // ví dụ login sau khi giải mã trùng một tài khoản khác: bỏ qua dòng này (lỗi đã được ghi log), tài khoản còn lại vẫn được chuyển
+                }
+            }
+            return n;
+        }
+
+        // kết quả giải mã hợp lệ là chuỗi chữ thường: không rỗng, không có ký tự lỗi/điều khiển (tránh nhầm login chữ vô tình giải mã "được")
+        static bool IsPlainText(string s)
+        {
+            return !string.IsNullOrEmpty(s) && !s.Any(c => c == '\uFFFD' || char.IsControl(c));
+        }
+
+        class LegacyUserRow { public int Id { get; set; } public string Login { get; set; } public string Password { get; set; } }
+
         public void ChangePassword(int userId, string passwordHash)
         {
-            db.Execute("update tbl_users set password_hash = @p, updated_at = now() where id = @id", new { p = passwordHash, id = userId });
+            db.Execute("update tbl_users set password = @p, updated_at = now() where id = @id", new { p = passwordHash, id = userId });
         }
 
         #endregion

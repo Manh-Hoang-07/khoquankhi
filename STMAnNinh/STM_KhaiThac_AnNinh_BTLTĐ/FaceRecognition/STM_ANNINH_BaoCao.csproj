@@ -829,11 +829,24 @@
     <Compile Include="ObjectClass\NhanVien.cs" />
     <Compile Include="ObjectClass\NhanVienCollection.cs" />
     <Compile Include="Configuration.cs" />
+    <Compile Include="Config\Configuration.Media.cs" />
+    <Compile Include="Config\Configuration.Settings.cs" />
+    <Compile Include="Config\Configuration.Options.cs" />
+    <Compile Include="Config\Configuration.Rbac.cs" />
+    <Compile Include="Config\Configuration.DoiTuong.cs" />
+    <Compile Include="Config\Configuration.Ui.cs" />
+    <Compile Include="Config\Configuration.Services.cs" />
+    <Compile Include="FormThietLapCauHinh\frmCauHinhPostgreSQL.cs">
+      <SubType>Form</SubType>
+    </Compile>
     <Compile Include="FormThietLapCauHinh\frmCauHinhThongBao.cs">
       <SubType>Form</SubType>
     </Compile>
     <EmbeddedResource Include="Migrations\V002__thong_bao.sql">
       <LogicalName>Migrations.V002__thong_bao.sql</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\V003__gop_dang_nhap_web.sql">
+      <LogicalName>Migrations.V003__gop_dang_nhap_web.sql</LogicalName>
     </EmbeddedResource>
     <EmbeddedResource Include="Migrations\V001__recording_files.sql">
       <LogicalName>Migrations.V001__recording_files.sql</LogicalName>
@@ -849,6 +862,7 @@
     <Compile Include="Repository\Repositories.cs" />
     <Compile Include="Repository\RepoMap.cs" />
     <Compile Include="Repository\RbacRepository.cs" />
+    <Compile Include="Repository\PasswordHasher.cs" />
     <Compile Include="Repository\EventRepository.cs" />
     <Compile Include="Repository\CabinetEntities.cs" />
     <Compile Include="Repository\CabinetRepositories.cs" />
@@ -857,6 +871,11 @@
     <Compile Include="Repository\ReportRepository.cs" />
     <Compile Include="Repository\LegacyColumns.cs" />
     <Compile Include="Enums.cs" />
+    <Compile Include="Models\CauHinhJson.cs" />
+    <Compile Include="Models\AiKhuonMat.cs" />
+    <Compile Include="Models\AiCanhBao.cs" />
+    <Compile Include="Models\BienSo.cs" />
+    <Compile Include="Models\MqttMessages.cs" />
     <Compile Include="FormThietLapCauHinh\frmImageSetting.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -1526,6 +1545,14 @@
       <LastGenOutput>Resources.Designer.cs</LastGenOutput>
     </EmbeddedResource>
     <None Include="App.config" />
+    <Content Include="..\SampleFile\BaoCaoBienSo.xlsx">
+      <Link>SampleFile\BaoCaoBienSo.xlsx</Link>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="..\SampleFile\BaoCaoKhuonMat.xlsx">
+      <Link>SampleFile\BaoCaoKhuonMat.xlsx</Link>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
     <Content Include="baocao.json">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>

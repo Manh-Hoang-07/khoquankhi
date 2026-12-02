@@ -96,7 +96,18 @@ namespace STM_KhaiThac_AnNinh
                                     Configuration.LoadDatabaseConfigFile(Configuration.databaseConfigFile);
 
                                     StaticPool.SaveToLogFile("CheckDatabaseConnection");
-                                    if (Configuration.CheckDatabaseConnection())
+                                    bool dbOk = Configuration.CheckDatabaseConnection();
+                                    // không kết nối được: cho cấu hình lại kết nối PostgreSQL rồi thử lại, tới khi được hoặc người dùng bỏ
+                                    while (!dbOk)
+                                    {
+                                        string loi = "Không kết nối được đến Cơ sở dữ liệu PostgreSQL [" + Configuration.databaseServerName + ", Database: " + Configuration.databaseName + "]." + "\n\nBạn có muốn cấu hình lại kết nối không?";
+                                        if (MessageBox.Show(loi, "Thông báo", MessageBoxButtons.YesNo, MessageBoxIcon.Warning) != DialogResult.Yes) break;
+                                        using (var frmCauHinh = new frmCauHinhPostgreSQL())
+                                            if (frmCauHinh.ShowDialog() != DialogResult.OK) break;
+                                        dbOk = Configuration.CheckDatabaseConnection();
+                                    }
+
+                                    if (dbOk)
                                     {
                                         if (Configuration.timeDemNguoc > 0)
                                         {
@@ -112,8 +123,6 @@ namespace STM_KhaiThac_AnNinh
                                     }
                                     else
                                     {
-                                        MessageBox.Show("Không kết nối được đến Cơ sở dữ liệu, vui lòng kiểm tra lại. PostgreSQL: [" + Configuration.databaseServerName + ", Database: " + Configuration.databaseName + "]", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                                        System.Diagnostics.Process.Start(Application.StartupPath + "\\DatabaseConfig.exe");
 
                                         Application.Exit();
                                     }

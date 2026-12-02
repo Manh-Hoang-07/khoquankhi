@@ -51,7 +51,7 @@ namespace STM_CanhBao
                 }
 
                 // Kiểm tra mật khẩu cũ
-                if (txtMatKhauCu.Text != MainForm.configs.currentUser.Password)
+                if (!MainForm.configs.CheckPassword(MainForm.configs.currentUser, txtMatKhauCu.Text))
                 {
                     MessageBox.Show("Mật khẩu cũ không đúng!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                     txtMatKhauCu.Focus();
@@ -91,9 +91,6 @@ namespace STM_CanhBao
                 if (result)
                 {
                     MessageBox.Show("Đổi mật khẩu thành công!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
-
-                    // Cập nhật currentUser với mật khẩu mới
-                    MainForm.configs.currentUser.Password = txtMatKhauMoi.Text;
 
                     // Reload user list để đồng bộ
                     MainForm.configs.LoadUser();

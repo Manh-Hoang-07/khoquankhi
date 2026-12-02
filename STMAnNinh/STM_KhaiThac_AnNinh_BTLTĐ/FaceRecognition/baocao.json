@@ -1,7 +1,7 @@
 {
   "khuonMat": false,
   "bienSo": true,
-  "anNinh": ["khoi_chay", "dam_dong", "vung_cam", "vung_cam_km", "danh_nhau"],
+  "anNinh": ["khoi_chay"],
 
   "_ghiChu_anNinh": {
     "dam_dong":    "Cảnh báo đám đông",

@@ -6,7 +6,6 @@
 //   PGHOST, PGPORT, PGDATABASE, PGUSER, PGPASSWORD   kết nối PostgreSQL (nên dùng role chỉ SELECT: db\tao_role_web.sql)
 //   SESSION_SECRET                                    khóa ký cookie phiên đăng nhập
 //   JWT_SECRET                                        khóa ký token của /checkuser
-//   WEB_AES_KEY (32 ký tự), WEB_AES_IV (16 ký tự)     khóa/IV giải mã tài khoản web: phải GIỐNG phần mềm C# đang dùng
 //   FACE_API_KEY                                      khóa gọi dịch vụ khuôn mặt (faceSearch0, NhanDangKhuonMatAI0)
 const fs = require('fs');
 const path = require('path');
@@ -23,7 +22,7 @@ const path = require('path');
     });
 })();
 
-const REQUIRED = ['PGHOST', 'PGPORT', 'PGDATABASE', 'PGUSER', 'PGPASSWORD', 'SESSION_SECRET', 'JWT_SECRET', 'WEB_AES_KEY', 'WEB_AES_IV', 'FACE_API_KEY'];
+const REQUIRED = ['PGHOST', 'PGPORT', 'PGDATABASE', 'PGUSER', 'PGPASSWORD', 'SESSION_SECRET', 'JWT_SECRET', 'FACE_API_KEY'];
 
 // Tên các biến bắt buộc còn thiếu (rỗng cũng coi là thiếu)
 function missing() {
@@ -34,8 +33,6 @@ function missing() {
 function validate() {
     var miss = missing();
     if (miss.length) throw new Error('Thiếu biến môi trường: ' + miss.join(', ') + ' (xem config.js / .env.example)');
-    if (Buffer.byteLength(process.env.WEB_AES_KEY) !== 32) throw new Error('WEB_AES_KEY phải đúng 32 byte');
-    if (Buffer.byteLength(process.env.WEB_AES_IV) !== 16) throw new Error('WEB_AES_IV phải đúng 16 byte');
     if (!/^\d+$/.test(process.env.PGPORT)) throw new Error('PGPORT phải là số');
 }
 

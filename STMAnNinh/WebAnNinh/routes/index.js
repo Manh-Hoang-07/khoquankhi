@@ -39,7 +39,6 @@ router.post("/checkuser", async function(req, res){
         {
             var payload = {
               login: req.body.login,
-              password: req.body.password,
             };
             var secret = process.env.JWT_SECRET;
             var thoigian = {expiresIn: 86400};//24 gio

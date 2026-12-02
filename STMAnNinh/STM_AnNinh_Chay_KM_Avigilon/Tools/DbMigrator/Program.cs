@@ -351,11 +351,10 @@ static class Program
             while (await r.ReadAsync())
             {
                 int id = Convert.ToInt32(r["ID"]);
-                // password_hash tạm giữ nguyên chuỗi mã hóa CryptorEngine của hệ cũ (xem KE_HOACH_CHUYEN_DB.md)
-                await Exec(dst, "INSERT INTO tbl_users (id, name, login, password_hash, web_login, web_password_hash, description) VALUES (@id,@n,@l,@p,@wl,@wp,@d)",
+                // login/password tạm giữ nguyên chuỗi mã hóa CryptorEngine của hệ cũ; các phần mềm C# tự chuyển (login chữ thường, mật khẩu PBKDF2) khi khởi động.
+                // Tài khoản web cũ (LoginWeb/PasswordWeb) không còn: web dùng chung login/password với phần mềm.
+                await Exec(dst, "INSERT INTO tbl_users (id, name, login, password, description) VALUES (@id,@n,@l,@p,@d)",
                     ("id", id), ("n", r["Name"].ToString()), ("l", r["Logins"].ToString()), ("p", r["Passwords"].ToString()),
-                    ("wl", r["LoginWeb"] == DBNull.Value || r["LoginWeb"].ToString() == "" ? null : r["LoginWeb"].ToString()),
-                    ("wp", r["PasswordWeb"] == DBNull.Value ? null : r["PasswordWeb"].ToString()),
                     ("d", r["Description"] == DBNull.Value ? null : r["Description"].ToString()));
                 if (r["IDNhomUser"] != DBNull.Value && rolePerms.TryGetValue(Convert.ToInt32(r["IDNhomUser"]), out var gp))
                 {

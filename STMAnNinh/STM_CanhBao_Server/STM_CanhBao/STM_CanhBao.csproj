@@ -102,6 +102,7 @@
       <HintPath>..\..\..\SilverSea.Lib_2013\x86\Release\SilverSea.Video.Tools.dll</HintPath>
     </Reference>
     <Reference Include="System" />
+    <Reference Include="System.Security" />
     <Reference Include="System.Buffers, Version=4.0.3.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
       <HintPath>..\packages\System.Buffers.4.5.1\lib\net461\System.Buffers.dll</HintPath>
     </Reference>
@@ -199,6 +200,7 @@
     <Compile Include="Repository\Repositories.cs" />
     <Compile Include="Repository\RepoMap.cs" />
     <Compile Include="Repository\RbacRepository.cs" />
+    <Compile Include="Repository\PasswordHasher.cs" />
     <Compile Include="ExtensionMethod.cs" />
     <Compile Include="frmBaoCaoCanhBao.cs">
       <SubType>Form</SubType>
@@ -338,6 +340,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Migrations\V004__gop_su_kien_tbl_events.sql">
       <LogicalName>Migrations.V004__gop_su_kien_tbl_events.sql</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\V005__gop_dang_nhap_web.sql">
+      <LogicalName>Migrations.V005__gop_dang_nhap_web.sql</LogicalName>
     </EmbeddedResource>
     <EmbeddedResource Include="AnalogClockNew.resx">
       <DependentUpon>AnalogClockNew.cs</DependentUpon>

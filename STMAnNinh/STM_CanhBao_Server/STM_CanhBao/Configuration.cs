@@ -28,8 +28,8 @@ namespace STM_CanhBao
 
         // information about Login
         public bool rememberLogin = true;
-        public string login = "admin";
-        public string password = "12345";
+        public string login = "";
+        public string password = "";   // mật khẩu ghi nhớ: dạng rõ chỉ trong bộ nhớ, trong file được mã hóa DPAPI (LocalSecret)
 
         //tu dong đăng nhập
         public bool isTuDongDangNhap = false;
@@ -438,7 +438,7 @@ namespace STM_CanhBao
                     // read setting
                     rememberLogin = Convert.ToBoolean(xmlIn.GetAttribute("rememberLogin"));
                     login = xmlIn.GetAttribute("login");
-                    password = xmlIn.GetAttribute("password");
+                    password = LocalSecret.Unprotect(xmlIn.GetAttribute("passwordProtected"));
 
                     // move to next node
                     xmlIn.Read();
@@ -520,7 +520,7 @@ namespace STM_CanhBao
                 xmlOut.WriteStartElement("RememberLogin");
                 xmlOut.WriteAttributeString("rememberLogin", rememberLogin.ToString());
                 xmlOut.WriteAttributeString("login", login);
-                xmlOut.WriteAttributeString("password", password);
+                xmlOut.WriteAttributeString("passwordProtected", rememberLogin ? LocalSecret.Protect(password) : "");
                 xmlOut.WriteEndElement();
 
                 // option node
@@ -893,6 +893,8 @@ namespace STM_CanhBao
         // Load Users (đăng nhập và mật khẩu lưu mã hóa bằng CryptorEngine; quyền lấy từ vai trò)
         public void LoadUser()
         {
+            UpgradeLegacyCredentials();
+
             users.Clear();
             try
             {
@@ -902,8 +904,8 @@ namespace STM_CanhBao
                     User user = new User();
                     user.ID = r.Id;
                     user.Name = r.Name;
-                    user.Login = CryptorEngine.Decrypt(r.Login, true);
-                    user.Password = CryptorEngine.Decrypt(r.PasswordHash, true);
+                    user.Login = r.Login;
+                    user.PasswordHash = r.PasswordHash;   // chỉ giữ chuỗi băm, không có mật khẩu dạng rõ trong bộ nhớ
                     user.IdNhomUser = r.RoleId;   // id vai trò (-1 nếu chưa có)
                     user.Description = r.Description ?? "";
 
@@ -930,10 +932,11 @@ namespace STM_CanhBao
                 var rec = new UserRecord
                 {
                     Name = user.Name ?? "",
-                    Login = CryptorEngine.Encrypt(user.Login ?? "", true),
-                    PasswordHash = CryptorEngine.Encrypt(user.Password ?? "", true),
+                    Login = user.Login ?? "",
+                    PasswordHash = PasswordHasher.Hash(user.Password ?? ""),
                     Description = user.Description ?? ""
                 };
+                if (string.IsNullOrEmpty(user.Password)) return false;   // tài khoản mới bắt buộc có mật khẩu
                 int newId = Repo.Rbac.AddUser(rec, user.IdNhomUser);
                 if (newId > 0)
                 {
@@ -957,10 +960,12 @@ namespace STM_CanhBao
                 UserRecord rec = Repo.Rbac.GetUser(user.ID);
                 if (rec == null) return false;
                 rec.Name = user_Moi.Name ?? "";
-                rec.Login = CryptorEngine.Encrypt(user_Moi.Login ?? "", true);
-                rec.PasswordHash = CryptorEngine.Encrypt(user_Moi.Password ?? "", true);
+                rec.Login = user_Moi.Login ?? "";
+                // mật khẩu mới để trống = giữ mật khẩu hiện tại
+                rec.PasswordHash = string.IsNullOrEmpty(user_Moi.Password) ? "" : PasswordHasher.Hash(user_Moi.Password);
                 rec.Description = user_Moi.Description ?? "";
                 Repo.Rbac.UpdateUser(rec, user_Moi.IdNhomUser);
+                if (!string.IsNullOrEmpty(rec.PasswordHash)) user.PasswordHash = rec.PasswordHash;
                 return true;
             }
             catch (Exception ex)
@@ -969,6 +974,53 @@ namespace STM_CanhBao
                 return false;
             }
         }
+
+        #region Mật khẩu (băm PBKDF2)
+        /// <summary>Chuyển login/mật khẩu cũ (mã hóa hai chiều của CryptorEngine) sang login chữ thường + mật khẩu PBKDF2; chạy khi nạp người dùng. Lỗi chỉ ghi log.</summary>
+        void UpgradeLegacyCredentials()
+        {
+            try
+            {
+                int n = Repo.Rbac.UpgradeLegacyCredentials(s => CryptorEngine.Decrypt(s, true));
+                if (n > 0) logger.Information("Đã chuyển " + n + " tài khoản sang định dạng mới (login chữ thường, mật khẩu PBKDF2).");
+            }
+            catch (Exception ex)
+            {
+                logger.Error("Không nâng cấp được mật khẩu người dùng: " + ex.Message);
+            }
+        }
+
+        /// <summary>
+        /// Kiểm tra mật khẩu của người dùng đã nạp. Mật khẩu được so với chuỗi băm PBKDF2; mật khẩu cũ chưa được nâng cấp
+        /// (ví dụ DB vừa chuyển sang) vẫn so được và được băm lại ngay khi đúng.
+        /// </summary>
+        public bool CheckPassword(User user, string password)
+        {
+            if (user == null || password == null) return false;
+            if (PasswordHasher.IsHash(user.PasswordHash)) return PasswordHasher.Verify(password, user.PasswordHash);
+
+            string plain = CryptorEngine.Decrypt(user.PasswordHash ?? "", true);
+            if (plain == "" || plain != password) return false;
+            try
+            {
+                string hash = PasswordHasher.Hash(password);
+                Repo.Rbac.ChangePassword(user.ID, hash);
+                user.PasswordHash = hash;
+            }
+            catch (Exception ex)
+            {
+                logger.Error("Không băm lại được mật khẩu người dùng " + user.ID + ": " + ex.Message);
+            }
+            return true;
+        }
+
+        /// <summary>Đăng nhập: trả người dùng nếu đúng tên đăng nhập và mật khẩu, ngược lại null.</summary>
+        public User Authenticate(string login, string password)
+        {
+            User u = users.GetUserByLogin(login);
+            return CheckPassword(u, password) ? u : null;
+        }
+        #endregion
 
         // Delete user - không cho phép xóa người dùng thuộc vai trò hệ thống hoặc login admin
         public bool DeleteUser(User user)
@@ -995,8 +1047,10 @@ namespace STM_CanhBao
         {
             try
             {
-                Repo.Rbac.ChangePassword(user.ID, CryptorEngine.Encrypt(user_Moi.Password ?? "", true));
-                user.Password = user_Moi.Password;
+                string hash = PasswordHasher.Hash(user_Moi.Password ?? "");
+                Repo.Rbac.ChangePassword(user.ID, hash);
+                user.PasswordHash = hash;
+                user.Password = "";
                 return true;
             }
             catch (Exception ex)

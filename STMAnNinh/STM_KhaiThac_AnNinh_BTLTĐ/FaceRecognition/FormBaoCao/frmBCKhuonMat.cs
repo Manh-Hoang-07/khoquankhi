@@ -1227,7 +1227,7 @@ namespace STM_KhaiThac_AnNinh
                     {
                         ExcelPackage.LicenseContext = OfficeOpenXml.LicenseContext.NonCommercial;
 
-                        using (ExcelPackage excelPackage = new ExcelPackage(new FileInfo("BaoCaoKhuonMat.xlsx")))
+                        using (ExcelPackage excelPackage = new ExcelPackage(new FileInfo(System.IO.Path.Combine(System.Windows.Forms.Application.StartupPath, "SampleFile", "BaoCaoKhuonMat.xlsx"))))
                         {
                             //create an instance of the the first sheet in the loaded file
                             ExcelWorksheet worksheet = excelPackage.Workbook.Worksheets[0];

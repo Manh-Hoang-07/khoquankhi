@@ -68,7 +68,9 @@ namespace STM_CanhBao
             {
                 txtName.Text = currentUser.Name;
                 txtLogin.Text = currentUser.Login;
-                txtPassword.Text = currentUser.Password;
+                // mật khẩu chỉ lưu dạng băm nên không hiển thị được; để trống khi sửa = giữ mật khẩu hiện tại
+                txtPassword.Text = "";
+                new ToolTip().SetToolTip(txtPassword, "Để trống nếu không đổi mật khẩu");
                 txtDescription.Text = currentUser.Description;
                 cbxVaiTro.SelectedIndex = roles.FindIndex(r => r.Id == currentUser.IdNhomUser);   // cập nhật luôn 3 ô quyền
                 
@@ -96,7 +98,7 @@ namespace STM_CanhBao
         {
             bool isValid = !string.IsNullOrWhiteSpace(txtName.Text) &&
                           !string.IsNullOrWhiteSpace(txtLogin.Text) &&
-                          !string.IsNullOrWhiteSpace(txtPassword.Text) &&
+                          (isEditMode || !string.IsNullOrWhiteSpace(txtPassword.Text)) &&
                           cbxVaiTro.SelectedIndex >= 0;
             
             btnOK.Enabled = isValid;
@@ -121,7 +123,7 @@ namespace STM_CanhBao
                     return;
                 }
 
-                if (string.IsNullOrWhiteSpace(txtPassword.Text))
+                if (!isEditMode && string.IsNullOrWhiteSpace(txtPassword.Text))
                 {
                     MessageBox.Show("Vui lòng nhập mật khẩu!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                     txtPassword.Focus();

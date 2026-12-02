@@ -63,7 +63,7 @@ namespace STM_CanhBao
                 }
 
                 // Kiểm tra đăng nhập từ database
-                User user = MainForm.configs.users.GetUser(txtLogin.Text, txtPassword.Text);
+                User user = MainForm.configs.Authenticate(txtLogin.Text, txtPassword.Text);
 
                 if (user == null)
                 {
@@ -89,7 +89,7 @@ namespace STM_CanhBao
                     MainForm.configs.isLoiKetNoiMayChu = false;
                     MainForm.configs.rememberLogin = this.chkRememberLogin.Checked;
                     MainForm.configs.login = this.txtLogin.Text;
-                    MainForm.configs.password = this.txtPassword.Text;
+                    MainForm.configs.password = this.chkRememberLogin.Checked ? this.txtPassword.Text : "";
 
                     MainForm.configs.SaveAppSettingFile();
                     

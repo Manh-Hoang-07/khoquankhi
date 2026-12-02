@@ -9,8 +9,7 @@
 --   Quyen (13)  : xem cot module trong 01_rbac.sql
 --   Vai tro     : admin (toan quyen), khaithac (khai thac/client giam sat), canhbao (canh bao)
 --   Tai khoan   : admin, khaithac, canhbao - mat khau deu la 123456 (nen doi sau khi cai dat)
--- Gia tri login/mat khau la ban ma hoa dung nhu ung dung luu (CryptorEngine, khoa "STM - 2011 - 1";
--- cot web_* dung AES cua NodeJSWebEncrypt).
+-- login la chu thuong (admin, khaithac, canhbao); mat khau luu dang bam PBKDF2 (app C# va web dung chung).
 
 BEGIN;
 
@@ -72,23 +71,20 @@ SELECT r.id, p.id FROM tbl_roles r JOIN tbl_permissions p
   ON p.code IN ('system.manage', 'log_report.view')
 WHERE r.code = 'canhbao';
 
--- 4. Tai khoan (mat khau 123456) ----------------------------------------------------------------
+-- 4. Tai khoan (mat khau 123456, luu dang bam PBKDF2; doi mat khau ngay sau khi cai dat) ----------------
 WITH u AS (
-  INSERT INTO tbl_users (name, login, password_hash, description, web_login, web_password_hash) VALUES
-   ('Quản trị viên', '6uRO5VyzSfY=',            'IUDD2dMFHhQ=', 'Tài khoản quản trị (admin)',
-                     'qyHKsTv73l3SeD3eGfNseQ==', '2zU98UgrW3rPC/4PZbkBMw=='),
-   ('Khai thác',     'AzlIr67YU1uhAaL5TUkmlw==', 'IUDD2dMFHhQ=', 'Tài khoản khai thác (khaithac)',
-                     'UjH29cdhAhQcx6m8O0B/DA==', '2zU98UgrW3rPC/4PZbkBMw=='),
-   ('Cảnh báo',      'pFIzfFy8rvc=',             'IUDD2dMFHhQ=', 'Tài khoản cảnh báo (canhbao)',
-                     'qvTTcUDRoszeTYUyVSJoqQ==', '2zU98UgrW3rPC/4PZbkBMw==')
+  INSERT INTO tbl_users (name, login, password, description) VALUES
+   ('Quản trị viên', 'admin',                   'pbkdf2$sha256$210000$SZ+dQwqnTNLEyDz3PMNqWw==$7AhVDMGvDQPjlwBNR+LjiPfVIyB5wDtgZ6p2Xxwx7Tw=', 'Tài khoản quản trị (admin)'),
+   ('Khai thác',     'khaithac',                'pbkdf2$sha256$210000$SZ+dQwqnTNLEyDz3PMNqWw==$7AhVDMGvDQPjlwBNR+LjiPfVIyB5wDtgZ6p2Xxwx7Tw=', 'Tài khoản khai thác (khaithac)'),
+   ('Cảnh báo',      'canhbao',                'pbkdf2$sha256$210000$SZ+dQwqnTNLEyDz3PMNqWw==$7AhVDMGvDQPjlwBNR+LjiPfVIyB5wDtgZ6p2Xxwx7Tw=', 'Tài khoản cảnh báo (canhbao)')
   RETURNING id, login
 )
 INSERT INTO tbl_user_roles (user_id, role_id)
 SELECT u.id, r.id
 FROM u JOIN tbl_roles r ON r.code = CASE u.login
-        WHEN '6uRO5VyzSfY='             THEN 'admin'
-        WHEN 'AzlIr67YU1uhAaL5TUkmlw==' THEN 'khaithac'
-        WHEN 'pFIzfFy8rvc='             THEN 'canhbao' END;
+        WHEN 'admin'                    THEN 'admin'
+        WHEN 'khaithac'                 THEN 'khaithac'
+        WHEN 'canhbao'                  THEN 'canhbao' END;
 
 -- 5. Kiem tra: admin = 13 quyen, khaithac = 11, canhbao = 2 -----------------------------------------
 SELECT u.name, r.code AS vai_tro, count(rp.permission_id) AS so_quyen
