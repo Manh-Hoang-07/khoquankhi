@@ -1,0 +1,219 @@
+/* Giao diện chung: nạp SAU các file CSS khác, chỉ đổi hình thức, giữ nguyên khung trang.
+   Một số khung có style viết thẳng trong .ejs (width:40%, viền đen) nên phải dùng !important để ghi đè. */
+
+:root {
+  --nen: #eef2f7;
+  --the: #ffffff;
+  --vien: #dde4ee;
+  --chu: #1f2a3a;
+  --chu-phu: #66758c;
+  --dam: #0f1f36;
+  --dam-2: #1c3a63;
+  --nhan: #1f6feb;
+  --nhan-dam: #1557c0;
+  --diem: #f5a524;
+  --nguy: #dc3545;
+  --bo: 10px;
+  --bong: 0 1px 2px rgba(15, 31, 54, .06), 0 4px 14px rgba(15, 31, 54, .07);
+  --bong-noi: 0 10px 28px rgba(15, 31, 54, .16);
+}
+
+body {
+  font-family: "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  background: var(--nen);
+  color: var(--chu);
+}
+
+/* ---------- thanh điều hướng ---------- */
+.navbar-inverse {
+  background: linear-gradient(90deg, var(--dam), var(--dam-2));
+  border: 0;
+  box-shadow: 0 2px 12px rgba(15, 31, 54, .25);
+}
+.navbar-inverse .navbar-nav > li > a,
+.navbar-inverse .navbar-brand { color: rgba(255, 255, 255, .85); font-weight: 600; transition: background-color .15s, color .15s; }
+.navbar-inverse .navbar-nav > li > a:hover,
+.navbar-inverse .navbar-brand:hover { color: #fff; background: rgba(255, 255, 255, .09); }
+#bs-nav-demo .navbar-nav li.active > a {
+  background: rgba(255, 255, 255, .1);
+  color: #fff;
+  box-shadow: inset 0 -3px 0 var(--diem);
+}
+#login > li > a[href="/logout"] { color: var(--diem); }
+
+/* ---------- khối tiêu đề và bộ lọc ---------- */
+.jumbotron {
+  background: var(--the);
+  border: 1px solid var(--vien);
+  border-radius: var(--bo) !important;
+  box-shadow: var(--bong);
+  padding: 18px 16px 20px !important;
+  margin-bottom: 20px;
+}
+.jumbotron h2, .jumbotron h3 {
+  margin: 0 0 4px;
+  font-weight: 700;
+  letter-spacing: .04em;
+  color: var(--dam);
+}
+.jumbotron h2::after, .jumbotron h3::after {
+  content: "";
+  display: block;
+  width: 56px;
+  height: 4px;
+  margin: 8px auto 6px;
+  border-radius: 2px;
+  background: var(--diem);
+}
+.jumbotron p { font-size: 15px; color: var(--chu-phu); margin-bottom: 14px; }
+.jumbotron .media { text-align: center; }
+
+.jumbotron .input-group { width: 100% !important; max-width: 680px; }
+.jumbotron .input-group .form-control[readonly] { background: #f6f8fb; height: 40px; color: var(--chu); }
+.jumbotron .input-group-btn > .btn { height: 40px; border-radius: 8px 0 0 8px; }
+.jumbotron .input-group > .form-control:last-child { border-radius: 0 8px 8px 0; }
+
+#paneltimkiem {
+  width: 100% !important;
+  max-width: 680px;
+  border: 1px solid var(--vien) !important;
+  border-radius: var(--bo);
+  background: #f9fbfd;
+  text-align: left;
+  margin-top: 10px !important;
+}
+#paneltimkiem form { padding: 8px 18px 4px; margin: 0; }
+#paneltimkiem .row.letren { margin-top: 10px; }
+#paneltimkiem .lephai { color: var(--chu-phu); font-weight: 600; padding-top: 7px; }
+#paneltimkiem .letren > .btn-block { margin-top: 6px; height: 42px; }
+
+#paneltimkiem input[type="date"],
+#paneltimkiem input[type="time"],
+#paneltimkiem input[type="text"],
+#paneltimkiem select,
+.modal input[type="text"],
+.modal select {
+  height: 36px;
+  padding: 5px 10px;
+  border: 1px solid #cbd5e3;
+  border-radius: 8px;
+  background: #fff;
+  color: var(--chu);
+  max-width: 100%;
+}
+#paneltimkiem input:focus, #paneltimkiem select:focus, .form-control:focus {
+  border-color: var(--nhan);
+  box-shadow: 0 0 0 3px rgba(31, 111, 235, .18);
+  outline: 0;
+}
+#paneltimkiem input:disabled { background: #eef1f5; }
+
+/* ---------- nút ---------- */
+.btn { border-radius: 8px; font-weight: 600; transition: background-color .15s, border-color .15s, box-shadow .15s; }
+.btn-xs { border-radius: 6px; padding: 3px 12px; }
+.btn-primary, .btn-info { background: var(--nhan); border-color: var(--nhan); color: #fff; }
+.btn-primary:hover, .btn-primary:focus, .btn-info:hover, .btn-info:focus,
+.btn-primary:active, .btn-info:active { background: var(--nhan-dam) !important; border-color: var(--nhan-dam) !important; color: #fff; }
+.btn-danger { background: var(--nguy); border-color: var(--nguy); }
+
+/* ---------- lưới thẻ sự kiện ---------- */
+.container-fluid > .row { display: flex; flex-wrap: wrap; }
+.container-fluid > .row::before, .container-fluid > .row::after { display: none; }
+.container-fluid > .row > [class*="col-"] { display: flex; padding-left: 9px; padding-right: 9px; }
+.thumbnail {
+  width: 100%;
+  padding: 0;
+  overflow: hidden;
+  background: var(--the);
+  border: 1px solid var(--vien);
+  border-radius: var(--bo);
+  box-shadow: var(--bong);
+  margin-bottom: 18px;
+  transition: transform .15s, box-shadow .15s, border-color .15s;
+}
+.thumbnail:hover { transform: translateY(-3px); box-shadow: var(--bong-noi); border-color: #b9c8de; }
+.thumbnail > .text-center { padding: 7px 8px 6px; min-height: 36px; }
+.thumbnail > .text-center label { margin: 0; font-size: 15px; font-weight: 700; }
+.thumbnail > img { width: 100%; object-fit: cover; cursor: pointer; background: #e3e9f2; }
+.thumbnail > img.avatar { width: 120px; margin: 12px auto 0; border: 3px solid var(--vien); }
+.thumbnail .caption { padding: 10px 12px 8px; text-align: center; color: var(--chu); }
+.thumbnail .caption .row { margin: 0 0 6px; }
+.thumbnail .caption label { margin: 0; font-weight: 500; font-size: 13px; color: var(--chu-phu); }
+.thumbnail .caption p { font-size: 13px; color: var(--chu-phu); margin: 0; }
+/* thẻ có cảnh báo: viền đỏ (trình duyệt không hỗ trợ :has thì chỉ giữ chữ đỏ như cũ) */
+.thumbnail:has(.glyphicon-alert), .thumbnail:has(.caption .btn-danger) { border-color: var(--nguy); box-shadow: 0 0 0 1px var(--nguy), var(--bong); }
+
+/* ---------- phân trang ---------- */
+.pagination { display: flex; justify-content: center; flex-wrap: wrap; gap: 6px; width: 100%; margin: 8px 0 28px; }
+.pagination > li > a, .pagination > li > span,
+.pagination > li:first-child > a, .pagination > li:last-child > a {
+  border-radius: 8px;
+  border: 1px solid var(--vien);
+  color: var(--dam-2);
+  min-width: 42px;
+  text-align: center;
+  cursor: pointer;
+}
+.pagination-lg > li > a, .pagination-lg > li > span { padding: 8px 12px; font-size: 15px; }
+.pagination > .active > span, .pagination > .active > a { background: var(--nhan) !important; border-color: var(--nhan) !important; }
+
+/* ---------- cửa sổ chi tiết ---------- */
+.modal-content { border: 0; border-radius: 14px; overflow: hidden; box-shadow: 0 24px 64px rgba(8, 18, 34, .38); }
+.modal-header { background: linear-gradient(90deg, var(--dam), var(--dam-2)); border: 0; padding: 14px 18px; }
+.modal-header .modal-title, .modal-header label { margin: 0; font-weight: 700; letter-spacing: .03em; }
+.modal-header .close { color: #fff; opacity: .8; text-shadow: none; }
+.modal-header .close:hover { opacity: 1; }
+.modal-body { padding: 18px; }
+.modal-body .media-left { padding-right: 18px; min-width: 190px; }
+.modal-body .media-left label { font-weight: 600; }
+.modal-body .media-left img { border-radius: 8px; border: 1px solid var(--vien); margin-bottom: 8px; }
+.modal-body #xemAnh, .modal-body video { border-radius: 8px; }
+.modal-footer { background: #f6f8fb; border-top: 1px solid var(--vien); }
+.modal table.dataTable tbody tr:hover { background: #eaf2ff; }
+
+/* ---------- trang đăng nhập ---------- */
+body.trang-dang-nhap {
+  min-height: 100vh;
+  padding: 6vh 0 40px;
+  background: linear-gradient(rgba(9, 20, 38, .78), rgba(9, 20, 38, .86)), url(/images/bg/anh1.jpg) center / cover fixed;
+}
+.trang-dang-nhap .jumbotron { background: none; border: 0; box-shadow: none; padding: 0 !important; }
+.trang-dang-nhap .jumbotron h2 { color: #fff; }
+.trang-dang-nhap .jumbotron p { color: rgba(255, 255, 255, .72); }
+.trang-dang-nhap .panel { border: 0; border-radius: 14px; overflow: hidden; box-shadow: 0 24px 60px rgba(0, 0, 0, .35); max-width: 440px; margin: 0 auto; }
+.trang-dang-nhap .panel-heading { background: var(--the) !important; border: 0; padding: 22px 28px 0; }
+.trang-dang-nhap .panel-title h3 { margin: 0; font-size: 20px; font-weight: 700; color: var(--dam); }
+.trang-dang-nhap .panel-body { padding: 4px 28px 28px; }
+.trang-dang-nhap .input-group-addon { background: #f6f8fb; border-color: #cbd5e3; border-radius: 8px 0 0 8px; color: var(--chu-phu); }
+.trang-dang-nhap .input-group .form-control { height: 44px; border-color: #cbd5e3; border-radius: 0 8px 8px 0; }
+.trang-dang-nhap #login-remember { margin-right: 6px; vertical-align: -2px; }
+.trang-dang-nhap .btn-block { font-size: 16px; }
+
+/* ---------- màn hình nhỏ ---------- */
+@media (max-width: 767px) {
+  .container-fluid { padding-left: 10px; padding-right: 10px; }
+  .navbar-inverse .navbar-collapse { border-color: rgba(255, 255, 255, .12); }
+  .navbar-inverse .navbar-toggle { border-color: rgba(255, 255, 255, .35); }
+  #bs-nav-demo .navbar-nav li.active > a { box-shadow: inset 4px 0 0 var(--diem); }
+  .container-fluid > .row > [class*="col-"] { width: 100%; }
+  .jumbotron { padding: 14px 10px !important; }
+  #paneltimkiem form { padding: 6px 12px 4px; }
+  #paneltimkiem .lephai { text-align: left; padding-top: 0; margin-bottom: 4px; }
+  .jumbotron .input-group-btn > .btn { font-size: 13px; padding-left: 9px; padding-right: 9px; }
+  .modal-body .media-left, .modal-body .media-body { display: block; width: 100%; padding: 0 0 12px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .thumbnail, .btn { transition: none; }
+  .thumbnail:hover { transform: none; }
+}
+
+/* ảnh chính trong cửa sổ chi tiết (khi chưa zoom): luôn nằm gọn trong màn hình, giữ tỉ lệ, không phải cuộn.
+   Phải có :not([hidden]), nếu không display:block sẽ làm ảnh vẫn hiện khi bật zoom. */
+.modal-body #xemAnh:not([hidden]) {
+  display: block;
+  width: 100% !important;
+  max-height: calc(100vh - 240px);
+  object-fit: contain;
+  background: #0b1424;
+}

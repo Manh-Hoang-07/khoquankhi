@@ -13,8 +13,12 @@ const uid = require('uid2');
 var MobileDetect = require('mobile-detect');
 
 
-//doc thong tin tu config file
-var configFile = JSON.parse(fs.readFileSync('config.json', 'utf8'));
+// thông số vận hành (xem config.js)
+var configFile = require("../config").web;
+// dịch vụ khuôn mặt ngoài (ghi đè bằng biến môi trường FACE_API_URL) và thời gian chờ tối đa
+const FACE_API_URL = (process.env.FACE_API_URL || 'http://10.82.160.131:8080').replace(/\/+$/, '');
+const FACE_TIMEOUT = 60000;
+const PLAYBACK_TIMEOUT = 10000;
 //quy đổi đội chính xác điểm số
 const a = (0.9*100 - 0.45*100) / (99 - 1);
 const b = 0.45 * 100 - 1 * a;
@@ -115,7 +119,7 @@ async function baocaokhuonmatTimKiem(req, res, from, to, opts, page, reqbody)
 {
     var isMobile = new MobileDetect(req.headers['user-agent']).mobile() != null;
     const isIPNoiMang = CheckIpNoiMang(req.socket.remoteAddress);
-    var pageSize = configFile.pageSizeKM;
+    var pageSize = configFile.pageSize;
 
     var dsdoituongs = await diemGS.GetListDoiTuongs();
     var result = await events.searchFace(from, to, opts, page, pageSize);
@@ -271,7 +275,7 @@ router.post("/khuonmat", isLoggedIn, async function(req, res){
         else {
           //chuc nang facesearch (dịch vụ ngoài, tìm theo vector trong Elasticsearch)
           var listDateTimeTimKiems = getListDateTimeTimKiems(datefrom, dateto);
-          doiChieuKhuonMat(req, res, listDateTimeTimKiems, reqbody);
+          await doiChieuKhuonMat(req, res, listDateTimeTimKiems, reqbody);
         }
     }
     catch (err) {
@@ -430,14 +434,14 @@ router.post("/veTrenAnhKhuonMat", isLoggedInApi, async function(req, res){
          dateStop: ngaygio
       }
 
-      axios.post('http://10.82.160.131:8080/veTrenAnhKhuonMat0', datapost)
+      axios.post(FACE_API_URL + '/veTrenAnhKhuonMat0', datapost, { timeout: FACE_TIMEOUT })
       .then(function (response) {
       })
       .catch(function (error) {
-        console.log(error);
+        console.log('veTrenAnhKhuonMat0 lỗi: ' + error.message);
       });
 
-      axios.post('http://10.82.160.112:10243/view100/playback', datapostView100)
+      axios.post('http://10.82.160.112:10243/view100/playback', datapostView100, { timeout: PLAYBACK_TIMEOUT })
       .then(function (response) {
         if (response.data != '') {
 
@@ -480,162 +484,106 @@ router.post("/veTrenAnhKhuonMat", isLoggedInApi, async function(req, res){
     }
 })
 
-function doiChieuKhuonMat(req, res, listDateTimeTimKiems, reqbody)
+async function doiChieuKhuonMat(req, res, listDateTimeTimKiems, reqbody)
 {
-  md = new MobileDetect(req.headers['user-agent']);
-  var tenGiaoDienHienThi = "khuonmat"
-  if (md.mobile() == null)
-    tenGiaoDienHienThi = "khuonmat"
-  else {
-    tenGiaoDienHienThi = "khuonmatmobile"
-  }
-  const isIPNoiMang = CheckIpNoiMang(req.socket.remoteAddress);
-    //return soThangTimKiem;
-    var viphamHienThis = [];
-    var totalViPhams = 0,
-        pageSize = configFile.pageSizeKM,
-        pageCount = 0,
-        currentPage = 1,
-        lastIDEvent = -1,
-        totalViPhams = 0,
-        viphams = [],
-        viphamsArrays = [],
-        viphamsList = [],
-        viphamHienThis = []
+    const isIPNoiMang = CheckIpNoiMang(req.socket.remoteAddress);
+    const pageSize = configFile.pageSize;
+    const ipMayXuLy = "10.82.160.131";
 
-    try{
-      //trackBar1.Value phan tram chinh xac
-       var nguongChinhXac = (req.body.rangenguongfacesearch * a + b)*0.01;
-        var currentFileAnh_vector = req.body.fileAnhKMTimKiem.replace("KM.jpg", "DacDiemAI");
-        if (isIPNoiMang) {
-          currentFileAnh_vector = currentFileAnh_vector.replace("http://10.82.160.131:85", "D:/DuLieuAnhKM");
-        }
-        else {
-          currentFileAnh_vector = currentFileAnh_vector.replace("http://14.238.43.42:85", "D:/DuLieuAnhKM");
-        }
-        // currentFileAnh_vector = "D:/DuLieuAnhKM/AnhFaceSearch/130034_235_BCDoiChieu.jpg0.jpgDacDiemAI";
-        for (var i = listDateTimeTimKiems.length - 1; i >= 0; i--)
-        {
-            var dateFromTimKiem = moment(listDateTimeTimKiems[i].dateTimeFrom).format("YYYY-MM-DD HH:mm:ss");
-            var dateToTimKiem = moment(listDateTimeTimKiems[i].dateTimeTo).format("YYYY-MM-DD HH:mm:ss")
-            var tenBang = "tblevent_" + moment(listDateTimeTimKiems[i].dateTimeFrom).format("YYYY_MM");
+    //trackBar1.Value phan tram chinh xac
+    var nguongChinhXac = (req.body.rangenguongfacesearch * a + b)*0.01;
+    var currentFileAnh_vector = req.body.fileAnhKMTimKiem.replace("KM.jpg", "DacDiemAI");
+    currentFileAnh_vector = currentFileAnh_vector.replace(isIPNoiMang ? "http://10.82.160.131:85" : "http://14.238.43.42:85", "D:/DuLieuAnhKM");
 
-            var datapost = {
-               //input_img_path = Convert.ToBase64String(ByteUntils.GetByteArray(bmp));
-               face_vector : currentFileAnh_vector,
-               date_from : dateFromTimKiem,
-               date_to : dateToTimKiem,
-               table_name : tenBang,
-               sex : "",
-               age : 0,
-               cam_name : "",
-               cam_location : "",
-               cam_group_name : "",
-               max_result : 50,
-               min_score : nguongChinhXac,
-               key : process.env.FACE_API_KEY
+    var soThangLoi = 0;
+    async function timMotThang(khoang)
+    {
+        var tenBang = "tblevent_" + moment(khoang.dateTimeFrom).format("YYYY_MM");
+        var datapost = {
+           face_vector : currentFileAnh_vector,
+           date_from : moment(khoang.dateTimeFrom).format("YYYY-MM-DD HH:mm:ss"),
+           date_to : moment(khoang.dateTimeTo).format("YYYY-MM-DD HH:mm:ss"),
+           table_name : tenBang,
+           sex : "",
+           age : 0,
+           cam_name : "",
+           cam_location : "",
+           cam_group_name : "",
+           max_result : 50,
+           min_score : nguongChinhXac,
+           key : process.env.FACE_API_KEY
+        };
+        try {
+            var response = await axios.post(FACE_API_URL + '/faceSearch0', datapost, { timeout: FACE_TIMEOUT });
+            if (!Array.isArray(response.data)) throw new Error('phản hồi không phải danh sách');
+            return response.data.map(function (d) { return dongKetQua(d, tenBang); });
+        } catch (error) {
+            // chỉ ghi thông báo: đối tượng lỗi của axios chứa cả khóa FACE_API_KEY trong dữ liệu gửi đi
+            soThangLoi++;
+            console.log('faceSearch0 lỗi (' + tenBang + '): ' + error.message);
+            return [];
+        }
+    }
+
+    function dongKetQua(d, tenBang)
+    {
+        var tencam = d.cam_name || "";
+        if (tencam.length < 14) {
+            while (tencam.length < 14) {
+                tencam = tencam + '_'
             }
-
-            axios.post('http://10.82.160.131:8080/faceSearch0', datapost)
-            .then(async function (response) {
-              var ipMayXuLy = "10.82.160.131";
-              console.log(response.data);
-                // console.log(response.data.length);
-              if(response.data.length > 0){
-                totalViPhams += response.data.length;
-                for (var j = 0; j < response.data.length; j++) {
-
-                      var datas2 = response.data[j];
-                       var ipMayXuLy = ipMayXuLy;
-                       var tencam = datas2.cam_name;
-                       if (tencam.length < 14) {
-                         while (tencam.length < 14) {
-                           tencam = tencam + '_'
-                         }
-                       }
-                       else if(tencam.length > 22)
-                      {
-                        tencam = tencam.substr(0, 22)
-                      }
-                      //.substring(1, 4);
-                      var fileAnhGoc = datas2.face_img_path.substring(0, datas2.face_img_path.indexOf(".jpg") + 4);
-                      var diemSoHienThi = (datas2.score * 100 - b) / a;
-                      if(diemSoHienThi > 99.99){
-                        diemSoHienThi = 99.99;
-                      }
-
-                      viphams.push({
-                          ID: datas2.event_id,
-                          EventDateTime: moment(datas2.event_date_time).format('DD/MM/YYYY HH:mm:ss'),
-                          EventDateTimeRec: moment(datas2.event_date_time).utc().format('YYYY-MM-DD HH:mm:ss'),
-                          PlateNumber: "",
-                          IsDoiChieuThanhCong: false,
-                          IsFaceSearch: 1,
-                          VehicleImagePath: GetLinkAnh(fileAnhGoc, ipMayXuLy, isIPNoiMang),
-                          PanoramaImagePath: GetLinkAnh(fileAnhGoc, ipMayXuLy, isIPNoiMang),
-                          KhuonMatPath: GetLinkAnh(datas2.face_img_path + "KM.jpg", ipMayXuLy, isIPNoiMang),
-                          RecordingPath: '',
-                          TenCam: tencam,
-                          LaneLocation: datas2.cam_location,
-                          DiemGiamSat: diemGS.GetThongTinDiemGS_all(1, 1),
-                          Tenbangsql: tenBang,
-                          DiemDoiChieu: diemSoHienThi.toFixed(2)
-                      });
-
-                  }
-              }
-
-              pageCount = parseInt(totalViPhams/pageSize);
-              if (pageCount*pageSize < totalViPhams) {
-                      pageCount = pageCount+1;
-                  }
-
-              //split list into groups
-              while (viphams.length > 0) {
-                  viphamsArrays.push(viphams.splice(0, pageSize));
-              }
-
-              if (typeof req.body.page !== 'undefined') {
-                  currentPage = +req.body.page;
-              }
-
-              //show list of viphams from group
-              viphamsList = viphamsArrays[+currentPage - 1];
-              reqbody.lblThongTin = totalViPhams.toLocaleString("en-US") + " sự kiện; " + reqbody.lblThongTin;
-              res.render(tenGiaoDienHienThi, {
-                 khuonmats: viphamsList,
-                 pageSize: pageSize,
-                 totalViPhams: totalViPhams,
-                 pageCount: pageCount,
-                 currentPage: currentPage,
-                 currentUser: req.user,
-                 diemGSs: diemGS.GetListDiemGS_all(),
-                 reqbody: reqbody,
-                 dsdoituongs: await diemGS.GetListDoiTuongs(),
-                 isIPNoiMang: isIPNoiMang,
-                 ipKhuonMat: configFile.ipKhuonMat,
-                 ipAnNinh: configFile.ipAnNinh,
-                 ipDenDo: configFile.ipDenDo,
-                 ipBienSo: configFile.ipBienSo
-              });
-
-            })
-            .catch(function (error) {
-              console.log(error);
-              // res.send('Lỗi');
-              // return viphamHienThis;
-            });
         }
-
-
+        else if (tencam.length > 22)
+        {
+            tencam = tencam.substr(0, 22)
+        }
+        var fileAnhGoc = d.face_img_path.substring(0, d.face_img_path.indexOf(".jpg") + 4);
+        var diemSoHienThi = Math.min((d.score * 100 - b) / a, 99.99);
+        return {
+            ID: d.event_id,
+            EventDateTime: moment(d.event_date_time).format('DD/MM/YYYY HH:mm:ss'),
+            EventDateTimeRec: moment(d.event_date_time).utc().format('YYYY-MM-DD HH:mm:ss'),
+            PlateNumber: "",
+            IsDoiChieuThanhCong: false,
+            IsFaceSearch: 1,
+            VehicleImagePath: GetLinkAnh(fileAnhGoc, ipMayXuLy, isIPNoiMang),
+            PanoramaImagePath: GetLinkAnh(fileAnhGoc, ipMayXuLy, isIPNoiMang),
+            KhuonMatPath: GetLinkAnh(d.face_img_path + "KM.jpg", ipMayXuLy, isIPNoiMang),
+            RecordingPath: '',
+            TenCam: tencam,
+            LaneLocation: d.cam_location,
+            DiemGiamSat: diemGS.GetThongTinDiemGS_all(1, 1),
+            Tenbangsql: tenBang,
+            DiemDoiChieu: diemSoHienThi.toFixed(2)
+        };
     }
-    catch (err) {
-        console.log(err);
-        // res.send('Lỗi');
-        return viphamHienThis;
-    }
 
-    // return listDateTimeTimKiems;
+    // tháng mới nhất trước
+    var ketQuaTheoThang = await Promise.all(listDateTimeTimKiems.slice().reverse().map(timMotThang));
+    var viphams = [].concat.apply([], ketQuaTheoThang);
+
+    if (soThangLoi > 0) {
+        reqbody.lblThongTin = "Dịch vụ tìm khuôn mặt lỗi " + soThangLoi + "/" + listDateTimeTimKiems.length + " tháng; " + reqbody.lblThongTin;
+    }
+    var dsdoituongs = await diemGS.GetListDoiTuongs();
+    var totalViPhams = viphams.length;
+    var currentPage = (+req.body.page > 0) ? +req.body.page : 1;
+    var trang = viphams.slice((currentPage - 1) * pageSize, currentPage * pageSize);
+    if (trang.length == 0) {
+        renderEmptyKhuonMat(req, res, reqbody, dsdoituongs);
+        return;
+    }
+    reqbody.lblThongTin = totalViPhams.toLocaleString("en-US") + " sự kiện; " + reqbody.lblThongTin;
+    res.render(viewName(req), viewData(req, {
+        khuonmats: trang,
+        pageSize: pageSize,
+        totalViPhams: totalViPhams,
+        pageCount: Math.ceil(totalViPhams / pageSize),
+        currentPage: currentPage,
+        currentUser: req.user,
+        reqbody: reqbody,
+        dsdoituongs: dsdoituongs
+    }));
 }
 
 function getListDateTimeTimKiems(dateFrom, dateTo)
@@ -761,7 +709,7 @@ router.post("/detectfacesearch", isLoggedInApi, function(req, res){
         }
 
         var ipMayXuLy = "10.82.160.131";
-        axios.post('http://10.82.160.131:8080/NhanDangKhuonMatAI0', datapost)
+        axios.post(FACE_API_URL + '/NhanDangKhuonMatAI0', datapost, { timeout: FACE_TIMEOUT })
         .then(function (response) {
           // console.log(response);
           // console.log(response.data);
@@ -784,7 +732,8 @@ router.post("/detectfacesearch", isLoggedInApi, function(req, res){
 
         })
         .catch(function (error) {
-          console.log(error);
+          // chỉ ghi thông báo: đối tượng lỗi của axios chứa cả khóa FACE_API_KEY trong dữ liệu gửi đi
+          console.log('NhanDangKhuonMatAI0 lỗi: ' + error.message);
           res.send('Lỗi');
         });
 

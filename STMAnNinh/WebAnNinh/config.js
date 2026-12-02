@@ -1,4 +1,4 @@
-// Cấu hình bí mật lấy từ BIẾN MÔI TRƯỜNG (không nằm trong config.json, không đưa vào git).
+// Toàn bộ cấu hình của web lấy từ BIẾN MÔI TRƯỜNG (mẫu: .env.example).
 // Có thể đặt trong môi trường của service/tiến trình, hoặc trong file `.env` cạnh app.js (dạng KEY=VALUE, mỗi dòng một biến,
 // không ghi đè biến đã có trong môi trường; file `.env` đã nằm trong .gitignore).
 //
@@ -8,7 +8,12 @@
 //   JWT_SECRET                                        khóa ký token của /checkuser
 //   FACE_API_KEY                                      khóa gọi dịch vụ khuôn mặt (faceSearch0, NhanDangKhuonMatAI0)
 //   ES_USER, ES_PASSWORD                              tài khoản Elasticsearch (biển số)
-// Tùy chọn: ES_URL (mặc định http://127.0.0.1:9200)
+// Tùy chọn:
+//   PORTWEB (5100)                                    cổng HTTPS
+//   PAGE_SIZE (36)                                    số kết quả mỗi trang
+//   ES_URL (http://127.0.0.1:9200), FACE_API_URL (http://10.82.160.131:8080)
+//   IP_KHUONMAT_LAN/_INTERNET, IP_ANNINH_..., IP_DENDO_..., IP_BIENSO_...   địa chỉ máy ảnh khi truy cập từ ngoài mạng nội bộ
+//   IP_VMS1_LAN/_INTERNET ... IP_VMS7_...                                   tương tự, cho link xem lại video
 const fs = require('fs');
 const path = require('path');
 
@@ -45,4 +50,30 @@ function need(name) {
     return v;
 }
 
-module.exports = { REQUIRED, missing, validate, need };
+// số nguyên dương, thiếu hoặc sai thì dùng mặc định
+function positiveInt(name, def) {
+    var v = process.env[name];
+    return /^[1-9]\d*$/.test(v || '') ? parseInt(v, 10) : def;
+}
+
+// cặp địa chỉ nội bộ/internet; chỉ có hiệu lực khi khai đủ cả hai đầu
+function addressPair(prefix) {
+    var lan = process.env[prefix + '_LAN'], internet = process.env[prefix + '_INTERNET'];
+    return (lan && internet) ? { lan: lan, internet: internet } : { lan: '', internet: '' };
+}
+
+// thông số vận hành (không bí mật)
+const web = {
+    port: positiveInt('PORTWEB', 5100),
+    pageSize: positiveInt('PAGE_SIZE', 36),
+    ipKhuonMat: addressPair('IP_KHUONMAT'),
+    ipAnNinh: addressPair('IP_ANNINH'),
+    ipDenDo: addressPair('IP_DENDO'),
+    ipBienSo: addressPair('IP_BIENSO')
+};
+for (var n = 1; n <= 7; n++) {
+    var vms = addressPair('IP_VMS' + n);
+    if (vms.lan) web['ipVMS' + n] = vms;
+}
+
+module.exports = { REQUIRED, missing, validate, need, web };

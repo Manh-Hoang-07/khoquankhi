@@ -10,8 +10,8 @@ const middleware = require("../middleware");
 const { isLoggedIn } = middleware;
 var MobileDetect = require('mobile-detect');
 
-//doc thong tin tu config file
-var configFile = JSON.parse(fs.readFileSync('config.json', 'utf8'));
+// thông số vận hành (xem config.js)
+var configFile = require("../config").web;
 
 // Báo cáo an ninh: xâm nhập vùng cấm, đánh nhau, đám đông, vũ khí, ngã, khói cháy, camera bị che (tất cả trong tbl_events, lọc theo loại)
 router.get("/anninh", isLoggedIn, async function (req, res) {
@@ -156,7 +156,7 @@ async function baocaoanninhTimKiem(req, res, typeKey, dateFrom, dateTo, cameraIn
     var md = new MobileDetect(req.headers['user-agent']);
     var isMobile = md.mobile() != null;
     const isIPNoiMang = CheckIpNoiMang(req.socket.remoteAddress);
-    var pageSize = configFile.pageSizeKM;
+    var pageSize = configFile.pageSize;
 
     var result = await events.searchAi(typeKey, dateFrom, dateTo, { cameraIndex: cameraIndex }, page, pageSize);
     var totalViPhams = result.total;

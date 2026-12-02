@@ -21,8 +21,8 @@ const client = new Client({
 })
 const axios = require('axios').default;
 
-//doc thong tin tu config file
-var configFile = JSON.parse(fs.readFileSync('config.json', 'utf8'));
+// thông số vận hành (xem config.js)
+var configFile = require("../config").web;
 
 //bao cao tốc độ khi gõ trên trinh duyệt http://baocao/bienso
 router.get("/bienso", isLoggedIn, function (req, res) {
@@ -53,7 +53,6 @@ router.get("/bienso", isLoggedIn, function (req, res) {
 //        var datefrom_DateTime = moment(req.body.datefrom + " " + req.body.timefrom);
 //        var dateto_DateTime = moment(req.body.dateto + " " + req.body.timeto);
         //kich vao dau tien
-        if (req.query.biensomoi == undefined)
         {
             var musttimkiem = [];
             var mustNOTtimkiem = [];
@@ -96,7 +95,7 @@ router.get("/bienso", isLoggedIn, function (req, res) {
               track_total_hits: true,
               _source: false,
               from: 0,
-              size: configFile.pageSizeBS,
+              size: configFile.pageSize,
               query: {
                 bool: {
                   must_not: mustNOTtimkiem,
@@ -116,8 +115,36 @@ router.get("/bienso", isLoggedIn, function (req, res) {
     }
     catch (err) {
         console.log(err);
+        renderEmptyBienSo(req, res, reqbody);
     }
 });
+
+// lỗi khi tìm: vẫn trả trang rỗng, không để trình duyệt chờ mãi
+function renderEmptyBienSo(req, res, reqbody)
+{
+    try {
+        if (res.headersSent) return;
+        var isMobile = new MobileDetect(req.headers['user-agent']).mobile() != null;
+        res.render(isMobile ? "biensomobile" : "bienso", {
+            biensos: null,
+            pageSize: 0,
+            totalViPhams: 0,
+            pageCount: 0,
+            currentPage: 0,
+            diemGSs: diemGS.GetListDiemGS_all(),
+            dsdoituongs: diemGS.GetListDoiTuongBSs(),
+            reqbody: reqbody,
+            isIPNoiMang: true,
+            ipKhuonMat: configFile.ipKhuonMat,
+            ipAnNinh: configFile.ipAnNinh,
+            ipDenDo: configFile.ipDenDo,
+            ipBienSo: configFile.ipBienSo
+        });
+    } catch (e) {
+        console.log(e);
+        if (!res.headersSent) res.status(500).send("Lỗi tải dữ liệu");
+    }
+}
 
 async function CheckIpNoiMang(remoteIPAddress){
   try {
@@ -155,7 +182,7 @@ async function baocaobiensoTimKiem (req, res, caulenhs, reqbody, bangdbs) {
     const isIPNoiMang = await CheckIpNoiMang(req.socket.remoteAddress);
 
       var totalViPhams = 0,
-          pageSize = configFile.pageSizeKM,
+          pageSize = configFile.pageSize,
           pageCount = 0,
           currentPage = 1,
           lastIDEvent = -1,
@@ -646,7 +673,7 @@ router.post("/bienso", isLoggedIn, function(req, res){
          }
 
             var page_ = req.body.page;
-            var datasourcestartIndex = (page_ - 1) * configFile.pageSizeBS;
+            var datasourcestartIndex = (page_ - 1) * configFile.pageSize;
             // console.log(page_);
             // console.log(datasourcestartIndex);
 
@@ -693,7 +720,7 @@ router.post("/bienso", isLoggedIn, function(req, res){
                 match: { xacNhanXoa: xacNhanXoa }
             });
             var biensocanhbao = req.body.biensocanhbao;
-            if(biensocanhbao != ""){
+            if(biensocanhbao){
               var indexIDBS = biensocanhbao.indexOf("ID-");
               if(indexIDBS > -1){
                 var idDoiTuongBS = biensocanhbao.substring(indexIDBS + 3)
@@ -797,7 +824,7 @@ router.post("/bienso", isLoggedIn, function(req, res){
                 track_total_hits: true,
                 _source: false,
                 // from: datasourcestartIndex,
-                // size: configFile.pageSizeBS,
+                // size: configFile.pageSize,
                 from: 0,
                 size: 10000,
                 query: {
@@ -821,7 +848,7 @@ router.post("/bienso", isLoggedIn, function(req, res){
             //   index: bangdb,
             //   track_total_hits: true,
             //   from: datasourcestartIndex,
-            //   size: configFile.pageSizeBS,
+            //   size: configFile.pageSize,
             //   query: {
             //     bool: {
             //       must_not: mustNOTtimkiem,
@@ -837,6 +864,7 @@ router.post("/bienso", isLoggedIn, function(req, res){
     }
     catch (err) {
         console.log(err);
+        renderEmptyBienSo(req, res, reqbody);
     }
 })
 
@@ -856,6 +884,7 @@ try{
     }
 catch (err) {
         console.log(err);
+        if (!res.headersSent) res.status(500).send('error');
     }
 })
 async function LayThongTinTuElasticSearch (req, res, caulenh) {
@@ -1107,6 +1136,7 @@ router.post("/suabienso", isLoggedInApi, function(req, res){
       }
   catch (err) {
           console.log(err);
+          if (!res.headersSent) res.status(500).send('error');
       }
   })
   async function UpdatBienSoElasticSearch (req, res, caulenh) {

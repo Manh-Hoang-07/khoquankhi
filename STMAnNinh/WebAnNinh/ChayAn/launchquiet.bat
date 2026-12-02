@@ -1,2 +1,3 @@
-cd C:\Program Files\Silver Sea Software\Demo_HaNam_VNPT\WebAnNinh_HaNam
+@echo off
+cd /d "%~dp0.."
 node app.js

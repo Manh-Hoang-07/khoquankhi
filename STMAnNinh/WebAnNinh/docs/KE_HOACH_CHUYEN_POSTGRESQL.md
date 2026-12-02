@@ -2,6 +2,8 @@
 
 Soạn lại 2026-11-19. DB **dùng chung với STM_CanhBao_Server** (`dbstmanninh_test`, sau là DB thật); không tạo schema riêng. Phạm vi: **chỉ `STMAnNinh\WebAnNinh`** (Node.js, khác các project .NET). **Giao thông không thuộc hệ thống này: bỏ khỏi web, không thêm bảng PG cho giao thông.** Danh sách bảng/cột PG cần thêm cho phần an ninh: `docs\BANG_CAN_THEM_POSTGRESQL.md`.
 
+> **Cập nhật:** `config.json`, `config.sample.json` và `web.config` đã bỏ. Mọi cấu hình khai trong `.env` hoặc biến môi trường (xem `config.js`, `.env.example`). Các chỗ nhắc tới ba file này bên dưới là ghi chép cũ.
+
 ## 0. Trạng thái (2026-11-20): ĐÃ CHUYỂN, đã kiểm thử trên PostgreSQL thật
 
 **Khác bản kế hoạch bên dưới (đọc mục này trước):**

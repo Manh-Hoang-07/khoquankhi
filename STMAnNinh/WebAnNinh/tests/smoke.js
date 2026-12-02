@@ -7,6 +7,8 @@ const fs = require('fs');
 const path = require('path');
 const https = require('https');
 const assert = require('assert');
+const http = require('http');
+const vm = require('vm');
 const { spawn } = require('child_process');
 const { Client } = require('pg');
 
@@ -16,7 +18,10 @@ const PORT = 5100 + Math.floor(Math.random() * 800);
 const DBNAME = 'web_test_' + Math.random().toString(36).slice(2, 10);
 process.env.PGDATABASE = DBNAME;   // db/index.js (cả trong tiến trình test) đọc PGDATABASE
 // bí mật của web lấy từ môi trường (config.js): đặt giá trị thử cho cả tiến trình test lẫn web được spawn
-Object.assign(process.env, { SESSION_SECRET: 'test-session-secret', JWT_SECRET: 'test-jwt-secret', FACE_API_KEY: 'test-face-key', ES_USER: 'test-es-user', ES_PASSWORD: 'test-es-pass' });
+Object.assign(process.env, { SESSION_SECRET: 'test-session-secret', JWT_SECRET: 'test-jwt-secret', FACE_API_KEY: 'test-face-key', ES_USER: 'test-es-user', ES_PASSWORD: 'test-es-pass',
+    PAGE_SIZE: '3', IP_BIENSO_LAN: '10.0.0.1:85', IP_BIENSO_INTERNET: '1.2.3.4:85', IP_ANNINH_LAN: '10.0.0.2:85', IP_ANNINH_INTERNET: '',
+    ES_URL: 'http://127.0.0.1:1',                              // không gọi Elasticsearch thật
+    FACE_API_URL: 'http://127.0.0.1:' + (PORT + 1000) });     // dịch vụ khuôn mặt giả bên dưới
 const User = require('../models/user');
 
 var passed = 0, failed = 0;
@@ -77,6 +82,21 @@ function countMatches(s, re) { return (s.match(re) || []).length; }
     var db = admin(DBNAME);
     await db.connect();
     var app = null;
+    // dịch vụ khuôn mặt giả: mỗi tháng trả 1 kết quả; tháng 5/2026 báo lỗi
+    var faceCalls = [];
+    var faceMock = http.createServer(function (req, res) {
+        var body = '';
+        req.on('data', function (d) { body += d; });
+        req.on('end', function () {
+            var table = /tblevent_\d{4}_\d{2}/.exec(decodeURIComponent(body));
+            table = table ? table[0] : '';
+            faceCalls.push(table);
+            if (table === 'tblevent_2026_05') { res.writeHead(500); return res.end('loi'); }
+            res.writeHead(200, { 'Content-Type': 'application/json' });
+            res.end(JSON.stringify([{ event_id: faceCalls.length, cam_name: 'Cam giả', cam_location: '', score: 0.8, event_date_time: '2026-03-04T08:00:00', face_img_path: 'D:/DuLieuAnhKM/2026/' + table + '.jpg' }]));
+        });
+    });
+    await new Promise(function (r) { faceMock.listen(PORT + 1000, '127.0.0.1', r); });
     try {
         for (const f of ['01_rbac.sql', '02_tables.sql', '03_partitions.sql', '04_triggers.sql'])
             await db.query(fs.readFileSync(path.join(DBDIR, f), 'utf8'));
@@ -213,6 +233,58 @@ function countMatches(s, re) { return (s.match(re) || []).length; }
             console.log('       (' + seen.size + ' file giao diện)');
         });
 
+        // ---- lỗi chức năng đã sửa ----
+        await test('"Ghi nhớ đăng nhập": có tích thì cookie có hạn, không tích thì cookie phiên', async function () {
+            var page = (await request('GET', '/login')).body;
+            assert.ok(/name="rememberme"/.test(page));
+            var yes = await request('POST', '/login', { form: { username: 'admin', password: 'P@ss w0rd', rememberme: 'on' } });
+            var no = await request('POST', '/login', { form: { username: 'admin', password: 'P@ss w0rd' } });
+            assert.ok(/Expires=/i.test(String(yes.headers['set-cookie'])), 'có Expires');
+            assert.ok(!/Expires=/i.test(String(no.headers['set-cookie'])), 'không có Expires');
+        });
+        await test('script nằm trong trang đều đúng cú pháp (kể cả khi không khai các địa chỉ IP_...)', async function () {
+            var bad = [];
+            for (const p of ['/anninh', '/khuonmat', '/bienso']) {
+                var html = (await request('GET', p, { cookie: cookie })).body.replace(/<!--[\s\S]*?-->/g, '');
+                var i = 0;
+                for (const m of html.matchAll(/<script(?![^>]*\bsrc=)[^>]*>([\s\S]*?)<\/script>/g)) {
+                    i++;
+                    try { new vm.Script(m[1]); } catch (e) { bad.push(p + ' script #' + i + ': ' + e.message); }
+                }
+            }
+            assert.strictEqual(bad.length, 0, bad.join('; '));
+        });
+        await test('biển số: Elasticsearch không tới được hoặc thiếu tham số vẫn trả trang, không treo', async function () {
+            var r1 = await request('GET', '/bienso?biensomoi=1', { cookie: cookie }); assert.strictEqual(r1.status, 200);
+            var r2 = await request('POST', '/bienso', { cookie: cookie, form: { datefrom: '2026-03-04', timefrom: '00:00:00', dateto: '2026-03-04', timeto: '23:59:59' } });
+            assert.strictEqual(r2.status, 200);
+            var r3 = await request('POST', '/bienso', { cookie: cookie, form: {} }); assert.strictEqual(r3.status, 200);
+        });
+        async function faceSearch(from, to) {
+            faceCalls.length = 0;
+            return request('POST', '/khuonmat', { cookie: cookie, form: { datefrom: from, timefrom: '00:00:00', dateto: to, timeto: '23:59:59', sldiemgiamsat: '-1', fileAnhKMTimKiem: 'http://10.82.160.131:85/a.jpgKM.jpg', rangenguongfacesearch: '5' } });
+        }
+        await test('tìm khuôn mặt theo ảnh qua 3 tháng: gọi đủ, gộp kết quả, trả trang một lần', async function () {
+            var r = await faceSearch('2026-02-10', '2026-04-20');
+            assert.strictEqual(r.status, 200); assert.strictEqual(faceCalls.length, 3, faceCalls.join());
+            assert.ok(r.body.includes('3 sự kiện'), 'gộp 3 tháng');
+            assert.ok(!/ERR_HTTP_HEADERS_SENT/.test(app.out()));
+        });
+        await test('tìm khuôn mặt theo ảnh: một tháng lỗi vẫn có kết quả kèm cảnh báo; lỗi hết vẫn trả trang', async function () {
+            var r = await faceSearch('2026-04-10', '2026-05-20');
+            assert.strictEqual(r.status, 200); assert.ok(r.body.includes('1 sự kiện') && r.body.includes('lỗi 1/2 tháng'));
+            var r2 = await faceSearch('2026-05-01', '2026-05-20');
+            assert.strictEqual(r2.status, 200); assert.ok(r2.body.includes('lỗi 1/1 tháng'));
+            assert.ok(!app.out().includes('test-face-key'), 'không ghi khóa dịch vụ ra log');
+        });
+
+        await test('cấu hình lấy từ biến môi trường: số dòng mỗi trang, cặp địa chỉ phải khai đủ hai đầu', async function () {
+            var r = await request('POST', '/anninh', { cookie: cookie, form: { datefrom: '2026-03-04', timefrom: '00:00:00', dateto: '2026-03-04', timeto: '23:59:59', sldiemgiamsat: '-1', slloaibaocao: '5' } });
+            assert.strictEqual(countMatches(r.body, /<img src=[^>]*data-idevent=/g), 3, 'PAGE_SIZE=3');
+            assert.ok(r.body.includes('var ipBienSo = {"lan":"10.0.0.1:85","internet":"1.2.3.4:85"};'));
+            assert.ok(r.body.includes('var ipAnNinh = {"lan":"","internet":""};'), 'khai một đầu thì bỏ qua');
+        });
+
         // ---- báo cáo an ninh ----
         var types = [['1', 'danhnhau', 4], ['3', 'vukhi', 6], ['4', 'nga', 5], ['5', 'khoichay', 1], ['6', 'camche', 7]];
         for (const t of types) {
@@ -340,6 +412,7 @@ function countMatches(s, re) { return (s.match(re) || []).length; }
         console.log('LỖI HẠ TẦNG TEST: ' + (e && e.stack ? e.stack : e));
     } finally {
         if (app && app.child) app.child.kill();
+        faceMock.close();
         try { await db.end(); } catch (e) {}
         var a2 = admin(); await a2.connect();
         await a2.query('drop database if exists "' + DBNAME + '" with (force)');

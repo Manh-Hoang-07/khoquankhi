@@ -21,8 +21,7 @@ var indexRoutes = require("./routes/index"),
     anninhRoutes = require("./routes/anninh"),
     khuonmatRoutes = require("./routes/khuonmat")
 
-//doc thong tin tu config file
-var configFile = JSON.parse(fs.readFileSync('config.json', 'utf8'));
+var configWeb = require('./config').web;
 
 // app.use(bodyParser.urlencoded({extended: true}));
 app.use(bodyParser.json({limit: '50mb'}));
@@ -134,7 +133,7 @@ async function start()
          cert: fs.readFileSync("ssl/cert.crt")
      }
 
-    var port = process.env.PORTWEB || configFile.portweb;   // PORTWEB: ghi đè cổng (dùng khi chạy test)
+    var port = configWeb.port;
     https.createServer(optionsSSL, app)
        .listen(port, ()=>{
          console.log("Bao cao web HTTPS dang chay o cong: " + port)
