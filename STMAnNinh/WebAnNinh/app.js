@@ -9,6 +9,7 @@ var express     = require("express"),
     User        = require("./models/user"),
     db          = require("./db"),
     fs          = require('fs'),
+    path        = require('path'),
     flash       = require("connect-flash"),
     cors        = require('cors'),
     https = require('https')
@@ -28,8 +29,15 @@ app.use(bodyParser.json({limit: '50mb'}));
 app.use(bodyParser.urlencoded({limit: '50mb', extended: true}));
 
 app.set("view engine", "ejs");
-//day file anh trong thu muc web len mang
-app.use(express.static(__dirname + '/'));
+// chỉ công khai thư mục public/ và đúng các thư mục thư viện giao diện đang dùng (không công khai mã nguồn, cấu hình, chứng chỉ)
+app.use(express.static(path.join(__dirname, 'public')));
+[
+    'bootstrap/dist', 'font-awesome/css', 'font-awesome/fonts', 'magnificent/src', 'toastr/build', 'sweetalert2/dist',
+    'datatables.net/js', 'datatables.net-bs/js', 'datatables.net-dt/css', 'datatables.net-dt/images'
+].forEach(function (dir) {
+    app.use('/node_modules/' + dir, express.static(path.join(__dirname, 'node_modules', dir)));
+});
+//day file anh su kien len mang
 app.use(express.static('C:/DuLieuAnh/'));
 app.use(express.static('D:/DuLieuAnh/'));
 app.use(express.static('D:/DuLieuAnhBS/'));

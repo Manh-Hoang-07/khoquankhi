@@ -294,7 +294,7 @@
             $(e.currentTarget).find('#anhKMDoiTuongDK_modal').attr("src", data.fileAnhTrungKhop + "KM.jpg");
           }
           else {
-            $(e.currentTarget).find('#anhKMDoiTuongDK_modal').attr("src", "faceEmpty.jpg");
+            $(e.currentTarget).find('#anhKMDoiTuongDK_modal').attr("src", "/images/faceEmpty.jpg");
           }
 
           $(e.currentTarget).find('#anhKMDoiTuongDK_modal').attr("hidden", !isDoiChieuThanhCong);
@@ -319,7 +319,7 @@
        var xemAnh = $(e.currentTarget).find('#xemAnh');
        var xemAnh2 = $(e.currentTarget).find('#xemAnh2');
        var xemAnh3 = $(e.currentTarget).find('#xemAnh3');
-       xemAnh.attr("src", "loading2.gif");
+       xemAnh.attr("src", "/images/loading2.gif");
 
        $("#batzoom").removeClass("btn btn-warning")
        $("#batzoom").removeClass("btn btn-primary")
@@ -413,12 +413,12 @@ function handleFileSelect(evt) {
                 $("#fileAnhKMTimKiem").val(data.linkanhs[0] + "KM.jpg");
               }
               else if (data.count > 1) {
-                  $("#xemAnhKMTimKiem1").attr("src", "faceEmpty.jpg");
-                  $("#xemAnhKMTimKiem2").attr("src", "faceEmpty.jpg");
-                  $("#xemAnhKMTimKiem3").attr("src", "faceEmpty.jpg");
-                  $("#xemAnhKMTimKiem4").attr("src", "faceEmpty.jpg");
-                  $("#xemAnhKMTimKiem5").attr("src", "faceEmpty.jpg");
-                  $("#xemAnhKMTimKiem6").attr("src", "faceEmpty.jpg");
+                  $("#xemAnhKMTimKiem1").attr("src", "/images/faceEmpty.jpg");
+                  $("#xemAnhKMTimKiem2").attr("src", "/images/faceEmpty.jpg");
+                  $("#xemAnhKMTimKiem3").attr("src", "/images/faceEmpty.jpg");
+                  $("#xemAnhKMTimKiem4").attr("src", "/images/faceEmpty.jpg");
+                  $("#xemAnhKMTimKiem5").attr("src", "/images/faceEmpty.jpg");
+                  $("#xemAnhKMTimKiem6").attr("src", "/images/faceEmpty.jpg");
 
                   if(data.count >= 6){
                     $("#xemAnhKMTimKiem1").attr("src", data.linkanhs[0] + "KM.jpg");

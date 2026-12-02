@@ -8,14 +8,15 @@ var express     = require("express"),
 
 var router      = express.Router();
 const middleware = require("../middleware");
-const { isLoggedIn, isLoggedInBegin } = middleware;
+const { isLoggedIn, isLoggedInApi } = middleware;
 var MobileDetect = require('mobile-detect');
 const { Client } = require('@elastic/elasticsearch');
+// địa chỉ và tài khoản Elasticsearch lấy từ biến môi trường (xem config.js / .env.example)
 const client = new Client({
-  node: 'http://127.0.0.1:9200',
+  node: process.env.ES_URL || 'http://127.0.0.1:9200',
   auth: {
-    username: 'BienBac',
-    password: 'BienBac@12345'
+    username: process.env.ES_USER,
+    password: process.env.ES_PASSWORD
   }
 })
 const axios = require('axios').default;
@@ -371,7 +372,7 @@ function onlyNumbers(str) {// true or false
   return /^[0-9]+$/.test(str);
 }
 
-router.post("/bienso", function(req, res){
+router.post("/bienso", isLoggedIn, function(req, res){
     try{
         /*console.log(req.body);*/
         var reqbody = {
@@ -839,7 +840,7 @@ router.post("/bienso", function(req, res){
     }
 })
 
-router.post("/veTrenAnhBienSo", function(req, res){
+router.post("/veTrenAnhBienSo", isLoggedInApi, function(req, res){
 try{
      //  console.log("req.query");
      // console.log(req.query);
@@ -1083,7 +1084,7 @@ async function LayThongTinTuElasticSearch (req, res, caulenh) {
   }
 }
 
-router.post("/suabienso", function(req, res){
+router.post("/suabienso", isLoggedInApi, function(req, res){
   try{
        //  console.log("req.query");
        // console.log(req.query);

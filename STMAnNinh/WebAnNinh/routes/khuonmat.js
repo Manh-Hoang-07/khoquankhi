@@ -7,7 +7,7 @@ var express     = require("express"),
 
 var router      = express.Router();
 const middleware = require("../middleware");
-const { isLoggedIn } = middleware;
+const { isLoggedIn, isLoggedInApi } = middleware;
 const axios = require('axios').default;
 const uid = require('uid2');
 var MobileDetect = require('mobile-detect');
@@ -209,8 +209,7 @@ function isCharNumber(c) {
   return c >= '0' && c <= '9';
 }
 
-// (giữ nguyên như bản cũ: POST không yêu cầu đăng nhập; xem mục rủi ro trong kế hoạch)
-router.post("/khuonmat", async function(req, res){
+router.post("/khuonmat", isLoggedIn, async function(req, res){
     var reqbody = {
         datefrom: moment().format("YYYY-MM-DD"),
         dateto: moment().format("YYYY-MM-DD"),
@@ -281,7 +280,7 @@ router.post("/khuonmat", async function(req, res){
     }
 })
 
-router.post("/veTrenAnhKhuonMat", async function(req, res){
+router.post("/veTrenAnhKhuonMat", isLoggedInApi, async function(req, res){
     try{
      const isIPNoiMang = CheckIpNoiMang(req.socket.remoteAddress);
 
@@ -735,7 +734,7 @@ function getListDateTimeTimKiems(dateFrom, dateTo)
     return listDateTimeTimKiems;
 }
 
-router.post("/detectfacesearch", function(req, res){
+router.post("/detectfacesearch", isLoggedInApi, function(req, res){
   try{
         // console.log(req.body);
         const isIPNoiMang = CheckIpNoiMang(req.socket.remoteAddress);

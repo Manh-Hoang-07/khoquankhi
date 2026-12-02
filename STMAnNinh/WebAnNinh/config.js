@@ -7,6 +7,8 @@
 //   SESSION_SECRET                                    khóa ký cookie phiên đăng nhập
 //   JWT_SECRET                                        khóa ký token của /checkuser
 //   FACE_API_KEY                                      khóa gọi dịch vụ khuôn mặt (faceSearch0, NhanDangKhuonMatAI0)
+//   ES_USER, ES_PASSWORD                              tài khoản Elasticsearch (biển số)
+// Tùy chọn: ES_URL (mặc định http://127.0.0.1:9200)
 const fs = require('fs');
 const path = require('path');
 
@@ -22,7 +24,7 @@ const path = require('path');
     });
 })();
 
-const REQUIRED = ['PGHOST', 'PGPORT', 'PGDATABASE', 'PGUSER', 'PGPASSWORD', 'SESSION_SECRET', 'JWT_SECRET', 'FACE_API_KEY'];
+const REQUIRED = ['PGHOST', 'PGPORT', 'PGDATABASE', 'PGUSER', 'PGPASSWORD', 'SESSION_SECRET', 'JWT_SECRET', 'FACE_API_KEY', 'ES_USER', 'ES_PASSWORD'];
 
 // Tên các biến bắt buộc còn thiếu (rỗng cũng coi là thiếu)
 function missing() {

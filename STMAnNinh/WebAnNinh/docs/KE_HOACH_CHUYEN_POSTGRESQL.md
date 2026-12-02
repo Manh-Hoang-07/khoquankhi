@@ -20,7 +20,7 @@ Soạn lại 2026-11-19. DB **dùng chung với STM_CanhBao_Server** (`dbstmanni
   - `/checkuser` thiếu `require('jsonwebtoken')`; `deserializeUser` treo request khi tài khoản đã bị xóa; `req.logout` theo passport 0.4.
   - Tên bảng không còn đi qua trình duyệt: `data-tenbangsql` giờ là mã loại, `/veTrenAnhKhuonMat` luôn đọc `tbl_face_events` theo id hoặc tên ảnh.
   - Số nguyên đọc nghiêm ngặt (`'1; drop...'` không còn thành 1); danh sách loại chỉ nhận khóa riêng (`__proto__`, `constructor` bị từ chối).
-- **Giữ nguyên có chủ đích:** `POST /anninh` và `POST /khuonmat` vẫn không yêu cầu đăng nhập như bản cũ (có thể có máy khác gọi); Elasticsearch (biển số, tìm khuôn mặt theo ảnh, tên index `tblevent_yyyy_MM`/`tbleventbs_...`), dịch vụ khuôn mặt ngoài (`:8080`) và VMS playback không đổi.
+- **Giữ nguyên có chủ đích:** Elasticsearch (biển số, tìm khuôn mặt theo ảnh, tên index `tblevent_yyyy_MM`/`tbleventbs_...`), dịch vụ khuôn mặt ngoài (`:8080`) và VMS playback không đổi.
 - Điều kiện `LaneLocation` ở báo cáo an ninh bỏ (bảng sự kiện AI không có cột này); ô "điểm giám sát" lọc theo `camera_index`, `-1`/rỗng = tất cả.
 
 **Kiểm thử:** `node tests/smoke.js` (cần `PGHOST/PGPORT/PGUSER/PGPASSWORD`, tài khoản có quyền CREATE DATABASE) tạo database tạm từ Avigilon `Database\01..04`, nạp dữ liệu mẫu rồi chạy web thật qua HTTPS: **44/44 đạt** (thêm: thiếu biến môi trường, khóa AES sai độ dài).

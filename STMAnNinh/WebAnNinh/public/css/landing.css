@@ -47,18 +47,18 @@ h1 {
 }
 
 .slideshow li:nth-child(1) {
-  background-image: url(/anhnen/anh1.jpg);
+  background-image: url(/images/bg/anh1.jpg);
 }
 .slideshow li:nth-child(2) {
-  background-image: url(/anhnen/anh2.jpg);
+  background-image: url(/images/bg/anh2.jpg);
   animation-delay: 10s;
 }
 .slideshow li:nth-child(3) {
-  background-image: url(/anhnen/anh3.jpg);
+  background-image: url(/images/bg/anh3.jpg);
   animation-delay: 20s;
 }
 .slideshow li:nth-child(4) {
-  background-image: url(/anhnen/anh4.jpg);
+  background-image: url(/images/bg/anh4.jpg);
   animation-delay: 30s;
 }
 

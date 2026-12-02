@@ -38,8 +38,7 @@ router.get("/anninh", isLoggedIn, async function (req, res) {
     }
 });
 
-// (giữ nguyên như bản cũ: POST không yêu cầu đăng nhập; xem mục rủi ro trong kế hoạch)
-router.post("/anninh", async function(req, res){
+router.post("/anninh", isLoggedIn, async function(req, res){
     var reqbody = {
       datefrom: moment().format("YYYY-MM-DD"),
       dateto: moment().format("YYYY-MM-DD"),

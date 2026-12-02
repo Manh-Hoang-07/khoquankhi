@@ -16,7 +16,7 @@ const PORT = 5100 + Math.floor(Math.random() * 800);
 const DBNAME = 'web_test_' + Math.random().toString(36).slice(2, 10);
 process.env.PGDATABASE = DBNAME;   // db/index.js (cả trong tiến trình test) đọc PGDATABASE
 // bí mật của web lấy từ môi trường (config.js): đặt giá trị thử cho cả tiến trình test lẫn web được spawn
-Object.assign(process.env, { SESSION_SECRET: 'test-session-secret', JWT_SECRET: 'test-jwt-secret', FACE_API_KEY: 'test-face-key' });
+Object.assign(process.env, { SESSION_SECRET: 'test-session-secret', JWT_SECRET: 'test-jwt-secret', FACE_API_KEY: 'test-face-key', ES_USER: 'test-es-user', ES_PASSWORD: 'test-es-pass' });
 const User = require('../models/user');
 
 var passed = 0, failed = 0;
@@ -37,6 +37,7 @@ function request(method, p, opts) {
         var headers = {};
         if (body) { headers['Content-Type'] = 'application/x-www-form-urlencoded'; headers['Content-Length'] = Buffer.byteLength(body); }
         if (opts.cookie) headers['Cookie'] = opts.cookie;
+        if (opts.userAgent) headers['User-Agent'] = opts.userAgent;
         var req = https.request({ host: '127.0.0.1', port: PORT, path: p, method: method, headers: headers, rejectUnauthorized: false, timeout: 20000 }, function (res) {
             var chunks = [];
             res.on('data', function (c) { chunks.push(c); });
@@ -172,6 +173,44 @@ function countMatches(s, re) { return (s.match(re) || []).length; }
             var l = await login('admin', 'P@ss w0rd');
             var out = await request('GET', '/logout', { cookie: l.cookie }); assert.strictEqual(out.headers.location, '/login');
             var r = await request('GET', '/anninh', { cookie: l.cookie }); assert.strictEqual(r.headers.location, '/login');
+        });
+
+        // ---- bảo vệ route và file ----
+        await test('chưa đăng nhập: POST trang báo cáo chuyển về /login', async function () {
+            for (const p of ['/anninh', '/khuonmat', '/bienso']) {
+                var r = await request('POST', p, { form: { datefrom: '2026-03-04' } });
+                assert.strictEqual(r.status, 302, p); assert.strictEqual(r.headers.location, '/login', p);
+            }
+        });
+        await test('chưa đăng nhập: POST AJAX trả 401', async function () {
+            for (const p of ['/veTrenAnhBienSo', '/suabienso', '/veTrenAnhKhuonMat', '/detectfacesearch']) {
+                var r = await request('POST', p, { form: { idevent: '1' } }); assert.strictEqual(r.status, 401, p);
+            }
+        });
+        await test('không tải được mã nguồn, cấu hình, chứng chỉ', async function () {
+            for (const p of ['/app.js', '/config.js', '/config.json', '/.env', '/package.json', '/db/events.js', '/routes/bienso.js', '/views/login.ejs',
+                             '/ssl/private.key', '/ssl/cert.crt', '/ssl_baocaoweb.vn.rar', '/ffmpeg.exe', '/node_modules/express/package.json',
+                             '/public/js/indexZoomAnh.js', '/js/..%2f..%2fapp.js', '/node_modules/toastr/build/..%2f..%2f..%2fapp.js']) {
+                var r = await request('GET', p, { cookie: cookie }); assert.ok(r.status === 404 || r.status === 403, p + ' -> ' + r.status);
+            }
+        });
+        await test('mọi file giao diện mà các trang tham chiếu đều tải được', async function () {
+            var seen = new Set();
+            var phone = 'Mozilla/5.0 (iPhone; CPU iPhone OS 15_0 like Mac OS X) Mobile/15E148';
+            for (const p of ['/login', '/index', '/anninh', '/khuonmat', '/bienso']) {
+                for (const ua of ['', phone]) {
+                    var html = (await request('GET', p, { cookie: cookie, userAgent: ua })).body.replace(/<!--[\s\S]*?-->/g, '');
+                    for (const m of html.matchAll(/(?:src|href)\s*=\s*["']([^"'<>]+\.(?:js|css|jpg|png|gif))["']/g))
+                        if (!/^(https?:)?\/\//.test(m[1])) seen.add('/' + m[1].replace(/^\//, ''));
+                }
+            }
+            for (const f of fs.readdirSync(path.join(ROOT, 'public', 'images', 'bg'))) seen.add('/images/bg/' + f);
+            seen.add('/images/loading2.gif');
+            assert.ok(seen.size > 20, 'tìm được ' + seen.size + ' file');
+            var bad = [];
+            for (const u of seen) { var r = await request('GET', u); if (r.status !== 200) bad.push(u + ' -> ' + r.status); }
+            assert.strictEqual(bad.length, 0, bad.join(', '));
+            console.log('       (' + seen.size + ' file giao diện)');
         });
 
         // ---- báo cáo an ninh ----
