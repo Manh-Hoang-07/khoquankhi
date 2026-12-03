@@ -1,6 +1,0 @@
-{
-  "linkNgay": "http://BienBac:SocTrang12345@172.16.10.111/axis-cgi/param.cgi?action=update&root.ImageSource.I0.DayNight.IrCutFilter=yes",
-  "linkDem": "http://BienBac:SocTrang12345@172.16.10.111/axis-cgi/param.cgi?action=update&root.ImageSource.I0.DayNight.IrCutFilter=no",
-  "linkWDRON": "",
-  "linkWDROFF": ""
-}

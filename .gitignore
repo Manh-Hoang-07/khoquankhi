@@ -95,27 +95,12 @@ coverage/
 # Large native ML runtime duplicated across projects/build outputs
 **/mklml.dll
 
-# Keep x64/Release and x86/Release deploy artifacts trackable. These rules intentionally come
-# last so file-type rules above (for example *.pdb) do not hide release files.
-!**/[Bb]in/
-**/[Bb]in/*
-!**/[Bb]in/x64/
-**/[Bb]in/x64/*
-!**/[Bb]in/x64/[Rr]elease/
-!**/[Bb]in/x64/[Rr]elease/**
-!**/[Bb]in/x86/
-**/[Bb]in/x86/*
-!**/[Bb]in/x86/[Rr]elease/
-!**/[Bb]in/x86/[Rr]elease/**
-
-# Files currently over 100 MB (gitignore cannot filter by file size)
-**/[Bb]in/x64/[Rr]elease/libcef.dll
-**/[Bb]in/x64/[Rr]elease/mklml.dll
-**/[Bb]in/x64/[Rr]elease/Release.rar
-**/[Bb]in/x86/[Rr]elease/Database_AnNinh_KhoQuanKhi/DBSTMANNINH_KhoQuanKhi.mdf
+# Installer projects/scripts, setup packages and release archives
+**/Installer/
+**/Setup1/
+**/Prerequisites/
+*.msi
+/STMAnNinh/WebAnNinh.rar
 
 **/*.txt
 database.config
-# FaceRecognition build output
-
-**/FaceRecognition/bin/
