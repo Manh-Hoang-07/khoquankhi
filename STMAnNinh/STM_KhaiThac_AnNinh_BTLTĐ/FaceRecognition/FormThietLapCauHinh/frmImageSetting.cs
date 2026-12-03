@@ -141,8 +141,6 @@ namespace STM_KhaiThac_AnNinh
 
                 currentCamera.DisplayRate = cbxDisplayRate.SelectedIndex;
 
-                MainForm.configs.SaveCameraConfigFile();
-                MainForm.configs.LoadCameraConfigFile();
 
                 btnSaveImageSetting.Enabled = false;
             }
@@ -325,7 +323,6 @@ namespace STM_KhaiThac_AnNinh
             {
                 linkLabel1.Enabled = chkEnablePlateLocation.Checked;
                 currentCamera.DisplayMotionRegion = chkEnablePlateLocation.Checked;
-                MainForm.configs.SaveCameraConfigFile();
             }
         }
 
@@ -358,7 +355,6 @@ namespace STM_KhaiThac_AnNinh
 
                         currentCamera.MotionRegions = currentCamera.GetMotionRegions(rects);
 
-                        MainForm.configs.SaveCameraConfigFile();
                     }
                 }
             }

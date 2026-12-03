@@ -11,6 +11,7 @@ namespace STM_KhaiThac_AnNinh
         public int No { get; set; }
         public string Name { get; set; }
         public bool Enable { get; set; }
+        public string Source { get; set; }
         public override string ToString() { return No + " - " + (string.IsNullOrWhiteSpace(Name) ? "Camera" : Name) + (Enable ? "" : " (tắt)"); }
     }
 
@@ -23,7 +24,7 @@ namespace STM_KhaiThac_AnNinh
         /// <summary>Camera theo số camera (nhiều máy cùng số thì lấy máy nhỏ nhất). Lọc báo cáo theo camera_index = No.</summary>
         public List<CameraItem> GetItems()
         {
-            return db.Query<CameraItem>("select distinct on (camera_no) camera_no as No, name as Name, enable as Enable from tbl_cameras order by camera_no, machine_id");
+            return db.Query<CameraItem>("select distinct on (camera_no) camera_no as No, name as Name, enable as Enable, video_source as Source from tbl_cameras order by camera_no, machine_id");
         }
 
         /// <summary>Tên camera không trùng, theo thứ tự máy/camera; bỏ camera không có tên.</summary>

@@ -53,16 +53,7 @@
                     <% if (quyen.bienSo) { %><li><a href="/bienso">Biển số</a></li><% } %>
                     <% if (quyen.anNinh) { %><li><a href="/anninh">An Ninh</a></li><% } %>
                 </ul>
-                <ul id="login" class="nav navbar-nav navbar-right">
-                    <% if(!currentUser){ %>
-                        <li><a href="/login">Login</a></li>
-                    <% } else { %>
-                        <!-- <li><a>Xin chào: <%= currentUser.UserName %></a></li> -->
-                        <li><a><%= currentUser.UserName %></a></li>
-
-                         <li><a href="/logout">Đăng xuất</a></li>
-                    <% } %>
-                </ul>
+                <%- include('partials/menu_nguoidung') %>
             </div>
         </div>
     </nav>

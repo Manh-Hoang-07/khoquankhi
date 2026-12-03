@@ -6,7 +6,7 @@
 CREATE ROLE webanninh LOGIN PASSWORD 'DOI_MAT_KHAU_O_DAY' NOSUPERUSER NOCREATEDB NOCREATEROLE;
 
 -- 2) quyền
-GRANT CONNECT ON DATABASE dbstmanninh_test TO webanninh;
+GRANT CONNECT ON DATABASE dbstmanninh TO webanninh;
 GRANT USAGE ON SCHEMA public TO webanninh;
 
 -- đăng nhập web, xe cần chú ý, đối tượng khuôn mặt, sự kiện cảnh báo AI (mọi loại), sự kiện khuôn mặt

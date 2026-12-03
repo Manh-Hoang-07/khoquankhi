@@ -452,6 +452,19 @@ namespace STM_KhaiThac_AnNinh
                 return new List<CameraItem>();
             }
         }
+        /// <summary>Tên camera theo vị trí 0..7 lưu trong ListIndexCameraMoCua (vị trí i = camera số i+1 trong tbl_cameras).</summary>
+        public string[] LoadTenCameraMoCua()
+        {
+            List<CameraItem> items = LoadCameraItems();
+            string[] names = new string[8];
+            for (int i = 0; i < names.Length; i++)
+            {
+                CameraItem cam = items.Find(c => c.No == i + 1);
+                names[i] = cam == null || string.IsNullOrWhiteSpace(cam.Name) ? "Camera " + (i + 1) : cam.Name;
+            }
+            return names;
+        }
+
         public void LoadDiemGS()
         {
             try

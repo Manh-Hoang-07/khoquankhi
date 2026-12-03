@@ -1,7 +1,7 @@
 -- XÓA các bảng sự kiện cảnh báo AI cũ sau khi đã chuyển sang tbl_events (migrate canhbao V004).
 -- KHÔNG TỰ ĐỘNG: chạy tay sau khi đã kiểm tra, và nên sao lưu trước:
 --   pg_dump -Fc -t tbl_crowd_events -t tbl_restricted_area_events -t tbl_fight_events -t tbl_fire_smoke_events -t tbl_fall_events ^
---           -t "tbl_temp_*_events" dbstmanninh_test > su_kien_cu.dump
+--           -t "tbl_temp_*_events" dbstmanninh > su_kien_cu.dump
 -- Script tự kiểm tra: số dòng mỗi loại ở tbl_events (có legacy_id) phải bằng số dòng bảng cũ; lệch thì dừng, không xóa gì.
 
 DO $$

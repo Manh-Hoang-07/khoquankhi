@@ -39,7 +39,15 @@ body {
   color: #fff;
   box-shadow: inset 0 -3px 0 var(--diem);
 }
-#login > li > a[href="/logout"] { color: var(--diem); }
+/* menu người dùng ở góc phải: bấm vào tên để ẩn/hiện */
+#login .ten-nguoi-dung { display: inline-block; max-width: 220px; margin: 0 4px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; vertical-align: bottom; }
+.navbar-inverse .navbar-nav > .open > a,
+.navbar-inverse .navbar-nav > .open > a:hover,
+.navbar-inverse .navbar-nav > .open > a:focus { background: rgba(255, 255, 255, .14); color: #fff; }
+#login .dropdown-menu { min-width: 180px; padding: 6px; border: 1px solid var(--vien); border-radius: var(--bo); box-shadow: var(--bong-noi); }
+#login .dropdown-menu > li > a { padding: 9px 12px; border-radius: 6px; color: var(--chu); font-weight: 600; }
+#login .dropdown-menu > li > a:hover, #login .dropdown-menu > li > a:focus { background: #eaf2ff; color: var(--nhan-dam); }
+#login .dropdown-menu .glyphicon { margin-right: 8px; }
 
 /* ---------- khối tiêu đề và bộ lọc ---------- */
 .jumbotron {
@@ -196,6 +204,10 @@ body.trang-dang-nhap {
   .navbar-inverse .navbar-toggle { border-color: rgba(255, 255, 255, .35); }
   #bs-nav-demo .navbar-nav li.active > a { box-shadow: inset 4px 0 0 var(--diem); }
   .container-fluid > .row > [class*="col-"] { width: 100%; }
+  /* trong menu thu gọn, mục con nằm ngay dưới tên, trên nền tối */
+  #login .open .dropdown-menu { border: 0; box-shadow: none; padding: 0; }
+  .navbar-inverse #login .open .dropdown-menu > li > a { padding: 10px 15px 10px 28px; border-radius: 0; color: var(--diem); }
+  .navbar-inverse #login .open .dropdown-menu > li > a:hover { background: rgba(255, 255, 255, .09); color: #fff; }
   .jumbotron { padding: 14px 10px !important; }
   #paneltimkiem form { padding: 6px 12px 4px; }
   #paneltimkiem .lephai { text-align: left; padding-top: 0; margin-bottom: 4px; }

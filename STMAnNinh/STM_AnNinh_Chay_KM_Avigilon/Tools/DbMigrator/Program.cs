@@ -2,7 +2,7 @@
 // Chạy sau khi đã tạo schema (01_rbac.sql .. 04_triggers.sql). Chỉ ĐỌC từ SQL Server.
 //
 //   dotnet run -- --sql "Server=localhost;Database=DBSTMANNINH_KhoQuanKhi;Integrated Security=true;TrustServerCertificate=true" \
-//                 --pg  "Host=localhost;Port=5432;Database=dbstmanninh_test;Username=postgres;Password=..." [--truncate]
+//                 --pg  "Host=localhost;Port=5432;Database=dbstmanninh;Username=postgres;Password=..." [--truncate]
 using System.Data;
 using System.Globalization;
 using System.Text.RegularExpressions;

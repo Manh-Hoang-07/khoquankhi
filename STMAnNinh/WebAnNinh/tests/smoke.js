@@ -466,6 +466,17 @@ function countMatches(s, re) { return (s.match(re) || []).length; }
             assert.strictEqual(res.status, 200); assert.ok(res.body.includes('5 sự kiện'));
         });
 
+        await test('mọi trang báo cáo mở được trên máy tính và điện thoại, đều có menu người dùng chứa Đăng xuất', async function () {
+            var phone = 'Mozilla/5.0 (iPhone; CPU iPhone OS 15_0 like Mac OS X) Mobile/15E148';
+            for (const p of ['/anninh', '/khuonmat', '/bienso']) {
+                for (const ua of ['', phone]) {
+                    var r = await request('GET', p, { cookie: cookie, userAgent: ua });
+                    assert.strictEqual(r.status, 200, p + (ua ? ' (di động)' : ''));
+                    assert.ok(/data-toggle="dropdown"[\s\S]{0,400}ten-nguoi-dung">Quản trị<[\s\S]{0,400}class="dropdown-menu"[\s\S]{0,200}href="\/logout"/.test(r.body), p + (ua ? ' (di động)' : '') + ': thiếu menu người dùng');
+                }
+            }
+        });
+
         // ---- chi tiết khuôn mặt (truy vấn của /veTrenAnhKhuonMat) ----
         const events = require('../db/events');
         await test('chi tiết khuôn mặt theo id (đối chiếu) và theo tên ảnh', async function () {

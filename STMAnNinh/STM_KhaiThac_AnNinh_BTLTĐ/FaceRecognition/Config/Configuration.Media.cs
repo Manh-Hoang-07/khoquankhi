@@ -599,7 +599,6 @@ namespace STM_KhaiThac_AnNinh
         {
             try
             {
-                LoadCameraConfigFile();
                 LoadAppSettingFile();
                 LoadOptions();
                 LoadUsers();

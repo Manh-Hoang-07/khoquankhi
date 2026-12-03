@@ -52,7 +52,7 @@ echo Nhap chuoi ket noi (khong duoc luu lai o dau ca).
 echo Vi du SQL Server: Server=localhost;Database=DBSTMANNINH_KhoQuanKhi;Integrated Security=true;TrustServerCertificate=true
 set "SQLCONN="
 set /p SQLCONN=SQL Server:
-echo Vi du PostgreSQL: Host=localhost;Port=5432;Database=dbstmanninh_test;Username=postgres;Password=...
+echo Vi du PostgreSQL: Host=localhost;Port=5432;Database=dbstmanninh;Username=postgres;Password=...
 set "PGCONN="
 set /p PGCONN=PostgreSQL:
 set "TRUNC="

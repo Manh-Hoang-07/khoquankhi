@@ -24,6 +24,13 @@ namespace STM_KhaiThac_AnNinh
 {
     public partial class frmBCKhuonMatDoiChieu : Form
     {
+        // camera khai báo trong tbl_cameras, nạp khi mở form
+        private List<CameraItem> cameraItems = new List<CameraItem>();
+        private CameraItem TimCamera(int no)
+        {
+            return cameraItems.Find(c => c.No == no) ?? new CameraItem { No = no, Name = "Camera " + no, Source = "" };
+        }
+
         int loaiBaoCao = 0;//0-Khuon mat, 1-BienSo
         int pageRows = 54;
         int pagesCount = 1;
@@ -57,6 +64,9 @@ namespace STM_KhaiThac_AnNinh
 
             MainForm.configs.id_FaceInfo_DK_BaoCao = -1;
 
+            cameraItems = MainForm.configs.LoadCameraItems();
+            foreach (CameraItem cam in cameraItems)
+                cbxCamera.Items.Add(cam);
             cbxCamera.SelectedIndex = 0;
 
             trackBarScoreDoiChieu_MouseUp(null, null);
@@ -78,7 +88,7 @@ namespace STM_KhaiThac_AnNinh
                 else
                 {
                     if (loaiBaoCao == 0)
-                        dataGridView.Rows.Add(dataGridView.RowCount + 1, false, ketQuaSoSanh.eventDateTime.ToString("dd/MM/yyyy HH:mm:ss"), ketQuaSoSanh.score, ketQuaSoSanh.idEvent, MainForm.configs.cameras[ketQuaSoSanh.indexCamera].TextOverlay, MainForm.configs.cameras[ketQuaSoSanh.indexCamera].VideoSource);
+                        dataGridView.Rows.Add(dataGridView.RowCount + 1, false, ketQuaSoSanh.eventDateTime.ToString("dd/MM/yyyy HH:mm:ss"), ketQuaSoSanh.score, ketQuaSoSanh.idEvent, TimCamera(ketQuaSoSanh.indexCamera).Name, TimCamera(ketQuaSoSanh.indexCamera).Source);
 
 
 
@@ -149,7 +159,7 @@ namespace STM_KhaiThac_AnNinh
                     {
                         loaiBaoCao = 0;
                         if (cbxCamera.SelectedIndex > 0)//không phải tất cả
-                            commandStringDK += " and indexCamera = " + (cbxCamera.SelectedIndex - 1);//tính từ 0
+                            commandStringDK += " and indexCamera = " + ((CameraItem)cbxCamera.SelectedItem).No;
 
                         if (!doiChieuWorker.IsBusy)
                             doiChieuWorker.RunWorkerAsync();

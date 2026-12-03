@@ -4,7 +4,7 @@ Mỗi project độc lập: muốn dùng thì **copy** thư mục `Pg` này vào
 Số phiên bản ở đầu `Db.cs` (`Db.Version`) chỉ để biết bản nào đang dùng; mỗi project tự sửa bản của mình.
 
 ```csharp
-var db = new Db(new PgOptions { Host = "localhost:5432", Database = "dbstmanninh_test", Username = "...", Password = "..." });
+var db = new Db(new PgOptions { Host = "localhost:5432", Database = "dbstmanninh", Username = "...", Password = "..." });
 db.Error += (sql, ex) => log.Error(ex.Message + " | " + sql);   // ghi log tập trung, lỗi vẫn được ném
 string err; if (!db.Ping(out err)) { ... }
 

@@ -97,3 +97,23 @@
 	});
 
 })();
+
+
+// Thư viện zoom kéo ảnh cho đầy khung, nên khung phải cùng tỉ lệ với ảnh, nếu không ảnh bị méo.
+// Mỗi lần đổi ảnh: chỉnh tỉ lệ khung theo ảnh, và thu bề ngang để ảnh dọc vẫn nằm gọn trong màn hình.
+(function () {
+	var anh = document.getElementById('xemAnh2');
+	var khung = document.getElementById('divZoomAnh');
+	if (!anh || !khung) return;
+
+	var chinhKhung = function () {
+		if (!anh.naturalWidth) return;
+		var tiLe = anh.naturalHeight / anh.naturalWidth;
+		khung.querySelector('.filler').style.paddingTop = (tiLe * 100) + '%';
+		khung.style.maxWidth = 'calc((100vh - 240px) / ' + tiLe + ')';
+		khung.style.margin = '0 auto';
+	};
+
+	anh.addEventListener('load', chinhKhung);
+	chinhKhung();
+})();

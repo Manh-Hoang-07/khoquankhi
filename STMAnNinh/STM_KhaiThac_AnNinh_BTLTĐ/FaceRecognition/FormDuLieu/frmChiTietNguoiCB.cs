@@ -155,9 +155,10 @@ namespace STM_KhaiThac_AnNinh
                         try
                         {
                             string[] indexCameraMoCua = nhanVien.ListIndexCameraMoCua.Split('=');
+                            string[] tenCamera = MainForm.configs.LoadTenCameraMoCua();
                             for (int i = 0; i < indexCameraMoCua.Length; i++)
                             {
-                                txtDSCuaDuocMo.Text += MainForm.configs.cameras[Convert.ToInt16(indexCameraMoCua[i])].TextOverlay + "; ";
+                                txtDSCuaDuocMo.Text += tenCamera[Convert.ToInt16(indexCameraMoCua[i])] + "; ";
                             }
                         }
                         catch (Exception ex)
@@ -570,9 +571,10 @@ namespace STM_KhaiThac_AnNinh
                     try
                     {
                         string[] indexCameraMoCua = nhanVien.ListIndexCameraMoCua.Split('=');
+                        string[] tenCamera = MainForm.configs.LoadTenCameraMoCua();
                         for (int i = 0; i < indexCameraMoCua.Length; i++)
                         {
-                            txtDSCuaDuocMo.Text += MainForm.configs.cameras[Convert.ToInt16(indexCameraMoCua[i])].TextOverlay + "; ";
+                            txtDSCuaDuocMo.Text += tenCamera[Convert.ToInt16(indexCameraMoCua[i])] + "; ";
                         }
                     }
                     catch (Exception ex)

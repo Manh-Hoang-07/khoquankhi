@@ -36,8 +36,8 @@ namespace STM_KhaiThac_AnNinh
 
         public static string SystemName = "CMS-AIS_Client";
         public static string SystemDescription = "Phần mềm tích hợp, khai thác dữ liệu AI";
-        public static string copyright = "Copyright © Silver Sea Software 2010 - 2025";
-        public static string buildDate = "Buid Date: 12/11/2025";
+        public static string copyright = "Copyright © Silver Sea Software 2010 - 2026";
+        public static string buildDate = "Buid Date: 03/12/2026";
         public static string Information = "Thông báo";
         public static string License = "";
 

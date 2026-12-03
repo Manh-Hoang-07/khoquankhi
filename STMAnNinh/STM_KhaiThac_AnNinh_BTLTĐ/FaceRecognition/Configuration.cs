@@ -63,7 +63,6 @@ namespace STM_KhaiThac_AnNinh
         public static string ipMayXuLyBienSo = "127.0.0.1";
         public static string ipMayLuuElasticBienSo = "127.0.0.1";
 
-        private string laneConfigFile = Application.StartupPath + @"\configFile\lane_BaoCao.config";
         private string appSettingFile = Application.StartupPath + @"\configFile\setting_BaoCao.config";
         #endregion
 
@@ -118,7 +117,7 @@ namespace STM_KhaiThac_AnNinh
         // database config
         public static int databaseType = 0; // 0: sql server, 1: ms access
         public static string databaseServerName = "localhost"; // PostgreSQL: host hoặc host:port
-        public static string databaseName = "dbstmanninh_test";
+        public static string databaseName = "dbstmanninh";
         public static int databaseAuthentication = 0;
         public static string databaseUserName = "";
         public static string databasePassword = "";
@@ -242,12 +241,6 @@ namespace STM_KhaiThac_AnNinh
         // thông tin in trên hóa đơn
         public string companyNameReport = "CÔNG TY CỔ PHẦN BIỂN BẠC";
         public string companyAddressReport = "15 B19 NGHĨA TÂN, CẦU GIẤY, HÀ NỘI";
-        #endregion
-
-        #region lane setting
-        public int idMayTinh = 0;
-
-        public Camera[] cameras = new Camera[] { new Camera(), new Camera(), new Camera(), new Camera(), new Camera(), new Camera(), new Camera(), new Camera() };
         #endregion
 
         // information about ticket

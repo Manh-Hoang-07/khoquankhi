@@ -1,12 +1,12 @@
 ﻿# Tạo database PostgreSQL và nạp schema (01_rbac, 02_tables, 03_partitions, 04_triggers).
 # Chạy:  powershell -ExecutionPolicy Bypass -File Database\tao_db.ps1
-# Tham số tùy chọn: -Server localhost -Port 5432 -User postgres -Database dbstmanninh_test -Recreate
+# Tham số tùy chọn: -Server localhost -Port 5432 -User postgres -Database dbstmanninh -Recreate
 # -Recreate: xóa database cũ (nếu có) rồi tạo lại. Không có -Recreate thì dừng nếu database đã tồn tại.
 param(
     [string]$Server = "localhost",
     [int]$Port = 5432,
     [string]$User = "postgres",
-    [string]$Database = "dbstmanninh_test",
+    [string]$Database = "dbstmanninh",
     [switch]$Recreate,
     [string]$Psql = "C:\Program Files\PostgreSQL\18\bin\psql.exe"
 )
