@@ -35,6 +35,34 @@ namespace STM_AnNinh
         private int rowPitch;
         private int rowWidth;
 
+        /// <summary>Gọi trước mọi thao tác làm thay đổi cấu hình hoặc cần chiếm camera / thiết bị IO.
+        /// Bên mở form tự bảo đảm chỉ ngắt một lần.</summary>
+        public Action YeuCauDungCamera;
+
+        /// <summary>(chỉ số camera, thao tác lưu): bên mở form ngắt riêng camera đó, gọi thao tác lưu rồi chạy lại nó.</summary>
+        public Action<int, Action> SuaMotCamera;
+
+        private void DungCameraTruocKhiSua()
+        {
+            if (YeuCauDungCamera != null)
+                ChayKhiKhoaForm(YeuCauDungCamera);
+        }
+
+        // Lúc ngắt camera thư viện video gọi Application.DoEvents: phải khóa form, nếu không người dùng
+        // bấm tiếp / đóng form được ngay giữa lúc camera đang ngắt dở
+        private void ChayKhiKhoaForm(Action thaoTac)
+        {
+            bool dangMo = this.Enabled;
+            this.Enabled = false;
+            this.UseWaitCursor = true;
+            try { thaoTac(); }
+            finally
+            {
+                this.UseWaitCursor = false;
+                this.Enabled = dangMo;
+            }
+        }
+
         #region constructor
         public frmSystemConfiguration()
         {
@@ -195,6 +223,7 @@ namespace STM_AnNinh
                 return;
             }
 
+            DungCameraTruocKhiSua();
             int n = MainForm.configs.cameras.Count + 1;
             MainForm.configs.cameras.Add(TaoCameraTrong(n - 1));
             MainForm.configs.SaveCameraConfigFile();
@@ -217,6 +246,8 @@ namespace STM_AnNinh
             if (MessageBox.Show(noiDung, "Xác nhận xóa camera", MessageBoxButtons.YesNo,
                     MessageBoxIcon.Warning, MessageBoxDefaultButton.Button2) != DialogResult.Yes)
                 return;
+
+            DungCameraTruocKhiSua();
 
             // các dữ liệu khác tham chiếu camera theo số thứ tự phải được cập nhật trước khi xóa
             // (kể cả camera cuối: có thể đang là cam toàn cảnh / cam mở cửa của ai đó)
@@ -335,20 +366,31 @@ namespace STM_AnNinh
             try
             {
                 Configuration.logger.Information("Mở thiết lập Camera " + (index + 1));
+                // sửa trên bản sao: camera đang chạy không bị ngắt khi mở cửa sổ, và Cancel không ảnh hưởng gì
+                Camera banSao = CameraRepository.TaoBanSao(MainForm.configs.cameras[index]);
                 CameraForm form = new CameraForm();
-                form.Camera = MainForm.configs.cameras[index];
+                form.Camera = banSao;
                 form.EnableEditCameraName = false;
                 // set callback for camera name checking
                 form.CheckCameraFunction = new CheckCameraHandler(CheckCamera);
 
                 // show dialogs
-                if (form.ShowDialog(this) == DialogResult.OK)
+                if (form.ShowDialog(this) != DialogResult.OK)
+                    return;
+
+                Action luu = delegate
                 {
+                    CameraRepository.ChepCauHinh(banSao, MainForm.configs.cameras[index]);
                     MainForm.configs.SaveCameraConfigFile();
-                    cameraRows[index].Info.Text = GetCameraInfo(MainForm.configs.cameras[index]);
-                }
-                // nạp lại từ DB (hủy các chỉnh sửa chưa lưu)
-                MainForm.configs.LoadCameraConfigFile();
+                    // nạp lại từ DB để bộ nhớ khớp với dữ liệu đã lưu
+                    MainForm.configs.LoadCameraConfigFile();
+                };
+
+                if (SuaMotCamera != null)
+                    ChayKhiKhoaForm(delegate { SuaMotCamera(index, luu); });
+                else
+                    luu();
+                cameraRows[index].Info.Text = GetCameraInfo(MainForm.configs.cameras[index]);
             }
             catch (Exception ex)
             {
@@ -361,6 +403,7 @@ namespace STM_AnNinh
         {
             if (index < 0 || index >= MainForm.configs.cameras.Count)
                 return;
+            DungCameraTruocKhiSua();
             frmImageSetting frm = new frmImageSetting();
             frm.Text = "Camera " + (index + 1);
             frm.CurrentCamera = MainForm.configs.cameras[index];
@@ -457,6 +500,9 @@ namespace STM_AnNinh
         #region save camera setting
         private void btnSaveLane_Click(object sender, EventArgs e)
         {
+            // phải ngắt trước khi đổi Enable: StopCamera dựa vào Enable để biết camera nào đang chạy
+            DungCameraTruocKhiSua();
+
             MainForm.configs.ioDevices[0].Enable = chkIODevice1.Checked;
             MainForm.configs.ioDevices[1].Enable = chkIODevice2.Checked;
             MainForm.configs.ioDevices[2].Enable = chkIODevice3.Checked;
@@ -543,6 +589,7 @@ namespace STM_AnNinh
 
                 if (frm.ShowDialog() == DialogResult.OK)
                 {
+                    DungCameraTruocKhiSua();
                     MainForm.configs.ioDevices[index].Name = frm.IODeviceName;
                     MainForm.configs.ioDevices[index].DeviceID = frm.DeviceID;
                     MainForm.configs.ioDevices[index].DeviceType = frm.IODeviceType;
@@ -640,6 +687,8 @@ namespace STM_AnNinh
         {
             try
             {
+                DungCameraTruocKhiSua();
+
                 if (MainForm.configs.ioDevices[index].DeviceType == 2)
                 {
                     int comPortID = 1;

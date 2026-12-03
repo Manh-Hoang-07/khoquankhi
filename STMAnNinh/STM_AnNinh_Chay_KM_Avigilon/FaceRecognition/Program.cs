@@ -8,6 +8,33 @@ namespace STM_AnNinh
 {
     static class Program
     {
+        private static EventWaitHandle suKienDangThoat;    // giữ đến khi tiến trình kết thúc
+
+        private static string TenSuKienDangThoat
+        {
+            get { return Application.ProductName + "_DangThoat"; }
+        }
+
+        /// <summary>Gọi khi phần mềm bắt đầu thoát: cửa sổ đã ẩn nhưng tiến trình còn ngắt camera thêm một lúc,
+        /// bản mở ngay sau đó phải chờ thay vì coi là phần mềm đang chạy.</summary>
+        public static void BaoDangThoat()
+        {
+            if (suKienDangThoat == null)
+                suKienDangThoat = new EventWaitHandle(true, EventResetMode.ManualReset, TenSuKienDangThoat);
+        }
+
+        // true nếu phiên đang chạy đang thoát và đã nhường lại mutex trong thời gian chờ
+        private static bool ChoPhienCuThoat(Mutex mutex)
+        {
+            EventWaitHandle dangThoat;
+            if (!EventWaitHandle.TryOpenExisting(TenSuKienDangThoat, out dangThoat))
+                return false;
+            dangThoat.Dispose();
+
+            try { return mutex.WaitOne(30000); }
+            catch (AbandonedMutexException) { return true; }    // phiên cũ kết thúc mà không trả mutex
+        }
+
         /// <summary>
         /// The main entry point for the application.
         /// </summary>
@@ -31,6 +58,9 @@ namespace STM_AnNinh
                 bool ownmutex;
                 using (Mutex mutex = new Mutex(true, Application.ProductName, out ownmutex))
                 {
+                    if (!ownmutex)
+                        ownmutex = ChoPhienCuThoat(mutex);
+
                     if (ownmutex)
                     {
                         // kiểm tra chương trình chạy với quyền quản trị hệ thống

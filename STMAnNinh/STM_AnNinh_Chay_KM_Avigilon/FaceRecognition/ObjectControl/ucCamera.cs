@@ -126,7 +126,7 @@ namespace STM_AnNinh
 
             // saveESTimer timer
             saveESTimer.AutoReset = true;
-            saveESTimer.Interval = 10; //mili second
+            saveESTimer.Interval = 30; //mili second
             saveESTimer.Elapsed += new System.Timers.ElapsedEventHandler(SaveESTimer_Tick);
             GC.KeepAlive(saveESTimer);
         }
@@ -1590,22 +1590,17 @@ namespace STM_AnNinh
         private void SaveBSDatabaseWorker_DoWork(object sender, DoWorkEventArgs e)
         {
             BackgroundWorker worker = sender as BackgroundWorker;
-            if (!worker.CancellationPending)
+            // xử lý hết hàng đợi trong một lượt, dừng giữa chừng nếu camera đang tắt
+            ObjectBS_ElasticSearch objectLuuES = null;
+            while (!worker.CancellationPending && !prepareToStop && hangDoiLuuES.TryDequeue(out objectLuuES))
             {
-                if (hangDoiLuuES.Count > 0)
+                try
                 {
-                    try
-                    {
-                        ObjectBS_ElasticSearch objectLuuES = null;
-                        if (hangDoiLuuES.TryDequeue(out objectLuuES))
-                        {
-                            XuLyThongTinBS(objectLuuES);
-                        }
-                    }
-                    catch (Exception ex)
-                    {
-                        LogError("CAM: " + currentCamera.ID + "-" + currentCamera.Name + ", SaveBSDatabaseWorker: " + ex.ToString());
-                    }
+                    XuLyThongTinBS(objectLuuES);
+                }
+                catch (Exception ex)
+                {
+                    LogError("CAM: " + currentCamera.ID + "-" + currentCamera.Name + ", SaveBSDatabaseWorker: " + ex.ToString());
                 }
             }
         }

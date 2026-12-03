@@ -394,6 +394,22 @@ namespace STM_AnNinh
         }
         #endregion
 
+        #region bản sao cấu hình
+        /// <summary>Tạo camera mới (chưa kết nối) mang cấu hình của camera nguồn, để sửa mà không đụng camera đang chạy.</summary>
+        public static Camera TaoBanSao(Camera nguon)
+        {
+            var banSao = new Camera();
+            ChepCauHinh(nguon, banSao);
+            return banSao;
+        }
+
+        /// <summary>Chép các thuộc tính được lưu trong DB (CameraMap) từ nguon sang dich.</summary>
+        public static void ChepCauHinh(Camera nguon, Camera dich)
+        {
+            ApplyValues(dich, CameraMap, ReadValues(nguon, CameraMap));
+        }
+        #endregion
+
         #region chuyển đổi giá trị
         private static Dictionary<string, string> ReadValues(object obj, string[][] map)
         {

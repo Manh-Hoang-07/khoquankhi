@@ -72,6 +72,7 @@ namespace STM_AnNinh
                 Console.WriteLine(ex);
             }
             InitializeComponent();
+            BatChongNhay();
             KhoiTaoEventForm();
 
 
@@ -122,103 +123,74 @@ namespace STM_AnNinh
         private IconButton currentBtn;
         private Panel leftBoderBtn;
         private Form currentChildForm;
+        private const int MenuRong = 230;
+        private const int MenuHep = 60;
+        private const int WM_SETREDRAW = 0x000B;
+
+        [DllImport("user32.dll")]
+        [return: MarshalAs(UnmanagedType.Bool)]
+        private static extern bool IsWindowVisible(IntPtr hWnd);
+
+        // tạo sẵn một lần, không tạo Font mới mỗi lần ẩn/hiện menu
+        private readonly Font fontMenuHep = new Font("Arial", 9, FontStyle.Bold);
+        private readonly Font fontTieuDeRong = new Font("Arial", 24, FontStyle.Bold);
+        private readonly Font fontNguoiDungRong = new Font("Arial", 12, FontStyle.Bold);
+
         private void CollapseMenu()
         {
-            if (panelMenu.Width == 230)
+            // không vẽ trong lúc đang đổi để các khối chuyển cùng một lúc
+            // (chỉ khi cửa sổ đã hiện: bật lại WM_SETREDRAW trên cửa sổ chưa hiện sẽ làm nó hiện sớm)
+            bool khoaVe = this.IsHandleCreated && IsWindowVisible(this.Handle);
+            if (khoaVe) SendMessage(this.Handle, WM_SETREDRAW, 0, 0);
+
+            Control[] cacKhung = { this, panelMenu, panelSubMenuHeThong, panelSubMenuDuLieu, panelSubMenuTroGiup };
+            foreach (Control khung in cacKhung) khung.SuspendLayout();
+            try
             {
-                panelMenu.Width = 60;
-                tableLayoutPanelTong.Left = tableLayoutPanelTong.Left - 230 + 60;
+                bool thuGon = panelMenu.Width == MenuRong;
+                int doLech = (thuGon ? MenuHep : MenuRong) - panelMenu.Width;
 
-                //btnMenu.Left = btnMenu.Left - 230 + 60;
-                //lblVach.Left = lblVach.Left - 230 + 60;
-                //iconCurrentChildForm.Left = iconCurrentChildForm.Left - 230 + 60;
-                //labelTitleChildForm.Left = labelTitleChildForm.Left - 230 + 60;
-                statusStrip1.Left = statusStrip1.Left - 230 + 60;
-                statusStrip1.Width = statusStrip1.Width + 230 - 60;
+                panelMenu.Width += doLech;
+                // statusStrip1 neo theo form nên phải tự dời; tableLayoutPanelTong dock Fill nên tự co giãn
+                statusStrip1.SetBounds(statusStrip1.Left + doLech, statusStrip1.Top, statusStrip1.Width - doLech, statusStrip1.Height);
 
-                tableLayoutPanelTong.Width = tableLayoutPanelTong.Width + 230 - 60;
+                labelWelcome.Font = thuGon ? fontMenuHep : fontTieuDeRong;
+                lblUserName.Font = thuGon ? fontMenuHep : fontNguoiDungRong;
 
-                labelWelcome.Font = new Font("Arial", 9, FontStyle.Bold);
-                lblUserName.Font = new Font("Arial", 9, FontStyle.Bold);
-                foreach (Button menuButton in panelMenu.Controls.OfType<Button>())
+                DatNutMenu(panelMenu, thuGon, 10);
+                DatNutMenu(panelSubMenuHeThong, thuGon, 15);
+                DatNutMenu(panelSubMenuDuLieu, thuGon, 15);
+                DatNutMenu(panelSubMenuTroGiup, thuGon, 15);
+            }
+            finally
+            {
+                for (int i = cacKhung.Length - 1; i >= 0; i--) cacKhung[i].ResumeLayout(true);
+                if (khoaVe)
                 {
-                    menuButton.Text = "";
-                    menuButton.ImageAlign = ContentAlignment.MiddleCenter;
-                    menuButton.Padding = new Padding(0);
-                }
-
-
-                foreach (Button menuButton in panelSubMenuHeThong.Controls.OfType<Button>())
-                {
-                    menuButton.Text = "";
-                    menuButton.ImageAlign = ContentAlignment.MiddleCenter;
-                    menuButton.Padding = new Padding(0);
-                }
-
-                foreach (Button menuButton in panelSubMenuDuLieu.Controls.OfType<Button>())
-                {
-                    menuButton.Text = "";
-                    menuButton.ImageAlign = ContentAlignment.MiddleCenter;
-                    menuButton.Padding = new Padding(0);
-                }
-
-                foreach (Button menuButton in panelSubMenuTroGiup.Controls.OfType<Button>())
-                {
-                    menuButton.Text = "";
-                    menuButton.ImageAlign = ContentAlignment.MiddleCenter;
-                    menuButton.Padding = new Padding(0);
+                    SendMessage(this.Handle, WM_SETREDRAW, 1, 0);
+                    this.Refresh();
                 }
             }
-            else
+        }
+
+        private static void DatNutMenu(Panel khung, bool thuGon, int leTrai)
+        {
+            foreach (Button nut in khung.Controls.OfType<Button>())
             {
-                panelMenu.Width = 230;
-                tableLayoutPanelTong.Left = tableLayoutPanelTong.Left + 230 - 60;
-
-                //btnMenu.Left = btnMenu.Left + 230 - 60;
-                //lblVach.Left = lblVach.Left + 230 - 60;
-                //iconCurrentChildForm.Left = iconCurrentChildForm.Left + 230 - 60;
-                //labelTitleChildForm.Left = labelTitleChildForm.Left + 230 - 60;
-                statusStrip1.Left = statusStrip1.Left + 230 - 60;
-
-
-                tableLayoutPanelTong.Width = tableLayoutPanelTong.Width - 230 + 60;
-
-                statusStrip1.Width = statusStrip1.Width - 230 + 60;
-
-                labelWelcome.Font = new Font("Arial", 24, FontStyle.Bold);
-                lblUserName.Font = new Font("Arial", 12, FontStyle.Bold);
-
-
-                foreach (Button menuButton in panelMenu.Controls.OfType<Button>())
-                {
-                    menuButton.Text = "   " + menuButton.Tag.ToString();
-                    menuButton.ImageAlign = ContentAlignment.MiddleLeft;
-                    menuButton.Padding = new Padding(10, 0, 0, 0);
-                }
-
-                foreach (Button menuButton in panelSubMenuHeThong.Controls.OfType<Button>())
-                {
-                    menuButton.Text = "   " + menuButton.Tag.ToString();
-                    menuButton.ImageAlign = ContentAlignment.MiddleLeft;
-                    menuButton.Padding = new Padding(15, 0, 0, 0);
-                }
-
-                foreach (Button menuButton in panelSubMenuDuLieu.Controls.OfType<Button>())
-                {
-                    menuButton.Text = "   " + menuButton.Tag.ToString();
-                    menuButton.ImageAlign = ContentAlignment.MiddleLeft;
-                    menuButton.Padding = new Padding(15, 0, 0, 0);
-
-                }
-
-                foreach (Button menuButton in panelSubMenuTroGiup.Controls.OfType<Button>())
-                {
-                    menuButton.Text = "   " + menuButton.Tag.ToString();
-                    menuButton.ImageAlign = ContentAlignment.MiddleLeft;
-                    menuButton.Padding = new Padding(15, 0, 0, 0);
-
-                }
+                nut.Text = thuGon ? "" : "   " + nut.Tag.ToString();
+                nut.ImageAlign = thuGon ? ContentAlignment.MiddleCenter : ContentAlignment.MiddleLeft;
+                nut.Padding = thuGon ? new Padding(0) : new Padding(leTrai, 0, 0, 0);
             }
+        }
+
+        // bật DoubleBuffered (thuộc tính protected) cho các bảng/khung để bớt chớp nền khi co giãn
+        private void BatChongNhay()
+        {
+            System.Reflection.PropertyInfo thuocTinh = typeof(Control).GetProperty("DoubleBuffered",
+                System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic);
+            Control[] cacKhung = { panelMenu, tableLayoutPanelTong, tableLayoutPanelDanhSach, tableLayoutPanel1, panel6, panel7, tableLLayoutPanelCam };
+            foreach (Control khung in cacKhung)
+                thuocTinh.SetValue(khung, true, null);
         }
 
         private void OpenChildForm(Form childForm)
@@ -1046,43 +1018,8 @@ namespace STM_AnNinh
                 {
                     if (configs.cameras[i].Enable && index < maxCamera)
                     {
-                        ucCameras[i].APIIndex = index;
-
-                        if (index == 0)
-                            panelCam1.Controls.Add(ucCameras[i]);
-                        else if (index == 1)
-                            panelCam2.Controls.Add(ucCameras[i]);
-                        else if (index == 2)
-                            panelCam3.Controls.Add(ucCameras[i]);
-                        else if (index == 3)
-                            panelCam4.Controls.Add(ucCameras[i]);
-                        else if (index == 4)
-                            panelCam5.Controls.Add(ucCameras[i]);
-                        else if (index == 5)
-                            panelCam6.Controls.Add(ucCameras[i]);
-                        else if (index == 6)
-                            panelCam7.Controls.Add(ucCameras[i]);
-                        else if (index == 7)
-                            panelCam8.Controls.Add(ucCameras[i]);
-                        else if (index == 8)
-                            panelCam9.Controls.Add(ucCameras[i]);
-                        else if (index == 9)
-                            panelCam10.Controls.Add(ucCameras[i]);
+                        ChayCameraTaiKhung(i, index, KhungCamera()[index]);
                         index++;
-
-                        ucCameras[i].Dock = DockStyle.Fill;
-                        ucCameras[i].NhanDangKMCompleteEvent += MainForm_NhanDangKMCompleteEvent;
-                        ucCameras[i].NhanDangBSCompleteEvent += MainForm_NhanDangBSCompleteEvent;
-                        ucCameras[i].NhanDangDamDongCompleteEvent += MainForm_NhanDangDDCompleteEvent;
-                        ucCameras[i].NhanDangVungCamCompleteEvent += MainForm_NhanDangVCCompleteEvent;
-                        ucCameras[i].NhanDangKhoiChayCompleteEvent += MainForm_NhanDangKhoiChayCompleteEvent;
-                        ucCameras[i].NhanDangKhauTrangKinhCompleteEvent += MainForm_NhanDangKhauTrangKinhCompleteEvent;
-                        ucCameras[i].NhanDangNgaCompleteEvent += MainForm_NhanDangNgaCompleteEvent;
-                        ucCameras[i].NhanDangRoiDiCompleteEvent += MainForm_NhanDangRoiDiCompleteEvent;
-                        ucCameras[i].indexCamera = i;
-                        ucCameras[i].CurrentCamera = configs.cameras[i];
-                        ucCameras[i].Start();
-                        ucCameras[i].StartAnalyze();
                     }
 
                     // start io device
@@ -1162,6 +1099,78 @@ namespace STM_AnNinh
                 Task.Run(() => HienThiCanhBaoLenGiaoDien(kqDamDong, "vungcam.wav"));
             }
         }
+        private Control[] KhungCamera()
+        {
+            return new Control[] { panelCam1, panelCam2, panelCam3, panelCam4, panelCam5,
+                                   panelCam6, panelCam7, panelCam8, panelCam9, panelCam10 };
+        }
+
+        // gắn ucCameras[i] vào khung trên giao diện rồi chạy camera i
+        private void ChayCameraTaiKhung(int i, int viTri, Control khung)
+        {
+            ucCameras[i].APIIndex = viTri;
+            khung.Controls.Add(ucCameras[i]);
+            ucCameras[i].Dock = DockStyle.Fill;
+            ucCameras[i].NhanDangKMCompleteEvent += MainForm_NhanDangKMCompleteEvent;
+            ucCameras[i].NhanDangBSCompleteEvent += MainForm_NhanDangBSCompleteEvent;
+            ucCameras[i].NhanDangDamDongCompleteEvent += MainForm_NhanDangDDCompleteEvent;
+            ucCameras[i].NhanDangVungCamCompleteEvent += MainForm_NhanDangVCCompleteEvent;
+            ucCameras[i].NhanDangKhoiChayCompleteEvent += MainForm_NhanDangKhoiChayCompleteEvent;
+            ucCameras[i].NhanDangKhauTrangKinhCompleteEvent += MainForm_NhanDangKhauTrangKinhCompleteEvent;
+            ucCameras[i].NhanDangNgaCompleteEvent += MainForm_NhanDangNgaCompleteEvent;
+            ucCameras[i].NhanDangRoiDiCompleteEvent += MainForm_NhanDangRoiDiCompleteEvent;
+            ucCameras[i].indexCamera = i;
+            ucCameras[i].CurrentCamera = configs.cameras[i];
+            ucCameras[i].Start();
+            ucCameras[i].StartAnalyze();
+        }
+
+        private void HuySuKienCamera(ucCamera uc)
+        {
+            uc.NhanDangKMCompleteEvent -= MainForm_NhanDangKMCompleteEvent;
+            uc.NhanDangBSCompleteEvent -= MainForm_NhanDangBSCompleteEvent;
+            uc.NhanDangKhoiChayCompleteEvent -= MainForm_NhanDangKhoiChayCompleteEvent;
+            uc.NhanDangDamDongCompleteEvent -= MainForm_NhanDangDDCompleteEvent;
+            uc.NhanDangVungCamCompleteEvent -= MainForm_NhanDangVCCompleteEvent;
+            uc.NhanDangKhauTrangKinhCompleteEvent -= MainForm_NhanDangKhauTrangKinhCompleteEvent;
+            uc.NhanDangNgaCompleteEvent -= MainForm_NhanDangNgaCompleteEvent;
+            uc.NhanDangRoiDiCompleteEvent -= MainForm_NhanDangRoiDiCompleteEvent;
+        }
+
+        // Chỉ ngắt camera i, chạy thao tác lưu cấu hình rồi chạy lại camera đó; các camera khác không bị gián đoạn.
+        // Camera đang không chạy (tắt, hoặc đã ngắt toàn bộ) thì chỉ lưu
+        private void SuaMotCamera(int i, Action luu)
+        {
+            ucCamera cu = i >= 0 && i < ucCameras.Length ? ucCameras[i] : null;
+            Control khung = cu == null ? null : cu.Parent;
+            if (khung == null || cu.CurrentCamera == null)
+            {
+                luu();
+                return;
+            }
+
+            int viTri = Array.IndexOf(KhungCamera(), khung);
+            var dongHo = System.Diagnostics.Stopwatch.StartNew();
+            HuySuKienCamera(cu);
+            cu.StopAnalyze();
+            cu.SignalToStop();
+            cu.Stop();
+            khung.Controls.Remove(cu);
+            Configuration.logger.Information("Ngắt camera " + (i + 1) + ": " + dongHo.ElapsedMilliseconds + " ms");
+
+            try
+            {
+                luu();
+            }
+            finally
+            {
+                dongHo.Restart();
+                ucCameras[i] = new ucCamera();
+                ChayCameraTaiKhung(i, viTri, khung);
+                Configuration.logger.Information("Chạy lại camera " + (i + 1) + ": " + dongHo.ElapsedMilliseconds + " ms");
+            }
+        }
+
         // stop lane
         private void StopCamera()
         {
@@ -1176,15 +1185,7 @@ namespace STM_AnNinh
                 {
                     if (configs.cameras[i].Enable && index < maxCamera)
                     {
-                        ucCameras[i].NhanDangKMCompleteEvent -= MainForm_NhanDangKMCompleteEvent;
-                        ucCameras[i].NhanDangBSCompleteEvent -= MainForm_NhanDangBSCompleteEvent;
-                        ucCameras[i].NhanDangKhoiChayCompleteEvent -= MainForm_NhanDangKhoiChayCompleteEvent;
-                        ucCameras[i].NhanDangDamDongCompleteEvent -= MainForm_NhanDangDDCompleteEvent;
-                        ucCameras[i].NhanDangVungCamCompleteEvent -= MainForm_NhanDangVCCompleteEvent;
-                        ucCameras[i].NhanDangKhauTrangKinhCompleteEvent -= MainForm_NhanDangKhauTrangKinhCompleteEvent;
-                        ucCameras[i].NhanDangNgaCompleteEvent -= MainForm_NhanDangNgaCompleteEvent;
-                        ucCameras[i].NhanDangRoiDiCompleteEvent -= MainForm_NhanDangRoiDiCompleteEvent;
-
+                        HuySuKienCamera(ucCameras[i]);
                         ucCameras[i].StopAnalyze();
                     }
 
@@ -1196,7 +1197,9 @@ namespace STM_AnNinh
                 {
                     if (configs.cameras[i].Enable && index < maxCamera)
                     {
+                        var dongHo = System.Diagnostics.Stopwatch.StartNew();
                         ucCameras[i].SignalToStop();
+                        Configuration.logger.Information("Gửi tín hiệu dừng camera " + (i + 1) + ": " + dongHo.ElapsedMilliseconds + " ms");
                     }
                 }
 
@@ -1204,7 +1207,9 @@ namespace STM_AnNinh
                 {
                     if (configs.cameras[i].Enable && index < maxCamera)
                     {
+                        var dongHo = System.Diagnostics.Stopwatch.StartNew();
                         ucCameras[i].Stop();
+                        Configuration.logger.Information("Ngắt camera " + (i + 1) + ": " + dongHo.ElapsedMilliseconds + " ms");
                     }
                 }
 
@@ -1302,6 +1307,34 @@ namespace STM_AnNinh
 
         #endregion
 
+        #region gỡ thẻ cảnh báo
+        // Gỡ thẻ khỏi danh sách và giải phóng luôn: chỉ Remove thì ảnh và handle Windows của thẻ cũ
+        // tích lại, phần mềm chạy càng lâu càng chậm. Chỉ gọi trên luồng giao diện.
+        private static void GoTheCanhBao(Control the)
+        {
+            if (the == null)
+                return;
+            if (the.Parent != null)
+                the.Parent.Controls.Remove(the);
+            GiaiPhongAnh(the);
+            the.Dispose();
+        }
+
+        // Dispose control không tự giải phóng PictureBox.Image. Ảnh trên thẻ được nạp riêng từ file nên giải phóng được
+        private static void GiaiPhongAnh(Control control)
+        {
+            PictureBox pic = control as PictureBox;
+            if (pic != null && pic.Image != null)
+            {
+                Image anh = pic.Image;
+                pic.Image = null;
+                anh.Dispose();
+            }
+            foreach (Control con in control.Controls)
+                GiaiPhongAnh(con);
+        }
+        #endregion
+
         #region HienThiKMLenGiaoDien
         // Sử dụng cho nhân dạng khuôn mặt
         DateTime lastTimeThemMoiNguoiLa = DateTime.UtcNow;
@@ -1337,8 +1370,8 @@ namespace STM_AnNinh
                                             if (controlKM.Width >= 150)
                                             {
                                                 //Console.WriteLine(controlKM.Width.ToString());
-                                                ucFaceTCB ucKhuonMatCanhBao = (ucFaceTCB)controlKM;//ucKhuonMatCanhBao.ObjectKM.IndexCam == ketQuaKhuonMat.IndexCam && // && ucKhuonMatCanhBao.ObjectKM.EventDateTime.AddSeconds(configs.tgGomNhom) >= ketQuaKhuonMat.EventDateTime
-                                                if (ucKhuonMatCanhBao.ObjectKM.IdDoiTuong == ketQuaKhuonMat.IdDoiTuong)
+                                                ucFaceTCB ucKhuonMatCanhBao = controlKM as ucFaceTCB; //ucKhuonMatCanhBao.ObjectKM.IndexCam == ketQuaKhuonMat.IndexCam && // && ucKhuonMatCanhBao.ObjectKM.EventDateTime.AddSeconds(configs.tgGomNhom) >= ketQuaKhuonMat.EventDateTime
+                                                if (ucKhuonMatCanhBao != null && ucKhuonMatCanhBao.ObjectKM.IdDoiTuong == ketQuaKhuonMat.IdDoiTuong)
                                                 {
                                                     //update mauid vao sql
                                                     if (!ucKhuonMatCanhBao.isDaLuuUIDLanDau)
@@ -1362,9 +1395,9 @@ namespace STM_AnNinh
                                         }
                                         else
                                         {
-                                            ucFaceTCB_CXD ucKmCanhBao = (ucFaceTCB_CXD)controlKM;
+                                            ucFaceTCB_CXD ucKmCanhBao = controlKM as ucFaceTCB_CXD;
 
-                                            if (ucKmCanhBao.ObjectKM.IndexCam == ketQuaKhuonMat.IndexCam &&
+                                            if (ucKmCanhBao != null && ucKmCanhBao.ObjectKM.IndexCam == ketQuaKhuonMat.IndexCam &&
                                                 ucKmCanhBao.ObjectKM.IdDoiTuong == ketQuaKhuonMat.IdDoiTuong &&
                                                 ucKmCanhBao.ObjectKM.EventDateTime.AddSeconds(configs.tgGomNhom) >= ketQuaKhuonMat.EventDateTime)
                                             {
@@ -1466,7 +1499,7 @@ namespace STM_AnNinh
 
                                         if (flpDSTrungKhop.Controls.Count >= configs.soKMCanhBaoHienThi + 1)
                                         {
-                                            flpDSTrungKhop.Controls.RemoveAt(flpDSTrungKhop.Controls.Count - 1);
+                                            GoTheCanhBao(flpDSTrungKhop.Controls[flpDSTrungKhop.Controls.Count - 1]);
                                         }
                                     }
                                     else
@@ -1482,7 +1515,7 @@ namespace STM_AnNinh
 
                                         if (flpDSTrungKhop.Controls.Count >= configs.soKMCanhBaoHienThi + 1)
                                         {
-                                            flpDSTrungKhop.Controls.RemoveAt(flpDSTrungKhop.Controls.Count - 1);
+                                            GoTheCanhBao(flpDSTrungKhop.Controls[flpDSTrungKhop.Controls.Count - 1]);
                                         }
                                     }
 
@@ -1512,7 +1545,7 @@ namespace STM_AnNinh
 
                                             if (flpDSKhuonMat.Controls.Count >= configs.soKMXuLyHienThi + 1)
                                             {
-                                                flpDSKhuonMat.Controls.RemoveAt(flpDSKhuonMat.Controls.Count - 1);
+                                                GoTheCanhBao(flpDSKhuonMat.Controls[flpDSKhuonMat.Controls.Count - 1]);
                                             }
                                         });
                                     }
@@ -1719,7 +1752,7 @@ namespace STM_AnNinh
 
                         if (flpDSDamDongVungCam.Controls.Count >= configs.soKMXuLyHienThi)
                         {
-                            flpDSDamDongVungCam.Controls.RemoveAt(flpDSDamDongVungCam.Controls.Count - 1);
+                            GoTheCanhBao(flpDSDamDongVungCam.Controls[flpDSDamDongVungCam.Controls.Count - 1]);
                         }
                         if (configs.thoiGianHienCanhBaoPopup > 0 && configs.phatAmThanh) /*Phát âm thanh cảnh báo*/
                         {
@@ -1856,7 +1889,7 @@ namespace STM_AnNinh
                                     //
                                     if (flpDSTrungKhop.Controls.Count >= configs.soKMCanhBaoHienThi)
                                     {
-                                        flpDSTrungKhop.Controls.RemoveAt(flpDSTrungKhop.Controls.Count - 1);
+                                        GoTheCanhBao(flpDSTrungKhop.Controls[flpDSTrungKhop.Controls.Count - 1]);
                                     }
                                 });
                                 GuiMQTTEventBS(kqBienSo);
@@ -1874,7 +1907,7 @@ namespace STM_AnNinh
 
                                     if (flpDSBienSo.Controls.Count >= configs.soKMXuLyHienThi)
                                     {
-                                        flpDSBienSo.Controls.RemoveAt(flpDSBienSo.Controls.Count - 1);
+                                        GoTheCanhBao(flpDSBienSo.Controls[flpDSBienSo.Controls.Count - 1]);
                                     }
                                 });
                                 GuiMQTTEventBS(kqBienSo);
@@ -2200,6 +2233,14 @@ namespace STM_AnNinh
             {
                 StaticPool.prepareToRestartOrShutdown = true;
 
+                // đóng thật (e != null): ẩn cửa sổ ngay, việc ngắt camera chạy tiếp phía sau.
+                // timerStatus gọi hàm này với e = null mà không đóng form nên không được ẩn
+                if (e != null)
+                {
+                    Program.BaoDangThoat();
+                    this.Hide();
+                }
+
                 if (!StaticPool.isRestartAppByError)
                 {
                     //if (isKhoiDongLaiMayLuc0Gio || MessageBox.Show(StaticPool.language == "vi-VN" ? "Bạn có thực sự muốn đóng chương trình ?" : "Do you want to exit ?", StaticPool.language == "vi-VN" ? "Thông báo" : "Confirm", MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.Yes)
@@ -2301,15 +2342,42 @@ namespace STM_AnNinh
         #region system configuration
         private void miConfiguration_Click(object sender, EventArgs e)
         {
+            MoThietLapHeThong();
+        }
+
+        // Camera vẫn chạy khi mở form cấu hình; form chỉ yêu cầu ngắt khi người dùng bắt đầu chỉnh sửa,
+        // và chỉ khi đã ngắt thì mới khởi động lại sau khi đóng form
+        private void MoThietLapHeThong()
+        {
+            bool daDungCamera = false;
             StopMqttClient();
-            //StopCamera();
 
-            frmSystemConfiguration frm = new frmSystemConfiguration();
-            frm.ShowDialog();
-
-            //StartCamera();
-            StartMqttClient();
-
+            try
+            {
+                using (frmSystemConfiguration frm = new frmSystemConfiguration())
+                {
+                    frm.YeuCauDungCamera = delegate
+                    {
+                        if (daDungCamera) return;
+                        daDungCamera = true;
+                        StopCamera();
+                    };
+                    frm.SuaMotCamera = SuaMotCamera;
+                    frm.ShowDialog(this);
+                }
+            }
+            catch (Exception ex)
+            {
+                // lỗi khi mở form cấu hình: ghi log và báo để không bị "bấm không thấy gì"
+                Configuration.logger.Error("Mở form cấu hình hệ thống lỗi: " + ex.ToString());
+                MessageBox.Show("Không mở được form cấu hình hệ thống:\r\n" + ex.ToString(), "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+            finally
+            {
+                if (daDungCamera)
+                    StartCamera();
+                StartMqttClient();
+            }
         }
         #endregion
 
@@ -2527,16 +2595,39 @@ namespace STM_AnNinh
         {
             try
             {
-                if (File.Exists(Application.StartupPath + "\\BaoCao\\STM_AnNinh.exe"))
+                string khaiThac = TimPhanMemKhaiThac();
+                if (khaiThac == null)
                 {
-                    System.Diagnostics.Process.Start(Application.StartupPath + "\\BaoCao\\STM_AnNinh.exe");
+                    MessageBox.Show("Máy này chưa cài phần mềm Khai Thác (CMS-AIS Khai Thac).", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                    return;
                 }
+                // Khai Thác đọc một số file theo thư mục làm việc nên phải đặt WorkingDirectory
+                System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo(khaiThac) { WorkingDirectory = Path.GetDirectoryName(khaiThac) });
             }
             catch (Exception ex)
             {
                 Configuration.logger.Error(ex.ToString());
-                MessageBox.Show(ex.ToString());
+                MessageBox.Show(ex.Message);
             }
+        }
+
+        private static string TimPhanMemKhaiThac()
+        {
+            const string tenFile = "CMS-AIS_Client.exe";
+            // thư mục cài mà bộ cài Khai Thác ghi vào registry (AppId trong CMS-AIS_Client.iss)
+            const string khoaGoCai = @"SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\{B3A94D72-8E15-4F6A-A0C9-71D2E5B83F40}_is1";
+            List<string> thuMuc = new List<string>();
+            using (var hklm = Microsoft.Win32.RegistryKey.OpenBaseKey(Microsoft.Win32.RegistryHive.LocalMachine, Microsoft.Win32.RegistryView.Registry64))
+            using (var khoa = hklm.OpenSubKey(khoaGoCai))
+            {
+                string noiCai = khoa == null ? null : khoa.GetValue("InstallLocation") as string;
+                if (!string.IsNullOrEmpty(noiCai))
+                    thuMuc.Add(noiCai);
+            }
+            // bản chép tay: đặt trong BaoCao\ hoặc cạnh thư mục của phần mềm này
+            thuMuc.Add(Path.Combine(Application.StartupPath, "BaoCao"));
+            thuMuc.Add(Path.Combine(Application.StartupPath, @"..\CMS-AIS_KhaiThac"));
+            return thuMuc.Select(t => Path.GetFullPath(Path.Combine(t, tenFile))).FirstOrDefault(File.Exists);
         }
         #endregion
 
@@ -2678,11 +2769,11 @@ namespace STM_AnNinh
                             {
                                 foreach (Control controlKM in flpDSTrungKhop.Controls)
                                 {
-                                    ucFaceTCB faceKMControl = (ucFaceTCB)controlKM;
+                                    ucFaceTCB faceKMControl = controlKM as ucFaceTCB; // danh sách còn chứa thẻ biển số
                                     //MessageBox.Show(faceKMControl.MaDuyNhat + "  " + configs.MaDuyNhat_DongCanhBao);
-                                    if (faceKMControl.MaUID == configs.MaDuyNhat_DongCanhBao)
+                                    if (faceKMControl != null && faceKMControl.MaUID == configs.MaDuyNhat_DongCanhBao)
                                     {
-                                        flpDSTrungKhop.Controls.Remove(controlKM);
+                                        GoTheCanhBao(controlKM);
                                         configs.MaDuyNhat_DongCanhBao = "";
                                         configs.IDEvent_DongCanhBao = -1;
                                         break;
@@ -2693,11 +2784,11 @@ namespace STM_AnNinh
                             {
                                 foreach (Control controlKM in flpDSTrungKhop.Controls)
                                 {
-                                    ucFaceTCB faceKMControl = (ucFaceTCB)controlKM;
+                                    ucFaceTCB faceKMControl = controlKM as ucFaceTCB; // danh sách còn chứa thẻ biển số
                                     //MessageBox.Show(faceKMControl.MaDuyNhat + "  " + configs.MaDuyNhat_DongCanhBao);
-                                    if (faceKMControl.ObjectKM.IdEvent == configs.IDEvent_DongCanhBao)
+                                    if (faceKMControl != null && faceKMControl.ObjectKM.IdEvent == configs.IDEvent_DongCanhBao)
                                     {
-                                        flpDSTrungKhop.Controls.Remove(controlKM);
+                                        GoTheCanhBao(controlKM);
                                         configs.MaDuyNhat_DongCanhBao = "";
                                         configs.IDEvent_DongCanhBao = -1;
                                         break;
@@ -2762,7 +2853,6 @@ namespace STM_AnNinh
                         //}
                         #endregion
 
-                        Thread.Sleep(5000);
                         #region load lai thong tin va chay lại phan mem tu dau
                         // start timer for update status
                         timerStatus.Start();
@@ -3140,7 +3230,7 @@ namespace STM_AnNinh
                                 {
                                     if (((ucFaceTCB)control).ObjectKM.IdEvent == MainForm.configs.thongTinObjectKhongHienThi.idEvent)
                                     {
-                                        flpDSTrungKhop.Controls.Remove(control);
+                                        GoTheCanhBao(control);
                                         break;
                                     }
                                 }
@@ -3154,7 +3244,7 @@ namespace STM_AnNinh
                                 {
                                     if (((ucFaceTCB_CXD)control).ObjectKM.IdEvent == MainForm.configs.thongTinObjectKhongHienThi.idEvent)
                                     {
-                                        flpDSKhuonMat.Controls.Remove(control);
+                                        GoTheCanhBao(control);
                                         break;
                                     }
                                 }
@@ -3529,23 +3619,7 @@ namespace STM_AnNinh
         {
             ActivateSubMenuButton(sender, StaticPool.SilverSeaColors.Color_SubMenuActive);
 
-            StopMqttClient();
-            StopCamera();
-
-            try
-            {
-                frmSystemConfiguration frm = new frmSystemConfiguration();
-                frm.ShowDialog(this);
-            }
-            catch (Exception ex)
-            {
-                // lỗi khi mở form cấu hình: ghi log và báo để không bị "bấm không thấy gì"
-                Configuration.logger.Error("Mở form cấu hình hệ thống lỗi: " + ex.ToString());
-                MessageBox.Show("Không mở được form cấu hình hệ thống:\r\n" + ex.ToString(), "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
-            }
-
-            StartCamera();
-            StartMqttClient();
+            MoThietLapHeThong();
         }
         #endregion
 
