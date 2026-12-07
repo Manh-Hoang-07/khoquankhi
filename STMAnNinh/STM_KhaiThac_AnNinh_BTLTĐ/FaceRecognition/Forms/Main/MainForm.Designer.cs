@@ -193,6 +193,7 @@
             this.btnLiveMonitor.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(34)))), ((int)(((byte)(33)))), ((int)(((byte)(74)))));
             this.btnLiveMonitor.FlatAppearance.MouseDownBackColor = System.Drawing.Color.DeepPink;
             this.btnLiveMonitor.FlatAppearance.MouseOverBackColor = System.Drawing.Color.Orange;
+            this.btnLiveMonitor.ForeColor = System.Drawing.Color.White;
             this.btnLiveMonitor.IconChar = FontAwesome.Sharp.IconChar.None;
             this.btnLiveMonitor.IconColor = System.Drawing.Color.Black;
             this.btnLiveMonitor.IconFont = FontAwesome.Sharp.IconFont.Auto;

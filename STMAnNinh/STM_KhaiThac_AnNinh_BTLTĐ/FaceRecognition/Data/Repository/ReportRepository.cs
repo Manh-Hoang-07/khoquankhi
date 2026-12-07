@@ -112,6 +112,12 @@ namespace STM_KhaiThac_AnNinh.Data.Repository
                     sb.Append(" and " + col + " = any(@" + name + ")");
                     p[name] = ((System.Collections.IEnumerable)c.Value).Cast<object>().Select(x => x == null ? null : x.ToString()).ToArray();
                 }
+                else if (c.Op == "=" && c.Value is bool && !(bool)c.Value)
+                {
+                    // Cờ boolean (đã xóa tạm, xác nhận xóa, đối chiếu thành công...) có thể NULL ở dữ liệu cũ
+                    // hoặc khi phần mềm ghi không điền: NULL được tính là false, nếu không "= false" sẽ bỏ sót cả dòng.
+                    sb.Append(" and " + col + " is not true");
+                }
                 else
                 {
                     sb.Append(" and " + col + " " + c.Op + " @" + name);

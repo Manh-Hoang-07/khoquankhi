@@ -12,6 +12,7 @@ using System.Threading.Tasks;
 using System.Windows.Forms;
 using STM_KhaiThac_AnNinh.Controls;
 using STM_KhaiThac_AnNinh.Core;
+using STM_KhaiThac_AnNinh.Data.Repository;
 using STM_KhaiThac_AnNinh.Models;
 using STM_KhaiThac_AnNinh.Models.AI;
 using STM_KhaiThac_AnNinh.Models.Domain;
@@ -154,6 +155,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports
                     timkiemWorker.CancelAsync();
                 listDateTimeTimKiems.Clear();
                 indexChonSapXep = cbxSapXep.SelectedIndex;
+                phienTimKiem++;
 
                 dateFrom_BS = Convert.ToDateTime(dtpDateFrom.Value.ToString("yyyy/MM/dd") + " " + dtpTimeFrom.Value.ToString("HH:mm:ss"));
                 dateTo_BS = Convert.ToDateTime(dtpDateTo.Value.ToString("yyyy/MM/dd") + " " + dtpTimeTo.Value.ToString("HH:mm:ss"));
@@ -515,151 +517,81 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports
             }
         }
 
+        /// <summary>Câu truy vấn theo điều kiện đang chọn trong khoảng [tu, den] (chụp giá trị lúc gọi).</summary>
+        private Func<QueryContainerDescriptor<BienSoLuuES>, QueryContainer> TaoTruyVan(DateTime tu, DateTime den)
+        {
+            string bs = biensotimkiem, bsChu = biensotimkiem_CoKyTuChu, loaiXe = chonLoaiXeTimKiem, loaiOto = chonLoaiXeOto;
+            int[] loaiXeTerm = chonLoaiXeTimKiem_term;
+            string mauBien = chonMauBienTimKiem, mauXe = chonMauXeTimKiem, xoa = xacNhanXoa;
+            string[] mauXeTerm = chonMauXeTimKiem_term;
+            string doiChieu = chonIsDoiChieuThanhCong_BS, dungDinhDang = chonIsDungDinhDang_BS, cam = tencamtimkiem;
+
+            return q => q.Bool(b => b.Must(
+                mu => mu.Wildcard(c => c.Field(p => p.PlateNumber).Value(bs)),
+                mu => mu.MatchPhrasePrefix(m => m.Field(f => f.PlateNumber).Query(bsChu)),
+                mu => mu.Match(m => m.Field(f => f.VehicleType).Query(loaiXe)),
+                mu => mu.Terms(m => m.Field(f => f.VehicleType).Terms(loaiXeTerm)),
+                mu => mu.Match(m => m.Field(f => f.VehicleTypeByAI).Query(loaiOto)),
+                mu => mu.Match(m => m.Field(f => f.MauBien).Query(mauBien)),
+                mu => mu.Match(m => m.Field(f => f.MauXe).Query(mauXe)),
+                mu => mu.Terms(m => m.Field(f => f.MauXe).Terms(mauXeTerm)),
+                mu => mu.Match(m => m.Field(f => f.XacNhanXoa).Query(xoa)),
+                mu => mu.Match(m => m.Field(f => f.IsDoiChieuThanhCong).Query(doiChieu)),
+                mu => mu.Match(m => m.Field(f => f.IsDungDinhDangBS).Query(dungDinhDang)),
+                mu => mu.QueryString(qs => qs.DefaultField(f => f.ViTri).Query(cam).DefaultOperator(Operator.And)),
+                mu => mu.DateRange(r => r.Field(f => f.EventDateTime).GreaterThanOrEquals(tu).LessThanOrEquals(den).TimeZone("+07:00"))
+            ));
+        }
+
         private void timkiemWorker_DoWork(object sender, DoWorkEventArgs e)
         {
             BackgroundWorker worker = sender as BackgroundWorker;
-            if (!worker.CancellationPending)
+            if (worker.CancellationPending) return;
+            try
             {
-                try
+                // Một truy vấn gộp theo ngày cho cả khoảng thời gian (trước đây: 1-2 truy vấn cho mỗi ngày, tuần tự):
+                // mỗi ngày (giờ +07:00) có tổng số biển và số biển đối chiếu giống.
+                DateTime tu = dateFrom_BS, den = dateTo_BS;
+                var ketQua = new List<TongHopTimKiemBienSo>();
+                string[] indices = tu <= den ? PlateEventSearch.ExistingIndices(AppState.configs.clientES, tu, den) : new string[0];
+                if (indices.Length > 0)
                 {
-                    if (listDateTimeTimKiems.Count > 0)
+                    var r = AppState.configs.clientES.Search<BienSoLuuES>(s => s
+                        .Index(Nest.Indices.Index(indices))
+                        .IgnoreUnavailable()
+                        .Size(0)
+                        .Query(TaoTruyVan(tu, den))
+                        .Aggregations(a => a.DateHistogram("ngay", h => h
+                            .Field(f => f.EventDateTime)
+                            .CalendarInterval(DateInterval.Day)
+                            .TimeZone("+07:00")
+                            .Format("yyyy-MM-dd")
+                            .MinimumDocumentCount(1)
+                            .Aggregations(aa => aa.Filter("giong", fl => fl
+                                .Filter(fq => fq.Term(t => t.Field(f => f.IsDoiChieuThanhCong).Value(true))))))));
+                    if (!r.IsValid)
+                        throw new InvalidOperationException("Tổng hợp biển số theo ngày lỗi: " + r.DebugInformation);
+
+                    foreach (var ngayBucket in r.Aggregations.DateHistogram("ngay").Buckets)
                     {
-                        int soNgay = (int)(dateTo_BS - dateFrom_BS).TotalDays + 1;
-
-                        if (soNgay >= 0)
-                        {
-                            for (int i = 0; i < soNgay; i++)
-                            {
-                                DateTime dateFrom_ = dateFrom_BS.AddDays(i);
-                                if (i == 0)
-                                {
-                                    dateFrom_ = dateFrom_BS;
-                                }
-                                else
-                                {
-                                    dateFrom_ = new DateTime(dateFrom_.Year, dateFrom_.Month, dateFrom_.Day, 0, 0, 0);
-                                }
-
-                                DateTime dateTo_ = new DateTime(dateFrom_.Year, dateFrom_.Month, dateFrom_.Day, 23, 59, 59);
-                                if (i == soNgay - 1)
-                                {
-                                    dateTo_ = dateTo_BS;
-                                }
-
-                                string tenBang = "tbleventbs_" + dateFrom_.ToString("yyyy_MM");
-
-                                #region Gửi lệnh Query Dữ liệu trong Elastic Seach
-                                // Bước 1 Query lấy tổng bản ghi phù hợp với tiêu chí "chonIsDoiChieuThanhCong_BS" đã chọn
-                                ISearchResponse<BienSoLuuES> response = null;
-                                response = AppState.configs.clientES.Search<BienSoLuuES>(s => s
-                                   .Index(tenBang)
-                                   .TrackTotalHits(true)
-                                   .From(0)
-                                   .Size(0)
-                                   .Query(q => q.
-                                        Bool(b => b.Must(
-                                                    mu => mu.Wildcard(c => c .Field(p => p.PlateNumber).Value(biensotimkiem)),
-                                                    mu => mu.MatchPhrasePrefix(m => m .Field(f => f.PlateNumber).Query(biensotimkiem_CoKyTuChu)), 
-                                                    mu => mu.Match(m => m.Field(f => f.VehicleType).Query(chonLoaiXeTimKiem)),
-                                                    mu => mu.Terms(m => m.Field(f => f.VehicleType).Terms(chonLoaiXeTimKiem_term)),
-                                                    mu => mu.Match(m => m.Field(f => f.VehicleTypeByAI).Query(chonLoaiXeOto)),
-                                                    mu => mu.Match(m => m.Field(f => f.MauBien).Query(chonMauBienTimKiem)),
-                                                    mu => mu.Match(m => m.Field(f => f.MauXe).Query(chonMauXeTimKiem)),
-                                                    mu => mu.Terms(m => m.Field(p => p.MauXe).Terms(chonMauXeTimKiem_term)), 
-                                                    mu => mu.Match(m => m.Field(f => f.XacNhanXoa).Query(xacNhanXoa)),
-                                                    mu => mu.Match(m => m.Field(f => f.IsDoiChieuThanhCong).Query(chonIsDoiChieuThanhCong_BS)),
-                                                    mu => mu.Match(m => m.Field(f => f.IsDungDinhDangBS).Query(chonIsDungDinhDang_BS)),
-                                                    mu => mu.QueryString(qs => qs.DefaultField(f => f.ViTri).Query(tencamtimkiem).DefaultOperator(Operator.And)),
-                                                    mu => mu.DateRange(r => r.Field(f => f.EventDateTime).GreaterThanOrEquals(dateFrom_).LessThanOrEquals(dateTo_).TimeZone("+07:00"))
-                                                    )//endMust
-                                                )//endBool
-                                            )//endQuery
-                                        );//endSearch
-                                #endregion
-
-
-                                if (response.IsValid && response.Total > 0)
-                                {
-                                    #region Tính toán các số liệu tổng hợp
-                                    TongHopTimKiemBienSo baocaoBSTheoNgay = new TongHopTimKiemBienSo();
-                                    // Thiết lập Tổng biển số
-                                    baocaoBSTheoNgay.countBienSo = Convert.ToInt32(response.Total);
-
-                                    int countDoiChieuGiong = 0;
-                                    if (chonIsDoiChieuThanhCong_BS == "true")
-                                    {
-                                        // Nếu chọn hiển thị các biển số đối chiếu thành công thì 
-                                        // countDoiChieuGiong = tổng số bản ghi đã querry
-                                        countDoiChieuGiong = Convert.ToInt32(response.Total);
-                                    }
-                                    else if (chonIsDoiChieuThanhCong_BS == "false")
-                                    {
-                                        countDoiChieuGiong = 0;
-                                    }
-                                    else if (chonIsDoiChieuThanhCong_BS == "")
-                                    {
-                                        // Nếu chọn hiển thị tất cả các biển số thì querry tiếp
-                                        // Query lần 2 tìm ra các trường hợp biển số đối chiếu giống
-                                        response = null;
-                                        response = AppState.configs.clientES.Search<BienSoLuuES>(s => s
-                                           .Index(tenBang) //or specify index via settings.DefaultIndex("mytweetindex");
-                                           .TrackTotalHits(true)
-                                           .From(0)
-                                           .Size(0)
-                                           .Query(q => q
-                                               .Bool(b => b.Must(
-                                                            mu => mu.Wildcard(c => c.Field(f => f.PlateNumber).Value(biensotimkiem)),
-                                                            mu => mu.MatchPhrasePrefix(m => m.Field(f => f.PlateNumber).Query(biensotimkiem_CoKyTuChu)),
-                                                            mu => mu.Match(m => m.Field(f => f.VehicleType).Query(chonLoaiXeTimKiem)),
-                                                            mu => mu.Terms(m => m.Field(f => f.VehicleType).Terms(chonLoaiXeTimKiem_term)),
-                                                            mu => mu.Match(m => m.Field(f => f.VehicleTypeByAI).Query(chonLoaiXeOto)),
-                                                            mu => mu.Match(m => m.Field(f => f.MauBien).Query(chonMauBienTimKiem)),
-                                                            mu => mu.Match(m => m.Field(f => f.MauXe).Query(chonMauXeTimKiem)),
-                                                            mu => mu.Terms(m => m.Field(f => f.MauXe).Terms(chonMauXeTimKiem_term)),
-                                                            mu => mu.Match(m => m.Field(f => f.XacNhanXoa).Query(xacNhanXoa)),
-                                                            mu => mu.Match(m => m.Field(f => f.IsDoiChieuThanhCong).Query("true")),
-                                                            mu => mu.Match(m => m.Field(f => f.IsDungDinhDangBS).Query(chonIsDungDinhDang_BS)),
-                                                            mu => mu.Match(m => m.Field(f => f.ViTri).Query(tencamtimkiem)),
-                                                            mu => mu.DateRange(r => r.Field(f => f.EventDateTime).GreaterThanOrEquals(dateFrom_).LessThanOrEquals(dateTo_).TimeZone("+07:00"))
-                                                            )//endMust
-                                                        )//endBool
-                                                    )//endQuery
-                                                );//endSearch
-                                        if (response.IsValid && response.Total > 0)
-                                        {
-                                            // Kết quả Query lần 2 chính là các biển số đối chiếu giống
-                                            // countDoiChieuGiong = tổng số bản ghi query lần 2
-                                            countDoiChieuGiong = Convert.ToInt32(response.Total);
-                                        }
-                                    }
-
-                                    baocaoBSTheoNgay.countBienSoGiong = countDoiChieuGiong;
-                                    baocaoBSTheoNgay.countBienSoKhac = baocaoBSTheoNgay.countBienSo - countDoiChieuGiong;
-
-                                    baocaoBSTheoNgay.eventDateTime = dateFrom_;
-                                    baocaoBSTheoNgay.stt = dsTongHopBienSo.Count + 1;
-                                    baocaoBSTheoNgay.tenBangEvent = tenBang;
-                                    #endregion
-
-                                    // Thêm các số liệu tổng hợp của từng ngày để đẩy vào danh sách và đưa vào GridView
-                                    if (baocaoBSTheoNgay.countBienSo > 0)
-                                    {
-                                        dsTongHopBienSo.Add(baocaoBSTheoNgay);
-                                    }
-                                }
-
-                                int percentage = (i + 1) * 100 / soNgay;
-                                worker.ReportProgress(percentage);
-
-                            }
-
-                        }
+                        DateTime ngay = DateTime.ParseExact(ngayBucket.KeyAsString, "yyyy-MM-dd", CultureInfo.InvariantCulture);
+                        var dong = new TongHopTimKiemBienSo();
+                        dong.countBienSo = (int)(ngayBucket.DocCount ?? 0);
+                        var giong = ngayBucket.Filter("giong");
+                        dong.countBienSoGiong = giong == null ? 0 : (int)giong.DocCount;
+                        dong.countBienSoKhac = dong.countBienSo - dong.countBienSoGiong;
+                        dong.eventDateTime = ngay.Date == tu.Date ? tu : ngay;
+                        dong.stt = ketQua.Count + 1;
+                        dong.tenBangEvent = PlateEventSearch.IndexPrefix + ngay.ToString("yyyy_MM");
+                        if (dong.countBienSo > 0) ketQua.Add(dong);
                     }
                 }
-                catch (Exception ex)
-                {
-                    Configuration.logger.Error(ex.ToString());
-                }
+                dsTongHopBienSo = ketQua;
+                worker.ReportProgress(100);
+            }
+            catch (Exception ex)
+            {
+                Configuration.logger.Error(ex.ToString());
             }
         }
 
@@ -861,17 +793,19 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports
         private int pagesCount = 1;
         private int pageRows = 30;
 
-        private void rebindGridForPageChange()
+        // Ảnh biển số của ngày đang chọn: lấy trang từ ES ở luồng nền (theo dữ liệu hiện tại), không chặn giao diện.
+        PlateEventSearch anhTheoNgay;       // lần tìm của ngày đang chọn, dùng lại khi lật trang
+        string khoaAnhTheoNgay = "";
+        int phienTimKiem = 0;               // tăng mỗi lần bấm Tìm: bỏ lần tìm ảnh của điều kiện cũ
+        int phienTaiAnh = 0;                // tăng mỗi lần tải trang ảnh: chỉ hiển thị lần tải mới nhất
+
+        private async void rebindGridForPageChange()
         {
             try
             {
-                flpDoiChieu.Controls.ClearAndDispose();
-                flpDoiChieu.WrapContents = true;
-                flpDoiChieu.AutoScroll = true;
-                //Rebinding the Datagridview with data
-                int datasourcestartIndex = (currentPage - 1) * pageRows;
+                if (dataGridView.CurrentRow == null) return;
+                int phien = ++phienTaiAnh;
                 string dateTimeFull = dataGridView.CurrentRow.Cells["dateTimeFull"].Value.ToString();
-
 
                 DateTime dtTime = Convert.ToDateTime(dateTimeFull);
                 DateTime dtFrom = new DateTime(dtTime.Year, dtTime.Month, dtTime.Day, 0, 0, 0);
@@ -881,82 +815,35 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports
                 if (dtTo.Date == dateTo_timkiem.Date)
                     dtTo = dateTo_timkiem;
 
-                string tenBang = "tbleventbs_" + dtFrom.ToString("yyyy_MM");
+                int size = AppState.configs.soKhuonMatPhanTrang;
+                int offset = (currentPage - 1) * pageRows;
+                bool giamDan = indexChonSapXep == 0;
+                string khoa = phienTimKiem + "|" + dtFrom.ToString("o") + "|" + dtTo.ToString("o") + "|" + giamDan;
+                var truyVan = TaoTruyVan(dtFrom, dtTo);
+                var search = khoa == khoaAnhTheoNgay ? anhTheoNgay : null;
 
-                ISearchResponse<BienSoLuuES> response = null;
-
-                if (indexChonSapXep == 0)//thoi gian giam dan
+                picLoadingAnh.Visible = true;
+                List<IHit<BienSoLuuES>> hits = await Task.Run(() =>
                 {
-                    #region Query các biển số theo điều kiện tìm kiếm tương ứng với ngày dữ liệu và sắp xếp tgian giảm dần
-                    response = AppState.configs.clientES.Search<BienSoLuuES>(s => s
-                        .Index(tenBang) 
-                        .TrackTotalHits(true)
-                        .From(datasourcestartIndex)
-                        .Size(AppState.configs.soKhuonMatPhanTrang)
-                        .Query(q => q
-                            .Bool(b => b.Must(
-                                            mu => mu.Wildcard(c => c.Field(p => p.PlateNumber).Value(biensotimkiem)), 
-                                            mu => mu.MatchPhrasePrefix(m => m.Field(f => f.PlateNumber).Query(biensotimkiem_CoKyTuChu)),
-                                            mu => mu.Match(m => m.Field(f => f.VehicleType).Query(chonLoaiXeTimKiem)),
-                                            mu => mu.Terms(m => m.Field(f => f.VehicleType).Terms(chonLoaiXeTimKiem_term)),
-                                            mu => mu.Match(m => m.Field(f => f.VehicleTypeByAI).Query(chonLoaiXeOto)), 
-                                            mu => mu.Match(m => m.Field(f => f.MauBien).Query(chonMauBienTimKiem)),
-                                            mu => mu.Match(m => m.Field(f => f.MauXe).Query(chonMauXeTimKiem)), 
-                                            mu => mu.Terms(m => m.Field(f => f.MauXe).Terms(chonMauXeTimKiem_term)), 
-                                            mu => mu.Match(m => m.Field(f => f.XacNhanXoa).Query(xacNhanXoa)), 
-                                            mu => mu.Match(m => m.Field(f => f.IsDoiChieuThanhCong).Query(chonIsDoiChieuThanhCong_BS)),
-                                            mu => mu.Match(m => m.Field(f => f.IsDungDinhDangBS).Query(chonIsDungDinhDang_BS)),
-                                            mu => mu.QueryString(qs => qs.DefaultField(f => f.ViTri).Query(tencamtimkiem).DefaultOperator(Operator.And)),
-                                            mu => mu.DateRange(r => r.Field(f => f.EventDateTime).GreaterThanOrEquals(dtFrom).LessThanOrEquals(dtTo).TimeZone("+07:00"))
-                                        )//endMust
-                                    )//endBool
-                                )//endQuey
-                        .Sort(srt => srt.Descending(p => p.EventDateTime)) // Sắp xếp theo tgian giam dan
-                        );
-                    #endregion
-                }
+                    if (search == null)
+                        search = new PlateEventSearch(AppState.configs.clientES, dtFrom, dtTo, truyVan, giamDan);
+                    return search.GetPage(offset, size);
+                });
+                if (phien != phienTaiAnh || IsDisposed) return;   // đã chọn ngày/trang khác trong lúc tải
+                anhTheoNgay = search;
+                khoaAnhTheoNgay = khoa;
+                picLoadingAnh.Visible = false;
 
-                else//thoi gian tang dan
+                // số trang theo tổng hiện tại trên ES
+                pagesCount = Math.Max(1, (int)Math.Ceiling(search.Total * 1.0 / pageRows));
+
+                flpDoiChieu.SuspendLayout();
+                flpDoiChieu.Controls.ClearAndDispose();
+                flpDoiChieu.WrapContents = true;
+                flpDoiChieu.AutoScroll = true;
+
+                foreach (IHit<BienSoLuuES> item in hits)
                 {
-                    #region Query các biển số theo điều kiện tìm kiếm tương ứng với ngày dữ liệu và sắp xếp tgian tăng dần
-                    response = AppState.configs.clientES.Search<BienSoLuuES>(s => s
-                       .Index(tenBang)
-                       .TrackTotalHits(true)
-                       .From(datasourcestartIndex)
-                       .Size(AppState.configs.soKhuonMatPhanTrang)
-                       .Query(q => q
-                           .Bool(b => b.Must(
-                                            mu => mu.Wildcard(c => c.Field(p => p.PlateNumber).Value(biensotimkiem)), 
-                                            mu => mu.MatchPhrasePrefix(m => m.Field(f => f.PlateNumber).Query(biensotimkiem_CoKyTuChu)),
-                                            mu => mu.Match(m => m.Field(f => f.VehicleType).Query(chonLoaiXeTimKiem)),
-                                            mu => mu.Terms(m => m.Field(f => f.VehicleType).Terms(chonLoaiXeTimKiem_term)),
-                                            mu => mu.Match(m => m.Field(f => f.VehicleTypeByAI).Query(chonLoaiXeOto)), 
-                                            mu => mu.Match(m => m.Field(f => f.MauBien).Query(chonMauBienTimKiem)),
-                                            mu => mu.Match(m => m.Field(f => f.MauXe).Query(chonMauXeTimKiem)), 
-                                            mu => mu.Terms(m => m.Field(f => f.MauXe).Terms(chonMauXeTimKiem_term)), 
-                                            mu => mu.Match(m => m.Field(f => f.XacNhanXoa).Query(xacNhanXoa)), 
-                                            mu => mu.Match(m => m.Field(f => f.IsDoiChieuThanhCong).Query(chonIsDoiChieuThanhCong_BS)),
-                                            mu => mu.Match(m => m.Field(f => f.IsDungDinhDangBS).Query(chonIsDungDinhDang_BS)),
-                                            mu => mu.QueryString(qs => qs.DefaultField(f => f.ViTri).Query(tencamtimkiem).DefaultOperator(Operator.And)),
-                                            mu => mu.DateRange(r => r.Field(f => f.EventDateTime).GreaterThanOrEquals(dtFrom).LessThanOrEquals(dtTo).TimeZone("+07:00"))
-                                       )//endMust
-                                   )//endBool
-                               )//endQuey
-                       .Sort(srt => srt.Ascending(p => p.EventDateTime)) // Sắp xếp theo tgian giam dan
-                       );
-                    #endregion
-                }
-
-                int numRows = 0;
-
-                if (response.IsValid && response.Total > 0)
-                {
-                    numRows = Convert.ToInt32(response.Total);
-
-                    int stt = 0;
-                    foreach (IHit<BienSoLuuES> item in response.Hits)
-                    {
-                        stt++;
 
                         //add doi tuong cuoi
                         KetQuaObjectAI chiTietBienSo = new KetQuaObjectAI();
@@ -1028,11 +915,14 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports
                         flpDoiChieu.Controls.Add(ucBienSoLienTuc);
 
                     }
-                }
+                flpDoiChieu.ResumeLayout();
+                refreshPagination();
             }
             catch (Exception ex)
             {
-                MessageBox.Show(ex.ToString());
+                picLoadingAnh.Visible = false;
+                Configuration.logger.Error(ex.ToString());
+                MessageBox.Show("Không tải được ảnh biển số từ Elasticsearch: " + ex.Message);
             }
         }
 

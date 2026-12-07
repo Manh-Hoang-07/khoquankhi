@@ -852,6 +852,7 @@
     <Compile Include="Data\Repository\CabinetRepositories.cs" />
     <Compile Include="Data\Repository\CabinetMap.cs" />
     <Compile Include="Data\Repository\KhaiThacRepositories.cs" />
+    <Compile Include="Data\Repository\PlateEventSearch.cs" />
     <Compile Include="Data\Repository\ReportRepository.cs" />
     <Compile Include="Data\Repository\LegacyColumns.cs" />
     <Compile Include="Core\AppState.cs" />

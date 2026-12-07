@@ -22,6 +22,7 @@ using System.Runtime.InteropServices;
 using SilverSea.VXVideoPlayer;
 using Advantech.Common;
 using STM_KhaiThac_AnNinh.Core;
+using STM_KhaiThac_AnNinh.Data.Repository;
 using STM_KhaiThac_AnNinh.Forms.Records;
 using STM_KhaiThac_AnNinh.Forms.Main;
 using STM_KhaiThac_AnNinh.Models;
@@ -359,6 +360,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports
                 btnLayLaiDuLieu.Visible = false;
 
                 resetThongTin();
+                phienTimKiem++;
                 if (timkiemWorker.IsBusy)
                 {
                     timkiemWorker.CancelAsync();
@@ -688,272 +690,147 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports
         }
 
 
+        // Phân trang phía server trên Elasticsearch: lúc tìm chỉ đếm và lấy trang đầu, lật trang thì hỏi ES đúng trang đó
+        // theo dữ liệu hiện tại (sự kiện mới ghi vào thì tổng số và số trang tăng theo).
+        PlateEventSearch timKiemBienSo;                        // lần tìm đang hiển thị
+        PlateEventSearch timKiemMoi;                           // kết quả của worker, gán khi worker xong
+        List<IHit<BienSoLuuES>> trangDauMoi = new List<IHit<BienSoLuuES>>();
+        List<IHit<BienSoLuuES>> trangHienTai = new List<IHit<BienSoLuuES>>();
+        int viTriDauTrang = 0;                                 // số thứ tự (từ 0) của dòng đầu trang đang hiển thị
+        int phienTimKiem = 0;                                  // tăng mỗi lần tìm: bỏ kết quả lật trang của lần tìm cũ
+
+        /// <summary>Câu truy vấn theo điều kiện đang chọn (chụp giá trị lúc gọi, dùng lại cho mọi trang và xuất Excel).</summary>
+        private Func<QueryContainerDescriptor<BienSoLuuES>, QueryContainer> TaoTruyVan()
+        {
+            string bs = biensotimkiem, bsChu = biensotimkiem_CoKyTuChu, loaiXe = chonLoaiXeTimKiem, loaiOto = chonLoaiXeOto;
+            string[] loaiXeTerm = chonLoaiXeTimKiem_term;
+            string mauBien = chonMauBienTimKiem, mauXe = chonMauXeTimKiem, xoa = xacNhanXoa;
+            string doiChieu = isDoiChieuThanhCong, dungDinhDang = isDungDinhDangBS, cam = tencamtimkiem;
+            DateTime tu = dateFrom, den = dateTo;
+            string[] maTinh = biensotimkiem_Tinh.Where(t => !string.IsNullOrWhiteSpace(t)).Select(t => t.Trim()).ToArray();
+
+            return q => q.Bool(b => b
+                .Must(
+                    mu => mu.Wildcard(c => c.Field(p => p.PlateNumber).Value(bs)),
+                    mu => mu.MatchPhrasePrefix(m => m.Field(f => f.PlateNumber).Query(bsChu)),
+                    mu => mu.Match(m => m.Field(f => f.VehicleTypeByAI).Query(loaiXe)),
+                    mu => mu.Match(m => m.Field(f => f.VehicleTypeByAI).Query(loaiOto)),
+                    mu => mu.Terms(c => c.Field(p => p.VehicleTypeByAI).Terms(loaiXeTerm)),
+                    mu => mu.Match(m => m.Field(f => f.MauBien).Query(mauBien)),
+                    mu => mu.Match(m => m.Field(f => f.MauXe).Query(mauXe)),
+                    mu => mu.Match(m => m.Field(f => f.XacNhanXoa).Query(xoa)),
+                    mu => mu.Match(m => m.Field(f => f.IsDoiChieuThanhCong).Query(doiChieu)),
+                    mu => mu.Match(m => m.Field(f => f.IsDungDinhDangBS).Query(dungDinhDang)),
+                    mu => mu.QueryString(qs => qs.DefaultField(f => f.ViTri).Query(cam).DefaultOperator(Operator.And)),
+                    mu => mu.DateRange(r => r.Field(f => f.EventDateTime).GreaterThanOrEquals(tu).LessThanOrEquals(den).TimeZone("+07:00")),
+                    // lọc theo tỉnh: 2 ký tự đầu biển số là một trong các mã tỉnh (trước đây lọc từng bản ghi ở máy khách)
+                    mu => maTinh.Length == 0 ? null : mu.Bool(t => t
+                        .Should(maTinh.Select(ma => (Func<QueryContainerDescriptor<BienSoLuuES>, QueryContainer>)
+                                    (s => s.Prefix(p => p.Field("plateNumber.keyword").Value(ma)))).ToArray())
+                        .MinimumShouldMatch(1))
+                ));
+        }
+
         private void timkiemWorker_DoWork(object sender, DoWorkEventArgs e)
         {
             try
             {
                 BackgroundWorker worker = sender as BackgroundWorker;
+                timKiemMoi = null;
+                trangDauMoi = new List<IHit<BienSoLuuES>>();
+                if (worker.CancellationPending || dateFrom > dateTo) return;
 
-                if (!worker.CancellationPending)
-                {
-                    Int64 tongDanhSach_TimKiem = 0;
-                    Int64 tongSuKienFull = 0;
+                // một truy vấn cho cả khoảng thời gian (mọi tháng), đếm tổng và lấy trang đầu
+                var search = new PlateEventSearch(AppState.configs.clientES, dateFrom, dateTo, TaoTruyVan(), sapxep != 1);
+                trangDauMoi = search.Open(pageRows, true);
+                timKiemMoi = search;
+                worker.ReportProgress(100);
 
-                    hienThiDTGrids = new List<HienThiDTGrid_BS>();
-                    int maxRecord = 10000;
-                    List<string> listMonths = new List<string>();
-
-                    if (sapxep == 1)
-                    {
-                        for (int i = 0; i < listDateTimeTimKiemsTheoNgays.Count; i++)
-                        {
-                            DateTime dateFrom_ = listDateTimeTimKiemsTheoNgays[i].dateTimeFrom;
-                            string tenBang = "tbleventbs_" + dateFrom_.ToString("yyyy_MM");
-                            if (!listMonths.Contains(tenBang))
-                            {
-                                listMonths.Add(tenBang);
-                            }
-                        }
-                        if (listMonths.Count > 0)
-                        {
-                            for (int i = 0; i < listMonths.Count; i++)
-                            {
-                                string tenBang = listMonths[i];
-                                try
-                                {
-                                    CountResponse countResponse = AppState.configs.clientES.Count<dynamic>(s => s
-                                       .Index(tenBang) //or specify index via settings.DefaultIndex("mytweetindex");                       
-                                       );
-                                    if (countResponse.IsValid && countResponse.Count > 0)
-                                        tongSuKienFull += countResponse.Count;
-                                }
-                                catch (Exception ex)
-                                {
-                                    Console.WriteLine(ex.ToString());
-                                }
-
-                                ISearchResponse<BienSoLuuES> response = null;
-                                response = AppState.configs.clientES.Search<BienSoLuuES>(s => s
-                                    .Index(tenBang) //or specify index via settings.DefaultIndex("mytweetindex");
-                                    .TrackTotalHits(true)
-                                    .Source(false)
-                                    .From(0)
-                                    .Size(maxRecord)
-                                    .Query(q => q.Bool(b => b.Must(
-                                                mu => mu.Wildcard(c => c.Field(p => p.PlateNumber).Value(biensotimkiem)),
-                                                mu => mu.MatchPhrasePrefix(m => m.Field(f => f.PlateNumber).Query(biensotimkiem_CoKyTuChu)),
-                                                mu => mu.Match(m => m.Field(f => f.VehicleTypeByAI).Query(chonLoaiXeTimKiem)),
-                                                mu => mu.Match(m => m.Field(f => f.VehicleTypeByAI).Query(chonLoaiXeOto)),
-                                                mu => mu.Terms(c => c.Field(p => p.VehicleTypeByAI).Terms(chonLoaiXeTimKiem_term)),
-                                                mu => mu.Match(m => m.Field(f => f.MauBien).Query(chonMauBienTimKiem)),
-                                                mu => mu.Match(m => m.Field(f => f.MauXe).Query(chonMauXeTimKiem)),
-                                                mu => mu.Match(m => m.Field(f => f.XacNhanXoa).Query(xacNhanXoa)),
-                                                mu => mu.Match(m => m.Field(f => f.IsDoiChieuThanhCong).Query(isDoiChieuThanhCong)),
-                                                mu => mu.Match(m => m.Field(f => f.IsDungDinhDangBS).Query(isDungDinhDangBS)),
-                                                mu => mu.QueryString(qs => qs.DefaultField(f => f.ViTri).Query(tencamtimkiem).DefaultOperator(Operator.And)),
-                                                mu => mu.DateRange(r => r.Field(f => f.EventDateTime).GreaterThanOrEquals(dateFrom).LessThanOrEquals(dateTo).TimeZone("+07:00"))
-                                                )//endMust
-                                            )//endBool
-                                        )//endQuerry
-                                    .Sort(srt => srt.Ascending(p => p.EventDateTime))
-                                    );
-                                if (response.IsValid && response.Total > 0)
-                                {
-                                    tongDanhSach_TimKiem += response.Total;
-
-                                    foreach (IHit<BienSoLuuES> item in response.Hits)
-                                    {
-
-                                        HienThiDTGrid_BS hienThiDTGrid = new HienThiDTGrid_BS();
-                                        hienThiDTGrid.IdEvent = item.Id;
-                                        hienThiDTGrid.TenTable = item.Index;
-
-
-                                        bool isFound = false;  // Biến kiểm tra có khớp mã tỉnh không
-
-                                        if (biensotimkiem_Tinh.Count > 0)
-                                        {
-                                            var re = AppState.configs.clientES.Get<BienSoLuuES>(item.Id, d => d.Index(item.Index));
-                                            BienSoLuuES source = re.Source;
-
-                                            foreach (string maTinh in biensotimkiem_Tinh)
-                                            {
-                                                // Kiểm tra nếu phần đầu của PlateNumber khớp với mã tỉnh
-                                                if (source.PlateNumber.Substring(0, 2) == maTinh)
-                                                {
-                                                    hienThiDTGrids.Add(hienThiDTGrid);
-                                                    isFound = true;  // Đánh dấu đã tìm thấy khớp
-                                                    break;  // Thoát khỏi vòng lặp vì đã tìm thấy một mã tỉnh khớp
-                                                }
-                                            }
-
-                                            // Nếu không tìm thấy bất kỳ mã tỉnh nào khớp, giảm số lượng
-                                            if (!isFound)
-                                            {
-                                                tongDanhSach_TimKiem--;
-                                            }
-
-                                        }
-                                        else
-                                        {
-                                            hienThiDTGrids.Add(hienThiDTGrid);
-                                        }
-
-                                    }
-                                }
-
-                                int percentage = (i + 1) * 100 / listDateTimeTimKiemsTheoNgays.Count;
-                                worker.ReportProgress(percentage);
-                            }
-                        }
-                    }
-                    else
-                    {
-                        for (int i = listDateTimeTimKiemsTheoNgays.Count - 1; i >= 0; i--)
-                        {
-                            DateTime dateFrom_ = listDateTimeTimKiemsTheoNgays[i].dateTimeFrom;
-                            string tenBang = "tbleventbs_" + dateFrom_.ToString("yyyy_MM");
-                            if (!listMonths.Contains(tenBang))
-                            {
-                                listMonths.Add(tenBang);
-                            }
-                        }
-                        if (listMonths.Count > 0)
-                        {
-                            for (int i = 0; i < listMonths.Count; i++)
-                            {
-                                string tenBang = listMonths[i];
-                                try
-                                {
-                                    CountResponse countResponse = AppState.configs.clientES.Count<dynamic>(s => s
-                                       .Index(tenBang) //or specify index via settings.DefaultIndex("mytweetindex");
-
-
-                                       );
-                                    if (countResponse.IsValid && countResponse.Count > 0)
-                                        tongSuKienFull += countResponse.Count;
-                                }
-                                catch (Exception ex)
-                                {
-                                    Console.WriteLine(ex.ToString());
-                                }
-
-                                ISearchResponse<BienSoLuuES> response = null;
-
-                                response = AppState.configs.clientES.Search<BienSoLuuES>(s => s
-                                    .Index(tenBang) //or specify index via settings.DefaultIndex("mytweetindex");
-                                    .TrackTotalHits(true)
-                                    .Source(false)
-                                    .From(0)
-                                    .Size(maxRecord)
-                                    .Query(q => q.Bool(b => b.Must(
-                                                mu => mu.Wildcard(c => c.Field(p => p.PlateNumber).Value(biensotimkiem)),
-                                                mu => mu.MatchPhrasePrefix(m => m.Field(f => f.PlateNumber).Query(biensotimkiem_CoKyTuChu)),
-                                                mu => mu.Match(m => m.Field(f => f.VehicleTypeByAI).Query(chonLoaiXeTimKiem)),
-                                                mu => mu.Match(m => m.Field(f => f.VehicleTypeByAI).Query(chonLoaiXeOto)),
-                                                mu => mu.Terms(c => c.Field(p => p.VehicleTypeByAI).Terms(chonLoaiXeTimKiem_term)),
-                                                mu => mu.Match(m => m.Field(f => f.MauBien).Query(chonMauBienTimKiem)),
-                                                mu => mu.Match(m => m.Field(f => f.MauXe).Query(chonMauXeTimKiem)),
-                                                mu => mu.Match(m => m.Field(f => f.XacNhanXoa).Query(xacNhanXoa)),
-                                                mu => mu.Match(m => m.Field(f => f.IsDoiChieuThanhCong).Query(isDoiChieuThanhCong)),
-                                                mu => mu.Match(m => m.Field(f => f.IsDungDinhDangBS).Query(isDungDinhDangBS)),
-                                                mu => mu.QueryString(qs => qs.DefaultField(f => f.ViTri).Query(tencamtimkiem).DefaultOperator(Operator.And)),
-                                                mu => mu.DateRange(r => r.Field(f => f.EventDateTime).GreaterThanOrEquals(dateFrom).LessThanOrEquals(dateTo).TimeZone("+07:00"))
-                                                )//endMust
-                                            )//endBool
-                                        )//endQuerry
-                                    .Sort(srt => srt.Descending(p => p.EventDateTime))
-                                    );
-
-                                if (response.IsValid && response.Total > 0)
-                                {
-                                    tongDanhSach_TimKiem += response.Total;
-
-                                    foreach (IHit<BienSoLuuES> item in response.Hits)
-                                    {
-
-                                        HienThiDTGrid_BS hienThiDTGrid = new HienThiDTGrid_BS();
-                                        hienThiDTGrid.IdEvent = item.Id;
-                                        hienThiDTGrid.TenTable = item.Index;
-
-
-
-                                        bool isFound = false;  // Biến kiểm tra có khớp mã tỉnh không
-
-                                        if (biensotimkiem_Tinh.Count > 0)
-                                        {
-                                            var re = AppState.configs.clientES.Get<BienSoLuuES>(item.Id, d => d.Index(item.Index));
-                                            BienSoLuuES source = re.Source;
-
-                                            foreach (string maTinh in biensotimkiem_Tinh)
-                                            {
-                                                // Kiểm tra nếu phần đầu của PlateNumber khớp với mã tỉnh
-                                                if (source.PlateNumber.Substring(0, 2) == maTinh)
-                                                {
-                                                    hienThiDTGrids.Add(hienThiDTGrid);
-                                                    isFound = true;  // Đánh dấu đã tìm thấy khớp
-                                                    break;  // Thoát khỏi vòng lặp vì đã tìm thấy một mã tỉnh khớp
-                                                }
-                                            }
-
-                                            // Nếu không tìm thấy bất kỳ mã tỉnh nào khớp, giảm số lượng
-                                            if (!isFound)
-                                            {
-                                                tongDanhSach_TimKiem--;
-                                            }
-                                            
-                                        }
-                                        else
-                                        {
-                                            hienThiDTGrids.Add(hienThiDTGrid);
-                                        }
-
-                                    }
-                                }
-
-                                int percentage = (i + 1) * 100 / listDateTimeTimKiemsTheoNgays.Count;
-                                worker.ReportProgress(percentage);
-                            }
-                        }
-                    }
-
-                    AppState.configs.SetControlPropertyValue(lblTongSo, "Text", "Tổng " + tongDanhSach_TimKiem.ToString("n0") + " / " + tongSuKienFull.ToString("n0") + " sự kiện");
-                }
-
-
+                AppState.configs.SetControlPropertyValue(lblTongSo, "Text", "Tổng " + search.Total.ToString("n0") + " / " + search.TotalInIndices.ToString("n0") + " sự kiện");
             }
             catch (Exception ex)
             {
-                MessageBox.Show(ex.ToString());
                 Configuration.logger.Error(ex.ToString());
+                AppState.configs.SetControlPropertyValue(lblTongSo, "Text", "Lỗi tìm kiếm Elasticsearch, xem log");
             }
         }
 
         private void timkiemWorker_RunWorkerCompleted(object sender, RunWorkerCompletedEventArgs e)
         {
             progressBar1.Visible = picLoading.Visible = false;
-            
-            tongsoBanGhi = hienThiDTGrids.Count;
-            if (tongsoBanGhi > 0)
-            {
-                toolStripPaging.Enabled = true;
-                pagesCount = Convert.ToInt32(Math.Ceiling(tongsoBanGhi * 1.0 / pageRows));
-                btnHienChonTracking.Enabled = btnTracking.Enabled = true;
-            }
-            else
-            {
-                btnHienChonTracking.Enabled = btnTracking.Enabled = false;
-            }
 
-            if (dataGridView.RowCount == 0)
-            {
-                currentPage = 1;
-                refreshPagination();
-                rebindGridForPageChange();
-            }
-            lblTotal.Text = StaticPool.language != "en-US" ? " Tổng số : " : "Total: "+ tongsoBanGhi.ToString("n0") + StaticPool.language != "en-US" ? " bản ghi" : " events";
+            timKiemBienSo = timKiemMoi;
+            currentPage = 1;
+            CapNhatTongSo();
+            HienTrang(0, trangDauMoi);
+            refreshPagination();
             dataGridView1_CellClick(null, null);
+        }
 
+        /// <summary>Cập nhật tổng số bản ghi, số trang và nhãn tổng theo lần hỏi ES gần nhất.</summary>
+        private void CapNhatTongSo()
+        {
+            long tong = timKiemBienSo == null ? 0 : timKiemBienSo.Total;
+            tongsoBanGhi = (int)Math.Min(tong, int.MaxValue);
+            pagesCount = Math.Max(1, (int)Math.Ceiling(tong * 1.0 / pageRows));
+            toolStripPaging.Enabled = tong > 0;
+            btnHienChonTracking.Enabled = btnTracking.Enabled = tong > 0;
+            lblTotal.Text = StaticPool.language != "en-US"
+                ? " Tổng số : " + tongsoBanGhi.ToString("n0") + " bản ghi"
+                : "Total: " + tongsoBanGhi.ToString("n0") + " events";
+        }
+
+        /// <summary>Hiển thị một trang đã lấy từ ES.</summary>
+        private void HienTrang(int offset, List<IHit<BienSoLuuES>> hits)
+        {
+            trangHienTai = hits ?? new List<IHit<BienSoLuuES>>();
+            viTriDauTrang = offset;
+            rebindGridForPageChange();
+        }
+
+        /// <summary>Lấy trang currentPage từ ES ở luồng nền rồi hiển thị.</summary>
+        private async Task TaiTrangHienTai()
+        {
+            var search = timKiemBienSo;
+            if (search == null) return;
+            int phien = phienTimKiem;
+            progressBar1.Visible = picLoading.Visible = true;
+            try
+            {
+                int offset = (currentPage - 1) * pageRows;
+                List<IHit<BienSoLuuES>> trang = await Task.Run(() => search.GetPage(offset, pageRows));
+                if (phien != phienTimKiem || IsDisposed) return;   // đã có lần tìm mới trong lúc tải
+
+                CapNhatTongSo();
+                if (trang.Count == 0 && search.Total > 0 && currentPage > pagesCount)
+                {
+                    // dữ liệu trên ES đã bớt đi: trang đang xin không còn, lùi về trang cuối hiện có
+                    currentPage = pagesCount;
+                    offset = (currentPage - 1) * pageRows;
+                    trang = await Task.Run(() => search.GetPage(offset, pageRows));
+                    if (phien != phienTimKiem || IsDisposed) return;
+                    CapNhatTongSo();
+                }
+                HienTrang(offset, trang);
+                refreshPagination();
+                dataGridView1_CellClick(null, null);
+            }
+            catch (Exception ex)
+            {
+                Configuration.logger.Error(ex.ToString());
+                MessageBox.Show("Không tải được trang từ Elasticsearch: " + ex.Message);
+            }
+            finally
+            {
+                if (phien == phienTimKiem && !IsDisposed)
+                    progressBar1.Visible = picLoading.Visible = false;
+            }
+        }
+
+        /// <summary>Bản ghi của dòng đang chọn trong trang đang hiển thị (không phải hỏi lại ES).</summary>
+        private IHit<BienSoLuuES> TimTrongTrang(string bangEvent, string idEvent)
+        {
+            return trangHienTai.FirstOrDefault(h => h.Id == idEvent && h.Index == bangEvent);
         }
 
         private int currentPage = 1;
@@ -971,19 +848,15 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports
             try
             {
                 dataGridView.Rows.Clear();
-                //Rebinding the Datagridview with data
-                int datasourcestartIndex = (currentPage - 1) * pageRows;
-                for (int i = datasourcestartIndex; i < datasourcestartIndex + pageRows; i++)
+                // trang đã lấy sẵn từ ES (một request cho cả trang), không hỏi lại từng dòng
+                for (int k = 0; k < trangHienTai.Count; k++)
                 {
-                    if (i >= hienThiDTGrids.Count)
-                        break;
-                    HienThiDTGrid_BS dtr = hienThiDTGrids[i];
+                    IHit<BienSoLuuES> hit = trangHienTai[k];
+                    int i = viTriDauTrang + k;
 
-                    string idEvent = dtr.IdEvent;
-                    string bangEvent = dtr.TenTable;
-
-                    var response = AppState.configs.clientES.Get<BienSoLuuES>(idEvent, d => d.Index(bangEvent));
-                    BienSoLuuES source = response.Source;
+                    string idEvent = hit.Id;
+                    string bangEvent = hit.Index;
+                    BienSoLuuES source = hit.Source;
 
                     string stt = (i + 1).ToString("n0");
 
@@ -1190,10 +1063,6 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports
                     base64StringImgBienSo, base64StringImgPhuongTien
 
                     );
-                    if (dtr.IDDoiTuong > 0)
-                    {
-                        dataGridView.Rows[dataGridView.RowCount - 1].DefaultCellStyle.BackColor = Color.Gray;
-                    }
                     if (xacNhanXoa == "True")
                     {
                         dataGridView.Rows[dataGridView.RowCount - 1].DefaultCellStyle.BackColor = Color.Gray;
@@ -1211,12 +1080,10 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports
             }
         }
 
-        private void toolStripButton_Click(object sender, EventArgs e)
+        private async void toolStripButton_Click(object sender, EventArgs e)
         {
             try
             {
-                progressBar1.Visible = picLoading.Visible = true;
-
                 ToolStripButton ToolStripButton = ((ToolStripButton)sender);
 
                 //Determining the current page
@@ -1236,16 +1103,13 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports
                 else if (currentPage > pagesCount)
                     currentPage = pagesCount;
 
-                //Rebind the Datagridview with the data.
-                rebindGridForPageChange();
-
-                //Change the pagiantions buttons according to page number
-                refreshPagination();
-
-                progressBar1.Visible = picLoading.Visible = false;
-
+                // lấy trang từ ES ở luồng nền (theo dữ liệu hiện tại), rồi vẽ lại lưới và nút phân trang
+                await TaiTrangHienTai();
             }
-            catch (Exception) { }
+            catch (Exception ex)
+            {
+                Configuration.logger.Error(ex.ToString());
+            }
         }
 
         private void refreshPagination()
@@ -1313,48 +1177,14 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports
 
                 lblChiTietBS.Text = dataGridView.CurrentRow.Cells["PlateNumberColumn"].Value.ToString();
 
-                ISearchResponse<BienSoLuuES> response = AppState.configs.clientES.Search<BienSoLuuES>(s => s
-                    .Index(bangEvent) //or specify index via settings.DefaultIndex("mytweetindex");
-                    .Size(1)
-                    .Query(q => q
-                        .Bool(b => b
-                            .Must(mu => mu
-                                .Match(m => m
-                                    .Field(f => f.PlateNumber)
-                                    .Query(bienso)
-                                ), mu => mu
-                                .Match(m => m
-                                    .Field(f => f.PathImageToanCanhVeHinh)
-                                    .Query(fileAnhBienSoTimKiem)
-                                )
-                            )
-
-                        )
-                    )
-                );
-
-                if (response.IsValid)
+                // bản ghi đã có trong trang đang hiển thị: không phải hỏi lại ES khi bấm dòng
+                IHit<BienSoLuuES> hitDangChon = TimTrongTrang(bangEvent, idEvent);
+                if (hitDangChon != null)
                 {
-
-
-                    foreach (IHit<BienSoLuuES> item in response.Hits)
+                    foreach (IHit<BienSoLuuES> item in new[] { hitDangChon })
                     {
-                        HienThiDTGrid_BS hienThiDTGrid = new HienThiDTGrid_BS();
-                        hienThiDTGrid.IdEvent = item.Id;
-                        hienThiDTGrid.TenTable = item.Index;
-
-                        hienThiDTGrid.EventDateTime = item.Source.EventDateTime;
-
                         EventDateTime_current = item.Source.EventDateTime;
                         MaSoDiemGS_current = item.Source.MaSoDiemGS;
-
-                        hienThiDTGrid.ViTri = item.Source.ViTri;
-                        hienThiDTGrid.PlateNumber = item.Source.PlateNumber;
-                        hienThiDTGrid.IDDoiTuong = item.Source.IDDoiTuong;
-
-                        hienThiDTGrid.PathImageToanCanh = item.Source.PathImageBienSo;
-
-                        hienThiDTGrids.Add(hienThiDTGrid);
 
                         if (item.Source.IsDoiChieuThanhCong)
                             lblChiTietBS.BackColor = Color.Red;
@@ -1642,7 +1472,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports
             try
             {
                 frmQuestion frm = new frmQuestion();
-                frm.Message = "Bạn muốn xuất dữ liệu excel cho " + (hienThiDTGrids.Count - 1).ToString() + " bản ghi?";
+                frm.Message = "Bạn muốn xuất dữ liệu excel cho " + tongsoBanGhi.ToString("n0") + " bản ghi?";
                 if (frm.ShowDialog() == DialogResult.OK)
                 {
                     AppState.configs.SetControlPropertyValue(picLoading, "Visible", true);
@@ -1839,19 +1669,23 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports
 
         private async Task ChayLoadTatCaThongTin()
         {
+            // đọc toàn bộ kết quả hiện có trên ES theo lô 1000 bản ghi (trước đây: một lệnh Get cho mỗi dòng)
+            var search = timKiemBienSo;
+            var ketQua = new List<HienThiDTGrid_BS>();
             System.Action myaction = () =>
             {
                 try
-                {                    
-                    for (int i = 0; i < hienThiDTGrids.Count; i++)
+                {
+                    if (search == null) return;
+                    int i = -1;
+                    foreach (IHit<BienSoLuuES> hit in search.ReadAll(1000).SelectMany(lo => lo))
                     {
-                        HienThiDTGrid_BS dtr = hienThiDTGrids[i];
-
-                        string idEvent = dtr.IdEvent;
-                        string bangEvent = dtr.TenTable;
-
-                        var response = AppState.configs.clientES.Get<BienSoLuuES>(idEvent, d => d.Index(bangEvent));
-                        BienSoLuuES source = response.Source;
+                        i++;
+                        HienThiDTGrid_BS dtr = new HienThiDTGrid_BS();
+                        dtr.IdEvent = hit.Id;
+                        dtr.TenTable = hit.Index;
+                        ketQua.Add(dtr);
+                        BienSoLuuES source = hit.Source;
 
                         string stt = (i + 1).ToString("n0");
 
@@ -2011,19 +1845,19 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports
 
 
                         string ipMay = source.IPMay;
-                        hienThiDTGrids[i].EventDateTime = eventDateTime;
-                        hienThiDTGrids[i].PlateNumber = plateNumber;
-                        hienThiDTGrids[i].MauBienString = maubien;
-                        hienThiDTGrids[i].VehicleTypeByAI = vehicleTypeByAI;
-                        hienThiDTGrids[i].MauXe = tenmauxe;
-                        hienThiDTGrids[i].ViTri = viTri;
-                        hienThiDTGrids[i].HoTenDoiTuong = hoTenDoiTuong;
-                        hienThiDTGrids[i].BietDanhDoiTuong = bietDanhDoiTuong;
-                        hienThiDTGrids[i].VuViec = vuViec;
-                        hienThiDTGrids[i].IPMay = ipMay;
-                        hienThiDTGrids[i].PathImageBienSo = pathImageBienSo;
-                        hienThiDTGrids[i].PathImagePhuongTien = pathImagePhuongTien;
-                        hienThiDTGrids[i].PathImageToanCanhVeHinh = pathImageToanCanhVeHinh;
+                        dtr.EventDateTime = eventDateTime;
+                        dtr.PlateNumber = plateNumber;
+                        dtr.MauBienString = maubien;
+                        dtr.VehicleTypeByAI = vehicleTypeByAI;
+                        dtr.MauXe = tenmauxe;
+                        dtr.ViTri = viTri;
+                        dtr.HoTenDoiTuong = hoTenDoiTuong;
+                        dtr.BietDanhDoiTuong = bietDanhDoiTuong;
+                        dtr.VuViec = vuViec;
+                        dtr.IPMay = ipMay;
+                        dtr.PathImageBienSo = pathImageBienSo;
+                        dtr.PathImagePhuongTien = pathImagePhuongTien;
+                        dtr.PathImageToanCanhVeHinh = pathImageToanCanhVeHinh;
                     }                
                 }
                 catch (Exception ex)
@@ -2035,6 +1869,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports
             task.Start();
 
             await task;
+            hienThiDTGrids = ketQua;
 
             // Làm gì đó sau khi chạy Task ở đây
             Console.WriteLine("Async2: Làm gì đó sau khi task kết thúc");
@@ -2071,6 +1906,8 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports
                     if(response.Result == Result.Updated)
                     {
                         dataGridView.CurrentRow.Cells["PlateNumberColumn"].Value = frm.ThongTin;
+                        var hit = TimTrongTrang(bangEvent, idEvent);   // giữ trang đang hiển thị khớp với ES
+                        if (hit != null) { hit.Source.PlateNumber = frm.ThongTin; hit.Source.XacNhanXoa = false; }
                     }
                     
                     //ISearchResponse <BienSoLuuES> response = AppState.configs.clientES.Search<BienSoLuuES>(s => s
@@ -2591,7 +2428,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports
             {
                 string filePath = System.Windows.Forms.Application.StartupPath + "/Excel/BaoCaoBS_" + DateTime.Now.ToString("dd_MM_yyyy_HH_mm_ss") + ".xlsx";
                 frmQuestion frm = new frmQuestion();
-                frm.Message = "Bạn muốn xuất dữ liệu PDF cho " + (hienThiDTGrids.Count - 1).ToString() + " bản ghi?";
+                frm.Message = "Bạn muốn xuất dữ liệu PDF cho " + tongsoBanGhi.ToString("n0") + " bản ghi?";
                 if (frm.ShowDialog() == DialogResult.OK)
                 {
                     AppState.configs.SetControlPropertyValue(picLoading, "Visible", true);

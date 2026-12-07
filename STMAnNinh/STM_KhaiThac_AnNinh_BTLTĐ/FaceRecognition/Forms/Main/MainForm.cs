@@ -435,6 +435,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Main
                 // Bao cao (nhóm Báo cáo hiện khi có ít nhất 1 quyền xem báo cáo)
                 ShowIf(icbBaoCao, ev || th || ma);
                 ShowIf(icbBCCapNhat, ev);
+                ShowIf(btnLiveMonitor, th);   // nút "XEM TRỰC TIẾP": mở cửa sổ giám sát trực tiếp riêng
                 ShowIf(icbKMSuKien, ev && km);
                 ShowIf(icbBSSuKien, ev && bs);
                 ShowIf(icbANSuKien, ev && an);

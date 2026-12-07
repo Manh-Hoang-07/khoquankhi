@@ -182,6 +182,9 @@
   <metadata name="databaseWorker.TrayLocation" type="System.Drawing.Point, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a">
     <value>149, 20</value>
   </metadata>
+  <data name="btnLiveMonitor.Anchor" type="System.Windows.Forms.AnchorStyles, System.Windows.Forms">
+    <value>Top, Right</value>
+  </data>
   <data name="btnLiveMonitor.Enabled" type="System.Boolean, mscorlib">
     <value>False</value>
   </data>
@@ -190,16 +193,16 @@
     <value>Flat</value>
   </data>
   <data name="btnLiveMonitor.Font" type="System.Drawing.Font, System.Drawing">
-    <value>Arial, 3.75pt</value>
+    <value>Arial, 8.25pt, style=Bold</value>
   </data>
   <data name="btnLiveMonitor.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
     <value>NoControl</value>
   </data>
   <data name="btnLiveMonitor.Location" type="System.Drawing.Point, System.Drawing">
-    <value>694, 10</value>
+    <value>700, 10</value>
   </data>
   <data name="btnLiveMonitor.Size" type="System.Drawing.Size, System.Drawing">
-    <value>48, 26</value>
+    <value>108, 26</value>
   </data>
   <data name="btnLiveMonitor.TabIndex" type="System.Int32, mscorlib">
     <value>127</value>

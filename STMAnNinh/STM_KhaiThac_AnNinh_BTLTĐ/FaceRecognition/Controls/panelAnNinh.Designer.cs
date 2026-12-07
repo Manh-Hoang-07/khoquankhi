@@ -29,11 +29,9 @@
         private void InitializeComponent()
         {
             this.panel2 = new System.Windows.Forms.Panel();
-            this.picGiaMao = new System.Windows.Forms.PictureBox();
             this.pictureBoxFaceImage = new System.Windows.Forms.PictureBox();
             this.labelThongTin = new System.Windows.Forms.Label();
             this.panel2.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.picGiaMao)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBoxFaceImage)).BeginInit();
             this.SuspendLayout();
             // 
@@ -43,23 +41,11 @@
             | System.Windows.Forms.AnchorStyles.Left) 
             | System.Windows.Forms.AnchorStyles.Right)));
             this.panel2.BackColor = System.Drawing.Color.Gray;
-            this.panel2.Controls.Add(this.picGiaMao);
             this.panel2.Controls.Add(this.pictureBoxFaceImage);
             this.panel2.Location = new System.Drawing.Point(0, 0);
             this.panel2.Name = "panel2";
             this.panel2.Size = new System.Drawing.Size(125, 112);
             this.panel2.TabIndex = 2;
-            // 
-            // picGiaMao
-            // 
-            this.picGiaMao.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
-            this.picGiaMao.BackColor = System.Drawing.Color.Transparent;
-            this.picGiaMao.Location = new System.Drawing.Point(98, 3);
-            this.picGiaMao.Name = "picGiaMao";
-            this.picGiaMao.Size = new System.Drawing.Size(20, 20);
-            this.picGiaMao.SizeMode = System.Windows.Forms.PictureBoxSizeMode.StretchImage;
-            this.picGiaMao.TabIndex = 2;
-            this.picGiaMao.TabStop = false;
             // 
             // pictureBoxFaceImage
             // 
@@ -98,7 +84,6 @@
             this.Load += new System.EventHandler(this.panelAnNinh_Load);
             this.DoubleClick += new System.EventHandler(this.hienThiChiTiet);
             this.panel2.ResumeLayout(false);
-            ((System.ComponentModel.ISupportInitialize)(this.picGiaMao)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBoxFaceImage)).EndInit();
             this.ResumeLayout(false);
 
@@ -109,6 +94,5 @@
         private System.Windows.Forms.PictureBox pictureBoxFaceImage;
         private System.Windows.Forms.Panel panel2;
         private System.Windows.Forms.Label labelThongTin;
-        private System.Windows.Forms.PictureBox picGiaMao;
     }
 }
