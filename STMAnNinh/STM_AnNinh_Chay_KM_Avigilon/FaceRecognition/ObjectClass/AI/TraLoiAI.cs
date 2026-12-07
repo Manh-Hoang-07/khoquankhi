@@ -21,7 +21,6 @@ namespace STM_AnNinh
         public string fileAnh { get; set; }
         public float cosine_similarity { get; set; }
         public float eucli_similarity { get; set; }
-
     }
 
     public class NguongConfidenceEmotion
@@ -37,18 +36,6 @@ namespace STM_AnNinh
             Happiness = 70;
             Sadness = 50;
             Surprise = 70;
-
-            //  {
-            //    "Neutral": "50",
-            //    "Anger": "60",
-            //    "Contempt": "70",
-            //    "Disgust": "50",
-            //    "Fear": "60",
-            //    "Happiness": "70",
-            //    "Sadness": "50",
-            //    "Surprise": "70"
-            //  }
-
         }
 
         public int Neutral { get; set; }
@@ -234,9 +221,6 @@ namespace STM_AnNinh
         public int max_toado_x { get; set; }
         public int min_toado_y { get; set; }
         public int max_toado_y { get; set; }
-
-
-
     }
 
     public class TraLoiFull_AI_VuKhiChay
@@ -252,8 +236,6 @@ namespace STM_AnNinh
         public List<VuKhiChayAI> listVuKhis { get; set; }
         public List<VuKhiChayAI> listChays { get; set; }
         public List<VuKhiChayAI> listNguois { get; set; }
-
-
     }
 
     public class VuKhiChayAI
@@ -331,7 +313,6 @@ namespace STM_AnNinh
         public int g { get; set; }
         public int b { get; set; }
         public float phantram { get; set; }
-
     }
 
     public class TraLoiFull_AI_BS
@@ -349,7 +330,6 @@ namespace STM_AnNinh
         public List<BienSoAI> listBienSoNgoaiVungs { get; set; }
         public List<LoaiXeAI> listLoaiXes { get; set; }
         public List<LoaiXeAI> listLoaiXeNgoaiVungs { get; set; }
-
     }
 
     public class BienSoAI

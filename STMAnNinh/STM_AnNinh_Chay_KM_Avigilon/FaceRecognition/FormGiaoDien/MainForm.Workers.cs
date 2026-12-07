@@ -74,7 +74,6 @@ namespace STM_AnNinh
                 if (StaticPool.isRestartAppByError)
                 {
                     MainForm_FormClosing(null, null);
-                    //Application.Exit();
                 }
                 else
                 {
@@ -83,7 +82,6 @@ namespace STM_AnNinh
                     #region tao thu muc anh đăng ký để các phần mềm client đăng ký được ảnh khuôn mặt
                     if (lastTimeCheckStatus.Date != DateTime.Now.Date)
                     {
-                        //if (configs.ipMayTinh == "10.82.160.131")
                         configs.CreateImageFolder_DKXeThang();
                         lastTimeCheckStatus = DateTime.Now;
                     }
@@ -93,10 +91,6 @@ namespace STM_AnNinh
                     databaseReconnectIndex++;
                     if (databaseReconnectIndex >= 6)
                     {
-                        //tsCountFileChoXoa.Text = "File: " + listFileChoXoas.Length.ToString() + "; " +
-                        //    "DS đối tượng KM: " + configs.nhanViens.Count.ToString() + ", " +
-                        //    "BS: " + configs.vehicles.Count.ToString();
-
                         tsCountFileChoXoa.Text = "Delete: " + recycleController.FileToDeleteCount + "/" + recycleController.FolderToDeleteCount + "; " +
                             "Faces: " + configs.nhanViens.Count.ToString() + ", " +
                             "License plates: " + configs.vehicles.Count.ToString();
@@ -130,7 +124,6 @@ namespace STM_AnNinh
                                 foreach (Control controlKM in flpDSTrungKhop.Controls)
                                 {
                                     ucFaceTCB faceKMControl = controlKM as ucFaceTCB; // danh sách còn chứa thẻ biển số
-                                    //MessageBox.Show(faceKMControl.MaDuyNhat + "  " + configs.MaDuyNhat_DongCanhBao);
                                     if (faceKMControl != null && faceKMControl.MaUID == configs.MaDuyNhat_DongCanhBao)
                                     {
                                         GoTheCanhBao(controlKM);
@@ -145,7 +138,6 @@ namespace STM_AnNinh
                                 foreach (Control controlKM in flpDSTrungKhop.Controls)
                                 {
                                     ucFaceTCB faceKMControl = controlKM as ucFaceTCB; // danh sách còn chứa thẻ biển số
-                                    //MessageBox.Show(faceKMControl.MaDuyNhat + "  " + configs.MaDuyNhat_DongCanhBao);
                                     if (faceKMControl != null && faceKMControl.ObjectKM.IdEvent == configs.IDEvent_DongCanhBao)
                                     {
                                         GoTheCanhBao(controlKM);
@@ -162,14 +154,10 @@ namespace STM_AnNinh
                         }
                     }
 
-                    //if (configs.isKhoiDongLaiPMLuc0Gio)
                     {
                         DateTime dt = configs.GetDateTimeFromServer();
                         if (dt.Hour == 0 && dt.Minute == 0 && dt.Second <= 3)
                         {
-                            //Configuration.logger.Information("Khoi dong lai may tinh luc 0 gio");
-                            //isKhoiDongLaiMayLuc0Gio = true;
-                            //Application.Restart();
                         }
                         else if (dt.Hour == 12 && dt.Minute == 0 && dt.Second <= 3)
                         {
@@ -179,7 +167,6 @@ namespace STM_AnNinh
                     #endregion
 
                     #region xoa du lieu tu dong tu 22 den 23 gio
-                    //if (DateTime.Now.Hour == 22 && DateTime.Now.Minute < 30 && recycleController.FolderToDeleteCount <= 0)
                     if (DateTime.UtcNow.Subtract(lastTimeRecycleImageFolder).TotalMinutes > 30)
                     {
                         if (!TuDongXoaDuLieuWorker.IsBusy)
@@ -206,11 +193,6 @@ namespace STM_AnNinh
                         // stop update status
                         timerStatus.Stop();
 
-                        //if (isResetThongTinCamera)
-                        //{
-                        //    // stop all lane
-                        //    StopCamera();
-                        //}
                         #endregion
 
                         #region load lai thong tin va chay lại phan mem tu dau
@@ -221,11 +203,6 @@ namespace STM_AnNinh
                         configs.LayThongTinKhaiBao();
                         configs.LoadAppSettingFile();
                         configs.LoadCameraConfigFile();
-
-                        //if (isResetThongTinCamera)
-                        //{
-                        //    StartCamera();
-                        //}
 
                         configs.ptdt_a = (double)(configs.nguongScoreCaoNhat * 100 - configs.nguongScoreThapNhat * 100) / (100 - 50);
                         configs.ptdt_b = (double)(configs.nguongScoreThapNhat * 100 - configs.ptdt_a * 50);
@@ -249,36 +226,6 @@ namespace STM_AnNinh
                     #endregion
 
                     #region check ai server status
-                    //if (DateTime.UtcNow.Subtract(lastTimeCheckAIServer).TotalSeconds > 120.0)
-                    //{
-                    //    lastTimeCheckAIServer = DateTime.UtcNow;
-
-                    //    if (configs.isCoKM && !(await aiFaceServer.IsRunning()))
-                    //    {   
-                    //        tsFaceServer.ForeColor = Color.Red;
-                    //    }
-                    //    else
-                    //    {
-                    //        tsFaceServer.ForeColor = Color.Green;
-                    //    }
-
-                    //    if (configs.isCoBS && !(await aiBienSoServer.IsRunning()))
-                    //    {
-                    //        tsANPRServer.ForeColor = Color.Red;
-                    //    }
-                    //    else
-                    //    {
-                    //        tsANPRServer.ForeColor = Color.Green;
-                    //    }
-
-                    //    if (configs.isCoDD && !(await aiHeadServer.IsRunning()))
-                    //    {
-                    //        tsHeadServer.ForeColor = Color.Red;
-                    //    }
-                    //    else
-                    //    {
-                    //        tsHeadServer.ForeColor = Color.Green;
-                    //    }
 
                     //    //if (!IsRunningkNodeJS())
                     //    //{
@@ -289,15 +236,8 @@ namespace STM_AnNinh
                     //    //{
                     //    //    tsNodeServer.ForeColor = Color.Green;
                     //    //}
-                    //}
                     #endregion
-
-
-                    //tsANPRServer.Text = "ANPR server: " + numOfANPRTask;
-                    //tsFaceServer.Text = "Face server: " + numOfFaceTask;
-                    //tsHeadServer.Text = "Human server: " + numOfHeadTask;
                 }
-
             }
             catch (Exception ex)
             {
@@ -305,86 +245,16 @@ namespace STM_AnNinh
             }
         }
 
-        //public bool IsRunningkNodeJS()
-        //{
-        //    bool ret = false;
-
-        //    try
-        //    {
-        //        string requestUrl = "http://" + imageServerIP + ":" + 5000;
-        //        var client = new RestSharp.RestClient(requestUrl);
-        //        client.Timeout = 5000;
-        //        var request = new RestSharp.RestRequest
-        //        {
-        //            Resource = "/",
-        //            Method = RestSharp.Method.GET
-        //        };
-
-        //        var response = client.Execute(request);
-        //        if (response.StatusCode == System.Net.HttpStatusCode.OK)
-        //        {
-        //            if (!string.IsNullOrEmpty(response.Content))
-        //                ret = response.Content == "STM_AnNinh !!!!";
-        //        }
-        //    }
-        //    catch (Exception ex)
-        //    {
-        //        MainForm.configs.LogError(ex);
-        //    }
-
-        //    return ret;
-        //}
-
-
-
         private void tsFaceServer_Click(object sender, EventArgs e)
         {
-            //DialogResult resultButton = MessageBox.Show("Bật AI Khuôn mặt ... ", "Thông báo", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
-            //if (resultButton == DialogResult.Yes)
-            //{
-            //    aiFaceServer.ServerIP = configs.apiFaceIP;
-            //    aiFaceServer.ServerPort = configs.apiFacePort;
-            //    aiFaceServer.APIKey = configs.apiFaceKey;
-
-            //    if (!string.IsNullOrEmpty(configs.apiFacePath) && (configs.apiFaceIP == "127.0.0.1" || configs.apiFaceIP.ToLower() == "localhost"))
-            //    {
-            //        aiFaceServer.Start(configs.apiFacePath);
-            //    }
-
-            //}
         }
 
         private void tsANPRServer_Click(object sender, EventArgs e)
         {
-            //DialogResult resultButton = MessageBox.Show("Bật AI Biển số ... ", "Thông báo", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
-            //if (resultButton == DialogResult.Yes)
-            //{
-            //    aiBienSoServer.ServerIP = configs.apiBienSoIP;
-            //    aiBienSoServer.ServerPort = configs.apiBienSoPort;
-            //    aiBienSoServer.APIKey = configs.apiBienSoKey;
-
-            //    if (!string.IsNullOrEmpty(configs.apiBienSoPath) && (configs.apiBienSoIP == "127.0.0.1" || configs.apiBienSoIP.ToLower() == "localhost"))
-            //    {
-            //        aiBienSoServer.Start(configs.apiBienSoPath);
-            //    }
-            //}
-
         }
 
         private void tsHeadServer_Click(object sender, EventArgs e)
         {
-            //DialogResult resultButton = MessageBox.Show("Bật AI Đám đông & Vùng cấm ... ", "Thông báo", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
-            //if (resultButton == DialogResult.Yes)
-            //{
-            //    aiHeadServer.ServerIP = configs.apiHeadIP;
-            //    aiHeadServer.ServerPort = configs.apiHeadPort;
-            //    aiHeadServer.APIKey = configs.apiHeadKey;
-
-            //    if (!string.IsNullOrEmpty(configs.apiHeadPath) && (configs.apiHeadIP == "127.0.0.1" || configs.apiHeadIP.ToLower() == "localhost"))
-            //    {
-            //        aiHeadServer.Start(configs.apiHeadPath);
-            //    }
-            //}
         }
 
         private void tsNodeServer_Click(object sender, EventArgs e)
@@ -403,7 +273,6 @@ namespace STM_AnNinh
             {
                 if (File.Exists(Application.StartupPath + "\\STM_AnNinh_NodeJS\\app.js"))
                 {
-
                     // create the ProcessStartInfo using "cmd" as the program to be run,
                     // and "/c " as the parameters.
                     // Incidentally, /c tells cmd that we want it to execute the command that follows,
@@ -419,7 +288,6 @@ namespace STM_AnNinh
                     // Do not create the black window.
                     procStartInfo.CreateNoWindow = true;
                     // Now we create a process, assign its ProcessStartInfo and start it
-                    //System.Diagnostics.Process proc = new System.Diagnostics.Process();
                     proc = new System.Diagnostics.Process();
                     proc.StartInfo = procStartInfo;
                     proc.Start();
@@ -427,7 +295,6 @@ namespace STM_AnNinh
                     string result = proc.StandardOutput.ReadToEnd();
                     // Display the command output.
                     Console.WriteLine(result);
-
                 }
             }
             catch (Exception objException)
@@ -457,7 +324,6 @@ namespace STM_AnNinh
                         {
                             DateTime datetimeDel = deleteTo.AddDays(-i);
                             string imageFolder = imageFolderOriginal + @"\" + datetimeDel.ToString("yyyy") + "_Thang_" + datetimeDel.ToString("MM") + @"\" + datetimeDel.ToString("dd_MM_yyyy");
-                            //imagePathDel.Enqueue(imageFolder);
                             if (System.IO.Directory.Exists(imageFolder))
                             {
                                 recycleController.AddFolder(imageFolder);
@@ -521,7 +387,6 @@ namespace STM_AnNinh
                             {
                                 Configuration.logger.Information("Cap nhat thong tin " + Application.ProductName + " " + DateTime.Now.ToString("dd/MM/yyyy HH:mm:ss"));
                                 ////update
-                                //configs.LayThongTinKhaiBao();
                                 thoiGianAutoUpdate = thoiGianUpdate;
                                 isResetThongTin = true;
                             }
@@ -533,12 +398,10 @@ namespace STM_AnNinh
                             {
                                 Configuration.logger.Information("Cap nhat thong tin CAM " + Application.ProductName + " " + DateTime.Now.ToString("dd/MM/yyyy HH:mm:ss"));
                                 ////update
-                                //configs.LayThongTinKhaiBao();
                                 thoiGianAutoUpdateCamera = thoiGianUpdateCamera;
                                 isResetThongTinCamera = true;
                             }
                         }
-
                     }
 
                     trangthaiES_Server = MainForm.configs.GetStatus_Elasticsearch_service();
@@ -561,7 +424,6 @@ namespace STM_AnNinh
         #region timer synchronyze date time from server
         private void ServerTime_Tick(object sender, EventArgs e)
         {
-
             configs.ServerTimeNow.AddSeconds(1);
             tsDateTime.Text = configs.ServerTimeNow.ToString("dd/MM/yyyy HH:mm:ss");
             configs.ServerTimeNow = configs.ServerTimeNow.AddSeconds(1);
@@ -638,8 +500,6 @@ namespace STM_AnNinh
                         if (configs.cameras[i].Enable)
                         {
                             HashSet<FileChoXoa> hashFileDaXuLys = new HashSet<FileChoXoa>();
-                            //Console.WriteLine("ucCameras[i].listFileChoXoas = " + ucCameras[i].listFileChoXoas.Count);
-
 
                             if (ucCameras[i].listFileChoXoas.Count() > 10)
                             {
@@ -694,10 +554,8 @@ namespace STM_AnNinh
                                             ucCameras[i].listFileCoDuLieu_RoiDis.TryRemove(fileAnh, out temp);
                                             isXoaFile = false;
                                         }
-                                        //Console.WriteLine("fileToDelete = " + fileToDelete.Count);
                                         if (isXoaFile)
                                         {
-                                            //fileToDelete.Enqueue(fileAnh);
                                             recycleController.AddFile(fileAnh);
                                             if (fileAnhTC.Length > 0)
                                             {
@@ -712,15 +570,12 @@ namespace STM_AnNinh
 
                             if (hashFileDaXuLys.Count > 0)
                             {
-
                                 foreach (FileChoXoa fileChoXoa in hashFileDaXuLys)
                                 {
                                     DateTime outDT = DateTime.Now;
                                     ucCameras[i].listFileChoXoas.TryRemove(fileChoXoa, out outDT);
                                 }
-
                             }
-
                         }
                     }
                 }

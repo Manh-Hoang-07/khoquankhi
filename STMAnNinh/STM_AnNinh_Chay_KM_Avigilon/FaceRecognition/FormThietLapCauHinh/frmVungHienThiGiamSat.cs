@@ -34,7 +34,6 @@ namespace STM_AnNinh
         public frmVungHienThiGiamSat()
         {
             InitializeComponent();
-
        }
 
         private Camera currentCamera = null;
@@ -139,9 +138,6 @@ namespace STM_AnNinh
                     for (int i = 0; i < polyGioiHan.Count; i++)
                     {
                         polyVungCam_anhNho.Add(new Point(polyGioiHan[i].X * 640 / widthBmp, polyGioiHan[i].Y * 480 / heightBmp));
-                        //MessageBox.Show("x " + polyVungCam[i].X * 640 / widthBmp + "   y " + polyVungCam[i].Y * 480 / heightBmp);
-
-                        //m_aPolygon[i] = new Point(polyVungCam[i].X * 640 / widthBmp, polyVungCam[i].Y * 480 / heightBmp);
                     }
 
                     if (polyVungCam_anhNho.Count > 0)
@@ -158,7 +154,6 @@ namespace STM_AnNinh
             {
                 MessageBox.Show(ex.ToString());
             }
-            
         }
 
         private void btnClose_Click(object sender, EventArgs e)
@@ -177,6 +172,5 @@ namespace STM_AnNinh
 
             this.DialogResult = DialogResult.OK;
         }
-
     }
 }

@@ -22,7 +22,6 @@ namespace STM_AnNinh
             iddoituong = "";
             tendoituong = "";
             thongtinxoa = 0;//0-xoa file, 1-xoa theo iddoituong, 2-xoa toan bo bang tbldoituong trong elastic
-
         }
         public string filevector { get; set; }
         public int countlimit { get; set; }
@@ -66,7 +65,6 @@ namespace STM_AnNinh
         }
         public string command { get; set; }
         public int loaiPhuongTien { get; set; }
-
     }
 
     public class ThongTinResponseAI
@@ -110,8 +108,6 @@ namespace STM_AnNinh
         public string face_vector1 { get; set; }
         public string face_vector2 { get; set; }
         public string key { get; set; }
-
-
     }
 
     public class ObjectRequestAIFace
@@ -212,7 +208,6 @@ namespace STM_AnNinh
         public int plate_h_max { get; set; }
         public int modexuly { get; set; }
         public string key { get; set; }
-
     }
 
     public class ThongTinRequestPose
@@ -222,32 +217,13 @@ namespace STM_AnNinh
         {
             fileanh = "";
             fileanhluu = "";
-            //rec_gh_x = 0;
-            //rec_gh_y = 0;
-            //rec_gh_w = 0;
-            //rec_gh_h = 0;
-            //plate_w_min = 0;
-            //plate_w_max = 0;
-            //plate_h_min = 0;
-            //plate_h_max = 0;
             modexuly = 0; //0 - pose dung cho vung cam, 1 - phat hien nguoi nga/nam
             key = MainForm.configs.apiPoseKey;
-            //sizeanhdetect = 1; //0-320, 1-640 cỡ ảnh detect biển số
         }
         public string fileanh { get; set; }
         public string fileanhluu { get; set; }
-        //public int rec_gh_x { get; set; }
-        //public int rec_gh_y { get; set; }
-        //public int rec_gh_w { get; set; }
-        //public int rec_gh_h { get; set; }
-        //public int plate_w_min { get; set; }
-        //public int plate_w_max { get; set; }
-        //public int plate_h_min { get; set; }
-        //public int plate_h_max { get; set; }
         public int modexuly { get; set; }
         public string key { get; set; }
-        //public int sizeanhdetect { get; set; }
-
     }
 
     public class ThongTinRequestVuKhiChay
@@ -280,7 +256,6 @@ namespace STM_AnNinh
         public int modexuly { get; set; }
         public string key { get; set; }
         public int sizeanhdetect { get; set; }
-
     }
 
     public class ThongTinRequestDanhNhau
@@ -289,31 +264,10 @@ namespace STM_AnNinh
         public ThongTinRequestDanhNhau()
         {
             listfileanhs = new List<string>();
-            //rec_gh_x = 0;
-            //rec_gh_y = 0;
-            //rec_gh_w = 0;
-            //rec_gh_h = 0;
-            //plate_w_min = 0;
-            //plate_w_max = 0;
-            //plate_h_min = 0;
-            //plate_h_max = 0;
-            //modexuly = 0; //0 - vu khi + chay khoi, 1 - vu khi only, 2 - chay khoi only        
             key = MainForm.configs.apiDanhNhauKey;
-            //sizeanhdetect = 1; //0-320, 1-640 cỡ ảnh detect biển số
         }
         public List<string> listfileanhs { get; set; }
-        //public int rec_gh_x { get; set; }
-        //public int rec_gh_y { get; set; }
-        //public int rec_gh_w { get; set; }
-        //public int rec_gh_h { get; set; }
-        //public int plate_w_min { get; set; }
-        //public int plate_w_max { get; set; }
-        //public int plate_h_min { get; set; }
-        //public int plate_h_max { get; set; }
-        //public int modexuly { get; set; }
         public string key { get; set; }
-        //public int sizeanhdetect { get; set; }
-
     }
 
     public class ThongTinRequestKhoiChay
@@ -332,7 +286,6 @@ namespace STM_AnNinh
             object_h_max = 0;
             re_check = false;
             key = MainForm.configs.apiVuKhiKey;
-
         }
         public string fileanh { get; set; }
         public int rec_gh_x { get; set; }
@@ -345,7 +298,6 @@ namespace STM_AnNinh
         public int object_h_max { get; set; }
         public bool re_check { get; set; }
         public string key { get; set; }
-
     }
 
     public class ThongTinRequestBS

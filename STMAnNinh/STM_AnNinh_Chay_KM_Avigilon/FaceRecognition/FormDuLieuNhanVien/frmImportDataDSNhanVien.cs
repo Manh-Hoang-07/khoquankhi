@@ -293,9 +293,7 @@ namespace STM_AnNinh
                                         else
                                         {
                                             gioiTinh = 0;
-                                            //gioiTinh = Convert.ToInt16(row.Cells[4].Value.ToString().Trim().Normalize());
                                         }
-
                                     }
 
                                     string dienThoai = row.Cells[4].Value.ToString().Trim().Normalize();
@@ -312,18 +310,6 @@ namespace STM_AnNinh
                                     string nhom = row.Cells[12].Value.ToString().Trim().Normalize();
 
                                     DateTime ngayPhatLenhTruyTim = new DateTime(1970,1,1);
-                                    //if (!string.IsNullOrEmpty(row.Cells[17].Value.ToString()))
-                                    //{
-                                    //    if (row.Cells[17].Value.ToString().Trim().Normalize().Length == "dd/MM/yyyy HH:mm:ss".Length)
-                                    //    {
-                                    //        ngayPhatLenhTruyTim = DateTime.ParseExact(row.Cells[17].Value.ToString().Trim().Normalize(), "dd/MM/yyyy HH:mm:ss", System.Globalization.CultureInfo.InvariantCulture);
-                                    //    }
-                                    //    if (row.Cells[17].Value.ToString().Trim().Normalize().Length == "dd/MM/yyyy".Length)
-                                    //    {
-                                    //        ngayPhatLenhTruyTim = DateTime.ParseExact(row.Cells[17].Value.ToString().Trim().Normalize(), "dd/MM/yyyy", System.Globalization.CultureInfo.InvariantCulture);
-                                    //    }
-                                    //}
-
 
                                     string donViTruyTim = "";
                                     string lyDoTruyTim = "";
@@ -331,7 +317,6 @@ namespace STM_AnNinh
                                     string tenThuMucAnh = "";
                                     string tenFileAnh = row.Cells[13].Value.ToString().Trim().Normalize();
                                     string tenFileAnh_phu = row.Cells[14].Value.ToString().Trim().Normalize();
-
 
                                     if (hoTenNhanVien == "")
                                     {
@@ -399,21 +384,12 @@ namespace STM_AnNinh
                                             pathAnhThe1_phu = txtFileName.Text.Substring(0, txtFileName.Text.LastIndexOf("\\") + 1)
                                                                 + tenThuMucAnh + "\\" + tenFileAnh_phu + ".jpg";
                                         }
-                                        //else if (!string.IsNullOrEmpty(maSoNhanVien))
-                                        //{
-                                        //    pathAnhThe1 = txtFileName.Text.Substring(0, txtFileName.Text.LastIndexOf("\\") + 1)
-                                        //                        + tenThuMucAnh + "\\" + maSoNhanVien + ".jpg";
-                                        //    pathAnhThe1_phu = txtFileName.Text.Substring(0, txtFileName.Text.LastIndexOf("\\") + 1)
-                                        //                        + tenThuMucAnh + "\\" + maSoNhanVien + ".jpg";
-                                        //}
                                             
-                                        //MessageBox.Show(pathAnhThe1);
                                         string pathAnhThe2 = pathAnhThe1.Replace(".jpg", ".png");
                                         string pathAnhThe2_phu = pathAnhThe1_phu.Replace(".jpg", ".png");
                                         string pathAnhThe3 = pathAnhThe2.Replace(".png", ".bmp");
                                         string pathAnhThe3_phu = pathAnhThe2_phu.Replace(".png", ".bmp");
 
-                                        //MessageBox.Show(pathAnhThe1);
                                         if (System.IO.File.Exists(pathAnhThe1))
                                             AnhThe = (Bitmap)Image.FromFile(pathAnhThe1);
                                         else if (System.IO.File.Exists(pathAnhThe2))
@@ -469,8 +445,6 @@ namespace STM_AnNinh
                                                                                                 
                                                 //trich xuat dac trung
                                                 TrichXuatDacTrung(pathFileAnh_phu, ref fileAnhMoi_phu);
-
-                                                //nhanVien.FileAnhKhuonMatChinh = fileAnhMoi;
                                             }
                                             jsonAnhThe_phu.fileAnh = fileAnhMoi_phu;
                                             jsonAnhThe_phu.anhChinh = false;
@@ -480,13 +454,11 @@ namespace STM_AnNinh
                                         ////////////////////////////////
 
                                         #endregion
-                                        //nhanVien.GioiHanDiemDoiChieu = 40;
 
                                         if (fileAnhMoi != "")
                                         {
                                             rowCompleteCount++;
 
-                                            //MainForm.configs.AddTheThangSinhVien(theThangSinhVien);
                                             MainForm.configs.AddNhanVien(nhanVien);
                                             System.Threading.Thread.Sleep(1);
                                             UISync.Execute(() => row.DefaultCellStyle.BackColor = Color.Green);
@@ -496,13 +468,8 @@ namespace STM_AnNinh
                                             UISync.Execute(() => row.DefaultCellStyle.BackColor = Color.Yellow);
                                         }
                                     }
-
                                 }
                             }
-                            //else
-                            //{
-                            //    backgroundWorker1.ReportProgress(i, "Cells [" + i + "] is NULL");
-                            //}
                         }
                         catch (Exception ex)
                         {
@@ -517,7 +484,6 @@ namespace STM_AnNinh
                 {
                     MessageBox.Show("Do Work: " + ex.ToString());
                     labelImportStatus.SafeInvoke(d => d.Text = ex.Message);
-                   // MainForm.configs.LogError("Import Data: " + ex.ToString());
                 }
                 finally
                 {
@@ -541,8 +507,6 @@ namespace STM_AnNinh
                     Resource = "/NhanDangKhuonMatAI0",
                     Method = RestSharp.Method.POST
                 };
-                //request.AddHeader("Content-Type", "application/json; charset=utf-8");
-                //request.RequestFormat = DataFormat.Json;
 
                 ObjectRequestAIFace ttRequet = new ObjectRequestAIFace();
                 ttRequet.input_img_path = fileAnh;
@@ -558,13 +522,11 @@ namespace STM_AnNinh
                     List<Bitmap> listAnhDoiTuongCrops = new List<Bitmap>();
                     List<string> listFileVectors = new List<string>();
 
-                    //MessageBox.Show(response.Content);
                     List<ObjectResponseAIFace> ob = JsonConvert.DeserializeObject<List<ObjectResponseAIFace>>(response.Content);
                     if (ob.Count > 0)
                     {
                        fileAnhMoi = ob[0].face_img_path;
                     }
-                    
                 }
              
                 #endregion
@@ -573,7 +535,6 @@ namespace STM_AnNinh
             {
                 MessageBox.Show(ex.ToString());
             }
-            
         }
 
         private void backgroundWorker1_ProgressChanged(object sender, ProgressChangedEventArgs e)
@@ -593,7 +554,6 @@ namespace STM_AnNinh
 
         private void backgroundWorker1_RunWorkerCompleted(object sender, RunWorkerCompletedEventArgs e)
         {
-            //MainForm.configs.LoadSite();
             MainForm.configs.LoadNhanviens();
 
             labelImportStatus.SafeInvoke(d => d.Text = StaticPool.language != "en-US" ? "ĐÃ NHẬP XONG " + rowCompleteCount + " ĐỐI TƯỢNG" : rowCompleteCount + " SUBJECTS HAVE IMPORTED");
@@ -624,6 +584,5 @@ namespace STM_AnNinh
             }
         }
         #endregion 
-
     }
 }

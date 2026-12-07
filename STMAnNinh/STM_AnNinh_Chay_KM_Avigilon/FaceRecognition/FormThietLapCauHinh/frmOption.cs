@@ -51,7 +51,6 @@ namespace STM_AnNinh
             if (StaticPool.isCoVungCam || StaticPool.isCoDamDong || StaticPool.isCoDanhNhau || StaticPool.isCoNguoiRoiViTri || StaticPool.isCoNga)
             {
                 groupBoxNguoi.Visible = true;
-                //groupBoxKhungXuong.Visible = true;
                 if (StaticPool.isCoDanhNhau)
                 {
                     groupBoxDanhNhau.Visible = true;
@@ -252,7 +251,6 @@ namespace STM_AnNinh
         #region form closing
         private void frmOption_FormClosing(object sender, FormClosingEventArgs e)
         {
-            
         }
         #endregion
 
@@ -279,12 +277,10 @@ namespace STM_AnNinh
             MainForm.configs.dungLuongXoaTran = (int)numDungLuongXoaTran.Value;
             if (MainForm.configs.dungLuongXoaTran > 100) //100gb
             {
-                //string tenOCung = MainForm.configs.imageFolderOriginal.Substring(0, 1).ToUpper();
                 string tenOCung = "D";
                 double fullspace = 0;
                 if (MainForm.configs.CheckDungLuongFullOCung(tenOCung, ref fullspace))
                 {
-                    //MessageBox.Show(fullspace.ToString());
                     double half_FullSpace = fullspace / 2;
                     if (MainForm.configs.dungLuongXoaTran > half_FullSpace)
                     {
@@ -382,8 +378,6 @@ namespace STM_AnNinh
             MainForm.configs.UpdateCompanyInfo(txtCompanyName.Text, txtCompanyAddress.Text, txtTel.Text, txtWebsite.Text, picCompanyLogo.Image, txtCompanyNameReport.Text, txtCompanyAddressReport.Text);
 
             MainForm.configs.UpdateCapNhapThongTin();   
-            
-            
         }        
         #endregion
 
@@ -399,7 +393,6 @@ namespace STM_AnNinh
 
         private void tabControl1_SelectedIndexChanged(object sender, EventArgs e)
         {
-            
         }
 
         private void label37_DoubleClick(object sender, EventArgs e)
@@ -409,13 +402,6 @@ namespace STM_AnNinh
 
         private void trackBar1_MouseUp(object sender, MouseEventArgs e)
         {
-            //lblNguongChinhXac.Text = trackBar1.Value.ToString() + "%";
-            //nguongChonTrackbarDoiChieu = trackBar1.Value;
-            //if(nguongChinhXac < 0.45)
-            //    nguongChinhXac = 0.45
-            //y = ax+b
-            //nguongChinhXac = (trackBar1.Value * a + b) * 0.01;
-            //MessageBox.Show(nguongChinhXac.ToString());
         }
 
         private void trackBar1_Scroll(object sender, EventArgs e)
@@ -424,8 +410,6 @@ namespace STM_AnNinh
             double tempNguongChinhXac= (trackBar1.Value * MainForm.configs.ptdt_a + MainForm.configs.ptdt_b) * 0.01;
             lblScoreQuydoi.Text = "[Score: " + tempNguongChinhXac.ToString() + " ] ";
         }
-
-
 
         private void btnDiemMacDinh_Click(object sender, EventArgs e)
         {
@@ -475,7 +459,6 @@ namespace STM_AnNinh
             }
         }
 
-
         private void btnMacDinh_Click(object sender, EventArgs e)
         {
             StaticPool.SetValue(numValCamera, (decimal)18);
@@ -483,7 +466,6 @@ namespace STM_AnNinh
             StaticPool.SetValue(numValKhuonMat, 30);
             StaticPool.SetValue(numValBienSo, 30);
             StaticPool.SetValue(numValDamDong, 30);
-
         }
 
         private void btnFaceEmotionKey_Click(object sender, EventArgs e)
@@ -537,7 +519,6 @@ namespace STM_AnNinh
                 if (retStr != "")
                 {
                     retStr = retStr.Replace("\"", "");
-                    //MessageBox.Show(retStr);
                     string key = "ToiYeuBB_AIKC=" + retStr.ToUpper();
                     MainForm.configs.apiVuKhiKey = Configuration.Encrypt(key);
                     txtAPIVuKhiKey.Text = MainForm.configs.apiVuKhiKey;
@@ -611,12 +592,10 @@ namespace STM_AnNinh
 
         private void label37_Click(object sender, EventArgs e)
         {
-
         }
 
         private void numValCamera_ValueChanged(object sender, EventArgs e)
         {
-
         }
 
         private void btnBrowseFacePath_Click(object sender, EventArgs e)
@@ -715,14 +694,12 @@ namespace STM_AnNinh
             MainForm.configs.Restart_Elasticsearch_service();
 
             txtES_Status.Text = DateTime.Now.ToString("dd/mm/yyyy HH:mm:ss") + " --- " + MainForm.configs.GetStatus_Elasticsearch_service();
-
         }
 
         private void btnESserviceStop_Click(object sender, EventArgs e)
         {
             MainForm.configs.Stop_Elasticsearch_service();
             txtES_Status.Text = DateTime.Now.ToString("dd/mm/yyyy HH:mm:ss") + " --- " + MainForm.configs.GetStatus_Elasticsearch_service();
-
         }
 
         private void button3_Click(object sender, EventArgs e)
@@ -748,6 +725,4 @@ namespace STM_AnNinh
             }
         }
     }
-
-
 }

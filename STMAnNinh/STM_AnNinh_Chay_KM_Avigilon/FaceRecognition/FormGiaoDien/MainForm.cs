@@ -44,15 +44,6 @@ namespace STM_AnNinh
 
         public static RecycleController recycleController = new RecycleController();
 
-        //public static AIServer aiFaceServer = new AIServer("Welcome BienBac Face API!");
-        //public static AIServer aiBienSoServer = new AIServer("Welcome BienBac BienSo API!");
-        //public static AIServer aiHeadServer = new AIServer("Welcome BienBac HeadNguoiColor API!");
-        //public static AIServer aiFaceEmotionServer = new AIServer("Welcome BienBac FaceEmotion API!");
-        //public static AIServer aiPoseServer = new AIServer("Welcome BienBac HeadNguoiColor API!");
-        //public static AIServer aiDanhNhauServer = new AIServer("Welcome BienBac BienSo API!");
-        //public static AIServer aiVuKhiServer = new AIServer("Welcome BienBac VuKhi_KhoiChay API!");
-
-
         #endregion
 
         #region constructor
@@ -75,13 +66,11 @@ namespace STM_AnNinh
             BatChongNhay();
             KhoiTaoEventForm();
 
-
             leftBoderBtn = new Panel();
             leftBoderBtn.Size = new System.Drawing.Size(3, icbHeThong.Height);
             panelMenu.Controls.Add(leftBoderBtn);
             hideSubMenu();
 
-            // CustomFormEventCLick();
             Configuration.logger.Information("########################################################################################");
             Configuration.logger.Information("Start Application");
 
@@ -96,17 +85,13 @@ namespace STM_AnNinh
 
             if (configs.oemInfo == "PMH")
             {
-
                 /*Thiết lập ẩn các menu không cần thiết*/
                 this.msReport.Visible = false;
-
             }
             if (configs.oemInfo == "MOBIFONE")
             {
                 /*Thiết lập ẩn các menu không cần thiết*/
                 this.msReport.Visible = false;
-
-                //labelWelcome.Text = "mFace";
             }
 
             this.labelWelcome.Text = StaticPool.SystemName;
@@ -204,7 +189,6 @@ namespace STM_AnNinh
             childForm.TopLevel = false;
             childForm.FormBorderStyle = FormBorderStyle.None;
             childForm.Dock = DockStyle.Fill;
-            //panelBaoCao.Controls.Add(childForm);
             childForm.BringToFront();
             childForm.Show();
             labelTitleChildForm.Text = childForm.Text;
@@ -230,8 +214,6 @@ namespace STM_AnNinh
 
                 labelTitleChildForm.Text = currentBtn.Tag.ToString();
             }
-
-
         }
         private void ActivateMenuButtonBottom(object senderBtn, Color color)
         {
@@ -239,10 +221,7 @@ namespace STM_AnNinh
             {
                 DefaultColorForPrevButton();
                 currentBtn = (IconButton)senderBtn;
-
             }
-
-
         }
 
         private void ActivateSubMenuButton(object senderBtn, Color color)
@@ -252,7 +231,6 @@ namespace STM_AnNinh
                 DefaultColorForPrevButton();
                 //Button
                 currentBtn = (IconButton)senderBtn;
-                //currentBtn.BackColor = Color.FromArgb(37,36,88);
                 currentBtn.ForeColor = color;
                 currentBtn.IconColor = color;
                 // left border button
@@ -264,7 +242,6 @@ namespace STM_AnNinh
                 //icon current child form
                 iconCurrentChildForm.IconChar = currentBtn.IconChar;
                 iconCurrentChildForm.IconColor = color;
-
 
                 labelTitleChildForm.Text = currentBtn.Tag.ToString();
             }
@@ -297,7 +274,6 @@ namespace STM_AnNinh
             else
             {
                 subMenu.Visible = false;
-
             }
         }
 
@@ -319,7 +295,6 @@ namespace STM_AnNinh
             this._MaxButton.Click += new System.EventHandler(this._MaxButton_Click);
             this._MinButton.Click += new System.EventHandler(this._MinButton_Click);
             this.panelTilebar.MouseDown += new System.Windows.Forms.MouseEventHandler(this.panelTitleBar_MouseDown);
-
         }
 
         private void MainForm_Resize(object sender, EventArgs e)
@@ -340,7 +315,6 @@ namespace STM_AnNinh
 
         private void _MaxButton_Click(object sender, EventArgs e)
         {
-
             if (this.WindowState == FormWindowState.Normal)
             {
                 formSize = this.ClientSize;
@@ -372,7 +346,6 @@ namespace STM_AnNinh
                         this.Padding = new Padding(borderSize);
                     break;
             }
-
         }
 
         #endregion
@@ -476,16 +449,6 @@ namespace STM_AnNinh
         #endregion
 
         #region
-        //bool isTopPanelDragged = false;
-        //bool isWindowMaximized = false;
-        //Point offset;
-        //System.Drawing.Size _normalWindowSize;
-        //Point _normalWindowLocation = Point.Empty;
-
-
-        //private void CustomFormEventCLick()
-        //{
-        //   this.FormBorderStyle = FormBorderStyle.None;
 
         //    //panelTilebar.MouseDown += new System.Windows.Forms.MouseEventHandler(this.TopPanel_MouseDown);
         //    //panelTilebar.MouseMove += new System.Windows.Forms.MouseEventHandler(this.TopPanel_MouseMove);
@@ -493,101 +456,6 @@ namespace STM_AnNinh
         //    //_CloseButton.Click += new System.EventHandler(_CloseButton_Click);
         //    //_MaxButton.Click += new System.EventHandler(_MaxButton_Click);
 
-        //}
-        //private void TopPanel_MouseDown(object sender, MouseEventArgs e)
-        //{
-        //    if (e.Button == MouseButtons.Left)
-        //    {
-        //        isTopPanelDragged = true;
-        //        Point pointStartPosition = this.PointToScreen(new Point(e.X, e.Y));
-        //        offset = new Point();
-        //        offset.X = this.Location.X - pointStartPosition.X;
-        //        offset.Y = this.Location.Y - pointStartPosition.Y;
-        //    }
-        //    else
-        //    {
-        //        isTopPanelDragged = false;
-        //    }
-        //    if (e.Clicks == 2)
-        //    {
-        //        isTopPanelDragged = false;
-        //        _MaxButton_Click(sender, e);
-        //    }
-        //}
-
-        //private void TopPanel_MouseMove(object sender, MouseEventArgs e)
-        //{
-        //    if (isTopPanelDragged)
-        //    {
-        //        Point newPoint = panelTilebar.PointToScreen(new Point(e.X, e.Y));
-        //        newPoint.Offset(offset);
-        //        this.Location = newPoint;
-
-        //        if (this.Location.X > 2 || this.Location.Y > 2)
-        //        {
-        //            if (isWindowMaximized)
-        //            {
-        //                this.Location = _normalWindowLocation;
-        //                this.Size = _normalWindowSize;
-        //                _MaxButton.CFormState = MinMaxButton.CustomFormState.Normal;
-        //                isWindowMaximized = false;
-        //            }
-        //        }
-
-        //    }
-        //}
-
-        //private void TopPanel_MouseUp(object sender, MouseEventArgs e)
-        //{
-        //    isTopPanelDragged = false;
-        //    if (this.Location.Y <= 5)
-        //    {
-        //        if (!isWindowMaximized)
-        //        {
-        //            _normalWindowSize = this.Size;
-        //            _normalWindowLocation = this.Location;
-
-        //            Rectangle rect = Screen.FromControl(this).WorkingArea;
-        //            this.Location = Screen.FromControl(this).WorkingArea.Location;
-        //            this.Size = new System.Drawing.Size(rect.Width, rect.Height);
-        //            _MaxButton.CFormState = MinMaxButton.CustomFormState.Maximize;
-        //            isWindowMaximized = true;
-        //        }
-        //    }
-        //}
-
-        //private void _CloseButton_Click(object sender, EventArgs e)
-        //{
-        //    this.Close();
-        //}
-
-        //private void _MaxButton_Click(object sender, EventArgs e)
-        //{
-
-        //    if (isWindowMaximized)
-        //    {
-        //        this.Location = _normalWindowLocation;
-        //        this.Size = _normalWindowSize;
-        //        _MaxButton.CFormState = MinMaxButton.CustomFormState.Normal;
-        //        isWindowMaximized = false;
-        //    }
-        //    else
-        //    {
-        //        _normalWindowSize = this.Size;
-        //        _normalWindowLocation = this.Location;
-
-        //        Rectangle rect = Screen.FromControl(this).WorkingArea;
-        //        this.Location = Screen.FromControl(this).WorkingArea.Location;
-        //        this.Size = new System.Drawing.Size(rect.Width, rect.Height);
-        //        _MaxButton.CFormState = MinMaxButton.CustomFormState.Maximize;
-        //        isWindowMaximized = true;
-        //    }
-        //}
-
-        //private void _MinButton_Click(object sender, EventArgs e)
-        //{
-        //    this.WindowState = FormWindowState.Minimized;
-        //}
         #endregion
 
         #region load main form        
@@ -630,7 +498,6 @@ namespace STM_AnNinh
                 icbTroGiup.Tag = "SUPPORT";
                 icbTG_HDSD.Tag = "User manual";
                 icbTG_HoTroOnline.Tag = "Online support";
-                //icbTG_NgonNgu.Tag = "English";
                 icbTG_GioiThieu.Tag = "About";
                 lblUserName.Tag = "Not Logged In";
                 icbDangNhap.Tag = "SIGN IN";
@@ -652,7 +519,6 @@ namespace STM_AnNinh
                 icbTroGiup.Tag = "TRỢ GIÚP";
                 icbTG_HDSD.Tag = "Hướng dẫn sử dụng";
                 icbTG_HoTroOnline.Tag = "Hỗ trợ online";
-                //icbTG_NgonNgu.Tag = "English";
                 icbTG_GioiThieu.Tag = "Giới thiệu";
                 lblUserName.Tag = "Chưa đăng nhập";
                 icbDangNhap.Tag = "Đăng nhập";
@@ -705,21 +571,9 @@ namespace STM_AnNinh
 
             Environment.CurrentDirectory = Application.StartupPath;
             // notify icon
-            //titleApp = Assembly.GetExecutingAssembly().GetCustomAttribute<AssemblyTitleAttribute>().Title;
-            //notifyIcon1.Text = StaticPool.SystemName;
-            //notifyIcon1.BalloonTipText = StaticPool.SystemName;
-            //notifyIcon1.BalloonTipTitle = StaticPool.SystemName;
-
-            //if (Screen.FromControl(this).Bounds.Width < 1900)
-            //{
-            //    labelCamera.Font = new Font("Arial", 10, FontStyle.Regular);
-            //    labelNhanVien.Font = new Font("Arial", 10, FontStyle.Regular);
-            //    labelKhuonMat.Font = new Font("Arial", 10, FontStyle.Regular);
-            //}
 
             // TITLE
             this.Text = StaticPool.SystemName + " - Version " + Application.ProductVersion + StaticPool.demoCode;
-            //this.Text += " - Version " + Application.ProductVersion;
 
             // hiển thị tên công ty ở status bar
             if (configs.companyName != "")
@@ -737,65 +591,9 @@ namespace STM_AnNinh
 
             configs.LoadAppSettingFile();
 
-
             #region start AI server
-            //aiFaceServer.ServerIP = configs.apiFaceIP;
-            //aiFaceServer.ServerPort = configs.apiFacePort;
-            //aiFaceServer.APIKey = configs.apiFaceKey;
 
-            //if (!string.IsNullOrEmpty(configs.apiFacePath) && (configs.apiFaceIP == "127.0.0.1" || configs.apiFaceIP.ToLower() == "localhost"))
-            //    aiFaceServer.Start(configs.apiFacePath);
-
-            //aiBienSoServer.ServerIP = configs.apiBienSoIP;
-            //aiBienSoServer.ServerPort = configs.apiBienSoPort;
-            //aiBienSoServer.APIKey = configs.apiBienSoKey;
-
-            //if (!string.IsNullOrEmpty(configs.apiBienSoPath) && (configs.apiBienSoIP == "127.0.0.1" || configs.apiBienSoIP.ToLower() == "localhost"))
-            //    aiBienSoServer.Start(configs.apiBienSoPath);
-
-            //aiHeadServer.ServerIP = configs.apiHeadIP;
-            //aiHeadServer.ServerPort = configs.apiHeadPort;
-            //aiHeadServer.APIKey = configs.apiHeadKey;
-
-            //if (!string.IsNullOrEmpty(configs.apiHeadPath) && (configs.apiHeadIP == "127.0.0.1" || configs.apiHeadIP.ToLower() == "localhost"))
-            //    aiHeadServer.Start(configs.apiHeadPath);
-
-
-            //callVBScipt(Application.StartupPath + @"\STM_AnNinh_NodeJS", "launchquie.vbs");
-            //callVBScipt(Application.StartupPath + @"\STM_ANNINH_AI", "launchquietAIBS.vbs");
-            //callVBScipt(Application.StartupPath + @"\STM_ANNINH_AI", "launchquietAIKM.vbs");
-            //callVBScipt(Application.StartupPath + @"\STM_ANNINH_AI", "launchquietAIAN.vbs");
-
-            //System.Diagnostics.Process.Start(Application.StartupPath + @"\STM_ANNINH_AI\" + "launchquietAIAN.bat");
-            //System.Diagnostics.Process.Start(Application.StartupPath + @"\STM_ANNINH_AI\" + "launchquietAIKM.bat");
-            //System.Diagnostics.Process.Start(Application.StartupPath + @"\STM_ANNINH_AI\" + "launchquietAIAN.bat");
-
-
-            //aiFaceEmotionServer.ServerIP = configs.apiFaceEmotionIP;
-            //aiFaceEmotionServer.ServerPort = configs.apiFaceEmotionPort;
-            //aiFaceEmotionServer.APIKey = configs.apiFaceEmotionKey;
-            //if (!string.IsNullOrEmpty(configs.apiFaceEmotionPath) && (configs.apiFaceEmotionIP == "127.0.0.1" || configs.apiFaceEmotionIP.ToLower() == "localhost"))
-            //    aiFaceEmotionServer.Start(configs.apiFaceEmotionPath);
-
-            //aiPoseServer.ServerIP = configs.apiPoseIP;
-            //aiPoseServer.ServerPort = configs.apiPosePort;
-            //aiPoseServer.APIKey = configs.apiPoseKey;
-            //if (!string.IsNullOrEmpty(configs.apiPosePath) && (configs.apiPoseIP == "127.0.0.1" || configs.apiPoseIP.ToLower() == "localhost"))
-            //    aiPoseServer.Start(configs.apiPosePath);
-
-            //aiVuKhiServer.ServerIP = configs.apiVuKhiIP;
-            //aiVuKhiServer.ServerPort = configs.apiVuKhiPort;
-            //aiVuKhiServer.APIKey = configs.apiVuKhiKey;
-            //if (!string.IsNullOrEmpty(configs.apiVuKhiPath) && (configs.apiVuKhiIP == "127.0.0.1" || configs.apiVuKhiIP.ToLower() == "localhost"))
-            //    aiVuKhiServer.Start(configs.apiVuKhiPath);
-
-            //aiDanhNhauServer.ServerIP = configs.apiDanhNhauIP;
-            //aiDanhNhauServer.ServerPort = configs.apiDanhNhauPort;
-            //aiDanhNhauServer.APIKey = configs.apiDanhNhauKey;
-            //if (!string.IsNullOrEmpty(configs.apiDanhNhauPath) && (configs.apiDanhNhauIP == "127.0.0.1" || configs.apiDanhNhauIP.ToLower() == "localhost"))
-            //    aiDanhNhauServer.Start(configs.apiDanhNhauPath);
             #endregion
-
 
             #region login
             Login(null);
@@ -803,11 +601,6 @@ namespace STM_AnNinh
 
             if (!configs.isLockMaxMinProgram)
             {
-                //this.WindowState = FormWindowState.Minimized;
-                //notifyIcon1.Visible = true;
-                //notifyIcon1.ShowBalloonTip(100);
-                //this.ShowInTaskbar = false;
-                //this.Hide();
             }
 
             configs.ptdt_a = (double)(configs.nguongScoreCaoNhat * 100 - configs.nguongScoreThapNhat * 100) / (100 - 50);
@@ -839,11 +632,8 @@ namespace STM_AnNinh
 
             trangthaiES_Server = MainForm.configs.GetStatus_Elasticsearch_service();
             tsTrangThaiES.Text = "ES " + trangthaiES_Server;
-            //_MaxButton_Click(null, null);
-            //this.SetDesktopLocation(960, 0);
             this.WindowState = FormWindowState.Maximized;
         }
-
 
         private void callVBScipt(string vbsDirPath, string vbsName)
         {
@@ -855,7 +645,6 @@ namespace STM_AnNinh
             scriptProc.Start();
             scriptProc.WaitForExit(); // <-- Optional if you want program running until your script exit
             scriptProc.Close();
-
         }
         private void DatLaiLayoutGiaoDien()
         {
@@ -903,7 +692,6 @@ namespace STM_AnNinh
                 ColumnStyle style33 = styles3[3];
                 style33.Width = (float)configs.rongPanelBienSo;
 
-
                 if (configs.rongPanelBienSo + configs.rongPanelKhuonMat == 100)
                 {
                     //lable damdong
@@ -914,12 +702,10 @@ namespace STM_AnNinh
                 ColumnStyle style35 = styles3[5];
                 style35.Width = 100 - (float)configs.rongPanelBienSo - (float)configs.rongPanelKhuonMat;
 
-
                 // Vẽ panel hiển thị camera (2 cột x 5 hàng)
                 TableLayoutColumnStyleCollection stylesCotCam = tableLLayoutPanelCam.ColumnStyles;
                 ColumnStyle stylesCotCam1 = stylesCotCam[0];
                 ColumnStyle stylesCotCam2 = stylesCotCam[1];
-
 
                 if (maxCamera <= 5)
                 {
@@ -933,76 +719,13 @@ namespace STM_AnNinh
                     stylesCotCam1.Width = 50;
                     stylesCotCam2.Width = 50;
                 }
-                //TableLayoutRowStyleCollection styleRowtCam = tableLLayoutPanelCam.RowStyles;
-                //RowStyle stylesRowCam1 = styleRowtCam[0];
-                //RowStyle stylesRowCam2 = styleRowtCam[1];
-                //RowStyle stylesRowCam3 = styleRowtCam[2];
-                //RowStyle stylesRowCam4 = styleRowtCam[3];
-                //RowStyle stylesRowCam5 = styleRowtCam[4];
-
-                //if (maxCamera == 1)
-                //{
-                //    // Nếu số camera <=5 thì ẩn cột 2
-                //    stylesRowCam1.Height = 50;
-                //    stylesRowCam2.Height = 50;
-                //    stylesRowCam3.Height = 0;
-                //    stylesRowCam4.Height = 0;
-                //    stylesRowCam5.Height = 0;
-                //}
-                //else if (maxCamera == 2)
-                //{
-                //    // Nếu số camera <=5 thì ẩn cột 2
-                //    stylesRowCam1.Height = 50;
-                //    stylesRowCam2.Height = 50;
-                //    stylesRowCam3.Height = 0;
-                //    stylesRowCam4.Height = 0;
-                //    stylesRowCam5.Height = 0;
-                //}
-                //else if (maxCamera <= 3)
-                //{
-                //    // Nếu số camera <=5 thì ẩn cột 2
-                //    stylesRowCam1.Height = 33;
-                //    stylesRowCam2.Height = 33;
-                //    stylesRowCam3.Height = 34;
-                //    stylesRowCam4.Height = 0;
-                //    stylesRowCam5.Height = 0;
-                //}
-                //else if (maxCamera == 4)
-                //{
-                //    // Nếu số camera <=5 thì ẩn cột 2
-                //    stylesRowCam1.Height = 25;
-                //    stylesRowCam2.Height = 25;
-                //    stylesRowCam3.Height = 25;
-                //    stylesRowCam4.Height = 25;
-                //    stylesRowCam5.Height = 0;
-                //}
-                //else if (maxCamera == 4)
-                //{
-                //    // Nếu số camera <=5 thì ẩn cột 2
-                //    stylesRowCam1.Height = 25;
-                //    stylesRowCam2.Height = 25;
-                //    stylesRowCam3.Height = 25;
-                //    stylesRowCam4.Height = 25;
-                //    stylesRowCam5.Height = 0;
-                //}
-                //else if (maxCamera >= 5)
-                //{
-                //    // Nếu số camera <=5 thì ẩn cột 2
-                //    stylesRowCam1.Height = 20;
-                //    stylesRowCam2.Height = 20;
-                //    stylesRowCam3.Height = 20;
-                //    stylesRowCam4.Height = 20;
-                //    stylesRowCam5.Height = 20;
-                //}
             }
             catch (Exception ex)
             {
                 Configuration.logger.Error(ex.ToString());
             }
-
         }
         #endregion
-
 
         #region main form closing
         private void MainForm_FormClosing(object sender, FormClosingEventArgs e)
@@ -1021,7 +744,6 @@ namespace STM_AnNinh
 
                 if (!StaticPool.isRestartAppByError)
                 {
-                    //if (isKhoiDongLaiMayLuc0Gio || MessageBox.Show(StaticPool.language == "vi-VN" ? "Bạn có thực sự muốn đóng chương trình ?" : "Do you want to exit ?", StaticPool.language == "vi-VN" ? "Thông báo" : "Confirm", MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.Yes)
                     {
                         StaticPool.prepareToRestartOrShutdown = true;
                         // stop update status
@@ -1029,19 +751,10 @@ namespace STM_AnNinh
                         if (notifyService != null) notifyService.Stop();
                         backgroundWorkerReloadDatabase.CancelAsync();
 
-
                         StopMqttClient();
 
                         // stop all lane
                         StopCamera();
-
-                        //aiFaceServer.Stop();
-                        //aiBienSoServer.Stop();
-                        //aiHeadServer.Stop();
-                        //aiVuKhiServer.Stop();
-                        //aiPoseServer.Stop();
-                        //aiFaceEmotionServer.Stop();
-                        //aiDanhNhauServer.Stop();
 
                         // Ngắt kết nối đến CSDL
                         configs.CloseDatabaseConnection();
@@ -1053,7 +766,6 @@ namespace STM_AnNinh
                         SilverSea.Untilities.SystemUntils.SetCurrentSystemSetting();
                         Configuration.logger.Information("Stop Application");
                     }
-                    //else e.Cancel = true;
                 }
                 else
                 {
@@ -1075,39 +787,15 @@ namespace STM_AnNinh
             catch (Exception ex)
             {
             }
-
         }
         #endregion
 
         #region main form resize
         private void MainForm_Resize_old(object sender, EventArgs e)
         {
-            //if (!configs.isLockMaxMinProgram)
-            //{
-            //    if (this.WindowState == FormWindowState.Minimized)
-            //    {
-            //        notifyIcon1.Visible = true;
-            //        notifyIcon1.ShowBalloonTip(300);
-            //        this.ShowInTaskbar = false;
-            //        this.Hide();
-            //    }
-            //    else
-            //        notifyIcon1.Visible = false;
-            //}
-
             AdjustForm();
-
-            //if (configs.isLockMaxMinProgram)
-            //{
-            //    this.WindowState = FormWindowState.Maximized;
-            //}
-            //else
-            //{
-
-            //}
         }
         #endregion
-
 
         private void labelCamera_Click(object sender, EventArgs e)
         {
@@ -1122,11 +810,9 @@ namespace STM_AnNinh
                 this.Show();
                 this.WindowState = FormWindowState.Maximized;
                 this.Activate();
-                //notifyIcon1.Visible = false;
                 this.ShowInTaskbar = true;
             }
         }
-
 
         #region win32 API for recall mainform
 
@@ -1168,33 +854,6 @@ namespace STM_AnNinh
 
         private void timerLiveView_Tick(object sender, EventArgs e)
         {
-            //Bitmap temp = ucCameras[0].CurrentCamera.GetCurrentVideoFrame();
-
-            //using (Bitmap bitmap = new Bitmap(this.Width-20, this.Height-40))
-            //{
-            //    using (Graphics gb = Graphics.FromImage(bitmap))
-            //    using (Graphics gc = Graphics.FromHwnd(this.Handle))
-            //    {
-
-            //        IntPtr hdcDest = IntPtr.Zero;
-            //        IntPtr hdcSrc = IntPtr.Zero;
-
-            //        try
-            //        {
-            //            hdcDest = gb.GetHdc();
-            //            hdcSrc = gc.GetHdc();
-
-            //            BitBlt(hdcDest, 0, 0, this.Width, this.Height, hdcSrc, 0, 0, SRC_COPY);
-            //        }
-            //        finally
-            //        {
-            //            if (hdcDest != IntPtr.Zero) gb.ReleaseHdc(hdcDest);
-            //            if (hdcSrc != IntPtr.Zero) gc.ReleaseHdc(hdcSrc);
-            //        }
-            //    }
-
-            //    GuiMQTTImage(bitmap);
-            //}
         }
 
         [DllImport("gdi32.dll", EntryPoint = "BitBlt")]
@@ -1203,7 +862,5 @@ namespace STM_AnNinh
             [In()] System.IntPtr hdc, int x, int y, int cx, int cy,
             [In()] System.IntPtr hdcSrc, int x1, int y1, uint rop);
         private const int SRC_COPY = 0xCC0020;
-
-
     }
 }

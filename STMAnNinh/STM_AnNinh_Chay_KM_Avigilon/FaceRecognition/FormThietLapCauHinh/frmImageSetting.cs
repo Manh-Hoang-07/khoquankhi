@@ -37,7 +37,6 @@ namespace STM_AnNinh
         {
             set 
             {
-                //chkEnablePlateLocation.Visible = value;
                 linkLabel1.Visible = value;
             }
         }
@@ -46,11 +45,8 @@ namespace STM_AnNinh
         {
             InitializeComponent();
 
-
             string[] colorNames = System.Enum.GetNames(typeof(KnownColor));
             cbxFontColor.Items.AddRange(colorNames);
-
-           
         }
         DiemGS diemGS_current = new DiemGS();
         HieuUngAI hieuUngAI_current = new HieuUngAI();
@@ -67,13 +63,6 @@ namespace STM_AnNinh
                     cbxLuongVideo.Enabled = currentCamera.EnableDualStream;
 
                     //// start camera
-                    //if (stopcameraOnClosing)
-                    //    currentCamera.Start();
-                    //if (currentCamera.videoSourcePlayer != null)
-                    //{
-                    //    ((Control)currentCamera.videoSourcePlayer).Dock = DockStyle.Fill;
-                    //    panel1.Controls.Add((Control)currentCamera.videoSourcePlayer);
-                    //}
 
                     if (MainForm.configs.dsNhom.Count > 0)
                     {
@@ -134,8 +123,6 @@ namespace STM_AnNinh
                     numCamID.Enabled = false;
                     StaticPool.SetValue(numCamID, currentCamera.ID);
                     StaticPool.SetValue(numGateID, currentCamera.GateID);
-                    //numCamID.Value = currentCamera.Chanel;
-                    //numGateID.Value = currentCamera.Chanel;
 
                     StaticPool.SetValue(numMinBSCao, currentCamera.MinPlateHeight);
                     StaticPool.SetValue(numMaxBSCao, currentCamera.MaxPlateHeight);
@@ -199,7 +186,6 @@ namespace STM_AnNinh
                             lblNguongChinhXac.Text = trackBar1.Value.ToString() + "%";
                         }
 
-
                         chkNDKhuonMat.Checked = hieuUngAI_current.isNDKhuonMat;
                         chkNDBienSo.Checked = hieuUngAI_current.isNDBienSo;
                         StaticPool.SetValue(numTGBS, hieuUngAI_current.timerBienSo);
@@ -209,9 +195,6 @@ namespace STM_AnNinh
                         StaticPool.SetValue(numMinNguoiRong, hieuUngAI_current.minNguoiRong);
                         StaticPool.SetValue(numMaxNguoiRong, hieuUngAI_current.maxNguoiRong);
 
-                        //numIDDiemXuLy.Value = hieuUngAI_current.maSoDiemGS;
-                        //numHuongGiamSat.Value = hieuUngAI_current.maSoHuongGS;
-                        //txtViTriCamera.Text = hieuUngAI_current.viTriCamera;
                         StaticPool.SetValue(numIDDiemXuLy, currentCamera.Chanel);
                         StaticPool.SetValue(numHuongGiamSat, 1);
 
@@ -227,8 +210,6 @@ namespace STM_AnNinh
                         chkChay.Checked = btnCauHinhKhoiChay.Visible = hieuUngAI_current.isChay;
                         chkCameraBiChe.Checked = btnCauHinhCamChe.Visible = hieuUngAI_current.isCameraBiChe;
 
-                        //txtKinhDo.Text = hieuUngAI_current.kinhDo;
-                        //txtViDo.Text = hieuUngAI_current.viDo;
                         txtLinkGhiHinh.Text = hieuUngAI_current.linkGhiHinh;
                         chkChayAi2.Checked = hieuUngAI_current.isChayAiKM2;
 
@@ -245,7 +226,6 @@ namespace STM_AnNinh
                         lblNguongChinhXac.Text = trackBar1.Value.ToString() + "%";
                         double tempNguongChinhXac = (trackBar1.Value * MainForm.configs.ptdt_a + MainForm.configs.ptdt_b) * 0.01;
                         lblScoreQuydoi.Text = StaticPool.language != "en-US" ? "[Score quy đổi: " : "[Score: "+ tempNguongChinhXac.ToString() + "] ";
-
                     }
 
                     // start camera; camera lỗi thì form vẫn phải nạp đủ để sửa cấu hình
@@ -450,14 +430,6 @@ namespace STM_AnNinh
             {         
                 if (currentCamera != null)
                 {
-                    //if (chkEnablePlateLocation.Checked && currentCamera.MotionRegions.Length < 4)
-                    //{
-                    //    frmMessage frm = new frmMessage();
-                    //    frm.Message = "Chưa vẽ vùng giới hạn hoặc bỏ tích vùng giới hạn";
-                    //    frm.ShowDialog(this);
-                    //    return;
-                    //}
-
                     currentCamera.FlipX = chkFlipX.Checked;
                     currentCamera.FlipY = chkFlipY.Checked;
                     currentCamera.Rotare90 = chkRotate.Checked;
@@ -485,7 +457,6 @@ namespace STM_AnNinh
                     currentCamera.MinFaceWidth = (int)numMinKMRong.Value;
                     currentCamera.MaxFaceWidth = (int)numMaxKMRong.Value;
 
-                    //HieuUngAI hieuUngAI = new HieuUngAI();
                     HieuUngAI hieuUngAI = hieuUngAI_current;
 
                     hieuUngAI.tenNhom = cbxNhom.Text;
@@ -508,36 +479,17 @@ namespace STM_AnNinh
                     hieuUngAI.maSoDiemGS = (int)numIDDiemXuLy.Value;
                     hieuUngAI.maSoHuongGS = (int)numHuongGiamSat.Value;
                     hieuUngAI.viTriCamera = txtTextOverlay.Text;
-                    //hieuUngAI.viTriCamera = txtViTriCamera.Text;
                     hieuUngAI.isHienLogo = chkHienLogo.Checked;
                     
                     hieuUngAI.isVungCam = chkVungCam.Checked;
-                    //hieuUngAI.polyVungCam = polyVungCam;
-                    //hieuUngAI.thuatToanVungCam = cbxThuatToanVungCam.SelectedIndex;
-                    //hieuUngAI.timerVungCam = (int)numTimerVungCam.Value;
                     hieuUngAI.isDamDong = chkDamDong.Checked;
-                    //hieuUngAI.soNguoiDamDong = (int)numGioiHanSoNguoi.Value;
-                    //hieuUngAI.thuatToanDamDong = cbxThuatToanDamDong.SelectedIndex;
-                    //hieuUngAI.timerDamDong = (int)numTimerDamDong.Value;
                 
                     hieuUngAI.isVuKhi = chkVuKhi.Checked;
-                    //hieuUngAI.timerVuKhi = (int)numTimerVuKhi.Value;
-                    //hieuUngAI.thuatToanVuKhi = cbxThuatToanVuKhi.SelectedIndex;
                     hieuUngAI.isDanhNhau = chkDanhNhau.Checked;
                     hieuUngAI.isRoiDi = chkRoiViTri.Checked;
-                    //hieuUngAI.timerDanhNhau = (int)numTimerDanhNhau.Value;
                     hieuUngAI.isNga = chkNga.Checked;
-                    //hieuUngAI.timerNga = (int)numTimerNga.Value;
                     hieuUngAI.isChay = chkChay.Checked;
-                    //hieuUngAI.timerKhoiChay = (int)numTimerChay.Value;
                     hieuUngAI.isCameraBiChe = chkCameraBiChe.Checked;
-                    //hieuUngAI.timerCameraBiChe = (int)numTimerChe.Value;
-                    //hieuUngAI.dtpCamCheTimeFrom = Convert.ToDateTime(dtpCamCheTimeFrom.Value);
-                    //hieuUngAI.dtpCamCheTimeTo = Convert.ToDateTime(dtpCamCheTimeTo.Value);
-                    //hieuUngAI.nguongCamCheDongMau = Convert.ToInt32(numCamCheDongMau.Value);
-                    //hieuUngAI.nguongCamCheRed = Convert.ToInt32(numCamCheNguongRed.Value);
-                    //hieuUngAI.isVungKiemTraCamChe = chkVungKiemTraCamChe.Checked;
-                    //hieuUngAI.recVungKiemTraCamChe = recVungKiemTraCamChe;
 
                     // chưa chọn địa điểm giám sát (diemGS_current = null) thì giữ nguyên kinh độ/vĩ độ cũ
                     if (diemGS_current != null)
@@ -562,7 +514,6 @@ namespace STM_AnNinh
                     currentCamera.MotionAlarmLevel = (int)numMotionAlarmLevel.Value;
                     //currentCamera.
 
-
                     currentCamera.DisplayLPRRegion = chkDisplayRecognitionRegion.Checked ;
 
                     currentCamera.LPRRegionColor = Color.DimGray;
@@ -581,7 +532,6 @@ namespace STM_AnNinh
             {
                 MessageBox.Show(ex.ToString());
             }
-            
         }
 
         private void chkFlipX_CheckedChanged(object sender, EventArgs e)
@@ -600,7 +550,6 @@ namespace STM_AnNinh
                 txtKinhDo.Text = "0";
                 txtViDo.Text = "0";
             }
-
 
             btnSaveImageSetting.Enabled = true;
         }
@@ -632,15 +581,6 @@ namespace STM_AnNinh
 
         private void chkEnablePlateLocation_CheckedChanged(object sender, EventArgs e)
         {
-            //if (currentCamera != null)
-            //{
-            //    //linkLabel1.Enabled = chkEnablePlateLocation.Checked;
-            //    //currentCamera.DisplayMotionRegion = chkEnablePlateLocation.Checked;
-            //    //MainForm.configs.SaveCameraConfigFile();
-            //    //MainForm.configs.LoadLaneConfigFile();
-            //}
-
-            //btnSaveImageSetting.Enabled = true;
         }
 
         private void linkLabel1_LinkClicked(object sender, LinkLabelLinkClickedEventArgs e)
@@ -655,13 +595,7 @@ namespace STM_AnNinh
                 {
                     MotionRegionsForm form = new MotionRegionsForm();
                     form.VideoFrame = currentVideoFrame;
-                    //form.MotionRectangles = currentCamera.GetMotionRectangles();
                     form.MotionRectangles = currentCamera.GetLPRRectangles();
-
-
-                    //currentCamera.RecognitionRegions = currentCamera.GetRecognitionRegions(rects);
-                    //currentCamera.LPRRegions = currentCamera.GetLPRRegions(rects);
-                    //currentCamera.MotionRegions = currentCamera.GetMotionRegions(rects);
 
                     // show the dialog
                     if (form.ShowDialog(this) == DialogResult.OK)
@@ -671,11 +605,9 @@ namespace STM_AnNinh
                         if (rects.Length == 0)
                             rects = null;
 
-                        //currentCamera.LPRRegions = currentCamera.GetMotionRegions(rects);
                         currentCamera.LPRRegions = currentCamera.GetLPRRegions(rects);
 
                         MainForm.configs.SaveCameraConfigFile();
-                        //MainForm.configs.LoadLaneConfigFile();
                     }
                 }
             }
@@ -685,7 +617,6 @@ namespace STM_AnNinh
         {
             if (currentCamera != null)
             {
-                //currentCamera.Stop();
                 panel1.Controls.Clear();
                 if (cbxLuongVideo.SelectedIndex == 0)
                 {
@@ -748,7 +679,6 @@ namespace STM_AnNinh
                     sw.Start();
                     if (cbxLayAnh.SelectedIndex == 2)
                     {
-                        
                         bmp = currentCamera.GetSnapshotImage();
                         sw.Stop();
                         picDownload.Image = bmp;
@@ -830,7 +760,6 @@ namespace STM_AnNinh
             frm.TGKhoaGiua2CBVungCamLienTiep = hieuUngAI_current.tgKhoaGiua2CBVungCamLienTiep;
             if (frm.ShowDialog() == DialogResult.OK)
             {
-                //frm.CurrentCamera = currentCamera;
                 hieuUngAI_current.polyVungCam = frm.PolyVungCam;
                 hieuUngAI_current.thuatToanVungCam = frm.ThuatToanVungCam;
                 hieuUngAI_current.timerVungCam = frm.TimerVungCam;
@@ -938,7 +867,6 @@ namespace STM_AnNinh
                 hieuUngAI_current.tgKhoaGiua2CBCamCheLienTiep = frm.TGKhoaGiua2CBCamCheLienTiep;
                 hieuUngAI_current.soFrameHinhLienTiepXacNhanBiChe = frm.SoFrameHinhLienTiepXacNhanBiChe;
                 hieuUngAI_current.soFrameHinhLienTiepXacNhanKoChe = frm.SoFrameHinhLienTiepXacNhanKoChe;
-
             }
         }
 
@@ -979,7 +907,6 @@ namespace STM_AnNinh
             {
                 MessageBox.Show(ex.ToString());
             }
-           
         }
 
         private void chkDanhNhau_CheckedChanged(object sender, EventArgs e)
@@ -1099,7 +1026,6 @@ namespace STM_AnNinh
 
         private void chkDisplayRecognitionRegion_CheckedChanged(object sender, EventArgs e)
         {
-            //linkLabel1.Enabled = chkDisplayRecognitionRegion.Checked;
         }
 
         private void checkBox1_CheckedChanged(object sender, EventArgs e)

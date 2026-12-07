@@ -91,7 +91,6 @@ namespace STM_AnNinh
         public string traLoiFull_AI { get; set; }
         public bool isCoBienSoDen { get; set; }
         public int countViPham { get; set; }
-
     }
 
     public class BienSoLuuES
@@ -160,7 +159,6 @@ namespace STM_AnNinh
             Base64StringImgBienSo = "";
             Base64StringImgPhuongTien = "";
 
-
             RegVehicleID = 0;
             RegVehicleType = "";
             RegVehicleColor = "";
@@ -189,10 +187,7 @@ namespace STM_AnNinh
             RegWhiteListGroupName = "";
             RegStatus = 0;
             RegDescription = "";
-
-
         }
-
 
         public int CamID { get; set; }
         public string EventDateTime { get; set; }
@@ -257,9 +252,6 @@ namespace STM_AnNinh
         public string Base64StringImgBienSo { get; set; }
         public string Base64StringImgPhuongTien { get; set; }
 
-        //public string ChiTietJsonBienSoAI { get; set; }
-        //public string ChiTietJsonLoaiXeAI { get; set; }
-
         public int RegVehicleID { get; set; }
         public string RegVehicleType { get; set; }
         public string RegVehicleColor { get; set; }
@@ -289,7 +281,6 @@ namespace STM_AnNinh
         public string RegWhiteListGroupName { get; set; }
         public int RegStatus { get; set; }
         public string RegDescription { get; set; }
-
     }
 
     public class BienSoLuuES2
@@ -358,7 +349,6 @@ namespace STM_AnNinh
             Base64StringImgBienSo = "";
             Base64StringImgPhuongTien = "";
 
-
             RegVehicleID = 0;
             RegVehicleType = "";
             RegVehicleColor = "";
@@ -387,10 +377,7 @@ namespace STM_AnNinh
             RegWhiteListGroupName = "";
             RegStatus = 0;
             RegDescription = "";
-
-
         }
-
 
         public int CamID { get; set; }
         public DateTime EventDateTime { get; set; }
@@ -455,9 +442,6 @@ namespace STM_AnNinh
         public string Base64StringImgBienSo { get; set; }
         public string Base64StringImgPhuongTien { get; set; }
 
-        //public string ChiTietJsonBienSoAI { get; set; }
-        //public string ChiTietJsonLoaiXeAI { get; set; }
-
         public int RegVehicleID { get; set; }
         public string RegVehicleType { get; set; }
         public string RegVehicleColor { get; set; }
@@ -487,6 +471,5 @@ namespace STM_AnNinh
         public string RegWhiteListGroupName { get; set; }
         public int RegStatus { get; set; }
         public string RegDescription { get; set; }
-
     }
 }

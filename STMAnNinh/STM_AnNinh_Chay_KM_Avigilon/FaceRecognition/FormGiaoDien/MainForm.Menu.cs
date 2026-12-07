@@ -166,7 +166,6 @@ namespace STM_AnNinh
         {
             if (user != null)
             {
-
                 // Chức năng không có quyền thì ẩn hẳn (không chỉ làm mờ). Menu theo tính năng
                 // (khuôn mặt / biển số) vẫn ẩn nếu tính năng đó đang tắt trong cấu hình.
                 bool um = user.Has("user.manage"), sm = user.Has("system.manage"), cam = user.Has("camera.manage"), emp = user.Has("employee.view");
@@ -193,7 +192,6 @@ namespace STM_AnNinh
                 icbDangNhap.Enabled = false;
                 icbDangXuat.Enabled = true;
 
-
                 // He thong
                 ShowIf(miOperator, um);
                 ShowIf(miConfiguration, cam);
@@ -210,8 +208,6 @@ namespace STM_AnNinh
                     msReport.Enabled = false;
                 else
                     msReport.Enabled = true;
-
-
             }
             else
             {
@@ -228,11 +224,9 @@ namespace STM_AnNinh
                 icbDL_DSKhuonMatCB.Enabled = false;
                 icbDL_DSBienSoCB.Enabled = false;
 
-
                 // Dang nhap & Dang xuat
                 icbDangNhap.Enabled = true;
                 icbDangXuat.Enabled = false;
-
 
                 msData.Enabled = false;
                 msReport.Enabled = false;
@@ -246,7 +240,6 @@ namespace STM_AnNinh
 
                 lblUserName.Text = StaticPool.language != "en-US" ? "Chưa đăng nhập" : "Not Logged In";
                 lblUserName.ForeColor = Color.Red;
-
             }
         }
         #endregion
@@ -341,10 +334,8 @@ namespace STM_AnNinh
 
         #region Help
 
-
         private void miHelp_Click(object sender, EventArgs e)
         {
-
         }
 
         private void miSupportOnline_Click(object sender, EventArgs e)
@@ -392,7 +383,6 @@ namespace STM_AnNinh
                 iconCurrentChildForm.IconChar = currentBtn.IconChar;
                 iconCurrentChildForm.IconColor = currentBtn.IconColor;
 
-
                 labelTitleChildForm.Text = currentBtn.Tag.ToString();
             }
         }
@@ -413,7 +403,6 @@ namespace STM_AnNinh
                 //icon current child form
                 iconCurrentChildForm.IconChar = currentBtn.IconChar;
                 iconCurrentChildForm.IconColor = currentBtn.IconColor;
-
 
                 labelTitleChildForm.Text = currentBtn.Tag.ToString();
             }
@@ -436,7 +425,6 @@ namespace STM_AnNinh
                 iconCurrentChildForm.IconChar = currentBtn.IconChar;
                 iconCurrentChildForm.IconColor = currentBtn.IconColor;
 
-
                 labelTitleChildForm.Text = currentBtn.Tag.ToString();
             }
         }
@@ -449,12 +437,10 @@ namespace STM_AnNinh
 
             frmUsers frm = new frmUsers();
             frm.ShowDialog();
-
         }
 
         private void icbHT_DoiMatKhau_Click(object sender, EventArgs e)
         {
-
             ActivateSubMenuButton(sender, StaticPool.SilverSeaColors.Color_SubMenuActive);
 
             frmChangePassword frm = new frmChangePassword();
@@ -481,7 +467,6 @@ namespace STM_AnNinh
             }
 
             DatLaiLayoutGiaoDien();
-
         }
 
         private void icbCamSetting_Click(object sender, EventArgs e)
@@ -554,7 +539,6 @@ namespace STM_AnNinh
         #region Menu con trong mục Trợ giúp
         private void icbTG_HDSD_Click(object sender, EventArgs e)
         {
-
         }
 
         private void icbTG_HoTroOnline_Click(object sender, EventArgs e)
@@ -593,14 +577,12 @@ namespace STM_AnNinh
 
                 btnMenu_Click(null, null);
             }
-
         }
 
         private void icbDangXuat_Click(object sender, EventArgs e)
         {
             Reset();
             hideSubMenu();
-            //CollapseMenu();
             ActivateMenuButtonBottom(sender, StaticPool.SilverSeaColors.Color_SubMenuActive);
 
             configs.LoadUsers();
@@ -614,15 +596,6 @@ namespace STM_AnNinh
             iconCurrentChildForm.IconChar = IconChar.UserLarge;
             iconCurrentChildForm.IconColor = Color.Red;
             labelTitleChildForm.Text = StaticPool.language != "en-US" ? "Chưa đăng nhập" : "Not Logged In";
-
-
-            //configs.LoadUsers();
-            //Login(null);
-
-            //Configuration.logger.Information("Logout: " + configs.currentUser.Name);
-
-            //configs.currentUser = null;
-            //miLogin_Click(null, null);
         }
 
         private void icbThoat_Click(object sender, EventArgs e)
@@ -632,7 +605,6 @@ namespace STM_AnNinh
 
         private async void labelCanhBao_DoubleClick(object sender, EventArgs e)
         {
-
         }
 
         private void backgroundWorkerReloadDatabase_RunWorkerCompleted(object sender, RunWorkerCompletedEventArgs e)
@@ -642,7 +614,6 @@ namespace STM_AnNinh
 
         private void flpDSKhuonMat_Paint(object sender, PaintEventArgs e)
         {
-
         }
 
         private void icbTG_NgonNgu_Click(object sender, EventArgs e)
@@ -683,23 +654,12 @@ namespace STM_AnNinh
             frm.ShowDialog(this);
 
             StaticPool.isRestartAppByError = true;
-            //Application.Exit();
             Application.Restart();
-            //RestartApplication();
         }
-        //private void RestartApplication()
-        //{
-        //    var fileName = Application.ExecutablePath;
-        //    Process.Start(fileName);
-        //    Environment.Exit(0);
-        //}
         public void ChangeLanguage(string cultureCode)
         {
-            //Console.WriteLine(cultureCode);
-            
             CultureInfo culture = new CultureInfo(cultureCode);
             Thread.CurrentThread.CurrentUICulture = culture;
-            //Thread.CurrentThread.CurrentCulture = culture;
         }
     }
 }

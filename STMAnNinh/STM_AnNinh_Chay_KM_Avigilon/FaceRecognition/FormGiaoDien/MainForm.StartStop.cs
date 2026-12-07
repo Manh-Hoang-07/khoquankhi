@@ -60,18 +60,6 @@ namespace STM_AnNinh
                     // start io device
                     StartIODevice(i);
                 }
-                //if (MainForm.configs.oemInfo != "")
-                //{
-                //    panelCam5.BackColor = Color.White;
-                //    panelCam5.BackgroundImage = Image.FromFile(MainForm.configs.oemLogoFilePath);
-                //    panelCam5.BackgroundImageLayout = ImageLayout.Zoom;
-                //}
-                //else
-                //{
-                //panelCam4.BackgroundImage = Properties.Resources.logo2;
-                //panelCam4.BackgroundImageLayout = ImageLayout.Zoom;
-                //}
-
             }
             catch (Exception ex)
             {
@@ -224,9 +212,6 @@ namespace STM_AnNinh
         {
             try
             {
-                //StaticPool.isCoVungCam = false;
-                //StaticPool.isCoDanhNhau = false;
-                //StaticPool.isCoDamDong = false;
                 int index = 0;
 
                 for (int i = 0; i < 10; i++)
@@ -301,15 +286,6 @@ namespace STM_AnNinh
         {
             try
             {
-                //if (File.Exists(configs.fileCauHinh))
-                //{
-                //    string docFile = File.ReadAllText(configs.fileCauHinh);
-                //    if (docFile != "")
-                //    {
-                //        configs.view100CauHinh = JsonConvert.DeserializeObject<View100CauHinh>(docFile);
-                //    }
-                //}
-
                 configs.DeleteSnapshotTempFiles();
 
                 if (configs.thongTinMQTTServer.isSuDungMQTT)
@@ -318,7 +294,6 @@ namespace STM_AnNinh
                     mqtt_publisher.ServerIP = configs.thongTinMQTTServer.serverIP;
                     mqtt_publisher.serverPort = configs.thongTinMQTTServer.serverPort;
                     mqtt_publisher.Start();
-                    //timerLiveImage.Start();
                 }
             }
             catch (Exception ex)

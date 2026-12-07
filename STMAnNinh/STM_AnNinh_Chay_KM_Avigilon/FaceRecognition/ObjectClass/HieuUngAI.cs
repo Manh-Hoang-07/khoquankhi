@@ -47,7 +47,6 @@ namespace STM_AnNinh
             isDanhNhau = false;
             timerDanhNhau = 0;
             tgKhoaGiua2CBDanhNhauLienTiep = 60;//giay
-            //tgNghiSauKhiCoDanhNhau = 6;//giay
             thuatToanDanhNhau = 0;
             isResizeAnhDanhNhau = false;
             isKiemTraPhuongTienTrongKhungCanhDanhNhau = false;
@@ -131,7 +130,6 @@ namespace STM_AnNinh
         public int tgKhoaGiua2CBVungCamLienTiep { get; set; }
         public int tgKhoaGiua2CBRoiDiLienTiep { get; set; }
 
-
         public bool isDamDong { get; set; }
         public int soNguoiDamDong { get; set; }
         public int thuatToanDamDong { get; set; }
@@ -146,7 +144,6 @@ namespace STM_AnNinh
         public bool isDanhNhau { get; set; }
         public int timerDanhNhau { get; set; }
         public int tgKhoaGiua2CBDanhNhauLienTiep { get; set; }
-        //public int tgNghiSauKhiCoDanhNhau { get; set; }
         public int thuatToanDanhNhau { get; set; }
         public bool isResizeAnhDanhNhau { get; set; }
         public bool isKiemTraPhuongTienTrongKhungCanhDanhNhau { get; set; }
@@ -200,7 +197,6 @@ namespace STM_AnNinh
         public DateTime currentTimeAvi { get; set; }
         public bool isChayAiBS2 { get; set; }
         public bool isChayAiKM2 { get; set; }
-
     }
 
     public class RangeTime

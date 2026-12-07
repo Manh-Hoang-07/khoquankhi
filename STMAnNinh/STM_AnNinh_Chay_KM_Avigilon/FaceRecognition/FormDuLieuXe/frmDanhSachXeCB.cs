@@ -19,12 +19,10 @@ namespace STM_AnNinh
 {
     public partial class frmDanhSachXeCB : Form
     {
-
         private string printTitle1 = "";
         private string printTitle2 = "";
 
         public bool isCoThayDoi = false;
-
 
         // display blacklist or speciallist
         private int checkStatus = 0; //0 la blacklist, 1 là speciallist
@@ -33,7 +31,6 @@ namespace STM_AnNinh
             get { return checkStatus; }
             set { checkStatus = value; }
         }
-
 
         #region constructor
         public frmDanhSachXeCB()
@@ -136,16 +133,13 @@ namespace STM_AnNinh
             if (isChonXe)
             {
                 panelTacVu.Enabled = false;
-
             }
 
             isHienBaoCaoKhiMoLen = true;
             btnFind_Click(null, null);
-
         }
 
         #endregion
-        
 
         private void btnEdit_Click(object sender, EventArgs e)
         {
@@ -188,7 +182,6 @@ namespace STM_AnNinh
 
                     frm.Status= vehicle.Status;
                     frm.Description = vehicle.Description;
-
 
                     if (checkStatus == 0)
                         frm.IsXeBienSoDen = true;
@@ -264,7 +257,6 @@ namespace STM_AnNinh
                 Vehicle vehicle = MainForm.configs.vehicles.GetVehicleByPlateNumber(plateNumber);
                 if (vehicle != null)
                 {
-
                     if (MessageBox.Show(StaticPool.language != "en-US" ? "Bạn có thực sự muốn xóa không?" : "Do you really want to delete?", StaticPool.Information, MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.Yes)
                     {
                         if (MainForm.configs.DeleteVehicle(vehicle))
@@ -302,11 +294,7 @@ namespace STM_AnNinh
                 }
                 isCoThayDoi = true;
                 btnFind_Click(null, null);
-
              }
-               
-
-
         }
 
         private void dataGridView1_CellDoubleClick(object sender, DataGridViewCellEventArgs e)
@@ -390,10 +378,7 @@ namespace STM_AnNinh
                         default:
                             tempStrOwnerSex = StaticPool.language != "en-US" ? "Chưa xác định" : "";
                             break;
-
                     }
-
-                   
 
                     dataGridView1.Rows.Add(i.ToString(),
                                         vehicle.ID,
@@ -433,12 +418,10 @@ namespace STM_AnNinh
             }
             if (dataGridView1.RowCount > 0)
                 dataGridView1.CurrentCell = dataGridView1[0, dataGridView1.RowCount - 1];
-            //btnEdit.Enabled = btnDelete.Enabled = (dataGridView1.RowCount > 0);
         }
 
         private void btnFind_Click(object sender, EventArgs e)
         {
-
             try
             {
                 if (isHienBaoCaoKhiMoLen)
@@ -455,7 +438,6 @@ namespace STM_AnNinh
                     toolStripPaging.Enabled = false;
                     currentDataTable = new DataTable();
 
-                    //lay gia tri cua tong;
                     tongsoBanGhi = MainForm.configs.Try(() => MainForm.configs.Repo.Vehicles.Count(currentPlate, currentOwner), 0);
 
                     if (tongsoBanGhi > 0)
@@ -469,7 +451,6 @@ namespace STM_AnNinh
                     }
 
                     lblNumberRecord.Text = tongsoBanGhi.ToString();
-
                 }
             }
             catch (Exception ex)
@@ -477,7 +458,6 @@ namespace STM_AnNinh
                 MessageBox.Show(ex.ToString());
                 Configuration.logger.Error(ex.ToString());
             }
-
         }
 
         private void timerTaiDuLieu_Tick(object sender, EventArgs e)
@@ -539,7 +519,6 @@ namespace STM_AnNinh
                             PagesCount = Convert.ToInt32(Math.Ceiling(tongsoBanGhi * 1.0 / pageRows));
                         }
                         MainForm.configs.SetControlPropertyValue(lblNumberRecord, "Text", tongsoBanGhi.ToString("n0"));
-
                     }
                 }
             }
@@ -561,7 +540,6 @@ namespace STM_AnNinh
                     RebindGridForPageChange();
                 }
                 picLoading.Visible = false;
-
             }
             catch (Exception ex)
             {
@@ -580,7 +558,6 @@ namespace STM_AnNinh
                 btnEdit.Enabled = btnDoiTenNhom.Enabled = MainForm.configs.currentUser.Has("employee.update");
                 btnDelete.Enabled = MainForm.configs.currentUser.Has("employee.delete");
                 btnExcel.Enabled = true;
-
             }
             else
             {
@@ -605,7 +582,6 @@ namespace STM_AnNinh
 
                     DataRow dtr = currentDataTable.Rows[i];
 
-
                     string tempStrOwnerSex = "";
                     if (!string.IsNullOrEmpty(dtr["owner_gender"].ToString()))
                     {
@@ -624,7 +600,6 @@ namespace STM_AnNinh
                             default:
                                 tempStrOwnerSex = StaticPool.language != "en-US" ? "Chưa xác định" : "";
                                 break;
-
                         }
                     }
 
@@ -674,12 +649,6 @@ namespace STM_AnNinh
 
                                             dtr["status"].ToString(),
                                             dtr["description"].ToString());
-
-
-
-                    //if (Convert.ToBoolean(dtr["is_locked"].ToString()))
-                    //    dataGridView1.Rows[dataGridView1.RowCount - 1].DefaultCellStyle.BackColor = Color.DarkGray;
-
                 }
                 UpdateStatus();
             }
@@ -735,7 +704,6 @@ namespace STM_AnNinh
                     toolStripPaging.Items[i].BackColor = Color.Red;
                 else
                     toolStripPaging.Items[i].BackColor = Color.White;
-
             }
         }
 
@@ -772,7 +740,6 @@ namespace STM_AnNinh
                 RefreshPagination();
 
                 picLoading.Visible = false;
-
             }
             catch (Exception) { }
         }
@@ -794,7 +761,5 @@ namespace STM_AnNinh
 
             return base.ProcessCmdKey(ref msg, keyData);
         }
-
-        
     }
 }

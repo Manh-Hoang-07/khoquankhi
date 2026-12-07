@@ -73,7 +73,6 @@ namespace STM_AnNinh
         // constructor
         public MqttClient_Publisher()
         {
-
         }
 
         public MqttClient_Publisher(string serverIP, int serverPort)
@@ -139,7 +138,6 @@ namespace STM_AnNinh
             }
             catch (Exception ex)
             {
-                //MainForm.configs.ErrorLog(ex.ToString());
                 Configuration.logger.Error(ex.ToString());
             }
         }
@@ -158,7 +156,6 @@ namespace STM_AnNinh
             }
             catch (Exception ex)
             {
-                //MainForm.configs.ErrorLog(ex.ToString());
                 Configuration.logger.Error(ex.ToString());
             }
         }
@@ -176,7 +173,6 @@ namespace STM_AnNinh
                 if (!string.IsNullOrEmpty(data))
                 {
                     var payload = Encoding.UTF8.GetBytes(data);
-                    //var message = new MqttApplicationMessageBuilder().WithTopic("view100/anpr").WithPayload(payload).WithQualityOfServiceLevel(MqttQualityOfServiceLevel.AtLeastOnce).WithRetainFlag().Build();
                     var message = new MqttApplicationMessageBuilder()
                         .WithTopic(messageTopic)
                         .WithPayload(payload)
@@ -204,11 +200,9 @@ namespace STM_AnNinh
             }
             catch (Exception ex)
             {
-                //MainForm.configs.ErrorLog(ex.ToString());
                 Configuration.logger.Error(ex.ToString());
             }
         }
-
 
         /// <summary>
         /// Handles the publisher connected event.
@@ -234,8 +228,6 @@ namespace STM_AnNinh
         /// <param name="x">The MQTT application message received event args.</param>
         private void HandleReceivedApplicationMessage(MqttApplicationMessageReceivedEventArgs x)
         {
-            //var item = $"Timestamp: {DateTime.Now:O} | Topic: {x.ApplicationMessage.Topic} | Payload: {x.ApplicationMessage.ConvertPayloadToString()} | QoS: {x.ApplicationMessage.QualityOfServiceLevel}";
-            //this.BeginInvoke((MethodInvoker)delegate { this.TextBoxSubscriber.Text = item + Environment.NewLine + this.TextBoxSubscriber.Text; });
         }
     }
 }

@@ -67,7 +67,6 @@ namespace STM_AnNinh
                     int countViPham = 0;
                     for (int i = 0; i < listNguois.Count; i++)
                     {
-                        
                         Rectangle recNguoi = new Rectangle(listNguois[i].rec_x, listNguois[i].rec_y, listNguois[i].rec_w, listNguois[i].rec_h);
                         int rec_x_crop = listNguois[i].rec_x + listNguois[i].rec_w * 1 / 5;
                         int rec_y_crop = listNguois[i].rec_y + listNguois[i].rec_h * 1 / 5;
@@ -87,41 +86,6 @@ namespace STM_AnNinh
                             }
                             else if (hieuUngAIs.thuatToanVungCam == 100)//su dung pose (khung xuong)
                             {
-                                //Bitmap bmp = MainForm.configs.NapAnhBanSao(fileAnh);
-                                //Bitmap bmp_crop = configs.CropImage(bmp, recNguoi);
-                                //if (bmp_crop != null)
-                                //{
-                                //    string bmp_crop_string = Convert.ToBase64String(ByteUntils.GetByteArray(bmp_crop));
-                                //    string diaChiAPI_BS = "http://" + MainForm.configs.apiPoseIP + ":" + MainForm.configs.apiPosePort.ToString();
-                                //    var client_BS = new RestSharp.RestClient(diaChiAPI_BS);
-
-                                //    client_BS.Timeout = 60000;
-                                //    var request_BS = new RestSharp.RestRequest
-                                //    {
-                                //        Resource = "/NhanDangPoseAI" + index.ToString(),
-                                //        Method = RestSharp.Method.POST
-                                //    };
-                                //    ThongTinRequestPose ttRequet_BS = new ThongTinRequestPose();
-                                //    ttRequet_BS.fileanh = bmp_crop_string;
-                                //    ttRequet_BS.fileanhluu = fileAnhViPham + ".jpg";
-                                //    ttRequet_BS.modexuly = 0;
-                                //    ttRequet_BS.key = configs.apiPoseKey;
-
-                                //    request_BS.AddJsonBody(ttRequet_BS);
-
-                                //    var responseGiaoThong = client_BS.Execute(request_BS);
-
-                                //    if (responseGiaoThong.StatusCode == System.Net.HttpStatusCode.OK)
-                                //    {
-                                //        string retStr_BS = responseGiaoThong.Content;
-
-                                //        if (!string.IsNullOrEmpty(retStr_BS) && retStr_BS.Length > 3)
-                                //        {
-                                //            TraLoiFull_AI_Pose traLoiFull_AI = JsonConvert.DeserializeObject<TraLoiFull_AI_Pose>(retStr_BS);
-                                //            List<PoseAI> listBSTraloi = traLoiFull_AI.listPoses;
-                                //            for (int j = 0; j < listBSTraloi.Count; j++)
-                                //            {
-                                //                PoseAI poseAI = listBSTraloi[j];
                                 //                //poseAI.left_ankle_x, poseAI.left_ankle_y)
                                 //                //int deltaX = Math.Abs(poseAI.left_ankle_x - poseAI.right_ankle_x);
                                 //                //int deltaY = Math.Abs(poseAI.left_ankle_y - poseAI.right_ankle_y);
@@ -134,29 +98,10 @@ namespace STM_AnNinh
                                 //                //    y_ = 0;
 
                                 //                //Rectangle rec_ankle_check = new Rectangle(x_, y_, (int)(rec_ankle.Width + 2 * deltaX / 5), (int)(rec_ankle.Height + 2 * deltaY / 5));
-
-                                //                if (IsPointInPolygon4(hieuUngAIs.polyVungCam, new Point(poseAI.left_ankle_x, poseAI.left_ankle_y)) || IsPointInPolygon4(hieuUngAIs.polyVungCam, new Point(poseAI.right_ankle_x, poseAI.right_ankle_y)))
-                                //                {
-                                //                    isLuuTam = false;
-                                //                    break;
-                                //                }
-                                //            }
-                                //        }
-
-                                //    }
-
-                                //}
                             }
                             else if (hieuUngAIs.thuatToanVungCam == 1 || hieuUngAIs.thuatToanVungCam == 2)//vùng chân (bottom rec bao quanh giao với vùng cấm)
                             {
                                 //rectange bottom giao với poligon vùng cấm
-                                //int rec_x_kt = recNguoi.X + (int)(0.25 * recNguoi.Width);
-                                //int rec_y_kt = recNguoi.Y + recNguoi.Height - 10;
-                                //int rec_w_kt = (int)(0.5*recNguoi.Width);
-                                //int rec_h_kt = 10;
-                                //Rectangle recNguoi_kt = new Rectangle(rec_x_kt, rec_y_kt, rec_w_kt, rec_h_kt);
-                                //if (check2Polygon(hieuUngAIs.polyVungCam, recNguoi_kt))
-                                //    isLuuTam = false;
 
                                 //2 điểm đáy của recNguoi nằm trong poligon vùng cấm
                                 int x_left = recNguoi.X;
@@ -167,7 +112,6 @@ namespace STM_AnNinh
                                     isLuuTam = false;
                             }
 
-                            //Rectangle recKhoiChay = new Rectangle(listKhoiChays[i].rec_x, listKhoiChays[i].rec_y, listKhoiChays[i].rec_w, listKhoiChays[i].rec_h);
                             //luu tam vao du lieu
                             XuLyVungCam2(fileAnhViPham, ngayGio, recNguoi, recGioiHan, traLoiFull_AI_AnNinh, fileAnh, listNguois[i], isLuuTam);
                         }
@@ -208,7 +152,6 @@ namespace STM_AnNinh
 
                         if (check2Polygon(hieuUngAIs.polyRoiDi, recNguoi_crop))
                         {
-                            //Console.WriteLine("Dang co nguoi trong");
                             isInPolygon = true;
                             isDaCBRoiDi = false;
                             StateIn = true;
@@ -219,7 +162,6 @@ namespace STM_AnNinh
                             break;
                         }
                     }
-
                 }
                 if (!isInPolygon)
                 {
@@ -255,16 +197,6 @@ namespace STM_AnNinh
         {
             try
             {
-                //int recTN_x = recCanhBao.X - recCanhBao.Width * 1 / 4;
-                //if (recTN_x < 0)
-                //    recTN_x = 0;
-                //int recTN_y = recCanhBao.Y - recCanhBao.Height * 1 / 4;
-                //if (recTN_y < 0)
-                //    recTN_y = 0;
-                //int recTN_w = recCanhBao.Width + recCanhBao.Width * 2 / 4;
-                //int recTN_h = recCanhBao.Height + recCanhBao.Height * 2 / 4;
-                //Rectangle recTaiNan_morong = new Rectangle(recTN_x, recTN_y, recTN_w, recTN_h);
-
                 Font font = new Font(FontFamily.GenericSansSerif, 18, FontStyle.Bold);
                 Font font30 = new Font(FontFamily.GenericSansSerif, 30, FontStyle.Bold);
                 Brush overlayBrush = new SolidBrush(Color.Red);
@@ -274,19 +206,6 @@ namespace STM_AnNinh
                 List<KetQuaObjectAI> listKQViPhams = new List<KetQuaObjectAI>();
 
                 string lyDoBoBienSo = "";
-
-                //if (!isXoaTam)
-                //{
-                //    //them mới vào danh sách
-                //    DSRecAnNinh tainanKoBienSo = new DSRecAnNinh();
-                //    tainanKoBienSo.EventDateTime = eventDateTime;
-                //    tainanKoBienSo.RecAnNinh = recCanhBao;
-                //    tainanKoBienSo.RecAnNinh_morong = recTaiNan_morong;
-                //    tainanKoBienSo.TenCanhBao = "vungcam";
-                //    listDSCanhBaoVungCams.Add(tainanKoBienSo);
-                //}
-
-                //fileAnhViPham = fileAnhGoc + "VungCam" + countViPham.ToString() + ".jpg";
 
                 try
                 {
@@ -304,9 +223,7 @@ namespace STM_AnNinh
                     //luu ảnh
                     using (var canvas = Graphics.FromImage(bmpNew))
                     {
-                        //canvas.DrawRectangle(penRed, recVungCam);
                         canvas.DrawPolygon(penYellow, hieuUngAIs.polyVungCam.ToArray());
-                        //canvas.DrawRectangles(penYellow, listRecTaiNans.ToArray());
                         canvas.DrawRectangle(penRed, recCanhBao);
                         canvas.Flush();
                     }
@@ -318,9 +235,6 @@ namespace STM_AnNinh
                 {
                     StaticPool.SaveToLogFile(ex.ToString());
                 }
-                
-
-                
 
                 ViPhamAnNinh viPham = new ViPhamAnNinh();
                 viPham.EventDateTime = eventDateTime;
@@ -331,47 +245,24 @@ namespace STM_AnNinh
                 viPham.XacNhanXoa = false;
                 viPham.ThumbnailTime = "";
                 viPham.LyDoXoaTam = lyDoBoBienSo;
-                //viPham.ToaDoCanhBao = recCanhBao.X + ";" + recCanhBao.Y + ";" + recCanhBao.Width + ";" + recCanhBao.Height;
                 viPham.NoiDungCanhBao = "roidi";
                 viPham.MaSoDiemGS = hieuUngAIs.maSoDiemGS;
                 viPham.MaSoHuongGS = hieuUngAIs.maSoHuongGS;
-                //viPham.Confidence = 0.5f;
                 viPham.NoiDungCanhBao = "roidi";
                 viPham.TraLoiFullAI = JsonConvert.SerializeObject(traLoiFull_AI_AnNinh, Formatting.Indented);
                 viPham.VungGioiHanGiamSat = recGioiHan.X + ";" + recGioiHan.Y + ";" + recGioiHan.Width + ";" + recGioiHan.Height;
-                //viPham.ListRecCanhBao = JsonConvert.SerializeObject(listRecTaiNans, Formatting.Indented);
 
                 //lưu SQL
-                //string tenBang = "tbl_restricted_area_events";
-                //string commandString = "insert into " + tenBang + " (EventDateTime, indexCamera, FileAnhGoc, FileAnh, RecognizeTime, XacNhanXoa, ThumbnailTime, LyDoXoaTam, ToaDoCanhBao, NoiDungCanhBao, MaSoDiemGS, MaSoHuongGS, Confidence, TraLoiFullAI, VungGioiHanGiamSat, ListRecCanhBao, ViTri, IPMayXuLy, KinhDo, ViDo) values ('" +
-                //                                                    viPham.EventDateTime.ToString("yyyy-MM-dd HH:mm:ss.fff") + "', " + viPham.indexCamera + ", N'" + viPham.FileAnhGoc + "', N'" + viPham.FileAnh + "', " + viPham.RecognizeTime + ", '" + viPham.XacNhanXoa + "', '" + viPham.ThumbnailTime + "', N'" + viPham.LyDoXoaTam + "', '" + viPham.ToaDoCanhBao + "', N'" + viPham.NoiDungCanhBao + "', " + hieuUngAIs.maSoDiemGS + ", " + hieuUngAIs.maSoHuongGS + ", " + viPham.Confidence + ", N'" + viPham.TraLoiFullAI + "', N'" + viPham.VungGioiHanGiamSat + "', N'" + viPham.ListRecCanhBao + "', N'" + tenCameras + "', '" + MainForm.configs.ipMayTinh + "', '" + currentDiemGS.KinhDo.ToString() + "', '" + currentDiemGS.ViDo.ToString() + "')";
-                //object ob = MainForm.configs.GetValue(commandString + ";SELECT SCOPE_IDENTITY()");
 
                 Int64 idEvent = 0;
-                //if (ob != null)
                 {
                     idEvent = Int64.Parse("0");
 
                     //luu thong tin vao bang temp
-                    //string commandTemp = "insert into tblEventTempVungCam (ID, EventDateTime, indexCamera, FileAnhGoc, FileAnh, RecognizeTime, XacNhanXoa, ThumbnailTime, LyDoXoaTam, ToaDoCanhBao, NoiDungCanhBao, MaSoDiemGS, MaSoHuongGS, Confidence, TraLoiFullAI, VungGioiHanGiamSat, ListRecCanhBao, ViTri, IPMayXuLy, KinhDo, ViDo) values (" + idEvent + ", '" + viPham.EventDateTime.ToString("yyyy-MM-dd HH:mm:ss.fff") + "', " + viPham.indexCamera + ", N'" + viPham.FileAnhGoc + "', N'" + viPham.FileAnh + "', " + viPham.RecognizeTime + ", '" + viPham.XacNhanXoa + "', '" + viPham.ThumbnailTime + "', N'" + viPham.LyDoXoaTam + "', '" + viPham.ToaDoCanhBao + "', N'" + viPham.NoiDungCanhBao + "', " + hieuUngAIs.maSoDiemGS + ", " + hieuUngAIs.maSoHuongGS + ", " + viPham.Confidence + ", N'" + viPham.TraLoiFullAI + "', N'" + viPham.VungGioiHanGiamSat + "', N'" + viPham.ListRecCanhBao + "', N'" + tenCameras + "', '" + MainForm.configs.ipMayTinh + "', '" + currentDiemGS.KinhDo.ToString() + "', '" + currentDiemGS.ViDo.ToString() + "')";
 
-                    //MainForm.configs.ExecuteCommand(commandTemp);
-
-                    //if (idEvent > 0 && !isXoaTam)
                     {
-
                         #region đẩy dữ liệu về máy chủ quản lý tập trung
-                        //if (Configuration.IPMayChu != "")
-                        //{
-                        //    isKhongDayVideoVeServers[index] = false;
 
-                        //    DayDuLieuVeTrungTam ttRequet = new DayDuLieuVeTrungTam();
-                        //    //string tenBang = "tblEventRL_" + ngayGio.Year.ToString() + "_" + ngayGio.Month.ToString();
-                        //    //commandString = commandString.Replace("tblEvent", tenBang);
-                        //    ttRequet.commandMaHoa = CryptorEngine.Encrypt(commandString, true);
-                        //    ttRequet.vehicleImagePath = vehicleImagePath;
-                        //    Task.Run(() => configs.InsertCommandTrungTam(ttRequet, hieuUngAIs.maSoDiemGS));
-                        //}
                         #endregion
 
                         KetQuaObjectAI kqRoiDi = new KetQuaObjectAI();
@@ -382,10 +273,8 @@ namespace STM_AnNinh
                         kqRoiDi.ViDo = currentDiemGS.ViDo.ToString();
                         kqRoiDi.IpMayXuLy = MainForm.configs.ipMayTinh;
                         kqRoiDi.EventDateTime = eventDateTime;
-                        //kqKhuonMat.FaceImage = new Bitmap(kmtd.listAnhKM[i]);
                         kqRoiDi.IsDoiChieuOK = false;
                         kqRoiDi.RecCanhBao = Rectangle.Empty;
-                        //kqKhuonMat.IDEvent = idEvent;
                         kqRoiDi.LoaiBaoCao = "roi_di";
                         kqRoiDi.TenDoiTuong = "";
                         kqRoiDi.FileAnhTrungKhop = "";
@@ -562,7 +451,6 @@ namespace STM_AnNinh
                             isXoaTam = true;
                             break;
                         }
-
                     }
                 }
 
@@ -576,8 +464,6 @@ namespace STM_AnNinh
                     tainanKoBienSo.TenCanhBao = "vungcam";
                     listDSCanhBaoVungCams.Add(tainanKoBienSo);
                 }
-
-                //fileAnhViPham = fileAnhGoc + "VungCam" + countViPham.ToString() + ".jpg";
 
                 Bitmap bmpNew = MainForm.configs.NapAnhBanSao(fileAnhGoc);
                 if (!File.Exists(fileAnhViPham + ".jpg"))
@@ -593,9 +479,7 @@ namespace STM_AnNinh
                 //luu ảnh
                 using (var canvas = Graphics.FromImage(bmpNew))
                 {
-                    //canvas.DrawRectangle(penRed, recVungCam);
                     canvas.DrawPolygon(penYellow, hieuUngAIs.polyVungCam.ToArray());
-                    //canvas.DrawRectangles(penYellow, listRecTaiNans.ToArray());
                     canvas.DrawRectangle(penRed, recCanhBao);
                     canvas.Flush();
                 }
@@ -620,7 +504,6 @@ namespace STM_AnNinh
                 viPham.NoiDungCanhBao = vuKhiChayAI.tennhan;
                 viPham.TraLoiFullAI = JsonConvert.SerializeObject(traLoiFull_AI_AnNinh, Formatting.Indented);
                 viPham.VungGioiHanGiamSat = recGioiHan.X + ";" + recGioiHan.Y + ";" + recGioiHan.Width + ";" + recGioiHan.Height;
-                //viPham.ListRecCanhBao = JsonConvert.SerializeObject(listRecTaiNans, Formatting.Indented);
 
                 //lưu SQL
                 var cols_commandString = new Dictionary<string, object>
@@ -683,19 +566,8 @@ namespace STM_AnNinh
 
                     if (idEvent > 0 && !isXoaTam)
                     {
-
                         #region đẩy dữ liệu về máy chủ quản lý tập trung
-                        //if (Configuration.IPMayChu != "")
-                        //{
-                        //    isKhongDayVideoVeServers[index] = false;
 
-                        //    DayDuLieuVeTrungTam ttRequet = new DayDuLieuVeTrungTam();
-                        //    //string tenBang = "tblEventRL_" + ngayGio.Year.ToString() + "_" + ngayGio.Month.ToString();
-                        //    //commandString = commandString.Replace("tblEvent", tenBang);
-                        //    ttRequet.commandMaHoa = CryptorEngine.Encrypt(commandString, true);
-                        //    ttRequet.vehicleImagePath = vehicleImagePath;
-                        //    Task.Run(() => configs.InsertCommandTrungTam(ttRequet, hieuUngAIs.maSoDiemGS));
-                        //}
                         #endregion
 
                         KetQuaObjectAI kqVungCam = new KetQuaObjectAI();
@@ -706,10 +578,8 @@ namespace STM_AnNinh
                         kqVungCam.ViDo = currentDiemGS.ViDo.ToString();
                         kqVungCam.IpMayXuLy = MainForm.configs.ipMayTinh;
                         kqVungCam.EventDateTime = eventDateTime;
-                        //kqKhuonMat.FaceImage = new Bitmap(kmtd.listAnhKM[i]);
                         kqVungCam.IsDoiChieuOK = false;
                         kqVungCam.RecCanhBao = recCanhBao;
-                        //kqKhuonMat.IDEvent = idEvent;
                         kqVungCam.LoaiBaoCao = "vung_cam";
                         kqVungCam.TenDoiTuong = "";
                         kqVungCam.FileAnhTrungKhop = "";

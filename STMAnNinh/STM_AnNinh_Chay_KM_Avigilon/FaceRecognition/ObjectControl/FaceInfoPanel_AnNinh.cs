@@ -49,8 +49,6 @@ namespace STM_AnNinh
             }
         }
 
-        
-
         private string tenCam = "CAM ";
         public string TenCam
         {
@@ -88,11 +86,6 @@ namespace STM_AnNinh
             set
             {
                 faceDateTime = value;
-                //labelDateTime.Text = faceDateTime.ToString("HH:mm:ss");
-                //if (tenCam != "")
-                //    MainForm.configs.SetControlPropertyValue(labelThongTin, "Text", tenCam + "-" + faceDateTime.ToString("HH:mm:ss"));
-                //else
-                //    MainForm.configs.SetControlPropertyValue(labelThongTin, "Text", faceDateTime.ToString("HH:mm:ss"));
             }
         }
         public string ThongTin
@@ -117,8 +110,6 @@ namespace STM_AnNinh
                     if (char.IsDigit(path1[0]))
                         path2 = path1;
 
-                    //string path2 = path.Replace("\\DuLieuAnh\\", ":85/");
-                    
                     path2 = "http://" + ipMayXuLy + ":85/" + path2;              
                     pictureBoxFaceImage.LoadAsync(path2);
                 }
@@ -128,65 +119,15 @@ namespace STM_AnNinh
                     pictureBoxFaceImage.LoadAsync(value);
                 }
             }
-            // set { pictureBoxFaceImage.Load(value); }
-
         }
 
         //public Bitmap FaceImage
-        //{
-        //    //get
-        //    //{
-        //    //    if (pictureBoxFaceImage.Image != null)
-        //    //        return (Bitmap)pictureBoxFaceImage.Image;
-        //    //    return null;
-        //    //}
-        //    set { MainForm.configs.SetControlPropertyValue(pictureBoxFaceImage, "Image", value); }
-        //}
 
         public string idElasticBienSo = "";
         private void kichDupChuot(object sender, EventArgs e)
         {
-            //if (listFileAnhs.Count == 0)
-            //{
                 if (pictureBoxFaceImage.Image != null)
                 {
-                    //if (isDoiChieuOK)
-                    //{
-                    //    ThongTinDoiTuongGiong frm = new ThongTinDoiTuongGiong();
-                    //    frm.IDEvent = IDEvent;
-                    //    frm.dtEvent = faceDateTime;
-                    //    frm.loaiBaoCao = loaiBaoCao;
-                    //    frm.ShowDialog();
-                    //}
-                    //else
-                    //{
-                    //    if (loaiBaoCao == 0)
-                    //    {
-                    //        ThongTinDoiTuongKhac frm = new ThongTinDoiTuongKhac();
-                    //        frm.IDEvent = IDEvent;
-                    //        frm.dtEvent = faceDateTime;
-                    //        frm.fileAnhAI = fileAnh;
-                    //        frm.loaiBaoCao = loaiBaoCao;
-                    //        frm.ShowDialog();
-                    //    }
-                    //    else if(loaiBaoCao == 1)//bien so xe
-                    //    {
-                    //        ThongTinBienSo frm = new ThongTinBienSo();
-
-                    //        frm.thongtin = labelThongTin.Text;
-                    //        //frm.chiTietJsonBienSoAI = new List<BienSoAI>();
-                    //        //frm.recBienSo = new Rectangle();
-                    //        //frm.ChiTietJsonLoaiXes = "";
-                    //        //frm.imageFile = "";
-                    //        frm.loaiBaoCao = "bs";
-                    //        frm.tenBang = tblTenBang;
-                    //        frm.idElasticBienSo = idElasticBienSo;
-                    //        frm.bienso = idElasticBienSo;
-                    //        frm.vehicleImagePath = fileAnh;
-                    //        frm.ShowDialog();
-                    //    }
-                    //    else
-                    //    {                  
                             ThongTinChiTietCanhBao frm = new ThongTinChiTietCanhBao();
                          
                             frm.IDEvent = IDEvent;
@@ -195,24 +136,11 @@ namespace STM_AnNinh
                             frm.loaiBaoCao = loaiBaoCao;
                             frm.tblTenBang = tblTenBang;
                             frm.ShowDialog();
-                    //    }    
-                    //}
                 }
-            //}
-            //else
-            //{
-            //    frmHienAnhGomNhomTiepXuc frm = new frmHienAnhGomNhomTiepXuc();
-            //    frm.TenCam = tenCam;
-            //    frm.FaceDateTime = faceDateTime;
-            //    frm.FileAnh = fileAnh;
-            //    frm.ListFileAnhs = listFileAnhs;
-            //    frm.ShowDialog();
-            //}   
         }
 
         public void StopFlash()
         {
-          
             if (isDoiChieuOK)
                 MainForm.configs.SetControlPropertyValue(labelThongTin, "BackColor", Color.Red);
         }

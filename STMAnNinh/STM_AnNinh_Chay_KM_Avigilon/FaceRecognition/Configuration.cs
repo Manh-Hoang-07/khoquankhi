@@ -95,7 +95,6 @@ namespace STM_AnNinh
 
         public int timerNDKM = 0;
 
-
         public int CheDoXoaDuLieu = 0;//0 la khong xoa, 1 la xoa theo thoi gian, 2 la xoa tran dung luong
         public int soNgayTuDongXoaDuLieu = 10;
         public int dungLuongXoaTran = 5; //gb gioi han dung luong bat dau xoa      
@@ -261,12 +260,10 @@ namespace STM_AnNinh
 
         public string MaDuyNhat_DongCanhBao = "";
         public Int64 IDEvent_DongCanhBao = -1;
-        
 
         public int bienDoID_GomNhom = 100;//Biên độ ID gom nhóm
 
         //phuong trinh duong thang ap dung cho thanh truong phan tram chinh xac
-        //y = ax+b
         //thanh truot 50-100 tuong ung nguong 45-90
         public double ptdt_a = 0;
         public double ptdt_b = 0;
@@ -322,7 +319,6 @@ namespace STM_AnNinh
 
             LoadOEMinfo();
 
-
             if (uriES.Contains("https"))
             {
                 var settings = new ConnectionSettings(new Uri(uriES))
@@ -334,7 +330,6 @@ namespace STM_AnNinh
                 if (!clientES.Indices.Exists(tenBangHangNgay).Exists)
                 {
                     clientES.Indices.Create(tenBangHangNgay,c => c.Settings(s => s.Setting(UpdatableIndexSettings.MaxResultWindow, Configuration.maxRowQuerryES)));
-
                 }
             }
             else
@@ -364,10 +359,8 @@ namespace STM_AnNinh
                 }
             }
             if (allIPs.Count > 0) thisComputerIP = allIPs[0];
-
         }
         #endregion
-
 
         public void LogError(string errorString)
         {
@@ -388,7 +381,5 @@ namespace STM_AnNinh
         {
             logger.Information(infoString);
         }
-
-
     }
 }

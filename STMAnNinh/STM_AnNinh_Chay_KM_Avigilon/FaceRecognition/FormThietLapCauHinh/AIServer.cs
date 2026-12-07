@@ -75,7 +75,6 @@ namespace STM_AnNinh
                     procStartInfo.WorkingDirectory = fi.DirectoryName;
                     // The following commands are needed to redirect the standard output.
                     // This means that it will be redirected to the Process.StandardOutput StreamReader.
-                    //procStartInfo.RedirectStandardOutput = true;
                     procStartInfo.UseShellExecute = false;
                     // Do not create the black window.
                     procStartInfo.CreateNoWindow = true;
@@ -84,15 +83,10 @@ namespace STM_AnNinh
                     procAIServer = new System.Diagnostics.Process();
                     procAIServer.StartInfo = procStartInfo;
 
-                    //procAIANPRServer.ErrorDataReceived += new System.Diagnostics.DataReceivedEventHandler(procAIANPRServer_ErrorDataReceived);
-                    //procAIANPRServer.OutputDataReceived += new System.Diagnostics.DataReceivedEventHandler(procAIANPRServer_OutputDataReceived);
-
                     procAIServer.Start();
 
                     //// Get the output into a string
-                    //string result = procAIANPRServer.StandardOutput.ReadToEnd();
                     //// Display the command output.
-                    //Console.WriteLine(result);
                 }
             }
             catch (Exception objException)
@@ -132,35 +126,7 @@ namespace STM_AnNinh
         }
 
         #region is ai server running
-        //public bool IsRunning()
-        //{
-        //    bool ret = false;
 
-        //    try
-        //    {
-        //        string requestUrl = "http://" + serverIP + ":" + serverPort;
-        //        var client = new RestSharp.RestClient(requestUrl);
-        //        client.Timeout = 5000;
-        //        var request = new RestSharp.RestRequest
-        //        {
-        //            Resource = "/",
-        //            Method = RestSharp.Method.GET
-        //        };
-
-        //        var response = client.Execute(request);
-        //        if (response.StatusCode == System.Net.HttpStatusCode.OK)
-        //        {
-        //            if (!string.IsNullOrEmpty(response.Content))
-        //                ret = response.Content == welcomeMessage;
-        //        }
-        //    }
-        //    catch (Exception ex)
-        //    {
-        //        MainForm.configs.LogError(ex);
-        //    }
-
-        //    return ret;
-        //}
         public Task<bool> IsRunning()
         {
             Func<bool> myfunc = () => {
@@ -192,7 +158,6 @@ namespace STM_AnNinh
                 }
 
                 return ret;
-                //return thamso1 + "_" + thamso2;
             };
 
             Task<bool> task = new Task<bool>(myfunc);
@@ -251,7 +216,6 @@ namespace STM_AnNinh
             }
             catch
             {
-
             }
         }
 

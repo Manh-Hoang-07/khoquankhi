@@ -52,7 +52,6 @@ namespace STM_AnNinh
             {
                 if (isThemMoi)
                 {
-
                 }
                 else //trường hợp là sửa, load lên các thông tin
                 {
@@ -61,11 +60,9 @@ namespace STM_AnNinh
                         MainForm.configs.LoadAnh(jsonAnhKhuonMat.fileAnh, picFileAnh);
                         MainForm.configs.LoadAnh(jsonAnhKhuonMat.fileAnh + "KM.jpg", picAnhKM);
                         MainForm.configs.layDacDiem(jsonAnhKhuonMat.fileAnh + "DacDiemAI", ref dacDiemKM);
-
                     }
                     chkDatLamAnhChinh.Checked = jsonAnhKhuonMat.anhChinh;
                 }
-                //hienDanhSachAnh();
             }
             catch(Exception ex)
             {
@@ -80,29 +77,11 @@ namespace STM_AnNinh
                 ////string fileAnh_Old = "";
                 ////if (!isThemMoi && jsonAnhXeThang.fileAnh != "")
                 ////    fileAnh_Old = jsonAnhXeThang.fileAnh;
-                //DateTime now = MainForm.configs.GetDateTimeFromServer();
-                //string pathFileAnh = "";
-                //pathFileAnh = MainForm.configs.CreateImageFolder_DKXeThang() + "\\" + tienTo + now.ToString("HH_mm_ss_tttt") + "_KhuonMat.jpg";
                 
                 ////luu anh Khuon mat
-                //if (picFileAnh.Image != null)
-                //{
-                //    Bitmap bmp = new Bitmap(picFileAnh.Image);
-                //    bmp.Save(pathFileAnh, ImageFormat.Jpeg);              
-                //}
-                //if (picAnhKM.Image != null)
-                //{
-                //    Bitmap bmp = new Bitmap(picAnhKM.Image);
-                //    bmp.Save(pathFileAnh + "KM.jpg", ImageFormat.Jpeg);                  
-                //}
-                //if (dacDiemKM != null)
-                //{
-                //    File.WriteAllBytes(pathFileAnh + "DacDiemAI", dacDiemKM.ToArray());
-                //}
 
                 jsonAnhKhuonMat.fileAnh = currentFileAnhDangKy;
                 jsonAnhKhuonMat.anhChinh = chkDatLamAnhChinh.Checked;
-
             }
             catch (Exception ex)
             {
@@ -129,25 +108,20 @@ namespace STM_AnNinh
 
                         if (File.Exists(file))
                         {
-
                             Bitmap bmp = new Bitmap(Image.FromFile(file));
                             picFileAnh.Image = new Bitmap(bmp);
-                               
-                       
+
                             string fileAnh = "";
               
                             DateTime ngayGio = DateTime.Now;
                             //// create image folder
-                            //string imageFolder = MainForm.configs.CreateImageFolder("");
                             //// get vehicle & owner image
-                            //fileAnh = imageFolder + "\\" + ngayGio.ToString("HHmmss") + "_" + ngayGio.Millisecond + "_CamDKAI.jpg";
                             fileAnh = MainForm.configs.CreateImageFolder_DKXeThang() + "\\" + tienTo + ngayGio.ToString("HH_mm_ss_tttt") + "_KhuonMat.jpg";
 
                             bmp.Save(fileAnh, ImageFormat.Jpeg);
                             string base64String = Convert.ToBase64String(SilverSea.Untilities.ByteUntils.GetByteArray(bmp));
                             #region su dung Post
                             string diaChi = "http://" + MainForm.configs.apiFaceIP + ":" + MainForm.configs.apiFacePort.ToString();                         
-                           // string diaChi = "http://" + MainForm.configs.apiFaceEmotionIP + ":" + MainForm.configs.apiFaceEmotionPort.ToString();
 
                             var client = new RestSharp.RestClient(diaChi);
 
@@ -157,34 +131,27 @@ namespace STM_AnNinh
                                 Resource = "/NhanDangKhuonMatAI0",
                                 Method = RestSharp.Method.POST
                             };
-                            //request.AddHeader("Content-Type", "application/json; charset=utf-8");
-                            //request.RequestFormat = DataFormat.Json;
 
                             ObjectRequestAIFace ttRequet = new ObjectRequestAIFace();
-                            //ttRequet.input_img_path = fileAnh;
                             ttRequet.input_img_path = base64String;
                             ttRequet.output_img_path = fileAnh;
                             ttRequet.faceAI_mode = 0;
                             ttRequet.save_database = 0;
-                            //ttRequet.key = MainForm.configs.apiFaceEmotionKey;
                             request.AddJsonBody(ttRequet);
 
                             var response = client.Execute(request);
 
                             if (response.StatusCode == System.Net.HttpStatusCode.OK)
                             {
-
                                 List<Bitmap> listAnhDoiTuongCrops = new List<Bitmap>();
                                 List<string> listFileVectors = new List<string>();
                                 List<string> listFileAnh = new List<string>();
 
-                                //MessageBox.Show(response.Content);
                                 List<ObjectResponseAIFace> ob = JsonConvert.DeserializeObject<List<ObjectResponseAIFace>>(response.Content);
                                 if (ob.Count > 0)
                                 {
                                     for (int i = 0; i < ob.Count; i++)
                                     {
-
                                         string fileanhxuly = ob[i].face_img_path;
                                         //tai file anh + dacdiem
                                         var taiAnhVaLuu_ = MainForm.configs.DownloadFileAsync(fileanhxuly, Configuration.IPMayChu);
@@ -194,7 +161,6 @@ namespace STM_AnNinh
                                         await taiAnhVaLuu_km;
                                         await taiAnhVaLuu_dacdiem;
 
-                                        //if (File.Exists(fileanhxuly + "KM.jpg"))
                                         {
                                             Bitmap bmpCrop1 = (Bitmap)Image.FromFile(fileanhxuly + "KM.jpg");
                                             listFileVectors.Add(fileanhxuly + "DacDiemAI");
@@ -202,7 +168,6 @@ namespace STM_AnNinh
                                             listAnhDoiTuongCrops.Add(bmpCrop1);
                                         }
                                     }
-
 
                                     if (listAnhDoiTuongCrops.Count > 1)
                                     {
@@ -220,7 +185,6 @@ namespace STM_AnNinh
                                         picAnhKM.Image = listAnhDoiTuongCrops[0];
                                         dacDiemKM = File.ReadAllBytes(listFileVectors[0]);
                                         currentFileAnhDangKy = listFileAnh[0];
-
                                     }
                                     else
                                     {
@@ -228,7 +192,6 @@ namespace STM_AnNinh
                                         frm.Message = StaticPool.language != "en-US" ? "Ảnh không đủ điều kiện để đăng ký" : "Image are not eligible for registration";
                                         frm.ShowDialog();
                                     }
-
                                 }
                                 else
                                 {
@@ -236,8 +199,6 @@ namespace STM_AnNinh
                                     frm.Message = StaticPool.language != "en-US" ? "Ảnh không đủ điều kiện để đăng ký" : "Image are not eligible for registration";
                                     frm.ShowDialog();
                                 }
-
-                                //fileToDelete.Enqueue(fileAnh);
                             }
                             else
                             {
@@ -247,7 +208,6 @@ namespace STM_AnNinh
                             }
                             #endregion
                         }
-
                     }                
                 }
             }
@@ -317,7 +277,6 @@ namespace STM_AnNinh
                         }
                     }
                 }
-
             }
             catch (Exception ex)
             {
@@ -327,7 +286,6 @@ namespace STM_AnNinh
 
         private void label1_Click(object sender, EventArgs e)
         {
-
         }
     }
 }

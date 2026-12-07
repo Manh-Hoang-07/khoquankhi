@@ -104,7 +104,6 @@ namespace STM_AnNinh
             btnAddCamera.Click += btnAddCamera_Click;
             this.Controls.Add(btnAddCamera);
             btnAddCamera.BringToFront();
-
         }
 
         private void HienThiDanhSachCamera()
@@ -572,7 +571,6 @@ namespace STM_AnNinh
         {
             if (((PagedWizard)sender).SelectedPageIndex == 0)
             {
-
             }
         }
         #endregion
@@ -732,16 +730,6 @@ namespace STM_AnNinh
                         frm.ShowDialog();
                     }
                 }
-                //else if (MainForm.configs.ioDevices[index].DeviceType == 3)
-                //{
-                //    OpenIngressusSDKDemo();
-                //}
-                //else if (MainForm.configs.ioDevices[index].DeviceType == 4)
-                //{
-                //    frmTestTSAIO frm = new frmTestTSAIO();
-                //    frm.ComPort = MainForm.configs.ioDevices[index].ComPort;
-                //    frm.ShowDialog();
-                //}
             }
             catch (Exception ex)
             {
@@ -752,37 +740,31 @@ namespace STM_AnNinh
         private void btnIODevice2_Setting_Click(object sender, EventArgs e)
         {
             ioDevice_Setting(1);
-
         }
 
         private void btnIODevice3_Setting_Click(object sender, EventArgs e)
         {
             ioDevice_Setting(2);
-
         }
 
         private void btnIODevice4_Setting_Click(object sender, EventArgs e)
         {
             ioDevice_Setting(3);
-
         }
 
         private void btnIODevice5_Setting_Click(object sender, EventArgs e)
         {
             ioDevice_Setting(4);
-
         }
 
         private void btnIODevice6_Setting_Click(object sender, EventArgs e)
         {
             ioDevice_Setting(5);
-
         }
 
         private void btnIODevice7_Setting_Click(object sender, EventArgs e)
         {
             ioDevice_Setting(6);
-
         }
 
         private void btnIODevice8_Setting_Click(object sender, EventArgs e)
@@ -808,8 +790,6 @@ namespace STM_AnNinh
         private void btnIODevice10_Setting_Click(object sender, EventArgs e)
         {
             ioDevice_Setting(9);
-
         }
-
     }
 }

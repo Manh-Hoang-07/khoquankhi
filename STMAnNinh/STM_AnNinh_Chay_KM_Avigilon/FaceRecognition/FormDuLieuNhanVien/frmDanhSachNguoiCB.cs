@@ -8,8 +8,6 @@ using System.Windows.Forms;
 using SilverSea.Video.Tools;
 using SilverSea.Untilities;
 
-//using CrystalDecisions.CrystalReports.Engine;
-//using CrystalDecisions.Shared;
 using Newtonsoft.Json;
 using System.Linq;
 using System.Globalization;
@@ -32,7 +30,6 @@ namespace STM_AnNinh
             InitializeComponent();
             
             lblTieuDe.BackColor = StaticPool.SilverSeaColors.Color_PanelTop;
-
         }
 
         #endregion
@@ -73,7 +70,6 @@ namespace STM_AnNinh
             cbxNhom.Items.Add(StaticPool.language != "en-US" ? "TẤT CẢ" : "---ALL---");
             if (MainForm.configs.dsNhom.Count > 0)
             {
-
                 for (int i = 0; i < MainForm.configs.dsNhom.Count; i++)
                 {
                     if (MainForm.configs.dsNhom[i] != "")
@@ -87,7 +83,6 @@ namespace STM_AnNinh
                 toolStripPaging.Visible = false;
                 dataGridView.Height = 896;
                 cbxPhongBan.SelectedIndex = 1;
-
             }
             else cbxPhongBan.SelectedIndex = 0;
 
@@ -113,15 +108,9 @@ namespace STM_AnNinh
 
             isHienBaoCaoKhiMoLen = true;
 
-            //if (!MainForm.configs.localReport)
-            //{
-            //    panelTacVu.Enabled = false;
-            //}
             btnFind_Click(null, null);
-
         }
         #endregion
-
 
         #region add
         private void btnAdd_Click(object sender, EventArgs e)
@@ -205,38 +194,6 @@ namespace STM_AnNinh
                                     dataGridView.Rows.RemoveAt(row.Index);
                                     picAnhKM.Image = null;
                                     isCoThayDoi = true;
-                                    //frmQuestion frm2 = new frmQuestion();
-                                    //frm2.Message = "Có xóa ảnh đăng ký tương ứng không?";
-                                    //if(frm2.ShowDialog() == DialogResult.OK)
-                                    //{
-                                    //    try
-                                    //    {
-                                    //        if (File.Exists(nhanVien.FileAnhKhuonMatChinh))
-                                    //            File.Delete(nhanVien.FileAnhKhuonMatChinh);
-                                    //        if (File.Exists(nhanVien.FileAnhKhuonMatChinh + "KM.jpg"))
-                                    //            File.Delete(nhanVien.FileAnhKhuonMatChinh + "KM.jpg");
-                                    //        if (File.Exists(nhanVien.FileAnhKhuonMatChinh + "DacDiem"))
-                                    //            File.Delete(nhanVien.FileAnhKhuonMatChinh + "DacDiem");
-
-                                    //        if (nhanVien.ThongTinKhuonMat.Count > 0)
-                                    //        {
-                                    //            for (int i = 0; i < nhanVien.ThongTinKhuonMat.Count; i++)
-                                    //            {
-                                    //                if (File.Exists(nhanVien.ThongTinKhuonMat[i].fileAnh))
-                                    //                    File.Delete(nhanVien.ThongTinKhuonMat[i].fileAnh);
-                                    //                if (File.Exists(nhanVien.ThongTinKhuonMat[i].fileAnh + "KM.jpg"))
-                                    //                    File.Delete(nhanVien.ThongTinKhuonMat[i].fileAnh + "KM.jpg");
-                                    //                if (File.Exists(nhanVien.ThongTinKhuonMat[i].fileAnh + "DacDiem"))
-                                    //                    File.Delete(nhanVien.ThongTinKhuonMat[i].fileAnh + "DacDiem");
-                                    //            }
-                                    //        }
-                                    //    }
-                                    //    catch (Exception ex)
-                                    //    {
-                                    //        //MessageBox.Show(ex.ToString());
-                                    //    }                                      
-                                        
-                                    //}    
                                 }
                             }
                         }
@@ -294,14 +251,7 @@ namespace STM_AnNinh
                 if (dataGridView.CurrentRow != null)
                 {
                     string path = "";
-                    //if (MainForm.configs.localReport)
-                    //{
                         path = dataGridView.CurrentRow.Cells["FileAnhChinhColumn"].Value.ToString();
-                    //}
-                    //else
-                    //{
-                    //    path = MainForm.configs.ConvertPathImageToNetworkLink(dataGridView.CurrentRow.Cells["FileAnhChinhColumn"].Value.ToString(), MainForm.configs.ipMayChuLuuAnh);
-                    //}
                     MainForm.configs.LoadAnh(path, picAnhKM, Configuration.IPMayChu);
                 }
                 else
@@ -317,36 +267,11 @@ namespace STM_AnNinh
         }
         #endregion
 
-        //#region if a key press
-        //protected override bool ProcessCmdKey(ref Message msg, Keys keyData)
-        //{
-        //    const int WM_KEYDOWN = 0x100;
-        //    const int WM_SYSKEYDOWN = 0x104;
-
-        //    if ((msg.Msg == WM_KEYDOWN) || (msg.Msg == WM_SYSKEYDOWN))
-        //    {
-        //        switch (keyData)
-        //        {
-        //            case Keys.End:
-        //                if (MainForm.configs.currentUser.QuanLyTheCanBo.Contains("Xoa=True"))
-        //                    btnDelete_Click(null, null);
-        //                break;
-        //        }
-        //    }
-
-        //    return base.ProcessCmdKey(ref msg, keyData);
-        //}
-        //#endregion
-
         #region import from excels
         private void btnImportFromExcels_Click(object sender, EventArgs e)
         {
             ////frmImportDSNV frm = new frmImportDSNV();
-            //frmImportSiteData frm = new frmImportSiteData();
             ////frm.isDSNhanVien = true;
-            //frm.ShowDialog();
-            //btnFind_Click(null, null);
-            //isCoThayDoi = true;
         }
         #endregion
 
@@ -396,10 +321,8 @@ namespace STM_AnNinh
         #region form closing
         private void frmRegisterMonthlyTickets_FormClosing(object sender, FormClosingEventArgs e)
         {
-            //btnUpdateLane_Click(null, null);
         }
         #endregion
-
 
         private int tongsoBanGhi = 0;
         private bool isStopTaiDuLieu = false;
@@ -438,7 +361,6 @@ namespace STM_AnNinh
                     toolStripPaging.Enabled = false;
                     currentDataTable = new DataTable();
 
-                    //lay gia tri cua tong;
                     tongsoBanGhi = MainForm.configs.Try(() => MainForm.configs.Repo.Employees.Count(currentFilter), 0);
 
                     if (tongsoBanGhi > 0)
@@ -446,9 +368,6 @@ namespace STM_AnNinh
                         toolStripPaging.Enabled = true;
                         pagesCount = Convert.ToInt32(Math.Ceiling(tongsoBanGhi * 1.0 / pageRows));
                         isStopTaiDuLieu = false;
-                        //if (!taiDuLieuTuSQL_Worker.IsBusy)
-                        //    taiDuLieuTuSQL_Worker.RunWorkerAsync();
-                        //timerTaiDuLieu.Start();
 
                         currentDataTable = MainForm.configs.Try(() => MainForm.configs.Repo.Employees.Search(currentFilter), (DataTable)null);
                         if (currentDataTable == null)
@@ -472,7 +391,6 @@ namespace STM_AnNinh
                     }
 
                     lblNumberRecord.Text = tongsoBanGhi.ToString();
-
                 }
             }
             catch (Exception ex)
@@ -486,7 +404,6 @@ namespace STM_AnNinh
         {
             try
             {
-
                 string trangThai = "";
                 if (nhanVien.IsKhoaNhanVien)
                     trangThai = StaticPool.language != "en-US" ? "Bị khoá" : "Locked";
@@ -529,7 +446,6 @@ namespace STM_AnNinh
                 Configuration.logger.Error(ex.ToString());
             }
         }
-
 
         private void hienNhanVienSua(NhanVien nhanVien, DataGridViewRow row)
         {
@@ -603,7 +519,6 @@ namespace STM_AnNinh
         private void cbxChucVu_SelectedIndexChanged(object sender, EventArgs e)
         {
             btnFind_Click(null, null);
-
         }
 
         private void rebindGridForPageChange()
@@ -652,7 +567,6 @@ namespace STM_AnNinh
 
                     if (Convert.ToBoolean(dtr["is_locked"].ToString()))
                         dataGridView.Rows[dataGridView.RowCount - 1].DefaultCellStyle.BackColor = Color.DarkGray;
-
                 }
                 UpdateStatus();
             }
@@ -696,7 +610,6 @@ namespace STM_AnNinh
                 refreshPagination();
 
                 picLoading.Visible = false;
-
             }
             catch (Exception) { }
         }
@@ -746,47 +659,11 @@ namespace STM_AnNinh
                     toolStripPaging.Items[i].BackColor = Color.Green;
                 else
                     toolStripPaging.Items[i].BackColor = Color.White;
-
             }
         }
 
         private void timerTaiDuLieu_Tick(object sender, EventArgs e)
         {
-            //try
-            //{
-            //    if (isStopTaiDuLieu)
-            //    {
-            //        taiDuLieuTuSQL_Worker.CancelAsync();
-            //        dataGridView.Rows.Clear();
-            //        currentDataTable = new DataTable();
-            //        picLoading.Visible = false;
-            //    }
-            //    else
-            //    {
-            //        if (currentDataTable.Rows.Count < tongsoBanGhi)
-            //        {
-            //            picLoading.Visible = true;
-            //            if (!taiDuLieuTuSQL_Worker.IsBusy)
-            //                taiDuLieuTuSQL_Worker.RunWorkerAsync();
-            //        }
-            //        else
-            //        {
-            //            picLoading.Visible = false;
-            //            timerTaiDuLieu.Stop();
-            //        }
-
-            //        if (dataGridView.RowCount == 0 && currentDataTable.Rows.Count >= MainForm.configs.soBanGhiPhanTrang)
-            //        {
-            //            currentPage = 1;
-            //            refreshPagination();
-            //            rebindGridForPageChange();
-            //        }
-            //    }
-            //}
-            //catch (Exception ex)
-            //{
-            //    Configuration.logger.Error(ex.ToString());
-            //}
         }
 
         private void taiDuLieuTuSQL_Worker_DoWork(object sender, DoWorkEventArgs e)
@@ -808,7 +685,6 @@ namespace STM_AnNinh
                             pagesCount = Convert.ToInt32(Math.Ceiling(tongsoBanGhi * 1.0 / pageRows));
                         }
                         MainForm.configs.SetControlPropertyValue(lblNumberRecord, "Text", tongsoBanGhi.ToString("n0"));
-                        
                     }
                 }
             }
@@ -830,7 +706,6 @@ namespace STM_AnNinh
                     rebindGridForPageChange();
                 }
                 picLoading.Visible = false;
-
             }
             catch (Exception ex)
             {
@@ -840,7 +715,6 @@ namespace STM_AnNinh
 
         private void lblTieuDe_DoubleClick(object sender, EventArgs e)
         {
-            //button1.Visible = true;
             if(MainForm.configs.ipMayTinh == Configuration.IPMayChu)
                 btnDongBoElastic.Visible = !btnDongBoElastic.Visible;
         }
@@ -884,13 +758,6 @@ namespace STM_AnNinh
                         {
                             NhanVien nhanVien = MainForm.configs.nhanViens.GetNhanVienByID(Convert.ToInt32(dtr.Cells["IDColumn"].Value.ToString()));
 
-                            //#region lấy các giá trị cũ đưa vào LOG
-                            //Int64 id_NhanVien_Cu = nhanVien.ID;
-                            //bool isKhoaNhanvien_Cu = nhanVien.IsKhoaNhanVien;
-                            //string tenNhanVien_Cu = nhanVien.HoTen;
-                            //#endregion
-
-
                             nhanVien.IsKhoaNhanVien = frm.IsKhoaNhanVien;
                             if (MainForm.configs.EditNhanVien(nhanVien))
                             {
@@ -908,7 +775,6 @@ namespace STM_AnNinh
                             soNhanVienThayDoi++;
                         }
                         isCoThayDoi = true;
-                        //MainForm.configs.UpdateCapNhapThongTin();
 
                         if (soNhanVienThayDoi > 1)
                         {
@@ -917,7 +783,6 @@ namespace STM_AnNinh
                             frmM.ShowDialog();
                         }
                     }
-
                 }
             }
             catch (Exception ex)
@@ -968,7 +833,6 @@ namespace STM_AnNinh
                             soNhanVienThayDoi++;
                         }
                         isCoThayDoi = true;
-                        //MainForm.configs.UpdateCapNhapThongTin();
 
                         if (soNhanVienThayDoi > 1)
                         {
@@ -1075,7 +939,6 @@ namespace STM_AnNinh
                     frm.Message = StaticPool.language != "en-US" ? "Bạn muốn copy ảnh đăng ký sang ổ " + tenOCung + " của các đối tượng vừa chọn" : "Do you want to copy the registration image to drive " + tenOCung + " of the objects you just selected";
                     if (frm.ShowDialog() == DialogResult.OK)
                     {
-                        //for (int i = 0; i < MainForm.configs.nhanViens.Count; i++)
                         foreach (DataGridViewRow dtr in dataGridView.SelectedRows)
                         {
                             Int64 idNhanVien = Convert.ToInt64(dtr.Cells["IDColumn"].Value.ToString());
@@ -1094,7 +957,6 @@ namespace STM_AnNinh
                                         {
                                             int indexThang = fileMoi.IndexOf("_Thang_");
                                             fileMoi = fileMoi.Substring(0, indexThang - 4) + "AnhDangKy" + fileMoi.Substring(indexThang - 5);
-                                            //MessageBox.Show(fileMoi);
                                         }
                                         //tạo thư mục
                                         Directory.CreateDirectory(Path.GetDirectoryName(fileMoi));
@@ -1116,7 +978,6 @@ namespace STM_AnNinh
                                     int indexThang = fileAnhKMChinhMoi.IndexOf("_Thang_");
                                     fileAnhKMChinhMoi = fileAnhKMChinhMoi.Substring(0, indexThang - 4) + "AnhDangKy" + fileAnhKMChinhMoi.Substring(indexThang - 5);
                                 }
-                                //MessageBox.Show("chinh: " + fileAnhKMChinhMoi);
                                 string stringUpdate = JsonConvert.SerializeObject(nhanVien.ThongTinKhuonMat, Formatting.Indented);
                                 MainForm.configs.Try(() => MainForm.configs.Repo.Employees.SetFaceInfo(nhanVien.ID, stringUpdate, fileAnhKMChinhMoi));
                             }
@@ -1137,14 +998,12 @@ namespace STM_AnNinh
         {
             try
             {
-
                 using (var fbd = new FolderBrowserDialog())
                 {
                     DialogResult result = fbd.ShowDialog();
 
                     if (result == DialogResult.OK && !string.IsNullOrWhiteSpace(fbd.SelectedPath))
                     {
-                        //MessageBox.Show(fbd.SelectedPath);
                         string folderChonLuu = fbd.SelectedPath;
 
                         if (MainForm.configs.currentUser.Has("system.manage"))
@@ -1153,7 +1012,6 @@ namespace STM_AnNinh
                             frm.Message = StaticPool.language != "en-US" ? "Bạn muốn copy ảnh đăng ký của các đối tượng vừa chọn" : "Do you want to copy the registration images of the objects you just selected?";
                             if (frm.ShowDialog() == DialogResult.OK)
                             {
-                                //for (int i = 0; i < MainForm.configs.nhanViens.Count; i++)
                                 foreach (DataGridViewRow dtr in dataGridView.SelectedRows)
                                 {
                                     string soThuTu = dtr.Cells["SttColumn"].Value.ToString();
@@ -1169,35 +1027,17 @@ namespace STM_AnNinh
                                                 string fileMoi = folderChonLuu + "\\" + soThuTu + "\\" + (j+1).ToString() + ".jpg";
 
                                                 ////D:\DuLieuAnh\AnhDangKy\2019_Thang_07\19_07_2019\KM_14_44_29_PM_KhuonMat.jpg
-                                                //if (!fileMoi.Contains("AnhDangKy"))
-                                                //{
-                                                //    int indexThang = fileMoi.IndexOf("_Thang_");
-                                                //    fileMoi = fileMoi.Substring(0, indexThang - 4) + "AnhDangKy" + fileMoi.Substring(indexThang - 5);
-                                                //    //MessageBox.Show(fileMoi);
-                                                //}
                                                 //tạo thư mục
                                                 Directory.CreateDirectory(Path.GetDirectoryName(fileMoi));
 
                                                 if (File.Exists(fileGoc))
                                                     File.Copy(fileGoc, fileMoi, true);
-                                                //if (File.Exists(fileGoc + "KM.jpg"))
-                                                //    File.Copy(fileGoc + "KM.jpg", fileMoi + "KM.jpg", true);
-                                                //if (File.Exists(fileGoc + "DacDiem"))
-                                                //    File.Copy(fileGoc + "DacDiem", fileMoi + "DacDiem", true);
 
                                                 nhanVien.ThongTinKhuonMat[j].fileAnh = fileMoi;
                                             }
                                         }
 
-                                        //string fileAnhKMChinhMoi = tenOCung + nhanVien.FileAnhKhuonMatChinh.Substring(1);
-                                        //if (fileAnhKMChinhMoi != "" && !fileAnhKMChinhMoi.Contains("AnhDangKy"))
-                                        //{
-                                        //    int indexThang = fileAnhKMChinhMoi.IndexOf("_Thang_");
-                                        //    fileAnhKMChinhMoi = fileAnhKMChinhMoi.Substring(0, indexThang - 4) + "AnhDangKy" + fileAnhKMChinhMoi.Substring(indexThang - 5);
-                                        //}
                                         ////MessageBox.Show("chinh: " + fileAnhKMChinhMoi);
-                                        //string stringUpdate = JsonConvert.SerializeObject(nhanVien.ThongTinKhuonMat, Formatting.Indented);
-                                        //MainForm.configs.ExecuteCommand("update tblNhanVien set ThongTinKhuonMat = N'" + stringUpdate + "', FileAnhKhuonMatChinh = N'" + fileAnhKMChinhMoi + "' where ID = " + nhanVien.ID + "");
                                     }
                                 }
                                 frmMessage frmM = new frmMessage();
@@ -1207,8 +1047,6 @@ namespace STM_AnNinh
                         }
                     }
                 }
-
-
             }
             catch (Exception ex)
             {
@@ -1234,7 +1072,6 @@ namespace STM_AnNinh
                         {
                             Task.Run(() => DongBoDuLieuDoiTuongVaoElastic());
                         }
-
                     }
                 }
             }
@@ -1277,7 +1114,6 @@ namespace STM_AnNinh
                 }
                 MainForm.configs.SetControlPropertyValue(picLoading, "Visible", false);
                 MainForm.configs.SetControlPropertyValue(lblTieuDe, "Text", StaticPool.language != "en-US" ? "Quản lý danh sách đối tượng (đồng bộ " : "Done: " + countNhanVien.ToString() + StaticPool.language != "en-US" ? " đối tượng và " : "objects and " + countFileAnh.ToString() + StaticPool.language != "en-US" ? " file ảnh)" : " face images)");
-
             }
             catch (Exception ex)
             {

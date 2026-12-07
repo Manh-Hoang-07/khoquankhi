@@ -38,7 +38,6 @@ namespace STM_AnNinh
         {
             InitializeComponent();
 
-
             UISync.Init(this);
         }
 
@@ -109,7 +108,6 @@ namespace STM_AnNinh
                                         "Trạng thái", 
                                         "Ghi chú"
                                         };
-
         }
 
         private void btnOpenFile_Click(object sender, EventArgs e)
@@ -280,43 +278,10 @@ namespace STM_AnNinh
                                     string mahieu = row.Cells[6].Value.ToString().Trim().Normalize();
                                     string nhom = row.Cells[7].Value.ToString().Trim().Normalize();
                                     string ghichu = row.Cells[8].Value.ToString().Trim().Normalize();
-                                    
 
                                     DateTime ownerBirthday = new DateTime(1970, 1, 1); 
-                                    //if (!string.IsNullOrEmpty(row.Cells[11].Value.ToString()))
-                                    //{
-                                    //    if (row.Cells[11].Value.ToString().Trim().Normalize().Length == "dd/MM/yyyy HH:mm:ss".Length)
-                                    //    {
-                                    //        ownerBirthday = DateTime.ParseExact(row.Cells[11].Value.ToString().Trim().Normalize(), "dd/MM/yyyy HH:mm:ss", System.Globalization.CultureInfo.InvariantCulture);
-                                    //    }
-                                    //    if (row.Cells[11].Value.ToString().Trim().Normalize().Length == "dd/MM/yyyy".Length)
-                                    //    {
-                                    //        ownerBirthday = DateTime.ParseExact(row.Cells[11].Value.ToString().Trim().Normalize(), "dd/MM/yyyy", System.Globalization.CultureInfo.InvariantCulture);
-                                    //    }
-
-                                    //}
 
                                     int ownerSex = 0;
-                                    //if (!string.IsNullOrEmpty(row.Cells[12].Value.ToString()))
-                                    //{
-                                    //    if (row.Cells[12].Value.ToString() == "Nam")
-                                    //    {
-                                    //        ownerSex = 1;
-                                    //    }
-                                    //    else if (row.Cells[12].Value.ToString() == "Nữ")
-                                    //    {
-                                    //        ownerSex = 2;
-                                    //    }
-                                    //    else if (row.Cells[12].Value.ToString() == "Chưa xác định")
-                                    //    {
-                                    //        ownerSex = 0;
-                                    //    }
-                                    //    else
-                                    //    { 
-                                    //        ownerSex = Convert.ToInt16(row.Cells[12].Value.ToString().Trim().Normalize()); 
-                                    //    }
-
-                                    //}
 
                                     string ownerPhone = "";
                                     string ownerAddress = "";
@@ -324,47 +289,24 @@ namespace STM_AnNinh
                                     string ownerCompany = "";
                                     string ownerDepartment = "";
                                     string ownerDetailInfo = "";
-                                    //string nhom = "";
 
                                     DateTime ngayPhatLenhTruyTim = new DateTime(1970, 1, 1);
-                                    //if (!string.IsNullOrEmpty(row.Cells[20].Value.ToString()))
-                                    //{
-                                    //    ngayPhatLenhTruyTim = DateTime.ParseExact(row.Cells[20].Value.ToString().Trim().Normalize(), "dd/MM/yyyy HH:mm:ss", System.Globalization.CultureInfo.InvariantCulture);
 
-                                    //}
-                          
                                     string donViTruyTim = "";
                                     string lyDoTruyTim = "";
                                     string donViCanCanhBao = "";
 
-
-
                                     int blackList = -1;
-                                    //if (!string.IsNullOrEmpty(row.Cells[24].Value.ToString()))
-                                    //{
-                                    //    blackList = Convert.ToInt16(row.Cells[24].Value.ToString().Trim().Normalize());
-                                    //}
                                     string blackListGroupName = "";
 
                                     int whiteList = -1;
-                                    //if (!string.IsNullOrEmpty(row.Cells[26].Value.ToString()))
-                                    //{
-                                    //    whiteList = Convert.ToInt16(row.Cells[26].Value.ToString().Trim().Normalize());
-                                    //}
                                     string whiteListGroupName = "";
 
-
                                     int status = 0;
-                                    //if (!string.IsNullOrEmpty(row.Cells[28].Value.ToString()))
-                                    //{
-                                    //    status = Convert.ToInt16(row.Cells[28].Value.ToString().Trim().Normalize());
-                                    //}
                                     string description = "";
-
 
                                     if (bienso == "" || bienso == null)
                                     {
-                                        //UISync.Execute(() => row.DefaultCellStyle.BackColor = Color.Blue);
                                         UISync.Execute(() => row.DefaultCellStyle.BackColor = Color.Yellow);
                                     }
                                     else
@@ -409,7 +351,6 @@ namespace STM_AnNinh
 
                                             System.Threading.Thread.Sleep(1);
                                             UISync.Execute(() => row.DefaultCellStyle.BackColor = Color.SkyBlue);
-
                                         }
                                         else
                                         {
@@ -456,14 +397,9 @@ namespace STM_AnNinh
                                             System.Threading.Thread.Sleep(1);
                                             UISync.Execute(() => row.DefaultCellStyle.BackColor = Color.Green);
                                         }
-                                      
                                     }
                                 }
                             }
-                            //else
-                            //{
-                            //    backgroundWorker1.ReportProgress(i, "Cells [" + i + "] is NULL");
-                            //}
                         }
                         catch (Exception ex)
                         {
@@ -478,7 +414,6 @@ namespace STM_AnNinh
                 {
                     MessageBox.Show("Do Work: " + ex.ToString());
                     labelImportStatus.SafeInvoke(d => d.Text = ex.Message);
-                   // MainForm.configs.LogError("Import Data: " + ex.ToString());
                 }
                 finally
                 {
@@ -502,8 +437,6 @@ namespace STM_AnNinh
                     Resource = "/NhanDangKhuonMatAI0",
                     Method = RestSharp.Method.POST
                 };
-                //request.AddHeader("Content-Type", "application/json; charset=utf-8");
-                //request.RequestFormat = DataFormat.Json;
 
                 ObjectRequestAIFace ttRequet = new ObjectRequestAIFace();
                 ttRequet.input_img_path = fileAnh;
@@ -519,13 +452,11 @@ namespace STM_AnNinh
                     List<Bitmap> listAnhDoiTuongCrops = new List<Bitmap>();
                     List<string> listFileVectors = new List<string>();
 
-                    //MessageBox.Show(response.Content);
                     List<ObjectResponseAIFace> ob = JsonConvert.DeserializeObject<List<ObjectResponseAIFace>>(response.Content);
                     if (ob.Count > 0)
                     {
                        fileAnhMoi = ob[0].face_img_path;
                     }
-                    
                 }
              
                 #endregion
@@ -534,7 +465,6 @@ namespace STM_AnNinh
             {
                 MessageBox.Show(ex.ToString());
             }
-            
         }
 
         private void backgroundWorker1_ProgressChanged(object sender, ProgressChangedEventArgs e)
@@ -554,7 +484,6 @@ namespace STM_AnNinh
 
         private void backgroundWorker1_RunWorkerCompleted(object sender, RunWorkerCompletedEventArgs e)
         {
-            //MainForm.configs.LoadSite();
             MainForm.configs.LoadNhanviens();
 
             labelImportStatus.SafeInvoke(d => d.Text = "ĐÃ NHẬP XONG " + rowCompleteCount + " ĐỐI TƯỢNG");
@@ -585,9 +514,5 @@ namespace STM_AnNinh
             }
         }
         #endregion
-
-
-
-
     }
 }

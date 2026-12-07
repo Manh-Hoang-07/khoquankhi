@@ -44,7 +44,6 @@ namespace STM_AnNinh
                     if (!StaticPool.prepareToRestartOrShutdown && File.Exists(anhChupYeuCauNDKM.pathAnhChup))
                     {
                         Interlocked.Increment(ref numOfFaceTask);
-                        //LogInfo_Debug("CAM: " + currentCamera.ID + "-" + currentCamera.Name + " start NDKM, " + anhChupYeuCauNDKM.ngayGio.ToString("dd/MM/yyyy HH:mm:ss.fff"));
 
                         List<KetQuaObjectAI> listKQKhuonMats = new List<KetQuaObjectAI>();
 
@@ -61,8 +60,6 @@ namespace STM_AnNinh
                             Resource = "/NhanDangKhuonMatAI" + apiIndex.ToString(),
                             Method = RestSharp.Method.POST
                         };
-                        //request.AddHeader("Content-Type", "application/json; charset=utf-8");
-                        //request.RequestFormat = DataFormat.Json;
                         string fileAnh = anhChupYeuCauNDKM.pathAnhChup;
                         string tencam = tenCameras;
                         string diaDiem = currentCamera.LaneLocation;
@@ -74,8 +71,6 @@ namespace STM_AnNinh
                             nguongChonTrackbarDoiChieu = hieuUngAIs.nguongChonTrackbarDoiChieu;
                             scorelimit = (nguongChonTrackbarDoiChieu * MainForm.configs.ptdt_a + MainForm.configs.ptdt_b) * 0.01;
                         }
-
-                        //LogInfo_Debug("CAM: " + currentCamera.ID + "-" + currentCamera.Name + " scorelimit = " + scorelimit.ToString());
 
                         ObjectRequestAIFace ttRequet = new ObjectRequestAIFace();
                         ttRequet.input_img_path = fileAnh;
@@ -105,8 +100,6 @@ namespace STM_AnNinh
                             {
                                 if (response.Content != "" && response.Content.Length > 3)
                                 {
-                                    //LogInfo_Debug("CAM: " + currentCamera.ID + "-" + currentCamera.Name + ", response.Content = " + response.Content);
-
                                     // List đối tượng trong kết quả trả về từ server AI Face
                                     // Cắt ảnh khuôn mặt và vector đặc trưng khuôn mặt được thực hiện luôn bởi Server AI Face
                                     List<ObjectResponseAIFace> objResponseAIFace = JsonConvert.DeserializeObject<List<ObjectResponseAIFace>>(response.Content);
@@ -142,12 +135,6 @@ namespace STM_AnNinh
                                                 objectChiTietJson.idNhanVien = face_id;
                                                 objectChiTietJson.tenNhanvien = identificationResult.face_name;
                                                 objectChiTietJson.scoreDoiChieu = identificationResult.recognition_score;
-
-                                                //bieuhieu = "";
-                                                //chungtoc = "";
-                                                //khautrang = "";
-                                                //deokinh = "";
-                                                //giamao = false;
                                             }
 
                                             Rectangle rec = new Rectangle(objResponseAIFace[i].x, objResponseAIFace[i].y, objResponseAIFace[i].w, objResponseAIFace[i].h);
@@ -258,8 +245,6 @@ namespace STM_AnNinh
                                                     }
                                                 }
 
-                                                
-
                                                 double diemSoHienThi = 0;
                                                 if (scoreNhanDang > 0)
                                                 {
@@ -270,11 +255,8 @@ namespace STM_AnNinh
 
                                                 int gateID = currentCamera.GateID;
                                                 int cameraID = currentCamera.ID;
-                                                //string kinhDo = hieuUngAIs.kinhDo;
-                                                //string viDo = hieuUngAIs.viDo;
                                                 string kinhDo = currentDiemGS.KinhDo.ToString();
                                                 string viDo = currentDiemGS.ViDo.ToString();
-                                                //string ipMayXuLy = currentDiemGS.IPMayXuLy.ToString();
                                                 string ipMayXuLy = MainForm.configs.ipMayTinh;
 
                                                 #endregion
@@ -292,7 +274,6 @@ namespace STM_AnNinh
                                                         if (tenNhom_NhanVien != hieuUngAIs.tenNhom)
                                                         {
                                                             isMoCua = false;
-                                                            //maKhongMoCua = "Đối tượng không có trong nhóm cảnh báo của camera";
                                                             maKhongMoCua = "101";
                                                         }
                                                     }
@@ -300,7 +281,6 @@ namespace STM_AnNinh
 
                                                 if (isMoCua)
                                                 {
-                                                    //Task.Run(() => MoCua(index));
                                                 }
                                                 #endregion
 
@@ -378,7 +358,6 @@ namespace STM_AnNinh
                                                         modeXuLy = 2;
                                                     }
 
-                                                    
                                                     #endregion
 
                                                     #region Thêm khuôn mặt nhận dạng được vào List kết quả
@@ -387,9 +366,7 @@ namespace STM_AnNinh
                                                     kqKhuonMat.TenCam = tenCameras;//MainForm.configs.cameras[kmtd.index-1].TextOverlay;// Trừ 1 vì bắt đầu từ cam[0] nhưng textOverlay bắt đầu từ Cam1
                                                     kqKhuonMat.MaSoDiemGS = currentDiemGS.MaSoDiemGS;
 
-
                                                     kqKhuonMat.EventDateTime = anhChupYeuCauNDKM.ngayGio;
-                                                    //kqKhuonMat.FaceImage = new Bitmap(kmtd.listAnhKM[i]);
                                                     kqKhuonMat.IsDoiChieuOK = isDoiChieuThanhCong;
                                                     kqKhuonMat.IdEvent = idEvent;
                                                     kqKhuonMat.LoaiBaoCao = "khuon_mat";
@@ -399,9 +376,6 @@ namespace STM_AnNinh
                                                     kqKhuonMat.ChucVu = chucVu;
 
                                                     kqKhuonMat.NamSinh = namSinh;
-                                                    //kqKhuonMat.Email = vuViec;
-                                                    //kqKhuonMat.MaDinhDanh = bietDanh;
-                                                    //kqKhuonMat.DienThoai = dienThoai;
                                                     kqKhuonMat.DiaChi = diaChi;
                                                     kqKhuonMat.Nhom = tenNhom_NhanVien;
                                                     kqKhuonMat.GhiChu = ghiChuSQL;
@@ -422,7 +396,6 @@ namespace STM_AnNinh
                                                     kqKhuonMat.PathAIDacTinhKM = fileAnhKM.Replace("KM.jpg", "DacDiemAI");
 
                                                     kqKhuonMat.IdDoiTuong = idNhanVien;
-                                                    //kqKhuonMat.dacdiemKM = kmtd.listDacDiemKM[i];
 
                                                     kqKhuonMat.FaceRecX = x_;
                                                     kqKhuonMat.FaceRecY = y_;
@@ -450,31 +423,23 @@ namespace STM_AnNinh
                                                     #endregion
                                                 }
                                                 #endregion
-
-
                                             }
                                             #endregion
 
                                             /**/
                                             Bitmap bmp = MainForm.configs.NapAnhBanSao(pathAnhGoc);
                                             LuuAnhTCVeHinhKM(bmp, pathAnhVeHinh, listKQKhuonMats);
-                                            //Configuration.logger.Information(listKQKhuonMats.Count.ToString());
                                         }
                                     }
                                 }
-
-                                //Console.WriteLine(response.Content);
                             }
                             #endregion
 #region Nếu list kết quả khuôn mặt có giá trị thì tạo Event để đẩy ra MainForm
                             if (listKQKhuonMats.Count > 0 && NhanDangKMCompleteEvent != null)
                             {
-                                //NhanDangKhuonMatComplete2(listKQKhuonMats);
                                 NhanDangKMCompleteEvent(this, listKQKhuonMats);
                             }
                             #endregion
-
-                            //LogInfo_Debug("CAM: " + currentCamera.ID + "-" + currentCamera.Name + " end NDKM, " + anhChupYeuCauNDKM.ngayGio.ToString("dd/MM/yyyy HH:mm:ss.fff"));
                         }
 
                         Interlocked.Decrement(ref numOfFaceTask);
@@ -486,7 +451,6 @@ namespace STM_AnNinh
                 await task;
 
                 //// Làm gì đó sau khi chạy Task ở đây
-                //Console.WriteLine("Async2: Làm gì đó sau khi task kết thúc");
 
                 // Không cần trả về vì gốc đồng bộ trả về void, đồng bộ sẽ trả về Task
             }
@@ -507,7 +471,6 @@ namespace STM_AnNinh
                     Pen penRed = new Pen(Color.Red, 2);
                     Pen penYellor = new Pen(Color.Yellow, 2);
 
-
                     List<Rectangle> listRecVe = new List<Rectangle>();
                     using (Graphics g = Graphics.FromImage(bmp))
                     {
@@ -516,17 +479,12 @@ namespace STM_AnNinh
                             for (int i = 0; i < listKQKhuonMats.Count; i++)
                             {
                                 Rectangle rec = new Rectangle(listKQKhuonMats[i].RecBienSo.X, listKQKhuonMats[i].RecBienSo.Y, listKQKhuonMats[i].RecBienSo.Width, listKQKhuonMats[i].RecBienSo.Height);
-                                //g.DrawRectangle(penYellor, rec);
 
                                 listRecVe.Add(rec);
-                                //string doituong_ = "KM" + listKQKhuonMats[i].TenDoiTuong;
                                 string doituong_ = listKQKhuonMats[i].TenDoiTuong;
-
 
                                 if (doituong_ != "")
                                     g.DrawString(doituong_, arialFont, Brushes.Yellow, rec.X, rec.Y - 30);
-
-
                             }
 
                             if (listRecVe.Count > 0)
@@ -534,11 +492,9 @@ namespace STM_AnNinh
                                 Rectangle[] recs = listRecVe.ToArray();
                                 g.DrawRectangles(penYellor, recs);
                             }
-
                         }
                     }
                     MainForm.configs.SaveImage(bmp, pathAnhVeHinh);
-
                 }
             }
             catch (Exception ex)
@@ -616,14 +572,12 @@ namespace STM_AnNinh
                                 if (kqKhuonMat != null && NhanDangKhauTrangKinhCompleteEvent != null)
                                 {
                                     kqKhuonMat.LoaiBaoCao = "khautrang_kinhram";
-                                    //NhanDangKhuonMatComplete2(listKQKhuonMats);
                                     NhanDangKhauTrangKinhCompleteEvent(this, kqKhuonMat);
                                     lastTimeCanhBaoKhauTrangKinhRam = DateTime.UtcNow;
                                 }
                             }
                         }
                     }
-
                 }
 
                 string ketqua = CamXuc + KhauTrang + DeoKinh + RauRia;

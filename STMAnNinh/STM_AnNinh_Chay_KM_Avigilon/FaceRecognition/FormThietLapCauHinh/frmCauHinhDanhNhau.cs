@@ -29,10 +29,6 @@ namespace STM_AnNinh
             set { numTGKhoaGiua2LanCBDanhNhau.Value = value; }
         }
         //public int TGNghiSauKhiCoDanhNhau
-        //{
-        //    get { return (int)numTGNghiSauKhiCoDanhNhau.Value; }
-        //    set { numTGNghiSauKhiCoDanhNhau.Value = value; }
-        //}
         public int ThuatToanDanhNhau
         {
             get { return cbxThuatToanDanhNhau.SelectedIndex; }
@@ -70,14 +66,10 @@ namespace STM_AnNinh
         }
         private void frmEditPlateNumber_Load(object sender, EventArgs e)
         {
-
         }
 
         private void btnOK_Click(object sender, EventArgs e)
         {
-
         }
-
-        
     }
 }

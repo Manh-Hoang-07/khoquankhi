@@ -41,7 +41,6 @@ namespace STM_AnNinh
                 {
                     MainForm.configs.SetControlPropertyValue(labelThongTin, "BackColor", Color.Purple);
                     MainForm.configs.SetControlPropertyValue(labelThongTin, "ForeColor", Color.White);
-                    //MainForm.configs.SetControlPropertyValue(labelThongTin, "Text", "KHẨU TRANG & KÍNH RÂM \n" + objectAN.TenCam + " - " + objectAN.EventDateTime.ToString("HH:mm:ss"));
                     MainForm.configs.SetControlPropertyValue(labelThongTin, "Text", (StaticPool.language != "en-US" ? "KHẨU TRANG & KÍNH RÂM \n" : "MASKS & SUNGLASSES \n") +  objectAN.EventDateTime.ToString("HH:mm:ss"));
                 }
                 else if (objectAN.LoaiBaoCao == "nga")
@@ -54,7 +53,6 @@ namespace STM_AnNinh
                 {
                     MainForm.configs.SetControlPropertyValue(labelThongTin, "BackColor", Color.DarkRed);
                     MainForm.configs.SetControlPropertyValue(labelThongTin, "ForeColor", Color.White);
-                    //MainForm.configs.SetControlPropertyValue(labelThongTin, "Text", StaticPool.language != "en-US" ? "RỜI VỊ TRÍ\n" : "LEAVE POSITION\n" + objectAN.TenCam + " - " + objectAN.EventDateTime.ToString("HH:mm:ss"));
                     MainForm.configs.SetControlPropertyValue(labelThongTin, "Text", (StaticPool.language != "en-US" ? "RỜI VỊ TRÍ\n" : "LEAVE POSITION\n") + objectAN.TenCam + " - " + objectAN.EventDateTime.ToString("HH:mm:ss"));
                 }
             }
@@ -69,7 +67,6 @@ namespace STM_AnNinh
         }
         private void panelAnNinh_Load(object sender, EventArgs e)
         {
-
         }
 
         private void hienThiChiTiet(object sender, EventArgs e)
@@ -84,8 +81,5 @@ namespace STM_AnNinh
                 frm.ShowDialog();
             }
         }
-
-
     }
-
 }

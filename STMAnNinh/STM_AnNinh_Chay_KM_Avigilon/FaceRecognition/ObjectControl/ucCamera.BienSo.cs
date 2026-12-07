@@ -38,7 +38,6 @@ namespace STM_AnNinh
         ConcurrentQueue<ObjectBS_ElasticSearch> hangDoiLuuES = new ConcurrentQueue<ObjectBS_ElasticSearch>();
         ConcurrentDictionary<string, DateTime> DanhSachBienSoOkGanNhat = new ConcurrentDictionary<string, DateTime>();
         private int numOfANPRTask = 0;
-        //bool isHienBienSoDebug = false;
 
         private async Task NhanDangBienSo(AnhChupNhanDang anhChupYeuCauNDBS, Rectangle recGioiHan)
         {
@@ -46,7 +45,6 @@ namespace STM_AnNinh
             {
                 Action myaction = () =>
                 {
-
                     Stopwatch stopwatch = new Stopwatch();
                     stopwatch.Start();
                     LogInfo_Debug("CAM: " + currentCamera.ID + "-" + currentCamera.Name + " start NDBS, " + anhChupYeuCauNDBS.ngayGio.ToString("dd/MM/yyyy HH:mm:ss.fff"));
@@ -76,19 +74,8 @@ namespace STM_AnNinh
                         Resource = "/NhanDangBienSoAI" + apiIndex.ToString(),
                         Method = RestSharp.Method.POST
                     };
-                    //request.AddHeader("Content-Type", "application/json; charset=utf-8");
-                    //request.RequestFormat = DataFormat.Json;
 
                     ThongTinRequestBS ttRequet = new ThongTinRequestBS();
-
-                    //if (MainForm.configs.isSuDungAnhBitmap)
-                    //{
-                    //    ttRequet.fileanh = Convert.ToBase64String(ByteUntils.GetByteArray(lprInfo.vehicleImage)); // Get Base64
-                    //}
-                    //else
-                    //{
-                    //    ttRequet.fileanh = lprInfo.vehicleImagePath;
-                    //}
 
                     ttRequet.fileanh = anhChupYeuCauNDBS.pathAnhChup;
                     ttRequet.rec_gh_x = recGioiHan.X;
@@ -99,9 +86,6 @@ namespace STM_AnNinh
                     ttRequet.plate_w_max = currentCamera.MaxPlateWidth;
                     ttRequet.plate_h_min = currentCamera.MinPlateHeight;
                     ttRequet.plate_h_max = currentCamera.MaxPlateHeight;
-                    //ttRequet.modexuly = 3;      // 0 - full, 1-Detection only, 2-OCR only, 3 - full va thêm nhận dạng màu xe, 4 chỉ nhận dạng màu xe
-                    //ttRequet.crop_plate = 1;    // 0 - khong tra ve cropt bien so , 1 - tra ve cropt bien so
-                    //ttRequet.crop_vehicle = 1;  // 0 - khong tra ve cropt phuong tien, 1 - tra ve cropt phuong tien
                     ttRequet.modexuly = 0;//AI_BienSo_Chien 0 - bienso + phanloai, 1 - Bien so only, 2 - OCR only, 3 - bienso + phanloai + mauxe, 4 - mauxe only (mau xe co dau xe, duoi xe)
                     ttRequet.key = MainForm.configs.apiBienSoKey;
 
@@ -118,16 +102,12 @@ namespace STM_AnNinh
                     {
                         if (response.Content != "" && response.Content.Length > 3)
                         {
-                            //LogInfo_Debug("CAM: " + currentCamera.ID + "-" + currentCamera.Name + ", response.Content = " + response.Content);
-
                             #region Loại bỏ danh sách biển số gần nhất cách hiện tại 60 giây
                             if (DanhSachBienSoOkGanNhat.Count > 0)
                             {
                                 List<string> listKeyBSLoaiBos = new List<string>();
 
                                 // Các biển số cách thời điểm hiện tại trên 60s sẽ được đưa vào loại bỏ
-
-                                //listKeyBSLoaiBos =  DanhSachBienSoOkGanNhat.Where(ds =>ds.Value.AddSeconds(60)<=DateTime.Now).Select(ds => ds.Key).ToList();
 
                                 foreach (KeyValuePair<string, DateTime> bsOKGanNhat in DanhSachBienSoOkGanNhat)
                                 {
@@ -232,7 +212,6 @@ namespace STM_AnNinh
                                 #region Duyệt từng biển số trong kết quả server AI Biển số trả về
                                 for (int i = 0; i < listBSTraloi.Count; i++)
                                 {
-
                                     #region thông tin đọc được từ [listBienSos] trong response AI
                                     string bienSo = listBSTraloi[i].bienso;   //= "";
                                     int loaiXe = listBSTraloi[i].loaixe;      //(-1)- xe may dien, 0-xe gan may, 1-xe moto, 2-xe oto
@@ -248,24 +227,6 @@ namespace STM_AnNinh
                                     float confidence = listBSTraloi[i].confident; // confident biển số 
                                     int idNhanVien = listBSTraloi[i].idNhanVien; // = -1;
                                     string tenNhanVien = listBSTraloi[i].tenNhanvien; // = "";
-
-                                    //float confidence_bs_format = listBSTraloi[i].confident_bs_format;// confident biển số đúng format
-                                    //string plate_image = listBSTraloi[i].plate_image;// = "";
-
-                                    //string vehicleType_loaixe = listBSTraloi[i].vehicle_type.loaixe; //car,truck, motor, bus
-
-                                    //int vehicleType_rec_x = listBSTraloi[i].vehicle_type.rec_x;
-                                    //int vehicleType_rec_y = listBSTraloi[i].vehicle_type.rec_y;
-                                    //int vehicleType_rec_w = listBSTraloi[i].vehicle_type.rec_w;
-                                    //int vehicleType_rec_h = listBSTraloi[i].vehicle_type.rec_h;
-                                    //Rectangle rectPhuongTien = new Rectangle(vehicleType_rec_x, vehicleType_rec_y, vehicleType_rec_w, vehicleType_rec_h);
-
-                                    //float vehicleType_confidence = listBSTraloi[i].vehicle_type.confident;//= 0;
-                                    //string vehicleType_mauxe = listBSTraloi[i].vehicle_type.mauxe;//= "";
-                                    //float vehicleType_confidence_mx = listBSTraloi[i].vehicle_type.confident_mx;//= 0;
-                                    //string vehicleType_dauduoi = listBSTraloi[i].vehicle_type.dauduoi;//= "";
-                                    //float vehicleType_confidence_dauduoi = listBSTraloi[i].vehicle_type.confident_dauduoi;//= 0;
-                                    //string vehicleType_vehicle_image = listBSTraloi[i].vehicle_type.vehicle_image;//= "";
 
                                     #endregion
 
@@ -302,60 +263,13 @@ namespace STM_AnNinh
 
                                         LuuAnhCropBienSo(bmpAnhGoc, pathAnhCropPhuongTien, recLoaiXeTrungKhop);
 
-                                        //Rectangle rectPhuongTienEdit = rectPhuongTien;
-                                        //string tempLoaiXe = listBSTraloi[i].vehicle_type.loaixe; //car,truck, motor, bus
-
-                                        //if (rectPhuongTien.Width > rectPhuongTien.Height)
-                                        //{
-                                        //    rectPhuongTienEdit.X = rectPhuongTien.X;
-                                        //    rectPhuongTienEdit.Width = rectPhuongTien.Width;
-
-                                        //    rectPhuongTienEdit.Y = rectPhuongTien.Y - (rectPhuongTien.Width - rectPhuongTien.Height) / 2;
-                                        //    rectPhuongTienEdit.Height = rectPhuongTien.Height + (rectPhuongTien.Width - rectPhuongTien.Height);
-
-                                        //    if (rectPhuongTienEdit.Y < 0)
-                                        //    {
-                                        //        rectPhuongTienEdit.Y = 0;
-                                        //    }
-                                        //    if (rectPhuongTienEdit.Y + rectPhuongTienEdit.Height > max_height)
-                                        //    {
-                                        //        rectPhuongTienEdit.Y = max_height - rectPhuongTienEdit.Height;
-                                        //    }
-                                        //}
-                                        //else if (rectPhuongTien.Width < rectPhuongTien.Height)
-                                        //{
-                                        //    rectPhuongTienEdit.Y = rectPhuongTien.Y;
-                                        //    rectPhuongTienEdit.Height = rectPhuongTien.Height;
-
-                                        //    rectPhuongTienEdit.X = rectPhuongTien.X - (rectPhuongTien.Height - rectPhuongTien.Width) / 2;
-                                        //    rectPhuongTienEdit.Width = rectPhuongTien.Width + (rectPhuongTien.Height - rectPhuongTien.Width);
-
-                                        //    if (rectPhuongTienEdit.X < 0)
-                                        //    {
-                                        //        rectPhuongTienEdit.X = 0;
-                                        //    }
-                                        //    if (rectPhuongTienEdit.X + rectPhuongTienEdit.Width > max_width)
-                                        //    {
-                                        //        rectPhuongTienEdit.X = max_width - rectPhuongTienEdit.Width;
-                                        //    }
-                                        //}
-
-                                        //LuuAnhCropBienSo(bmpAnhGoc, pathAnhCropBienSo, rectBienSo);
-                                        //LuuAnhCropBienSo(bmpAnhGoc, pathAnhCropPhuongTien, rectPhuongTienEdit);
                                         #endregion
 
                                         #region Sử dụng AI python để lưu ảnh cropt Biển số & Phương tiện
                                         //// Ảnh cropt biển số & phương tiện từ Base64String của AI trả về
-                                        //Bitmap plateImage = (Bitmap) GetImage(Convert.FromBase64String(listBSTraloi[i].plate_image));
-                                        //Bitmap vehicleImage = (Bitmap)GetImage(Convert.FromBase64String(listBSTraloi[i].vehicle_type.vehicle_image));
 
                                         // Lưu ảnh cropt biển số & phương tiện từ Base64String của AI trả về
-                                        //File.WriteAllBytes(pathAnhCropBienSo, Convert.FromBase64String(listBSTraloi[i].plate_image));
-                                        //File.WriteAllBytes(pathAnhCropPhuongTien, Convert.FromBase64String(listBSTraloi[i].vehicle_type.vehicle_image));
                                         #endregion
-
-                                        //bienSo = Fix_LD(bienSo);
-                                        //bienSo = Fix_Province(bienSo);
 
                                         bool isBlackOnWhite = true;
 
@@ -372,8 +286,6 @@ namespace STM_AnNinh
                                         objectLuuES.VehicleType = loaiXe;
 
                                         objectLuuES.mauBien = maubien_int;
-                                        //objectLuuES.mauXe = vehicleType_mauxe;
-                                        //objectLuuES.dauduoi = vehicleType_dauduoi;
 
                                         objectLuuES.isBlackOnWhite = isBlackOnWhite;
                                         objectLuuES.recognizeTime = (int)tgNhanDang;
@@ -389,13 +301,6 @@ namespace STM_AnNinh
                                         objectLuuES.pathImageToanCanh2 = pathAnhTC2;
 
                                         objectLuuES.confidence = confidence;
-                                        //objectLuuES.confidence_bs_format = confidence_bs_format;
-                                        //objectLuuES.confidence_vehicletype = vehicleType_confidence;
-                                        //objectLuuES.confidence_mx = vehicleType_confidence_mx;
-                                        //objectLuuES.confidence_dauduoi = vehicleType_confidence_dauduoi;
-
-                                        //objectLuuES.base64StringImgBienSo = plate_image;
-                                        //objectLuuES.base64StringImgPhuongTien = vehicleType_vehicle_image;
 
                                         objectLuuES.chiTietJsonBienSoAI = traLoiFull_AI.listBienSos;
                                         objectLuuES.chiTietJsonLoaiXeAI = traLoiFull_AI.listLoaiXes;
@@ -438,7 +343,6 @@ namespace STM_AnNinh
                 await task;
 
                 //// Làm gì đó sau khi chạy Task ở đây
-                //Console.WriteLine("Async2: Làm gì đó sau khi task kết thúc");
 
                 // Không cần trả về vì gốc đồng bộ trả về void, đồng bộ sẽ trả về Task
             }
@@ -463,7 +367,6 @@ namespace STM_AnNinh
             }
             catch// (Exception ex)
             {
-                //MessageBox.Show("An error occur while get image from byte array: " + ex.Message);
                 return null;
             }
         }
@@ -591,7 +494,6 @@ namespace STM_AnNinh
                 Pen penRed = new Pen(Color.Red, 2);
                 Pen penYelloư = new Pen(Color.Yellow, 2);
 
-                //List<BienSoAI> listBienSos = traLoiFull_AI.listBienSos;
                 List<Rectangle> listRecs = new List<Rectangle>();
 
                 if (listBienSos.Count > 0)
@@ -727,9 +629,6 @@ namespace STM_AnNinh
                     bsLuuES.Base64StringImgBienSo = "";     // objectLuuES.base64StringImgBienSo;
                     bsLuuES.Base64StringImgPhuongTien = ""; // objectLuuES.base64StringImgPhuongTien;
 
-
-
-
                     #endregion
 
                     #region Kiểm tra biển số đen, biển số đặc biệt
@@ -782,8 +681,6 @@ namespace STM_AnNinh
                                 bsLuuES.RegStatus = (int)vehicleCheck.Status;
                                 bsLuuES.RegDescription = vehicleCheck.Description;
 
-
-                                //Task.Run(() => MainForm.configs.ghiHinhFileMp4(hieuUngAIs.linkGhiHinh, objectLuuES.fileAnhGoc + ".mp4"));
                                 break;
                             }
                         }
@@ -800,7 +697,6 @@ namespace STM_AnNinh
                         bsLuuES.XacNhanXoa = false;
                         bsLuuES.LyDoBoBienSo = "bien so khong co";
                         bsLuuES.IsDungDinhDangBS = false;
-
                     }
                     else if (bsLuuES.PlateNumber.Length < 3)
                     {
@@ -812,7 +708,6 @@ namespace STM_AnNinh
                     }
                     else
                     {
-                        //bool isDungFormat_BienSo = MainForm.configs.IsLicensePlateNumber(bsLuuES.PlateNumber);
                         string vehicleCheckByFormatLicensePlate = MainForm.configs.IsLicensePlateNumberWithVehicleTyoe(bsLuuES.PlateNumber);
                         bool isDungFormat_BienSo = false;
 
@@ -867,7 +762,6 @@ namespace STM_AnNinh
                                         bsLuuES.XacNhanXoa = false;
                                         bsLuuES.LyDoBoBienSo = "";
                                         isDungFormat_BienSo = true;
-
                                     }
                                     else if ((bsLuuES.VehicleTypeByAI == "car" || bsLuuES.VehicleTypeByAI == "truck" || bsLuuES.VehicleTypeByAI == "bus")
                                               && vehicleCheckByFormatLicensePlate.Contains("car"))
@@ -878,7 +772,6 @@ namespace STM_AnNinh
                                         bsLuuES.XacNhanXoa = false;
                                         bsLuuES.LyDoBoBienSo = "";
                                         isDungFormat_BienSo = true;
-
                                     }
                                     else
                                     {
@@ -889,13 +782,10 @@ namespace STM_AnNinh
                                         isDungFormat_BienSo = true;
                                     }
                                 }
-
-
                             }
                         }
 
                         bsLuuES.IsDungDinhDangBS = isDungFormat_BienSo;
-
                     }
                     #endregion
 
@@ -915,23 +805,15 @@ namespace STM_AnNinh
                         LuuBienSoVaoElasticSearch(bsLuuES, ref idElasticBienSo, ngayGio);
 
                         TaoEventRaMainForm(objectLuuES.chiTietJsonBienSoAI, bsLuuES, idElasticBienSo, ngayGio);
-
-
                     }
                 }
                 else
                 {
                     LogError("CAM: " + currentCamera.ID + "-" + currentCamera.Name + ", LuuThongTinBS error: " + "objectLuuSQL is NULL");
                 }
-
             }
             catch (Exception ex)
             {
-                //if (ex.ToString().Contains("Object reference not set to an instance of an object") || ex.ToString().Contains("Index was outside the bounds of the array"))
-                //{
-                //    countLoiObject++;
-                //}
-
                 LogError("CAM: " + currentCamera.ID + "-" + currentCamera.Name + ", LuuThongTinBS error: " + ex.ToString());
             }
         }
@@ -961,7 +843,6 @@ namespace STM_AnNinh
 
                     var responseMauXe = client.Execute(request);
 
-
                     if (responseMauXe.StatusCode == System.Net.HttpStatusCode.OK)
                     {
                         string retStr = responseMauXe.Content;
@@ -969,7 +850,6 @@ namespace STM_AnNinh
                         if (retStr != "" && retStr.Length > 3)
                         {
                             TraLoiFull_AI_BS traLoiFull_AI = JsonConvert.DeserializeObject<TraLoiFull_AI_BS>(retStr);
-                            //List<BienSoAI> listTraloi = traLoiFull_AI.listBienSos;
                             List<LoaiXeAI> listLoaiXe = traLoiFull_AI.listLoaiXes;
 
                             if (listLoaiXe != null && listLoaiXe.Count > 0)
@@ -981,7 +861,6 @@ namespace STM_AnNinh
                                     break;
                                 }
                             }
-
                         }
                     }
                 }
@@ -1008,15 +887,12 @@ namespace STM_AnNinh
 
                 kqBienSo.BienSo = biensoluu.PlateNumber;
                 kqBienSo.EventDateTime = ngayGio;
-                //kqBienSo.FaceImage = new Bitmap(kmtd.listAnhKM[i]);
                 kqBienSo.IsDoiChieuOK = biensoluu.IsDoiChieuThanhCong;
                 kqBienSo.IsDungDinhDangBS = biensoluu.IsDungDinhDangBS;
-                //kqKhuonMat.IDEvent = idEvent;
                 kqBienSo.LoaiBaoCao = "bien_so";
                 kqBienSo.TenDoiTuong = biensoluu.PlateNumber;
                 if (biensoluu.HoTenDoiTuong != "")
                 {
-                    //kqKhuonMat.TenDoiTuong = biensoluu.PlateNumber + " " + HoTenDoiTuong;
                     kqBienSo.TenDoiTuong = biensoluu.HoTenDoiTuong;
                 }
                 kqBienSo.LoaiXeByAI = biensoluu.VehicleTypeByAI;
@@ -1026,7 +902,6 @@ namespace STM_AnNinh
 
                 kqBienSo.FileAnhTrungKhop = "";
                 kqBienSo.IdDoiTuong = biensoluu.IDDoiTuong;
-                //kqKhuonMat.dacdiemKM = kmtd.listDacDiemKM[i];
                 kqBienSo.FileAnh = "";
 
                 kqBienSo.PathImageAIObj = biensoluu.PathImageBienSo;
@@ -1071,38 +946,17 @@ namespace STM_AnNinh
                     kqBienSo.RecBienSo = new Rectangle(rec_x, rec_y, rec_w, rec_h);
                 }
 
-
-                //var client = new RestClient("http://localhost:3500");
-                //var request = new RestRequest("upload", Method.POST);
-                //request.AlwaysMultipartFormData = true;
-                //request.AddHeader("Content-Type", "multipart/form-data");
-
                 ////request.AddQueryParameter("key", "FielAnh");
-                //if (kqBienSo.PathImageAIObj!="")
-                //    request.AddFile("AnhObject_"+DateTime.Now.ToString("yyyyMMdd_HHmmssfff"), kqBienSo.PathImageAIObj);
-
-                //if (kqBienSo.PathImageToanCanh != "")
-                //    request.AddFile("AnhTC_" + DateTime.Now.ToString("YYYYMMDD_HHmmssfff"), kqBienSo.PathImageToanCanh);
-
-                //if (kqBienSo.PathImageToanCanhVeHinh != "")
-                //    request.AddFile("AnhTCVH_" + DateTime.Now.ToString("YYYYMMDD_HHmmssfff"), kqBienSo.PathImageToanCanhVeHinh);
-
-                //var response = client.Execute(request);
-
 
                 listKQBienSos.Add(kqBienSo);
-                //Console.WriteLine("Day su kien ra form " + kqBienSo.BienSo);
-                //if (indexHienTheoCam == 0 || (indexHienTheoCam == index + 1))
                 if (!biensoluu.XacNhanXoa && NhanDangBSCompleteEvent != null)
                 {
-                    //HienThiBSLenGiaoDien(listKQBienSos);
                     NhanDangBSCompleteEvent(this, listKQBienSos);
                 }
             }
             catch (Exception ex)
             {
                 LogError("CAM: " + currentCamera.ID + "-" + currentCamera.Name + ", LuuBienSoLienTuc error: " + ex.ToString());
-                //MessageBox.Show(ex.ToString());
             }
         }
 
@@ -1120,22 +974,16 @@ namespace STM_AnNinh
                      );
                 }
 
-                //var response = client.Index(tweet, idx => idx.Index("mytweetindex")); //or specify index via settings.DefaultIndex("mytweetindex");
-                //MessageBox.Show(response.ToString());
-                // returns a Task<IndexResponse>
                 //// Or, in an async-context
-                //var response = await client.IndexAsync(tweet, idx => idx.Index("mytweetindex")); // awaits a Task<IndexResponse>
 
                 var response = MainForm.configs.clientES.IndexAsync(biensoluu, idx => idx.Index(tenBangHangThang));
                 LogInfo("Lưu biển số vào Elastic : " + biensoluu.PlateNumber.ToString() + "--- Response:" + response.Result.ToString());
-                //LogInfo("Lưu biển số vào Elastic 2 : " + biensoluu.PlateNumber.ToString() + "--- Response:" + response.Result.Id);
                 idElasticBienSo = response.Result.Id;
                 #endregion
             }
             catch (Exception ex)
             {
                 LogError("CAM: " + currentCamera.ID + "-" + currentCamera.Name + ", LuuBienSoLienTuc error: " + ex.ToString());
-                //MessageBox.Show(ex.ToString());
             }
         }
 

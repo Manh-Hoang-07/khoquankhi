@@ -23,7 +23,6 @@ namespace STM_AnNinh
 
             MainForm.configs.DisplayUsers(dataGridViewUser, "");
             btnSuaUser.Enabled = btnXoaUser.Enabled = dataGridViewUser.RowCount > 0;
-
         }
 
         private void btnThemUser_Click(object sender, EventArgs e)
@@ -50,7 +49,6 @@ namespace STM_AnNinh
                         MainForm.configs.DisplayUsers(dataGridViewUser, frm.User.Login);
                     else
                     {
-                        //NhomUser nhomUser = MainForm.configs.nhomUsers.GetNhomUserByName(dataGridViewNhomUser.CurrentRow.Cells["TenNhomUser"].Value.ToString());
                         if (nhomUser != null)
                         {
                             MainForm.configs.DisplayUsers(dataGridViewUser, frm.User.Login, nhomUser.ID);
@@ -227,12 +225,10 @@ namespace STM_AnNinh
                     btnSuaUser.Enabled = btnXoaUser.Enabled = dataGridViewUser.RowCount > 0;
                 }
             }
-
         }
 
         private void dataGridViewUser_CellContentClick(object sender, DataGridViewCellEventArgs e)
         {
-
         }
     }
 }

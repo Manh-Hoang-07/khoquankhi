@@ -75,12 +75,6 @@ namespace STM_AnNinh
 
         public ConcurrentDictionary<FileChoXoa,DateTime> listFileChoXoas = new ConcurrentDictionary<FileChoXoa, DateTime>();
 
-        //public HashSet<string> listFileCoDuLieu_KMs = new HashSet<string>();
-        //public HashSet<string> listFileCoDuLieu_BSs = new HashSet<string>();
-        //public HashSet<string> listFileCoDuLieu_DamDongs = new HashSet<string>();
-        //public HashSet<string> listFileCoDuLieu_VungCams = new HashSet<string>();
-
-
         public ConcurrentDictionary<string, string> listFileCoDuLieu_KMs = new ConcurrentDictionary<string, string>();
         public ConcurrentDictionary<string, string> listFileCoDuLieu_BSs = new ConcurrentDictionary<string, string>();
         public ConcurrentDictionary<string, string> listFileCoDuLieu_DamDongs = new ConcurrentDictionary<string, string>();
@@ -112,7 +106,6 @@ namespace STM_AnNinh
         public event NhanDangDanhNhauCompleteEventHandler NhanDangDanhNhauCompleteEvent;
         public event NhanDangNgaCompleteEventHandler NhanDangNgaCompleteEvent;
         public event NhanDangRoiDiCompleteEventHandler NhanDangRoiDiCompleteEvent;
-
 
         private MotionDetector detector1 = null;                                                    // motion detector (for analyze lane 1)
         private System.Windows.Forms.Timer laneAnalyzeTimer1 = new System.Windows.Forms.Timer();    // analyze lane 1
@@ -205,11 +198,9 @@ namespace STM_AnNinh
                     }
                     // start camera
                     currentCamera.CameraError += new CameraErrorEventHandler(camera_CameraError);
-                    //currentCamera.DisplayRate = 2;
                     currentCamera.ShowOverlayFrameRate = true;
                     // ô nhỏ ở danh sách: vẽ nhanh (nội suy thấp), chỉ ảnh hưởng hình hiển thị, không ảnh hưởng ảnh chụp cho AI
                     currentCamera.FastRendering = true;
-
 
                     if (currentCamera.LaneLocation != "")
                         tenCameras = currentCamera.LaneLocation;
@@ -220,8 +211,6 @@ namespace STM_AnNinh
 
                     {
                         KhoiDongCamera.Chay(currentCamera);
-                        //if (currentCamera.TextOverlay != "")
-                        //    tenCameras = currentCamera.TextOverlay;
                         if (currentCamera.videoSourcePlayer != null)
                         {
                             ((Control)currentCamera.videoSourcePlayer).Name = "videoSourcePlayer";
@@ -280,37 +269,23 @@ namespace STM_AnNinh
                 if (hieuUngAIs.isNDKhuonMat)
                     selected_ai += "KM(" + numOfFaceTask + "),";
 
-                //if (MainForm.configs.thoigianStartPhanMem.AddMinutes(2) < DateTime.Now && MainForm.configs.gioiHanSoHangDoiGuiDenAi >= 4 && Math.Abs(numOfFaceTask) >= MainForm.configs.gioiHanSoHangDoiGuiDenAi)
-                //{
-                //    Configuration.logger.Information("Đóng phần mềm vì vượt quá giới hạn Ai " + numOfFaceTask + "/" + MainForm.configs.gioiHanSoHangDoiGuiDenAi);
-
-                //    StaticPool.prepareToRestartOrShutdown = true;
-                //    StaticPool.isRestartAppByError = true;
-
                 //    //System.Windows.Forms.Application.Exit();
-                //}
 
                 if (hieuUngAIs.isDanhNhau)
                 {
-                    //StaticPool.isCoDanhNhau = true;
                     if (hieuUngAIs.isDamDong)
                     {
-                        //StaticPool.isCoDamDong = true;
-
                         if (hieuUngAIs.isVungCam)
                         {
-                            //StaticPool.isCoVungCam = true;
                             selected_ai += "ĐN,ĐĐ,VC(" + numOfHeadTask + "),";
                         }
                         else
                         {
                             selected_ai += "ĐN,ĐĐ(" + numOfHeadTask + "),";
                         }
-
                     }
                     if (hieuUngAIs.isVungCam)
                     {
-                        //StaticPool.isCoVungCam = true;
                         selected_ai += "ĐN,VC(" + numOfHeadTask + "),";
                     }
                 }
@@ -318,22 +293,17 @@ namespace STM_AnNinh
                 {
                     if (hieuUngAIs.isDamDong)
                     {
-                        //StaticPool.isCoDamDong = true;
-
                         if (hieuUngAIs.isVungCam)
                         {
-                            //StaticPool.isCoVungCam = true;
                             selected_ai += "ĐĐ,VC(" + numOfHeadTask + "),";
                         }
                         else
                         {
                             selected_ai += "ĐĐ(" + numOfHeadTask + "),";
                         }
-
                     }
                     if (hieuUngAIs.isVungCam)
                     {
-                        //StaticPool.isCoVungCam = true;
                         selected_ai += "VC(" + numOfHeadTask + "),";
                     }
                 }
@@ -586,13 +556,11 @@ namespace STM_AnNinh
                     isSettingMotionZone1 = false;
                     MainForm.configs.LogInfo("Stop Lane Analyze - " + currentCamera.Name);
                 }
-                
             }
             catch (Exception ex)
             {
                 LogError("Error while stop: " + ex.ToString());
             }
-            
         }
 
         private DateTime lastTimeUpdateAITask = DateTime.UtcNow;
@@ -615,13 +583,11 @@ namespace STM_AnNinh
             }
         }
 
-
         #region motion detection on camera 1
         private bool isSettingMotionZone1 = false;
         private DateTime lastTimeAnalyze1 = DateTime.Now;
         private bool lastMotionState1 = false;
         private bool isFirstMotionInSeries1 = false;
-        //private DateTime lastTimeCapture1 = DateTime.Now;
         private void laneAnalyzeTimer1_Tick(object sender, EventArgs e)
         {
             if (!prepareToStop && !StaticPool.prepareToRestartOrShutdown)
@@ -667,11 +633,8 @@ namespace STM_AnNinh
 
                                 if (lastMotionState1)
                                 {
-                                    //if (lastTimeCapture1 < DateTime.Now.AddMilliseconds(-currentCamera.CaptureInterval))
                                     {
                                         Task.Run(() => ChupAnhAsync());
-
-                                        //lastTimeCapture1 = DateTime.Now;
                                     }
 
                                     if (lblMotionLevel1.ForeColor != Color.Red)
@@ -697,7 +660,6 @@ namespace STM_AnNinh
                 }
                 finally
                 {
-                    //GC.Collect();
                 }
             }
         }
@@ -733,30 +695,19 @@ namespace STM_AnNinh
 
         private async Task ChupAnhAsync()
         {
- 
             try
             {
                 //chỉ chụp ảnh xử lý camera từ 0->6 camera số 8 chạy đánh nhau dùng ứng dụng ngoài
                 if (indexCamera <= 9)
                 {
                     bool isTiepTuc = true;
-                    //bool isTiepTuc = false;
-                    //if (!MainForm.configs.isTachRiengKhuonMat)
-                    //    isTiepTuc = true;
-                    //else
-                    //{                        
-                    //    if (indexCamera < 4)
-                    //        isTiepTuc = true;
 
-                    //}
                     if (isTiepTuc && !StaticPool.prepareToRestartOrShutdown)
                     {
                         DateTime ngayGio = DateTime.Now;
-                        //LogInfo_Debug("CAM: " + currentCamera.ID + "-" + currentCamera.Name + " ===> start processing, " + ngayGio.ToString("dd/MM/yyyy HH:mm:ss.fff"));
 
                         Stopwatch st = new Stopwatch();
                         st.Start();
-
 
                         if (currentCamera.FPS >= 1)
                         {
@@ -823,7 +774,6 @@ namespace STM_AnNinh
                                             isCoChupAnhVungCam = true;
                                         }
                                     }
-                                    
                                 }
 
                                 if (hieuUngAIs.isDanhNhau)
@@ -838,7 +788,6 @@ namespace STM_AnNinh
                                 {
                                     if (DateTime.UtcNow.Subtract(lastTimeXuLyChay).TotalMilliseconds >= hieuUngAIs.timerKhoiChay && DateTime.UtcNow.Subtract(lastTimeCoChay).TotalSeconds >= hieuUngAIs.tgKhoaGiua2CBKhoiChayLienTiep)
                                     {
-                                        //Console.WriteLine($"Thoi gian giua 2 lan canh bao KC   {hieuUngAIs.tgKhoaGiua2CBKhoiChayLienTiep}");
                                         // camera đang có lượt khói cháy chờ AI thì bỏ lượt này
                                         if (Volatile.Read(ref khoiChayDangCho) == 0)
                                         {
@@ -868,7 +817,6 @@ namespace STM_AnNinh
                                 // Nếu thỏa mãn điều kiện check có sử dụng AI và thời gian chụp sẽ thực hiện chụp ảnh để đưa vào xử lý AI
                                 if (isCoChupAnhKM || isCoChupAnhDD || isCoChupAnhKC || isCoChupAnhBS || isCoChupAnhVungCam || isCoChupAnhDanhNhau || isCoChupAnhNga || isCoChupAnhRoiDi)
                                 {
-                                    //LogInfo_Debug("CAM: " + currentCamera.ID + "-" + currentCamera.Name + " ===> start capture, " + ngayGio.ToString("dd/MM/yyyy HH:mm:ss.fff"));
                                     // create image folder
                                     string imageFolder = MainForm.configs.CreateImageFolder("Cam" + currentCamera.ID);
                                     string anhGoc = imageFolder + "\\" + ngayGio.ToString("HHmmss_fff") + "_Cam" + currentCamera.ID.ToString() + "_View100ID_" + currentCamera.Chanel.ToString() + "_" + hieuUngAIs.maSoDiemGS.ToString() + "_" + hieuUngAIs.maSoHuongGS.ToString() + "BBAI.jpg";
@@ -884,7 +832,6 @@ namespace STM_AnNinh
 
                                     if (checkLuuAnhGoc)
                                     {
-
                                         FileChoXoa fileChoXoa = new FileChoXoa();
                                         fileChoXoa.fileanh = anhGoc;
                                         string anhTC = "";
@@ -901,7 +848,6 @@ namespace STM_AnNinh
                                         }
 
                                         st.Stop();
-                                        //LogInfo_Debug("CAM: " + currentCamera.ID + "-" + currentCamera.Name + " ===> capture complete, " + st.ElapsedMilliseconds + " (ms)," + ngayGio.ToString("dd/MM/yyyy HH:mm:ss.fff"));
                                         st.Restart();
 
                                         #region ndkm
@@ -933,10 +879,6 @@ namespace STM_AnNinh
                                             anhChupYeuCauNDBS.CameraidTruyenveView100 = currentCamera.GateID;
                                             Rectangle recGioiHan = new Rectangle(0, 0, 0, 0);
 
-                                            //if (currentCamera.DisplayMotionRegion)
-                                            //{
-                                            //    recGioiHan = currentCamera.GetMotionRectangles()[0];
-                                            //}
                                             if (currentCamera.GetLPRRectangles() != null)
                                             {
                                                 if (currentCamera.GetLPRRectangles().Length > 0)
@@ -955,10 +897,6 @@ namespace STM_AnNinh
                                             fileChoXoa.isCoNDVungCam = isCoChupAnhVungCam;
                                             fileChoXoa.isCoNDDamDong = isCoChupAnhDD;
                                             Rectangle recGioiHan = new Rectangle(0, 0, 0, 0);
-                                            //if (currentCamera.DisplayMotionRegion)
-                                            //{
-                                            //    recGioiHan = currentCamera.GetMotionRectangles()[0];
-                                            //}
                                             if (currentCamera.GetLPRRectangles() != null)
                                             {
                                                 if (currentCamera.GetLPRRectangles().Length > 0)
@@ -976,17 +914,6 @@ namespace STM_AnNinh
                                         {
                                             fileChoXoa.isCoNDChay = true;
                                             Rectangle recGioiHan = new Rectangle(0, 0, 0, 0);
-                                            //if (currentCamera.DisplayMotionRegion)
-                                            //{
-                                            //    recGioiHan = currentCamera.GetMotionRectangles()[0];
-                                            //}
-                                            //if (currentCamera.GetLPRRectangles() != null)
-                                            //{
-                                            //    if (currentCamera.GetLPRRectangles().Length > 0)
-                                            //    {
-                                            //        recGioiHan = currentCamera.GetLPRRectangles()[0];
-                                            //    }
-                                            //}
 
                                             Rectangle[] cacVung;
                                             if (hieuUngAIs.chiaNhoKhungHinh)
@@ -1015,7 +942,6 @@ namespace STM_AnNinh
                                             bool chiCoKhoiChay = !(isCoChupAnhKM || isCoChupAnhBS || isCoChupAnhVungCam || isCoChupAnhDD
                                                 || isCoChupAnhRoiDi || isCoChupAnhNga || isCoChupAnhDanhNhau);
                                             GuiNhanDangKhoiChay(anhGoc, ngayGio, cacVung, hieuUngAIs.reCheck, hieuUngAIs.gioiHan, chiCoKhoiChay);
-
                                         }
                                         #endregion
 
@@ -1026,13 +952,9 @@ namespace STM_AnNinh
                                             Rectangle recGioiHan = new Rectangle(0, 0, 0, 0);
 
                                             if (hieuUngAIs.thuatToanNga == 0)
-                                                //nhanDangNga(bienSoInfor, recGioiHan);
                                                 Task.Run(() => nhanDangNga(anhGoc, ngayGio, recGioiHan));
                                             else if (hieuUngAIs.thuatToanNga == 1)
-                                                //nhanDangNga_Nguoi_Only(bienSoInfor, recGioiHan);
                                                 Task.Run(() => nhanDangNga_Nguoi_Only(anhGoc, ngayGio, recGioiHan));
-
-                                            //Task.Run(() => NhanDangAIKhoiChay(anhGoc, ngayGio, recGioiHan));
                                         }
                                         #endregion
 
@@ -1064,7 +986,6 @@ namespace STM_AnNinh
                         if(MainForm.configs.thoigianStartPhanMem.AddMinutes(2) < DateTime.Now && MainForm.configs.gioiHanTongThoiGianNhanDang > 2000 && st.ElapsedMilliseconds > MainForm.configs.gioiHanTongThoiGianNhanDang)
                         {
                             ////LogInfo_Debug("CAM: " + currentCamera.ID + "-" + currentCamera.Name + " ===> end processing, total time: " + st.ElapsedMilliseconds.ToString() + " ms");
-                            //Configuration.logger.Information("Khởi động lại phần mềm vì lỗi tổng thời gian nhận dạng " + st.ElapsedMilliseconds.ToString() + "/" + MainForm.configs.gioiHanTongThoiGianNhanDang);
                             ////StaticPool.prepareToRestartOrShutdown = true;
                             ////StaticPool.isRestartAppByError = true;
                             Configuration.logger.Information("Khởi động lại camera vì lỗi tổng thời gian nhận dạng " + st.ElapsedMilliseconds.ToString() + "/" + MainForm.configs.gioiHanTongThoiGianNhanDang);
@@ -1081,7 +1002,6 @@ namespace STM_AnNinh
             }
         }
         #endregion
-
 
         private void btnImageSetting_Click(object sender, EventArgs e)
         {
@@ -1194,7 +1114,6 @@ namespace STM_AnNinh
 
         private void ucCamera_Load(object sender, EventArgs e)
         {
-            
         }
     }
 }

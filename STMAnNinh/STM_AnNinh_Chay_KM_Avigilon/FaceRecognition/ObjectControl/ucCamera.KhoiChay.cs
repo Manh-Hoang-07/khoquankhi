@@ -74,7 +74,6 @@ namespace STM_AnNinh
 
                 Interlocked.Increment(ref numOfFireSmokeTask);
 
-
                 LogInfo_Debug("CAM " + currentCamera.ID + "-" + currentCamera.Name + " start NDKhoiChay, " + ngayGio.ToString("dd/MM/yyyy HH:mm:ss.fff"));
 
                 #region send request to AI SERVER
@@ -96,10 +95,6 @@ namespace STM_AnNinh
                 ttRequet.rec_gh_y = recGioiHan.Y;
                 ttRequet.rec_gh_w = recGioiHan.Width;
                 ttRequet.rec_gh_h = recGioiHan.Height;
-                //ttRequet.object_w_min = currentCamera.MinPlateWidth;
-                //ttRequet.object_w_max = currentCamera.MaxPlateWidth;
-                //ttRequet.object_h_min = currentCamera.MinPlateHeight;
-                //ttRequet.object_h_max = currentCamera.MaxPlateHeight;
                 ttRequet.object_w_min = 0;
                 ttRequet.object_w_max = 0;
                 ttRequet.object_h_min = 0;
@@ -129,30 +124,7 @@ namespace STM_AnNinh
                             List<VuKhiChayAI> listKhoiChays = traLoiFull_AI_AnNinh.ketquaNDKhoiChay;
                             if (listKhoiChays != null && listKhoiChays.Count > 0)
                             {
-                                
                                 //xoa file trong danh sach cach day 60 giay
-                                //if (listDSCanhBaoKhoiChays.Count > 0)
-                                //{
-                                //    List<int> listIndexDeletes = new List<int>();
-                                //    for (int i = 0; i < listDSCanhBaoKhoiChays.Count; i++)
-                                //    {
-                                //        DSRecAnNinh dsRecAnNinh = listDSCanhBaoKhoiChays[i];
-                                //        if (dsRecAnNinh.EventDateTime.AddSeconds(hieuUngAIs.tgKhoaGiua2CBKhoiChayLienTiep) <= DateTime.Now)
-                                //        {
-                                //            listIndexDeletes.Add(i);
-                                //        }
-                                //    }
-                                //    if (listIndexDeletes.Count > 0)
-                                //    {
-                                //        listIndexDeletes.Sort();
-                                //        for (int i = listIndexDeletes.Count - 1; i >= 0; i--)
-                                //        {
-                                //            listDSCanhBaoKhoiChays.RemoveAt(listIndexDeletes[i]);
-                                //        }
-                                //    }
-                                //}
-
-                                //listFileCoDuLieu_DamDongs.TryAdd(anhChupYeuCauNDKhoiChay, anhChupYeuCauNDKhoiChay);
 
                                 List<Rectangle> listRecKhoiChays = new List<Rectangle>();
 
@@ -191,7 +163,6 @@ namespace STM_AnNinh
                                         khongCoGi = true;
                                     }
                                 }
-
                             }
                             else
                             {
@@ -224,8 +195,6 @@ namespace STM_AnNinh
             return khongCoGi && !coKhoiChay;
         }
 
-        //List<DSRecAnNinh> listDSCanhBaoKhoiChays = new List<DSRecAnNinh>();
-
         private void XuLyKhoiChay(int countViPham, DateTime eventDateTime, Rectangle recCanhBao, Rectangle recGioiHan, List<Rectangle> listRecTaiNans, TraLoiFull_AI_KhoiChay traLoiFull_AI_AnNinh, string fileAnhGoc, VuKhiChayAI vuKhiChayAI)
         {
             try
@@ -246,37 +215,13 @@ namespace STM_AnNinh
                 Pen penRed = new Pen(Color.Red, 5);
                 Pen penYellow = new Pen(Color.Yellow, 5);
 
-                //List<KetQuaKhuonMat> listKQViPhams = new List<KetQuaKhuonMat>();
                 bool isXoaTam = false;
                 string lyDoBoBienSo = "";
                 //xử lý trùng lập toa do                
-                //if (listDSCanhBaoKhoiChays.Count > 0)
-                //{
-                //    for (int i = 0; i < listDSCanhBaoKhoiChays.Count; i++)
-                //    {
-                //        DSRecAnNinh tainanKoBienSo = listDSCanhBaoKhoiChays[i];
-                //        if (tainanKoBienSo.TenCanhBao == vuKhiChayAI.tennhan)
-                //        {
-                //            if (tainanKoBienSo.RecAnNinh_morong.Contains(recCanhBao) || recTaiNan_morong.Contains(tainanKoBienSo.RecAnNinh))
-                //            {
-                //                lyDoBoBienSo = "recAnNinh trung lap";
-                //                listDSCanhBaoKhoiChays[i].EventDateTime = DateTime.Now;
-                //                isXoaTam = true;
-                //                break;
-                //            }
-                //        }
-                //    }
-                //}
 
                 if (!isXoaTam)
                 {
                     //them mới vào danh sách
-                    //DSRecAnNinh tainanKoBienSo = new DSRecAnNinh();
-                    //tainanKoBienSo.EventDateTime = eventDateTime;
-                    //tainanKoBienSo.RecAnNinh = recCanhBao;
-                    //tainanKoBienSo.RecAnNinh_morong = recTaiNan_morong;
-                    //tainanKoBienSo.TenCanhBao = vuKhiChayAI.tennhan;
-                    //listDSCanhBaoKhoiChays.Add(tainanKoBienSo);
                 }
 
                 string fileAnhViPham = fileAnhGoc + "KhoiChay" + countViPham.ToString() + ".jpg";
@@ -289,8 +234,6 @@ namespace STM_AnNinh
                 //luu ảnh
                 using (var canvas = Graphics.FromImage(bmpNew))
                 {
-                    //canvas.DrawRectangle(penRed, recVungCam);
-                    //canvas.DrawPolygon(penRed, listPointVungCam.ToArray());
                     canvas.DrawRectangles(penYellow, listRecTaiNans.ToArray());
                     canvas.DrawRectangle(penRed, recCanhBao);
                     canvas.Flush();
@@ -383,19 +326,8 @@ namespace STM_AnNinh
 
                     if (idEvent > 0)
                     {
-
                         #region đẩy dữ liệu về máy chủ quản lý tập trung
-                        //if (Configuration.IPMayChu != "")
-                        //{
-                        //    isKhongDayVideoVeServers[index] = false;
 
-                        //    DayDuLieuVeTrungTam ttRequet = new DayDuLieuVeTrungTam();
-                        //    //string tenBang = "tblEventRL_" + ngayGio.Year.ToString() + "_" + ngayGio.Month.ToString();
-                        //    //commandString = commandString.Replace("tblEvent", tenBang);
-                        //    ttRequet.commandMaHoa = CryptorEngine.Encrypt(commandString, true);
-                        //    ttRequet.vehicleImagePath = vehicleImagePath;
-                        //    Task.Run(() => configs.InsertCommandTrungTam(ttRequet, hieuUngAIs.maSoDiemGS));
-                        //}
                         #endregion
 
                         KetQuaObjectAI kqKhoiChay = new KetQuaObjectAI();
@@ -406,10 +338,7 @@ namespace STM_AnNinh
                         kqKhoiChay.ViDo = currentDiemGS.ViDo.ToString();
                         kqKhoiChay.IpMayXuLy = MainForm.configs.ipMayTinh;
                         kqKhoiChay.EventDateTime = eventDateTime;
-                        //kqKhuonMat.FaceImage = new Bitmap(kmtd.listAnhKM[i]);
                         kqKhoiChay.IsDoiChieuOK = false;
-                        //kqKhuonMat.recCanhBao = recCanhBao;
-                        //kqKhuonMat.IDEvent = idEvent;
                         kqKhoiChay.LoaiBaoCao = "khoi_chay";
                         kqKhoiChay.TenDoiTuong = "";
                         kqKhoiChay.FileAnhTrungKhop = "";
@@ -417,7 +346,6 @@ namespace STM_AnNinh
                         if (File.Exists(fileAnhViPham + ".jpg"))
                         {
                             kqKhoiChay.PathImageAIObjBuffer = File.ReadAllBytes(fileAnhViPham + ".jpg");
-
                         }
                         kqKhoiChay.PathImageAIObj = fileAnhViPham + ".jpg";
                         kqKhoiChay.PathImageToanCanh = fileAnhGoc;

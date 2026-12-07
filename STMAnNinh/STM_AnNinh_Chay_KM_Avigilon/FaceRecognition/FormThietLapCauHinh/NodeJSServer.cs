@@ -11,7 +11,6 @@ namespace STM_AnNinh
 {
     public class NodeJSserver
     {
-        
         // constructor
         private string welcomeMessage = "";
         public NodeJSserver(string welcomeMessage) 
@@ -46,7 +45,6 @@ namespace STM_AnNinh
                     procStartInfo.WorkingDirectory = fi.DirectoryName;
                     // The following commands are needed to redirect the standard output.
                     // This means that it will be redirected to the Process.StandardOutput StreamReader.
-                    //procStartInfo.RedirectStandardOutput = true;
                     procStartInfo.UseShellExecute = false;
                     // Do not create the black window.
                     procStartInfo.CreateNoWindow = true;
@@ -55,15 +53,10 @@ namespace STM_AnNinh
                     procAIServer = new System.Diagnostics.Process();
                     procAIServer.StartInfo = procStartInfo;
 
-                    //procAIANPRServer.ErrorDataReceived += new System.Diagnostics.DataReceivedEventHandler(procAIANPRServer_ErrorDataReceived);
-                    //procAIANPRServer.OutputDataReceived += new System.Diagnostics.DataReceivedEventHandler(procAIANPRServer_OutputDataReceived);
-
                     procAIServer.Start();
 
                     //// Get the output into a string
-                    //string result = procAIANPRServer.StandardOutput.ReadToEnd();
                     //// Display the command output.
-                    //Console.WriteLine(result);
                 }
             }
             catch (Exception objException)
@@ -181,7 +174,6 @@ namespace STM_AnNinh
             }
             catch
             {
-
             }
         }
 

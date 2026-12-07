@@ -1,5 +1,4 @@
-﻿//using GMap.NET.MapProviders;
-using Newtonsoft.Json;
+﻿using Newtonsoft.Json;
 using SilverSea.Video.Tools;
 using System;
 using System.Collections.Generic;
@@ -32,7 +31,6 @@ namespace STM_AnNinh
         {
             InitializeComponent();
         }
-
 
         private void ThongTinKhuonMatKhac_Load(object sender, EventArgs e)
         {

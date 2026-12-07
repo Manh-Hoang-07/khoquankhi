@@ -50,7 +50,6 @@ namespace STM_AnNinh
                     configs.ioDevices[index].SetOutputState(0, 0);
                     configs.ioDevices[index].SetOutputState(1, 0);
                 }
-
             }
             catch (Exception ex)
             {
@@ -95,11 +94,6 @@ namespace STM_AnNinh
                     {
                         if (configs.ioDevices[i].Enable)
                         {
-                            //if (configs.thoiGianPhatHienCoKM[i].AddSeconds(30) < DateTime.Now && configs.ioDevices[configs.IODieuKhienCuas[i]].IsConnected)
-                            //{
-                            //    //ra lenh khoa Adam (khong tac dong toi cua)
-                            //    configs.ioDevices[configs.IODieuKhienCuas[i]].SetOutputState(configs.OutPutDieuKhienCuas[i], 0);
-                            //}
                         }
                     }
                 }
@@ -117,15 +111,9 @@ namespace STM_AnNinh
             {
                 configs.ioDevices[index].SetOutputState(0, 0);
                 configs.ioDevices[index].SetOutputState(1, 0);
-                //configs.ioDevices[index].SetOutputState(2, 0);
-                //configs.ioDevices[index].SetOutputState(3, 0);
-                //configs.ioDevices[index].SetOutputState(4, 0);
-                //configs.ioDevices[index].SetOutputState(5, 0);
 
                 configs.ioDevices[index].SignalToStop();
                 configs.ioDevices[index].NewStateEvent -= ioDevice_NewStateEvent;
-                //configs.ioDevices[index].NewVehicleCountEvent -= ioDevice_NewVehicleCountEvent;
-                //configs.ioDevices[index].NewErrorEvent -= ioDevice_NewErrorEvent;
                 configs.ioDevices[index].Stop();
             }
             catch (Exception ex)

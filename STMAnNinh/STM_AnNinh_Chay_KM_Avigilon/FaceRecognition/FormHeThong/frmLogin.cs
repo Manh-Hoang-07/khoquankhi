@@ -23,7 +23,6 @@ namespace STM_AnNinh
             labelSystemDescription.Text = StaticPool.SystemDescription;
         }
 
-
         private void frmLogin_Load(object sender, EventArgs e)
         {
             if (MainForm.configs.rememberLogin)
@@ -59,7 +58,6 @@ namespace STM_AnNinh
                 MainForm.configs.SaveAppSettingFile();
             }
 
-
             MainForm.configs.currentUser = user;
 
             this.DialogResult = DialogResult.OK;
@@ -73,7 +71,6 @@ namespace STM_AnNinh
 
         private void picKeyBoard_Click(object sender, EventArgs e)
         {
-            //System.Diagnostics.Process.Start(@"C:\Windows\System32\osk.exe");
             string windir = Environment.GetEnvironmentVariable("WINDIR");
             string osk = null;
 
@@ -105,7 +102,6 @@ namespace STM_AnNinh
 
         private void frmLogin_FormClosing(object sender, FormClosingEventArgs e)
         {
-            
         }
     }
 }

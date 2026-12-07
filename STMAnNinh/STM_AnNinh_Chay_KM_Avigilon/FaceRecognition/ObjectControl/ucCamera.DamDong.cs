@@ -41,8 +41,6 @@ namespace STM_AnNinh
         {
             try
             {
-                //MainForm.configs.SetControlPropertyValue(label4, "Text", " " + DateTime.Now.ToString());
-
                 int soNguoiGioiHan = hieuUngAIs.soNguoiDamDong;
 
                 List<Rectangle> listRecNguois = new List<Rectangle>();
@@ -65,8 +63,6 @@ namespace STM_AnNinh
                     Rectangle rec = new Rectangle(rec_x, rec_y, rec_w, rec_h);
                     listRecNguois.Add(rec);
                 }
-
-                //DrawBorder2Image(index, listObjectNguois, new Bitmap(bmp), ref isCoCanhBao, fileAnhDamDong, recVungCam, soNguoiGioiHan, ref soNguoiThucTe, hieuUngAIs.minNguoiRong, hieuUngAIs.maxNguoiRong, listRecNguois);
 
                 List<Rectangle> listNguoiGiaoNhaus1 = new List<Rectangle>();
                 KiemTraGiaoNhau(ref listNguoiGiaoNhaus1, ref listRecNguois, 0);
@@ -174,7 +170,6 @@ namespace STM_AnNinh
                         LyDoXoaTam = "Canh bao duoi 60 giay";
                     }
 
-
                     ViPhamAnNinh viPham = new ViPhamAnNinh();
                     viPham.EventDateTime = eventDateTime;
                     viPham.indexCamera = currentCamera.ID;
@@ -193,7 +188,6 @@ namespace STM_AnNinh
                     viPham.TraLoiFullAI = JsonConvert.SerializeObject(listObjectNguois, Formatting.Indented);
                     viPham.VungGioiHanGiamSat = recVungGiamSat.X + ";" + recVungGiamSat.Y + ";" + recVungGiamSat.Width + ";" + recVungGiamSat.Height;
                     viPham.SoNguoi = listObjectNguois.Count.ToString() + "/" + hieuUngAIs.soNguoiDamDong;
-                    //viPham.ListRecCanhBao = JsonConvert.SerializeObject(listRecTaiNans, Formatting.Indented);
 
                     //lưu SQL
                     var cols_commandString = new Dictionary<string, object>
@@ -261,19 +255,8 @@ namespace STM_AnNinh
 
                         if (idEvent > 0)
                         {
-
                             #region đẩy dữ liệu về máy chủ quản lý tập trung
-                            //if (Configuration.IPMayChu != "")
-                            //{
-                            //    isKhongDayVideoVeServers[index] = false;
 
-                            //    DayDuLieuVeTrungTam ttRequet = new DayDuLieuVeTrungTam();
-                            //    //string tenBang = "tblEventRL_" + ngayGio.Year.ToString() + "_" + ngayGio.Month.ToString();
-                            //    //commandString = commandString.Replace("tblEvent", tenBang);
-                            //    ttRequet.commandMaHoa = CryptorEngine.Encrypt(commandString, true);
-                            //    ttRequet.vehicleImagePath = vehicleImagePath;
-                            //    Task.Run(() => configs.InsertCommandTrungTam(ttRequet, hieuUngAIs.maSoDiemGS));
-                            //}
                             #endregion
 
                             KetQuaObjectAI kqDamDong = new KetQuaObjectAI();
@@ -284,10 +267,7 @@ namespace STM_AnNinh
                             kqDamDong.ViDo = currentDiemGS.ViDo.ToString();
                             kqDamDong.IpMayXuLy = MainForm.configs.ipMayTinh;
                             kqDamDong.EventDateTime = eventDateTime;
-                            //kqKhuonMat.FaceImage = new Bitmap(kmtd.listAnhKM[i]);
                             kqDamDong.IsDoiChieuOK = false;
-                            //kqKhuonMat.recCanhBao = recCanhBao;
-                            //kqKhuonMat.IDEvent = idEvent;
                             kqDamDong.LoaiBaoCao = "dam_dong";
                             kqDamDong.TenDoiTuong = "";
                             kqDamDong.FileAnhTrungKhop = "";
@@ -295,7 +275,6 @@ namespace STM_AnNinh
                             if (File.Exists(fileAnhViPham + ".jpg"))
                             {
                                 kqDamDong.PathImageAIObjBuffer = File.ReadAllBytes(fileAnhViPham + ".jpg");
-
                             }
                             kqDamDong.PathImageAIObj = fileAnhViPham + ".jpg";
                             kqDamDong.PathImageToanCanh = fileAnhGoc;
@@ -310,11 +289,9 @@ namespace STM_AnNinh
                         }
                     }
                 }
-
             }
             catch (Exception ex)
             {
-                //MessageBox.Show(ex.ToString());
                 LogError("CAM: " + currentCamera.ID + "-" + currentCamera.Name + ", XuLyDamDong error: " + ex.ToString());
             }
         }
@@ -413,18 +390,12 @@ namespace STM_AnNinh
         {
             try
             {
-                //List<IntPoint> Path = new List<IntPoint>();
                 List<List<IntPoint>> subj = new List<List<IntPoint>>(1);
                 subj.Add(new List<IntPoint>(listPoint.Count));
                 for (int i = 0; i < listPoint.Count; i++)
                 {
-                    //subj[0].Add(new IntPoint(listPoint[i].X, listPoint[i].Y));
                     subj[0].Add(listPoint[i]);
                 }
-                //subj[0].Add(new IntPoint(180, 200));
-                //subj[0].Add(new IntPoint(260, 200));
-                //subj[0].Add(new IntPoint(260, 150));
-                //subj[0].Add(new IntPoint(180, 150));
 
                 List<List<IntPoint>> clip = new List<List<IntPoint>>(1);
                 clip.Add(new List<IntPoint>(4));
@@ -432,15 +403,8 @@ namespace STM_AnNinh
                 clip[0].Add(new IntPoint(rec.X + rec.Width, rec.Y));
                 clip[0].Add(new IntPoint(rec.X + rec.Width, rec.Y + rec.Height));
                 clip[0].Add(new IntPoint(rec.X, rec.Y + rec.Height));
-                //clip[0].Add(new IntPoint(190, 210));
-                //clip[0].Add(new IntPoint(240, 210));
-                //clip[0].Add(new IntPoint(240, 130));
-                //clip[0].Add(new IntPoint(190, 130));
 
                 //DrawPolygons(subj, Color.FromArgb(0x16, 0, 0, 0xFF),
-                //  Color.FromArgb(0x60, 0, 0, 0xFF));
-                //DrawPolygons(clip, Color.FromArgb(0x20, 0xFF, 0xFF, 0),
-                //  Color.FromArgb(0x30, 0xFF, 0, 0));
 
                 List<List<IntPoint>> solution = new List<List<IntPoint>>();
 
@@ -448,7 +412,6 @@ namespace STM_AnNinh
                 c.AddPaths(subj, PolyType.ptSubject, true);
                 c.AddPaths(clip, PolyType.ptClip, true);
                 c.Execute(ClipType.ctIntersection, solution, PolyFillType.pftNonZero, PolyFillType.pftNonZero);
-                //c.Execute(ClipType.ctIntersection, solution, PolyFillType.pftEvenOdd, PolyFillType.pftEvenOdd);
                 if (solution.Count != 0)
                 {
                     isCoGiaoNhau = true;
@@ -462,21 +425,15 @@ namespace STM_AnNinh
             {
                 LogError("CAM: " + currentCamera.ID + "-" + currentCamera.Name + ", check2Polygon error: " + ex.ToString());
             }
-
         }
 
         public void layListUnion(ref List<List<IntPoint>> solutionUnion, List<Rectangle> rectangles)
         {
             try
             {
-                //List<IntPoint> Path = new List<IntPoint>();
                 List<List<IntPoint>> subj = new List<List<IntPoint>>(1);
                 subj.Add(new List<IntPoint>(4));
-                //for (int i = 0; i < 4; i++)
-                //{
-                //    subj[0].Add(new IntPoint(rectangles[0].X, rectangles[0].Y));
 
-                //}
                 subj[0].Add(new IntPoint(rectangles[0].X, rectangles[0].Y));
                 subj[0].Add(new IntPoint(rectangles[0].X + rectangles[0].Width, rectangles[0].Y));
                 subj[0].Add(new IntPoint(rectangles[0].X + rectangles[0].Width, rectangles[0].Y + rectangles[0].Height));
@@ -493,15 +450,7 @@ namespace STM_AnNinh
                     clip[i - 1].Add(new IntPoint(rec.X, rec.Y + rec.Height));
                 }
 
-                //clip[0].Add(new IntPoint(190, 210));
-                //clip[0].Add(new IntPoint(240, 210));
-                //clip[0].Add(new IntPoint(240, 130));
-                //clip[0].Add(new IntPoint(190, 130));
-
                 //DrawPolygons(subj, Color.FromArgb(0x16, 0, 0, 0xFF),
-                //  Color.FromArgb(0x60, 0, 0, 0xFF));
-                //DrawPolygons(clip, Color.FromArgb(0x20, 0xFF, 0xFF, 0),
-                //  Color.FromArgb(0x30, 0xFF, 0, 0));
 
                 Clipper c2 = new Clipper();
                 c2.AddPaths(subj, PolyType.ptSubject, true);
@@ -512,7 +461,6 @@ namespace STM_AnNinh
             {
                 LogError("CAM: " + currentCamera.ID + "-" + currentCamera.Name + ", layListUnion error: " + ex.ToString());
             }
-
         }
 
         private void VeHinh(Bitmap image, string fileAnh, Rectangle recVungCam, Rectangle[] listRecs)
@@ -547,7 +495,6 @@ namespace STM_AnNinh
 
                 using (var canvas = Graphics.FromImage(image))
                 {
-
                     //vẽ vùng cấm
                     canvas.DrawRectangle(penRed, recVungCam);
                     canvas.DrawPolygon(penYellow, listPoints);
@@ -555,7 +502,6 @@ namespace STM_AnNinh
                 }
 
                 MainForm.configs.SaveImage(image, fileAnh);
-
             }
             catch (Exception ex)
             {

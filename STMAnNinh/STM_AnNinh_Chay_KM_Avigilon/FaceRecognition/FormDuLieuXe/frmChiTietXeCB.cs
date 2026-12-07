@@ -21,14 +21,12 @@ namespace STM_AnNinh
             set { plateNumber = value; }
         }
 
-
         private string vehicleType = "";
         public string VehicleType
         {
             get { return vehicleType; }
             set { vehicleType = value; }
         }
-
 
         private string vehicleColor = "";
         public string VehicleColor
@@ -37,14 +35,12 @@ namespace STM_AnNinh
             set { vehicleColor = value; }
         }
 
-
         private string vehicleBrand = "";
         public string VehicleBrand
         {
             get { return vehicleBrand; }
             set { vehicleBrand = value; }
         }
-
 
         private string vehicleModel = "";
         public string VehicleModel
@@ -59,7 +55,6 @@ namespace STM_AnNinh
             get { return vehicleGroup; }
             set { vehicleGroup = value; }
         }
-
 
         private string vehicleDetailInfo = "";
         public string VehicleDetailInfo
@@ -96,14 +91,12 @@ namespace STM_AnNinh
             set { ownerSex = value; }
         }
 
-
         private string ownerPhone = "";
         public string OwnerPhone
         {
             get { return ownerPhone; }
             set { ownerPhone = value; }
         }
-
 
         private string ownerAddress = "";
         public string OwnerAddress
@@ -133,7 +126,6 @@ namespace STM_AnNinh
             set { ownerDepartment = value; }
         }
 
-
         private string ownerDetailInfo = "";
         public string OwnerDetailInfo
         {
@@ -154,14 +146,12 @@ namespace STM_AnNinh
             set { datePhatLenhTim = value; }
         }
 
-
         private string donviTruyTim = "";
         public string DonViTruyTim
         {
             get { return donviTruyTim; }
             set { donviTruyTim = value; }
         }
-
 
         private string lydoTruyTim = "";
         public string LyDoTruyTim
@@ -190,7 +180,6 @@ namespace STM_AnNinh
             set { blackListGroupName = value; }
         }
 
-
         private int whiteList = 0;
         public int WhiteList
         {
@@ -205,14 +194,12 @@ namespace STM_AnNinh
             set { whiteListGroupName = value; }
         }
 
-
         private int status = 0; //0 là ds xe Đen, 1 là ds xe đặc biệt
         public int Status
         {
             get { return status; }
             set { status = value; }
         }
-
 
         private string description = "";
         public string Description
@@ -240,7 +227,6 @@ namespace STM_AnNinh
         public frmChiTietXeCB()
         {
             InitializeComponent();
-
         }
 
         private void frmChiTietXeCB_Load(object sender, EventArgs e)
@@ -277,7 +263,6 @@ namespace STM_AnNinh
 
                 #endregion
 
-
                 txtPlateNumber.Text = plateNumber;
                 txtVehicleType.Text = vehicleType;
                 txtVehicleColor.Text = VehicleColor;
@@ -297,7 +282,6 @@ namespace STM_AnNinh
                 txtOwnerPhone.Text = ownerPhone;
                 txtOwnerAddress.Text = ownerAddress;
 
-
                 if (ownerGroup != "")
                     cbxOwnerGroup.Text = ownerGroup;
                 if (ownerCompany != "")
@@ -306,21 +290,17 @@ namespace STM_AnNinh
                     cbxOwnerDepartment.Text = ownerDepartment;
 
                 txtOwnerDetailInfo.Text = ownerDetailInfo;
-                //txtNhom.Text = nhom;
                 dtpDate.Value = datePhatLenhTim;
                 txtDonViTruyTim.Text = donviTruyTim;
                 txtLyDoTruyTim.Text = lydoTruyTim;
-                //txtDonViCanCanhBao.Text = donViCanCanhBao;
 
                 txtBlackList.Text = blackList.ToString();
 
                 if (blackListGroupName != "")
-                    //cbxBlackListGroupName.Text = blackListGroupName;
 
                     txtWhiteList.Text = whiteList.ToString();
 
                 if (whiteListGroupName != "")
-                    //cbxWhiteListGroupName.Text = whiteListGroupName;
 
                     txtStatus.Text = status.ToString();
                 txtDescription.Text = description;
@@ -332,12 +312,6 @@ namespace STM_AnNinh
 
                 if (!isXeBienSoDen)
                 {
-                    //panel1.Visible = false;
-                    //txtDescription.Location = new Point(txtDescription.Location.X, txtDescription.Location.Y - 80);
-                    //lblGhiChu.Location = new Point(lblGhiChu.Location.X, lblGhiChu.Location.Y - 80);
-                    //btnOK.Location = new Point(btnOK.Location.X, btnOK.Location.Y - 80);
-                    //btnCancel.Location = new Point(btnCancel.Location.X, btnCancel.Location.Y - 80);
-                    //this.Height = this.Height - 80;                
                 }
 
                 if (checkDisplayOnly)
@@ -369,7 +343,6 @@ namespace STM_AnNinh
                     txtLyDoTruyTim.ReadOnly = true;
                     txtDonViCanCanhBao.ReadOnly = true;
 
-
                     txtBlackList.ReadOnly = true;
                     cbxBlackListGroupName.Enabled = false;
                     txtWhiteList.ReadOnly = true;
@@ -380,14 +353,12 @@ namespace STM_AnNinh
 
                     btnOK.Enabled = false;
                     btnCancel.Enabled = false;
-
                 }
             }
             catch (Exception ex)
             {
                 MessageBox.Show(ex.ToString());
             }
-            
         }
 
         private void btnOK_Click(object sender, EventArgs e)
@@ -399,7 +370,6 @@ namespace STM_AnNinh
                 ownerAddress = txtOwnerAddress.Text;
                 description = txtDescription.Text;
                 donviTruyTim = txtDonViTruyTim.Text;
-
 
                 plateNumber = txtPlateNumber.Text;
                 vehicleType = txtVehicleType.Text;
@@ -427,27 +397,23 @@ namespace STM_AnNinh
                 lydoTruyTim = txtLyDoTruyTim.Text;
                 donViCanCanhBao = txtDonViCanCanhBao.Text;
 
-                //blackList = Convert.ToInt16(txtBlackList.Text.Trim().ToString());
                 if (txtBlackList.Text != "")
                     Int32.TryParse(txtBlackList.Text.Trim().ToString(), out blackList);
                 else blackList = 0;
 
                 blackListGroupName = cbxBlackListGroupName.Text;
 
-                //whiteList = Convert.ToInt16(txtWhiteList.Text.Trim().ToString());
                 if (txtWhiteList.Text != "")
                     Int32.TryParse(txtWhiteList.Text.Trim().ToString(), out whiteList);
                 else whiteList = 0;
 
                 whiteListGroupName = cbxWhiteListGroupName.Text;
 
-                //status = Convert.ToInt16(txtStatus.Text.Trim().ToString());
                 if (txtStatus.Text != "")
                     Int32.TryParse(txtStatus.Text.Trim().ToString(), out status);
                 else status = 0;
 
                 description = txtDescription.Text;
-
 
                 if (plateNumber == "")
                 {
@@ -473,7 +439,6 @@ namespace STM_AnNinh
             {
                 MessageBox.Show(ex.ToString());
             }
-            
         }
 
         private void btnCancel_Click(object sender, EventArgs e)
@@ -489,7 +454,5 @@ namespace STM_AnNinh
             }
             else btnOK.Enabled = false;
         }
-
-        
     }
 }

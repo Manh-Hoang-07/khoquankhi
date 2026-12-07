@@ -143,11 +143,9 @@ namespace STM_AnNinh
                                     {
                                         if (configs.isHienKemAnhDangKy)
                                         {
-                                            //LogInfo(controlKM.Width.ToString());
                                             //width 125-hien canh bao Bien so, 183 la canh bao khuon mat
                                             if (controlKM.Width >= 150)
                                             {
-                                                //Console.WriteLine(controlKM.Width.ToString());
                                                 ucFaceTCB ucKhuonMatCanhBao = controlKM as ucFaceTCB; //ucKhuonMatCanhBao.ObjectKM.IndexCam == ketQuaKhuonMat.IndexCam && // && ucKhuonMatCanhBao.ObjectKM.EventDateTime.AddSeconds(configs.tgGomNhom) >= ketQuaKhuonMat.EventDateTime
                                                 if (ucKhuonMatCanhBao != null && ucKhuonMatCanhBao.ObjectKM.IdDoiTuong == ketQuaKhuonMat.IdDoiTuong)
                                                 {
@@ -166,7 +164,6 @@ namespace STM_AnNinh
 
                                                     isThemMoiXuLy = false;
                                                     control = ucKhuonMatCanhBao;
-                                                    //faceControl_MaDuyNhat = ucKhuonMatCanhBao.MaUID;
                                                     break;
                                                 }
                                             }
@@ -191,7 +188,6 @@ namespace STM_AnNinh
                                                 ketQuaKhuonMat.MaUID = ucKmCanhBao.MaUID;
 
                                                 configs.Try(() => { configs.Repo.Events.SetUid(tenBang, ucKmCanhBao.ObjectKM.IdEvent, ucKmCanhBao.MaUID, ucKmCanhBao.countLapLai); return true; });
-                                                //faceControl_MaDuyNhat = ucKmCanhBao.MaUID;
                                                 isThemMoiXuLy = false;
                                                 control = ucKmCanhBao;
                                                 break;
@@ -205,7 +201,6 @@ namespace STM_AnNinh
                                     }
                                 }
                             });
-
                         }
                         #endregion
 
@@ -225,15 +220,12 @@ namespace STM_AnNinh
 
                                         if (DoiChieuVector(fileDacDiemAI1, fileDacDiemAI2))
                                         {
-                                            //configs.ExecuteCommand("update " + tenBang + " set MaUID = N'" + faceKMControl.MaDuyNhat + "', CountLapLai = " + faceKMControl.countLapLai + " where ID = " + faceKMControl.IDEvent);
                                             //update mauid vao sql
                                             if (!faceKMControl.isDaLuuUIDLanDau)
                                             {
                                                 configs.Try(() => { configs.Repo.Events.SetUid(tenBang, ketQuaKhuonMat.IdEvent, faceKMControl.MaUID, faceKMControl.countLapLai); return true; });
                                                 faceKMControl.isDaLuuUIDLanDau = true;
                                             }
-
-                                            //ketQuaKhuonMat.MaUID = faceKMControl.MaUID;
 
                                             faceKMControl.EventDateTime = ketQuaKhuonMat.EventDateTime;
                                             faceKMControl.PathAIDacTinhKM = ketQuaKhuonMat.PathAIDacTinhKM;
@@ -243,7 +235,6 @@ namespace STM_AnNinh
                                             configs.Try(() => { configs.Repo.Events.SetUid(tenBang, ketQuaKhuonMat.IdEvent, faceKMControl.MaUID, faceKMControl.countLapLai); return true; });
 
                                             isThemMoiXuLy = false;
-                                            //faceControl_MaDuyNhat = faceKMControl.MaUID;
                                             break;
                                         }
                                     }
@@ -265,13 +256,11 @@ namespace STM_AnNinh
                                 {
                                     if (configs.isHienKemAnhDangKy)
                                     {
-
                                         ucFaceTCB ucKhuonMatCanhBao = new ucFaceTCB();
 
                                         ucKhuonMatCanhBao.ObjectKM = ketQuaKhuonMat;
                                         ketQuaKhuonMat.MaUID = ucKhuonMatCanhBao.MaUID;
 
-                                        //faceControl_MaDuyNhat = ucKhuonMatCanhBao.MaUID;
                                         flpDSTrungKhop.Controls.Add(ucKhuonMatCanhBao);
                                         flpDSTrungKhop.SafeInvoke(d => d.Controls.SetChildIndex(ucKhuonMatCanhBao, 0));
 
@@ -282,12 +271,10 @@ namespace STM_AnNinh
                                     }
                                     else
                                     {
-
                                         ucFaceTCB_CXD ucKmCanhBao = new ucFaceTCB_CXD();
                                         ucKmCanhBao.ObjectKM = ketQuaKhuonMat;
                                         ketQuaKhuonMat.MaUID = ucKmCanhBao.MaUID;
 
-                                        //faceControl_MaDuyNhat = ucKmCanhBao.MaUID;
                                         flpDSTrungKhop.Controls.Add(ucKmCanhBao);
                                         flpDSTrungKhop.SafeInvoke(d => d.Controls.SetChildIndex(ucKmCanhBao, 0));
 
@@ -305,8 +292,6 @@ namespace STM_AnNinh
                             #region Khuôn mặt liên tục
                             else
                             {
-                                //double deltaTime = (DateTime.UtcNow - lastTimeThemMoiNguoiLa).TotalMilliseconds;
-                                //if (deltaTime > 300)
                                 {
                                     lastTimeThemMoiNguoiLa = DateTime.UtcNow;
                                     if (isHienThiAnh)
@@ -317,7 +302,6 @@ namespace STM_AnNinh
                                             ucKhuonMatLienTuc.ObjectKM = ketQuaKhuonMat;
                                             ketQuaKhuonMat.MaUID = ucKhuonMatLienTuc.MaUID;
 
-                                            //faceControl_MaDuyNhat = ucKhuonMatLienTuc.MaUID;
                                             flpDSKhuonMat.Controls.Add(ucKhuonMatLienTuc);
                                             flpDSKhuonMat.SafeInvoke(d => d.Controls.SetChildIndex(ucKhuonMatLienTuc, 0));
 
@@ -350,7 +334,6 @@ namespace STM_AnNinh
                         Thread.Sleep(1);
                         if (MainForm.configs.isKichHienThongTinBS)
                             break;
-                        //Task.Run(() => SendFaceEventToViewPro(ketQuaKhuonMat));
 
                         if (isHienPopupCanhBao)
                         {
@@ -358,13 +341,8 @@ namespace STM_AnNinh
                             {
                                 if (configs.thoiGianHienCanhBaoPopup > 0 && configs.phatAmThanh) /*Phát âm thanh cảnh báo*/
                                 {
-                                    //if (this.WindowState != FormWindowState.Minimized)
-                                    //{
-                                    //    this.Show();
-                                    //}
                                     Task.Run(() => MainForm.configs.PlaySoundFile(Application.StartupPath + "\\sound\\redalert.wav"));
                                 }
-                                //MessageBox.Show(configs.thoiGianHienCanhBaoPopup.ToString());
                                 //if (configs.thoiGianHienCanhBaoPopup > 0 && configs.isGomNhomDoiChieuGiong) /*Hiển thị popup cảnh báo*/
                                 if (configs.thoiGianHienCanhBaoPopup > 0 && configs.hienThiPopup) /*Hiển thị popup cảnh báo*/
                                 {
@@ -375,13 +353,11 @@ namespace STM_AnNinh
                                 }
                             });
                         }
-
                     }
                 }
             }
             catch (Exception ex)
             {
-                //MessageBox.Show("NhanDangKhuonMatComplete: " + ex.ToString());
                 Configuration.logger.Error("NhanDangKhuonMatComplete: " + ex.ToString());
             }
         }
@@ -389,12 +365,10 @@ namespace STM_AnNinh
         {
             try
             {
-                //string diaChi = "http://" + Configuration.IPMayChu + ":5500/api/";
                 string diaChi = "http://" + configs.apiFaceIP + ":" + configs.apiFacePort.ToString();
 
                 var client = new RestSharp.RestClient(diaChi);
 
-                //client.Timeout = 60000;
                 client.Timeout = 300;
 
                 var request = new RestSharp.RestRequest
@@ -402,8 +376,6 @@ namespace STM_AnNinh
                     Resource = "/faceVerify0",
                     Method = RestSharp.Method.POST
                 };
-                //request.AddHeader("Content-Type", "application/json; charset=utf-8");
-                //request.RequestFormat = DataFormat.Json;
 
                 ObjectRequestFaceVerify ttRequet = new ObjectRequestFaceVerify();
                 ttRequet.face_vector1 = fileDacDiemAI1;
@@ -417,7 +389,6 @@ namespace STM_AnNinh
 
                     if (response.StatusCode == System.Net.HttpStatusCode.OK && response.Content != "")
                     {
-                        //Console.WriteLine(response.Content);
                         double score = 0;
                         double.TryParse(response.Content, out score);
                         if (score < configs.diemGHGomNhomDoiChieuKhac)
@@ -428,83 +399,13 @@ namespace STM_AnNinh
             catch (Exception ex)
             {
                 Configuration.logger.Error("DoiChieuVector error: " + ex.ToString());
-
             }
             return false;
         }
         private void SendFaceEventToViewPro(object obj)
         {
-            //KetQuaObjectAI kqKhuonMat = (KetQuaObjectAI)obj;
-
-            //#region create anprobject
-            //ViewPro_FaceObject faceObject = new ViewPro_FaceObject
-            //{
-            //    EventDateTime = kqKhuonMat.EventDateTime,
-            //    CameraID = kqKhuonMat.MaSoDiemGS,
-            //    ImagePath = ConvertPathImageToNetworkLink(kqKhuonMat.PathImageToanCanh, imageServerIP),
-            //    FaceImagePath = ConvertPathImageToNetworkLink(kqKhuonMat.PathImageAIObj, imageServerIP),
-            //    GroupName = "",
-            //    HoVaTen = kqKhuonMat.TenDoiTuong,
-            //    DiaChi = kqKhuonMat.DiaChi,
-            //    CMND = "",
-            //    GhiChu = kqKhuonMat.GhiChu,
-            //    AnhMau = ConvertPathImageToNetworkLink(kqKhuonMat.FileAnhTrungKhop, imageServerIP),
-            //    MatchingScore = 0,
-            //    DetectionTime = 0,
-            //    RecognitionTime = 0,
-            //    FaceAttributes = "",
-            //    FaceLocation = "",
-            //    FaceAge = kqKhuonMat.Tuoi,
-            //    FaceGender = kqKhuonMat.GioiTinh,
-            //    FaceGenderConfidence = 0,
-            //    FaceExpression = "",
-            //    FaceExpressionConfidence = 0,
-            //    FaceBlink = "",
-            //    FaceBlinkConfidence = 0,
-            //    FaceMouthOpen = "",
-            //    FaceMouthOpenConfidence = 0,
-            //    FaceGlasses = kqKhuonMat.DeoKinh,
-            //    FaceGlassesConfidence = 0,
-            //    FaceDarkGlasses = "",
-            //    FaceDarkGlassesConfidence = 0,
-            //    ServerIP = "127.0.0.1"
-            //};
-            //#endregion
-
-            //try
-            //{
-            //    var client = new RestSharp.RestClient("http://" + reportServerIP + ":" + reportServerPort + "/view100");
-            //    //client.Encoding = System.Text.Encoding.UTF8;
-            //    var request = new RestSharp.RestRequest
-            //    {
-            //        Resource = "/face",
-            //        Method = RestSharp.Method.POST
-            //    };
-            //    // MessageBox.Show(lprInfo.lprCamera.ReportServerPath);
-            //    //request.AddParameter("Content-Type", "application/json; charset=utf-8", RestSharp.ParameterType.HttpHeader);
-            //    request.JsonSerializer.ContentType = "application/json; charset=utf-8";
             //    //request.AddParameter("username", username);
             //    //request.AddParameter("password", password);
-
-            //    request.AddJsonBody(faceObject);
-            //    var response = client.Execute(request);
-            //    if (response.StatusCode != System.Net.HttpStatusCode.OK) // nếu gửi không thành công
-            //    {
-
-
-            //    }
-
-            //    Configuration.logger.Information("SendFaceEventToViewPro....." );
-            //    Configuration.logger.Information("faceObject.ImagePath : " + faceObject.ImagePath);
-            //    Configuration.logger.Information("faceObject.FaceImagePath : " + faceObject.FaceImagePath);
-
-
-            //}
-            //catch (Exception ex)
-            //{
-            //    configs.LogError(ex);
-            //}
-
         }
 
         #endregion
@@ -536,12 +437,6 @@ namespace STM_AnNinh
                         }
                         if (configs.thoiGianHienCanhBaoPopup > 0 && configs.hienThiPopup) /*Hiển thị popup cảnh báo*/
                         {
-                            //ThongTinAnNinh frm = new ThongTinAnNinh();
-                            //frm.ObjectAN = ketQuaDamDongVungCam;
-                            //frm.CountDemNguoc = configs.thoiGianHienCanhBaoPopup;
-                            //frm.ShowDialog(this);
-                            //Task.Run(() =>
-                            //{
                                 if (frmThongTinAnNinh == null || frmThongTinAnNinh.IsDisposed)
                                 {
                                     // Nếu form chưa được tạo hoặc đã bị dispose, tạo form mới
@@ -559,11 +454,8 @@ namespace STM_AnNinh
                                     frmThongTinAnNinh.CountDemNguoc = configs.thoiGianHienCanhBaoPopup;
                                     frmThongTinAnNinh.BringToFront(); // Đưa form ra trước nếu đang bị che
                                 }
-                            //});
                         }
                         //// gửi về viewpro
-
-                        //Task.Run(() => SendAnNinhEventToViewPro(ketQuaDamDongVungCam));
                     });
                 }
             }
@@ -580,7 +472,6 @@ namespace STM_AnNinh
         {
             try
             {
-                //if (isHienThiAnh)
                 {
                     if (ketQuaBienSos != null && ketQuaBienSos.Count > 0)
                     {
@@ -590,20 +481,6 @@ namespace STM_AnNinh
 
                             if (kqBienSo.IsDoiChieuOK || (!kqBienSo.IsDungDinhDangBS && configs.isCanhBaoFormat))
                             {
-                                //if (configs.AllowSendEmail)
-                                //{
-                                //    //if (!backgroundWorkerEmail.IsBusy)
-                                //    //    backgroundWorkerEmail.RunWorkerAsync(kqBienSo);
-                                //    //else
-                                //    {
-                                //        Task.Run(() => SendReportEmail(kqBienSo));
-                                //    }
-                                //}
-                                //if (configs.AllowSendZalo)
-                                //{
-                                //    Task.Run(() => SendReportZalo(kqBienSo));
-                                //}
-
                                 Bitmap anhThe = panelBienSo.NapAnhThuNho(kqBienSo);
 
                                 this.Invoke((MethodInvoker)delegate
@@ -619,10 +496,6 @@ namespace STM_AnNinh
 
                                     if (configs.thoiGianHienCanhBaoPopup > 0 && configs.hienThiPopup) /*Hiển thị popup cảnh báo*/
                                     {
-                                        //ThongTinBienSo frm = new ThongTinBienSo();
-                                        //frm.ObjectBS = kqBienSo;
-                                        //frm.CountDemNguoc = configs.thoiGianHienCanhBaoPopup;
-                                        //frm.ShowDialog(this);
                                         // Popup phải tạo/hiển thị trên luồng giao diện (tránh lỗi cross-thread).
                                         // Dùng BeginInvoke để ShowDialog (modal) không chặn luồng xử lý biển số.
                                         this.BeginInvoke((MethodInvoker)delegate
@@ -674,7 +547,6 @@ namespace STM_AnNinh
                                 });
                                 GuiMQTTEventBS(kqBienSo);
                             }
-                            
 
                             // gửi về viewpro
 
@@ -690,8 +562,6 @@ namespace STM_AnNinh
             }
         }
 
-
-        // string reportServerIP = "192.168.100.25";
         string reportServerIP = "192.168.40.145";
         string imageServerIP = "192.168.40.9";
         int reportServerPort = 10243;
@@ -718,7 +588,6 @@ namespace STM_AnNinh
                 Configuration.logger.Error(ex.ToString());
                 return path;
             }
-
         }
         private readonly HangGuiNen hangGuiViewPro = new HangGuiNen("GuiViewPro", 2, 500);
 
@@ -746,32 +615,6 @@ namespace STM_AnNinh
                 description = "",
                 plateLocation = kqBienSo.RecBienSo.X + "," + kqBienSo.RecBienSo.Y + "," + kqBienSo.RecBienSo.Width + "," + kqBienSo.RecBienSo.Height, // x,y,w,h
                 recognizeTime = 0,
-                //vehicleID = lprInfo.vehicle != null ? lprInfo.vehicle.ID : -1,
-                //vehicle_Name = lprInfo.vehicle != null ? lprInfo.vehicle.Name : "",
-                //vehicle_PlateNumber = lprInfo.vehicle != null ? lprInfo.vehicle.PlateNumber : "",
-                //vehicle_Tel = lprInfo.vehicle != null ? lprInfo.vehicle.Tel : "",
-                //vehicle_Address = lprInfo.vehicle != null ? lprInfo.vehicle.Address : "",
-                //vehicle_CMND = lprInfo.vehicle != null ? lprInfo.vehicle.CMND : "",
-                //vehicle_TrongTai = lprInfo.vehicle != null ? lprInfo.vehicle.TrongTai : 0,
-                //vehicle_TrongLuongXe = lprInfo.vehicle != null ? lprInfo.vehicle.TrongTai : 0,
-                //vehicle_TrongLuongHang = lprInfo.khoiLuongHang,
-                //vehicle_DonViTinh = lprInfo.donViTinh,
-                //vehicleTypeID = lprInfo.plateType,
-                //vehicleTypeName = lprInfo.plateTypeName,
-                //companyID = lprInfo.company != null ? lprInfo.company.ID : -1,
-                //company_Name = lprInfo.company != null ? lprInfo.company.Name : "",
-                //company_Tel = lprInfo.company != null ? lprInfo.company.Tel : "",
-                //company_Address = lprInfo.company != null ? lprInfo.company.Address : "",
-                //IsDoiChieuThanhCong = lprInfo.IsDoiChieuThanhCong,
-                //IDDoiTuong = lprInfo.IDDoiTuong,
-                //HoTenDoiTuong = lprInfo.HoTenDoiTuong,
-                //DiaChiDoiTuong = lprInfo.DiaChiDoiTuong,
-                //GhiChuDoiTuong = lprInfo.GhiChuDoiTuong,
-                //CanBoLienHe = lprInfo.CanBoLienHe,
-                //ChucVu = lprInfo.ChucVu,
-                //DonVi = lprInfo.DonVi,
-                //DienThoai = lprInfo.DienThoai,
-                //vehicleLocation = lprInfo.vehicleLocationString,
                 serverIP = "127.0.0.1"
             };
             #endregion
@@ -780,24 +623,17 @@ namespace STM_AnNinh
             {
                 var client = new RestSharp.RestClient("http://" + reportServerIP + ":" + reportServerPort + "/view100");
                 client.Timeout = 5000;
-                //client.Encoding = System.Text.Encoding.UTF8;
                 var request = new RestSharp.RestRequest
                 {
                     Resource = "/anpr",
                     Method = RestSharp.Method.POST
                 };
-                // MessageBox.Show(lprInfo.lprCamera.ReportServerPath);
-                //request.AddParameter("Content-Type", "application/json; charset=utf-8", RestSharp.ParameterType.HttpHeader);
                 request.JsonSerializer.ContentType = "application/json; charset=utf-8";
-                //request.AddParameter("username", username);
-                //request.AddParameter("password", password);
 
                 request.AddJsonBody(aNPRObject);
                 var response = client.Execute(request);
                 if (response.StatusCode != System.Net.HttpStatusCode.OK) // nếu gửi không thành công
                 {
-
-
                 }
 
                 LogInfo_Debug("SendANPREventToViewPro.....");
@@ -816,7 +652,6 @@ namespace STM_AnNinh
                 configs.LogError(ex);
                 return false;
             }
-
         }
 
         #endregion

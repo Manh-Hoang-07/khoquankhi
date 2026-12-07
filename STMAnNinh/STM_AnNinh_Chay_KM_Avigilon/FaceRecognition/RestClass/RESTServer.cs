@@ -466,7 +466,6 @@ namespace STM_AnNinh
                 using (MemoryStream ms = new MemoryStream(vehicleImagebytes))
                 {
                     Bitmap bmp = (Bitmap)Image.FromStream(ms);
-                    //bmp.Save("c://a.jpg");
                     if (bmp != null)
                     {
                         // get vehicle & owner image
@@ -483,17 +482,12 @@ namespace STM_AnNinh
         {
             try
             {
-                //Configuration.logger.Information(request.recordPath);
-                //Stopwatch st = new Stopwatch();
-                //st.Start();
                 //luu file
                 if (request.fileVideo != "")
                 {
                     byte[] fileVideobytes = Convert.FromBase64String(request.fileVideo);
                     File.WriteAllBytes(request.recordPath, fileVideobytes);
                 }
-                //st.Stop();
-                //Configuration.logger.Information(st.ElapsedMilliseconds.ToString());
             }
             catch (Exception ex)
             {
@@ -522,7 +516,6 @@ namespace STM_AnNinh
                             commandUpdate = commandUpdate.Replace("  and", " and");
                         MainForm.configs.Try(() => { MainForm.configs.Repo.Raw.Execute(commandUpdate); return true; });
                     }
-
                 }               
             }
             catch (Exception ex)
@@ -859,13 +852,11 @@ namespace STM_AnNinh
         {
             try
             {     
-                //Configuration.logger.Information("Path: " + request.vehicleImagePath);
                 //luu file
                 byte[] vehicleImagebytes = Convert.FromBase64String(request.vehicleImage);
                 using (MemoryStream ms = new MemoryStream(vehicleImagebytes))
                 {
                     Bitmap bmp = (Bitmap)Image.FromStream(ms);
-                    //bmp.Save("c://a.jpg");
                     if (bmp != null)
                     {
                         // get vehicle & owner image
@@ -877,7 +868,6 @@ namespace STM_AnNinh
                 using (MemoryStream ms = new MemoryStream(plateImagebytes))
                 {
                     Bitmap bmp = (Bitmap)Image.FromStream(ms);
-                    //bmp.Save("c://a.jpg");
                     if (bmp != null)
                     {
                         // get vehicle & owner image
@@ -889,7 +879,6 @@ namespace STM_AnNinh
                 using (MemoryStream ms = new MemoryStream(panoramaImagebytes))
                 {
                     Bitmap bmp = (Bitmap)Image.FromStream(ms);
-                    //bmp.Save("c://a.jpg");
                     if (bmp != null)
                     {
                         // get vehicle & owner image
@@ -903,7 +892,6 @@ namespace STM_AnNinh
                     //giai ma
 
                     string commandSQL = CryptorEngine.Decrypt(request.commandMaHoa, true).Replace("tblEvent", request.tenBangTrungTam);
-                    //Configuration.logger.Information(commandSQL);
                     //luu vao sql
                     MainForm.configs.Try(() => { MainForm.configs.Repo.Raw.Execute(commandSQL); return true; });
                 }
@@ -922,8 +910,6 @@ namespace STM_AnNinh
                 string traloi = "";
                 if (!string.IsNullOrEmpty(context.Request.Payload))
                 {
-                    //DayDuLieuVeTrungTam request = JsonConvert.DeserializeObject<DayDuLieuVeTrungTam>(context.Request.Payload);
-                    //XuLyDuLieuBienSoGuiVe(request);
                     DateTime? updatedAt = MainForm.configs.Try(() => MainForm.configs.Repo.Options.GetUpdatedAt(), (DateTime?)null);
                     if (updatedAt != null)
                     {
@@ -941,12 +927,10 @@ namespace STM_AnNinh
             }
         }
 
-
         //trả về kết quả trong các trường hợp không có câu lệnh
         [RestRoute]
         public IHttpContext HelloWorld(IHttpContext context)
         {
-            //MessageBox.Show(context.Request.RemoteEndPoint.Address.ToString());
             context.Response.ContentType = ContentType.JSON;
             context.Response.ContentEncoding = Encoding.UTF8;
             context.Response.SendResponse("Xin chào, đây là RestServer Biển Bạc");
@@ -961,7 +945,6 @@ namespace STM_AnNinh
         {
             commandMaHoa = "";
             vehicleImagePath = "";
-            //panoramaImagePath = "";
             recordPath = "";
             vehicleImage = "";
             panoramaImage = "";
@@ -978,7 +961,6 @@ namespace STM_AnNinh
         }
         public string commandMaHoa { get; set; }
         public string vehicleImagePath { get; set; }
-        //public string panoramaImagePath { get; set; }
         public string recordPath { get; set; }
         public string vehicleImage { get; set; }
         public string panoramaImage { get; set; }
@@ -994,6 +976,4 @@ namespace STM_AnNinh
         public string vehicleImagePathGoc { get; set; }
         public string vehicleImageGoc { get; set; }
     }
-
-
 }

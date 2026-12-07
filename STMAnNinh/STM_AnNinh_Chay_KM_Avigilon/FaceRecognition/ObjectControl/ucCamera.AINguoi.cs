@@ -44,7 +44,6 @@ namespace STM_AnNinh
 
                 Interlocked.Increment(ref numOfHeadTask);
 
-
                 LogInfo_Debug("CAM " + currentCamera.ID + "-" + currentCamera.Name + " start NDNGUOI, " + ngayGio.ToString("dd/MM/yyyy HH:mm:ss.fff"));
 
                 #region send request to AI SERVER
@@ -59,10 +58,6 @@ namespace STM_AnNinh
                 };
 
                 ThongTinRequestVuKhiChay ttRequet = new ThongTinRequestVuKhiChay();
-                //if (configs.isSuDungAnhBitmap)
-                //    ttRequet.fileanh = Convert.ToBase64String(ByteUntils.GetByteArray(lprInfo.vehicleImage)); // Get Base64
-                //else
-                //    ttRequet.fileanh = lprInfo.vehicleImagePath;
                 ttRequet.fileanh = anhChupYeuCauNDNguoi;
 
                 ttRequet.rec_gh_x = recGioiHan.X;
