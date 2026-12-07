@@ -147,6 +147,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports
             try
             {
                 loaiBaoCaoAnNinh = (LoaiCanhBaoAnNinh)cbxLoaiBaoCao.SelectedIndex;
+                phienTimKiem++;   // trang đang tải dở của lần tìm trước (nếu có) sẽ bị bỏ
                 xacNhanXoa = chkDuLieuLuuTam.Checked;
 
                 resetThongTin();
@@ -241,139 +242,43 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports
 
         List<HienThiDTGrid> hienThiDTGrids = new List<HienThiDTGrid>();
 
+        // Phân trang phía server: lúc tìm chỉ đếm tổng số và tải trang đầu; lật trang thì tải đúng trang đó.
+        static readonly string[] cotBaoCaoAnNinh = { "ID", "EventDateTime", "ViTri", "TrangThaiKiemDuyet", "NguoiKiemDuyet", "GhiChuKiemDuyet" };
+        List<EventCond> dieuKienTimKiem = null;   // null = chưa tìm hoặc khoảng thời gian không hợp lệ
+        string bangTimKiem = "";
+        string tenCanhBaoTimKiem = "";
+        DateTime tuNgayTimKiem, denNgayTimKiem;
+        bool sapXepGiamDan = true;
+        int viTriDauTrang = 0;                     // số thứ tự (từ 0) của dòng đầu trang đang hiển thị
+        long tongSoTimThay = 0;
+        int phienTimKiem = 0;                      // tăng mỗi lần tìm: bỏ kết quả lật trang của lần tìm cũ
+
         private void timkiemWorker_DoWork(object sender, DoWorkEventArgs e)
         {
             try
             {
                 BackgroundWorker worker = sender as BackgroundWorker;
-                if (!worker.CancellationPending)
-                {
-                    List<ListDateTimeTimKiem> listDateTimeTimKiems = new List<ListDateTimeTimKiem>();
+                if (worker.CancellationPending) return;
 
-                    int soThangTimKiem = 0;
-                    bool isContinue = false;
-                    #region Tính số tháng tìm kiếm
-                    if (dateFrom > dateTo)
-                    {
-                        isContinue = false;
-                    }
-                    else
-                    {
-                        isContinue = true;
-                        DateTime dateFrom1 = new DateTime(dateFrom.Year, dateFrom.Month, 1, 0, 0, 0);
-                        DateTime dateTo1 = new DateTime(dateTo.Year, dateTo.Month, 1, 23, 59, 59);
-                        while (dateTo1 > dateFrom1)
-                        {
-                            dateFrom1 = dateFrom1.AddMonths(1);
-                            if (dateTo1 > dateFrom1)
-                                soThangTimKiem++;
-                        }
-                    }
-                    #endregion
+                hienThiDTGrids = new List<HienThiDTGrid>();
+                tongSoTimThay = 0;
+                viTriDauTrang = 0;
+                dieuKienTimKiem = null;
+                if (dateFrom > dateTo) return;
 
-                    #region Danh sách các ngày tìm kiếm
-                    if (soThangTimKiem == 0)
-                    {
-                        //tim trong cung 1 thang
-                        ListDateTimeTimKiem timkiem = new ListDateTimeTimKiem();
-                        timkiem.dateTimeFrom = dateFrom;
-                        timkiem.dateTimeTo = dateTo;
-                        listDateTimeTimKiems.Add(timkiem);
-                    }
-                    else if (soThangTimKiem == 1)
-                    {
-                        //tim trong 2 thang
-                        ListDateTimeTimKiem timkiem = new ListDateTimeTimKiem();
-                        timkiem.dateTimeFrom = dateFrom;
-                        //ngay dau cua thang sau
-                        DateTime ngayDauThangSau = new DateTime(dateFrom.AddMonths(1).Year, dateFrom.AddMonths(1).Month, 1, 23, 59, 59);
-                        timkiem.dateTimeTo = ngayDauThangSau.AddDays(-1);
-                        listDateTimeTimKiems.Add(timkiem);
+                // Cảnh báo AI nằm chung bảng tbl_events (partition theo tháng): tìm một lượt cả khoảng thời gian
+                var dieuKien = new List<EventCond>(commandDK);
+                dieuKien.Add(new EventCond("XacNhanXoa", "=", xacNhanXoa));
+                tenCanhBaoTimKiem = TenCanhBao(loaiBaoCaoAnNinh);
+                bangTimKiem = StaticPool.BangSuKienCuaLoai(loaiBaoCaoAnNinh);
+                tuNgayTimKiem = dateFrom;
+                denNgayTimKiem = dateTo;
+                sapXepGiamDan = indexSapXep == 0;
+                dieuKienTimKiem = dieuKien;
 
-                        ListDateTimeTimKiem timkiem1 = new ListDateTimeTimKiem();
-                        timkiem1.dateTimeTo = dateTo;
-                        //ngay dau thang
-                        timkiem1.dateTimeFrom = new DateTime(dateTo.Year, dateTo.Month, 1, 0, 0, 0);
-                        listDateTimeTimKiems.Add(timkiem1);
-                    }
-                    else if (soThangTimKiem > 1)
-                    {
-                        //tim trong thang đầu
-                        ListDateTimeTimKiem timkiem = new ListDateTimeTimKiem();
-                        timkiem.dateTimeFrom = dateFrom;
-                        //ngay dau cua thang sau
-                        DateTime ngayDauThangSau = new DateTime(dateFrom.AddMonths(1).Year, dateFrom.AddMonths(1).Month, 1, 23, 59, 59);
-                        timkiem.dateTimeTo = ngayDauThangSau.AddDays(-1);
-                        listDateTimeTimKiems.Add(timkiem);
-
-                        //các tháng tiếp theo
-                        for (int i = 1; i < soThangTimKiem; i++)
-                        {
-                            ListDateTimeTimKiem timkiemNew = new ListDateTimeTimKiem();
-                            timkiemNew.dateTimeFrom = new DateTime(dateFrom.AddMonths(i).Year, dateFrom.AddMonths(i).Month, 1, 0, 0, 0);
-                            //ngay dau cua thang sau
-                            DateTime ngayDauThangSauNew = new DateTime(timkiemNew.dateTimeFrom.AddMonths(1).Year, timkiemNew.dateTimeFrom.AddMonths(1).Month, 1, 23, 59, 59);
-                            timkiemNew.dateTimeTo = ngayDauThangSauNew.AddDays(-1);
-                            listDateTimeTimKiems.Add(timkiemNew);
-                        }
-                        //add them thang cuoi cung
-                        ListDateTimeTimKiem timkiem1 = new ListDateTimeTimKiem();
-                        timkiem1.dateTimeTo = dateTo;
-                        timkiem1.dateTimeFrom = new DateTime(dateTo.Year, dateTo.Month, 1, 0, 0, 0);
-                        listDateTimeTimKiems.Add(timkiem1);
-                    }
-                    #endregion
-
-                    if (isContinue)
-                    {
-                        hienThiDTGrids = new List<HienThiDTGrid>();
-
-
-                        for (int i = 0; i < listDateTimeTimKiems.Count; i++)
-                        {
-                            string loiCanhBao = TenCanhBao(loaiBaoCaoAnNinh);
-                            string bangEvent = StaticPool.BangSuKienCuaLoai(loaiBaoCaoAnNinh);
-                            var dieuKien = new List<EventCond>(commandDK);
-                            dieuKien.Add(new EventCond("XacNhanXoa", "=", xacNhanXoa));
-                            DataTable dt = AppState.configs.Repo.Reports.Events(bangEvent, listDateTimeTimKiems[i].dateTimeFrom, listDateTimeTimKiems[i].dateTimeTo, dieuKien);
-
-                            if (dt != null && dt.Rows.Count > 0)
-                            {
-                                for (int j = 0; j < dt.Rows.Count; j++)
-                                {
-                                    DataRow dtr = dt.Rows[j];
-                                    HienThiDTGrid hienThiDTGrid = new HienThiDTGrid();
-
-                                    hienThiDTGrid.eventDateTime = Convert.ToDateTime(dtr["EventDateTime"].ToString());
-                                    hienThiDTGrid.tenNhanVien = loiCanhBao;
-                                    hienThiDTGrid.idEvent = Convert.ToInt64(dtr["ID"].ToString());
-                                    hienThiDTGrid.bangEvent = bangEvent;
-
-                                    hienThiDTGrid.tenCam = dtr["ViTri"].ToString();
-                                    hienThiDTGrid.trangThaiKiemDuyet = Convert.ToInt32(dtr["TrangThaiKiemDuyet"].ToString());
-                                    hienThiDTGrid.nguoiKiemDuyet = dtr["NguoiKiemDuyet"].ToString();
-                                    hienThiDTGrid.ghiChuKiemDuyet = dtr["GhiChuKiemDuyet"].ToString();
-
-
-
-
-                                    hienThiDTGrids.Add(hienThiDTGrid);
-                                }
-                            }
-
-                        }
-              
-
-                        if (hienThiDTGrids.Count > 0)
-                        {
-                            if (indexSapXep == 0)
-                                hienThiDTGrids = hienThiDTGrids.OrderByDescending(o => (o.eventDateTime)).ToList();
-                            else
-                                hienThiDTGrids = hienThiDTGrids.OrderBy(o => (o.eventDateTime)).ToList();
-
-                        }
-                    }
-                }
+                tongSoTimThay = AppState.configs.Repo.Reports.CountEventsMatching(bangTimKiem, tuNgayTimKiem, denNgayTimKiem, dieuKien);
+                if (tongSoTimThay > 0)
+                    hienThiDTGrids = TaiDuLieu(0, pageRows);
             }
             catch (Exception ex)
             {
@@ -381,10 +286,50 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports
             }
         }
 
+        /// <summary>Tải các dòng [offset, offset + limit) theo điều kiện lần tìm gần nhất. Chạy ở luồng nền.</summary>
+        private List<HienThiDTGrid> TaiDuLieu(int offset, int? limit)
+        {
+            var ketQua = new List<HienThiDTGrid>();
+            if (dieuKienTimKiem == null) return ketQua;
+
+            DataTable dt = AppState.configs.Repo.Reports.Events(bangTimKiem, tuNgayTimKiem, denNgayTimKiem, dieuKienTimKiem, cotBaoCaoAnNinh, sapXepGiamDan, limit, offset);
+            if (dt == null) return ketQua;
+
+            foreach (DataRow dtr in dt.Rows)
+            {
+                HienThiDTGrid hienThiDTGrid = new HienThiDTGrid();
+
+                hienThiDTGrid.eventDateTime = Convert.ToDateTime(dtr["EventDateTime"]);
+                hienThiDTGrid.tenNhanVien = tenCanhBaoTimKiem;
+                hienThiDTGrid.idEvent = Convert.ToInt64(dtr["ID"]);
+                hienThiDTGrid.bangEvent = bangTimKiem;
+
+                hienThiDTGrid.tenCam = dtr["ViTri"].ToString();
+                hienThiDTGrid.trangThaiKiemDuyet = dtr["TrangThaiKiemDuyet"] == DBNull.Value ? 0 : Convert.ToInt32(dtr["TrangThaiKiemDuyet"]);
+                hienThiDTGrid.nguoiKiemDuyet = dtr["NguoiKiemDuyet"].ToString();
+                hienThiDTGrid.ghiChuKiemDuyet = dtr["GhiChuKiemDuyet"].ToString();
+
+                ketQua.Add(hienThiDTGrid);
+            }
+            return ketQua;
+        }
+
+        /// <summary>Tải trang currentPage ở luồng nền rồi hiển thị.</summary>
+        private async Task TaiTrangHienTai()
+        {
+            int phien = phienTimKiem;
+            int offset = (currentPage - 1) * pageRows;
+            List<HienThiDTGrid> trang = await Task.Run(() => TaiDuLieu(offset, pageRows));
+            if (phien != phienTimKiem || IsDisposed) return;   // đã có lần tìm mới trong lúc tải
+            hienThiDTGrids = trang;
+            viTriDauTrang = offset;
+            rebindGridForPageChange();
+        }
+
         private void timkiemWorker_RunWorkerCompleted(object sender, RunWorkerCompletedEventArgs e)
         {
             picLoading.Visible = false;
-            tongsoBanGhi = hienThiDTGrids.Count;
+            tongsoBanGhi = (int)Math.Min(tongSoTimThay, int.MaxValue);
             if (tongsoBanGhi > 0)
             {
                 toolStripPaging.Enabled = true;
@@ -413,16 +358,12 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports
             try
             {
                 dataGridView.Rows.Clear();
-                //Rebinding the Datagridview with data
-                int datasourcestartIndex = (currentPage - 1) * pageRows;
-                for (int i = datasourcestartIndex; i < datasourcestartIndex + pageRows; i++)
+                // hienThiDTGrids chỉ chứa trang đang xem (phân trang phía server)
+                for (int i = 0; i < hienThiDTGrids.Count; i++)
                 {
-                    if (i >= hienThiDTGrids.Count)
-                        break;
-
                     HienThiDTGrid dtr = hienThiDTGrids[i];
 
-                    string stt = (i + 1).ToString("n0");                      
+                    string stt = (viTriDauTrang + i + 1).ToString("n0");                      
                     DateTime evDateTime = dtr.eventDateTime;
                     string ngay = evDateTime.ToString("dd/MM/yyyy");
                     string gio = evDateTime.ToString("HH:mm:ss");  
@@ -499,11 +440,12 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports
             }
         }
 
-        private void toolStripButton_Click(object sender, EventArgs e)
+        private async void toolStripButton_Click(object sender, EventArgs e)
         {
             try
             {
                 picLoading.Visible = true;
+                toolStripPaging.Enabled = false;   // chặn bấm tiếp trong lúc đang tải trang
 
                 ToolStripButton ToolStripButton = ((ToolStripButton)sender);
 
@@ -524,16 +466,21 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports
                 else if (currentPage > pagesCount)
                     currentPage = pagesCount;
 
-                //Rebind the Datagridview with the data.
-                rebindGridForPageChange();
-
                 //Change the pagiantions buttons according to page number
                 refreshPagination();
 
-                picLoading.Visible = false;
-
+                // tải đúng trang này từ CSDL (luồng nền) rồi hiển thị
+                await TaiTrangHienTai();
             }
-            catch (Exception) { }
+            catch (Exception ex)
+            {
+                Configuration.logger.Error(ex.ToString());
+            }
+            finally
+            {
+                picLoading.Visible = false;
+                toolStripPaging.Enabled = tongsoBanGhi > 0;
+            }
         }
 
         DateTime EventDateTime_current = DateTime.Now;

@@ -121,8 +121,11 @@ namespace STM_KhaiThac_AnNinh.Data.Repository
             return sb.ToString();
         }
 
-        /// <summary>Sự kiện trong khoảng thời gian [from, to], theo thứ tự thời gian. cols = tên cột cũ cần lấy (null = tất cả).</summary>
-        public DataTable Events(string table, DateTime from, DateTime to, IEnumerable<EventCond> conds, string[] cols = null, bool desc = false, int? limit = null)
+        /// <summary>
+        /// Sự kiện trong khoảng thời gian [from, to], theo thứ tự thời gian. cols = tên cột cũ cần lấy (null = tất cả).
+        /// limit/offset để lấy từng trang (phân trang phía server, thứ tự ổn định nhờ sắp thêm theo id).
+        /// </summary>
+        public DataTable Events(string table, DateTime from, DateTime to, IEnumerable<EventCond> conds, string[] cols = null, bool desc = false, int? limit = null, int? offset = null)
         {
             EventTables.Check(table);
             var p = new Dictionary<string, object> { { "from", from }, { "to", to } };
@@ -130,8 +133,18 @@ namespace STM_KhaiThac_AnNinh.Data.Repository
             string select = cols == null ? LegacyColumns.SelectList(table) : string.Join(", ", cols.Select(c => LegacyColumns.Column(table, c) + " as \"" + c + "\""));
             string sql = "select " + select + " from " + EventTables.Source(table) + " where event_time >= @from and event_time <= @to" + EventTables.TypeFilter(table) + where +
                          " order by event_time " + (desc ? "desc" : "asc") + ", id " + (desc ? "desc" : "asc") +
-                         (limit.HasValue ? " limit " + limit.Value : "");
+                         (limit.HasValue ? " limit " + Math.Max(0, limit.Value) : "") +
+                         (offset.HasValue && offset.Value > 0 ? " offset " + offset.Value : "");
             return db.GetTable(sql, p);
+        }
+
+        /// <summary>Số sự kiện khớp điều kiện trong khoảng [from, to] (đi cùng Events(..., limit, offset) để phân trang).</summary>
+        public long CountEventsMatching(string table, DateTime from, DateTime to, IEnumerable<EventCond> conds)
+        {
+            EventTables.Check(table);
+            var p = new Dictionary<string, object> { { "from", from }, { "to", to } };
+            string where = BuildWhere(table, conds, p);
+            return db.Scalar<long>("select count(*) from " + EventTables.Source(table) + " where event_time >= @from and event_time <= @to" + EventTables.TypeFilter(table) + where, p);
         }
 
         /// <summary>Đếm sự kiện theo ngày (và theo trạng thái đối chiếu nếu withMatch, chỉ có ở bảng khuôn mặt). Cột: Ngay, SoLuong, IsDoiChieuThanhCong.</summary>

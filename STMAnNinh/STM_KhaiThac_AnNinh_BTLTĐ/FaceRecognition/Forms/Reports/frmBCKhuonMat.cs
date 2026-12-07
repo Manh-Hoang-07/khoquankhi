@@ -111,6 +111,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports
         {
             try
             {
+                phienTimKiem++;   // trang đang tải dở của lần tìm trước (nếu có) sẽ bị bỏ
                 btnDoiTuong.Enabled = true;
                 chonKhauTrang = cboKhauTrang.SelectedIndex;
                 chonKinh = cboKinh.SelectedIndex;
@@ -235,174 +236,40 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports
         private int pagesCount = 1;
         private int pageRows = 10;
 
+        // Phân trang phía server: lúc tìm chỉ đếm tổng số và tải trang đầu; lật trang thì tải đúng trang đó.
+        // Điều kiện của lần tìm gần nhất được giữ lại cho lật trang và xuất Excel.
+        static readonly string[] cotBaoCaoKhuonMat = { "ID", "EventDateTime", "TenNhanVien", "PhongBan", "MaSoNhanVien", "ChucVu", "MaKhongMoCua", "TenCam", "NamSinh", "BietDanh", "VuViec", "DonViCanCanhBao", "IsMoCua", "TrangThaiKiemDuyet", "GhiChuKiemDuyet", "NguoiKiemDuyet", "FileAnhGoc", "FileAnh", "IPMayXuLy" };
+        List<EventCond> dieuKienTimKiem = null;   // null = chưa tìm hoặc khoảng thời gian không hợp lệ
+        DateTime tuNgayTimKiem, denNgayTimKiem;
+        bool sapXepGiamDan = true;
+        int viTriDauTrang = 0;                     // số thứ tự (từ 0) của dòng đầu trang đang hiển thị
+        long tongSoTimThay = 0;
+        int phienTimKiem = 0;                      // tăng mỗi lần tìm: bỏ kết quả lật trang của lần tìm cũ
+
         private void timkiemWorker_DoWork(object sender, DoWorkEventArgs e)
         {
             try
             {
                 BackgroundWorker worker = sender as BackgroundWorker;
-                if (!worker.CancellationPending)
-                {
-                    List<ListDateTimeTimKiem> listDateTimeTimKiems = new List<ListDateTimeTimKiem>();
-                    bool isContinue = false;
-                    int soThangTimKiem = 0;
+                if (worker.CancellationPending) return;
 
-                    #region Tính số tháng giữa "dateFrom" và "dateTo"
-                    if (dateFrom > dateTo)
-                    {
-                        isContinue = false;
-                    }
-                    else
-                    {
-                        isContinue = true;
-                        DateTime dateFrom1 = new DateTime(dateFrom.Year, dateFrom.Month, 1, 0, 0, 0);
-                        DateTime dateTo1 = new DateTime(dateTo.Year, dateTo.Month, 1, 23, 59, 59);
-                        while (dateTo1 > dateFrom1)
-                        {
-                            dateFrom1 = dateFrom1.AddMonths(1);
-                            if (dateTo1 > dateFrom1)
-                            {
-                                soThangTimKiem++;
-                            }
-                        }
-                    }
-                    #endregion
-                    
-                    #region Tính toán ra các bảng tìm kiếm
-                    if (soThangTimKiem == 0)
-                    {
-                        //Tìm trong cùng 1 tháng
-                        ListDateTimeTimKiem timkiem = new ListDateTimeTimKiem();
-                        timkiem.dateTimeFrom = dateFrom;
-                        timkiem.dateTimeTo = dateTo;
-                        listDateTimeTimKiems.Add(timkiem);
-                    }
-                    else if (soThangTimKiem == 1)
-                    {
-                        // Tìm trong 2 tháng. Tách làm 2 đoạn : 
-                        // đoạn 1 từ ngày đầu tiên tìm kiếm đến ngày cuối của tháng thứ nhất,
-                        // đoạn 2 từ ngày đầu tháng thứ 2 đến ngày cuối tìm kiếm)
+                hienThiDTGrids = new List<HienThiDTGrid>();
+                tongSoTimThay = 0;
+                viTriDauTrang = 0;
+                dieuKienTimKiem = null;
+                if (dateFrom > dateTo || loaiBaoCao != 0) return;
 
-                        ListDateTimeTimKiem timkiem = new ListDateTimeTimKiem();
-                        timkiem.dateTimeFrom = dateFrom;
-                        //Ngày đầu của tháng sau
-                        DateTime ngayDauThangSau = new DateTime(dateFrom.AddMonths(1).Year, dateFrom.AddMonths(1).Month, 1, 23, 59, 59);
-                        timkiem.dateTimeTo = ngayDauThangSau.AddDays(-1); //Ngày cuối của tháng thứ nhất
-                        listDateTimeTimKiems.Add(timkiem);
+                // Dữ liệu sự kiện khuôn mặt: bảng tbl_face_events (partition theo tháng), tìm một lượt cả khoảng thời gian
+                var dieuKien = new List<EventCond>(commandDK);
+                dieuKien.Add(new EventCond("isXoaTam", "=", false));
+                tuNgayTimKiem = dateFrom;
+                denNgayTimKiem = dateTo;
+                sapXepGiamDan = indexSapXep == 0;
+                dieuKienTimKiem = dieuKien;
 
-                        ListDateTimeTimKiem timkiem1 = new ListDateTimeTimKiem();
-                        timkiem1.dateTimeFrom = new DateTime(dateTo.Year, dateTo.Month, 1, 0, 0, 0); //Ngày đầu tháng thứ 2
-                        timkiem1.dateTimeTo = dateTo;
-                      
-                        listDateTimeTimKiems.Add(timkiem1);
-                    }
-                    else if (soThangTimKiem > 1)
-                    {
-                        // Tìm trong 3, 4 .... tháng. Tách làm 3 đoạn
-                        // Đoạn 1 từ ngày đầu tiên tìm kiếm đến ngày cuối của tháng thứ nhất
-                        // Đoạn 2 tìm toàn bộ các tháng ở giữa
-                        // Đoạn 3 tìm từ ngày đầu tháng cuối đến ngày cuối tìm kiếm
-
-                        ListDateTimeTimKiem timkiem = new ListDateTimeTimKiem();
-                        timkiem.dateTimeFrom = dateFrom;
-                        DateTime ngayDauThangSau = new DateTime(dateFrom.AddMonths(1).Year, dateFrom.AddMonths(1).Month, 1, 23, 59, 59); 
-                        timkiem.dateTimeTo = ngayDauThangSau.AddDays(-1); //Ngày cuối của tháng thứ nhất
-                        listDateTimeTimKiems.Add(timkiem);
-
-                        //Các tháng tiếp theo
-                        for (int i = 1; i < soThangTimKiem; i++)
-                        {
-                            ListDateTimeTimKiem timkiemNew = new ListDateTimeTimKiem();
-                            timkiemNew.dateTimeFrom = new DateTime(dateFrom.AddMonths(i).Year, dateFrom.AddMonths(i).Month, 1, 0, 0, 0);
-                            //ngay dau cua thang sau
-                            DateTime ngayDauThangSauNew = new DateTime(timkiemNew.dateTimeFrom.AddMonths(1).Year, timkiemNew.dateTimeFrom.AddMonths(1).Month, 1, 23, 59, 59);
-                            timkiemNew.dateTimeTo = ngayDauThangSauNew.AddDays(-1);
-                            listDateTimeTimKiems.Add(timkiemNew);
-                        }
-
-                        //Các ngày của tháng cuối cùng
-                        ListDateTimeTimKiem timkiem1 = new ListDateTimeTimKiem();
-                        timkiem1.dateTimeFrom = new DateTime(dateTo.Year, dateTo.Month, 1, 0, 0, 0); //Ngày đầu tháng cuối cùng
-                        timkiem1.dateTimeTo = dateTo;
-                        listDateTimeTimKiems.Add(timkiem1);
-                    }
-                    #endregion
-
-                    if (isContinue)
-                    {
-                        hienThiDTGrids = new List<HienThiDTGrid>();
-
-                        #region Thực hiện thêm dữ liệu vào list [hienThiDTGrids]
-                        if (loaiBaoCao == 0) //khuon mat
-                        {
-                            for (int i = 0; i < listDateTimeTimKiems.Count; i++)
-                            {
-                                // Dữ liệu Sự kiện phát hiện khuôn mặt lưu trong SQLserver bảng tblEvent_yyyy_MM
-                                string bangEvent = EventTables.Face;
-                                var dieuKien = new List<EventCond>(commandDK); dieuKien.Add(new EventCond("isXoaTam", "=", false));
-
-                                DataTable dt = AppState.configs.Repo.Reports.Events(bangEvent, listDateTimeTimKiems[i].dateTimeFrom, listDateTimeTimKiems[i].dateTimeTo, dieuKien, new[] { "ID", "EventDateTime", "TenNhanVien", "PhongBan", "MaSoNhanVien", "ChucVu", "MaKhongMoCua", "TenCam", "NamSinh", "BietDanh", "VuViec", "DonViCanCanhBao", "IsMoCua", "TrangThaiKiemDuyet", "GhiChuKiemDuyet", "NguoiKiemDuyet", "FileAnhGoc", "FileAnh", "IPMayXuLy" });
-
-                                if (dt != null && dt.Rows.Count > 0)
-                                {
-                                    for (int j = 0; j < dt.Rows.Count; j++)
-                                    {
-                                        DataRow dtr = dt.Rows[j];
-                                        HienThiDTGrid hienThiDTGrid = new HienThiDTGrid();
-
-                                        hienThiDTGrid.eventDateTime = Convert.ToDateTime(dtr["EventDateTime"].ToString());
-                                        hienThiDTGrid.tenNhanVien = dtr["TenNhanVien"].ToString();
-                                        hienThiDTGrid.idEvent = Convert.ToInt64(dtr["ID"].ToString());
-                                        hienThiDTGrid.bangEvent = bangEvent;
-                                        hienThiDTGrid.phongBan = dtr["PhongBan"].ToString();
-                                        hienThiDTGrid.masoNhanVien = dtr["MaSoNhanVien"].ToString();
-                                        hienThiDTGrid.chucVu = dtr["ChucVu"].ToString();
-                                        hienThiDTGrid.maKhongMoCua = dtr["MaKhongMoCua"].ToString();
-                                        hienThiDTGrid.tenCam = dtr["TenCam"].ToString();
-
-                                        hienThiDTGrid.namSinh = dtr["NamSinh"].ToString();
-                                        hienThiDTGrid.bietDanh = dtr["BietDanh"].ToString();
-                                        hienThiDTGrid.vuViec = dtr["VuViec"].ToString();
-                                        hienThiDTGrid.donViCanCanhBao = dtr["DonViCanCanhBao"].ToString();
-                                        hienThiDTGrid.trangThaiKiemDuyet = Convert.ToInt32(dtr["TrangThaiKiemDuyet"].ToString());
-                                        hienThiDTGrid.ghiChuKiemDuyet = dtr["GhiChuKiemDuyet"].ToString();
-                                        hienThiDTGrid.nguoiKiemDuyet = dtr["NguoiKiemDuyet"].ToString();
-                                        hienThiDTGrid.fileAnhKhuonMat = dtr["FileAnh"].ToString() + ".VeHinhKM.jpg";
-                                        hienThiDTGrid.fileAnhToanCanh = dtr["FileAnhGoc"].ToString() + ".VeHinhKM.jpg";
-                                        hienThiDTGrid.ipMayXuLy = dtr["IPMayXuLy"].ToString();
-
-                                        if (dtr["IsMoCua"].ToString() != "")
-                                        {
-                                            hienThiDTGrid.isMoCua = Convert.ToBoolean(dtr["IsMoCua"].ToString());
-                                        }
-
-
-
-                                        hienThiDTGrids.Add(hienThiDTGrid);
-                                    }
-                                }
-                            }
-                        }
-                        #endregion
-
-                        #region Thực hiện sắp xếp theo thời gian
-                        if (hienThiDTGrids.Count > 0)
-                        {
-                            if (indexSapXep == 0)
-                            {
-                                hienThiDTGrids = hienThiDTGrids.OrderByDescending(o => (o.eventDateTime)).ToList();
-
-                            }
-                            else
-                            {
-                                hienThiDTGrids = hienThiDTGrids.OrderBy(o => (o.eventDateTime)).ToList();
-
-                            }
-                        }
-                        #endregion
-
-                        ////hiển thị lên datagridview
-                    }
-                }
+                tongSoTimThay = AppState.configs.Repo.Reports.CountEventsMatching(EventTables.Face, tuNgayTimKiem, denNgayTimKiem, dieuKien);
+                if (tongSoTimThay > 0)
+                    hienThiDTGrids = TaiDuLieu(0, pageRows);
             }
             catch (Exception ex)
             {
@@ -410,11 +277,68 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports
             }
         }
 
+        /// <summary>Tải các dòng [offset, offset + limit) theo điều kiện lần tìm gần nhất (limit null = tất cả). Chạy ở luồng nền.</summary>
+        private List<HienThiDTGrid> TaiDuLieu(int offset, int? limit)
+        {
+            var ketQua = new List<HienThiDTGrid>();
+            if (dieuKienTimKiem == null) return ketQua;
+
+            string bangEvent = EventTables.Face;
+            DataTable dt = AppState.configs.Repo.Reports.Events(bangEvent, tuNgayTimKiem, denNgayTimKiem, dieuKienTimKiem, cotBaoCaoKhuonMat, sapXepGiamDan, limit, offset);
+            if (dt == null) return ketQua;
+
+            foreach (DataRow dtr in dt.Rows)
+            {
+                HienThiDTGrid hienThiDTGrid = new HienThiDTGrid();
+
+                hienThiDTGrid.eventDateTime = Convert.ToDateTime(dtr["EventDateTime"]);
+                hienThiDTGrid.tenNhanVien = dtr["TenNhanVien"].ToString();
+                hienThiDTGrid.idEvent = Convert.ToInt64(dtr["ID"]);
+                hienThiDTGrid.bangEvent = bangEvent;
+                hienThiDTGrid.phongBan = dtr["PhongBan"].ToString();
+                hienThiDTGrid.masoNhanVien = dtr["MaSoNhanVien"].ToString();
+                hienThiDTGrid.chucVu = dtr["ChucVu"].ToString();
+                hienThiDTGrid.maKhongMoCua = dtr["MaKhongMoCua"].ToString();
+                hienThiDTGrid.tenCam = dtr["TenCam"].ToString();
+
+                hienThiDTGrid.namSinh = dtr["NamSinh"].ToString();
+                hienThiDTGrid.bietDanh = dtr["BietDanh"].ToString();
+                hienThiDTGrid.vuViec = dtr["VuViec"].ToString();
+                hienThiDTGrid.donViCanCanhBao = dtr["DonViCanCanhBao"].ToString();
+                hienThiDTGrid.trangThaiKiemDuyet = dtr["TrangThaiKiemDuyet"] == DBNull.Value ? 0 : Convert.ToInt32(dtr["TrangThaiKiemDuyet"]);
+                hienThiDTGrid.ghiChuKiemDuyet = dtr["GhiChuKiemDuyet"].ToString();
+                hienThiDTGrid.nguoiKiemDuyet = dtr["NguoiKiemDuyet"].ToString();
+                hienThiDTGrid.fileAnhKhuonMat = dtr["FileAnh"].ToString() + ".VeHinhKM.jpg";
+                hienThiDTGrid.fileAnhToanCanh = dtr["FileAnhGoc"].ToString() + ".VeHinhKM.jpg";
+                hienThiDTGrid.ipMayXuLy = dtr["IPMayXuLy"].ToString();
+
+                if (dtr["IsMoCua"].ToString() != "")
+                {
+                    hienThiDTGrid.isMoCua = Convert.ToBoolean(dtr["IsMoCua"]);
+                }
+
+                ketQua.Add(hienThiDTGrid);
+            }
+            return ketQua;
+        }
+
+        /// <summary>Tải trang currentPage ở luồng nền rồi hiển thị.</summary>
+        private async Task TaiTrangHienTai()
+        {
+            int phien = phienTimKiem;
+            int offset = (currentPage - 1) * pageRows;
+            List<HienThiDTGrid> trang = await Task.Run(() => TaiDuLieu(offset, pageRows));
+            if (phien != phienTimKiem || IsDisposed) return;   // đã có lần tìm mới trong lúc tải
+            hienThiDTGrids = trang;
+            viTriDauTrang = offset;
+            rebindGridForPageChange();
+        }
+
 
         private void timkiemWorker_RunWorkerCompleted(object sender, RunWorkerCompletedEventArgs e)
         {
             picLoading.Visible = false;
-            tongsoBanGhi = hienThiDTGrids.Count;
+            tongsoBanGhi = (int)Math.Min(tongSoTimThay, int.MaxValue);
             if (tongsoBanGhi > 0)
             {
                 toolStripPaging.Enabled = true;
@@ -494,16 +418,12 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports
             try
             {
                 dataGridView.Rows.Clear();
-                //Rebinding the Datagridview with data
-                int datasourcestartIndex = (currentPage - 1) * pageRows;
-                for (int i = datasourcestartIndex; i < datasourcestartIndex + pageRows; i++)
+                // hienThiDTGrids chỉ chứa trang đang xem (phân trang phía server)
+                for (int i = 0; i < hienThiDTGrids.Count; i++)
                 {
-                    if (i >= hienThiDTGrids.Count)
-                        break;
-
                     HienThiDTGrid dtr = hienThiDTGrids[i];
 
-                    string stt = (i + 1).ToString("n0");
+                    string stt = (viTriDauTrang + i + 1).ToString("n0");
                     DateTime evDateTime = dtr.eventDateTime;
                     string ngay = evDateTime.ToString("dd/MM/yyyy");
                     string gio = evDateTime.ToString("HH:mm:ss");
@@ -535,11 +455,12 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports
             }
         }
 
-        private void toolStripButton_Click(object sender, EventArgs e)
+        private async void toolStripButton_Click(object sender, EventArgs e)
         {
             try
             {
                 picLoading.Visible = true;
+                toolStripPaging.Enabled = false;   // chặn bấm tiếp trong lúc đang tải trang
 
                 ToolStripButton ToolStripButton = ((ToolStripButton)sender);
 
@@ -560,16 +481,21 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports
                 else if (currentPage > pagesCount)
                     currentPage = pagesCount;
 
-                //Rebind the Datagridview with the data.
-                rebindGridForPageChange();
-
                 //Change the pagiantions buttons according to page number
                 refreshPagination();
 
-                picLoading.Visible = false;
-
+                // tải đúng trang này từ CSDL (luồng nền) rồi hiển thị
+                await TaiTrangHienTai();
             }
-            catch (Exception) { }
+            catch (Exception ex)
+            {
+                Configuration.logger.Error(ex.ToString());
+            }
+            finally
+            {
+                picLoading.Visible = false;
+                toolStripPaging.Enabled = tongsoBanGhi > 0;
+            }
         }
 
         private void dataGridView_CellClick(object sender, DataGridViewCellEventArgs e)
@@ -1226,15 +1152,21 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports
         }
 
         #region Chức năng xuất dữ liệu ra file excel
-        private void btnXuatExcell_Click(object sender, EventArgs e)
+        private async void btnXuatExcell_Click(object sender, EventArgs e)
         {
             frmQuestion frm = new frmQuestion();
-            frm.Message = StaticPool.language != "en-US" ? "Bạn muốn xuất dữ liệu excel cho " : "Do you want to export excel data for " + hienThiDTGrids.Count.ToString() + StaticPool.language != "en-US" ? " bản ghi?" : " events?";
+            frm.Message = (StaticPool.language != "en-US" ? "Bạn muốn xuất dữ liệu excel cho " : "Do you want to export excel data for ") + tongsoBanGhi.ToString("n0") + (StaticPool.language != "en-US" ? " bản ghi?" : " events?");
             if (frm.ShowDialog() == DialogResult.OK)
             {
                 try
                 {
-                    if (hienThiDTGrids.Count > 0)
+                    // lưới chỉ giữ trang đang xem: xuất Excel thì tải toàn bộ kết quả ở luồng nền
+                    picLoading.Visible = true;
+                    List<HienThiDTGrid> tatCa;
+                    try { tatCa = await Task.Run(() => TaiDuLieu(0, null)); }
+                    finally { picLoading.Visible = false; }
+
+                    if (tatCa.Count > 0)
                     {
                         ExcelPackage.LicenseContext = OfficeOpenXml.LicenseContext.NonCommercial;
 
@@ -1243,18 +1175,18 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports
                             //create an instance of the the first sheet in the loaded file
                             ExcelWorksheet worksheet = excelPackage.Workbook.Worksheets[0];
                             worksheet.Cells[1, 1].Value = StaticPool.language != "en-US" ? "Báo cáo số liệu nhận dạng khuôn mặt từ " : "Report facial recognition metrics from " + dateFrom.ToString("dd/MM/yyyy HH:mm:ss") + StaticPool.language != "en-US" ? " đến ": " to " + dateTo.ToString("dd/MM/yyyy HH:mm:ss");
-                            for (int i = 0; i < hienThiDTGrids.Count; i++)
+                            for (int i = 0; i < tatCa.Count; i++)
                             {
                                 worksheet.Cells[3 + i, 1].Value = (i + 1).ToString();
-                                worksheet.Cells[3 + i, 2].Value = hienThiDTGrids[i].eventDateTime.ToString("dd/MM/yyyy");
-                                worksheet.Cells[3 + i, 3].Value = hienThiDTGrids[i].eventDateTime.ToString("HH:mm:ss");
-                                worksheet.Cells[3 + i, 4].Value = hienThiDTGrids[i].tenCam;
-                                worksheet.Cells[3 + i, 5].Value = hienThiDTGrids[i].tenNhanVien;
-                                worksheet.Cells[3 + i, 6].Value = hienThiDTGrids[i].bietDanh;
-                                worksheet.Cells[3 + i, 7].Value = hienThiDTGrids[i].vuViec;
-                                worksheet.Cells[3 + i, 8].Value = hienThiDTGrids[i].ipMayXuLy;
-                                worksheet.Cells[3 + i, 9].Value = hienThiDTGrids[i].fileAnhKhuonMat;
-                                worksheet.Cells[3 + i, 10].Value = hienThiDTGrids[i].fileAnhToanCanh;
+                                worksheet.Cells[3 + i, 2].Value = tatCa[i].eventDateTime.ToString("dd/MM/yyyy");
+                                worksheet.Cells[3 + i, 3].Value = tatCa[i].eventDateTime.ToString("HH:mm:ss");
+                                worksheet.Cells[3 + i, 4].Value = tatCa[i].tenCam;
+                                worksheet.Cells[3 + i, 5].Value = tatCa[i].tenNhanVien;
+                                worksheet.Cells[3 + i, 6].Value = tatCa[i].bietDanh;
+                                worksheet.Cells[3 + i, 7].Value = tatCa[i].vuViec;
+                                worksheet.Cells[3 + i, 8].Value = tatCa[i].ipMayXuLy;
+                                worksheet.Cells[3 + i, 9].Value = tatCa[i].fileAnhKhuonMat;
+                                worksheet.Cells[3 + i, 10].Value = tatCa[i].fileAnhToanCanh;
                             }
 
 
