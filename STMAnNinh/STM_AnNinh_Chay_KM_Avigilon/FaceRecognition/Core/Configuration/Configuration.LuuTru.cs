@@ -1,0 +1,175 @@
+﻿using System;
+using System.Threading;
+using System.Collections.Generic;
+using System.Data;
+using System.Diagnostics;
+using System.Drawing;
+using System.Drawing.Imaging;
+using System.IO;
+using System.Linq;
+using System.Net;
+using System.Reflection;
+using System.Security.Cryptography;
+using System.ServiceProcess;
+using System.Text;
+using System.Text.RegularExpressions;
+using System.Threading.Tasks;
+using System.Windows.Forms;
+using System.Xml;
+using AForge.Vision.Motion;
+using Nest;
+using Newtonsoft.Json;
+using Pg;
+using Serilog;
+using SilverSea.IODevice;
+using SilverSea.Registration;
+using SilverSea.Untilities;
+using SilverSea.Video.Tools;
+using STM_AnNinh.Forms.Main;
+
+namespace STM_AnNinh.Core
+{
+    public partial class Configuration
+    {
+        public bool CheckDungLuongFreeOCung(string tenOCung, ref double freespace)
+        {
+            try
+            {
+                DriveInfo di = new DriveInfo(tenOCung);
+
+                if (di.IsReady)
+                {
+                    freespace = di.TotalFreeSpace / 1024.00 / 1024.00 / 1024.00; //don vi Gb
+                    return true;
+                }
+                else
+                {
+                    return false;
+                }
+            }
+            catch { return false; }
+        }
+        public bool CheckDungLuongFullOCung(string tenOCung, ref double fullspace)
+        {
+            try
+            {
+                DriveInfo di = new DriveInfo(tenOCung);
+
+                if (di.IsReady)
+                {
+                    fullspace = di.TotalSize / 1024.00 / 1024.00 / 1024.00; //don vi Gb
+                    return true;
+                }
+                else
+                {
+                    return false;
+                }
+            }
+            catch { return false; }
+        }
+
+        public void xoaFileTheoDungLuong(bool isHienMessageBox)
+        {
+            try
+            {
+                string imageFolderOriginal = Configuration.imageFolder;
+                //lay tat ca thu muc yyyy_Thang_MM
+                string[] folders = System.IO.Directory.GetDirectories(imageFolderOriginal, "*", System.IO.SearchOption.TopDirectoryOnly);
+                //lay thu muc dau tien
+                if (folders.Length > 0)
+                {
+                    //chỉ lọc lấy thu muc yyyy_Thang_MM
+                    List<string> foldersList = new List<string>();
+                    for (int i = 0; i < folders.Length; i++) //2016_Thang_10
+                    {
+                        if (folders[i] != null && folders[i].Contains("\\") && folders[i].Contains("_Thang_") && folders[i].Substring(folders[i].LastIndexOf("\\") + 1).Length > 11)
+                            foldersList.Add(folders[i]);
+                    }
+                    if (foldersList != null && foldersList.Count > 0)
+                    {
+                        string folderCuNhat = foldersList[0];
+                        string folderCuNhatTen = folderCuNhat.Substring(folderCuNhat.LastIndexOf("\\") + 1);
+                        int nam = Int16.MaxValue;
+                        int thang = Int16.MaxValue;
+                        int.TryParse(folderCuNhatTen.Substring(0, folderCuNhatTen.IndexOf('_')), out nam);
+                        int.TryParse(folderCuNhatTen.Substring(folderCuNhatTen.LastIndexOf('_') + 1), out thang);
+                        if (foldersList.Count > 1)
+                        {
+                            for (int i = 1; i < foldersList.Count; i++)
+                            {
+                                string folderSoSanh = foldersList[i];
+                                string folderSoSanhTen = folderSoSanh.Substring(folderSoSanh.LastIndexOf("\\") + 1);
+
+                                int namSoSanh = Int16.MaxValue;
+                                int thangSoSanh = Int16.MaxValue;
+                                int.TryParse(folderSoSanhTen.Substring(0, folderSoSanhTen.IndexOf('_')), out namSoSanh);
+                                int.TryParse(folderSoSanhTen.Substring(folderSoSanhTen.LastIndexOf('_') + 1), out thangSoSanh);
+                                if (namSoSanh < nam)
+                                {
+                                    folderCuNhat = folderSoSanh;
+                                    nam = namSoSanh;
+                                    thang = thangSoSanh;
+                                }
+                                else if (namSoSanh == nam)
+                                {
+                                    if (thangSoSanh < thang)
+                                    {
+                                        nam = namSoSanh;
+                                        thang = thangSoSanh;
+                                        folderCuNhat = folderSoSanh;
+                                    }
+                                    else if (thangSoSanh == thang)
+                                    {
+                                        //xu ly truong hop 2 thang 2016_Thang_8 va 2016_Thang_08 (se phai chon xoa thang_8 để xóa)
+                                        if (folderCuNhat.Length > folderSoSanh.Length)
+                                        {
+                                            nam = namSoSanh;
+                                            thang = thangSoSanh;
+                                            folderCuNhat = folderSoSanh;
+                                        }
+                                    }
+                                }
+                            }
+                        }
+
+                        if (isHienMessageBox)
+                        {
+                            MessageBox.Show(folderCuNhat);
+                        }
+                        else
+                        {
+                            string[] folderXoas = System.IO.Directory.GetDirectories(folderCuNhat, "*", System.IO.SearchOption.TopDirectoryOnly);
+                            if (folderXoas.Length > 0)
+                            {
+                                int count = folderXoas.Length;
+                                if (folderXoas.Length > 3)
+                                {
+                                    count = 3;
+                                    for (int i = 0; i < count; i++)
+                                    {
+                                        MainForm.recycleController.AddFolder(folderXoas[i]);
+                                        logger.Information("Xoa du lieu tu dong theo dung luong1: " + folderXoas[i]);
+                                    }
+                                }
+                                else //xoa ca thu muc thang
+                                {
+                                    MainForm.recycleController.AddFolder(folderCuNhat);
+                                    logger.Information("Xoa du lieu tu dong theo dung luong2: " + folderCuNhat);
+                                }
+                            }
+                            else //xoa thu muc thang
+                            {
+                                MainForm.recycleController.AddFolder(folderCuNhat);
+                                logger.Information("1_Xoa du lieu tu dong theo dung luong3: " + folderCuNhat);
+                            }
+                        }
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                logger.Error(ex.ToString());
+            }
+        }
+    }
+}

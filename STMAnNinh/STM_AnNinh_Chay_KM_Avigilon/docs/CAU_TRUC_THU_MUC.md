@@ -1,0 +1,103 @@
+# Cấu trúc thư mục và quy ước đặt tên (STM_AnNinh)
+
+Chuẩn này áp dụng cho `FaceRecognition/`. Các project khác (KhaiThac, CanhBao Server/Client) làm theo cùng quy ước.
+
+## 1. Cây thư mục
+
+```
+FaceRecognition/
+├─ Program.cs · app.config · app.manifest · STM_AnNinh.csproj · packages.config
+├─ Properties/            Resources, Settings do Visual Studio sinh
+├─ Resources/             ảnh, icon (Resources/Icons) nhúng vào app
+├─ Sound/                 âm thanh cảnh báo, chép ra thư mục chạy
+│
+├─ Core/                  lõi dùng chung
+│  ├─ Configuration/      class Configuration (partial), mỗi nhóm việc một file
+│  └─ StaticPool · Enums · Win32 · RecycleController
+├─ Cameras/               mọi thứ của MỘT camera: ucCamera (+ AI từng loại), khởi động, relay RTSP, vẽ nhanh
+├─ Data/
+│  ├─ Pg/                 thư viện kết nối PostgreSQL (giống hệt ở mọi app, xem mục 3)
+│  └─ Repository/         Entities + các repository đọc/ghi bảng
+├─ Models/                đối tượng dữ liệu (không có logic giao diện)
+│  ├─ AI/                 yêu cầu / trả lời gửi và nhận từ máy chủ AI, HieuUngAI
+│  ├─ KetQua/             kết quả nhận dạng, bản ghi lưu ElasticSearch
+│  ├─ DoiTuong/           NhanVien, Vehicle, DiemGS, LichMoCua và các Collection
+│  ├─ NguoiDung/          User, NhomUser và các Collection
+│  └─ Mqtt/               đối tượng gửi qua MQTT
+├─ Integration/           giao tiếp với bên ngoài
+│  ├─ Api/ (RESTServer) · Mqtt/ · Notify/
+│  └─ AIServer · NodeJSServer (chạy tiến trình ngoài) · HangGuiNen (hàng đợi gửi sự kiện)
+├─ Controls/              control dùng lại được: panel*, uc* (trừ ucCamera), nút, hộp thoại, PermissionMatrix
+└─ Forms/                 các cửa sổ, mỗi nhóm một thư mục
+   ├─ Main/               MainForm (+ partial) và frmMessage, frmQuestion, frmDelayStartLane
+   ├─ HeThong/            đăng nhập, người dùng, nhóm quyền, đổi mật khẩu, About
+   ├─ CauHinh/            cấu hình hệ thống, camera, từng loại AI
+   ├─ DuLieu/             tra cứu dữ liệu, cảnh báo, điểm giám sát
+   ├─ QuanLyNhanVien/     danh sách, import, thêm ảnh khuôn mặt
+   └─ QuanLyXe/           danh sách, import, chi tiết xe
+```
+
+## 2. Namespace = đường dẫn thư mục
+
+| File nằm ở | Namespace |
+|---|---|
+| `Cameras/` | `STM_AnNinh.Cameras` |
+| `Forms/CauHinh/` | `STM_AnNinh.Forms.CauHinh` |
+| `Models/DoiTuong/` | `STM_AnNinh.Models.DoiTuong` |
+| `Core/` và `Core/Configuration/` | `STM_AnNinh.Core` (thư mục `Configuration` không tạo namespace) |
+| `Integration/Mqtt/` | `STM_AnNinh.Integration.Mqtt` |
+
+Ngoại lệ có chủ đích:
+- `Program.cs` giữ `STM_AnNinh`, `Properties/` giữ `STM_AnNinh.Properties`.
+- `Data/Pg/` giữ nguyên namespace `Pg`, `Pg.Crud`: thư viện này giống hệt ở các app và project test link thẳng vào nó.
+- Các file partial cùng một class phải cùng namespace. `MainForm.*.cs`, `ucCamera.*.cs`, `Configuration.*.cs` theo file chính.
+- Mỗi file chỉ `using` đúng các namespace nó cần. Từ C# 7.3 (.NET Framework 4.8) không có `global using`.
+
+## 3. Đặt tên
+
+- Thư mục cấp 1: tiếng Anh, theo vai trò. Thư mục con và tên file nghiệp vụ: tiếng Việt không dấu (`BienSo`, `KhuonMat`, `NhanVien`).
+- Tiền tố loại: `frm` = Form, `uc` / `panel` = UserControl. Collection đặt `XxxCollection`.
+- Class lớn chia bằng partial: `Lop.ChucNang.cs` (ví dụ `ucCamera.BienSo.cs`, `Configuration.Rbac.cs`), cùng thư mục với file chính. Trong csproj khai báo `<DependentUpon>` để chúng lồng dưới file chính.
+- Một file nên dưới khoảng 500-700 dòng; quá thì tách theo chức năng, không theo số dòng.
+  Hiện còn vượt: `frmDuLieuHeThong` (~1300), `CustomizeControls` (~1200, gồm nhiều control, nên mỗi control một file), `frmDanhSachNguoiCB` (~1170), `ucCamera.cs` (~1130), `frmImageSetting` (~1060), `RESTServer` (~980).
+- Thư mục là namespace nên **không đặt trùng tên kiểu**: trong namespace `STM_AnNinh.*`, tên thư mục `Camera` che mất kiểu `Camera` của SilverSea, `Process` che `System.Diagnostics.Process`, `NhanVien` che class `NhanVien`. Vì vậy dùng `Cameras`, `QuanLyNhanVien`, và để `AIServer` / `NodeJSServer` trực tiếp trong `Integration/`.
+
+## 4. File mới nên đặt ở đâu
+
+| Là gì | Đặt |
+|---|---|
+| Cửa sổ mới | `Forms/<nhóm>/` |
+| Control tự vẽ, panel hiển thị dùng lại | `Controls/` |
+| Xử lý một loại AI của camera | `Cameras/ucCamera.<Loai>.cs` |
+| Class chỉ chứa dữ liệu, không logic UI | `Models/<nhóm>/` |
+| Câu lệnh SQL / đọc ghi bảng | `Data/Repository/` |
+| Gọi hệ thống ngoài (HTTP, MQTT, tiến trình) | `Integration/` |
+| Hàm tiện ích, cấu hình, trạng thái chung | `Core/` |
+
+csproj kiểu cũ (không tự quét file): thêm file mới phải thêm `<Compile Include="...">`; form/control có `.Designer.cs` và `.resx` phải có `<DependentUpon>` trỏ về file chính.
+
+## 5. Hướng phụ thuộc
+
+Mong muốn: `Forms → Cameras / Controls / Integration → Core → Data → Models`. Tầng dưới không được `using` tầng trên.
+
+Hiện trạng (đếm theo các dòng `using`, bỏ file Designer):
+
+| Thư mục | Số file | Đang phụ thuộc |
+|---|---|---|
+| Cameras | 12 | Core, **Forms**, Models, Data |
+| Controls | 14 | Core, **Forms**, Models, Data |
+| Core | 21 | Data, Pg, **Forms**, Models |
+| Integration | 9 | Core, **Forms**, Pg |
+| Models | 21 | **Forms** |
+| Data | 13 | Core, Models |
+| Forms | 58 | Core, Cameras, Controls, Models, Data, Integration |
+
+Các phụ thuộc ngược (in đậm) chỉ có một nguyên nhân: kho cấu hình dùng chung nằm trong `MainForm` (`MainForm.configs`: 263 chỗ ngoài `Forms`, 1033 chỗ tổng cộng; `MainForm.recycleController`: 3 chỗ). Dọn dần: chuyển hai trường static này sang `Core`, rồi bỏ `using STM_AnNinh.Forms.Main` ở các tầng dưới. Chưa làm vì đổi code, không chỉ chuyển chỗ.
+
+## 6. Làm theo ở project khác
+
+1. Chuyển file vào các thư mục theo mục 1 (dùng `git mv` để giữ lịch sử), sửa đường dẫn trong csproj.
+2. Đổi `namespace` theo mục 2, thêm `using` cho đúng chỗ cần. Có thể dựa vào lỗi build để tìm chỗ thiếu.
+3. Kiểm tra tên thư mục không trùng tên kiểu (mục 3).
+4. Form có `.resx`: resource nhúng tên theo `Namespace.Class`. Sau khi build, so danh sách `GetManifestResourceNames()` trước và sau, chỉ được đổi tiền tố namespace.
+5. Project test link file nguồn của app (`Tests/STM.Data.Tests`): sửa đường dẫn link và `GlobalUsings.cs`.

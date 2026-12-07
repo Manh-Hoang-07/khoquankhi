@@ -2,11 +2,10 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using Pg.Crud;
-using STM_AnNinh;
 using Xunit;
 
-// JsonAnhKhuonMat nằm trong Enums.cs của ứng dụng (kéo theo WinForms); test chỉ cần một bản rút gọn để NhanVien biên dịch
-namespace STM_AnNinh
+// JsonAnhKhuonMat nằm trong Models/JsonCauHinh.cs của ứng dụng (kéo theo WinForms); test chỉ cần một bản rút gọn để NhanVien biên dịch
+namespace STM_AnNinh.Models
 {
     public class JsonAnhKhuonMat { public string fileAnh { get; set; } public string ten { get; set; } }
 }
