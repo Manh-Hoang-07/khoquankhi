@@ -5,6 +5,8 @@ using System.Windows.Forms;
 using System.Threading;
 using SilverSea.Registration;
 using SilverSea.Untilities;
+using STM_CanhBao.Core;
+using STM_CanhBao.Forms.Main;
 
 namespace STM_CanhBao
 {
@@ -71,7 +73,7 @@ namespace STM_CanhBao
         {
             Application.EnableVisualStyles();
             CryptorEngine.SetKey("STM - 2011 - 1");   // để đọc được mật khẩu mã hóa trong database.config
-            Configuration cfg = MainForm.configs;
+            Configuration cfg = AppState.configs;
             cfg.LoadDatabaseConfigFile();
             string ketQua;
             if (!cfg.OpenDatabase())

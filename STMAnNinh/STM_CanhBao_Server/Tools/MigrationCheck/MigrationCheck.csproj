@@ -2,9 +2,9 @@
 
   <!--
     Kiểm tra migrate + repository của STM_CanhBao trên một DB THỬ (không chạy trên DB thật).
-    Chuẩn bị DB thử: tạo DB mới, nạp schema nền (Database\01_rbac.sql ... 04_triggers.sql của STM_AnNinh), rồi nạp seed.sql (5 tủ mẫu có dữ liệu cột cũ).
-    Chạy:  dotnet run --project Tools\MigrationCheck -- STM_CanhBao\Migrations "Host=localhost;Port=5432;Database=<db_thu>;Username=postgres;Password=..."
-    Kết quả mong đợi: dòng cuối "TẤT CẢ ĐẠT". Dùng cùng mã nguồn Pg\ và Repository\ của app (biên dịch thẳng, không phải bản sao).
+    Cách chuẩn bị DB thử và lệnh chạy: xem README.md cùng thư mục
+    (XML comment không được chứa hai dấu gạch liền nhau nên không ghi lệnh ở đây).
+    Dùng cùng mã nguồn Data\Pg\ và Data\Repository\ của app (biên dịch thẳng, không phải bản sao).
   -->
   <PropertyGroup>
     <OutputType>Exe</OutputType>
@@ -17,9 +17,9 @@
   <ItemGroup>
     <PackageReference Include="Npgsql" Version="8.0.8" />
     <PackageReference Include="Dapper" Version="2.1.35" />
-    <Compile Include="..\..\STM_CanhBao\Pg\**\*.cs" />
-    <Compile Include="..\..\STM_CanhBao\Repository\Entities.cs" />
-    <Compile Include="..\..\STM_CanhBao\Repository\Repositories.cs" />
+    <Compile Include="..\..\STM_CanhBao\Data\Pg\**\*.cs" />
+    <Compile Include="..\..\STM_CanhBao\Data\Repository\Entities.cs" />
+    <Compile Include="..\..\STM_CanhBao\Data\Repository\Repositories.cs" />
   </ItemGroup>
 
 </Project>

@@ -232,7 +232,7 @@ Vì mọi mã truy vấn chỉ dùng `tbl_events` + điều kiện `event_type`/
 
 | Bước | Việc | Trạng thái |
 |---|---|---|
-| 1 | Script tạo bảng + hàm partition + chuyển dữ liệu | **Xong**: `STM_CanhBao_Server\STM_CanhBao\Migrations\V004__gop_su_kien_tbl_events.sql` (nhúng vào csproj, chạy bằng `--migrate` của Server); `Avigilon\Database\02_tables.sql`, `03_partitions.sql` đã đổi cho cài mới |
+| 1 | Script tạo bảng + hàm partition + chuyển dữ liệu | **Xong**: `STM_CanhBao_Server\STM_CanhBao\Data\Migrations\V004__gop_su_kien_tbl_events.sql` (nhúng vào csproj, chạy bằng `--migrate` của Server); `Avigilon\Database\02_tables.sql`, `03_partitions.sql` đã đổi cho cài mới |
 | 2 | Chuyển dữ liệu cũ | Có trong V004 (id mới, `legacy_id` = id cũ; bảng tạm ánh xạ lại theo `legacy_id`); chạy thử trên PostgreSQL tạm với dữ liệu giả lập 5 loại, nhiều tháng, bảng tạm: số dòng khớp, `extra` đúng, partition đúng tháng |
 | 3 | Avigilon ghi sự kiện | **Xong**: `EventRepository.InsertEvent/InsertTemp(EventTypes.X, cột)` (cột riêng tự vào `extra`); `ucCamera` 4 loại (đám đông, vùng cấm, khói lửa, ngã) đổi sang hàm mới; đánh nhau/vũ khí/camera bị che hiện chưa có nơi ghi trong mã |
 | 4 | Server | Không đụng bảng sự kiện; chỉ thêm V004 (Server tự áp bằng `--migrate`) |

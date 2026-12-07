@@ -1,0 +1,113 @@
+# Cấu trúc thư mục và quy ước đặt tên (STM_CanhBao_Server)
+
+Phần mềm **quản lý trạng thái thiết bị** (tủ kỹ thuật, bộ IO, máy tính giám sát), bản Server. WinForms .NET Framework 4.8, x86, assembly `CMS-AIS_TT_ThietBi.exe`, namespace gốc `STM_CanhBao`. Dùng chung CSDL PostgreSQL với Avigilon, KhaiThac, CanhBao Client và WebAnNinh.
+
+Chuẩn thư mục giống Avigilon (`STM_AnNinh_Chay_KM_Avigilon/docs/CAU_TRUC_THU_MUC.md`), chuẩn hóa ngày 2026-12-07 (giai đoạn 1: chỉ dời file, đổi namespace, không đổi logic).
+
+## 1. Thư mục gốc
+
+```
+STM_CanhBao_Server/
+├─ STM_CanhBao.sln          1 project: STM_CanhBao
+├─ STM_CanhBao/             project chính (STM_CanhBao.csproj)
+├─ References/              DLL ngoài, tham chiếu bằng HintPath (chỉ giữ thứ build thật sự dùng):
+│                           Advantech.* (+ .xml), AnalogClockControl, AutoUpdater.NET, log4net,
+│                           SilverSea.Registration/Untilities (+ en-US/, vi/ bản ngôn ngữ), vnConvert,
+│                           log4netsetting.config (build tự chép ra cạnh exe)
+├─ packages/                gói NuGet đã restore (không đưa vào git)
+├─ Installer/               CaiDat.iss (Inno Setup, đóng gói bin\x86\Release) + mau/ (file cấu hình mẫu)
+├─ Tools/
+│  ├─ MigrationCheck/       kiểm tra migrate + repository trên DB thử (xem README.md trong đó)
+│  └─ CanhBaoSim/           giả lập gửi cảnh báo qua MQTT
+├─ docs/                    tài liệu
+├─ SPM2016_Reactor.nrproj   cấu hình bộ làm rối mã (trỏ vào STM_CanhBao\bin\x86\Release)
+└─ ITS_KeyCung*.UKEnv       chưa rõ công dụng, giữ lại chờ xác nhận
+```
+
+Đã dọn ngày 2026-12-07: bỏ khỏi `Reference/` cũ (đổi tên thành `References/`) 203 file không được build dùng (web ASP.NET cũ `report/`, `Report_`, `Doc`, `Crystall_Report`, ffmpeg, AForge, Emgu, `configFile` mẫu SQL Server cũ, `starting.vshost.*`...). Ở gốc bỏ `.cr/` (CodeRush), `*.smm` (Smart Install Maker cũ, đã thay bằng Inno Setup), ảnh/icon trùng với `STM_CanhBao/Resources/`. Build sau khi dọn cho ra đúng các file như trước. Cần lại thì lấy từ lịch sử git.
+
+Lưu ý: thư mục `bin\x86\Release` trên máy dev còn nhiều file cũ chép tay từ trước (Emgu, SqlServer SMO, ffmpeg, font...), bộ cài đóng gói cả thư mục nên cũng mang theo chúng. Build sạch (xóa `bin` rồi build) chỉ còn đúng các file cần.
+
+## 2. Cây thư mục `STM_CanhBao/`
+
+```
+STM_CanhBao/
+├─ Program.cs · App.config · app.manifest · STM_CanhBao.csproj · packages.config
+├─ Properties/            Resources, Settings do Visual Studio sinh
+├─ Resources/             ảnh, icon nhúng vào app
+│
+├─ Core/                  lõi dùng chung
+│  ├─ Configuration/      class Configuration (sẽ chia partial ở giai đoạn 4)
+│  ├─ AppState.cs         kho cấu hình dùng chung: AppState.configs
+│  └─ Enums (+ DTO MQTT) · StaticPool · Win32 · ExtensionMethod · RowIcons · PrintDGV_Direct* · PrintInfo
+├─ Data/
+│  ├─ Pg/                 thư viện kết nối PostgreSQL (giống các app khác) + Migrator
+│  ├─ Repository/         toàn bộ SQL: Entities, RepoMap, Repositories, RbacRepository, PasswordHasher
+│  └─ Migrations/         script Vnnn__ten.sql nhúng vào exe
+├─ Models/                đối tượng dữ liệu (không có logic giao diện)
+│  ├─ Domain/             TuKyThuatObject (IoModuleObject, AlarmPointObject, CabinetCameraObject, MayTinhObject),
+│  │                      DiemGiamSat và các Collection
+│  └─ Users/              User, UserCollection
+├─ Integration/
+│  ├─ Mqtt/               MqttServer, MqttClient_Subscriber/Publisher
+│  └─ IoModuleHub.cs      đọc trạng thái bộ IO Advantech (chỉ có ở Server)
+├─ Controls/              AnalogClockNew, MayTinhControl, TuKyThuatControl, PermissionMatrix
+└─ Forms/
+   ├─ Main/               MainForm và hộp thoại chung (frmMessage, frmQuestion, frmDelayStartLane)
+   ├─ Admin/              frmLogin, frmUser(s), frmDoiMatKhau, frmAbout
+   ├─ Setup/              frmOption, frmBoIO(Edit), frmTuKyThuat(s), frmMayTinhGiamSat(s)
+   └─ Reports/            frmBaoCaoCanhBao
+```
+
+Mỗi form gồm `.cs` + `.Designer.cs` + `.resx` (nếu có), cùng thư mục.
+
+## 3. Namespace = đường dẫn thư mục
+
+| File nằm ở | Namespace |
+|---|---|
+| `Forms/Setup/` | `STM_CanhBao.Forms.Setup` |
+| `Models/Domain/` | `STM_CanhBao.Models.Domain` |
+| `Data/Repository/` | `STM_CanhBao.Data.Repository` |
+| `Core/` và `Core/Configuration/` | `STM_CanhBao.Core` (thư mục `Configuration` không tạo namespace) |
+| `Integration/Mqtt/` | `STM_CanhBao.Integration.Mqtt` |
+
+Ngoại lệ có chủ đích:
+- `Program.cs` giữ `STM_CanhBao`, `Properties/` là `STM_CanhBao.Properties` (trước đây `STM_CanhBao1.Properties`; `RootNamespace` của csproj cũng đã đổi thành `STM_CanhBao`).
+- `Data/Pg/` giữ namespace `Pg`, `Pg.Crud` (thư viện giống hệt ở các app).
+- Script migration nhúng với `LogicalName` cố định `Migrations.Vnnn__ten.sql`, không phụ thuộc thư mục. Đừng xóa `LogicalName` khi thêm script mới.
+- Mỗi file chỉ `using` đúng các namespace nó cần (C# 7.3 không có `global using`).
+- Trùng tên kiểu với thư viện ngoài, file nào `using` cả hai thì thêm alias:
+  - `Configuration` trùng `Advantech.Adam.Configuration`: `using Configuration = STM_CanhBao.Core.Configuration;` (MayTinhControl, IoModuleHub).
+  - `Win32` trùng `SilverSea.Untilities.Win32`: `using Win32 = STM_CanhBao.Core.Win32;` (frmBaoCaoCanhBao).
+
+## 4. File mới nên đặt ở đâu
+
+| Là gì | Đặt |
+|---|---|
+| Cửa sổ mới | `Forms/<nhóm>/` |
+| Control dùng lại | `Controls/` |
+| Class chỉ chứa dữ liệu | `Models/<nhóm>/` |
+| Câu lệnh SQL / đọc ghi bảng | `Data/Repository/` |
+| Script nâng cấp CSDL | `Data/Migrations/Vnnn__ten.sql` + `<EmbeddedResource>` có `LogicalName` |
+| Gọi hệ thống ngoài (MQTT, bộ IO, HTTP) | `Integration/` |
+| Tiện ích, cấu hình, trạng thái chung | `Core/` |
+
+Phần mới đặt tên tiếng Anh; tên tiếng Việt đang có giữ nguyên. csproj kiểu cũ: thêm file mới phải thêm `<Compile Include="...">`, form/control có `<DependentUpon>`.
+
+## 5. Hướng phụ thuộc
+
+Mong muốn: `Forms → Controls / Integration → Core → Data → Models`.
+
+Kho cấu hình dùng chung là `AppState.configs` (Core), không còn `MainForm.configs`, nên `Controls`, `Integration`, `Models` không phải `using` lên `Forms`.
+
+Còn lại (chủ ý, sẽ xử lý dần):
+- `Core/Configuration` `using` `Integration` và `Integration.Mqtt` (giữ client MQTT, IoModuleHub).
+- `Forms/Admin/frmLogin`, `Forms/Setup/frmBoIO`, `frmMayTinhGiamSats`, `frmTuKyThuats` dùng `frmMessage`/`frmQuestion` ở `Forms.Main` (cùng tầng Forms, hợp lệ).
+- `Models/Domain` (DiemGiamSat) `using` `Core` vì enum `TenLoaiGiamSat` nằm trong `Core/Enums.cs`.
+- `Enums.cs` còn chứa các DTO MQTT (`MQTT_TuKyThuat_Object`...). Giai đoạn sau tách ra `Models/Mqtt/` (DTO) và để enum ở `Models`, khi đó `Models` không còn phụ thuộc `Core`.
+
+## 6. Kiểm tra sau khi đổi cấu trúc
+
+1. Build Release|x86 không lỗi.
+2. So `GetManifestResourceNames()` trước/sau: chỉ được đổi tiền tố namespace, và mỗi `X.resources` phải ứng với một kiểu `X` trong assembly.
+3. `dotnet build Tools/MigrationCheck` không lỗi (tool link thẳng `Data/Pg` và `Data/Repository`).

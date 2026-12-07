@@ -292,7 +292,7 @@ CREATE INDEX ix_tbl_face_events_camera_time ON tbl_face_events (camera_index, ev
 -- Sự kiện cảnh báo AI: GỘP vào tbl_events (xem docs\KE_HOACH_GOP_BANG_SU_KIEN.md).
 -- Thay cho tbl_crowd_events, tbl_restricted_area_events, tbl_fight_events, tbl_fire_smoke_events, tbl_fall_events
 -- và các bảng tạm tbl_temp_*_events (cũ SQL Server: tblEventDamDong_, tblEventVungCam_, tblEventDanhNhau_, tblEventKhoiChay_, tblEventNga_, tblEventTemp*).
--- Giống hệt Migrations\V004 của STM_CanhBao_Server (CREATE ... IF NOT EXISTS nên chạy lại an toàn).
+-- Giống hệt Data\Migrations\V004 của STM_CanhBao_Server (CREATE ... IF NOT EXISTS nên chạy lại an toàn).
 -- ============================================================================================
 
 -- Mã loại sự kiện (không đổi, không tái sử dụng)

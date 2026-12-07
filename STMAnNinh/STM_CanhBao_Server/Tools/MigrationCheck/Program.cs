@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using Pg;
-using STM_CanhBao;
+using STM_CanhBao.Data.Repository;
 
 class T
 {
