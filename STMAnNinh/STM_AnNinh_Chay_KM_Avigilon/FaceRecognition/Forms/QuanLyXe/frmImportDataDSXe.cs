@@ -18,6 +18,7 @@ using System.Runtime.InteropServices;
 using STM_AnNinh.Forms.Main;
 using STM_AnNinh.Models.AI;
 using STM_AnNinh.Models.DoiTuong;
+using STM_AnNinh.Core;
 
 namespace STM_AnNinh.Forms.QuanLyXe
 {
@@ -315,14 +316,14 @@ namespace STM_AnNinh.Forms.QuanLyXe
                                     else
                                     {
                                         Vehicle checkXeDaTonTai = new Vehicle();
-                                        checkXeDaTonTai = MainForm.configs.vehicles.GetVehicleByPlateNumber(bienso);
+                                        checkXeDaTonTai = DungChung.configs.vehicles.GetVehicleByPlateNumber(bienso);
 
                                         if (checkXeDaTonTai != null)
                                         {
                                             // Nếu tồn tại xe thì cập nhật
                                             rowCompleteCount++;
 
-                                            MainForm.configs.EditVehicle(checkXeDaTonTai, 
+                                            DungChung.configs.EditVehicle(checkXeDaTonTai, 
                                                                             bienso,
                                                                             loaixe, 
                                                                             mauxe, 
@@ -395,7 +396,7 @@ namespace STM_AnNinh.Forms.QuanLyXe
                                             xeBienSoDen.Status = status;
                                             xeBienSoDen.Description = description;
 
-                                            MainForm.configs.AddVehicle(xeBienSoDen);
+                                            DungChung.configs.AddVehicle(xeBienSoDen);
 
                                             System.Threading.Thread.Sleep(1);
                                             UISync.Execute(() => row.DefaultCellStyle.BackColor = Color.Green);
@@ -431,7 +432,7 @@ namespace STM_AnNinh.Forms.QuanLyXe
             {
                 fileAnhMoi = "";
                 #region su dung Post
-                string diaChi = "http://" + MainForm.configs.apiFaceIP + ":" + MainForm.configs.apiFacePort.ToString();
+                string diaChi = "http://" + DungChung.configs.apiFaceIP + ":" + DungChung.configs.apiFacePort.ToString();
                 var client = new RestSharp.RestClient(diaChi);
 
                 client.Timeout = 60000;
@@ -487,7 +488,7 @@ namespace STM_AnNinh.Forms.QuanLyXe
 
         private void backgroundWorker1_RunWorkerCompleted(object sender, RunWorkerCompletedEventArgs e)
         {
-            MainForm.configs.LoadNhanviens();
+            DungChung.configs.LoadNhanviens();
 
             labelImportStatus.SafeInvoke(d => d.Text = "ĐÃ NHẬP XONG " + rowCompleteCount + " ĐỐI TƯỢNG");
             MessageBox.Show("ĐÃ NHẬP XONG " + rowCompleteCount + " ĐỐI TƯỢNG", "THÔNG BÁO");

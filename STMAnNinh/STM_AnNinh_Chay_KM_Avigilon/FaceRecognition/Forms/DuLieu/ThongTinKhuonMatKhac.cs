@@ -44,8 +44,8 @@ namespace STM_AnNinh.Forms.DuLieu
                 btnEdit.Enabled = true;
                 lblNgayGio.Text = objectKM.TenCam + " " + objectKM.EventDateTime.ToString("dd/MM/yyyy HH:mm:ss");
 
-                MainForm.configs.LoadAnh(objectKM.PathImageAIObj, picMatDoiTuong0);
-                MainForm.configs.LoadAnh(objectKM.PathImageToanCanh, picAnhDoiTuong);
+                DungChung.configs.LoadAnh(objectKM.PathImageAIObj, picMatDoiTuong0);
+                DungChung.configs.LoadAnh(objectKM.PathImageToanCanh, picAnhDoiTuong);
                 #region Ve Hinh KM len Anh
                 bmpGoc = new Bitmap(picAnhDoiTuong.Image);
                 Image image = picAnhDoiTuong.Image;
@@ -63,7 +63,7 @@ namespace STM_AnNinh.Forms.DuLieu
 
                     if (listRecs.Count > 1)
                     {
-                        DataTable dt2 = MainForm.configs.Try(() => MainForm.configs.Repo.Events.GetFacesInSameFrame(objectKM.IdEvent, MainForm.configs.isTuoiGioiTinh, listRecString), (DataTable)null);
+                        DataTable dt2 = DungChung.configs.Try(() => DungChung.configs.Repo.Events.GetFacesInSameFrame(objectKM.IdEvent, DungChung.configs.isTuoiGioiTinh, listRecString), (DataTable)null);
                         if (dt2 != null && dt2.Rows.Count > 0)
                         {
                             for (int i = 0; i < dt2.Rows.Count; i++)
@@ -191,10 +191,10 @@ namespace STM_AnNinh.Forms.DuLieu
                 if (picAnhDoiTuong.Image != null)
                 {
                     btnBatZoom.Visible = true;
-                    MainForm.configs.SaveImage((Bitmap)picAnhDoiTuong.Image, Application.StartupPath + "/XemAnh/XemAnh.jpg");
+                    DungChung.configs.SaveImage((Bitmap)picAnhDoiTuong.Image, Application.StartupPath + "/XemAnh/XemAnh.jpg");
                 }
 
-                MainForm.configs.isKichHienThongTinBS = false;
+                DungChung.configs.isKichHienThongTinBS = false;
             }
             catch (Exception ex)
             {
@@ -218,7 +218,7 @@ namespace STM_AnNinh.Forms.DuLieu
                 if (saveFileDialog1.ShowDialog() == DialogResult.OK)
                 {
                     string copyAdrress = saveFileDialog1.FileName;
-                    MainForm.configs.SaveImage((Bitmap)picAnhDoiTuong.Image, copyAdrress);
+                    DungChung.configs.SaveImage((Bitmap)picAnhDoiTuong.Image, copyAdrress);
                 }
             }
             catch (Exception ex)
@@ -230,7 +230,7 @@ namespace STM_AnNinh.Forms.DuLieu
         {
             try
             {
-                if (MainForm.configs.currentUser == null)
+                if (DungChung.configs.currentUser == null)
                 {
                     frmMessage frm = new frmMessage();
                     frm.Message = StaticPool.language != "en-US" ? "Bạn chưa đăng nhập" : "You are not logged in yet";
@@ -239,12 +239,12 @@ namespace STM_AnNinh.Forms.DuLieu
                 }
                 else
                 {
-                    if (MainForm.configs.currentUser.Has("employee.create"))
+                    if (DungChung.configs.currentUser.Has("employee.create"))
                     {
                         string tienTo = "NV_";
-                        DateTime now = MainForm.configs.GetDateTimeFromServer();
+                        DateTime now = DungChung.configs.GetDateTimeFromServer();
                         string pathFileAnh = "";
-                        pathFileAnh = MainForm.configs.CreateImageFolder_DKXeThang() + "\\" + tienTo + now.ToString("HH_mm_ss_tttt") + "_KhuonMat.jpg";
+                        pathFileAnh = DungChung.configs.CreateImageFolder_DKXeThang() + "\\" + tienTo + now.ToString("HH_mm_ss_tttt") + "_KhuonMat.jpg";
                         if (File.Exists(objectKM.PathAIDacTinhKM))
                         {
                             File.Copy(objectKM.PathImageToanCanh, pathFileAnh, true);
@@ -256,21 +256,21 @@ namespace STM_AnNinh.Forms.DuLieu
 
                             if (frm.ShowDialog() == DialogResult.OK)
                             {
-                                if (MainForm.configs.AddNhanVien(frm.ThongTinNhanVien))
+                                if (DungChung.configs.AddNhanVien(frm.ThongTinNhanVien))
                                 {
-                                    MainForm.configs.LoadNhanviens();
-                                    if (MainForm.configs.nhanViens.Count >= 10000)
+                                    DungChung.configs.LoadNhanviens();
+                                    if (DungChung.configs.nhanViens.Count >= 10000)
                                     {
                                         frmQuestion frmNew = new frmQuestion();
                                         frmNew.Message = StaticPool.language != "en-US" ? "Do you want to synchronize face data??" : "";
                                         if (frmNew.ShowDialog() == DialogResult.OK)
                                         {
-                                            MainForm.configs.UpdateCapNhapThongTin();
+                                            DungChung.configs.UpdateCapNhapThongTin();
                                             //gui lenh cap nhat du lieu sang FaceVerifyBienBac
                                         }
                                     }
                                     else
-                                        MainForm.configs.UpdateCapNhapThongTin();
+                                        DungChung.configs.UpdateCapNhapThongTin();
                                 }
                             }
                         }
@@ -299,7 +299,7 @@ namespace STM_AnNinh.Forms.DuLieu
         {
             try
             {
-                if (MainForm.configs.currentUser == null)
+                if (DungChung.configs.currentUser == null)
                 {
                     frmMessage frm = new frmMessage();
                     frm.Message = StaticPool.language != "en-US" ? "Bạn chưa đăng nhập" : "You are not logged in yet";
@@ -308,12 +308,12 @@ namespace STM_AnNinh.Forms.DuLieu
                 }
                 else
                 {
-                    if (MainForm.configs.currentUser.Has("employee.update"))
+                    if (DungChung.configs.currentUser.Has("employee.update"))
                     {
                         string tienTo = "NV_";
-                        DateTime now = MainForm.configs.GetDateTimeFromServer();
+                        DateTime now = DungChung.configs.GetDateTimeFromServer();
                         string pathFileAnh = "";
-                        pathFileAnh = MainForm.configs.CreateImageFolder_DKXeThang() + "\\" + tienTo + now.ToString("HH_mm_ss_tttt") + "_KhuonMat.jpg";
+                        pathFileAnh = DungChung.configs.CreateImageFolder_DKXeThang() + "\\" + tienTo + now.ToString("HH_mm_ss_tttt") + "_KhuonMat.jpg";
                         if (File.Exists(objectKM.PathAIDacTinhKM))
                         {
                             File.Copy(objectKM.PathImageToanCanh, pathFileAnh, true);
@@ -399,7 +399,7 @@ namespace STM_AnNinh.Forms.DuLieu
                 if (saveFileDialog1.ShowDialog() == DialogResult.OK)
                 {
                     string copyAdrress = saveFileDialog1.FileName;
-                    MainForm.configs.SaveImage(bmpGoc, copyAdrress);
+                    DungChung.configs.SaveImage(bmpGoc, copyAdrress);
                 }
             }
             catch (Exception ex)
@@ -411,7 +411,7 @@ namespace STM_AnNinh.Forms.DuLieu
         {
             try
             {
-                if (MainForm.configs.currentUser != null)
+                if (DungChung.configs.currentUser != null)
                 {
                     frmXacNhanXuLyCanhBao frm = new frmXacNhanXuLyCanhBao();
                     if (frm.ShowDialog() == DialogResult.OK)
@@ -419,17 +419,17 @@ namespace STM_AnNinh.Forms.DuLieu
                         string bangEvent = "tbl_face_events";
                         Int64 idFaceEvent = objectKM.IdEvent;
                         string lido = StaticPool.language != "en-US" ? "Bỏ qua" : "Skip";
-                        string reviewer = MainForm.configs.currentUser.Name;
+                        string reviewer = DungChung.configs.currentUser.Name;
                         bool isSkip = frm.LyDo == lido;
                         string reviewNote = frm.LyDo;
                         Int64 reviewId = idFaceEvent;
                         string reviewTable = bangEvent;
-                        MainForm.configs.Try(() => { MainForm.configs.Repo.Events.SetReview(reviewTable, reviewId, isSkip ? 2 : 1, reviewer, isSkip ? null : reviewNote); return true; });
+                        DungChung.configs.Try(() => { DungChung.configs.Repo.Events.SetReview(reviewTable, reviewId, isSkip ? 2 : 1, reviewer, isSkip ? null : reviewNote); return true; });
 
-                        MainForm.configs.thongTinObjectKhongHienThi.idEvent = objectKM.IdEvent;
-                        MainForm.configs.thongTinObjectKhongHienThi.bangEvent = bangEvent;
-                        MainForm.configs.thongTinObjectKhongHienThi.canhbaoKMBSAN = 1;
-                        MainForm.configs.thongTinObjectKhongHienThi.loaiCanhBaoChiTiet = "KhuonMat";
+                        DungChung.configs.thongTinObjectKhongHienThi.idEvent = objectKM.IdEvent;
+                        DungChung.configs.thongTinObjectKhongHienThi.bangEvent = bangEvent;
+                        DungChung.configs.thongTinObjectKhongHienThi.canhbaoKMBSAN = 1;
+                        DungChung.configs.thongTinObjectKhongHienThi.loaiCanhBaoChiTiet = "KhuonMat";
                     }
                 }
                 else

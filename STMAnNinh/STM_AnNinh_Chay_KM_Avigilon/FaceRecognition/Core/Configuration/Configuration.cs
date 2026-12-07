@@ -26,14 +26,13 @@ using SilverSea.Registration;
 using SilverSea.Untilities;
 using SilverSea.Video.Tools;
 using STM_AnNinh.Data.Repository;
-using STM_AnNinh.Forms.CauHinh;
-using STM_AnNinh.Forms.Main;
 using STM_AnNinh.Models;
 using STM_AnNinh.Models.AI;
 using STM_AnNinh.Models.DoiTuong;
 using STM_AnNinh.Models.KetQua;
 using STM_AnNinh.Models.Mqtt;
 using STM_AnNinh.Models.NguoiDung;
+using STM_AnNinh.Forms.Main;
 
 namespace STM_AnNinh.Core
 {

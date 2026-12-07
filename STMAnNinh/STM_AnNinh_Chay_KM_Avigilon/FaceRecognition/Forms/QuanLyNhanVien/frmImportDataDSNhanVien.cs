@@ -414,8 +414,8 @@ namespace STM_AnNinh.Forms.QuanLyNhanVien
                                             AnhThe_phu = Properties.Resources.oemlogo;
 
                                         #region lưu đường dẫn và file ảnh về máy chủ
-                                        string pathFileAnh = MainForm.configs.CreateImageFolder_DKXeThang() + "\\DKHL_" + stt.ToString() + "_" + MainForm.configs.ServerTimeNow.ToString("HH_mm_ss_tttt") + "_KhuonMat.jpg";
-                                        string pathFileAnh_phu = MainForm.configs.CreateImageFolder_DKXeThang() + "\\DKHL_" + stt.ToString() + "_" + MainForm.configs.ServerTimeNow.ToString("HH_mm_ss_tttt") + "_phu_KhuonMat.jpg";
+                                        string pathFileAnh = DungChung.configs.CreateImageFolder_DKXeThang() + "\\DKHL_" + stt.ToString() + "_" + DungChung.configs.ServerTimeNow.ToString("HH_mm_ss_tttt") + "_KhuonMat.jpg";
+                                        string pathFileAnh_phu = DungChung.configs.CreateImageFolder_DKXeThang() + "\\DKHL_" + stt.ToString() + "_" + DungChung.configs.ServerTimeNow.ToString("HH_mm_ss_tttt") + "_phu_KhuonMat.jpg";
 
                                         string fileAnhMoi = "";
 
@@ -464,7 +464,7 @@ namespace STM_AnNinh.Forms.QuanLyNhanVien
                                         {
                                             rowCompleteCount++;
 
-                                            MainForm.configs.AddNhanVien(nhanVien);
+                                            DungChung.configs.AddNhanVien(nhanVien);
                                             System.Threading.Thread.Sleep(1);
                                             UISync.Execute(() => row.DefaultCellStyle.BackColor = Color.Green);
                                         }
@@ -503,7 +503,7 @@ namespace STM_AnNinh.Forms.QuanLyNhanVien
             {
                 fileAnhMoi = "";
                 #region su dung Post
-                string diaChi = "http://" + MainForm.configs.apiFaceIP + ":" + MainForm.configs.apiFacePort.ToString();
+                string diaChi = "http://" + DungChung.configs.apiFaceIP + ":" + DungChung.configs.apiFacePort.ToString();
                 var client = new RestSharp.RestClient(diaChi);
 
                 client.Timeout = 60000;
@@ -559,7 +559,7 @@ namespace STM_AnNinh.Forms.QuanLyNhanVien
 
         private void backgroundWorker1_RunWorkerCompleted(object sender, RunWorkerCompletedEventArgs e)
         {
-            MainForm.configs.LoadNhanviens();
+            DungChung.configs.LoadNhanviens();
 
             labelImportStatus.SafeInvoke(d => d.Text = StaticPool.language != "en-US" ? "ĐÃ NHẬP XONG " + rowCompleteCount + " ĐỐI TƯỢNG" : rowCompleteCount + " SUBJECTS HAVE IMPORTED");
             MessageBox.Show(StaticPool.language != "en-US" ? "ĐÃ NHẬP XONG " + rowCompleteCount + " ĐỐI TƯỢNG" : rowCompleteCount + " SUBJECTS HAVE IMPORTED", StaticPool.Information);

@@ -26,7 +26,6 @@ using SilverSea.Registration;
 using SilverSea.Untilities;
 using SilverSea.Video.Tools;
 using STM_AnNinh.Data.Repository;
-using STM_AnNinh.Forms.Main;
 using STM_AnNinh.Models;
 using STM_AnNinh.Models.AI;
 using STM_AnNinh.Models.DoiTuong;
@@ -144,7 +143,7 @@ namespace STM_AnNinh.Core
                     nhanViens.Add(nhanVien);      
 
                     string mota = "Thêm mới thông tin nhân viên, họ tên " + nhanVien.HoTen + ", điện thoại: " + nhanVien.DienThoai + ", phòng ban: " + nhanVien.PhongBan;
-                    MainForm.configs.GhiLog(mota);
+                    DungChung.configs.GhiLog(mota);
 
                     //luu vao ElasticSearch
                     if (nhanVien.ThongTinKhuonMat != null && nhanVien.ThongTinKhuonMat.Count > 0)
@@ -308,7 +307,7 @@ namespace STM_AnNinh.Core
                 {
                     //Log
                     string mota = "Sửa thông tin nhóm, họ tên " + nhanVien_Moi.HoTen;
-                    MainForm.configs.GhiLog(mota);
+                    DungChung.configs.GhiLog(mota);
                     return true;
                 }
 
@@ -331,7 +330,7 @@ namespace STM_AnNinh.Core
                 {
                     //Log
                     string mota = "Sửa thông tin nhân viên, họ tên " + nhanVien_Moi.HoTen;
-                    MainForm.configs.GhiLog(mota);
+                    DungChung.configs.GhiLog(mota);
                     //luu vao ElasticSearch
                     if (nhanVien_Moi.ThongTinKhuonMat != null && nhanVien_Moi.ThongTinKhuonMat.Count > 0)
                     {
@@ -368,7 +367,7 @@ namespace STM_AnNinh.Core
                 nhanViens.Remove(nhanVien);
 
                 string mota = "Xoá thông tin nhân viên, họ tên " + nhanVien.HoTen;
-                MainForm.configs.GhiLog(mota);
+                DungChung.configs.GhiLog(mota);
 
                 XoaFaceDangKyElastic(nhanVien.ID.ToString());
 

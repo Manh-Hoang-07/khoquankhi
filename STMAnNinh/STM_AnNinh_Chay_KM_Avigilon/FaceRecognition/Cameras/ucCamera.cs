@@ -29,12 +29,11 @@ using SilverSea.Video.Tools;
 using static System.Windows.Forms.VisualStyles.VisualStyleElement.StartPanel;
 using Rectangle = System.Drawing.Rectangle;
 using STM_AnNinh.Core;
-using STM_AnNinh.Forms.CauHinh;
-using STM_AnNinh.Forms.Main;
 using STM_AnNinh.Models;
 using STM_AnNinh.Models.AI;
 using STM_AnNinh.Models.DoiTuong;
 using STM_AnNinh.Models.KetQua;
+using STM_AnNinh.Forms.CauHinh;
 
 namespace STM_AnNinh.Cameras
 {
@@ -179,24 +178,24 @@ namespace STM_AnNinh.Cameras
                     selected_ai = get_selected_ai_description(hieuUngAIs);
                     labelCameraName.Text = "CAM" + (indexCamera + 1) + " [" + selected_ai + "]";
                     if (hieuUngAIs.isNDKhuonMat)
-                        MainForm.configs.isCoKM = true;
+                        DungChung.configs.isCoKM = true;
                     if (hieuUngAIs.isNDBienSo)
-                        MainForm.configs.isCoBS = true;
+                        DungChung.configs.isCoBS = true;
 
                     // hiển thị vùng cấm
                     if (hieuUngAIs.isVungCam && StaticPool.isCoVungCam)
                     {
-                        MainForm.configs.isCoDD = true;
+                        DungChung.configs.isCoDD = true;
                         currentCamera.MotionPolygonPoints = hieuUngAIs.polyVungCam;
                     }
                     else if (hieuUngAIs.isChay && StaticPool.isCoKhoiChay)
                     {
-                        ///MainForm.configs.isCoDD = true;
+                        ///DungChung.configs.isCoDD = true;
                         currentCamera.MotionPolygonPoints = hieuUngAIs.polyVungChay;
                     }
                     else if (hieuUngAIs.isRoiDi && StaticPool.isCoNguoiRoiViTri)
                     {
-                        ///MainForm.configs.isCoDD = true;
+                        ///DungChung.configs.isCoDD = true;
                         currentCamera.MotionPolygonPoints = hieuUngAIs.polyRoiDi;
                     }
                     else
@@ -214,7 +213,7 @@ namespace STM_AnNinh.Cameras
 
                     // lay cac thong tin ve diem giam sat
                     // camera chưa gán điểm giám sát -> GetDiemGiamSatByTenDiemGS trả null, các chỗ dùng currentDiemGS.* sẽ lỗi và bị nuốt (không hiện cảnh báo)
-                    currentDiemGS = MainForm.configs.diemGSs.GetDiemGiamSatByTenDiemGS(tenCameras) ?? new DiemGS();
+                    currentDiemGS = DungChung.configs.diemGSs.GetDiemGiamSatByTenDiemGS(tenCameras) ?? new DiemGS();
 
                     {
                         KhoiDongCamera.Chay(currentCamera);
@@ -487,13 +486,13 @@ namespace STM_AnNinh.Cameras
                 laneAnalyzeTimer1.Tick += new EventHandler(laneAnalyzeTimer1_Tick);
                 laneAnalyzeTimer1.Start();
                 GC.KeepAlive(laneAnalyzeTimer1);
-                MainForm.configs.LogInfo("Start Lane Analyze - " + currentCamera.Name);
+                DungChung.configs.LogInfo("Start Lane Analyze - " + currentCamera.Name);
             }
             else if(currentCamera.CaptureMode == 2)
             {
                 autoCaptureTimer.Tick -= new EventHandler(autoCaptureTimer_Tick);
                 autoCaptureTimer.Stop();
-                autoCaptureTimer.Interval = MainForm.configs.timerNDKM;
+                autoCaptureTimer.Interval = DungChung.configs.timerNDKM;
                 autoCaptureTimer.Tick += new EventHandler(autoCaptureTimer_Tick);
                 autoCaptureTimer.Start();
                 GC.KeepAlive(autoCaptureTimer);
@@ -561,7 +560,7 @@ namespace STM_AnNinh.Cameras
                     }
 
                     isSettingMotionZone1 = false;
-                    MainForm.configs.LogInfo("Stop Lane Analyze - " + currentCamera.Name);
+                    DungChung.configs.LogInfo("Stop Lane Analyze - " + currentCamera.Name);
                 }
             }
             catch (Exception ex)
@@ -624,7 +623,7 @@ namespace STM_AnNinh.Cameras
                     {
                         long detectionTime = 0;
                         string motionLevelString = "";
-                        if (MainForm.configs.ProcessMotionDetection(
+                        if (DungChung.configs.ProcessMotionDetection(
                             currentCamera,
                             ref detector1,
                             ref isSettingMotionZone1,
@@ -663,7 +662,7 @@ namespace STM_AnNinh.Cameras
                 }
                 catch (Exception ex)
                 {
-                    MainForm.configs.LogError(ex);
+                    DungChung.configs.LogError(ex);
                 }
                 finally
                 {
@@ -718,7 +717,7 @@ namespace STM_AnNinh.Cameras
 
                         if (currentCamera.FPS >= 1)
                         {
-                            if (currentCamera.GPS != "" && !MainForm.configs.isKichHienThongTinBS && !MainForm.configs.isTamDungXuLyDoMoDSKhuonMatCanhBao)
+                            if (currentCamera.GPS != "" && !DungChung.configs.isKichHienThongTinBS && !DungChung.configs.isTamDungXuLyDoMoDSKhuonMatCanhBao)
                             {
                                 #region Kiểm tra xem camera đang được chọn sử dụng AI nào và check thời gian chụp gần nhất
                                 bool isCoChupAnhKM = false;
@@ -825,7 +824,7 @@ namespace STM_AnNinh.Cameras
                                 if (isCoChupAnhKM || isCoChupAnhDD || isCoChupAnhKC || isCoChupAnhBS || isCoChupAnhVungCam || isCoChupAnhDanhNhau || isCoChupAnhNga || isCoChupAnhRoiDi)
                                 {
                                     // create image folder
-                                    string imageFolder = MainForm.configs.CreateImageFolder("Cam" + currentCamera.ID);
+                                    string imageFolder = DungChung.configs.CreateImageFolder("Cam" + currentCamera.ID);
                                     string anhGoc = imageFolder + "\\" + ngayGio.ToString("HHmmss_fff") + "_Cam" + currentCamera.ID.ToString() + "_View100ID_" + currentCamera.Chanel.ToString() + "_" + hieuUngAIs.maSoDiemGS.ToString() + "_" + hieuUngAIs.maSoHuongGS.ToString() + "BBAI.jpg";
                                     if (System.Windows.Forms.Application.ProductName.ToUpper().Contains("KM"))
                                     {
@@ -846,7 +845,7 @@ namespace STM_AnNinh.Cameras
                                         if (hieuUngAIs.indexCamToanCanh >= 0)
                                         {
                                             anhTC = anhGoc + "TC.jpg";
-                                            bool checkLuuAnhTC = LuuKhungHinh(MainForm.configs.cameras[hieuUngAIs.indexCamToanCanh], anhTC);
+                                            bool checkLuuAnhTC = LuuKhungHinh(DungChung.configs.cameras[hieuUngAIs.indexCamToanCanh], anhTC);
                                             if (checkLuuAnhTC)
                                             {
                                                 fileChoXoa.fileanhTC = anhTC;
@@ -969,7 +968,7 @@ namespace STM_AnNinh.Cameras
                                         // Ở chế độ test, sẽ không xóa ảnh file ảnh chụp sẽ được lưu lại
                                         // isTestKhongXoaAnh = false  ===> nghĩa là có thêm ảnh vào hàng đợi để xóa
                                         // isTestKhongXoaAnh =  true  ===> nghĩa là ko thêm ảnh vào để xóa
-                                        if (!MainForm.configs.isTestKhongXoaAnh)
+                                        if (!DungChung.configs.isTestKhongXoaAnh)
                                         {
                                             if (listFileChoXoas.Count > 1000)
                                             {
@@ -990,13 +989,13 @@ namespace STM_AnNinh.Cameras
                         }
 
                         st.Stop();
-                        if(MainForm.configs.thoigianStartPhanMem.AddMinutes(2) < DateTime.Now && MainForm.configs.gioiHanTongThoiGianNhanDang > 2000 && st.ElapsedMilliseconds > MainForm.configs.gioiHanTongThoiGianNhanDang)
+                        if(DungChung.configs.thoigianStartPhanMem.AddMinutes(2) < DateTime.Now && DungChung.configs.gioiHanTongThoiGianNhanDang > 2000 && st.ElapsedMilliseconds > DungChung.configs.gioiHanTongThoiGianNhanDang)
                         {
                             ////LogInfo_Debug("CAM: " + currentCamera.ID + "-" + currentCamera.Name + " ===> end processing, total time: " + st.ElapsedMilliseconds.ToString() + " ms");
                             ////StaticPool.prepareToRestartOrShutdown = true;
                             ////StaticPool.isRestartAppByError = true;
-                            Configuration.logger.Information("Khởi động lại camera vì lỗi tổng thời gian nhận dạng " + st.ElapsedMilliseconds.ToString() + "/" + MainForm.configs.gioiHanTongThoiGianNhanDang);
-                            MainForm.configs.thoigianTamHoanXuLy = DateTime.Now.AddSeconds(10);
+                            Configuration.logger.Information("Khởi động lại camera vì lỗi tổng thời gian nhận dạng " + st.ElapsedMilliseconds.ToString() + "/" + DungChung.configs.gioiHanTongThoiGianNhanDang);
+                            DungChung.configs.thoigianTamHoanXuLy = DateTime.Now.AddSeconds(10);
                         }
                         else
                             LogInfo_Debug("CAM: " + currentCamera.ID + "-" + currentCamera.Name + " ===> end processing, total time: " + st.ElapsedMilliseconds.ToString() + " ms");
@@ -1012,7 +1011,7 @@ namespace STM_AnNinh.Cameras
 
         private void btnImageSetting_Click(object sender, EventArgs e)
         {
-            if (MainForm.configs.currentUser != null)
+            if (DungChung.configs.currentUser != null)
             {
                 if (currentCamera != null)
                 {
@@ -1033,12 +1032,12 @@ namespace STM_AnNinh.Cameras
 
                         if (hieuUngAIs.isVungCam && StaticPool.isCoVungCam)
                         {
-                            MainForm.configs.isCoDD = true;
+                            DungChung.configs.isCoDD = true;
                             currentCamera.MotionPolygonPoints = hieuUngAIs.polyVungCam;
                         }
                         else if (hieuUngAIs.isChay && StaticPool.isCoKhoiChay)
                         {
-                            ///MainForm.configs.isCoDD = true;
+                            ///DungChung.configs.isCoDD = true;
                             currentCamera.MotionPolygonPoints = hieuUngAIs.polyVungChay;
                         }
                         else

@@ -4,6 +4,7 @@ using System.Drawing;
 using System.Windows.Forms;
 using STM_AnNinh.Forms.Main;
 using STM_AnNinh.Models.DoiTuong;
+using STM_AnNinh.Core;
 
 namespace STM_AnNinh.Forms.DuLieu
 {
@@ -40,7 +41,7 @@ namespace STM_AnNinh.Forms.DuLieu
             txtDonViKhaiThac.Text = diemGiamSat.DonViKhaiThac.ToString();
             txtIPDiemGS.Text = diemGiamSat.IPDiemGiamSat.ToString();
             txtIPMayVMS.Text = diemGiamSat.IPMayVMS.ToString();
-            txtIPMayXuLy.Text = MainForm.configs.ipMayTinh;
+            txtIPMayXuLy.Text = DungChung.configs.ipMayTinh;
 
             if (diemGiamSat.AnhBanDo != null)
             {
@@ -99,7 +100,7 @@ namespace STM_AnNinh.Forms.DuLieu
             this.DiemGiamSat.DonViKhaiThac = txtDonViKhaiThac.Text.Trim();
             this.DiemGiamSat.IPDiemGiamSat = txtIPDiemGS.Text.Trim();
             this.DiemGiamSat.IPMayVMS = txtIPMayVMS.Text.Trim();
-            this.DiemGiamSat.IPMayXuLy = MainForm.configs.ipMayTinh;
+            this.DiemGiamSat.IPMayXuLy = DungChung.configs.ipMayTinh;
             if (picAnhBanDo.Image != null)
             {
                 this.DiemGiamSat.AnhBanDo = picAnhBanDo.Image;

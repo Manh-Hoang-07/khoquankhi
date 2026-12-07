@@ -42,13 +42,13 @@ namespace STM_AnNinh.Forms.Main
         {
             try
             {
-                if (configs.ioDevices[index].Enable)
+                if (DungChung.configs.ioDevices[index].Enable)
                 {
-                    configs.ioDevices[index].NewStateEvent += ioDevice_NewStateEvent;
-                    configs.ioDevices[index].Start();
+                    DungChung.configs.ioDevices[index].NewStateEvent += ioDevice_NewStateEvent;
+                    DungChung.configs.ioDevices[index].Start();
 
-                    configs.ioDevices[index].SetOutputState(0, 0);
-                    configs.ioDevices[index].SetOutputState(1, 0);
+                    DungChung.configs.ioDevices[index].SetOutputState(0, 0);
+                    DungChung.configs.ioDevices[index].SetOutputState(1, 0);
                 }
             }
             catch (Exception ex)
@@ -88,11 +88,11 @@ namespace STM_AnNinh.Forms.Main
         {
             try
             {
-                if (configs.isKhoaAdamKhiKhongCoSuKien)
+                if (DungChung.configs.isKhoaAdamKhiKhongCoSuKien)
                 {
                     for (int i = 0; i < 10; i++)
                     {
-                        if (configs.ioDevices[i].Enable)
+                        if (DungChung.configs.ioDevices[i].Enable)
                         {
                         }
                     }
@@ -109,12 +109,12 @@ namespace STM_AnNinh.Forms.Main
         {
             try
             {
-                configs.ioDevices[index].SetOutputState(0, 0);
-                configs.ioDevices[index].SetOutputState(1, 0);
+                DungChung.configs.ioDevices[index].SetOutputState(0, 0);
+                DungChung.configs.ioDevices[index].SetOutputState(1, 0);
 
-                configs.ioDevices[index].SignalToStop();
-                configs.ioDevices[index].NewStateEvent -= ioDevice_NewStateEvent;
-                configs.ioDevices[index].Stop();
+                DungChung.configs.ioDevices[index].SignalToStop();
+                DungChung.configs.ioDevices[index].NewStateEvent -= ioDevice_NewStateEvent;
+                DungChung.configs.ioDevices[index].Stop();
             }
             catch (Exception ex)
             {

@@ -6,7 +6,7 @@ using System.Linq;
 using System.Runtime.InteropServices;
 using System.Text;
 using System.Threading.Tasks;
-using STM_AnNinh.Forms.Main;
+using STM_AnNinh.Core;
 
 namespace STM_AnNinh.Integration
 {
@@ -62,7 +62,7 @@ namespace STM_AnNinh.Integration
             }
             catch (Exception objException)
             {
-                MainForm.configs.LogError(objException);
+                DungChung.configs.LogError(objException);
             }
         }
 
@@ -89,7 +89,7 @@ namespace STM_AnNinh.Integration
             }
             catch (Exception objException)
             {
-                MainForm.configs.LogError(objException);
+                DungChung.configs.LogError(objException);
             }
 
             // kill process
@@ -121,7 +121,7 @@ namespace STM_AnNinh.Integration
             }
             catch (Exception ex)
             {
-                MainForm.configs.LogError(ex);
+                DungChung.configs.LogError(ex);
             }
 
             return ret;
@@ -144,7 +144,7 @@ namespace STM_AnNinh.Integration
             }
             catch (Exception ex)
             {
-                MainForm.configs.LogError(ex);
+                DungChung.configs.LogError(ex);
             }
         }
         #endregion

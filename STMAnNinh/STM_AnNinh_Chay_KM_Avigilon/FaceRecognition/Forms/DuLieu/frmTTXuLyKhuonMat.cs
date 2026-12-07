@@ -29,7 +29,7 @@ namespace STM_AnNinh.Forms.DuLieu
 
         private void ThongTinDoiTuong_Load(object sender, EventArgs e)
         {
-            lblTieuDe.Text = "CAMERA: " + MainForm.configs.cameras[indexCamera].TextOverlay;
+            lblTieuDe.Text = "CAMERA: " + DungChung.configs.cameras[indexCamera].TextOverlay;
 
             //lay du lieu ảnh hiện tại
 
@@ -40,7 +40,7 @@ namespace STM_AnNinh.Forms.DuLieu
         {
             try
             {
-                DataTable table = MainForm.configs.Try(() => MainForm.configs.Repo.Events.GetLatestFaceWithDetail(indexCamera), (DataTable)null);
+                DataTable table = DungChung.configs.Try(() => DungChung.configs.Repo.Events.GetLatestFaceWithDetail(indexCamera), (DataTable)null);
 
                 if (table != null)
                 {

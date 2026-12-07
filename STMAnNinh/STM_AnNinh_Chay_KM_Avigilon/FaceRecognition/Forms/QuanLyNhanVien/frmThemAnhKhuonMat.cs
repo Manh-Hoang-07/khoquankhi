@@ -62,9 +62,9 @@ namespace STM_AnNinh.Forms.QuanLyNhanVien
                 {
                     if (jsonAnhKhuonMat.fileAnh != "")
                     {
-                        MainForm.configs.LoadAnh(jsonAnhKhuonMat.fileAnh, picFileAnh);
-                        MainForm.configs.LoadAnh(jsonAnhKhuonMat.fileAnh + "KM.jpg", picAnhKM);
-                        MainForm.configs.layDacDiem(jsonAnhKhuonMat.fileAnh + "DacDiemAI", ref dacDiemKM);
+                        DungChung.configs.LoadAnh(jsonAnhKhuonMat.fileAnh, picFileAnh);
+                        DungChung.configs.LoadAnh(jsonAnhKhuonMat.fileAnh + "KM.jpg", picAnhKM);
+                        DungChung.configs.layDacDiem(jsonAnhKhuonMat.fileAnh + "DacDiemAI", ref dacDiemKM);
                     }
                     chkDatLamAnhChinh.Checked = jsonAnhKhuonMat.anhChinh;
                 }
@@ -121,12 +121,12 @@ namespace STM_AnNinh.Forms.QuanLyNhanVien
                             DateTime ngayGio = DateTime.Now;
                             //// create image folder
                             //// get vehicle & owner image
-                            fileAnh = MainForm.configs.CreateImageFolder_DKXeThang() + "\\" + tienTo + ngayGio.ToString("HH_mm_ss_tttt") + "_KhuonMat.jpg";
+                            fileAnh = DungChung.configs.CreateImageFolder_DKXeThang() + "\\" + tienTo + ngayGio.ToString("HH_mm_ss_tttt") + "_KhuonMat.jpg";
 
                             bmp.Save(fileAnh, ImageFormat.Jpeg);
                             string base64String = Convert.ToBase64String(SilverSea.Untilities.ByteUntils.GetByteArray(bmp));
                             #region su dung Post
-                            string diaChi = "http://" + MainForm.configs.apiFaceIP + ":" + MainForm.configs.apiFacePort.ToString();                         
+                            string diaChi = "http://" + DungChung.configs.apiFaceIP + ":" + DungChung.configs.apiFacePort.ToString();                         
 
                             var client = new RestSharp.RestClient(diaChi);
 
@@ -159,9 +159,9 @@ namespace STM_AnNinh.Forms.QuanLyNhanVien
                                     {
                                         string fileanhxuly = ob[i].face_img_path;
                                         //tai file anh + dacdiem
-                                        var taiAnhVaLuu_ = MainForm.configs.DownloadFileAsync(fileanhxuly, Configuration.IPMayChu);
-                                        var taiAnhVaLuu_km = MainForm.configs.DownloadFileAsync(fileanhxuly + "KM.jpg", Configuration.IPMayChu);
-                                        var taiAnhVaLuu_dacdiem = MainForm.configs.DownloadFileAsync(fileanhxuly + "DacDiemAI", Configuration.IPMayChu);
+                                        var taiAnhVaLuu_ = DungChung.configs.DownloadFileAsync(fileanhxuly, Configuration.IPMayChu);
+                                        var taiAnhVaLuu_km = DungChung.configs.DownloadFileAsync(fileanhxuly + "KM.jpg", Configuration.IPMayChu);
+                                        var taiAnhVaLuu_dacdiem = DungChung.configs.DownloadFileAsync(fileanhxuly + "DacDiemAI", Configuration.IPMayChu);
                                         await taiAnhVaLuu_;
                                         await taiAnhVaLuu_km;
                                         await taiAnhVaLuu_dacdiem;
@@ -269,7 +269,7 @@ namespace STM_AnNinh.Forms.QuanLyNhanVien
                     if (picFileAnh.Image != null)
                     {
                         Bitmap currentImage = (Bitmap)picFileAnh.Image;
-                        currentImage = MainForm.configs.resizeImage(currentImage, 1000, 660);
+                        currentImage = DungChung.configs.resizeImage(currentImage, 1000, 660);
                         if (currentImage != null)
                         {
                             frmReplatePlateImage form = new frmReplatePlateImage();

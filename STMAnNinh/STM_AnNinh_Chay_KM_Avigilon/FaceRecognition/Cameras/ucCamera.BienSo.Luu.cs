@@ -29,7 +29,6 @@ using SilverSea.Video.Tools;
 using static System.Windows.Forms.VisualStyles.VisualStyleElement.StartPanel;
 using Rectangle = System.Drawing.Rectangle;
 using STM_AnNinh.Core;
-using STM_AnNinh.Forms.Main;
 using STM_AnNinh.Models.AI;
 using STM_AnNinh.Models.DoiTuong;
 using STM_AnNinh.Models.KetQua;
@@ -120,7 +119,7 @@ namespace STM_AnNinh.Cameras
                     bsLuuES.KinhDo = currentDiemGS.KinhDo;
                     bsLuuES.ViDo = currentDiemGS.ViDo;
 
-                    bsLuuES.IPMay = MainForm.configs.ipMayTinh;
+                    bsLuuES.IPMay = DungChung.configs.ipMayTinh;
 
                     bsLuuES.Confidence = objectLuuES.confidence;
                     bsLuuES.Confidence_bs_format = objectLuuES.confidence_bs_format;
@@ -138,9 +137,9 @@ namespace STM_AnNinh.Cameras
                     #endregion
 
                     #region Kiểm tra biển số đen, biển số đặc biệt
-                    if (bsLuuES.PlateNumber != "" && MainForm.configs.vehicles.Count > 0)
+                    if (bsLuuES.PlateNumber != "" && DungChung.configs.vehicles.Count > 0)
                     {
-                        foreach (Vehicle vehicleCheck in MainForm.configs.vehicles)
+                        foreach (Vehicle vehicleCheck in DungChung.configs.vehicles)
                         {
                             if ((vehicleCheck.Status == 0) && (vehicleCheck.PlateNumber == bsLuuES.PlateNumber))
                             {
@@ -214,7 +213,7 @@ namespace STM_AnNinh.Cameras
                     }
                     else
                     {
-                        string vehicleCheckByFormatLicensePlate = MainForm.configs.IsLicensePlateNumberWithVehicleTyoe(bsLuuES.PlateNumber);
+                        string vehicleCheckByFormatLicensePlate = DungChung.configs.IsLicensePlateNumberWithVehicleTyoe(bsLuuES.PlateNumber);
                         bool isDungFormat_BienSo = false;
 
                         if ((DanhSachBienSoOkGanNhat.Count > 0) && (DanhSachBienSoOkGanNhat.ContainsKey(bsLuuES.PlateNumber)))
@@ -331,7 +330,7 @@ namespace STM_AnNinh.Cameras
                 DauXeDuoiXe = "";
                 if (pathAnhLoaiXe != "" && File.Exists(pathAnhLoaiXe))
                 {
-                    string diaChiAPI = "http://" + MainForm.configs.apiBienSoIP + ":" + MainForm.configs.apiBienSoPort.ToString();
+                    string diaChiAPI = "http://" + DungChung.configs.apiBienSoIP + ":" + DungChung.configs.apiBienSoPort.ToString();
                     var client = new RestSharp.RestClient(diaChiAPI);
 
                     client.Timeout = 60000;
@@ -389,7 +388,7 @@ namespace STM_AnNinh.Cameras
                 kqBienSo.MaSoDiemGS = biensoluu.MaSoDiemGS;
                 kqBienSo.KinhDo = biensoluu.KinhDo.ToString();
                 kqBienSo.ViDo = biensoluu.ViDo.ToString();
-                kqBienSo.IpMayXuLy = MainForm.configs.ipMayTinh;
+                kqBienSo.IpMayXuLy = DungChung.configs.ipMayTinh;
 
                 kqBienSo.BienSo = biensoluu.PlateNumber;
                 kqBienSo.EventDateTime = ngayGio;
@@ -473,16 +472,16 @@ namespace STM_AnNinh.Cameras
                 #region Luu vao elasticsearch
                 string tenBangHangThang = "tbleventbs_" + ngayGio.ToString("yyyy_MM");
                 LogInfo("Start lưu biển số vào Elastic : " + biensoluu.PlateNumber.ToString() + " , - " + tenBangHangThang);
-                if (!MainForm.configs.clientES.Indices.Exists(tenBangHangThang).Exists)
+                if (!DungChung.configs.clientES.Indices.Exists(tenBangHangThang).Exists)
                 {
-                    MainForm.configs.clientES.Indices.Create(tenBangHangThang, c => c
+                    DungChung.configs.clientES.Indices.Create(tenBangHangThang, c => c
                          .Map<BienSoLuuES2>(m => m.AutoMap())
                      );
                 }
 
                 //// Or, in an async-context
 
-                var response = MainForm.configs.clientES.IndexAsync(biensoluu, idx => idx.Index(tenBangHangThang));
+                var response = DungChung.configs.clientES.IndexAsync(biensoluu, idx => idx.Index(tenBangHangThang));
                 LogInfo("Lưu biển số vào Elastic : " + biensoluu.PlateNumber.ToString() + "--- Response:" + response.Result.ToString());
                 idElasticBienSo = response.Result.Id;
                 #endregion

@@ -9,6 +9,7 @@ using System.Runtime.InteropServices;
 using System.Text;
 using System.Windows.Forms;
 using STM_AnNinh.Forms.Main;
+using STM_AnNinh.Core;
 
 namespace STM_AnNinh.Forms.CauHinh
 {
@@ -98,7 +99,7 @@ namespace STM_AnNinh.Forms.CauHinh
             {
                 Bitmap currentVideoFrame = currentCamera.GetCurrentVideoFrame();
                 if (currentCamera.Description != "" && currentCamera.Description.Contains("http"))
-                    currentVideoFrame = MainForm.configs.DownloadImage(currentCamera.Description, currentCamera.Login, currentCamera.Password);
+                    currentVideoFrame = DungChung.configs.DownloadImage(currentCamera.Description, currentCamera.Login, currentCamera.Password);
 
                 if (currentVideoFrame != null)
                 {

@@ -9,6 +9,7 @@ using System.Runtime.InteropServices;
 using System.Text;
 using System.Windows.Forms;
 using STM_AnNinh.Forms.Main;
+using STM_AnNinh.Core;
 
 namespace STM_AnNinh.Forms.QuanLyXe
 {
@@ -235,30 +236,30 @@ namespace STM_AnNinh.Forms.QuanLyXe
             try
             {
                 #region hiện đơn vị, chức vụ, niên khoá
-                if (MainForm.configs.dsNhom.Count > 0)
+                if (DungChung.configs.dsNhom.Count > 0)
                 {
-                    for (int i = 0; i < MainForm.configs.dsNhom.Count; i++)
+                    for (int i = 0; i < DungChung.configs.dsNhom.Count; i++)
                     {
-                        if (MainForm.configs.dsNhom[i] != "")
-                            cbxOwnerGroup.Items.Add(MainForm.configs.dsNhom[i]);
+                        if (DungChung.configs.dsNhom[i] != "")
+                            cbxOwnerGroup.Items.Add(DungChung.configs.dsNhom[i]);
                     }
                 }
 
-                if (MainForm.configs.dsPhongBan.Count > 0)
+                if (DungChung.configs.dsPhongBan.Count > 0)
                 {
-                    for (int i = 0; i < MainForm.configs.dsPhongBan.Count; i++)
+                    for (int i = 0; i < DungChung.configs.dsPhongBan.Count; i++)
                     {
-                        if (MainForm.configs.dsPhongBan[i] != "")
-                            cbxOwnerCompany.Items.Add(MainForm.configs.dsPhongBan[i]);
+                        if (DungChung.configs.dsPhongBan[i] != "")
+                            cbxOwnerCompany.Items.Add(DungChung.configs.dsPhongBan[i]);
                     }
                 }
 
-                if (MainForm.configs.dsPhongBan.Count > 0)
+                if (DungChung.configs.dsPhongBan.Count > 0)
                 {
-                    for (int i = 0; i < MainForm.configs.dsPhongBan.Count; i++)
+                    for (int i = 0; i < DungChung.configs.dsPhongBan.Count; i++)
                     {
-                        if (MainForm.configs.dsPhongBan[i] != "")
-                            cbxOwnerDepartment.Items.Add(MainForm.configs.dsPhongBan[i]);
+                        if (DungChung.configs.dsPhongBan[i] != "")
+                            cbxOwnerDepartment.Items.Add(DungChung.configs.dsPhongBan[i]);
                     }
                 }
 

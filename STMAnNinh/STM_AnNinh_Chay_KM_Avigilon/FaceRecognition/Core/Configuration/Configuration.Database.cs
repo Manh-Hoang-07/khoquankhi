@@ -25,7 +25,6 @@ using SilverSea.IODevice;
 using SilverSea.Registration;
 using SilverSea.Untilities;
 using SilverSea.Video.Tools;
-using STM_AnNinh.Forms.Main;
 using STM_AnNinh.Models.NguoiDung;
 
 namespace STM_AnNinh.Core
@@ -36,7 +35,7 @@ namespace STM_AnNinh.Core
         /// <summary>Ghi nhật ký thao tác của người dùng hiện tại vào tbl_logs (dùng tham số, an toàn với dấu ').</summary>
         public bool GhiLog(string mota)
         {
-            User u = MainForm.configs.currentUser;
+            User u = DungChung.configs.currentUser;
             return Try(() => Repo.Logs.Write(thisComputerIP, GetDateTimeFromServer(), u != null ? u.Login : "", u != null ? u.Name : "", mota));
         }
 

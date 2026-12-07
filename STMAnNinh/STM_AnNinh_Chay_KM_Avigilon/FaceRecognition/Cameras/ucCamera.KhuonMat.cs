@@ -29,7 +29,6 @@ using SilverSea.Video.Tools;
 using static System.Windows.Forms.VisualStyles.VisualStyleElement.StartPanel;
 using Rectangle = System.Drawing.Rectangle;
 using STM_AnNinh.Core;
-using STM_AnNinh.Forms.Main;
 using STM_AnNinh.Models.AI;
 using STM_AnNinh.Models.DoiTuong;
 using STM_AnNinh.Models.KetQua;
@@ -53,9 +52,9 @@ namespace STM_AnNinh.Cameras
                         List<KetQuaObjectAI> listKQKhuonMats = new List<KetQuaObjectAI>();
 
                         #region Send request to FaceServer
-                        string diaChiAPI = "http://" + MainForm.configs.apiFaceIP + ":" + MainForm.configs.apiFacePort.ToString();
+                        string diaChiAPI = "http://" + DungChung.configs.apiFaceIP + ":" + DungChung.configs.apiFacePort.ToString();
                         if(hieuUngAIs.isChayAiKM2)
-                            diaChiAPI = "http://" + MainForm.configs.apiFaceIP + ":" + (MainForm.configs.apiFacePort + 1).ToString();
+                            diaChiAPI = "http://" + DungChung.configs.apiFaceIP + ":" + (DungChung.configs.apiFacePort + 1).ToString();
 
                         var client = new RestSharp.RestClient(diaChiAPI);
                         client.Timeout = 5000;
@@ -68,13 +67,13 @@ namespace STM_AnNinh.Cameras
                         string fileAnh = anhChupYeuCauNDKM.pathAnhChup;
                         string tencam = tenCameras;
                         string diaDiem = currentCamera.LaneLocation;
-                        double scorelimit = MainForm.configs.diemDoiChieuGH;
-                        int nguongChonTrackbarDoiChieu = MainForm.configs.nguongChonTrackbarDoiChieu;
+                        double scorelimit = DungChung.configs.diemDoiChieuGH;
+                        int nguongChonTrackbarDoiChieu = DungChung.configs.nguongChonTrackbarDoiChieu;
                         //Nếu có giới hạn theo camera thì tính điểm theo giới hạn thì tính toán lại socrelimit
                         if (hieuUngAIs.nguongChonTrackbarDoiChieu > 0)
                         {
                             nguongChonTrackbarDoiChieu = hieuUngAIs.nguongChonTrackbarDoiChieu;
-                            scorelimit = (nguongChonTrackbarDoiChieu * MainForm.configs.ptdt_a + MainForm.configs.ptdt_b) * 0.01;
+                            scorelimit = (nguongChonTrackbarDoiChieu * DungChung.configs.ptdt_a + DungChung.configs.ptdt_b) * 0.01;
                         }
 
                         ObjectRequestAIFace ttRequet = new ObjectRequestAIFace();
@@ -219,7 +218,7 @@ namespace STM_AnNinh.Cameras
 
                                                     if (idNhanVien > -1)
                                                     {
-                                                        NhanVien nhanVien = MainForm.configs.nhanViens.GetNhanVienByID(idNhanVien);
+                                                        NhanVien nhanVien = DungChung.configs.nhanViens.GetNhanVienByID(idNhanVien);
                                                         // Trường hợp khuôn mặt có trong danh sách đối tượng
                                                         if (nhanVien != null)
                                                         {
@@ -253,7 +252,7 @@ namespace STM_AnNinh.Cameras
                                                 double diemSoHienThi = 0;
                                                 if (scoreNhanDang > 0)
                                                 {
-                                                    diemSoHienThi = (double)((scoreNhanDang * 100 - MainForm.configs.ptdt_b) / MainForm.configs.ptdt_a);
+                                                    diemSoHienThi = (double)((scoreNhanDang * 100 - DungChung.configs.ptdt_b) / DungChung.configs.ptdt_a);
                                                     if (diemSoHienThi > 99)
                                                         diemSoHienThi = 99;
                                                 }
@@ -262,7 +261,7 @@ namespace STM_AnNinh.Cameras
                                                 int cameraID = currentCamera.ID;
                                                 string kinhDo = currentDiemGS.KinhDo.ToString();
                                                 string viDo = currentDiemGS.ViDo.ToString();
-                                                string ipMayXuLy = MainForm.configs.ipMayTinh;
+                                                string ipMayXuLy = DungChung.configs.ipMayTinh;
 
                                                 #endregion
 
@@ -271,7 +270,7 @@ namespace STM_AnNinh.Cameras
                                                 {
                                                     isMoCua = true;
                                                     //ghi hình
-                                                    Task.Run(() => MainForm.configs.ghiHinhFileMp4(hieuUngAIs.linkGhiHinh, anhChupYeuCauNDKM.pathAnhChup + ".mp4"));
+                                                    Task.Run(() => DungChung.configs.ghiHinhFileMp4(hieuUngAIs.linkGhiHinh, anhChupYeuCauNDKM.pathAnhChup + ".mp4"));
 
                                                     //kiểm tra đối tượng không có trong danh sách cảnh báo theo nhóm
                                                     if (hieuUngAIs.tenNhom != "" && hieuUngAIs.tenNhom != "TẤT CẢ")
@@ -319,8 +318,8 @@ namespace STM_AnNinh.Cameras
                                                     { "display_match_score", diemSoHienThi },
                                                     { "match_score_limit", scorelimit },
                                                     { "match_trackbar_threshold", nguongChonTrackbarDoiChieu },
-                                                    { "min_score_setting", MainForm.configs.nguongScoreThapNhat },
-                                                    { "max_score_setting", MainForm.configs.nguongScoreCaoNhat },
+                                                    { "min_score_setting", DungChung.configs.nguongScoreThapNhat },
+                                                    { "max_score_setting", DungChung.configs.nguongScoreCaoNhat },
                                                     { "is_linked_event", isSuKienLienKet },
                                                     { "is_locked", isNhanVienBiKhoa },
                                                     { "is_door_opened", isMoCua },
@@ -341,7 +340,7 @@ namespace STM_AnNinh.Cameras
                                                     { "latitude", viDo },
                                                 };
 
-                                                object ob = MainForm.configs.Try(() => (object)MainForm.configs.Repo.Events.Insert(tableInsert_commandString, cols_commandString), (object)null);
+                                                object ob = DungChung.configs.Try(() => (object)DungChung.configs.Repo.Events.Insert(tableInsert_commandString, cols_commandString), (object)null);
                                                 if (ob != null)
                                                 {
                                                     Int64 idEvent = Int64.Parse(ob.ToString());
@@ -350,15 +349,15 @@ namespace STM_AnNinh.Cameras
 
                                                     int modeXuLy = -1;//0-ca hai, 1-emotion, 2-khautrang, kinh, rauria
 
-                                                    if (MainForm.configs.isFaceEmotion && MainForm.configs.isFaceKhauTrangKinhRau)
+                                                    if (DungChung.configs.isFaceEmotion && DungChung.configs.isFaceKhauTrangKinhRau)
                                                     {
                                                         modeXuLy = 0;
                                                     }
-                                                    else if (MainForm.configs.isFaceEmotion)
+                                                    else if (DungChung.configs.isFaceEmotion)
                                                     {
                                                         modeXuLy = 1;
                                                     }
-                                                    else if (MainForm.configs.isFaceKhauTrangKinhRau)
+                                                    else if (DungChung.configs.isFaceKhauTrangKinhRau)
                                                     {
                                                         modeXuLy = 2;
                                                     }
@@ -368,7 +367,7 @@ namespace STM_AnNinh.Cameras
                                                     #region Thêm khuôn mặt nhận dạng được vào List kết quả
                                                     KetQuaObjectAI kqKhuonMat = new KetQuaObjectAI();
                                                     kqKhuonMat.IndexCam = currentCamera.ID;
-                                                    kqKhuonMat.TenCam = tenCameras;//MainForm.configs.cameras[kmtd.index-1].TextOverlay;// Trừ 1 vì bắt đầu từ cam[0] nhưng textOverlay bắt đầu từ Cam1
+                                                    kqKhuonMat.TenCam = tenCameras;//DungChung.configs.cameras[kmtd.index-1].TextOverlay;// Trừ 1 vì bắt đầu từ cam[0] nhưng textOverlay bắt đầu từ Cam1
                                                     kqKhuonMat.MaSoDiemGS = currentDiemGS.MaSoDiemGS;
 
                                                     kqKhuonMat.EventDateTime = anhChupYeuCauNDKM.ngayGio;
@@ -417,7 +416,7 @@ namespace STM_AnNinh.Cameras
 
                                                     kqKhuonMat.KinhDo = currentDiemGS.KinhDo.ToString();
                                                     kqKhuonMat.ViDo = currentDiemGS.ViDo.ToString();
-                                                    kqKhuonMat.IpMayXuLy = MainForm.configs.ipMayTinh.ToString();
+                                                    kqKhuonMat.IpMayXuLy = DungChung.configs.ipMayTinh.ToString();
 
                                                     listKQKhuonMats.Add(kqKhuonMat);
 
@@ -432,7 +431,7 @@ namespace STM_AnNinh.Cameras
                                             #endregion
 
                                             /**/
-                                            Bitmap bmp = MainForm.configs.NapAnhBanSao(pathAnhGoc);
+                                            Bitmap bmp = DungChung.configs.NapAnhBanSao(pathAnhGoc);
                                             LuuAnhTCVeHinhKM(bmp, pathAnhVeHinh, listKQKhuonMats);
                                         }
                                     }
@@ -499,7 +498,7 @@ namespace STM_AnNinh.Cameras
                             }
                         }
                     }
-                    MainForm.configs.SaveImage(bmp, pathAnhVeHinh);
+                    DungChung.configs.SaveImage(bmp, pathAnhVeHinh);
                 }
             }
             catch (Exception ex)
@@ -519,7 +518,7 @@ namespace STM_AnNinh.Cameras
                 
                 if (File.Exists(fileAnhKM))
                 {
-                    string diaChiAPI = "http://" + MainForm.configs.apiFaceEmotionIP + ":" + MainForm.configs.apiFaceEmotionPort.ToString();
+                    string diaChiAPI = "http://" + DungChung.configs.apiFaceEmotionIP + ":" + DungChung.configs.apiFaceEmotionPort.ToString();
                     var client = new RestSharp.RestClient(diaChiAPI);
                     client.Timeout = 5000;
 
@@ -589,7 +588,7 @@ namespace STM_AnNinh.Cameras
                 if (ketqua != "")
                 {
                     var colsUpdate = new Dictionary<string, object> { { "emotion_text", CamXuc }, { "mask", KhauTrang }, { "glasses", DeoKinh }, { "beard", RauRia } };
-                    MainForm.configs.Try(() => { MainForm.configs.Repo.Events.Update(tenBang, idEvent, colsUpdate); return true; });
+                    DungChung.configs.Try(() => { DungChung.configs.Repo.Events.Update(tenBang, idEvent, colsUpdate); return true; });
                     LogInfo_Debug("update " + tenBang + " id=" + idEvent + " " + ketqua);
                 }
             }

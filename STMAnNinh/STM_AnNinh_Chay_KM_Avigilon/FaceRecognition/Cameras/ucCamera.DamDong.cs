@@ -29,9 +29,9 @@ using SilverSea.Video.Tools;
 using static System.Windows.Forms.VisualStyles.VisualStyleElement.StartPanel;
 using Rectangle = System.Drawing.Rectangle;
 using STM_AnNinh.Data.Repository;
-using STM_AnNinh.Forms.Main;
 using STM_AnNinh.Models.AI;
 using STM_AnNinh.Models.KetQua;
+using STM_AnNinh.Core;
 
 namespace STM_AnNinh.Cameras
 {
@@ -214,11 +214,11 @@ namespace STM_AnNinh.Cameras
                         { "rec_list_json", viPham.ListRecCanhBao },
                         { "person_count", viPham.SoNguoi },
                         { "camera_name", tenCameras },
-                        { "processing_ip", MainForm.configs.ipMayTinh },
+                        { "processing_ip", DungChung.configs.ipMayTinh },
                         { "longitude", currentDiemGS.KinhDo.ToString() },
                         { "latitude", currentDiemGS.ViDo.ToString() },
                     };
-                    object ob = MainForm.configs.Try(() => (object)MainForm.configs.Repo.Events.InsertEvent(EventTypes.Crowd, cols_commandString), (object)null);
+                    object ob = DungChung.configs.Try(() => (object)DungChung.configs.Repo.Events.InsertEvent(EventTypes.Crowd, cols_commandString), (object)null);
 
                     Int64 idEvent = 0;
                     if (ob != null && !XacNhanXoa)
@@ -247,15 +247,15 @@ namespace STM_AnNinh.Cameras
                             { "rec_list_json", viPham.ListRecCanhBao },
                             { "person_count", viPham.SoNguoi },
                             { "camera_name", tenCameras },
-                            { "processing_ip", MainForm.configs.ipMayTinh },
+                            { "processing_ip", DungChung.configs.ipMayTinh },
                             { "longitude", currentDiemGS.KinhDo.ToString() },
                             { "latitude", currentDiemGS.ViDo.ToString() },
                         };
 
-                        MainForm.configs.Try(() => { MainForm.configs.Repo.Events.InsertTemp(EventTypes.Crowd, cols_commandTemp); return true; });
+                        DungChung.configs.Try(() => { DungChung.configs.Repo.Events.InsertTemp(EventTypes.Crowd, cols_commandTemp); return true; });
 
                         //ghi hình
-                        Task.Run(() => MainForm.configs.ghiHinhFileMp4(hieuUngAIs.linkGhiHinh, viPham.FileAnh + ".mp4"));
+                        Task.Run(() => DungChung.configs.ghiHinhFileMp4(hieuUngAIs.linkGhiHinh, viPham.FileAnh + ".mp4"));
 
                         if (idEvent > 0)
                         {
@@ -269,7 +269,7 @@ namespace STM_AnNinh.Cameras
                             kqDamDong.MaSoDiemGS = currentDiemGS.MaSoDiemGS;
                             kqDamDong.KinhDo = currentDiemGS.KinhDo.ToString();
                             kqDamDong.ViDo = currentDiemGS.ViDo.ToString();
-                            kqDamDong.IpMayXuLy = MainForm.configs.ipMayTinh;
+                            kqDamDong.IpMayXuLy = DungChung.configs.ipMayTinh;
                             kqDamDong.EventDateTime = eventDateTime;
                             kqDamDong.IsDoiChieuOK = false;
                             kqDamDong.LoaiBaoCao = "dam_dong";
@@ -482,7 +482,7 @@ namespace STM_AnNinh.Cameras
                     canvas.Flush();
                 }
 
-                MainForm.configs.SaveImage(image, fileAnh);
+                DungChung.configs.SaveImage(image, fileAnh);
             }
             catch (Exception ex)
             {
@@ -505,7 +505,7 @@ namespace STM_AnNinh.Cameras
                     canvas.Flush();
                 }
 
-                MainForm.configs.SaveImage(image, fileAnh);
+                DungChung.configs.SaveImage(image, fileAnh);
             }
             catch (Exception ex)
             {

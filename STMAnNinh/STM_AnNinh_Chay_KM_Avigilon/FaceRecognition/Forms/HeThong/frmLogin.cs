@@ -28,11 +28,11 @@ namespace STM_AnNinh.Forms.HeThong
 
         private void frmLogin_Load(object sender, EventArgs e)
         {
-            if (MainForm.configs.rememberLogin)
+            if (DungChung.configs.rememberLogin)
             {
                 this.chkRememberLogin.Checked = true;
-                this.txtLogin.Text = MainForm.configs.login;
-                this.txtPassword.Text = MainForm.configs.password;
+                this.txtLogin.Text = DungChung.configs.login;
+                this.txtPassword.Text = DungChung.configs.password;
             }
             else
             {
@@ -45,7 +45,7 @@ namespace STM_AnNinh.Forms.HeThong
         private void btnOK_Click(object sender, EventArgs e)
         {
             User user = null;
-                user = MainForm.configs.Authenticate(txtLogin.Text, txtPassword.Text);
+                user = DungChung.configs.Authenticate(txtLogin.Text, txtPassword.Text);
 
             if (user == null)
             {
@@ -54,14 +54,14 @@ namespace STM_AnNinh.Forms.HeThong
             }
             else
             {
-                MainForm.configs.rememberLogin = this.chkRememberLogin.Checked;
-                MainForm.configs.login = this.txtLogin.Text;
-                MainForm.configs.password = this.chkRememberLogin.Checked ? this.txtPassword.Text : "";
+                DungChung.configs.rememberLogin = this.chkRememberLogin.Checked;
+                DungChung.configs.login = this.txtLogin.Text;
+                DungChung.configs.password = this.chkRememberLogin.Checked ? this.txtPassword.Text : "";
 
-                MainForm.configs.SaveAppSettingFile();
+                DungChung.configs.SaveAppSettingFile();
             }
 
-            MainForm.configs.currentUser = user;
+            DungChung.configs.currentUser = user;
 
             this.DialogResult = DialogResult.OK;
             this.Close();

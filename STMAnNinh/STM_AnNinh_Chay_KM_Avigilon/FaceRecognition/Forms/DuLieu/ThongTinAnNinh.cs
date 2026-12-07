@@ -212,13 +212,13 @@ namespace STM_AnNinh.Forms.DuLieu
                 if (picAnhToanCanh.Image != null)
                 {
                     btnBatZoom.Visible = true;
-                    MainForm.configs.SaveImage((Bitmap)picAnhToanCanh.Image, Application.StartupPath + "/XemAnh/XemAnh.jpg");
+                    DungChung.configs.SaveImage((Bitmap)picAnhToanCanh.Image, Application.StartupPath + "/XemAnh/XemAnh.jpg");
                 }
                 txtTenDiemGS.Text = StaticPool.language != "en-US" ? "Tên điểm GS: " : "Location: " + objectAN.TenCam;
                 txtKinhDo.Text = StaticPool.language != "en-US" ? "Kinh độ : " : "Longitude: " + objectAN.KinhDo;
                 txtViDo.Text = StaticPool.language != "en-US" ? "Vĩ độ : " : "Latitude: " + objectAN.ViDo;
 
-                MainForm.configs.isKichHienThongTinBS = false;
+                DungChung.configs.isKichHienThongTinBS = false;
             }
             catch (Exception ex)
             {

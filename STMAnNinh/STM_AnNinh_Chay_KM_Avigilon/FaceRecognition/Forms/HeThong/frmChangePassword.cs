@@ -19,12 +19,12 @@ namespace STM_AnNinh.Forms.HeThong
 
         private void frmChangePassword_Load(object sender, EventArgs e)
         {
-            btnOK.Enabled = MainForm.configs.currentUser != null;
+            btnOK.Enabled = DungChung.configs.currentUser != null;
         }
 
         private void btnOK_Click(object sender, EventArgs e)
         {
-            if (!MainForm.configs.CheckPassword(MainForm.configs.currentUser, txtOldPassword.Text))
+            if (!DungChung.configs.CheckPassword(DungChung.configs.currentUser, txtOldPassword.Text))
             {
                 MessageBox.Show(StaticPool.language != "en-US" ? "Mật khẩu cũ không đúng." : "The old password is incorrect", StaticPool.Information, MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
@@ -36,7 +36,7 @@ namespace STM_AnNinh.Forms.HeThong
                 return;
             }
 
-            if (MainForm.configs.ChangePassword(txtNewPassword.Text))
+            if (DungChung.configs.ChangePassword(txtNewPassword.Text))
             {
                 this.DialogResult = DialogResult.OK;
                 this.Close();

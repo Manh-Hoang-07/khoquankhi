@@ -21,10 +21,10 @@ namespace STM_AnNinh.Forms.HeThong
 
         private void frmUsers_Load(object sender, EventArgs e)
         {
-            MainForm.configs.DisplayNhomUsers(dataGridViewNhomUser, "");
+            DungChung.configs.DisplayNhomUsers(dataGridViewNhomUser, "");
             btnSuaNhomUser.Enabled = btnXoaNhomUser.Enabled = dataGridViewNhomUser.RowCount > 0;
 
-            MainForm.configs.DisplayUsers(dataGridViewUser, "");
+            DungChung.configs.DisplayUsers(dataGridViewUser, "");
             btnSuaUser.Enabled = btnXoaUser.Enabled = dataGridViewUser.RowCount > 0;
         }
 
@@ -32,10 +32,10 @@ namespace STM_AnNinh.Forms.HeThong
         {
             frmUser frm = new frmUser();
             User userNew = new User();
-            NhomUser nhomUser = MainForm.configs.nhomUsers[0];
+            NhomUser nhomUser = DungChung.configs.nhomUsers[0];
             if (dataGridViewNhomUser.CurrentRow.Index > 0)
             {
-                nhomUser = MainForm.configs.nhomUsers.GetNhomUserByName(dataGridViewNhomUser.CurrentRow.Cells["TenNhomUser"].Value.ToString());                
+                nhomUser = DungChung.configs.nhomUsers.GetNhomUserByName(dataGridViewNhomUser.CurrentRow.Cells["TenNhomUser"].Value.ToString());                
             }
             if (nhomUser != null)
             {
@@ -46,15 +46,15 @@ namespace STM_AnNinh.Forms.HeThong
             frm.User = userNew;
             if (frm.ShowDialog() == DialogResult.OK)
             {
-                if (MainForm.configs.AddUser(frm.User))
+                if (DungChung.configs.AddUser(frm.User))
                 {
                     if (dataGridViewNhomUser.CurrentRow.Index == 0)
-                        MainForm.configs.DisplayUsers(dataGridViewUser, frm.User.Login);
+                        DungChung.configs.DisplayUsers(dataGridViewUser, frm.User.Login);
                     else
                     {
                         if (nhomUser != null)
                         {
-                            MainForm.configs.DisplayUsers(dataGridViewUser, frm.User.Login, nhomUser.ID);
+                            DungChung.configs.DisplayUsers(dataGridViewUser, frm.User.Login, nhomUser.ID);
                         }
                     }
                     btnSuaUser.Enabled = btnXoaUser.Enabled = dataGridViewUser.RowCount > 0;
@@ -68,7 +68,7 @@ namespace STM_AnNinh.Forms.HeThong
             {
                 DataGridViewRow row = dataGridViewUser.CurrentRow;
 
-                User user = MainForm.configs.users.GetUserByLogin(row.Cells["Logins"].Value.ToString());
+                User user = DungChung.configs.users.GetUserByLogin(row.Cells["Logins"].Value.ToString());
                 if (user != null)
                 {
                     frmUser frm = new frmUser();
@@ -76,16 +76,16 @@ namespace STM_AnNinh.Forms.HeThong
 
                     if (frm.ShowDialog() == DialogResult.OK)
                     {
-                        if (MainForm.configs.EditUser(user, frm.User))
+                        if (DungChung.configs.EditUser(user, frm.User))
                         {
                             if (dataGridViewNhomUser.CurrentRow.Index == 0)
-                                MainForm.configs.DisplayUsers(dataGridViewUser, frm.User.Login);
+                                DungChung.configs.DisplayUsers(dataGridViewUser, frm.User.Login);
                             else
                             {
-                                NhomUser nhomUser = MainForm.configs.nhomUsers.GetNhomUserByName(dataGridViewNhomUser.CurrentRow.Cells["TenNhomUser"].Value.ToString());
+                                NhomUser nhomUser = DungChung.configs.nhomUsers.GetNhomUserByName(dataGridViewNhomUser.CurrentRow.Cells["TenNhomUser"].Value.ToString());
                                 if (nhomUser != null)
                                 {
-                                    MainForm.configs.DisplayUsers(dataGridViewUser, frm.User.Login, nhomUser.ID);
+                                    DungChung.configs.DisplayUsers(dataGridViewUser, frm.User.Login, nhomUser.ID);
                                 }
                             }
                             btnSuaUser.Enabled = btnXoaUser.Enabled = dataGridViewUser.RowCount > 0;
@@ -101,19 +101,19 @@ namespace STM_AnNinh.Forms.HeThong
             {
                 DataGridViewRow row = dataGridViewUser.CurrentRow;
 
-                User user = MainForm.configs.users.GetUserByLogin(row.Cells["Logins"].Value.ToString());
-                if (user != null && user != MainForm.configs.currentUser)
+                User user = DungChung.configs.users.GetUserByLogin(row.Cells["Logins"].Value.ToString());
+                if (user != null && user != DungChung.configs.currentUser)
                 {
-                    if (MainForm.configs.DeleteUser(user))
+                    if (DungChung.configs.DeleteUser(user))
                     {
                         if (dataGridViewNhomUser.CurrentRow.Index == 0)
-                            MainForm.configs.DisplayUsers(dataGridViewUser, "");
+                            DungChung.configs.DisplayUsers(dataGridViewUser, "");
                         else
                         {
-                            NhomUser nhomUser = MainForm.configs.nhomUsers.GetNhomUserByName(dataGridViewNhomUser.CurrentRow.Cells["TenNhomUser"].Value.ToString());
+                            NhomUser nhomUser = DungChung.configs.nhomUsers.GetNhomUserByName(dataGridViewNhomUser.CurrentRow.Cells["TenNhomUser"].Value.ToString());
                             if (nhomUser != null)
                             {
-                                MainForm.configs.DisplayUsers(dataGridViewUser, "", nhomUser.ID);
+                                DungChung.configs.DisplayUsers(dataGridViewUser, "", nhomUser.ID);
                             }
                         }
                         btnSuaUser.Enabled = btnXoaUser.Enabled = dataGridViewUser.RowCount > 0;
@@ -127,9 +127,9 @@ namespace STM_AnNinh.Forms.HeThong
             frmNhomUser frm = new frmNhomUser();
             if (frm.ShowDialog() == DialogResult.OK)
             {
-                if (MainForm.configs.AddNhomUser(frm.NhomUser))
+                if (DungChung.configs.AddNhomUser(frm.NhomUser))
                 {
-                    MainForm.configs.DisplayNhomUsers(dataGridViewNhomUser, frm.NhomUser.TenNhom);
+                    DungChung.configs.DisplayNhomUsers(dataGridViewNhomUser, frm.NhomUser.TenNhom);
                     btnSuaNhomUser.Enabled = btnXoaNhomUser.Enabled = dataGridViewNhomUser.RowCount > 0;
                 }
             }
@@ -141,7 +141,7 @@ namespace STM_AnNinh.Forms.HeThong
             {
                 DataGridViewRow row = dataGridViewNhomUser.CurrentRow;
 
-                NhomUser nhomUser = MainForm.configs.nhomUsers.GetNhomUserByName(row.Cells["TenNhomUser"].Value.ToString());
+                NhomUser nhomUser = DungChung.configs.nhomUsers.GetNhomUserByName(row.Cells["TenNhomUser"].Value.ToString());
                 if (nhomUser != null)
                 {
                     frmNhomUser frm = new frmNhomUser();
@@ -149,9 +149,9 @@ namespace STM_AnNinh.Forms.HeThong
 
                     if (frm.ShowDialog() == DialogResult.OK)
                     {
-                        if (MainForm.configs.EditNhomUser(nhomUser, frm.NhomUser))
+                        if (DungChung.configs.EditNhomUser(nhomUser, frm.NhomUser))
                         {
-                            MainForm.configs.DisplayNhomUsers(dataGridViewNhomUser, frm.NhomUser.TenNhom);
+                            DungChung.configs.DisplayNhomUsers(dataGridViewNhomUser, frm.NhomUser.TenNhom);
                             btnSuaNhomUser.Enabled = btnXoaNhomUser.Enabled = dataGridViewNhomUser.RowCount > 0;
                         }
                     }
@@ -165,16 +165,16 @@ namespace STM_AnNinh.Forms.HeThong
             {
                 DataGridViewRow row = dataGridViewNhomUser.CurrentRow;
 
-                NhomUser nhomUser = MainForm.configs.nhomUsers.GetNhomUserByName(row.Cells["TenNhomUser"].Value.ToString());
+                NhomUser nhomUser = DungChung.configs.nhomUsers.GetNhomUserByName(row.Cells["TenNhomUser"].Value.ToString());
                 if (nhomUser != null)
                 {
-                    if (nhomUser.ID != MainForm.configs.currentUser.IdNhomUser)
+                    if (nhomUser.ID != DungChung.configs.currentUser.IdNhomUser)
                     {
                         frmXoaNhomNguoiDung frm = new frmXoaNhomNguoiDung();
                         frm.NhomUser = nhomUser;
                         if (frm.ShowDialog() == DialogResult.OK)
                         {
-                            MainForm.configs.DisplayNhomUsers(dataGridViewNhomUser, "");
+                            DungChung.configs.DisplayNhomUsers(dataGridViewNhomUser, "");
                             btnSuaNhomUser.Enabled = btnXoaNhomUser.Enabled = dataGridViewNhomUser.RowCount > 0;
                         }
                     }
@@ -215,16 +215,16 @@ namespace STM_AnNinh.Forms.HeThong
             {
                 if (dataGridViewNhomUser.CurrentRow.Index > 0)
                 {
-                    NhomUser nhomUser = MainForm.configs.nhomUsers.GetNhomUserByName(dataGridViewNhomUser.CurrentRow.Cells["TenNhomUser"].Value.ToString());
+                    NhomUser nhomUser = DungChung.configs.nhomUsers.GetNhomUserByName(dataGridViewNhomUser.CurrentRow.Cells["TenNhomUser"].Value.ToString());
                     if (nhomUser != null)
                     {
-                        MainForm.configs.DisplayUsers(dataGridViewUser, "", nhomUser.ID);
+                        DungChung.configs.DisplayUsers(dataGridViewUser, "", nhomUser.ID);
                         btnSuaUser.Enabled = btnXoaUser.Enabled = dataGridViewUser.RowCount > 0;
                     }
                 }
                 else if (dataGridViewNhomUser.CurrentRow.Index == 0)//hien tat ca
                 {
-                    MainForm.configs.DisplayUsers(dataGridViewUser, "");
+                    DungChung.configs.DisplayUsers(dataGridViewUser, "");
                     btnSuaUser.Enabled = btnXoaUser.Enabled = dataGridViewUser.RowCount > 0;
                 }
             }

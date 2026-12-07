@@ -26,7 +26,6 @@ using SilverSea.Registration;
 using SilverSea.Untilities;
 using SilverSea.Video.Tools;
 using STM_AnNinh.Data.Repository;
-using STM_AnNinh.Forms.Main;
 using STM_AnNinh.Models.DoiTuong;
 
 namespace STM_AnNinh.Core
@@ -131,13 +130,13 @@ namespace STM_AnNinh.Core
                 string donViKhaiThac = diemGiamSat.DonViKhaiThac;
                 string ipDiemGiamSat = diemGiamSat.IPDiemGiamSat;
                 string ipMayVMS = diemGiamSat.IPMayVMS;
-                string ipMayXuLy = MainForm.configs.ipMayTinh;
+                string ipMayXuLy = DungChung.configs.ipMayTinh;
                 string thuMucLuuAnh = diemGiamSat.ThuMucLuuAnh;
                 int trangThaiSuDung = diemGiamSat.TrangThaiSuDung;
 
 
                 string mota = "Thêm điểm giám sát " + diemGiamSat.MaSoDiemGS.ToString() + "--" + diemGiamSat.TenDiemGS;
-                MainForm.configs.GhiLog(mota);
+                DungChung.configs.GhiLog(mota);
 
 
 
@@ -186,7 +185,7 @@ namespace STM_AnNinh.Core
                 string donViKhaiThac = diemGiamSatNew.DonViKhaiThac;
                 string ipDiemGiamSat = diemGiamSatNew.IPDiemGiamSat;
                 string ipMayVMS = diemGiamSatNew.IPMayVMS;
-                string ipMayXuLy = MainForm.configs.ipMayTinh;
+                string ipMayXuLy = DungChung.configs.ipMayTinh;
                 string thuMucLuuAnh = diemGiamSatNew.ThuMucLuuAnh;
                 int trangThaiSuDung = diemGiamSatNew.TrangThaiSuDung;
 
@@ -195,7 +194,7 @@ namespace STM_AnNinh.Core
                 {
                     diemGiamSat = diemGiamSatNew;
                     string mota = "Sửa điểm giám sát " + diemGiamSat.TenDiemGS;
-                    MainForm.configs.GhiLog(mota);
+                    DungChung.configs.GhiLog(mota);
                     return true;
                 }
                 return false;
@@ -214,7 +213,7 @@ namespace STM_AnNinh.Core
             try
             {
                 string mota = "xóa điểm giám sát " + diemGiamSat.MaSoDiemGS.ToString() +"--" + diemGiamSat.TenDiemGS;
-                MainForm.configs.GhiLog(mota);
+                DungChung.configs.GhiLog(mota);
 
                 if (Try(() => Repo.Points.Delete(diemGiamSat.ID)))
                 {

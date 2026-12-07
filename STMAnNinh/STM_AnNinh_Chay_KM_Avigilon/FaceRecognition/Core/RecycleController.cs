@@ -3,7 +3,6 @@ using System.Collections;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.IO;
-using STM_AnNinh.Forms.Main;
 
 namespace STM_AnNinh.Core
 {
@@ -228,7 +227,7 @@ namespace STM_AnNinh.Core
             }
             catch (Exception ex)
             {
-                MainForm.configs.LogError(ex);
+                DungChung.configs.LogError(ex);
             }
         }
 

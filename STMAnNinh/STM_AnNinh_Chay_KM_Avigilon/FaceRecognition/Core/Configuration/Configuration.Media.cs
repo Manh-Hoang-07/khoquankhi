@@ -25,7 +25,6 @@ using SilverSea.IODevice;
 using SilverSea.Registration;
 using SilverSea.Untilities;
 using SilverSea.Video.Tools;
-using STM_AnNinh.Forms.Main;
 using STM_AnNinh.Models.KetQua;
 
 namespace STM_AnNinh.Core
@@ -466,7 +465,7 @@ namespace STM_AnNinh.Core
                         newRecHeight = bmp.Height - newRecY;
                     #endregion
 
-                    Bitmap bmpNew = MainForm.configs.CropImage(bmp, new Rectangle(newRecX, newRecY, newRecWidth, newRecHeight));
+                    Bitmap bmpNew = DungChung.configs.CropImage(bmp, new Rectangle(newRecX, newRecY, newRecWidth, newRecHeight));
                     if (bmpNew != null)
                         listBimaps.Add(bmpNew);
                 }

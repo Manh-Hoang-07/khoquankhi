@@ -40,7 +40,7 @@ namespace STM_AnNinh.Forms.Main
         private void GuiMQTTEventBS(KetQuaObjectAI kqObjectAI)
         {
             #region Đẩy sự kiện về MQTTServer
-            if (configs.thongTinMQTTServer.isSuDungMQTT)
+            if (DungChung.configs.thongTinMQTTServer.isSuDungMQTT)
             {
                 try
                 {
@@ -58,7 +58,7 @@ namespace STM_AnNinh.Forms.Main
         private void GuiMQTTImage(Bitmap bmp)
         {
             #region Đẩy sự kiện về MQTTServer
-            if (configs.thongTinMQTTServer.isSuDungMQTT & bmp != null)
+            if (DungChung.configs.thongTinMQTTServer.isSuDungMQTT & bmp != null)
             {
                 try
                 {
@@ -86,7 +86,7 @@ namespace STM_AnNinh.Forms.Main
         private void GuiMQTTEventKM(KetQuaObjectAI kqObjectAI)
         {
             #region Đẩy sự kiện về MQTTServer
-            if (configs.thongTinMQTTServer.isSuDungMQTT)
+            if (DungChung.configs.thongTinMQTTServer.isSuDungMQTT)
             {
                 try
                 {
@@ -104,7 +104,7 @@ namespace STM_AnNinh.Forms.Main
         private void GuiMQTTEventAN(KetQuaObjectAI kqObjectAI)
         {
             #region Đẩy sự kiện về MQTTServer
-            if (configs.thongTinMQTTServer.isSuDungMQTT)
+            if (DungChung.configs.thongTinMQTTServer.isSuDungMQTT)
             {
                 try
                 {

@@ -29,9 +29,9 @@ using SilverSea.Video.Tools;
 using static System.Windows.Forms.VisualStyles.VisualStyleElement.StartPanel;
 using Rectangle = System.Drawing.Rectangle;
 using STM_AnNinh.Data.Repository;
-using STM_AnNinh.Forms.Main;
 using STM_AnNinh.Models.AI;
 using STM_AnNinh.Models.KetQua;
+using STM_AnNinh.Core;
 
 namespace STM_AnNinh.Cameras
 {
@@ -81,7 +81,7 @@ namespace STM_AnNinh.Cameras
                 LogInfo_Debug("CAM " + currentCamera.ID + "-" + currentCamera.Name + " start NDKhoiChay, " + ngayGio.ToString("dd/MM/yyyy HH:mm:ss.fff"));
 
                 #region send request to AI SERVER
-                string diaChiAPI = "http://" + MainForm.configs.apiVuKhiIP + ":" + MainForm.configs.apiVuKhiPort.ToString();
+                string diaChiAPI = "http://" + DungChung.configs.apiVuKhiIP + ":" + DungChung.configs.apiVuKhiPort.ToString();
                 var client = new RestSharp.RestClient(diaChiAPI);
                 client.Timeout = 5000;
 
@@ -104,7 +104,7 @@ namespace STM_AnNinh.Cameras
                 ttRequet.object_h_min = 0;
                 ttRequet.object_h_max = 0;
                 ttRequet.re_check = reCheck;
-                ttRequet.key = MainForm.configs.apiVuKhiKey;
+                ttRequet.key = DungChung.configs.apiVuKhiKey;
 
                 request.AddJsonBody(ttRequet);
                 var response = client.Execute(request);
@@ -230,10 +230,10 @@ namespace STM_AnNinh.Cameras
 
                 string fileAnhViPham = fileAnhGoc + "KhoiChay" + countViPham.ToString() + ".jpg";
 
-                Bitmap bmpNew = MainForm.configs.NapAnhBanSao(fileAnhGoc);
-                Bitmap bmpCropBienSo = MainForm.configs.CropImage(bmpNew, recCanhBao);
+                Bitmap bmpNew = DungChung.configs.NapAnhBanSao(fileAnhGoc);
+                Bitmap bmpCropBienSo = DungChung.configs.CropImage(bmpNew, recCanhBao);
                 if (bmpCropBienSo != null)
-                    MainForm.configs.SaveImage(bmpCropBienSo, fileAnhViPham + ".jpg");
+                    DungChung.configs.SaveImage(bmpCropBienSo, fileAnhViPham + ".jpg");
 
                 //luu ảnh
                 using (var canvas = Graphics.FromImage(bmpNew))
@@ -244,7 +244,7 @@ namespace STM_AnNinh.Cameras
                 }
 
                 //save file
-                MainForm.configs.SaveImage(bmpNew, fileAnhViPham);
+                DungChung.configs.SaveImage(bmpNew, fileAnhViPham);
 
                 ViPhamAnNinh viPham = new ViPhamAnNinh();
                 viPham.EventDateTime = eventDateTime;
@@ -286,12 +286,12 @@ namespace STM_AnNinh.Cameras
                     { "rec_list_json", viPham.ListRecCanhBao },
                     { "" +
                     "camera_name", tenCameras },
-                    { "processing_ip", MainForm.configs.ipMayTinh },
+                    { "processing_ip", DungChung.configs.ipMayTinh },
                     { "" +
                     "longitude", hieuUngAIs.kinhDo },
                     { "latitude", hieuUngAIs.viDo },
                 };
-                object ob = MainForm.configs.Try(() => (object)MainForm.configs.Repo.Events.InsertEvent(EventTypes.FireSmoke, cols_commandString), (object)null);
+                object ob = DungChung.configs.Try(() => (object)DungChung.configs.Repo.Events.InsertEvent(EventTypes.FireSmoke, cols_commandString), (object)null);
 
                 Int64 idEvent = 0;
                 if (ob != null)
@@ -323,10 +323,10 @@ namespace STM_AnNinh.Cameras
                         { "latitude", hieuUngAIs.viDo },
                     };
 
-                    MainForm.configs.Try(() => { MainForm.configs.Repo.Events.InsertTemp(EventTypes.FireSmoke, cols_commandTemp); return true; });
+                    DungChung.configs.Try(() => { DungChung.configs.Repo.Events.InsertTemp(EventTypes.FireSmoke, cols_commandTemp); return true; });
 
                     //ghi hình
-                    Task.Run(() => MainForm.configs.ghiHinhFileMp4(hieuUngAIs.linkGhiHinh, viPham.FileAnh + ".mp4"));
+                    Task.Run(() => DungChung.configs.ghiHinhFileMp4(hieuUngAIs.linkGhiHinh, viPham.FileAnh + ".mp4"));
 
                     if (idEvent > 0)
                     {
@@ -340,7 +340,7 @@ namespace STM_AnNinh.Cameras
                         kqKhoiChay.MaSoDiemGS = currentDiemGS.MaSoDiemGS;
                         kqKhoiChay.KinhDo = currentDiemGS.KinhDo.ToString();
                         kqKhoiChay.ViDo = currentDiemGS.ViDo.ToString();
-                        kqKhoiChay.IpMayXuLy = MainForm.configs.ipMayTinh;
+                        kqKhoiChay.IpMayXuLy = DungChung.configs.ipMayTinh;
                         kqKhoiChay.EventDateTime = eventDateTime;
                         kqKhoiChay.IsDoiChieuOK = false;
                         kqKhoiChay.LoaiBaoCao = "khoi_chay";

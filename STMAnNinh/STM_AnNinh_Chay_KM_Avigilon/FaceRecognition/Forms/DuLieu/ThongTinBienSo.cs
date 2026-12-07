@@ -50,7 +50,7 @@ namespace STM_AnNinh.Forms.DuLieu
 
                 if (File.Exists(objectBS.PathImageAIObj))
                 {
-                    MainForm.configs.LoadAnh(objectBS.PathImageAIObj, picBienSo);
+                    DungChung.configs.LoadAnh(objectBS.PathImageAIObj, picBienSo);
                 }
                 else
                 {
@@ -103,7 +103,7 @@ namespace STM_AnNinh.Forms.DuLieu
 
                 if (File.Exists(objectBS.PathImageAIObj))
                 {
-                    MainForm.configs.LoadAnh(objectBS.PathImageAIObj, picBienSo);
+                    DungChung.configs.LoadAnh(objectBS.PathImageAIObj, picBienSo);
                 }
                 else
                 {
@@ -122,7 +122,7 @@ namespace STM_AnNinh.Forms.DuLieu
                 if (picAnhToanCanh.Image != null)
                 {
                     btnBatZoom.Visible = true;
-                    MainForm.configs.SaveImage((Bitmap)picAnhToanCanh.Image, Application.StartupPath + "/XemAnh/XemAnh.jpg");
+                    DungChung.configs.SaveImage((Bitmap)picAnhToanCanh.Image, Application.StartupPath + "/XemAnh/XemAnh.jpg");
                 }
 
                 txtTenDiemGS.Text = "Tên điểm GS: " + objectBS.TenCam;
@@ -388,7 +388,7 @@ namespace STM_AnNinh.Forms.DuLieu
         {
             try
             {
-                if (MainForm.configs.currentUser == null)
+                if (DungChung.configs.currentUser == null)
                 {
                     frmMessage frmMsg = new frmMessage();
                     frmMsg.Message = StaticPool.language != "en-US" ? "Chưa đăng nhập" : "Not Logged In";
@@ -401,7 +401,7 @@ namespace STM_AnNinh.Forms.DuLieu
                 {
                     // Sự kiện biển số lưu ở Elasticsearch (không có cột review như khuôn mặt) nên ghi nhận vào log
                     Configuration.logger.Information("Xac nhan xu ly bien so " + (objectBS != null ? objectBS.BienSo : "") +
-                        ", nguoi xu ly: " + MainForm.configs.currentUser.Name + ", ly do: " + frm.LyDo);
+                        ", nguoi xu ly: " + DungChung.configs.currentUser.Name + ", ly do: " + frm.LyDo);
                     this.Close();
                 }
             }
@@ -419,7 +419,7 @@ namespace STM_AnNinh.Forms.DuLieu
         {
             try
             {
-                if (MainForm.configs.currentUser == null)
+                if (DungChung.configs.currentUser == null)
                 {
                     frmMessage frm = new frmMessage();
                     frm.Message = StaticPool.language != "en-US" ? "Bạn chưa đăng nhập" : "You are not logged in yet";
@@ -428,7 +428,7 @@ namespace STM_AnNinh.Forms.DuLieu
                 }
                 else
                 {
-                    if (MainForm.configs.currentUser.Has("employee.create"))
+                    if (DungChung.configs.currentUser.Has("employee.create"))
                     {
                         btnDacTinh_Click(sender, e);
                         frmChiTietXeCB frm = new frmChiTietXeCB();
@@ -441,7 +441,7 @@ namespace STM_AnNinh.Forms.DuLieu
                         Loop:
                         if (frm.ShowDialog() == DialogResult.OK)
                         {
-                            Vehicle vehicleBlackList = MainForm.configs.vehicles.GetVehicleByPlateNumber(frm.PlateNumber);
+                            Vehicle vehicleBlackList = DungChung.configs.vehicles.GetVehicleByPlateNumber(frm.PlateNumber);
 
                             if (vehicleBlackList != null)
                             {
@@ -456,7 +456,7 @@ namespace STM_AnNinh.Forms.DuLieu
                                 goto Loop;
                             }
 
-                            if (MainForm.configs.AddVehicle(frm.PlateNumber,
+                            if (DungChung.configs.AddVehicle(frm.PlateNumber,
                                                             frm.VehicleType,
                                                             frm.VehicleColor,
                                                             frm.VehicleBrand,
@@ -489,7 +489,7 @@ namespace STM_AnNinh.Forms.DuLieu
                                                             frm.Status,
                                                             frm.Description))
                             {
-                                MainForm.configs.LoadVehicle();
+                                DungChung.configs.LoadVehicle();
                                 if (checkStatus == 0)
                                 {
                                     Configuration.logger.Information("Them bien so den: " + frm.PlateNumber);

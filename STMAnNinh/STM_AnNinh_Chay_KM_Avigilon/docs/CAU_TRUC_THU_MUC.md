@@ -80,19 +80,11 @@ csproj kiểu cũ (không tự quét file): thêm file mới phải thêm `<Comp
 
 Mong muốn: `Forms → Cameras / Controls / Integration → Core → Data → Models`. Tầng dưới không được `using` tầng trên.
 
-Hiện trạng (đếm theo các dòng `using`, bỏ file Designer):
+Kho cấu hình và bộ dọn thư mục dùng chung nằm ở `Core/DungChung.cs` (`DungChung.configs`, `DungChung.recycleController`), không nằm trong `MainForm`. Vì vậy `Data`, `Models`, `Integration` không còn `using` lên `Forms`.
 
-| Thư mục | Số file | Đang phụ thuộc |
-|---|---|---|
-| Cameras | 12 | Core, **Forms**, Models, Data |
-| Controls | 14 | Core, **Forms**, Models, Data |
-| Core | 21 | Data, Pg, **Forms**, Models |
-| Integration | 9 | Core, **Forms**, Pg |
-| Models | 21 | **Forms** |
-| Data | 13 | Core, Models |
-| Forms | 58 | Core, Cameras, Controls, Models, Data, Integration |
+Còn lại 9 file (1 ở Cameras, 7 ở Controls, 1 ở Core) mở thẳng một cửa sổ nên cần `using` lên `Forms` (chủ ý, không phải lỗi thiết kế): `ucCamera.cs` mở `frmImageSetting`, 7 panel trong `Controls/` mở hộp thoại `ThongTin*` (`Forms.DuLieu`), `Configuration.cs` hiện `frmMessage`. Muốn bỏ hẳn thì để các lớp này phát sự kiện, `Forms` đăng ký mở cửa sổ.
 
-Các phụ thuộc ngược (in đậm) chỉ có một nguyên nhân: kho cấu hình dùng chung nằm trong `MainForm` (`MainForm.configs`: 263 chỗ ngoài `Forms`, 1033 chỗ tổng cộng; `MainForm.recycleController`: 3 chỗ). Dọn dần: chuyển hai trường static này sang `Core`, rồi bỏ `using STM_AnNinh.Forms.Main` ở các tầng dưới. Chưa làm vì đổi code, không chỉ chuyển chỗ.
+Công tắc tính năng đặt bằng hằng số trong code (ví dụ `VeNhanhOCamera.BatVeNhanh`), không đọc từ file ngoài.
 
 ## 6. Làm theo ở project khác
 

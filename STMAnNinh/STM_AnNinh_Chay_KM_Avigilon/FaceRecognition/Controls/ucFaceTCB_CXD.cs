@@ -8,9 +8,9 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
-using STM_AnNinh.Forms.DuLieu;
-using STM_AnNinh.Forms.Main;
 using STM_AnNinh.Models.KetQua;
+using STM_AnNinh.Core;
+using STM_AnNinh.Forms.DuLieu;
 
 namespace STM_AnNinh.Controls
 {
@@ -31,12 +31,12 @@ namespace STM_AnNinh.Controls
             {
                 objectKM = value;
 
-                MainForm.configs.SetControlPropertyValue(lblDatetime, "Text",  objectKM.EventDateTime.ToString("HH:mm:ss dd/MM/yyyy"));
+                DungChung.configs.SetControlPropertyValue(lblDatetime, "Text",  objectKM.EventDateTime.ToString("HH:mm:ss dd/MM/yyyy"));
 
                 #region setAnh
                 if (File.Exists(value.PathImageAIObj))
                 {
-                    MainForm.configs.LoadAnh(value.PathImageAIObj, picAnhHienTai);
+                    DungChung.configs.LoadAnh(value.PathImageAIObj, picAnhHienTai);
                 }
                 #endregion
             }
@@ -46,7 +46,7 @@ namespace STM_AnNinh.Controls
         {
             if (picAnhHienTai.Image != null)
             {
-                MainForm.configs.isKichHienThongTinBS = true;
+                DungChung.configs.isKichHienThongTinBS = true;
                 if (objectKM.IsDoiChieuOK)
                 {
                     ThongTinKhuonMatGiong frm = new ThongTinKhuonMatGiong();

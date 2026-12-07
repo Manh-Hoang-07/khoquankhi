@@ -30,7 +30,6 @@ using static System.Windows.Forms.VisualStyles.VisualStyleElement.StartPanel;
 using Rectangle = System.Drawing.Rectangle;
 using STM_AnNinh.Core;
 using STM_AnNinh.Data.Repository;
-using STM_AnNinh.Forms.Main;
 using STM_AnNinh.Models.AI;
 using STM_AnNinh.Models.KetQua;
 
@@ -217,12 +216,12 @@ namespace STM_AnNinh.Cameras
                     // Lấy vùng hình chữ nhật bao quanh các điểm
                     Rectangle recCanhBao = GetBoundingRectangle(hieuUngAIs.polyRoiDi);
 
-                    Bitmap bmpNew = MainForm.configs.NapAnhBanSao(fileAnhGoc);
+                    Bitmap bmpNew = DungChung.configs.NapAnhBanSao(fileAnhGoc);
                     if (!File.Exists(fileAnhViPham + ".jpg"))
                     {
-                        Bitmap bmpCropBienSo = MainForm.configs.CropImage(bmpNew, recCanhBao);
+                        Bitmap bmpCropBienSo = DungChung.configs.CropImage(bmpNew, recCanhBao);
                         if (bmpCropBienSo != null)
-                            MainForm.configs.SaveImage(bmpCropBienSo, fileAnhViPham + ".jpg");
+                            DungChung.configs.SaveImage(bmpCropBienSo, fileAnhViPham + ".jpg");
                     }
 
                     //luu ảnh
@@ -234,7 +233,7 @@ namespace STM_AnNinh.Cameras
                     }
 
                     //save file
-                    MainForm.configs.SaveImage(bmpNew, fileAnhViPham);
+                    DungChung.configs.SaveImage(bmpNew, fileAnhViPham);
                 }
                 catch (Exception ex)
                 {
@@ -276,7 +275,7 @@ namespace STM_AnNinh.Cameras
                         kqRoiDi.MaSoDiemGS = currentDiemGS.MaSoDiemGS;
                         kqRoiDi.KinhDo = currentDiemGS.KinhDo.ToString();
                         kqRoiDi.ViDo = currentDiemGS.ViDo.ToString();
-                        kqRoiDi.IpMayXuLy = MainForm.configs.ipMayTinh;
+                        kqRoiDi.IpMayXuLy = DungChung.configs.ipMayTinh;
                         kqRoiDi.EventDateTime = eventDateTime;
                         kqRoiDi.IsDoiChieuOK = false;
                         kqRoiDi.RecCanhBao = Rectangle.Empty;
@@ -470,15 +469,15 @@ namespace STM_AnNinh.Cameras
                     listDSCanhBaoVungCams.Add(tainanKoBienSo);
                 }
 
-                Bitmap bmpNew = MainForm.configs.NapAnhBanSao(fileAnhGoc);
+                Bitmap bmpNew = DungChung.configs.NapAnhBanSao(fileAnhGoc);
                 if (!File.Exists(fileAnhViPham + ".jpg"))
                 {
-                    Bitmap bmpCropBienSo = MainForm.configs.CropImage(bmpNew, recCanhBao);
+                    Bitmap bmpCropBienSo = DungChung.configs.CropImage(bmpNew, recCanhBao);
                     Rectangle recKM = new Rectangle(recCanhBao.X,  recCanhBao.Y, recCanhBao.Width, (int)(recCanhBao.Height * 0.2));
-                    Bitmap bmpCropKM = MainForm.configs.CropImage(bmpNew, recKM);
+                    Bitmap bmpCropKM = DungChung.configs.CropImage(bmpNew, recKM);
                     if (bmpCropBienSo != null)
-                        MainForm.configs.SaveImage(bmpCropBienSo, fileAnhViPham + ".jpg");
-                        MainForm.configs.SaveImage(bmpCropKM, fileAnhViPham + "KM.jpg");
+                        DungChung.configs.SaveImage(bmpCropBienSo, fileAnhViPham + ".jpg");
+                        DungChung.configs.SaveImage(bmpCropKM, fileAnhViPham + "KM.jpg");
                 }
 
                 //luu ảnh
@@ -490,7 +489,7 @@ namespace STM_AnNinh.Cameras
                 }
 
                 //save file
-                MainForm.configs.SaveImage(bmpNew, fileAnhViPham);
+                DungChung.configs.SaveImage(bmpNew, fileAnhViPham);
 
                 ViPhamAnNinh viPham = new ViPhamAnNinh();
                 viPham.EventDateTime = eventDateTime;
@@ -530,11 +529,11 @@ namespace STM_AnNinh.Cameras
                     { "monitoring_limit_area", viPham.VungGioiHanGiamSat },
                     { "rec_list_json", viPham.ListRecCanhBao },
                     { "camera_name", tenCameras },
-                    { "processing_ip", MainForm.configs.ipMayTinh },
+                    { "processing_ip", DungChung.configs.ipMayTinh },
                     { "longitude", currentDiemGS.KinhDo.ToString() },
                     { "latitude", currentDiemGS.ViDo.ToString() },
                 };
-                object ob = MainForm.configs.Try(() => (object)MainForm.configs.Repo.Events.InsertEvent(EventTypes.RestrictedArea, cols_commandString), (object)null);
+                object ob = DungChung.configs.Try(() => (object)DungChung.configs.Repo.Events.InsertEvent(EventTypes.RestrictedArea, cols_commandString), (object)null);
 
                 Int64 idEvent = 0;
                 if (ob != null)
@@ -562,12 +561,12 @@ namespace STM_AnNinh.Cameras
                         { "monitoring_limit_area", viPham.VungGioiHanGiamSat },
                         { "rec_list_json", viPham.ListRecCanhBao },
                         { "camera_name", tenCameras },
-                        { "processing_ip", MainForm.configs.ipMayTinh },
+                        { "processing_ip", DungChung.configs.ipMayTinh },
                         { "longitude", currentDiemGS.KinhDo.ToString() },
                         { "latitude", currentDiemGS.ViDo.ToString() },
                     };
 
-                    MainForm.configs.Try(() => { MainForm.configs.Repo.Events.InsertTemp(EventTypes.RestrictedArea, cols_commandTemp); return true; });
+                    DungChung.configs.Try(() => { DungChung.configs.Repo.Events.InsertTemp(EventTypes.RestrictedArea, cols_commandTemp); return true; });
 
                     if (idEvent > 0 && !isXoaTam)
                     {
@@ -581,7 +580,7 @@ namespace STM_AnNinh.Cameras
                         kqVungCam.MaSoDiemGS = currentDiemGS.MaSoDiemGS;
                         kqVungCam.KinhDo = currentDiemGS.KinhDo.ToString();
                         kqVungCam.ViDo = currentDiemGS.ViDo.ToString();
-                        kqVungCam.IpMayXuLy = MainForm.configs.ipMayTinh;
+                        kqVungCam.IpMayXuLy = DungChung.configs.ipMayTinh;
                         kqVungCam.EventDateTime = eventDateTime;
                         kqVungCam.IsDoiChieuOK = false;
                         kqVungCam.RecCanhBao = recCanhBao;

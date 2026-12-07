@@ -26,7 +26,6 @@ using SilverSea.Registration;
 using SilverSea.Untilities;
 using SilverSea.Video.Tools;
 using STM_AnNinh.Data.Repository;
-using STM_AnNinh.Forms.Main;
 using STM_AnNinh.Models.NguoiDung;
 
 namespace STM_AnNinh.Core
@@ -134,7 +133,7 @@ namespace STM_AnNinh.Core
                     nextNhomUserID = nhomUser.ID + 1;
 
                     string mota = "Thêm vai trò mới " + nhomUser.TenNhom;
-                    MainForm.configs.GhiLog(mota);
+                    DungChung.configs.GhiLog(mota);
 
                     return true;
                 }
@@ -159,7 +158,7 @@ namespace STM_AnNinh.Core
                 if (currentUser != null && currentUser.IdNhomUser == nhomUser.ID)
                     currentUser.Permissions = new HashSet<string>(nhomUser.Permissions);
                 string mota = "Sửa vai trò " + nhomUser.TenNhom;
-                MainForm.configs.GhiLog(mota);
+                DungChung.configs.GhiLog(mota);
 
                 return true;
             }
@@ -181,7 +180,7 @@ namespace STM_AnNinh.Core
                     {
                         nhomUsers.Remove(nhomUser);
                         string mota = "Xóa vai trò " + nhomUser.TenNhom;
-                        MainForm.configs.GhiLog(mota);
+                        DungChung.configs.GhiLog(mota);
 
                         return true;
                     }
@@ -318,7 +317,7 @@ namespace STM_AnNinh.Core
                 nextUserID = user.ID + 1;
 
                 string mota = "Thêm tài khoản mới " + user.Name;
-                MainForm.configs.GhiLog(mota);
+                DungChung.configs.GhiLog(mota);
 
                 return true;
             }
@@ -340,7 +339,7 @@ namespace STM_AnNinh.Core
                 SyncUserPermissions(user);
                 user = userNew;
                 string mota = "Sửa tài khoản " + user.Name;
-                MainForm.configs.GhiLog(mota);
+                DungChung.configs.GhiLog(mota);
 
                 return true;
             }
@@ -363,7 +362,7 @@ namespace STM_AnNinh.Core
                     {
                         users.Remove(user);
                         string mota = "Xóa tài khoản mới " + user.Name;
-                        MainForm.configs.GhiLog(mota);
+                        DungChung.configs.GhiLog(mota);
 
                         return true;
                     }
@@ -429,7 +428,7 @@ namespace STM_AnNinh.Core
                 currentUser.PasswordHash = hash;
                 currentUser.Password = "";
                 string mota = "Đổi mật khẩu " + currentUser.Name;
-                MainForm.configs.GhiLog(mota);
+                DungChung.configs.GhiLog(mota);
 
                 return true;
             }

@@ -3,8 +3,8 @@ using System;
 using System.Collections.Generic;
 using System.Drawing;
 using System.Text;
-using STM_AnNinh.Forms.Main;
 using STM_AnNinh.Models.KetQua;
+using STM_AnNinh.Core;
 
 namespace STM_AnNinh.Models.AI
 {
@@ -89,7 +89,7 @@ namespace STM_AnNinh.Models.AI
             face_id = "";
             face_name = "";
             reg_mode = 0;
-            key = MainForm.configs.apiFaceKey;
+            key = DungChung.configs.apiFaceKey;
         }
         public string reg_img_path { get; set; }
         public string face_id { get; set; }
@@ -105,7 +105,7 @@ namespace STM_AnNinh.Models.AI
         {
             face_vector1 = "";
             face_vector2 = "";
-            key = MainForm.configs.apiFaceKey;
+            key = DungChung.configs.apiFaceKey;
         }
         public string face_vector1 { get; set; }
         public string face_vector2 { get; set; }
@@ -134,7 +134,7 @@ namespace STM_AnNinh.Models.AI
             face_h_max = 0;
             faceAI_mode = 1;
             save_database = 1;
-            key = MainForm.configs.apiFaceKey;
+            key = DungChung.configs.apiFaceKey;
         }
         public string input_img_path { get; set; }
         public string output_img_path { get; set; }
@@ -197,7 +197,7 @@ namespace STM_AnNinh.Models.AI
             plate_h_min = 0;
             plate_h_max = 0;
             modexuly = 0; //0 - emotion + kinh, 1 - emotion only, 2 - kinh only
-            key = MainForm.configs.apiFaceEmotionKey;
+            key = DungChung.configs.apiFaceEmotionKey;
         }
         public string fileanh { get; set; }
         public int rec_gh_x { get; set; }
@@ -220,7 +220,7 @@ namespace STM_AnNinh.Models.AI
             fileanh = "";
             fileanhluu = "";
             modexuly = 0; //0 - pose dung cho vung cam, 1 - phat hien nguoi nga/nam
-            key = MainForm.configs.apiPoseKey;
+            key = DungChung.configs.apiPoseKey;
         }
         public string fileanh { get; set; }
         public string fileanhluu { get; set; }
@@ -243,7 +243,7 @@ namespace STM_AnNinh.Models.AI
             plate_h_min = 0;
             plate_h_max = 0;
             modexuly = 0; //0 - vu khi + chay khoi, 1 - vu khi only, 2 - chay khoi only        
-            key = MainForm.configs.apiVuKhiKey;
+            key = DungChung.configs.apiVuKhiKey;
             sizeanhdetect = 1; //0-320, 1-640 cỡ ảnh detect biển số
         }
         public string fileanh { get; set; }
@@ -266,7 +266,7 @@ namespace STM_AnNinh.Models.AI
         public ThongTinRequestDanhNhau()
         {
             listfileanhs = new List<string>();
-            key = MainForm.configs.apiDanhNhauKey;
+            key = DungChung.configs.apiDanhNhauKey;
         }
         public List<string> listfileanhs { get; set; }
         public string key { get; set; }
@@ -287,7 +287,7 @@ namespace STM_AnNinh.Models.AI
             object_h_min = 0;
             object_h_max = 0;
             re_check = false;
-            key = MainForm.configs.apiVuKhiKey;
+            key = DungChung.configs.apiVuKhiKey;
         }
         public string fileanh { get; set; }
         public int rec_gh_x { get; set; }
@@ -318,7 +318,7 @@ namespace STM_AnNinh.Models.AI
             plate_h_max = 0;
             modexuly = 0; //0 - bienso + phanloai, 1 - Bien so only, 2 - OCR only, 3 - bienso + phanloai + mauxe, 4 - mauxe only (mau xe co dau xe, duoi xe)
             //# modexuly giao thong : 0-head + MuBaoHiem, 1-Head only, 2-MyBaoHiem only, 3-tainan only (phien ban AI head khong chinh xac)
-            key = MainForm.configs.apiBienSoKey;
+            key = DungChung.configs.apiBienSoKey;
             sizeanhdetect = 1; //0-320, 1-640 cỡ ảnh detect biển số
             crop_plate = 0; // Từ bản AI 30.5.20223 có thêm tham số này : 0 la như cũ; 1 la có cropt ảnh BS dạng BaseString64
             crop_vehicle = 0;

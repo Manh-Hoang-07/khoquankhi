@@ -19,10 +19,13 @@ namespace STM_AnNinh.Cameras
     /// Ở đây khung hình được thu nhỏ sẵn trên luồng giải mã (chỉ đọc các điểm ảnh cần dùng), luồng giao diện chỉ dán ảnh nhỏ.
     /// Khung hình gốc trong trình phát giữ nguyên nên ảnh chụp cho AI không đổi.
     /// Khi trình phát được chuyển sang cửa sổ khác (thiết lập, xem lớn) thì dùng lại cách vẽ của thư viện.
-    /// Tắt: tạo file configFile\tat_ve_nhanh.txt rồi khởi động lại phần mềm.
+    /// Tắt: đặt BatVeNhanh = false rồi build lại.
     /// </summary>
     public sealed class VeNhanhOCamera
     {
+        /// <summary>Công tắc vẽ nhanh. Đặt false (rồi build lại) để quay về cách vẽ gốc của thư viện.</summary>
+        public const bool BatVeNhanh = true;
+
         private const BindingFlags RiengTu = BindingFlags.Instance | BindingFlags.NonPublic;
         private static readonly FieldInfo truongThongBao = typeof(VideoSourcePlayer).GetField("lastMessage", RiengTu);
         private static readonly FieldInfo truongDangDung = typeof(VideoSourcePlayer).GetField("requestedToStop", RiengTu);
@@ -60,7 +63,7 @@ namespace STM_AnNinh.Cameras
             if (player == null) return;     // trình phát SDK của hãng tự vẽ
             try
             {
-                if (File.Exists(Path.Combine(Application.StartupPath, "configFile", "tat_ve_nhanh.txt")))
+                if (!BatVeNhanh)
                     return;
                 if (truongThongBao == null || truongDangDung == null || truongFps == null || truongDangGhi == null || hamVeGoc == null)
                 {

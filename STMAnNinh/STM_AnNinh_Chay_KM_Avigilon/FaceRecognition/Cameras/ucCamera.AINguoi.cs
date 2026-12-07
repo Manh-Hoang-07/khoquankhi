@@ -28,8 +28,8 @@ using SilverSea.Video.Tools;
 
 using static System.Windows.Forms.VisualStyles.VisualStyleElement.StartPanel;
 using Rectangle = System.Drawing.Rectangle;
-using STM_AnNinh.Forms.Main;
 using STM_AnNinh.Models.AI;
+using STM_AnNinh.Core;
 
 namespace STM_AnNinh.Cameras
 {
@@ -49,7 +49,7 @@ namespace STM_AnNinh.Cameras
                 LogInfo_Debug("CAM " + currentCamera.ID + "-" + currentCamera.Name + " start NDNGUOI, " + ngayGio.ToString("dd/MM/yyyy HH:mm:ss.fff"));
 
                 #region send request to AI SERVER
-                string diaChiAPI = "http://" + MainForm.configs.apiHeadIP + ":" + MainForm.configs.apiHeadPort.ToString();
+                string diaChiAPI = "http://" + DungChung.configs.apiHeadIP + ":" + DungChung.configs.apiHeadPort.ToString();
                 var client = new RestSharp.RestClient(diaChiAPI);
                 client.Timeout = 5000;
 
@@ -72,7 +72,7 @@ namespace STM_AnNinh.Cameras
                 ttRequet.plate_h_max = currentCamera.MaxPlateHeight;
                 //modexuly : 0-head + nguoi, 1-Head only, 2-Nguoi only, 3-ColorAI only
                 ttRequet.modexuly = 0; /*Sử dụng mô hình người của YOLO để nhận dạng*/
-                ttRequet.key = MainForm.configs.apiHeadKey;
+                ttRequet.key = DungChung.configs.apiHeadKey;
 
                 request.AddJsonBody(ttRequet);
                 var response = client.Execute(request);

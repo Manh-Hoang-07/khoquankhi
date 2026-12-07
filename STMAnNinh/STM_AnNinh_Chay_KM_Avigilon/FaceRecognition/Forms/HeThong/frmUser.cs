@@ -138,9 +138,9 @@ namespace STM_AnNinh.Forms.HeThong
         {
             try
             {
-                MainForm.configs.DisplayNhomUsers(cbxTenNhom);
+                DungChung.configs.DisplayNhomUsers(cbxTenNhom);
 
-                NhomUser role = MainForm.configs.nhomUsers.GetNhomUserByID(user.IdNhomUser);
+                NhomUser role = DungChung.configs.nhomUsers.GetNhomUserByID(user.IdNhomUser);
                 if (role != null)
                 {
                     cbxTenNhom.Text = role.TenNhom;
@@ -153,7 +153,7 @@ namespace STM_AnNinh.Forms.HeThong
                 txtDescription.Text = user.Description;
 
                 // dựng bảng quyền từ DB rồi hiện quyền của vai trò đang chọn
-                dgvPermissions.Bind(MainForm.configs.GetAllPermissions(), role != null ? role.Permissions : null);
+                dgvPermissions.Bind(DungChung.configs.GetAllPermissions(), role != null ? role.Permissions : null);
                 dgvPermissions.ClearSelection();
                 btnOK.Enabled = txtName.Text != "" && txtLogin.Text != "" && cbxTenNhom.SelectedIndex >= 0;
             }
@@ -167,7 +167,7 @@ namespace STM_AnNinh.Forms.HeThong
         {
             if (txtName.Text != user.Name)
             {
-                if (MainForm.configs.users.GetUserByName(txtName.Text) != null)
+                if (DungChung.configs.users.GetUserByName(txtName.Text) != null)
                 {
                     MessageBox.Show("Đã tồn tại Người sử dụng này. Hãy nhập tên khác.", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                     return;
@@ -176,7 +176,7 @@ namespace STM_AnNinh.Forms.HeThong
 
             if (txtLogin.Text != user.Login)
             {
-                if (MainForm.configs.users.GetUserByLogin(txtLogin.Text) != null)
+                if (DungChung.configs.users.GetUserByLogin(txtLogin.Text) != null)
                 {
                     MessageBox.Show("Đã tồn tại Người sử dụng với tên truy cập này. Hãy nhập tên truy cập khác.", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                     return;
@@ -192,7 +192,7 @@ namespace STM_AnNinh.Forms.HeThong
             user.Name = txtName.Text;
             user.Login = txtLogin.Text;
             user.Password = txtPassword.Text;
-            NhomUser selected = MainForm.configs.nhomUsers.GetNhomUserByName(cbxTenNhom.Text);
+            NhomUser selected = DungChung.configs.nhomUsers.GetNhomUserByName(cbxTenNhom.Text);
             if (selected == null)
             {
                 MessageBox.Show(StaticPool.language != "en-US" ? "Hãy chọn Vai trò cho người dùng." : "Please select a Role for the user.", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
@@ -216,7 +216,7 @@ namespace STM_AnNinh.Forms.HeThong
 
         private void cbxTenNhom_SelectedIndexChanged(object sender, EventArgs e)
         {
-            NhomUser role = MainForm.configs.nhomUsers.GetNhomUserByName(cbxTenNhom.Text);
+            NhomUser role = DungChung.configs.nhomUsers.GetNhomUserByName(cbxTenNhom.Text);
             dgvPermissions.SetSelected(role != null ? role.Permissions : null);
             txtName_TextChanged(null, null);
         }

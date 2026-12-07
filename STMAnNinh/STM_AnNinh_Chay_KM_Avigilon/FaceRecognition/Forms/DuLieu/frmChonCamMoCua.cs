@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Windows.Forms;
 using STM_AnNinh.Forms.Main;
+using STM_AnNinh.Core;
 
 namespace STM_AnNinh.Forms.DuLieu
 {
@@ -27,29 +28,29 @@ namespace STM_AnNinh.Forms.DuLieu
         }
         private void frmEditPlateNumber_Load(object sender, EventArgs e)
         {
-            chkCam1.Enabled = MainForm.configs.cameras[0].Enable;
-            chkCam1.Text = MainForm.configs.cameras[0].TextOverlay;
+            chkCam1.Enabled = DungChung.configs.cameras[0].Enable;
+            chkCam1.Text = DungChung.configs.cameras[0].TextOverlay;
 
-            chkCam2.Enabled = MainForm.configs.cameras[1].Enable;
-            chkCam2.Text = MainForm.configs.cameras[1].TextOverlay;
+            chkCam2.Enabled = DungChung.configs.cameras[1].Enable;
+            chkCam2.Text = DungChung.configs.cameras[1].TextOverlay;
 
-            chkCam3.Enabled = MainForm.configs.cameras[2].Enable;
-            chkCam3.Text = MainForm.configs.cameras[2].TextOverlay;
+            chkCam3.Enabled = DungChung.configs.cameras[2].Enable;
+            chkCam3.Text = DungChung.configs.cameras[2].TextOverlay;
 
-            chkCam4.Enabled = MainForm.configs.cameras[3].Enable;
-            chkCam4.Text = MainForm.configs.cameras[3].TextOverlay;
+            chkCam4.Enabled = DungChung.configs.cameras[3].Enable;
+            chkCam4.Text = DungChung.configs.cameras[3].TextOverlay;
 
-            chkCam5.Enabled = MainForm.configs.cameras[4].Enable;
-            chkCam5.Text = MainForm.configs.cameras[4].TextOverlay;
+            chkCam5.Enabled = DungChung.configs.cameras[4].Enable;
+            chkCam5.Text = DungChung.configs.cameras[4].TextOverlay;
 
-            chkCam6.Enabled = MainForm.configs.cameras[5].Enable;
-            chkCam6.Text = MainForm.configs.cameras[5].TextOverlay;
+            chkCam6.Enabled = DungChung.configs.cameras[5].Enable;
+            chkCam6.Text = DungChung.configs.cameras[5].TextOverlay;
 
-            chkCam7.Enabled = MainForm.configs.cameras[6].Enable;
-            chkCam7.Text = MainForm.configs.cameras[6].TextOverlay;
+            chkCam7.Enabled = DungChung.configs.cameras[6].Enable;
+            chkCam7.Text = DungChung.configs.cameras[6].TextOverlay;
 
-            chkCam8.Enabled = MainForm.configs.cameras[7].Enable;
-            chkCam8.Text = MainForm.configs.cameras[7].TextOverlay;
+            chkCam8.Enabled = DungChung.configs.cameras[7].Enable;
+            chkCam8.Text = DungChung.configs.cameras[7].TextOverlay;
             
             if (listIndexCameraMoCua != "")
             {

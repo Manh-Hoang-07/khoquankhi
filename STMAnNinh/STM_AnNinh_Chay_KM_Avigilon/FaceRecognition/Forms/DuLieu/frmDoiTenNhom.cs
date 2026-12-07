@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Windows.Forms;
 using STM_AnNinh.Forms.Main;
+using STM_AnNinh.Core;
 
 
 namespace STM_AnNinh.Forms.DuLieu
@@ -37,12 +38,12 @@ namespace STM_AnNinh.Forms.DuLieu
         // form load
         private void frmTicket_Load(object sender, EventArgs e)
         {
-            if (MainForm.configs.dsNhom.Count > 0)
+            if (DungChung.configs.dsNhom.Count > 0)
             {
-                for (int i = 0; i < MainForm.configs.dsNhom.Count; i++)
+                for (int i = 0; i < DungChung.configs.dsNhom.Count; i++)
                 {
-                    if (MainForm.configs.dsNhom[i] != "")
-                        cbxNhom.Items.Add(MainForm.configs.dsNhom[i]);
+                    if (DungChung.configs.dsNhom[i] != "")
+                        cbxNhom.Items.Add(DungChung.configs.dsNhom[i]);
                 }
             }
         }

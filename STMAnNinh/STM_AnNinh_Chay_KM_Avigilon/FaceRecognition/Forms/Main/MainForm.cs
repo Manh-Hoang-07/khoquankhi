@@ -41,11 +41,8 @@ namespace STM_AnNinh.Forms.Main
     {
         #region variable
         public static Grapevine.Server.RestServer restServer = new Grapevine.Server.RestServer();
-        public static Configuration configs = new Configuration();
         // worker to reconnect sql server
         private int databaseReconnectIndex = 0;
-
-        public static RecycleController recycleController = new RecycleController();
 
         #endregion
 
@@ -78,20 +75,20 @@ namespace STM_AnNinh.Forms.Main
             Configuration.logger.Information("Start Application");
 
             #region load config
-            configs.LayThongTinKhaiBao();
+            DungChung.configs.LayThongTinKhaiBao();
             // lấy địa chỉ IP máy này
-            configs.GetIPAddress();
+            DungChung.configs.GetIPAddress();
 
             // lay thoi gian may chu
-            configs.ServerTimeNow = configs.GetDateTimeFromServer();
+            DungChung.configs.ServerTimeNow = DungChung.configs.GetDateTimeFromServer();
             #endregion
 
-            if (configs.oemInfo == "PMH")
+            if (DungChung.configs.oemInfo == "PMH")
             {
                 /*Thiết lập ẩn các menu không cần thiết*/
                 this.msReport.Visible = false;
             }
-            if (configs.oemInfo == "MOBIFONE")
+            if (DungChung.configs.oemInfo == "MOBIFONE")
             {
                 /*Thiết lập ẩn các menu không cần thiết*/
                 this.msReport.Visible = false;
@@ -469,7 +466,7 @@ namespace STM_AnNinh.Forms.Main
             // Luồng gửi cảnh báo Email/Zalo/SMS; chỉ máy được chọn trong tbl_notify_settings.sender_machine mới gửi
             try
             {
-                notifyService = new NotifyService(configs.db);
+                notifyService = new NotifyService(DungChung.configs.db);
                 notifyService.Start();
             }
             catch (Exception ex)
@@ -555,8 +552,8 @@ namespace STM_AnNinh.Forms.Main
             if (StaticPool.isCoBienSo) chieuCaoMenuDuLieu += icbDL_DSBienSoCB.Height;
             panelSubMenuDuLieu.Height = chieuCaoMenuDuLieu;
 
-            chkGomNhomGiong.Checked = configs.isGomNhomDoiChieuGiong;
-            chkGomNhomKhac.Checked = configs.isGomNhomDoiChieuKhac;
+            chkGomNhomGiong.Checked = DungChung.configs.isGomNhomDoiChieuGiong;
+            chkGomNhomKhac.Checked = DungChung.configs.isGomNhomDoiChieuKhac;
 
             #region For customize form
             formSize = this.ClientSize;
@@ -579,9 +576,9 @@ namespace STM_AnNinh.Forms.Main
             this.Text = StaticPool.SystemName + " - Version " + Application.ProductVersion + StaticPool.demoCode;
 
             // hiển thị tên công ty ở status bar
-            if (configs.companyName != "")
+            if (DungChung.configs.companyName != "")
             {
-                tsStatus.Text = configs.companyName;
+                tsStatus.Text = DungChung.configs.companyName;
             }
 
             // cập nhật trạng thái CSDL
@@ -592,7 +589,7 @@ namespace STM_AnNinh.Forms.Main
             // start timer for synchronize datetime
             ServerTime.Start();
 
-            configs.LoadAppSettingFile();
+            DungChung.configs.LoadAppSettingFile();
 
             #region start AI server
 
@@ -602,20 +599,20 @@ namespace STM_AnNinh.Forms.Main
             Login(null);
             #endregion
 
-            if (!configs.isLockMaxMinProgram)
+            if (!DungChung.configs.isLockMaxMinProgram)
             {
             }
 
-            configs.ptdt_a = (double)(configs.nguongScoreCaoNhat * 100 - configs.nguongScoreThapNhat * 100) / (100 - 50);
-            configs.ptdt_b = configs.nguongScoreThapNhat * 100 - configs.ptdt_a * 50;
-            configs.diemDoiChieuGH = (configs.nguongChonTrackbarDoiChieu * configs.ptdt_a + configs.ptdt_b) * 0.01;
+            DungChung.configs.ptdt_a = (double)(DungChung.configs.nguongScoreCaoNhat * 100 - DungChung.configs.nguongScoreThapNhat * 100) / (100 - 50);
+            DungChung.configs.ptdt_b = DungChung.configs.nguongScoreThapNhat * 100 - DungChung.configs.ptdt_a * 50;
+            DungChung.configs.diemDoiChieuGH = (DungChung.configs.nguongChonTrackbarDoiChieu * DungChung.configs.ptdt_a + DungChung.configs.ptdt_b) * 0.01;
 
-            if (configs.nguongChonTrackbarDoiChieu2 > 0)
-                configs.diemDoiChieuGH2 = (configs.nguongChonTrackbarDoiChieu2 * configs.ptdt_a + configs.ptdt_b) * 0.01;
+            if (DungChung.configs.nguongChonTrackbarDoiChieu2 > 0)
+                DungChung.configs.diemDoiChieuGH2 = (DungChung.configs.nguongChonTrackbarDoiChieu2 * DungChung.configs.ptdt_a + DungChung.configs.ptdt_b) * 0.01;
 
             // gom nhóm
-            chkGomNhomGiong.Checked = configs.isGomNhomDoiChieuGiong;
-            chkGomNhomKhac.Checked = configs.isGomNhomDoiChieuKhac;
+            chkGomNhomGiong.Checked = DungChung.configs.isGomNhomDoiChieuGiong;
+            chkGomNhomKhac.Checked = DungChung.configs.isGomNhomDoiChieuKhac;
 
             // start lane
             StartCamera();
@@ -623,9 +620,9 @@ namespace STM_AnNinh.Forms.Main
             // start MQTT
             StartMqttClient();
 
-            Task.Run(() => configs.DeleteSnapshotTempFiles());
+            Task.Run(() => DungChung.configs.DeleteSnapshotTempFiles());
             DatLaiLayoutGiaoDien();
-            Task.Run(() => configs.taoBangLuuDuLieu());
+            Task.Run(() => DungChung.configs.taoBangLuuDuLieu());
 
             if (!TuDongXoaDuLieuWorker.IsBusy)
             {
@@ -633,7 +630,7 @@ namespace STM_AnNinh.Forms.Main
                 TuDongXoaDuLieuWorker.RunWorkerAsync();
             }
 
-            trangthaiES_Server = MainForm.configs.GetStatus_Elasticsearch_service();
+            trangthaiES_Server = DungChung.configs.GetStatus_Elasticsearch_service();
             tsTrangThaiES.Text = "ES " + trangthaiES_Server;
             this.WindowState = FormWindowState.Maximized;
         }
@@ -657,24 +654,24 @@ namespace STM_AnNinh.Forms.Main
                 TableLayoutColumnStyleCollection styles1 = tableLayoutPanelTong.ColumnStyles;
                 ColumnStyle style11 = styles1[0];
                 //label camera
-                style11.Width = (float)configs.rongPanelCamera;
+                style11.Width = (float)DungChung.configs.rongPanelCamera;
                 ColumnStyle style12 = styles1[1];
                 //label camera
-                style12.Width = 100 - (float)configs.rongPanelCamera;
+                style12.Width = 100 - (float)DungChung.configs.rongPanelCamera;
 
                 //chia theo hàng
                 TableLayoutRowStyleCollection styles2 = tableLayoutPanelTong.RowStyles;
                 //hàng cảnh báo                
                 RowStyle style21 = styles2[0];
-                style21.Height = (float)configs.caoPanelDoiTuong;
+                style21.Height = (float)DungChung.configs.caoPanelDoiTuong;
                 //hàng còn lại
                 RowStyle style22 = styles2[1];
-                style22.Height = 100 - (float)configs.caoPanelDoiTuong;
+                style22.Height = 100 - (float)DungChung.configs.caoPanelDoiTuong;
 
                 //layout hiển thị ảnh liên tục
                 TableLayoutColumnStyleCollection styles3 = tableLayoutPanelDanhSach.ColumnStyles;
                 // tắt nhận dạng khuôn mặt -> ẩn cột "Chưa xác định", phần trống tự chia theo tỉ lệ cho các cột còn lại
-                bool anCotKhuonMat = !StaticPool.isCoKhuonMat || configs.rongPanelKhuonMat == 0;
+                bool anCotKhuonMat = !StaticPool.isCoKhuonMat || DungChung.configs.rongPanelKhuonMat == 0;
                 if (anCotKhuonMat)
                 {
                     //lable khuôn mặt
@@ -683,9 +680,9 @@ namespace STM_AnNinh.Forms.Main
                 }
                 //panel khuon mat
                 ColumnStyle style31 = styles3[1];
-                style31.Width = anCotKhuonMat ? 0 : (float)configs.rongPanelKhuonMat;
+                style31.Width = anCotKhuonMat ? 0 : (float)DungChung.configs.rongPanelKhuonMat;
 
-                if (configs.rongPanelBienSo == 0)
+                if (DungChung.configs.rongPanelBienSo == 0)
                 {
                     //lable bienso
                     ColumnStyle style32 = styles3[2];
@@ -693,9 +690,9 @@ namespace STM_AnNinh.Forms.Main
                 }
                 //panel bien so
                 ColumnStyle style33 = styles3[3];
-                style33.Width = (float)configs.rongPanelBienSo;
+                style33.Width = (float)DungChung.configs.rongPanelBienSo;
 
-                if (configs.rongPanelBienSo + configs.rongPanelKhuonMat == 100)
+                if (DungChung.configs.rongPanelBienSo + DungChung.configs.rongPanelKhuonMat == 100)
                 {
                     //lable damdong
                     ColumnStyle style34 = styles3[4];
@@ -703,7 +700,7 @@ namespace STM_AnNinh.Forms.Main
                 }
                 //panel damdong
                 ColumnStyle style35 = styles3[5];
-                style35.Width = 100 - (float)configs.rongPanelBienSo - (float)configs.rongPanelKhuonMat;
+                style35.Width = 100 - (float)DungChung.configs.rongPanelBienSo - (float)DungChung.configs.rongPanelKhuonMat;
 
                 // Vẽ panel hiển thị camera (2 cột x 5 hàng)
                 TableLayoutColumnStyleCollection stylesCotCam = tableLLayoutPanelCam.ColumnStyles;
@@ -760,10 +757,10 @@ namespace STM_AnNinh.Forms.Main
                         StopCamera();
 
                         // Ngắt kết nối đến CSDL
-                        configs.CloseDatabaseConnection();
+                        DungChung.configs.CloseDatabaseConnection();
 
                         TuDongXoaDuLieuWorker.CancelAsync();
-                        recycleController.Stop();
+                        DungChung.recycleController.Stop();
 
                         // set current system setting 
                         SilverSea.Untilities.SystemUntils.SetCurrentSystemSetting();
@@ -780,7 +777,7 @@ namespace STM_AnNinh.Forms.Main
                     StopCamera();
 
                     // Ngắt kết nối đến CSDL
-                    configs.CloseDatabaseConnection();
+                    DungChung.configs.CloseDatabaseConnection();
 
                     // set current system setting 
                     SilverSea.Untilities.SystemUntils.SetCurrentSystemSetting();
@@ -828,19 +825,19 @@ namespace STM_AnNinh.Forms.Main
 
         private void chkGomNhomGiong_CheckedChanged(object sender, EventArgs e)
         {
-            configs.isGomNhomDoiChieuGiong = chkGomNhomGiong.Checked;
+            DungChung.configs.isGomNhomDoiChieuGiong = chkGomNhomGiong.Checked;
         }
 
         private void chkGomNhomKhac_CheckedChanged(object sender, EventArgs e)
         {
-            configs.isGomNhomDoiChieuKhac = chkGomNhomKhac.Checked;
+            DungChung.configs.isGomNhomDoiChieuKhac = chkGomNhomKhac.Checked;
         }
 
         private void LogInfo_Debug(string infoString)
         {
             if (StaticPool.enableDebug)
             {
-                configs.LogInfo(infoString);
+                DungChung.configs.LogInfo(infoString);
             }
         }
 
@@ -851,7 +848,7 @@ namespace STM_AnNinh.Forms.Main
             frm.ShowDialog(this);
             if (frm.isCoThayDoi)
             {
-                configs.LoadDiemGS();
+                DungChung.configs.LoadDiemGS();
             }
         }
 

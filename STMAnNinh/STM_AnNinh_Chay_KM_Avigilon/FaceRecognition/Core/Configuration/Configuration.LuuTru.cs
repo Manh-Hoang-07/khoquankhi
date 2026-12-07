@@ -25,7 +25,6 @@ using SilverSea.IODevice;
 using SilverSea.Registration;
 using SilverSea.Untilities;
 using SilverSea.Video.Tools;
-using STM_AnNinh.Forms.Main;
 
 namespace STM_AnNinh.Core
 {
@@ -147,19 +146,19 @@ namespace STM_AnNinh.Core
                                     count = 3;
                                     for (int i = 0; i < count; i++)
                                     {
-                                        MainForm.recycleController.AddFolder(folderXoas[i]);
+                                        DungChung.recycleController.AddFolder(folderXoas[i]);
                                         logger.Information("Xoa du lieu tu dong theo dung luong1: " + folderXoas[i]);
                                     }
                                 }
                                 else //xoa ca thu muc thang
                                 {
-                                    MainForm.recycleController.AddFolder(folderCuNhat);
+                                    DungChung.recycleController.AddFolder(folderCuNhat);
                                     logger.Information("Xoa du lieu tu dong theo dung luong2: " + folderCuNhat);
                                 }
                             }
                             else //xoa thu muc thang
                             {
-                                MainForm.recycleController.AddFolder(folderCuNhat);
+                                DungChung.recycleController.AddFolder(folderCuNhat);
                                 logger.Information("1_Xoa du lieu tu dong theo dung luong3: " + folderCuNhat);
                             }
                         }

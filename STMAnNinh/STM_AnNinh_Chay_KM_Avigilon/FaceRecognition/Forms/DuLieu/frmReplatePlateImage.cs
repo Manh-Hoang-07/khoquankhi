@@ -68,7 +68,7 @@ namespace STM_AnNinh.Forms.DuLieu
         {
             try
             {
-                imageOut = MainForm.configs.CropImage(vehicleImage, rect);
+                imageOut = DungChung.configs.CropImage(vehicleImage, rect);
             }
             catch (Exception ex)
             {

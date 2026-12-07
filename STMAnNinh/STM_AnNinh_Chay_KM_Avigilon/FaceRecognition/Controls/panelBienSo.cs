@@ -7,9 +7,8 @@ using System.Windows.Forms;
 using System.IO;
 using System.Security.AccessControl;
 using STM_AnNinh.Core;
-using STM_AnNinh.Forms.DuLieu;
-using STM_AnNinh.Forms.Main;
 using STM_AnNinh.Models.KetQua;
+using STM_AnNinh.Forms.DuLieu;
 
 namespace STM_AnNinh.Controls
 {
@@ -26,7 +25,7 @@ namespace STM_AnNinh.Controls
 
                 string fileAnh = FileAnhHienThi(objectBS);
                 if (fileAnh != null)
-                    MainForm.configs.LoadAnh(fileAnh, pictureBoxBSImage);
+                    DungChung.configs.LoadAnh(fileAnh, pictureBoxBSImage);
             }
         }
 
@@ -81,10 +80,10 @@ namespace STM_AnNinh.Controls
         {
             if (objectBS.IsDoiChieuOK || !objectBS.IsDungDinhDangBS)
             {
-                MainForm.configs.SetControlPropertyValue(labelThongTin, "BackColor", Color.Red);
-                MainForm.configs.SetControlPropertyValue(labelThongTin, "ForeColor", Color.White);
+                DungChung.configs.SetControlPropertyValue(labelThongTin, "BackColor", Color.Red);
+                DungChung.configs.SetControlPropertyValue(labelThongTin, "ForeColor", Color.White);
             }
-            MainForm.configs.SetControlPropertyValue(labelThongTin, "Text", objectBS.BienSo + " \n" + objectBS.TenCam + " " + objectBS.EventDateTime.ToString("HH:mm:ss"));
+            DungChung.configs.SetControlPropertyValue(labelThongTin, "Text", objectBS.BienSo + " \n" + objectBS.TenCam + " " + objectBS.EventDateTime.ToString("HH:mm:ss"));
         }
 
         public string MaUID = Ulid.NewUlid().ToString();
@@ -103,7 +102,7 @@ namespace STM_AnNinh.Controls
 
         public Bitmap FaceImage
         {
-            set { MainForm.configs.SetControlPropertyValue(pictureBoxBSImage, "Image", value); }
+            set { DungChung.configs.SetControlPropertyValue(pictureBoxBSImage, "Image", value); }
         }
 
         private void hienThiChiTiet(object sender, EventArgs e)

@@ -2,9 +2,9 @@
 using System.Drawing;
 using System.Windows.Forms;
 using System.IO;
-using STM_AnNinh.Forms.DuLieu;
-using STM_AnNinh.Forms.Main;
 using STM_AnNinh.Models.KetQua;
+using STM_AnNinh.Core;
+using STM_AnNinh.Forms.DuLieu;
 
 
 namespace STM_AnNinh.Controls
@@ -19,18 +19,18 @@ namespace STM_AnNinh.Controls
                 objectKM = value;
                 if (objectKM.IsDoiChieuOK )
                 {
-                    MainForm.configs.SetControlPropertyValue(labelThongTin, "Text", objectKM.TenDoiTuong + "\n" + objectKM.TenCam + " - " + objectKM.EventDateTime.ToString("HH:mm:ss"));
-                    MainForm.configs.SetControlPropertyValue(labelThongTin, "BackColor", Color.Red);
-                    MainForm.configs.SetControlPropertyValue(labelThongTin, "ForeColor", Color.White);
+                    DungChung.configs.SetControlPropertyValue(labelThongTin, "Text", objectKM.TenDoiTuong + "\n" + objectKM.TenCam + " - " + objectKM.EventDateTime.ToString("HH:mm:ss"));
+                    DungChung.configs.SetControlPropertyValue(labelThongTin, "BackColor", Color.Red);
+                    DungChung.configs.SetControlPropertyValue(labelThongTin, "ForeColor", Color.White);
                 }
                 else
                 {
-                    MainForm.configs.SetControlPropertyValue(labelThongTin, "Text", objectKM.TenCam + " - " + objectKM.EventDateTime.ToString("HH:mm:ss"));
+                    DungChung.configs.SetControlPropertyValue(labelThongTin, "Text", objectKM.TenCam + " - " + objectKM.EventDateTime.ToString("HH:mm:ss"));
                 }
 
                 if (File.Exists(objectKM.PathImageAIObj))
                 {
-                    MainForm.configs.LoadAnh(objectKM.PathImageAIObj, pictureBoxFaceImage);
+                    DungChung.configs.LoadAnh(objectKM.PathImageAIObj, pictureBoxFaceImage);
                 }
             }
         }
@@ -42,7 +42,7 @@ namespace STM_AnNinh.Controls
         {
             set
             {
-                MainForm.configs.SetControlPropertyValue(pictureBoxFaceImage, "Image", value);
+                DungChung.configs.SetControlPropertyValue(pictureBoxFaceImage, "Image", value);
             }
         }
 
@@ -61,7 +61,7 @@ namespace STM_AnNinh.Controls
         {
             if (pictureBoxFaceImage.Image != null)
             {
-                MainForm.configs.isKichHienThongTinBS = true;
+                DungChung.configs.isKichHienThongTinBS = true;
                 if (objectKM.IsDoiChieuOK)
                 {
                     ThongTinKhuonMatGiong frm = new ThongTinKhuonMatGiong();

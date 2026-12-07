@@ -18,7 +18,6 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 using STM_AnNinh.Core;
-using STM_AnNinh.Forms.Main;
 
 namespace STM_AnNinh.Integration.Api
 {
@@ -516,7 +515,7 @@ namespace STM_AnNinh.Integration.Api
                             commandUpdate = commandUpdate.Replace("andPlateNumber", "and plate_number");
                         if (commandUpdate.Contains("  and"))
                             commandUpdate = commandUpdate.Replace("  and", " and");
-                        MainForm.configs.Try(() => { MainForm.configs.Repo.Raw.Execute(commandUpdate); return true; });
+                        DungChung.configs.Try(() => { DungChung.configs.Repo.Raw.Execute(commandUpdate); return true; });
                     }
                 }               
             }
@@ -895,7 +894,7 @@ namespace STM_AnNinh.Integration.Api
 
                     string commandSQL = CryptorEngine.Decrypt(request.commandMaHoa, true).Replace("tblEvent", request.tenBangTrungTam);
                     //luu vao sql
-                    MainForm.configs.Try(() => { MainForm.configs.Repo.Raw.Execute(commandSQL); return true; });
+                    DungChung.configs.Try(() => { DungChung.configs.Repo.Raw.Execute(commandSQL); return true; });
                 }
             }
             catch (Exception ex)
@@ -912,7 +911,7 @@ namespace STM_AnNinh.Integration.Api
                 string traloi = "";
                 if (!string.IsNullOrEmpty(context.Request.Payload))
                 {
-                    DateTime? updatedAt = MainForm.configs.Try(() => MainForm.configs.Repo.Options.GetUpdatedAt(), (DateTime?)null);
+                    DateTime? updatedAt = DungChung.configs.Try(() => DungChung.configs.Repo.Options.GetUpdatedAt(), (DateTime?)null);
                     if (updatedAt != null)
                     {
                         traloi = updatedAt.Value.ToString("dd/MM/yyyy HH:mm:ss");

@@ -8,9 +8,9 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
-using STM_AnNinh.Forms.DuLieu;
-using STM_AnNinh.Forms.Main;
 using STM_AnNinh.Models.KetQua;
+using STM_AnNinh.Core;
+using STM_AnNinh.Forms.DuLieu;
 
 namespace STM_AnNinh.Controls
 {
@@ -31,61 +31,61 @@ namespace STM_AnNinh.Controls
             {
                 objectKM = value;
 
-                MainForm.configs.SetControlPropertyValue(lblHoTen, "Text", objectKM.TenDoiTuong);
+                DungChung.configs.SetControlPropertyValue(lblHoTen, "Text", objectKM.TenDoiTuong);
                 string chucVu = objectKM.ChucVu;
                 if (string.IsNullOrEmpty(chucVu))
                 {
                     chucVu = "---------";
                 }
-                MainForm.configs.SetControlPropertyValue(lblChucVu, "Text", chucVu);
+                DungChung.configs.SetControlPropertyValue(lblChucVu, "Text", chucVu);
                 string phongBan = objectKM.PhongBan + "";
                 if (string.IsNullOrEmpty(phongBan))
                 {
                     phongBan = "---------";
                 }
-                MainForm.configs.SetControlPropertyValue(lblPhongBan, "Text", phongBan);
+                DungChung.configs.SetControlPropertyValue(lblPhongBan, "Text", phongBan);
                 string namSinh = objectKM.NamSinh + "";
                 if (string.IsNullOrEmpty(namSinh))
                 {
                     namSinh = "---------";
                 }
-                MainForm.configs.SetControlPropertyValue(lblNamSinh, "Text", namSinh);
-                MainForm.configs.SetControlPropertyValue(lblNhom, "Text", objectKM.Nhom + "");
+                DungChung.configs.SetControlPropertyValue(lblNamSinh, "Text", namSinh);
+                DungChung.configs.SetControlPropertyValue(lblNhom, "Text", objectKM.Nhom + "");
                 string diaChi = objectKM.DiaChi + "";
                 if (string.IsNullOrEmpty(diaChi))
                 {
                     diaChi = "---------";
                 }
-                MainForm.configs.SetControlPropertyValue(lblDiaChi, "Text", diaChi);
+                DungChung.configs.SetControlPropertyValue(lblDiaChi, "Text", diaChi);
                 string ghiChu = objectKM.GhiChu + "";
                 if (string.IsNullOrEmpty(ghiChu))
                 {
                     ghiChu = "---------";
                 }
-                MainForm.configs.SetControlPropertyValue(lblGhiChu, "Text", ghiChu);
-                MainForm.configs.SetControlPropertyValue(lblDatetime, "Text",  objectKM.EventDateTime.ToString("HH:mm:ss dd/MM/yyyy"));
+                DungChung.configs.SetControlPropertyValue(lblGhiChu, "Text", ghiChu);
+                DungChung.configs.SetControlPropertyValue(lblDatetime, "Text",  objectKM.EventDateTime.ToString("HH:mm:ss dd/MM/yyyy"));
 
                 if (objectKM.Nhom.ToUpper().Contains("NHÂN VIÊN") || objectKM.Nhom.ToUpper().Contains("EMPLOYEE"))
                 {
-                    MainForm.configs.SetControlPropertyValue(lblNhom, "BackColor", Color.Black);
+                    DungChung.configs.SetControlPropertyValue(lblNhom, "BackColor", Color.Black);
                 }
                 else if (objectKM.Nhom.ToUpper().Contains("VIP"))
                 {
-                    MainForm.configs.SetControlPropertyValue(lblNhom, "BackColor", Color.FromArgb(230, 26, 35));
+                    DungChung.configs.SetControlPropertyValue(lblNhom, "BackColor", Color.FromArgb(230, 26, 35));
                 }
                 else
                 {
-                    MainForm.configs.SetControlPropertyValue(lblNhom, "BackColor", Color.FromArgb(170, 128, 0));
+                    DungChung.configs.SetControlPropertyValue(lblNhom, "BackColor", Color.FromArgb(170, 128, 0));
                 }
                 #region setAnh
                 if (File.Exists(value.FileAnhTrungKhop))
                 {
-                    MainForm.configs.LoadAnh(value.FileAnhTrungKhop + "KM.jpg", picAnhDK);
+                    DungChung.configs.LoadAnh(value.FileAnhTrungKhop + "KM.jpg", picAnhDK);
                 }
 
                 if (File.Exists(value.PathImageAIObj))
                 {
-                    MainForm.configs.LoadAnh(value.PathImageAIObj, picAnhHienTai);
+                    DungChung.configs.LoadAnh(value.PathImageAIObj, picAnhHienTai);
                 }
                 #endregion
             }
@@ -95,7 +95,7 @@ namespace STM_AnNinh.Controls
         {
             if (ObjectKM.IdEvent > -1 && picAnhHienTai.Image != null)
             {
-                MainForm.configs.isKichHienThongTinBS = true;
+                DungChung.configs.isKichHienThongTinBS = true;
                 if (ObjectKM.IsDoiChieuOK)
                 {
                     ThongTinKhuonMatGiong frm = new ThongTinKhuonMatGiong();
