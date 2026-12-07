@@ -507,21 +507,27 @@
     </Compile>
     <Compile Include="Forms\Main\MainForm.StartStop.cs">
       <DependentUpon>MainForm.cs</DependentUpon>
+      <SubType>Form</SubType>
     </Compile>
     <Compile Include="Forms\Main\MainForm.HienThiCanhBao.cs">
       <DependentUpon>MainForm.cs</DependentUpon>
+      <SubType>Form</SubType>
     </Compile>
     <Compile Include="Forms\Main\MainForm.Mqtt.cs">
       <DependentUpon>MainForm.cs</DependentUpon>
+      <SubType>Form</SubType>
     </Compile>
     <Compile Include="Forms\Main\MainForm.IODevice.cs">
       <DependentUpon>MainForm.cs</DependentUpon>
+      <SubType>Form</SubType>
     </Compile>
     <Compile Include="Forms\Main\MainForm.Menu.cs">
       <DependentUpon>MainForm.cs</DependentUpon>
+      <SubType>Form</SubType>
     </Compile>
     <Compile Include="Forms\Main\MainForm.Workers.cs">
       <DependentUpon>MainForm.cs</DependentUpon>
+      <SubType>Form</SubType>
     </Compile>
     <Compile Include="Controls\PermissionMatrix.cs">
       <SubType>Component</SubType>
@@ -784,27 +790,35 @@
     </Compile>
     <Compile Include="Cameras\ucCamera.BienSo.cs">
       <DependentUpon>ucCamera.cs</DependentUpon>
+      <SubType>UserControl</SubType>
     </Compile>
     <Compile Include="Cameras\ucCamera.BienSo.Luu.cs">
       <DependentUpon>ucCamera.cs</DependentUpon>
+      <SubType>UserControl</SubType>
     </Compile>
     <Compile Include="Cameras\ucCamera.KhuonMat.cs">
       <DependentUpon>ucCamera.cs</DependentUpon>
+      <SubType>UserControl</SubType>
     </Compile>
     <Compile Include="Cameras\ucCamera.AINguoi.cs">
       <DependentUpon>ucCamera.cs</DependentUpon>
+      <SubType>UserControl</SubType>
     </Compile>
     <Compile Include="Cameras\ucCamera.DamDong.cs">
       <DependentUpon>ucCamera.cs</DependentUpon>
+      <SubType>UserControl</SubType>
     </Compile>
     <Compile Include="Cameras\ucCamera.VungCam.cs">
       <DependentUpon>ucCamera.cs</DependentUpon>
+      <SubType>UserControl</SubType>
     </Compile>
     <Compile Include="Cameras\ucCamera.KhoiChay.cs">
       <DependentUpon>ucCamera.cs</DependentUpon>
+      <SubType>UserControl</SubType>
     </Compile>
     <Compile Include="Cameras\ucCamera.Nga.cs">
       <DependentUpon>ucCamera.cs</DependentUpon>
+      <SubType>UserControl</SubType>
     </Compile>
     <Compile Include="Models\ViewPro.cs" />
     <Compile Include="Core\Win32.cs" />
