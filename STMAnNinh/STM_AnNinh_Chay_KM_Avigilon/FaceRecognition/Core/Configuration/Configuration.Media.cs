@@ -249,7 +249,6 @@ namespace STM_AnNinh.Core
         {
             try
             {
-                Configuration.logger.Information(imgURL);
                 if (ipMayXuLy == IPMayChu)
                 {
                     string path = imgURL;
@@ -261,7 +260,6 @@ namespace STM_AnNinh.Core
 
 
                         path2 = "http://" + ipMayXuLy + ":85/" + path2;
-                        Configuration.logger.Information(path2);
                         pic.Load(path2);
                     }
                     else
@@ -305,7 +303,6 @@ namespace STM_AnNinh.Core
 
 
                     path2 = "http://" + ipMayXuLy + ":85/" + path2;
-                    Configuration.logger.Information(path2);
                     bmp = DownloadImage(path2, "", "");
 
                 }
@@ -534,7 +531,6 @@ namespace STM_AnNinh.Core
 
 
 
-                        Configuration.logger.Information(path2);
                         pic.Load(path2);
 
 

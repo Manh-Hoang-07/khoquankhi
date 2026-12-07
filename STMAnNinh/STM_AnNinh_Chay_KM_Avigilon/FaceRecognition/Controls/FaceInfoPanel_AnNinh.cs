@@ -118,7 +118,6 @@ namespace STM_AnNinh.Controls
                 }
                 else
                 {
-                    Configuration.logger.Information(value);
                     pictureBoxFaceImage.LoadAsync(value);
                 }
             }

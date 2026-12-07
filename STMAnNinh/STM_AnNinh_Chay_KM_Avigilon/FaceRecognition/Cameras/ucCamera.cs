@@ -124,7 +124,7 @@ namespace STM_AnNinh.Cameras
 
             // saveESTimer timer
             saveESTimer.AutoReset = true;
-            saveESTimer.Interval = 30; //mili second
+            saveESTimer.Interval = 50; //mili second
             saveESTimer.Elapsed += new System.Timers.ElapsedEventHandler(SaveESTimer_Tick);
             GC.KeepAlive(saveESTimer);
         }
@@ -408,6 +408,45 @@ namespace STM_AnNinh.Cameras
                     return false;
                 khung.Save(duongDan, ImageFormat.Jpeg);
                 return true;
+            }
+        }
+
+        /// <summary>
+        /// Dọn các ảnh chụp đã đủ tuổi: ảnh có dữ liệu nhận dạng thì giữ lại (chỉ bỏ cờ), ảnh không có thì đưa vào hàng đợi xóa.
+        /// Mỗi mục được "nhận" bằng TryRemove trước khi xử lý nên gọi từ nhiều luồng cũng không xử lý trùng.
+        /// </summary>
+        public void DonFileChoXoa(double tuoiToiThieuGiay)
+        {
+            DateTime gioiHan = DateTime.Now.AddSeconds(-tuoiToiThieuGiay);
+            ConcurrentDictionary<string, string>[] cacDanhSachCoDuLieu =
+            {
+                listFileCoDuLieu_KMs, listFileCoDuLieu_BSs, listFileCoDuLieu_DamDongs, listFileCoDuLieu_VungCams,
+                listFileCoDuLieu_DanhNhaus, listFileCoDuLieu_Ngas, listFileCoDuLieu_RoiDis
+            };
+
+            foreach (FileChoXoa fileChoXoa in listFileChoXoas.Keys)
+            {
+                if (fileChoXoa.ngaygio > gioiHan)
+                    continue;
+
+                DateTime outDT;
+                if (!listFileChoXoas.TryRemove(fileChoXoa, out outDT))
+                    continue;
+
+                bool isXoaFile = true;
+                string temp;
+                foreach (var danhSach in cacDanhSachCoDuLieu)
+                {
+                    if (danhSach.TryRemove(fileChoXoa.fileanh, out temp))
+                        isXoaFile = false;
+                }
+
+                if (isXoaFile)
+                {
+                    AppState.recycleController.AddFile(fileChoXoa.fileanh);
+                    if (!string.IsNullOrEmpty(fileChoXoa.fileanhTC))
+                        AppState.recycleController.AddFile(fileChoXoa.fileanhTC);
+                }
             }
         }
 
@@ -970,9 +1009,10 @@ namespace STM_AnNinh.Cameras
                                         // isTestKhongXoaAnh =  true  ===> nghĩa là ko thêm ảnh vào để xóa
                                         if (!AppState.configs.isTestKhongXoaAnh)
                                         {
+                                            // danh sách quá dài (worker dọn bị chậm): dọn bớt các ảnh đã đủ tuổi thay vì bỏ rơi cả danh sách
                                             if (listFileChoXoas.Count > 1000)
                                             {
-                                                listFileChoXoas.Clear();
+                                                DonFileChoXoa(10);
                                             }
                                             listFileChoXoas.TryAdd(fileChoXoa, DateTime.Now);
                                         }

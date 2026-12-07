@@ -40,7 +40,7 @@ namespace STM_AnNinh.Cameras
         #region Lưu biển số (hàng đợi, màu xe, ElasticSearch, sự kiện)
         private void SaveESTimer_Tick(object sender, EventArgs e)
         {
-            if (!SaveBSDatabaseWorker.IsBusy)
+            if (!hangDoiLuuES.IsEmpty && !SaveBSDatabaseWorker.IsBusy)
                 SaveBSDatabaseWorker.RunWorkerAsync();
         }
 
@@ -304,7 +304,6 @@ namespace STM_AnNinh.Cameras
 
                             bsLuuES.MauXe = MauXe;
                             bsLuuES.DauXeDuoiXe = DauXeDuoiXe;
-                            Configuration.logger.Information("MauXe " + MauXe + "  DauXeDuoiXe " + DauXeDuoiXe);
                         }
                         string idElasticBienSo = "";
                         LuuBienSoVaoElasticSearch(bsLuuES, ref idElasticBienSo, ngayGio);
@@ -465,14 +464,32 @@ namespace STM_AnNinh.Cameras
             }
         }
 
+        // Index tháng đã kiểm tra tồn tại: nhớ 10 phút để không hỏi Elasticsearch thêm một lần cho MỖI biển số.
+        // Index bị xóa ngoài phần mềm thì tối đa 10 phút sau sẽ được kiểm tra và tạo lại.
+        private static readonly ConcurrentDictionary<string, DateTime> indexESDaKiemTra = new ConcurrentDictionary<string, DateTime>();
+
+        /// <summary>true nếu index đã có (hoặc đã được tạo); false nếu còn chưa có và cần tạo.</summary>
+        private static bool DaKiemTraIndexES(string tenIndex)
+        {
+            DateTime lanKiemTra;
+            if (indexESDaKiemTra.TryGetValue(tenIndex, out lanKiemTra) && (DateTime.UtcNow - lanKiemTra).TotalMinutes < 10)
+                return true;
+
+            if (AppState.configs.clientES.Indices.Exists(tenIndex).Exists)
+            {
+                indexESDaKiemTra[tenIndex] = DateTime.UtcNow;
+                return true;
+            }
+            return false;
+        }
+
         private void LuuBienSoVaoElasticSearch(BienSoLuuES biensoluu, ref string idElasticBienSo, DateTime ngayGio)
         {
             try
             {
                 #region Luu vao elasticsearch
                 string tenBangHangThang = "tbleventbs_" + ngayGio.ToString("yyyy_MM");
-                LogInfo("Start lưu biển số vào Elastic : " + biensoluu.PlateNumber.ToString() + " , - " + tenBangHangThang);
-                if (!AppState.configs.clientES.Indices.Exists(tenBangHangThang).Exists)
+                if (!DaKiemTraIndexES(tenBangHangThang))
                 {
                     AppState.configs.clientES.Indices.Create(tenBangHangThang, c => c
                          .Map<BienSoLuuES2>(m => m.AutoMap())
@@ -482,7 +499,6 @@ namespace STM_AnNinh.Cameras
                 //// Or, in an async-context
 
                 var response = AppState.configs.clientES.IndexAsync(biensoluu, idx => idx.Index(tenBangHangThang));
-                LogInfo("Lưu biển số vào Elastic : " + biensoluu.PlateNumber.ToString() + "--- Response:" + response.Result.ToString());
                 idElasticBienSo = response.Result.Id;
                 #endregion
             }

@@ -169,7 +169,6 @@ namespace STM_AnNinh.Cameras
                 }
                 if (!isInPolygon)
                 {
-                    Console.WriteLine("No one");
                     if (StateIn)
                     {
                         lastTimeNoPeople = DateTime.UtcNow;

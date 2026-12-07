@@ -509,7 +509,6 @@ namespace STM_AnNinh.Integration.Api
                     List<string> listCommd = JsonConvert.DeserializeObject<List<string>>(commandSQL);
                     for (int i = 0; i < listCommd.Count; i++)
                     {
-                        Configuration.logger.Information(listCommd[i]);
                         string commandUpdate = listCommd[i];
                         if (commandUpdate.Contains("andPlateNumber"))
                             commandUpdate = commandUpdate.Replace("andPlateNumber", "and plate_number");

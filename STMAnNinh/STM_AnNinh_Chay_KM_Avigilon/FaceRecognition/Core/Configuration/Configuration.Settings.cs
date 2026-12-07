@@ -78,7 +78,7 @@ namespace STM_AnNinh.Core
 
                     timerNDKM = Convert.ToInt32(xmlIn.GetAttribute("timerNDKM"));
                     if (timerNDKM == 0)
-                        timerNDKM = 300;
+                        timerNDKM = 500;
 
 
 

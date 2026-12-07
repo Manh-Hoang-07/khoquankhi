@@ -642,9 +642,6 @@ namespace STM_AnNinh.Forms.Main
                 {
                 }
 
-                LogInfo_Debug("SendANPREventToViewPro.....");
-                LogInfo_Debug("aNPRObject.ownerImagePath : " + aNPRObject.ownerImagePath);
-                LogInfo_Debug("aNPRObject.vehicleImagePath : " + aNPRObject.vehicleImagePath);
 
                 if (response.ResponseStatus != RestSharp.ResponseStatus.Completed)
                 {

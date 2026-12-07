@@ -1,84 +1,62 @@
 ﻿using System;
-using System.Collections;
+using System.Collections.Concurrent;
 using System.Collections.Generic;
-using System.ComponentModel;
 using System.IO;
+using System.Threading;
 
 namespace STM_AnNinh.Core
 {
+    /// <summary>
+    /// Xóa file / thư mục ở nền. Một luồng xóa file và một luồng xóa thư mục, mỗi luồng ngủ khi hàng đợi trống
+    /// (không dùng timer thăm dò), nên không tốn CPU lúc rảnh và xử lý hết mọi mục đã đưa vào.
+    /// </summary>
     public class RecycleController
     {
         #region Fields
 
-        // số hàng đợi chứa file chờ xóa, và số hàng đợi chứa thư mục chờ xóa
-        private const int SoHangDoiFile = 14;
-        private const int SoHangDoiThuMuc = 2;
+        // Giới hạn hàng đợi để RAM không phình vô hạn nếu đĩa xóa không theo kịp; vượt giới hạn thì bỏ mục mới
+        // (ảnh tạm bị bỏ sót sẽ được dọn khi xóa thư mục theo ngày / dung lượng).
+        private const int GioiHanHangDoiFile = 200000;
+        private const int GioiHanHangDoiThuMuc = 1000;
+        private const int ChuKyBaoCaoMs = 60000;
 
-        // Số worker thực sự được tạo để xóa file. Lưu ý: hiện chỉ có 5 worker xử lý 5 hàng đợi file đầu tiên (hàng đợi 1..5);
-        // các hàng đợi file còn lại và hàng đợi thư mục chưa có worker nào xử lý, nên file/thư mục đưa vào đó chỉ nằm chờ trong bộ nhớ.
-        private const int SoWorkerXoaFile = 5;
+        private readonly BlockingCollection<string> fileToDeletes = new BlockingCollection<string>(GioiHanHangDoiFile);
+        private readonly BlockingCollection<string> folderToDeletes = new BlockingCollection<string>(GioiHanHangDoiThuMuc);
 
-        // file / thư mục chờ xóa
-        private readonly Queue[] fileToDeletes = TaoHangDoi(SoHangDoiFile);
-        private readonly Queue[] folderToDeletes = TaoHangDoi(SoHangDoiThuMuc);
+        // thư mục đã nằm trong hàng đợi hoặc đang xóa: tránh đưa trùng (bộ chọn thư mục cũ nhất sẽ chọn lại đúng thư mục đó mỗi lượt)
+        private readonly HashSet<string> folderDangCho = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+        private readonly object khoaFolder = new object();
 
-        private System.Timers.Timer deleteTimer = new System.Timers.Timer();
-        private BackgroundWorker[] deleteWorkers = new BackgroundWorker[SoWorkerXoaFile];
-        private DoWorkEventHandler[] deleteHandlers = new DoWorkEventHandler[SoWorkerXoaFile];
+        private readonly CancellationTokenSource huy = new CancellationTokenSource();
+        private readonly Thread luongXoaFile;
+        private readonly Thread luongXoaThuMuc;
 
-        private int fileIndex = 0;
-        private int folderIndex = 0;
+        private long soFileBoQua;      // file bị bỏ vì hàng đợi đầy
+        private long soFileDaXoa;
+        private long soFileLoi;
+        private volatile bool daDung;
 
         #endregion
 
         #region Properties
 
-        public int FileToDeleteCount
-        {
-            get
-            {
-                int tong = 0;
-                foreach (Queue q in fileToDeletes)
-                    tong += q.Count;
-                return tong;
-            }
-        }
+        public int FileToDeleteCount { get { return fileToDeletes.Count; } }
 
         public int FolderToDeleteCount
         {
-            get
-            {
-                int tong = 0;
-                foreach (Queue q in folderToDeletes)
-                    tong += q.Count;
-                return tong;
-            }
+            get { lock (khoaFolder) return folderDangCho.Count; }
         }
 
         #endregion
 
-        #region Constructor / destructor
+        #region Constructor
 
         public RecycleController()
         {
-            InitialDeleteWorker();
-
-            // delete timer
-            deleteTimer.AutoReset = true;
-            deleteTimer.Interval = 5; //mili second
-            deleteTimer.Elapsed += new System.Timers.ElapsedEventHandler(deleteTimer_Tick);
-            GC.KeepAlive(deleteTimer);
-            deleteTimer.Enabled = true;
-        }
-
-        ~RecycleController()
-        {
-            ClearQueues();
-
-            deleteTimer.Stop();
-            deleteTimer.Enabled = false;
-
-            CloseDeleteWorker();
+            luongXoaFile = new Thread(VongXoaFile) { IsBackground = true, Name = "RecycleFile" };
+            luongXoaThuMuc = new Thread(VongXoaThuMuc) { IsBackground = true, Name = "RecycleFolder" };
+            luongXoaFile.Start();
+            luongXoaThuMuc.Start();
         }
 
         #endregion
@@ -87,38 +65,53 @@ namespace STM_AnNinh.Core
 
         public void AddFile(string filePath)
         {
-            fileIndex++;
-            if (fileIndex > 10000)
-                fileIndex = 0;
+            if (string.IsNullOrEmpty(filePath) || daDung)
+                return;
 
-            ThemFileVaoHangDoi(filePath, fileIndex % SoHangDoiFile);
+            try
+            {
+                // TryAdd không chặn: hàng đợi đầy thì trả false, luồng chụp ảnh không bị đứng
+                if (!fileToDeletes.TryAdd(filePath))
+                    Interlocked.Increment(ref soFileBoQua);
+            }
+            catch (InvalidOperationException)
+            {
+                // đã dừng
+            }
         }
 
         public void AddFiles(List<string> filePaths)
         {
             for (int i = 0; i < filePaths.Count; i++)
-                ThemFileVaoHangDoi(filePaths[i], i % SoHangDoiFile);
+                AddFile(filePaths[i]);
         }
 
         public void AddFolder(string folderPath)
         {
-            folderIndex++;
-            if (folderIndex > 10000)
-                folderIndex = 0;
+            if (string.IsNullOrEmpty(folderPath) || daDung)
+                return;
 
-            if (folderIndex % 2 == 0)
-                folderToDeletes[0].Enqueue(folderPath);
-            else
-                folderToDeletes[1].Enqueue(folderPath);
-        }
+            lock (khoaFolder)
+            {
+                if (!folderDangCho.Add(folderPath))
+                    return;
+            }
 
-        // Phân file vào hàng đợi theo số dư: 1..13 vào hàng đợi 1..13, số dư 0 vào hàng đợi 14 (cuối cùng)
-        private void ThemFileVaoHangDoi(string filePath, int soDu)
-        {
-            Queue hangDoi = (soDu >= 1 && soDu < SoHangDoiFile) ? fileToDeletes[soDu - 1] : fileToDeletes[SoHangDoiFile - 1];
+            bool themDuoc = false;
+            try
+            {
+                themDuoc = folderToDeletes.TryAdd(folderPath);
+            }
+            catch (InvalidOperationException)
+            {
+                // đã dừng
+            }
 
-            if (!hangDoi.Contains(filePath))
-                hangDoi.Enqueue(filePath);
+            if (!themDuoc)
+            {
+                lock (khoaFolder)
+                    folderDangCho.Remove(folderPath);
+            }
         }
 
         #endregion
@@ -127,107 +120,120 @@ namespace STM_AnNinh.Core
 
         public void Stop()
         {
-            deleteTimer.Stop();
-            deleteTimer.Enabled = false;
-
-            foreach (BackgroundWorker worker in deleteWorkers)
-            {
-                if (worker != null)
-                    worker.CancelAsync();
-            }
-
-            ClearQueues();
-        }
-
-        // close delete worker
-        public void CloseDeleteWorker()
-        {
-            for (int i = 0; i < deleteWorkers.Length; i++)
-            {
-                if (deleteWorkers[i] != null)
-                {
-                    deleteWorkers[i].DoWork -= deleteHandlers[i];
-                    deleteWorkers[i].CancelAsync();
-                    deleteWorkers[i] = null;
-                }
-            }
-        }
-
-        private void ClearQueues()
-        {
-            foreach (Queue q in fileToDeletes)
-                q.Clear();
-
-            foreach (Queue q in folderToDeletes)
-                q.Clear();
+            daDung = true;
+            try { huy.Cancel(); } catch (ObjectDisposedException) { }
+            try { fileToDeletes.CompleteAdding(); } catch (ObjectDisposedException) { }
+            try { folderToDeletes.CompleteAdding(); } catch (ObjectDisposedException) { }
         }
 
         #endregion
 
-        #region Delete workers
+        #region Luồng xóa
 
-        private static Queue[] TaoHangDoi(int soLuong)
+        // xóa liên tục khi còn việc, ngủ khi hàng đợi trống; cứ mỗi phút ghi một dòng thống kê nếu có bất thường
+        private void VongXoaFile()
         {
-            Queue[] hangDois = new Queue[soLuong];
-            for (int i = 0; i < soLuong; i++)
-                hangDois[i] = new Queue();
-            return hangDois;
-        }
+            long moc = Environment.TickCount;
+            long lanBaoCaoCuoi = moc;
 
-        // initial delete worker
-        private void InitialDeleteWorker()
-        {
-            for (int i = 0; i < SoWorkerXoaFile; i++)
+            while (!huy.IsCancellationRequested)
             {
-                Queue hangDoi = fileToDeletes[i];
-
-                BackgroundWorker worker = new BackgroundWorker();
-                worker.WorkerSupportsCancellation = true;
-                worker.WorkerReportsProgress = true;
-
-                deleteHandlers[i] = new DoWorkEventHandler((sender, e) => XoaMotFile(sender as BackgroundWorker, hangDoi));
-                worker.DoWork += deleteHandlers[i];
-
-                deleteWorkers[i] = worker;
-            }
-        }
-
-        // delete timer tick
-        private void deleteTimer_Tick(object sender, EventArgs e)
-        {
-            try
-            {
-                foreach (BackgroundWorker worker in deleteWorkers)
+                string fileName;
+                try
                 {
-                    if (worker != null && !worker.IsBusy)
-                        worker.RunWorkerAsync();
+                    if (fileToDeletes.TryTake(out fileName, 1000, huy.Token))
+                    {
+                        try
+                        {
+                            File.Delete(fileName);
+                            Interlocked.Increment(ref soFileDaXoa);
+                        }
+                        catch (Exception ex)
+                        {
+                            Interlocked.Increment(ref soFileLoi);
+                            GhiLoi(ex);
+                        }
+                    }
+                }
+                catch (OperationCanceledException)
+                {
+                    return;
+                }
+                catch (InvalidOperationException)
+                {
+                    return; // đã CompleteAdding và hết hàng
+                }
+
+                if (Environment.TickCount - lanBaoCaoCuoi >= ChuKyBaoCaoMs)
+                {
+                    lanBaoCaoCuoi = Environment.TickCount;
+                    BaoCaoThongKe();
                 }
             }
-            catch (Exception)
+        }
+
+        private void VongXoaThuMuc()
+        {
+            while (!huy.IsCancellationRequested)
             {
-                // lỗi khi chạy worker (ví dụ đang đóng) được bỏ qua
+                string folder;
+                try
+                {
+                    if (!folderToDeletes.TryTake(out folder, 1000, huy.Token))
+                        continue;
+                }
+                catch (OperationCanceledException)
+                {
+                    return;
+                }
+                catch (InvalidOperationException)
+                {
+                    return;
+                }
+
+                try
+                {
+                    if (Directory.Exists(folder))
+                        Directory.Delete(folder, true);
+                }
+                catch (Exception ex)
+                {
+                    GhiLoi(ex);
+                }
+                finally
+                {
+                    lock (khoaFolder)
+                        folderDangCho.Remove(folder);
+                }
             }
         }
 
-        // lấy 1 file ở đầu hàng đợi ra xóa
-        private void XoaMotFile(BackgroundWorker worker, Queue hangDoi)
+        private void BaoCaoThongKe()
         {
-            if (worker.CancellationPending)
+            long boQua = Interlocked.Exchange(ref soFileBoQua, 0);
+            long loi = Interlocked.Exchange(ref soFileLoi, 0);
+            long daXoa = Interlocked.Exchange(ref soFileDaXoa, 0);
+            if (boQua == 0 && loi == 0)
                 return;
 
             try
             {
-                if (hangDoi.Count > 0)
-                {
-                    string fileName = (string)hangDoi.Dequeue();
-
-                    if (!string.IsNullOrEmpty(fileName))
-                        File.Delete(fileName);
-                }
+                AppState.configs.LogWarning("RecycleController 1 phút: xóa " + daXoa + " file, lỗi " + loi + ", bỏ qua do hàng đợi đầy " + boQua + ", còn chờ " + fileToDeletes.Count);
             }
-            catch (Exception ex)
+            catch (Exception)
+            {
+            }
+        }
+
+        private static void GhiLoi(Exception ex)
+        {
+            try
             {
                 AppState.configs.LogError(ex);
+            }
+            catch (Exception)
+            {
+                // chưa có cấu hình / đang đóng: bỏ qua
             }
         }
 

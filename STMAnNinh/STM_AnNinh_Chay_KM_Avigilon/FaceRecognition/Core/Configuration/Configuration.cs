@@ -298,9 +298,23 @@ namespace STM_AnNinh.Core
 
         // logger
         public static ILogger logger = new LoggerConfiguration()
-             .MinimumLevel.Debug()
-             .WriteTo.File("logs\\" + Application.ProductName + ".txt", retainedFileCountLimit: 30, rollingInterval: RollingInterval.Day)
+             .MinimumLevel.Information()
+             // ghi đệm, xả xuống đĩa mỗi giây thay vì mỗi dòng log
+             .WriteTo.File("logs\\" + Application.ProductName + ".txt", retainedFileCountLimit: 30, rollingInterval: RollingInterval.Day,
+                 buffered: true, flushToDiskInterval: TimeSpan.FromSeconds(1))
              .CreateLogger();
+
+        // khi thoát tiến trình, xả nốt phần log còn trong bộ đệm
+        private static readonly bool daDangKyXaLog = DangKyXaLogKhiThoat();
+        private static bool DangKyXaLogKhiThoat()
+        {
+            AppDomain.CurrentDomain.ProcessExit += (s, e) =>
+            {
+                var dong = logger as IDisposable;
+                if (dong != null) dong.Dispose();
+            };
+            return true;
+        }
         #endregion
 
         #region Constructor

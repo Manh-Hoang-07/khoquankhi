@@ -502,83 +502,8 @@ namespace STM_AnNinh.Forms.Main
                     {
                         if (AppState.configs.cameras[i].Enable)
                         {
-                            HashSet<FileChoXoa> hashFileDaXuLys = new HashSet<FileChoXoa>();
-
-                            if (ucCameras[i].listFileChoXoas.Count() > 10)
-                            {
-                                foreach (FileChoXoa fileChoXoa in ucCameras[i].listFileChoXoas.Keys)
-                                {
-                                    if (fileChoXoa.ngaygio.AddSeconds(10) <= DateTime.Now)
-                                    {
-                                        string fileAnh = fileChoXoa.fileanh;
-                                        string fileAnhTC = fileChoXoa.fileanhTC;
-                                        bool isXoaFile = true;
-                                        if (ucCameras[i].listFileCoDuLieu_KMs.ContainsKey(fileAnh))
-                                        {
-                                            string temp = "";
-                                            ucCameras[i].listFileCoDuLieu_KMs.TryRemove(fileAnh, out temp);
-
-                                            isXoaFile = false;
-                                        }
-                                        if (ucCameras[i].listFileCoDuLieu_BSs.ContainsKey(fileAnh))
-                                        {
-                                            string temp = "";
-                                            ucCameras[i].listFileCoDuLieu_BSs.TryRemove(fileAnh, out temp);
-
-                                            isXoaFile = false;
-                                        }
-                                        if (ucCameras[i].listFileCoDuLieu_DamDongs.ContainsKey(fileAnh))
-                                        {
-                                            string temp = "";
-                                            ucCameras[i].listFileCoDuLieu_DamDongs.TryRemove(fileAnh, out temp);
-                                            isXoaFile = false;
-                                        }
-                                        if (ucCameras[i].listFileCoDuLieu_VungCams.ContainsKey(fileAnh))
-                                        {
-                                            string temp = "";
-                                            ucCameras[i].listFileCoDuLieu_VungCams.TryRemove(fileAnh, out temp);
-                                            isXoaFile = false;
-                                        }
-                                        if (ucCameras[i].listFileCoDuLieu_DanhNhaus.ContainsKey(fileAnh))
-                                        {
-                                            string temp = "";
-                                            ucCameras[i].listFileCoDuLieu_DanhNhaus.TryRemove(fileAnh, out temp);
-                                            isXoaFile = false;
-                                        }
-                                        if (ucCameras[i].listFileCoDuLieu_Ngas.ContainsKey(fileAnh))
-                                        {
-                                            string temp = "";
-                                            ucCameras[i].listFileCoDuLieu_Ngas.TryRemove(fileAnh, out temp);
-                                            isXoaFile = false;
-                                        }
-                                        if (ucCameras[i].listFileCoDuLieu_RoiDis.ContainsKey(fileAnh))
-                                        {
-                                            string temp = "";
-                                            ucCameras[i].listFileCoDuLieu_RoiDis.TryRemove(fileAnh, out temp);
-                                            isXoaFile = false;
-                                        }
-                                        if (isXoaFile)
-                                        {
-                                            AppState.recycleController.AddFile(fileAnh);
-                                            if (fileAnhTC.Length > 0)
-                                            {
-                                                AppState.recycleController.AddFile(fileAnhTC);
-                                            }
-                                        }
-
-                                        hashFileDaXuLys.Add(fileChoXoa);
-                                    }
-                                }
-                            }
-
-                            if (hashFileDaXuLys.Count > 0)
-                            {
-                                foreach (FileChoXoa fileChoXoa in hashFileDaXuLys)
-                                {
-                                    DateTime outDT = DateTime.Now;
-                                    ucCameras[i].listFileChoXoas.TryRemove(fileChoXoa, out outDT);
-                                }
-                            }
+                            if (ucCameras[i].listFileChoXoas.Count > 10)
+                                ucCameras[i].DonFileChoXoa(10);
                         }
                     }
                 }

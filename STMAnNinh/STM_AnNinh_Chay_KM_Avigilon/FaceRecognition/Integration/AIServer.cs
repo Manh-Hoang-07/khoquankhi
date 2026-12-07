@@ -136,7 +136,6 @@ namespace STM_AnNinh.Integration
                 try
                 {
                     string requestUrl = "http://" + serverIP + ":" + serverPort;
-                    Configuration.logger.Information(requestUrl);
                     var client = new RestSharp.RestClient(requestUrl);
                     client.Timeout = 5000;
                     var request = new RestSharp.RestRequest
@@ -148,7 +147,6 @@ namespace STM_AnNinh.Integration
                     var response = client.Execute(request);
                     if (response.StatusCode == System.Net.HttpStatusCode.OK)
                     {
-                        Configuration.logger.Information(response.Content);
                         if (!string.IsNullOrEmpty(response.Content))
                             ret = response.Content == welcomeMessage;
                     }
