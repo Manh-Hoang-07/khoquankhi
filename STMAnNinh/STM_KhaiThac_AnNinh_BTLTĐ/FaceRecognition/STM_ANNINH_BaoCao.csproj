@@ -1510,6 +1510,10 @@
     <Compile Include="Core\BoundedQueue.cs" />
     <Compile Include="Core\ControlExtensions.cs" />
     <Compile Include="Core\ImageHelper.cs" />
+    <Compile Include="Core\LiveEventFeed.cs" />
+    <Compile Include="Core\ThumbnailLoader.cs" />
+    <Compile Include="Core\LiveEventFeed.cs" />
+    <Compile Include="Core\ThumbnailLoader.cs" />
     <Compile Include="Core\StaticPool.cs" />
   </ItemGroup>
   <ItemGroup>

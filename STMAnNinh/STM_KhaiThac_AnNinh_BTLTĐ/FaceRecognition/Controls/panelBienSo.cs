@@ -31,21 +31,19 @@ namespace STM_KhaiThac_AnNinh.Controls
                 #region setAnh
                 if (!AppState.configs.localReport)
                 {
-                    AppState.configs.LoadAnh(objectBS.PathImagePhuongTien, pictureBoxFaceImage);
+                    ThumbnailLoader.Load(pictureBoxFaceImage, objectBS.PathImagePhuongTien);
 
                 }
                 else
                 {
                     if (File.Exists(objectBS.PathImagePhuongTien))
                     {
-                        pictureBoxFaceImage.WaitOnLoad = false;
-                        pictureBoxFaceImage.LoadAsync(objectBS.PathImagePhuongTien);
+                        ThumbnailLoader.Load(pictureBoxFaceImage, objectBS.PathImagePhuongTien);
 
                     }
                     else if (File.Exists(objectBS.PathImageAIObj))
                     {
-                        pictureBoxFaceImage.WaitOnLoad = false;
-                        pictureBoxFaceImage.LoadAsync(objectBS.PathImageAIObj);
+                        ThumbnailLoader.Load(pictureBoxFaceImage, objectBS.PathImageAIObj);
                     }
                 }
 

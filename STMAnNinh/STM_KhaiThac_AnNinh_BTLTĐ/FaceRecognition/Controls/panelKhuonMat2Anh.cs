@@ -56,8 +56,8 @@ namespace STM_KhaiThac_AnNinh.Controls
 
 
 
-                AppState.configs.LoadAnh(value.FileAnhTrungKhop + "KM.jpg", picDangKy);
-                AppState.configs.LoadAnh(value.PathImageAIObj, pictureBoxFaceImage);
+                ThumbnailLoader.Load(picDangKy, value.FileAnhTrungKhop + "KM.jpg");
+                ThumbnailLoader.Load(pictureBoxFaceImage, value.PathImageAIObj);
 
                 if (value.IsGiaMao)
                 {

@@ -36,7 +36,7 @@ namespace STM_KhaiThac_AnNinh.Controls
                 }
 
                 Configuration.logger.Information("km " + objectKM.PathImageAIObj);
-                AppState.configs.LoadAnh(objectKM.PathImageAIObj, pictureBoxFaceImage);
+                ThumbnailLoader.Load(pictureBoxFaceImage, objectKM.PathImageAIObj);
             }
         }
         public string MaUID = "";//Ulid.NewUlid().ToString();
