@@ -485,12 +485,6 @@
     <Compile Include="FormThietLapCauHinh\frmEmail.designer.cs">
       <DependentUpon>frmEmail.cs</DependentUpon>
     </Compile>
-    <Compile Include="FormThietLapCauHinh\frmSMS.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="FormThietLapCauHinh\frmSMS.designer.cs">
-      <DependentUpon>frmSMS.cs</DependentUpon>
-    </Compile>
     <Compile Include="frmAbout.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -630,12 +624,6 @@
     <Compile Include="FormDuLieu\frmImportDataBlackList.designer.cs">
       <DependentUpon>frmImportDataBlackList.cs</DependentUpon>
     </Compile>
-    <Compile Include="FormDuLieu\frmImportSiteData.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="FormDuLieu\frmImportSiteData.designer.cs">
-      <DependentUpon>frmImportSiteData.cs</DependentUpon>
-    </Compile>
     <Compile Include="FormDuLieu\frmKiemDuyetKhuonMat.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -647,12 +635,6 @@
     </Compile>
     <Compile Include="FormDuLieu\frmChonLichMoCua.designer.cs">
       <DependentUpon>frmChonLichMoCua.cs</DependentUpon>
-    </Compile>
-    <Compile Include="FormDuLieu\frmHienAnhGomNhomTiepXuc.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="FormDuLieu\frmHienAnhGomNhomTiepXuc.designer.cs">
-      <DependentUpon>frmHienAnhGomNhomTiepXuc.cs</DependentUpon>
     </Compile>
     <Compile Include="FormDuLieu\frmHienAnhGomNhom.cs">
       <SubType>Form</SubType>
@@ -683,12 +665,6 @@
     </Compile>
     <Compile Include="FormDuLieu\frmLichMoCua.Designer.cs">
       <DependentUpon>frmLichMoCua.cs</DependentUpon>
-    </Compile>
-    <Compile Include="FormDuLieu\frmChonTinhChat.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="FormDuLieu\frmChonTinhChat.Designer.cs">
-      <DependentUpon>frmChonTinhChat.cs</DependentUpon>
     </Compile>
     <Compile Include="FormGiaoDien\frmThongBao.cs">
       <SubType>Form</SubType>
@@ -752,12 +728,6 @@
     </Compile>
     <Compile Include="FormDuLieu\frmThongTin.Designer.cs">
       <DependentUpon>frmThongTin.cs</DependentUpon>
-    </Compile>
-    <Compile Include="FormHeThong\frmSecurityLogin.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="FormHeThong\frmSecurityLogin.designer.cs">
-      <DependentUpon>frmSecurityLogin.cs</DependentUpon>
     </Compile>
     <Compile Include="FormDuLieu\frmDuLieuHeThong.cs">
       <SubType>Form</SubType>
@@ -1174,9 +1144,6 @@
     <EmbeddedResource Include="FormDuLieu\frmImportDataBlackList.vi.resx">
       <DependentUpon>frmImportDataBlackList.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="FormDuLieu\frmImportSiteData.vi.resx">
-      <DependentUpon>frmImportSiteData.cs</DependentUpon>
-    </EmbeddedResource>
     <EmbeddedResource Include="FormDuLieu\frmKiemDuyetKhuonMat.vi.resx">
       <DependentUpon>frmKiemDuyetKhuonMat.cs</DependentUpon>
     </EmbeddedResource>
@@ -1234,15 +1201,6 @@
     <EmbeddedResource Include="FormGiaoDien\MainForm.vi.resx">
       <DependentUpon>MainForm.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="FormHeThong\frmSecurityLogin.en-US.resx">
-      <DependentUpon>frmSecurityLogin.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="FormHeThong\frmSecurityLogin.vi.resx">
-      <DependentUpon>frmSecurityLogin.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="FormHeThong\frmUsers.aa.resx">
-      <DependentUpon>frmUsers.cs</DependentUpon>
-    </EmbeddedResource>
     <EmbeddedResource Include="FormHeThong\frmDeleteRole.en-US.resx">
       <DependentUpon>frmDeleteRole.cs</DependentUpon>
     </EmbeddedResource>
@@ -1254,9 +1212,6 @@
     </EmbeddedResource>
     <EmbeddedResource Include="FormThietLapCauHinh\frmEmail.resx">
       <DependentUpon>frmEmail.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="FormThietLapCauHinh\frmSMS.resx">
-      <DependentUpon>frmSMS.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="FormThietLapCauHinh\frmOption.vi.resx">
       <DependentUpon>frmOption.cs</DependentUpon>
@@ -1343,12 +1298,6 @@
     <EmbeddedResource Include="FormDuLieu\frmImportDataBlackList.resx">
       <DependentUpon>frmImportDataBlackList.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="FormDuLieu\frmImportSiteData.en-US.resx">
-      <DependentUpon>frmImportSiteData.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="FormDuLieu\frmImportSiteData.resx">
-      <DependentUpon>frmImportSiteData.cs</DependentUpon>
-    </EmbeddedResource>
     <EmbeddedResource Include="FormDuLieu\frmKiemDuyetKhuonMat.en-US.resx">
       <DependentUpon>frmKiemDuyetKhuonMat.cs</DependentUpon>
     </EmbeddedResource>
@@ -1360,12 +1309,6 @@
     </EmbeddedResource>
     <EmbeddedResource Include="FormDuLieu\frmChonLichMoCua.resx">
       <DependentUpon>frmChonLichMoCua.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="FormDuLieu\frmHienAnhGomNhomTiepXuc.en-US.resx">
-      <DependentUpon>frmHienAnhGomNhomTiepXuc.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="FormDuLieu\frmHienAnhGomNhomTiepXuc.resx">
-      <DependentUpon>frmHienAnhGomNhomTiepXuc.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="FormDuLieu\frmHienAnhGomNhom.en-US.resx">
       <DependentUpon>frmHienAnhGomNhom.cs</DependentUpon>
@@ -1397,20 +1340,11 @@
     <EmbeddedResource Include="FormDuLieu\frmLichMoCua.resx">
       <DependentUpon>frmLichMoCua.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="FormDuLieu\frmChonTinhChat.en-US.resx">
-      <DependentUpon>frmChonTinhChat.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="FormDuLieu\frmChonTinhChat.resx">
-      <DependentUpon>frmChonTinhChat.cs</DependentUpon>
-    </EmbeddedResource>
     <EmbeddedResource Include="FormGiaoDien\frmThongBao.en-US.resx">
       <DependentUpon>frmThongBao.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="FormGiaoDien\frmThongBao.resx">
       <DependentUpon>frmThongBao.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="FormThietLapCauHinh\frmOption.bin.resx">
-      <DependentUpon>frmOption.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="FormThietLapCauHinh\frmOption.en-US.resx">
       <DependentUpon>frmOption.cs</DependentUpon>
@@ -1453,9 +1387,6 @@
     </EmbeddedResource>
     <EmbeddedResource Include="FormThietLapCauHinh\frmImageSetting.en-US.resx">
       <DependentUpon>frmImageSetting.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="FormHeThong\frmSecurityLogin.resx">
-      <DependentUpon>frmSecurityLogin.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="FormThietLapCauHinh\frmImageSetting.resx">
       <DependentUpon>frmImageSetting.cs</DependentUpon>
@@ -1571,10 +1502,6 @@
   </ItemGroup>
   <ItemGroup>
     <Content Include="AI_icon_KT.ico" />
-    <Content Include="icon_KTAI.ico" />
-    <Content Include="baocao.ico" />
-    <Content Include="boutons demarage redemarrer 3D.ico" />
-    <Content Include="Parking.ico" />
     <None Include="Resources\PDF-doc-32.png" />
     <None Include="Resources\PDF-doc-256.png" />
     <None Include="Resources\NA.png" />
