@@ -9,7 +9,7 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 
-namespace STM_KhaiThac_AnNinh
+namespace STM_KhaiThac_AnNinh.Controls
 {
     public partial class SilverSeaFormMessageBox : Form
     {

@@ -10,8 +10,11 @@ using System.Text;
 using System.Windows.Controls.Primitives;
 using System.Windows.Forms;
 using static System.Windows.Forms.VisualStyles.VisualStyleElement.Window;
+using STM_KhaiThac_AnNinh.Core;
+using STM_KhaiThac_AnNinh.Forms.Main;
+using STM_KhaiThac_AnNinh.Models.NguoiDung;
 
-namespace STM_KhaiThac_AnNinh
+namespace STM_KhaiThac_AnNinh.Forms.HeThong
 {
     public partial class frmUsers : Form
     {

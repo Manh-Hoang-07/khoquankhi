@@ -31,9 +31,8 @@ using System.Security.Policy;
 using System.Diagnostics;
 using static System.Windows.Forms.VisualStyles.VisualStyleElement.TrackBar;
 using RestSharp;
-using STM_KhaiThac_AnNinh.ObjectClass;
 
-namespace STM_KhaiThac_AnNinh
+namespace STM_KhaiThac_AnNinh.Core
 {
     /// <summary>Hỗ trợ giao diện: âm thanh, đặt giá trị control an toàn luồng.</summary>
     public partial class Configuration

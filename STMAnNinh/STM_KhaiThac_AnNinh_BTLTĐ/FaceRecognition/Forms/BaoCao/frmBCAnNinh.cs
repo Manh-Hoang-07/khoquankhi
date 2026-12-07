@@ -16,8 +16,14 @@ using Nest;
 using System.Diagnostics;
 using static SilverSea.Video.Tools.CHCNetSDK;
 using System.Threading;
+using STM_KhaiThac_AnNinh.Core;
+using STM_KhaiThac_AnNinh.Data.Repository;
+using STM_KhaiThac_AnNinh.Forms.DuLieu;
+using STM_KhaiThac_AnNinh.Forms.Main;
+using STM_KhaiThac_AnNinh.Forms.QuanLyNhanVien;
+using STM_KhaiThac_AnNinh.Models;
 
-namespace STM_KhaiThac_AnNinh
+namespace STM_KhaiThac_AnNinh.Forms.BaoCao
 {
     public partial class frmBCAnNinh : Form
     {

@@ -1,5 +1,4 @@
-﻿using STM_KhaiThac_AnNinh.ObjectControl;
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
@@ -9,8 +8,11 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 using System.Windows.Markup;
+using STM_KhaiThac_AnNinh.Controls;
+using STM_KhaiThac_AnNinh.Core;
+using STM_KhaiThac_AnNinh.Forms.Main;
 
-namespace STM_KhaiThac_AnNinh.FormBaoCao
+namespace STM_KhaiThac_AnNinh.Forms.BaoCao
 {
     public partial class frmTrangThaiThietBi : Form
     {

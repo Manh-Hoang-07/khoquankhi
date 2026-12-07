@@ -14,8 +14,10 @@ using System.Runtime.InteropServices;
 
 using static System.Windows.Forms.VisualStyles.VisualStyleElement.Window;
 using System.Windows.Controls.Primitives;
+using STM_KhaiThac_AnNinh.Core;
+using STM_KhaiThac_AnNinh.Forms.Main;
 
-namespace STM_KhaiThac_AnNinh
+namespace STM_KhaiThac_AnNinh.Forms.CauHinh
 {
     public partial class tblOption : Form
     {

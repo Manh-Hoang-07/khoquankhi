@@ -5,8 +5,9 @@ using System.Drawing;
 using System.Globalization;
 using System.Text;
 using static System.Windows.Forms.VisualStyles.VisualStyleElement.StartPanel;
+using STM_KhaiThac_AnNinh.Core;
 
-namespace STM_KhaiThac_AnNinh
+namespace STM_KhaiThac_AnNinh.Models
 {
     // Get Lane Direction Type
     public class LaneDirectionTypes

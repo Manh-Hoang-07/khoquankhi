@@ -6,7 +6,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace STM_KhaiThac_AnNinh.ObjectClass
+namespace STM_KhaiThac_AnNinh.Models.DoiTuong
 {
     public class TuKyThuatCollection : CollectionBase
     {

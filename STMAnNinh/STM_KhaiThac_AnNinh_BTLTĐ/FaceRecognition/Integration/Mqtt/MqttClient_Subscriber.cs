@@ -11,8 +11,10 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using STM_KhaiThac_AnNinh.Core;
+using STM_KhaiThac_AnNinh.Forms.Main;
 
-namespace STM_KhaiThac_AnNinh
+namespace STM_KhaiThac_AnNinh.Integration.Mqtt
 {
     public delegate void NewAIEventHandler(object sender, string topic, string eventString);
 

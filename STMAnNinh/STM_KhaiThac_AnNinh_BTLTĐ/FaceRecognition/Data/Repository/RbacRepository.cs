@@ -4,7 +4,7 @@ using System.Linq;
 using Dapper;
 using Pg;
 
-namespace STM_KhaiThac_AnNinh
+namespace STM_KhaiThac_AnNinh.Data.Repository
 {
     public class PermissionRecord
     {

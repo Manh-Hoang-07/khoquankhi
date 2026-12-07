@@ -11,9 +11,10 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
+using STM_KhaiThac_AnNinh.Core;
 using System.Runtime.InteropServices;
 
-namespace STM_KhaiThac_AnNinh
+namespace STM_KhaiThac_AnNinh.Forms.DuLieu
 {
     public partial class frmChiTietDIemGS_Gmap : Form
     {

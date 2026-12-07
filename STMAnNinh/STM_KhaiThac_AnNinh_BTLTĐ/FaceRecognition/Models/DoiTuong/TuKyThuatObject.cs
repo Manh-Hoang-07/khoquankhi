@@ -4,7 +4,7 @@ using System.Collections.Generic;
 using System.Text;
 using System.Web.UI.WebControls;
 
-namespace STM_KhaiThac_AnNinh.ObjectClass
+namespace STM_KhaiThac_AnNinh.Models.DoiTuong
 {
     /// <summary>Bộ IO (vd Adam-6060): khai báo riêng, tủ kỹ thuật chỉ tham chiếu.</summary>
     public class IoModuleObject

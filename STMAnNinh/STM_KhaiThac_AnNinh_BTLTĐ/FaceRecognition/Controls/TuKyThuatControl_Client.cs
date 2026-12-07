@@ -8,9 +8,12 @@ using System.Text;
 using System.Windows.Forms;
 using Newtonsoft.Json;
 using SilverSea.Video.Tools;
-using STM_KhaiThac_AnNinh.ObjectClass;
+using STM_KhaiThac_AnNinh.Core;
+using STM_KhaiThac_AnNinh.Forms.Main;
+using STM_KhaiThac_AnNinh.Models.DoiTuong;
+using STM_KhaiThac_AnNinh.Models.Mqtt;
 
-namespace STM_KhaiThac_AnNinh.ObjectControl
+namespace STM_KhaiThac_AnNinh.Controls
 {
     /// <summary>
     /// Một tủ kỹ thuật trên màn hình Client: bộ IO, điểm báo động và camera vẽ động theo số lượng khai báo trong CSDL.

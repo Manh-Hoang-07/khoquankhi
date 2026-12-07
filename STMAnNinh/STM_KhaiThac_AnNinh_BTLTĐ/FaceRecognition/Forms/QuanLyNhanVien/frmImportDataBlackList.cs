@@ -15,8 +15,11 @@ using SilverSea.Video.Tools;
 using System.Drawing.Imaging;
 using Newtonsoft.Json;
 using static System.Windows.Forms.VisualStyles.VisualStyleElement.StartPanel;
+using STM_KhaiThac_AnNinh.Forms.Main;
+using STM_KhaiThac_AnNinh.Models.AI;
+using STM_KhaiThac_AnNinh.Models.DoiTuong;
 
-namespace STM_KhaiThac_AnNinh
+namespace STM_KhaiThac_AnNinh.Forms.QuanLyNhanVien
 {
     public partial class frmImportDataBlackList : Form
     {

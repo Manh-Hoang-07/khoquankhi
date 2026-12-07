@@ -19,8 +19,15 @@ using Newtonsoft.Json;
 using System.Drawing.Imaging;
 using Nest;
 using System.Runtime.Remoting.Lifetime;
+using STM_KhaiThac_AnNinh.Controls;
+using STM_KhaiThac_AnNinh.Core;
+using STM_KhaiThac_AnNinh.Data.Repository;
+using STM_KhaiThac_AnNinh.Forms.Main;
+using STM_KhaiThac_AnNinh.Forms.QuanLyNhanVien;
+using STM_KhaiThac_AnNinh.Models;
+using STM_KhaiThac_AnNinh.Models.AI;
 
-namespace STM_KhaiThac_AnNinh
+namespace STM_KhaiThac_AnNinh.Forms.BaoCao
 {
     public partial class frmBCKhuonMatDoiChieu : Form
     {

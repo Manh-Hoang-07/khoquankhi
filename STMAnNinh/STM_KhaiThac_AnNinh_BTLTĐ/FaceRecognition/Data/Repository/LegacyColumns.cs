@@ -2,7 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 
-namespace STM_KhaiThac_AnNinh
+namespace STM_KhaiThac_AnNinh.Data.Repository
 {
     /// <summary>
     /// Ánh xạ tên cột cũ (SQL Server, tiếng Việt) → cột mới của PostgreSQL (snake_case) cho các bảng KhaiThac đọc.

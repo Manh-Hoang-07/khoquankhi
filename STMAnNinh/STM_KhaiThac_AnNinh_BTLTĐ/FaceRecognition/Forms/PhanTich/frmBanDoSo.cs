@@ -22,8 +22,19 @@ using GMap.NET.WindowsForms;
 using GMap.NET.WindowsForms.Markers;
 using Microsoft.VisualBasic;
 using Nest;
+using STM_KhaiThac_AnNinh.Controls;
+using STM_KhaiThac_AnNinh.Core;
+using STM_KhaiThac_AnNinh.Forms.DuLieu;
+using STM_KhaiThac_AnNinh.Forms.Main;
+using STM_KhaiThac_AnNinh.Forms.XemCamera;
+using STM_KhaiThac_AnNinh.Models;
+using STM_KhaiThac_AnNinh.Models.AI;
+using STM_KhaiThac_AnNinh.Models.DoiTuong;
+using STM_KhaiThac_AnNinh.Models.KetQua;
+using STM_KhaiThac_AnNinh.Models.Mqtt;
+using frmViewCamera = STM_KhaiThac_AnNinh.Forms.XemCamera.frmViewCamera;
 
-namespace STM_KhaiThac_AnNinh
+namespace STM_KhaiThac_AnNinh.Forms.PhanTich
 {
     public partial class frmBanDoSo : Form
     {

@@ -7,7 +7,7 @@ using System.Linq;
 using System.Text;
 using System.Windows.Forms;
 
-namespace STM_KhaiThac_AnNinh
+namespace STM_KhaiThac_AnNinh.Forms.QuanLyNhanVien
 {
     public partial class frmKiemDuyetKhuonMat : Form
     {

@@ -6,6 +6,9 @@ using SilverSea.Registration;
 using SilverSea.Untilities;
 using System.IO;
 using System.Linq;
+using STM_KhaiThac_AnNinh.Core;
+using STM_KhaiThac_AnNinh.Forms.CauHinh;
+using STM_KhaiThac_AnNinh.Forms.Main;
 
 namespace STM_KhaiThac_AnNinh
 {

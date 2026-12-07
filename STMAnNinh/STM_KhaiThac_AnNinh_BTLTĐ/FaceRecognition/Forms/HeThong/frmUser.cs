@@ -6,9 +6,12 @@ using System.Data;
 using System.Drawing;
 using System.Text;
 using System.Windows.Forms;
+using STM_KhaiThac_AnNinh.Core;
+using STM_KhaiThac_AnNinh.Forms.Main;
+using STM_KhaiThac_AnNinh.Models.NguoiDung;
 using static System.Windows.Forms.VisualStyles.VisualStyleElement.Window;
 
-namespace STM_KhaiThac_AnNinh
+namespace STM_KhaiThac_AnNinh.Forms.HeThong
 {
     public partial class frmUser : Form
     {

@@ -22,11 +22,21 @@ using Newtonsoft.Json;
 using Nest;
 using FontAwesome.Sharp;
 using System.Threading;
-using STM_KhaiThac_AnNinh.FormBaoCao;
+using STM_KhaiThac_AnNinh.Controls;
+using STM_KhaiThac_AnNinh.Core;
+using STM_KhaiThac_AnNinh.Forms.BaoCao;
+using STM_KhaiThac_AnNinh.Forms.CauHinh;
+using STM_KhaiThac_AnNinh.Forms.DuLieu;
+using STM_KhaiThac_AnNinh.Forms.HeThong;
+using STM_KhaiThac_AnNinh.Forms.PhanTich;
+using STM_KhaiThac_AnNinh.Forms.QuanLyNhanVien;
+using STM_KhaiThac_AnNinh.Forms.QuanLyXe;
+using STM_KhaiThac_AnNinh.Models;
+using STM_KhaiThac_AnNinh.Models.NguoiDung;
 
 #endregion
 
-namespace STM_KhaiThac_AnNinh
+namespace STM_KhaiThac_AnNinh.Forms.Main
 {
     public partial class MainForm :Form
     {

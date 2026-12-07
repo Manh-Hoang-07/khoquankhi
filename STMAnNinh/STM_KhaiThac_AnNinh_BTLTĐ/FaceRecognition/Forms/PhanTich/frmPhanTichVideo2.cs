@@ -18,8 +18,13 @@ using System.Net;
 using System.Threading;
 using System.Collections;
 using Renci.SshNet;
+using STM_KhaiThac_AnNinh.Core;
+using STM_KhaiThac_AnNinh.Forms.BaoCao;
+using STM_KhaiThac_AnNinh.Forms.Main;
+using STM_KhaiThac_AnNinh.Models.AI;
+using Win32 = STM_KhaiThac_AnNinh.Core.Win32;
 
-namespace STM_KhaiThac_AnNinh
+namespace STM_KhaiThac_AnNinh.Forms.PhanTich
 {
     public partial class frmPhanTichVideo2 : Form
     {

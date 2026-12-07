@@ -8,8 +8,12 @@ using System.IO;
 using System.Windows.Forms;
 using SilverSea.Registration;
 using System.Runtime.InteropServices;
+using STM_KhaiThac_AnNinh.Controls;
+using STM_KhaiThac_AnNinh.Core;
+using STM_KhaiThac_AnNinh.Forms.Main;
+using STM_KhaiThac_AnNinh.Models.NguoiDung;
 
-namespace STM_KhaiThac_AnNinh
+namespace STM_KhaiThac_AnNinh.Forms.HeThong
 {
     public partial class frmLogin : Form
     {

@@ -1,7 +1,7 @@
 using System;
 using Pg.Crud;
 
-namespace STM_KhaiThac_AnNinh
+namespace STM_KhaiThac_AnNinh.Data.Repository
 {
     // Mỗi lớp = 1 dòng của 1 bảng. Tên thuộc tính PascalCase tương ứng cột snake_case (xem EntityMap).
     // Giá trị NULL trong DB đọc ra thành giá trị mặc định của kiểu (chuỗi: null, số: 0).

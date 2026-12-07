@@ -4,7 +4,7 @@ using System.Data;
 using Pg;
 using Pg.Crud;
 
-namespace STM_KhaiThac_AnNinh
+namespace STM_KhaiThac_AnNinh.Data.Repository
 {
     /// <summary>Một tủ kèm điểm báo động và camera.</summary>
     public class CabinetDetail

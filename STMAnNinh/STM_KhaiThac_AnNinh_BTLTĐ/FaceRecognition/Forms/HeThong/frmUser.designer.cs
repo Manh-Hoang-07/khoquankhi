@@ -1,4 +1,4 @@
-﻿namespace STM_KhaiThac_AnNinh
+﻿namespace STM_KhaiThac_AnNinh.Forms.HeThong
 {
     partial class frmUser
     {
@@ -31,7 +31,7 @@
             this.btnOK = new System.Windows.Forms.Button();
             this.lblQuyen = new System.Windows.Forms.Label();
             this.lblHint = new System.Windows.Forms.Label();
-            this.dgvPermissions = new STM_KhaiThac_AnNinh.PermissionMatrix();
+            this.dgvPermissions = new STM_KhaiThac_AnNinh.Controls.PermissionMatrix();
             this.lblTieuDe = new System.Windows.Forms.Label();
             this.panel2 = new System.Windows.Forms.Panel();
             ((System.ComponentModel.ISupportInitialize)(this.dgvPermissions)).BeginInit();
@@ -245,7 +245,7 @@
         private System.Windows.Forms.ComboBox cbxRole;
         private System.Windows.Forms.Label lblQuyen;
         private System.Windows.Forms.Label lblHint;
-        private STM_KhaiThac_AnNinh.PermissionMatrix dgvPermissions;
+        private STM_KhaiThac_AnNinh.Controls.PermissionMatrix dgvPermissions;
         private System.Windows.Forms.Label lblTieuDe;
         private System.Windows.Forms.Panel panel2;
     }

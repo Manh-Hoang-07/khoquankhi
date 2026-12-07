@@ -6,8 +6,9 @@ using System.Drawing;
 using System.Runtime.InteropServices;
 using System.Text;
 using System.Windows.Forms;
+using STM_KhaiThac_AnNinh.Core;
 
-namespace STM_KhaiThac_AnNinh
+namespace STM_KhaiThac_AnNinh.Forms.HeThong
 {
     public partial class frmAbout : Form
     {

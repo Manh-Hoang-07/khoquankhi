@@ -14,8 +14,14 @@ using System.Globalization;
 using System.IO;
 using System.Threading.Tasks;
 using System.Runtime.InteropServices;
+using STM_KhaiThac_AnNinh.Core;
+using STM_KhaiThac_AnNinh.Data.Repository;
+using STM_KhaiThac_AnNinh.Forms.DuLieu;
+using STM_KhaiThac_AnNinh.Forms.Main;
+using STM_KhaiThac_AnNinh.Models;
+using STM_KhaiThac_AnNinh.Models.DoiTuong;
 
-namespace STM_KhaiThac_AnNinh
+namespace STM_KhaiThac_AnNinh.Forms.QuanLyNhanVien
 {
     public partial class frmDanhSachNguoiCB : Form
     {

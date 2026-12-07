@@ -1,4 +1,4 @@
-﻿namespace STM_KhaiThac_AnNinh
+﻿namespace STM_KhaiThac_AnNinh.Forms.XemCamera
 {
     partial class frmViewCamera
     {

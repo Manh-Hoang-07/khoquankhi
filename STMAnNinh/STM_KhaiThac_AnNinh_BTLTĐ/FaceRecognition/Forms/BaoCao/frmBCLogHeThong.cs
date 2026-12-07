@@ -8,8 +8,11 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 using SilverSea.Untilities;
+using STM_KhaiThac_AnNinh.Core;
+using STM_KhaiThac_AnNinh.Forms.Main;
+using Win32 = STM_KhaiThac_AnNinh.Core.Win32;
 
-namespace STM_KhaiThac_AnNinh
+namespace STM_KhaiThac_AnNinh.Forms.BaoCao
 {
     public partial class frmBCLogHeThong : Form
     {

@@ -2,8 +2,9 @@ using System;
 using System.Drawing;
 using System.Windows.Forms;
 using Pg;
+using STM_KhaiThac_AnNinh.Core;
 
-namespace STM_KhaiThac_AnNinh
+namespace STM_KhaiThac_AnNinh.Forms.CauHinh
 {
     /// <summary>
     /// Cấu hình kết nối CSDL PostgreSQL (máy chủ[:cổng], tên CSDL, tài khoản, mật khẩu), có kiểm tra kết nối trước khi lưu.

@@ -4,7 +4,7 @@ using System.Data;
 using System.Text.RegularExpressions;
 using Pg;
 
-namespace STM_KhaiThac_AnNinh
+namespace STM_KhaiThac_AnNinh.Data.Repository
 {
     /// <summary>Bảng tbl_options: đúng 1 dòng (id = 0). Lỗi DB được ném lên.</summary>
     public class OptionRepository

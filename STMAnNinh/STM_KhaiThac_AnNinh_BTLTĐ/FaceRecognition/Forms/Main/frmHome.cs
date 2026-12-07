@@ -6,9 +6,10 @@ using System.Drawing;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using STM_KhaiThac_AnNinh.Core;
 using System.Windows.Forms;
 
-namespace STM_KhaiThac_AnNinh
+namespace STM_KhaiThac_AnNinh.Forms.Main
 {
     public partial class frmHome : Form
     {

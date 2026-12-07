@@ -14,8 +14,10 @@ using System.Diagnostics;
 using System.Security;
 using System.Collections;
 using System.Threading;
+using STM_KhaiThac_AnNinh.Core;
+using STM_KhaiThac_AnNinh.Forms.Main;
 
-namespace STM_KhaiThac_AnNinh
+namespace STM_KhaiThac_AnNinh.Forms.DuLieu
 {
     public partial class frmHienAnhGomNhom : Form
     {

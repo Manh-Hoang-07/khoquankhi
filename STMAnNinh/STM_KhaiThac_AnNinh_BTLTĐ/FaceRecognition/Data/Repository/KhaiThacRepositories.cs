@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.Data;
 using Pg;
 
-namespace STM_KhaiThac_AnNinh
+namespace STM_KhaiThac_AnNinh.Data.Repository
 {
     /// <summary>Một camera đã khai báo ở phần mềm nhận dạng (tbl_cameras): số camera (= camera_index lưu trong sự kiện) và tên. Dùng làm mục trong ô lọc camera.</summary>
     public class CameraItem

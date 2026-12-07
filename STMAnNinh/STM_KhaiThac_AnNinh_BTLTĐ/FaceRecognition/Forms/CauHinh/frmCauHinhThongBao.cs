@@ -8,8 +8,9 @@ using System.Windows.Forms;
 using Newtonsoft.Json;
 using Newtonsoft.Json.Linq;
 using Pg;
+using STM_KhaiThac_AnNinh.Forms.Main;
 
-namespace STM_KhaiThac_AnNinh
+namespace STM_KhaiThac_AnNinh.Forms.CauHinh
 {
     /// <summary>
     /// Cấu hình thông báo cảnh báo (Email / Zalo / SMS): người nhận, quy tắc, kênh, máy gửi, gửi thử, nhật ký.

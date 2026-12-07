@@ -1,4 +1,4 @@
-﻿namespace STM_KhaiThac_AnNinh.FormBaoCao
+﻿namespace STM_KhaiThac_AnNinh.Forms.BaoCao
 {
     partial class frmTrangThaiThietBi
     {

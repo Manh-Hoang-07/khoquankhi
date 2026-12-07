@@ -9,8 +9,14 @@ using System.Threading;
 using SilverSea.Video.Tools;
 using System.IO;
 using Newtonsoft.Json;
+using STM_KhaiThac_AnNinh.Controls;
+using STM_KhaiThac_AnNinh.Core;
+using STM_KhaiThac_AnNinh.Forms.DuLieu;
+using STM_KhaiThac_AnNinh.Forms.Main;
+using STM_KhaiThac_AnNinh.Models;
+using STM_KhaiThac_AnNinh.Models.DoiTuong;
 
-namespace STM_KhaiThac_AnNinh
+namespace STM_KhaiThac_AnNinh.Forms.QuanLyNhanVien
 {
     public partial class frmChiTietNguoiCB : Form
     {

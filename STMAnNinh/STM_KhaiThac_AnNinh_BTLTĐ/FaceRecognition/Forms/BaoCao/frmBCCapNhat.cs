@@ -15,8 +15,15 @@ using Newtonsoft.Json;
 using System.Collections;
 using static OfficeOpenXml.FormulaParsing.EpplusExcelDataProvider;
 using static Org.BouncyCastle.Math.EC.ECCurve;
+using STM_KhaiThac_AnNinh.Controls;
+using STM_KhaiThac_AnNinh.Core;
+using STM_KhaiThac_AnNinh.Forms.DuLieu;
+using STM_KhaiThac_AnNinh.Forms.Main;
+using STM_KhaiThac_AnNinh.Models;
+using STM_KhaiThac_AnNinh.Models.AI;
+using STM_KhaiThac_AnNinh.Models.KetQua;
 
-namespace STM_KhaiThac_AnNinh
+namespace STM_KhaiThac_AnNinh.Forms.BaoCao
 {
     public partial class frmBCCapNhat : Form
     {

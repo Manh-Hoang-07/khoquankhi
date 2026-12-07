@@ -19,8 +19,13 @@ using System.Threading.Tasks;
 using System.Windows.Forms;
 using System.Runtime.InteropServices;
 using SilverSea.Untilities;
+using STM_KhaiThac_AnNinh.Core;
+using STM_KhaiThac_AnNinh.Data.Repository;
+using STM_KhaiThac_AnNinh.Forms.Main;
+using STM_KhaiThac_AnNinh.Forms.QuanLyNhanVien;
+using STM_KhaiThac_AnNinh.Models.AI;
 
-namespace STM_KhaiThac_AnNinh
+namespace STM_KhaiThac_AnNinh.Forms.DuLieu
 {
     public partial class ThongTinKhuonMatKhac2 : Form
     {

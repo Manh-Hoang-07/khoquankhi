@@ -1,4 +1,4 @@
-﻿namespace STM_KhaiThac_AnNinh
+﻿namespace STM_KhaiThac_AnNinh.Controls
 {
     using System;
     using System.Collections;           // if you would like to use ArrayList insted

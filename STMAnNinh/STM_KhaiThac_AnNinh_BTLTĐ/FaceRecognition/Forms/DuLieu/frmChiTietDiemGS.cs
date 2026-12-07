@@ -9,9 +9,11 @@ using System.Runtime.InteropServices;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
+using STM_KhaiThac_AnNinh.Core;
+using STM_KhaiThac_AnNinh.Models.DoiTuong;
 using static System.Windows.Forms.VisualStyles.VisualStyleElement.Window;
 
-namespace STM_KhaiThac_AnNinh
+namespace STM_KhaiThac_AnNinh.Forms.DuLieu
 {
     public partial class frmChiTietDiemGS : Form
     {

@@ -1,8 +1,9 @@
 using System;
 using Newtonsoft.Json;
 using Pg;
+using STM_KhaiThac_AnNinh.Models.DoiTuong;
 
-namespace STM_KhaiThac_AnNinh
+namespace STM_KhaiThac_AnNinh.Data.Repository
 {
     /// <summary>
     /// Các repository dùng chung kết nối của Configuration (tạo một lần).

@@ -1,9 +1,9 @@
 using System;
 using System.Collections.Generic;
+using STM_KhaiThac_AnNinh.Models.DoiTuong;
 using Pg;
-using STM_KhaiThac_AnNinh.ObjectClass;
 
-namespace STM_KhaiThac_AnNinh
+namespace STM_KhaiThac_AnNinh.Data.Repository
 {
     /// <summary>Chuyển đổi giữa đối tượng giao diện (TuKyThuatObject, IoModuleObject, MayTinhObject) và bản ghi của repository (tủ kỹ thuật, máy tính giám sát).</summary>
     public static class CabinetMap

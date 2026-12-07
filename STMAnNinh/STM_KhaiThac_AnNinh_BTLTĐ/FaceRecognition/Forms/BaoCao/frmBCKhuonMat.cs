@@ -16,8 +16,16 @@ using CefSharp.WinForms;
 using OfficeOpenXml;
 using Serilog.Core;
 using System.Diagnostics;
+using STM_KhaiThac_AnNinh.Core;
+using STM_KhaiThac_AnNinh.Data.Repository;
+using STM_KhaiThac_AnNinh.Forms.DuLieu;
+using STM_KhaiThac_AnNinh.Forms.Main;
+using STM_KhaiThac_AnNinh.Forms.QuanLyNhanVien;
+using STM_KhaiThac_AnNinh.Models;
+using STM_KhaiThac_AnNinh.Models.AI;
+using Win32 = STM_KhaiThac_AnNinh.Core.Win32;
 
-namespace STM_KhaiThac_AnNinh
+namespace STM_KhaiThac_AnNinh.Forms.BaoCao
 {
     public partial class frmBCKhuonMat : Form
     {

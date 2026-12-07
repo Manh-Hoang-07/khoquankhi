@@ -7,8 +7,10 @@ using System.Linq;
 using System.Text;
 using System.Windows.Forms;
 using SilverSea.VXVideoPlayer;
+using STM_KhaiThac_AnNinh.Controls;
+using STM_KhaiThac_AnNinh.Models;
 
-namespace STM_KhaiThac_AnNinh
+namespace STM_KhaiThac_AnNinh.Forms.XemCamera
 {
     public partial class frmViewCamera : Form
     {

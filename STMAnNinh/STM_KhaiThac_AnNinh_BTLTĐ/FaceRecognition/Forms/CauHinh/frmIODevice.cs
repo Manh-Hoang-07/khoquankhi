@@ -8,8 +8,10 @@ using System.Text;
 using System.Windows.Forms;
 using SilverSea.AccessControl;
 using SilverSea.IODevice;
+using STM_KhaiThac_AnNinh.Controls;
+using STM_KhaiThac_AnNinh.Core;
 
-namespace STM_KhaiThac_AnNinh
+namespace STM_KhaiThac_AnNinh.Forms.CauHinh
 {
     public partial class frmIODevice : Form
     {

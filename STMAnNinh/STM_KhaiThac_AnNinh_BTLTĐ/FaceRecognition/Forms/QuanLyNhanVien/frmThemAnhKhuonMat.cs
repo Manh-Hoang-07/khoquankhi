@@ -19,8 +19,13 @@ using SilverSea.Untilities;
 using Newtonsoft.Json;
 using System.Net;
 using System.Text.RegularExpressions;
+using STM_KhaiThac_AnNinh.Core;
+using STM_KhaiThac_AnNinh.Forms.DuLieu;
+using STM_KhaiThac_AnNinh.Forms.Main;
+using STM_KhaiThac_AnNinh.Models;
+using STM_KhaiThac_AnNinh.Models.AI;
 
-namespace STM_KhaiThac_AnNinh
+namespace STM_KhaiThac_AnNinh.Forms.QuanLyNhanVien
 {
     public partial class frmThemAnhKhuonMat : Form
     {

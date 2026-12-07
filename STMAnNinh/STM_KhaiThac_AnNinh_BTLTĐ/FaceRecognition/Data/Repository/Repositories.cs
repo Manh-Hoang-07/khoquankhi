@@ -3,7 +3,7 @@ using System.Data;
 using Pg;
 using Pg.Crud;
 
-namespace STM_KhaiThac_AnNinh
+namespace STM_KhaiThac_AnNinh.Data.Repository
 {
     public class LogRepository : EntityRepository<LogRecord>
     {

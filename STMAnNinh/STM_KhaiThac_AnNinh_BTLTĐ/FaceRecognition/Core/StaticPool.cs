@@ -5,8 +5,9 @@ using System.Net;
 using System.IO;
 using System.Windows.Forms;
 using System.Drawing;
+using STM_KhaiThac_AnNinh.Data.Repository;
 
-namespace STM_KhaiThac_AnNinh
+namespace STM_KhaiThac_AnNinh.Core
 {
     public static class StaticPool
     {

@@ -14,9 +14,12 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 using static SilverSea.Video.Tools.CHCNetSDK;
+using STM_KhaiThac_AnNinh.Core;
+using STM_KhaiThac_AnNinh.Forms.Main;
+using STM_KhaiThac_AnNinh.Models.AI;
 
 
-namespace STM_KhaiThac_AnNinh
+namespace STM_KhaiThac_AnNinh.Forms.DuLieu
 {
     public partial class ThongTinAnNinh : Form
     {

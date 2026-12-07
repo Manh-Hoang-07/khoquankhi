@@ -30,10 +30,12 @@ using Renci.SshNet;
 using System.Security.Policy;
 using System.Diagnostics;
 using static System.Windows.Forms.VisualStyles.VisualStyleElement.TrackBar;
+using STM_KhaiThac_AnNinh.Forms.Main;
+using STM_KhaiThac_AnNinh.Models.AI;
+using STM_KhaiThac_AnNinh.Models.Mqtt;
 using RestSharp;
-using STM_KhaiThac_AnNinh.ObjectClass;
 
-namespace STM_KhaiThac_AnNinh
+namespace STM_KhaiThac_AnNinh.Core
 {
     /// <summary>Ảnh, video, thư mục lưu ảnh, ổ đĩa.</summary>
     public partial class Configuration

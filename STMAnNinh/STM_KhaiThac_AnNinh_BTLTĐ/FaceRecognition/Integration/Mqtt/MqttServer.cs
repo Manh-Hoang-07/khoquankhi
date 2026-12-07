@@ -9,8 +9,9 @@ using System.IO;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using STM_KhaiThac_AnNinh.Core;
 
-namespace STM_KhaiThac_AnNinh
+namespace STM_KhaiThac_AnNinh.Integration.Mqtt
 {
     public class MqttServer
     {

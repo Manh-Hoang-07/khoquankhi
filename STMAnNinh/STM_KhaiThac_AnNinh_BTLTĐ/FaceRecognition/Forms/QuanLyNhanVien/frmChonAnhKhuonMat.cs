@@ -16,8 +16,9 @@ using System.Collections;
 using System.Threading;
 
 using static System.Windows.Forms.VisualStyles.VisualStyleElement.Window;
+using STM_KhaiThac_AnNinh.Core;
 
-namespace STM_KhaiThac_AnNinh
+namespace STM_KhaiThac_AnNinh.Forms.QuanLyNhanVien
 {
     public partial class frmChonAnhKhuonMat : Form
     {

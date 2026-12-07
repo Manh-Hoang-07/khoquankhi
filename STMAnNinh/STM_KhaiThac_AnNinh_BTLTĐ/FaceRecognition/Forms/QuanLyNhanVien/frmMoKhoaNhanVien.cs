@@ -7,7 +7,7 @@ using System.Text;
 using System.Windows.Forms;
 using SilverSea.AccessControl;
 
-namespace STM_KhaiThac_AnNinh
+namespace STM_KhaiThac_AnNinh.Forms.QuanLyNhanVien
 {
     public partial class frmMoKhoaNhanVien : Form
     {

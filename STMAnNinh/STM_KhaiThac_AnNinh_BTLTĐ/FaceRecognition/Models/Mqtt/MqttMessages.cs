@@ -6,7 +6,7 @@ using System.Globalization;
 using System.Text;
 using static System.Windows.Forms.VisualStyles.VisualStyleElement.StartPanel;
 
-namespace STM_KhaiThac_AnNinh
+namespace STM_KhaiThac_AnNinh.Models.Mqtt
 {
     public class MQTT_WebBaoCao_KM
     {

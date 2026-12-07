@@ -1,4 +1,6 @@
-﻿namespace STM_KhaiThac_AnNinh
+﻿using STM_KhaiThac_AnNinh.Controls;
+
+namespace STM_KhaiThac_AnNinh.Forms.CauHinh
 {
     partial class frmEmail
     {
@@ -29,9 +31,9 @@
         private void InitializeComponent()
         {
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(frmEmail));
-            this._MinButton = new STM_KhaiThac_AnNinh.ButtonZ();
-            this._MaxButton = new STM_KhaiThac_AnNinh.MinMaxButton();
-            this._CloseButton = new STM_KhaiThac_AnNinh.ButtonZ();
+            this._MinButton = new STM_KhaiThac_AnNinh.Controls.ButtonZ();
+            this._MaxButton = new STM_KhaiThac_AnNinh.Controls.MinMaxButton();
+            this._CloseButton = new STM_KhaiThac_AnNinh.Controls.ButtonZ();
             this.lblTieuDe = new System.Windows.Forms.Label();
             this.label9 = new System.Windows.Forms.Label();
             this.txtSMTP = new System.Windows.Forms.TextBox();
@@ -80,7 +82,7 @@
             // 
             this._MaxButton.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
             this._MaxButton.BZBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(79)))), ((int)(((byte)(159)))));
-            this._MaxButton.CFormState = STM_KhaiThac_AnNinh.MinMaxButton.CustomFormState.Normal;
+            this._MaxButton.CFormState = STM_KhaiThac_AnNinh.Controls.MinMaxButton.CustomFormState.Normal;
             this._MaxButton.DisplayText = "_";
             this._MaxButton.FlatAppearance.MouseDownBackColor = System.Drawing.Color.Yellow;
             this._MaxButton.FlatAppearance.MouseOverBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(255)))), ((int)(((byte)(192)))));

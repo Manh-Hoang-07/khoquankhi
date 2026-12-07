@@ -30,10 +30,10 @@ using Renci.SshNet;
 using System.Security.Policy;
 using System.Diagnostics;
 using static System.Windows.Forms.VisualStyles.VisualStyleElement.TrackBar;
+using STM_KhaiThac_AnNinh.Models;
 using RestSharp;
-using STM_KhaiThac_AnNinh.ObjectClass;
 
-namespace STM_KhaiThac_AnNinh
+namespace STM_KhaiThac_AnNinh.Core
 {
     /// <summary>Tùy chọn (tbl_options), thông tin đơn vị, file cấu hình CSDL.</summary>
     public partial class Configuration

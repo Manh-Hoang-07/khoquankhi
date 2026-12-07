@@ -5,7 +5,7 @@ using System.Linq;
 using System.Text.RegularExpressions;
 using Pg;
 
-namespace STM_KhaiThac_AnNinh
+namespace STM_KhaiThac_AnNinh.Data.Repository
 {
     /// <summary>
     /// Các bảng sự kiện: tbl_face_events (khuôn mặt) và tbl_events / tbl_temp_events (cảnh báo AI gộp theo event_type).

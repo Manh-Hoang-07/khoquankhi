@@ -2,9 +2,11 @@
 using System.Collections.Generic;
 using System.Drawing;
 using System.Linq;
+using STM_KhaiThac_AnNinh.Core;
+using STM_KhaiThac_AnNinh.Data.Repository;
 using System.Windows.Forms;
 
-namespace STM_KhaiThac_AnNinh
+namespace STM_KhaiThac_AnNinh.Controls
 {
     /// <summary>
     /// Bảng phân quyền RBAC: mỗi dòng là 1 chức năng (resource), mỗi cột là 1 hành động (action).

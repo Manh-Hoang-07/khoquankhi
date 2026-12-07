@@ -1,5 +1,4 @@
 ﻿using Newtonsoft.Json;
-using STM_KhaiThac_AnNinh.ObjectClass;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -9,8 +8,12 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
+using STM_KhaiThac_AnNinh.Core;
+using STM_KhaiThac_AnNinh.Forms.Main;
+using STM_KhaiThac_AnNinh.Models.DoiTuong;
+using STM_KhaiThac_AnNinh.Models.Mqtt;
 
-namespace STM_KhaiThac_AnNinh.ObjectControl
+namespace STM_KhaiThac_AnNinh.Controls
 {
     public partial class MayTinhControl_Client : UserControl
     {

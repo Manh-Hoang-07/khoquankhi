@@ -1,4 +1,4 @@
-﻿namespace STM_KhaiThac_AnNinh.ObjectControl
+﻿namespace STM_KhaiThac_AnNinh.Controls
 {
     partial class TuKyThuatControl_Client
     {

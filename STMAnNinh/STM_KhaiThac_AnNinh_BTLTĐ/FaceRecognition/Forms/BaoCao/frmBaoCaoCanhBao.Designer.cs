@@ -1,4 +1,6 @@
-﻿namespace STM_KhaiThac_AnNinh.FormBaoCao
+﻿using STM_KhaiThac_AnNinh.Models.DoiTuong;
+
+namespace STM_KhaiThac_AnNinh.Forms.BaoCao
 {
     partial class frmBaoCaoCanhBao
     {

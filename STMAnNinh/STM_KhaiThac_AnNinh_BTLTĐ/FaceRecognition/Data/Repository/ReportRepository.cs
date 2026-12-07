@@ -4,7 +4,7 @@ using System.Data;
 using System.Linq;
 using Pg;
 
-namespace STM_KhaiThac_AnNinh
+namespace STM_KhaiThac_AnNinh.Data.Repository
 {
     /// <summary>
     /// Loại sự kiện báo cáo. Khuôn mặt là bảng riêng tbl_face_events; mọi cảnh báo AI (đám đông, vùng cấm, khói lửa, đánh nhau, ngã, vũ khí, camera bị che)

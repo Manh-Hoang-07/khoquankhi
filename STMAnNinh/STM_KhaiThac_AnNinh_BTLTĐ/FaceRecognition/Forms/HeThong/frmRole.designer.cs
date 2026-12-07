@@ -1,4 +1,4 @@
-﻿namespace STM_KhaiThac_AnNinh
+﻿namespace STM_KhaiThac_AnNinh.Forms.HeThong
 {
     partial class frmRole
     {
@@ -25,7 +25,7 @@
             this.btnOK = new System.Windows.Forms.Button();
             this.label2 = new System.Windows.Forms.Label();
             this.lblHint = new System.Windows.Forms.Label();
-            this.dgvPermissions = new STM_KhaiThac_AnNinh.PermissionMatrix();
+            this.dgvPermissions = new STM_KhaiThac_AnNinh.Controls.PermissionMatrix();
             ((System.ComponentModel.ISupportInitialize)(this.dgvPermissions)).BeginInit();
             this.SuspendLayout();
             //
@@ -148,6 +148,6 @@
         private System.Windows.Forms.Button btnCancel;
         private System.Windows.Forms.Label label2;
         private System.Windows.Forms.Label lblHint;
-        private STM_KhaiThac_AnNinh.PermissionMatrix dgvPermissions;
+        private STM_KhaiThac_AnNinh.Controls.PermissionMatrix dgvPermissions;
     }
 }

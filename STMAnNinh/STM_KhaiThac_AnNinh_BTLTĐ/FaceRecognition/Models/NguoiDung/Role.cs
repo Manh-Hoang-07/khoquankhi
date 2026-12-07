@@ -2,7 +2,7 @@
 using System.Collections.Generic;
 using System.Text;
 
-namespace STM_KhaiThac_AnNinh
+namespace STM_KhaiThac_AnNinh.Models.NguoiDung
 {
     /// <summary>Vai trò (tbl_roles). Quyền là tập mã quyền thật trong tbl_permissions (vd. "employee.view").</summary>
     public class Role

@@ -1,7 +1,7 @@
 ﻿using System;
 using System.Security.Cryptography;
 
-namespace STM_KhaiThac_AnNinh
+namespace STM_KhaiThac_AnNinh.Data.Repository
 {
     /// <summary>
     /// Băm mật khẩu PBKDF2-SHA256, định dạng "pbkdf2$sha256$&lt;số lần lặp&gt;$&lt;muối base64&gt;$&lt;băm base64&gt;".
