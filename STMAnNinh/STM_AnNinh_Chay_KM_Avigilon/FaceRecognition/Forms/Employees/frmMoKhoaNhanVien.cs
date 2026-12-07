@@ -8,7 +8,7 @@ using System.Windows.Forms;
 using SilverSea.AccessControl;
 
 
-namespace STM_AnNinh.Forms.QuanLyNhanVien
+namespace STM_AnNinh.Forms.Employees
 {
     public partial class frmMoKhoaNhanVien : Form
     {

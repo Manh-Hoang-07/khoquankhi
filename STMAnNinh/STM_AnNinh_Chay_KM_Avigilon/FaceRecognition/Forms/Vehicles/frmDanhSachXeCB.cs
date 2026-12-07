@@ -17,8 +17,8 @@ using Nest;
 using SilverSea.Untilities;
 using STM_AnNinh.Core;
 using STM_AnNinh.Forms.Main;
-using STM_AnNinh.Models.DoiTuong;
-namespace STM_AnNinh.Forms.QuanLyXe
+using STM_AnNinh.Models.Domain;
+namespace STM_AnNinh.Forms.Vehicles
 {
     public partial class frmDanhSachXeCB : Form
     {

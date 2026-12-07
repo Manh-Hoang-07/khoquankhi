@@ -6,9 +6,9 @@ using System.IO;
 using SilverSea.Video.Tools;
 using STM_AnNinh.Core;
 using STM_AnNinh.Forms.Main;
-using STM_AnNinh.Models.KetQua;
+using STM_AnNinh.Models.Results;
 
-namespace STM_AnNinh.Forms.DuLieu
+namespace STM_AnNinh.Forms.Records
 {
     public partial class ThongTinAnNinh : Form
     {

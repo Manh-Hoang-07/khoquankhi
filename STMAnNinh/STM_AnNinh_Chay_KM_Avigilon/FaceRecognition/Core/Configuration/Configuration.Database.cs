@@ -25,7 +25,7 @@ using SilverSea.IODevice;
 using SilverSea.Registration;
 using SilverSea.Untilities;
 using SilverSea.Video.Tools;
-using STM_AnNinh.Models.NguoiDung;
+using STM_AnNinh.Models.Users;
 
 namespace STM_AnNinh.Core
 {

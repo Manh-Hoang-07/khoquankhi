@@ -8,10 +8,10 @@ using System.IO;
 using System.Windows.Forms;
 using STM_AnNinh.Core;
 using STM_AnNinh.Forms.Main;
-using STM_AnNinh.Forms.QuanLyNhanVien;
-using STM_AnNinh.Models.KetQua;
+using STM_AnNinh.Forms.Employees;
+using STM_AnNinh.Models.Results;
 
-namespace STM_AnNinh.Forms.DuLieu
+namespace STM_AnNinh.Forms.Records
 {
     public partial class ThongTinKhuonMatKhac : Form
     {

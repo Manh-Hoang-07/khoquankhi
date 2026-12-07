@@ -1,4 +1,4 @@
-﻿namespace STM_AnNinh.Forms.QuanLyXe
+﻿namespace STM_AnNinh.Forms.Vehicles
 {
     partial class frmImportDataDSXe
     {

@@ -30,8 +30,8 @@ using static System.Windows.Forms.VisualStyles.VisualStyleElement.StartPanel;
 using Rectangle = System.Drawing.Rectangle;
 using STM_AnNinh.Core;
 using STM_AnNinh.Models.AI;
-using STM_AnNinh.Models.DoiTuong;
-using STM_AnNinh.Models.KetQua;
+using STM_AnNinh.Models.Domain;
+using STM_AnNinh.Models.Results;
 
 namespace STM_AnNinh.Cameras
 {

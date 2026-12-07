@@ -2,9 +2,9 @@
 using System.Windows.Forms;
 using STM_AnNinh.Core;
 using STM_AnNinh.Forms.Main;
-using STM_AnNinh.Models.DoiTuong;
+using STM_AnNinh.Models.Domain;
 
-namespace STM_AnNinh.Forms.DuLieu
+namespace STM_AnNinh.Forms.Records
 {
     public partial class frmDanhSachDiemGS : Form
     {

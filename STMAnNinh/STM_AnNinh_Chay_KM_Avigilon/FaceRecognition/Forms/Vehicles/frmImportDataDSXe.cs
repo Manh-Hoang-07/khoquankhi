@@ -17,10 +17,10 @@ using Newtonsoft.Json;
 using System.Runtime.InteropServices;
 using STM_AnNinh.Forms.Main;
 using STM_AnNinh.Models.AI;
-using STM_AnNinh.Models.DoiTuong;
+using STM_AnNinh.Models.Domain;
 using STM_AnNinh.Core;
 
-namespace STM_AnNinh.Forms.QuanLyXe
+namespace STM_AnNinh.Forms.Vehicles
 {
     public partial class frmImportDataDSXe : Form
     {

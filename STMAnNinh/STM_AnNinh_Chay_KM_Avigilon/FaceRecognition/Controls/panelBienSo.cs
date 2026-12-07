@@ -7,8 +7,8 @@ using System.Windows.Forms;
 using System.IO;
 using System.Security.AccessControl;
 using STM_AnNinh.Core;
-using STM_AnNinh.Models.KetQua;
-using STM_AnNinh.Forms.DuLieu;
+using STM_AnNinh.Models.Results;
+using STM_AnNinh.Forms.Records;
 
 namespace STM_AnNinh.Controls
 {

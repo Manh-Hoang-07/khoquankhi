@@ -2,7 +2,7 @@
 using System.Windows.Forms;
 using STM_AnNinh.Core;
 
-namespace STM_AnNinh.Forms.HeThong
+namespace STM_AnNinh.Forms.Admin
 {
     public partial class frmAbout : Form
     {

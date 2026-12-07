@@ -15,7 +15,7 @@ using STM_AnNinh.Core;
 using STM_AnNinh.Data.Repository;
 using STM_AnNinh.Forms.Main;
 
-namespace STM_AnNinh.Forms.CauHinh
+namespace STM_AnNinh.Forms.Setup
 {
     public partial class frmSystemConfiguration : Form
     {

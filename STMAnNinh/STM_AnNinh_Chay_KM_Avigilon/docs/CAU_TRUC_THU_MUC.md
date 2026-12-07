@@ -20,9 +20,9 @@ FaceRecognition/
 │  └─ Repository/         Entities + các repository đọc/ghi bảng
 ├─ Models/                đối tượng dữ liệu (không có logic giao diện)
 │  ├─ AI/                 yêu cầu / trả lời gửi và nhận từ máy chủ AI, HieuUngAI
-│  ├─ KetQua/             kết quả nhận dạng, bản ghi lưu ElasticSearch
-│  ├─ DoiTuong/           NhanVien, Vehicle, DiemGS, LichMoCua và các Collection
-│  ├─ NguoiDung/          User, NhomUser và các Collection
+│  ├─ Results/            kết quả nhận dạng, bản ghi lưu ElasticSearch
+│  ├─ Domain/             NhanVien, Vehicle, DiemGS, LichMoCua và các Collection
+│  ├─ Users/              User, NhomUser và các Collection
 │  └─ Mqtt/               đối tượng gửi qua MQTT
 ├─ Integration/           giao tiếp với bên ngoài
 │  ├─ Api/ (RESTServer) · Mqtt/ · Notify/
@@ -30,11 +30,11 @@ FaceRecognition/
 ├─ Controls/              control dùng lại được: panel*, uc* (trừ ucCamera), nút, hộp thoại, PermissionMatrix
 └─ Forms/                 các cửa sổ, mỗi nhóm một thư mục
    ├─ Main/               MainForm (+ partial) và frmMessage, frmQuestion, frmDelayStartLane
-   ├─ HeThong/            đăng nhập, người dùng, nhóm quyền, đổi mật khẩu, About
-   ├─ CauHinh/            cấu hình hệ thống, camera, từng loại AI
-   ├─ DuLieu/             tra cứu dữ liệu, cảnh báo, điểm giám sát
-   ├─ QuanLyNhanVien/     danh sách, import, thêm ảnh khuôn mặt
-   └─ QuanLyXe/           danh sách, import, chi tiết xe
+   ├─ Admin/              đăng nhập, người dùng, nhóm quyền, đổi mật khẩu, About
+   ├─ Setup/              cấu hình hệ thống, camera, từng loại AI
+   ├─ Records/            tra cứu dữ liệu, cảnh báo, điểm giám sát
+   ├─ Employees/          danh sách, import, thêm ảnh khuôn mặt
+   └─ Vehicles/           danh sách, import, chi tiết xe
 ```
 
 ## 2. Namespace = đường dẫn thư mục
@@ -42,8 +42,8 @@ FaceRecognition/
 | File nằm ở | Namespace |
 |---|---|
 | `Cameras/` | `STM_AnNinh.Cameras` |
-| `Forms/CauHinh/` | `STM_AnNinh.Forms.CauHinh` |
-| `Models/DoiTuong/` | `STM_AnNinh.Models.DoiTuong` |
+| `Forms/Setup/` | `STM_AnNinh.Forms.Setup` |
+| `Models/Domain/` | `STM_AnNinh.Models.Domain` |
 | `Core/` và `Core/Configuration/` | `STM_AnNinh.Core` (thư mục `Configuration` không tạo namespace) |
 | `Integration/Mqtt/` | `STM_AnNinh.Integration.Mqtt` |
 
@@ -55,14 +55,14 @@ Ngoại lệ có chủ đích:
 
 ## 3. Đặt tên
 
-- Thư mục cấp 1: tiếng Anh, theo vai trò.
+- Thư mục (mọi cấp): tiếng Anh, theo vai trò.
 - **Phần mới (thư mục, file, class, hàm, biến): đặt tên tiếng Anh** (ví dụ `AppState`, không dùng `DungChung`).
-- Tên tiếng Việt không dấu đang có (`BienSo`, `KhuonMat`, `NhanVien`, `Forms/CauHinh`...) giữ nguyên, không đổi hàng loạt; chỉ đổi khi viết lại phần đó.
+- Tên file/class tiếng Việt không dấu đang có (`ucCamera.BienSo`, `NhanVien`, `frmDanhSachNguoiCB`...) giữ nguyên, không đổi hàng loạt; chỉ đổi khi viết lại phần đó.
 - Tiền tố loại: `frm` = Form, `uc` / `panel` = UserControl. Collection đặt `XxxCollection`.
 - Class lớn chia bằng partial: `Lop.ChucNang.cs` (ví dụ `ucCamera.BienSo.cs`, `Configuration.Rbac.cs`), cùng thư mục với file chính. Trong csproj khai báo `<DependentUpon>` để chúng lồng dưới file chính.
 - Một file nên dưới khoảng 500-700 dòng; quá thì tách theo chức năng, không theo số dòng.
   Hiện còn vượt: `frmDuLieuHeThong` (~1300), `CustomizeControls` (~1200, gồm nhiều control, nên mỗi control một file), `frmDanhSachNguoiCB` (~1170), `ucCamera.cs` (~1130), `frmImageSetting` (~1060), `RESTServer` (~980).
-- Thư mục là namespace nên **không đặt trùng tên kiểu**: trong namespace `STM_AnNinh.*`, tên thư mục `Camera` che mất kiểu `Camera` của SilverSea, `Process` che `System.Diagnostics.Process`, `NhanVien` che class `NhanVien`. Vì vậy dùng `Cameras`, `QuanLyNhanVien`, và để `AIServer` / `NodeJSServer` trực tiếp trong `Integration/`.
+- Thư mục là namespace nên **không đặt trùng tên kiểu**: trong namespace `STM_AnNinh.*`, tên thư mục `Camera` che mất kiểu `Camera` của SilverSea, `Process` che `System.Diagnostics.Process`, `NhanVien` che class `NhanVien`. Vì vậy dùng `Cameras`, `Models/Domain` (không đặt thư mục `NhanVien`), và để `AIServer` / `NodeJSServer` trực tiếp trong `Integration/`. Tương tự: `Forms/Setup` chứ không `Forms/Settings` (che `Properties.Settings`), `Forms/Admin` chứ không `Forms/System` (che namespace `System`).
 
 ## 4. File mới nên đặt ở đâu
 
@@ -84,7 +84,7 @@ Mong muốn: `Forms → Cameras / Controls / Integration → Core → Data → M
 
 Kho cấu hình và bộ dọn thư mục dùng chung nằm ở `Core/AppState.cs` (`AppState.configs`, `AppState.recycleController`), không nằm trong `MainForm`. Vì vậy `Data`, `Models`, `Integration` không còn `using` lên `Forms`.
 
-Còn lại 9 file (1 ở Cameras, 7 ở Controls, 1 ở Core) mở thẳng một cửa sổ nên cần `using` lên `Forms` (chủ ý, không phải lỗi thiết kế): `ucCamera.cs` mở `frmImageSetting`, 7 panel trong `Controls/` mở hộp thoại `ThongTin*` (`Forms.DuLieu`), `Configuration.cs` hiện `frmMessage`. Muốn bỏ hẳn thì để các lớp này phát sự kiện, `Forms` đăng ký mở cửa sổ.
+Còn lại 9 file (1 ở Cameras, 7 ở Controls, 1 ở Core) mở thẳng một cửa sổ nên cần `using` lên `Forms` (chủ ý, không phải lỗi thiết kế): `ucCamera.cs` mở `frmImageSetting`, 7 panel trong `Controls/` mở hộp thoại `ThongTin*` (`Forms.Records`), `Configuration.cs` hiện `frmMessage`. Muốn bỏ hẳn thì để các lớp này phát sự kiện, `Forms` đăng ký mở cửa sổ.
 
 Công tắc tính năng đặt bằng hằng số trong code (ví dụ `VeNhanhOCamera.BatVeNhanh`), không đọc từ file ngoài.
 

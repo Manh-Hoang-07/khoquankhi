@@ -15,12 +15,12 @@ using System.Runtime.InteropServices;
 using System.Threading;
 using STM_AnNinh.Cameras;
 using STM_AnNinh.Core;
-using STM_AnNinh.Forms.DuLieu;
+using STM_AnNinh.Forms.Records;
 using STM_AnNinh.Forms.Main;
 using STM_AnNinh.Models.AI;
-using STM_AnNinh.Models.DoiTuong;
+using STM_AnNinh.Models.Domain;
 
-namespace STM_AnNinh.Forms.CauHinh
+namespace STM_AnNinh.Forms.Setup
 {
     public partial class frmImageSetting : Form
     {

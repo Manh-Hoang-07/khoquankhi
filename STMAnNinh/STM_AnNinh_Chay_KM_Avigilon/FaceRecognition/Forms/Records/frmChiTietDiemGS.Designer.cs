@@ -1,4 +1,4 @@
-﻿namespace STM_AnNinh.Forms.DuLieu 
+﻿namespace STM_AnNinh.Forms.Records 
 { 
     partial class frmChiTietDiemGS
     {

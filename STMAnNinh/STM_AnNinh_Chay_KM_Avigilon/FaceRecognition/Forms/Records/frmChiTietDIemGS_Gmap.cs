@@ -5,7 +5,7 @@ using System.Windows.Forms;
 using GMap.NET.WindowsForms.Markers;
 using GMap.NET.WindowsForms;
 
-namespace STM_AnNinh.Forms.DuLieu
+namespace STM_AnNinh.Forms.Records
 {
     public partial class frmChiTietDIemGS_Gmap : Form
     {

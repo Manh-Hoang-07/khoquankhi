@@ -10,7 +10,7 @@ using System.Windows.Forms;
 using System.Threading;
 using STM_AnNinh.Core;
 using STM_AnNinh.Models.AI;
-using STM_AnNinh.Forms.DuLieu;
+using STM_AnNinh.Forms.Records;
 
 namespace STM_AnNinh.Controls
 {

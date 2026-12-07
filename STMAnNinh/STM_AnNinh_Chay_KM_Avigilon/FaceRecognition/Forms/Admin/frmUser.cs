@@ -9,9 +9,9 @@ using System.Windows.Forms;
 using static System.Windows.Forms.VisualStyles.VisualStyleElement.Window;
 using STM_AnNinh.Core;
 using STM_AnNinh.Forms.Main;
-using STM_AnNinh.Models.NguoiDung;
+using STM_AnNinh.Models.Users;
 
-namespace STM_AnNinh.Forms.HeThong
+namespace STM_AnNinh.Forms.Admin
 {
     public partial class frmUser : Form
     {

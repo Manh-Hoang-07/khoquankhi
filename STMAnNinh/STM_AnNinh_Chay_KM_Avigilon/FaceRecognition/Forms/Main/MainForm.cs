@@ -30,7 +30,7 @@ using System.Security.AccessControl;
 using System.Globalization;
 using STM_AnNinh.Controls;
 using STM_AnNinh.Core;
-using STM_AnNinh.Forms.DuLieu;
+using STM_AnNinh.Forms.Records;
 using STM_AnNinh.Integration.Notify;
 
 #endregion

@@ -2,7 +2,7 @@
 using System.Collections.Generic;
 using System.Text;
 
-namespace STM_AnNinh.Models.NguoiDung
+namespace STM_AnNinh.Models.Users
 {
     /// <summary>Người dùng (tbl_users). Quyền đi theo vai trò (tbl_user_roles → tbl_role_permissions), không lưu riêng.</summary>
     public class User

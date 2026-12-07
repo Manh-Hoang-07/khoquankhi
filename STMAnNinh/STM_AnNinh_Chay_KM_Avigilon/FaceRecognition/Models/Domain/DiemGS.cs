@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.Drawing;
 using System.Text;
 
-namespace STM_AnNinh.Models.DoiTuong
+namespace STM_AnNinh.Models.Domain
 {
     public class DiemGS
     {

@@ -4,7 +4,7 @@ using STM_AnNinh.Forms.Main;
 using STM_AnNinh.Core;
 
 
-namespace STM_AnNinh.Forms.DuLieu
+namespace STM_AnNinh.Forms.Records
 {
     public partial class frmDoiTenNhom : Form
     {     

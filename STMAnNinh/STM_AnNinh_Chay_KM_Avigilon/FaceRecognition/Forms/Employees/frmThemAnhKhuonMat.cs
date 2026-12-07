@@ -20,12 +20,12 @@ using Newtonsoft.Json;
 using System.Net;
 using System.Text.RegularExpressions;
 using STM_AnNinh.Core;
-using STM_AnNinh.Forms.DuLieu;
+using STM_AnNinh.Forms.Records;
 using STM_AnNinh.Forms.Main;
 using STM_AnNinh.Models;
 using STM_AnNinh.Models.AI;
 
-namespace STM_AnNinh.Forms.QuanLyNhanVien
+namespace STM_AnNinh.Forms.Employees
 {
     public partial class frmThemAnhKhuonMat : Form
     {

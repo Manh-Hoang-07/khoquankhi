@@ -3,9 +3,9 @@ using System.Collections.Generic;
 using System.Windows.Forms;
 using STM_AnNinh.Core;
 using STM_AnNinh.Forms.Main;
-using STM_AnNinh.Models.NguoiDung;
+using STM_AnNinh.Models.Users;
 
-namespace STM_AnNinh.Forms.HeThong
+namespace STM_AnNinh.Forms.Admin
 {
     /// <summary>Thêm / sửa Vai trò và các quyền (RBAC) của vai trò đó.</summary>
     public partial class frmNhomUser : Form

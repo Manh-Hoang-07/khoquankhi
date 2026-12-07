@@ -26,7 +26,7 @@ using SilverSea.Registration;
 using SilverSea.Untilities;
 using SilverSea.Video.Tools;
 using STM_AnNinh.Models;
-using STM_AnNinh.Models.DoiTuong;
+using STM_AnNinh.Models.Domain;
 
 namespace STM_AnNinh.Core
 {

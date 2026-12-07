@@ -5,7 +5,7 @@ using System.Linq;
 using System.Text;
 using static System.Windows.Forms.VisualStyles.VisualStyleElement.StartPanel;
 
-namespace STM_AnNinh.Models.DoiTuong
+namespace STM_AnNinh.Models.Domain
 {
     public class Vehicle
     {

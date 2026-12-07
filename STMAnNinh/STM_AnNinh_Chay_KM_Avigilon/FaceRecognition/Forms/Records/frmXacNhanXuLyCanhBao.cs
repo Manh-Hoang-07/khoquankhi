@@ -3,7 +3,7 @@ using System.Windows.Forms;
 using STM_AnNinh.Core;
 using STM_AnNinh.Forms.Main;
 
-namespace STM_AnNinh.Forms.DuLieu
+namespace STM_AnNinh.Forms.Records
 {
     public partial class frmXacNhanXuLyCanhBao : Form
     {

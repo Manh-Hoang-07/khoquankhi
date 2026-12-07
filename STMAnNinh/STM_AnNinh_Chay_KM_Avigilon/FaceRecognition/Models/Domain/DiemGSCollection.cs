@@ -4,7 +4,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 
-namespace STM_AnNinh.Models.DoiTuong
+namespace STM_AnNinh.Models.Domain
 {
     public class DiemGSCollection : CollectionBase
     {

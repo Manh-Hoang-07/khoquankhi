@@ -1,4 +1,4 @@
-﻿namespace STM_AnNinh.Forms.QuanLyNhanVien
+﻿namespace STM_AnNinh.Forms.Employees
 {
     partial class frmChonLichMoCua
     {

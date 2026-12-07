@@ -3,7 +3,7 @@ using System;
 using System.Collections.Generic;
 using System.Drawing;
 using System.Text;
-using STM_AnNinh.Models.KetQua;
+using STM_AnNinh.Models.Results;
 using STM_AnNinh.Core;
 
 namespace STM_AnNinh.Models.AI

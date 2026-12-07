@@ -5,7 +5,7 @@ using System.Drawing;
 using System.Text;
 using STM_AnNinh.Models.AI;
 
-namespace STM_AnNinh.Models.KetQua
+namespace STM_AnNinh.Models.Results
 {
     public class ObjectBS_ElasticSearch
     {

@@ -17,7 +17,7 @@ using System.Threading;
 using System.Runtime.InteropServices;
 using STM_AnNinh.Core;
 
-namespace STM_AnNinh.Forms.QuanLyNhanVien
+namespace STM_AnNinh.Forms.Employees
 {
     public partial class frmChonAnhKhuonMat : Form
     {

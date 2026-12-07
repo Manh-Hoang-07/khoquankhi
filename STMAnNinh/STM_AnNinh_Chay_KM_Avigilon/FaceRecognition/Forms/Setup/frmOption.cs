@@ -16,7 +16,7 @@ using System.Runtime.InteropServices;
 using STM_AnNinh.Core;
 using STM_AnNinh.Forms.Main;
 
-namespace STM_AnNinh.Forms.CauHinh
+namespace STM_AnNinh.Forms.Setup
 {
     public partial class tblOption : Form
     {

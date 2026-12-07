@@ -7,10 +7,10 @@ using System.Linq;
 using System.Text;
 using System.Windows.Forms;
 using STM_AnNinh.Forms.Main;
-using STM_AnNinh.Models.DoiTuong;
+using STM_AnNinh.Models.Domain;
 using STM_AnNinh.Core;
 
-namespace STM_AnNinh.Forms.QuanLyNhanVien
+namespace STM_AnNinh.Forms.Employees
 {
     public partial class frmChonLichMoCua : Form
     {

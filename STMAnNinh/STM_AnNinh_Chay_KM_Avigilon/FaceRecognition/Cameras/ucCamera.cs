@@ -31,9 +31,9 @@ using Rectangle = System.Drawing.Rectangle;
 using STM_AnNinh.Core;
 using STM_AnNinh.Models;
 using STM_AnNinh.Models.AI;
-using STM_AnNinh.Models.DoiTuong;
-using STM_AnNinh.Models.KetQua;
-using STM_AnNinh.Forms.CauHinh;
+using STM_AnNinh.Models.Domain;
+using STM_AnNinh.Models.Results;
+using STM_AnNinh.Forms.Setup;
 
 namespace STM_AnNinh.Cameras
 {

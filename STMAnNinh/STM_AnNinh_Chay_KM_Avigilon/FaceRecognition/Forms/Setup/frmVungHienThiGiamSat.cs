@@ -14,7 +14,7 @@ using Newtonsoft.Json;
 using System.Runtime.InteropServices;
 using STM_AnNinh.Core;
 
-namespace STM_AnNinh.Forms.CauHinh
+namespace STM_AnNinh.Forms.Setup
 {    
     public partial class frmVungHienThiGiamSat : Form
     {

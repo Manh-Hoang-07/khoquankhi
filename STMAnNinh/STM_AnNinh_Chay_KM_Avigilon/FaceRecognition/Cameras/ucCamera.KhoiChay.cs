@@ -30,7 +30,7 @@ using static System.Windows.Forms.VisualStyles.VisualStyleElement.StartPanel;
 using Rectangle = System.Drawing.Rectangle;
 using STM_AnNinh.Data.Repository;
 using STM_AnNinh.Models.AI;
-using STM_AnNinh.Models.KetQua;
+using STM_AnNinh.Models.Results;
 using STM_AnNinh.Core;
 
 namespace STM_AnNinh.Cameras

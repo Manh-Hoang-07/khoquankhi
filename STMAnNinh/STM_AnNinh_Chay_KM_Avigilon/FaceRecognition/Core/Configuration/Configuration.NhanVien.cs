@@ -28,7 +28,7 @@ using SilverSea.Video.Tools;
 using STM_AnNinh.Data.Repository;
 using STM_AnNinh.Models;
 using STM_AnNinh.Models.AI;
-using STM_AnNinh.Models.DoiTuong;
+using STM_AnNinh.Models.Domain;
 
 namespace STM_AnNinh.Core
 {

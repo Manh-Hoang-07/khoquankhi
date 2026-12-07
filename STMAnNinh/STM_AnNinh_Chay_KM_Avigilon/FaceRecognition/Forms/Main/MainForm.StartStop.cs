@@ -31,7 +31,7 @@ using System.Globalization;
 using STM_AnNinh.Cameras;
 using STM_AnNinh.Core;
 using STM_AnNinh.Integration.Mqtt;
-using STM_AnNinh.Models.KetQua;
+using STM_AnNinh.Models.Results;
 
 #endregion
 

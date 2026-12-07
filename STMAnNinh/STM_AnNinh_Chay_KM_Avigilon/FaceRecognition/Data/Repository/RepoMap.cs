@@ -1,7 +1,7 @@
 using System;
 using Newtonsoft.Json;
 using Pg;
-using STM_AnNinh.Models.DoiTuong;
+using STM_AnNinh.Models.Domain;
 
 namespace STM_AnNinh.Data.Repository
 {

@@ -30,12 +30,12 @@ using System.Security.AccessControl;
 using System.Globalization;
 using STM_AnNinh.Controls;
 using STM_AnNinh.Core;
-using STM_AnNinh.Forms.CauHinh;
-using STM_AnNinh.Forms.DuLieu;
-using STM_AnNinh.Forms.HeThong;
-using STM_AnNinh.Forms.QuanLyNhanVien;
-using STM_AnNinh.Forms.QuanLyXe;
-using STM_AnNinh.Models.NguoiDung;
+using STM_AnNinh.Forms.Setup;
+using STM_AnNinh.Forms.Records;
+using STM_AnNinh.Forms.Admin;
+using STM_AnNinh.Forms.Employees;
+using STM_AnNinh.Forms.Vehicles;
+using STM_AnNinh.Models.Users;
 
 #endregion
 

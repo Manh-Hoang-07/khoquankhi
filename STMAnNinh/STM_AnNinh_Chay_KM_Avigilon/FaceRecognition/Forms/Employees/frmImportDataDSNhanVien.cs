@@ -19,9 +19,9 @@ using STM_AnNinh.Core;
 using STM_AnNinh.Forms.Main;
 using STM_AnNinh.Models;
 using STM_AnNinh.Models.AI;
-using STM_AnNinh.Models.DoiTuong;
+using STM_AnNinh.Models.Domain;
 
-namespace STM_AnNinh.Forms.QuanLyNhanVien
+namespace STM_AnNinh.Forms.Employees
 {
     public partial class frmImportDataDSNhanVien : Form
     {

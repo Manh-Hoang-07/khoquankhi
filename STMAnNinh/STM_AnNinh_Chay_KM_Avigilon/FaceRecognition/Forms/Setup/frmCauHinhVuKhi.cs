@@ -9,7 +9,7 @@ using System.Runtime.InteropServices;
 using System.Text;
 using System.Windows.Forms;
 
-namespace STM_AnNinh.Forms.CauHinh
+namespace STM_AnNinh.Forms.Setup
 {
     public partial class frmCauHinhVuKhi : Form
     {

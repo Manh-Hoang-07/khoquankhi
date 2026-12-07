@@ -1,4 +1,4 @@
-﻿namespace STM_AnNinh.Forms.CauHinh
+﻿namespace STM_AnNinh.Forms.Setup
 {
     partial class frmSystemConfiguration
     {

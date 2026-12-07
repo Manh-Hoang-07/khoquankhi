@@ -1,4 +1,4 @@
-﻿namespace STM_AnNinh.Forms.HeThong
+﻿namespace STM_AnNinh.Forms.Admin
 {
     partial class frmLogin
     {

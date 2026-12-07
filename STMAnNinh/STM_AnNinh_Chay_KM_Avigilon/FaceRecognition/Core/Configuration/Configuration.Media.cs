@@ -25,7 +25,7 @@ using SilverSea.IODevice;
 using SilverSea.Registration;
 using SilverSea.Untilities;
 using SilverSea.Video.Tools;
-using STM_AnNinh.Models.KetQua;
+using STM_AnNinh.Models.Results;
 
 namespace STM_AnNinh.Core
 {
