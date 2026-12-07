@@ -1,0 +1,232 @@
+﻿using System;
+using System.Threading;
+using System.Collections.Generic;
+using System.Data;
+using System.Diagnostics;
+using System.Drawing;
+using System.Drawing.Imaging;
+using System.IO;
+using System.Linq;
+using System.Net;
+using System.Reflection;
+using System.Security.Cryptography;
+using System.ServiceProcess;
+using System.Text;
+using System.Text.RegularExpressions;
+using System.Threading.Tasks;
+using System.Windows.Forms;
+using System.Xml;
+using AForge.Vision.Motion;
+using Nest;
+using Newtonsoft.Json;
+using Pg;
+using Serilog;
+using SilverSea.IODevice;
+using SilverSea.Registration;
+using SilverSea.Untilities;
+using SilverSea.Video.Tools;
+
+namespace STM_AnNinh
+{
+    public partial class Configuration
+    {
+        #region diemGS
+        public void LoadDiemGS()
+        {
+            try
+            {
+                diemGSs.Clear();
+                DataTable table = Repo.Points.GetAllTable();
+                if (table != null)
+                {
+                    int numRows = table.Rows.Count;
+                    if (numRows > 0)
+                    {
+                        try
+                        {
+                            for (int i = 0; i < numRows; i++)
+                            {
+                                DataRow dtr = table.Rows[i];
+
+                                DiemGS diemGiamSat = new DiemGS();
+                                diemGiamSat.ID = Convert.ToInt32(dtr["id"].ToString());
+                                diemGiamSat.MaSoDiemGS =  Convert.ToInt32(dtr["point_code"].ToString());
+                                diemGiamSat.TenDiemGS =  dtr["name"].ToString();
+                                diemGiamSat.MoTaDiemGS =  dtr["description"].ToString();
+                                diemGiamSat.MaSoHuongGS = Convert.ToInt32(dtr["direction_code"].ToString());
+                                diemGiamSat.MoTaHuongGS =  dtr["direction_description"].ToString();
+                                diemGiamSat.DonViQuanLy =  dtr["managing_unit"].ToString();
+                                diemGiamSat.GhiChu =  dtr["note"].ToString();
+                                diemGiamSat.TenTinhThanh =  dtr["province_name"].ToString();
+                                diemGiamSat.TenQuanHuyen =  dtr["district_name"].ToString();
+                                diemGiamSat.TenPhuongXa =  dtr["ward_name"].ToString();
+                                diemGiamSat.TenTuyenDuong =  dtr["street_name"].ToString();
+
+                                diemGiamSat.DiaChiGPSGoogle =  dtr["google_gps_address"].ToString();
+                                diemGiamSat.ToaDoGPS =  dtr["gps_coordinates"].ToString();
+                                diemGiamSat.KinhDo = Convert.ToDouble(dtr["longitude"].ToString());
+                                diemGiamSat.ViDo = Convert.ToDouble(dtr["latitude"].ToString());
+
+                                if (dtr["map_image"] != DBNull.Value)
+                                {
+                                    diemGiamSat.AnhBanDo = byteArrayToImage((byte[])dtr["map_image"]);
+                                }
+                                else
+                                    diemGiamSat.AnhBanDo = null;
+
+                                diemGiamSat.CoChuGPS = Convert.ToInt32(dtr["has_gps_text"].ToString());
+
+                                diemGiamSat.DonViKhaiThac =  dtr["operating_unit"].ToString();
+                                diemGiamSat.IPDiemGiamSat =  dtr["point_ip"].ToString();
+                                diemGiamSat.IPMayVMS =  dtr["vms_ip"].ToString();
+                                diemGiamSat.IPMayXuLy =  dtr["processing_ip"].ToString();
+                                diemGiamSat.ThuMucLuuAnh =  dtr["image_folder"].ToString();
+                                diemGiamSat.TrangThaiSuDung = Convert.ToInt32(dtr["status"].ToString());
+
+                                diemGSs.Add(diemGiamSat);
+                            }
+                        }
+                        catch (Exception ex)
+                        {
+                            MessageBox.Show("Lỗi truy cập CSDL/LoadDiemGiamSats(): " + ex.Message);
+                            logger.Error(ex.ToString());
+                        }
+                    }
+                }
+
+            }
+            catch (Exception ex)
+            {
+                logger.Error("Error while loading and diplay table tbl_monitoring_points: " + ex.Message);
+            }
+        }
+        public bool AddDiemGS(DiemGS diemGiamSat)
+        {
+            try
+            {
+                int maSoDiemGS = diemGiamSat.MaSoDiemGS;
+                string tenDiemGS = diemGiamSat.TenDiemGS;
+                string moTaDiemGS = diemGiamSat.MoTaDiemGS;
+                int maSoHuongGS = diemGiamSat.MaSoHuongGS;
+                string moTaHuongGS = diemGiamSat.MoTaHuongGS;
+                string donViQuanLy = diemGiamSat.DonViQuanLy;
+                string ghiChu = diemGiamSat.GhiChu;
+                string tenTinhThanh = diemGiamSat.TenTinhThanh;
+                string tenQuanHuyen = diemGiamSat.TenQuanHuyen;
+                string tenPhuongXa = diemGiamSat.TenPhuongXa;
+                string tenTuyenDuong = diemGiamSat.TenTuyenDuong;
+
+                byte[] anhBanDo = SilverSea.Untilities.ByteUntils.GetByteArray(diemGiamSat.AnhBanDo);
+                int coChuGPS = diemGiamSat.CoChuGPS;
+
+                string diaChiGPSGoogle = diemGiamSat.DiaChiGPSGoogle;
+                string toaDoGPS = diemGiamSat.ToaDoGPS;
+                string kinhDo = diemGiamSat.KinhDo.ToString();
+                string viDo = diemGiamSat.ViDo.ToString();
+
+
+                string donViKhaiThac = diemGiamSat.DonViKhaiThac;
+                string ipDiemGiamSat = diemGiamSat.IPDiemGiamSat;
+                string ipMayVMS = diemGiamSat.IPMayVMS;
+                string ipMayXuLy = MainForm.configs.ipMayTinh;
+                string thuMucLuuAnh = diemGiamSat.ThuMucLuuAnh;
+                int trangThaiSuDung = diemGiamSat.TrangThaiSuDung;
+
+
+                string mota = "Thêm điểm giám sát " + diemGiamSat.MaSoDiemGS.ToString() + "--" + diemGiamSat.TenDiemGS;
+                MainForm.configs.GhiLog(mota);
+
+
+
+                var pRec = RepoMap.Point(0, maSoDiemGS, tenDiemGS, moTaDiemGS, maSoHuongGS, moTaHuongGS, donViQuanLy, ghiChu, tenTinhThanh, tenQuanHuyen, tenPhuongXa, tenTuyenDuong, anhBanDo, coChuGPS, diaChiGPSGoogle, toaDoGPS, kinhDo, viDo, donViKhaiThac, ipDiemGiamSat, ipMayVMS, ipMayXuLy, thuMucLuuAnh, trangThaiSuDung);
+                if (Try(() => Repo.Points.Insert(pRec) > 0))
+                {
+                    return true;
+                }
+
+                return false;
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.ToString());
+                logger.Error(ex.ToString());
+                return false;
+            }
+        }
+
+        // edit vehicle
+        public bool EditDiemGS(DiemGS diemGiamSat, DiemGS diemGiamSatNew)
+        {
+            try {
+
+                int maSoDiemGS = diemGiamSatNew.MaSoDiemGS;
+                string tenDiemGS = diemGiamSatNew.TenDiemGS;
+                string moTaDiemGS = diemGiamSatNew.MoTaDiemGS;
+                int maSoHuongGS = diemGiamSatNew.MaSoHuongGS;
+                string moTaHuongGS = diemGiamSatNew.MoTaHuongGS;
+                string donViQuanLy = diemGiamSatNew.DonViQuanLy;
+                string ghiChu = diemGiamSatNew.GhiChu;
+                string tenTinhThanh = diemGiamSatNew.TenTinhThanh;
+                string tenQuanHuyen = diemGiamSatNew.TenQuanHuyen;
+                string tenPhuongXa = diemGiamSatNew.TenPhuongXa;
+                string tenTuyenDuong = diemGiamSatNew.TenTuyenDuong;
+
+                byte[] anhBanDo = SilverSea.Untilities.ByteUntils.GetByteArray(diemGiamSatNew.AnhBanDo);
+                int coChuGPS = diemGiamSatNew.CoChuGPS;
+
+                string diaChiGPSGoogle = diemGiamSatNew.DiaChiGPSGoogle;
+                string toaDoGPS = diemGiamSatNew.ToaDoGPS;
+                string kinhDo = diemGiamSatNew.KinhDo.ToString();
+                string viDo = diemGiamSatNew.ViDo.ToString();
+
+
+                string donViKhaiThac = diemGiamSatNew.DonViKhaiThac;
+                string ipDiemGiamSat = diemGiamSatNew.IPDiemGiamSat;
+                string ipMayVMS = diemGiamSatNew.IPMayVMS;
+                string ipMayXuLy = MainForm.configs.ipMayTinh;
+                string thuMucLuuAnh = diemGiamSatNew.ThuMucLuuAnh;
+                int trangThaiSuDung = diemGiamSatNew.TrangThaiSuDung;
+
+                var pRec = RepoMap.Point(diemGiamSat.ID, maSoDiemGS, tenDiemGS, moTaDiemGS, maSoHuongGS, moTaHuongGS, donViQuanLy, ghiChu, tenTinhThanh, tenQuanHuyen, tenPhuongXa, tenTuyenDuong, anhBanDo, coChuGPS, diaChiGPSGoogle, toaDoGPS, kinhDo, viDo, donViKhaiThac, ipDiemGiamSat, ipMayVMS, ipMayXuLy, thuMucLuuAnh, trangThaiSuDung);
+                if (Try(() => Repo.Points.Update(pRec)))
+                {
+                    diemGiamSat = diemGiamSatNew;
+                    string mota = "Sửa điểm giám sát " + diemGiamSat.TenDiemGS;
+                    MainForm.configs.GhiLog(mota);
+                    return true;
+                }
+                return false;
+            }
+            catch (Exception ex)
+            {
+                logger.Error(ex.ToString());
+                return false;
+            }
+
+        }
+
+        // delete vehicle
+        public bool DeleteDiemGS(DiemGS diemGiamSat)
+        {
+            try
+            {
+                string mota = "xóa điểm giám sát " + diemGiamSat.MaSoDiemGS.ToString() +"--" + diemGiamSat.TenDiemGS;
+                MainForm.configs.GhiLog(mota);
+
+                if (Try(() => Repo.Points.Delete(diemGiamSat.ID)))
+                {
+                    diemGSs.Remove(diemGiamSat);
+                    return true;
+                }
+                return false;
+            }
+            catch (Exception ex)
+            {
+                logger.Error("Error while loading and diplay tbl_monitoring_points: " + ex.Message);
+                return false;
+            }
+        }
+
+        #endregion
+    }
+}

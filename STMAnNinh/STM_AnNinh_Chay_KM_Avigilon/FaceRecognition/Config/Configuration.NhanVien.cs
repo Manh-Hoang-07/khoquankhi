@@ -1,0 +1,380 @@
+﻿using System;
+using System.Threading;
+using System.Collections.Generic;
+using System.Data;
+using System.Diagnostics;
+using System.Drawing;
+using System.Drawing.Imaging;
+using System.IO;
+using System.Linq;
+using System.Net;
+using System.Reflection;
+using System.Security.Cryptography;
+using System.ServiceProcess;
+using System.Text;
+using System.Text.RegularExpressions;
+using System.Threading.Tasks;
+using System.Windows.Forms;
+using System.Xml;
+using AForge.Vision.Motion;
+using Nest;
+using Newtonsoft.Json;
+using Pg;
+using Serilog;
+using SilverSea.IODevice;
+using SilverSea.Registration;
+using SilverSea.Untilities;
+using SilverSea.Video.Tools;
+
+namespace STM_AnNinh
+{
+    public partial class Configuration
+    {
+        #region Nhan vien
+        public void LoadNhanviens()
+        {
+            nhanViens.Clear();
+            try
+            {
+                DataTable dt = Repo.Employees.GetAllTable();
+                if (dt != null && dt.Rows.Count > 0)
+                {
+                    foreach (DataRow dtr in dt.Rows)
+                    {
+                        NhanVien nhanVien = new NhanVien();
+                        nhanVien.ID = Convert.ToInt32(dtr["id"].ToString());
+                        nhanVien.MaDinhDanh = dtr["identity_code"].ToString();
+                        nhanVien.HoTen = dtr["full_name"].ToString();
+                        nhanVien.NamSinh = dtr["birth_year"].ToString();
+                        nhanVien.GioiTinh = Convert.ToInt16(dtr["gender"].ToString());
+                        nhanVien.DienThoai = dtr["phone"].ToString();
+                        nhanVien.DiaChi = dtr["address"].ToString();
+                        nhanVien.MaSoNhanVien = dtr["employee_code"].ToString();
+                        nhanVien.ChucVu = dtr["position"].ToString();
+                        nhanVien.PhongBan = dtr["department"].ToString();
+                        nhanVien.DonVi = dtr["unit"].ToString();
+                        nhanVien.GhiChu = dtr["note"].ToString();
+
+                        string thongTinKhuonMat = dtr["face_info_json"].ToString();
+                        if (thongTinKhuonMat != "" && thongTinKhuonMat.Contains('[') && thongTinKhuonMat.Contains(']'))
+                        {
+                            nhanVien.ThongTinKhuonMat = JsonConvert.DeserializeObject<List<JsonAnhKhuonMat>>(thongTinKhuonMat);
+
+                            for (int i = 0; i < nhanVien.ThongTinKhuonMat.Count; i++)
+                            {
+                                JsonAnhKhuonMat jsonAnhXeThang = nhanVien.ThongTinKhuonMat[i];
+                                if (jsonAnhXeThang.anhChinh)
+                                {
+                                    nhanVien.FileAnhKhuonMatChinh = jsonAnhXeThang.fileAnh;
+                                }
+                            }
+                        }
+
+                        nhanVien.NguongChonTrackbarDoiChieu = Convert.ToInt32(dtr["match_trackbar_threshold"].ToString());
+                        if (nhanVien.NguongChonTrackbarDoiChieu == 0)
+                            nhanVien.NguongChonTrackbarDoiChieu = 1;
+                        if (nhanVien.NguongChonTrackbarDoiChieu > 99)
+                            nhanVien.NguongChonTrackbarDoiChieu = 99;
+
+                        nhanVien.GioiHanDiemDoiChieu = Convert.ToInt32(dtr["match_score_limit"].ToString());
+
+                        if (!string.IsNullOrEmpty(dtr["repeat_recognition_count"].ToString()))
+                        {
+                            nhanVien.SoLanNhanDangLapLai = Convert.ToInt32(dtr["repeat_recognition_count"].ToString());
+                        }
+                            
+                        nhanVien.KhongSoSanhSaiLech = Convert.ToBoolean(dtr["is_skip_deviation_compare"].ToString()); 
+                        nhanVien.IsKhoaNhanVien = Convert.ToBoolean(dtr["is_locked"].ToString());
+                        nhanVien.IsGioiHanMoCua = Convert.ToBoolean(dtr["is_door_limited"].ToString());
+                        nhanVien.ListIndexCameraMoCua = dtr["door_camera_indexes"].ToString();
+                        nhanVien.IDLichMoCua = Convert.ToInt32(dtr["door_schedule_id"].ToString());
+                        nhanVien.ADAcount = dtr["ad_account"].ToString();
+                        nhanVien.BienSo = dtr["plate_number"].ToString();
+                        nhanVien.BietDanh = dtr["alias"].ToString();
+                        nhanVien.VuViec = dtr["case_name"].ToString();
+                        nhanVien.Nhom = dtr["group_name"].ToString();
+                        nhanVien.NgayPhatLenhTruyTim = DateTime.Now;
+                        nhanVien.DonViTruyTim = dtr["wanted_unit"].ToString();
+                        nhanVien.LyDoTruyTim = dtr["wanted_reason"].ToString();
+                        nhanVien.DonViCanCanhBao = dtr["alert_unit"].ToString();
+
+                        if (!string.IsNullOrEmpty(dtr["is_blacklist"].ToString()))
+                        {
+                            nhanVien.BlackList = Convert.ToInt16(dtr["is_blacklist"].ToString());
+                        }
+                        nhanVien.BlackListGroupName = dtr["blacklist_group_name"].ToString();
+                        if (!string.IsNullOrEmpty(dtr["is_whitelist"].ToString()))
+                        {
+                            nhanVien.WhiteList = Convert.ToInt16(dtr["is_whitelist"].ToString());
+                        }
+                        nhanVien.WhiteListGroupName = dtr["whitelist_group_name"].ToString();
+                        if (!string.IsNullOrEmpty(dtr["status"].ToString()))
+                        {
+                            nhanVien.Status = Convert.ToInt16(dtr["status"].ToString());
+                        }
+                        nhanVien.Description = dtr["description"].ToString();
+
+
+                        nhanViens.Add(nhanVien);                  
+                    }
+
+                    dt.Dispose();
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.ToString());
+            }
+        }
+
+        public bool AddNhanVien(NhanVien nhanVien)
+        {
+            try
+            {
+
+                Int64 idTable = Repo.Employees.Insert(RepoMap.ToRecord(nhanVien));
+                if (idTable > 0)
+                {
+                    nhanVien.ID = (Int32)idTable;
+                    nhanViens.Add(nhanVien);      
+
+                    string mota = "Thêm mới thông tin nhân viên, họ tên " + nhanVien.HoTen + ", điện thoại: " + nhanVien.DienThoai + ", phòng ban: " + nhanVien.PhongBan;
+                    MainForm.configs.GhiLog(mota);
+
+                    //luu vao ElasticSearch
+                    if (nhanVien.ThongTinKhuonMat != null && nhanVien.ThongTinKhuonMat.Count > 0)
+                    {
+                        //xoa thong tin khuon mat da luu truoc
+                        if (XoaFaceDangKyElastic(nhanVien.ID.ToString()))
+                        {
+                      
+                            for (int i = 0; i < nhanVien.ThongTinKhuonMat.Count; i++)
+                            {
+                                string fileanh = nhanVien.ThongTinKhuonMat[i].fileAnh;
+                                if (fileanh != "" && File.Exists(fileanh + "DacDiemAI"))
+                                {                                 
+                                    ThemDuLieuDoiTuongVaoElastic(fileanh, nhanVien.ID.ToString(), nhanVien.HoTen);
+                                }
+                            }
+                        }
+                    }
+
+                    return true;
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.ToString());
+            }
+            return false;
+        }
+
+        public bool ThemDuLieuDoiTuongVaoElastic(string fileanh, string iddoituong, string tendoituong)
+        {
+            try
+            {
+                Stopwatch st = new Stopwatch();
+                st.Start();
+                string diaChi = "http://" + apiFaceIP + ":" + apiFacePort.ToString();
+                var client = new RestSharp.RestClient(diaChi);
+
+                client.Timeout = 60000;
+                var request = new RestSharp.RestRequest
+                {
+                    Resource = "/DangKyKhuonMatAI0",
+                    Method = RestSharp.Method.POST
+                };
+
+                ObjectRequestRegAIFace ttRequet = new ObjectRequestRegAIFace();
+                ttRequet.reg_img_path = fileanh;
+                ttRequet.face_id = iddoituong;
+                ttRequet.face_name = tendoituong;
+                ttRequet.reg_mode = 0;
+                request.AddJsonBody(ttRequet);
+
+                var response = client.Execute(request);
+
+                if (response.StatusCode == System.Net.HttpStatusCode.OK && response.Content.Trim('"') == "ok")
+                {
+                    st.Stop();
+                    logger.Information("ThemDuLieuDoiTuongVaoElastic " + st.ElapsedMilliseconds.ToString());
+                    return true;
+                }
+                else
+                {
+                    st.Stop();
+                    logger.Information("Loi ThemDuLieuDoiTuongVaoElastic  " + st.ElapsedMilliseconds.ToString());
+                    MessageBox.Show("có lỗi kết nối service AI");
+                    return false;
+                }               
+            }
+            catch (Exception ex)
+            {
+                Configuration.logger.Error(ex.ToString());
+                return false;
+            }
+        }
+
+        public bool XoaFaceDangKyElastic(string iddoituong)
+        {
+            try
+            {
+                string diaChi = "http://" + apiFaceIP + ":" + apiFacePort.ToString();         
+                var client = new RestSharp.RestClient(diaChi);
+
+                client.Timeout = 60000;
+                var request = new RestSharp.RestRequest
+                {
+                    Resource = "/DangKyKhuonMatAI0",
+                    Method = RestSharp.Method.POST
+                };
+
+                ObjectRequestRegAIFace ttRequet = new ObjectRequestRegAIFace();
+                ttRequet.face_id = iddoituong;
+                ttRequet.face_name = "";
+                ttRequet.reg_mode = 2;
+
+                request.AddJsonBody(ttRequet);
+
+                var response = client.Execute(request);
+
+                if (response.StatusCode == System.Net.HttpStatusCode.OK && response.Content.Trim('"') == "ok")
+                {
+                    return true;
+                }
+                else
+                {
+                    MessageBox.Show("có lỗi kết nối service AI");
+                    return false;
+                }
+            }
+            catch (Exception ex)
+            {
+                Configuration.logger.Error(ex.ToString());
+
+                return false;
+            }
+        }
+
+        public bool XoaAllFaceDangKyElastic()
+        {
+            try
+            {
+                string diaChi = "http://" + apiFaceIP + ":" + apiFacePort.ToString();
+                var client = new RestSharp.RestClient(diaChi);
+
+                client.Timeout = 60000;
+                var request = new RestSharp.RestRequest
+                {
+                    Resource = "/DangKyKhuonMatAI0",
+                    Method = RestSharp.Method.POST
+                };
+
+                ObjectRequestRegAIFace ttRequet = new ObjectRequestRegAIFace();
+                ttRequet.reg_mode = 3;
+
+                request.AddJsonBody(ttRequet);
+
+                var response = client.Execute(request);
+
+                if (response.StatusCode == System.Net.HttpStatusCode.OK && response.Content.Trim('"') == "ok")
+                {
+                    return true;
+                }
+                else
+                {
+                    MessageBox.Show("có lỗi kết nối service AI");
+                    return false;
+                }
+            }
+            catch (Exception ex)
+            {
+                Configuration.logger.Error(ex.ToString());
+
+                return false;
+            }
+        }
+
+        public bool EditNhomNhanVien(NhanVien nhanVien_Moi)
+        {
+            try
+            {
+                if (Try(() => Repo.Employees.SetGroup(nhanVien_Moi.ID, nhanVien_Moi.Nhom)))
+                {
+                    //Log
+                    string mota = "Sửa thông tin nhóm, họ tên " + nhanVien_Moi.HoTen;
+                    MainForm.configs.GhiLog(mota);
+                    return true;
+                }
+
+                return false;
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.ToString());
+
+                return false;
+            }
+        }
+
+        public bool EditNhanVien(NhanVien nhanVien_Moi)
+        {
+            try
+            {
+                string thongTinKhuonMat = JsonConvert.SerializeObject(nhanVien_Moi.ThongTinKhuonMat, Newtonsoft.Json.Formatting.Indented);
+                if (Try(() => Repo.Employees.Update(RepoMap.ToRecord(nhanVien_Moi))))
+                {
+                    //Log
+                    string mota = "Sửa thông tin nhân viên, họ tên " + nhanVien_Moi.HoTen;
+                    MainForm.configs.GhiLog(mota);
+                    //luu vao ElasticSearch
+                    if (nhanVien_Moi.ThongTinKhuonMat != null && nhanVien_Moi.ThongTinKhuonMat.Count > 0)
+                    {
+                        //xoa thong tin khuon mat da luu truoc
+                        if (XoaFaceDangKyElastic(nhanVien_Moi.ID.ToString()))
+                        {
+                            for (int i = 0; i < nhanVien_Moi.ThongTinKhuonMat.Count; i++)
+                            {
+                                string fileanh = nhanVien_Moi.ThongTinKhuonMat[i].fileAnh;
+                                if (fileanh != "" && File.Exists(fileanh + "DacDiemAI"))
+                                    ThemDuLieuDoiTuongVaoElastic(fileanh, nhanVien_Moi.ID.ToString(), nhanVien_Moi.HoTen);
+                            }
+                        }
+                    }
+
+                    return true;
+                }
+
+                return false;
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.ToString());
+
+                return false;
+            }
+        }
+
+        public bool DeleteNhanVien(NhanVien nhanVien)
+        {
+            if (Try(() => Repo.Employees.Delete(nhanVien.ID)))
+            {
+
+                nhanViens.Remove(nhanVien);
+
+                string mota = "Xoá thông tin nhân viên, họ tên " + nhanVien.HoTen;
+                MainForm.configs.GhiLog(mota);
+
+                XoaFaceDangKyElastic(nhanVien.ID.ToString());
+
+                return true;
+            }
+
+            return false;
+        }
+
+        #endregion
+
+
+    }
+}

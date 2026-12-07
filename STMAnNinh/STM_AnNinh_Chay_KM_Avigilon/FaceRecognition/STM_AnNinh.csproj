@@ -648,8 +648,11 @@
     <Compile Include="Configuration.cs" />
     <Compile Include="Config\Configuration.CameraConfig.cs" />
     <Compile Include="Config\Configuration.Crypto.cs" />
+    <Compile Include="Config\Configuration.NhanVien.cs" />
+    <Compile Include="Config\Configuration.DiemGS.cs" />
+    <Compile Include="Config\Configuration.Xe.cs" />
+    <Compile Include="Config\Configuration.LichMoCua.cs" />
     <Compile Include="Config\Configuration.Database.cs" />
-    <Compile Include="Config\Configuration.DoiTuong.cs" />
     <Compile Include="Config\Configuration.ElasticSearch.cs" />
     <Compile Include="Config\Configuration.KiemTraBienSo.cs" />
     <Compile Include="Config\Configuration.LuuTru.cs" />
@@ -780,6 +783,9 @@
       <DependentUpon>ucCamera.cs</DependentUpon>
     </Compile>
     <Compile Include="ObjectControl\ucCamera.BienSo.cs">
+      <DependentUpon>ucCamera.cs</DependentUpon>
+    </Compile>
+    <Compile Include="ObjectControl\ucCamera.BienSo.Luu.cs">
       <DependentUpon>ucCamera.cs</DependentUpon>
     </Compile>
     <Compile Include="ObjectControl\ucCamera.KhuonMat.cs">

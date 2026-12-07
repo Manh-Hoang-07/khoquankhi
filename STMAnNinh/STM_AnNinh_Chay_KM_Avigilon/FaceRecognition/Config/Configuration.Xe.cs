@@ -1,0 +1,327 @@
+﻿using System;
+using System.Threading;
+using System.Collections.Generic;
+using System.Data;
+using System.Diagnostics;
+using System.Drawing;
+using System.Drawing.Imaging;
+using System.IO;
+using System.Linq;
+using System.Net;
+using System.Reflection;
+using System.Security.Cryptography;
+using System.ServiceProcess;
+using System.Text;
+using System.Text.RegularExpressions;
+using System.Threading.Tasks;
+using System.Windows.Forms;
+using System.Xml;
+using AForge.Vision.Motion;
+using Nest;
+using Newtonsoft.Json;
+using Pg;
+using Serilog;
+using SilverSea.IODevice;
+using SilverSea.Registration;
+using SilverSea.Untilities;
+using SilverSea.Video.Tools;
+
+namespace STM_AnNinh
+{
+    public partial class Configuration
+    {
+        #region vehicle
+        // load vehicle, danh sách đen, đặc biệt
+        public void LoadVehicle()
+        {
+            try
+            {
+                vehicles.Clear();
+                DataTable table = Repo.Vehicles.GetActiveTable();
+                if (table != null)
+                {
+                    int numRows = table.Rows.Count;
+                    if (numRows > 0)
+                    {
+                        try
+                        {
+                            for (int i = 0; i < numRows; i++)
+                            {
+                                DataRow dtr = table.Rows[i];
+                                Vehicle vehicle = new Vehicle();
+
+                                vehicle.ID = Convert.ToInt32(dtr["id"].ToString());
+                                vehicle.PlateNumber = dtr["plate_number"].ToString();
+
+                                vehicle.VehicleType = dtr["vehicle_type"].ToString();
+                                vehicle.VehicleColor = dtr["vehicle_color"].ToString();
+                                vehicle.VehicleBrand = dtr["vehicle_brand"].ToString();
+                                vehicle.VehicleModel = dtr["vehicle_model"].ToString();
+                                vehicle.VehicleGroup = dtr["vehicle_group"].ToString();
+                                vehicle.VehicleDetailInfo = dtr["vehicle_detail_info"].ToString();
+
+                                vehicle.OwnerCode = dtr["owner_code"].ToString();
+                                vehicle.OwnerName = dtr["owner_name"].ToString();
+
+
+                                vehicle.OwnerBirthday = new DateTime (1970,1,1);
+                                if (!string.IsNullOrEmpty(dtr["owner_birthday"].ToString()))
+                                {
+                                    vehicle.OwnerBirthday = Convert.ToDateTime(dtr["owner_birthday"].ToString());
+                                }
+                                    
+                                    
+                                if (dtr["owner_gender"].ToString() != null && dtr["owner_gender"].ToString() != "")
+                                {
+                                    vehicle.OwnerSex = Convert.ToInt16(dtr["owner_gender"].ToString());
+                                }
+                                vehicle.OwnerPhone = dtr["owner_phone"].ToString();
+                                vehicle.OwnerAddress = dtr["owner_address"].ToString();
+                                vehicle.OwnerGroup = dtr["owner_group"].ToString();
+                                vehicle.OwnerCompany = dtr["owner_company"].ToString();
+                                vehicle.OwnerDepartment = dtr["owner_department"].ToString();
+                                vehicle.OwnerDetailInfo = dtr["owner_detail_info"].ToString();
+                                vehicle.Nhom = dtr["group_name"].ToString();
+                                vehicle.DatePhatLenhTruyTim = Convert.ToDateTime(dtr["wanted_order_date"].ToString());
+                                vehicle.DonViTruyTim = dtr["wanted_unit"].ToString();
+                                vehicle.LyDoTruyTim = dtr["wanted_reason"].ToString();
+                                vehicle.DonViCanCanhBao = dtr["alert_unit"].ToString();
+
+                                if (dtr["is_blacklist"].ToString() != null && dtr["is_blacklist"].ToString() != "")
+                                {
+                                    vehicle.BlackList = Convert.ToInt16(dtr["is_blacklist"].ToString());
+                                }
+                                vehicle.BlackListGroupName = dtr["blacklist_group_name"].ToString();
+
+                                if (dtr["is_whitelist"].ToString() != null && dtr["is_whitelist"].ToString() != "")
+                                {
+                                    vehicle.WhiteList = Convert.ToInt16(dtr["is_whitelist"].ToString());
+                                }
+                                vehicle.WhiteListGroupName = dtr["whitelist_group_name"].ToString();
+
+                                if (dtr["status"].ToString() != null && dtr["status"].ToString() != "") 
+                                { 
+                                    vehicle.Status = Convert.ToInt16(dtr["status"].ToString()); 
+                                }
+                                vehicle.Description = dtr["description"].ToString();
+
+                                vehicles.Add(vehicle);
+                            }
+                        }
+                        catch (Exception ex)
+                        {
+                            MessageBox.Show("Lỗi truy cập CSDL/LoadVehicle(): " + ex.Message);
+                            logger.Error(ex.ToString());
+                        }
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                logger.Error("Error while loading and diplay table User: " + ex.Message);
+            }
+        }
+
+        // add vehicle
+        public bool AddVehicle(string plateNumber, string vehicleType, string vehicleColor, string vehicleBrand, string vehicleModel, string vehicleGroup, string vehicleDetailInfo, 
+            string ownerCode, string ownerName, DateTime ownerBirthday, int ownerSex, string ownerPhone, string ownerAddress, string ownerGroup, string ownerCompany, string ownerDepartment, string ownerDetailInfo,
+            string nhom, DateTime ngayPhatLenhTruyTim, string donViTruyTim, string lyDoTruyTim, string donViCanCanhBao, int blackList, string blackListGroupName, int whiteList, string whiteListGroupName, int status, string description)
+        {
+
+
+            try
+            {
+                if (status == 0)
+                {
+                    string mota = "thêm biển số đen " + plateNumber;
+                    MainForm.configs.GhiLog(mota);
+                }
+                else
+                {
+                    string mota = "thêm biển số đặc biệt " + plateNumber;
+                    MainForm.configs.GhiLog(mota);
+                }
+                var vRec = RepoMap.Vehicle(0, plateNumber, vehicleType, vehicleColor, vehicleBrand, vehicleModel, vehicleGroup, vehicleDetailInfo, ownerCode, ownerName, ownerBirthday, ownerSex, ownerPhone, ownerAddress, ownerGroup, ownerCompany, ownerDepartment, ownerDetailInfo, nhom, ngayPhatLenhTruyTim, donViTruyTim, lyDoTruyTim, donViCanCanhBao, blackList, blackListGroupName, whiteList, whiteListGroupName, status, description);
+                if (Try(() => Repo.Vehicles.Insert(vRec) > 0))
+                {
+                    return true;
+                }
+                return false;
+            }
+            catch (Exception ex)
+            {
+                logger.Error(ex.ToString());
+                return false;
+            }
+        }
+        public bool AddVehicle(Vehicle vehicle)
+        {
+            try
+            {
+
+                string plateNumber = vehicle.PlateNumber;
+                string vehicleType = vehicle.VehicleType;
+                string vehicleColor = vehicle.VehicleColor;
+                string vehicleBrand = vehicle.VehicleBrand;
+                string vehicleModel = vehicle.VehicleModel;
+                string vehicleGroup = vehicle.VehicleGroup;
+                string vehicleDetailInfo = vehicle.VehicleDetailInfo;
+                string ownerCode = vehicle.OwnerCode;
+                string ownerName = vehicle.OwnerName;
+                DateTime ownerBirthday = vehicle.OwnerBirthday;
+                int ownerSex = vehicle.OwnerSex;
+                string ownerPhone = vehicle.OwnerPhone;
+                string ownerAddress = vehicle.OwnerAddress;
+                string ownerGroup = vehicle.OwnerGroup;
+                string ownerCompany = vehicle.OwnerCompany;
+                string ownerDepartment = vehicle.OwnerDepartment;
+                string ownerDetailInfo = vehicle.OwnerDetailInfo;
+                string nhom = vehicle.Nhom;
+                DateTime ngayPhatLenhTruyTim = vehicle.DatePhatLenhTruyTim;
+                string donViTruyTim = vehicle.DonViTruyTim;
+                string lyDoTruyTim = vehicle.LyDoTruyTim;
+                string donViCanCanhBao = vehicle.DonViCanCanhBao;
+                int blackList = vehicle.BlackList;
+                string blackListGroupName = vehicle.BlackListGroupName;
+                int whiteList = vehicle.WhiteList;
+                string whiteListGroupName = vehicle.WhiteListGroupName;
+                int status = vehicle.Status;
+                string description = vehicle.Description;
+
+                
+                if (status == 0)
+                {
+                    string mota = "thêm biển số đen " + plateNumber;
+                    MainForm.configs.GhiLog(mota);
+
+                }
+                else
+                {
+                    string mota = "thêm biển số đặc biệt " + plateNumber;
+                    MainForm.configs.GhiLog(mota);
+
+                }
+                var vRec = RepoMap.Vehicle(0, plateNumber, vehicleType, vehicleColor, vehicleBrand, vehicleModel, vehicleGroup, vehicleDetailInfo, ownerCode, ownerName, ownerBirthday, ownerSex, ownerPhone, ownerAddress, ownerGroup, ownerCompany, ownerDepartment, ownerDetailInfo, nhom, ngayPhatLenhTruyTim, donViTruyTim, lyDoTruyTim, donViCanCanhBao, blackList, blackListGroupName, whiteList, whiteListGroupName, status, description);
+                if (Try(() => Repo.Vehicles.Insert(vRec) > 0))
+                {
+
+                    return true;
+                }
+
+                return false;
+            }
+            catch (Exception ex)
+            {
+                logger.Error(ex.ToString());
+                return false;
+            }
+        }
+        
+        // edit vehicle
+        public bool EditVehicle(Vehicle currentVehicle,
+                                string plateNumber, string vehicleType, string vehicleColor, string vehicleBrand, string vehicleModel, string vehicleGroup, string vehicleDetailInfo,
+                                string ownerCode, string ownerName,DateTime ownerBirthday, int ownerSex, string ownerPhone, string ownerAddress, string ownerGroup, string ownerCompany, string ownerDepartment, string ownerDetailInfo,
+                                string nhom, DateTime ngayPhatLenhTruyTim, string donViTruyTim, string lyDoTruyTim, string donViCanCanhBao, int blackList, string blackListGroupName, int whiteList, string whiteListGroupName, int status, string description
+                                )
+        {
+            try
+            {
+                if (status == 0)
+                {
+                    string mota = "sửa biển số đen " + plateNumber;
+                    MainForm.configs.GhiLog(mota);
+
+                }
+                else
+                {
+                    string mota = "sửa biển số đặc biệt " + plateNumber;
+                    MainForm.configs.GhiLog(mota);
+
+                }
+
+                var vRec = RepoMap.Vehicle(currentVehicle.ID, plateNumber, vehicleType, vehicleColor, vehicleBrand, vehicleModel, vehicleGroup, vehicleDetailInfo, ownerCode, ownerName, ownerBirthday, ownerSex, ownerPhone, ownerAddress, ownerGroup, ownerCompany, ownerDepartment, ownerDetailInfo, nhom, ngayPhatLenhTruyTim, donViTruyTim, lyDoTruyTim, donViCanCanhBao, blackList, blackListGroupName, whiteList, whiteListGroupName, status, description);
+                if (Try(() => Repo.Vehicles.Update(vRec)))
+                {
+                    currentVehicle.PlateNumber = plateNumber ;
+
+                    currentVehicle.VehicleType = vehicleType ;
+                    currentVehicle.VehicleColor = vehicleColor;
+                    currentVehicle.VehicleBrand = vehicleBrand ;
+                    currentVehicle.VehicleModel = vehicleModel ;
+                    currentVehicle.VehicleGroup = vehicleGroup ;
+                    currentVehicle.VehicleDetailInfo =  vehicleDetailInfo ;
+
+                    currentVehicle.OwnerCode =  ownerCode  ;
+                    currentVehicle.OwnerName =  ownerName  ;
+                    currentVehicle.OwnerBirthday = ownerBirthday;
+                    currentVehicle.OwnerSex = ownerSex;
+                    currentVehicle.OwnerPhone =  ownerPhone ;
+                    currentVehicle.OwnerAddress =  ownerAddress  ;
+                    currentVehicle.OwnerGroup =  ownerGroup  ;
+                    currentVehicle.OwnerCompany =  ownerCompany  ;
+                    currentVehicle.OwnerDepartment =  ownerDepartment  ;
+                    currentVehicle.OwnerDetailInfo =  ownerDetailInfo  ;
+
+                    currentVehicle.Nhom = nhom;
+                    currentVehicle.DatePhatLenhTruyTim =  ngayPhatLenhTruyTim  ;
+                    currentVehicle.DonViTruyTim =  donViTruyTim ;
+                    currentVehicle.LyDoTruyTim =  lyDoTruyTim ;
+                    currentVehicle.DonViCanCanhBao = donViCanCanhBao;
+
+                    currentVehicle.BlackList =  blackList  ;
+                    currentVehicle.BlackListGroupName = blackListGroupName ;
+                    currentVehicle.WhiteList =  whiteList ;
+                    currentVehicle.WhiteListGroupName =  whiteListGroupName ;
+
+                    currentVehicle.Status =  status ;
+                    currentVehicle.Description = description;
+                    return true;
+                }
+
+                return false;
+            }
+            catch (Exception ex)
+            {
+                logger.Error(ex.ToString());
+                return false;
+            }
+        }
+
+        // delete vehicle
+        public bool DeleteVehicle(Vehicle vehicle)
+        {
+            try
+            {
+                if (vehicle.Status == 0)
+                {
+                    string mota = "xóa biển số đen " + vehicle.PlateNumber;
+                    MainForm.configs.GhiLog(mota);
+
+                }
+                else
+                {
+                    string mota = "xóa biển số đặc biệt " + vehicle.PlateNumber;
+                    MainForm.configs.GhiLog(mota);
+
+                }
+
+
+                if (Try(() => Repo.Vehicles.Delete(vehicle.ID)))
+                {
+                    vehicles.Remove(vehicle);
+
+                    return true;
+                }
+                return false;
+            }
+            catch (Exception ex)
+            {
+                logger.Error("Error while loading and diplay table User: " + ex.Message);
+                return false;
+            }
+        }
+
+
+        #endregion
+    }
+}
