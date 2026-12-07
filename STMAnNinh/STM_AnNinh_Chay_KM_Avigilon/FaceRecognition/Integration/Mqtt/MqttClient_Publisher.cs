@@ -86,7 +86,7 @@ namespace STM_AnNinh.Integration.Mqtt
         {
             if (string.IsNullOrEmpty(clientID))
             {
-                clientID = "ClientPublisher_" + DungChung.configs.GetSyncID();
+                clientID = "ClientPublisher_" + AppState.configs.GetSyncID();
             }
 
             try

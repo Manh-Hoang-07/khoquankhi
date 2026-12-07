@@ -19,18 +19,18 @@ namespace STM_AnNinh.Controls
                 objectKM = value;
                 if (objectKM.IsDoiChieuOK )
                 {
-                    DungChung.configs.SetControlPropertyValue(labelThongTin, "Text", objectKM.TenDoiTuong + "\n" + objectKM.TenCam + " - " + objectKM.EventDateTime.ToString("HH:mm:ss"));
-                    DungChung.configs.SetControlPropertyValue(labelThongTin, "BackColor", Color.Red);
-                    DungChung.configs.SetControlPropertyValue(labelThongTin, "ForeColor", Color.White);
+                    AppState.configs.SetControlPropertyValue(labelThongTin, "Text", objectKM.TenDoiTuong + "\n" + objectKM.TenCam + " - " + objectKM.EventDateTime.ToString("HH:mm:ss"));
+                    AppState.configs.SetControlPropertyValue(labelThongTin, "BackColor", Color.Red);
+                    AppState.configs.SetControlPropertyValue(labelThongTin, "ForeColor", Color.White);
                 }
                 else
                 {
-                    DungChung.configs.SetControlPropertyValue(labelThongTin, "Text", objectKM.TenCam + " - " + objectKM.EventDateTime.ToString("HH:mm:ss"));
+                    AppState.configs.SetControlPropertyValue(labelThongTin, "Text", objectKM.TenCam + " - " + objectKM.EventDateTime.ToString("HH:mm:ss"));
                 }
 
                 if (File.Exists(objectKM.PathImageAIObj))
                 {
-                    DungChung.configs.LoadAnh(objectKM.PathImageAIObj, pictureBoxFaceImage);
+                    AppState.configs.LoadAnh(objectKM.PathImageAIObj, pictureBoxFaceImage);
                 }
             }
         }
@@ -42,7 +42,7 @@ namespace STM_AnNinh.Controls
         {
             set
             {
-                DungChung.configs.SetControlPropertyValue(pictureBoxFaceImage, "Image", value);
+                AppState.configs.SetControlPropertyValue(pictureBoxFaceImage, "Image", value);
             }
         }
 
@@ -61,7 +61,7 @@ namespace STM_AnNinh.Controls
         {
             if (pictureBoxFaceImage.Image != null)
             {
-                DungChung.configs.isKichHienThongTinBS = true;
+                AppState.configs.isKichHienThongTinBS = true;
                 if (objectKM.IsDoiChieuOK)
                 {
                     ThongTinKhuonMatGiong frm = new ThongTinKhuonMatGiong();

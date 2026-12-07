@@ -93,7 +93,7 @@ namespace STM_AnNinh.Integration.Mqtt
             {
                 if (string.IsNullOrEmpty(clientID))
                 {
-                    clientID = "ClientSubscriber_" + DungChung.configs.GetSyncID();
+                    clientID = "ClientSubscriber_" + AppState.configs.GetSyncID();
                 }
 
                 var mqttFactory = new MqttFactory();
@@ -214,14 +214,14 @@ namespace STM_AnNinh.Integration.Mqtt
             if (NewAIEvent != null)
                 NewAIEvent(this, topic, item);
 
-            ////DungChung.configs.mqtt_Subscriber.Subscribe("DenXanhDo");
-            ////DungChung.configs.mqtt_Subscriber.Subscribe("DuongCam");
-            ////DungChung.configs.mqtt_Subscriber.Subscribe("SaiLan");
-            ////DungChung.configs.mqtt_Subscriber.Subscribe("NguocChieu");
-            ////DungChung.configs.mqtt_Subscriber.Subscribe("DungDo");
-            ////DungChung.configs.mqtt_Subscriber.Subscribe("MuBaoHiem");
-            ////DungChung.configs.mqtt_Subscriber.Subscribe("QuaSoNguoi");
-            ////DungChung.configs.mqtt_Subscriber.Subscribe("DeVach");
+            ////AppState.configs.mqtt_Subscriber.Subscribe("DenXanhDo");
+            ////AppState.configs.mqtt_Subscriber.Subscribe("DuongCam");
+            ////AppState.configs.mqtt_Subscriber.Subscribe("SaiLan");
+            ////AppState.configs.mqtt_Subscriber.Subscribe("NguocChieu");
+            ////AppState.configs.mqtt_Subscriber.Subscribe("DungDo");
+            ////AppState.configs.mqtt_Subscriber.Subscribe("MuBaoHiem");
+            ////AppState.configs.mqtt_Subscriber.Subscribe("QuaSoNguoi");
+            ////AppState.configs.mqtt_Subscriber.Subscribe("DeVach");
         }
     }
 }

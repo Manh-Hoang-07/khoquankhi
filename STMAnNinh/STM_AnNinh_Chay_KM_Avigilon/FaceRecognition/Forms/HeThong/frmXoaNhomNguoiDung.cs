@@ -29,7 +29,7 @@ namespace STM_AnNinh.Forms.HeThong
         {
             this.TopMost = true;
             labelMessage.Text = StaticPool.language != "en-US" ? "Tùy chọn khi xóa vai trò: " : "Option to delete: " + nhomUser.TenNhom;
-            DungChung.configs.DisplayNhomUsers(cbxTenNhomUser);
+            AppState.configs.DisplayNhomUsers(cbxTenNhomUser);
             if (cbxTenNhomUser.Items.Count > 0)
                 cbxTenNhomUser.SelectedIndex = 0;
         }
@@ -41,21 +41,21 @@ namespace STM_AnNinh.Forms.HeThong
                 if (radXoa.Checked)
                 {
                     //xoa tài khoản user
-                    DungChung.configs.DeleteUsersOfGroup(nhomUser.ID);
+                    AppState.configs.DeleteUsersOfGroup(nhomUser.ID);
                     //xoa tài khoản nhóm user
-                    DungChung.configs.Try(() => DungChung.configs.Repo.Rbac.DeleteRole(nhomUser.ID));
+                    AppState.configs.Try(() => AppState.configs.Repo.Rbac.DeleteRole(nhomUser.ID));
                     string mota = StaticPool.language != "en-US" ? "Xóa toàn bộ tài khoản liên quan vai trò " : "Delete all accounts related to the role" + nhomUser.TenNhom;
-                    DungChung.configs.GhiLog(mota);
+                    AppState.configs.GhiLog(mota);
                 }
                 else if (radChuyen.Checked)
                 {
                     //chuyen IDuser sang nhóm ID khac
-                    NhomUser nhomUserChuyen = DungChung.configs.nhomUsers.GetNhomUserByName(cbxTenNhomUser.Text);
-                    DungChung.configs.MoveUsersToGroup(nhomUser.ID, nhomUserChuyen.ID);
+                    NhomUser nhomUserChuyen = AppState.configs.nhomUsers.GetNhomUserByName(cbxTenNhomUser.Text);
+                    AppState.configs.MoveUsersToGroup(nhomUser.ID, nhomUserChuyen.ID);
                     //xoa tài khoản nhóm user
-                    DungChung.configs.Try(() => DungChung.configs.Repo.Rbac.DeleteRole(nhomUser.ID));
+                    AppState.configs.Try(() => AppState.configs.Repo.Rbac.DeleteRole(nhomUser.ID));
                     string mota = StaticPool.language != "en-US" ? "Chuyển toàn bộ tài khoản liên quan vai trò " : "Transfer all related accounts to role " + nhomUser.TenNhom + StaticPool.language != "en-US" ? "; sang vai trò " : "; to group: " + nhomUserChuyen.TenNhom ;
-                    DungChung.configs.GhiLog(mota);
+                    AppState.configs.GhiLog(mota);
                 }
             }
             catch (Exception ex)

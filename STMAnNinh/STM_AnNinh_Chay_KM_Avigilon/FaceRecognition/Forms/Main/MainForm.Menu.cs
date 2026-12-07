@@ -102,11 +102,11 @@ namespace STM_AnNinh.Forms.Main
             tblOption frm = new tblOption();
             frm.ShowDialog(this);
 
-            DungChung.configs.ptdt_a = (double)(DungChung.configs.nguongScoreCaoNhat * 100 - DungChung.configs.nguongScoreThapNhat * 100) / (99 - 1);
-            DungChung.configs.ptdt_b = DungChung.configs.nguongScoreThapNhat * 100 - 1 * DungChung.configs.ptdt_a;
-            DungChung.configs.diemDoiChieuGH = (DungChung.configs.nguongChonTrackbarDoiChieu * DungChung.configs.ptdt_a + DungChung.configs.ptdt_b) * 0.01;
-            if (DungChung.configs.nguongChonTrackbarDoiChieu2 > 0)
-                DungChung.configs.diemDoiChieuGH2 = (DungChung.configs.nguongChonTrackbarDoiChieu2 * DungChung.configs.ptdt_a + DungChung.configs.ptdt_b) * 0.01;
+            AppState.configs.ptdt_a = (double)(AppState.configs.nguongScoreCaoNhat * 100 - AppState.configs.nguongScoreThapNhat * 100) / (99 - 1);
+            AppState.configs.ptdt_b = AppState.configs.nguongScoreThapNhat * 100 - 1 * AppState.configs.ptdt_a;
+            AppState.configs.diemDoiChieuGH = (AppState.configs.nguongChonTrackbarDoiChieu * AppState.configs.ptdt_a + AppState.configs.ptdt_b) * 0.01;
+            if (AppState.configs.nguongChonTrackbarDoiChieu2 > 0)
+                AppState.configs.diemDoiChieuGH2 = (AppState.configs.nguongChonTrackbarDoiChieu2 * AppState.configs.ptdt_a + AppState.configs.ptdt_b) * 0.01;
 
             DatLaiLayoutGiaoDien();
         }
@@ -135,13 +135,13 @@ namespace STM_AnNinh.Forms.Main
         #region login click
         private void miLogin_Click(object sender, EventArgs e)
         {
-            DungChung.configs.LoadUsers();
+            AppState.configs.LoadUsers();
             frmLogin frm = new frmLogin();
             if (frm.ShowDialog() == DialogResult.OK)
             {
-                Login(DungChung.configs.currentUser);
+                Login(AppState.configs.currentUser);
 
-                Configuration.logger.Information("Login: " + DungChung.configs.currentUser.Name);
+                Configuration.logger.Information("Login: " + AppState.configs.currentUser.Name);
             }
         }
         #endregion
@@ -254,12 +254,12 @@ namespace STM_AnNinh.Forms.Main
         #region logout click
         private void miLogout_Click(object sender, EventArgs e)
         {
-            DungChung.configs.LoadUsers();
+            AppState.configs.LoadUsers();
             Login(null);
 
-            Configuration.logger.Information("Logout: " + DungChung.configs.currentUser.Name);
+            Configuration.logger.Information("Logout: " + AppState.configs.currentUser.Name);
 
-            DungChung.configs.currentUser = null;
+            AppState.configs.currentUser = null;
             miLogin_Click(null, null);
         }
         #endregion
@@ -275,9 +275,9 @@ namespace STM_AnNinh.Forms.Main
             if (frm.isCoThayDoi)
             {
                 //load lại lịch mở cửa
-                DungChung.configs.LoadLichMoCuas();
+                AppState.configs.LoadLichMoCuas();
 
-                DungChung.configs.UpdateCapNhapThongTin();
+                AppState.configs.UpdateCapNhapThongTin();
             }
         }
 
@@ -293,7 +293,7 @@ namespace STM_AnNinh.Forms.Main
             frm.ShowDialog(this);
             if (frm.isCoThayDoi)
             {
-                DungChung.configs.LoadVehicle();
+                AppState.configs.LoadVehicle();
             }
         }
         #endregion
@@ -465,12 +465,12 @@ namespace STM_AnNinh.Forms.Main
             tblOption frm = new tblOption();
             frm.ShowDialog(this);
 
-            DungChung.configs.ptdt_a = (double)(DungChung.configs.nguongScoreCaoNhat * 100 - DungChung.configs.nguongScoreThapNhat * 100) / (100 - 50);
-            DungChung.configs.ptdt_b = DungChung.configs.nguongScoreThapNhat * 100 - DungChung.configs.ptdt_a * 50;
-            DungChung.configs.diemDoiChieuGH = (DungChung.configs.nguongChonTrackbarDoiChieu * DungChung.configs.ptdt_a + DungChung.configs.ptdt_b) * 0.01;
-            if (DungChung.configs.nguongChonTrackbarDoiChieu2 > 0)
+            AppState.configs.ptdt_a = (double)(AppState.configs.nguongScoreCaoNhat * 100 - AppState.configs.nguongScoreThapNhat * 100) / (100 - 50);
+            AppState.configs.ptdt_b = AppState.configs.nguongScoreThapNhat * 100 - AppState.configs.ptdt_a * 50;
+            AppState.configs.diemDoiChieuGH = (AppState.configs.nguongChonTrackbarDoiChieu * AppState.configs.ptdt_a + AppState.configs.ptdt_b) * 0.01;
+            if (AppState.configs.nguongChonTrackbarDoiChieu2 > 0)
             {
-                DungChung.configs.diemDoiChieuGH2 = (DungChung.configs.nguongChonTrackbarDoiChieu2 * DungChung.configs.ptdt_a + DungChung.configs.ptdt_b) * 0.01;
+                AppState.configs.diemDoiChieuGH2 = (AppState.configs.nguongChonTrackbarDoiChieu2 * AppState.configs.ptdt_a + AppState.configs.ptdt_b) * 0.01;
             }
 
             DatLaiLayoutGiaoDien();
@@ -495,9 +495,9 @@ namespace STM_AnNinh.Forms.Main
             if (frm.isCoThayDoi)
             {
                 //load lại lịch mở cửa
-                DungChung.configs.LoadLichMoCuas();
+                AppState.configs.LoadLichMoCuas();
 
-                DungChung.configs.UpdateCapNhapThongTin();
+                AppState.configs.UpdateCapNhapThongTin();
             }
         }
 
@@ -510,23 +510,23 @@ namespace STM_AnNinh.Forms.Main
             frm.ShowDialog(this);
             if (frm.isCoThayDoi)
             {
-                DungChung.configs.LoadDiemGS();
+                AppState.configs.LoadDiemGS();
             }
         }
 
         private void icbDL_DSKhuonMatCB_Click(object sender, EventArgs e)
         {
-            DungChung.configs.isTamDungXuLyDoMoDSKhuonMatCanhBao = true;
+            AppState.configs.isTamDungXuLyDoMoDSKhuonMatCanhBao = true;
             ActivateSubMenuButton(sender, StaticPool.SilverSeaColors.Color_SubMenuActive);
 
             frmDanhSachNguoiCB frm = new frmDanhSachNguoiCB();
             frm.ShowDialog(this);
             if (frm.isCoThayDoi)
             {
-                DungChung.configs.UpdateCapNhapThongTin();
+                AppState.configs.UpdateCapNhapThongTin();
             }
 
-            DungChung.configs.isTamDungXuLyDoMoDSKhuonMatCanhBao = false;
+            AppState.configs.isTamDungXuLyDoMoDSKhuonMatCanhBao = false;
         }
 
         private void icbDL_DSBienSoCB_Click(object sender, EventArgs e)
@@ -537,8 +537,8 @@ namespace STM_AnNinh.Forms.Main
             frm.ShowDialog(this);
             if (frm.isCoThayDoi)
             {
-                DungChung.configs.UpdateCapNhapThongTin();
-                DungChung.configs.LoadVehicle();
+                AppState.configs.UpdateCapNhapThongTin();
+                AppState.configs.LoadVehicle();
             }
         }
         #endregion
@@ -568,19 +568,19 @@ namespace STM_AnNinh.Forms.Main
         {
             ActivateMenuButtonBottom(sender, StaticPool.SilverSeaColors.Color_MenuActive);
 
-            DungChung.configs.LoadUsers();
+            AppState.configs.LoadUsers();
             frmLogin frm = new frmLogin();
             if (frm.ShowDialog() == DialogResult.OK)
             {
-                Login(DungChung.configs.currentUser);
+                Login(AppState.configs.currentUser);
 
-                Configuration.logger.Information("Login: " + DungChung.configs.currentUser.Name);
-                lblUserName.Text = "Welcome: " + DungChung.configs.currentUser.Name;
+                Configuration.logger.Information("Login: " + AppState.configs.currentUser.Name);
+                lblUserName.Text = "Welcome: " + AppState.configs.currentUser.Name;
                 lblUserName.ForeColor = Color.LightGreen;
 
                 iconCurrentChildForm.IconChar = IconChar.UserLarge;
                 iconCurrentChildForm.IconColor = Color.White;
-                labelTitleChildForm.Text = "Login :" + DungChung.configs.currentUser.Name;
+                labelTitleChildForm.Text = "Login :" + AppState.configs.currentUser.Name;
 
                 btnMenu_Click(null, null);
             }
@@ -592,12 +592,12 @@ namespace STM_AnNinh.Forms.Main
             hideSubMenu();
             ActivateMenuButtonBottom(sender, StaticPool.SilverSeaColors.Color_SubMenuActive);
 
-            DungChung.configs.LoadUsers();
+            AppState.configs.LoadUsers();
             Login(null);
 
-            Configuration.logger.Information("Logout: " + DungChung.configs.currentUser.Name);
+            Configuration.logger.Information("Logout: " + AppState.configs.currentUser.Name);
             lblUserName.Text = StaticPool.language != "en-US" ? "Chưa đăng nhập" : "Not Logged In";
-            DungChung.configs.currentUser = null;
+            AppState.configs.currentUser = null;
             lblUserName.ForeColor = Color.Red;
 
             iconCurrentChildForm.IconChar = IconChar.UserLarge;

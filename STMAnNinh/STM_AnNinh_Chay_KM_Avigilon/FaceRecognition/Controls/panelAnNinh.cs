@@ -19,44 +19,44 @@ namespace STM_AnNinh.Controls
                 objectAN = value;
                 if (File.Exists(objectAN.PathImageAIObj))
                 {
-                    DungChung.configs.LoadAnh(objectAN.PathImageAIObj, pictureBoxFaceImage);
+                    AppState.configs.LoadAnh(objectAN.PathImageAIObj, pictureBoxFaceImage);
                 }
 
                 if (objectAN.LoaiBaoCao == "vung_cam")
                 {
-                    DungChung.configs.SetControlPropertyValue(labelThongTin, "BackColor", Color.DarkOrange);
-                    DungChung.configs.SetControlPropertyValue(labelThongTin, "ForeColor", Color.White);
-                    DungChung.configs.SetControlPropertyValue(labelThongTin, "Text", (StaticPool.language != "en-US" ? "VÙNG CẤM \n" : "PROHIBITED ZONE \n") + objectAN.TenCam + " - " + objectAN.EventDateTime.ToString("HH:mm:ss"));
+                    AppState.configs.SetControlPropertyValue(labelThongTin, "BackColor", Color.DarkOrange);
+                    AppState.configs.SetControlPropertyValue(labelThongTin, "ForeColor", Color.White);
+                    AppState.configs.SetControlPropertyValue(labelThongTin, "Text", (StaticPool.language != "en-US" ? "VÙNG CẤM \n" : "PROHIBITED ZONE \n") + objectAN.TenCam + " - " + objectAN.EventDateTime.ToString("HH:mm:ss"));
                 }
                 else if (objectAN.LoaiBaoCao == "dam_dong")
                 {
-                    DungChung.configs.SetControlPropertyValue(labelThongTin, "BackColor", Color.Purple);
-                    DungChung.configs.SetControlPropertyValue(labelThongTin, "ForeColor", Color.White);
-                    DungChung.configs.SetControlPropertyValue(labelThongTin, "Text", (StaticPool.language != "en-US" ? "ĐÁM ĐÔNG \n" : "CROWD \n") + objectAN.TenCam + " - " + objectAN.EventDateTime.ToString("HH:mm:ss"));
+                    AppState.configs.SetControlPropertyValue(labelThongTin, "BackColor", Color.Purple);
+                    AppState.configs.SetControlPropertyValue(labelThongTin, "ForeColor", Color.White);
+                    AppState.configs.SetControlPropertyValue(labelThongTin, "Text", (StaticPool.language != "en-US" ? "ĐÁM ĐÔNG \n" : "CROWD \n") + objectAN.TenCam + " - " + objectAN.EventDateTime.ToString("HH:mm:ss"));
                 }
                 else if (objectAN.LoaiBaoCao == "khoi_chay")
                 {
-                    DungChung.configs.SetControlPropertyValue(labelThongTin, "BackColor", Color.DarkRed);
-                    DungChung.configs.SetControlPropertyValue(labelThongTin, "ForeColor", Color.White);
-                    DungChung.configs.SetControlPropertyValue(labelThongTin, "Text", (StaticPool.language != "en-US" ? "KHÓI CHÁY\n" : "FIRE SMOKE\n") + objectAN.TenCam + " - " + objectAN.EventDateTime.ToString("HH:mm:ss"));
+                    AppState.configs.SetControlPropertyValue(labelThongTin, "BackColor", Color.DarkRed);
+                    AppState.configs.SetControlPropertyValue(labelThongTin, "ForeColor", Color.White);
+                    AppState.configs.SetControlPropertyValue(labelThongTin, "Text", (StaticPool.language != "en-US" ? "KHÓI CHÁY\n" : "FIRE SMOKE\n") + objectAN.TenCam + " - " + objectAN.EventDateTime.ToString("HH:mm:ss"));
                 }
                 else if (objectAN.LoaiBaoCao == "khautrang_kinhram")
                 {
-                    DungChung.configs.SetControlPropertyValue(labelThongTin, "BackColor", Color.Purple);
-                    DungChung.configs.SetControlPropertyValue(labelThongTin, "ForeColor", Color.White);
-                    DungChung.configs.SetControlPropertyValue(labelThongTin, "Text", (StaticPool.language != "en-US" ? "KHẨU TRANG & KÍNH RÂM \n" : "MASKS & SUNGLASSES \n") +  objectAN.EventDateTime.ToString("HH:mm:ss"));
+                    AppState.configs.SetControlPropertyValue(labelThongTin, "BackColor", Color.Purple);
+                    AppState.configs.SetControlPropertyValue(labelThongTin, "ForeColor", Color.White);
+                    AppState.configs.SetControlPropertyValue(labelThongTin, "Text", (StaticPool.language != "en-US" ? "KHẨU TRANG & KÍNH RÂM \n" : "MASKS & SUNGLASSES \n") +  objectAN.EventDateTime.ToString("HH:mm:ss"));
                 }
                 else if (objectAN.LoaiBaoCao == "nga")
                 {
-                    DungChung.configs.SetControlPropertyValue(labelThongTin, "BackColor", Color.DarkOrange);
-                    DungChung.configs.SetControlPropertyValue(labelThongTin, "ForeColor", Color.White);
-                    DungChung.configs.SetControlPropertyValue(labelThongTin, "Text", (StaticPool.language != "en-US" ? "NGƯỜI NẰM \n" : "FALL \n") + objectAN.TenCam + " - " + objectAN.EventDateTime.ToString("HH:mm:ss"));
+                    AppState.configs.SetControlPropertyValue(labelThongTin, "BackColor", Color.DarkOrange);
+                    AppState.configs.SetControlPropertyValue(labelThongTin, "ForeColor", Color.White);
+                    AppState.configs.SetControlPropertyValue(labelThongTin, "Text", (StaticPool.language != "en-US" ? "NGƯỜI NẰM \n" : "FALL \n") + objectAN.TenCam + " - " + objectAN.EventDateTime.ToString("HH:mm:ss"));
                 }
                 else if (objectAN.LoaiBaoCao == "roi_di")
                 {
-                    DungChung.configs.SetControlPropertyValue(labelThongTin, "BackColor", Color.DarkRed);
-                    DungChung.configs.SetControlPropertyValue(labelThongTin, "ForeColor", Color.White);
-                    DungChung.configs.SetControlPropertyValue(labelThongTin, "Text", (StaticPool.language != "en-US" ? "RỜI VỊ TRÍ\n" : "LEAVE POSITION\n") + objectAN.TenCam + " - " + objectAN.EventDateTime.ToString("HH:mm:ss"));
+                    AppState.configs.SetControlPropertyValue(labelThongTin, "BackColor", Color.DarkRed);
+                    AppState.configs.SetControlPropertyValue(labelThongTin, "ForeColor", Color.White);
+                    AppState.configs.SetControlPropertyValue(labelThongTin, "Text", (StaticPool.language != "en-US" ? "RỜI VỊ TRÍ\n" : "LEAVE POSITION\n") + objectAN.TenCam + " - " + objectAN.EventDateTime.ToString("HH:mm:ss"));
                 }
             }
         }
@@ -76,7 +76,7 @@ namespace STM_AnNinh.Controls
         {
             if (pictureBoxFaceImage.Image != null)
             {
-                DungChung.configs.isKichHienThongTinBS = true;
+                AppState.configs.isKichHienThongTinBS = true;
                 ThongTinAnNinh frm = new ThongTinAnNinh();
                 frm.MaUID = this.MaUID;
                 frm.countLapLai = this.countLapLai;

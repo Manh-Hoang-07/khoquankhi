@@ -27,9 +27,9 @@ namespace STM_AnNinh.Forms.QuanLyNhanVien
         }
         private void frmEditPlateNumber_Load(object sender, EventArgs e)
         {
-            for (int i = 0; i < DungChung.configs.lichMoCuas.Count; i++)
+            for (int i = 0; i < AppState.configs.lichMoCuas.Count; i++)
             {
-                cbxLichMoCua.Items.Add(DungChung.configs.lichMoCuas[i].TenLich);
+                cbxLichMoCua.Items.Add(AppState.configs.lichMoCuas[i].TenLich);
             }
             
             if (idLichMoCua == -1)
@@ -38,7 +38,7 @@ namespace STM_AnNinh.Forms.QuanLyNhanVien
             }
             else
             {
-                LichMoCua lichMoCua = DungChung.configs.lichMoCuas.GetLichMoCuaByID(idLichMoCua);
+                LichMoCua lichMoCua = AppState.configs.lichMoCuas.GetLichMoCuaByID(idLichMoCua);
                 if (lichMoCua != null)
                 {
                     cbxLichMoCua.Text = lichMoCua.TenLich;
@@ -52,7 +52,7 @@ namespace STM_AnNinh.Forms.QuanLyNhanVien
                 idLichMoCua = -1;
             else
             {
-                LichMoCua lichMoCua = DungChung.configs.lichMoCuas.GetLichMoCuaByTenLich(cbxLichMoCua.Text);
+                LichMoCua lichMoCua = AppState.configs.lichMoCuas.GetLichMoCuaByTenLich(cbxLichMoCua.Text);
                 if (lichMoCua != null)
                 {
                     idLichMoCua = lichMoCua.ID;

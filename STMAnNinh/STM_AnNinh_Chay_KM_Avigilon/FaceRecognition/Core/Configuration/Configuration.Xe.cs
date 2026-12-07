@@ -136,12 +136,12 @@ namespace STM_AnNinh.Core
                 if (status == 0)
                 {
                     string mota = "thêm biển số đen " + plateNumber;
-                    DungChung.configs.GhiLog(mota);
+                    AppState.configs.GhiLog(mota);
                 }
                 else
                 {
                     string mota = "thêm biển số đặc biệt " + plateNumber;
-                    DungChung.configs.GhiLog(mota);
+                    AppState.configs.GhiLog(mota);
                 }
                 var vRec = RepoMap.Vehicle(0, plateNumber, vehicleType, vehicleColor, vehicleBrand, vehicleModel, vehicleGroup, vehicleDetailInfo, ownerCode, ownerName, ownerBirthday, ownerSex, ownerPhone, ownerAddress, ownerGroup, ownerCompany, ownerDepartment, ownerDetailInfo, nhom, ngayPhatLenhTruyTim, donViTruyTim, lyDoTruyTim, donViCanCanhBao, blackList, blackListGroupName, whiteList, whiteListGroupName, status, description);
                 if (Try(() => Repo.Vehicles.Insert(vRec) > 0))
@@ -194,13 +194,13 @@ namespace STM_AnNinh.Core
                 if (status == 0)
                 {
                     string mota = "thêm biển số đen " + plateNumber;
-                    DungChung.configs.GhiLog(mota);
+                    AppState.configs.GhiLog(mota);
 
                 }
                 else
                 {
                     string mota = "thêm biển số đặc biệt " + plateNumber;
-                    DungChung.configs.GhiLog(mota);
+                    AppState.configs.GhiLog(mota);
 
                 }
                 var vRec = RepoMap.Vehicle(0, plateNumber, vehicleType, vehicleColor, vehicleBrand, vehicleModel, vehicleGroup, vehicleDetailInfo, ownerCode, ownerName, ownerBirthday, ownerSex, ownerPhone, ownerAddress, ownerGroup, ownerCompany, ownerDepartment, ownerDetailInfo, nhom, ngayPhatLenhTruyTim, donViTruyTim, lyDoTruyTim, donViCanCanhBao, blackList, blackListGroupName, whiteList, whiteListGroupName, status, description);
@@ -231,13 +231,13 @@ namespace STM_AnNinh.Core
                 if (status == 0)
                 {
                     string mota = "sửa biển số đen " + plateNumber;
-                    DungChung.configs.GhiLog(mota);
+                    AppState.configs.GhiLog(mota);
 
                 }
                 else
                 {
                     string mota = "sửa biển số đặc biệt " + plateNumber;
-                    DungChung.configs.GhiLog(mota);
+                    AppState.configs.GhiLog(mota);
 
                 }
 
@@ -297,13 +297,13 @@ namespace STM_AnNinh.Core
                 if (vehicle.Status == 0)
                 {
                     string mota = "xóa biển số đen " + vehicle.PlateNumber;
-                    DungChung.configs.GhiLog(mota);
+                    AppState.configs.GhiLog(mota);
 
                 }
                 else
                 {
                     string mota = "xóa biển số đặc biệt " + vehicle.PlateNumber;
-                    DungChung.configs.GhiLog(mota);
+                    AppState.configs.GhiLog(mota);
 
                 }
 

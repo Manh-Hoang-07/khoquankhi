@@ -146,19 +146,19 @@ namespace STM_AnNinh.Core
                                     count = 3;
                                     for (int i = 0; i < count; i++)
                                     {
-                                        DungChung.recycleController.AddFolder(folderXoas[i]);
+                                        AppState.recycleController.AddFolder(folderXoas[i]);
                                         logger.Information("Xoa du lieu tu dong theo dung luong1: " + folderXoas[i]);
                                     }
                                 }
                                 else //xoa ca thu muc thang
                                 {
-                                    DungChung.recycleController.AddFolder(folderCuNhat);
+                                    AppState.recycleController.AddFolder(folderCuNhat);
                                     logger.Information("Xoa du lieu tu dong theo dung luong2: " + folderCuNhat);
                                 }
                             }
                             else //xoa thu muc thang
                             {
-                                DungChung.recycleController.AddFolder(folderCuNhat);
+                                AppState.recycleController.AddFolder(folderCuNhat);
                                 logger.Information("1_Xoa du lieu tu dong theo dung luong3: " + folderCuNhat);
                             }
                         }

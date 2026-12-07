@@ -25,7 +25,7 @@ namespace STM_AnNinh.Controls
 
                 string fileAnh = FileAnhHienThi(objectBS);
                 if (fileAnh != null)
-                    DungChung.configs.LoadAnh(fileAnh, pictureBoxBSImage);
+                    AppState.configs.LoadAnh(fileAnh, pictureBoxBSImage);
             }
         }
 
@@ -80,10 +80,10 @@ namespace STM_AnNinh.Controls
         {
             if (objectBS.IsDoiChieuOK || !objectBS.IsDungDinhDangBS)
             {
-                DungChung.configs.SetControlPropertyValue(labelThongTin, "BackColor", Color.Red);
-                DungChung.configs.SetControlPropertyValue(labelThongTin, "ForeColor", Color.White);
+                AppState.configs.SetControlPropertyValue(labelThongTin, "BackColor", Color.Red);
+                AppState.configs.SetControlPropertyValue(labelThongTin, "ForeColor", Color.White);
             }
-            DungChung.configs.SetControlPropertyValue(labelThongTin, "Text", objectBS.BienSo + " \n" + objectBS.TenCam + " " + objectBS.EventDateTime.ToString("HH:mm:ss"));
+            AppState.configs.SetControlPropertyValue(labelThongTin, "Text", objectBS.BienSo + " \n" + objectBS.TenCam + " " + objectBS.EventDateTime.ToString("HH:mm:ss"));
         }
 
         public string MaUID = Ulid.NewUlid().ToString();
@@ -102,7 +102,7 @@ namespace STM_AnNinh.Controls
 
         public Bitmap FaceImage
         {
-            set { DungChung.configs.SetControlPropertyValue(pictureBoxBSImage, "Image", value); }
+            set { AppState.configs.SetControlPropertyValue(pictureBoxBSImage, "Image", value); }
         }
 
         private void hienThiChiTiet(object sender, EventArgs e)

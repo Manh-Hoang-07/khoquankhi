@@ -58,20 +58,20 @@ namespace STM_AnNinh.Forms.Main
         {
             try
             {
-                if (DungChung.configs.isKichHienThongTinBS)
+                if (AppState.configs.isKichHienThongTinBS)
                     count_HienThongTin++;
                 if (count_HienThongTin >= 5)
                 {
                     count_HienThongTin = 0;
-                    DungChung.configs.isKichHienThongTinBS = false;
+                    AppState.configs.isKichHienThongTinBS = false;
                 }
 
-                if (DungChung.configs.isTamDungXuLyDoMoDSKhuonMatCanhBao)
+                if (AppState.configs.isTamDungXuLyDoMoDSKhuonMatCanhBao)
                     count_HienDanhSachKhuonMat++;
                 if (count_HienDanhSachKhuonMat >= 60)
                 {
                     count_HienDanhSachKhuonMat = 0;
-                    DungChung.configs.isTamDungXuLyDoMoDSKhuonMatCanhBao = false;
+                    AppState.configs.isTamDungXuLyDoMoDSKhuonMatCanhBao = false;
                 }
 
                 if (StaticPool.isRestartAppByError)
@@ -85,7 +85,7 @@ namespace STM_AnNinh.Forms.Main
                     #region tao thu muc anh đăng ký để các phần mềm client đăng ký được ảnh khuôn mặt
                     if (lastTimeCheckStatus.Date != DateTime.Now.Date)
                     {
-                        DungChung.configs.CreateImageFolder_DKXeThang();
+                        AppState.configs.CreateImageFolder_DKXeThang();
                         lastTimeCheckStatus = DateTime.Now;
                     }
                     #endregion
@@ -94,9 +94,9 @@ namespace STM_AnNinh.Forms.Main
                     databaseReconnectIndex++;
                     if (databaseReconnectIndex >= 6)
                     {
-                        tsCountFileChoXoa.Text = "Delete: " + DungChung.recycleController.FileToDeleteCount + "/" + DungChung.recycleController.FolderToDeleteCount + "; " +
-                            "Faces: " + DungChung.configs.nhanViens.Count.ToString() + ", " +
-                            "License plates: " + DungChung.configs.vehicles.Count.ToString();
+                        tsCountFileChoXoa.Text = "Delete: " + AppState.recycleController.FileToDeleteCount + "/" + AppState.recycleController.FolderToDeleteCount + "; " +
+                            "Faces: " + AppState.configs.nhanViens.Count.ToString() + ", " +
+                            "License plates: " + AppState.configs.vehicles.Count.ToString();
 
                         databaseReconnectIndex = 0;
                         // start CaptureWorker
@@ -117,21 +117,21 @@ namespace STM_AnNinh.Forms.Main
 
                     #region dong canh bao
                     countDongCanhBao++;
-                    if (countDongCanhBao >= 3 && (DungChung.configs.MaDuyNhat_DongCanhBao != "" || DungChung.configs.IDEvent_DongCanhBao > -1))
+                    if (countDongCanhBao >= 3 && (AppState.configs.MaDuyNhat_DongCanhBao != "" || AppState.configs.IDEvent_DongCanhBao > -1))
                     {
                         countDongCanhBao = 0;
                         try
                         {
-                            if (DungChung.configs.MaDuyNhat_DongCanhBao != "")
+                            if (AppState.configs.MaDuyNhat_DongCanhBao != "")
                             {
                                 foreach (Control controlKM in flpDSTrungKhop.Controls)
                                 {
                                     ucFaceTCB faceKMControl = controlKM as ucFaceTCB; // danh sách còn chứa thẻ biển số
-                                    if (faceKMControl != null && faceKMControl.MaUID == DungChung.configs.MaDuyNhat_DongCanhBao)
+                                    if (faceKMControl != null && faceKMControl.MaUID == AppState.configs.MaDuyNhat_DongCanhBao)
                                     {
                                         GoTheCanhBao(controlKM);
-                                        DungChung.configs.MaDuyNhat_DongCanhBao = "";
-                                        DungChung.configs.IDEvent_DongCanhBao = -1;
+                                        AppState.configs.MaDuyNhat_DongCanhBao = "";
+                                        AppState.configs.IDEvent_DongCanhBao = -1;
                                         break;
                                     }
                                 }
@@ -141,11 +141,11 @@ namespace STM_AnNinh.Forms.Main
                                 foreach (Control controlKM in flpDSTrungKhop.Controls)
                                 {
                                     ucFaceTCB faceKMControl = controlKM as ucFaceTCB; // danh sách còn chứa thẻ biển số
-                                    if (faceKMControl != null && faceKMControl.ObjectKM.IdEvent == DungChung.configs.IDEvent_DongCanhBao)
+                                    if (faceKMControl != null && faceKMControl.ObjectKM.IdEvent == AppState.configs.IDEvent_DongCanhBao)
                                     {
                                         GoTheCanhBao(controlKM);
-                                        DungChung.configs.MaDuyNhat_DongCanhBao = "";
-                                        DungChung.configs.IDEvent_DongCanhBao = -1;
+                                        AppState.configs.MaDuyNhat_DongCanhBao = "";
+                                        AppState.configs.IDEvent_DongCanhBao = -1;
                                         break;
                                     }
                                 }
@@ -158,13 +158,13 @@ namespace STM_AnNinh.Forms.Main
                     }
 
                     {
-                        DateTime dt = DungChung.configs.GetDateTimeFromServer();
+                        DateTime dt = AppState.configs.GetDateTimeFromServer();
                         if (dt.Hour == 0 && dt.Minute == 0 && dt.Second <= 3)
                         {
                         }
                         else if (dt.Hour == 12 && dt.Minute == 0 && dt.Second <= 3)
                         {
-                            Task.Run(() => DungChung.configs.taoBangLuuDuLieu());
+                            Task.Run(() => AppState.configs.taoBangLuuDuLieu());
                         }
                     }
                     #endregion
@@ -180,11 +180,11 @@ namespace STM_AnNinh.Forms.Main
                     }
                     #endregion
 
-                    if (DungChung.configs.thoigianTamHoanXuLy > DateTime.Now)
+                    if (AppState.configs.thoigianTamHoanXuLy > DateTime.Now)
                     {
                         // stop all lane
                         StopCamera();
-                        DungChung.configs.thoigianTamHoanXuLy = DateTime.Now.AddMinutes(-1);
+                        AppState.configs.thoigianTamHoanXuLy = DateTime.Now.AddMinutes(-1);
                         Thread.Sleep(5000);
                         StartCamera();
                     }
@@ -203,24 +203,24 @@ namespace STM_AnNinh.Forms.Main
                         timerStatus.Start();
                         // start timer for synchronize datetime
                         ServerTime.Start();
-                        DungChung.configs.LayThongTinKhaiBao();
-                        DungChung.configs.LoadAppSettingFile();
-                        DungChung.configs.LoadCameraConfigFile();
+                        AppState.configs.LayThongTinKhaiBao();
+                        AppState.configs.LoadAppSettingFile();
+                        AppState.configs.LoadCameraConfigFile();
 
-                        DungChung.configs.ptdt_a = (double)(DungChung.configs.nguongScoreCaoNhat * 100 - DungChung.configs.nguongScoreThapNhat * 100) / (100 - 50);
-                        DungChung.configs.ptdt_b = (double)(DungChung.configs.nguongScoreThapNhat * 100 - DungChung.configs.ptdt_a * 50);
+                        AppState.configs.ptdt_a = (double)(AppState.configs.nguongScoreCaoNhat * 100 - AppState.configs.nguongScoreThapNhat * 100) / (100 - 50);
+                        AppState.configs.ptdt_b = (double)(AppState.configs.nguongScoreThapNhat * 100 - AppState.configs.ptdt_a * 50);
 
-                        DungChung.configs.diemDoiChieuGH = (DungChung.configs.nguongChonTrackbarDoiChieu * DungChung.configs.ptdt_a + DungChung.configs.ptdt_b) * 0.01;
+                        AppState.configs.diemDoiChieuGH = (AppState.configs.nguongChonTrackbarDoiChieu * AppState.configs.ptdt_a + AppState.configs.ptdt_b) * 0.01;
 
-                        if (DungChung.configs.nguongChonTrackbarDoiChieu2 > 0)
+                        if (AppState.configs.nguongChonTrackbarDoiChieu2 > 0)
                         {
-                            DungChung.configs.diemDoiChieuGH2 = (DungChung.configs.nguongChonTrackbarDoiChieu2 * DungChung.configs.ptdt_a + DungChung.configs.ptdt_b) * 0.01;
+                            AppState.configs.diemDoiChieuGH2 = (AppState.configs.nguongChonTrackbarDoiChieu2 * AppState.configs.ptdt_a + AppState.configs.ptdt_b) * 0.01;
                         }
 
-                        chkGomNhomGiong.Checked = DungChung.configs.isGomNhomDoiChieuGiong;
-                        chkGomNhomKhac.Checked = DungChung.configs.isGomNhomDoiChieuKhac;
+                        chkGomNhomGiong.Checked = AppState.configs.isGomNhomDoiChieuGiong;
+                        chkGomNhomKhac.Checked = AppState.configs.isGomNhomDoiChieuKhac;
 
-                        Task.Run(() => DungChung.configs.DeleteSnapshotTempFiles());
+                        Task.Run(() => AppState.configs.DeleteSnapshotTempFiles());
                         DatLaiLayoutGiaoDien();
                         #endregion
                         isResetThongTin = false;
@@ -304,7 +304,7 @@ namespace STM_AnNinh.Forms.Main
             {
                 // Log the exception
 
-                DungChung.configs.LogError("StartWebClient error: " + objException.ToString());
+                AppState.configs.LogError("StartWebClient error: " + objException.ToString());
             }
         }
 
@@ -319,9 +319,9 @@ namespace STM_AnNinh.Forms.Main
                     //đưa danh sách thư mục xóa vào hàng đợi
                     string imageFolderOriginal = Configuration.imageFolder;
                     //xoa du lieu theo ngay
-                    if (DungChung.configs.CheDoXoaDuLieu == 1)
+                    if (AppState.configs.CheDoXoaDuLieu == 1)
                     {
-                        DateTime deleteTo = DateTime.Now.AddDays(-DungChung.configs.soNgayTuDongXoaDuLieu);
+                        DateTime deleteTo = DateTime.Now.AddDays(-AppState.configs.soNgayTuDongXoaDuLieu);
 
                         for (int i = 0; i < 5; i++)
                         {
@@ -329,24 +329,24 @@ namespace STM_AnNinh.Forms.Main
                             string imageFolder = imageFolderOriginal + @"\" + datetimeDel.ToString("yyyy") + "_Thang_" + datetimeDel.ToString("MM") + @"\" + datetimeDel.ToString("dd_MM_yyyy");
                             if (System.IO.Directory.Exists(imageFolder))
                             {
-                                DungChung.recycleController.AddFolder(imageFolder);
+                                AppState.recycleController.AddFolder(imageFolder);
                                 Configuration.logger.Information("Xoa du lieu tu dong theo thoi gian: " + imageFolder);
                             }
                         }
                     }
                     //xoa tran du lieu theo dung luong
-                    else if (DungChung.configs.CheDoXoaDuLieu == 2)
+                    else if (AppState.configs.CheDoXoaDuLieu == 2)
                     {
                         try
                         {
                             string tenOCung = imageFolderOriginal.Substring(0, 1).ToUpper();
 
                             double freespace = 0;
-                            if (DungChung.configs.CheckDungLuongFreeOCung(tenOCung, ref freespace))
+                            if (AppState.configs.CheckDungLuongFreeOCung(tenOCung, ref freespace))
                             {
-                                if (freespace <= DungChung.configs.dungLuongXoaTran)
+                                if (freespace <= AppState.configs.dungLuongXoaTran)
                                 {
-                                    DungChung.configs.xoaFileTheoDungLuong(false);
+                                    AppState.configs.xoaFileTheoDungLuong(false);
                                 }
                             }
                         }
@@ -365,8 +365,8 @@ namespace STM_AnNinh.Forms.Main
         #endregion
 
         #region background worker reload database
-        DateTime thoiGianAutoUpdate = DungChung.configs.GetDateTimeFromServer();
-        DateTime thoiGianAutoUpdateCamera = DungChung.configs.GetDateTimeFromServer();
+        DateTime thoiGianAutoUpdate = AppState.configs.GetDateTimeFromServer();
+        DateTime thoiGianAutoUpdateCamera = AppState.configs.GetDateTimeFromServer();
         bool isResetThongTin = false;
         bool isResetThongTinCamera = false;
         string trangthaiES_Server = "...";
@@ -377,7 +377,7 @@ namespace STM_AnNinh.Forms.Main
                 try
                 {
                     //kiểm tra biến update
-                    DataTable dt = DungChung.configs.Try(() => DungChung.configs.Repo.Options.GetUpdateTimes(), (DataTable)null);
+                    DataTable dt = AppState.configs.Try(() => AppState.configs.Repo.Options.GetUpdateTimes(), (DataTable)null);
                     if (dt != null && dt.Rows.Count > 0)
                     {
                         DataRow dtr = dt.Rows[0];
@@ -386,7 +386,7 @@ namespace STM_AnNinh.Forms.Main
 
                         if (thoiGianAutoUpdate != thoiGianUpdate)
                         {
-                            if (thoiGianUpdate >= DungChung.configs.GetDateTimeFromServer().AddMinutes(-1))
+                            if (thoiGianUpdate >= AppState.configs.GetDateTimeFromServer().AddMinutes(-1))
                             {
                                 Configuration.logger.Information("Cap nhat thong tin " + Application.ProductName + " " + DateTime.Now.ToString("dd/MM/yyyy HH:mm:ss"));
                                 ////update
@@ -397,7 +397,7 @@ namespace STM_AnNinh.Forms.Main
 
                         if (thoiGianAutoUpdateCamera != thoiGianUpdateCamera)
                         {
-                            if (thoiGianUpdateCamera >= DungChung.configs.GetDateTimeFromServer().AddMinutes(-1))
+                            if (thoiGianUpdateCamera >= AppState.configs.GetDateTimeFromServer().AddMinutes(-1))
                             {
                                 Configuration.logger.Information("Cap nhat thong tin CAM " + Application.ProductName + " " + DateTime.Now.ToString("dd/MM/yyyy HH:mm:ss"));
                                 ////update
@@ -407,11 +407,11 @@ namespace STM_AnNinh.Forms.Main
                         }
                     }
 
-                    trangthaiES_Server = DungChung.configs.GetStatus_Elasticsearch_service();
+                    trangthaiES_Server = AppState.configs.GetStatus_Elasticsearch_service();
                     if (trangthaiES_Server != "Running")
                     {
-                        await DungChung.configs.Start_Elasticsearch_service_asynAsync();
-                        trangthaiES_Server = DungChung.configs.GetStatus_Elasticsearch_service();
+                        await AppState.configs.Start_Elasticsearch_service_asynAsync();
+                        trangthaiES_Server = AppState.configs.GetStatus_Elasticsearch_service();
                     }
                 }
                 catch (Exception ex)
@@ -427,9 +427,9 @@ namespace STM_AnNinh.Forms.Main
         #region timer synchronyze date time from server
         private void ServerTime_Tick(object sender, EventArgs e)
         {
-            DungChung.configs.ServerTimeNow.AddSeconds(1);
-            tsDateTime.Text = DungChung.configs.ServerTimeNow.ToString("dd/MM/yyyy HH:mm:ss");
-            DungChung.configs.ServerTimeNow = DungChung.configs.ServerTimeNow.AddSeconds(1);
+            AppState.configs.ServerTimeNow.AddSeconds(1);
+            tsDateTime.Text = AppState.configs.ServerTimeNow.ToString("dd/MM/yyyy HH:mm:ss");
+            AppState.configs.ServerTimeNow = AppState.configs.ServerTimeNow.AddSeconds(1);
 
             // 30 phút đồng bộ 1 lần
             DateTime now = DateTime.Now;
@@ -437,23 +437,23 @@ namespace STM_AnNinh.Forms.Main
             {
                 int minute = Convert.ToInt32(now.ToString("mm"));
                 if (minute % 30 == 0)
-                    DungChung.configs.ServerTimeNow = DungChung.configs.GetDateTimeFromServer();
+                    AppState.configs.ServerTimeNow = AppState.configs.GetDateTimeFromServer();
             }
 
             #region kiểm tra loại bỏ các object Cảnh báo đã xử lý
 
-            if (DungChung.configs.thongTinObjectKhongHienThi.canhbaoKMBSAN > 0)
+            if (AppState.configs.thongTinObjectKhongHienThi.canhbaoKMBSAN > 0)
             {
-                switch (DungChung.configs.thongTinObjectKhongHienThi.canhbaoKMBSAN)
+                switch (AppState.configs.thongTinObjectKhongHienThi.canhbaoKMBSAN)
                 {
                     case 1://khuon mat
-                        if (DungChung.configs.thongTinObjectKhongHienThi.loaiCanhBaoChiTiet == "KhuonMatCanhBao")
+                        if (AppState.configs.thongTinObjectKhongHienThi.loaiCanhBaoChiTiet == "KhuonMatCanhBao")
                         {
                             foreach (Control control in flpDSTrungKhop.Controls)
                             {
                                 if (control is ucFaceTCB)
                                 {
-                                    if (((ucFaceTCB)control).ObjectKM.IdEvent == DungChung.configs.thongTinObjectKhongHienThi.idEvent)
+                                    if (((ucFaceTCB)control).ObjectKM.IdEvent == AppState.configs.thongTinObjectKhongHienThi.idEvent)
                                     {
                                         GoTheCanhBao(control);
                                         break;
@@ -461,13 +461,13 @@ namespace STM_AnNinh.Forms.Main
                                 }
                             }
                         }
-                        else if (DungChung.configs.thongTinObjectKhongHienThi.loaiCanhBaoChiTiet == "KhuonMat")
+                        else if (AppState.configs.thongTinObjectKhongHienThi.loaiCanhBaoChiTiet == "KhuonMat")
                         {
                             foreach (Control control in flpDSKhuonMat.Controls)
                             {
                                 if (control is ucFaceTCB_CXD)
                                 {
-                                    if (((ucFaceTCB_CXD)control).ObjectKM.IdEvent == DungChung.configs.thongTinObjectKhongHienThi.idEvent)
+                                    if (((ucFaceTCB_CXD)control).ObjectKM.IdEvent == AppState.configs.thongTinObjectKhongHienThi.idEvent)
                                     {
                                         GoTheCanhBao(control);
                                         break;
@@ -478,7 +478,7 @@ namespace STM_AnNinh.Forms.Main
                         break;
                 }
 
-                DungChung.configs.thongTinObjectKhongHienThi = new ThongTinObjectKhongHienThi();
+                AppState.configs.thongTinObjectKhongHienThi = new ThongTinObjectKhongHienThi();
             }
             #endregion
         }
@@ -500,7 +500,7 @@ namespace STM_AnNinh.Forms.Main
                     //xóa file không có dữ liệu nhận dạng
                     for (int i = 0; i < 10; i++)
                     {
-                        if (DungChung.configs.cameras[i].Enable)
+                        if (AppState.configs.cameras[i].Enable)
                         {
                             HashSet<FileChoXoa> hashFileDaXuLys = new HashSet<FileChoXoa>();
 
@@ -559,10 +559,10 @@ namespace STM_AnNinh.Forms.Main
                                         }
                                         if (isXoaFile)
                                         {
-                                            DungChung.recycleController.AddFile(fileAnh);
+                                            AppState.recycleController.AddFile(fileAnh);
                                             if (fileAnhTC.Length > 0)
                                             {
-                                                DungChung.recycleController.AddFile(fileAnhTC);
+                                                AppState.recycleController.AddFile(fileAnhTC);
                                             }
                                         }
 
@@ -596,7 +596,7 @@ namespace STM_AnNinh.Forms.Main
         {
             try
             {
-                if (!DungChung.configs.IsMainDatabaseConnected())
+                if (!AppState.configs.IsMainDatabaseConnected())
                 {
                     countSoLanLoiKetNoi++;
                     if (countSoLanLoiKetNoi >= 5)
@@ -604,7 +604,7 @@ namespace STM_AnNinh.Forms.Main
 
                     SetStatusStripMainDatabase(Color.Red);
                     // kết nối lại
-                    DungChung.configs.OpenMainDatabaseConnection();
+                    AppState.configs.OpenMainDatabaseConnection();
                     Configuration.logger.Information("reconnect to main database");
                 }
                 else

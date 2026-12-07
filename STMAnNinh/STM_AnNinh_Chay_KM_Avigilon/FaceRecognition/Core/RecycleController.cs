@@ -227,7 +227,7 @@ namespace STM_AnNinh.Core
             }
             catch (Exception ex)
             {
-                DungChung.configs.LogError(ex);
+                AppState.configs.LogError(ex);
             }
         }
 

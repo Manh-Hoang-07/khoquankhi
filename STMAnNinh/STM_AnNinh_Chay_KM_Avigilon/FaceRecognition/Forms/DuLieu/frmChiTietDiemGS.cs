@@ -41,7 +41,7 @@ namespace STM_AnNinh.Forms.DuLieu
             txtDonViKhaiThac.Text = diemGiamSat.DonViKhaiThac.ToString();
             txtIPDiemGS.Text = diemGiamSat.IPDiemGiamSat.ToString();
             txtIPMayVMS.Text = diemGiamSat.IPMayVMS.ToString();
-            txtIPMayXuLy.Text = DungChung.configs.ipMayTinh;
+            txtIPMayXuLy.Text = AppState.configs.ipMayTinh;
 
             if (diemGiamSat.AnhBanDo != null)
             {
@@ -100,7 +100,7 @@ namespace STM_AnNinh.Forms.DuLieu
             this.DiemGiamSat.DonViKhaiThac = txtDonViKhaiThac.Text.Trim();
             this.DiemGiamSat.IPDiemGiamSat = txtIPDiemGS.Text.Trim();
             this.DiemGiamSat.IPMayVMS = txtIPMayVMS.Text.Trim();
-            this.DiemGiamSat.IPMayXuLy = DungChung.configs.ipMayTinh;
+            this.DiemGiamSat.IPMayXuLy = AppState.configs.ipMayTinh;
             if (picAnhBanDo.Image != null)
             {
                 this.DiemGiamSat.AnhBanDo = picAnhBanDo.Image;

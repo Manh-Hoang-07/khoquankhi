@@ -236,30 +236,30 @@ namespace STM_AnNinh.Forms.QuanLyXe
             try
             {
                 #region hiện đơn vị, chức vụ, niên khoá
-                if (DungChung.configs.dsNhom.Count > 0)
+                if (AppState.configs.dsNhom.Count > 0)
                 {
-                    for (int i = 0; i < DungChung.configs.dsNhom.Count; i++)
+                    for (int i = 0; i < AppState.configs.dsNhom.Count; i++)
                     {
-                        if (DungChung.configs.dsNhom[i] != "")
-                            cbxOwnerGroup.Items.Add(DungChung.configs.dsNhom[i]);
+                        if (AppState.configs.dsNhom[i] != "")
+                            cbxOwnerGroup.Items.Add(AppState.configs.dsNhom[i]);
                     }
                 }
 
-                if (DungChung.configs.dsPhongBan.Count > 0)
+                if (AppState.configs.dsPhongBan.Count > 0)
                 {
-                    for (int i = 0; i < DungChung.configs.dsPhongBan.Count; i++)
+                    for (int i = 0; i < AppState.configs.dsPhongBan.Count; i++)
                     {
-                        if (DungChung.configs.dsPhongBan[i] != "")
-                            cbxOwnerCompany.Items.Add(DungChung.configs.dsPhongBan[i]);
+                        if (AppState.configs.dsPhongBan[i] != "")
+                            cbxOwnerCompany.Items.Add(AppState.configs.dsPhongBan[i]);
                     }
                 }
 
-                if (DungChung.configs.dsPhongBan.Count > 0)
+                if (AppState.configs.dsPhongBan.Count > 0)
                 {
-                    for (int i = 0; i < DungChung.configs.dsPhongBan.Count; i++)
+                    for (int i = 0; i < AppState.configs.dsPhongBan.Count; i++)
                     {
-                        if (DungChung.configs.dsPhongBan[i] != "")
-                            cbxOwnerDepartment.Items.Add(DungChung.configs.dsPhongBan[i]);
+                        if (AppState.configs.dsPhongBan[i] != "")
+                            cbxOwnerDepartment.Items.Add(AppState.configs.dsPhongBan[i]);
                     }
                 }
 

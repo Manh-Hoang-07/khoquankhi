@@ -47,9 +47,9 @@ namespace STM_AnNinh.Forms.DuLieu
                 lblTieuDe.Text = StaticPool.language != "en-US" ? "KHUÔN MẶT PHÁT HIỆN " : "FACE:  " + $"-{objectKM.TenCam}";
                 lblNgayGio.Text = objectKM.TenCam + " " + objectKM.EventDateTime.ToString("dd/MM/yyyy HH:mm:ss");
 
-                DungChung.configs.LoadAnh(objectKM.PathImageAIObj, picMatDoiTuong);
-                DungChung.configs.LoadAnh(objectKM.FileAnhTrungKhop + "KM.jpg", picKhuonMatTemp); ;
-                DungChung.configs.LoadAnh(objectKM.PathImageToanCanh, picAnhDoiTuong);
+                AppState.configs.LoadAnh(objectKM.PathImageAIObj, picMatDoiTuong);
+                AppState.configs.LoadAnh(objectKM.FileAnhTrungKhop + "KM.jpg", picKhuonMatTemp); ;
+                AppState.configs.LoadAnh(objectKM.PathImageToanCanh, picAnhDoiTuong);
                 bmpAnhGoc = new Bitmap(picAnhDoiTuong.Image);
 
                 #region Ve Hinh KM len Anh
@@ -68,7 +68,7 @@ namespace STM_AnNinh.Forms.DuLieu
 
                     if (listRecs.Count > 1)
                     {
-                        DataTable dt2 = DungChung.configs.Try(() => DungChung.configs.Repo.Events.GetFacesInSameFrame(objectKM.IdEvent, DungChung.configs.isTuoiGioiTinh, listRecString), (DataTable)null);
+                        DataTable dt2 = AppState.configs.Try(() => AppState.configs.Repo.Events.GetFacesInSameFrame(objectKM.IdEvent, AppState.configs.isTuoiGioiTinh, listRecString), (DataTable)null);
                         if (dt2 != null && dt2.Rows.Count > 0)
                         {
                             for (int i = 0; i < dt2.Rows.Count; i++)
@@ -125,7 +125,7 @@ namespace STM_AnNinh.Forms.DuLieu
                 Int64 idNhanVien = objectKM.IdDoiTuong;
                 if (idNhanVien > -1)
                 {
-                    NhanVien nhanVien = DungChung.configs.nhanViens.GetNhanVienByID(idNhanVien);
+                    NhanVien nhanVien = AppState.configs.nhanViens.GetNhanVienByID(idNhanVien);
                     if (nhanVien != null)
                     {
                         if (nhanVien.ThongTinKhuonMat.Count > 0)
@@ -138,7 +138,7 @@ namespace STM_AnNinh.Forms.DuLieu
                                     pic.SizeMode = PictureBoxSizeMode.StretchImage;
                                     pic.Height = picKhuonMatTemp.Height;
                                     pic.Width = picKhuonMatTemp.Width;
-                                    DungChung.configs.LoadAnh(json.fileAnh + "KM.jpg", pic);
+                                    AppState.configs.LoadAnh(json.fileAnh + "KM.jpg", pic);
                                     flowLayoutPanel1.Controls.Add(pic);
                                 }
                             }
@@ -170,10 +170,10 @@ namespace STM_AnNinh.Forms.DuLieu
                 if (picAnhDoiTuong.Image != null)
                 {
                     btnBatZoom.Visible = true;
-                    DungChung.configs.SaveImage((Bitmap)picAnhDoiTuong.Image, Application.StartupPath + "/XemAnh/XemAnh.jpg");
+                    AppState.configs.SaveImage((Bitmap)picAnhDoiTuong.Image, Application.StartupPath + "/XemAnh/XemAnh.jpg");
                 }
 
-                DungChung.configs.isKichHienThongTinBS = false;
+                AppState.configs.isKichHienThongTinBS = false;
             }
             catch (Exception ex)
             {
@@ -199,7 +199,7 @@ namespace STM_AnNinh.Forms.DuLieu
                 if (saveFileDialog1.ShowDialog() == DialogResult.OK)
                 {
                     string copyAdrress = saveFileDialog1.FileName;
-                    DungChung.configs.SaveImage((Bitmap)picAnhDoiTuong.Image, copyAdrress);
+                    AppState.configs.SaveImage((Bitmap)picAnhDoiTuong.Image, copyAdrress);
                 }
             }
             catch (Exception ex)
@@ -281,7 +281,7 @@ namespace STM_AnNinh.Forms.DuLieu
                 if (saveFileDialog1.ShowDialog() == DialogResult.OK)
                 {
                     string copyAdrress = saveFileDialog1.FileName;
-                    DungChung.configs.SaveImage(bmpAnhGoc, copyAdrress);
+                    AppState.configs.SaveImage(bmpAnhGoc, copyAdrress);
                 }
             }
             catch (Exception ex)
@@ -293,7 +293,7 @@ namespace STM_AnNinh.Forms.DuLieu
         {
             try
             {
-                if(DungChung.configs.currentUser != null)
+                if(AppState.configs.currentUser != null)
                 {
                     frmXacNhanXuLyCanhBao frm = new frmXacNhanXuLyCanhBao();
                     if (frm.ShowDialog() == DialogResult.OK)
@@ -301,17 +301,17 @@ namespace STM_AnNinh.Forms.DuLieu
                         string bangEvent = "tbl_face_events";
                         Int64 idFaceEvent = objectKM.IdEvent;
                         string lido = StaticPool.language != "en-US" ? "Bỏ qua" : "Skip";
-                        string reviewer = DungChung.configs.currentUser.Name;
+                        string reviewer = AppState.configs.currentUser.Name;
                         bool isSkip = frm.LyDo == lido;
                         string reviewNote = frm.LyDo;
                         Int64 reviewId = idFaceEvent;
                         string reviewTable = bangEvent;
-                        DungChung.configs.Try(() => { DungChung.configs.Repo.Events.SetReview(reviewTable, reviewId, isSkip ? 2 : 1, reviewer, isSkip ? null : reviewNote); return true; });
+                        AppState.configs.Try(() => { AppState.configs.Repo.Events.SetReview(reviewTable, reviewId, isSkip ? 2 : 1, reviewer, isSkip ? null : reviewNote); return true; });
 
-                        DungChung.configs.thongTinObjectKhongHienThi.idEvent = objectKM.IdEvent;
-                        DungChung.configs.thongTinObjectKhongHienThi.bangEvent = bangEvent;
-                        DungChung.configs.thongTinObjectKhongHienThi.canhbaoKMBSAN = 1;
-                        DungChung.configs.thongTinObjectKhongHienThi.loaiCanhBaoChiTiet = "KhuonMatCanhBao";
+                        AppState.configs.thongTinObjectKhongHienThi.idEvent = objectKM.IdEvent;
+                        AppState.configs.thongTinObjectKhongHienThi.bangEvent = bangEvent;
+                        AppState.configs.thongTinObjectKhongHienThi.canhbaoKMBSAN = 1;
+                        AppState.configs.thongTinObjectKhongHienThi.loaiCanhBaoChiTiet = "KhuonMatCanhBao";
                     }
                 }
                 else

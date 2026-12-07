@@ -16,13 +16,13 @@ namespace STM_AnNinh.Controls
         {
             set
             {
-                if (DungChung.configs.ipMayTinh != "127.0.0.1" && Configuration.IPMayChu != "127.0.0.1" && DungChung.configs.ipMayTinh != Configuration.IPMayChu)
+                if (AppState.configs.ipMayTinh != "127.0.0.1" && Configuration.IPMayChu != "127.0.0.1" && AppState.configs.ipMayTinh != Configuration.IPMayChu)
                 {
-                    DungChung.configs.LoadAnh(value, pictureBoxFaceImage, Configuration.IPMayChu);
+                    AppState.configs.LoadAnh(value, pictureBoxFaceImage, Configuration.IPMayChu);
                 }
                 else
                 {
-                    DungChung.configs.LoadAnh(value, pictureBoxFaceImage);
+                    AppState.configs.LoadAnh(value, pictureBoxFaceImage);
                 }
             }
         }

@@ -1387,7 +1387,7 @@
       <DependentUpon>Settings.settings</DependentUpon>
       <DesignTimeSharedInput>True</DesignTimeSharedInput>
     </Compile>
-    <Compile Include="Core\DungChung.cs" />
+    <Compile Include="Core\AppState.cs" />
     <Compile Include="Core\StaticPool.cs" />
   </ItemGroup>
   <ItemGroup>

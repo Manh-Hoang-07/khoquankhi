@@ -120,9 +120,9 @@ namespace STM_AnNinh.Forms.CauHinh
             cameraRows.Clear();
 
             // đã đạt số camera tối đa thì ẩn nút thêm mới
-            btnAddCamera.Visible = DungChung.configs.cameras.Count < MainForm.maxCamera;
+            btnAddCamera.Visible = AppState.configs.cameras.Count < MainForm.maxCamera;
 
-            for (int i = 0; i < DungChung.configs.cameras.Count; i++)
+            for (int i = 0; i < AppState.configs.cameras.Count; i++)
                 cameraRows.Add(TaoDongCamera(i));
 
             pnlCameraRows.ResumeLayout();
@@ -130,7 +130,7 @@ namespace STM_AnNinh.Forms.CauHinh
 
         private CameraRow TaoDongCamera(int index)
         {
-            Camera camera = DungChung.configs.cameras[index];
+            Camera camera = AppState.configs.cameras[index];
             CameraRow row = new CameraRow();
 
             row.Panel = new Panel();
@@ -164,7 +164,7 @@ namespace STM_AnNinh.Forms.CauHinh
             row.Xoa.Location = new Point(row.Play.Right + 4, row.Play.Top);
             row.Xoa.Anchor = row.Play.Anchor;
             row.Xoa.UseVisualStyleBackColor = true;
-            row.Xoa.Enabled = DungChung.configs.currentUser.Has("camera.manage");
+            row.Xoa.Enabled = AppState.configs.currentUser.Has("camera.manage");
             row.Xoa.Click += delegate { XoaCamera(cameraRows.IndexOf(row)); };
             new ToolTip().SetToolTip(row.Xoa, "Xóa camera này");
 
@@ -219,7 +219,7 @@ namespace STM_AnNinh.Forms.CauHinh
 
         private void btnAddCamera_Click(object sender, EventArgs e)
         {
-            if (DungChung.configs.cameras.Count >= MainForm.maxCamera)
+            if (AppState.configs.cameras.Count >= MainForm.maxCamera)
             {
                 MessageBox.Show("Giao diện giám sát hiển thị tối đa " + MainForm.maxCamera + " camera.", "Thông báo",
                     MessageBoxButtons.OK, MessageBoxIcon.Information);
@@ -227,9 +227,9 @@ namespace STM_AnNinh.Forms.CauHinh
             }
 
             DungCameraTruocKhiSua();
-            int n = DungChung.configs.cameras.Count + 1;
-            DungChung.configs.cameras.Add(TaoCameraTrong(n - 1));
-            DungChung.configs.SaveCameraConfigFile();
+            int n = AppState.configs.cameras.Count + 1;
+            AppState.configs.cameras.Add(TaoCameraTrong(n - 1));
+            AppState.configs.SaveCameraConfigFile();
 
             HienThiDanhSachCamera();
             MessageBox.Show("Đã thêm Camera " + n.ToString("00") + ". Bấm \"Thiết lập\" để cấu hình nguồn video. Cần khởi động lại phần mềm để áp dụng.",
@@ -238,12 +238,12 @@ namespace STM_AnNinh.Forms.CauHinh
 
         private void XoaCamera(int index)
         {
-            if (index < 0 || index >= DungChung.configs.cameras.Count)
+            if (index < 0 || index >= AppState.configs.cameras.Count)
                 return;
 
             string ten = "Camera " + (index + 1).ToString("00");
             string noiDung = "Xóa " + ten + " khỏi cấu hình?\nThao tác này không thể hoàn tác. Cần khởi động lại phần mềm để áp dụng.";
-            if (index < DungChung.configs.cameras.Count - 1)
+            if (index < AppState.configs.cameras.Count - 1)
                 noiDung += "\nCác camera phía sau sẽ được dồn lên (số thứ tự đổi, ID camera giữ nguyên).";
 
             if (MessageBox.Show(noiDung, "Xác nhận xóa camera", MessageBoxButtons.YesNo,
@@ -257,8 +257,8 @@ namespace STM_AnNinh.Forms.CauHinh
             if (!CapNhatThamChieuChiSoCamera(index))
                 return;
 
-            DungChung.configs.cameras.RemoveAt(index);
-            DungChung.configs.SaveCameraConfigFile();
+            AppState.configs.cameras.RemoveAt(index);
+            AppState.configs.SaveCameraConfigFile();
             Configuration.logger.Information("Đã xóa " + ten + " khỏi cấu hình");
 
             HienThiDanhSachCamera();
@@ -282,7 +282,7 @@ namespace STM_AnNinh.Forms.CauHinh
             {
                 // 1) danh sách cửa của từng người, định dạng "0=2=3" (chỉ số bắt đầu từ 0)
                 var capNhat = new List<KeyValuePair<long, string>>();
-                DataTable dt = DungChung.configs.db.GetTable(
+                DataTable dt = AppState.configs.db.GetTable(
                     "select id, door_camera_indexes from tbl_employees where door_camera_indexes is not null and door_camera_indexes <> ''");
                 foreach (DataRow row in dt.Rows)
                 {
@@ -302,7 +302,7 @@ namespace STM_AnNinh.Forms.CauHinh
 
                 if (capNhat.Count > 0)
                 {
-                    DungChung.configs.db.InTransaction(tx =>
+                    AppState.configs.db.InTransaction(tx =>
                     {
                         foreach (var kv in capNhat)
                             tx.Execute("update tbl_employees set door_camera_indexes = @d where id = @id", new { d = kv.Value, id = kv.Key });
@@ -311,10 +311,10 @@ namespace STM_AnNinh.Forms.CauHinh
                 }
 
                 // 2) Index Cam Toàn Cảnh của các camera khác (nằm trong JSON ở trường GPS)
-                for (int i = 0; i < DungChung.configs.cameras.Count; i++)
+                for (int i = 0; i < AppState.configs.cameras.Count; i++)
                 {
                     if (i == viTriXoa) continue;
-                    Camera cam = DungChung.configs.cameras[i];
+                    Camera cam = AppState.configs.cameras[i];
                     if (string.IsNullOrEmpty(cam.GPS)) continue;
 
                     JObject jo;
@@ -339,7 +339,7 @@ namespace STM_AnNinh.Forms.CauHinh
                 Configuration.logger.Error("Xóa camera - cập nhật chỉ số tham chiếu lỗi: " + ex.ToString());
                 MessageBox.Show("Không cập nhật được dữ liệu tham chiếu camera (quyền mở cửa / cam toàn cảnh), đã hủy xóa camera.\n" + ex.Message,
                     "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
-                DungChung.configs.LoadCameraConfigFile(); // hoàn lại các chỉnh sửa GPS trong bộ nhớ
+                AppState.configs.LoadCameraConfigFile(); // hoàn lại các chỉnh sửa GPS trong bộ nhớ
                 return false;
             }
         }
@@ -348,7 +348,7 @@ namespace STM_AnNinh.Forms.CauHinh
         {
             // ID = 0: DB cấp id khi lưu. n chỉ dùng để đặt cổng và chữ trên hình mặc định.
             int n = index + 1;
-            foreach (Camera c in DungChung.configs.cameras)
+            foreach (Camera c in AppState.configs.cameras)
                 if (c.ID >= n) n = c.ID + 1;
             Camera camera = new Camera();
             camera.Enable = false;
@@ -361,16 +361,16 @@ namespace STM_AnNinh.Forms.CauHinh
 
         private void ThietLapCamera(int index)
         {
-            if (index < 0 || index >= DungChung.configs.cameras.Count)
+            if (index < 0 || index >= AppState.configs.cameras.Count)
             {
-                Configuration.logger.Error("Thiết lập camera: chỉ số không hợp lệ " + index + " (số camera: " + DungChung.configs.cameras.Count + ")");
+                Configuration.logger.Error("Thiết lập camera: chỉ số không hợp lệ " + index + " (số camera: " + AppState.configs.cameras.Count + ")");
                 return;
             }
             try
             {
                 Configuration.logger.Information("Mở thiết lập Camera " + (index + 1));
                 // sửa trên bản sao: camera đang chạy không bị ngắt khi mở cửa sổ, và Cancel không ảnh hưởng gì
-                Camera banSao = CameraRepository.TaoBanSao(DungChung.configs.cameras[index]);
+                Camera banSao = CameraRepository.TaoBanSao(AppState.configs.cameras[index]);
                 CameraForm form = new CameraForm();
                 form.Camera = banSao;
                 form.EnableEditCameraName = false;
@@ -382,15 +382,15 @@ namespace STM_AnNinh.Forms.CauHinh
                     return;
 
                 // lưu xuống DB trước khi ngắt camera: nếu thư viện video kẹt lúc ngắt thì cấu hình vừa nhập không mất
-                if (!DungChung.configs.LuuCameraThayThe(index, banSao))
+                if (!AppState.configs.LuuCameraThayThe(index, banSao))
                     return;
                 Configuration.logger.Information("Đã lưu cấu hình Camera " + (index + 1));
 
                 Action apDung = delegate
                 {
-                    CameraRepository.ChepCauHinh(banSao, DungChung.configs.cameras[index]);
+                    CameraRepository.ChepCauHinh(banSao, AppState.configs.cameras[index]);
                     // nạp lại từ DB để bộ nhớ khớp với dữ liệu đã lưu
-                    DungChung.configs.LoadCameraConfigFile();
+                    AppState.configs.LoadCameraConfigFile();
                 };
 
                 string loiCamera = null;
@@ -398,7 +398,7 @@ namespace STM_AnNinh.Forms.CauHinh
                     ChayKhiKhoaForm(delegate { loiCamera = SuaMotCamera(index, apDung); });
                 else
                     apDung();
-                cameraRows[index].Info.Text = GetCameraInfo(DungChung.configs.cameras[index]);
+                cameraRows[index].Info.Text = GetCameraInfo(AppState.configs.cameras[index]);
                 // báo sau khi form đã được mở khóa
                 if (loiCamera != null)
                     MessageBox.Show(this, "Đã lưu cấu hình nhưng không mở được Camera " + (index + 1).ToString("00") + ":\n" + loiCamera,
@@ -413,12 +413,12 @@ namespace STM_AnNinh.Forms.CauHinh
 
         private void CaiDatAnhCamera(int index)
         {
-            if (index < 0 || index >= DungChung.configs.cameras.Count)
+            if (index < 0 || index >= AppState.configs.cameras.Count)
                 return;
             DungCameraTruocKhiSua();
             frmImageSetting frm = new frmImageSetting();
             frm.Text = "Camera " + (index + 1);
-            frm.CurrentCamera = DungChung.configs.cameras[index];
+            frm.CurrentCamera = AppState.configs.cameras[index];
             frm.indexCam = index;
             frm.EnablePlateLocationSetting = true;
             frm.ShowDialog(this);
@@ -432,22 +432,22 @@ namespace STM_AnNinh.Forms.CauHinh
             {
                 tabControl1.TabPages.RemoveAt(1);
                 // enable/disable [Save] button
-                btnSaveLane.Enabled = DungChung.configs.currentUser.Has("camera.manage");
-                btnAddCamera.Enabled = DungChung.configs.currentUser.Has("camera.manage");
-                StaticPool.SetValue(numIDMayTinh, DungChung.configs.idMayTinh);
+                btnSaveLane.Enabled = AppState.configs.currentUser.Has("camera.manage");
+                btnAddCamera.Enabled = AppState.configs.currentUser.Has("camera.manage");
+                StaticPool.SetValue(numIDMayTinh, AppState.configs.idMayTinh);
 
                 HienThiDanhSachCamera();
 
-                txtIODevice1.Text = GetIODeviceInfo(DungChung.configs.ioDevices[0]);
-                txtIODevice2.Text = GetIODeviceInfo(DungChung.configs.ioDevices[1]);
-                txtIODevice3.Text = GetIODeviceInfo(DungChung.configs.ioDevices[2]);
-                txtIODevice4.Text = GetIODeviceInfo(DungChung.configs.ioDevices[3]);
-                txtIODevice5.Text = GetIODeviceInfo(DungChung.configs.ioDevices[4]);
-                txtIODevice6.Text = GetIODeviceInfo(DungChung.configs.ioDevices[5]);
-                txtIODevice7.Text = GetIODeviceInfo(DungChung.configs.ioDevices[6]);
-                txtIODevice8.Text = GetIODeviceInfo(DungChung.configs.ioDevices[7]);
-                txtIODevice9.Text = GetIODeviceInfo(DungChung.configs.ioDevices[8]);
-                txtIODevice10.Text = GetIODeviceInfo(DungChung.configs.ioDevices[9]);
+                txtIODevice1.Text = GetIODeviceInfo(AppState.configs.ioDevices[0]);
+                txtIODevice2.Text = GetIODeviceInfo(AppState.configs.ioDevices[1]);
+                txtIODevice3.Text = GetIODeviceInfo(AppState.configs.ioDevices[2]);
+                txtIODevice4.Text = GetIODeviceInfo(AppState.configs.ioDevices[3]);
+                txtIODevice5.Text = GetIODeviceInfo(AppState.configs.ioDevices[4]);
+                txtIODevice6.Text = GetIODeviceInfo(AppState.configs.ioDevices[5]);
+                txtIODevice7.Text = GetIODeviceInfo(AppState.configs.ioDevices[6]);
+                txtIODevice8.Text = GetIODeviceInfo(AppState.configs.ioDevices[7]);
+                txtIODevice9.Text = GetIODeviceInfo(AppState.configs.ioDevices[8]);
+                txtIODevice10.Text = GetIODeviceInfo(AppState.configs.ioDevices[9]);
             }
             catch (Exception ex)
             {
@@ -515,27 +515,27 @@ namespace STM_AnNinh.Forms.CauHinh
             // phải ngắt trước khi đổi Enable: StopCamera dựa vào Enable để biết camera nào đang chạy
             DungCameraTruocKhiSua();
 
-            DungChung.configs.ioDevices[0].Enable = chkIODevice1.Checked;
-            DungChung.configs.ioDevices[1].Enable = chkIODevice2.Checked;
-            DungChung.configs.ioDevices[2].Enable = chkIODevice3.Checked;
-            DungChung.configs.ioDevices[3].Enable = chkIODevice4.Checked;
-            DungChung.configs.ioDevices[4].Enable = chkIODevice5.Checked;
-            DungChung.configs.ioDevices[5].Enable = chkIODevice6.Checked;
-            DungChung.configs.ioDevices[6].Enable = chkIODevice7.Checked;
-            DungChung.configs.ioDevices[7].Enable = chkIODevice8.Checked;
-            DungChung.configs.ioDevices[8].Enable = chkIODevice9.Checked;
-            DungChung.configs.ioDevices[9].Enable = chkIODevice10.Checked;
+            AppState.configs.ioDevices[0].Enable = chkIODevice1.Checked;
+            AppState.configs.ioDevices[1].Enable = chkIODevice2.Checked;
+            AppState.configs.ioDevices[2].Enable = chkIODevice3.Checked;
+            AppState.configs.ioDevices[3].Enable = chkIODevice4.Checked;
+            AppState.configs.ioDevices[4].Enable = chkIODevice5.Checked;
+            AppState.configs.ioDevices[5].Enable = chkIODevice6.Checked;
+            AppState.configs.ioDevices[6].Enable = chkIODevice7.Checked;
+            AppState.configs.ioDevices[7].Enable = chkIODevice8.Checked;
+            AppState.configs.ioDevices[8].Enable = chkIODevice9.Checked;
+            AppState.configs.ioDevices[9].Enable = chkIODevice10.Checked;
 
             for (int i = 0; i < cameraRows.Count; i++)
-                DungChung.configs.cameras[i].Enable = cameraRows[i].Check.Checked;
+                AppState.configs.cameras[i].Enable = cameraRows[i].Check.Checked;
 
-            DungChung.configs.idMayTinh = (int)numIDMayTinh.Value;
+            AppState.configs.idMayTinh = (int)numIDMayTinh.Value;
 
             // save
-            DungChung.configs.SaveCameraConfigFile();
-            DungChung.configs.SaveAppSettingFile();
+            AppState.configs.SaveCameraConfigFile();
+            AppState.configs.SaveAppSettingFile();
 
-            DungChung.configs.UpdateCapNhapThongTin();
+            AppState.configs.UpdateCapNhapThongTin();
         }
         #endregion
 
@@ -588,62 +588,62 @@ namespace STM_AnNinh.Forms.CauHinh
             try
             {
                 frmIODevice frm = new frmIODevice();
-                frm.IODeviceName = DungChung.configs.ioDevices[index].Name;
-                frm.DeviceID = DungChung.configs.ioDevices[index].DeviceID;
-                frm.IODeviceType = DungChung.configs.ioDevices[index].DeviceType;
-                frm.IODeviceModel = DungChung.configs.ioDevices[index].DeviceModel;
-                frm.CommType = (SilverSea.AccessControl.CommunicationType)DungChung.configs.ioDevices[index].CommType;
-                frm.ComPort = DungChung.configs.ioDevices[index].ComPort;
-                frm.BaudRate = DungChung.configs.ioDevices[index].BaudRate;
-                frm.IONormalState = DungChung.configs.ioDevices[index].NormalState;
-                frm.Description = DungChung.configs.ioDevices[index].Description;
+                frm.IODeviceName = AppState.configs.ioDevices[index].Name;
+                frm.DeviceID = AppState.configs.ioDevices[index].DeviceID;
+                frm.IODeviceType = AppState.configs.ioDevices[index].DeviceType;
+                frm.IODeviceModel = AppState.configs.ioDevices[index].DeviceModel;
+                frm.CommType = (SilverSea.AccessControl.CommunicationType)AppState.configs.ioDevices[index].CommType;
+                frm.ComPort = AppState.configs.ioDevices[index].ComPort;
+                frm.BaudRate = AppState.configs.ioDevices[index].BaudRate;
+                frm.IONormalState = AppState.configs.ioDevices[index].NormalState;
+                frm.Description = AppState.configs.ioDevices[index].Description;
 
                 if (frm.ShowDialog() == DialogResult.OK)
                 {
                     DungCameraTruocKhiSua();
-                    DungChung.configs.ioDevices[index].Name = frm.IODeviceName;
-                    DungChung.configs.ioDevices[index].DeviceID = frm.DeviceID;
-                    DungChung.configs.ioDevices[index].DeviceType = frm.IODeviceType;
-                    DungChung.configs.ioDevices[index].DeviceModel = frm.IODeviceModel;
-                    DungChung.configs.ioDevices[index].CommType = (int)frm.CommType;
-                    DungChung.configs.ioDevices[index].ComPort = frm.ComPort;
-                    DungChung.configs.ioDevices[index].BaudRate = frm.BaudRate;
-                    DungChung.configs.ioDevices[index].NormalState = frm.IONormalState;
-                    DungChung.configs.ioDevices[index].Description = frm.Description;
+                    AppState.configs.ioDevices[index].Name = frm.IODeviceName;
+                    AppState.configs.ioDevices[index].DeviceID = frm.DeviceID;
+                    AppState.configs.ioDevices[index].DeviceType = frm.IODeviceType;
+                    AppState.configs.ioDevices[index].DeviceModel = frm.IODeviceModel;
+                    AppState.configs.ioDevices[index].CommType = (int)frm.CommType;
+                    AppState.configs.ioDevices[index].ComPort = frm.ComPort;
+                    AppState.configs.ioDevices[index].BaudRate = frm.BaudRate;
+                    AppState.configs.ioDevices[index].NormalState = frm.IONormalState;
+                    AppState.configs.ioDevices[index].Description = frm.Description;
 
-                    DungChung.configs.SaveCameraConfigFile();
+                    AppState.configs.SaveCameraConfigFile();
 
                     switch (index)
                     {
                         case 0:
-                            txtIODevice1.Text = GetIODeviceInfo(DungChung.configs.ioDevices[index]);
+                            txtIODevice1.Text = GetIODeviceInfo(AppState.configs.ioDevices[index]);
                             break;
                         case 1:
-                            txtIODevice2.Text = GetIODeviceInfo(DungChung.configs.ioDevices[index]);
+                            txtIODevice2.Text = GetIODeviceInfo(AppState.configs.ioDevices[index]);
                             break;
                         case 2:
-                            txtIODevice3.Text = GetIODeviceInfo(DungChung.configs.ioDevices[index]);
+                            txtIODevice3.Text = GetIODeviceInfo(AppState.configs.ioDevices[index]);
                             break;
                         case 3:
-                            txtIODevice4.Text = GetIODeviceInfo(DungChung.configs.ioDevices[index]);
+                            txtIODevice4.Text = GetIODeviceInfo(AppState.configs.ioDevices[index]);
                             break;
                         case 4:
-                            txtIODevice5.Text = GetIODeviceInfo(DungChung.configs.ioDevices[index]);
+                            txtIODevice5.Text = GetIODeviceInfo(AppState.configs.ioDevices[index]);
                             break;
                         case 5:
-                            txtIODevice6.Text = GetIODeviceInfo(DungChung.configs.ioDevices[index]);
+                            txtIODevice6.Text = GetIODeviceInfo(AppState.configs.ioDevices[index]);
                             break;
                         case 6:
-                            txtIODevice7.Text = GetIODeviceInfo(DungChung.configs.ioDevices[index]);
+                            txtIODevice7.Text = GetIODeviceInfo(AppState.configs.ioDevices[index]);
                             break;
                         case 7:
-                            txtIODevice8.Text = GetIODeviceInfo(DungChung.configs.ioDevices[index]);
+                            txtIODevice8.Text = GetIODeviceInfo(AppState.configs.ioDevices[index]);
                             break;
                         case 8:
-                            txtIODevice9.Text = GetIODeviceInfo(DungChung.configs.ioDevices[index]);
+                            txtIODevice9.Text = GetIODeviceInfo(AppState.configs.ioDevices[index]);
                             break;
                         case 9:
-                            txtIODevice10.Text = GetIODeviceInfo(DungChung.configs.ioDevices[index]);
+                            txtIODevice10.Text = GetIODeviceInfo(AppState.configs.ioDevices[index]);
                             break;
                     }
                 }
@@ -700,36 +700,36 @@ namespace STM_AnNinh.Forms.CauHinh
             {
                 DungCameraTruocKhiSua();
 
-                if (DungChung.configs.ioDevices[index].DeviceType == 2)
+                if (AppState.configs.ioDevices[index].DeviceType == 2)
                 {
                     int comPortID = 1;
-                    if (int.TryParse(DungChung.configs.ioDevices[index].ComPort.Substring(3), out comPortID))
+                    if (int.TryParse(AppState.configs.ioDevices[index].ComPort.Substring(3), out comPortID))
                     {
                         frmTestAdam40XX frm = new frmTestAdam40XX();
-                        frm.DeviceModel = DungChung.configs.ioDevices[index].DeviceModel;
-                        frm.DeviceID = DungChung.configs.ioDevices[index].DeviceID;
+                        frm.DeviceModel = AppState.configs.ioDevices[index].DeviceModel;
+                        frm.DeviceID = AppState.configs.ioDevices[index].DeviceID;
                         frm.ComPort = comPortID;
                         frm.ShowDialog();
                     }
                     else
                         MessageBox.Show(StaticPool.language != "en-US" ? "Vui lòng chọn cổng COM!" : "Please select COM PORT!", StaticPool.Information);
                 }
-                else if (DungChung.configs.ioDevices[index].DeviceType == 0)
+                else if (AppState.configs.ioDevices[index].DeviceType == 0)
                 {
-                    if (DungChung.configs.ioDevices[index].DeviceModel == "Adam6024")
+                    if (AppState.configs.ioDevices[index].DeviceModel == "Adam6024")
                     {
                         frmTestAdam6024 frm = new frmTestAdam6024();
-                        frm.IPAddress = DungChung.configs.ioDevices[index].ComPort;
-                        frm.Port = DungChung.configs.ioDevices[index].BaudRate;
-                        frm.DeviceModel = DungChung.configs.ioDevices[index].DeviceModel;
+                        frm.IPAddress = AppState.configs.ioDevices[index].ComPort;
+                        frm.Port = AppState.configs.ioDevices[index].BaudRate;
+                        frm.DeviceModel = AppState.configs.ioDevices[index].DeviceModel;
                         frm.ShowDialog();
                     }
                     else
                     {
                         frmTestAdam60xx frm = new frmTestAdam60xx();
-                        frm.IPAddress = DungChung.configs.ioDevices[index].ComPort;
-                        frm.Port = DungChung.configs.ioDevices[index].BaudRate;
-                        frm.DeviceModel = DungChung.configs.ioDevices[index].DeviceModel;
+                        frm.IPAddress = AppState.configs.ioDevices[index].ComPort;
+                        frm.Port = AppState.configs.ioDevices[index].BaudRate;
+                        frm.DeviceModel = AppState.configs.ioDevices[index].DeviceModel;
                         frm.ShowDialog();
                     }
                 }

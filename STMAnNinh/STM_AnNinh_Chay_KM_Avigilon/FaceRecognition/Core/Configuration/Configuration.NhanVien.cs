@@ -143,7 +143,7 @@ namespace STM_AnNinh.Core
                     nhanViens.Add(nhanVien);      
 
                     string mota = "Thêm mới thông tin nhân viên, họ tên " + nhanVien.HoTen + ", điện thoại: " + nhanVien.DienThoai + ", phòng ban: " + nhanVien.PhongBan;
-                    DungChung.configs.GhiLog(mota);
+                    AppState.configs.GhiLog(mota);
 
                     //luu vao ElasticSearch
                     if (nhanVien.ThongTinKhuonMat != null && nhanVien.ThongTinKhuonMat.Count > 0)
@@ -307,7 +307,7 @@ namespace STM_AnNinh.Core
                 {
                     //Log
                     string mota = "Sửa thông tin nhóm, họ tên " + nhanVien_Moi.HoTen;
-                    DungChung.configs.GhiLog(mota);
+                    AppState.configs.GhiLog(mota);
                     return true;
                 }
 
@@ -330,7 +330,7 @@ namespace STM_AnNinh.Core
                 {
                     //Log
                     string mota = "Sửa thông tin nhân viên, họ tên " + nhanVien_Moi.HoTen;
-                    DungChung.configs.GhiLog(mota);
+                    AppState.configs.GhiLog(mota);
                     //luu vao ElasticSearch
                     if (nhanVien_Moi.ThongTinKhuonMat != null && nhanVien_Moi.ThongTinKhuonMat.Count > 0)
                     {
@@ -367,7 +367,7 @@ namespace STM_AnNinh.Core
                 nhanViens.Remove(nhanVien);
 
                 string mota = "Xoá thông tin nhân viên, họ tên " + nhanVien.HoTen;
-                DungChung.configs.GhiLog(mota);
+                AppState.configs.GhiLog(mota);
 
                 XoaFaceDangKyElastic(nhanVien.ID.ToString());
 

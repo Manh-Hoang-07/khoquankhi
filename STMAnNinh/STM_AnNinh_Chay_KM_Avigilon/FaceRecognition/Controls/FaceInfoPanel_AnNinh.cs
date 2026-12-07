@@ -69,7 +69,7 @@ namespace STM_AnNinh.Controls
             set
             {
                 if (value)
-                    DungChung.configs.SetControlPropertyValue(picGiaMao, "Image", Properties.Resources.giamao);
+                    AppState.configs.SetControlPropertyValue(picGiaMao, "Image", Properties.Resources.giamao);
             }
         }
         public bool HienLuaChon
@@ -95,7 +95,7 @@ namespace STM_AnNinh.Controls
         {
             set
             {
-                DungChung.configs.SetControlPropertyValue(labelThongTin, "Text", value);
+                AppState.configs.SetControlPropertyValue(labelThongTin, "Text", value);
             }
         }
         public string fileAnh = "";
@@ -145,7 +145,7 @@ namespace STM_AnNinh.Controls
         public void StopFlash()
         {
             if (isDoiChieuOK)
-                DungChung.configs.SetControlPropertyValue(labelThongTin, "BackColor", Color.Red);
+                AppState.configs.SetControlPropertyValue(labelThongTin, "BackColor", Color.Red);
         }
 
         private int count = 0;

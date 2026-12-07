@@ -42,13 +42,13 @@ namespace STM_AnNinh.Forms.Main
         {
             try
             {
-                if (DungChung.configs.ioDevices[index].Enable)
+                if (AppState.configs.ioDevices[index].Enable)
                 {
-                    DungChung.configs.ioDevices[index].NewStateEvent += ioDevice_NewStateEvent;
-                    DungChung.configs.ioDevices[index].Start();
+                    AppState.configs.ioDevices[index].NewStateEvent += ioDevice_NewStateEvent;
+                    AppState.configs.ioDevices[index].Start();
 
-                    DungChung.configs.ioDevices[index].SetOutputState(0, 0);
-                    DungChung.configs.ioDevices[index].SetOutputState(1, 0);
+                    AppState.configs.ioDevices[index].SetOutputState(0, 0);
+                    AppState.configs.ioDevices[index].SetOutputState(1, 0);
                 }
             }
             catch (Exception ex)
@@ -88,11 +88,11 @@ namespace STM_AnNinh.Forms.Main
         {
             try
             {
-                if (DungChung.configs.isKhoaAdamKhiKhongCoSuKien)
+                if (AppState.configs.isKhoaAdamKhiKhongCoSuKien)
                 {
                     for (int i = 0; i < 10; i++)
                     {
-                        if (DungChung.configs.ioDevices[i].Enable)
+                        if (AppState.configs.ioDevices[i].Enable)
                         {
                         }
                     }
@@ -109,12 +109,12 @@ namespace STM_AnNinh.Forms.Main
         {
             try
             {
-                DungChung.configs.ioDevices[index].SetOutputState(0, 0);
-                DungChung.configs.ioDevices[index].SetOutputState(1, 0);
+                AppState.configs.ioDevices[index].SetOutputState(0, 0);
+                AppState.configs.ioDevices[index].SetOutputState(1, 0);
 
-                DungChung.configs.ioDevices[index].SignalToStop();
-                DungChung.configs.ioDevices[index].NewStateEvent -= ioDevice_NewStateEvent;
-                DungChung.configs.ioDevices[index].Stop();
+                AppState.configs.ioDevices[index].SignalToStop();
+                AppState.configs.ioDevices[index].NewStateEvent -= ioDevice_NewStateEvent;
+                AppState.configs.ioDevices[index].Stop();
             }
             catch (Exception ex)
             {

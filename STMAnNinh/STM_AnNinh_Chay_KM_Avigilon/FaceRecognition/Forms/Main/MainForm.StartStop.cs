@@ -54,7 +54,7 @@ namespace STM_AnNinh.Forms.Main
                 int index = 0;
                 for (int i = 0; i < 10; i++)
                 {
-                    if (DungChung.configs.cameras[i].Enable && index < maxCamera)
+                    if (AppState.configs.cameras[i].Enable && index < maxCamera)
                     {
                         ChayCameraTaiKhung(i, index, KhungCamera()[index]);
                         index++;
@@ -146,7 +146,7 @@ namespace STM_AnNinh.Forms.Main
             ucCameras[i].NhanDangNgaCompleteEvent += MainForm_NhanDangNgaCompleteEvent;
             ucCameras[i].NhanDangRoiDiCompleteEvent += MainForm_NhanDangRoiDiCompleteEvent;
             ucCameras[i].indexCamera = i;
-            ucCameras[i].CurrentCamera = DungChung.configs.cameras[i];
+            ucCameras[i].CurrentCamera = AppState.configs.cameras[i];
             ucCameras[i].Start();
             ucCameras[i].StartAnalyze();
         }
@@ -219,7 +219,7 @@ namespace STM_AnNinh.Forms.Main
 
                 for (int i = 0; i < 10; i++)
                 {
-                    if (DungChung.configs.cameras[i].Enable && index < maxCamera)
+                    if (AppState.configs.cameras[i].Enable && index < maxCamera)
                     {
                         HuySuKienCamera(ucCameras[i]);
                         ucCameras[i].StopAnalyze();
@@ -231,7 +231,7 @@ namespace STM_AnNinh.Forms.Main
 
                 for (int i = 0; i < 10; i++)
                 {
-                    if (DungChung.configs.cameras[i].Enable && index < maxCamera)
+                    if (AppState.configs.cameras[i].Enable && index < maxCamera)
                     {
                         var dongHo = System.Diagnostics.Stopwatch.StartNew();
                         ucCameras[i].SignalToStop();
@@ -241,7 +241,7 @@ namespace STM_AnNinh.Forms.Main
 
                 for (int i = 0; i < 10; i++)
                 {
-                    if (DungChung.configs.cameras[i].Enable && index < maxCamera)
+                    if (AppState.configs.cameras[i].Enable && index < maxCamera)
                     {
                         var dongHo = System.Diagnostics.Stopwatch.StartNew();
                         ucCameras[i].Stop();
@@ -251,7 +251,7 @@ namespace STM_AnNinh.Forms.Main
 
                 for (int i = 0; i < 10; i++)
                 {
-                    if (DungChung.configs.cameras[i].Enable && index < maxCamera)
+                    if (AppState.configs.cameras[i].Enable && index < maxCamera)
                     {
                         if (index == 0)
                             panelCam1.Controls.Clear();
@@ -289,13 +289,13 @@ namespace STM_AnNinh.Forms.Main
         {
             try
             {
-                DungChung.configs.DeleteSnapshotTempFiles();
+                AppState.configs.DeleteSnapshotTempFiles();
 
-                if (DungChung.configs.thongTinMQTTServer.isSuDungMQTT)
+                if (AppState.configs.thongTinMQTTServer.isSuDungMQTT)
                 {
                     // mqtt pulisher
-                    mqtt_publisher.ServerIP = DungChung.configs.thongTinMQTTServer.serverIP;
-                    mqtt_publisher.serverPort = DungChung.configs.thongTinMQTTServer.serverPort;
+                    mqtt_publisher.ServerIP = AppState.configs.thongTinMQTTServer.serverIP;
+                    mqtt_publisher.serverPort = AppState.configs.thongTinMQTTServer.serverPort;
                     mqtt_publisher.Start();
                 }
             }
@@ -309,7 +309,7 @@ namespace STM_AnNinh.Forms.Main
         {
             try
             {
-                if (DungChung.configs.thongTinMQTTServer.isSuDungMQTT)
+                if (AppState.configs.thongTinMQTTServer.isSuDungMQTT)
                 {
                     // mqtt pulisher
                     mqtt_publisher.Stop();

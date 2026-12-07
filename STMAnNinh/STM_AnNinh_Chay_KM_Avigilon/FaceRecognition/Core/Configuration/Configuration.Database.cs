@@ -35,7 +35,7 @@ namespace STM_AnNinh.Core
         /// <summary>Ghi nhật ký thao tác của người dùng hiện tại vào tbl_logs (dùng tham số, an toàn với dấu ').</summary>
         public bool GhiLog(string mota)
         {
-            User u = DungChung.configs.currentUser;
+            User u = AppState.configs.currentUser;
             return Try(() => Repo.Logs.Write(thisComputerIP, GetDateTimeFromServer(), u != null ? u.Login : "", u != null ? u.Name : "", mota));
         }
 

@@ -101,7 +101,7 @@ namespace STM_AnNinh.Forms.DuLieu
                 //lay du lieu ảnh hiện tại
                 DataTable table = new DataTable();
                 if (loaiBaoCao <= 11)
-                    table = DungChung.configs.Try(() => DungChung.configs.Repo.Events.GetTableById(tblTenBang, IDEvent), (DataTable)null);
+                    table = AppState.configs.Try(() => AppState.configs.Repo.Events.GetTableById(tblTenBang, IDEvent), (DataTable)null);
 
                 if (table != null)
                 {
@@ -155,14 +155,14 @@ namespace STM_AnNinh.Forms.DuLieu
                             fileAnhGoc = imageFile;
                             ipMayXuLy = dtr["processing_ip"].ToString();
                             recodingPath = imageFile + ".mp4";
-                            DungChung.configs.hienAnh(imageFile, picAnhDoiTuong, ipMayXuLy);
+                            AppState.configs.hienAnh(imageFile, picAnhDoiTuong, ipMayXuLy);
 
                             if (loaiBaoCao == 7 || loaiBaoCao == 1)
                             {
                                 picMatDoiTuong0.Image = null;
                             }
                             else
-                                await DungChung.configs.hienAnh(imageFile + ".jpg", picMatDoiTuong0, ipMayXuLy);
+                                await AppState.configs.hienAnh(imageFile + ".jpg", picMatDoiTuong0, ipMayXuLy);
                         }
                         catch (Exception ex)
                         {
@@ -172,7 +172,7 @@ namespace STM_AnNinh.Forms.DuLieu
 
                 if (picAnhDoiTuong.Image != null)
                 {
-                    DungChung.configs.SaveImage((Bitmap)picAnhDoiTuong.Image, Application.StartupPath + "/XemAnh/XemAnh.jpg");
+                    AppState.configs.SaveImage((Bitmap)picAnhDoiTuong.Image, Application.StartupPath + "/XemAnh/XemAnh.jpg");
                 }
             }
             catch (Exception ex)
@@ -201,7 +201,7 @@ namespace STM_AnNinh.Forms.DuLieu
                 {
                     // create video source
                     string copyAdrress = saveFileDialog1.FileName;
-                    DungChung.configs.SaveImage(bmp, copyAdrress);
+                    AppState.configs.SaveImage(bmp, copyAdrress);
                 }
             }
             catch (Exception ex)
@@ -224,7 +224,7 @@ namespace STM_AnNinh.Forms.DuLieu
         {
             try
             {
-                if (DungChung.configs.currentUser.Has("event_report.update"))
+                if (AppState.configs.currentUser.Has("event_report.update"))
                 {
                     frmXacNhanXuLyCanhBao frm = new frmXacNhanXuLyCanhBao();
                     if (frm.ShowDialog() == DialogResult.OK)
@@ -232,58 +232,58 @@ namespace STM_AnNinh.Forms.DuLieu
                         Int64 idFaceEvent = IDEvent;
                         string bangEvent = tblTenBang;
                         string lido = StaticPool.language != "en-US" ? "Bỏ qua" : "Skip";
-                        string reviewer = DungChung.configs.currentUser.Name;
+                        string reviewer = AppState.configs.currentUser.Name;
                         bool isSkip = frm.LyDo == lido;
                         string reviewNote = frm.LyDo;
-                        DungChung.configs.Try(() => { DungChung.configs.Repo.Events.SetReview(bangEvent, idFaceEvent, isSkip ? 2 : 1, reviewer, isSkip ? null : reviewNote); return true; });
+                        AppState.configs.Try(() => { AppState.configs.Repo.Events.SetReview(bangEvent, idFaceEvent, isSkip ? 2 : 1, reviewer, isSkip ? null : reviewNote); return true; });
 
-                        DungChung.configs.thongTinObjectKhongHienThi.idEvent = IDEvent;
-                        DungChung.configs.thongTinObjectKhongHienThi.bangEvent = bangEvent;
-                        DungChung.configs.thongTinObjectKhongHienThi.canhbaoKMBSAN = 3;
+                        AppState.configs.thongTinObjectKhongHienThi.idEvent = IDEvent;
+                        AppState.configs.thongTinObjectKhongHienThi.bangEvent = bangEvent;
+                        AppState.configs.thongTinObjectKhongHienThi.canhbaoKMBSAN = 3;
                         if (loaiBaoCao == 1)
                         {
                             lblTieuDe.Text = StaticPool.language != "en-US" ? "BIỂN SỐ" : "License plate number";
-                            DungChung.configs.thongTinObjectKhongHienThi.loaiCanhBaoChiTiet = "BienSo";
+                            AppState.configs.thongTinObjectKhongHienThi.loaiCanhBaoChiTiet = "BienSo";
                         }
                         else if (loaiBaoCao == 2)
                         {
-                            DungChung.configs.thongTinObjectKhongHienThi.loaiCanhBaoChiTiet = "DanhNhau";
+                            AppState.configs.thongTinObjectKhongHienThi.loaiCanhBaoChiTiet = "DanhNhau";
                         }
                         else if (loaiBaoCao == 3)
                         {
-                            DungChung.configs.thongTinObjectKhongHienThi.loaiCanhBaoChiTiet = "VungCam";
+                            AppState.configs.thongTinObjectKhongHienThi.loaiCanhBaoChiTiet = "VungCam";
                         }
                         else if (loaiBaoCao == 4)
                         {
-                            DungChung.configs.thongTinObjectKhongHienThi.loaiCanhBaoChiTiet = "DamDong";
+                            AppState.configs.thongTinObjectKhongHienThi.loaiCanhBaoChiTiet = "DamDong";
                         }
                         else if (loaiBaoCao == 5)
                         {
-                            DungChung.configs.thongTinObjectKhongHienThi.loaiCanhBaoChiTiet = "VuKhi";
+                            AppState.configs.thongTinObjectKhongHienThi.loaiCanhBaoChiTiet = "VuKhi";
                         }
                         else if (loaiBaoCao == 6)
                         {
-                            DungChung.configs.thongTinObjectKhongHienThi.loaiCanhBaoChiTiet = "Nga";
+                            AppState.configs.thongTinObjectKhongHienThi.loaiCanhBaoChiTiet = "Nga";
                         }
                         else if (loaiBaoCao == 7)
                         {
-                            DungChung.configs.thongTinObjectKhongHienThi.loaiCanhBaoChiTiet = "KhoiChay";
+                            AppState.configs.thongTinObjectKhongHienThi.loaiCanhBaoChiTiet = "KhoiChay";
                         }
                         else if (loaiBaoCao == 8)
                         {
-                            DungChung.configs.thongTinObjectKhongHienThi.loaiCanhBaoChiTiet = "CamChe";
+                            AppState.configs.thongTinObjectKhongHienThi.loaiCanhBaoChiTiet = "CamChe";
                         }
                         else if (loaiBaoCao == 9)
                         {
-                            DungChung.configs.thongTinObjectKhongHienThi.loaiCanhBaoChiTiet = "TaiNan";
+                            AppState.configs.thongTinObjectKhongHienThi.loaiCanhBaoChiTiet = "TaiNan";
                         }
                         else if (loaiBaoCao == 10)
                         {
-                            DungChung.configs.thongTinObjectKhongHienThi.loaiCanhBaoChiTiet = "KhongBienSo";
+                            AppState.configs.thongTinObjectKhongHienThi.loaiCanhBaoChiTiet = "KhongBienSo";
                         }
                         else if (loaiBaoCao == 11)
                         {
-                            DungChung.configs.thongTinObjectKhongHienThi.loaiCanhBaoChiTiet = "QuaKho";
+                            AppState.configs.thongTinObjectKhongHienThi.loaiCanhBaoChiTiet = "QuaKho";
                         }
                     }
                 }

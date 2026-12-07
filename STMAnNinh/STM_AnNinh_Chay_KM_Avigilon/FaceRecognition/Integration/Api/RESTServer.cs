@@ -515,7 +515,7 @@ namespace STM_AnNinh.Integration.Api
                             commandUpdate = commandUpdate.Replace("andPlateNumber", "and plate_number");
                         if (commandUpdate.Contains("  and"))
                             commandUpdate = commandUpdate.Replace("  and", " and");
-                        DungChung.configs.Try(() => { DungChung.configs.Repo.Raw.Execute(commandUpdate); return true; });
+                        AppState.configs.Try(() => { AppState.configs.Repo.Raw.Execute(commandUpdate); return true; });
                     }
                 }               
             }
@@ -894,7 +894,7 @@ namespace STM_AnNinh.Integration.Api
 
                     string commandSQL = CryptorEngine.Decrypt(request.commandMaHoa, true).Replace("tblEvent", request.tenBangTrungTam);
                     //luu vao sql
-                    DungChung.configs.Try(() => { DungChung.configs.Repo.Raw.Execute(commandSQL); return true; });
+                    AppState.configs.Try(() => { AppState.configs.Repo.Raw.Execute(commandSQL); return true; });
                 }
             }
             catch (Exception ex)
@@ -911,7 +911,7 @@ namespace STM_AnNinh.Integration.Api
                 string traloi = "";
                 if (!string.IsNullOrEmpty(context.Request.Payload))
                 {
-                    DateTime? updatedAt = DungChung.configs.Try(() => DungChung.configs.Repo.Options.GetUpdatedAt(), (DateTime?)null);
+                    DateTime? updatedAt = AppState.configs.Try(() => AppState.configs.Repo.Options.GetUpdatedAt(), (DateTime?)null);
                     if (updatedAt != null)
                     {
                         traloi = updatedAt.Value.ToString("dd/MM/yyyy HH:mm:ss");

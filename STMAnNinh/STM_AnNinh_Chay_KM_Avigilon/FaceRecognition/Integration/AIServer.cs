@@ -92,7 +92,7 @@ namespace STM_AnNinh.Integration
             }
             catch (Exception objException)
             {
-                DungChung.configs.LogError(objException);
+                AppState.configs.LogError(objException);
             }
         }
 
@@ -119,7 +119,7 @@ namespace STM_AnNinh.Integration
             }
             catch (Exception objException)
             {
-                DungChung.configs.LogError(objException);
+                AppState.configs.LogError(objException);
             }
 
             // kill process
@@ -155,7 +155,7 @@ namespace STM_AnNinh.Integration
                 }
                 catch (Exception ex)
                 {
-                    DungChung.configs.LogError(ex);
+                    AppState.configs.LogError(ex);
                 }
 
                 return ret;
@@ -186,7 +186,7 @@ namespace STM_AnNinh.Integration
             }
             catch (Exception ex)
             {
-                DungChung.configs.LogError(ex);
+                AppState.configs.LogError(ex);
             }
         }
         #endregion

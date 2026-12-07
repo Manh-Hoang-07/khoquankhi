@@ -65,9 +65,9 @@ namespace STM_AnNinh.Cameras
                     }
 
                     #region send request to ANPR server
-                    string diaChiAPI = "http://" + DungChung.configs.apiBienSoIP + ":" + DungChung.configs.apiBienSoPort.ToString();
+                    string diaChiAPI = "http://" + AppState.configs.apiBienSoIP + ":" + AppState.configs.apiBienSoPort.ToString();
                     if (hieuUngAIs.isChayAiBS2)
-                        diaChiAPI = "http://" + DungChung.configs.apiBienSoIP + ":" + (DungChung.configs.apiBienSoPort + 1).ToString();
+                        diaChiAPI = "http://" + AppState.configs.apiBienSoIP + ":" + (AppState.configs.apiBienSoPort + 1).ToString();
 
                     var client = new RestSharp.RestClient(diaChiAPI);
                     client.Timeout = 60000;
@@ -90,7 +90,7 @@ namespace STM_AnNinh.Cameras
                     ttRequet.plate_h_min = currentCamera.MinPlateHeight;
                     ttRequet.plate_h_max = currentCamera.MaxPlateHeight;
                     ttRequet.modexuly = 0;//AI_BienSo_Chien 0 - bienso + phanloai, 1 - Bien so only, 2 - OCR only, 3 - bienso + phanloai + mauxe, 4 - mauxe only (mau xe co dau xe, duoi xe)
-                    ttRequet.key = DungChung.configs.apiBienSoKey;
+                    ttRequet.key = AppState.configs.apiBienSoKey;
 
                     request.AddJsonBody(ttRequet);
 
@@ -114,7 +114,7 @@ namespace STM_AnNinh.Cameras
 
                                 foreach (KeyValuePair<string, DateTime> bsOKGanNhat in DanhSachBienSoOkGanNhat)
                                 {
-                                    if (bsOKGanNhat.Value.AddSeconds(DungChung.configs.tgGomNhom) <= DateTime.Now)
+                                    if (bsOKGanNhat.Value.AddSeconds(AppState.configs.tgGomNhom) <= DateTime.Now)
                                     {
                                         listKeyBSLoaiBos.Add(bsOKGanNhat.Key);
                                     }
@@ -203,7 +203,7 @@ namespace STM_AnNinh.Cameras
                                     LogInfo_Debug("CAM: " + currentCamera.ID + "-" + currentCamera.Name + " NDBS bỏ qua, ảnh gốc đã bị xóa trước khi xử lý kết quả: " + pathAnhGoc);
                                     return;
                                 }
-                                Bitmap bmpAnhGoc = DungChung.configs.NapAnhBanSao(pathAnhGoc);
+                                Bitmap bmpAnhGoc = AppState.configs.NapAnhBanSao(pathAnhGoc);
                                 int max_width = bmpAnhGoc.Width;
                                 int max_height = bmpAnhGoc.Height;
 
@@ -380,10 +380,10 @@ namespace STM_AnNinh.Cameras
             {
                 if (rectBienSo != null && rectBienSo != Rectangle.Empty)
                 {
-                    Bitmap bmpBienSo = DungChung.configs.CropImage(bmpAnhGoc, rectBienSo);
+                    Bitmap bmpBienSo = AppState.configs.CropImage(bmpAnhGoc, rectBienSo);
                     if (bmpBienSo != null)
                     {
-                        DungChung.configs.SaveImage(bmpBienSo, pathAnhCropBienSo);
+                        AppState.configs.SaveImage(bmpBienSo, pathAnhCropBienSo);
                         // CropImage gặp lỗi thì trả lại chính ảnh gốc, ảnh đó còn dùng tiếp
                         if (bmpBienSo != bmpAnhGoc)
                             bmpBienSo.Dispose();
@@ -525,7 +525,7 @@ namespace STM_AnNinh.Cameras
                             g.Dispose();
                         }
 
-                        DungChung.configs.SaveImage(_bmp, pathAnhVeHinh);
+                        AppState.configs.SaveImage(_bmp, pathAnhVeHinh);
                         _bmp.Dispose();
                     }
                 }

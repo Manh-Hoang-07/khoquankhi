@@ -55,7 +55,9 @@ Ngoại lệ có chủ đích:
 
 ## 3. Đặt tên
 
-- Thư mục cấp 1: tiếng Anh, theo vai trò. Thư mục con và tên file nghiệp vụ: tiếng Việt không dấu (`BienSo`, `KhuonMat`, `NhanVien`).
+- Thư mục cấp 1: tiếng Anh, theo vai trò.
+- **Phần mới (thư mục, file, class, hàm, biến): đặt tên tiếng Anh** (ví dụ `AppState`, không dùng `DungChung`).
+- Tên tiếng Việt không dấu đang có (`BienSo`, `KhuonMat`, `NhanVien`, `Forms/CauHinh`...) giữ nguyên, không đổi hàng loạt; chỉ đổi khi viết lại phần đó.
 - Tiền tố loại: `frm` = Form, `uc` / `panel` = UserControl. Collection đặt `XxxCollection`.
 - Class lớn chia bằng partial: `Lop.ChucNang.cs` (ví dụ `ucCamera.BienSo.cs`, `Configuration.Rbac.cs`), cùng thư mục với file chính. Trong csproj khai báo `<DependentUpon>` để chúng lồng dưới file chính.
 - Một file nên dưới khoảng 500-700 dòng; quá thì tách theo chức năng, không theo số dòng.
@@ -80,7 +82,7 @@ csproj kiểu cũ (không tự quét file): thêm file mới phải thêm `<Comp
 
 Mong muốn: `Forms → Cameras / Controls / Integration → Core → Data → Models`. Tầng dưới không được `using` tầng trên.
 
-Kho cấu hình và bộ dọn thư mục dùng chung nằm ở `Core/DungChung.cs` (`DungChung.configs`, `DungChung.recycleController`), không nằm trong `MainForm`. Vì vậy `Data`, `Models`, `Integration` không còn `using` lên `Forms`.
+Kho cấu hình và bộ dọn thư mục dùng chung nằm ở `Core/AppState.cs` (`AppState.configs`, `AppState.recycleController`), không nằm trong `MainForm`. Vì vậy `Data`, `Models`, `Integration` không còn `using` lên `Forms`.
 
 Còn lại 9 file (1 ở Cameras, 7 ở Controls, 1 ở Core) mở thẳng một cửa sổ nên cần `using` lên `Forms` (chủ ý, không phải lỗi thiết kế): `ucCamera.cs` mở `frmImageSetting`, 7 panel trong `Controls/` mở hộp thoại `ThongTin*` (`Forms.DuLieu`), `Configuration.cs` hiện `frmMessage`. Muốn bỏ hẳn thì để các lớp này phát sự kiện, `Forms` đăng ký mở cửa sổ.
 

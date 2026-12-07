@@ -31,12 +31,12 @@ namespace STM_AnNinh.Controls
             {
                 objectKM = value;
 
-                DungChung.configs.SetControlPropertyValue(lblDatetime, "Text",  objectKM.EventDateTime.ToString("HH:mm:ss dd/MM/yyyy"));
+                AppState.configs.SetControlPropertyValue(lblDatetime, "Text",  objectKM.EventDateTime.ToString("HH:mm:ss dd/MM/yyyy"));
 
                 #region setAnh
                 if (File.Exists(value.PathImageAIObj))
                 {
-                    DungChung.configs.LoadAnh(value.PathImageAIObj, picAnhHienTai);
+                    AppState.configs.LoadAnh(value.PathImageAIObj, picAnhHienTai);
                 }
                 #endregion
             }
@@ -46,7 +46,7 @@ namespace STM_AnNinh.Controls
         {
             if (picAnhHienTai.Image != null)
             {
-                DungChung.configs.isKichHienThongTinBS = true;
+                AppState.configs.isKichHienThongTinBS = true;
                 if (objectKM.IsDoiChieuOK)
                 {
                     ThongTinKhuonMatGiong frm = new ThongTinKhuonMatGiong();

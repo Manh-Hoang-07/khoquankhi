@@ -70,23 +70,23 @@ namespace STM_AnNinh.Forms.CauHinh
 
                     //// start camera
 
-                    if (DungChung.configs.dsNhom.Count > 0)
+                    if (AppState.configs.dsNhom.Count > 0)
                     {
-                        for (int i = 0; i < DungChung.configs.dsNhom.Count; i++)
+                        for (int i = 0; i < AppState.configs.dsNhom.Count; i++)
                         {
-                            if (DungChung.configs.dsNhom[i] != "")
-                                cbxNhom.Items.Add(DungChung.configs.dsNhom[i]);
+                            if (AppState.configs.dsNhom[i] != "")
+                                cbxNhom.Items.Add(AppState.configs.dsNhom[i]);
                         }
                     }
                     cbxNhom.SelectedIndex = 0;
 
                     cbxDiaDiem.Items.Add(StaticPool.language != "en-US" ? "Chưa xác định" : "Unknown");
-                    if (DungChung.configs.diemGSs.Count > 0)
+                    if (AppState.configs.diemGSs.Count > 0)
                     {
-                        for (int i = 0; i < DungChung.configs.diemGSs.Count; i++)
+                        for (int i = 0; i < AppState.configs.diemGSs.Count; i++)
                         {
-                            if (DungChung.configs.diemGSs[i].TenDiemGS != "")
-                                cbxDiaDiem.Items.Add(DungChung.configs.diemGSs[i].TenDiemGS);
+                            if (AppState.configs.diemGSs[i].TenDiemGS != "")
+                                cbxDiaDiem.Items.Add(AppState.configs.diemGSs[i].TenDiemGS);
                         }
                     }
                     cbxDiaDiem.SelectedIndex = 0;
@@ -98,7 +98,7 @@ namespace STM_AnNinh.Forms.CauHinh
 
                     txtViTriCamera.Text = cbxDiaDiem.Text;
 
-                    diemGS_current = DungChung.configs.diemGSs.GetDiemGiamSatByTenDiemGS(currentCamera.LaneLocation);
+                    diemGS_current = AppState.configs.diemGSs.GetDiemGiamSatByTenDiemGS(currentCamera.LaneLocation);
 
                     if (diemGS_current != null)
                     {
@@ -180,7 +180,7 @@ namespace STM_AnNinh.Forms.CauHinh
                             radDiemDoiChieuRieng.Checked = false;
                             panelGioiHan.Enabled = false;
 
-                            StaticPool.SetValue(trackBar1, DungChung.configs.nguongChonTrackbarDoiChieu);
+                            StaticPool.SetValue(trackBar1, AppState.configs.nguongChonTrackbarDoiChieu);
                             lblNguongChinhXac.Text = trackBar1.Value.ToString() + "%";
                         }
                         else
@@ -228,9 +228,9 @@ namespace STM_AnNinh.Forms.CauHinh
                         radDiemDoiChieuRieng.Checked = false;
                         panelGioiHan.Enabled = false;
 
-                        StaticPool.SetValue(trackBar1, DungChung.configs.nguongChonTrackbarDoiChieu);
+                        StaticPool.SetValue(trackBar1, AppState.configs.nguongChonTrackbarDoiChieu);
                         lblNguongChinhXac.Text = trackBar1.Value.ToString() + "%";
-                        double tempNguongChinhXac = (trackBar1.Value * DungChung.configs.ptdt_a + DungChung.configs.ptdt_b) * 0.01;
+                        double tempNguongChinhXac = (trackBar1.Value * AppState.configs.ptdt_a + AppState.configs.ptdt_b) * 0.01;
                         lblScoreQuydoi.Text = StaticPool.language != "en-US" ? "[Score quy đổi: " : "[Score: "+ tempNguongChinhXac.ToString() + "] ";
                     }
 
@@ -526,8 +526,8 @@ namespace STM_AnNinh.Forms.CauHinh
                     currentCamera.RecognitionRegionColor = Color.Orange;
                     currentCamera.MotionPolygonColor = Color.Orange;        // sử dụng cho vùng cấm
 
-                    DungChung.configs.SaveCameraConfigFile();
-                    DungChung.configs.LoadCameraConfigFile();
+                    AppState.configs.SaveCameraConfigFile();
+                    AppState.configs.LoadCameraConfigFile();
 
                     btnSaveImageSetting.Enabled = false;
 
@@ -544,7 +544,7 @@ namespace STM_AnNinh.Forms.CauHinh
         {
             txtViTriCamera.Text = cbxDiaDiem.Text;
 
-            diemGS_current = DungChung.configs.diemGSs.GetDiemGiamSatByTenDiemGS(cbxDiaDiem.Text);
+            diemGS_current = AppState.configs.diemGSs.GetDiemGiamSatByTenDiemGS(cbxDiaDiem.Text);
 
             if (diemGS_current != null)
             {
@@ -595,7 +595,7 @@ namespace STM_AnNinh.Forms.CauHinh
             {
                 Bitmap currentVideoFrame = currentCamera.GetCurrentVideoFrame();
                 if (currentCamera.Description != "" && currentCamera.Description.Contains("http"))
-                    currentVideoFrame = DungChung.configs.DownloadImage(currentCamera.Description, currentCamera.Login, currentCamera.Password);
+                    currentVideoFrame = AppState.configs.DownloadImage(currentCamera.Description, currentCamera.Login, currentCamera.Password);
 
                 if (currentVideoFrame != null)
                 {
@@ -613,7 +613,7 @@ namespace STM_AnNinh.Forms.CauHinh
 
                         currentCamera.LPRRegions = currentCamera.GetLPRRegions(rects);
 
-                        DungChung.configs.SaveCameraConfigFile();
+                        AppState.configs.SaveCameraConfigFile();
                     }
                 }
             }
@@ -666,10 +666,10 @@ namespace STM_AnNinh.Forms.CauHinh
                     {
                         if (currentCamera.CameraType == CameraType.AvigilonH264)
                         {
-                            bmp = DungChung.configs.DownloadImageRotate(currentCamera.Description, currentCamera.Login, currentCamera.Password);
+                            bmp = AppState.configs.DownloadImageRotate(currentCamera.Description, currentCamera.Login, currentCamera.Password);
                         }
                         else
-                            bmp = DungChung.configs.DownloadImage(currentCamera.Description, currentCamera.Login, currentCamera.Password);
+                            bmp = AppState.configs.DownloadImage(currentCamera.Description, currentCamera.Login, currentCamera.Password);
                     }
 
                     sw.Stop();
@@ -739,7 +739,7 @@ namespace STM_AnNinh.Forms.CauHinh
         private void trackBar1_Scroll(object sender, EventArgs e)
         {
             lblNguongChinhXac.Text = trackBar1.Value.ToString() + "%";
-            double tempNguongChinhXac = (trackBar1.Value * DungChung.configs.ptdt_a + DungChung.configs.ptdt_b) * 0.01;
+            double tempNguongChinhXac = (trackBar1.Value * AppState.configs.ptdt_a + AppState.configs.ptdt_b) * 0.01;
             lblScoreQuydoi.Text = "[Score: " + tempNguongChinhXac.ToString() + " ] ";
 
             btnSaveImageSetting.Enabled = true;
@@ -749,7 +749,7 @@ namespace STM_AnNinh.Forms.CauHinh
         {
             StaticPool.SetValue(trackBar1, 55);
             lblNguongChinhXac.Text = trackBar1.Value.ToString() + "%";
-            double tempNguongChinhXac = (trackBar1.Value * DungChung.configs.ptdt_a + DungChung.configs.ptdt_b) * 0.01;
+            double tempNguongChinhXac = (trackBar1.Value * AppState.configs.ptdt_a + AppState.configs.ptdt_b) * 0.01;
             lblScoreQuydoi.Text = "[Score: " + tempNguongChinhXac.ToString() + " ] ";
             btnSaveImageSetting.Enabled = true;
         }
@@ -1009,8 +1009,8 @@ namespace STM_AnNinh.Forms.CauHinh
                         rects = null;
                     currentCamera.MotionRegions = currentCamera.GetMotionRegions(rects);
 
-                    DungChung.configs.SaveCameraConfigFile();
-                    DungChung.configs.LoadCameraConfigFile();
+                    AppState.configs.SaveCameraConfigFile();
+                    AppState.configs.LoadCameraConfigFile();
                 }
             }
         }

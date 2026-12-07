@@ -50,7 +50,7 @@ namespace STM_AnNinh.Cameras
 
                 string fileAnh = anhChupYeuCauNDNga;
 
-                string diaChiAPI = "http://" + DungChung.configs.apiPoseIP + ":" + DungChung.configs.apiPosePort.ToString();
+                string diaChiAPI = "http://" + AppState.configs.apiPoseIP + ":" + AppState.configs.apiPosePort.ToString();
 
                 var client = new RestSharp.RestClient(diaChiAPI);
 
@@ -66,7 +66,7 @@ namespace STM_AnNinh.Cameras
                 ttRequet.fileanhluu = fileAnh;
                 //modexuly : 0 - pose dung cho vung cam, 1 - phat hien nguoi nga/nam (trên ảnh lớn), 2- phát hiện ngã/nằm sử dụng ảnh người only đã crop
                 ttRequet.modexuly = 1;
-                ttRequet.key = DungChung.configs.apiPoseKey;
+                ttRequet.key = AppState.configs.apiPoseKey;
 
                 request.AddJsonBody(ttRequet);
                 var response = client.Execute(request);
@@ -139,7 +139,7 @@ namespace STM_AnNinh.Cameras
 
                 string fileAnh = anhChupYeuCauNDNga;
 
-                string diaChiAPI = "http://" + DungChung.configs.apiHeadIP + ":" + DungChung.configs.apiHeadPort.ToString();
+                string diaChiAPI = "http://" + AppState.configs.apiHeadIP + ":" + AppState.configs.apiHeadPort.ToString();
 
                 var client = new RestSharp.RestClient(diaChiAPI);
 
@@ -159,7 +159,7 @@ namespace STM_AnNinh.Cameras
                 ttRequet.rec_gh_h = recGioiHan.Height;
                 //modexuly : 0-head + nguoi, 1-Head only, 2-Nguoi only, 3-ColorAI only
                 ttRequet.modexuly = 2;
-                ttRequet.key = DungChung.configs.apiHeadKey;
+                ttRequet.key = AppState.configs.apiHeadKey;
 
                 request.AddJsonBody(ttRequet);
                 var response = client.Execute(request);
@@ -174,7 +174,7 @@ namespace STM_AnNinh.Cameras
                         List<VuKhiChayAI> listNguois = traLoiFull_AI_AnNinh.listNguois;
                         if (listNguois != null && listNguois.Count > 0)
                         {
-                            Bitmap anhGoc = DungChung.configs.NapAnhBanSao(fileAnh);
+                            Bitmap anhGoc = AppState.configs.NapAnhBanSao(fileAnh);
                             int countanhluu = 1;
                             //loai bỏ các trường hợp người đứng tỷ lệ height > 2*width
                             for (int j = 0; j < listNguois.Count; j++)
@@ -192,13 +192,13 @@ namespace STM_AnNinh.Cameras
                                     if (rec.X > 0 && rec.Y > 0 && (rec.X + rec.Width < anhGoc.Width) && (rec.Y + rec.Height < anhGoc.Height))
                                     {
                                         //đưa vào nhận dạng ngã
-                                        Bitmap anhNguoiOnly = DungChung.configs.CropImage(anhGoc, rec);
+                                        Bitmap anhNguoiOnly = AppState.configs.CropImage(anhGoc, rec);
 
                                         if (anhNguoiOnly != null)
                                         {
-                                            DungChung.configs.SaveImage(anhNguoiOnly, fileAnh + "_Nga" + countanhluu.ToString() + ".jpg.jpg");
+                                            AppState.configs.SaveImage(anhNguoiOnly, fileAnh + "_Nga" + countanhluu.ToString() + ".jpg.jpg");
                                             //kiem tra nguoi giao nhau
-                                            string diaChiAPI_KT = "http://" + DungChung.configs.apiPoseIP + ":" + DungChung.configs.apiPosePort.ToString();
+                                            string diaChiAPI_KT = "http://" + AppState.configs.apiPoseIP + ":" + AppState.configs.apiPosePort.ToString();
 
                                             var client_KT = new RestSharp.RestClient(diaChiAPI_KT);
 
@@ -215,7 +215,7 @@ namespace STM_AnNinh.Cameras
 
                                             //modexuly : 0 - pose dung cho vung cam, 1 - phat hien nguoi nga/nam (trên ảnh lớn), 2- phát hiện ngã/nằm sử dụng ảnh người only đã crop
                                             ttRequet_KT.modexuly = 2;
-                                            ttRequet_KT.key = DungChung.configs.apiPoseKey;
+                                            ttRequet_KT.key = AppState.configs.apiPoseKey;
 
                                             request_KT.AddJsonBody(ttRequet_KT);
                                             var response_KT = client_KT.Execute(request_KT);
@@ -363,7 +363,7 @@ namespace STM_AnNinh.Cameras
 
                 string fileAnhViPham = fileAnhGoc + "Nga" + countViPham.ToString() + ".jpg";
 
-                Bitmap bmpNew = DungChung.configs.NapAnhBanSao(fileAnhGoc);
+                Bitmap bmpNew = AppState.configs.NapAnhBanSao(fileAnhGoc);
 
                 //luu ảnh
                 using (var canvas = Graphics.FromImage(bmpNew))
@@ -374,7 +374,7 @@ namespace STM_AnNinh.Cameras
                 }
 
                 //save file
-                DungChung.configs.SaveImage(bmpNew, fileAnhViPham);
+                AppState.configs.SaveImage(bmpNew, fileAnhViPham);
 
                 ViPhamAnNinh viPham = new ViPhamAnNinh();
                 viPham.EventDateTime = eventDateTime;
@@ -423,7 +423,7 @@ namespace STM_AnNinh.Cameras
                     { "longitude", hieuUngAIs.kinhDo },
                     { "latitude", hieuUngAIs.viDo },
                 };
-                object ob = DungChung.configs.Try(() => (object)DungChung.configs.Repo.Events.InsertEvent(EventTypes.Fall, cols_commandString), (object)null);
+                object ob = AppState.configs.Try(() => (object)AppState.configs.Repo.Events.InsertEvent(EventTypes.Fall, cols_commandString), (object)null);
 
                 Int64 idEvent = 0;
                 if (ob != null)
@@ -458,10 +458,10 @@ namespace STM_AnNinh.Cameras
                         { "latitude", hieuUngAIs.viDo },
                     };
 
-                    DungChung.configs.Try(() => { DungChung.configs.Repo.Events.InsertTemp(EventTypes.Fall, cols_commandTemp); return true; });
+                    AppState.configs.Try(() => { AppState.configs.Repo.Events.InsertTemp(EventTypes.Fall, cols_commandTemp); return true; });
 
                     //ghi hình
-                    Task.Run(() => DungChung.configs.ghiHinhFileMp4(hieuUngAIs.linkGhiHinh, viPham.FileAnh + ".mp4"));
+                    Task.Run(() => AppState.configs.ghiHinhFileMp4(hieuUngAIs.linkGhiHinh, viPham.FileAnh + ".mp4"));
 
                     if (idEvent > 0 && !isXoaTam)
                     {
@@ -475,7 +475,7 @@ namespace STM_AnNinh.Cameras
                         kqNga.MaSoDiemGS = currentDiemGS.MaSoDiemGS;
                         kqNga.KinhDo = currentDiemGS.KinhDo.ToString();
                         kqNga.ViDo = currentDiemGS.ViDo.ToString();
-                        kqNga.IpMayXuLy = DungChung.configs.ipMayTinh;
+                        kqNga.IpMayXuLy = AppState.configs.ipMayTinh;
                         kqNga.EventDateTime = eventDateTime;
                         kqNga.IsDoiChieuOK = false;
                         kqNga.LoaiBaoCao = "nga";

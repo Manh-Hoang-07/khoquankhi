@@ -465,7 +465,7 @@ namespace STM_AnNinh.Core
                         newRecHeight = bmp.Height - newRecY;
                     #endregion
 
-                    Bitmap bmpNew = DungChung.configs.CropImage(bmp, new Rectangle(newRecX, newRecY, newRecWidth, newRecHeight));
+                    Bitmap bmpNew = AppState.configs.CropImage(bmp, new Rectangle(newRecX, newRecY, newRecWidth, newRecHeight));
                     if (bmpNew != null)
                         listBimaps.Add(bmpNew);
                 }
