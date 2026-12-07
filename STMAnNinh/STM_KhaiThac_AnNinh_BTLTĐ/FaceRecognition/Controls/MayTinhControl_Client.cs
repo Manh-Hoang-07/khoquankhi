@@ -9,7 +9,7 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 using STM_KhaiThac_AnNinh.Core;
-using STM_KhaiThac_AnNinh.Models.DoiTuong;
+using STM_KhaiThac_AnNinh.Models.Domain;
 using STM_KhaiThac_AnNinh.Models.Mqtt;
 
 namespace STM_KhaiThac_AnNinh.Controls

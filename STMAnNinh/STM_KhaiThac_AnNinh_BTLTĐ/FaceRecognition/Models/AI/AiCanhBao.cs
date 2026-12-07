@@ -5,7 +5,7 @@ using System.Drawing;
 using System.Globalization;
 using System.Text;
 using static System.Windows.Forms.VisualStyles.VisualStyleElement.StartPanel;
-using STM_KhaiThac_AnNinh.Models.KetQua;
+using STM_KhaiThac_AnNinh.Models.Results;
 
 namespace STM_KhaiThac_AnNinh.Models.AI
 {

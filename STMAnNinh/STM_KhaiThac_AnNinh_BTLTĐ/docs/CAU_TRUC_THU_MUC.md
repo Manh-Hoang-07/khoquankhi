@@ -39,9 +39,9 @@ FaceRecognition/
 ├─ Models/                đối tượng dữ liệu (không có logic giao diện)
 │  ├─ CauHinhJson.cs      DTO cấu hình, kết quả, lựa chọn (nhiều class nhỏ)
 │  ├─ AI/                 AiKhuonMat, AiCanhBao: dữ liệu nhận/gửi máy chủ AI
-│  ├─ KetQua/             BienSo: bản ghi biển số lưu ElasticSearch
-│  ├─ DoiTuong/           NhanVien, Vehicle, DiemGS, DiemGiamSat, LichMoCua, TuKyThuat (+ Collection)
-│  ├─ NguoiDung/          User, Role (+ Collection)
+│  ├─ Results/            BienSo: bản ghi biển số lưu ElasticSearch
+│  ├─ Domain/             NhanVien, Vehicle, DiemGS, DiemGiamSat, LichMoCua, TuKyThuat (+ Collection)
+│  ├─ Users/              User, Role (+ Collection)
 │  └─ Mqtt/               MqttMessages
 ├─ Integration/
 │  └─ Mqtt/               MqttServer, MqttClient_Subscriber/Publisher: cảnh báo thời gian thực
@@ -49,14 +49,14 @@ FaceRecognition/
 │                         TuKyThuatControl_Client, CustomControl (ButtonZ, MinMaxButton...), PermissionMatrix, hộp thoại SilverSea*
 └─ Forms/                 các cửa sổ, mỗi nhóm một thư mục
    ├─ Main/               MainForm, frmHome và hộp thoại chung (frmMessage, frmQuestion, frmThongBao, frmCheckbox, frmDelayStartLane)
-   ├─ HeThong/            đăng nhập, người dùng, vai trò, đổi mật khẩu, About
-   ├─ CauHinh/            frmOption, frmCauHinhPostgreSQL, frmCauHinhThongBao (email/Zalo), frmEmail, frmIODevice, frmImageSetting
-   ├─ BaoCao/             báo cáo khuôn mặt/biển số/an ninh/đối chiếu/cập nhật/log, giám sát trực tiếp, trạng thái thiết bị
-   ├─ PhanTich/           tổng hợp, bản đồ số, phân tích video, tìm người tiếp xúc
-   ├─ DuLieu/             dữ liệu hệ thống, điểm giám sát, lịch mở cửa, xác nhận cảnh báo, hộp thoại ThongTin*
-   ├─ QuanLyNhanVien/     danh sách/chi tiết người cần chú ý, thêm/chọn ảnh khuôn mặt, kiểm duyệt, import, mở khóa
-   ├─ QuanLyXe/           danh sách/chi tiết xe cần chú ý
-   └─ XemCamera/          xem camera 1/4/9/16
+   ├─ Admin/              đăng nhập, người dùng, vai trò, đổi mật khẩu, About
+   ├─ Setup/              frmOption, frmCauHinhPostgreSQL, frmCauHinhThongBao (email/Zalo), frmEmail, frmIODevice, frmImageSetting
+   ├─ Reports/            báo cáo khuôn mặt/biển số/an ninh/đối chiếu/cập nhật/log, giám sát trực tiếp, trạng thái thiết bị
+   ├─ Analysis/           tổng hợp, bản đồ số, phân tích video, tìm người tiếp xúc
+   ├─ Records/            dữ liệu hệ thống, điểm giám sát, lịch mở cửa, xác nhận cảnh báo, hộp thoại ThongTin*
+   ├─ Employees/          danh sách/chi tiết người cần chú ý, thêm/chọn ảnh khuôn mặt, kiểm duyệt, import, mở khóa
+   ├─ Vehicles/           danh sách/chi tiết xe cần chú ý
+   └─ CameraView/         xem camera 1/4/9/16
 ```
 
 Mỗi form gồm `.cs` + `.Designer.cs` + `.resx` (có thể thêm `.vi.resx`, `.en-US.resx`), cùng thư mục.
@@ -65,8 +65,8 @@ Mỗi form gồm `.cs` + `.Designer.cs` + `.resx` (có thể thêm `.vi.resx`, `
 
 | File nằm ở | Namespace |
 |---|---|
-| `Forms/BaoCao/` | `STM_KhaiThac_AnNinh.Forms.BaoCao` |
-| `Models/DoiTuong/` | `STM_KhaiThac_AnNinh.Models.DoiTuong` |
+| `Forms/Reports/` | `STM_KhaiThac_AnNinh.Forms.Reports` |
+| `Models/Domain/` | `STM_KhaiThac_AnNinh.Models.Domain` |
 | `Data/Repository/` | `STM_KhaiThac_AnNinh.Data.Repository` |
 | `Core/` và `Core/Configuration/` | `STM_KhaiThac_AnNinh.Core` (thư mục `Configuration` không tạo namespace) |
 | `Integration/Mqtt/` | `STM_KhaiThac_AnNinh.Integration.Mqtt` |
@@ -76,18 +76,18 @@ Ngoại lệ có chủ đích:
 - `Data/Pg/` giữ namespace `Pg`, `Pg.Crud` (thư viện giống hệt ở các app).
 - File partial cùng một class phải cùng namespace (`Configuration.*.cs` theo `Configuration.cs`).
 - Mỗi file chỉ `using` đúng các namespace nó cần (C# 7.3 không có `global using`).
-- `Win32` và `frmViewCamera` trùng tên kiểu trong thư viện SilverSea (`SilverSea.Untilities`, `SilverSea.Video.Tools`). File nào `using` cả hai thì thêm alias: `using Win32 = STM_KhaiThac_AnNinh.Core.Win32;`, `using frmViewCamera = STM_KhaiThac_AnNinh.Forms.XemCamera.frmViewCamera;`.
+- `Win32` và `frmViewCamera` trùng tên kiểu trong thư viện SilverSea (`SilverSea.Untilities`, `SilverSea.Video.Tools`). File nào `using` cả hai thì thêm alias: `using Win32 = STM_KhaiThac_AnNinh.Core.Win32;`, `using frmViewCamera = STM_KhaiThac_AnNinh.Forms.CameraView.frmViewCamera;`.
 
 Tên resource nhúng của form là `Namespace.TenLop[.vanhoa].resources`, nên đổi namespace thì tên resource đổi theo (tự động khi build). Riêng migration dùng `LogicalName` cố định `Migrations.Vnnn__ten.sql`, không phụ thuộc thư mục.
 
 ## 4. Đặt tên
 
-- Thư mục cấp 1: tiếng Anh, theo vai trò.
+- Thư mục (mọi cấp): tiếng Anh, theo vai trò.
 - **Phần mới (thư mục, file, class, hàm, biến): đặt tên tiếng Anh** (ví dụ `AppState`, không dùng `DungChung`).
-- Tên tiếng Việt không dấu đang có (`BienSo`, `NhanVien`, `Forms/BaoCao`...) giữ nguyên, không đổi hàng loạt; chỉ đổi khi viết lại phần đó.
+- Tên file/class tiếng Việt không dấu đang có (`frmBCBienSo`, `NhanVien`, `Configuration.DoiTuong`...) giữ nguyên, không đổi hàng loạt; chỉ đổi khi viết lại phần đó.
 - Tiền tố: `frm` = Form, `panel` / `uc` = UserControl. Collection đặt `XxxCollection`.
 - Class lớn chia bằng partial `Lop.ChucNang.cs`, cùng thư mục với file chính, khai báo `<DependentUpon>` trong csproj.
-- **Không đặt thư mục trùng tên kiểu** (thư mục là namespace): ví dụ dùng `XemCamera` chứ không dùng `Camera`.
+- **Không đặt thư mục trùng tên kiểu** (thư mục là namespace): dùng `CameraView` chứ không `Camera` (kiểu của SilverSea), `Setup` chứ không `Settings` (che `Properties.Settings`), `Admin` chứ không `System` (che namespace `System`).
 - Một file nên dưới khoảng 500-700 dòng; quá thì tách theo chức năng. Hiện còn vượt (không tính Designer):
   `frmBCBienSo` (~2800), `MainForm` (~2350), `frmBCKhuonMat` (~1700), `frmDuLieuHeThong` (~1500), `frmTimNguoiTiepXuc` (~1400),
   `frmBCKhuonMatDoiChieu` (~1300), `frmDanhSachNguoiCB` (~1250), `CustomControl` (~1200, nhiều control: nên mỗi control một file),
@@ -113,7 +113,7 @@ Mong muốn: `Forms → Controls / Integration → Core → Data → Models`. T�
 
 Kho cấu hình dùng chung là `AppState.configs` (`Core/AppState.cs`), không nằm trong `MainForm`. Vì vậy `Data`, `Models`, `Integration` không `using` lên `Forms`.
 
-Còn 7 file mở thẳng một cửa sổ nên cần `using` lên `Forms` (chủ ý): `Configuration.cs` hiện `frmMessage`; `panelAnNinh`, `panelBienSo`, `panelKhuonMat1Anh`, `panelKhuonMat2Anh`, `FaceInfoPanel_AnNinh` mở hộp thoại `ThongTin*` (`Forms.DuLieu`); `CameraControl` mở `frmViewCamera`. Muốn bỏ hẳn thì để các lớp này phát sự kiện, `Forms` đăng ký mở cửa sổ.
+Còn 7 file mở thẳng một cửa sổ nên cần `using` lên `Forms` (chủ ý): `Configuration.cs` hiện `frmMessage`; `panelAnNinh`, `panelBienSo`, `panelKhuonMat1Anh`, `panelKhuonMat2Anh`, `FaceInfoPanel_AnNinh` mở hộp thoại `ThongTin*` (`Forms.Records`); `CameraControl` mở `frmViewCamera`. Muốn bỏ hẳn thì để các lớp này phát sự kiện, `Forms` đăng ký mở cửa sổ.
 
 ## 7. Luồng dữ liệu
 

@@ -24,15 +24,15 @@ using FontAwesome.Sharp;
 using System.Threading;
 using STM_KhaiThac_AnNinh.Controls;
 using STM_KhaiThac_AnNinh.Core;
-using STM_KhaiThac_AnNinh.Forms.BaoCao;
-using STM_KhaiThac_AnNinh.Forms.CauHinh;
-using STM_KhaiThac_AnNinh.Forms.DuLieu;
-using STM_KhaiThac_AnNinh.Forms.HeThong;
-using STM_KhaiThac_AnNinh.Forms.PhanTich;
-using STM_KhaiThac_AnNinh.Forms.QuanLyNhanVien;
-using STM_KhaiThac_AnNinh.Forms.QuanLyXe;
+using STM_KhaiThac_AnNinh.Forms.Reports;
+using STM_KhaiThac_AnNinh.Forms.Setup;
+using STM_KhaiThac_AnNinh.Forms.Records;
+using STM_KhaiThac_AnNinh.Forms.Admin;
+using STM_KhaiThac_AnNinh.Forms.Analysis;
+using STM_KhaiThac_AnNinh.Forms.Employees;
+using STM_KhaiThac_AnNinh.Forms.Vehicles;
 using STM_KhaiThac_AnNinh.Models;
-using STM_KhaiThac_AnNinh.Models.NguoiDung;
+using STM_KhaiThac_AnNinh.Models.Users;
 
 #endregion
 

@@ -34,8 +34,8 @@ using STM_KhaiThac_AnNinh.Data.Repository;
 using STM_KhaiThac_AnNinh.Forms.Main;
 using STM_KhaiThac_AnNinh.Integration.Mqtt;
 using STM_KhaiThac_AnNinh.Models;
-using STM_KhaiThac_AnNinh.Models.DoiTuong;
-using STM_KhaiThac_AnNinh.Models.NguoiDung;
+using STM_KhaiThac_AnNinh.Models.Domain;
+using STM_KhaiThac_AnNinh.Models.Users;
 using RestSharp;
 
 namespace STM_KhaiThac_AnNinh.Core

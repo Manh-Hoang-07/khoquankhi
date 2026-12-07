@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.Drawing;
 using System.Windows.Forms;
 using System.IO;
-using STM_KhaiThac_AnNinh.Forms.DuLieu;
+using STM_KhaiThac_AnNinh.Forms.Records;
 using STM_KhaiThac_AnNinh.Models.AI;
 using STM_KhaiThac_AnNinh.Core;
 

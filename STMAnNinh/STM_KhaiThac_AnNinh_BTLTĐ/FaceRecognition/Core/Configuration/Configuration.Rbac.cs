@@ -31,7 +31,7 @@ using System.Security.Policy;
 using System.Diagnostics;
 using static System.Windows.Forms.VisualStyles.VisualStyleElement.TrackBar;
 using STM_KhaiThac_AnNinh.Data.Repository;
-using STM_KhaiThac_AnNinh.Models.NguoiDung;
+using STM_KhaiThac_AnNinh.Models.Users;
 using RestSharp;
 
 namespace STM_KhaiThac_AnNinh.Core

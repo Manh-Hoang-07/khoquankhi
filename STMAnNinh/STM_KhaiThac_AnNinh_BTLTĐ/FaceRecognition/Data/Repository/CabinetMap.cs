@@ -1,6 +1,6 @@
 using System;
 using System.Collections.Generic;
-using STM_KhaiThac_AnNinh.Models.DoiTuong;
+using STM_KhaiThac_AnNinh.Models.Domain;
 using Pg;
 
 namespace STM_KhaiThac_AnNinh.Data.Repository

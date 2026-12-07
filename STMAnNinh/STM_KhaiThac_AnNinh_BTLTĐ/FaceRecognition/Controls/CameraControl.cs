@@ -9,7 +9,7 @@ using System.Threading.Tasks;
 using System.Windows.Forms;
 using System.Threading;
 using SilverSea.VXVideoPlayer;
-using STM_KhaiThac_AnNinh.Forms.XemCamera;
+using STM_KhaiThac_AnNinh.Forms.CameraView;
 using STM_KhaiThac_AnNinh.Models;
 
 namespace STM_KhaiThac_AnNinh.Controls

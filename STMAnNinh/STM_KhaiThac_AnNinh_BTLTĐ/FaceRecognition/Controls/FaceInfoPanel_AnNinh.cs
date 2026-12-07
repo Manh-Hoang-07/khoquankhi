@@ -9,7 +9,7 @@ using System.Threading.Tasks;
 using System.Windows.Forms;
 using System.Threading;
 using STM_KhaiThac_AnNinh.Core;
-using STM_KhaiThac_AnNinh.Forms.DuLieu;
+using STM_KhaiThac_AnNinh.Forms.Records;
 using STM_KhaiThac_AnNinh.Models.AI;
 
 namespace STM_KhaiThac_AnNinh.Controls
