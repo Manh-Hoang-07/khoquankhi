@@ -126,7 +126,7 @@ function countMatches(s, re) { return (s.match(re) || []).length; }
             await db.query("insert into tbl_events (event_type, event_time, camera_index, camera_name, image_file, is_confirmed_delete) values ($1,'2026-03-04 07:00:00',1,'Đã xóa','D:\\DuLieuAnh\\2026\\del.jpg', true)", [type]);
         }
         // camera khai báo ở phần mềm Avigilon
-        await db.query("insert into tbl_cameras (machine_id, camera_no, enable, name) values (0, 4, true, 'Cổng chính'), (0, 5, false, 'Kho')");
+        await db.query("insert into tbl_cameras (id, machine_id, camera_no, enable, name) values (4, 0, 1, true, 'Cổng chính'), (5, 0, 2, false, 'Kho')");
         // id lớn (bigint) và vùng thời gian
         await db.query("insert into tbl_events (id, event_type, event_time, camera_index, camera_name, image_file) overriding system value values (5000000001, 1, '2026-03-05 00:00:00', 9, 'Cam lớn', 'D:\\DuLieuAnh\\2026\\big.jpg')");
 

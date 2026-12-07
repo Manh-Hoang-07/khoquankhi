@@ -38,12 +38,11 @@ async function listEmployees() {
         'from tbl_employees order by full_name');
 }
 
-// Camera đã khai báo ở phần mềm Avigilon (tbl_cameras, theo từng máy). Số camera (camera_no) chính là camera_index lưu trong sự kiện.
-// Nhiều máy cùng số camera thì lấy máy nhỏ nhất.
+// Camera đã khai báo ở phần mềm Avigilon (tbl_cameras). id chính là camera_index lưu trong sự kiện.
 async function listCameras() {
     return db.query(
-        "select distinct on (camera_no) camera_no as \"MaSoDiemGS\", coalesce(nullif(trim(name), ''), 'Camera') as \"Ten\", enable as \"Enable\" " +
-        'from tbl_cameras order by camera_no, machine_id');
+        "select id as \"MaSoDiemGS\", coalesce(nullif(trim(name), ''), 'Camera') as \"Ten\", enable as \"Enable\" " +
+        'from tbl_cameras order by id');
 }
 
 module.exports = { listUsers, findUserByLogin, listUserPermissions, listVehicles, listEmployees, listCameras };

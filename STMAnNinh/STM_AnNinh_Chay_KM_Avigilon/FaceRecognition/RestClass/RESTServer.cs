@@ -23,51 +23,6 @@ namespace STM_AnNinh
     [RestResource]
     public class RESTServer
     {
-        [RestRoute(PathInfo = "/api/layCauHinhCam")]
-        public IHttpContext LayCauHinhCam(IHttpContext context)
-        {
-            try
-            {
-                Configuration.logger.Information("layCauHinhCam");
-                string noidung = File.ReadAllText("configFile\\lane.config", Encoding.UTF8);
-                //List <Camera> listCams = MainForm.configs.cameras.ToList();
-                //string listCamera = JsonConvert.SerializeObject(listCams, Formatting.Indented);
-                //MessageBox.Show(abc);
-                context.Response.SendResponse(noidung, Encoding.UTF8);
-                return context;
-            }
-            catch (Exception ex)
-            {
-                Configuration.logger.Error(ex.ToString());
-                context.Response.SendResponse("co loi");
-                return (context);
-            }
-        }
-        [RestRoute(PathInfo = "/api/luuCauHinhCam")]
-        public IHttpContext LuuCauHinhCam(IHttpContext context)
-        {
-            try
-            {
-                if (!string.IsNullOrEmpty(context.Request.Payload))
-                {
-
-                    //List<Camera> listCams = JsonConvert.DeserializeObject<List<Camera>>(context.Request.Payload);
-                    //MessageBox.Show(listCams.Count.ToString());
-                    //MainForm.configs.SaveCameraConfigFile(listCams.Count());
-                    string noidung = context.Request.Payload;
-                    File.WriteAllText("configFile\\lane.config", noidung);
-                }
-                context.Response.SendResponse("ok");
-                return context;
-            }
-            catch (Exception ex)
-            {
-                Configuration.logger.Error(ex.ToString());
-                context.Response.SendResponse("co loi");
-                return (context);
-            }
-        }
-
         #region video0-20
         [RestRoute(PathInfo = "/api/video0")]
         public IHttpContext Video0(IHttpContext context)

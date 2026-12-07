@@ -20,6 +20,7 @@
     <OldToolsVersion>3.5</OldToolsVersion>
     <ApplicationIcon>iconAI.ico</ApplicationIcon>
     <TargetFrameworkVersion>v4.8</TargetFrameworkVersion>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
     <IsWebBootstrapper>false</IsWebBootstrapper>
     <TargetFrameworkProfile />
     <NuGetPackageImportStamp>
@@ -589,6 +590,10 @@
       <DependentUpon>panelKhuonMat.cs</DependentUpon>
     </Compile>
     <Compile Include="ObjectControl\SilverSeaMessageBox.cs" />
+    <Compile Include="ObjectControl\VeNhanhOCamera.cs" />
+    <Compile Include="ObjectControl\HangGuiNen.cs" />
+    <Compile Include="ObjectControl\KhoiDongCamera.cs" />
+    <Compile Include="ObjectControl\RtspQuaHttpRelay.cs" />
     <Compile Include="ObjectControl\CustomizeControls.cs">
       <SubType>Component</SubType>
     </Compile>

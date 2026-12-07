@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Threading;
 using System.Collections.Generic;
 using System.Data;
 using System.Diagnostics;
@@ -40,7 +41,7 @@ namespace STM_AnNinh
         public string duongDanhThuMucChayApp = Application.StartupPath;
         public static string databaseConfigFile = Application.StartupPath + @"\configFile\database.config";    
 
-        private string laneConfigFile = Application.StartupPath + @"\configFile\lane.config";
+        private string configDirectory = Application.StartupPath + @"\configFile";
         private string appSettingFile = Application.StartupPath + @"\configFile\setting.config";
         #endregion
 
@@ -775,33 +776,21 @@ namespace STM_AnNinh
 
         #region Camera config
         // Cấu hình camera / thiết bị IO lưu trong PostgreSQL (tbl_cameras, tbl_io_devices) theo từng máy (idMayTinh).
-        // idMayTinh lưu cục bộ: configFile\machine.config. File lane.config cũ chỉ còn dùng để import một lần.
-        private string configDirectory
-        {
-            get { return Path.GetDirectoryName(laneConfigFile); }
-        }
-
+        // idMayTinh lưu cục bộ trong configFile/machine.config (phải biết trước khi đọc cấu hình camera từ DB)
         public void LoadCameraConfigFile()
         {
             try
             {
-                idMayTinh = CameraRepository.LoadMachineId(configDirectory, laneConfigFile);
-                // ghi ra machine.config ngay (lần đầu lấy từ lane.config cũ, file này sẽ bị đổi tên sau khi import)
-                CameraRepository.SaveMachineId(configDirectory, idMayTinh);
+                idMayTinh = CameraRepository.LoadMachineId(configDirectory);
 
                 CameraRepository.EnsureTables(db);
-
-                // lần đầu chuyển sang DB: import từ lane.config cũ
-                bool? daCoDuLieu = CameraRepository.HasCameras(db, idMayTinh);
-                if (daCoDuLieu == false && File.Exists(laneConfigFile))
-                    ImportLaneConfigVaoDB();
 
                 if (!CameraRepository.LoadCameras(db, idMayTinh, cameras))
                     logger.Error("Không đọc được cấu hình camera từ DB: " + lastDbError);
                 if (!CameraRepository.LoadIODevices(db, idMayTinh, ioDevices))
                     logger.Error("Không đọc được cấu hình thiết bị IO từ DB: " + lastDbError);
 
-                // Description chỉ dùng cho URL snapshot (chứa "http"). Dữ liệu import từ lane.config cũ có thể còn sót
+                // Description chỉ dùng cho URL snapshot (chứa "http"). Dữ liệu cũ có thể còn sót
                 // chuỗi mô tả nguồn video (vd "D:\...\TEST.mp4 - [ VideoFile ]") -> xóa rỗng và ghi lại DB cho gọn
                 bool daDonDescription = false;
                 for (int i = 0; i < cameras.Count; i++)
@@ -829,34 +818,29 @@ namespace STM_AnNinh
             }
         }
 
-        private void ImportLaneConfigVaoDB()
+        /// <summary>Lưu xuống DB với camera thứ index được thay bằng cauHinhMoi, không đụng đối tượng camera đang chạy.
+        /// Trả về false (đã báo lỗi) nếu không lưu được.</summary>
+        public bool LuuCameraThayThe(int index, Camera cauHinhMoi)
         {
             try
             {
-                CameraList camsCu = new CameraList();
-                IODeviceSource[] ioCu = new IODeviceSource[ioDevices.Length];
-                for (int i = 0; i < ioCu.Length; i++)
-                    ioCu[i] = new IODeviceSource();
+                var ds = new CameraList();
+                for (int i = 0; i < cameras.Count; i++)
+                    ds.Add(i == index ? cauHinhMoi : cameras[i]);
 
-                CameraRepository.ImportFromLaneConfig(laneConfigFile, camsCu, ioCu);
+                CameraRepository.SaveMachineId(configDirectory, idMayTinh);
+                if (CameraRepository.SaveAll(db, idMayTinh, ds, ioDevices))
+                    return true;
 
-                if (!CameraRepository.SaveAll(db, idMayTinh, camsCu, ioCu))
-                {
-                    logger.Error("Import lane.config vào DB thất bại: " + lastDbError);
-                    return;
-                }
-
-                // giữ file cũ làm bản sao lưu, không đọc lại nữa
-                string backup = laneConfigFile + ".migrated";
-                if (File.Exists(backup))
-                    backup = laneConfigFile + "." + DateTime.Now.ToString("yyyyMMddHHmmss") + ".migrated";
-                File.Move(laneConfigFile, backup);
-                logger.Information("Đã import cấu hình camera từ lane.config vào DB (" + camsCu.Count + " camera). File cũ: " + backup);
+                logger.Error("Không lưu được cấu hình camera vào DB: " + lastDbError);
+                MessageBox.Show("Không lưu được cấu hình camera vào CSDL.", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
             }
             catch (Exception ex)
             {
                 logger.Error(ex.ToString());
+                MessageBox.Show(ex.ToString());
             }
+            return false;
         }
 
         public void SaveCameraConfigFile()
@@ -3185,6 +3169,70 @@ namespace STM_AnNinh
         #endregion
 
 
+        // GC.Collect() dừng mọi luồng của phần mềm (6-20ms mỗi lần). Trước đây gọi sau MỖI lần cắt ảnh, hơn 10 lần/giây.
+        // Vẫn giữ vì còn chỗ nạp ảnh lớn mà không giải phóng, nhưng chỉ chạy tối đa 2 giây một lần
+        private static long lanDonBoNhoCuoi;
+        private static void DonBoNho()
+        {
+            long bayGio = DateTime.UtcNow.Ticks;
+            long lanCuoi = Interlocked.Read(ref lanDonBoNhoCuoi);
+            if (bayGio - lanCuoi < 2 * TimeSpan.TicksPerSecond
+                || Interlocked.CompareExchange(ref lanDonBoNhoCuoi, bayGio, lanCuoi) != lanCuoi)
+                return;
+            GC.Collect();
+        }
+
+        // new Bitmap(Image.FromFile(file)) để lại ảnh đọc từ file chưa giải phóng (tốn bộ nhớ, giữ khóa file)
+        public Bitmap NapAnhBanSao(string file)
+        {
+            using (Bitmap anh = new Bitmap(file))
+                return SaoChepVung(anh, new Rectangle(0, 0, anh.Width, anh.Height));
+        }
+
+        // Trả về ảnh 32bpp chứa vùng cần lấy, phần nằm ngoài ảnh gốc để trong suốt.
+        // Chép thẳng bộ nhớ thay vì new Bitmap(anh)/DrawImage: GDI+ khóa chung cả tiến trình trong lúc vẽ,
+        // sao chép ảnh 3K/4K kiểu đó ở luồng nền làm luồng giao diện đứng theo khi vẽ video
+        public static Bitmap SaoChepVung(Bitmap nguon, Rectangle vung)
+        {
+            Bitmap dich = new Bitmap(vung.Width, vung.Height, PixelFormat.Format32bppArgb);
+            try
+            {
+                Rectangle trong = Rectangle.Intersect(vung, new Rectangle(0, 0, nguon.Width, nguon.Height));
+                if (trong.Width <= 0 || trong.Height <= 0)
+                    return dich;
+
+                BitmapData duLieuNguon = nguon.LockBits(trong, ImageLockMode.ReadOnly, PixelFormat.Format32bppArgb);
+                try
+                {
+                    BitmapData duLieuDich = dich.LockBits(new Rectangle(trong.X - vung.X, trong.Y - vung.Y, trong.Width, trong.Height),
+                        ImageLockMode.WriteOnly, PixelFormat.Format32bppArgb);
+                    try
+                    {
+                        UIntPtr soByte = (UIntPtr)(uint)(trong.Width * 4);
+                        for (int y = 0; y < trong.Height; y++)
+                            ChepBoNho(duLieuDich.Scan0 + y * duLieuDich.Stride, duLieuNguon.Scan0 + y * duLieuNguon.Stride, soByte);
+                    }
+                    finally
+                    {
+                        dich.UnlockBits(duLieuDich);
+                    }
+                }
+                finally
+                {
+                    nguon.UnlockBits(duLieuNguon);
+                }
+                return dich;
+            }
+            catch
+            {
+                dich.Dispose();
+                throw;
+            }
+        }
+
+        [System.Runtime.InteropServices.DllImport("kernel32.dll", EntryPoint = "RtlMoveMemory")]
+        private static extern void ChepBoNho(IntPtr dich, IntPtr nguon, UIntPtr soByte);
+
         public Bitmap CropImage(Bitmap img, Rectangle cropArea)
         {
             try
@@ -3192,22 +3240,11 @@ namespace STM_AnNinh
                 Bitmap bmpCrop = null;
                 if (img != null && cropArea != Rectangle.Empty)
                 {
-                    using (Bitmap imgNew = new Bitmap(img))
-                    {
-                        if (cropArea.Width <= img.Width && cropArea.Height <= img.Height)
-                        {
-                            bmpCrop = new Bitmap(cropArea.Width, cropArea.Height);
-                            using (Graphics gph = Graphics.FromImage(bmpCrop))
-                            {
-                                gph.DrawImage(imgNew, new Rectangle(0, 0, bmpCrop.Width, bmpCrop.Height), cropArea, GraphicsUnit.Pixel);
-                                gph.Dispose();
-                            }
-                        }
-                        imgNew.Dispose();
-                    }
+                    if (cropArea.Width <= img.Width && cropArea.Height <= img.Height)
+                        bmpCrop = SaoChepVung(img, cropArea);
                 }
 
-                GC.Collect();
+                DonBoNho();
                 return bmpCrop;
             }
             catch (Exception ex)
@@ -4112,7 +4149,7 @@ namespace STM_AnNinh
             }
             finally
             {
-                GC.Collect();
+                DonBoNho();
             }
 
             return ret;

@@ -455,7 +455,9 @@ namespace STM_KhaiThac_AnNinh
         /// <summary>Tên camera theo vị trí 0..7 lưu trong ListIndexCameraMoCua (vị trí i = camera số i+1 trong tbl_cameras).</summary>
         public string[] LoadTenCameraMoCua()
         {
-            List<CameraItem> items = LoadCameraItems();
+            List<CameraItem> items = new List<CameraItem>();
+            try { items = Repo.Cameras.GetByPosition(); }
+            catch (Exception ex) { logger.Error("Error while loading cameras: " + ex.Message); }
             string[] names = new string[8];
             for (int i = 0; i < names.Length; i++)
             {

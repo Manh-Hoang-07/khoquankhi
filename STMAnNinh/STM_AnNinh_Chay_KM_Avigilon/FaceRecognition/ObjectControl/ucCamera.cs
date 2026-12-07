@@ -50,7 +50,6 @@ namespace STM_AnNinh
         private System.Timers.Timer saveESTimer = new System.Timers.Timer();
         private System.Windows.Forms.Timer autoCaptureTimer = new System.Windows.Forms.Timer();
 
-        private DateTime lastDiagKC = DateTime.MinValue;
         private string selected_ai = "";
         private HieuUngAI hieuUngAIs = new HieuUngAI();
 
@@ -132,8 +131,42 @@ namespace STM_AnNinh
         }
 
         #region start/stop camera
+        /// <summary>Mô tả lỗi của lần Start() gần nhất, null nếu không có lỗi.</summary>
+        public string LoiKhoiDong { get; private set; }
+        private Label lblLoiKhoiDong;
+
+        public static string MoTaLoiCamera(Exception ex)
+        {
+            var com = ex as System.Runtime.InteropServices.COMException;
+            if (com != null && com.ErrorCode == unchecked((int)0x80040154)) // REGDB_E_CLASSNOTREG
+                return "Máy chưa cài thư viện phát video (ActiveX) cho kiểu luồng này. Hãy chọn kiểu luồng khác hoặc cài SDK của camera.";
+            return ex.Message;
+        }
+
+        private void HienThiLoiKhoiDong()
+        {
+            if (lblLoiKhoiDong != null)
+            {
+                panelCamera.Controls.Remove(lblLoiKhoiDong);
+                lblLoiKhoiDong.Dispose();
+                lblLoiKhoiDong = null;
+            }
+            if (LoiKhoiDong == null) return;
+
+            lblLoiKhoiDong = new Label();
+            lblLoiKhoiDong.Dock = DockStyle.Fill;
+            lblLoiKhoiDong.TextAlign = ContentAlignment.MiddleCenter;
+            lblLoiKhoiDong.BackColor = Color.Black;
+            lblLoiKhoiDong.ForeColor = Color.OrangeRed;
+            lblLoiKhoiDong.Text = "Không mở được camera\n" + LoiKhoiDong;
+            panelCamera.Controls.Add(lblLoiKhoiDong);
+            lblLoiKhoiDong.BringToFront();
+        }
+
         public void Start()
         {
+            LoiKhoiDong = null;
+            HienThiLoiKhoiDong();
             try
             {
                 if (currentCamera != null)
@@ -174,6 +207,8 @@ namespace STM_AnNinh
                     currentCamera.CameraError += new CameraErrorEventHandler(camera_CameraError);
                     //currentCamera.DisplayRate = 2;
                     currentCamera.ShowOverlayFrameRate = true;
+                    // ô nhỏ ở danh sách: vẽ nhanh (nội suy thấp), chỉ ảnh hưởng hình hiển thị, không ảnh hưởng ảnh chụp cho AI
+                    currentCamera.FastRendering = true;
 
 
                     if (currentCamera.LaneLocation != "")
@@ -184,7 +219,7 @@ namespace STM_AnNinh
                     currentDiemGS = MainForm.configs.diemGSs.GetDiemGiamSatByTenDiemGS(tenCameras) ?? new DiemGS();
 
                     {
-                        currentCamera.Start();
+                        KhoiDongCamera.Chay(currentCamera);
                         //if (currentCamera.TextOverlay != "")
                         //    tenCameras = currentCamera.TextOverlay;
                         if (currentCamera.videoSourcePlayer != null)
@@ -203,6 +238,8 @@ namespace STM_AnNinh
                             else
                             {
                                 panelCamera.Controls.Add((Control)currentCamera.videoSourcePlayer);
+                                // ô nhỏ: thu nhỏ khung hình trên luồng giải mã, tránh GDI+ co ảnh 2K/4K trên luồng giao diện
+                                VeNhanhOCamera.Gan(currentCamera.videoSourcePlayer, panelCamera);
                             }
                         }
                     }
@@ -228,6 +265,8 @@ namespace STM_AnNinh
             catch (Exception ex)
             {
                 LogError("CAM: " + currentCamera.ID + "-" + currentCamera.Name + " start error: " + ex.ToString());
+                LoiKhoiDong = MoTaLoiCamera(ex);
+                HienThiLoiKhoiDong();
             }
         }
 
@@ -312,10 +351,19 @@ namespace STM_AnNinh
         public void SignalToStop() 
         {
             prepareToStop = true;
-            if(currentCamera != null)
+            try
             {
-                currentCamera.SignalToStop();
-            }    
+                if (currentCamera != null)
+                {
+                    KhoiDongCamera.ChuanBiNgat(currentCamera);
+                    currentCamera.SignalToStop();
+                }
+            }
+            catch (Exception ex)
+            {
+                // camera lỗi không được làm đứt chuỗi ngắt / lưu / chạy lại của bên gọi
+                LogError("CAM: " + currentCamera.ID + "-" + currentCamera.Name + " signal to stop error: " + ex.ToString());
+            }
         }
 
         public void Stop()
@@ -338,6 +386,7 @@ namespace STM_AnNinh
                         ((Control)currentCamera.videoSourcePlayer2).DoubleClick -= new EventHandler(videoSourcePlayer_DoubleClick);
                         this.panelCamera.Controls.Remove((Control)currentCamera.videoSourcePlayer2);
                     }
+                    KhoiDongCamera.ChuanBiNgat(currentCamera);
                     currentCamera.SignalToStop();
                     currentCamera.Stop();
                     currentCamera.CameraError -= new CameraErrorEventHandler(camera_CameraError);
@@ -367,6 +416,42 @@ namespace STM_AnNinh
         }
         #endregion
 
+        #region lưu khung hình
+        // SaveCurrentVideoFrame của thư viện nén JPEG ngay trong khóa của trình phát; hàm vẽ (trên luồng giao diện)
+        // cũng chờ khóa đó nên cả giao diện đứng theo. Ở đây chỉ chép khung hình trong khóa (vài ms), nén ở ngoài.
+        private static bool LuuKhungHinh(Camera camera, string duongDan)
+        {
+            if (!(camera.videoSourcePlayer is SilverSea.Video.Tools.VideoSourcePlayer))
+                return camera.SaveCurrentVideoFrame(duongDan);  // trình phát SDK: giữ cách chụp của thư viện
+
+            // GetCurrentVideoFrame2 chép nguyên định dạng điểm ảnh; GetCurrentVideoFrame đổi sang 32 bit ngay trong khóa,
+            // với ảnh 3K/4K mất 55-90 ms và luồng giải mã của camera phải chờ
+            using (Bitmap khung = camera.GetCurrentVideoFrame2())
+            {
+                if (khung == null)
+                    return false;
+                khung.Save(duongDan, ImageFormat.Jpeg);
+                return true;
+            }
+        }
+
+        // Mỗi camera chỉ một lượt lưu khung hình cùng lúc: đĩa chậm thì bỏ lượt, không dồn tác vụ giữ ảnh lớn trong RAM
+        private int dangLuuKhungHinh = 0;
+        private bool LuuKhungHinhCuaCamera(string duongDan)
+        {
+            if (Interlocked.CompareExchange(ref dangLuuKhungHinh, 1, 0) != 0)
+                return false;
+            try
+            {
+                return !prepareToStop && LuuKhungHinh(currentCamera, duongDan);
+            }
+            finally
+            {
+                Interlocked.Exchange(ref dangLuuKhungHinh, 0);
+            }
+        }
+        #endregion
+
         #region camera event
         private void camera_CameraError(object sender, string errorString)
         {
@@ -377,9 +462,23 @@ namespace STM_AnNinh
         {
             if (currentCamera != null)
             {
-                frmViewCamera frm = new frmViewCamera();
-                frm.CurrentCamera = currentCamera;
-                frm.ShowDialog(this);
+                Camera camera = currentCamera;
+                bool haiLuong = camera.EnableDualStream;
+                try
+                {
+                    // frmViewCamera mặc định đọc luồng 2 khi bật "2 luồng"; luồng 2 không được tạo
+                    // (vd. PanasonicPro chọn Luồng 0) thì cửa sổ trắng, nên cho đọc luồng 1
+                    if (camera.videoSourcePlayer2 == null)
+                        camera.EnableDualStream = false;
+
+                    frmViewCamera frm = new frmViewCamera();
+                    frm.CurrentCamera = camera;
+                    frm.ShowDialog(this);
+                }
+                finally
+                {
+                    camera.EnableDualStream = haiLuong;
+                }
             }
         }
         #endregion
@@ -388,7 +487,6 @@ namespace STM_AnNinh
         List<RangeTime> RangeTimesVungCam = new List<RangeTime>();   
         public void StartAnalyze()
         {
-            Configuration.logger.Information("[KC-DIAG] CAM " + currentCamera.ID + " StartAnalyze: CaptureMode=" + currentCamera.CaptureMode + " (0=Khong chup, 1=Chuyen dong, 2=Chu ky), isChay=" + (hieuUngAIs != null && hieuUngAIs.isChay) + ", GPS rong=" + string.IsNullOrEmpty(currentCamera.GPS));
             if (currentCamera.CaptureMode == 1)
             {
                 currentCamera.DisplayMotionRegion = true;
@@ -498,12 +596,14 @@ namespace STM_AnNinh
         }
 
         private DateTime lastTimeUpdateAITask = DateTime.UtcNow;
-        private async void autoCaptureTimer_Tick(object sender, EventArgs e)
+        private void autoCaptureTimer_Tick(object sender, EventArgs e)
         {
             if (currentCamera != null && !prepareToStop && !StaticPool.prepareToRestartOrShutdown)
             {
-                //Task.Run(() => ChupAnhAsync());
-                await ChupAnhAsync();
+                // chụp + nén ảnh chạy nền: chạy trên luồng giao diện thì chặn việc vẽ mọi ô camera (giật hình ở danh sách).
+                // Chế độ chụp theo chuyển động (laneAnalyze) cũng gọi ChupAnhAsync qua Task.Run như vậy.
+                // Timer không chờ lượt trước xong (trước đây cũng vậy, vì timer không đợi hàm async void)
+                Task.Run(() => ChupAnhAsync());
 
                 // cập nhật số task đang xử lý
                 if (DateTime.UtcNow.Subtract(lastTimeUpdateAITask).TotalMilliseconds > 1000)
@@ -619,13 +719,13 @@ namespace STM_AnNinh
         #endregion
 
         #region Task Chup Anh
-        private DateTime lastDiagKM = DateTime.UtcNow.AddDays(-1);
         private DateTime lastTimeXuLyKhuonMat = DateTime.UtcNow;
         private DateTime lastTimeXuLyBienSo = DateTime.UtcNow;
         private DateTime lastTimeXuLyDamDong = DateTime.UtcNow;
         private DateTime lastTimeXuLyVungCam = DateTime.UtcNow;
         private DateTime lastTimeXuLyDanhNhau = DateTime.UtcNow;
         private DateTime lastTimeXuLyChay = DateTime.UtcNow;
+        private int khoiChayDangCho;    // 1 = camera đang có một lượt khói cháy chờ AI trả lời
         private DateTime lastTimeCoChay = DateTime.UtcNow.AddDays(-1);
         private DateTime lastTimeCanhBaoKhauTrangKinhRam = DateTime.UtcNow.AddDays(-1);
         private DateTime lastTimeXuLyNga = DateTime.UtcNow;
@@ -657,17 +757,6 @@ namespace STM_AnNinh
                         Stopwatch st = new Stopwatch();
                         st.Start();
 
-                        if (hieuUngAIs.isNDKhuonMat && DateTime.UtcNow.Subtract(lastDiagKM).TotalSeconds >= 30)
-                        {
-                            lastDiagKM = DateTime.UtcNow;
-                            Configuration.logger.Information("[KM-DIAG] CAM " + currentCamera.ID + ": FPS=" + currentCamera.FPS + ", GPS='" + currentCamera.GPS + "', isKichHienThongTinBS=" + MainForm.configs.isKichHienThongTinBS + ", isTamDungXuLyDoMoDSKhuonMatCanhBao=" + MainForm.configs.isTamDungXuLyDoMoDSKhuonMatCanhBao + ", thoigianTamHoanXuLy=" + MainForm.configs.thoigianTamHoanXuLy.ToString("HH:mm:ss"));
-                        }
-
-                        if (hieuUngAIs.isChay && DateTime.UtcNow.Subtract(lastDiagKC).TotalSeconds >= 30)
-                        {
-                            lastDiagKC = DateTime.UtcNow;
-                            Configuration.logger.Information("[KC-DIAG] CAM " + currentCamera.ID + ": FPS=" + currentCamera.FPS + ", GPS rong=" + (currentCamera.GPS == "") + ", isKichHienThongTinBS=" + MainForm.configs.isKichHienThongTinBS + ", isTamDungXuLyDoMoDSKhuonMatCanhBao=" + MainForm.configs.isTamDungXuLyDoMoDSKhuonMatCanhBao + ", timerKhoiChay=" + hieuUngAIs.timerKhoiChay + ", tgKhoa=" + hieuUngAIs.tgKhoaGiua2CBKhoiChayLienTiep + ", API=" + MainForm.configs.apiVuKhiIP + ":" + MainForm.configs.apiVuKhiPort);
-                        }
 
                         if (currentCamera.FPS >= 1)
                         {
@@ -750,8 +839,12 @@ namespace STM_AnNinh
                                     if (DateTime.UtcNow.Subtract(lastTimeXuLyChay).TotalMilliseconds >= hieuUngAIs.timerKhoiChay && DateTime.UtcNow.Subtract(lastTimeCoChay).TotalSeconds >= hieuUngAIs.tgKhoaGiua2CBKhoiChayLienTiep)
                                     {
                                         //Console.WriteLine($"Thoi gian giua 2 lan canh bao KC   {hieuUngAIs.tgKhoaGiua2CBKhoiChayLienTiep}");
-                                        lastTimeXuLyChay = DateTime.UtcNow;
-                                        isCoChupAnhKC = true;
+                                        // camera đang có lượt khói cháy chờ AI thì bỏ lượt này
+                                        if (Volatile.Read(ref khoiChayDangCho) == 0)
+                                        {
+                                            lastTimeXuLyChay = DateTime.UtcNow;
+                                            isCoChupAnhKC = true;
+                                        }
                                     }
                                 }
                                 if (hieuUngAIs.isNga)
@@ -787,7 +880,7 @@ namespace STM_AnNinh
                                     // Capture ảnh từ video để chờ nhận dạng AI
                                     bool checkLuuAnhGoc = false;
                                     if (currentCamera.FPS >= 1)
-                                        checkLuuAnhGoc = currentCamera.SaveCurrentVideoFrame(anhGoc);
+                                        checkLuuAnhGoc = LuuKhungHinhCuaCamera(anhGoc);
 
                                     if (checkLuuAnhGoc)
                                     {
@@ -799,7 +892,7 @@ namespace STM_AnNinh
                                         if (hieuUngAIs.indexCamToanCanh >= 0)
                                         {
                                             anhTC = anhGoc + "TC.jpg";
-                                            bool checkLuuAnhTC = MainForm.configs.cameras[hieuUngAIs.indexCamToanCanh].SaveCurrentVideoFrame(anhTC);
+                                            bool checkLuuAnhTC = LuuKhungHinh(MainForm.configs.cameras[hieuUngAIs.indexCamToanCanh], anhTC);
                                             if (checkLuuAnhTC)
                                             {
                                                 fileChoXoa.fileanhTC = anhTC;
@@ -895,27 +988,33 @@ namespace STM_AnNinh
                                             //    }
                                             //}
 
+                                            Rectangle[] cacVung;
                                             if (hieuUngAIs.chiaNhoKhungHinh)
                                             {
-                                                using (Bitmap image = new Bitmap(anhGoc))
+                                                // chỉ đọc phần đầu file lấy kích thước, không giải mã cả ảnh
+                                                using (var luong = new FileStream(anhGoc, FileMode.Open, FileAccess.Read, FileShare.ReadWrite | FileShare.Delete))
+                                                using (Image image = Image.FromStream(luong, false, false))
                                                 {
                                                     // Lấy thông số width và height
                                                     int width = image.Width;
                                                     int height = image.Height;
-                                                    Rectangle recGioiHan1 = new Rectangle(0, 0, (int)(width * 0.7), (int)(height * 0.7));
-                                                    Rectangle recGioiHan2 = new Rectangle((int)(width * 0.3), 0, (int)(width * 0.7), (int)(height * 0.7));
-                                                    Rectangle recGioiHan3 = new Rectangle((int)(width * 0.3), (int)(height * 0.3), (int)(width * 0.7), (int)(height * 0.7));
-                                                    Rectangle recGioiHan4 = new Rectangle(0, (int)(height * 0.3), (int)(width * 0.7), (int)(height * 0.7));
-                                                    Task.Run(() => NhanDangAIKhoiChay(anhGoc, ngayGio, recGioiHan1, hieuUngAIs.reCheck, hieuUngAIs.gioiHan));
-                                                    Task.Run(() => NhanDangAIKhoiChay(anhGoc, ngayGio, recGioiHan2, hieuUngAIs.reCheck, hieuUngAIs.gioiHan));
-                                                    Task.Run(() => NhanDangAIKhoiChay(anhGoc, ngayGio, recGioiHan3, hieuUngAIs.reCheck, hieuUngAIs.gioiHan));
-                                                    Task.Run(() => NhanDangAIKhoiChay(anhGoc, ngayGio, recGioiHan4, hieuUngAIs.reCheck, hieuUngAIs.gioiHan));
+                                                    cacVung = new Rectangle[]
+                                                    {
+                                                        new Rectangle(0, 0, (int)(width * 0.7), (int)(height * 0.7)),
+                                                        new Rectangle((int)(width * 0.3), 0, (int)(width * 0.7), (int)(height * 0.7)),
+                                                        new Rectangle((int)(width * 0.3), (int)(height * 0.3), (int)(width * 0.7), (int)(height * 0.7)),
+                                                        new Rectangle(0, (int)(height * 0.3), (int)(width * 0.7), (int)(height * 0.7))
+                                                    };
                                                 }
                                             }
                                             else
                                             {
-                                                Task.Run(() => NhanDangAIKhoiChay(anhGoc, ngayGio, recGioiHan, hieuUngAIs.reCheck, hieuUngAIs.gioiHan));
+                                                cacVung = new Rectangle[] { recGioiHan };
                                             }
+                                            // ảnh gốc dùng chung với AI khác thì không xóa sớm (AI kia còn đọc), để worker dọn file xử lý sau
+                                            bool chiCoKhoiChay = !(isCoChupAnhKM || isCoChupAnhBS || isCoChupAnhVungCam || isCoChupAnhDD
+                                                || isCoChupAnhRoiDi || isCoChupAnhNga || isCoChupAnhDanhNhau);
+                                            GuiNhanDangKhoiChay(anhGoc, ngayGio, cacVung, hieuUngAIs.reCheck, hieuUngAIs.gioiHan, chiCoKhoiChay);
 
                                         }
                                         #endregion
@@ -1170,7 +1269,7 @@ namespace STM_AnNinh
                                     LogInfo_Debug("CAM: " + currentCamera.ID + "-" + currentCamera.Name + " NDBS bỏ qua, ảnh gốc đã bị xóa trước khi xử lý kết quả: " + pathAnhGoc);
                                     return;
                                 }
-                                Bitmap bmpAnhGoc = new Bitmap(Image.FromFile(pathAnhGoc));
+                                Bitmap bmpAnhGoc = MainForm.configs.NapAnhBanSao(pathAnhGoc);
                                 int max_width = bmpAnhGoc.Width;
                                 int max_height = bmpAnhGoc.Height;
 
@@ -1362,6 +1461,7 @@ namespace STM_AnNinh
                                     }
                                 }
                                 #endregion
+                                bmpAnhGoc.Dispose();
                             }
                             else
                             {
@@ -1423,14 +1523,13 @@ namespace STM_AnNinh
             {
                 if (rectBienSo != null && rectBienSo != Rectangle.Empty)
                 {
-                    using (Bitmap _bmp = new Bitmap(bmpAnhGoc))
+                    Bitmap bmpBienSo = MainForm.configs.CropImage(bmpAnhGoc, rectBienSo);
+                    if (bmpBienSo != null)
                     {
-                        Bitmap bmpBienSo = MainForm.configs.CropImage(_bmp, rectBienSo);
-                        if (bmpBienSo != null)
-                        {
-                            MainForm.configs.SaveImage(bmpBienSo, pathAnhCropBienSo);
-                        }
-                        _bmp.Dispose();
+                        MainForm.configs.SaveImage(bmpBienSo, pathAnhCropBienSo);
+                        // CropImage gặp lỗi thì trả lại chính ảnh gốc, ảnh đó còn dùng tiếp
+                        if (bmpBienSo != bmpAnhGoc)
+                            bmpBienSo.Dispose();
                     }
                 }
             }
@@ -1546,7 +1645,7 @@ namespace STM_AnNinh
 
                 if (listBienSos.Count > 0)
                 {
-                    using (Bitmap _bmp = new Bitmap(bmpAnhGoc))
+                    using (Bitmap _bmp = Configuration.SaoChepVung(bmpAnhGoc, new Rectangle(0, 0, bmpAnhGoc.Width, bmpAnhGoc.Height)))
                     {
                         using (Graphics g = Graphics.FromImage(_bmp))
                         {
@@ -2155,7 +2254,6 @@ namespace STM_AnNinh
                         {
                             // Gửi Request tới server nhận dạng khuôn mặt
                             var response = client.Execute(request);
-                            Configuration.logger.Information("[KM-DIAG] CAM " + currentCamera.ID + " AI face " + diaChiAPI + " -> " + response.StatusCode + " len=" + (response.Content == null ? -1 : response.Content.Length) + (response.ErrorMessage != null ? " err=" + response.ErrorMessage : ""));
 
                             #endregion
 
@@ -2416,7 +2514,6 @@ namespace STM_AnNinh
                                                 };
 
                                                 object ob = MainForm.configs.Try(() => (object)MainForm.configs.Repo.Events.Insert(tableInsert_commandString, cols_commandString), (object)null);
-                                                Configuration.logger.Information("[KM-DIAG] CAM " + currentCamera.ID + " insert tbl_face_events -> id=" + (ob == null ? "NULL (lỗi, xem DB/Try error)" : ob.ToString()));
                                                 if (ob != null)
                                                 {
                                                     Int64 idEvent = Int64.Parse(ob.ToString());
@@ -2516,7 +2613,7 @@ namespace STM_AnNinh
                                             #endregion
 
                                             /**/
-                                            Bitmap bmp = new Bitmap(Image.FromFile(pathAnhGoc));
+                                            Bitmap bmp = MainForm.configs.NapAnhBanSao(pathAnhGoc);
                                             LuuAnhTCVeHinhKM(bmp, pathAnhVeHinh, listKQKhuonMats);
                                             //Configuration.logger.Information(listKQKhuonMats.Count.ToString());
                                         }
@@ -3409,7 +3506,7 @@ namespace STM_AnNinh
                             }
                             else if (hieuUngAIs.thuatToanVungCam == 100)//su dung pose (khung xuong)
                             {
-                                //Bitmap bmp = new Bitmap(Image.FromFile(fileAnh));
+                                //Bitmap bmp = MainForm.configs.NapAnhBanSao(fileAnh);
                                 //Bitmap bmp_crop = configs.CropImage(bmp, recNguoi);
                                 //if (bmp_crop != null)
                                 //{
@@ -3615,7 +3712,7 @@ namespace STM_AnNinh
                     // Lấy vùng hình chữ nhật bao quanh các điểm
                     Rectangle recCanhBao = GetBoundingRectangle(hieuUngAIs.polyRoiDi);
 
-                    Bitmap bmpNew = new Bitmap(Image.FromFile(fileAnhGoc));
+                    Bitmap bmpNew = MainForm.configs.NapAnhBanSao(fileAnhGoc);
                     if (!File.Exists(fileAnhViPham + ".jpg"))
                     {
                         Bitmap bmpCropBienSo = MainForm.configs.CropImage(bmpNew, recCanhBao);
@@ -3901,7 +3998,7 @@ namespace STM_AnNinh
 
                 //fileAnhViPham = fileAnhGoc + "VungCam" + countViPham.ToString() + ".jpg";
 
-                Bitmap bmpNew = new Bitmap(Image.FromFile(fileAnhGoc));
+                Bitmap bmpNew = MainForm.configs.NapAnhBanSao(fileAnhGoc);
                 if (!File.Exists(fileAnhViPham + ".jpg"))
                 {
                     Bitmap bmpCropBienSo = MainForm.configs.CropImage(bmpNew, recCanhBao);
@@ -4069,8 +4166,37 @@ namespace STM_AnNinh
         #region Task nhan dang AI khói cháy
         private int numOfFireSmokeTask = 0;
 
-        private void NhanDangAIKhoiChay(string anhChupYeuCauNDKhoiChay, DateTime ngayGio, Rectangle recGioiHan, bool reCheck, bool gioiHan)
+        // Mỗi camera chỉ có một lượt khói cháy đang chờ AI. AI trả lời chậm hơn tốc độ chụp thì lệnh dồn lại,
+        // phần lớn hết 5s chờ mà không có kết quả, lại giữ luồng của thread pool mà việc khác đang cần.
+        // Một lượt gồm 1 vùng (cả khung hình) hoặc 4 vùng chia nhỏ gửi cùng lúc trên cùng một ảnh.
+        private void GuiNhanDangKhoiChay(string anh, DateTime ngayGio, Rectangle[] cacVung, bool reCheck, bool gioiHan, bool duocXoaAnh)
         {
+            if (Interlocked.CompareExchange(ref khoiChayDangCho, 1, 0) != 0)
+                return;
+            Task.Run(async () =>
+            {
+                try
+                {
+                    bool[] duocXoa = await Task.WhenAll(cacVung.Select(vung => Task.Run(() => NhanDangAIKhoiChay(anh, ngayGio, vung, reCheck, gioiHan))));
+                    // các vùng dùng chung một ảnh: chỉ xóa khi tất cả đã xong và không vùng nào thấy khói cháy
+                    if (duocXoaAnh && duocXoa.All(x => x))
+                        XoaFileAnToan(anh);
+                }
+                catch (Exception ex)
+                {
+                    LogError("CAM: " + currentCamera.ID + ", GuiNhanDangKhoiChay error: " + ex.ToString());
+                }
+                finally
+                {
+                    Interlocked.Exchange(ref khoiChayDangCho, 0);
+                }
+            });
+        }
+
+        private bool NhanDangAIKhoiChay(string anhChupYeuCauNDKhoiChay, DateTime ngayGio, Rectangle recGioiHan, bool reCheck, bool gioiHan)
+        {
+            bool khongCoGi = false;     // AI không trả về gì cần giữ ảnh
+            bool coKhoiChay = false;
             try
             {
                 Stopwatch stopwatch = new Stopwatch();
@@ -4117,8 +4243,6 @@ namespace STM_AnNinh
 
                 stopwatch.Stop();
 
-                Configuration.logger.Information("[KC-DIAG] CAM " + currentCamera.ID + " AI khoi chay " + diaChiAPI + " -> " + response.StatusCode + " " + stopwatch.ElapsedMilliseconds + "ms len=" + (response.Content == null ? -1 : response.Content.Length) + " noidung=" + (response.Content == null ? "" : (response.Content.Length > 300 ? response.Content.Substring(0, 300) : response.Content)));
-
                 if (response.StatusCode == System.Net.HttpStatusCode.OK)
                 {
                     string retStr = response.Content;
@@ -4128,7 +4252,7 @@ namespace STM_AnNinh
                         if (traLoiFull_AI_AnNinh == null || traLoiFull_AI_AnNinh.message != "ok")
                         {
                             LogError("CAM: " + currentCamera.ID + " AI khói cháy (" + diaChiAPI + ") trả message không phải ok: " + retStr);
-                            XoaFileAnToan(anhChupYeuCauNDKhoiChay);
+                            khongCoGi = true;
                         }
                         else
                         {
@@ -4166,6 +4290,7 @@ namespace STM_AnNinh
                                 {
                                     if (listKhoiChays[i].tennhan == "fire" || listKhoiChays[i].tennhan == "smoke")
                                     {
+                                        coKhoiChay = true;
                                         lastTimeCoChay = DateTime.UtcNow;
                                         listRecKhoiChays.Add(new Rectangle(listKhoiChays[i].rec_x, listKhoiChays[i].rec_y, listKhoiChays[i].rec_w, listKhoiChays[i].rec_h));
                                     }
@@ -4193,26 +4318,26 @@ namespace STM_AnNinh
                                     }
                                     else
                                     {
-                                        XoaFileAnToan(anhChupYeuCauNDKhoiChay);
+                                        khongCoGi = true;
                                     }
                                 }
 
                             }
                             else
                             {
-                                XoaFileAnToan(anhChupYeuCauNDKhoiChay);
+                                khongCoGi = true;
                             }
                         }
                     }
                     else
                     {
-                        XoaFileAnToan(anhChupYeuCauNDKhoiChay);
+                        khongCoGi = true;
                     }
                 }
                 else
                 {
                     LogError("CAM: " + currentCamera.ID + " gọi AI khói cháy " + diaChiAPI + "/NhanDangKhoiChayAI thất bại, status=" + response.StatusCode + ", lỗi=" + response.ErrorMessage);
-                    XoaFileAnToan(anhChupYeuCauNDKhoiChay);
+                    khongCoGi = true;
                 }
 
                 LogInfo_Debug("CAM " + currentCamera.ID + "-" + currentCamera.Name + " end NDNGUOI, " + ngayGio.ToString("dd/MM/yyyy HH:mm:ss.fff"));
@@ -4225,6 +4350,8 @@ namespace STM_AnNinh
             {
                 Interlocked.Decrement(ref numOfFireSmokeTask);
             }
+            // lỗi giữa chừng hoặc có khói cháy: không xóa, để worker dọn file xử lý sau
+            return khongCoGi && !coKhoiChay;
         }
 
         //List<DSRecAnNinh> listDSCanhBaoKhoiChays = new List<DSRecAnNinh>();
@@ -4284,7 +4411,7 @@ namespace STM_AnNinh
 
                 string fileAnhViPham = fileAnhGoc + "KhoiChay" + countViPham.ToString() + ".jpg";
 
-                Bitmap bmpNew = new Bitmap(Image.FromFile(fileAnhGoc));
+                Bitmap bmpNew = MainForm.configs.NapAnhBanSao(fileAnhGoc);
                 Bitmap bmpCropBienSo = MainForm.configs.CropImage(bmpNew, recCanhBao);
                 if (bmpCropBienSo != null)
                     MainForm.configs.SaveImage(bmpCropBienSo, fileAnhViPham + ".jpg");
@@ -4615,7 +4742,7 @@ namespace STM_AnNinh
                         List<VuKhiChayAI> listNguois = traLoiFull_AI_AnNinh.listNguois;
                         if (listNguois != null && listNguois.Count > 0)
                         {
-                            Bitmap anhGoc = new Bitmap(Image.FromFile(fileAnh));
+                            Bitmap anhGoc = MainForm.configs.NapAnhBanSao(fileAnh);
                             int countanhluu = 1;
                             //loai bỏ các trường hợp người đứng tỷ lệ height > 2*width
                             for (int j = 0; j < listNguois.Count; j++)
@@ -4813,7 +4940,7 @@ namespace STM_AnNinh
 
                 string fileAnhViPham = fileAnhGoc + "Nga" + countViPham.ToString() + ".jpg";
 
-                Bitmap bmpNew = new Bitmap(Image.FromFile(fileAnhGoc));
+                Bitmap bmpNew = MainForm.configs.NapAnhBanSao(fileAnhGoc);
                 //Bitmap bmpCropBienSo = configs.CropImage(bmpNew, recCanhBao);
                 //if (bmpCropBienSo != null)
                 //    configs.SaveImage(bmpCropBienSo, fileAnhViPham + ".jpg");

@@ -39,8 +39,9 @@ namespace STM_AnNinh
         /// Bên mở form tự bảo đảm chỉ ngắt một lần.</summary>
         public Action YeuCauDungCamera;
 
-        /// <summary>(chỉ số camera, thao tác lưu): bên mở form ngắt riêng camera đó, gọi thao tác lưu rồi chạy lại nó.</summary>
-        public Action<int, Action> SuaMotCamera;
+        /// <summary>(chỉ số camera, thao tác lưu): bên mở form ngắt riêng camera đó, gọi thao tác lưu rồi chạy lại nó.
+        /// Kết quả trả về là mô tả lỗi nếu camera không chạy lại được, ngược lại null.</summary>
+        public Func<int, Action, string> SuaMotCamera;
 
         private void DungCameraTruocKhiSua()
         {
@@ -343,13 +344,13 @@ namespace STM_AnNinh
 
         private static Camera TaoCameraTrong(int index)
         {
-            // ID mới = ID lớn nhất hiện có + 1 (không dùng lại ID của camera đã xóa, tránh gắn nhầm sự kiện cũ)
+            // ID = 0: DB cấp id khi lưu. n chỉ dùng để đặt cổng và chữ trên hình mặc định.
             int n = index + 1;
             foreach (Camera c in MainForm.configs.cameras)
                 if (c.ID >= n) n = c.ID + 1;
             Camera camera = new Camera();
             camera.Enable = false;
-            camera.ID = n;
+            camera.ID = 0;
             camera.GateID = n;
             camera.Name = "Camera";
             camera.TextOverlay = "Cam" + n;
@@ -378,19 +379,28 @@ namespace STM_AnNinh
                 if (form.ShowDialog(this) != DialogResult.OK)
                     return;
 
-                Action luu = delegate
+                // lưu xuống DB trước khi ngắt camera: nếu thư viện video kẹt lúc ngắt thì cấu hình vừa nhập không mất
+                if (!MainForm.configs.LuuCameraThayThe(index, banSao))
+                    return;
+                Configuration.logger.Information("Đã lưu cấu hình Camera " + (index + 1));
+
+                Action apDung = delegate
                 {
                     CameraRepository.ChepCauHinh(banSao, MainForm.configs.cameras[index]);
-                    MainForm.configs.SaveCameraConfigFile();
                     // nạp lại từ DB để bộ nhớ khớp với dữ liệu đã lưu
                     MainForm.configs.LoadCameraConfigFile();
                 };
 
+                string loiCamera = null;
                 if (SuaMotCamera != null)
-                    ChayKhiKhoaForm(delegate { SuaMotCamera(index, luu); });
+                    ChayKhiKhoaForm(delegate { loiCamera = SuaMotCamera(index, apDung); });
                 else
-                    luu();
+                    apDung();
                 cameraRows[index].Info.Text = GetCameraInfo(MainForm.configs.cameras[index]);
+                // báo sau khi form đã được mở khóa
+                if (loiCamera != null)
+                    MessageBox.Show(this, "Đã lưu cấu hình nhưng không mở được Camera " + (index + 1).ToString("00") + ":\n" + loiCamera,
+                        "Lỗi camera", MessageBoxButtons.OK, MessageBoxIcon.Warning);
             }
             catch (Exception ex)
             {

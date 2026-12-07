@@ -21,8 +21,14 @@ namespace STM_KhaiThac_AnNinh
         readonly Db db;
         public CameraNameRepository(Db db) { this.db = db; }
 
-        /// <summary>Camera theo số camera (nhiều máy cùng số thì lấy máy nhỏ nhất). Lọc báo cáo theo camera_index = No.</summary>
+        /// <summary>Camera theo id (tbl_cameras.id). Lọc báo cáo theo camera_index = No.</summary>
         public List<CameraItem> GetItems()
+        {
+            return db.Query<CameraItem>("select id as No, name as Name, enable as Enable, video_source as Source from tbl_cameras order by id");
+        }
+
+        /// <summary>Camera theo vị trí trong danh sách (No = camera_no, bắt đầu từ 1), dùng cho quyền mở cửa.</summary>
+        public List<CameraItem> GetByPosition()
         {
             return db.Query<CameraItem>("select distinct on (camera_no) camera_no as No, name as Name, enable as Enable, video_source as Source from tbl_cameras order by camera_no, machine_id");
         }

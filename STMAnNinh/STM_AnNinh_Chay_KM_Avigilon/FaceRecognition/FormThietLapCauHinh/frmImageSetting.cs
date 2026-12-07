@@ -27,6 +27,7 @@ namespace STM_AnNinh
         }
 
         private bool stopcameraOnClosing = true;
+        private bool? fastRenderingCu;  // ô ở danh sách bật vẽ nhanh; form này hình lớn nên vẽ đủ chất lượng, đóng form thì trả lại
         public bool StopCameraOnClosing
         {
             set { stopcameraOnClosing = value; }
@@ -55,6 +56,7 @@ namespace STM_AnNinh
         HieuUngAI hieuUngAI_current = new HieuUngAI();
         private void frmImageSetting_Load(object sender, EventArgs e)
         {
+            string loiCamera = null;
             try
             {
                 tabControl1.TabPages.RemoveAt(2);
@@ -127,6 +129,9 @@ namespace STM_AnNinh
                     cbxTextOverlayLocation.SelectedIndex = (int)currentCamera.TextOverlayLocation;
                     StaticPool.SetValue(numOverlayFontSize, currentCamera.TextOverlaySize);
 
+                    // ID do DB tự cấp, chỉ để xem
+                    numCamID.Maximum = int.MaxValue;
+                    numCamID.Enabled = false;
                     StaticPool.SetValue(numCamID, currentCamera.ID);
                     StaticPool.SetValue(numGateID, currentCamera.GateID);
                     //numCamID.Value = currentCamera.Chanel;
@@ -243,13 +248,23 @@ namespace STM_AnNinh
 
                     }
 
-                    // start camera
-                    if (stopcameraOnClosing)
-                        currentCamera.Start();
-                    if (currentCamera.videoSourcePlayer != null)
+                    // start camera; camera lỗi thì form vẫn phải nạp đủ để sửa cấu hình
+                    try
                     {
-                        ((Control)currentCamera.videoSourcePlayer).Dock = DockStyle.Fill;
-                        panel1.Controls.Add((Control)currentCamera.videoSourcePlayer);
+                        fastRenderingCu = currentCamera.FastRendering;
+                        currentCamera.FastRendering = false;
+                        if (stopcameraOnClosing)
+                            KhoiDongCamera.Chay(currentCamera);
+                        if (currentCamera.videoSourcePlayer != null)
+                        {
+                            ((Control)currentCamera.videoSourcePlayer).Dock = DockStyle.Fill;
+                            panel1.Controls.Add((Control)currentCamera.videoSourcePlayer);
+                        }
+                    }
+                    catch (Exception ex)
+                    {
+                        Configuration.logger.Error("Cài đặt ảnh - mở camera lỗi: " + ex.ToString());
+                        loiCamera = ucCamera.MoTaLoiCamera(ex);
                     }
                 }
 
@@ -354,6 +369,10 @@ namespace STM_AnNinh
                 MessageBox.Show(ex.ToString());
             }
 
+            // báo sau khi form đã hiện lên, để hộp thoại không nằm trước một form chưa vẽ
+            if (loiCamera != null)
+                BeginInvoke((Action)(() => MessageBox.Show(this, "Không mở được camera:\n" + loiCamera, "Lỗi camera",
+                    MessageBoxButtons.OK, MessageBoxIcon.Warning)));
         }
 
         /// <summary>
@@ -404,12 +423,23 @@ namespace STM_AnNinh
         {
             if (currentCamera != null)
             {
-                panel1.Controls.Clear();
-
-                if (stopcameraOnClosing)
+                try
                 {
-                    currentCamera.SignalToStop();
-                    currentCamera.Stop();
+                    panel1.Controls.Clear();
+                    if (fastRenderingCu.HasValue)
+                        currentCamera.FastRendering = fastRenderingCu.Value;
+
+                    if (stopcameraOnClosing)
+                    {
+                        KhoiDongCamera.ChuanBiNgat(currentCamera);
+                        currentCamera.SignalToStop();
+                        currentCamera.Stop();
+                    }
+                }
+                catch (Exception ex)
+                {
+                    // ngắt camera lỗi không được chặn việc đóng form
+                    Configuration.logger.Error("Cài đặt ảnh - ngắt camera lỗi: " + ex.ToString());
                 }
             }
         }
@@ -435,7 +465,6 @@ namespace STM_AnNinh
                     currentCamera.TextOverlayColor = Color.FromName(cbxFontColor.Text);
                     currentCamera.TextOverlayLocation = (TextOverlayLocation)cbxTextOverlayLocation.SelectedIndex;
                     currentCamera.TextOverlaySize = (int)numOverlayFontSize.Value;
-                    currentCamera.ID = (int)numCamID.Value;
                     currentCamera.GateID = (int)numGateID.Value;
                     currentCamera.LaneLocation = cbxDiaDiem.Text;
 

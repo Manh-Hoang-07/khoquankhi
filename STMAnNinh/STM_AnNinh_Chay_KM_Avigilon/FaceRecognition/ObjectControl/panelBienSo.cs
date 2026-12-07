@@ -1,6 +1,8 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Drawing;
+using System.Drawing.Drawing2D;
+using System.Drawing.Imaging;
 using System.Windows.Forms;
 using System.IO;
 using System.Security.AccessControl;
@@ -16,31 +18,69 @@ namespace STM_AnNinh
             set
             {
                 objectBS = value;
+                HienChu();
 
-                #region setText&Color
-                if (objectBS.IsDoiChieuOK || !objectBS.IsDungDinhDangBS) 
-                {
-                    MainForm.configs.SetControlPropertyValue(labelThongTin, "BackColor", Color.Red);
-                    MainForm.configs.SetControlPropertyValue(labelThongTin, "ForeColor", Color.White);
-                }
-                MainForm.configs.SetControlPropertyValue(labelThongTin, "Text", objectBS.BienSo + " \n" + objectBS.TenCam + " " + objectBS.EventDateTime.ToString("HH:mm:ss"));
-                #endregion
-
-                #region setAnh
-                if (File.Exists(objectBS.PathImagePhuongTien))
-                {
-                    MainForm.configs.LoadAnh(objectBS.PathImagePhuongTien, pictureBoxBSImage);
-                }
-                else if(File.Exists(objectBS.PathImageAIObj))
-                {
-                    MainForm.configs.LoadAnh(objectBS.PathImageAIObj, pictureBoxBSImage);
-                }
-                else if (File.Exists(objectBS.PathImageToanCanhVeHinh))
-                {
-                     MainForm.configs.LoadAnh(objectBS.PathImageToanCanhVeHinh, pictureBoxBSImage);
-                }
-                #endregion
+                string fileAnh = FileAnhHienThi(objectBS);
+                if (fileAnh != null)
+                    MainForm.configs.LoadAnh(fileAnh, pictureBoxBSImage);
             }
+        }
+
+        // Gán dữ liệu với ảnh đã nạp sẵn (NapAnhThuNho) để luồng giao diện không phải đọc và giải mã file
+        public void GanDuLieu(KetQuaObjectAI ketQua, Bitmap anh)
+        {
+            objectBS = ketQua;
+            HienChu();
+            pictureBoxBSImage.Image = anh;
+        }
+
+        // Gọi được trên luồng nền. Ảnh được thu nhỏ về cỡ thẻ để mỗi lần vẽ lại danh sách không phải co giãn ảnh lớn
+        public static Bitmap NapAnhThuNho(KetQuaObjectAI ketQua)
+        {
+            try
+            {
+                string fileAnh = FileAnhHienThi(ketQua);
+                if (fileAnh == null)
+                    return null;
+
+                using (var luong = new FileStream(fileAnh, FileMode.Open, FileAccess.Read, FileShare.ReadWrite | FileShare.Delete))
+                using (Image goc = Image.FromStream(luong))
+                {
+                    Bitmap nho = new Bitmap(Math.Min(goc.Width, 320), Math.Min(goc.Height, 240), PixelFormat.Format32bppPArgb);
+                    using (Graphics g = Graphics.FromImage(nho))
+                    {
+                        g.InterpolationMode = InterpolationMode.HighQualityBilinear;
+                        g.DrawImage(goc, 0, 0, nho.Width, nho.Height);
+                    }
+                    return nho;
+                }
+            }
+            catch (Exception ex)
+            {
+                Configuration.logger.Error(ex.ToString());
+                return null;
+            }
+        }
+
+        private static string FileAnhHienThi(KetQuaObjectAI ketQua)
+        {
+            if (File.Exists(ketQua.PathImagePhuongTien))
+                return ketQua.PathImagePhuongTien;
+            if (File.Exists(ketQua.PathImageAIObj))
+                return ketQua.PathImageAIObj;
+            if (File.Exists(ketQua.PathImageToanCanhVeHinh))
+                return ketQua.PathImageToanCanhVeHinh;
+            return null;
+        }
+
+        private void HienChu()
+        {
+            if (objectBS.IsDoiChieuOK || !objectBS.IsDungDinhDangBS)
+            {
+                MainForm.configs.SetControlPropertyValue(labelThongTin, "BackColor", Color.Red);
+                MainForm.configs.SetControlPropertyValue(labelThongTin, "ForeColor", Color.White);
+            }
+            MainForm.configs.SetControlPropertyValue(labelThongTin, "Text", objectBS.BienSo + " \n" + objectBS.TenCam + " " + objectBS.EventDateTime.ToString("HH:mm:ss"));
         }
 
         public string MaUID = Ulid.NewUlid().ToString();

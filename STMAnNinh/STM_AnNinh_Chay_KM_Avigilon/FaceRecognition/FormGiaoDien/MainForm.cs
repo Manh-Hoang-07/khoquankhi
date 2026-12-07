@@ -881,7 +881,9 @@ namespace STM_AnNinh
 
                 //layout hiển thị ảnh liên tục
                 TableLayoutColumnStyleCollection styles3 = tableLayoutPanelDanhSach.ColumnStyles;
-                if (configs.rongPanelKhuonMat == 0)
+                // tắt nhận dạng khuôn mặt -> ẩn cột "Chưa xác định", phần trống tự chia theo tỉ lệ cho các cột còn lại
+                bool anCotKhuonMat = !StaticPool.isCoKhuonMat || configs.rongPanelKhuonMat == 0;
+                if (anCotKhuonMat)
                 {
                     //lable khuôn mặt
                     ColumnStyle style30 = styles3[0];
@@ -889,7 +891,7 @@ namespace STM_AnNinh
                 }
                 //panel khuon mat
                 ColumnStyle style31 = styles3[1];
-                style31.Width = (float)configs.rongPanelKhuonMat;
+                style31.Width = anCotKhuonMat ? 0 : (float)configs.rongPanelKhuonMat;
 
                 if (configs.rongPanelBienSo == 0)
                 {
@@ -1137,16 +1139,17 @@ namespace STM_AnNinh
             uc.NhanDangRoiDiCompleteEvent -= MainForm_NhanDangRoiDiCompleteEvent;
         }
 
-        // Chỉ ngắt camera i, chạy thao tác lưu cấu hình rồi chạy lại camera đó; các camera khác không bị gián đoạn.
-        // Camera đang không chạy (tắt, hoặc đã ngắt toàn bộ) thì chỉ lưu
-        private void SuaMotCamera(int i, Action luu)
+        // Chỉ ngắt camera i, chạy thao tác áp dụng cấu hình rồi chạy lại camera đó; các camera khác không bị gián đoạn.
+        // Camera đang không chạy (tắt, hoặc đã ngắt toàn bộ) thì chỉ lưu.
+        // Trả về mô tả lỗi nếu camera không chạy lại được, ngược lại null
+        private string SuaMotCamera(int i, Action luu)
         {
             ucCamera cu = i >= 0 && i < ucCameras.Length ? ucCameras[i] : null;
             Control khung = cu == null ? null : cu.Parent;
             if (khung == null || cu.CurrentCamera == null)
             {
                 luu();
-                return;
+                return null;
             }
 
             int viTri = Array.IndexOf(KhungCamera(), khung);
@@ -1169,6 +1172,18 @@ namespace STM_AnNinh
                 ChayCameraTaiKhung(i, viTri, khung);
                 Configuration.logger.Information("Chạy lại camera " + (i + 1) + ": " + dongHo.ElapsedMilliseconds + " ms");
             }
+            return ucCameras[i].LoiKhoiDong;
+        }
+
+        private void BaoLoiCameraKhoiDong()
+        {
+            var loi = new List<string>();
+            for (int i = 0; i < ucCameras.Length; i++)
+                if (ucCameras[i] != null && ucCameras[i].LoiKhoiDong != null)
+                    loi.Add("Camera " + (i + 1).ToString("00") + ": " + ucCameras[i].LoiKhoiDong);
+            if (loi.Count > 0)
+                MessageBox.Show(this, "Không mở được camera:\r\n" + string.Join("\r\n", loi), "Lỗi camera",
+                    MessageBoxButtons.OK, MessageBoxIcon.Warning);
         }
 
         // stop lane
@@ -1319,6 +1334,44 @@ namespace STM_AnNinh
             GiaiPhongAnh(the);
             the.Dispose();
         }
+
+        // Chèn thẻ mới lên đầu danh sách và bỏ thẻ cũ nhất. Danh sách có cả trăm thẻ, mỗi thẻ vài cửa sổ con:
+        // để Windows vẽ lại theo từng bước thì mỗi thẻ mới giữ luồng giao diện hàng chục ms. Tắt vẽ, xếp một lần rồi vẽ lại
+        private static void ThemTheLenDau(FlowLayoutPanel danhSach, Control the, int soToiDa)
+        {
+            // WM_SETREDRAW bật lại sẽ làm hiện cả cửa sổ đang ẩn, nên chỉ dùng khi danh sách đang hiển thị
+            bool tatVe = danhSach.IsHandleCreated && IsWindowVisible(danhSach.Handle);
+            if (tatVe)
+                SendMessage(danhSach.Handle, WM_SETREDRAW, 0, 0);
+            try
+            {
+                danhSach.SuspendLayout();
+                try
+                {
+                    danhSach.Controls.Add(the);
+                    danhSach.Controls.SetChildIndex(the, 0);
+                    if (danhSach.Controls.Count >= soToiDa)
+                        GoTheCanhBao(danhSach.Controls[danhSach.Controls.Count - 1]);
+                }
+                finally
+                {
+                    danhSach.ResumeLayout(true);
+                }
+            }
+            finally
+            {
+                if (tatVe)
+                {
+                    SendMessage(danhSach.Handle, WM_SETREDRAW, 1, 0);
+                    RedrawWindow(danhSach.Handle, IntPtr.Zero, IntPtr.Zero, RDW_INVALIDATE | RDW_ERASE | RDW_ALLCHILDREN | RDW_FRAME);
+                }
+            }
+        }
+
+        private const uint RDW_INVALIDATE = 0x0001, RDW_ERASE = 0x0004, RDW_ALLCHILDREN = 0x0080, RDW_FRAME = 0x0400;
+
+        [DllImport("user32.dll")]
+        private static extern bool RedrawWindow(IntPtr hWnd, IntPtr lprcUpdate, IntPtr hrgnUpdate, uint flags);
 
         // Dispose control không tự giải phóng PictureBox.Image. Ảnh trên thẻ được nạp riêng từ file nên giải phóng được
         private static void GiaiPhongAnh(Control control)
@@ -1747,13 +1800,7 @@ namespace STM_AnNinh
                         panelAnNinh ucCanhBaoAnNinh = new panelAnNinh();
                         ucCanhBaoAnNinh.ObjectAN = ketQuaDamDongVungCam;
 
-                        flpDSDamDongVungCam.Controls.Add(ucCanhBaoAnNinh);
-                        flpDSDamDongVungCam.SafeInvoke(d => d.Controls.SetChildIndex(ucCanhBaoAnNinh, 0));
-
-                        if (flpDSDamDongVungCam.Controls.Count >= configs.soKMXuLyHienThi)
-                        {
-                            GoTheCanhBao(flpDSDamDongVungCam.Controls[flpDSDamDongVungCam.Controls.Count - 1]);
-                        }
+                        ThemTheLenDau(flpDSDamDongVungCam, ucCanhBaoAnNinh, configs.soKMXuLyHienThi);
                         if (configs.thoiGianHienCanhBaoPopup > 0 && configs.phatAmThanh) /*Phát âm thanh cảnh báo*/
                         {
                             if (this.WindowState != FormWindowState.Minimized)
@@ -1833,6 +1880,8 @@ namespace STM_AnNinh
                                 //    Task.Run(() => SendReportZalo(kqBienSo));
                                 //}
 
+                                Bitmap anhThe = panelBienSo.NapAnhThuNho(kqBienSo);
+
                                 this.Invoke((MethodInvoker)delegate
                                 {
                                     if (configs.thoiGianHienCanhBaoPopup > 0 && configs.phatAmThanh) /*Phát âm thanh cảnh báo*/
@@ -1882,33 +1931,22 @@ namespace STM_AnNinh
                                     }
 
                                     panelBienSo ucBienSoXeCanhBao = new panelBienSo();
-                                    ucBienSoXeCanhBao.ObjectBS = kqBienSo;
+                                    ucBienSoXeCanhBao.GanDuLieu(kqBienSo, anhThe);
 
-                                    flpDSTrungKhop.Controls.Add(ucBienSoXeCanhBao);
-                                    flpDSTrungKhop.SafeInvoke(d => d.Controls.SetChildIndex(ucBienSoXeCanhBao, 0));
-                                    //
-                                    if (flpDSTrungKhop.Controls.Count >= configs.soKMCanhBaoHienThi)
-                                    {
-                                        GoTheCanhBao(flpDSTrungKhop.Controls[flpDSTrungKhop.Controls.Count - 1]);
-                                    }
+                                    ThemTheLenDau(flpDSTrungKhop, ucBienSoXeCanhBao, configs.soKMCanhBaoHienThi);
                                 });
                                 GuiMQTTEventBS(kqBienSo);
                             }
                             else if (kqBienSo.IsDungDinhDangBS)
                             {
+                                Bitmap anhThe = panelBienSo.NapAnhThuNho(kqBienSo);
                                 this.Invoke((MethodInvoker)delegate
                                 {
                                     //hiển thị panel danh sách khuôn mặt
                                     panelBienSo ucBienSoLienTuc = new panelBienSo();
-                                    ucBienSoLienTuc.ObjectBS = kqBienSo;
+                                    ucBienSoLienTuc.GanDuLieu(kqBienSo, anhThe);
 
-                                    flpDSBienSo.Controls.Add(ucBienSoLienTuc);
-                                    flpDSBienSo.SafeInvoke(d => d.Controls.SetChildIndex(ucBienSoLienTuc, 0));
-
-                                    if (flpDSBienSo.Controls.Count >= configs.soKMXuLyHienThi)
-                                    {
-                                        GoTheCanhBao(flpDSBienSo.Controls[flpDSBienSo.Controls.Count - 1]);
-                                    }
+                                    ThemTheLenDau(flpDSBienSo, ucBienSoLienTuc, configs.soKMXuLyHienThi);
                                 });
                                 GuiMQTTEventBS(kqBienSo);
                             }
@@ -1916,7 +1954,8 @@ namespace STM_AnNinh
 
                             // gửi về viewpro
 
-                            Task.Run(() => SendANPREventToViewPro(kqBienSo));
+                            if (isGuiViewPro)
+                                hangGuiViewPro.Them(() => SendANPREventToViewPro(kqBienSo));
                         }
                     }
                 }
@@ -1932,6 +1971,8 @@ namespace STM_AnNinh
         string reportServerIP = "192.168.40.145";
         string imageServerIP = "192.168.40.9";
         int reportServerPort = 10243;
+        // Cờ gửi biển số sang View100 ở địa chỉ trên. Đang tắt, đổi thành true nếu cần gửi
+        private readonly bool isGuiViewPro = false;
 
         private string ConvertPathImageToNetworkLink(string path, string ipMayXuLy = "127.0.0.1")
         {
@@ -1955,7 +1996,10 @@ namespace STM_AnNinh
             }
 
         }
-        private void SendANPREventToViewPro(object obj)
+        private readonly HangGuiNen hangGuiViewPro = new HangGuiNen("GuiViewPro", 2, 500);
+
+        // Trả về false khi không liên lạc được máy chủ
+        private bool SendANPREventToViewPro(object obj)
         {
             KetQuaObjectAI kqBienSo = (KetQuaObjectAI)obj;
 
@@ -2011,6 +2055,7 @@ namespace STM_AnNinh
             try
             {
                 var client = new RestSharp.RestClient("http://" + reportServerIP + ":" + reportServerPort + "/view100");
+                client.Timeout = 5000;
                 //client.Encoding = System.Text.Encoding.UTF8;
                 var request = new RestSharp.RestRequest
                 {
@@ -2034,10 +2079,18 @@ namespace STM_AnNinh
                 LogInfo_Debug("SendANPREventToViewPro.....");
                 LogInfo_Debug("aNPRObject.ownerImagePath : " + aNPRObject.ownerImagePath);
                 LogInfo_Debug("aNPRObject.vehicleImagePath : " + aNPRObject.vehicleImagePath);
+
+                if (response.ResponseStatus != RestSharp.ResponseStatus.Completed)
+                {
+                    Configuration.logger.Warning("Không gửi được biển số sang " + reportServerIP + ":" + reportServerPort + ": " + response.ErrorMessage);
+                    return false;
+                }
+                return true;
             }
             catch (Exception ex)
             {
                 configs.LogError(ex);
+                return false;
             }
 
         }
@@ -2377,6 +2430,8 @@ namespace STM_AnNinh
                 if (daDungCamera)
                     StartCamera();
                 StartMqttClient();
+                if (daDungCamera)
+                    BaoLoiCameraKhoiDong();
             }
         }
         #endregion
