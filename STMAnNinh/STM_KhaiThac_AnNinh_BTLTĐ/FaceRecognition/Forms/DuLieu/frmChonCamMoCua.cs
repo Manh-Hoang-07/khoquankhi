@@ -32,7 +32,7 @@ namespace STM_KhaiThac_AnNinh.Forms.DuLieu
         }
         private void frmEditPlateNumber_Load(object sender, EventArgs e)
         {
-            string[] tenCamera = DungChung.configs.LoadTenCameraMoCua();
+            string[] tenCamera = AppState.configs.LoadTenCameraMoCua();
             chkCam1.Text = tenCamera[0];
             chkCam2.Text = tenCamera[1];
             chkCam3.Text = tenCamera[2];

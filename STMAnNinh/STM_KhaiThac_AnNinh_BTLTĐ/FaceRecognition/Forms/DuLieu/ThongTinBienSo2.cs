@@ -57,7 +57,7 @@ namespace STM_KhaiThac_AnNinh.Forms.DuLieu
                 }
                 Configuration.logger.Information("hien bien so 2 " + vehicleImagePath);
 
-                ISearchResponse<BienSoLuuES> response = DungChung.configs.clientES.Search<BienSoLuuES>(s => s
+                ISearchResponse<BienSoLuuES> response = AppState.configs.clientES.Search<BienSoLuuES>(s => s
                        .Index(bangEvent) //or specify index via settings.DefaultIndex("mytweetindex");
                        .Size(1)
                        .Query(q => q
@@ -104,16 +104,16 @@ namespace STM_KhaiThac_AnNinh.Forms.DuLieu
                         string pathImageToanCanhVeHinh = item.Source.PathImageToanCanhVeHinh;
 
 
-                        if (!DungChung.configs.localReport)
+                        if (!AppState.configs.localReport)
                         {
-                            pathImageBienSo = DungChung.configs.ConvertPathImageToNetworkLink(item.Source.PathImageBienSo, item.Source.IPMay);
-                            pathImagePhuongTien = DungChung.configs.ConvertPathImageToNetworkLink(item.Source.PathImagePhuongTien, item.Source.IPMay);
-                            pathImageToanCanh = DungChung.configs.ConvertPathImageToNetworkLink(item.Source.PathImageToanCanh, item.Source.IPMay);
-                            pathImageToanCanhVeHinh = DungChung.configs.ConvertPathImageToNetworkLink(item.Source.PathImageToanCanhVeHinh, item.Source.IPMay);
+                            pathImageBienSo = AppState.configs.ConvertPathImageToNetworkLink(item.Source.PathImageBienSo, item.Source.IPMay);
+                            pathImagePhuongTien = AppState.configs.ConvertPathImageToNetworkLink(item.Source.PathImagePhuongTien, item.Source.IPMay);
+                            pathImageToanCanh = AppState.configs.ConvertPathImageToNetworkLink(item.Source.PathImageToanCanh, item.Source.IPMay);
+                            pathImageToanCanhVeHinh = AppState.configs.ConvertPathImageToNetworkLink(item.Source.PathImageToanCanhVeHinh, item.Source.IPMay);
                         }
 
-                        DungChung.configs.LoadAnh(pathImageBienSo, picMatDoiTuong0);
-                        DungChung.configs.LoadAnh(pathImageToanCanhVeHinh, picAnhDoiTuong);
+                        AppState.configs.LoadAnh(pathImageBienSo, picMatDoiTuong0);
+                        AppState.configs.LoadAnh(pathImageToanCanhVeHinh, picAnhDoiTuong);
 
                         //0-biển trắng 1-biển xanh 2-biển đỏ 3-biển vàng
                         string maubien = "Biển trắng";
@@ -287,7 +287,7 @@ namespace STM_KhaiThac_AnNinh.Forms.DuLieu
 
                 if (picAnhDoiTuong.Image != null)
                 {
-                    DungChung.configs.SaveImage((Bitmap)picAnhDoiTuong.Image, Application.StartupPath + "/XemAnh/XemAnh.jpg");
+                    AppState.configs.SaveImage((Bitmap)picAnhDoiTuong.Image, Application.StartupPath + "/XemAnh/XemAnh.jpg");
                 }
             }
             catch (Exception ex)
@@ -375,7 +375,7 @@ namespace STM_KhaiThac_AnNinh.Forms.DuLieu
         {
             try
             {
-                if (DungChung.configs.currentUser.Has("event_report.update"))
+                if (AppState.configs.currentUser.Has("event_report.update"))
                 {
                     frmXacNhanXuLyCanhBao frm = new frmXacNhanXuLyCanhBao();
                     if (frm.ShowDialog() == DialogResult.OK)
@@ -385,13 +385,13 @@ namespace STM_KhaiThac_AnNinh.Forms.DuLieu
                         string bangEvent = tenBang;
                         if (frm.LyDo == "Bỏ qua")
                         {
-                            var response = DungChung.configs.clientES.Update<BienSoLuuES, BienSoLuuES_KiemDuyet>(idEvent, d => d
+                            var response = AppState.configs.clientES.Update<BienSoLuuES, BienSoLuuES_KiemDuyet>(idEvent, d => d
                             .Index(bangEvent)
                             .Doc(new BienSoLuuES_KiemDuyet
                             {
                                 TocDoXe = 2,
                                 LyDoBoBienSo = frm.LyDo,
-                                ChucVu = DungChung.configs.currentUser.Name
+                                ChucVu = AppState.configs.currentUser.Name
                             }));
                             if (response.Result == Result.Updated)
                             {
@@ -400,13 +400,13 @@ namespace STM_KhaiThac_AnNinh.Forms.DuLieu
                         }
                         else
                         {
-                            var response = DungChung.configs.clientES.Update<BienSoLuuES, BienSoLuuES_KiemDuyet>(idEvent, d => d
+                            var response = AppState.configs.clientES.Update<BienSoLuuES, BienSoLuuES_KiemDuyet>(idEvent, d => d
                             .Index(bangEvent)
                             .Doc(new BienSoLuuES_KiemDuyet
                             {
                                 TocDoXe = 1,
                                 LyDoBoBienSo = frm.LyDo,
-                                ChucVu = DungChung.configs.currentUser.Name
+                                ChucVu = AppState.configs.currentUser.Name
                             }));
                             if (response.Result == Result.Updated)
                             {
@@ -414,13 +414,13 @@ namespace STM_KhaiThac_AnNinh.Forms.DuLieu
                             }    
                         }
 
-                        DungChung.configs.thongTinObjectKhongHienThi.idElasticBienSo = idElasticBienSo;
-                        DungChung.configs.thongTinObjectKhongHienThi.bangEvent = bangEvent;
-                        DungChung.configs.thongTinObjectKhongHienThi.canhbaoKMBSAN = 2;
+                        AppState.configs.thongTinObjectKhongHienThi.idElasticBienSo = idElasticBienSo;
+                        AppState.configs.thongTinObjectKhongHienThi.bangEvent = bangEvent;
+                        AppState.configs.thongTinObjectKhongHienThi.canhbaoKMBSAN = 2;
                         if(isCanhBao)
-                            DungChung.configs.thongTinObjectKhongHienThi.loaiCanhBaoChiTiet = "BienSoCanhBao";
+                            AppState.configs.thongTinObjectKhongHienThi.loaiCanhBaoChiTiet = "BienSoCanhBao";
                         else
-                            DungChung.configs.thongTinObjectKhongHienThi.loaiCanhBaoChiTiet = "BienSo";
+                            AppState.configs.thongTinObjectKhongHienThi.loaiCanhBaoChiTiet = "BienSo";
                     }
                 }
                 else
@@ -444,19 +444,19 @@ namespace STM_KhaiThac_AnNinh.Forms.DuLieu
             if (!isHienAnhTC)
             {
                 isHienAnhTC = true;
-                DungChung.configs.LoadAnh(currentFileAnhGoc + "TC.jpg", picAnhDoiTuong);
+                AppState.configs.LoadAnh(currentFileAnhGoc + "TC.jpg", picAnhDoiTuong);
                 if (picAnhDoiTuong.Image != null)
                 {
-                    DungChung.configs.SaveImage((Bitmap)picAnhDoiTuong.Image, Application.StartupPath + "/XemAnh/XemAnh.jpg");
+                    AppState.configs.SaveImage((Bitmap)picAnhDoiTuong.Image, Application.StartupPath + "/XemAnh/XemAnh.jpg");
                 }
             }
             else
             {
                 isHienAnhTC = false;
-                DungChung.configs.LoadAnh(currentFileAnhGoc + ".VeHinh.jpg", picAnhDoiTuong);
+                AppState.configs.LoadAnh(currentFileAnhGoc + ".VeHinh.jpg", picAnhDoiTuong);
                 if (picAnhDoiTuong.Image != null)
                 {
-                    DungChung.configs.SaveImage((Bitmap)picAnhDoiTuong.Image, Application.StartupPath + "/XemAnh/XemAnh.jpg");
+                    AppState.configs.SaveImage((Bitmap)picAnhDoiTuong.Image, Application.StartupPath + "/XemAnh/XemAnh.jpg");
                 }
             }
         }

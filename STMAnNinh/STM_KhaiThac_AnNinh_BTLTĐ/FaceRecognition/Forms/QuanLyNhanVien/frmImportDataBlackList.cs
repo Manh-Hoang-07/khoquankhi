@@ -306,14 +306,14 @@ namespace STM_KhaiThac_AnNinh.Forms.QuanLyNhanVien
                                     else
                                     {
                                         Vehicle checkXeDaTonTai = new Vehicle();
-                                        checkXeDaTonTai = DungChung.configs.vehicles.GetVehicleByPlateNumber(plateNumber);
+                                        checkXeDaTonTai = AppState.configs.vehicles.GetVehicleByPlateNumber(plateNumber);
 
                                         if (checkXeDaTonTai != null)
                                         {
                                             // Nếu tồn tại xe thì cập nhật
                                             rowCompleteCount++;
 
-                                            DungChung.configs.EditVehicle(checkXeDaTonTai,
+                                            AppState.configs.EditVehicle(checkXeDaTonTai,
                                                                             plateNumber,
                                                                             vehicleType,
                                                                             vehicleColor,
@@ -387,7 +387,7 @@ namespace STM_KhaiThac_AnNinh.Forms.QuanLyNhanVien
                                             xeBienSoDen.Status = status;
                                             xeBienSoDen.Description = description;
 
-                                            DungChung.configs.AddVehicle(xeBienSoDen);
+                                            AppState.configs.AddVehicle(xeBienSoDen);
 
                                             System.Threading.Thread.Sleep(1);
                                             UISync.Execute(() => row.DefaultCellStyle.BackColor = Color.Green);
@@ -424,7 +424,7 @@ namespace STM_KhaiThac_AnNinh.Forms.QuanLyNhanVien
             {
                 fileAnhMoi = "";
                 #region su dung Post
-                string diaChi = "http://" + DungChung.configs.apiFaceIP + ":" + DungChung.configs.apiFacePort.ToString();
+                string diaChi = "http://" + AppState.configs.apiFaceIP + ":" + AppState.configs.apiFacePort.ToString();
                 var client = new RestSharp.RestClient(diaChi);
 
                 client.Timeout = 60000;
@@ -482,7 +482,7 @@ namespace STM_KhaiThac_AnNinh.Forms.QuanLyNhanVien
 
         private void backgroundWorker1_RunWorkerCompleted(object sender, RunWorkerCompletedEventArgs e)
         {
-            DungChung.configs.LoadNhanviens();
+            AppState.configs.LoadNhanviens();
 
             labelImportStatus.SafeInvoke(d => d.Text = "ĐÃ NHẬP XONG " + rowCompleteCount + " ĐỐI TƯỢNG");
             MessageBox.Show("ĐÃ NHẬP XONG " + rowCompleteCount + " ĐỐI TƯỢNG", "THÔNG BÁO");

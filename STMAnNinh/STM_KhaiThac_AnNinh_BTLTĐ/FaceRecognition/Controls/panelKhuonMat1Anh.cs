@@ -26,17 +26,17 @@ namespace STM_KhaiThac_AnNinh.Controls
                 objectKM = value;
                 if (objectKM.IsDoiChieuOK)
                 {
-                    DungChung.configs.SetControlPropertyValue(labelThongTin, "Text", objectKM.TenDoiTuong + "\n" + objectKM.TenCam + " - " + objectKM.EventDateTime.ToString("HH:mm:ss"));
-                    DungChung.configs.SetControlPropertyValue(labelThongTin, "BackColor", Color.Red);
-                    DungChung.configs.SetControlPropertyValue(labelThongTin, "ForeColor", Color.White);
+                    AppState.configs.SetControlPropertyValue(labelThongTin, "Text", objectKM.TenDoiTuong + "\n" + objectKM.TenCam + " - " + objectKM.EventDateTime.ToString("HH:mm:ss"));
+                    AppState.configs.SetControlPropertyValue(labelThongTin, "BackColor", Color.Red);
+                    AppState.configs.SetControlPropertyValue(labelThongTin, "ForeColor", Color.White);
                 }
                 else
                 {
-                    DungChung.configs.SetControlPropertyValue(labelThongTin, "Text", objectKM.TenCam + " - " + objectKM.EventDateTime.ToString("HH:mm:ss"));
+                    AppState.configs.SetControlPropertyValue(labelThongTin, "Text", objectKM.TenCam + " - " + objectKM.EventDateTime.ToString("HH:mm:ss"));
                 }
 
                 Configuration.logger.Information("km " + objectKM.PathImageAIObj);
-                DungChung.configs.LoadAnh(objectKM.PathImageAIObj, pictureBoxFaceImage);
+                AppState.configs.LoadAnh(objectKM.PathImageAIObj, pictureBoxFaceImage);
             }
         }
         public string MaUID = "";//Ulid.NewUlid().ToString();
@@ -52,7 +52,7 @@ namespace STM_KhaiThac_AnNinh.Controls
             set
             {
                 if (value)
-                    DungChung.configs.SetControlPropertyValue(picGiaMao, "Image", Properties.Resources.giamao);
+                    AppState.configs.SetControlPropertyValue(picGiaMao, "Image", Properties.Resources.giamao);
             }
         }
         public bool HienLuaChon
@@ -63,7 +63,7 @@ namespace STM_KhaiThac_AnNinh.Controls
         {
             set
             {
-                DungChung.configs.SetControlPropertyValue(pictureBoxFaceImage, "Image", value);
+                AppState.configs.SetControlPropertyValue(pictureBoxFaceImage, "Image", value);
             }
         }
         public void setColor(Color color)

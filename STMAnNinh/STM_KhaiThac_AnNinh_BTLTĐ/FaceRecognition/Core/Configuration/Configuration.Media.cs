@@ -301,7 +301,7 @@ namespace STM_KhaiThac_AnNinh.Core
                             path2 = "http://" + ipMayXuLy + ":85/" + path2;
                         }
 
-                        string diaChi = "http://" + DungChung.configs.ipMayCATP + ":5500";
+                        string diaChi = "http://" + AppState.configs.ipMayCATP + ":5500";
 
 
                         var client = new RestSharp.RestClient(diaChi);
@@ -792,7 +792,7 @@ namespace STM_KhaiThac_AnNinh.Core
                         newRecHeight = bmp.Height - newRecY;
                     #endregion
 
-                    Bitmap bmpNew = DungChung.configs.CropImage(bmp, new Rectangle(newRecX, newRecY, newRecWidth, newRecHeight));
+                    Bitmap bmpNew = AppState.configs.CropImage(bmp, new Rectangle(newRecX, newRecY, newRecWidth, newRecHeight));
                     if (bmpNew != null)
                         listBimaps.Add(bmpNew);
                 }
@@ -885,7 +885,7 @@ namespace STM_KhaiThac_AnNinh.Core
                                 path2 = "http://" + ipMayXuLy + ":85/" + path2;
                             }
 
-                            string diaChi = "http://" + DungChung.configs.ipMayCATP + ":5500";
+                            string diaChi = "http://" + AppState.configs.ipMayCATP + ":5500";
                             var client = new RestSharp.RestClient(diaChi);
                          
                             client.Timeout = 6000;

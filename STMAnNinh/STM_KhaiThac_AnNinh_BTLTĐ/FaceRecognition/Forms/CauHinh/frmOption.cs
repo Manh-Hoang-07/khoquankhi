@@ -44,7 +44,7 @@ namespace STM_KhaiThac_AnNinh.Forms.CauHinh
 
 
                 // permission to save settings
-                btnSave.Enabled = DungChung.configs.currentUser.Has("system.manage");
+                btnSave.Enabled = AppState.configs.currentUser.Has("system.manage");
 
                 //// cho phép người sử dụng thu nhỏ chương trình xuống khay hệ thống
 
@@ -53,17 +53,17 @@ namespace STM_KhaiThac_AnNinh.Forms.CauHinh
                 txtCompanyName.ReadOnly = txtCompanyAddress.ReadOnly = StaticPool.isDemo;
                 btnOpenLogoFile.Enabled = !StaticPool.isDemo;
                 // nhập rỗng thì lưu rỗng và hiển thị rỗng (không tự điền giá trị mặc định)
-                txtCompanyName.Text = DungChung.configs.companyName;
-                txtCompanyAddress.Text = DungChung.configs.companyAddress;
-                txtWebsite.Text = DungChung.configs.companyWebsite;
-                txtTel.Text = DungChung.configs.companyTel;
+                txtCompanyName.Text = AppState.configs.companyName;
+                txtCompanyAddress.Text = AppState.configs.companyAddress;
+                txtWebsite.Text = AppState.configs.companyWebsite;
+                txtTel.Text = AppState.configs.companyTel;
 
-                txtCompanyAddressReport.Text = DungChung.configs.companyAddressReport;
-                txtCompanyNameReport.Text = DungChung.configs.companyNameReport;
+                txtCompanyAddressReport.Text = AppState.configs.companyAddressReport;
+                txtCompanyNameReport.Text = AppState.configs.companyNameReport;
 
-                if (DungChung.configs.logoCompanyImage != null)
+                if (AppState.configs.logoCompanyImage != null)
                 {
-                    picCompanyLogo.Image = DungChung.configs.logoCompanyImage;
+                    picCompanyLogo.Image = AppState.configs.logoCompanyImage;
                 }
                 else
                 {
@@ -75,38 +75,38 @@ namespace STM_KhaiThac_AnNinh.Forms.CauHinh
                 #region thông tin Option
                 // thông tin về thời gian hiện thị ảnh sau khi quẹt thẻ
 
-                StaticPool.SetValue(numSoBanGhiPhanTrang, DungChung.configs.soBanGhiPhanTrang);
-                StaticPool.SetValue(numSoKhuonMatPhanTrang, DungChung.configs.soKhuonMatPhanTrang);
+                StaticPool.SetValue(numSoBanGhiPhanTrang, AppState.configs.soBanGhiPhanTrang);
+                StaticPool.SetValue(numSoKhuonMatPhanTrang, AppState.configs.soKhuonMatPhanTrang);
 
-                StaticPool.SetValue(numTGGomNhom, DungChung.configs.tgGomNhom);
-                chkLuuKMKhongCoDacTrung.Checked = DungChung.configs.isLuuKMKhongCoDacTrung;
+                StaticPool.SetValue(numTGGomNhom, AppState.configs.tgGomNhom);
+                chkLuuKMKhongCoDacTrung.Checked = AppState.configs.isLuuKMKhongCoDacTrung;
         
-                StaticPool.SetValue(numNguongScoreThapNhat, (decimal)DungChung.configs.nguongScoreThapNhat);
-                StaticPool.SetValue(numNguongScoreCaoNhat, (decimal)DungChung.configs.nguongScoreCaoNhat);
-                StaticPool.SetValue(trackBar1, DungChung.configs.nguongChonTrackbarDoiChieu);
-                if(DungChung.configs.nguongChonTrackbarDoiChieu2 > 0)
-                    StaticPool.SetValue(trackBar2, DungChung.configs.nguongChonTrackbarDoiChieu2);
+                StaticPool.SetValue(numNguongScoreThapNhat, (decimal)AppState.configs.nguongScoreThapNhat);
+                StaticPool.SetValue(numNguongScoreCaoNhat, (decimal)AppState.configs.nguongScoreCaoNhat);
+                StaticPool.SetValue(trackBar1, AppState.configs.nguongChonTrackbarDoiChieu);
+                if(AppState.configs.nguongChonTrackbarDoiChieu2 > 0)
+                    StaticPool.SetValue(trackBar2, AppState.configs.nguongChonTrackbarDoiChieu2);
 
-                StaticPool.SetValue(numDoRongKMNguong2, DungChung.configs.doRongKMNguong2);
+                StaticPool.SetValue(numDoRongKMNguong2, AppState.configs.doRongKMNguong2);
 
-                StaticPool.SetValue(numGHKetQuaTrongElasticSearch, DungChung.configs.ghKetQuaTrongElasticSearch);
-                StaticPool.SetValue(numSoThangLuuDuLieuFaceSearch, DungChung.configs.soThangLuuDuLieuFaceSearch);
-                chkGomNhomDoiChieuGiong.Checked = DungChung.configs.isGomNhomDoiChieuGiong;
-                chkGomNhomDoiChieuKhac.Checked = DungChung.configs.isGomNhomDoiChieuKhac;
-                StaticPool.SetValue(numScoreGHGomNhomNguoiLa, (decimal)DungChung.configs.diemGHGomNhomDoiChieuKhac);
-                chkTuoiGioiTinh.Checked = DungChung.configs.isTuoiGioiTinh;
-                chkHienKemAnhDK.Checked = DungChung.configs.isHienKemAnhDangKy;
-                chkDatNguongRiengChoMatRoNet.Checked = DungChung.configs.isDatNguongRiengChoMatRoNet;
+                StaticPool.SetValue(numGHKetQuaTrongElasticSearch, AppState.configs.ghKetQuaTrongElasticSearch);
+                StaticPool.SetValue(numSoThangLuuDuLieuFaceSearch, AppState.configs.soThangLuuDuLieuFaceSearch);
+                chkGomNhomDoiChieuGiong.Checked = AppState.configs.isGomNhomDoiChieuGiong;
+                chkGomNhomDoiChieuKhac.Checked = AppState.configs.isGomNhomDoiChieuKhac;
+                StaticPool.SetValue(numScoreGHGomNhomNguoiLa, (decimal)AppState.configs.diemGHGomNhomDoiChieuKhac);
+                chkTuoiGioiTinh.Checked = AppState.configs.isTuoiGioiTinh;
+                chkHienKemAnhDK.Checked = AppState.configs.isHienKemAnhDangKy;
+                chkDatNguongRiengChoMatRoNet.Checked = AppState.configs.isDatNguongRiengChoMatRoNet;
                 panel2.Enabled = chkDatNguongRiengChoMatRoNet.Checked;
-                chkFaceEmotion.Checked = DungChung.configs.isFaceEmotion;
-                chkFaceKhauTrang.Checked = DungChung.configs.isFaceKhauTrangKinhRau;
+                chkFaceEmotion.Checked = AppState.configs.isFaceEmotion;
+                chkFaceKhauTrang.Checked = AppState.configs.isFaceKhauTrangKinhRau;
                              
-                chkHienMauDoiTuong.Checked = DungChung.configs.isHienMauDoiTuongCanhBao;
-                StaticPool.SetValue(numTGHienCanhBao, DungChung.configs.thoiGianHienCanhBaoPopup);
+                chkHienMauDoiTuong.Checked = AppState.configs.isHienMauDoiTuongCanhBao;
+                StaticPool.SetValue(numTGHienCanhBao, AppState.configs.thoiGianHienCanhBaoPopup);
 
                 #endregion
 
-                switch (DungChung.configs.CheDoXoaDuLieu)
+                switch (AppState.configs.CheDoXoaDuLieu)
                 {
                     case 0:
                         radKhongXoa.Checked = true;
@@ -119,19 +119,19 @@ namespace STM_KhaiThac_AnNinh.Forms.CauHinh
                         break;
                 }
 
-                StaticPool.SetValue(numSoNgayXoaDuLieuTuDong, DungChung.configs.soNgayTuDongXoaDuLieu);
-                if (DungChung.configs.dungLuongXoaTran <= 0)
-                    DungChung.configs.dungLuongXoaTran = 1;
+                StaticPool.SetValue(numSoNgayXoaDuLieuTuDong, AppState.configs.soNgayTuDongXoaDuLieu);
+                if (AppState.configs.dungLuongXoaTran <= 0)
+                    AppState.configs.dungLuongXoaTran = 1;
 
-                StaticPool.SetValue(numDungLuongXoaTran, DungChung.configs.dungLuongXoaTran);
-                chkIO.Checked = DungChung.configs.isIO;
-                chkSMS.Checked = DungChung.configs.isSMS;
-                chkEmail.Checked = DungChung.configs.isEmail;
-                txtAPIFaceIP.Text = DungChung.configs.apiFaceIP;
-                StaticPool.SetValue(numAPIFacePort, DungChung.configs.apiFacePort);
-                txtAPIFaceKey.Text = DungChung.configs.apiFaceKey;
-                txtDuongDanVLC.Text = DungChung.configs.vlcLink;
-                chkMayNoiBoCATP.Checked = DungChung.configs.isMayNoiBoCATP;
+                StaticPool.SetValue(numDungLuongXoaTran, AppState.configs.dungLuongXoaTran);
+                chkIO.Checked = AppState.configs.isIO;
+                chkSMS.Checked = AppState.configs.isSMS;
+                chkEmail.Checked = AppState.configs.isEmail;
+                txtAPIFaceIP.Text = AppState.configs.apiFaceIP;
+                StaticPool.SetValue(numAPIFacePort, AppState.configs.apiFacePort);
+                txtAPIFaceKey.Text = AppState.configs.apiFaceKey;
+                txtDuongDanVLC.Text = AppState.configs.vlcLink;
+                chkMayNoiBoCATP.Checked = AppState.configs.isMayNoiBoCATP;
                 trackBar1_Scroll(null, null);
                 trackBar2_Scroll(null, null);
 
@@ -176,83 +176,83 @@ namespace STM_KhaiThac_AnNinh.Forms.CauHinh
             // khởi động cùng với windows
             SystemUntils.SetProgramStartWithWindows(this.ProductName, chkAutoStartWithWindows.Checked);
             // fullscreen
-            DungChung.configs.isLockMaxMinProgram = chkPermitMaxMinProgram.Checked;
-            DungChung.configs.isKhoiDongLaiPMLuc0Gio = chkKhoiDongLaiPMLuc0Gio.Checked;
+            AppState.configs.isLockMaxMinProgram = chkPermitMaxMinProgram.Checked;
+            AppState.configs.isKhoiDongLaiPMLuc0Gio = chkKhoiDongLaiPMLuc0Gio.Checked;
 
             if (radKhongXoa.Checked)
-                DungChung.configs.CheDoXoaDuLieu = 0;
+                AppState.configs.CheDoXoaDuLieu = 0;
             else if (radXoaTheoNgay.Checked)
-                DungChung.configs.CheDoXoaDuLieu = 1;
+                AppState.configs.CheDoXoaDuLieu = 1;
             else if (radXoaTran.Checked)
-                DungChung.configs.CheDoXoaDuLieu = 2;
+                AppState.configs.CheDoXoaDuLieu = 2;
 
-            DungChung.configs.soNgayTuDongXoaDuLieu = (int)numSoNgayXoaDuLieuTuDong.Value;
-            DungChung.configs.dungLuongXoaTran = (int)numDungLuongXoaTran.Value;
-            if (DungChung.configs.dungLuongXoaTran > 100) //100gb
+            AppState.configs.soNgayTuDongXoaDuLieu = (int)numSoNgayXoaDuLieuTuDong.Value;
+            AppState.configs.dungLuongXoaTran = (int)numDungLuongXoaTran.Value;
+            if (AppState.configs.dungLuongXoaTran > 100) //100gb
             {
                 string tenOCung = "D";
                 double fullspace = 0;
-                if (DungChung.configs.CheckDungLuongFullOCung(tenOCung, ref fullspace))
+                if (AppState.configs.CheckDungLuongFullOCung(tenOCung, ref fullspace))
                 {
                     double half_FullSpace = fullspace / 2;
-                    if (DungChung.configs.dungLuongXoaTran > half_FullSpace)
+                    if (AppState.configs.dungLuongXoaTran > half_FullSpace)
                     {
                         MessageBox.Show(StaticPool.language != "en-US" ? "Dung lượng xóa tràn lớn hơn nửa dung lượng ổ cứng !!!" : "The overflow deletion capacity is larger than half of the hard drive capacity!!!");
-                        DungChung.configs.dungLuongXoaTran = (int)half_FullSpace;
+                        AppState.configs.dungLuongXoaTran = (int)half_FullSpace;
                     }
                 }
             }
 
-            DungChung.configs.apiFaceIP = txtAPIFaceIP.Text;
-            DungChung.configs.apiFacePort = (int)numAPIFacePort.Value;
-            DungChung.configs.apiFaceKey = txtAPIFaceKey.Text;
+            AppState.configs.apiFaceIP = txtAPIFaceIP.Text;
+            AppState.configs.apiFacePort = (int)numAPIFacePort.Value;
+            AppState.configs.apiFaceKey = txtAPIFaceKey.Text;
 
-            DungChung.configs.vlcLink = txtDuongDanVLC.Text;
-            DungChung.configs.isMayNoiBoCATP = chkMayNoiBoCATP.Checked;
+            AppState.configs.vlcLink = txtDuongDanVLC.Text;
+            AppState.configs.isMayNoiBoCATP = chkMayNoiBoCATP.Checked;
             #endregion
 
             #region các giá trị trong Option
 
-            DungChung.configs.soBanGhiPhanTrang = (int)numSoBanGhiPhanTrang.Value;
-            DungChung.configs.soKhuonMatPhanTrang = (int)numSoKhuonMatPhanTrang.Value;
+            AppState.configs.soBanGhiPhanTrang = (int)numSoBanGhiPhanTrang.Value;
+            AppState.configs.soKhuonMatPhanTrang = (int)numSoKhuonMatPhanTrang.Value;
 
-            DungChung.configs.isIO = chkIO.Checked;
-            DungChung.configs.isSMS = chkSMS.Checked;
-            DungChung.configs.isEmail = chkEmail.Checked;
+            AppState.configs.isIO = chkIO.Checked;
+            AppState.configs.isSMS = chkSMS.Checked;
+            AppState.configs.isEmail = chkEmail.Checked;
 
-            DungChung.configs.isLuuKMKhongCoDacTrung = chkLuuKMKhongCoDacTrung.Checked;
+            AppState.configs.isLuuKMKhongCoDacTrung = chkLuuKMKhongCoDacTrung.Checked;
       
-            DungChung.configs.tgGomNhom = (int)numTGGomNhom.Value;
+            AppState.configs.tgGomNhom = (int)numTGGomNhom.Value;
 
-            DungChung.configs.nguongScoreThapNhat = (double)numNguongScoreThapNhat.Value;
-            DungChung.configs.nguongScoreCaoNhat = (double)numNguongScoreCaoNhat.Value;
-            DungChung.configs.nguongChonTrackbarDoiChieu = (int)trackBar1.Value;
-            DungChung.configs.nguongChonTrackbarDoiChieu2 = (int)trackBar2.Value;
-            DungChung.configs.isDatNguongRiengChoMatRoNet = chkDatNguongRiengChoMatRoNet.Checked;
-            DungChung.configs.doRongKMNguong2 = (int)numDoRongKMNguong2.Value;
+            AppState.configs.nguongScoreThapNhat = (double)numNguongScoreThapNhat.Value;
+            AppState.configs.nguongScoreCaoNhat = (double)numNguongScoreCaoNhat.Value;
+            AppState.configs.nguongChonTrackbarDoiChieu = (int)trackBar1.Value;
+            AppState.configs.nguongChonTrackbarDoiChieu2 = (int)trackBar2.Value;
+            AppState.configs.isDatNguongRiengChoMatRoNet = chkDatNguongRiengChoMatRoNet.Checked;
+            AppState.configs.doRongKMNguong2 = (int)numDoRongKMNguong2.Value;
 
-            DungChung.configs.ghKetQuaTrongElasticSearch = (int)numGHKetQuaTrongElasticSearch.Value;
-            DungChung.configs.soThangLuuDuLieuFaceSearch = (int)numSoThangLuuDuLieuFaceSearch.Value;
-            DungChung.configs.isGomNhomDoiChieuGiong = chkGomNhomDoiChieuGiong.Checked;
-            DungChung.configs.isGomNhomDoiChieuKhac = chkGomNhomDoiChieuKhac.Checked;
-            DungChung.configs.diemGHGomNhomDoiChieuKhac = (double)numScoreGHGomNhomNguoiLa.Value;
-            DungChung.configs.isTuoiGioiTinh = chkTuoiGioiTinh.Checked;
-            DungChung.configs.isHienKemAnhDangKy = chkHienKemAnhDK.Checked;
-            DungChung.configs.isFaceEmotion = chkFaceEmotion.Checked;
-            DungChung.configs.isFaceKhauTrangKinhRau = chkFaceKhauTrang.Checked;
+            AppState.configs.ghKetQuaTrongElasticSearch = (int)numGHKetQuaTrongElasticSearch.Value;
+            AppState.configs.soThangLuuDuLieuFaceSearch = (int)numSoThangLuuDuLieuFaceSearch.Value;
+            AppState.configs.isGomNhomDoiChieuGiong = chkGomNhomDoiChieuGiong.Checked;
+            AppState.configs.isGomNhomDoiChieuKhac = chkGomNhomDoiChieuKhac.Checked;
+            AppState.configs.diemGHGomNhomDoiChieuKhac = (double)numScoreGHGomNhomNguoiLa.Value;
+            AppState.configs.isTuoiGioiTinh = chkTuoiGioiTinh.Checked;
+            AppState.configs.isHienKemAnhDangKy = chkHienKemAnhDK.Checked;
+            AppState.configs.isFaceEmotion = chkFaceEmotion.Checked;
+            AppState.configs.isFaceKhauTrangKinhRau = chkFaceKhauTrang.Checked;
 
-            DungChung.configs.isHienMauDoiTuongCanhBao = chkHienMauDoiTuong.Checked;         
-            DungChung.configs.thoiGianHienCanhBaoPopup = (int)numTGHienCanhBao.Value;
+            AppState.configs.isHienMauDoiTuongCanhBao = chkHienMauDoiTuong.Checked;         
+            AppState.configs.thoiGianHienCanhBaoPopup = (int)numTGHienCanhBao.Value;
             #endregion
 
             // update database
-            DungChung.configs.SaveAppSettingFile();            
-            DungChung.configs.UpdateOption();
+            AppState.configs.SaveAppSettingFile();            
+            AppState.configs.UpdateOption();
 
-            DungChung.configs.logoCompanyImage = DungChung.configs.resizeImage((Bitmap)picCompanyLogo.Image, 320, 240);
-            DungChung.configs.UpdateCompanyInfo(txtCompanyName.Text, txtCompanyAddress.Text, txtTel.Text, txtWebsite.Text, picCompanyLogo.Image, txtCompanyNameReport.Text, txtCompanyAddressReport.Text);
+            AppState.configs.logoCompanyImage = AppState.configs.resizeImage((Bitmap)picCompanyLogo.Image, 320, 240);
+            AppState.configs.UpdateCompanyInfo(txtCompanyName.Text, txtCompanyAddress.Text, txtTel.Text, txtWebsite.Text, picCompanyLogo.Image, txtCompanyNameReport.Text, txtCompanyAddressReport.Text);
 
-            DungChung.configs.UpdateCapNhapThongTin();   
+            AppState.configs.UpdateCapNhapThongTin();   
         }        
         #endregion
 
@@ -317,13 +317,13 @@ namespace STM_KhaiThac_AnNinh.Forms.CauHinh
             {
                 string server_path = "http://" + txtAPIFaceIP.Text + ":" + numAPIFacePort.Value.ToString() + "/getMacActive";
                 // Goi len server va tra ve ket qua                
-                string retStr = DungChung.configs.sendGet(server_path);
+                string retStr = AppState.configs.sendGet(server_path);
 
                 if (retStr != "")
                 {
                     string key = "ToiYeuBienBac=" + retStr.ToUpper();
-                    DungChung.configs.apiFaceKey = DungChung.configs.Encrypt(key);
-                    txtAPIFaceKey.Text = DungChung.configs.apiFaceKey;
+                    AppState.configs.apiFaceKey = AppState.configs.Encrypt(key);
+                    txtAPIFaceKey.Text = AppState.configs.apiFaceKey;
 
 
                 }

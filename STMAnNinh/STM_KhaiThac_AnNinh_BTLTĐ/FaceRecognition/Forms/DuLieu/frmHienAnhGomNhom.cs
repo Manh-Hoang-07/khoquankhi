@@ -51,7 +51,7 @@ namespace STM_KhaiThac_AnNinh.Forms.DuLieu
                 lblNgay.Text = "Ngày " + evDateTime.ToString("dd/MM/yyyy");
                 DateTime dtFrom = new DateTime(evDateTime.Year, evDateTime.Month, evDateTime.Day, 0, 0, 0);
                 DateTime dtTo = new DateTime(evDateTime.Year, evDateTime.Month, evDateTime.Day, 23, 59, 59);
-                DataTable dt = DungChung.configs.Repo.Reports.FaceGroup(idEventMin, DungChung.configs.bienDoID_GomNhom, maUID);
+                DataTable dt = AppState.configs.Repo.Reports.FaceGroup(idEventMin, AppState.configs.bienDoID_GomNhom, maUID);
 
                 if (dt != null && dt.Rows.Count > 0)
                 {

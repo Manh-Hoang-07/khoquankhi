@@ -78,48 +78,48 @@ namespace STM_KhaiThac_AnNinh.Controls
                         {
                             if (mayTinh_Object.trangThaiIP == 2)//ok
                             {
-                                DungChung.configs.SetControlPropertyValue(picIO, "Image", Properties.Resources.OK);
+                                AppState.configs.SetControlPropertyValue(picIO, "Image", Properties.Resources.OK);
 
                             }
                             else if (mayTinh_Object.trangThaiIP == 1)//loi
                             {
-                                DungChung.configs.SetControlPropertyValue(picIO, "Image", Properties.Resources.NG);
+                                AppState.configs.SetControlPropertyValue(picIO, "Image", Properties.Resources.NG);
 
                             }
                             else if (mayTinh_Object.trangThaiIP == 0)//chua lam gi
                             {
-                                DungChung.configs.SetControlPropertyValue(picIO, "Image", Properties.Resources.NA);
+                                AppState.configs.SetControlPropertyValue(picIO, "Image", Properties.Resources.NA);
 
                             }
                         }
 
-                        DungChung.configs.SetControlPropertyValue(lblCPU, "Text", mayTinh_Object.cpu);
-                        DungChung.configs.SetControlPropertyValue(lblRam, "Text", mayTinh_Object.ram);
-                        DungChung.configs.SetControlPropertyValue(lblNetworkDownload, "Text", mayTinh_Object.download);
-                        DungChung.configs.SetControlPropertyValue(lblNetworkUpload, "Text", mayTinh_Object.upload);
-                        DungChung.configs.SetControlPropertyValue(lblDiskSSD, "Text", mayTinh_Object.ssd);
-                        DungChung.configs.SetControlPropertyValue(lblDiskData, "Text", mayTinh_Object.data);
+                        AppState.configs.SetControlPropertyValue(lblCPU, "Text", mayTinh_Object.cpu);
+                        AppState.configs.SetControlPropertyValue(lblRam, "Text", mayTinh_Object.ram);
+                        AppState.configs.SetControlPropertyValue(lblNetworkDownload, "Text", mayTinh_Object.download);
+                        AppState.configs.SetControlPropertyValue(lblNetworkUpload, "Text", mayTinh_Object.upload);
+                        AppState.configs.SetControlPropertyValue(lblDiskSSD, "Text", mayTinh_Object.ssd);
+                        AppState.configs.SetControlPropertyValue(lblDiskData, "Text", mayTinh_Object.data);
 
-                        DungChung.configs.SetControlPropertyValue(lblPhanMem1, "Text", mayTinh_Object.phanMem1);
-                        DungChung.configs.SetControlPropertyValue(lblPhanMem2, "Text", mayTinh_Object.phanMem2);
-                        DungChung.configs.SetControlPropertyValue(lblPhanMem3, "Text", mayTinh_Object.phanMem3);
+                        AppState.configs.SetControlPropertyValue(lblPhanMem1, "Text", mayTinh_Object.phanMem1);
+                        AppState.configs.SetControlPropertyValue(lblPhanMem2, "Text", mayTinh_Object.phanMem2);
+                        AppState.configs.SetControlPropertyValue(lblPhanMem3, "Text", mayTinh_Object.phanMem3);
                     }
 
                     if (lastEventXuLy.AddMinutes(1) <= DateTime.Now)
                     {
                         //đưa giá trị info về N/A
-                        DungChung.configs.SetControlPropertyValue(picIO, "Image", Properties.Resources.NA);
+                        AppState.configs.SetControlPropertyValue(picIO, "Image", Properties.Resources.NA);
 
-                        DungChung.configs.SetControlPropertyValue(lblCPU, "Text", "CPU ...");
-                        DungChung.configs.SetControlPropertyValue(lblRam, "Text", "RAM ...");
-                        DungChung.configs.SetControlPropertyValue(lblNetworkDownload, "Text", "Download ...");
-                        DungChung.configs.SetControlPropertyValue(lblNetworkUpload, "Text", "Upload ...");
-                        DungChung.configs.SetControlPropertyValue(lblDiskSSD, "Text", "SSD (C) ...");
-                        DungChung.configs.SetControlPropertyValue(lblDiskData, "Text", "DATA (D) ...");
+                        AppState.configs.SetControlPropertyValue(lblCPU, "Text", "CPU ...");
+                        AppState.configs.SetControlPropertyValue(lblRam, "Text", "RAM ...");
+                        AppState.configs.SetControlPropertyValue(lblNetworkDownload, "Text", "Download ...");
+                        AppState.configs.SetControlPropertyValue(lblNetworkUpload, "Text", "Upload ...");
+                        AppState.configs.SetControlPropertyValue(lblDiskSSD, "Text", "SSD (C) ...");
+                        AppState.configs.SetControlPropertyValue(lblDiskData, "Text", "DATA (D) ...");
 
-                        DungChung.configs.SetControlPropertyValue(lblPhanMem1, "Text", mayTinhGSObject.tenPM1);
-                        DungChung.configs.SetControlPropertyValue(lblPhanMem2, "Text", mayTinhGSObject.tenPM2);
-                        DungChung.configs.SetControlPropertyValue(lblPhanMem3, "Text", mayTinhGSObject.tenPM3);
+                        AppState.configs.SetControlPropertyValue(lblPhanMem1, "Text", mayTinhGSObject.tenPM1);
+                        AppState.configs.SetControlPropertyValue(lblPhanMem2, "Text", mayTinhGSObject.tenPM2);
+                        AppState.configs.SetControlPropertyValue(lblPhanMem3, "Text", mayTinhGSObject.tenPM3);
                     }
                 }
                 catch (Exception ex)

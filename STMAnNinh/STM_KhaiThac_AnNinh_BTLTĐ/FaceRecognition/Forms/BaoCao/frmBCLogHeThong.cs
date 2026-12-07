@@ -40,7 +40,7 @@ namespace STM_KhaiThac_AnNinh.Forms.BaoCao
             panelThangNam.Location = new Point(26, 61);
             panelThangNam.Visible = false;
 
-            DateTime dateTime = DungChung.configs.GetDateTimeFromServer();
+            DateTime dateTime = AppState.configs.GetDateTimeFromServer();
             cbxYear.Items.Add(dateTime.Year);
             cbxYear.Items.Add(dateTime.Year - 1);
             cbxYear.Items.Add(dateTime.Year - 2);
@@ -110,7 +110,7 @@ namespace STM_KhaiThac_AnNinh.Forms.BaoCao
                     printTitle1 = StaticPool.language != "en-US" ? "Quý " : "Quarter " + cbxQuy.Text + StaticPool.language != "en-US" ? " năm " : " year " + cbxYear.Text;
                 }
 
-                DataTable dtLog = DungChung.configs.Repo.Reports.Logs(dateFrom, dateTo, "", "", true);
+                DataTable dtLog = AppState.configs.Repo.Reports.Logs(dateFrom, dateTo, "", "", true);
                 baoCaoLog(dataGridView, dtLog);
             }
             catch (Exception ex)
@@ -153,8 +153,8 @@ namespace STM_KhaiThac_AnNinh.Forms.BaoCao
             ExportDGV.PrintDateTime = true;
             ExportDGV.PrintNotice = false;
             ExportDGV.FitToPageWidth = false;
-            ExportDGV.CompanyName = DungChung.configs.companyName;
-            ExportDGV.CompanyAddress = DungChung.configs.companyAddress;
+            ExportDGV.CompanyName = AppState.configs.companyName;
+            ExportDGV.CompanyAddress = AppState.configs.companyAddress;
             ExportDGV.Export(dataGridView);
         }
 

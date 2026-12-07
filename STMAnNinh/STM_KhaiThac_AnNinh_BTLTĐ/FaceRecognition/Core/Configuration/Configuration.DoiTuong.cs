@@ -199,7 +199,7 @@ namespace STM_KhaiThac_AnNinh.Core
                     nhanViens.Add(nhanVien);      
 
                     string mota = "Thêm mới thông tin nhân viên, họ tên " + nhanVien.HoTen + ", điện thoại: " + nhanVien.DienThoai + ", phòng ban: " + nhanVien.PhongBan;
-                    DungChung.configs.GhiLog(mota);
+                    AppState.configs.GhiLog(mota);
 
                     //luu vao ElasticSearch
                     if (nhanVien.ThongTinKhuonMat != null && nhanVien.ThongTinKhuonMat.Count > 0)
@@ -358,7 +358,7 @@ namespace STM_KhaiThac_AnNinh.Core
                 {
                     //Log
                     string mota = "Sửa thông tin nhóm, họ tên " + nhanVien_Moi.HoTen;
-                    DungChung.configs.GhiLog(mota);
+                    AppState.configs.GhiLog(mota);
                     return true;
                 }
 
@@ -381,7 +381,7 @@ namespace STM_KhaiThac_AnNinh.Core
                 {
                     //Log
                     string mota = "Sửa thông tin nhân viên, họ tên " + nhanVien_Moi.HoTen;
-                    DungChung.configs.GhiLog(mota);
+                    AppState.configs.GhiLog(mota);
                     //luu vao ElasticSearch
                     if (nhanVien_Moi.ThongTinKhuonMat != null && nhanVien_Moi.ThongTinKhuonMat.Count > 0)
                     {
@@ -418,7 +418,7 @@ namespace STM_KhaiThac_AnNinh.Core
                 nhanViens.Remove(nhanVien);
 
                 string mota = "Xoá thông tin nhân viên, họ tên " + nhanVien.HoTen;
-                DungChung.configs.GhiLog(mota);
+                AppState.configs.GhiLog(mota);
 
                 XoaFaceDangKyElastic(nhanVien.ID.ToString());
 
@@ -573,7 +573,7 @@ namespace STM_KhaiThac_AnNinh.Core
 
 
                 string mota = "Thêm điểm giám sát " + diemGiamSat.MaSoDiemGS.ToString() + "--" + diemGiamSat.TenDiemGS;
-                DungChung.configs.GhiLog(mota);
+                AppState.configs.GhiLog(mota);
 
 
 
@@ -631,7 +631,7 @@ namespace STM_KhaiThac_AnNinh.Core
                 {
                     diemGiamSat = diemGiamSatNew;
                     string mota = "Sửa điểm giám sát " + diemGiamSat.TenDiemGS;
-                    DungChung.configs.GhiLog(mota);
+                    AppState.configs.GhiLog(mota);
                     return true;
                 }
                 return false;
@@ -650,7 +650,7 @@ namespace STM_KhaiThac_AnNinh.Core
             try
             {
                 string mota = "xóa điểm giám sát " + diemGiamSat.MaSoDiemGS.ToString() +"--" + diemGiamSat.TenDiemGS;
-                DungChung.configs.GhiLog(mota);
+                AppState.configs.GhiLog(mota);
 
                 if (Try(() => Repo.Points.Delete(diemGiamSat.ID)))
                 {
@@ -904,12 +904,12 @@ namespace STM_KhaiThac_AnNinh.Core
                 if (status == 0)
                 {
                     string mota = "thêm biển số đen " + plateNumber;
-                    DungChung.configs.GhiLog(mota);
+                    AppState.configs.GhiLog(mota);
                 }
                 else
                 {
                     string mota = "thêm biển số đặc biệt " + plateNumber;
-                    DungChung.configs.GhiLog(mota);
+                    AppState.configs.GhiLog(mota);
                 }
                 var vRec = RepoMap.Vehicle(0, plateNumber, vehicleType, vehicleColor, vehicleBrand, vehicleModel, vehicleGroup, vehicleDetailInfo, ownerCode, ownerName, ownerBirthday, ownerSex, ownerPhone, ownerAddress, ownerGroup, ownerCompany, ownerDepartment, ownerDetailInfo, nhom, ngayPhatLenhTruyTim, donViTruyTim, lyDoTruyTim, donViCanCanhBao, blackList, blackListGroupName, whiteList, whiteListGroupName, status, description);
                 if (Try(() => Repo.Vehicles.Insert(vRec) > 0))
@@ -962,13 +962,13 @@ namespace STM_KhaiThac_AnNinh.Core
                 if (status == 0)
                 {
                     string mota = "thêm biển số đen " + plateNumber;
-                    DungChung.configs.GhiLog(mota);
+                    AppState.configs.GhiLog(mota);
 
                 }
                 else
                 {
                     string mota = "thêm biển số đặc biệt " + plateNumber;
-                    DungChung.configs.GhiLog(mota);
+                    AppState.configs.GhiLog(mota);
 
                 }
                 var vRec = RepoMap.Vehicle(0, plateNumber, vehicleType, vehicleColor, vehicleBrand, vehicleModel, vehicleGroup, vehicleDetailInfo, ownerCode, ownerName, ownerBirthday, ownerSex, ownerPhone, ownerAddress, ownerGroup, ownerCompany, ownerDepartment, ownerDetailInfo, nhom, ngayPhatLenhTruyTim, donViTruyTim, lyDoTruyTim, donViCanCanhBao, blackList, blackListGroupName, whiteList, whiteListGroupName, status, description);
@@ -999,13 +999,13 @@ namespace STM_KhaiThac_AnNinh.Core
                 if (status == 0)
                 {
                     string mota = "sửa biển số đen " + plateNumber;
-                    DungChung.configs.GhiLog(mota);
+                    AppState.configs.GhiLog(mota);
 
                 }
                 else
                 {
                     string mota = "sửa biển số đặc biệt " + plateNumber;
-                    DungChung.configs.GhiLog(mota);
+                    AppState.configs.GhiLog(mota);
 
                 }
 
@@ -1065,13 +1065,13 @@ namespace STM_KhaiThac_AnNinh.Core
                 if (vehicle.Status == 0)
                 {
                     string mota = "xóa biển số đen " + vehicle.PlateNumber;
-                    DungChung.configs.GhiLog(mota);
+                    AppState.configs.GhiLog(mota);
 
                 }
                 else
                 {
                     string mota = "xóa biển số đặc biệt " + vehicle.PlateNumber;
-                    DungChung.configs.GhiLog(mota);
+                    AppState.configs.GhiLog(mota);
 
                 }
 

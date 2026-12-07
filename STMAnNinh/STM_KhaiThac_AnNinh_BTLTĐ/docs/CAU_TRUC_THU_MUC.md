@@ -30,7 +30,7 @@ FaceRecognition/
 │
 ├─ Core/                  lõi dùng chung
 │  ├─ Configuration/      class Configuration (partial), mỗi nhóm việc một file
-│  ├─ DungChung.cs        kho cấu hình dùng chung: DungChung.configs
+│  ├─ AppState.cs         kho cấu hình dùng chung: AppState.configs
 │  └─ Enums · StaticPool (+ ComboLoc) · Win32 · PrintDGV_Direct_ThongKe
 ├─ Data/
 │  ├─ Pg/                 thư viện kết nối PostgreSQL (giống các app khác) + Migrator
@@ -82,7 +82,9 @@ Tên resource nhúng của form là `Namespace.TenLop[.vanhoa].resources`, nên 
 
 ## 4. Đặt tên
 
-- Thư mục cấp 1: tiếng Anh, theo vai trò. Thư mục con và tên file nghiệp vụ: tiếng Việt không dấu.
+- Thư mục cấp 1: tiếng Anh, theo vai trò.
+- **Phần mới (thư mục, file, class, hàm, biến): đặt tên tiếng Anh** (ví dụ `AppState`, không dùng `DungChung`).
+- Tên tiếng Việt không dấu đang có (`BienSo`, `NhanVien`, `Forms/BaoCao`...) giữ nguyên, không đổi hàng loạt; chỉ đổi khi viết lại phần đó.
 - Tiền tố: `frm` = Form, `panel` / `uc` = UserControl. Collection đặt `XxxCollection`.
 - Class lớn chia bằng partial `Lop.ChucNang.cs`, cùng thư mục với file chính, khai báo `<DependentUpon>` trong csproj.
 - **Không đặt thư mục trùng tên kiểu** (thư mục là namespace): ví dụ dùng `XemCamera` chứ không dùng `Camera`.
@@ -109,14 +111,14 @@ csproj kiểu cũ (không tự quét file): thêm file mới phải thêm `<Comp
 
 Mong muốn: `Forms → Controls / Integration → Core → Data → Models`. Tầng dưới không `using` tầng trên.
 
-Kho cấu hình dùng chung là `DungChung.configs` (`Core/DungChung.cs`), không nằm trong `MainForm`. Vì vậy `Data`, `Models`, `Integration` không `using` lên `Forms`.
+Kho cấu hình dùng chung là `AppState.configs` (`Core/AppState.cs`), không nằm trong `MainForm`. Vì vậy `Data`, `Models`, `Integration` không `using` lên `Forms`.
 
 Còn 7 file mở thẳng một cửa sổ nên cần `using` lên `Forms` (chủ ý): `Configuration.cs` hiện `frmMessage`; `panelAnNinh`, `panelBienSo`, `panelKhuonMat1Anh`, `panelKhuonMat2Anh`, `FaceInfoPanel_AnNinh` mở hộp thoại `ThongTin*` (`Forms.DuLieu`); `CameraControl` mở `frmViewCamera`. Muốn bỏ hẳn thì để các lớp này phát sự kiện, `Forms` đăng ký mở cửa sổ.
 
 ## 7. Luồng dữ liệu
 
 ```
-Forms --> DungChung.configs (Configuration: bộ đệm + nghiệp vụ) --> Data/Repository (SQL tham số hóa) --> Pg.Db --> PostgreSQL
+Forms --> AppState.configs (Configuration: bộ đệm + nghiệp vụ) --> Data/Repository (SQL tham số hóa) --> Pg.Db --> PostgreSQL
                                    \--> Integration/Mqtt (cảnh báo thời gian thực)
                                    \--> Elasticsearch/NEST (biển số, đối chiếu khuôn mặt)
                                    \--> CSDL ghi hình ViewPro/VMS (database_Cam.config): chỉ tra file video khi bấm "Xem video"

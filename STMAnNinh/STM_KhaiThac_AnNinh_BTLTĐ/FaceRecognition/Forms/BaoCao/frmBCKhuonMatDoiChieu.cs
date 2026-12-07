@@ -63,15 +63,15 @@ namespace STM_KhaiThac_AnNinh.Forms.BaoCao
             btnMoFile.BackColor =
             btnDSNhanVien.BackColor = StaticPool.SilverSeaColors.Color_PanelTop;
 
-            a = (double)(DungChung.configs.nguongScoreCaoNhat * 100 - DungChung.configs.nguongScoreThapNhat * 100) / (100 - 50);
-            b = (double)(DungChung.configs.nguongScoreThapNhat * 100 -   a*50);
+            a = (double)(AppState.configs.nguongScoreCaoNhat * 100 - AppState.configs.nguongScoreThapNhat * 100) / (100 - 50);
+            b = (double)(AppState.configs.nguongScoreThapNhat * 100 -   a*50);
 
-            pageRows = DungChung.configs.soKhuonMatPhanTrang;
+            pageRows = AppState.configs.soKhuonMatPhanTrang;
 
 
-            DungChung.configs.id_FaceInfo_DK_BaoCao = -1;
+            AppState.configs.id_FaceInfo_DK_BaoCao = -1;
 
-            cameraItems = DungChung.configs.LoadCameraItems();
+            cameraItems = AppState.configs.LoadCameraItems();
             foreach (CameraItem cam in cameraItems)
                 cbxCamera.Items.Add(cam);
             cbxCamera.SelectedIndex = 0;
@@ -156,10 +156,10 @@ namespace STM_KhaiThac_AnNinh.Forms.BaoCao
                     dateFrom = Convert.ToDateTime(dtpDateFrom.Value.ToString("yyyy/MM/dd") + " " + dtpTimeFrom.Value.ToString("HH:mm:ss"));
                     dateTo = Convert.ToDateTime(dtpDateTo.Value.ToString("yyyy/MM/dd") + " " + dtpTimeTo.Value.ToString("HH:mm:ss"));
 
-                    if ((dateTo - dateFrom).TotalDays > 30 * DungChung.configs.soThangLuuDuLieuFaceSearch)
+                    if ((dateTo - dateFrom).TotalDays > 30 * AppState.configs.soThangLuuDuLieuFaceSearch)
                     {
                         frmMessage frm = new frmMessage();
-                        frm.Message = (StaticPool.language != "en-US" ? "Báo cáo đối chiếu giới hạn tìm kiếm trong " : "Search limit reconciliation report for ") + DungChung.configs.soThangLuuDuLieuFaceSearch + (StaticPool.language != "en-US" ? " tháng" : " months");
+                        frm.Message = (StaticPool.language != "en-US" ? "Báo cáo đối chiếu giới hạn tìm kiếm trong " : "Search limit reconciliation report for ") + AppState.configs.soThangLuuDuLieuFaceSearch + (StaticPool.language != "en-US" ? " tháng" : " months");
                         frm.ShowDialog(this);
                     }
                     else
@@ -301,7 +301,7 @@ namespace STM_KhaiThac_AnNinh.Forms.BaoCao
                             {
                                 int percentage = (j + 1) * 100 / listDateTimeTimKiems.Count;
                                 worker.ReportProgress(percentage);
-                                DungChung.configs.SetControlPropertyValue(progressBar, "Value", (j + 1) * 100 / listDateTimeTimKiems.Count);
+                                AppState.configs.SetControlPropertyValue(progressBar, "Value", (j + 1) * 100 / listDateTimeTimKiems.Count);
                             }
                         }
 
@@ -357,7 +357,7 @@ namespace STM_KhaiThac_AnNinh.Forms.BaoCao
         {
             try
             {
-                string diaChi = "http://" + DungChung.configs.apiFaceIP + ":" + DungChung.configs.apiFacePort.ToString();
+                string diaChi = "http://" + AppState.configs.apiFaceIP + ":" + AppState.configs.apiFacePort.ToString();
 
                 var client = new RestSharp.RestClient(diaChi);
 
@@ -373,7 +373,7 @@ namespace STM_KhaiThac_AnNinh.Forms.BaoCao
                 ttRequet.date_from = dateFrom.ToString("yyyy-MM-dd HH:mm:ss");
                 ttRequet.date_to = dateTo.ToString("yyyy-MM-dd HH:mm:ss");
                 ttRequet.table_name = tenBang;
-                ttRequet.max_result = DungChung.configs.ghKetQuaTrongElasticSearch;
+                ttRequet.max_result = AppState.configs.ghKetQuaTrongElasticSearch;
                 ttRequet.min_score = nguongChinhXac;
 
                 request.AddJsonBody(ttRequet);
@@ -414,10 +414,10 @@ namespace STM_KhaiThac_AnNinh.Forms.BaoCao
                 long count = 0;
                 for (int i = 0; i < listCommands.Count; i++)
                 {
-                    long ob = DungChung.configs.Try(() => DungChung.configs.Repo.Reports.CountEvents(EventTables.Face, listCommands[i][0], listCommands[i][1]), 0L);
+                    long ob = AppState.configs.Try(() => AppState.configs.Repo.Reports.CountEvents(EventTables.Face, listCommands[i][0], listCommands[i][1]), 0L);
                     count += ob;
                 }
-                DungChung.configs.SetControlPropertyValue(lblKhuonMatDaDoiChieu, "Text", count.ToString("n0"));
+                AppState.configs.SetControlPropertyValue(lblKhuonMatDaDoiChieu, "Text", count.ToString("n0"));
             }
             catch (Exception ex)
             {
@@ -587,9 +587,9 @@ namespace STM_KhaiThac_AnNinh.Forms.BaoCao
         private void nhanDangKhuonMatAnhDauVao(string currentFilePath)
         {
             isHienMoi = true;
-            DungChung.configs.id_FaceInfo_DK_BaoCao = -100;
-            DungChung.configs.faceImage_tuFileAnh = null;
-            DungChung.configs.faceID_tuFileAnh = "...";
+            AppState.configs.id_FaceInfo_DK_BaoCao = -100;
+            AppState.configs.faceImage_tuFileAnh = null;
+            AppState.configs.faceID_tuFileAnh = "...";
             flpDangKy.Controls.Clear();
 
             try
@@ -605,7 +605,7 @@ namespace STM_KhaiThac_AnNinh.Forms.BaoCao
                     //// create image folder
                     //// get vehicle & owner image
 
-                    string diaChi = "http://" + DungChung.configs.apiFaceIP + ":" + DungChung.configs.apiFacePort.ToString();
+                    string diaChi = "http://" + AppState.configs.apiFaceIP + ":" + AppState.configs.apiFacePort.ToString();
                     var client = new RestSharp.RestClient(diaChi);
 
                     client.Timeout = 60000;
@@ -621,10 +621,10 @@ namespace STM_KhaiThac_AnNinh.Forms.BaoCao
 
                     ObjectRequestAIFace ttRequet = new ObjectRequestAIFace();
                     ttRequet.input_img_path = Convert.ToBase64String(ByteUntils.GetByteArray(bmp));
-                    ttRequet.output_img_path = DungChung.configs.GetFolder("AnhFaceSearch") + "\\" + ngayGio.ToString("HHmmss") + "_" + ngayGio.Millisecond + "_BCDoiChieu.jpg";
+                    ttRequet.output_img_path = AppState.configs.GetFolder("AnhFaceSearch") + "\\" + ngayGio.ToString("HHmmss") + "_" + ngayGio.Millisecond + "_BCDoiChieu.jpg";
                     ttRequet.faceAI_mode = 0;
                     ttRequet.save_database = 0;
-                    ttRequet.key = DungChung.configs.apiFaceKey;
+                    ttRequet.key = AppState.configs.apiFaceKey;
                     request.AddJsonBody(ttRequet);
 
                     var response = client.Execute(request);
@@ -638,7 +638,7 @@ namespace STM_KhaiThac_AnNinh.Forms.BaoCao
                                 for (int i = 0; i < ob.Count; i++)
                                 {
                                     string fileanhxuly = ob[i].face_img_path;
-                                    Bitmap bmpCrop1 = DungChung.configs.CropImage(bmp, new Rectangle(ob[i].x, ob[i].y, ob[i].w, ob[i].h));
+                                    Bitmap bmpCrop1 = AppState.configs.CropImage(bmp, new Rectangle(ob[i].x, ob[i].y, ob[i].w, ob[i].h));
                                     listFileVectors.Add(fileanhxuly + "DacDiemAI");
                                     listAnhDoiTuongCrops.Add(bmpCrop1);
                                 }
@@ -746,13 +746,13 @@ namespace STM_KhaiThac_AnNinh.Forms.BaoCao
                     try
                     {
                         string path = "";
-                        if (DungChung.configs.localReport)
+                        if (AppState.configs.localReport)
                         {
                             path = frm.nhanVien.FileAnhKhuonMatChinh;
                         }
                         else
                         {
-                            path = DungChung.configs.ConvertPathImageToNetworkLink(frm.nhanVien.FileAnhKhuonMatChinh, DungChung.configs.ipMayChuLuuAnh);
+                            path = AppState.configs.ConvertPathImageToNetworkLink(frm.nhanVien.FileAnhKhuonMatChinh, AppState.configs.ipMayChuLuuAnh);
                         }
 
                         nhanDangKhuonMatTuAnhDoiTuong(path);
@@ -772,15 +772,15 @@ namespace STM_KhaiThac_AnNinh.Forms.BaoCao
         private void nhanDangKhuonMatTuAnhDoiTuong(string currentFilePath)
         {
             isHienMoi = true;
-            DungChung.configs.id_FaceInfo_DK_BaoCao = -100;
-            DungChung.configs.faceImage_tuFileAnh = null;
-            DungChung.configs.faceID_tuFileAnh = "...";
+            AppState.configs.id_FaceInfo_DK_BaoCao = -100;
+            AppState.configs.faceImage_tuFileAnh = null;
+            AppState.configs.faceID_tuFileAnh = "...";
             flpDangKy.Controls.Clear();
 
             try
             {
                 // Hiển ảnh nhân viên lựa chọn lên
-                DungChung.configs.LoadAnh(currentFilePath, picFileAnh);
+                AppState.configs.LoadAnh(currentFilePath, picFileAnh);
 
                 if (picFileAnh.Image != null)
                 {
@@ -792,7 +792,7 @@ namespace STM_KhaiThac_AnNinh.Forms.BaoCao
                     //// create image folder
                     //// get vehicle & owner image
 
-                    string diaChi = "http://" + DungChung.configs.apiFaceIP + ":" + DungChung.configs.apiFacePort.ToString();
+                    string diaChi = "http://" + AppState.configs.apiFaceIP + ":" + AppState.configs.apiFacePort.ToString();
                     var client = new RestSharp.RestClient(diaChi);
 
                     client.Timeout = 60000;
@@ -808,11 +808,11 @@ namespace STM_KhaiThac_AnNinh.Forms.BaoCao
 
                     ObjectRequestAIFace ttRequet = new ObjectRequestAIFace();
                     ttRequet.input_img_path = Convert.ToBase64String(ByteUntils.GetByteArray(bmp));
-                    ttRequet.output_img_path = DungChung.configs.GetFolder("AnhFaceSearch") + "\\" + ngayGio.ToString("HHmmss") + "_" + ngayGio.Millisecond + "_BCDoiChieu.jpg";
+                    ttRequet.output_img_path = AppState.configs.GetFolder("AnhFaceSearch") + "\\" + ngayGio.ToString("HHmmss") + "_" + ngayGio.Millisecond + "_BCDoiChieu.jpg";
 
                     ttRequet.faceAI_mode = 0;
                     ttRequet.save_database = 0;
-                    ttRequet.key = DungChung.configs.apiFaceKey;
+                    ttRequet.key = AppState.configs.apiFaceKey;
                     request.AddJsonBody(ttRequet);
 
                     var response = client.Execute(request);
@@ -826,7 +826,7 @@ namespace STM_KhaiThac_AnNinh.Forms.BaoCao
                                 for (int i = 0; i < ob.Count; i++)
                                 {
                                     string fileanhxuly = ob[i].face_img_path;
-                                    Bitmap bmpCrop1 = DungChung.configs.CropImage(bmp, new Rectangle(ob[i].x, ob[i].y, ob[i].w, ob[i].h));
+                                    Bitmap bmpCrop1 = AppState.configs.CropImage(bmp, new Rectangle(ob[i].x, ob[i].y, ob[i].w, ob[i].h));
                                     listFileVectors.Add(fileanhxuly + "DacDiemAI");
                                     listAnhDoiTuongCrops.Add(bmpCrop1);
                                 }
@@ -927,7 +927,7 @@ namespace STM_KhaiThac_AnNinh.Forms.BaoCao
 
                     string tblTenBang = EventTables.Face;
                    
-                    DataTable table = DungChung.configs.Repo.Reports.EventByImage(tblTenBang, ketQuaSoSanh.face_img_path.ToString() + "KM.jpg", evDateTime);
+                    DataTable table = AppState.configs.Repo.Reports.EventByImage(tblTenBang, ketQuaSoSanh.face_img_path.ToString() + "KM.jpg", evDateTime);
                     if (table != null)
                     {
                         int numRows = table.Rows.Count;
@@ -961,7 +961,7 @@ namespace STM_KhaiThac_AnNinh.Forms.BaoCao
                         
                             //080915_674_Cam2_View100ID_94_94_1BBAI.jpg0.jpgKM.jpg
                             //080915_674_Cam2_View100ID_94_94_1BBAI.jpg1.jpgDacDiemAI
-                            if (DungChung.configs.localReport)
+                            if (AppState.configs.localReport)
                             {
                                 chiTietKhuonMat.FileAnhTrungKhop = dtr["FileAnhTrungKhop"].ToString();
                                 chiTietKhuonMat.FileAnh = dtr["FileAnh"].ToString();
@@ -973,14 +973,14 @@ namespace STM_KhaiThac_AnNinh.Forms.BaoCao
                             }
                             else
                             {
-                                chiTietKhuonMat.FileAnhTrungKhop = DungChung.configs.ConvertPathImageToNetworkLink(dtr["FileAnhTrungKhop"].ToString(), DungChung.configs.ipMayCATP);
+                                chiTietKhuonMat.FileAnhTrungKhop = AppState.configs.ConvertPathImageToNetworkLink(dtr["FileAnhTrungKhop"].ToString(), AppState.configs.ipMayCATP);
 
-                                chiTietKhuonMat.FileAnh = DungChung.configs.ConvertPathImageToNetworkLink(dtr["FileAnh"].ToString(), dtr["IPMayXuLy"].ToString());
+                                chiTietKhuonMat.FileAnh = AppState.configs.ConvertPathImageToNetworkLink(dtr["FileAnh"].ToString(), dtr["IPMayXuLy"].ToString());
 
-                                chiTietKhuonMat.PathImageAIObj = DungChung.configs.ConvertPathImageToNetworkLink(dtr["FileAnh"].ToString(), dtr["IPMayXuLy"].ToString());
-                                chiTietKhuonMat.PathImageToanCanh = DungChung.configs.ConvertPathImageToNetworkLink(dtr["FileAnhGoc"].ToString(), dtr["IPMayXuLy"].ToString());
-                                chiTietKhuonMat.PathImageToanCanhVeHinh = DungChung.configs.ConvertPathImageToNetworkLink(dtr["FileAnh"].ToString() + ".VeHinhKM.jpg", dtr["IPMayXuLy"].ToString());
-                                chiTietKhuonMat.PathAIDacTinhKM = DungChung.configs.ConvertPathImageToNetworkLink(dtr["FileAnh"].ToString().Replace("KM.jpg", "DacDiemAI"), dtr["IPMayXuLy"].ToString());
+                                chiTietKhuonMat.PathImageAIObj = AppState.configs.ConvertPathImageToNetworkLink(dtr["FileAnh"].ToString(), dtr["IPMayXuLy"].ToString());
+                                chiTietKhuonMat.PathImageToanCanh = AppState.configs.ConvertPathImageToNetworkLink(dtr["FileAnhGoc"].ToString(), dtr["IPMayXuLy"].ToString());
+                                chiTietKhuonMat.PathImageToanCanhVeHinh = AppState.configs.ConvertPathImageToNetworkLink(dtr["FileAnh"].ToString() + ".VeHinhKM.jpg", dtr["IPMayXuLy"].ToString());
+                                chiTietKhuonMat.PathAIDacTinhKM = AppState.configs.ConvertPathImageToNetworkLink(dtr["FileAnh"].ToString().Replace("KM.jpg", "DacDiemAI"), dtr["IPMayXuLy"].ToString());
 
                             }
 
@@ -1147,7 +1147,7 @@ namespace STM_KhaiThac_AnNinh.Forms.BaoCao
                             try
                             {
 
-                                DataTable table = DungChung.configs.Repo.Reports.EventByImage(EventTables.Face, fileAnh);
+                                DataTable table = AppState.configs.Repo.Reports.EventByImage(EventTables.Face, fileAnh);
 
                                 if (table != null)
                                 {
@@ -1160,32 +1160,32 @@ namespace STM_KhaiThac_AnNinh.Forms.BaoCao
                                             doiTuongChonTracking.idEvent = Convert.ToInt64(dtr["ID"].ToString());
                                             string ipMayXuLy = dtr["IPMayXuLy"].ToString();
                                             string fileAnhTrungKhop = dtr["FileAnhTrungKhop"].ToString() + "KM.jpg";
-                                            if (DungChung.configs.localReport)
+                                            if (AppState.configs.localReport)
                                             {
                                                 doiTuongChonTracking.fileAnhTrungKhop = fileAnhTrungKhop;
                                             }
                                             else
                                             {
-                                                doiTuongChonTracking.fileAnhTrungKhop = DungChung.configs.layLinkAnh(fileAnhTrungKhop, ipMayXuLy);
+                                                doiTuongChonTracking.fileAnhTrungKhop = AppState.configs.layLinkAnh(fileAnhTrungKhop, ipMayXuLy);
 
                                             }
 
                                             string fileAnhGoc = dtr["FileAnhGoc"].ToString();
-                                            if (DungChung.configs.localReport)
+                                            if (AppState.configs.localReport)
                                             {
                                                 doiTuongChonTracking.fileAnhGoc = fileAnhGoc;
                                             }
                                             else
                                             {
-                                                doiTuongChonTracking.fileAnhGoc = DungChung.configs.layLinkAnh(fileAnhGoc, ipMayXuLy);
+                                                doiTuongChonTracking.fileAnhGoc = AppState.configs.layLinkAnh(fileAnhGoc, ipMayXuLy);
                                             }
-                                            if (DungChung.configs.localReport)
+                                            if (AppState.configs.localReport)
                                             {
                                                 doiTuongChonTracking.fileAnhKM = fileAnh + "KM.jpg";
                                             }
                                             else
                                             {
-                                                doiTuongChonTracking.fileAnhKM = DungChung.configs.layLinkAnh(fileAnh + "KM.jpg", ipMayXuLy);
+                                                doiTuongChonTracking.fileAnhKM = AppState.configs.layLinkAnh(fileAnh + "KM.jpg", ipMayXuLy);
                                             }
 
                                             string kinhDoString = dtr["KinhDo"].ToString();

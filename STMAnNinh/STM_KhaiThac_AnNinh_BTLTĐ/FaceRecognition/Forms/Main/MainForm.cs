@@ -72,12 +72,12 @@ namespace STM_KhaiThac_AnNinh.Forms.Main
             panelMenu.BackColor = StaticPool.SilverSeaColors.Color_PanelLeft;
             Configuration.logger.Information("########################################################################################");
             Configuration.logger.Information("Start Application");
-            if (DungChung.configs.oemInfo != "")
+            if (AppState.configs.oemInfo != "")
             {
-                Configuration.logger.Information("OemInfo " + DungChung.configs.oemInfo);
+                Configuration.logger.Information("OemInfo " + AppState.configs.oemInfo);
             }
 
-            if (DungChung.configs.localReport)
+            if (AppState.configs.localReport)
             {
                 Configuration.logger.Information("Runing in Local Report mode ");
                 lblRuningMode.Text = "Local Mode";
@@ -89,13 +89,13 @@ namespace STM_KhaiThac_AnNinh.Forms.Main
             }
 
             #region load config
-            DungChung.configs.LayThongTinKhaiBao();
+            AppState.configs.LayThongTinKhaiBao();
 
             // lấy địa chỉ IP máy này
-            DungChung.configs.GetIPAddress();
+            AppState.configs.GetIPAddress();
 
             // lay thoi gian may chu
-            DungChung.configs.ServerTimeNow = DungChung.configs.GetDateTimeFromServer();
+            AppState.configs.ServerTimeNow = AppState.configs.GetDateTimeFromServer();
             #endregion
 
             GiaoDienOemInfor();
@@ -174,9 +174,9 @@ namespace STM_KhaiThac_AnNinh.Forms.Main
             this.Text = StaticPool.SystemName + " - Version " + Application.ProductVersion + StaticPool.demoCode;
 
             // hiển thị tên công ty ở status bar
-            if (DungChung.configs.companyName != "")
+            if (AppState.configs.companyName != "")
             {
-                tsStatus.Text = DungChung.configs.companyName;
+                tsStatus.Text = AppState.configs.companyName;
             }
 
             // cập nhật trạng thái CSDL
@@ -188,7 +188,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Main
             // start timer for synchronize datetime
             ServerTime.Start();
 
-            DungChung.configs.LoadAppSettingFile();
+            AppState.configs.LoadAppSettingFile();
 
             #region login
             Login(null);
@@ -211,9 +211,9 @@ namespace STM_KhaiThac_AnNinh.Forms.Main
             List<NodeElastic> listNodeElastics = JsonConvert.DeserializeObject<List<NodeElastic>>(text);
             if (listNodeElastics.Count > 0)
             {
-                listNodeElastics[0].keyES = DungChung.configs.Decrypt(listNodeElastics[0].keyES);
-                listNodeElastics[0].userES = DungChung.configs.Decrypt(listNodeElastics[0].userES);
-                listNodeElastics[0].passES = DungChung.configs.Decrypt(listNodeElastics[0].passES);
+                listNodeElastics[0].keyES = AppState.configs.Decrypt(listNodeElastics[0].keyES);
+                listNodeElastics[0].userES = AppState.configs.Decrypt(listNodeElastics[0].userES);
+                listNodeElastics[0].passES = AppState.configs.Decrypt(listNodeElastics[0].passES);
 
                 if (listNodeElastics[0].uriES.Contains("https"))
                 {
@@ -221,20 +221,20 @@ namespace STM_KhaiThac_AnNinh.Forms.Main
                         .CertificateFingerprint(listNodeElastics[0].keyES)
                         .BasicAuthentication(listNodeElastics[0].userES, listNodeElastics[0].passES);
 
-                    DungChung.configs.clientES = new ElasticClient(settings);
+                    AppState.configs.clientES = new ElasticClient(settings);
                 }
                 else
                 {
                     var settings = new ConnectionSettings(new Uri(listNodeElastics[0].uriES))
                         .BasicAuthentication(listNodeElastics[0].userES, listNodeElastics[0].passES);
 
-                    DungChung.configs.clientES = new ElasticClient(settings);
+                    AppState.configs.clientES = new ElasticClient(settings);
                 }
             }
             #endregion
             st.Stop();
             Configuration.logger.Information("ES " + st.ElapsedMilliseconds.ToString());
-            DungChung.configs.StartMQTT_Subcriber();
+            AppState.configs.StartMQTT_Subcriber();
 
             if (StaticPool.isCoKhuonMat)
             {
@@ -291,9 +291,9 @@ namespace STM_KhaiThac_AnNinh.Forms.Main
                     timerStatus.Stop();
                     backgroundWorkerReloadDatabase.CancelAsync();
 
-                    DungChung.configs.StopMQTT_Subcriber();
+                    AppState.configs.StopMQTT_Subcriber();
                     // Ngắt kết nối đến CSDL
-                    DungChung.configs.CloseDatabaseConnection();
+                    AppState.configs.CloseDatabaseConnection();
 
                     // set current system setting 
                     SilverSea.Untilities.SystemUntils.SetCurrentSystemSetting();
@@ -307,9 +307,9 @@ namespace STM_KhaiThac_AnNinh.Forms.Main
                 // stop update status
                 timerStatus.Stop();
                 backgroundWorkerReloadDatabase.CancelAsync();
-                DungChung.configs.StopMQTT_Subcriber();
+                AppState.configs.StopMQTT_Subcriber();
                 // Ngắt kết nối đến CSDL
-                DungChung.configs.CloseDatabaseConnection();
+                AppState.configs.CloseDatabaseConnection();
 
                 // set current system setting 
                 SilverSea.Untilities.SystemUntils.SetCurrentSystemSetting();
@@ -324,7 +324,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Main
 
             AdjustForm();
 
-            if (DungChung.configs.isLockMaxMinProgram)
+            if (AppState.configs.isLockMaxMinProgram)
             {
                 this.WindowState = FormWindowState.Maximized;
             }
@@ -353,9 +353,9 @@ namespace STM_KhaiThac_AnNinh.Forms.Main
             if (frm.isCoThayDoi)
             {
                 //load lại lịch mở cửa
-                DungChung.configs.LoadLichMoCuas();
+                AppState.configs.LoadLichMoCuas();
 
-                DungChung.configs.UpdateCapNhapThongTin();
+                AppState.configs.UpdateCapNhapThongTin();
             }
             ////load lại lịch mở cửa
         }
@@ -384,14 +384,14 @@ namespace STM_KhaiThac_AnNinh.Forms.Main
         #region login click
         private void miLogin_Click(object sender, EventArgs e)
         {
-            DungChung.configs.LoadUsers();
+            AppState.configs.LoadUsers();
             frmLogin frm = new frmLogin();
             if (frm.ShowDialog() == DialogResult.OK)
             {
-                Login(DungChung.configs.currentUser);
+                Login(AppState.configs.currentUser);
 
-                Configuration.logger.Information("Login: " + DungChung.configs.currentUser.Name);
-                lblUserName.Text = "Welcome: " + DungChung.configs.currentUser.Name;
+                Configuration.logger.Information("Login: " + AppState.configs.currentUser.Name);
+                lblUserName.Text = "Welcome: " + AppState.configs.currentUser.Name;
                 lblUserName.ForeColor = Color.LightGreen;
 
             }
@@ -488,7 +488,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Main
                 btnBaoCaoDoiChieu.Enabled = user.Has("match_report.view");
                 btnBaoCaoLog.Enabled = user.Has("log_report.view");
 
-                tsLogin.Text = (StaticPool.language == "vi-VN" ? "Đăng nhập: " : "Login as: ") + DungChung.configs.currentUser.Name;
+                tsLogin.Text = (StaticPool.language == "vi-VN" ? "Đăng nhập: " : "Login as: ") + AppState.configs.currentUser.Name;
           
                 GoiGiaoDienWelcome();
              
@@ -559,14 +559,14 @@ namespace STM_KhaiThac_AnNinh.Forms.Main
         #region logout click
         private void miLogout_Click(object sender, EventArgs e)
         {
-            DungChung.configs.LoadUsers();
+            AppState.configs.LoadUsers();
             Login(null);
 
-            Configuration.logger.Information("Logout: " + DungChung.configs.currentUser.Name);
+            Configuration.logger.Information("Logout: " + AppState.configs.currentUser.Name);
             lblUserName.Text = StaticPool.language != "en-US" ? "Chưa đăng nhập" : "Not Logged In";
             lblUserName.ForeColor = Color.Red;
 
-            DungChung.configs.currentUser = null;
+            AppState.configs.currentUser = null;
         }
         #endregion
 
@@ -631,9 +631,9 @@ namespace STM_KhaiThac_AnNinh.Forms.Main
                         backgroundWorkerReloadDatabase.RunWorkerAsync();
                 }
 
-                if (DungChung.configs.isGuiLenhCapNhatThongTin)
+                if (AppState.configs.isGuiLenhCapNhatThongTin)
                 {
-                    DungChung.configs.isGuiLenhCapNhatThongTin = false;
+                    AppState.configs.isGuiLenhCapNhatThongTin = false;
                 }
             }
             catch (Exception ex)
@@ -644,23 +644,23 @@ namespace STM_KhaiThac_AnNinh.Forms.Main
         }
 
         #region background worker reload database
-        DateTime thoiGianAutoUpdate = DungChung.configs.GetDateTimeFromServer();
+        DateTime thoiGianAutoUpdate = AppState.configs.GetDateTimeFromServer();
         private void backgroundWorkerReloadDatabase_DoWork(object sender, DoWorkEventArgs e)
         {
             if (!backgroundWorkerReloadDatabase.CancellationPending)
             {
                 try
                 {
-                    object ob = DungChung.configs.Try(() => (object)DungChung.configs.Repo.Options.GetUpdatedAt(), null);
+                    object ob = AppState.configs.Try(() => (object)AppState.configs.Repo.Options.GetUpdatedAt(), null);
                     if (ob != null)
                     {
                         DateTime thoiGianUpdate = Convert.ToDateTime(ob.ToString());
                         if (thoiGianAutoUpdate != thoiGianUpdate)
                         {
-                            if (thoiGianUpdate >= DungChung.configs.GetDateTimeFromServer().AddMinutes(-1))
+                            if (thoiGianUpdate >= AppState.configs.GetDateTimeFromServer().AddMinutes(-1))
                             {
                                 //update
-                                DungChung.configs.LayThongTinKhaiBao();
+                                AppState.configs.LayThongTinKhaiBao();
                                 thoiGianAutoUpdate = thoiGianUpdate;
                             }
                         }
@@ -679,9 +679,9 @@ namespace STM_KhaiThac_AnNinh.Forms.Main
         #region timer synchronyze date time from server
         private void ServerTime_Tick(object sender, EventArgs e)
         {
-            DungChung.configs.ServerTimeNow.AddSeconds(1);
-            tsDateTime.Text = DungChung.configs.ServerTimeNow.ToString("dd/MM/yyyy HH:mm:ss");
-            DungChung.configs.ServerTimeNow = DungChung.configs.ServerTimeNow.AddSeconds(1);
+            AppState.configs.ServerTimeNow.AddSeconds(1);
+            tsDateTime.Text = AppState.configs.ServerTimeNow.ToString("dd/MM/yyyy HH:mm:ss");
+            AppState.configs.ServerTimeNow = AppState.configs.ServerTimeNow.AddSeconds(1);
 
             // 30 phút đồng bộ 1 lần
             DateTime now = DateTime.Now;
@@ -689,7 +689,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Main
             {
                 int minute = Convert.ToInt32(now.ToString("mm"));
                 if (minute % 30 == 0)
-                    DungChung.configs.ServerTimeNow = DungChung.configs.GetDateTimeFromServer();
+                    AppState.configs.ServerTimeNow = AppState.configs.GetDateTimeFromServer();
             }
 
 
@@ -724,7 +724,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Main
         {
             try
             {
-                if (!DungChung.configs.IsMainDatabaseConnected())
+                if (!AppState.configs.IsMainDatabaseConnected())
                 {
                     countSoLanLoiKetNoi++;
                     if (countSoLanLoiKetNoi >= 5)
@@ -732,7 +732,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Main
 
                     SetStatusStripMainDatabase(Color.Red);
                     // kết nối lại
-                    DungChung.configs.OpenMainDatabaseConnection();
+                    AppState.configs.OpenMainDatabaseConnection();
                     Configuration.logger.Information("reconnect to main database");
                 }
                 else
@@ -818,9 +818,9 @@ namespace STM_KhaiThac_AnNinh.Forms.Main
 
         private void btnBaoCaoSuKienKhuonMat_Click(object sender, EventArgs e)
         {
-            DungChung.configs.isDangChayBaoCaoCapNhat = false;
-            DungChung.configs.isDangChayBaoCaoCapNhatBanDoSo = false;
-            DungChung.configs.isDangChayBaoCaoBieuDo = false;
+            AppState.configs.isDangChayBaoCaoCapNhat = false;
+            AppState.configs.isDangChayBaoCaoCapNhatBanDoSo = false;
+            AppState.configs.isDangChayBaoCaoBieuDo = false;
 
             SetActiveButton(sender);
 
@@ -855,9 +855,9 @@ namespace STM_KhaiThac_AnNinh.Forms.Main
 
         private void btnBaoCaoAnhKhuonMat_Click(object sender, EventArgs e)
         {
-            DungChung.configs.isDangChayBaoCaoCapNhat = false;
-            DungChung.configs.isDangChayBaoCaoCapNhatBanDoSo = false;
-            DungChung.configs.isDangChayBaoCaoBieuDo = false;
+            AppState.configs.isDangChayBaoCaoCapNhat = false;
+            AppState.configs.isDangChayBaoCaoCapNhatBanDoSo = false;
+            AppState.configs.isDangChayBaoCaoBieuDo = false;
             SetActiveButton(sender);
 
             bool exist = false;
@@ -883,9 +883,9 @@ namespace STM_KhaiThac_AnNinh.Forms.Main
 
         private void btnBaoCaoDoiChieu_Click(object sender, EventArgs e)
         {
-            DungChung.configs.isDangChayBaoCaoCapNhat = false;
-            DungChung.configs.isDangChayBaoCaoCapNhatBanDoSo = false;
-            DungChung.configs.isDangChayBaoCaoBieuDo = false;
+            AppState.configs.isDangChayBaoCaoCapNhat = false;
+            AppState.configs.isDangChayBaoCaoCapNhatBanDoSo = false;
+            AppState.configs.isDangChayBaoCaoBieuDo = false;
 
             SetActiveButton(sender);
 
@@ -914,9 +914,9 @@ namespace STM_KhaiThac_AnNinh.Forms.Main
 
         private void btnBaoCaoSuKienBienSo_Click(object sender, EventArgs e)
         {
-            DungChung.configs.isDangChayBaoCaoCapNhat = false;
-            DungChung.configs.isDangChayBaoCaoCapNhatBanDoSo = false;
-            DungChung.configs.isDangChayBaoCaoBieuDo = false;
+            AppState.configs.isDangChayBaoCaoCapNhat = false;
+            AppState.configs.isDangChayBaoCaoCapNhatBanDoSo = false;
+            AppState.configs.isDangChayBaoCaoBieuDo = false;
 
             SetActiveButton(sender);
 
@@ -943,9 +943,9 @@ namespace STM_KhaiThac_AnNinh.Forms.Main
 
         private void btnBaoCaoAnhBienSo_Click(object sender, EventArgs e)
         {
-            DungChung.configs.isDangChayBaoCaoCapNhat = false;
-            DungChung.configs.isDangChayBaoCaoCapNhatBanDoSo = false;
-            DungChung.configs.isDangChayBaoCaoBieuDo = false;
+            AppState.configs.isDangChayBaoCaoCapNhat = false;
+            AppState.configs.isDangChayBaoCaoCapNhatBanDoSo = false;
+            AppState.configs.isDangChayBaoCaoBieuDo = false;
 
             SetActiveButton(sender);
 
@@ -974,9 +974,9 @@ namespace STM_KhaiThac_AnNinh.Forms.Main
 
         private void btnBaoCaoSuKienAnNinh_Click(object sender, EventArgs e)
         {
-            DungChung.configs.isDangChayBaoCaoCapNhat = false;
-            DungChung.configs.isDangChayBaoCaoCapNhatBanDoSo = false;
-            DungChung.configs.isDangChayBaoCaoBieuDo = false;
+            AppState.configs.isDangChayBaoCaoCapNhat = false;
+            AppState.configs.isDangChayBaoCaoCapNhatBanDoSo = false;
+            AppState.configs.isDangChayBaoCaoBieuDo = false;
 
             SetActiveButton(sender);
 
@@ -1003,9 +1003,9 @@ namespace STM_KhaiThac_AnNinh.Forms.Main
 
         private void btnBaoCaoAnhAnNinh_Click(object sender, EventArgs e)
         {
-            DungChung.configs.isDangChayBaoCaoCapNhat = false;
-            DungChung.configs.isDangChayBaoCaoCapNhatBanDoSo = false;
-            DungChung.configs.isDangChayBaoCaoBieuDo = false;
+            AppState.configs.isDangChayBaoCaoCapNhat = false;
+            AppState.configs.isDangChayBaoCaoCapNhatBanDoSo = false;
+            AppState.configs.isDangChayBaoCaoBieuDo = false;
             SetActiveButton(sender);
 
             bool exist = false;
@@ -1032,9 +1032,9 @@ namespace STM_KhaiThac_AnNinh.Forms.Main
 
         private void btnBaoCaoCapNhat_Click(object sender, EventArgs e)
         {
-            DungChung.configs.isDangChayBaoCaoCapNhat = true;
-            DungChung.configs.isDangChayBaoCaoCapNhatBanDoSo = false;
-            DungChung.configs.isDangChayBaoCaoBieuDo = false;
+            AppState.configs.isDangChayBaoCaoCapNhat = true;
+            AppState.configs.isDangChayBaoCaoCapNhatBanDoSo = false;
+            AppState.configs.isDangChayBaoCaoBieuDo = false;
 
             SetActiveButton(sender);
 
@@ -1062,9 +1062,9 @@ namespace STM_KhaiThac_AnNinh.Forms.Main
 
         private void btnBaoCaoLog_Click(object sender, EventArgs e)
         {
-            DungChung.configs.isDangChayBaoCaoCapNhat = false;
-            DungChung.configs.isDangChayBaoCaoCapNhatBanDoSo = false;
-            DungChung.configs.isDangChayBaoCaoBieuDo = false;
+            AppState.configs.isDangChayBaoCaoCapNhat = false;
+            AppState.configs.isDangChayBaoCaoCapNhatBanDoSo = false;
+            AppState.configs.isDangChayBaoCaoBieuDo = false;
 
             SetActiveButton(sender);
 
@@ -1131,9 +1131,9 @@ namespace STM_KhaiThac_AnNinh.Forms.Main
 
         private void btnBanDoSo_Click(object sender, EventArgs e)
         {
-            DungChung.configs.isDangChayBaoCaoCapNhat = false;
-            DungChung.configs.isDangChayBaoCaoCapNhatBanDoSo = true;
-            DungChung.configs.isDangChayBaoCaoBieuDo = false;
+            AppState.configs.isDangChayBaoCaoCapNhat = false;
+            AppState.configs.isDangChayBaoCaoCapNhatBanDoSo = true;
+            AppState.configs.isDangChayBaoCaoBieuDo = false;
             btnBaoCaoSuKienBienSo.BackColor = Color.Transparent;
             btnBaoCaoSuKienKhuonMat.BackColor = Color.Transparent;
             btnBaoCaoSuKienAnNinh.BackColor = Color.Transparent;
@@ -1169,9 +1169,9 @@ namespace STM_KhaiThac_AnNinh.Forms.Main
 
         private void btnPhanTichVideo_Click(object sender, EventArgs e)
         {
-            DungChung.configs.isDangChayBaoCaoCapNhat = false;
-            DungChung.configs.isDangChayBaoCaoCapNhatBanDoSo = false;
-            DungChung.configs.isDangChayBaoCaoBieuDo = false;
+            AppState.configs.isDangChayBaoCaoCapNhat = false;
+            AppState.configs.isDangChayBaoCaoCapNhatBanDoSo = false;
+            AppState.configs.isDangChayBaoCaoBieuDo = false;
             btnBaoCaoSuKienAnNinh.BackColor = Color.Transparent;
             btnBaoCaoSuKienBienSo.BackColor = Color.Transparent;
             btnBaoCaoSuKienKhuonMat.BackColor = Color.Transparent;
@@ -1255,7 +1255,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Main
             frm.ShowDialog(this);
             if (frm.isCoThayDoi)
             {
-                DungChung.configs.LoadDiemGS();
+                AppState.configs.LoadDiemGS();
             }
         }
 
@@ -1265,9 +1265,9 @@ namespace STM_KhaiThac_AnNinh.Forms.Main
             frm.ShowDialog();
             if (frm.isCoThayDoi)
             {
-                DungChung.configs.UpdateCapNhapThongTin();
+                AppState.configs.UpdateCapNhapThongTin();
                 //gui lenh cap nhat du lieu sang FaceVerifyBienBac
-                DungChung.configs.isGuiLenhCapNhatThongTin = true;
+                AppState.configs.isGuiLenhCapNhatThongTin = true;
             }
         }
 
@@ -1278,9 +1278,9 @@ namespace STM_KhaiThac_AnNinh.Forms.Main
             frm.ShowDialog();
             if (frm.isCoThayDoi)
             {
-                DungChung.configs.UpdateCapNhapThongTinBS();
+                AppState.configs.UpdateCapNhapThongTinBS();
                 //gui lenh cap nhat du lieu sang FaceVerifyBienBac
-                DungChung.configs.isGuiLenhCapNhatThongTin = true;
+                AppState.configs.isGuiLenhCapNhatThongTin = true;
             }
         }
 
@@ -1292,9 +1292,9 @@ namespace STM_KhaiThac_AnNinh.Forms.Main
             if (frm.isCoThayDoi)
             {
                 //load lại lịch mở cửa
-                DungChung.configs.LoadLichMoCuas();
+                AppState.configs.LoadLichMoCuas();
 
-                DungChung.configs.UpdateCapNhapThongTin();
+                AppState.configs.UpdateCapNhapThongTin();
             }
         }
 
@@ -1307,9 +1307,9 @@ namespace STM_KhaiThac_AnNinh.Forms.Main
 
         private void btnLiveMonitor_Click(object sender, EventArgs e)
         {
-            DungChung.configs.isDangChayBaoCaoCapNhat = true;
-            DungChung.configs.isDangChayBaoCaoCapNhatBanDoSo = false;
-            DungChung.configs.isDangChayBaoCaoBieuDo = false;
+            AppState.configs.isDangChayBaoCaoCapNhat = true;
+            AppState.configs.isDangChayBaoCaoCapNhatBanDoSo = false;
+            AppState.configs.isDangChayBaoCaoBieuDo = false;
 
             SetActiveButton(sender);
 
@@ -1368,9 +1368,9 @@ namespace STM_KhaiThac_AnNinh.Forms.Main
             ActivateMenuButton(sender, StaticPool.SilverSeaColors.Color_MenuActive);
 
 
-            DungChung.configs.isDangChayBaoCaoCapNhat = false;
-            DungChung.configs.isDangChayBaoCaoCapNhatBanDoSo = false;
-            DungChung.configs.isDangChayBaoCaoBieuDo = false;
+            AppState.configs.isDangChayBaoCaoCapNhat = false;
+            AppState.configs.isDangChayBaoCaoCapNhatBanDoSo = false;
+            AppState.configs.isDangChayBaoCaoBieuDo = false;
 
 
 
@@ -1478,9 +1478,9 @@ namespace STM_KhaiThac_AnNinh.Forms.Main
         {
             ActivateSubMenuButton(sender, StaticPool.SilverSeaColors.Color_SubMenuActive);
 
-            DungChung.configs.isDangChayBaoCaoCapNhat = false;
-            DungChung.configs.isDangChayBaoCaoCapNhatBanDoSo = false;
-            DungChung.configs.isDangChayBaoCaoBieuDo = false;
+            AppState.configs.isDangChayBaoCaoCapNhat = false;
+            AppState.configs.isDangChayBaoCaoCapNhatBanDoSo = false;
+            AppState.configs.isDangChayBaoCaoBieuDo = false;
 
             bool exist = false;
             foreach (Form frm in panelBaoCao.Controls)
@@ -1508,9 +1508,9 @@ namespace STM_KhaiThac_AnNinh.Forms.Main
         {
             ActivateSubMenuButton(sender, StaticPool.SilverSeaColors.Color_SubMenuActive);
 
-            DungChung.configs.isDangChayBaoCaoCapNhat = false;
-            DungChung.configs.isDangChayBaoCaoCapNhatBanDoSo = false;
-            DungChung.configs.isDangChayBaoCaoBieuDo = false;
+            AppState.configs.isDangChayBaoCaoCapNhat = false;
+            AppState.configs.isDangChayBaoCaoCapNhatBanDoSo = false;
+            AppState.configs.isDangChayBaoCaoBieuDo = false;
 
 
             bool exist = false;
@@ -1540,9 +1540,9 @@ namespace STM_KhaiThac_AnNinh.Forms.Main
 
             ActivateSubMenuButton(sender, StaticPool.SilverSeaColors.Color_SubMenuActive);
 
-            DungChung.configs.isDangChayBaoCaoCapNhat = false;
-            DungChung.configs.isDangChayBaoCaoCapNhatBanDoSo = false;
-            DungChung.configs.isDangChayBaoCaoBieuDo = false;
+            AppState.configs.isDangChayBaoCaoCapNhat = false;
+            AppState.configs.isDangChayBaoCaoCapNhatBanDoSo = false;
+            AppState.configs.isDangChayBaoCaoBieuDo = false;
 
             bool exist = false;
             foreach (Form frm in panelBaoCao.Controls)
@@ -1571,9 +1571,9 @@ namespace STM_KhaiThac_AnNinh.Forms.Main
 
             ActivateSubMenuButton(sender, StaticPool.SilverSeaColors.Color_SubMenuActive);
 
-            DungChung.configs.isDangChayBaoCaoCapNhat = false;
-            DungChung.configs.isDangChayBaoCaoCapNhatBanDoSo = false;
-            DungChung.configs.isDangChayBaoCaoBieuDo = false;
+            AppState.configs.isDangChayBaoCaoCapNhat = false;
+            AppState.configs.isDangChayBaoCaoCapNhatBanDoSo = false;
+            AppState.configs.isDangChayBaoCaoBieuDo = false;
 
 
             bool exist = false;
@@ -1602,9 +1602,9 @@ namespace STM_KhaiThac_AnNinh.Forms.Main
 
             ActivateSubMenuButton(sender, StaticPool.SilverSeaColors.Color_SubMenuActive);
             
-            DungChung.configs.isDangChayBaoCaoCapNhat = false;
-            DungChung.configs.isDangChayBaoCaoCapNhatBanDoSo = false;
-            DungChung.configs.isDangChayBaoCaoBieuDo = false;
+            AppState.configs.isDangChayBaoCaoCapNhat = false;
+            AppState.configs.isDangChayBaoCaoCapNhatBanDoSo = false;
+            AppState.configs.isDangChayBaoCaoBieuDo = false;
 
 
 
@@ -1633,9 +1633,9 @@ namespace STM_KhaiThac_AnNinh.Forms.Main
         {
             ActivateSubMenuButton(sender, StaticPool.SilverSeaColors.Color_SubMenuActive);
 
-            DungChung.configs.isDangChayBaoCaoCapNhat = false;
-            DungChung.configs.isDangChayBaoCaoCapNhatBanDoSo = false;
-            DungChung.configs.isDangChayBaoCaoBieuDo = false;
+            AppState.configs.isDangChayBaoCaoCapNhat = false;
+            AppState.configs.isDangChayBaoCaoCapNhatBanDoSo = false;
+            AppState.configs.isDangChayBaoCaoBieuDo = false;
 
 
             bool exist = false;
@@ -1663,9 +1663,9 @@ namespace STM_KhaiThac_AnNinh.Forms.Main
         {
 
             ActivateSubMenuButton(sender, StaticPool.SilverSeaColors.Color_SubMenuActive);
-            DungChung.configs.isDangChayBaoCaoCapNhat = false;
-            DungChung.configs.isDangChayBaoCaoCapNhatBanDoSo = false;
-            DungChung.configs.isDangChayBaoCaoBieuDo = false;
+            AppState.configs.isDangChayBaoCaoCapNhat = false;
+            AppState.configs.isDangChayBaoCaoCapNhatBanDoSo = false;
+            AppState.configs.isDangChayBaoCaoBieuDo = false;
 
             bool exist = false;
             foreach (Form frm in panelBaoCao.Controls)
@@ -2042,8 +2042,8 @@ namespace STM_KhaiThac_AnNinh.Forms.Main
             if (frm.isCoThayDoi)
             {
                 //load lại lịch mở cửa
-                DungChung.configs.LoadLichMoCuas();
-                DungChung.configs.UpdateCapNhapThongTin();
+                AppState.configs.LoadLichMoCuas();
+                AppState.configs.UpdateCapNhapThongTin();
 
             }
             icbHome_Click(this.icbTrangChu, null);
@@ -2060,7 +2060,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Main
             frm.ShowDialog(this);
             if (frm.isCoThayDoi)
             {
-                DungChung.configs.LoadDiemGS();
+                AppState.configs.LoadDiemGS();
             }
 
             icbHome_Click(this.icbTrangChu, null);
@@ -2074,9 +2074,9 @@ namespace STM_KhaiThac_AnNinh.Forms.Main
             frm.ShowDialog();
             if (frm.isCoThayDoi)
             {
-                DungChung.configs.UpdateCapNhapThongTin();
+                AppState.configs.UpdateCapNhapThongTin();
                 //gui lenh cap nhat du lieu sang FaceVerifyBienBac
-                DungChung.configs.isGuiLenhCapNhatThongTin = true;
+                AppState.configs.isGuiLenhCapNhatThongTin = true;
             }
 
         }
@@ -2091,9 +2091,9 @@ namespace STM_KhaiThac_AnNinh.Forms.Main
             frm.ShowDialog();
             if (frm.isCoThayDoi)
             {
-                DungChung.configs.UpdateCapNhapThongTinBS();
+                AppState.configs.UpdateCapNhapThongTinBS();
                 //gui lenh cap nhat du lieu sang FaceVerifyBienBac
-                DungChung.configs.isGuiLenhCapNhatThongTin = true;
+                AppState.configs.isGuiLenhCapNhatThongTin = true;
             }
 
 
@@ -2137,19 +2137,19 @@ namespace STM_KhaiThac_AnNinh.Forms.Main
         {
             ActivateMenuButtonBottom(sender, StaticPool.SilverSeaColors.Color_MenuActive);
 
-            DungChung.configs.LoadUsers();
+            AppState.configs.LoadUsers();
             frmLogin frm = new frmLogin();
             if (frm.ShowDialog() == DialogResult.OK)
             {
-                Login(DungChung.configs.currentUser);
+                Login(AppState.configs.currentUser);
 
-                Configuration.logger.Information("Login: " + DungChung.configs.currentUser.Name);
-                lblUserName.Text = "Welcome: " + DungChung.configs.currentUser.Name;
+                Configuration.logger.Information("Login: " + AppState.configs.currentUser.Name);
+                lblUserName.Text = "Welcome: " + AppState.configs.currentUser.Name;
                 lblUserName.ForeColor = Color.LightGreen;
 
                 iconCurrentChildForm.IconChar = IconChar.UserLarge;
                 iconCurrentChildForm.IconColor = Color.White;
-                labelTitleChildForm.Text = "Login:" + DungChung.configs.currentUser.Name;
+                labelTitleChildForm.Text = "Login:" + AppState.configs.currentUser.Name;
             }
         }
 
@@ -2160,12 +2160,12 @@ namespace STM_KhaiThac_AnNinh.Forms.Main
             ActivateMenuButtonBottom(sender, StaticPool.SilverSeaColors.Color_SubMenuActive);
 
             icbHome_Click(this.icbTrangChu, null);
-            DungChung.configs.LoadUsers();
+            AppState.configs.LoadUsers();
             Login(null);
 
-            Configuration.logger.Information("Logout: " + DungChung.configs.currentUser.Name);
+            Configuration.logger.Information("Logout: " + AppState.configs.currentUser.Name);
             lblUserName.Text = StaticPool.language != "en-US" ? "Chưa đăng nhập" : "Not Logged In";
-            DungChung.configs.currentUser = null;
+            AppState.configs.currentUser = null;
             lblUserName.ForeColor = Color.Red;
 
             iconCurrentChildForm.IconChar = IconChar.UserLarge;
@@ -2196,9 +2196,9 @@ namespace STM_KhaiThac_AnNinh.Forms.Main
             if (frm.isCoThayDoi)
             {
                 //load lại lịch mở cửa
-                DungChung.configs.LoadLichMoCuas();
+                AppState.configs.LoadLichMoCuas();
 
-                DungChung.configs.UpdateCapNhapThongTin();
+                AppState.configs.UpdateCapNhapThongTin();
             }
             ////load lại lịch mở cửa
             icbHome_Click(this.icbTrangChu, null);
@@ -2239,9 +2239,9 @@ namespace STM_KhaiThac_AnNinh.Forms.Main
         {
             ActivateSubMenuButton(sender, StaticPool.SilverSeaColors.Color_SubMenuActive);
 
-            DungChung.configs.isDangChayBaoCaoCapNhat = true;
-            DungChung.configs.isDangChayBaoCaoCapNhatBanDoSo = false;
-            DungChung.configs.isDangChayBaoCaoBieuDo = false;
+            AppState.configs.isDangChayBaoCaoCapNhat = true;
+            AppState.configs.isDangChayBaoCaoCapNhatBanDoSo = false;
+            AppState.configs.isDangChayBaoCaoBieuDo = false;
 
             SetActiveButton(sender);
 
@@ -2269,9 +2269,9 @@ namespace STM_KhaiThac_AnNinh.Forms.Main
         private void icbBCLog_Click(object sender, EventArgs e)
         {
             ActivateSubMenuButton(sender, StaticPool.SilverSeaColors.Color_SubMenuActive);
-            DungChung.configs.isDangChayBaoCaoCapNhat = false;
-            DungChung.configs.isDangChayBaoCaoCapNhatBanDoSo = false;
-            DungChung.configs.isDangChayBaoCaoBieuDo = false;
+            AppState.configs.isDangChayBaoCaoCapNhat = false;
+            AppState.configs.isDangChayBaoCaoCapNhatBanDoSo = false;
+            AppState.configs.isDangChayBaoCaoBieuDo = false;
 
             bool exist = false;
             foreach (Form frm in panelBaoCao.Controls)
@@ -2300,9 +2300,9 @@ namespace STM_KhaiThac_AnNinh.Forms.Main
         {
             ActivateSubMenuButton(sender, StaticPool.SilverSeaColors.Color_SubMenuActive);
 
-            DungChung.configs.isDangChayBaoCaoCapNhat = false;
-            DungChung.configs.isDangChayBaoCaoCapNhatBanDoSo = false;
-            DungChung.configs.isDangChayBaoCaoBieuDo = false;
+            AppState.configs.isDangChayBaoCaoCapNhat = false;
+            AppState.configs.isDangChayBaoCaoCapNhatBanDoSo = false;
+            AppState.configs.isDangChayBaoCaoBieuDo = false;
 
             bool exist = false;
             foreach (Form frm in panelBaoCao.Controls)
@@ -2330,9 +2330,9 @@ namespace STM_KhaiThac_AnNinh.Forms.Main
         {
             ActivateSubMenuButton(sender, StaticPool.SilverSeaColors.Color_SubMenuActive);
 
-            DungChung.configs.isDangChayBaoCaoCapNhat = false;
-            DungChung.configs.isDangChayBaoCaoCapNhatBanDoSo = false;
-            DungChung.configs.isDangChayBaoCaoBieuDo = false;
+            AppState.configs.isDangChayBaoCaoCapNhat = false;
+            AppState.configs.isDangChayBaoCaoCapNhatBanDoSo = false;
+            AppState.configs.isDangChayBaoCaoBieuDo = false;
 
             bool exist = false;
             foreach (Form frm in panelBaoCao.Controls)

@@ -47,13 +47,13 @@ namespace STM_KhaiThac_AnNinh.Forms.BaoCao
 
         private void GiaoDienBaoCaoAnhThumbnailTheoOemInfor()
         {
-            if (DungChung.configs.oemInfo == "PMH")
+            if (AppState.configs.oemInfo == "PMH")
             {
                 /*Fix luôn chức năng biển số*/
                 cbxLoaiBaoCao.SelectedIndex = 1;
                 cbxLoaiBaoCao.Enabled = false;
             }
-            else if (DungChung.configs.oemInfo == "MOBIFONE")
+            else if (AppState.configs.oemInfo == "MOBIFONE")
             {
                 /*Fix luôn chức năng khuôn mặt*/
                 cbxLoaiBaoCao.SelectedIndex = 0;
@@ -75,7 +75,7 @@ namespace STM_KhaiThac_AnNinh.Forms.BaoCao
 
             cbxCamera.Items.Clear();
             cbxCamera.Items.Add(StaticPool.language != "en-US" ? "Tất cả" : "All");
-            foreach (CameraItem cam in DungChung.configs.LoadCameraItems())
+            foreach (CameraItem cam in AppState.configs.LoadCameraItems())
                 cbxCamera.Items.Add(cam);
             cbxCamera.SelectedIndex = 0;
 
@@ -90,7 +90,7 @@ namespace STM_KhaiThac_AnNinh.Forms.BaoCao
             dataGridView1.Rows.Clear();
             cbxCamera.Items.Clear();
             cbxCamera.Items.Add(StaticPool.language != "en-US" ? "Tất cả" : "All");
-            foreach (CameraItem cam in DungChung.configs.LoadCameraItems())
+            foreach (CameraItem cam in AppState.configs.LoadCameraItems())
                 cbxCamera.Items.Add(cam);
             cbxCamera.SelectedIndex = 0;
 
@@ -286,7 +286,7 @@ namespace STM_KhaiThac_AnNinh.Forms.BaoCao
                         {
                             string bangDatabase = StaticPool.BangSuKienCuaLoai(loaiBaoCaoAnh);
                             var dieuKien = new List<EventCond>(commandStringDK); dieuKien.Add(new EventCond("XacNhanXoa", "=", xacNhanXoa));
-                            DataTable table = DungChung.configs.Repo.Reports.CountByDate(bangDatabase, listDateTimeTimKiems[j].dateTimeFrom, listDateTimeTimKiems[j].dateTimeTo, dieuKien, false);
+                            DataTable table = AppState.configs.Repo.Reports.CountByDate(bangDatabase, listDateTimeTimKiems[j].dateTimeFrom, listDateTimeTimKiems[j].dateTimeTo, dieuKien, false);
 
                             if (table != null)
                             {
@@ -353,7 +353,7 @@ namespace STM_KhaiThac_AnNinh.Forms.BaoCao
         {
             try
             {
-                pageRows = DungChung.configs.soKhuonMatPhanTrang;
+                pageRows = AppState.configs.soKhuonMatPhanTrang;
 
                 if (loadCBAnNinhWorker.IsBusy)
                 {
@@ -515,7 +515,7 @@ namespace STM_KhaiThac_AnNinh.Forms.BaoCao
 
                         string tenBang = dataGridView1.CurrentRow.Cells["BangEventColumn"].Value.ToString();
                         var dieuKien = new List<EventCond>(commandStringDK); dieuKien.Add(new EventCond("XacNhanXoa", "=", xacNhanXoa));
-                        DataTable table = DungChung.configs.Repo.Reports.Events(tenBang, dtFrom, dtTo, dieuKien, null, indexChonSapXep == 0);
+                        DataTable table = AppState.configs.Repo.Reports.Events(tenBang, dtFrom, dtTo, dieuKien, null, indexChonSapXep == 0);
 
                         if (table != null)
                         {
@@ -541,7 +541,7 @@ namespace STM_KhaiThac_AnNinh.Forms.BaoCao
                                     chiTietCBAnNinh.MaSoDiemGS = Convert.ToInt32(dtr["MaSoDiemGS"].ToString());
 
                                     chiTietCBAnNinh.IpMayXuLy = dtr["IPMayXuLy"].ToString();
-                                    if (DungChung.configs.localReport)
+                                    if (AppState.configs.localReport)
                                     {
 
                                         chiTietCBAnNinh.PathImageAIObj = dtr["FileAnh"].ToString() + ".jpg";
@@ -553,9 +553,9 @@ namespace STM_KhaiThac_AnNinh.Forms.BaoCao
                                     
                                     else
                                     {
-                                        chiTietCBAnNinh.PathImageAIObj = DungChung.configs.ConvertPathImageToNetworkLink(dtr["FileAnh"].ToString() + ".jpg", dtr["IPMayXuLy"].ToString());
-                                        chiTietCBAnNinh.PathImageToanCanh = DungChung.configs.ConvertPathImageToNetworkLink(dtr["FileAnhGoc"].ToString(), dtr["IPMayXuLy"].ToString());
-                                        chiTietCBAnNinh.PathImageToanCanhVeHinh = DungChung.configs.ConvertPathImageToNetworkLink(dtr["FileAnh"].ToString(), dtr["IPMayXuLy"].ToString());
+                                        chiTietCBAnNinh.PathImageAIObj = AppState.configs.ConvertPathImageToNetworkLink(dtr["FileAnh"].ToString() + ".jpg", dtr["IPMayXuLy"].ToString());
+                                        chiTietCBAnNinh.PathImageToanCanh = AppState.configs.ConvertPathImageToNetworkLink(dtr["FileAnhGoc"].ToString(), dtr["IPMayXuLy"].ToString());
+                                        chiTietCBAnNinh.PathImageToanCanhVeHinh = AppState.configs.ConvertPathImageToNetworkLink(dtr["FileAnh"].ToString(), dtr["IPMayXuLy"].ToString());
 
                                     }
 

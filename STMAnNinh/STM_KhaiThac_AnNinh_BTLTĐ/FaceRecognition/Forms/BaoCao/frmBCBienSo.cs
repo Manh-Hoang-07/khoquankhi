@@ -87,16 +87,16 @@ namespace STM_KhaiThac_AnNinh.Forms.BaoCao
                 StaticPool.SilverSeaColors.Color_PanelTop;
 
                 cbxTime.Text = "Ngày";
-                pageRows = DungChung.configs.soBanGhiPhanTrang;
+                pageRows = AppState.configs.soBanGhiPhanTrang;
 
-                if (DungChung.configs.soBanGhiPhanTrang >= 10000000)
+                if (AppState.configs.soBanGhiPhanTrang >= 10000000)
                 {
                     toolStripPaging.Visible = false;
                     dataGridView.Height += 31;
                 }
 
 
-                var collectionDiemGS = DungChung.configs.LoadCamera();
+                var collectionDiemGS = AppState.configs.LoadCamera();
 
                 for (int i = 0; i < collectionDiemGS.Count; i++)
                 {
@@ -720,7 +720,7 @@ namespace STM_KhaiThac_AnNinh.Forms.BaoCao
                                 string tenBang = listMonths[i];
                                 try
                                 {
-                                    CountResponse countResponse = DungChung.configs.clientES.Count<dynamic>(s => s
+                                    CountResponse countResponse = AppState.configs.clientES.Count<dynamic>(s => s
                                        .Index(tenBang) //or specify index via settings.DefaultIndex("mytweetindex");                       
                                        );
                                     if (countResponse.IsValid && countResponse.Count > 0)
@@ -732,7 +732,7 @@ namespace STM_KhaiThac_AnNinh.Forms.BaoCao
                                 }
 
                                 ISearchResponse<BienSoLuuES> response = null;
-                                response = DungChung.configs.clientES.Search<BienSoLuuES>(s => s
+                                response = AppState.configs.clientES.Search<BienSoLuuES>(s => s
                                     .Index(tenBang) //or specify index via settings.DefaultIndex("mytweetindex");
                                     .TrackTotalHits(true)
                                     .Source(false)
@@ -772,7 +772,7 @@ namespace STM_KhaiThac_AnNinh.Forms.BaoCao
 
                                         if (biensotimkiem_Tinh.Count > 0)
                                         {
-                                            var re = DungChung.configs.clientES.Get<BienSoLuuES>(item.Id, d => d.Index(item.Index));
+                                            var re = AppState.configs.clientES.Get<BienSoLuuES>(item.Id, d => d.Index(item.Index));
                                             BienSoLuuES source = re.Source;
 
                                             foreach (string maTinh in biensotimkiem_Tinh)
@@ -824,7 +824,7 @@ namespace STM_KhaiThac_AnNinh.Forms.BaoCao
                                 string tenBang = listMonths[i];
                                 try
                                 {
-                                    CountResponse countResponse = DungChung.configs.clientES.Count<dynamic>(s => s
+                                    CountResponse countResponse = AppState.configs.clientES.Count<dynamic>(s => s
                                        .Index(tenBang) //or specify index via settings.DefaultIndex("mytweetindex");
 
 
@@ -839,7 +839,7 @@ namespace STM_KhaiThac_AnNinh.Forms.BaoCao
 
                                 ISearchResponse<BienSoLuuES> response = null;
 
-                                response = DungChung.configs.clientES.Search<BienSoLuuES>(s => s
+                                response = AppState.configs.clientES.Search<BienSoLuuES>(s => s
                                     .Index(tenBang) //or specify index via settings.DefaultIndex("mytweetindex");
                                     .TrackTotalHits(true)
                                     .Source(false)
@@ -881,7 +881,7 @@ namespace STM_KhaiThac_AnNinh.Forms.BaoCao
 
                                         if (biensotimkiem_Tinh.Count > 0)
                                         {
-                                            var re = DungChung.configs.clientES.Get<BienSoLuuES>(item.Id, d => d.Index(item.Index));
+                                            var re = AppState.configs.clientES.Get<BienSoLuuES>(item.Id, d => d.Index(item.Index));
                                             BienSoLuuES source = re.Source;
 
                                             foreach (string maTinh in biensotimkiem_Tinh)
@@ -916,7 +916,7 @@ namespace STM_KhaiThac_AnNinh.Forms.BaoCao
                         }
                     }
 
-                    DungChung.configs.SetControlPropertyValue(lblTongSo, "Text", "Tổng " + tongDanhSach_TimKiem.ToString("n0") + " / " + tongSuKienFull.ToString("n0") + " sự kiện");
+                    AppState.configs.SetControlPropertyValue(lblTongSo, "Text", "Tổng " + tongDanhSach_TimKiem.ToString("n0") + " / " + tongSuKienFull.ToString("n0") + " sự kiện");
                 }
 
 
@@ -979,7 +979,7 @@ namespace STM_KhaiThac_AnNinh.Forms.BaoCao
                     string idEvent = dtr.IdEvent;
                     string bangEvent = dtr.TenTable;
 
-                    var response = DungChung.configs.clientES.Get<BienSoLuuES>(idEvent, d => d.Index(bangEvent));
+                    var response = AppState.configs.clientES.Get<BienSoLuuES>(idEvent, d => d.Index(bangEvent));
                     BienSoLuuES source = response.Source;
 
                     string stt = (i + 1).ToString("n0");
@@ -1112,12 +1112,12 @@ namespace STM_KhaiThac_AnNinh.Forms.BaoCao
                     string pathImageToanCanhVeHinh = source.PathImageToanCanhVeHinh;
                     
 
-                    if (!DungChung.configs.localReport)
+                    if (!AppState.configs.localReport)
                     {
-                        pathImageBienSo = DungChung.configs.ConvertPathImageToNetworkLink(source.PathImageBienSo,source.IPMay);
-                        pathImagePhuongTien = DungChung.configs.ConvertPathImageToNetworkLink(source.PathImagePhuongTien, source.IPMay);
-                        pathImageToanCanh = DungChung.configs.ConvertPathImageToNetworkLink(source.PathImageToanCanh, source.IPMay);
-                        pathImageToanCanhVeHinh = DungChung.configs.ConvertPathImageToNetworkLink(source.PathImageToanCanhVeHinh, source.IPMay);
+                        pathImageBienSo = AppState.configs.ConvertPathImageToNetworkLink(source.PathImageBienSo,source.IPMay);
+                        pathImagePhuongTien = AppState.configs.ConvertPathImageToNetworkLink(source.PathImagePhuongTien, source.IPMay);
+                        pathImageToanCanh = AppState.configs.ConvertPathImageToNetworkLink(source.PathImageToanCanh, source.IPMay);
+                        pathImageToanCanhVeHinh = AppState.configs.ConvertPathImageToNetworkLink(source.PathImageToanCanhVeHinh, source.IPMay);
                     }
 
 
@@ -1310,7 +1310,7 @@ namespace STM_KhaiThac_AnNinh.Forms.BaoCao
 
                 lblChiTietBS.Text = dataGridView.CurrentRow.Cells["PlateNumberColumn"].Value.ToString();
 
-                ISearchResponse<BienSoLuuES> response = DungChung.configs.clientES.Search<BienSoLuuES>(s => s
+                ISearchResponse<BienSoLuuES> response = AppState.configs.clientES.Search<BienSoLuuES>(s => s
                     .Index(bangEvent) //or specify index via settings.DefaultIndex("mytweetindex");
                     .Size(1)
                     .Query(q => q
@@ -1517,26 +1517,26 @@ namespace STM_KhaiThac_AnNinh.Forms.BaoCao
                         }
 
 
-                        if (DungChung.configs.localReport)
+                        if (AppState.configs.localReport)
                         {
                             fileAnhBienSo = item.Source.PathImageBienSo;
                             fileAnhToanCanh = item.Source.PathImageToanCanh;
                             fileAnhPhuongTien = item.Source.PathImagePhuongTien;
                             fileAnhToanCanhVeHinh = item.Source.PathImageToanCanhVeHinh;
 
-                            DungChung.configs.LoadAnh(fileAnhBienSo, picBienSo);
-                            DungChung.configs.LoadAnh(fileAnhToanCanhVeHinh, picAnh);
+                            AppState.configs.LoadAnh(fileAnhBienSo, picBienSo);
+                            AppState.configs.LoadAnh(fileAnhToanCanhVeHinh, picAnh);
                         }
                         else
                         {
-                            fileAnhBienSo = DungChung.configs.ConvertPathImageToNetworkLink(item.Source.PathImageBienSo, item.Source.IPMay);
-                            fileAnhPhuongTien = DungChung.configs.ConvertPathImageToNetworkLink(item.Source.PathImagePhuongTien, item.Source.IPMay);
-                            fileAnhToanCanh = DungChung.configs.ConvertPathImageToNetworkLink(item.Source.PathImageToanCanh, item.Source.IPMay);
-                            fileAnhToanCanhVeHinh = DungChung.configs.ConvertPathImageToNetworkLink(item.Source.PathImageToanCanhVeHinh, item.Source.IPMay);
+                            fileAnhBienSo = AppState.configs.ConvertPathImageToNetworkLink(item.Source.PathImageBienSo, item.Source.IPMay);
+                            fileAnhPhuongTien = AppState.configs.ConvertPathImageToNetworkLink(item.Source.PathImagePhuongTien, item.Source.IPMay);
+                            fileAnhToanCanh = AppState.configs.ConvertPathImageToNetworkLink(item.Source.PathImageToanCanh, item.Source.IPMay);
+                            fileAnhToanCanhVeHinh = AppState.configs.ConvertPathImageToNetworkLink(item.Source.PathImageToanCanhVeHinh, item.Source.IPMay);
                             textBox1.Text = fileAnhToanCanhVeHinh;
 
-                            DungChung.configs.LoadAnh(fileAnhBienSo, picBienSo);
-                            DungChung.configs.LoadAnh(fileAnhToanCanhVeHinh, picAnh);
+                            AppState.configs.LoadAnh(fileAnhBienSo, picBienSo);
+                            AppState.configs.LoadAnh(fileAnhToanCanhVeHinh, picAnh);
                         }
 
 
@@ -1585,7 +1585,7 @@ namespace STM_KhaiThac_AnNinh.Forms.BaoCao
 
                 if (picAnh.Image != null)
                 {
-                    DungChung.configs.SaveImage((Bitmap)picAnh.Image, Application.StartupPath + "/XemAnh/XemAnh.jpg");
+                    AppState.configs.SaveImage((Bitmap)picAnh.Image, Application.StartupPath + "/XemAnh/XemAnh.jpg");
                 }
             }
             catch (Exception ex)
@@ -1620,8 +1620,8 @@ namespace STM_KhaiThac_AnNinh.Forms.BaoCao
                 toolStripPaging.Enabled = false;
                 pagesCount = 1;
 
-                DungChung.configs.SetImagePictureBox(picBienSo, null);
-                DungChung.configs.SetImagePictureBox(picAnh, null);
+                AppState.configs.SetImagePictureBox(picBienSo, null);
+                AppState.configs.SetImagePictureBox(picAnh, null);
 
                 fileAnhBienSo = "";
                 fileAnhToanCanh = "";
@@ -1642,9 +1642,9 @@ namespace STM_KhaiThac_AnNinh.Forms.BaoCao
                 frm.Message = "Bạn muốn xuất dữ liệu excel cho " + (hienThiDTGrids.Count - 1).ToString() + " bản ghi?";
                 if (frm.ShowDialog() == DialogResult.OK)
                 {
-                    DungChung.configs.SetControlPropertyValue(picLoading, "Visible", true);
+                    AppState.configs.SetControlPropertyValue(picLoading, "Visible", true);
                     await ChayLoadTatCaThongTin();
-                    DungChung.configs.SetControlPropertyValue(picLoading, "Visible", false);
+                    AppState.configs.SetControlPropertyValue(picLoading, "Visible", false);
                     frmCheckbox frm2 = new frmCheckbox();
                     if (frm2.ShowDialog() == DialogResult.OK)
                     {
@@ -1717,7 +1717,7 @@ namespace STM_KhaiThac_AnNinh.Forms.BaoCao
                                     if (frm2.PathBS)
                                     {
                                         Image _image = null;
-                                        if (DungChung.configs.localReport)
+                                        if (AppState.configs.localReport)
                                         {
                                             _image = Image.FromFile(hienThiDTGrids[i].PathImageBienSo);
                                         }
@@ -1759,7 +1759,7 @@ namespace STM_KhaiThac_AnNinh.Forms.BaoCao
                                     if (frm2.PathTC)
                                     {
                                         Image _image = null;
-                                        if (DungChung.configs.localReport)
+                                        if (AppState.configs.localReport)
                                         {
                                             _image = Image.FromFile(hienThiDTGrids[i].PathImagePhuongTien);
                                         }
@@ -1847,7 +1847,7 @@ namespace STM_KhaiThac_AnNinh.Forms.BaoCao
                         string idEvent = dtr.IdEvent;
                         string bangEvent = dtr.TenTable;
 
-                        var response = DungChung.configs.clientES.Get<BienSoLuuES>(idEvent, d => d.Index(bangEvent));
+                        var response = AppState.configs.clientES.Get<BienSoLuuES>(idEvent, d => d.Index(bangEvent));
                         BienSoLuuES source = response.Source;
 
                         string stt = (i + 1).ToString("n0");
@@ -1975,12 +1975,12 @@ namespace STM_KhaiThac_AnNinh.Forms.BaoCao
                         string pathImageToanCanhVeHinh = source.PathImageToanCanhVeHinh;
 
 
-                        if (!DungChung.configs.localReport)
+                        if (!AppState.configs.localReport)
                         {
-                            pathImageBienSo = DungChung.configs.ConvertPathImageToNetworkLink(source.PathImageBienSo, source.IPMay);
-                            pathImagePhuongTien = DungChung.configs.ConvertPathImageToNetworkLink(source.PathImagePhuongTien, source.IPMay);
-                            pathImageToanCanh = DungChung.configs.ConvertPathImageToNetworkLink(source.PathImageToanCanh, source.IPMay);
-                            pathImageToanCanhVeHinh = DungChung.configs.ConvertPathImageToNetworkLink(source.PathImageToanCanhVeHinh, source.IPMay);
+                            pathImageBienSo = AppState.configs.ConvertPathImageToNetworkLink(source.PathImageBienSo, source.IPMay);
+                            pathImagePhuongTien = AppState.configs.ConvertPathImageToNetworkLink(source.PathImagePhuongTien, source.IPMay);
+                            pathImageToanCanh = AppState.configs.ConvertPathImageToNetworkLink(source.PathImageToanCanh, source.IPMay);
+                            pathImageToanCanhVeHinh = AppState.configs.ConvertPathImageToNetworkLink(source.PathImageToanCanhVeHinh, source.IPMay);
                         }
 
 
@@ -2057,7 +2057,7 @@ namespace STM_KhaiThac_AnNinh.Forms.BaoCao
                     string idEvent = dataGridView.CurrentRow.Cells["IDEventColumn"].Value.ToString();
                     string bangEvent = dataGridView.CurrentRow.Cells["BangEventColumn"].Value.ToString();
 
-                    var response = DungChung.configs.clientES.Update<BienSoLuuES, BienSoLuuES_update>(idEvent, d => d
+                    var response = AppState.configs.clientES.Update<BienSoLuuES, BienSoLuuES_update>(idEvent, d => d
                                                                 .Index(bangEvent)
                                                                 .Doc(new BienSoLuuES_update
                                                                 {
@@ -2070,7 +2070,7 @@ namespace STM_KhaiThac_AnNinh.Forms.BaoCao
                         dataGridView.CurrentRow.Cells["PlateNumberColumn"].Value = frm.ThongTin;
                     }
                     
-                    //ISearchResponse <BienSoLuuES> response = DungChung.configs.clientES.Search<BienSoLuuES>(s => s
+                    //ISearchResponse <BienSoLuuES> response = AppState.configs.clientES.Search<BienSoLuuES>(s => s
                     //    .Index(bangEvent) //or specify index via settings.DefaultIndex("mytweetindex");
                     //    .Size(1)
                     //    .Query(q => q
@@ -2115,7 +2115,7 @@ namespace STM_KhaiThac_AnNinh.Forms.BaoCao
                                 string idEvent = row.Cells["IDEventColumn"].Value.ToString();
                                 string bangEvent = row.Cells["BangEventColumn"].Value.ToString();
                                 string bienso = row.Cells["PlateNumberColumn"].Value.ToString();
-                                var response = DungChung.configs.clientES.Update<BienSoLuuES, BienSoLuuES_update>(idEvent, d => d
+                                var response = AppState.configs.clientES.Update<BienSoLuuES, BienSoLuuES_update>(idEvent, d => d
                                 .Index(bangEvent)
                                 .Doc(new BienSoLuuES_update
                                 {
@@ -2127,7 +2127,7 @@ namespace STM_KhaiThac_AnNinh.Forms.BaoCao
                                     dataGridView.Rows.RemoveAt(row.Index);
                                 }
 
-                                //ISearchResponse<BienSoLuuES> response = DungChung.configs.clientES.Search<BienSoLuuES>(s => s
+                                //ISearchResponse<BienSoLuuES> response = AppState.configs.clientES.Search<BienSoLuuES>(s => s
                                 //    .Index(bangEvent) //or specify index via settings.DefaultIndex("mytweetindex");
                                 //    .Size(1)
                                 //    .Query(q => q
@@ -2187,7 +2187,7 @@ namespace STM_KhaiThac_AnNinh.Forms.BaoCao
                                 string idEvent = row.Cells["IDEventColumn"].Value.ToString();
                                 string bangEvent = row.Cells["BangEventColumn"].Value.ToString();
                                 string bienso = row.Cells["PlateNumberColumn"].Value.ToString();
-                                var response = DungChung.configs.clientES.Update<BienSoLuuES, BienSoLuuES_update>(idEvent, d => d
+                                var response = AppState.configs.clientES.Update<BienSoLuuES, BienSoLuuES_update>(idEvent, d => d
                                 .Index(bangEvent)
                                 .Doc(new BienSoLuuES_update
                                 {
@@ -2227,7 +2227,7 @@ namespace STM_KhaiThac_AnNinh.Forms.BaoCao
         {
             try
             {
-                DataTable dt = DungChung.configs.Repo.RecordingFiles.GetLatestBefore(MaSoDiemGS_current, EventDateTime_current);
+                DataTable dt = AppState.configs.Repo.RecordingFiles.GetLatestBefore(MaSoDiemGS_current, EventDateTime_current);
                 if (dt != null && dt.Rows.Count > 0)
                 {
                     DataRow dtr = dt.Rows[0];
@@ -2242,7 +2242,7 @@ namespace STM_KhaiThac_AnNinh.Forms.BaoCao
                         //Check file exist or not
                         if (MaSoDiemGS_current >= 0)
                         {
-                            if (DungChung.configs.SendCutFileRequest(MaSoDiemGS_current, Configuration.View100Server_Cam))
+                            if (AppState.configs.SendCutFileRequest(MaSoDiemGS_current, Configuration.View100Server_Cam))
                             {
                                 Thread.Sleep(500);
                                 numberCut = 1;
@@ -2253,7 +2253,7 @@ namespace STM_KhaiThac_AnNinh.Forms.BaoCao
                         }
                     }
 
-                    DungChung.configs.MoVideoTuView100(deltatime, fileGhiHinh, MaSoDiemGS_current);
+                    AppState.configs.MoVideoTuView100(deltatime, fileGhiHinh, MaSoDiemGS_current);
                 }
             }
             catch (Exception ex)
@@ -2358,7 +2358,7 @@ namespace STM_KhaiThac_AnNinh.Forms.BaoCao
         {
             try
             {
-                Bitmap img = DungChung.configs.DownloadImage(fileAnhToanCanh, "", "");
+                Bitmap img = AppState.configs.DownloadImage(fileAnhToanCanh, "", "");
                 frmViewImage frm = new frmViewImage();
                 frm.CurrentImage = img;
                 frm.ShowDialog();
@@ -2384,7 +2384,7 @@ namespace STM_KhaiThac_AnNinh.Forms.BaoCao
                         if (currentPicAnh != null)
                         {
                             string copyAdrress = saveFileDialog1.FileName;                      
-                            DungChung.configs.SaveImage(currentPicAnh, copyAdrress);
+                            AppState.configs.SaveImage(currentPicAnh, copyAdrress);
                         }
                     }
                 }
@@ -2405,11 +2405,11 @@ namespace STM_KhaiThac_AnNinh.Forms.BaoCao
                     if (saveFileDialog1.ShowDialog() == DialogResult.OK)
                     {
 
-                        Bitmap currentPicAnh = DungChung.configs.DownloadImage(fileAnhToanCanh,"","");
+                        Bitmap currentPicAnh = AppState.configs.DownloadImage(fileAnhToanCanh,"","");
                         if (currentPicAnh != null)
                         {
                             string copyAdrress = saveFileDialog1.FileName;
-                            DungChung.configs.SaveImage(currentPicAnh, copyAdrress);
+                            AppState.configs.SaveImage(currentPicAnh, copyAdrress);
                         }
                     }
                 }
@@ -2437,10 +2437,10 @@ namespace STM_KhaiThac_AnNinh.Forms.BaoCao
                     string fileAnh = fileAnhGoc;
                     string tenFile = Path.GetFileName(fileAnh);
                     string output = "C:\\anhCopy\\BienSo\\" + tenFile;
-                    Bitmap bmp = DungChung.configs.taiAnh(fileAnh, Configuration.ipMayXuLyBienSo);
+                    Bitmap bmp = AppState.configs.taiAnh(fileAnh, Configuration.ipMayXuLyBienSo);
                     if (bmp != null && !File.Exists(output))
                     {
-                        DungChung.configs.SaveImage(bmp, output);
+                        AppState.configs.SaveImage(bmp, output);
                     }
                 }
                 MessageBox.Show("daxong");
@@ -2591,9 +2591,9 @@ namespace STM_KhaiThac_AnNinh.Forms.BaoCao
                 frm.Message = "Bạn muốn xuất dữ liệu PDF cho " + (hienThiDTGrids.Count - 1).ToString() + " bản ghi?";
                 if (frm.ShowDialog() == DialogResult.OK)
                 {
-                    DungChung.configs.SetControlPropertyValue(picLoading, "Visible", true);
+                    AppState.configs.SetControlPropertyValue(picLoading, "Visible", true);
                     await ChayLoadTatCaThongTin();
-                    DungChung.configs.SetControlPropertyValue(picLoading, "Visible", false);
+                    AppState.configs.SetControlPropertyValue(picLoading, "Visible", false);
                     frmCheckbox frm2 = new frmCheckbox();
                     if (frm2.ShowDialog() == DialogResult.OK) 
                     {
@@ -2666,7 +2666,7 @@ namespace STM_KhaiThac_AnNinh.Forms.BaoCao
                                     if (frm2.PathBS)
                                     {
                                         Image _image = null;
-                                        if (DungChung.configs.localReport)
+                                        if (AppState.configs.localReport)
                                         {
                                             _image = Image.FromFile(hienThiDTGrids[i].PathImageBienSo);
                                         }
@@ -2708,7 +2708,7 @@ namespace STM_KhaiThac_AnNinh.Forms.BaoCao
                                     if (frm2.PathTC)
                                     {
                                         Image _image = null;
-                                        if (DungChung.configs.localReport)
+                                        if (AppState.configs.localReport)
                                         {
                                             _image = Image.FromFile(hienThiDTGrids[i].PathImagePhuongTien);
                                         }

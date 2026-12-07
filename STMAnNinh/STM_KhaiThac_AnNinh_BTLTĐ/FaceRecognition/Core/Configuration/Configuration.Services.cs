@@ -249,20 +249,20 @@ namespace STM_KhaiThac_AnNinh.Core
             try
             {
                 StopMQTT_Subcriber();
-                Configuration.logger.Information("start MQTT " + DungChung.configs.thongTinMQTTServer.serverIP.ToString());
-                DungChung.configs.mqtt_Subscriber.ServerIP = DungChung.configs.thongTinMQTTServer.serverIP;
+                Configuration.logger.Information("start MQTT " + AppState.configs.thongTinMQTTServer.serverIP.ToString());
+                AppState.configs.mqtt_Subscriber.ServerIP = AppState.configs.thongTinMQTTServer.serverIP;
 
-                DungChung.configs.mqtt_Subscriber.serverPort = DungChung.configs.thongTinMQTTServer.serverPort;//1883;
-                DungChung.configs.mqtt_Subscriber.NewAIEvent += Mqtt_Subscriber_NewAIEvent;
-                DungChung.configs.mqtt_Subscriber.Start();
+                AppState.configs.mqtt_Subscriber.serverPort = AppState.configs.thongTinMQTTServer.serverPort;//1883;
+                AppState.configs.mqtt_Subscriber.NewAIEvent += Mqtt_Subscriber_NewAIEvent;
+                AppState.configs.mqtt_Subscriber.Start();
 
-                DungChung.configs.mqtt_Subscriber.Subscribe("STM_AnNinh/BienSo");
-                DungChung.configs.mqtt_Subscriber.Subscribe("STM_AnNinh/AnNinh");
-                DungChung.configs.mqtt_Subscriber.Subscribe("STM_AnNinh/KhuonMat");
-                DungChung.configs.mqtt_Subscriber.Subscribe("STM_AnNinh/Cam");
+                AppState.configs.mqtt_Subscriber.Subscribe("STM_AnNinh/BienSo");
+                AppState.configs.mqtt_Subscriber.Subscribe("STM_AnNinh/AnNinh");
+                AppState.configs.mqtt_Subscriber.Subscribe("STM_AnNinh/KhuonMat");
+                AppState.configs.mqtt_Subscriber.Subscribe("STM_AnNinh/Cam");
 
-                DungChung.configs.mqtt_Subscriber_Device.ServerIP = DungChung.configs.thongTinMQTTServer.serverIP;
-                DungChung.configs.mqtt_Subscriber_Device.serverPort = DungChung.configs.thongTinMQTTServer.serverPort;//1883;
+                AppState.configs.mqtt_Subscriber_Device.ServerIP = AppState.configs.thongTinMQTTServer.serverIP;
+                AppState.configs.mqtt_Subscriber_Device.serverPort = AppState.configs.thongTinMQTTServer.serverPort;//1883;
             }
             catch (Exception ex)
             {
@@ -272,8 +272,8 @@ namespace STM_KhaiThac_AnNinh.Core
         }
         public void StopMQTT_Subcriber()
         {
-            DungChung.configs.mqtt_Subscriber.NewAIEvent -= Mqtt_Subscriber_NewAIEvent;
-            DungChung.configs.mqtt_Subscriber.Stop();
+            AppState.configs.mqtt_Subscriber.NewAIEvent -= Mqtt_Subscriber_NewAIEvent;
+            AppState.configs.mqtt_Subscriber.Stop();
         }
 
         public Queue listBienSosBCCapNhat = new Queue();

@@ -22,12 +22,12 @@ namespace STM_KhaiThac_AnNinh.Forms.HeThong
         {
 
 
-            btnOK.Enabled = DungChung.configs.currentUser != null;
+            btnOK.Enabled = AppState.configs.currentUser != null;
         }
 
         private void btnOK_Click(object sender, EventArgs e)
         {
-            if (!DungChung.configs.CheckPassword(DungChung.configs.currentUser, txtOldPassword.Text))
+            if (!AppState.configs.CheckPassword(AppState.configs.currentUser, txtOldPassword.Text))
             {
                 MessageBox.Show(StaticPool.language != "en-US" ? "Mật khẩu cũ không đúng." : "The old password is incorrect", StaticPool.Information, MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
@@ -39,7 +39,7 @@ namespace STM_KhaiThac_AnNinh.Forms.HeThong
                 return;
             }
 
-            if (DungChung.configs.ChangePassword(txtNewPassword.Text))
+            if (AppState.configs.ChangePassword(txtNewPassword.Text))
             {
                 this.DialogResult = DialogResult.OK;
                 this.Close();

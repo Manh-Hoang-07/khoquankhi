@@ -62,12 +62,12 @@ namespace STM_KhaiThac_AnNinh.Forms.BaoCao
 
         private void frmEventList_Load(object sender, EventArgs e)
         {
-            if (DungChung.configs.dsNhom.Count > 0)
+            if (AppState.configs.dsNhom.Count > 0)
             {
-                for (int i = 0; i < DungChung.configs.dsNhom.Count; i++)
+                for (int i = 0; i < AppState.configs.dsNhom.Count; i++)
                 {
-                    if (DungChung.configs.dsNhom[i] != "")
-                        cboNhom.Items.Add(DungChung.configs.dsNhom[i]);
+                    if (AppState.configs.dsNhom[i] != "")
+                        cboNhom.Items.Add(AppState.configs.dsNhom[i]);
                 }
                 cboNhom.Items.Insert(0, StaticPool.language != "en-US" ? "Tất cả" : "All");
             }
@@ -80,7 +80,7 @@ namespace STM_KhaiThac_AnNinh.Forms.BaoCao
             dataGridView1.AutoSizeRowsMode = DataGridViewAutoSizeRowsMode.AllCellsExceptHeaders;
 
 
-            foreach (CameraItem cam in DungChung.configs.LoadCameraItems())
+            foreach (CameraItem cam in AppState.configs.LoadCameraItems())
                 cbxCamera.Items.Add(cam);
 
             cbxHienThi.SelectedIndex = 0;
@@ -346,7 +346,7 @@ namespace STM_KhaiThac_AnNinh.Forms.BaoCao
         {
             try
             {
-                pageRows = DungChung.configs.soKhuonMatPhanTrang;
+                pageRows = AppState.configs.soKhuonMatPhanTrang;
 
                 if (loadKhuonMatWorker.IsBusy)
                     loadKhuonMatWorker.CancelAsync();
@@ -495,7 +495,7 @@ namespace STM_KhaiThac_AnNinh.Forms.BaoCao
                             dieuKien.Add(new EventCond("isXoaTam", "=", false));
                             if (isCoGomNhom)
                                 dieuKien.Add(new EventCond("CountLapLai", "<", 1));
-                            DataTable table = DungChung.configs.Repo.Reports.CountByDate(bangDatabase, listDateTimeTimKiems[j].dateTimeFrom, listDateTimeTimKiems[j].dateTimeTo, dieuKien, true);
+                            DataTable table = AppState.configs.Repo.Reports.CountByDate(bangDatabase, listDateTimeTimKiems[j].dateTimeFrom, listDateTimeTimKiems[j].dateTimeTo, dieuKien, true);
                             if (table != null)
                             {
                                 int numRows = table.Rows.Count;
@@ -596,7 +596,7 @@ namespace STM_KhaiThac_AnNinh.Forms.BaoCao
                         dieuKien2.Add(new EventCond("isXoaTam", "=", false));
                         if (isCoGomNhom)
                             dieuKien2.Add(new EventCond("CountLapLai", "<", 1));
-                        DataTable table = DungChung.configs.Repo.Reports.Events(EventTables.Face, dtFrom, dtTo, dieuKien2, new[] { "ID", "IPMayXuLy", "EventDateTime", "TenNhanVien", "FileAnh", "FileAnhTrungKhop", "TenCam", "MaKhongMoCua" }, indexChonSapXep == 0);
+                        DataTable table = AppState.configs.Repo.Reports.Events(EventTables.Face, dtFrom, dtTo, dieuKien2, new[] { "ID", "IPMayXuLy", "EventDateTime", "TenNhanVien", "FileAnh", "FileAnhTrungKhop", "TenCam", "MaKhongMoCua" }, indexChonSapXep == 0);
                         if (table != null)
                         {
                             int numRows = table.Rows.Count;
@@ -629,7 +629,7 @@ namespace STM_KhaiThac_AnNinh.Forms.BaoCao
 
                                     //080915_674_Cam2_View100ID_94_94_1BBAI.jpg0.jpgKM.jpg
                                     //080915_674_Cam2_View100ID_94_94_1BBAI.jpg1.jpgDacDiemAI
-                                    if (DungChung.configs.localReport)
+                                    if (AppState.configs.localReport)
                                     {
                                         chiTietKhuonMat.FileAnhTrungKhop = dtr["FileAnhTrungKhop"].ToString();
                                         chiTietKhuonMat.FileAnh = dtr["FileAnh"].ToString();
@@ -638,11 +638,11 @@ namespace STM_KhaiThac_AnNinh.Forms.BaoCao
                                     }
                                     else
                                     {
-                                        chiTietKhuonMat.FileAnhTrungKhop = DungChung.configs.ConvertPathImageToNetworkLink(dtr["FileAnhTrungKhop"].ToString(), DungChung.configs.ipMayCATP);
+                                        chiTietKhuonMat.FileAnhTrungKhop = AppState.configs.ConvertPathImageToNetworkLink(dtr["FileAnhTrungKhop"].ToString(), AppState.configs.ipMayCATP);
 
-                                        chiTietKhuonMat.FileAnh = DungChung.configs.ConvertPathImageToNetworkLink(dtr["FileAnh"].ToString(), dtr["IPMayXuLy"].ToString());
+                                        chiTietKhuonMat.FileAnh = AppState.configs.ConvertPathImageToNetworkLink(dtr["FileAnh"].ToString(), dtr["IPMayXuLy"].ToString());
 
-                                        chiTietKhuonMat.PathImageAIObj = DungChung.configs.ConvertPathImageToNetworkLink(dtr["FileAnh"].ToString(), dtr["IPMayXuLy"].ToString());
+                                        chiTietKhuonMat.PathImageAIObj = AppState.configs.ConvertPathImageToNetworkLink(dtr["FileAnh"].ToString(), dtr["IPMayXuLy"].ToString());
 
                                     }
 
@@ -712,7 +712,7 @@ namespace STM_KhaiThac_AnNinh.Forms.BaoCao
                     if (chiTietKhuonMat.TenDoiTuong != "")
                     {
                         // Trường hợp khuôn mặt giống
-                        if (DungChung.configs.isHienKemAnhDangKy)
+                        if (AppState.configs.isHienKemAnhDangKy)
                         {
                             panelKhuonMat2Anh faceInfo = new panelKhuonMat2Anh();
 
@@ -876,7 +876,7 @@ namespace STM_KhaiThac_AnNinh.Forms.BaoCao
         {
             try
             {
-                if (DungChung.configs.currentUser == null)
+                if (AppState.configs.currentUser == null)
                 {
                     frmMessage frm = new frmMessage();
                     frm.Message = StaticPool.language != "en-US" ? "Bạn chưa đăng nhập" : "Not Logged In";
@@ -885,10 +885,10 @@ namespace STM_KhaiThac_AnNinh.Forms.BaoCao
                 }
                 else
                 {
-                    if (DungChung.configs.currentUser.Has("employee.update"))
+                    if (AppState.configs.currentUser.Has("employee.update"))
                     {
                         string tienTo = "NV_";
-                        DateTime now = DungChung.configs.GetDateTimeFromServer();
+                        DateTime now = AppState.configs.GetDateTimeFromServer();
                         List<string> listFileAnhBSNhanh = new List<string>();
                         for (int i = 0; i < flpDoiChieu.Controls.Count; i++)
                         {
@@ -914,7 +914,7 @@ namespace STM_KhaiThac_AnNinh.Forms.BaoCao
                             }
 
                             string pathFileAnh = "";
-                            pathFileAnh = DungChung.configs.CreateImageFolder_DKXeThang() + "\\" + tienTo + i.ToString() + "_" + now.ToString("HH_mm_ss_tttt") + "_KhuonMat.jpg";
+                            pathFileAnh = AppState.configs.CreateImageFolder_DKXeThang() + "\\" + tienTo + i.ToString() + "_" + now.ToString("HH_mm_ss_tttt") + "_KhuonMat.jpg";
                             if (File.Exists(fileDactinh))
                             {
                                 File.Copy(imageFileAnhGoc, pathFileAnh, true);

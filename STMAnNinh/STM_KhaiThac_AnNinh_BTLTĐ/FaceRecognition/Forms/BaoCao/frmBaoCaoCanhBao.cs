@@ -65,20 +65,20 @@ namespace STM_KhaiThac_AnNinh.Forms.BaoCao
             cbxOrderTuKyThuat.SelectedIndex = 0;
             cbxOrderMayTinhGiamSat.SelectedIndex = 0;
 
-            DungChung.configs.LoadTuKyThuat();
-            DungChung.configs.LoadMayTinhGiamSat();
+            AppState.configs.LoadTuKyThuat();
+            AppState.configs.LoadMayTinhGiamSat();
 
             cbxTuKyThuat.Items.Add("Tất cả");
-            for (int i = 0; i < DungChung.configs.tuKyThuats.Count; i++)
+            for (int i = 0; i < AppState.configs.tuKyThuats.Count; i++)
             {
-                cbxTuKyThuat.Items.Add(DungChung.configs.tuKyThuats[i].ViTri);
+                cbxTuKyThuat.Items.Add(AppState.configs.tuKyThuats[i].ViTri);
             }
             cbxTuKyThuat.SelectedIndex = 0;
 
             cbxMayTinhGiamSat.Items.Add("Tất cả");
-            for (int i = 0; i < DungChung.configs.mayTinhs.Count; i++)
+            for (int i = 0; i < AppState.configs.mayTinhs.Count; i++)
             {
-                cbxMayTinhGiamSat.Items.Add(DungChung.configs.mayTinhs[i].TenMayTinh);
+                cbxMayTinhGiamSat.Items.Add(AppState.configs.mayTinhs[i].TenMayTinh);
             }
             cbxMayTinhGiamSat.SelectedIndex = 0;
 
@@ -164,11 +164,11 @@ namespace STM_KhaiThac_AnNinh.Forms.BaoCao
                 if (cbxTuKyThuat.SelectedIndex > 0)
                 {
                     //lay du lieu tu ky thuat
-                    TuKyThuatObject tuKyThuat = DungChung.configs.tuKyThuats.GetTuKyThuatByViTri(cbxTuKyThuat.Text);
+                    TuKyThuatObject tuKyThuat = AppState.configs.tuKyThuats.GetTuKyThuatByViTri(cbxTuKyThuat.Text);
                     if (tuKyThuat != null)
                         cabinetId = tuKyThuat.ID;
                 }
-                DataTable dtTable = DungChung.configs.Repo.CabinetAlerts.Search(dateFrom, dateTo, cabinetId, false);
+                DataTable dtTable = AppState.configs.Repo.CabinetAlerts.Search(dateFrom, dateTo, cabinetId, false);
                 if (dtTable != null)
                 {
                     int numRows = dtTable.Rows.Count;
@@ -218,11 +218,11 @@ namespace STM_KhaiThac_AnNinh.Forms.BaoCao
                 int? computerCode = null;
                 if (cbxMayTinhGiamSat.SelectedIndex > 0)
                 {
-                    MayTinhObject mayTinhGiamSat = DungChung.configs.mayTinhs.GetMayTinhByTenMayTinh(cbxMayTinhGiamSat.Text);
+                    MayTinhObject mayTinhGiamSat = AppState.configs.mayTinhs.GetMayTinhByTenMayTinh(cbxMayTinhGiamSat.Text);
                     if (mayTinhGiamSat != null)
                         computerCode = mayTinhGiamSat.MaSo;
                 }
-                DataTable dtTable = DungChung.configs.Repo.ComputerAlerts.Search(dateFrom, dateTo, computerCode, false);
+                DataTable dtTable = AppState.configs.Repo.ComputerAlerts.Search(dateFrom, dateTo, computerCode, false);
                 if (dtTable != null)
                 {
                     int numRows = dtTable.Rows.Count;

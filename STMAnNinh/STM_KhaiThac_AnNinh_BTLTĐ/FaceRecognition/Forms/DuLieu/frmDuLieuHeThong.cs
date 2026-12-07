@@ -139,26 +139,26 @@ namespace STM_KhaiThac_AnNinh.Forms.DuLieu
 
         private void frmDuLieuHeThong_Load(object sender, EventArgs e)
         {
-            for (int i = 0; i < DungChung.configs.dsPhongBan.Count; i++)
+            for (int i = 0; i < AppState.configs.dsPhongBan.Count; i++)
             {
-                listPhongBan.Items.Add(DungChung.configs.dsPhongBan[i]);
+                listPhongBan.Items.Add(AppState.configs.dsPhongBan[i]);
             }
 
-            for (int i = 0; i < DungChung.configs.dsChucVu.Count; i++)
+            for (int i = 0; i < AppState.configs.dsChucVu.Count; i++)
             {
-                listChucVu.Items.Add(DungChung.configs.dsChucVu[i]);
+                listChucVu.Items.Add(AppState.configs.dsChucVu[i]);
             }
-            for (int i = 0; i < DungChung.configs.dsNhom.Count; i++)
+            for (int i = 0; i < AppState.configs.dsNhom.Count; i++)
             {
-                listNhom.Items.Add(DungChung.configs.dsNhom[i]);
+                listNhom.Items.Add(AppState.configs.dsNhom[i]);
             }
-            for (int i = 0; i < DungChung.configs.dsDiaDiem.Count; i++)
+            for (int i = 0; i < AppState.configs.dsDiaDiem.Count; i++)
             {
-                listDiaDiem.Items.Add(DungChung.configs.dsDiaDiem[i]);
+                listDiaDiem.Items.Add(AppState.configs.dsDiaDiem[i]);
             }
-            for (int i = 0; i < DungChung.configs.dsGhiChuXuLyCanhBao.Count; i++)
+            for (int i = 0; i < AppState.configs.dsGhiChuXuLyCanhBao.Count; i++)
             {
-                listGhiChu.Items.Add(DungChung.configs.dsGhiChuXuLyCanhBao[i]);
+                listGhiChu.Items.Add(AppState.configs.dsGhiChuXuLyCanhBao[i]);
             }
 
             // Danh sách Nhóm chỉ dùng cho nhận dạng khuôn mặt: ẩn tab khi tắt khuôn mặt (danh sách vẫn được giữ và lưu như cũ)
@@ -166,7 +166,7 @@ namespace STM_KhaiThac_AnNinh.Forms.DuLieu
                 tabControl1.TabPages.Remove(tabPage2);
 
             #region load lịch mở cửa
-            DataTable dt = DungChung.configs.Try(() => DungChung.configs.Repo.Schedules.GetAllTable(), (DataTable)null);
+            DataTable dt = AppState.configs.Try(() => AppState.configs.Repo.Schedules.GetAllTable(), (DataTable)null);
             if (dt != null && dt.Rows.Count > 0)
             {
                 for (int i = 0; i < dt.Rows.Count; i++)
@@ -193,13 +193,13 @@ namespace STM_KhaiThac_AnNinh.Forms.DuLieu
 
         private void btnSave_Click(object sender, EventArgs e)
         {
-            DungChung.configs.dsPhongBan = listPhongBan.Items.Cast<String>().ToList();
-            DungChung.configs.dsChucVu = listChucVu.Items.Cast<String>().ToList();
-            DungChung.configs.dsNhom = listNhom.Items.Cast<String>().ToList();
-            DungChung.configs.dsDiaDiem = listDiaDiem.Items.Cast<String>().ToList();
-            DungChung.configs.dsGhiChuXuLyCanhBao = listGhiChu.Items.Cast<String>().ToList();
+            AppState.configs.dsPhongBan = listPhongBan.Items.Cast<String>().ToList();
+            AppState.configs.dsChucVu = listChucVu.Items.Cast<String>().ToList();
+            AppState.configs.dsNhom = listNhom.Items.Cast<String>().ToList();
+            AppState.configs.dsDiaDiem = listDiaDiem.Items.Cast<String>().ToList();
+            AppState.configs.dsGhiChuXuLyCanhBao = listGhiChu.Items.Cast<String>().ToList();
 
-            DungChung.configs.UpdateOption();
+            AppState.configs.UpdateOption();
 
             if (listSuaPhongBan.Count > 0)
             {
@@ -209,7 +209,7 @@ namespace STM_KhaiThac_AnNinh.Forms.DuLieu
                     frm.Message = StaticPool.language != "en-US" ? "Bạn có muốn chuyển dữ liệu Phòng Ban đã lưu với tên " : "Do you want to change saved Department data with the name " + listSuaPhongBan[i].tenCu + StaticPool.language != "en-US" ? " sang tên mới " : " to the new name " + listSuaPhongBan[i].tenMoi;
                     if (frm.ShowDialog() == DialogResult.OK)
                     {
-                        DungChung.configs.Try(() => DungChung.configs.Repo.Employees.RenameValue("department", listSuaPhongBan[i].tenCu, listSuaPhongBan[i].tenMoi));
+                        AppState.configs.Try(() => AppState.configs.Repo.Employees.RenameValue("department", listSuaPhongBan[i].tenCu, listSuaPhongBan[i].tenMoi));
                     }
                 }
             }
@@ -221,7 +221,7 @@ namespace STM_KhaiThac_AnNinh.Forms.DuLieu
                     frm.Message = StaticPool.language != "en-US" ? "Bạn có muốn chuyển dữ liệu Chức Vụ đã lưu với tên " : "Do you want to change saved Position data with name " + listSuaChucVu[i].tenCu + StaticPool.language != "en-US" ? " sang tên mới " : " to the new name " + listSuaChucVu[i].tenMoi;
                     if (frm.ShowDialog() == DialogResult.OK)
                     {
-                        DungChung.configs.Try(() => DungChung.configs.Repo.Employees.RenameValue("position", listSuaChucVu[i].tenCu, listSuaChucVu[i].tenMoi));
+                        AppState.configs.Try(() => AppState.configs.Repo.Employees.RenameValue("position", listSuaChucVu[i].tenCu, listSuaChucVu[i].tenMoi));
                     }
                 }
             }
@@ -233,7 +233,7 @@ namespace STM_KhaiThac_AnNinh.Forms.DuLieu
                     frm.Message = StaticPool.language != "en-US" ? "Bạn có muốn chuyển dữ liệu Nhóm đã lưu với tên " : "Do you want to change saved Group data with name" + listSuaNhom[i].tenCu + StaticPool.language != "en-US" ? " sang tên mới " : " to the new name " + listSuaNhom[i].tenMoi;
                     if (frm.ShowDialog() == DialogResult.OK)
                     {
-                        DungChung.configs.Try(() => DungChung.configs.Repo.Employees.RenameValue("group_name", listSuaNhom[i].tenCu, listSuaNhom[i].tenMoi));
+                        AppState.configs.Try(() => AppState.configs.Repo.Employees.RenameValue("group_name", listSuaNhom[i].tenCu, listSuaNhom[i].tenMoi));
                     }
                 }
             }
@@ -711,7 +711,7 @@ namespace STM_KhaiThac_AnNinh.Forms.DuLieu
                 }
 
                 Int64 idEvent = Convert.ToInt64(dataGridViewLichMoCua.CurrentRow.Cells["IDColumn"].Value.ToString());
-                DataTable dt = DungChung.configs.Try(() => DungChung.configs.Repo.Schedules.GetTableById(idEvent), (DataTable)null);
+                DataTable dt = AppState.configs.Try(() => AppState.configs.Repo.Schedules.GetTableById(idEvent), (DataTable)null);
                 if (dt != null && dt.Rows.Count > 0)
                 {
                     DataRow dtr = dt.Rows[0];
@@ -837,9 +837,9 @@ namespace STM_KhaiThac_AnNinh.Forms.DuLieu
             {
                 Int64 idEvent = Convert.ToInt64(dataGridViewLichMoCua.CurrentRow.Cells["IDColumn"].Value.ToString());
                 int countNhanVien = 0;
-                for (int i = 0; i < DungChung.configs.nhanViens.Count; i++)
+                for (int i = 0; i < AppState.configs.nhanViens.Count; i++)
                 {
-                    if (DungChung.configs.nhanViens[i].IDLichMoCua == idEvent)
+                    if (AppState.configs.nhanViens[i].IDLichMoCua == idEvent)
                         countNhanVien++;
                 }
                 frmQuestion frm = new frmQuestion();
@@ -851,18 +851,18 @@ namespace STM_KhaiThac_AnNinh.Forms.DuLieu
                 if (frm.ShowDialog() == DialogResult.OK)
                 {
                     string tenLich = dataGridViewLichMoCua.CurrentRow.Cells["TenLichColumn"].Value.ToString();
-                    if (DungChung.configs.Try(() => DungChung.configs.Repo.Schedules.Delete(idEvent)))
+                    if (AppState.configs.Try(() => AppState.configs.Repo.Schedules.Delete(idEvent)))
                     {
-                        string mota = StaticPool.language != "en-US" ? "Xoá lịch mở cửa : " : "Delete schedule: " + tenLich + "; " + DungChung.configs.currentUser.Name;
-                        DungChung.configs.GhiLog(mota);
+                        string mota = StaticPool.language != "en-US" ? "Xoá lịch mở cửa : " : "Delete schedule: " + tenLich + "; " + AppState.configs.currentUser.Name;
+                        AppState.configs.GhiLog(mota);
 
                         dataGridViewLichMoCua.Rows.RemoveAt(dataGridViewLichMoCua.CurrentRow.Index);
-                        for (int i = 0; i < DungChung.configs.nhanViens.Count; i++)
+                        for (int i = 0; i < AppState.configs.nhanViens.Count; i++)
                         {
-                            if (DungChung.configs.nhanViens[i].IDLichMoCua == idEvent)
+                            if (AppState.configs.nhanViens[i].IDLichMoCua == idEvent)
                             {
-                                DungChung.configs.nhanViens[i].IDLichMoCua = -1;
-                                DungChung.configs.EditNhanVien(DungChung.configs.nhanViens[i]);
+                                AppState.configs.nhanViens[i].IDLichMoCua = -1;
+                                AppState.configs.EditNhanVien(AppState.configs.nhanViens[i]);
                             }
                         }
                     }
@@ -1026,7 +1026,7 @@ namespace STM_KhaiThac_AnNinh.Forms.DuLieu
                     if (chkActive.Checked)
                     {
                         //reset tất cả lịch active bằng lịch active mới
-                        DungChung.configs.Try(() => { DungChung.configs.Repo.Schedules.DeactivateAll(); return true; });
+                        AppState.configs.Try(() => { AppState.configs.Repo.Schedules.DeactivateAll(); return true; });
                         //xoá hết trạng thái kích hoạt
                         for (int i = 0; i < dataGridViewLichMoCua.Rows.Count; i++)
                         {
@@ -1041,7 +1041,7 @@ namespace STM_KhaiThac_AnNinh.Forms.DuLieu
                     if (btnLuu.Text == nameBtn)
                     {
                         //kiểm tra tên lịch với các tên lịch đã lưu
-                        LichMoCua lichMoCua = DungChung.configs.lichMoCuas.GetLichMoCuaByTenLich(txtTenLich.Text);
+                        LichMoCua lichMoCua = AppState.configs.lichMoCuas.GetLichMoCuaByTenLich(txtTenLich.Text);
                         if (lichMoCua != null)
                         {
                             frmMessage frm = new frmMessage();
@@ -1051,11 +1051,11 @@ namespace STM_KhaiThac_AnNinh.Forms.DuLieu
                         }
 
                         //lưu mới
-                        object ob = DungChung.configs.Try(() => (object)DungChung.configs.Repo.Schedules.Insert(new DoorScheduleRecord { Name = txtTenLich.Text, CreatedAt = DungChung.configs.ServerTimeNow, CreatedBy = DungChung.configs.currentUser.Name, IsActive = chkActive.Checked, MondaySchedule = thu2, TuesdaySchedule = thu3, WednesdaySchedule = thu4, ThursdaySchedule = thu5, FridaySchedule = thu6, SaturdaySchedule = thu7, SundaySchedule = chuNhat, Note = "" }), (object)null);
+                        object ob = AppState.configs.Try(() => (object)AppState.configs.Repo.Schedules.Insert(new DoorScheduleRecord { Name = txtTenLich.Text, CreatedAt = AppState.configs.ServerTimeNow, CreatedBy = AppState.configs.currentUser.Name, IsActive = chkActive.Checked, MondaySchedule = thu2, TuesdaySchedule = thu3, WednesdaySchedule = thu4, ThursdaySchedule = thu5, FridaySchedule = thu6, SaturdaySchedule = thu7, SundaySchedule = chuNhat, Note = "" }), (object)null);
                         if (ob != null)
                         {
-                            string mota = StaticPool.language != "en-US" ? "Thêm lịch mở cửa mới : " : "Add new schedule: " + txtTenLich.Text + "; " + DungChung.configs.currentUser.Name;
-                            DungChung.configs.GhiLog(mota);
+                            string mota = StaticPool.language != "en-US" ? "Thêm lịch mở cửa mới : " : "Add new schedule: " + txtTenLich.Text + "; " + AppState.configs.currentUser.Name;
+                            AppState.configs.GhiLog(mota);
 
 
                             dataGridViewLichMoCua.Rows.Add(dataGridViewLichMoCua.RowCount + 1, ob.ToString(), txtTenLich.Text, trangThai);
@@ -1067,7 +1067,7 @@ namespace STM_KhaiThac_AnNinh.Forms.DuLieu
                     {
                         if (txtTenLich.Text != tenLichSua)
                         {
-                            LichMoCua lichMoCua = DungChung.configs.lichMoCuas.GetLichMoCuaByTenLich(txtTenLich.Text);
+                            LichMoCua lichMoCua = AppState.configs.lichMoCuas.GetLichMoCuaByTenLich(txtTenLich.Text);
                             if (lichMoCua != null)
                             {
                                 frmMessage frm = new frmMessage();
@@ -1079,10 +1079,10 @@ namespace STM_KhaiThac_AnNinh.Forms.DuLieu
 
                         //lưu sửa
                         Int64 idEvent = Convert.ToInt64(dataGridViewLichMoCua.CurrentRow.Cells["IDColumn"].Value.ToString());
-                        if (DungChung.configs.Try(() => { var lich = DungChung.configs.Repo.Schedules.Get(idEvent); if (lich == null) return false; lich.Name = txtTenLich.Text; lich.CreatedAt = DungChung.configs.ServerTimeNow; lich.CreatedBy = DungChung.configs.currentUser.Name; lich.IsActive = chkActive.Checked; lich.MondaySchedule = thu2; lich.TuesdaySchedule = thu3; lich.WednesdaySchedule = thu4; lich.ThursdaySchedule = thu5; lich.FridaySchedule = thu6; lich.SaturdaySchedule = thu7; lich.SundaySchedule = chuNhat; return DungChung.configs.Repo.Schedules.Update(lich); }))
+                        if (AppState.configs.Try(() => { var lich = AppState.configs.Repo.Schedules.Get(idEvent); if (lich == null) return false; lich.Name = txtTenLich.Text; lich.CreatedAt = AppState.configs.ServerTimeNow; lich.CreatedBy = AppState.configs.currentUser.Name; lich.IsActive = chkActive.Checked; lich.MondaySchedule = thu2; lich.TuesdaySchedule = thu3; lich.WednesdaySchedule = thu4; lich.ThursdaySchedule = thu5; lich.FridaySchedule = thu6; lich.SaturdaySchedule = thu7; lich.SundaySchedule = chuNhat; return AppState.configs.Repo.Schedules.Update(lich); }))
                         {
-                            string mota = StaticPool.language != "en-US" ? "Sửa lịch mở cửa: " : "Update schedule: " + txtTenLich.Text + "; " + DungChung.configs.currentUser.Name;
-                            DungChung.configs.GhiLog(mota);
+                            string mota = StaticPool.language != "en-US" ? "Sửa lịch mở cửa: " : "Update schedule: " + txtTenLich.Text + "; " + AppState.configs.currentUser.Name;
+                            AppState.configs.GhiLog(mota);
 
                             dataGridViewLichMoCua.CurrentRow.Cells["TenLichColumn"].Value = txtTenLich.Text;
                             dataGridViewLichMoCua.CurrentRow.Cells["TrangThaiColumn"].Value = trangThai;

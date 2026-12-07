@@ -35,11 +35,11 @@ namespace STM_KhaiThac_AnNinh.Forms.HeThong
             panelLogin.BackColor = StaticPool.SilverSeaColors.Color_PanelTop;
 
 
-            if (DungChung.configs.rememberLogin)
+            if (AppState.configs.rememberLogin)
             {
                 this.checkRememberLogin.Checked = true;
-                this.txtLogin.Text = DungChung.configs.login;
-                this.txtPassword.Text = DungChung.configs.password;
+                this.txtLogin.Text = AppState.configs.login;
+                this.txtPassword.Text = AppState.configs.password;
             }
             else
             {
@@ -52,7 +52,7 @@ namespace STM_KhaiThac_AnNinh.Forms.HeThong
         private void btnLogin_Click(object sender, EventArgs e)
         {
             User user = null;
-            user = DungChung.configs.Authenticate(txtLogin.Text, txtPassword.Text);
+            user = AppState.configs.Authenticate(txtLogin.Text, txtPassword.Text);
 
             if (user == null)
             {
@@ -61,16 +61,16 @@ namespace STM_KhaiThac_AnNinh.Forms.HeThong
             }
             else
             {
-                DungChung.configs.rememberLogin = this.checkRememberLogin.Checked;
-                DungChung.configs.login = this.txtLogin.Text;
-                DungChung.configs.password = this.checkRememberLogin.Checked ? this.txtPassword.Text : "";
+                AppState.configs.rememberLogin = this.checkRememberLogin.Checked;
+                AppState.configs.login = this.txtLogin.Text;
+                AppState.configs.password = this.checkRememberLogin.Checked ? this.txtPassword.Text : "";
 
-                DungChung.configs.SaveAppSettingFile();
+                AppState.configs.SaveAppSettingFile();
 
             }
 
 
-            DungChung.configs.currentUser = user;
+            AppState.configs.currentUser = user;
 
             this.DialogResult = DialogResult.OK;
             this.Close();

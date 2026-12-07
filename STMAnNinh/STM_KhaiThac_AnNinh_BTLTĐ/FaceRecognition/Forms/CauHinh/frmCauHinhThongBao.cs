@@ -19,7 +19,7 @@ namespace STM_KhaiThac_AnNinh.Forms.CauHinh
     /// </summary>
     public class frmCauHinhThongBao : Form
     {
-        readonly Db db = DungChung.configs.db;
+        readonly Db db = AppState.configs.db;
         readonly bool canEdit;
 
         DataGridView gridRecipients, gridRules, gridLog;
@@ -39,7 +39,7 @@ namespace STM_KhaiThac_AnNinh.Forms.CauHinh
 
         public frmCauHinhThongBao()
         {
-            canEdit = DungChung.configs.currentUser.Has("system.manage");
+            canEdit = AppState.configs.currentUser.Has("system.manage");
             Text = "Thông báo cảnh báo (Email / Zalo / SMS)";
             Size = new Size(1000, 640);
             StartPosition = FormStartPosition.CenterParent;

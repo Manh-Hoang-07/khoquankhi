@@ -140,12 +140,12 @@ namespace STM_KhaiThac_AnNinh.Forms.DuLieu
         // form load
         private void frmTicket_Load(object sender, EventArgs e)
         {
-            if (DungChung.configs.dsNhom.Count > 0)
+            if (AppState.configs.dsNhom.Count > 0)
             {
-                for (int i = 0; i < DungChung.configs.dsNhom.Count; i++)
+                for (int i = 0; i < AppState.configs.dsNhom.Count; i++)
                 {
-                    if (DungChung.configs.dsNhom[i] != "")
-                        cbxNhom.Items.Add(DungChung.configs.dsNhom[i]);
+                    if (AppState.configs.dsNhom[i] != "")
+                        cbxNhom.Items.Add(AppState.configs.dsNhom[i]);
                 }
             }
         }

@@ -57,7 +57,7 @@ namespace STM_KhaiThac_AnNinh.Forms.BaoCao
 
 
 
-                DataTable dt = DungChung.configs.Repo.Reports.LatestMatchedFaces(dateFrom_, 20);
+                DataTable dt = AppState.configs.Repo.Reports.LatestMatchedFaces(dateFrom_, 20);
                 if(dt != null && dt.Rows.Count > 0)
                 {                 
                     for (int i = 0; i < dt.Rows.Count; i++)
@@ -91,7 +91,7 @@ namespace STM_KhaiThac_AnNinh.Forms.BaoCao
                         //080915_674_Cam2_View100ID_94_94_1BBAI.jpg0.jpgKM.jpg
                         //080915_674_Cam2_View100ID_94_94_1BBAI.jpg1.jpgDacDiemAI
 
-                        if (DungChung.configs.localReport)
+                        if (AppState.configs.localReport)
                         {
                             chiTietKhuonMat.FileAnhTrungKhop = dtr["FileAnhTrungKhop"].ToString();
                             chiTietKhuonMat.FileAnh = dtr["FileAnh"].ToString();
@@ -103,13 +103,13 @@ namespace STM_KhaiThac_AnNinh.Forms.BaoCao
                         }
                         else
                         {
-                            chiTietKhuonMat.FileAnhTrungKhop = DungChung.configs.ConvertPathImageToNetworkLink(dtr["FileAnhTrungKhop"].ToString(), DungChung.configs.ipMayCATP);
+                            chiTietKhuonMat.FileAnhTrungKhop = AppState.configs.ConvertPathImageToNetworkLink(dtr["FileAnhTrungKhop"].ToString(), AppState.configs.ipMayCATP);
 
-                            chiTietKhuonMat.FileAnh = DungChung.configs.ConvertPathImageToNetworkLink(dtr["FileAnh"].ToString(), dtr["IPMayXuLy"].ToString());
-                            chiTietKhuonMat.PathImageAIObj = DungChung.configs.ConvertPathImageToNetworkLink(dtr["FileAnh"].ToString(), dtr["IPMayXuLy"].ToString());
-                            chiTietKhuonMat.PathImageToanCanh = DungChung.configs.ConvertPathImageToNetworkLink(dtr["FileAnhGoc"].ToString(), dtr["IPMayXuLy"].ToString());
-                            chiTietKhuonMat.PathImageToanCanhVeHinh = DungChung.configs.ConvertPathImageToNetworkLink(dtr["FileAnh"].ToString() + ".VeHinhKM.jpg", dtr["IPMayXuLy"].ToString());
-                            chiTietKhuonMat.PathAIDacTinhKM = DungChung.configs.ConvertPathImageToNetworkLink(dtr["FileAnh"].ToString().Replace("KM.jpg", "DacDiemAI"), dtr["IPMayXuLy"].ToString());
+                            chiTietKhuonMat.FileAnh = AppState.configs.ConvertPathImageToNetworkLink(dtr["FileAnh"].ToString(), dtr["IPMayXuLy"].ToString());
+                            chiTietKhuonMat.PathImageAIObj = AppState.configs.ConvertPathImageToNetworkLink(dtr["FileAnh"].ToString(), dtr["IPMayXuLy"].ToString());
+                            chiTietKhuonMat.PathImageToanCanh = AppState.configs.ConvertPathImageToNetworkLink(dtr["FileAnhGoc"].ToString(), dtr["IPMayXuLy"].ToString());
+                            chiTietKhuonMat.PathImageToanCanhVeHinh = AppState.configs.ConvertPathImageToNetworkLink(dtr["FileAnh"].ToString() + ".VeHinhKM.jpg", dtr["IPMayXuLy"].ToString());
+                            chiTietKhuonMat.PathAIDacTinhKM = AppState.configs.ConvertPathImageToNetworkLink(dtr["FileAnh"].ToString().Replace("KM.jpg", "DacDiemAI"), dtr["IPMayXuLy"].ToString());
 
                         }
 
@@ -166,7 +166,7 @@ namespace STM_KhaiThac_AnNinh.Forms.BaoCao
 
                 ISearchResponse<BienSoLuuES> response = null;
 
-                response = DungChung.configs.clientES.Search<BienSoLuuES>(s => s
+                response = AppState.configs.clientES.Search<BienSoLuuES>(s => s
                 .Index(tenBang) //or specify index via settings.DefaultIndex("mytweetindex");
                 .TrackTotalHits(true)
                 .From(0)
@@ -209,7 +209,7 @@ namespace STM_KhaiThac_AnNinh.Forms.BaoCao
                         chiTietBienSo.FileAnh = "";
 
 
-                        if (DungChung.configs.localReport)
+                        if (AppState.configs.localReport)
                         {
                             chiTietBienSo.PathImageAIObj = item.Source.PathImageBienSo;
                             chiTietBienSo.PathImagePhuongTien = item.Source.PathImagePhuongTien;
@@ -218,10 +218,10 @@ namespace STM_KhaiThac_AnNinh.Forms.BaoCao
                         }
                         else
                         {
-                            chiTietBienSo.PathImageAIObj = DungChung.configs.ConvertPathImageToNetworkLink(item.Source.PathImageBienSo, item.Source.IPMay);
-                            chiTietBienSo.PathImagePhuongTien = DungChung.configs.ConvertPathImageToNetworkLink(item.Source.PathImagePhuongTien, item.Source.IPMay);
-                            chiTietBienSo.PathImageToanCanh = DungChung.configs.ConvertPathImageToNetworkLink(item.Source.PathImageToanCanh, item.Source.IPMay);
-                            chiTietBienSo.PathImageToanCanhVeHinh = DungChung.configs.ConvertPathImageToNetworkLink(item.Source.PathImageToanCanhVeHinh, item.Source.IPMay);
+                            chiTietBienSo.PathImageAIObj = AppState.configs.ConvertPathImageToNetworkLink(item.Source.PathImageBienSo, item.Source.IPMay);
+                            chiTietBienSo.PathImagePhuongTien = AppState.configs.ConvertPathImageToNetworkLink(item.Source.PathImagePhuongTien, item.Source.IPMay);
+                            chiTietBienSo.PathImageToanCanh = AppState.configs.ConvertPathImageToNetworkLink(item.Source.PathImageToanCanh, item.Source.IPMay);
+                            chiTietBienSo.PathImageToanCanhVeHinh = AppState.configs.ConvertPathImageToNetworkLink(item.Source.PathImageToanCanhVeHinh, item.Source.IPMay);
                         }
 
 
@@ -285,9 +285,9 @@ namespace STM_KhaiThac_AnNinh.Forms.BaoCao
                     styleBienSo.Width = 37;
                     styleAnNinh.Width = 26;
 
-                    DungChung.configs.isKhuonMatBCCapNhat = true;
-                    DungChung.configs.isBienSoBCCapNhat = true;
-                    DungChung.configs.isAnNinhBCCapNhat = true;
+                    AppState.configs.isKhuonMatBCCapNhat = true;
+                    AppState.configs.isBienSoBCCapNhat = true;
+                    AppState.configs.isAnNinhBCCapNhat = true;
                 }
                 else if(cbxLoaiHienThi.SelectedIndex == 1)
                 {
@@ -296,9 +296,9 @@ namespace STM_KhaiThac_AnNinh.Forms.BaoCao
                     styleBienSo.Width = 50;
                     styleAnNinh.Width = 0;
 
-                    DungChung.configs.isKhuonMatBCCapNhat = true;
-                    DungChung.configs.isBienSoBCCapNhat = true;
-                    DungChung.configs.isAnNinhBCCapNhat = false;
+                    AppState.configs.isKhuonMatBCCapNhat = true;
+                    AppState.configs.isBienSoBCCapNhat = true;
+                    AppState.configs.isAnNinhBCCapNhat = false;
                 }
                 else if (cbxLoaiHienThi.SelectedIndex == 2)
                 {
@@ -306,9 +306,9 @@ namespace STM_KhaiThac_AnNinh.Forms.BaoCao
                     styleKhuonMat.Width = 50;
                     styleBienSo.Width = 0;
                     styleAnNinh.Width = 50;
-                    DungChung.configs.isKhuonMatBCCapNhat = true;
-                    DungChung.configs.isBienSoBCCapNhat = false;
-                    DungChung.configs.isAnNinhBCCapNhat = true;
+                    AppState.configs.isKhuonMatBCCapNhat = true;
+                    AppState.configs.isBienSoBCCapNhat = false;
+                    AppState.configs.isAnNinhBCCapNhat = true;
                 }
                 else if (cbxLoaiHienThi.SelectedIndex == 3)
                 {
@@ -316,42 +316,42 @@ namespace STM_KhaiThac_AnNinh.Forms.BaoCao
                     styleKhuonMat.Width = 0;
                     styleBienSo.Width = 50;
                     styleAnNinh.Width = 50;
-                    DungChung.configs.isKhuonMatBCCapNhat = false;
-                    DungChung.configs.isBienSoBCCapNhat = true;
-                    DungChung.configs.isAnNinhBCCapNhat = true;
+                    AppState.configs.isKhuonMatBCCapNhat = false;
+                    AppState.configs.isBienSoBCCapNhat = true;
+                    AppState.configs.isAnNinhBCCapNhat = true;
                 }
                 else if (cbxLoaiHienThi.SelectedIndex == 4)
                 {
                     styleKhuonMat.Width = 100;
                     styleBienSo.Width = 0;
                     styleAnNinh.Width = 0;
-                    DungChung.configs.isKhuonMatBCCapNhat = true;
-                    DungChung.configs.isBienSoBCCapNhat = false;
-                    DungChung.configs.isAnNinhBCCapNhat = false;
+                    AppState.configs.isKhuonMatBCCapNhat = true;
+                    AppState.configs.isBienSoBCCapNhat = false;
+                    AppState.configs.isAnNinhBCCapNhat = false;
                 }
                 else if (cbxLoaiHienThi.SelectedIndex == 5)
                 {
                     styleKhuonMat.Width = 0;
                     styleBienSo.Width = 100;
                     styleAnNinh.Width = 0;
-                    DungChung.configs.isKhuonMatBCCapNhat = false;
-                    DungChung.configs.isBienSoBCCapNhat = true;
-                    DungChung.configs.isAnNinhBCCapNhat = false;
+                    AppState.configs.isKhuonMatBCCapNhat = false;
+                    AppState.configs.isBienSoBCCapNhat = true;
+                    AppState.configs.isAnNinhBCCapNhat = false;
                 }
                 else if (cbxLoaiHienThi.SelectedIndex == 6)
                 {
                     styleKhuonMat.Width = 0;
                     styleBienSo.Width = 0;
                     styleAnNinh.Width = 100;
-                    DungChung.configs.isKhuonMatBCCapNhat = false;
-                    DungChung.configs.isBienSoBCCapNhat = false;
-                    DungChung.configs.isAnNinhBCCapNhat = true;
+                    AppState.configs.isKhuonMatBCCapNhat = false;
+                    AppState.configs.isBienSoBCCapNhat = false;
+                    AppState.configs.isAnNinhBCCapNhat = true;
                 }
 
                 if (!StaticPool.isCoKhuonMat)
                 {
                     styleKhuonMat.Width = 0;
-                    DungChung.configs.isKhuonMatBCCapNhat = false;
+                    AppState.configs.isKhuonMatBCCapNhat = false;
                 }
             }
             catch (Exception ex)
@@ -368,24 +368,24 @@ namespace STM_KhaiThac_AnNinh.Forms.BaoCao
             {
                 this.Invoke((MethodInvoker)delegate
                 {
-                    while (DungChung.configs.listKhuonMatsBCCapNhat.Count > 0)
+                    while (AppState.configs.listKhuonMatsBCCapNhat.Count > 0)
                     {
                         try
                         {
-                            string data = (string)DungChung.configs.listKhuonMatsBCCapNhat.Dequeue();
+                            string data = (string)AppState.configs.listKhuonMatsBCCapNhat.Dequeue();
                       
                             KetQuaObjectAI mqtt_WebBaoCao_KM = JsonConvert.DeserializeObject<KetQuaObjectAI>(data);
 
 
-                            if (!DungChung.configs.localReport)
+                            if (!AppState.configs.localReport)
                             {
-                                mqtt_WebBaoCao_KM.FileAnh = DungChung.configs.ConvertPathImageToNetworkLink(mqtt_WebBaoCao_KM.FileAnh, mqtt_WebBaoCao_KM.IpMayXuLy);
-                                mqtt_WebBaoCao_KM.FileAnhTrungKhop = DungChung.configs.ConvertPathImageToNetworkLink(mqtt_WebBaoCao_KM.FileAnhTrungKhop, DungChung.configs.ipMayCATP);
+                                mqtt_WebBaoCao_KM.FileAnh = AppState.configs.ConvertPathImageToNetworkLink(mqtt_WebBaoCao_KM.FileAnh, mqtt_WebBaoCao_KM.IpMayXuLy);
+                                mqtt_WebBaoCao_KM.FileAnhTrungKhop = AppState.configs.ConvertPathImageToNetworkLink(mqtt_WebBaoCao_KM.FileAnhTrungKhop, AppState.configs.ipMayCATP);
 
-                                mqtt_WebBaoCao_KM.PathImageAIObj = DungChung.configs.ConvertPathImageToNetworkLink(mqtt_WebBaoCao_KM.PathImageAIObj, mqtt_WebBaoCao_KM.IpMayXuLy);
-                                mqtt_WebBaoCao_KM.PathImageToanCanh = DungChung.configs.ConvertPathImageToNetworkLink(mqtt_WebBaoCao_KM.PathImageToanCanh, mqtt_WebBaoCao_KM.IpMayXuLy);
-                                mqtt_WebBaoCao_KM.PathImageToanCanhVeHinh = DungChung.configs.ConvertPathImageToNetworkLink(mqtt_WebBaoCao_KM.PathImageToanCanhVeHinh, mqtt_WebBaoCao_KM.IpMayXuLy);
-                                mqtt_WebBaoCao_KM.PathAIDacTinhKM = DungChung.configs.ConvertPathImageToNetworkLink(mqtt_WebBaoCao_KM.PathAIDacTinhKM, mqtt_WebBaoCao_KM.IpMayXuLy);
+                                mqtt_WebBaoCao_KM.PathImageAIObj = AppState.configs.ConvertPathImageToNetworkLink(mqtt_WebBaoCao_KM.PathImageAIObj, mqtt_WebBaoCao_KM.IpMayXuLy);
+                                mqtt_WebBaoCao_KM.PathImageToanCanh = AppState.configs.ConvertPathImageToNetworkLink(mqtt_WebBaoCao_KM.PathImageToanCanh, mqtt_WebBaoCao_KM.IpMayXuLy);
+                                mqtt_WebBaoCao_KM.PathImageToanCanhVeHinh = AppState.configs.ConvertPathImageToNetworkLink(mqtt_WebBaoCao_KM.PathImageToanCanhVeHinh, mqtt_WebBaoCao_KM.IpMayXuLy);
+                                mqtt_WebBaoCao_KM.PathAIDacTinhKM = AppState.configs.ConvertPathImageToNetworkLink(mqtt_WebBaoCao_KM.PathAIDacTinhKM, mqtt_WebBaoCao_KM.IpMayXuLy);
                             }
 
 
@@ -406,19 +406,19 @@ namespace STM_KhaiThac_AnNinh.Forms.BaoCao
                                         flpKMCanhBao.Controls.RemoveAt(flpKMCanhBao.Controls.Count - 1);
                                     }
 
-                                    if (DungChung.configs.thoiGianHienCanhBaoPopup > 0) /*Phát âm thanh cảnh báo*/
+                                    if (AppState.configs.thoiGianHienCanhBaoPopup > 0) /*Phát âm thanh cảnh báo*/
                                     {
                                         if (this.WindowState != FormWindowState.Minimized)
                                         {
                                             this.Show();
                                         }
-                                        Task.Run(() => DungChung.configs.PlaySoundFile(Application.StartupPath + "\\sound\\redalert.wav"));
+                                        Task.Run(() => AppState.configs.PlaySoundFile(Application.StartupPath + "\\sound\\redalert.wav"));
                                     }
-                                    if (DungChung.configs.thoiGianHienCanhBaoPopup > 0) /*Hiển thị popup cảnh báo*/
+                                    if (AppState.configs.thoiGianHienCanhBaoPopup > 0) /*Hiển thị popup cảnh báo*/
                                     {
                                         ThongTinKhuonMatGiong frm = new ThongTinKhuonMatGiong();
                                         frm.ObjectKM = mqtt_WebBaoCao_KM;
-                                        frm.CountDemNguoc = DungChung.configs.thoiGianHienCanhBaoPopup;
+                                        frm.CountDemNguoc = AppState.configs.thoiGianHienCanhBaoPopup;
 
                                         frm.ShowDialog(this);
                                     }
@@ -430,7 +430,7 @@ namespace STM_KhaiThac_AnNinh.Forms.BaoCao
                                     faceInfo.ObjectKM = mqtt_WebBaoCao_KM;
                                     flpKhuonMat.Controls.Add(faceInfo);
                                     flpKhuonMat.SafeInvoke(d => d.Controls.SetChildIndex(faceInfo, 0));
-                                    if (flpKhuonMat.Controls.Count >= DungChung.configs.soKhuonMatPhanTrang)
+                                    if (flpKhuonMat.Controls.Count >= AppState.configs.soKhuonMatPhanTrang)
                                     {
                                         flpKhuonMat.Controls.RemoveAt(flpKhuonMat.Controls.Count - 1);
                                     }
@@ -492,18 +492,18 @@ namespace STM_KhaiThac_AnNinh.Forms.BaoCao
                 {
                     this.Invoke((MethodInvoker)delegate
                     {
-                        while (DungChung.configs.listBienSosBCCapNhat.Count > 0)
+                        while (AppState.configs.listBienSosBCCapNhat.Count > 0)
                         {
                         
-                            string data = (string)DungChung.configs.listBienSosBCCapNhat.Dequeue();
+                            string data = (string)AppState.configs.listBienSosBCCapNhat.Dequeue();
 
                             KetQuaObjectAI mqtt_WebBaoCao_BS = JsonConvert.DeserializeObject<KetQuaObjectAI>(data);
-                            if (!DungChung.configs.localReport)
+                            if (!AppState.configs.localReport)
                             {
-                                mqtt_WebBaoCao_BS.PathImageAIObj = DungChung.configs.ConvertPathImageToNetworkLink(mqtt_WebBaoCao_BS.PathImageAIObj, mqtt_WebBaoCao_BS.IpMayXuLy);
-                                mqtt_WebBaoCao_BS.PathImagePhuongTien = DungChung.configs.ConvertPathImageToNetworkLink(mqtt_WebBaoCao_BS.PathImagePhuongTien, mqtt_WebBaoCao_BS.IpMayXuLy);
-                                mqtt_WebBaoCao_BS.PathImageToanCanh = DungChung.configs.ConvertPathImageToNetworkLink(mqtt_WebBaoCao_BS.PathImageToanCanh, mqtt_WebBaoCao_BS.IpMayXuLy);
-                                mqtt_WebBaoCao_BS.PathImageToanCanhVeHinh = DungChung.configs.ConvertPathImageToNetworkLink(mqtt_WebBaoCao_BS.PathImageToanCanhVeHinh, mqtt_WebBaoCao_BS.IpMayXuLy);
+                                mqtt_WebBaoCao_BS.PathImageAIObj = AppState.configs.ConvertPathImageToNetworkLink(mqtt_WebBaoCao_BS.PathImageAIObj, mqtt_WebBaoCao_BS.IpMayXuLy);
+                                mqtt_WebBaoCao_BS.PathImagePhuongTien = AppState.configs.ConvertPathImageToNetworkLink(mqtt_WebBaoCao_BS.PathImagePhuongTien, mqtt_WebBaoCao_BS.IpMayXuLy);
+                                mqtt_WebBaoCao_BS.PathImageToanCanh = AppState.configs.ConvertPathImageToNetworkLink(mqtt_WebBaoCao_BS.PathImageToanCanh, mqtt_WebBaoCao_BS.IpMayXuLy);
+                                mqtt_WebBaoCao_BS.PathImageToanCanhVeHinh = AppState.configs.ConvertPathImageToNetworkLink(mqtt_WebBaoCao_BS.PathImageToanCanhVeHinh, mqtt_WebBaoCao_BS.IpMayXuLy);
 
                             }
                            
@@ -519,13 +519,13 @@ namespace STM_KhaiThac_AnNinh.Forms.BaoCao
                                     flpBSCanhBao.Controls.RemoveAt(flpBSCanhBao.Controls.Count - 1);
                                 }
 
-                                if (DungChung.configs.thoiGianHienCanhBaoPopup > 0) /*Phát âm thanh cảnh báo*/
+                                if (AppState.configs.thoiGianHienCanhBaoPopup > 0) /*Phát âm thanh cảnh báo*/
                                 {
                                     if (this.WindowState != FormWindowState.Minimized)
                                     {
                                         this.Show();
                                     }
-                                    Task.Run(() => DungChung.configs.PlaySoundFile(Application.StartupPath + "\\sound\\redalert.wav"));
+                                    Task.Run(() => AppState.configs.PlaySoundFile(Application.StartupPath + "\\sound\\redalert.wav"));
                                 }
 
                             }
@@ -534,7 +534,7 @@ namespace STM_KhaiThac_AnNinh.Forms.BaoCao
                                 flpBienSo.Controls.Add(ucBienSo);
                                 flpBienSo.SafeInvoke(d => d.Controls.SetChildIndex(ucBienSo, 0));
 
-                                if (flpBienSo.Controls.Count >= DungChung.configs.soKhuonMatPhanTrang)
+                                if (flpBienSo.Controls.Count >= AppState.configs.soKhuonMatPhanTrang)
                                 {
                                     flpBienSo.Controls.RemoveAt(flpBienSo.Controls.Count - 1);
                                 }
@@ -560,18 +560,18 @@ namespace STM_KhaiThac_AnNinh.Forms.BaoCao
                 {
                     this.Invoke((MethodInvoker)delegate
                     {
-                        while (DungChung.configs.listAnNinhsBCCapNhat.Count > 0)
+                        while (AppState.configs.listAnNinhsBCCapNhat.Count > 0)
                         {
 
-                            string data = (string)DungChung.configs.listAnNinhsBCCapNhat.Dequeue();
+                            string data = (string)AppState.configs.listAnNinhsBCCapNhat.Dequeue();
                             KetQuaObjectAI mqtt_WebBaoCao_AN = JsonConvert.DeserializeObject<KetQuaObjectAI>(data);
                             if (!StaticPool.CoHienLoaiAnNinh(mqtt_WebBaoCao_AN.LoaiBaoCao))
                                 continue; // loại cảnh báo an ninh đang ẩn
-                            if (!DungChung.configs.localReport)
+                            if (!AppState.configs.localReport)
                             {
-                                mqtt_WebBaoCao_AN.PathImageAIObj = DungChung.configs.ConvertPathImageToNetworkLink(mqtt_WebBaoCao_AN.PathImageAIObj, mqtt_WebBaoCao_AN.IpMayXuLy);
-                                mqtt_WebBaoCao_AN.PathImageToanCanh = DungChung.configs.ConvertPathImageToNetworkLink(mqtt_WebBaoCao_AN.PathImageToanCanh, mqtt_WebBaoCao_AN.IpMayXuLy);
-                                mqtt_WebBaoCao_AN.PathImageToanCanhVeHinh = DungChung.configs.ConvertPathImageToNetworkLink(mqtt_WebBaoCao_AN.PathImageToanCanhVeHinh, mqtt_WebBaoCao_AN.IpMayXuLy);
+                                mqtt_WebBaoCao_AN.PathImageAIObj = AppState.configs.ConvertPathImageToNetworkLink(mqtt_WebBaoCao_AN.PathImageAIObj, mqtt_WebBaoCao_AN.IpMayXuLy);
+                                mqtt_WebBaoCao_AN.PathImageToanCanh = AppState.configs.ConvertPathImageToNetworkLink(mqtt_WebBaoCao_AN.PathImageToanCanh, mqtt_WebBaoCao_AN.IpMayXuLy);
+                                mqtt_WebBaoCao_AN.PathImageToanCanhVeHinh = AppState.configs.ConvertPathImageToNetworkLink(mqtt_WebBaoCao_AN.PathImageToanCanhVeHinh, mqtt_WebBaoCao_AN.IpMayXuLy);
                             }
 
                             panelAnNinh ucAnNinh = new panelAnNinh();
@@ -579,18 +579,18 @@ namespace STM_KhaiThac_AnNinh.Forms.BaoCao
                             
                             flpANCanhBao.Controls.Add(ucAnNinh);
                             flpANCanhBao.SafeInvoke(d => d.Controls.SetChildIndex(ucAnNinh, 0));
-                            if (flpANCanhBao.Controls.Count >= DungChung.configs.soKhuonMatPhanTrang)
+                            if (flpANCanhBao.Controls.Count >= AppState.configs.soKhuonMatPhanTrang)
                             {
                                 flpANCanhBao.Controls.RemoveAt(flpANCanhBao.Controls.Count - 1);
                             }
 
-                            if (DungChung.configs.thoiGianHienCanhBaoPopup > 0) /*Phát âm thanh cảnh báo*/
+                            if (AppState.configs.thoiGianHienCanhBaoPopup > 0) /*Phát âm thanh cảnh báo*/
                             {
                                 if (this.WindowState != FormWindowState.Minimized)
                                 {
                                     this.Show();
                                 }
-                                Task.Run(() => DungChung.configs.PlaySoundFile(Application.StartupPath + "\\sound\\redalert.wav"));
+                                Task.Run(() => AppState.configs.PlaySoundFile(Application.StartupPath + "\\sound\\redalert.wav"));
                             }
 
                         }
@@ -617,9 +617,9 @@ namespace STM_KhaiThac_AnNinh.Forms.BaoCao
                 {
                     this.Invoke((MethodInvoker)delegate
                     {
-                        while (DungChung.configs.listImage.Count > 0)
+                        while (AppState.configs.listImage.Count > 0)
                         {
-                            string data = (string)DungChung.configs.listImage.Dequeue();
+                            string data = (string)AppState.configs.listImage.Dequeue();
                             Image img = Base64ToImage(data);
                         }
                     });
@@ -656,18 +656,18 @@ namespace STM_KhaiThac_AnNinh.Forms.BaoCao
 
                 #region kiểm tra loại bỏ các object Cảnh báo đã xử lý
 
-                if (DungChung.configs.thongTinObjectKhongHienThi.canhbaoKMBSAN > 0)
+                if (AppState.configs.thongTinObjectKhongHienThi.canhbaoKMBSAN > 0)
                 {
-                    switch (DungChung.configs.thongTinObjectKhongHienThi.canhbaoKMBSAN)
+                    switch (AppState.configs.thongTinObjectKhongHienThi.canhbaoKMBSAN)
                     {
                         case 1://khuon mat
-                            if (DungChung.configs.thongTinObjectKhongHienThi.loaiCanhBaoChiTiet == "KhuonMatCanhBao")
+                            if (AppState.configs.thongTinObjectKhongHienThi.loaiCanhBaoChiTiet == "KhuonMatCanhBao")
                             {
                                 foreach (Control control in flpKMCanhBao.Controls)
                                 {
                                     if (control is panelKhuonMat2Anh)
                                     {
-                                        if (((panelKhuonMat2Anh)control).ObjectKM.IdEvent == DungChung.configs.thongTinObjectKhongHienThi.idEvent)
+                                        if (((panelKhuonMat2Anh)control).ObjectKM.IdEvent == AppState.configs.thongTinObjectKhongHienThi.idEvent)
                                         {
                                             flpKMCanhBao.Controls.Remove(control);
                                             break;
@@ -675,13 +675,13 @@ namespace STM_KhaiThac_AnNinh.Forms.BaoCao
                                     }
                                 }
                             }
-                            else if (DungChung.configs.thongTinObjectKhongHienThi.loaiCanhBaoChiTiet == "KhuonMat")
+                            else if (AppState.configs.thongTinObjectKhongHienThi.loaiCanhBaoChiTiet == "KhuonMat")
                             {
                                 foreach (Control control in flpKhuonMat.Controls)
                                 {
                                     if (control is panelKhuonMat1Anh)
                                     {
-                                        if (((panelKhuonMat1Anh)control).ObjectKM.IdEvent == DungChung.configs.thongTinObjectKhongHienThi.idEvent)
+                                        if (((panelKhuonMat1Anh)control).ObjectKM.IdEvent == AppState.configs.thongTinObjectKhongHienThi.idEvent)
                                         {
                                             flpKhuonMat.Controls.Remove(control);
                                             break;
@@ -691,13 +691,13 @@ namespace STM_KhaiThac_AnNinh.Forms.BaoCao
                             }
                             break;
                         case 2://bien so
-                            if (DungChung.configs.thongTinObjectKhongHienThi.loaiCanhBaoChiTiet == "BienSoCanhBao")
+                            if (AppState.configs.thongTinObjectKhongHienThi.loaiCanhBaoChiTiet == "BienSoCanhBao")
                             {
                                 foreach (Control control in flpBSCanhBao.Controls)
                                 {
                                     if (control is panelBienSo)
                                     {
-                                        if (((panelBienSo)control).ObjectBS.idElasticBienSo == DungChung.configs.thongTinObjectKhongHienThi.idElasticBienSo)
+                                        if (((panelBienSo)control).ObjectBS.idElasticBienSo == AppState.configs.thongTinObjectKhongHienThi.idElasticBienSo)
                                         {
                                             flpBSCanhBao.Controls.Remove(control);
                                             break;
@@ -705,13 +705,13 @@ namespace STM_KhaiThac_AnNinh.Forms.BaoCao
                                     }
                                 }
                             }
-                            else if (DungChung.configs.thongTinObjectKhongHienThi.loaiCanhBaoChiTiet == "BienSo")
+                            else if (AppState.configs.thongTinObjectKhongHienThi.loaiCanhBaoChiTiet == "BienSo")
                             {
                                 foreach (Control control in flpBienSo.Controls)
                                 {
                                     if (control is panelBienSo)
                                     {
-                                        if (((panelBienSo)control).ObjectBS.idElasticBienSo == DungChung.configs.thongTinObjectKhongHienThi.idElasticBienSo)
+                                        if (((panelBienSo)control).ObjectBS.idElasticBienSo == AppState.configs.thongTinObjectKhongHienThi.idElasticBienSo)
                                         {
                                             flpBienSo.Controls.Remove(control);
                                             break;
@@ -726,7 +726,7 @@ namespace STM_KhaiThac_AnNinh.Forms.BaoCao
                             {
                                 if (control is FaceInfoPanel_AnNinh)
                                 {
-                                    if ((((FaceInfoPanel_AnNinh)control).IDEvent == DungChung.configs.thongTinObjectKhongHienThi.idEvent) && (((FaceInfoPanel_AnNinh)control).tblTenBang == DungChung.configs.thongTinObjectKhongHienThi.bangEvent))
+                                    if ((((FaceInfoPanel_AnNinh)control).IDEvent == AppState.configs.thongTinObjectKhongHienThi.idEvent) && (((FaceInfoPanel_AnNinh)control).tblTenBang == AppState.configs.thongTinObjectKhongHienThi.bangEvent))
                                     {
                                         flpANCanhBao.Controls.Remove(control);
                                         break;
@@ -737,7 +737,7 @@ namespace STM_KhaiThac_AnNinh.Forms.BaoCao
                             break;
                     }
 
-                    DungChung.configs.thongTinObjectKhongHienThi = new ThongTinObjectKhongHienThi();
+                    AppState.configs.thongTinObjectKhongHienThi = new ThongTinObjectKhongHienThi();
                 }
                 #endregion
             }

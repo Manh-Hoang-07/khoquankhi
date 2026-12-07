@@ -78,7 +78,7 @@ namespace STM_KhaiThac_AnNinh.Controls
             var usedModules = new List<IoModuleObject>();
             foreach (AlarmPointObject a in tuKyThuatObject.AlarmPoints)
             {
-                IoModuleObject m = DungChung.configs.GetIoModule(a.IoModuleID);
+                IoModuleObject m = AppState.configs.GetIoModule(a.IoModuleID);
                 if (m != null && !usedModules.Contains(m)) usedModules.Add(m);
             }
             foreach (IoModuleObject m in usedModules)
@@ -92,7 +92,7 @@ namespace STM_KhaiThac_AnNinh.Controls
             // các điểm báo động
             foreach (AlarmPointObject a in tuKyThuatObject.AlarmPoints)
             {
-                IoModuleObject m = DungChung.configs.GetIoModule(a.IoModuleID);
+                IoModuleObject m = AppState.configs.GetIoModule(a.IoModuleID);
                 var row = new ItemRow { Name = a.Name, Ip = m != null ? m.IP : "" };
                 AddRow(row, row.Name, ref y);
                 SetRow(row, Properties.Resources.NA, row.Name, Color.Black);
@@ -140,9 +140,9 @@ namespace STM_KhaiThac_AnNinh.Controls
         // an toàn đa luồng (BackgroundWorker): đi qua SetControlPropertyValue như các điều khiển khác
         private void SetRow(ItemRow r, Image image, string text, Color color)
         {
-            DungChung.configs.SetControlPropertyValue(r.Pic, "Image", image);
-            DungChung.configs.SetControlPropertyValue(r.Lbl, "Text", text);
-            DungChung.configs.SetControlPropertyValue(r.Lbl, "ForeColor", color);
+            AppState.configs.SetControlPropertyValue(r.Pic, "Image", image);
+            AppState.configs.SetControlPropertyValue(r.Lbl, "Text", text);
+            AppState.configs.SetControlPropertyValue(r.Lbl, "ForeColor", color);
         }
         #endregion
 
@@ -249,13 +249,13 @@ namespace STM_KhaiThac_AnNinh.Controls
 
                         if (m.isCoCanhBao)
                         {
-                            DungChung.configs.SetControlPropertyValue(lblTenTu, "BackColor", Color.Red);
-                            DungChung.configs.SetControlPropertyValue(lblTenTu, "ForeColor", Color.Yellow);
+                            AppState.configs.SetControlPropertyValue(lblTenTu, "BackColor", Color.Red);
+                            AppState.configs.SetControlPropertyValue(lblTenTu, "ForeColor", Color.Yellow);
                         }
                         else
                         {
-                            DungChung.configs.SetControlPropertyValue(lblTenTu, "BackColor", Color.LightGreen);
-                            DungChung.configs.SetControlPropertyValue(lblTenTu, "ForeColor", Color.Black);
+                            AppState.configs.SetControlPropertyValue(lblTenTu, "BackColor", Color.LightGreen);
+                            AppState.configs.SetControlPropertyValue(lblTenTu, "ForeColor", Color.Black);
                         }
                     }
 

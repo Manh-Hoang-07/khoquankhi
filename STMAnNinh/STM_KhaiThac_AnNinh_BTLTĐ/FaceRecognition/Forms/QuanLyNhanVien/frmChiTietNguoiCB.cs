@@ -59,28 +59,28 @@ namespace STM_KhaiThac_AnNinh.Forms.QuanLyNhanVien
             {
                 
                 #region hiện đơn vị, chức vụ, niên khoá
-                if (DungChung.configs.dsPhongBan.Count > 0)
+                if (AppState.configs.dsPhongBan.Count > 0)
                 {
-                    for (int i = 0; i < DungChung.configs.dsPhongBan.Count; i++)
+                    for (int i = 0; i < AppState.configs.dsPhongBan.Count; i++)
                     {
-                        if (DungChung.configs.dsPhongBan[i] != "")
-                            cbxPhongBan.Items.Add(DungChung.configs.dsPhongBan[i]);
+                        if (AppState.configs.dsPhongBan[i] != "")
+                            cbxPhongBan.Items.Add(AppState.configs.dsPhongBan[i]);
                     }
                 }
-                if (DungChung.configs.dsChucVu.Count > 0)
+                if (AppState.configs.dsChucVu.Count > 0)
                 {
-                    for (int i = 0; i < DungChung.configs.dsChucVu.Count; i++)
+                    for (int i = 0; i < AppState.configs.dsChucVu.Count; i++)
                     {
-                        if (DungChung.configs.dsChucVu[i] != "")
-                            cbxChucVu.Items.Add(DungChung.configs.dsChucVu[i]);
+                        if (AppState.configs.dsChucVu[i] != "")
+                            cbxChucVu.Items.Add(AppState.configs.dsChucVu[i]);
                     }
                 }
-                if (DungChung.configs.dsNhom.Count > 0)
+                if (AppState.configs.dsNhom.Count > 0)
                 {
-                    for (int i = 0; i < DungChung.configs.dsNhom.Count; i++)
+                    for (int i = 0; i < AppState.configs.dsNhom.Count; i++)
                     {
-                        if (DungChung.configs.dsNhom[i] != "")
-                            cbxNhom.Items.Add(DungChung.configs.dsNhom[i]);
+                        if (AppState.configs.dsNhom[i] != "")
+                            cbxNhom.Items.Add(AppState.configs.dsNhom[i]);
                     }
                 }
                 #endregion
@@ -122,8 +122,8 @@ namespace STM_KhaiThac_AnNinh.Forms.QuanLyNhanVien
                             //đổi ảnh chính mới
                             if (jsonAnhXeThang.fileAnh != "")
                             {
-                                DungChung.configs.LoadAnh(jsonAnhXeThang.fileAnh, picAnhDoiTuongChinh, Configuration.IPMayChu);
-                                DungChung.configs.LoadAnh(jsonAnhXeThang.fileAnh + "KM.jpg", picAnhKMChinh, Configuration.IPMayChu);
+                                AppState.configs.LoadAnh(jsonAnhXeThang.fileAnh, picAnhDoiTuongChinh, Configuration.IPMayChu);
+                                AppState.configs.LoadAnh(jsonAnhXeThang.fileAnh + "KM.jpg", picAnhKMChinh, Configuration.IPMayChu);
                             }
                         }
 
@@ -161,7 +161,7 @@ namespace STM_KhaiThac_AnNinh.Forms.QuanLyNhanVien
                         try
                         {
                             string[] indexCameraMoCua = nhanVien.ListIndexCameraMoCua.Split('=');
-                            string[] tenCamera = DungChung.configs.LoadTenCameraMoCua();
+                            string[] tenCamera = AppState.configs.LoadTenCameraMoCua();
                             for (int i = 0; i < indexCameraMoCua.Length; i++)
                             {
                                 txtDSCuaDuocMo.Text += tenCamera[Convert.ToInt16(indexCameraMoCua[i])] + "; ";
@@ -181,15 +181,15 @@ namespace STM_KhaiThac_AnNinh.Forms.QuanLyNhanVien
                 }
 
                 //load thông tin lịch mở cửa
-                for (int i = 0; i < DungChung.configs.lichMoCuas.Count; i++)
+                for (int i = 0; i < AppState.configs.lichMoCuas.Count; i++)
                 {
-                    cbxLichMoCua.Items.Add(DungChung.configs.lichMoCuas[i].TenLich);
+                    cbxLichMoCua.Items.Add(AppState.configs.lichMoCuas[i].TenLich);
                 }
                 if (nhanVien.IDLichMoCua == -1)
                     cbxLichMoCua.SelectedIndex = 0;
                 else
                 {
-                    LichMoCua lichMoCua = DungChung.configs.lichMoCuas.GetLichMoCuaByID(nhanVien.IDLichMoCua);
+                    LichMoCua lichMoCua = AppState.configs.lichMoCuas.GetLichMoCuaByID(nhanVien.IDLichMoCua);
                     if (lichMoCua != null)
                         cbxLichMoCua.Text = lichMoCua.TenLich;
                 }
@@ -200,7 +200,7 @@ namespace STM_KhaiThac_AnNinh.Forms.QuanLyNhanVien
                     radDiemDoiChieuRieng.Checked = false;
                     panelGioiHan.Enabled = false;
 
-                    trackBar1.Value = DungChung.configs.nguongChonTrackbarDoiChieu;
+                    trackBar1.Value = AppState.configs.nguongChonTrackbarDoiChieu;
                     lblNguongChinhXac.Text = trackBar1.Value.ToString() + "%";
                 }
                 else
@@ -308,7 +308,7 @@ namespace STM_KhaiThac_AnNinh.Forms.QuanLyNhanVien
                     nhanVien.IDLichMoCua = -1;
                 else
                 {
-                    LichMoCua lichMoCua = DungChung.configs.lichMoCuas.GetLichMoCuaByTenLich(cbxLichMoCua.Text);
+                    LichMoCua lichMoCua = AppState.configs.lichMoCuas.GetLichMoCuaByTenLich(cbxLichMoCua.Text);
                     if (lichMoCua != null)
                     {
                         nhanVien.IDLichMoCua = lichMoCua.ID;
@@ -395,7 +395,7 @@ namespace STM_KhaiThac_AnNinh.Forms.QuanLyNhanVien
             try
             {
                 //tao folder
-                DungChung.configs.CreateImageFolder_DKXeThang();
+                AppState.configs.CreateImageFolder_DKXeThang();
 
                 frmThemAnhKhuonMat frm = new frmThemAnhKhuonMat();
                 frm.IsThemMoi = true;
@@ -415,8 +415,8 @@ namespace STM_KhaiThac_AnNinh.Forms.QuanLyNhanVien
                         //đổi ảnh chính mới
                         if (frm.JsonAnhKhuonMat.fileAnh != "")
                         {
-                            DungChung.configs.LoadAnh(frm.JsonAnhKhuonMat.fileAnh, picAnhDoiTuongChinh, Configuration.IPMayChu);
-                            DungChung.configs.LoadAnh(frm.JsonAnhKhuonMat.fileAnh + "KM.jpg", picAnhKMChinh, Configuration.IPMayChu);
+                            AppState.configs.LoadAnh(frm.JsonAnhKhuonMat.fileAnh, picAnhDoiTuongChinh, Configuration.IPMayChu);
+                            AppState.configs.LoadAnh(frm.JsonAnhKhuonMat.fileAnh + "KM.jpg", picAnhKMChinh, Configuration.IPMayChu);
                         }
                     }
   
@@ -424,8 +424,8 @@ namespace STM_KhaiThac_AnNinh.Forms.QuanLyNhanVien
 
                     if (loaiAnh == "")
                     {
-                        DungChung.configs.LoadAnh(frm.JsonAnhKhuonMat.fileAnh, picAnhDoiTuongPhu, Configuration.IPMayChu);
-                        DungChung.configs.LoadAnh(frm.JsonAnhKhuonMat.fileAnh + "KM.jpg", picAnhKMPhu, Configuration.IPMayChu);
+                        AppState.configs.LoadAnh(frm.JsonAnhKhuonMat.fileAnh, picAnhDoiTuongPhu, Configuration.IPMayChu);
+                        AppState.configs.LoadAnh(frm.JsonAnhKhuonMat.fileAnh + "KM.jpg", picAnhKMPhu, Configuration.IPMayChu);
                     }
 
                     HienAnhThumbnail();
@@ -449,8 +449,8 @@ namespace STM_KhaiThac_AnNinh.Forms.QuanLyNhanVien
                 if (dataGridViewKM.CurrentRow.Cells["LoaiAnhColumn"].Value.ToString() == "")
                 {
                     string fileAnh = dataGridViewKM.CurrentRow.Cells["FileAnhColumn"].Value.ToString();
-                    DungChung.configs.LoadAnh(fileAnh, picAnhDoiTuongPhu, Configuration.IPMayChu);
-                    DungChung.configs.LoadAnh(fileAnh + "KM.jpg", picAnhKMPhu, Configuration.IPMayChu);
+                    AppState.configs.LoadAnh(fileAnh, picAnhDoiTuongPhu, Configuration.IPMayChu);
+                    AppState.configs.LoadAnh(fileAnh + "KM.jpg", picAnhKMPhu, Configuration.IPMayChu);
                 }
             }
             catch (Exception ex)
@@ -464,7 +464,7 @@ namespace STM_KhaiThac_AnNinh.Forms.QuanLyNhanVien
             try
             {
                 //tao folder
-                DungChung.configs.CreateImageFolder_DKXeThang();
+                AppState.configs.CreateImageFolder_DKXeThang();
 
                 JsonAnhKhuonMat jsonAnhXeThang = new JsonAnhKhuonMat();
                 jsonAnhXeThang.fileAnh = dataGridViewKM.CurrentRow.Cells["FileAnhColumn"].Value.ToString();
@@ -493,12 +493,12 @@ namespace STM_KhaiThac_AnNinh.Forms.QuanLyNhanVien
                         //đổi ảnh chính mới
                         if (frm.JsonAnhKhuonMat.fileAnh != "" && File.Exists(frm.JsonAnhKhuonMat.fileAnh))
                         {
-                            DungChung.configs.LoadAnh(frm.JsonAnhKhuonMat.fileAnh, picAnhDoiTuongChinh, Configuration.IPMayChu);
-                            DungChung.configs.LoadAnh(frm.JsonAnhKhuonMat.fileAnh + "KM.jpg", picAnhKMChinh, Configuration.IPMayChu);
+                            AppState.configs.LoadAnh(frm.JsonAnhKhuonMat.fileAnh, picAnhDoiTuongChinh, Configuration.IPMayChu);
+                            AppState.configs.LoadAnh(frm.JsonAnhKhuonMat.fileAnh + "KM.jpg", picAnhKMChinh, Configuration.IPMayChu);
                         }
                     }
                     byte[] dacdiemAnh = null;
-                    DungChung.configs.layDacDiem(frm.JsonAnhKhuonMat.fileAnh + "DacDiemAI", ref dacdiemAnh);
+                    AppState.configs.layDacDiem(frm.JsonAnhKhuonMat.fileAnh + "DacDiemAI", ref dacdiemAnh);
                     if (dacdiemAnh != null)
                         chatLuongAnh = StaticPool.language != "en-US" ? "Tốt" : "Good";
 
@@ -509,8 +509,8 @@ namespace STM_KhaiThac_AnNinh.Forms.QuanLyNhanVien
 
                     if (loaiAnh == "")
                     {
-                        DungChung.configs.LoadAnh(frm.JsonAnhKhuonMat.fileAnh, picAnhDoiTuongPhu, Configuration.IPMayChu);
-                        DungChung.configs.LoadAnh(frm.JsonAnhKhuonMat.fileAnh + "KM.jpg", picAnhKMPhu, Configuration.IPMayChu);
+                        AppState.configs.LoadAnh(frm.JsonAnhKhuonMat.fileAnh, picAnhDoiTuongPhu, Configuration.IPMayChu);
+                        AppState.configs.LoadAnh(frm.JsonAnhKhuonMat.fileAnh + "KM.jpg", picAnhKMPhu, Configuration.IPMayChu);
                     }
 
                     HienAnhThumbnail();
@@ -535,8 +535,8 @@ namespace STM_KhaiThac_AnNinh.Forms.QuanLyNhanVien
                     dataGridViewKM.Rows.RemoveAt(dataGridViewKM.CurrentRow.Index);
                     if (dataGridViewKM.RowCount > 0)
                     {
-                        DungChung.configs.LoadAnh(dataGridViewKM.Rows[dataGridViewKM.RowCount - 1].Cells["FileAnhColumn"].Value.ToString(), picAnhDoiTuongPhu, Configuration.IPMayChu);
-                        DungChung.configs.LoadAnh(dataGridViewKM.Rows[dataGridViewKM.RowCount - 1].Cells["FileAnhColumn"].Value.ToString() + "KM.jpg", picAnhKMPhu, Configuration.IPMayChu);
+                        AppState.configs.LoadAnh(dataGridViewKM.Rows[dataGridViewKM.RowCount - 1].Cells["FileAnhColumn"].Value.ToString(), picAnhDoiTuongPhu, Configuration.IPMayChu);
+                        AppState.configs.LoadAnh(dataGridViewKM.Rows[dataGridViewKM.RowCount - 1].Cells["FileAnhColumn"].Value.ToString() + "KM.jpg", picAnhKMPhu, Configuration.IPMayChu);
                     }
 
                     HienAnhThumbnail();
@@ -577,7 +577,7 @@ namespace STM_KhaiThac_AnNinh.Forms.QuanLyNhanVien
                     try
                     {
                         string[] indexCameraMoCua = nhanVien.ListIndexCameraMoCua.Split('=');
-                        string[] tenCamera = DungChung.configs.LoadTenCameraMoCua();
+                        string[] tenCamera = AppState.configs.LoadTenCameraMoCua();
                         for (int i = 0; i < indexCameraMoCua.Length; i++)
                         {
                             txtDSCuaDuocMo.Text += tenCamera[Convert.ToInt16(indexCameraMoCua[i])] + "; ";

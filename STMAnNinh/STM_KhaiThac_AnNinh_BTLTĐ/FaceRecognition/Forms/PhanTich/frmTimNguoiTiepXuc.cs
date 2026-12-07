@@ -50,19 +50,19 @@ namespace STM_KhaiThac_AnNinh.Forms.PhanTich
         //phuong trinh duong thang ap dung cho thanh truong phan tram chinh xac
         //y = ax+b
         //thanh truot 1-99 tuong ung nguong 45-90
-        double a = (double)(DungChung.configs.nguongScoreCaoNhat*100 - DungChung.configs.nguongScoreThapNhat*100) / (99 - 1);
+        double a = (double)(AppState.configs.nguongScoreCaoNhat*100 - AppState.configs.nguongScoreThapNhat*100) / (99 - 1);
         double b = 0;
         private void frmEventList_Load(object sender, EventArgs e)
         {            
-            b = DungChung.configs.nguongScoreThapNhat * 100 - 1 * a;
+            b = AppState.configs.nguongScoreThapNhat * 100 - 1 * a;
 
-            pageRows = DungChung.configs.soKhuonMatPhanTrang;
+            pageRows = AppState.configs.soKhuonMatPhanTrang;
             FullScreen();
 
 
-            DungChung.configs.id_FaceInfo_DK_BaoCao = -1;
+            AppState.configs.id_FaceInfo_DK_BaoCao = -1;
 
-            cameraItems = DungChung.configs.LoadCameraItems();
+            cameraItems = AppState.configs.LoadCameraItems();
             foreach (CameraItem cam in cameraItems)
                 cbxCamera.Items.Add(cam);
             cbxCamera.SelectedIndex = 0;
@@ -125,8 +125,8 @@ namespace STM_KhaiThac_AnNinh.Forms.PhanTich
 
                     }
                     ////dataGridView1.CurrentCell = dataGridView1[0, dataGridView1.RowCount - 1];
-                    ////faceInfoPanel.Width = DungChung.configs.faceInfoPanelWidth;
-                    ////faceInfoPanel.Height = DungChung.configs.faceInfoPanelHeight;
+                    ////faceInfoPanel.Width = AppState.configs.faceInfoPanelWidth;
+                    ////faceInfoPanel.Height = AppState.configs.faceInfoPanelHeight;
                     ////faceInfoPanel.FaceImage = (Bitmap)Image.FromFile(ketQuaSoSanh.imageFile + ".Face00.jpg");                 
                     ////faceInfoPanel.FaceImageFile = ketQuaSoSanh.imageFile;
                     ////faceInfoPanel.FaceImage = ketQuaSoSanh.faceImage;
@@ -239,10 +239,10 @@ namespace STM_KhaiThac_AnNinh.Forms.PhanTich
                     dateFrom = Convert.ToDateTime(dtpDateFrom.Value.ToString("yyyy/MM/dd") + " " + dtpTimeFrom.Value.ToString("HH:mm:ss"));
                     dateTo = Convert.ToDateTime(dtpDateTo.Value.ToString("yyyy/MM/dd") + " " + dtpTimeTo.Value.ToString("HH:mm:ss"));
 
-                    if ((dateTo - dateFrom).TotalDays > 30 * DungChung.configs.soThangLuuDuLieuFaceSearch)
+                    if ((dateTo - dateFrom).TotalDays > 30 * AppState.configs.soThangLuuDuLieuFaceSearch)
                     {
                         frmMessage frm = new frmMessage();
-                        frm.Message = "Báo cáo đối chiếu giới hạn tìm kiếm trong " + DungChung.configs.soThangLuuDuLieuFaceSearch + " tháng";
+                        frm.Message = "Báo cáo đối chiếu giới hạn tìm kiếm trong " + AppState.configs.soThangLuuDuLieuFaceSearch + " tháng";
                         frm.ShowDialog();
                     }
                     else
@@ -368,7 +368,7 @@ namespace STM_KhaiThac_AnNinh.Forms.PhanTich
 
                         if(isLoadTuSQL)
                         {
-                            DataTable dt = DungChung.configs.Repo.Reports.FaceImagesOfOriginal(imageFileToanCanh, count1);
+                            DataTable dt = AppState.configs.Repo.Reports.FaceImagesOfOriginal(imageFileToanCanh, count1);
                             if(dt != null && dt.Rows.Count > 0)
                             {
                                 foreach (DataRow dtr in dt.Rows)
@@ -430,9 +430,9 @@ namespace STM_KhaiThac_AnNinh.Forms.PhanTich
         private void hienAnh(string currentFilePath)
         {  
             isHienMoi = true;
-            DungChung.configs.id_FaceInfo_DK_BaoCao = -100;
-            DungChung.configs.faceImage_tuFileAnh = null;
-            DungChung.configs.faceID_tuFileAnh = "...";
+            AppState.configs.id_FaceInfo_DK_BaoCao = -100;
+            AppState.configs.faceImage_tuFileAnh = null;
+            AppState.configs.faceID_tuFileAnh = "...";
 
             try
             {
@@ -448,12 +448,12 @@ namespace STM_KhaiThac_AnNinh.Forms.PhanTich
 
                     DateTime ngayGio = DateTime.Now;
                     // create image folder
-                    string imageFolder = DungChung.configs.CreateImageFolder();
+                    string imageFolder = AppState.configs.CreateImageFolder();
                     // get vehicle & owner image
                     string currentFileAnh_AI = imageFolder + "\\" + ngayGio.ToString("HHmmss") + "_" + ngayGio.Millisecond + "_BCDoiChieu.jpg";
                     bmp.Save(currentFileAnh_AI, ImageFormat.Jpeg);
 
-                    string diaChi = "http://" + DungChung.configs.apiFaceIP + ":" + DungChung.configs.apiFacePort.ToString();
+                    string diaChi = "http://" + AppState.configs.apiFaceIP + ":" + AppState.configs.apiFacePort.ToString();
                     var client = new RestSharp.RestClient(diaChi);
 
                     client.Timeout = 60000;
@@ -841,7 +841,7 @@ namespace STM_KhaiThac_AnNinh.Forms.PhanTich
                             {
                                 int percentage = (j + 1) * 100 / listDateTimeTimKiems.Count;
                                 worker.ReportProgress(percentage);
-                                DungChung.configs.SetControlPropertyValue(progressBar1, "Value", (j + 1) * 100 / listDateTimeTimKiems.Count);
+                                AppState.configs.SetControlPropertyValue(progressBar1, "Value", (j + 1) * 100 / listDateTimeTimKiems.Count);
                             }
                         }
                         Task.Run(() => LoadCountEventTimKiem(listComands));
@@ -884,11 +884,11 @@ namespace STM_KhaiThac_AnNinh.Forms.PhanTich
                 long count = 0;
                 for (int i = 0; i < listCommands.Count; i++)
                 {
-                    long ob = DungChung.configs.Try(() => DungChung.configs.Repo.Reports.CountEvents(EventTables.Face, listCommands[i][0], listCommands[i][1]), 0L);
+                    long ob = AppState.configs.Try(() => AppState.configs.Repo.Reports.CountEvents(EventTables.Face, listCommands[i][0], listCommands[i][1]), 0L);
                     count += ob;
                 }
 
-                DungChung.configs.SetControlPropertyValue(lblKhuonMatDaDoiChieu, "Text", count.ToString("n0"));
+                AppState.configs.SetControlPropertyValue(lblKhuonMatDaDoiChieu, "Text", count.ToString("n0"));
             }
             catch (Exception ex)
             {
@@ -907,7 +907,7 @@ namespace STM_KhaiThac_AnNinh.Forms.PhanTich
         {
             try
             {
-                string diaChi = "http://" + DungChung.configs.apiFaceIP + ":" + DungChung.configs.apiFacePort.ToString();
+                string diaChi = "http://" + AppState.configs.apiFaceIP + ":" + AppState.configs.apiFacePort.ToString();
 
                 var client = new RestSharp.RestClient(diaChi);
 
@@ -924,7 +924,7 @@ namespace STM_KhaiThac_AnNinh.Forms.PhanTich
                 ttRequet.date_from = dateFrom.ToString("yyyy-MM-dd HH:mm:ss");
                 ttRequet.date_to = dateTo.ToString("yyyy-MM-dd HH:mm:ss");
 
-                ttRequet.max_result = DungChung.configs.ghKetQuaTrongElasticSearch;
+                ttRequet.max_result = AppState.configs.ghKetQuaTrongElasticSearch;
                 ttRequet.table_name = tenBang;
                 ttRequet.min_score = nguongChinhXac;
 
@@ -954,7 +954,7 @@ namespace STM_KhaiThac_AnNinh.Forms.PhanTich
                                 if (listKQSoSanhs2[i].cam_name != "themanh" && evDateTime >= dateFrom && evDateTime <= dateTo)
                                 {
                                     string fileAnh = listKQSoSanhs2[i].face_img_path;
-                                    object ob = DungChung.configs.Try(() => (object)DungChung.configs.Repo.Reports.FaceDetailJsonByImage(fileAnh), null);
+                                    object ob = AppState.configs.Try(() => (object)AppState.configs.Repo.Reports.FaceDetailJsonByImage(fileAnh), null);
                                     if (ob != null)
                                     {
                                         string ChiTietJson = ob.ToString();
@@ -1092,7 +1092,7 @@ namespace STM_KhaiThac_AnNinh.Forms.PhanTich
         {
             try
             {
-                DungChung.configs.SetControlPropertyValue(picLoading2, "Visible", true);
+                AppState.configs.SetControlPropertyValue(picLoading2, "Visible", true);
                 for (int i = 0; i < listKQSoSanhs.Count; i++)
                 {
                     ThongTinResponse2 thongTinResponse2 = listKQSoSanhs[i];
@@ -1130,7 +1130,7 @@ namespace STM_KhaiThac_AnNinh.Forms.PhanTich
                     }
                     else
                     {
-                        DataTable dt = DungChung.configs.Repo.Reports.FaceImagesOfOriginal(imageFileToanCanh, count1);
+                        DataTable dt = AppState.configs.Repo.Reports.FaceImagesOfOriginal(imageFileToanCanh, count1);
                         if (dt != null && dt.Rows.Count > 0)
                         {
                             foreach (DataRow dtr in dt.Rows)
@@ -1200,12 +1200,12 @@ namespace STM_KhaiThac_AnNinh.Forms.PhanTich
                     }    
                 }
                 isHienThiKetQuaTiepXucGan = true;
-                DungChung.configs.SetControlPropertyValue(picLoading2, "Visible", false);
+                AppState.configs.SetControlPropertyValue(picLoading2, "Visible", false);
 
             }
             catch (Exception ex)
             {
-                DungChung.configs.SetControlPropertyValue(picLoading2, "Visible", false);
+                AppState.configs.SetControlPropertyValue(picLoading2, "Visible", false);
                 Configuration.logger.Error(ex.ToString());
             }
         }
@@ -1241,7 +1241,7 @@ namespace STM_KhaiThac_AnNinh.Forms.PhanTich
             try
             {
                 min_index = -1;
-                string diaChi = "http://" + DungChung.configs.apiFaceIP + ":" + DungChung.configs.apiFacePort.ToString();
+                string diaChi = "http://" + AppState.configs.apiFaceIP + ":" + AppState.configs.apiFacePort.ToString();
 
                 var client = new RestSharp.RestClient(diaChi);
 
@@ -1265,7 +1265,7 @@ namespace STM_KhaiThac_AnNinh.Forms.PhanTich
                     double score = 0;
                     ThongTinTraLoi ketqua = JsonConvert.DeserializeObject<ThongTinTraLoi>(response.Content);
 
-                    if (ketqua.cosine_similarity < DungChung.configs.diemGHGomNhomDoiChieuKhac)
+                    if (ketqua.cosine_similarity < AppState.configs.diemGHGomNhomDoiChieuKhac)
                         min_index = ketqua.min_index;
                 }
 
@@ -1282,7 +1282,7 @@ namespace STM_KhaiThac_AnNinh.Forms.PhanTich
         {
             try
             {
-                string diaChi = "http://" + DungChung.configs.apiFaceIP + ":" + DungChung.configs.apiFacePort.ToString();
+                string diaChi = "http://" + AppState.configs.apiFaceIP + ":" + AppState.configs.apiFacePort.ToString();
 
                 var client = new RestSharp.RestClient(diaChi);
 
@@ -1305,7 +1305,7 @@ namespace STM_KhaiThac_AnNinh.Forms.PhanTich
                 {
                     double score = 0;
                     double.TryParse(response.Content, out score);
-                    if (score < DungChung.configs.diemGHGomNhomDoiChieuKhac)
+                    if (score < AppState.configs.diemGHGomNhomDoiChieuKhac)
                         return true;
                 }
 
@@ -1332,7 +1332,7 @@ namespace STM_KhaiThac_AnNinh.Forms.PhanTich
         {
             face_vector1 = "";         
             face_vector2 = "";
-            key = DungChung.configs.apiFaceKey;
+            key = AppState.configs.apiFaceKey;
         }
         public string face_vector1 { get; set; }
         public string face_vector2 { get; set; }
@@ -1346,7 +1346,7 @@ namespace STM_KhaiThac_AnNinh.Forms.PhanTich
         {
             input_img_path = "";
             group_img_paths = new List<string>();
-            key = DungChung.configs.apiFaceKey;
+            key = AppState.configs.apiFaceKey;
 
         }
         public string input_img_path { get; set; }

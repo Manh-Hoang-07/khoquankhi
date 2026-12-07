@@ -39,7 +39,7 @@ namespace STM_KhaiThac_AnNinh.Forms.HeThong
             btnOK.Enabled = txtRoleName.Text.Trim() != "";
             try
             {
-                dgvPermissions.Bind(DungChung.configs.GetAllPermissions(), role.Permissions);
+                dgvPermissions.Bind(AppState.configs.GetAllPermissions(), role.Permissions);
             }
             catch (Exception ex)
             {
@@ -53,7 +53,7 @@ namespace STM_KhaiThac_AnNinh.Forms.HeThong
             string name = txtRoleName.Text.Trim();
             if (name != role.RoleName)
             {
-                if (DungChung.configs.roles.GetRoleByName(name) != null)
+                if (AppState.configs.roles.GetRoleByName(name) != null)
                 {
                     MessageBox.Show(StaticPool.language != "en-US" ? "Đã tồn tại Vai trò này. Hãy nhập tên khác." : "This Role already exists. Please enter another name.", StaticPool.Information, MessageBoxButtons.OK, MessageBoxIcon.Warning);
                     return;

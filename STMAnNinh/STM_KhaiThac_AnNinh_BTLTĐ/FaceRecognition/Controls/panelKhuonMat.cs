@@ -23,7 +23,7 @@ namespace STM_KhaiThac_AnNinh.Controls
         {
             set
             {
-                DungChung.configs.SetControlPropertyValue(pictureBoxFaceImage, "Image", value);
+                AppState.configs.SetControlPropertyValue(pictureBoxFaceImage, "Image", value);
             }
         }
         public string ipMayXuLy = "";

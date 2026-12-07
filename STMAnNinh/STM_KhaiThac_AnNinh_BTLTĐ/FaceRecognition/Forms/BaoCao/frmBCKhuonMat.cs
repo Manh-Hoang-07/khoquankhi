@@ -38,12 +38,12 @@ namespace STM_KhaiThac_AnNinh.Forms.BaoCao
         {
             try
             {
-                if (DungChung.configs.dsNhom.Count > 0)
+                if (AppState.configs.dsNhom.Count > 0)
                 {
-                    for (int i = 0; i < DungChung.configs.dsNhom.Count; i++)
+                    for (int i = 0; i < AppState.configs.dsNhom.Count; i++)
                     {
-                        if (DungChung.configs.dsNhom[i] != "")
-                            cboNhom.Items.Add(DungChung.configs.dsNhom[i]);
+                        if (AppState.configs.dsNhom[i] != "")
+                            cboNhom.Items.Add(AppState.configs.dsNhom[i]);
                     }
                     cboNhom.Items.Insert(0, StaticPool.language != "en-US" ? "---Tất cả---" : "All");
                 }
@@ -55,15 +55,15 @@ namespace STM_KhaiThac_AnNinh.Forms.BaoCao
                 lblThongTinDoiTuong.BackColor =
                 StaticPool.SilverSeaColors.Color_PanelTop;
 
-                pageRows = DungChung.configs.soBanGhiPhanTrang;
+                pageRows = AppState.configs.soBanGhiPhanTrang;
 
-                if (DungChung.configs.soBanGhiPhanTrang >= 10000000)
+                if (AppState.configs.soBanGhiPhanTrang >= 10000000)
                 {
                     toolStripPaging.Visible = false;
                     dataGridView.Height += 31;
                 }
 
-                foreach (CameraItem cam in DungChung.configs.LoadCameraItems())
+                foreach (CameraItem cam in AppState.configs.LoadCameraItems())
                     cbxCamera.Items.Add(cam);
 
 
@@ -339,7 +339,7 @@ namespace STM_KhaiThac_AnNinh.Forms.BaoCao
                                 string bangEvent = EventTables.Face;
                                 var dieuKien = new List<EventCond>(commandDK); dieuKien.Add(new EventCond("isXoaTam", "=", false));
 
-                                DataTable dt = DungChung.configs.Repo.Reports.Events(bangEvent, listDateTimeTimKiems[i].dateTimeFrom, listDateTimeTimKiems[i].dateTimeTo, dieuKien, new[] { "ID", "EventDateTime", "TenNhanVien", "PhongBan", "MaSoNhanVien", "ChucVu", "MaKhongMoCua", "TenCam", "NamSinh", "BietDanh", "VuViec", "DonViCanCanhBao", "IsMoCua", "TrangThaiKiemDuyet", "GhiChuKiemDuyet", "NguoiKiemDuyet", "FileAnhGoc", "FileAnh", "IPMayXuLy" });
+                                DataTable dt = AppState.configs.Repo.Reports.Events(bangEvent, listDateTimeTimKiems[i].dateTimeFrom, listDateTimeTimKiems[i].dateTimeTo, dieuKien, new[] { "ID", "EventDateTime", "TenNhanVien", "PhongBan", "MaSoNhanVien", "ChucVu", "MaKhongMoCua", "TenCam", "NamSinh", "BietDanh", "VuViec", "DonViCanCanhBao", "IsMoCua", "TrangThaiKiemDuyet", "GhiChuKiemDuyet", "NguoiKiemDuyet", "FileAnhGoc", "FileAnh", "IPMayXuLy" });
 
                                 if (dt != null && dt.Rows.Count > 0)
                                 {
@@ -624,14 +624,14 @@ namespace STM_KhaiThac_AnNinh.Forms.BaoCao
                 toolStripPaging.Enabled = false;
                 pagesCount = 1;
 
-                DungChung.configs.SetControlPropertyValue(txtTenNhanVien, "Text", "");
-                DungChung.configs.SetControlPropertyValue(txtVuViec, "Text", "");
-                DungChung.configs.SetControlPropertyValue(txtBietDanh, "Text", "");
-                DungChung.configs.SetControlPropertyValue(txtDonViCanCanhBao, "Text", "");
+                AppState.configs.SetControlPropertyValue(txtTenNhanVien, "Text", "");
+                AppState.configs.SetControlPropertyValue(txtVuViec, "Text", "");
+                AppState.configs.SetControlPropertyValue(txtBietDanh, "Text", "");
+                AppState.configs.SetControlPropertyValue(txtDonViCanCanhBao, "Text", "");
 
-                DungChung.configs.SetImagePictureBox(picKhuonMatDK, null);
-                DungChung.configs.SetImagePictureBox(picKhuonMat, null);
-                DungChung.configs.SetImagePictureBox(picAnh, null);
+                AppState.configs.SetImagePictureBox(picKhuonMatDK, null);
+                AppState.configs.SetImagePictureBox(picKhuonMat, null);
+                AppState.configs.SetImagePictureBox(picAnh, null);
 
                 panelXemAnh.Visible = false;
 
@@ -669,12 +669,12 @@ namespace STM_KhaiThac_AnNinh.Forms.BaoCao
                 string bangEvent = dataGridView.CurrentRow.Cells["BangEventColumn"].Value.ToString();
                 string tenNhanVien = dataGridView.CurrentRow.Cells["TenNhanVienColumn"].Value.ToString();
 
-                DungChung.configs.SetControlPropertyValue(txtTenNhanVien, "Text", tenNhanVien);
-                DungChung.configs.SetControlPropertyValue(txtVuViec, "Text", dataGridView.CurrentRow.Cells["VuViecColumn"].Value.ToString());
-                DungChung.configs.SetControlPropertyValue(txtDonViCanCanhBao, "Text", dataGridView.CurrentRow.Cells["DonViCanCanhBaoColumn"].Value.ToString());
-                DungChung.configs.SetControlPropertyValue(txtBietDanh, "Text", dataGridView.CurrentRow.Cells["BietDanhColumn"].Value.ToString());
+                AppState.configs.SetControlPropertyValue(txtTenNhanVien, "Text", tenNhanVien);
+                AppState.configs.SetControlPropertyValue(txtVuViec, "Text", dataGridView.CurrentRow.Cells["VuViecColumn"].Value.ToString());
+                AppState.configs.SetControlPropertyValue(txtDonViCanCanhBao, "Text", dataGridView.CurrentRow.Cells["DonViCanCanhBaoColumn"].Value.ToString());
+                AppState.configs.SetControlPropertyValue(txtBietDanh, "Text", dataGridView.CurrentRow.Cells["BietDanhColumn"].Value.ToString());
 
-                DataTable dt = DungChung.configs.Repo.Reports.Event(bangEvent, idEvent);
+                DataTable dt = AppState.configs.Repo.Reports.Event(bangEvent, idEvent);
                 if (dt != null && dt.Rows.Count > 0)
                 {
                     DataRow dtr = dt.Rows[0];
@@ -691,24 +691,24 @@ namespace STM_KhaiThac_AnNinh.Forms.BaoCao
                     string fileAnhGoc = dtr["FileAnhGoc"].ToString();
                     string fileAnhVeHinh = dtr["FileAnhGoc"].ToString() + ".VeHinhKM.jpg";
 
-                    if (! DungChung.configs.localReport)
+                    if (! AppState.configs.localReport)
                     {
             
-                        fileAnhTrungKhop = DungChung.configs.ConvertPathImageToNetworkLink(dtr["FileAnhTrungKhop"].ToString() + "KM.jpg", dtr["IPMayXuLy"].ToString());
-                        fileAnhKM = DungChung.configs.ConvertPathImageToNetworkLink(dtr["FileAnh"].ToString(), dtr["IPMayXuLy"].ToString());
+                        fileAnhTrungKhop = AppState.configs.ConvertPathImageToNetworkLink(dtr["FileAnhTrungKhop"].ToString() + "KM.jpg", dtr["IPMayXuLy"].ToString());
+                        fileAnhKM = AppState.configs.ConvertPathImageToNetworkLink(dtr["FileAnh"].ToString(), dtr["IPMayXuLy"].ToString());
 
-                        fileAnhGoc = DungChung.configs.ConvertPathImageToNetworkLink(dtr["FileAnhGoc"].ToString(), dtr["IPMayXuLy"].ToString());
-                        fileAnhVeHinh = DungChung.configs.ConvertPathImageToNetworkLink(dtr["FileAnhGoc"].ToString() + ".VeHinhKM.jpg", dtr["IPMayXuLy"].ToString());
+                        fileAnhGoc = AppState.configs.ConvertPathImageToNetworkLink(dtr["FileAnhGoc"].ToString(), dtr["IPMayXuLy"].ToString());
+                        fileAnhVeHinh = AppState.configs.ConvertPathImageToNetworkLink(dtr["FileAnhGoc"].ToString() + ".VeHinhKM.jpg", dtr["IPMayXuLy"].ToString());
 
-                            DungChung.configs.LoadAnh(fileAnhTrungKhop, picKhuonMatDK);
-                            DungChung.configs.LoadAnh(fileAnhVeHinh, picAnh);
-                            DungChung.configs.LoadAnh(fileAnhKM, picKhuonMat);
+                            AppState.configs.LoadAnh(fileAnhTrungKhop, picKhuonMatDK);
+                            AppState.configs.LoadAnh(fileAnhVeHinh, picAnh);
+                            AppState.configs.LoadAnh(fileAnhKM, picKhuonMat);
                     }
                     else
                     {
-                        DungChung.configs.LoadAnh(fileAnhTrungKhop, picKhuonMatDK);
-                        DungChung.configs.LoadAnh(fileAnhVeHinh, picAnh);
-                        DungChung.configs.LoadAnh(fileAnhKM, picKhuonMat);
+                        AppState.configs.LoadAnh(fileAnhTrungKhop, picKhuonMatDK);
+                        AppState.configs.LoadAnh(fileAnhVeHinh, picAnh);
+                        AppState.configs.LoadAnh(fileAnhKM, picKhuonMat);
                     }
                   
 
@@ -772,7 +772,7 @@ namespace STM_KhaiThac_AnNinh.Forms.BaoCao
 
                 if (picAnh.Image != null)
                 {
-                    DungChung.configs.SaveImage((Bitmap)picAnh.Image, Application.StartupPath + "/XemAnh/XemAnh.jpg");
+                    AppState.configs.SaveImage((Bitmap)picAnh.Image, Application.StartupPath + "/XemAnh/XemAnh.jpg");
                 }
             }
             catch (Exception ex)
@@ -884,7 +884,7 @@ namespace STM_KhaiThac_AnNinh.Forms.BaoCao
         {
             try
             {
-                if (DungChung.configs.currentUser.Has("event_report.delete"))
+                if (AppState.configs.currentUser.Has("event_report.delete"))
                 {
                     frmQuestion frm = new frmQuestion();
                     frm.Message = StaticPool.language != "en-US" ? "Bạn có chắc muốn xóa thông tin này ?" : "Are you sure you want to delete this information?";
@@ -895,7 +895,7 @@ namespace STM_KhaiThac_AnNinh.Forms.BaoCao
                             Int64 idFaceEvent = Convert.ToInt64(row.Cells["IDEventColumn"].Value.ToString());
                             string bangEvent = dataGridView.CurrentRow.Cells["BangEventColumn"].Value.ToString();
                             var sets = new Dictionary<string, object> { { "isXoaTam", true } };
-                            if (DungChung.configs.Try(() => DungChung.configs.Repo.Reports.UpdateEvent(bangEvent, idFaceEvent, sets)))
+                            if (AppState.configs.Try(() => AppState.configs.Repo.Reports.UpdateEvent(bangEvent, idFaceEvent, sets)))
                             {
                                 dataGridView.Rows.RemoveAt(row.Index);
                             }
@@ -921,7 +921,7 @@ namespace STM_KhaiThac_AnNinh.Forms.BaoCao
         {
             try
             {
-                if (DungChung.configs.currentUser.Has("event_report.update"))
+                if (AppState.configs.currentUser.Has("event_report.update"))
                 {
                     frmXacNhanXuLyCanhBao frm = new frmXacNhanXuLyCanhBao();
                     if (frm.ShowDialog() == DialogResult.OK)
@@ -932,10 +932,10 @@ namespace STM_KhaiThac_AnNinh.Forms.BaoCao
                             string bangEvent = row.Cells["BangEventColumn"].Value.ToString();
                             if (frm.LyDo == (StaticPool.language != "en-US" ? "Bỏ qua" : "Ignored"))
                             {
-                                var sets = new Dictionary<string, object> { { "TrangThaiKiemDuyet", 2 }, { "NguoiKiemDuyet", DungChung.configs.currentUser.Name } };
-                                if (DungChung.configs.Try(() => DungChung.configs.Repo.Reports.UpdateEvent(bangEvent, idFaceEvent, sets)))
+                                var sets = new Dictionary<string, object> { { "TrangThaiKiemDuyet", 2 }, { "NguoiKiemDuyet", AppState.configs.currentUser.Name } };
+                                if (AppState.configs.Try(() => AppState.configs.Repo.Reports.UpdateEvent(bangEvent, idFaceEvent, sets)))
                                 {
-                                    row.Cells["NguoiXuLyColumn"].Value = DungChung.configs.currentUser.Name;
+                                    row.Cells["NguoiXuLyColumn"].Value = AppState.configs.currentUser.Name;
                                     row.Cells["TrangThaiColumn"].Value = StaticPool.language != "en-US" ? "Bỏ qua" : "Ignored";
                                     row.Cells["GhiChuXuLyColumn"].Value = "";
 
@@ -943,10 +943,10 @@ namespace STM_KhaiThac_AnNinh.Forms.BaoCao
                             }
                             else
                             {
-                                var sets = new Dictionary<string, object> { { "TrangThaiKiemDuyet", 1 }, { "NguoiKiemDuyet", DungChung.configs.currentUser.Name }, { "GhiChuKiemDuyet", frm.LyDo } };
-                                if (DungChung.configs.Try(() => DungChung.configs.Repo.Reports.UpdateEvent(bangEvent, idFaceEvent, sets)))
+                                var sets = new Dictionary<string, object> { { "TrangThaiKiemDuyet", 1 }, { "NguoiKiemDuyet", AppState.configs.currentUser.Name }, { "GhiChuKiemDuyet", frm.LyDo } };
+                                if (AppState.configs.Try(() => AppState.configs.Repo.Reports.UpdateEvent(bangEvent, idFaceEvent, sets)))
                                 {
-                                    row.Cells["NguoiXuLyColumn"].Value = DungChung.configs.currentUser.Name;
+                                    row.Cells["NguoiXuLyColumn"].Value = AppState.configs.currentUser.Name;
                                     row.Cells["TrangThaiColumn"].Value = StaticPool.language != "en-US" ? "Đã xử lý" : "Processed";
                                     row.Cells["GhiChuXuLyColumn"].Value = frm.LyDo;
                                 }
@@ -971,7 +971,7 @@ namespace STM_KhaiThac_AnNinh.Forms.BaoCao
         {
             try
             {
-                if (DungChung.configs.currentUser.Has("event_report.update"))
+                if (AppState.configs.currentUser.Has("event_report.update"))
                 {
                     frmQuestion frm = new frmQuestion();
                     frm.Message = StaticPool.language != "en-US" ? "Bạn có chắc muốn xác nhận BỎ QUA thông tin này ?" : "Are you sure you want to confirm SKIP this information?";
@@ -981,10 +981,10 @@ namespace STM_KhaiThac_AnNinh.Forms.BaoCao
                         {
                             Int64 idFaceEvent = Convert.ToInt64(row.Cells["IDEventColumn"].Value.ToString());
                             string bangEvent = row.Cells["BangEventColumn"].Value.ToString();
-                            var sets = new Dictionary<string, object> { { "TrangThaiKiemDuyet", 2 }, { "NguoiKiemDuyet", DungChung.configs.currentUser.Name } };
-                            if (DungChung.configs.Try(() => DungChung.configs.Repo.Reports.UpdateEvent(bangEvent, idFaceEvent, sets)))
+                            var sets = new Dictionary<string, object> { { "TrangThaiKiemDuyet", 2 }, { "NguoiKiemDuyet", AppState.configs.currentUser.Name } };
+                            if (AppState.configs.Try(() => AppState.configs.Repo.Reports.UpdateEvent(bangEvent, idFaceEvent, sets)))
                             {
-                                row.Cells["NguoiXuLyColumn"].Value = DungChung.configs.currentUser.Name;
+                                row.Cells["NguoiXuLyColumn"].Value = AppState.configs.currentUser.Name;
                                 row.Cells["TrangThaiColumn"].Value = StaticPool.language != "en-US" ? "Bỏ qua" : "Ignored";
                                 row.Cells["GhiChuXuLyColumn"].Value = "";
 
@@ -1035,7 +1035,7 @@ namespace STM_KhaiThac_AnNinh.Forms.BaoCao
         {
             try
             {
-                if (DungChung.configs.currentUser.Has("employee.create"))
+                if (AppState.configs.currentUser.Has("employee.create"))
                 {
                     //110900_376_Cam2_View100ID_94_94_1BBAI.jpg
                     //110900_376_Cam2_View100ID_94_94_1BBAI.jpg.VeHinhBS.jpg
@@ -1045,9 +1045,9 @@ namespace STM_KhaiThac_AnNinh.Forms.BaoCao
                     string imageFile = currentFileAnhKM;
                     string fileDacDiem = currentFileAnhKM.Replace("KM.jpg", "DacDiemAI");
 
-                    DateTime now = DungChung.configs.GetDateTimeFromServer();
+                    DateTime now = AppState.configs.GetDateTimeFromServer();
                     string pathFileAnh = "";
-                    pathFileAnh = DungChung.configs.CreateImageFolder_DKXeThang() + "\\" + "NV_" + now.ToString("HH_mm_ss_tttt") + "_KhuonMat.jpg";
+                    pathFileAnh = AppState.configs.CreateImageFolder_DKXeThang() + "\\" + "NV_" + now.ToString("HH_mm_ss_tttt") + "_KhuonMat.jpg";
 
                     if (File.Exists(fileDacDiem))
                     {
@@ -1060,13 +1060,13 @@ namespace STM_KhaiThac_AnNinh.Forms.BaoCao
 
                         if (frm.ShowDialog() == DialogResult.OK)
                         {
-                            if (DungChung.configs.AddNhanVien(frm.ThongTinNhanVien))
+                            if (AppState.configs.AddNhanVien(frm.ThongTinNhanVien))
                             {
-                                DungChung.configs.LoadNhanviens();
+                                AppState.configs.LoadNhanviens();
 
-                                    DungChung.configs.UpdateCapNhapThongTin();
+                                    AppState.configs.UpdateCapNhapThongTin();
                                     //gui lenh cap nhat du lieu sang FaceVerifyBienBac
-                                    DungChung.configs.isGuiLenhCapNhatThongTin = true;
+                                    AppState.configs.isGuiLenhCapNhatThongTin = true;
                             }
                         }
                     }
@@ -1095,7 +1095,7 @@ namespace STM_KhaiThac_AnNinh.Forms.BaoCao
         {
             try
             {
-                if (DungChung.configs.currentUser.Has("employee.update"))
+                if (AppState.configs.currentUser.Has("employee.update"))
                 {
                     //110900_376_Cam2_View100ID_94_94_1BBAI.jpg
                     //110900_376_Cam2_View100ID_94_94_1BBAI.jpg.VeHinhBS.jpg
@@ -1105,9 +1105,9 @@ namespace STM_KhaiThac_AnNinh.Forms.BaoCao
                     string imageFile = currentFileAnhKM;
                     string fileDacDiem = currentFileAnhKM.Replace("KM.jpg", "DacDiemAI");
 
-                    DateTime now = DungChung.configs.GetDateTimeFromServer();
+                    DateTime now = AppState.configs.GetDateTimeFromServer();
                     string pathFileAnh = "";
-                    pathFileAnh = DungChung.configs.CreateImageFolder_DKXeThang() + "\\" + "NV_" + now.ToString("HH_mm_ss_tttt") + "_KhuonMat.jpg";
+                    pathFileAnh = AppState.configs.CreateImageFolder_DKXeThang() + "\\" + "NV_" + now.ToString("HH_mm_ss_tttt") + "_KhuonMat.jpg";
                     
                     if (File.Exists(fileDacDiem))
                     {
@@ -1160,13 +1160,13 @@ namespace STM_KhaiThac_AnNinh.Forms.BaoCao
         {
             try
             {
-                if (DungChung.configs.currentUser.Has("employee.create"))
+                if (AppState.configs.currentUser.Has("employee.create"))
                 {
                     if (dataGridView.SelectedRows.Count == 1)
                     {
                         Int64 idEvent = Convert.ToInt64(dataGridView.CurrentRow.Cells["IDEventColumn"].Value.ToString());
                         string tenBang = dataGridView.CurrentRow.Cells["BangEventColumn"].Value.ToString();
-                        DataTable dt = DungChung.configs.Repo.Reports.Event(tenBang, idEvent, new[] { "KiemDuyetKM", "GhiChuKiemDuyet" });
+                        DataTable dt = AppState.configs.Repo.Reports.Event(tenBang, idEvent, new[] { "KiemDuyetKM", "GhiChuKiemDuyet" });
                         if (dt != null && dt.Rows.Count > 0)
                         {
                             DataRow dtr = dt.Rows[0];
@@ -1178,7 +1178,7 @@ namespace STM_KhaiThac_AnNinh.Forms.BaoCao
                             if (frm.ShowDialog() == DialogResult.OK)
                             {
                                 var sets = new Dictionary<string, object> { { "KiemDuyetKM", frm.KiemDuyetKM }, { "GhiChuKiemDuyet", frm.LyDoKiemDuyet } };
-                                if (!DungChung.configs.Try(() => DungChung.configs.Repo.Reports.UpdateEvent(tenBang, idEvent, sets)))
+                                if (!AppState.configs.Try(() => AppState.configs.Repo.Reports.UpdateEvent(tenBang, idEvent, sets)))
                                 {
                                     frmMessage frmM = new frmMessage();
                                     frmM.Message = StaticPool.language != "en-US" ? "Lỗi lưu dữ liệu SQL" : "Error saving data";
@@ -1202,7 +1202,7 @@ namespace STM_KhaiThac_AnNinh.Forms.BaoCao
                                     string tenBang = row.Cells["BangEventColumn"].Value.ToString();
 
                                     var sets = new Dictionary<string, object> { { "KiemDuyetKM", frm.KiemDuyetKM }, { "GhiChuKiemDuyet", frm.LyDoKiemDuyet } };
-                                    if (!DungChung.configs.Try(() => DungChung.configs.Repo.Reports.UpdateEvent(tenBang, idEvent, sets)))
+                                    if (!AppState.configs.Try(() => AppState.configs.Repo.Reports.UpdateEvent(tenBang, idEvent, sets)))
                                     {
                                         frmMessage frmM = new frmMessage();
                                         frmM.Message = StaticPool.language != "en-US" ? "Lỗi lưu dữ liệu SQL" : "Error saving data";
@@ -1300,7 +1300,7 @@ namespace STM_KhaiThac_AnNinh.Forms.BaoCao
                         if (currentPicAnh != null)
                         {
                             string copyAdrress = saveFileDialog1.FileName;
-                            DungChung.configs.SaveImage(currentPicAnh, copyAdrress);
+                            AppState.configs.SaveImage(currentPicAnh, copyAdrress);
                         }
                     }
                 }
@@ -1323,11 +1323,11 @@ namespace STM_KhaiThac_AnNinh.Forms.BaoCao
                         if (saveFileDialog1.ShowDialog() == DialogResult.OK)
                         {
 
-                            Bitmap currentPicAnh = DungChung.configs.DownloadImage(currentFileAnhGoc, "", "");
+                            Bitmap currentPicAnh = AppState.configs.DownloadImage(currentFileAnhGoc, "", "");
                             if (currentPicAnh != null)
                             {
                                 string copyAdrress = saveFileDialog1.FileName;
-                                DungChung.configs.SaveImage(currentPicAnh, copyAdrress);
+                                AppState.configs.SaveImage(currentPicAnh, copyAdrress);
                             }
                         }
                     }
@@ -1427,7 +1427,7 @@ namespace STM_KhaiThac_AnNinh.Forms.BaoCao
 
                             try
                             {    
-                                DataTable table = DungChung.configs.Repo.Reports.Event(bangEvent, idEvent);
+                                DataTable table = AppState.configs.Repo.Reports.Event(bangEvent, idEvent);
 
                                 if (table != null)
                                 {
@@ -1439,36 +1439,36 @@ namespace STM_KhaiThac_AnNinh.Forms.BaoCao
                                             DataRow dtr = table.Rows[0];
                                             string ipMayXuLy = dtr["IPMayXuLy"].ToString();
                                             string fileAnhTrungKhop = dtr["FileAnhTrungKhop"].ToString() + "KM.jpg";
-                                            if (DungChung.configs.localReport)
+                                            if (AppState.configs.localReport)
                                             {
                                                 doiTuongChonTracking.fileAnhTrungKhop = fileAnhTrungKhop;
 
                                             }
                                             else
                                             {
-                                                doiTuongChonTracking.fileAnhTrungKhop = DungChung.configs.layLinkAnh(fileAnhTrungKhop, ipMayXuLy);
+                                                doiTuongChonTracking.fileAnhTrungKhop = AppState.configs.layLinkAnh(fileAnhTrungKhop, ipMayXuLy);
 
                                             }
 
                                             string fileAnhGoc = dtr["FileAnhGoc"].ToString();
-                                            if (DungChung.configs.localReport)
+                                            if (AppState.configs.localReport)
                                             {
                                                 doiTuongChonTracking.fileAnhGoc = fileAnhGoc;
                                             }
                                             else
                                             {
-                                                doiTuongChonTracking.fileAnhGoc = DungChung.configs.layLinkAnh(fileAnhGoc, ipMayXuLy);
+                                                doiTuongChonTracking.fileAnhGoc = AppState.configs.layLinkAnh(fileAnhGoc, ipMayXuLy);
 
                                             }
                                             string fileAnh = dtr["FileAnh"].ToString();
-                                            if (DungChung.configs.localReport)
+                                            if (AppState.configs.localReport)
                                             {
                                                 doiTuongChonTracking.fileAnhKM = fileAnh + "KM.jpg";
 
                                             }
                                             else
                                             {
-                                                doiTuongChonTracking.fileAnhKM = DungChung.configs.layLinkAnh(fileAnh + "KM.jpg", ipMayXuLy);
+                                                doiTuongChonTracking.fileAnhKM = AppState.configs.layLinkAnh(fileAnh + "KM.jpg", ipMayXuLy);
 
                                             }
 
@@ -1591,14 +1591,14 @@ namespace STM_KhaiThac_AnNinh.Forms.BaoCao
         {
             try
             {
-                DataTable dt = DungChung.configs.Repo.RecordingFiles.GetLatestBefore(MaSoDiemGS_current, EventDateTime_current);
+                DataTable dt = AppState.configs.Repo.RecordingFiles.GetLatestBefore(MaSoDiemGS_current, EventDateTime_current);
                 if (dt != null && dt.Rows.Count > 0)
                 {
                     DataRow dtr = dt.Rows[0];
                     string fileGhiHinh = dtr["Location"].ToString();
                     DateTime CreationTime = Convert.ToDateTime(dtr["CreationTime"].ToString());
                     double deltatime = (EventDateTime_current - CreationTime).TotalSeconds;
-                    DungChung.configs.MoVideoTuView100(deltatime, fileGhiHinh);
+                    AppState.configs.MoVideoTuView100(deltatime, fileGhiHinh);
                 }
             }
             catch (Exception ex)
