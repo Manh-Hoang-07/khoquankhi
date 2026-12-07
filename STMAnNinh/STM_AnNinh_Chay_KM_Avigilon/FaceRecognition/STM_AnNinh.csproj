@@ -505,6 +505,24 @@
     <Compile Include="FormGiaoDien\MainForm.Designer.cs">
       <DependentUpon>MainForm.cs</DependentUpon>
     </Compile>
+    <Compile Include="FormGiaoDien\MainForm.StartStop.cs">
+      <DependentUpon>MainForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="FormGiaoDien\MainForm.HienThiCanhBao.cs">
+      <DependentUpon>MainForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="FormGiaoDien\MainForm.Mqtt.cs">
+      <DependentUpon>MainForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="FormGiaoDien\MainForm.IODevice.cs">
+      <DependentUpon>MainForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="FormGiaoDien\MainForm.Menu.cs">
+      <DependentUpon>MainForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="FormGiaoDien\MainForm.Workers.cs">
+      <DependentUpon>MainForm.cs</DependentUpon>
+    </Compile>
     <Compile Include="FormHeThong\PermissionMatrix.cs">
       <SubType>Component</SubType>
     </Compile>
@@ -628,6 +646,19 @@
     <Compile Include="ObjectClass\NhanVien.cs" />
     <Compile Include="ObjectClass\NhanVienCollection.cs" />
     <Compile Include="Configuration.cs" />
+    <Compile Include="Config\Configuration.CameraConfig.cs" />
+    <Compile Include="Config\Configuration.Crypto.cs" />
+    <Compile Include="Config\Configuration.Database.cs" />
+    <Compile Include="Config\Configuration.DoiTuong.cs" />
+    <Compile Include="Config\Configuration.ElasticSearch.cs" />
+    <Compile Include="Config\Configuration.KiemTraBienSo.cs" />
+    <Compile Include="Config\Configuration.LuuTru.cs" />
+    <Compile Include="Config\Configuration.Media.cs" />
+    <Compile Include="Config\Configuration.Motion.cs" />
+    <Compile Include="Config\Configuration.Options.cs" />
+    <Compile Include="Config\Configuration.Rbac.cs" />
+    <Compile Include="Config\Configuration.Settings.cs" />
+    <Compile Include="Config\Configuration.Ui.cs" />
     <Compile Include="Notify\NotifyChannels.cs" />
     <Compile Include="Notify\NotifyService.cs" />
     <EmbeddedResource Include="..\Database\09_thong_bao.sql">
@@ -648,6 +679,14 @@
     <Compile Include="Pg\Crud\EntityMap.cs" />
     <Compile Include="Pg\Crud\EntityRepository.cs" />
     <Compile Include="Enums.cs" />
+    <Compile Include="ObjectClass\AI\YeuCauAI.cs" />
+    <Compile Include="ObjectClass\AI\TraLoiAI.cs" />
+    <Compile Include="ObjectClass\KetQuaNhanDang.cs" />
+    <Compile Include="ObjectClass\BienSoLuuES.cs" />
+    <Compile Include="ObjectClass\MqttObject.cs" />
+    <Compile Include="ObjectClass\HieuUngAI.cs" />
+    <Compile Include="ObjectClass\FileXuLy.cs" />
+    <Compile Include="ObjectClass\JsonCauHinh.cs" />
     <Compile Include="FormThietLapCauHinh\frmImageSetting.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -738,6 +777,27 @@
       <SubType>UserControl</SubType>
     </Compile>
     <Compile Include="ObjectControl\ucCamera.Designer.cs">
+      <DependentUpon>ucCamera.cs</DependentUpon>
+    </Compile>
+    <Compile Include="ObjectControl\ucCamera.BienSo.cs">
+      <DependentUpon>ucCamera.cs</DependentUpon>
+    </Compile>
+    <Compile Include="ObjectControl\ucCamera.KhuonMat.cs">
+      <DependentUpon>ucCamera.cs</DependentUpon>
+    </Compile>
+    <Compile Include="ObjectControl\ucCamera.AINguoi.cs">
+      <DependentUpon>ucCamera.cs</DependentUpon>
+    </Compile>
+    <Compile Include="ObjectControl\ucCamera.DamDong.cs">
+      <DependentUpon>ucCamera.cs</DependentUpon>
+    </Compile>
+    <Compile Include="ObjectControl\ucCamera.VungCam.cs">
+      <DependentUpon>ucCamera.cs</DependentUpon>
+    </Compile>
+    <Compile Include="ObjectControl\ucCamera.KhoiChay.cs">
+      <DependentUpon>ucCamera.cs</DependentUpon>
+    </Compile>
+    <Compile Include="ObjectControl\ucCamera.Nga.cs">
       <DependentUpon>ucCamera.cs</DependentUpon>
     </Compile>
     <Compile Include="ViewPro.cs" />
