@@ -130,7 +130,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Records
         {
             if (openFileDialog.ShowDialog() == System.Windows.Forms.DialogResult.OK)
             {
-                picAnhBanDo.Image = Image.FromFile(openFileDialog.FileName);
+                picAnhBanDo.Image = ImageHelper.LoadNoLock(openFileDialog.FileName);   // không Dispose ảnh cũ: có thể là ảnh dùng chung của điểm giám sát
             }
         }
 

@@ -117,8 +117,8 @@ namespace STM_KhaiThac_AnNinh.Forms.Employees
                         if (File.Exists(file))
                         {
 
-                            Bitmap bmp = new Bitmap(Image.FromFile(file));
-                            picFileAnh.Image = new Bitmap(bmp);
+                            Bitmap bmp = ImageHelper.LoadNoLock(file);
+                            ImageHelper.SetImage(picFileAnh, new Bitmap(bmp));
                                
                        
                             string fileAnh = "";
@@ -175,7 +175,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Employees
                                         await taiAnhVaLuu_dacdiem;
 
                                         {
-                                            Bitmap bmpCrop1 = (Bitmap)Image.FromFile(fileanhxuly + "KM.jpg");
+                                            Bitmap bmpCrop1 = ImageHelper.LoadNoLock(fileanhxuly + "KM.jpg");
                                             listFileVectors.Add(fileanhxuly + "DacDiemAI");
                                             listFileAnh.Add(fileanhxuly);
                                             listAnhDoiTuongCrops.Add(bmpCrop1);

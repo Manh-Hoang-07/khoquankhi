@@ -131,7 +131,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Records
 
         private Bitmap VeHinhChuNhatLenAnh(string pathFile)
         {
-            Bitmap image = new Bitmap(Image.FromFile(pathFile));
+            Bitmap image = ImageHelper.LoadNoLock(pathFile);
 
             Pen penRed = new Pen(Color.Red, 4);
 

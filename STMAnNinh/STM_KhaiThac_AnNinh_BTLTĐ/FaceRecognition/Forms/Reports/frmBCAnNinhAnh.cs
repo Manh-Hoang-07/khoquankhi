@@ -69,6 +69,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports
 
             dataGridView1.RowsDefaultCellStyle.WrapMode = DataGridViewTriState.True;
             dataGridView1.AutoSizeRowsMode = DataGridViewAutoSizeRowsMode.AllCellsExceptHeaders;
+            dataGridView1.EnableDoubleBuffer();   // bớt nháy khi cuộn và nạp trang
 
             cbxLoaiBaoCao.SelectedIndex = 0;
             GiaoDienBaoCaoAnhThumbnailTheoOemInfor();
@@ -86,7 +87,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports
         private void cbxLoaiBaoCao_SelectedIndexChanged(object sender, EventArgs e)
         {
 
-            flpDoiChieu.Controls.Clear();
+            flpDoiChieu.Controls.ClearAndDispose();
             dataGridView1.Rows.Clear();
             cbxCamera.Items.Clear();
             cbxCamera.Items.Add(StaticPool.language != "en-US" ? "Tất cả" : "All");
@@ -164,7 +165,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports
                 xacNhanXoa = false;
 
                 dsTongHopCBAnNinh.Clear();
-                flpDoiChieu.Controls.Clear();
+                flpDoiChieu.Controls.ClearAndDispose();
 
                 if (timkiemWorker.IsBusy)
                     timkiemWorker.CancelAsync();
@@ -604,7 +605,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports
         {
             try
             {
-                flpDoiChieu.Controls.Clear();
+                flpDoiChieu.Controls.ClearAndDispose();
                 flpDoiChieu.WrapContents = true;
                 flpDoiChieu.AutoScroll = true;
                 //Rebinding the Datagridview with data

@@ -35,6 +35,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports
 
             dataGridView.RowsDefaultCellStyle.WrapMode = DataGridViewTriState.True;
             dataGridView.AutoSizeRowsMode = DataGridViewAutoSizeRowsMode.AllCellsExceptHeaders;
+            dataGridView.EnableDoubleBuffer();   // bớt nháy khi cuộn và nạp trang
 
             cbxBaoCao.SelectedIndex = 0;
             panelThangNam.Location = new Point(26, 61);
@@ -120,6 +121,12 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports
         }
 
         private void baoCaoLog(DataGridView dataGridView, DataTable dt)
+        {
+            // đổ dữ liệu một lượt: tạm tắt tự co dòng/cột trong lúc thêm dòng
+            dataGridView.BulkUpdate(() => baoCaoLogCore(dataGridView, dt));
+        }
+
+        private void baoCaoLogCore(DataGridView dataGridView, DataTable dt)
         {
             try
             {

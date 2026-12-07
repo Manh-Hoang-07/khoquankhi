@@ -403,7 +403,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports
 
                                     if (flpKMCanhBao.Controls.Count >= 20)
                                     {
-                                        flpKMCanhBao.Controls.RemoveAt(flpKMCanhBao.Controls.Count - 1);
+                                        flpKMCanhBao.Controls.RemoveAtAndDispose(flpKMCanhBao.Controls.Count - 1);
                                     }
 
                                     if (AppState.configs.thoiGianHienCanhBaoPopup > 0) /*Phát âm thanh cảnh báo*/
@@ -432,7 +432,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports
                                     flpKhuonMat.SafeInvoke(d => d.Controls.SetChildIndex(faceInfo, 0));
                                     if (flpKhuonMat.Controls.Count >= AppState.configs.soKhuonMatPhanTrang)
                                     {
-                                        flpKhuonMat.Controls.RemoveAt(flpKhuonMat.Controls.Count - 1);
+                                        flpKhuonMat.Controls.RemoveAtAndDispose(flpKhuonMat.Controls.Count - 1);
                                     }
                                 }
                             }
@@ -516,7 +516,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports
                                 flpBSCanhBao.SafeInvoke(d => d.Controls.SetChildIndex(ucBienSo, 0));
                                 if (flpBSCanhBao.Controls.Count >= 20)
                                 {
-                                    flpBSCanhBao.Controls.RemoveAt(flpBSCanhBao.Controls.Count - 1);
+                                    flpBSCanhBao.Controls.RemoveAtAndDispose(flpBSCanhBao.Controls.Count - 1);
                                 }
 
                                 if (AppState.configs.thoiGianHienCanhBaoPopup > 0) /*Phát âm thanh cảnh báo*/
@@ -536,7 +536,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports
 
                                 if (flpBienSo.Controls.Count >= AppState.configs.soKhuonMatPhanTrang)
                                 {
-                                    flpBienSo.Controls.RemoveAt(flpBienSo.Controls.Count - 1);
+                                    flpBienSo.Controls.RemoveAtAndDispose(flpBienSo.Controls.Count - 1);
                                 }
                             }
 
@@ -581,7 +581,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports
                             flpANCanhBao.SafeInvoke(d => d.Controls.SetChildIndex(ucAnNinh, 0));
                             if (flpANCanhBao.Controls.Count >= AppState.configs.soKhuonMatPhanTrang)
                             {
-                                flpANCanhBao.Controls.RemoveAt(flpANCanhBao.Controls.Count - 1);
+                                flpANCanhBao.Controls.RemoveAtAndDispose(flpANCanhBao.Controls.Count - 1);
                             }
 
                             if (AppState.configs.thoiGianHienCanhBaoPopup > 0) /*Phát âm thanh cảnh báo*/
@@ -615,14 +615,9 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports
                 BackgroundWorker worker = sender as BackgroundWorker;
                 if (!worker.CancellationPending)
                 {
-                    this.Invoke((MethodInvoker)delegate
-                    {
-                        while (AppState.configs.listImage.Count > 0)
-                        {
-                            string data = (string)AppState.configs.listImage.Dequeue();
-                            Image img = Base64ToImage(data);
-                        }
-                    });
+                    // form này không hiển thị khung hình camera: chỉ bỏ dữ liệu cho hàng đợi khỏi đầy,
+                    // không giải mã (trước đây giải mã trên luồng giao diện rồi bỏ, không Dispose)
+                    AppState.configs.listImage.Clear();
                 }
             }
             catch (Exception ex)
@@ -637,9 +632,9 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports
             byte[] imageBytes = Convert.FromBase64String(base64String);
             // Convert byte[] to Image
             using (var ms = new MemoryStream(imageBytes, 0, imageBytes.Length))
+            using (Image image = Image.FromStream(ms, true))
             {
-                Image image = Image.FromStream(ms, true);
-                return image;
+                return new Bitmap(image);
             }
         }
         private void timer1_Tick(object sender, EventArgs e)
@@ -669,7 +664,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports
                                     {
                                         if (((panelKhuonMat2Anh)control).ObjectKM.IdEvent == AppState.configs.thongTinObjectKhongHienThi.idEvent)
                                         {
-                                            flpKMCanhBao.Controls.Remove(control);
+                                            flpKMCanhBao.Controls.RemoveAndDispose(control);
                                             break;
                                         }
                                     }
@@ -683,7 +678,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports
                                     {
                                         if (((panelKhuonMat1Anh)control).ObjectKM.IdEvent == AppState.configs.thongTinObjectKhongHienThi.idEvent)
                                         {
-                                            flpKhuonMat.Controls.Remove(control);
+                                            flpKhuonMat.Controls.RemoveAndDispose(control);
                                             break;
                                         }
                                     }
@@ -699,7 +694,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports
                                     {
                                         if (((panelBienSo)control).ObjectBS.idElasticBienSo == AppState.configs.thongTinObjectKhongHienThi.idElasticBienSo)
                                         {
-                                            flpBSCanhBao.Controls.Remove(control);
+                                            flpBSCanhBao.Controls.RemoveAndDispose(control);
                                             break;
                                         }
                                     }
@@ -713,7 +708,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports
                                     {
                                         if (((panelBienSo)control).ObjectBS.idElasticBienSo == AppState.configs.thongTinObjectKhongHienThi.idElasticBienSo)
                                         {
-                                            flpBienSo.Controls.Remove(control);
+                                            flpBienSo.Controls.RemoveAndDispose(control);
                                             break;
                                         }
                                     }
@@ -728,7 +723,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports
                                 {
                                     if ((((FaceInfoPanel_AnNinh)control).IDEvent == AppState.configs.thongTinObjectKhongHienThi.idEvent) && (((FaceInfoPanel_AnNinh)control).tblTenBang == AppState.configs.thongTinObjectKhongHienThi.bangEvent))
                                     {
-                                        flpANCanhBao.Controls.Remove(control);
+                                        flpANCanhBao.Controls.RemoveAndDispose(control);
                                         break;
                                     }
                                 }

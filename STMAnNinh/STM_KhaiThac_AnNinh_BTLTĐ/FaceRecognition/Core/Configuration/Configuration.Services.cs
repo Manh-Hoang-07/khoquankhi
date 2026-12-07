@@ -276,17 +276,18 @@ namespace STM_KhaiThac_AnNinh.Core
             AppState.configs.mqtt_Subscriber.Stop();
         }
 
-        public Queue listBienSosBCCapNhat = new Queue();
-        public Queue listKhuonMatsBCCapNhat = new Queue();
-        public Queue listAnNinhsBCCapNhat = new Queue();
-        public Queue listImage = new Queue();
+        // luồng MQTT ghi, luồng giao diện đọc → hàng đợi an toàn đa luồng, có giới hạn
+        public BoundedQueue listBienSosBCCapNhat = new BoundedQueue(500);
+        public BoundedQueue listKhuonMatsBCCapNhat = new BoundedQueue(500);
+        public BoundedQueue listAnNinhsBCCapNhat = new BoundedQueue(500);
+        public BoundedQueue listImage = new BoundedQueue(2);   // chỉ cần khung hình mới nhất
 
         public bool isKhuonMatBCCapNhat = true;
         public bool isBienSoBCCapNhat = true;
         public bool isAnNinhBCCapNhat = true;
-        public Queue listBienSosBCCapNhatBanDoSo = new Queue();
-        public Queue listKhuonMatsBCCapNhatBanDoSo = new Queue();
-        public Queue listAnNinhsBCCapNhatBanDoSo = new Queue();
+        public BoundedQueue listBienSosBCCapNhatBanDoSo = new BoundedQueue(500);
+        public BoundedQueue listKhuonMatsBCCapNhatBanDoSo = new BoundedQueue(500);
+        public BoundedQueue listAnNinhsBCCapNhatBanDoSo = new BoundedQueue(500);
         public bool isKhuonMatBCCapNhatBanDoSo = true;
         public bool isBienSoBCCapNhatBanDoSo = true;
         public bool isAnNinhBCCapNhatBanDoSo = true;

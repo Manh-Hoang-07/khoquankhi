@@ -217,8 +217,6 @@ namespace STM_KhaiThac_AnNinh.Core
                         imgNew.Dispose();
                     }
                 }
-
-                GC.Collect();
                 return bmpCrop;
             }
             catch (Exception ex)
@@ -485,7 +483,7 @@ namespace STM_KhaiThac_AnNinh.Core
                 Bitmap bmp = null;
                 if (path != "")
                 {
-                    bmp = (Bitmap)Image.FromFile(path);
+                    bmp = ImageHelper.LoadNoLock(path);
 
                     ////path = "D:\DuLieuAnhKM\2022_Thang_07\13_07_2022\Cam5\214441_889_Cam5BBAI.jpg0.jpg";
                     ////path = "D:\DuLieuAnh\2022_Thang_07\13_07_2022\Cam5\214441_889_Cam5BBAI.jpg0.jpg";
@@ -759,10 +757,6 @@ namespace STM_KhaiThac_AnNinh.Core
             catch (Exception ex)
             {
                 logger.Error(ex.ToString());
-            }
-            finally
-            {
-                GC.Collect();
             }
         }
 

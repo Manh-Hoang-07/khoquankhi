@@ -261,7 +261,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Setup
         {
             if (openFileDialog.ShowDialog() == System.Windows.Forms.DialogResult.OK)
             {
-                picCompanyLogo.Image = Image.FromFile(openFileDialog.FileName);
+                picCompanyLogo.Image = ImageHelper.LoadNoLock(openFileDialog.FileName);   // không Dispose ảnh cũ: có thể là logo dùng chung trong cấu hình
             }
         }
         #endregion

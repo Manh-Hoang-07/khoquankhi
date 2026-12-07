@@ -143,7 +143,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports
                     listKQSoSanhs.Clear();
 
                     dataGridView.Rows.Clear();
-                    flpDoiChieu.Controls.Clear();
+                    flpDoiChieu.Controls.ClearAndDispose();
                     flpDoiChieu.WrapContents = true;
                     flpDoiChieu.AutoScroll = true;
 
@@ -325,7 +325,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports
             progressBar.Visible = false;
             picLoading2.Visible = false;
 
-            flpDoiChieu.Controls.Clear();
+            flpDoiChieu.Controls.ClearAndDispose();
             dataGridView.Rows.Clear();
 
             int numRows = listKQSoSanhs.Count;
@@ -439,7 +439,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports
                 pagesCount = Convert.ToInt32(Math.Ceiling(numRows * 1.0 / pageRows));
 
                 dataGridView.Rows.Clear();
-                flpDoiChieu.Controls.Clear();
+                flpDoiChieu.Controls.ClearAndDispose();
                 currentPage = 1;
                 refreshPagination();
                 rebindGridForPageChange();
@@ -460,7 +460,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports
                 pagesCount = Convert.ToInt32(Math.Ceiling(numRows * 1.0 / pageRows));
 
                 dataGridView.Rows.Clear();
-                flpDoiChieu.Controls.Clear();
+                flpDoiChieu.Controls.ClearAndDispose();
                 currentPage = 1;
                 refreshPagination();
                 rebindGridForPageChange();
@@ -590,14 +590,14 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports
             AppState.configs.id_FaceInfo_DK_BaoCao = -100;
             AppState.configs.faceImage_tuFileAnh = null;
             AppState.configs.faceID_tuFileAnh = "...";
-            flpDangKy.Controls.Clear();
+            flpDangKy.Controls.ClearAndDispose();
 
             try
             {
                 if (File.Exists(currentFilePath))
                 {
-                    Bitmap bmp = new Bitmap(Image.FromFile(currentFilePath));
-                    picFileAnh.Image = new Bitmap(bmp);
+                    Bitmap bmp = ImageHelper.LoadNoLock(currentFilePath);
+                    ImageHelper.SetImage(picFileAnh, new Bitmap(bmp));
 
                     #region truyền file ra AIBienBac để crop khuôn mặt
 
@@ -775,7 +775,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports
             AppState.configs.id_FaceInfo_DK_BaoCao = -100;
             AppState.configs.faceImage_tuFileAnh = null;
             AppState.configs.faceID_tuFileAnh = "...";
-            flpDangKy.Controls.Clear();
+            flpDangKy.Controls.ClearAndDispose();
 
             try
             {
@@ -888,10 +888,16 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports
         #region Chế độ phân trang
         private void rebindGridForPageChange()
         {
+            // đổ dữ liệu một lượt: tạm tắt tự co dòng/cột trong lúc thêm dòng
+            dataGridView.BulkUpdate(rebindGridForPageChangeCore);
+        }
+
+        private void rebindGridForPageChangeCore()
+        {
             try
             {
                 dataGridView.Rows.Clear();
-                flpDoiChieu.Controls.Clear();
+                flpDoiChieu.Controls.ClearAndDispose();
                 flpDoiChieu.WrapContents = true;
                 flpDoiChieu.AutoScroll = true;
                 //Rebinding the Datagridview with data

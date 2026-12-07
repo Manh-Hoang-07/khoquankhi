@@ -63,6 +63,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Employees
 
             dataGridView.RowsDefaultCellStyle.WrapMode = DataGridViewTriState.True;
             dataGridView.AutoSizeRowsMode = DataGridViewAutoSizeRowsMode.AllCellsExceptHeaders;
+            dataGridView.EnableDoubleBuffer();   // bớt nháy khi cuộn và nạp trang
 
             cbxPhongBan.Items.Add(StaticPool.language != "en-US" ? "TẤT CẢ" : "---ALL---");
             if (AppState.configs.dsPhongBan.Count > 0)
@@ -598,6 +599,12 @@ namespace STM_KhaiThac_AnNinh.Forms.Employees
         }
 
         private void rebindGridForPageChange()
+        {
+            // đổ dữ liệu một lượt: tạm tắt tự co dòng/cột trong lúc thêm dòng
+            dataGridView.BulkUpdate(rebindGridForPageChangeCore);
+        }
+
+        private void rebindGridForPageChangeCore()
         {
             try
             {

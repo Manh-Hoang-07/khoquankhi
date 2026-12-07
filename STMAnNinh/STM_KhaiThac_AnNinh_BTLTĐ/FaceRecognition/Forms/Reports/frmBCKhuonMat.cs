@@ -76,6 +76,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports
 
                 dataGridView.RowsDefaultCellStyle.WrapMode = DataGridViewTriState.True;
                 dataGridView.AutoSizeRowsMode = DataGridViewAutoSizeRowsMode.AllCellsExceptHeaders;
+                dataGridView.EnableDoubleBuffer();   // bớt nháy khi cuộn và nạp trang
             }
             catch (Exception ex)
             {
@@ -407,10 +408,6 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports
             {
                 Configuration.logger.Error(ex.ToString());
             }
-            finally
-            {
-                GC.Collect();
-            }
         }
 
 
@@ -487,6 +484,12 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports
         }
 
         private void rebindGridForPageChange()
+        {
+            // đổ dữ liệu một lượt: tạm tắt tự co dòng/cột trong lúc thêm dòng
+            dataGridView.BulkUpdate(rebindGridForPageChangeCore);
+        }
+
+        private void rebindGridForPageChangeCore()
         {
             try
             {

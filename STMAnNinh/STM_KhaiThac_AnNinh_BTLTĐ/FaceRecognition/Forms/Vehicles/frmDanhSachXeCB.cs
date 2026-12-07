@@ -144,6 +144,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Vehicles
 
             dataGridView1.RowsDefaultCellStyle.WrapMode = DataGridViewTriState.True;
             dataGridView1.AutoSizeRowsMode = DataGridViewAutoSizeRowsMode.AllCellsExceptHeaders;
+            dataGridView1.EnableDoubleBuffer();   // bớt nháy khi cuộn và nạp trang
 
             if (isChonXe)
             {
@@ -314,7 +315,6 @@ namespace STM_KhaiThac_AnNinh.Forms.Vehicles
                         {
                             if (AppState.configs.DeleteVehicle(vehicle))
                             {
-                                System.Threading.Thread.Sleep(1);
 
                             }
                         }
@@ -610,6 +610,12 @@ namespace STM_KhaiThac_AnNinh.Forms.Vehicles
         #endregion
 
         private void rebindGridForPageChange()
+        {
+            // đổ dữ liệu một lượt: tạm tắt tự co dòng/cột trong lúc thêm dòng
+            dataGridView1.BulkUpdate(rebindGridForPageChangeCore);
+        }
+
+        private void rebindGridForPageChangeCore()
         {
             try
             {

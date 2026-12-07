@@ -127,7 +127,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Analysis
                     ////dataGridView1.CurrentCell = dataGridView1[0, dataGridView1.RowCount - 1];
                     ////faceInfoPanel.Width = AppState.configs.faceInfoPanelWidth;
                     ////faceInfoPanel.Height = AppState.configs.faceInfoPanelHeight;
-                    ////faceInfoPanel.FaceImage = (Bitmap)Image.FromFile(ketQuaSoSanh.imageFile + ".Face00.jpg");                 
+                    ////faceInfoPanel.FaceImage = ImageHelper.LoadNoLock(ketQuaSoSanh.imageFile + ".Face00.jpg");                 
                     ////faceInfoPanel.FaceImageFile = ketQuaSoSanh.imageFile;
                     ////faceInfoPanel.FaceImage = ketQuaSoSanh.faceImage;
 
@@ -222,11 +222,11 @@ namespace STM_KhaiThac_AnNinh.Forms.Analysis
                     listKQSoSanhs.Clear();
 
                     dataGridView1.Rows.Clear();
-                    flpTiepXucGan.Controls.Clear();
+                    flpTiepXucGan.Controls.ClearAndDispose();
                     flpTiepXucGan.WrapContents = true;
                     flpTiepXucGan.AutoScroll = true;
 
-                    flpDoiChieu.Controls.Clear();
+                    flpDoiChieu.Controls.ClearAndDispose();
                     flpDoiChieu.WrapContents = true;
                     flpDoiChieu.AutoScroll = true;
 
@@ -317,7 +317,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Analysis
                     List<string> listFileAnhs = new List<string>();
                     if (File.Exists(imageFileToanCanh))
                     {
-                        picAnhDoiTuong.Image = new Bitmap(Image.FromFile(imageFileToanCanh));
+                        picAnhDoiTuong.Image = ImageHelper.LoadNoLock(imageFileToanCanh);
                         Image image = picAnhDoiTuong.Image;
                         Font arialFont = new Font("Arial", 30);
                         Pen penRed = new Pen(Color.Yellow, 2);
@@ -385,7 +385,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Analysis
                     #endregion
 
                     #region sự kiện
-                    flpTiepXucGan.Controls.Clear();
+                    flpTiepXucGan.Controls.ClearAndDispose();
                     for (int i = 0; i < listFileAnhs.Count; i++)
                     {
                         panelKhuonMat1Anh faceInfoPanel = new panelKhuonMat1Anh(); // Panel hien thi cac doi tuong phat hien
@@ -438,11 +438,10 @@ namespace STM_KhaiThac_AnNinh.Forms.Analysis
             {
                 if (File.Exists(currentFilePath))
                 {
-                    curentFileAnh = (Bitmap)Image.FromFile(currentFilePath);
-                    picFileAnh.Image = Image.FromFile(currentFilePath);
+                    curentFileAnh = ImageHelper.LoadNoLock(currentFilePath);
 
-                    Bitmap bmp = new Bitmap(Image.FromFile(currentFilePath));
-                    picFileAnh.Image = new Bitmap(bmp);
+                    Bitmap bmp = ImageHelper.LoadNoLock(currentFilePath);
+                    ImageHelper.SetImage(picFileAnh, new Bitmap(bmp));
 
                     #region truyền file ra AIBienBac để crop khuôn mặt
 
@@ -485,7 +484,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Analysis
                             {
 
                                 string fileanhxuly = ob[i].face_img_path;
-                                Bitmap bmpCrop1 = (Bitmap)Image.FromFile(fileanhxuly + "KM.jpg");
+                                Bitmap bmpCrop1 = ImageHelper.LoadNoLock(fileanhxuly + "KM.jpg");
                                 listFileVectors.Add(fileanhxuly + "DacDiemAI");
                                 listAnhDoiTuongCrops.Add(bmpCrop1);
                             }
@@ -564,7 +563,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Analysis
                 pagesCount = Convert.ToInt32(Math.Ceiling(numRows * 1.0 / pageRows));
 
                 dataGridView1.Rows.Clear();
-                flpDoiChieu.Controls.Clear();
+                flpDoiChieu.Controls.ClearAndDispose();
                 currentPage = 1;
                 refreshPagination();
                 rebindGridForPageChange();
@@ -579,10 +578,16 @@ namespace STM_KhaiThac_AnNinh.Forms.Analysis
         #region che do phan trang
         private void rebindGridForPageChange()
         {
+            // đổ dữ liệu một lượt: tạm tắt tự co dòng/cột trong lúc thêm dòng
+            dataGridView1.BulkUpdate(rebindGridForPageChangeCore);
+        }
+
+        private void rebindGridForPageChangeCore()
+        {
             try
             {
                 dataGridView1.Rows.Clear();
-                flpDoiChieu.Controls.Clear();
+                flpDoiChieu.Controls.ClearAndDispose();
                 flpDoiChieu.WrapContents = true;
                 flpDoiChieu.AutoScroll = true;
                 //Rebinding the Datagridview with data
@@ -721,7 +726,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Analysis
                 pagesCount = Convert.ToInt32(Math.Ceiling(numRows * 1.0 / pageRows));
 
                 dataGridView1.Rows.Clear();
-                flpDoiChieu.Controls.Clear();
+                flpDoiChieu.Controls.ClearAndDispose();
                 currentPage = 1;
                 refreshPagination();
                 rebindGridForPageChange();
@@ -871,7 +876,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Analysis
             pagesCount = Convert.ToInt32(Math.Ceiling(numRows * 1.0 / pageRows));
 
             dataGridView1.Rows.Clear();
-            flpDoiChieu.Controls.Clear();
+            flpDoiChieu.Controls.ClearAndDispose();
             currentPage = 1;
             refreshPagination();
             rebindGridForPageChange();
@@ -1068,7 +1073,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Analysis
         {
             try
             {
-                flpTiepXucGan.Controls.Clear();
+                flpTiepXucGan.Controls.ClearAndDispose();
                 picAnhDoiTuong.Visible = false;
                 if(listKQNguoiTiepXucs.Count == 0)
                 {

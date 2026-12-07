@@ -129,6 +129,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports
 
                 dataGridView.RowsDefaultCellStyle.WrapMode = DataGridViewTriState.True;
                 dataGridView.AutoSizeRowsMode = DataGridViewAutoSizeRowsMode.AllCellsExceptHeaders;
+                dataGridView.EnableDoubleBuffer();   // bớt nháy khi cuộn và nạp trang
             }
             catch (Exception ex)
             {
@@ -378,10 +379,6 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports
             {
                 Configuration.logger.Error(ex.ToString());
             }
-            finally
-            {
-                GC.Collect();
-            }
         }
 
         private void timkiemWorker_RunWorkerCompleted(object sender, RunWorkerCompletedEventArgs e)
@@ -406,6 +403,12 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports
 
 
         private void rebindGridForPageChange()
+        {
+            // đổ dữ liệu một lượt: tạm tắt tự co dòng/cột trong lúc thêm dòng
+            dataGridView.BulkUpdate(rebindGridForPageChangeCore);
+        }
+
+        private void rebindGridForPageChangeCore()
         {
             try
             {
@@ -1069,7 +1072,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports
         }
 
         int numberCut = 0;
-        private void btnXemVideo_Click(object sender, EventArgs e)
+        private async void btnXemVideo_Click(object sender, EventArgs e)
         {
             try
             {
@@ -1088,7 +1091,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports
                         {
                             if (AppState.configs.SendCutFileRequest(MaSoDiemGS_current, Configuration.View100Server_Cam))
                             {
-                                Thread.Sleep(500);
+                                await Task.Delay(500);   // chờ máy chủ cắt file, không chặn giao diện
                                 numberCut = 1;
                                 btnVideo_Click(null, null);
                                 numberCut = 0;

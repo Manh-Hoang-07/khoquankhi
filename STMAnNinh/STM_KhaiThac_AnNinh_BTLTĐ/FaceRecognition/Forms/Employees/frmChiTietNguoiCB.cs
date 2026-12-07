@@ -135,8 +135,8 @@ namespace STM_KhaiThac_AnNinh.Forms.Employees
                 if (fileAnhBoSungNhanh != "")
                 {
                     dataGridViewKM.Rows.Add(dataGridViewKM.RowCount + 1, "", fileAnhBoSungNhanh);
-                    picAnhDoiTuongPhu.Image = Image.FromFile(fileAnhBoSungNhanh);
-                    picAnhKMPhu.Image = Image.FromFile(fileAnhBoSungNhanh + "KM.jpg");
+                    ImageHelper.SetImage(picAnhDoiTuongPhu, ImageHelper.LoadNoLock(fileAnhBoSungNhanh));
+                    ImageHelper.SetImage(picAnhKMPhu, ImageHelper.LoadNoLock(fileAnhBoSungNhanh + "KM.jpg"));
                     dataGridViewKM.CurrentCell = dataGridViewKM.Rows[dataGridViewKM.RowCount - 1].Cells[0];
                 }
                 else if (listFileAnhBoSungNhanh.Count > 0)
@@ -144,8 +144,8 @@ namespace STM_KhaiThac_AnNinh.Forms.Employees
                     for (int i = 0; i < listFileAnhBoSungNhanh.Count; i++)
                     {
                         dataGridViewKM.Rows.Add(dataGridViewKM.RowCount + 1, "", listFileAnhBoSungNhanh[i]);
-                        picAnhDoiTuongPhu.Image = Image.FromFile(listFileAnhBoSungNhanh[i]);
-                        picAnhKMPhu.Image = Image.FromFile(listFileAnhBoSungNhanh[i] + "KM.jpg");
+                        ImageHelper.SetImage(picAnhDoiTuongPhu, ImageHelper.LoadNoLock(listFileAnhBoSungNhanh[i]));
+                        ImageHelper.SetImage(picAnhKMPhu, ImageHelper.LoadNoLock(listFileAnhBoSungNhanh[i] + "KM.jpg"));
                     }
                     dataGridViewKM.CurrentCell = dataGridViewKM.Rows[dataGridViewKM.RowCount - 1].Cells[0];
 
@@ -230,7 +230,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Employees
         {
             try
             {
-                flpDSAnhKM.Controls.Clear();
+                flpDSAnhKM.Controls.ClearAndDispose();
 
                 if(dataGridViewKM.Rows.Count > 0)
                 {
@@ -555,8 +555,8 @@ namespace STM_KhaiThac_AnNinh.Forms.Employees
             try
             {
                 dataGridViewKM.Rows.Add(dataGridViewKM.RowCount + 1, StaticPool.language != "en-US" ? "Ảnh chính" : "Main image", "Tốt", fileAnh);
-                picAnhDoiTuongChinh.Image = Image.FromFile(fileAnh);
-                picAnhKMChinh.Image = Image.FromFile(fileAnh + "KM.jpg");
+                ImageHelper.SetImage(picAnhDoiTuongChinh, ImageHelper.LoadNoLock(fileAnh));
+                ImageHelper.SetImage(picAnhKMChinh, ImageHelper.LoadNoLock(fileAnh + "KM.jpg"));
             }
             catch (Exception ex)
             {

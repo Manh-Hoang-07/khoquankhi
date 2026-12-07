@@ -411,10 +411,6 @@ namespace STM_KhaiThac_AnNinh.Forms.Employees
                     MessageBox.Show("Do Work: " + ex.ToString());
                     labelImportStatus.SafeInvoke(d => d.Text = ex.Message);
                 }
-                finally
-                {
-                    GC.Collect();
-                }
             }
         }
 

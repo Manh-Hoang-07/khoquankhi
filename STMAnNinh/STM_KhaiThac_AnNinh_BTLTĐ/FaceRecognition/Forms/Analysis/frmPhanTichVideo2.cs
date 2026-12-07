@@ -59,6 +59,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Analysis
 
             dataGridView1.RowsDefaultCellStyle.WrapMode = DataGridViewTriState.True;
             dataGridView1.AutoSizeRowsMode = DataGridViewAutoSizeRowsMode.AllCellsExceptHeaders;
+            dataGridView1.EnableDoubleBuffer();   // bớt nháy khi cuộn và nạp trang
 
             trackBar1_MouseUp(null, null);
 

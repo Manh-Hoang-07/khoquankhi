@@ -84,9 +84,11 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports
 
             dataGridViewTuKyThuat.RowsDefaultCellStyle.WrapMode = DataGridViewTriState.True;
             dataGridViewTuKyThuat.AutoSizeRowsMode = DataGridViewAutoSizeRowsMode.AllCellsExceptHeaders;
+            dataGridViewTuKyThuat.EnableDoubleBuffer();   // bớt nháy khi cuộn và nạp trang
 
             dataGridViewMayTinh.RowsDefaultCellStyle.WrapMode = DataGridViewTriState.True;
             dataGridViewMayTinh.AutoSizeRowsMode = DataGridViewAutoSizeRowsMode.AllCellsExceptHeaders;
+            dataGridViewMayTinh.EnableDoubleBuffer();   // bớt nháy khi cuộn và nạp trang
         }
 
         // Full screen
@@ -158,6 +160,12 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports
 
         private void BaoCaoCanhBaoTuKyThuat(DateTime dateFrom, DateTime dateTo)
         {
+            // đổ dữ liệu một lượt: tạm tắt tự co dòng/cột trong lúc thêm dòng
+            dataGridViewTuKyThuat.BulkUpdate(() => BaoCaoCanhBaoTuKyThuatCore(dateFrom, dateTo));
+        }
+
+        private void BaoCaoCanhBaoTuKyThuatCore(DateTime dateFrom, DateTime dateTo)
+        {
             try
             {
                 long? cabinetId = null;
@@ -211,6 +219,12 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports
         }
 
         private void BaoCaoCanhBaoMayTinhGiamSat(DateTime dateFrom, DateTime dateTo)
+        {
+            // đổ dữ liệu một lượt: tạm tắt tự co dòng/cột trong lúc thêm dòng
+            dataGridViewMayTinh.BulkUpdate(() => BaoCaoCanhBaoMayTinhGiamSatCore(dateFrom, dateTo));
+        }
+
+        private void BaoCaoCanhBaoMayTinhGiamSatCore(DateTime dateFrom, DateTime dateTo)
         {
             try
             {

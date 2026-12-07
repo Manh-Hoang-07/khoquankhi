@@ -113,6 +113,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports
                 cbxHienThi_BS.SelectedIndex = 0;
                 dataGridView.RowsDefaultCellStyle.WrapMode = DataGridViewTriState.True;
                 dataGridView.AutoSizeRowsMode = DataGridViewAutoSizeRowsMode.AllCellsExceptHeaders;
+                dataGridView.EnableDoubleBuffer();   // bớt nháy khi cuộn và nạp trang
             }
             catch (Exception ex)
             {
@@ -926,10 +927,6 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports
                 MessageBox.Show(ex.ToString());
                 Configuration.logger.Error(ex.ToString());
             }
-            finally
-            {
-                GC.Collect();
-            }
         }
 
         private void timkiemWorker_RunWorkerCompleted(object sender, RunWorkerCompletedEventArgs e)
@@ -964,6 +961,12 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports
         int pageRows = 10;
 
         private void rebindGridForPageChange()
+        {
+            // đổ dữ liệu một lượt: tạm tắt tự co dòng/cột trong lúc thêm dòng
+            dataGridView.BulkUpdate(rebindGridForPageChangeCore);
+        }
+
+        private void rebindGridForPageChangeCore()
         {
             try
             {
@@ -1719,7 +1722,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports
                                         Image _image = null;
                                         if (AppState.configs.localReport)
                                         {
-                                            _image = Image.FromFile(hienThiDTGrids[i].PathImageBienSo);
+                                            _image = ImageHelper.LoadNoLock(hienThiDTGrids[i].PathImageBienSo);
                                         }
                                         else
                                         {
@@ -1761,7 +1764,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports
                                         Image _image = null;
                                         if (AppState.configs.localReport)
                                         {
-                                            _image = Image.FromFile(hienThiDTGrids[i].PathImagePhuongTien);
+                                            _image = ImageHelper.LoadNoLock(hienThiDTGrids[i].PathImagePhuongTien);
                                         }
                                         else
                                         {
@@ -2223,7 +2226,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports
         #region CopyVideo
         string recodingPath = "";
         int numberCut = 0;
-        private void btnVideo_Click(object sender, EventArgs e)
+        private async void btnVideo_Click(object sender, EventArgs e)
         {
             try
             {
@@ -2244,7 +2247,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports
                         {
                             if (AppState.configs.SendCutFileRequest(MaSoDiemGS_current, Configuration.View100Server_Cam))
                             {
-                                Thread.Sleep(500);
+                                await Task.Delay(500);   // chờ máy chủ cắt file, không chặn giao diện
                                 numberCut = 1;
                                 btnVideo_Click(null, null);
                                 numberCut = 0;
@@ -2668,7 +2671,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports
                                         Image _image = null;
                                         if (AppState.configs.localReport)
                                         {
-                                            _image = Image.FromFile(hienThiDTGrids[i].PathImageBienSo);
+                                            _image = ImageHelper.LoadNoLock(hienThiDTGrids[i].PathImageBienSo);
                                         }
                                         else
                                         {
@@ -2710,7 +2713,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports
                                         Image _image = null;
                                         if (AppState.configs.localReport)
                                         {
-                                            _image = Image.FromFile(hienThiDTGrids[i].PathImagePhuongTien);
+                                            _image = ImageHelper.LoadNoLock(hienThiDTGrids[i].PathImagePhuongTien);
                                         }
                                         else
                                         {

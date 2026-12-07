@@ -589,7 +589,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Analysis
 
                                     if (flpKMCanhBao.Controls.Count >= 20)
                                     {
-                                        flpKMCanhBao.Controls.RemoveAt(flpKMCanhBao.Controls.Count - 1);
+                                        flpKMCanhBao.Controls.RemoveAtAndDispose(flpKMCanhBao.Controls.Count - 1);
                                     }
 
                                     if (AppState.configs.thoiGianHienCanhBaoPopup > 0)

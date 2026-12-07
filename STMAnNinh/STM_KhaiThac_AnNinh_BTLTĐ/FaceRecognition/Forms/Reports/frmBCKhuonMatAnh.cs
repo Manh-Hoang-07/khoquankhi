@@ -78,6 +78,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports
 
             dataGridView1.RowsDefaultCellStyle.WrapMode = DataGridViewTriState.True;
             dataGridView1.AutoSizeRowsMode = DataGridViewAutoSizeRowsMode.AllCellsExceptHeaders;
+            dataGridView1.EnableDoubleBuffer();   // bớt nháy khi cuộn và nạp trang
 
 
             foreach (CameraItem cam in AppState.configs.LoadCameraItems())
@@ -185,7 +186,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports
                 chonKinh = cboKinh.SelectedIndex;
 
                 dsChiTietKhuonMat.Clear();
-                flpDoiChieu.Controls.Clear();
+                flpDoiChieu.Controls.ClearAndDispose();
 
                 if (timkiemWorker.IsBusy)
                     timkiemWorker.CancelAsync();
@@ -698,7 +699,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports
         {
             try
             {
-                flpDoiChieu.Controls.Clear();
+                flpDoiChieu.Controls.ClearAndDispose();
                 flpDoiChieu.WrapContents = true;
                 flpDoiChieu.AutoScroll = true;
                 //Rebinding the Datagridview with data

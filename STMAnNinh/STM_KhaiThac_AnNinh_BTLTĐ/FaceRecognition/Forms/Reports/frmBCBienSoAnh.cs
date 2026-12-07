@@ -40,6 +40,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports
 
             dataGridView.RowsDefaultCellStyle.WrapMode = DataGridViewTriState.True;
             dataGridView.AutoSizeRowsMode = DataGridViewAutoSizeRowsMode.AllCellsExceptHeaders;
+            dataGridView.EnableDoubleBuffer();   // bớt nháy khi cuộn và nạp trang
 
 
 
@@ -147,7 +148,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports
                 xacNhanXoa = "false";
 
                 dsChiTietBienSo.Clear();
-                flpDoiChieu.Controls.Clear();
+                flpDoiChieu.Controls.ClearAndDispose();
 
                 if (timkiemWorker.IsBusy)
                     timkiemWorker.CancelAsync();
@@ -864,7 +865,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports
         {
             try
             {
-                flpDoiChieu.Controls.Clear();
+                flpDoiChieu.Controls.ClearAndDispose();
                 flpDoiChieu.WrapContents = true;
                 flpDoiChieu.AutoScroll = true;
                 //Rebinding the Datagridview with data
