@@ -8,7 +8,6 @@ using System.Runtime.InteropServices;
 using System.Text;
 using System.Windows.Forms;
 using STM_KhaiThac_AnNinh.Core;
-using STM_KhaiThac_AnNinh.Forms.Main;
 
 namespace STM_KhaiThac_AnNinh.Forms.HeThong
 {
@@ -23,12 +22,12 @@ namespace STM_KhaiThac_AnNinh.Forms.HeThong
         {
 
 
-            btnOK.Enabled = MainForm.configs.currentUser != null;
+            btnOK.Enabled = DungChung.configs.currentUser != null;
         }
 
         private void btnOK_Click(object sender, EventArgs e)
         {
-            if (!MainForm.configs.CheckPassword(MainForm.configs.currentUser, txtOldPassword.Text))
+            if (!DungChung.configs.CheckPassword(DungChung.configs.currentUser, txtOldPassword.Text))
             {
                 MessageBox.Show(StaticPool.language != "en-US" ? "Mật khẩu cũ không đúng." : "The old password is incorrect", StaticPool.Information, MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
@@ -40,7 +39,7 @@ namespace STM_KhaiThac_AnNinh.Forms.HeThong
                 return;
             }
 
-            if (MainForm.configs.ChangePassword(txtNewPassword.Text))
+            if (DungChung.configs.ChangePassword(txtNewPassword.Text))
             {
                 this.DialogResult = DialogResult.OK;
                 this.Close();

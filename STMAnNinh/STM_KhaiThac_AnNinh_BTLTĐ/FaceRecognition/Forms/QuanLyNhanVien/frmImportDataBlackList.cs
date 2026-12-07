@@ -15,9 +15,9 @@ using SilverSea.Video.Tools;
 using System.Drawing.Imaging;
 using Newtonsoft.Json;
 using static System.Windows.Forms.VisualStyles.VisualStyleElement.StartPanel;
-using STM_KhaiThac_AnNinh.Forms.Main;
 using STM_KhaiThac_AnNinh.Models.AI;
 using STM_KhaiThac_AnNinh.Models.DoiTuong;
+using STM_KhaiThac_AnNinh.Core;
 
 namespace STM_KhaiThac_AnNinh.Forms.QuanLyNhanVien
 {
@@ -306,14 +306,14 @@ namespace STM_KhaiThac_AnNinh.Forms.QuanLyNhanVien
                                     else
                                     {
                                         Vehicle checkXeDaTonTai = new Vehicle();
-                                        checkXeDaTonTai = MainForm.configs.vehicles.GetVehicleByPlateNumber(plateNumber);
+                                        checkXeDaTonTai = DungChung.configs.vehicles.GetVehicleByPlateNumber(plateNumber);
 
                                         if (checkXeDaTonTai != null)
                                         {
                                             // Nếu tồn tại xe thì cập nhật
                                             rowCompleteCount++;
 
-                                            MainForm.configs.EditVehicle(checkXeDaTonTai,
+                                            DungChung.configs.EditVehicle(checkXeDaTonTai,
                                                                             plateNumber,
                                                                             vehicleType,
                                                                             vehicleColor,
@@ -387,7 +387,7 @@ namespace STM_KhaiThac_AnNinh.Forms.QuanLyNhanVien
                                             xeBienSoDen.Status = status;
                                             xeBienSoDen.Description = description;
 
-                                            MainForm.configs.AddVehicle(xeBienSoDen);
+                                            DungChung.configs.AddVehicle(xeBienSoDen);
 
                                             System.Threading.Thread.Sleep(1);
                                             UISync.Execute(() => row.DefaultCellStyle.BackColor = Color.Green);
@@ -424,7 +424,7 @@ namespace STM_KhaiThac_AnNinh.Forms.QuanLyNhanVien
             {
                 fileAnhMoi = "";
                 #region su dung Post
-                string diaChi = "http://" + MainForm.configs.apiFaceIP + ":" + MainForm.configs.apiFacePort.ToString();
+                string diaChi = "http://" + DungChung.configs.apiFaceIP + ":" + DungChung.configs.apiFacePort.ToString();
                 var client = new RestSharp.RestClient(diaChi);
 
                 client.Timeout = 60000;
@@ -482,7 +482,7 @@ namespace STM_KhaiThac_AnNinh.Forms.QuanLyNhanVien
 
         private void backgroundWorker1_RunWorkerCompleted(object sender, RunWorkerCompletedEventArgs e)
         {
-            MainForm.configs.LoadNhanviens();
+            DungChung.configs.LoadNhanviens();
 
             labelImportStatus.SafeInvoke(d => d.Text = "ĐÃ NHẬP XONG " + rowCompleteCount + " ĐỐI TƯỢNG");
             MessageBox.Show("ĐÃ NHẬP XONG " + rowCompleteCount + " ĐỐI TƯỢNG", "THÔNG BÁO");

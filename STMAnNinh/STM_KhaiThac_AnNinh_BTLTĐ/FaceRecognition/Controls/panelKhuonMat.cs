@@ -8,7 +8,7 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 using System.Threading;
-using STM_KhaiThac_AnNinh.Forms.Main;
+using STM_KhaiThac_AnNinh.Core;
 
 namespace STM_KhaiThac_AnNinh.Controls
 {
@@ -23,7 +23,7 @@ namespace STM_KhaiThac_AnNinh.Controls
         {
             set
             {
-                MainForm.configs.SetControlPropertyValue(pictureBoxFaceImage, "Image", value);
+                DungChung.configs.SetControlPropertyValue(pictureBoxFaceImage, "Image", value);
             }
         }
         public string ipMayXuLy = "";

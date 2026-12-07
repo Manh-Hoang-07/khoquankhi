@@ -82,7 +82,7 @@ namespace STM_KhaiThac_AnNinh.Forms.DuLieu
                     btnAdd.Visible = false;
                 }
 
-                MainForm.configs.LoadAnh(objectBS.PathImageAIObj, picBienSo);
+                DungChung.configs.LoadAnh(objectBS.PathImageAIObj, picBienSo);
 
                 WebClient client = new WebClient();
                 Stream stream = client.OpenRead(objectBS.PathImageToanCanhVeHinh);
@@ -106,7 +106,7 @@ namespace STM_KhaiThac_AnNinh.Forms.DuLieu
                 if (picAnhToanCanh.Image != null)
                 {
                     btnBatZoom.Visible = true;
-                    MainForm.configs.SaveImage((Bitmap)picAnhToanCanh.Image, Application.StartupPath + "/XemAnh/XemAnh.jpg");
+                    DungChung.configs.SaveImage((Bitmap)picAnhToanCanh.Image, Application.StartupPath + "/XemAnh/XemAnh.jpg");
                 }
 
                 #region  Màubiển
@@ -296,7 +296,7 @@ namespace STM_KhaiThac_AnNinh.Forms.DuLieu
                         if (currentPicAnh != null)
                         {
                             string copyAdrress = saveFileDialog1.FileName;
-                            MainForm.configs.SaveImage(currentPicAnh, copyAdrress);
+                            DungChung.configs.SaveImage(currentPicAnh, copyAdrress);
                         }
                     }
                 }
@@ -440,14 +440,14 @@ namespace STM_KhaiThac_AnNinh.Forms.DuLieu
         {
             try
             {
-                DataTable dt = MainForm.configs.Repo.RecordingFiles.GetLatestBefore(Convert.ToInt32(objectBS.MaSoDiemGS), Convert.ToDateTime(objectBS.EventDateTime));
+                DataTable dt = DungChung.configs.Repo.RecordingFiles.GetLatestBefore(Convert.ToInt32(objectBS.MaSoDiemGS), Convert.ToDateTime(objectBS.EventDateTime));
                 if (dt != null && dt.Rows.Count > 0)
                 {
                     DataRow dtr = dt.Rows[0];
                     string fileGhiHinh = dtr["Location"].ToString();
                     DateTime CreationTime = Convert.ToDateTime(dtr["CreationTime"].ToString());
                     double deltatime = (objectBS.EventDateTime - CreationTime).TotalSeconds;
-                    MainForm.configs.MoVideoTuView100(deltatime, fileGhiHinh);
+                    DungChung.configs.MoVideoTuView100(deltatime, fileGhiHinh);
                 }
             }
             catch (Exception ex)
@@ -460,7 +460,7 @@ namespace STM_KhaiThac_AnNinh.Forms.DuLieu
         {
             try
             {
-                if (MainForm.configs.currentUser != null)
+                if (DungChung.configs.currentUser != null)
                 {
                     frmXacNhanXuLyCanhBao frm = new frmXacNhanXuLyCanhBao();
                     if (frm.ShowDialog() == DialogResult.OK)
@@ -472,13 +472,13 @@ namespace STM_KhaiThac_AnNinh.Forms.DuLieu
 
                         if (frm.LyDo == "Bỏ qua")
                         {
-                            var response = MainForm.configs.clientES.Update<BienSoLuuES, BienSoLuuES_KiemDuyet>(idEvent, d => d
+                            var response = DungChung.configs.clientES.Update<BienSoLuuES, BienSoLuuES_KiemDuyet>(idEvent, d => d
                             .Index(bangEvent)
                             .Doc(new BienSoLuuES_KiemDuyet
                             {
                                 TocDoXe = 2,
                                 LyDoBoBienSo = frm.LyDo,
-                                ChucVu = MainForm.configs.currentUser.Name
+                                ChucVu = DungChung.configs.currentUser.Name
                             }));
                             if (response.Result == Nest.Result.Updated)
                             {
@@ -487,13 +487,13 @@ namespace STM_KhaiThac_AnNinh.Forms.DuLieu
                         }
                         else
                         {
-                            var response = MainForm.configs.clientES.Update<BienSoLuuES, BienSoLuuES_KiemDuyet>(idEvent, d => d
+                            var response = DungChung.configs.clientES.Update<BienSoLuuES, BienSoLuuES_KiemDuyet>(idEvent, d => d
                             .Index(bangEvent)
                             .Doc(new BienSoLuuES_KiemDuyet
                             {
                                 TocDoXe = 1,
                                 LyDoBoBienSo = frm.LyDo,
-                                ChucVu = MainForm.configs.currentUser.Name
+                                ChucVu = DungChung.configs.currentUser.Name
                             }));
                             if (response.Result == Nest.Result.Updated)
                             {
@@ -502,13 +502,13 @@ namespace STM_KhaiThac_AnNinh.Forms.DuLieu
                         }
 
 
-                        MainForm.configs.thongTinObjectKhongHienThi.idElasticBienSo = idEvent;
-                        MainForm.configs.thongTinObjectKhongHienThi.bangEvent = bangEvent;
-                        MainForm.configs.thongTinObjectKhongHienThi.canhbaoKMBSAN = 2;
+                        DungChung.configs.thongTinObjectKhongHienThi.idElasticBienSo = idEvent;
+                        DungChung.configs.thongTinObjectKhongHienThi.bangEvent = bangEvent;
+                        DungChung.configs.thongTinObjectKhongHienThi.canhbaoKMBSAN = 2;
                         if (objectBS.IsDoiChieuOK)
-                            MainForm.configs.thongTinObjectKhongHienThi.loaiCanhBaoChiTiet = "BienSoCanhBao";
+                            DungChung.configs.thongTinObjectKhongHienThi.loaiCanhBaoChiTiet = "BienSoCanhBao";
                         else
-                            MainForm.configs.thongTinObjectKhongHienThi.loaiCanhBaoChiTiet = "BienSo";
+                            DungChung.configs.thongTinObjectKhongHienThi.loaiCanhBaoChiTiet = "BienSo";
 
                     }
                 }
@@ -532,7 +532,7 @@ namespace STM_KhaiThac_AnNinh.Forms.DuLieu
         {
             try
             {
-                if (MainForm.configs.currentUser == null)
+                if (DungChung.configs.currentUser == null)
                 {
                     frmMessage frm = new frmMessage();
                     frm.Message = StaticPool.language != "en-US" ? "Bạn chưa đăng nhập" : "You are not logged in yet";
@@ -541,7 +541,7 @@ namespace STM_KhaiThac_AnNinh.Forms.DuLieu
                 }
                 else
                 {
-                    if (MainForm.configs.currentUser.Has("employee.create"))
+                    if (DungChung.configs.currentUser.Has("employee.create"))
                     {
                         btnDacTinh_Click(sender, e);
                         frmChiTietXeCB frm = new frmChiTietXeCB();
@@ -557,7 +557,7 @@ namespace STM_KhaiThac_AnNinh.Forms.DuLieu
                         Loop:
                         if (frm.ShowDialog() == DialogResult.OK)
                         {
-                            Vehicle vehicleBlackList = MainForm.configs.vehicles.GetVehicleByPlateNumber(frm.PlateNumber);
+                            Vehicle vehicleBlackList = DungChung.configs.vehicles.GetVehicleByPlateNumber(frm.PlateNumber);
 
                             if (vehicleBlackList != null)
                             {
@@ -572,7 +572,7 @@ namespace STM_KhaiThac_AnNinh.Forms.DuLieu
                                 goto Loop;
                             }
 
-                            if (MainForm.configs.AddVehicle(frm.PlateNumber,
+                            if (DungChung.configs.AddVehicle(frm.PlateNumber,
                                                             frm.VehicleType,
                                                             frm.VehicleColor,
                                                             frm.VehicleBrand,
@@ -605,7 +605,7 @@ namespace STM_KhaiThac_AnNinh.Forms.DuLieu
                                                             frm.Status,
                                                             frm.Description))
                             {
-                                MainForm.configs.LoadVehicle();
+                                DungChung.configs.LoadVehicle();
                                 if (checkStatus == 0)
                                 {
                                     Configuration.logger.Information("Them bien so den: " + frm.PlateNumber);

@@ -15,7 +15,6 @@ using System.Security;
 using System.Collections;
 using System.Threading;
 using STM_KhaiThac_AnNinh.Core;
-using STM_KhaiThac_AnNinh.Forms.Main;
 
 namespace STM_KhaiThac_AnNinh.Forms.DuLieu
 {
@@ -52,7 +51,7 @@ namespace STM_KhaiThac_AnNinh.Forms.DuLieu
                 lblNgay.Text = "Ngày " + evDateTime.ToString("dd/MM/yyyy");
                 DateTime dtFrom = new DateTime(evDateTime.Year, evDateTime.Month, evDateTime.Day, 0, 0, 0);
                 DateTime dtTo = new DateTime(evDateTime.Year, evDateTime.Month, evDateTime.Day, 23, 59, 59);
-                DataTable dt = MainForm.configs.Repo.Reports.FaceGroup(idEventMin, MainForm.configs.bienDoID_GomNhom, maUID);
+                DataTable dt = DungChung.configs.Repo.Reports.FaceGroup(idEventMin, DungChung.configs.bienDoID_GomNhom, maUID);
 
                 if (dt != null && dt.Rows.Count > 0)
                 {

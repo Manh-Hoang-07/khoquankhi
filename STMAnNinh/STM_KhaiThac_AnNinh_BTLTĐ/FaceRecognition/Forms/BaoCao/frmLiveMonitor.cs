@@ -13,7 +13,6 @@ using System.Threading.Tasks;
 using System.Windows.Forms;
 using STM_KhaiThac_AnNinh.Controls;
 using STM_KhaiThac_AnNinh.Core;
-using STM_KhaiThac_AnNinh.Forms.Main;
 using STM_KhaiThac_AnNinh.Models;
 using STM_KhaiThac_AnNinh.Models.AI;
 using STM_KhaiThac_AnNinh.Models.KetQua;
@@ -53,7 +52,7 @@ namespace STM_KhaiThac_AnNinh.Forms.BaoCao
 
 
 
-                DataTable dt = MainForm.configs.Repo.Reports.LatestMatchedFaces(dateFrom_, 20);
+                DataTable dt = DungChung.configs.Repo.Reports.LatestMatchedFaces(dateFrom_, 20);
                 if (dt != null && dt.Rows.Count > 0)
                 {
                     for (int i = 0; i < dt.Rows.Count; i++)
@@ -96,13 +95,13 @@ namespace STM_KhaiThac_AnNinh.Forms.BaoCao
 
 
 
-                        chiTietKhuonMat.FileAnhTrungKhop = MainForm.configs.ConvertPathImageToNetworkLink(dtr["FileAnhTrungKhop"].ToString(), MainForm.configs.ipMayCATP);
+                        chiTietKhuonMat.FileAnhTrungKhop = DungChung.configs.ConvertPathImageToNetworkLink(dtr["FileAnhTrungKhop"].ToString(), DungChung.configs.ipMayCATP);
 
-                        chiTietKhuonMat.FileAnh = MainForm.configs.ConvertPathImageToNetworkLink(dtr["FileAnh"].ToString(), dtr["IPMayXuLy"].ToString());
-                        chiTietKhuonMat.PathImageAIObj = MainForm.configs.ConvertPathImageToNetworkLink(dtr["FileAnh"].ToString(), dtr["IPMayXuLy"].ToString());
-                        chiTietKhuonMat.PathImageToanCanh = MainForm.configs.ConvertPathImageToNetworkLink(dtr["FileAnhGoc"].ToString(), dtr["IPMayXuLy"].ToString());
-                        chiTietKhuonMat.PathImageToanCanhVeHinh = MainForm.configs.ConvertPathImageToNetworkLink(dtr["FileAnh"].ToString() + ".VeHinhKM.jpg", dtr["IPMayXuLy"].ToString());
-                        chiTietKhuonMat.PathAIDacTinhKM = MainForm.configs.ConvertPathImageToNetworkLink(dtr["FileAnh"].ToString().Replace("KM.jpg", "DacDiemAI"), dtr["IPMayXuLy"].ToString());
+                        chiTietKhuonMat.FileAnh = DungChung.configs.ConvertPathImageToNetworkLink(dtr["FileAnh"].ToString(), dtr["IPMayXuLy"].ToString());
+                        chiTietKhuonMat.PathImageAIObj = DungChung.configs.ConvertPathImageToNetworkLink(dtr["FileAnh"].ToString(), dtr["IPMayXuLy"].ToString());
+                        chiTietKhuonMat.PathImageToanCanh = DungChung.configs.ConvertPathImageToNetworkLink(dtr["FileAnhGoc"].ToString(), dtr["IPMayXuLy"].ToString());
+                        chiTietKhuonMat.PathImageToanCanhVeHinh = DungChung.configs.ConvertPathImageToNetworkLink(dtr["FileAnh"].ToString() + ".VeHinhKM.jpg", dtr["IPMayXuLy"].ToString());
+                        chiTietKhuonMat.PathAIDacTinhKM = DungChung.configs.ConvertPathImageToNetworkLink(dtr["FileAnh"].ToString().Replace("KM.jpg", "DacDiemAI"), dtr["IPMayXuLy"].ToString());
 
 
 
@@ -157,7 +156,7 @@ namespace STM_KhaiThac_AnNinh.Forms.BaoCao
 
                 ISearchResponse<BienSoLuuES> response = null;
 
-                response = MainForm.configs.clientES.Search<BienSoLuuES>(s => s
+                response = DungChung.configs.clientES.Search<BienSoLuuES>(s => s
                 .Index(tenBang) //or specify index via settings.DefaultIndex("mytweetindex");
                 .TrackTotalHits(true)
                 .From(0)
@@ -205,10 +204,10 @@ namespace STM_KhaiThac_AnNinh.Forms.BaoCao
                         chiTietBienSo.PathImageToanCanhVeHinh = item.Source.PathImageToanCanhVeHinh;
 
 
-                        chiTietBienSo.PathImageAIObj = MainForm.configs.ConvertPathImageToNetworkLink(item.Source.PathImageBienSo, item.Source.IPMay);
-                        chiTietBienSo.PathImagePhuongTien = MainForm.configs.ConvertPathImageToNetworkLink(item.Source.PathImagePhuongTien, item.Source.IPMay);
-                        chiTietBienSo.PathImageToanCanh = MainForm.configs.ConvertPathImageToNetworkLink(item.Source.PathImageToanCanh, item.Source.IPMay);
-                        chiTietBienSo.PathImageToanCanhVeHinh = MainForm.configs.ConvertPathImageToNetworkLink(item.Source.PathImageToanCanhVeHinh, item.Source.IPMay);
+                        chiTietBienSo.PathImageAIObj = DungChung.configs.ConvertPathImageToNetworkLink(item.Source.PathImageBienSo, item.Source.IPMay);
+                        chiTietBienSo.PathImagePhuongTien = DungChung.configs.ConvertPathImageToNetworkLink(item.Source.PathImagePhuongTien, item.Source.IPMay);
+                        chiTietBienSo.PathImageToanCanh = DungChung.configs.ConvertPathImageToNetworkLink(item.Source.PathImageToanCanh, item.Source.IPMay);
+                        chiTietBienSo.PathImageToanCanhVeHinh = DungChung.configs.ConvertPathImageToNetworkLink(item.Source.PathImageToanCanhVeHinh, item.Source.IPMay);
 
 
                         chiTietBienSo.MauBien = item.Source.MauBien;
@@ -271,9 +270,9 @@ namespace STM_KhaiThac_AnNinh.Forms.BaoCao
                     styleBienSo.Width = 37;
                     styleAnNinh.Width = 26;
 
-                    MainForm.configs.isKhuonMatBCCapNhat = true;
-                    MainForm.configs.isBienSoBCCapNhat = true;
-                    MainForm.configs.isAnNinhBCCapNhat = true;
+                    DungChung.configs.isKhuonMatBCCapNhat = true;
+                    DungChung.configs.isBienSoBCCapNhat = true;
+                    DungChung.configs.isAnNinhBCCapNhat = true;
                 }
                 else if (cbxLoaiHienThi.SelectedIndex == 1)
                 {
@@ -282,9 +281,9 @@ namespace STM_KhaiThac_AnNinh.Forms.BaoCao
                     styleBienSo.Width = 50;
                     styleAnNinh.Width = 0;
 
-                    MainForm.configs.isKhuonMatBCCapNhat = true;
-                    MainForm.configs.isBienSoBCCapNhat = true;
-                    MainForm.configs.isAnNinhBCCapNhat = false;
+                    DungChung.configs.isKhuonMatBCCapNhat = true;
+                    DungChung.configs.isBienSoBCCapNhat = true;
+                    DungChung.configs.isAnNinhBCCapNhat = false;
                 }
                 else if (cbxLoaiHienThi.SelectedIndex == 2)
                 {
@@ -292,9 +291,9 @@ namespace STM_KhaiThac_AnNinh.Forms.BaoCao
                     styleKhuonMat.Width = 50;
                     styleBienSo.Width = 0;
                     styleAnNinh.Width = 50;
-                    MainForm.configs.isKhuonMatBCCapNhat = true;
-                    MainForm.configs.isBienSoBCCapNhat = false;
-                    MainForm.configs.isAnNinhBCCapNhat = true;
+                    DungChung.configs.isKhuonMatBCCapNhat = true;
+                    DungChung.configs.isBienSoBCCapNhat = false;
+                    DungChung.configs.isAnNinhBCCapNhat = true;
                 }
                 else if (cbxLoaiHienThi.SelectedIndex == 3)
                 {
@@ -302,36 +301,36 @@ namespace STM_KhaiThac_AnNinh.Forms.BaoCao
                     styleKhuonMat.Width = 0;
                     styleBienSo.Width = 50;
                     styleAnNinh.Width = 50;
-                    MainForm.configs.isKhuonMatBCCapNhat = false;
-                    MainForm.configs.isBienSoBCCapNhat = true;
-                    MainForm.configs.isAnNinhBCCapNhat = true;
+                    DungChung.configs.isKhuonMatBCCapNhat = false;
+                    DungChung.configs.isBienSoBCCapNhat = true;
+                    DungChung.configs.isAnNinhBCCapNhat = true;
                 }
                 else if (cbxLoaiHienThi.SelectedIndex == 4)
                 {
                     styleKhuonMat.Width = 100;
                     styleBienSo.Width = 0;
                     styleAnNinh.Width = 0;
-                    MainForm.configs.isKhuonMatBCCapNhat = true;
-                    MainForm.configs.isBienSoBCCapNhat = false;
-                    MainForm.configs.isAnNinhBCCapNhat = false;
+                    DungChung.configs.isKhuonMatBCCapNhat = true;
+                    DungChung.configs.isBienSoBCCapNhat = false;
+                    DungChung.configs.isAnNinhBCCapNhat = false;
                 }
                 else if (cbxLoaiHienThi.SelectedIndex == 5)
                 {
                     styleKhuonMat.Width = 0;
                     styleBienSo.Width = 100;
                     styleAnNinh.Width = 0;
-                    MainForm.configs.isKhuonMatBCCapNhat = false;
-                    MainForm.configs.isBienSoBCCapNhat = true;
-                    MainForm.configs.isAnNinhBCCapNhat = false;
+                    DungChung.configs.isKhuonMatBCCapNhat = false;
+                    DungChung.configs.isBienSoBCCapNhat = true;
+                    DungChung.configs.isAnNinhBCCapNhat = false;
                 }
                 else if (cbxLoaiHienThi.SelectedIndex == 6)
                 {
                     styleKhuonMat.Width = 0;
                     styleBienSo.Width = 0;
                     styleAnNinh.Width = 100;
-                    MainForm.configs.isKhuonMatBCCapNhat = false;
-                    MainForm.configs.isBienSoBCCapNhat = false;
-                    MainForm.configs.isAnNinhBCCapNhat = true;
+                    DungChung.configs.isKhuonMatBCCapNhat = false;
+                    DungChung.configs.isBienSoBCCapNhat = false;
+                    DungChung.configs.isAnNinhBCCapNhat = true;
                 }
 
             }
@@ -349,21 +348,21 @@ namespace STM_KhaiThac_AnNinh.Forms.BaoCao
             {
                 this.Invoke((MethodInvoker)delegate
                 {
-                    while (MainForm.configs.listKhuonMatsBCCapNhat.Count > 0)
+                    while (DungChung.configs.listKhuonMatsBCCapNhat.Count > 0)
                     {
                         try
                         {
-                            string data = (string)MainForm.configs.listKhuonMatsBCCapNhat.Dequeue();
+                            string data = (string)DungChung.configs.listKhuonMatsBCCapNhat.Dequeue();
 
                             KetQuaObjectAI mqtt_WebBaoCao_KM = JsonConvert.DeserializeObject<KetQuaObjectAI>(data);
 
-                            mqtt_WebBaoCao_KM.FileAnh = MainForm.configs.ConvertPathImageToNetworkLink(mqtt_WebBaoCao_KM.FileAnh, mqtt_WebBaoCao_KM.IpMayXuLy);
-                            mqtt_WebBaoCao_KM.FileAnhTrungKhop = MainForm.configs.ConvertPathImageToNetworkLink(mqtt_WebBaoCao_KM.FileAnhTrungKhop, MainForm.configs.ipMayCATP);
+                            mqtt_WebBaoCao_KM.FileAnh = DungChung.configs.ConvertPathImageToNetworkLink(mqtt_WebBaoCao_KM.FileAnh, mqtt_WebBaoCao_KM.IpMayXuLy);
+                            mqtt_WebBaoCao_KM.FileAnhTrungKhop = DungChung.configs.ConvertPathImageToNetworkLink(mqtt_WebBaoCao_KM.FileAnhTrungKhop, DungChung.configs.ipMayCATP);
 
-                            mqtt_WebBaoCao_KM.PathImageAIObj = MainForm.configs.ConvertPathImageToNetworkLink(mqtt_WebBaoCao_KM.PathImageAIObj, mqtt_WebBaoCao_KM.IpMayXuLy);
-                            mqtt_WebBaoCao_KM.PathImageToanCanh = MainForm.configs.ConvertPathImageToNetworkLink(mqtt_WebBaoCao_KM.PathImageToanCanh, mqtt_WebBaoCao_KM.IpMayXuLy);
-                            mqtt_WebBaoCao_KM.PathImageToanCanhVeHinh = MainForm.configs.ConvertPathImageToNetworkLink(mqtt_WebBaoCao_KM.PathImageToanCanhVeHinh, mqtt_WebBaoCao_KM.IpMayXuLy);
-                            mqtt_WebBaoCao_KM.PathAIDacTinhKM = MainForm.configs.ConvertPathImageToNetworkLink(mqtt_WebBaoCao_KM.PathAIDacTinhKM, mqtt_WebBaoCao_KM.IpMayXuLy);
+                            mqtt_WebBaoCao_KM.PathImageAIObj = DungChung.configs.ConvertPathImageToNetworkLink(mqtt_WebBaoCao_KM.PathImageAIObj, mqtt_WebBaoCao_KM.IpMayXuLy);
+                            mqtt_WebBaoCao_KM.PathImageToanCanh = DungChung.configs.ConvertPathImageToNetworkLink(mqtt_WebBaoCao_KM.PathImageToanCanh, mqtt_WebBaoCao_KM.IpMayXuLy);
+                            mqtt_WebBaoCao_KM.PathImageToanCanhVeHinh = DungChung.configs.ConvertPathImageToNetworkLink(mqtt_WebBaoCao_KM.PathImageToanCanhVeHinh, mqtt_WebBaoCao_KM.IpMayXuLy);
+                            mqtt_WebBaoCao_KM.PathAIDacTinhKM = DungChung.configs.ConvertPathImageToNetworkLink(mqtt_WebBaoCao_KM.PathAIDacTinhKM, mqtt_WebBaoCao_KM.IpMayXuLy);
 
 
 
@@ -390,7 +389,7 @@ namespace STM_KhaiThac_AnNinh.Forms.BaoCao
                                     faceInfo.ObjectKM = mqtt_WebBaoCao_KM;
                                     flpKhuonMat.Controls.Add(faceInfo);
                                     flpKhuonMat.SafeInvoke(d => d.Controls.SetChildIndex(faceInfo, 0));
-                                    if (flpKhuonMat.Controls.Count >= MainForm.configs.soKhuonMatPhanTrang)
+                                    if (flpKhuonMat.Controls.Count >= DungChung.configs.soKhuonMatPhanTrang)
                                     {
                                         flpKhuonMat.Controls.RemoveAt(flpKhuonMat.Controls.Count - 1);
                                     }
@@ -452,16 +451,16 @@ namespace STM_KhaiThac_AnNinh.Forms.BaoCao
                 {
                     this.Invoke((MethodInvoker)delegate
                     {
-                        while (MainForm.configs.listBienSosBCCapNhat.Count > 0)
+                        while (DungChung.configs.listBienSosBCCapNhat.Count > 0)
                         {
 
-                            string data = (string)MainForm.configs.listBienSosBCCapNhat.Dequeue();
+                            string data = (string)DungChung.configs.listBienSosBCCapNhat.Dequeue();
 
                             KetQuaObjectAI mqtt_WebBaoCao_BS = JsonConvert.DeserializeObject<KetQuaObjectAI>(data);
-                            mqtt_WebBaoCao_BS.PathImageAIObj = MainForm.configs.ConvertPathImageToNetworkLink(mqtt_WebBaoCao_BS.PathImageAIObj, mqtt_WebBaoCao_BS.IpMayXuLy);
-                            mqtt_WebBaoCao_BS.PathImagePhuongTien = MainForm.configs.ConvertPathImageToNetworkLink(mqtt_WebBaoCao_BS.PathImagePhuongTien, mqtt_WebBaoCao_BS.IpMayXuLy);
-                            mqtt_WebBaoCao_BS.PathImageToanCanh = MainForm.configs.ConvertPathImageToNetworkLink(mqtt_WebBaoCao_BS.PathImageToanCanh, mqtt_WebBaoCao_BS.IpMayXuLy);
-                            mqtt_WebBaoCao_BS.PathImageToanCanhVeHinh = MainForm.configs.ConvertPathImageToNetworkLink(mqtt_WebBaoCao_BS.PathImageToanCanhVeHinh, mqtt_WebBaoCao_BS.IpMayXuLy);
+                            mqtt_WebBaoCao_BS.PathImageAIObj = DungChung.configs.ConvertPathImageToNetworkLink(mqtt_WebBaoCao_BS.PathImageAIObj, mqtt_WebBaoCao_BS.IpMayXuLy);
+                            mqtt_WebBaoCao_BS.PathImagePhuongTien = DungChung.configs.ConvertPathImageToNetworkLink(mqtt_WebBaoCao_BS.PathImagePhuongTien, mqtt_WebBaoCao_BS.IpMayXuLy);
+                            mqtt_WebBaoCao_BS.PathImageToanCanh = DungChung.configs.ConvertPathImageToNetworkLink(mqtt_WebBaoCao_BS.PathImageToanCanh, mqtt_WebBaoCao_BS.IpMayXuLy);
+                            mqtt_WebBaoCao_BS.PathImageToanCanhVeHinh = DungChung.configs.ConvertPathImageToNetworkLink(mqtt_WebBaoCao_BS.PathImageToanCanhVeHinh, mqtt_WebBaoCao_BS.IpMayXuLy);
 
 
                             panelBienSo ucBienSo = new panelBienSo();
@@ -483,7 +482,7 @@ namespace STM_KhaiThac_AnNinh.Forms.BaoCao
                                 flpBienSo.Controls.Add(ucBienSo);
                                 flpBienSo.SafeInvoke(d => d.Controls.SetChildIndex(ucBienSo, 0));
 
-                                if (flpBienSo.Controls.Count >= MainForm.configs.soKhuonMatPhanTrang)
+                                if (flpBienSo.Controls.Count >= DungChung.configs.soKhuonMatPhanTrang)
                                 {
                                     flpBienSo.Controls.RemoveAt(flpBienSo.Controls.Count - 1);
                                 }
@@ -509,21 +508,21 @@ namespace STM_KhaiThac_AnNinh.Forms.BaoCao
                 {
                     this.Invoke((MethodInvoker)delegate
                     {
-                        while (MainForm.configs.listAnNinhsBCCapNhat.Count > 0)
+                        while (DungChung.configs.listAnNinhsBCCapNhat.Count > 0)
                         {
 
-                            string data = (string)MainForm.configs.listAnNinhsBCCapNhat.Dequeue();
+                            string data = (string)DungChung.configs.listAnNinhsBCCapNhat.Dequeue();
                             KetQuaObjectAI mqtt_WebBaoCao_AN = JsonConvert.DeserializeObject<KetQuaObjectAI>(data);
-                            mqtt_WebBaoCao_AN.PathImageAIObj = MainForm.configs.ConvertPathImageToNetworkLink(mqtt_WebBaoCao_AN.PathImageAIObj, mqtt_WebBaoCao_AN.IpMayXuLy);
-                            mqtt_WebBaoCao_AN.PathImageToanCanh = MainForm.configs.ConvertPathImageToNetworkLink(mqtt_WebBaoCao_AN.PathImageToanCanh, mqtt_WebBaoCao_AN.IpMayXuLy);
-                            mqtt_WebBaoCao_AN.PathImageToanCanhVeHinh = MainForm.configs.ConvertPathImageToNetworkLink(mqtt_WebBaoCao_AN.PathImageToanCanhVeHinh, mqtt_WebBaoCao_AN.IpMayXuLy);
+                            mqtt_WebBaoCao_AN.PathImageAIObj = DungChung.configs.ConvertPathImageToNetworkLink(mqtt_WebBaoCao_AN.PathImageAIObj, mqtt_WebBaoCao_AN.IpMayXuLy);
+                            mqtt_WebBaoCao_AN.PathImageToanCanh = DungChung.configs.ConvertPathImageToNetworkLink(mqtt_WebBaoCao_AN.PathImageToanCanh, mqtt_WebBaoCao_AN.IpMayXuLy);
+                            mqtt_WebBaoCao_AN.PathImageToanCanhVeHinh = DungChung.configs.ConvertPathImageToNetworkLink(mqtt_WebBaoCao_AN.PathImageToanCanhVeHinh, mqtt_WebBaoCao_AN.IpMayXuLy);
 
                             panelAnNinh ucAnNinh = new panelAnNinh();
                             ucAnNinh.ObjectAN = mqtt_WebBaoCao_AN;
 
                             flpANCanhBao.Controls.Add(ucAnNinh);
                             flpANCanhBao.SafeInvoke(d => d.Controls.SetChildIndex(ucAnNinh, 0));
-                            if (flpANCanhBao.Controls.Count >= MainForm.configs.soKhuonMatPhanTrang)
+                            if (flpANCanhBao.Controls.Count >= DungChung.configs.soKhuonMatPhanTrang)
                             {
                                 flpANCanhBao.Controls.RemoveAt(flpANCanhBao.Controls.Count - 1);
                             }
@@ -551,8 +550,8 @@ namespace STM_KhaiThac_AnNinh.Forms.BaoCao
                     {
                         // chỉ giải mã khung hình mới nhất, bỏ các khung cũ; giải phóng ảnh trước
                         string data = null;
-                        while (MainForm.configs.listImage.Count > 0)
-                            data = (string)MainForm.configs.listImage.Dequeue();
+                        while (DungChung.configs.listImage.Count > 0)
+                            data = (string)DungChung.configs.listImage.Dequeue();
                         if (data != null)
                         {
                             Image img = Base64ToImage(data);
@@ -594,18 +593,18 @@ namespace STM_KhaiThac_AnNinh.Forms.BaoCao
 
                 #region kiểm tra loại bỏ các object Cảnh báo đã xử lý
 
-                if (MainForm.configs.thongTinObjectKhongHienThi.canhbaoKMBSAN > 0)
+                if (DungChung.configs.thongTinObjectKhongHienThi.canhbaoKMBSAN > 0)
                 {
-                    switch (MainForm.configs.thongTinObjectKhongHienThi.canhbaoKMBSAN)
+                    switch (DungChung.configs.thongTinObjectKhongHienThi.canhbaoKMBSAN)
                     {
                         case 1://khuon mat
-                            if (MainForm.configs.thongTinObjectKhongHienThi.loaiCanhBaoChiTiet == "KhuonMatCanhBao")
+                            if (DungChung.configs.thongTinObjectKhongHienThi.loaiCanhBaoChiTiet == "KhuonMatCanhBao")
                             {
                                 foreach (Control control in flpKMCanhBao.Controls)
                                 {
                                     if (control is panelKhuonMat2Anh)
                                     {
-                                        if (((panelKhuonMat2Anh)control).ObjectKM.IdEvent == MainForm.configs.thongTinObjectKhongHienThi.idEvent)
+                                        if (((panelKhuonMat2Anh)control).ObjectKM.IdEvent == DungChung.configs.thongTinObjectKhongHienThi.idEvent)
                                         {
                                             flpKMCanhBao.Controls.Remove(control);
                                             break;
@@ -613,13 +612,13 @@ namespace STM_KhaiThac_AnNinh.Forms.BaoCao
                                     }
                                 }
                             }
-                            else if (MainForm.configs.thongTinObjectKhongHienThi.loaiCanhBaoChiTiet == "KhuonMat")
+                            else if (DungChung.configs.thongTinObjectKhongHienThi.loaiCanhBaoChiTiet == "KhuonMat")
                             {
                                 foreach (Control control in flpKhuonMat.Controls)
                                 {
                                     if (control is panelKhuonMat1Anh)
                                     {
-                                        if (((panelKhuonMat1Anh)control).ObjectKM.IdEvent == MainForm.configs.thongTinObjectKhongHienThi.idEvent)
+                                        if (((panelKhuonMat1Anh)control).ObjectKM.IdEvent == DungChung.configs.thongTinObjectKhongHienThi.idEvent)
                                         {
                                             flpKhuonMat.Controls.Remove(control);
                                             break;
@@ -629,7 +628,7 @@ namespace STM_KhaiThac_AnNinh.Forms.BaoCao
                             }
                             break;
                         case 2://bien so
-                            if (MainForm.configs.thongTinObjectKhongHienThi.loaiCanhBaoChiTiet == "BienSoCanhBao")
+                            if (DungChung.configs.thongTinObjectKhongHienThi.loaiCanhBaoChiTiet == "BienSoCanhBao")
                             {
                                 foreach (Control control in flpBSCanhBao.Controls)
                                 {
@@ -638,7 +637,7 @@ namespace STM_KhaiThac_AnNinh.Forms.BaoCao
                                     }
                                 }
                             }
-                            else if (MainForm.configs.thongTinObjectKhongHienThi.loaiCanhBaoChiTiet == "BienSo")
+                            else if (DungChung.configs.thongTinObjectKhongHienThi.loaiCanhBaoChiTiet == "BienSo")
                             {
                             }
                             break;
@@ -648,7 +647,7 @@ namespace STM_KhaiThac_AnNinh.Forms.BaoCao
                             break;
                     }
 
-                    MainForm.configs.thongTinObjectKhongHienThi = new ThongTinObjectKhongHienThi();
+                    DungChung.configs.thongTinObjectKhongHienThi = new ThongTinObjectKhongHienThi();
                 }
                 #endregion
             }

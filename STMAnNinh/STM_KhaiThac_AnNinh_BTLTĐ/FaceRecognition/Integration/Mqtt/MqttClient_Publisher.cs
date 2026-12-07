@@ -11,7 +11,6 @@ using MQTTnet.Extensions.ManagedClient;
 using MQTTnet.Formatter;
 using MQTTnet.Protocol;
 using STM_KhaiThac_AnNinh.Core;
-using STM_KhaiThac_AnNinh.Forms.Main;
 
 namespace STM_KhaiThac_AnNinh.Integration.Mqtt
 {
@@ -87,7 +86,7 @@ namespace STM_KhaiThac_AnNinh.Integration.Mqtt
         {
             if (string.IsNullOrEmpty(clientID))
             {
-                clientID = "ClientPublisher_" + MainForm.configs.GetSyncID();
+                clientID = "ClientPublisher_" + DungChung.configs.GetSyncID();
             }
 
             try

@@ -8,7 +8,6 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 using STM_KhaiThac_AnNinh.Core;
-using STM_KhaiThac_AnNinh.Forms.Main;
 using STM_KhaiThac_AnNinh.Forms.QuanLyNhanVien;
 
 namespace STM_KhaiThac_AnNinh.Forms.PhanTich
@@ -48,12 +47,12 @@ namespace STM_KhaiThac_AnNinh.Forms.PhanTich
             else
                 FullScreen();
 
-            if (MainForm.configs.dsPhongBan.Count > 0)
+            if (DungChung.configs.dsPhongBan.Count > 0)
             {
-                for (int i = 0; i < MainForm.configs.dsPhongBan.Count; i++)
+                for (int i = 0; i < DungChung.configs.dsPhongBan.Count; i++)
                 {
-                    if (MainForm.configs.dsPhongBan[i] != "")
-                        cbxPhongBan.Items.Add(MainForm.configs.dsPhongBan[i]);
+                    if (DungChung.configs.dsPhongBan[i] != "")
+                        cbxPhongBan.Items.Add(DungChung.configs.dsPhongBan[i]);
                 }
             }
             cbxPhongBan.SelectedIndex = 0;
@@ -116,9 +115,9 @@ namespace STM_KhaiThac_AnNinh.Forms.PhanTich
             if (cbxPhongBan.SelectedIndex > 0)
                 printTitle2 += "Phòng ban ~ " + cbxPhongBan.Text + "; ";
 
-            DataTable dtTongHop = MainForm.configs.Repo.Reports.AttendanceSummary(dateFrom, dateTo, txtTenNhanVienTimKiem.Text,
+            DataTable dtTongHop = DungChung.configs.Repo.Reports.AttendanceSummary(dateFrom, dateTo, txtTenNhanVienTimKiem.Text,
                 cbxPhongBan.SelectedIndex > 0 ? cbxPhongBan.Text : "", cbxBaoCao.SelectedIndex, dtpCa1From.Value.TimeOfDay, dtpCa1To.Value.TimeOfDay);
-            MainForm.configs.DisplaySummary(dataGridView1, dtTongHop, dtpCa1From.Text, dtpCa1To.Text);
+            DungChung.configs.DisplaySummary(dataGridView1, dtTongHop, dtpCa1From.Text, dtpCa1To.Text);
 
             btnExport.Enabled = btnPrintPreview.Enabled = dataGridView1.RowCount > 0;
         }

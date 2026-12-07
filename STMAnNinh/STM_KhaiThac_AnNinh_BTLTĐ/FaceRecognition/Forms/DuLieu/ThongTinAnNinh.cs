@@ -15,7 +15,6 @@ using System.Threading.Tasks;
 using System.Windows.Forms;
 using static SilverSea.Video.Tools.CHCNetSDK;
 using STM_KhaiThac_AnNinh.Core;
-using STM_KhaiThac_AnNinh.Forms.Main;
 using STM_KhaiThac_AnNinh.Models.AI;
 
 
@@ -111,9 +110,9 @@ namespace STM_KhaiThac_AnNinh.Forms.DuLieu
                     lblBienSo.Text = StaticPool.language != "en-US" ? "NGƯỜI NẰM XUỐNG NỀN" : "PERSON LIES ON THE GROUND";
                 }
 
-                MainForm.configs.LoadAnh(objectAN.PathImageAIObj, picObject);
-                MainForm.configs.LoadAnh(objectAN.PathImageToanCanhVeHinh, picAnhToanCanh);
-                MainForm.configs.LoadAnh(objectAN.PathImageToanCanhVeHinh + "KM.jpg", picKM);
+                DungChung.configs.LoadAnh(objectAN.PathImageAIObj, picObject);
+                DungChung.configs.LoadAnh(objectAN.PathImageToanCanhVeHinh, picAnhToanCanh);
+                DungChung.configs.LoadAnh(objectAN.PathImageToanCanhVeHinh + "KM.jpg", picKM);
 
                 btnBatZoom.Visible = true; // ảnh tải nền nên chưa có Image ở đây; ảnh được lưu khi bấm Zoom
                 txtTenDiemGS.Text = StaticPool.language != "en-US" ? "Tên điểm GS: " : "Location: " + objectAN.TenCam;
@@ -173,7 +172,7 @@ namespace STM_KhaiThac_AnNinh.Forms.DuLieu
                         if (currentPicAnh != null)
                         {
                             string copyAdrress = saveFileDialog1.FileName;
-                            MainForm.configs.SaveImage(currentPicAnh, copyAdrress);
+                            DungChung.configs.SaveImage(currentPicAnh, copyAdrress);
                         }
                     }
                 }
@@ -291,7 +290,7 @@ namespace STM_KhaiThac_AnNinh.Forms.DuLieu
             if (picAnhToanCanh.Image == null) return;
             btnBatZoom.Text = StaticPool.language != "en-US" ? "Tắt Zoom" : "Close zoom";
             btnBatZoom.BringToFront();
-            MainForm.configs.SaveImage((Bitmap)picAnhToanCanh.Image, Application.StartupPath + "/XemAnh/XemAnh.jpg");
+            DungChung.configs.SaveImage((Bitmap)picAnhToanCanh.Image, Application.StartupPath + "/XemAnh/XemAnh.jpg");
             panelXemAnh.Visible = true;
             chromiumWebBrowser1.LoadUrl("file:///" + Application.StartupPath + "/XemAnh/XemAnh.html?t=" + DateTime.Now.Ticks);
         }
@@ -324,14 +323,14 @@ namespace STM_KhaiThac_AnNinh.Forms.DuLieu
         {
             try
             {
-                DataTable dt = MainForm.configs.Repo.RecordingFiles.GetLatestBefore(Convert.ToInt32(objectAN.MaSoDiemGS), Convert.ToDateTime(objectAN.EventDateTime));
+                DataTable dt = DungChung.configs.Repo.RecordingFiles.GetLatestBefore(Convert.ToInt32(objectAN.MaSoDiemGS), Convert.ToDateTime(objectAN.EventDateTime));
                 if (dt != null && dt.Rows.Count > 0)
                 {
                     DataRow dtr = dt.Rows[0];
                     string fileGhiHinh = dtr["Location"].ToString();
                     DateTime CreationTime = Convert.ToDateTime(dtr["CreationTime"].ToString());
                     double deltatime = (objectAN.EventDateTime - CreationTime).TotalSeconds;
-                    MainForm.configs.MoVideoTuView100(deltatime, fileGhiHinh);
+                    DungChung.configs.MoVideoTuView100(deltatime, fileGhiHinh);
                 }
             }
             catch (Exception ex)

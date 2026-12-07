@@ -2,7 +2,6 @@
 using System.Collections.Generic;
 using System.Windows.Forms;
 using STM_KhaiThac_AnNinh.Core;
-using STM_KhaiThac_AnNinh.Forms.Main;
 using STM_KhaiThac_AnNinh.Models.NguoiDung;
 
 namespace STM_KhaiThac_AnNinh.Forms.HeThong
@@ -40,7 +39,7 @@ namespace STM_KhaiThac_AnNinh.Forms.HeThong
             btnOK.Enabled = txtRoleName.Text.Trim() != "";
             try
             {
-                dgvPermissions.Bind(MainForm.configs.GetAllPermissions(), role.Permissions);
+                dgvPermissions.Bind(DungChung.configs.GetAllPermissions(), role.Permissions);
             }
             catch (Exception ex)
             {
@@ -54,7 +53,7 @@ namespace STM_KhaiThac_AnNinh.Forms.HeThong
             string name = txtRoleName.Text.Trim();
             if (name != role.RoleName)
             {
-                if (MainForm.configs.roles.GetRoleByName(name) != null)
+                if (DungChung.configs.roles.GetRoleByName(name) != null)
                 {
                     MessageBox.Show(StaticPool.language != "en-US" ? "Đã tồn tại Vai trò này. Hãy nhập tên khác." : "This Role already exists. Please enter another name.", StaticPool.Information, MessageBoxButtons.OK, MessageBoxIcon.Warning);
                     return;

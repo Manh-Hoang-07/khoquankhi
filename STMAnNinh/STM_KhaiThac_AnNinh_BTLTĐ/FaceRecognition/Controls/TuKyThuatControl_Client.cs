@@ -9,7 +9,6 @@ using System.Windows.Forms;
 using Newtonsoft.Json;
 using SilverSea.Video.Tools;
 using STM_KhaiThac_AnNinh.Core;
-using STM_KhaiThac_AnNinh.Forms.Main;
 using STM_KhaiThac_AnNinh.Models.DoiTuong;
 using STM_KhaiThac_AnNinh.Models.Mqtt;
 
@@ -79,7 +78,7 @@ namespace STM_KhaiThac_AnNinh.Controls
             var usedModules = new List<IoModuleObject>();
             foreach (AlarmPointObject a in tuKyThuatObject.AlarmPoints)
             {
-                IoModuleObject m = MainForm.configs.GetIoModule(a.IoModuleID);
+                IoModuleObject m = DungChung.configs.GetIoModule(a.IoModuleID);
                 if (m != null && !usedModules.Contains(m)) usedModules.Add(m);
             }
             foreach (IoModuleObject m in usedModules)
@@ -93,7 +92,7 @@ namespace STM_KhaiThac_AnNinh.Controls
             // các điểm báo động
             foreach (AlarmPointObject a in tuKyThuatObject.AlarmPoints)
             {
-                IoModuleObject m = MainForm.configs.GetIoModule(a.IoModuleID);
+                IoModuleObject m = DungChung.configs.GetIoModule(a.IoModuleID);
                 var row = new ItemRow { Name = a.Name, Ip = m != null ? m.IP : "" };
                 AddRow(row, row.Name, ref y);
                 SetRow(row, Properties.Resources.NA, row.Name, Color.Black);
@@ -141,9 +140,9 @@ namespace STM_KhaiThac_AnNinh.Controls
         // an toàn đa luồng (BackgroundWorker): đi qua SetControlPropertyValue như các điều khiển khác
         private void SetRow(ItemRow r, Image image, string text, Color color)
         {
-            MainForm.configs.SetControlPropertyValue(r.Pic, "Image", image);
-            MainForm.configs.SetControlPropertyValue(r.Lbl, "Text", text);
-            MainForm.configs.SetControlPropertyValue(r.Lbl, "ForeColor", color);
+            DungChung.configs.SetControlPropertyValue(r.Pic, "Image", image);
+            DungChung.configs.SetControlPropertyValue(r.Lbl, "Text", text);
+            DungChung.configs.SetControlPropertyValue(r.Lbl, "ForeColor", color);
         }
         #endregion
 
@@ -250,13 +249,13 @@ namespace STM_KhaiThac_AnNinh.Controls
 
                         if (m.isCoCanhBao)
                         {
-                            MainForm.configs.SetControlPropertyValue(lblTenTu, "BackColor", Color.Red);
-                            MainForm.configs.SetControlPropertyValue(lblTenTu, "ForeColor", Color.Yellow);
+                            DungChung.configs.SetControlPropertyValue(lblTenTu, "BackColor", Color.Red);
+                            DungChung.configs.SetControlPropertyValue(lblTenTu, "ForeColor", Color.Yellow);
                         }
                         else
                         {
-                            MainForm.configs.SetControlPropertyValue(lblTenTu, "BackColor", Color.LightGreen);
-                            MainForm.configs.SetControlPropertyValue(lblTenTu, "ForeColor", Color.Black);
+                            DungChung.configs.SetControlPropertyValue(lblTenTu, "BackColor", Color.LightGreen);
+                            DungChung.configs.SetControlPropertyValue(lblTenTu, "ForeColor", Color.Black);
                         }
                     }
 

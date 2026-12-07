@@ -7,7 +7,6 @@ using System.Linq;
 using System.Text;
 using System.Windows.Forms;
 using STM_KhaiThac_AnNinh.Core;
-using STM_KhaiThac_AnNinh.Forms.Main;
 
 namespace STM_KhaiThac_AnNinh.Forms.DuLieu
 {
@@ -27,11 +26,11 @@ namespace STM_KhaiThac_AnNinh.Forms.DuLieu
 
         private void frmCustomer_Load(object sender, EventArgs e)
         {
-            if (MainForm.configs.dsGhiChuXuLyCanhBao.Count > 0)
+            if (DungChung.configs.dsGhiChuXuLyCanhBao.Count > 0)
             {
-                for (int i = 0; i < MainForm.configs.dsGhiChuXuLyCanhBao.Count; i++)
+                for (int i = 0; i < DungChung.configs.dsGhiChuXuLyCanhBao.Count; i++)
                 {
-                    dataGridView1.Rows.Add(dataGridView1.RowCount + 1, MainForm.configs.dsGhiChuXuLyCanhBao[i]);
+                    dataGridView1.Rows.Add(dataGridView1.RowCount + 1, DungChung.configs.dsGhiChuXuLyCanhBao[i]);
                 }
             }
             dataGridView1.Rows.Add(dataGridView1.RowCount + 1, StaticPool.language != "en-US" ? "Bỏ qua" : "Skip");

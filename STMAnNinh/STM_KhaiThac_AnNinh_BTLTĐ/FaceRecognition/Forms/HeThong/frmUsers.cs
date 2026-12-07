@@ -32,10 +32,10 @@ namespace STM_KhaiThac_AnNinh.Forms.HeThong
         {
 
 
-            MainForm.configs.DisplayRoles(dataGridViewRole, "");
+            DungChung.configs.DisplayRoles(dataGridViewRole, "");
             btnSuaRole.Enabled = btnXoaRole.Enabled = dataGridViewRole.RowCount > 0;
 
-            MainForm.configs.DisplayUsers(dataGridViewUser, "");
+            DungChung.configs.DisplayUsers(dataGridViewUser, "");
             btnSuaUser.Enabled = btnXoaUser.Enabled = dataGridViewUser.RowCount > 0;
 
         }
@@ -44,10 +44,10 @@ namespace STM_KhaiThac_AnNinh.Forms.HeThong
         {
             frmUser frm = new frmUser();
             User userNew = new User();
-            Role role = MainForm.configs.roles[0];
+            Role role = DungChung.configs.roles[0];
             if (dataGridViewRole.CurrentRow.Index > 0)
             {
-                role = MainForm.configs.roles.GetRoleByName(dataGridViewRole.CurrentRow.Cells["RoleName"].Value.ToString());                
+                role = DungChung.configs.roles.GetRoleByName(dataGridViewRole.CurrentRow.Cells["RoleName"].Value.ToString());                
             }
             if (role != null)
             {
@@ -58,15 +58,15 @@ namespace STM_KhaiThac_AnNinh.Forms.HeThong
             frm.User = userNew;
             if (frm.ShowDialog() == DialogResult.OK)
             {
-                if (MainForm.configs.AddUser(frm.User))
+                if (DungChung.configs.AddUser(frm.User))
                 {
                     if (dataGridViewRole.CurrentRow.Index == 0)
-                        MainForm.configs.DisplayUsers(dataGridViewUser, frm.User.Login);
+                        DungChung.configs.DisplayUsers(dataGridViewUser, frm.User.Login);
                     else
                     {
                         if (role != null)
                         {
-                            MainForm.configs.DisplayUsers(dataGridViewUser, frm.User.Login, role.ID);
+                            DungChung.configs.DisplayUsers(dataGridViewUser, frm.User.Login, role.ID);
                         }
                     }
                     btnSuaUser.Enabled = btnXoaUser.Enabled = dataGridViewUser.RowCount > 0;
@@ -80,7 +80,7 @@ namespace STM_KhaiThac_AnNinh.Forms.HeThong
             {
                 DataGridViewRow row = dataGridViewUser.CurrentRow;
 
-                User user = MainForm.configs.users.GetUserByLogin(row.Cells["Logins"].Value.ToString());
+                User user = DungChung.configs.users.GetUserByLogin(row.Cells["Logins"].Value.ToString());
                 if (user != null)
                 {
                     frmUser frm = new frmUser();
@@ -88,16 +88,16 @@ namespace STM_KhaiThac_AnNinh.Forms.HeThong
 
                     if (frm.ShowDialog() == DialogResult.OK)
                     {
-                        if (MainForm.configs.EditUser(user, frm.User))
+                        if (DungChung.configs.EditUser(user, frm.User))
                         {
                             if (dataGridViewRole.CurrentRow.Index == 0)
-                                MainForm.configs.DisplayUsers(dataGridViewUser, frm.User.Login);
+                                DungChung.configs.DisplayUsers(dataGridViewUser, frm.User.Login);
                             else
                             {
-                                Role role = MainForm.configs.roles.GetRoleByName(dataGridViewRole.CurrentRow.Cells["RoleName"].Value.ToString());
+                                Role role = DungChung.configs.roles.GetRoleByName(dataGridViewRole.CurrentRow.Cells["RoleName"].Value.ToString());
                                 if (role != null)
                                 {
-                                    MainForm.configs.DisplayUsers(dataGridViewUser, frm.User.Login, role.ID);
+                                    DungChung.configs.DisplayUsers(dataGridViewUser, frm.User.Login, role.ID);
                                 }
                             }
                             btnSuaUser.Enabled = btnXoaUser.Enabled = dataGridViewUser.RowCount > 0;
@@ -113,19 +113,19 @@ namespace STM_KhaiThac_AnNinh.Forms.HeThong
             {
                 DataGridViewRow row = dataGridViewUser.CurrentRow;
 
-                User user = MainForm.configs.users.GetUserByLogin(row.Cells["Logins"].Value.ToString());
-                if (user != null && user != MainForm.configs.currentUser)
+                User user = DungChung.configs.users.GetUserByLogin(row.Cells["Logins"].Value.ToString());
+                if (user != null && user != DungChung.configs.currentUser)
                 {
-                    if (MainForm.configs.DeleteUser(user))
+                    if (DungChung.configs.DeleteUser(user))
                     {
                         if (dataGridViewRole.CurrentRow.Index == 0)
-                            MainForm.configs.DisplayUsers(dataGridViewUser, "");
+                            DungChung.configs.DisplayUsers(dataGridViewUser, "");
                         else
                         {
-                            Role role = MainForm.configs.roles.GetRoleByName(dataGridViewRole.CurrentRow.Cells["RoleName"].Value.ToString());
+                            Role role = DungChung.configs.roles.GetRoleByName(dataGridViewRole.CurrentRow.Cells["RoleName"].Value.ToString());
                             if (role != null)
                             {
-                                MainForm.configs.DisplayUsers(dataGridViewUser, "", role.ID);
+                                DungChung.configs.DisplayUsers(dataGridViewUser, "", role.ID);
                             }
                         }
                         btnSuaUser.Enabled = btnXoaUser.Enabled = dataGridViewUser.RowCount > 0;
@@ -139,9 +139,9 @@ namespace STM_KhaiThac_AnNinh.Forms.HeThong
             frmRole frm = new frmRole();
             if (frm.ShowDialog() == DialogResult.OK)
             {
-                if (MainForm.configs.AddRole(frm.Role))
+                if (DungChung.configs.AddRole(frm.Role))
                 {
-                    MainForm.configs.DisplayRoles(dataGridViewRole, frm.Role.RoleName);
+                    DungChung.configs.DisplayRoles(dataGridViewRole, frm.Role.RoleName);
                     btnSuaRole.Enabled = btnXoaRole.Enabled = dataGridViewRole.RowCount > 0;
                 }
             }
@@ -153,7 +153,7 @@ namespace STM_KhaiThac_AnNinh.Forms.HeThong
             {
                 DataGridViewRow row = dataGridViewRole.CurrentRow;
 
-                Role role = MainForm.configs.roles.GetRoleByName(row.Cells["RoleName"].Value.ToString());
+                Role role = DungChung.configs.roles.GetRoleByName(row.Cells["RoleName"].Value.ToString());
                 if (role != null)
                 {
                     frmRole frm = new frmRole();
@@ -161,9 +161,9 @@ namespace STM_KhaiThac_AnNinh.Forms.HeThong
 
                     if (frm.ShowDialog() == DialogResult.OK)
                     {
-                        if (MainForm.configs.EditRole(role, frm.Role))
+                        if (DungChung.configs.EditRole(role, frm.Role))
                         {
-                            MainForm.configs.DisplayRoles(dataGridViewRole, frm.Role.RoleName);
+                            DungChung.configs.DisplayRoles(dataGridViewRole, frm.Role.RoleName);
                             btnSuaRole.Enabled = btnXoaRole.Enabled = dataGridViewRole.RowCount > 0;
                         }
                     }
@@ -177,16 +177,16 @@ namespace STM_KhaiThac_AnNinh.Forms.HeThong
             {
                 DataGridViewRow row = dataGridViewRole.CurrentRow;
 
-                Role role = MainForm.configs.roles.GetRoleByName(row.Cells["RoleName"].Value.ToString());
+                Role role = DungChung.configs.roles.GetRoleByName(row.Cells["RoleName"].Value.ToString());
                 if (role != null)
                 {
-                    if (role.ID != MainForm.configs.currentUser.RoleId)
+                    if (role.ID != DungChung.configs.currentUser.RoleId)
                     {
                         frmDeleteRole frm = new frmDeleteRole();
                         frm.Role = role;
                         if (frm.ShowDialog() == DialogResult.OK)
                         {
-                            MainForm.configs.DisplayRoles(dataGridViewRole, "");
+                            DungChung.configs.DisplayRoles(dataGridViewRole, "");
                             btnSuaRole.Enabled = btnXoaRole.Enabled = dataGridViewRole.RowCount > 0;
                         }
                     }
@@ -227,16 +227,16 @@ namespace STM_KhaiThac_AnNinh.Forms.HeThong
             {
                 if (dataGridViewRole.CurrentRow.Index > 0)
                 {
-                    Role role = MainForm.configs.roles.GetRoleByName(dataGridViewRole.CurrentRow.Cells["RoleName"].Value.ToString());
+                    Role role = DungChung.configs.roles.GetRoleByName(dataGridViewRole.CurrentRow.Cells["RoleName"].Value.ToString());
                     if (role != null)
                     {
-                        MainForm.configs.DisplayUsers(dataGridViewUser, "", role.ID);
+                        DungChung.configs.DisplayUsers(dataGridViewUser, "", role.ID);
                         btnSuaUser.Enabled = btnXoaUser.Enabled = dataGridViewUser.RowCount > 0;
                     }
                 }
                 else if (dataGridViewRole.CurrentRow.Index == 0)//hien tat ca
                 {
-                    MainForm.configs.DisplayUsers(dataGridViewUser, "");
+                    DungChung.configs.DisplayUsers(dataGridViewUser, "");
                     btnSuaUser.Enabled = btnXoaUser.Enabled = dataGridViewUser.RowCount > 0;
                 }
             }

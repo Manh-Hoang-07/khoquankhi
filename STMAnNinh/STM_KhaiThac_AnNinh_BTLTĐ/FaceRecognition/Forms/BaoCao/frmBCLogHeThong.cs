@@ -9,7 +9,6 @@ using System.Threading.Tasks;
 using System.Windows.Forms;
 using SilverSea.Untilities;
 using STM_KhaiThac_AnNinh.Core;
-using STM_KhaiThac_AnNinh.Forms.Main;
 using Win32 = STM_KhaiThac_AnNinh.Core.Win32;
 
 namespace STM_KhaiThac_AnNinh.Forms.BaoCao
@@ -41,7 +40,7 @@ namespace STM_KhaiThac_AnNinh.Forms.BaoCao
             panelThangNam.Location = new Point(26, 61);
             panelThangNam.Visible = false;
 
-            DateTime dateTime = MainForm.configs.GetDateTimeFromServer();
+            DateTime dateTime = DungChung.configs.GetDateTimeFromServer();
             cbxYear.Items.Add(dateTime.Year);
             cbxYear.Items.Add(dateTime.Year - 1);
             cbxYear.Items.Add(dateTime.Year - 2);
@@ -111,7 +110,7 @@ namespace STM_KhaiThac_AnNinh.Forms.BaoCao
                     printTitle1 = StaticPool.language != "en-US" ? "Quý " : "Quarter " + cbxQuy.Text + StaticPool.language != "en-US" ? " năm " : " year " + cbxYear.Text;
                 }
 
-                DataTable dtLog = MainForm.configs.Repo.Reports.Logs(dateFrom, dateTo, "", "", true);
+                DataTable dtLog = DungChung.configs.Repo.Reports.Logs(dateFrom, dateTo, "", "", true);
                 baoCaoLog(dataGridView, dtLog);
             }
             catch (Exception ex)
@@ -154,8 +153,8 @@ namespace STM_KhaiThac_AnNinh.Forms.BaoCao
             ExportDGV.PrintDateTime = true;
             ExportDGV.PrintNotice = false;
             ExportDGV.FitToPageWidth = false;
-            ExportDGV.CompanyName = MainForm.configs.companyName;
-            ExportDGV.CompanyAddress = MainForm.configs.companyAddress;
+            ExportDGV.CompanyName = DungChung.configs.companyName;
+            ExportDGV.CompanyAddress = DungChung.configs.companyAddress;
             ExportDGV.Export(dataGridView);
         }
 

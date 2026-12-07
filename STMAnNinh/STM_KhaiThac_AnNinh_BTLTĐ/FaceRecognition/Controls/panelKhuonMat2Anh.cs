@@ -10,8 +10,8 @@ using System.Windows.Forms;
 using System.Threading;
 using System.IO;
 using STM_KhaiThac_AnNinh.Forms.DuLieu;
-using STM_KhaiThac_AnNinh.Forms.Main;
 using STM_KhaiThac_AnNinh.Models.AI;
+using STM_KhaiThac_AnNinh.Core;
 
 namespace STM_KhaiThac_AnNinh.Controls
 {
@@ -40,28 +40,28 @@ namespace STM_KhaiThac_AnNinh.Controls
 
                 if (objectKM.Nhom.ToUpper().Contains("NHÂN VIÊN") || objectKM.Nhom.ToUpper().Contains("EMPLOYEE"))
                 {
-                    MainForm.configs.SetControlPropertyValue(labelThongTin, "BackColor", Color.Black);
+                    DungChung.configs.SetControlPropertyValue(labelThongTin, "BackColor", Color.Black);
                 }
                 else if (objectKM.Nhom == "VIP")
                 {
-                    MainForm.configs.SetControlPropertyValue(labelThongTin, "BackColor", Color.FromArgb(230, 26, 35));
+                    DungChung.configs.SetControlPropertyValue(labelThongTin, "BackColor", Color.FromArgb(230, 26, 35));
                 }
                 else
                 {
-                    MainForm.configs.SetControlPropertyValue(labelThongTin, "BackColor", Color.FromArgb(170, 128, 0));
+                    DungChung.configs.SetControlPropertyValue(labelThongTin, "BackColor", Color.FromArgb(170, 128, 0));
                 }
-                MainForm.configs.SetControlPropertyValue(labelThongTin, "ForeColor", Color.White);
-                MainForm.configs.SetControlPropertyValue(labelThongTin, "Text", objectKM.TenDoiTuong + "\n" + objectKM.TenCam + " - " + objectKM.EventDateTime.ToString("HH:mm:ss"));
+                DungChung.configs.SetControlPropertyValue(labelThongTin, "ForeColor", Color.White);
+                DungChung.configs.SetControlPropertyValue(labelThongTin, "Text", objectKM.TenDoiTuong + "\n" + objectKM.TenCam + " - " + objectKM.EventDateTime.ToString("HH:mm:ss"));
 
 
 
 
-                MainForm.configs.LoadAnh(value.FileAnhTrungKhop + "KM.jpg", picDangKy);
-                MainForm.configs.LoadAnh(value.PathImageAIObj, pictureBoxFaceImage);
+                DungChung.configs.LoadAnh(value.FileAnhTrungKhop + "KM.jpg", picDangKy);
+                DungChung.configs.LoadAnh(value.PathImageAIObj, pictureBoxFaceImage);
 
                 if (value.IsGiaMao)
                 {
-                    MainForm.configs.SetControlPropertyValue(picGiaMao, "Image", Properties.Resources.giamao);
+                    DungChung.configs.SetControlPropertyValue(picGiaMao, "Image", Properties.Resources.giamao);
 
                 }
             }

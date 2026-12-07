@@ -31,7 +31,6 @@ using System.Security.Policy;
 using System.Diagnostics;
 using static System.Windows.Forms.VisualStyles.VisualStyleElement.TrackBar;
 using STM_KhaiThac_AnNinh.Data.Repository;
-using STM_KhaiThac_AnNinh.Forms.Main;
 using STM_KhaiThac_AnNinh.Models.AI;
 using RestSharp;
 
@@ -250,20 +249,20 @@ namespace STM_KhaiThac_AnNinh.Core
             try
             {
                 StopMQTT_Subcriber();
-                Configuration.logger.Information("start MQTT " + MainForm.configs.thongTinMQTTServer.serverIP.ToString());
-                MainForm.configs.mqtt_Subscriber.ServerIP = MainForm.configs.thongTinMQTTServer.serverIP;
+                Configuration.logger.Information("start MQTT " + DungChung.configs.thongTinMQTTServer.serverIP.ToString());
+                DungChung.configs.mqtt_Subscriber.ServerIP = DungChung.configs.thongTinMQTTServer.serverIP;
 
-                MainForm.configs.mqtt_Subscriber.serverPort = MainForm.configs.thongTinMQTTServer.serverPort;//1883;
-                MainForm.configs.mqtt_Subscriber.NewAIEvent += Mqtt_Subscriber_NewAIEvent;
-                MainForm.configs.mqtt_Subscriber.Start();
+                DungChung.configs.mqtt_Subscriber.serverPort = DungChung.configs.thongTinMQTTServer.serverPort;//1883;
+                DungChung.configs.mqtt_Subscriber.NewAIEvent += Mqtt_Subscriber_NewAIEvent;
+                DungChung.configs.mqtt_Subscriber.Start();
 
-                MainForm.configs.mqtt_Subscriber.Subscribe("STM_AnNinh/BienSo");
-                MainForm.configs.mqtt_Subscriber.Subscribe("STM_AnNinh/AnNinh");
-                MainForm.configs.mqtt_Subscriber.Subscribe("STM_AnNinh/KhuonMat");
-                MainForm.configs.mqtt_Subscriber.Subscribe("STM_AnNinh/Cam");
+                DungChung.configs.mqtt_Subscriber.Subscribe("STM_AnNinh/BienSo");
+                DungChung.configs.mqtt_Subscriber.Subscribe("STM_AnNinh/AnNinh");
+                DungChung.configs.mqtt_Subscriber.Subscribe("STM_AnNinh/KhuonMat");
+                DungChung.configs.mqtt_Subscriber.Subscribe("STM_AnNinh/Cam");
 
-                MainForm.configs.mqtt_Subscriber_Device.ServerIP = MainForm.configs.thongTinMQTTServer.serverIP;
-                MainForm.configs.mqtt_Subscriber_Device.serverPort = MainForm.configs.thongTinMQTTServer.serverPort;//1883;
+                DungChung.configs.mqtt_Subscriber_Device.ServerIP = DungChung.configs.thongTinMQTTServer.serverIP;
+                DungChung.configs.mqtt_Subscriber_Device.serverPort = DungChung.configs.thongTinMQTTServer.serverPort;//1883;
             }
             catch (Exception ex)
             {
@@ -273,8 +272,8 @@ namespace STM_KhaiThac_AnNinh.Core
         }
         public void StopMQTT_Subcriber()
         {
-            MainForm.configs.mqtt_Subscriber.NewAIEvent -= Mqtt_Subscriber_NewAIEvent;
-            MainForm.configs.mqtt_Subscriber.Stop();
+            DungChung.configs.mqtt_Subscriber.NewAIEvent -= Mqtt_Subscriber_NewAIEvent;
+            DungChung.configs.mqtt_Subscriber.Stop();
         }
 
         public Queue listBienSosBCCapNhat = new Queue();

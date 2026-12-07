@@ -25,7 +25,6 @@ using Nest;
 using STM_KhaiThac_AnNinh.Controls;
 using STM_KhaiThac_AnNinh.Core;
 using STM_KhaiThac_AnNinh.Forms.DuLieu;
-using STM_KhaiThac_AnNinh.Forms.Main;
 using STM_KhaiThac_AnNinh.Forms.XemCamera;
 using STM_KhaiThac_AnNinh.Models;
 using STM_KhaiThac_AnNinh.Models.AI;
@@ -81,8 +80,8 @@ namespace STM_KhaiThac_AnNinh.Forms.PhanTich
             
             map.SetPositionByKeywords("Bacgiang, Vietnam");
 
-            MainForm.configs.LoadDiemGiamSat_AnNinh(ref diemGiamSats_AN);
-            MainForm.configs.LoadDiemGiamSat_GiaoThong(ref diemGiamSats_GT);
+            DungChung.configs.LoadDiemGiamSat_AnNinh(ref diemGiamSats_AN);
+            DungChung.configs.LoadDiemGiamSat_GiaoThong(ref diemGiamSats_GT);
 
             cbxViTriCam.Visible = true;
             cbxViTriCam.SelectedIndex = 0;
@@ -118,7 +117,7 @@ namespace STM_KhaiThac_AnNinh.Forms.PhanTich
 
                 ISearchResponse<BienSoLuuES> response = null;
 
-                response = MainForm.configs.clientES.Search<BienSoLuuES>(s => s
+                response = DungChung.configs.clientES.Search<BienSoLuuES>(s => s
                 .Index(tenBang) //or specify index via settings.DefaultIndex("mytweetindex");
                 .TrackTotalHits(true)
                 .From(0)
@@ -441,9 +440,9 @@ namespace STM_KhaiThac_AnNinh.Forms.PhanTich
                     styleBienSo.Width = 33;
                     styleAnNinh.Width = 34;
 
-                    MainForm.configs.isKhuonMatBCCapNhat = true;
-                    MainForm.configs.isBienSoBCCapNhat = true;
-                    MainForm.configs.isAnNinhBCCapNhat = true;
+                    DungChung.configs.isKhuonMatBCCapNhat = true;
+                    DungChung.configs.isBienSoBCCapNhat = true;
+                    DungChung.configs.isAnNinhBCCapNhat = true;
                 }
                 else if (cbxLoaiHienThi.SelectedIndex == 1)
                 {
@@ -452,9 +451,9 @@ namespace STM_KhaiThac_AnNinh.Forms.PhanTich
                     styleBienSo.Width = 50;
                     styleAnNinh.Width = 0;
 
-                    MainForm.configs.isKhuonMatBCCapNhat = true;
-                    MainForm.configs.isBienSoBCCapNhat = true;
-                    MainForm.configs.isAnNinhBCCapNhat = false;
+                    DungChung.configs.isKhuonMatBCCapNhat = true;
+                    DungChung.configs.isBienSoBCCapNhat = true;
+                    DungChung.configs.isAnNinhBCCapNhat = false;
                 }
                 else if (cbxLoaiHienThi.SelectedIndex == 2)
                 {
@@ -462,9 +461,9 @@ namespace STM_KhaiThac_AnNinh.Forms.PhanTich
                     styleKhuonMat.Width = 50;
                     styleBienSo.Width = 0;
                     styleAnNinh.Width = 50;
-                    MainForm.configs.isKhuonMatBCCapNhat = true;
-                    MainForm.configs.isBienSoBCCapNhat = false;
-                    MainForm.configs.isAnNinhBCCapNhat = true;
+                    DungChung.configs.isKhuonMatBCCapNhat = true;
+                    DungChung.configs.isBienSoBCCapNhat = false;
+                    DungChung.configs.isAnNinhBCCapNhat = true;
                 }
                 else if (cbxLoaiHienThi.SelectedIndex == 3)
                 {
@@ -472,36 +471,36 @@ namespace STM_KhaiThac_AnNinh.Forms.PhanTich
                     styleKhuonMat.Width = 0;
                     styleBienSo.Width = 50;
                     styleAnNinh.Width = 50;
-                    MainForm.configs.isKhuonMatBCCapNhat = false;
-                    MainForm.configs.isBienSoBCCapNhat = true;
-                    MainForm.configs.isAnNinhBCCapNhat = true;
+                    DungChung.configs.isKhuonMatBCCapNhat = false;
+                    DungChung.configs.isBienSoBCCapNhat = true;
+                    DungChung.configs.isAnNinhBCCapNhat = true;
                 }
                 else if (cbxLoaiHienThi.SelectedIndex == 4)
                 {
                     styleKhuonMat.Width = 100;
                     styleBienSo.Width = 0;
                     styleAnNinh.Width = 0;
-                    MainForm.configs.isKhuonMatBCCapNhat = true;
-                    MainForm.configs.isBienSoBCCapNhat = false;
-                    MainForm.configs.isAnNinhBCCapNhat = false;
+                    DungChung.configs.isKhuonMatBCCapNhat = true;
+                    DungChung.configs.isBienSoBCCapNhat = false;
+                    DungChung.configs.isAnNinhBCCapNhat = false;
                 }
                 else if (cbxLoaiHienThi.SelectedIndex == 5)
                 {
                     styleKhuonMat.Width = 0;
                     styleBienSo.Width = 100;
                     styleAnNinh.Width = 0;
-                    MainForm.configs.isKhuonMatBCCapNhat = false;
-                    MainForm.configs.isBienSoBCCapNhat = true;
-                    MainForm.configs.isAnNinhBCCapNhat = false;
+                    DungChung.configs.isKhuonMatBCCapNhat = false;
+                    DungChung.configs.isBienSoBCCapNhat = true;
+                    DungChung.configs.isAnNinhBCCapNhat = false;
                 }
                 else if (cbxLoaiHienThi.SelectedIndex == 6)
                 {
                     styleKhuonMat.Width = 0;
                     styleBienSo.Width = 0;
                     styleAnNinh.Width = 100;
-                    MainForm.configs.isKhuonMatBCCapNhat = false;
-                    MainForm.configs.isBienSoBCCapNhat = false;
-                    MainForm.configs.isAnNinhBCCapNhat = true;
+                    DungChung.configs.isKhuonMatBCCapNhat = false;
+                    DungChung.configs.isBienSoBCCapNhat = false;
+                    DungChung.configs.isAnNinhBCCapNhat = true;
                 }
 
             }
@@ -525,20 +524,20 @@ namespace STM_KhaiThac_AnNinh.Forms.PhanTich
                 {
                     styleBanDoSo.Height = 75;
                     styleCanhBao.Height = 25;
-                    MainForm.configs.isDangChayBaoCaoCapNhatBanDoSo = true;
-                    MainForm.configs.isKhuonMatBCCapNhat = true;
-                    MainForm.configs.isBienSoBCCapNhat = true;
-                    MainForm.configs.isAnNinhBCCapNhat = true;
+                    DungChung.configs.isDangChayBaoCaoCapNhatBanDoSo = true;
+                    DungChung.configs.isKhuonMatBCCapNhat = true;
+                    DungChung.configs.isBienSoBCCapNhat = true;
+                    DungChung.configs.isAnNinhBCCapNhat = true;
                     cbxLoaiHienThi.SelectedIndex = 0;
                 }
                 else
                 {
                     styleBanDoSo.Height = 100;
                     styleCanhBao.Height = 0;
-                    MainForm.configs.isDangChayBaoCaoCapNhatBanDoSo = false;
-                    MainForm.configs.isKhuonMatBCCapNhat = false;
-                    MainForm.configs.isBienSoBCCapNhat = false;
-                    MainForm.configs.isAnNinhBCCapNhat = false;
+                    DungChung.configs.isDangChayBaoCaoCapNhatBanDoSo = false;
+                    DungChung.configs.isKhuonMatBCCapNhat = false;
+                    DungChung.configs.isBienSoBCCapNhat = false;
+                    DungChung.configs.isAnNinhBCCapNhat = false;
                     cbxLoaiHienThi.SelectedIndex = 0;
                 }
             }
@@ -571,11 +570,11 @@ namespace STM_KhaiThac_AnNinh.Forms.PhanTich
             {
                 this.Invoke((MethodInvoker)delegate
                 {
-                    while (MainForm.configs.listKhuonMatsBCCapNhat.Count > 0)
+                    while (DungChung.configs.listKhuonMatsBCCapNhat.Count > 0)
                     {
                         try
                         {
-                            string data = (string)MainForm.configs.listKhuonMatsBCCapNhat.Dequeue();
+                            string data = (string)DungChung.configs.listKhuonMatsBCCapNhat.Dequeue();
 
                             MQTT_WebBaoCao_KM mqtt_WebBaoCao_KM = JsonConvert.DeserializeObject<MQTT_WebBaoCao_KM>(data);
                             if (mqtt_WebBaoCao_KM.isThemMoi)
@@ -593,12 +592,12 @@ namespace STM_KhaiThac_AnNinh.Forms.PhanTich
                                         flpKMCanhBao.Controls.RemoveAt(flpKMCanhBao.Controls.Count - 1);
                                     }
 
-                                    if (MainForm.configs.thoiGianHienCanhBaoPopup > 0)
+                                    if (DungChung.configs.thoiGianHienCanhBaoPopup > 0)
                                     {
                                         ThongTinKhuonMatGiong frm = new ThongTinKhuonMatGiong();
                                         frm.ObjectKM.IdEvent = mqtt_WebBaoCao_KM.IDEvent;
                                         frm.ObjectKM.EventDateTime = DateTime.ParseExact(mqtt_WebBaoCao_KM.thoiGian, "dd/MM/yyyy HH:mm:ss", CultureInfo.InvariantCulture);
-                                        frm.CountDemNguoc = MainForm.configs.thoiGianHienCanhBaoPopup;
+                                        frm.CountDemNguoc = DungChung.configs.thoiGianHienCanhBaoPopup;
                                         frm.ShowDialog();
                                     }
                                 }                             
@@ -635,11 +634,11 @@ namespace STM_KhaiThac_AnNinh.Forms.PhanTich
             {
                 this.Invoke((MethodInvoker)delegate
                 {
-                    while (MainForm.configs.listBienSosBCCapNhat.Count > 0)
+                    while (DungChung.configs.listBienSosBCCapNhat.Count > 0)
                     {
                         try
                         {
-                            string data = (string)MainForm.configs.listBienSosBCCapNhat.Dequeue();
+                            string data = (string)DungChung.configs.listBienSosBCCapNhat.Dequeue();
 
                             KetQuaKhuonMat mqtt_WebBaoCao_BS = JsonConvert.DeserializeObject<KetQuaKhuonMat>(data);
 
@@ -669,11 +668,11 @@ namespace STM_KhaiThac_AnNinh.Forms.PhanTich
             {
                 this.Invoke((MethodInvoker)delegate
                 {
-                    while (MainForm.configs.listBienSosBCCapNhat.Count > 0)
+                    while (DungChung.configs.listBienSosBCCapNhat.Count > 0)
                     {
                         try
                         {
-                            string data = (string)MainForm.configs.listBienSosBCCapNhat.Dequeue();
+                            string data = (string)DungChung.configs.listBienSosBCCapNhat.Dequeue();
 
                             MQTT_WebBaoCao_BS mqtt_WebBaoCao_BS = JsonConvert.DeserializeObject<MQTT_WebBaoCao_BS>(data);
 

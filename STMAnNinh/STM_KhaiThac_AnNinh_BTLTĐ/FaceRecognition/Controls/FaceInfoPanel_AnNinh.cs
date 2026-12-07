@@ -10,7 +10,6 @@ using System.Windows.Forms;
 using System.Threading;
 using STM_KhaiThac_AnNinh.Core;
 using STM_KhaiThac_AnNinh.Forms.DuLieu;
-using STM_KhaiThac_AnNinh.Forms.Main;
 using STM_KhaiThac_AnNinh.Models.AI;
 
 namespace STM_KhaiThac_AnNinh.Controls
@@ -72,7 +71,7 @@ namespace STM_KhaiThac_AnNinh.Controls
             set
             {
                 if (value)
-                    MainForm.configs.SetControlPropertyValue(picGiaMao, "Image", Properties.Resources.giamao);
+                    DungChung.configs.SetControlPropertyValue(picGiaMao, "Image", Properties.Resources.giamao);
             }
         }
         public bool HienLuaChon
@@ -98,7 +97,7 @@ namespace STM_KhaiThac_AnNinh.Controls
         {
             set
             {
-                MainForm.configs.SetControlPropertyValue(labelThongTin, "Text", value);
+                DungChung.configs.SetControlPropertyValue(labelThongTin, "Text", value);
             }
         }
         public string fileAnh = "";
@@ -151,7 +150,7 @@ namespace STM_KhaiThac_AnNinh.Controls
         {
           
             if (isDoiChieuOK)
-                MainForm.configs.SetControlPropertyValue(labelThongTin, "BackColor", Color.Red);
+                DungChung.configs.SetControlPropertyValue(labelThongTin, "BackColor", Color.Red);
         }
 
         private int count = 0;

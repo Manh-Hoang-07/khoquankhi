@@ -53,40 +53,40 @@ namespace STM_KhaiThac_AnNinh.Forms.QuanLyNhanVien
         private void frmRegisterMonthlyTickets_Load(object sender, EventArgs e)
         {
             cbxCuaDuocMo.SelectedIndex = 0;
-            btnAdd.Enabled = btnImportFromExcels.Enabled = MainForm.configs.currentUser.Has("employee.create");
-            btnEdit.Enabled = btnDoiTenNhom.Enabled = MainForm.configs.currentUser.Has("employee.update");
-            btnDelete.Enabled = MainForm.configs.currentUser.Has("employee.delete");
+            btnAdd.Enabled = btnImportFromExcels.Enabled = DungChung.configs.currentUser.Has("employee.create");
+            btnEdit.Enabled = btnDoiTenNhom.Enabled = DungChung.configs.currentUser.Has("employee.update");
+            btnDelete.Enabled = DungChung.configs.currentUser.Has("employee.delete");
 
             panelTacVu.Enabled = true;
 
-            pageRows = MainForm.configs.soBanGhiPhanTrang;
+            pageRows = DungChung.configs.soBanGhiPhanTrang;
 
             dataGridView.RowsDefaultCellStyle.WrapMode = DataGridViewTriState.True;
             dataGridView.AutoSizeRowsMode = DataGridViewAutoSizeRowsMode.AllCellsExceptHeaders;
 
             cbxPhongBan.Items.Add(StaticPool.language != "en-US" ? "TẤT CẢ" : "---ALL---");
-            if (MainForm.configs.dsPhongBan.Count > 0)
+            if (DungChung.configs.dsPhongBan.Count > 0)
             {
-                for (int i = 0; i < MainForm.configs.dsPhongBan.Count; i++)
+                for (int i = 0; i < DungChung.configs.dsPhongBan.Count; i++)
                 {
-                    if (MainForm.configs.dsPhongBan[i] != "")
-                        cbxPhongBan.Items.Add(MainForm.configs.dsPhongBan[i]);
+                    if (DungChung.configs.dsPhongBan[i] != "")
+                        cbxPhongBan.Items.Add(DungChung.configs.dsPhongBan[i]);
                 }
             }
 
             cbxNhom.Items.Add(StaticPool.language != "en-US" ? "TẤT CẢ" : "---ALL---");
-            if (MainForm.configs.dsNhom.Count > 0)
+            if (DungChung.configs.dsNhom.Count > 0)
             {
 
-                for (int i = 0; i < MainForm.configs.dsNhom.Count; i++)
+                for (int i = 0; i < DungChung.configs.dsNhom.Count; i++)
                 {
-                    if (MainForm.configs.dsNhom[i] != "")
-                        cbxNhom.Items.Add(MainForm.configs.dsNhom[i]);
+                    if (DungChung.configs.dsNhom[i] != "")
+                        cbxNhom.Items.Add(DungChung.configs.dsNhom[i]);
                 }
             }
             cbxNhom.SelectedIndex = 0;
 
-            if (MainForm.configs.soBanGhiPhanTrang >= 10000000)
+            if (DungChung.configs.soBanGhiPhanTrang >= 10000000)
             {
                 toolStripPaging.Visible = false;
                 dataGridView.Height = 896;
@@ -96,12 +96,12 @@ namespace STM_KhaiThac_AnNinh.Forms.QuanLyNhanVien
             else cbxPhongBan.SelectedIndex = 0;
 
             cbxChucVu.Items.Add(StaticPool.language != "en-US" ? "TẤT CẢ" : "---ALL---");
-            if (MainForm.configs.dsChucVu.Count > 0)
+            if (DungChung.configs.dsChucVu.Count > 0)
             {
-                for (int i = 0; i < MainForm.configs.dsChucVu.Count; i++)
+                for (int i = 0; i < DungChung.configs.dsChucVu.Count; i++)
                 {
-                    if (MainForm.configs.dsChucVu[i] != "")
-                        cbxChucVu.Items.Add(MainForm.configs.dsChucVu[i]);
+                    if (DungChung.configs.dsChucVu[i] != "")
+                        cbxChucVu.Items.Add(DungChung.configs.dsChucVu[i]);
                 }
             }
             cbxChucVu.SelectedIndex = 0;
@@ -126,13 +126,13 @@ namespace STM_KhaiThac_AnNinh.Forms.QuanLyNhanVien
         #region add
         private void btnAdd_Click(object sender, EventArgs e)
         {
-            if (MainForm.configs.currentUser.Has("employee.create"))
+            if (DungChung.configs.currentUser.Has("employee.create"))
             {
                 frmChiTietNguoiCB frm = new frmChiTietNguoiCB();
 
                 if (frm.ShowDialog() == DialogResult.OK)
                 {
-                    if (MainForm.configs.AddNhanVien(frm.ThongTinNhanVien))
+                    if (DungChung.configs.AddNhanVien(frm.ThongTinNhanVien))
                     {
                         hienNhanVienMoiThem(frm.ThongTinNhanVien);
                         isCoThayDoi = true;
@@ -147,11 +147,11 @@ namespace STM_KhaiThac_AnNinh.Forms.QuanLyNhanVien
         {
             try
             {
-                if (MainForm.configs.currentUser.Has("employee.update"))
+                if (DungChung.configs.currentUser.Has("employee.update"))
                 {
                     if (dataGridView.RowCount > 0)
                     {
-                        NhanVien nhanVien = MainForm.configs.nhanViens.GetNhanVienByID(Convert.ToInt32(dataGridView.CurrentRow.Cells["IDColumn"].Value.ToString()));
+                        NhanVien nhanVien = DungChung.configs.nhanViens.GetNhanVienByID(Convert.ToInt32(dataGridView.CurrentRow.Cells["IDColumn"].Value.ToString()));
                         if (nhanVien != null)
                         {
                             frmChiTietNguoiCB frm = new frmChiTietNguoiCB();
@@ -161,7 +161,7 @@ namespace STM_KhaiThac_AnNinh.Forms.QuanLyNhanVien
 
                             if (frm.ShowDialog() == DialogResult.OK)
                             {
-                                if (MainForm.configs.EditNhanVien(frm.ThongTinNhanVien))
+                                if (DungChung.configs.EditNhanVien(frm.ThongTinNhanVien))
                                 {
                                     hienNhanVienSua(frm.ThongTinNhanVien, dataGridView.CurrentRow);
                                     isCoThayDoi = true;
@@ -183,7 +183,7 @@ namespace STM_KhaiThac_AnNinh.Forms.QuanLyNhanVien
         #region delete
         private void btnDelete_Click(object sender, EventArgs e)
         {
-            if (MainForm.configs.currentUser.Has("employee.delete"))
+            if (DungChung.configs.currentUser.Has("employee.delete"))
             {
                 if (dataGridView.RowCount > 0)
                 {
@@ -196,11 +196,11 @@ namespace STM_KhaiThac_AnNinh.Forms.QuanLyNhanVien
                     {
                         foreach (DataGridViewRow row in dataGridView.SelectedRows)
                         {
-                            NhanVien nhanVien = MainForm.configs.nhanViens.GetNhanVienByID(Convert.ToInt32(row.Cells["IDColumn"].Value.ToString()));
+                            NhanVien nhanVien = DungChung.configs.nhanViens.GetNhanVienByID(Convert.ToInt32(row.Cells["IDColumn"].Value.ToString()));
 
                             if (nhanVien != null)
                             {
-                                if (MainForm.configs.DeleteNhanVien(nhanVien))
+                                if (DungChung.configs.DeleteNhanVien(nhanVien))
                                 {
                                     dataGridView.Rows.RemoveAt(row.Index);
                                     picAnhKM.Image = null;
@@ -232,7 +232,7 @@ namespace STM_KhaiThac_AnNinh.Forms.QuanLyNhanVien
                 if (isChonNhanVien)
                 {
                     int idTheVip = Convert.ToInt32(dataGridView.CurrentRow.Cells["IDColumn"].Value.ToString());
-                    nhanVien = MainForm.configs.nhanViens.GetNhanVienByID(idTheVip);
+                    nhanVien = DungChung.configs.nhanViens.GetNhanVienByID(idTheVip);
                     if (nhanVien != null)
                         this.DialogResult = DialogResult.OK;
                 }
@@ -253,19 +253,19 @@ namespace STM_KhaiThac_AnNinh.Forms.QuanLyNhanVien
         #region update status
         private void UpdateStatus()
         {
-            btnAdd.Enabled = MainForm.configs.currentUser.Has("employee.create");
-            btnImportFromExcels.Enabled = MainForm.configs.currentUser.Has("employee.create");
+            btnAdd.Enabled = DungChung.configs.currentUser.Has("employee.create");
+            btnImportFromExcels.Enabled = DungChung.configs.currentUser.Has("employee.create");
 
             if (dataGridView.RowCount > 0)
             {
-                btnEdit.Enabled = btnDoiTenNhom.Enabled = MainForm.configs.currentUser.Has("employee.update");
-                btnDelete.Enabled = MainForm.configs.currentUser.Has("employee.delete");
+                btnEdit.Enabled = btnDoiTenNhom.Enabled = DungChung.configs.currentUser.Has("employee.update");
+                btnDelete.Enabled = DungChung.configs.currentUser.Has("employee.delete");
                 btnExcel.Enabled = true;
                 if (dataGridView.CurrentRow != null)
                 {
                     string path = "";
                         path = dataGridView.CurrentRow.Cells["FileAnhChinhColumn"].Value.ToString();
-                    MainForm.configs.LoadAnh(path, picAnhKM, Configuration.IPMayChu);
+                    DungChung.configs.LoadAnh(path, picAnhKM, Configuration.IPMayChu);
                 }
                 else
                     picAnhKM.Image = null;
@@ -299,8 +299,8 @@ namespace STM_KhaiThac_AnNinh.Forms.QuanLyNhanVien
                 ExportDGV.PrintTitle = lblTieuDe.Text;
                 ExportDGV.PrintTitleDetail1 = printTitle1;
                 ExportDGV.PrintTitleDetail2 = printTitle2;
-                ExportDGV.CompanyName = MainForm.configs.companyName;
-                ExportDGV.CompanyAddress = MainForm.configs.companyAddress;
+                ExportDGV.CompanyName = DungChung.configs.companyName;
+                ExportDGV.CompanyAddress = DungChung.configs.companyAddress;
                 ExportDGV.IsLanscape = true;
                 ExportDGV.FastExport = false;
                 ExportDGV.HeaderHeight = 30;
@@ -321,8 +321,8 @@ namespace STM_KhaiThac_AnNinh.Forms.QuanLyNhanVien
                 PrintDGV.PrintTitle = StaticPool.language != "en-US" ? "DANH SÁCH QUẢN LÝ ĐỐI TƯỢNG" : "WATCHLIST";
                 PrintDGV.PrintTitleDetail1 = printTitle1;
                 PrintDGV.PrintTitleDetail2 = printTitle2;
-                PrintDGV.CompanyAddress = MainForm.configs.companyAddressReport;
-                PrintDGV.CompanyName = MainForm.configs.companyNameReport;
+                PrintDGV.CompanyAddress = DungChung.configs.companyAddressReport;
+                PrintDGV.CompanyName = DungChung.configs.companyNameReport;
                 PrintDGV.IsLandscape = true;
                 PrintDGV.FitToPageWidth = true;
                 PrintDGV.HeaderHeight = 50;
@@ -428,7 +428,7 @@ namespace STM_KhaiThac_AnNinh.Forms.QuanLyNhanVien
                     toolStripPaging.Enabled = false;
                     currentDataTable = new DataTable();
 
-                    long ob = MainForm.configs.Try(() => (long)MainForm.configs.Repo.Reports.EmployeeCount(currentFilter), 0L);
+                    long ob = DungChung.configs.Try(() => (long)DungChung.configs.Repo.Reports.EmployeeCount(currentFilter), 0L);
                     if (ob > 0)
                     {
                         tongsoBanGhi = Convert.ToInt32(ob);
@@ -440,7 +440,7 @@ namespace STM_KhaiThac_AnNinh.Forms.QuanLyNhanVien
                         pagesCount = Convert.ToInt32(Math.Ceiling(tongsoBanGhi * 1.0 / pageRows));
                         isStopTaiDuLieu = false;
 
-                        currentDataTable = MainForm.configs.Try(() => MainForm.configs.Repo.Reports.Employees(currentFilter), (DataTable)null);
+                        currentDataTable = DungChung.configs.Try(() => DungChung.configs.Repo.Reports.Employees(currentFilter), (DataTable)null);
 
                         if (currentDataTable == null)
                             currentDataTable = new DataTable();
@@ -450,7 +450,7 @@ namespace STM_KhaiThac_AnNinh.Forms.QuanLyNhanVien
                         {
                             pagesCount = Convert.ToInt32(Math.Ceiling(tongsoBanGhi * 1.0 / pageRows));
                         }
-                        MainForm.configs.SetControlPropertyValue(lblNumberRecord, "Text", tongsoBanGhi.ToString("n0"));
+                        DungChung.configs.SetControlPropertyValue(lblNumberRecord, "Text", tongsoBanGhi.ToString("n0"));
 
                         tongsoBanGhi = currentDataTable.Rows.Count;
                         if (dataGridView.RowCount == 0)
@@ -501,7 +501,7 @@ namespace STM_KhaiThac_AnNinh.Forms.QuanLyNhanVien
                     lichMoCuaString = StaticPool.language != "en-US" ? "Lịch chung" : "Common";
                 else
                 {
-                    LichMoCua lichMoCua = MainForm.configs.lichMoCuas.GetLichMoCuaByID(nhanVien.IDLichMoCua);
+                    LichMoCua lichMoCua = DungChung.configs.lichMoCuas.GetLichMoCuaByID(nhanVien.IDLichMoCua);
                     if (lichMoCua != null)
                     {
                         lichMoCuaString = lichMoCua.TenLich;
@@ -573,7 +573,7 @@ namespace STM_KhaiThac_AnNinh.Forms.QuanLyNhanVien
                     row.Cells["LichMoCuaColumn"].Value = StaticPool.language != "en-US" ? "Lịch chung" : "Common";
                 else
                 {
-                    LichMoCua lichMoCua = MainForm.configs.lichMoCuas.GetLichMoCuaByID(nhanVien.IDLichMoCua);
+                    LichMoCua lichMoCua = DungChung.configs.lichMoCuas.GetLichMoCuaByID(nhanVien.IDLichMoCua);
                     if (lichMoCua != null)
                     {
                         row.Cells["LichMoCuaColumn"].Value = lichMoCua.TenLich;
@@ -630,7 +630,7 @@ namespace STM_KhaiThac_AnNinh.Forms.QuanLyNhanVien
                     string lichMoCuaString = StaticPool.language != "en-US" ? "Lịch chung" : "Common";
                     if (dtr["IDLichMoCua"].ToString() != "-1")
                     {
-                        LichMoCua lichMoCua = MainForm.configs.lichMoCuas.GetLichMoCuaByID(Convert.ToInt32(dtr["IDLichMoCua"].ToString()));
+                        LichMoCua lichMoCua = DungChung.configs.lichMoCuas.GetLichMoCuaByID(Convert.ToInt32(dtr["IDLichMoCua"].ToString()));
                         if (lichMoCua != null)
                             lichMoCuaString = lichMoCua.TenLich;
                     }
@@ -755,7 +755,7 @@ namespace STM_KhaiThac_AnNinh.Forms.QuanLyNhanVien
                 {
                     if (currentFilter != null)
                     {
-                        currentDataTable = MainForm.configs.Try(() => MainForm.configs.Repo.Reports.Employees(currentFilter), (DataTable)null);
+                        currentDataTable = DungChung.configs.Try(() => DungChung.configs.Repo.Reports.Employees(currentFilter), (DataTable)null);
 
                         if (currentDataTable == null)
                             currentDataTable = new DataTable();
@@ -765,7 +765,7 @@ namespace STM_KhaiThac_AnNinh.Forms.QuanLyNhanVien
                         {
                             pagesCount = Convert.ToInt32(Math.Ceiling(tongsoBanGhi * 1.0 / pageRows));
                         }
-                        MainForm.configs.SetControlPropertyValue(lblNumberRecord, "Text", tongsoBanGhi.ToString("n0"));
+                        DungChung.configs.SetControlPropertyValue(lblNumberRecord, "Text", tongsoBanGhi.ToString("n0"));
                         
                     }
                 }
@@ -823,7 +823,7 @@ namespace STM_KhaiThac_AnNinh.Forms.QuanLyNhanVien
         {
             try
             {
-                if (MainForm.configs.currentUser.Has("employee.update"))
+                if (DungChung.configs.currentUser.Has("employee.update"))
                 {
                     string tieuDe = (StaticPool.language != "en-US" ? "MỞ/KHOÁ THÔNG TIN " : "LOCK/UNLOCK ") + dataGridView.CurrentRow.Cells["HoTenColumn"].Value.ToString();
                     if (dataGridView.SelectedRows.Count > 1)
@@ -838,12 +838,12 @@ namespace STM_KhaiThac_AnNinh.Forms.QuanLyNhanVien
                     {
                         foreach (DataGridViewRow dtr in dataGridView.SelectedRows)
                         {
-                            NhanVien nhanVien = MainForm.configs.nhanViens.GetNhanVienByID(Convert.ToInt32(dtr.Cells["IDColumn"].Value.ToString()));
+                            NhanVien nhanVien = DungChung.configs.nhanViens.GetNhanVienByID(Convert.ToInt32(dtr.Cells["IDColumn"].Value.ToString()));
 
 
 
                             nhanVien.IsKhoaNhanVien = frm.IsKhoaNhanVien;
-                            if (MainForm.configs.EditNhanVien(nhanVien))
+                            if (DungChung.configs.EditNhanVien(nhanVien))
                             {
                                 if (nhanVien.IsKhoaNhanVien)
                                 {
@@ -880,7 +880,7 @@ namespace STM_KhaiThac_AnNinh.Forms.QuanLyNhanVien
         {
             try
             {
-                if (MainForm.configs.currentUser.Has("employee.update"))
+                if (DungChung.configs.currentUser.Has("employee.update"))
                 {
                     string tieuDe = StaticPool.language != "en-US" ? "GIỚI HẠN MỞ CỬA ĐỐI TƯỢNG " : "Opening Limit of " + dataGridView.CurrentRow.Cells["HoTenColumn"].Value.ToString();
                     if (dataGridView.SelectedRows.Count > 1)
@@ -895,7 +895,7 @@ namespace STM_KhaiThac_AnNinh.Forms.QuanLyNhanVien
                     {
                         foreach (DataGridViewRow dtr in dataGridView.SelectedRows)
                         {
-                            NhanVien nhanVien = MainForm.configs.nhanViens.GetNhanVienByID(Convert.ToInt32(dtr.Cells["IDColumn"].Value.ToString()));
+                            NhanVien nhanVien = DungChung.configs.nhanViens.GetNhanVienByID(Convert.ToInt32(dtr.Cells["IDColumn"].Value.ToString()));
 
                             if (frm.IsTatCaCamera)
                             {
@@ -908,7 +908,7 @@ namespace STM_KhaiThac_AnNinh.Forms.QuanLyNhanVien
                                 nhanVien.IsGioiHanMoCua = true;
                             }
 
-                            if (MainForm.configs.EditNhanVien(nhanVien))
+                            if (DungChung.configs.EditNhanVien(nhanVien))
                             {
                                 if (nhanVien.IsKhoaNhanVien)
                                     dtr.DefaultCellStyle.BackColor = Color.DarkGray;
@@ -938,7 +938,7 @@ namespace STM_KhaiThac_AnNinh.Forms.QuanLyNhanVien
         {
             try
             {
-                if (MainForm.configs.currentUser.Has("employee.update"))
+                if (DungChung.configs.currentUser.Has("employee.update"))
                 {
                     frmChonLichMoCua frm = new frmChonLichMoCua();
 
@@ -951,7 +951,7 @@ namespace STM_KhaiThac_AnNinh.Forms.QuanLyNhanVien
                     {
                         if (dataGridView.CurrentRow.Cells["LichMoCuaColumn"].Value.ToString() != "Lịch chung")
                         {
-                            LichMoCua lichMoCua = MainForm.configs.lichMoCuas.GetLichMoCuaByTenLich(dataGridView.CurrentRow.Cells["LichMoCuaColumn"].Value.ToString());
+                            LichMoCua lichMoCua = DungChung.configs.lichMoCuas.GetLichMoCuaByTenLich(dataGridView.CurrentRow.Cells["LichMoCuaColumn"].Value.ToString());
                             if (lichMoCua != null)
                                 frm.IDLichMoCua = lichMoCua.ID;
                         }
@@ -962,17 +962,17 @@ namespace STM_KhaiThac_AnNinh.Forms.QuanLyNhanVien
                     {
                         foreach (DataGridViewRow dtr in dataGridView.SelectedRows)
                         {
-                            NhanVien nhanVien = MainForm.configs.nhanViens.GetNhanVienByID(Convert.ToInt32(dtr.Cells["IDColumn"].Value.ToString()));
+                            NhanVien nhanVien = DungChung.configs.nhanViens.GetNhanVienByID(Convert.ToInt32(dtr.Cells["IDColumn"].Value.ToString()));
 
                             nhanVien.IDLichMoCua = frm.IDLichMoCua;
 
-                            if (MainForm.configs.EditNhanVien(nhanVien))
+                            if (DungChung.configs.EditNhanVien(nhanVien))
                             {
                                 if (nhanVien.IDLichMoCua == -1)
                                     dtr.Cells["LichMoCuaColumn"].Value = "Lịch chung";
                                 else
                                 {
-                                    LichMoCua lichMoCua = MainForm.configs.lichMoCuas.GetLichMoCuaByID(nhanVien.IDLichMoCua);
+                                    LichMoCua lichMoCua = DungChung.configs.lichMoCuas.GetLichMoCuaByID(nhanVien.IDLichMoCua);
                                     if (lichMoCua != null)
                                     {
                                         dtr.Cells["LichMoCuaColumn"].Value = lichMoCua.TenLich;
@@ -1018,7 +1018,7 @@ namespace STM_KhaiThac_AnNinh.Forms.QuanLyNhanVien
         {
             try
             {
-                if (MainForm.configs.currentUser.Has("system.manage"))
+                if (DungChung.configs.currentUser.Has("system.manage"))
                 {
                     frmQuestion frm = new frmQuestion();
                     frm.Message = StaticPool.language != "en-US" ? "Bạn muốn copy ảnh đăng ký sang ổ " + tenOCung + " của các đối tượng vừa chọn" : "Do you want to copy the registration image to drive " + tenOCung + " of the objects you just selected";
@@ -1027,7 +1027,7 @@ namespace STM_KhaiThac_AnNinh.Forms.QuanLyNhanVien
                         foreach (DataGridViewRow dtr in dataGridView.SelectedRows)
                         {
                             Int64 idNhanVien = Convert.ToInt64(dtr.Cells["IDColumn"].Value.ToString());
-                            NhanVien nhanVien = MainForm.configs.nhanViens.GetNhanVienByID(idNhanVien);
+                            NhanVien nhanVien = DungChung.configs.nhanViens.GetNhanVienByID(idNhanVien);
                             if (nhanVien != null)
                             {
                                 for (int j = 0; j < nhanVien.ThongTinKhuonMat.Count; j++)
@@ -1064,7 +1064,7 @@ namespace STM_KhaiThac_AnNinh.Forms.QuanLyNhanVien
                                     fileAnhKMChinhMoi = fileAnhKMChinhMoi.Substring(0, indexThang - 4) + "AnhDangKy" + fileAnhKMChinhMoi.Substring(indexThang - 5);
                                 }
                                 string stringUpdate = JsonConvert.SerializeObject(nhanVien.ThongTinKhuonMat, Formatting.Indented);
-                                MainForm.configs.Try(() => MainForm.configs.Repo.Employees.SetFaceInfo(nhanVien.ID, stringUpdate, fileAnhKMChinhMoi));
+                                DungChung.configs.Try(() => DungChung.configs.Repo.Employees.SetFaceInfo(nhanVien.ID, stringUpdate, fileAnhKMChinhMoi));
                             }
                         }
                         frmMessage frmM = new frmMessage();
@@ -1092,7 +1092,7 @@ namespace STM_KhaiThac_AnNinh.Forms.QuanLyNhanVien
                     {
                         string folderChonLuu = fbd.SelectedPath;
 
-                        if (MainForm.configs.currentUser.Has("system.manage"))
+                        if (DungChung.configs.currentUser.Has("system.manage"))
                         {
                             frmQuestion frm = new frmQuestion();
                             frm.Message = StaticPool.language != "en-US" ? "Bạn muốn copy ảnh đăng ký của các đối tượng vừa chọn" : "Do you want to copy the registration images of the objects you just selected?";
@@ -1102,7 +1102,7 @@ namespace STM_KhaiThac_AnNinh.Forms.QuanLyNhanVien
                                 {
                                     string soThuTu = dtr.Cells["SttColumn"].Value.ToString();
                                     Int64 idNhanVien = Convert.ToInt64(dtr.Cells["IDColumn"].Value.ToString());
-                                    NhanVien nhanVien = MainForm.configs.nhanViens.GetNhanVienByID(idNhanVien);
+                                    NhanVien nhanVien = DungChung.configs.nhanViens.GetNhanVienByID(idNhanVien);
                                     if (nhanVien != null)
                                     {
                                         for (int j = 0; j < nhanVien.ThongTinKhuonMat.Count; j++)
@@ -1155,7 +1155,7 @@ namespace STM_KhaiThac_AnNinh.Forms.QuanLyNhanVien
                     {
                         picLoading.Visible = true;
                         //xoa bang tbldoituong trong elastic
-                        if (MainForm.configs.XoaAllFaceDangKyElastic())
+                        if (DungChung.configs.XoaAllFaceDangKyElastic())
                         {
                             Task.Run(() => DongBoDuLieuDoiTuongVaoElastic());
                         }
@@ -1174,7 +1174,7 @@ namespace STM_KhaiThac_AnNinh.Forms.QuanLyNhanVien
             {
                 int countNhanVien = 0;
                 int countFileAnh = 0;
-                DataTable dt = MainForm.configs.Try(() => MainForm.configs.Repo.Reports.EmployeeFaceInfo(), (DataTable)null);
+                DataTable dt = DungChung.configs.Try(() => DungChung.configs.Repo.Reports.EmployeeFaceInfo(), (DataTable)null);
                 if(dt != null && dt.Rows.Count > 0)
                 {
                     countNhanVien = dt.Rows.Count;
@@ -1192,14 +1192,14 @@ namespace STM_KhaiThac_AnNinh.Forms.QuanLyNhanVien
                                 if (fileanh != "" && File.Exists(fileanh + "DacDiemAI"))
                                 {
                                     countFileAnh++;
-                                    MainForm.configs.ThemDuLieuDoiTuongVaoElastic(fileanh, iddoituong, tendoituong);
+                                    DungChung.configs.ThemDuLieuDoiTuongVaoElastic(fileanh, iddoituong, tendoituong);
                                 }
                             }
                         }
                     }         
                 }
-                MainForm.configs.SetControlPropertyValue(picLoading, "Visible", false);
-                MainForm.configs.SetControlPropertyValue(lblTieuDe, "Text", StaticPool.language != "en-US" ? "Quản lý danh sách đối tượng (đồng bộ " : "Done: " + countNhanVien.ToString() + StaticPool.language != "en-US" ? " đối tượng và " : "objects and " + countFileAnh.ToString() + StaticPool.language != "en-US" ? " file ảnh)" : " face images)");
+                DungChung.configs.SetControlPropertyValue(picLoading, "Visible", false);
+                DungChung.configs.SetControlPropertyValue(lblTieuDe, "Text", StaticPool.language != "en-US" ? "Quản lý danh sách đối tượng (đồng bộ " : "Done: " + countNhanVien.ToString() + StaticPool.language != "en-US" ? " đối tượng và " : "objects and " + countFileAnh.ToString() + StaticPool.language != "en-US" ? " file ảnh)" : " face images)");
             }
             catch (Exception ex)
             {
@@ -1211,7 +1211,7 @@ namespace STM_KhaiThac_AnNinh.Forms.QuanLyNhanVien
         {
             try
             {
-                if (MainForm.configs.currentUser.Has("employee.update"))
+                if (DungChung.configs.currentUser.Has("employee.update"))
                 {
                     string tieuDe = StaticPool.language != "en-US" ? "ĐỔI TÊN NHÓM CỦA " : "CHANGE GROUP NAME: " + dataGridView.CurrentRow.Cells["HoTenColumn"].Value.ToString();
                     string tenNhomCu = dataGridView.CurrentRow.Cells["NhomColumn"].Value.ToString();
@@ -1228,12 +1228,12 @@ namespace STM_KhaiThac_AnNinh.Forms.QuanLyNhanVien
                     {
                         foreach (DataGridViewRow dtr in dataGridView.SelectedRows)
                         {
-                            NhanVien nhanVien = MainForm.configs.nhanViens.GetNhanVienByID(Convert.ToInt32(dtr.Cells["IDColumn"].Value.ToString()));
+                            NhanVien nhanVien = DungChung.configs.nhanViens.GetNhanVienByID(Convert.ToInt32(dtr.Cells["IDColumn"].Value.ToString()));
 
                             if (nhanVien != null)
                             {
                                 nhanVien.Nhom = frm.TenNhomMoi;
-                                MainForm.configs.EditNhanVien(nhanVien);
+                                DungChung.configs.EditNhanVien(nhanVien);
                                 dtr.Cells["NhomColumn"].Value = frm.TenNhomMoi;
                             }
                         }

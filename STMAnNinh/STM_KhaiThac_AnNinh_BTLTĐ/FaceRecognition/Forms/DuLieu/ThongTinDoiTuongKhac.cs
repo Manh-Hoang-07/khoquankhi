@@ -13,7 +13,6 @@ using System.Threading.Tasks;
 using System.Windows.Forms;
 using STM_KhaiThac_AnNinh.Core;
 using STM_KhaiThac_AnNinh.Data.Repository;
-using STM_KhaiThac_AnNinh.Forms.Main;
 using STM_KhaiThac_AnNinh.Forms.XemCamera;
 using STM_KhaiThac_AnNinh.Models;
 using frmViewCamera = STM_KhaiThac_AnNinh.Forms.XemCamera.frmViewCamera;
@@ -56,8 +55,8 @@ namespace STM_KhaiThac_AnNinh.Forms.DuLieu
             //lay du lieu ảnh hiện tại
             string tblTenBang = EventTables.Face;   // (nhánh "tblEventVideo_" cũ không còn: PostgreSQL không có bảng này, đọc tbl_face_events)
             DataTable table = IDEvent == -1 && fileAnhAI != ""
-                ? MainForm.configs.Repo.Reports.EventByImage(tblTenBang, fileAnhAI, dtEvent)
-                : MainForm.configs.Repo.Reports.Event(tblTenBang, IDEvent, null, dtEvent);
+                ? DungChung.configs.Repo.Reports.EventByImage(tblTenBang, fileAnhAI, dtEvent)
+                : DungChung.configs.Repo.Reports.Event(tblTenBang, IDEvent, null, dtEvent);
             if (table != null)
             {
                 int numRows = table.Rows.Count;
@@ -87,11 +86,11 @@ namespace STM_KhaiThac_AnNinh.Forms.DuLieu
                         imageFileToanCanh = dtr["FileAnhGoc"].ToString();
                         fileAnhGoc = dtr["FileAnhGoc"].ToString();
 
-                        imageFileToanCanh_link = MainForm.configs.ConvertPathImageToNetworkLink(imageFileToanCanh, ipMayXuLy);
+                        imageFileToanCanh_link = DungChung.configs.ConvertPathImageToNetworkLink(imageFileToanCanh, ipMayXuLy);
 
-                        await MainForm.configs.hienAnh(imageFile, picMatDoiTuong0, ipMayXuLy);
+                        await DungChung.configs.hienAnh(imageFile, picMatDoiTuong0, ipMayXuLy);
 
-                        await MainForm.configs.hienAnh(imageFileToanCanh + ".VeHinhKM.jpg", picAnhDoiTuong, ipMayXuLy);
+                        await DungChung.configs.hienAnh(imageFileToanCanh + ".VeHinhKM.jpg", picAnhDoiTuong, ipMayXuLy);
 
 
 
@@ -188,7 +187,7 @@ namespace STM_KhaiThac_AnNinh.Forms.DuLieu
 
             if(picAnhDoiTuong.Image != null)
             {
-                MainForm.configs.SaveImage((Bitmap)picAnhDoiTuong.Image, Application.StartupPath + "/XemAnh/XemAnh.jpg");
+                DungChung.configs.SaveImage((Bitmap)picAnhDoiTuong.Image, Application.StartupPath + "/XemAnh/XemAnh.jpg");
             }    
         }
 
@@ -212,7 +211,7 @@ namespace STM_KhaiThac_AnNinh.Forms.DuLieu
                 {
                     // create video source
                     string copyAdrress = saveFileDialog1.FileName;
-                    MainForm.configs.SaveImage(bmp, copyAdrress);
+                    DungChung.configs.SaveImage(bmp, copyAdrress);
                 }
             }
             catch (Exception ex)
@@ -279,11 +278,11 @@ namespace STM_KhaiThac_AnNinh.Forms.DuLieu
                     if (saveFileDialog1.ShowDialog() == DialogResult.OK)
                     {
 
-                        Bitmap currentPicAnh = MainForm.configs.DownloadImage(imageFileToanCanh_link, "", "");
+                        Bitmap currentPicAnh = DungChung.configs.DownloadImage(imageFileToanCanh_link, "", "");
                         if (currentPicAnh != null)
                         {
                             string copyAdrress = saveFileDialog1.FileName;
-                            MainForm.configs.SaveImage(currentPicAnh, copyAdrress);
+                            DungChung.configs.SaveImage(currentPicAnh, copyAdrress);
                         }
                     }
                 }

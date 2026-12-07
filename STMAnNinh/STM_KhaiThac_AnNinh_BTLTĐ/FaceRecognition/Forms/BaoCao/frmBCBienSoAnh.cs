@@ -12,7 +12,6 @@ using System.Threading.Tasks;
 using System.Windows.Forms;
 using STM_KhaiThac_AnNinh.Controls;
 using STM_KhaiThac_AnNinh.Core;
-using STM_KhaiThac_AnNinh.Forms.Main;
 using STM_KhaiThac_AnNinh.Models;
 using STM_KhaiThac_AnNinh.Models.AI;
 using STM_KhaiThac_AnNinh.Models.DoiTuong;
@@ -48,7 +47,7 @@ namespace STM_KhaiThac_AnNinh.Forms.BaoCao
 
             cbxCamera.Items.Clear();
             cbxCamera.Items.Add(StaticPool.language != "en-US" ? "Tất cả" : "All");
-            var collectionDiemGS = MainForm.configs.LoadCamera();
+            var collectionDiemGS = DungChung.configs.LoadCamera();
 
             for (int i = 0; i < collectionDiemGS.Count; i++)
             {
@@ -81,7 +80,7 @@ namespace STM_KhaiThac_AnNinh.Forms.BaoCao
             cbxCamera.Items.Clear();
             cbxCamera.Items.Add(StaticPool.language != "en-US" ? "Tất cả" : "All");
             DiemGiamSatCollection diemGS_GiaoThong = new DiemGiamSatCollection();
-            MainForm.configs.LoadDiemGiamSat_GiaoThong(ref diemGS_GiaoThong);
+            DungChung.configs.LoadDiemGiamSat_GiaoThong(ref diemGS_GiaoThong);
             for (int i = 0; i < diemGS_GiaoThong.Count; i++)
             {
                 cbxCamera.Items.Add(diemGS_GiaoThong[i].MoTaDiemGS);
@@ -551,7 +550,7 @@ namespace STM_KhaiThac_AnNinh.Forms.BaoCao
                                 #region Gửi lệnh Query Dữ liệu trong Elastic Seach
                                 // Bước 1 Query lấy tổng bản ghi phù hợp với tiêu chí "chonIsDoiChieuThanhCong_BS" đã chọn
                                 ISearchResponse<BienSoLuuES> response = null;
-                                response = MainForm.configs.clientES.Search<BienSoLuuES>(s => s
+                                response = DungChung.configs.clientES.Search<BienSoLuuES>(s => s
                                    .Index(tenBang)
                                    .TrackTotalHits(true)
                                    .From(0)
@@ -601,7 +600,7 @@ namespace STM_KhaiThac_AnNinh.Forms.BaoCao
                                         // Nếu chọn hiển thị tất cả các biển số thì querry tiếp
                                         // Query lần 2 tìm ra các trường hợp biển số đối chiếu giống
                                         response = null;
-                                        response = MainForm.configs.clientES.Search<BienSoLuuES>(s => s
+                                        response = DungChung.configs.clientES.Search<BienSoLuuES>(s => s
                                            .Index(tenBang) //or specify index via settings.DefaultIndex("mytweetindex");
                                            .TrackTotalHits(true)
                                            .From(0)
@@ -687,7 +686,7 @@ namespace STM_KhaiThac_AnNinh.Forms.BaoCao
         {
             try
             {
-                pageRows = MainForm.configs.soKhuonMatPhanTrang;
+                pageRows = DungChung.configs.soKhuonMatPhanTrang;
 
                 if (loadAnhBSWorker.IsBusy)
                 {
@@ -888,11 +887,11 @@ namespace STM_KhaiThac_AnNinh.Forms.BaoCao
                 if (indexChonSapXep == 0)//thoi gian giam dan
                 {
                     #region Query các biển số theo điều kiện tìm kiếm tương ứng với ngày dữ liệu và sắp xếp tgian giảm dần
-                    response = MainForm.configs.clientES.Search<BienSoLuuES>(s => s
+                    response = DungChung.configs.clientES.Search<BienSoLuuES>(s => s
                         .Index(tenBang) 
                         .TrackTotalHits(true)
                         .From(datasourcestartIndex)
-                        .Size(MainForm.configs.soKhuonMatPhanTrang)
+                        .Size(DungChung.configs.soKhuonMatPhanTrang)
                         .Query(q => q
                             .Bool(b => b.Must(
                                             mu => mu.Wildcard(c => c.Field(p => p.PlateNumber).Value(biensotimkiem)), 
@@ -919,11 +918,11 @@ namespace STM_KhaiThac_AnNinh.Forms.BaoCao
                 else//thoi gian tang dan
                 {
                     #region Query các biển số theo điều kiện tìm kiếm tương ứng với ngày dữ liệu và sắp xếp tgian tăng dần
-                    response = MainForm.configs.clientES.Search<BienSoLuuES>(s => s
+                    response = DungChung.configs.clientES.Search<BienSoLuuES>(s => s
                        .Index(tenBang)
                        .TrackTotalHits(true)
                        .From(datasourcestartIndex)
-                       .Size(MainForm.configs.soKhuonMatPhanTrang)
+                       .Size(DungChung.configs.soKhuonMatPhanTrang)
                        .Query(q => q
                            .Bool(b => b.Must(
                                             mu => mu.Wildcard(c => c.Field(p => p.PlateNumber).Value(biensotimkiem)), 
@@ -983,7 +982,7 @@ namespace STM_KhaiThac_AnNinh.Forms.BaoCao
                         chiTietBienSo.FileAnhTrungKhop = "";
                         chiTietBienSo.IdDoiTuong = item.Source.IDDoiTuong;
                         chiTietBienSo.FileAnh = "";
-                        if (MainForm.configs.localReport)
+                        if (DungChung.configs.localReport)
                         {
                             chiTietBienSo.PathImageAIObj = item.Source.PathImageBienSo;
                             chiTietBienSo.PathImagePhuongTien = item.Source.PathImagePhuongTien;
@@ -992,10 +991,10 @@ namespace STM_KhaiThac_AnNinh.Forms.BaoCao
                         }
                         else
                         {
-                            chiTietBienSo.PathImageAIObj = MainForm.configs.ConvertPathImageToNetworkLink(item.Source.PathImageBienSo, item.Source.IPMay);
-                            chiTietBienSo.PathImagePhuongTien = MainForm.configs.ConvertPathImageToNetworkLink(item.Source.PathImagePhuongTien, item.Source.IPMay);
-                            chiTietBienSo.PathImageToanCanh = MainForm.configs.ConvertPathImageToNetworkLink(item.Source.PathImageToanCanh, item.Source.IPMay);
-                            chiTietBienSo.PathImageToanCanhVeHinh = MainForm.configs.ConvertPathImageToNetworkLink(item.Source.PathImageToanCanhVeHinh, item.Source.IPMay);
+                            chiTietBienSo.PathImageAIObj = DungChung.configs.ConvertPathImageToNetworkLink(item.Source.PathImageBienSo, item.Source.IPMay);
+                            chiTietBienSo.PathImagePhuongTien = DungChung.configs.ConvertPathImageToNetworkLink(item.Source.PathImagePhuongTien, item.Source.IPMay);
+                            chiTietBienSo.PathImageToanCanh = DungChung.configs.ConvertPathImageToNetworkLink(item.Source.PathImageToanCanh, item.Source.IPMay);
+                            chiTietBienSo.PathImageToanCanhVeHinh = DungChung.configs.ConvertPathImageToNetworkLink(item.Source.PathImageToanCanhVeHinh, item.Source.IPMay);
                         }
 
                         

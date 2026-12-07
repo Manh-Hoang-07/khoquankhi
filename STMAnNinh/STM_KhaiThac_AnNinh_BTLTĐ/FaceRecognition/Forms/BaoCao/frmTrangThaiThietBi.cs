@@ -10,7 +10,6 @@ using System.Windows.Forms;
 using System.Windows.Markup;
 using STM_KhaiThac_AnNinh.Controls;
 using STM_KhaiThac_AnNinh.Core;
-using STM_KhaiThac_AnNinh.Forms.Main;
 
 namespace STM_KhaiThac_AnNinh.Forms.BaoCao
 {
@@ -25,29 +24,29 @@ namespace STM_KhaiThac_AnNinh.Forms.BaoCao
         {
             try
             {
-                for (int i = 0; i < MainForm.configs.tuKyThuats.Count; i++)
+                for (int i = 0; i < DungChung.configs.tuKyThuats.Count; i++)
                 {
                     TuKyThuatControl_Client tukythuat = new TuKyThuatControl_Client();
-                    tukythuat.TuKyThuatObject = MainForm.configs.tuKyThuats[i];
+                    tukythuat.TuKyThuatObject = DungChung.configs.tuKyThuats[i];
                     flpTrafficeBox.Controls.Add(tukythuat);
                 }
-                for (int i = 0; i < MainForm.configs.mayTinhs.Count; i++)
+                for (int i = 0; i < DungChung.configs.mayTinhs.Count; i++)
                 {
                     MayTinhControl_Client maytinhGS = new MayTinhControl_Client();
-                    maytinhGS.MayTinhGSObject = MainForm.configs.mayTinhs[i];
+                    maytinhGS.MayTinhGSObject = DungChung.configs.mayTinhs[i];
                     flpMayTinhBox.Controls.Add(maytinhGS);
                 }
 
                 //MQTT
-                MainForm.configs.mqtt_Subscriber.NewAIEvent += Mqtt_Subscriber_NewStateEvent;
-                MainForm.configs.mqtt_Subscriber.Start();
-                for (int i = 0; i < MainForm.configs.tuKyThuats.Count; i++)
+                DungChung.configs.mqtt_Subscriber.NewAIEvent += Mqtt_Subscriber_NewStateEvent;
+                DungChung.configs.mqtt_Subscriber.Start();
+                for (int i = 0; i < DungChung.configs.tuKyThuats.Count; i++)
                 {
-                    MainForm.configs.mqtt_Subscriber_Device.Subscribe("TuKyThuat" + MainForm.configs.tuKyThuats[i].MaTu);
+                    DungChung.configs.mqtt_Subscriber_Device.Subscribe("TuKyThuat" + DungChung.configs.tuKyThuats[i].MaTu);
                 }
-                for (int i = 0; i < MainForm.configs.mayTinhs.Count; i++)
+                for (int i = 0; i < DungChung.configs.mayTinhs.Count; i++)
                 {
-                    MainForm.configs.mqtt_Subscriber_Device.Subscribe("MayTinh" + MainForm.configs.mayTinhs[i].MaSo);
+                    DungChung.configs.mqtt_Subscriber_Device.Subscribe("MayTinh" + DungChung.configs.mayTinhs[i].MaSo);
                 }
             }
             catch (Exception ex)
@@ -63,23 +62,23 @@ namespace STM_KhaiThac_AnNinh.Forms.BaoCao
             {
                 if (topic.Contains("TuKyThuat"))
                 {
-                    for (int i = 0; i < MainForm.configs.tuKyThuats.Count; i++)
+                    for (int i = 0; i < DungChung.configs.tuKyThuats.Count; i++)
                     {
-                        if (topic == "TuKyThuat" + MainForm.configs.tuKyThuats[i].MaTu)
+                        if (topic == "TuKyThuat" + DungChung.configs.tuKyThuats[i].MaTu)
                         {
-                            MainForm.configs.tuKyThuats[i].listDataMQTT.Enqueue(eventString);
+                            DungChung.configs.tuKyThuats[i].listDataMQTT.Enqueue(eventString);
                         }
                     }
                 }
                 else if (topic.Contains("MayTinh"))
                 {
-                    for (int i = 0; i < MainForm.configs.mayTinhs.Count; i++)
+                    for (int i = 0; i < DungChung.configs.mayTinhs.Count; i++)
                     {
-                        if (topic == "MayTinh" + MainForm.configs.mayTinhs[i].MaSo)
+                        if (topic == "MayTinh" + DungChung.configs.mayTinhs[i].MaSo)
                         {
-                            MainForm.configs.mayTinhs[i].listDataMQTT.Enqueue(eventString);
+                            DungChung.configs.mayTinhs[i].listDataMQTT.Enqueue(eventString);
                         }
-                        MainForm.configs.mqtt_Subscriber.Subscribe("MayTinh" + MainForm.configs.mayTinhs[i].MaSo);
+                        DungChung.configs.mqtt_Subscriber.Subscribe("MayTinh" + DungChung.configs.mayTinhs[i].MaSo);
                     }
                 }
             }
@@ -93,7 +92,7 @@ namespace STM_KhaiThac_AnNinh.Forms.BaoCao
         {
             try
             {
-                MainForm.configs.mqtt_Subscriber_Device.Stop();
+                DungChung.configs.mqtt_Subscriber_Device.Stop();
             }
             catch (Exception ex)
             {

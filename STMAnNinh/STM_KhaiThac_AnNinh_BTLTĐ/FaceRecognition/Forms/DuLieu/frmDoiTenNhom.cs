@@ -7,7 +7,6 @@ using System.Text;
 using System.Windows.Forms;
 using SilverSea.AccessControl;
 using STM_KhaiThac_AnNinh.Core;
-using STM_KhaiThac_AnNinh.Forms.Main;
 
 namespace STM_KhaiThac_AnNinh.Forms.DuLieu
 {
@@ -141,12 +140,12 @@ namespace STM_KhaiThac_AnNinh.Forms.DuLieu
         // form load
         private void frmTicket_Load(object sender, EventArgs e)
         {
-            if (MainForm.configs.dsNhom.Count > 0)
+            if (DungChung.configs.dsNhom.Count > 0)
             {
-                for (int i = 0; i < MainForm.configs.dsNhom.Count; i++)
+                for (int i = 0; i < DungChung.configs.dsNhom.Count; i++)
                 {
-                    if (MainForm.configs.dsNhom[i] != "")
-                        cbxNhom.Items.Add(MainForm.configs.dsNhom[i]);
+                    if (DungChung.configs.dsNhom[i] != "")
+                        cbxNhom.Items.Add(DungChung.configs.dsNhom[i]);
                 }
             }
         }

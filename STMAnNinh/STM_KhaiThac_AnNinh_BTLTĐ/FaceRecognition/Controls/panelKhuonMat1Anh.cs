@@ -10,7 +10,6 @@ using System.Windows.Forms;
 using System.Threading;
 using STM_KhaiThac_AnNinh.Core;
 using STM_KhaiThac_AnNinh.Forms.DuLieu;
-using STM_KhaiThac_AnNinh.Forms.Main;
 using STM_KhaiThac_AnNinh.Models.AI;
 
 namespace STM_KhaiThac_AnNinh.Controls
@@ -27,17 +26,17 @@ namespace STM_KhaiThac_AnNinh.Controls
                 objectKM = value;
                 if (objectKM.IsDoiChieuOK)
                 {
-                    MainForm.configs.SetControlPropertyValue(labelThongTin, "Text", objectKM.TenDoiTuong + "\n" + objectKM.TenCam + " - " + objectKM.EventDateTime.ToString("HH:mm:ss"));
-                    MainForm.configs.SetControlPropertyValue(labelThongTin, "BackColor", Color.Red);
-                    MainForm.configs.SetControlPropertyValue(labelThongTin, "ForeColor", Color.White);
+                    DungChung.configs.SetControlPropertyValue(labelThongTin, "Text", objectKM.TenDoiTuong + "\n" + objectKM.TenCam + " - " + objectKM.EventDateTime.ToString("HH:mm:ss"));
+                    DungChung.configs.SetControlPropertyValue(labelThongTin, "BackColor", Color.Red);
+                    DungChung.configs.SetControlPropertyValue(labelThongTin, "ForeColor", Color.White);
                 }
                 else
                 {
-                    MainForm.configs.SetControlPropertyValue(labelThongTin, "Text", objectKM.TenCam + " - " + objectKM.EventDateTime.ToString("HH:mm:ss"));
+                    DungChung.configs.SetControlPropertyValue(labelThongTin, "Text", objectKM.TenCam + " - " + objectKM.EventDateTime.ToString("HH:mm:ss"));
                 }
 
                 Configuration.logger.Information("km " + objectKM.PathImageAIObj);
-                MainForm.configs.LoadAnh(objectKM.PathImageAIObj, pictureBoxFaceImage);
+                DungChung.configs.LoadAnh(objectKM.PathImageAIObj, pictureBoxFaceImage);
             }
         }
         public string MaUID = "";//Ulid.NewUlid().ToString();
@@ -53,7 +52,7 @@ namespace STM_KhaiThac_AnNinh.Controls
             set
             {
                 if (value)
-                    MainForm.configs.SetControlPropertyValue(picGiaMao, "Image", Properties.Resources.giamao);
+                    DungChung.configs.SetControlPropertyValue(picGiaMao, "Image", Properties.Resources.giamao);
             }
         }
         public bool HienLuaChon
@@ -64,7 +63,7 @@ namespace STM_KhaiThac_AnNinh.Controls
         {
             set
             {
-                MainForm.configs.SetControlPropertyValue(pictureBoxFaceImage, "Image", value);
+                DungChung.configs.SetControlPropertyValue(pictureBoxFaceImage, "Image", value);
             }
         }
         public void setColor(Color color)

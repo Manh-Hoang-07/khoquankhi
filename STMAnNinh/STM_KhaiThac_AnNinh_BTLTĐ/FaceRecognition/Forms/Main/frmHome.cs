@@ -24,7 +24,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Main
             pictureBox1.BackColor = StaticPool.SilverSeaColors.Color_MainFormBackground;
 
 
-            if (MainForm.configs.oemInfo != "")
+            if (DungChung.configs.oemInfo != "")
             {
 
                 pictureBox1.Image = STM_KhaiThac_AnNinh.Properties.Resources.LoginPageImage;

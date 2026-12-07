@@ -10,7 +10,6 @@ using SilverSea.Registration;
 using System.Runtime.InteropServices;
 using STM_KhaiThac_AnNinh.Controls;
 using STM_KhaiThac_AnNinh.Core;
-using STM_KhaiThac_AnNinh.Forms.Main;
 using STM_KhaiThac_AnNinh.Models.NguoiDung;
 
 namespace STM_KhaiThac_AnNinh.Forms.HeThong
@@ -36,11 +35,11 @@ namespace STM_KhaiThac_AnNinh.Forms.HeThong
             panelLogin.BackColor = StaticPool.SilverSeaColors.Color_PanelTop;
 
 
-            if (MainForm.configs.rememberLogin)
+            if (DungChung.configs.rememberLogin)
             {
                 this.checkRememberLogin.Checked = true;
-                this.txtLogin.Text = MainForm.configs.login;
-                this.txtPassword.Text = MainForm.configs.password;
+                this.txtLogin.Text = DungChung.configs.login;
+                this.txtPassword.Text = DungChung.configs.password;
             }
             else
             {
@@ -53,7 +52,7 @@ namespace STM_KhaiThac_AnNinh.Forms.HeThong
         private void btnLogin_Click(object sender, EventArgs e)
         {
             User user = null;
-            user = MainForm.configs.Authenticate(txtLogin.Text, txtPassword.Text);
+            user = DungChung.configs.Authenticate(txtLogin.Text, txtPassword.Text);
 
             if (user == null)
             {
@@ -62,16 +61,16 @@ namespace STM_KhaiThac_AnNinh.Forms.HeThong
             }
             else
             {
-                MainForm.configs.rememberLogin = this.checkRememberLogin.Checked;
-                MainForm.configs.login = this.txtLogin.Text;
-                MainForm.configs.password = this.checkRememberLogin.Checked ? this.txtPassword.Text : "";
+                DungChung.configs.rememberLogin = this.checkRememberLogin.Checked;
+                DungChung.configs.login = this.txtLogin.Text;
+                DungChung.configs.password = this.checkRememberLogin.Checked ? this.txtPassword.Text : "";
 
-                MainForm.configs.SaveAppSettingFile();
+                DungChung.configs.SaveAppSettingFile();
 
             }
 
 
-            MainForm.configs.currentUser = user;
+            DungChung.configs.currentUser = user;
 
             this.DialogResult = DialogResult.OK;
             this.Close();

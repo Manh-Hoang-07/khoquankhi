@@ -10,7 +10,6 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 using STM_KhaiThac_AnNinh.Core;
-using STM_KhaiThac_AnNinh.Forms.Main;
 using STM_KhaiThac_AnNinh.Models.DoiTuong;
 
 namespace STM_KhaiThac_AnNinh.Forms.DuLieu
@@ -47,10 +46,10 @@ namespace STM_KhaiThac_AnNinh.Forms.DuLieu
         // Display
         private void DisplayDiemGiamSat()
         {
-            MainForm.configs.LoadDiemGS();
+            DungChung.configs.LoadDiemGS();
             dataGridView1.Rows.Clear();
             int i = 0;
-            foreach (DiemGS diemGiamSat in MainForm.configs.diemGSs)
+            foreach (DiemGS diemGiamSat in DungChung.configs.diemGSs)
             {
 
                 i++;
@@ -82,7 +81,7 @@ namespace STM_KhaiThac_AnNinh.Forms.DuLieu
         Loop:
             if (frm.ShowDialog() == DialogResult.OK)
             {
-                DiemGS diemGiamSat1 = MainForm.configs.diemGSs.GetDiemGiamSatByMaSoDiemGS(frm.DiemGiamSat.MaSoDiemGS);
+                DiemGS diemGiamSat1 = DungChung.configs.diemGSs.GetDiemGiamSatByMaSoDiemGS(frm.DiemGiamSat.MaSoDiemGS);
 
                 if (diemGiamSat1 != null)
                 {
@@ -90,7 +89,7 @@ namespace STM_KhaiThac_AnNinh.Forms.DuLieu
 
                     goto Loop;
                 }
-                DiemGS diemGiamSat2 = MainForm.configs.diemGSs.GetDiemGiamSatByTenDiemGS(frm.DiemGiamSat.TenDiemGS);
+                DiemGS diemGiamSat2 = DungChung.configs.diemGSs.GetDiemGiamSatByTenDiemGS(frm.DiemGiamSat.TenDiemGS);
 
                 if (diemGiamSat2 != null)
                 {
@@ -99,7 +98,7 @@ namespace STM_KhaiThac_AnNinh.Forms.DuLieu
                     goto Loop;
                 }
 
-                if (MainForm.configs.AddDiemGS(frm.DiemGiamSat))
+                if (DungChung.configs.AddDiemGS(frm.DiemGiamSat))
                 {
                     isCoThayDoi = true;
                     DisplayDiemGiamSat();
@@ -113,7 +112,7 @@ namespace STM_KhaiThac_AnNinh.Forms.DuLieu
             if (dataGridView1.RowCount > 0)
             {
                 int _id = Convert.ToInt32(dataGridView1.CurrentRow.Cells["ID"].Value.ToString());
-                DiemGS diemGiamSat = MainForm.configs.diemGSs.GetDiemGiamSatByID(_id);
+                DiemGS diemGiamSat = DungChung.configs.diemGSs.GetDiemGiamSatByID(_id);
                 if (diemGiamSat != null)
                 {
                     frmChiTietDiemGS frm = new frmChiTietDiemGS();
@@ -123,7 +122,7 @@ namespace STM_KhaiThac_AnNinh.Forms.DuLieu
                     {
                         if (diemGiamSat.MaSoDiemGS != frm.DiemGiamSat.MaSoDiemGS)
                         {
-                            DiemGS diemGiamSat1 = MainForm.configs.diemGSs.GetDiemGiamSatByMaSoDiemGS(frm.DiemGiamSat.MaSoDiemGS);
+                            DiemGS diemGiamSat1 = DungChung.configs.diemGSs.GetDiemGiamSatByMaSoDiemGS(frm.DiemGiamSat.MaSoDiemGS);
                             if (diemGiamSat1 != null)
                             {
                                 MessageBox.Show(StaticPool.language != "en-US" ? "Đã tồn tại tên điểm giám sát này trong danh sách điểm giám sát.\nHãy nhập tên điểm giám sát khác." : "This Location already exists in the location list.\nPlease enter another location name.", StaticPool.Information, MessageBoxButtons.OK, MessageBoxIcon.Warning);
@@ -134,7 +133,7 @@ namespace STM_KhaiThac_AnNinh.Forms.DuLieu
 
                         if (diemGiamSat.TenDiemGS != frm.DiemGiamSat.TenDiemGS)
                         {
-                            DiemGS diemGiamSat2 = MainForm.configs.diemGSs.GetDiemGiamSatByTenDiemGS(frm.DiemGiamSat.TenDiemGS);
+                            DiemGS diemGiamSat2 = DungChung.configs.diemGSs.GetDiemGiamSatByTenDiemGS(frm.DiemGiamSat.TenDiemGS);
 
                             if (diemGiamSat2 != null)
                             {
@@ -144,7 +143,7 @@ namespace STM_KhaiThac_AnNinh.Forms.DuLieu
                             }
                         }
 
-                        if (MainForm.configs.EditDiemGS(diemGiamSat, frm.DiemGiamSat))
+                        if (DungChung.configs.EditDiemGS(diemGiamSat, frm.DiemGiamSat))
                         {
                             isCoThayDoi = true;
                             DisplayDiemGiamSat();
@@ -160,13 +159,13 @@ namespace STM_KhaiThac_AnNinh.Forms.DuLieu
             {
                 int id = Convert.ToInt32(dataGridView1.CurrentRow.Cells["ID"].Value.ToString());
 
-                DiemGS diemGS = MainForm.configs.diemGSs.GetDiemGiamSatByID(id);
+                DiemGS diemGS = DungChung.configs.diemGSs.GetDiemGiamSatByID(id);
                 if (diemGS != null)
                 {
 
                     if (MessageBox.Show(StaticPool.language != "en-US" ? "Bạn có thực sự muốn xóa không?" : "Do you really want to delete?", StaticPool.Information, MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.Yes)
                     {
-                        if (MainForm.configs.DeleteDiemGS(diemGS))
+                        if (DungChung.configs.DeleteDiemGS(diemGS))
                         {
                             isCoThayDoi = true;
                             DisplayDiemGiamSat();

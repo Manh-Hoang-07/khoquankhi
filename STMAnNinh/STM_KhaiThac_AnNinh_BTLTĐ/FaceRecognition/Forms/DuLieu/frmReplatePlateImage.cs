@@ -6,7 +6,6 @@ using System.Drawing;
 using System.Linq;
 using System.Text;
 using STM_KhaiThac_AnNinh.Core;
-using STM_KhaiThac_AnNinh.Forms.Main;
 using System.Windows.Forms;
 
 namespace STM_KhaiThac_AnNinh.Forms.DuLieu
@@ -72,7 +71,7 @@ namespace STM_KhaiThac_AnNinh.Forms.DuLieu
         {
             try
             {
-                imageOut = MainForm.configs.CropImage(vehicleImage, rect);
+                imageOut = DungChung.configs.CropImage(vehicleImage, rect);
             }
             catch (Exception ex)
             {

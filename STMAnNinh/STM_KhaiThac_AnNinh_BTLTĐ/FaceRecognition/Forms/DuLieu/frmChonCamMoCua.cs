@@ -6,7 +6,7 @@ using System.Drawing;
 using System.Linq;
 using System.Text;
 using System.Windows.Forms;
-using STM_KhaiThac_AnNinh.Forms.Main;
+using STM_KhaiThac_AnNinh.Core;
 
 namespace STM_KhaiThac_AnNinh.Forms.DuLieu
 {
@@ -32,7 +32,7 @@ namespace STM_KhaiThac_AnNinh.Forms.DuLieu
         }
         private void frmEditPlateNumber_Load(object sender, EventArgs e)
         {
-            string[] tenCamera = MainForm.configs.LoadTenCameraMoCua();
+            string[] tenCamera = DungChung.configs.LoadTenCameraMoCua();
             chkCam1.Text = tenCamera[0];
             chkCam2.Text = tenCamera[1];
             chkCam3.Text = tenCamera[2];

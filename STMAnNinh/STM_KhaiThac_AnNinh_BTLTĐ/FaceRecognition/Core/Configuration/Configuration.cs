@@ -31,7 +31,6 @@ using System.Security.Policy;
 using System.Diagnostics;
 using static System.Windows.Forms.VisualStyles.VisualStyleElement.TrackBar;
 using STM_KhaiThac_AnNinh.Data.Repository;
-using STM_KhaiThac_AnNinh.Forms.CauHinh;
 using STM_KhaiThac_AnNinh.Forms.Main;
 using STM_KhaiThac_AnNinh.Integration.Mqtt;
 using STM_KhaiThac_AnNinh.Models;
@@ -314,7 +313,7 @@ namespace STM_KhaiThac_AnNinh.Core
         /// <summary>Ghi nhật ký thao tác của người dùng hiện tại vào tbl_logs (dùng tham số, an toàn với dấu ').</summary>
         public bool GhiLog(string mota)
         {
-            User u = MainForm.configs.currentUser;
+            User u = DungChung.configs.currentUser;
             return Try(() => Repo.Logs.Write(thisComputerIP, GetDateTimeFromServer(), u != null ? u.Login : "", u != null ? u.Name : "", mota));
         }
 

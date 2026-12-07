@@ -8,7 +8,6 @@ using System.Text;
 using System.Windows.Forms;
 using SilverSea.Video.Tools;
 using STM_KhaiThac_AnNinh.Core;
-using STM_KhaiThac_AnNinh.Forms.Main;
 
 namespace STM_KhaiThac_AnNinh.Forms.CauHinh
 {
@@ -339,7 +338,7 @@ namespace STM_KhaiThac_AnNinh.Forms.CauHinh
             {
                 Bitmap currentVideoFrame = currentCamera.GetCurrentVideoFrame();
                 if (currentCamera.Description != "" && currentCamera.Description.Contains("http"))
-                    currentVideoFrame = MainForm.configs.DownloadImage(currentCamera.Description, currentCamera.Login, currentCamera.Password);
+                    currentVideoFrame = DungChung.configs.DownloadImage(currentCamera.Description, currentCamera.Login, currentCamera.Password);
                 
                 if (currentVideoFrame != null)
                 {

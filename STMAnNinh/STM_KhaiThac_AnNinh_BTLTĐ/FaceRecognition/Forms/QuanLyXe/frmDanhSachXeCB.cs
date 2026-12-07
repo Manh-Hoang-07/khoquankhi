@@ -17,7 +17,6 @@ using static System.Windows.Forms.VisualStyles.VisualStyleElement;
 using static System.Windows.Forms.VisualStyles.VisualStyleElement.Window;
 using STM_KhaiThac_AnNinh.Controls;
 using STM_KhaiThac_AnNinh.Core;
-using STM_KhaiThac_AnNinh.Forms.Main;
 using STM_KhaiThac_AnNinh.Forms.QuanLyNhanVien;
 using STM_KhaiThac_AnNinh.Models.DoiTuong;
 
@@ -62,7 +61,7 @@ namespace STM_KhaiThac_AnNinh.Forms.QuanLyXe
             Loop:
             if (frm.ShowDialog() == DialogResult.OK)
             { 
-                Vehicle vehicleBlackList = MainForm.configs.vehicles.GetVehicleByPlateNumber(frm.PlateNumber);
+                Vehicle vehicleBlackList = DungChung.configs.vehicles.GetVehicleByPlateNumber(frm.PlateNumber);
        
                 if (vehicleBlackList != null)
                 {
@@ -77,7 +76,7 @@ namespace STM_KhaiThac_AnNinh.Forms.QuanLyXe
                     goto Loop;
                 }
 
-                if (MainForm.configs.AddVehicle(frm.PlateNumber,
+                if (DungChung.configs.AddVehicle(frm.PlateNumber,
                                                 frm.VehicleType,
                                                 frm.VehicleColor,
                                                 frm.VehicleBrand,
@@ -135,13 +134,13 @@ namespace STM_KhaiThac_AnNinh.Forms.QuanLyXe
         private void frmDanhSachXeCB_Load(object sender, EventArgs e)
         {
 
-            btnAdd.Enabled = btnImportFromExcels.Enabled = MainForm.configs.currentUser.Has("employee.create");
-            btnEdit.Enabled = btnDoiTenNhom.Enabled = MainForm.configs.currentUser.Has("employee.update");
-            btnDelete.Enabled = MainForm.configs.currentUser.Has("employee.delete");
+            btnAdd.Enabled = btnImportFromExcels.Enabled = DungChung.configs.currentUser.Has("employee.create");
+            btnEdit.Enabled = btnDoiTenNhom.Enabled = DungChung.configs.currentUser.Has("employee.update");
+            btnDelete.Enabled = DungChung.configs.currentUser.Has("employee.delete");
 
             panelTacVu.Enabled = true;
 
-            pageRows = MainForm.configs.soBanGhiPhanTrang;
+            pageRows = DungChung.configs.soBanGhiPhanTrang;
 
             dataGridView1.RowsDefaultCellStyle.WrapMode = DataGridViewTriState.True;
             dataGridView1.AutoSizeRowsMode = DataGridViewAutoSizeRowsMode.AllCellsExceptHeaders;
@@ -166,7 +165,7 @@ namespace STM_KhaiThac_AnNinh.Forms.QuanLyXe
             if (dataGridView1.RowCount > 0)
             {
                 string plateNumber = dataGridView1.CurrentRow.Cells["PlateNumber"].Value.ToString();
-                Vehicle vehicle = MainForm.configs.vehicles.GetVehicleByPlateNumber(plateNumber);
+                Vehicle vehicle = DungChung.configs.vehicles.GetVehicleByPlateNumber(plateNumber);
                 if (vehicle != null)
                 {
                     frmChiTietXeCB frm = new frmChiTietXeCB();
@@ -211,7 +210,7 @@ namespace STM_KhaiThac_AnNinh.Forms.QuanLyXe
                     {
                         if (frm.PlateNumber != vehicle.PlateNumber)
                         {
-                            Vehicle vehicleBlackList = MainForm.configs.vehicles.GetVehicleByPlateNumber(frm.PlateNumber);
+                            Vehicle vehicleBlackList = DungChung.configs.vehicles.GetVehicleByPlateNumber(frm.PlateNumber);
                             if (vehicleBlackList != null)
                             {
                                 if (vehicleBlackList.Status == 0)
@@ -226,7 +225,7 @@ namespace STM_KhaiThac_AnNinh.Forms.QuanLyXe
                             }
                         }
 
-                        if (MainForm.configs.EditVehicle(vehicle, frm.PlateNumber,
+                        if (DungChung.configs.EditVehicle(vehicle, frm.PlateNumber,
                                                                  frm.VehicleType,
                                                                  frm.VehicleColor,
                                                                  frm.VehicleBrand,
@@ -278,13 +277,13 @@ namespace STM_KhaiThac_AnNinh.Forms.QuanLyXe
             {
                 string plateNumber = dataGridView1.CurrentRow.Cells["PlateNumber"].Value.ToString();
 
-                Vehicle vehicle = MainForm.configs.vehicles.GetVehicleByPlateNumber(plateNumber);
+                Vehicle vehicle = DungChung.configs.vehicles.GetVehicleByPlateNumber(plateNumber);
                 if (vehicle != null)
                 {
 
                     if (MessageBox.Show("Bạn có thực sự muốn xóa không?", "Thông báo", MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.Yes)
                     {
-                        if (MainForm.configs.DeleteVehicle(vehicle))
+                        if (DungChung.configs.DeleteVehicle(vehicle))
                         {
                             isCoThayDoi = true;
                             btnFind_Click(null, null);
@@ -310,10 +309,10 @@ namespace STM_KhaiThac_AnNinh.Forms.QuanLyXe
                     {
 
                         string plateNumber = row.Cells["PlateNumber"].Value.ToString();
-                        Vehicle vehicle = MainForm.configs.vehicles.GetVehicleByPlateNumber(plateNumber);
+                        Vehicle vehicle = DungChung.configs.vehicles.GetVehicleByPlateNumber(plateNumber);
                         if (vehicle != null)
                         {
-                            if (MainForm.configs.DeleteVehicle(vehicle))
+                            if (DungChung.configs.DeleteVehicle(vehicle))
                             {
                                 System.Threading.Thread.Sleep(1);
 
@@ -356,8 +355,8 @@ namespace STM_KhaiThac_AnNinh.Forms.QuanLyXe
                 ExportDGV.PrintTitle = lblTieuDe.Text;
                 ExportDGV.PrintTitleDetail1 = printTitle1;
                 ExportDGV.PrintTitleDetail2 = printTitle2;
-                ExportDGV.CompanyName = MainForm.configs.companyName;
-                ExportDGV.CompanyAddress = MainForm.configs.companyAddress;
+                ExportDGV.CompanyName = DungChung.configs.companyName;
+                ExportDGV.CompanyAddress = DungChung.configs.companyAddress;
                 ExportDGV.IsLanscape = true;
                 ExportDGV.FastExport = false;
                 ExportDGV.HeaderHeight = 30;
@@ -385,10 +384,10 @@ namespace STM_KhaiThac_AnNinh.Forms.QuanLyXe
         // Display
         private void DisplayBlackLists1()
         {
-            MainForm.configs.LoadVehicle();
+            DungChung.configs.LoadVehicle();
             dataGridView1.Rows.Clear();
             int i = 0;
-            foreach (Vehicle vehicle in MainForm.configs.vehicles)
+            foreach (Vehicle vehicle in DungChung.configs.vehicles)
             {
                 if (checkStatus == vehicle.Status)
                 {
@@ -459,7 +458,7 @@ namespace STM_KhaiThac_AnNinh.Forms.QuanLyXe
             {
                 if (isHienBaoCaoKhiMoLen)
                 {
-                    MainForm.configs.LoadVehicle();
+                    DungChung.configs.LoadVehicle();
                     dataGridView1.Rows.Clear();
                     currentDataTable.Clear();
                     string bienSoLoc = txtBienSo.Text, chuXeLoc = txtHoTen.Text;
@@ -471,7 +470,7 @@ namespace STM_KhaiThac_AnNinh.Forms.QuanLyXe
                     toolStripPaging.Enabled = false;
                     currentDataTable = new DataTable();
 
-                    long ob = MainForm.configs.Try(() => (long)MainForm.configs.Repo.Reports.VehicleCount(currentFilter[0], currentFilter[1]), 0L);
+                    long ob = DungChung.configs.Try(() => (long)DungChung.configs.Repo.Reports.VehicleCount(currentFilter[0], currentFilter[1]), 0L);
                     if (ob > 0)
                     {
                         tongsoBanGhi = Convert.ToInt32(ob);
@@ -524,7 +523,7 @@ namespace STM_KhaiThac_AnNinh.Forms.QuanLyXe
                         timerTaiDuLieu.Stop();
                     }
 
-                    if (dataGridView1.RowCount == 0 && currentDataTable.Rows.Count >= MainForm.configs.soBanGhiPhanTrang)
+                    if (dataGridView1.RowCount == 0 && currentDataTable.Rows.Count >= DungChung.configs.soBanGhiPhanTrang)
                     {
                         currentPage = 1;
                         refreshPagination();
@@ -547,7 +546,7 @@ namespace STM_KhaiThac_AnNinh.Forms.QuanLyXe
                 {
                     if (currentFilter != null)
                     {
-                        currentDataTable = MainForm.configs.Try(() => MainForm.configs.Repo.Reports.Vehicles(currentFilter[0], currentFilter[1]), (DataTable)null);
+                        currentDataTable = DungChung.configs.Try(() => DungChung.configs.Repo.Reports.Vehicles(currentFilter[0], currentFilter[1]), (DataTable)null);
 
                         if (currentDataTable == null)
                             currentDataTable = new DataTable();
@@ -557,7 +556,7 @@ namespace STM_KhaiThac_AnNinh.Forms.QuanLyXe
                         {
                             pagesCount = Convert.ToInt32(Math.Ceiling(tongsoBanGhi * 1.0 / pageRows));
                         }
-                        MainForm.configs.SetControlPropertyValue(lblNumberRecord, "Text", tongsoBanGhi.ToString("n0"));
+                        DungChung.configs.SetControlPropertyValue(lblNumberRecord, "Text", tongsoBanGhi.ToString("n0"));
 
                     }
                 }
@@ -591,13 +590,13 @@ namespace STM_KhaiThac_AnNinh.Forms.QuanLyXe
         #region update status
         private void UpdateStatus()
         {
-            btnAdd.Enabled = MainForm.configs.currentUser.Has("employee.create");
-            btnImportFromExcels.Enabled = MainForm.configs.currentUser.Has("employee.create");
+            btnAdd.Enabled = DungChung.configs.currentUser.Has("employee.create");
+            btnImportFromExcels.Enabled = DungChung.configs.currentUser.Has("employee.create");
 
             if (dataGridView1.RowCount > 0)
             {
-                btnEdit.Enabled = btnDoiTenNhom.Enabled = MainForm.configs.currentUser.Has("employee.update");
-                btnDelete.Enabled = MainForm.configs.currentUser.Has("employee.delete");
+                btnEdit.Enabled = btnDoiTenNhom.Enabled = DungChung.configs.currentUser.Has("employee.update");
+                btnDelete.Enabled = DungChung.configs.currentUser.Has("employee.delete");
                 btnExcel.Enabled = true;
 
             }

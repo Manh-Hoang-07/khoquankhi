@@ -15,7 +15,6 @@ using System.Runtime.InteropServices;
 using static System.Windows.Forms.VisualStyles.VisualStyleElement.Window;
 using System.Windows.Controls.Primitives;
 using STM_KhaiThac_AnNinh.Core;
-using STM_KhaiThac_AnNinh.Forms.Main;
 
 namespace STM_KhaiThac_AnNinh.Forms.CauHinh
 {
@@ -45,7 +44,7 @@ namespace STM_KhaiThac_AnNinh.Forms.CauHinh
 
 
                 // permission to save settings
-                btnSave.Enabled = MainForm.configs.currentUser.Has("system.manage");
+                btnSave.Enabled = DungChung.configs.currentUser.Has("system.manage");
 
                 //// cho phép người sử dụng thu nhỏ chương trình xuống khay hệ thống
 
@@ -54,17 +53,17 @@ namespace STM_KhaiThac_AnNinh.Forms.CauHinh
                 txtCompanyName.ReadOnly = txtCompanyAddress.ReadOnly = StaticPool.isDemo;
                 btnOpenLogoFile.Enabled = !StaticPool.isDemo;
                 // nhập rỗng thì lưu rỗng và hiển thị rỗng (không tự điền giá trị mặc định)
-                txtCompanyName.Text = MainForm.configs.companyName;
-                txtCompanyAddress.Text = MainForm.configs.companyAddress;
-                txtWebsite.Text = MainForm.configs.companyWebsite;
-                txtTel.Text = MainForm.configs.companyTel;
+                txtCompanyName.Text = DungChung.configs.companyName;
+                txtCompanyAddress.Text = DungChung.configs.companyAddress;
+                txtWebsite.Text = DungChung.configs.companyWebsite;
+                txtTel.Text = DungChung.configs.companyTel;
 
-                txtCompanyAddressReport.Text = MainForm.configs.companyAddressReport;
-                txtCompanyNameReport.Text = MainForm.configs.companyNameReport;
+                txtCompanyAddressReport.Text = DungChung.configs.companyAddressReport;
+                txtCompanyNameReport.Text = DungChung.configs.companyNameReport;
 
-                if (MainForm.configs.logoCompanyImage != null)
+                if (DungChung.configs.logoCompanyImage != null)
                 {
-                    picCompanyLogo.Image = MainForm.configs.logoCompanyImage;
+                    picCompanyLogo.Image = DungChung.configs.logoCompanyImage;
                 }
                 else
                 {
@@ -76,38 +75,38 @@ namespace STM_KhaiThac_AnNinh.Forms.CauHinh
                 #region thông tin Option
                 // thông tin về thời gian hiện thị ảnh sau khi quẹt thẻ
 
-                StaticPool.SetValue(numSoBanGhiPhanTrang, MainForm.configs.soBanGhiPhanTrang);
-                StaticPool.SetValue(numSoKhuonMatPhanTrang, MainForm.configs.soKhuonMatPhanTrang);
+                StaticPool.SetValue(numSoBanGhiPhanTrang, DungChung.configs.soBanGhiPhanTrang);
+                StaticPool.SetValue(numSoKhuonMatPhanTrang, DungChung.configs.soKhuonMatPhanTrang);
 
-                StaticPool.SetValue(numTGGomNhom, MainForm.configs.tgGomNhom);
-                chkLuuKMKhongCoDacTrung.Checked = MainForm.configs.isLuuKMKhongCoDacTrung;
+                StaticPool.SetValue(numTGGomNhom, DungChung.configs.tgGomNhom);
+                chkLuuKMKhongCoDacTrung.Checked = DungChung.configs.isLuuKMKhongCoDacTrung;
         
-                StaticPool.SetValue(numNguongScoreThapNhat, (decimal)MainForm.configs.nguongScoreThapNhat);
-                StaticPool.SetValue(numNguongScoreCaoNhat, (decimal)MainForm.configs.nguongScoreCaoNhat);
-                StaticPool.SetValue(trackBar1, MainForm.configs.nguongChonTrackbarDoiChieu);
-                if(MainForm.configs.nguongChonTrackbarDoiChieu2 > 0)
-                    StaticPool.SetValue(trackBar2, MainForm.configs.nguongChonTrackbarDoiChieu2);
+                StaticPool.SetValue(numNguongScoreThapNhat, (decimal)DungChung.configs.nguongScoreThapNhat);
+                StaticPool.SetValue(numNguongScoreCaoNhat, (decimal)DungChung.configs.nguongScoreCaoNhat);
+                StaticPool.SetValue(trackBar1, DungChung.configs.nguongChonTrackbarDoiChieu);
+                if(DungChung.configs.nguongChonTrackbarDoiChieu2 > 0)
+                    StaticPool.SetValue(trackBar2, DungChung.configs.nguongChonTrackbarDoiChieu2);
 
-                StaticPool.SetValue(numDoRongKMNguong2, MainForm.configs.doRongKMNguong2);
+                StaticPool.SetValue(numDoRongKMNguong2, DungChung.configs.doRongKMNguong2);
 
-                StaticPool.SetValue(numGHKetQuaTrongElasticSearch, MainForm.configs.ghKetQuaTrongElasticSearch);
-                StaticPool.SetValue(numSoThangLuuDuLieuFaceSearch, MainForm.configs.soThangLuuDuLieuFaceSearch);
-                chkGomNhomDoiChieuGiong.Checked = MainForm.configs.isGomNhomDoiChieuGiong;
-                chkGomNhomDoiChieuKhac.Checked = MainForm.configs.isGomNhomDoiChieuKhac;
-                StaticPool.SetValue(numScoreGHGomNhomNguoiLa, (decimal)MainForm.configs.diemGHGomNhomDoiChieuKhac);
-                chkTuoiGioiTinh.Checked = MainForm.configs.isTuoiGioiTinh;
-                chkHienKemAnhDK.Checked = MainForm.configs.isHienKemAnhDangKy;
-                chkDatNguongRiengChoMatRoNet.Checked = MainForm.configs.isDatNguongRiengChoMatRoNet;
+                StaticPool.SetValue(numGHKetQuaTrongElasticSearch, DungChung.configs.ghKetQuaTrongElasticSearch);
+                StaticPool.SetValue(numSoThangLuuDuLieuFaceSearch, DungChung.configs.soThangLuuDuLieuFaceSearch);
+                chkGomNhomDoiChieuGiong.Checked = DungChung.configs.isGomNhomDoiChieuGiong;
+                chkGomNhomDoiChieuKhac.Checked = DungChung.configs.isGomNhomDoiChieuKhac;
+                StaticPool.SetValue(numScoreGHGomNhomNguoiLa, (decimal)DungChung.configs.diemGHGomNhomDoiChieuKhac);
+                chkTuoiGioiTinh.Checked = DungChung.configs.isTuoiGioiTinh;
+                chkHienKemAnhDK.Checked = DungChung.configs.isHienKemAnhDangKy;
+                chkDatNguongRiengChoMatRoNet.Checked = DungChung.configs.isDatNguongRiengChoMatRoNet;
                 panel2.Enabled = chkDatNguongRiengChoMatRoNet.Checked;
-                chkFaceEmotion.Checked = MainForm.configs.isFaceEmotion;
-                chkFaceKhauTrang.Checked = MainForm.configs.isFaceKhauTrangKinhRau;
+                chkFaceEmotion.Checked = DungChung.configs.isFaceEmotion;
+                chkFaceKhauTrang.Checked = DungChung.configs.isFaceKhauTrangKinhRau;
                              
-                chkHienMauDoiTuong.Checked = MainForm.configs.isHienMauDoiTuongCanhBao;
-                StaticPool.SetValue(numTGHienCanhBao, MainForm.configs.thoiGianHienCanhBaoPopup);
+                chkHienMauDoiTuong.Checked = DungChung.configs.isHienMauDoiTuongCanhBao;
+                StaticPool.SetValue(numTGHienCanhBao, DungChung.configs.thoiGianHienCanhBaoPopup);
 
                 #endregion
 
-                switch (MainForm.configs.CheDoXoaDuLieu)
+                switch (DungChung.configs.CheDoXoaDuLieu)
                 {
                     case 0:
                         radKhongXoa.Checked = true;
@@ -120,19 +119,19 @@ namespace STM_KhaiThac_AnNinh.Forms.CauHinh
                         break;
                 }
 
-                StaticPool.SetValue(numSoNgayXoaDuLieuTuDong, MainForm.configs.soNgayTuDongXoaDuLieu);
-                if (MainForm.configs.dungLuongXoaTran <= 0)
-                    MainForm.configs.dungLuongXoaTran = 1;
+                StaticPool.SetValue(numSoNgayXoaDuLieuTuDong, DungChung.configs.soNgayTuDongXoaDuLieu);
+                if (DungChung.configs.dungLuongXoaTran <= 0)
+                    DungChung.configs.dungLuongXoaTran = 1;
 
-                StaticPool.SetValue(numDungLuongXoaTran, MainForm.configs.dungLuongXoaTran);
-                chkIO.Checked = MainForm.configs.isIO;
-                chkSMS.Checked = MainForm.configs.isSMS;
-                chkEmail.Checked = MainForm.configs.isEmail;
-                txtAPIFaceIP.Text = MainForm.configs.apiFaceIP;
-                StaticPool.SetValue(numAPIFacePort, MainForm.configs.apiFacePort);
-                txtAPIFaceKey.Text = MainForm.configs.apiFaceKey;
-                txtDuongDanVLC.Text = MainForm.configs.vlcLink;
-                chkMayNoiBoCATP.Checked = MainForm.configs.isMayNoiBoCATP;
+                StaticPool.SetValue(numDungLuongXoaTran, DungChung.configs.dungLuongXoaTran);
+                chkIO.Checked = DungChung.configs.isIO;
+                chkSMS.Checked = DungChung.configs.isSMS;
+                chkEmail.Checked = DungChung.configs.isEmail;
+                txtAPIFaceIP.Text = DungChung.configs.apiFaceIP;
+                StaticPool.SetValue(numAPIFacePort, DungChung.configs.apiFacePort);
+                txtAPIFaceKey.Text = DungChung.configs.apiFaceKey;
+                txtDuongDanVLC.Text = DungChung.configs.vlcLink;
+                chkMayNoiBoCATP.Checked = DungChung.configs.isMayNoiBoCATP;
                 trackBar1_Scroll(null, null);
                 trackBar2_Scroll(null, null);
 
@@ -177,83 +176,83 @@ namespace STM_KhaiThac_AnNinh.Forms.CauHinh
             // khởi động cùng với windows
             SystemUntils.SetProgramStartWithWindows(this.ProductName, chkAutoStartWithWindows.Checked);
             // fullscreen
-            MainForm.configs.isLockMaxMinProgram = chkPermitMaxMinProgram.Checked;
-            MainForm.configs.isKhoiDongLaiPMLuc0Gio = chkKhoiDongLaiPMLuc0Gio.Checked;
+            DungChung.configs.isLockMaxMinProgram = chkPermitMaxMinProgram.Checked;
+            DungChung.configs.isKhoiDongLaiPMLuc0Gio = chkKhoiDongLaiPMLuc0Gio.Checked;
 
             if (radKhongXoa.Checked)
-                MainForm.configs.CheDoXoaDuLieu = 0;
+                DungChung.configs.CheDoXoaDuLieu = 0;
             else if (radXoaTheoNgay.Checked)
-                MainForm.configs.CheDoXoaDuLieu = 1;
+                DungChung.configs.CheDoXoaDuLieu = 1;
             else if (radXoaTran.Checked)
-                MainForm.configs.CheDoXoaDuLieu = 2;
+                DungChung.configs.CheDoXoaDuLieu = 2;
 
-            MainForm.configs.soNgayTuDongXoaDuLieu = (int)numSoNgayXoaDuLieuTuDong.Value;
-            MainForm.configs.dungLuongXoaTran = (int)numDungLuongXoaTran.Value;
-            if (MainForm.configs.dungLuongXoaTran > 100) //100gb
+            DungChung.configs.soNgayTuDongXoaDuLieu = (int)numSoNgayXoaDuLieuTuDong.Value;
+            DungChung.configs.dungLuongXoaTran = (int)numDungLuongXoaTran.Value;
+            if (DungChung.configs.dungLuongXoaTran > 100) //100gb
             {
                 string tenOCung = "D";
                 double fullspace = 0;
-                if (MainForm.configs.CheckDungLuongFullOCung(tenOCung, ref fullspace))
+                if (DungChung.configs.CheckDungLuongFullOCung(tenOCung, ref fullspace))
                 {
                     double half_FullSpace = fullspace / 2;
-                    if (MainForm.configs.dungLuongXoaTran > half_FullSpace)
+                    if (DungChung.configs.dungLuongXoaTran > half_FullSpace)
                     {
                         MessageBox.Show(StaticPool.language != "en-US" ? "Dung lượng xóa tràn lớn hơn nửa dung lượng ổ cứng !!!" : "The overflow deletion capacity is larger than half of the hard drive capacity!!!");
-                        MainForm.configs.dungLuongXoaTran = (int)half_FullSpace;
+                        DungChung.configs.dungLuongXoaTran = (int)half_FullSpace;
                     }
                 }
             }
 
-            MainForm.configs.apiFaceIP = txtAPIFaceIP.Text;
-            MainForm.configs.apiFacePort = (int)numAPIFacePort.Value;
-            MainForm.configs.apiFaceKey = txtAPIFaceKey.Text;
+            DungChung.configs.apiFaceIP = txtAPIFaceIP.Text;
+            DungChung.configs.apiFacePort = (int)numAPIFacePort.Value;
+            DungChung.configs.apiFaceKey = txtAPIFaceKey.Text;
 
-            MainForm.configs.vlcLink = txtDuongDanVLC.Text;
-            MainForm.configs.isMayNoiBoCATP = chkMayNoiBoCATP.Checked;
+            DungChung.configs.vlcLink = txtDuongDanVLC.Text;
+            DungChung.configs.isMayNoiBoCATP = chkMayNoiBoCATP.Checked;
             #endregion
 
             #region các giá trị trong Option
 
-            MainForm.configs.soBanGhiPhanTrang = (int)numSoBanGhiPhanTrang.Value;
-            MainForm.configs.soKhuonMatPhanTrang = (int)numSoKhuonMatPhanTrang.Value;
+            DungChung.configs.soBanGhiPhanTrang = (int)numSoBanGhiPhanTrang.Value;
+            DungChung.configs.soKhuonMatPhanTrang = (int)numSoKhuonMatPhanTrang.Value;
 
-            MainForm.configs.isIO = chkIO.Checked;
-            MainForm.configs.isSMS = chkSMS.Checked;
-            MainForm.configs.isEmail = chkEmail.Checked;
+            DungChung.configs.isIO = chkIO.Checked;
+            DungChung.configs.isSMS = chkSMS.Checked;
+            DungChung.configs.isEmail = chkEmail.Checked;
 
-            MainForm.configs.isLuuKMKhongCoDacTrung = chkLuuKMKhongCoDacTrung.Checked;
+            DungChung.configs.isLuuKMKhongCoDacTrung = chkLuuKMKhongCoDacTrung.Checked;
       
-            MainForm.configs.tgGomNhom = (int)numTGGomNhom.Value;
+            DungChung.configs.tgGomNhom = (int)numTGGomNhom.Value;
 
-            MainForm.configs.nguongScoreThapNhat = (double)numNguongScoreThapNhat.Value;
-            MainForm.configs.nguongScoreCaoNhat = (double)numNguongScoreCaoNhat.Value;
-            MainForm.configs.nguongChonTrackbarDoiChieu = (int)trackBar1.Value;
-            MainForm.configs.nguongChonTrackbarDoiChieu2 = (int)trackBar2.Value;
-            MainForm.configs.isDatNguongRiengChoMatRoNet = chkDatNguongRiengChoMatRoNet.Checked;
-            MainForm.configs.doRongKMNguong2 = (int)numDoRongKMNguong2.Value;
+            DungChung.configs.nguongScoreThapNhat = (double)numNguongScoreThapNhat.Value;
+            DungChung.configs.nguongScoreCaoNhat = (double)numNguongScoreCaoNhat.Value;
+            DungChung.configs.nguongChonTrackbarDoiChieu = (int)trackBar1.Value;
+            DungChung.configs.nguongChonTrackbarDoiChieu2 = (int)trackBar2.Value;
+            DungChung.configs.isDatNguongRiengChoMatRoNet = chkDatNguongRiengChoMatRoNet.Checked;
+            DungChung.configs.doRongKMNguong2 = (int)numDoRongKMNguong2.Value;
 
-            MainForm.configs.ghKetQuaTrongElasticSearch = (int)numGHKetQuaTrongElasticSearch.Value;
-            MainForm.configs.soThangLuuDuLieuFaceSearch = (int)numSoThangLuuDuLieuFaceSearch.Value;
-            MainForm.configs.isGomNhomDoiChieuGiong = chkGomNhomDoiChieuGiong.Checked;
-            MainForm.configs.isGomNhomDoiChieuKhac = chkGomNhomDoiChieuKhac.Checked;
-            MainForm.configs.diemGHGomNhomDoiChieuKhac = (double)numScoreGHGomNhomNguoiLa.Value;
-            MainForm.configs.isTuoiGioiTinh = chkTuoiGioiTinh.Checked;
-            MainForm.configs.isHienKemAnhDangKy = chkHienKemAnhDK.Checked;
-            MainForm.configs.isFaceEmotion = chkFaceEmotion.Checked;
-            MainForm.configs.isFaceKhauTrangKinhRau = chkFaceKhauTrang.Checked;
+            DungChung.configs.ghKetQuaTrongElasticSearch = (int)numGHKetQuaTrongElasticSearch.Value;
+            DungChung.configs.soThangLuuDuLieuFaceSearch = (int)numSoThangLuuDuLieuFaceSearch.Value;
+            DungChung.configs.isGomNhomDoiChieuGiong = chkGomNhomDoiChieuGiong.Checked;
+            DungChung.configs.isGomNhomDoiChieuKhac = chkGomNhomDoiChieuKhac.Checked;
+            DungChung.configs.diemGHGomNhomDoiChieuKhac = (double)numScoreGHGomNhomNguoiLa.Value;
+            DungChung.configs.isTuoiGioiTinh = chkTuoiGioiTinh.Checked;
+            DungChung.configs.isHienKemAnhDangKy = chkHienKemAnhDK.Checked;
+            DungChung.configs.isFaceEmotion = chkFaceEmotion.Checked;
+            DungChung.configs.isFaceKhauTrangKinhRau = chkFaceKhauTrang.Checked;
 
-            MainForm.configs.isHienMauDoiTuongCanhBao = chkHienMauDoiTuong.Checked;         
-            MainForm.configs.thoiGianHienCanhBaoPopup = (int)numTGHienCanhBao.Value;
+            DungChung.configs.isHienMauDoiTuongCanhBao = chkHienMauDoiTuong.Checked;         
+            DungChung.configs.thoiGianHienCanhBaoPopup = (int)numTGHienCanhBao.Value;
             #endregion
 
             // update database
-            MainForm.configs.SaveAppSettingFile();            
-            MainForm.configs.UpdateOption();
+            DungChung.configs.SaveAppSettingFile();            
+            DungChung.configs.UpdateOption();
 
-            MainForm.configs.logoCompanyImage = MainForm.configs.resizeImage((Bitmap)picCompanyLogo.Image, 320, 240);
-            MainForm.configs.UpdateCompanyInfo(txtCompanyName.Text, txtCompanyAddress.Text, txtTel.Text, txtWebsite.Text, picCompanyLogo.Image, txtCompanyNameReport.Text, txtCompanyAddressReport.Text);
+            DungChung.configs.logoCompanyImage = DungChung.configs.resizeImage((Bitmap)picCompanyLogo.Image, 320, 240);
+            DungChung.configs.UpdateCompanyInfo(txtCompanyName.Text, txtCompanyAddress.Text, txtTel.Text, txtWebsite.Text, picCompanyLogo.Image, txtCompanyNameReport.Text, txtCompanyAddressReport.Text);
 
-            MainForm.configs.UpdateCapNhapThongTin();   
+            DungChung.configs.UpdateCapNhapThongTin();   
         }        
         #endregion
 
@@ -318,13 +317,13 @@ namespace STM_KhaiThac_AnNinh.Forms.CauHinh
             {
                 string server_path = "http://" + txtAPIFaceIP.Text + ":" + numAPIFacePort.Value.ToString() + "/getMacActive";
                 // Goi len server va tra ve ket qua                
-                string retStr = MainForm.configs.sendGet(server_path);
+                string retStr = DungChung.configs.sendGet(server_path);
 
                 if (retStr != "")
                 {
                     string key = "ToiYeuBienBac=" + retStr.ToUpper();
-                    MainForm.configs.apiFaceKey = MainForm.configs.Encrypt(key);
-                    txtAPIFaceKey.Text = MainForm.configs.apiFaceKey;
+                    DungChung.configs.apiFaceKey = DungChung.configs.Encrypt(key);
+                    txtAPIFaceKey.Text = DungChung.configs.apiFaceKey;
 
 
                 }

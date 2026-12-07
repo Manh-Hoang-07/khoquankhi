@@ -12,7 +12,6 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using STM_KhaiThac_AnNinh.Core;
-using STM_KhaiThac_AnNinh.Forms.Main;
 
 namespace STM_KhaiThac_AnNinh.Integration.Mqtt
 {
@@ -95,7 +94,7 @@ namespace STM_KhaiThac_AnNinh.Integration.Mqtt
             {
                 if (string.IsNullOrEmpty(clientID))
                 {
-                    clientID = "ClientSubscriber_" + MainForm.configs.GetSyncID();
+                    clientID = "ClientSubscriber_" + DungChung.configs.GetSyncID();
                 }
 
                 var mqttFactory = new MqttFactory();
@@ -219,14 +218,14 @@ namespace STM_KhaiThac_AnNinh.Integration.Mqtt
                 NewAIEvent(this, topic, item);
 
 
-            ////MainForm.configs.mqtt_Subscriber.Subscribe("DenXanhDo");
-            ////MainForm.configs.mqtt_Subscriber.Subscribe("DuongCam");
-            ////MainForm.configs.mqtt_Subscriber.Subscribe("SaiLan");
-            ////MainForm.configs.mqtt_Subscriber.Subscribe("NguocChieu");
-            ////MainForm.configs.mqtt_Subscriber.Subscribe("DungDo");
-            ////MainForm.configs.mqtt_Subscriber.Subscribe("MuBaoHiem");
-            ////MainForm.configs.mqtt_Subscriber.Subscribe("QuaSoNguoi");
-            ////MainForm.configs.mqtt_Subscriber.Subscribe("DeVach");
+            ////DungChung.configs.mqtt_Subscriber.Subscribe("DenXanhDo");
+            ////DungChung.configs.mqtt_Subscriber.Subscribe("DuongCam");
+            ////DungChung.configs.mqtt_Subscriber.Subscribe("SaiLan");
+            ////DungChung.configs.mqtt_Subscriber.Subscribe("NguocChieu");
+            ////DungChung.configs.mqtt_Subscriber.Subscribe("DungDo");
+            ////DungChung.configs.mqtt_Subscriber.Subscribe("MuBaoHiem");
+            ////DungChung.configs.mqtt_Subscriber.Subscribe("QuaSoNguoi");
+            ////DungChung.configs.mqtt_Subscriber.Subscribe("DeVach");
 
         }
     }

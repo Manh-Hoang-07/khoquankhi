@@ -6,7 +6,6 @@ using System.Globalization;
 using System.Text;
 using static System.Windows.Forms.VisualStyles.VisualStyleElement.StartPanel;
 using STM_KhaiThac_AnNinh.Core;
-using STM_KhaiThac_AnNinh.Forms.Main;
 using STM_KhaiThac_AnNinh.Models.KetQua;
 
 namespace STM_KhaiThac_AnNinh.Models.AI
@@ -370,7 +369,7 @@ namespace STM_KhaiThac_AnNinh.Models.AI
             face_h_max = 0;
             faceAI_mode = 1;
             save_database = 1;
-            key = MainForm.configs.apiFaceKey;
+            key = DungChung.configs.apiFaceKey;
         }
         public string input_img_path { get; set; }
         public string output_img_path { get; set; }
@@ -443,7 +442,7 @@ namespace STM_KhaiThac_AnNinh.Models.AI
             face_id = "";
             face_name = "";
             reg_mode = 0;
-            key = MainForm.configs.apiFaceKey;
+            key = DungChung.configs.apiFaceKey;
         }
         public string reg_img_path { get; set; }
         public string face_id { get; set; }
@@ -470,7 +469,7 @@ namespace STM_KhaiThac_AnNinh.Models.AI
 
             max_result = 500;
             min_score = 0;
-            key = MainForm.configs.apiFaceKey;
+            key = DungChung.configs.apiFaceKey;
         }
         public string face_vector { get; set; }
         public string date_from { get; set; }

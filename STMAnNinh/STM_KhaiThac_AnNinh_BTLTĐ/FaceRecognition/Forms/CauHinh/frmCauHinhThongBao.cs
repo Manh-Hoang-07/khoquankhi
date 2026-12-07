@@ -8,7 +8,7 @@ using System.Windows.Forms;
 using Newtonsoft.Json;
 using Newtonsoft.Json.Linq;
 using Pg;
-using STM_KhaiThac_AnNinh.Forms.Main;
+using STM_KhaiThac_AnNinh.Core;
 
 namespace STM_KhaiThac_AnNinh.Forms.CauHinh
 {
@@ -19,7 +19,7 @@ namespace STM_KhaiThac_AnNinh.Forms.CauHinh
     /// </summary>
     public class frmCauHinhThongBao : Form
     {
-        readonly Db db = MainForm.configs.db;
+        readonly Db db = DungChung.configs.db;
         readonly bool canEdit;
 
         DataGridView gridRecipients, gridRules, gridLog;
@@ -39,7 +39,7 @@ namespace STM_KhaiThac_AnNinh.Forms.CauHinh
 
         public frmCauHinhThongBao()
         {
-            canEdit = MainForm.configs.currentUser.Has("system.manage");
+            canEdit = DungChung.configs.currentUser.Has("system.manage");
             Text = "Thông báo cảnh báo (Email / Zalo / SMS)";
             Size = new Size(1000, 640);
             StartPosition = FormStartPosition.CenterParent;

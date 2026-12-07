@@ -49,11 +49,11 @@ namespace STM_KhaiThac_AnNinh.Forms.PhanTich
         //phuong trinh duong thang ap dung cho thanh truong phan tram chinh xac
         //y = ax+b
         //thanh truot 1-99 tuong ung nguong 45-90
-        double a = (double)(MainForm.configs.nguongScoreCaoNhat * 100 - MainForm.configs.nguongScoreThapNhat * 100) / (99 - 1);
+        double a = (double)(DungChung.configs.nguongScoreCaoNhat * 100 - DungChung.configs.nguongScoreThapNhat * 100) / (99 - 1);
         double b = 0;
         private void frmEventList_Load(object sender, EventArgs e)
         {            
-            b = MainForm.configs.nguongScoreThapNhat * 100 - 1 * a;
+            b = DungChung.configs.nguongScoreThapNhat * 100 - 1 * a;
 
             FullScreen();
 
@@ -62,12 +62,12 @@ namespace STM_KhaiThac_AnNinh.Forms.PhanTich
 
             trackBar1_MouseUp(null, null);
 
-            if (MainForm.configs.dsNhom.Count > 0)
+            if (DungChung.configs.dsNhom.Count > 0)
             {
-                for (int i = 0; i < MainForm.configs.dsNhom.Count; i++)
+                for (int i = 0; i < DungChung.configs.dsNhom.Count; i++)
                 {
-                    if (MainForm.configs.dsNhom[i] != "")
-                        cbxNhom.Items.Add(MainForm.configs.dsNhom[i]);
+                    if (DungChung.configs.dsNhom[i] != "")
+                        cbxNhom.Items.Add(DungChung.configs.dsNhom[i]);
                 }
             }
             cbxNhom.SelectedIndex = 0;
@@ -109,7 +109,7 @@ namespace STM_KhaiThac_AnNinh.Forms.PhanTich
 
             lblTenFile.Text = "Tên file: " + tenfile;
             string tenFolder = DateTime.Now.ToString("HH_mm_sss_fff");
-            MainForm.configs.CreateImageFolderC(tenFolder);
+            DungChung.configs.CreateImageFolderC(tenFolder);
 
             var tempPath = "C:\\DuLieuAnh\\" + DateTime.Now.ToString("yyyy") + "_Thang_" + DateTime.Now.ToString("MM") + "\\" + DateTime.Now.ToString("dd_MM_yyyy") + "\\" + tenFolder;
 
