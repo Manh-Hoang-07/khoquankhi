@@ -353,570 +353,584 @@
     </Reference>
   </ItemGroup>
   <ItemGroup>
-    <Compile Include="FormBaoCao\frmBaoCaoVuViecTracking2.cs">
+    <Compile Include="Forms\BaoCao\frmBaoCaoVuViecTracking2.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="FormBaoCao\frmBaoCaoVuViecTracking2.designer.cs">
+    <Compile Include="Forms\BaoCao\frmBaoCaoVuViecTracking2.designer.cs">
       <DependentUpon>frmBaoCaoVuViecTracking2.cs</DependentUpon>
     </Compile>
-    <Compile Include="FormBaoCao\frmBCBienSoAnh.cs">
+    <Compile Include="Forms\BaoCao\frmBCBienSoAnh.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="FormBaoCao\frmBCBienSoAnh.Designer.cs">
+    <Compile Include="Forms\BaoCao\frmBCBienSoAnh.Designer.cs">
       <DependentUpon>frmBCBienSoAnh.cs</DependentUpon>
     </Compile>
-    <Compile Include="FormBaoCao\frmBCAnNinhAnh.cs">
+    <Compile Include="Forms\BaoCao\frmBCAnNinhAnh.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="FormBaoCao\frmBCAnNinhAnh.Designer.cs">
+    <Compile Include="Forms\BaoCao\frmBCAnNinhAnh.Designer.cs">
       <DependentUpon>frmBCAnNinhAnh.cs</DependentUpon>
     </Compile>
-    <Compile Include="FormBaoCao\frmLiveMonitor.cs">
+    <Compile Include="Forms\BaoCao\frmLiveMonitor.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="FormBaoCao\frmLiveMonitor.Designer.cs">
+    <Compile Include="Forms\BaoCao\frmLiveMonitor.Designer.cs">
       <DependentUpon>frmLiveMonitor.cs</DependentUpon>
     </Compile>
-    <Compile Include="FormBaoCao\frmBaoCaoCanhBao.cs">
+    <Compile Include="Forms\BaoCao\frmBaoCaoCanhBao.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="FormBaoCao\frmBaoCaoCanhBao.Designer.cs">
+    <Compile Include="Forms\BaoCao\frmBaoCaoCanhBao.Designer.cs">
       <DependentUpon>frmBaoCaoCanhBao.cs</DependentUpon>
     </Compile>
-    <Compile Include="FormBaoCao\frmTrangThaiThietBi.cs">
+    <Compile Include="Forms\BaoCao\frmTrangThaiThietBi.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="FormBaoCao\frmTrangThaiThietBi.Designer.cs">
+    <Compile Include="Forms\BaoCao\frmTrangThaiThietBi.Designer.cs">
       <DependentUpon>frmTrangThaiThietBi.cs</DependentUpon>
     </Compile>
-    <Compile Include="FormBaoCao\ThongTinAnNinh.cs">
+    <Compile Include="Forms\DuLieu\ThongTinAnNinh.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="FormBaoCao\ThongTinAnNinh.Designer.cs">
+    <Compile Include="Forms\DuLieu\ThongTinAnNinh.Designer.cs">
       <DependentUpon>ThongTinAnNinh.cs</DependentUpon>
     </Compile>
-    <Compile Include="FormBaoCao\ThongTinBienSo.cs">
+    <Compile Include="Forms\DuLieu\ThongTinBienSo.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="FormBaoCao\ThongTinBienSo.Designer.cs">
+    <Compile Include="Forms\DuLieu\ThongTinBienSo.Designer.cs">
       <DependentUpon>ThongTinBienSo.cs</DependentUpon>
     </Compile>
-    <Compile Include="FormBaoCao\ThongTinBienSo2.cs">
+    <Compile Include="Forms\DuLieu\ThongTinBienSo2.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="FormBaoCao\ThongTinBienSo2.designer.cs">
+    <Compile Include="Forms\DuLieu\ThongTinBienSo2.designer.cs">
       <DependentUpon>ThongTinBienSo2.cs</DependentUpon>
     </Compile>
-    <Compile Include="FormBaoCao\ThongTinChiTietCanhBao.cs">
+    <Compile Include="Forms\DuLieu\ThongTinChiTietCanhBao.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="FormBaoCao\ThongTinChiTietCanhBao.designer.cs">
+    <Compile Include="Forms\DuLieu\ThongTinChiTietCanhBao.designer.cs">
       <DependentUpon>ThongTinChiTietCanhBao.cs</DependentUpon>
     </Compile>
-    <Compile Include="FormBaoCao\ThongTinDoiTuongKhac.cs">
+    <Compile Include="Forms\DuLieu\ThongTinDoiTuongKhac.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="FormBaoCao\ThongTinDoiTuongKhac.designer.cs">
+    <Compile Include="Forms\DuLieu\ThongTinDoiTuongKhac.designer.cs">
       <DependentUpon>ThongTinDoiTuongKhac.cs</DependentUpon>
     </Compile>
-    <Compile Include="FormDuLieu\frmChiTietDiemGS.cs">
+    <Compile Include="Forms\DuLieu\frmChiTietDiemGS.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="FormDuLieu\frmChiTietDiemGS.Designer.cs">
+    <Compile Include="Forms\DuLieu\frmChiTietDiemGS.Designer.cs">
       <DependentUpon>frmChiTietDiemGS.cs</DependentUpon>
     </Compile>
-    <Compile Include="FormDuLieu\frmChiTietDIemGS_Gmap.cs">
+    <Compile Include="Forms\DuLieu\frmChiTietDIemGS_Gmap.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="FormDuLieu\frmChiTietDIemGS_Gmap.Designer.cs">
+    <Compile Include="Forms\DuLieu\frmChiTietDIemGS_Gmap.Designer.cs">
       <DependentUpon>frmChiTietDIemGS_Gmap.cs</DependentUpon>
     </Compile>
-    <Compile Include="FormDuLieu\frmChiTietNguoiCB.cs">
+    <Compile Include="Forms\QuanLyNhanVien\frmChiTietNguoiCB.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="FormDuLieu\frmChiTietNguoiCB.designer.cs">
+    <Compile Include="Forms\QuanLyNhanVien\frmChiTietNguoiCB.designer.cs">
       <DependentUpon>frmChiTietNguoiCB.cs</DependentUpon>
     </Compile>
-    <Compile Include="FormDuLieu\frmChonAnhKhuonMat3.cs">
+    <Compile Include="Forms\QuanLyNhanVien\frmChonAnhKhuonMat3.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="FormDuLieu\frmChonAnhKhuonMat3.Designer.cs">
+    <Compile Include="Forms\QuanLyNhanVien\frmChonAnhKhuonMat3.Designer.cs">
       <DependentUpon>frmChonAnhKhuonMat3.cs</DependentUpon>
     </Compile>
-    <Compile Include="FormDuLieu\frmChonAnhKhuonMat2.cs">
+    <Compile Include="Forms\QuanLyNhanVien\frmChonAnhKhuonMat2.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="FormDuLieu\frmChonAnhKhuonMat2.Designer.cs">
+    <Compile Include="Forms\QuanLyNhanVien\frmChonAnhKhuonMat2.Designer.cs">
       <DependentUpon>frmChonAnhKhuonMat2.cs</DependentUpon>
     </Compile>
-    <Compile Include="FormDuLieu\frmDanhSachDiemGS.cs">
+    <Compile Include="Forms\DuLieu\frmDanhSachDiemGS.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="FormDuLieu\frmDanhSachDiemGS.Designer.cs">
+    <Compile Include="Forms\DuLieu\frmDanhSachDiemGS.Designer.cs">
       <DependentUpon>frmDanhSachDiemGS.cs</DependentUpon>
     </Compile>
-    <Compile Include="FormDuLieu\frmDanhSachNguoiCB.cs">
+    <Compile Include="Forms\QuanLyNhanVien\frmDanhSachNguoiCB.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="FormDuLieu\frmDanhSachNguoiCB.designer.cs">
+    <Compile Include="Forms\QuanLyNhanVien\frmDanhSachNguoiCB.designer.cs">
       <DependentUpon>frmDanhSachNguoiCB.cs</DependentUpon>
     </Compile>
-    <Compile Include="FormDuLieu\frmThemAnhKhuonMat.cs">
+    <Compile Include="Forms\QuanLyNhanVien\frmThemAnhKhuonMat.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="FormDuLieu\frmThemAnhKhuonMat.designer.cs">
+    <Compile Include="Forms\QuanLyNhanVien\frmThemAnhKhuonMat.designer.cs">
       <DependentUpon>frmThemAnhKhuonMat.cs</DependentUpon>
     </Compile>
-    <Compile Include="FormGiaoDien\frmHome.cs">
+    <Compile Include="Forms\Main\frmHome.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="FormGiaoDien\frmHome.Designer.cs">
+    <Compile Include="Forms\Main\frmHome.Designer.cs">
       <DependentUpon>frmHome.cs</DependentUpon>
     </Compile>
-    <Compile Include="FormGiaoDien\frmCheckbox.cs">
+    <Compile Include="Forms\Main\frmCheckbox.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="FormGiaoDien\frmCheckbox.Designer.cs">
+    <Compile Include="Forms\Main\frmCheckbox.Designer.cs">
       <DependentUpon>frmCheckbox.cs</DependentUpon>
     </Compile>
-    <Compile Include="FormThietLapCauHinh\frmEmail.cs">
+    <Compile Include="Forms\CauHinh\frmEmail.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="FormThietLapCauHinh\frmEmail.designer.cs">
+    <Compile Include="Forms\CauHinh\frmEmail.designer.cs">
       <DependentUpon>frmEmail.cs</DependentUpon>
     </Compile>
-    <Compile Include="frmAbout.cs">
+    <Compile Include="Forms\HeThong\frmAbout.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="frmAbout.designer.cs">
+    <Compile Include="Forms\HeThong\frmAbout.designer.cs">
       <DependentUpon>frmAbout.cs</DependentUpon>
     </Compile>
-    <Compile Include="ObjectClass\DiemGS.cs" />
-    <Compile Include="ObjectClass\DiemGSCollection.cs" />
-    <Compile Include="ObjectClass\TuKyThuatCollection.cs" />
-    <Compile Include="ObjectClass\TuKyThuatObject.cs" />
-    <Compile Include="ObjectControl\AutoCompleteTextbox.cs">
+    <Compile Include="Models\DoiTuong\DiemGS.cs" />
+    <Compile Include="Models\DoiTuong\DiemGSCollection.cs" />
+    <Compile Include="Models\DoiTuong\TuKyThuatCollection.cs" />
+    <Compile Include="Models\DoiTuong\TuKyThuatObject.cs" />
+    <Compile Include="Controls\AutoCompleteTextbox.cs">
       <SubType>Component</SubType>
     </Compile>
-    <Compile Include="FormBaoCaoKhac\frmBanDoSo.cs">
+    <Compile Include="Forms\PhanTich\frmBanDoSo.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="FormBaoCaoKhac\frmBanDoSo.designer.cs">
+    <Compile Include="Forms\PhanTich\frmBanDoSo.designer.cs">
       <DependentUpon>frmBanDoSo.cs</DependentUpon>
     </Compile>
-    <Compile Include="FormBaoCao\frmBCCapNhat.cs">
+    <Compile Include="Forms\BaoCao\frmBCCapNhat.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="FormBaoCao\frmBCCapNhat.designer.cs">
+    <Compile Include="Forms\BaoCao\frmBCCapNhat.designer.cs">
       <DependentUpon>frmBCCapNhat.cs</DependentUpon>
     </Compile>
-    <Compile Include="FormBaoCao\frmBCKhuonMatAnh.cs">
+    <Compile Include="Forms\BaoCao\frmBCKhuonMatAnh.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="FormBaoCao\frmBCKhuonMatAnh.designer.cs">
+    <Compile Include="Forms\BaoCao\frmBCKhuonMatAnh.designer.cs">
       <DependentUpon>frmBCKhuonMatAnh.cs</DependentUpon>
     </Compile>
-    <Compile Include="FormBaoCao\frmBCBienSo.cs">
+    <Compile Include="Forms\BaoCao\frmBCBienSo.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="FormBaoCao\frmBCBienSo.designer.cs">
+    <Compile Include="Forms\BaoCao\frmBCBienSo.designer.cs">
       <DependentUpon>frmBCBienSo.cs</DependentUpon>
     </Compile>
-    <Compile Include="FormBaoCao\frmBCKhuonMat.cs">
+    <Compile Include="Forms\BaoCao\frmBCKhuonMat.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="FormBaoCao\frmBCKhuonMat.designer.cs">
+    <Compile Include="Forms\BaoCao\frmBCKhuonMat.designer.cs">
       <DependentUpon>frmBCKhuonMat.cs</DependentUpon>
     </Compile>
-    <Compile Include="FormBaoCaoKhac\frmTimNguoiTiepXuc.cs">
+    <Compile Include="Forms\PhanTich\frmTimNguoiTiepXuc.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="FormBaoCaoKhac\frmTimNguoiTiepXuc.designer.cs">
+    <Compile Include="Forms\PhanTich\frmTimNguoiTiepXuc.designer.cs">
       <DependentUpon>frmTimNguoiTiepXuc.cs</DependentUpon>
     </Compile>
-    <Compile Include="FormBaoCao\frmBCKhuonMatDoiChieu.cs">
+    <Compile Include="Forms\BaoCao\frmBCKhuonMatDoiChieu.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="FormBaoCao\frmBCKhuonMatDoiChieu.designer.cs">
+    <Compile Include="Forms\BaoCao\frmBCKhuonMatDoiChieu.designer.cs">
       <DependentUpon>frmBCKhuonMatDoiChieu.cs</DependentUpon>
     </Compile>
-    <Compile Include="FormBaoCao\frmBCLogHeThong.cs">
+    <Compile Include="Forms\BaoCao\frmBCLogHeThong.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="FormBaoCao\frmBCLogHeThong.designer.cs">
+    <Compile Include="Forms\BaoCao\frmBCLogHeThong.designer.cs">
       <DependentUpon>frmBCLogHeThong.cs</DependentUpon>
     </Compile>
-    <Compile Include="FormBaoCaoKhac\frmPhanTichVideo2.cs">
+    <Compile Include="Forms\PhanTich\frmPhanTichVideo2.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="FormBaoCaoKhac\frmPhanTichVideo2.designer.cs">
+    <Compile Include="Forms\PhanTich\frmPhanTichVideo2.designer.cs">
       <DependentUpon>frmPhanTichVideo2.cs</DependentUpon>
     </Compile>
-    <Compile Include="FormBaoCao\frmBCAnNinh.cs">
+    <Compile Include="Forms\BaoCao\frmBCAnNinh.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="FormBaoCao\frmBCAnNinh.designer.cs">
+    <Compile Include="Forms\BaoCao\frmBCAnNinh.designer.cs">
       <DependentUpon>frmBCAnNinh.cs</DependentUpon>
     </Compile>
-    <Compile Include="FormBaoCaoKhac\frmBaoCaoTongHop.cs">
+    <Compile Include="Forms\PhanTich\frmBaoCaoTongHop.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="FormBaoCaoKhac\frmBaoCaoTongHop.designer.cs">
+    <Compile Include="Forms\PhanTich\frmBaoCaoTongHop.designer.cs">
       <DependentUpon>frmBaoCaoTongHop.cs</DependentUpon>
     </Compile>
-    <Compile Include="FormDuLieu\frmDanhSachXeCB.cs">
+    <Compile Include="Forms\QuanLyXe\frmDanhSachXeCB.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="FormDuLieu\frmDanhSachXeCB.designer.cs">
+    <Compile Include="Forms\QuanLyXe\frmDanhSachXeCB.designer.cs">
       <DependentUpon>frmDanhSachXeCB.cs</DependentUpon>
     </Compile>
-    <Compile Include="FormDuLieu\frmViewCamera16.cs">
+    <Compile Include="Forms\XemCamera\frmViewCamera16.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="FormDuLieu\frmViewCamera16.designer.cs">
+    <Compile Include="Forms\XemCamera\frmViewCamera16.designer.cs">
       <DependentUpon>frmViewCamera16.cs</DependentUpon>
     </Compile>
-    <Compile Include="FormDuLieu\frmViewCamera9.cs">
+    <Compile Include="Forms\XemCamera\frmViewCamera9.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="FormDuLieu\frmViewCamera9.designer.cs">
+    <Compile Include="Forms\XemCamera\frmViewCamera9.designer.cs">
       <DependentUpon>frmViewCamera9.cs</DependentUpon>
     </Compile>
-    <Compile Include="FormDuLieu\frmViewCamera4.cs">
+    <Compile Include="Forms\XemCamera\frmViewCamera4.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="FormDuLieu\frmViewCamera4.designer.cs">
+    <Compile Include="Forms\XemCamera\frmViewCamera4.designer.cs">
       <DependentUpon>frmViewCamera4.cs</DependentUpon>
     </Compile>
-    <Compile Include="FormDuLieu\frmViewCamera.cs">
+    <Compile Include="Forms\XemCamera\frmViewCamera.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="FormDuLieu\frmViewCamera.designer.cs">
+    <Compile Include="Forms\XemCamera\frmViewCamera.designer.cs">
       <DependentUpon>frmViewCamera.cs</DependentUpon>
     </Compile>
-    <Compile Include="FormDuLieu\frmChiTietXeCB.cs">
+    <Compile Include="Forms\QuanLyXe\frmChiTietXeCB.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="FormDuLieu\frmChiTietXeCB.designer.cs">
+    <Compile Include="Forms\QuanLyXe\frmChiTietXeCB.designer.cs">
       <DependentUpon>frmChiTietXeCB.cs</DependentUpon>
     </Compile>
-    <Compile Include="FormDuLieu\frmChonDiemGiamSat.cs">
+    <Compile Include="Forms\DuLieu\frmChonDiemGiamSat.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="FormDuLieu\frmChonDiemGiamSat.designer.cs">
+    <Compile Include="Forms\DuLieu\frmChonDiemGiamSat.designer.cs">
       <DependentUpon>frmChonDiemGiamSat.cs</DependentUpon>
     </Compile>
-    <Compile Include="FormDuLieu\frmXacNhanXuLyCanhBao.cs">
+    <Compile Include="Forms\DuLieu\frmXacNhanXuLyCanhBao.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="FormDuLieu\frmXacNhanXuLyCanhBao.designer.cs">
+    <Compile Include="Forms\DuLieu\frmXacNhanXuLyCanhBao.designer.cs">
       <DependentUpon>frmXacNhanXuLyCanhBao.cs</DependentUpon>
     </Compile>
-    <Compile Include="FormDuLieu\frmChonCamMoCua.cs">
+    <Compile Include="Forms\DuLieu\frmChonCamMoCua.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="FormDuLieu\frmChonCamMoCua.designer.cs">
+    <Compile Include="Forms\DuLieu\frmChonCamMoCua.designer.cs">
       <DependentUpon>frmChonCamMoCua.cs</DependentUpon>
     </Compile>
-    <Compile Include="FormDuLieu\frmImportDataBlackList.cs">
+    <Compile Include="Forms\QuanLyNhanVien\frmImportDataBlackList.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="FormDuLieu\frmImportDataBlackList.designer.cs">
+    <Compile Include="Forms\QuanLyNhanVien\frmImportDataBlackList.designer.cs">
       <DependentUpon>frmImportDataBlackList.cs</DependentUpon>
     </Compile>
-    <Compile Include="FormDuLieu\frmKiemDuyetKhuonMat.cs">
+    <Compile Include="Forms\QuanLyNhanVien\frmKiemDuyetKhuonMat.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="FormDuLieu\frmKiemDuyetKhuonMat.designer.cs">
+    <Compile Include="Forms\QuanLyNhanVien\frmKiemDuyetKhuonMat.designer.cs">
       <DependentUpon>frmKiemDuyetKhuonMat.cs</DependentUpon>
     </Compile>
-    <Compile Include="FormDuLieu\frmChonLichMoCua.cs">
+    <Compile Include="Forms\DuLieu\frmChonLichMoCua.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="FormDuLieu\frmChonLichMoCua.designer.cs">
+    <Compile Include="Forms\DuLieu\frmChonLichMoCua.designer.cs">
       <DependentUpon>frmChonLichMoCua.cs</DependentUpon>
     </Compile>
-    <Compile Include="FormDuLieu\frmHienAnhGomNhom.cs">
+    <Compile Include="Forms\DuLieu\frmHienAnhGomNhom.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="FormDuLieu\frmHienAnhGomNhom.designer.cs">
+    <Compile Include="Forms\DuLieu\frmHienAnhGomNhom.designer.cs">
       <DependentUpon>frmHienAnhGomNhom.cs</DependentUpon>
     </Compile>
-    <Compile Include="FormDuLieu\frmLichMoCuaCacNgayKhac.cs">
+    <Compile Include="Forms\DuLieu\frmLichMoCuaCacNgayKhac.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="FormDuLieu\frmLichMoCuaCacNgayKhac.Designer.cs">
+    <Compile Include="Forms\DuLieu\frmLichMoCuaCacNgayKhac.Designer.cs">
       <DependentUpon>frmLichMoCuaCacNgayKhac.cs</DependentUpon>
     </Compile>
-    <Compile Include="FormDuLieu\frmDoiTenNhom.cs">
+    <Compile Include="Forms\DuLieu\frmDoiTenNhom.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="FormDuLieu\frmDoiTenNhom.designer.cs">
+    <Compile Include="Forms\DuLieu\frmDoiTenNhom.designer.cs">
       <DependentUpon>frmDoiTenNhom.cs</DependentUpon>
     </Compile>
-    <Compile Include="FormDuLieu\frmMoKhoaNhanVien.cs">
+    <Compile Include="Forms\QuanLyNhanVien\frmMoKhoaNhanVien.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="FormDuLieu\frmMoKhoaNhanVien.designer.cs">
+    <Compile Include="Forms\QuanLyNhanVien\frmMoKhoaNhanVien.designer.cs">
       <DependentUpon>frmMoKhoaNhanVien.cs</DependentUpon>
     </Compile>
-    <Compile Include="FormDuLieu\frmLichMoCua.cs">
+    <Compile Include="Forms\DuLieu\frmLichMoCua.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="FormDuLieu\frmLichMoCua.Designer.cs">
+    <Compile Include="Forms\DuLieu\frmLichMoCua.Designer.cs">
       <DependentUpon>frmLichMoCua.cs</DependentUpon>
     </Compile>
-    <Compile Include="FormGiaoDien\frmThongBao.cs">
+    <Compile Include="Forms\Main\frmThongBao.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="FormGiaoDien\frmThongBao.Designer.cs">
+    <Compile Include="Forms\Main\frmThongBao.Designer.cs">
       <DependentUpon>frmThongBao.cs</DependentUpon>
     </Compile>
-    <Compile Include="FormHeThong\PermissionMatrix.cs">
+    <Compile Include="Controls\PermissionMatrix.cs">
       <SubType>Component</SubType>
     </Compile>
-    <Compile Include="FormHeThong\frmRole.cs">
+    <Compile Include="Forms\HeThong\frmRole.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="FormHeThong\frmRole.designer.cs">
+    <Compile Include="Forms\HeThong\frmRole.designer.cs">
       <DependentUpon>frmRole.cs</DependentUpon>
     </Compile>
-    <Compile Include="FormThietLapCauHinh\frmOption.cs">
+    <Compile Include="Forms\CauHinh\frmOption.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="FormThietLapCauHinh\frmOption.designer.cs">
+    <Compile Include="Forms\CauHinh\frmOption.designer.cs">
       <DependentUpon>frmOption.cs</DependentUpon>
     </Compile>
-    <Compile Include="FormHeThong\frmUser.cs">
+    <Compile Include="Forms\HeThong\frmUser.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="FormHeThong\frmUser.designer.cs">
+    <Compile Include="Forms\HeThong\frmUser.designer.cs">
       <DependentUpon>frmUser.cs</DependentUpon>
     </Compile>
-    <Compile Include="FormHeThong\frmUsers.cs">
+    <Compile Include="Forms\HeThong\frmUsers.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="FormHeThong\frmUsers.designer.cs">
+    <Compile Include="Forms\HeThong\frmUsers.designer.cs">
       <DependentUpon>frmUsers.cs</DependentUpon>
     </Compile>
-    <Compile Include="FormHeThong\frmDeleteRole.cs">
+    <Compile Include="Forms\HeThong\frmDeleteRole.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="FormHeThong\frmDeleteRole.designer.cs">
+    <Compile Include="Forms\HeThong\frmDeleteRole.designer.cs">
       <DependentUpon>frmDeleteRole.cs</DependentUpon>
     </Compile>
-    <Compile Include="FormGiaoDien\frmDelayStartLane.cs">
+    <Compile Include="Forms\Main\frmDelayStartLane.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="FormGiaoDien\frmDelayStartLane.designer.cs">
+    <Compile Include="Forms\Main\frmDelayStartLane.designer.cs">
       <DependentUpon>frmDelayStartLane.cs</DependentUpon>
     </Compile>
-    <Compile Include="FormDuLieu\frmChonAnhKhuonMat.cs">
+    <Compile Include="Forms\QuanLyNhanVien\frmChonAnhKhuonMat.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="FormDuLieu\frmChonAnhKhuonMat.Designer.cs">
+    <Compile Include="Forms\QuanLyNhanVien\frmChonAnhKhuonMat.Designer.cs">
       <DependentUpon>frmChonAnhKhuonMat.cs</DependentUpon>
     </Compile>
-    <Compile Include="FormDuLieu\frmReplatePlateImage.cs">
+    <Compile Include="Forms\DuLieu\frmReplatePlateImage.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="FormDuLieu\frmReplatePlateImage.designer.cs">
+    <Compile Include="Forms\DuLieu\frmReplatePlateImage.designer.cs">
       <DependentUpon>frmReplatePlateImage.cs</DependentUpon>
     </Compile>
-    <Compile Include="FormDuLieu\frmThongTin.cs">
+    <Compile Include="Forms\DuLieu\frmThongTin.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="FormDuLieu\frmThongTin.Designer.cs">
+    <Compile Include="Forms\DuLieu\frmThongTin.Designer.cs">
       <DependentUpon>frmThongTin.cs</DependentUpon>
     </Compile>
-    <Compile Include="FormDuLieu\frmDuLieuHeThong.cs">
+    <Compile Include="Forms\DuLieu\frmDuLieuHeThong.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="FormDuLieu\frmDuLieuHeThong.designer.cs">
+    <Compile Include="Forms\DuLieu\frmDuLieuHeThong.designer.cs">
       <DependentUpon>frmDuLieuHeThong.cs</DependentUpon>
     </Compile>
-    <Compile Include="MQTT\MqttClient_Publisher.cs" />
-    <Compile Include="MQTT\MqttClient_Subscriber.cs" />
-    <Compile Include="MQTT\MqttServer.cs" />
-    <Compile Include="ObjectControl\CameraControl.cs">
+    <Compile Include="Integration\Mqtt\MqttClient_Publisher.cs" />
+    <Compile Include="Integration\Mqtt\MqttClient_Subscriber.cs" />
+    <Compile Include="Integration\Mqtt\MqttServer.cs" />
+    <Compile Include="Controls\CameraControl.cs">
       <SubType>UserControl</SubType>
     </Compile>
-    <Compile Include="ObjectControl\CameraControl.designer.cs">
+    <Compile Include="Controls\CameraControl.designer.cs">
       <DependentUpon>CameraControl.cs</DependentUpon>
     </Compile>
-    <Compile Include="ObjectControl\CustomControl.cs">
+    <Compile Include="Controls\CustomControl.cs">
       <SubType>Component</SubType>
     </Compile>
-    <Compile Include="ObjectControl\FaceInfoPanel_AnNinh.cs">
+    <Compile Include="Controls\FaceInfoPanel_AnNinh.cs">
       <SubType>UserControl</SubType>
     </Compile>
-    <Compile Include="ObjectControl\FaceInfoPanel_AnNinh.designer.cs">
+    <Compile Include="Controls\FaceInfoPanel_AnNinh.designer.cs">
       <DependentUpon>FaceInfoPanel_AnNinh.cs</DependentUpon>
     </Compile>
-    <Compile Include="ObjectControl\MayTinhControl_Client.cs">
+    <Compile Include="Controls\MayTinhControl_Client.cs">
       <SubType>UserControl</SubType>
     </Compile>
-    <Compile Include="ObjectControl\MayTinhControl_Client.Designer.cs">
+    <Compile Include="Controls\MayTinhControl_Client.Designer.cs">
       <DependentUpon>MayTinhControl_Client.cs</DependentUpon>
     </Compile>
-    <Compile Include="ObjectControl\SilverSeaFormMessageBox.cs">
+    <Compile Include="Controls\SilverSeaFormMessageBox.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="ObjectControl\SilverSeaFormMessageBox.Designer.cs">
+    <Compile Include="Controls\SilverSeaFormMessageBox.Designer.cs">
       <DependentUpon>SilverSeaFormMessageBox.cs</DependentUpon>
     </Compile>
-    <Compile Include="ObjectControl\SilverSeaMessageBox.cs" />
-    <Compile Include="ObjectControl\panelKhuonMat.cs">
+    <Compile Include="Controls\SilverSeaMessageBox.cs" />
+    <Compile Include="Controls\panelKhuonMat.cs">
       <SubType>UserControl</SubType>
     </Compile>
-    <Compile Include="ObjectControl\panelKhuonMat.designer.cs">
+    <Compile Include="Controls\panelKhuonMat.designer.cs">
       <DependentUpon>panelKhuonMat.cs</DependentUpon>
     </Compile>
-    <Compile Include="ObjectControl\panelKhuonMat2Anh.cs">
+    <Compile Include="Controls\panelKhuonMat2Anh.cs">
       <SubType>UserControl</SubType>
     </Compile>
-    <Compile Include="ObjectControl\panelKhuonMat2Anh.designer.cs">
+    <Compile Include="Controls\panelKhuonMat2Anh.designer.cs">
       <DependentUpon>panelKhuonMat2Anh.cs</DependentUpon>
     </Compile>
-    <Compile Include="ObjectControl\panelKhuonMat1Anh.cs">
+    <Compile Include="Controls\panelKhuonMat1Anh.cs">
       <SubType>UserControl</SubType>
     </Compile>
-    <Compile Include="ObjectControl\panelKhuonMat1Anh.designer.cs">
+    <Compile Include="Controls\panelKhuonMat1Anh.designer.cs">
       <DependentUpon>panelKhuonMat1Anh.cs</DependentUpon>
     </Compile>
-    <Compile Include="ObjectClass\DiemGiamSat.cs" />
-    <Compile Include="ObjectClass\DiemGiamSatCollection.cs" />
-    <Compile Include="FormThietLapCauHinh\frmIODevice.cs">
+    <Compile Include="Models\DoiTuong\DiemGiamSat.cs" />
+    <Compile Include="Models\DoiTuong\DiemGiamSatCollection.cs" />
+    <Compile Include="Forms\CauHinh\frmIODevice.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="FormThietLapCauHinh\frmIODevice.designer.cs">
+    <Compile Include="Forms\CauHinh\frmIODevice.designer.cs">
       <DependentUpon>frmIODevice.cs</DependentUpon>
     </Compile>
-    <Compile Include="ObjectClass\LichMoCua.cs" />
-    <Compile Include="ObjectClass\LichMoCuaCollection.cs" />
-    <Compile Include="ObjectClass\Role.cs" />
-    <Compile Include="ObjectClass\RoleCollection.cs" />
-    <Compile Include="ObjectClass\NhanVien.cs" />
-    <Compile Include="ObjectClass\NhanVienCollection.cs" />
-    <Compile Include="Configuration.cs" />
-    <Compile Include="Config\Configuration.Media.cs" />
-    <Compile Include="Config\Configuration.Settings.cs" />
-    <Compile Include="Config\Configuration.Options.cs" />
-    <Compile Include="Config\Configuration.Rbac.cs" />
-    <Compile Include="Config\Configuration.DoiTuong.cs" />
-    <Compile Include="Config\Configuration.Ui.cs" />
-    <Compile Include="Config\Configuration.Services.cs" />
-    <Compile Include="FormThietLapCauHinh\frmCauHinhPostgreSQL.cs">
+    <Compile Include="Models\DoiTuong\LichMoCua.cs" />
+    <Compile Include="Models\DoiTuong\LichMoCuaCollection.cs" />
+    <Compile Include="Models\NguoiDung\Role.cs" />
+    <Compile Include="Models\NguoiDung\RoleCollection.cs" />
+    <Compile Include="Models\DoiTuong\NhanVien.cs" />
+    <Compile Include="Models\DoiTuong\NhanVienCollection.cs" />
+    <Compile Include="Core\Configuration\Configuration.cs" />
+    <Compile Include="Core\Configuration\Configuration.Media.cs">
+      <DependentUpon>Configuration.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Core\Configuration\Configuration.Settings.cs">
+      <DependentUpon>Configuration.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Core\Configuration\Configuration.Options.cs">
+      <DependentUpon>Configuration.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Core\Configuration\Configuration.Rbac.cs">
+      <DependentUpon>Configuration.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Core\Configuration\Configuration.DoiTuong.cs">
+      <DependentUpon>Configuration.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Core\Configuration\Configuration.Ui.cs">
+      <DependentUpon>Configuration.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Core\Configuration\Configuration.Services.cs">
+      <DependentUpon>Configuration.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\CauHinh\frmCauHinhPostgreSQL.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="FormThietLapCauHinh\frmCauHinhThongBao.cs">
+    <Compile Include="Forms\CauHinh\frmCauHinhThongBao.cs">
       <SubType>Form</SubType>
     </Compile>
-    <EmbeddedResource Include="Migrations\V002__thong_bao.sql">
+    <EmbeddedResource Include="Data\Migrations\V002__thong_bao.sql">
       <LogicalName>Migrations.V002__thong_bao.sql</LogicalName>
     </EmbeddedResource>
-    <EmbeddedResource Include="Migrations\V003__gop_dang_nhap_web.sql">
+    <EmbeddedResource Include="Data\Migrations\V003__gop_dang_nhap_web.sql">
       <LogicalName>Migrations.V003__gop_dang_nhap_web.sql</LogicalName>
     </EmbeddedResource>
-    <EmbeddedResource Include="Migrations\V001__recording_files.sql">
+    <EmbeddedResource Include="Data\Migrations\V001__recording_files.sql">
       <LogicalName>Migrations.V001__recording_files.sql</LogicalName>
     </EmbeddedResource>
-    <Compile Include="Pg\Db.cs" />
-    <Compile Include="Pg\PgOptions.cs" />
-    <Compile Include="Pg\PgSetup.cs" />
-    <Compile Include="Pg\Migrator.cs" />
-    <Compile Include="Pg\Crud\EntityMap.cs" />
-    <Compile Include="Pg\Crud\EntityRepository.cs" />
-    <Compile Include="Repository\Entities.cs" />
-    <Compile Include="Repository\ConfigRepository.cs" />
-    <Compile Include="Repository\Repositories.cs" />
-    <Compile Include="Repository\RepoMap.cs" />
-    <Compile Include="Repository\RbacRepository.cs" />
-    <Compile Include="Repository\PasswordHasher.cs" />
-    <Compile Include="Repository\EventRepository.cs" />
-    <Compile Include="Repository\CabinetEntities.cs" />
-    <Compile Include="Repository\CabinetRepositories.cs" />
-    <Compile Include="Repository\CabinetMap.cs" />
-    <Compile Include="Repository\KhaiThacRepositories.cs" />
-    <Compile Include="Repository\ReportRepository.cs" />
-    <Compile Include="Repository\LegacyColumns.cs" />
-    <Compile Include="Enums.cs" />
+    <Compile Include="Data\Pg\Db.cs" />
+    <Compile Include="Data\Pg\PgOptions.cs" />
+    <Compile Include="Data\Pg\PgSetup.cs" />
+    <Compile Include="Data\Pg\Migrator.cs" />
+    <Compile Include="Data\Pg\Crud\EntityMap.cs" />
+    <Compile Include="Data\Pg\Crud\EntityRepository.cs" />
+    <Compile Include="Data\Repository\Entities.cs" />
+    <Compile Include="Data\Repository\ConfigRepository.cs" />
+    <Compile Include="Data\Repository\Repositories.cs" />
+    <Compile Include="Data\Repository\RepoMap.cs" />
+    <Compile Include="Data\Repository\RbacRepository.cs" />
+    <Compile Include="Data\Repository\PasswordHasher.cs" />
+    <Compile Include="Data\Repository\EventRepository.cs" />
+    <Compile Include="Data\Repository\CabinetEntities.cs" />
+    <Compile Include="Data\Repository\CabinetRepositories.cs" />
+    <Compile Include="Data\Repository\CabinetMap.cs" />
+    <Compile Include="Data\Repository\KhaiThacRepositories.cs" />
+    <Compile Include="Data\Repository\ReportRepository.cs" />
+    <Compile Include="Data\Repository\LegacyColumns.cs" />
+    <Compile Include="Core\Enums.cs" />
     <Compile Include="Models\CauHinhJson.cs" />
-    <Compile Include="Models\AiKhuonMat.cs" />
-    <Compile Include="Models\AiCanhBao.cs" />
-    <Compile Include="Models\BienSo.cs" />
-    <Compile Include="Models\MqttMessages.cs" />
-    <Compile Include="FormThietLapCauHinh\frmImageSetting.cs">
+    <Compile Include="Models\AI\AiKhuonMat.cs" />
+    <Compile Include="Models\AI\AiCanhBao.cs" />
+    <Compile Include="Models\KetQua\BienSo.cs" />
+    <Compile Include="Models\Mqtt\MqttMessages.cs" />
+    <Compile Include="Forms\CauHinh\frmImageSetting.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="FormThietLapCauHinh\frmImageSetting.Designer.cs">
+    <Compile Include="Forms\CauHinh\frmImageSetting.Designer.cs">
       <DependentUpon>frmImageSetting.cs</DependentUpon>
     </Compile>
-    <Compile Include="FormGiaoDien\frmMessage.cs">
+    <Compile Include="Forms\Main\frmMessage.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="FormGiaoDien\frmMessage.Designer.cs">
+    <Compile Include="Forms\Main\frmMessage.Designer.cs">
       <DependentUpon>frmMessage.cs</DependentUpon>
     </Compile>
-    <Compile Include="FormHeThong\frmChangePassword.cs">
+    <Compile Include="Forms\HeThong\frmChangePassword.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="FormHeThong\frmChangePassword.designer.cs">
+    <Compile Include="Forms\HeThong\frmChangePassword.designer.cs">
       <DependentUpon>frmChangePassword.cs</DependentUpon>
     </Compile>
-    <Compile Include="FormHeThong\frmLogin.cs">
+    <Compile Include="Forms\HeThong\frmLogin.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="FormHeThong\frmLogin.designer.cs">
+    <Compile Include="Forms\HeThong\frmLogin.designer.cs">
       <DependentUpon>frmLogin.cs</DependentUpon>
     </Compile>
-    <Compile Include="FormGiaoDien\frmQuestion.cs">
+    <Compile Include="Forms\Main\frmQuestion.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="FormGiaoDien\frmQuestion.Designer.cs">
+    <Compile Include="Forms\Main\frmQuestion.Designer.cs">
       <DependentUpon>frmQuestion.cs</DependentUpon>
     </Compile>
-    <Compile Include="FormGiaoDien\MainForm.cs">
+    <Compile Include="Forms\Main\MainForm.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="FormGiaoDien\MainForm.Designer.cs">
+    <Compile Include="Forms\Main\MainForm.Designer.cs">
       <DependentUpon>MainForm.cs</DependentUpon>
     </Compile>
-    <Compile Include="FormBaoCao\ThongTinKhuonMatKhac2.cs">
+    <Compile Include="Forms\DuLieu\ThongTinKhuonMatKhac2.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="FormBaoCao\ThongTinKhuonMatKhac2.designer.cs">
+    <Compile Include="Forms\DuLieu\ThongTinKhuonMatKhac2.designer.cs">
       <DependentUpon>ThongTinKhuonMatKhac2.cs</DependentUpon>
     </Compile>
-    <Compile Include="FormBaoCao\ThongTinKhuonMatGiong.cs">
+    <Compile Include="Forms\DuLieu\ThongTinKhuonMatGiong.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="FormBaoCao\ThongTinKhuonMatGiong.designer.cs">
+    <Compile Include="Forms\DuLieu\ThongTinKhuonMatGiong.designer.cs">
       <DependentUpon>ThongTinKhuonMatGiong.cs</DependentUpon>
     </Compile>
-    <Compile Include="ObjectClass\User.cs" />
-    <Compile Include="ObjectClass\UserCollection.cs" />
-    <Compile Include="ObjectClass\Vehicle.cs" />
-    <Compile Include="ObjectClass\VehicleCollection.cs" />
-    <Compile Include="ObjectControl\panelAnNinh.cs">
+    <Compile Include="Models\NguoiDung\User.cs" />
+    <Compile Include="Models\NguoiDung\UserCollection.cs" />
+    <Compile Include="Models\DoiTuong\Vehicle.cs" />
+    <Compile Include="Models\DoiTuong\VehicleCollection.cs" />
+    <Compile Include="Controls\panelAnNinh.cs">
       <SubType>UserControl</SubType>
     </Compile>
-    <Compile Include="ObjectControl\panelAnNinh.Designer.cs">
+    <Compile Include="Controls\panelAnNinh.Designer.cs">
       <DependentUpon>panelAnNinh.cs</DependentUpon>
     </Compile>
-    <Compile Include="ObjectControl\panelBienSo.cs">
+    <Compile Include="Controls\panelBienSo.cs">
       <SubType>UserControl</SubType>
     </Compile>
-    <Compile Include="ObjectControl\panelBienSo.Designer.cs">
+    <Compile Include="Controls\panelBienSo.Designer.cs">
       <DependentUpon>panelBienSo.cs</DependentUpon>
     </Compile>
-    <Compile Include="ObjectControl\TuKyThuatControl_Client.cs">
+    <Compile Include="Controls\TuKyThuatControl_Client.cs">
       <SubType>UserControl</SubType>
     </Compile>
-    <Compile Include="ObjectControl\TuKyThuatControl_Client.Designer.cs">
+    <Compile Include="Controls\TuKyThuatControl_Client.Designer.cs">
       <DependentUpon>TuKyThuatControl_Client.cs</DependentUpon>
     </Compile>
-    <Compile Include="PrintDGV_Direct_ThongKe.cs" />
+    <Compile Include="Core\PrintDGV_Direct_ThongKe.cs" />
     <Compile Include="Program.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="Properties\Resources.Designer.cs">
@@ -924,550 +938,550 @@
       <DesignTime>True</DesignTime>
       <DependentUpon>Resources.resx</DependentUpon>
     </Compile>
-    <Compile Include="Win32.cs" />
-    <EmbeddedResource Include="FormBaoCao\frmBaoCaoVuViecTracking2.en-US.resx">
+    <Compile Include="Core\Win32.cs" />
+    <EmbeddedResource Include="Forms\BaoCao\frmBaoCaoVuViecTracking2.en-US.resx">
       <DependentUpon>frmBaoCaoVuViecTracking2.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="FormBaoCao\frmBaoCaoVuViecTracking2.resx">
+    <EmbeddedResource Include="Forms\BaoCao\frmBaoCaoVuViecTracking2.resx">
       <DependentUpon>frmBaoCaoVuViecTracking2.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="FormBaoCao\frmBaoCaoVuViecTracking2.vi.resx">
+    <EmbeddedResource Include="Forms\BaoCao\frmBaoCaoVuViecTracking2.vi.resx">
       <DependentUpon>frmBaoCaoVuViecTracking2.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="FormBaoCao\frmBCAnNinh.en-US.resx">
+    <EmbeddedResource Include="Forms\BaoCao\frmBCAnNinh.en-US.resx">
       <DependentUpon>frmBCAnNinh.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="FormBaoCao\frmBCAnNinh.vi.resx">
+    <EmbeddedResource Include="Forms\BaoCao\frmBCAnNinh.vi.resx">
       <DependentUpon>frmBCAnNinh.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="FormBaoCao\frmBCAnNinhAnh.en-US.resx">
+    <EmbeddedResource Include="Forms\BaoCao\frmBCAnNinhAnh.en-US.resx">
       <DependentUpon>frmBCAnNinhAnh.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="FormBaoCao\frmBCAnNinhAnh.resx">
+    <EmbeddedResource Include="Forms\BaoCao\frmBCAnNinhAnh.resx">
       <DependentUpon>frmBCAnNinhAnh.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="FormBaoCao\frmBCAnNinhAnh.vi.resx">
+    <EmbeddedResource Include="Forms\BaoCao\frmBCAnNinhAnh.vi.resx">
       <DependentUpon>frmBCAnNinhAnh.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="FormBaoCao\frmBCBienSo.en-US.resx">
+    <EmbeddedResource Include="Forms\BaoCao\frmBCBienSo.en-US.resx">
       <DependentUpon>frmBCBienSo.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="FormBaoCao\frmBCBienSo.vi.resx">
+    <EmbeddedResource Include="Forms\BaoCao\frmBCBienSo.vi.resx">
       <DependentUpon>frmBCBienSo.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="FormBaoCao\frmBCBienSoAnh.en-US.resx">
+    <EmbeddedResource Include="Forms\BaoCao\frmBCBienSoAnh.en-US.resx">
       <DependentUpon>frmBCBienSoAnh.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="FormBaoCao\frmBCBienSoAnh.resx">
+    <EmbeddedResource Include="Forms\BaoCao\frmBCBienSoAnh.resx">
       <DependentUpon>frmBCBienSoAnh.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="FormBaoCao\frmBCBienSoAnh.vi.resx">
+    <EmbeddedResource Include="Forms\BaoCao\frmBCBienSoAnh.vi.resx">
       <DependentUpon>frmBCBienSoAnh.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="FormBaoCao\frmBCCapNhat.en-US.resx">
+    <EmbeddedResource Include="Forms\BaoCao\frmBCCapNhat.en-US.resx">
       <DependentUpon>frmBCCapNhat.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="FormBaoCao\frmBCCapNhat.vi.resx">
+    <EmbeddedResource Include="Forms\BaoCao\frmBCCapNhat.vi.resx">
       <DependentUpon>frmBCCapNhat.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="FormBaoCao\frmBCKhuonMat.en-US.resx">
+    <EmbeddedResource Include="Forms\BaoCao\frmBCKhuonMat.en-US.resx">
       <DependentUpon>frmBCKhuonMat.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="FormBaoCao\frmBCKhuonMat.vi.resx">
+    <EmbeddedResource Include="Forms\BaoCao\frmBCKhuonMat.vi.resx">
       <DependentUpon>frmBCKhuonMat.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="FormBaoCao\frmBCKhuonMatAnh.en-UM.resx">
+    <EmbeddedResource Include="Forms\BaoCao\frmBCKhuonMatAnh.en-UM.resx">
       <DependentUpon>frmBCKhuonMatAnh.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="FormBaoCao\frmBCKhuonMatAnh.en-US.resx">
+    <EmbeddedResource Include="Forms\BaoCao\frmBCKhuonMatAnh.en-US.resx">
       <DependentUpon>frmBCKhuonMatAnh.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="FormBaoCao\frmBCKhuonMatAnh.vi.resx">
+    <EmbeddedResource Include="Forms\BaoCao\frmBCKhuonMatAnh.vi.resx">
       <DependentUpon>frmBCKhuonMatAnh.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="FormBaoCao\frmBCKhuonMatDoiChieu.en-US.resx">
+    <EmbeddedResource Include="Forms\BaoCao\frmBCKhuonMatDoiChieu.en-US.resx">
       <DependentUpon>frmBCKhuonMatDoiChieu.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="FormBaoCao\frmBCKhuonMatDoiChieu.vi.resx">
+    <EmbeddedResource Include="Forms\BaoCao\frmBCKhuonMatDoiChieu.vi.resx">
       <DependentUpon>frmBCKhuonMatDoiChieu.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="FormBaoCao\frmBCLogHeThong.en-US.resx">
+    <EmbeddedResource Include="Forms\BaoCao\frmBCLogHeThong.en-US.resx">
       <DependentUpon>frmBCLogHeThong.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="FormBaoCao\frmBCLogHeThong.vi.resx">
+    <EmbeddedResource Include="Forms\BaoCao\frmBCLogHeThong.vi.resx">
       <DependentUpon>frmBCLogHeThong.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="FormBaoCao\frmLiveMonitor.resx">
+    <EmbeddedResource Include="Forms\BaoCao\frmLiveMonitor.resx">
       <DependentUpon>frmLiveMonitor.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="FormBaoCao\frmBaoCaoCanhBao.resx">
+    <EmbeddedResource Include="Forms\BaoCao\frmBaoCaoCanhBao.resx">
       <DependentUpon>frmBaoCaoCanhBao.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="FormBaoCao\frmTrangThaiThietBi.resx">
+    <EmbeddedResource Include="Forms\BaoCao\frmTrangThaiThietBi.resx">
       <DependentUpon>frmTrangThaiThietBi.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="FormBaoCao\ThongTinAnNinh.en-US.resx">
+    <EmbeddedResource Include="Forms\DuLieu\ThongTinAnNinh.en-US.resx">
       <DependentUpon>ThongTinAnNinh.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="FormBaoCao\ThongTinAnNinh.resx">
+    <EmbeddedResource Include="Forms\DuLieu\ThongTinAnNinh.resx">
       <DependentUpon>ThongTinAnNinh.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="FormBaoCao\ThongTinAnNinh.vi.resx">
+    <EmbeddedResource Include="Forms\DuLieu\ThongTinAnNinh.vi.resx">
       <DependentUpon>ThongTinAnNinh.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="FormBaoCao\ThongTinBienSo.resx">
+    <EmbeddedResource Include="Forms\DuLieu\ThongTinBienSo.resx">
       <DependentUpon>ThongTinBienSo.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="FormBaoCao\ThongTinBienSo.vi.resx">
+    <EmbeddedResource Include="Forms\DuLieu\ThongTinBienSo.vi.resx">
       <DependentUpon>ThongTinBienSo.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="FormBaoCao\ThongTinBienSo2.resx">
+    <EmbeddedResource Include="Forms\DuLieu\ThongTinBienSo2.resx">
       <DependentUpon>ThongTinBienSo2.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="FormBaoCao\ThongTinBienSo2.vi.resx">
+    <EmbeddedResource Include="Forms\DuLieu\ThongTinBienSo2.vi.resx">
       <DependentUpon>ThongTinBienSo2.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="FormBaoCao\ThongTinChiTietCanhBao.resx">
+    <EmbeddedResource Include="Forms\DuLieu\ThongTinChiTietCanhBao.resx">
       <DependentUpon>ThongTinChiTietCanhBao.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="FormBaoCao\ThongTinChiTietCanhBao.vi.resx">
+    <EmbeddedResource Include="Forms\DuLieu\ThongTinChiTietCanhBao.vi.resx">
       <DependentUpon>ThongTinChiTietCanhBao.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="FormBaoCao\ThongTinDoiTuongKhac.en-US.resx">
+    <EmbeddedResource Include="Forms\DuLieu\ThongTinDoiTuongKhac.en-US.resx">
       <DependentUpon>ThongTinDoiTuongKhac.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="FormBaoCao\ThongTinDoiTuongKhac.resx">
+    <EmbeddedResource Include="Forms\DuLieu\ThongTinDoiTuongKhac.resx">
       <DependentUpon>ThongTinDoiTuongKhac.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="FormBaoCao\ThongTinDoiTuongKhac.vi.resx">
+    <EmbeddedResource Include="Forms\DuLieu\ThongTinDoiTuongKhac.vi.resx">
       <DependentUpon>ThongTinDoiTuongKhac.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="FormBaoCao\ThongTinKhuonMatGiong.en-US.resx">
+    <EmbeddedResource Include="Forms\DuLieu\ThongTinKhuonMatGiong.en-US.resx">
       <DependentUpon>ThongTinKhuonMatGiong.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="FormBaoCao\ThongTinKhuonMatGiong.vi.resx">
+    <EmbeddedResource Include="Forms\DuLieu\ThongTinKhuonMatGiong.vi.resx">
       <DependentUpon>ThongTinKhuonMatGiong.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="FormBaoCao\ThongTinKhuonMatKhac2.en-US.resx">
+    <EmbeddedResource Include="Forms\DuLieu\ThongTinKhuonMatKhac2.en-US.resx">
       <DependentUpon>ThongTinKhuonMatKhac2.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="FormBaoCao\ThongTinKhuonMatKhac2.vi.resx">
+    <EmbeddedResource Include="Forms\DuLieu\ThongTinKhuonMatKhac2.vi.resx">
       <DependentUpon>ThongTinKhuonMatKhac2.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="FormDuLieu\frmChiTietDiemGS.en-US.resx">
+    <EmbeddedResource Include="Forms\DuLieu\frmChiTietDiemGS.en-US.resx">
       <DependentUpon>frmChiTietDiemGS.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="FormDuLieu\frmChiTietDiemGS.resx">
+    <EmbeddedResource Include="Forms\DuLieu\frmChiTietDiemGS.resx">
       <DependentUpon>frmChiTietDiemGS.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="FormDuLieu\frmChiTietDiemGS.vi.resx">
+    <EmbeddedResource Include="Forms\DuLieu\frmChiTietDiemGS.vi.resx">
       <DependentUpon>frmChiTietDiemGS.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="FormDuLieu\frmChiTietDIemGS_Gmap.en-US.resx">
+    <EmbeddedResource Include="Forms\DuLieu\frmChiTietDIemGS_Gmap.en-US.resx">
       <DependentUpon>frmChiTietDIemGS_Gmap.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="FormDuLieu\frmChiTietDIemGS_Gmap.resx">
+    <EmbeddedResource Include="Forms\DuLieu\frmChiTietDIemGS_Gmap.resx">
       <DependentUpon>frmChiTietDIemGS_Gmap.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="FormDuLieu\frmChiTietDIemGS_Gmap.vi.resx">
+    <EmbeddedResource Include="Forms\DuLieu\frmChiTietDIemGS_Gmap.vi.resx">
       <DependentUpon>frmChiTietDIemGS_Gmap.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="FormDuLieu\frmChiTietNguoiCB.en-US.resx">
+    <EmbeddedResource Include="Forms\QuanLyNhanVien\frmChiTietNguoiCB.en-US.resx">
       <DependentUpon>frmChiTietNguoiCB.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="FormDuLieu\frmChiTietNguoiCB.resx">
+    <EmbeddedResource Include="Forms\QuanLyNhanVien\frmChiTietNguoiCB.resx">
       <DependentUpon>frmChiTietNguoiCB.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="FormDuLieu\frmChiTietNguoiCB.vi.resx">
+    <EmbeddedResource Include="Forms\QuanLyNhanVien\frmChiTietNguoiCB.vi.resx">
       <DependentUpon>frmChiTietNguoiCB.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="FormDuLieu\frmChonAnhKhuonMat.vi.resx">
+    <EmbeddedResource Include="Forms\QuanLyNhanVien\frmChonAnhKhuonMat.vi.resx">
       <DependentUpon>frmChonAnhKhuonMat.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="FormDuLieu\frmChonAnhKhuonMat2.vi.resx">
+    <EmbeddedResource Include="Forms\QuanLyNhanVien\frmChonAnhKhuonMat2.vi.resx">
       <DependentUpon>frmChonAnhKhuonMat2.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="FormDuLieu\frmChonAnhKhuonMat3.en-US.resx">
+    <EmbeddedResource Include="Forms\QuanLyNhanVien\frmChonAnhKhuonMat3.en-US.resx">
       <DependentUpon>frmChonAnhKhuonMat3.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="FormDuLieu\frmChonAnhKhuonMat3.resx">
+    <EmbeddedResource Include="Forms\QuanLyNhanVien\frmChonAnhKhuonMat3.resx">
       <DependentUpon>frmChonAnhKhuonMat3.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="FormDuLieu\frmChonAnhKhuonMat2.en-US.resx">
+    <EmbeddedResource Include="Forms\QuanLyNhanVien\frmChonAnhKhuonMat2.en-US.resx">
       <DependentUpon>frmChonAnhKhuonMat2.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="FormDuLieu\frmChonAnhKhuonMat2.resx">
+    <EmbeddedResource Include="Forms\QuanLyNhanVien\frmChonAnhKhuonMat2.resx">
       <DependentUpon>frmChonAnhKhuonMat2.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="FormDuLieu\frmChonAnhKhuonMat3.vi.resx">
+    <EmbeddedResource Include="Forms\QuanLyNhanVien\frmChonAnhKhuonMat3.vi.resx">
       <DependentUpon>frmChonAnhKhuonMat3.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="FormDuLieu\frmChonDiemGiamSat.en-US.resx">
+    <EmbeddedResource Include="Forms\DuLieu\frmChonDiemGiamSat.en-US.resx">
       <DependentUpon>frmChonDiemGiamSat.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="FormDuLieu\frmChonDiemGiamSat.vi.resx">
+    <EmbeddedResource Include="Forms\DuLieu\frmChonDiemGiamSat.vi.resx">
       <DependentUpon>frmChonDiemGiamSat.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="FormDuLieu\frmDanhSachDiemGS.en-US.resx">
+    <EmbeddedResource Include="Forms\DuLieu\frmDanhSachDiemGS.en-US.resx">
       <DependentUpon>frmDanhSachDiemGS.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="FormDuLieu\frmDanhSachDiemGS.resx">
+    <EmbeddedResource Include="Forms\DuLieu\frmDanhSachDiemGS.resx">
       <DependentUpon>frmDanhSachDiemGS.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="FormDuLieu\frmDanhSachDiemGS.vi.resx">
+    <EmbeddedResource Include="Forms\DuLieu\frmDanhSachDiemGS.vi.resx">
       <DependentUpon>frmDanhSachDiemGS.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="FormDuLieu\frmDanhSachNguoiCB.en-US.resx">
+    <EmbeddedResource Include="Forms\QuanLyNhanVien\frmDanhSachNguoiCB.en-US.resx">
       <DependentUpon>frmDanhSachNguoiCB.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="FormDuLieu\frmDanhSachNguoiCB.resx">
+    <EmbeddedResource Include="Forms\QuanLyNhanVien\frmDanhSachNguoiCB.resx">
       <DependentUpon>frmDanhSachNguoiCB.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="FormDuLieu\frmDanhSachNguoiCB.vi.resx">
+    <EmbeddedResource Include="Forms\QuanLyNhanVien\frmDanhSachNguoiCB.vi.resx">
       <DependentUpon>frmDanhSachNguoiCB.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="FormDuLieu\frmDoiTenNhom.vi.resx">
+    <EmbeddedResource Include="Forms\DuLieu\frmDoiTenNhom.vi.resx">
       <DependentUpon>frmDoiTenNhom.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="FormDuLieu\frmDuLieuHeThong.en-US.resx">
+    <EmbeddedResource Include="Forms\DuLieu\frmDuLieuHeThong.en-US.resx">
       <DependentUpon>frmDuLieuHeThong.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="FormDuLieu\frmDuLieuHeThong.vi.resx">
+    <EmbeddedResource Include="Forms\DuLieu\frmDuLieuHeThong.vi.resx">
       <DependentUpon>frmDuLieuHeThong.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="FormDuLieu\frmHienAnhGomNhom.vi.resx">
+    <EmbeddedResource Include="Forms\DuLieu\frmHienAnhGomNhom.vi.resx">
       <DependentUpon>frmHienAnhGomNhom.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="FormDuLieu\frmImportDataBlackList.en-UM.resx">
+    <EmbeddedResource Include="Forms\QuanLyNhanVien\frmImportDataBlackList.en-UM.resx">
       <DependentUpon>frmImportDataBlackList.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="FormDuLieu\frmImportDataBlackList.vi.resx">
+    <EmbeddedResource Include="Forms\QuanLyNhanVien\frmImportDataBlackList.vi.resx">
       <DependentUpon>frmImportDataBlackList.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="FormDuLieu\frmKiemDuyetKhuonMat.vi.resx">
+    <EmbeddedResource Include="Forms\QuanLyNhanVien\frmKiemDuyetKhuonMat.vi.resx">
       <DependentUpon>frmKiemDuyetKhuonMat.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="FormDuLieu\frmLichMoCua.vi.resx">
+    <EmbeddedResource Include="Forms\DuLieu\frmLichMoCua.vi.resx">
       <DependentUpon>frmLichMoCua.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="FormDuLieu\frmLichMoCuaCacNgayKhac.vi.resx">
+    <EmbeddedResource Include="Forms\DuLieu\frmLichMoCuaCacNgayKhac.vi.resx">
       <DependentUpon>frmLichMoCuaCacNgayKhac.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="FormDuLieu\frmMoKhoaNhanVien.vi.resx">
+    <EmbeddedResource Include="Forms\QuanLyNhanVien\frmMoKhoaNhanVien.vi.resx">
       <DependentUpon>frmMoKhoaNhanVien.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="FormDuLieu\frmThemAnhKhuonMat.en-US.resx">
+    <EmbeddedResource Include="Forms\QuanLyNhanVien\frmThemAnhKhuonMat.en-US.resx">
       <DependentUpon>frmThemAnhKhuonMat.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="FormDuLieu\frmThemAnhKhuonMat.resx">
+    <EmbeddedResource Include="Forms\QuanLyNhanVien\frmThemAnhKhuonMat.resx">
       <DependentUpon>frmThemAnhKhuonMat.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="FormDuLieu\frmThemAnhKhuonMat.vi.resx">
+    <EmbeddedResource Include="Forms\QuanLyNhanVien\frmThemAnhKhuonMat.vi.resx">
       <DependentUpon>frmThemAnhKhuonMat.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="FormDuLieu\frmThongTin.vi.resx">
+    <EmbeddedResource Include="Forms\DuLieu\frmThongTin.vi.resx">
       <DependentUpon>frmThongTin.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="FormDuLieu\frmXacNhanXuLyCanhBao.en-US.resx">
+    <EmbeddedResource Include="Forms\DuLieu\frmXacNhanXuLyCanhBao.en-US.resx">
       <DependentUpon>frmXacNhanXuLyCanhBao.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="FormDuLieu\frmXacNhanXuLyCanhBao.vi.resx">
+    <EmbeddedResource Include="Forms\DuLieu\frmXacNhanXuLyCanhBao.vi.resx">
       <DependentUpon>frmXacNhanXuLyCanhBao.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="FormGiaoDien\frmDelayStartLane.en-US.resx">
+    <EmbeddedResource Include="Forms\Main\frmDelayStartLane.en-US.resx">
       <DependentUpon>frmDelayStartLane.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="FormGiaoDien\frmDelayStartLane.vi.resx">
+    <EmbeddedResource Include="Forms\Main\frmDelayStartLane.vi.resx">
       <DependentUpon>frmDelayStartLane.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="FormGiaoDien\frmHome.resx">
+    <EmbeddedResource Include="Forms\Main\frmHome.resx">
       <DependentUpon>frmHome.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="FormGiaoDien\frmCheckbox.en-US.resx">
+    <EmbeddedResource Include="Forms\Main\frmCheckbox.en-US.resx">
       <DependentUpon>frmCheckbox.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="FormGiaoDien\frmCheckbox.resx">
+    <EmbeddedResource Include="Forms\Main\frmCheckbox.resx">
       <DependentUpon>frmCheckbox.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="FormGiaoDien\frmMessage.en-US.resx">
+    <EmbeddedResource Include="Forms\Main\frmMessage.en-US.resx">
       <DependentUpon>frmMessage.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="FormGiaoDien\frmQuestion.vi.resx">
+    <EmbeddedResource Include="Forms\Main\frmQuestion.vi.resx">
       <DependentUpon>frmQuestion.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="FormGiaoDien\frmThongBao.vi.resx">
+    <EmbeddedResource Include="Forms\Main\frmThongBao.vi.resx">
       <DependentUpon>frmThongBao.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="FormGiaoDien\MainForm.vi.resx">
+    <EmbeddedResource Include="Forms\Main\MainForm.vi.resx">
       <DependentUpon>MainForm.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="FormHeThong\frmDeleteRole.en-US.resx">
+    <EmbeddedResource Include="Forms\HeThong\frmDeleteRole.en-US.resx">
       <DependentUpon>frmDeleteRole.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="FormHeThong\frmDeleteRole.vi.resx">
+    <EmbeddedResource Include="Forms\HeThong\frmDeleteRole.vi.resx">
       <DependentUpon>frmDeleteRole.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="FormThietLapCauHinh\frmImageSetting.vi.resx">
+    <EmbeddedResource Include="Forms\CauHinh\frmImageSetting.vi.resx">
       <DependentUpon>frmImageSetting.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="FormThietLapCauHinh\frmEmail.resx">
+    <EmbeddedResource Include="Forms\CauHinh\frmEmail.resx">
       <DependentUpon>frmEmail.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="FormThietLapCauHinh\frmOption.vi.resx">
+    <EmbeddedResource Include="Forms\CauHinh\frmOption.vi.resx">
       <DependentUpon>frmOption.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="frmAbout.en-US.resx">
+    <EmbeddedResource Include="Forms\HeThong\frmAbout.en-US.resx">
       <DependentUpon>frmAbout.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="frmAbout.resx">
+    <EmbeddedResource Include="Forms\HeThong\frmAbout.resx">
       <DependentUpon>frmAbout.cs</DependentUpon>
       <SubType>Designer</SubType>
     </EmbeddedResource>
-    <EmbeddedResource Include="frmAbout.vi.resx">
+    <EmbeddedResource Include="Forms\HeThong\frmAbout.vi.resx">
       <DependentUpon>frmAbout.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="ObjectControl\AutoCompleteTextbox.resx">
+    <EmbeddedResource Include="Controls\AutoCompleteTextbox.resx">
       <DependentUpon>AutoCompleteTextbox.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="FormBaoCaoKhac\frmBanDoSo.resx">
+    <EmbeddedResource Include="Forms\PhanTich\frmBanDoSo.resx">
       <DependentUpon>frmBanDoSo.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="FormBaoCao\frmBCCapNhat.resx">
+    <EmbeddedResource Include="Forms\BaoCao\frmBCCapNhat.resx">
       <DependentUpon>frmBCCapNhat.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="FormBaoCao\frmBCKhuonMatAnh.resx">
+    <EmbeddedResource Include="Forms\BaoCao\frmBCKhuonMatAnh.resx">
       <DependentUpon>frmBCKhuonMatAnh.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="FormBaoCao\frmBCBienSo.resx">
+    <EmbeddedResource Include="Forms\BaoCao\frmBCBienSo.resx">
       <DependentUpon>frmBCBienSo.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="FormBaoCao\frmBCKhuonMat.resx">
+    <EmbeddedResource Include="Forms\BaoCao\frmBCKhuonMat.resx">
       <DependentUpon>frmBCKhuonMat.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="FormBaoCaoKhac\frmTimNguoiTiepXuc.resx">
+    <EmbeddedResource Include="Forms\PhanTich\frmTimNguoiTiepXuc.resx">
       <DependentUpon>frmTimNguoiTiepXuc.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="FormBaoCao\frmBCKhuonMatDoiChieu.resx">
+    <EmbeddedResource Include="Forms\BaoCao\frmBCKhuonMatDoiChieu.resx">
       <DependentUpon>frmBCKhuonMatDoiChieu.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="FormBaoCao\frmBCLogHeThong.resx">
+    <EmbeddedResource Include="Forms\BaoCao\frmBCLogHeThong.resx">
       <DependentUpon>frmBCLogHeThong.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="FormBaoCaoKhac\frmPhanTichVideo2.resx">
+    <EmbeddedResource Include="Forms\PhanTich\frmPhanTichVideo2.resx">
       <DependentUpon>frmPhanTichVideo2.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="FormBaoCao\frmBCAnNinh.resx">
+    <EmbeddedResource Include="Forms\BaoCao\frmBCAnNinh.resx">
       <DependentUpon>frmBCAnNinh.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="FormBaoCaoKhac\frmBaoCaoTongHop.resx">
+    <EmbeddedResource Include="Forms\PhanTich\frmBaoCaoTongHop.resx">
       <DependentUpon>frmBaoCaoTongHop.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="FormDuLieu\frmDanhSachXeCB.resx">
+    <EmbeddedResource Include="Forms\QuanLyXe\frmDanhSachXeCB.resx">
       <DependentUpon>frmDanhSachXeCB.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="FormDuLieu\frmViewCamera16.resx">
+    <EmbeddedResource Include="Forms\XemCamera\frmViewCamera16.resx">
       <DependentUpon>frmViewCamera16.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="FormDuLieu\frmViewCamera9.resx">
+    <EmbeddedResource Include="Forms\XemCamera\frmViewCamera9.resx">
       <DependentUpon>frmViewCamera9.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="FormDuLieu\frmViewCamera4.resx">
+    <EmbeddedResource Include="Forms\XemCamera\frmViewCamera4.resx">
       <DependentUpon>frmViewCamera4.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="FormDuLieu\frmViewCamera.resx">
+    <EmbeddedResource Include="Forms\XemCamera\frmViewCamera.resx">
       <DependentUpon>frmViewCamera.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="FormDuLieu\frmChiTietXeCB.resx">
+    <EmbeddedResource Include="Forms\QuanLyXe\frmChiTietXeCB.resx">
       <DependentUpon>frmChiTietXeCB.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="FormDuLieu\frmChonDiemGiamSat.resx">
+    <EmbeddedResource Include="Forms\DuLieu\frmChonDiemGiamSat.resx">
       <DependentUpon>frmChonDiemGiamSat.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="FormDuLieu\frmXacNhanXuLyCanhBao.resx">
+    <EmbeddedResource Include="Forms\DuLieu\frmXacNhanXuLyCanhBao.resx">
       <DependentUpon>frmXacNhanXuLyCanhBao.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="FormDuLieu\frmChonCamMoCua.en-US.resx">
+    <EmbeddedResource Include="Forms\DuLieu\frmChonCamMoCua.en-US.resx">
       <DependentUpon>frmChonCamMoCua.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="FormDuLieu\frmChonCamMoCua.resx">
+    <EmbeddedResource Include="Forms\DuLieu\frmChonCamMoCua.resx">
       <DependentUpon>frmChonCamMoCua.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="FormDuLieu\frmImportDataBlackList.en-US.resx">
+    <EmbeddedResource Include="Forms\QuanLyNhanVien\frmImportDataBlackList.en-US.resx">
       <DependentUpon>frmImportDataBlackList.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="FormDuLieu\frmImportDataBlackList.resx">
+    <EmbeddedResource Include="Forms\QuanLyNhanVien\frmImportDataBlackList.resx">
       <DependentUpon>frmImportDataBlackList.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="FormDuLieu\frmKiemDuyetKhuonMat.en-US.resx">
+    <EmbeddedResource Include="Forms\QuanLyNhanVien\frmKiemDuyetKhuonMat.en-US.resx">
       <DependentUpon>frmKiemDuyetKhuonMat.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="FormDuLieu\frmKiemDuyetKhuonMat.resx">
+    <EmbeddedResource Include="Forms\QuanLyNhanVien\frmKiemDuyetKhuonMat.resx">
       <DependentUpon>frmKiemDuyetKhuonMat.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="FormDuLieu\frmChonLichMoCua.en-US.resx">
+    <EmbeddedResource Include="Forms\DuLieu\frmChonLichMoCua.en-US.resx">
       <DependentUpon>frmChonLichMoCua.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="FormDuLieu\frmChonLichMoCua.resx">
+    <EmbeddedResource Include="Forms\DuLieu\frmChonLichMoCua.resx">
       <DependentUpon>frmChonLichMoCua.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="FormDuLieu\frmHienAnhGomNhom.en-US.resx">
+    <EmbeddedResource Include="Forms\DuLieu\frmHienAnhGomNhom.en-US.resx">
       <DependentUpon>frmHienAnhGomNhom.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="FormDuLieu\frmHienAnhGomNhom.resx">
+    <EmbeddedResource Include="Forms\DuLieu\frmHienAnhGomNhom.resx">
       <DependentUpon>frmHienAnhGomNhom.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="FormDuLieu\frmLichMoCuaCacNgayKhac.en-US.resx">
+    <EmbeddedResource Include="Forms\DuLieu\frmLichMoCuaCacNgayKhac.en-US.resx">
       <DependentUpon>frmLichMoCuaCacNgayKhac.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="FormDuLieu\frmLichMoCuaCacNgayKhac.resx">
+    <EmbeddedResource Include="Forms\DuLieu\frmLichMoCuaCacNgayKhac.resx">
       <DependentUpon>frmLichMoCuaCacNgayKhac.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="FormDuLieu\frmDoiTenNhom.en-US.resx">
+    <EmbeddedResource Include="Forms\DuLieu\frmDoiTenNhom.en-US.resx">
       <DependentUpon>frmDoiTenNhom.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="FormDuLieu\frmDoiTenNhom.resx">
+    <EmbeddedResource Include="Forms\DuLieu\frmDoiTenNhom.resx">
       <DependentUpon>frmDoiTenNhom.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="FormDuLieu\frmMoKhoaNhanVien.en-US.resx">
+    <EmbeddedResource Include="Forms\QuanLyNhanVien\frmMoKhoaNhanVien.en-US.resx">
       <DependentUpon>frmMoKhoaNhanVien.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="FormDuLieu\frmMoKhoaNhanVien.resx">
+    <EmbeddedResource Include="Forms\QuanLyNhanVien\frmMoKhoaNhanVien.resx">
       <DependentUpon>frmMoKhoaNhanVien.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="FormDuLieu\frmLichMoCua.en-US.resx">
+    <EmbeddedResource Include="Forms\DuLieu\frmLichMoCua.en-US.resx">
       <DependentUpon>frmLichMoCua.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="FormDuLieu\frmLichMoCua.resx">
+    <EmbeddedResource Include="Forms\DuLieu\frmLichMoCua.resx">
       <DependentUpon>frmLichMoCua.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="FormGiaoDien\frmThongBao.en-US.resx">
+    <EmbeddedResource Include="Forms\Main\frmThongBao.en-US.resx">
       <DependentUpon>frmThongBao.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="FormGiaoDien\frmThongBao.resx">
+    <EmbeddedResource Include="Forms\Main\frmThongBao.resx">
       <DependentUpon>frmThongBao.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="FormThietLapCauHinh\frmOption.en-US.resx">
+    <EmbeddedResource Include="Forms\CauHinh\frmOption.en-US.resx">
       <DependentUpon>frmOption.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="FormThietLapCauHinh\frmOption.resx">
+    <EmbeddedResource Include="Forms\CauHinh\frmOption.resx">
       <DependentUpon>frmOption.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="FormHeThong\frmUsers.en-US.resx">
+    <EmbeddedResource Include="Forms\HeThong\frmUsers.en-US.resx">
       <DependentUpon>frmUsers.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="FormHeThong\frmUsers.resx">
+    <EmbeddedResource Include="Forms\HeThong\frmUsers.resx">
       <DependentUpon>frmUsers.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="FormHeThong\frmUsers.vi.resx">
+    <EmbeddedResource Include="Forms\HeThong\frmUsers.vi.resx">
       <DependentUpon>frmUsers.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="FormHeThong\frmDeleteRole.resx">
+    <EmbeddedResource Include="Forms\HeThong\frmDeleteRole.resx">
       <DependentUpon>frmDeleteRole.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="FormGiaoDien\frmDelayStartLane.resx">
+    <EmbeddedResource Include="Forms\Main\frmDelayStartLane.resx">
       <DependentUpon>frmDelayStartLane.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="FormDuLieu\frmChonAnhKhuonMat.en-US.resx">
+    <EmbeddedResource Include="Forms\QuanLyNhanVien\frmChonAnhKhuonMat.en-US.resx">
       <DependentUpon>frmChonAnhKhuonMat.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="FormDuLieu\frmChonAnhKhuonMat.resx">
+    <EmbeddedResource Include="Forms\QuanLyNhanVien\frmChonAnhKhuonMat.resx">
       <DependentUpon>frmChonAnhKhuonMat.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="FormDuLieu\frmReplatePlateImage.resx">
+    <EmbeddedResource Include="Forms\DuLieu\frmReplatePlateImage.resx">
       <DependentUpon>frmReplatePlateImage.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="FormDuLieu\frmThongTin.en-US.resx">
+    <EmbeddedResource Include="Forms\DuLieu\frmThongTin.en-US.resx">
       <DependentUpon>frmThongTin.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="FormDuLieu\frmThongTin.resx">
+    <EmbeddedResource Include="Forms\DuLieu\frmThongTin.resx">
       <DependentUpon>frmThongTin.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="FormGiaoDien\MainForm.en-US.resx">
+    <EmbeddedResource Include="Forms\Main\MainForm.en-US.resx">
       <DependentUpon>MainForm.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="FormThietLapCauHinh\frmImageSetting.en-US.resx">
+    <EmbeddedResource Include="Forms\CauHinh\frmImageSetting.en-US.resx">
       <DependentUpon>frmImageSetting.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="FormThietLapCauHinh\frmImageSetting.resx">
+    <EmbeddedResource Include="Forms\CauHinh\frmImageSetting.resx">
       <DependentUpon>frmImageSetting.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="FormGiaoDien\frmMessage.resx">
+    <EmbeddedResource Include="Forms\Main\frmMessage.resx">
       <DependentUpon>frmMessage.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="FormHeThong\frmChangePassword.en-US.resx">
+    <EmbeddedResource Include="Forms\HeThong\frmChangePassword.en-US.resx">
       <DependentUpon>frmChangePassword.cs</DependentUpon>
       <SubType>Designer</SubType>
     </EmbeddedResource>
-    <EmbeddedResource Include="FormHeThong\frmChangePassword.resx">
+    <EmbeddedResource Include="Forms\HeThong\frmChangePassword.resx">
       <DependentUpon>frmChangePassword.cs</DependentUpon>
       <SubType>Designer</SubType>
     </EmbeddedResource>
-    <EmbeddedResource Include="FormHeThong\frmChangePassword.vi.resx">
+    <EmbeddedResource Include="Forms\HeThong\frmChangePassword.vi.resx">
       <DependentUpon>frmChangePassword.cs</DependentUpon>
       <SubType>Designer</SubType>
     </EmbeddedResource>
-    <EmbeddedResource Include="FormHeThong\frmLogin.en-US.resx">
+    <EmbeddedResource Include="Forms\HeThong\frmLogin.en-US.resx">
       <DependentUpon>frmLogin.cs</DependentUpon>
       <SubType>Designer</SubType>
     </EmbeddedResource>
-    <EmbeddedResource Include="FormHeThong\frmLogin.resx">
+    <EmbeddedResource Include="Forms\HeThong\frmLogin.resx">
       <DependentUpon>frmLogin.cs</DependentUpon>
       <SubType>Designer</SubType>
     </EmbeddedResource>
-    <EmbeddedResource Include="FormHeThong\frmLogin.vi.resx">
+    <EmbeddedResource Include="Forms\HeThong\frmLogin.vi.resx">
       <DependentUpon>frmLogin.cs</DependentUpon>
       <SubType>Designer</SubType>
     </EmbeddedResource>
-    <EmbeddedResource Include="FormGiaoDien\frmQuestion.en-US.resx">
+    <EmbeddedResource Include="Forms\Main\frmQuestion.en-US.resx">
       <DependentUpon>frmQuestion.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="FormGiaoDien\frmQuestion.resx">
+    <EmbeddedResource Include="Forms\Main\frmQuestion.resx">
       <DependentUpon>frmQuestion.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="FormGiaoDien\MainForm.resx">
+    <EmbeddedResource Include="Forms\Main\MainForm.resx">
       <DependentUpon>MainForm.cs</DependentUpon>
       <SubType>Designer</SubType>
     </EmbeddedResource>
-    <EmbeddedResource Include="FormDuLieu\frmDuLieuHeThong.resx">
+    <EmbeddedResource Include="Forms\DuLieu\frmDuLieuHeThong.resx">
       <DependentUpon>frmDuLieuHeThong.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="ObjectControl\CameraControl.resx">
+    <EmbeddedResource Include="Controls\CameraControl.resx">
       <DependentUpon>CameraControl.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="ObjectControl\FaceInfoPanel_AnNinh.resx">
+    <EmbeddedResource Include="Controls\FaceInfoPanel_AnNinh.resx">
       <DependentUpon>FaceInfoPanel_AnNinh.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="ObjectControl\MayTinhControl_Client.resx">
+    <EmbeddedResource Include="Controls\MayTinhControl_Client.resx">
       <DependentUpon>MayTinhControl_Client.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="ObjectControl\panelAnNinh.resx">
+    <EmbeddedResource Include="Controls\panelAnNinh.resx">
       <DependentUpon>panelAnNinh.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="ObjectControl\panelBienSo.resx">
+    <EmbeddedResource Include="Controls\panelBienSo.resx">
       <DependentUpon>panelBienSo.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="ObjectControl\SilverSeaFormMessageBox.resx">
+    <EmbeddedResource Include="Controls\SilverSeaFormMessageBox.resx">
       <DependentUpon>SilverSeaFormMessageBox.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="ObjectControl\panelKhuonMat.resx">
+    <EmbeddedResource Include="Controls\panelKhuonMat.resx">
       <DependentUpon>panelKhuonMat.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="ObjectControl\panelKhuonMat2Anh.resx">
+    <EmbeddedResource Include="Controls\panelKhuonMat2Anh.resx">
       <DependentUpon>panelKhuonMat2Anh.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="ObjectControl\panelKhuonMat1Anh.resx">
+    <EmbeddedResource Include="Controls\panelKhuonMat1Anh.resx">
       <DependentUpon>panelKhuonMat1Anh.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="FormThietLapCauHinh\frmIODevice.resx">
+    <EmbeddedResource Include="Forms\CauHinh\frmIODevice.resx">
       <DependentUpon>frmIODevice.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="FormBaoCao\ThongTinKhuonMatKhac2.resx">
+    <EmbeddedResource Include="Forms\DuLieu\ThongTinKhuonMatKhac2.resx">
       <DependentUpon>ThongTinKhuonMatKhac2.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="FormBaoCao\ThongTinKhuonMatGiong.resx">
+    <EmbeddedResource Include="Forms\DuLieu\ThongTinKhuonMatGiong.resx">
       <DependentUpon>ThongTinKhuonMatGiong.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="ObjectControl\TuKyThuatControl_Client.resx">
+    <EmbeddedResource Include="Controls\TuKyThuatControl_Client.resx">
       <DependentUpon>TuKyThuatControl_Client.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Properties\Resources.resx">
@@ -1498,7 +1512,7 @@
       <DependentUpon>Settings.settings</DependentUpon>
       <DesignTimeSharedInput>True</DesignTimeSharedInput>
     </Compile>
-    <Compile Include="StaticPool.cs" />
+    <Compile Include="Core\StaticPool.cs" />
   </ItemGroup>
   <ItemGroup>
     <Content Include="AI_icon_KT.ico" />
