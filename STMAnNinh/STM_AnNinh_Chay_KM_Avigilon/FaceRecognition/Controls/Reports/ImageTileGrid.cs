@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Drawing;
 using System.Threading.Tasks;
@@ -66,7 +66,7 @@ namespace STM_AnNinh.Controls.Reports
                     bmp?.Dispose();
                     return;
                 }
-                t.SetImage(bmp);
+                t.SetImage(bmp ?? ReportImages.Placeholder(ThumbW, ThumbH, ReportText.T("Không tìm thấy file ảnh\n(ảnh nằm trên máy khác?)", "Image file not found\n(stored on another machine?)")));
             }
         }
 

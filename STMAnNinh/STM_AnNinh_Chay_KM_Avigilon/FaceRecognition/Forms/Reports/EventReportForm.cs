@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Drawing;
 using System.Linq;
@@ -238,7 +238,7 @@ namespace STM_AnNinh.Forms.Reports
                 images.Item2?.Dispose();
                 return;
             }
-            SetImage(picMain, images.Item1);
+            SetImage(picMain, images.Item1 ?? (string.IsNullOrEmpty(main) ? null : ReportImages.Placeholder(400, 200, ReportText.T("Không tìm thấy file ảnh\n(ảnh nằm trên máy khác?)", "Image file not found\n(stored on another machine?)"))));
             SetImage(picPlate, images.Item2);
         }
 

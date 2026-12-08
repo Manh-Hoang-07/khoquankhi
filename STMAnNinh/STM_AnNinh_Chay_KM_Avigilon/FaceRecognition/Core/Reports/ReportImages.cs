@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Drawing;
 using System.Drawing.Drawing2D;
 using System.Drawing.Imaging;
@@ -10,12 +10,54 @@ namespace STM_AnNinh.Core.Reports
     /// <summary>Đọc ảnh sự kiện cho báo cáo: không khóa file, thu nhỏ trước khi dùng để tiết kiệm bộ nhớ và dung lượng file xuất.</summary>
     public static class ReportImages
     {
+        /// <summary>
+        /// Đường dẫn ảnh dùng được trên máy này; null nếu không có file. Sự kiện lưu đường dẫn tuyệt đối theo máy xử lý
+        /// (ví dụ D:\DuLieuAnh\2026_Thang_12\...); nếu không có đúng đường dẫn đó thì thử ghép phần sau tên thư mục ảnh
+        /// với thư mục ảnh đang cấu hình ở máy này (khác ổ đĩa / khác thư mục gốc).
+        /// </summary>
+        public static string Resolve(string path)
+        {
+            try
+            {
+                if (string.IsNullOrWhiteSpace(path)) return null;
+                if (File.Exists(path)) return path;
+                string root = Configuration.imageFolder;
+                if (string.IsNullOrEmpty(root)) return null;
+                string leaf = Path.GetFileName(root.TrimEnd('\\', '/'));
+                if (string.IsNullOrEmpty(leaf)) return null;
+                string marker = "\\" + leaf + "\\";
+                int i = path.Replace('/', '\\').LastIndexOf(marker, StringComparison.OrdinalIgnoreCase);
+                if (i < 0) return null;
+                string alt = Path.Combine(root, path.Replace('/', '\\').Substring(i + marker.Length));
+                return File.Exists(alt) ? alt : null;
+            }
+            catch
+            {
+                return null;
+            }
+        }
+
+        /// <summary>Khung báo "không có ảnh" thay cho ô đen khi không đọc được file.</summary>
+        public static Bitmap Placeholder(int w, int h, string text)
+        {
+            var bmp = new Bitmap(Math.Max(1, w), Math.Max(1, h));
+            using (var g = Graphics.FromImage(bmp))
+            using (var f = new Font("Segoe UI", 9F))
+            using (var sf = new StringFormat { Alignment = StringAlignment.Center, LineAlignment = StringAlignment.Center })
+            {
+                g.Clear(Color.FromArgb(70, 70, 70));
+                g.DrawString(text, f, Brushes.Gainsboro, new RectangleF(4, 4, w - 8, h - 8), sf);
+            }
+            return bmp;
+        }
+
         /// <summary>Ảnh đầy đủ (bản sao trong bộ nhớ, không giữ file); null nếu không đọc được.</summary>
         public static Image Load(string path)
         {
             try
             {
-                if (string.IsNullOrEmpty(path) || !File.Exists(path)) return null;
+                path = Resolve(path);
+                if (path == null) return null;
                 byte[] bytes = File.ReadAllBytes(path);
                 using (var ms = new MemoryStream(bytes))
                 using (var img = Image.FromStream(ms))
@@ -32,7 +74,8 @@ namespace STM_AnNinh.Core.Reports
         {
             try
             {
-                if (string.IsNullOrEmpty(path) || !File.Exists(path)) return null;
+                path = Resolve(path);
+                if (path == null) return null;
                 using (var fs = new FileStream(path, FileMode.Open, FileAccess.Read, FileShare.ReadWrite | FileShare.Delete))
                 using (var img = Image.FromStream(fs, false, false))
                     return Resize(img, maxW, maxH);
