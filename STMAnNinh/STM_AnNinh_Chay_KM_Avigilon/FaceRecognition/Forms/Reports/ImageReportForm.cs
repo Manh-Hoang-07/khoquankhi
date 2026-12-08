@@ -30,7 +30,7 @@ namespace STM_AnNinh.Forms.Reports
         public ImageReportForm(ReportSource initial)
         {
             InitializeComponent();
-            if (ReportText.En) Text = lblTitle.Text = "IMAGE REPORT";
+            if (ReportText.En) Text = "IMAGE REPORT";
             pager.PageSize = PageSize;
             filter.SetSources(ReportSource.ForEventReports());
             if (initial != null) filter.SelectSource(initial);

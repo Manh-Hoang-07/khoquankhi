@@ -172,3 +172,81 @@ Date: 08/12/2026 - Time: 16:51:28 - Message: **************** START ************
 Date: 08/12/2026 - Time: 16:51:31 - Message: Chức năng AI theo C:\ProgramData\STM\STM_AnNinh_KM\features.json
 
 Date: 08/12/2026 - Time: 16:51:31 - Message: DatabaseBootstrap
+
+Date: 08/12/2026 - Time: 17:00:47 - Message: **************** START ****************
+
+Date: 08/12/2026 - Time: 17:00:50 - Message: Chức năng AI theo C:\ProgramData\STM\STM_AnNinh_KM\features.json
+
+Date: 08/12/2026 - Time: 17:00:50 - Message: DatabaseBootstrap
+
+Date: 08/12/2026 - Time: 17:06:32 - Message: **************** START ****************
+
+Date: 08/12/2026 - Time: 17:06:35 - Message: Chức năng AI theo C:\ProgramData\STM\STM_AnNinh_KM\features.json
+
+Date: 08/12/2026 - Time: 17:06:35 - Message: DatabaseBootstrap
+
+Date: 08/12/2026 - Time: 17:07:49 - Message: **************** START ****************
+
+Date: 08/12/2026 - Time: 17:07:51 - Message: Chức năng AI theo C:\ProgramData\STM\STM_AnNinh_KM\features.json
+
+Date: 08/12/2026 - Time: 17:07:51 - Message: DatabaseBootstrap
+
+Date: 08/12/2026 - Time: 17:09:01 - Message: **************** START ****************
+
+Date: 08/12/2026 - Time: 17:09:04 - Message: Chức năng AI theo C:\ProgramData\STM\STM_AnNinh_KM\features.json
+
+Date: 08/12/2026 - Time: 17:09:04 - Message: DatabaseBootstrap
+
+Date: 08/12/2026 - Time: 17:10:31 - Message: **************** START ****************
+
+Date: 08/12/2026 - Time: 17:10:34 - Message: Chức năng AI theo C:\ProgramData\STM\STM_AnNinh_KM\features.json
+
+Date: 08/12/2026 - Time: 17:10:34 - Message: DatabaseBootstrap
+
+Date: 08/12/2026 - Time: 17:11:57 - Message: **************** START ****************
+
+Date: 08/12/2026 - Time: 17:11:59 - Message: Chức năng AI theo C:\ProgramData\STM\STM_AnNinh_KM\features.json
+
+Date: 08/12/2026 - Time: 17:11:59 - Message: DatabaseBootstrap
+
+Date: 08/12/2026 - Time: 17:13:28 - Message: **************** START ****************
+
+Date: 08/12/2026 - Time: 17:13:31 - Message: Chức năng AI theo C:\ProgramData\STM\STM_AnNinh_KM\features.json
+
+Date: 08/12/2026 - Time: 17:13:31 - Message: DatabaseBootstrap
+
+Date: 08/12/2026 - Time: 17:18:10 - Message: **************** START ****************
+
+Date: 08/12/2026 - Time: 17:18:13 - Message: Chức năng AI theo C:\ProgramData\STM\STM_AnNinh_KM\features.json
+
+Date: 08/12/2026 - Time: 17:18:13 - Message: DatabaseBootstrap
+
+Date: 08/12/2026 - Time: 17:21:52 - Message: **************** START ****************
+
+Date: 08/12/2026 - Time: 17:21:54 - Message: Chức năng AI theo C:\ProgramData\STM\STM_AnNinh_KM\features.json
+
+Date: 08/12/2026 - Time: 17:21:54 - Message: DatabaseBootstrap
+
+Date: 08/12/2026 - Time: 17:23:56 - Message: **************** START ****************
+
+Date: 08/12/2026 - Time: 17:23:59 - Message: Chức năng AI theo C:\ProgramData\STM\STM_AnNinh_KM\features.json
+
+Date: 08/12/2026 - Time: 17:23:59 - Message: DatabaseBootstrap
+
+Date: 08/12/2026 - Time: 17:25:21 - Message: **************** START ****************
+
+Date: 08/12/2026 - Time: 17:25:23 - Message: Chức năng AI theo C:\ProgramData\STM\STM_AnNinh_KM\features.json
+
+Date: 08/12/2026 - Time: 17:25:23 - Message: DatabaseBootstrap
+
+Date: 08/12/2026 - Time: 17:27:47 - Message: **************** START ****************
+
+Date: 08/12/2026 - Time: 17:27:50 - Message: Chức năng AI theo C:\ProgramData\STM\STM_AnNinh_KM\features.json
+
+Date: 08/12/2026 - Time: 17:27:50 - Message: DatabaseBootstrap
+
+Date: 08/12/2026 - Time: 17:29:10 - Message: **************** START ****************
+
+Date: 08/12/2026 - Time: 17:29:13 - Message: Chức năng AI theo C:\ProgramData\STM\STM_AnNinh_KM\features.json
+
+Date: 08/12/2026 - Time: 17:29:13 - Message: DatabaseBootstrap

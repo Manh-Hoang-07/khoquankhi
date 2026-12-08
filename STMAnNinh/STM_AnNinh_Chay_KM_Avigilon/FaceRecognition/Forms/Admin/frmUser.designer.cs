@@ -166,7 +166,7 @@
             // panel2
             //
             this.panel2.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.panel2.BackColor = System.Drawing.Color.FromArgb(244, 246, 250);
+            this.panel2.BackColor = System.Drawing.Color.White;
             this.panel2.Controls.Add(this.label1);
             this.panel2.Controls.Add(this.txtName);
             this.panel2.Controls.Add(this.label2);
@@ -190,7 +190,7 @@
             // frmUser
             //
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.BackColor = System.Drawing.Color.FromArgb(244, 246, 250);
+            this.BackColor = System.Drawing.Color.White;
             this.CancelButton = this.btnCancel;
             this.ClientSize = new System.Drawing.Size(606, 544);
             this.Controls.Add(this.panel2);

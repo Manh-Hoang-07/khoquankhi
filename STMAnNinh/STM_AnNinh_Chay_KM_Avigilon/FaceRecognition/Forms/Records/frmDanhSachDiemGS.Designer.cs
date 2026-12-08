@@ -106,12 +106,12 @@ namespace STM_AnNinh.Forms.Records
             headerStyle.SelectionBackColor = System.Drawing.Color.FromArgb(0, 79, 159);
             headerStyle.SelectionForeColor = System.Drawing.Color.White;
             this.dataGridView1.ColumnHeadersDefaultCellStyle = headerStyle;
-            altRowStyle.BackColor = System.Drawing.Color.FromArgb(247, 249, 252);
+            altRowStyle.BackColor = System.Drawing.Color.FromArgb(236, 242, 250);
             this.dataGridView1.AlternatingRowsDefaultCellStyle = altRowStyle;
             cellStyle.ForeColor = System.Drawing.Color.FromArgb(33, 43, 60);
             cellStyle.Padding = new System.Windows.Forms.Padding(4, 0, 4, 0);
-            cellStyle.SelectionBackColor = System.Drawing.Color.FromArgb(219, 234, 254);
-            cellStyle.SelectionForeColor = System.Drawing.Color.FromArgb(33, 43, 60);
+            cellStyle.SelectionBackColor = System.Drawing.Color.FromArgb(51, 153, 255);
+            cellStyle.SelectionForeColor = System.Drawing.Color.White;
             this.dataGridView1.DefaultCellStyle = cellStyle;
             this.dataGridView1.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.None;
             this.dataGridView1.BackgroundColor = System.Drawing.Color.White;
@@ -337,7 +337,7 @@ namespace STM_AnNinh.Forms.Records
             // frmDanhSachDiemGS
             // 
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.None;
-            this.BackColor = System.Drawing.Color.FromArgb(244, 246, 250);
+            this.BackColor = System.Drawing.Color.White;
             this.CancelButton = this.btnClose;
             this.ClientSize = new System.Drawing.Size(1180, 600);
             this.Controls.Add(this.panelBody);

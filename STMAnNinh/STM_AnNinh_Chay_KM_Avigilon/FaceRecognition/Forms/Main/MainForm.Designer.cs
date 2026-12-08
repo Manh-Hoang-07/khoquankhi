@@ -477,7 +477,7 @@ namespace STM_AnNinh.Forms.Main
             this.icbDL_DSBienSoCB.IconFont = FontAwesome.Sharp.IconFont.Auto;
             this.icbDL_DSBienSoCB.IconSize = 20;
             this.icbDL_DSBienSoCB.Name = "icbDL_DSBienSoCB";
-            this.icbDL_DSBienSoCB.Tag = "DS b/số cảnh báo";
+            this.icbDL_DSBienSoCB.Tag = "Biển số cảnh báo";
             this.icbDL_DSBienSoCB.UseVisualStyleBackColor = false;
             this.icbDL_DSBienSoCB.Click += new System.EventHandler(this.icbDL_DSBienSoCB_Click);
             // 
@@ -492,7 +492,7 @@ namespace STM_AnNinh.Forms.Main
             this.icbDL_DSKhuonMatCB.IconFont = FontAwesome.Sharp.IconFont.Auto;
             this.icbDL_DSKhuonMatCB.IconSize = 20;
             this.icbDL_DSKhuonMatCB.Name = "icbDL_DSKhuonMatCB";
-            this.icbDL_DSKhuonMatCB.Tag = "DS k/mặt cảnh báo";
+            this.icbDL_DSKhuonMatCB.Tag = "Khuôn mặt cảnh báo";
             this.icbDL_DSKhuonMatCB.UseVisualStyleBackColor = false;
             this.icbDL_DSKhuonMatCB.Click += new System.EventHandler(this.icbDL_DSKhuonMatCB_Click);
             // 
@@ -507,7 +507,7 @@ namespace STM_AnNinh.Forms.Main
             this.icbDL_DSDiemGS.IconFont = FontAwesome.Sharp.IconFont.Auto;
             this.icbDL_DSDiemGS.IconSize = 20;
             this.icbDL_DSDiemGS.Name = "icbDL_DSDiemGS";
-            this.icbDL_DSDiemGS.Tag = "DS điểm giám sát";
+            this.icbDL_DSDiemGS.Tag = "Điểm giám sát";
             this.icbDL_DSDiemGS.UseVisualStyleBackColor = false;
             this.icbDL_DSDiemGS.Click += new System.EventHandler(this.icbDL_DSDiemGS_Click);
             // 

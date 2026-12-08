@@ -49,6 +49,9 @@ namespace STM_AnNinh.Controls
         [DefaultValue(false)]
         public bool ReadOnly { get { return inner.ReadOnly; } set { inner.ReadOnly = value; inner.BackColor = value ? Color.FromArgb(246, 247, 250) : Color.White; Invalidate(); } }
 
+        [DefaultValue(CharacterCasing.Normal)]
+        public CharacterCasing CharacterCasing { get { return inner.CharacterCasing; } set { inner.CharacterCasing = value; } }
+
         [DefaultValue(32767)]
         public int MaxLength { get { return inner.MaxLength; } set { inner.MaxLength = value; } }
 

@@ -517,9 +517,9 @@ namespace STM_AnNinh.Forms.Main
                 icbCamSetting.Tag = "Thiết lập camera";
                 icbDuLieu.Tag = "DỮ LIỆU";
                 icbDL_DuLieuHeThong.Tag = "Dữ liệu hệ thống";
-                icbDL_DSDiemGS.Tag = "DS điểm giám sát";
-                icbDL_DSKhuonMatCB.Tag = "DS k/mặt cảnh báo";
-                icbDL_DSBienSoCB.Tag = "DS b/số cảnh báo";
+                icbDL_DSDiemGS.Tag = "Điểm giám sát";
+                icbDL_DSKhuonMatCB.Tag = "Khuôn mặt cảnh báo";
+                icbDL_DSBienSoCB.Tag = "Biển số cảnh báo";
                 icbTroGiup.Tag = "TRỢ GIÚP";
                 icbTG_HDSD.Tag = "Hướng dẫn sử dụng";
                 icbTG_HoTroOnline.Tag = "Hỗ trợ online";

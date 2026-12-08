@@ -100,7 +100,7 @@ namespace STM_AnNinh.Forms.Admin
             // frmChangePassword
             // 
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.None;
-            this.BackColor = System.Drawing.Color.FromArgb(244, 246, 250);
+            this.BackColor = System.Drawing.Color.White;
             this.CancelButton = this.btnCancel;
             this.ClientSize = new System.Drawing.Size(480, 218);
             this.Controls.Add(this.label1);

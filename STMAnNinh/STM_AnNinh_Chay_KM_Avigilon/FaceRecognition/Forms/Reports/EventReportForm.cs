@@ -53,7 +53,7 @@ namespace STM_AnNinh.Forms.Reports
         void ApplyLanguage()
         {
             if (!ReportText.En) return;
-            Text = lblTitle.Text = "EVENT REPORT";
+            Text = "EVENT REPORT";
             btnView.Text = "View image";
             btnDetail.Text = "Details";
             btnRegBlack.Text = "Register alert plate";

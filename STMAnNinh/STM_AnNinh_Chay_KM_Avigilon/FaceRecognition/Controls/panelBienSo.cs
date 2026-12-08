@@ -93,6 +93,7 @@ namespace STM_AnNinh.Controls
         public panelBienSo()
         {
             InitializeComponent();
+            ClickableCursor.Attach(this, () => pictureBoxBSImage.Image != null);
         }
         private void panelBienSo_Load(object sender, EventArgs e)
         {

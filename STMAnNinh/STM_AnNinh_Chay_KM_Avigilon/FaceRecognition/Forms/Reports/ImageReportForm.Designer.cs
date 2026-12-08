@@ -25,7 +25,6 @@ namespace STM_AnNinh.Forms.Reports
             this.tiles = new STM_AnNinh.Controls.Reports.ImageTileGrid();
             this.pager = new STM_AnNinh.Controls.Reports.ReportPager();
             this.filter = new STM_AnNinh.Controls.Reports.ReportFilterBar();
-            this.lblTitle = new System.Windows.Forms.Label();
             this.SuspendLayout();
             // 
             // menu
@@ -74,18 +73,7 @@ namespace STM_AnNinh.Forms.Reports
             this.filter.SearchClicked += new System.EventHandler(this.filter_SearchClicked);
             this.filter.ExportClicked += new System.EventHandler<STM_AnNinh.Core.Reports.Export.ExportFormat>(this.filter_ExportClicked);
             // 
-            // lblTitle
             // 
-            this.lblTitle.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(79)))), ((int)(((byte)(159)))));
-            this.lblTitle.Dock = System.Windows.Forms.DockStyle.Top;
-            this.lblTitle.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Bold);
-            this.lblTitle.ForeColor = System.Drawing.Color.White;
-            this.lblTitle.Location = new System.Drawing.Point(0, 0);
-            this.lblTitle.Name = "lblTitle";
-            this.lblTitle.Size = new System.Drawing.Size(1000, 36);
-            this.lblTitle.TabIndex = 3;
-            this.lblTitle.Text = "BÁO CÁO ẢNH";
-            this.lblTitle.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             // 
             // ImageReportForm
             // 
@@ -95,7 +83,6 @@ namespace STM_AnNinh.Forms.Reports
             this.Controls.Add(this.tiles);
             this.Controls.Add(this.pager);
             this.Controls.Add(this.filter);
-            this.Controls.Add(this.lblTitle);
             this.Font = new System.Drawing.Font("Segoe UI", 9F);
             this.KeyPreview = true;
             this.MinimumSize = new System.Drawing.Size(1000, 640);
@@ -117,6 +104,5 @@ namespace STM_AnNinh.Forms.Reports
         private STM_AnNinh.Controls.Reports.ImageTileGrid tiles;
         private STM_AnNinh.Controls.Reports.ReportPager pager;
         private STM_AnNinh.Controls.Reports.ReportFilterBar filter;
-        private System.Windows.Forms.Label lblTitle;
     }
 }

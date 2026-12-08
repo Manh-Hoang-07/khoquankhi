@@ -74,6 +74,7 @@ namespace STM_AnNinh.Controls
         public panelKhuonMat2Anh()
         {
             InitializeComponent();
+            ClickableCursor.Attach(this, () => ObjectKM.IdEvent > -1 && pictureBoxFaceImage.Image != null);
 
             picGiaMao.Parent = pictureBoxFaceImage;
         }

@@ -19,6 +19,7 @@ namespace STM_AnNinh.Controls
         public ucFaceTCB()
         {
             InitializeComponent();
+            ClickableCursor.Attach(this, () => ObjectKM.IdEvent > -1 && picAnhHienTai.Image != null);
         }
         public string MaUID = Ulid.NewUlid().ToString();
 

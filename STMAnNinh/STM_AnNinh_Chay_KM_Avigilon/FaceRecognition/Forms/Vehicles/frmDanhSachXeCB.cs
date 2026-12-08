@@ -157,8 +157,8 @@ namespace STM_AnNinh.Forms.Vehicles
 
             pageRows = AppState.configs.soBanGhiPhanTrang;
 
-            dataGridView1.RowsDefaultCellStyle.WrapMode = DataGridViewTriState.True;
-            dataGridView1.AutoSizeRowsMode = DataGridViewAutoSizeRowsMode.AllCellsExceptHeaders;
+            dataGridView1.RowsDefaultCellStyle.WrapMode = DataGridViewTriState.False;
+            dataGridView1.AutoSizeRowsMode = DataGridViewAutoSizeRowsMode.None;
 
             if (isChonXe)
             {
@@ -458,8 +458,7 @@ namespace STM_AnNinh.Forms.Vehicles
                                         vehicle.Description);
                 }
             }
-            if (dataGridView1.RowCount > 0)
-                dataGridView1.CurrentCell = dataGridView1[0, dataGridView1.RowCount - 1];
+            dataGridView1.ClearSelection();
         }
 
         private void btnFind_Click(object sender, EventArgs e)

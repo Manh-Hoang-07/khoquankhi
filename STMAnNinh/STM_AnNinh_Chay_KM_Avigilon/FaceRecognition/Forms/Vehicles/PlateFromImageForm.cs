@@ -5,6 +5,8 @@ using System.IO;
 using System.Linq;
 using System.Threading.Tasks;
 using System.Windows.Forms;
+using FontAwesome.Sharp;
+using STM_AnNinh.Controls;
 using STM_AnNinh.Controls.Reports;
 using STM_AnNinh.Core;
 using STM_AnNinh.Core.Reports;
@@ -21,15 +23,46 @@ namespace STM_AnNinh.Forms.Vehicles
         readonly PictureBox pic = new PictureBox { Dock = DockStyle.Fill, SizeMode = PictureBoxSizeMode.Zoom, BackColor = Color.FromArgb(40, 40, 40) };
         readonly Label lblHint = new Label { Dock = DockStyle.Fill, TextAlign = ContentAlignment.MiddleCenter, ForeColor = Color.Gainsboro, BackColor = Color.Transparent };
         readonly DataGridView grid = new DataGridView { Dock = DockStyle.Fill };
-        readonly TextBox txtPlate = new TextBox { Width = 230, CharacterCasing = CharacterCasing.Upper, Font = new Font("Segoe UI", 11F, FontStyle.Bold) };
-        readonly TextBox txtType = new TextBox { Width = 230 };
-        readonly TextBox txtColor = new TextBox { Width = 230 };
-        readonly Button btnOpen = ReportUi.Button(ReportText.T("Chọn ảnh...", "Open image..."), 110);
-        readonly Button btnPaste = ReportUi.Button(ReportText.T("Dán ảnh", "Paste image"), 90);
-        readonly Button btnRecognize = ReportUi.PrimaryButton(ReportText.T("Nhận dạng", "Recognize"), 100);
-        readonly Button btnOk = ReportUi.PrimaryButton(ReportText.T("Dùng biển số này", "Use this plate"), 140);
-        readonly Button btnCancel = ReportUi.Button(ReportText.T("Hủy", "Cancel"), 80);
-        readonly Label lblStatus = new Label { AutoSize = false, Height = 40, Dock = DockStyle.Bottom, TextAlign = ContentAlignment.MiddleLeft };
+        readonly AppTextBox txtPlate = new AppTextBox { Height = 36, CharacterCasing = CharacterCasing.Upper, Font = new Font("Segoe UI", 10.5F, FontStyle.Bold) };
+        readonly AppTextBox txtType = new AppTextBox { Height = 36 };
+        readonly AppTextBox txtColor = new AppTextBox { Height = 36 };
+        readonly Button btnOpen = Btn(ReportText.T("Chọn ảnh...", "Open image..."), 116, AppButtonStyle.Secondary, IconChar.FolderOpen);
+        readonly Button btnPaste = Btn(ReportText.T("Dán ảnh", "Paste image"), 100, AppButtonStyle.Secondary, IconChar.Paste);
+        readonly Button btnRecognize = Btn(ReportText.T("Nhận dạng", "Recognize"), 116, AppButtonStyle.Primary, IconChar.MagnifyingGlass);
+        readonly Button btnOk = Btn(ReportText.T("Dùng biển số này", "Use this plate"), 170, AppButtonStyle.Primary, IconChar.Check);
+        readonly Button btnCancel = Btn(ReportText.T("Hủy", "Cancel"), 90, AppButtonStyle.Secondary, IconChar.Xmark);
+        readonly Label lblStatus = new Label { AutoSize = false, Height = 44, Dock = DockStyle.Bottom, TextAlign = ContentAlignment.MiddleLeft, ForeColor = Color.FromArgb(110, 120, 135) };
+
+        static AppButton Btn(string text, int width, AppButtonStyle style, IconChar icon)
+        {
+            return new AppButton { Text = text, Width = width, Height = 36, ButtonStyle = style, Icon = icon, Font = new Font("Segoe UI", 9.5F, FontStyle.Bold), Margin = new Padding(0, 0, 8, 0) };
+        }
+
+        static void StyleResultGrid(DataGridView g)
+        {
+            g.AllowUserToAddRows = false; g.AllowUserToDeleteRows = false; g.AllowUserToResizeRows = false;
+            g.ReadOnly = true; g.MultiSelect = false; g.RowHeadersVisible = false;
+            g.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
+            g.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
+            g.BackgroundColor = Color.White; g.BorderStyle = BorderStyle.None;
+            g.CellBorderStyle = DataGridViewCellBorderStyle.SingleHorizontal;
+            g.ColumnHeadersBorderStyle = DataGridViewHeaderBorderStyle.None;
+            g.EnableHeadersVisualStyles = false;
+            g.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.DisableResizing;
+            g.ColumnHeadersHeight = 36; g.RowTemplate.Height = 36;
+            g.GridColor = Color.FromArgb(225, 225, 225);
+            g.ColumnHeadersDefaultCellStyle.BackColor = Color.FromArgb(0, 79, 159);
+            g.ColumnHeadersDefaultCellStyle.ForeColor = Color.White;
+            g.ColumnHeadersDefaultCellStyle.SelectionBackColor = Color.FromArgb(0, 79, 159);
+            g.ColumnHeadersDefaultCellStyle.SelectionForeColor = Color.White;
+            g.ColumnHeadersDefaultCellStyle.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold);
+            g.ColumnHeadersDefaultCellStyle.Padding = new Padding(4, 0, 4, 0);
+            g.AlternatingRowsDefaultCellStyle.BackColor = Color.FromArgb(236, 242, 250);
+            g.DefaultCellStyle.ForeColor = Color.FromArgb(33, 43, 60);
+            g.DefaultCellStyle.Padding = new Padding(4, 0, 4, 0);
+            g.DefaultCellStyle.SelectionBackColor = Color.FromArgb(51, 153, 255);
+            g.DefaultCellStyle.SelectionForeColor = Color.White;
+        }
 
         string imagePath;
         List<RecognizedPlate> plates = new List<RecognizedPlate>();
@@ -42,10 +75,10 @@ namespace STM_AnNinh.Forms.Vehicles
         public PlateFromImageForm(string initialImage = null)
         {
             Text = ReportText.T("Nhận dạng biển số từ ảnh", "Recognize plate from image");
-            Font = ReportUi.NormalFont;
+            Font = new Font("Segoe UI", 9.5F);
             BackColor = Color.White;
             StartPosition = FormStartPosition.CenterParent;
-            Size = new Size(1100, 680);
+            ClientSize = new Size(1100, 640);
             MinimumSize = new Size(900, 560);
             ShowIcon = false;
             ShowInTaskbar = false;
@@ -53,20 +86,20 @@ namespace STM_AnNinh.Forms.Vehicles
             KeyPreview = true;
             AllowDrop = true;
 
-            var picPanel = new Panel { Dock = DockStyle.Fill, Padding = new Padding(8) };
+            var picPanel = new Panel { Dock = DockStyle.Fill, Padding = new Padding(16, 16, 8, 16) };
             lblHint.Text = ReportText.T("Chọn ảnh, dán ảnh (Ctrl+V) hoặc kéo thả file ảnh vào đây", "Open, paste (Ctrl+V) or drop an image here");
             pic.Controls.Add(lblHint);
             pic.Paint += PaintPlates;
             picPanel.Controls.Add(pic);
 
-            var side = new Panel { Dock = DockStyle.Right, Width = 380, Padding = new Padding(4, 8, 10, 8) };
-            var tools = new FlowLayoutPanel { Dock = DockStyle.Top, Height = 36, WrapContents = false };
+            var side = new Panel { Dock = DockStyle.Right, Width = 400, Padding = new Padding(8, 8, 16, 8) };
+            var tools = new FlowLayoutPanel { Dock = DockStyle.Top, Height = 44, WrapContents = false };
             tools.Controls.Add(btnOpen);
             tools.Controls.Add(btnPaste);
             tools.Controls.Add(btnRecognize);
 
-            var lblResults = new Label { Text = ReportText.T("Biển số nhận dạng được:", "Recognized plates:"), Dock = DockStyle.Top, Height = 24, TextAlign = ContentAlignment.BottomLeft, Font = ReportUi.BoldFont };
-            ReportUi.StyleGrid(grid);
+            var lblResults = new Label { Text = ReportText.T("Biển số nhận dạng được:", "Recognized plates:"), Dock = DockStyle.Top, Height = 28, TextAlign = ContentAlignment.BottomLeft, Font = new Font("Segoe UI", 9.5F, FontStyle.Bold), ForeColor = Color.FromArgb(33, 43, 60) };
+            StyleResultGrid(grid);
             grid.Columns.Add("plate", ReportText.T("Biển số", "Plate"));
             grid.Columns.Add("type", ReportText.T("Loại xe", "Vehicle"));
             grid.Columns.Add("pcolor", ReportText.T("Màu biển", "Plate color"));
@@ -77,13 +110,14 @@ namespace STM_AnNinh.Forms.Vehicles
             var gridPanel = new Panel { Dock = DockStyle.Fill, Padding = new Padding(0, 2, 0, 6) };
             gridPanel.Controls.Add(grid);
 
-            var fields = new TableLayoutPanel { Dock = DockStyle.Bottom, Height = 150, ColumnCount = 2, Padding = new Padding(0, 4, 0, 0) };
-            fields.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 80));
+            var fields = new TableLayoutPanel { Dock = DockStyle.Bottom, Height = 200, ColumnCount = 2, Padding = new Padding(0, 8, 0, 0) };
+            fields.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 84));
             fields.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100));
             AddField(fields, ReportText.T("Biển số:", "Plate:"), txtPlate);
             AddField(fields, ReportText.T("Loại xe:", "Vehicle:"), txtType);
             AddField(fields, ReportText.T("Màu xe:", "Color:"), txtColor);
-            var okRow = new FlowLayoutPanel { Dock = DockStyle.Fill, FlowDirection = FlowDirection.RightToLeft, Margin = new Padding(0, 6, 0, 0) };
+            var okRow = new FlowLayoutPanel { Dock = DockStyle.Fill, FlowDirection = FlowDirection.RightToLeft, Margin = new Padding(0, 8, 0, 0) };
+            btnCancel.Margin = new Padding(0); btnOk.Margin = new Padding(8, 0, 0, 0);
             okRow.Controls.Add(btnCancel);
             okRow.Controls.Add(btnOk);
             fields.Controls.Add(okRow, 0, 3);
@@ -97,7 +131,6 @@ namespace STM_AnNinh.Forms.Vehicles
 
             Controls.Add(picPanel);
             Controls.Add(side);
-            Controls.Add(ReportUi.TitleBar(Text.ToUpper()));
 
             AcceptButton = btnOk;
             CancelButton = btnCancel;
@@ -127,9 +160,9 @@ namespace STM_AnNinh.Forms.Vehicles
         static void AddField(TableLayoutPanel t, string label, Control c)
         {
             int row = t.RowCount++;
-            t.RowStyles.Add(new RowStyle(SizeType.Absolute, 32));
-            t.Controls.Add(new Label { Text = label, Dock = DockStyle.Fill, TextAlign = ContentAlignment.MiddleLeft }, 0, row);
-            c.Anchor = AnchorStyles.Left | AnchorStyles.Right;
+            t.RowStyles.Add(new RowStyle(SizeType.Absolute, 44));
+            t.Controls.Add(new Label { Text = label.TrimEnd(':'), Dock = DockStyle.Fill, TextAlign = ContentAlignment.MiddleLeft, ForeColor = Color.FromArgb(33, 43, 60) }, 0, row);
+            c.Anchor = AnchorStyles.Left | AnchorStyles.Right; c.Margin = new Padding(3, 4, 3, 4);
             t.Controls.Add(c, 1, row);
         }
 
@@ -274,28 +307,9 @@ namespace STM_AnNinh.Forms.Vehicles
         /// <summary>
         /// Thêm nút "Nhận dạng từ ảnh..." cạnh ô biển số của form đăng ký xe; kết quả điền vào ô biển số, loại xe, màu xe.
         /// </summary>
-        public static void AttachTo(Form owner, TextBox plate, TextBox vehicleType, TextBox vehicleColor)
+        public static void AttachTo(Form owner, Control plate, Control vehicleType, Control vehicleColor, Control trigger)
         {
-            var parent = plate.Parent;
-            if (parent == null) return;
-            const int buttonWidth = 112, gap = 6;
-            int right = plate.Right;
-            plate.Width = Math.Max(120, plate.Width - buttonWidth - gap);
-            var b = new Button
-            {
-                Text = ReportText.T("Từ ảnh...", "From image..."),
-                Font = new Font("Segoe UI", 9F, FontStyle.Bold),
-                Bounds = new Rectangle(right - buttonWidth, plate.Top, buttonWidth, plate.Height),
-                Anchor = plate.Anchor,
-                UseVisualStyleBackColor = false,
-                BackColor = ReportUi.Blue,
-                ForeColor = Color.White,
-                FlatStyle = FlatStyle.Flat,
-                TabStop = false,
-            };
-            b.FlatAppearance.BorderSize = 0;
-            new ToolTip().SetToolTip(b, ReportText.T("Nhận dạng biển số từ ảnh chụp (chọn file, dán hoặc kéo thả ảnh)", "Recognize the plate from a photo"));
-            b.Click += (s, e) =>
+            trigger.Click += (s, e) =>
             {
                 using (var f = new PlateFromImageForm())
                 {
@@ -305,8 +319,6 @@ namespace STM_AnNinh.Forms.Vehicles
                     if (f.VehicleColor != "") vehicleColor.Text = f.VehicleColor;
                 }
             };
-            parent.Controls.Add(b);
-            b.BringToFront();
         }
     }
 }

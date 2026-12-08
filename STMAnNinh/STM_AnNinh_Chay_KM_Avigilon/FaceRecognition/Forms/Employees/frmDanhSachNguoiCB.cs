@@ -93,8 +93,8 @@ namespace STM_AnNinh.Forms.Employees
 
             pageRows = AppState.configs.soBanGhiPhanTrang;
 
-            dataGridView.RowsDefaultCellStyle.WrapMode = DataGridViewTriState.True;
-            dataGridView.AutoSizeRowsMode = DataGridViewAutoSizeRowsMode.AllCellsExceptHeaders;
+            dataGridView.RowsDefaultCellStyle.WrapMode = DataGridViewTriState.False;
+            dataGridView.AutoSizeRowsMode = DataGridViewAutoSizeRowsMode.None;
 
             cbxPhongBan.Items.Add(StaticPool.language != "en-US" ? "TẤT CẢ" : "---ALL---");
             if (AppState.configs.dsPhongBan.Count > 0)

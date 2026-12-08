@@ -19,6 +19,7 @@ namespace STM_AnNinh.Controls
         public FaceInfoPanel_AnNinh()
         {
             InitializeComponent();
+            ClickableCursor.Attach(this, () => pictureBoxFaceImage.Image != null);
             picGiaMao.Parent = pictureBoxFaceImage;
         }
 

@@ -107,12 +107,12 @@ namespace STM_AnNinh.Forms.Admin
             headerStyle.SelectionBackColor = System.Drawing.Color.FromArgb(0, 79, 159);
             headerStyle.SelectionForeColor = System.Drawing.Color.White;
             this.dgvAccounts.ColumnHeadersDefaultCellStyle = headerStyle;
-            altRowStyle.BackColor = System.Drawing.Color.FromArgb(247, 249, 252);
+            altRowStyle.BackColor = System.Drawing.Color.FromArgb(236, 242, 250);
             this.dgvAccounts.AlternatingRowsDefaultCellStyle = altRowStyle;
             cellStyle.ForeColor = System.Drawing.Color.FromArgb(33, 43, 60);
             cellStyle.Padding = new System.Windows.Forms.Padding(4, 0, 4, 0);
-            cellStyle.SelectionBackColor = System.Drawing.Color.FromArgb(219, 234, 254);
-            cellStyle.SelectionForeColor = System.Drawing.Color.FromArgb(33, 43, 60);
+            cellStyle.SelectionBackColor = System.Drawing.Color.FromArgb(51, 153, 255);
+            cellStyle.SelectionForeColor = System.Drawing.Color.White;
             this.dgvAccounts.DefaultCellStyle = cellStyle;
             this.dgvAccounts.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.None;
             this.dgvAccounts.BackgroundColor = System.Drawing.Color.White;
@@ -122,7 +122,7 @@ namespace STM_AnNinh.Forms.Admin
             this.dgvAccounts.ColumnHeadersHeight = 36;
             this.dgvAccounts.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.DisableResizing;
             this.dgvAccounts.EnableHeadersVisualStyles = false;
-            this.dgvAccounts.GridColor = System.Drawing.Color.FromArgb(232, 236, 242);
+            this.dgvAccounts.GridColor = System.Drawing.Color.FromArgb(225, 225, 225);
             this.dgvAccounts.MultiSelect = false;
             this.dgvAccounts.ReadOnly = true;
             this.dgvAccounts.RowHeadersVisible = false;
@@ -234,7 +234,7 @@ namespace STM_AnNinh.Forms.Admin
             
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.None;
             this.CancelButton = this.btnClose;
-            this.BackColor = System.Drawing.Color.FromArgb(244, 246, 250);
+            this.BackColor = System.Drawing.Color.White;
             this.Font = new System.Drawing.Font("Segoe UI", 9.5F);
             this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedDialog;
             this.MaximizeBox = false;

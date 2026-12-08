@@ -12,7 +12,7 @@ namespace STM_AnNinh.Controls
     {
         public static readonly Color Blue = ReportUi.Blue;
         public static readonly Color Surface = Color.White;
-        public static readonly Color PageBack = Color.FromArgb(244, 246, 250);
+        public static readonly Color PageBack = Color.White;
         public static readonly Color Border = Color.FromArgb(218, 223, 231);
         public static readonly Color TextMain = Color.FromArgb(33, 43, 60);
         public static readonly Color TextMuted = Color.FromArgb(110, 120, 135);
@@ -48,11 +48,11 @@ namespace STM_AnNinh.Controls
             g.ColumnHeadersBorderStyle = DataGridViewHeaderBorderStyle.None;
             g.ColumnHeadersHeight = 36;
             g.RowTemplate.Height = 36;
-            g.AlternatingRowsDefaultCellStyle.BackColor = Color.FromArgb(247, 249, 252);
+            g.AlternatingRowsDefaultCellStyle.BackColor = Color.FromArgb(236, 242, 250);
             g.DefaultCellStyle.ForeColor = TextMain;
             g.DefaultCellStyle.Padding = new Padding(4, 0, 4, 0);
-            g.DefaultCellStyle.SelectionBackColor = Color.FromArgb(219, 234, 254);
-            g.DefaultCellStyle.SelectionForeColor = TextMain;
+            g.DefaultCellStyle.SelectionBackColor = Color.FromArgb(51, 153, 255);
+            g.DefaultCellStyle.SelectionForeColor = Color.White;
             g.ColumnHeadersDefaultCellStyle.Font = BoldFont;
             g.ColumnHeadersDefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleLeft;
             g.ColumnHeadersDefaultCellStyle.Padding = new Padding(4, 0, 4, 0);

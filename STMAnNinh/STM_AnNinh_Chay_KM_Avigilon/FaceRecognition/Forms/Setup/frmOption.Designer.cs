@@ -121,87 +121,103 @@
             this.chkAutoStartWithWindows = new System.Windows.Forms.CheckBox();
             this.tabElasticSearch = new System.Windows.Forms.TabControl();
             this.tabPage3 = new System.Windows.Forms.TabPage();
-            this.groupBox12 = new System.Windows.Forms.GroupBox();
+            this.lblMqSection = new System.Windows.Forms.Label();
+            this.lblServiceSection = new System.Windows.Forms.Label();
+            this.lblColService = new System.Windows.Forms.Label();
+            this.lblColIP = new System.Windows.Forms.Label();
+            this.lblColPort = new System.Windows.Forms.Label();
+            this.lblColKey = new System.Windows.Forms.Label();
+            this.lblColPath = new System.Windows.Forms.Label();
+            this.lblSvcKM = new System.Windows.Forms.Label();
+            this.lblSvcEMO = new System.Windows.Forms.Label();
+            this.lblSvcHEAD = new System.Windows.Forms.Label();
+            this.lblSvcWEAPON = new System.Windows.Forms.Label();
+            this.lblSvcFIGHT = new System.Windows.Forms.Label();
+            this.lblSvcPOSE = new System.Windows.Forms.Label();
+            this.lblSvcPLATE = new System.Windows.Forms.Label();
+            this.panelSvcHeader = new System.Windows.Forms.Panel();
+            this.flowServices = new System.Windows.Forms.FlowLayoutPanel();
+            this.groupBox12 = new System.Windows.Forms.Panel();
             this.chkDaySuKienLenMQTT = new System.Windows.Forms.CheckBox();
             this.label46 = new System.Windows.Forms.Label();
             this.numPortServerMQ = new System.Windows.Forms.NumericUpDown();
-            this.txtIPServerMQ = new System.Windows.Forms.TextBox();
+            this.txtIPServerMQ = new STM_AnNinh.Controls.AppTextBox();
             this.label50 = new System.Windows.Forms.Label();
-            this.groupBoxBienSo = new System.Windows.Forms.GroupBox();
-            this.txtBienSoPath = new System.Windows.Forms.TextBox();
-            this.btnBrowseBienSoPath = new System.Windows.Forms.Button();
+            this.groupBoxBienSo = new System.Windows.Forms.Panel();
+            this.txtBienSoPath = new STM_AnNinh.Controls.AppTextBox();
+            this.btnBrowseBienSoPath = new STM_AnNinh.Controls.AppButton();
             this.label21 = new System.Windows.Forms.Label();
             this.numAPIBienSoPort = new System.Windows.Forms.NumericUpDown();
-            this.txtAPIBienSoKey = new System.Windows.Forms.TextBox();
-            this.txtAPIBienSoIP = new System.Windows.Forms.TextBox();
+            this.txtAPIBienSoKey = new STM_AnNinh.Controls.AppTextBox();
+            this.txtAPIBienSoIP = new STM_AnNinh.Controls.AppTextBox();
             this.label56 = new System.Windows.Forms.Label();
-            this.btnBienSoKey = new System.Windows.Forms.Button();
+            this.btnBienSoKey = new STM_AnNinh.Controls.AppButton();
             this.label76 = new System.Windows.Forms.Label();
             this.label77 = new System.Windows.Forms.Label();
-            this.groupBoxKhungXuong = new System.Windows.Forms.GroupBox();
-            this.txtPosePath = new System.Windows.Forms.TextBox();
-            this.btnBrowsePosePath = new System.Windows.Forms.Button();
+            this.groupBoxKhungXuong = new System.Windows.Forms.Panel();
+            this.txtPosePath = new STM_AnNinh.Controls.AppTextBox();
+            this.btnBrowsePosePath = new STM_AnNinh.Controls.AppButton();
             this.label16 = new System.Windows.Forms.Label();
             this.numAPIPosePort = new System.Windows.Forms.NumericUpDown();
-            this.txtAPIPoseKey = new System.Windows.Forms.TextBox();
-            this.txtAPIPoseIP = new System.Windows.Forms.TextBox();
+            this.txtAPIPoseKey = new STM_AnNinh.Controls.AppTextBox();
+            this.txtAPIPoseIP = new STM_AnNinh.Controls.AppTextBox();
             this.label72 = new System.Windows.Forms.Label();
-            this.btnPoseKey = new System.Windows.Forms.Button();
+            this.btnPoseKey = new STM_AnNinh.Controls.AppButton();
             this.label73 = new System.Windows.Forms.Label();
             this.label74 = new System.Windows.Forms.Label();
-            this.groupBoxDanhNhau = new System.Windows.Forms.GroupBox();
-            this.txtDanhNhauPath = new System.Windows.Forms.TextBox();
-            this.btnBrowsDanhNhauPath = new System.Windows.Forms.Button();
+            this.groupBoxDanhNhau = new System.Windows.Forms.Panel();
+            this.txtDanhNhauPath = new STM_AnNinh.Controls.AppTextBox();
+            this.btnBrowsDanhNhauPath = new STM_AnNinh.Controls.AppButton();
             this.label12 = new System.Windows.Forms.Label();
             this.numAPIDanhNhauPort = new System.Windows.Forms.NumericUpDown();
-            this.txtAPIDanhNhauKey = new System.Windows.Forms.TextBox();
-            this.txtAPIDanhNhauIP = new System.Windows.Forms.TextBox();
+            this.txtAPIDanhNhauKey = new STM_AnNinh.Controls.AppTextBox();
+            this.txtAPIDanhNhauIP = new STM_AnNinh.Controls.AppTextBox();
             this.label69 = new System.Windows.Forms.Label();
-            this.btnDanhNhauKey = new System.Windows.Forms.Button();
+            this.btnDanhNhauKey = new STM_AnNinh.Controls.AppButton();
             this.label70 = new System.Windows.Forms.Label();
             this.label71 = new System.Windows.Forms.Label();
-            this.groupBoxKhoiChayVuKhi = new System.Windows.Forms.GroupBox();
-            this.txtVuKhiPath = new System.Windows.Forms.TextBox();
-            this.btnBrowseVuKhiPath = new System.Windows.Forms.Button();
+            this.groupBoxKhoiChayVuKhi = new System.Windows.Forms.Panel();
+            this.txtVuKhiPath = new STM_AnNinh.Controls.AppTextBox();
+            this.btnBrowseVuKhiPath = new STM_AnNinh.Controls.AppButton();
             this.label23 = new System.Windows.Forms.Label();
             this.numAPIVuKhiPort = new System.Windows.Forms.NumericUpDown();
-            this.txtAPIVuKhiKey = new System.Windows.Forms.TextBox();
-            this.txtAPIVuKhiIP = new System.Windows.Forms.TextBox();
+            this.txtAPIVuKhiKey = new STM_AnNinh.Controls.AppTextBox();
+            this.txtAPIVuKhiIP = new STM_AnNinh.Controls.AppTextBox();
             this.label66 = new System.Windows.Forms.Label();
-            this.btnVuKhiKey = new System.Windows.Forms.Button();
+            this.btnVuKhiKey = new STM_AnNinh.Controls.AppButton();
             this.label67 = new System.Windows.Forms.Label();
             this.label68 = new System.Windows.Forms.Label();
-            this.groupBoxNguoi = new System.Windows.Forms.GroupBox();
-            this.txtHeadPath = new System.Windows.Forms.TextBox();
-            this.btnBrowseHeadPath = new System.Windows.Forms.Button();
+            this.groupBoxNguoi = new System.Windows.Forms.Panel();
+            this.txtHeadPath = new STM_AnNinh.Controls.AppTextBox();
+            this.btnBrowseHeadPath = new STM_AnNinh.Controls.AppButton();
             this.label22 = new System.Windows.Forms.Label();
             this.numAPIHeadPort = new System.Windows.Forms.NumericUpDown();
-            this.txtAPIHeadKey = new System.Windows.Forms.TextBox();
-            this.txtAPIHeadIP = new System.Windows.Forms.TextBox();
+            this.txtAPIHeadKey = new STM_AnNinh.Controls.AppTextBox();
+            this.txtAPIHeadIP = new STM_AnNinh.Controls.AppTextBox();
             this.label48 = new System.Windows.Forms.Label();
-            this.btnHeadKey = new System.Windows.Forms.Button();
+            this.btnHeadKey = new STM_AnNinh.Controls.AppButton();
             this.label49 = new System.Windows.Forms.Label();
             this.label51 = new System.Windows.Forms.Label();
-            this.groupBoxRauKinh = new System.Windows.Forms.GroupBox();
-            this.txtFaceEmotionPath = new System.Windows.Forms.TextBox();
-            this.btnBrowseEmotionPath = new System.Windows.Forms.Button();
+            this.groupBoxRauKinh = new System.Windows.Forms.Panel();
+            this.txtFaceEmotionPath = new STM_AnNinh.Controls.AppTextBox();
+            this.btnBrowseEmotionPath = new STM_AnNinh.Controls.AppButton();
             this.label9 = new System.Windows.Forms.Label();
             this.numAPIFaceEmotionPort = new System.Windows.Forms.NumericUpDown();
-            this.txtAPIFaceEmotionKey = new System.Windows.Forms.TextBox();
-            this.txtAPIFaceEmotionIP = new System.Windows.Forms.TextBox();
+            this.txtAPIFaceEmotionKey = new STM_AnNinh.Controls.AppTextBox();
+            this.txtAPIFaceEmotionIP = new STM_AnNinh.Controls.AppTextBox();
             this.label63 = new System.Windows.Forms.Label();
-            this.btnFaceEmotionKey = new System.Windows.Forms.Button();
+            this.btnFaceEmotionKey = new STM_AnNinh.Controls.AppButton();
             this.label64 = new System.Windows.Forms.Label();
             this.label65 = new System.Windows.Forms.Label();
-            this.groupBoxKM = new System.Windows.Forms.GroupBox();
-            this.txtFacePath = new System.Windows.Forms.TextBox();
-            this.btnBrowseFacePath = new System.Windows.Forms.Button();
+            this.groupBoxKM = new System.Windows.Forms.Panel();
+            this.txtFacePath = new STM_AnNinh.Controls.AppTextBox();
+            this.btnBrowseFacePath = new STM_AnNinh.Controls.AppButton();
             this.label7 = new System.Windows.Forms.Label();
             this.numAPIFacePort = new System.Windows.Forms.NumericUpDown();
-            this.txtAPIFaceKey = new System.Windows.Forms.TextBox();
-            this.txtAPIFaceIP = new System.Windows.Forms.TextBox();
+            this.txtAPIFaceKey = new STM_AnNinh.Controls.AppTextBox();
+            this.txtAPIFaceIP = new STM_AnNinh.Controls.AppTextBox();
             this.label38 = new System.Windows.Forms.Label();
-            this.btnFaceKey = new System.Windows.Forms.Button();
+            this.btnFaceKey = new STM_AnNinh.Controls.AppButton();
             this.label41 = new System.Windows.Forms.Label();
             this.label47 = new System.Windows.Forms.Label();
             this.tabPage2 = new System.Windows.Forms.TabPage();
@@ -1191,24 +1207,11 @@
             // tabPage3
             // 
             this.tabPage3.BackColor = System.Drawing.Color.White;
-            this.tabPage3.Controls.Add(this.groupBox12);
-            this.tabPage3.Controls.Add(this.groupBoxBienSo);
-            this.tabPage3.Controls.Add(this.groupBoxKhungXuong);
-            this.tabPage3.Controls.Add(this.groupBoxDanhNhau);
-            this.tabPage3.Controls.Add(this.groupBoxKhoiChayVuKhi);
-            this.tabPage3.Controls.Add(this.groupBoxNguoi);
-            this.tabPage3.Controls.Add(this.groupBoxRauKinh);
-            this.tabPage3.Controls.Add(this.groupBoxKM);
             resources.ApplyResources(this.tabPage3, "tabPage3");
             this.tabPage3.Name = "tabPage3";
             // 
             // groupBox12
             // 
-            this.groupBox12.Controls.Add(this.chkDaySuKienLenMQTT);
-            this.groupBox12.Controls.Add(this.label46);
-            this.groupBox12.Controls.Add(this.numPortServerMQ);
-            this.groupBox12.Controls.Add(this.txtIPServerMQ);
-            this.groupBox12.Controls.Add(this.label50);
             resources.ApplyResources(this.groupBox12, "groupBox12");
             this.groupBox12.Name = "groupBox12";
             this.groupBox12.TabStop = false;
@@ -1244,7 +1247,6 @@
             // 
             // txtIPServerMQ
             // 
-            this.txtIPServerMQ.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             resources.ApplyResources(this.txtIPServerMQ, "txtIPServerMQ");
             this.txtIPServerMQ.Name = "txtIPServerMQ";
             // 
@@ -1255,33 +1257,19 @@
             // 
             // groupBoxBienSo
             // 
-            this.groupBoxBienSo.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(192)))), ((int)(((byte)(255)))), ((int)(((byte)(192)))));
-            this.groupBoxBienSo.Controls.Add(this.txtBienSoPath);
-            this.groupBoxBienSo.Controls.Add(this.btnBrowseBienSoPath);
-            this.groupBoxBienSo.Controls.Add(this.label21);
-            this.groupBoxBienSo.Controls.Add(this.numAPIBienSoPort);
-            this.groupBoxBienSo.Controls.Add(this.txtAPIBienSoKey);
-            this.groupBoxBienSo.Controls.Add(this.txtAPIBienSoIP);
-            this.groupBoxBienSo.Controls.Add(this.label56);
-            this.groupBoxBienSo.Controls.Add(this.btnBienSoKey);
-            this.groupBoxBienSo.Controls.Add(this.label76);
-            this.groupBoxBienSo.Controls.Add(this.label77);
             resources.ApplyResources(this.groupBoxBienSo, "groupBoxBienSo");
             this.groupBoxBienSo.Name = "groupBoxBienSo";
             this.groupBoxBienSo.TabStop = false;
             // 
             // txtBienSoPath
             // 
-            this.txtBienSoPath.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             resources.ApplyResources(this.txtBienSoPath, "txtBienSoPath");
             this.txtBienSoPath.Name = "txtBienSoPath";
             // 
             // btnBrowseBienSoPath
             // 
             resources.ApplyResources(this.btnBrowseBienSoPath, "btnBrowseBienSoPath");
-            this.btnBrowseBienSoPath.ForeColor = System.Drawing.SystemColors.ActiveCaptionText;
             this.btnBrowseBienSoPath.Name = "btnBrowseBienSoPath";
-            this.btnBrowseBienSoPath.UseVisualStyleBackColor = true;
             this.btnBrowseBienSoPath.Click += new System.EventHandler(this.btnBrowseBienSoPath_Click);
             // 
             // label21
@@ -1308,14 +1296,12 @@
             // 
             // txtAPIBienSoKey
             // 
-            this.txtAPIBienSoKey.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             resources.ApplyResources(this.txtAPIBienSoKey, "txtAPIBienSoKey");
             this.txtAPIBienSoKey.Name = "txtAPIBienSoKey";
             this.txtAPIBienSoKey.ReadOnly = true;
             // 
             // txtAPIBienSoIP
             // 
-            this.txtAPIBienSoIP.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             resources.ApplyResources(this.txtAPIBienSoIP, "txtAPIBienSoIP");
             this.txtAPIBienSoIP.Name = "txtAPIBienSoIP";
             // 
@@ -1328,9 +1314,7 @@
             // btnBienSoKey
             // 
             resources.ApplyResources(this.btnBienSoKey, "btnBienSoKey");
-            this.btnBienSoKey.ForeColor = System.Drawing.SystemColors.ActiveCaptionText;
             this.btnBienSoKey.Name = "btnBienSoKey";
-            this.btnBienSoKey.UseVisualStyleBackColor = true;
             this.btnBienSoKey.Click += new System.EventHandler(this.btnBienSoKey_Click);
             // 
             // label76
@@ -1347,33 +1331,19 @@
             // 
             // groupBoxKhungXuong
             // 
-            this.groupBoxKhungXuong.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(192)))), ((int)(((byte)(255)))), ((int)(((byte)(192)))));
-            this.groupBoxKhungXuong.Controls.Add(this.txtPosePath);
-            this.groupBoxKhungXuong.Controls.Add(this.btnBrowsePosePath);
-            this.groupBoxKhungXuong.Controls.Add(this.label16);
-            this.groupBoxKhungXuong.Controls.Add(this.numAPIPosePort);
-            this.groupBoxKhungXuong.Controls.Add(this.txtAPIPoseKey);
-            this.groupBoxKhungXuong.Controls.Add(this.txtAPIPoseIP);
-            this.groupBoxKhungXuong.Controls.Add(this.label72);
-            this.groupBoxKhungXuong.Controls.Add(this.btnPoseKey);
-            this.groupBoxKhungXuong.Controls.Add(this.label73);
-            this.groupBoxKhungXuong.Controls.Add(this.label74);
             resources.ApplyResources(this.groupBoxKhungXuong, "groupBoxKhungXuong");
             this.groupBoxKhungXuong.Name = "groupBoxKhungXuong";
             this.groupBoxKhungXuong.TabStop = false;
             // 
             // txtPosePath
             // 
-            this.txtPosePath.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             resources.ApplyResources(this.txtPosePath, "txtPosePath");
             this.txtPosePath.Name = "txtPosePath";
             // 
             // btnBrowsePosePath
             // 
             resources.ApplyResources(this.btnBrowsePosePath, "btnBrowsePosePath");
-            this.btnBrowsePosePath.ForeColor = System.Drawing.SystemColors.ActiveCaptionText;
             this.btnBrowsePosePath.Name = "btnBrowsePosePath";
-            this.btnBrowsePosePath.UseVisualStyleBackColor = true;
             this.btnBrowsePosePath.Click += new System.EventHandler(this.btnBrowsePosePath_Click);
             // 
             // label16
@@ -1400,14 +1370,12 @@
             // 
             // txtAPIPoseKey
             // 
-            this.txtAPIPoseKey.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             resources.ApplyResources(this.txtAPIPoseKey, "txtAPIPoseKey");
             this.txtAPIPoseKey.Name = "txtAPIPoseKey";
             this.txtAPIPoseKey.ReadOnly = true;
             // 
             // txtAPIPoseIP
             // 
-            this.txtAPIPoseIP.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             resources.ApplyResources(this.txtAPIPoseIP, "txtAPIPoseIP");
             this.txtAPIPoseIP.Name = "txtAPIPoseIP";
             // 
@@ -1420,9 +1388,7 @@
             // btnPoseKey
             // 
             resources.ApplyResources(this.btnPoseKey, "btnPoseKey");
-            this.btnPoseKey.ForeColor = System.Drawing.SystemColors.ActiveCaptionText;
             this.btnPoseKey.Name = "btnPoseKey";
-            this.btnPoseKey.UseVisualStyleBackColor = true;
             this.btnPoseKey.Click += new System.EventHandler(this.btnPoseKey_Click);
             // 
             // label73
@@ -1439,33 +1405,19 @@
             // 
             // groupBoxDanhNhau
             // 
-            this.groupBoxDanhNhau.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(192)))), ((int)(((byte)(255)))));
-            this.groupBoxDanhNhau.Controls.Add(this.txtDanhNhauPath);
-            this.groupBoxDanhNhau.Controls.Add(this.btnBrowsDanhNhauPath);
-            this.groupBoxDanhNhau.Controls.Add(this.label12);
-            this.groupBoxDanhNhau.Controls.Add(this.numAPIDanhNhauPort);
-            this.groupBoxDanhNhau.Controls.Add(this.txtAPIDanhNhauKey);
-            this.groupBoxDanhNhau.Controls.Add(this.txtAPIDanhNhauIP);
-            this.groupBoxDanhNhau.Controls.Add(this.label69);
-            this.groupBoxDanhNhau.Controls.Add(this.btnDanhNhauKey);
-            this.groupBoxDanhNhau.Controls.Add(this.label70);
-            this.groupBoxDanhNhau.Controls.Add(this.label71);
             resources.ApplyResources(this.groupBoxDanhNhau, "groupBoxDanhNhau");
             this.groupBoxDanhNhau.Name = "groupBoxDanhNhau";
             this.groupBoxDanhNhau.TabStop = false;
             // 
             // txtDanhNhauPath
             // 
-            this.txtDanhNhauPath.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             resources.ApplyResources(this.txtDanhNhauPath, "txtDanhNhauPath");
             this.txtDanhNhauPath.Name = "txtDanhNhauPath";
             // 
             // btnBrowsDanhNhauPath
             // 
             resources.ApplyResources(this.btnBrowsDanhNhauPath, "btnBrowsDanhNhauPath");
-            this.btnBrowsDanhNhauPath.ForeColor = System.Drawing.SystemColors.ActiveCaptionText;
             this.btnBrowsDanhNhauPath.Name = "btnBrowsDanhNhauPath";
-            this.btnBrowsDanhNhauPath.UseVisualStyleBackColor = true;
             this.btnBrowsDanhNhauPath.Click += new System.EventHandler(this.btnBrowsDanhNhauPath_Click);
             // 
             // label12
@@ -1492,14 +1444,12 @@
             // 
             // txtAPIDanhNhauKey
             // 
-            this.txtAPIDanhNhauKey.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             resources.ApplyResources(this.txtAPIDanhNhauKey, "txtAPIDanhNhauKey");
             this.txtAPIDanhNhauKey.Name = "txtAPIDanhNhauKey";
             this.txtAPIDanhNhauKey.ReadOnly = true;
             // 
             // txtAPIDanhNhauIP
             // 
-            this.txtAPIDanhNhauIP.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             resources.ApplyResources(this.txtAPIDanhNhauIP, "txtAPIDanhNhauIP");
             this.txtAPIDanhNhauIP.Name = "txtAPIDanhNhauIP";
             // 
@@ -1512,9 +1462,7 @@
             // btnDanhNhauKey
             // 
             resources.ApplyResources(this.btnDanhNhauKey, "btnDanhNhauKey");
-            this.btnDanhNhauKey.ForeColor = System.Drawing.SystemColors.ActiveCaptionText;
             this.btnDanhNhauKey.Name = "btnDanhNhauKey";
-            this.btnDanhNhauKey.UseVisualStyleBackColor = true;
             this.btnDanhNhauKey.Click += new System.EventHandler(this.btnDanhNhauKey_Click);
             // 
             // label70
@@ -1531,33 +1479,19 @@
             // 
             // groupBoxKhoiChayVuKhi
             // 
-            this.groupBoxKhoiChayVuKhi.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(192)))), ((int)(((byte)(255)))), ((int)(((byte)(192)))));
-            this.groupBoxKhoiChayVuKhi.Controls.Add(this.txtVuKhiPath);
-            this.groupBoxKhoiChayVuKhi.Controls.Add(this.btnBrowseVuKhiPath);
-            this.groupBoxKhoiChayVuKhi.Controls.Add(this.label23);
-            this.groupBoxKhoiChayVuKhi.Controls.Add(this.numAPIVuKhiPort);
-            this.groupBoxKhoiChayVuKhi.Controls.Add(this.txtAPIVuKhiKey);
-            this.groupBoxKhoiChayVuKhi.Controls.Add(this.txtAPIVuKhiIP);
-            this.groupBoxKhoiChayVuKhi.Controls.Add(this.label66);
-            this.groupBoxKhoiChayVuKhi.Controls.Add(this.btnVuKhiKey);
-            this.groupBoxKhoiChayVuKhi.Controls.Add(this.label67);
-            this.groupBoxKhoiChayVuKhi.Controls.Add(this.label68);
             resources.ApplyResources(this.groupBoxKhoiChayVuKhi, "groupBoxKhoiChayVuKhi");
             this.groupBoxKhoiChayVuKhi.Name = "groupBoxKhoiChayVuKhi";
             this.groupBoxKhoiChayVuKhi.TabStop = false;
             // 
             // txtVuKhiPath
             // 
-            this.txtVuKhiPath.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             resources.ApplyResources(this.txtVuKhiPath, "txtVuKhiPath");
             this.txtVuKhiPath.Name = "txtVuKhiPath";
             // 
             // btnBrowseVuKhiPath
             // 
             resources.ApplyResources(this.btnBrowseVuKhiPath, "btnBrowseVuKhiPath");
-            this.btnBrowseVuKhiPath.ForeColor = System.Drawing.SystemColors.ActiveCaptionText;
             this.btnBrowseVuKhiPath.Name = "btnBrowseVuKhiPath";
-            this.btnBrowseVuKhiPath.UseVisualStyleBackColor = true;
             this.btnBrowseVuKhiPath.Click += new System.EventHandler(this.btnBrowseVuKhiPath_Click);
             // 
             // label23
@@ -1584,14 +1518,12 @@
             // 
             // txtAPIVuKhiKey
             // 
-            this.txtAPIVuKhiKey.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             resources.ApplyResources(this.txtAPIVuKhiKey, "txtAPIVuKhiKey");
             this.txtAPIVuKhiKey.Name = "txtAPIVuKhiKey";
             this.txtAPIVuKhiKey.ReadOnly = true;
             // 
             // txtAPIVuKhiIP
             // 
-            this.txtAPIVuKhiIP.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             resources.ApplyResources(this.txtAPIVuKhiIP, "txtAPIVuKhiIP");
             this.txtAPIVuKhiIP.Name = "txtAPIVuKhiIP";
             // 
@@ -1604,9 +1536,7 @@
             // btnVuKhiKey
             // 
             resources.ApplyResources(this.btnVuKhiKey, "btnVuKhiKey");
-            this.btnVuKhiKey.ForeColor = System.Drawing.SystemColors.ActiveCaptionText;
             this.btnVuKhiKey.Name = "btnVuKhiKey";
-            this.btnVuKhiKey.UseVisualStyleBackColor = true;
             this.btnVuKhiKey.Click += new System.EventHandler(this.btnVuKhiKey_Click);
             // 
             // label67
@@ -1623,33 +1553,19 @@
             // 
             // groupBoxNguoi
             // 
-            this.groupBoxNguoi.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(192)))), ((int)(((byte)(255)))), ((int)(((byte)(192)))));
-            this.groupBoxNguoi.Controls.Add(this.txtHeadPath);
-            this.groupBoxNguoi.Controls.Add(this.btnBrowseHeadPath);
-            this.groupBoxNguoi.Controls.Add(this.label22);
-            this.groupBoxNguoi.Controls.Add(this.numAPIHeadPort);
-            this.groupBoxNguoi.Controls.Add(this.txtAPIHeadKey);
-            this.groupBoxNguoi.Controls.Add(this.txtAPIHeadIP);
-            this.groupBoxNguoi.Controls.Add(this.label48);
-            this.groupBoxNguoi.Controls.Add(this.btnHeadKey);
-            this.groupBoxNguoi.Controls.Add(this.label49);
-            this.groupBoxNguoi.Controls.Add(this.label51);
             resources.ApplyResources(this.groupBoxNguoi, "groupBoxNguoi");
             this.groupBoxNguoi.Name = "groupBoxNguoi";
             this.groupBoxNguoi.TabStop = false;
             // 
             // txtHeadPath
             // 
-            this.txtHeadPath.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             resources.ApplyResources(this.txtHeadPath, "txtHeadPath");
             this.txtHeadPath.Name = "txtHeadPath";
             // 
             // btnBrowseHeadPath
             // 
             resources.ApplyResources(this.btnBrowseHeadPath, "btnBrowseHeadPath");
-            this.btnBrowseHeadPath.ForeColor = System.Drawing.SystemColors.ActiveCaptionText;
             this.btnBrowseHeadPath.Name = "btnBrowseHeadPath";
-            this.btnBrowseHeadPath.UseVisualStyleBackColor = true;
             this.btnBrowseHeadPath.Click += new System.EventHandler(this.btnBrowseHeadPath_Click);
             // 
             // label22
@@ -1676,14 +1592,12 @@
             // 
             // txtAPIHeadKey
             // 
-            this.txtAPIHeadKey.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             resources.ApplyResources(this.txtAPIHeadKey, "txtAPIHeadKey");
             this.txtAPIHeadKey.Name = "txtAPIHeadKey";
             this.txtAPIHeadKey.ReadOnly = true;
             // 
             // txtAPIHeadIP
             // 
-            this.txtAPIHeadIP.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             resources.ApplyResources(this.txtAPIHeadIP, "txtAPIHeadIP");
             this.txtAPIHeadIP.Name = "txtAPIHeadIP";
             // 
@@ -1696,9 +1610,7 @@
             // btnHeadKey
             // 
             resources.ApplyResources(this.btnHeadKey, "btnHeadKey");
-            this.btnHeadKey.ForeColor = System.Drawing.SystemColors.ActiveCaptionText;
             this.btnHeadKey.Name = "btnHeadKey";
-            this.btnHeadKey.UseVisualStyleBackColor = true;
             this.btnHeadKey.Click += new System.EventHandler(this.btnHeadKey_Click);
             // 
             // label49
@@ -1715,33 +1627,19 @@
             // 
             // groupBoxRauKinh
             // 
-            this.groupBoxRauKinh.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(192)))), ((int)(((byte)(255)))));
-            this.groupBoxRauKinh.Controls.Add(this.txtFaceEmotionPath);
-            this.groupBoxRauKinh.Controls.Add(this.btnBrowseEmotionPath);
-            this.groupBoxRauKinh.Controls.Add(this.label9);
-            this.groupBoxRauKinh.Controls.Add(this.numAPIFaceEmotionPort);
-            this.groupBoxRauKinh.Controls.Add(this.txtAPIFaceEmotionKey);
-            this.groupBoxRauKinh.Controls.Add(this.txtAPIFaceEmotionIP);
-            this.groupBoxRauKinh.Controls.Add(this.label63);
-            this.groupBoxRauKinh.Controls.Add(this.btnFaceEmotionKey);
-            this.groupBoxRauKinh.Controls.Add(this.label64);
-            this.groupBoxRauKinh.Controls.Add(this.label65);
             resources.ApplyResources(this.groupBoxRauKinh, "groupBoxRauKinh");
             this.groupBoxRauKinh.Name = "groupBoxRauKinh";
             this.groupBoxRauKinh.TabStop = false;
             // 
             // txtFaceEmotionPath
             // 
-            this.txtFaceEmotionPath.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             resources.ApplyResources(this.txtFaceEmotionPath, "txtFaceEmotionPath");
             this.txtFaceEmotionPath.Name = "txtFaceEmotionPath";
             // 
             // btnBrowseEmotionPath
             // 
             resources.ApplyResources(this.btnBrowseEmotionPath, "btnBrowseEmotionPath");
-            this.btnBrowseEmotionPath.ForeColor = System.Drawing.SystemColors.ActiveCaptionText;
             this.btnBrowseEmotionPath.Name = "btnBrowseEmotionPath";
-            this.btnBrowseEmotionPath.UseVisualStyleBackColor = true;
             this.btnBrowseEmotionPath.Click += new System.EventHandler(this.btnBrowseEmotionPath_Click);
             // 
             // label9
@@ -1768,14 +1666,12 @@
             // 
             // txtAPIFaceEmotionKey
             // 
-            this.txtAPIFaceEmotionKey.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             resources.ApplyResources(this.txtAPIFaceEmotionKey, "txtAPIFaceEmotionKey");
             this.txtAPIFaceEmotionKey.Name = "txtAPIFaceEmotionKey";
             this.txtAPIFaceEmotionKey.ReadOnly = true;
             // 
             // txtAPIFaceEmotionIP
             // 
-            this.txtAPIFaceEmotionIP.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             resources.ApplyResources(this.txtAPIFaceEmotionIP, "txtAPIFaceEmotionIP");
             this.txtAPIFaceEmotionIP.Name = "txtAPIFaceEmotionIP";
             // 
@@ -1788,9 +1684,7 @@
             // btnFaceEmotionKey
             // 
             resources.ApplyResources(this.btnFaceEmotionKey, "btnFaceEmotionKey");
-            this.btnFaceEmotionKey.ForeColor = System.Drawing.SystemColors.ActiveCaptionText;
             this.btnFaceEmotionKey.Name = "btnFaceEmotionKey";
-            this.btnFaceEmotionKey.UseVisualStyleBackColor = true;
             this.btnFaceEmotionKey.Click += new System.EventHandler(this.btnFaceEmotionKey_Click);
             // 
             // label64
@@ -1807,33 +1701,19 @@
             // 
             // groupBoxKM
             // 
-            this.groupBoxKM.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(192)))), ((int)(((byte)(255)))));
-            this.groupBoxKM.Controls.Add(this.txtFacePath);
-            this.groupBoxKM.Controls.Add(this.btnBrowseFacePath);
-            this.groupBoxKM.Controls.Add(this.label7);
-            this.groupBoxKM.Controls.Add(this.numAPIFacePort);
-            this.groupBoxKM.Controls.Add(this.txtAPIFaceKey);
-            this.groupBoxKM.Controls.Add(this.txtAPIFaceIP);
-            this.groupBoxKM.Controls.Add(this.label38);
-            this.groupBoxKM.Controls.Add(this.btnFaceKey);
-            this.groupBoxKM.Controls.Add(this.label41);
-            this.groupBoxKM.Controls.Add(this.label47);
             resources.ApplyResources(this.groupBoxKM, "groupBoxKM");
             this.groupBoxKM.Name = "groupBoxKM";
             this.groupBoxKM.TabStop = false;
             // 
             // txtFacePath
             // 
-            this.txtFacePath.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             resources.ApplyResources(this.txtFacePath, "txtFacePath");
             this.txtFacePath.Name = "txtFacePath";
             // 
             // btnBrowseFacePath
             // 
             resources.ApplyResources(this.btnBrowseFacePath, "btnBrowseFacePath");
-            this.btnBrowseFacePath.ForeColor = System.Drawing.SystemColors.ActiveCaptionText;
             this.btnBrowseFacePath.Name = "btnBrowseFacePath";
-            this.btnBrowseFacePath.UseVisualStyleBackColor = true;
             this.btnBrowseFacePath.Click += new System.EventHandler(this.btnBrowseFacePath_Click);
             // 
             // label7
@@ -1860,14 +1740,12 @@
             // 
             // txtAPIFaceKey
             // 
-            this.txtAPIFaceKey.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             resources.ApplyResources(this.txtAPIFaceKey, "txtAPIFaceKey");
             this.txtAPIFaceKey.Name = "txtAPIFaceKey";
             this.txtAPIFaceKey.ReadOnly = true;
             // 
             // txtAPIFaceIP
             // 
-            this.txtAPIFaceIP.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             resources.ApplyResources(this.txtAPIFaceIP, "txtAPIFaceIP");
             this.txtAPIFaceIP.Name = "txtAPIFaceIP";
             // 
@@ -1880,9 +1758,7 @@
             // btnFaceKey
             // 
             resources.ApplyResources(this.btnFaceKey, "btnFaceKey");
-            this.btnFaceKey.ForeColor = System.Drawing.SystemColors.ActiveCaptionText;
             this.btnFaceKey.Name = "btnFaceKey";
-            this.btnFaceKey.UseVisualStyleBackColor = true;
             this.btnFaceKey.Click += new System.EventHandler(this.btnFaceKey_Click);
             // 
             // label41
@@ -2404,6 +2280,386 @@
             this.groupBox2.ResumeLayout(false);
             this.groupBox2.PerformLayout();
             this.tabElasticSearch.ResumeLayout(false);
+            // ===== Tab "Thông tin máy chủ": MQ + danh sách service dạng bảng cuộn =====
+            this.tabPage3.AutoScroll = false;
+            this.tabPage3.Controls.Add(this.lblMqSection);
+            this.tabPage3.Controls.Add(this.groupBox12);
+            this.tabPage3.Controls.Add(this.lblServiceSection);
+            this.tabPage3.Controls.Add(this.panelSvcHeader);
+            this.tabPage3.Controls.Add(this.flowServices);
+            this.lblMqSection.AutoSize = true;
+            this.lblMqSection.Font = new System.Drawing.Font("Segoe UI", 10.5F, System.Drawing.FontStyle.Bold);
+            this.lblMqSection.ForeColor = System.Drawing.Color.FromArgb(0, 79, 159);
+            this.lblMqSection.Location = new System.Drawing.Point(16, 12);
+            this.lblMqSection.Name = "lblMqSection";
+            this.lblMqSection.Text = "Máy chủ sự kiện (MQ)";
+            this.groupBox12.BackColor = System.Drawing.Color.White;
+            this.groupBox12.Location = new System.Drawing.Point(16, 42);
+            this.groupBox12.Size = new System.Drawing.Size(957, 52);
+            this.groupBox12.Controls.Add(this.label50);
+            this.groupBox12.Controls.Add(this.txtIPServerMQ);
+            this.groupBox12.Controls.Add(this.label46);
+            this.groupBox12.Controls.Add(this.numPortServerMQ);
+            this.groupBox12.Controls.Add(this.chkDaySuKienLenMQTT);
+            this.label50.AutoSize = true;
+            this.label50.Font = new System.Drawing.Font("Segoe UI", 9.5F);
+            this.label50.ForeColor = System.Drawing.Color.FromArgb(33, 43, 60);
+            this.label50.Location = new System.Drawing.Point(8, 16);
+            this.label50.Text = "IP máy chủ";
+            this.txtIPServerMQ.Font = new System.Drawing.Font("Segoe UI", 9.5F);
+            this.txtIPServerMQ.Location = new System.Drawing.Point(90, 10);
+            this.txtIPServerMQ.Size = new System.Drawing.Size(180, 30);
+            this.label46.AutoSize = true;
+            this.label46.Font = new System.Drawing.Font("Segoe UI", 9.5F);
+            this.label46.ForeColor = System.Drawing.Color.FromArgb(33, 43, 60);
+            this.label46.Location = new System.Drawing.Point(296, 16);
+            this.label46.Text = "Cổng";
+            this.numPortServerMQ.Font = new System.Drawing.Font("Segoe UI", 9.5F);
+            this.numPortServerMQ.Location = new System.Drawing.Point(342, 13);
+            this.numPortServerMQ.Size = new System.Drawing.Size(80, 25);
+            this.chkDaySuKienLenMQTT.AutoSize = true;
+            this.chkDaySuKienLenMQTT.Font = new System.Drawing.Font("Segoe UI", 9.5F);
+            this.chkDaySuKienLenMQTT.ForeColor = System.Drawing.Color.FromArgb(33, 43, 60);
+            this.chkDaySuKienLenMQTT.Location = new System.Drawing.Point(452, 14);
+            this.lblServiceSection.AutoSize = true;
+            this.lblServiceSection.Font = new System.Drawing.Font("Segoe UI", 10.5F, System.Drawing.FontStyle.Bold);
+            this.lblServiceSection.ForeColor = System.Drawing.Color.FromArgb(0, 79, 159);
+            this.lblServiceSection.Location = new System.Drawing.Point(16, 108);
+            this.lblServiceSection.Name = "lblServiceSection";
+            this.lblServiceSection.Text = "Service AI";
+            this.panelSvcHeader.BackColor = System.Drawing.Color.FromArgb(235, 241, 250);
+            this.panelSvcHeader.Location = new System.Drawing.Point(16, 138);
+            this.panelSvcHeader.Name = "panelSvcHeader";
+            this.panelSvcHeader.Size = new System.Drawing.Size(957, 30);
+            this.panelSvcHeader.Controls.Add(this.lblColService);
+            this.lblColService.AutoSize = true;
+            this.lblColService.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Bold);
+            this.lblColService.ForeColor = System.Drawing.Color.FromArgb(33, 43, 60);
+            this.lblColService.Location = new System.Drawing.Point(8, 6);
+            this.lblColService.Name = "lblColService";
+            this.lblColService.Text = "Service";
+            this.panelSvcHeader.Controls.Add(this.lblColIP);
+            this.lblColIP.AutoSize = true;
+            this.lblColIP.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Bold);
+            this.lblColIP.ForeColor = System.Drawing.Color.FromArgb(33, 43, 60);
+            this.lblColIP.Location = new System.Drawing.Point(196, 6);
+            this.lblColIP.Name = "lblColIP";
+            this.lblColIP.Text = "IP máy chủ";
+            this.panelSvcHeader.Controls.Add(this.lblColPort);
+            this.lblColPort.AutoSize = true;
+            this.lblColPort.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Bold);
+            this.lblColPort.ForeColor = System.Drawing.Color.FromArgb(33, 43, 60);
+            this.lblColPort.Location = new System.Drawing.Point(344, 6);
+            this.lblColPort.Name = "lblColPort";
+            this.lblColPort.Text = "Cổng";
+            this.panelSvcHeader.Controls.Add(this.lblColKey);
+            this.lblColKey.AutoSize = true;
+            this.lblColKey.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Bold);
+            this.lblColKey.ForeColor = System.Drawing.Color.FromArgb(33, 43, 60);
+            this.lblColKey.Location = new System.Drawing.Point(430, 6);
+            this.lblColKey.Name = "lblColKey";
+            this.lblColKey.Text = "Khóa kích hoạt";
+            this.panelSvcHeader.Controls.Add(this.lblColPath);
+            this.lblColPath.AutoSize = true;
+            this.lblColPath.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Bold);
+            this.lblColPath.ForeColor = System.Drawing.Color.FromArgb(33, 43, 60);
+            this.lblColPath.Location = new System.Drawing.Point(626, 6);
+            this.lblColPath.Name = "lblColPath";
+            this.lblColPath.Text = "Đường dẫn chương trình";
+            this.flowServices.AutoScroll = true;
+            this.flowServices.BackColor = System.Drawing.Color.White;
+            this.flowServices.FlowDirection = System.Windows.Forms.FlowDirection.TopDown;
+            this.flowServices.Location = new System.Drawing.Point(16, 168);
+            this.flowServices.Name = "flowServices";
+            this.flowServices.Size = new System.Drawing.Size(957, 410);
+            this.flowServices.WrapContents = false;
+            this.flowServices.Controls.Add(this.groupBoxKM);
+            this.groupBoxKM.BackColor = System.Drawing.Color.White;
+            this.groupBoxKM.Margin = new System.Windows.Forms.Padding(0);
+            this.groupBoxKM.Size = new System.Drawing.Size(940, 46);
+            this.groupBoxKM.Controls.Add(this.lblSvcKM);
+            this.groupBoxKM.Controls.Add(this.txtAPIFaceIP);
+            this.groupBoxKM.Controls.Add(this.numAPIFacePort);
+            this.groupBoxKM.Controls.Add(this.txtAPIFaceKey);
+            this.groupBoxKM.Controls.Add(this.btnFaceKey);
+            this.groupBoxKM.Controls.Add(this.txtFacePath);
+            this.groupBoxKM.Controls.Add(this.btnBrowseFacePath);
+            this.lblSvcKM.AutoEllipsis = true;
+            this.lblSvcKM.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Bold);
+            this.lblSvcKM.ForeColor = System.Drawing.Color.FromArgb(33, 43, 60);
+            this.lblSvcKM.Location = new System.Drawing.Point(8, 0);
+            this.lblSvcKM.Name = "lblSvcKM";
+            this.lblSvcKM.Size = new System.Drawing.Size(180, 46);
+            this.lblSvcKM.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.txtAPIFaceIP.Font = new System.Drawing.Font("Segoe UI", 9.5F);
+            this.txtAPIFaceIP.Location = new System.Drawing.Point(196, 8);
+            this.txtAPIFaceIP.Size = new System.Drawing.Size(140, 30);
+            this.txtAPIFaceKey.Font = new System.Drawing.Font("Segoe UI", 9.5F);
+            this.txtAPIFaceKey.Location = new System.Drawing.Point(430, 8);
+            this.txtAPIFaceKey.Size = new System.Drawing.Size(150, 30);
+            this.txtAPIFaceKey.ReadOnly = true;
+            this.txtFacePath.Font = new System.Drawing.Font("Segoe UI", 9.5F);
+            this.txtFacePath.Location = new System.Drawing.Point(626, 8);
+            this.txtFacePath.Size = new System.Drawing.Size(270, 30);
+            this.numAPIFacePort.Font = new System.Drawing.Font("Segoe UI", 9.5F);
+            this.numAPIFacePort.Location = new System.Drawing.Point(344, 10);
+            this.numAPIFacePort.Size = new System.Drawing.Size(78, 25);
+            this.btnFaceKey.ButtonStyle = STM_AnNinh.Controls.AppButtonStyle.Secondary;
+            this.btnFaceKey.Icon = FontAwesome.Sharp.IconChar.Key;
+            this.btnFaceKey.Location = new System.Drawing.Point(584, 8);
+            this.btnFaceKey.Size = new System.Drawing.Size(34, 30);
+            this.btnFaceKey.Text = "";
+            this.btnBrowseFacePath.ButtonStyle = STM_AnNinh.Controls.AppButtonStyle.Secondary;
+            this.btnBrowseFacePath.Icon = FontAwesome.Sharp.IconChar.FolderOpen;
+            this.btnBrowseFacePath.Location = new System.Drawing.Point(900, 8);
+            this.btnBrowseFacePath.Size = new System.Drawing.Size(34, 30);
+            this.btnBrowseFacePath.Text = "";
+            this.flowServices.Controls.Add(this.groupBoxRauKinh);
+            this.groupBoxRauKinh.BackColor = System.Drawing.Color.White;
+            this.groupBoxRauKinh.Margin = new System.Windows.Forms.Padding(0);
+            this.groupBoxRauKinh.Size = new System.Drawing.Size(940, 46);
+            this.groupBoxRauKinh.Controls.Add(this.lblSvcEMO);
+            this.groupBoxRauKinh.Controls.Add(this.txtAPIFaceEmotionIP);
+            this.groupBoxRauKinh.Controls.Add(this.numAPIFaceEmotionPort);
+            this.groupBoxRauKinh.Controls.Add(this.txtAPIFaceEmotionKey);
+            this.groupBoxRauKinh.Controls.Add(this.btnFaceEmotionKey);
+            this.groupBoxRauKinh.Controls.Add(this.txtFaceEmotionPath);
+            this.groupBoxRauKinh.Controls.Add(this.btnBrowseEmotionPath);
+            this.lblSvcEMO.AutoEllipsis = true;
+            this.lblSvcEMO.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Bold);
+            this.lblSvcEMO.ForeColor = System.Drawing.Color.FromArgb(33, 43, 60);
+            this.lblSvcEMO.Location = new System.Drawing.Point(8, 0);
+            this.lblSvcEMO.Name = "lblSvcEMO";
+            this.lblSvcEMO.Size = new System.Drawing.Size(180, 46);
+            this.lblSvcEMO.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.txtAPIFaceEmotionIP.Font = new System.Drawing.Font("Segoe UI", 9.5F);
+            this.txtAPIFaceEmotionIP.Location = new System.Drawing.Point(196, 8);
+            this.txtAPIFaceEmotionIP.Size = new System.Drawing.Size(140, 30);
+            this.txtAPIFaceEmotionKey.Font = new System.Drawing.Font("Segoe UI", 9.5F);
+            this.txtAPIFaceEmotionKey.Location = new System.Drawing.Point(430, 8);
+            this.txtAPIFaceEmotionKey.Size = new System.Drawing.Size(150, 30);
+            this.txtAPIFaceEmotionKey.ReadOnly = true;
+            this.txtFaceEmotionPath.Font = new System.Drawing.Font("Segoe UI", 9.5F);
+            this.txtFaceEmotionPath.Location = new System.Drawing.Point(626, 8);
+            this.txtFaceEmotionPath.Size = new System.Drawing.Size(270, 30);
+            this.numAPIFaceEmotionPort.Font = new System.Drawing.Font("Segoe UI", 9.5F);
+            this.numAPIFaceEmotionPort.Location = new System.Drawing.Point(344, 10);
+            this.numAPIFaceEmotionPort.Size = new System.Drawing.Size(78, 25);
+            this.btnFaceEmotionKey.ButtonStyle = STM_AnNinh.Controls.AppButtonStyle.Secondary;
+            this.btnFaceEmotionKey.Icon = FontAwesome.Sharp.IconChar.Key;
+            this.btnFaceEmotionKey.Location = new System.Drawing.Point(584, 8);
+            this.btnFaceEmotionKey.Size = new System.Drawing.Size(34, 30);
+            this.btnFaceEmotionKey.Text = "";
+            this.btnBrowseEmotionPath.ButtonStyle = STM_AnNinh.Controls.AppButtonStyle.Secondary;
+            this.btnBrowseEmotionPath.Icon = FontAwesome.Sharp.IconChar.FolderOpen;
+            this.btnBrowseEmotionPath.Location = new System.Drawing.Point(900, 8);
+            this.btnBrowseEmotionPath.Size = new System.Drawing.Size(34, 30);
+            this.btnBrowseEmotionPath.Text = "";
+            this.flowServices.Controls.Add(this.groupBoxNguoi);
+            this.groupBoxNguoi.BackColor = System.Drawing.Color.White;
+            this.groupBoxNguoi.Margin = new System.Windows.Forms.Padding(0);
+            this.groupBoxNguoi.Size = new System.Drawing.Size(940, 46);
+            this.groupBoxNguoi.Controls.Add(this.lblSvcHEAD);
+            this.groupBoxNguoi.Controls.Add(this.txtAPIHeadIP);
+            this.groupBoxNguoi.Controls.Add(this.numAPIHeadPort);
+            this.groupBoxNguoi.Controls.Add(this.txtAPIHeadKey);
+            this.groupBoxNguoi.Controls.Add(this.btnHeadKey);
+            this.groupBoxNguoi.Controls.Add(this.txtHeadPath);
+            this.groupBoxNguoi.Controls.Add(this.btnBrowseHeadPath);
+            this.lblSvcHEAD.AutoEllipsis = true;
+            this.lblSvcHEAD.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Bold);
+            this.lblSvcHEAD.ForeColor = System.Drawing.Color.FromArgb(33, 43, 60);
+            this.lblSvcHEAD.Location = new System.Drawing.Point(8, 0);
+            this.lblSvcHEAD.Name = "lblSvcHEAD";
+            this.lblSvcHEAD.Size = new System.Drawing.Size(180, 46);
+            this.lblSvcHEAD.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.txtAPIHeadIP.Font = new System.Drawing.Font("Segoe UI", 9.5F);
+            this.txtAPIHeadIP.Location = new System.Drawing.Point(196, 8);
+            this.txtAPIHeadIP.Size = new System.Drawing.Size(140, 30);
+            this.txtAPIHeadKey.Font = new System.Drawing.Font("Segoe UI", 9.5F);
+            this.txtAPIHeadKey.Location = new System.Drawing.Point(430, 8);
+            this.txtAPIHeadKey.Size = new System.Drawing.Size(150, 30);
+            this.txtAPIHeadKey.ReadOnly = true;
+            this.txtHeadPath.Font = new System.Drawing.Font("Segoe UI", 9.5F);
+            this.txtHeadPath.Location = new System.Drawing.Point(626, 8);
+            this.txtHeadPath.Size = new System.Drawing.Size(270, 30);
+            this.numAPIHeadPort.Font = new System.Drawing.Font("Segoe UI", 9.5F);
+            this.numAPIHeadPort.Location = new System.Drawing.Point(344, 10);
+            this.numAPIHeadPort.Size = new System.Drawing.Size(78, 25);
+            this.btnHeadKey.ButtonStyle = STM_AnNinh.Controls.AppButtonStyle.Secondary;
+            this.btnHeadKey.Icon = FontAwesome.Sharp.IconChar.Key;
+            this.btnHeadKey.Location = new System.Drawing.Point(584, 8);
+            this.btnHeadKey.Size = new System.Drawing.Size(34, 30);
+            this.btnHeadKey.Text = "";
+            this.btnBrowseHeadPath.ButtonStyle = STM_AnNinh.Controls.AppButtonStyle.Secondary;
+            this.btnBrowseHeadPath.Icon = FontAwesome.Sharp.IconChar.FolderOpen;
+            this.btnBrowseHeadPath.Location = new System.Drawing.Point(900, 8);
+            this.btnBrowseHeadPath.Size = new System.Drawing.Size(34, 30);
+            this.btnBrowseHeadPath.Text = "";
+            this.flowServices.Controls.Add(this.groupBoxKhoiChayVuKhi);
+            this.groupBoxKhoiChayVuKhi.BackColor = System.Drawing.Color.White;
+            this.groupBoxKhoiChayVuKhi.Margin = new System.Windows.Forms.Padding(0);
+            this.groupBoxKhoiChayVuKhi.Size = new System.Drawing.Size(940, 46);
+            this.groupBoxKhoiChayVuKhi.Controls.Add(this.lblSvcWEAPON);
+            this.groupBoxKhoiChayVuKhi.Controls.Add(this.txtAPIVuKhiIP);
+            this.groupBoxKhoiChayVuKhi.Controls.Add(this.numAPIVuKhiPort);
+            this.groupBoxKhoiChayVuKhi.Controls.Add(this.txtAPIVuKhiKey);
+            this.groupBoxKhoiChayVuKhi.Controls.Add(this.btnVuKhiKey);
+            this.groupBoxKhoiChayVuKhi.Controls.Add(this.txtVuKhiPath);
+            this.groupBoxKhoiChayVuKhi.Controls.Add(this.btnBrowseVuKhiPath);
+            this.lblSvcWEAPON.AutoEllipsis = true;
+            this.lblSvcWEAPON.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Bold);
+            this.lblSvcWEAPON.ForeColor = System.Drawing.Color.FromArgb(33, 43, 60);
+            this.lblSvcWEAPON.Location = new System.Drawing.Point(8, 0);
+            this.lblSvcWEAPON.Name = "lblSvcWEAPON";
+            this.lblSvcWEAPON.Size = new System.Drawing.Size(180, 46);
+            this.lblSvcWEAPON.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.txtAPIVuKhiIP.Font = new System.Drawing.Font("Segoe UI", 9.5F);
+            this.txtAPIVuKhiIP.Location = new System.Drawing.Point(196, 8);
+            this.txtAPIVuKhiIP.Size = new System.Drawing.Size(140, 30);
+            this.txtAPIVuKhiKey.Font = new System.Drawing.Font("Segoe UI", 9.5F);
+            this.txtAPIVuKhiKey.Location = new System.Drawing.Point(430, 8);
+            this.txtAPIVuKhiKey.Size = new System.Drawing.Size(150, 30);
+            this.txtAPIVuKhiKey.ReadOnly = true;
+            this.txtVuKhiPath.Font = new System.Drawing.Font("Segoe UI", 9.5F);
+            this.txtVuKhiPath.Location = new System.Drawing.Point(626, 8);
+            this.txtVuKhiPath.Size = new System.Drawing.Size(270, 30);
+            this.numAPIVuKhiPort.Font = new System.Drawing.Font("Segoe UI", 9.5F);
+            this.numAPIVuKhiPort.Location = new System.Drawing.Point(344, 10);
+            this.numAPIVuKhiPort.Size = new System.Drawing.Size(78, 25);
+            this.btnVuKhiKey.ButtonStyle = STM_AnNinh.Controls.AppButtonStyle.Secondary;
+            this.btnVuKhiKey.Icon = FontAwesome.Sharp.IconChar.Key;
+            this.btnVuKhiKey.Location = new System.Drawing.Point(584, 8);
+            this.btnVuKhiKey.Size = new System.Drawing.Size(34, 30);
+            this.btnVuKhiKey.Text = "";
+            this.btnBrowseVuKhiPath.ButtonStyle = STM_AnNinh.Controls.AppButtonStyle.Secondary;
+            this.btnBrowseVuKhiPath.Icon = FontAwesome.Sharp.IconChar.FolderOpen;
+            this.btnBrowseVuKhiPath.Location = new System.Drawing.Point(900, 8);
+            this.btnBrowseVuKhiPath.Size = new System.Drawing.Size(34, 30);
+            this.btnBrowseVuKhiPath.Text = "";
+            this.flowServices.Controls.Add(this.groupBoxDanhNhau);
+            this.groupBoxDanhNhau.BackColor = System.Drawing.Color.White;
+            this.groupBoxDanhNhau.Margin = new System.Windows.Forms.Padding(0);
+            this.groupBoxDanhNhau.Size = new System.Drawing.Size(940, 46);
+            this.groupBoxDanhNhau.Controls.Add(this.lblSvcFIGHT);
+            this.groupBoxDanhNhau.Controls.Add(this.txtAPIDanhNhauIP);
+            this.groupBoxDanhNhau.Controls.Add(this.numAPIDanhNhauPort);
+            this.groupBoxDanhNhau.Controls.Add(this.txtAPIDanhNhauKey);
+            this.groupBoxDanhNhau.Controls.Add(this.btnDanhNhauKey);
+            this.groupBoxDanhNhau.Controls.Add(this.txtDanhNhauPath);
+            this.groupBoxDanhNhau.Controls.Add(this.btnBrowsDanhNhauPath);
+            this.lblSvcFIGHT.AutoEllipsis = true;
+            this.lblSvcFIGHT.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Bold);
+            this.lblSvcFIGHT.ForeColor = System.Drawing.Color.FromArgb(33, 43, 60);
+            this.lblSvcFIGHT.Location = new System.Drawing.Point(8, 0);
+            this.lblSvcFIGHT.Name = "lblSvcFIGHT";
+            this.lblSvcFIGHT.Size = new System.Drawing.Size(180, 46);
+            this.lblSvcFIGHT.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.txtAPIDanhNhauIP.Font = new System.Drawing.Font("Segoe UI", 9.5F);
+            this.txtAPIDanhNhauIP.Location = new System.Drawing.Point(196, 8);
+            this.txtAPIDanhNhauIP.Size = new System.Drawing.Size(140, 30);
+            this.txtAPIDanhNhauKey.Font = new System.Drawing.Font("Segoe UI", 9.5F);
+            this.txtAPIDanhNhauKey.Location = new System.Drawing.Point(430, 8);
+            this.txtAPIDanhNhauKey.Size = new System.Drawing.Size(150, 30);
+            this.txtAPIDanhNhauKey.ReadOnly = true;
+            this.txtDanhNhauPath.Font = new System.Drawing.Font("Segoe UI", 9.5F);
+            this.txtDanhNhauPath.Location = new System.Drawing.Point(626, 8);
+            this.txtDanhNhauPath.Size = new System.Drawing.Size(270, 30);
+            this.numAPIDanhNhauPort.Font = new System.Drawing.Font("Segoe UI", 9.5F);
+            this.numAPIDanhNhauPort.Location = new System.Drawing.Point(344, 10);
+            this.numAPIDanhNhauPort.Size = new System.Drawing.Size(78, 25);
+            this.btnDanhNhauKey.ButtonStyle = STM_AnNinh.Controls.AppButtonStyle.Secondary;
+            this.btnDanhNhauKey.Icon = FontAwesome.Sharp.IconChar.Key;
+            this.btnDanhNhauKey.Location = new System.Drawing.Point(584, 8);
+            this.btnDanhNhauKey.Size = new System.Drawing.Size(34, 30);
+            this.btnDanhNhauKey.Text = "";
+            this.btnBrowsDanhNhauPath.ButtonStyle = STM_AnNinh.Controls.AppButtonStyle.Secondary;
+            this.btnBrowsDanhNhauPath.Icon = FontAwesome.Sharp.IconChar.FolderOpen;
+            this.btnBrowsDanhNhauPath.Location = new System.Drawing.Point(900, 8);
+            this.btnBrowsDanhNhauPath.Size = new System.Drawing.Size(34, 30);
+            this.btnBrowsDanhNhauPath.Text = "";
+            this.flowServices.Controls.Add(this.groupBoxKhungXuong);
+            this.groupBoxKhungXuong.BackColor = System.Drawing.Color.White;
+            this.groupBoxKhungXuong.Margin = new System.Windows.Forms.Padding(0);
+            this.groupBoxKhungXuong.Size = new System.Drawing.Size(940, 46);
+            this.groupBoxKhungXuong.Controls.Add(this.lblSvcPOSE);
+            this.groupBoxKhungXuong.Controls.Add(this.txtAPIPoseIP);
+            this.groupBoxKhungXuong.Controls.Add(this.numAPIPosePort);
+            this.groupBoxKhungXuong.Controls.Add(this.txtAPIPoseKey);
+            this.groupBoxKhungXuong.Controls.Add(this.btnPoseKey);
+            this.groupBoxKhungXuong.Controls.Add(this.txtPosePath);
+            this.groupBoxKhungXuong.Controls.Add(this.btnBrowsePosePath);
+            this.lblSvcPOSE.AutoEllipsis = true;
+            this.lblSvcPOSE.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Bold);
+            this.lblSvcPOSE.ForeColor = System.Drawing.Color.FromArgb(33, 43, 60);
+            this.lblSvcPOSE.Location = new System.Drawing.Point(8, 0);
+            this.lblSvcPOSE.Name = "lblSvcPOSE";
+            this.lblSvcPOSE.Size = new System.Drawing.Size(180, 46);
+            this.lblSvcPOSE.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.txtAPIPoseIP.Font = new System.Drawing.Font("Segoe UI", 9.5F);
+            this.txtAPIPoseIP.Location = new System.Drawing.Point(196, 8);
+            this.txtAPIPoseIP.Size = new System.Drawing.Size(140, 30);
+            this.txtAPIPoseKey.Font = new System.Drawing.Font("Segoe UI", 9.5F);
+            this.txtAPIPoseKey.Location = new System.Drawing.Point(430, 8);
+            this.txtAPIPoseKey.Size = new System.Drawing.Size(150, 30);
+            this.txtAPIPoseKey.ReadOnly = true;
+            this.txtPosePath.Font = new System.Drawing.Font("Segoe UI", 9.5F);
+            this.txtPosePath.Location = new System.Drawing.Point(626, 8);
+            this.txtPosePath.Size = new System.Drawing.Size(270, 30);
+            this.numAPIPosePort.Font = new System.Drawing.Font("Segoe UI", 9.5F);
+            this.numAPIPosePort.Location = new System.Drawing.Point(344, 10);
+            this.numAPIPosePort.Size = new System.Drawing.Size(78, 25);
+            this.btnPoseKey.ButtonStyle = STM_AnNinh.Controls.AppButtonStyle.Secondary;
+            this.btnPoseKey.Icon = FontAwesome.Sharp.IconChar.Key;
+            this.btnPoseKey.Location = new System.Drawing.Point(584, 8);
+            this.btnPoseKey.Size = new System.Drawing.Size(34, 30);
+            this.btnPoseKey.Text = "";
+            this.btnBrowsePosePath.ButtonStyle = STM_AnNinh.Controls.AppButtonStyle.Secondary;
+            this.btnBrowsePosePath.Icon = FontAwesome.Sharp.IconChar.FolderOpen;
+            this.btnBrowsePosePath.Location = new System.Drawing.Point(900, 8);
+            this.btnBrowsePosePath.Size = new System.Drawing.Size(34, 30);
+            this.btnBrowsePosePath.Text = "";
+            this.flowServices.Controls.Add(this.groupBoxBienSo);
+            this.groupBoxBienSo.BackColor = System.Drawing.Color.White;
+            this.groupBoxBienSo.Margin = new System.Windows.Forms.Padding(0);
+            this.groupBoxBienSo.Size = new System.Drawing.Size(940, 46);
+            this.groupBoxBienSo.Controls.Add(this.lblSvcPLATE);
+            this.groupBoxBienSo.Controls.Add(this.txtAPIBienSoIP);
+            this.groupBoxBienSo.Controls.Add(this.numAPIBienSoPort);
+            this.groupBoxBienSo.Controls.Add(this.txtAPIBienSoKey);
+            this.groupBoxBienSo.Controls.Add(this.btnBienSoKey);
+            this.groupBoxBienSo.Controls.Add(this.txtBienSoPath);
+            this.groupBoxBienSo.Controls.Add(this.btnBrowseBienSoPath);
+            this.lblSvcPLATE.AutoEllipsis = true;
+            this.lblSvcPLATE.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Bold);
+            this.lblSvcPLATE.ForeColor = System.Drawing.Color.FromArgb(33, 43, 60);
+            this.lblSvcPLATE.Location = new System.Drawing.Point(8, 0);
+            this.lblSvcPLATE.Name = "lblSvcPLATE";
+            this.lblSvcPLATE.Size = new System.Drawing.Size(180, 46);
+            this.lblSvcPLATE.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.txtAPIBienSoIP.Font = new System.Drawing.Font("Segoe UI", 9.5F);
+            this.txtAPIBienSoIP.Location = new System.Drawing.Point(196, 8);
+            this.txtAPIBienSoIP.Size = new System.Drawing.Size(140, 30);
+            this.txtAPIBienSoKey.Font = new System.Drawing.Font("Segoe UI", 9.5F);
+            this.txtAPIBienSoKey.Location = new System.Drawing.Point(430, 8);
+            this.txtAPIBienSoKey.Size = new System.Drawing.Size(150, 30);
+            this.txtAPIBienSoKey.ReadOnly = true;
+            this.txtBienSoPath.Font = new System.Drawing.Font("Segoe UI", 9.5F);
+            this.txtBienSoPath.Location = new System.Drawing.Point(626, 8);
+            this.txtBienSoPath.Size = new System.Drawing.Size(270, 30);
+            this.numAPIBienSoPort.Font = new System.Drawing.Font("Segoe UI", 9.5F);
+            this.numAPIBienSoPort.Location = new System.Drawing.Point(344, 10);
+            this.numAPIBienSoPort.Size = new System.Drawing.Size(78, 25);
+            this.btnBienSoKey.ButtonStyle = STM_AnNinh.Controls.AppButtonStyle.Secondary;
+            this.btnBienSoKey.Icon = FontAwesome.Sharp.IconChar.Key;
+            this.btnBienSoKey.Location = new System.Drawing.Point(584, 8);
+            this.btnBienSoKey.Size = new System.Drawing.Size(34, 30);
+            this.btnBienSoKey.Text = "";
+            this.btnBrowseBienSoPath.ButtonStyle = STM_AnNinh.Controls.AppButtonStyle.Secondary;
+            this.btnBrowseBienSoPath.Icon = FontAwesome.Sharp.IconChar.FolderOpen;
+            this.btnBrowseBienSoPath.Location = new System.Drawing.Point(900, 8);
+            this.btnBrowseBienSoPath.Size = new System.Drawing.Size(34, 30);
+            this.btnBrowseBienSoPath.Text = "";
             this.tabPage3.ResumeLayout(false);
             this.groupBox12.ResumeLayout(false);
             this.groupBox12.PerformLayout();
@@ -2542,17 +2798,33 @@
         private System.Windows.Forms.NumericUpDown numCongServiceKhauTrang;
         private System.Windows.Forms.Label label15;
         private System.Windows.Forms.TabPage tabPage3;
+        private System.Windows.Forms.Label lblMqSection;
+        private System.Windows.Forms.Label lblServiceSection;
+        private System.Windows.Forms.Label lblColService;
+        private System.Windows.Forms.Label lblColIP;
+        private System.Windows.Forms.Label lblColPort;
+        private System.Windows.Forms.Label lblColKey;
+        private System.Windows.Forms.Label lblColPath;
+        private System.Windows.Forms.Label lblSvcKM;
+        private System.Windows.Forms.Label lblSvcEMO;
+        private System.Windows.Forms.Label lblSvcHEAD;
+        private System.Windows.Forms.Label lblSvcWEAPON;
+        private System.Windows.Forms.Label lblSvcFIGHT;
+        private System.Windows.Forms.Label lblSvcPOSE;
+        private System.Windows.Forms.Label lblSvcPLATE;
+        private System.Windows.Forms.Panel panelSvcHeader;
+        private System.Windows.Forms.FlowLayoutPanel flowServices;
         private System.Windows.Forms.Label label50;
-        private System.Windows.Forms.TextBox txtIPServerMQ;
+        private STM_AnNinh.Controls.AppTextBox txtIPServerMQ;
         private System.Windows.Forms.CheckBox chkDaySuKienLenMQTT;
         private System.Windows.Forms.NumericUpDown numPortServerMQ;
         private System.Windows.Forms.Label label46;
-        private System.Windows.Forms.GroupBox groupBoxKM;
+        private System.Windows.Forms.Panel groupBoxKM;
         private System.Windows.Forms.NumericUpDown numAPIFacePort;
-        private System.Windows.Forms.TextBox txtAPIFaceKey;
-        private System.Windows.Forms.TextBox txtAPIFaceIP;
+        private STM_AnNinh.Controls.AppTextBox txtAPIFaceKey;
+        private STM_AnNinh.Controls.AppTextBox txtAPIFaceIP;
         private System.Windows.Forms.Label label38;
-        private System.Windows.Forms.Button btnFaceKey;
+        private STM_AnNinh.Controls.AppButton btnFaceKey;
         private System.Windows.Forms.Label label41;
         private System.Windows.Forms.Label label47;
         private System.Windows.Forms.Label label53;
@@ -2569,54 +2841,54 @@
         private System.Windows.Forms.NumericUpDown numValBienSo;
         private System.Windows.Forms.Label label62;
         private System.Windows.Forms.Button btnMacDinh;
-        private System.Windows.Forms.GroupBox groupBoxRauKinh;
+        private System.Windows.Forms.Panel groupBoxRauKinh;
         private System.Windows.Forms.NumericUpDown numAPIFaceEmotionPort;
-        private System.Windows.Forms.TextBox txtAPIFaceEmotionKey;
-        private System.Windows.Forms.TextBox txtAPIFaceEmotionIP;
+        private STM_AnNinh.Controls.AppTextBox txtAPIFaceEmotionKey;
+        private STM_AnNinh.Controls.AppTextBox txtAPIFaceEmotionIP;
         private System.Windows.Forms.Label label63;
-        private System.Windows.Forms.Button btnFaceEmotionKey;
+        private STM_AnNinh.Controls.AppButton btnFaceEmotionKey;
         private System.Windows.Forms.Label label64;
         private System.Windows.Forms.Label label65;
-        private System.Windows.Forms.GroupBox groupBoxKhoiChayVuKhi;
+        private System.Windows.Forms.Panel groupBoxKhoiChayVuKhi;
         private System.Windows.Forms.NumericUpDown numAPIVuKhiPort;
-        private System.Windows.Forms.TextBox txtAPIVuKhiKey;
-        private System.Windows.Forms.TextBox txtAPIVuKhiIP;
+        private STM_AnNinh.Controls.AppTextBox txtAPIVuKhiKey;
+        private STM_AnNinh.Controls.AppTextBox txtAPIVuKhiIP;
         private System.Windows.Forms.Label label66;
-        private System.Windows.Forms.Button btnVuKhiKey;
+        private STM_AnNinh.Controls.AppButton btnVuKhiKey;
         private System.Windows.Forms.Label label67;
         private System.Windows.Forms.Label label68;
-        private System.Windows.Forms.GroupBox groupBoxNguoi;
+        private System.Windows.Forms.Panel groupBoxNguoi;
         private System.Windows.Forms.NumericUpDown numAPIHeadPort;
-        private System.Windows.Forms.TextBox txtAPIHeadKey;
-        private System.Windows.Forms.TextBox txtAPIHeadIP;
+        private STM_AnNinh.Controls.AppTextBox txtAPIHeadKey;
+        private STM_AnNinh.Controls.AppTextBox txtAPIHeadIP;
         private System.Windows.Forms.Label label48;
-        private System.Windows.Forms.Button btnHeadKey;
+        private STM_AnNinh.Controls.AppButton btnHeadKey;
         private System.Windows.Forms.Label label49;
         private System.Windows.Forms.Label label51;
-        private System.Windows.Forms.GroupBox groupBoxDanhNhau;
+        private System.Windows.Forms.Panel groupBoxDanhNhau;
         private System.Windows.Forms.NumericUpDown numAPIDanhNhauPort;
-        private System.Windows.Forms.TextBox txtAPIDanhNhauKey;
-        private System.Windows.Forms.TextBox txtAPIDanhNhauIP;
+        private STM_AnNinh.Controls.AppTextBox txtAPIDanhNhauKey;
+        private STM_AnNinh.Controls.AppTextBox txtAPIDanhNhauIP;
         private System.Windows.Forms.Label label69;
-        private System.Windows.Forms.Button btnDanhNhauKey;
+        private STM_AnNinh.Controls.AppButton btnDanhNhauKey;
         private System.Windows.Forms.Label label70;
         private System.Windows.Forms.Label label71;
-        private System.Windows.Forms.GroupBox groupBoxKhungXuong;
+        private System.Windows.Forms.Panel groupBoxKhungXuong;
         private System.Windows.Forms.NumericUpDown numAPIPosePort;
-        private System.Windows.Forms.TextBox txtAPIPoseKey;
-        private System.Windows.Forms.TextBox txtAPIPoseIP;
+        private STM_AnNinh.Controls.AppTextBox txtAPIPoseKey;
+        private STM_AnNinh.Controls.AppTextBox txtAPIPoseIP;
         private System.Windows.Forms.Label label72;
-        private System.Windows.Forms.Button btnPoseKey;
+        private STM_AnNinh.Controls.AppButton btnPoseKey;
         private System.Windows.Forms.Label label73;
         private System.Windows.Forms.Label label74;
         private System.Windows.Forms.NumericUpDown numValDamDong;
         private System.Windows.Forms.Label label75;
-        private System.Windows.Forms.GroupBox groupBoxBienSo;
+        private System.Windows.Forms.Panel groupBoxBienSo;
         private System.Windows.Forms.NumericUpDown numAPIBienSoPort;
-        private System.Windows.Forms.TextBox txtAPIBienSoKey;
-        private System.Windows.Forms.TextBox txtAPIBienSoIP;
+        private STM_AnNinh.Controls.AppTextBox txtAPIBienSoKey;
+        private STM_AnNinh.Controls.AppTextBox txtAPIBienSoIP;
         private System.Windows.Forms.Label label56;
-        private System.Windows.Forms.Button btnBienSoKey;
+        private STM_AnNinh.Controls.AppButton btnBienSoKey;
         private System.Windows.Forms.Label label76;
         private System.Windows.Forms.Label label77;
         private System.Windows.Forms.GroupBox groupBox10;
@@ -2628,30 +2900,30 @@
         private System.Windows.Forms.NumericUpDown numSoCotLuoi;
         private System.Windows.Forms.Label lblSoOLuoi;
         private System.Windows.Forms.GroupBox groupBox13;
-        private System.Windows.Forms.GroupBox groupBox12;
+        private System.Windows.Forms.Panel groupBox12;
         private System.Windows.Forms.Label label6;
         private System.Windows.Forms.Label labelFreeSpace;
         private System.Windows.Forms.Label labelImageFolder;
-        private System.Windows.Forms.TextBox txtFacePath;
-        private System.Windows.Forms.Button btnBrowseFacePath;
+        private STM_AnNinh.Controls.AppTextBox txtFacePath;
+        private STM_AnNinh.Controls.AppButton btnBrowseFacePath;
         private System.Windows.Forms.Label label7;
-        private System.Windows.Forms.TextBox txtBienSoPath;
-        private System.Windows.Forms.Button btnBrowseBienSoPath;
+        private STM_AnNinh.Controls.AppTextBox txtBienSoPath;
+        private STM_AnNinh.Controls.AppButton btnBrowseBienSoPath;
         private System.Windows.Forms.Label label21;
-        private System.Windows.Forms.TextBox txtPosePath;
-        private System.Windows.Forms.Button btnBrowsePosePath;
+        private STM_AnNinh.Controls.AppTextBox txtPosePath;
+        private STM_AnNinh.Controls.AppButton btnBrowsePosePath;
         private System.Windows.Forms.Label label16;
-        private System.Windows.Forms.TextBox txtDanhNhauPath;
-        private System.Windows.Forms.Button btnBrowsDanhNhauPath;
+        private STM_AnNinh.Controls.AppTextBox txtDanhNhauPath;
+        private STM_AnNinh.Controls.AppButton btnBrowsDanhNhauPath;
         private System.Windows.Forms.Label label12;
-        private System.Windows.Forms.TextBox txtVuKhiPath;
-        private System.Windows.Forms.Button btnBrowseVuKhiPath;
+        private STM_AnNinh.Controls.AppTextBox txtVuKhiPath;
+        private STM_AnNinh.Controls.AppButton btnBrowseVuKhiPath;
         private System.Windows.Forms.Label label23;
-        private System.Windows.Forms.TextBox txtHeadPath;
-        private System.Windows.Forms.Button btnBrowseHeadPath;
+        private STM_AnNinh.Controls.AppTextBox txtHeadPath;
+        private STM_AnNinh.Controls.AppButton btnBrowseHeadPath;
         private System.Windows.Forms.Label label22;
-        private System.Windows.Forms.TextBox txtFaceEmotionPath;
-        private System.Windows.Forms.Button btnBrowseEmotionPath;
+        private STM_AnNinh.Controls.AppTextBox txtFaceEmotionPath;
+        private STM_AnNinh.Controls.AppButton btnBrowseEmotionPath;
         private System.Windows.Forms.Label label9;
         private System.Windows.Forms.Label label24;
         private System.Windows.Forms.GroupBox groupBox14;

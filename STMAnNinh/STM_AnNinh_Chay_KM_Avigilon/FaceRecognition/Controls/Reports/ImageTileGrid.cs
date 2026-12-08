@@ -26,6 +26,25 @@ namespace STM_AnNinh.Controls.Reports
             DoubleBuffered = true;
         }
 
+        /// <summary>Căn giữa các ô theo chiều ngang: phần dư không đủ cho thêm một cột được chia đều hai bên thay vì dồn hết sang phải.</summary>
+        protected override void OnClientSizeChanged(EventArgs e)
+        {
+            base.OnClientSizeChanged(e);
+            CenterTiles();
+        }
+
+        void CenterTiles()
+        {
+            if (tiles.Count == 0) return;
+            const int baseGap = 6;
+            int cell = tiles[0].Width + tiles[0].Margin.Horizontal;
+            int avail = ClientSize.Width - baseGap * 2;
+            int cols = Math.Max(1, avail / cell);
+            int left = baseGap + Math.Max(0, (avail - cols * cell) / 2);
+            if (Padding.Left != left || Padding.Right != baseGap)
+                Padding = new Padding(left, Padding.Top, baseGap, Padding.Bottom);
+        }
+
         public EventItem Selected { get { return selected == null ? null : selected.Item; } }
 
         public void SetItems(IList<EventItem> items)
@@ -48,6 +67,7 @@ namespace STM_AnNinh.Controls.Reports
                 Controls.Add(t);
             }
             ResumeLayout();
+            CenterTiles();
             AutoScrollPosition = new Point(0, 0);
             SelectionChanged?.Invoke(this, EventArgs.Empty);
             LoadThumbnails(my);

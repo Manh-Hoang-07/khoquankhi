@@ -50,7 +50,6 @@ namespace STM_AnNinh.Forms.Reports
             this.btnExcel = new System.Windows.Forms.Button();
             this.btnPdf = new System.Windows.Forms.Button();
             this.btnCsv = new System.Windows.Forms.Button();
-            this.lblTitle = new System.Windows.Forms.Label();
             ((System.ComponentModel.ISupportInitialize)(this.split)).BeginInit();
             this.split.Panel1.SuspendLayout();
             this.split.Panel2.SuspendLayout();
@@ -443,18 +442,7 @@ namespace STM_AnNinh.Forms.Reports
             this.btnCsv.UseVisualStyleBackColor = true;
             this.btnCsv.Click += new System.EventHandler(this.btnCsv_Click);
             // 
-            // lblTitle
             // 
-            this.lblTitle.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(79)))), ((int)(((byte)(159)))));
-            this.lblTitle.Dock = System.Windows.Forms.DockStyle.Top;
-            this.lblTitle.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Bold);
-            this.lblTitle.ForeColor = System.Drawing.Color.White;
-            this.lblTitle.Location = new System.Drawing.Point(0, 0);
-            this.lblTitle.Name = "lblTitle";
-            this.lblTitle.Size = new System.Drawing.Size(1000, 36);
-            this.lblTitle.TabIndex = 3;
-            this.lblTitle.Text = "BÁO CÁO THỐNG KÊ";
-            this.lblTitle.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             // 
             // StatisticsReportForm
             // 
@@ -464,7 +452,6 @@ namespace STM_AnNinh.Forms.Reports
             this.Controls.Add(this.split);
             this.Controls.Add(this.lblStatus);
             this.Controls.Add(this.pnlTop);
-            this.Controls.Add(this.lblTitle);
             this.Font = new System.Drawing.Font("Segoe UI", 9F);
             this.KeyPreview = true;
             this.MinimumSize = new System.Drawing.Size(1000, 640);
@@ -528,6 +515,5 @@ namespace STM_AnNinh.Forms.Reports
         private System.Windows.Forms.Button btnExcel;
         private System.Windows.Forms.Button btnPdf;
         private System.Windows.Forms.Button btnCsv;
-        private System.Windows.Forms.Label lblTitle;
     }
 }

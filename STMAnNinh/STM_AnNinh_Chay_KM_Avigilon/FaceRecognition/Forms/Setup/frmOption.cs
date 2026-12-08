@@ -25,6 +25,36 @@ namespace STM_AnNinh.Forms.Setup
         {
             InitializeComponent();
 
+            bool en = StaticPool.language == "en-US";
+            lblMqSection.Text = en ? "Event server (MQ)" : "Máy chủ sự kiện (MQ)";
+            lblServiceSection.Text = en ? "AI services" : "Service AI";
+            lblColService.Text = "Service";
+            lblColIP.Text = en ? "Server IP" : "IP máy chủ";
+            lblColPort.Text = en ? "Port" : "Cổng";
+            lblColKey.Text = en ? "Activation key" : "Khóa kích hoạt";
+            lblColPath.Text = en ? "Program path" : "Đường dẫn chương trình";
+            label50.Text = en ? "Server IP" : "IP máy chủ";
+            label46.Text = en ? "Port" : "Cổng";
+            lblSvcKM.Text = en ? "Face recognition (local)" : "Nhận dạng khuôn mặt (máy local)";
+            lblSvcEMO.Text = en ? "Beard & glasses" : "Nhận dạng râu, kính";
+            lblSvcHEAD.Text = en ? "Person, head" : "Người, đầu người";
+            lblSvcWEAPON.Text = en ? "Weapon, smoke, fire" : "Vũ khí, khói, cháy";
+            lblSvcFIGHT.Text = en ? "Fighting" : "Đánh nhau";
+            lblSvcPOSE.Text = en ? "Skeleton (pose)" : "Khung xương";
+            lblSvcPLATE.Text = en ? "License plate" : "Biển số";
+            var tip = new ToolTip();
+            foreach (var b in new[] { btnFaceKey, btnFaceEmotionKey, btnHeadKey, btnVuKhiKey, btnDanhNhauKey, btnPoseKey, btnBienSoKey })
+                tip.SetToolTip(b, en ? "Get key from the service" : "Lấy khóa từ service");
+            foreach (var b in new[] { btnBrowseFacePath, btnBrowseEmotionPath, btnBrowseHeadPath, btnBrowseVuKhiPath, btnBrowsDanhNhauPath, btnBrowsePosePath, btnBrowseBienSoPath })
+                tip.SetToolTip(b, en ? "Browse..." : "Chọn đường dẫn...");
+            foreach (var row in new Control[] { groupBoxKM, groupBoxRauKinh, groupBoxNguoi, groupBoxKhoiChayVuKhi, groupBoxDanhNhau, groupBoxKhungXuong, groupBoxBienSo, groupBox12 })
+                row.Paint += (s2, e2) =>
+                {
+                    var c = (Control)s2;
+                    using (var p = new Pen(Color.FromArgb(232, 236, 242)))
+                        e2.Graphics.DrawLine(p, 0, c.Height - 1, c.Width, c.Height - 1);
+                };
+
             if (StaticPool.isCoKhuonMat)
             {
                 groupBoxKM.Visible = true;

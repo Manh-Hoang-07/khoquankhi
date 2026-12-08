@@ -102,7 +102,7 @@ namespace STM_AnNinh.Forms.Vehicles
             this.panelToolbar.Dock = System.Windows.Forms.DockStyle.Top;
             this.panelToolbar.Location = new System.Drawing.Point(0, 0);
             this.panelToolbar.Name = "panelToolbar";
-            this.panelToolbar.Size = new System.Drawing.Size(1280, 58);
+            this.panelToolbar.Size = new System.Drawing.Size(1280, 56);
             this.panelToolbar.TabIndex = 0;
             // 
             // txtBienSo
@@ -144,7 +144,7 @@ namespace STM_AnNinh.Forms.Vehicles
             this.panelTacVu.Dock = System.Windows.Forms.DockStyle.Right;
             this.panelTacVu.Location = new System.Drawing.Point(824, 0);
             this.panelTacVu.Name = "panelTacVu";
-            this.panelTacVu.Size = new System.Drawing.Size(456, 58);
+            this.panelTacVu.Size = new System.Drawing.Size(456, 56);
             this.panelTacVu.TabIndex = 3;
             // 
             // btnImportFromExcels
@@ -213,7 +213,7 @@ namespace STM_AnNinh.Forms.Vehicles
             this.panelBody.Controls.Add(this.picLoading);
             this.panelBody.Controls.Add(this.dataGridView1);
             this.panelBody.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.panelBody.Location = new System.Drawing.Point(0, 58);
+            this.panelBody.Location = new System.Drawing.Point(0, 56);
             this.panelBody.Name = "panelBody";
             this.panelBody.Padding = new System.Windows.Forms.Padding(16, 0, 16, 0);
             this.panelBody.Size = new System.Drawing.Size(1280, 606);
@@ -232,12 +232,12 @@ namespace STM_AnNinh.Forms.Vehicles
             headerStyle.SelectionBackColor = System.Drawing.Color.FromArgb(0, 79, 159);
             headerStyle.SelectionForeColor = System.Drawing.Color.White;
             this.dataGridView1.ColumnHeadersDefaultCellStyle = headerStyle;
-            altRowStyle.BackColor = System.Drawing.Color.FromArgb(247, 249, 252);
+            altRowStyle.BackColor = System.Drawing.Color.FromArgb(236, 242, 250);
             this.dataGridView1.AlternatingRowsDefaultCellStyle = altRowStyle;
             cellStyle.ForeColor = System.Drawing.Color.FromArgb(33, 43, 60);
-            cellStyle.Padding = new System.Windows.Forms.Padding(4, 6, 4, 6);
-            cellStyle.SelectionBackColor = System.Drawing.Color.FromArgb(219, 234, 254);
-            cellStyle.SelectionForeColor = System.Drawing.Color.FromArgb(33, 43, 60);
+            cellStyle.Padding = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            cellStyle.SelectionBackColor = System.Drawing.Color.FromArgb(51, 153, 255);
+            cellStyle.SelectionForeColor = System.Drawing.Color.White;
             this.dataGridView1.DefaultCellStyle = cellStyle;
             this.dataGridView1.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.None;
             this.dataGridView1.BackgroundColor = System.Drawing.Color.White;
@@ -247,7 +247,7 @@ namespace STM_AnNinh.Forms.Vehicles
             this.dataGridView1.ColumnHeadersHeight = 36;
             this.dataGridView1.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.DisableResizing;
             this.dataGridView1.EnableHeadersVisualStyles = false;
-            this.dataGridView1.GridColor = System.Drawing.Color.FromArgb(232, 236, 242);
+            this.dataGridView1.GridColor = System.Drawing.Color.FromArgb(225, 225, 225);
             this.dataGridView1.MultiSelect = false;
             this.dataGridView1.ReadOnly = true;
             this.dataGridView1.RowHeadersVisible = false;
@@ -772,7 +772,7 @@ namespace STM_AnNinh.Forms.Vehicles
             // frmDanhSachXeCB
             // 
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.None;
-            this.BackColor = System.Drawing.Color.FromArgb(244, 246, 250);
+            this.BackColor = System.Drawing.Color.White;
             this.CancelButton = this.btnClose;
             this.ClientSize = new System.Drawing.Size(1280, 720);
             this.Controls.Add(this.panelBody);

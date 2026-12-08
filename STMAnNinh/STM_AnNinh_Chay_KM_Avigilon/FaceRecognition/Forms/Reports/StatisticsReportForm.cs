@@ -59,7 +59,7 @@ namespace STM_AnNinh.Forms.Reports
         void ApplyLanguage()
         {
             if (!ReportText.En) return;
-            Text = lblTitle.Text = "STATISTICS REPORT";
+            Text = "STATISTICS REPORT";
             lblSource.Text = "Event type:";
             lblMode.Text = "Statistics:";
             lblGrouping.Text = "Group by:";

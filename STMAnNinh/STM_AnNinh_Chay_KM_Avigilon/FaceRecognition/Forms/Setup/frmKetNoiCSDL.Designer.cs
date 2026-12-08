@@ -33,7 +33,7 @@ namespace STM_AnNinh.Forms.Setup
             this.tabKetNoi = new System.Windows.Forms.TabPage();
             this.grpMay = new System.Windows.Forms.GroupBox();
             this.lblMayGoiY = new System.Windows.Forms.Label();
-            this.btnThemMay = new System.Windows.Forms.Button();
+            this.btnThemMay = new STM_AnNinh.Controls.AppButton();
             this.txtTenMayMoi = new System.Windows.Forms.TextBox();
             this.lblTenMayMoi = new System.Windows.Forms.Label();
             this.cboMay = new System.Windows.Forms.ComboBox();
@@ -46,8 +46,8 @@ namespace STM_AnNinh.Forms.Setup
             this.lblPhienBan = new System.Windows.Forms.Label();
             this.grpKetNoi = new System.Windows.Forms.GroupBox();
             this.lblTrangThai = new System.Windows.Forms.Label();
-            this.btnTaoNangCap = new System.Windows.Forms.Button();
-            this.btnKiemTra = new System.Windows.Forms.Button();
+            this.btnTaoNangCap = new STM_AnNinh.Controls.AppButton();
+            this.btnKiemTra = new STM_AnNinh.Controls.AppButton();
             this.chkHienMatKhau = new System.Windows.Forms.CheckBox();
             this.txtPassword = new System.Windows.Forms.TextBox();
             this.lblPassword = new System.Windows.Forms.Label();
@@ -82,8 +82,8 @@ namespace STM_AnNinh.Forms.Setup
             this.lblThuMucAnh = new System.Windows.Forms.Label();
             this.txtIPMayChu = new System.Windows.Forms.TextBox();
             this.lblIPMayChu = new System.Windows.Forms.Label();
-            this.btnLuu = new System.Windows.Forms.Button();
-            this.btnHuy = new System.Windows.Forms.Button();
+            this.btnLuu = new STM_AnNinh.Controls.AppButton();
+            this.btnHuy = new STM_AnNinh.Controls.AppButton();
             this.lblDuongDan = new System.Windows.Forms.Label();
             this.progressBar = new System.Windows.Forms.ProgressBar();
             this.toolTip = new System.Windows.Forms.ToolTip(this.components);
@@ -125,7 +125,7 @@ namespace STM_AnNinh.Forms.Setup
             this.tabKetNoi.Size = new System.Drawing.Size(632, 518);
             this.tabKetNoi.TabIndex = 0;
             this.tabKetNoi.Text = "Kết nối CSDL";
-            this.tabKetNoi.UseVisualStyleBackColor = true;
+            this.tabKetNoi.BackColor = System.Drawing.Color.White;
             //
             // grpMay
             //
@@ -157,11 +157,12 @@ namespace STM_AnNinh.Forms.Setup
             // btnThemMay
             //
             this.btnThemMay.Location = new System.Drawing.Point(476, 55);
+            this.btnThemMay.ButtonStyle = STM_AnNinh.Controls.AppButtonStyle.Secondary;
+            this.btnThemMay.Icon = FontAwesome.Sharp.IconChar.Plus;
             this.btnThemMay.Name = "btnThemMay";
             this.btnThemMay.Size = new System.Drawing.Size(120, 27);
             this.btnThemMay.TabIndex = 4;
             this.btnThemMay.Text = "Thêm máy";
-            this.btnThemMay.UseVisualStyleBackColor = true;
             this.btnThemMay.Click += new System.EventHandler(this.btnThemMay_Click);
             //
             // txtTenMayMoi
@@ -303,22 +304,24 @@ namespace STM_AnNinh.Forms.Setup
             // btnTaoNangCap
             //
             this.btnTaoNangCap.Location = new System.Drawing.Point(306, 153);
+            this.btnTaoNangCap.ButtonStyle = STM_AnNinh.Controls.AppButtonStyle.Secondary;
+            this.btnTaoNangCap.Icon = FontAwesome.Sharp.IconChar.Database;
             this.btnTaoNangCap.Name = "btnTaoNangCap";
             this.btnTaoNangCap.Size = new System.Drawing.Size(180, 32);
             this.btnTaoNangCap.TabIndex = 16;
             this.btnTaoNangCap.Text = "Tạo / nâng cấp CSDL";
             this.toolTip.SetToolTip(this.btnTaoNangCap, "Chưa có CSDL thì tạo mới đầy đủ bảng và dữ liệu mặc định; đã có thì nâng cấp cấu trúc lên phiên bản mới nhất.");
-            this.btnTaoNangCap.UseVisualStyleBackColor = true;
             this.btnTaoNangCap.Click += new System.EventHandler(this.btnTaoNangCap_Click);
             //
             // btnKiemTra
             //
             this.btnKiemTra.Location = new System.Drawing.Point(140, 153);
+            this.btnKiemTra.ButtonStyle = STM_AnNinh.Controls.AppButtonStyle.Secondary;
+            this.btnKiemTra.Icon = FontAwesome.Sharp.IconChar.PlugCircleCheck;
             this.btnKiemTra.Name = "btnKiemTra";
             this.btnKiemTra.Size = new System.Drawing.Size(160, 32);
             this.btnKiemTra.TabIndex = 15;
             this.btnKiemTra.Text = "Kiểm tra kết nối";
-            this.btnKiemTra.UseVisualStyleBackColor = true;
             this.btnKiemTra.Click += new System.EventHandler(this.btnKiemTra_Click);
             //
             // chkHienMatKhau
@@ -504,7 +507,7 @@ namespace STM_AnNinh.Forms.Setup
             this.tabKhac.Size = new System.Drawing.Size(632, 518);
             this.tabKhac.TabIndex = 1;
             this.tabKhac.Text = "Lưu trữ ảnh && ElasticSearch";
-            this.tabKhac.UseVisualStyleBackColor = true;
+            this.tabKhac.BackColor = System.Drawing.Color.White;
             //
             // grpES
             //
@@ -695,11 +698,12 @@ namespace STM_AnNinh.Forms.Setup
             //
             this.btnLuu.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Right)));
             this.btnLuu.Location = new System.Drawing.Point(452, 570);
+            this.btnLuu.ButtonStyle = STM_AnNinh.Controls.AppButtonStyle.Primary;
+            this.btnLuu.Icon = FontAwesome.Sharp.IconChar.FloppyDisk;
             this.btnLuu.Name = "btnLuu";
             this.btnLuu.Size = new System.Drawing.Size(96, 32);
             this.btnLuu.TabIndex = 1;
             this.btnLuu.Text = "Lưu";
-            this.btnLuu.UseVisualStyleBackColor = true;
             this.btnLuu.Click += new System.EventHandler(this.btnLuu_Click);
             //
             // btnHuy
@@ -707,11 +711,12 @@ namespace STM_AnNinh.Forms.Setup
             this.btnHuy.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Right)));
             this.btnHuy.DialogResult = System.Windows.Forms.DialogResult.Cancel;
             this.btnHuy.Location = new System.Drawing.Point(556, 570);
+            this.btnHuy.ButtonStyle = STM_AnNinh.Controls.AppButtonStyle.Secondary;
+            this.btnHuy.Icon = FontAwesome.Sharp.IconChar.Xmark;
             this.btnHuy.Name = "btnHuy";
             this.btnHuy.Size = new System.Drawing.Size(96, 32);
             this.btnHuy.TabIndex = 2;
             this.btnHuy.Text = "Hủy";
-            this.btnHuy.UseVisualStyleBackColor = true;
             //
             // lblDuongDan
             //
@@ -742,6 +747,7 @@ namespace STM_AnNinh.Forms.Setup
             this.AcceptButton = this.btnLuu;
             this.AutoScaleDimensions = new System.Drawing.SizeF(7F, 15F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
+            this.BackColor = System.Drawing.Color.White;
             this.CancelButton = this.btnHuy;
             this.ClientSize = new System.Drawing.Size(664, 614);
             this.Controls.Add(this.progressBar);
@@ -799,8 +805,8 @@ namespace STM_AnNinh.Forms.Setup
         private System.Windows.Forms.Label lblPassword;
         private System.Windows.Forms.TextBox txtPassword;
         private System.Windows.Forms.CheckBox chkHienMatKhau;
-        private System.Windows.Forms.Button btnKiemTra;
-        private System.Windows.Forms.Button btnTaoNangCap;
+        private STM_AnNinh.Controls.AppButton btnKiemTra;
+        private STM_AnNinh.Controls.AppButton btnTaoNangCap;
         private System.Windows.Forms.Label lblTrangThai;
         private System.Windows.Forms.GroupBox grpSchema;
         private System.Windows.Forms.Label lblPhienBan;
@@ -813,7 +819,7 @@ namespace STM_AnNinh.Forms.Setup
         private System.Windows.Forms.ComboBox cboMay;
         private System.Windows.Forms.Label lblTenMayMoi;
         private System.Windows.Forms.TextBox txtTenMayMoi;
-        private System.Windows.Forms.Button btnThemMay;
+        private STM_AnNinh.Controls.AppButton btnThemMay;
         private System.Windows.Forms.Label lblMayGoiY;
         private System.Windows.Forms.TabPage tabKhac;
         private System.Windows.Forms.GroupBox grpLuuTru;
@@ -834,8 +840,8 @@ namespace STM_AnNinh.Forms.Setup
         private System.Windows.Forms.TextBox txtPassES;
         private System.Windows.Forms.Label lblKeyES;
         private System.Windows.Forms.TextBox txtKeyES;
-        private System.Windows.Forms.Button btnLuu;
-        private System.Windows.Forms.Button btnHuy;
+        private STM_AnNinh.Controls.AppButton btnLuu;
+        private STM_AnNinh.Controls.AppButton btnHuy;
         private System.Windows.Forms.Label lblDuongDan;
         private System.Windows.Forms.ProgressBar progressBar;
         private System.Windows.Forms.ToolTip toolTip;

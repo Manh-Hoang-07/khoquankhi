@@ -81,6 +81,7 @@ namespace STM_AnNinh.Controls
         public panelAnNinh()
         {
             InitializeComponent();
+            ClickableCursor.Attach(this, () => pictureBoxFaceImage.Image != null);
         }
         private void panelAnNinh_Load(object sender, EventArgs e)
         {

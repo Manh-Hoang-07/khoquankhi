@@ -643,7 +643,7 @@
     <value>17</value>
   </data>
   <data name="icbDL_DSBienSoCB.Text" xml:space="preserve">
-    <value>   DS b/số cảnh báo</value>
+    <value>   Biển số cảnh báo</value>
   </data>
   <data name="icbDL_DSBienSoCB.TextAlign" type="System.Drawing.ContentAlignment, System.Drawing">
     <value>MiddleLeft</value>
@@ -694,7 +694,7 @@
     <value>16</value>
   </data>
   <data name="icbDL_DSKhuonMatCB.Text" xml:space="preserve">
-    <value>   DS k/mặt cảnh báo</value>
+    <value>   Khuôn mặt cảnh báo</value>
   </data>
   <data name="icbDL_DSKhuonMatCB.TextAlign" type="System.Drawing.ContentAlignment, System.Drawing">
     <value>MiddleLeft</value>
@@ -742,7 +742,7 @@
     <value>15</value>
   </data>
   <data name="icbDL_DSDiemGS.Text" xml:space="preserve">
-    <value>   DS điểm giám sát</value>
+    <value>   Điểm giám sát</value>
   </data>
   <data name="icbDL_DSDiemGS.TextAlign" type="System.Drawing.ContentAlignment, System.Drawing">
     <value>MiddleLeft</value>
@@ -2155,7 +2155,7 @@
     <value>135</value>
   </data>
   <data name="labelKhuonMat.Text" xml:space="preserve">
-    <value>CHƯA XÁC ĐỊNH</value>
+    <value>KHUÔN MẶT</value>
   </data>
   <data name="labelKhuonMat.TextAlign" type="System.Drawing.ContentAlignment, System.Drawing">
     <value>MiddleCenter</value>

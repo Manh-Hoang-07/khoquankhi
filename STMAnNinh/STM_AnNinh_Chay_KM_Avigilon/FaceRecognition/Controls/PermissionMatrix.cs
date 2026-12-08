@@ -43,7 +43,7 @@ namespace STM_AnNinh.Controls
             ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.DisableResizing;
             ColumnHeadersHeight = 34;
             ColumnHeadersDefaultCellStyle.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold);
-            GridColor = Color.FromArgb(232, 236, 242);
+            GridColor = Color.FromArgb(225, 225, 225);
             RowTemplate.Height = 30;
             AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
             EnableHeadersVisualStyles = false;
@@ -51,8 +51,8 @@ namespace STM_AnNinh.Controls
             ColumnHeadersDefaultCellStyle.ForeColor = Color.White;
             ColumnHeadersDefaultCellStyle.SelectionBackColor = Color.FromArgb(0, 79, 159);
             ColumnHeadersDefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleCenter;
-            DefaultCellStyle.SelectionBackColor = Color.FromArgb(220, 235, 252);
-            DefaultCellStyle.SelectionForeColor = Color.Black;
+            DefaultCellStyle.SelectionBackColor = Color.FromArgb(51, 153, 255);
+            DefaultCellStyle.SelectionForeColor = Color.White;
 
             scroll = new SlimScrollBar { Visible = false };
             scroll.ValueChanged += (s, e) => { if (!syncing && scroll.Value < RowCount) FirstDisplayedScrollingRowIndex = scroll.Value; };

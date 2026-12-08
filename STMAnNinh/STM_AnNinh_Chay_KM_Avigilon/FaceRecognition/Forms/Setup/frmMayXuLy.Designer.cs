@@ -28,6 +28,18 @@ namespace STM_AnNinh.Forms.Setup
         /// </summary>
         private void InitializeComponent()
         {
+            System.Windows.Forms.DataGridViewCellStyle styleHeader = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle styleAlt = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle styleCell = new System.Windows.Forms.DataGridViewCellStyle();
+            styleHeader.BackColor = System.Drawing.Color.FromArgb(0, 79, 159);
+            styleHeader.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Bold);
+            styleHeader.ForeColor = System.Drawing.Color.White;
+            styleHeader.SelectionBackColor = System.Drawing.Color.FromArgb(0, 79, 159);
+            styleHeader.SelectionForeColor = System.Drawing.Color.White;
+            styleAlt.BackColor = System.Drawing.Color.FromArgb(236, 242, 250);
+            styleCell.ForeColor = System.Drawing.Color.FromArgb(33, 43, 60);
+            styleCell.SelectionBackColor = System.Drawing.Color.FromArgb(51, 153, 255);
+            styleCell.SelectionForeColor = System.Drawing.Color.White;
             this.components = new System.ComponentModel.Container();
             System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle1 = new System.Windows.Forms.DataGridViewCellStyle();
             System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle2 = new System.Windows.Forms.DataGridViewCellStyle();
@@ -47,9 +59,9 @@ namespace STM_AnNinh.Forms.Setup
             this.colMayNhipTim = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.colMayGhiChu = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.pnlChiTiet = new System.Windows.Forms.Panel();
-            this.btnXoa = new System.Windows.Forms.Button();
-            this.btnLuu = new System.Windows.Forms.Button();
-            this.btnThem = new System.Windows.Forms.Button();
+            this.btnXoa = new STM_AnNinh.Controls.AppButton();
+            this.btnLuu = new STM_AnNinh.Controls.AppButton();
+            this.btnThem = new STM_AnNinh.Controls.AppButton();
             this.chkHoatDong = new System.Windows.Forms.CheckBox();
             this.txtGhiChu = new System.Windows.Forms.TextBox();
             this.lblGhiChu = new System.Windows.Forms.Label();
@@ -70,14 +82,14 @@ namespace STM_AnNinh.Forms.Setup
             this.colCamNguon = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.pnlChuyen = new System.Windows.Forms.Panel();
             this.lblChuyenGhiChu = new System.Windows.Forms.Label();
-            this.btnChuyen = new System.Windows.Forms.Button();
+            this.btnChuyen = new STM_AnNinh.Controls.AppButton();
             this.cboMayDich = new System.Windows.Forms.ComboBox();
             this.lblChuyen = new System.Windows.Forms.Label();
             this.pnlDuoi = new System.Windows.Forms.Panel();
             this.progressBar = new System.Windows.Forms.ProgressBar();
             this.lblTrangThai = new System.Windows.Forms.Label();
-            this.btnLamMoi = new System.Windows.Forms.Button();
-            this.btnDong = new System.Windows.Forms.Button();
+            this.btnLamMoi = new STM_AnNinh.Controls.AppButton();
+            this.btnDong = new STM_AnNinh.Controls.AppButton();
             this.toolTip = new System.Windows.Forms.ToolTip(this.components);
             ((System.ComponentModel.ISupportInitialize)(this.splitMain)).BeginInit();
             this.splitMain.Panel1.SuspendLayout();
@@ -132,8 +144,18 @@ namespace STM_AnNinh.Forms.Setup
             this.dgvMay.AllowUserToAddRows = false;
             this.dgvMay.AllowUserToDeleteRows = false;
             this.dgvMay.AllowUserToResizeRows = false;
-            this.dgvMay.BackgroundColor = System.Drawing.SystemColors.Window;
-            this.dgvMay.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            this.dgvMay.BackgroundColor = System.Drawing.Color.White;
+            this.dgvMay.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.dgvMay.CellBorderStyle = System.Windows.Forms.DataGridViewCellBorderStyle.SingleHorizontal;
+            this.dgvMay.ColumnHeadersBorderStyle = System.Windows.Forms.DataGridViewHeaderBorderStyle.None;
+            this.dgvMay.ColumnHeadersDefaultCellStyle = styleHeader;
+            this.dgvMay.AlternatingRowsDefaultCellStyle = styleAlt;
+            this.dgvMay.DefaultCellStyle = styleCell;
+            this.dgvMay.EnableHeadersVisualStyles = false;
+            this.dgvMay.GridColor = System.Drawing.Color.FromArgb(225, 225, 225);
+            this.dgvMay.RowTemplate.Height = 30;
+            this.dgvMay.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.DisableResizing;
+            this.dgvMay.ColumnHeadersHeight = 34;
             this.dgvMay.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] {
             this.colMayId,
             this.colMayTen,
@@ -269,33 +291,35 @@ namespace STM_AnNinh.Forms.Setup
             //
             // btnXoa
             //
-            this.btnXoa.ForeColor = System.Drawing.Color.Firebrick;
             this.btnXoa.Location = new System.Drawing.Point(218, 196);
+            this.btnXoa.ButtonStyle = STM_AnNinh.Controls.AppButtonStyle.Danger;
+            this.btnXoa.Icon = FontAwesome.Sharp.IconChar.TrashCan;
             this.btnXoa.Name = "btnXoa";
             this.btnXoa.Size = new System.Drawing.Size(92, 30);
             this.btnXoa.TabIndex = 10;
             this.btnXoa.Text = "Xóa máy";
-            this.btnXoa.UseVisualStyleBackColor = true;
             this.btnXoa.Click += new System.EventHandler(this.btnXoa_Click);
             //
             // btnLuu
             //
             this.btnLuu.Location = new System.Drawing.Point(120, 196);
+            this.btnLuu.ButtonStyle = STM_AnNinh.Controls.AppButtonStyle.Primary;
+            this.btnLuu.Icon = FontAwesome.Sharp.IconChar.FloppyDisk;
             this.btnLuu.Name = "btnLuu";
             this.btnLuu.Size = new System.Drawing.Size(92, 30);
             this.btnLuu.TabIndex = 9;
             this.btnLuu.Text = "Lưu";
-            this.btnLuu.UseVisualStyleBackColor = true;
             this.btnLuu.Click += new System.EventHandler(this.btnLuu_Click);
             //
             // btnThem
             //
             this.btnThem.Location = new System.Drawing.Point(16, 196);
+            this.btnThem.ButtonStyle = STM_AnNinh.Controls.AppButtonStyle.Secondary;
+            this.btnThem.Icon = FontAwesome.Sharp.IconChar.Plus;
             this.btnThem.Name = "btnThem";
             this.btnThem.Size = new System.Drawing.Size(98, 30);
             this.btnThem.TabIndex = 8;
             this.btnThem.Text = "Thêm máy";
-            this.btnThem.UseVisualStyleBackColor = true;
             this.btnThem.Click += new System.EventHandler(this.btnThem_Click);
             //
             // chkHoatDong
@@ -413,8 +437,18 @@ namespace STM_AnNinh.Forms.Setup
             this.dgvCamera.AllowUserToAddRows = false;
             this.dgvCamera.AllowUserToDeleteRows = false;
             this.dgvCamera.AllowUserToResizeRows = false;
-            this.dgvCamera.BackgroundColor = System.Drawing.SystemColors.Window;
-            this.dgvCamera.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            this.dgvCamera.BackgroundColor = System.Drawing.Color.White;
+            this.dgvCamera.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.dgvCamera.CellBorderStyle = System.Windows.Forms.DataGridViewCellBorderStyle.SingleHorizontal;
+            this.dgvCamera.ColumnHeadersBorderStyle = System.Windows.Forms.DataGridViewHeaderBorderStyle.None;
+            this.dgvCamera.ColumnHeadersDefaultCellStyle = styleHeader;
+            this.dgvCamera.AlternatingRowsDefaultCellStyle = styleAlt;
+            this.dgvCamera.DefaultCellStyle = styleCell;
+            this.dgvCamera.EnableHeadersVisualStyles = false;
+            this.dgvCamera.GridColor = System.Drawing.Color.FromArgb(225, 225, 225);
+            this.dgvCamera.RowTemplate.Height = 30;
+            this.dgvCamera.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.DisableResizing;
+            this.dgvCamera.ColumnHeadersHeight = 34;
             this.dgvCamera.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] {
             this.colCamId,
             this.colCamNo,
@@ -506,11 +540,12 @@ namespace STM_AnNinh.Forms.Setup
             // btnChuyen
             //
             this.btnChuyen.Location = new System.Drawing.Point(16, 62);
+            this.btnChuyen.ButtonStyle = STM_AnNinh.Controls.AppButtonStyle.Primary;
+            this.btnChuyen.Icon = FontAwesome.Sharp.IconChar.ArrowRightArrowLeft;
             this.btnChuyen.Name = "btnChuyen";
             this.btnChuyen.Size = new System.Drawing.Size(150, 30);
             this.btnChuyen.TabIndex = 2;
             this.btnChuyen.Text = "Chuyển camera";
-            this.btnChuyen.UseVisualStyleBackColor = true;
             this.btnChuyen.Click += new System.EventHandler(this.btnChuyen_Click);
             //
             // cboMayDich
@@ -570,11 +605,12 @@ namespace STM_AnNinh.Forms.Setup
             //
             this.btnLamMoi.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Right)));
             this.btnLamMoi.Location = new System.Drawing.Point(786, 12);
+            this.btnLamMoi.ButtonStyle = STM_AnNinh.Controls.AppButtonStyle.Secondary;
+            this.btnLamMoi.Icon = FontAwesome.Sharp.IconChar.ArrowsRotate;
             this.btnLamMoi.Name = "btnLamMoi";
             this.btnLamMoi.Size = new System.Drawing.Size(100, 30);
             this.btnLamMoi.TabIndex = 0;
             this.btnLamMoi.Text = "Làm mới";
-            this.btnLamMoi.UseVisualStyleBackColor = true;
             this.btnLamMoi.Click += new System.EventHandler(this.btnLamMoi_Click);
             //
             // btnDong
@@ -582,16 +618,18 @@ namespace STM_AnNinh.Forms.Setup
             this.btnDong.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Right)));
             this.btnDong.DialogResult = System.Windows.Forms.DialogResult.Cancel;
             this.btnDong.Location = new System.Drawing.Point(900, 12);
+            this.btnDong.ButtonStyle = STM_AnNinh.Controls.AppButtonStyle.Secondary;
+            this.btnDong.Icon = FontAwesome.Sharp.IconChar.Xmark;
             this.btnDong.Name = "btnDong";
             this.btnDong.Size = new System.Drawing.Size(100, 30);
             this.btnDong.TabIndex = 1;
             this.btnDong.Text = "Đóng";
-            this.btnDong.UseVisualStyleBackColor = true;
             //
             // frmMayXuLy
             //
             this.AutoScaleDimensions = new System.Drawing.SizeF(7F, 15F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
+            this.BackColor = System.Drawing.Color.White;
             this.CancelButton = this.btnDong;
             this.ClientSize = new System.Drawing.Size(1020, 644);
             this.Controls.Add(this.splitMain);
@@ -640,9 +678,9 @@ namespace STM_AnNinh.Forms.Setup
         private System.Windows.Forms.DataGridViewTextBoxColumn colMayNhipTim;
         private System.Windows.Forms.DataGridViewTextBoxColumn colMayGhiChu;
         private System.Windows.Forms.Panel pnlChiTiet;
-        private System.Windows.Forms.Button btnXoa;
-        private System.Windows.Forms.Button btnLuu;
-        private System.Windows.Forms.Button btnThem;
+        private STM_AnNinh.Controls.AppButton btnXoa;
+        private STM_AnNinh.Controls.AppButton btnLuu;
+        private STM_AnNinh.Controls.AppButton btnThem;
         private System.Windows.Forms.CheckBox chkHoatDong;
         private System.Windows.Forms.TextBox txtGhiChu;
         private System.Windows.Forms.Label lblGhiChu;
@@ -663,14 +701,14 @@ namespace STM_AnNinh.Forms.Setup
         private System.Windows.Forms.DataGridViewTextBoxColumn colCamNguon;
         private System.Windows.Forms.Panel pnlChuyen;
         private System.Windows.Forms.Label lblChuyenGhiChu;
-        private System.Windows.Forms.Button btnChuyen;
+        private STM_AnNinh.Controls.AppButton btnChuyen;
         private System.Windows.Forms.ComboBox cboMayDich;
         private System.Windows.Forms.Label lblChuyen;
         private System.Windows.Forms.Panel pnlDuoi;
         private System.Windows.Forms.ProgressBar progressBar;
         private System.Windows.Forms.Label lblTrangThai;
-        private System.Windows.Forms.Button btnLamMoi;
-        private System.Windows.Forms.Button btnDong;
+        private STM_AnNinh.Controls.AppButton btnLamMoi;
+        private STM_AnNinh.Controls.AppButton btnDong;
         private System.Windows.Forms.ToolTip toolTip;
     }
 }

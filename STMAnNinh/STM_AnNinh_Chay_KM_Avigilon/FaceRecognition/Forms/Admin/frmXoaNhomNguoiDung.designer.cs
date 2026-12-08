@@ -81,7 +81,7 @@ namespace STM_AnNinh.Forms.Admin
             // frmXoaNhomNguoiDung
             // 
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.None;
-            this.BackColor = System.Drawing.Color.FromArgb(244, 246, 250);
+            this.BackColor = System.Drawing.Color.White;
             this.CancelButton = this.btnCancel;
             this.ClientSize = new System.Drawing.Size(526, 246);
             this.Controls.Add(this.labelMessage);

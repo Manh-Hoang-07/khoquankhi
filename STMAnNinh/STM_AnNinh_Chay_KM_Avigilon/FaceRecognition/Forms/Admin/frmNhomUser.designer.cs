@@ -108,7 +108,7 @@
             // frmNhomUser
             //
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.None;
-            this.BackColor = System.Drawing.Color.FromArgb(244, 246, 250);
+            this.BackColor = System.Drawing.Color.White;
             this.Font = new System.Drawing.Font("Segoe UI", 9.5F);
             this.ShowIcon = false;
             this.CancelButton = this.btnCancel;

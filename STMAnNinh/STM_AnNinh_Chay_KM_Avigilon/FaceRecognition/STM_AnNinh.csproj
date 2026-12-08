@@ -595,6 +595,7 @@
     <Compile Include="Controls\AppButton.cs">
       <SubType>Component</SubType>
     </Compile>
+    <Compile Include="Controls\ClickableCursor.cs" />
     <Compile Include="Controls\AppTheme.cs" />
     <Compile Include="Controls\AppTextBox.cs">
       <SubType>Component</SubType>
