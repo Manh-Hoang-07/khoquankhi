@@ -1,0 +1,24 @@
+
+Date: 26/02/2018 - Time: 11:09:05 - Message: Binary phase. Result: . Time: 66
+
+Date: 26/02/2018 - Time: 14:17:28 - Message: Binary phase. Result: . Time: 42
+
+Date: 26/02/2018 - Time: 14:51:46 - Message: Binary phase. Result: 09A-876.26. Time: 138
+
+Date: 26/02/2018 - Time: 14:59:23 - Message: Binary phase. Result: . Time: 87
+
+Date: 26/02/2018 - Time: 14:59:23 - Message: Binary phase. Result: . Time: 57
+
+Date: 26/02/2018 - Time: 15:34:22 - Message: Binary phase. Result: . Time: 59
+
+Date: 26/02/2018 - Time: 16:02:49 - Message: Binary phase. Result: TM-46-99. Time: 22
+
+Date: 26/02/2018 - Time: 16:03:24 - Message: Binary phase. Result: . Time: 47
+
+Date: 26/02/2018 - Time: 16:27:27 - Message: Binary phase. Result: . Time: 282
+
+Date: 26/02/2018 - Time: 16:27:27 - Message: Binary phase. Result: . Time: 62
+
+Date: 26/02/2018 - Time: 16:33:47 - Message: Binary phase. Result: . Time: 95
+
+Date: 26/02/2018 - Time: 16:33:47 - Message: Binary phase. Result: . Time: 36

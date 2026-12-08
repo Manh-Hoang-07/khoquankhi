@@ -1,0 +1,1 @@
+start FingerTec_Ingressus_SDK_1.0.0.8_setup.exe /s /v/qn

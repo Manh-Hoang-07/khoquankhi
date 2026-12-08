@@ -1,0 +1,10 @@
+
+Date: 28/02/2018 - Time: 11:23:51 - Message: Binary phase. Result: . Time: 102
+
+Date: 28/02/2018 - Time: 13:59:48 - Message: Binary phase. Result: TM-46-99. Time: 22
+
+Date: 28/02/2018 - Time: 14:01:50 - Message: Binary phase. Result: 37D-2702. Time: 125
+
+Date: 28/02/2018 - Time: 14:07:50 - Message: Binary phase. Result: TM-46-99. Time: 20
+
+Date: 28/02/2018 - Time: 14:08:06 - Message: Binary phase. Result: TM-46-99. Time: 17

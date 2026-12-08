@@ -1,0 +1,30 @@
+CREATE TABLE [dbo].[tblEventKhoiChay_2024_09](
+	[ID] [bigint] IDENTITY(1,1) NOT NULL,
+	[EventDateTime] [datetime] NULL,
+	[indexCamera] [int] NULL DEFAULT ((0)),
+	[FileAnhGoc] [nvarchar](120) NULL,
+	[FileAnh] [nvarchar](120) NULL,
+	[RecognizeTime] [int] NULL DEFAULT ((0)),
+	[XacNhanXoa] [bit] NULL DEFAULT ((0)),
+	[ThumbnailTime] [nvarchar](100) NULL,
+	[LyDoXoaTam] [nvarchar](100) NULL,
+	[ToaDoCanhBao] [nvarchar](100) NULL,
+	[NoiDungCanhBao] [nvarchar](100) NULL,
+	[MaSoDiemGS] [int] NULL,
+	[MaSoHuongGS] [int] NULL,
+	[Confidence] [float] NULL DEFAULT ((0)),
+	[TraLoiFullAI] [nvarchar](max) NULL,
+	[VungGioiHanGiamSat] [nvarchar](100) NULL,
+	[ListRecCanhBao] [nvarchar](max) NULL,
+	[ViTri] [nvarchar](200) NULL,
+	[IPMayXuLy] [nvarchar](50) NULL DEFAULT ('127.0.0.1'),
+	[KinhDo] [nvarchar](50) NULL,
+	[ViDo] [nvarchar](50) NULL,
+	[TrangThaiKiemDuyet] [int] NULL DEFAULT ((0)),
+	[NguoiKiemDuyet] [nvarchar](50) NULL,
+	[GhiChuKiemDuyet] [nvarchar](255) NULL,
+ CONSTRAINT [PK_tblEventKhoiChay_2024_09] PRIMARY KEY CLUSTERED 
+(
+	[ID] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY] TEXTIMAGE_ON [PRIMARY]

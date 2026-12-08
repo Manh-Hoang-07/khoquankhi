@@ -1,0 +1,942 @@
+2026-12-04 08:20:45.066 +07:00 [INF] ########################################################################################
+2026-12-04 08:20:45.088 +07:00 [INF] Start Application
+2026-12-04 08:20:45.481 +07:00 [INF] Camera 1: enable=False, type=VideoFile, source=D:\BienBac\Data\Videos\biển số 1.avi
+2026-12-04 08:20:45.482 +07:00 [INF] Camera 2: enable=False, type=VideoFile, source=D:\BienBac\Data\Videos\biển số 2.avi
+2026-12-04 08:20:45.482 +07:00 [INF] Camera 3: enable=False, type=VideoFile, source=D:\BienBac\Data\Videos\khói cháy 1.avi
+2026-12-04 08:20:45.482 +07:00 [INF] Camera 4: enable=False, type=VideoFile, source=D:\BienBac\Data\Videos\khói cháy 2.avi
+2026-12-04 08:20:45.482 +07:00 [INF] Camera 5: enable=False, type=VideoFile, source=D:\BienBac\Data\Videos\khói cháy 3.avi
+2026-12-04 08:20:45.482 +07:00 [INF] Camera 6: enable=False, type=VideoFile, source=D:\BienBac\Data\Videos\khói cháy 4.avi
+2026-12-04 08:20:45.482 +07:00 [INF] Camera 7: enable=True, type=PanasonicPro, source=222.252.14.254:83
+2026-12-04 08:20:45.735 +07:00 [INF] [KC-DIAG] CAM 8 StartAnalyze: CaptureMode=0 (0=Khong chup, 1=Chuyen dong, 2=Chu ky), isChay=False, GPS rong=True
+2026-12-04 08:20:55.903 +07:00 [INF] Login: Quản trị viên
+2026-12-04 08:21:07.354 +07:00 [INF] Camera 1: enable=False, type=VideoFile, source=D:\BienBac\Data\Videos\biển số 1.avi
+2026-12-04 08:21:07.354 +07:00 [INF] Camera 2: enable=False, type=VideoFile, source=D:\BienBac\Data\Videos\biển số 2.avi
+2026-12-04 08:21:07.354 +07:00 [INF] Camera 3: enable=False, type=VideoFile, source=D:\BienBac\Data\Videos\khói cháy 1.avi
+2026-12-04 08:21:07.354 +07:00 [INF] Camera 4: enable=False, type=VideoFile, source=D:\BienBac\Data\Videos\khói cháy 2.avi
+2026-12-04 08:21:07.354 +07:00 [INF] Camera 5: enable=False, type=VideoFile, source=D:\BienBac\Data\Videos\khói cháy 3.avi
+2026-12-04 08:21:07.354 +07:00 [INF] Camera 6: enable=False, type=VideoFile, source=D:\BienBac\Data\Videos\khói cháy 4.avi
+2026-12-04 08:21:07.354 +07:00 [INF] Camera 7: enable=True, type=PanasonicPro, source=222.252.14.254:83
+2026-12-04 08:21:07.370 +07:00 [INF] Stop Lane Analyze - Camera
+2026-12-04 08:21:07.380 +07:00 [INF] [KC-DIAG] CAM 8 StartAnalyze: CaptureMode=0 (0=Khong chup, 1=Chuyen dong, 2=Chu ky), isChay=False, GPS rong=False
+2026-12-04 08:21:22.368 +07:00 [INF] Mở thiết lập Camera 7
+2026-12-04 08:21:39.791 +07:00 [INF] Stop Lane Analyze - Camera
+2026-12-04 08:21:39.853 +07:00 [INF] Ngắt camera 7: 61 ms
+2026-12-04 08:21:39.862 +07:00 [INF] Camera 1: enable=False, type=VideoFile, source=D:\BienBac\Data\Videos\biển số 1.avi
+2026-12-04 08:21:39.862 +07:00 [INF] Camera 2: enable=False, type=VideoFile, source=D:\BienBac\Data\Videos\biển số 2.avi
+2026-12-04 08:21:39.862 +07:00 [INF] Camera 3: enable=False, type=VideoFile, source=D:\BienBac\Data\Videos\khói cháy 1.avi
+2026-12-04 08:21:39.862 +07:00 [INF] Camera 4: enable=False, type=VideoFile, source=D:\BienBac\Data\Videos\khói cháy 2.avi
+2026-12-04 08:21:39.862 +07:00 [INF] Camera 5: enable=False, type=VideoFile, source=D:\BienBac\Data\Videos\khói cháy 3.avi
+2026-12-04 08:21:39.862 +07:00 [INF] Camera 6: enable=False, type=VideoFile, source=D:\BienBac\Data\Videos\khói cháy 4.avi
+2026-12-04 08:21:39.862 +07:00 [INF] Camera 7: enable=True, type=PanasonicPro, source=222.252.14.254:83
+2026-12-04 08:21:39.883 +07:00 [INF] [KC-DIAG] CAM 8 StartAnalyze: CaptureMode=0 (0=Khong chup, 1=Chuyen dong, 2=Chu ky), isChay=False, GPS rong=False
+2026-12-04 08:21:39.883 +07:00 [INF] Chạy lại camera 7: 21 ms
+2026-12-04 08:21:40.991 +07:00 [INF] Stop Lane Analyze - Camera
+2026-12-04 08:21:41.025 +07:00 [INF] Gửi tín hiệu dừng camera 7: 34 ms
+2026-12-04 08:21:41.692 +07:00 [INF] Ngắt camera 7: 667 ms
+2026-12-04 08:21:41.779 +07:00 [INF] [KC-DIAG] CAM 8 StartAnalyze: CaptureMode=0 (0=Khong chup, 1=Chuyen dong, 2=Chu ky), isChay=False, GPS rong=False
+2026-12-04 08:21:45.692 +07:00 [INF] Cap nhat thong tin CMS-AIS 04/12/2026 08:21:45
+2026-12-04 08:21:45.693 +07:00 [INF] Cap nhat thong tin CAM CMS-AIS 04/12/2026 08:21:45
+2026-12-04 08:21:46.832 +07:00 [INF] Camera 1: enable=False, type=VideoFile, source=D:\BienBac\Data\Videos\biển số 1.avi
+2026-12-04 08:21:46.832 +07:00 [INF] Camera 2: enable=False, type=VideoFile, source=D:\BienBac\Data\Videos\biển số 2.avi
+2026-12-04 08:21:46.832 +07:00 [INF] Camera 3: enable=False, type=VideoFile, source=D:\BienBac\Data\Videos\khói cháy 1.avi
+2026-12-04 08:21:46.832 +07:00 [INF] Camera 4: enable=False, type=VideoFile, source=D:\BienBac\Data\Videos\khói cháy 2.avi
+2026-12-04 08:21:46.832 +07:00 [INF] Camera 5: enable=False, type=VideoFile, source=D:\BienBac\Data\Videos\khói cháy 3.avi
+2026-12-04 08:21:46.832 +07:00 [INF] Camera 6: enable=False, type=VideoFile, source=D:\BienBac\Data\Videos\khói cháy 4.avi
+2026-12-04 08:21:46.832 +07:00 [INF] Camera 7: enable=True, type=PanasonicPro, source=222.252.14.254:83
+2026-12-04 08:21:46.852 +07:00 [INF] Camera 1: enable=False, type=VideoFile, source=D:\BienBac\Data\Videos\biển số 1.avi
+2026-12-04 08:21:46.852 +07:00 [INF] Camera 2: enable=False, type=VideoFile, source=D:\BienBac\Data\Videos\biển số 2.avi
+2026-12-04 08:21:46.852 +07:00 [INF] Camera 3: enable=False, type=VideoFile, source=D:\BienBac\Data\Videos\khói cháy 1.avi
+2026-12-04 08:21:46.852 +07:00 [INF] Camera 4: enable=False, type=VideoFile, source=D:\BienBac\Data\Videos\khói cháy 2.avi
+2026-12-04 08:21:46.852 +07:00 [INF] Camera 5: enable=False, type=VideoFile, source=D:\BienBac\Data\Videos\khói cháy 3.avi
+2026-12-04 08:21:46.852 +07:00 [INF] Camera 6: enable=False, type=VideoFile, source=D:\BienBac\Data\Videos\khói cháy 4.avi
+2026-12-04 08:21:46.852 +07:00 [INF] Camera 7: enable=True, type=PanasonicPro, source=222.252.14.254:83
+2026-12-04 08:52:08.306 +07:00 [INF] ########################################################################################
+2026-12-04 08:52:08.326 +07:00 [INF] Start Application
+2026-12-04 08:52:08.491 +07:00 [INF] Camera 1: enable=False, type=VideoFile, source=D:\BienBac\Data\Videos\biển số 1.avi
+2026-12-04 08:52:08.491 +07:00 [INF] Camera 2: enable=False, type=VideoFile, source=D:\BienBac\Data\Videos\biển số 2.avi
+2026-12-04 08:52:08.491 +07:00 [INF] Camera 3: enable=False, type=VideoFile, source=D:\BienBac\Data\Videos\khói cháy 1.avi
+2026-12-04 08:52:08.491 +07:00 [INF] Camera 4: enable=False, type=VideoFile, source=D:\BienBac\Data\Videos\khói cháy 2.avi
+2026-12-04 08:52:08.491 +07:00 [INF] Camera 5: enable=False, type=VideoFile, source=D:\BienBac\Data\Videos\khói cháy 3.avi
+2026-12-04 08:52:08.491 +07:00 [INF] Camera 6: enable=False, type=VideoFile, source=D:\BienBac\Data\Videos\khói cháy 4.avi
+2026-12-04 08:52:08.491 +07:00 [INF] Camera 7: enable=True, type=PanasonicPro, source=222.252.14.254:83
+2026-12-04 08:52:08.760 +07:00 [INF] [KC-DIAG] CAM 8 StartAnalyze: CaptureMode=0 (0=Khong chup, 1=Chuyen dong, 2=Chu ky), isChay=False, GPS rong=False
+2026-12-04 08:52:13.825 +07:00 [INF] Login: Quản trị viên
+2026-12-04 08:52:17.640 +07:00 [INF] Mở thiết lập Camera 7
+2026-12-04 08:52:25.676 +07:00 [INF] Stop Lane Analyze - Camera
+2026-12-04 08:52:26.039 +07:00 [INF] Ngắt camera 7: 363 ms
+2026-12-04 08:52:26.092 +07:00 [INF] Camera 1: enable=False, type=VideoFile, source=D:\BienBac\Data\Videos\biển số 1.avi
+2026-12-04 08:52:26.092 +07:00 [INF] Camera 2: enable=False, type=VideoFile, source=D:\BienBac\Data\Videos\biển số 2.avi
+2026-12-04 08:52:26.092 +07:00 [INF] Camera 3: enable=False, type=VideoFile, source=D:\BienBac\Data\Videos\khói cháy 1.avi
+2026-12-04 08:52:26.092 +07:00 [INF] Camera 4: enable=False, type=VideoFile, source=D:\BienBac\Data\Videos\khói cháy 2.avi
+2026-12-04 08:52:26.092 +07:00 [INF] Camera 5: enable=False, type=VideoFile, source=D:\BienBac\Data\Videos\khói cháy 3.avi
+2026-12-04 08:52:26.092 +07:00 [INF] Camera 6: enable=False, type=VideoFile, source=D:\BienBac\Data\Videos\khói cháy 4.avi
+2026-12-04 08:52:26.092 +07:00 [INF] Camera 7: enable=True, type=PanasonicPro, source=222.252.14.254:83
+2026-12-04 08:52:26.164 +07:00 [ERR] CAM: 8-Camera start error: System.Runtime.InteropServices.COMException (0x80040154): Class not registered (Exception from HRESULT: 0x80040154 (REGDB_E_CLASSNOTREG))
+   at System.Windows.Forms.UnsafeNativeMethods.CoCreateInstance(Guid& clsid, Object punkOuter, Int32 context, Guid& iid)
+   at System.Windows.Forms.AxHost.CreateWithLicense(String license, Guid clsid)
+   at System.Windows.Forms.AxHost.CreateInstanceCore(Guid clsid)
+   at System.Windows.Forms.AxHost.CreateInstance()
+   at System.Windows.Forms.AxHost.GetOcxCreate()
+   at System.Windows.Forms.AxHost.TransitionUpTo(Int32 state)
+   at System.Windows.Forms.AxHost.CreateHandle()
+   at System.Windows.Forms.Control.CreateControl(Boolean fIgnoreVisible)
+   at System.Windows.Forms.Control.CreateControl(Boolean fIgnoreVisible)
+   at System.Windows.Forms.AxHost.EndInit()
+   at SilverSea.Video.Tools.VMSSDKPlayer.InitializeComponent()
+   at SilverSea.Video.Tools.VMSSDKPlayer..ctor()
+   at SilverSea.Video.Tools.Camera.CreateVideoPlayer(String videoURL, IVideoSource& videoStream, IVideoSourcePlayer& videoSourcePlayer, Boolean usingVPORT, Boolean usingVMS)
+   at SilverSea.Video.Tools.Camera.Start()
+   at STM_AnNinh.ucCamera.Start() in D:\BienBac\Sources\kho_qk\STMAnNinh\STM_AnNinh_Chay_KM_Avigilon\FaceRecognition\ObjectControl\ucCamera.cs:line 187
+2026-12-04 08:52:26.165 +07:00 [INF] [KC-DIAG] CAM 8 StartAnalyze: CaptureMode=0 (0=Khong chup, 1=Chuyen dong, 2=Chu ky), isChay=False, GPS rong=False
+2026-12-04 08:52:26.165 +07:00 [INF] Chạy lại camera 7: 72 ms
+2026-12-04 08:52:28.109 +07:00 [INF] Stop Lane Analyze - Camera
+2026-12-04 08:52:28.110 +07:00 [INF] Gửi tín hiệu dừng camera 7: 0 ms
+2026-12-04 08:52:28.128 +07:00 [INF] Ngắt camera 7: 17 ms
+2026-12-04 08:52:28.229 +07:00 [ERR] CAM: 8-Camera start error: System.Runtime.InteropServices.COMException (0x80040154): Class not registered (Exception from HRESULT: 0x80040154 (REGDB_E_CLASSNOTREG))
+   at System.Windows.Forms.UnsafeNativeMethods.CoCreateInstance(Guid& clsid, Object punkOuter, Int32 context, Guid& iid)
+   at System.Windows.Forms.AxHost.CreateWithLicense(String license, Guid clsid)
+   at System.Windows.Forms.AxHost.CreateInstanceCore(Guid clsid)
+   at System.Windows.Forms.AxHost.CreateInstance()
+   at System.Windows.Forms.AxHost.GetOcxCreate()
+   at System.Windows.Forms.AxHost.TransitionUpTo(Int32 state)
+   at System.Windows.Forms.AxHost.CreateHandle()
+   at System.Windows.Forms.Control.CreateControl(Boolean fIgnoreVisible)
+   at System.Windows.Forms.Control.CreateControl(Boolean fIgnoreVisible)
+   at System.Windows.Forms.AxHost.EndInit()
+   at SilverSea.Video.Tools.VMSSDKPlayer.InitializeComponent()
+   at SilverSea.Video.Tools.VMSSDKPlayer..ctor()
+   at SilverSea.Video.Tools.Camera.CreateVideoPlayer(String videoURL, IVideoSource& videoStream, IVideoSourcePlayer& videoSourcePlayer, Boolean usingVPORT, Boolean usingVMS)
+   at SilverSea.Video.Tools.Camera.Start()
+   at STM_AnNinh.ucCamera.Start() in D:\BienBac\Sources\kho_qk\STMAnNinh\STM_AnNinh_Chay_KM_Avigilon\FaceRecognition\ObjectControl\ucCamera.cs:line 187
+2026-12-04 08:52:28.229 +07:00 [INF] [KC-DIAG] CAM 8 StartAnalyze: CaptureMode=0 (0=Khong chup, 1=Chuyen dong, 2=Chu ky), isChay=False, GPS rong=False
+2026-12-04 08:52:38.600 +07:00 [INF] Mở thiết lập Camera 7
+2026-12-04 08:52:38.761 +07:00 [INF] Cap nhat thong tin CMS-AIS 04/12/2026 08:52:38
+2026-12-04 08:52:38.761 +07:00 [INF] Cap nhat thong tin CAM CMS-AIS 04/12/2026 08:52:38
+2026-12-04 08:52:39.667 +07:00 [INF] Camera 1: enable=False, type=VideoFile, source=D:\BienBac\Data\Videos\biển số 1.avi
+2026-12-04 08:52:39.667 +07:00 [INF] Camera 2: enable=False, type=VideoFile, source=D:\BienBac\Data\Videos\biển số 2.avi
+2026-12-04 08:52:39.667 +07:00 [INF] Camera 3: enable=False, type=VideoFile, source=D:\BienBac\Data\Videos\khói cháy 1.avi
+2026-12-04 08:52:39.667 +07:00 [INF] Camera 4: enable=False, type=VideoFile, source=D:\BienBac\Data\Videos\khói cháy 2.avi
+2026-12-04 08:52:39.667 +07:00 [INF] Camera 5: enable=False, type=VideoFile, source=D:\BienBac\Data\Videos\khói cháy 3.avi
+2026-12-04 08:52:39.667 +07:00 [INF] Camera 6: enable=False, type=VideoFile, source=D:\BienBac\Data\Videos\khói cháy 4.avi
+2026-12-04 08:52:39.667 +07:00 [INF] Camera 7: enable=True, type=PanasonicPro, source=222.252.14.254:83
+2026-12-04 08:52:39.681 +07:00 [INF] Camera 1: enable=False, type=VideoFile, source=D:\BienBac\Data\Videos\biển số 1.avi
+2026-12-04 08:52:39.681 +07:00 [INF] Camera 2: enable=False, type=VideoFile, source=D:\BienBac\Data\Videos\biển số 2.avi
+2026-12-04 08:52:39.681 +07:00 [INF] Camera 3: enable=False, type=VideoFile, source=D:\BienBac\Data\Videos\khói cháy 1.avi
+2026-12-04 08:52:39.681 +07:00 [INF] Camera 4: enable=False, type=VideoFile, source=D:\BienBac\Data\Videos\khói cháy 2.avi
+2026-12-04 08:52:39.681 +07:00 [INF] Camera 5: enable=False, type=VideoFile, source=D:\BienBac\Data\Videos\khói cháy 3.avi
+2026-12-04 08:52:39.681 +07:00 [INF] Camera 6: enable=False, type=VideoFile, source=D:\BienBac\Data\Videos\khói cháy 4.avi
+2026-12-04 08:52:39.681 +07:00 [INF] Camera 7: enable=True, type=PanasonicPro, source=222.252.14.254:83
+2026-12-04 08:52:48.219 +07:00 [INF] Stop Lane Analyze - Camera
+2026-12-04 08:52:48.240 +07:00 [INF] Ngắt camera 7: 20 ms
+2026-12-04 08:52:48.249 +07:00 [INF] Camera 1: enable=False, type=VideoFile, source=D:\BienBac\Data\Videos\biển số 1.avi
+2026-12-04 08:52:48.249 +07:00 [INF] Camera 2: enable=False, type=VideoFile, source=D:\BienBac\Data\Videos\biển số 2.avi
+2026-12-04 08:52:48.249 +07:00 [INF] Camera 3: enable=False, type=VideoFile, source=D:\BienBac\Data\Videos\khói cháy 1.avi
+2026-12-04 08:52:48.249 +07:00 [INF] Camera 4: enable=False, type=VideoFile, source=D:\BienBac\Data\Videos\khói cháy 2.avi
+2026-12-04 08:52:48.249 +07:00 [INF] Camera 5: enable=False, type=VideoFile, source=D:\BienBac\Data\Videos\khói cháy 3.avi
+2026-12-04 08:52:48.249 +07:00 [INF] Camera 6: enable=False, type=VideoFile, source=D:\BienBac\Data\Videos\khói cháy 4.avi
+2026-12-04 08:52:48.249 +07:00 [INF] Camera 7: enable=True, type=PanasonicPro, source=222.252.14.254:83
+2026-12-04 08:52:48.335 +07:00 [INF] [KC-DIAG] CAM 8 StartAnalyze: CaptureMode=0 (0=Khong chup, 1=Chuyen dong, 2=Chu ky), isChay=False, GPS rong=False
+2026-12-04 08:52:48.336 +07:00 [INF] Chạy lại camera 7: 87 ms
+2026-12-04 08:52:48.427 +07:00 [ERR] CAM: 8-Camera error: open video source failed: rtsp://admin:TayHo@12345@222.252.14.254:83/Src/MediaInput/stream_1. Invalid data found when processing input
+2026-12-04 08:52:49.960 +07:00 [INF] Stop Lane Analyze - Camera
+2026-12-04 08:52:49.987 +07:00 [INF] Gửi tín hiệu dừng camera 7: 27 ms
+2026-12-04 08:52:50.018 +07:00 [INF] Ngắt camera 7: 31 ms
+2026-12-04 08:52:50.182 +07:00 [INF] [KC-DIAG] CAM 8 StartAnalyze: CaptureMode=0 (0=Khong chup, 1=Chuyen dong, 2=Chu ky), isChay=False, GPS rong=False
+2026-12-04 08:52:50.212 +07:00 [ERR] CAM: 8-Camera error: open video source failed: rtsp://admin:TayHo@12345@222.252.14.254:83/Src/MediaInput/stream_1. Invalid data found when processing input
+2026-12-04 08:52:52.482 +07:00 [INF] Mở thiết lập Camera 7
+2026-12-04 08:53:08.704 +07:00 [INF] Cap nhat thong tin CMS-AIS 04/12/2026 08:53:08
+2026-12-04 08:53:08.704 +07:00 [INF] Cap nhat thong tin CAM CMS-AIS 04/12/2026 08:53:08
+2026-12-04 08:53:09.683 +07:00 [INF] Camera 1: enable=False, type=VideoFile, source=D:\BienBac\Data\Videos\biển số 1.avi
+2026-12-04 08:53:09.683 +07:00 [INF] Camera 2: enable=False, type=VideoFile, source=D:\BienBac\Data\Videos\biển số 2.avi
+2026-12-04 08:53:09.683 +07:00 [INF] Camera 3: enable=False, type=VideoFile, source=D:\BienBac\Data\Videos\khói cháy 1.avi
+2026-12-04 08:53:09.683 +07:00 [INF] Camera 4: enable=False, type=VideoFile, source=D:\BienBac\Data\Videos\khói cháy 2.avi
+2026-12-04 08:53:09.683 +07:00 [INF] Camera 5: enable=False, type=VideoFile, source=D:\BienBac\Data\Videos\khói cháy 3.avi
+2026-12-04 08:53:09.683 +07:00 [INF] Camera 6: enable=False, type=VideoFile, source=D:\BienBac\Data\Videos\khói cháy 4.avi
+2026-12-04 08:53:09.683 +07:00 [INF] Camera 7: enable=True, type=PanasonicPro, source=222.252.14.254:83
+2026-12-04 08:53:09.706 +07:00 [INF] Camera 1: enable=False, type=VideoFile, source=D:\BienBac\Data\Videos\biển số 1.avi
+2026-12-04 08:53:09.706 +07:00 [INF] Camera 2: enable=False, type=VideoFile, source=D:\BienBac\Data\Videos\biển số 2.avi
+2026-12-04 08:53:09.706 +07:00 [INF] Camera 3: enable=False, type=VideoFile, source=D:\BienBac\Data\Videos\khói cháy 1.avi
+2026-12-04 08:53:09.706 +07:00 [INF] Camera 4: enable=False, type=VideoFile, source=D:\BienBac\Data\Videos\khói cháy 2.avi
+2026-12-04 08:53:09.706 +07:00 [INF] Camera 5: enable=False, type=VideoFile, source=D:\BienBac\Data\Videos\khói cháy 3.avi
+2026-12-04 08:53:09.706 +07:00 [INF] Camera 6: enable=False, type=VideoFile, source=D:\BienBac\Data\Videos\khói cháy 4.avi
+2026-12-04 08:53:09.706 +07:00 [INF] Camera 7: enable=True, type=PanasonicPro, source=222.252.14.254:83
+2026-12-04 08:53:50.213 +07:00 [ERR] CAM: 8-Camera error: stop for prepare restart
+2026-12-04 08:53:50.213 +07:00 [ERR] CAM: 8-Camera error: restart
+2026-12-04 08:53:50.256 +07:00 [ERR] CAM: 8-Camera error: open video source failed: rtsp://admin:TayHo@12345@222.252.14.254:83/Src/MediaInput/stream_1. Invalid data found when processing input
+2026-12-04 08:54:36.479 +07:00 [INF] Mở thiết lập Camera 7
+2026-12-04 08:54:50.317 +07:00 [ERR] CAM: 8-Camera error: stop for prepare restart
+2026-12-04 08:54:50.317 +07:00 [ERR] CAM: 8-Camera error: restart
+2026-12-04 08:54:50.343 +07:00 [ERR] CAM: 8-Camera error: open video source failed: rtsp://admin:TayHo@12345@222.252.14.254:83/Src/MediaInput/stream_1. Invalid data found when processing input
+2026-12-04 08:55:18.288 +07:00 [INF] Stop Lane Analyze - Camera
+2026-12-04 08:55:18.345 +07:00 [INF] Ngắt camera 7: 56 ms
+2026-12-04 08:55:18.354 +07:00 [INF] Camera 1: enable=False, type=VideoFile, source=D:\BienBac\Data\Videos\biển số 1.avi
+2026-12-04 08:55:18.354 +07:00 [INF] Camera 2: enable=False, type=VideoFile, source=D:\BienBac\Data\Videos\biển số 2.avi
+2026-12-04 08:55:18.354 +07:00 [INF] Camera 3: enable=False, type=VideoFile, source=D:\BienBac\Data\Videos\khói cháy 1.avi
+2026-12-04 08:55:18.354 +07:00 [INF] Camera 4: enable=False, type=VideoFile, source=D:\BienBac\Data\Videos\khói cháy 2.avi
+2026-12-04 08:55:18.354 +07:00 [INF] Camera 5: enable=False, type=VideoFile, source=D:\BienBac\Data\Videos\khói cháy 3.avi
+2026-12-04 08:55:18.354 +07:00 [INF] Camera 6: enable=False, type=VideoFile, source=D:\BienBac\Data\Videos\khói cháy 4.avi
+2026-12-04 08:55:18.354 +07:00 [INF] Camera 7: enable=True, type=PanasonicPro, source=222.252.14.254:83
+2026-12-04 08:55:18.403 +07:00 [INF] [KC-DIAG] CAM 8 StartAnalyze: CaptureMode=0 (0=Khong chup, 1=Chuyen dong, 2=Chu ky), isChay=False, GPS rong=False
+2026-12-04 08:55:18.403 +07:00 [INF] Chạy lại camera 7: 49 ms
+2026-12-04 08:55:18.428 +07:00 [ERR] CAM: 8-Camera error: open video source failed: rtsp://admin:TayHo@12345@222.252.14.254:83/Src/MediaInput/stream_1. Invalid data found when processing input
+2026-12-04 08:55:20.500 +07:00 [INF] Stop Lane Analyze - Camera
+2026-12-04 08:55:20.524 +07:00 [INF] Gửi tín hiệu dừng camera 7: 23 ms
+2026-12-04 08:55:20.549 +07:00 [INF] Ngắt camera 7: 24 ms
+2026-12-04 08:55:20.628 +07:00 [INF] [KC-DIAG] CAM 8 StartAnalyze: CaptureMode=0 (0=Khong chup, 1=Chuyen dong, 2=Chu ky), isChay=False, GPS rong=False
+2026-12-04 08:55:20.651 +07:00 [ERR] CAM: 8-Camera error: open video source failed: rtsp://admin:TayHo@12345@222.252.14.254:83/Src/MediaInput/stream_1. Invalid data found when processing input
+2026-12-04 08:55:23.816 +07:00 [INF] Mở thiết lập Camera 7
+2026-12-04 08:55:38.658 +07:00 [INF] Cap nhat thong tin CMS-AIS 04/12/2026 08:55:38
+2026-12-04 08:55:38.658 +07:00 [INF] Cap nhat thong tin CAM CMS-AIS 04/12/2026 08:55:38
+2026-12-04 08:55:39.670 +07:00 [INF] Camera 1: enable=False, type=VideoFile, source=D:\BienBac\Data\Videos\biển số 1.avi
+2026-12-04 08:55:39.670 +07:00 [INF] Camera 2: enable=False, type=VideoFile, source=D:\BienBac\Data\Videos\biển số 2.avi
+2026-12-04 08:55:39.670 +07:00 [INF] Camera 3: enable=False, type=VideoFile, source=D:\BienBac\Data\Videos\khói cháy 1.avi
+2026-12-04 08:55:39.670 +07:00 [INF] Camera 4: enable=False, type=VideoFile, source=D:\BienBac\Data\Videos\khói cháy 2.avi
+2026-12-04 08:55:39.670 +07:00 [INF] Camera 5: enable=False, type=VideoFile, source=D:\BienBac\Data\Videos\khói cháy 3.avi
+2026-12-04 08:55:39.670 +07:00 [INF] Camera 6: enable=False, type=VideoFile, source=D:\BienBac\Data\Videos\khói cháy 4.avi
+2026-12-04 08:55:39.670 +07:00 [INF] Camera 7: enable=True, type=PanasonicPro, source=222.252.14.254:83
+2026-12-04 08:55:39.688 +07:00 [INF] Camera 1: enable=False, type=VideoFile, source=D:\BienBac\Data\Videos\biển số 1.avi
+2026-12-04 08:55:39.688 +07:00 [INF] Camera 2: enable=False, type=VideoFile, source=D:\BienBac\Data\Videos\biển số 2.avi
+2026-12-04 08:55:39.688 +07:00 [INF] Camera 3: enable=False, type=VideoFile, source=D:\BienBac\Data\Videos\khói cháy 1.avi
+2026-12-04 08:55:39.688 +07:00 [INF] Camera 4: enable=False, type=VideoFile, source=D:\BienBac\Data\Videos\khói cháy 2.avi
+2026-12-04 08:55:39.688 +07:00 [INF] Camera 5: enable=False, type=VideoFile, source=D:\BienBac\Data\Videos\khói cháy 3.avi
+2026-12-04 08:55:39.688 +07:00 [INF] Camera 6: enable=False, type=VideoFile, source=D:\BienBac\Data\Videos\khói cháy 4.avi
+2026-12-04 08:55:39.688 +07:00 [INF] Camera 7: enable=True, type=PanasonicPro, source=222.252.14.254:83
+2026-12-04 08:56:20.709 +07:00 [ERR] CAM: 8-Camera error: stop for prepare restart
+2026-12-04 08:56:20.709 +07:00 [ERR] CAM: 8-Camera error: restart
+2026-12-04 08:56:20.735 +07:00 [ERR] CAM: 8-Camera error: open video source failed: rtsp://admin:TayHo@12345@222.252.14.254:83/Src/MediaInput/stream_1. Invalid data found when processing input
+2026-12-04 08:57:20.795 +07:00 [ERR] CAM: 8-Camera error: stop for prepare restart
+2026-12-04 08:57:20.795 +07:00 [ERR] CAM: 8-Camera error: restart
+2026-12-04 08:57:20.841 +07:00 [ERR] CAM: 8-Camera error: open video source failed: rtsp://admin:TayHo@12345@222.252.14.254:83/Src/MediaInput/stream_1. Invalid data found when processing input
+2026-12-04 08:58:20.887 +07:00 [ERR] CAM: 8-Camera error: stop for prepare restart
+2026-12-04 08:58:20.887 +07:00 [ERR] CAM: 8-Camera error: restart
+2026-12-04 08:58:20.917 +07:00 [ERR] CAM: 8-Camera error: open video source failed: rtsp://admin:TayHo@12345@222.252.14.254:83/Src/MediaInput/stream_1. Invalid data found when processing input
+2026-12-04 08:59:20.965 +07:00 [ERR] CAM: 8-Camera error: stop for prepare restart
+2026-12-04 08:59:20.965 +07:00 [ERR] CAM: 8-Camera error: restart
+2026-12-04 08:59:21.041 +07:00 [ERR] CAM: 8-Camera error: open video source failed: rtsp://admin:TayHo@12345@222.252.14.254:83/Src/MediaInput/stream_1. Invalid data found when processing input
+2026-12-04 09:00:21.086 +07:00 [ERR] CAM: 8-Camera error: stop for prepare restart
+2026-12-04 09:00:21.087 +07:00 [ERR] CAM: 8-Camera error: restart
+2026-12-04 09:00:21.112 +07:00 [ERR] CAM: 8-Camera error: open video source failed: rtsp://admin:TayHo@12345@222.252.14.254:83/Src/MediaInput/stream_1. Invalid data found when processing input
+2026-12-04 09:00:28.079 +07:00 [INF] Stop Lane Analyze - Camera
+2026-12-04 09:00:28.130 +07:00 [INF] Ngắt camera 7: 52 ms
+2026-12-04 09:00:28.160 +07:00 [INF] Camera 1: enable=False, type=VideoFile, source=D:\BienBac\Data\Videos\biển số 1.avi
+2026-12-04 09:00:28.160 +07:00 [INF] Camera 2: enable=False, type=VideoFile, source=D:\BienBac\Data\Videos\biển số 2.avi
+2026-12-04 09:00:28.160 +07:00 [INF] Camera 3: enable=False, type=VideoFile, source=D:\BienBac\Data\Videos\khói cháy 1.avi
+2026-12-04 09:00:28.160 +07:00 [INF] Camera 4: enable=False, type=VideoFile, source=D:\BienBac\Data\Videos\khói cháy 2.avi
+2026-12-04 09:00:28.160 +07:00 [INF] Camera 5: enable=False, type=VideoFile, source=D:\BienBac\Data\Videos\khói cháy 3.avi
+2026-12-04 09:00:28.160 +07:00 [INF] Camera 6: enable=False, type=VideoFile, source=D:\BienBac\Data\Videos\khói cháy 4.avi
+2026-12-04 09:00:28.160 +07:00 [INF] Camera 7: enable=True, type=PanasonicPro, source=222.252.14.254:83
+2026-12-04 09:00:28.180 +07:00 [INF] [KC-DIAG] CAM 8 StartAnalyze: CaptureMode=0 (0=Khong chup, 1=Chuyen dong, 2=Chu ky), isChay=False, GPS rong=False
+2026-12-04 09:00:28.180 +07:00 [INF] Chạy lại camera 7: 21 ms
+2026-12-04 09:00:28.204 +07:00 [ERR] CAM: 8-Camera error: open video source failed: rtsp://admin:TayHo@12345@222.252.14.254:83/Src/MediaInput/stream_1. Invalid data found when processing input
+2026-12-04 09:00:29.066 +07:00 [INF] Stop Lane Analyze - Camera
+2026-12-04 09:00:29.093 +07:00 [INF] Gửi tín hiệu dừng camera 7: 27 ms
+2026-12-04 09:00:29.114 +07:00 [INF] Ngắt camera 7: 21 ms
+2026-12-04 09:00:29.222 +07:00 [INF] [KC-DIAG] CAM 8 StartAnalyze: CaptureMode=0 (0=Khong chup, 1=Chuyen dong, 2=Chu ky), isChay=False, GPS rong=False
+2026-12-04 09:00:29.239 +07:00 [ERR] CAM: 8-Camera error: open video source failed: rtsp://admin:TayHo@12345@222.252.14.254:83/Src/MediaInput/stream_1. Invalid data found when processing input
+2026-12-04 09:00:38.702 +07:00 [INF] Cap nhat thong tin CMS-AIS 04/12/2026 09:00:38
+2026-12-04 09:00:38.702 +07:00 [INF] Cap nhat thong tin CAM CMS-AIS 04/12/2026 09:00:38
+2026-12-04 09:00:39.715 +07:00 [INF] Camera 1: enable=False, type=VideoFile, source=D:\BienBac\Data\Videos\biển số 1.avi
+2026-12-04 09:00:39.715 +07:00 [INF] Camera 2: enable=False, type=VideoFile, source=D:\BienBac\Data\Videos\biển số 2.avi
+2026-12-04 09:00:39.715 +07:00 [INF] Camera 3: enable=False, type=VideoFile, source=D:\BienBac\Data\Videos\khói cháy 1.avi
+2026-12-04 09:00:39.715 +07:00 [INF] Camera 4: enable=False, type=VideoFile, source=D:\BienBac\Data\Videos\khói cháy 2.avi
+2026-12-04 09:00:39.715 +07:00 [INF] Camera 5: enable=False, type=VideoFile, source=D:\BienBac\Data\Videos\khói cháy 3.avi
+2026-12-04 09:00:39.715 +07:00 [INF] Camera 6: enable=False, type=VideoFile, source=D:\BienBac\Data\Videos\khói cháy 4.avi
+2026-12-04 09:00:39.715 +07:00 [INF] Camera 7: enable=True, type=PanasonicPro, source=222.252.14.254:83
+2026-12-04 09:00:39.757 +07:00 [INF] Camera 1: enable=False, type=VideoFile, source=D:\BienBac\Data\Videos\biển số 1.avi
+2026-12-04 09:00:39.757 +07:00 [INF] Camera 2: enable=False, type=VideoFile, source=D:\BienBac\Data\Videos\biển số 2.avi
+2026-12-04 09:00:39.757 +07:00 [INF] Camera 3: enable=False, type=VideoFile, source=D:\BienBac\Data\Videos\khói cháy 1.avi
+2026-12-04 09:00:39.757 +07:00 [INF] Camera 4: enable=False, type=VideoFile, source=D:\BienBac\Data\Videos\khói cháy 2.avi
+2026-12-04 09:00:39.757 +07:00 [INF] Camera 5: enable=False, type=VideoFile, source=D:\BienBac\Data\Videos\khói cháy 3.avi
+2026-12-04 09:00:39.757 +07:00 [INF] Camera 6: enable=False, type=VideoFile, source=D:\BienBac\Data\Videos\khói cháy 4.avi
+2026-12-04 09:00:39.757 +07:00 [INF] Camera 7: enable=True, type=PanasonicPro, source=222.252.14.254:83
+2026-12-04 09:01:29.308 +07:00 [ERR] CAM: 8-Camera error: stop for prepare restart
+2026-12-04 09:01:29.310 +07:00 [ERR] CAM: 8-Camera error: restart
+2026-12-04 09:01:29.340 +07:00 [ERR] CAM: 8-Camera error: open video source failed: rtsp://admin:TayHo@12345@222.252.14.254:83/Src/MediaInput/stream_1. Invalid data found when processing input
+2026-12-04 09:02:29.409 +07:00 [ERR] CAM: 8-Camera error: stop for prepare restart
+2026-12-04 09:02:29.410 +07:00 [ERR] CAM: 8-Camera error: restart
+2026-12-04 09:02:29.441 +07:00 [ERR] CAM: 8-Camera error: open video source failed: rtsp://admin:TayHo@12345@222.252.14.254:83/Src/MediaInput/stream_1. Invalid data found when processing input
+2026-12-04 09:03:12.071 +07:00 [INF] Mở thiết lập Camera 7
+2026-12-04 09:03:18.750 +07:00 [INF] Stop Lane Analyze - Camera
+2026-12-04 09:03:18.801 +07:00 [INF] Ngắt camera 7: 51 ms
+2026-12-04 09:03:18.828 +07:00 [INF] Camera 1: enable=False, type=VideoFile, source=D:\BienBac\Data\Videos\biển số 1.avi
+2026-12-04 09:03:18.828 +07:00 [INF] Camera 2: enable=False, type=VideoFile, source=D:\BienBac\Data\Videos\biển số 2.avi
+2026-12-04 09:03:18.828 +07:00 [INF] Camera 3: enable=False, type=VideoFile, source=D:\BienBac\Data\Videos\khói cháy 1.avi
+2026-12-04 09:03:18.828 +07:00 [INF] Camera 4: enable=False, type=VideoFile, source=D:\BienBac\Data\Videos\khói cháy 2.avi
+2026-12-04 09:03:18.828 +07:00 [INF] Camera 5: enable=False, type=VideoFile, source=D:\BienBac\Data\Videos\khói cháy 3.avi
+2026-12-04 09:03:18.828 +07:00 [INF] Camera 6: enable=False, type=VideoFile, source=D:\BienBac\Data\Videos\khói cháy 4.avi
+2026-12-04 09:03:18.828 +07:00 [INF] Camera 7: enable=True, type=PanasonicPro, source=222.252.14.254:554
+2026-12-04 09:03:18.850 +07:00 [INF] [KC-DIAG] CAM 8 StartAnalyze: CaptureMode=0 (0=Khong chup, 1=Chuyen dong, 2=Chu ky), isChay=False, GPS rong=False
+2026-12-04 09:03:18.850 +07:00 [INF] Chạy lại camera 7: 21 ms
+2026-12-04 09:03:21.271 +07:00 [INF] Stop Lane Analyze - Camera
+2026-12-04 09:03:21.294 +07:00 [INF] Gửi tín hiệu dừng camera 7: 22 ms
+2026-12-04 09:03:21.380 +07:00 [INF] Ngắt camera 7: 85 ms
+2026-12-04 09:03:21.467 +07:00 [INF] [KC-DIAG] CAM 8 StartAnalyze: CaptureMode=0 (0=Khong chup, 1=Chuyen dong, 2=Chu ky), isChay=False, GPS rong=False
+2026-12-04 09:03:37.155 +07:00 [ERR] CAM: 8-Camera error: open video source failed: rtsp://admin:TayHo@12345@222.252.14.254:554/Src/MediaInput/stream_1. Error number -138 occurred
+2026-12-04 09:03:38.705 +07:00 [INF] Cap nhat thong tin CMS-AIS 04/12/2026 09:03:38
+2026-12-04 09:03:38.705 +07:00 [INF] Cap nhat thong tin CAM CMS-AIS 04/12/2026 09:03:38
+2026-12-04 09:03:39.716 +07:00 [INF] Camera 1: enable=False, type=VideoFile, source=D:\BienBac\Data\Videos\biển số 1.avi
+2026-12-04 09:03:39.716 +07:00 [INF] Camera 2: enable=False, type=VideoFile, source=D:\BienBac\Data\Videos\biển số 2.avi
+2026-12-04 09:03:39.716 +07:00 [INF] Camera 3: enable=False, type=VideoFile, source=D:\BienBac\Data\Videos\khói cháy 1.avi
+2026-12-04 09:03:39.716 +07:00 [INF] Camera 4: enable=False, type=VideoFile, source=D:\BienBac\Data\Videos\khói cháy 2.avi
+2026-12-04 09:03:39.716 +07:00 [INF] Camera 5: enable=False, type=VideoFile, source=D:\BienBac\Data\Videos\khói cháy 3.avi
+2026-12-04 09:03:39.716 +07:00 [INF] Camera 6: enable=False, type=VideoFile, source=D:\BienBac\Data\Videos\khói cháy 4.avi
+2026-12-04 09:03:39.716 +07:00 [INF] Camera 7: enable=True, type=PanasonicPro, source=222.252.14.254:554
+2026-12-04 09:03:39.762 +07:00 [INF] Camera 1: enable=False, type=VideoFile, source=D:\BienBac\Data\Videos\biển số 1.avi
+2026-12-04 09:03:39.762 +07:00 [INF] Camera 2: enable=False, type=VideoFile, source=D:\BienBac\Data\Videos\biển số 2.avi
+2026-12-04 09:03:39.762 +07:00 [INF] Camera 3: enable=False, type=VideoFile, source=D:\BienBac\Data\Videos\khói cháy 1.avi
+2026-12-04 09:03:39.762 +07:00 [INF] Camera 4: enable=False, type=VideoFile, source=D:\BienBac\Data\Videos\khói cháy 2.avi
+2026-12-04 09:03:39.762 +07:00 [INF] Camera 5: enable=False, type=VideoFile, source=D:\BienBac\Data\Videos\khói cháy 3.avi
+2026-12-04 09:03:39.763 +07:00 [INF] Camera 6: enable=False, type=VideoFile, source=D:\BienBac\Data\Videos\khói cháy 4.avi
+2026-12-04 09:03:39.763 +07:00 [INF] Camera 7: enable=True, type=PanasonicPro, source=222.252.14.254:554
+2026-12-04 09:04:03.912 +07:00 [INF] Mở thiết lập Camera 7
+2026-12-04 09:04:11.567 +07:00 [INF] Stop Lane Analyze - Camera
+2026-12-04 09:04:11.618 +07:00 [INF] Ngắt camera 7: 51 ms
+2026-12-04 09:04:11.629 +07:00 [INF] Camera 1: enable=False, type=VideoFile, source=D:\BienBac\Data\Videos\biển số 1.avi
+2026-12-04 09:04:11.629 +07:00 [INF] Camera 2: enable=False, type=VideoFile, source=D:\BienBac\Data\Videos\biển số 2.avi
+2026-12-04 09:04:11.629 +07:00 [INF] Camera 3: enable=False, type=VideoFile, source=D:\BienBac\Data\Videos\khói cháy 1.avi
+2026-12-04 09:04:11.629 +07:00 [INF] Camera 4: enable=False, type=VideoFile, source=D:\BienBac\Data\Videos\khói cháy 2.avi
+2026-12-04 09:04:11.629 +07:00 [INF] Camera 5: enable=False, type=VideoFile, source=D:\BienBac\Data\Videos\khói cháy 3.avi
+2026-12-04 09:04:11.629 +07:00 [INF] Camera 6: enable=False, type=VideoFile, source=D:\BienBac\Data\Videos\khói cháy 4.avi
+2026-12-04 09:04:11.629 +07:00 [INF] Camera 7: enable=True, type=PanasonicPro, source=222.252.14.254:83
+2026-12-04 09:04:11.649 +07:00 [INF] [KC-DIAG] CAM 8 StartAnalyze: CaptureMode=0 (0=Khong chup, 1=Chuyen dong, 2=Chu ky), isChay=False, GPS rong=False
+2026-12-04 09:04:11.649 +07:00 [INF] Chạy lại camera 7: 20 ms
+2026-12-04 09:04:11.679 +07:00 [ERR] CAM: 8-Camera error: open video source failed: rtsp://admin:TayHo@12345@222.252.14.254:83/Src/MediaInput/stream_1. Invalid data found when processing input
+2026-12-04 09:04:13.268 +07:00 [INF] Stop Lane Analyze - Camera
+2026-12-04 09:04:13.291 +07:00 [INF] Gửi tín hiệu dừng camera 7: 23 ms
+2026-12-04 09:04:13.313 +07:00 [INF] Ngắt camera 7: 21 ms
+2026-12-04 09:04:13.399 +07:00 [INF] [KC-DIAG] CAM 8 StartAnalyze: CaptureMode=0 (0=Khong chup, 1=Chuyen dong, 2=Chu ky), isChay=False, GPS rong=False
+2026-12-04 09:04:13.440 +07:00 [ERR] CAM: 8-Camera error: open video source failed: rtsp://admin:TayHo@12345@222.252.14.254:83/Src/MediaInput/stream_1. Invalid data found when processing input
+2026-12-04 09:04:38.738 +07:00 [INF] Cap nhat thong tin CMS-AIS 04/12/2026 09:04:38
+2026-12-04 09:04:38.738 +07:00 [INF] Cap nhat thong tin CAM CMS-AIS 04/12/2026 09:04:38
+2026-12-04 09:04:39.738 +07:00 [INF] Camera 1: enable=False, type=VideoFile, source=D:\BienBac\Data\Videos\biển số 1.avi
+2026-12-04 09:04:39.738 +07:00 [INF] Camera 2: enable=False, type=VideoFile, source=D:\BienBac\Data\Videos\biển số 2.avi
+2026-12-04 09:04:39.738 +07:00 [INF] Camera 3: enable=False, type=VideoFile, source=D:\BienBac\Data\Videos\khói cháy 1.avi
+2026-12-04 09:04:39.738 +07:00 [INF] Camera 4: enable=False, type=VideoFile, source=D:\BienBac\Data\Videos\khói cháy 2.avi
+2026-12-04 09:04:39.738 +07:00 [INF] Camera 5: enable=False, type=VideoFile, source=D:\BienBac\Data\Videos\khói cháy 3.avi
+2026-12-04 09:04:39.738 +07:00 [INF] Camera 6: enable=False, type=VideoFile, source=D:\BienBac\Data\Videos\khói cháy 4.avi
+2026-12-04 09:04:39.738 +07:00 [INF] Camera 7: enable=True, type=PanasonicPro, source=222.252.14.254:83
+2026-12-04 09:04:39.749 +07:00 [INF] Camera 1: enable=False, type=VideoFile, source=D:\BienBac\Data\Videos\biển số 1.avi
+2026-12-04 09:04:39.749 +07:00 [INF] Camera 2: enable=False, type=VideoFile, source=D:\BienBac\Data\Videos\biển số 2.avi
+2026-12-04 09:04:39.749 +07:00 [INF] Camera 3: enable=False, type=VideoFile, source=D:\BienBac\Data\Videos\khói cháy 1.avi
+2026-12-04 09:04:39.749 +07:00 [INF] Camera 4: enable=False, type=VideoFile, source=D:\BienBac\Data\Videos\khói cháy 2.avi
+2026-12-04 09:04:39.749 +07:00 [INF] Camera 5: enable=False, type=VideoFile, source=D:\BienBac\Data\Videos\khói cháy 3.avi
+2026-12-04 09:04:39.749 +07:00 [INF] Camera 6: enable=False, type=VideoFile, source=D:\BienBac\Data\Videos\khói cháy 4.avi
+2026-12-04 09:04:39.749 +07:00 [INF] Camera 7: enable=True, type=PanasonicPro, source=222.252.14.254:83
+2026-12-04 09:05:13.508 +07:00 [ERR] CAM: 8-Camera error: stop for prepare restart
+2026-12-04 09:05:13.510 +07:00 [ERR] CAM: 8-Camera error: restart
+2026-12-04 09:05:13.566 +07:00 [ERR] CAM: 8-Camera error: open video source failed: rtsp://admin:TayHo@12345@222.252.14.254:83/Src/MediaInput/stream_1. Invalid data found when processing input
+2026-12-04 09:06:13.632 +07:00 [ERR] CAM: 8-Camera error: stop for prepare restart
+2026-12-04 09:06:13.632 +07:00 [ERR] CAM: 8-Camera error: restart
+2026-12-04 09:06:13.674 +07:00 [ERR] CAM: 8-Camera error: open video source failed: rtsp://admin:TayHo@12345@222.252.14.254:83/Src/MediaInput/stream_1. Invalid data found when processing input
+2026-12-04 09:07:13.765 +07:00 [ERR] CAM: 8-Camera error: stop for prepare restart
+2026-12-04 09:07:13.765 +07:00 [ERR] CAM: 8-Camera error: restart
+2026-12-04 09:07:13.792 +07:00 [ERR] CAM: 8-Camera error: open video source failed: rtsp://admin:TayHo@12345@222.252.14.254:83/Src/MediaInput/stream_1. Invalid data found when processing input
+2026-12-04 09:08:13.878 +07:00 [ERR] CAM: 8-Camera error: stop for prepare restart
+2026-12-04 09:08:13.878 +07:00 [ERR] CAM: 8-Camera error: restart
+2026-12-04 09:08:13.909 +07:00 [ERR] CAM: 8-Camera error: open video source failed: rtsp://admin:TayHo@12345@222.252.14.254:83/Src/MediaInput/stream_1. Invalid data found when processing input
+2026-12-04 09:09:13.971 +07:00 [ERR] CAM: 8-Camera error: stop for prepare restart
+2026-12-04 09:09:13.971 +07:00 [ERR] CAM: 8-Camera error: restart
+2026-12-04 09:09:14.011 +07:00 [ERR] CAM: 8-Camera error: open video source failed: rtsp://admin:TayHo@12345@222.252.14.254:83/Src/MediaInput/stream_1. Invalid data found when processing input
+2026-12-04 09:10:14.075 +07:00 [ERR] CAM: 8-Camera error: stop for prepare restart
+2026-12-04 09:10:14.077 +07:00 [ERR] CAM: 8-Camera error: restart
+2026-12-04 09:10:14.104 +07:00 [ERR] CAM: 8-Camera error: open video source failed: rtsp://admin:TayHo@12345@222.252.14.254:83/Src/MediaInput/stream_1. Invalid data found when processing input
+2026-12-04 09:11:14.161 +07:00 [ERR] CAM: 8-Camera error: stop for prepare restart
+2026-12-04 09:11:14.162 +07:00 [ERR] CAM: 8-Camera error: restart
+2026-12-04 09:11:14.189 +07:00 [ERR] CAM: 8-Camera error: open video source failed: rtsp://admin:TayHo@12345@222.252.14.254:83/Src/MediaInput/stream_1. Invalid data found when processing input
+2026-12-04 09:12:14.271 +07:00 [ERR] CAM: 8-Camera error: stop for prepare restart
+2026-12-04 09:12:14.272 +07:00 [ERR] CAM: 8-Camera error: restart
+2026-12-04 09:12:14.323 +07:00 [ERR] CAM: 8-Camera error: open video source failed: rtsp://admin:TayHo@12345@222.252.14.254:83/Src/MediaInput/stream_1. Invalid data found when processing input
+2026-12-04 09:13:14.351 +07:00 [ERR] CAM: 8-Camera error: stop for prepare restart
+2026-12-04 09:13:14.352 +07:00 [ERR] CAM: 8-Camera error: restart
+2026-12-04 09:13:14.384 +07:00 [ERR] CAM: 8-Camera error: open video source failed: rtsp://admin:TayHo@12345@222.252.14.254:83/Src/MediaInput/stream_1. Invalid data found when processing input
+2026-12-04 09:14:14.413 +07:00 [ERR] CAM: 8-Camera error: stop for prepare restart
+2026-12-04 09:14:14.413 +07:00 [ERR] CAM: 8-Camera error: restart
+2026-12-04 09:14:14.442 +07:00 [ERR] CAM: 8-Camera error: open video source failed: rtsp://admin:TayHo@12345@222.252.14.254:83/Src/MediaInput/stream_1. Invalid data found when processing input
+2026-12-04 09:15:14.504 +07:00 [ERR] CAM: 8-Camera error: stop for prepare restart
+2026-12-04 09:15:14.505 +07:00 [ERR] CAM: 8-Camera error: restart
+2026-12-04 09:15:14.534 +07:00 [ERR] CAM: 8-Camera error: open video source failed: rtsp://admin:TayHo@12345@222.252.14.254:83/Src/MediaInput/stream_1. Invalid data found when processing input
+2026-12-04 09:16:14.579 +07:00 [ERR] CAM: 8-Camera error: stop for prepare restart
+2026-12-04 09:16:14.580 +07:00 [ERR] CAM: 8-Camera error: restart
+2026-12-04 09:16:14.620 +07:00 [ERR] CAM: 8-Camera error: open video source failed: rtsp://admin:TayHo@12345@222.252.14.254:83/Src/MediaInput/stream_1. Invalid data found when processing input
+2026-12-04 09:17:14.692 +07:00 [ERR] CAM: 8-Camera error: stop for prepare restart
+2026-12-04 09:17:14.693 +07:00 [ERR] CAM: 8-Camera error: restart
+2026-12-04 09:17:14.719 +07:00 [ERR] CAM: 8-Camera error: open video source failed: rtsp://admin:TayHo@12345@222.252.14.254:83/Src/MediaInput/stream_1. Invalid data found when processing input
+2026-12-04 09:18:14.797 +07:00 [ERR] CAM: 8-Camera error: stop for prepare restart
+2026-12-04 09:18:14.797 +07:00 [ERR] CAM: 8-Camera error: restart
+2026-12-04 09:18:14.827 +07:00 [ERR] CAM: 8-Camera error: open video source failed: rtsp://admin:TayHo@12345@222.252.14.254:83/Src/MediaInput/stream_1. Invalid data found when processing input
+2026-12-04 09:19:14.943 +07:00 [ERR] CAM: 8-Camera error: stop for prepare restart
+2026-12-04 09:19:14.944 +07:00 [ERR] CAM: 8-Camera error: restart
+2026-12-04 09:19:14.971 +07:00 [ERR] CAM: 8-Camera error: open video source failed: rtsp://admin:TayHo@12345@222.252.14.254:83/Src/MediaInput/stream_1. Invalid data found when processing input
+2026-12-04 09:20:15.035 +07:00 [ERR] CAM: 8-Camera error: stop for prepare restart
+2026-12-04 09:20:15.035 +07:00 [ERR] CAM: 8-Camera error: restart
+2026-12-04 09:20:15.060 +07:00 [ERR] CAM: 8-Camera error: open video source failed: rtsp://admin:TayHo@12345@222.252.14.254:83/Src/MediaInput/stream_1. Invalid data found when processing input
+2026-12-04 09:21:15.151 +07:00 [ERR] CAM: 8-Camera error: stop for prepare restart
+2026-12-04 09:21:15.152 +07:00 [ERR] CAM: 8-Camera error: restart
+2026-12-04 09:21:15.180 +07:00 [ERR] CAM: 8-Camera error: open video source failed: rtsp://admin:TayHo@12345@222.252.14.254:83/Src/MediaInput/stream_1. Invalid data found when processing input
+2026-12-04 09:22:15.274 +07:00 [ERR] CAM: 8-Camera error: stop for prepare restart
+2026-12-04 09:22:15.275 +07:00 [ERR] CAM: 8-Camera error: restart
+2026-12-04 09:22:15.303 +07:00 [ERR] CAM: 8-Camera error: open video source failed: rtsp://admin:TayHo@12345@222.252.14.254:83/Src/MediaInput/stream_1. Invalid data found when processing input
+2026-12-04 09:23:15.354 +07:00 [ERR] CAM: 8-Camera error: stop for prepare restart
+2026-12-04 09:23:15.355 +07:00 [ERR] CAM: 8-Camera error: restart
+2026-12-04 09:23:15.397 +07:00 [ERR] CAM: 8-Camera error: open video source failed: rtsp://admin:TayHo@12345@222.252.14.254:83/Src/MediaInput/stream_1. Invalid data found when processing input
+2026-12-04 09:24:15.435 +07:00 [ERR] CAM: 8-Camera error: stop for prepare restart
+2026-12-04 09:24:15.437 +07:00 [ERR] CAM: 8-Camera error: restart
+2026-12-04 09:24:15.467 +07:00 [ERR] CAM: 8-Camera error: open video source failed: rtsp://admin:TayHo@12345@222.252.14.254:83/Src/MediaInput/stream_1. Invalid data found when processing input
+2026-12-04 09:25:15.565 +07:00 [ERR] CAM: 8-Camera error: stop for prepare restart
+2026-12-04 09:25:15.565 +07:00 [ERR] CAM: 8-Camera error: restart
+2026-12-04 09:25:15.595 +07:00 [ERR] CAM: 8-Camera error: open video source failed: rtsp://admin:TayHo@12345@222.252.14.254:83/Src/MediaInput/stream_1. Invalid data found when processing input
+2026-12-04 09:26:15.655 +07:00 [ERR] CAM: 8-Camera error: stop for prepare restart
+2026-12-04 09:26:15.656 +07:00 [ERR] CAM: 8-Camera error: restart
+2026-12-04 09:26:15.684 +07:00 [ERR] CAM: 8-Camera error: open video source failed: rtsp://admin:TayHo@12345@222.252.14.254:83/Src/MediaInput/stream_1. Invalid data found when processing input
+2026-12-04 09:27:15.740 +07:00 [ERR] CAM: 8-Camera error: stop for prepare restart
+2026-12-04 09:27:15.740 +07:00 [ERR] CAM: 8-Camera error: restart
+2026-12-04 09:27:15.769 +07:00 [ERR] CAM: 8-Camera error: open video source failed: rtsp://admin:TayHo@12345@222.252.14.254:83/Src/MediaInput/stream_1. Invalid data found when processing input
+2026-12-04 09:28:15.883 +07:00 [ERR] CAM: 8-Camera error: stop for prepare restart
+2026-12-04 09:28:15.885 +07:00 [ERR] CAM: 8-Camera error: restart
+2026-12-04 09:28:15.928 +07:00 [ERR] CAM: 8-Camera error: open video source failed: rtsp://admin:TayHo@12345@222.252.14.254:83/Src/MediaInput/stream_1. Invalid data found when processing input
+2026-12-04 09:29:15.980 +07:00 [ERR] CAM: 8-Camera error: stop for prepare restart
+2026-12-04 09:29:15.980 +07:00 [ERR] CAM: 8-Camera error: restart
+2026-12-04 09:29:16.025 +07:00 [ERR] CAM: 8-Camera error: open video source failed: rtsp://admin:TayHo@12345@222.252.14.254:83/Src/MediaInput/stream_1. Invalid data found when processing input
+2026-12-04 09:30:16.078 +07:00 [ERR] CAM: 8-Camera error: stop for prepare restart
+2026-12-04 09:30:16.078 +07:00 [ERR] CAM: 8-Camera error: restart
+2026-12-04 09:30:16.109 +07:00 [ERR] CAM: 8-Camera error: open video source failed: rtsp://admin:TayHo@12345@222.252.14.254:83/Src/MediaInput/stream_1. Invalid data found when processing input
+2026-12-04 09:31:16.221 +07:00 [ERR] CAM: 8-Camera error: stop for prepare restart
+2026-12-04 09:31:16.222 +07:00 [ERR] CAM: 8-Camera error: restart
+2026-12-04 09:31:16.253 +07:00 [ERR] CAM: 8-Camera error: open video source failed: rtsp://admin:TayHo@12345@222.252.14.254:83/Src/MediaInput/stream_1. Invalid data found when processing input
+2026-12-04 09:32:16.321 +07:00 [ERR] CAM: 8-Camera error: stop for prepare restart
+2026-12-04 09:32:16.321 +07:00 [ERR] CAM: 8-Camera error: restart
+2026-12-04 09:32:16.367 +07:00 [ERR] CAM: 8-Camera error: open video source failed: rtsp://admin:TayHo@12345@222.252.14.254:83/Src/MediaInput/stream_1. Invalid data found when processing input
+2026-12-04 09:33:16.402 +07:00 [ERR] CAM: 8-Camera error: stop for prepare restart
+2026-12-04 09:33:16.402 +07:00 [ERR] CAM: 8-Camera error: restart
+2026-12-04 09:33:16.446 +07:00 [ERR] CAM: 8-Camera error: open video source failed: rtsp://admin:TayHo@12345@222.252.14.254:83/Src/MediaInput/stream_1. Invalid data found when processing input
+2026-12-04 09:34:18.637 +07:00 [INF] ########################################################################################
+2026-12-04 09:34:18.656 +07:00 [INF] Start Application
+2026-12-04 09:34:18.929 +07:00 [INF] Camera 1: enable=False, type=VideoFile, source=D:\BienBac\Data\Videos\biển số 1.avi
+2026-12-04 09:34:18.929 +07:00 [INF] Camera 2: enable=False, type=VideoFile, source=D:\BienBac\Data\Videos\biển số 2.avi
+2026-12-04 09:34:18.929 +07:00 [INF] Camera 3: enable=False, type=VideoFile, source=D:\BienBac\Data\Videos\khói cháy 1.avi
+2026-12-04 09:34:18.929 +07:00 [INF] Camera 4: enable=False, type=VideoFile, source=D:\BienBac\Data\Videos\khói cháy 2.avi
+2026-12-04 09:34:18.929 +07:00 [INF] Camera 5: enable=False, type=VideoFile, source=D:\BienBac\Data\Videos\khói cháy 3.avi
+2026-12-04 09:34:18.929 +07:00 [INF] Camera 6: enable=False, type=VideoFile, source=D:\BienBac\Data\Videos\khói cháy 4.avi
+2026-12-04 09:34:18.929 +07:00 [INF] Camera 7: enable=True, type=PanasonicPro, source=222.252.14.254:83
+2026-12-04 09:34:19.226 +07:00 [INF] [KC-DIAG] CAM 8 StartAnalyze: CaptureMode=0 (0=Khong chup, 1=Chuyen dong, 2=Chu ky), isChay=False, GPS rong=False
+2026-12-04 09:34:19.314 +07:00 [INF] Camera 222.252.14.254:83 dùng RTSP qua HTTP
+2026-12-04 09:34:25.053 +07:00 [INF] Login: Quản trị viên
+2026-12-04 09:34:30.064 +07:00 [INF] Mở thiết lập Camera 7
+2026-12-04 09:38:48.605 +07:00 [INF] ########################################################################################
+2026-12-04 09:38:48.628 +07:00 [INF] Start Application
+2026-12-04 09:38:48.788 +07:00 [INF] Camera 1: enable=False, type=VideoFile, source=D:\BienBac\Data\Videos\biển số 1.avi
+2026-12-04 09:38:48.788 +07:00 [INF] Camera 2: enable=False, type=VideoFile, source=D:\BienBac\Data\Videos\biển số 2.avi
+2026-12-04 09:38:48.788 +07:00 [INF] Camera 3: enable=False, type=VideoFile, source=D:\BienBac\Data\Videos\khói cháy 1.avi
+2026-12-04 09:38:48.788 +07:00 [INF] Camera 4: enable=False, type=VideoFile, source=D:\BienBac\Data\Videos\khói cháy 2.avi
+2026-12-04 09:38:48.788 +07:00 [INF] Camera 5: enable=False, type=VideoFile, source=D:\BienBac\Data\Videos\khói cháy 3.avi
+2026-12-04 09:38:48.788 +07:00 [INF] Camera 6: enable=False, type=VideoFile, source=D:\BienBac\Data\Videos\khói cháy 4.avi
+2026-12-04 09:38:48.788 +07:00 [INF] Camera 7: enable=True, type=PanasonicPro, source=222.252.14.254:83
+2026-12-04 09:38:49.075 +07:00 [INF] [KC-DIAG] CAM 8 StartAnalyze: CaptureMode=0 (0=Khong chup, 1=Chuyen dong, 2=Chu ky), isChay=False, GPS rong=False
+2026-12-04 09:38:49.164 +07:00 [INF] Camera 222.252.14.254:83 dùng RTSP qua HTTP
+2026-12-04 09:38:54.107 +07:00 [INF] Login: Quản trị viên
+2026-12-04 10:05:24.674 +07:00 [INF] Mở thiết lập Camera 7
+2026-12-04 10:06:03.267 +07:00 [INF] Stop Lane Analyze - Camera
+2026-12-04 10:06:03.366 +07:00 [INF] RTSP qua HTTP 222.252.14.254:83 đóng kết nối: Unable to read data from the transport connection: An existing connection was forcibly closed by the remote host.
+2026-12-04 10:06:03.393 +07:00 [INF] Ngắt camera 7: 127 ms
+2026-12-04 10:06:03.464 +07:00 [INF] Camera 1: enable=False, type=VideoFile, source=D:\BienBac\Data\Videos\biển số 1.avi
+2026-12-04 10:06:03.464 +07:00 [INF] Camera 2: enable=False, type=VideoFile, source=D:\BienBac\Data\Videos\biển số 2.avi
+2026-12-04 10:06:03.464 +07:00 [INF] Camera 3: enable=False, type=VideoFile, source=D:\BienBac\Data\Videos\khói cháy 1.avi
+2026-12-04 10:06:03.464 +07:00 [INF] Camera 4: enable=False, type=VideoFile, source=D:\BienBac\Data\Videos\khói cháy 2.avi
+2026-12-04 10:06:03.464 +07:00 [INF] Camera 5: enable=False, type=VideoFile, source=D:\BienBac\Data\Videos\khói cháy 3.avi
+2026-12-04 10:06:03.464 +07:00 [INF] Camera 6: enable=False, type=VideoFile, source=D:\BienBac\Data\Videos\khói cháy 4.avi
+2026-12-04 10:06:03.464 +07:00 [INF] Camera 7: enable=True, type=PanasonicPro, source=222.252.14.254:83
+2026-12-04 10:06:03.493 +07:00 [INF] [KC-DIAG] CAM 8 StartAnalyze: CaptureMode=0 (0=Khong chup, 1=Chuyen dong, 2=Chu ky), isChay=False, GPS rong=False
+2026-12-04 10:06:03.493 +07:00 [INF] Chạy lại camera 7: 27 ms
+2026-12-04 10:06:05.436 +07:00 [INF] Stop Lane Analyze - Camera
+2026-12-04 10:06:05.459 +07:00 [INF] Gửi tín hiệu dừng camera 7: 23 ms
+2026-12-04 10:06:05.492 +07:00 [INF] RTSP qua HTTP 222.252.14.254:83 đóng kết nối: Unable to read data from the transport connection: An existing connection was forcibly closed by the remote host.
+2026-12-04 10:06:05.505 +07:00 [INF] Ngắt camera 7: 45 ms
+2026-12-04 10:06:05.602 +07:00 [INF] [KC-DIAG] CAM 8 StartAnalyze: CaptureMode=0 (0=Khong chup, 1=Chuyen dong, 2=Chu ky), isChay=False, GPS rong=False
+2026-12-04 10:06:18.972 +07:00 [INF] Cap nhat thong tin CMS-AIS 04/12/2026 10:06:18
+2026-12-04 10:06:18.972 +07:00 [INF] Cap nhat thong tin CAM CMS-AIS 04/12/2026 10:06:18
+2026-12-04 10:06:19.991 +07:00 [INF] Camera 1: enable=False, type=VideoFile, source=D:\BienBac\Data\Videos\biển số 1.avi
+2026-12-04 10:06:19.991 +07:00 [INF] Camera 2: enable=False, type=VideoFile, source=D:\BienBac\Data\Videos\biển số 2.avi
+2026-12-04 10:06:19.991 +07:00 [INF] Camera 3: enable=False, type=VideoFile, source=D:\BienBac\Data\Videos\khói cháy 1.avi
+2026-12-04 10:06:19.991 +07:00 [INF] Camera 4: enable=False, type=VideoFile, source=D:\BienBac\Data\Videos\khói cháy 2.avi
+2026-12-04 10:06:19.991 +07:00 [INF] Camera 5: enable=False, type=VideoFile, source=D:\BienBac\Data\Videos\khói cháy 3.avi
+2026-12-04 10:06:19.991 +07:00 [INF] Camera 6: enable=False, type=VideoFile, source=D:\BienBac\Data\Videos\khói cháy 4.avi
+2026-12-04 10:06:19.991 +07:00 [INF] Camera 7: enable=True, type=PanasonicPro, source=222.252.14.254:83
+2026-12-04 10:06:20.029 +07:00 [INF] Camera 1: enable=False, type=VideoFile, source=D:\BienBac\Data\Videos\biển số 1.avi
+2026-12-04 10:06:20.029 +07:00 [INF] Camera 2: enable=False, type=VideoFile, source=D:\BienBac\Data\Videos\biển số 2.avi
+2026-12-04 10:06:20.029 +07:00 [INF] Camera 3: enable=False, type=VideoFile, source=D:\BienBac\Data\Videos\khói cháy 1.avi
+2026-12-04 10:06:20.029 +07:00 [INF] Camera 4: enable=False, type=VideoFile, source=D:\BienBac\Data\Videos\khói cháy 2.avi
+2026-12-04 10:06:20.029 +07:00 [INF] Camera 5: enable=False, type=VideoFile, source=D:\BienBac\Data\Videos\khói cháy 3.avi
+2026-12-04 10:06:20.029 +07:00 [INF] Camera 6: enable=False, type=VideoFile, source=D:\BienBac\Data\Videos\khói cháy 4.avi
+2026-12-04 10:06:20.029 +07:00 [INF] Camera 7: enable=True, type=PanasonicPro, source=222.252.14.254:83
+2026-12-04 10:06:58.344 +07:00 [INF] Mở thiết lập Camera 7
+2026-12-04 10:07:02.839 +07:00 [INF] Stop Lane Analyze - Camera
+2026-12-04 10:07:02.898 +07:00 [INF] RTSP qua HTTP 222.252.14.254:83 đóng kết nối: Unable to read data from the transport connection: An existing connection was forcibly closed by the remote host.
+2026-12-04 10:07:02.916 +07:00 [INF] Ngắt camera 7: 78 ms
+2026-12-04 10:07:02.924 +07:00 [INF] Camera 1: enable=False, type=VideoFile, source=D:\BienBac\Data\Videos\biển số 1.avi
+2026-12-04 10:07:02.924 +07:00 [INF] Camera 2: enable=False, type=VideoFile, source=D:\BienBac\Data\Videos\biển số 2.avi
+2026-12-04 10:07:02.925 +07:00 [INF] Camera 3: enable=False, type=VideoFile, source=D:\BienBac\Data\Videos\khói cháy 1.avi
+2026-12-04 10:07:02.925 +07:00 [INF] Camera 4: enable=False, type=VideoFile, source=D:\BienBac\Data\Videos\khói cháy 2.avi
+2026-12-04 10:07:02.925 +07:00 [INF] Camera 5: enable=False, type=VideoFile, source=D:\BienBac\Data\Videos\khói cháy 3.avi
+2026-12-04 10:07:02.925 +07:00 [INF] Camera 6: enable=False, type=VideoFile, source=D:\BienBac\Data\Videos\khói cháy 4.avi
+2026-12-04 10:07:02.925 +07:00 [INF] Camera 7: enable=True, type=PanasonicPro, source=222.252.14.254:83
+2026-12-04 10:07:02.950 +07:00 [INF] [KC-DIAG] CAM 8 StartAnalyze: CaptureMode=0 (0=Khong chup, 1=Chuyen dong, 2=Chu ky), isChay=False, GPS rong=False
+2026-12-04 10:07:02.950 +07:00 [INF] Chạy lại camera 7: 24 ms
+2026-12-04 10:07:03.009 +07:00 [INF] RTSP qua HTTP 222.252.14.254:83 đóng kết nối: Camera không nhận RTSP qua HTTP: HTTP/1.0 401 Unauthorized
+2026-12-04 10:07:03.012 +07:00 [ERR] CAM: 8-Camera error: open video source failed: rtsp://admin:TayHo@12345@127.0.0.1:59631/MediaInput/h264. Invalid data found when processing input
+2026-12-04 10:07:07.407 +07:00 [INF] Mở thiết lập Camera 7
+2026-12-04 10:07:19.289 +07:00 [INF] Stop Lane Analyze - Camera
+2026-12-04 10:07:19.338 +07:00 [INF] Ngắt camera 7: 48 ms
+2026-12-04 10:07:19.347 +07:00 [INF] Camera 1: enable=False, type=VideoFile, source=D:\BienBac\Data\Videos\biển số 1.avi
+2026-12-04 10:07:19.347 +07:00 [INF] Camera 2: enable=False, type=VideoFile, source=D:\BienBac\Data\Videos\biển số 2.avi
+2026-12-04 10:07:19.347 +07:00 [INF] Camera 3: enable=False, type=VideoFile, source=D:\BienBac\Data\Videos\khói cháy 1.avi
+2026-12-04 10:07:19.347 +07:00 [INF] Camera 4: enable=False, type=VideoFile, source=D:\BienBac\Data\Videos\khói cháy 2.avi
+2026-12-04 10:07:19.347 +07:00 [INF] Camera 5: enable=False, type=VideoFile, source=D:\BienBac\Data\Videos\khói cháy 3.avi
+2026-12-04 10:07:19.347 +07:00 [INF] Camera 6: enable=False, type=VideoFile, source=D:\BienBac\Data\Videos\khói cháy 4.avi
+2026-12-04 10:07:19.347 +07:00 [INF] Camera 7: enable=True, type=PanasonicPro, source=222.252.14.254:83
+2026-12-04 10:07:19.366 +07:00 [INF] [KC-DIAG] CAM 8 StartAnalyze: CaptureMode=0 (0=Khong chup, 1=Chuyen dong, 2=Chu ky), isChay=False, GPS rong=False
+2026-12-04 10:07:19.366 +07:00 [INF] Chạy lại camera 7: 19 ms
+2026-12-04 10:07:21.064 +07:00 [INF] Stop Lane Analyze - Camera
+2026-12-04 10:07:21.089 +07:00 [INF] Gửi tín hiệu dừng camera 7: 25 ms
+2026-12-04 10:07:21.134 +07:00 [INF] RTSP qua HTTP 222.252.14.254:83 đóng kết nối: Unable to read data from the transport connection: An existing connection was forcibly closed by the remote host.
+2026-12-04 10:07:21.189 +07:00 [INF] Ngắt camera 7: 99 ms
+2026-12-04 10:07:21.291 +07:00 [INF] [KC-DIAG] CAM 8 StartAnalyze: CaptureMode=0 (0=Khong chup, 1=Chuyen dong, 2=Chu ky), isChay=False, GPS rong=False
+2026-12-04 10:07:39.343 +07:00 [INF] Mở thiết lập Camera 7
+2026-12-04 10:07:45.107 +07:00 [INF] Stop Lane Analyze - Camera
+2026-12-04 10:07:45.191 +07:00 [INF] RTSP qua HTTP 222.252.14.254:83 đóng kết nối: Unable to read data from the transport connection: An existing connection was forcibly closed by the remote host.
+2026-12-04 10:07:45.238 +07:00 [INF] Ngắt camera 7: 131 ms
+2026-12-04 10:07:45.247 +07:00 [INF] Camera 1: enable=False, type=VideoFile, source=D:\BienBac\Data\Videos\biển số 1.avi
+2026-12-04 10:07:45.247 +07:00 [INF] Camera 2: enable=False, type=VideoFile, source=D:\BienBac\Data\Videos\biển số 2.avi
+2026-12-04 10:07:45.247 +07:00 [INF] Camera 3: enable=False, type=VideoFile, source=D:\BienBac\Data\Videos\khói cháy 1.avi
+2026-12-04 10:07:45.247 +07:00 [INF] Camera 4: enable=False, type=VideoFile, source=D:\BienBac\Data\Videos\khói cháy 2.avi
+2026-12-04 10:07:45.247 +07:00 [INF] Camera 5: enable=False, type=VideoFile, source=D:\BienBac\Data\Videos\khói cháy 3.avi
+2026-12-04 10:07:45.247 +07:00 [INF] Camera 6: enable=False, type=VideoFile, source=D:\BienBac\Data\Videos\khói cháy 4.avi
+2026-12-04 10:07:45.247 +07:00 [INF] Camera 7: enable=True, type=PanasonicPro, source=222.252.14.254:83
+2026-12-04 10:07:45.271 +07:00 [INF] [KC-DIAG] CAM 8 StartAnalyze: CaptureMode=0 (0=Khong chup, 1=Chuyen dong, 2=Chu ky), isChay=False, GPS rong=False
+2026-12-04 10:07:45.271 +07:00 [INF] Chạy lại camera 7: 25 ms
+2026-12-04 10:07:46.273 +07:00 [INF] Stop Lane Analyze - Camera
+2026-12-04 10:07:46.297 +07:00 [INF] Gửi tín hiệu dừng camera 7: 23 ms
+2026-12-04 10:07:46.319 +07:00 [INF] RTSP qua HTTP 222.252.14.254:83 đóng kết nối: Unable to read data from the transport connection: An existing connection was forcibly closed by the remote host.
+2026-12-04 10:07:46.337 +07:00 [INF] Ngắt camera 7: 39 ms
+2026-12-04 10:07:46.423 +07:00 [INF] [KC-DIAG] CAM 8 StartAnalyze: CaptureMode=0 (0=Khong chup, 1=Chuyen dong, 2=Chu ky), isChay=False, GPS rong=False
+2026-12-04 10:07:48.987 +07:00 [INF] Cap nhat thong tin CMS-AIS 04/12/2026 10:07:48
+2026-12-04 10:07:48.987 +07:00 [INF] Cap nhat thong tin CAM CMS-AIS 04/12/2026 10:07:48
+2026-12-04 10:07:49.987 +07:00 [INF] Camera 1: enable=False, type=VideoFile, source=D:\BienBac\Data\Videos\biển số 1.avi
+2026-12-04 10:07:49.987 +07:00 [INF] Camera 2: enable=False, type=VideoFile, source=D:\BienBac\Data\Videos\biển số 2.avi
+2026-12-04 10:07:49.987 +07:00 [INF] Camera 3: enable=False, type=VideoFile, source=D:\BienBac\Data\Videos\khói cháy 1.avi
+2026-12-04 10:07:49.987 +07:00 [INF] Camera 4: enable=False, type=VideoFile, source=D:\BienBac\Data\Videos\khói cháy 2.avi
+2026-12-04 10:07:49.987 +07:00 [INF] Camera 5: enable=False, type=VideoFile, source=D:\BienBac\Data\Videos\khói cháy 3.avi
+2026-12-04 10:07:49.987 +07:00 [INF] Camera 6: enable=False, type=VideoFile, source=D:\BienBac\Data\Videos\khói cháy 4.avi
+2026-12-04 10:07:49.987 +07:00 [INF] Camera 7: enable=True, type=PanasonicPro, source=222.252.14.254:83
+2026-12-04 10:07:50.005 +07:00 [INF] Camera 1: enable=False, type=VideoFile, source=D:\BienBac\Data\Videos\biển số 1.avi
+2026-12-04 10:07:50.005 +07:00 [INF] Camera 2: enable=False, type=VideoFile, source=D:\BienBac\Data\Videos\biển số 2.avi
+2026-12-04 10:07:50.005 +07:00 [INF] Camera 3: enable=False, type=VideoFile, source=D:\BienBac\Data\Videos\khói cháy 1.avi
+2026-12-04 10:07:50.005 +07:00 [INF] Camera 4: enable=False, type=VideoFile, source=D:\BienBac\Data\Videos\khói cháy 2.avi
+2026-12-04 10:07:50.005 +07:00 [INF] Camera 5: enable=False, type=VideoFile, source=D:\BienBac\Data\Videos\khói cháy 3.avi
+2026-12-04 10:07:50.005 +07:00 [INF] Camera 6: enable=False, type=VideoFile, source=D:\BienBac\Data\Videos\khói cháy 4.avi
+2026-12-04 10:07:50.005 +07:00 [INF] Camera 7: enable=True, type=PanasonicPro, source=222.252.14.254:83
+2026-12-04 10:44:04.888 +07:00 [INF] Mở thiết lập Camera 7
+2026-12-04 10:44:20.509 +07:00 [INF] Stop Lane Analyze - Camera
+2026-12-04 10:44:20.642 +07:00 [INF] RTSP qua HTTP 222.252.14.254:83 đóng kết nối: Unable to read data from the transport connection: An existing connection was forcibly closed by the remote host.
+2026-12-04 10:44:20.717 +07:00 [INF] Ngắt camera 7: 207 ms
+2026-12-04 10:44:20.752 +07:00 [INF] Camera 1: enable=False, type=VideoFile, source=D:\BienBac\Data\Videos\biển số 1.avi
+2026-12-04 10:44:20.752 +07:00 [INF] Camera 2: enable=False, type=VideoFile, source=D:\BienBac\Data\Videos\biển số 2.avi
+2026-12-04 10:44:20.752 +07:00 [INF] Camera 3: enable=False, type=VideoFile, source=D:\BienBac\Data\Videos\khói cháy 1.avi
+2026-12-04 10:44:20.752 +07:00 [INF] Camera 4: enable=False, type=VideoFile, source=D:\BienBac\Data\Videos\khói cháy 2.avi
+2026-12-04 10:44:20.752 +07:00 [INF] Camera 5: enable=False, type=VideoFile, source=D:\BienBac\Data\Videos\khói cháy 3.avi
+2026-12-04 10:44:20.752 +07:00 [INF] Camera 6: enable=False, type=VideoFile, source=D:\BienBac\Data\Videos\khói cháy 4.avi
+2026-12-04 10:44:20.752 +07:00 [INF] Camera 7: enable=True, type=PanasonicPro, source=222.252.14.254:83
+2026-12-04 10:44:20.777 +07:00 [INF] [KC-DIAG] CAM 8 StartAnalyze: CaptureMode=0 (0=Khong chup, 1=Chuyen dong, 2=Chu ky), isChay=False, GPS rong=False
+2026-12-04 10:44:20.777 +07:00 [INF] Chạy lại camera 7: 24 ms
+2026-12-04 10:44:21.488 +07:00 [INF] Stop Lane Analyze - Camera
+2026-12-04 10:44:21.513 +07:00 [INF] Gửi tín hiệu dừng camera 7: 25 ms
+2026-12-04 10:44:21.536 +07:00 [INF] RTSP qua HTTP 222.252.14.254:83 đóng kết nối: Unable to read data from the transport connection: An existing connection was forcibly closed by the remote host.
+2026-12-04 10:44:21.566 +07:00 [INF] Ngắt camera 7: 51 ms
+2026-12-04 10:44:21.703 +07:00 [INF] [KC-DIAG] CAM 8 StartAnalyze: CaptureMode=0 (0=Khong chup, 1=Chuyen dong, 2=Chu ky), isChay=False, GPS rong=False
+2026-12-04 10:44:40.359 +07:00 [INF] Mở thiết lập Camera 7
+2026-12-04 10:44:49.065 +07:00 [INF] Cap nhat thong tin CMS-AIS 04/12/2026 10:44:49
+2026-12-04 10:44:49.065 +07:00 [INF] Cap nhat thong tin CAM CMS-AIS 04/12/2026 10:44:49
+2026-12-04 10:44:49.213 +07:00 [INF] Stop Lane Analyze - Camera
+2026-12-04 10:44:49.261 +07:00 [INF] RTSP qua HTTP 222.252.14.254:83 đóng kết nối: Unable to read data from the transport connection: An existing connection was forcibly closed by the remote host.
+2026-12-04 10:44:49.280 +07:00 [INF] Ngắt camera 7: 66 ms
+2026-12-04 10:44:49.302 +07:00 [INF] Camera 1: enable=False, type=VideoFile, source=D:\BienBac\Data\Videos\biển số 1.avi
+2026-12-04 10:44:49.302 +07:00 [INF] Camera 2: enable=False, type=VideoFile, source=D:\BienBac\Data\Videos\biển số 2.avi
+2026-12-04 10:44:49.302 +07:00 [INF] Camera 3: enable=False, type=VideoFile, source=D:\BienBac\Data\Videos\khói cháy 1.avi
+2026-12-04 10:44:49.302 +07:00 [INF] Camera 4: enable=False, type=VideoFile, source=D:\BienBac\Data\Videos\khói cháy 2.avi
+2026-12-04 10:44:49.302 +07:00 [INF] Camera 5: enable=False, type=VideoFile, source=D:\BienBac\Data\Videos\khói cháy 3.avi
+2026-12-04 10:44:49.302 +07:00 [INF] Camera 6: enable=False, type=VideoFile, source=D:\BienBac\Data\Videos\khói cháy 4.avi
+2026-12-04 10:44:49.302 +07:00 [INF] Camera 7: enable=True, type=PanasonicPro, source=222.252.14.254:83
+2026-12-04 10:44:49.349 +07:00 [INF] [KC-DIAG] CAM 8 StartAnalyze: CaptureMode=0 (0=Khong chup, 1=Chuyen dong, 2=Chu ky), isChay=False, GPS rong=False
+2026-12-04 10:44:49.349 +07:00 [INF] Chạy lại camera 7: 47 ms
+2026-12-04 10:44:50.034 +07:00 [INF] Stop Lane Analyze - Camera
+2026-12-04 10:44:50.059 +07:00 [INF] Gửi tín hiệu dừng camera 7: 25 ms
+2026-12-04 10:44:50.076 +07:00 [INF] Camera 1: enable=False, type=VideoFile, source=D:\BienBac\Data\Videos\biển số 1.avi
+2026-12-04 10:44:50.076 +07:00 [INF] Camera 2: enable=False, type=VideoFile, source=D:\BienBac\Data\Videos\biển số 2.avi
+2026-12-04 10:44:50.076 +07:00 [INF] Camera 3: enable=False, type=VideoFile, source=D:\BienBac\Data\Videos\khói cháy 1.avi
+2026-12-04 10:44:50.076 +07:00 [INF] Camera 4: enable=False, type=VideoFile, source=D:\BienBac\Data\Videos\khói cháy 2.avi
+2026-12-04 10:44:50.076 +07:00 [INF] Camera 5: enable=False, type=VideoFile, source=D:\BienBac\Data\Videos\khói cháy 3.avi
+2026-12-04 10:44:50.076 +07:00 [INF] Camera 6: enable=False, type=VideoFile, source=D:\BienBac\Data\Videos\khói cháy 4.avi
+2026-12-04 10:44:50.076 +07:00 [INF] Camera 7: enable=True, type=PanasonicPro, source=222.252.14.254:83
+2026-12-04 10:44:50.103 +07:00 [INF] Camera 1: enable=False, type=VideoFile, source=D:\BienBac\Data\Videos\biển số 1.avi
+2026-12-04 10:44:50.103 +07:00 [INF] Camera 2: enable=False, type=VideoFile, source=D:\BienBac\Data\Videos\biển số 2.avi
+2026-12-04 10:44:50.103 +07:00 [INF] Camera 3: enable=False, type=VideoFile, source=D:\BienBac\Data\Videos\khói cháy 1.avi
+2026-12-04 10:44:50.103 +07:00 [INF] Camera 4: enable=False, type=VideoFile, source=D:\BienBac\Data\Videos\khói cháy 2.avi
+2026-12-04 10:44:50.103 +07:00 [INF] Camera 5: enable=False, type=VideoFile, source=D:\BienBac\Data\Videos\khói cháy 3.avi
+2026-12-04 10:44:50.103 +07:00 [INF] Camera 6: enable=False, type=VideoFile, source=D:\BienBac\Data\Videos\khói cháy 4.avi
+2026-12-04 10:44:50.103 +07:00 [INF] Camera 7: enable=True, type=PanasonicPro, source=222.252.14.254:83
+2026-12-04 10:44:50.113 +07:00 [INF] RTSP qua HTTP 222.252.14.254:83 đóng kết nối: Unable to read data from the transport connection: An existing connection was forcibly closed by the remote host.
+2026-12-04 10:44:50.126 +07:00 [INF] Ngắt camera 7: 67 ms
+2026-12-04 10:44:50.307 +07:00 [INF] [KC-DIAG] CAM 8 StartAnalyze: CaptureMode=0 (0=Khong chup, 1=Chuyen dong, 2=Chu ky), isChay=False, GPS rong=False
+2026-12-04 10:45:07.919 +07:00 [INF] Mở thiết lập Camera 7
+2026-12-04 10:45:11.718 +07:00 [INF] Stop Lane Analyze - Camera
+2026-12-04 10:45:11.813 +07:00 [INF] RTSP qua HTTP 222.252.14.254:83 đóng kết nối: Unable to read data from the transport connection: An existing connection was forcibly closed by the remote host.
+2026-12-04 10:45:11.831 +07:00 [INF] Ngắt camera 7: 113 ms
+2026-12-04 10:45:11.842 +07:00 [INF] Camera 1: enable=False, type=VideoFile, source=D:\BienBac\Data\Videos\biển số 1.avi
+2026-12-04 10:45:11.842 +07:00 [INF] Camera 2: enable=False, type=VideoFile, source=D:\BienBac\Data\Videos\biển số 2.avi
+2026-12-04 10:45:11.842 +07:00 [INF] Camera 3: enable=False, type=VideoFile, source=D:\BienBac\Data\Videos\khói cháy 1.avi
+2026-12-04 10:45:11.842 +07:00 [INF] Camera 4: enable=False, type=VideoFile, source=D:\BienBac\Data\Videos\khói cháy 2.avi
+2026-12-04 10:45:11.842 +07:00 [INF] Camera 5: enable=False, type=VideoFile, source=D:\BienBac\Data\Videos\khói cháy 3.avi
+2026-12-04 10:45:11.842 +07:00 [INF] Camera 6: enable=False, type=VideoFile, source=D:\BienBac\Data\Videos\khói cháy 4.avi
+2026-12-04 10:45:11.842 +07:00 [INF] Camera 7: enable=True, type=PanasonicPro, source=222.252.14.254:83
+2026-12-04 10:45:11.865 +07:00 [INF] [KC-DIAG] CAM 8 StartAnalyze: CaptureMode=0 (0=Khong chup, 1=Chuyen dong, 2=Chu ky), isChay=False, GPS rong=False
+2026-12-04 10:45:11.865 +07:00 [INF] Chạy lại camera 7: 22 ms
+2026-12-04 10:45:12.691 +07:00 [INF] Stop Lane Analyze - Camera
+2026-12-04 10:45:12.715 +07:00 [INF] Gửi tín hiệu dừng camera 7: 23 ms
+2026-12-04 10:45:12.738 +07:00 [INF] RTSP qua HTTP 222.252.14.254:83 đóng kết nối: Unable to read data from the transport connection: An existing connection was forcibly closed by the remote host.
+2026-12-04 10:45:12.761 +07:00 [INF] Ngắt camera 7: 46 ms
+2026-12-04 10:45:12.865 +07:00 [INF] [KC-DIAG] CAM 8 StartAnalyze: CaptureMode=0 (0=Khong chup, 1=Chuyen dong, 2=Chu ky), isChay=False, GPS rong=False
+2026-12-04 10:45:19.059 +07:00 [INF] Cap nhat thong tin CMS-AIS 04/12/2026 10:45:19
+2026-12-04 10:45:19.059 +07:00 [INF] Cap nhat thong tin CAM CMS-AIS 04/12/2026 10:45:19
+2026-12-04 10:45:20.069 +07:00 [INF] Camera 1: enable=False, type=VideoFile, source=D:\BienBac\Data\Videos\biển số 1.avi
+2026-12-04 10:45:20.069 +07:00 [INF] Camera 2: enable=False, type=VideoFile, source=D:\BienBac\Data\Videos\biển số 2.avi
+2026-12-04 10:45:20.069 +07:00 [INF] Camera 3: enable=False, type=VideoFile, source=D:\BienBac\Data\Videos\khói cháy 1.avi
+2026-12-04 10:45:20.069 +07:00 [INF] Camera 4: enable=False, type=VideoFile, source=D:\BienBac\Data\Videos\khói cháy 2.avi
+2026-12-04 10:45:20.069 +07:00 [INF] Camera 5: enable=False, type=VideoFile, source=D:\BienBac\Data\Videos\khói cháy 3.avi
+2026-12-04 10:45:20.069 +07:00 [INF] Camera 6: enable=False, type=VideoFile, source=D:\BienBac\Data\Videos\khói cháy 4.avi
+2026-12-04 10:45:20.069 +07:00 [INF] Camera 7: enable=True, type=PanasonicPro, source=222.252.14.254:83
+2026-12-04 10:45:20.135 +07:00 [INF] Camera 1: enable=False, type=VideoFile, source=D:\BienBac\Data\Videos\biển số 1.avi
+2026-12-04 10:45:20.135 +07:00 [INF] Camera 2: enable=False, type=VideoFile, source=D:\BienBac\Data\Videos\biển số 2.avi
+2026-12-04 10:45:20.135 +07:00 [INF] Camera 3: enable=False, type=VideoFile, source=D:\BienBac\Data\Videos\khói cháy 1.avi
+2026-12-04 10:45:20.135 +07:00 [INF] Camera 4: enable=False, type=VideoFile, source=D:\BienBac\Data\Videos\khói cháy 2.avi
+2026-12-04 10:45:20.135 +07:00 [INF] Camera 5: enable=False, type=VideoFile, source=D:\BienBac\Data\Videos\khói cháy 3.avi
+2026-12-04 10:45:20.135 +07:00 [INF] Camera 6: enable=False, type=VideoFile, source=D:\BienBac\Data\Videos\khói cháy 4.avi
+2026-12-04 10:45:20.135 +07:00 [INF] Camera 7: enable=True, type=PanasonicPro, source=222.252.14.254:83
+2026-12-04 10:45:56.696 +07:00 [INF] Mở thiết lập Camera 7
+2026-12-04 10:46:02.665 +07:00 [INF] Stop Lane Analyze - Camera
+2026-12-04 10:46:02.787 +07:00 [INF] RTSP qua HTTP 222.252.14.254:83 đóng kết nối: Unable to read data from the transport connection: An existing connection was forcibly closed by the remote host.
+2026-12-04 10:46:02.812 +07:00 [INF] Ngắt camera 7: 146 ms
+2026-12-04 10:46:02.820 +07:00 [INF] Camera 1: enable=False, type=VideoFile, source=D:\BienBac\Data\Videos\biển số 1.avi
+2026-12-04 10:46:02.820 +07:00 [INF] Camera 2: enable=False, type=VideoFile, source=D:\BienBac\Data\Videos\biển số 2.avi
+2026-12-04 10:46:02.820 +07:00 [INF] Camera 3: enable=False, type=VideoFile, source=D:\BienBac\Data\Videos\khói cháy 1.avi
+2026-12-04 10:46:02.820 +07:00 [INF] Camera 4: enable=False, type=VideoFile, source=D:\BienBac\Data\Videos\khói cháy 2.avi
+2026-12-04 10:46:02.820 +07:00 [INF] Camera 5: enable=False, type=VideoFile, source=D:\BienBac\Data\Videos\khói cháy 3.avi
+2026-12-04 10:46:02.820 +07:00 [INF] Camera 6: enable=False, type=VideoFile, source=D:\BienBac\Data\Videos\khói cháy 4.avi
+2026-12-04 10:46:02.820 +07:00 [INF] Camera 7: enable=True, type=PanasonicPro, source=222.252.14.254:83
+2026-12-04 10:46:02.875 +07:00 [INF] [KC-DIAG] CAM 8 StartAnalyze: CaptureMode=0 (0=Khong chup, 1=Chuyen dong, 2=Chu ky), isChay=False, GPS rong=False
+2026-12-04 10:46:02.875 +07:00 [INF] Chạy lại camera 7: 55 ms
+2026-12-04 10:46:03.361 +07:00 [INF] Stop Lane Analyze - Camera
+2026-12-04 10:46:03.385 +07:00 [INF] Gửi tín hiệu dừng camera 7: 24 ms
+2026-12-04 10:46:03.406 +07:00 [INF] RTSP qua HTTP 222.252.14.254:83 đóng kết nối: Unable to read data from the transport connection: An existing connection was forcibly closed by the remote host.
+2026-12-04 10:46:03.427 +07:00 [INF] Ngắt camera 7: 41 ms
+2026-12-04 10:46:03.523 +07:00 [INF] [KC-DIAG] CAM 8 StartAnalyze: CaptureMode=0 (0=Khong chup, 1=Chuyen dong, 2=Chu ky), isChay=False, GPS rong=False
+2026-12-04 10:46:19.067 +07:00 [INF] Cap nhat thong tin CMS-AIS 04/12/2026 10:46:19
+2026-12-04 10:46:19.067 +07:00 [INF] Cap nhat thong tin CAM CMS-AIS 04/12/2026 10:46:19
+2026-12-04 10:46:20.071 +07:00 [INF] Camera 1: enable=False, type=VideoFile, source=D:\BienBac\Data\Videos\biển số 1.avi
+2026-12-04 10:46:20.071 +07:00 [INF] Camera 2: enable=False, type=VideoFile, source=D:\BienBac\Data\Videos\biển số 2.avi
+2026-12-04 10:46:20.071 +07:00 [INF] Camera 3: enable=False, type=VideoFile, source=D:\BienBac\Data\Videos\khói cháy 1.avi
+2026-12-04 10:46:20.071 +07:00 [INF] Camera 4: enable=False, type=VideoFile, source=D:\BienBac\Data\Videos\khói cháy 2.avi
+2026-12-04 10:46:20.071 +07:00 [INF] Camera 5: enable=False, type=VideoFile, source=D:\BienBac\Data\Videos\khói cháy 3.avi
+2026-12-04 10:46:20.071 +07:00 [INF] Camera 6: enable=False, type=VideoFile, source=D:\BienBac\Data\Videos\khói cháy 4.avi
+2026-12-04 10:46:20.071 +07:00 [INF] Camera 7: enable=True, type=PanasonicPro, source=222.252.14.254:83
+2026-12-04 10:46:20.091 +07:00 [INF] Camera 1: enable=False, type=VideoFile, source=D:\BienBac\Data\Videos\biển số 1.avi
+2026-12-04 10:46:20.091 +07:00 [INF] Camera 2: enable=False, type=VideoFile, source=D:\BienBac\Data\Videos\biển số 2.avi
+2026-12-04 10:46:20.091 +07:00 [INF] Camera 3: enable=False, type=VideoFile, source=D:\BienBac\Data\Videos\khói cháy 1.avi
+2026-12-04 10:46:20.091 +07:00 [INF] Camera 4: enable=False, type=VideoFile, source=D:\BienBac\Data\Videos\khói cháy 2.avi
+2026-12-04 10:46:20.091 +07:00 [INF] Camera 5: enable=False, type=VideoFile, source=D:\BienBac\Data\Videos\khói cháy 3.avi
+2026-12-04 10:46:20.091 +07:00 [INF] Camera 6: enable=False, type=VideoFile, source=D:\BienBac\Data\Videos\khói cháy 4.avi
+2026-12-04 10:46:20.091 +07:00 [INF] Camera 7: enable=True, type=PanasonicPro, source=222.252.14.254:83
+2026-12-04 10:48:52.168 +07:00 [INF] ########################################################################################
+2026-12-04 10:48:52.189 +07:00 [INF] Start Application
+2026-12-04 10:48:52.351 +07:00 [INF] Camera 1: enable=False, type=VideoFile, source=D:\BienBac\Data\Videos\biển số 1.avi
+2026-12-04 10:48:52.351 +07:00 [INF] Camera 2: enable=False, type=VideoFile, source=D:\BienBac\Data\Videos\biển số 2.avi
+2026-12-04 10:48:52.351 +07:00 [INF] Camera 3: enable=False, type=VideoFile, source=D:\BienBac\Data\Videos\khói cháy 1.avi
+2026-12-04 10:48:52.351 +07:00 [INF] Camera 4: enable=False, type=VideoFile, source=D:\BienBac\Data\Videos\khói cháy 2.avi
+2026-12-04 10:48:52.351 +07:00 [INF] Camera 5: enable=False, type=VideoFile, source=D:\BienBac\Data\Videos\khói cháy 3.avi
+2026-12-04 10:48:52.351 +07:00 [INF] Camera 6: enable=False, type=VideoFile, source=D:\BienBac\Data\Videos\khói cháy 4.avi
+2026-12-04 10:48:52.351 +07:00 [INF] Camera 7: enable=True, type=PanasonicPro, source=222.252.14.254:83
+2026-12-04 10:48:52.664 +07:00 [INF] [KC-DIAG] CAM 8 StartAnalyze: CaptureMode=0 (0=Khong chup, 1=Chuyen dong, 2=Chu ky), isChay=False, GPS rong=False
+2026-12-04 10:48:52.754 +07:00 [INF] Camera 222.252.14.254:83 dùng RTSP qua HTTP
+2026-12-04 10:48:59.552 +07:00 [INF] Login: Quản trị viên
+2026-12-04 10:52:06.585 +07:00 [INF] Mở thiết lập Camera 7
+2026-12-04 10:52:26.490 +07:00 [INF] Stop Lane Analyze - Camera
+2026-12-04 10:52:26.572 +07:00 [INF] RTSP qua HTTP 222.252.14.254:83 đóng kết nối: Unable to read data from the transport connection: An existing connection was forcibly closed by the remote host.
+2026-12-04 10:52:26.604 +07:00 [INF] RTSP 222.252.14.254:83 ngừng nhận từ camera: Unable to read data from the transport connection: A blocking operation was interrupted by a call to WSACancelBlockingCall.
+2026-12-04 10:52:26.616 +07:00 [INF] Ngắt camera 7: 126 ms
+2026-12-04 10:52:26.681 +07:00 [INF] Camera 1: enable=False, type=VideoFile, source=D:\BienBac\Data\Videos\biển số 1.avi
+2026-12-04 10:52:26.681 +07:00 [INF] Camera 2: enable=False, type=VideoFile, source=D:\BienBac\Data\Videos\biển số 2.avi
+2026-12-04 10:52:26.681 +07:00 [INF] Camera 3: enable=False, type=VideoFile, source=D:\BienBac\Data\Videos\khói cháy 1.avi
+2026-12-04 10:52:26.681 +07:00 [INF] Camera 4: enable=False, type=VideoFile, source=D:\BienBac\Data\Videos\khói cháy 2.avi
+2026-12-04 10:52:26.681 +07:00 [INF] Camera 5: enable=False, type=VideoFile, source=D:\BienBac\Data\Videos\khói cháy 3.avi
+2026-12-04 10:52:26.681 +07:00 [INF] Camera 6: enable=False, type=VideoFile, source=D:\BienBac\Data\Videos\khói cháy 4.avi
+2026-12-04 10:52:26.681 +07:00 [INF] Camera 7: enable=True, type=PanasonicPro, source=222.252.14.254:83
+2026-12-04 10:52:26.743 +07:00 [INF] [KC-DIAG] CAM 8 StartAnalyze: CaptureMode=0 (0=Khong chup, 1=Chuyen dong, 2=Chu ky), isChay=False, GPS rong=False
+2026-12-04 10:52:26.743 +07:00 [INF] Chạy lại camera 7: 62 ms
+2026-12-04 10:52:27.682 +07:00 [INF] Stop Lane Analyze - Camera
+2026-12-04 10:52:27.718 +07:00 [INF] Gửi tín hiệu dừng camera 7: 35 ms
+2026-12-04 10:52:27.861 +07:00 [INF] RTSP 222.252.14.254:83 ngừng nhận từ camera: Unable to read data from the transport connection: A blocking operation was interrupted by a call to WSACancelBlockingCall.
+2026-12-04 10:52:27.875 +07:00 [INF] Ngắt camera 7: 157 ms
+2026-12-04 10:52:28.005 +07:00 [INF] [KC-DIAG] CAM 8 StartAnalyze: CaptureMode=0 (0=Khong chup, 1=Chuyen dong, 2=Chu ky), isChay=False, GPS rong=False
+2026-12-04 10:52:52.517 +07:00 [INF] Cap nhat thong tin CMS-AIS 04/12/2026 10:52:52
+2026-12-04 10:52:52.517 +07:00 [INF] Cap nhat thong tin CAM CMS-AIS 04/12/2026 10:52:52
+2026-12-04 10:52:53.532 +07:00 [INF] Camera 1: enable=False, type=VideoFile, source=D:\BienBac\Data\Videos\biển số 1.avi
+2026-12-04 10:52:53.534 +07:00 [INF] Camera 2: enable=False, type=VideoFile, source=D:\BienBac\Data\Videos\biển số 2.avi
+2026-12-04 10:52:53.534 +07:00 [INF] Camera 3: enable=False, type=VideoFile, source=D:\BienBac\Data\Videos\khói cháy 1.avi
+2026-12-04 10:52:53.534 +07:00 [INF] Camera 4: enable=False, type=VideoFile, source=D:\BienBac\Data\Videos\khói cháy 2.avi
+2026-12-04 10:52:53.534 +07:00 [INF] Camera 5: enable=False, type=VideoFile, source=D:\BienBac\Data\Videos\khói cháy 3.avi
+2026-12-04 10:52:53.534 +07:00 [INF] Camera 6: enable=False, type=VideoFile, source=D:\BienBac\Data\Videos\khói cháy 4.avi
+2026-12-04 10:52:53.534 +07:00 [INF] Camera 7: enable=True, type=PanasonicPro, source=222.252.14.254:83
+2026-12-04 10:52:53.568 +07:00 [INF] Camera 1: enable=False, type=VideoFile, source=D:\BienBac\Data\Videos\biển số 1.avi
+2026-12-04 10:52:53.568 +07:00 [INF] Camera 2: enable=False, type=VideoFile, source=D:\BienBac\Data\Videos\biển số 2.avi
+2026-12-04 10:52:53.568 +07:00 [INF] Camera 3: enable=False, type=VideoFile, source=D:\BienBac\Data\Videos\khói cháy 1.avi
+2026-12-04 10:52:53.568 +07:00 [INF] Camera 4: enable=False, type=VideoFile, source=D:\BienBac\Data\Videos\khói cháy 2.avi
+2026-12-04 10:52:53.568 +07:00 [INF] Camera 5: enable=False, type=VideoFile, source=D:\BienBac\Data\Videos\khói cháy 3.avi
+2026-12-04 10:52:53.568 +07:00 [INF] Camera 6: enable=False, type=VideoFile, source=D:\BienBac\Data\Videos\khói cháy 4.avi
+2026-12-04 10:52:53.568 +07:00 [INF] Camera 7: enable=True, type=PanasonicPro, source=222.252.14.254:83
+2026-12-04 10:54:30.074 +07:00 [INF] Camera 1: enable=False, type=VideoFile, source=D:\BienBac\Data\Videos\biển số 1.avi
+2026-12-04 10:54:30.074 +07:00 [INF] Camera 2: enable=False, type=VideoFile, source=D:\BienBac\Data\Videos\biển số 2.avi
+2026-12-04 10:54:30.074 +07:00 [INF] Camera 3: enable=False, type=VideoFile, source=D:\BienBac\Data\Videos\khói cháy 1.avi
+2026-12-04 10:54:30.074 +07:00 [INF] Camera 4: enable=False, type=VideoFile, source=D:\BienBac\Data\Videos\khói cháy 2.avi
+2026-12-04 10:54:30.074 +07:00 [INF] Camera 5: enable=False, type=VideoFile, source=D:\BienBac\Data\Videos\khói cháy 3.avi
+2026-12-04 10:54:30.074 +07:00 [INF] Camera 6: enable=False, type=VideoFile, source=D:\BienBac\Data\Videos\khói cháy 4.avi
+2026-12-04 10:54:30.074 +07:00 [INF] Camera 7: enable=True, type=PanasonicPro, source=222.252.14.254:83
+2026-12-04 10:54:30.099 +07:00 [INF] Stop Lane Analyze - Camera
+2026-12-04 10:54:30.100 +07:00 [INF] [KC-DIAG] CAM 8 StartAnalyze: CaptureMode=0 (0=Khong chup, 1=Chuyen dong, 2=Chu ky), isChay=False, GPS rong=False
+2026-12-04 10:54:45.572 +07:00 [INF] Camera 1: enable=False, type=VideoFile, source=D:\BienBac\Data\Videos\biển số 1.avi
+2026-12-04 10:54:45.572 +07:00 [INF] Camera 2: enable=False, type=VideoFile, source=D:\BienBac\Data\Videos\biển số 2.avi
+2026-12-04 10:54:45.572 +07:00 [INF] Camera 3: enable=False, type=VideoFile, source=D:\BienBac\Data\Videos\khói cháy 1.avi
+2026-12-04 10:54:45.572 +07:00 [INF] Camera 4: enable=False, type=VideoFile, source=D:\BienBac\Data\Videos\khói cháy 2.avi
+2026-12-04 10:54:45.572 +07:00 [INF] Camera 5: enable=False, type=VideoFile, source=D:\BienBac\Data\Videos\khói cháy 3.avi
+2026-12-04 10:54:45.572 +07:00 [INF] Camera 6: enable=False, type=VideoFile, source=D:\BienBac\Data\Videos\khói cháy 4.avi
+2026-12-04 10:54:45.572 +07:00 [INF] Camera 7: enable=True, type=PanasonicPro, source=222.252.14.254:83
+2026-12-04 10:54:45.596 +07:00 [INF] Stop Lane Analyze - Camera
+2026-12-04 10:54:45.596 +07:00 [INF] [KC-DIAG] CAM 8 StartAnalyze: CaptureMode=0 (0=Khong chup, 1=Chuyen dong, 2=Chu ky), isChay=False, GPS rong=False
+2026-12-04 11:03:06.418 +07:00 [INF] ########################################################################################
+2026-12-04 11:03:06.439 +07:00 [INF] Start Application
+2026-12-04 11:03:06.605 +07:00 [INF] Camera 1: enable=False, type=VideoFile, source=D:\BienBac\Data\Videos\biển số 1.avi
+2026-12-04 11:03:06.605 +07:00 [INF] Camera 2: enable=False, type=VideoFile, source=D:\BienBac\Data\Videos\biển số 2.avi
+2026-12-04 11:03:06.605 +07:00 [INF] Camera 3: enable=False, type=VideoFile, source=D:\BienBac\Data\Videos\khói cháy 1.avi
+2026-12-04 11:03:06.605 +07:00 [INF] Camera 4: enable=False, type=VideoFile, source=D:\BienBac\Data\Videos\khói cháy 2.avi
+2026-12-04 11:03:06.605 +07:00 [INF] Camera 5: enable=False, type=VideoFile, source=D:\BienBac\Data\Videos\khói cháy 3.avi
+2026-12-04 11:03:06.605 +07:00 [INF] Camera 6: enable=False, type=VideoFile, source=D:\BienBac\Data\Videos\khói cháy 4.avi
+2026-12-04 11:03:06.605 +07:00 [INF] Camera 7: enable=True, type=PanasonicPro, source=222.252.14.254:83
+2026-12-04 11:03:06.915 +07:00 [INF] [KC-DIAG] CAM 8 StartAnalyze: CaptureMode=0 (0=Khong chup, 1=Chuyen dong, 2=Chu ky), isChay=False, GPS rong=False
+2026-12-04 11:03:07.001 +07:00 [INF] Camera 222.252.14.254:83 dùng RTSP qua HTTP
+2026-12-04 11:03:11.257 +07:00 [INF] Login: Quản trị viên
+2026-12-04 11:03:14.844 +07:00 [INF] Mở thiết lập Camera 7
+2026-12-04 11:03:18.978 +07:00 [INF] Stop Lane Analyze - Camera
+2026-12-04 11:03:19.079 +07:00 [INF] RTSP qua HTTP 222.252.14.254:83 đóng kết nối: Unable to read data from the transport connection: An existing connection was forcibly closed by the remote host.
+2026-12-04 11:03:19.100 +07:00 [INF] RTSP 222.252.14.254:83 ngừng nhận từ camera: Unable to read data from the transport connection: A blocking operation was interrupted by a call to WSACancelBlockingCall.
+2026-12-04 11:03:19.113 +07:00 [INF] Ngắt camera 7: 135 ms
+2026-12-04 11:03:19.166 +07:00 [INF] Camera 1: enable=False, type=VideoFile, source=D:\BienBac\Data\Videos\biển số 1.avi
+2026-12-04 11:03:19.166 +07:00 [INF] Camera 2: enable=False, type=VideoFile, source=D:\BienBac\Data\Videos\biển số 2.avi
+2026-12-04 11:03:19.166 +07:00 [INF] Camera 3: enable=False, type=VideoFile, source=D:\BienBac\Data\Videos\khói cháy 1.avi
+2026-12-04 11:03:19.166 +07:00 [INF] Camera 4: enable=False, type=VideoFile, source=D:\BienBac\Data\Videos\khói cháy 2.avi
+2026-12-04 11:03:19.166 +07:00 [INF] Camera 5: enable=False, type=VideoFile, source=D:\BienBac\Data\Videos\khói cháy 3.avi
+2026-12-04 11:03:19.166 +07:00 [INF] Camera 6: enable=False, type=VideoFile, source=D:\BienBac\Data\Videos\khói cháy 4.avi
+2026-12-04 11:03:19.166 +07:00 [INF] Camera 7: enable=True, type=PanasonicPro, source=222.252.14.254:83
+2026-12-04 11:03:19.193 +07:00 [INF] [KC-DIAG] CAM 8 StartAnalyze: CaptureMode=0 (0=Khong chup, 1=Chuyen dong, 2=Chu ky), isChay=False, GPS rong=False
+2026-12-04 11:03:19.193 +07:00 [INF] Chạy lại camera 7: 27 ms
+2026-12-04 11:03:19.445 +07:00 [ERR] CAM: 8-Camera error: open video source failed: rtsp://admin:TayHo@12345@127.0.0.1:63338/MediaInput/h264. Server returned 5XX Server Error reply
+2026-12-04 11:03:19.463 +07:00 [INF] RTSP 222.252.14.254:83 ngừng nhận từ camera: Unable to read data from the transport connection: A blocking operation was interrupted by a call to WSACancelBlockingCall.
+2026-12-04 11:03:20.148 +07:00 [INF] Stop Lane Analyze - Camera
+2026-12-04 11:03:20.171 +07:00 [INF] Gửi tín hiệu dừng camera 7: 22 ms
+2026-12-04 11:03:20.197 +07:00 [INF] Ngắt camera 7: 26 ms
+2026-12-04 11:03:20.296 +07:00 [INF] [KC-DIAG] CAM 8 StartAnalyze: CaptureMode=0 (0=Khong chup, 1=Chuyen dong, 2=Chu ky), isChay=False, GPS rong=False
+2026-12-04 11:03:20.543 +07:00 [ERR] CAM: 8-Camera error: open video source failed: rtsp://admin:TayHo@12345@127.0.0.1:63338/MediaInput/h264. Server returned 5XX Server Error reply
+2026-12-04 11:03:20.555 +07:00 [INF] RTSP 222.252.14.254:83 ngừng nhận từ camera: Unable to read data from the transport connection: A blocking operation was interrupted by a call to WSACancelBlockingCall.
+2026-12-04 11:03:36.769 +07:00 [INF] Cap nhat thong tin CMS-AIS 04/12/2026 11:03:36
+2026-12-04 11:03:36.769 +07:00 [INF] Cap nhat thong tin CAM CMS-AIS 04/12/2026 11:03:36
+2026-12-04 11:03:37.771 +07:00 [INF] Camera 1: enable=False, type=VideoFile, source=D:\BienBac\Data\Videos\biển số 1.avi
+2026-12-04 11:03:37.771 +07:00 [INF] Camera 2: enable=False, type=VideoFile, source=D:\BienBac\Data\Videos\biển số 2.avi
+2026-12-04 11:03:37.771 +07:00 [INF] Camera 3: enable=False, type=VideoFile, source=D:\BienBac\Data\Videos\khói cháy 1.avi
+2026-12-04 11:03:37.771 +07:00 [INF] Camera 4: enable=False, type=VideoFile, source=D:\BienBac\Data\Videos\khói cháy 2.avi
+2026-12-04 11:03:37.771 +07:00 [INF] Camera 5: enable=False, type=VideoFile, source=D:\BienBac\Data\Videos\khói cháy 3.avi
+2026-12-04 11:03:37.771 +07:00 [INF] Camera 6: enable=False, type=VideoFile, source=D:\BienBac\Data\Videos\khói cháy 4.avi
+2026-12-04 11:03:37.771 +07:00 [INF] Camera 7: enable=True, type=PanasonicPro, source=222.252.14.254:83
+2026-12-04 11:03:37.794 +07:00 [INF] Camera 1: enable=False, type=VideoFile, source=D:\BienBac\Data\Videos\biển số 1.avi
+2026-12-04 11:03:37.794 +07:00 [INF] Camera 2: enable=False, type=VideoFile, source=D:\BienBac\Data\Videos\biển số 2.avi
+2026-12-04 11:03:37.794 +07:00 [INF] Camera 3: enable=False, type=VideoFile, source=D:\BienBac\Data\Videos\khói cháy 1.avi
+2026-12-04 11:03:37.794 +07:00 [INF] Camera 4: enable=False, type=VideoFile, source=D:\BienBac\Data\Videos\khói cháy 2.avi
+2026-12-04 11:03:37.794 +07:00 [INF] Camera 5: enable=False, type=VideoFile, source=D:\BienBac\Data\Videos\khói cháy 3.avi
+2026-12-04 11:03:37.794 +07:00 [INF] Camera 6: enable=False, type=VideoFile, source=D:\BienBac\Data\Videos\khói cháy 4.avi
+2026-12-04 11:03:37.794 +07:00 [INF] Camera 7: enable=True, type=PanasonicPro, source=222.252.14.254:83
+2026-12-04 11:04:20.347 +07:00 [ERR] CAM: 8-Camera error: stop for prepare restart
+2026-12-04 11:04:20.348 +07:00 [ERR] CAM: 8-Camera error: restart
+2026-12-04 11:04:20.609 +07:00 [ERR] CAM: 8-Camera error: open video source failed: rtsp://admin:TayHo@12345@127.0.0.1:63338/MediaInput/h264. Server returned 5XX Server Error reply
+2026-12-04 11:04:20.650 +07:00 [INF] RTSP 222.252.14.254:83 ngừng nhận từ camera: Unable to read data from the transport connection: A blocking operation was interrupted by a call to WSACancelBlockingCall.
+2026-12-04 11:04:35.176 +07:00 [INF] Mở thiết lập Camera 7
+2026-12-04 11:04:39.809 +07:00 [INF] Stop Lane Analyze - Camera
+2026-12-04 11:04:39.871 +07:00 [INF] Ngắt camera 7: 61 ms
+2026-12-04 11:04:39.882 +07:00 [INF] Camera 1: enable=False, type=VideoFile, source=D:\BienBac\Data\Videos\biển số 1.avi
+2026-12-04 11:04:39.882 +07:00 [INF] Camera 2: enable=False, type=VideoFile, source=D:\BienBac\Data\Videos\biển số 2.avi
+2026-12-04 11:04:39.882 +07:00 [INF] Camera 3: enable=False, type=VideoFile, source=D:\BienBac\Data\Videos\khói cháy 1.avi
+2026-12-04 11:04:39.882 +07:00 [INF] Camera 4: enable=False, type=VideoFile, source=D:\BienBac\Data\Videos\khói cháy 2.avi
+2026-12-04 11:04:39.882 +07:00 [INF] Camera 5: enable=False, type=VideoFile, source=D:\BienBac\Data\Videos\khói cháy 3.avi
+2026-12-04 11:04:39.882 +07:00 [INF] Camera 6: enable=False, type=VideoFile, source=D:\BienBac\Data\Videos\khói cháy 4.avi
+2026-12-04 11:04:39.882 +07:00 [INF] Camera 7: enable=True, type=PanasonicPro, source=222.252.14.254:83
+2026-12-04 11:04:39.912 +07:00 [INF] [KC-DIAG] CAM 8 StartAnalyze: CaptureMode=0 (0=Khong chup, 1=Chuyen dong, 2=Chu ky), isChay=False, GPS rong=False
+2026-12-04 11:04:39.912 +07:00 [INF] Chạy lại camera 7: 29 ms
+2026-12-04 11:04:40.791 +07:00 [INF] Stop Lane Analyze - Camera
+2026-12-04 11:04:40.814 +07:00 [INF] Gửi tín hiệu dừng camera 7: 22 ms
+2026-12-04 11:04:40.856 +07:00 [INF] RTSP qua HTTP 222.252.14.254:83 đóng kết nối: Unable to read data from the transport connection: An existing connection was forcibly closed by the remote host.
+2026-12-04 11:04:40.864 +07:00 [INF] RTSP 222.252.14.254:83 ngừng nhận từ camera: Unable to read data from the transport connection: A blocking operation was interrupted by a call to WSACancelBlockingCall.
+2026-12-04 11:04:40.886 +07:00 [INF] Ngắt camera 7: 72 ms
+2026-12-04 11:04:41.022 +07:00 [INF] [KC-DIAG] CAM 8 StartAnalyze: CaptureMode=0 (0=Khong chup, 1=Chuyen dong, 2=Chu ky), isChay=False, GPS rong=False
+2026-12-04 11:05:06.765 +07:00 [INF] Cap nhat thong tin CMS-AIS 04/12/2026 11:05:06
+2026-12-04 11:05:06.766 +07:00 [INF] Cap nhat thong tin CAM CMS-AIS 04/12/2026 11:05:06
+2026-12-04 11:05:07.781 +07:00 [INF] Camera 1: enable=False, type=VideoFile, source=D:\BienBac\Data\Videos\biển số 1.avi
+2026-12-04 11:05:07.781 +07:00 [INF] Camera 2: enable=False, type=VideoFile, source=D:\BienBac\Data\Videos\biển số 2.avi
+2026-12-04 11:05:07.781 +07:00 [INF] Camera 3: enable=False, type=VideoFile, source=D:\BienBac\Data\Videos\khói cháy 1.avi
+2026-12-04 11:05:07.781 +07:00 [INF] Camera 4: enable=False, type=VideoFile, source=D:\BienBac\Data\Videos\khói cháy 2.avi
+2026-12-04 11:05:07.781 +07:00 [INF] Camera 5: enable=False, type=VideoFile, source=D:\BienBac\Data\Videos\khói cháy 3.avi
+2026-12-04 11:05:07.781 +07:00 [INF] Camera 6: enable=False, type=VideoFile, source=D:\BienBac\Data\Videos\khói cháy 4.avi
+2026-12-04 11:05:07.781 +07:00 [INF] Camera 7: enable=True, type=PanasonicPro, source=222.252.14.254:83
+2026-12-04 11:05:07.813 +07:00 [INF] Camera 1: enable=False, type=VideoFile, source=D:\BienBac\Data\Videos\biển số 1.avi
+2026-12-04 11:05:07.813 +07:00 [INF] Camera 2: enable=False, type=VideoFile, source=D:\BienBac\Data\Videos\biển số 2.avi
+2026-12-04 11:05:07.813 +07:00 [INF] Camera 3: enable=False, type=VideoFile, source=D:\BienBac\Data\Videos\khói cháy 1.avi
+2026-12-04 11:05:07.813 +07:00 [INF] Camera 4: enable=False, type=VideoFile, source=D:\BienBac\Data\Videos\khói cháy 2.avi
+2026-12-04 11:05:07.813 +07:00 [INF] Camera 5: enable=False, type=VideoFile, source=D:\BienBac\Data\Videos\khói cháy 3.avi
+2026-12-04 11:05:07.813 +07:00 [INF] Camera 6: enable=False, type=VideoFile, source=D:\BienBac\Data\Videos\khói cháy 4.avi
+2026-12-04 11:05:07.813 +07:00 [INF] Camera 7: enable=True, type=PanasonicPro, source=222.252.14.254:83
+2026-12-04 11:50:18.281 +07:00 [INF] Stop Lane Analyze - Camera
+2026-12-04 11:50:18.296 +07:00 [INF] Gửi tín hiệu dừng camera 7: 15 ms
+2026-12-04 11:50:18.395 +07:00 [INF] RTSP qua HTTP 222.252.14.254:83 đóng kết nối: Unable to read data from the transport connection: An existing connection was forcibly closed by the remote host.
+2026-12-04 11:50:18.748 +07:00 [INF] RTSP 222.252.14.254:83 ngừng nhận từ camera: Unable to read data from the transport connection: A blocking operation was interrupted by a call to WSACancelBlockingCall.
+2026-12-04 11:50:18.758 +07:00 [INF] Ngắt camera 7: 462 ms
+2026-12-04 11:50:18.760 +07:00 [INF] Stop Application
+2026-12-04 14:10:41.077 +07:00 [INF] ########################################################################################
+2026-12-04 14:10:41.097 +07:00 [INF] Start Application
+2026-12-04 14:10:41.324 +07:00 [INF] Camera 1: enable=False, type=VideoFile, source=D:\BienBac\Data\Videos\biển số 1.avi
+2026-12-04 14:10:41.324 +07:00 [INF] Camera 2: enable=False, type=VideoFile, source=D:\BienBac\Data\Videos\biển số 2.avi
+2026-12-04 14:10:41.324 +07:00 [INF] Camera 3: enable=False, type=VideoFile, source=D:\BienBac\Data\Videos\khói cháy 1.avi
+2026-12-04 14:10:41.324 +07:00 [INF] Camera 4: enable=False, type=VideoFile, source=D:\BienBac\Data\Videos\khói cháy 2.avi
+2026-12-04 14:10:41.324 +07:00 [INF] Camera 5: enable=False, type=VideoFile, source=D:\BienBac\Data\Videos\khói cháy 3.avi
+2026-12-04 14:10:41.324 +07:00 [INF] Camera 6: enable=False, type=VideoFile, source=D:\BienBac\Data\Videos\khói cháy 4.avi
+2026-12-04 14:10:41.324 +07:00 [INF] Camera 7: enable=True, type=PanasonicPro, source=222.252.14.254:83
+2026-12-04 14:10:41.632 +07:00 [INF] [KC-DIAG] CAM 8 StartAnalyze: CaptureMode=0 (0=Khong chup, 1=Chuyen dong, 2=Chu ky), isChay=False, GPS rong=False
+2026-12-04 14:10:41.735 +07:00 [INF] Camera 222.252.14.254:83 dùng RTSP qua HTTP
+2026-12-04 14:10:52.189 +07:00 [INF] Login: Quản trị viên
+2026-12-04 14:10:55.904 +07:00 [INF] Mở thiết lập Camera 7
+2026-12-04 14:11:00.196 +07:00 [INF] Đã lưu cấu hình Camera 7
+2026-12-04 14:11:00.222 +07:00 [INF] Stop Lane Analyze - Camera
+2026-12-04 14:11:00.224 +07:00 [INF] RTSP qua HTTP 222.252.14.254:83: đóng 1 phiên để ngắt camera
+2026-12-04 14:11:00.224 +07:00 [INF] CAM 8: SignalToStop...
+2026-12-04 14:11:00.233 +07:00 [INF] RTSP 222.252.14.254:83 ngừng nhận từ camera: Unable to read data from the transport connection: A blocking operation was interrupted by a call to WSACancelBlockingCall.
+2026-12-04 14:11:00.251 +07:00 [INF] RTSP qua HTTP 222.252.14.254:83 đóng kết nối: Unable to read data from the transport connection: A blocking operation was interrupted by a call to WSACancelBlockingCall.
+2026-12-04 14:11:00.262 +07:00 [INF] CAM 8: SignalToStop xong, 37 ms
+2026-12-04 14:11:00.263 +07:00 [INF] CAM 8: SignalToStop (trong Stop)...
+2026-12-04 14:11:00.274 +07:00 [INF] CAM 8: SignalToStop (trong Stop) xong, 10 ms
+2026-12-04 14:11:00.274 +07:00 [INF] CAM 8: Stop...
+2026-12-04 14:11:00.293 +07:00 [INF] CAM 8: Stop xong, 19 ms
+2026-12-04 14:11:00.296 +07:00 [INF] Ngắt camera 7: 74 ms
+2026-12-04 14:11:00.302 +07:00 [INF] Camera 1: enable=False, type=VideoFile, source=D:\BienBac\Data\Videos\biển số 1.avi
+2026-12-04 14:11:00.302 +07:00 [INF] Camera 2: enable=False, type=VideoFile, source=D:\BienBac\Data\Videos\biển số 2.avi
+2026-12-04 14:11:00.302 +07:00 [INF] Camera 3: enable=False, type=VideoFile, source=D:\BienBac\Data\Videos\khói cháy 1.avi
+2026-12-04 14:11:00.302 +07:00 [INF] Camera 4: enable=False, type=VideoFile, source=D:\BienBac\Data\Videos\khói cháy 2.avi
+2026-12-04 14:11:00.302 +07:00 [INF] Camera 5: enable=False, type=VideoFile, source=D:\BienBac\Data\Videos\khói cháy 3.avi
+2026-12-04 14:11:00.302 +07:00 [INF] Camera 6: enable=False, type=VideoFile, source=D:\BienBac\Data\Videos\khói cháy 4.avi
+2026-12-04 14:11:00.302 +07:00 [INF] Camera 7: enable=True, type=PanasonicPro, source=222.252.14.254:83
+2026-12-04 14:11:00.325 +07:00 [INF] [KC-DIAG] CAM 8 StartAnalyze: CaptureMode=0 (0=Khong chup, 1=Chuyen dong, 2=Chu ky), isChay=False, GPS rong=False
+2026-12-04 14:11:00.325 +07:00 [INF] Chạy lại camera 7: 22 ms
+2026-12-04 14:11:01.495 +07:00 [INF] Stop Lane Analyze - Camera
+2026-12-04 14:11:01.496 +07:00 [INF] RTSP qua HTTP 222.252.14.254:83: đóng 1 phiên để ngắt camera
+2026-12-04 14:11:01.496 +07:00 [INF] CAM 8: SignalToStop...
+2026-12-04 14:11:01.512 +07:00 [INF] RTSP 222.252.14.254:83 ngừng nhận từ camera: Unable to read data from the transport connection: A blocking operation was interrupted by a call to WSACancelBlockingCall.
+2026-12-04 14:11:01.530 +07:00 [INF] RTSP qua HTTP 222.252.14.254:83 đóng kết nối: Unable to read data from the transport connection: A blocking operation was interrupted by a call to WSACancelBlockingCall.
+2026-12-04 14:11:01.541 +07:00 [INF] CAM 8: SignalToStop xong, 43 ms
+2026-12-04 14:11:01.541 +07:00 [INF] Gửi tín hiệu dừng camera 7: 44 ms
+2026-12-04 14:11:01.541 +07:00 [INF] CAM 8: SignalToStop (trong Stop)...
+2026-12-04 14:11:01.552 +07:00 [INF] CAM 8: SignalToStop (trong Stop) xong, 10 ms
+2026-12-04 14:11:01.552 +07:00 [INF] CAM 8: Stop...
+2026-12-04 14:11:01.565 +07:00 [INF] CAM 8: Stop xong, 14 ms
+2026-12-04 14:11:01.565 +07:00 [INF] Ngắt camera 7: 25 ms
+2026-12-04 14:11:01.636 +07:00 [INF] [KC-DIAG] CAM 8 StartAnalyze: CaptureMode=0 (0=Khong chup, 1=Chuyen dong, 2=Chu ky), isChay=False, GPS rong=False
+2026-12-04 14:11:11.488 +07:00 [INF] Cap nhat thong tin CMS-AIS 04/12/2026 14:11:11
+2026-12-04 14:11:11.488 +07:00 [INF] Cap nhat thong tin CAM CMS-AIS 04/12/2026 14:11:11
+2026-12-04 14:11:12.495 +07:00 [INF] Camera 1: enable=False, type=VideoFile, source=D:\BienBac\Data\Videos\biển số 1.avi
+2026-12-04 14:11:12.495 +07:00 [INF] Camera 2: enable=False, type=VideoFile, source=D:\BienBac\Data\Videos\biển số 2.avi
+2026-12-04 14:11:12.495 +07:00 [INF] Camera 3: enable=False, type=VideoFile, source=D:\BienBac\Data\Videos\khói cháy 1.avi
+2026-12-04 14:11:12.495 +07:00 [INF] Camera 4: enable=False, type=VideoFile, source=D:\BienBac\Data\Videos\khói cháy 2.avi
+2026-12-04 14:11:12.495 +07:00 [INF] Camera 5: enable=False, type=VideoFile, source=D:\BienBac\Data\Videos\khói cháy 3.avi
+2026-12-04 14:11:12.495 +07:00 [INF] Camera 6: enable=False, type=VideoFile, source=D:\BienBac\Data\Videos\khói cháy 4.avi
+2026-12-04 14:11:12.495 +07:00 [INF] Camera 7: enable=True, type=PanasonicPro, source=222.252.14.254:83
+2026-12-04 14:11:12.521 +07:00 [INF] Camera 1: enable=False, type=VideoFile, source=D:\BienBac\Data\Videos\biển số 1.avi
+2026-12-04 14:11:12.521 +07:00 [INF] Camera 2: enable=False, type=VideoFile, source=D:\BienBac\Data\Videos\biển số 2.avi
+2026-12-04 14:11:12.521 +07:00 [INF] Camera 3: enable=False, type=VideoFile, source=D:\BienBac\Data\Videos\khói cháy 1.avi
+2026-12-04 14:11:12.521 +07:00 [INF] Camera 4: enable=False, type=VideoFile, source=D:\BienBac\Data\Videos\khói cháy 2.avi
+2026-12-04 14:11:12.521 +07:00 [INF] Camera 5: enable=False, type=VideoFile, source=D:\BienBac\Data\Videos\khói cháy 3.avi
+2026-12-04 14:11:12.521 +07:00 [INF] Camera 6: enable=False, type=VideoFile, source=D:\BienBac\Data\Videos\khói cháy 4.avi
+2026-12-04 14:11:12.521 +07:00 [INF] Camera 7: enable=True, type=PanasonicPro, source=222.252.14.254:83
+2026-12-04 15:01:38.896 +07:00 [INF] Mở thiết lập Camera 7
+2026-12-04 16:22:38.236 +07:00 [INF] Đã lưu cấu hình Camera 7
+2026-12-04 16:22:38.267 +07:00 [INF] Stop Lane Analyze - Camera
+2026-12-04 16:22:38.267 +07:00 [INF] RTSP qua HTTP 222.252.14.254:83: đóng 1 phiên để ngắt camera
+2026-12-04 16:22:38.267 +07:00 [INF] CAM 8: SignalToStop...
+2026-12-04 16:22:38.300 +07:00 [INF] RTSP 222.252.14.254:83 ngừng nhận từ camera: Unable to read data from the transport connection: A blocking operation was interrupted by a call to WSACancelBlockingCall.
+2026-12-04 16:22:38.323 +07:00 [INF] RTSP qua HTTP 222.252.14.254:83 đóng kết nối: Unable to read data from the transport connection: A blocking operation was interrupted by a call to WSACancelBlockingCall.
+2026-12-04 16:22:38.332 +07:00 [INF] CAM 8: SignalToStop xong, 65 ms
+2026-12-04 16:22:38.333 +07:00 [INF] CAM 8: SignalToStop (trong Stop)...
+2026-12-04 16:22:38.345 +07:00 [INF] CAM 8: SignalToStop (trong Stop) xong, 11 ms
+2026-12-04 16:22:38.345 +07:00 [INF] CAM 8: Stop...
+2026-12-04 16:22:38.355 +07:00 [INF] CAM 8: Stop xong, 10 ms
+2026-12-04 16:22:38.362 +07:00 [INF] Ngắt camera 7: 95 ms
+2026-12-04 16:22:38.379 +07:00 [INF] Camera 1: enable=False, type=VideoFile, source=D:\BienBac\Data\Videos\biển số 1.avi
+2026-12-04 16:22:38.379 +07:00 [INF] Camera 2: enable=False, type=VideoFile, source=D:\BienBac\Data\Videos\biển số 2.avi
+2026-12-04 16:22:38.379 +07:00 [INF] Camera 3: enable=False, type=VideoFile, source=D:\BienBac\Data\Videos\khói cháy 1.avi
+2026-12-04 16:22:38.379 +07:00 [INF] Camera 4: enable=False, type=VideoFile, source=D:\BienBac\Data\Videos\khói cháy 2.avi
+2026-12-04 16:22:38.379 +07:00 [INF] Camera 5: enable=False, type=VideoFile, source=D:\BienBac\Data\Videos\khói cháy 3.avi
+2026-12-04 16:22:38.379 +07:00 [INF] Camera 6: enable=False, type=VideoFile, source=D:\BienBac\Data\Videos\khói cháy 4.avi
+2026-12-04 16:22:38.379 +07:00 [INF] Camera 7: enable=True, type=PanasonicPro, source=222.252.14.254:83
+2026-12-04 16:22:38.423 +07:00 [INF] [KC-DIAG] CAM 8 StartAnalyze: CaptureMode=0 (0=Khong chup, 1=Chuyen dong, 2=Chu ky), isChay=False, GPS rong=False
+2026-12-04 16:22:38.423 +07:00 [INF] Chạy lại camera 7: 44 ms
+2026-12-04 16:22:39.672 +07:00 [INF] Stop Lane Analyze - Camera
+2026-12-04 16:22:39.672 +07:00 [INF] RTSP qua HTTP 222.252.14.254:83: đóng 1 phiên để ngắt camera
+2026-12-04 16:22:39.672 +07:00 [INF] CAM 8: SignalToStop...
+2026-12-04 16:22:39.689 +07:00 [INF] RTSP 222.252.14.254:83 ngừng nhận từ camera: Unable to read data from the transport connection: A blocking operation was interrupted by a call to WSACancelBlockingCall.
+2026-12-04 16:22:39.716 +07:00 [INF] RTSP qua HTTP 222.252.14.254:83 đóng kết nối: Unable to read data from the transport connection: A blocking operation was interrupted by a call to WSACancelBlockingCall.
+2026-12-04 16:22:39.738 +07:00 [INF] CAM 8: SignalToStop xong, 66 ms
+2026-12-04 16:22:39.738 +07:00 [INF] Gửi tín hiệu dừng camera 7: 66 ms
+2026-12-04 16:22:39.739 +07:00 [INF] CAM 8: SignalToStop (trong Stop)...
+2026-12-04 16:22:39.750 +07:00 [INF] CAM 8: SignalToStop (trong Stop) xong, 10 ms
+2026-12-04 16:22:39.750 +07:00 [INF] CAM 8: Stop...
+2026-12-04 16:22:39.759 +07:00 [INF] CAM 8: Stop xong, 8 ms
+2026-12-04 16:22:39.759 +07:00 [INF] Ngắt camera 7: 20 ms
+2026-12-04 16:22:39.957 +07:00 [INF] [KC-DIAG] CAM 8 StartAnalyze: CaptureMode=0 (0=Khong chup, 1=Chuyen dong, 2=Chu ky), isChay=False, GPS rong=False
+2026-12-04 16:22:42.009 +07:00 [INF] Cap nhat thong tin CMS-AIS 04/12/2026 16:22:42
+2026-12-04 16:22:42.009 +07:00 [INF] Cap nhat thong tin CAM CMS-AIS 04/12/2026 16:22:42
+2026-12-04 16:22:43.025 +07:00 [INF] Camera 1: enable=False, type=VideoFile, source=D:\BienBac\Data\Videos\biển số 1.avi
+2026-12-04 16:22:43.025 +07:00 [INF] Camera 2: enable=False, type=VideoFile, source=D:\BienBac\Data\Videos\biển số 2.avi
+2026-12-04 16:22:43.025 +07:00 [INF] Camera 3: enable=False, type=VideoFile, source=D:\BienBac\Data\Videos\khói cháy 1.avi
+2026-12-04 16:22:43.025 +07:00 [INF] Camera 4: enable=False, type=VideoFile, source=D:\BienBac\Data\Videos\khói cháy 2.avi
+2026-12-04 16:22:43.025 +07:00 [INF] Camera 5: enable=False, type=VideoFile, source=D:\BienBac\Data\Videos\khói cháy 3.avi
+2026-12-04 16:22:43.025 +07:00 [INF] Camera 6: enable=False, type=VideoFile, source=D:\BienBac\Data\Videos\khói cháy 4.avi
+2026-12-04 16:22:43.025 +07:00 [INF] Camera 7: enable=True, type=PanasonicPro, source=222.252.14.254:83
+2026-12-04 16:22:43.069 +07:00 [INF] Camera 1: enable=False, type=VideoFile, source=D:\BienBac\Data\Videos\biển số 1.avi
+2026-12-04 16:22:43.069 +07:00 [INF] Camera 2: enable=False, type=VideoFile, source=D:\BienBac\Data\Videos\biển số 2.avi
+2026-12-04 16:22:43.069 +07:00 [INF] Camera 3: enable=False, type=VideoFile, source=D:\BienBac\Data\Videos\khói cháy 1.avi
+2026-12-04 16:22:43.069 +07:00 [INF] Camera 4: enable=False, type=VideoFile, source=D:\BienBac\Data\Videos\khói cháy 2.avi
+2026-12-04 16:22:43.069 +07:00 [INF] Camera 5: enable=False, type=VideoFile, source=D:\BienBac\Data\Videos\khói cháy 3.avi
+2026-12-04 16:22:43.069 +07:00 [INF] Camera 6: enable=False, type=VideoFile, source=D:\BienBac\Data\Videos\khói cháy 4.avi
+2026-12-04 16:22:43.069 +07:00 [INF] Camera 7: enable=True, type=PanasonicPro, source=222.252.14.254:83
+2026-12-04 17:23:00.418 +07:00 [INF] Stop Lane Analyze - Camera
+2026-12-04 17:23:00.419 +07:00 [INF] RTSP qua HTTP 222.252.14.254:83: đóng 1 phiên để ngắt camera
+2026-12-04 17:23:00.419 +07:00 [INF] CAM 8: SignalToStop...
+2026-12-04 17:23:00.488 +07:00 [INF] CAM 8: SignalToStop xong, 40 ms
+2026-12-04 17:23:00.507 +07:00 [INF] Gửi tín hiệu dừng camera 7: 89 ms
+2026-12-04 17:23:00.507 +07:00 [INF] RTSP 222.252.14.254:83 ngừng nhận từ camera: Unable to read data from the transport connection: A blocking operation was interrupted by a call to WSACancelBlockingCall.
+2026-12-04 17:23:00.544 +07:00 [INF] RTSP qua HTTP 222.252.14.254:83 đóng kết nối: Unable to read data from the transport connection: A blocking operation was interrupted by a call to WSACancelBlockingCall.
+2026-12-04 17:23:00.572 +07:00 [INF] CAM 8: SignalToStop (trong Stop)...
+2026-12-04 17:23:00.644 +07:00 [INF] CAM 8: SignalToStop (trong Stop) xong, 71 ms
+2026-12-04 17:23:00.644 +07:00 [INF] CAM 8: Stop...
+2026-12-04 17:23:00.663 +07:00 [INF] CAM 8: Stop xong, 18 ms
+2026-12-04 17:23:00.663 +07:00 [INF] Ngắt camera 7: 155 ms
+2026-12-04 17:23:00.697 +07:00 [INF] Stop Application

@@ -1,0 +1,8 @@
+
+Date: 27/02/2018 - Time: 11:58:48 - Message: Binary phase. Result: . Time: 43
+
+Date: 27/02/2018 - Time: 17:37:01 - Message: Binary phase. Result: 37D-2702. Time: 128
+
+Date: 27/02/2018 - Time: 17:37:12 - Message: Binary phase. Result: . Time: 186
+
+Date: 27/02/2018 - Time: 17:37:12 - Message: Binary phase. Result: . Time: 31

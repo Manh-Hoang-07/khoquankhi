@@ -1,0 +1,392 @@
+
+Date: 08/09/2016 - Time: 11:39:56 - Message: Rotate phase 0. Result: 
+
+Date: 08/09/2016 - Time: 11:39:56 - Message: Rotate phase 1. Result: 
+
+Date: 08/09/2016 - Time: 11:39:56 - Message: Resize phase 0. Result: 
+
+Date: 08/09/2016 - Time: 11:39:56 - Message: Resize phase 1. Result: 
+
+Date: 08/09/2016 - Time: 11:39:59 - Message: Rotate phase 0. Result: 
+
+Date: 08/09/2016 - Time: 11:39:59 - Message: Rotate phase 1. Result: 
+
+Date: 08/09/2016 - Time: 11:39:59 - Message: Resize phase 0. Result: 
+
+Date: 08/09/2016 - Time: 11:39:59 - Message: Resize phase 1. Result: 
+
+Date: 08/09/2016 - Time: 11:47:55 - Message: Rotate phase 0. Result: 92-F8-2828
+
+Date: 08/09/2016 - Time: 11:47:59 - Message: Rotate phase 0. Result: 
+
+Date: 08/09/2016 - Time: 11:47:59 - Message: Rotate phase 1. Result: 
+
+Date: 08/09/2016 - Time: 11:47:59 - Message: Resize phase 0. Result: 
+
+Date: 08/09/2016 - Time: 11:47:59 - Message: Resize phase 1. Result: 
+
+Date: 08/09/2016 - Time: 11:48:13 - Message: Rotate phase 0. Result: 
+
+Date: 08/09/2016 - Time: 11:48:13 - Message: Rotate phase 1. Result: 
+
+Date: 08/09/2016 - Time: 11:48:13 - Message: Resize phase 0. Result: 
+
+Date: 08/09/2016 - Time: 11:48:13 - Message: Resize phase 1. Result: 
+
+Date: 08/09/2016 - Time: 11:48:16 - Message: Rotate phase 0. Result: 
+
+Date: 08/09/2016 - Time: 11:48:16 - Message: Rotate phase 1. Result: 
+
+Date: 08/09/2016 - Time: 11:48:16 - Message: Resize phase 0. Result: 
+
+Date: 08/09/2016 - Time: 11:48:16 - Message: Resize phase 1. Result: 
+
+Date: 08/09/2016 - Time: 11:48:30 - Message: Rotate phase 0. Result: 
+
+Date: 08/09/2016 - Time: 11:48:30 - Message: Rotate phase 1. Result: 
+
+Date: 08/09/2016 - Time: 11:48:30 - Message: Resize phase 0. Result: 
+
+Date: 08/09/2016 - Time: 11:48:30 - Message: Resize phase 1. Result: 
+
+Date: 08/09/2016 - Time: 11:48:34 - Message: Rotate phase 0. Result: 
+
+Date: 08/09/2016 - Time: 11:48:34 - Message: Rotate phase 1. Result: 
+
+Date: 08/09/2016 - Time: 11:48:34 - Message: Resize phase 0. Result: 
+
+Date: 08/09/2016 - Time: 11:48:34 - Message: Resize phase 1. Result: 
+
+Date: 08/09/2016 - Time: 11:48:47 - Message: Rotate phase 0. Result: 
+
+Date: 08/09/2016 - Time: 11:48:47 - Message: Rotate phase 1. Result: 
+
+Date: 08/09/2016 - Time: 11:48:47 - Message: Resize phase 0. Result: 
+
+Date: 08/09/2016 - Time: 11:48:47 - Message: Resize phase 1. Result: 
+
+Date: 08/09/2016 - Time: 11:48:51 - Message: Rotate phase 0. Result: 
+
+Date: 08/09/2016 - Time: 11:48:52 - Message: Rotate phase 1. Result: 
+
+Date: 08/09/2016 - Time: 11:48:52 - Message: Resize phase 0. Result: 
+
+Date: 08/09/2016 - Time: 11:48:52 - Message: Resize phase 1. Result: 
+
+Date: 08/09/2016 - Time: 11:49:08 - Message: Rotate phase 0. Result: 
+
+Date: 08/09/2016 - Time: 11:49:08 - Message: Rotate phase 1. Result: 
+
+Date: 08/09/2016 - Time: 11:49:08 - Message: Resize phase 0. Result: 
+
+Date: 08/09/2016 - Time: 11:49:08 - Message: Resize phase 1. Result: 
+
+Date: 08/09/2016 - Time: 11:49:23 - Message: Rotate phase 0. Result: 
+
+Date: 08/09/2016 - Time: 11:49:23 - Message: Rotate phase 1. Result: 
+
+Date: 08/09/2016 - Time: 11:49:23 - Message: Resize phase 0. Result: 
+
+Date: 08/09/2016 - Time: 11:49:23 - Message: Resize phase 1. Result: 
+
+Date: 08/09/2016 - Time: 11:49:26 - Message: Rotate phase 0. Result: 92-N7-2787
+
+Date: 08/09/2016 - Time: 11:49:41 - Message: Rotate phase 0. Result: 
+
+Date: 08/09/2016 - Time: 11:49:41 - Message: Rotate phase 1. Result: 
+
+Date: 08/09/2016 - Time: 11:49:41 - Message: Resize phase 0. Result: 
+
+Date: 08/09/2016 - Time: 11:49:41 - Message: Resize phase 1. Result: 
+
+Date: 08/09/2016 - Time: 11:49:58 - Message: Rotate phase 0. Result: 
+
+Date: 08/09/2016 - Time: 11:49:58 - Message: Rotate phase 1. Result: 
+
+Date: 08/09/2016 - Time: 11:49:58 - Message: Resize phase 0. Result: 
+
+Date: 08/09/2016 - Time: 11:49:58 - Message: Resize phase 1. Result: 
+
+Date: 08/09/2016 - Time: 11:50:02 - Message: Rotate phase 0. Result: 
+
+Date: 08/09/2016 - Time: 11:50:02 - Message: Rotate phase 1. Result: 
+
+Date: 08/09/2016 - Time: 11:50:02 - Message: Resize phase 0. Result: 
+
+Date: 08/09/2016 - Time: 11:50:02 - Message: Resize phase 1. Result: 
+
+Date: 08/09/2016 - Time: 11:50:15 - Message: Rotate phase 0. Result: 
+
+Date: 08/09/2016 - Time: 11:50:15 - Message: Rotate phase 1. Result: 
+
+Date: 08/09/2016 - Time: 11:50:15 - Message: Resize phase 0. Result: 
+
+Date: 08/09/2016 - Time: 11:50:15 - Message: Resize phase 1. Result: 
+
+Date: 08/09/2016 - Time: 11:50:18 - Message: Rotate phase 0. Result: 
+
+Date: 08/09/2016 - Time: 11:50:18 - Message: Rotate phase 1. Result: CB-94-28
+
+Date: 08/09/2016 - Time: 11:50:31 - Message: Rotate phase 0. Result: 
+
+Date: 08/09/2016 - Time: 11:50:31 - Message: Rotate phase 1. Result: 
+
+Date: 08/09/2016 - Time: 11:50:31 - Message: Resize phase 0. Result: 
+
+Date: 08/09/2016 - Time: 11:50:31 - Message: Resize phase 1. Result: 
+
+Date: 08/09/2016 - Time: 11:50:34 - Message: Rotate phase 0. Result: 
+
+Date: 08/09/2016 - Time: 11:50:34 - Message: Rotate phase 1. Result: 
+
+Date: 08/09/2016 - Time: 11:50:34 - Message: Resize phase 0. Result: 
+
+Date: 08/09/2016 - Time: 11:50:34 - Message: Resize phase 1. Result: 
+
+Date: 08/09/2016 - Time: 11:50:48 - Message: Rotate phase 0. Result: 
+
+Date: 08/09/2016 - Time: 11:50:48 - Message: Rotate phase 1. Result: 
+
+Date: 08/09/2016 - Time: 11:50:48 - Message: Resize phase 0. Result: 
+
+Date: 08/09/2016 - Time: 11:50:48 - Message: Resize phase 1. Result: 
+
+Date: 08/09/2016 - Time: 11:50:52 - Message: Rotate phase 0. Result: 
+
+Date: 08/09/2016 - Time: 11:50:52 - Message: Rotate phase 1. Result: 
+
+Date: 08/09/2016 - Time: 11:50:52 - Message: Resize phase 0. Result: 
+
+Date: 08/09/2016 - Time: 11:50:52 - Message: Resize phase 1. Result: 
+
+Date: 08/09/2016 - Time: 11:51:09 - Message: Rotate phase 0. Result: 
+
+Date: 08/09/2016 - Time: 11:51:09 - Message: Rotate phase 1. Result: 
+
+Date: 08/09/2016 - Time: 11:51:09 - Message: Resize phase 0. Result: 
+
+Date: 08/09/2016 - Time: 11:51:09 - Message: Resize phase 1. Result: 
+
+Date: 08/09/2016 - Time: 11:51:24 - Message: Rotate phase 0. Result: 
+
+Date: 08/09/2016 - Time: 11:51:24 - Message: Rotate phase 1. Result: 
+
+Date: 08/09/2016 - Time: 11:51:24 - Message: Resize phase 0. Result: 
+
+Date: 08/09/2016 - Time: 11:51:24 - Message: Resize phase 1. Result: 
+
+Date: 08/09/2016 - Time: 11:51:28 - Message: Rotate phase 0. Result: 
+
+Date: 08/09/2016 - Time: 11:51:28 - Message: Rotate phase 1. Result: 
+
+Date: 08/09/2016 - Time: 11:51:28 - Message: Resize phase 0. Result: 
+
+Date: 08/09/2016 - Time: 11:51:28 - Message: Resize phase 1. Result: 
+
+Date: 08/09/2016 - Time: 11:51:46 - Message: Rotate phase 0. Result: 
+
+Date: 08/09/2016 - Time: 11:51:46 - Message: Rotate phase 1. Result: 
+
+Date: 08/09/2016 - Time: 11:51:46 - Message: Resize phase 0. Result: 
+
+Date: 08/09/2016 - Time: 11:51:46 - Message: Resize phase 1. Result: 
+
+Date: 08/09/2016 - Time: 11:52:17 - Message: Rotate phase 0. Result: 
+
+Date: 08/09/2016 - Time: 11:52:17 - Message: Rotate phase 1. Result: 
+
+Date: 08/09/2016 - Time: 11:52:17 - Message: Resize phase 0. Result: 
+
+Date: 08/09/2016 - Time: 11:52:17 - Message: Resize phase 1. Result: 
+
+Date: 08/09/2016 - Time: 11:52:38 - Message: Rotate phase 0. Result: 
+
+Date: 08/09/2016 - Time: 11:52:38 - Message: Rotate phase 1. Result: 
+
+Date: 08/09/2016 - Time: 11:52:38 - Message: Resize phase 0. Result: 
+
+Date: 08/09/2016 - Time: 11:52:38 - Message: Resize phase 1. Result: 
+
+Date: 08/09/2016 - Time: 11:53:22 - Message: Rotate phase 0. Result: 
+
+Date: 08/09/2016 - Time: 11:53:22 - Message: Rotate phase 1. Result: 
+
+Date: 08/09/2016 - Time: 11:53:22 - Message: Resize phase 0. Result: 
+
+Date: 08/09/2016 - Time: 11:53:22 - Message: Resize phase 1. Result: 
+
+Date: 08/09/2016 - Time: 11:55:14 - Message: Rotate phase 0. Result: 
+
+Date: 08/09/2016 - Time: 11:55:14 - Message: Rotate phase 1. Result: 
+
+Date: 08/09/2016 - Time: 11:55:14 - Message: Resize phase 0. Result: 
+
+Date: 08/09/2016 - Time: 11:55:14 - Message: Resize phase 1. Result: 
+
+Date: 08/09/2016 - Time: 11:55:17 - Message: Rotate phase 0. Result: 
+
+Date: 08/09/2016 - Time: 11:55:17 - Message: Rotate phase 1. Result: 
+
+Date: 08/09/2016 - Time: 11:55:18 - Message: Resize phase 0. Result: 
+
+Date: 08/09/2016 - Time: 11:55:18 - Message: Resize phase 1. Result: 
+
+Date: 08/09/2016 - Time: 11:55:30 - Message: Rotate phase 0. Result: 
+
+Date: 08/09/2016 - Time: 11:55:30 - Message: Rotate phase 1. Result: 
+
+Date: 08/09/2016 - Time: 11:55:30 - Message: Resize phase 0. Result: 
+
+Date: 08/09/2016 - Time: 11:55:30 - Message: Resize phase 1. Result: 
+
+Date: 08/09/2016 - Time: 11:55:33 - Message: Rotate phase 0. Result: 
+
+Date: 08/09/2016 - Time: 11:55:33 - Message: Rotate phase 1. Result: 
+
+Date: 08/09/2016 - Time: 11:55:33 - Message: Resize phase 0. Result: 
+
+Date: 08/09/2016 - Time: 11:55:33 - Message: Resize phase 1. Result: 
+
+Date: 08/09/2016 - Time: 11:55:48 - Message: Rotate phase 0. Result: 
+
+Date: 08/09/2016 - Time: 11:55:48 - Message: Rotate phase 1. Result: 
+
+Date: 08/09/2016 - Time: 11:55:48 - Message: Resize phase 0. Result: 
+
+Date: 08/09/2016 - Time: 11:55:48 - Message: Resize phase 1. Result: 
+
+Date: 08/09/2016 - Time: 11:55:51 - Message: Rotate phase 0. Result: 
+
+Date: 08/09/2016 - Time: 11:55:51 - Message: Rotate phase 1. Result: 
+
+Date: 08/09/2016 - Time: 11:55:51 - Message: Resize phase 0. Result: 
+
+Date: 08/09/2016 - Time: 11:55:51 - Message: Resize phase 1. Result: 
+
+Date: 08/09/2016 - Time: 11:56:07 - Message: Rotate phase 0. Result: 
+
+Date: 08/09/2016 - Time: 11:56:07 - Message: Rotate phase 1. Result: 
+
+Date: 08/09/2016 - Time: 11:56:07 - Message: Resize phase 0. Result: 
+
+Date: 08/09/2016 - Time: 11:56:07 - Message: Resize phase 1. Result: 
+
+Date: 08/09/2016 - Time: 11:56:11 - Message: Rotate phase 0. Result: 
+
+Date: 08/09/2016 - Time: 11:56:11 - Message: Rotate phase 1. Result: 
+
+Date: 08/09/2016 - Time: 11:56:11 - Message: Resize phase 0. Result: 
+
+Date: 08/09/2016 - Time: 11:56:11 - Message: Resize phase 1. Result: 
+
+Date: 08/09/2016 - Time: 11:56:29 - Message: Rotate phase 0. Result: 
+
+Date: 08/09/2016 - Time: 11:56:29 - Message: Rotate phase 1. Result: 
+
+Date: 08/09/2016 - Time: 11:56:29 - Message: Resize phase 0. Result: 
+
+Date: 08/09/2016 - Time: 11:56:29 - Message: Resize phase 1. Result: 
+
+Date: 08/09/2016 - Time: 11:56:41 - Message: Rotate phase 0. Result: 
+
+Date: 08/09/2016 - Time: 11:56:41 - Message: Rotate phase 1. Result: 
+
+Date: 08/09/2016 - Time: 11:56:41 - Message: Resize phase 0. Result: 
+
+Date: 08/09/2016 - Time: 11:56:41 - Message: Resize phase 1. Result: 
+
+Date: 08/09/2016 - Time: 11:56:44 - Message: Rotate phase 0. Result: 
+
+Date: 08/09/2016 - Time: 11:56:44 - Message: Rotate phase 1. Result: 
+
+Date: 08/09/2016 - Time: 11:56:44 - Message: Resize phase 0. Result: 
+
+Date: 08/09/2016 - Time: 11:56:44 - Message: Resize phase 1. Result: 
+
+Date: 08/09/2016 - Time: 11:56:58 - Message: Rotate phase 0. Result: 
+
+Date: 08/09/2016 - Time: 11:56:58 - Message: Rotate phase 1. Result: 
+
+Date: 08/09/2016 - Time: 11:56:58 - Message: Resize phase 0. Result: 
+
+Date: 08/09/2016 - Time: 11:56:58 - Message: Resize phase 1. Result: 
+
+Date: 08/09/2016 - Time: 11:57:17 - Message: Rotate phase 0. Result: 
+
+Date: 08/09/2016 - Time: 11:57:17 - Message: Rotate phase 1. Result: 
+
+Date: 08/09/2016 - Time: 11:57:17 - Message: Resize phase 0. Result: 
+
+Date: 08/09/2016 - Time: 11:57:17 - Message: Resize phase 1. Result: 
+
+Date: 08/09/2016 - Time: 11:57:20 - Message: Rotate phase 0. Result: 
+
+Date: 08/09/2016 - Time: 11:57:20 - Message: Rotate phase 1. Result: 
+
+Date: 08/09/2016 - Time: 11:57:20 - Message: Resize phase 0. Result: 
+
+Date: 08/09/2016 - Time: 11:57:20 - Message: Resize phase 1. Result: 
+
+Date: 08/09/2016 - Time: 11:57:34 - Message: Rotate phase 0. Result: 
+
+Date: 08/09/2016 - Time: 11:57:34 - Message: Rotate phase 1. Result: 
+
+Date: 08/09/2016 - Time: 11:57:34 - Message: Resize phase 0. Result: 
+
+Date: 08/09/2016 - Time: 11:57:34 - Message: Resize phase 1. Result: 
+
+Date: 08/09/2016 - Time: 11:57:38 - Message: Rotate phase 0. Result: 
+
+Date: 08/09/2016 - Time: 11:57:38 - Message: Rotate phase 1. Result: 
+
+Date: 08/09/2016 - Time: 11:57:38 - Message: Resize phase 0. Result: 
+
+Date: 08/09/2016 - Time: 11:57:38 - Message: Resize phase 1. Result: 
+
+Date: 08/09/2016 - Time: 11:57:52 - Message: Rotate phase 0. Result: 
+
+Date: 08/09/2016 - Time: 11:57:52 - Message: Rotate phase 1. Result: 
+
+Date: 08/09/2016 - Time: 11:57:52 - Message: Resize phase 0. Result: 
+
+Date: 08/09/2016 - Time: 11:57:52 - Message: Resize phase 1. Result: 
+
+Date: 08/09/2016 - Time: 11:58:09 - Message: Rotate phase 0. Result: 
+
+Date: 08/09/2016 - Time: 11:58:09 - Message: Rotate phase 1. Result: 
+
+Date: 08/09/2016 - Time: 11:58:09 - Message: Resize phase 0. Result: 
+
+Date: 08/09/2016 - Time: 11:58:09 - Message: Resize phase 1. Result: 
+
+Date: 08/09/2016 - Time: 11:58:13 - Message: Rotate phase 0. Result: 
+
+Date: 08/09/2016 - Time: 11:58:13 - Message: Rotate phase 1. Result: 
+
+Date: 08/09/2016 - Time: 11:58:13 - Message: Resize phase 0. Result: 
+
+Date: 08/09/2016 - Time: 11:58:13 - Message: Resize phase 1. Result: 
+
+Date: 08/09/2016 - Time: 11:58:28 - Message: Rotate phase 0. Result: 
+
+Date: 08/09/2016 - Time: 11:58:28 - Message: Rotate phase 1. Result: 
+
+Date: 08/09/2016 - Time: 11:58:28 - Message: Resize phase 0. Result: 
+
+Date: 08/09/2016 - Time: 11:58:28 - Message: Resize phase 1. Result: 
+
+Date: 08/09/2016 - Time: 12:21:01 - Message: Rotate phase 0. Result: 
+
+Date: 08/09/2016 - Time: 12:21:01 - Message: Rotate phase 1. Result: 
+
+Date: 08/09/2016 - Time: 12:21:01 - Message: Resize phase 0. Result: 
+
+Date: 08/09/2016 - Time: 12:21:01 - Message: Resize phase 1. Result: 
+
+Date: 08/09/2016 - Time: 12:21:14 - Message: Rotate phase 0. Result: 
+
+Date: 08/09/2016 - Time: 12:21:14 - Message: Rotate phase 1. Result: 
+
+Date: 08/09/2016 - Time: 12:21:14 - Message: Resize phase 0. Result: 
+
+Date: 08/09/2016 - Time: 12:21:14 - Message: Resize phase 1. Result: 

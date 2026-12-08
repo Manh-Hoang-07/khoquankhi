@@ -1,0 +1,14 @@
+2026-12-08 08:21:33.594 +07:00 [INF] ########################################################################################
+2026-12-08 08:21:33.647 +07:00 [INF] Start Application
+2026-12-08 08:21:34.038 +07:00 [INF] Camera 1: enable=False, type=VideoFile, source=D:\BienBac\Data\Videos\biển số 1.avi
+2026-12-08 08:21:34.038 +07:00 [INF] Camera 2: enable=False, type=VideoFile, source=D:\BienBac\Data\Videos\biển số 2.avi
+2026-12-08 08:21:34.038 +07:00 [INF] Camera 3: enable=False, type=VideoFile, source=D:\BienBac\Data\Videos\khói cháy 1.avi
+2026-12-08 08:21:34.038 +07:00 [INF] Camera 4: enable=False, type=VideoFile, source=D:\BienBac\Data\Videos\khói cháy 2.avi
+2026-12-08 08:21:34.038 +07:00 [INF] Camera 5: enable=False, type=VideoFile, source=D:\BienBac\Data\Videos\khói cháy 3.avi
+2026-12-08 08:21:34.038 +07:00 [INF] Camera 6: enable=False, type=VideoFile, source=D:\BienBac\Data\Videos\khói cháy 4.avi
+2026-12-08 08:21:34.038 +07:00 [INF] Camera 7: enable=True, type=PanasonicPro, source=222.252.14.254:83
+2026-12-08 08:21:42.688 +07:00 [INF] Login: Quản trị viên
+2026-12-08 08:32:01.523 +07:00 [INF] Stop Lane Analyze - Camera
+2026-12-08 08:32:01.554 +07:00 [INF] Gửi tín hiệu dừng camera 7: 31 ms
+2026-12-08 08:32:01.806 +07:00 [INF] Ngắt camera 7: 252 ms
+2026-12-08 08:32:01.839 +07:00 [INF] Stop Application

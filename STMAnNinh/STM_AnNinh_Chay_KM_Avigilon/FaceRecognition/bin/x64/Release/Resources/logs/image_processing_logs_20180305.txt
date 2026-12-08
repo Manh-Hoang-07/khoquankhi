@@ -1,0 +1,14 @@
+
+Date: 05/03/2018 - Time: 14:05:22 - Message: Binary phase. Result: . Time: 10
+
+Date: 05/03/2018 - Time: 14:05:44 - Message: Binary phase. Result: . Time: 8
+
+Date: 05/03/2018 - Time: 15:57:23 - Message: Binary phase. Result: 34C-001.72. Time: 37
+
+Date: 05/03/2018 - Time: 15:57:28 - Message: Binary phase. Result: 90T-4381. Time: 45
+
+Date: 05/03/2018 - Time: 15:57:39 - Message: Binary phase. Result: . Time: 50
+
+Date: 05/03/2018 - Time: 15:57:48 - Message: Binary phase. Result: 34M-0693. Time: 30
+
+Date: 05/03/2018 - Time: 15:59:02 - Message: Binary phase. Result: . Time: 45

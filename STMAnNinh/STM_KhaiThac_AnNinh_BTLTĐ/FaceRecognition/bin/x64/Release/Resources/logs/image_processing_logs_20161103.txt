@@ -1,0 +1,40 @@
+
+Date: 03/11/2016 - Time: 10:23:52 - Message: Rotate phase 0. Result: 
+
+Date: 03/11/2016 - Time: 10:23:52 - Message: Rotate phase 1. Result: 
+
+Date: 03/11/2016 - Time: 12:21:21 - Message: FormatImage Error: System.InvalidOperationException: Object is currently in use elsewhere.
+   at System.Drawing.Image.get_Width()
+   at BBANPR.Utils.FormatImage(Bitmap source, PixelFormat format) in d:\My Projects\SilverSea.Lib\SilverSea.LPRProcessing\BBANPR\Utils.cs:line 662
+
+Date: 03/11/2016 - Time: 14:06:24 - Message: FormatImage Error: System.InvalidOperationException: Object is currently in use elsewhere.
+   at System.Drawing.Image.get_Width()
+   at BBANPR.Utils.FormatImage(Bitmap source, PixelFormat format) in d:\My Projects\SilverSea.Lib\SilverSea.LPRProcessing\BBANPR\Utils.cs:line 662
+
+Date: 03/11/2016 - Time: 18:46:16 - Message: FormatImage Error: System.InvalidOperationException: Object is currently in use elsewhere.
+   at System.Drawing.Image.get_Width()
+   at BBANPR.Utils.FormatImage(Bitmap source, PixelFormat format) in d:\My Projects\SilverSea.Lib\SilverSea.LPRProcessing\BBANPR\Utils.cs:line 662
+
+Date: 03/11/2016 - Time: 18:46:22 - Message: FormatImage Error: System.InvalidOperationException: Object is currently in use elsewhere.
+   at System.Drawing.Image.get_Width()
+   at BBANPR.Utils.FormatImage(Bitmap source, PixelFormat format) in d:\My Projects\SilverSea.Lib\SilverSea.LPRProcessing\BBANPR\Utils.cs:line 662
+
+Date: 03/11/2016 - Time: 21:51:23 - Message: engine 2 processing!8413
+
+Date: 03/11/2016 - Time: 21:52:20 - Message: engine 2 processing!
+
+Date: 03/11/2016 - Time: 21:52:33 - Message: engine 2 processing!
+
+Date: 03/11/2016 - Time: 21:52:38 - Message: engine 2 processing!
+
+Date: 03/11/2016 - Time: 23:16:26 - Message: FormatImage Error: System.InvalidOperationException: Object is currently in use elsewhere.
+   at System.Drawing.Image.get_Width()
+   at BBANPR.Utils.FormatImage(Bitmap source, PixelFormat format) in d:\My Projects\SilverSea.Lib\SilverSea.LPRProcessing\BBANPR\Utils.cs:line 662
+
+Date: 03/11/2016 - Time: 23:21:20 - Message: FormatImage Error: System.InvalidOperationException: Object is currently in use elsewhere.
+   at System.Drawing.Image.get_Width()
+   at BBANPR.Utils.FormatImage(Bitmap source, PixelFormat format) in d:\My Projects\SilverSea.Lib\SilverSea.LPRProcessing\BBANPR\Utils.cs:line 662
+
+Date: 03/11/2016 - Time: 23:32:48 - Message: FormatImage Error: System.InvalidOperationException: Object is currently in use elsewhere.
+   at System.Drawing.Image.get_Width()
+   at BBANPR.Utils.FormatImage(Bitmap source, PixelFormat format) in d:\My Projects\SilverSea.Lib\SilverSea.LPRProcessing\BBANPR\Utils.cs:line 662

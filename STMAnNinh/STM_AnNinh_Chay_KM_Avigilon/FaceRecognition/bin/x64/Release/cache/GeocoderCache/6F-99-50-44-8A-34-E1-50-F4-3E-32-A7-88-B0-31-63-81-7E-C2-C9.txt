@@ -1,0 +1,54 @@
+﻿{
+   "results" : [
+      {
+         "address_components" : [
+            {
+               "long_name" : "B\u1eafc Giang",
+               "short_name" : "B\u1eafc Giang",
+               "types" : [ "locality", "political" ]
+            },
+            {
+               "long_name" : "Bac Giang",
+               "short_name" : "Bac Giang",
+               "types" : [ "administrative_area_level_1", "political" ]
+            },
+            {
+               "long_name" : "Vietnam",
+               "short_name" : "VN",
+               "types" : [ "country", "political" ]
+            }
+         ],
+         "formatted_address" : "B\u1eafc Giang, Bac Giang, Vietnam",
+         "geometry" : {
+            "bounds" : {
+               "northeast" : {
+                  "lat" : 21.3202265,
+                  "lng" : 106.2313549
+               },
+               "southwest" : {
+                  "lat" : 21.263124,
+                  "lng" : 106.1489153
+               }
+            },
+            "location" : {
+               "lat" : 21.2819921,
+               "lng" : 106.1974769
+            },
+            "location_type" : "APPROXIMATE",
+            "viewport" : {
+               "northeast" : {
+                  "lat" : 21.3202265,
+                  "lng" : 106.2313549
+               },
+               "southwest" : {
+                  "lat" : 21.263124,
+                  "lng" : 106.1489153
+               }
+            }
+         },
+         "place_id" : "ChIJ5b8Pt61tNTERXF6xuGXl29Y",
+         "types" : [ "locality", "political" ]
+      }
+   ],
+   "status" : "OK"
+}

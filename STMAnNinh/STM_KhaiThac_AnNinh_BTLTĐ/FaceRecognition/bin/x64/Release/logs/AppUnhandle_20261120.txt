@@ -1,0 +1,10 @@
+
+Date: 20/11/2026 - Time: 15:01:23 - Message: Requested Clipboard operation did not succeed.
+   at System.Windows.Forms.Clipboard.ThrowIfFailed(Int32 hr)
+   at System.Windows.Forms.Clipboard.SetDataObject(Object data, Boolean copy, Int32 retryTimes, Int32 retryDelay)
+   at System.Windows.Forms.Clipboard.SetText(String text, TextDataFormat format)
+   at System.Windows.Forms.Control.OnClick(EventArgs e)
+   at System.Windows.Forms.Control.WmMouseUp(Message& m, MouseButtons button, Int32 clicks)
+   at System.Windows.Forms.Control.WndProc(Message& m)
+   at System.Windows.Forms.Label.WndProc(Message& m)
+   at System.Windows.Forms.NativeWindow.Callback(IntPtr hWnd, Int32 msg, IntPtr wparam, IntPtr lparam)

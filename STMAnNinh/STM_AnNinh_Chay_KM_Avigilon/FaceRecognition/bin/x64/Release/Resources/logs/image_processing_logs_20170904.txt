@@ -1,0 +1,10 @@
+
+Date: 04/09/2017 - Time: 22:44:31 - Message: Binary phase. Result: . Time: 19
+
+Date: 04/09/2017 - Time: 22:44:35 - Message: Binary phase. Result: 29-L5-6688. Time: 24
+
+Date: 04/09/2017 - Time: 22:44:40 - Message: Binary phase. Result: . Time: 26
+
+Date: 04/09/2017 - Time: 22:45:13 - Message: Binary phase. Result: . Time: 24
+
+Date: 04/09/2017 - Time: 22:45:51 - Message: Binary phase. Result: . Time: 27

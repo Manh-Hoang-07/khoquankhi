@@ -1,0 +1,64 @@
+2026-11-18 16:09:55.556 +07:00 [ERR] Không kết nối được CSDL PostgreSQL: 28P01: password authentication failed for user "BienBac"
+2026-11-18 16:09:58.426 +07:00 [ERR] SQL lỗi: 28P01: password authentication failed for user "BienBac" | select r.id as Id, r.code as Code, r.name as Name, r.description as Description, r.is_system as IsSystem, coalesce((select string_agg(p.code, ',' order by p.code) from tbl_role_permissions rp join tbl_permissions p on p.id = rp.permission_id where rp.role_id = r.id), '') as Perms from tbl_roles r order by r.id
+2026-11-18 16:09:59.487 +07:00 [ERR] Npgsql.PostgresException (0x80004005): 28P01: password authentication failed for user "BienBac"
+   at Npgsql.Internal.NpgsqlConnector.<ReadMessageLong>d__231.MoveNext()
+--- End of stack trace from previous location where exception was thrown ---
+   at System.Runtime.CompilerServices.TaskAwaiter.ThrowForNonSuccess(Task task)
+   at System.Runtime.CompilerServices.TaskAwaiter.HandleNonSuccessAndDebuggerNotification(Task task)
+   at System.Threading.Tasks.ValueTask`1.get_Result()
+   at Npgsql.Internal.NpgsqlConnector.<AuthenticateSASL>d__2.MoveNext()
+--- End of stack trace from previous location where exception was thrown ---
+   at System.Runtime.CompilerServices.TaskAwaiter.ThrowForNonSuccess(Task task)
+   at System.Runtime.CompilerServices.TaskAwaiter.HandleNonSuccessAndDebuggerNotification(Task task)
+   at System.Runtime.CompilerServices.TaskAwaiter.ValidateEnd(Task task)
+   at Npgsql.Internal.NpgsqlConnector.<Authenticate>d__0.MoveNext()
+--- End of stack trace from previous location where exception was thrown ---
+   at System.Runtime.CompilerServices.TaskAwaiter.ThrowForNonSuccess(Task task)
+   at System.Runtime.CompilerServices.TaskAwaiter.HandleNonSuccessAndDebuggerNotification(Task task)
+   at System.Runtime.CompilerServices.TaskAwaiter.ValidateEnd(Task task)
+   at Npgsql.Internal.NpgsqlConnector.<<Open>g__OpenCore|211_1>d.MoveNext()
+--- End of stack trace from previous location where exception was thrown ---
+   at System.Runtime.CompilerServices.TaskAwaiter.ThrowForNonSuccess(Task task)
+   at System.Runtime.CompilerServices.TaskAwaiter.HandleNonSuccessAndDebuggerNotification(Task task)
+   at Npgsql.Internal.NpgsqlConnector.<Open>d__211.MoveNext()
+--- End of stack trace from previous location where exception was thrown ---
+   at System.Runtime.CompilerServices.TaskAwaiter.ThrowForNonSuccess(Task task)
+   at System.Runtime.CompilerServices.TaskAwaiter.HandleNonSuccessAndDebuggerNotification(Task task)
+   at Npgsql.PoolingDataSource.<OpenNewConnector>d__36.MoveNext()
+--- End of stack trace from previous location where exception was thrown ---
+   at System.Runtime.CompilerServices.TaskAwaiter.ThrowForNonSuccess(Task task)
+   at System.Runtime.CompilerServices.TaskAwaiter.HandleNonSuccessAndDebuggerNotification(Task task)
+   at Npgsql.PoolingDataSource.<<Get>g__RentAsync|33_0>d.MoveNext()
+--- End of stack trace from previous location where exception was thrown ---
+   at System.Runtime.CompilerServices.TaskAwaiter.ThrowForNonSuccess(Task task)
+   at System.Runtime.CompilerServices.TaskAwaiter.HandleNonSuccessAndDebuggerNotification(Task task)
+   at Npgsql.NpgsqlConnection.<<Open>g__OpenAsync|42_0>d.MoveNext()
+--- End of stack trace from previous location where exception was thrown ---
+   at System.Runtime.CompilerServices.TaskAwaiter.ThrowForNonSuccess(Task task)
+   at System.Runtime.CompilerServices.TaskAwaiter.HandleNonSuccessAndDebuggerNotification(Task task)
+   at Npgsql.NpgsqlConnection.Open()
+   at Pg.Db.Connect() in D:\BienBac\Sources\kho_qk\STMAnNinh\STM_CanhBao_Client\STM_CanhBao\Pg\Db.cs:line 156
+   at Pg.Db.Run[T](String sql, Func`2 action) in D:\BienBac\Sources\kho_qk\STMAnNinh\STM_CanhBao_Client\STM_CanhBao\Pg\Db.cs:line 169
+   at Pg.Db.Query[T](String sql, Object param) in D:\BienBac\Sources\kho_qk\STMAnNinh\STM_CanhBao_Client\STM_CanhBao\Pg\Db.cs:line 56
+   at STM_CanhBao.RbacRepository.GetRoles() in D:\BienBac\Sources\kho_qk\STMAnNinh\STM_CanhBao_Client\STM_CanhBao\Repository\RbacRepository.cs:line 82
+   at STM_CanhBao.Configuration.LoadUser() in D:\BienBac\Sources\kho_qk\STMAnNinh\STM_CanhBao_Client\STM_CanhBao\Configuration.cs:line 849
+  Exception data:
+    Severity: FATAL
+    SqlState: 28P01
+    MessageText: password authentication failed for user "BienBac"
+    File: auth.c
+    Line: 320
+    Routine: auth_failed
+2026-11-18 16:09:59.538 +07:00 [ERR] SQL lỗi: 28P01: password authentication failed for user "BienBac" | select id, "name", "ip", "port", "module_type", "channel_count" from tbl_io_modules order by id
+2026-11-18 16:09:59.538 +07:00 [ERR] Error while loading table IoModules: 28P01: password authentication failed for user "BienBac"
+2026-11-18 16:09:59.593 +07:00 [ERR] SQL lỗi: 28P01: password authentication failed for user "BienBac" | select id, cabinet_code, location from tbl_technical_cabinets order by id
+2026-11-18 16:09:59.594 +07:00 [ERR] Error while loading table TuKyThuat: 28P01: password authentication failed for user "BienBac"
+2026-11-18 16:09:59.734 +07:00 [ERR] SQL lỗi: 28P01: password authentication failed for user "BienBac" | select id, "computer_code", "computer_name", "computer_ip", "updated_at", "cpu_status", "ram_status", "download_status", "upload_status", "ssd_disk_status", "data_disk_status", "software1_name", "software1_status", "software2_name", "software2_status", "software3_name", "software3_status" from tbl_monitored_computers order by id
+2026-11-18 16:09:59.734 +07:00 [ERR] Error while loading table MayTinhGiamSat: 28P01: password authentication failed for user "BienBac"
+2026-11-18 16:10:05.525 +07:00 [ERR] Không kết nối được CSDL PostgreSQL: 28P01: password authentication failed for user "BienBac"
+2026-11-18 16:10:15.514 +07:00 [ERR] Không kết nối được CSDL PostgreSQL: 28P01: password authentication failed for user "BienBac"
+2026-11-18 16:10:25.525 +07:00 [ERR] Không kết nối được CSDL PostgreSQL: 28P01: password authentication failed for user "BienBac"
+2026-11-18 16:10:35.522 +07:00 [ERR] Không kết nối được CSDL PostgreSQL: 28P01: password authentication failed for user "BienBac"
+2026-11-18 16:10:51.425 +07:00 [INF] User logged in: Admin (Login: admin)
+2026-11-18 16:10:51.453 +07:00 [INF] Login: Admin
+2026-11-18 16:15:12.984 +07:00 [INF] Stop Application

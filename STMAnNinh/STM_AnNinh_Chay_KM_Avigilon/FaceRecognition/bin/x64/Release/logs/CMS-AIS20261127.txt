@@ -1,0 +1,27 @@
+2026-11-27 10:11:23.540 +07:00 [INF] ########################################################################################
+2026-11-27 10:11:23.579 +07:00 [INF] Start Application
+2026-11-27 10:11:23.901 +07:00 [INF] Camera 1: enable=True, type=VideoFile, source=D:\BienBac\Data\Videos\biển số 1.avi
+2026-11-27 10:11:23.901 +07:00 [INF] Camera 2: enable=True, type=VideoFile, source=D:\BienBac\Data\Videos\biển số 2.avi
+2026-11-27 10:11:23.901 +07:00 [INF] Camera 3: enable=True, type=VideoFile, source=D:\BienBac\Data\Videos\khói cháy 1.avi
+2026-11-27 10:11:23.901 +07:00 [INF] Camera 4: enable=True, type=VideoFile, source=D:\BienBac\Data\Videos\khói cháy 2.avi
+2026-11-27 10:11:23.901 +07:00 [INF] Camera 5: enable=True, type=VideoFile, source=D:\BienBac\Data\Videos\khói cháy 3.avi
+2026-11-27 10:11:23.901 +07:00 [INF] Camera 6: enable=True, type=VideoFile, source=D:\BienBac\Data\Videos\khói cháy 4.avi
+2026-11-27 10:11:24.299 +07:00 [INF] [KC-DIAG] CAM 2 StartAnalyze: CaptureMode=0 (0=Khong chup, 1=Chuyen dong, 2=Chu ky), isChay=False, GPS rong=False
+2026-11-27 10:11:24.334 +07:00 [INF] [KC-DIAG] CAM 3 StartAnalyze: CaptureMode=0 (0=Khong chup, 1=Chuyen dong, 2=Chu ky), isChay=False, GPS rong=False
+2026-11-27 10:11:24.363 +07:00 [INF] [KC-DIAG] CAM 4 StartAnalyze: CaptureMode=0 (0=Khong chup, 1=Chuyen dong, 2=Chu ky), isChay=True, GPS rong=False
+2026-11-27 10:11:24.402 +07:00 [INF] [KC-DIAG] CAM 5 StartAnalyze: CaptureMode=0 (0=Khong chup, 1=Chuyen dong, 2=Chu ky), isChay=True, GPS rong=False
+2026-11-27 10:11:24.467 +07:00 [INF] [KC-DIAG] CAM 6 StartAnalyze: CaptureMode=0 (0=Khong chup, 1=Chuyen dong, 2=Chu ky), isChay=True, GPS rong=False
+2026-11-27 10:11:24.513 +07:00 [INF] [KC-DIAG] CAM 7 StartAnalyze: CaptureMode=0 (0=Khong chup, 1=Chuyen dong, 2=Chu ky), isChay=True, GPS rong=False
+2026-11-27 10:13:49.916 +07:00 [INF] Login: Quản trị viên
+2026-11-27 10:14:07.848 +07:00 [INF] Stop Lane Analyze - Camera
+2026-11-27 10:14:07.848 +07:00 [INF] Stop Lane Analyze - Camera
+2026-11-27 10:14:07.849 +07:00 [INF] Stop Lane Analyze - Camera
+2026-11-27 10:14:07.849 +07:00 [INF] Stop Lane Analyze - Camera
+2026-11-27 10:14:07.849 +07:00 [INF] Stop Lane Analyze - Camera
+2026-11-27 10:14:07.849 +07:00 [INF] Stop Lane Analyze - Camera
+2026-11-27 10:15:13.460 +07:00 [INF] [KC-DIAG] CAM 2 StartAnalyze: CaptureMode=0 (0=Khong chup, 1=Chuyen dong, 2=Chu ky), isChay=False, GPS rong=False
+2026-11-27 10:15:13.494 +07:00 [INF] [KC-DIAG] CAM 3 StartAnalyze: CaptureMode=0 (0=Khong chup, 1=Chuyen dong, 2=Chu ky), isChay=False, GPS rong=False
+2026-11-27 10:15:13.509 +07:00 [INF] [KC-DIAG] CAM 4 StartAnalyze: CaptureMode=0 (0=Khong chup, 1=Chuyen dong, 2=Chu ky), isChay=True, GPS rong=False
+2026-11-27 10:15:13.527 +07:00 [INF] [KC-DIAG] CAM 5 StartAnalyze: CaptureMode=0 (0=Khong chup, 1=Chuyen dong, 2=Chu ky), isChay=True, GPS rong=False
+2026-11-27 10:15:13.647 +07:00 [INF] [KC-DIAG] CAM 6 StartAnalyze: CaptureMode=0 (0=Khong chup, 1=Chuyen dong, 2=Chu ky), isChay=True, GPS rong=False
+2026-11-27 10:15:13.661 +07:00 [INF] [KC-DIAG] CAM 7 StartAnalyze: CaptureMode=0 (0=Khong chup, 1=Chuyen dong, 2=Chu ky), isChay=True, GPS rong=False

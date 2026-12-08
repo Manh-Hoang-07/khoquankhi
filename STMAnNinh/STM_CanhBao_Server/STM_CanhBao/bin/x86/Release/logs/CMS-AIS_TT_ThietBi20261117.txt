@@ -1,0 +1,5 @@
+2026-11-17 15:41:59.804 +07:00 [INF] User logged in: Admin (Login: admin)
+2026-11-17 15:41:59.829 +07:00 [INF] Login: Admin
+2026-11-17 15:42:04.125 +07:00 [INF] tu adam ket noi ok 192.168.1.1
+2026-11-17 15:42:05.366 +07:00 [ERR] Start ID tu 3_Connect to 192.168.1.1 failed
+2026-11-17 15:42:08.356 +07:00 [INF] Stop Application

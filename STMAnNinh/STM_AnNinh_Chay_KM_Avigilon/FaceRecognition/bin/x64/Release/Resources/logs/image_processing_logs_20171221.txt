@@ -1,0 +1,46 @@
+
+Date: 21/12/2017 - Time: 18:54:03 - Message: Binary phase. Result: . Time: 27
+
+Date: 21/12/2017 - Time: 18:54:09 - Message: Binary phase. Result: 29Z-6114. Time: 32
+
+Date: 21/12/2017 - Time: 21:23:57 - Message: Binary phase. Result: . Time: 24
+
+Date: 21/12/2017 - Time: 21:31:01 - Message: Binary phase. Result: . Time: 26
+
+Date: 21/12/2017 - Time: 22:02:28 - Message: Binary phase. Result: . Time: 21
+
+Date: 21/12/2017 - Time: 22:02:39 - Message: Binary phase. Result: 21B-10393. Time: 29
+
+Date: 21/12/2017 - Time: 23:17:34 - Message: Binary phase. Result: 29Y-7235. Time: 41
+
+Date: 21/12/2017 - Time: 23:17:41 - Message: Binary phase. Result: 14-YP-4494. Time: 59
+
+Date: 21/12/2017 - Time: 23:18:00 - Message: Binary phase. Result: 29A-171.55. Time: 40
+
+Date: 21/12/2017 - Time: 23:18:03 - Message: Binary phase. Result: 44-VV-11194. Time: 39
+
+Date: 21/12/2017 - Time: 23:18:07 - Message: Binary phase. Result: 30U-4067. Time: 84
+
+Date: 21/12/2017 - Time: 23:18:33 - Message: Binary phase. Result: . Time: 39
+
+Date: 21/12/2017 - Time: 23:26:22 - Message: Binary phase. Result: 44-VV9-11499. Time: 145
+
+Date: 21/12/2017 - Time: 23:26:38 - Message: Binary phase. Result: 444-4449. Time: 49
+
+Date: 21/12/2017 - Time: 23:27:11 - Message: Binary phase. Result: 44-N4-4414. Time: 108
+
+Date: 21/12/2017 - Time: 23:27:24 - Message: Binary phase. Result: 60T-0556. Time: 28
+
+Date: 21/12/2017 - Time: 23:27:34 - Message: Binary phase. Result: 49V-9911. Time: 43
+
+Date: 21/12/2017 - Time: 23:27:58 - Message: Binary phase. Result: 24-AM-12449. Time: 40
+
+Date: 21/12/2017 - Time: 23:30:32 - Message: Binary phase. Result: 29Y-7235. Time: 45
+
+Date: 21/12/2017 - Time: 23:31:12 - Message: Binary phase. Result: 29A-260.82. Time: 50
+
+Date: 21/12/2017 - Time: 23:32:48 - Message: Binary phase. Result: . Time: 48
+
+Date: 21/12/2017 - Time: 23:32:48 - Message: Binary phase. Result: . Time: 18
+
+Date: 21/12/2017 - Time: 23:33:03 - Message: Binary phase. Result: . Time: 32
