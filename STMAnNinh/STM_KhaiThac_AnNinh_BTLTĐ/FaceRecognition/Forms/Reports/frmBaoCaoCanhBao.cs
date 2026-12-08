@@ -20,6 +20,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports
         public frmBaoCaoCanhBao()
         {
             InitializeComponent();
+            PermissionGuard.ApplyTo(this);   // ẩn nút xuất dữ liệu / xem video nếu không có quyền
             cbxReportType.SelectedIndex = 0;
             cbxMonth.SelectedIndex = DateTime.Now.Month - 1;
             cbxYear.Items.Add(DateTime.Now.Year);
@@ -31,6 +32,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports
 
         private void btnPrintPreview_Click(object sender, EventArgs e)
         {
+            if (!PermissionGuard.Demand(PermissionGuard.ReportExport)) return;
             PrintDGV_Direct_ThongKe.PrintTitle = "THỐNG KÊ SỰ KIỆN CẢNH BÁO";
 
             PrintDGV_Direct_ThongKe.PrintTitleDetail1 = printTitle1;
@@ -47,6 +49,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports
 
         private void btnExport_Click(object sender, EventArgs e)
         {
+            if (!PermissionGuard.Demand(PermissionGuard.ReportExport)) return;
             ExportDGV.PrintTitle = "THỐNG KÊ SỰ KIỆN CẢNH BÁO";
             ExportDGV.PrintTitleDetail1 = printTitle1;
             ExportDGV.PrintTitleDetail2 = printTitle2;

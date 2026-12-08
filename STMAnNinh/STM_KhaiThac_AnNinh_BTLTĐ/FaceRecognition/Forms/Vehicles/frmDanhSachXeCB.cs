@@ -44,6 +44,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Vehicles
         public frmDanhSachXeCB()
         {
             InitializeComponent();
+            PermissionGuard.ApplyTo(this);   // ẩn nút xuất dữ liệu / xem video nếu không có quyền
 
 
             btnAdd.Enabled = btnEdit.Enabled = btnDelete.Enabled = true;
@@ -350,6 +351,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Vehicles
 
         private void btnExcel_Click(object sender, EventArgs e)
         {
+            if (!PermissionGuard.Demand(PermissionGuard.ReportExport)) return;
             if (dataGridView1.Rows.Count > 0)
             {
                 ExportDGV.PrintTitle = lblTieuDe.Text;

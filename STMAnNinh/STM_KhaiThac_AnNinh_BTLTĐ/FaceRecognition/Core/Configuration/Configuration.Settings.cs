@@ -113,6 +113,26 @@ namespace STM_KhaiThac_AnNinh.Core
                     apiFaceKey = xmlIn.GetAttribute("apiFaceKey");
                     vlcLink = xmlIn.GetAttribute("vlcLink");
                     isMayNoiBoCATP = Convert.ToBoolean(xmlIn.GetAttribute("isMayNoiBoCATP"));
+
+                    // tài khoản VMS (không bắt buộc: file cũ không có)
+                    string vmsUserDoc = xmlIn.GetAttribute("vmsUser");
+                    if (!string.IsNullOrEmpty(vmsUserDoc))
+                        vmsUser = vmsUserDoc;
+                    string vmsPassProtected = xmlIn.GetAttribute("vmsPasswordProtected");
+                    if (!string.IsNullOrEmpty(vmsPassProtected))
+                    {
+                        vmsPassword = LocalSecret.Unprotect(vmsPassProtected);
+                    }
+                    else
+                    {
+                        // cho phép điền vmsPassword="..." trực tiếp vào file; nạp xong sẽ được mã hóa và xóa bản rõ
+                        string vmsPassPlain = xmlIn.GetAttribute("vmsPassword");
+                        if (!string.IsNullOrEmpty(vmsPassPlain))
+                        {
+                            vmsPassword = vmsPassPlain;
+                            vmsPasswordCanMaHoa = true;
+                        }
+                    }
                     // move to next node
                     xmlIn.Read();
                     if (xmlIn.NodeType == XmlNodeType.EndElement)
@@ -144,6 +164,12 @@ namespace STM_KhaiThac_AnNinh.Core
                 {
                     if (xmlIn != null)
                         xmlIn.Close();
+                }
+
+                if (vmsPasswordCanMaHoa)
+                {
+                    vmsPasswordCanMaHoa = false;
+                    SaveAppSettingFile();   // ghi lại: mật khẩu VMS được mã hóa, bản rõ bị bỏ
                 }
             }
             else
@@ -195,6 +221,8 @@ namespace STM_KhaiThac_AnNinh.Core
                 xmlOut.WriteAttributeString("apiFaceKey", apiFaceKey);
                 xmlOut.WriteAttributeString("vlcLink", vlcLink);
                 xmlOut.WriteAttributeString("isMayNoiBoCATP", isMayNoiBoCATP.ToString());
+                xmlOut.WriteAttributeString("vmsUser", vmsUser ?? "");
+                xmlOut.WriteAttributeString("vmsPasswordProtected", LocalSecret.Protect(vmsPassword));
                 xmlOut.WriteEndElement();
 
                 // remember login node

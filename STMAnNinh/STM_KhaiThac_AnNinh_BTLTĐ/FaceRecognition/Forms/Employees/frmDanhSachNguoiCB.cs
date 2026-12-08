@@ -34,6 +34,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Employees
         public frmDanhSachNguoiCB()
         {
             InitializeComponent();
+            PermissionGuard.ApplyTo(this);   // ẩn nút xuất dữ liệu / xem video nếu không có quyền
             
             lblTieuDe.BackColor = StaticPool.SilverSeaColors.Color_PanelTop;
 
@@ -295,6 +296,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Employees
         #region export to excels
         private void btnExcel_Click(object sender, EventArgs e)
         {
+            if (!PermissionGuard.Demand(PermissionGuard.ReportExport)) return;
             if (dataGridView.Rows.Count > 0)
             {
                 ExportDGV.PrintTitle = lblTieuDe.Text;
@@ -317,6 +319,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Employees
         #region print preview
         private void btnPrintPreview_Click(object sender, EventArgs e)
         {
+            if (!PermissionGuard.Demand(PermissionGuard.ReportExport)) return;
             if (dataGridView.Rows.Count > 0)
             {
                 PrintDGV.PrintTitle = StaticPool.language != "en-US" ? "DANH SÁCH QUẢN LÝ ĐỐI TƯỢNG" : "WATCHLIST";

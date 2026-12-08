@@ -18,6 +18,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports
         public frmBCLogHeThong()
         {
             InitializeComponent();
+            PermissionGuard.ApplyTo(this);   // ẩn nút xuất dữ liệu / xem video nếu không có quyền
 
 
         }
@@ -151,6 +152,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports
 
         private void btnXuatExcell_Click(object sender, EventArgs e)
         {
+            if (!PermissionGuard.Demand(PermissionGuard.ReportExport)) return;
             ExportDGV.PrintTitle = "LOG";
             ExportDGV.PrintTitleDetail1 = printTitle1;
             ExportDGV.PrintTitleDetail2 = printTitle2;

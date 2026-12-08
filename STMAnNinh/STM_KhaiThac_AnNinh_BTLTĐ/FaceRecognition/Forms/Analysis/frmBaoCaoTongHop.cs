@@ -17,6 +17,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Analysis
         public frmBaoCaoTongHop()
         {
             InitializeComponent();
+            PermissionGuard.ApplyTo(this);   // ẩn nút xuất dữ liệu / xem video nếu không có quyền
 
             dtpDateFrom.Value = DateTime.Now;
             dtpDateTo.Value = DateTime.Now;
@@ -129,6 +130,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Analysis
 
         private void btnExport_Click(object sender, EventArgs e)
         {
+            if (!PermissionGuard.Demand(PermissionGuard.ReportExport)) return;
             SilverSea.Untilities.ExportDGV.PrintTitle = title;
             SilverSea.Untilities.ExportDGV.PrintTitleDetail1 = printTitle1;
             SilverSea.Untilities.ExportDGV.PrintTitleDetail2 = printTitle2;
@@ -150,6 +152,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Analysis
 
         private void btnPrintPreview_Click(object sender, EventArgs e)
         {
+            if (!PermissionGuard.Demand(PermissionGuard.ReportExport)) return;
             SilverSea.Untilities.PrintDGV.PrintTitle = title;
             SilverSea.Untilities.PrintDGV.PrintTitleDetail1 = printTitle1;
             SilverSea.Untilities.PrintDGV.PrintTitleDetail2 = printTitle2;

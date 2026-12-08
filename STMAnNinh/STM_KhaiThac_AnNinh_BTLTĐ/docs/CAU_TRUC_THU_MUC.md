@@ -125,6 +125,10 @@ Forms --> AppState.configs (Configuration: bộ đệm + nghiệp vụ) --> Data
 ```
 - Cấu hình kết nối: `configFile\database_AnNinh.config` (tài khoản/mật khẩu mã hóa), ghi bằng `Configuration.SaveDatabaseConfigFile`.
 - Quyền: theo vai trò (`tbl_roles` -> `tbl_role_permissions`), mã quyền dạng `employee.update`; module của app: `common`, `giamsat`.
+  Mã quyền dùng trong code khai báo ở `Core/PermissionGuard.cs`: `Demand(code)` kiểm tra khi bấm nút, `ApplyTo(form)` ẩn nút xuất dữ liệu / xem video theo tên control.
+  Ngoài quyền xem/sửa/xóa còn: `alert.view` (nhận cảnh báo trực tiếp: Báo cáo cập nhật, Trạng thái thiết bị), `report.export` (xuất Excel/PDF/in), `video.view` (xem video, camera).
+  Vai trò mẫu (V004): `admin`, `khaithac` (Khai thác), `caidat` (Cài đặt), `sudung` (Sử dụng), `chixem` (Chỉ xem), `nhancanhbao` (Chỉ nhận cảnh báo); chỉnh quyền từng vai trò ở Hệ thống > Quản trị người dùng.
+  Đổi người dùng (đăng nhập/đăng xuất) thì các màn báo cáo đang mở được đóng lại để nút hiện đúng theo quyền người mới.
 - Sự kiện: khuôn mặt ở `tbl_face_events`, cảnh báo AI chung `tbl_events` phân biệt bằng `event_type`; cả hai partition theo tháng (`event_time`), truy vấn theo khoảng thời gian.
 - Migrate theo version, module riêng `khaithac`, không giẫm lên Avigilon/CanhBao dùng chung DB.
 - Thông báo email/Zalo: form chỉ cấu hình và xếp hàng (`tbl_notify_*`); việc gửi do CMS-AIS (Avigilon) đảm nhận.

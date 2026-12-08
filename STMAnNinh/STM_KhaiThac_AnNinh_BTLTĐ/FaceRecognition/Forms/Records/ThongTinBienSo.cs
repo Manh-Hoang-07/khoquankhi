@@ -43,6 +43,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Records
         public ThongTinBienSo()
         {
             InitializeComponent();
+            PermissionGuard.ApplyTo(this);   // ẩn nút xuất dữ liệu / xem video nếu không có quyền
 
 
 
@@ -438,6 +439,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Records
 
         private void btnVideo_Click(object sender, EventArgs e)
         {
+            if (!PermissionGuard.Demand(PermissionGuard.VideoView)) return;
             try
             {
                 DataTable dt = AppState.configs.Repo.RecordingFiles.GetLatestBefore(Convert.ToInt32(objectBS.MaSoDiemGS), Convert.ToDateTime(objectBS.EventDateTime));

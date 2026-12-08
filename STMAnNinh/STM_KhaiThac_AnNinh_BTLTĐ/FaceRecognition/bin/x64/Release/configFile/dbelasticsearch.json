@@ -1,6 +1,6 @@
 [
   {
-    "uriES": "http://127.0.0.1:9200",
+    "uriES": "http://192.168.1.115:9200",
     "userES": "SSiUaSDjBckp7n1sZ8lx6Q==",
     "passES": "vfCBWqhNEiw8BEmPygEtcw==",
     "keyES": ""

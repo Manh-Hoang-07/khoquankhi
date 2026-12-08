@@ -45,6 +45,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Records
         public ThongTinKhuonMatGiong()
         {
             InitializeComponent();
+            PermissionGuard.ApplyTo(this);   // ẩn nút xuất dữ liệu / xem video nếu không có quyền
 
 
             lblTieuDe.BackColor = btnCopyAnh.BackColor = lblTime.BackColor = Color.FromArgb(255, 128, 0);
@@ -472,6 +473,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Records
 
         private void btnVideo_Click(object sender, EventArgs e)
         {
+            if (!PermissionGuard.Demand(PermissionGuard.VideoView)) return;
             try
             {
                 DataTable dt = AppState.configs.Repo.RecordingFiles.GetLatestBefore(Convert.ToInt32(objectKM.MaSoDiemGS), Convert.ToDateTime(objectKM.EventDateTime));

@@ -45,6 +45,23 @@ namespace STM_AnNinh
         {
             StaticPool.SaveToLogFile("**************** START ****************");
 
+            // Ngôn ngữ giao diện: nạp ngôn ngữ đã lưu NGAY ĐẦU chương trình và đặt cho mọi luồng.
+            // Trước đây chỉ nạp khi mở MainForm, nên các cửa sổ hiện trước (đăng ký bản quyền, cấu hình CSDL, đếm ngược)
+            // và form tạo ở luồng nền lấy ngôn ngữ của Windows (en-US) và hiện tiếng Anh.
+            try
+            {
+                string lang = Properties.Settings.Default.AppLanguage;
+                if (!string.IsNullOrEmpty(lang)) StaticPool.language = lang;
+                else StaticPool.language = "vi";
+                var uiCulture = new System.Globalization.CultureInfo(StaticPool.language);
+                System.Globalization.CultureInfo.DefaultThreadCurrentUICulture = uiCulture;
+                Thread.CurrentThread.CurrentUICulture = uiCulture;
+            }
+            catch (Exception ex)
+            {
+                StaticPool.SaveToLogFile("Không nạp được ngôn ngữ: " + ex.Message);
+            }
+
             // Add the event handler for handling UI thread exceptions to the event.
             Application.ThreadException += new ThreadExceptionEventHandler(Application_ThreadException);
             // Set the unhandled exception mode to force all Windows Forms errors to go through our handler.

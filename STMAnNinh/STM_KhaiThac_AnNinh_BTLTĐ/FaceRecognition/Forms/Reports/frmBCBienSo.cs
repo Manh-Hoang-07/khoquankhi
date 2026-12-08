@@ -72,6 +72,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports
         public frmBCBienSo()
         {
             InitializeComponent();
+            PermissionGuard.ApplyTo(this);   // ẩn nút xuất dữ liệu / xem video nếu không có quyền
             
         }
   
@@ -1468,6 +1469,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports
 
         private async void btnXuatExcell_Click(object sender, EventArgs e)
         {
+            if (!PermissionGuard.Demand(PermissionGuard.ReportExport)) return;
 
             try
             {
@@ -2065,9 +2067,12 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports
         int numberCut = 0;
         private async void btnVideo_Click(object sender, EventArgs e)
         {
+            if (!PermissionGuard.Demand(PermissionGuard.VideoView)) return;
             try
             {
+                Configuration.logger.Information("[XemVideo] Bấm xem video: diemGS={Cam}, thoiDiemSuKien={At:yyyy-MM-dd HH:mm:ss}, numberCut={Cut}", MaSoDiemGS_current, EventDateTime_current, numberCut);
                 DataTable dt = AppState.configs.Repo.RecordingFiles.GetLatestBefore(MaSoDiemGS_current, EventDateTime_current);
+                Configuration.logger.Information("[XemVideo] GetLatestBefore trả về {Rows} dòng", dt == null ? -1 : dt.Rows.Count);
                 if (dt != null && dt.Rows.Count > 0)
                 {
                     DataRow dtr = dt.Rows[0];
@@ -2076,6 +2081,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports
                     DateTime CreationTime = Convert.ToDateTime(dtr["CreationTime"].ToString());
                     double deltatime = (EventDateTime_current - CreationTime).TotalSeconds;
                     DateTime LastWriteTime = Convert.ToDateTime(dtr["LastWriteTime"].ToString());
+                    Configuration.logger.Information("[XemVideo] file={File}, creation={C:yyyy-MM-dd HH:mm:ss}, lastWrite={L:yyyy-MM-dd HH:mm:ss}, delta={D}s", fileGhiHinh, CreationTime, LastWriteTime, deltatime);
 
                     if (LastWriteTime < EventDateTime_current && numberCut == 0)
                     {
@@ -2093,11 +2099,17 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports
                         }
                     }
 
+                    Configuration.logger.Information("[XemVideo] Gọi MoVideoTuView100");
                     AppState.configs.MoVideoTuView100(deltatime, fileGhiHinh, MaSoDiemGS_current);
+                }
+                else
+                {
+                    Configuration.logger.Warning("[XemVideo] Không có file ghi hình cho điểm GS {Cam} lúc {At}", MaSoDiemGS_current, EventDateTime_current);
                 }
             }
             catch (Exception ex)
             {
+                Configuration.logger.Error(ex, "[XemVideo] Lỗi khi xem video");
                 MessageBox.Show(ex.ToString());
             }
         }
@@ -2424,6 +2436,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports
 
         private async void btnPDF_Click(object sender, EventArgs e)
         {
+            if (!PermissionGuard.Demand(PermissionGuard.ReportExport)) return;
             try
             {
                 string filePath = System.Windows.Forms.Application.StartupPath + "/Excel/BaoCaoBS_" + DateTime.Now.ToString("dd_MM_yyyy_HH_mm_ss") + ".xlsx";

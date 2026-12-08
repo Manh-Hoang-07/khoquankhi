@@ -832,6 +832,9 @@
     <EmbeddedResource Include="Data\Migrations\V003__gop_dang_nhap_web.sql">
       <LogicalName>Migrations.V003__gop_dang_nhap_web.sql</LogicalName>
     </EmbeddedResource>
+    <EmbeddedResource Include="Data\Migrations\V004__permission_levels.sql">
+      <LogicalName>Migrations.V004__permission_levels.sql</LogicalName>
+    </EmbeddedResource>
     <EmbeddedResource Include="Data\Migrations\V001__recording_files.sql">
       <LogicalName>Migrations.V001__recording_files.sql</LogicalName>
     </EmbeddedResource>
@@ -1512,6 +1515,7 @@
     <Compile Include="Core\ControlExtensions.cs" />
     <Compile Include="Core\ImageHelper.cs" />
     <Compile Include="Core\LiveEventFeed.cs" />
+    <Compile Include="Core\PermissionGuard.cs" />
     <Compile Include="Core\ThumbnailLoader.cs" />
     <Compile Include="Core\LiveEventFeed.cs" />
     <Compile Include="Core\ThumbnailLoader.cs" />

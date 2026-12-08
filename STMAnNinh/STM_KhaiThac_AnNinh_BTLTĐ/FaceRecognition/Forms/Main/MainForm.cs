@@ -192,7 +192,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Main
 
             #region login
             Login(null);
-            tsLogin.Text = StaticPool.language == "vi-VN" ? "Đăng nhập hệ thống" : "Please login ";
+            tsLogin.Text = StaticPool.language != "en-US" ? "Đăng nhập hệ thống" : "Please login ";
             Stopwatch st2 = new Stopwatch();
             st2.Start();
             btnMaximize_Click(this.btnMaximize, null);
@@ -283,8 +283,8 @@ namespace STM_KhaiThac_AnNinh.Forms.Main
             if (!StaticPool.isRestartAppByError)
             {
                 if (SilverSeaMessageBox.Show(
-                    StaticPool.language == "vi-VN" ? "Bạn có thực sự muốn đóng chương trình ?" : "Do you want to exit ?", 
-                    StaticPool.language == "vi-VN" ? "Thông báo" : "Confirm", 
+                    StaticPool.language != "en-US" ? "Bạn có thực sự muốn đóng chương trình ?" : "Do you want to exit ?", 
+                    StaticPool.language != "en-US" ? "Thông báo" : "Confirm", 
                     MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.Yes)
                 {
                     // stop update status
@@ -421,8 +421,24 @@ namespace STM_KhaiThac_AnNinh.Forms.Main
                 if (OwnVisible(c)) h += c.Height;
             panel.Height = h;
         }
+        // Đổi người dùng: đóng các màn đã mở của người trước (nút xuất dữ liệu / xem video ẩn hiện theo quyền lúc mở form),
+        // dừng nhận cảnh báo trực tiếp cho tới khi người mới mở lại màn cảnh báo.
+        void CloseReportForms()
+        {
+            AppState.configs.isDangChayBaoCaoCapNhat = false;
+            AppState.configs.isDangChayBaoCaoCapNhatBanDoSo = false;
+            AppState.configs.isDangChayBaoCaoBieuDo = false;
+            foreach (Form frm in panelBaoCao.Controls.OfType<Form>().ToList())
+            {
+                if (frm is frmHome) continue;
+                try { frm.Close(); }
+                catch (Exception ex) { Configuration.logger.Error(ex.ToString()); }
+            }
+        }
+
         private void Login(User user)
         {
+            CloseReportForms();
             if (user != null)
             {
                 // Chức năng không có quyền thì ẩn hẳn (không chỉ làm mờ). Menu theo tính năng
@@ -430,12 +446,15 @@ namespace STM_KhaiThac_AnNinh.Forms.Main
                 bool ev = user.Has("event_report.view"), th = user.Has("thumbnail_report.view"), ma = user.Has("match_report.view");
                 bool lg = user.Has("log_report.view"), emp = user.Has("employee.view");
                 bool um = user.Has("user.manage"), sm = user.Has("system.manage");
+                bool al = user.Has(PermissionGuard.AlertView);   // nhận cảnh báo trực tiếp
                 bool km = StaticPool.isCoKhuonMat, bs = StaticPool.isCoBienSo, an = StaticPool.isCoAnNinh;
 
-                // Bao cao (nhóm Báo cáo hiện khi có ít nhất 1 quyền xem báo cáo)
-                ShowIf(icbBaoCao, ev || th || ma);
-                ShowIf(icbBCCapNhat, ev);
-                ShowIf(btnLiveMonitor, th);   // nút "XEM TRỰC TIẾP": mở cửa sổ giám sát trực tiếp riêng
+                // Bao cao (nhóm Báo cáo hiện khi có ít nhất 1 quyền xem báo cáo hoặc nhận cảnh báo)
+                ShowIf(icbBaoCao, ev || th || ma || al || lg);
+                ShowIf(icbBCCapNhat, al);            // Báo cáo cập nhật = màn cảnh báo trực tiếp
+                ShowIf(icbTrangThaiThietBi, al);     // trạng thái thiết bị trực tiếp
+                ShowIf(icbBaoCaoTrangThaiTB, lg);    // thống kê sự kiện cảnh báo thiết bị (quyền báo cáo log / cảnh báo)
+                btnLiveMonitor.Visible = false;   // nút "XEM TRỰC TIẾP" đang ẩn theo yêu cầu (trước đây: ShowIf(btnLiveMonitor, th))
                 ShowIf(icbKMSuKien, ev && km);
                 ShowIf(icbBSSuKien, ev && bs);
                 ShowIf(icbANSuKien, ev && an);
@@ -481,7 +500,8 @@ namespace STM_KhaiThac_AnNinh.Forms.Main
                 btnBaoCaoSuKienAnNinh.Enabled = user.Has("event_report.view");
 
                 btnLiveMonitor.Enabled =
-                btnBaoCaoCapNhat.Enabled =
+                btnBaoCaoCapNhat.Enabled = al;
+
                 btnBaoCaoAnhKhuonMat.Enabled =
                 btnBaoCaoAnhBienSo.Enabled =
                 btnBaoCaoAnhAnNinh.Enabled = user.Has("thumbnail_report.view");
@@ -489,16 +509,22 @@ namespace STM_KhaiThac_AnNinh.Forms.Main
                 btnBaoCaoDoiChieu.Enabled = user.Has("match_report.view");
                 btnBaoCaoLog.Enabled = user.Has("log_report.view");
 
-                tsLogin.Text = (StaticPool.language == "vi-VN" ? "Đăng nhập: " : "Login as: ") + AppState.configs.currentUser.Name;
-          
+                tsLogin.Text = (StaticPool.language != "en-US" ? "Đăng nhập: " : "Login as: ") + AppState.configs.currentUser.Name;
+
                 GoiGiaoDienWelcome();
-             
+
+                // vai trò chỉ nhận cảnh báo: mở thẳng màn cảnh báo trực tiếp
+                if (al && !(ev || th || ma || lg || emp || um || sm))
+                    icbBCCapNhat_Click(icbBCCapNhat, EventArgs.Empty);
+
             }
             else
             {
                 // Bao cao
                 icbBaoCao.Enabled = false;
                 icbBCCapNhat.Enabled = false;
+                icbTrangThaiThietBi.Enabled = false;
+                icbBaoCaoTrangThaiTB.Enabled = false;
                 icbKMSuKien.Enabled = false;
                 icbKMDoiChieu.Enabled = false;
                 icbKMAnh.Enabled = false;

@@ -58,6 +58,7 @@ namespace STM_AnNinh.Forms.Main
             this.icbHT_DoiMatKhau = new FontAwesome.Sharp.IconButton();
             this.icbHT_QuantriNguoiDung = new FontAwesome.Sharp.IconButton();
             this.icbDuLieu = new FontAwesome.Sharp.IconButton();
+            this.icbBaoCao = new FontAwesome.Sharp.IconButton();
             this.panelSubMenuDuLieu = new System.Windows.Forms.Panel();
             this.icbDL_DSBienSoCB = new FontAwesome.Sharp.IconButton();
             this.icbDL_DSKhuonMatCB = new FontAwesome.Sharp.IconButton();
@@ -614,6 +615,21 @@ namespace STM_AnNinh.Forms.Main
             this.icbThoat.UseVisualStyleBackColor = false;
             this.icbThoat.Click += new System.EventHandler(this.icbThoat_Click);
             // 
+            // icbBaoCao
+            //
+            this.icbBaoCao.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(25)))), ((int)(((byte)(31)))), ((int)(((byte)(65)))));
+            resources.ApplyResources(this.icbBaoCao, "icbBaoCao");
+            this.icbBaoCao.FlatAppearance.BorderSize = 0;
+            this.icbBaoCao.ForeColor = System.Drawing.Color.White;
+            this.icbBaoCao.IconChar = FontAwesome.Sharp.IconChar.ChartColumn;
+            this.icbBaoCao.IconColor = System.Drawing.Color.White;
+            this.icbBaoCao.IconFont = FontAwesome.Sharp.IconFont.Auto;
+            this.icbBaoCao.IconSize = 30;
+            this.icbBaoCao.Name = "icbBaoCao";
+            this.icbBaoCao.Tag = "BÁO CÁO";
+            this.icbBaoCao.UseVisualStyleBackColor = false;
+            this.icbBaoCao.Click += new System.EventHandler(this.icbBaoCao_Click);
+            //
             // icbDangXuat
             // 
             this.icbDangXuat.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(25)))), ((int)(((byte)(31)))), ((int)(((byte)(65)))));
@@ -669,6 +685,7 @@ namespace STM_AnNinh.Forms.Main
             this.panelMenu.Controls.Add(this.icbNon);
             this.panelMenu.Controls.Add(this.panelSubMenuTroGiup);
             this.panelMenu.Controls.Add(this.icbTroGiup);
+            this.panelMenu.Controls.Add(this.icbBaoCao);
             this.panelMenu.Controls.Add(this.panelSubMenuDuLieu);
             this.panelMenu.Controls.Add(this.icbDuLieu);
             this.panelMenu.Controls.Add(this.panelSubMenuHeThong);
@@ -1199,6 +1216,7 @@ namespace STM_AnNinh.Forms.Main
         private FontAwesome.Sharp.IconButton icbHT_DoiMatKhau;
         private FontAwesome.Sharp.IconButton icbHT_QuantriNguoiDung;
         private FontAwesome.Sharp.IconButton icbDuLieu;
+        private FontAwesome.Sharp.IconButton icbBaoCao;
         private System.Windows.Forms.Panel panelSubMenuDuLieu;
         private FontAwesome.Sharp.IconButton icbDL_DSBienSoCB;
         private FontAwesome.Sharp.IconButton icbDL_DSKhuonMatCB;

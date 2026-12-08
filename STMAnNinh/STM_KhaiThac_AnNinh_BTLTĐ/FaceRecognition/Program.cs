@@ -39,8 +39,11 @@ namespace STM_KhaiThac_AnNinh
                 Application.EnableVisualStyles();
                 Application.SetCompatibleTextRenderingDefault(false);
 
-                // Apply language
-                Thread.CurrentThread.CurrentUICulture = new System.Globalization.CultureInfo(StaticPool.language);
+                // Apply language: đặt cho MỌI luồng (luồng nền, Task.Run, BackgroundWorker...) chứ không chỉ luồng chính,
+                // nếu không form/control tạo ở luồng khác sẽ lấy ngôn ngữ của Windows (en-US) và hiện chữ tiếng Anh.
+                var uiCulture = new System.Globalization.CultureInfo(StaticPool.language);
+                System.Globalization.CultureInfo.DefaultThreadCurrentUICulture = uiCulture;
+                Thread.CurrentThread.CurrentUICulture = uiCulture;
 
                 bool ownmutex;
                 using (Mutex mutex = new Mutex(true, "STM-KhaiThac_AnNinh", out ownmutex))

@@ -24,6 +24,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Records
         public ThongTinDoiTuongKhac()
         {
             InitializeComponent();
+            PermissionGuard.ApplyTo(this);   // ẩn nút xuất dữ liệu / xem video nếu không có quyền
             if (Screen.PrimaryScreen.Bounds.Width < 1900)
             {
                 this.WindowState = FormWindowState.Maximized;
@@ -296,6 +297,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Records
         string rtspLink = "";
         private void btnXemCamera_Click(object sender, EventArgs e)
         {
+            if (!PermissionGuard.Demand(PermissionGuard.VideoView)) return;
             try
             {
                 ObjectCamera objectCamera = new ObjectCamera();

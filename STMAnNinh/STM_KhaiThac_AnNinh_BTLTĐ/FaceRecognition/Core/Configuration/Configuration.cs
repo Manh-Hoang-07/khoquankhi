@@ -169,6 +169,11 @@ namespace STM_KhaiThac_AnNinh.Core
         public string vlcLink = "C:\\Program Files (x86)\\VideoLAN\\VLC\\vlc.exe";
         public bool isMayNoiBoCATP = false;
 
+        // Tài khoản VMS để lấy token xem lại video (POST /vms/get_token, cổng 10243). Mật khẩu lưu mã hóa DPAPI trong file cấu hình.
+        public string vmsUser = "admin";
+        public string vmsPassword = "";
+        bool vmsPasswordCanMaHoa = false;   // file cấu hình đang chứa mật khẩu chưa mã hóa: mã hóa lại ngay sau khi nạp
+
         #region giá trị lưu trong tblOption
 
         public int soBanGhiPhanTrang = 1000;

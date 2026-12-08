@@ -60,6 +60,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports
         public frmBCAnNinh()
         {
             InitializeComponent();
+            PermissionGuard.ApplyTo(this);   // ẩn nút xuất dữ liệu / xem video nếu không có quyền
 
         }
 
@@ -815,6 +816,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports
 
         private void btnXuatExcell_Click(object sender, EventArgs e)
         {
+            if (!PermissionGuard.Demand(PermissionGuard.ReportExport)) return;
             if (dataGridView.Rows.Count > 0)
             {
                 ExportDGV.PrintTitle = StaticPool.language != "en-US" ? "Báo cáo sự kiện cảnh báo" : "Alarm event reporting";
@@ -950,6 +952,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports
 
         private void btnVideo_Click(object sender, EventArgs e)
         {
+            if (!PermissionGuard.Demand(PermissionGuard.VideoView)) return;
             string fileDownload = Application.StartupPath + "\\video\\" + recodingPath.Substring(recodingPath.LastIndexOf('\\') + 1);
             if (!System.IO.File.Exists(fileDownload))
             {
@@ -1021,6 +1024,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports
         int numberCut = 0;
         private async void btnXemVideo_Click(object sender, EventArgs e)
         {
+            if (!PermissionGuard.Demand(PermissionGuard.VideoView)) return;
             try
             {
                 DataTable dt = AppState.configs.Repo.RecordingFiles.GetLatestBefore(MaSoDiemGS_current, EventDateTime_current);

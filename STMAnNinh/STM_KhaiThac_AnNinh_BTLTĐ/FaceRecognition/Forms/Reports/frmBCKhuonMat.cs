@@ -32,6 +32,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports
         public frmBCKhuonMat()
         {
             InitializeComponent();
+            PermissionGuard.ApplyTo(this);   // ẩn nút xuất dữ liệu / xem video nếu không có quyền
         }
 
         private void frmBaoCaoKM_Load(object sender, EventArgs e)
@@ -1154,6 +1155,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports
         #region Chức năng xuất dữ liệu ra file excel
         private async void btnXuatExcell_Click(object sender, EventArgs e)
         {
+            if (!PermissionGuard.Demand(PermissionGuard.ReportExport)) return;
             frmQuestion frm = new frmQuestion();
             frm.Message = (StaticPool.language != "en-US" ? "Bạn muốn xuất dữ liệu excel cho " : "Do you want to export excel data for ") + tongsoBanGhi.ToString("n0") + (StaticPool.language != "en-US" ? " bản ghi?" : " events?");
             if (frm.ShowDialog() == DialogResult.OK)
@@ -1514,6 +1516,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports
 
         private void btnExcelTatCa_Click(object sender, EventArgs e)
         {
+            if (!PermissionGuard.Demand(PermissionGuard.ReportExport)) return;
 
 
 
@@ -1524,6 +1527,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports
 
         private void btnVideo_Click(object sender, EventArgs e)
         {
+            if (!PermissionGuard.Demand(PermissionGuard.VideoView)) return;
             try
             {
                 DataTable dt = AppState.configs.Repo.RecordingFiles.GetLatestBefore(MaSoDiemGS_current, EventDateTime_current);

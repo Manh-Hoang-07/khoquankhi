@@ -304,11 +304,8 @@ namespace STM_AnNinh.Forms.Main
                 // Du lieu
                 ShowIf(msData, emp);
 
-                // Bao cao
-                if (!user.Has("event_report.view") && !user.Has("thumbnail_report.view") && !user.Has("log_report.view"))
-                    msReport.Enabled = false;
-                else
-                    msReport.Enabled = true;
+                // Bao cao: từng báo cáo theo quyền (MainForm.Reports.cs)
+                ApplyReportPermissions(user);
             }
             else
             {
@@ -332,7 +329,7 @@ namespace STM_AnNinh.Forms.Main
                 icbDangXuat.Enabled = false;
 
                 msData.Enabled = false;
-                msReport.Enabled = false;
+                ApplyReportPermissions(null);
 
                 miOperator.Enabled = false;
                 miChangePassword.Enabled = false;
@@ -397,6 +394,11 @@ namespace STM_AnNinh.Forms.Main
         #endregion
 
         #region BaoCao
+        private void icbBaoCao_Click(object sender, EventArgs e)
+        {
+            ToggleReportMenu(sender);
+        }
+
         private void msReport_Click(object sender, EventArgs e)
         {
             try

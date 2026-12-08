@@ -18,6 +18,10 @@ namespace STM_CanhBao
         [STAThread]
         static void Main()
         {
+            // ngôn ngữ giao diện cho mọi luồng (form tạo ở luồng nền không lấy ngôn ngữ Windows)
+            System.Globalization.CultureInfo.DefaultThreadCurrentUICulture = new System.Globalization.CultureInfo(StaticPool.language);
+            System.Threading.Thread.CurrentThread.CurrentUICulture = new System.Globalization.CultureInfo(StaticPool.language);
+
             Application.EnableVisualStyles();
             Application.ThreadException += new System.Threading.ThreadExceptionEventHandler(Application_ThreadException);
             // Set the unhandled exception mode to force all Windows Forms errors to go through our handler.

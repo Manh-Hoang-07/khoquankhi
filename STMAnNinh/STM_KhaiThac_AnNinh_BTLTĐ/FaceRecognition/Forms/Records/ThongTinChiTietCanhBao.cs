@@ -22,6 +22,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Records
         public ThongTinChiTietCanhBao()
         {
             InitializeComponent();
+            PermissionGuard.ApplyTo(this);   // ẩn nút xuất dữ liệu / xem video nếu không có quyền
             if (Screen.PrimaryScreen.Bounds.Width < 1900)
             {
                 this.WindowState = FormWindowState.Maximized;
@@ -223,6 +224,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Records
 
         private void btnVideo_Click(object sender, EventArgs e)
         {
+            if (!PermissionGuard.Demand(PermissionGuard.VideoView)) return;
             ////string recodingPath = dataGridView1.CurrentRow.Cells["RecodingPathColumn"].Value.ToString();
             ////string ipMayXuLy = dataGridView1.CurrentRow.Cells["IPMayXuLyColumn"].Value.ToString();
 
@@ -354,6 +356,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Records
 
         private void btnXemCamera_Click(object sender, EventArgs e)
         {
+            if (!PermissionGuard.Demand(PermissionGuard.VideoView)) return;
         }
     }
 }

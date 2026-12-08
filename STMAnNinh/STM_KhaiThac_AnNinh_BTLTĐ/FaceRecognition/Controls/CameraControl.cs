@@ -9,6 +9,7 @@ using System.Threading.Tasks;
 using System.Windows.Forms;
 using System.Threading;
 using SilverSea.VXVideoPlayer;
+using STM_KhaiThac_AnNinh.Core;
 using STM_KhaiThac_AnNinh.Forms.CameraView;
 using STM_KhaiThac_AnNinh.Models;
 
@@ -28,6 +29,7 @@ namespace STM_KhaiThac_AnNinh.Controls
         {
             if (isChoPhepKichDup)
             {
+                if (!PermissionGuard.Demand(PermissionGuard.VideoView)) return;
                 frmViewCamera frm = new frmViewCamera();
                 frm.objectCamera = ob;
                 frm.ShowDialog();

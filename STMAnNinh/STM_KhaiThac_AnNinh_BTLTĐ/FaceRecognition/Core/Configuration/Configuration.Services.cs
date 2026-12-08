@@ -134,6 +134,7 @@ namespace STM_KhaiThac_AnNinh.Core
 
         public void MoVideoTuView100(double deltatime, string fileVideo)
         {
+            if (!PermissionGuard.Has(PermissionGuard.VideoView)) return;   // các nút "Xem video" đã báo lỗi quyền trước khi gọi tới đây
             try
             {
                 deltatime = deltatime - 7;
@@ -159,9 +160,13 @@ namespace STM_KhaiThac_AnNinh.Core
             }
 
         }
-        public static string View100Server_Cam = "192.168.10.2";
+        public static string View100Server_Cam = "192.168.1.115";
+        /// <summary>Số giây video phát trước / sau thời điểm xảy ra sự kiện khi bấm "Xem video".</summary>
+        public const int VideoTruocSuKienGiay = 7;
+        public const int VideoSauSuKienGiay = 10;
         public async void MoVideoTuView100(double deltatime, string fileVideo, int idGiamSat = -1)
         {
+            if (!PermissionGuard.Has(PermissionGuard.VideoView)) return;
             try
             {
                 string ipView100 = View100Server_Cam;
@@ -178,27 +183,73 @@ namespace STM_KhaiThac_AnNinh.Core
 
                 fileVideo = fileVideo.Replace(@"\", "/");
 
+                // VMS mới yêu cầu token cho /record/ (không có token trả 401). Lấy ở luồng nền để không treo giao diện.
+                string host = ipView100;
+                string token = await Task.Run(() => LayTokenVms(host));
+                string urlLog = fileVideo;   // bản ghi log: không chứa token
+                if (!string.IsNullOrEmpty(token))
+                    fileVideo += "?token=" + Uri.EscapeDataString(token);
 
-                deltatime = deltatime - 7;
-                if (deltatime < 0)
-                    deltatime = 0;
+                // File VMS dài ~15 phút: chỉ phát đoạn quanh sự kiện (VideoTruocSuKienGiay trước, VideoSauSuKienGiay sau) rồi VLC tự đóng.
+                double suKien = deltatime;
+                int batDau = (int)Math.Max(0, Math.Floor(suKien - VideoTruocSuKienGiay));
+                int ketThuc = (int)Math.Ceiling(Math.Max(suKien, 0) + VideoSauSuKienGiay);
+                string tuyChonThoiGian = "--start-time=" + batDau.ToString(CultureInfo.InvariantCulture) +
+                                         " --stop-time=" + ketThuc.ToString(CultureInfo.InvariantCulture) + " --play-and-exit";
 
-                logger.Information(deltatime + " " + fileVideo);
+                logger.Information("[XemVideo] sự kiện tại giây {Event}, phát từ {Start} đến {Stop}: {Url}", suKien, batDau, ketThuc, urlLog);
+                logger.Information("[XemVideo] vlcLink={Vlc}, tồn tại={Exists}, ipView100={Ip}, coToken={HasToken}", vlcLink, File.Exists(vlcLink), ipView100, !string.IsNullOrEmpty(token));
                 Process process = new Process();
                 ProcessStartInfo startInfo = new ProcessStartInfo();
                 startInfo.WindowStyle = ProcessWindowStyle.Hidden;
                 startInfo.WorkingDirectory = Path.GetDirectoryName(vlcLink);
                 startInfo.FileName = "cmd.exe";
-                startInfo.Arguments = "/c vlc.exe --start-time=" + deltatime + " " + fileVideo;
+                startInfo.Arguments = "/c vlc.exe " + tuyChonThoiGian + " \"" + fileVideo + "\"";
 
                 process.StartInfo = startInfo;
                 process.Start();
+                logger.Information("[XemVideo] Đã chạy cmd, pid={Pid}", process.Id);
             }
             catch (Exception ex)
             {
-                Configuration.logger.Error(ex.ToString());
+                Configuration.logger.Error(ex, "[XemVideo] MoVideoTuView100 lỗi");
             }
         }
+        /// <summary>Đăng nhập API VMS (POST http://host:10243/vms/get_token) bằng tài khoản trong file cấu hình, trả về token hoặc null nếu không lấy được. Không ghi token/mật khẩu vào log.</summary>
+        string LayTokenVms(string host)
+        {
+            try
+            {
+                if (string.IsNullOrEmpty(vmsPassword))
+                {
+                    logger.Warning("[XemVideo] Chưa cấu hình mật khẩu VMS (thuộc tính vmsPassword trong file cấu hình), không lấy được token.");
+                    return null;
+                }
+
+                var client = new RestClient("http://" + host + ":10243") { Timeout = 5000 };
+                var request = new RestRequest("/vms/get_token", Method.POST);
+                request.AddParameter("application/json", JsonConvert.SerializeObject(new { username = vmsUser, password = vmsPassword }), ParameterType.RequestBody);
+                var response = client.Execute(request);
+                if (response.StatusCode != HttpStatusCode.OK || string.IsNullOrEmpty(response.Content))
+                {
+                    logger.Warning("[XemVideo] get_token thất bại: HTTP {Status} {Error}", (int)response.StatusCode, response.ErrorMessage);
+                    return null;
+                }
+
+                var json = Newtonsoft.Json.Linq.JObject.Parse(response.Content);
+                var data = json["data"];
+                string token = data == null ? null : (string)data["token"];
+                if (string.IsNullOrEmpty(token))
+                    logger.Warning("[XemVideo] get_token không trả token: code={Code}, msg={Msg}", (string)json["code"], (string)json["msg"]);
+                return token;
+            }
+            catch (Exception ex)
+            {
+                logger.Error(ex, "[XemVideo] Lỗi lấy token VMS");
+                return null;
+            }
+        }
+
         public async Task<bool> CheckFileExistsAsync(string url)
         {
             var client = new RestClient(url);
@@ -220,7 +271,7 @@ namespace STM_KhaiThac_AnNinh.Core
             bool ret = false;
             try
             {
-                var client = new RestSharp.RestClient("http://" + view100Server + ":" + 10243 + "/view100/");
+                var client = new RestSharp.RestClient("http://" + view100Server + ":" + 10243 + "/view100/") { Timeout = 3000 };   // chạy trên luồng giao diện: không để treo khi máy chủ không phản hồi
                 var request = new RestSharp.RestRequest
                 {
                     Resource = "/cutfile",

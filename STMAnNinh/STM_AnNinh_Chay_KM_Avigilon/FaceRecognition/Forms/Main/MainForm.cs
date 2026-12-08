@@ -69,6 +69,7 @@ namespace STM_AnNinh.Forms.Main
             leftBoderBtn = new Panel();
             leftBoderBtn.Size = new System.Drawing.Size(3, icbHeThong.Height);
             panelMenu.Controls.Add(leftBoderBtn);
+            InitReportMenu();
             hideSubMenu();
 
             Configuration.logger.Information("########################################################################################");
@@ -282,6 +283,7 @@ namespace STM_AnNinh.Forms.Main
             panelSubMenuHeThong.Visible = false;
             panelSubMenuDuLieu.Visible = false;
             panelSubMenuTroGiup.Visible = false;
+            if (panelSubMenuBaoCao != null) panelSubMenuBaoCao.Visible = false;
         }
 
         #endregion

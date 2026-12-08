@@ -18,7 +18,7 @@ namespace STM_KhaiThac_AnNinh.Controls
         const string ViewAction = "view";
 
         // hành động theo thứ tự hiển thị; hành động lạ trong DB được xếp sau
-        static readonly string[] ActionOrder = { "view", "create", "update", "delete", "manage" };
+        static readonly string[] ActionOrder = { "view", "create", "update", "delete", "export", "manage" };
 
         readonly Dictionary<string, string> codeByCell = new Dictionary<string, string>(); // "dòng|hành động" -> mã quyền
         readonly Dictionary<string, DataGridViewCheckBoxCell> cellByCode = new Dictionary<string, DataGridViewCheckBoxCell>();
@@ -97,11 +97,29 @@ namespace STM_KhaiThac_AnNinh.Controls
                         ? "View: opens the Data menu (system data, monitoring points, face list, plate list). Add/Edit/Delete: manage people and vehicles, also when adding people from reports."
                         : "Xem: mở menu Dữ liệu (dữ liệu hệ thống, điểm giám sát, DS khuôn mặt, DS biển số). Thêm/Sửa/Xóa: quản lý người, xe, kể cả thêm người từ màn hình báo cáo.";
                     break;
+                case "alert":
+                    label = En ? "Live alerts" : "Nhận cảnh báo trực tiếp";
+                    tip = En
+                        ? "View: opens Report > Update report (live alerts with alarm sound) and Device status."
+                        : "Xem: mở Báo cáo > Báo cáo cập nhật (cảnh báo trực tiếp, âm thanh cảnh báo) và Trạng thái thiết bị.";
+                    break;
                 case "event_report":
                     label = En ? "Event reports (face, plate, security)" : "Báo cáo sự kiện (khuôn mặt, biển số, an ninh)";
                     tip = En
-                        ? "View: opens the Event reports and the Update report. Edit: handle alerts. Delete: delete events."
-                        : "Xem: mở các báo cáo Sự kiện (khuôn mặt, biển số, an ninh) và Báo cáo cập nhật. Sửa: xử lý cảnh báo. Xóa: xóa sự kiện.";
+                        ? "View: opens the Event reports. Edit: handle alerts. Delete: delete events."
+                        : "Xem: mở các báo cáo Sự kiện (khuôn mặt, biển số, an ninh). Sửa: xử lý cảnh báo. Xóa: xóa sự kiện.";
+                    break;
+                case "report":
+                    label = En ? "Export data" : "Xuất dữ liệu";
+                    tip = En
+                        ? "Export: Excel / PDF export and printing in reports and in the people / vehicle lists."
+                        : "Xuất: xuất Excel, PDF và in ở các báo cáo, danh sách người / xe.";
+                    break;
+                case "video":
+                    label = En ? "Video & camera" : "Video, camera";
+                    tip = En
+                        ? "View: \"View video\" (recordings) and \"View camera\" (live) buttons."
+                        : "Xem: nút \"Xem video\" (video ghi hình) và \"Xem camera\" (camera trực tiếp).";
                     break;
                 case "thumbnail_report":
                     label = En ? "Image reports (face, plate, security)" : "Báo cáo ảnh (khuôn mặt, biển số, an ninh)";
@@ -128,6 +146,7 @@ namespace STM_KhaiThac_AnNinh.Controls
                 case "update": return En ? "Edit" : "Sửa";
                 case "delete": return En ? "Delete" : "Xóa";
                 case "manage": return En ? "Manage" : "Quản lý";
+                case "export": return En ? "Export" : "Xuất";
                 default: return action;
             }
         }
