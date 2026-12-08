@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Data;
 using System.Linq;
@@ -42,12 +42,18 @@ namespace STM_AnNinh.Data.Repository
 
         public List<ReportCamera> Cameras()
         {
-            var t = db.GetTable("select id, coalesce(name, '') as name, machine_id from tbl_cameras order by name, id");
-            return t.Rows.Cast<DataRow>().Select(r => new ReportCamera
+            // tbl_cameras.name thường chỉ là chữ "Camera"; tên người dùng đặt cho camera là địa điểm (điểm giám sát) trong settings_json
+            var t = db.GetTable("select id, camera_no, machine_id, coalesce(settings_json::json->>'laneLocation', '') as loc from tbl_cameras order by machine_id, camera_no, id");
+            return t.Rows.Cast<DataRow>().Select(r =>
             {
-                Id = Convert.ToInt32(r["id"]),
-                Name = r["name"].ToString() == "" ? "Camera " + r["id"] : r["name"].ToString(),
-                MachineId = Convert.ToInt32(r["machine_id"])
+                string no = r["camera_no"] == DBNull.Value ? r["id"].ToString() : r["camera_no"].ToString();
+                string loc = r["loc"].ToString().Trim();
+                return new ReportCamera
+                {
+                    Id = Convert.ToInt32(r["id"]),
+                    Name = loc == "" ? "Camera " + no : loc + " - Camera " + no,
+                    MachineId = Convert.ToInt32(r["machine_id"])
+                };
             }).ToList();
         }
 
@@ -154,6 +160,13 @@ namespace STM_AnNinh.Data.Repository
                 {
                     w += " and event_type = @type";
                     p["type"] = (short)f.Source.AiType;
+                }
+                else
+                {
+                    // "Tất cả cảnh báo AI": chỉ gồm các loại đang bật
+                    var on = ReportSource.EnabledAiTypes();
+                    if (on.Count < ReportSource.AiTypes.Length)
+                        w += " and event_type in (" + (on.Count == 0 ? "-1" : string.Join(",", on.Select(t => t.AiType))) + ")";
                 }
             }
             else

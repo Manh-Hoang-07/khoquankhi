@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Linq;
 using STM_AnNinh.Core.Reports.Export;
@@ -24,7 +24,7 @@ namespace STM_AnNinh.Core.Reports
         {
             if (f.Source.Kind == SourceKind.Plate)
                 return new PlateQuery(f, new PlateReportRepository(AppState.configs.clientES), cameraName);
-            return new DbQuery(f, AppState.configs.Repo.Reports);
+            return new DbQuery(f, AppState.configs.Repo.Reports, cameraName);
         }
 
         sealed class PlateQuery : EventQuery
@@ -62,18 +62,33 @@ namespace STM_AnNinh.Core.Reports
         sealed class DbQuery : EventQuery
         {
             readonly EventReportRepository repo;
+            readonly Func<int, string> cameraName;
 
-            public DbQuery(ReportFilter f, EventReportRepository repo) : base(f) { this.repo = repo; }
+            public DbQuery(ReportFilter f, EventReportRepository repo, Func<int, string> cameraName) : base(f) { this.repo = repo; this.cameraName = cameraName; }
+
+            // tên camera theo cấu hình hiện tại (cùng cách đặt tên với bộ lọc camera); sự kiện chỉ lưu tên điểm giám sát
+            List<EventItem> Named(List<EventItem> items)
+            {
+                foreach (var e in items)
+                {
+                    string n = cameraName == null ? null : cameraName(e.CameraId);
+                    if (!string.IsNullOrEmpty(n)) e.CameraName = n;
+                }
+                return items;
+            }
 
             public override List<EventItem> Open(int pageSize)
             {
                 Total = repo.Count(Filter);
-                return Total == 0 ? new List<EventItem>() : repo.Page(Filter, 0, pageSize);
+                return Total == 0 ? new List<EventItem>() : Named(repo.Page(Filter, 0, pageSize));
             }
 
-            public override List<EventItem> GetPage(long offset, int size) { return repo.Page(Filter, offset, size); }
+            public override List<EventItem> GetPage(long offset, int size) { return Named(repo.Page(Filter, offset, size)); }
 
-            public override IEnumerable<List<EventItem>> ReadAll(int batch) { return repo.ReadAll(Filter, batch); }
+            public override IEnumerable<List<EventItem>> ReadAll(int batch)
+            {
+                foreach (var items in repo.ReadAll(Filter, batch)) yield return Named(items);
+            }
         }
     }
 

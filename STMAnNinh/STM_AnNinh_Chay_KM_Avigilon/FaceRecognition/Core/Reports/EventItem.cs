@@ -86,7 +86,7 @@ namespace STM_AnNinh.Core.Reports
                 Time = t,
                 TypeName = ReportSource.Plate.Name,
                 CameraId = d.CamID,
-                CameraName = !string.IsNullOrEmpty(d.ViTri) ? d.ViTri : cameraName(d.CamID),
+                CameraName = !string.IsNullOrEmpty(cameraName(d.CamID)) ? cameraName(d.CamID) : d.ViTri,
                 Plate = d.PlateNumber ?? "",
                 VehicleTypeRaw = d.VehicleTypeByAI ?? "",
                 VehicleType = PlateCodes.VehicleTypeName(d.VehicleTypeByAI),

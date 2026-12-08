@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Linq;
 using STM_AnNinh.Data.Repository;
@@ -46,13 +46,41 @@ namespace STM_AnNinh.Core.Reports
             return s == null ? code.ToString() : s.Name;
         }
 
+        /// <summary>Loại cảnh báo AI có đang được bật không (cùng cờ StaticPool dùng ẩn/hiện ở màn Tùy chọn, Cài đặt ảnh).</summary>
+        public bool Enabled
+        {
+            get
+            {
+                switch (Kind)
+                {
+                    case SourceKind.Plate: return StaticPool.isCoBienSo;
+                    case SourceKind.Face: return StaticPool.isCoKhuonMat;
+                }
+                if (AiType == EventTypes.FireSmoke) return StaticPool.isCoKhoiChay;
+                if (AiType == EventTypes.Crowd) return StaticPool.isCoDamDong;
+                if (AiType == EventTypes.RestrictedArea) return StaticPool.isCoVungCam;
+                if (AiType == EventTypes.Fight) return StaticPool.isCoDanhNhau;
+                if (AiType == EventTypes.Fall) return StaticPool.isCoNga;
+                if (AiType == EventTypes.Weapon) return StaticPool.isCoVuKhi;
+                if (AiType == EventTypes.CameraTamper) return StaticPool.isCoCamChe;
+                return true;
+            }
+        }
+
+        /// <summary>Các loại cảnh báo AI đang bật.</summary>
+        public static List<ReportSource> EnabledAiTypes()
+        {
+            return AiTypes.Where(t => t.Enabled).ToList();
+        }
+
         /// <summary>Danh sách để chọn trên báo cáo sự kiện / ảnh: ẩn biển số, khuôn mặt nếu tính năng đó đang tắt.</summary>
         public static List<ReportSource> ForEventReports()
         {
             var list = new List<ReportSource>();
             if (StaticPool.isCoBienSo) list.Add(Plate);
-            list.Add(AllAi);
-            list.AddRange(AiTypes);
+            var ai = EnabledAiTypes();
+            if (ai.Count > 1) list.Add(AllAi);
+            list.AddRange(ai);
             if (StaticPool.isCoKhuonMat) list.Add(Face);
             return list;
         }
@@ -62,7 +90,7 @@ namespace STM_AnNinh.Core.Reports
         {
             var list = new List<ReportSource>();
             if (StaticPool.isCoBienSo) list.Add(Plate);
-            list.AddRange(AiTypes);
+            list.AddRange(EnabledAiTypes());
             if (StaticPool.isCoKhuonMat) list.Add(Face);
             return list;
         }
