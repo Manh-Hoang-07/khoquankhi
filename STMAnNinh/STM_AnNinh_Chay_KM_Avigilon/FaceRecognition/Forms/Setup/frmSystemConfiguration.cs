@@ -12,6 +12,7 @@ using SilverSea.IODevice;
 using System.Diagnostics;
 using System.Runtime.InteropServices;
 using Newtonsoft.Json.Linq;
+using STM_AnNinh.Controls;
 using STM_AnNinh.Core;
 using STM_AnNinh.Data.Repository;
 using STM_AnNinh.Forms.Main;
@@ -30,16 +31,16 @@ namespace STM_AnNinh.Forms.Setup
             public Camera Cam;
             public Panel Panel;
             public CheckBox Check;
-            public TextBox Info;
-            public Button ThietLap;
-            public Button Play;
-            public Button Xoa;
+            public AppTextBox Info;
+            public AppButton ThietLap;
+            public AppButton Play;
+            public AppButton Xoa;
             /// <summary>Ô hiển thị trên lưới video: mục 0 = tự động, mục k = ô k-1.</summary>
-            public ComboBox O;
+            public AppComboBox O;
         }
         private readonly List<CameraRow> cameraRows = new List<CameraRow>();
         private Panel pnlCameraRows;
-        private Button btnAddCamera;
+        private AppButton btnAddCamera;
         private int rowPitch;
         private int rowWidth;
 
@@ -195,12 +196,12 @@ namespace STM_AnNinh.Forms.Setup
             tabPage1.Controls.Add(pnlCameraRows);
 
             // nút thêm camera, đặt cùng hàng với nút Lưu / Đóng
-            btnAddCamera = new Button();
+            btnAddCamera = new AppButton();
+            btnAddCamera.Icon = FontAwesome.Sharp.IconChar.Plus;
             btnAddCamera.Text = "Thêm camera";
-            btnAddCamera.Size = new Size(110, btnSaveLane.Height);
+            btnAddCamera.Size = new Size(130, btnSaveLane.Height);
             btnAddCamera.Location = new Point(tabControl1.Left, btnSaveLane.Top);
             btnAddCamera.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
-            btnAddCamera.UseVisualStyleBackColor = true;
             btnAddCamera.Click += btnAddCamera_Click;
             this.Controls.Add(btnAddCamera);
             btnAddCamera.BringToFront();
@@ -257,14 +258,17 @@ namespace STM_AnNinh.Forms.Setup
             row.Check.Text = "Camera " + (index + 1).ToString("00");
             row.Check.Checked = camera.Enable;
 
-            row.Info = (TextBox)SaoChep(txtCamera1);
+            row.Info = (AppTextBox)SaoChep(txtCamera1);
             row.Info.ReadOnly = true;
             row.Info.Text = GetCameraInfo(camera);
 
-            row.ThietLap = (Button)SaoChep(btnCamera1_ThietLap);
+            row.ThietLap = (AppButton)SaoChep(btnCamera1_ThietLap);
             row.ThietLap.Click += delegate { ThietLapCamera(cameraRows.IndexOf(row)); };
 
-            row.Play = (Button)SaoChep(btnCamera1_Setting);
+            row.Play = (AppButton)SaoChep(btnCamera1_Setting);
+            var tip = new ToolTip();
+            tip.SetToolTip(row.ThietLap, "Thiết lập camera");
+            tip.SetToolTip(row.Play, "Cài đặt ảnh");
             row.Play.Click += delegate { CaiDatAnhCamera(cameraRows.IndexOf(row)); };
 
             // nút xóa ở cuối dòng và ô chọn vị trí hiển thị: thu hẹp ô thông tin và dời 2 nút sang trái để lấy chỗ
@@ -273,21 +277,18 @@ namespace STM_AnNinh.Forms.Setup
             row.Info.Width -= choNutXoa + choO;
             row.ThietLap.Left -= choNutXoa;
             row.Play.Left -= choNutXoa;
-            row.Xoa = new Button();
-            row.Xoa.Text = "✕";
-            row.Xoa.ForeColor = Color.Firebrick;
-            row.Xoa.Font = new Font(row.Play.Font.FontFamily, 10f, FontStyle.Bold);
+            row.Xoa = new AppButton();
+            row.Xoa.ButtonStyle = AppButtonStyle.Danger;
+            row.Xoa.Icon = FontAwesome.Sharp.IconChar.TrashCan;
             row.Xoa.Size = new Size(28, row.Play.Height);
             row.Xoa.Location = new Point(row.Play.Right + 4, row.Play.Top);
             row.Xoa.Anchor = row.Play.Anchor;
-            row.Xoa.UseVisualStyleBackColor = true;
             row.Xoa.Enabled = AppState.configs.currentUser.Has("camera.manage");
             row.Xoa.Click += delegate { XoaCamera(cameraRows.IndexOf(row)); };
             new ToolTip().SetToolTip(row.Xoa, "Xóa camera này");
 
-            row.O = new ComboBox();
-            row.O.DropDownStyle = ComboBoxStyle.DropDownList;
-            row.O.Font = row.Info.Font;
+            row.O = new AppComboBox();
+            row.O.Height = row.Panel.Height;
             row.O.Location = new Point(row.Info.Right + 4, row.Info.Top);
             row.O.Width = choO - 8;
             row.O.Anchor = row.Play.Anchor;
@@ -310,19 +311,19 @@ namespace STM_AnNinh.Forms.Setup
             return row;
         }
 
+        /// <summary>Tạo bản sao (cùng kiểu, vị trí, kích thước, kiểu nút/icon) của control mẫu trong designer để dựng dòng camera.</summary>
         private static Control SaoChep(Control src)
         {
             Control c;
             if (src is CheckBox) c = new CheckBox();
-            else if (src is TextBox) c = new TextBox();
-            else c = new Button();
+            else if (src is AppTextBox) c = new AppTextBox();
+            else c = new AppButton();
 
             c.Location = src.Location;
             c.Size = src.Size;
             c.Font = src.Font;
             c.Text = src.Text;
             c.ForeColor = src.ForeColor;
-            c.BackColor = src.BackColor;
             c.Anchor = src.Anchor;
 
             if (src is CheckBox)
@@ -332,20 +333,17 @@ namespace STM_AnNinh.Forms.Setup
                 d.CheckAlign = s.CheckAlign;
                 d.TextAlign = s.TextAlign;
             }
-            else if (src is TextBox)
+            else if (src is AppTextBox)
             {
-                TextBox s = (TextBox)src, d = (TextBox)c;
-                d.BorderStyle = s.BorderStyle;
+                AppTextBox s = (AppTextBox)src, d = (AppTextBox)c;
+                d.Icon = s.Icon;
+                d.PlaceholderText = s.PlaceholderText;
             }
             else
             {
-                Button s = (Button)src, d = (Button)c;
-                d.Image = s.Image;
-                d.ImageAlign = s.ImageAlign;
-                d.TextAlign = s.TextAlign;
-                d.TextImageRelation = s.TextImageRelation;
-                d.FlatStyle = s.FlatStyle;
-                d.UseVisualStyleBackColor = true;
+                AppButton s = (AppButton)src, d = (AppButton)c;
+                d.Icon = s.Icon;
+                d.ButtonStyle = s.ButtonStyle;
             }
             return c;
         }

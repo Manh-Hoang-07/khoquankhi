@@ -120,8 +120,12 @@ namespace STM_AnNinh.Forms.Main
                 if (panelSubMenuBaoCao != null) panelSubMenuBaoCao.Visible = false;
                 return;
             }
-            bool ev = user.Has("event_report.view"), img = user.Has("thumbnail_report.view"), st = user.Has("statistics_report.view");
-            bool kt = (ev || img || user.Has("log_report.view")) && TimPhanMemKhaiThac() != null;
+            bool evPerm = user.Has("event_report.view"), imgPerm = user.Has("thumbnail_report.view");
+            bool kt = (evPerm || imgPerm || user.Has("log_report.view")) && TimPhanMemKhaiThac() != null;
+
+            // tắt hết chức năng trong features.json thì 3 báo cáo không có loại nào để chọn nên ẩn đi
+            bool any = ReportSource.AnyEnabled();
+            bool ev = any && evPerm, img = any && imgPerm, st = any && user.Has("statistics_report.view");
 
             ShowIf(icbBC_SuKien, ev);
             ShowIf(icbBC_Anh, img);

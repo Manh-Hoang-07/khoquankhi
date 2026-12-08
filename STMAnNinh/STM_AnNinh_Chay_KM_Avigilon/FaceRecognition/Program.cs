@@ -120,6 +120,9 @@ namespace STM_AnNinh
                             {
                                 CryptorEngine.SetKey("STM - 2011 - 1");
 
+                                // bật/tắt chức năng AI theo features.json (phải nạp trước khi MainForm đọc các cờ isCo*)
+                                FeatureConfigStore.LoadAndApply();
+
                                 // Đọc connection.json (lần đầu chuyển từ configFile\database.config), kiểm tra kết nối,
                                 // tự tạo / nâng cấp CSDL theo version, đăng ký máy xử lý. Thiếu/lỗi thì mở form cấu hình CSDL.
                                 StaticPool.SaveToLogFile("DatabaseBootstrap");

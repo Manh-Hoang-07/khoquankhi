@@ -31,50 +31,49 @@
             this.components = new System.ComponentModel.Container();
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(frmChiTietNguoiCB));
             this.label7 = new System.Windows.Forms.Label();
-            this.txtDienThoai = new System.Windows.Forms.TextBox();
+            this.txtDienThoai = new STM_AnNinh.Controls.AppTextBox();
             this.label2 = new System.Windows.Forms.Label();
             this.toolTip1 = new System.Windows.Forms.ToolTip(this.components);
             this.label21 = new System.Windows.Forms.Label();
-            this.txtMSSV = new System.Windows.Forms.TextBox();
+            this.txtMSSV = new STM_AnNinh.Controls.AppTextBox();
             this.label17 = new System.Windows.Forms.Label();
-            this.cbxPhongBan = new System.Windows.Forms.ComboBox();
+            this.cbxPhongBan = new STM_AnNinh.Controls.AppComboBox();
             this.label13 = new System.Windows.Forms.Label();
-            this.cbxChucVu = new System.Windows.Forms.ComboBox();
-            this.lblTieuDe = new System.Windows.Forms.Label();
+            this.cbxChucVu = new STM_AnNinh.Controls.AppComboBox();
             this.panel3 = new System.Windows.Forms.Panel();
             this.label14 = new System.Windows.Forms.Label();
             this.label10 = new System.Windows.Forms.Label();
             this.radDiemDoiChieuRieng = new System.Windows.Forms.RadioButton();
             this.radDiemDoiChieuMacDinh = new System.Windows.Forms.RadioButton();
-            this.cbxNhom = new System.Windows.Forms.ComboBox();
-            this.txtEmail = new System.Windows.Forms.TextBox();
+            this.cbxNhom = new STM_AnNinh.Controls.AppComboBox();
+            this.txtEmail = new STM_AnNinh.Controls.AppTextBox();
             this.label15 = new System.Windows.Forms.Label();
-            this.txtMaDinhDanh = new System.Windows.Forms.TextBox();
-            this.txtNamSinh = new System.Windows.Forms.TextBox();
+            this.txtMaDinhDanh = new STM_AnNinh.Controls.AppTextBox();
+            this.txtNamSinh = new STM_AnNinh.Controls.AppTextBox();
             this.label12 = new System.Windows.Forms.Label();
-            this.txtGhiChu = new System.Windows.Forms.TextBox();
-            this.txtDiaChi = new System.Windows.Forms.TextBox();
+            this.txtGhiChu = new STM_AnNinh.Controls.AppTextBox();
+            this.txtDiaChi = new STM_AnNinh.Controls.AppTextBox();
             this.label3 = new System.Windows.Forms.Label();
-            this.txtHoTen = new System.Windows.Forms.TextBox();
+            this.txtHoTen = new STM_AnNinh.Controls.AppTextBox();
             this.label8 = new System.Windows.Forms.Label();
             this.label1 = new System.Windows.Forms.Label();
             this.panel1 = new System.Windows.Forms.Panel();
             this.chkKhoaNhanVien = new System.Windows.Forms.CheckBox();
-            this.cbxGioiTinh = new System.Windows.Forms.ComboBox();
+            this.cbxGioiTinh = new STM_AnNinh.Controls.AppComboBox();
             this.label11 = new System.Windows.Forms.Label();
             this.label4 = new System.Windows.Forms.Label();
-            this.cbxSoLanNhanDangThanhCong = new System.Windows.Forms.ComboBox();
+            this.cbxSoLanNhanDangThanhCong = new STM_AnNinh.Controls.AppComboBox();
             this.label5 = new System.Windows.Forms.Label();
-            this.txtAdacount = new System.Windows.Forms.TextBox();
+            this.txtAdacount = new STM_AnNinh.Controls.AppTextBox();
             this.label9 = new System.Windows.Forms.Label();
-            this.txtDonViCanCanhBao = new System.Windows.Forms.TextBox();
+            this.txtDonViCanCanhBao = new STM_AnNinh.Controls.AppTextBox();
             this.radKhongGioiHanCua = new System.Windows.Forms.RadioButton();
             this.label16 = new System.Windows.Forms.Label();
-            this.cbxLichMoCua = new System.Windows.Forms.ComboBox();
+            this.cbxLichMoCua = new STM_AnNinh.Controls.AppComboBox();
             this.radGioiHanCua = new System.Windows.Forms.RadioButton();
             this.btnChonCuaMo = new System.Windows.Forms.Button();
             this.label6 = new System.Windows.Forms.Label();
-            this.txtDSCuaDuocMo = new System.Windows.Forms.TextBox();
+            this.txtDSCuaDuocMo = new STM_AnNinh.Controls.AppTextBox();
             this.panelGioiHan = new System.Windows.Forms.Panel();
             this.btnDiemMacDinh = new System.Windows.Forms.Button();
             this.lblNguongChinhXac = new System.Windows.Forms.Label();
@@ -83,20 +82,24 @@
             this.label36 = new System.Windows.Forms.Label();
             this.panel2 = new System.Windows.Forms.Panel();
             this.dataGridViewKM = new System.Windows.Forms.DataGridView();
+            System.Windows.Forms.DataGridViewCellStyle headerStyle = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle cellStyle = new System.Windows.Forms.DataGridViewCellStyle();
+            this.colEdit = new System.Windows.Forms.DataGridViewImageColumn();
+            this.colDelete = new System.Windows.Forms.DataGridViewImageColumn();
             this.SttColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.LoaiAnhColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.FileAnhColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.picAnhKMPhu = new System.Windows.Forms.PictureBox();
-            this.btnThemAnhKM = new System.Windows.Forms.Button();
-            this.btnSuaAnhKM = new System.Windows.Forms.Button();
+            this.btnThemAnhKM = new STM_AnNinh.Controls.AppButton();
+            this.btnSuaAnhKM = new STM_AnNinh.Controls.AppButton();
             this.picAnhKMChinh = new System.Windows.Forms.PictureBox();
-            this.btnXoaAnhKM = new System.Windows.Forms.Button();
+            this.btnXoaAnhKM = new STM_AnNinh.Controls.AppButton();
             this.label24 = new System.Windows.Forms.Label();
             this.picAnhDoiTuongChinh = new System.Windows.Forms.PictureBox();
             this.label29 = new System.Windows.Forms.Label();
             this.picAnhDoiTuongPhu = new System.Windows.Forms.PictureBox();
-            this.btnCancel = new System.Windows.Forms.Button();
-            this.btnOK = new System.Windows.Forms.Button();
+            this.btnCancel = new STM_AnNinh.Controls.AppButton();
+            this.btnOK = new STM_AnNinh.Controls.AppButton();
             this.flpDSAnhKM = new System.Windows.Forms.FlowLayoutPanel();
             this.panel5 = new System.Windows.Forms.Panel();
             this.label23 = new System.Windows.Forms.Label();
@@ -156,8 +159,6 @@
             // cbxPhongBan
             // 
             resources.ApplyResources(this.cbxPhongBan, "cbxPhongBan");
-            this.cbxPhongBan.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
-            this.cbxPhongBan.FormattingEnabled = true;
             this.cbxPhongBan.Name = "cbxPhongBan";
             this.toolTip1.SetToolTip(this.cbxPhongBan, resources.GetString("cbxPhongBan.ToolTip"));
             // 
@@ -170,18 +171,8 @@
             // cbxChucVu
             // 
             resources.ApplyResources(this.cbxChucVu, "cbxChucVu");
-            this.cbxChucVu.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
-            this.cbxChucVu.FormattingEnabled = true;
             this.cbxChucVu.Name = "cbxChucVu";
             this.toolTip1.SetToolTip(this.cbxChucVu, resources.GetString("cbxChucVu.ToolTip"));
-            // 
-            // lblTieuDe
-            // 
-            resources.ApplyResources(this.lblTieuDe, "lblTieuDe");
-            this.lblTieuDe.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(79)))), ((int)(((byte)(159)))));
-            this.lblTieuDe.ForeColor = System.Drawing.Color.White;
-            this.lblTieuDe.Name = "lblTieuDe";
-            this.toolTip1.SetToolTip(this.lblTieuDe, resources.GetString("lblTieuDe.ToolTip"));
             // 
             // panel3
             // 
@@ -247,9 +238,7 @@
             // cbxNhom
             // 
             resources.ApplyResources(this.cbxNhom, "cbxNhom");
-            this.cbxNhom.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             this.cbxNhom.ForeColor = System.Drawing.Color.Purple;
-            this.cbxNhom.FormattingEnabled = true;
             this.cbxNhom.Name = "cbxNhom";
             this.toolTip1.SetToolTip(this.cbxNhom, resources.GetString("cbxNhom.ToolTip"));
             // 
@@ -353,12 +342,6 @@
             // cbxGioiTinh
             // 
             resources.ApplyResources(this.cbxGioiTinh, "cbxGioiTinh");
-            this.cbxGioiTinh.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
-            this.cbxGioiTinh.FormattingEnabled = true;
-            this.cbxGioiTinh.Items.AddRange(new object[] {
-            resources.GetString("cbxGioiTinh.Items"),
-            resources.GetString("cbxGioiTinh.Items1"),
-            resources.GetString("cbxGioiTinh.Items2")});
             this.cbxGioiTinh.Name = "cbxGioiTinh";
             this.toolTip1.SetToolTip(this.cbxGioiTinh, resources.GetString("cbxGioiTinh.ToolTip"));
             // 
@@ -377,14 +360,6 @@
             // cbxSoLanNhanDangThanhCong
             // 
             resources.ApplyResources(this.cbxSoLanNhanDangThanhCong, "cbxSoLanNhanDangThanhCong");
-            this.cbxSoLanNhanDangThanhCong.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
-            this.cbxSoLanNhanDangThanhCong.FormattingEnabled = true;
-            this.cbxSoLanNhanDangThanhCong.Items.AddRange(new object[] {
-            resources.GetString("cbxSoLanNhanDangThanhCong.Items"),
-            resources.GetString("cbxSoLanNhanDangThanhCong.Items1"),
-            resources.GetString("cbxSoLanNhanDangThanhCong.Items2"),
-            resources.GetString("cbxSoLanNhanDangThanhCong.Items3"),
-            resources.GetString("cbxSoLanNhanDangThanhCong.Items4")});
             this.cbxSoLanNhanDangThanhCong.Name = "cbxSoLanNhanDangThanhCong";
             this.toolTip1.SetToolTip(this.cbxSoLanNhanDangThanhCong, resources.GetString("cbxSoLanNhanDangThanhCong.ToolTip"));
             // 
@@ -430,10 +405,6 @@
             // cbxLichMoCua
             // 
             resources.ApplyResources(this.cbxLichMoCua, "cbxLichMoCua");
-            this.cbxLichMoCua.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
-            this.cbxLichMoCua.FormattingEnabled = true;
-            this.cbxLichMoCua.Items.AddRange(new object[] {
-            resources.GetString("cbxLichMoCua.Items")});
             this.cbxLichMoCua.Name = "cbxLichMoCua";
             this.toolTip1.SetToolTip(this.cbxLichMoCua, resources.GetString("cbxLichMoCua.ToolTip"));
             // 
@@ -539,12 +510,32 @@
             this.dataGridViewKM.AllowUserToAddRows = false;
             this.dataGridViewKM.AllowUserToDeleteRows = false;
             this.dataGridViewKM.AllowUserToResizeRows = false;
+            headerStyle.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
+            headerStyle.BackColor = System.Drawing.Color.FromArgb(235, 241, 250);
+            headerStyle.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
+            headerStyle.ForeColor = System.Drawing.Color.FromArgb(33, 43, 60);
+            headerStyle.SelectionBackColor = System.Drawing.Color.FromArgb(235, 241, 250);
+            headerStyle.SelectionForeColor = System.Drawing.Color.FromArgb(33, 43, 60);
+            this.dataGridViewKM.ColumnHeadersDefaultCellStyle = headerStyle;
+            cellStyle.ForeColor = System.Drawing.Color.FromArgb(33, 43, 60);
+            cellStyle.SelectionBackColor = System.Drawing.Color.FromArgb(219, 234, 254);
+            cellStyle.SelectionForeColor = System.Drawing.Color.FromArgb(33, 43, 60);
+            this.dataGridViewKM.DefaultCellStyle = cellStyle;
             this.dataGridViewKM.BackgroundColor = System.Drawing.Color.White;
+            this.dataGridViewKM.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.dataGridViewKM.CellBorderStyle = System.Windows.Forms.DataGridViewCellBorderStyle.SingleHorizontal;
+            this.dataGridViewKM.ColumnHeadersBorderStyle = System.Windows.Forms.DataGridViewHeaderBorderStyle.None;
+            this.dataGridViewKM.ColumnHeadersHeight = 30;
+            this.dataGridViewKM.GridColor = System.Drawing.Color.FromArgb(232, 236, 242);
+            this.dataGridViewKM.MultiSelect = false;
+            this.dataGridViewKM.RowTemplate.Height = 30;
             this.dataGridViewKM.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.DisableResizing;
             this.dataGridViewKM.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] {
             this.SttColumn,
             this.LoaiAnhColumn,
-            this.FileAnhColumn});
+            this.FileAnhColumn,
+            this.colEdit,
+            this.colDelete});
             this.dataGridViewKM.EnableHeadersVisualStyles = false;
             this.dataGridViewKM.Name = "dataGridViewKM";
             this.dataGridViewKM.ReadOnly = true;
@@ -557,6 +548,9 @@
             // SttColumn
             // 
             resources.ApplyResources(this.SttColumn, "SttColumn");
+            this.SttColumn.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.None;
+            this.SttColumn.HeaderText = "STT";
+            this.SttColumn.Width = 44;
             this.SttColumn.Name = "SttColumn";
             this.SttColumn.ReadOnly = true;
             this.SttColumn.SortMode = System.Windows.Forms.DataGridViewColumnSortMode.NotSortable;
@@ -564,6 +558,8 @@
             // LoaiAnhColumn
             // 
             resources.ApplyResources(this.LoaiAnhColumn, "LoaiAnhColumn");
+            this.LoaiAnhColumn.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.Fill;
+            this.LoaiAnhColumn.HeaderText = "Loại ảnh";
             this.LoaiAnhColumn.Name = "LoaiAnhColumn";
             this.LoaiAnhColumn.ReadOnly = true;
             // 
@@ -571,6 +567,25 @@
             // 
             resources.ApplyResources(this.FileAnhColumn, "FileAnhColumn");
             this.FileAnhColumn.Name = "FileAnhColumn";
+            this.FileAnhColumn.Visible = false;
+            // 
+            // colEdit
+            // 
+            this.colEdit.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.None;
+            this.colEdit.HeaderText = "";
+            this.colEdit.MinimumWidth = 32;
+            this.colEdit.Name = "colEdit";
+            this.colEdit.Resizable = System.Windows.Forms.DataGridViewTriState.False;
+            this.colEdit.Width = 32;
+            // 
+            // colDelete
+            // 
+            this.colDelete.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.None;
+            this.colDelete.HeaderText = "";
+            this.colDelete.MinimumWidth = 32;
+            this.colDelete.Name = "colDelete";
+            this.colDelete.Resizable = System.Windows.Forms.DataGridViewTriState.False;
+            this.colDelete.Width = 32;
             this.FileAnhColumn.ReadOnly = true;
             // 
             // picAnhKMPhu
@@ -586,7 +601,10 @@
             resources.ApplyResources(this.btnThemAnhKM, "btnThemAnhKM");
             this.btnThemAnhKM.Name = "btnThemAnhKM";
             this.toolTip1.SetToolTip(this.btnThemAnhKM, resources.GetString("btnThemAnhKM.ToolTip"));
-            this.btnThemAnhKM.UseVisualStyleBackColor = true;
+            this.btnThemAnhKM.ButtonStyle = STM_AnNinh.Controls.AppButtonStyle.Secondary;
+            this.btnThemAnhKM.Icon = FontAwesome.Sharp.IconChar.Plus;
+            this.btnThemAnhKM.Location = new System.Drawing.Point(2, 0);
+            this.btnThemAnhKM.Size = new System.Drawing.Size(70, 23);
             this.btnThemAnhKM.Click += new System.EventHandler(this.btnThemAnhKM_Click);
             // 
             // btnSuaAnhKM
@@ -594,7 +612,7 @@
             resources.ApplyResources(this.btnSuaAnhKM, "btnSuaAnhKM");
             this.btnSuaAnhKM.Name = "btnSuaAnhKM";
             this.toolTip1.SetToolTip(this.btnSuaAnhKM, resources.GetString("btnSuaAnhKM.ToolTip"));
-            this.btnSuaAnhKM.UseVisualStyleBackColor = true;
+            this.btnSuaAnhKM.Visible = false;
             this.btnSuaAnhKM.Click += new System.EventHandler(this.btnSuaAnhKM_Click);
             // 
             // picAnhKMChinh
@@ -610,7 +628,7 @@
             resources.ApplyResources(this.btnXoaAnhKM, "btnXoaAnhKM");
             this.btnXoaAnhKM.Name = "btnXoaAnhKM";
             this.toolTip1.SetToolTip(this.btnXoaAnhKM, resources.GetString("btnXoaAnhKM.ToolTip"));
-            this.btnXoaAnhKM.UseVisualStyleBackColor = true;
+            this.btnXoaAnhKM.Visible = false;
             this.btnXoaAnhKM.Click += new System.EventHandler(this.btnXoaAnhKM_Click);
             // 
             // label24
@@ -651,7 +669,10 @@
             this.btnCancel.DialogResult = System.Windows.Forms.DialogResult.Cancel;
             this.btnCancel.Name = "btnCancel";
             this.toolTip1.SetToolTip(this.btnCancel, resources.GetString("btnCancel.ToolTip"));
-            this.btnCancel.UseVisualStyleBackColor = true;
+            this.btnCancel.ButtonStyle = STM_AnNinh.Controls.AppButtonStyle.Secondary;
+            this.btnCancel.Icon = FontAwesome.Sharp.IconChar.Xmark;
+            this.btnCancel.Size = new System.Drawing.Size(100, 34);
+            this.btnCancel.Location = new System.Drawing.Point(830, 656);
             this.btnCancel.Click += new System.EventHandler(this.btnCancel_Click);
             // 
             // btnOK
@@ -659,7 +680,9 @@
             resources.ApplyResources(this.btnOK, "btnOK");
             this.btnOK.Name = "btnOK";
             this.toolTip1.SetToolTip(this.btnOK, resources.GetString("btnOK.ToolTip"));
-            this.btnOK.UseVisualStyleBackColor = true;
+            this.btnOK.Icon = FontAwesome.Sharp.IconChar.Check;
+            this.btnOK.Size = new System.Drawing.Size(100, 34);
+            this.btnOK.Location = new System.Drawing.Point(722, 656);
             this.btnOK.Click += new System.EventHandler(this.btnOK_Click);
             // 
             // flpDSAnhKM
@@ -689,6 +712,8 @@
             // panel4
             // 
             resources.ApplyResources(this.panel4, "panel4");
+            this.panel4.Location = new System.Drawing.Point(2, 2);
+            this.panel4.Size = new System.Drawing.Size(936, 698);
             this.panel4.BackColor = System.Drawing.Color.White;
             this.panel4.Controls.Add(this.panel3);
             this.panel4.Controls.Add(this.panel5);
@@ -702,10 +727,12 @@
             // frmChiTietNguoiCB
             // 
             resources.ApplyResources(this, "$this");
+            this.ClientSize = new System.Drawing.Size(940, 702);
+            this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedDialog;
+            this.StartPosition = System.Windows.Forms.FormStartPosition.CenterParent;
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(79)))), ((int)(((byte)(159)))));
             this.Controls.Add(this.panel4);
-            this.Controls.Add(this.lblTieuDe);
             this.MaximizeBox = false;
             this.MinimizeBox = false;
             this.Name = "frmChiTietNguoiCB";
@@ -713,6 +740,59 @@
             this.toolTip1.SetToolTip(this, resources.GetString("$this.ToolTip"));
             this.FormClosing += new System.Windows.Forms.FormClosingEventHandler(this.frmRegisterMonthlyTicket_FormClosing);
             this.Load += new System.EventHandler(this.frmRegisterMonthlyTicket_Load);
+            // Kiểu ô nhập bo tròn: đặt lại kích thước/vị trí sau khi nạp từ resx
+            this.txtHoTen.Font = new System.Drawing.Font("Segoe UI", 9.5F);
+            this.txtHoTen.Location = new System.Drawing.Point(115, 38);
+            this.txtHoTen.Size = new System.Drawing.Size(314, 28);
+            this.txtDienThoai.Font = new System.Drawing.Font("Segoe UI", 9.5F);
+            this.txtDienThoai.Location = new System.Drawing.Point(115, 69);
+            this.txtDienThoai.Size = new System.Drawing.Size(314, 28);
+            this.txtEmail.Font = new System.Drawing.Font("Segoe UI", 9.5F);
+            this.txtEmail.Location = new System.Drawing.Point(115, 99);
+            this.txtEmail.Size = new System.Drawing.Size(314, 28);
+            this.txtMaDinhDanh.Font = new System.Drawing.Font("Segoe UI", 9.5F);
+            this.txtMaDinhDanh.Location = new System.Drawing.Point(535, 69);
+            this.txtMaDinhDanh.Size = new System.Drawing.Size(306, 28);
+            this.txtDiaChi.Font = new System.Drawing.Font("Segoe UI", 9.5F);
+            this.txtDiaChi.Location = new System.Drawing.Point(535, 99);
+            this.txtDiaChi.Size = new System.Drawing.Size(306, 28);
+            this.txtNamSinh.Font = new System.Drawing.Font("Segoe UI", 9.5F);
+            this.txtNamSinh.Location = new System.Drawing.Point(535, 160);
+            this.txtNamSinh.Size = new System.Drawing.Size(306, 28);
+            this.txtAdacount.Font = new System.Drawing.Font("Segoe UI", 9.5F);
+            this.txtAdacount.Location = new System.Drawing.Point(178, 131);
+            this.txtAdacount.Size = new System.Drawing.Size(207, 28);
+            this.txtDSCuaDuocMo.Font = new System.Drawing.Font("Segoe UI", 9.5F);
+            this.txtDSCuaDuocMo.Location = new System.Drawing.Point(178, 182);
+            this.txtDSCuaDuocMo.Size = new System.Drawing.Size(543, 28);
+            this.txtDonViCanCanhBao.Font = new System.Drawing.Font("Segoe UI", 9.5F);
+            this.txtDonViCanCanhBao.Location = new System.Drawing.Point(147, 25);
+            this.txtDonViCanCanhBao.Size = new System.Drawing.Size(306, 28);
+            this.txtMSSV.Font = new System.Drawing.Font("Segoe UI", 9.5F);
+            this.txtMSSV.Location = new System.Drawing.Point(65, 60);
+            this.txtMSSV.Size = new System.Drawing.Size(222, 28);
+            this.cbxChucVu.Font = new System.Drawing.Font("Segoe UI", 9.5F);
+            this.cbxChucVu.Location = new System.Drawing.Point(115, 130);
+            this.cbxChucVu.Size = new System.Drawing.Size(313, 28);
+            this.cbxNhom.Font = new System.Drawing.Font("Segoe UI", 9.5F);
+            this.cbxNhom.Location = new System.Drawing.Point(535, 38);
+            this.cbxNhom.Size = new System.Drawing.Size(306, 28);
+            this.cbxPhongBan.Font = new System.Drawing.Font("Segoe UI", 9.5F);
+            this.cbxPhongBan.Location = new System.Drawing.Point(535, 130);
+            this.cbxPhongBan.Size = new System.Drawing.Size(306, 28);
+            this.cbxGioiTinh.Font = new System.Drawing.Font("Segoe UI", 9.5F);
+            this.cbxGioiTinh.Location = new System.Drawing.Point(178, 68);
+            this.cbxGioiTinh.Size = new System.Drawing.Size(208, 28);
+            this.cbxLichMoCua.Font = new System.Drawing.Font("Segoe UI", 9.5F);
+            this.cbxLichMoCua.Location = new System.Drawing.Point(178, 213);
+            this.cbxLichMoCua.Size = new System.Drawing.Size(222, 28);
+            this.cbxSoLanNhanDangThanhCong.Font = new System.Drawing.Font("Segoe UI", 9.5F);
+            this.cbxSoLanNhanDangThanhCong.Location = new System.Drawing.Point(307, 213);
+            this.cbxSoLanNhanDangThanhCong.Size = new System.Drawing.Size(208, 28);
+            this.txtGhiChu.Font = new System.Drawing.Font("Segoe UI", 9.5F);
+            this.txtGhiChu.Multiline = true;
+            this.txtGhiChu.Location = new System.Drawing.Point(114, 162);
+            this.txtGhiChu.Size = new System.Drawing.Size(315, 86);
             this.panel3.ResumeLayout(false);
             this.panel3.PerformLayout();
             this.panel1.ResumeLayout(false);
@@ -734,46 +814,47 @@
         }
 
         #endregion
-        private System.Windows.Forms.Button btnCancel;
-        private System.Windows.Forms.Button btnOK;
+        private STM_AnNinh.Controls.AppButton btnCancel;
+        private STM_AnNinh.Controls.AppButton btnOK;
         private System.Windows.Forms.PictureBox picAnhDoiTuongPhu;
         private System.Windows.Forms.Label label7;
-        private System.Windows.Forms.TextBox txtDienThoai;
+        private STM_AnNinh.Controls.AppTextBox txtDienThoai;
         private System.Windows.Forms.Label label2;
         private System.Windows.Forms.ToolTip toolTip1;
         private System.Windows.Forms.Label label21;
-        private System.Windows.Forms.TextBox txtMSSV;
+        private STM_AnNinh.Controls.AppTextBox txtMSSV;
         private System.Windows.Forms.Label label17;
-        private System.Windows.Forms.ComboBox cbxPhongBan;
+        private STM_AnNinh.Controls.AppComboBox cbxPhongBan;
         private System.Windows.Forms.Label label13;
-        private System.Windows.Forms.ComboBox cbxChucVu;
-        private System.Windows.Forms.Label lblTieuDe;
+        private STM_AnNinh.Controls.AppComboBox cbxChucVu;
         private System.Windows.Forms.Panel panel3;
         private System.Windows.Forms.Label label36;
         private System.Windows.Forms.Panel panel2;
         private System.Windows.Forms.Label label29;
-        private System.Windows.Forms.Button btnThemAnhKM;
-        private System.Windows.Forms.Button btnSuaAnhKM;
-        private System.Windows.Forms.Button btnXoaAnhKM;
+        private STM_AnNinh.Controls.AppButton btnThemAnhKM;
+        private STM_AnNinh.Controls.AppButton btnSuaAnhKM;
+        private STM_AnNinh.Controls.AppButton btnXoaAnhKM;
         private System.Windows.Forms.Label label24;
         private System.Windows.Forms.PictureBox picAnhDoiTuongChinh;
         private System.Windows.Forms.DataGridView dataGridViewKM;
+        private System.Windows.Forms.DataGridViewImageColumn colEdit;
+        private System.Windows.Forms.DataGridViewImageColumn colDelete;
         private System.Windows.Forms.PictureBox picAnhKMPhu;
         private System.Windows.Forms.PictureBox picAnhKMChinh;
         private System.Windows.Forms.CheckBox chkKhoaNhanVien;
         private System.Windows.Forms.Label label4;
-        private System.Windows.Forms.ComboBox cbxGioiTinh;
-        private System.Windows.Forms.TextBox txtAdacount;
+        private STM_AnNinh.Controls.AppComboBox cbxGioiTinh;
+        private STM_AnNinh.Controls.AppTextBox txtAdacount;
         private System.Windows.Forms.Label label5;
-        private System.Windows.Forms.TextBox txtDSCuaDuocMo;
+        private STM_AnNinh.Controls.AppTextBox txtDSCuaDuocMo;
         private System.Windows.Forms.Label label6;
         private System.Windows.Forms.RadioButton radGioiHanCua;
         private System.Windows.Forms.RadioButton radKhongGioiHanCua;
         private System.Windows.Forms.Button btnChonCuaMo;
         private System.Windows.Forms.Label label11;
-        private System.Windows.Forms.ComboBox cbxSoLanNhanDangThanhCong;
+        private STM_AnNinh.Controls.AppComboBox cbxSoLanNhanDangThanhCong;
         private System.Windows.Forms.Label label9;
-        private System.Windows.Forms.ComboBox cbxLichMoCua;
+        private STM_AnNinh.Controls.AppComboBox cbxLichMoCua;
         private System.Windows.Forms.Panel panel1;
         private System.Windows.Forms.Panel panelGioiHan;
         private System.Windows.Forms.Label lblNguongChinhXac;
@@ -785,18 +866,18 @@
         private System.Windows.Forms.Button btnDiemMacDinh;
         private System.Windows.Forms.RadioButton radDiemDoiChieuRieng;
         private System.Windows.Forms.RadioButton radDiemDoiChieuMacDinh;
-        private System.Windows.Forms.ComboBox cbxNhom;
-        private System.Windows.Forms.TextBox txtDonViCanCanhBao;
+        private STM_AnNinh.Controls.AppComboBox cbxNhom;
+        private STM_AnNinh.Controls.AppTextBox txtDonViCanCanhBao;
         private System.Windows.Forms.Label label16;
-        private System.Windows.Forms.TextBox txtEmail;
+        private STM_AnNinh.Controls.AppTextBox txtEmail;
         private System.Windows.Forms.Label label15;
-        private System.Windows.Forms.TextBox txtMaDinhDanh;
-        private System.Windows.Forms.TextBox txtNamSinh;
+        private STM_AnNinh.Controls.AppTextBox txtMaDinhDanh;
+        private STM_AnNinh.Controls.AppTextBox txtNamSinh;
         private System.Windows.Forms.Label label12;
-        private System.Windows.Forms.TextBox txtGhiChu;
-        private System.Windows.Forms.TextBox txtDiaChi;
+        private STM_AnNinh.Controls.AppTextBox txtGhiChu;
+        private STM_AnNinh.Controls.AppTextBox txtDiaChi;
         private System.Windows.Forms.Label label3;
-        private System.Windows.Forms.TextBox txtHoTen;
+        private STM_AnNinh.Controls.AppTextBox txtHoTen;
         private System.Windows.Forms.Label label8;
         private System.Windows.Forms.Label label1;
         private System.Windows.Forms.Panel panel4;

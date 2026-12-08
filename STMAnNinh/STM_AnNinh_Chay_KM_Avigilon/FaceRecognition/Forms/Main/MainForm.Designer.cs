@@ -57,6 +57,7 @@ namespace STM_AnNinh.Forms.Main
             this.icbHT_TuyChon = new FontAwesome.Sharp.IconButton();
             this.icbHT_DoiMatKhau = new FontAwesome.Sharp.IconButton();
             this.icbHT_QuantriNguoiDung = new FontAwesome.Sharp.IconButton();
+            this.icbHT_Roles = new FontAwesome.Sharp.IconButton();
             this.icbDuLieu = new FontAwesome.Sharp.IconButton();
             this.icbBaoCao = new FontAwesome.Sharp.IconButton();
             this.panelSubMenuDuLieu = new System.Windows.Forms.Panel();
@@ -303,6 +304,7 @@ namespace STM_AnNinh.Forms.Main
             this.panelSubMenuHeThong.Controls.Add(this.icbHT_TuyChon);
             this.panelSubMenuHeThong.Controls.Add(this.icbHT_DoiMatKhau);
             this.panelSubMenuHeThong.Controls.Add(this.icbHT_QuantriNguoiDung);
+            this.panelSubMenuHeThong.Controls.Add(this.icbHT_Roles);
             resources.ApplyResources(this.panelSubMenuHeThong, "panelSubMenuHeThong");
             this.panelSubMenuHeThong.Name = "panelSubMenuHeThong";
             // 
@@ -412,9 +414,32 @@ namespace STM_AnNinh.Forms.Main
             this.icbHT_QuantriNguoiDung.IconFont = FontAwesome.Sharp.IconFont.Auto;
             this.icbHT_QuantriNguoiDung.IconSize = 20;
             this.icbHT_QuantriNguoiDung.Name = "icbHT_QuantriNguoiDung";
-            this.icbHT_QuantriNguoiDung.Tag = "Quản trị người dùng";
+            this.icbHT_QuantriNguoiDung.Tag = "Tài khoản";
             this.icbHT_QuantriNguoiDung.UseVisualStyleBackColor = false;
             this.icbHT_QuantriNguoiDung.Click += new System.EventHandler(this.icbHT_QuantriNguoiDung_Click);
+            // 
+            // icbHT_Roles
+            // 
+            this.icbHT_Roles.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(51)))), ((int)(((byte)(51)))), ((int)(((byte)(51)))));
+            this.icbHT_Roles.Dock = System.Windows.Forms.DockStyle.Top;
+            this.icbHT_Roles.FlatAppearance.BorderSize = 0;
+            this.icbHT_Roles.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.icbHT_Roles.Font = new System.Drawing.Font("Arial", 10F, System.Drawing.FontStyle.Bold);
+            this.icbHT_Roles.ForeColor = System.Drawing.Color.White;
+            this.icbHT_Roles.IconChar = FontAwesome.Sharp.IconChar.UserShield;
+            this.icbHT_Roles.IconColor = System.Drawing.Color.White;
+            this.icbHT_Roles.IconFont = FontAwesome.Sharp.IconFont.Auto;
+            this.icbHT_Roles.IconSize = 20;
+            this.icbHT_Roles.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.icbHT_Roles.Name = "icbHT_Roles";
+            this.icbHT_Roles.Padding = new System.Windows.Forms.Padding(15, 0, 0, 0);
+            this.icbHT_Roles.Size = new System.Drawing.Size(230, 40);
+            this.icbHT_Roles.Tag = "Vai trò";
+            this.icbHT_Roles.Text = "   Vai trò";
+            this.icbHT_Roles.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.icbHT_Roles.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageBeforeText;
+            this.icbHT_Roles.UseVisualStyleBackColor = false;
+            this.icbHT_Roles.Click += new System.EventHandler(this.icbHT_Roles_Click);
             // 
             // icbDuLieu
             // 
@@ -1215,6 +1240,7 @@ namespace STM_AnNinh.Forms.Main
         private FontAwesome.Sharp.IconButton icbHT_KetNoiCSDL;
         private FontAwesome.Sharp.IconButton icbHT_DoiMatKhau;
         private FontAwesome.Sharp.IconButton icbHT_QuantriNguoiDung;
+        private FontAwesome.Sharp.IconButton icbHT_Roles;
         private FontAwesome.Sharp.IconButton icbDuLieu;
         private FontAwesome.Sharp.IconButton icbBaoCao;
         private System.Windows.Forms.Panel panelSubMenuDuLieu;

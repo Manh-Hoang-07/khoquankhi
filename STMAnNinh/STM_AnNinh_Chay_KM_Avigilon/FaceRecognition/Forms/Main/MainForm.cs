@@ -488,7 +488,8 @@ namespace STM_AnNinh.Forms.Main
             if (StaticPool.language == "en-US")
             {
                 icbHeThong.Tag = "SYSTEM";
-                icbHT_QuantriNguoiDung.Tag = "Users";
+                icbHT_QuantriNguoiDung.Tag = "Accounts";
+                icbHT_Roles.Tag = "Roles";
                 icbHT_DoiMatKhau.Tag = "Change Password";
                 icbHT_TuyChon.Tag = "Option";
                 icbCamSetting.Tag = "Configuration camera";
@@ -509,7 +510,8 @@ namespace STM_AnNinh.Forms.Main
             else
             {
                 icbHeThong.Tag = "HỆ THỐNG";
-                icbHT_QuantriNguoiDung.Tag = "Quản trị người dùng";
+                icbHT_QuantriNguoiDung.Tag = "Tài khoản";
+                icbHT_Roles.Tag = "Vai trò";
                 icbHT_DoiMatKhau.Tag = "Đổi mật khẩu";
                 icbHT_TuyChon.Tag = "Tùy chọn";
                 icbCamSetting.Tag = "Thiết lập camera";

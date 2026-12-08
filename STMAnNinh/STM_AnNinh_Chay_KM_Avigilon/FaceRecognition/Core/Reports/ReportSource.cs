@@ -73,6 +73,12 @@ namespace STM_AnNinh.Core.Reports
             return AiTypes.Where(t => t.Enabled).ToList();
         }
 
+        /// <summary>Có ít nhất một loại sự kiện đang bật (không thì báo cáo sự kiện / ảnh / thống kê không có gì để chọn).</summary>
+        public static bool AnyEnabled()
+        {
+            return StaticPool.isCoBienSo || StaticPool.isCoKhuonMat || EnabledAiTypes().Count > 0;
+        }
+
         /// <summary>Danh sách để chọn trên báo cáo sự kiện / ảnh: ẩn biển số, khuôn mặt nếu tính năng đó đang tắt.</summary>
         public static List<ReportSource> ForEventReports()
         {

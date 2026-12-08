@@ -264,7 +264,7 @@ namespace STM_AnNinh.Controls.Reports
             this.lblRange.AutoSize = true;
             this.lblRange.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
             this.lblRange.ForeColor = System.Drawing.Color.FromArgb(0, 79, 159);
-            this.lblRange.Margin = new System.Windows.Forms.Padding(3, 2, 0, 2);
+            this.lblRange.Margin = new System.Windows.Forms.Padding(0, 2, 0, 2);
             this.lblRange.Name = "lblRange";
             this.lblRange.Size = new System.Drawing.Size(0, 15);
             this.lblRange.TabIndex = 2;

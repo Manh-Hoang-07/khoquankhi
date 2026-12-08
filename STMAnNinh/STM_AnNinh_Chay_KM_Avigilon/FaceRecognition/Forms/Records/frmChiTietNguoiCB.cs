@@ -5,6 +5,8 @@ using System.Windows.Forms;
 using SilverSea.Video.Tools;
 using System.IO;
 using STM_AnNinh.Controls;
+using FontAwesome.Sharp;
+using STM_AnNinh.Controls;
 using STM_AnNinh.Core;
 using STM_AnNinh.Forms.Main;
 using STM_AnNinh.Forms.Employees;
@@ -34,9 +36,31 @@ namespace STM_AnNinh.Forms.Records
         {
             InitializeComponent();
 
-            lblTieuDe.BackColor = StaticPool.SilverSeaColors.Color_PanelTop;
-
             this.BackColor = StaticPool.SilverSeaColors.Color_PanelTop;
+
+            bool en = StaticPool.language == "en-US";
+            AppTheme.SetActionIcon(colEdit, IconChar.PenToSquare, AppTheme.EditIcon, en ? "Edit image" : "Sửa ảnh");
+            AppTheme.SetActionIcon(colDelete, IconChar.TrashCan, AppTheme.DeleteIcon, en ? "Delete image" : "Xóa ảnh");
+            AppTheme.EnableActionColumns(dataGridViewKM);
+            cbxGioiTinh.Items.Add(en ? "None" : "Chưa xác định");
+            cbxGioiTinh.Items.Add(en ? "Male" : "Nam");
+            cbxGioiTinh.Items.Add(en ? "Female" : "Nữ");
+            for (int i = 1; i <= 5; i++) cbxSoLanNhanDangThanhCong.Items.Add(i.ToString());
+            cbxLichMoCua.Items.Add(en ? "Common schedule" : "Lịch chung");
+            if (en)
+            {
+                label1.Text = "Full name"; label2.Text = "Phone"; label3.Text = "Address"; label8.Text = "Note";
+                label10.Text = "Group"; label12.Text = "Year of birth"; label13.Text = "Position"; label14.Text = "ID code";
+                label15.Text = "Email"; label17.Text = "Department";
+            }
+            label36.Text = en ? "Information" : "Thông tin";
+            label29.Text = en ? "Face image information" : "Thông tin ảnh khuôn mặt";
+            label23.Text = en ? "Image preview" : "Hiển thị ảnh";
+            SttColumn.HeaderText = en ? "No." : "STT";
+            LoaiAnhColumn.HeaderText = en ? "Type" : "Loại ảnh";
+            btnThemAnhKM.Text = en ? "Add" : "Thêm";
+            btnOK.Text = en ? "OK" : "Đồng ý";
+            btnCancel.Text = en ? "Cancel" : "Hủy";
         }
         #endregion
 
@@ -433,6 +457,9 @@ namespace STM_AnNinh.Forms.Records
                 picAnhDoiTuongPhu.Image = null;
                 picAnhKMPhu.Image = null;
 
+                string colName = e.ColumnIndex >= 0 ? dataGridViewKM.Columns[e.ColumnIndex].Name : "";
+                bool isEdit = colName == "colEdit", isDelete = colName == "colDelete";
+
                 // Click vào tiêu đề cột / vùng trống / grid chưa có dòng thì CurrentRow = null
                 if (dataGridViewKM.CurrentRow == null || e.RowIndex < 0)
                     return;
@@ -443,6 +470,9 @@ namespace STM_AnNinh.Forms.Records
                     AppState.configs.LoadAnh(fileAnh, picAnhDoiTuongPhu, Configuration.IPMayChu);
                     AppState.configs.LoadAnh(fileAnh + "KM.jpg", picAnhKMPhu, Configuration.IPMayChu);
                 }
+
+                if (isEdit) btnSuaAnhKM_Click(null, null);
+                else if (isDelete) btnXoaAnhKM_Click(null, null);
             }
             catch (Exception ex)
             {

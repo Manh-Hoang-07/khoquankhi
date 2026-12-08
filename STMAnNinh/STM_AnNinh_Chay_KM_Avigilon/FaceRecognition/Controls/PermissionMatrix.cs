@@ -22,7 +22,8 @@ namespace STM_AnNinh.Controls
 
         readonly Dictionary<string, string> codeByCell = new Dictionary<string, string>(); // "dòng|hành động" -> mã quyền
         readonly Dictionary<string, DataGridViewCheckBoxCell> cellByCode = new Dictionary<string, DataGridViewCheckBoxCell>();
-        bool binding;
+        bool binding, syncing;
+        readonly SlimScrollBar scroll;
         // quyền của vai trò không thuộc danh sách đang hiển thị (module khác): giữ nguyên khi lưu
         readonly HashSet<string> hiddenKept = new HashSet<string>();
 
@@ -35,11 +36,15 @@ namespace STM_AnNinh.Controls
             SelectionMode = DataGridViewSelectionMode.CellSelect;
             MultiSelect = false;
             BackgroundColor = Color.White;
-            BorderStyle = BorderStyle.FixedSingle;
+            BorderStyle = BorderStyle.None;
+            ScrollBars = ScrollBars.None;   // dùng thanh cuộn mảnh tự vẽ (SlimScrollBar) thay thanh cuộn hệ thống
+            DoubleBuffered = true;
             CellBorderStyle = DataGridViewCellBorderStyle.SingleHorizontal;
             ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.DisableResizing;
-            ColumnHeadersHeight = 30;
-            RowTemplate.Height = 28;
+            ColumnHeadersHeight = 34;
+            ColumnHeadersDefaultCellStyle.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold);
+            GridColor = Color.FromArgb(232, 236, 242);
+            RowTemplate.Height = 30;
             AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
             EnableHeadersVisualStyles = false;
             ColumnHeadersDefaultCellStyle.BackColor = Color.FromArgb(0, 79, 159);
@@ -48,10 +53,71 @@ namespace STM_AnNinh.Controls
             ColumnHeadersDefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleCenter;
             DefaultCellStyle.SelectionBackColor = Color.FromArgb(220, 235, 252);
             DefaultCellStyle.SelectionForeColor = Color.Black;
+
+            scroll = new SlimScrollBar { Visible = false };
+            scroll.ValueChanged += (s, e) => { if (!syncing && scroll.Value < RowCount) FirstDisplayedScrollingRowIndex = scroll.Value; };
+            Controls.Add(scroll);
         }
 
         /// <summary>Chỉ xem (dùng ở form Người dùng: quyền do Vai trò quyết định).</summary>
         public bool ViewOnly { get; set; }
+
+        #region Viền bo góc + thanh cuộn mảnh
+        const int CornerRadius = 6;
+
+        protected override void OnResize(EventArgs e)
+        {
+            base.OnResize(e);
+            if (Width > 2 && Height > 2)
+                using (var path = Rounded.Create(new Rectangle(0, 0, Width, Height), CornerRadius))
+                    Region = new Region(path);
+            LayoutScroll();
+        }
+
+        protected override void OnPaint(PaintEventArgs e)
+        {
+            base.OnPaint(e);
+            e.Graphics.SmoothingMode = System.Drawing.Drawing2D.SmoothingMode.AntiAlias;
+            using (var path = Rounded.Create(new Rectangle(0, 0, Width - 1, Height - 1), CornerRadius))
+            using (var pen = new Pen(AppTheme.Border, 1.5F))
+                e.Graphics.DrawPath(pen, path);
+        }
+
+        // số dòng đầu tiên tối đa khi cuộn (để dòng cuối nằm vừa khung)
+        int MaxFirstRow()
+        {
+            int avail = ClientSize.Height - ColumnHeadersHeight, h = 0, i = RowCount;
+            while (i > 0 && h + Rows[i - 1].Height <= avail) { h += Rows[i - 1].Height; i--; }
+            return i;
+        }
+
+        void LayoutScroll()
+        {
+            if (scroll == null) return;
+            int max = RowCount > 0 ? MaxFirstRow() : 0;
+            scroll.Visible = max > 0;
+            scroll.SetBounds(Width - 12, ColumnHeadersHeight + 4, 8, Math.Max(10, Height - ColumnHeadersHeight - 8));
+            syncing = true;
+            scroll.Maximum = max;
+            scroll.PageRatio = RowCount > 0 ? Math.Max(0.1, (double)(RowCount - max) / RowCount) : 1;
+            scroll.Value = Math.Min(max, Math.Max(0, FirstDisplayedScrollingRowIndex));
+            syncing = false;
+            scroll.BringToFront();
+        }
+
+        protected override void OnRowsAdded(DataGridViewRowsAddedEventArgs e) { base.OnRowsAdded(e); LayoutScroll(); }
+        protected override void OnRowsRemoved(DataGridViewRowsRemovedEventArgs e) { base.OnRowsRemoved(e); LayoutScroll(); }
+        protected override void OnScroll(ScrollEventArgs e) { base.OnScroll(e); LayoutScroll(); }
+
+        protected override void OnMouseWheel(MouseEventArgs e)
+        {
+            int max = RowCount > 0 ? MaxFirstRow() : 0;
+            if (max <= 0) return;
+            int target = Math.Max(0, Math.Min(max, FirstDisplayedScrollingRowIndex + (e.Delta > 0 ? -3 : 3)));
+            if (target >= 0 && target < RowCount) FirstDisplayedScrollingRowIndex = target;
+            LayoutScroll();
+        }
+        #endregion
 
         static bool En { get { return StaticPool.language == "en-US"; } }
 
@@ -341,5 +407,75 @@ namespace STM_AnNinh.Controls
             if (codeByCell.TryGetValue(res + "|" + action, out code) && cellByCode.TryGetValue(code, out c))
                 c.Value = value;
         }
+    }
+
+    /// <summary>Thanh cuộn dọc mảnh, bo tròn, chỉ gồm con trượt (đặt chồng lên mép phải của lưới).</summary>
+    internal class SlimScrollBar : Control
+    {
+        int value, maximum;
+        double pageRatio = 1;
+        bool hover, dragging;
+        int dragOffset;
+
+        public SlimScrollBar()
+        {
+            SetStyle(ControlStyles.UserPaint | ControlStyles.SupportsTransparentBackColor | ControlStyles.ResizeRedraw, true);
+            BackColor = Color.Transparent;
+            Cursor = Cursors.Hand;
+        }
+
+        public event EventHandler ValueChanged;
+        public int Maximum { get { return maximum; } set { maximum = Math.Max(0, value); Invalidate(); } }
+        public double PageRatio { get { return pageRatio; } set { pageRatio = Math.Min(1, Math.Max(0.05, value)); Invalidate(); } }
+        public int Value
+        {
+            get { return value; }
+            set
+            {
+                int v = Math.Max(0, Math.Min(maximum, value));
+                if (v == this.value) { Invalidate(); return; }
+                this.value = v; Invalidate();
+                var h = ValueChanged; if (h != null) h(this, EventArgs.Empty);
+            }
+        }
+
+        Rectangle Thumb()
+        {
+            int th = Math.Max(24, (int)(Height * pageRatio));
+            int range = Height - th;
+            int y = maximum > 0 ? (int)((long)range * value / maximum) : 0;
+            return new Rectangle(0, y, Width, th);
+        }
+
+        protected override void OnPaint(PaintEventArgs e)
+        {
+            e.Graphics.SmoothingMode = System.Drawing.Drawing2D.SmoothingMode.AntiAlias;
+            Rectangle t = Thumb(); t.Width -= 1; t.Height -= 1;
+            using (var path = Rounded.Create(t, Width / 2))
+            using (var b = new SolidBrush(hover || dragging ? Color.FromArgb(120, 135, 155) : Color.FromArgb(175, 185, 200)))
+                e.Graphics.FillPath(b, path);
+        }
+
+
+        protected override void OnMouseEnter(EventArgs e) { hover = true; Invalidate(); base.OnMouseEnter(e); }
+        protected override void OnMouseLeave(EventArgs e) { hover = false; Invalidate(); base.OnMouseLeave(e); }
+
+        protected override void OnMouseDown(MouseEventArgs e)
+        {
+            base.OnMouseDown(e);
+            Rectangle t = Thumb();
+            if (t.Contains(e.Location)) { dragging = true; dragOffset = e.Y - t.Y; }
+            else Value = Value + (e.Y < t.Y ? -3 : 3);
+        }
+
+        protected override void OnMouseMove(MouseEventArgs e)
+        {
+            base.OnMouseMove(e);
+            if (!dragging) return;
+            int range = Height - Thumb().Height;
+            if (range > 0) Value = (int)Math.Round((double)(e.Y - dragOffset) * maximum / range);
+        }
+
+        protected override void OnMouseUp(MouseEventArgs e) { dragging = false; Invalidate(); base.OnMouseUp(e); }
     }
 }

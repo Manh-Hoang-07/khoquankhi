@@ -14,6 +14,8 @@ using System.Globalization;
 using System.IO;
 using System.Threading.Tasks;
 using System.Runtime.InteropServices;
+using FontAwesome.Sharp;
+using STM_AnNinh.Controls;
 using STM_AnNinh.Core;
 using STM_AnNinh.Data.Repository;
 using STM_AnNinh.Forms.Records;
@@ -34,8 +36,40 @@ namespace STM_AnNinh.Forms.Employees
         public frmDanhSachNguoiCB()
         {
             InitializeComponent();
-            
-            lblTieuDe.BackColor = StaticPool.SilverSeaColors.Color_PanelTop;
+
+            bool en = StaticPool.language == "en-US";
+            AppTheme.SetActionIcon(colEdit, IconChar.PenToSquare, AppTheme.EditIcon, en ? "Edit" : "Sửa");
+            AppTheme.SetActionIcon(colDelete, IconChar.TrashCan, AppTheme.DeleteIcon, en ? "Delete" : "Xóa");
+            AppTheme.EnableActionColumns(dataGridView);
+            if (en)
+            {
+                Text = "Watchlist faces";
+                lblTieuDe.Text = "Search filters";
+                txtHoTen.PlaceholderText = "Full name";
+                txtNamSinh.PlaceholderText = "Year of birth";
+                txtBietDanh.PlaceholderText = "Alias";
+                txtVuViec.PlaceholderText = "Case";
+                txtDonViCanCanhBao.PlaceholderText = "Alert unit";
+                txtDiaChi.PlaceholderText = "Address";
+                txtGhiChu.PlaceholderText = "Note";
+                btnFind.Text = "Search";
+                label4.Text = "Face image";
+                btnAdd.Text = "Add face";
+                btnExcel.Text = "Export Excel";
+                btnClose.Text = "Close";
+                label6.Text = "Records:";
+                btnFirst.Text = "« First";
+                btnLast.Text = "Last »";
+                SttColumn.HeaderText = "No.";
+                HoTenColumn.HeaderText = "Full name";
+                NamSinhColumn.HeaderText = "Year of birth";
+                BietDanhColumn.HeaderText = "Alias";
+                VuViecColumn.HeaderText = "Case";
+                DonViCanCanhBaoColumn.HeaderText = "Alert unit";
+                GhiChuColumn.HeaderText = "Note";
+            }
+            btnEdit.Icon = IconChar.PenToSquare;
+            btnDelete.Icon = IconChar.TrashCan;
         }
 
         #endregion
@@ -51,7 +85,6 @@ namespace STM_AnNinh.Forms.Employees
         public bool isChonNhanVien = false;
         private void frmRegisterMonthlyTickets_Load(object sender, EventArgs e)
         {
-            cbxCuaDuocMo.SelectedIndex = 0;
             btnAdd.Enabled = btnImportFromExcels.Enabled = AppState.configs.currentUser.Has("employee.create");
             btnEdit.Enabled = btnDoiTenNhom.Enabled = AppState.configs.currentUser.Has("employee.update");
             btnDelete.Enabled = AppState.configs.currentUser.Has("employee.delete");
@@ -73,7 +106,7 @@ namespace STM_AnNinh.Forms.Employees
                 }
             }
 
-            cbxNhom.Items.Add(StaticPool.language != "en-US" ? "TẤT CẢ" : "---ALL---");
+            cbxNhom.Items.Add(StaticPool.language != "en-US" ? "Tất cả nhóm" : "All groups");
             if (AppState.configs.dsNhom.Count > 0)
             {
                 for (int i = 0; i < AppState.configs.dsNhom.Count; i++)
@@ -87,7 +120,6 @@ namespace STM_AnNinh.Forms.Employees
             if (AppState.configs.soBanGhiPhanTrang >= 10000000)
             {
                 toolStripPaging.Visible = false;
-                dataGridView.Height = 896;
                 cbxPhongBan.SelectedIndex = 1;
             }
             else cbxPhongBan.SelectedIndex = 0;
@@ -103,13 +135,12 @@ namespace STM_AnNinh.Forms.Employees
             }
             cbxChucVu.SelectedIndex = 0;
 
-            cbxTrangThai.SelectedIndex = 0;
-
             if (isChonNhanVien)
             {
                 panelTacVu.Visible = false;
                 lblChonMatThe.Visible = true;
-                lblChonMatThe.Text = StaticPool.language != "en-US" ? "KÍCH ĐÚP ĐỂ CHỌN ĐỐI TƯỢNG" : "DOUBLE CLICK TO SELECT FACE";
+                lblChonMatThe.Text = StaticPool.language != "en-US" ? "Nhấp đúp để chọn đối tượng" : "Double-click to select a face";
+                colEdit.Visible = colDelete.Visible = false;
             }
 
             isHienBaoCaoKhiMoLen = true;
@@ -220,7 +251,7 @@ namespace STM_AnNinh.Forms.Employees
 
         private void dataGridView_CellDoubleClick(object sender, DataGridViewCellEventArgs e)
         {
-            if (e.RowIndex >= 0)
+            if (e.RowIndex >= 0 && e.ColumnIndex >= 0 && !(dataGridView.Columns[e.ColumnIndex] is DataGridViewImageColumn))
             {
                 if (isChonNhanVien)
                 {
@@ -238,6 +269,17 @@ namespace STM_AnNinh.Forms.Employees
         {
             if (e.RowIndex > -1)
             {
+                string col = e.ColumnIndex >= 0 ? dataGridView.Columns[e.ColumnIndex].Name : "";
+                if (col == "colEdit" || col == "colDelete")
+                {
+                    dataGridView.ClearSelection();
+                    dataGridView.Rows[e.RowIndex].Selected = true;
+                    dataGridView.CurrentCell = dataGridView[0, e.RowIndex];
+                    UpdateStatus();
+                    if (col == "colEdit" && btnEdit.Enabled) btnEdit_Click(null, null);
+                    else if (col == "colDelete" && btnDelete.Enabled) btnDelete_Click(null, null);
+                    return;
+                }
                 UpdateStatus();
             }
         }
@@ -286,7 +328,7 @@ namespace STM_AnNinh.Forms.Employees
         {
             if (dataGridView.Rows.Count > 0)
             {
-                ExportDGV.PrintTitle = lblTieuDe.Text;
+                ExportDGV.PrintTitle = Text.ToUpper();
                 ExportDGV.PrintTitleDetail1 = printTitle1;
                 ExportDGV.PrintTitleDetail2 = printTitle2;
                 ExportDGV.CompanyName = AppState.configs.companyName;
@@ -357,7 +399,7 @@ namespace STM_AnNinh.Forms.Employees
                     filter.Phone = txtDienThoai.Text;
                     filter.EmployeeCode = txtMSNV.Text;
                     filter.Address = txtDiaChi.Text;
-                    filter.Status = cbxTrangThai.SelectedIndex > 0 ? cbxTrangThai.SelectedIndex : 0;   // 1 bình thường, 2 bị khóa
+                    filter.Status = 0;   // 0 tất cả (1 bình thường, 2 bị khóa)
                     #endregion
 
                     currentFilter = filter;
@@ -662,9 +704,9 @@ namespace STM_AnNinh.Forms.Employees
             for (int i = 0; i < toolStripPaging.Items.Count; i++)
             {
                 if (toolStripPaging.Items[i].Text == currentPage.ToString())
-                    toolStripPaging.Items[i].BackColor = Color.Green;
+                { toolStripPaging.Items[i].BackColor = AppTheme.Blue; toolStripPaging.Items[i].ForeColor = Color.White; }
                 else
-                    toolStripPaging.Items[i].BackColor = Color.White;
+                { toolStripPaging.Items[i].BackColor = Color.Transparent; toolStripPaging.Items[i].ForeColor = AppTheme.TextMain; }
             }
         }
 

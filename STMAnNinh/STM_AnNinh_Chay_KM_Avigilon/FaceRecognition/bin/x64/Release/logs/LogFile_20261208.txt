@@ -96,3 +96,79 @@ Date: 08/12/2026 - Time: 14:33:14 - Message: DatabaseBootstrap
 Date: 08/12/2026 - Time: 14:34:31 - Message: **************** START ****************
 
 Date: 08/12/2026 - Time: 14:34:33 - Message: DatabaseBootstrap
+
+Date: 08/12/2026 - Time: 15:19:13 - Message: **************** START ****************
+
+Date: 08/12/2026 - Time: 15:19:16 - Message: DatabaseBootstrap
+
+Date: 08/12/2026 - Time: 15:27:02 - Message: **************** START ****************
+
+Date: 08/12/2026 - Time: 15:27:05 - Message: DatabaseBootstrap
+
+Date: 08/12/2026 - Time: 15:32:03 - Message: **************** START ****************
+
+Date: 08/12/2026 - Time: 15:32:06 - Message: DatabaseBootstrap
+
+Date: 08/12/2026 - Time: 15:36:46 - Message: **************** START ****************
+
+Date: 08/12/2026 - Time: 15:36:49 - Message: DatabaseBootstrap
+
+Date: 08/12/2026 - Time: 15:39:57 - Message: **************** START ****************
+
+Date: 08/12/2026 - Time: 15:39:59 - Message: DatabaseBootstrap
+
+Date: 08/12/2026 - Time: 15:42:46 - Message: **************** START ****************
+
+Date: 08/12/2026 - Time: 15:42:49 - Message: DatabaseBootstrap
+
+Date: 08/12/2026 - Time: 15:49:42 - Message: **************** START ****************
+
+Date: 08/12/2026 - Time: 15:49:44 - Message: DatabaseBootstrap
+
+Date: 08/12/2026 - Time: 15:54:03 - Message: **************** START ****************
+
+Date: 08/12/2026 - Time: 15:54:06 - Message: DatabaseBootstrap
+
+Date: 08/12/2026 - Time: 15:56:48 - Message: **************** START ****************
+
+Date: 08/12/2026 - Time: 15:56:50 - Message: DatabaseBootstrap
+
+Date: 08/12/2026 - Time: 15:57:42 - Message: **************** START ****************
+
+Date: 08/12/2026 - Time: 15:57:44 - Message: DatabaseBootstrap
+
+Date: 08/12/2026 - Time: 16:03:40 - Message: **************** START ****************
+
+Date: 08/12/2026 - Time: 16:03:43 - Message: DatabaseBootstrap
+
+Date: 08/12/2026 - Time: 16:13:13 - Message: **************** START ****************
+
+Date: 08/12/2026 - Time: 16:13:15 - Message: DatabaseBootstrap
+
+Date: 08/12/2026 - Time: 16:15:10 - Message: **************** START ****************
+
+Date: 08/12/2026 - Time: 16:15:13 - Message: DatabaseBootstrap
+
+Date: 08/12/2026 - Time: 16:36:50 - Message: **************** START ****************
+
+Date: 08/12/2026 - Time: 16:36:53 - Message: Đã tạo C:\ProgramData\STM\STM_AnNinh_KM\features.json từ giá trị mặc định
+
+Date: 08/12/2026 - Time: 16:36:53 - Message: DatabaseBootstrap
+
+Date: 08/12/2026 - Time: 16:38:15 - Message: **************** START ****************
+
+Date: 08/12/2026 - Time: 16:38:17 - Message: Chức năng AI theo C:\ProgramData\STM\STM_AnNinh_KM\features.json
+
+Date: 08/12/2026 - Time: 16:38:17 - Message: DatabaseBootstrap
+
+Date: 08/12/2026 - Time: 16:44:00 - Message: **************** START ****************
+
+Date: 08/12/2026 - Time: 16:44:03 - Message: Chức năng AI theo C:\ProgramData\STM\STM_AnNinh_KM\features.json
+
+Date: 08/12/2026 - Time: 16:44:03 - Message: DatabaseBootstrap
+
+Date: 08/12/2026 - Time: 16:51:28 - Message: **************** START ****************
+
+Date: 08/12/2026 - Time: 16:51:31 - Message: Chức năng AI theo C:\ProgramData\STM\STM_AnNinh_KM\features.json
+
+Date: 08/12/2026 - Time: 16:51:31 - Message: DatabaseBootstrap

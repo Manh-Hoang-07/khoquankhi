@@ -3253,3 +3253,1346 @@
 2026-12-08 14:35:34.913 +07:00 [INF] Ngắt camera 9: 0 ms
 2026-12-08 14:35:34.913 +07:00 [INF] Ngắt camera 10: 0 ms
 2026-12-08 14:35:34.921 +07:00 [INF] Stop Application
+2026-12-08 15:19:18.000 +07:00 [INF] ########################################################################################
+2026-12-08 15:19:18.022 +07:00 [INF] Start Application
+2026-12-08 15:19:18.139 +07:00 [INF] Camera 1: enable=True, type=PanasonicPro, source=14.160.24.111:82
+2026-12-08 15:19:18.139 +07:00 [INF] Camera 2: enable=True, type=PanasonicPro, source=14.248.94.114:82
+2026-12-08 15:19:18.139 +07:00 [INF] Camera 3: enable=True, type=PanasonicPro, source=14.248.83.91:82
+2026-12-08 15:19:18.139 +07:00 [INF] Camera 4: enable=True, type=PanasonicPro, source=14.248.80.95:81
+2026-12-08 15:19:18.139 +07:00 [INF] Camera 5: enable=False, type=VideoFile, source=D:\Khoqk\Videos\khói cháy 4.avi
+2026-12-08 15:19:18.139 +07:00 [INF] Camera 6: enable=False, type=PanasonicPro, source=14.232.208.82:83
+2026-12-08 15:19:18.139 +07:00 [INF] Camera 7: enable=False, type=PanasonicPro, source=14.248.80.176:82
+2026-12-08 15:19:18.139 +07:00 [INF] Camera 8: enable=False, type=PanasonicPro, source=14.232.208.38:84
+2026-12-08 15:19:18.139 +07:00 [INF] Camera 9: enable=True, type=VideoFile, source=D:\Khoqk\Videos\khói cháy 6.avi
+2026-12-08 15:19:18.139 +07:00 [INF] Camera 10: enable=True, type=VideoFile, source=D:\Khoqk\Videos\khói cháy 7.avi
+2026-12-08 15:19:18.376 +07:00 [INF] Dựng lưới video 5 hàng x 2 cột
+2026-12-08 15:19:18.456 +07:00 [INF] Start Lane Analyze - Camera
+2026-12-08 15:19:18.462 +07:00 [INF] Start Lane Analyze - Camera
+2026-12-08 15:19:18.470 +07:00 [INF] Start Lane Analyze - Camera
+2026-12-08 15:19:18.477 +07:00 [INF] Start Lane Analyze - Camera
+2026-12-08 15:19:18.494 +07:00 [INF] Camera 14.248.94.114:82 dùng RTSP qua HTTP
+2026-12-08 15:19:18.498 +07:00 [INF] Camera 14.248.83.91:82 dùng RTSP qua HTTP
+2026-12-08 15:19:18.511 +07:00 [INF] Camera 14.248.80.95:81 dùng RTSP qua HTTP
+2026-12-08 15:19:18.513 +07:00 [INF] Camera 14.160.24.111:82 dùng RTSP qua HTTP
+2026-12-08 15:19:22.919 +07:00 [INF] Login: Quản trị viên
+2026-12-08 15:19:22.962 +07:00 [WRN] Giao diện bị đứng 713 ms; tác vụ hiển thị gần nhất: ; hàng đợi: 0; GC0/1/2: 17/3/2; RAM quản lý: 10 MB
+2026-12-08 15:19:48.387 +07:00 [ERR] Error while start service [elasticsearch-service-x64]System.InvalidOperationException: Cannot start service elasticsearch-service-x64 on computer '.'. ---> System.ComponentModel.Win32Exception: The service cannot be started, either because it is disabled or because it has no enabled devices associated with it
+   --- End of inner exception stack trace ---
+   at System.ServiceProcess.ServiceController.Start(String[] args)
+   at STM_AnNinh.Core.Configuration.<>c__DisplayClass222_0.<StartServiceAsyn>b__0() in D:\BienBac\Sources\kho_qk\STMAnNinh\STM_AnNinh_Chay_KM_Avigilon\FaceRecognition\Core\Configuration\Configuration.ElasticSearch.cs:line 76
+2026-12-08 15:20:18.508 +07:00 [ERR] Error while start service [elasticsearch-service-x64]System.InvalidOperationException: Cannot start service elasticsearch-service-x64 on computer '.'. ---> System.ComponentModel.Win32Exception: The service cannot be started, either because it is disabled or because it has no enabled devices associated with it
+   --- End of inner exception stack trace ---
+   at System.ServiceProcess.ServiceController.Start(String[] args)
+   at STM_AnNinh.Core.Configuration.<>c__DisplayClass222_0.<StartServiceAsyn>b__0() in D:\BienBac\Sources\kho_qk\STMAnNinh\STM_AnNinh_Chay_KM_Avigilon\FaceRecognition\Core\Configuration\Configuration.ElasticSearch.cs:line 76
+2026-12-08 15:20:48.358 +07:00 [ERR] Error while start service [elasticsearch-service-x64]System.InvalidOperationException: Cannot start service elasticsearch-service-x64 on computer '.'. ---> System.ComponentModel.Win32Exception: The service cannot be started, either because it is disabled or because it has no enabled devices associated with it
+   --- End of inner exception stack trace ---
+   at System.ServiceProcess.ServiceController.Start(String[] args)
+   at STM_AnNinh.Core.Configuration.<>c__DisplayClass222_0.<StartServiceAsyn>b__0() in D:\BienBac\Sources\kho_qk\STMAnNinh\STM_AnNinh_Chay_KM_Avigilon\FaceRecognition\Core\Configuration\Configuration.ElasticSearch.cs:line 76
+2026-12-08 15:21:18.374 +07:00 [ERR] Error while start service [elasticsearch-service-x64]System.InvalidOperationException: Cannot start service elasticsearch-service-x64 on computer '.'. ---> System.ComponentModel.Win32Exception: The service cannot be started, either because it is disabled or because it has no enabled devices associated with it
+   --- End of inner exception stack trace ---
+   at System.ServiceProcess.ServiceController.Start(String[] args)
+   at STM_AnNinh.Core.Configuration.<>c__DisplayClass222_0.<StartServiceAsyn>b__0() in D:\BienBac\Sources\kho_qk\STMAnNinh\STM_AnNinh_Chay_KM_Avigilon\FaceRecognition\Core\Configuration\Configuration.ElasticSearch.cs:line 76
+2026-12-08 15:21:48.384 +07:00 [ERR] Error while start service [elasticsearch-service-x64]System.InvalidOperationException: Cannot start service elasticsearch-service-x64 on computer '.'. ---> System.ComponentModel.Win32Exception: The service cannot be started, either because it is disabled or because it has no enabled devices associated with it
+   --- End of inner exception stack trace ---
+   at System.ServiceProcess.ServiceController.Start(String[] args)
+   at STM_AnNinh.Core.Configuration.<>c__DisplayClass222_0.<StartServiceAsyn>b__0() in D:\BienBac\Sources\kho_qk\STMAnNinh\STM_AnNinh_Chay_KM_Avigilon\FaceRecognition\Core\Configuration\Configuration.ElasticSearch.cs:line 76
+2026-12-08 15:22:18.406 +07:00 [ERR] Error while start service [elasticsearch-service-x64]System.InvalidOperationException: Cannot start service elasticsearch-service-x64 on computer '.'. ---> System.ComponentModel.Win32Exception: The service cannot be started, either because it is disabled or because it has no enabled devices associated with it
+   --- End of inner exception stack trace ---
+   at System.ServiceProcess.ServiceController.Start(String[] args)
+   at STM_AnNinh.Core.Configuration.<>c__DisplayClass222_0.<StartServiceAsyn>b__0() in D:\BienBac\Sources\kho_qk\STMAnNinh\STM_AnNinh_Chay_KM_Avigilon\FaceRecognition\Core\Configuration\Configuration.ElasticSearch.cs:line 76
+2026-12-08 15:22:48.406 +07:00 [ERR] Error while start service [elasticsearch-service-x64]System.InvalidOperationException: Cannot start service elasticsearch-service-x64 on computer '.'. ---> System.ComponentModel.Win32Exception: The service cannot be started, either because it is disabled or because it has no enabled devices associated with it
+   --- End of inner exception stack trace ---
+   at System.ServiceProcess.ServiceController.Start(String[] args)
+   at STM_AnNinh.Core.Configuration.<>c__DisplayClass222_0.<StartServiceAsyn>b__0() in D:\BienBac\Sources\kho_qk\STMAnNinh\STM_AnNinh_Chay_KM_Avigilon\FaceRecognition\Core\Configuration\Configuration.ElasticSearch.cs:line 76
+2026-12-08 15:23:18.422 +07:00 [ERR] Error while start service [elasticsearch-service-x64]System.InvalidOperationException: Cannot start service elasticsearch-service-x64 on computer '.'. ---> System.ComponentModel.Win32Exception: The service cannot be started, either because it is disabled or because it has no enabled devices associated with it
+   --- End of inner exception stack trace ---
+   at System.ServiceProcess.ServiceController.Start(String[] args)
+   at STM_AnNinh.Core.Configuration.<>c__DisplayClass222_0.<StartServiceAsyn>b__0() in D:\BienBac\Sources\kho_qk\STMAnNinh\STM_AnNinh_Chay_KM_Avigilon\FaceRecognition\Core\Configuration\Configuration.ElasticSearch.cs:line 76
+2026-12-08 15:23:48.401 +07:00 [ERR] Error while start service [elasticsearch-service-x64]System.InvalidOperationException: Cannot start service elasticsearch-service-x64 on computer '.'. ---> System.ComponentModel.Win32Exception: The service cannot be started, either because it is disabled or because it has no enabled devices associated with it
+   --- End of inner exception stack trace ---
+   at System.ServiceProcess.ServiceController.Start(String[] args)
+   at STM_AnNinh.Core.Configuration.<>c__DisplayClass222_0.<StartServiceAsyn>b__0() in D:\BienBac\Sources\kho_qk\STMAnNinh\STM_AnNinh_Chay_KM_Avigilon\FaceRecognition\Core\Configuration\Configuration.ElasticSearch.cs:line 76
+2026-12-08 15:24:18.514 +07:00 [ERR] Error while start service [elasticsearch-service-x64]System.InvalidOperationException: Cannot start service elasticsearch-service-x64 on computer '.'. ---> System.ComponentModel.Win32Exception: The service cannot be started, either because it is disabled or because it has no enabled devices associated with it
+   --- End of inner exception stack trace ---
+   at System.ServiceProcess.ServiceController.Start(String[] args)
+   at STM_AnNinh.Core.Configuration.<>c__DisplayClass222_0.<StartServiceAsyn>b__0() in D:\BienBac\Sources\kho_qk\STMAnNinh\STM_AnNinh_Chay_KM_Avigilon\FaceRecognition\Core\Configuration\Configuration.ElasticSearch.cs:line 76
+2026-12-08 15:24:48.417 +07:00 [ERR] Error while start service [elasticsearch-service-x64]System.InvalidOperationException: Cannot start service elasticsearch-service-x64 on computer '.'. ---> System.ComponentModel.Win32Exception: The service cannot be started, either because it is disabled or because it has no enabled devices associated with it
+   --- End of inner exception stack trace ---
+   at System.ServiceProcess.ServiceController.Start(String[] args)
+   at STM_AnNinh.Core.Configuration.<>c__DisplayClass222_0.<StartServiceAsyn>b__0() in D:\BienBac\Sources\kho_qk\STMAnNinh\STM_AnNinh_Chay_KM_Avigilon\FaceRecognition\Core\Configuration\Configuration.ElasticSearch.cs:line 76
+2026-12-08 15:27:07.122 +07:00 [INF] ########################################################################################
+2026-12-08 15:27:07.146 +07:00 [INF] Start Application
+2026-12-08 15:27:07.276 +07:00 [INF] Camera 1: enable=True, type=PanasonicPro, source=14.160.24.111:82
+2026-12-08 15:27:07.276 +07:00 [INF] Camera 2: enable=True, type=PanasonicPro, source=14.248.94.114:82
+2026-12-08 15:27:07.276 +07:00 [INF] Camera 3: enable=True, type=PanasonicPro, source=14.248.83.91:82
+2026-12-08 15:27:07.276 +07:00 [INF] Camera 4: enable=True, type=PanasonicPro, source=14.248.80.95:81
+2026-12-08 15:27:07.276 +07:00 [INF] Camera 5: enable=False, type=VideoFile, source=D:\Khoqk\Videos\khói cháy 4.avi
+2026-12-08 15:27:07.276 +07:00 [INF] Camera 6: enable=False, type=PanasonicPro, source=14.232.208.82:83
+2026-12-08 15:27:07.276 +07:00 [INF] Camera 7: enable=False, type=PanasonicPro, source=14.248.80.176:82
+2026-12-08 15:27:07.276 +07:00 [INF] Camera 8: enable=False, type=PanasonicPro, source=14.232.208.38:84
+2026-12-08 15:27:07.276 +07:00 [INF] Camera 9: enable=True, type=VideoFile, source=D:\Khoqk\Videos\khói cháy 6.avi
+2026-12-08 15:27:07.276 +07:00 [INF] Camera 10: enable=True, type=VideoFile, source=D:\Khoqk\Videos\khói cháy 7.avi
+2026-12-08 15:27:07.638 +07:00 [INF] Dựng lưới video 5 hàng x 2 cột
+2026-12-08 15:27:07.718 +07:00 [INF] Start Lane Analyze - Camera
+2026-12-08 15:27:07.724 +07:00 [INF] Start Lane Analyze - Camera
+2026-12-08 15:27:07.729 +07:00 [INF] Start Lane Analyze - Camera
+2026-12-08 15:27:07.733 +07:00 [INF] Start Lane Analyze - Camera
+2026-12-08 15:27:07.748 +07:00 [INF] Camera 14.160.24.111:82 dùng RTSP qua HTTP
+2026-12-08 15:27:07.748 +07:00 [INF] Camera 14.248.83.91:82 dùng RTSP qua HTTP
+2026-12-08 15:27:07.749 +07:00 [INF] Camera 14.248.94.114:82 dùng RTSP qua HTTP
+2026-12-08 15:27:07.761 +07:00 [INF] Camera 14.248.80.95:81 dùng RTSP qua HTTP
+2026-12-08 15:27:11.645 +07:00 [INF] Login: Quản trị viên
+2026-12-08 15:27:11.687 +07:00 [WRN] Giao diện bị đứng 717 ms; tác vụ hiển thị gần nhất: ; hàng đợi: 0; GC0/1/2: 13/3/2; RAM quản lý: 9 MB
+2026-12-08 15:27:27.289 +07:00 [WRN] Giao diện bị đứng 155 ms; tác vụ hiển thị gần nhất: ; hàng đợi: 0; GC0/1/2: 51/12/10; RAM quản lý: 7 MB
+2026-12-08 15:27:37.549 +07:00 [ERR] Error while start service [elasticsearch-service-x64]System.InvalidOperationException: Cannot start service elasticsearch-service-x64 on computer '.'. ---> System.ComponentModel.Win32Exception: The service cannot be started, either because it is disabled or because it has no enabled devices associated with it
+   --- End of inner exception stack trace ---
+   at System.ServiceProcess.ServiceController.Start(String[] args)
+   at STM_AnNinh.Core.Configuration.<>c__DisplayClass222_0.<StartServiceAsyn>b__0() in D:\BienBac\Sources\kho_qk\STMAnNinh\STM_AnNinh_Chay_KM_Avigilon\FaceRecognition\Core\Configuration\Configuration.ElasticSearch.cs:line 76
+2026-12-08 15:32:08.355 +07:00 [INF] ########################################################################################
+2026-12-08 15:32:08.375 +07:00 [INF] Start Application
+2026-12-08 15:32:08.502 +07:00 [INF] Camera 1: enable=True, type=PanasonicPro, source=14.160.24.111:82
+2026-12-08 15:32:08.502 +07:00 [INF] Camera 2: enable=True, type=PanasonicPro, source=14.248.94.114:82
+2026-12-08 15:32:08.502 +07:00 [INF] Camera 3: enable=True, type=PanasonicPro, source=14.248.83.91:82
+2026-12-08 15:32:08.502 +07:00 [INF] Camera 4: enable=True, type=PanasonicPro, source=14.248.80.95:81
+2026-12-08 15:32:08.502 +07:00 [INF] Camera 5: enable=False, type=VideoFile, source=D:\Khoqk\Videos\khói cháy 4.avi
+2026-12-08 15:32:08.502 +07:00 [INF] Camera 6: enable=False, type=PanasonicPro, source=14.232.208.82:83
+2026-12-08 15:32:08.502 +07:00 [INF] Camera 7: enable=False, type=PanasonicPro, source=14.248.80.176:82
+2026-12-08 15:32:08.502 +07:00 [INF] Camera 8: enable=False, type=PanasonicPro, source=14.232.208.38:84
+2026-12-08 15:32:08.502 +07:00 [INF] Camera 9: enable=True, type=VideoFile, source=D:\Khoqk\Videos\khói cháy 6.avi
+2026-12-08 15:32:08.502 +07:00 [INF] Camera 10: enable=True, type=VideoFile, source=D:\Khoqk\Videos\khói cháy 7.avi
+2026-12-08 15:32:08.761 +07:00 [INF] Dựng lưới video 5 hàng x 2 cột
+2026-12-08 15:32:08.846 +07:00 [INF] Start Lane Analyze - Camera
+2026-12-08 15:32:08.852 +07:00 [INF] Start Lane Analyze - Camera
+2026-12-08 15:32:08.857 +07:00 [INF] Start Lane Analyze - Camera
+2026-12-08 15:32:08.862 +07:00 [INF] Start Lane Analyze - Camera
+2026-12-08 15:32:08.873 +07:00 [INF] Camera 14.248.94.114:82 dùng RTSP qua HTTP
+2026-12-08 15:32:08.876 +07:00 [INF] Camera 14.160.24.111:82 dùng RTSP qua HTTP
+2026-12-08 15:32:08.878 +07:00 [INF] Camera 14.248.83.91:82 dùng RTSP qua HTTP
+2026-12-08 15:32:08.889 +07:00 [INF] Camera 14.248.80.95:81 dùng RTSP qua HTTP
+2026-12-08 15:32:12.690 +07:00 [INF] Login: Quản trị viên
+2026-12-08 15:32:12.735 +07:00 [WRN] Giao diện bị đứng 775 ms; tác vụ hiển thị gần nhất: ; hàng đợi: 0; GC0/1/2: 12/3/2; RAM quản lý: 10 MB
+2026-12-08 15:32:38.958 +07:00 [ERR] Error while start service [elasticsearch-service-x64]System.InvalidOperationException: Cannot start service elasticsearch-service-x64 on computer '.'. ---> System.ComponentModel.Win32Exception: The service cannot be started, either because it is disabled or because it has no enabled devices associated with it
+   --- End of inner exception stack trace ---
+   at System.ServiceProcess.ServiceController.Start(String[] args)
+   at STM_AnNinh.Core.Configuration.<>c__DisplayClass222_0.<StartServiceAsyn>b__0() in D:\BienBac\Sources\kho_qk\STMAnNinh\STM_AnNinh_Chay_KM_Avigilon\FaceRecognition\Core\Configuration\Configuration.ElasticSearch.cs:line 76
+2026-12-08 15:33:08.748 +07:00 [ERR] Error while start service [elasticsearch-service-x64]System.InvalidOperationException: Cannot start service elasticsearch-service-x64 on computer '.'. ---> System.ComponentModel.Win32Exception: The service cannot be started, either because it is disabled or because it has no enabled devices associated with it
+   --- End of inner exception stack trace ---
+   at System.ServiceProcess.ServiceController.Start(String[] args)
+   at STM_AnNinh.Core.Configuration.<>c__DisplayClass222_0.<StartServiceAsyn>b__0() in D:\BienBac\Sources\kho_qk\STMAnNinh\STM_AnNinh_Chay_KM_Avigilon\FaceRecognition\Core\Configuration\Configuration.ElasticSearch.cs:line 76
+2026-12-08 15:33:38.724 +07:00 [ERR] Error while start service [elasticsearch-service-x64]System.InvalidOperationException: Cannot start service elasticsearch-service-x64 on computer '.'. ---> System.ComponentModel.Win32Exception: The service cannot be started, either because it is disabled or because it has no enabled devices associated with it
+   --- End of inner exception stack trace ---
+   at System.ServiceProcess.ServiceController.Start(String[] args)
+   at STM_AnNinh.Core.Configuration.<>c__DisplayClass222_0.<StartServiceAsyn>b__0() in D:\BienBac\Sources\kho_qk\STMAnNinh\STM_AnNinh_Chay_KM_Avigilon\FaceRecognition\Core\Configuration\Configuration.ElasticSearch.cs:line 76
+2026-12-08 15:34:08.744 +07:00 [ERR] Error while start service [elasticsearch-service-x64]System.InvalidOperationException: Cannot start service elasticsearch-service-x64 on computer '.'. ---> System.ComponentModel.Win32Exception: The service cannot be started, either because it is disabled or because it has no enabled devices associated with it
+   --- End of inner exception stack trace ---
+   at System.ServiceProcess.ServiceController.Start(String[] args)
+   at STM_AnNinh.Core.Configuration.<>c__DisplayClass222_0.<StartServiceAsyn>b__0() in D:\BienBac\Sources\kho_qk\STMAnNinh\STM_AnNinh_Chay_KM_Avigilon\FaceRecognition\Core\Configuration\Configuration.ElasticSearch.cs:line 76
+2026-12-08 15:34:38.776 +07:00 [ERR] Error while start service [elasticsearch-service-x64]System.InvalidOperationException: Cannot start service elasticsearch-service-x64 on computer '.'. ---> System.ComponentModel.Win32Exception: The service cannot be started, either because it is disabled or because it has no enabled devices associated with it
+   --- End of inner exception stack trace ---
+   at System.ServiceProcess.ServiceController.Start(String[] args)
+   at STM_AnNinh.Core.Configuration.<>c__DisplayClass222_0.<StartServiceAsyn>b__0() in D:\BienBac\Sources\kho_qk\STMAnNinh\STM_AnNinh_Chay_KM_Avigilon\FaceRecognition\Core\Configuration\Configuration.ElasticSearch.cs:line 76
+2026-12-08 15:35:08.732 +07:00 [ERR] Error while start service [elasticsearch-service-x64]System.InvalidOperationException: Cannot start service elasticsearch-service-x64 on computer '.'. ---> System.ComponentModel.Win32Exception: The service cannot be started, either because it is disabled or because it has no enabled devices associated with it
+   --- End of inner exception stack trace ---
+   at System.ServiceProcess.ServiceController.Start(String[] args)
+   at STM_AnNinh.Core.Configuration.<>c__DisplayClass222_0.<StartServiceAsyn>b__0() in D:\BienBac\Sources\kho_qk\STMAnNinh\STM_AnNinh_Chay_KM_Avigilon\FaceRecognition\Core\Configuration\Configuration.ElasticSearch.cs:line 76
+2026-12-08 15:35:38.794 +07:00 [ERR] Error while start service [elasticsearch-service-x64]System.InvalidOperationException: Cannot start service elasticsearch-service-x64 on computer '.'. ---> System.ComponentModel.Win32Exception: The service cannot be started, either because it is disabled or because it has no enabled devices associated with it
+   --- End of inner exception stack trace ---
+   at System.ServiceProcess.ServiceController.Start(String[] args)
+   at STM_AnNinh.Core.Configuration.<>c__DisplayClass222_0.<StartServiceAsyn>b__0() in D:\BienBac\Sources\kho_qk\STMAnNinh\STM_AnNinh_Chay_KM_Avigilon\FaceRecognition\Core\Configuration\Configuration.ElasticSearch.cs:line 76
+2026-12-08 15:36:08.722 +07:00 [ERR] Error while start service [elasticsearch-service-x64]System.InvalidOperationException: Cannot start service elasticsearch-service-x64 on computer '.'. ---> System.ComponentModel.Win32Exception: The service cannot be started, either because it is disabled or because it has no enabled devices associated with it
+   --- End of inner exception stack trace ---
+   at System.ServiceProcess.ServiceController.Start(String[] args)
+   at STM_AnNinh.Core.Configuration.<>c__DisplayClass222_0.<StartServiceAsyn>b__0() in D:\BienBac\Sources\kho_qk\STMAnNinh\STM_AnNinh_Chay_KM_Avigilon\FaceRecognition\Core\Configuration\Configuration.ElasticSearch.cs:line 76
+2026-12-08 15:36:38.729 +07:00 [ERR] Error while start service [elasticsearch-service-x64]System.InvalidOperationException: Cannot start service elasticsearch-service-x64 on computer '.'. ---> System.ComponentModel.Win32Exception: The service cannot be started, either because it is disabled or because it has no enabled devices associated with it
+   --- End of inner exception stack trace ---
+   at System.ServiceProcess.ServiceController.Start(String[] args)
+   at STM_AnNinh.Core.Configuration.<>c__DisplayClass222_0.<StartServiceAsyn>b__0() in D:\BienBac\Sources\kho_qk\STMAnNinh\STM_AnNinh_Chay_KM_Avigilon\FaceRecognition\Core\Configuration\Configuration.ElasticSearch.cs:line 76
+2026-12-08 15:36:51.904 +07:00 [INF] ########################################################################################
+2026-12-08 15:36:51.924 +07:00 [INF] Start Application
+2026-12-08 15:36:52.038 +07:00 [INF] Camera 1: enable=True, type=PanasonicPro, source=14.160.24.111:82
+2026-12-08 15:36:52.038 +07:00 [INF] Camera 2: enable=True, type=PanasonicPro, source=14.248.94.114:82
+2026-12-08 15:36:52.038 +07:00 [INF] Camera 3: enable=True, type=PanasonicPro, source=14.248.83.91:82
+2026-12-08 15:36:52.038 +07:00 [INF] Camera 4: enable=True, type=PanasonicPro, source=14.248.80.95:81
+2026-12-08 15:36:52.038 +07:00 [INF] Camera 5: enable=False, type=VideoFile, source=D:\Khoqk\Videos\khói cháy 4.avi
+2026-12-08 15:36:52.038 +07:00 [INF] Camera 6: enable=False, type=PanasonicPro, source=14.232.208.82:83
+2026-12-08 15:36:52.038 +07:00 [INF] Camera 7: enable=False, type=PanasonicPro, source=14.248.80.176:82
+2026-12-08 15:36:52.038 +07:00 [INF] Camera 8: enable=False, type=PanasonicPro, source=14.232.208.38:84
+2026-12-08 15:36:52.038 +07:00 [INF] Camera 9: enable=True, type=VideoFile, source=D:\Khoqk\Videos\khói cháy 6.avi
+2026-12-08 15:36:52.038 +07:00 [INF] Camera 10: enable=True, type=VideoFile, source=D:\Khoqk\Videos\khói cháy 7.avi
+2026-12-08 15:36:52.349 +07:00 [INF] Dựng lưới video 5 hàng x 2 cột
+2026-12-08 15:36:52.432 +07:00 [INF] Start Lane Analyze - Camera
+2026-12-08 15:36:52.440 +07:00 [INF] Start Lane Analyze - Camera
+2026-12-08 15:36:52.447 +07:00 [INF] Start Lane Analyze - Camera
+2026-12-08 15:36:52.453 +07:00 [INF] Start Lane Analyze - Camera
+2026-12-08 15:36:52.464 +07:00 [INF] Camera 14.248.94.114:82 dùng RTSP qua HTTP
+2026-12-08 15:36:52.464 +07:00 [INF] Camera 14.160.24.111:82 dùng RTSP qua HTTP
+2026-12-08 15:36:52.491 +07:00 [INF] Camera 14.248.83.91:82 dùng RTSP qua HTTP
+2026-12-08 15:36:52.502 +07:00 [INF] Camera 14.248.80.95:81 dùng RTSP qua HTTP
+2026-12-08 15:36:56.225 +07:00 [INF] Login: Quản trị viên
+2026-12-08 15:36:56.276 +07:00 [WRN] Giao diện bị đứng 826 ms; tác vụ hiển thị gần nhất: ; hàng đợi: 0; GC0/1/2: 12/3/2; RAM quản lý: 6 MB
+2026-12-08 15:37:22.276 +07:00 [ERR] Error while start service [elasticsearch-service-x64]System.InvalidOperationException: Cannot start service elasticsearch-service-x64 on computer '.'. ---> System.ComponentModel.Win32Exception: The service cannot be started, either because it is disabled or because it has no enabled devices associated with it
+   --- End of inner exception stack trace ---
+   at System.ServiceProcess.ServiceController.Start(String[] args)
+   at STM_AnNinh.Core.Configuration.<>c__DisplayClass222_0.<StartServiceAsyn>b__0() in D:\BienBac\Sources\kho_qk\STMAnNinh\STM_AnNinh_Chay_KM_Avigilon\FaceRecognition\Core\Configuration\Configuration.ElasticSearch.cs:line 76
+2026-12-08 15:37:52.253 +07:00 [ERR] Error while start service [elasticsearch-service-x64]System.InvalidOperationException: Cannot start service elasticsearch-service-x64 on computer '.'. ---> System.ComponentModel.Win32Exception: The service cannot be started, either because it is disabled or because it has no enabled devices associated with it
+   --- End of inner exception stack trace ---
+   at System.ServiceProcess.ServiceController.Start(String[] args)
+   at STM_AnNinh.Core.Configuration.<>c__DisplayClass222_0.<StartServiceAsyn>b__0() in D:\BienBac\Sources\kho_qk\STMAnNinh\STM_AnNinh_Chay_KM_Avigilon\FaceRecognition\Core\Configuration\Configuration.ElasticSearch.cs:line 76
+2026-12-08 15:38:22.287 +07:00 [ERR] Error while start service [elasticsearch-service-x64]System.InvalidOperationException: Cannot start service elasticsearch-service-x64 on computer '.'. ---> System.ComponentModel.Win32Exception: The service cannot be started, either because it is disabled or because it has no enabled devices associated with it
+   --- End of inner exception stack trace ---
+   at System.ServiceProcess.ServiceController.Start(String[] args)
+   at STM_AnNinh.Core.Configuration.<>c__DisplayClass222_0.<StartServiceAsyn>b__0() in D:\BienBac\Sources\kho_qk\STMAnNinh\STM_AnNinh_Chay_KM_Avigilon\FaceRecognition\Core\Configuration\Configuration.ElasticSearch.cs:line 76
+2026-12-08 15:38:52.261 +07:00 [ERR] Error while start service [elasticsearch-service-x64]System.InvalidOperationException: Cannot start service elasticsearch-service-x64 on computer '.'. ---> System.ComponentModel.Win32Exception: The service cannot be started, either because it is disabled or because it has no enabled devices associated with it
+   --- End of inner exception stack trace ---
+   at System.ServiceProcess.ServiceController.Start(String[] args)
+   at STM_AnNinh.Core.Configuration.<>c__DisplayClass222_0.<StartServiceAsyn>b__0() in D:\BienBac\Sources\kho_qk\STMAnNinh\STM_AnNinh_Chay_KM_Avigilon\FaceRecognition\Core\Configuration\Configuration.ElasticSearch.cs:line 76
+2026-12-08 15:39:22.253 +07:00 [ERR] Error while start service [elasticsearch-service-x64]System.InvalidOperationException: Cannot start service elasticsearch-service-x64 on computer '.'. ---> System.ComponentModel.Win32Exception: The service cannot be started, either because it is disabled or because it has no enabled devices associated with it
+   --- End of inner exception stack trace ---
+   at System.ServiceProcess.ServiceController.Start(String[] args)
+   at STM_AnNinh.Core.Configuration.<>c__DisplayClass222_0.<StartServiceAsyn>b__0() in D:\BienBac\Sources\kho_qk\STMAnNinh\STM_AnNinh_Chay_KM_Avigilon\FaceRecognition\Core\Configuration\Configuration.ElasticSearch.cs:line 76
+2026-12-08 15:40:01.460 +07:00 [INF] ########################################################################################
+2026-12-08 15:40:01.480 +07:00 [INF] Start Application
+2026-12-08 15:40:01.599 +07:00 [INF] Camera 1: enable=True, type=PanasonicPro, source=14.160.24.111:82
+2026-12-08 15:40:01.599 +07:00 [INF] Camera 2: enable=True, type=PanasonicPro, source=14.248.94.114:82
+2026-12-08 15:40:01.599 +07:00 [INF] Camera 3: enable=True, type=PanasonicPro, source=14.248.83.91:82
+2026-12-08 15:40:01.599 +07:00 [INF] Camera 4: enable=True, type=PanasonicPro, source=14.248.80.95:81
+2026-12-08 15:40:01.599 +07:00 [INF] Camera 5: enable=False, type=VideoFile, source=D:\Khoqk\Videos\khói cháy 4.avi
+2026-12-08 15:40:01.599 +07:00 [INF] Camera 6: enable=False, type=PanasonicPro, source=14.232.208.82:83
+2026-12-08 15:40:01.599 +07:00 [INF] Camera 7: enable=False, type=PanasonicPro, source=14.248.80.176:82
+2026-12-08 15:40:01.599 +07:00 [INF] Camera 8: enable=False, type=PanasonicPro, source=14.232.208.38:84
+2026-12-08 15:40:01.599 +07:00 [INF] Camera 9: enable=True, type=VideoFile, source=D:\Khoqk\Videos\khói cháy 6.avi
+2026-12-08 15:40:01.599 +07:00 [INF] Camera 10: enable=True, type=VideoFile, source=D:\Khoqk\Videos\khói cháy 7.avi
+2026-12-08 15:40:01.998 +07:00 [INF] Dựng lưới video 5 hàng x 2 cột
+2026-12-08 15:40:02.074 +07:00 [INF] Start Lane Analyze - Camera
+2026-12-08 15:40:02.081 +07:00 [INF] Start Lane Analyze - Camera
+2026-12-08 15:40:02.086 +07:00 [INF] Start Lane Analyze - Camera
+2026-12-08 15:40:02.091 +07:00 [INF] Start Lane Analyze - Camera
+2026-12-08 15:40:02.107 +07:00 [INF] Camera 14.248.94.114:82 dùng RTSP qua HTTP
+2026-12-08 15:40:02.107 +07:00 [INF] Camera 14.248.83.91:82 dùng RTSP qua HTTP
+2026-12-08 15:40:02.107 +07:00 [INF] Camera 14.160.24.111:82 dùng RTSP qua HTTP
+2026-12-08 15:40:02.115 +07:00 [INF] Camera 14.248.80.95:81 dùng RTSP qua HTTP
+2026-12-08 15:40:06.393 +07:00 [INF] Login: Quản trị viên
+2026-12-08 15:40:06.436 +07:00 [WRN] Giao diện bị đứng 789 ms; tác vụ hiển thị gần nhất: ; hàng đợi: 0; GC0/1/2: 15/3/2; RAM quản lý: 9 MB
+2026-12-08 15:40:31.811 +07:00 [ERR] Error while start service [elasticsearch-service-x64]System.InvalidOperationException: Cannot start service elasticsearch-service-x64 on computer '.'. ---> System.ComponentModel.Win32Exception: The service cannot be started, either because it is disabled or because it has no enabled devices associated with it
+   --- End of inner exception stack trace ---
+   at System.ServiceProcess.ServiceController.Start(String[] args)
+   at STM_AnNinh.Core.Configuration.<>c__DisplayClass222_0.<StartServiceAsyn>b__0() in D:\BienBac\Sources\kho_qk\STMAnNinh\STM_AnNinh_Chay_KM_Avigilon\FaceRecognition\Core\Configuration\Configuration.ElasticSearch.cs:line 76
+2026-12-08 15:41:01.812 +07:00 [ERR] Error while start service [elasticsearch-service-x64]System.InvalidOperationException: Cannot start service elasticsearch-service-x64 on computer '.'. ---> System.ComponentModel.Win32Exception: The service cannot be started, either because it is disabled or because it has no enabled devices associated with it
+   --- End of inner exception stack trace ---
+   at System.ServiceProcess.ServiceController.Start(String[] args)
+   at STM_AnNinh.Core.Configuration.<>c__DisplayClass222_0.<StartServiceAsyn>b__0() in D:\BienBac\Sources\kho_qk\STMAnNinh\STM_AnNinh_Chay_KM_Avigilon\FaceRecognition\Core\Configuration\Configuration.ElasticSearch.cs:line 76
+2026-12-08 15:41:31.812 +07:00 [ERR] Error while start service [elasticsearch-service-x64]System.InvalidOperationException: Cannot start service elasticsearch-service-x64 on computer '.'. ---> System.ComponentModel.Win32Exception: The service cannot be started, either because it is disabled or because it has no enabled devices associated with it
+   --- End of inner exception stack trace ---
+   at System.ServiceProcess.ServiceController.Start(String[] args)
+   at STM_AnNinh.Core.Configuration.<>c__DisplayClass222_0.<StartServiceAsyn>b__0() in D:\BienBac\Sources\kho_qk\STMAnNinh\STM_AnNinh_Chay_KM_Avigilon\FaceRecognition\Core\Configuration\Configuration.ElasticSearch.cs:line 76
+2026-12-08 15:41:51.828 +07:00 [WRN] Giao diện bị đứng 191 ms; tác vụ hiển thị gần nhất: ; hàng đợi: 0; GC0/1/2: 288/56/54; RAM quản lý: 7 MB
+2026-12-08 15:42:01.795 +07:00 [ERR] Error while start service [elasticsearch-service-x64]System.InvalidOperationException: Cannot start service elasticsearch-service-x64 on computer '.'. ---> System.ComponentModel.Win32Exception: The service cannot be started, either because it is disabled or because it has no enabled devices associated with it
+   --- End of inner exception stack trace ---
+   at System.ServiceProcess.ServiceController.Start(String[] args)
+   at STM_AnNinh.Core.Configuration.<>c__DisplayClass222_0.<StartServiceAsyn>b__0() in D:\BienBac\Sources\kho_qk\STMAnNinh\STM_AnNinh_Chay_KM_Avigilon\FaceRecognition\Core\Configuration\Configuration.ElasticSearch.cs:line 76
+2026-12-08 15:42:31.811 +07:00 [ERR] Error while start service [elasticsearch-service-x64]System.InvalidOperationException: Cannot start service elasticsearch-service-x64 on computer '.'. ---> System.ComponentModel.Win32Exception: The service cannot be started, either because it is disabled or because it has no enabled devices associated with it
+   --- End of inner exception stack trace ---
+   at System.ServiceProcess.ServiceController.Start(String[] args)
+   at STM_AnNinh.Core.Configuration.<>c__DisplayClass222_0.<StartServiceAsyn>b__0() in D:\BienBac\Sources\kho_qk\STMAnNinh\STM_AnNinh_Chay_KM_Avigilon\FaceRecognition\Core\Configuration\Configuration.ElasticSearch.cs:line 76
+2026-12-08 15:42:50.836 +07:00 [INF] ########################################################################################
+2026-12-08 15:42:50.858 +07:00 [INF] Start Application
+2026-12-08 15:42:50.974 +07:00 [INF] Camera 1: enable=True, type=PanasonicPro, source=14.160.24.111:82
+2026-12-08 15:42:50.974 +07:00 [INF] Camera 2: enable=True, type=PanasonicPro, source=14.248.94.114:82
+2026-12-08 15:42:50.974 +07:00 [INF] Camera 3: enable=True, type=PanasonicPro, source=14.248.83.91:82
+2026-12-08 15:42:50.974 +07:00 [INF] Camera 4: enable=True, type=PanasonicPro, source=14.248.80.95:81
+2026-12-08 15:42:50.974 +07:00 [INF] Camera 5: enable=False, type=VideoFile, source=D:\Khoqk\Videos\khói cháy 4.avi
+2026-12-08 15:42:50.974 +07:00 [INF] Camera 6: enable=False, type=PanasonicPro, source=14.232.208.82:83
+2026-12-08 15:42:50.974 +07:00 [INF] Camera 7: enable=False, type=PanasonicPro, source=14.248.80.176:82
+2026-12-08 15:42:50.974 +07:00 [INF] Camera 8: enable=False, type=PanasonicPro, source=14.232.208.38:84
+2026-12-08 15:42:50.975 +07:00 [INF] Camera 9: enable=True, type=VideoFile, source=D:\Khoqk\Videos\khói cháy 6.avi
+2026-12-08 15:42:50.975 +07:00 [INF] Camera 10: enable=True, type=VideoFile, source=D:\Khoqk\Videos\khói cháy 7.avi
+2026-12-08 15:42:51.269 +07:00 [INF] Dựng lưới video 5 hàng x 2 cột
+2026-12-08 15:42:51.352 +07:00 [INF] Start Lane Analyze - Camera
+2026-12-08 15:42:51.360 +07:00 [INF] Start Lane Analyze - Camera
+2026-12-08 15:42:51.365 +07:00 [INF] Start Lane Analyze - Camera
+2026-12-08 15:42:51.372 +07:00 [INF] Start Lane Analyze - Camera
+2026-12-08 15:42:51.385 +07:00 [INF] Camera 14.160.24.111:82 dùng RTSP qua HTTP
+2026-12-08 15:42:51.385 +07:00 [INF] Camera 14.248.83.91:82 dùng RTSP qua HTTP
+2026-12-08 15:42:51.385 +07:00 [INF] Camera 14.248.94.114:82 dùng RTSP qua HTTP
+2026-12-08 15:42:51.397 +07:00 [INF] Camera 14.248.80.95:81 dùng RTSP qua HTTP
+2026-12-08 15:42:54.879 +07:00 [INF] Login: Quản trị viên
+2026-12-08 15:42:54.924 +07:00 [WRN] Giao diện bị đứng 774 ms; tác vụ hiển thị gần nhất: ; hàng đợi: 0; GC0/1/2: 12/3/2; RAM quản lý: 9 MB
+2026-12-08 15:43:21.234 +07:00 [ERR] Error while start service [elasticsearch-service-x64]System.InvalidOperationException: Cannot start service elasticsearch-service-x64 on computer '.'. ---> System.ComponentModel.Win32Exception: The service cannot be started, either because it is disabled or because it has no enabled devices associated with it
+   --- End of inner exception stack trace ---
+   at System.ServiceProcess.ServiceController.Start(String[] args)
+   at STM_AnNinh.Core.Configuration.<>c__DisplayClass222_0.<StartServiceAsyn>b__0() in D:\BienBac\Sources\kho_qk\STMAnNinh\STM_AnNinh_Chay_KM_Avigilon\FaceRecognition\Core\Configuration\Configuration.ElasticSearch.cs:line 76
+2026-12-08 15:43:40.156 +07:00 [WRN] Giao diện bị đứng 176 ms; tác vụ hiển thị gần nhất: ; hàng đợi: 0; GC0/1/2: 168/25/24; RAM quản lý: 8 MB
+2026-12-08 15:43:51.239 +07:00 [ERR] Error while start service [elasticsearch-service-x64]System.InvalidOperationException: Cannot start service elasticsearch-service-x64 on computer '.'. ---> System.ComponentModel.Win32Exception: The service cannot be started, either because it is disabled or because it has no enabled devices associated with it
+   --- End of inner exception stack trace ---
+   at System.ServiceProcess.ServiceController.Start(String[] args)
+   at STM_AnNinh.Core.Configuration.<>c__DisplayClass222_0.<StartServiceAsyn>b__0() in D:\BienBac\Sources\kho_qk\STMAnNinh\STM_AnNinh_Chay_KM_Avigilon\FaceRecognition\Core\Configuration\Configuration.ElasticSearch.cs:line 76
+2026-12-08 15:43:52.145 +07:00 [INF] Stop Lane Analyze - Camera
+2026-12-08 15:43:52.146 +07:00 [INF] Stop Lane Analyze - Camera
+2026-12-08 15:43:52.146 +07:00 [INF] Stop Lane Analyze - Camera
+2026-12-08 15:43:52.147 +07:00 [INF] Stop Lane Analyze - Camera
+2026-12-08 15:43:52.147 +07:00 [INF] Stop Lane Analyze - Camera
+2026-12-08 15:43:52.147 +07:00 [INF] Stop Lane Analyze - Camera
+2026-12-08 15:43:52.156 +07:00 [INF] RTSP qua HTTP 14.160.24.111:82: đóng 1 phiên để ngắt camera
+2026-12-08 15:43:52.156 +07:00 [INF] Gửi tín hiệu dừng camera 1: 8 ms
+2026-12-08 15:43:52.163 +07:00 [INF] RTSP qua HTTP 14.248.94.114:82: đóng 1 phiên để ngắt camera
+2026-12-08 15:43:52.163 +07:00 [INF] Gửi tín hiệu dừng camera 2: 5 ms
+2026-12-08 15:43:52.163 +07:00 [INF] RTSP 14.248.94.114:82 ngừng nhận từ camera: Unable to read data from the transport connection: A blocking operation was interrupted by a call to WSACancelBlockingCall.
+2026-12-08 15:43:52.163 +07:00 [INF] RTSP qua HTTP 14.160.24.111:82 đóng kết nối: Unable to read data from the transport connection: A blocking operation was interrupted by a call to WSACancelBlockingCall.
+2026-12-08 15:43:52.163 +07:00 [INF] RTSP 14.160.24.111:82 ngừng nhận từ camera: Unable to read data from the transport connection: A blocking operation was interrupted by a call to WSACancelBlockingCall.
+2026-12-08 15:43:52.177 +07:00 [ERR] CAM: 5-Camera error: av_read_frame error: End of file
+2026-12-08 15:43:52.200 +07:00 [INF] RTSP qua HTTP 14.248.94.114:82 đóng kết nối: Unable to read data from the transport connection: A blocking operation was interrupted by a call to WSACancelBlockingCall.
+2026-12-08 15:43:52.202 +07:00 [ERR] CAM: 5-Camera error: connection lost (End of file), retry in 2 s
+2026-12-08 15:43:52.200 +07:00 [INF] RTSP qua HTTP 14.248.83.91:82: đóng 1 phiên để ngắt camera
+2026-12-08 15:43:52.206 +07:00 [INF] Gửi tín hiệu dừng camera 3: 43 ms
+2026-12-08 15:43:52.210 +07:00 [ERR] CAM: 6-Camera error: av_read_frame error: End of file
+2026-12-08 15:43:52.215 +07:00 [INF] RTSP qua HTTP 14.248.80.95:81: đóng 1 phiên để ngắt camera
+2026-12-08 15:43:52.215 +07:00 [INF] Gửi tín hiệu dừng camera 4: 8 ms
+2026-12-08 15:43:52.215 +07:00 [INF] Gửi tín hiệu dừng camera 9: 0 ms
+2026-12-08 15:43:52.215 +07:00 [INF] Gửi tín hiệu dừng camera 10: 0 ms
+2026-12-08 15:43:52.223 +07:00 [INF] RTSP qua HTTP 14.248.80.95:81 đóng kết nối: Unable to read data from the transport connection: A blocking operation was interrupted by a call to WSACancelBlockingCall.
+2026-12-08 15:43:52.225 +07:00 [INF] RTSP qua HTTP 14.248.83.91:82 đóng kết nối: Unable to read data from the transport connection: A blocking operation was interrupted by a call to WSACancelBlockingCall.
+2026-12-08 15:43:52.232 +07:00 [INF] RTSP 14.248.80.95:81 ngừng nhận từ camera: Unable to read data from the transport connection: A blocking operation was interrupted by a call to WSACancelBlockingCall.
+2026-12-08 15:43:52.246 +07:00 [INF] Ngắt camera 1: 31 ms
+2026-12-08 15:43:52.248 +07:00 [INF] Ngắt camera 2: 2 ms
+2026-12-08 15:43:52.249 +07:00 [INF] Ngắt camera 3: 1 ms
+2026-12-08 15:43:52.251 +07:00 [INF] Ngắt camera 4: 1 ms
+2026-12-08 15:43:52.251 +07:00 [INF] Ngắt camera 9: 0 ms
+2026-12-08 15:43:52.251 +07:00 [INF] Ngắt camera 10: 0 ms
+2026-12-08 15:43:52.483 +07:00 [INF] Đã xóa Camera 08 khỏi cấu hình
+2026-12-08 15:43:52.647 +07:00 [WRN] Giao diện bị đứng 465 ms; tác vụ hiển thị gần nhất: ; hàng đợi: 0; GC0/1/2: 232/31/30; RAM quản lý: 9 MB
+2026-12-08 15:43:53.929 +07:00 [INF] Start Lane Analyze - Camera
+2026-12-08 15:43:53.937 +07:00 [INF] Start Lane Analyze - Camera
+2026-12-08 15:43:53.945 +07:00 [INF] Start Lane Analyze - Camera
+2026-12-08 15:43:53.956 +07:00 [INF] Start Lane Analyze - Camera
+2026-12-08 15:44:21.215 +07:00 [ERR] Error while start service [elasticsearch-service-x64]System.InvalidOperationException: Cannot start service elasticsearch-service-x64 on computer '.'. ---> System.ComponentModel.Win32Exception: The service cannot be started, either because it is disabled or because it has no enabled devices associated with it
+   --- End of inner exception stack trace ---
+   at System.ServiceProcess.ServiceController.Start(String[] args)
+   at STM_AnNinh.Core.Configuration.<>c__DisplayClass222_0.<StartServiceAsyn>b__0() in D:\BienBac\Sources\kho_qk\STMAnNinh\STM_AnNinh_Chay_KM_Avigilon\FaceRecognition\Core\Configuration\Configuration.ElasticSearch.cs:line 76
+2026-12-08 15:44:51.190 +07:00 [ERR] Error while start service [elasticsearch-service-x64]System.InvalidOperationException: Cannot start service elasticsearch-service-x64 on computer '.'. ---> System.ComponentModel.Win32Exception: The service cannot be started, either because it is disabled or because it has no enabled devices associated with it
+   --- End of inner exception stack trace ---
+   at System.ServiceProcess.ServiceController.Start(String[] args)
+   at STM_AnNinh.Core.Configuration.<>c__DisplayClass222_0.<StartServiceAsyn>b__0() in D:\BienBac\Sources\kho_qk\STMAnNinh\STM_AnNinh_Chay_KM_Avigilon\FaceRecognition\Core\Configuration\Configuration.ElasticSearch.cs:line 76
+2026-12-08 15:45:21.174 +07:00 [ERR] Error while start service [elasticsearch-service-x64]System.InvalidOperationException: Cannot start service elasticsearch-service-x64 on computer '.'. ---> System.ComponentModel.Win32Exception: The service cannot be started, either because it is disabled or because it has no enabled devices associated with it
+   --- End of inner exception stack trace ---
+   at System.ServiceProcess.ServiceController.Start(String[] args)
+   at STM_AnNinh.Core.Configuration.<>c__DisplayClass222_0.<StartServiceAsyn>b__0() in D:\BienBac\Sources\kho_qk\STMAnNinh\STM_AnNinh_Chay_KM_Avigilon\FaceRecognition\Core\Configuration\Configuration.ElasticSearch.cs:line 76
+2026-12-08 15:45:51.172 +07:00 [ERR] Error while start service [elasticsearch-service-x64]System.InvalidOperationException: Cannot start service elasticsearch-service-x64 on computer '.'. ---> System.ComponentModel.Win32Exception: The service cannot be started, either because it is disabled or because it has no enabled devices associated with it
+   --- End of inner exception stack trace ---
+   at System.ServiceProcess.ServiceController.Start(String[] args)
+   at STM_AnNinh.Core.Configuration.<>c__DisplayClass222_0.<StartServiceAsyn>b__0() in D:\BienBac\Sources\kho_qk\STMAnNinh\STM_AnNinh_Chay_KM_Avigilon\FaceRecognition\Core\Configuration\Configuration.ElasticSearch.cs:line 76
+2026-12-08 15:46:21.171 +07:00 [ERR] Error while start service [elasticsearch-service-x64]System.InvalidOperationException: Cannot start service elasticsearch-service-x64 on computer '.'. ---> System.ComponentModel.Win32Exception: The service cannot be started, either because it is disabled or because it has no enabled devices associated with it
+   --- End of inner exception stack trace ---
+   at System.ServiceProcess.ServiceController.Start(String[] args)
+   at STM_AnNinh.Core.Configuration.<>c__DisplayClass222_0.<StartServiceAsyn>b__0() in D:\BienBac\Sources\kho_qk\STMAnNinh\STM_AnNinh_Chay_KM_Avigilon\FaceRecognition\Core\Configuration\Configuration.ElasticSearch.cs:line 76
+2026-12-08 15:46:36.264 +07:00 [WRN] Giao diện bị đứng 159 ms; tác vụ hiển thị gần nhất: ; hàng đợi: 0; GC0/1/2: 393/111/109; RAM quản lý: 11 MB
+2026-12-08 15:46:51.212 +07:00 [ERR] Error while start service [elasticsearch-service-x64]System.InvalidOperationException: Cannot start service elasticsearch-service-x64 on computer '.'. ---> System.ComponentModel.Win32Exception: The service cannot be started, either because it is disabled or because it has no enabled devices associated with it
+   --- End of inner exception stack trace ---
+   at System.ServiceProcess.ServiceController.Start(String[] args)
+   at STM_AnNinh.Core.Configuration.<>c__DisplayClass222_0.<StartServiceAsyn>b__0() in D:\BienBac\Sources\kho_qk\STMAnNinh\STM_AnNinh_Chay_KM_Avigilon\FaceRecognition\Core\Configuration\Configuration.ElasticSearch.cs:line 76
+2026-12-08 15:47:21.187 +07:00 [ERR] Error while start service [elasticsearch-service-x64]System.InvalidOperationException: Cannot start service elasticsearch-service-x64 on computer '.'. ---> System.ComponentModel.Win32Exception: The service cannot be started, either because it is disabled or because it has no enabled devices associated with it
+   --- End of inner exception stack trace ---
+   at System.ServiceProcess.ServiceController.Start(String[] args)
+   at STM_AnNinh.Core.Configuration.<>c__DisplayClass222_0.<StartServiceAsyn>b__0() in D:\BienBac\Sources\kho_qk\STMAnNinh\STM_AnNinh_Chay_KM_Avigilon\FaceRecognition\Core\Configuration\Configuration.ElasticSearch.cs:line 76
+2026-12-08 15:47:51.347 +07:00 [ERR] Error while start service [elasticsearch-service-x64]System.InvalidOperationException: Cannot start service elasticsearch-service-x64 on computer '.'. ---> System.ComponentModel.Win32Exception: The service cannot be started, either because it is disabled or because it has no enabled devices associated with it
+   --- End of inner exception stack trace ---
+   at System.ServiceProcess.ServiceController.Start(String[] args)
+   at STM_AnNinh.Core.Configuration.<>c__DisplayClass222_0.<StartServiceAsyn>b__0() in D:\BienBac\Sources\kho_qk\STMAnNinh\STM_AnNinh_Chay_KM_Avigilon\FaceRecognition\Core\Configuration\Configuration.ElasticSearch.cs:line 76
+2026-12-08 15:48:21.188 +07:00 [ERR] Error while start service [elasticsearch-service-x64]System.InvalidOperationException: Cannot start service elasticsearch-service-x64 on computer '.'. ---> System.ComponentModel.Win32Exception: The service cannot be started, either because it is disabled or because it has no enabled devices associated with it
+   --- End of inner exception stack trace ---
+   at System.ServiceProcess.ServiceController.Start(String[] args)
+   at STM_AnNinh.Core.Configuration.<>c__DisplayClass222_0.<StartServiceAsyn>b__0() in D:\BienBac\Sources\kho_qk\STMAnNinh\STM_AnNinh_Chay_KM_Avigilon\FaceRecognition\Core\Configuration\Configuration.ElasticSearch.cs:line 76
+2026-12-08 15:48:51.170 +07:00 [ERR] Error while start service [elasticsearch-service-x64]System.InvalidOperationException: Cannot start service elasticsearch-service-x64 on computer '.'. ---> System.ComponentModel.Win32Exception: The service cannot be started, either because it is disabled or because it has no enabled devices associated with it
+   --- End of inner exception stack trace ---
+   at System.ServiceProcess.ServiceController.Start(String[] args)
+   at STM_AnNinh.Core.Configuration.<>c__DisplayClass222_0.<StartServiceAsyn>b__0() in D:\BienBac\Sources\kho_qk\STMAnNinh\STM_AnNinh_Chay_KM_Avigilon\FaceRecognition\Core\Configuration\Configuration.ElasticSearch.cs:line 76
+2026-12-08 15:49:21.178 +07:00 [ERR] Error while start service [elasticsearch-service-x64]System.InvalidOperationException: Cannot start service elasticsearch-service-x64 on computer '.'. ---> System.ComponentModel.Win32Exception: The service cannot be started, either because it is disabled or because it has no enabled devices associated with it
+   --- End of inner exception stack trace ---
+   at System.ServiceProcess.ServiceController.Start(String[] args)
+   at STM_AnNinh.Core.Configuration.<>c__DisplayClass222_0.<StartServiceAsyn>b__0() in D:\BienBac\Sources\kho_qk\STMAnNinh\STM_AnNinh_Chay_KM_Avigilon\FaceRecognition\Core\Configuration\Configuration.ElasticSearch.cs:line 76
+2026-12-08 15:49:47.793 +07:00 [INF] ########################################################################################
+2026-12-08 15:49:47.813 +07:00 [INF] Start Application
+2026-12-08 15:49:47.936 +07:00 [INF] Camera 1: enable=True, type=PanasonicPro, source=14.160.24.111:82
+2026-12-08 15:49:47.936 +07:00 [INF] Camera 2: enable=True, type=PanasonicPro, source=14.248.94.114:82
+2026-12-08 15:49:47.936 +07:00 [INF] Camera 3: enable=True, type=PanasonicPro, source=14.248.83.91:82
+2026-12-08 15:49:47.936 +07:00 [INF] Camera 4: enable=True, type=PanasonicPro, source=14.248.80.95:81
+2026-12-08 15:49:47.936 +07:00 [INF] Camera 5: enable=False, type=VideoFile, source=D:\Khoqk\Videos\khói cháy 4.avi
+2026-12-08 15:49:47.936 +07:00 [INF] Camera 6: enable=False, type=PanasonicPro, source=14.232.208.82:83
+2026-12-08 15:49:47.936 +07:00 [INF] Camera 7: enable=False, type=PanasonicPro, source=14.248.80.176:82
+2026-12-08 15:49:47.936 +07:00 [INF] Camera 8: enable=True, type=VideoFile, source=D:\Khoqk\Videos\khói cháy 6.avi
+2026-12-08 15:49:47.936 +07:00 [INF] Camera 9: enable=True, type=VideoFile, source=D:\Khoqk\Videos\khói cháy 7.avi
+2026-12-08 15:49:48.499 +07:00 [INF] Dựng lưới video 5 hàng x 2 cột
+2026-12-08 15:49:48.575 +07:00 [INF] Start Lane Analyze - Camera
+2026-12-08 15:49:48.581 +07:00 [INF] Start Lane Analyze - Camera
+2026-12-08 15:49:48.587 +07:00 [INF] Start Lane Analyze - Camera
+2026-12-08 15:49:48.592 +07:00 [INF] Start Lane Analyze - Camera
+2026-12-08 15:49:48.618 +07:00 [INF] Camera 14.248.83.91:82 dùng RTSP qua HTTP
+2026-12-08 15:49:48.621 +07:00 [INF] Camera 14.160.24.111:82 dùng RTSP qua HTTP
+2026-12-08 15:49:48.622 +07:00 [INF] Camera 14.248.94.114:82 dùng RTSP qua HTTP
+2026-12-08 15:49:48.642 +07:00 [INF] Camera 14.248.80.95:81 dùng RTSP qua HTTP
+2026-12-08 15:49:53.441 +07:00 [INF] Login: Quản trị viên
+2026-12-08 15:49:53.482 +07:00 [WRN] Giao diện bị đứng 757 ms; tác vụ hiển thị gần nhất: ; hàng đợi: 0; GC0/1/2: 13/3/2; RAM quản lý: 11 MB
+2026-12-08 15:50:18.322 +07:00 [ERR] Error while start service [elasticsearch-service-x64]System.InvalidOperationException: Cannot start service elasticsearch-service-x64 on computer '.'. ---> System.ComponentModel.Win32Exception: The service cannot be started, either because it is disabled or because it has no enabled devices associated with it
+   --- End of inner exception stack trace ---
+   at System.ServiceProcess.ServiceController.Start(String[] args)
+   at STM_AnNinh.Core.Configuration.<>c__DisplayClass222_0.<StartServiceAsyn>b__0() in D:\BienBac\Sources\kho_qk\STMAnNinh\STM_AnNinh_Chay_KM_Avigilon\FaceRecognition\Core\Configuration\Configuration.ElasticSearch.cs:line 76
+2026-12-08 15:50:22.053 +07:00 [INF] Mở thiết lập Camera 1
+2026-12-08 15:50:24.653 +07:00 [INF] Stop Lane Analyze - Camera
+2026-12-08 15:50:24.654 +07:00 [INF] Stop Lane Analyze - Camera
+2026-12-08 15:50:24.654 +07:00 [INF] Stop Lane Analyze - Camera
+2026-12-08 15:50:24.655 +07:00 [INF] Stop Lane Analyze - Camera
+2026-12-08 15:50:24.655 +07:00 [INF] Stop Lane Analyze - Camera
+2026-12-08 15:50:24.655 +07:00 [INF] Stop Lane Analyze - Camera
+2026-12-08 15:50:24.658 +07:00 [INF] RTSP qua HTTP 14.160.24.111:82: đóng 1 phiên để ngắt camera
+2026-12-08 15:50:24.658 +07:00 [INF] Gửi tín hiệu dừng camera 1: 2 ms
+2026-12-08 15:50:24.658 +07:00 [INF] RTSP qua HTTP 14.248.94.114:82: đóng 1 phiên để ngắt camera
+2026-12-08 15:50:24.658 +07:00 [INF] Gửi tín hiệu dừng camera 2: 0 ms
+2026-12-08 15:50:24.659 +07:00 [INF] RTSP qua HTTP 14.248.83.91:82: đóng 1 phiên để ngắt camera
+2026-12-08 15:50:24.659 +07:00 [INF] Gửi tín hiệu dừng camera 3: 0 ms
+2026-12-08 15:50:24.659 +07:00 [INF] RTSP 14.160.24.111:82 ngừng nhận từ camera: Unable to read data from the transport connection: A blocking operation was interrupted by a call to WSACancelBlockingCall.
+2026-12-08 15:50:24.659 +07:00 [INF] RTSP qua HTTP 14.248.80.95:81: đóng 1 phiên để ngắt camera
+2026-12-08 15:50:24.659 +07:00 [INF] RTSP qua HTTP 14.160.24.111:82 đóng kết nối: Unable to read data from the transport connection: A blocking operation was interrupted by a call to WSACancelBlockingCall.
+2026-12-08 15:50:24.659 +07:00 [INF] Gửi tín hiệu dừng camera 4: 0 ms
+2026-12-08 15:50:24.659 +07:00 [INF] Gửi tín hiệu dừng camera 8: 0 ms
+2026-12-08 15:50:24.659 +07:00 [INF] Gửi tín hiệu dừng camera 9: 0 ms
+2026-12-08 15:50:24.721 +07:00 [INF] RTSP 14.248.83.91:82 ngừng nhận từ camera: Unable to read data from the transport connection: A blocking operation was interrupted by a call to WSACancelBlockingCall.
+2026-12-08 15:50:24.724 +07:00 [INF] RTSP qua HTTP 14.248.80.95:81 đóng kết nối: Unable to read data from the transport connection: A blocking operation was interrupted by a call to WSACancelBlockingCall.
+2026-12-08 15:50:24.726 +07:00 [INF] RTSP 14.248.94.114:82 ngừng nhận từ camera: Unable to read data from the transport connection: A blocking operation was interrupted by a call to WSACancelBlockingCall.
+2026-12-08 15:50:24.728 +07:00 [INF] RTSP qua HTTP 14.248.83.91:82 đóng kết nối: Unable to read data from the transport connection: A blocking operation was interrupted by a call to WSACancelBlockingCall.
+2026-12-08 15:50:24.739 +07:00 [INF] RTSP qua HTTP 14.248.94.114:82 đóng kết nối: Unable to read data from the transport connection: A blocking operation was interrupted by a call to WSACancelBlockingCall.
+2026-12-08 15:50:24.742 +07:00 [INF] Ngắt camera 1: 82 ms
+2026-12-08 15:50:24.743 +07:00 [INF] RTSP 14.248.80.95:81 ngừng nhận từ camera: Unable to read data from the transport connection: A blocking operation was interrupted by a call to WSACancelBlockingCall.
+2026-12-08 15:50:24.745 +07:00 [INF] Ngắt camera 2: 3 ms
+2026-12-08 15:50:24.748 +07:00 [INF] Ngắt camera 3: 2 ms
+2026-12-08 15:50:24.749 +07:00 [INF] Ngắt camera 4: 2 ms
+2026-12-08 15:50:24.749 +07:00 [INF] Ngắt camera 8: 0 ms
+2026-12-08 15:50:24.749 +07:00 [INF] Ngắt camera 9: 0 ms
+2026-12-08 15:50:24.965 +07:00 [WRN] Giao diện bị đứng 279 ms; tác vụ hiển thị gần nhất: ; hàng đợi: 0; GC0/1/2: 112/19/18; RAM quản lý: 8 MB
+2026-12-08 15:50:31.482 +07:00 [INF] RTSP qua HTTP 14.160.24.111:82: đóng 1 phiên để ngắt camera
+2026-12-08 15:50:31.482 +07:00 [INF] RTSP qua HTTP 14.160.24.111:82 đóng kết nối: Unable to read data from the transport connection: A blocking operation was interrupted by a call to WSACancelBlockingCall.
+2026-12-08 15:50:31.482 +07:00 [INF] RTSP 14.160.24.111:82 ngừng nhận từ camera: Unable to read data from the transport connection: A blocking operation was interrupted by a call to WSACancelBlockingCall.
+2026-12-08 15:50:44.756 +07:00 [INF] Start Lane Analyze - Camera
+2026-12-08 15:50:44.764 +07:00 [INF] Start Lane Analyze - Camera
+2026-12-08 15:50:44.773 +07:00 [INF] Start Lane Analyze - Camera
+2026-12-08 15:50:44.785 +07:00 [INF] Start Lane Analyze - Camera
+2026-12-08 15:54:07.638 +07:00 [INF] ########################################################################################
+2026-12-08 15:54:07.659 +07:00 [INF] Start Application
+2026-12-08 15:54:07.793 +07:00 [INF] Camera 1: enable=True, type=PanasonicPro, source=14.160.24.111:82
+2026-12-08 15:54:07.793 +07:00 [INF] Camera 2: enable=True, type=PanasonicPro, source=14.248.94.114:82
+2026-12-08 15:54:07.793 +07:00 [INF] Camera 3: enable=True, type=PanasonicPro, source=14.248.83.91:82
+2026-12-08 15:54:07.793 +07:00 [INF] Camera 4: enable=True, type=PanasonicPro, source=14.248.80.95:81
+2026-12-08 15:54:07.793 +07:00 [INF] Camera 5: enable=False, type=VideoFile, source=D:\Khoqk\Videos\khói cháy 4.avi
+2026-12-08 15:54:07.793 +07:00 [INF] Camera 6: enable=False, type=PanasonicPro, source=14.232.208.82:83
+2026-12-08 15:54:07.793 +07:00 [INF] Camera 7: enable=False, type=PanasonicPro, source=14.248.80.176:82
+2026-12-08 15:54:07.793 +07:00 [INF] Camera 8: enable=True, type=VideoFile, source=D:\Khoqk\Videos\khói cháy 6.avi
+2026-12-08 15:54:07.793 +07:00 [INF] Camera 9: enable=True, type=VideoFile, source=D:\Khoqk\Videos\khói cháy 7.avi
+2026-12-08 15:54:08.214 +07:00 [INF] Dựng lưới video 5 hàng x 2 cột
+2026-12-08 15:54:08.294 +07:00 [INF] Start Lane Analyze - Camera
+2026-12-08 15:54:08.301 +07:00 [INF] Start Lane Analyze - Camera
+2026-12-08 15:54:08.306 +07:00 [INF] Start Lane Analyze - Camera
+2026-12-08 15:54:08.312 +07:00 [INF] Start Lane Analyze - Camera
+2026-12-08 15:54:08.328 +07:00 [INF] Camera 14.248.83.91:82 dùng RTSP qua HTTP
+2026-12-08 15:54:08.328 +07:00 [INF] Camera 14.248.94.114:82 dùng RTSP qua HTTP
+2026-12-08 15:54:08.332 +07:00 [INF] Camera 14.248.80.95:81 dùng RTSP qua HTTP
+2026-12-08 15:54:08.352 +07:00 [INF] Camera 14.160.24.111:82 dùng RTSP qua HTTP
+2026-12-08 15:54:11.708 +07:00 [INF] Login: Quản trị viên
+2026-12-08 15:54:11.755 +07:00 [WRN] Giao diện bị đứng 787 ms; tác vụ hiển thị gần nhất: ; hàng đợi: 0; GC0/1/2: 11/3/2; RAM quản lý: 10 MB
+2026-12-08 15:54:15.929 +07:00 [INF] Stop Lane Analyze - Camera
+2026-12-08 15:54:15.930 +07:00 [INF] Stop Lane Analyze - Camera
+2026-12-08 15:54:15.930 +07:00 [INF] Stop Lane Analyze - Camera
+2026-12-08 15:54:15.931 +07:00 [INF] Stop Lane Analyze - Camera
+2026-12-08 15:54:15.931 +07:00 [INF] Stop Lane Analyze - Camera
+2026-12-08 15:54:15.931 +07:00 [INF] Stop Lane Analyze - Camera
+2026-12-08 15:54:15.936 +07:00 [INF] RTSP qua HTTP 14.160.24.111:82: đóng 1 phiên để ngắt camera
+2026-12-08 15:54:15.938 +07:00 [INF] RTSP 14.160.24.111:82 ngừng nhận từ camera: Stream does not support reading.
+2026-12-08 15:54:15.940 +07:00 [INF] RTSP qua HTTP 14.160.24.111:82 đóng kết nối: Unable to read data from the transport connection: A blocking operation was interrupted by a call to WSACancelBlockingCall.
+2026-12-08 15:54:15.940 +07:00 [INF] Gửi tín hiệu dừng camera 1: 8 ms
+2026-12-08 15:54:15.953 +07:00 [INF] RTSP qua HTTP 14.248.94.114:82: đóng 1 phiên để ngắt camera
+2026-12-08 15:54:15.954 +07:00 [INF] Gửi tín hiệu dừng camera 2: 13 ms
+2026-12-08 15:54:15.954 +07:00 [INF] RTSP 14.248.94.114:82 ngừng nhận từ camera: Unable to read data from the transport connection: A blocking operation was interrupted by a call to WSACancelBlockingCall.
+2026-12-08 15:54:15.954 +07:00 [INF] RTSP qua HTTP 14.248.83.91:82: đóng 1 phiên để ngắt camera
+2026-12-08 15:54:15.956 +07:00 [INF] Gửi tín hiệu dừng camera 3: 2 ms
+2026-12-08 15:54:15.956 +07:00 [INF] RTSP qua HTTP 14.248.80.95:81: đóng 1 phiên để ngắt camera
+2026-12-08 15:54:15.956 +07:00 [INF] Gửi tín hiệu dừng camera 4: 0 ms
+2026-12-08 15:54:15.956 +07:00 [INF] Gửi tín hiệu dừng camera 8: 0 ms
+2026-12-08 15:54:15.956 +07:00 [INF] Gửi tín hiệu dừng camera 9: 0 ms
+2026-12-08 15:54:15.956 +07:00 [INF] RTSP 14.248.80.95:81 ngừng nhận từ camera: Unable to read data from the transport connection: A blocking operation was interrupted by a call to WSACancelBlockingCall.
+2026-12-08 15:54:15.956 +07:00 [INF] RTSP qua HTTP 14.248.80.95:81 đóng kết nối: Unable to read data from the transport connection: A blocking operation was interrupted by a call to WSACancelBlockingCall.
+2026-12-08 15:54:15.960 +07:00 [ERR] CAM: 4-Camera error: av_read_frame error: End of file
+2026-12-08 15:54:15.996 +07:00 [INF] RTSP qua HTTP 14.248.94.114:82 đóng kết nối: Unable to read data from the transport connection: A blocking operation was interrupted by a call to WSACancelBlockingCall.
+2026-12-08 15:54:15.996 +07:00 [INF] RTSP 14.248.83.91:82 ngừng nhận từ camera: Unable to read data from the transport connection: A blocking operation was interrupted by a call to WSACancelBlockingCall.
+2026-12-08 15:54:16.009 +07:00 [INF] Ngắt camera 1: 52 ms
+2026-12-08 15:54:16.012 +07:00 [INF] Ngắt camera 2: 2 ms
+2026-12-08 15:54:16.013 +07:00 [INF] RTSP qua HTTP 14.248.83.91:82: đóng 1 phiên để ngắt camera
+2026-12-08 15:54:16.014 +07:00 [INF] Ngắt camera 3: 1 ms
+2026-12-08 15:54:16.016 +07:00 [INF] Ngắt camera 4: 1 ms
+2026-12-08 15:54:16.016 +07:00 [INF] Ngắt camera 8: 0 ms
+2026-12-08 15:54:16.016 +07:00 [INF] Ngắt camera 9: 0 ms
+2026-12-08 15:54:16.018 +07:00 [INF] RTSP qua HTTP 14.248.83.91:82 đóng kết nối: Unable to read data from the transport connection: A blocking operation was interrupted by a call to WSACancelBlockingCall.
+2026-12-08 15:54:20.706 +07:00 [INF] RTSP qua HTTP 14.160.24.111:82: đóng 1 phiên để ngắt camera
+2026-12-08 15:54:20.706 +07:00 [INF] RTSP qua HTTP 14.160.24.111:82 đóng kết nối: Unable to read data from the transport connection: A blocking operation was interrupted by a call to WSACancelBlockingCall.
+2026-12-08 15:54:20.706 +07:00 [INF] RTSP 14.160.24.111:82 ngừng nhận từ camera: Unable to read data from the transport connection: A blocking operation was interrupted by a call to WSACancelBlockingCall.
+2026-12-08 15:54:27.738 +07:00 [INF] RTSP qua HTTP 14.160.24.111:82: đóng 1 phiên để ngắt camera
+2026-12-08 15:54:27.739 +07:00 [INF] RTSP qua HTTP 14.160.24.111:82 đóng kết nối: Unable to read data from the transport connection: A blocking operation was interrupted by a call to WSACancelBlockingCall.
+2026-12-08 15:54:27.739 +07:00 [INF] RTSP 14.160.24.111:82 ngừng nhận từ camera: Unable to read data from the transport connection: A blocking operation was interrupted by a call to WSACancelBlockingCall.
+2026-12-08 15:54:29.963 +07:00 [INF] Mở thiết lập Camera 1
+2026-12-08 15:54:33.700 +07:00 [INF] Start Lane Analyze - Camera
+2026-12-08 15:54:33.711 +07:00 [INF] Start Lane Analyze - Camera
+2026-12-08 15:54:33.721 +07:00 [INF] Start Lane Analyze - Camera
+2026-12-08 15:54:33.729 +07:00 [INF] Start Lane Analyze - Camera
+2026-12-08 15:56:52.521 +07:00 [INF] ########################################################################################
+2026-12-08 15:56:52.540 +07:00 [INF] Start Application
+2026-12-08 15:56:52.659 +07:00 [INF] Camera 1: enable=True, type=PanasonicPro, source=14.160.24.111:82
+2026-12-08 15:56:52.659 +07:00 [INF] Camera 2: enable=True, type=PanasonicPro, source=14.248.94.114:82
+2026-12-08 15:56:52.659 +07:00 [INF] Camera 3: enable=True, type=PanasonicPro, source=14.248.83.91:82
+2026-12-08 15:56:52.659 +07:00 [INF] Camera 4: enable=True, type=PanasonicPro, source=14.248.80.95:81
+2026-12-08 15:56:52.659 +07:00 [INF] Camera 5: enable=False, type=VideoFile, source=D:\Khoqk\Videos\khói cháy 4.avi
+2026-12-08 15:56:52.659 +07:00 [INF] Camera 6: enable=False, type=PanasonicPro, source=14.232.208.82:83
+2026-12-08 15:56:52.659 +07:00 [INF] Camera 7: enable=False, type=PanasonicPro, source=14.248.80.176:82
+2026-12-08 15:56:52.659 +07:00 [INF] Camera 8: enable=True, type=VideoFile, source=D:\Khoqk\Videos\khói cháy 6.avi
+2026-12-08 15:56:52.659 +07:00 [INF] Camera 9: enable=True, type=VideoFile, source=D:\Khoqk\Videos\khói cháy 7.avi
+2026-12-08 15:56:53.099 +07:00 [INF] Dựng lưới video 5 hàng x 2 cột
+2026-12-08 15:56:53.180 +07:00 [INF] Start Lane Analyze - Camera
+2026-12-08 15:56:53.187 +07:00 [INF] Start Lane Analyze - Camera
+2026-12-08 15:56:53.191 +07:00 [INF] Start Lane Analyze - Camera
+2026-12-08 15:56:53.197 +07:00 [INF] Start Lane Analyze - Camera
+2026-12-08 15:56:53.217 +07:00 [INF] Camera 14.248.83.91:82 dùng RTSP qua HTTP
+2026-12-08 15:56:53.219 +07:00 [INF] Camera 14.248.94.114:82 dùng RTSP qua HTTP
+2026-12-08 15:56:53.230 +07:00 [INF] Camera 14.248.80.95:81 dùng RTSP qua HTTP
+2026-12-08 15:56:53.246 +07:00 [INF] Camera 14.160.24.111:82 dùng RTSP qua HTTP
+2026-12-08 15:56:56.932 +07:00 [INF] Login: Quản trị viên
+2026-12-08 15:56:56.980 +07:00 [WRN] Giao diện bị đứng 816 ms; tác vụ hiển thị gần nhất: ; hàng đợi: 0; GC0/1/2: 11/3/2; RAM quản lý: 12 MB
+2026-12-08 15:57:11.720 +07:00 [INF] Stop Lane Analyze - Camera
+2026-12-08 15:57:11.720 +07:00 [INF] Stop Lane Analyze - Camera
+2026-12-08 15:57:11.721 +07:00 [INF] Stop Lane Analyze - Camera
+2026-12-08 15:57:11.721 +07:00 [INF] Stop Lane Analyze - Camera
+2026-12-08 15:57:11.721 +07:00 [INF] Stop Lane Analyze - Camera
+2026-12-08 15:57:11.721 +07:00 [INF] Stop Lane Analyze - Camera
+2026-12-08 15:57:11.724 +07:00 [INF] RTSP qua HTTP 14.160.24.111:82: đóng 1 phiên để ngắt camera
+2026-12-08 15:57:11.725 +07:00 [INF] Gửi tín hiệu dừng camera 1: 2 ms
+2026-12-08 15:57:11.725 +07:00 [INF] RTSP qua HTTP 14.248.94.114:82: đóng 1 phiên để ngắt camera
+2026-12-08 15:57:11.725 +07:00 [INF] Gửi tín hiệu dừng camera 2: 0 ms
+2026-12-08 15:57:11.726 +07:00 [INF] RTSP qua HTTP 14.160.24.111:82 đóng kết nối: Unable to read data from the transport connection: A blocking operation was interrupted by a call to WSACancelBlockingCall.
+2026-12-08 15:57:11.726 +07:00 [INF] RTSP qua HTTP 14.248.94.114:82 đóng kết nối: Unable to read data from the transport connection: A blocking operation was interrupted by a call to WSACancelBlockingCall.
+2026-12-08 15:57:11.726 +07:00 [INF] RTSP 14.248.94.114:82 ngừng nhận từ camera: Unable to read data from the transport connection: A blocking operation was interrupted by a call to WSACancelBlockingCall.
+2026-12-08 15:57:11.726 +07:00 [INF] RTSP 14.160.24.111:82 ngừng nhận từ camera: Unable to read data from the transport connection: A blocking operation was interrupted by a call to WSACancelBlockingCall.
+2026-12-08 15:57:11.726 +07:00 [INF] RTSP qua HTTP 14.248.83.91:82 đóng kết nối: Unable to read data from the transport connection: A blocking operation was interrupted by a call to WSACancelBlockingCall.
+2026-12-08 15:57:11.726 +07:00 [INF] RTSP qua HTTP 14.248.83.91:82: đóng 1 phiên để ngắt camera
+2026-12-08 15:57:11.752 +07:00 [INF] Gửi tín hiệu dừng camera 3: 26 ms
+2026-12-08 15:57:11.756 +07:00 [INF] RTSP qua HTTP 14.248.80.95:81: đóng 1 phiên để ngắt camera
+2026-12-08 15:57:11.756 +07:00 [INF] Gửi tín hiệu dừng camera 4: 4 ms
+2026-12-08 15:57:11.756 +07:00 [INF] Gửi tín hiệu dừng camera 8: 0 ms
+2026-12-08 15:57:11.756 +07:00 [INF] Gửi tín hiệu dừng camera 9: 0 ms
+2026-12-08 15:57:11.756 +07:00 [INF] RTSP 14.248.80.95:81 ngừng nhận từ camera: Stream does not support reading.
+2026-12-08 15:57:11.781 +07:00 [INF] RTSP 14.248.83.91:82 ngừng nhận từ camera: Unable to read data from the transport connection: A blocking operation was interrupted by a call to WSACancelBlockingCall.
+2026-12-08 15:57:11.787 +07:00 [INF] RTSP qua HTTP 14.248.80.95:81 đóng kết nối: Unable to read data from the transport connection: A blocking operation was interrupted by a call to WSACancelBlockingCall.
+2026-12-08 15:57:11.789 +07:00 [INF] Ngắt camera 1: 32 ms
+2026-12-08 15:57:11.792 +07:00 [INF] Ngắt camera 2: 2 ms
+2026-12-08 15:57:11.794 +07:00 [INF] Ngắt camera 3: 1 ms
+2026-12-08 15:57:11.795 +07:00 [INF] Ngắt camera 4: 1 ms
+2026-12-08 15:57:11.795 +07:00 [INF] Ngắt camera 8: 0 ms
+2026-12-08 15:57:11.795 +07:00 [INF] Ngắt camera 9: 0 ms
+2026-12-08 15:57:12.434 +07:00 [INF] Start Lane Analyze - Camera
+2026-12-08 15:57:12.442 +07:00 [INF] Start Lane Analyze - Camera
+2026-12-08 15:57:12.450 +07:00 [INF] Start Lane Analyze - Camera
+2026-12-08 15:57:12.461 +07:00 [INF] Start Lane Analyze - Camera
+2026-12-08 15:57:12.475 +07:00 [WRN] Giao diện bị đứng 808 ms; tác vụ hiển thị gần nhất: ; hàng đợi: 0; GC0/1/2: 44/10/9; RAM quản lý: 12 MB
+2026-12-08 15:57:22.903 +07:00 [INF] Cap nhat thong tin CMS-AIS 08/12/2026 15:57:22
+2026-12-08 15:57:22.903 +07:00 [INF] Cap nhat thong tin CAM CMS-AIS 08/12/2026 15:57:22
+2026-12-08 15:57:22.914 +07:00 [ERR] Error while start service [elasticsearch-service-x64]System.InvalidOperationException: Cannot start service elasticsearch-service-x64 on computer '.'. ---> System.ComponentModel.Win32Exception: The service cannot be started, either because it is disabled or because it has no enabled devices associated with it
+   --- End of inner exception stack trace ---
+   at System.ServiceProcess.ServiceController.Start(String[] args)
+   at STM_AnNinh.Core.Configuration.<>c__DisplayClass222_0.<StartServiceAsyn>b__0() in D:\BienBac\Sources\kho_qk\STMAnNinh\STM_AnNinh_Chay_KM_Avigilon\FaceRecognition\Core\Configuration\Configuration.ElasticSearch.cs:line 76
+2026-12-08 15:57:46.341 +07:00 [INF] ########################################################################################
+2026-12-08 15:57:46.361 +07:00 [INF] Start Application
+2026-12-08 15:57:46.480 +07:00 [INF] Camera 1: enable=True, type=PanasonicPro, source=14.160.24.111:82
+2026-12-08 15:57:46.480 +07:00 [INF] Camera 2: enable=True, type=PanasonicPro, source=14.248.94.114:82
+2026-12-08 15:57:46.480 +07:00 [INF] Camera 3: enable=True, type=PanasonicPro, source=14.248.83.91:82
+2026-12-08 15:57:46.480 +07:00 [INF] Camera 4: enable=True, type=PanasonicPro, source=14.248.80.95:81
+2026-12-08 15:57:46.480 +07:00 [INF] Camera 5: enable=False, type=VideoFile, source=D:\Khoqk\Videos\khói cháy 4.avi
+2026-12-08 15:57:46.480 +07:00 [INF] Camera 6: enable=False, type=PanasonicPro, source=14.232.208.82:83
+2026-12-08 15:57:46.480 +07:00 [INF] Camera 7: enable=False, type=PanasonicPro, source=14.248.80.176:82
+2026-12-08 15:57:46.480 +07:00 [INF] Camera 8: enable=True, type=VideoFile, source=D:\Khoqk\Videos\khói cháy 6.avi
+2026-12-08 15:57:46.480 +07:00 [INF] Camera 9: enable=True, type=VideoFile, source=D:\Khoqk\Videos\khói cháy 7.avi
+2026-12-08 15:57:46.787 +07:00 [INF] Dựng lưới video 5 hàng x 2 cột
+2026-12-08 15:57:46.866 +07:00 [INF] Start Lane Analyze - Camera
+2026-12-08 15:57:46.872 +07:00 [INF] Start Lane Analyze - Camera
+2026-12-08 15:57:46.879 +07:00 [INF] Start Lane Analyze - Camera
+2026-12-08 15:57:46.884 +07:00 [INF] Start Lane Analyze - Camera
+2026-12-08 15:57:46.895 +07:00 [INF] Camera 14.248.94.114:82 dùng RTSP qua HTTP
+2026-12-08 15:57:46.902 +07:00 [INF] Camera 14.160.24.111:82 dùng RTSP qua HTTP
+2026-12-08 15:57:46.903 +07:00 [INF] Camera 14.248.83.91:82 dùng RTSP qua HTTP
+2026-12-08 15:57:46.911 +07:00 [INF] Camera 14.248.80.95:81 dùng RTSP qua HTTP
+2026-12-08 15:57:53.720 +07:00 [INF] Login: Quản trị viên
+2026-12-08 15:57:53.758 +07:00 [WRN] Giao diện bị đứng 703 ms; tác vụ hiển thị gần nhất: ; hàng đợi: 0; GC0/1/2: 22/4/3; RAM quản lý: 10 MB
+2026-12-08 15:58:04.858 +07:00 [INF] Mở thiết lập Camera 1
+2026-12-08 15:58:09.950 +07:00 [INF] Stop Lane Analyze - Camera
+2026-12-08 15:58:09.951 +07:00 [INF] Stop Lane Analyze - Camera
+2026-12-08 15:58:09.951 +07:00 [INF] Stop Lane Analyze - Camera
+2026-12-08 15:58:09.951 +07:00 [INF] Stop Lane Analyze - Camera
+2026-12-08 15:58:09.952 +07:00 [INF] Stop Lane Analyze - Camera
+2026-12-08 15:58:09.952 +07:00 [INF] Stop Lane Analyze - Camera
+2026-12-08 15:58:09.955 +07:00 [INF] RTSP qua HTTP 14.160.24.111:82: đóng 1 phiên để ngắt camera
+2026-12-08 15:58:09.955 +07:00 [INF] Gửi tín hiệu dừng camera 1: 2 ms
+2026-12-08 15:58:09.955 +07:00 [INF] RTSP qua HTTP 14.248.94.114:82: đóng 1 phiên để ngắt camera
+2026-12-08 15:58:09.956 +07:00 [INF] Gửi tín hiệu dừng camera 2: 0 ms
+2026-12-08 15:58:09.956 +07:00 [INF] RTSP qua HTTP 14.248.83.91:82: đóng 1 phiên để ngắt camera
+2026-12-08 15:58:09.956 +07:00 [INF] Gửi tín hiệu dừng camera 3: 0 ms
+2026-12-08 15:58:09.956 +07:00 [INF] RTSP 14.160.24.111:82 ngừng nhận từ camera: Unable to read data from the transport connection: A blocking operation was interrupted by a call to WSACancelBlockingCall.
+2026-12-08 15:58:09.956 +07:00 [INF] RTSP qua HTTP 14.248.94.114:82 đóng kết nối: Unable to read data from the transport connection: A blocking operation was interrupted by a call to WSACancelBlockingCall.
+2026-12-08 15:58:09.956 +07:00 [INF] RTSP 14.248.94.114:82 ngừng nhận từ camera: Unable to read data from the transport connection: A blocking operation was interrupted by a call to WSACancelBlockingCall.
+2026-12-08 15:58:09.956 +07:00 [INF] RTSP qua HTTP 14.160.24.111:82 đóng kết nối: Unable to read data from the transport connection: A blocking operation was interrupted by a call to WSACancelBlockingCall.
+2026-12-08 15:58:09.971 +07:00 [ERR] CAM: 6-Camera error: av_read_frame error: End of file
+2026-12-08 15:58:09.985 +07:00 [ERR] CAM: 6-Camera error: connection lost (End of file), retry in 2 s
+2026-12-08 15:58:10.002 +07:00 [INF] RTSP qua HTTP 14.248.80.95:81: đóng 1 phiên để ngắt camera
+2026-12-08 15:58:10.002 +07:00 [INF] Gửi tín hiệu dừng camera 4: 45 ms
+2026-12-08 15:58:10.002 +07:00 [INF] Gửi tín hiệu dừng camera 8: 0 ms
+2026-12-08 15:58:10.002 +07:00 [INF] Gửi tín hiệu dừng camera 9: 0 ms
+2026-12-08 15:58:10.002 +07:00 [INF] RTSP qua HTTP 14.248.80.95:81 đóng kết nối: Unable to read data from the transport connection: A blocking operation was interrupted by a call to WSACancelBlockingCall.
+2026-12-08 15:58:10.020 +07:00 [INF] RTSP 14.248.83.91:82 ngừng nhận từ camera: Unable to read data from the transport connection: A blocking operation was interrupted by a call to WSACancelBlockingCall.
+2026-12-08 15:58:10.028 +07:00 [INF] RTSP 14.248.80.95:81 ngừng nhận từ camera: Unable to read data from the transport connection: A blocking operation was interrupted by a call to WSACancelBlockingCall.
+2026-12-08 15:58:10.037 +07:00 [INF] Ngắt camera 1: 35 ms
+2026-12-08 15:58:10.039 +07:00 [INF] Ngắt camera 2: 2 ms
+2026-12-08 15:58:10.040 +07:00 [INF] RTSP qua HTTP 14.248.83.91:82: đóng 1 phiên để ngắt camera
+2026-12-08 15:58:10.041 +07:00 [INF] Ngắt camera 3: 1 ms
+2026-12-08 15:58:10.044 +07:00 [INF] Ngắt camera 4: 3 ms
+2026-12-08 15:58:10.044 +07:00 [INF] Ngắt camera 8: 0 ms
+2026-12-08 15:58:10.044 +07:00 [INF] Ngắt camera 9: 0 ms
+2026-12-08 15:58:10.046 +07:00 [INF] RTSP qua HTTP 14.248.83.91:82 đóng kết nối: Unable to read data from the transport connection: A blocking operation was interrupted by a call to WSACancelBlockingCall.
+2026-12-08 15:58:10.254 +07:00 [WRN] Giao diện bị đứng 352 ms; tác vụ hiển thị gần nhất: ; hàng đợi: 0; GC0/1/2: 96/12/11; RAM quản lý: 9 MB
+2026-12-08 15:58:15.891 +07:00 [INF] RTSP qua HTTP 14.160.24.111:82: đóng 1 phiên để ngắt camera
+2026-12-08 15:58:15.891 +07:00 [INF] RTSP qua HTTP 14.160.24.111:82 đóng kết nối: Unable to read data from the transport connection: A blocking operation was interrupted by a call to WSACancelBlockingCall.
+2026-12-08 15:58:15.891 +07:00 [INF] RTSP 14.160.24.111:82 ngừng nhận từ camera: Unable to read data from the transport connection: A blocking operation was interrupted by a call to WSACancelBlockingCall.
+2026-12-08 15:58:16.727 +07:00 [ERR] Error while start service [elasticsearch-service-x64]System.InvalidOperationException: Cannot start service elasticsearch-service-x64 on computer '.'. ---> System.ComponentModel.Win32Exception: The service cannot be started, either because it is disabled or because it has no enabled devices associated with it
+   --- End of inner exception stack trace ---
+   at System.ServiceProcess.ServiceController.Start(String[] args)
+   at STM_AnNinh.Core.Configuration.<>c__DisplayClass222_0.<StartServiceAsyn>b__0() in D:\BienBac\Sources\kho_qk\STMAnNinh\STM_AnNinh_Chay_KM_Avigilon\FaceRecognition\Core\Configuration\Configuration.ElasticSearch.cs:line 76
+2026-12-08 15:58:16.972 +07:00 [INF] Start Lane Analyze - Camera
+2026-12-08 15:58:16.980 +07:00 [INF] Start Lane Analyze - Camera
+2026-12-08 15:58:16.989 +07:00 [INF] Start Lane Analyze - Camera
+2026-12-08 15:58:16.998 +07:00 [INF] Start Lane Analyze - Camera
+2026-12-08 15:58:46.738 +07:00 [ERR] Error while start service [elasticsearch-service-x64]System.InvalidOperationException: Cannot start service elasticsearch-service-x64 on computer '.'. ---> System.ComponentModel.Win32Exception: The service cannot be started, either because it is disabled or because it has no enabled devices associated with it
+   --- End of inner exception stack trace ---
+   at System.ServiceProcess.ServiceController.Start(String[] args)
+   at STM_AnNinh.Core.Configuration.<>c__DisplayClass222_0.<StartServiceAsyn>b__0() in D:\BienBac\Sources\kho_qk\STMAnNinh\STM_AnNinh_Chay_KM_Avigilon\FaceRecognition\Core\Configuration\Configuration.ElasticSearch.cs:line 76
+2026-12-08 15:59:16.726 +07:00 [ERR] Error while start service [elasticsearch-service-x64]System.InvalidOperationException: Cannot start service elasticsearch-service-x64 on computer '.'. ---> System.ComponentModel.Win32Exception: The service cannot be started, either because it is disabled or because it has no enabled devices associated with it
+   --- End of inner exception stack trace ---
+   at System.ServiceProcess.ServiceController.Start(String[] args)
+   at STM_AnNinh.Core.Configuration.<>c__DisplayClass222_0.<StartServiceAsyn>b__0() in D:\BienBac\Sources\kho_qk\STMAnNinh\STM_AnNinh_Chay_KM_Avigilon\FaceRecognition\Core\Configuration\Configuration.ElasticSearch.cs:line 76
+2026-12-08 15:59:35.237 +07:00 [WRN] Giao diện bị đứng 153 ms; tác vụ hiển thị gần nhất: ; hàng đợi: 0; GC0/1/2: 344/55/49; RAM quản lý: 8 MB
+2026-12-08 15:59:46.729 +07:00 [ERR] Error while start service [elasticsearch-service-x64]System.InvalidOperationException: Cannot start service elasticsearch-service-x64 on computer '.'. ---> System.ComponentModel.Win32Exception: The service cannot be started, either because it is disabled or because it has no enabled devices associated with it
+   --- End of inner exception stack trace ---
+   at System.ServiceProcess.ServiceController.Start(String[] args)
+   at STM_AnNinh.Core.Configuration.<>c__DisplayClass222_0.<StartServiceAsyn>b__0() in D:\BienBac\Sources\kho_qk\STMAnNinh\STM_AnNinh_Chay_KM_Avigilon\FaceRecognition\Core\Configuration\Configuration.ElasticSearch.cs:line 76
+2026-12-08 16:00:16.724 +07:00 [ERR] Error while start service [elasticsearch-service-x64]System.InvalidOperationException: Cannot start service elasticsearch-service-x64 on computer '.'. ---> System.ComponentModel.Win32Exception: The service cannot be started, either because it is disabled or because it has no enabled devices associated with it
+   --- End of inner exception stack trace ---
+   at System.ServiceProcess.ServiceController.Start(String[] args)
+   at STM_AnNinh.Core.Configuration.<>c__DisplayClass222_0.<StartServiceAsyn>b__0() in D:\BienBac\Sources\kho_qk\STMAnNinh\STM_AnNinh_Chay_KM_Avigilon\FaceRecognition\Core\Configuration\Configuration.ElasticSearch.cs:line 76
+2026-12-08 16:00:38.086 +07:00 [WRN] Giao diện bị đứng 187 ms; tác vụ hiển thị gần nhất: ; hàng đợi: 0; GC0/1/2: 533/90/79; RAM quản lý: 8 MB
+2026-12-08 16:00:46.790 +07:00 [ERR] Error while start service [elasticsearch-service-x64]System.InvalidOperationException: Cannot start service elasticsearch-service-x64 on computer '.'. ---> System.ComponentModel.Win32Exception: The service cannot be started, either because it is disabled or because it has no enabled devices associated with it
+   --- End of inner exception stack trace ---
+   at System.ServiceProcess.ServiceController.Start(String[] args)
+   at STM_AnNinh.Core.Configuration.<>c__DisplayClass222_0.<StartServiceAsyn>b__0() in D:\BienBac\Sources\kho_qk\STMAnNinh\STM_AnNinh_Chay_KM_Avigilon\FaceRecognition\Core\Configuration\Configuration.ElasticSearch.cs:line 76
+2026-12-08 16:01:16.741 +07:00 [ERR] Error while start service [elasticsearch-service-x64]System.InvalidOperationException: Cannot start service elasticsearch-service-x64 on computer '.'. ---> System.ComponentModel.Win32Exception: The service cannot be started, either because it is disabled or because it has no enabled devices associated with it
+   --- End of inner exception stack trace ---
+   at System.ServiceProcess.ServiceController.Start(String[] args)
+   at STM_AnNinh.Core.Configuration.<>c__DisplayClass222_0.<StartServiceAsyn>b__0() in D:\BienBac\Sources\kho_qk\STMAnNinh\STM_AnNinh_Chay_KM_Avigilon\FaceRecognition\Core\Configuration\Configuration.ElasticSearch.cs:line 76
+2026-12-08 16:01:46.720 +07:00 [ERR] Error while start service [elasticsearch-service-x64]System.InvalidOperationException: Cannot start service elasticsearch-service-x64 on computer '.'. ---> System.ComponentModel.Win32Exception: The service cannot be started, either because it is disabled or because it has no enabled devices associated with it
+   --- End of inner exception stack trace ---
+   at System.ServiceProcess.ServiceController.Start(String[] args)
+   at STM_AnNinh.Core.Configuration.<>c__DisplayClass222_0.<StartServiceAsyn>b__0() in D:\BienBac\Sources\kho_qk\STMAnNinh\STM_AnNinh_Chay_KM_Avigilon\FaceRecognition\Core\Configuration\Configuration.ElasticSearch.cs:line 76
+2026-12-08 16:02:16.733 +07:00 [ERR] Error while start service [elasticsearch-service-x64]System.InvalidOperationException: Cannot start service elasticsearch-service-x64 on computer '.'. ---> System.ComponentModel.Win32Exception: The service cannot be started, either because it is disabled or because it has no enabled devices associated with it
+   --- End of inner exception stack trace ---
+   at System.ServiceProcess.ServiceController.Start(String[] args)
+   at STM_AnNinh.Core.Configuration.<>c__DisplayClass222_0.<StartServiceAsyn>b__0() in D:\BienBac\Sources\kho_qk\STMAnNinh\STM_AnNinh_Chay_KM_Avigilon\FaceRecognition\Core\Configuration\Configuration.ElasticSearch.cs:line 76
+2026-12-08 16:02:46.815 +07:00 [ERR] Error while start service [elasticsearch-service-x64]System.InvalidOperationException: Cannot start service elasticsearch-service-x64 on computer '.'. ---> System.ComponentModel.Win32Exception: The service cannot be started, either because it is disabled or because it has no enabled devices associated with it
+   --- End of inner exception stack trace ---
+   at System.ServiceProcess.ServiceController.Start(String[] args)
+   at STM_AnNinh.Core.Configuration.<>c__DisplayClass222_0.<StartServiceAsyn>b__0() in D:\BienBac\Sources\kho_qk\STMAnNinh\STM_AnNinh_Chay_KM_Avigilon\FaceRecognition\Core\Configuration\Configuration.ElasticSearch.cs:line 76
+2026-12-08 16:03:16.728 +07:00 [ERR] Error while start service [elasticsearch-service-x64]System.InvalidOperationException: Cannot start service elasticsearch-service-x64 on computer '.'. ---> System.ComponentModel.Win32Exception: The service cannot be started, either because it is disabled or because it has no enabled devices associated with it
+   --- End of inner exception stack trace ---
+   at System.ServiceProcess.ServiceController.Start(String[] args)
+   at STM_AnNinh.Core.Configuration.<>c__DisplayClass222_0.<StartServiceAsyn>b__0() in D:\BienBac\Sources\kho_qk\STMAnNinh\STM_AnNinh_Chay_KM_Avigilon\FaceRecognition\Core\Configuration\Configuration.ElasticSearch.cs:line 76
+2026-12-08 16:03:45.078 +07:00 [INF] ########################################################################################
+2026-12-08 16:03:45.098 +07:00 [INF] Start Application
+2026-12-08 16:03:45.221 +07:00 [INF] Camera 1: enable=True, type=PanasonicPro, source=14.160.24.111:82
+2026-12-08 16:03:45.221 +07:00 [INF] Camera 2: enable=True, type=PanasonicPro, source=14.248.94.114:82
+2026-12-08 16:03:45.221 +07:00 [INF] Camera 3: enable=True, type=PanasonicPro, source=14.248.83.91:82
+2026-12-08 16:03:45.221 +07:00 [INF] Camera 4: enable=True, type=PanasonicPro, source=14.248.80.95:81
+2026-12-08 16:03:45.221 +07:00 [INF] Camera 5: enable=False, type=VideoFile, source=D:\Khoqk\Videos\khói cháy 4.avi
+2026-12-08 16:03:45.221 +07:00 [INF] Camera 6: enable=False, type=PanasonicPro, source=14.232.208.82:83
+2026-12-08 16:03:45.221 +07:00 [INF] Camera 7: enable=False, type=PanasonicPro, source=14.248.80.176:82
+2026-12-08 16:03:45.221 +07:00 [INF] Camera 8: enable=True, type=VideoFile, source=D:\Khoqk\Videos\khói cháy 6.avi
+2026-12-08 16:03:45.221 +07:00 [INF] Camera 9: enable=True, type=VideoFile, source=D:\Khoqk\Videos\khói cháy 7.avi
+2026-12-08 16:03:45.541 +07:00 [INF] Dựng lưới video 5 hàng x 2 cột
+2026-12-08 16:03:45.631 +07:00 [INF] Start Lane Analyze - Camera
+2026-12-08 16:03:45.637 +07:00 [INF] Start Lane Analyze - Camera
+2026-12-08 16:03:45.642 +07:00 [INF] Start Lane Analyze - Camera
+2026-12-08 16:03:45.646 +07:00 [INF] Start Lane Analyze - Camera
+2026-12-08 16:03:45.670 +07:00 [INF] Camera 14.248.83.91:82 dùng RTSP qua HTTP
+2026-12-08 16:03:45.670 +07:00 [INF] Camera 14.160.24.111:82 dùng RTSP qua HTTP
+2026-12-08 16:03:45.689 +07:00 [INF] Camera 14.248.80.95:81 dùng RTSP qua HTTP
+2026-12-08 16:03:45.693 +07:00 [INF] Camera 14.248.94.114:82 dùng RTSP qua HTTP
+2026-12-08 16:03:51.985 +07:00 [INF] Login: Quản trị viên
+2026-12-08 16:03:52.029 +07:00 [WRN] Giao diện bị đứng 772 ms; tác vụ hiển thị gần nhất: ; hàng đợi: 0; GC0/1/2: 22/4/3; RAM quản lý: 10 MB
+2026-12-08 16:04:15.451 +07:00 [ERR] Error while start service [elasticsearch-service-x64]System.InvalidOperationException: Cannot start service elasticsearch-service-x64 on computer '.'. ---> System.ComponentModel.Win32Exception: The service cannot be started, either because it is disabled or because it has no enabled devices associated with it
+   --- End of inner exception stack trace ---
+   at System.ServiceProcess.ServiceController.Start(String[] args)
+   at STM_AnNinh.Core.Configuration.<>c__DisplayClass222_0.<StartServiceAsyn>b__0() in D:\BienBac\Sources\kho_qk\STMAnNinh\STM_AnNinh_Chay_KM_Avigilon\FaceRecognition\Core\Configuration\Configuration.ElasticSearch.cs:line 76
+2026-12-08 16:04:45.514 +07:00 [ERR] Error while start service [elasticsearch-service-x64]System.InvalidOperationException: Cannot start service elasticsearch-service-x64 on computer '.'. ---> System.ComponentModel.Win32Exception: The service cannot be started, either because it is disabled or because it has no enabled devices associated with it
+   --- End of inner exception stack trace ---
+   at System.ServiceProcess.ServiceController.Start(String[] args)
+   at STM_AnNinh.Core.Configuration.<>c__DisplayClass222_0.<StartServiceAsyn>b__0() in D:\BienBac\Sources\kho_qk\STMAnNinh\STM_AnNinh_Chay_KM_Avigilon\FaceRecognition\Core\Configuration\Configuration.ElasticSearch.cs:line 76
+2026-12-08 16:05:15.466 +07:00 [INF] Cap nhat thong tin CMS-AIS 08/12/2026 16:05:15
+2026-12-08 16:05:15.466 +07:00 [INF] Cap nhat thong tin CAM CMS-AIS 08/12/2026 16:05:15
+2026-12-08 16:05:15.467 +07:00 [ERR] Error while start service [elasticsearch-service-x64]System.InvalidOperationException: Cannot start service elasticsearch-service-x64 on computer '.'. ---> System.ComponentModel.Win32Exception: The service cannot be started, either because it is disabled or because it has no enabled devices associated with it
+   --- End of inner exception stack trace ---
+   at System.ServiceProcess.ServiceController.Start(String[] args)
+   at STM_AnNinh.Core.Configuration.<>c__DisplayClass222_0.<StartServiceAsyn>b__0() in D:\BienBac\Sources\kho_qk\STMAnNinh\STM_AnNinh_Chay_KM_Avigilon\FaceRecognition\Core\Configuration\Configuration.ElasticSearch.cs:line 76
+2026-12-08 16:05:16.458 +07:00 [INF] Camera 1: enable=True, type=PanasonicPro, source=14.160.24.111:82
+2026-12-08 16:05:16.458 +07:00 [INF] Camera 2: enable=True, type=PanasonicPro, source=14.248.94.114:82
+2026-12-08 16:05:16.458 +07:00 [INF] Camera 3: enable=True, type=PanasonicPro, source=14.248.83.91:82
+2026-12-08 16:05:16.458 +07:00 [INF] Camera 4: enable=True, type=PanasonicPro, source=14.248.80.95:81
+2026-12-08 16:05:16.458 +07:00 [INF] Camera 5: enable=False, type=VideoFile, source=D:\Khoqk\Videos\khói cháy 4.avi
+2026-12-08 16:05:16.458 +07:00 [INF] Camera 6: enable=False, type=PanasonicPro, source=14.232.208.82:83
+2026-12-08 16:05:16.458 +07:00 [INF] Camera 7: enable=False, type=PanasonicPro, source=14.248.80.176:82
+2026-12-08 16:05:16.458 +07:00 [INF] Camera 8: enable=True, type=VideoFile, source=D:\Khoqk\Videos\khói cháy 6.avi
+2026-12-08 16:05:16.458 +07:00 [INF] Camera 9: enable=True, type=VideoFile, source=D:\Khoqk\Videos\khói cháy 7.avi
+2026-12-08 16:05:16.612 +07:00 [INF] Camera 1: enable=True, type=PanasonicPro, source=14.160.24.111:82
+2026-12-08 16:05:16.612 +07:00 [INF] Camera 2: enable=True, type=PanasonicPro, source=14.248.94.114:82
+2026-12-08 16:05:16.612 +07:00 [INF] Camera 3: enable=True, type=PanasonicPro, source=14.248.83.91:82
+2026-12-08 16:05:16.612 +07:00 [INF] Camera 4: enable=True, type=PanasonicPro, source=14.248.80.95:81
+2026-12-08 16:05:16.612 +07:00 [INF] Camera 5: enable=False, type=VideoFile, source=D:\Khoqk\Videos\khói cháy 4.avi
+2026-12-08 16:05:16.612 +07:00 [INF] Camera 6: enable=False, type=PanasonicPro, source=14.232.208.82:83
+2026-12-08 16:05:16.612 +07:00 [INF] Camera 7: enable=False, type=PanasonicPro, source=14.248.80.176:82
+2026-12-08 16:05:16.612 +07:00 [INF] Camera 8: enable=True, type=VideoFile, source=D:\Khoqk\Videos\khói cháy 6.avi
+2026-12-08 16:05:16.612 +07:00 [INF] Camera 9: enable=True, type=VideoFile, source=D:\Khoqk\Videos\khói cháy 7.avi
+2026-12-08 16:05:45.456 +07:00 [ERR] Error while start service [elasticsearch-service-x64]System.InvalidOperationException: Cannot start service elasticsearch-service-x64 on computer '.'. ---> System.ComponentModel.Win32Exception: The service cannot be started, either because it is disabled or because it has no enabled devices associated with it
+   --- End of inner exception stack trace ---
+   at System.ServiceProcess.ServiceController.Start(String[] args)
+   at STM_AnNinh.Core.Configuration.<>c__DisplayClass222_0.<StartServiceAsyn>b__0() in D:\BienBac\Sources\kho_qk\STMAnNinh\STM_AnNinh_Chay_KM_Avigilon\FaceRecognition\Core\Configuration\Configuration.ElasticSearch.cs:line 76
+2026-12-08 16:06:15.439 +07:00 [ERR] Error while start service [elasticsearch-service-x64]System.InvalidOperationException: Cannot start service elasticsearch-service-x64 on computer '.'. ---> System.ComponentModel.Win32Exception: The service cannot be started, either because it is disabled or because it has no enabled devices associated with it
+   --- End of inner exception stack trace ---
+   at System.ServiceProcess.ServiceController.Start(String[] args)
+   at STM_AnNinh.Core.Configuration.<>c__DisplayClass222_0.<StartServiceAsyn>b__0() in D:\BienBac\Sources\kho_qk\STMAnNinh\STM_AnNinh_Chay_KM_Avigilon\FaceRecognition\Core\Configuration\Configuration.ElasticSearch.cs:line 76
+2026-12-08 16:06:17.383 +07:00 [INF] Logout: Quản trị viên
+2026-12-08 16:06:45.451 +07:00 [ERR] Error while start service [elasticsearch-service-x64]System.InvalidOperationException: Cannot start service elasticsearch-service-x64 on computer '.'. ---> System.ComponentModel.Win32Exception: The service cannot be started, either because it is disabled or because it has no enabled devices associated with it
+   --- End of inner exception stack trace ---
+   at System.ServiceProcess.ServiceController.Start(String[] args)
+   at STM_AnNinh.Core.Configuration.<>c__DisplayClass222_0.<StartServiceAsyn>b__0() in D:\BienBac\Sources\kho_qk\STMAnNinh\STM_AnNinh_Chay_KM_Avigilon\FaceRecognition\Core\Configuration\Configuration.ElasticSearch.cs:line 76
+2026-12-08 16:07:15.487 +07:00 [ERR] Error while start service [elasticsearch-service-x64]System.InvalidOperationException: Cannot start service elasticsearch-service-x64 on computer '.'. ---> System.ComponentModel.Win32Exception: The service cannot be started, either because it is disabled or because it has no enabled devices associated with it
+   --- End of inner exception stack trace ---
+   at System.ServiceProcess.ServiceController.Start(String[] args)
+   at STM_AnNinh.Core.Configuration.<>c__DisplayClass222_0.<StartServiceAsyn>b__0() in D:\BienBac\Sources\kho_qk\STMAnNinh\STM_AnNinh_Chay_KM_Avigilon\FaceRecognition\Core\Configuration\Configuration.ElasticSearch.cs:line 76
+2026-12-08 16:07:34.166 +07:00 [INF] Login: Quản trị viên
+2026-12-08 16:07:34.216 +07:00 [WRN] Giao diện bị đứng 658 ms; tác vụ hiển thị gần nhất: ; hàng đợi: 0; GC0/1/2: 627/129/113; RAM quản lý: 10 MB
+2026-12-08 16:07:45.473 +07:00 [ERR] Error while start service [elasticsearch-service-x64]System.InvalidOperationException: Cannot start service elasticsearch-service-x64 on computer '.'. ---> System.ComponentModel.Win32Exception: The service cannot be started, either because it is disabled or because it has no enabled devices associated with it
+   --- End of inner exception stack trace ---
+   at System.ServiceProcess.ServiceController.Start(String[] args)
+   at STM_AnNinh.Core.Configuration.<>c__DisplayClass222_0.<StartServiceAsyn>b__0() in D:\BienBac\Sources\kho_qk\STMAnNinh\STM_AnNinh_Chay_KM_Avigilon\FaceRecognition\Core\Configuration\Configuration.ElasticSearch.cs:line 76
+2026-12-08 16:08:15.480 +07:00 [ERR] Error while start service [elasticsearch-service-x64]System.InvalidOperationException: Cannot start service elasticsearch-service-x64 on computer '.'. ---> System.ComponentModel.Win32Exception: The service cannot be started, either because it is disabled or because it has no enabled devices associated with it
+   --- End of inner exception stack trace ---
+   at System.ServiceProcess.ServiceController.Start(String[] args)
+   at STM_AnNinh.Core.Configuration.<>c__DisplayClass222_0.<StartServiceAsyn>b__0() in D:\BienBac\Sources\kho_qk\STMAnNinh\STM_AnNinh_Chay_KM_Avigilon\FaceRecognition\Core\Configuration\Configuration.ElasticSearch.cs:line 76
+2026-12-08 16:08:45.644 +07:00 [ERR] Error while start service [elasticsearch-service-x64]System.InvalidOperationException: Cannot start service elasticsearch-service-x64 on computer '.'. ---> System.ComponentModel.Win32Exception: The service cannot be started, either because it is disabled or because it has no enabled devices associated with it
+   --- End of inner exception stack trace ---
+   at System.ServiceProcess.ServiceController.Start(String[] args)
+   at STM_AnNinh.Core.Configuration.<>c__DisplayClass222_0.<StartServiceAsyn>b__0() in D:\BienBac\Sources\kho_qk\STMAnNinh\STM_AnNinh_Chay_KM_Avigilon\FaceRecognition\Core\Configuration\Configuration.ElasticSearch.cs:line 76
+2026-12-08 16:13:17.602 +07:00 [INF] ########################################################################################
+2026-12-08 16:13:17.622 +07:00 [INF] Start Application
+2026-12-08 16:13:17.736 +07:00 [INF] Camera 1: enable=True, type=PanasonicPro, source=14.160.24.111:82
+2026-12-08 16:13:17.736 +07:00 [INF] Camera 2: enable=True, type=PanasonicPro, source=14.248.94.114:82
+2026-12-08 16:13:17.736 +07:00 [INF] Camera 3: enable=True, type=PanasonicPro, source=14.248.83.91:82
+2026-12-08 16:13:17.736 +07:00 [INF] Camera 4: enable=True, type=PanasonicPro, source=14.248.80.95:81
+2026-12-08 16:13:17.736 +07:00 [INF] Camera 5: enable=False, type=VideoFile, source=D:\Khoqk\Videos\khói cháy 4.avi
+2026-12-08 16:13:17.736 +07:00 [INF] Camera 6: enable=False, type=PanasonicPro, source=14.232.208.82:83
+2026-12-08 16:13:17.736 +07:00 [INF] Camera 7: enable=False, type=PanasonicPro, source=14.248.80.176:82
+2026-12-08 16:13:17.736 +07:00 [INF] Camera 8: enable=True, type=VideoFile, source=D:\Khoqk\Videos\khói cháy 6.avi
+2026-12-08 16:13:17.736 +07:00 [INF] Camera 9: enable=True, type=VideoFile, source=D:\Khoqk\Videos\khói cháy 7.avi
+2026-12-08 16:13:17.999 +07:00 [INF] Dựng lưới video 5 hàng x 2 cột
+2026-12-08 16:13:18.085 +07:00 [INF] Start Lane Analyze - Camera
+2026-12-08 16:13:18.092 +07:00 [INF] Start Lane Analyze - Camera
+2026-12-08 16:13:18.096 +07:00 [INF] Start Lane Analyze - Camera
+2026-12-08 16:13:18.102 +07:00 [INF] Start Lane Analyze - Camera
+2026-12-08 16:13:18.118 +07:00 [INF] Camera 14.160.24.111:82 dùng RTSP qua HTTP
+2026-12-08 16:13:18.118 +07:00 [INF] Camera 14.248.94.114:82 dùng RTSP qua HTTP
+2026-12-08 16:13:18.118 +07:00 [INF] Camera 14.248.83.91:82 dùng RTSP qua HTTP
+2026-12-08 16:13:18.129 +07:00 [INF] Camera 14.248.80.95:81 dùng RTSP qua HTTP
+2026-12-08 16:13:22.694 +07:00 [INF] Login: Quản trị viên
+2026-12-08 16:13:22.738 +07:00 [WRN] Giao diện bị đứng 649 ms; tác vụ hiển thị gần nhất: ; hàng đợi: 0; GC0/1/2: 14/3/2; RAM quản lý: 12 MB
+2026-12-08 16:13:36.170 +07:00 [WRN] Giao diện bị đứng 192 ms; tác vụ hiển thị gần nhất: ; hàng đợi: 0; GC0/1/2: 53/10/9; RAM quản lý: 14 MB
+2026-12-08 16:13:47.916 +07:00 [ERR] Error while start service [elasticsearch-service-x64]System.InvalidOperationException: Cannot start service elasticsearch-service-x64 on computer '.'. ---> System.ComponentModel.Win32Exception: The service cannot be started, either because it is disabled or because it has no enabled devices associated with it
+   --- End of inner exception stack trace ---
+   at System.ServiceProcess.ServiceController.Start(String[] args)
+   at STM_AnNinh.Core.Configuration.<>c__DisplayClass222_0.<StartServiceAsyn>b__0() in D:\BienBac\Sources\kho_qk\STMAnNinh\STM_AnNinh_Chay_KM_Avigilon\FaceRecognition\Core\Configuration\Configuration.ElasticSearch.cs:line 76
+2026-12-08 16:14:17.932 +07:00 [ERR] Error while start service [elasticsearch-service-x64]System.InvalidOperationException: Cannot start service elasticsearch-service-x64 on computer '.'. ---> System.ComponentModel.Win32Exception: The service cannot be started, either because it is disabled or because it has no enabled devices associated with it
+   --- End of inner exception stack trace ---
+   at System.ServiceProcess.ServiceController.Start(String[] args)
+   at STM_AnNinh.Core.Configuration.<>c__DisplayClass222_0.<StartServiceAsyn>b__0() in D:\BienBac\Sources\kho_qk\STMAnNinh\STM_AnNinh_Chay_KM_Avigilon\FaceRecognition\Core\Configuration\Configuration.ElasticSearch.cs:line 76
+2026-12-08 16:14:47.930 +07:00 [ERR] Error while start service [elasticsearch-service-x64]System.InvalidOperationException: Cannot start service elasticsearch-service-x64 on computer '.'. ---> System.ComponentModel.Win32Exception: The service cannot be started, either because it is disabled or because it has no enabled devices associated with it
+   --- End of inner exception stack trace ---
+   at System.ServiceProcess.ServiceController.Start(String[] args)
+   at STM_AnNinh.Core.Configuration.<>c__DisplayClass222_0.<StartServiceAsyn>b__0() in D:\BienBac\Sources\kho_qk\STMAnNinh\STM_AnNinh_Chay_KM_Avigilon\FaceRecognition\Core\Configuration\Configuration.ElasticSearch.cs:line 76
+2026-12-08 16:15:15.013 +07:00 [INF] ########################################################################################
+2026-12-08 16:15:15.032 +07:00 [INF] Start Application
+2026-12-08 16:15:15.150 +07:00 [INF] Camera 1: enable=True, type=PanasonicPro, source=14.160.24.111:82
+2026-12-08 16:15:15.150 +07:00 [INF] Camera 2: enable=True, type=PanasonicPro, source=14.248.94.114:82
+2026-12-08 16:15:15.150 +07:00 [INF] Camera 3: enable=True, type=PanasonicPro, source=14.248.83.91:82
+2026-12-08 16:15:15.150 +07:00 [INF] Camera 4: enable=True, type=PanasonicPro, source=14.248.80.95:81
+2026-12-08 16:15:15.150 +07:00 [INF] Camera 5: enable=False, type=VideoFile, source=D:\Khoqk\Videos\khói cháy 4.avi
+2026-12-08 16:15:15.150 +07:00 [INF] Camera 6: enable=False, type=PanasonicPro, source=14.232.208.82:83
+2026-12-08 16:15:15.150 +07:00 [INF] Camera 7: enable=False, type=PanasonicPro, source=14.248.80.176:82
+2026-12-08 16:15:15.150 +07:00 [INF] Camera 8: enable=True, type=VideoFile, source=D:\Khoqk\Videos\khói cháy 6.avi
+2026-12-08 16:15:15.150 +07:00 [INF] Camera 9: enable=True, type=VideoFile, source=D:\Khoqk\Videos\khói cháy 7.avi
+2026-12-08 16:15:15.534 +07:00 [INF] Dựng lưới video 5 hàng x 2 cột
+2026-12-08 16:15:15.609 +07:00 [INF] Start Lane Analyze - Camera
+2026-12-08 16:15:15.616 +07:00 [INF] Start Lane Analyze - Camera
+2026-12-08 16:15:15.624 +07:00 [INF] Start Lane Analyze - Camera
+2026-12-08 16:15:15.629 +07:00 [INF] Start Lane Analyze - Camera
+2026-12-08 16:15:15.647 +07:00 [INF] Camera 14.248.94.114:82 dùng RTSP qua HTTP
+2026-12-08 16:15:15.647 +07:00 [INF] Camera 14.248.83.91:82 dùng RTSP qua HTTP
+2026-12-08 16:15:15.648 +07:00 [INF] Camera 14.160.24.111:82 dùng RTSP qua HTTP
+2026-12-08 16:15:15.650 +07:00 [INF] Camera 14.248.80.95:81 dùng RTSP qua HTTP
+2026-12-08 16:15:19.706 +07:00 [INF] Login: Quản trị viên
+2026-12-08 16:15:19.743 +07:00 [WRN] Giao diện bị đứng 678 ms; tác vụ hiển thị gần nhất: ; hàng đợi: 0; GC0/1/2: 13/3/2; RAM quản lý: 10 MB
+2026-12-08 16:15:45.347 +07:00 [ERR] Error while start service [elasticsearch-service-x64]System.InvalidOperationException: Cannot start service elasticsearch-service-x64 on computer '.'. ---> System.ComponentModel.Win32Exception: The service cannot be started, either because it is disabled or because it has no enabled devices associated with it
+   --- End of inner exception stack trace ---
+   at System.ServiceProcess.ServiceController.Start(String[] args)
+   at STM_AnNinh.Core.Configuration.<>c__DisplayClass222_0.<StartServiceAsyn>b__0() in D:\BienBac\Sources\kho_qk\STMAnNinh\STM_AnNinh_Chay_KM_Avigilon\FaceRecognition\Core\Configuration\Configuration.ElasticSearch.cs:line 76
+2026-12-08 16:16:07.005 +07:00 [INF] Mở thiết lập Camera 2
+2026-12-08 16:16:14.813 +07:00 [INF] Stop Lane Analyze - Camera
+2026-12-08 16:16:14.813 +07:00 [INF] Stop Lane Analyze - Camera
+2026-12-08 16:16:14.813 +07:00 [INF] Stop Lane Analyze - Camera
+2026-12-08 16:16:14.814 +07:00 [INF] Stop Lane Analyze - Camera
+2026-12-08 16:16:14.814 +07:00 [INF] Stop Lane Analyze - Camera
+2026-12-08 16:16:14.814 +07:00 [INF] Stop Lane Analyze - Camera
+2026-12-08 16:16:14.817 +07:00 [INF] RTSP qua HTTP 14.160.24.111:82: đóng 1 phiên để ngắt camera
+2026-12-08 16:16:14.817 +07:00 [INF] RTSP 14.160.24.111:82 ngừng nhận từ camera: Stream does not support reading.
+2026-12-08 16:16:14.818 +07:00 [INF] RTSP qua HTTP 14.160.24.111:82 đóng kết nối: Unable to read data from the transport connection: A blocking operation was interrupted by a call to WSACancelBlockingCall.
+2026-12-08 16:16:14.825 +07:00 [INF] Gửi tín hiệu dừng camera 1: 10 ms
+2026-12-08 16:16:14.826 +07:00 [INF] RTSP qua HTTP 14.248.94.114:82 đóng kết nối: Unable to read data from the transport connection: A blocking operation was interrupted by a call to WSACancelBlockingCall.
+2026-12-08 16:16:14.830 +07:00 [ERR] CAM: 4-Camera error: av_read_frame error: End of file
+2026-12-08 16:16:14.839 +07:00 [ERR] CAM: 4-Camera error: connection lost (End of file), retry in 2 s
+2026-12-08 16:16:14.855 +07:00 [INF] RTSP qua HTTP 14.248.94.114:82: đóng 1 phiên để ngắt camera
+2026-12-08 16:16:14.855 +07:00 [INF] Gửi tín hiệu dừng camera 2: 29 ms
+2026-12-08 16:16:14.856 +07:00 [INF] RTSP qua HTTP 14.248.83.91:82: đóng 1 phiên để ngắt camera
+2026-12-08 16:16:14.856 +07:00 [INF] Gửi tín hiệu dừng camera 3: 0 ms
+2026-12-08 16:16:14.856 +07:00 [INF] RTSP qua HTTP 14.248.83.91:82 đóng kết nối: Unable to read data from the transport connection: A blocking operation was interrupted by a call to WSACancelBlockingCall.
+2026-12-08 16:16:14.860 +07:00 [ERR] CAM: 6-Camera error: av_read_frame error: End of file
+2026-12-08 16:16:14.862 +07:00 [INF] RTSP qua HTTP 14.248.80.95:81: đóng 1 phiên để ngắt camera
+2026-12-08 16:16:14.862 +07:00 [INF] Gửi tín hiệu dừng camera 4: 6 ms
+2026-12-08 16:16:14.862 +07:00 [INF] Gửi tín hiệu dừng camera 8: 0 ms
+2026-12-08 16:16:14.862 +07:00 [INF] Gửi tín hiệu dừng camera 9: 0 ms
+2026-12-08 16:16:14.876 +07:00 [INF] RTSP 14.248.83.91:82 ngừng nhận từ camera: Unable to read data from the transport connection: A blocking operation was interrupted by a call to WSACancelBlockingCall.
+2026-12-08 16:16:14.883 +07:00 [INF] RTSP 14.248.80.95:81 ngừng nhận từ camera: Unable to read data from the transport connection: A blocking operation was interrupted by a call to WSACancelBlockingCall.
+2026-12-08 16:16:14.888 +07:00 [INF] RTSP qua HTTP 14.248.80.95:81 đóng kết nối: Unable to read data from the transport connection: A blocking operation was interrupted by a call to WSACancelBlockingCall.
+2026-12-08 16:16:14.890 +07:00 [INF] RTSP 14.248.94.114:82 ngừng nhận từ camera: Unable to read data from the transport connection: A blocking operation was interrupted by a call to WSACancelBlockingCall.
+2026-12-08 16:16:14.901 +07:00 [INF] Ngắt camera 1: 39 ms
+2026-12-08 16:16:14.904 +07:00 [INF] Ngắt camera 2: 2 ms
+2026-12-08 16:16:14.908 +07:00 [INF] Ngắt camera 3: 3 ms
+2026-12-08 16:16:14.910 +07:00 [INF] Ngắt camera 4: 1 ms
+2026-12-08 16:16:14.910 +07:00 [INF] Ngắt camera 8: 0 ms
+2026-12-08 16:16:14.910 +07:00 [INF] Ngắt camera 9: 0 ms
+2026-12-08 16:16:15.489 +07:00 [INF] Start Lane Analyze - Camera
+2026-12-08 16:16:15.498 +07:00 [INF] Start Lane Analyze - Camera
+2026-12-08 16:16:15.506 +07:00 [INF] Start Lane Analyze - Camera
+2026-12-08 16:16:15.515 +07:00 [INF] Start Lane Analyze - Camera
+2026-12-08 16:16:15.529 +07:00 [WRN] Giao diện bị đứng 690 ms; tác vụ hiển thị gần nhất: ; hàng đợi: 0; GC0/1/2: 250/32/29; RAM quản lý: 10 MB
+2026-12-08 16:16:15.544 +07:00 [INF] Cap nhat thong tin CMS-AIS 08/12/2026 16:16:15
+2026-12-08 16:16:15.544 +07:00 [INF] Cap nhat thong tin CAM CMS-AIS 08/12/2026 16:16:15
+2026-12-08 16:16:15.545 +07:00 [ERR] Error while start service [elasticsearch-service-x64]System.InvalidOperationException: Cannot start service elasticsearch-service-x64 on computer '.'. ---> System.ComponentModel.Win32Exception: The service cannot be started, either because it is disabled or because it has no enabled devices associated with it
+   --- End of inner exception stack trace ---
+   at System.ServiceProcess.ServiceController.Start(String[] args)
+   at STM_AnNinh.Core.Configuration.<>c__DisplayClass222_0.<StartServiceAsyn>b__0() in D:\BienBac\Sources\kho_qk\STMAnNinh\STM_AnNinh_Chay_KM_Avigilon\FaceRecognition\Core\Configuration\Configuration.ElasticSearch.cs:line 76
+2026-12-08 16:16:16.357 +07:00 [INF] Camera 1: enable=True, type=PanasonicPro, source=14.160.24.111:82
+2026-12-08 16:16:16.357 +07:00 [INF] Camera 2: enable=True, type=PanasonicPro, source=14.248.94.114:82
+2026-12-08 16:16:16.357 +07:00 [INF] Camera 3: enable=True, type=PanasonicPro, source=14.248.83.91:82
+2026-12-08 16:16:16.357 +07:00 [INF] Camera 4: enable=True, type=PanasonicPro, source=14.248.80.95:81
+2026-12-08 16:16:16.357 +07:00 [INF] Camera 5: enable=False, type=VideoFile, source=D:\Khoqk\Videos\khói cháy 4.avi
+2026-12-08 16:16:16.357 +07:00 [INF] Camera 6: enable=False, type=PanasonicPro, source=14.232.208.82:83
+2026-12-08 16:16:16.357 +07:00 [INF] Camera 7: enable=False, type=PanasonicPro, source=14.248.80.176:82
+2026-12-08 16:16:16.357 +07:00 [INF] Camera 8: enable=True, type=VideoFile, source=D:\Khoqk\Videos\khói cháy 6.avi
+2026-12-08 16:16:16.357 +07:00 [INF] Camera 9: enable=True, type=VideoFile, source=D:\Khoqk\Videos\khói cháy 7.avi
+2026-12-08 16:16:16.468 +07:00 [INF] Camera 1: enable=True, type=PanasonicPro, source=14.160.24.111:82
+2026-12-08 16:16:16.468 +07:00 [INF] Camera 2: enable=True, type=PanasonicPro, source=14.248.94.114:82
+2026-12-08 16:16:16.468 +07:00 [INF] Camera 3: enable=True, type=PanasonicPro, source=14.248.83.91:82
+2026-12-08 16:16:16.468 +07:00 [INF] Camera 4: enable=True, type=PanasonicPro, source=14.248.80.95:81
+2026-12-08 16:16:16.468 +07:00 [INF] Camera 5: enable=False, type=VideoFile, source=D:\Khoqk\Videos\khói cháy 4.avi
+2026-12-08 16:16:16.468 +07:00 [INF] Camera 6: enable=False, type=PanasonicPro, source=14.232.208.82:83
+2026-12-08 16:16:16.468 +07:00 [INF] Camera 7: enable=False, type=PanasonicPro, source=14.248.80.176:82
+2026-12-08 16:16:16.468 +07:00 [INF] Camera 8: enable=True, type=VideoFile, source=D:\Khoqk\Videos\khói cháy 6.avi
+2026-12-08 16:16:16.468 +07:00 [INF] Camera 9: enable=True, type=VideoFile, source=D:\Khoqk\Videos\khói cháy 7.avi
+2026-12-08 16:16:45.349 +07:00 [ERR] Error while start service [elasticsearch-service-x64]System.InvalidOperationException: Cannot start service elasticsearch-service-x64 on computer '.'. ---> System.ComponentModel.Win32Exception: The service cannot be started, either because it is disabled or because it has no enabled devices associated with it
+   --- End of inner exception stack trace ---
+   at System.ServiceProcess.ServiceController.Start(String[] args)
+   at STM_AnNinh.Core.Configuration.<>c__DisplayClass222_0.<StartServiceAsyn>b__0() in D:\BienBac\Sources\kho_qk\STMAnNinh\STM_AnNinh_Chay_KM_Avigilon\FaceRecognition\Core\Configuration\Configuration.ElasticSearch.cs:line 76
+2026-12-08 16:17:15.355 +07:00 [ERR] Error while start service [elasticsearch-service-x64]System.InvalidOperationException: Cannot start service elasticsearch-service-x64 on computer '.'. ---> System.ComponentModel.Win32Exception: The service cannot be started, either because it is disabled or because it has no enabled devices associated with it
+   --- End of inner exception stack trace ---
+   at System.ServiceProcess.ServiceController.Start(String[] args)
+   at STM_AnNinh.Core.Configuration.<>c__DisplayClass222_0.<StartServiceAsyn>b__0() in D:\BienBac\Sources\kho_qk\STMAnNinh\STM_AnNinh_Chay_KM_Avigilon\FaceRecognition\Core\Configuration\Configuration.ElasticSearch.cs:line 76
+2026-12-08 16:17:45.368 +07:00 [ERR] Error while start service [elasticsearch-service-x64]System.InvalidOperationException: Cannot start service elasticsearch-service-x64 on computer '.'. ---> System.ComponentModel.Win32Exception: The service cannot be started, either because it is disabled or because it has no enabled devices associated with it
+   --- End of inner exception stack trace ---
+   at System.ServiceProcess.ServiceController.Start(String[] args)
+   at STM_AnNinh.Core.Configuration.<>c__DisplayClass222_0.<StartServiceAsyn>b__0() in D:\BienBac\Sources\kho_qk\STMAnNinh\STM_AnNinh_Chay_KM_Avigilon\FaceRecognition\Core\Configuration\Configuration.ElasticSearch.cs:line 76
+2026-12-08 16:18:15.418 +07:00 [ERR] Error while start service [elasticsearch-service-x64]System.InvalidOperationException: Cannot start service elasticsearch-service-x64 on computer '.'. ---> System.ComponentModel.Win32Exception: The service cannot be started, either because it is disabled or because it has no enabled devices associated with it
+   --- End of inner exception stack trace ---
+   at System.ServiceProcess.ServiceController.Start(String[] args)
+   at STM_AnNinh.Core.Configuration.<>c__DisplayClass222_0.<StartServiceAsyn>b__0() in D:\BienBac\Sources\kho_qk\STMAnNinh\STM_AnNinh_Chay_KM_Avigilon\FaceRecognition\Core\Configuration\Configuration.ElasticSearch.cs:line 76
+2026-12-08 16:18:35.518 +07:00 [INF] Thêm máy xử lý 1
+2026-12-08 16:18:39.684 +07:00 [INF] Xóa máy xử lý 1
+2026-12-08 16:18:45.366 +07:00 [ERR] Error while start service [elasticsearch-service-x64]System.InvalidOperationException: Cannot start service elasticsearch-service-x64 on computer '.'. ---> System.ComponentModel.Win32Exception: The service cannot be started, either because it is disabled or because it has no enabled devices associated with it
+   --- End of inner exception stack trace ---
+   at System.ServiceProcess.ServiceController.Start(String[] args)
+   at STM_AnNinh.Core.Configuration.<>c__DisplayClass222_0.<StartServiceAsyn>b__0() in D:\BienBac\Sources\kho_qk\STMAnNinh\STM_AnNinh_Chay_KM_Avigilon\FaceRecognition\Core\Configuration\Configuration.ElasticSearch.cs:line 76
+2026-12-08 16:19:15.376 +07:00 [ERR] Error while start service [elasticsearch-service-x64]System.InvalidOperationException: Cannot start service elasticsearch-service-x64 on computer '.'. ---> System.ComponentModel.Win32Exception: The service cannot be started, either because it is disabled or because it has no enabled devices associated with it
+   --- End of inner exception stack trace ---
+   at System.ServiceProcess.ServiceController.Start(String[] args)
+   at STM_AnNinh.Core.Configuration.<>c__DisplayClass222_0.<StartServiceAsyn>b__0() in D:\BienBac\Sources\kho_qk\STMAnNinh\STM_AnNinh_Chay_KM_Avigilon\FaceRecognition\Core\Configuration\Configuration.ElasticSearch.cs:line 76
+2026-12-08 16:19:45.384 +07:00 [ERR] Error while start service [elasticsearch-service-x64]System.InvalidOperationException: Cannot start service elasticsearch-service-x64 on computer '.'. ---> System.ComponentModel.Win32Exception: The service cannot be started, either because it is disabled or because it has no enabled devices associated with it
+   --- End of inner exception stack trace ---
+   at System.ServiceProcess.ServiceController.Start(String[] args)
+   at STM_AnNinh.Core.Configuration.<>c__DisplayClass222_0.<StartServiceAsyn>b__0() in D:\BienBac\Sources\kho_qk\STMAnNinh\STM_AnNinh_Chay_KM_Avigilon\FaceRecognition\Core\Configuration\Configuration.ElasticSearch.cs:line 76
+2026-12-08 16:20:15.451 +07:00 [ERR] Error while start service [elasticsearch-service-x64]System.InvalidOperationException: Cannot start service elasticsearch-service-x64 on computer '.'. ---> System.ComponentModel.Win32Exception: The service cannot be started, either because it is disabled or because it has no enabled devices associated with it
+   --- End of inner exception stack trace ---
+   at System.ServiceProcess.ServiceController.Start(String[] args)
+   at STM_AnNinh.Core.Configuration.<>c__DisplayClass222_0.<StartServiceAsyn>b__0() in D:\BienBac\Sources\kho_qk\STMAnNinh\STM_AnNinh_Chay_KM_Avigilon\FaceRecognition\Core\Configuration\Configuration.ElasticSearch.cs:line 76
+2026-12-08 16:20:45.395 +07:00 [ERR] Error while start service [elasticsearch-service-x64]System.InvalidOperationException: Cannot start service elasticsearch-service-x64 on computer '.'. ---> System.ComponentModel.Win32Exception: The service cannot be started, either because it is disabled or because it has no enabled devices associated with it
+   --- End of inner exception stack trace ---
+   at System.ServiceProcess.ServiceController.Start(String[] args)
+   at STM_AnNinh.Core.Configuration.<>c__DisplayClass222_0.<StartServiceAsyn>b__0() in D:\BienBac\Sources\kho_qk\STMAnNinh\STM_AnNinh_Chay_KM_Avigilon\FaceRecognition\Core\Configuration\Configuration.ElasticSearch.cs:line 76
+2026-12-08 16:21:15.367 +07:00 [ERR] Error while start service [elasticsearch-service-x64]System.InvalidOperationException: Cannot start service elasticsearch-service-x64 on computer '.'. ---> System.ComponentModel.Win32Exception: The service cannot be started, either because it is disabled or because it has no enabled devices associated with it
+   --- End of inner exception stack trace ---
+   at System.ServiceProcess.ServiceController.Start(String[] args)
+   at STM_AnNinh.Core.Configuration.<>c__DisplayClass222_0.<StartServiceAsyn>b__0() in D:\BienBac\Sources\kho_qk\STMAnNinh\STM_AnNinh_Chay_KM_Avigilon\FaceRecognition\Core\Configuration\Configuration.ElasticSearch.cs:line 76
+2026-12-08 16:21:45.374 +07:00 [ERR] Error while start service [elasticsearch-service-x64]System.InvalidOperationException: Cannot start service elasticsearch-service-x64 on computer '.'. ---> System.ComponentModel.Win32Exception: The service cannot be started, either because it is disabled or because it has no enabled devices associated with it
+   --- End of inner exception stack trace ---
+   at System.ServiceProcess.ServiceController.Start(String[] args)
+   at STM_AnNinh.Core.Configuration.<>c__DisplayClass222_0.<StartServiceAsyn>b__0() in D:\BienBac\Sources\kho_qk\STMAnNinh\STM_AnNinh_Chay_KM_Avigilon\FaceRecognition\Core\Configuration\Configuration.ElasticSearch.cs:line 76
+2026-12-08 16:22:15.360 +07:00 [ERR] Error while start service [elasticsearch-service-x64]System.InvalidOperationException: Cannot start service elasticsearch-service-x64 on computer '.'. ---> System.ComponentModel.Win32Exception: The service cannot be started, either because it is disabled or because it has no enabled devices associated with it
+   --- End of inner exception stack trace ---
+   at System.ServiceProcess.ServiceController.Start(String[] args)
+   at STM_AnNinh.Core.Configuration.<>c__DisplayClass222_0.<StartServiceAsyn>b__0() in D:\BienBac\Sources\kho_qk\STMAnNinh\STM_AnNinh_Chay_KM_Avigilon\FaceRecognition\Core\Configuration\Configuration.ElasticSearch.cs:line 76
+2026-12-08 16:22:45.363 +07:00 [ERR] Error while start service [elasticsearch-service-x64]System.InvalidOperationException: Cannot start service elasticsearch-service-x64 on computer '.'. ---> System.ComponentModel.Win32Exception: The service cannot be started, either because it is disabled or because it has no enabled devices associated with it
+   --- End of inner exception stack trace ---
+   at System.ServiceProcess.ServiceController.Start(String[] args)
+   at STM_AnNinh.Core.Configuration.<>c__DisplayClass222_0.<StartServiceAsyn>b__0() in D:\BienBac\Sources\kho_qk\STMAnNinh\STM_AnNinh_Chay_KM_Avigilon\FaceRecognition\Core\Configuration\Configuration.ElasticSearch.cs:line 76
+2026-12-08 16:23:15.414 +07:00 [ERR] Error while start service [elasticsearch-service-x64]System.InvalidOperationException: Cannot start service elasticsearch-service-x64 on computer '.'. ---> System.ComponentModel.Win32Exception: The service cannot be started, either because it is disabled or because it has no enabled devices associated with it
+   --- End of inner exception stack trace ---
+   at System.ServiceProcess.ServiceController.Start(String[] args)
+   at STM_AnNinh.Core.Configuration.<>c__DisplayClass222_0.<StartServiceAsyn>b__0() in D:\BienBac\Sources\kho_qk\STMAnNinh\STM_AnNinh_Chay_KM_Avigilon\FaceRecognition\Core\Configuration\Configuration.ElasticSearch.cs:line 76
+2026-12-08 16:23:45.428 +07:00 [ERR] Error while start service [elasticsearch-service-x64]System.InvalidOperationException: Cannot start service elasticsearch-service-x64 on computer '.'. ---> System.ComponentModel.Win32Exception: The service cannot be started, either because it is disabled or because it has no enabled devices associated with it
+   --- End of inner exception stack trace ---
+   at System.ServiceProcess.ServiceController.Start(String[] args)
+   at STM_AnNinh.Core.Configuration.<>c__DisplayClass222_0.<StartServiceAsyn>b__0() in D:\BienBac\Sources\kho_qk\STMAnNinh\STM_AnNinh_Chay_KM_Avigilon\FaceRecognition\Core\Configuration\Configuration.ElasticSearch.cs:line 76
+2026-12-08 16:24:15.372 +07:00 [ERR] Error while start service [elasticsearch-service-x64]System.InvalidOperationException: Cannot start service elasticsearch-service-x64 on computer '.'. ---> System.ComponentModel.Win32Exception: The service cannot be started, either because it is disabled or because it has no enabled devices associated with it
+   --- End of inner exception stack trace ---
+   at System.ServiceProcess.ServiceController.Start(String[] args)
+   at STM_AnNinh.Core.Configuration.<>c__DisplayClass222_0.<StartServiceAsyn>b__0() in D:\BienBac\Sources\kho_qk\STMAnNinh\STM_AnNinh_Chay_KM_Avigilon\FaceRecognition\Core\Configuration\Configuration.ElasticSearch.cs:line 76
+2026-12-08 16:24:45.360 +07:00 [ERR] Error while start service [elasticsearch-service-x64]System.InvalidOperationException: Cannot start service elasticsearch-service-x64 on computer '.'. ---> System.ComponentModel.Win32Exception: The service cannot be started, either because it is disabled or because it has no enabled devices associated with it
+   --- End of inner exception stack trace ---
+   at System.ServiceProcess.ServiceController.Start(String[] args)
+   at STM_AnNinh.Core.Configuration.<>c__DisplayClass222_0.<StartServiceAsyn>b__0() in D:\BienBac\Sources\kho_qk\STMAnNinh\STM_AnNinh_Chay_KM_Avigilon\FaceRecognition\Core\Configuration\Configuration.ElasticSearch.cs:line 76
+2026-12-08 16:25:15.411 +07:00 [ERR] Error while start service [elasticsearch-service-x64]System.InvalidOperationException: Cannot start service elasticsearch-service-x64 on computer '.'. ---> System.ComponentModel.Win32Exception: The service cannot be started, either because it is disabled or because it has no enabled devices associated with it
+   --- End of inner exception stack trace ---
+   at System.ServiceProcess.ServiceController.Start(String[] args)
+   at STM_AnNinh.Core.Configuration.<>c__DisplayClass222_0.<StartServiceAsyn>b__0() in D:\BienBac\Sources\kho_qk\STMAnNinh\STM_AnNinh_Chay_KM_Avigilon\FaceRecognition\Core\Configuration\Configuration.ElasticSearch.cs:line 76
+2026-12-08 16:25:45.416 +07:00 [ERR] Error while start service [elasticsearch-service-x64]System.InvalidOperationException: Cannot start service elasticsearch-service-x64 on computer '.'. ---> System.ComponentModel.Win32Exception: The service cannot be started, either because it is disabled or because it has no enabled devices associated with it
+   --- End of inner exception stack trace ---
+   at System.ServiceProcess.ServiceController.Start(String[] args)
+   at STM_AnNinh.Core.Configuration.<>c__DisplayClass222_0.<StartServiceAsyn>b__0() in D:\BienBac\Sources\kho_qk\STMAnNinh\STM_AnNinh_Chay_KM_Avigilon\FaceRecognition\Core\Configuration\Configuration.ElasticSearch.cs:line 76
+2026-12-08 16:26:15.377 +07:00 [ERR] Error while start service [elasticsearch-service-x64]System.InvalidOperationException: Cannot start service elasticsearch-service-x64 on computer '.'. ---> System.ComponentModel.Win32Exception: The service cannot be started, either because it is disabled or because it has no enabled devices associated with it
+   --- End of inner exception stack trace ---
+   at System.ServiceProcess.ServiceController.Start(String[] args)
+   at STM_AnNinh.Core.Configuration.<>c__DisplayClass222_0.<StartServiceAsyn>b__0() in D:\BienBac\Sources\kho_qk\STMAnNinh\STM_AnNinh_Chay_KM_Avigilon\FaceRecognition\Core\Configuration\Configuration.ElasticSearch.cs:line 76
+2026-12-08 16:26:45.421 +07:00 [ERR] Error while start service [elasticsearch-service-x64]System.InvalidOperationException: Cannot start service elasticsearch-service-x64 on computer '.'. ---> System.ComponentModel.Win32Exception: The service cannot be started, either because it is disabled or because it has no enabled devices associated with it
+   --- End of inner exception stack trace ---
+   at System.ServiceProcess.ServiceController.Start(String[] args)
+   at STM_AnNinh.Core.Configuration.<>c__DisplayClass222_0.<StartServiceAsyn>b__0() in D:\BienBac\Sources\kho_qk\STMAnNinh\STM_AnNinh_Chay_KM_Avigilon\FaceRecognition\Core\Configuration\Configuration.ElasticSearch.cs:line 76
+2026-12-08 16:27:15.408 +07:00 [ERR] Error while start service [elasticsearch-service-x64]System.InvalidOperationException: Cannot start service elasticsearch-service-x64 on computer '.'. ---> System.ComponentModel.Win32Exception: The service cannot be started, either because it is disabled or because it has no enabled devices associated with it
+   --- End of inner exception stack trace ---
+   at System.ServiceProcess.ServiceController.Start(String[] args)
+   at STM_AnNinh.Core.Configuration.<>c__DisplayClass222_0.<StartServiceAsyn>b__0() in D:\BienBac\Sources\kho_qk\STMAnNinh\STM_AnNinh_Chay_KM_Avigilon\FaceRecognition\Core\Configuration\Configuration.ElasticSearch.cs:line 76
+2026-12-08 16:27:45.388 +07:00 [ERR] Error while start service [elasticsearch-service-x64]System.InvalidOperationException: Cannot start service elasticsearch-service-x64 on computer '.'. ---> System.ComponentModel.Win32Exception: The service cannot be started, either because it is disabled or because it has no enabled devices associated with it
+   --- End of inner exception stack trace ---
+   at System.ServiceProcess.ServiceController.Start(String[] args)
+   at STM_AnNinh.Core.Configuration.<>c__DisplayClass222_0.<StartServiceAsyn>b__0() in D:\BienBac\Sources\kho_qk\STMAnNinh\STM_AnNinh_Chay_KM_Avigilon\FaceRecognition\Core\Configuration\Configuration.ElasticSearch.cs:line 76
+2026-12-08 16:28:15.400 +07:00 [ERR] Error while start service [elasticsearch-service-x64]System.InvalidOperationException: Cannot start service elasticsearch-service-x64 on computer '.'. ---> System.ComponentModel.Win32Exception: The service cannot be started, either because it is disabled or because it has no enabled devices associated with it
+   --- End of inner exception stack trace ---
+   at System.ServiceProcess.ServiceController.Start(String[] args)
+   at STM_AnNinh.Core.Configuration.<>c__DisplayClass222_0.<StartServiceAsyn>b__0() in D:\BienBac\Sources\kho_qk\STMAnNinh\STM_AnNinh_Chay_KM_Avigilon\FaceRecognition\Core\Configuration\Configuration.ElasticSearch.cs:line 76
+2026-12-08 16:28:45.398 +07:00 [ERR] Error while start service [elasticsearch-service-x64]System.InvalidOperationException: Cannot start service elasticsearch-service-x64 on computer '.'. ---> System.ComponentModel.Win32Exception: The service cannot be started, either because it is disabled or because it has no enabled devices associated with it
+   --- End of inner exception stack trace ---
+   at System.ServiceProcess.ServiceController.Start(String[] args)
+   at STM_AnNinh.Core.Configuration.<>c__DisplayClass222_0.<StartServiceAsyn>b__0() in D:\BienBac\Sources\kho_qk\STMAnNinh\STM_AnNinh_Chay_KM_Avigilon\FaceRecognition\Core\Configuration\Configuration.ElasticSearch.cs:line 76
+2026-12-08 16:29:15.413 +07:00 [ERR] Error while start service [elasticsearch-service-x64]System.InvalidOperationException: Cannot start service elasticsearch-service-x64 on computer '.'. ---> System.ComponentModel.Win32Exception: The service cannot be started, either because it is disabled or because it has no enabled devices associated with it
+   --- End of inner exception stack trace ---
+   at System.ServiceProcess.ServiceController.Start(String[] args)
+   at STM_AnNinh.Core.Configuration.<>c__DisplayClass222_0.<StartServiceAsyn>b__0() in D:\BienBac\Sources\kho_qk\STMAnNinh\STM_AnNinh_Chay_KM_Avigilon\FaceRecognition\Core\Configuration\Configuration.ElasticSearch.cs:line 76
+2026-12-08 16:29:45.413 +07:00 [ERR] Error while start service [elasticsearch-service-x64]System.InvalidOperationException: Cannot start service elasticsearch-service-x64 on computer '.'. ---> System.ComponentModel.Win32Exception: The service cannot be started, either because it is disabled or because it has no enabled devices associated with it
+   --- End of inner exception stack trace ---
+   at System.ServiceProcess.ServiceController.Start(String[] args)
+   at STM_AnNinh.Core.Configuration.<>c__DisplayClass222_0.<StartServiceAsyn>b__0() in D:\BienBac\Sources\kho_qk\STMAnNinh\STM_AnNinh_Chay_KM_Avigilon\FaceRecognition\Core\Configuration\Configuration.ElasticSearch.cs:line 76
+2026-12-08 16:30:15.425 +07:00 [ERR] Error while start service [elasticsearch-service-x64]System.InvalidOperationException: Cannot start service elasticsearch-service-x64 on computer '.'. ---> System.ComponentModel.Win32Exception: The service cannot be started, either because it is disabled or because it has no enabled devices associated with it
+   --- End of inner exception stack trace ---
+   at System.ServiceProcess.ServiceController.Start(String[] args)
+   at STM_AnNinh.Core.Configuration.<>c__DisplayClass222_0.<StartServiceAsyn>b__0() in D:\BienBac\Sources\kho_qk\STMAnNinh\STM_AnNinh_Chay_KM_Avigilon\FaceRecognition\Core\Configuration\Configuration.ElasticSearch.cs:line 76
+2026-12-08 16:30:45.502 +07:00 [ERR] Error while start service [elasticsearch-service-x64]System.InvalidOperationException: Cannot start service elasticsearch-service-x64 on computer '.'. ---> System.ComponentModel.Win32Exception: The service cannot be started, either because it is disabled or because it has no enabled devices associated with it
+   --- End of inner exception stack trace ---
+   at System.ServiceProcess.ServiceController.Start(String[] args)
+   at STM_AnNinh.Core.Configuration.<>c__DisplayClass222_0.<StartServiceAsyn>b__0() in D:\BienBac\Sources\kho_qk\STMAnNinh\STM_AnNinh_Chay_KM_Avigilon\FaceRecognition\Core\Configuration\Configuration.ElasticSearch.cs:line 76
+2026-12-08 16:31:15.427 +07:00 [ERR] Error while start service [elasticsearch-service-x64]System.InvalidOperationException: Cannot start service elasticsearch-service-x64 on computer '.'. ---> System.ComponentModel.Win32Exception: The service cannot be started, either because it is disabled or because it has no enabled devices associated with it
+   --- End of inner exception stack trace ---
+   at System.ServiceProcess.ServiceController.Start(String[] args)
+   at STM_AnNinh.Core.Configuration.<>c__DisplayClass222_0.<StartServiceAsyn>b__0() in D:\BienBac\Sources\kho_qk\STMAnNinh\STM_AnNinh_Chay_KM_Avigilon\FaceRecognition\Core\Configuration\Configuration.ElasticSearch.cs:line 76
+2026-12-08 16:31:45.533 +07:00 [ERR] Error while start service [elasticsearch-service-x64]System.InvalidOperationException: Cannot start service elasticsearch-service-x64 on computer '.'. ---> System.ComponentModel.Win32Exception: The service cannot be started, either because it is disabled or because it has no enabled devices associated with it
+   --- End of inner exception stack trace ---
+   at System.ServiceProcess.ServiceController.Start(String[] args)
+   at STM_AnNinh.Core.Configuration.<>c__DisplayClass222_0.<StartServiceAsyn>b__0() in D:\BienBac\Sources\kho_qk\STMAnNinh\STM_AnNinh_Chay_KM_Avigilon\FaceRecognition\Core\Configuration\Configuration.ElasticSearch.cs:line 76
+2026-12-08 16:32:15.445 +07:00 [ERR] Error while start service [elasticsearch-service-x64]System.InvalidOperationException: Cannot start service elasticsearch-service-x64 on computer '.'. ---> System.ComponentModel.Win32Exception: The service cannot be started, either because it is disabled or because it has no enabled devices associated with it
+   --- End of inner exception stack trace ---
+   at System.ServiceProcess.ServiceController.Start(String[] args)
+   at STM_AnNinh.Core.Configuration.<>c__DisplayClass222_0.<StartServiceAsyn>b__0() in D:\BienBac\Sources\kho_qk\STMAnNinh\STM_AnNinh_Chay_KM_Avigilon\FaceRecognition\Core\Configuration\Configuration.ElasticSearch.cs:line 76
+2026-12-08 16:32:45.461 +07:00 [ERR] Error while start service [elasticsearch-service-x64]System.InvalidOperationException: Cannot start service elasticsearch-service-x64 on computer '.'. ---> System.ComponentModel.Win32Exception: The service cannot be started, either because it is disabled or because it has no enabled devices associated with it
+   --- End of inner exception stack trace ---
+   at System.ServiceProcess.ServiceController.Start(String[] args)
+   at STM_AnNinh.Core.Configuration.<>c__DisplayClass222_0.<StartServiceAsyn>b__0() in D:\BienBac\Sources\kho_qk\STMAnNinh\STM_AnNinh_Chay_KM_Avigilon\FaceRecognition\Core\Configuration\Configuration.ElasticSearch.cs:line 76
+2026-12-08 16:33:15.441 +07:00 [ERR] Error while start service [elasticsearch-service-x64]System.InvalidOperationException: Cannot start service elasticsearch-service-x64 on computer '.'. ---> System.ComponentModel.Win32Exception: The service cannot be started, either because it is disabled or because it has no enabled devices associated with it
+   --- End of inner exception stack trace ---
+   at System.ServiceProcess.ServiceController.Start(String[] args)
+   at STM_AnNinh.Core.Configuration.<>c__DisplayClass222_0.<StartServiceAsyn>b__0() in D:\BienBac\Sources\kho_qk\STMAnNinh\STM_AnNinh_Chay_KM_Avigilon\FaceRecognition\Core\Configuration\Configuration.ElasticSearch.cs:line 76
+2026-12-08 16:33:45.450 +07:00 [ERR] Error while start service [elasticsearch-service-x64]System.InvalidOperationException: Cannot start service elasticsearch-service-x64 on computer '.'. ---> System.ComponentModel.Win32Exception: The service cannot be started, either because it is disabled or because it has no enabled devices associated with it
+   --- End of inner exception stack trace ---
+   at System.ServiceProcess.ServiceController.Start(String[] args)
+   at STM_AnNinh.Core.Configuration.<>c__DisplayClass222_0.<StartServiceAsyn>b__0() in D:\BienBac\Sources\kho_qk\STMAnNinh\STM_AnNinh_Chay_KM_Avigilon\FaceRecognition\Core\Configuration\Configuration.ElasticSearch.cs:line 76
+2026-12-08 16:34:15.445 +07:00 [ERR] Error while start service [elasticsearch-service-x64]System.InvalidOperationException: Cannot start service elasticsearch-service-x64 on computer '.'. ---> System.ComponentModel.Win32Exception: The service cannot be started, either because it is disabled or because it has no enabled devices associated with it
+   --- End of inner exception stack trace ---
+   at System.ServiceProcess.ServiceController.Start(String[] args)
+   at STM_AnNinh.Core.Configuration.<>c__DisplayClass222_0.<StartServiceAsyn>b__0() in D:\BienBac\Sources\kho_qk\STMAnNinh\STM_AnNinh_Chay_KM_Avigilon\FaceRecognition\Core\Configuration\Configuration.ElasticSearch.cs:line 76
+2026-12-08 16:34:45.463 +07:00 [ERR] Error while start service [elasticsearch-service-x64]System.InvalidOperationException: Cannot start service elasticsearch-service-x64 on computer '.'. ---> System.ComponentModel.Win32Exception: The service cannot be started, either because it is disabled or because it has no enabled devices associated with it
+   --- End of inner exception stack trace ---
+   at System.ServiceProcess.ServiceController.Start(String[] args)
+   at STM_AnNinh.Core.Configuration.<>c__DisplayClass222_0.<StartServiceAsyn>b__0() in D:\BienBac\Sources\kho_qk\STMAnNinh\STM_AnNinh_Chay_KM_Avigilon\FaceRecognition\Core\Configuration\Configuration.ElasticSearch.cs:line 76
+2026-12-08 16:35:15.466 +07:00 [ERR] Error while start service [elasticsearch-service-x64]System.InvalidOperationException: Cannot start service elasticsearch-service-x64 on computer '.'. ---> System.ComponentModel.Win32Exception: The service cannot be started, either because it is disabled or because it has no enabled devices associated with it
+   --- End of inner exception stack trace ---
+   at System.ServiceProcess.ServiceController.Start(String[] args)
+   at STM_AnNinh.Core.Configuration.<>c__DisplayClass222_0.<StartServiceAsyn>b__0() in D:\BienBac\Sources\kho_qk\STMAnNinh\STM_AnNinh_Chay_KM_Avigilon\FaceRecognition\Core\Configuration\Configuration.ElasticSearch.cs:line 76
+2026-12-08 16:35:45.556 +07:00 [ERR] Error while start service [elasticsearch-service-x64]System.InvalidOperationException: Cannot start service elasticsearch-service-x64 on computer '.'. ---> System.ComponentModel.Win32Exception: The service cannot be started, either because it is disabled or because it has no enabled devices associated with it
+   --- End of inner exception stack trace ---
+   at System.ServiceProcess.ServiceController.Start(String[] args)
+   at STM_AnNinh.Core.Configuration.<>c__DisplayClass222_0.<StartServiceAsyn>b__0() in D:\BienBac\Sources\kho_qk\STMAnNinh\STM_AnNinh_Chay_KM_Avigilon\FaceRecognition\Core\Configuration\Configuration.ElasticSearch.cs:line 76
+2026-12-08 16:36:15.451 +07:00 [ERR] Error while start service [elasticsearch-service-x64]System.InvalidOperationException: Cannot start service elasticsearch-service-x64 on computer '.'. ---> System.ComponentModel.Win32Exception: The service cannot be started, either because it is disabled or because it has no enabled devices associated with it
+   --- End of inner exception stack trace ---
+   at System.ServiceProcess.ServiceController.Start(String[] args)
+   at STM_AnNinh.Core.Configuration.<>c__DisplayClass222_0.<StartServiceAsyn>b__0() in D:\BienBac\Sources\kho_qk\STMAnNinh\STM_AnNinh_Chay_KM_Avigilon\FaceRecognition\Core\Configuration\Configuration.ElasticSearch.cs:line 76
+2026-12-08 16:36:55.579 +07:00 [INF] ########################################################################################
+2026-12-08 16:36:55.599 +07:00 [INF] Start Application
+2026-12-08 16:36:55.717 +07:00 [INF] Camera 1: enable=True, type=PanasonicPro, source=14.160.24.111:82
+2026-12-08 16:36:55.717 +07:00 [INF] Camera 2: enable=True, type=PanasonicPro, source=14.248.94.114:82
+2026-12-08 16:36:55.717 +07:00 [INF] Camera 3: enable=True, type=PanasonicPro, source=14.248.83.91:82
+2026-12-08 16:36:55.717 +07:00 [INF] Camera 4: enable=True, type=PanasonicPro, source=14.248.80.95:81
+2026-12-08 16:36:55.717 +07:00 [INF] Camera 5: enable=False, type=VideoFile, source=D:\Khoqk\Videos\khói cháy 4.avi
+2026-12-08 16:36:55.717 +07:00 [INF] Camera 6: enable=False, type=PanasonicPro, source=14.232.208.82:83
+2026-12-08 16:36:55.717 +07:00 [INF] Camera 7: enable=False, type=PanasonicPro, source=14.248.80.176:82
+2026-12-08 16:36:55.717 +07:00 [INF] Camera 8: enable=True, type=VideoFile, source=D:\Khoqk\Videos\khói cháy 6.avi
+2026-12-08 16:36:55.718 +07:00 [INF] Camera 9: enable=True, type=VideoFile, source=D:\Khoqk\Videos\khói cháy 7.avi
+2026-12-08 16:36:55.954 +07:00 [INF] Dựng lưới video 5 hàng x 2 cột
+2026-12-08 16:36:56.029 +07:00 [INF] Start Lane Analyze - Camera
+2026-12-08 16:36:56.037 +07:00 [INF] Start Lane Analyze - Camera
+2026-12-08 16:36:56.046 +07:00 [INF] Start Lane Analyze - Camera
+2026-12-08 16:36:56.053 +07:00 [INF] Start Lane Analyze - Camera
+2026-12-08 16:36:56.055 +07:00 [INF] Camera 14.160.24.111:82 dùng RTSP qua HTTP
+2026-12-08 16:36:56.063 +07:00 [INF] Camera 14.248.94.114:82 dùng RTSP qua HTTP
+2026-12-08 16:36:56.063 +07:00 [INF] Camera 14.248.83.91:82 dùng RTSP qua HTTP
+2026-12-08 16:36:56.074 +07:00 [INF] Camera 14.248.80.95:81 dùng RTSP qua HTTP
+2026-12-08 16:38:19.253 +07:00 [INF] ########################################################################################
+2026-12-08 16:38:19.273 +07:00 [INF] Start Application
+2026-12-08 16:38:19.387 +07:00 [INF] Camera 1: enable=True, type=PanasonicPro, source=14.160.24.111:82
+2026-12-08 16:38:19.387 +07:00 [INF] Camera 2: enable=True, type=PanasonicPro, source=14.248.94.114:82
+2026-12-08 16:38:19.387 +07:00 [INF] Camera 3: enable=True, type=PanasonicPro, source=14.248.83.91:82
+2026-12-08 16:38:19.387 +07:00 [INF] Camera 4: enable=True, type=PanasonicPro, source=14.248.80.95:81
+2026-12-08 16:38:19.387 +07:00 [INF] Camera 5: enable=False, type=VideoFile, source=D:\Khoqk\Videos\khói cháy 4.avi
+2026-12-08 16:38:19.387 +07:00 [INF] Camera 6: enable=False, type=PanasonicPro, source=14.232.208.82:83
+2026-12-08 16:38:19.387 +07:00 [INF] Camera 7: enable=False, type=PanasonicPro, source=14.248.80.176:82
+2026-12-08 16:38:19.387 +07:00 [INF] Camera 8: enable=True, type=VideoFile, source=D:\Khoqk\Videos\khói cháy 6.avi
+2026-12-08 16:38:19.387 +07:00 [INF] Camera 9: enable=True, type=VideoFile, source=D:\Khoqk\Videos\khói cháy 7.avi
+2026-12-08 16:38:19.585 +07:00 [INF] Dựng lưới video 5 hàng x 2 cột
+2026-12-08 16:38:19.660 +07:00 [INF] Start Lane Analyze - Camera
+2026-12-08 16:38:19.669 +07:00 [INF] Start Lane Analyze - Camera
+2026-12-08 16:38:19.677 +07:00 [INF] Start Lane Analyze - Camera
+2026-12-08 16:38:19.685 +07:00 [INF] Start Lane Analyze - Camera
+2026-12-08 16:38:19.695 +07:00 [INF] Camera 14.248.94.114:82 dùng RTSP qua HTTP
+2026-12-08 16:38:19.701 +07:00 [INF] Camera 14.160.24.111:82 dùng RTSP qua HTTP
+2026-12-08 16:38:19.701 +07:00 [INF] Camera 14.248.83.91:82 dùng RTSP qua HTTP
+2026-12-08 16:38:19.717 +07:00 [INF] Camera 14.248.80.95:81 dùng RTSP qua HTTP
+2026-12-08 16:38:34.403 +07:00 [INF] Login: Quản trị viên
+2026-12-08 16:38:34.461 +07:00 [WRN] Giao diện bị đứng 718 ms; tác vụ hiển thị gần nhất: ; hàng đợi: 0; GC0/1/2: 25/8/7; RAM quản lý: 7 MB
+2026-12-08 16:38:49.660 +07:00 [ERR] Error while start service [elasticsearch-service-x64]System.InvalidOperationException: Cannot start service elasticsearch-service-x64 on computer '.'. ---> System.ComponentModel.Win32Exception: The service cannot be started, either because it is disabled or because it has no enabled devices associated with it
+   --- End of inner exception stack trace ---
+   at System.ServiceProcess.ServiceController.Start(String[] args)
+   at STM_AnNinh.Core.Configuration.<>c__DisplayClass222_0.<StartServiceAsyn>b__0() in D:\BienBac\Sources\kho_qk\STMAnNinh\STM_AnNinh_Chay_KM_Avigilon\FaceRecognition\Core\Configuration\Configuration.ElasticSearch.cs:line 76
+2026-12-08 16:38:54.056 +07:00 [WRN] Giao diện bị đứng 173 ms; tác vụ hiển thị gần nhất: ; hàng đợi: 0; GC0/1/2: 93/18/17; RAM quản lý: 7 MB
+2026-12-08 16:39:05.977 +07:00 [INF] Stop Lane Analyze - Camera
+2026-12-08 16:39:05.977 +07:00 [INF] Stop Lane Analyze - Camera
+2026-12-08 16:39:05.979 +07:00 [INF] Stop Lane Analyze - Camera
+2026-12-08 16:39:05.979 +07:00 [INF] Stop Lane Analyze - Camera
+2026-12-08 16:39:05.979 +07:00 [INF] Stop Lane Analyze - Camera
+2026-12-08 16:39:05.980 +07:00 [INF] Stop Lane Analyze - Camera
+2026-12-08 16:39:05.983 +07:00 [INF] RTSP qua HTTP 14.160.24.111:82: đóng 1 phiên để ngắt camera
+2026-12-08 16:39:05.984 +07:00 [INF] Gửi tín hiệu dừng camera 1: 2 ms
+2026-12-08 16:39:05.984 +07:00 [INF] RTSP qua HTTP 14.248.94.114:82: đóng 1 phiên để ngắt camera
+2026-12-08 16:39:05.984 +07:00 [INF] Gửi tín hiệu dừng camera 2: 0 ms
+2026-12-08 16:39:05.984 +07:00 [INF] RTSP qua HTTP 14.248.83.91:82: đóng 1 phiên để ngắt camera
+2026-12-08 16:39:05.984 +07:00 [INF] Gửi tín hiệu dừng camera 3: 0 ms
+2026-12-08 16:39:05.984 +07:00 [INF] RTSP qua HTTP 14.248.80.95:81: đóng 1 phiên để ngắt camera
+2026-12-08 16:39:05.984 +07:00 [INF] Gửi tín hiệu dừng camera 4: 0 ms
+2026-12-08 16:39:05.984 +07:00 [INF] Gửi tín hiệu dừng camera 8: 0 ms
+2026-12-08 16:39:05.984 +07:00 [INF] Gửi tín hiệu dừng camera 9: 0 ms
+2026-12-08 16:39:05.985 +07:00 [INF] RTSP qua HTTP 14.160.24.111:82 đóng kết nối: Unable to read data from the transport connection: A blocking operation was interrupted by a call to WSACancelBlockingCall.
+2026-12-08 16:39:05.985 +07:00 [INF] RTSP 14.160.24.111:82 ngừng nhận từ camera: Unable to read data from the transport connection: A blocking operation was interrupted by a call to WSACancelBlockingCall.
+2026-12-08 16:39:05.985 +07:00 [INF] RTSP 14.248.80.95:81 ngừng nhận từ camera: Unable to read data from the transport connection: A blocking operation was interrupted by a call to WSACancelBlockingCall.
+2026-12-08 16:39:06.017 +07:00 [INF] RTSP qua HTTP 14.248.80.95:81 đóng kết nối: Unable to read data from the transport connection: A blocking operation was interrupted by a call to WSACancelBlockingCall.
+2026-12-08 16:39:06.017 +07:00 [INF] RTSP qua HTTP 14.248.94.114:82 đóng kết nối: Unable to read data from the transport connection: A blocking operation was interrupted by a call to WSACancelBlockingCall.
+2026-12-08 16:39:06.021 +07:00 [INF] RTSP qua HTTP 14.248.83.91:82 đóng kết nối: Unable to read data from the transport connection: A blocking operation was interrupted by a call to WSACancelBlockingCall.
+2026-12-08 16:39:06.035 +07:00 [INF] RTSP 14.248.94.114:82 ngừng nhận từ camera: Unable to read data from the transport connection: A blocking operation was interrupted by a call to WSACancelBlockingCall.
+2026-12-08 16:39:06.043 +07:00 [INF] RTSP 14.248.83.91:82 ngừng nhận từ camera: Unable to read data from the transport connection: A blocking operation was interrupted by a call to WSACancelBlockingCall.
+2026-12-08 16:39:06.053 +07:00 [INF] Ngắt camera 1: 68 ms
+2026-12-08 16:39:06.055 +07:00 [INF] Ngắt camera 2: 2 ms
+2026-12-08 16:39:06.059 +07:00 [INF] Ngắt camera 3: 2 ms
+2026-12-08 16:39:06.062 +07:00 [INF] Ngắt camera 4: 3 ms
+2026-12-08 16:39:06.062 +07:00 [INF] Ngắt camera 8: 0 ms
+2026-12-08 16:39:06.062 +07:00 [INF] Ngắt camera 9: 0 ms
+2026-12-08 16:39:06.312 +07:00 [WRN] Giao diện bị đứng 353 ms; tác vụ hiển thị gần nhất: ; hàng đợi: 0; GC0/1/2: 134/25/23; RAM quản lý: 10 MB
+2026-12-08 16:39:19.581 +07:00 [ERR] Error while start service [elasticsearch-service-x64]System.InvalidOperationException: Cannot start service elasticsearch-service-x64 on computer '.'. ---> System.ComponentModel.Win32Exception: The service cannot be started, either because it is disabled or because it has no enabled devices associated with it
+   --- End of inner exception stack trace ---
+   at System.ServiceProcess.ServiceController.Start(String[] args)
+   at STM_AnNinh.Core.Configuration.<>c__DisplayClass222_0.<StartServiceAsyn>b__0() in D:\BienBac\Sources\kho_qk\STMAnNinh\STM_AnNinh_Chay_KM_Avigilon\FaceRecognition\Core\Configuration\Configuration.ElasticSearch.cs:line 76
+2026-12-08 16:39:21.004 +07:00 [INF] RTSP qua HTTP 14.160.24.111:82: đóng 1 phiên để ngắt camera
+2026-12-08 16:39:21.004 +07:00 [INF] RTSP qua HTTP 14.160.24.111:82 đóng kết nối: Unable to read data from the transport connection: A blocking operation was interrupted by a call to WSACancelBlockingCall.
+2026-12-08 16:39:21.004 +07:00 [INF] RTSP 14.160.24.111:82 ngừng nhận từ camera: Unable to read data from the transport connection: A blocking operation was interrupted by a call to WSACancelBlockingCall.
+2026-12-08 16:39:22.706 +07:00 [INF] Start Lane Analyze - Camera
+2026-12-08 16:39:22.716 +07:00 [INF] Start Lane Analyze - Camera
+2026-12-08 16:39:22.726 +07:00 [INF] Start Lane Analyze - Camera
+2026-12-08 16:39:22.738 +07:00 [INF] Start Lane Analyze - Camera
+2026-12-08 16:39:49.596 +07:00 [ERR] Error while start service [elasticsearch-service-x64]System.InvalidOperationException: Cannot start service elasticsearch-service-x64 on computer '.'. ---> System.ComponentModel.Win32Exception: The service cannot be started, either because it is disabled or because it has no enabled devices associated with it
+   --- End of inner exception stack trace ---
+   at System.ServiceProcess.ServiceController.Start(String[] args)
+   at STM_AnNinh.Core.Configuration.<>c__DisplayClass222_0.<StartServiceAsyn>b__0() in D:\BienBac\Sources\kho_qk\STMAnNinh\STM_AnNinh_Chay_KM_Avigilon\FaceRecognition\Core\Configuration\Configuration.ElasticSearch.cs:line 76
+2026-12-08 16:40:19.592 +07:00 [ERR] Error while start service [elasticsearch-service-x64]System.InvalidOperationException: Cannot start service elasticsearch-service-x64 on computer '.'. ---> System.ComponentModel.Win32Exception: The service cannot be started, either because it is disabled or because it has no enabled devices associated with it
+   --- End of inner exception stack trace ---
+   at System.ServiceProcess.ServiceController.Start(String[] args)
+   at STM_AnNinh.Core.Configuration.<>c__DisplayClass222_0.<StartServiceAsyn>b__0() in D:\BienBac\Sources\kho_qk\STMAnNinh\STM_AnNinh_Chay_KM_Avigilon\FaceRecognition\Core\Configuration\Configuration.ElasticSearch.cs:line 76
+2026-12-08 16:40:49.592 +07:00 [INF] Cap nhat thong tin CMS-AIS 08/12/2026 16:40:49
+2026-12-08 16:40:49.592 +07:00 [INF] Cap nhat thong tin CAM CMS-AIS 08/12/2026 16:40:49
+2026-12-08 16:40:49.594 +07:00 [ERR] Error while start service [elasticsearch-service-x64]System.InvalidOperationException: Cannot start service elasticsearch-service-x64 on computer '.'. ---> System.ComponentModel.Win32Exception: The service cannot be started, either because it is disabled or because it has no enabled devices associated with it
+   --- End of inner exception stack trace ---
+   at System.ServiceProcess.ServiceController.Start(String[] args)
+   at STM_AnNinh.Core.Configuration.<>c__DisplayClass222_0.<StartServiceAsyn>b__0() in D:\BienBac\Sources\kho_qk\STMAnNinh\STM_AnNinh_Chay_KM_Avigilon\FaceRecognition\Core\Configuration\Configuration.ElasticSearch.cs:line 76
+2026-12-08 16:40:50.621 +07:00 [INF] Camera 1: enable=True, type=PanasonicPro, source=14.160.24.111:82
+2026-12-08 16:40:50.621 +07:00 [INF] Camera 2: enable=True, type=PanasonicPro, source=14.248.94.114:82
+2026-12-08 16:40:50.621 +07:00 [INF] Camera 3: enable=True, type=PanasonicPro, source=14.248.83.91:82
+2026-12-08 16:40:50.621 +07:00 [INF] Camera 4: enable=True, type=PanasonicPro, source=14.248.80.95:81
+2026-12-08 16:40:50.621 +07:00 [INF] Camera 5: enable=False, type=VideoFile, source=D:\Khoqk\Videos\khói cháy 4.avi
+2026-12-08 16:40:50.621 +07:00 [INF] Camera 6: enable=False, type=PanasonicPro, source=14.232.208.82:83
+2026-12-08 16:40:50.621 +07:00 [INF] Camera 7: enable=False, type=PanasonicPro, source=14.248.80.176:82
+2026-12-08 16:40:50.621 +07:00 [INF] Camera 8: enable=True, type=VideoFile, source=D:\Khoqk\Videos\khói cháy 6.avi
+2026-12-08 16:40:50.621 +07:00 [INF] Camera 9: enable=True, type=VideoFile, source=D:\Khoqk\Videos\khói cháy 7.avi
+2026-12-08 16:40:50.748 +07:00 [INF] Camera 1: enable=True, type=PanasonicPro, source=14.160.24.111:82
+2026-12-08 16:40:50.748 +07:00 [INF] Camera 2: enable=True, type=PanasonicPro, source=14.248.94.114:82
+2026-12-08 16:40:50.748 +07:00 [INF] Camera 3: enable=True, type=PanasonicPro, source=14.248.83.91:82
+2026-12-08 16:40:50.748 +07:00 [INF] Camera 4: enable=True, type=PanasonicPro, source=14.248.80.95:81
+2026-12-08 16:40:50.748 +07:00 [INF] Camera 5: enable=False, type=VideoFile, source=D:\Khoqk\Videos\khói cháy 4.avi
+2026-12-08 16:40:50.748 +07:00 [INF] Camera 6: enable=False, type=PanasonicPro, source=14.232.208.82:83
+2026-12-08 16:40:50.748 +07:00 [INF] Camera 7: enable=False, type=PanasonicPro, source=14.248.80.176:82
+2026-12-08 16:40:50.748 +07:00 [INF] Camera 8: enable=True, type=VideoFile, source=D:\Khoqk\Videos\khói cháy 6.avi
+2026-12-08 16:40:50.748 +07:00 [INF] Camera 9: enable=True, type=VideoFile, source=D:\Khoqk\Videos\khói cháy 7.avi
+2026-12-08 16:41:19.592 +07:00 [ERR] Error while start service [elasticsearch-service-x64]System.InvalidOperationException: Cannot start service elasticsearch-service-x64 on computer '.'. ---> System.ComponentModel.Win32Exception: The service cannot be started, either because it is disabled or because it has no enabled devices associated with it
+   --- End of inner exception stack trace ---
+   at System.ServiceProcess.ServiceController.Start(String[] args)
+   at STM_AnNinh.Core.Configuration.<>c__DisplayClass222_0.<StartServiceAsyn>b__0() in D:\BienBac\Sources\kho_qk\STMAnNinh\STM_AnNinh_Chay_KM_Avigilon\FaceRecognition\Core\Configuration\Configuration.ElasticSearch.cs:line 76
+2026-12-08 16:41:49.601 +07:00 [ERR] Error while start service [elasticsearch-service-x64]System.InvalidOperationException: Cannot start service elasticsearch-service-x64 on computer '.'. ---> System.ComponentModel.Win32Exception: The service cannot be started, either because it is disabled or because it has no enabled devices associated with it
+   --- End of inner exception stack trace ---
+   at System.ServiceProcess.ServiceController.Start(String[] args)
+   at STM_AnNinh.Core.Configuration.<>c__DisplayClass222_0.<StartServiceAsyn>b__0() in D:\BienBac\Sources\kho_qk\STMAnNinh\STM_AnNinh_Chay_KM_Avigilon\FaceRecognition\Core\Configuration\Configuration.ElasticSearch.cs:line 76
+2026-12-08 16:42:19.642 +07:00 [ERR] Error while start service [elasticsearch-service-x64]System.InvalidOperationException: Cannot start service elasticsearch-service-x64 on computer '.'. ---> System.ComponentModel.Win32Exception: The service cannot be started, either because it is disabled or because it has no enabled devices associated with it
+   --- End of inner exception stack trace ---
+   at System.ServiceProcess.ServiceController.Start(String[] args)
+   at STM_AnNinh.Core.Configuration.<>c__DisplayClass222_0.<StartServiceAsyn>b__0() in D:\BienBac\Sources\kho_qk\STMAnNinh\STM_AnNinh_Chay_KM_Avigilon\FaceRecognition\Core\Configuration\Configuration.ElasticSearch.cs:line 76
+2026-12-08 16:42:49.595 +07:00 [ERR] Error while start service [elasticsearch-service-x64]System.InvalidOperationException: Cannot start service elasticsearch-service-x64 on computer '.'. ---> System.ComponentModel.Win32Exception: The service cannot be started, either because it is disabled or because it has no enabled devices associated with it
+   --- End of inner exception stack trace ---
+   at System.ServiceProcess.ServiceController.Start(String[] args)
+   at STM_AnNinh.Core.Configuration.<>c__DisplayClass222_0.<StartServiceAsyn>b__0() in D:\BienBac\Sources\kho_qk\STMAnNinh\STM_AnNinh_Chay_KM_Avigilon\FaceRecognition\Core\Configuration\Configuration.ElasticSearch.cs:line 76
+2026-12-08 16:42:51.235 +07:00 [WRN] Giao diện bị đứng 197 ms; tác vụ hiển thị gần nhất: ; hàng đợi: 0; GC0/1/2: 347/128/125; RAM quản lý: 9 MB
+2026-12-08 16:43:19.815 +07:00 [ERR] Error while start service [elasticsearch-service-x64]System.InvalidOperationException: Cannot start service elasticsearch-service-x64 on computer '.'. ---> System.ComponentModel.Win32Exception: The service cannot be started, either because it is disabled or because it has no enabled devices associated with it
+   --- End of inner exception stack trace ---
+   at System.ServiceProcess.ServiceController.Start(String[] args)
+   at STM_AnNinh.Core.Configuration.<>c__DisplayClass222_0.<StartServiceAsyn>b__0() in D:\BienBac\Sources\kho_qk\STMAnNinh\STM_AnNinh_Chay_KM_Avigilon\FaceRecognition\Core\Configuration\Configuration.ElasticSearch.cs:line 76
+2026-12-08 16:43:49.628 +07:00 [ERR] Error while start service [elasticsearch-service-x64]System.InvalidOperationException: Cannot start service elasticsearch-service-x64 on computer '.'. ---> System.ComponentModel.Win32Exception: The service cannot be started, either because it is disabled or because it has no enabled devices associated with it
+   --- End of inner exception stack trace ---
+   at System.ServiceProcess.ServiceController.Start(String[] args)
+   at STM_AnNinh.Core.Configuration.<>c__DisplayClass222_0.<StartServiceAsyn>b__0() in D:\BienBac\Sources\kho_qk\STMAnNinh\STM_AnNinh_Chay_KM_Avigilon\FaceRecognition\Core\Configuration\Configuration.ElasticSearch.cs:line 76
+2026-12-08 16:44:04.697 +07:00 [INF] ########################################################################################
+2026-12-08 16:44:04.718 +07:00 [INF] Start Application
+2026-12-08 16:44:04.831 +07:00 [INF] Camera 1: enable=True, type=PanasonicPro, source=14.160.24.111:82
+2026-12-08 16:44:04.831 +07:00 [INF] Camera 2: enable=True, type=PanasonicPro, source=14.248.94.114:82
+2026-12-08 16:44:04.831 +07:00 [INF] Camera 3: enable=True, type=PanasonicPro, source=14.248.83.91:82
+2026-12-08 16:44:04.831 +07:00 [INF] Camera 4: enable=True, type=PanasonicPro, source=14.248.80.95:81
+2026-12-08 16:44:04.831 +07:00 [INF] Camera 5: enable=False, type=VideoFile, source=D:\Khoqk\Videos\khói cháy 4.avi
+2026-12-08 16:44:04.831 +07:00 [INF] Camera 6: enable=False, type=PanasonicPro, source=14.232.208.82:83
+2026-12-08 16:44:04.831 +07:00 [INF] Camera 7: enable=False, type=PanasonicPro, source=14.248.80.176:82
+2026-12-08 16:44:04.831 +07:00 [INF] Camera 8: enable=True, type=VideoFile, source=D:\Khoqk\Videos\khói cháy 6.avi
+2026-12-08 16:44:04.831 +07:00 [INF] Camera 9: enable=True, type=VideoFile, source=D:\Khoqk\Videos\khói cháy 7.avi
+2026-12-08 16:44:05.021 +07:00 [INF] Dựng lưới video 5 hàng x 2 cột
+2026-12-08 16:44:05.099 +07:00 [INF] Start Lane Analyze - Camera
+2026-12-08 16:44:05.106 +07:00 [INF] Start Lane Analyze - Camera
+2026-12-08 16:44:05.113 +07:00 [INF] Start Lane Analyze - Camera
+2026-12-08 16:44:05.123 +07:00 [INF] Start Lane Analyze - Camera
+2026-12-08 16:44:05.128 +07:00 [INF] Camera 14.160.24.111:82 dùng RTSP qua HTTP
+2026-12-08 16:44:05.132 +07:00 [INF] Camera 14.248.83.91:82 dùng RTSP qua HTTP
+2026-12-08 16:44:05.132 +07:00 [INF] Camera 14.248.94.114:82 dùng RTSP qua HTTP
+2026-12-08 16:44:05.173 +07:00 [INF] Camera 14.248.80.95:81 dùng RTSP qua HTTP
+2026-12-08 16:44:10.190 +07:00 [INF] Login: Quản trị viên
+2026-12-08 16:44:10.238 +07:00 [WRN] Giao diện bị đứng 807 ms; tác vụ hiển thị gần nhất: ; hàng đợi: 0; GC0/1/2: 16/3/2; RAM quản lý: 11 MB
+2026-12-08 16:44:35.013 +07:00 [ERR] Error while start service [elasticsearch-service-x64]System.InvalidOperationException: Cannot start service elasticsearch-service-x64 on computer '.'. ---> System.ComponentModel.Win32Exception: The service cannot be started, either because it is disabled or because it has no enabled devices associated with it
+   --- End of inner exception stack trace ---
+   at System.ServiceProcess.ServiceController.Start(String[] args)
+   at STM_AnNinh.Core.Configuration.<>c__DisplayClass222_0.<StartServiceAsyn>b__0() in D:\BienBac\Sources\kho_qk\STMAnNinh\STM_AnNinh_Chay_KM_Avigilon\FaceRecognition\Core\Configuration\Configuration.ElasticSearch.cs:line 76
+2026-12-08 16:45:05.026 +07:00 [ERR] Error while start service [elasticsearch-service-x64]System.InvalidOperationException: Cannot start service elasticsearch-service-x64 on computer '.'. ---> System.ComponentModel.Win32Exception: The service cannot be started, either because it is disabled or because it has no enabled devices associated with it
+   --- End of inner exception stack trace ---
+   at System.ServiceProcess.ServiceController.Start(String[] args)
+   at STM_AnNinh.Core.Configuration.<>c__DisplayClass222_0.<StartServiceAsyn>b__0() in D:\BienBac\Sources\kho_qk\STMAnNinh\STM_AnNinh_Chay_KM_Avigilon\FaceRecognition\Core\Configuration\Configuration.ElasticSearch.cs:line 76
+2026-12-08 16:45:35.010 +07:00 [ERR] Error while start service [elasticsearch-service-x64]System.InvalidOperationException: Cannot start service elasticsearch-service-x64 on computer '.'. ---> System.ComponentModel.Win32Exception: The service cannot be started, either because it is disabled or because it has no enabled devices associated with it
+   --- End of inner exception stack trace ---
+   at System.ServiceProcess.ServiceController.Start(String[] args)
+   at STM_AnNinh.Core.Configuration.<>c__DisplayClass222_0.<StartServiceAsyn>b__0() in D:\BienBac\Sources\kho_qk\STMAnNinh\STM_AnNinh_Chay_KM_Avigilon\FaceRecognition\Core\Configuration\Configuration.ElasticSearch.cs:line 76
+2026-12-08 16:46:05.007 +07:00 [ERR] Error while start service [elasticsearch-service-x64]System.InvalidOperationException: Cannot start service elasticsearch-service-x64 on computer '.'. ---> System.ComponentModel.Win32Exception: The service cannot be started, either because it is disabled or because it has no enabled devices associated with it
+   --- End of inner exception stack trace ---
+   at System.ServiceProcess.ServiceController.Start(String[] args)
+   at STM_AnNinh.Core.Configuration.<>c__DisplayClass222_0.<StartServiceAsyn>b__0() in D:\BienBac\Sources\kho_qk\STMAnNinh\STM_AnNinh_Chay_KM_Avigilon\FaceRecognition\Core\Configuration\Configuration.ElasticSearch.cs:line 76
+2026-12-08 16:46:35.028 +07:00 [ERR] Error while start service [elasticsearch-service-x64]System.InvalidOperationException: Cannot start service elasticsearch-service-x64 on computer '.'. ---> System.ComponentModel.Win32Exception: The service cannot be started, either because it is disabled or because it has no enabled devices associated with it
+   --- End of inner exception stack trace ---
+   at System.ServiceProcess.ServiceController.Start(String[] args)
+   at STM_AnNinh.Core.Configuration.<>c__DisplayClass222_0.<StartServiceAsyn>b__0() in D:\BienBac\Sources\kho_qk\STMAnNinh\STM_AnNinh_Chay_KM_Avigilon\FaceRecognition\Core\Configuration\Configuration.ElasticSearch.cs:line 76
+2026-12-08 16:47:05.073 +07:00 [ERR] Error while start service [elasticsearch-service-x64]System.InvalidOperationException: Cannot start service elasticsearch-service-x64 on computer '.'. ---> System.ComponentModel.Win32Exception: The service cannot be started, either because it is disabled or because it has no enabled devices associated with it
+   --- End of inner exception stack trace ---
+   at System.ServiceProcess.ServiceController.Start(String[] args)
+   at STM_AnNinh.Core.Configuration.<>c__DisplayClass222_0.<StartServiceAsyn>b__0() in D:\BienBac\Sources\kho_qk\STMAnNinh\STM_AnNinh_Chay_KM_Avigilon\FaceRecognition\Core\Configuration\Configuration.ElasticSearch.cs:line 76
+2026-12-08 16:47:35.036 +07:00 [ERR] Error while start service [elasticsearch-service-x64]System.InvalidOperationException: Cannot start service elasticsearch-service-x64 on computer '.'. ---> System.ComponentModel.Win32Exception: The service cannot be started, either because it is disabled or because it has no enabled devices associated with it
+   --- End of inner exception stack trace ---
+   at System.ServiceProcess.ServiceController.Start(String[] args)
+   at STM_AnNinh.Core.Configuration.<>c__DisplayClass222_0.<StartServiceAsyn>b__0() in D:\BienBac\Sources\kho_qk\STMAnNinh\STM_AnNinh_Chay_KM_Avigilon\FaceRecognition\Core\Configuration\Configuration.ElasticSearch.cs:line 76
+2026-12-08 16:47:49.435 +07:00 [WRN] Giao diện bị đứng 240 ms; tác vụ hiển thị gần nhất: ; hàng đợi: 0; GC0/1/2: 538/115/109; RAM quản lý: 6 MB
+2026-12-08 16:48:05.041 +07:00 [ERR] Error while start service [elasticsearch-service-x64]System.InvalidOperationException: Cannot start service elasticsearch-service-x64 on computer '.'. ---> System.ComponentModel.Win32Exception: The service cannot be started, either because it is disabled or because it has no enabled devices associated with it
+   --- End of inner exception stack trace ---
+   at System.ServiceProcess.ServiceController.Start(String[] args)
+   at STM_AnNinh.Core.Configuration.<>c__DisplayClass222_0.<StartServiceAsyn>b__0() in D:\BienBac\Sources\kho_qk\STMAnNinh\STM_AnNinh_Chay_KM_Avigilon\FaceRecognition\Core\Configuration\Configuration.ElasticSearch.cs:line 76
+2026-12-08 16:48:35.037 +07:00 [ERR] Error while start service [elasticsearch-service-x64]System.InvalidOperationException: Cannot start service elasticsearch-service-x64 on computer '.'. ---> System.ComponentModel.Win32Exception: The service cannot be started, either because it is disabled or because it has no enabled devices associated with it
+   --- End of inner exception stack trace ---
+   at System.ServiceProcess.ServiceController.Start(String[] args)
+   at STM_AnNinh.Core.Configuration.<>c__DisplayClass222_0.<StartServiceAsyn>b__0() in D:\BienBac\Sources\kho_qk\STMAnNinh\STM_AnNinh_Chay_KM_Avigilon\FaceRecognition\Core\Configuration\Configuration.ElasticSearch.cs:line 76
+2026-12-08 16:49:05.157 +07:00 [ERR] Error while start service [elasticsearch-service-x64]System.InvalidOperationException: Cannot start service elasticsearch-service-x64 on computer '.'. ---> System.ComponentModel.Win32Exception: The service cannot be started, either because it is disabled or because it has no enabled devices associated with it
+   --- End of inner exception stack trace ---
+   at System.ServiceProcess.ServiceController.Start(String[] args)
+   at STM_AnNinh.Core.Configuration.<>c__DisplayClass222_0.<StartServiceAsyn>b__0() in D:\BienBac\Sources\kho_qk\STMAnNinh\STM_AnNinh_Chay_KM_Avigilon\FaceRecognition\Core\Configuration\Configuration.ElasticSearch.cs:line 76
+2026-12-08 16:49:20.517 +07:00 [WRN] Giao diện bị đứng 259 ms; tác vụ hiển thị gần nhất: ; hàng đợi: 0; GC0/1/2: 656/159/153; RAM quản lý: 8 MB
+2026-12-08 16:49:35.042 +07:00 [ERR] Error while start service [elasticsearch-service-x64]System.InvalidOperationException: Cannot start service elasticsearch-service-x64 on computer '.'. ---> System.ComponentModel.Win32Exception: The service cannot be started, either because it is disabled or because it has no enabled devices associated with it
+   --- End of inner exception stack trace ---
+   at System.ServiceProcess.ServiceController.Start(String[] args)
+   at STM_AnNinh.Core.Configuration.<>c__DisplayClass222_0.<StartServiceAsyn>b__0() in D:\BienBac\Sources\kho_qk\STMAnNinh\STM_AnNinh_Chay_KM_Avigilon\FaceRecognition\Core\Configuration\Configuration.ElasticSearch.cs:line 76
+2026-12-08 16:50:05.031 +07:00 [ERR] Error while start service [elasticsearch-service-x64]System.InvalidOperationException: Cannot start service elasticsearch-service-x64 on computer '.'. ---> System.ComponentModel.Win32Exception: The service cannot be started, either because it is disabled or because it has no enabled devices associated with it
+   --- End of inner exception stack trace ---
+   at System.ServiceProcess.ServiceController.Start(String[] args)
+   at STM_AnNinh.Core.Configuration.<>c__DisplayClass222_0.<StartServiceAsyn>b__0() in D:\BienBac\Sources\kho_qk\STMAnNinh\STM_AnNinh_Chay_KM_Avigilon\FaceRecognition\Core\Configuration\Configuration.ElasticSearch.cs:line 76
+2026-12-08 16:50:35.045 +07:00 [ERR] Error while start service [elasticsearch-service-x64]System.InvalidOperationException: Cannot start service elasticsearch-service-x64 on computer '.'. ---> System.ComponentModel.Win32Exception: The service cannot be started, either because it is disabled or because it has no enabled devices associated with it
+   --- End of inner exception stack trace ---
+   at System.ServiceProcess.ServiceController.Start(String[] args)
+   at STM_AnNinh.Core.Configuration.<>c__DisplayClass222_0.<StartServiceAsyn>b__0() in D:\BienBac\Sources\kho_qk\STMAnNinh\STM_AnNinh_Chay_KM_Avigilon\FaceRecognition\Core\Configuration\Configuration.ElasticSearch.cs:line 76
+2026-12-08 16:51:05.087 +07:00 [ERR] Error while start service [elasticsearch-service-x64]System.InvalidOperationException: Cannot start service elasticsearch-service-x64 on computer '.'. ---> System.ComponentModel.Win32Exception: The service cannot be started, either because it is disabled or because it has no enabled devices associated with it
+   --- End of inner exception stack trace ---
+   at System.ServiceProcess.ServiceController.Start(String[] args)
+   at STM_AnNinh.Core.Configuration.<>c__DisplayClass222_0.<StartServiceAsyn>b__0() in D:\BienBac\Sources\kho_qk\STMAnNinh\STM_AnNinh_Chay_KM_Avigilon\FaceRecognition\Core\Configuration\Configuration.ElasticSearch.cs:line 76
+2026-12-08 16:51:33.281 +07:00 [INF] ########################################################################################
+2026-12-08 16:51:33.300 +07:00 [INF] Start Application
+2026-12-08 16:51:33.420 +07:00 [INF] Camera 1: enable=True, type=PanasonicPro, source=14.160.24.111:82
+2026-12-08 16:51:33.420 +07:00 [INF] Camera 2: enable=True, type=PanasonicPro, source=14.248.94.114:82
+2026-12-08 16:51:33.420 +07:00 [INF] Camera 3: enable=True, type=PanasonicPro, source=14.248.83.91:82
+2026-12-08 16:51:33.420 +07:00 [INF] Camera 4: enable=True, type=PanasonicPro, source=14.248.80.95:81
+2026-12-08 16:51:33.420 +07:00 [INF] Camera 5: enable=False, type=VideoFile, source=D:\Khoqk\Videos\khói cháy 4.avi
+2026-12-08 16:51:33.420 +07:00 [INF] Camera 6: enable=False, type=PanasonicPro, source=14.232.208.82:83
+2026-12-08 16:51:33.420 +07:00 [INF] Camera 7: enable=False, type=PanasonicPro, source=14.248.80.176:82
+2026-12-08 16:51:33.420 +07:00 [INF] Camera 8: enable=True, type=VideoFile, source=D:\Khoqk\Videos\khói cháy 6.avi
+2026-12-08 16:51:33.420 +07:00 [INF] Camera 9: enable=True, type=VideoFile, source=D:\Khoqk\Videos\khói cháy 7.avi
+2026-12-08 16:51:33.806 +07:00 [INF] Dựng lưới video 5 hàng x 2 cột
+2026-12-08 16:51:33.886 +07:00 [INF] Start Lane Analyze - Camera
+2026-12-08 16:51:33.893 +07:00 [INF] Start Lane Analyze - Camera
+2026-12-08 16:51:33.899 +07:00 [INF] Start Lane Analyze - Camera
+2026-12-08 16:51:33.905 +07:00 [INF] Start Lane Analyze - Camera
+2026-12-08 16:51:33.926 +07:00 [INF] Camera 14.248.94.114:82 dùng RTSP qua HTTP
+2026-12-08 16:51:33.927 +07:00 [INF] Camera 14.248.83.91:82 dùng RTSP qua HTTP
+2026-12-08 16:51:33.927 +07:00 [INF] Camera 14.160.24.111:82 dùng RTSP qua HTTP
+2026-12-08 16:51:34.000 +07:00 [INF] Camera 14.248.80.95:81 dùng RTSP qua HTTP
+2026-12-08 16:51:37.803 +07:00 [INF] Login: Quản trị viên
+2026-12-08 16:51:37.859 +07:00 [WRN] Giao diện bị đứng 959 ms; tác vụ hiển thị gần nhất: ; hàng đợi: 0; GC0/1/2: 11/3/2; RAM quản lý: 12 MB
+2026-12-08 16:52:03.717 +07:00 [ERR] Error while start service [elasticsearch-service-x64]System.InvalidOperationException: Cannot start service elasticsearch-service-x64 on computer '.'. ---> System.ComponentModel.Win32Exception: The service cannot be started, either because it is disabled or because it has no enabled devices associated with it
+   --- End of inner exception stack trace ---
+   at System.ServiceProcess.ServiceController.Start(String[] args)
+   at STM_AnNinh.Core.Configuration.<>c__DisplayClass222_0.<StartServiceAsyn>b__0() in D:\BienBac\Sources\kho_qk\STMAnNinh\STM_AnNinh_Chay_KM_Avigilon\FaceRecognition\Core\Configuration\Configuration.ElasticSearch.cs:line 76
+2026-12-08 16:52:08.040 +07:00 [WRN] Giao diện bị đứng 2253 ms; tác vụ hiển thị gần nhất: ; hàng đợi: 0; GC0/1/2: 64/18/16; RAM quản lý: 12 MB
+2026-12-08 16:52:13.485 +07:00 [ERR] System.ArgumentOutOfRangeException: startIndex cannot be larger than length of string.
+Parameter name: startIndex
+   at System.String.Substring(Int32 startIndex, Int32 length)
+   at STM_AnNinh.Core.Configuration.LoadAnh(String imgURL, PictureBox pic, String ipMayXuLy) in D:\BienBac\Sources\kho_qk\STMAnNinh\STM_AnNinh_Chay_KM_Avigilon\FaceRecognition\Core\Configuration\Configuration.Media.cs:line 299
+2026-12-08 16:52:34.689 +07:00 [ERR] Error while start service [elasticsearch-service-x64]System.InvalidOperationException: Cannot start service elasticsearch-service-x64 on computer '.'. ---> System.ComponentModel.Win32Exception: The service cannot be started, either because it is disabled or because it has no enabled devices associated with it
+   --- End of inner exception stack trace ---
+   at System.ServiceProcess.ServiceController.Start(String[] args)
+   at STM_AnNinh.Core.Configuration.<>c__DisplayClass222_0.<StartServiceAsyn>b__0() in D:\BienBac\Sources\kho_qk\STMAnNinh\STM_AnNinh_Chay_KM_Avigilon\FaceRecognition\Core\Configuration\Configuration.ElasticSearch.cs:line 76
+2026-12-08 16:53:04.703 +07:00 [ERR] Error while start service [elasticsearch-service-x64]System.InvalidOperationException: Cannot start service elasticsearch-service-x64 on computer '.'. ---> System.ComponentModel.Win32Exception: The service cannot be started, either because it is disabled or because it has no enabled devices associated with it
+   --- End of inner exception stack trace ---
+   at System.ServiceProcess.ServiceController.Start(String[] args)
+   at STM_AnNinh.Core.Configuration.<>c__DisplayClass222_0.<StartServiceAsyn>b__0() in D:\BienBac\Sources\kho_qk\STMAnNinh\STM_AnNinh_Chay_KM_Avigilon\FaceRecognition\Core\Configuration\Configuration.ElasticSearch.cs:line 76
+2026-12-08 16:53:16.243 +07:00 [ERR] System.OutOfMemoryException: Out of memory.
+   at System.Drawing.Image.FromFile(String filename, Boolean useEmbeddedColorManagement)
+   at STM_AnNinh.Forms.Employees.frmThemAnhKhuonMat.<btnMoFile_Click>d__13.MoveNext() in D:\BienBac\Sources\kho_qk\STMAnNinh\STM_AnNinh_Chay_KM_Avigilon\FaceRecognition\Forms\Employees\frmThemAnhKhuonMat.cs:line 112
+2026-12-08 16:53:32.738 +07:00 [WRN] Giao diện bị đứng 2185 ms; tác vụ hiển thị gần nhất: ; hàng đợi: 0; GC0/1/2: 253/64/57; RAM quản lý: 10 MB
+2026-12-08 16:53:35.933 +07:00 [ERR] System.ArgumentOutOfRangeException: startIndex cannot be larger than length of string.
+Parameter name: startIndex
+   at System.String.Substring(Int32 startIndex, Int32 length)
+   at STM_AnNinh.Core.Configuration.LoadAnh(String imgURL, PictureBox pic, String ipMayXuLy) in D:\BienBac\Sources\kho_qk\STMAnNinh\STM_AnNinh_Chay_KM_Avigilon\FaceRecognition\Core\Configuration\Configuration.Media.cs:line 299
+2026-12-08 16:53:36.702 +07:00 [ERR] Error while start service [elasticsearch-service-x64]System.InvalidOperationException: Cannot start service elasticsearch-service-x64 on computer '.'. ---> System.ComponentModel.Win32Exception: The service cannot be started, either because it is disabled or because it has no enabled devices associated with it
+   --- End of inner exception stack trace ---
+   at System.ServiceProcess.ServiceController.Start(String[] args)
+   at STM_AnNinh.Core.Configuration.<>c__DisplayClass222_0.<StartServiceAsyn>b__0() in D:\BienBac\Sources\kho_qk\STMAnNinh\STM_AnNinh_Chay_KM_Avigilon\FaceRecognition\Core\Configuration\Configuration.ElasticSearch.cs:line 76
+2026-12-08 16:54:06.750 +07:00 [ERR] Error while start service [elasticsearch-service-x64]System.InvalidOperationException: Cannot start service elasticsearch-service-x64 on computer '.'. ---> System.ComponentModel.Win32Exception: The service cannot be started, either because it is disabled or because it has no enabled devices associated with it
+   --- End of inner exception stack trace ---
+   at System.ServiceProcess.ServiceController.Start(String[] args)
+   at STM_AnNinh.Core.Configuration.<>c__DisplayClass222_0.<StartServiceAsyn>b__0() in D:\BienBac\Sources\kho_qk\STMAnNinh\STM_AnNinh_Chay_KM_Avigilon\FaceRecognition\Core\Configuration\Configuration.ElasticSearch.cs:line 76
+2026-12-08 16:54:36.719 +07:00 [ERR] Error while start service [elasticsearch-service-x64]System.InvalidOperationException: Cannot start service elasticsearch-service-x64 on computer '.'. ---> System.ComponentModel.Win32Exception: The service cannot be started, either because it is disabled or because it has no enabled devices associated with it
+   --- End of inner exception stack trace ---
+   at System.ServiceProcess.ServiceController.Start(String[] args)
+   at STM_AnNinh.Core.Configuration.<>c__DisplayClass222_0.<StartServiceAsyn>b__0() in D:\BienBac\Sources\kho_qk\STMAnNinh\STM_AnNinh_Chay_KM_Avigilon\FaceRecognition\Core\Configuration\Configuration.ElasticSearch.cs:line 76
+2026-12-08 16:55:06.771 +07:00 [ERR] Error while start service [elasticsearch-service-x64]System.InvalidOperationException: Cannot start service elasticsearch-service-x64 on computer '.'. ---> System.ComponentModel.Win32Exception: The service cannot be started, either because it is disabled or because it has no enabled devices associated with it
+   --- End of inner exception stack trace ---
+   at System.ServiceProcess.ServiceController.Start(String[] args)
+   at STM_AnNinh.Core.Configuration.<>c__DisplayClass222_0.<StartServiceAsyn>b__0() in D:\BienBac\Sources\kho_qk\STMAnNinh\STM_AnNinh_Chay_KM_Avigilon\FaceRecognition\Core\Configuration\Configuration.ElasticSearch.cs:line 76
+2026-12-08 16:55:36.749 +07:00 [ERR] Error while start service [elasticsearch-service-x64]System.InvalidOperationException: Cannot start service elasticsearch-service-x64 on computer '.'. ---> System.ComponentModel.Win32Exception: The service cannot be started, either because it is disabled or because it has no enabled devices associated with it
+   --- End of inner exception stack trace ---
+   at System.ServiceProcess.ServiceController.Start(String[] args)
+   at STM_AnNinh.Core.Configuration.<>c__DisplayClass222_0.<StartServiceAsyn>b__0() in D:\BienBac\Sources\kho_qk\STMAnNinh\STM_AnNinh_Chay_KM_Avigilon\FaceRecognition\Core\Configuration\Configuration.ElasticSearch.cs:line 76
+2026-12-08 16:56:06.759 +07:00 [ERR] Error while start service [elasticsearch-service-x64]System.InvalidOperationException: Cannot start service elasticsearch-service-x64 on computer '.'. ---> System.ComponentModel.Win32Exception: The service cannot be started, either because it is disabled or because it has no enabled devices associated with it
+   --- End of inner exception stack trace ---
+   at System.ServiceProcess.ServiceController.Start(String[] args)
+   at STM_AnNinh.Core.Configuration.<>c__DisplayClass222_0.<StartServiceAsyn>b__0() in D:\BienBac\Sources\kho_qk\STMAnNinh\STM_AnNinh_Chay_KM_Avigilon\FaceRecognition\Core\Configuration\Configuration.ElasticSearch.cs:line 76
+2026-12-08 16:56:36.819 +07:00 [ERR] Error while start service [elasticsearch-service-x64]System.InvalidOperationException: Cannot start service elasticsearch-service-x64 on computer '.'. ---> System.ComponentModel.Win32Exception: The service cannot be started, either because it is disabled or because it has no enabled devices associated with it
+   --- End of inner exception stack trace ---
+   at System.ServiceProcess.ServiceController.Start(String[] args)
+   at STM_AnNinh.Core.Configuration.<>c__DisplayClass222_0.<StartServiceAsyn>b__0() in D:\BienBac\Sources\kho_qk\STMAnNinh\STM_AnNinh_Chay_KM_Avigilon\FaceRecognition\Core\Configuration\Configuration.ElasticSearch.cs:line 76
+2026-12-08 16:57:06.813 +07:00 [ERR] Error while start service [elasticsearch-service-x64]System.InvalidOperationException: Cannot start service elasticsearch-service-x64 on computer '.'. ---> System.ComponentModel.Win32Exception: The service cannot be started, either because it is disabled or because it has no enabled devices associated with it
+   --- End of inner exception stack trace ---
+   at System.ServiceProcess.ServiceController.Start(String[] args)
+   at STM_AnNinh.Core.Configuration.<>c__DisplayClass222_0.<StartServiceAsyn>b__0() in D:\BienBac\Sources\kho_qk\STMAnNinh\STM_AnNinh_Chay_KM_Avigilon\FaceRecognition\Core\Configuration\Configuration.ElasticSearch.cs:line 76
+2026-12-08 16:57:36.763 +07:00 [ERR] Error while start service [elasticsearch-service-x64]System.InvalidOperationException: Cannot start service elasticsearch-service-x64 on computer '.'. ---> System.ComponentModel.Win32Exception: The service cannot be started, either because it is disabled or because it has no enabled devices associated with it
+   --- End of inner exception stack trace ---
+   at System.ServiceProcess.ServiceController.Start(String[] args)
+   at STM_AnNinh.Core.Configuration.<>c__DisplayClass222_0.<StartServiceAsyn>b__0() in D:\BienBac\Sources\kho_qk\STMAnNinh\STM_AnNinh_Chay_KM_Avigilon\FaceRecognition\Core\Configuration\Configuration.ElasticSearch.cs:line 76
+2026-12-08 16:58:06.774 +07:00 [ERR] Error while start service [elasticsearch-service-x64]System.InvalidOperationException: Cannot start service elasticsearch-service-x64 on computer '.'. ---> System.ComponentModel.Win32Exception: The service cannot be started, either because it is disabled or because it has no enabled devices associated with it
+   --- End of inner exception stack trace ---
+   at System.ServiceProcess.ServiceController.Start(String[] args)
+   at STM_AnNinh.Core.Configuration.<>c__DisplayClass222_0.<StartServiceAsyn>b__0() in D:\BienBac\Sources\kho_qk\STMAnNinh\STM_AnNinh_Chay_KM_Avigilon\FaceRecognition\Core\Configuration\Configuration.ElasticSearch.cs:line 76

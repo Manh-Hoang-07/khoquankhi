@@ -15,6 +15,8 @@ using static System.Windows.Forms.VisualStyles.VisualStyleElement;
 using static System.Windows.Forms.VisualStyles.VisualStyleElement.Window;
 using Nest;
 using SilverSea.Untilities;
+using FontAwesome.Sharp;
+using STM_AnNinh.Controls;
 using STM_AnNinh.Core;
 using STM_AnNinh.Forms.Main;
 using STM_AnNinh.Models.Domain;
@@ -40,6 +42,31 @@ namespace STM_AnNinh.Forms.Vehicles
         {
             InitializeComponent();
 
+            AppTheme.SetActionIcon(colEdit, IconChar.PenToSquare, AppTheme.EditIcon, StaticPool.language != "en-US" ? "Sửa" : "Edit");
+            AppTheme.SetActionIcon(colDelete, IconChar.TrashCan, AppTheme.DeleteIcon, StaticPool.language != "en-US" ? "Xóa" : "Delete");
+            AppTheme.EnableActionColumns(dataGridView1);
+            if (StaticPool.language == "en-US")
+            {
+                Text = "Vehicle / license plate list";
+                txtBienSo.PlaceholderText = "Search by license plate";
+                txtHoTen.PlaceholderText = "Search by owner name";
+                btnFind.Text = "Search";
+                btnAdd.Text = "Add plate";
+                btnImportFromExcels.Text = "Import Excel";
+                btnExcel.Text = "Export Excel";
+                btnClose.Text = "Close";
+                label6.Text = "Records:";
+                btnFirst.Text = "« First";
+                btnLast.Text = "Last »";
+                PlateNumber.HeaderText = "License plate";
+                VehicleType.HeaderText = "Vehicle type";
+                VehicleColor.HeaderText = "Color";
+                VehicleBrand.HeaderText = "Brand";
+                VehicleModel.HeaderText = "Model";
+                VehicelGroup.HeaderText = "Vehicle group";
+                VehicleDetailInfo.HeaderText = "Note";
+                OwnerName.HeaderText = "Owner name";
+            }
             btnAdd.Enabled = btnEdit.Enabled = btnDelete.Enabled = true;
         }
         #endregion
@@ -300,9 +327,21 @@ namespace STM_AnNinh.Forms.Vehicles
              }
         }
 
+        private void dataGridView1_CellClick(object sender, DataGridViewCellEventArgs e)
+        {
+            if (e.RowIndex < 0 || e.ColumnIndex < 0) return;
+            string col = dataGridView1.Columns[e.ColumnIndex].Name;
+            if (col != "colEdit" && col != "colDelete") return;
+
+            dataGridView1.ClearSelection();
+            dataGridView1.Rows[e.RowIndex].Selected = true;
+            if (col == "colEdit" && btnEdit.Enabled) btnEdit_Click(null, null);
+            else if (col == "colDelete" && btnDelete.Enabled) btnDelete_Click(null, null);
+        }
+
         private void dataGridView1_CellDoubleClick(object sender, DataGridViewCellEventArgs e)
         {
-            if (e.RowIndex >= 0 && e.ColumnIndex >= 0)
+            if (e.RowIndex >= 0 && e.ColumnIndex >= 0 && !(dataGridView1.Columns[e.ColumnIndex] is DataGridViewImageColumn))
             {
                 btnEdit_Click(null, null);
             }
@@ -323,7 +362,7 @@ namespace STM_AnNinh.Forms.Vehicles
         {
             if (dataGridView1.Rows.Count > 0)
             {
-                ExportDGV.PrintTitle = lblTieuDe.Text;
+                ExportDGV.PrintTitle = Text.ToUpper();
                 ExportDGV.PrintTitleDetail1 = printTitle1;
                 ExportDGV.PrintTitleDetail2 = printTitle2;
                 ExportDGV.CompanyName = AppState.configs.companyName;
@@ -704,9 +743,9 @@ namespace STM_AnNinh.Forms.Vehicles
             for (int i = 0; i < toolStripPaging.Items.Count; i++)
             {
                 if (toolStripPaging.Items[i].Text == CurrentPage.ToString())
-                    toolStripPaging.Items[i].BackColor = Color.Red;
+                    { toolStripPaging.Items[i].BackColor = AppTheme.Blue; toolStripPaging.Items[i].ForeColor = Color.White; }
                 else
-                    toolStripPaging.Items[i].BackColor = Color.White;
+                    { toolStripPaging.Items[i].BackColor = Color.Transparent; toolStripPaging.Items[i].ForeColor = AppTheme.TextMain; }
             }
         }
 

@@ -15,7 +15,7 @@ namespace STM_AnNinh.Forms.Admin
             InitializeComponent();
             if (StaticPool.language == "en-US")
             {
-                Text = "Role";
+                Text = "Role information";
                 label1.Text = "Role name";
                 label5.Text = "Description";
                 label2.Text = "Role permissions";

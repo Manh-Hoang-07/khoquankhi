@@ -580,6 +580,28 @@
     <Compile Include="Forms\Admin\frmUsers.designer.cs">
       <DependentUpon>frmUsers.cs</DependentUpon>
     </Compile>
+    <Compile Include="Forms\Admin\frmAccountManagement.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\Admin\frmAccountManagement.Designer.cs">
+      <DependentUpon>frmAccountManagement.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\Admin\frmRoleManagement.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\Admin\frmRoleManagement.Designer.cs">
+      <DependentUpon>frmRoleManagement.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Controls\AppButton.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Controls\AppTheme.cs" />
+    <Compile Include="Controls\AppTextBox.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Controls\AppComboBox.cs">
+      <SubType>Component</SubType>
+    </Compile>
     <Compile Include="Forms\Setup\frmVungHienThiGiamSat.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -695,6 +717,9 @@
     <Compile Include="Core\Configuration\Configuration.Ui.cs" />
     <Compile Include="Integration\Notify\NotifyChannels.cs" />
     <Compile Include="Integration\Notify\NotifyService.cs" />
+    <EmbeddedResource Include="Controls\Reports\ReportFilterBar.resx">
+      <DependentUpon>ReportFilterBar.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="Data\Migrations\V001__baseline.sql">
       <LogicalName>Migrations.V001__baseline.sql</LogicalName>
     </EmbeddedResource>
@@ -804,6 +829,7 @@
     <Compile Include="Data\Repository\MachineRepository.cs" />
     <Compile Include="Data\Repository\MachineLayoutRepository.cs" />
     <Compile Include="Core\Configuration\ConnectionConfig.cs" />
+    <Compile Include="Core\Configuration\FeatureConfig.cs" />
     <Compile Include="Core\DatabaseBootstrap.cs" />
     <Compile Include="Forms\Setup\frmKetNoiCSDL.cs">
       <SubType>Form</SubType>
@@ -989,15 +1015,6 @@
     <EmbeddedResource Include="Forms\Employees\frmChonLichMoCua.vi.resx">
       <DependentUpon>frmChonLichMoCua.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="Forms\Employees\frmDanhSachNguoiCB.en-US.resx">
-      <DependentUpon>frmDanhSachNguoiCB.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="Forms\Employees\frmDanhSachNguoiCB.resx">
-      <DependentUpon>frmDanhSachNguoiCB.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="Forms\Employees\frmDanhSachNguoiCB.vi.resx">
-      <DependentUpon>frmDanhSachNguoiCB.cs</DependentUpon>
-    </EmbeddedResource>
     <EmbeddedResource Include="Forms\Employees\frmImportDataDSNhanVien.vi.resx">
       <DependentUpon>frmImportDataDSNhanVien.cs</DependentUpon>
     </EmbeddedResource>
@@ -1012,12 +1029,6 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Forms\Vehicles\frmChiTietXeCB.vi.resx">
       <DependentUpon>frmChiTietXeCB.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="Forms\Vehicles\frmDanhSachXeCB.en-US.resx">
-      <DependentUpon>frmDanhSachXeCB.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="Forms\Vehicles\frmDanhSachXeCB.vi.resx">
-      <DependentUpon>frmDanhSachXeCB.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Forms\Vehicles\frmImportDataDSXe.vi.resx">
       <DependentUpon>frmImportDataDSXe.cs</DependentUpon>
@@ -1051,15 +1062,6 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Forms\Records\frmChonCamMoCua.vi.resx">
       <DependentUpon>frmChonCamMoCua.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="Forms\Records\frmDanhSachDiemGS.en-US.resx">
-      <DependentUpon>frmDanhSachDiemGS.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="Forms\Records\frmDanhSachDiemGS.resx">
-      <DependentUpon>frmDanhSachDiemGS.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="Forms\Records\frmDanhSachDiemGS.vi.resx">
-      <DependentUpon>frmDanhSachDiemGS.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Forms\Records\frmDoiTenNhom.vi.resx">
       <DependentUpon>frmDoiTenNhom.cs</DependentUpon>
@@ -1172,17 +1174,8 @@
     <EmbeddedResource Include="Forms\Main\MainForm.vi.resx">
       <DependentUpon>MainForm.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="Forms\Admin\frmChangePassword.vi-VN.resx">
-      <DependentUpon>frmChangePassword.cs</DependentUpon>
-    </EmbeddedResource>
     <EmbeddedResource Include="Forms\Admin\frmLogin.vi-VN.resx">
       <DependentUpon>frmLogin.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="Forms\Admin\frmXoaNhomNguoiDung.en-US.resx">
-      <DependentUpon>frmXoaNhomNguoiDung.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="Forms\Admin\frmXoaNhomNguoiDung.vi.resx">
-      <DependentUpon>frmXoaNhomNguoiDung.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Forms\Setup\frmCauHinhCamChe.vi.resx">
       <DependentUpon>frmCauHinhCamChe.cs</DependentUpon>
@@ -1249,10 +1242,6 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Forms\Vehicles\frmChiTietXeCB.resx">
       <DependentUpon>frmChiTietXeCB.cs</DependentUpon>
-      <SubType>Designer</SubType>
-    </EmbeddedResource>
-    <EmbeddedResource Include="Forms\Vehicles\frmDanhSachXeCB.resx">
-      <DependentUpon>frmDanhSachXeCB.cs</DependentUpon>
       <SubType>Designer</SubType>
     </EmbeddedResource>
     <EmbeddedResource Include="Forms\Setup\frmCauHinhCamChe.en-US.resx">
@@ -1386,9 +1375,6 @@
     <EmbeddedResource Include="Forms\Setup\frmVungHienThiGiamSat.resx">
       <DependentUpon>frmVungHienThiGiamSat.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="Forms\Admin\frmXoaNhomNguoiDung.resx">
-      <DependentUpon>frmXoaNhomNguoiDung.cs</DependentUpon>
-    </EmbeddedResource>
     <EmbeddedResource Include="Forms\Main\frmDelayStartLane.resx">
       <DependentUpon>frmDelayStartLane.cs</DependentUpon>
     </EmbeddedResource>
@@ -1419,18 +1405,6 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Forms\Main\frmMessage.resx">
       <DependentUpon>frmMessage.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="Forms\Admin\frmChangePassword.en-US.resx">
-      <DependentUpon>frmChangePassword.cs</DependentUpon>
-      <SubType>Designer</SubType>
-    </EmbeddedResource>
-    <EmbeddedResource Include="Forms\Admin\frmChangePassword.resx">
-      <DependentUpon>frmChangePassword.cs</DependentUpon>
-      <SubType>Designer</SubType>
-    </EmbeddedResource>
-    <EmbeddedResource Include="Forms\Admin\frmChangePassword.vi.resx">
-      <DependentUpon>frmChangePassword.cs</DependentUpon>
-      <SubType>Designer</SubType>
     </EmbeddedResource>
     <EmbeddedResource Include="Forms\Admin\frmLogin.en-US.resx">
       <DependentUpon>frmLogin.cs</DependentUpon>

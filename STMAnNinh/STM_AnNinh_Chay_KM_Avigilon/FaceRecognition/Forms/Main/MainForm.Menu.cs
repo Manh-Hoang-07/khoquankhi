@@ -205,7 +205,7 @@ namespace STM_AnNinh.Forms.Main
         #region operator
         private void miOperator_Click(object sender, EventArgs e)
         {
-            frmUsers frm = new frmUsers();
+            frmAccountManagement frm = new frmAccountManagement();
             frm.ShowDialog();
         }
         #endregion
@@ -271,6 +271,7 @@ namespace STM_AnNinh.Forms.Main
                 // He thong
                 icbHeThong.Enabled = true;
                 ShowIf(icbHT_QuantriNguoiDung, um);
+                ShowIf(icbHT_Roles, false); // ẩn menu Vai trò (vẫn giữ form frmRoleManagement)
                 icbHT_DoiMatKhau.Enabled = true;
                 ShowIf(icbCamSetting, cam);
                 ShowIf(icbHT_TuyChon, sm);
@@ -288,8 +289,8 @@ namespace STM_AnNinh.Forms.Main
                 FitSubMenu(panelSubMenuDuLieu);
 
                 // Dang nhap & Dang xuat
-                icbDangNhap.Enabled = false;
-                icbDangXuat.Enabled = true;
+                icbDangNhap.Visible = false;
+                icbDangXuat.Visible = true;
 
                 // He thong
                 ShowIf(miOperator, um);
@@ -312,6 +313,7 @@ namespace STM_AnNinh.Forms.Main
                 // He thong
                 icbHeThong.Enabled = false;
                 icbHT_QuantriNguoiDung.Enabled = false;
+                icbHT_Roles.Enabled = false;
                 icbHT_DoiMatKhau.Enabled = false;
                 icbHT_TuyChon.Enabled = false;
                 icbHT_MayXuLy.Enabled = false;
@@ -325,8 +327,8 @@ namespace STM_AnNinh.Forms.Main
                 icbDL_DSBienSoCB.Enabled = false;
 
                 // Dang nhap & Dang xuat
-                icbDangNhap.Enabled = true;
-                icbDangXuat.Enabled = false;
+                icbDangNhap.Visible = true;
+                icbDangXuat.Visible = false;
 
                 msData.Enabled = false;
                 ApplyReportPermissions(null);
@@ -538,12 +540,20 @@ namespace STM_AnNinh.Forms.Main
         #endregion
 
         #region Menu con trong mục Hệ thống
+        private void icbHT_Roles_Click(object sender, EventArgs e)
+        {
+            ActivateSubMenuButton(sender, StaticPool.SilverSeaColors.Color_SubMenuActive);
+
+            using (frmRoleManagement frm = new frmRoleManagement())
+                frm.ShowDialog(this);
+        }
+
         private void icbHT_QuantriNguoiDung_Click(object sender, EventArgs e)
         {
             ActivateSubMenuButton(sender, StaticPool.SilverSeaColors.Color_SubMenuActive);
 
-            frmUsers frm = new frmUsers();
-            frm.ShowDialog();
+            using (frmAccountManagement frm = new frmAccountManagement())
+                frm.ShowDialog(this);
         }
 
         private void icbHT_DoiMatKhau_Click(object sender, EventArgs e)
@@ -676,7 +686,7 @@ namespace STM_AnNinh.Forms.Main
                 Login(AppState.configs.currentUser);
 
                 Configuration.logger.Information("Login: " + AppState.configs.currentUser.Name);
-                lblUserName.Text = "Welcome: " + AppState.configs.currentUser.Name;
+                lblUserName.Text = (StaticPool.language != "en-US" ? "Xin chào: " : "Welcome: ") + AppState.configs.currentUser.Name;
                 lblUserName.ForeColor = Color.LightGreen;
 
                 iconCurrentChildForm.IconChar = IconChar.UserLarge;

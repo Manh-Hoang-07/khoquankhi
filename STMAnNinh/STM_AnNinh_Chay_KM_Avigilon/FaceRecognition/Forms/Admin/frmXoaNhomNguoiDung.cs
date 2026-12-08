@@ -18,6 +18,14 @@ namespace STM_AnNinh.Forms.Admin
         public frmXoaNhomNguoiDung()
         {
             InitializeComponent();
+            if (StaticPool.language == "en-US")
+            {
+                Text = "Delete role";
+                radChuyen.Text = "Move all accounts with this role to role";
+                radXoa.Text = "Delete all accounts with this role";
+                btnOK.Text = "OK";
+                btnCancel.Text = "Cancel";
+            }
         }
 
         private NhomUser nhomUser = new NhomUser();
@@ -27,8 +35,7 @@ namespace STM_AnNinh.Forms.Admin
         }
         private void frmQuestion_Load(object sender, EventArgs e)
         {
-            this.TopMost = true;
-            labelMessage.Text = StaticPool.language != "en-US" ? "Tùy chọn khi xóa vai trò: " : "Option to delete: " + nhomUser.TenNhom;
+            labelMessage.Text = (StaticPool.language != "en-US" ? "Xóa vai trò: " : "Delete role: ") + nhomUser.TenNhom;
             AppState.configs.DisplayNhomUsers(cbxTenNhomUser);
             if (cbxTenNhomUser.Items.Count > 0)
                 cbxTenNhomUser.SelectedIndex = 0;

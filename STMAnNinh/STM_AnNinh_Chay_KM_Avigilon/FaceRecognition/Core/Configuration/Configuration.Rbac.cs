@@ -106,6 +106,12 @@ namespace STM_AnNinh.Core
                 logger.Error(ex.ToString());
             }
         }
+        public void DisplayNhomUsers(STM_AnNinh.Controls.AppComboBox cbxTenNhom)
+        {
+            cbxTenNhom.ClearItems();
+            foreach (RoleRecord r in VisibleRoles().OrderBy(x => x.Name, StringComparer.CurrentCulture))
+                cbxTenNhom.Items.Add(r.Name);
+        }
         public void DisplayNhomUsers(ComboBox cbxTenNhom)
         {
             try

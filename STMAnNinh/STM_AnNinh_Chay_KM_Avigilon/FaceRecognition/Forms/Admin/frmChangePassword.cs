@@ -15,6 +15,15 @@ namespace STM_AnNinh.Forms.Admin
         public frmChangePassword()
         {
             InitializeComponent();
+            if (StaticPool.language == "en-US")
+            {
+                Text = "Change password";
+                label1.Text = "Old password";
+                label2.Text = "New password";
+                label3.Text = "Confirm new password";
+                btnOK.Text = "OK";
+                btnCancel.Text = "Cancel";
+            }
         }
 
         private void frmChangePassword_Load(object sender, EventArgs e)
