@@ -26,8 +26,8 @@ namespace STM_AnNinh.Forms.Reports
         readonly ComboBox cbxGrouping = ReportUi.Combo(100);
         readonly Label lblGrouping = ReportUi.FieldLabel(ReportText.T("Gom theo:", "Group by:"));
         readonly ComboBox cbxCamera = ReportUi.Combo(200);
-        readonly FlowLayoutPanel sourcePanel = new FlowLayoutPanel { AutoSize = true, WrapContents = true, Margin = new Padding(0, 4, 0, 0), MaximumSize = new Size(1100, 0) };
-        readonly List<CheckBox> sourceChecks = new List<CheckBox>();
+        readonly ComboBox cbxSource = ReportUi.Combo(220);
+        readonly List<ReportSource> sources = ReportSource.ForStatistics();
         readonly FlowLayoutPanel platePanel = new FlowLayoutPanel { AutoSize = true, WrapContents = false, Margin = new Padding(0, 4, 0, 0) };
         readonly TextBox txtPlate = new TextBox { Width = 120, Margin = new Padding(2, 3, 2, 0), CharacterCasing = CharacterCasing.Upper };
         readonly ComboBox cbxVehicleType = ReportUi.Combo(130);
@@ -61,11 +61,13 @@ namespace STM_AnNinh.Forms.Reports
             root.Controls.Add(time);
 
             var row = new FlowLayoutPanel { AutoSize = true, WrapContents = false, Margin = new Padding(0, 2, 0, 0) };
-            row.Controls.Add(FirstLabel(ReportText.T("Thống kê:", "Statistics:")));
-            cbxMode.Items.Add(ReportText.T("Theo thời gian", "By period"));
-            cbxMode.Items.Add(ReportText.T("Theo camera", "By camera"));
-            if (StaticPool.isCoBienSo) cbxMode.Items.Add(ReportText.T("Theo biển số", "By license plate"));
-            cbxMode.SelectedIndex = 0;
+            // chỉ thống kê một loại sự kiện mỗi lần
+            row.Controls.Add(FirstLabel(ReportText.T("Loại sự kiện:", "Event type:")));
+            foreach (var s in sources) cbxSource.Items.Add(s.Name);
+            if (cbxSource.Items.Count > 0) cbxSource.SelectedIndex = 0;
+            row.Controls.Add(cbxSource);
+            row.Controls.Add(ReportUi.FieldLabel(ReportText.T("Thống kê:", "Statistics:")));
+            FillModes();
             row.Controls.Add(cbxMode);
             row.Controls.Add(lblGrouping);
             foreach (var g in Groupings) cbxGrouping.Items.Add(ReportPeriod.KindName(g));
@@ -75,20 +77,6 @@ namespace STM_AnNinh.Forms.Reports
             cbxCamera.SelectedIndex = 0;
             row.Controls.Add(cbxCamera);
             root.Controls.Add(row);
-
-            // loại sự kiện: mỗi loại một cột của bảng
-            sourcePanel.Controls.Add(FirstLabel(ReportText.T("Loại sự kiện:", "Event types:")));
-            var all = new CheckBox { Text = ReportText.T("Tất cả", "All"), AutoSize = true, Checked = true, Margin = new Padding(2, 4, 8, 0), Font = ReportUi.BoldFont };
-            sourcePanel.Controls.Add(all);
-            foreach (var s in ReportSource.ForStatistics())
-            {
-                var c = new CheckBox { Text = s.Name, Tag = s, AutoSize = true, Checked = true, Margin = new Padding(2, 4, 6, 0) };
-                c.CheckedChanged += (o, e) => { if (!settingAll) { settingAll = true; all.Checked = sourceChecks.All(x => x.Checked); settingAll = false; } UpdatePlateRow(); };
-                sourceChecks.Add(c);
-                sourcePanel.Controls.Add(c);
-            }
-            all.CheckedChanged += (o, e) => { if (settingAll) return; settingAll = true; foreach (var c in sourceChecks) c.Checked = all.Checked; settingAll = false; UpdatePlateRow(); };
-            root.Controls.Add(sourcePanel);
 
             platePanel.Controls.Add(FirstLabel(ReportText.T("Biển số:", "Plate:")));
             platePanel.Controls.Add(txtPlate);
@@ -132,7 +120,8 @@ namespace STM_AnNinh.Forms.Reports
                 // chưa tự chọn mức gom thì gợi ý theo độ dài khoảng thời gian
                 if (!groupingTouched && time.IsValid) SetGrouping(ReportPeriod.SuggestGrouping(time.From, time.To));
             };
-            cbxMode.SelectedIndexChanged += (s, e) => UpdateModeUi();
+            cbxMode.SelectedIndexChanged += (s, e) => { if (!fillingModes) UpdateModeUi(); };
+            cbxSource.SelectedIndexChanged += (s, e) => { FillModes(); UpdateModeUi(); };
             btnRun.Click += (s, e) => Run();
             txtPlate.KeyDown += (s, e) => { if (e.KeyCode == Keys.Enter) { e.SuppressKeyPress = true; Run(); } };
             btnExcel.Click += (s, e) => Export(ExportFormat.Excel);
@@ -143,7 +132,27 @@ namespace STM_AnNinh.Forms.Reports
             lblStatus.Text = ReportText.T("Chọn thời gian, cách thống kê rồi bấm Thống kê.", "Choose the time range and grouping, then press Run.");
         }
 
-        bool settingAll;
+        bool fillingModes;
+
+        /// <summary>Loại đang chọn (null nếu không có loại nào bật).</summary>
+        ReportSource SelectedSource
+        {
+            get { return cbxSource.SelectedIndex >= 0 && cbxSource.SelectedIndex < sources.Count ? sources[cbxSource.SelectedIndex] : null; }
+        }
+
+        /// <summary>Cách thống kê: theo thời gian, theo camera; riêng Biển số có thêm theo từng biển số.</summary>
+        void FillModes()
+        {
+            fillingModes = true;
+            int keep = Math.Max(0, cbxMode.SelectedIndex);
+            cbxMode.Items.Clear();
+            cbxMode.Items.Add(ReportText.T("Theo thời gian", "By period"));
+            cbxMode.Items.Add(ReportText.T("Theo camera", "By camera"));
+            var s = SelectedSource;
+            if (s != null && s.Kind == SourceKind.Plate) cbxMode.Items.Add(ReportText.T("Theo biển số", "By license plate"));
+            cbxMode.SelectedIndex = Math.Min(keep, cbxMode.Items.Count - 1);
+            fillingModes = false;
+        }
 
         static Label FirstLabel(string text)
         {
@@ -169,19 +178,14 @@ namespace STM_AnNinh.Forms.Reports
         {
             bool byPlate = Mode == StatisticsMode.ByPlate;
             lblGrouping.Visible = cbxGrouping.Visible = Mode == StatisticsMode.ByPeriod;
-            sourcePanel.Visible = !byPlate;
             lblTop.Visible = numTop.Visible = byPlate;
             UpdatePlateRow();
         }
 
         void UpdatePlateRow()
         {
-            platePanel.Visible = Mode == StatisticsMode.ByPlate || SelectedSources().Any(s => s.Kind == SourceKind.Plate);
-        }
-
-        List<ReportSource> SelectedSources()
-        {
-            return sourceChecks.Where(c => c.Checked).Select(c => (ReportSource)c.Tag).ToList();
+            var s = SelectedSource;
+            platePanel.Visible = s != null && s.Kind == SourceKind.Plate;
         }
 
         protected override async void OnLoad(EventArgs e)
@@ -212,18 +216,18 @@ namespace STM_AnNinh.Forms.Reports
         }
 
         /// <summary>Điều kiện hiện tại; null (kèm thông báo) nếu chưa hợp lệ.</summary>
-        bool TryBuild(out ReportFilter f, out List<ReportSource> sources)
+        bool TryBuild(out ReportFilter f, out ReportSource source)
         {
             f = null;
-            sources = SelectedSources();
+            source = SelectedSource;
             if (!time.IsValid)
             {
                 Warn(ReportText.T("Thời gian bắt đầu phải trước thời gian kết thúc.", "Start time must be before end time."));
                 return false;
             }
-            if (Mode != StatisticsMode.ByPlate && sources.Count == 0)
+            if (source == null)
             {
-                Warn(ReportText.T("Hãy chọn ít nhất một loại sự kiện.", "Select at least one event type."));
+                Warn(ReportText.T("Chưa có loại sự kiện nào để thống kê.", "There is no event type to report."));
                 return false;
             }
             var cam = cbxCamera.SelectedItem as ReportCamera;
@@ -251,38 +255,38 @@ namespace STM_AnNinh.Forms.Reports
             MessageBox.Show(this, msg, StaticPool.Information, MessageBoxButtons.OK, MessageBoxIcon.Warning);
         }
 
-        Task<StatisticsResult> Compute(ReportFilter f, List<ReportSource> sources)
+        Task<StatisticsResult> Compute(ReportFilter f, ReportSource source)
         {
             var mode = Mode;
             var grouping = Grouping;
             int topN = (int)numTop.Value;
             Func<int, string> camName = CameraName;
-            return Task.Run(() => StatisticsBuilder.Build(f, sources, mode, grouping, topN, camName));
+            return Task.Run(() => StatisticsBuilder.Build(f, source, mode, grouping, topN, camName));
         }
 
-        string ChartTitle(StatisticsResult r, ReportFilter f)
+        string ChartTitle(StatisticsResult r, ReportFilter f, ReportSource source)
         {
             switch (r.Mode)
             {
                 case StatisticsMode.ByPlate: return ReportText.T("Biển số xuất hiện nhiều nhất", "Most frequent plates");
-                case StatisticsMode.ByCamera: return ReportText.T("Số sự kiện theo camera", "Events by camera");
-                default: return ReportText.T("Số sự kiện theo ", "Events by ") + ReportPeriod.KindName(Grouping).ToLowerInvariant() + " (" + new DateRange(f.From, f.To) + ")";
+                case StatisticsMode.ByCamera: return source.Name + ReportText.T(" - theo camera", " - by camera");
+                default: return source.Name + ReportText.T(" - theo ", " - by ") + ReportPeriod.KindName(Grouping).ToLowerInvariant() + " (" + new DateRange(f.From, f.To) + ")";
             }
         }
 
         async void Run()
         {
             ReportFilter f;
-            List<ReportSource> sources;
-            if (!TryBuild(out f, out sources)) return;
+            ReportSource source;
+            if (!TryBuild(out f, out source)) return;
             int my = ++session;
             SetBusy(true, ReportText.T("Đang thống kê...", "Computing..."));
             try
             {
-                var r = await Compute(f, sources);
+                var r = await Compute(f, source);
                 if (my != session) return;
                 result = r;
-                resultChartTitle = ChartTitle(r, f);
+                resultChartTitle = ChartTitle(r, f, source);
                 ShowResult(r);
             }
             catch (Exception ex)
@@ -362,9 +366,9 @@ namespace STM_AnNinh.Forms.Reports
         async void Export(ExportFormat format)
         {
             ReportFilter f;
-            List<ReportSource> sources;
-            if (!TryBuild(out f, out sources)) return;
-            string baseName = ReportText.T("BaoCaoThongKe_", "Statistics_") + (Mode == StatisticsMode.ByPlate ? "BienSo" : Mode == StatisticsMode.ByCamera ? "Camera" : Grouping.ToString());
+            ReportSource source;
+            if (!TryBuild(out f, out source)) return;
+            string baseName = ReportText.T("BaoCaoThongKe_", "Statistics_") + source.Key.Replace(':', '_') + "_" + (Mode == StatisticsMode.ByPlate ? "BienSo" : Mode == StatisticsMode.ByCamera ? "Camera" : Grouping.ToString());
             string path = ReportExport.AskPath(this, format, baseName);
             if (path == null) return;
 
@@ -372,10 +376,10 @@ namespace STM_AnNinh.Forms.Reports
             SetBusy(true, ReportText.T("Đang thống kê...", "Computing..."));
             try
             {
-                var r = await Compute(f, sources);
+                var r = await Compute(f, source);
                 if (my != session) return;
                 result = r;
-                resultChartTitle = ChartTitle(r, f);
+                resultChartTitle = ChartTitle(r, f, source);
                 ShowResult(r);
                 if (r.Table.Rows.Count == 0)
                 {

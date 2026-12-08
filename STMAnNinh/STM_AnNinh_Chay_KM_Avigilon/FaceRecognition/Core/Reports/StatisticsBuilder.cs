@@ -1,7 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Threading.Tasks;
 using STM_AnNinh.Core.Reports.Export;
 using STM_AnNinh.Data.Repository;
 
@@ -15,7 +14,7 @@ namespace STM_AnNinh.Core.Reports
         public ReportTable Table;
         /// <summary>Nhãn trục X (kỳ / camera / biển số).</summary>
         public List<string> Categories = new List<string>();
-        /// <summary>Tên chuỗi số liệu (loại sự kiện) và giá trị theo từng nhãn.</summary>
+        /// <summary>Tên chuỗi số liệu (nhóm chi tiết) và giá trị theo từng nhãn.</summary>
         public List<KeyValuePair<string, long[]>> Series = new List<KeyValuePair<string, long[]>>();
         public long GrandTotal;
         public StatisticsMode Mode;
@@ -23,8 +22,21 @@ namespace STM_AnNinh.Core.Reports
         public List<string> Warnings = new List<string>();
     }
 
+    /// <summary>Một cột chi tiết của bảng thống kê một loại sự kiện.</summary>
+    sealed class DetailColumn
+    {
+        public string Key;
+        public string Header;
+        /// <summary>Nhóm các cột cộng lại bằng tổng (0 = nhóm vẽ biểu đồ); -1 = không cộng được (số biển khác nhau).</summary>
+        public int Group;
+        /// <summary>Cột "khác": chỉ hiện khi có số liệu.</summary>
+        public bool HideIfEmpty;
+        public DetailColumn(string key, string header, int group, bool hideIfEmpty = false) { Key = key; Header = header; Group = group; HideIfEmpty = hideIfEmpty; }
+    }
+
     /// <summary>
-    /// Báo cáo thống kê: đếm sự kiện theo kỳ (Ngày/Tuần/Tháng/Quý/Năm), theo camera hoặc theo biển số.
+    /// Báo cáo thống kê một loại sự kiện (biển số, một loại cảnh báo AI hoặc khuôn mặt): theo kỳ (Ngày/Tuần/Tháng/Quý/Năm),
+    /// theo camera hoặc (biển số) theo từng biển số, mỗi dòng chia nhỏ theo các cột chi tiết của loại đó.
     /// Biển số đếm bằng aggregation trên Elasticsearch, cảnh báo AI / khuôn mặt bằng GROUP BY trên PostgreSQL.
     /// </summary>
     public static class StatisticsBuilder
@@ -32,11 +44,17 @@ namespace STM_AnNinh.Core.Reports
         /// <summary>Số kỳ tối đa của một bảng (ví dụ gom theo ngày trong nhiều năm).</summary>
         public const int MaxBuckets = 3000;
 
+        const string TotalKey = "total";
+
         /// <param name="f">Thời gian, camera, điều kiện biển số (Source bị bỏ qua).</param>
-        /// <param name="sources">Các loại sự kiện là cột của bảng.</param>
-        public static StatisticsResult Build(ReportFilter f, IList<ReportSource> sources, StatisticsMode mode, PeriodKind grouping, int topPlates, Func<int, string> cameraName)
+        /// <param name="source">Loại sự kiện thống kê (chỉ một loại).</param>
+        public static StatisticsResult Build(ReportFilter f, ReportSource source, StatisticsMode mode, PeriodKind grouping, int topPlates, Func<int, string> cameraName)
         {
-            if (mode == StatisticsMode.ByPlate) return BuildByPlate(f, topPlates, cameraName);
+            if (mode == StatisticsMode.ByPlate)
+            {
+                if (source.Kind != SourceKind.Plate) throw new InvalidOperationException(ReportText.T("Thống kê theo biển số chỉ dùng cho loại Biển số.", "Statistics by plate only applies to plates."));
+                return BuildByPlate(f, topPlates, cameraName);
+            }
 
             if (mode == StatisticsMode.ByPeriod && ReportPeriod.Buckets(grouping, f.From, f.To).Count > MaxBuckets)
                 throw new InvalidOperationException(string.Format(ReportText.T(
@@ -45,74 +63,92 @@ namespace STM_AnNinh.Core.Reports
                     ReportPeriod.KindName(grouping).ToLowerInvariant(), MaxBuckets));
 
             var result = new StatisticsResult { Mode = mode };
-            // số liệu: khóa dòng (đầu kỳ hoặc id camera) → (key nguồn → số)
             var counts = new Dictionary<object, Dictionary<string, long>>();
             var cameraLabels = new Dictionary<int, string>();
-            Action<object, string, long> add = (row, key, n) =>
+            long distinctAll = 0;
+            PeriodKind? kind = mode == StatisticsMode.ByPeriod ? grouping : (PeriodKind?)null;
+
+            if (source.Kind == SourceKind.Plate)
             {
-                Dictionary<string, long> d;
-                lock (counts)
+                var repo = new PlateReportRepository(AppState.configs.clientES);
+                var pf = f.Clone();
+                pf.Source = source;
+                var br = repo.Breakdown(pf, kind);
+                counts = br.Rows;
+                distinctAll = br.Distinct;
+            }
+            else
+            {
+                var af = f.Clone();
+                af.Source = source;
+                foreach (var r in AppState.configs.Repo.Reports.Breakdown(af, kind))
                 {
-                    if (!counts.TryGetValue(row, out d)) counts[row] = d = new Dictionary<string, long>();
-                    long old;
-                    d.TryGetValue(key, out old);
-                    d[key] = old + n;
+                    object key = kind.HasValue ? (object)ReportPeriod.BucketStart(grouping, r.Bucket) : r.CameraId;
+                    Dictionary<string, long> d;
+                    if (!counts.TryGetValue(key, out d)) counts[key] = d = new Dictionary<string, long>();
+                    Add(d, TotalKey, r.Count);
+                    Add(d, "st:" + r.Status, r.Count);
+                    if (!string.IsNullOrEmpty(r.Content)) Add(d, "ct:" + r.Content, r.Count);
+                    if (!kind.HasValue) Label(cameraLabels, r.CameraId, r.CameraName);
                 }
-            };
+            }
+            return Assemble(result, f, source, grouping, counts, distinctAll, cameraLabels, cameraName);
+        }
 
-            var tasks = new List<Task>();
-            if (sources.Any(s => s.Kind == SourceKind.Plate))
-                tasks.Add(Task.Run(() => Guard(result, ReportSource.Plate.Name, () =>
+        static void Add(Dictionary<string, long> d, string key, long n)
+        {
+            long old;
+            d.TryGetValue(key, out old);
+            d[key] = old + n;
+        }
+
+        /// <summary>Các cột chi tiết của từng loại sự kiện (sau cột Tổng).</summary>
+        static List<DetailColumn> Columns(ReportSource s)
+        {
+            var c = new List<DetailColumn>();
+            if (s.Kind == SourceKind.Plate)
+            {
+                c.Add(new DetailColumn("distinct", ReportText.T("Số biển khác nhau", "Distinct plates"), -1));
+                c.Add(new DetailColumn("vt:motor", PlateCodes.VehicleTypeName("motor"), 0));
+                c.Add(new DetailColumn("vt:car", PlateCodes.VehicleTypeName("car"), 0));
+                c.Add(new DetailColumn("vt:bus", PlateCodes.VehicleTypeName("bus"), 0));
+                c.Add(new DetailColumn("vt:truck", PlateCodes.VehicleTypeName("truck"), 0));
+                c.Add(new DetailColumn("vt:other", ReportText.T("Loại xe khác", "Other vehicle"), 0, true));
+                for (int i = 0; i <= 3; i++)
+                    c.Add(new DetailColumn("pc:" + i, ReportText.T("Biển ", "Plate ") + PlateCodes.PlateColorName(i).ToLowerInvariant(), 1));
+                c.Add(new DetailColumn("pc:other", ReportText.T("Biển màu khác", "Other plate color"), 1, true));
+                c.Add(new DetailColumn("alert", ReportText.T("Khớp biển cảnh báo", "Alert plate matches"), 2));
+            }
+            else if (s.Kind == SourceKind.Face)
+            {
+                c.Add(new DetailColumn("st:1", ReportText.T("Nhận ra người", "Recognized"), 0));
+                c.Add(new DetailColumn("st:0", ReportText.T("Người lạ", "Unknown"), 0));
+            }
+            else
+            {
+                c.Add(new DetailColumn("st:0", ReportText.T("Chưa xử lý", "Pending"), 0));
+                c.Add(new DetailColumn("st:1", ReportText.T("Đã xử lý", "Handled"), 0));
+                c.Add(new DetailColumn("st:2", ReportText.T("Bỏ qua", "Skipped"), 0));
+                if (s.AiType == EventTypes.FireSmoke)
                 {
-                    var repo = new PlateReportRepository(AppState.configs.clientES);
-                    var pf = f.Clone();
-                    pf.Source = ReportSource.Plate;
-                    if (mode == StatisticsMode.ByPeriod)
-                        foreach (var kv in repo.CountByPeriod(pf, grouping)) add(ReportPeriod.BucketStart(grouping, kv.Key), ReportSource.Plate.Key, kv.Value);
-                    else
-                        foreach (var kv in repo.CountByCamera(pf)) add(kv.Key, ReportSource.Plate.Key, kv.Value);
-                })));
-
-            var aiTypes = sources.Where(s => s.Kind == SourceKind.Ai && s.AiType > 0).ToList();
-            if (aiTypes.Count > 0)
-                tasks.Add(Task.Run(() => Guard(result, ReportText.T("Cảnh báo AI", "AI alerts"), () =>
+                    c.Add(new DetailColumn("ct:smoke", ReportText.T("Khói", "Smoke"), 1));
+                    c.Add(new DetailColumn("ct:fire", ReportText.T("Cháy", "Fire"), 1));
+                }
+                else if (s.AiType == EventTypes.Weapon)
                 {
-                    var af = f.Clone();
-                    af.Source = aiTypes.Count == 1 ? aiTypes[0] : ReportSource.AllAi;
-                    var wanted = new HashSet<int>(aiTypes.Select(x => x.AiType));
-                    var rows = mode == StatisticsMode.ByPeriod ? AppState.configs.Repo.Reports.CountByPeriod(af, grouping) : AppState.configs.Repo.Reports.CountByCamera(af);
-                    foreach (var r in rows)
-                    {
-                        if (!wanted.Contains(r.AiType)) continue;
-                        var src = aiTypes.First(x => x.AiType == r.AiType);
-                        if (mode == StatisticsMode.ByPeriod) add(ReportPeriod.BucketStart(grouping, r.Bucket), src.Key, r.Count);
-                        else { add(r.CameraId, src.Key, r.Count); Label(cameraLabels, r.CameraId, r.CameraName); }
-                    }
-                })));
-
-            if (sources.Any(s => s.Kind == SourceKind.Face))
-                tasks.Add(Task.Run(() => Guard(result, ReportSource.Face.Name, () =>
-                {
-                    var ff = f.Clone();
-                    ff.Source = ReportSource.Face;
-                    var rows = mode == StatisticsMode.ByPeriod ? AppState.configs.Repo.Reports.CountByPeriod(ff, grouping) : AppState.configs.Repo.Reports.CountByCamera(ff);
-                    foreach (var r in rows)
-                    {
-                        if (mode == StatisticsMode.ByPeriod) add(ReportPeriod.BucketStart(grouping, r.Bucket), ReportSource.Face.Key, r.Count);
-                        else { add(r.CameraId, ReportSource.Face.Key, r.Count); Label(cameraLabels, r.CameraId, r.CameraName); }
-                    }
-                })));
-
-            Task.WaitAll(tasks.ToArray());
-            return Assemble(result, f, sources, grouping, counts, cameraLabels, cameraName);
+                    c.Add(new DetailColumn("ct:sung", ReportText.T("Súng", "Gun"), 1));
+                    c.Add(new DetailColumn("ct:dao", ReportText.T("Dao", "Knife"), 1));
+                }
+            }
+            return c;
         }
 
         /// <summary>
         /// Dựng bảng và chuỗi biểu đồ từ số liệu đã đếm.
-        /// counts: khóa dòng (đầu kỳ kiểu DateTime, hoặc id camera kiểu int) → (ReportSource.Key → số).
+        /// counts: khóa dòng (đầu kỳ kiểu DateTime, hoặc id camera kiểu int) → (khóa cột → số; "total" là tổng của dòng).
         /// </summary>
-        public static StatisticsResult Assemble(StatisticsResult result, ReportFilter f, IList<ReportSource> sources, PeriodKind grouping,
-            Dictionary<object, Dictionary<string, long>> counts, Dictionary<int, string> cameraLabels, Func<int, string> cameraName)
+        public static StatisticsResult Assemble(StatisticsResult result, ReportFilter f, ReportSource source, PeriodKind grouping,
+            Dictionary<object, Dictionary<string, long>> counts, long distinctAll, Dictionary<int, string> cameraLabels, Func<int, string> cameraName)
         {
             var mode = result.Mode;
             // các dòng: mọi kỳ trong khoảng (kể cả kỳ trống) hoặc các camera có dữ liệu
@@ -136,55 +172,70 @@ namespace STM_AnNinh.Core.Reports
                 result.Categories.AddRange(ids.Select(camLabel));
             }
 
+            Func<object, string, long> get = (row, key) =>
+            {
+                Dictionary<string, long> d;
+                long n = 0;
+                if (counts.TryGetValue(row, out d)) d.TryGetValue(key, out n);
+                return n;
+            };
+
+            // cột chi tiết: bỏ cột "khác" không có số liệu
+            var cols = Columns(source).Where(c => !c.HideIfEmpty || rowKeys.Any(r => get(r, c.Key) != 0)).ToList();
+
             var t = new ReportTable
             {
-                Title = ReportText.T("BÁO CÁO THỐNG KÊ", "STATISTICS REPORT"),
+                Title = ReportText.T("BÁO CÁO THỐNG KÊ ", "STATISTICS REPORT - ") + source.Name.ToUpperInvariant(),
                 SheetName = mode == StatisticsMode.ByPeriod ? ReportText.T("Theo ", "By ") + ReportPeriod.KindName(grouping).ToLowerInvariant() : ReportText.T("Theo camera", "By camera"),
             };
+            t.Info.Add(ReportText.T("Loại sự kiện: ", "Event type: ") + source.Name);
             t.Info.Add(ReportText.T("Thời gian: ", "Time: ") + new DateRange(f.From, f.To));
             t.Info.Add(mode == StatisticsMode.ByPeriod
                 ? ReportText.T("Thống kê theo: ", "Grouped by: ") + ReportPeriod.KindName(grouping)
                 : ReportText.T("Thống kê theo: camera", "Grouped by: camera"));
             t.Info.Add(ReportText.T("Camera: ", "Camera: ") + (f.CameraId.HasValue ? f.CameraName : ReportText.T("Tất cả", "All")));
-            if (sources.Any(s => s.Kind == SourceKind.Plate))
+            if (source.Kind == SourceKind.Plate)
                 foreach (string line in PlateConditions(f)) t.Info.Add(line);
 
+            string totalHeader = source.Kind == SourceKind.Plate ? ReportText.T("Tổng lượt", "Total passes") : ReportText.T("Tổng số", "Total");
             t.Columns.Add(new ReportColumn(ReportText.T("STT", "No."), 0.5f, true));
             t.Columns.Add(new ReportColumn(mode == StatisticsMode.ByPeriod ? ReportPeriod.KindName(grouping) : ReportText.T("Camera", "Camera"), mode == StatisticsMode.ByPeriod && grouping == PeriodKind.Week ? 2.2f : 1.6f));
-            foreach (var s in sources) t.Columns.Add(new ReportColumn(s.Name, 1f, true));
-            t.Columns.Add(new ReportColumn(ReportText.T("Tổng", "Total"), 1f, true));
+            t.Columns.Add(new ReportColumn(totalHeader, 1f, true));
+            foreach (var c in cols) t.Columns.Add(new ReportColumn(c.Header, 1f, true));
 
-            var colTotals = new long[sources.Count];
+            var colTotals = new long[cols.Count];
+            long grand = 0;
             for (int i = 0; i < rowKeys.Count; i++)
             {
-                Dictionary<string, long> d;
-                counts.TryGetValue(rowKeys[i], out d);
-                var row = new object[sources.Count + 3];
+                var row = new object[cols.Count + 3];
                 row[0] = i + 1;
                 row[1] = result.Categories[i];
-                long rowTotal = 0;
-                for (int c = 0; c < sources.Count; c++)
+                long rowTotal = get(rowKeys[i], TotalKey);
+                row[2] = rowTotal;
+                grand += rowTotal;
+                for (int c = 0; c < cols.Count; c++)
                 {
-                    long n = 0;
-                    if (d != null) d.TryGetValue(sources[c].Key, out n);
-                    row[c + 2] = n;
-                    rowTotal += n;
+                    long n = get(rowKeys[i], cols[c].Key);
+                    row[c + 3] = n;
                     colTotals[c] += n;
                 }
-                row[sources.Count + 2] = rowTotal;
                 t.Rows.Add(row);
             }
-            var total = new object[sources.Count + 3];
+            var total = new object[cols.Count + 3];
             total[1] = ReportText.T("TỔNG CỘNG", "TOTAL");
-            for (int c = 0; c < sources.Count; c++) total[c + 2] = colTotals[c];
-            result.GrandTotal = colTotals.Sum();
-            total[sources.Count + 2] = result.GrandTotal;
+            total[2] = grand;
+            for (int c = 0; c < cols.Count; c++) total[c + 3] = cols[c].Key == "distinct" ? distinctAll : colTotals[c];
             t.TotalRow = total;
+            result.GrandTotal = grand;
 
-            for (int c = 0; c < sources.Count; c++)
-                result.Series.Add(new KeyValuePair<string, long[]>(sources[c].Name, t.Rows.Select(r => (long)r[c + 2]).ToArray()));
+            // biểu đồ: cột chồng theo nhóm chi tiết đầu tiên; không có thì một chuỗi tổng
+            var chartCols = cols.Select((c, i) => new { c, i }).Where(x => x.c.Group == 0).ToList();
+            if (chartCols.Count == 0)
+                result.Series.Add(new KeyValuePair<string, long[]>(totalHeader, t.Rows.Select(r => (long)r[2]).ToArray()));
+            else
+                foreach (var x in chartCols)
+                    result.Series.Add(new KeyValuePair<string, long[]>(x.c.Header, t.Rows.Select(r => (long)r[x.i + 3]).ToArray()));
 
-            AddWarnings(t, result);
             t.Info.Add(ReportExport.ExportedBy());
             result.Table = t;
             return result;
@@ -201,6 +252,7 @@ namespace STM_AnNinh.Core.Reports
             long total = repo.Count(pf);
 
             var t = new ReportTable { Title = ReportText.T("BÁO CÁO THỐNG KÊ THEO BIỂN SỐ", "STATISTICS BY LICENSE PLATE"), SheetName = ReportText.T("Theo biển số", "By plate") };
+            t.Info.Add(ReportText.T("Loại sự kiện: ", "Event type: ") + ReportSource.Plate.Name);
             t.Info.Add(ReportText.T("Thời gian: ", "Time: ") + new DateRange(f.From, f.To));
             t.Info.Add(ReportText.T("Camera: ", "Camera: ") + (f.CameraId.HasValue ? f.CameraName : ReportText.T("Tất cả", "All")));
             foreach (string line in PlateConditions(f)) t.Info.Add(line);
@@ -210,6 +262,9 @@ namespace STM_AnNinh.Core.Reports
             t.Columns.Add(new ReportColumn(ReportText.T("STT", "No."), 0.5f, true));
             t.Columns.Add(new ReportColumn(ReportText.T("Biển số", "Plate"), 1.2f));
             t.Columns.Add(new ReportColumn(ReportText.T("Số lượt", "Passes"), 0.8f, true));
+            t.Columns.Add(new ReportColumn(ReportText.T("Loại xe", "Vehicle"), 1f));
+            t.Columns.Add(new ReportColumn(ReportText.T("Màu biển", "Plate color"), 0.8f));
+            t.Columns.Add(new ReportColumn(ReportText.T("Khớp cảnh báo", "Alert matches"), 0.9f, true));
             t.Columns.Add(new ReportColumn(ReportText.T("Lần đầu", "First seen"), 1.4f));
             t.Columns.Add(new ReportColumn(ReportText.T("Lần cuối", "Last seen"), 1.4f));
             t.Columns.Add(new ReportColumn(ReportText.T("Camera", "Cameras"), 3f));
@@ -218,7 +273,7 @@ namespace STM_AnNinh.Core.Reports
             {
                 t.Rows.Add(new object[]
                 {
-                    ++i, s.Plate, s.Count,
+                    ++i, s.Plate, s.Count, s.VehicleType, s.PlateColor, s.Matched,
                     s.First == default(DateTime) ? (object)"" : s.First,
                     s.Last == default(DateTime) ? (object)"" : s.Last,
                     string.Join(", ", s.CameraIds.Select(cameraName))
@@ -242,24 +297,7 @@ namespace STM_AnNinh.Core.Reports
 
         static void Label(Dictionary<int, string> labels, int id, string name)
         {
-            lock (labels)
-                if (!string.IsNullOrEmpty(name) && !labels.ContainsKey(id)) labels[id] = name;
-        }
-
-        static void Guard(StatisticsResult r, string sourceName, Action work)
-        {
-            try { work(); }
-            catch (Exception ex)
-            {
-                Configuration.logger.Error("Thống kê " + sourceName + ": " + ex);
-                lock (r.Warnings) r.Warnings.Add(sourceName + ": " + ex.Message);
-            }
-        }
-
-        static void AddWarnings(ReportTable t, StatisticsResult r)
-        {
-            foreach (string w in r.Warnings)
-                t.Info.Add(ReportText.T("Không lấy được số liệu ", "Missing data for ") + w);
+            if (!string.IsNullOrEmpty(name) && !labels.ContainsKey(id)) labels[id] = name;
         }
     }
 }

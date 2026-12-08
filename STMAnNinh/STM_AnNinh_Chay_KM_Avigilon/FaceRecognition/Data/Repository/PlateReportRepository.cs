@@ -14,7 +14,19 @@ namespace STM_AnNinh.Data.Repository
         public long Count;
         public DateTime First;
         public DateTime Last;
+        public string VehicleType = "";
+        public string PlateColor = "";
+        /// <summary>Số lượt khớp danh sách cảnh báo.</summary>
+        public long Matched;
         public List<int> CameraIds = new List<int>();
+    }
+
+    /// <summary>Số liệu thống kê chi tiết biển số theo kỳ hoặc camera.</summary>
+    public sealed class PlateBreakdown
+    {
+        public Dictionary<object, Dictionary<string, long>> Rows = new Dictionary<object, Dictionary<string, long>>();
+        /// <summary>Số biển số khác nhau trong cả khoảng thời gian.</summary>
+        public long Distinct;
     }
 
     /// <summary>
@@ -89,6 +101,80 @@ namespace STM_AnNinh.Data.Repository
             return result;
         }
 
+        /// <summary>Chuẩn hóa loại xe (VehicleTypeByAI) về khóa cột: motor / car / bus / truck / other.</summary>
+        public static string VehicleKey(string raw)
+        {
+            string v = (raw ?? "").Trim().ToLowerInvariant();
+            return v == "motor" || v == "car" || v == "bus" || v == "truck" ? v : "other";
+        }
+
+        public static string ColorKey(string code)
+        {
+            return code == "0" || code == "1" || code == "2" || code == "3" ? code : "other";
+        }
+
+        /// <summary>
+        /// Thống kê chi tiết: theo kỳ (kind != null) hoặc theo camera. Mỗi dòng có các khóa:
+        /// total, distinct (số biển khác nhau), vt:{loại xe}, pc:{màu biển}, alert (khớp danh sách cảnh báo).
+        /// Khóa dòng: đầu kỳ (DateTime) hoặc CamID (int). Distinct = số biển khác nhau trong cả khoảng thời gian.
+        /// </summary>
+        public PlateBreakdown Breakdown(ReportFilter f, PeriodKind? kind)
+        {
+            var result = new PlateBreakdown();
+            string[] idx = Indices(f);
+            if (idx.Length == 0) return result;
+
+            Func<AggregationContainerDescriptor<BienSoLuuES>, IAggregationContainer> subs = aa => aa
+                .Terms("vt", t => t.Field(x => x.VehicleTypeByAI.Suffix("keyword")).Size(30))
+                .Terms("pc", t => t.Field(x => x.MauBien).Size(20))
+                .Cardinality("dist", c => c.Field(x => x.PlateNumber.Suffix("keyword")))
+                .Filter("alert", fl => fl.Filter(q => q.Term(x => x.IsDoiChieuThanhCong, true)));
+
+            var r = client.Search<BienSoLuuES>(s =>
+            {
+                var q = s.Index(Nest.Indices.Index(idx)).IgnoreUnavailable().Size(0).Query(BuildQuery(f));
+                return kind.HasValue
+                    ? q.Aggregations(a => a
+                        .Cardinality("distAll", c => c.Field(x => x.PlateNumber.Suffix("keyword")))
+                        .DateHistogram("rows", h => h.Field(x => x.EventDateTime).CalendarInterval(Interval(kind.Value)).TimeZone(TimeZone).MinimumDocumentCount(1).Aggregations(subs)))
+                    : q.Aggregations(a => a
+                        .Cardinality("distAll", c => c.Field(x => x.PlateNumber.Suffix("keyword")))
+                        .Terms("rows", t => t.Field(x => x.CamID).Size(2000).Aggregations(subs)));
+            });
+            Check(r);
+
+            var all = r.Aggregations.Cardinality("distAll");
+            if (all != null && all.Value.HasValue) result.Distinct = (long)all.Value.Value;
+
+            if (kind.HasValue)
+            {
+                foreach (var b in r.Aggregations.DateHistogram("rows").Buckets)
+                    Put(result.Rows, ReportPeriod.BucketStart(kind.Value, FromEsMillis(b.Key)), b.DocCount ?? 0, b.Terms("vt"), b.Terms("pc"), b.Cardinality("dist"), b.Filter("alert"));
+            }
+            else
+            {
+                foreach (var b in r.Aggregations.Terms("rows").Buckets)
+                {
+                    int cam;
+                    if (int.TryParse(b.Key, out cam))
+                        Put(result.Rows, cam, b.DocCount ?? 0, b.Terms("vt"), b.Terms("pc"), b.Cardinality("dist"), b.Filter("alert"));
+                }
+            }
+            return result;
+        }
+
+        static void Put(Dictionary<object, Dictionary<string, long>> rows, object key, long total, TermsAggregate<string> vt, TermsAggregate<string> pc, ValueAggregate dist, SingleBucketAggregate alert)
+        {
+            Dictionary<string, long> d;
+            if (!rows.TryGetValue(key, out d)) rows[key] = d = new Dictionary<string, long>();
+            Action<string, long> add = (k, n) => { long o; d.TryGetValue(k, out o); d[k] = o + n; };
+            add("total", total);
+            if (dist != null && dist.Value.HasValue) add("distinct", (long)dist.Value.Value);
+            if (alert != null) add("alert", alert.DocCount);
+            if (vt != null) foreach (var x in vt.Buckets) add("vt:" + VehicleKey(x.Key), x.DocCount ?? 0);
+            if (pc != null) foreach (var x in pc.Buckets) add("pc:" + ColorKey(x.Key), x.DocCount ?? 0);
+        }
+
         /// <summary>Tổng số sự kiện khớp điều kiện.</summary>
         public long Count(ReportFilter f)
         {
@@ -120,7 +206,10 @@ namespace STM_AnNinh.Data.Repository
                         .Aggregations(aa => aa
                             .Min("first", m => m.Field(x => x.EventDateTime))
                             .Max("last", m => m.Field(x => x.EventDateTime))
-                            .Terms("cams", c => c.Field(x => x.CamID).Size(20))))));
+                            .Terms("cams", c => c.Field(x => x.CamID).Size(20))
+                            .Terms("vt", c => c.Field(x => x.VehicleTypeByAI.Suffix("keyword")).Size(1))
+                            .Terms("pc", c => c.Field(x => x.MauBien).Size(1))
+                            .Filter("alert", fl => fl.Filter(q => q.Term(x => x.IsDoiChieuThanhCong, true)))))));
             Check(r);
 
             var card = r.Aggregations.Cardinality("distinct");
@@ -133,6 +222,13 @@ namespace STM_AnNinh.Data.Repository
                 var mx = b.Max("last");
                 if (mn != null && mn.Value.HasValue) st.First = FromEsMillis(mn.Value.Value);
                 if (mx != null && mx.Value.HasValue) st.Last = FromEsMillis(mx.Value.Value);
+                var vt = b.Terms("vt");
+                if (vt != null && vt.Buckets.Count > 0) st.VehicleType = PlateCodes.VehicleTypeName(vt.Buckets.First().Key);
+                var pc = b.Terms("pc");
+                int pcode;
+                if (pc != null && pc.Buckets.Count > 0 && int.TryParse(pc.Buckets.First().Key, out pcode)) st.PlateColor = PlateCodes.PlateColorName(pcode);
+                var al = b.Filter("alert");
+                st.Matched = al != null ? al.DocCount : 0;
                 var cams = b.Terms("cams");
                 if (cams != null)
                     foreach (var c in cams.Buckets)

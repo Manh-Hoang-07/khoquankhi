@@ -17,6 +17,19 @@ namespace STM_AnNinh.Data.Repository
         public long Count;
     }
 
+    /// <summary>Một dòng đếm chi tiết: (kỳ hoặc camera, trạng thái, nội dung cảnh báo, số lượng).</summary>
+    public struct EventBreakdown
+    {
+        public DateTime Bucket;
+        public int CameraId;
+        public string CameraName;
+        /// <summary>Cảnh báo AI: review_status (0 chưa xử lý, 1 đã xử lý, 2 bỏ qua). Khuôn mặt: 1 khớp người, 0 người lạ.</summary>
+        public int Status;
+        /// <summary>alert_content viết thường (smoke, fire, sung, dao...); rỗng với khuôn mặt.</summary>
+        public string Content;
+        public long Count;
+    }
+
     /// <summary>Camera chọn được trên bộ lọc báo cáo (mọi máy xử lý).</summary>
     public sealed class ReportCamera
     {
@@ -134,6 +147,32 @@ namespace STM_AnNinh.Data.Repository
                 CameraId = Convert.ToInt32(r["c"]),
                 CameraName = r["cn"] == DBNull.Value ? "" : r["cn"].ToString(),
                 AiType = Convert.ToInt32(r["t"]),
+                Count = Convert.ToInt64(r["n"])
+            }).ToList();
+        }
+
+        /// <summary>
+        /// Số sự kiện của một loại (cảnh báo AI cụ thể hoặc khuôn mặt) theo kỳ (kind != null) hoặc theo camera,
+        /// chia nhỏ theo trạng thái xử lý (AI) / có khớp người (khuôn mặt) và nội dung cảnh báo.
+        /// </summary>
+        public List<EventBreakdown> Breakdown(ReportFilter f, PeriodKind? kind)
+        {
+            Dictionary<string, object> p;
+            string where = Where(f, out p);
+            bool face = f.Source.Kind == SourceKind.Face;
+            string rowCol = kind.HasValue ? "date_trunc('" + TruncUnit(kind.Value) + "', event_time)" : "coalesce(camera_index, 0)";
+            string camName = kind.HasValue ? "''" : "max(camera_name)";
+            string status = face ? "case when coalesce(is_match_success, false) then 1 else 0 end" : "coalesce(review_status, 0)";
+            string content = face ? "''" : "lower(coalesce(alert_content, ''))";
+            string sql = "select " + rowCol + " as r, " + camName + " as cn, " + status + " as st, " + content + " as ct, count(*) as n"
+                       + " from " + Table(f.Source) + " where " + where + " group by 1, 3, 4";
+            return db.GetTable(sql, p).Rows.Cast<DataRow>().Select(r => new EventBreakdown
+            {
+                Bucket = kind.HasValue ? Convert.ToDateTime(r["r"]) : default(DateTime),
+                CameraId = kind.HasValue ? 0 : Convert.ToInt32(r["r"]),
+                CameraName = r["cn"] == DBNull.Value ? "" : r["cn"].ToString(),
+                Status = Convert.ToInt32(r["st"]),
+                Content = r["ct"].ToString(),
                 Count = Convert.ToInt64(r["n"])
             }).ToList();
         }
