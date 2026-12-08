@@ -1,7 +1,9 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Linq;
 using Nest;
+using STM_AnNinh.Core;
+using STM_AnNinh.Core.Reports;
 using STM_AnNinh.Models.Results;
 
 namespace STM_AnNinh.Data.Repository
@@ -65,7 +67,16 @@ namespace STM_AnNinh.Data.Repository
             var wanted = MonthIndices(from, to);
             if (wanted.Count == 0) return new string[0];
             var cat = client.Cat.Indices(c => c.Index(IndexPrefix + "*"));
-            if (!cat.IsValid) throw new InvalidOperationException("Không đọc được danh sách index biển số: " + cat.DebugInformation);
+            if (!cat.IsValid)
+            {
+                // chi tiết đầy đủ chỉ ghi log; người dùng chỉ cần biết nguyên nhân và chỗ sửa
+                Configuration.logger.Error("Không đọc được danh sách index biển số: " + cat.DebugInformation);
+                string reason = cat.OriginalException != null ? cat.OriginalException.GetBaseException().Message : (cat.ServerError != null ? cat.ServerError.ToString() : "");
+                throw new InvalidOperationException(string.Format(ReportText.T(
+                    "Không kết nối được Elasticsearch ({0}).\nKiểm tra Elasticsearch đã chạy chưa, và địa chỉ trong Hệ thống > Kết nối CSDL.\n\nChi tiết: {1}",
+                    "Cannot reach Elasticsearch ({0}).\nCheck that Elasticsearch is running and the address in System > Database connection.\n\nDetails: {1}"),
+                    Configuration.uriES, reason));
+            }
             var have = new HashSet<string>(cat.Records.Select(r => r.Index));
             return wanted.Where(have.Contains).ToArray();
         }
