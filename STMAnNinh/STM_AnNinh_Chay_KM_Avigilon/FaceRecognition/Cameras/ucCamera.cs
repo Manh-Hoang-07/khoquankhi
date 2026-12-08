@@ -225,8 +225,6 @@ namespace STM_AnNinh.Cameras
                             ((Control)currentCamera.videoSourcePlayer).DoubleClick += new EventHandler(videoSourcePlayer_DoubleClick);
 
                             panelCamera.Controls.Add((Control)currentCamera.videoSourcePlayer);
-                            // ô nhỏ: thu nhỏ khung hình trên luồng giải mã, tránh GDI+ co ảnh 2K/4K trên luồng giao diện
-                            VeNhanhOCamera.Gan(currentCamera.videoSourcePlayer, panelCamera);
                         }
                     }
 
