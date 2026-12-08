@@ -7,7 +7,7 @@ using STM_AnNinh.Models.Domain;
 namespace STM_AnNinh.Forms.Vehicles
 {
     /// <summary>
-    /// Đăng ký một biển số vào danh sách xe đen / xe đặc biệt (cùng luồng với nút Thêm của frmDanhSachXeCB và
+    /// Đăng ký một biển số vào danh sách biển số cảnh báo (cùng luồng với nút Thêm của frmDanhSachXeCB và
     /// nút thêm từ cảnh báo trong ThongTinBienSo): mở frmChiTietXeCB điền sẵn, kiểm tra trùng, lưu, nạp lại danh sách xe.
     /// </summary>
     public static class VehicleRegistration
@@ -42,7 +42,7 @@ namespace STM_AnNinh.Forms.Vehicles
                     if (existing != null)
                     {
                         string msg = existing.Status == 0
-                            ? (en ? "This license plate already exists on the black vehicle list.\nPlease enter another license plate." : "Đã tồn tại biển số này trong danh sách xe đen.\nHãy nhập biển số khác.")
+                            ? (en ? "This license plate is already on the alert plate list.\nPlease enter another license plate." : "Biển số này đã có trong danh sách biển số cảnh báo.\nHãy nhập biển số khác.")
                             : (en ? "This license plate already exists in the special vehicle list.\nPlease enter another license plate." : "Đã tồn tại biển số này trong danh sách xe đặc biệt.\nHãy nhập biển số khác.");
                         MessageBox.Show(owner, msg, StaticPool.Information, MessageBoxButtons.OK, MessageBoxIcon.Warning);
                         continue;

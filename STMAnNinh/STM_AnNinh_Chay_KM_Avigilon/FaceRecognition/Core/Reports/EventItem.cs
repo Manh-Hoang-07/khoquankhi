@@ -100,8 +100,8 @@ namespace STM_AnNinh.Core.Reports
             };
             if (!string.IsNullOrEmpty(d.HoTenDoiTuong)) e.Content = d.HoTenDoiTuong;
             else if (!string.IsNullOrEmpty(d.RegOwnerName)) e.Content = d.RegOwnerName;
-            if (d.RegBlackList == 1) e.Status = ReportText.T("Xe đen", "Blacklist");
-            else if (d.RegWhiteList == 1) e.Status = ReportText.T("Xe đặc biệt", "Whitelist");
+            if (d.RegBlackList == 1) e.Status = ReportText.T("Biển số cảnh báo", "Alert plate");
+            else if (d.RegWhiteList == 1) e.Status = ReportText.T("Biển số đặc biệt", "Special plate");
             else if (d.IsDoiChieuThanhCong) e.Status = ReportText.T("Khớp danh sách", "Matched");
             e.Note = d.GhiChuDoiTuong ?? "";
             return e;
