@@ -42,6 +42,8 @@ namespace STM_AnNinh.Core.Reports
         /// <summary>Ảnh riêng biển số (chỉ biển số).</summary>
         public string PlateImagePath = "";
         public string ProcessingIp = "";
+        /// <summary>Tài liệu biển số gốc trên Elasticsearch (để mở form chi tiết biển số); null với sự kiện khác.</summary>
+        public BienSoLuuES PlateDoc;
 
         /// <summary>Ảnh tốt nhất để hiển thị: ảnh đại diện còn tồn tại, nếu không thì ảnh toàn cảnh, ảnh biển số.</summary>
         public string BestImage()
@@ -97,6 +99,7 @@ namespace STM_AnNinh.Core.Reports
                 FullImagePath = !string.IsNullOrEmpty(d.PathImageToanCanhVeHinh) ? d.PathImageToanCanhVeHinh : (d.PathImageToanCanh ?? ""),
                 PlateImagePath = d.PathImageBienSo ?? "",
                 ProcessingIp = d.IPMay ?? "",
+                PlateDoc = d,
             };
             if (!string.IsNullOrEmpty(d.HoTenDoiTuong)) e.Content = d.HoTenDoiTuong;
             else if (!string.IsNullOrEmpty(d.RegOwnerName)) e.Content = d.RegOwnerName;

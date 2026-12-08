@@ -136,6 +136,11 @@ namespace STM_AnNinh.Forms.Reports
             menu.Items.Add(ReportText.T("Xem ảnh lớn", "View image"), null, (s, a) => ViewImages(e));
             if (e.Kind == SourceKind.Plate)
             {
+                menu.Items.Add(ReportText.T("Xem chi tiết", "Details"), null, (s, a) =>
+                {
+                    try { EventReportForm.OpenPlateDetail(this, e); }
+                    catch (Exception ex) { MessageBox.Show(this, ex.Message, StaticPool.Information, MessageBoxButtons.OK, MessageBoxIcon.Warning); }
+                });
                 menu.Items.Add(new ToolStripSeparator());
                 menu.Items.Add(ReportText.T("Đăng ký biển số cảnh báo...", "Register alert plate..."), null,
                     (s, a) => VehicleRegistration.Register(this, e.Plate, e.VehicleType, e.VehicleColor, true));

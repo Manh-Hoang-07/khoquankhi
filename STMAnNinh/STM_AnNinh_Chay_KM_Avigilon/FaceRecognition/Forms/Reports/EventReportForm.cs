@@ -12,6 +12,7 @@ using STM_AnNinh.Core.Reports.Export;
 using STM_AnNinh.Data.Repository;
 using STM_AnNinh.Forms.Records;
 using STM_AnNinh.Forms.Vehicles;
+using STM_AnNinh.Models.Results;
 
 namespace STM_AnNinh.Forms.Reports
 {
@@ -273,7 +274,7 @@ namespace STM_AnNinh.Forms.Reports
             bool plate = e != null ? e.Kind == SourceKind.Plate : (filter.Source != null && filter.Source.Kind == SourceKind.Plate);
             preview.RowStyles[1].Height = plate ? 80 : 0;
             btnView.Enabled = e != null;
-            btnDetail.Visible = !plate;
+            btnDetail.Visible = true;
             btnDetail.Enabled = e != null;
             btnRegBlack.Visible = plate;
             btnRegBlack.Enabled = e != null;
@@ -285,15 +286,12 @@ namespace STM_AnNinh.Forms.Reports
             var e = Selected;
             if (e == null) { args.Cancel = true; return; }
             menu.Items.Add(ReportText.T("Xem ảnh lớn", "View image"), null, (s, a) => ViewImages(e));
+            menu.Items.Add(ReportText.T("Xem chi tiết", "Details"), null, (s, a) => OpenDetail(e));
             if (e.Kind == SourceKind.Plate)
             {
                 menu.Items.Add(new ToolStripSeparator());
                 menu.Items.Add(ReportText.T("Đăng ký biển số cảnh báo...", "Register alert plate..."), null, (s, a) => RegisterPlate(e, true));
                 menu.Items.Add(ReportText.T("Sao chép biển số", "Copy plate"), null, (s, a) => { if (e.Plate != "") Clipboard.SetText(e.Plate); });
-            }
-            else
-            {
-                menu.Items.Add(ReportText.T("Xem chi tiết", "Details"), null, (s, a) => OpenDetail(e));
             }
         }
 
@@ -308,7 +306,12 @@ namespace STM_AnNinh.Forms.Reports
         void OpenDetail(EventItem e)
         {
             if (e == null) return;
-            if (e.Kind == SourceKind.Plate) { ViewImages(e); return; }
+            if (e.Kind == SourceKind.Plate)
+            {
+                try { OpenPlateDetail(this, e); }
+                catch (Exception ex) { ShowError(ex); }
+                return;
+            }
             try
             {
                 using (var f = new ThongTinChiTietCanhBao
@@ -327,6 +330,60 @@ namespace STM_AnNinh.Forms.Reports
             {
                 ShowError(ex);
             }
+        }
+
+        /// <summary>Mở form chi tiết biển số có sẵn (ThongTinBienSo) cho một sự kiện biển số của báo cáo.</summary>
+        internal static void OpenPlateDetail(IWin32Window owner, EventItem e)
+        {
+            var d = e.PlateDoc;
+            if (d == null) return;
+            string ip = e.ProcessingIp;
+            var kq = new KetQuaObjectAI
+            {
+                idElasticBienSo = e.EsId ?? "",
+                IndexCam = d.CamID,
+                TenCam = e.CameraName,
+                MaSoDiemGS = d.MaSoDiemGS,
+                KinhDo = d.KinhDo.ToString(),
+                ViDo = d.ViDo.ToString(),
+                IpMayXuLy = ip,
+                BienSo = d.PlateNumber ?? "",
+                EventDateTime = e.Time,
+                IsDoiChieuOK = d.IsDoiChieuThanhCong,
+                IsDungDinhDangBS = d.IsDungDinhDangBS,
+                LoaiBaoCao = "bien_so",
+                TenDoiTuong = string.IsNullOrEmpty(d.HoTenDoiTuong) ? d.PlateNumber : d.HoTenDoiTuong,
+                LoaiXeByAI = d.VehicleTypeByAI,
+                LoaiXe = d.VehicleType,
+                MauXe = d.MauXe,
+                MauBien = d.MauBien,
+                IdDoiTuong = d.IDDoiTuong,
+                DonViTruyTim = d.DonVi,
+                GhiChuBienSoDen = d.GhiChuDoiTuong,
+                PathImageAIObj = ReportImages.ToLocalFile(d.PathImageBienSo, ip),
+                PathImagePhuongTien = ReportImages.ToLocalFile(d.PathImagePhuongTien, ip),
+                PathImageToanCanh = ReportImages.ToLocalFile(d.PathImageToanCanh, ip),
+                PathImageToanCanh2 = ReportImages.ToLocalFile(d.PathImageToanCanh2, ip),
+                PathImageToanCanhVeHinh = ReportImages.ToLocalFile(!string.IsNullOrEmpty(d.PathImageToanCanhVeHinh) ? d.PathImageToanCanhVeHinh : d.PathImageToanCanh, ip),
+                RecPhuongTien = ParseRect(d.RecPhuongTien),
+                RecBienSo = ParseRect(d.RecBienSo),
+            };
+            using (var f = new ThongTinBienSo())
+            {
+                f.ObjectBS = kq;
+                f.ShowDialog(owner);
+            }
+        }
+
+        static System.Drawing.Rectangle ParseRect(string s)
+        {
+            var r = new System.Drawing.Rectangle();
+            if (string.IsNullOrEmpty(s) || !s.Contains(";")) return r;
+            string[] p = s.Split(';');
+            if (p.Length < 4) return r;
+            int x, y, w, h;
+            int.TryParse(p[0], out x); int.TryParse(p[1], out y); int.TryParse(p[2], out w); int.TryParse(p[3], out h);
+            return new System.Drawing.Rectangle(x, y, w, h);
         }
 
         /// <summary>Mã loaiBaoCao của ThongTinChiTietCanhBao (0 khuôn mặt, 2 đánh nhau, 3 vùng cấm, 4 đám đông, 5 vũ khí, 6 ngã, 7 khói cháy, 8 che camera).</summary>

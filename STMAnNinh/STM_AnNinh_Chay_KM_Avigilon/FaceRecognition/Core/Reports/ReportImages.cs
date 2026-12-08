@@ -119,6 +119,33 @@ namespace STM_AnNinh.Core.Reports
             }
         }
 
+        /// <summary>
+        /// Đường dẫn file trên máy này của ảnh (cho các form cũ chỉ đọc được file): file có sẵn, hoặc ảnh tải từ máy xử lý
+        /// về thư mục tạm. Chuỗi rỗng nếu không lấy được.
+        /// </summary>
+        public static string ToLocalFile(string path, string processingIp)
+        {
+            try
+            {
+                string where = Locate(path, processingIp);
+                if (string.IsNullOrEmpty(where)) return "";
+                if (!where.StartsWith("http", StringComparison.OrdinalIgnoreCase)) return File.Exists(where) ? where : "";
+                string dir = Path.Combine(Path.GetTempPath(), "STM_ReportImages");
+                Directory.CreateDirectory(dir);
+                string name = (uint)where.ToLowerInvariant().GetHashCode() + "_" + Uri.UnescapeDataString(Path.GetFileName(new Uri(where).AbsolutePath));
+                string file = Path.Combine(dir, name);
+                if (File.Exists(file)) return file;
+                byte[] bytes = Download(where);
+                if (bytes == null) return "";
+                File.WriteAllBytes(file, bytes);
+                return file;
+            }
+            catch
+            {
+                return "";
+            }
+        }
+
         /// <summary>Khung báo "không có ảnh" thay cho ô đen khi không đọc được file.</summary>
         public static Bitmap Placeholder(int w, int h, string text)
         {
