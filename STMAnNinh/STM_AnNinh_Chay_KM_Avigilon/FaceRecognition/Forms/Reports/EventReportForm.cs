@@ -34,8 +34,7 @@ namespace STM_AnNinh.Forms.Reports
         readonly TableLayoutPanel preview = new TableLayoutPanel { Dock = DockStyle.Fill, ColumnCount = 1, RowCount = 4 };
         readonly Button btnView = ReportUi.Button(ReportText.T("Xem ảnh lớn", "View image"));
         readonly Button btnDetail = ReportUi.Button(ReportText.T("Xem chi tiết", "Details"));
-        readonly Button btnRegBlack = ReportUi.Button(ReportText.T("Đăng ký xe đen", "Add to blacklist"));
-        readonly Button btnRegSpecial = ReportUi.Button(ReportText.T("Đăng ký xe đặc biệt", "Add to special list"));
+        readonly Button btnRegBlack = ReportUi.Button(ReportText.T("Đăng ký biển số cảnh báo", "Register alert plate"));
         readonly ContextMenuStrip menu = new ContextMenuStrip();
 
         EventQuery query;
@@ -64,7 +63,7 @@ namespace STM_AnNinh.Forms.Reports
             preview.Controls.Add(picPlate, 0, 1);
             preview.Controls.Add(lblInfo, 0, 2);
             var actions = new FlowLayoutPanel { Dock = DockStyle.Fill, AutoSize = true, Padding = new Padding(0, 4, 0, 4) };
-            actions.Controls.AddRange(new Control[] { btnView, btnDetail, btnRegBlack, btnRegSpecial });
+            actions.Controls.AddRange(new Control[] { btnView, btnDetail, btnRegBlack });
             preview.Controls.Add(actions, 0, 3);
 
             split.Dock = DockStyle.Fill;
@@ -87,7 +86,6 @@ namespace STM_AnNinh.Forms.Reports
             btnView.Click += (s, e) => ViewImages(Selected);
             btnDetail.Click += (s, e) => OpenDetail(Selected);
             btnRegBlack.Click += (s, e) => RegisterPlate(Selected, true);
-            btnRegSpecial.Click += (s, e) => RegisterPlate(Selected, false);
             menu.Opening += (s, e) => BuildMenu(e);
             KeyDown += (s, e) => { if (e.KeyCode == Keys.Escape) Close(); else if (e.KeyCode == Keys.F5) Search(); };
 
@@ -277,8 +275,8 @@ namespace STM_AnNinh.Forms.Reports
             btnView.Enabled = e != null;
             btnDetail.Visible = !plate;
             btnDetail.Enabled = e != null;
-            btnRegBlack.Visible = btnRegSpecial.Visible = plate;
-            btnRegBlack.Enabled = btnRegSpecial.Enabled = e != null;
+            btnRegBlack.Visible = plate;
+            btnRegBlack.Enabled = e != null;
         }
 
         void BuildMenu(System.ComponentModel.CancelEventArgs args)
@@ -290,8 +288,7 @@ namespace STM_AnNinh.Forms.Reports
             if (e.Kind == SourceKind.Plate)
             {
                 menu.Items.Add(new ToolStripSeparator());
-                menu.Items.Add(ReportText.T("Đăng ký biển số vào danh sách xe đen...", "Add plate to blacklist..."), null, (s, a) => RegisterPlate(e, true));
-                menu.Items.Add(ReportText.T("Đăng ký biển số vào danh sách xe đặc biệt...", "Add plate to special list..."), null, (s, a) => RegisterPlate(e, false));
+                menu.Items.Add(ReportText.T("Đăng ký biển số cảnh báo...", "Register alert plate..."), null, (s, a) => RegisterPlate(e, true));
                 menu.Items.Add(ReportText.T("Sao chép biển số", "Copy plate"), null, (s, a) => { if (e.Plate != "") Clipboard.SetText(e.Plate); });
             }
             else

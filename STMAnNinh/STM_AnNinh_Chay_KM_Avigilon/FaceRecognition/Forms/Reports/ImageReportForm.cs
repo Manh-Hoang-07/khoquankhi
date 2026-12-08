@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
@@ -137,10 +137,8 @@ namespace STM_AnNinh.Forms.Reports
             if (e.Kind == SourceKind.Plate)
             {
                 menu.Items.Add(new ToolStripSeparator());
-                menu.Items.Add(ReportText.T("Đăng ký biển số vào danh sách xe đen...", "Add plate to blacklist..."), null,
+                menu.Items.Add(ReportText.T("Đăng ký biển số cảnh báo...", "Register alert plate..."), null,
                     (s, a) => VehicleRegistration.Register(this, e.Plate, e.VehicleType, e.VehicleColor, true));
-                menu.Items.Add(ReportText.T("Đăng ký biển số vào danh sách xe đặc biệt...", "Add plate to special list..."), null,
-                    (s, a) => VehicleRegistration.Register(this, e.Plate, e.VehicleType, e.VehicleColor, false));
                 menu.Items.Add(ReportText.T("Sao chép biển số", "Copy plate"), null, (s, a) => { if (e.Plate != "") Clipboard.SetText(e.Plate); });
             }
         }

@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Windows.Forms;
 using STM_AnNinh.Core;
 using STM_AnNinh.Forms.Main;
@@ -61,7 +61,7 @@ namespace STM_AnNinh.Forms.Vehicles
                     }
 
                     AppState.configs.LoadVehicle();
-                    Configuration.logger.Information((blackList ? "Them bien so den: " : "Them bien so dac biet: ") + frm.PlateNumber + " (tu bao cao)");
+                    Configuration.logger.Information("Them bien so canh bao: " + frm.PlateNumber + " (tu bao cao)");
                     MessageBox.Show(owner, (en ? "Registered plate " : "Đã đăng ký biển số ") + frm.PlateNumber, StaticPool.Information, MessageBoxButtons.OK, MessageBoxIcon.Information);
                     return true;
                 }
