@@ -34,7 +34,7 @@ namespace STM_AnNinh.Controls.Reports
             AutoSize = true;
             AutoSizeMode = AutoSizeMode.GrowAndShrink;
 
-            var root = new FlowLayoutPanel { FlowDirection = FlowDirection.TopDown, AutoSize = true, WrapContents = false, Dock = DockStyle.Fill, Margin = new Padding(0) };
+            var root = new FlowLayoutPanel { FlowDirection = FlowDirection.TopDown, AutoSize = true, AutoSizeMode = AutoSizeMode.GrowAndShrink, WrapContents = false, Location = new Point(0, 0), Margin = new Padding(0) };
 
             // Dòng 1: chọn nhanh
             var rowQuick = Row();
