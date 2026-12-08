@@ -37,6 +37,82 @@ namespace STM_AnNinh.Core.Reports
             }
         }
 
+        /// <summary>Cổng web chia sẻ thư mục ảnh trên máy xử lý (cùng cách phần mềm Khai Thác lấy ảnh).</summary>
+        public const int ImageWebPort = 85;
+
+        /// <summary>
+        /// Vị trí dùng để đọc ảnh: file trên máy này nếu có; không thì đường dẫn http://{máy xử lý}:85/... theo cùng quy ước
+        /// với phần mềm Khai Thác (bỏ "D:\DuLieuAnh\"). Máy xử lý lấy từ sự kiện; trống hoặc 127.0.0.1 thì dùng máy chủ CSDL.
+        /// Không kiểm tra mạng ở đây (gọi được ở luồng giao diện).
+        /// </summary>
+        public static string Locate(string path, string processingIp)
+        {
+            if (string.IsNullOrWhiteSpace(path)) return "";
+            if (path.StartsWith("http", StringComparison.OrdinalIgnoreCase)) return path;
+            string local = Resolve(path);
+            if (local != null) return local;
+            string rel = RelativeToImageRoot(path);
+            if (rel == null) return path;
+            string host = (processingIp ?? "").Trim();
+            if (host == "" || host == "127.0.0.1" || host.Equals("localhost", StringComparison.OrdinalIgnoreCase)) host = DatabaseHost();
+            if (host == "") return path;
+            return "http://" + host + ":" + ImageWebPort + "/" + string.Join("/", rel.Split(new[] { '\\', '/' }, StringSplitOptions.RemoveEmptyEntries).Select(Uri.EscapeDataString));
+        }
+
+        static string DatabaseHost()
+        {
+            string h = (Configuration.databaseServerName ?? "").Trim();
+            int i = h.LastIndexOf(':');
+            if (i > 0) h = h.Substring(0, i);
+            return h.Equals("localhost", StringComparison.OrdinalIgnoreCase) || h == "127.0.0.1" ? "" : h;
+        }
+
+        /// <summary>Phần đường dẫn sau thư mục gốc chứa ảnh (D:\DuLieuAnh\ -> 2026_Thang_12\...); null nếu không nhận ra.</summary>
+        static string RelativeToImageRoot(string path)
+        {
+            string p = path.Replace('/', '\\');
+            string leaf = "";
+            try { leaf = Path.GetFileName((Configuration.imageFolder ?? "").TrimEnd('\\', '/')); } catch { }
+            foreach (string name in new[] { leaf, "DuLieuAnh" })
+            {
+                if (string.IsNullOrEmpty(name)) continue;
+                int i = p.LastIndexOf("\\" + name + "\\", StringComparison.OrdinalIgnoreCase);
+                if (i >= 0) return p.Substring(i + name.Length + 2);
+            }
+            return null;
+        }
+
+        static readonly System.Net.Http.HttpClient Http = new System.Net.Http.HttpClient { Timeout = TimeSpan.FromSeconds(6) };
+        static readonly System.Collections.Concurrent.ConcurrentDictionary<string, DateTime> HostDownUntil = new System.Collections.Concurrent.ConcurrentDictionary<string, DateTime>();
+
+        /// <summary>Tải ảnh qua web của máy xử lý; máy không trả lời thì bỏ qua các ảnh sau của máy đó trong 30 giây.</summary>
+        static byte[] Download(string url)
+        {
+            try
+            {
+                var uri = new Uri(url);
+                DateTime until;
+                if (HostDownUntil.TryGetValue(uri.Authority, out until) && until > DateTime.Now) return null;
+                try
+                {
+                    using (var resp = Http.GetAsync(uri).GetAwaiter().GetResult())
+                    {
+                        if (!resp.IsSuccessStatusCode) return null;
+                        return resp.Content.ReadAsByteArrayAsync().GetAwaiter().GetResult();
+                    }
+                }
+                catch (Exception)
+                {
+                    HostDownUntil[uri.Authority] = DateTime.Now.AddSeconds(30);
+                    return null;
+                }
+            }
+            catch
+            {
+                return null;
+            }
+        }
+
         /// <summary>Khung báo "không có ảnh" thay cho ô đen khi không đọc được file.</summary>
         public static Bitmap Placeholder(int w, int h, string text)
         {
@@ -56,9 +132,15 @@ namespace STM_AnNinh.Core.Reports
         {
             try
             {
-                path = Resolve(path);
-                if (path == null) return null;
-                byte[] bytes = File.ReadAllBytes(path);
+                byte[] bytes;
+                if (path != null && path.StartsWith("http", StringComparison.OrdinalIgnoreCase)) bytes = Download(path);
+                else
+                {
+                    path = Resolve(path);
+                    if (path == null) return null;
+                    bytes = File.ReadAllBytes(path);
+                }
+                if (bytes == null) return null;
                 using (var ms = new MemoryStream(bytes))
                 using (var img = Image.FromStream(ms))
                     return new Bitmap(img);
@@ -74,6 +156,14 @@ namespace STM_AnNinh.Core.Reports
         {
             try
             {
+                if (path != null && path.StartsWith("http", StringComparison.OrdinalIgnoreCase))
+                {
+                    byte[] bytes = Download(path);
+                    if (bytes == null) return null;
+                    using (var ms = new MemoryStream(bytes))
+                    using (var img = Image.FromStream(ms, false, false))
+                        return Resize(img, maxW, maxH);
+                }
                 path = Resolve(path);
                 if (path == null) return null;
                 using (var fs = new FileStream(path, FileMode.Open, FileAccess.Read, FileShare.ReadWrite | FileShare.Delete))

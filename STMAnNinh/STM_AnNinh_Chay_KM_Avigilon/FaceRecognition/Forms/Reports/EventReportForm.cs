@@ -230,7 +230,7 @@ namespace STM_AnNinh.Forms.Reports
                 return;
             }
             lblInfo.Text = Describe(e);
-            string main = e.BestImage(), plate = e.Kind == SourceKind.Plate ? e.PlateImagePath : null;
+            string main = e.BestImage(), plate = e.Kind == SourceKind.Plate ? e.Locate(e.PlateImagePath) : null;
             var images = await Task.Run(() => Tuple.Create(ReportImages.LoadThumbnail(main, 1024, 768), plate == null ? null : ReportImages.LoadThumbnail(plate, 400, 120)));
             if (my != previewSession || IsDisposed)
             {

@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Drawing;
 using System.IO;
@@ -64,10 +64,18 @@ namespace STM_AnNinh.Forms.Reports
         void SaveCurrent()
         {
             if (string.IsNullOrEmpty(currentPath)) return;
-            using (var dlg = new SaveFileDialog { FileName = Path.GetFileName(currentPath), Filter = "JPEG (*.jpg)|*.jpg|" + ReportText.T("Tất cả", "All") + " (*.*)|*.*" })
+            using (var dlg = new SaveFileDialog { FileName = System.Uri.UnescapeDataString(Path.GetFileName(currentPath)), Filter = "JPEG (*.jpg)|*.jpg|" + ReportText.T("Tất cả", "All") + " (*.*)|*.*" })
             {
                 if (dlg.ShowDialog(this) != DialogResult.OK) return;
-                try { File.Copy(currentPath, dlg.FileName, true); }
+                try
+                {
+                    if (currentPath.StartsWith("http", StringComparison.OrdinalIgnoreCase))
+                    {
+                        if (pic.Image == null) return;
+                        File.WriteAllBytes(dlg.FileName, ReportImages.Jpeg(pic.Image, 95));
+                    }
+                    else File.Copy(currentPath, dlg.FileName, true);
+                }
                 catch (Exception ex) { MessageBox.Show(this, ex.Message, StaticPool.Information, MessageBoxButtons.OK, MessageBoxIcon.Warning); }
             }
         }
@@ -80,7 +88,7 @@ namespace STM_AnNinh.Forms.Reports
 
         static bool SafeExists(string p)
         {
-            try { return File.Exists(p); } catch { return false; }
+            try { return p.StartsWith("http", StringComparison.OrdinalIgnoreCase) || File.Exists(p); } catch { return false; }
         }
 
         /// <summary>Các ảnh của một sự kiện để xem lớn.</summary>
@@ -89,14 +97,14 @@ namespace STM_AnNinh.Forms.Reports
             var list = new List<KeyValuePair<string, string>>();
             if (e.Kind == SourceKind.Plate)
             {
-                list.Add(new KeyValuePair<string, string>(ReportText.T("Ảnh phương tiện", "Vehicle"), e.ImagePath));
-                list.Add(new KeyValuePair<string, string>(ReportText.T("Ảnh toàn cảnh", "Overview"), e.FullImagePath));
-                list.Add(new KeyValuePair<string, string>(ReportText.T("Ảnh biển số", "Plate"), e.PlateImagePath));
+                list.Add(new KeyValuePair<string, string>(ReportText.T("Ảnh phương tiện", "Vehicle"), e.Locate(e.ImagePath)));
+                list.Add(new KeyValuePair<string, string>(ReportText.T("Ảnh toàn cảnh", "Overview"), e.Locate(e.FullImagePath)));
+                list.Add(new KeyValuePair<string, string>(ReportText.T("Ảnh biển số", "Plate"), e.Locate(e.PlateImagePath)));
             }
             else
             {
-                list.Add(new KeyValuePair<string, string>(ReportText.T("Ảnh sự kiện", "Event image"), e.ImagePath));
-                list.Add(new KeyValuePair<string, string>(ReportText.T("Ảnh gốc", "Original"), e.FullImagePath));
+                list.Add(new KeyValuePair<string, string>(ReportText.T("Ảnh sự kiện", "Event image"), e.Locate(e.ImagePath)));
+                list.Add(new KeyValuePair<string, string>(ReportText.T("Ảnh gốc", "Original"), e.Locate(e.FullImagePath)));
             }
             return list;
         }

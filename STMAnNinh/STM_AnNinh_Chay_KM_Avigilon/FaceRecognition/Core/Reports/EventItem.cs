@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Data;
 using System.IO;
@@ -47,9 +47,15 @@ namespace STM_AnNinh.Core.Reports
         public string BestImage()
         {
             foreach (string p in new[] { ImagePath, FullImagePath, PlateImagePath })
-                if (!string.IsNullOrEmpty(p) && SafeExists(p)) return p;
-            return ImagePath;
+                if (!string.IsNullOrEmpty(p) && ReportImages.Resolve(p) != null) return ReportImages.Resolve(p);
+            // không có trên máy này: lấy qua web của máy xử lý (như phần mềm Khai Thác)
+            foreach (string p in new[] { ImagePath, FullImagePath, PlateImagePath })
+                if (!string.IsNullOrEmpty(p)) return Locate(p);
+            return "";
         }
+
+        /// <summary>Vị trí đọc ảnh (file trên máy này hoặc đường dẫn web của máy xử lý).</summary>
+        public string Locate(string path) { return ReportImages.Locate(path, ProcessingIp); }
 
         static bool SafeExists(string p)
         {
