@@ -216,8 +216,18 @@ namespace STM_AnNinh.Forms.Records
 
         private void btnBatZoom_Click(object sender, EventArgs e)
         {
-            panelXemAnh.Visible = true;
-            StaticPool.MoXemAnh(chromiumWebBrowser1, picAnhDoiTuong.Image);
+            if (!panelXemAnh.Visible)
+            {
+                panelXemAnh.Visible = true;
+                StaticPool.MoXemAnh(chromiumWebBrowser1, picAnhDoiTuong.Image);
+                btnBatZoom.Text = StaticPool.language != "en-US" ? "Tắt Zoom" : "Off Zoom";
+            }
+            else
+            {
+                panelXemAnh.Visible = false;
+                chromiumWebBrowser1.LoadUrl("file:///" + Application.StartupPath + "/XemAnh/XemAnh.html");
+                btnBatZoom.Text = StaticPool.language != "en-US" ? "Bật Zoom" : "Zoom";
+            }
         }
 
         private void btnXacNhanXuLy_Click(object sender, EventArgs e)
