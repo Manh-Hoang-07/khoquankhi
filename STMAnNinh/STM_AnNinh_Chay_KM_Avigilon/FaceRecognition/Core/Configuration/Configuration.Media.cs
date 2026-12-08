@@ -567,10 +567,9 @@ namespace STM_AnNinh.Core
                 {
                     if (path != "" && path.Length > 15)
                     {
-                        string path2 = path;
-
-
-
+                        // ảnh nằm trên máy xử lý khác: lấy qua web của máy đó (cổng 85) như phần mềm Khai Thác
+                        string path2 = STM_AnNinh.Core.Reports.ReportImages.ToLocalFile(path, ipMayXuLy);
+                        if (path2 == "") path2 = path;
 
                         pic.Load(path2);
 

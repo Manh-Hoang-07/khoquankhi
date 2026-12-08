@@ -155,7 +155,7 @@ namespace STM_AnNinh.Forms.Records
                             fileAnhGoc = imageFile;
                             ipMayXuLy = dtr["processing_ip"].ToString();
                             recodingPath = imageFile + ".mp4";
-                            AppState.configs.hienAnh(imageFile, picAnhDoiTuong, ipMayXuLy);
+                            await AppState.configs.hienAnh(imageFile, picAnhDoiTuong, ipMayXuLy);
 
                             if (loaiBaoCao == 7 || loaiBaoCao == 1)
                             {
