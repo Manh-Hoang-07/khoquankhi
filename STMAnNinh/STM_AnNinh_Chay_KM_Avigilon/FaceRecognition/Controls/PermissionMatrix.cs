@@ -18,7 +18,7 @@ namespace STM_AnNinh.Controls
         const string ViewAction = "view";
 
         // hành động theo thứ tự hiển thị; hành động lạ trong DB được xếp sau
-        static readonly string[] ActionOrder = { "view", "create", "update", "delete", "manage" };
+        static readonly string[] ActionOrder = { "view", "create", "update", "delete", "export", "manage" };
 
         readonly Dictionary<string, string> codeByCell = new Dictionary<string, string>(); // "dòng|hành động" -> mã quyền
         readonly Dictionary<string, DataGridViewCheckBoxCell> cellByCode = new Dictionary<string, DataGridViewCheckBoxCell>();
@@ -93,7 +93,7 @@ namespace STM_AnNinh.Controls
                     break;
                 case "log_report":
                     label = En ? "System log report" : "Báo cáo log hệ thống";
-                    tip = other;
+                    tip = En ? "Also shows Report > Open Khai Thac (if installed); the log report itself is in the other STM applications." : "Hiện thêm Báo cáo > Mở phần mềm Khai Thác (nếu máy có cài); báo cáo log nằm ở ứng dụng STM khác.";
                     break;
                 case "employee":
                     group = "data";
@@ -105,15 +105,31 @@ namespace STM_AnNinh.Controls
                 case "event_report":
                     label = En ? "Event reports" : "Báo cáo sự kiện";
                     tip = En
-                        ? "Edit: handle alerts. View/Delete: used by the other STM applications sharing this database (the Report menu is hidden here)."
-                        : "Sửa: xử lý cảnh báo. Xem/Xóa: dùng ở các ứng dụng STM khác chung DB (menu Báo cáo của ứng dụng này đang ẩn).";
+                        ? "View: opens Report > Event report (search, export Excel/PDF/CSV). Edit: handle alerts. Delete: used by the other STM applications."
+                        : "Xem: mở Báo cáo > Báo cáo sự kiện (tìm kiếm, xuất Excel/PDF/CSV). Sửa: xử lý cảnh báo. Xóa: dùng ở các ứng dụng STM khác.";
                     break;
                 case "thumbnail_report":
                     label = En ? "Image reports" : "Báo cáo ảnh";
-                    tip = other;
+                    tip = En ? "Opens: Report > Image report (image grid, export with images)." : "Mở: Báo cáo > Báo cáo ảnh (lưới ảnh, xuất file kèm ảnh).";
+                    break;
+                case "statistics_report":
+                    label = En ? "Statistics report" : "Báo cáo thống kê";
+                    tip = En ? "Opens: Report > Statistics report (by day/week/month/quarter/year, camera, plate; chart; export)." : "Mở: Báo cáo > Báo cáo thống kê (theo ngày/tuần/tháng/quý/năm, camera, biển số; biểu đồ; xuất file).";
                     break;
                 case "match_report":
                     label = En ? "Face comparison report" : "Báo cáo đối chiếu khuôn mặt";
+                    tip = other;
+                    break;
+                case "alert":
+                    label = En ? "Live alerts" : "Nhận cảnh báo trực tiếp";
+                    tip = other;
+                    break;
+                case "report":
+                    label = En ? "Export data" : "Xuất dữ liệu";
+                    tip = other;
+                    break;
+                case "video":
+                    label = En ? "Video & camera" : "Video, camera";
                     tip = other;
                     break;
                 default:
@@ -132,6 +148,7 @@ namespace STM_AnNinh.Controls
                 case "update": return En ? "Edit" : "Sửa";
                 case "delete": return En ? "Delete" : "Xóa";
                 case "manage": return En ? "Manage" : "Quản lý";
+                case "export": return En ? "Export" : "Xuất";
                 default: return action;
             }
         }
