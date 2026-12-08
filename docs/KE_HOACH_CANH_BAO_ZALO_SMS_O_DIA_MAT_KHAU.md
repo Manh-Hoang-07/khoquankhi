@@ -83,7 +83,7 @@ Hệ quả cho kế hoạch: bước 1 và 3 của A5 rút gọn (khỏi thử v
 ## B. Giám sát tất cả ổ đĩa và tình trạng ổ cứng
 
 ### B1. Hiện trạng
-- `STM_Monitor/MainForm.cs` (~dòng 1441-1500) chỉ đọc `DriveInfo("C")` và `DriveInfo("D")`, bật bằng `isGiamSatDiskSSD`, `isGiamSatDiskData`.
+- `STM_Monitor/Forms/Main/MainForm.cs` (~dòng 1441-1500) chỉ đọc `DriveInfo("C")` và `DriveInfo("D")`, bật bằng `isGiamSatDiskSSD`, `isGiamSatDiskData`.
 - DB: `tbl_monitored_computers` có đúng hai cột `ssd_disk_status`, `data_disk_status`. Gói MQTT `MQTT_MayTinh_Object` có `ssd`, `data`. Giao diện `MayTinhControl` có hai nhãn cố định "SSD (C)", "DATA (D)".
 - Không có kiểm tra sức khoẻ ổ cứng.
 

@@ -18,7 +18,8 @@ STM_CanhBao_Server/
 ├─ Installer/               CaiDat.iss (Inno Setup, đóng gói bin\x86\Release) + mau/ (file cấu hình mẫu)
 ├─ Tools/
 │  ├─ MigrationCheck/       kiểm tra migrate + repository trên DB thử (xem README.md trong đó)
-│  └─ CanhBaoSim/           giả lập gửi cảnh báo qua MQTT
+│  └─ CanhBaoSim/           giả lập thiết bị khi không có phần cứng: bộ IO Modbus TCP (kiểu ADAM, cổng 502)
+│                           và MQTT broker (cổng 1883) để test Server/Client
 ├─ docs/                    tài liệu
 ├─ SPM2016_Reactor.nrproj   cấu hình bộ làm rối mã (trỏ vào STM_CanhBao\bin\x86\Release)
 └─ ITS_KeyCung*.UKEnv       chưa rõ công dụng, giữ lại chờ xác nhận

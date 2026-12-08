@@ -104,7 +104,7 @@
       <HintPath>..\packages\Microsoft.Extensions.Logging.Abstractions.8.0.0\lib\net462\Microsoft.Extensions.Logging.Abstractions.dll</HintPath>
     </Reference>
     <Reference Include="MyTactics.blogspot.com">
-      <HintPath>..\Ref\MyTactics.blogspot.com.dll</HintPath>
+      <HintPath>..\References\MyTactics.blogspot.com.dll</HintPath>
     </Reference>
     <Reference Include="Nest, Version=7.0.0.0, Culture=neutral, PublicKeyToken=96c599bbe3e70f5d, processorArchitecture=MSIL">
       <HintPath>..\packages\NEST.7.17.5\lib\net461\Nest.dll</HintPath>
@@ -113,25 +113,25 @@
       <HintPath>..\packages\Newtonsoft.Json.13.0.3\lib\net45\Newtonsoft.Json.dll</HintPath>
     </Reference>
     <Reference Include="Rebex.Common">
-      <HintPath>..\Ref\Rebex.Common.dll</HintPath>
+      <HintPath>..\References\Rebex.Common.dll</HintPath>
     </Reference>
     <Reference Include="Rebex.FileServer">
-      <HintPath>..\Ref\Rebex.FileServer.dll</HintPath>
+      <HintPath>..\References\Rebex.FileServer.dll</HintPath>
     </Reference>
     <Reference Include="Rebex.Networking">
-      <HintPath>..\Ref\Rebex.Networking.dll</HintPath>
+      <HintPath>..\References\Rebex.Networking.dll</HintPath>
     </Reference>
     <Reference Include="Rebex.Sftp">
-      <HintPath>..\Ref\Rebex.Sftp.dll</HintPath>
+      <HintPath>..\References\Rebex.Sftp.dll</HintPath>
     </Reference>
     <Reference Include="Rebex.SshShell">
-      <HintPath>..\Ref\Rebex.SshShell.dll</HintPath>
+      <HintPath>..\References\Rebex.SshShell.dll</HintPath>
     </Reference>
     <Reference Include="Rebex.Telnet">
-      <HintPath>..\Ref\Rebex.Telnet.dll</HintPath>
+      <HintPath>..\References\Rebex.Telnet.dll</HintPath>
     </Reference>
     <Reference Include="Rebex.Terminal">
-      <HintPath>..\Ref\Rebex.Terminal.dll</HintPath>
+      <HintPath>..\References\Rebex.Terminal.dll</HintPath>
     </Reference>
     <Reference Include="RestSharp, Version=112.1.0.0, Culture=neutral, PublicKeyToken=598062e77f915f75, processorArchitecture=MSIL">
       <HintPath>..\packages\RestSharp.112.1.0\lib\net48\RestSharp.dll</HintPath>
@@ -147,15 +147,15 @@
     </Reference>
     <Reference Include="SilverSea.Registration, Version=4.2.0.2, Culture=neutral, processorArchitecture=x86">
       <SpecificVersion>False</SpecificVersion>
-      <HintPath>..\Ref\SilverSea.Registration.dll</HintPath>
+      <HintPath>..\References\SilverSea.Registration.dll</HintPath>
     </Reference>
     <Reference Include="SilverSea.Untilities, Version=0.0.0.0, Culture=neutral, processorArchitecture=x86">
       <SpecificVersion>False</SpecificVersion>
-      <HintPath>..\Ref\SilverSea.Untilities.dll</HintPath>
+      <HintPath>..\References\SilverSea.Untilities.dll</HintPath>
     </Reference>
     <Reference Include="SilverSea.Video.Tools, Version=4.0.0.4, Culture=neutral, processorArchitecture=x86">
       <SpecificVersion>False</SpecificVersion>
-      <HintPath>..\Ref\SilverSea.Video.Tools.dll</HintPath>
+      <HintPath>..\References\SilverSea.Video.Tools.dll</HintPath>
     </Reference>
     <Reference Include="System" />
     <Reference Include="System.Buffers, Version=4.0.3.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
@@ -217,43 +217,47 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
-    <Compile Include="Configuration.cs" />
-    <Compile Include="Pg\Db.cs" />
-    <Compile Include="Pg\PgOptions.cs" />
-    <Compile Include="Pg\PgSetup.cs" />
-    <Compile Include="Repository\MonitorRepository.cs" />
-    <Compile Include="frmAbout.cs">
+    <Compile Include="Core\Configuration\Configuration.cs" />
+    <Compile Include="Data\Pg\Db.cs" />
+    <Compile Include="Data\Pg\PgOptions.cs" />
+    <Compile Include="Data\Pg\PgSetup.cs" />
+    <Compile Include="Data\Repository\MonitorRepository.cs" />
+    <Compile Include="Forms\Admin\frmAbout.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="frmAbout.designer.cs">
+    <Compile Include="Forms\Admin\frmAbout.designer.cs">
       <DependentUpon>frmAbout.cs</DependentUpon>
     </Compile>
-    <Compile Include="frmOption.cs">
+    <Compile Include="Forms\Setup\frmOption.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="frmOption.designer.cs">
+    <Compile Include="Forms\Setup\frmOption.designer.cs">
       <DependentUpon>frmOption.cs</DependentUpon>
     </Compile>
-    <Compile Include="frmChangePassword.cs">
+    <Compile Include="Forms\Admin\frmChangePassword.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="frmChangePassword.designer.cs">
+    <Compile Include="Forms\Admin\frmChangePassword.designer.cs">
       <DependentUpon>frmChangePassword.cs</DependentUpon>
     </Compile>
-    <Compile Include="frmLogin.cs">
+    <Compile Include="Forms\Admin\frmLogin.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="frmLogin.designer.cs">
+    <Compile Include="Forms\Admin\frmLogin.designer.cs">
       <DependentUpon>frmLogin.cs</DependentUpon>
     </Compile>
-    <Compile Include="LogColor.cs" />
-    <Compile Include="MainForm.cs">
+    <Compile Include="Core\LogColor.cs" />
+    <Compile Include="Forms\Main\MainForm.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="MainForm.Designer.cs">
+    <Compile Include="Forms\Main\MainForm.Designer.cs">
       <DependentUpon>MainForm.cs</DependentUpon>
     </Compile>
-    <Compile Include="LPR_Info.cs" />
+    <Compile Include="Models\BienSoLuuES_CoTimeZone.cs" />
+    <Compile Include="Models\LinkCGIAxis.cs" />
+    <Compile Include="Models\LPR_Info.cs" />
+    <Compile Include="Models\NodeElastic.cs" />
+    <Compile Include="Models\ObjectDongBoThoiGianCam.cs" />
     <Compile Include="Program.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="Properties\Settings.Designer.cs">
@@ -261,39 +265,40 @@
       <DesignTimeSharedInput>True</DesignTimeSharedInput>
       <DependentUpon>Settings.settings</DependentUpon>
     </Compile>
-    <Compile Include="RecycleController.cs" />
-    <Compile Include="Win32.cs" />
-    <EmbeddedResource Include="frmAbout.resx">
+    <Compile Include="Core\AppState.cs" />
+    <Compile Include="Core\RecycleController.cs" />
+    <Compile Include="Core\Win32.cs" />
+    <EmbeddedResource Include="Forms\Admin\frmAbout.resx">
       <DependentUpon>frmAbout.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="frmOption.en-US.resx">
+    <EmbeddedResource Include="Forms\Setup\frmOption.en-US.resx">
       <DependentUpon>frmOption.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="frmOption.resx">
+    <EmbeddedResource Include="Forms\Setup\frmOption.resx">
       <DependentUpon>frmOption.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="frmOption.vi.resx">
+    <EmbeddedResource Include="Forms\Setup\frmOption.vi.resx">
       <DependentUpon>frmOption.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="frmChangePassword.en-US.resx">
+    <EmbeddedResource Include="Forms\Admin\frmChangePassword.en-US.resx">
       <DependentUpon>frmChangePassword.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="frmChangePassword.resx">
+    <EmbeddedResource Include="Forms\Admin\frmChangePassword.resx">
       <DependentUpon>frmChangePassword.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="frmChangePassword.vi.resx">
+    <EmbeddedResource Include="Forms\Admin\frmChangePassword.vi.resx">
       <DependentUpon>frmChangePassword.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="frmLogin.en-US.resx">
+    <EmbeddedResource Include="Forms\Admin\frmLogin.en-US.resx">
       <DependentUpon>frmLogin.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="frmLogin.resx">
+    <EmbeddedResource Include="Forms\Admin\frmLogin.resx">
       <DependentUpon>frmLogin.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="frmLogin.vi.resx">
+    <EmbeddedResource Include="Forms\Admin\frmLogin.vi.resx">
       <DependentUpon>frmLogin.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="MainForm.resx">
+    <EmbeddedResource Include="Forms\Main\MainForm.resx">
       <DependentUpon>MainForm.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Properties\Resources.resx">
@@ -315,11 +320,10 @@
     </None>
   </ItemGroup>
   <ItemGroup>
-    <None Include="LOGO_BB_1.png" />
+    <None Include="Resources\LOGO_BB_1.png" />
     <None Include="Resources\ASE201E.png" />
     <None Include="Resources\ASM200E.jpg" />
     <Content Include="monitor.ico" />
-    <Content Include="system_config_boot.ico" />
   </ItemGroup>
   <ItemGroup>
     <BootstrapperPackage Include=".NETFramework,Version=v4.6">

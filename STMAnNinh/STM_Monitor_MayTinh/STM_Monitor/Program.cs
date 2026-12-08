@@ -5,6 +5,9 @@ using System.Linq;
 using System.Threading;
 using System.Windows.Forms;
 using SilverSea.Registration;
+using STM_Monitor.Core;
+using Win32 = STM_Monitor.Core.Win32;
+using STM_Monitor.Forms.Main;
 
 namespace STM_Monitor
 {

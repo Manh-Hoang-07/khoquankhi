@@ -8,7 +8,7 @@
     <ProjectGuid>{705CAE0A-7B9E-46AF-8261-13334AC5DAEE}</ProjectGuid>
     <OutputType>WinExe</OutputType>
     <AppDesignerFolder>Properties</AppDesignerFolder>
-    <RootNamespace>STM_CanhBao1</RootNamespace>
+    <RootNamespace>STM_CanhBao</RootNamespace>
     <AssemblyName>CMS-AIS_TT_ThietBi_Client</AssemblyName>
     <TargetFrameworkVersion>v4.8</TargetFrameworkVersion>
     <TargetFrameworkProfile>
@@ -51,28 +51,28 @@
   <ItemGroup>
     <Reference Include="Advantech.Adam, Version=8.2.12.0, Culture=neutral, PublicKeyToken=c24039c75946be9c, processorArchitecture=MSIL">
       <SpecificVersion>False</SpecificVersion>
-      <HintPath>..\Reference\Advantech.Adam.dll</HintPath>
+      <HintPath>..\References\Advantech.Adam.dll</HintPath>
     </Reference>
     <Reference Include="Advantech.Common, Version=8.2.12.0, Culture=neutral, PublicKeyToken=c24039c75946be9c, processorArchitecture=MSIL">
       <SpecificVersion>False</SpecificVersion>
-      <HintPath>..\Reference\Advantech.Common.dll</HintPath>
+      <HintPath>..\References\Advantech.Common.dll</HintPath>
     </Reference>
     <Reference Include="Advantech.Graph, Version=8.2.12.0, Culture=neutral, PublicKeyToken=c24039c75946be9c, processorArchitecture=MSIL">
       <SpecificVersion>False</SpecificVersion>
-      <HintPath>..\Reference\Advantech.Graph.dll</HintPath>
+      <HintPath>..\References\Advantech.Graph.dll</HintPath>
     </Reference>
     <Reference Include="Advantech.Protocol, Version=8.2.12.0, Culture=neutral, PublicKeyToken=c24039c75946be9c, processorArchitecture=MSIL">
       <SpecificVersion>False</SpecificVersion>
-      <HintPath>..\Reference\Advantech.Protocol.dll</HintPath>
+      <HintPath>..\References\Advantech.Protocol.dll</HintPath>
     </Reference>
     <Reference Include="AnalogClockControl">
-      <HintPath>..\Reference\AnalogClockControl.dll</HintPath>
+      <HintPath>..\References\AnalogClockControl.dll</HintPath>
     </Reference>
     <Reference Include="AutoUpdater.NET">
-      <HintPath>..\Reference\AutoUpdater.NET.dll</HintPath>
+      <HintPath>..\References\AutoUpdater.NET.dll</HintPath>
     </Reference>
     <Reference Include="log4net">
-      <HintPath>..\Reference\log4net.dll</HintPath>
+      <HintPath>..\References\log4net.dll</HintPath>
     </Reference>
     <Reference Include="Microsoft.VisualBasic" />
     <Reference Include="MQTTnet, Version=3.1.2.0, Culture=neutral, PublicKeyToken=b69712f52770c0a7, processorArchitecture=MSIL">
@@ -92,14 +92,11 @@
     </Reference>
     <Reference Include="SilverSea.Registration, Version=0.0.0.0, Culture=neutral, processorArchitecture=x86">
       <SpecificVersion>False</SpecificVersion>
-      <HintPath>..\Reference\SilverSea.Registration.dll</HintPath>
+      <HintPath>..\References\SilverSea.Registration.dll</HintPath>
     </Reference>
     <Reference Include="SilverSea.Untilities, Version=4.2.0.5, Culture=neutral, processorArchitecture=x86">
       <SpecificVersion>False</SpecificVersion>
-      <HintPath>..\Reference\SilverSea.Untilities.dll</HintPath>
-    </Reference>
-    <Reference Include="SilverSea.Video.Tools">
-      <HintPath>..\..\..\SilverSea.Lib_2013\x86\Release\SilverSea.Video.Tools.dll</HintPath>
+      <HintPath>..\References\SilverSea.Untilities.dll</HintPath>
     </Reference>
     <Reference Include="System" />
     <Reference Include="System.Security" />
@@ -165,145 +162,146 @@
       <HintPath>..\packages\System.Text.Json.8.0.5\lib\net462\System.Text.Json.dll</HintPath>
     </Reference>
     <Reference Include="vnConvert">
-      <HintPath>..\Reference\vnConvert.dll</HintPath>
+      <HintPath>..\References\vnConvert.dll</HintPath>
     </Reference>
   </ItemGroup>
   <ItemGroup>
-    <Compile Include="AnalogClockNew.cs">
+    <Compile Include="Controls\AnalogClockNew.cs">
       <SubType>UserControl</SubType>
     </Compile>
-    <Compile Include="AnalogClockNew.designer.cs">
+    <Compile Include="Controls\AnalogClockNew.designer.cs">
       <DependentUpon>AnalogClockNew.cs</DependentUpon>
     </Compile>
-    <Compile Include="Configuration.cs" />
-    <Compile Include="frmBoIO.cs">
+    <Compile Include="Core\Configuration\Configuration.cs" />
+    <Compile Include="Forms\Setup\frmBoIO.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="frmBoIO.designer.cs">
+    <Compile Include="Forms\Setup\frmBoIO.designer.cs">
       <DependentUpon>frmBoIO.cs</DependentUpon>
     </Compile>
-    <Compile Include="frmBoIOEdit.cs">
+    <Compile Include="Forms\Setup\frmBoIOEdit.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="frmBoIOEdit.designer.cs">
+    <Compile Include="Forms\Setup\frmBoIOEdit.designer.cs">
       <DependentUpon>frmBoIOEdit.cs</DependentUpon>
     </Compile>
-    <Compile Include="RowIcons.cs" />
-    <Compile Include="Pg\Db.cs" />
-    <Compile Include="Pg\PgOptions.cs" />
-    <Compile Include="Pg\PgSetup.cs" />
-    <Compile Include="Pg\Crud\EntityMap.cs" />
-    <Compile Include="Pg\Crud\EntityRepository.cs" />
-    <Compile Include="Repository\Entities.cs" />
-    <Compile Include="Repository\Repositories.cs" />
-    <Compile Include="Repository\RepoMap.cs" />
-    <Compile Include="Repository\RbacRepository.cs" />
-    <Compile Include="Repository\PasswordHasher.cs" />
-    <Compile Include="ExtensionMethod.cs" />
-    <Compile Include="frmBaoCaoCanhBao.cs">
+    <Compile Include="Core\RowIcons.cs" />
+    <Compile Include="Data\Pg\Db.cs" />
+    <Compile Include="Data\Pg\PgOptions.cs" />
+    <Compile Include="Data\Pg\PgSetup.cs" />
+    <Compile Include="Data\Pg\Crud\EntityMap.cs" />
+    <Compile Include="Data\Pg\Crud\EntityRepository.cs" />
+    <Compile Include="Data\Repository\Entities.cs" />
+    <Compile Include="Data\Repository\Repositories.cs" />
+    <Compile Include="Data\Repository\RepoMap.cs" />
+    <Compile Include="Data\Repository\RbacRepository.cs" />
+    <Compile Include="Data\Repository\PasswordHasher.cs" />
+    <Compile Include="Core\ExtensionMethod.cs" />
+    <Compile Include="Forms\Reports\frmBaoCaoCanhBao.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="frmBaoCaoCanhBao.designer.cs">
+    <Compile Include="Forms\Reports\frmBaoCaoCanhBao.designer.cs">
       <DependentUpon>frmBaoCaoCanhBao.cs</DependentUpon>
     </Compile>
-    <Compile Include="frmDelayStartLane.cs">
+    <Compile Include="Forms\Main\frmDelayStartLane.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="frmDelayStartLane.designer.cs">
+    <Compile Include="Forms\Main\frmDelayStartLane.designer.cs">
       <DependentUpon>frmDelayStartLane.cs</DependentUpon>
     </Compile>
-    <Compile Include="frmDoiMatKhau.cs">
+    <Compile Include="Forms\Admin\frmDoiMatKhau.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="frmDoiMatKhau.Designer.cs">
+    <Compile Include="Forms\Admin\frmDoiMatKhau.Designer.cs">
       <DependentUpon>frmDoiMatKhau.cs</DependentUpon>
     </Compile>
-    <Compile Include="frmMessage.cs">
+    <Compile Include="Forms\Main\frmMessage.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="frmMessage.designer.cs">
+    <Compile Include="Forms\Main\frmMessage.designer.cs">
       <DependentUpon>frmMessage.cs</DependentUpon>
     </Compile>
-    <Compile Include="frmMayTinhGiamSat.cs">
+    <Compile Include="Forms\Setup\frmMayTinhGiamSat.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="frmMayTinhGiamSat.designer.cs">
+    <Compile Include="Forms\Setup\frmMayTinhGiamSat.designer.cs">
       <DependentUpon>frmMayTinhGiamSat.cs</DependentUpon>
     </Compile>
-    <Compile Include="frmMayTinhGiamSats.cs">
+    <Compile Include="Forms\Setup\frmMayTinhGiamSats.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="frmMayTinhGiamSats.designer.cs">
+    <Compile Include="Forms\Setup\frmMayTinhGiamSats.designer.cs">
       <DependentUpon>frmMayTinhGiamSats.cs</DependentUpon>
     </Compile>
-    <Compile Include="PermissionMatrix.cs">
+    <Compile Include="Controls\PermissionMatrix.cs">
       <SubType>Component</SubType>
     </Compile>
-    <Compile Include="frmUser.cs">
+    <Compile Include="Forms\Admin\frmUser.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="frmUser.Designer.cs">
+    <Compile Include="Forms\Admin\frmUser.Designer.cs">
       <DependentUpon>frmUser.cs</DependentUpon>
     </Compile>
-    <Compile Include="frmUsers.cs">
+    <Compile Include="Forms\Admin\frmUsers.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="frmUsers.Designer.cs">
+    <Compile Include="Forms\Admin\frmUsers.Designer.cs">
       <DependentUpon>frmUsers.cs</DependentUpon>
     </Compile>
-    <Compile Include="MQTT\MqttClient_Publisher.cs" />
-    <Compile Include="MQTT\MqttClient_Subscriber.cs" />
-    <Compile Include="MQTT\MqttServer.cs" />
-    <Compile Include="object\TuKyThuatCollection.cs" />
-    <Compile Include="object\TuKyThuatObject.cs" />
-    <Compile Include="Enums.cs" />
-    <Compile Include="frmTuKyThuats.cs">
+    <Compile Include="Integration\Mqtt\MqttClient_Publisher.cs" />
+    <Compile Include="Integration\Mqtt\MqttClient_Subscriber.cs" />
+    <Compile Include="Integration\Mqtt\MqttServer.cs" />
+    <Compile Include="Models\Domain\TuKyThuatCollection.cs" />
+    <Compile Include="Models\Domain\TuKyThuatObject.cs" />
+    <Compile Include="Core\AppState.cs" />
+    <Compile Include="Core\Enums.cs" />
+    <Compile Include="Forms\Setup\frmTuKyThuats.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="frmTuKyThuats.designer.cs">
+    <Compile Include="Forms\Setup\frmTuKyThuats.designer.cs">
       <DependentUpon>frmTuKyThuats.cs</DependentUpon>
     </Compile>
-    <Compile Include="frmTuKyThuat.cs">
+    <Compile Include="Forms\Setup\frmTuKyThuat.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="frmTuKyThuat.designer.cs">
+    <Compile Include="Forms\Setup\frmTuKyThuat.designer.cs">
       <DependentUpon>frmTuKyThuat.cs</DependentUpon>
     </Compile>
-    <Compile Include="object\DiemGiamSatCollection.cs" />
-    <Compile Include="object\DiemGiamSat.cs" />
-    <Compile Include="frmAbout.cs">
+    <Compile Include="Models\Domain\DiemGiamSatCollection.cs" />
+    <Compile Include="Models\Domain\DiemGiamSat.cs" />
+    <Compile Include="Forms\Admin\frmAbout.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="frmAbout.designer.cs">
+    <Compile Include="Forms\Admin\frmAbout.designer.cs">
       <DependentUpon>frmAbout.cs</DependentUpon>
     </Compile>
-    <Compile Include="frmLogin.cs">
+    <Compile Include="Forms\Admin\frmLogin.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="frmLogin.Designer.cs">
+    <Compile Include="Forms\Admin\frmLogin.Designer.cs">
       <DependentUpon>frmLogin.cs</DependentUpon>
     </Compile>
-    <Compile Include="object\User.cs" />
-    <Compile Include="object\UserCollection.cs" />
-    <Compile Include="PrintDGV_Direct.cs" />
-    <Compile Include="PrintDGV_Direct_ThongKe.cs" />
-    <Compile Include="PrintInfo.cs" />
-    <Compile Include="frmQuestion.cs">
+    <Compile Include="Models\Users\User.cs" />
+    <Compile Include="Models\Users\UserCollection.cs" />
+    <Compile Include="Core\PrintDGV_Direct.cs" />
+    <Compile Include="Core\PrintDGV_Direct_ThongKe.cs" />
+    <Compile Include="Core\PrintInfo.cs" />
+    <Compile Include="Forms\Main\frmQuestion.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="frmQuestion.designer.cs">
+    <Compile Include="Forms\Main\frmQuestion.designer.cs">
       <DependentUpon>frmQuestion.cs</DependentUpon>
     </Compile>
-    <Compile Include="frmOption.cs">
+    <Compile Include="Forms\Setup\frmOption.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="frmOption.Designer.cs">
+    <Compile Include="Forms\Setup\frmOption.Designer.cs">
       <DependentUpon>frmOption.cs</DependentUpon>
     </Compile>
-    <Compile Include="MainForm.cs">
+    <Compile Include="Forms\Main\MainForm.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="MainForm.Designer.cs">
+    <Compile Include="Forms\Main\MainForm.Designer.cs">
       <DependentUpon>MainForm.cs</DependentUpon>
     </Compile>
     <Compile Include="Program.cs" />
@@ -313,67 +311,66 @@
       <DesignTime>True</DesignTime>
       <DependentUpon>Resources.resx</DependentUpon>
     </Compile>
-    <Compile Include="StaticPool.cs" />
-    <Compile Include="MayTinhControl_Client.cs">
+    <Compile Include="Core\StaticPool.cs" />
+    <Compile Include="Controls\MayTinhControl_Client.cs">
       <SubType>UserControl</SubType>
     </Compile>
-    <Compile Include="MayTinhControl_Client.Designer.cs">
+    <Compile Include="Controls\MayTinhControl_Client.Designer.cs">
       <DependentUpon>MayTinhControl_Client.cs</DependentUpon>
     </Compile>
-    <Compile Include="TuKyThuatControl_Client.cs">
+    <Compile Include="Controls\TuKyThuatControl_Client.cs">
       <SubType>UserControl</SubType>
     </Compile>
-    <Compile Include="TuKyThuatControl_Client.Designer.cs">
+    <Compile Include="Controls\TuKyThuatControl_Client.Designer.cs">
       <DependentUpon>TuKyThuatControl_Client.cs</DependentUpon>
     </Compile>
-    <Compile Include="Win32.cs" />
-    <EmbeddedResource Include="AnalogClockNew.resx">
+    <Compile Include="Core\Win32.cs" />
+    <EmbeddedResource Include="Controls\AnalogClockNew.resx">
       <DependentUpon>AnalogClockNew.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="frmBaoCaoCanhBao.resx">
+    <EmbeddedResource Include="Forms\Reports\frmBaoCaoCanhBao.resx">
       <DependentUpon>frmBaoCaoCanhBao.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="frmDelayStartLane.resx">
+    <EmbeddedResource Include="Forms\Main\frmDelayStartLane.resx">
       <DependentUpon>frmDelayStartLane.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="frmDoiMatKhau.resx">
+    <EmbeddedResource Include="Forms\Admin\frmDoiMatKhau.resx">
       <DependentUpon>frmDoiMatKhau.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="frmMessage.resx">
+    <EmbeddedResource Include="Forms\Main\frmMessage.resx">
       <DependentUpon>frmMessage.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="frmMayTinhGiamSat.resx">
+    <EmbeddedResource Include="Forms\Setup\frmMayTinhGiamSat.resx">
       <DependentUpon>frmMayTinhGiamSat.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="frmMayTinhGiamSats.resx">
+    <EmbeddedResource Include="Forms\Setup\frmMayTinhGiamSats.resx">
       <DependentUpon>frmMayTinhGiamSats.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="frmTuKyThuats.resx">
+    <EmbeddedResource Include="Forms\Setup\frmTuKyThuats.resx">
       <DependentUpon>frmTuKyThuats.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="frmTuKyThuat.resx">
+    <EmbeddedResource Include="Forms\Setup\frmTuKyThuat.resx">
       <DependentUpon>frmTuKyThuat.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="frmAbout.resx">
+    <EmbeddedResource Include="Forms\Admin\frmAbout.resx">
       <DependentUpon>frmAbout.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="frmLogin.resx">
+    <EmbeddedResource Include="Forms\Admin\frmLogin.resx">
       <DependentUpon>frmLogin.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="frmQuestion.resx">
+    <EmbeddedResource Include="Forms\Main\frmQuestion.resx">
       <DependentUpon>frmQuestion.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="frmOption.resx">
+    <EmbeddedResource Include="Forms\Setup\frmOption.resx">
       <DependentUpon>frmOption.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include=".resx" />
-    <EmbeddedResource Include="frmUser.resx">
+    <EmbeddedResource Include="Forms\Admin\frmUser.resx">
       <DependentUpon>frmUser.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="frmUsers.resx">
+    <EmbeddedResource Include="Forms\Admin\frmUsers.resx">
       <DependentUpon>frmUsers.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="MainForm.resx">
+    <EmbeddedResource Include="Forms\Main\MainForm.resx">
       <DependentUpon>MainForm.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Properties\Resources.resx">
@@ -381,10 +378,10 @@
       <SubType>Designer</SubType>
       <LastGenOutput>Resources.Designer.cs</LastGenOutput>
     </EmbeddedResource>
-    <EmbeddedResource Include="MayTinhControl_Client.resx">
+    <EmbeddedResource Include="Controls\MayTinhControl_Client.resx">
       <DependentUpon>MayTinhControl_Client.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="TuKyThuatControl_Client.resx">
+    <EmbeddedResource Include="Controls\TuKyThuatControl_Client.resx">
       <DependentUpon>TuKyThuatControl_Client.cs</DependentUpon>
     </EmbeddedResource>
     <None Include="App.config" />
@@ -403,9 +400,12 @@
   <ItemGroup>
     <None Include="Resources\NG_.png" />
     <Content Include="STMCanhBao.ico" />
+    <None Include="..\References\log4netsetting.config">
+      <Link>log4netsetting.config</Link>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
     <None Include="Resources\Settings.ico" />
     <None Include="Resources\logoclock.png" />
-    <None Include="bin\x86\Release\logo.png" />
     <None Include="Resources\LOGO_BB_1.png" />
     <None Include="Resources\logoCSGT.png" />
     <None Include="Resources\RedLight1.png" />
@@ -427,13 +427,6 @@
     <None Include="Resources\NG.png" />
     <None Include="Resources\OK.png" />
     <None Include="Resources\STMCanhBao.png" />
-    <Content Include="Settings.ico" />
-  </ItemGroup>
-  <ItemGroup>
-    <WCFMetadata Include="Service References\" />
-  </ItemGroup>
-  <ItemGroup>
-    <Service Include="{C0C07587-41A7-46C8-8FBD-3F9C8EBE2DDC}" />
   </ItemGroup>
   <ItemGroup>
     <COMReference Include="Microsoft.Office.Core">
