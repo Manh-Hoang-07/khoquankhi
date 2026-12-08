@@ -42,7 +42,7 @@ namespace STM_AnNinh.Core.Reports
 
         /// <summary>
         /// Vị trí dùng để đọc ảnh: file trên máy này nếu có; không thì đường dẫn http://{máy xử lý}:85/... theo cùng quy ước
-        /// với phần mềm Khai Thác (bỏ "D:\DuLieuAnh\"). Máy xử lý lấy từ sự kiện; trống hoặc 127.0.0.1 thì dùng máy chủ CSDL.
+        /// với phần mềm Khai Thác (bỏ "D:\DuLieuAnh\"). Máy xử lý lấy từ sự kiện; trống hoặc 127.0.0.1 thì dùng "IP máy chủ ảnh" trong cấu hình, rồi đến máy chủ CSDL.
         /// Không kiểm tra mạng ở đây (gọi được ở luồng giao diện).
         /// </summary>
         public static string Locate(string path, string processingIp)
@@ -54,9 +54,15 @@ namespace STM_AnNinh.Core.Reports
             string rel = RelativeToImageRoot(path);
             if (rel == null) return path;
             string host = (processingIp ?? "").Trim();
-            if (host == "" || host == "127.0.0.1" || host.Equals("localhost", StringComparison.OrdinalIgnoreCase)) host = DatabaseHost();
+            if (IsLoopback(host)) host = (Configuration.IPMayChu ?? "").Trim();   // "IP máy chủ ảnh" trong Cấu hình cơ sở dữ liệu
+            if (IsLoopback(host)) host = DatabaseHost();
             if (host == "") return path;
             return "http://" + host + ":" + ImageWebPort + "/" + string.Join("/", rel.Split(new[] { '\\', '/' }, StringSplitOptions.RemoveEmptyEntries).Select(Uri.EscapeDataString));
+        }
+
+        static bool IsLoopback(string h)
+        {
+            return string.IsNullOrWhiteSpace(h) || h.Trim() == "127.0.0.1" || h.Trim().Equals("localhost", StringComparison.OrdinalIgnoreCase);
         }
 
         static string DatabaseHost()
