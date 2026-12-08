@@ -32,8 +32,14 @@ namespace STM_AnNinh.Core
     public partial class Configuration
     {
         #region app setting
-        // Load app setting file
+        // Đọc setting.config (RememberLogin + bản dự phòng) rồi đọc cấu hình của máy xử lý từ CSDL (ưu tiên CSDL)
         public void LoadAppSettingFile()
+        {
+            DocFileCauHinh();
+            NapCauHinhMay();
+        }
+
+        void DocFileCauHinh()
         {
             // check file existance
             if (File.Exists(appSettingFile))
@@ -173,27 +179,32 @@ namespace STM_AnNinh.Core
                 // catch any exceptions
                 catch (Exception ex)
                 {
-                    logger.Error(ex.ToString());
-                    Application.Restart();
+                    // trước đây khởi động lại phần mềm (lặp mãi nếu file hỏng); nay cấu hình máy lấy từ CSDL
+                    logger.Error("Đọc " + appSettingFile + " lỗi: " + ex.Message);
                 }
                 finally
                 {
                     if (xmlIn != null)
                         xmlIn.Close();
+                    if (fs != null)
+                        fs.Close();
                 }
-
-                fs.Close();
             }
             else
             {
-                MessageBox.Show("Không tìm thấy file cấu hình hệ thống.", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                logger.Error("The config file can not found.");
-                SaveAppSettingFile();
+                logger.Warning("Không có " + appSettingFile + ", tạo mới (cấu hình máy lấy từ CSDL).");
+                GhiFileCauHinh();
             }
         }
 
-        // save app setting file
+        // Ghi setting.config và cấu hình / bố cục của máy xử lý lên CSDL
         public void SaveAppSettingFile()
+        {
+            GhiFileCauHinh();
+            LuuCauHinhMay();
+        }
+
+        void GhiFileCauHinh()
         {
             try
             {

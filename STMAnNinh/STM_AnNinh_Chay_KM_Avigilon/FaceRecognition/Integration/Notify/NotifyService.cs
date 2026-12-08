@@ -18,13 +18,11 @@ namespace STM_AnNinh.Integration.Notify
     public class NotifyService
     {
         const int TickMs = 5000;
-        const string SchemaResource = "Notify.09_thong_bao.sql";
 
         readonly Db db;
         readonly Dictionary<string, INotifyChannel> channels;
         Thread thread;
         volatile bool stop;
-        bool schemaReady;
 
         public NotifyService(Db db)
         {
@@ -52,7 +50,7 @@ namespace STM_AnNinh.Integration.Notify
             {
                 try
                 {
-                    if (EnsureSchema() && IsSenderMachine())
+                    if (IsSenderMachine())   // bảng tbl_notify_* do migration V001 tạo
                     {
                         EnqueueFromSources();
                         ProcessQueue();
@@ -64,19 +62,6 @@ namespace STM_AnNinh.Integration.Notify
                 }
                 for (int i = 0; i < TickMs / 250 && !stop; i++) Thread.Sleep(250);
             }
-        }
-
-        /// <summary>Tạo bảng nếu chưa có (script idempotent, cùng nội dung Database\09_thong_bao.sql).</summary>
-        bool EnsureSchema()
-        {
-            if (schemaReady) return true;
-            using (var s = Assembly.GetExecutingAssembly().GetManifestResourceStream(SchemaResource))
-            {
-                if (s == null) { Configuration.logger.Error("NotifyService: thiếu resource " + SchemaResource); return false; }
-                using (var r = new StreamReader(s)) db.Execute(r.ReadToEnd());
-            }
-            schemaReady = true;
-            return true;
         }
 
         bool IsSenderMachine()

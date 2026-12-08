@@ -101,6 +101,10 @@ namespace STM_AnNinh.Core
                 // Xóa dữ liệu các bảng tạm của những ngày trước và tạo trước partition 12 tháng cho các bảng sự kiện
                 Repo.Events.CleanTempBefore(now_0gio);
                 Repo.Events.CreatePartitions(12);
+
+                int daXoa = Repo.Events.DropExpiredPartitions();
+                if (daXoa > 0)
+                    logger.Information("Đã xóa " + daXoa + " partition sự kiện quá hạn lưu (tbl_options.event_retention_months)");
             }
             catch (Exception ex)
             {
@@ -111,9 +115,10 @@ namespace STM_AnNinh.Core
         #endregion
 
         #region database config
-        // load database config file
-        public static void LoadDatabaseConfigFile(string path)
+        /// <summary>Đọc file database.config cũ (chỉ còn dùng để chuyển sang connection.json). Lỗi thì trả false kèm lý do.</summary>
+        public static bool TryLoadDatabaseConfigFile(string path, out string error)
         {
+            error = null;
             // check file existance
             if (File.Exists(path))
             {
@@ -297,54 +302,44 @@ namespace STM_AnNinh.Core
                 catch (Exception ex)
                 {
                     logger.Error(ex.ToString());
-                    Application.Restart();
+                    error = ex.Message;
+                    return false;
                 }
                 finally
                 {
                     if (xmlIn != null)
                         xmlIn.Close();
-                    fs.Close();
+                    if (fs != null)
+                        fs.Close();
                 }
+                return true;
             }
-            else
-            {
-                MessageBox.Show("Không tìm thấy file cấu hình hệ thống.", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-            }
+
+            error = "Không tìm thấy file " + path;
+            return false;
         }
 
-        public static bool CheckDatabaseConnection()
+        /// <summary>CSDL nằm trên máy này (localhost) mà dịch vụ postgresql* đang dừng thì bật lên (chờ tối đa 30 giây).</summary>
+        public static void StartLocalPostgresServiceIfNeeded(string host)
         {
-            bool ret = false;
-
-            // Nếu CSDL PostgreSQL nằm trên máy này thì bật dịch vụ postgresql* đang dừng
-            string host = databaseServerName.Split(':')[0].Trim().ToLower();
-            if (host == "localhost" || host == "127.0.0.1" || host == "." || host == "::1")
+            host = (host ?? "").Split(':')[0].Trim().ToLower();
+            if (host != "localhost" && host != "127.0.0.1" && host != "." && host != "::1")
+                return;
+            try
             {
-                try
+                foreach (ServiceController sc in ServiceController.GetServices())
                 {
-                    foreach (ServiceController sc in ServiceController.GetServices())
+                    if (sc.ServiceName.StartsWith("postgresql", StringComparison.OrdinalIgnoreCase) && sc.Status == ServiceControllerStatus.Stopped)
                     {
-                        if (sc.ServiceName.StartsWith("postgresql", StringComparison.OrdinalIgnoreCase) && sc.Status == ServiceControllerStatus.Stopped)
-                        {
-                            sc.Start();
-                            sc.WaitForStatus(ServiceControllerStatus.Running, TimeSpan.FromSeconds(30));
-                        }
+                        sc.Start();
+                        sc.WaitForStatus(ServiceControllerStatus.Running, TimeSpan.FromSeconds(30));
                     }
                 }
-                catch (Exception ex)
-                {
-                    logger.Error(ex.ToString());
-                }
             }
-
-            // database connection
-            var checkDb = new Db(new PgOptions { Host = databaseServerName, Database = databaseName, Username = databaseUserName, Password = databasePassword });
-            string checkError;
-            ret = checkDb.Ping(out checkError);
-            if (!ret)
-                StaticPool.SaveToLogFile("CheckDatabaseConnection lỗi: " + checkError); // ghi nguyên nhân thật vào log
-
-            return ret;
+            catch (Exception ex)
+            {
+                logger.Error(ex.ToString());
+            }
         }
 
         public static void ExecuteCommandSync(object command)

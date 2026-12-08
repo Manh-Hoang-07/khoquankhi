@@ -614,6 +614,10 @@ namespace STM_AnNinh.Forms.Main
             chkGomNhomGiong.Checked = AppState.configs.isGomNhomDoiChieuGiong;
             chkGomNhomKhac.Checked = AppState.configs.isGomNhomDoiChieuKhac;
 
+            // hàng đợi hiển thị sự kiện + đo độ trễ giao diện (phải chạy trước camera)
+            StartRealtimeUiQueue();
+            BatDoDungGiaoDien();
+
             // start lane
             StartCamera();
 
@@ -702,23 +706,7 @@ namespace STM_AnNinh.Forms.Main
                 ColumnStyle style35 = styles3[5];
                 style35.Width = 100 - (float)AppState.configs.rongPanelBienSo - (float)AppState.configs.rongPanelKhuonMat;
 
-                // Vẽ panel hiển thị camera (2 cột x 5 hàng)
-                TableLayoutColumnStyleCollection stylesCotCam = tableLLayoutPanelCam.ColumnStyles;
-                ColumnStyle stylesCotCam1 = stylesCotCam[0];
-                ColumnStyle stylesCotCam2 = stylesCotCam[1];
-
-                if (maxCamera <= 5)
-                {
-                    // Nếu số camera <=5 thì ẩn cột 2
-                    stylesCotCam1.Width = 100;
-                    stylesCotCam2.Width = 0;
-                }
-                else
-                {
-                    // Nếu số camera >5 thì hiển thị cột 2
-                    stylesCotCam1.Width = 50;
-                    stylesCotCam2.Width = 50;
-                }
+                // lưới video (số hàng x cột) dựng trong StartCamera / ApDungLuoiCameraNeuDoi (MainForm.LuoiCamera.cs)
             }
             catch (Exception ex)
             {
@@ -733,6 +721,8 @@ namespace STM_AnNinh.Forms.Main
             try
             {
                 StaticPool.prepareToRestartOrShutdown = true;
+                TatDoDungGiaoDien();
+                StopRealtimeUiQueue();
 
                 // đóng thật (e != null): ẩn cửa sổ ngay, việc ngắt camera chạy tiếp phía sau.
                 // timerStatus gọi hàm này với e = null mà không đóng form nên không được ẩn

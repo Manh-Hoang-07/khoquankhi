@@ -200,6 +200,12 @@ namespace STM_AnNinh.Data.Repository
             db.Scalar<object>("select fn_create_all_event_partitions(@m)", new { m = months });
         }
 
+        /// <summary>Xóa partition tháng đã quá tbl_options.event_retention_months (NULL/0 = giữ mãi). Trả về số partition đã xóa.</summary>
+        public int DropExpiredPartitions()
+        {
+            return db.Scalar<int>("select fn_drop_old_event_partitions((select event_retention_months from tbl_options where id = 0))");
+        }
+
         #region Khuôn mặt (tbl_face_events)
 
         /// <summary>Các sự kiện cùng nhóm UID trong khoảng id lân cận; uid rỗng thì chỉ lấy đúng idMin.</summary>
@@ -215,7 +221,8 @@ namespace STM_AnNinh.Data.Repository
         public DataTable GetLatestFaceWithDetail(int cameraIndex)
         {
             return db.GetTable("select event_time, original_image_file, rec_list_json, detail_json from tbl_face_events " +
-                               "where camera_index = @cam and detail_json is not null order by id desc limit 1", new { cam = cameraIndex });
+                               // sắp theo event_time để dùng index (camera_index, event_time DESC) trên từng partition (Merge Append, dừng sớm)
+                               "where camera_index = @cam and detail_json is not null order by event_time desc, id desc limit 1", new { cam = cameraIndex });
         }
 
         /// <summary>Các khuôn mặt cùng khung hình (cùng rec_list_json) quanh 1 sự kiện.</summary>

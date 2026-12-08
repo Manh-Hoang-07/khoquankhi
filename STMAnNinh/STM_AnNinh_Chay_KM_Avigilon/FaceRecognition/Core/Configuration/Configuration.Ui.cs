@@ -65,19 +65,18 @@ namespace STM_AnNinh.Core
                 }
                 else
                 {
-                    Type t = control.GetType();
-                    PropertyInfo[] props = t.GetProperties();
-                    foreach (PropertyInfo p in props)
-                    {
-                        if (p.Name.ToUpper() == propertyName.ToUpper())
-                        {
-                            p.SetValue(control, propertyValue, null);
-                        }
-                    }
+                    // trước đây duyệt toàn bộ thuộc tính của control mỗi lần gán (hàng trăm thuộc tính) -> nhớ sẵn theo (kiểu, tên)
+                    PropertyInfo p = thuocTinhControl.GetOrAdd(control.GetType().FullName + "|" + propertyName.ToUpperInvariant(),
+                        k => control.GetType().GetProperties().FirstOrDefault(x => string.Equals(x.Name, propertyName, StringComparison.OrdinalIgnoreCase)));
+                    if (p != null)
+                        p.SetValue(control, propertyValue, null);
                 }
             }
             catch { };
         }
+
+        static readonly System.Collections.Concurrent.ConcurrentDictionary<string, PropertyInfo> thuocTinhControl =
+            new System.Collections.Concurrent.ConcurrentDictionary<string, PropertyInfo>();
 
         delegate void SetTextBoxSelectedAllCallback(TextBox control);
         public void SetTextBoxSelectedAll(TextBox control)

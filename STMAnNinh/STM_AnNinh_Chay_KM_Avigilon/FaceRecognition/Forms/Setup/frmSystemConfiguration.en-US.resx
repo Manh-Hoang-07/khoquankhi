@@ -302,7 +302,7 @@
     <value>73, 17</value>
   </data>
   <data name="label1.Text" xml:space="preserve">
-    <value>IP Address</value>
+    <value>Machine</value>
   </data>
   <data name="btnCamera6_Setting.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
     <value>

@@ -17,7 +17,11 @@ namespace STM_AnNinh.Controls
             set
             {
                 objectAN = value;
-                if (File.Exists(objectAN.PathImageAIObj))
+                if (napSanAnh != null)
+                {
+                    Configuration.ThayAnh(pictureBoxFaceImage, napSanAnh);
+                }
+                else if (File.Exists(objectAN.PathImageAIObj))
                 {
                     AppState.configs.LoadAnh(objectAN.PathImageAIObj, pictureBoxFaceImage);
                 }
@@ -61,6 +65,16 @@ namespace STM_AnNinh.Controls
             }
         }
         public string MaUID = Ulid.NewUlid().ToString();
+
+        Bitmap napSanAnh;
+
+        /// <summary>Gán dữ liệu với ảnh đã đọc sẵn trên luồng nền (Configuration.DocAnhThuNho). Chỉ gọi trên luồng giao diện.</summary>
+        public void GanDuLieu(KetQuaObjectAI ketQua, Bitmap anh)
+        {
+            napSanAnh = anh;
+            try { ObjectAN = ketQua; }
+            finally { napSanAnh = null; }
+        }
         public bool isDaLuuUIDLanDau = false;
         public Int64 countLapLai = 0;
 

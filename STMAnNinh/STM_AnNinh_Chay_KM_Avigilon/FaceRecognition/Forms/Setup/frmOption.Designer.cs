@@ -55,6 +55,12 @@
             this.picCompanyLogo = new System.Windows.Forms.PictureBox();
             this.tabPageSetting1 = new System.Windows.Forms.TabPage();
             this.groupBox11 = new System.Windows.Forms.GroupBox();
+            this.groupBoxLuoiVideo = new System.Windows.Forms.GroupBox();
+            this.lblSoHangLuoi = new System.Windows.Forms.Label();
+            this.numSoHangLuoi = new System.Windows.Forms.NumericUpDown();
+            this.lblSoCotLuoi = new System.Windows.Forms.Label();
+            this.numSoCotLuoi = new System.Windows.Forms.NumericUpDown();
+            this.lblSoOLuoi = new System.Windows.Forms.Label();
             this.label4 = new System.Windows.Forms.Label();
             this.label5 = new System.Windows.Forms.Label();
             this.numSoKMCanhBaoHienThi = new System.Windows.Forms.NumericUpDown();
@@ -254,6 +260,9 @@
             ((System.ComponentModel.ISupportInitialize)(this.picCompanyLogo)).BeginInit();
             this.tabPageSetting1.SuspendLayout();
             this.groupBox11.SuspendLayout();
+            this.groupBoxLuoiVideo.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.numSoHangLuoi)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.numSoCotLuoi)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.numSoKMCanhBaoHienThi)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.numSoKMXuLyHienThi)).BeginInit();
             this.groupBox10.SuspendLayout();
@@ -471,6 +480,7 @@
             // tabPageSetting1
             // 
             this.tabPageSetting1.BackColor = System.Drawing.Color.White;
+            this.tabPageSetting1.Controls.Add(this.groupBoxLuoiVideo);
             this.tabPageSetting1.Controls.Add(this.groupBox11);
             this.tabPageSetting1.Controls.Add(this.groupBox10);
             this.tabPageSetting1.Controls.Add(this.groupBox13);
@@ -478,6 +488,106 @@
             this.tabPageSetting1.Controls.Add(this.groupBox2);
             resources.ApplyResources(this.tabPageSetting1, "tabPageSetting1");
             this.tabPageSetting1.Name = "tabPageSetting1";
+            //
+            // groupBoxLuoiVideo
+            //
+            this.groupBoxLuoiVideo.Controls.Add(this.lblSoOLuoi);
+            this.groupBoxLuoiVideo.Controls.Add(this.numSoCotLuoi);
+            this.groupBoxLuoiVideo.Controls.Add(this.lblSoCotLuoi);
+            this.groupBoxLuoiVideo.Controls.Add(this.numSoHangLuoi);
+            this.groupBoxLuoiVideo.Controls.Add(this.lblSoHangLuoi);
+            this.groupBoxLuoiVideo.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Bold);
+            this.groupBoxLuoiVideo.Location = new System.Drawing.Point(757, 299);
+            this.groupBoxLuoiVideo.Name = "groupBoxLuoiVideo";
+            this.groupBoxLuoiVideo.Size = new System.Drawing.Size(225, 98);
+            this.groupBoxLuoiVideo.TabIndex = 5;
+            this.groupBoxLuoiVideo.TabStop = false;
+            this.groupBoxLuoiVideo.Text = "Lưới video";
+            //
+            // lblSoHangLuoi
+            //
+            this.lblSoHangLuoi.AutoSize = true;
+            this.lblSoHangLuoi.Font = new System.Drawing.Font("Segoe UI", 9.75F);
+            this.lblSoHangLuoi.ForeColor = System.Drawing.Color.Black;
+            this.lblSoHangLuoi.Location = new System.Drawing.Point(15, 34);
+            this.lblSoHangLuoi.Name = "lblSoHangLuoi";
+            this.lblSoHangLuoi.Size = new System.Drawing.Size(55, 17);
+            this.lblSoHangLuoi.TabIndex = 0;
+            this.lblSoHangLuoi.Text = "Số hàng";
+            //
+            // numSoHangLuoi
+            //
+            this.numSoHangLuoi.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.numSoHangLuoi.Font = new System.Drawing.Font("Segoe UI", 9.75F);
+            this.numSoHangLuoi.Location = new System.Drawing.Point(80, 32);
+            this.numSoHangLuoi.Maximum = new decimal(new int[] {
+            8,
+            0,
+            0,
+            0});
+            this.numSoHangLuoi.Minimum = new decimal(new int[] {
+            1,
+            0,
+            0,
+            0});
+            this.numSoHangLuoi.Name = "numSoHangLuoi";
+            this.numSoHangLuoi.Size = new System.Drawing.Size(55, 25);
+            this.numSoHangLuoi.TabIndex = 1;
+            this.numSoHangLuoi.TextAlign = System.Windows.Forms.HorizontalAlignment.Center;
+            this.numSoHangLuoi.Value = new decimal(new int[] {
+            5,
+            0,
+            0,
+            0});
+            this.numSoHangLuoi.ValueChanged += new System.EventHandler(this.numLuoiVideo_ValueChanged);
+            //
+            // lblSoCotLuoi
+            //
+            this.lblSoCotLuoi.AutoSize = true;
+            this.lblSoCotLuoi.Font = new System.Drawing.Font("Segoe UI", 9.75F);
+            this.lblSoCotLuoi.ForeColor = System.Drawing.Color.Black;
+            this.lblSoCotLuoi.Location = new System.Drawing.Point(15, 63);
+            this.lblSoCotLuoi.Name = "lblSoCotLuoi";
+            this.lblSoCotLuoi.Size = new System.Drawing.Size(45, 17);
+            this.lblSoCotLuoi.TabIndex = 2;
+            this.lblSoCotLuoi.Text = "Số cột";
+            //
+            // numSoCotLuoi
+            //
+            this.numSoCotLuoi.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.numSoCotLuoi.Font = new System.Drawing.Font("Segoe UI", 9.75F);
+            this.numSoCotLuoi.Location = new System.Drawing.Point(80, 61);
+            this.numSoCotLuoi.Maximum = new decimal(new int[] {
+            8,
+            0,
+            0,
+            0});
+            this.numSoCotLuoi.Minimum = new decimal(new int[] {
+            1,
+            0,
+            0,
+            0});
+            this.numSoCotLuoi.Name = "numSoCotLuoi";
+            this.numSoCotLuoi.Size = new System.Drawing.Size(55, 25);
+            this.numSoCotLuoi.TabIndex = 3;
+            this.numSoCotLuoi.TextAlign = System.Windows.Forms.HorizontalAlignment.Center;
+            this.numSoCotLuoi.Value = new decimal(new int[] {
+            2,
+            0,
+            0,
+            0});
+            this.numSoCotLuoi.ValueChanged += new System.EventHandler(this.numLuoiVideo_ValueChanged);
+            //
+            // lblSoOLuoi
+            //
+            this.lblSoOLuoi.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.lblSoOLuoi.ForeColor = System.Drawing.SystemColors.GrayText;
+            this.lblSoOLuoi.Location = new System.Drawing.Point(142, 32);
+            this.lblSoOLuoi.Name = "lblSoOLuoi";
+            this.lblSoOLuoi.Size = new System.Drawing.Size(78, 54);
+            this.lblSoOLuoi.TabIndex = 4;
+            this.lblSoOLuoi.Text = "Tối đa\r\n10 camera";
+            this.lblSoOLuoi.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             // 
             // groupBox11
             // 
@@ -2263,6 +2373,10 @@
             this.tabPageSetting1.ResumeLayout(false);
             this.groupBox11.ResumeLayout(false);
             this.groupBox11.PerformLayout();
+            this.groupBoxLuoiVideo.ResumeLayout(false);
+            this.groupBoxLuoiVideo.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.numSoHangLuoi)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.numSoCotLuoi)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.numSoKMCanhBaoHienThi)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.numSoKMXuLyHienThi)).EndInit();
             this.groupBox10.ResumeLayout(false);
@@ -2507,6 +2621,12 @@
         private System.Windows.Forms.Label label77;
         private System.Windows.Forms.GroupBox groupBox10;
         private System.Windows.Forms.GroupBox groupBox11;
+        private System.Windows.Forms.GroupBox groupBoxLuoiVideo;
+        private System.Windows.Forms.Label lblSoHangLuoi;
+        private System.Windows.Forms.NumericUpDown numSoHangLuoi;
+        private System.Windows.Forms.Label lblSoCotLuoi;
+        private System.Windows.Forms.NumericUpDown numSoCotLuoi;
+        private System.Windows.Forms.Label lblSoOLuoi;
         private System.Windows.Forms.GroupBox groupBox13;
         private System.Windows.Forms.GroupBox groupBox12;
         private System.Windows.Forms.Label label6;

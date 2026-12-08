@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <root>
   <!-- 
     Microsoft ResX Schema 
@@ -502,7 +502,7 @@
     <value>0, 134</value>
   </data>
   <data name="panelSubMenuHeThong.Size" type="System.Drawing.Size, System.Drawing">
-    <value>230, 177</value>
+    <value>230, 240</value>
   </data>
   <data name="panelSubMenuHeThong.TabIndex" type="System.Int32, mscorlib">
     <value>17</value>
@@ -2400,246 +2400,6 @@
   <data name="tableLLayoutPanelCam.ColumnCount" type="System.Int32, mscorlib">
     <value>2</value>
   </data>
-  <data name="panelCam10.Dock" type="System.Windows.Forms.DockStyle, System.Windows.Forms">
-    <value>Fill</value>
-  </data>
-  <data name="panelCam10.Location" type="System.Drawing.Point, System.Drawing">
-    <value>189, 772</value>
-  </data>
-  <data name="panelCam10.Size" type="System.Drawing.Size, System.Drawing">
-    <value>179, 189</value>
-  </data>
-  <data name="panelCam10.TabIndex" type="System.Int32, mscorlib">
-    <value>12</value>
-  </data>
-  <data name="&gt;&gt;panelCam10.Name" xml:space="preserve">
-    <value>panelCam10</value>
-  </data>
-  <data name="&gt;&gt;panelCam10.Type" xml:space="preserve">
-    <value>System.Windows.Forms.Panel, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </data>
-  <data name="&gt;&gt;panelCam10.Parent" xml:space="preserve">
-    <value>tableLLayoutPanelCam</value>
-  </data>
-  <data name="&gt;&gt;panelCam10.ZOrder" xml:space="preserve">
-    <value>0</value>
-  </data>
-  <data name="panelCam9.Dock" type="System.Windows.Forms.DockStyle, System.Windows.Forms">
-    <value>Fill</value>
-  </data>
-  <data name="panelCam9.Location" type="System.Drawing.Point, System.Drawing">
-    <value>189, 580</value>
-  </data>
-  <data name="panelCam9.Size" type="System.Drawing.Size, System.Drawing">
-    <value>179, 185</value>
-  </data>
-  <data name="panelCam9.TabIndex" type="System.Int32, mscorlib">
-    <value>11</value>
-  </data>
-  <data name="&gt;&gt;panelCam9.Name" xml:space="preserve">
-    <value>panelCam9</value>
-  </data>
-  <data name="&gt;&gt;panelCam9.Type" xml:space="preserve">
-    <value>System.Windows.Forms.Panel, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </data>
-  <data name="&gt;&gt;panelCam9.Parent" xml:space="preserve">
-    <value>tableLLayoutPanelCam</value>
-  </data>
-  <data name="&gt;&gt;panelCam9.ZOrder" xml:space="preserve">
-    <value>1</value>
-  </data>
-  <data name="panelCam8.Dock" type="System.Windows.Forms.DockStyle, System.Windows.Forms">
-    <value>Fill</value>
-  </data>
-  <data name="panelCam8.Location" type="System.Drawing.Point, System.Drawing">
-    <value>189, 388</value>
-  </data>
-  <data name="panelCam8.Size" type="System.Drawing.Size, System.Drawing">
-    <value>179, 185</value>
-  </data>
-  <data name="panelCam8.TabIndex" type="System.Int32, mscorlib">
-    <value>10</value>
-  </data>
-  <data name="&gt;&gt;panelCam8.Name" xml:space="preserve">
-    <value>panelCam8</value>
-  </data>
-  <data name="&gt;&gt;panelCam8.Type" xml:space="preserve">
-    <value>System.Windows.Forms.Panel, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </data>
-  <data name="&gt;&gt;panelCam8.Parent" xml:space="preserve">
-    <value>tableLLayoutPanelCam</value>
-  </data>
-  <data name="&gt;&gt;panelCam8.ZOrder" xml:space="preserve">
-    <value>2</value>
-  </data>
-  <data name="panelCam7.Dock" type="System.Windows.Forms.DockStyle, System.Windows.Forms">
-    <value>Fill</value>
-  </data>
-  <data name="panelCam7.Location" type="System.Drawing.Point, System.Drawing">
-    <value>189, 196</value>
-  </data>
-  <data name="panelCam7.Size" type="System.Drawing.Size, System.Drawing">
-    <value>179, 185</value>
-  </data>
-  <data name="panelCam7.TabIndex" type="System.Int32, mscorlib">
-    <value>9</value>
-  </data>
-  <data name="&gt;&gt;panelCam7.Name" xml:space="preserve">
-    <value>panelCam7</value>
-  </data>
-  <data name="&gt;&gt;panelCam7.Type" xml:space="preserve">
-    <value>System.Windows.Forms.Panel, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </data>
-  <data name="&gt;&gt;panelCam7.Parent" xml:space="preserve">
-    <value>tableLLayoutPanelCam</value>
-  </data>
-  <data name="&gt;&gt;panelCam7.ZOrder" xml:space="preserve">
-    <value>3</value>
-  </data>
-  <data name="panelCam6.Dock" type="System.Windows.Forms.DockStyle, System.Windows.Forms">
-    <value>Fill</value>
-  </data>
-  <data name="panelCam6.Location" type="System.Drawing.Point, System.Drawing">
-    <value>189, 4</value>
-  </data>
-  <data name="panelCam6.Size" type="System.Drawing.Size, System.Drawing">
-    <value>179, 185</value>
-  </data>
-  <data name="panelCam6.TabIndex" type="System.Int32, mscorlib">
-    <value>8</value>
-  </data>
-  <data name="&gt;&gt;panelCam6.Name" xml:space="preserve">
-    <value>panelCam6</value>
-  </data>
-  <data name="&gt;&gt;panelCam6.Type" xml:space="preserve">
-    <value>System.Windows.Forms.Panel, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </data>
-  <data name="&gt;&gt;panelCam6.Parent" xml:space="preserve">
-    <value>tableLLayoutPanelCam</value>
-  </data>
-  <data name="&gt;&gt;panelCam6.ZOrder" xml:space="preserve">
-    <value>4</value>
-  </data>
-  <data name="panelCam4.Dock" type="System.Windows.Forms.DockStyle, System.Windows.Forms">
-    <value>Fill</value>
-  </data>
-  <data name="panelCam4.Location" type="System.Drawing.Point, System.Drawing">
-    <value>4, 580</value>
-  </data>
-  <data name="panelCam4.Size" type="System.Drawing.Size, System.Drawing">
-    <value>178, 185</value>
-  </data>
-  <data name="panelCam4.TabIndex" type="System.Int32, mscorlib">
-    <value>6</value>
-  </data>
-  <data name="&gt;&gt;panelCam4.Name" xml:space="preserve">
-    <value>panelCam4</value>
-  </data>
-  <data name="&gt;&gt;panelCam4.Type" xml:space="preserve">
-    <value>System.Windows.Forms.Panel, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </data>
-  <data name="&gt;&gt;panelCam4.Parent" xml:space="preserve">
-    <value>tableLLayoutPanelCam</value>
-  </data>
-  <data name="&gt;&gt;panelCam4.ZOrder" xml:space="preserve">
-    <value>5</value>
-  </data>
-  <data name="panelCam1.Dock" type="System.Windows.Forms.DockStyle, System.Windows.Forms">
-    <value>Fill</value>
-  </data>
-  <data name="panelCam1.Location" type="System.Drawing.Point, System.Drawing">
-    <value>4, 4</value>
-  </data>
-  <data name="panelCam1.Size" type="System.Drawing.Size, System.Drawing">
-    <value>178, 185</value>
-  </data>
-  <data name="panelCam1.TabIndex" type="System.Int32, mscorlib">
-    <value>0</value>
-  </data>
-  <data name="&gt;&gt;panelCam1.Name" xml:space="preserve">
-    <value>panelCam1</value>
-  </data>
-  <data name="&gt;&gt;panelCam1.Type" xml:space="preserve">
-    <value>System.Windows.Forms.Panel, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </data>
-  <data name="&gt;&gt;panelCam1.Parent" xml:space="preserve">
-    <value>tableLLayoutPanelCam</value>
-  </data>
-  <data name="&gt;&gt;panelCam1.ZOrder" xml:space="preserve">
-    <value>6</value>
-  </data>
-  <data name="panelCam3.Dock" type="System.Windows.Forms.DockStyle, System.Windows.Forms">
-    <value>Fill</value>
-  </data>
-  <data name="panelCam3.Location" type="System.Drawing.Point, System.Drawing">
-    <value>4, 388</value>
-  </data>
-  <data name="panelCam3.Size" type="System.Drawing.Size, System.Drawing">
-    <value>178, 185</value>
-  </data>
-  <data name="panelCam3.TabIndex" type="System.Int32, mscorlib">
-    <value>4</value>
-  </data>
-  <data name="&gt;&gt;panelCam3.Name" xml:space="preserve">
-    <value>panelCam3</value>
-  </data>
-  <data name="&gt;&gt;panelCam3.Type" xml:space="preserve">
-    <value>System.Windows.Forms.Panel, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </data>
-  <data name="&gt;&gt;panelCam3.Parent" xml:space="preserve">
-    <value>tableLLayoutPanelCam</value>
-  </data>
-  <data name="&gt;&gt;panelCam3.ZOrder" xml:space="preserve">
-    <value>7</value>
-  </data>
-  <data name="panelCam2.Dock" type="System.Windows.Forms.DockStyle, System.Windows.Forms">
-    <value>Fill</value>
-  </data>
-  <data name="panelCam2.Location" type="System.Drawing.Point, System.Drawing">
-    <value>4, 196</value>
-  </data>
-  <data name="panelCam2.Size" type="System.Drawing.Size, System.Drawing">
-    <value>178, 185</value>
-  </data>
-  <data name="panelCam2.TabIndex" type="System.Int32, mscorlib">
-    <value>2</value>
-  </data>
-  <data name="&gt;&gt;panelCam2.Name" xml:space="preserve">
-    <value>panelCam2</value>
-  </data>
-  <data name="&gt;&gt;panelCam2.Type" xml:space="preserve">
-    <value>System.Windows.Forms.Panel, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </data>
-  <data name="&gt;&gt;panelCam2.Parent" xml:space="preserve">
-    <value>tableLLayoutPanelCam</value>
-  </data>
-  <data name="&gt;&gt;panelCam2.ZOrder" xml:space="preserve">
-    <value>8</value>
-  </data>
-  <data name="panelCam5.Dock" type="System.Windows.Forms.DockStyle, System.Windows.Forms">
-    <value>Fill</value>
-  </data>
-  <data name="panelCam5.Location" type="System.Drawing.Point, System.Drawing">
-    <value>4, 772</value>
-  </data>
-  <data name="panelCam5.Size" type="System.Drawing.Size, System.Drawing">
-    <value>178, 189</value>
-  </data>
-  <data name="panelCam5.TabIndex" type="System.Int32, mscorlib">
-    <value>7</value>
-  </data>
-  <data name="&gt;&gt;panelCam5.Name" xml:space="preserve">
-    <value>panelCam5</value>
-  </data>
-  <data name="&gt;&gt;panelCam5.Type" xml:space="preserve">
-    <value>System.Windows.Forms.Panel, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </data>
-  <data name="&gt;&gt;panelCam5.Parent" xml:space="preserve">
-    <value>tableLLayoutPanelCam</value>
-  </data>
-  <data name="&gt;&gt;panelCam5.ZOrder" xml:space="preserve">
-    <value>9</value>
-  </data>
   <data name="tableLLayoutPanelCam.Dock" type="System.Windows.Forms.DockStyle, System.Windows.Forms">
     <value>Fill</value>
   </data>
@@ -2668,7 +2428,7 @@
     <value>0</value>
   </data>
   <data name="tableLLayoutPanelCam.LayoutSettings" type="System.Windows.Forms.TableLayoutSettings, System.Windows.Forms">
-    <value>&lt;?xml version="1.0" encoding="utf-16"?&gt;&lt;TableLayoutSettings&gt;&lt;Controls&gt;&lt;Control Name="panelCam10" Row="4" RowSpan="1" Column="1" ColumnSpan="1" /&gt;&lt;Control Name="panelCam9" Row="3" RowSpan="1" Column="1" ColumnSpan="1" /&gt;&lt;Control Name="panelCam8" Row="2" RowSpan="1" Column="1" ColumnSpan="1" /&gt;&lt;Control Name="panelCam7" Row="1" RowSpan="1" Column="1" ColumnSpan="1" /&gt;&lt;Control Name="panelCam6" Row="0" RowSpan="1" Column="1" ColumnSpan="1" /&gt;&lt;Control Name="panelCam4" Row="3" RowSpan="1" Column="0" ColumnSpan="1" /&gt;&lt;Control Name="panelCam1" Row="0" RowSpan="1" Column="0" ColumnSpan="1" /&gt;&lt;Control Name="panelCam3" Row="2" RowSpan="1" Column="0" ColumnSpan="1" /&gt;&lt;Control Name="panelCam2" Row="1" RowSpan="1" Column="0" ColumnSpan="1" /&gt;&lt;Control Name="panelCam5" Row="4" RowSpan="1" Column="0" ColumnSpan="1" /&gt;&lt;/Controls&gt;&lt;Columns Styles="Percent,50,Percent,50" /&gt;&lt;Rows Styles="Percent,20,Percent,20,Percent,20,Percent,20,Percent,20" /&gt;&lt;/TableLayoutSettings&gt;</value>
+    <value>&lt;?xml version="1.0" encoding="utf-16"?&gt;&lt;TableLayoutSettings&gt;&lt;Controls /&gt;&lt;Columns Styles="Percent,50,Percent,50" /&gt;&lt;Rows Styles="Percent,20,Percent,20,Percent,20,Percent,20,Percent,20" /&gt;&lt;/TableLayoutSettings&gt;</value>
   </data>
   <data name="panel7.Dock" type="System.Windows.Forms.DockStyle, System.Windows.Forms">
     <value>Fill</value>

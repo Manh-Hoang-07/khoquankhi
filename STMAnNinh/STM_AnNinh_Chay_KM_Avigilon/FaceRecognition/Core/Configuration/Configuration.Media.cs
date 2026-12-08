@@ -245,6 +245,47 @@ namespace STM_AnNinh.Core
         }
 
 
+        /// <summary>
+        /// Đọc ảnh và thu nhỏ về cỡ thẻ hiển thị (giữ tỷ lệ, 32bppPArgb vẽ nhanh). Gọi trên luồng NỀN trước khi đưa lên giao diện,
+        /// để luồng giao diện không phải đọc file / giải mã / co giãn ảnh lớn. null nếu không có file hoặc lỗi.
+        /// </summary>
+        public static Bitmap DocAnhThuNho(string path, int maxW = 320, int maxH = 240)
+        {
+            try
+            {
+                if (string.IsNullOrEmpty(path) || !File.Exists(path))
+                    return null;
+                using (var luong = new FileStream(path, FileMode.Open, FileAccess.Read, FileShare.ReadWrite | FileShare.Delete))
+                using (Image goc = Image.FromStream(luong, false, false))
+                {
+                    double tyLe = Math.Min(1.0, Math.Min((double)maxW / goc.Width, (double)maxH / goc.Height));
+                    int w = Math.Max(1, (int)(goc.Width * tyLe));
+                    int h = Math.Max(1, (int)(goc.Height * tyLe));
+                    Bitmap nho = new Bitmap(w, h, PixelFormat.Format32bppPArgb);
+                    using (Graphics g = Graphics.FromImage(nho))
+                    {
+                        g.InterpolationMode = System.Drawing.Drawing2D.InterpolationMode.HighQualityBilinear;
+                        g.DrawImage(goc, 0, 0, w, h);
+                    }
+                    return nho;
+                }
+            }
+            catch (Exception ex)
+            {
+                logger.Warning("DocAnhThuNho " + path + ": " + ex.Message);
+                return null;
+            }
+        }
+
+        /// <summary>Gán ảnh mới cho PictureBox và giải phóng ảnh cũ (chỉ gọi trên luồng giao diện).</summary>
+        public static void ThayAnh(PictureBox pic, Image anh)
+        {
+            Image cu = pic.Image;
+            pic.Image = anh;
+            if (cu != null && !ReferenceEquals(cu, anh))
+                cu.Dispose();
+        }
+
         public void LoadAnh(string imgURL, PictureBox pic, string ipMayXuLy = "127.0.0.1")
         {
             try

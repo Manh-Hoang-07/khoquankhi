@@ -1,4 +1,11 @@
 ﻿# Tạo database PostgreSQL và nạp schema (01_rbac, 02_tables, 03_partitions, 04_triggers).
+#
+# LƯU Ý: phần mềm xử lý (CMS-AIS) đã tự tạo và nâng cấp CSDL theo version: menu Hệ thống > Cấu hình CSDL
+# (hoặc form hiện ra lúc khởi động) > "Tạo / nâng cấp CSDL". Script migrate nằm trong
+# FaceRecognition\Data\Migrations\Vxxx__*.sql (nhúng trong exe, lịch sử ở tbl_schema_versions, module anninh_xuly).
+# Script này chỉ còn dùng khi cần dựng CSDL bằng tay (không có phần mềm); CSDL dựng bằng script này
+# khi mở bằng phần mềm sẽ được nâng cấp tiếp (V001 viết dạng idempotent, không mất dữ liệu).
+# Các file 0x_*.sql ở đây KHÔNG còn được phần mềm đọc: thay đổi cấu trúc mới phải thêm file Vxxx mới.
 # Chạy:  powershell -ExecutionPolicy Bypass -File Database\tao_db.ps1
 # Tham số tùy chọn: -Server localhost -Port 5432 -User postgres -Database dbstmanninh -Recreate
 # -Recreate: xóa database cũ (nếu có) rồi tạo lại. Không có -Recreate thì dừng nếu database đã tồn tại.

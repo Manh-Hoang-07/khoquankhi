@@ -509,7 +509,15 @@
       <DependentUpon>MainForm.cs</DependentUpon>
       <SubType>Form</SubType>
     </Compile>
+    <Compile Include="Forms\Main\MainForm.LuoiCamera.cs">
+      <DependentUpon>MainForm.cs</DependentUpon>
+      <SubType>Form</SubType>
+    </Compile>
     <Compile Include="Forms\Main\MainForm.HienThiCanhBao.cs">
+      <DependentUpon>MainForm.cs</DependentUpon>
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\Main\MainForm.HangDoiGiaoDien.cs">
       <DependentUpon>MainForm.cs</DependentUpon>
       <SubType>Form</SubType>
     </Compile>
@@ -667,12 +675,27 @@
     <Compile Include="Core\Configuration\Configuration.Options.cs" />
     <Compile Include="Core\Configuration\Configuration.Rbac.cs" />
     <Compile Include="Core\Configuration\Configuration.Settings.cs" />
+    <Compile Include="Core\Configuration\Configuration.MachineSettings.cs" />
     <Compile Include="Core\Configuration\Configuration.Ui.cs" />
     <Compile Include="Integration\Notify\NotifyChannels.cs" />
     <Compile Include="Integration\Notify\NotifyService.cs" />
-    <EmbeddedResource Include="..\Database\09_thong_bao.sql">
-      <LogicalName>Notify.09_thong_bao.sql</LogicalName>
-      <Link>Integration\Notify\09_thong_bao.sql</Link>
+    <EmbeddedResource Include="Data\Migrations\V001__baseline.sql">
+      <LogicalName>Migrations.V001__baseline.sql</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Data\Migrations\V002__index_bao_cao.sql">
+      <LogicalName>Migrations.V002__index_bao_cao.sql</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Data\Migrations\V003__partition_default_fix.sql">
+      <LogicalName>Migrations.V003__partition_default_fix.sql</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Data\Migrations\V004__processing_machines.sql">
+      <LogicalName>Migrations.V004__processing_machines.sql</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Data\Migrations\V005__machine_layout_settings.sql">
+      <LogicalName>Migrations.V005__machine_layout_settings.sql</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Data\Migrations\V006__machine_layout_decimal.sql">
+      <LogicalName>Migrations.V006__machine_layout_decimal.sql</LogicalName>
     </EmbeddedResource>
     <Compile Include="Data\Repository\CameraRepository.cs" />
     <Compile Include="Data\Repository\RepoMap.cs" />
@@ -683,6 +706,39 @@
     <Compile Include="Data\Repository\RbacRepository.cs" />
     <Compile Include="Data\Repository\PasswordHasher.cs" />
     <Compile Include="Data\Pg\Db.cs" />
+    <Compile Include="Data\Pg\Migrator.cs" />
+    <Compile Include="Data\Pg\DbBootstrapper.cs" />
+    <Compile Include="Data\Repository\MachineRepository.cs" />
+    <Compile Include="Data\Repository\MachineLayoutRepository.cs" />
+    <Compile Include="Core\Configuration\ConnectionConfig.cs" />
+    <Compile Include="Core\DatabaseBootstrap.cs" />
+    <Compile Include="Forms\Setup\frmKetNoiCSDL.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\Setup\frmKetNoiCSDL.Designer.cs">
+      <DependentUpon>frmKetNoiCSDL.cs</DependentUpon>
+    </Compile>
+    <EmbeddedResource Include="Forms\Setup\frmKetNoiCSDL.resx">
+      <DependentUpon>frmKetNoiCSDL.cs</DependentUpon>
+    </EmbeddedResource>
+    <Compile Include="Forms\Setup\frmChoKetNoiCSDL.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\Setup\frmChoKetNoiCSDL.Designer.cs">
+      <DependentUpon>frmChoKetNoiCSDL.cs</DependentUpon>
+    </Compile>
+    <EmbeddedResource Include="Forms\Setup\frmChoKetNoiCSDL.resx">
+      <DependentUpon>frmChoKetNoiCSDL.cs</DependentUpon>
+    </EmbeddedResource>
+    <Compile Include="Forms\Setup\frmMayXuLy.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\Setup\frmMayXuLy.Designer.cs">
+      <DependentUpon>frmMayXuLy.cs</DependentUpon>
+    </Compile>
+    <EmbeddedResource Include="Forms\Setup\frmMayXuLy.resx">
+      <DependentUpon>frmMayXuLy.cs</DependentUpon>
+    </EmbeddedResource>
     <Compile Include="Data\Pg\PgOptions.cs" />
     <Compile Include="Data\Pg\PgSetup.cs" />
     <Compile Include="Data\Pg\Crud\EntityMap.cs" />

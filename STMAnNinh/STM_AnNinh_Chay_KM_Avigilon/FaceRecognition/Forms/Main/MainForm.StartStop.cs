@@ -40,29 +40,46 @@ namespace STM_AnNinh.Forms.Main
     public partial class MainForm
     {
         #region START STOP
-        ucCamera[] ucCameras = new ucCamera[10] {new ucCamera(), new ucCamera(), new ucCamera(), new ucCamera(), new ucCamera(),
-                                                 new ucCamera(), new ucCamera(), new ucCamera(), new ucCamera(), new ucCamera() };
-        public const int maxCamera = 10;
+        // ucCameras[i] ứng với AppState.configs.cameras[i]; null = camera tắt / không có ô hiển thị
+        ucCamera[] ucCameras = new ucCamera[0];
+
         // start lane
         private void StartCamera()
         {
             try
             {
-                ucCameras = new ucCamera[10] {new ucCamera(), new ucCamera(), new ucCamera(), new ucCamera(), new ucCamera(),
-                                                 new ucCamera(), new ucCamera(), new ucCamera(), new ucCamera(), new ucCamera() };
+                // camera đã ngắt nên dựng lại lưới (nếu bố cục đổi) không mất hình
+                DungLuoiCamera();
 
-                int index = 0;
-                for (int i = 0; i < 10; i++)
+                int soCamera = AppState.configs.cameras.Count;
+                ucCameras = new ucCamera[soCamera];
+                int[] oCamera = XepOCamera();
+                var khongHienThi = new List<string>();
+
+                // thứ tự camera đang chạy = kênh API trên máy chủ AI (NhanDangKhuonMatAI0, 1...), như trước
+                int kenhApi = 0;
+                for (int i = 0; i < soCamera; i++)
                 {
-                    if (AppState.configs.cameras[i].Enable && index < maxCamera)
+                    if (!AppState.configs.cameras[i].Enable)
+                        continue;
+                    if (oCamera[i] < 0)
                     {
-                        ChayCameraTaiKhung(i, index, KhungCamera()[index]);
-                        index++;
+                        khongHienThi.Add((i + 1).ToString("00"));
+                        continue;
                     }
-
-                    // start io device
-                    StartIODevice(i);
+                    ucCameras[i] = new ucCamera();
+                    ChayCameraTaiKhung(i, kenhApi, khungCameras[oCamera[i]]);
+                    kenhApi++;
                 }
+
+                if (khongHienThi.Count > 0)
+                    Configuration.logger.Warning("Lưới video chỉ có " + khungCameras.Count + " ô, không chạy camera: " + string.Join(", ", khongHienThi));
+                if (kenhApi > 10)
+                    Configuration.logger.Warning("Đang chạy " + kenhApi + " camera: máy chủ AI cần đủ kênh NhanDang...AI0.." + (kenhApi - 1));
+
+                // start io device
+                for (int i = 0; i < AppState.configs.ioDevices.Length; i++)
+                    StartIODevice(i);
             }
             catch (Exception ex)
             {
@@ -74,7 +91,8 @@ namespace STM_AnNinh.Forms.Main
         {
             if (!StaticPool.prepareToRestartOrShutdown)
             {
-                Task.Run(() => HienThiBSLenGiaoDien(listKQBienSos));
+                List<KetQuaObjectAI> banSao = listKQBienSos != null ? listKQBienSos.ToList() : null;
+                QueueRealtimeUi("HienThiBSLenGiaoDien", () => HienThiBSLenGiaoDien(banSao));
             }
         }
 
@@ -82,7 +100,7 @@ namespace STM_AnNinh.Forms.Main
         {
             if (!StaticPool.prepareToRestartOrShutdown)
             {
-                Task.Run(() => HienThiCanhBaoLenGiaoDien(kqRoiDi, "redalert.wav"));
+                QueueRealtimeUi("HienThiCanhBaoLenGiaoDien", () => HienThiCanhBaoLenGiaoDien(kqRoiDi, "redalert.wav"));
             }
         }
 
@@ -90,7 +108,7 @@ namespace STM_AnNinh.Forms.Main
         {
             if (!StaticPool.prepareToRestartOrShutdown)
             {
-                Task.Run(() => HienThiCanhBaoLenGiaoDien(kqNga, "redalert.wav"));
+                QueueRealtimeUi("HienThiCanhBaoLenGiaoDien", () => HienThiCanhBaoLenGiaoDien(kqNga, "redalert.wav"));
             }
         }
 
@@ -98,7 +116,7 @@ namespace STM_AnNinh.Forms.Main
         {
             if (!StaticPool.prepareToRestartOrShutdown)
             {
-                Task.Run(() => HienThiCanhBaoLenGiaoDien(kqAnNinh, "redalert.wav"));
+                QueueRealtimeUi("HienThiCanhBaoLenGiaoDien", () => HienThiCanhBaoLenGiaoDien(kqAnNinh, "redalert.wav"));
             }
         }
 
@@ -106,7 +124,7 @@ namespace STM_AnNinh.Forms.Main
         {
             if (!StaticPool.prepareToRestartOrShutdown)
             {
-                Task.Run(() => HienThiCanhBaoLenGiaoDien(kqDamDong, "khoichay.wav"));
+                QueueRealtimeUi("HienThiCanhBaoLenGiaoDien", () => HienThiCanhBaoLenGiaoDien(kqDamDong, "khoichay.wav"));
             }
         }
 
@@ -114,7 +132,7 @@ namespace STM_AnNinh.Forms.Main
         {
             if (!StaticPool.prepareToRestartOrShutdown)
             {
-                Task.Run(() => HienThiCanhBaoLenGiaoDien(kqDamDong, "redalert.wav"));
+                QueueRealtimeUi("HienThiCanhBaoLenGiaoDien", () => HienThiCanhBaoLenGiaoDien(kqDamDong, "redalert.wav"));
             }
         }
 
@@ -122,15 +140,9 @@ namespace STM_AnNinh.Forms.Main
         {
             if (!StaticPool.prepareToRestartOrShutdown)
             {
-                Task.Run(() => HienThiCanhBaoLenGiaoDien(kqDamDong, "vungcam.wav"));
+                QueueRealtimeUi("HienThiCanhBaoLenGiaoDien", () => HienThiCanhBaoLenGiaoDien(kqDamDong, "vungcam.wav"));
             }
         }
-        private Control[] KhungCamera()
-        {
-            return new Control[] { panelCam1, panelCam2, panelCam3, panelCam4, panelCam5,
-                                   panelCam6, panelCam7, panelCam8, panelCam9, panelCam10 };
-        }
-
         // gắn ucCameras[i] vào khung trên giao diện rồi chạy camera i
         private void ChayCameraTaiKhung(int i, int viTri, Control khung)
         {
@@ -176,7 +188,7 @@ namespace STM_AnNinh.Forms.Main
                 return null;
             }
 
-            int viTri = Array.IndexOf(KhungCamera(), khung);
+            int viTri = cu.APIIndex;
             var dongHo = System.Diagnostics.Stopwatch.StartNew();
             HuySuKienCamera(cu);
             cu.StopAnalyze();
@@ -215,67 +227,38 @@ namespace STM_AnNinh.Forms.Main
         {
             try
             {
-                int index = 0;
+                // camera đang chạy = đã gắn vào một ô của lưới (không dựa vào Enable: cấu hình có thể đã đổi)
+                var dangChay = new List<int>();
+                for (int i = 0; i < ucCameras.Length; i++)
+                    if (ucCameras[i] != null && ucCameras[i].Parent != null)
+                        dangChay.Add(i);
 
-                for (int i = 0; i < 10; i++)
+                foreach (int i in dangChay)
                 {
-                    if (AppState.configs.cameras[i].Enable && index < maxCamera)
-                    {
-                        HuySuKienCamera(ucCameras[i]);
-                        ucCameras[i].StopAnalyze();
-                    }
+                    HuySuKienCamera(ucCameras[i]);
+                    ucCameras[i].StopAnalyze();
+                }
 
-                    // stop io device
+                // stop io device
+                for (int i = 0; i < AppState.configs.ioDevices.Length; i++)
                     StopIODevice(i);
+
+                foreach (int i in dangChay)
+                {
+                    var dongHo = System.Diagnostics.Stopwatch.StartNew();
+                    ucCameras[i].SignalToStop();
+                    Configuration.logger.Information("Gửi tín hiệu dừng camera " + (i + 1) + ": " + dongHo.ElapsedMilliseconds + " ms");
                 }
 
-                for (int i = 0; i < 10; i++)
+                foreach (int i in dangChay)
                 {
-                    if (AppState.configs.cameras[i].Enable && index < maxCamera)
-                    {
-                        var dongHo = System.Diagnostics.Stopwatch.StartNew();
-                        ucCameras[i].SignalToStop();
-                        Configuration.logger.Information("Gửi tín hiệu dừng camera " + (i + 1) + ": " + dongHo.ElapsedMilliseconds + " ms");
-                    }
+                    var dongHo = System.Diagnostics.Stopwatch.StartNew();
+                    ucCameras[i].Stop();
+                    Configuration.logger.Information("Ngắt camera " + (i + 1) + ": " + dongHo.ElapsedMilliseconds + " ms");
                 }
 
-                for (int i = 0; i < 10; i++)
-                {
-                    if (AppState.configs.cameras[i].Enable && index < maxCamera)
-                    {
-                        var dongHo = System.Diagnostics.Stopwatch.StartNew();
-                        ucCameras[i].Stop();
-                        Configuration.logger.Information("Ngắt camera " + (i + 1) + ": " + dongHo.ElapsedMilliseconds + " ms");
-                    }
-                }
-
-                for (int i = 0; i < 10; i++)
-                {
-                    if (AppState.configs.cameras[i].Enable && index < maxCamera)
-                    {
-                        if (index == 0)
-                            panelCam1.Controls.Clear();
-                        else if (index == 1)
-                            panelCam2.Controls.Clear();
-                        else if (index == 2)
-                            panelCam3.Controls.Clear();
-                        else if (index == 3)
-                            panelCam4.Controls.Clear();
-                        else if (index == 4)
-                            panelCam5.Controls.Clear();
-                        else if (index == 5)
-                            panelCam6.Controls.Clear();
-                        else if (index == 6)
-                            panelCam7.Controls.Clear();
-                        else if (index == 7)
-                            panelCam8.Controls.Clear();
-                        else if (index == 8)
-                            panelCam9.Controls.Clear();
-                        else if (index == 9)
-                            panelCam10.Controls.Clear();
-                        index++;
-                    }
-                }
+                foreach (Panel khung in khungCameras)
+                    khung.Controls.Clear();
             }
             catch (Exception ex)
             {

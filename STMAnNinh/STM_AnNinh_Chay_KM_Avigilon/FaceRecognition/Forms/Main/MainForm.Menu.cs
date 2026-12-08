@@ -60,10 +60,15 @@ namespace STM_AnNinh.Forms.Main
 
         // Camera vẫn chạy khi mở form cấu hình; form chỉ yêu cầu ngắt khi người dùng bắt đầu chỉnh sửa,
         // và chỉ khi đã ngắt thì mới khởi động lại sau khi đóng form
+        // đang mở form thiết lập camera: nạp lại cấu hình nền không tự chạy lại camera (form tự chạy lại khi đóng)
+        private bool dangMoThietLapCamera;
+
         private void MoThietLapHeThong()
         {
             bool daDungCamera = false;
+            int? mayXuLyMoi = null;
             StopMqttClient();
+            dangMoThietLapCamera = true;
 
             try
             {
@@ -77,6 +82,7 @@ namespace STM_AnNinh.Forms.Main
                     };
                     frm.SuaMotCamera = SuaMotCamera;
                     frm.ShowDialog(this);
+                    mayXuLyMoi = frm.MayXuLyMoi;
                 }
             }
             catch (Exception ex)
@@ -87,11 +93,94 @@ namespace STM_AnNinh.Forms.Main
             }
             finally
             {
-                if (daDungCamera)
-                    StartCamera();
-                StartMqttClient();
-                if (daDungCamera)
-                    BaoLoiCameraKhoiDong();
+                dangMoThietLapCamera = false;
+                // đã đổi máy xử lý: khởi động lại để nạp camera của máy mới (không chạy lại camera của máy cũ)
+                if (mayXuLyMoi.HasValue &&
+                    MessageBox.Show(this, "Đã đổi máy xử lý của máy tính này sang máy " + mayXuLyMoi.Value + ".\nKhởi động lại phần mềm ngay?",
+                        "Đổi máy xử lý", MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.Yes)
+                {
+                    Application.Restart();
+                }
+                else
+                {
+                    if (daDungCamera)
+                        StartCamera();
+                    StartMqttClient();
+                    if (daDungCamera)
+                        BaoLoiCameraKhoiDong();
+                }
+            }
+        }
+        #endregion
+
+        #region cấu hình CSDL / máy xử lý
+        private void miKetNoiCSDL_Click(object sender, EventArgs e)
+        {
+            MoCauHinhCSDL();
+        }
+
+        private void icbHT_KetNoiCSDL_Click(object sender, EventArgs e)
+        {
+            ActivateSubMenuButton(sender, StaticPool.SilverSeaColors.Color_SubMenuActive);
+            MoCauHinhCSDL();
+        }
+
+        private void miMayXuLy_Click(object sender, EventArgs e)
+        {
+            MoDanhMucMayXuLy();
+        }
+
+        private void icbHT_MayXuLy_Click(object sender, EventArgs e)
+        {
+            ActivateSubMenuButton(sender, StaticPool.SilverSeaColors.Color_SubMenuActive);
+            MoDanhMucMayXuLy();
+        }
+
+        // Camera vẫn chạy trong lúc mở form; form chỉ ghi connection.json khi bấm Lưu.
+        // Đổi máy chủ / CSDL / máy xử lý thì phải khởi động lại mới dùng cấu hình mới.
+        private void MoCauHinhCSDL()
+        {
+            ConnectionConfig cfg = DatabaseBootstrap.Current;
+            if (cfg == null) return;
+
+            bool doiKetNoi;
+            ConnectionConfig moi;
+            using (var frm = new frmKetNoiCSDL(cfg, null, false))
+            {
+                if (frm.ShowDialog(this) != DialogResult.OK)
+                    return;
+                doiKetNoi = frm.ConnectionChanged;
+                moi = frm.Config;
+            }
+
+            if (!doiKetNoi)
+            {
+                DatabaseBootstrap.UpdateCurrent(moi);
+                Configuration.logger.Information("Đã lưu cấu hình CSDL (không đổi kết nối)");
+                MessageBox.Show(this, "Đã lưu cấu hình.\nThông số nhận dạng và ElasticSearch áp dụng đầy đủ sau khi khởi động lại phần mềm.",
+                    "Cấu hình CSDL", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                return;
+            }
+
+            Configuration.logger.Information("Đã đổi kết nối CSDL / máy xử lý: " + moi.Host + ":" + moi.Port + "/" + moi.Database + ", máy " + moi.MachineId);
+            if (MessageBox.Show(this, "Đã lưu cấu hình kết nối mới.\nPhần mềm cần khởi động lại để dùng CSDL / máy xử lý mới.\n\nKhởi động lại ngay?",
+                    "Cấu hình CSDL", MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.Yes)
+            {
+                Application.Restart();
+            }
+        }
+
+        private void MoDanhMucMayXuLy()
+        {
+            try
+            {
+                using (var frm = new frmMayXuLy())
+                    frm.ShowDialog(this);
+            }
+            catch (Exception ex)
+            {
+                Configuration.logger.Error("Mở danh mục máy xử lý lỗi: " + ex);
+                MessageBox.Show(this, "Không mở được danh mục máy xử lý:\r\n" + ex.Message, "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
         #endregion
@@ -109,6 +198,7 @@ namespace STM_AnNinh.Forms.Main
                 AppState.configs.diemDoiChieuGH2 = (AppState.configs.nguongChonTrackbarDoiChieu2 * AppState.configs.ptdt_a + AppState.configs.ptdt_b) * 0.01;
 
             DatLaiLayoutGiaoDien();
+            ApDungLuoiCameraNeuDoi();
         }
         #endregion
 
@@ -184,6 +274,8 @@ namespace STM_AnNinh.Forms.Main
                 icbHT_DoiMatKhau.Enabled = true;
                 ShowIf(icbCamSetting, cam);
                 ShowIf(icbHT_TuyChon, sm);
+                ShowIf(icbHT_MayXuLy, sm);
+                ShowIf(icbHT_KetNoiCSDL, sm);
 
                 // Du lieu
                 ShowIf(icbDuLieu, emp);
@@ -203,6 +295,8 @@ namespace STM_AnNinh.Forms.Main
                 ShowIf(miOperator, um);
                 ShowIf(miConfiguration, cam);
                 ShowIf(miOption, sm);
+                ShowIf(miMayXuLy, sm);
+                ShowIf(miKetNoiCSDL, sm);
                 miChangePassword.Enabled = true;
                 miLogin.Enabled = false;
                 miLogout.Enabled = true;
@@ -223,6 +317,8 @@ namespace STM_AnNinh.Forms.Main
                 icbHT_QuantriNguoiDung.Enabled = false;
                 icbHT_DoiMatKhau.Enabled = false;
                 icbHT_TuyChon.Enabled = false;
+                icbHT_MayXuLy.Enabled = false;
+                icbHT_KetNoiCSDL.Enabled = false;
 
                 // Du lieu
                 icbDuLieu.Enabled = false;
@@ -244,6 +340,8 @@ namespace STM_AnNinh.Forms.Main
                 miLogout.Enabled = false;
                 miConfiguration.Enabled = false;
                 miOption.Enabled = false;
+                miMayXuLy.Enabled = false;
+                miKetNoiCSDL.Enabled = false;
 
                 lblUserName.Text = StaticPool.language != "en-US" ? "Chưa đăng nhập" : "Not Logged In";
                 lblUserName.ForeColor = Color.Red;
@@ -474,6 +572,7 @@ namespace STM_AnNinh.Forms.Main
             }
 
             DatLaiLayoutGiaoDien();
+            ApDungLuoiCameraNeuDoi();
         }
 
         private void icbCamSetting_Click(object sender, EventArgs e)

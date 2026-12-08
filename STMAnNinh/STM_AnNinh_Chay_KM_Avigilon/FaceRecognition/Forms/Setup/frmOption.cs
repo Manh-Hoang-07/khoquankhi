@@ -233,6 +233,11 @@ namespace STM_AnNinh.Forms.Setup
 
                 StaticPool.SetValue(numValDamDong, 100 - Convert.ToDecimal(AppState.configs.rongPanelBienSo) - Convert.ToDecimal(AppState.configs.rongPanelKhuonMat));
 
+                // lưới video của máy xử lý này (tbl_machine_layouts)
+                StaticPool.SetValue(numSoHangLuoi, AppState.configs.soHangLuoiCamera);
+                StaticPool.SetValue(numSoCotLuoi, AppState.configs.soCotLuoiCamera);
+                CapNhatGoiYLuoi();
+
                 labelImageFolder.Text = Configuration.imageFolder;
 
                 DriveInfo dri = new DriveInfo(Configuration.imageFolder);
@@ -336,6 +341,8 @@ namespace STM_AnNinh.Forms.Setup
             AppState.configs.rongPanelBienSo = (double)numValBienSo.Value;            
             AppState.configs.caoPanelDoiTuong = (double)numValDoiTuong.Value;
             AppState.configs.rongPanelKhuonMat = (double)numValKhuonMat.Value;
+            AppState.configs.soHangLuoiCamera = (int)numSoHangLuoi.Value;
+            AppState.configs.soCotLuoiCamera = (int)numSoCotLuoi.Value;
             #endregion
 
             #region các giá trị trong Option
@@ -459,6 +466,25 @@ namespace STM_AnNinh.Forms.Setup
             {
                 MessageBox.Show(ex.ToString());
             }
+        }
+
+        private void numLuoiVideo_ValueChanged(object sender, EventArgs e)
+        {
+            CapNhatGoiYLuoi();
+        }
+
+        // số ô của lưới và cảnh báo khi số camera đang bật nhiều hơn số ô
+        private void CapNhatGoiYLuoi()
+        {
+            int soO = (int)(numSoHangLuoi.Value * numSoCotLuoi.Value);
+            int dangBat = 0;
+            for (int i = 0; i < AppState.configs.cameras.Count; i++)
+                if (AppState.configs.cameras[i].Enable)
+                    dangBat++;
+            // vượt số ô: camera thừa không chạy
+            lblSoOLuoi.Text = "Tối đa" + Environment.NewLine + soO + " camera" +
+                              (dangBat > soO ? Environment.NewLine + "(đang bật " + dangBat + ")" : "");
+            lblSoOLuoi.ForeColor = dangBat > soO ? Color.Firebrick : SystemColors.GrayText;
         }
 
         private void btnMacDinh_Click(object sender, EventArgs e)

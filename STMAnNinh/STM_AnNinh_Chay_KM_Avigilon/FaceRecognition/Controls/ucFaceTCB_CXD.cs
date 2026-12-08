@@ -21,6 +21,16 @@ namespace STM_AnNinh.Controls
             InitializeComponent();
         }
         public string MaUID = Ulid.NewUlid().ToString();
+
+        Bitmap napSanHienTai;
+
+        /// <summary>Gán dữ liệu với ảnh đã đọc sẵn trên luồng nền (Configuration.DocAnhThuNho). Chỉ gọi trên luồng giao diện.</summary>
+        public void GanDuLieu(KetQuaObjectAI ketQua, Bitmap anhHienTai)
+        {
+            napSanHienTai = anhHienTai;
+            try { ObjectKM = ketQua; }
+            finally { napSanHienTai = null; }
+        }
         public Int64 countLapLai = 0;
         public bool isDaLuuUIDLanDau = false;
         private KetQuaObjectAI objectKM = null;
@@ -34,7 +44,11 @@ namespace STM_AnNinh.Controls
                 AppState.configs.SetControlPropertyValue(lblDatetime, "Text",  objectKM.EventDateTime.ToString("HH:mm:ss dd/MM/yyyy"));
 
                 #region setAnh
-                if (File.Exists(value.PathImageAIObj))
+                if (napSanHienTai != null)
+                {
+                    Configuration.ThayAnh(picAnhHienTai, napSanHienTai);
+                }
+                else if (File.Exists(value.PathImageAIObj))
                 {
                     AppState.configs.LoadAnh(value.PathImageAIObj, picAnhHienTai);
                 }

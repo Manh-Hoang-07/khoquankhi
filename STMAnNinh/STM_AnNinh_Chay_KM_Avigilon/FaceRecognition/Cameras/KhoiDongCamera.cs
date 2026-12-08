@@ -38,7 +38,6 @@ namespace STM_AnNinh.Cameras
                     if (giaiMa == GiaiMaMacDinh || giaiMa == GiaiMaSDL)
                         camera.UsingPlugins = GiaiMaFFmpeg;
                 }
-
                 try
                 {
                     camera.Start();

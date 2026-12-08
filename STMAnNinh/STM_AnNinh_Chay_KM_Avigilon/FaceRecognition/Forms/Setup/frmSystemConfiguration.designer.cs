@@ -37,7 +37,8 @@
             this.btnCamera7_ThietLap = new System.Windows.Forms.Button();
             this.chkCamera7 = new System.Windows.Forms.CheckBox();
             this.chkCamera8 = new System.Windows.Forms.CheckBox();
-            this.numIDMayTinh = new System.Windows.Forms.NumericUpDown();
+            this.cboMayXuLy = new System.Windows.Forms.ComboBox();
+            this.lblMayXuLyGoiY = new System.Windows.Forms.Label();
             this.label1 = new System.Windows.Forms.Label();
             this.btnCamera6_Setting = new System.Windows.Forms.Button();
             this.txtCamera6 = new System.Windows.Forms.TextBox();
@@ -136,7 +137,6 @@
             this.btnIODevice4_ThietLap = new System.Windows.Forms.Button();
             this.chkIODevice4 = new System.Windows.Forms.CheckBox();
             this.btnIODevice4_Setting = new System.Windows.Forms.Button();
-            ((System.ComponentModel.ISupportInitialize)(this.numIDMayTinh)).BeginInit();
             this.panel1.SuspendLayout();
             this.panel2.SuspendLayout();
             this.panel3.SuspendLayout();
@@ -224,11 +224,27 @@
             this.chkCamera8.Name = "chkCamera8";
             this.chkCamera8.UseVisualStyleBackColor = true;
             // 
-            // numIDMayTinh
+            // cboMayXuLy
             // 
-            this.numIDMayTinh.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            resources.ApplyResources(this.numIDMayTinh, "numIDMayTinh");
-            this.numIDMayTinh.Name = "numIDMayTinh";
+            this.cboMayXuLy.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+            this.cboMayXuLy.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Bold);
+            this.cboMayXuLy.FormattingEnabled = true;
+            this.cboMayXuLy.Location = new System.Drawing.Point(102, 16);
+            this.cboMayXuLy.Name = "cboMayXuLy";
+            this.cboMayXuLy.Size = new System.Drawing.Size(330, 25);
+            this.cboMayXuLy.TabIndex = 18;
+            this.cboMayXuLy.SelectedIndexChanged += new System.EventHandler(this.cboMayXuLy_SelectedIndexChanged);
+            // 
+            // lblMayXuLyGoiY
+            // 
+            this.lblMayXuLyGoiY.AutoEllipsis = true;
+            this.lblMayXuLyGoiY.ForeColor = System.Drawing.SystemColors.GrayText;
+            this.lblMayXuLyGoiY.Location = new System.Drawing.Point(440, 14);
+            this.lblMayXuLyGoiY.Name = "lblMayXuLyGoiY";
+            this.lblMayXuLyGoiY.Size = new System.Drawing.Size(460, 30);
+            this.lblMayXuLyGoiY.TabIndex = 19;
+            this.lblMayXuLyGoiY.Text = "Máy xử lý của máy tính này. Đổi máy thì phần mềm khởi động lại và chạy camera của máy được chọn.";
+            this.lblMayXuLyGoiY.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             // 
             // label1
             // 
@@ -1061,7 +1077,8 @@
             this.BackColor = System.Drawing.Color.White;
             this.Controls.Add(this.tabControl1);
             this.Controls.Add(this.label1);
-            this.Controls.Add(this.numIDMayTinh);
+            this.Controls.Add(this.cboMayXuLy);
+            this.Controls.Add(this.lblMayXuLyGoiY);
             this.Controls.Add(this.btnSaveLane);
             this.Controls.Add(this.btnClose);
             this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedSingle;
@@ -1070,7 +1087,6 @@
             this.Name = "frmSystemConfiguration";
             this.ShowIcon = false;
             this.Load += new System.EventHandler(this.frmSystemConfiguration_Load);
-            ((System.ComponentModel.ISupportInitialize)(this.numIDMayTinh)).EndInit();
             this.panel1.ResumeLayout(false);
             this.panel1.PerformLayout();
             this.panel2.ResumeLayout(false);
@@ -1135,7 +1151,8 @@
         private System.Windows.Forms.TextBox txtCamera5;
         private System.Windows.Forms.Button btnCamera5_ThietLap;
         private System.Windows.Forms.Button btnCamera4_ThietLap;
-        private System.Windows.Forms.NumericUpDown numIDMayTinh;
+        private System.Windows.Forms.ComboBox cboMayXuLy;
+        private System.Windows.Forms.Label lblMayXuLyGoiY;
         private System.Windows.Forms.Label label1;
         private System.Windows.Forms.Button btnCamera2_Setting;
         private System.Windows.Forms.Button btnCamera7_Setting;

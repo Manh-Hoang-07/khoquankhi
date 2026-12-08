@@ -47,7 +47,8 @@ namespace STM_AnNinh.Forms.Main
         {
             if (!StaticPool.prepareToRestartOrShutdown)
             {
-                Task.Run(() => HienThiKMLenGiaoDien(listKQKhuonMats));
+                List<KetQuaObjectAI> banSao = listKQKhuonMats != null ? listKQKhuonMats.ToList() : null;
+                QueueRealtimeUi("HienThiKMLenGiaoDien", () => HienThiKMLenGiaoDien(banSao));
             }
         }
 
@@ -122,7 +123,18 @@ namespace STM_AnNinh.Forms.Main
         #region HienThiKMLenGiaoDien
         // Sử dụng cho nhân dạng khuôn mặt
         DateTime lastTimeThemMoiNguoiLa = DateTime.UtcNow;
-        List<PanelKhuonMat1AnhObject>[] panelKhuonMat1AnhObjects = { new List<PanelKhuonMat1AnhObject>(), new List<PanelKhuonMat1AnhObject>(), new List<PanelKhuonMat1AnhObject>(), new List<PanelKhuonMat1AnhObject>(), new List<PanelKhuonMat1AnhObject>(), new List<PanelKhuonMat1AnhObject>(), new List<PanelKhuonMat1AnhObject>(), new List<PanelKhuonMat1AnhObject>(), new List<PanelKhuonMat1AnhObject>(), new List<PanelKhuonMat1AnhObject>() };
+        // hàng đợi gom nhóm khuôn mặt theo chỉ số camera (trước đây mảng cố định 10 camera)
+        readonly Dictionary<int, List<PanelKhuonMat1AnhObject>> panelKhuonMat1AnhObjects = new Dictionary<int, List<PanelKhuonMat1AnhObject>>();
+        List<PanelKhuonMat1AnhObject> HangDoiGomNhom(int indexCam)
+        {
+            List<PanelKhuonMat1AnhObject> ds;
+            if (!panelKhuonMat1AnhObjects.TryGetValue(indexCam, out ds))
+            {
+                ds = new List<PanelKhuonMat1AnhObject>();
+                panelKhuonMat1AnhObjects[indexCam] = ds;
+            }
+            return ds;
+        }
         int countLimitHangDoiGomNhom = 5;
         private void HienThiKMLenGiaoDien(List<KetQuaObjectAI> ketQuaKhuonMats)
         {
@@ -137,184 +149,184 @@ namespace STM_AnNinh.Forms.Main
                         int indexCam = ketQuaKhuonMat.IndexCam;
                         bool isThemMoiXuLy = true;
 
-                        # region Gom nhom cac khuon mat doi chieu thanh cong  
-                        if (ketQuaKhuonMat.IsDoiChieuOK && AppState.configs.isGomNhomDoiChieuGiong)
+                        // Ảnh của thẻ đọc + thu nhỏ trên luồng này (luồng hiển thị nền), luồng giao diện chỉ gán.
+                        // Ảnh nào giao cho thẻ thì đặt null; còn lại giải phóng ở cuối vòng.
+                        Bitmap anhHienTai = null, anhDangKy = null;
+                        try
                         {
-                            this.Invoke((MethodInvoker)delegate
+                            # region Gom nhom cac khuon mat doi chieu thanh cong
+                            if (ketQuaKhuonMat.IsDoiChieuOK)
                             {
-                                if (flpDSTrungKhop.Controls.Count > 0)
+                                anhHienTai = Configuration.DocAnhThuNho(ketQuaKhuonMat.PathImageAIObj);
+                                if (AppState.configs.isHienKemAnhDangKy && File.Exists(ketQuaKhuonMat.FileAnhTrungKhop))
+                                    anhDangKy = Configuration.DocAnhThuNho(ketQuaKhuonMat.FileAnhTrungKhop + "KM.jpg");
+                            }
+
+                            if (ketQuaKhuonMat.IsDoiChieuOK && AppState.configs.isGomNhomDoiChieuGiong)
+                            {
+                                // cập nhật mã UID vào DB làm SAU khi rời luồng giao diện
+                                var ghiUid = new List<Action>();
+                                ChayTrenGiaoDien("KM#GomNhomGiong", delegate
                                 {
-                                    Control control = null;
-                                    foreach (Control controlKM in flpDSTrungKhop.Controls)
+                                    if (flpDSTrungKhop.Controls.Count > 0)
                                     {
-                                        if (AppState.configs.isHienKemAnhDangKy)
+                                        Control control = null;
+                                        foreach (Control controlKM in flpDSTrungKhop.Controls)
                                         {
-                                            //width 125-hien canh bao Bien so, 183 la canh bao khuon mat
-                                            if (controlKM.Width >= 150)
+                                            if (AppState.configs.isHienKemAnhDangKy)
                                             {
-                                                ucFaceTCB ucKhuonMatCanhBao = controlKM as ucFaceTCB; //ucKhuonMatCanhBao.ObjectKM.IndexCam == ketQuaKhuonMat.IndexCam && // && ucKhuonMatCanhBao.ObjectKM.EventDateTime.AddSeconds(AppState.configs.tgGomNhom) >= ketQuaKhuonMat.EventDateTime
-                                                if (ucKhuonMatCanhBao != null && ucKhuonMatCanhBao.ObjectKM.IdDoiTuong == ketQuaKhuonMat.IdDoiTuong)
+                                                //width 125-hien canh bao Bien so, 183 la canh bao khuon mat
+                                                if (controlKM.Width >= 150)
                                                 {
-                                                    //update mauid vao sql
-                                                    if (!ucKhuonMatCanhBao.isDaLuuUIDLanDau)
+                                                    ucFaceTCB ucKhuonMatCanhBao = controlKM as ucFaceTCB;
+                                                    if (ucKhuonMatCanhBao != null && ucKhuonMatCanhBao.ObjectKM.IdDoiTuong == ketQuaKhuonMat.IdDoiTuong)
                                                     {
-                                                        AppState.configs.Try(() => { AppState.configs.Repo.Events.SetUid(tenBang, ucKhuonMatCanhBao.ObjectKM.IdEvent, ucKhuonMatCanhBao.MaUID, ucKhuonMatCanhBao.countLapLai); return true; });
-                                                        ucKhuonMatCanhBao.isDaLuuUIDLanDau = true;
+                                                        if (!ucKhuonMatCanhBao.isDaLuuUIDLanDau)
+                                                        {
+                                                            ghiUid.Add(GhiUid(tenBang, ucKhuonMatCanhBao.ObjectKM.IdEvent, ucKhuonMatCanhBao.MaUID, ucKhuonMatCanhBao.countLapLai));
+                                                            ucKhuonMatCanhBao.isDaLuuUIDLanDau = true;
+                                                        }
+                                                        ucKhuonMatCanhBao.countLapLai++;
+
+                                                        ucKhuonMatCanhBao.GanDuLieu(ketQuaKhuonMat, anhHienTai, anhDangKy);
+                                                        anhHienTai = null;
+                                                        anhDangKy = null;
+                                                        ketQuaKhuonMat.MaUID = ucKhuonMatCanhBao.MaUID;
+
+                                                        ghiUid.Add(GhiUid(tenBang, ucKhuonMatCanhBao.ObjectKM.IdEvent, ucKhuonMatCanhBao.MaUID, ucKhuonMatCanhBao.countLapLai));
+
+                                                        isThemMoiXuLy = false;
+                                                        control = ucKhuonMatCanhBao;
+                                                        break;
                                                     }
-                                                    ucKhuonMatCanhBao.countLapLai++;
+                                                }
+                                            }
+                                            else
+                                            {
+                                                ucFaceTCB_CXD ucKmCanhBao = controlKM as ucFaceTCB_CXD;
 
-                                                    ucKhuonMatCanhBao.ObjectKM = ketQuaKhuonMat;
-                                                    ketQuaKhuonMat.MaUID = ucKhuonMatCanhBao.MaUID;
+                                                if (ucKmCanhBao != null && ucKmCanhBao.ObjectKM.IndexCam == ketQuaKhuonMat.IndexCam &&
+                                                    ucKmCanhBao.ObjectKM.IdDoiTuong == ketQuaKhuonMat.IdDoiTuong &&
+                                                    ucKmCanhBao.ObjectKM.EventDateTime.AddSeconds(AppState.configs.tgGomNhom) >= ketQuaKhuonMat.EventDateTime)
+                                                {
+                                                    if (!ucKmCanhBao.isDaLuuUIDLanDau)
+                                                    {
+                                                        ghiUid.Add(GhiUid(tenBang, ucKmCanhBao.ObjectKM.IdEvent, ucKmCanhBao.MaUID, ucKmCanhBao.countLapLai));
+                                                        ucKmCanhBao.isDaLuuUIDLanDau = true;
+                                                    }
+                                                    ucKmCanhBao.countLapLai++;
 
-                                                    AppState.configs.Try(() => { AppState.configs.Repo.Events.SetUid(tenBang, ucKhuonMatCanhBao.ObjectKM.IdEvent, ucKhuonMatCanhBao.MaUID, ucKhuonMatCanhBao.countLapLai); return true; });
+                                                    ucKmCanhBao.GanDuLieu(ketQuaKhuonMat, anhHienTai);
+                                                    anhHienTai = null;
+                                                    ketQuaKhuonMat.MaUID = ucKmCanhBao.MaUID;
 
+                                                    ghiUid.Add(GhiUid(tenBang, ucKmCanhBao.ObjectKM.IdEvent, ucKmCanhBao.MaUID, ucKmCanhBao.countLapLai));
                                                     isThemMoiXuLy = false;
-                                                    control = ucKhuonMatCanhBao;
+                                                    control = ucKmCanhBao;
                                                     break;
                                                 }
                                             }
                                         }
-                                        else
+
+                                        if (control != null && flpDSTrungKhop.Controls.IndexOf(control) > 5)
                                         {
-                                            ucFaceTCB_CXD ucKmCanhBao = controlKM as ucFaceTCB_CXD;
-
-                                            if (ucKmCanhBao != null && ucKmCanhBao.ObjectKM.IndexCam == ketQuaKhuonMat.IndexCam &&
-                                                ucKmCanhBao.ObjectKM.IdDoiTuong == ketQuaKhuonMat.IdDoiTuong &&
-                                                ucKmCanhBao.ObjectKM.EventDateTime.AddSeconds(AppState.configs.tgGomNhom) >= ketQuaKhuonMat.EventDateTime)
-                                            {
-                                                //update mauid vao sql
-                                                if (!ucKmCanhBao.isDaLuuUIDLanDau)
-                                                {
-                                                    AppState.configs.Try(() => { AppState.configs.Repo.Events.SetUid(tenBang, ucKmCanhBao.ObjectKM.IdEvent, ucKmCanhBao.MaUID, ucKmCanhBao.countLapLai); return true; });
-                                                    ucKmCanhBao.isDaLuuUIDLanDau = true;
-                                                }
-                                                ucKmCanhBao.countLapLai++;
-
-                                                ucKmCanhBao.ObjectKM = ketQuaKhuonMat;
-                                                ketQuaKhuonMat.MaUID = ucKmCanhBao.MaUID;
-
-                                                AppState.configs.Try(() => { AppState.configs.Repo.Events.SetUid(tenBang, ucKmCanhBao.ObjectKM.IdEvent, ucKmCanhBao.MaUID, ucKmCanhBao.countLapLai); return true; });
-                                                isThemMoiXuLy = false;
-                                                control = ucKmCanhBao;
-                                                break;
-                                            }
+                                            flpDSTrungKhop.Controls.SetChildIndex(control, 0);
                                         }
                                     }
-
-                                    if (control != null && flpDSTrungKhop.Controls.IndexOf(control) > 5)
-                                    {
-                                        flpDSTrungKhop.SafeInvoke(d => d.Controls.SetChildIndex(control, 0));
-                                    }
-                                }
-                            });
-                        }
-                        #endregion
-
-                        #region Gom nhom cac khuon mat khac
-                        if (!ketQuaKhuonMat.IsDoiChieuOK && AppState.configs.isGomNhomDoiChieuKhac)
-                        {
-                            string fileDacDiemAI1 = ketQuaKhuonMat.PathAIDacTinhKM;
-
-                            if (panelKhuonMat1AnhObjects[indexCam].Count > 0)
-                            {
-                                for (int j = panelKhuonMat1AnhObjects[indexCam].Count - 1; j >= 0; j--)
-                                {
-                                    if (panelKhuonMat1AnhObjects[indexCam][j].EventDateTime.AddSeconds(AppState.configs.tgGomNhom) >= ketQuaKhuonMat.EventDateTime)
-                                    {
-                                        PanelKhuonMat1AnhObject faceKMControl = panelKhuonMat1AnhObjects[indexCam][j];
-                                        string fileDacDiemAI2 = faceKMControl.PathAIDacTinhKM; ;
-
-                                        if (DoiChieuVector(fileDacDiemAI1, fileDacDiemAI2))
-                                        {
-                                            //update mauid vao sql
-                                            if (!faceKMControl.isDaLuuUIDLanDau)
-                                            {
-                                                AppState.configs.Try(() => { AppState.configs.Repo.Events.SetUid(tenBang, ketQuaKhuonMat.IdEvent, faceKMControl.MaUID, faceKMControl.countLapLai); return true; });
-                                                faceKMControl.isDaLuuUIDLanDau = true;
-                                            }
-
-                                            faceKMControl.EventDateTime = ketQuaKhuonMat.EventDateTime;
-                                            faceKMControl.PathAIDacTinhKM = ketQuaKhuonMat.PathAIDacTinhKM;
-                                            faceKMControl.countLapLai++;
-                                            faceKMControl.PathAnhKhuonMat = ketQuaKhuonMat.PathImageAIObj;
-
-                                            AppState.configs.Try(() => { AppState.configs.Repo.Events.SetUid(tenBang, ketQuaKhuonMat.IdEvent, faceKMControl.MaUID, faceKMControl.countLapLai); return true; });
-
-                                            isThemMoiXuLy = false;
-                                            break;
-                                        }
-                                    }
-                                    else
-                                        break;
-                                }
-                            }
-                        }
-                        #endregion
-
-                        bool isHienPopupCanhBao = false;
-                        if (isThemMoiXuLy)
-                        {
-                            #region Khuôn mặt cảnh báo
-
-                            if (ketQuaKhuonMat.IsDoiChieuOK)
-                            {
-                                this.Invoke((MethodInvoker)delegate
-                                {
-                                    if (AppState.configs.isHienKemAnhDangKy)
-                                    {
-                                        ucFaceTCB ucKhuonMatCanhBao = new ucFaceTCB();
-
-                                        ucKhuonMatCanhBao.ObjectKM = ketQuaKhuonMat;
-                                        ketQuaKhuonMat.MaUID = ucKhuonMatCanhBao.MaUID;
-
-                                        flpDSTrungKhop.Controls.Add(ucKhuonMatCanhBao);
-                                        flpDSTrungKhop.SafeInvoke(d => d.Controls.SetChildIndex(ucKhuonMatCanhBao, 0));
-
-                                        if (flpDSTrungKhop.Controls.Count >= AppState.configs.soKMCanhBaoHienThi + 1)
-                                        {
-                                            GoTheCanhBao(flpDSTrungKhop.Controls[flpDSTrungKhop.Controls.Count - 1]);
-                                        }
-                                    }
-                                    else
-                                    {
-                                        ucFaceTCB_CXD ucKmCanhBao = new ucFaceTCB_CXD();
-                                        ucKmCanhBao.ObjectKM = ketQuaKhuonMat;
-                                        ketQuaKhuonMat.MaUID = ucKmCanhBao.MaUID;
-
-                                        flpDSTrungKhop.Controls.Add(ucKmCanhBao);
-                                        flpDSTrungKhop.SafeInvoke(d => d.Controls.SetChildIndex(ucKmCanhBao, 0));
-
-                                        if (flpDSTrungKhop.Controls.Count >= AppState.configs.soKMCanhBaoHienThi + 1)
-                                        {
-                                            GoTheCanhBao(flpDSTrungKhop.Controls[flpDSTrungKhop.Controls.Count - 1]);
-                                        }
-                                    }
-
-                                    isHienPopupCanhBao = true;
                                 });
+                                foreach (Action ghi in ghiUid)
+                                    ghi();
                             }
                             #endregion
 
-                            #region Khuôn mặt liên tục
-                            else
+                            #region Gom nhom cac khuon mat khac
+                            if (!ketQuaKhuonMat.IsDoiChieuOK && AppState.configs.isGomNhomDoiChieuKhac)
                             {
+                                string fileDacDiemAI1 = ketQuaKhuonMat.PathAIDacTinhKM;
+
+                                if (HangDoiGomNhom(indexCam).Count > 0)
+                                {
+                                    for (int j = HangDoiGomNhom(indexCam).Count - 1; j >= 0; j--)
+                                    {
+                                        if (HangDoiGomNhom(indexCam)[j].EventDateTime.AddSeconds(AppState.configs.tgGomNhom) >= ketQuaKhuonMat.EventDateTime)
+                                        {
+                                            PanelKhuonMat1AnhObject faceKMControl = HangDoiGomNhom(indexCam)[j];
+                                            string fileDacDiemAI2 = faceKMControl.PathAIDacTinhKM;
+
+                                            if (DoiChieuVector(fileDacDiemAI1, fileDacDiemAI2))
+                                            {
+                                                //update mauid vao sql
+                                                if (!faceKMControl.isDaLuuUIDLanDau)
+                                                {
+                                                    GhiUid(tenBang, ketQuaKhuonMat.IdEvent, faceKMControl.MaUID, faceKMControl.countLapLai)();
+                                                    faceKMControl.isDaLuuUIDLanDau = true;
+                                                }
+
+                                                faceKMControl.EventDateTime = ketQuaKhuonMat.EventDateTime;
+                                                faceKMControl.PathAIDacTinhKM = ketQuaKhuonMat.PathAIDacTinhKM;
+                                                faceKMControl.countLapLai++;
+                                                faceKMControl.PathAnhKhuonMat = ketQuaKhuonMat.PathImageAIObj;
+
+                                                GhiUid(tenBang, ketQuaKhuonMat.IdEvent, faceKMControl.MaUID, faceKMControl.countLapLai)();
+
+                                                isThemMoiXuLy = false;
+                                                break;
+                                            }
+                                        }
+                                        else
+                                            break;
+                                    }
+                                }
+                            }
+                            #endregion
+
+                            bool isHienPopupCanhBao = false;
+                            if (isThemMoiXuLy)
+                            {
+                                #region Khuôn mặt cảnh báo
+                                if (ketQuaKhuonMat.IsDoiChieuOK)
+                                {
+                                    ChayTrenGiaoDien("KM#CanhBao", delegate
+                                    {
+                                        Control the;
+                                        if (AppState.configs.isHienKemAnhDangKy)
+                                        {
+                                            ucFaceTCB ucKhuonMatCanhBao = new ucFaceTCB();
+                                            ucKhuonMatCanhBao.GanDuLieu(ketQuaKhuonMat, anhHienTai, anhDangKy);
+                                            ketQuaKhuonMat.MaUID = ucKhuonMatCanhBao.MaUID;
+                                            the = ucKhuonMatCanhBao;
+                                        }
+                                        else
+                                        {
+                                            ucFaceTCB_CXD ucKmCanhBao = new ucFaceTCB_CXD();
+                                            ucKmCanhBao.GanDuLieu(ketQuaKhuonMat, anhHienTai);
+                                            ketQuaKhuonMat.MaUID = ucKmCanhBao.MaUID;
+                                            the = ucKmCanhBao;
+                                        }
+                                        anhHienTai = null;
+                                        if (the is ucFaceTCB) anhDangKy = null;
+
+                                        ThemTheLenDau(flpDSTrungKhop, the, AppState.configs.soKMCanhBaoHienThi + 1);
+                                        isHienPopupCanhBao = true;
+                                    });
+                                }
+                                #endregion
+
+                                #region Khuôn mặt liên tục
+                                else
                                 {
                                     lastTimeThemMoiNguoiLa = DateTime.UtcNow;
                                     if (isHienThiAnh)
                                     {
-                                        this.Invoke((MethodInvoker)delegate
+                                        anhHienTai = Configuration.DocAnhThuNho(ketQuaKhuonMat.PathImageAIObj);
+                                        ChayTrenGiaoDien("KM#LienTuc", delegate
                                         {
                                             ucFaceTCB_CXD ucKhuonMatLienTuc = new ucFaceTCB_CXD();
-                                            ucKhuonMatLienTuc.ObjectKM = ketQuaKhuonMat;
+                                            ucKhuonMatLienTuc.GanDuLieu(ketQuaKhuonMat, anhHienTai);
+                                            anhHienTai = null;
                                             ketQuaKhuonMat.MaUID = ucKhuonMatLienTuc.MaUID;
 
-                                            flpDSKhuonMat.Controls.Add(ucKhuonMatLienTuc);
-                                            flpDSKhuonMat.SafeInvoke(d => d.Controls.SetChildIndex(ucKhuonMatLienTuc, 0));
-
-                                            if (flpDSKhuonMat.Controls.Count >= AppState.configs.soKMXuLyHienThi + 1)
-                                            {
-                                                GoTheCanhBao(flpDSKhuonMat.Controls[flpDSKhuonMat.Controls.Count - 1]);
-                                            }
+                                            ThemTheLenDau(flpDSKhuonMat, ucKhuonMatLienTuc, AppState.configs.soKMXuLyHienThi + 1);
                                         });
                                     }
 
@@ -327,37 +339,36 @@ namespace STM_AnNinh.Forms.Main
 
                                     panelKhuonMat1AnhObject.PathAnhKhuonMat = ketQuaKhuonMat.PathImageAIObj;
 
-                                    if (panelKhuonMat1AnhObjects[indexCam].Count >= countLimitHangDoiGomNhom)
-                                        panelKhuonMat1AnhObjects[indexCam].RemoveAt(0);
-                                    panelKhuonMat1AnhObjects[indexCam].Add(panelKhuonMat1AnhObject);
+                                    if (HangDoiGomNhom(indexCam).Count >= countLimitHangDoiGomNhom)
+                                        HangDoiGomNhom(indexCam).RemoveAt(0);
+                                    HangDoiGomNhom(indexCam).Add(panelKhuonMat1AnhObject);
                                 }
+                                #endregion
                             }
-                            #endregion
-                        }
 
-                        ketQuaKhuonMat.IsThemMoiXuLy = isThemMoiXuLy;
-                        GuiMQTTEventKM(ketQuaKhuonMat);
-                        Thread.Sleep(1);
-                        if (AppState.configs.isKichHienThongTinBS)
-                            break;
+                            ketQuaKhuonMat.IsThemMoiXuLy = isThemMoiXuLy;
+                            GuiMQTTEventKM(ketQuaKhuonMat);
+                            if (AppState.configs.isKichHienThongTinBS)
+                                break;
 
-                        if (isHienPopupCanhBao)
-                        {
-                            this.Invoke((MethodInvoker)delegate
+                            if (isHienPopupCanhBao)
                             {
                                 if (AppState.configs.thoiGianHienCanhBaoPopup > 0 && AppState.configs.phatAmThanh) /*Phát âm thanh cảnh báo*/
                                 {
                                     Task.Run(() => AppState.configs.PlaySoundFile(Application.StartupPath + "\\sound\\redalert.wav"));
                                 }
-                                //if (AppState.configs.thoiGianHienCanhBaoPopup > 0 && AppState.configs.isGomNhomDoiChieuGiong) /*Hiển thị popup cảnh báo*/
                                 if (AppState.configs.thoiGianHienCanhBaoPopup > 0 && AppState.configs.hienThiPopup) /*Hiển thị popup cảnh báo*/
                                 {
-                                    ThongTinKhuonMatGiong frm = new ThongTinKhuonMatGiong();
-                                    frm.ObjectKM = ketQuaKhuonMat;
-                                    frm.CountDemNguoc = AppState.configs.thoiGianHienCanhBaoPopup;
-                                    frm.ShowDialog(this);
+                                    KetQuaObjectAI doiTuong = ketQuaKhuonMat;
+                                    int demNguoc = AppState.configs.thoiGianHienCanhBaoPopup;
+                                    HienPopupCanhBao(() => new ThongTinKhuonMatGiong { ObjectKM = doiTuong, CountDemNguoc = demNguoc });
                                 }
-                            });
+                            }
+                        }
+                        finally
+                        {
+                            if (anhHienTai != null) anhHienTai.Dispose();
+                            if (anhDangKy != null) anhDangKy.Dispose();
                         }
                     }
                 }
@@ -366,6 +377,12 @@ namespace STM_AnNinh.Forms.Main
             {
                 Configuration.logger.Error("NhanDangKhuonMatComplete: " + ex.ToString());
             }
+        }
+
+        /// <summary>Tạo việc ghi mã UID gom nhóm vào DB với giá trị chụp tại thời điểm gọi (chạy ngoài luồng giao diện).</summary>
+        private static Action GhiUid(string tenBang, long idEvent, string maUID, long countLapLai)
+        {
+            return () => AppState.configs.Try(() => { AppState.configs.Repo.Events.SetUid(tenBang, idEvent, maUID, countLapLai); return true; });
         }
         private bool DoiChieuVector(string fileDacDiemAI1, string fileDacDiemAI2)
         {
@@ -423,14 +440,17 @@ namespace STM_AnNinh.Forms.Main
             // Gửi sự kiện sang BTLTĐ (báo cáo cập nhật) trước và KHÔNG phụ thuộc việc có hiện ảnh/popup trên màn hình này:
             // trước đây lệnh này nằm sau popup ShowDialog và trong điều kiện isHienThiAnh nên tắt "Hiển thị ảnh" là BTLTĐ mất sự kiện.
             GuiMQTTEventAN(ketQuaDamDongVungCam);
+            Bitmap anh = null;
             try
             {
                 if (isHienThiAnh && !AppState.configs.isKichHienThongTinBS)
                 {
-                    this.Invoke((MethodInvoker)delegate
+                    anh = Configuration.DocAnhThuNho(ketQuaDamDongVungCam.PathImageAIObj);
+                    ChayTrenGiaoDien("AnNinh#" + ketQuaDamDongVungCam.LoaiBaoCao, delegate
                     {
                         panelAnNinh ucCanhBaoAnNinh = new panelAnNinh();
-                        ucCanhBaoAnNinh.ObjectAN = ketQuaDamDongVungCam;
+                        ucCanhBaoAnNinh.GanDuLieu(ketQuaDamDongVungCam, anh);
+                        anh = null;
 
                         ThemTheLenDau(flpDSDamDongVungCam, ucCanhBaoAnNinh, AppState.configs.soKMXuLyHienThi);
                         if (AppState.configs.thoiGianHienCanhBaoPopup > 0 && AppState.configs.phatAmThanh) /*Phát âm thanh cảnh báo*/
@@ -441,34 +461,85 @@ namespace STM_AnNinh.Forms.Main
                             }
                             Task.Run(() => AppState.configs.PlaySoundFile(Application.StartupPath + "\\sound\\" + sound));
                         }
-                        if (AppState.configs.thoiGianHienCanhBaoPopup > 0 && AppState.configs.hienThiPopup) /*Hiển thị popup cảnh báo*/
-                        {
-                                if (frmThongTinAnNinh == null || frmThongTinAnNinh.IsDisposed)
-                                {
-                                    // Nếu form chưa được tạo hoặc đã bị dispose, tạo form mới
-                                    frmThongTinAnNinh = new ThongTinAnNinh
-                                    {
-                                        ObjectAN = ketQuaDamDongVungCam,
-                                        CountDemNguoc = AppState.configs.thoiGianHienCanhBaoPopup
-                                    };
-                                    frmThongTinAnNinh.ShowDialog(this);
-                                }
-                                else
-                                {
-                                    // Nếu form đã tồn tại, chỉ cập nhật thông tin
-                                    frmThongTinAnNinh.ObjectAN = ketQuaDamDongVungCam;
-                                    frmThongTinAnNinh.CountDemNguoc = AppState.configs.thoiGianHienCanhBaoPopup;
-                                    frmThongTinAnNinh.BringToFront(); // Đưa form ra trước nếu đang bị che
-                                }
-                        }
-                        //// gửi về viewpro
                     });
+
+                    if (AppState.configs.thoiGianHienCanhBaoPopup > 0 && AppState.configs.hienThiPopup) /*Hiển thị popup cảnh báo*/
+                        HienPopupAnNinh(ketQuaDamDongVungCam, AppState.configs.thoiGianHienCanhBaoPopup);
                 }
             }
             catch (Exception ex)
             {
                 Configuration.logger.Error("HienThiCanhBaoLenGiaoDien error: " + ex.ToString());
             }
+            finally
+            {
+                if (anh != null) anh.Dispose();
+            }
+        }
+
+        /// <summary>Popup an ninh đang mở thì chỉ cập nhật nội dung; chưa có thì xếp hàng hiện (không chặn luồng gọi).</summary>
+        private void HienPopupAnNinh(KetQuaObjectAI ketQua, int demNguoc)
+        {
+            if (IsDisposed || !IsHandleCreated) return;
+            try
+            {
+                BeginInvoke((MethodInvoker)delegate
+                {
+                    if (frmThongTinAnNinh != null && !frmThongTinAnNinh.IsDisposed)
+                    {
+                        frmThongTinAnNinh.ObjectAN = ketQua;
+                        frmThongTinAnNinh.CountDemNguoc = demNguoc;
+                        frmThongTinAnNinh.BringToFront();
+                        return;
+                    }
+                    HienPopupCanhBao(() =>
+                    {
+                        // trong lúc chờ có thể đã có popup khác cùng loại được mở
+                        if (frmThongTinAnNinh != null && !frmThongTinAnNinh.IsDisposed)
+                        {
+                            frmThongTinAnNinh.ObjectAN = ketQua;
+                            frmThongTinAnNinh.CountDemNguoc = demNguoc;
+                            return null;
+                        }
+                        frmThongTinAnNinh = new ThongTinAnNinh { ObjectAN = ketQua, CountDemNguoc = demNguoc };
+                        return frmThongTinAnNinh;
+                    });
+                });
+            }
+            catch (ObjectDisposedException) { }
+            catch (InvalidOperationException) { }
+        }
+
+        /// <summary>Popup biển số: cùng cách với popup an ninh.</summary>
+        private void HienPopupBienSo(KetQuaObjectAI ketQua, int demNguoc)
+        {
+            if (IsDisposed || !IsHandleCreated) return;
+            try
+            {
+                BeginInvoke((MethodInvoker)delegate
+                {
+                    if (frmThongTinBienSo != null && !frmThongTinBienSo.IsDisposed)
+                    {
+                        frmThongTinBienSo.ObjectBS = ketQua;
+                        frmThongTinBienSo.CountDemNguoc = demNguoc;
+                        frmThongTinBienSo.BringToFront();
+                        return;
+                    }
+                    HienPopupCanhBao(() =>
+                    {
+                        if (frmThongTinBienSo != null && !frmThongTinBienSo.IsDisposed)
+                        {
+                            frmThongTinBienSo.ObjectBS = ketQua;
+                            frmThongTinBienSo.CountDemNguoc = demNguoc;
+                            return null;
+                        }
+                        frmThongTinBienSo = new ThongTinBienSo { ObjectBS = ketQua, CountDemNguoc = demNguoc };
+                        return frmThongTinBienSo;
+                    });
+                });
+            }
+            catch (ObjectDisposedException) { }
+            catch (InvalidOperationException) { }
         }
         #endregion
 
@@ -489,7 +560,7 @@ namespace STM_AnNinh.Forms.Main
                             {
                                 Bitmap anhThe = panelBienSo.NapAnhThuNho(kqBienSo);
 
-                                this.Invoke((MethodInvoker)delegate
+                                bool daGan = ChayTrenGiaoDien("BienSo#CanhBao", delegate
                                 {
                                     if (AppState.configs.thoiGianHienCanhBaoPopup > 0 && AppState.configs.phatAmThanh) /*Phát âm thanh cảnh báo*/
                                     {
@@ -500,50 +571,22 @@ namespace STM_AnNinh.Forms.Main
                                         Task.Run(() => AppState.configs.PlaySoundFile(Application.StartupPath + "\\sound\\redalert.wav"));
                                     }
 
-                                    if (AppState.configs.thoiGianHienCanhBaoPopup > 0 && AppState.configs.hienThiPopup) /*Hiển thị popup cảnh báo*/
-                                    {
-                                        // Popup phải tạo/hiển thị trên luồng giao diện (tránh lỗi cross-thread).
-                                        // Dùng BeginInvoke để ShowDialog (modal) không chặn luồng xử lý biển số.
-                                        this.BeginInvoke((MethodInvoker)delegate
-                                        {
-                                            try
-                                            {
-                                                if (frmThongTinBienSo == null || frmThongTinBienSo.IsDisposed)
-                                                {
-                                                    // Nếu form chưa được tạo hoặc đã bị dispose, tạo form mới
-                                                    frmThongTinBienSo = new ThongTinBienSo
-                                                    {
-                                                        ObjectBS = kqBienSo,
-                                                        CountDemNguoc = AppState.configs.thoiGianHienCanhBaoPopup
-                                                    };
-                                                    frmThongTinBienSo.ShowDialog(this);
-                                                }
-                                                else
-                                                {
-                                                    // Nếu form đã tồn tại, chỉ cập nhật thông tin
-                                                    frmThongTinBienSo.ObjectBS = kqBienSo;
-                                                    frmThongTinBienSo.CountDemNguoc = AppState.configs.thoiGianHienCanhBaoPopup;
-                                                    frmThongTinBienSo.BringToFront(); // Đưa form ra trước nếu đang bị che
-                                                }
-                                            }
-                                            catch (Exception exPopup)
-                                            {
-                                                Configuration.logger.Error("Popup biển số error: " + exPopup.ToString());
-                                            }
-                                        });
-                                    }
-
                                     panelBienSo ucBienSoXeCanhBao = new panelBienSo();
                                     ucBienSoXeCanhBao.GanDuLieu(kqBienSo, anhThe);
 
                                     ThemTheLenDau(flpDSTrungKhop, ucBienSoXeCanhBao, AppState.configs.soKMCanhBaoHienThi);
                                 });
+                                if (!daGan && anhThe != null) anhThe.Dispose();
+
+                                if (AppState.configs.thoiGianHienCanhBaoPopup > 0 && AppState.configs.hienThiPopup) /*Hiển thị popup cảnh báo*/
+                                    HienPopupBienSo(kqBienSo, AppState.configs.thoiGianHienCanhBaoPopup);
+
                                 GuiMQTTEventBS(kqBienSo);
                             }
                             else if (kqBienSo.IsDungDinhDangBS)
                             {
                                 Bitmap anhThe = panelBienSo.NapAnhThuNho(kqBienSo);
-                                this.Invoke((MethodInvoker)delegate
+                                bool daGan = ChayTrenGiaoDien("BienSo#LienTuc", delegate
                                 {
                                     //hiển thị panel danh sách khuôn mặt
                                     panelBienSo ucBienSoLienTuc = new panelBienSo();
@@ -551,6 +594,7 @@ namespace STM_AnNinh.Forms.Main
 
                                     ThemTheLenDau(flpDSBienSo, ucBienSoLienTuc, AppState.configs.soKMXuLyHienThi);
                                 });
+                                if (!daGan && anhThe != null) anhThe.Dispose();
                                 GuiMQTTEventBS(kqBienSo);
                             }
 

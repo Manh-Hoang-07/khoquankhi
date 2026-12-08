@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
 using System.Drawing;
+using System.Linq;
 using System.Text;
 using System.Windows.Forms;
 using AForge.Video.DirectShow;
@@ -25,12 +26,16 @@ namespace STM_AnNinh.Forms.Setup
         // các dòng camera được sinh động theo số camera trong DB
         private class CameraRow
         {
+            /// <summary>Camera của dòng (theo đối tượng): dùng để giữ lựa chọn chưa lưu khi dựng lại danh sách.</summary>
+            public Camera Cam;
             public Panel Panel;
             public CheckBox Check;
             public TextBox Info;
             public Button ThietLap;
             public Button Play;
             public Button Xoa;
+            /// <summary>Ô hiển thị trên lưới video: mục 0 = tự động, mục k = ô k-1.</summary>
+            public ComboBox O;
         }
         private readonly List<CameraRow> cameraRows = new List<CameraRow>();
         private Panel pnlCameraRows;
@@ -66,6 +71,98 @@ namespace STM_AnNinh.Forms.Setup
                 this.Enabled = dangMo;
             }
         }
+
+        #region máy xử lý
+        static readonly string NL = Environment.NewLine;
+
+        /// <summary>Máy xử lý mới đã chọn và lưu (khác máy đang chạy): bên mở form hỏi khởi động lại.</summary>
+        public int? MayXuLyMoi { get; private set; }
+
+        private bool dangNapMay;
+
+        private class MayItem
+        {
+            public MachineRecord May;
+            public override string ToString()
+            {
+                string s = May.DisplayText + "  (" + May.CameraCount + " camera)";
+                if (May.Id == AppState.configs.idMayTinh) s += "  — đang chạy";
+                else if (May.IsOnline && !string.IsNullOrEmpty(May.HostName)) s += "  — đang chạy trên " + May.HostName;
+                return s;
+            }
+        }
+
+        private MachineRecord MayDangChon
+        {
+            get { var it = cboMayXuLy.SelectedItem as MayItem; return it != null ? it.May : null; }
+        }
+
+        // đọc danh mục máy chạy nền, không chặn lúc mở form
+        private async void NapDanhSachMay()
+        {
+            int idHienTai = AppState.configs.idMayTinh;
+            dangNapMay = true;
+            cboMayXuLy.Items.Clear();
+            cboMayXuLy.Items.Add(new MayItem { May = new MachineRecord { Id = idHienTai, Name = "đang đọc danh sách máy..." } });
+            cboMayXuLy.SelectedIndex = 0;
+            cboMayXuLy.Enabled = false;
+            dangNapMay = false;
+
+            List<MachineRecord> ds = null;
+            try
+            {
+                ds = await System.Threading.Tasks.Task.Run(() => AppState.configs.Repo.Machines.GetAll());
+            }
+            catch (Exception ex)
+            {
+                Configuration.logger.Error("Đọc danh mục máy xử lý lỗi: " + ex.Message);
+            }
+            if (IsDisposed) return;
+
+            dangNapMay = true;
+            cboMayXuLy.BeginUpdate();
+            cboMayXuLy.Items.Clear();
+            if (ds != null)
+                foreach (MachineRecord m in ds)
+                    if (m.IsActive || m.Id == idHienTai)
+                        cboMayXuLy.Items.Add(new MayItem { May = m });
+            if (ds == null || !ds.Exists(m => m.Id == idHienTai))
+                cboMayXuLy.Items.Insert(0, new MayItem { May = new MachineRecord { Id = idHienTai, Name = ds == null ? "(không đọc được danh mục máy)" : "" } });
+            cboMayXuLy.EndUpdate();
+            ChonMay(idHienTai);
+            dangNapMay = false;
+            cboMayXuLy.Enabled = ds != null && AppState.configs.currentUser.Has("camera.manage");
+            CapNhatGoiYMay();
+        }
+
+        private void ChonMay(int id)
+        {
+            for (int i = 0; i < cboMayXuLy.Items.Count; i++)
+                if (((MayItem)cboMayXuLy.Items[i]).May.Id == id)
+                    cboMayXuLy.SelectedIndex = i;
+        }
+
+        private void cboMayXuLy_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            if (!dangNapMay)
+                CapNhatGoiYMay();
+        }
+
+        private void CapNhatGoiYMay()
+        {
+            MachineRecord may = MayDangChon;
+            if (may != null && may.Id != AppState.configs.idMayTinh)
+            {
+                lblMayXuLyGoiY.Text = "Bấm \"Lưu\" để đổi sang máy " + may.Id + ": phần mềm khởi động lại và chạy " + may.CameraCount + " camera của máy đó.";
+                lblMayXuLyGoiY.ForeColor = Color.DarkOrange;
+            }
+            else
+            {
+                lblMayXuLyGoiY.Text = "Máy xử lý của máy tính này. Đổi máy thì phần mềm khởi động lại và chạy camera của máy được chọn.";
+                lblMayXuLyGoiY.ForeColor = SystemColors.GrayText;
+            }
+        }
+        #endregion
 
         #region constructor
         public frmSystemConfiguration()
@@ -112,8 +209,13 @@ namespace STM_AnNinh.Forms.Setup
         private void HienThiDanhSachCamera()
         {
             pnlCameraRows.SuspendLayout();
+
+            // giữ lựa chọn chưa lưu (bật/tắt, ô hiển thị) của các dòng cũ: thêm/xóa camera dựng lại toàn bộ danh sách
+            var daChon = new List<KeyValuePair<Camera, int[]>>();
             foreach (CameraRow r in cameraRows)
             {
+                if (r.Cam != null)
+                    daChon.Add(new KeyValuePair<Camera, int[]>(r.Cam, new[] { r.Check.Checked ? 1 : 0, r.O.SelectedIndex }));
                 pnlCameraRows.Controls.Remove(r.Panel);
                 r.Panel.Dispose();
             }
@@ -123,7 +225,20 @@ namespace STM_AnNinh.Forms.Setup
             btnAddCamera.Visible = AppState.configs.cameras.Count < MainForm.maxCamera;
 
             for (int i = 0; i < AppState.configs.cameras.Count; i++)
-                cameraRows.Add(TaoDongCamera(i));
+            {
+                CameraRow row = TaoDongCamera(i);
+                // so theo đối tượng (không theo số thứ tự: xóa camera làm các dòng sau dồn lên)
+                foreach (KeyValuePair<Camera, int[]> kv in daChon)
+                {
+                    if (!ReferenceEquals(kv.Key, row.Cam))
+                        continue;
+                    row.Check.Checked = kv.Value[0] == 1;
+                    if (kv.Value[1] >= 0 && kv.Value[1] < row.O.Items.Count)
+                        row.O.SelectedIndex = kv.Value[1];
+                    break;
+                }
+                cameraRows.Add(row);
+            }
 
             pnlCameraRows.ResumeLayout();
         }
@@ -132,6 +247,7 @@ namespace STM_AnNinh.Forms.Setup
         {
             Camera camera = AppState.configs.cameras[index];
             CameraRow row = new CameraRow();
+            row.Cam = camera;
 
             row.Panel = new Panel();
             row.Panel.Size = new Size(rowWidth, panel1.Height);
@@ -151,9 +267,10 @@ namespace STM_AnNinh.Forms.Setup
             row.Play = (Button)SaoChep(btnCamera1_Setting);
             row.Play.Click += delegate { CaiDatAnhCamera(cameraRows.IndexOf(row)); };
 
-            // nút xóa ở cuối dòng: thu hẹp ô thông tin và dời 2 nút sang trái để lấy chỗ
+            // nút xóa ở cuối dòng và ô chọn vị trí hiển thị: thu hẹp ô thông tin và dời 2 nút sang trái để lấy chỗ
             const int choNutXoa = 32;
-            row.Info.Width -= choNutXoa;
+            const int choO = 100;
+            row.Info.Width -= choNutXoa + choO;
             row.ThietLap.Left -= choNutXoa;
             row.Play.Left -= choNutXoa;
             row.Xoa = new Button();
@@ -168,7 +285,23 @@ namespace STM_AnNinh.Forms.Setup
             row.Xoa.Click += delegate { XoaCamera(cameraRows.IndexOf(row)); };
             new ToolTip().SetToolTip(row.Xoa, "Xóa camera này");
 
+            row.O = new ComboBox();
+            row.O.DropDownStyle = ComboBoxStyle.DropDownList;
+            row.O.Font = row.Info.Font;
+            row.O.Location = new Point(row.Info.Right + 4, row.Info.Top);
+            row.O.Width = choO - 8;
+            row.O.Anchor = row.Play.Anchor;
+            row.O.Items.Add("Ô: tự động");
+            int soO = MainForm.maxCamera;
+            for (int o = 0; o < soO; o++)
+                row.O.Items.Add("Ô " + (o + 1));
+            int oDaDat;
+            row.O.SelectedIndex = camera.ID > 0 && AppState.configs.oHienThiCamera.TryGetValue(camera.ID, out oDaDat) && oDaDat < soO ? oDaDat + 1 : 0;
+            row.O.Enabled = AppState.configs.currentUser.Has("camera.manage");
+            new ToolTip().SetToolTip(row.O, "Vị trí trên lưới video (đánh số theo cột). \"Tự động\": xếp vào ô trống đầu tiên.");
+
             row.Panel.Controls.Add(row.Info);
+            row.Panel.Controls.Add(row.O);
             row.Panel.Controls.Add(row.Xoa);
             row.Panel.Controls.Add(row.ThietLap);
             row.Panel.Controls.Add(row.Check);
@@ -232,8 +365,6 @@ namespace STM_AnNinh.Forms.Setup
             AppState.configs.SaveCameraConfigFile();
 
             HienThiDanhSachCamera();
-            MessageBox.Show("Đã thêm Camera " + n.ToString("00") + ". Bấm \"Thiết lập\" để cấu hình nguồn video. Cần khởi động lại phần mềm để áp dụng.",
-                "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
         }
 
         private void XoaCamera(int index)
@@ -434,7 +565,7 @@ namespace STM_AnNinh.Forms.Setup
                 // enable/disable [Save] button
                 btnSaveLane.Enabled = AppState.configs.currentUser.Has("camera.manage");
                 btnAddCamera.Enabled = AppState.configs.currentUser.Has("camera.manage");
-                StaticPool.SetValue(numIDMayTinh, AppState.configs.idMayTinh);
+                NapDanhSachMay();
 
                 HienThiDanhSachCamera();
 
@@ -512,6 +643,28 @@ namespace STM_AnNinh.Forms.Setup
         #region save camera setting
         private void btnSaveLane_Click(object sender, EventArgs e)
         {
+            // hai camera không được chọn cùng một ô
+            var oTrung = cameraRows.Where(r => r.O.SelectedIndex > 0).GroupBy(r => r.O.SelectedIndex).FirstOrDefault(g => g.Count() > 1);
+            if (oTrung != null)
+            {
+                MessageBox.Show(this, string.Join(", ", oTrung.Select(r => r.Check.Text)) + " đang cùng chọn " + oTrung.First().O.Text + ".",
+                    "Ô hiển thị", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+
+            MachineRecord mayChon = MayDangChon;
+            bool doiMay = mayChon != null && mayChon.Id != AppState.configs.idMayTinh;
+            if (doiMay && MessageBox.Show(this,
+                    "Đổi máy xử lý của máy tính này sang " + mayChon.DisplayText + " (" + mayChon.CameraCount + " camera)?" + NL + NL +
+                    "Cấu hình camera hiện tại được lưu cho máy " + AppState.configs.idMayTinh + " như cũ; " +
+                    "sau khi khởi động lại, máy tính này chạy camera của máy " + mayChon.Id + "." + NL +
+                    "Muốn chuyển camera giữa các máy, dùng mục \"Máy xử lý & gán camera\".",
+                    "Đổi máy xử lý", MessageBoxButtons.YesNo, MessageBoxIcon.Question) != DialogResult.Yes)
+            {
+                ChonMay(AppState.configs.idMayTinh);
+                return;
+            }
+
             // phải ngắt trước khi đổi Enable: StopCamera dựa vào Enable để biết camera nào đang chạy
             DungCameraTruocKhiSua();
 
@@ -529,13 +682,34 @@ namespace STM_AnNinh.Forms.Setup
             for (int i = 0; i < cameraRows.Count; i++)
                 AppState.configs.cameras[i].Enable = cameraRows[i].Check.Checked;
 
-            AppState.configs.idMayTinh = (int)numIDMayTinh.Value;
-
-            // save
+            // save (camera lưu cho máy đang chạy; đổi máy chỉ ghi connection.json, áp dụng sau khi khởi động lại)
             AppState.configs.SaveCameraConfigFile();
             AppState.configs.SaveAppSettingFile();
 
+            // ô hiển thị: ghi sau khi lưu camera (camera mới đã có ID)
+            var oHienThi = new Dictionary<int, int?>();
+            for (int i = 0; i < cameraRows.Count && i < AppState.configs.cameras.Count; i++)
+                if (AppState.configs.cameras[i].ID > 0)
+                    oHienThi[AppState.configs.cameras[i].ID] = cameraRows[i].O.SelectedIndex > 0 ? cameraRows[i].O.SelectedIndex - 1 : (int?)null;
+            if (!AppState.configs.LuuOHienThiCamera(oHienThi))
+                MessageBox.Show(this, "Không lưu được ô hiển thị của camera.", "Ô hiển thị", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+
             AppState.configs.UpdateCapNhapThongTin();
+
+            if (doiMay)
+            {
+                try
+                {
+                    AppState.configs.DoiMayXuLy(mayChon.Id);
+                    MayXuLyMoi = mayChon.Id;
+                    this.Close();
+                }
+                catch (Exception ex)
+                {
+                    Configuration.logger.Error("Đổi máy xử lý lỗi: " + ex);
+                    MessageBox.Show(this, "Không ghi được máy xử lý mới: " + ex.Message, "Đổi máy xử lý", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                }
+            }
         }
         #endregion
 

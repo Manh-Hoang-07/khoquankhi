@@ -100,6 +100,7 @@ namespace STM_AnNinh.Cameras
         private int apiIndex = 0;
         public int APIIndex
         {
+            get { return apiIndex; }
             set { apiIndex = value; }
         }
 
@@ -223,19 +224,9 @@ namespace STM_AnNinh.Cameras
                             ((Control)currentCamera.videoSourcePlayer).Dock = DockStyle.Fill;
                             ((Control)currentCamera.videoSourcePlayer).DoubleClick += new EventHandler(videoSourcePlayer_DoubleClick);
 
-                            if (currentCamera.DisplayStream == 2 && currentCamera.videoSourcePlayer2 != null)
-                            {
-                                ((Control)currentCamera.videoSourcePlayer2).Name = "videoSourcePlayer2";
-                                ((Control)currentCamera.videoSourcePlayer2).Dock = DockStyle.Fill;
-                                ((Control)currentCamera.videoSourcePlayer2).DoubleClick += new EventHandler(videoSourcePlayer_DoubleClick);
-                                panelCamera.Controls.Add((Control)currentCamera.videoSourcePlayer2);
-                            }
-                            else
-                            {
-                                panelCamera.Controls.Add((Control)currentCamera.videoSourcePlayer);
-                                // ô nhỏ: thu nhỏ khung hình trên luồng giải mã, tránh GDI+ co ảnh 2K/4K trên luồng giao diện
-                                VeNhanhOCamera.Gan(currentCamera.videoSourcePlayer, panelCamera);
-                            }
+                            panelCamera.Controls.Add((Control)currentCamera.videoSourcePlayer);
+                            // ô nhỏ: thu nhỏ khung hình trên luồng giải mã, tránh GDI+ co ảnh 2K/4K trên luồng giao diện
+                            VeNhanhOCamera.Gan(currentCamera.videoSourcePlayer, panelCamera);
                         }
                     }
 
@@ -357,11 +348,6 @@ namespace STM_AnNinh.Cameras
                         ((Control)currentCamera.videoSourcePlayer).DoubleClick -= new EventHandler(videoSourcePlayer_DoubleClick);
                         this.panelCamera.Controls.Remove((Control)currentCamera.videoSourcePlayer);
                     }
-                    if (currentCamera.videoSourcePlayer2 != null)
-                    {
-                        ((Control)currentCamera.videoSourcePlayer2).DoubleClick -= new EventHandler(videoSourcePlayer_DoubleClick);
-                        this.panelCamera.Controls.Remove((Control)currentCamera.videoSourcePlayer2);
-                    }
                     KhoiDongCamera.ChuanBiNgat(currentCamera);
                     currentCamera.SignalToStop();
                     currentCamera.Stop();
@@ -481,11 +467,6 @@ namespace STM_AnNinh.Cameras
                 bool haiLuong = camera.EnableDualStream;
                 try
                 {
-                    // frmViewCamera mặc định đọc luồng 2 khi bật "2 luồng"; luồng 2 không được tạo
-                    // (vd. PanasonicPro chọn Luồng 0) thì cửa sổ trắng, nên cho đọc luồng 1
-                    if (camera.videoSourcePlayer2 == null)
-                        camera.EnableDualStream = false;
-
                     frmViewCamera frm = new frmViewCamera();
                     frm.CurrentCamera = camera;
                     frm.ShowDialog(this);
@@ -615,8 +596,8 @@ namespace STM_AnNinh.Cameras
             {
                 // chụp + nén ảnh chạy nền: chạy trên luồng giao diện thì chặn việc vẽ mọi ô camera (giật hình ở danh sách).
                 // Chế độ chụp theo chuyển động (laneAnalyze) cũng gọi ChupAnhAsync qua Task.Run như vậy.
-                // Timer không chờ lượt trước xong (trước đây cũng vậy, vì timer không đợi hàm async void)
-                Task.Run(() => ChupAnhAsync());
+                // Timer không chờ lượt trước xong; giới hạn số lượt đang chạy (ChayLuotChup) để AI chậm không làm dồn hàng nghìn task
+                ChayLuotChup();
 
                 // cập nhật số task đang xử lý
                 if (DateTime.UtcNow.Subtract(lastTimeUpdateAITask).TotalMilliseconds > 1000)
@@ -679,7 +660,7 @@ namespace STM_AnNinh.Cameras
                                 if (lastMotionState1)
                                 {
                                     {
-                                        Task.Run(() => ChupAnhAsync());
+                                        ChayLuotChup();
                                     }
 
                                     if (lblMotionLevel1.ForeColor != Color.Red)
@@ -737,6 +718,29 @@ namespace STM_AnNinh.Cameras
         private DateTime lastTimeCanhBaoKhauTrangKinhRam = DateTime.UtcNow.AddDays(-1);
         private DateTime lastTimeXuLyNga = DateTime.UtcNow;
         private DateTime lastTimeXuLyRoiDi = DateTime.UtcNow;
+
+        /// <summary>Số lượt chụp + nhận dạng tối đa đang chạy cùng lúc của một camera (giống SoTaskAIToiDa bản tham khảo).</summary>
+        private const int SoLuotChupToiDa = 4;
+        private int soLuotChupDangChay;
+        private long soLuotChupBoQua;
+
+        /// <summary>Chạy một lượt chụp trên luồng nền; đã đủ SoLuotChupToiDa lượt chưa xong (AI phản hồi chậm) thì bỏ lượt này.</summary>
+        private void ChayLuotChup()
+        {
+            if (Interlocked.Increment(ref soLuotChupDangChay) > SoLuotChupToiDa)
+            {
+                Interlocked.Decrement(ref soLuotChupDangChay);
+                long n = Interlocked.Increment(ref soLuotChupBoQua);
+                if (n == 1 || n % 200 == 0)
+                    LogInfo_Debug("CAM: " + currentCamera.ID + " bỏ " + n + " lượt chụp vì " + SoLuotChupToiDa + " lượt trước chưa xử lý xong");
+                return;
+            }
+            Task.Run(async () =>
+            {
+                try { await ChupAnhAsync(); }
+                finally { Interlocked.Decrement(ref soLuotChupDangChay); }
+            });
+        }
 
         private async Task ChupAnhAsync()
         {
@@ -1103,23 +1107,11 @@ namespace STM_AnNinh.Cameras
                     panelCamera.Controls.Clear();
                     if (currentCamera.EnableDualStream)
                     {
-                        if (currentCamera.DisplayStream == 2)
+                        if (currentCamera.videoSourcePlayer != null)
                         {
-                            if (currentCamera.videoSourcePlayer2 != null)
-                            {
-                                ((Control)currentCamera.videoSourcePlayer2).DoubleClick += new EventHandler(videoSourcePlayer_DoubleClick);
-                                ((Control)currentCamera.videoSourcePlayer2).Dock = DockStyle.Fill;
-                                this.panelCamera.Controls.Add((Control)currentCamera.videoSourcePlayer2);
-                            }
-                        }
-                        else
-                        {
-                            if (currentCamera.videoSourcePlayer != null)
-                            {
-                                ((Control)currentCamera.videoSourcePlayer).DoubleClick += new EventHandler(videoSourcePlayer_DoubleClick);
-                                ((Control)currentCamera.videoSourcePlayer).Dock = DockStyle.Fill;
-                                this.panelCamera.Controls.Add((Control)currentCamera.videoSourcePlayer);
-                            }
+                            ((Control)currentCamera.videoSourcePlayer).DoubleClick += new EventHandler(videoSourcePlayer_DoubleClick);
+                            ((Control)currentCamera.videoSourcePlayer).Dock = DockStyle.Fill;
+                            this.panelCamera.Controls.Add((Control)currentCamera.videoSourcePlayer);
                         }
                     }
                     else

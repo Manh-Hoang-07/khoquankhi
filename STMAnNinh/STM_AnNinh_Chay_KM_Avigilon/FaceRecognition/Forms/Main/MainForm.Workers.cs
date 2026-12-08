@@ -54,6 +54,78 @@ namespace STM_AnNinh.Forms.Main
         int count_HienThongTin = 0;
         int count_HienDanhSachKhuonMat = 0;
 
+        private bool dangTamHoanXuLy;
+        private int dangNapLaiCauHinh;
+
+        private async void TamHoanXuLyRoiChayLai()
+        {
+            dangTamHoanXuLy = true;
+            try
+            {
+                StopCamera();
+                await Task.Delay(5000);
+                if (!StaticPool.prepareToRestartOrShutdown && !IsDisposed)
+                    StartCamera();
+            }
+            catch (Exception ex)
+            {
+                Configuration.logger.Error("Tạm hoãn xử lý: " + ex);
+            }
+            finally
+            {
+                dangTamHoanXuLy = false;
+            }
+        }
+
+        /// <summary>
+        /// Máy khác vừa đổi cấu hình (tbl_options.updated_at / camera_updated_at): đọc lại từ CSDL trên luồng nền,
+        /// chỉ phần gán control chạy trên luồng giao diện. Trước đây toàn bộ (nhân viên, xe, camera...) đọc ngay trong timer giao diện.
+        /// </summary>
+        private async void NapLaiCauHinhNen()
+        {
+            try
+            {
+                string chuKyTruoc = ChuKyCamera();
+                await Task.Run(() =>
+                {
+                    AppState.configs.LayThongTinKhaiBao();
+                    AppState.configs.LoadAppSettingFile();
+                    AppState.configs.LoadCameraConfigFile();
+
+                    AppState.configs.ptdt_a = (double)(AppState.configs.nguongScoreCaoNhat * 100 - AppState.configs.nguongScoreThapNhat * 100) / (100 - 50);
+                    AppState.configs.ptdt_b = (double)(AppState.configs.nguongScoreThapNhat * 100 - AppState.configs.ptdt_a * 50);
+                    AppState.configs.diemDoiChieuGH = (AppState.configs.nguongChonTrackbarDoiChieu * AppState.configs.ptdt_a + AppState.configs.ptdt_b) * 0.01;
+                    if (AppState.configs.nguongChonTrackbarDoiChieu2 > 0)
+                        AppState.configs.diemDoiChieuGH2 = (AppState.configs.nguongChonTrackbarDoiChieu2 * AppState.configs.ptdt_a + AppState.configs.ptdt_b) * 0.01;
+
+                    AppState.configs.DeleteSnapshotTempFiles();
+                });
+
+                if (IsDisposed || StaticPool.prepareToRestartOrShutdown)
+                    return;
+                // sau await đã trở về luồng giao diện
+                chkGomNhomGiong.Checked = AppState.configs.isGomNhomDoiChieuGiong;
+                chkGomNhomKhac.Checked = AppState.configs.isGomNhomDoiChieuKhac;
+                DatLaiLayoutGiaoDien();
+
+                // camera của máy này đổi (chuyển máy, bật/tắt, đổi nguồn, đổi ô) hoặc lưới đổi: chạy lại camera
+                if (!dangTamHoanXuLy && !dangMoThietLapCamera && (ChuKyCamera() != chuKyTruoc || LuoiCameraDaDoi()))
+                {
+                    Configuration.logger.Information("Danh sách camera / lưới video của máy đã đổi trên CSDL: chạy lại camera");
+                    StopCamera();
+                    StartCamera();
+                }
+            }
+            catch (Exception ex)
+            {
+                Configuration.logger.Error("Nạp lại cấu hình: " + ex);
+            }
+            finally
+            {
+                Interlocked.Exchange(ref dangNapLaiCauHinh, 0);
+            }
+        }
+
         private async void timerStatus_Tick(object sender, EventArgs e)
         {
             try
@@ -180,51 +252,19 @@ namespace STM_AnNinh.Forms.Main
                     }
                     #endregion
 
-                    if (AppState.configs.thoigianTamHoanXuLy > DateTime.Now)
+                    if (AppState.configs.thoigianTamHoanXuLy > DateTime.Now && !dangTamHoanXuLy)
                     {
-                        // stop all lane
-                        StopCamera();
+                        // stop all lane, 5 giây sau chạy lại. Trước đây Thread.Sleep(5000) ngay trên luồng giao diện (đứng màn hình 5 giây)
                         AppState.configs.thoigianTamHoanXuLy = DateTime.Now.AddMinutes(-1);
-                        Thread.Sleep(5000);
-                        StartCamera();
+                        TamHoanXuLyRoiChayLai();
                     }
 
                     #region isResetThongTin || isResetThongTinCamera
-                    if (isResetThongTin || isResetThongTinCamera)
+                    if ((isResetThongTin || isResetThongTinCamera) && Interlocked.CompareExchange(ref dangNapLaiCauHinh, 1, 0) == 0)
                     {
-                        #region stop cac timer
-                        // stop update status
-                        timerStatus.Stop();
-
-                        #endregion
-
-                        #region load lai thong tin va chay lại phan mem tu dau
-                        // start timer for update status
-                        timerStatus.Start();
-                        // start timer for synchronize datetime
-                        ServerTime.Start();
-                        AppState.configs.LayThongTinKhaiBao();
-                        AppState.configs.LoadAppSettingFile();
-                        AppState.configs.LoadCameraConfigFile();
-
-                        AppState.configs.ptdt_a = (double)(AppState.configs.nguongScoreCaoNhat * 100 - AppState.configs.nguongScoreThapNhat * 100) / (100 - 50);
-                        AppState.configs.ptdt_b = (double)(AppState.configs.nguongScoreThapNhat * 100 - AppState.configs.ptdt_a * 50);
-
-                        AppState.configs.diemDoiChieuGH = (AppState.configs.nguongChonTrackbarDoiChieu * AppState.configs.ptdt_a + AppState.configs.ptdt_b) * 0.01;
-
-                        if (AppState.configs.nguongChonTrackbarDoiChieu2 > 0)
-                        {
-                            AppState.configs.diemDoiChieuGH2 = (AppState.configs.nguongChonTrackbarDoiChieu2 * AppState.configs.ptdt_a + AppState.configs.ptdt_b) * 0.01;
-                        }
-
-                        chkGomNhomGiong.Checked = AppState.configs.isGomNhomDoiChieuGiong;
-                        chkGomNhomKhac.Checked = AppState.configs.isGomNhomDoiChieuKhac;
-
-                        Task.Run(() => AppState.configs.DeleteSnapshotTempFiles());
-                        DatLaiLayoutGiaoDien();
-                        #endregion
                         isResetThongTin = false;
                         isResetThongTinCamera = false;
+                        NapLaiCauHinhNen();
                     }
                     #endregion
 
@@ -498,13 +538,12 @@ namespace STM_AnNinh.Forms.Main
                     CheckConnectionToMainDatabase();
 
                     //xóa file không có dữ liệu nhận dạng
-                    for (int i = 0; i < 10; i++)
+                    STM_AnNinh.Cameras.ucCamera[] dangChay = ucCameras;
+                    for (int i = 0; i < dangChay.Length; i++)
                     {
-                        if (AppState.configs.cameras[i].Enable)
-                        {
-                            if (ucCameras[i].listFileChoXoas.Count > 10)
-                                ucCameras[i].DonFileChoXoa(10);
-                        }
+                        STM_AnNinh.Cameras.ucCamera uc = dangChay[i];
+                        if (uc != null && uc.listFileChoXoas.Count > 10)
+                            uc.DonFileChoXoa(10);
                     }
                 }
             }

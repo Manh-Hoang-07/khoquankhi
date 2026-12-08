@@ -32,18 +32,20 @@ namespace STM_AnNinh.Core
     public partial class Configuration
     {
         #region Camera config
-        // Cấu hình camera / thiết bị IO lưu trong PostgreSQL (tbl_cameras, tbl_io_devices) theo từng máy (idMayTinh).
-        // idMayTinh lưu cục bộ trong configFile/machine.config (phải biết trước khi đọc cấu hình camera từ DB)
+        // Cấu hình camera / thiết bị IO lưu trong PostgreSQL (tbl_cameras, tbl_io_devices) theo từng máy xử lý (idMayTinh).
+        // idMayTinh = máy xử lý chọn trong form Cấu hình CSDL (connection.json), bảng do migration tạo.
         public void LoadCameraConfigFile()
         {
             try
             {
-                idMayTinh = CameraRepository.LoadMachineId(configDirectory);
+                if (DatabaseBootstrap.Current != null && DatabaseBootstrap.Current.MachineId.HasValue)
+                    idMayTinh = DatabaseBootstrap.Current.MachineId.Value;
 
-                CameraRepository.EnsureTables(db);
-
-                if (!CameraRepository.LoadCameras(db, idMayTinh, cameras))
+                var oHienThi = new Dictionary<int, int>();
+                if (!CameraRepository.LoadCameras(db, idMayTinh, cameras, oHienThi))
                     logger.Error("Không đọc được cấu hình camera từ DB: " + lastDbError);
+                else
+                    oHienThiCamera = oHienThi;
                 if (!CameraRepository.LoadIODevices(db, idMayTinh, ioDevices))
                     logger.Error("Không đọc được cấu hình thiết bị IO từ DB: " + lastDbError);
 
@@ -85,7 +87,6 @@ namespace STM_AnNinh.Core
                 for (int i = 0; i < cameras.Count; i++)
                     ds.Add(i == index ? cauHinhMoi : cameras[i]);
 
-                CameraRepository.SaveMachineId(configDirectory, idMayTinh);
                 if (CameraRepository.SaveAll(db, idMayTinh, ds, ioDevices))
                     return true;
 
@@ -104,8 +105,6 @@ namespace STM_AnNinh.Core
         {
             try
             {
-                CameraRepository.SaveMachineId(configDirectory, idMayTinh);
-
                 if (!CameraRepository.SaveAll(db, idMayTinh, cameras, ioDevices))
                 {
                     logger.Error("Không lưu được cấu hình camera vào DB: " + lastDbError);
@@ -117,6 +116,39 @@ namespace STM_AnNinh.Core
                 logger.Error(ex.ToString());
                 MessageBox.Show(ex.ToString());
             }
+        }
+        /// <summary>Ghi ô hiển thị của camera (ID camera → ô, null = tự xếp) cho máy đang chạy và cập nhật bộ nhớ.</summary>
+        public bool LuuOHienThiCamera(IDictionary<int, int?> slots)
+        {
+            if (!CameraRepository.SaveDisplaySlots(db, idMayTinh, slots))
+                return false;
+            var moi = new Dictionary<int, int>(oHienThiCamera);
+            foreach (KeyValuePair<int, int?> kv in slots)
+            {
+                if (kv.Value.HasValue) moi[kv.Key] = kv.Value.Value;
+                else moi.Remove(kv.Key);
+            }
+            oHienThiCamera = moi;
+            return true;
+        }
+
+        /// <summary>
+        /// Máy tính này chuyển sang chạy máy xử lý khác: chỉ ghi connection.json (camera của cả hai máy giữ nguyên trong DB).
+        /// idMayTinh đang chạy không đổi; phải khởi động lại để nạp camera của máy mới.
+        /// Chuyển camera giữa các máy làm ở danh mục máy xử lý (frmMayXuLy).
+        /// </summary>
+        public void DoiMayXuLy(int machineId)
+        {
+            ConnectionConfig cc = DatabaseBootstrap.Current;
+            if (cc == null)
+                return;
+            ConnectionConfig moi = ConnectionConfigStore.Load() ?? cc.Clone();
+            if (moi.MachineId == machineId)
+                return;
+            moi.MachineId = machineId;
+            // không đổi DatabaseBootstrap.Current: phiên đang chạy vẫn là máy cũ (nạp lại camera giữa chừng không lẫn máy)
+            ConnectionConfigStore.Save(moi);
+            logger.Information("Đổi máy xử lý của máy tính này từ " + idMayTinh + " sang " + machineId + " (áp dụng sau khi khởi động lại)");
         }
         #endregion
     }

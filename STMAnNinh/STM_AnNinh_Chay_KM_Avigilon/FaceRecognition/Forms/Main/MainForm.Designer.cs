@@ -52,6 +52,8 @@ namespace STM_AnNinh.Forms.Main
             this.icbHeThong = new FontAwesome.Sharp.IconButton();
             this.panelSubMenuHeThong = new System.Windows.Forms.Panel();
             this.icbCamSetting = new FontAwesome.Sharp.IconButton();
+            this.icbHT_MayXuLy = new FontAwesome.Sharp.IconButton();
+            this.icbHT_KetNoiCSDL = new FontAwesome.Sharp.IconButton();
             this.icbHT_TuyChon = new FontAwesome.Sharp.IconButton();
             this.icbHT_DoiMatKhau = new FontAwesome.Sharp.IconButton();
             this.icbHT_QuantriNguoiDung = new FontAwesome.Sharp.IconButton();
@@ -92,6 +94,8 @@ namespace STM_AnNinh.Forms.Main
             this.toolStripSeparator2 = new System.Windows.Forms.ToolStripSeparator();
             this.miConfiguration = new System.Windows.Forms.ToolStripMenuItem();
             this.miOption = new System.Windows.Forms.ToolStripMenuItem();
+            this.miMayXuLy = new System.Windows.Forms.ToolStripMenuItem();
+            this.miKetNoiCSDL = new System.Windows.Forms.ToolStripMenuItem();
             this.toolStripSeparator4 = new System.Windows.Forms.ToolStripSeparator();
             this.miExit = new System.Windows.Forms.ToolStripMenuItem();
             this.msData = new System.Windows.Forms.ToolStripMenuItem();
@@ -126,16 +130,6 @@ namespace STM_AnNinh.Forms.Main
             this.panel6 = new System.Windows.Forms.Panel();
             this.panel7 = new System.Windows.Forms.Panel();
             this.tableLLayoutPanelCam = new System.Windows.Forms.TableLayoutPanel();
-            this.panelCam10 = new System.Windows.Forms.Panel();
-            this.panelCam9 = new System.Windows.Forms.Panel();
-            this.panelCam8 = new System.Windows.Forms.Panel();
-            this.panelCam7 = new System.Windows.Forms.Panel();
-            this.panelCam6 = new System.Windows.Forms.Panel();
-            this.panelCam4 = new System.Windows.Forms.Panel();
-            this.panelCam1 = new System.Windows.Forms.Panel();
-            this.panelCam3 = new System.Windows.Forms.Panel();
-            this.panelCam2 = new System.Windows.Forms.Panel();
-            this.panelCam5 = new System.Windows.Forms.Panel();
             this.label1 = new System.Windows.Forms.Label();
             this._MinButton = new STM_AnNinh.Controls.ButtonZ();
             this._MaxButton = new STM_AnNinh.Controls.MinMaxButton();
@@ -302,12 +296,64 @@ namespace STM_AnNinh.Forms.Main
             // panelSubMenuHeThong
             // 
             this.panelSubMenuHeThong.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(51)))), ((int)(((byte)(51)))), ((int)(((byte)(51)))));
+            this.panelSubMenuHeThong.Controls.Add(this.icbHT_KetNoiCSDL);
+            this.panelSubMenuHeThong.Controls.Add(this.icbHT_MayXuLy);
             this.panelSubMenuHeThong.Controls.Add(this.icbCamSetting);
             this.panelSubMenuHeThong.Controls.Add(this.icbHT_TuyChon);
             this.panelSubMenuHeThong.Controls.Add(this.icbHT_DoiMatKhau);
             this.panelSubMenuHeThong.Controls.Add(this.icbHT_QuantriNguoiDung);
             resources.ApplyResources(this.panelSubMenuHeThong, "panelSubMenuHeThong");
             this.panelSubMenuHeThong.Name = "panelSubMenuHeThong";
+            // 
+            // icbHT_KetNoiCSDL
+            // 
+            this.icbHT_KetNoiCSDL.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(51)))), ((int)(((byte)(51)))), ((int)(((byte)(51)))));
+            this.icbHT_KetNoiCSDL.Dock = System.Windows.Forms.DockStyle.Top;
+            this.icbHT_KetNoiCSDL.FlatAppearance.BorderSize = 0;
+            this.icbHT_KetNoiCSDL.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.icbHT_KetNoiCSDL.Font = new System.Drawing.Font("Arial", 10F, System.Drawing.FontStyle.Bold);
+            this.icbHT_KetNoiCSDL.ForeColor = System.Drawing.Color.White;
+            this.icbHT_KetNoiCSDL.IconChar = FontAwesome.Sharp.IconChar.Database;
+            this.icbHT_KetNoiCSDL.IconColor = System.Drawing.Color.White;
+            this.icbHT_KetNoiCSDL.IconFont = FontAwesome.Sharp.IconFont.Auto;
+            this.icbHT_KetNoiCSDL.IconSize = 20;
+            this.icbHT_KetNoiCSDL.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.icbHT_KetNoiCSDL.Location = new System.Drawing.Point(0, 200);
+            this.icbHT_KetNoiCSDL.Name = "icbHT_KetNoiCSDL";
+            this.icbHT_KetNoiCSDL.Padding = new System.Windows.Forms.Padding(15, 0, 0, 0);
+            this.icbHT_KetNoiCSDL.Size = new System.Drawing.Size(230, 40);
+            this.icbHT_KetNoiCSDL.TabIndex = 15;
+            this.icbHT_KetNoiCSDL.Tag = "Cấu hình CSDL";
+            this.icbHT_KetNoiCSDL.Text = "   Cấu hình CSDL";
+            this.icbHT_KetNoiCSDL.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.icbHT_KetNoiCSDL.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageBeforeText;
+            this.icbHT_KetNoiCSDL.UseVisualStyleBackColor = false;
+            this.icbHT_KetNoiCSDL.Click += new System.EventHandler(this.icbHT_KetNoiCSDL_Click);
+            // 
+            // icbHT_MayXuLy
+            // 
+            this.icbHT_MayXuLy.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(51)))), ((int)(((byte)(51)))), ((int)(((byte)(51)))));
+            this.icbHT_MayXuLy.Dock = System.Windows.Forms.DockStyle.Top;
+            this.icbHT_MayXuLy.FlatAppearance.BorderSize = 0;
+            this.icbHT_MayXuLy.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.icbHT_MayXuLy.Font = new System.Drawing.Font("Arial", 10F, System.Drawing.FontStyle.Bold);
+            this.icbHT_MayXuLy.ForeColor = System.Drawing.Color.White;
+            this.icbHT_MayXuLy.IconChar = FontAwesome.Sharp.IconChar.Server;
+            this.icbHT_MayXuLy.IconColor = System.Drawing.Color.White;
+            this.icbHT_MayXuLy.IconFont = FontAwesome.Sharp.IconFont.Auto;
+            this.icbHT_MayXuLy.IconSize = 20;
+            this.icbHT_MayXuLy.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.icbHT_MayXuLy.Location = new System.Drawing.Point(0, 160);
+            this.icbHT_MayXuLy.Name = "icbHT_MayXuLy";
+            this.icbHT_MayXuLy.Padding = new System.Windows.Forms.Padding(15, 0, 0, 0);
+            this.icbHT_MayXuLy.Size = new System.Drawing.Size(230, 40);
+            this.icbHT_MayXuLy.TabIndex = 14;
+            this.icbHT_MayXuLy.Tag = "Máy xử lý";
+            this.icbHT_MayXuLy.Text = "   Máy xử lý";
+            this.icbHT_MayXuLy.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.icbHT_MayXuLy.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageBeforeText;
+            this.icbHT_MayXuLy.UseVisualStyleBackColor = false;
+            this.icbHT_MayXuLy.Click += new System.EventHandler(this.icbHT_MayXuLy_Click);
             // 
             // icbCamSetting
             // 
@@ -718,6 +764,8 @@ namespace STM_AnNinh.Forms.Main
             this.toolStripSeparator2,
             this.miConfiguration,
             this.miOption,
+            this.miMayXuLy,
+            this.miKetNoiCSDL,
             this.toolStripSeparator4,
             this.miExit});
             this.msSystem.Image = global::STM_AnNinh.Properties.Resources.Setting;
@@ -769,6 +817,20 @@ namespace STM_AnNinh.Forms.Main
             resources.ApplyResources(this.miOption, "miOption");
             this.miOption.Name = "miOption";
             this.miOption.Click += new System.EventHandler(this.miOption_Click);
+            // 
+            // miMayXuLy
+            // 
+            this.miMayXuLy.Name = "miMayXuLy";
+            this.miMayXuLy.Size = new System.Drawing.Size(260, 26);
+            this.miMayXuLy.Text = "Máy xử lý && gán camera";
+            this.miMayXuLy.Click += new System.EventHandler(this.miMayXuLy_Click);
+            // 
+            // miKetNoiCSDL
+            // 
+            this.miKetNoiCSDL.Name = "miKetNoiCSDL";
+            this.miKetNoiCSDL.Size = new System.Drawing.Size(260, 26);
+            this.miKetNoiCSDL.Text = "Cấu hình CSDL";
+            this.miKetNoiCSDL.Click += new System.EventHandler(this.miKetNoiCSDL_Click);
             // 
             // toolStripSeparator4
             // 
@@ -1019,67 +1081,7 @@ namespace STM_AnNinh.Forms.Main
             // 
             this.tableLLayoutPanelCam.BackColor = System.Drawing.SystemColors.Control;
             resources.ApplyResources(this.tableLLayoutPanelCam, "tableLLayoutPanelCam");
-            this.tableLLayoutPanelCam.Controls.Add(this.panelCam10, 1, 4);
-            this.tableLLayoutPanelCam.Controls.Add(this.panelCam9, 1, 3);
-            this.tableLLayoutPanelCam.Controls.Add(this.panelCam8, 1, 2);
-            this.tableLLayoutPanelCam.Controls.Add(this.panelCam7, 1, 1);
-            this.tableLLayoutPanelCam.Controls.Add(this.panelCam6, 1, 0);
-            this.tableLLayoutPanelCam.Controls.Add(this.panelCam4, 0, 3);
-            this.tableLLayoutPanelCam.Controls.Add(this.panelCam1, 0, 0);
-            this.tableLLayoutPanelCam.Controls.Add(this.panelCam3, 0, 2);
-            this.tableLLayoutPanelCam.Controls.Add(this.panelCam2, 0, 1);
-            this.tableLLayoutPanelCam.Controls.Add(this.panelCam5, 0, 4);
             this.tableLLayoutPanelCam.Name = "tableLLayoutPanelCam";
-            // 
-            // panelCam10
-            // 
-            resources.ApplyResources(this.panelCam10, "panelCam10");
-            this.panelCam10.Name = "panelCam10";
-            // 
-            // panelCam9
-            // 
-            resources.ApplyResources(this.panelCam9, "panelCam9");
-            this.panelCam9.Name = "panelCam9";
-            // 
-            // panelCam8
-            // 
-            resources.ApplyResources(this.panelCam8, "panelCam8");
-            this.panelCam8.Name = "panelCam8";
-            // 
-            // panelCam7
-            // 
-            resources.ApplyResources(this.panelCam7, "panelCam7");
-            this.panelCam7.Name = "panelCam7";
-            // 
-            // panelCam6
-            // 
-            resources.ApplyResources(this.panelCam6, "panelCam6");
-            this.panelCam6.Name = "panelCam6";
-            // 
-            // panelCam4
-            // 
-            resources.ApplyResources(this.panelCam4, "panelCam4");
-            this.panelCam4.Name = "panelCam4";
-            // 
-            // panelCam1
-            // 
-            resources.ApplyResources(this.panelCam1, "panelCam1");
-            this.panelCam1.Name = "panelCam1";
-            // 
-            // panelCam3
-            // 
-            resources.ApplyResources(this.panelCam3, "panelCam3");
-            this.panelCam3.Name = "panelCam3";
-            // 
-            // panelCam2
-            // 
-            resources.ApplyResources(this.panelCam2, "panelCam2");
-            this.panelCam2.Name = "panelCam2";
-            // 
-            // panelCam5
-            // 
-            resources.ApplyResources(this.panelCam5, "panelCam5");
-            this.panelCam5.Name = "panelCam5";
             // 
             // label1
             // 
@@ -1192,6 +1194,8 @@ namespace STM_AnNinh.Forms.Main
         private System.Windows.Forms.Panel panelSubMenuHeThong;
         private FontAwesome.Sharp.IconButton icbCamSetting;
         private FontAwesome.Sharp.IconButton icbHT_TuyChon;
+        private FontAwesome.Sharp.IconButton icbHT_MayXuLy;
+        private FontAwesome.Sharp.IconButton icbHT_KetNoiCSDL;
         private FontAwesome.Sharp.IconButton icbHT_DoiMatKhau;
         private FontAwesome.Sharp.IconButton icbHT_QuantriNguoiDung;
         private FontAwesome.Sharp.IconButton icbDuLieu;
@@ -1228,6 +1232,8 @@ namespace STM_AnNinh.Forms.Main
         private System.Windows.Forms.ToolStripSeparator toolStripSeparator2;
         private System.Windows.Forms.ToolStripMenuItem miConfiguration;
         private System.Windows.Forms.ToolStripMenuItem miOption;
+        private System.Windows.Forms.ToolStripMenuItem miMayXuLy;
+        private System.Windows.Forms.ToolStripMenuItem miKetNoiCSDL;
         private System.Windows.Forms.ToolStripSeparator toolStripSeparator4;
         private System.Windows.Forms.ToolStripMenuItem miExit;
         private System.Windows.Forms.ToolStripMenuItem msData;
@@ -1269,16 +1275,6 @@ namespace STM_AnNinh.Forms.Main
         private System.Windows.Forms.Panel panel6;
         private System.Windows.Forms.Panel panel7;
         private System.Windows.Forms.TableLayoutPanel tableLLayoutPanelCam;
-        private System.Windows.Forms.Panel panelCam10;
-        private System.Windows.Forms.Panel panelCam9;
-        private System.Windows.Forms.Panel panelCam8;
-        private System.Windows.Forms.Panel panelCam7;
-        private System.Windows.Forms.Panel panelCam6;
-        private System.Windows.Forms.Panel panelCam4;
-        private System.Windows.Forms.Panel panelCam1;
-        private System.Windows.Forms.Panel panelCam3;
-        private System.Windows.Forms.Panel panelCam2;
-        private System.Windows.Forms.Panel panelCam5;
         private System.Windows.Forms.Label label1;
     }
 }

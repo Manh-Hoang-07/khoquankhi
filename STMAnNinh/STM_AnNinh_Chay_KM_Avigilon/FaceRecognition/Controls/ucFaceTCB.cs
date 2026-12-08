@@ -21,6 +21,18 @@ namespace STM_AnNinh.Controls
             InitializeComponent();
         }
         public string MaUID = Ulid.NewUlid().ToString();
+
+        Bitmap napSanHienTai, napSanDK;
+
+        /// <summary>Gán dữ liệu với ảnh đã đọc sẵn trên luồng nền (Configuration.DocAnhThuNho): luồng giao diện không đọc file.
+        /// Thẻ giữ ảnh (tự giải phóng khi thay ảnh / gỡ thẻ). Chỉ gọi trên luồng giao diện.</summary>
+        public void GanDuLieu(KetQuaObjectAI ketQua, Bitmap anhHienTai, Bitmap anhDangKy)
+        {
+            napSanHienTai = anhHienTai;
+            napSanDK = anhDangKy;
+            try { ObjectKM = ketQua; }
+            finally { napSanHienTai = null; napSanDK = null; }
+        }
         public Int64 countLapLai = 0;
         public bool isDaLuuUIDLanDau = false;
         private KetQuaObjectAI objectKM = null;
@@ -78,12 +90,20 @@ namespace STM_AnNinh.Controls
                     AppState.configs.SetControlPropertyValue(lblNhom, "BackColor", Color.FromArgb(170, 128, 0));
                 }
                 #region setAnh
-                if (File.Exists(value.FileAnhTrungKhop))
+                if (napSanDK != null)
+                {
+                    Configuration.ThayAnh(picAnhDK, napSanDK);
+                }
+                else if (File.Exists(value.FileAnhTrungKhop))
                 {
                     AppState.configs.LoadAnh(value.FileAnhTrungKhop + "KM.jpg", picAnhDK);
                 }
 
-                if (File.Exists(value.PathImageAIObj))
+                if (napSanHienTai != null)
+                {
+                    Configuration.ThayAnh(picAnhHienTai, napSanHienTai);
+                }
+                else if (File.Exists(value.PathImageAIObj))
                 {
                     AppState.configs.LoadAnh(value.PathImageAIObj, picAnhHienTai);
                 }

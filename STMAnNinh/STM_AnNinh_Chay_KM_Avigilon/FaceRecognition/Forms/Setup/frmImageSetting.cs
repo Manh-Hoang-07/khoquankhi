@@ -624,30 +624,10 @@ namespace STM_AnNinh.Forms.Setup
             if (currentCamera != null)
             {
                 panel1.Controls.Clear();
-                if (cbxLuongVideo.SelectedIndex == 0)
+                if (currentCamera.videoSourcePlayer != null)
                 {
-                    if (currentCamera.videoSourcePlayer != null)
-                    {
-                        ((Control)currentCamera.videoSourcePlayer).Dock = DockStyle.Fill;
-                        panel1.Controls.Add((Control)currentCamera.videoSourcePlayer);
-                    }
-                }
-                else
-                {
-                    if (currentCamera.EnableDualStream)
-                    {
-                        if (currentCamera.videoSourcePlayer2 != null)
-                        {
-                            ((Control)currentCamera.videoSourcePlayer2).Dock = DockStyle.Fill;
-                            panel1.Controls.Add((Control)currentCamera.videoSourcePlayer2);
-                        }
-                    }
-                    else
-                    {
-                        frmMessage frm = new frmMessage();
-                        frm.Message = StaticPool.language != "en-US" ? "Camera chưa thiết lập chế độ sử dụng 2 luồng video" : "This camera has not been set to use 2 video streams";
-                        frm.ShowDialog(this);
-                    }
+                    ((Control)currentCamera.videoSourcePlayer).Dock = DockStyle.Fill;
+                    panel1.Controls.Add((Control)currentCamera.videoSourcePlayer);
                 }
             }
         }

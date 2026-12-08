@@ -322,9 +322,11 @@ namespace STM_AnNinh.Core
         {
             LoadAppSettingFile();
 
-            // create database connection
-            // PostgreSQL: databaseServerName có thể là "host" hoặc "host:port"
-            db = new Db(new PgOptions { Host = databaseServerName, Database = databaseName, Username = databaseUserName, Password = databasePassword });
+            // create database connection (cấu hình đã được DatabaseBootstrap kiểm tra trong Program.Main)
+            ConnectionConfig cc = DatabaseBootstrap.Current;
+            db = cc != null
+                ? new Db(cc.ToPgOptions(DatabaseBootstrap.AppName(null)))
+                : new Db(new PgOptions { Host = databaseServerName, Database = databaseName, Username = databaseUserName, Password = databasePassword });
             db.Error += db_Error;
 
             string dbError;

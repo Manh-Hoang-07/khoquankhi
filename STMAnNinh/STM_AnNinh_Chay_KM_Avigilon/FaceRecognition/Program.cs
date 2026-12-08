@@ -103,11 +103,10 @@ namespace STM_AnNinh
                             {
                                 CryptorEngine.SetKey("STM - 2011 - 1");
 
-                                StaticPool.SaveToLogFile("LoadDatabaseConfigFile");
-                                Configuration.LoadDatabaseConfigFile(Configuration.databaseConfigFile);
-
-                                StaticPool.SaveToLogFile("CheckDatabaseConnection");
-                                if (Configuration.CheckDatabaseConnection())
+                                // Đọc connection.json (lần đầu chuyển từ configFile\database.config), kiểm tra kết nối,
+                                // tự tạo / nâng cấp CSDL theo version, đăng ký máy xử lý. Thiếu/lỗi thì mở form cấu hình CSDL.
+                                StaticPool.SaveToLogFile("DatabaseBootstrap");
+                                if (DatabaseBootstrap.Run())
                                 {
                                     StaticPool.LoadLicense();
                                     // run app
@@ -115,11 +114,7 @@ namespace STM_AnNinh
                                 }
                                 else
                                 {
-                                    frmMessage frm = new frmMessage();
-                                    frm.Message = "Không kết nối được đến Cơ sở dữ liệu, vui lòng kiểm tra lại";
-                                    frm.CountTimeToExit = 20;
-                                    frm.ShowDialog();
-
+                                    StaticPool.SaveToLogFile("DatabaseBootstrap: người dùng hủy hoặc CSDL không dùng được, thoát");
                                     Application.Exit();
                                 }
                             }
