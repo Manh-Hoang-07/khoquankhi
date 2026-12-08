@@ -153,6 +153,15 @@
     <Reference Include="EPPlus, Version=5.8.2.0, Culture=neutral, PublicKeyToken=ea159fdaa78159a1, processorArchitecture=MSIL">
       <HintPath>..\packages\EPPlus.5.8.2\lib\net45\EPPlus.dll</HintPath>
     </Reference>
+    <Reference Include="MigraDoc.DocumentObjectModel-gdi, Version=1.50.5147.0, Culture=neutral, PublicKeyToken=f94615aa0424f9eb, processorArchitecture=MSIL">
+      <HintPath>..\packages\PDFsharp-MigraDoc-gdi.1.50.5147\lib\net20\MigraDoc.DocumentObjectModel-gdi.dll</HintPath>
+    </Reference>
+    <Reference Include="MigraDoc.Rendering-gdi, Version=1.50.5147.0, Culture=neutral, PublicKeyToken=f94615aa0424f9eb, processorArchitecture=MSIL">
+      <HintPath>..\packages\PDFsharp-MigraDoc-gdi.1.50.5147\lib\net20\MigraDoc.Rendering-gdi.dll</HintPath>
+    </Reference>
+    <Reference Include="PdfSharp-gdi, Version=1.50.5147.0, Culture=neutral, PublicKeyToken=f94615aa0424f9eb, processorArchitecture=MSIL">
+      <HintPath>..\packages\PDFsharp-MigraDoc-gdi.1.50.5147\lib\net20\PdfSharp-gdi.dll</HintPath>
+    </Reference>
     <Reference Include="FontAwesome.Sharp, Version=6.3.0.0, Culture=neutral, PublicKeyToken=d16d1e4e568ec10f, processorArchitecture=MSIL">
       <HintPath>..\packages\FontAwesome.Sharp.6.3.0\lib\net48\FontAwesome.Sharp.dll</HintPath>
     </Reference>
@@ -697,7 +706,19 @@
     <EmbeddedResource Include="Data\Migrations\V006__machine_layout_decimal.sql">
       <LogicalName>Migrations.V006__machine_layout_decimal.sql</LogicalName>
     </EmbeddedResource>
+    <EmbeddedResource Include="Data\Migrations\V007__statistics_report_permission.sql">
+      <LogicalName>Migrations.V007__statistics_report_permission.sql</LogicalName>
+    </EmbeddedResource>
     <Compile Include="Data\Repository\CameraRepository.cs" />
+    <Compile Include="Data\Repository\EventReportRepository.cs" />
+    <Compile Include="Data\Repository\PlateEventSearch.cs" />
+    <Compile Include="Data\Repository\PlateReportRepository.cs" />
+    <Compile Include="Core\Reports\EventItem.cs" />
+    <Compile Include="Core\Reports\ReportPeriod.cs" />
+    <Compile Include="Core\Reports\ReportSource.cs" />
+    <Compile Include="Controls\Reports\TimeRangePicker.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
     <Compile Include="Data\Repository\RepoMap.cs" />
     <Compile Include="Data\Repository\Entities.cs" />
     <Compile Include="Data\Repository\Repositories.cs" />

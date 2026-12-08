@@ -24,6 +24,8 @@ namespace STM_AnNinh.Data.Repository
         public MachineRepository Machines { get; private set; }
         public MachineLayoutRepository Layouts { get; private set; }
         public MachineSettingRepository MachineSettings { get; private set; }
+        /// <summary>Báo cáo cảnh báo AI / khuôn mặt (biển số nằm ở Elasticsearch: PlateReportRepository).</summary>
+        public EventReportRepository Reports { get; private set; }
 
         public Repositories(Db db)
         {
@@ -40,6 +42,7 @@ namespace STM_AnNinh.Data.Repository
             Machines = new MachineRepository(db);
             Layouts = new MachineLayoutRepository(db);
             MachineSettings = new MachineSettingRepository(db);
+            Reports = new EventReportRepository(db);
         }
     }
 

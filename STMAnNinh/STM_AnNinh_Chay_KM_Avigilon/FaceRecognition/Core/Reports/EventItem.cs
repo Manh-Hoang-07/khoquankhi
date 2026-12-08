@@ -1,0 +1,179 @@
+using System;
+using System.Collections.Generic;
+using System.Data;
+using System.IO;
+using System.Linq;
+using STM_AnNinh.Models.Results;
+
+namespace STM_AnNinh.Core.Reports
+{
+    /// <summary>Một sự kiện trên báo cáo (biển số, cảnh báo AI hoặc khuôn mặt) ở dạng chung cho lưới, lưới ảnh và xuất file.</summary>
+    public sealed class EventItem
+    {
+        public SourceKind Kind;
+        /// <summary>id của dòng trong tbl_events / tbl_face_events; 0 với biển số.</summary>
+        public long Id;
+        /// <summary>_id của tài liệu biển số trên Elasticsearch.</summary>
+        public string EsId;
+        public DateTime Time;
+        public int AiType;
+        public string TypeName = "";
+        public int CameraId;
+        public string CameraName = "";
+
+        // biển số
+        public string Plate = "";
+        public string VehicleType = "";
+        public string VehicleTypeRaw = "";
+        public string PlateColor = "";
+        public string VehicleColor = "";
+        public string VehicleColorRaw = "";
+
+        /// <summary>Nội dung chính: nội dung cảnh báo, tên người (khuôn mặt), đối tượng khớp (biển số).</summary>
+        public string Content = "";
+        /// <summary>Trạng thái: đã xử lý / khớp danh sách...</summary>
+        public string Status = "";
+        public string Note = "";
+
+        /// <summary>Ảnh nhỏ đại diện (ảnh phương tiện / ảnh cảnh báo / ảnh mặt).</summary>
+        public string ImagePath = "";
+        /// <summary>Ảnh toàn cảnh (nếu có).</summary>
+        public string FullImagePath = "";
+        /// <summary>Ảnh riêng biển số (chỉ biển số).</summary>
+        public string PlateImagePath = "";
+        public string ProcessingIp = "";
+
+        /// <summary>Ảnh tốt nhất để hiển thị: ảnh đại diện còn tồn tại, nếu không thì ảnh toàn cảnh, ảnh biển số.</summary>
+        public string BestImage()
+        {
+            foreach (string p in new[] { ImagePath, FullImagePath, PlateImagePath })
+                if (!string.IsNullOrEmpty(p) && SafeExists(p)) return p;
+            return ImagePath;
+        }
+
+        static bool SafeExists(string p)
+        {
+            try { return File.Exists(p); } catch { return false; }
+        }
+
+        /// <summary>Tiêu đề ngắn dùng dưới ảnh nhỏ.</summary>
+        public string Caption
+        {
+            get
+            {
+                string what = Kind == SourceKind.Plate ? Plate : Kind == SourceKind.Face ? Content : TypeName;
+                return Time.ToString("dd/MM/yyyy HH:mm:ss") + Environment.NewLine + CameraName + Environment.NewLine + what;
+            }
+        }
+
+        public static EventItem FromPlate(string esId, BienSoLuuES d, Func<int, string> cameraName)
+        {
+            DateTime t;
+            DateTimeOffset dto;
+            if (DateTimeOffset.TryParse(d.EventDateTime, out dto)) t = dto.DateTime;
+            else if (!DateTime.TryParse(d.EventDateTime, out t)) t = DateTime.MinValue;
+
+            var e = new EventItem
+            {
+                Kind = SourceKind.Plate,
+                EsId = esId,
+                Time = t,
+                TypeName = ReportSource.Plate.Name,
+                CameraId = d.CamID,
+                CameraName = !string.IsNullOrEmpty(d.ViTri) ? d.ViTri : cameraName(d.CamID),
+                Plate = d.PlateNumber ?? "",
+                VehicleTypeRaw = d.VehicleTypeByAI ?? "",
+                VehicleType = PlateCodes.VehicleTypeName(d.VehicleTypeByAI),
+                PlateColor = PlateCodes.PlateColorName(d.MauBien),
+                VehicleColorRaw = d.MauXe ?? "",
+                VehicleColor = PlateCodes.VehicleColorName(d.MauXe),
+                ImagePath = d.PathImagePhuongTien ?? "",
+                FullImagePath = !string.IsNullOrEmpty(d.PathImageToanCanhVeHinh) ? d.PathImageToanCanhVeHinh : (d.PathImageToanCanh ?? ""),
+                PlateImagePath = d.PathImageBienSo ?? "",
+                ProcessingIp = d.IPMay ?? "",
+            };
+            if (!string.IsNullOrEmpty(d.HoTenDoiTuong)) e.Content = d.HoTenDoiTuong;
+            else if (!string.IsNullOrEmpty(d.RegOwnerName)) e.Content = d.RegOwnerName;
+            if (d.RegBlackList == 1) e.Status = ReportText.T("Xe đen", "Blacklist");
+            else if (d.RegWhiteList == 1) e.Status = ReportText.T("Xe đặc biệt", "Whitelist");
+            else if (d.IsDoiChieuThanhCong) e.Status = ReportText.T("Khớp danh sách", "Matched");
+            e.Note = d.GhiChuDoiTuong ?? "";
+            return e;
+        }
+
+        public static EventItem FromAiRow(DataRow r)
+        {
+            int type = ToInt(r["event_type"]);
+            var e = new EventItem
+            {
+                Kind = SourceKind.Ai,
+                Id = Convert.ToInt64(r["id"]),
+                Time = Convert.ToDateTime(r["event_time"]),
+                AiType = type,
+                TypeName = ReportSource.AiTypeName(type),
+                CameraId = ToInt(r["camera_index"]),
+                CameraName = Str(r["camera_name"]),
+                Content = AlertContentName(Str(r["alert_content"])),
+                ImagePath = Str(r["image_file"]),
+                FullImagePath = Str(r["original_image_file"]),
+                ProcessingIp = Str(r["processing_ip"]),
+                Note = Str(r["review_note"]),
+            };
+            e.Status = ReviewStatusName(r["review_status"], Str(r["reviewer"]));
+            return e;
+        }
+
+        public static EventItem FromFaceRow(DataRow r)
+        {
+            var e = new EventItem
+            {
+                Kind = SourceKind.Face,
+                Id = Convert.ToInt64(r["id"]),
+                Time = Convert.ToDateTime(r["event_time"]),
+                TypeName = ReportSource.Face.Name,
+                CameraId = ToInt(r["camera_index"]),
+                CameraName = Str(r["camera_name"]),
+                ImagePath = Str(r["image_file"]),
+                FullImagePath = Str(r["original_image_file"]),
+                ProcessingIp = Str(r["processing_ip"]),
+                Note = Str(r["note"]),
+            };
+            string name = Str(r["employee_name"]);
+            bool matched = r["is_match_success"] != DBNull.Value && Convert.ToBoolean(r["is_match_success"]);
+            e.Content = matched && name != "" ? name : ReportText.T("Người lạ", "Unknown");
+            string code = Str(r["employee_code"]), dept = Str(r["department"]);
+            if (matched)
+            {
+                string score = r["display_match_score"] == DBNull.Value ? "" : " (" + Convert.ToDouble(r["display_match_score"]).ToString("0.#") + ")";
+                e.Status = ReportText.T("Khớp", "Matched") + score;
+                e.Note = string.Join(" - ", new[] { code, dept, e.Note }.Where(s => !string.IsNullOrEmpty(s)));
+            }
+            return e;
+        }
+
+        static string AlertContentName(string c)
+        {
+            switch ((c ?? "").Trim().ToLowerInvariant())
+            {
+                case "smoke": return ReportText.T("Khói", "Smoke");
+                case "fire": return ReportText.T("Cháy", "Fire");
+                case "sung": return ReportText.T("Súng", "Gun");
+                case "dao": return ReportText.T("Dao", "Knife");
+                default: return c ?? "";
+            }
+        }
+
+        static string ReviewStatusName(object v, string reviewer)
+        {
+            if (v == null || v == DBNull.Value) return ReportText.T("Chưa xử lý", "Pending");
+            int s = Convert.ToInt32(v);
+            if (s == 0) return ReportText.T("Chưa xử lý", "Pending");
+            // SetReview: 1 = đã xử lý, 2 = bỏ qua
+            string text = s == 1 ? ReportText.T("Đã xử lý", "Handled") : s == 2 ? ReportText.T("Bỏ qua", "Skipped") : s.ToString();
+            return string.IsNullOrEmpty(reviewer) ? text : text + " - " + reviewer;
+        }
+
+        static string Str(object v) { return v == null || v == DBNull.Value ? "" : v.ToString(); }
+        static int ToInt(object v) { return v == null || v == DBNull.Value ? 0 : Convert.ToInt32(v); }
+    }
+}
