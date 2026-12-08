@@ -356,6 +356,11 @@ namespace STM_AnNinh.Forms.Vehicles
                     btnOK.Enabled = false;
                     btnCancel.Enabled = false;
                 }
+                else
+                {
+                    // đăng ký biển số qua ảnh chụp (nhận dạng bằng server ANPR)
+                    PlateFromImageForm.AttachTo(this, txtPlateNumber, txtVehicleType, txtVehicleColor);
+                }
             }
             catch (Exception ex)
             {

@@ -745,6 +745,10 @@
       <SubType>Form</SubType>
     </Compile>
     <Compile Include="Forms\Vehicles\VehicleRegistration.cs" />
+    <Compile Include="Forms\Vehicles\PlateFromImageForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Integration\PlateRecognitionClient.cs" />
     <Compile Include="Core\Reports\ReportPeriod.cs" />
     <Compile Include="Core\Reports\ReportSource.cs" />
     <Compile Include="Controls\Reports\TimeRangePicker.cs">
