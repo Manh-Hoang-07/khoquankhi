@@ -720,6 +720,11 @@
     <Compile Include="Core\Reports\Export\PdfExporter.cs" />
     <Compile Include="Core\Reports\Export\ReportExport.cs" />
     <Compile Include="Core\Reports\Export\ReportTable.cs" />
+    <Compile Include="Core\Reports\StatisticsBuilder.cs" />
+    <Compile Include="Controls\Reports\StatisticsChart.cs" />
+    <Compile Include="Forms\Reports\StatisticsReportForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
     <Compile Include="Controls\Reports\ReportFilterBar.cs">
       <SubType>UserControl</SubType>
     </Compile>
