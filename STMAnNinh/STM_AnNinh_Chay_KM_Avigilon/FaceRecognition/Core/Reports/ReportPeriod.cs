@@ -141,7 +141,8 @@ namespace STM_AnNinh.Core.Reports
     /// <summary>Chọn chuỗi theo ngôn ngữ giao diện (giống cách các form cũ làm với StaticPool.language).</summary>
     public static class ReportText
     {
-        public static bool En { get { return StaticPool.language == "en-US"; } }
+        /// <summary>Đang dùng tiếng Anh (luôn tiếng Việt trong trình thiết kế của Visual Studio).</summary>
+        public static bool En { get { return StaticPool.language == "en-US" && System.ComponentModel.LicenseManager.UsageMode != System.ComponentModel.LicenseUsageMode.Designtime; } }
 
         public static string T(string vi, string en) { return En ? en : vi; }
 
