@@ -541,10 +541,6 @@
       <DependentUpon>MainForm.cs</DependentUpon>
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="Forms\Main\MainForm.Reports.cs">
-      <DependentUpon>MainForm.cs</DependentUpon>
-      <SubType>Form</SubType>
-    </Compile>
     <Compile Include="Forms\Main\MainForm.Menu.cs">
       <DependentUpon>MainForm.cs</DependentUpon>
       <SubType>Form</SubType>
@@ -732,24 +728,51 @@
     <Compile Include="Forms\Reports\StatisticsReportForm.cs">
       <SubType>Form</SubType>
     </Compile>
+    <Compile Include="Forms\Reports\StatisticsReportForm.Designer.cs">
+      <DependentUpon>StatisticsReportForm.cs</DependentUpon>
+    </Compile>
     <Compile Include="Controls\Reports\ReportFilterBar.cs">
       <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Controls\Reports\ReportFilterBar.Designer.cs">
+      <DependentUpon>ReportFilterBar.cs</DependentUpon>
     </Compile>
     <Compile Include="Controls\Reports\ReportPager.cs">
       <SubType>UserControl</SubType>
     </Compile>
+    <Compile Include="Controls\Reports\ReportPager.Designer.cs">
+      <DependentUpon>ReportPager.cs</DependentUpon>
+    </Compile>
     <Compile Include="Controls\Reports\ReportUi.cs" />
+    <Compile Include="Controls\Reports\ImageTile.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Controls\Reports\ImageTile.Designer.cs">
+      <DependentUpon>ImageTile.cs</DependentUpon>
+    </Compile>
     <Compile Include="Controls\Reports\ImageTileGrid.cs">
       <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Controls\Reports\ImageTileGrid.Designer.cs">
+      <DependentUpon>ImageTileGrid.cs</DependentUpon>
     </Compile>
     <Compile Include="Forms\Reports\ImageReportForm.cs">
       <SubType>Form</SubType>
     </Compile>
+    <Compile Include="Forms\Reports\ImageReportForm.Designer.cs">
+      <DependentUpon>ImageReportForm.cs</DependentUpon>
+    </Compile>
     <Compile Include="Forms\Reports\EventReportForm.cs">
       <SubType>Form</SubType>
     </Compile>
+    <Compile Include="Forms\Reports\EventReportForm.Designer.cs">
+      <DependentUpon>EventReportForm.cs</DependentUpon>
+    </Compile>
     <Compile Include="Forms\Reports\ImageViewerForm.cs">
       <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\Reports\ImageViewerForm.Designer.cs">
+      <DependentUpon>ImageViewerForm.cs</DependentUpon>
     </Compile>
     <Compile Include="Forms\Vehicles\VehicleRegistration.cs" />
     <Compile Include="Forms\Vehicles\PlateFromImageForm.cs">
@@ -760,6 +783,9 @@
     <Compile Include="Core\Reports\ReportSource.cs" />
     <Compile Include="Controls\Reports\TimeRangePicker.cs">
       <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Controls\Reports\TimeRangePicker.Designer.cs">
+      <DependentUpon>TimeRangePicker.cs</DependentUpon>
     </Compile>
     <Compile Include="Data\Repository\RepoMap.cs" />
     <Compile Include="Data\Repository\Entities.cs" />

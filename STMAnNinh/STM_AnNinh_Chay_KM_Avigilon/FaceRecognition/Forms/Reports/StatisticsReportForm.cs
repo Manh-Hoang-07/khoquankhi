@@ -17,33 +17,11 @@ namespace STM_AnNinh.Forms.Reports
     /// Báo cáo thống kê: số sự kiện theo Ngày / Tuần / Tháng / Quý / Năm, theo camera hoặc theo biển số,
     /// trong khoảng thời gian chọn nhanh hoặc tùy chọn; bảng + biểu đồ; xuất Excel / PDF (kèm biểu đồ) / CSV.
     /// </summary>
-    public class StatisticsReportForm : Form
+    public partial class StatisticsReportForm : Form
     {
         static readonly PeriodKind[] Groupings = { PeriodKind.Day, PeriodKind.Week, PeriodKind.Month, PeriodKind.Quarter, PeriodKind.Year };
 
-        readonly TimeRangePicker time = new TimeRangePicker();
-        readonly ComboBox cbxMode = ReportUi.Combo(150);
-        readonly ComboBox cbxGrouping = ReportUi.Combo(100);
-        readonly Label lblGrouping = ReportUi.FieldLabel(ReportText.T("Gom theo:", "Group by:"));
-        readonly ComboBox cbxCamera = ReportUi.Combo(200);
-        readonly ComboBox cbxSource = ReportUi.Combo(220);
         readonly List<ReportSource> sources = ReportSource.ForStatistics();
-        readonly FlowLayoutPanel platePanel = new FlowLayoutPanel { AutoSize = true, WrapContents = false, Margin = new Padding(0, 4, 0, 0) };
-        readonly TextBox txtPlate = new TextBox { Width = 120, Margin = new Padding(2, 3, 2, 0), CharacterCasing = CharacterCasing.Upper };
-        readonly ComboBox cbxVehicleType = ReportUi.Combo(130);
-        readonly ComboBox cbxPlateColor = ReportUi.Combo(90);
-        readonly Label lblTop = ReportUi.FieldLabel(ReportText.T("Số biển hiển thị:", "Show top:"));
-        readonly NumericUpDown numTop = new NumericUpDown { Minimum = 10, Maximum = 10000, Increment = 50, Value = 100, Width = 70, Margin = new Padding(2, 3, 2, 0), ThousandsSeparator = true };
-        readonly Button btnRun = ReportUi.PrimaryButton(ReportText.T("Thống kê", "Run"), 100);
-        readonly Button btnExcel = ReportUi.Button(ReportText.T("Xuất Excel", "Excel"), 90);
-        readonly Button btnPdf = ReportUi.Button(ReportText.T("Xuất PDF", "PDF"), 90);
-        readonly Button btnCsv = ReportUi.Button(ReportText.T("Xuất CSV", "CSV"), 90);
-
-        readonly DataGridView grid = new DataGridView { Dock = DockStyle.Fill };
-        readonly Chart chart = StatisticsChart.Create();
-        readonly SplitContainer split = new SplitContainer { Dock = DockStyle.Fill, Orientation = Orientation.Horizontal };
-        readonly Label lblStatus = new Label { Dock = DockStyle.Bottom, Height = 26, TextAlign = ContentAlignment.MiddleLeft, Padding = new Padding(8, 0, 0, 0), BackColor = Color.FromArgb(240, 240, 240) };
-
         readonly List<KeyValuePair<string, string[]>> vehicleTypes = PlateCodes.VehicleTypeChoices();
         readonly Dictionary<int, string> cameraNames = new Dictionary<int, string>();
         bool groupingTouched;
@@ -54,82 +32,84 @@ namespace STM_AnNinh.Forms.Reports
 
         public StatisticsReportForm()
         {
-            ReportUi.StyleForm(this, ReportText.T("BÁO CÁO THỐNG KÊ", "STATISTICS REPORT"));
+            InitializeComponent();
+            ApplyLanguage();
+            ReportUi.StyleGrid(grid);
+            StatisticsChart.Style(chart);
 
-            var top = new Panel { Dock = DockStyle.Top, AutoSize = true, Padding = new Padding(8, 6, 8, 4) };
-            var root = new FlowLayoutPanel { AutoSize = true, AutoSizeMode = AutoSizeMode.GrowAndShrink, Location = new Point(8, 6), FlowDirection = FlowDirection.TopDown, WrapContents = false };
-            root.Controls.Add(time);
-
-            var row = new FlowLayoutPanel { AutoSize = true, WrapContents = false, Margin = new Padding(0, 2, 0, 0) };
             // chỉ thống kê một loại sự kiện mỗi lần
-            row.Controls.Add(FirstLabel(ReportText.T("Loại sự kiện:", "Event type:")));
             foreach (var s in sources) cbxSource.Items.Add(s.Name);
             if (cbxSource.Items.Count > 0) cbxSource.SelectedIndex = 0;
-            row.Controls.Add(cbxSource);
-            row.Controls.Add(ReportUi.FieldLabel(ReportText.T("Thống kê:", "Statistics:")));
             FillModes();
-            row.Controls.Add(cbxMode);
-            row.Controls.Add(lblGrouping);
             foreach (var g in Groupings) cbxGrouping.Items.Add(ReportPeriod.KindName(g));
-            row.Controls.Add(cbxGrouping);
-            row.Controls.Add(ReportUi.FieldLabel(ReportText.T("Camera:", "Camera:")));
             cbxCamera.Items.Add(ReportText.T("Tất cả camera", "All cameras"));
             cbxCamera.SelectedIndex = 0;
-            row.Controls.Add(cbxCamera);
-            root.Controls.Add(row);
-
-            platePanel.Controls.Add(FirstLabel(ReportText.T("Biển số:", "Plate:")));
-            platePanel.Controls.Add(txtPlate);
-            platePanel.Controls.Add(ReportUi.FieldLabel(ReportText.T("Loại xe:", "Vehicle:")));
             foreach (var v in vehicleTypes) cbxVehicleType.Items.Add(v.Key);
             cbxVehicleType.SelectedIndex = 0;
-            platePanel.Controls.Add(cbxVehicleType);
-            platePanel.Controls.Add(ReportUi.FieldLabel(ReportText.T("Màu biển:", "Plate color:")));
             cbxPlateColor.Items.Add(ReportText.T("Tất cả", "All"));
             for (int c = 0; c <= 3; c++) cbxPlateColor.Items.Add(PlateCodes.PlateColorName(c));
             cbxPlateColor.SelectedIndex = 0;
-            platePanel.Controls.Add(cbxPlateColor);
-            platePanel.Controls.Add(lblTop);
-            platePanel.Controls.Add(numTop);
-            root.Controls.Add(platePanel);
-
-            var buttons = new FlowLayoutPanel { AutoSize = true, WrapContents = false, Margin = new Padding(0, 6, 0, 0) };
-            buttons.Controls.Add(btnRun);
-            buttons.Controls.Add(btnExcel);
-            buttons.Controls.Add(btnPdf);
-            buttons.Controls.Add(btnCsv);
-            root.Controls.Add(buttons);
-            top.Controls.Add(root);
-
-            ReportUi.StyleGrid(grid);
-            grid.AllowUserToOrderColumns = false;
-            chart.Dock = DockStyle.Fill;
-            split.Panel1.Controls.Add(grid);
-            split.Panel2.Controls.Add(chart);
-            split.Panel2.BackColor = Color.White;
-
-            Controls.Add(split);
-            Controls.Add(lblStatus);
-            Controls.Add(top);
-            Controls.Add(ReportUi.TitleBar(Text));
 
             SetGrouping(ReportPeriod.SuggestGrouping(time.From, time.To));
-            cbxGrouping.SelectedIndexChanged += (s, e) => { if (!settingGrouping) groupingTouched = true; };
-            time.RangeChanged += (s, e) =>
-            {
-                // chưa tự chọn mức gom thì gợi ý theo độ dài khoảng thời gian
-                if (!groupingTouched && time.IsValid) SetGrouping(ReportPeriod.SuggestGrouping(time.From, time.To));
-            };
-            cbxMode.SelectedIndexChanged += (s, e) => { if (!fillingModes) UpdateModeUi(); };
-            cbxSource.SelectedIndexChanged += (s, e) => { FillModes(); UpdateModeUi(); };
-            btnRun.Click += (s, e) => Run();
-            txtPlate.KeyDown += (s, e) => { if (e.KeyCode == Keys.Enter) { e.SuppressKeyPress = true; Run(); } };
-            btnExcel.Click += (s, e) => Export(ExportFormat.Excel);
-            btnPdf.Click += (s, e) => Export(ExportFormat.Pdf);
-            btnCsv.Click += (s, e) => Export(ExportFormat.Csv);
-            KeyDown += (s, e) => { if (e.KeyCode == Keys.Escape) Close(); else if (e.KeyCode == Keys.F5) Run(); };
             UpdateModeUi();
             lblStatus.Text = ReportText.T("Chọn thời gian, cách thống kê rồi bấm Thống kê.", "Choose the time range and grouping, then press Run.");
+        }
+
+        /// <summary>Chữ tiếng Anh khi chạy ở ngôn ngữ en-US (giao diện thiết kế dùng tiếng Việt).</summary>
+        void ApplyLanguage()
+        {
+            if (!ReportText.En) return;
+            Text = lblTitle.Text = "STATISTICS REPORT";
+            lblSource.Text = "Event type:";
+            lblMode.Text = "Statistics:";
+            lblGrouping.Text = "Group by:";
+            lblPlate.Text = "Plate:";
+            lblVehicle.Text = "Vehicle:";
+            lblPlateColor.Text = "Plate color:";
+            lblTop.Text = "Show top:";
+            btnRun.Text = "Run";
+            btnExcel.Text = "Excel";
+            btnPdf.Text = "PDF";
+            btnCsv.Text = "CSV";
+        }
+
+        void cbxGrouping_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            if (!settingGrouping) groupingTouched = true;
+        }
+
+        void time_RangeChanged(object sender, EventArgs e)
+        {
+            // chưa tự chọn mức gom thì gợi ý theo độ dài khoảng thời gian
+            if (!groupingTouched && time.IsValid) SetGrouping(ReportPeriod.SuggestGrouping(time.From, time.To));
+        }
+
+        void cbxMode_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            if (!fillingModes) UpdateModeUi();
+        }
+
+        void cbxSource_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            FillModes();
+            UpdateModeUi();
+        }
+
+        void btnRun_Click(object sender, EventArgs e) { Run(); }
+        void btnExcel_Click(object sender, EventArgs e) { Export(ExportFormat.Excel); }
+        void btnPdf_Click(object sender, EventArgs e) { Export(ExportFormat.Pdf); }
+        void btnCsv_Click(object sender, EventArgs e) { Export(ExportFormat.Csv); }
+
+        void txtPlate_KeyDown(object sender, KeyEventArgs e)
+        {
+            if (e.KeyCode != Keys.Enter) return;
+            e.SuppressKeyPress = true;
+            Run();
+        }
+
+        void StatisticsReportForm_KeyDown(object sender, KeyEventArgs e)
+        {
+            if (e.KeyCode == Keys.Escape) Close(); else if (e.KeyCode == Keys.F5) Run();
         }
 
         bool fillingModes;
@@ -152,13 +132,6 @@ namespace STM_AnNinh.Forms.Reports
             if (s != null && s.Kind == SourceKind.Plate) cbxMode.Items.Add(ReportText.T("Theo biển số", "By license plate"));
             cbxMode.SelectedIndex = Math.Min(keep, cbxMode.Items.Count - 1);
             fillingModes = false;
-        }
-
-        static Label FirstLabel(string text)
-        {
-            var l = ReportUi.FieldLabel(text, 80);
-            l.Margin = new Padding(0, 2, 2, 0);
-            return l;
         }
 
         StatisticsMode Mode { get { return (StatisticsMode)Math.Max(0, cbxMode.SelectedIndex); } }

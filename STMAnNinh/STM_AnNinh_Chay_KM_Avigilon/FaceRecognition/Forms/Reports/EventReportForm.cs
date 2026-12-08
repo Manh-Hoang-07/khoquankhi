@@ -20,23 +20,10 @@ namespace STM_AnNinh.Forms.Reports
     /// Báo cáo sự kiện: danh sách sự kiện biển số / cảnh báo AI / khuôn mặt theo bộ lọc, có phân trang,
     /// xem ảnh và thông tin ở khung bên phải, đăng ký biển số, xuất Excel / PDF / CSV toàn bộ kết quả.
     /// </summary>
-    public class EventReportForm : Form
+    public partial class EventReportForm : Form
     {
         const int PageSize = 100;
         const int ExcelMaxRows = 1000000;
-
-        readonly ReportFilterBar filter;
-        readonly ReportPager pager = new ReportPager(PageSize);
-        readonly DataGridView grid = new DataGridView();
-        readonly SplitContainer split = new SplitContainer();
-        readonly PictureBox picMain = new PictureBox { Dock = DockStyle.Fill, SizeMode = PictureBoxSizeMode.Zoom, BackColor = Color.FromArgb(40, 40, 40) };
-        readonly PictureBox picPlate = new PictureBox { Dock = DockStyle.Fill, SizeMode = PictureBoxSizeMode.Zoom, BackColor = Color.White };
-        readonly Label lblInfo = new Label { Dock = DockStyle.Fill, Padding = new Padding(4), Font = ReportUi.NormalFont };
-        readonly TableLayoutPanel preview = new TableLayoutPanel { Dock = DockStyle.Fill, ColumnCount = 1, RowCount = 4 };
-        readonly Button btnView = ReportUi.Button(ReportText.T("Xem ảnh lớn", "View image"));
-        readonly Button btnDetail = ReportUi.Button(ReportText.T("Xem chi tiết", "Details"));
-        readonly Button btnRegBlack = ReportUi.Button(ReportText.T("Đăng ký biển số cảnh báo", "Register alert plate"));
-        readonly ContextMenuStrip menu = new ContextMenuStrip();
 
         EventQuery query;
         List<EventItem> current = new List<EventItem>();
@@ -45,53 +32,47 @@ namespace STM_AnNinh.Forms.Reports
         int session;
         int previewSession;
 
-        public EventReportForm(ReportSource initial = null)
+        public EventReportForm() : this(null)
         {
-            ReportUi.StyleForm(this, ReportText.T("BÁO CÁO SỰ KIỆN", "EVENT REPORT"));
-            filter = new ReportFilterBar(ReportSource.ForEventReports());
+        }
+
+        public EventReportForm(ReportSource initial)
+        {
+            InitializeComponent();
+            ApplyLanguage();
+            pager.PageSize = PageSize;
+            filter.SetSources(ReportSource.ForEventReports());
             if (initial != null) filter.SelectSource(initial);
-
             ReportUi.StyleGrid(grid);
-            grid.Dock = DockStyle.Fill;
-            grid.ContextMenuStrip = menu;
-
-            // khung xem trước
-            preview.RowStyles.Add(new RowStyle(SizeType.Percent, 62));
-            preview.RowStyles.Add(new RowStyle(SizeType.Absolute, 80));
-            preview.RowStyles.Add(new RowStyle(SizeType.Percent, 38));
-            preview.RowStyles.Add(new RowStyle(SizeType.AutoSize));
-            preview.Controls.Add(picMain, 0, 0);
-            preview.Controls.Add(picPlate, 0, 1);
-            preview.Controls.Add(lblInfo, 0, 2);
-            var actions = new FlowLayoutPanel { Dock = DockStyle.Fill, AutoSize = true, Padding = new Padding(0, 4, 0, 4) };
-            actions.Controls.AddRange(new Control[] { btnView, btnDetail, btnRegBlack });
-            preview.Controls.Add(actions, 0, 3);
-
-            split.Dock = DockStyle.Fill;
-            split.Panel1.Controls.Add(grid);
-            split.Panel2.Controls.Add(preview);
-            split.Panel2.Padding = new Padding(4, 0, 0, 0);
-            split.FixedPanel = FixedPanel.Panel2;
-
-            Controls.Add(split);
-            Controls.Add(pager);
-            Controls.Add(filter);
-            Controls.Add(ReportUi.TitleBar(Text));
-
-            filter.SearchClicked += (s, e) => Search();
-            filter.ExportClicked += (s, f) => Export(f);
-            filter.SourceChanged += (s, e) => UpdatePreviewButtons(null);
-            pager.PageRequested += (s, p) => LoadPage(p);
-            grid.SelectionChanged += (s, e) => ShowPreview(Selected);
-            grid.CellDoubleClick += (s, e) => { if (e.RowIndex >= 0) OpenDetail(Selected); };
-            btnView.Click += (s, e) => ViewImages(Selected);
-            btnDetail.Click += (s, e) => OpenDetail(Selected);
-            btnRegBlack.Click += (s, e) => RegisterPlate(Selected, true);
-            menu.Opening += (s, e) => BuildMenu(e);
-            KeyDown += (s, e) => { if (e.KeyCode == Keys.Escape) Close(); else if (e.KeyCode == Keys.F5) Search(); };
 
             UpdatePreviewButtons(null);
             pager.Status = ReportText.T("Chọn điều kiện rồi bấm Tìm kiếm.", "Choose the conditions and press Search.");
+        }
+
+        /// <summary>Chữ tiếng Anh khi chạy ở ngôn ngữ en-US (giao diện thiết kế dùng tiếng Việt).</summary>
+        void ApplyLanguage()
+        {
+            if (!ReportText.En) return;
+            Text = lblTitle.Text = "EVENT REPORT";
+            btnView.Text = "View image";
+            btnDetail.Text = "Details";
+            btnRegBlack.Text = "Register alert plate";
+        }
+
+        void filter_SearchClicked(object sender, EventArgs e) { Search(); }
+        void filter_ExportClicked(object sender, ExportFormat f) { Export(f); }
+        void filter_SourceChanged(object sender, EventArgs e) { UpdatePreviewButtons(null); }
+        void pager_PageRequested(object sender, int p) { LoadPage(p); }
+        void grid_SelectionChanged(object sender, EventArgs e) { ShowPreview(Selected); }
+        void grid_CellDoubleClick(object sender, DataGridViewCellEventArgs e) { if (e.RowIndex >= 0) OpenDetail(Selected); }
+        void btnView_Click(object sender, EventArgs e) { ViewImages(Selected); }
+        void btnDetail_Click(object sender, EventArgs e) { OpenDetail(Selected); }
+        void btnRegBlack_Click(object sender, EventArgs e) { RegisterPlate(Selected, true); }
+        void menu_Opening(object sender, System.ComponentModel.CancelEventArgs e) { BuildMenu(e); }
+
+        void EventReportForm_KeyDown(object sender, KeyEventArgs e)
+        {
+            if (e.KeyCode == Keys.Escape) Close(); else if (e.KeyCode == Keys.F5) Search();
         }
 
         protected override async void OnLoad(EventArgs e)

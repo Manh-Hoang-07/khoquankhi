@@ -14,102 +14,81 @@ namespace STM_AnNinh.Controls.Reports
     /// Thanh lọc chung của báo cáo sự kiện và báo cáo ảnh: thời gian, loại sự kiện, camera,
     /// riêng biển số có thêm biển số / loại xe / màu biển; nút Tìm kiếm và Xuất Excel / PDF / CSV.
     /// </summary>
-    public class ReportFilterBar : UserControl
+    public partial class ReportFilterBar : UserControl
     {
         public event EventHandler SearchClicked;
         public event EventHandler<ExportFormat> ExportClicked;
         public event EventHandler SourceChanged;
 
-        public readonly TimeRangePicker Time = new TimeRangePicker();
-        readonly ComboBox cbxSource = ReportUi.Combo(190);
-        readonly ComboBox cbxCamera = ReportUi.Combo(200);
-        readonly ComboBox cbxSort = ReportUi.Combo(130);
-        readonly FlowLayoutPanel platePanel = new FlowLayoutPanel { AutoSize = true, WrapContents = false, Margin = new Padding(0) };
-        readonly TextBox txtPlate = new TextBox { Width = 120, Margin = new Padding(2, 3, 2, 0), CharacterCasing = CharacterCasing.Upper };
-        readonly ComboBox cbxVehicleType = ReportUi.Combo(130);
-        readonly ComboBox cbxPlateColor = ReportUi.Combo(90);
-        readonly Button btnSearch = ReportUi.PrimaryButton(ReportText.T("Tìm kiếm", "Search"), 100);
-        readonly Button btnExcel = ReportUi.Button(ReportText.T("Xuất Excel", "Excel"), 90);
-        readonly Button btnPdf = ReportUi.Button(ReportText.T("Xuất PDF", "PDF"), 90);
-        readonly Button btnCsv = ReportUi.Button(ReportText.T("Xuất CSV", "CSV"), 90);
+        /// <summary>Bộ chọn thời gian.</summary>
+        public TimeRangePicker Time { get { return time; } }
 
         List<ReportCamera> cameras = new List<ReportCamera>();
         readonly Dictionary<int, string> cameraNames = new Dictionary<int, string>();
         readonly List<KeyValuePair<string, string[]>> vehicleTypes = PlateCodes.VehicleTypeChoices();
 
-        public ReportFilterBar(IList<ReportSource> sources)
+        public ReportFilterBar()
         {
-            Font = ReportUi.NormalFont;
-            Dock = DockStyle.Top;
-            AutoSize = true;
-            AutoSizeMode = AutoSizeMode.GrowAndShrink;
-            Padding = new Padding(8, 6, 8, 4);
+            InitializeComponent();
+            ApplyLanguage();
 
-            var root = new FlowLayoutPanel { AutoSize = true, AutoSizeMode = AutoSizeMode.GrowAndShrink, Location = new System.Drawing.Point(8, 6), FlowDirection = FlowDirection.TopDown, WrapContents = false };
-            root.Controls.Add(Time);
-
-            // hàng 1: loại sự kiện, camera, sắp xếp; hàng 2 (chỉ biển số): biển số, loại xe, màu biển
-            var row = new FlowLayoutPanel { AutoSize = true, WrapContents = false, Margin = new Padding(0, 2, 0, 0) };
-            row.Controls.Add(FirstLabel(ReportText.T("Loại sự kiện:", "Event type:")));
-            foreach (var s in sources) cbxSource.Items.Add(s);
-            row.Controls.Add(cbxSource);
-
-            row.Controls.Add(ReportUi.FieldLabel(ReportText.T("Camera:", "Camera:")));
-            row.Controls.Add(cbxCamera);
-
-            row.Controls.Add(ReportUi.FieldLabel(ReportText.T("Sắp xếp:", "Sort:")));
-            cbxSort.Items.Add(ReportText.T("Mới nhất trước", "Newest first"));
-            cbxSort.Items.Add(ReportText.T("Cũ nhất trước", "Oldest first"));
-            cbxSort.SelectedIndex = 0;
-            row.Controls.Add(cbxSort);
-            root.Controls.Add(row);
-
-            platePanel.Margin = new Padding(0, 4, 0, 0);
-            platePanel.Controls.Add(FirstLabel(ReportText.T("Biển số:", "Plate:")));
-            platePanel.Controls.Add(txtPlate);
-            platePanel.Controls.Add(ReportUi.FieldLabel(ReportText.T("Loại xe:", "Vehicle:")));
             foreach (var v in vehicleTypes) cbxVehicleType.Items.Add(v.Key);
             cbxVehicleType.SelectedIndex = 0;
-            platePanel.Controls.Add(cbxVehicleType);
-            platePanel.Controls.Add(ReportUi.FieldLabel(ReportText.T("Màu biển:", "Plate color:")));
             cbxPlateColor.Items.Add(ReportText.T("Tất cả", "All"));
             for (int c = 0; c <= 3; c++) cbxPlateColor.Items.Add(PlateCodes.PlateColorName(c));
             cbxPlateColor.SelectedIndex = 0;
-            platePanel.Controls.Add(cbxPlateColor);
-            root.Controls.Add(platePanel);
-
-            var buttons = new FlowLayoutPanel { AutoSize = true, WrapContents = false, Margin = new Padding(0, 6, 0, 0) };
-            buttons.Controls.Add(btnSearch);
-            buttons.Controls.Add(btnExcel);
-            buttons.Controls.Add(btnPdf);
-            buttons.Controls.Add(btnCsv);
-            root.Controls.Add(buttons);
-            Controls.Add(root);
-
             cbxCamera.Items.Add(ReportText.T("Tất cả camera", "All cameras"));
             cbxCamera.SelectedIndex = 0;
-
-            cbxSource.SelectedIndexChanged += (s, e) =>
-            {
-                platePanel.Visible = Source != null && Source.Kind == SourceKind.Plate;
-                SourceChanged?.Invoke(this, EventArgs.Empty);
-            };
-            if (cbxSource.Items.Count > 0) cbxSource.SelectedIndex = 0;
-            platePanel.Visible = Source != null && Source.Kind == SourceKind.Plate;
-
-            btnSearch.Click += (s, e) => SearchClicked?.Invoke(this, EventArgs.Empty);
-            txtPlate.KeyDown += (s, e) => { if (e.KeyCode == Keys.Enter) { e.SuppressKeyPress = true; SearchClicked?.Invoke(this, EventArgs.Empty); } };
-            btnExcel.Click += (s, e) => ExportClicked?.Invoke(this, ExportFormat.Excel);
-            btnPdf.Click += (s, e) => ExportClicked?.Invoke(this, ExportFormat.Pdf);
-            btnCsv.Click += (s, e) => ExportClicked?.Invoke(this, ExportFormat.Csv);
+            platePanel.Visible = false;
         }
 
-        /// <summary>Nhãn đầu hàng, cùng độ rộng với nhãn của TimeRangePicker để các ô thẳng cột.</summary>
-        static Label FirstLabel(string text)
+        public ReportFilterBar(IList<ReportSource> sources) : this()
         {
-            var l = ReportUi.FieldLabel(text, 80);
-            l.Margin = new Padding(0, 2, 2, 0);
-            return l;
+            SetSources(sources);
+        }
+
+        /// <summary>Danh sách loại sự kiện chọn được.</summary>
+        public void SetSources(IList<ReportSource> sources)
+        {
+            cbxSource.Items.Clear();
+            foreach (var s in sources) cbxSource.Items.Add(s);
+            if (cbxSource.Items.Count > 0) cbxSource.SelectedIndex = 0;
+            platePanel.Visible = Source != null && Source.Kind == SourceKind.Plate;
+        }
+
+        /// <summary>Chữ tiếng Anh khi chạy ở ngôn ngữ en-US (giao diện thiết kế dùng tiếng Việt).</summary>
+        void ApplyLanguage()
+        {
+            if (!ReportText.En) return;
+            lblSource.Text = "Event type:";
+            lblSort.Text = "Sort:";
+            cbxSort.Items[0] = "Newest first";
+            cbxSort.Items[1] = "Oldest first";
+            lblPlate.Text = "Plate:";
+            lblVehicle.Text = "Vehicle:";
+            lblPlateColor.Text = "Plate color:";
+            btnSearch.Text = "Search";
+            btnExcel.Text = "Excel";
+            btnPdf.Text = "PDF";
+            btnCsv.Text = "CSV";
+        }
+
+        void cbxSource_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            platePanel.Visible = Source != null && Source.Kind == SourceKind.Plate;
+            SourceChanged?.Invoke(this, EventArgs.Empty);
+        }
+
+        void btnSearch_Click(object sender, EventArgs e) { SearchClicked?.Invoke(this, EventArgs.Empty); }
+        void btnExcel_Click(object sender, EventArgs e) { ExportClicked?.Invoke(this, ExportFormat.Excel); }
+        void btnPdf_Click(object sender, EventArgs e) { ExportClicked?.Invoke(this, ExportFormat.Pdf); }
+        void btnCsv_Click(object sender, EventArgs e) { ExportClicked?.Invoke(this, ExportFormat.Csv); }
+
+        void txtPlate_KeyDown(object sender, KeyEventArgs e)
+        {
+            if (e.KeyCode != Keys.Enter) return;
+            e.SuppressKeyPress = true;
+            SearchClicked?.Invoke(this, EventArgs.Empty);
         }
 
         public ReportSource Source { get { return cbxSource.SelectedItem as ReportSource; } }

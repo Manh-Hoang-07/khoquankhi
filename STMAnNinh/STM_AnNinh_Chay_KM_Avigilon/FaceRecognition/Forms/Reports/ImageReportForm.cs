@@ -15,37 +15,37 @@ namespace STM_AnNinh.Forms.Reports
     /// Báo cáo ảnh: kết quả tìm theo bộ lọc hiển thị dạng lưới ảnh nhỏ, có phân trang; bấm đúp để xem ảnh lớn;
     /// chuột phải ô biển số để đăng ký biển số; xuất Excel / PDF có ảnh (giới hạn số ảnh) hoặc CSV.
     /// </summary>
-    public class ImageReportForm : Form
+    public partial class ImageReportForm : Form
     {
         const int PageSize = 48;
 
-        readonly ReportFilterBar filter;
-        readonly ReportPager pager = new ReportPager(PageSize);
-        readonly ImageTileGrid tiles = new ImageTileGrid { Dock = DockStyle.Fill };
-        readonly ContextMenuStrip menu = new ContextMenuStrip();
 
         EventQuery query;
         int session;
 
-        public ImageReportForm(ReportSource initial = null)
+        public ImageReportForm() : this(null)
         {
-            ReportUi.StyleForm(this, ReportText.T("BÁO CÁO ẢNH", "IMAGE REPORT"));
-            filter = new ReportFilterBar(ReportSource.ForEventReports());
+        }
+
+        public ImageReportForm(ReportSource initial)
+        {
+            InitializeComponent();
+            if (ReportText.En) Text = lblTitle.Text = "IMAGE REPORT";
+            pager.PageSize = PageSize;
+            filter.SetSources(ReportSource.ForEventReports());
             if (initial != null) filter.SelectSource(initial);
-            tiles.ContextMenuStrip = menu;
-
-            Controls.Add(tiles);
-            Controls.Add(pager);
-            Controls.Add(filter);
-            Controls.Add(ReportUi.TitleBar(Text));
-
-            filter.SearchClicked += (s, e) => Search();
-            filter.ExportClicked += (s, f) => Export(f);
-            pager.PageRequested += (s, p) => LoadPage(p);
-            tiles.ItemActivated += (s, e) => ViewImages(e);
-            menu.Opening += (s, e) => BuildMenu(e);
-            KeyDown += (s, e) => { if (e.KeyCode == Keys.Escape) Close(); else if (e.KeyCode == Keys.F5) Search(); };
             pager.Status = ReportText.T("Chọn điều kiện rồi bấm Tìm kiếm. Bấm đúp vào ảnh để xem ảnh lớn.", "Choose the conditions and press Search. Double-click an image to enlarge it.");
+        }
+
+        void filter_SearchClicked(object sender, EventArgs e) { Search(); }
+        void filter_ExportClicked(object sender, ExportFormat f) { Export(f); }
+        void pager_PageRequested(object sender, int p) { LoadPage(p); }
+        void tiles_ItemActivated(object sender, EventItem e) { ViewImages(e); }
+        void menu_Opening(object sender, System.ComponentModel.CancelEventArgs e) { BuildMenu(e); }
+
+        void ImageReportForm_KeyDown(object sender, KeyEventArgs e)
+        {
+            if (e.KeyCode == Keys.Escape) Close(); else if (e.KeyCode == Keys.F5) Search();
         }
 
         protected override async void OnLoad(EventArgs e)

@@ -11,47 +11,47 @@ using STM_AnNinh.Core.Reports;
 namespace STM_AnNinh.Forms.Reports
 {
     /// <summary>Xem ảnh lớn của một sự kiện (có thể nhiều ảnh: phương tiện, toàn cảnh, biển số) và lưu ảnh ra file.</summary>
-    public class ImageViewerForm : Form
+    public partial class ImageViewerForm : Form
     {
-        readonly PictureBox pic = new PictureBox { Dock = DockStyle.Fill, SizeMode = PictureBoxSizeMode.Zoom, BackColor = Color.FromArgb(30, 30, 30) };
-        readonly FlowLayoutPanel bar = new FlowLayoutPanel { Dock = DockStyle.Bottom, Height = 40, Padding = new Padding(6, 6, 6, 0), BackColor = Color.FromArgb(245, 245, 245) };
         readonly List<KeyValuePair<string, string>> images;
         string currentPath;
+
+        public ImageViewerForm() : this("", new KeyValuePair<string, string>[0])
+        {
+        }
 
         /// <param name="images">(tên ảnh, đường dẫn) — ảnh không tồn tại sẽ bị bỏ qua.</param>
         public ImageViewerForm(string title, IEnumerable<KeyValuePair<string, string>> images)
         {
+            InitializeComponent();
             this.images = images.Where(i => !string.IsNullOrEmpty(i.Value) && SafeExists(i.Value)).ToList();
             Text = title;
-            Font = ReportUi.NormalFont;
-            StartPosition = FormStartPosition.CenterParent;
-            Size = new Size(1200, 820);
-            KeyPreview = true;
-            ShowIcon = false;
-            ShowInTaskbar = false;
+            if (ReportText.En) { btnSave.Text = "Save image..."; btnClose.Text = "Close"; }
 
+            // mỗi ảnh một nút chuyển ảnh, đặt trước nút Lưu ảnh
+            int at = 0;
             foreach (var img in this.images)
             {
                 var b = ReportUi.Button(img.Key);
                 string path = img.Value;
                 b.Click += (s, e) => ShowImage(path);
                 bar.Controls.Add(b);
+                bar.Controls.SetChildIndex(b, at++);
             }
-            var btnSave = ReportUi.Button(ReportText.T("Lưu ảnh...", "Save image..."));
-            btnSave.Click += (s, e) => SaveCurrent();
-            bar.Controls.Add(btnSave);
-            var btnClose = ReportUi.Button(ReportText.T("Đóng", "Close"), 80);
-            btnClose.Click += (s, e) => Close();
-            bar.Controls.Add(btnClose);
-
-            Controls.Add(pic);
-            Controls.Add(bar);
-            KeyDown += (s, e) => { if (e.KeyCode == Keys.Escape) Close(); };
-            pic.DoubleClick += (s, e) => WindowState = WindowState == FormWindowState.Maximized ? FormWindowState.Normal : FormWindowState.Maximized;
 
             if (this.images.Count > 0) ShowImage(this.images[0].Value);
             else btnSave.Enabled = false;
         }
+
+        void ImageViewerForm_KeyDown(object sender, KeyEventArgs e) { if (e.KeyCode == Keys.Escape) Close(); }
+
+        void pic_DoubleClick(object sender, EventArgs e)
+        {
+            WindowState = WindowState == FormWindowState.Maximized ? FormWindowState.Normal : FormWindowState.Maximized;
+        }
+
+        void btnSave_Click(object sender, EventArgs e) { SaveCurrent(); }
+        void btnClose_Click(object sender, EventArgs e) { Close(); }
 
         void ShowImage(string path)
         {

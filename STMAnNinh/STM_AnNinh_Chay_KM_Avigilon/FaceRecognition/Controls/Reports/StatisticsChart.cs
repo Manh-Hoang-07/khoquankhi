@@ -18,7 +18,18 @@ namespace STM_AnNinh.Controls.Reports
 
         public static Chart Create()
         {
-            var chart = new Chart { BackColor = Color.White };
+            var chart = new Chart();
+            Style(chart);
+            return chart;
+        }
+
+        /// <summary>Kiểu hiển thị chung của biểu đồ (vùng vẽ, trục, chú thích, tiêu đề); dùng cho biểu đồ trên form và biểu đồ xuất file.</summary>
+        public static void Style(Chart chart)
+        {
+            chart.BackColor = Color.White;
+            chart.ChartAreas.Clear();
+            chart.Legends.Clear();
+            chart.Titles.Clear();
             var area = new ChartArea("main") { BackColor = Color.White };
             area.AxisX.MajorGrid.Enabled = false;
             area.AxisX.Interval = 1;
@@ -32,7 +43,6 @@ namespace STM_AnNinh.Controls.Reports
             chart.ChartAreas.Add(area);
             chart.Legends.Add(new Legend("legend") { Docking = Docking.Bottom, Font = new Font("Segoe UI", 8.5F), Alignment = StringAlignment.Center, LegendItemOrder = LegendItemOrder.ReversedSeriesOrder });
             chart.Titles.Add(new Title { Font = new Font("Segoe UI", 10F, FontStyle.Bold), ForeColor = ReportUi.Blue });
-            return chart;
         }
 
         public static void Fill(Chart chart, StatisticsResult r, string title)
