@@ -24,6 +24,7 @@ namespace STM_AnNinh.Models.AI
             tenNhom = "";
             nguongChonTrackbarDoiChieu = -1;
             linkGhiHinh = "";
+            recordSeconds = 25;
             isHienLogo = false;
 
             isVungCam = false;
@@ -118,6 +119,8 @@ namespace STM_AnNinh.Models.AI
         public int maSoHuongGS { get; set; }
         public string viTriCamera { get; set; }
         public string linkGhiHinh { get; set; }
+        /// <summary>Độ dài đoạn video ghi khi có cảnh báo (giây). Cấu hình cũ chưa có thì lấy 25.</summary>
+        public int recordSeconds { get; set; }
         public bool isHienLogo { get; set; }
 
         public bool isVungCam { get; set; }

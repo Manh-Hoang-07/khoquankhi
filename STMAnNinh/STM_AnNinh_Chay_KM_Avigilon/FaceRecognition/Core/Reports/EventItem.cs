@@ -42,6 +42,8 @@ namespace STM_AnNinh.Core.Reports
         /// <summary>Ảnh riêng biển số (chỉ biển số).</summary>
         public string PlateImagePath = "";
         public string ProcessingIp = "";
+        /// <summary>Tọa độ GPS "vĩ độ, kinh độ" của điểm giám sát; rỗng nếu chưa cấu hình.</summary>
+        public string Gps = "";
         /// <summary>Tài liệu biển số gốc trên Elasticsearch (để mở form chi tiết biển số); null với sự kiện khác.</summary>
         public BienSoLuuES PlateDoc;
 
@@ -100,6 +102,7 @@ namespace STM_AnNinh.Core.Reports
                 PlateImagePath = d.PathImageBienSo ?? "",
                 ProcessingIp = d.IPMay ?? "",
                 PlateDoc = d,
+                Gps = FormatGps(d.ViDo.ToString(System.Globalization.CultureInfo.InvariantCulture), d.KinhDo.ToString(System.Globalization.CultureInfo.InvariantCulture)),
             };
             if (!string.IsNullOrEmpty(d.HoTenDoiTuong)) e.Content = d.HoTenDoiTuong;
             else if (!string.IsNullOrEmpty(d.RegOwnerName)) e.Content = d.RegOwnerName;
@@ -126,6 +129,7 @@ namespace STM_AnNinh.Core.Reports
                 ImagePath = Str(r["image_file"]),
                 FullImagePath = Str(r["original_image_file"]),
                 ProcessingIp = Str(r["processing_ip"]),
+                Gps = FormatGps(Str(r["latitude"]), Str(r["longitude"])),
                 Note = Str(r["review_note"]),
             };
             e.Status = ReviewStatusName(r["review_status"], Str(r["reviewer"]));
@@ -145,6 +149,7 @@ namespace STM_AnNinh.Core.Reports
                 ImagePath = Str(r["image_file"]),
                 FullImagePath = Str(r["original_image_file"]),
                 ProcessingIp = Str(r["processing_ip"]),
+                Gps = FormatGps(Str(r["latitude"]), Str(r["longitude"])),
                 Note = Str(r["note"]),
             };
             string name = Str(r["employee_name"]);
@@ -158,6 +163,18 @@ namespace STM_AnNinh.Core.Reports
                 e.Note = string.Join(" - ", new[] { code, dept, e.Note }.Where(s => !string.IsNullOrEmpty(s)));
             }
             return e;
+        }
+
+        /// <summary>"vĩ độ, kinh độ"; rỗng khi thiếu hoặc bằng 0 (camera chưa gắn tọa độ).</summary>
+        public static string FormatGps(string lat, string lon)
+        {
+            lat = (lat ?? "").Trim().Replace(',', '.');
+            lon = (lon ?? "").Trim().Replace(',', '.');
+            double a, b;
+            bool okA = double.TryParse(lat, System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture, out a);
+            bool okB = double.TryParse(lon, System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture, out b);
+            if (!okA || !okB || (a == 0 && b == 0)) return "";
+            return a.ToString("0.######", System.Globalization.CultureInfo.InvariantCulture) + ", " + b.ToString("0.######", System.Globalization.CultureInfo.InvariantCulture);
         }
 
         static string AlertContentName(string c)

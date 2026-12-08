@@ -524,22 +524,53 @@ namespace STM_AnNinh.Core
             return syncID;
         }
 
-        public void ghiHinhFileMp4(string input, string output)
+        /// <summary>
+        /// Ghi một đoạn video từ luồng camera (link ghi hình, thường rtsp://...) ra file mp4, dài <paramref name="seconds"/> giây (5..120, mặc định 25).
+        /// Chạy ffmpeg.exe cạnh phần mềm; không ghi được (chưa có link, thiếu ffmpeg, ffmpeg lỗi) thì ghi log để biết lý do.
+        /// </summary>
+        public void ghiHinhFileMp4(string input, string output, int seconds = 25)
         {
             try
             {
-                //trễ 1giây
-                if (input != "" && !File.Exists(output))
+                if (string.IsNullOrWhiteSpace(input))
                 {
-                    Process process = new Process();
-                    ProcessStartInfo startInfo = new ProcessStartInfo();
-                    startInfo.WindowStyle = ProcessWindowStyle.Hidden;
-                    startInfo.FileName = "cmd.exe";
+                    logger.Warning("Không ghi video: camera chưa nhập 'Link ghi hình' (" + output + ")");
+                    return;
+                }
+                if (File.Exists(output)) return;
+                string ffmpeg = Path.Combine(Application.StartupPath, "ffmpeg.exe");
+                if (!File.Exists(ffmpeg))
+                {
+                    logger.Error("Không ghi video: thiếu " + ffmpeg);
+                    return;
+                }
+                if (seconds <= 0) seconds = 25;
+                seconds = Math.Max(5, Math.Min(120, seconds));
+                input = input.Trim().Trim('"');
+                string dir = Path.GetDirectoryName(output);
+                if (!string.IsNullOrEmpty(dir)) Directory.CreateDirectory(dir);
 
-                    startInfo.Arguments = "/c ffmpeg.exe -i " + input + " -t 12 -c copy " + output;
-                    //ffmpeg.exe -i 
-                    process.StartInfo = startInfo;
-                    process.Start();
+                // rtsp: lấy bằng TCP cho đỡ mất gói; -t đặt SAU -i nên là thời lượng ghi; -movflags để file xem được kể cả khi bị ngắt giữa chừng
+                string args = (input.StartsWith("rtsp", StringComparison.OrdinalIgnoreCase) ? "-rtsp_transport tcp " : "")
+                    + "-y -i \"" + input + "\" -t " + seconds + " -c copy -movflags +faststart \"" + output + "\"";
+                var psi = new ProcessStartInfo(ffmpeg, args)
+                {
+                    WindowStyle = ProcessWindowStyle.Hidden,
+                    CreateNoWindow = true,
+                    UseShellExecute = false,
+                    RedirectStandardError = true,
+                    WorkingDirectory = Application.StartupPath
+                };
+                using (var p = Process.Start(psi))
+                {
+                    // đọc hết stderr (không đọc thì ffmpeg treo khi đầy bộ đệm); giữ lại phần cuối để ghi log khi lỗi
+                    string err = p.StandardError.ReadToEnd();
+                    if (!p.WaitForExit((seconds + 40) * 1000)) { try { p.Kill(); } catch { } }
+                    if (p.HasExited && p.ExitCode != 0)
+                    {
+                        if (err.Length > 600) err = err.Substring(err.Length - 600);
+                        logger.Error("ffmpeg ghi video lỗi (mã " + p.ExitCode + ") " + output + ": " + err.Trim());
+                    }
                 }
             }
             catch (Exception ex)

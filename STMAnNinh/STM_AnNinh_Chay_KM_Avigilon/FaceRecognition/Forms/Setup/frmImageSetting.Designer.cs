@@ -166,6 +166,8 @@
             this.label31 = new System.Windows.Forms.Label();
             this.groupBox8 = new System.Windows.Forms.GroupBox();
             this.txtLinkGhiHinh = new System.Windows.Forms.TextBox();
+            this.lblRecordSeconds = new System.Windows.Forms.Label();
+            this.numRecordSeconds = new System.Windows.Forms.NumericUpDown();
             this.label44 = new System.Windows.Forms.Label();
             this.numGateID = new System.Windows.Forms.NumericUpDown();
             this.numHuongGiamSat = new System.Windows.Forms.NumericUpDown();
@@ -223,6 +225,7 @@
             this.groupBox8.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.numGateID)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.numHuongGiamSat)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.numRecordSeconds)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.numIDDiemXuLy)).BeginInit();
             this.groupBox7.SuspendLayout();
             this.SuspendLayout();
@@ -1416,6 +1419,8 @@
             // 
             resources.ApplyResources(this.groupBox8, "groupBox8");
             this.groupBox8.Controls.Add(this.txtLinkGhiHinh);
+            this.groupBox8.Controls.Add(this.lblRecordSeconds);
+            this.groupBox8.Controls.Add(this.numRecordSeconds);
             this.groupBox8.Controls.Add(this.label44);
             this.groupBox8.Controls.Add(this.numGateID);
             this.groupBox8.Controls.Add(this.numHuongGiamSat);
@@ -1430,7 +1435,33 @@
             // 
             resources.ApplyResources(this.txtLinkGhiHinh, "txtLinkGhiHinh");
             this.txtLinkGhiHinh.Name = "txtLinkGhiHinh";
-            // 
+            //
+            // lblRecordSeconds
+            //
+            resources.ApplyResources(this.lblRecordSeconds, "lblRecordSeconds");
+            this.lblRecordSeconds.ForeColor = System.Drawing.Color.Black;
+            this.lblRecordSeconds.Name = "lblRecordSeconds";
+            //
+            // numRecordSeconds
+            //
+            resources.ApplyResources(this.numRecordSeconds, "numRecordSeconds");
+            this.numRecordSeconds.Maximum = new decimal(new int[] {
+            120,
+            0,
+            0,
+            0});
+            this.numRecordSeconds.Minimum = new decimal(new int[] {
+            5,
+            0,
+            0,
+            0});
+            this.numRecordSeconds.Name = "numRecordSeconds";
+            this.numRecordSeconds.Value = new decimal(new int[] {
+            25,
+            0,
+            0,
+            0});
+            //
             // label44
             // 
             resources.ApplyResources(this.label44, "label44");
@@ -1616,6 +1647,7 @@
             this.groupBox8.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.numGateID)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.numHuongGiamSat)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.numRecordSeconds)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.numIDDiemXuLy)).EndInit();
             this.groupBox7.ResumeLayout(false);
             this.groupBox7.PerformLayout();
@@ -1750,6 +1782,8 @@
         private System.Windows.Forms.Label label44;
         private System.Windows.Forms.NumericUpDown numGateID;
         private System.Windows.Forms.NumericUpDown numHuongGiamSat;
+        private System.Windows.Forms.Label lblRecordSeconds;
+        private System.Windows.Forms.NumericUpDown numRecordSeconds;
         private System.Windows.Forms.Label label23;
         private System.Windows.Forms.Label label26;
         private System.Windows.Forms.NumericUpDown numIDDiemXuLy;

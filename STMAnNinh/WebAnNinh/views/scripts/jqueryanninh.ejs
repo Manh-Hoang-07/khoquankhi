@@ -276,7 +276,10 @@
 
       $(e.currentTarget).find('#lblThoiGian_modal').text($(e.relatedTarget).data('thoigian'));
       $(e.currentTarget).find('#lblViTri_modal').text($(e.relatedTarget).data('vitri'));
-
+      var gps = String($(e.relatedTarget).data('gps') || '').trim();
+      $(e.currentTarget).find('#divGps_modal').attr("hidden", gps === '');
+      $(e.currentTarget).find('#lnkGps_modal').text(gps).attr("href", gps === '' ? '#' : 'https://www.google.com/maps?q=' + encodeURIComponent(gps.replace(/ /g, '')));
+      $(e.currentTarget).find('#btnVideo').text('Xem video');
 
       $(e.currentTarget).find('#lblDeltaTime_modal').text(0);
 

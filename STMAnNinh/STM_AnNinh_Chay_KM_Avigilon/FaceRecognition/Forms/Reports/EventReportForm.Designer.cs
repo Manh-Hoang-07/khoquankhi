@@ -56,7 +56,7 @@ namespace STM_AnNinh.Forms.Reports
             // 
             this.split.Dock = System.Windows.Forms.DockStyle.Fill;
             this.split.FixedPanel = System.Windows.Forms.FixedPanel.Panel2;
-            this.split.Location = new System.Drawing.Point(0, 250);
+            this.split.Location = new System.Drawing.Point(0, 199);
             this.split.Name = "split";
             // 
             // split.Panel1
@@ -67,7 +67,7 @@ namespace STM_AnNinh.Forms.Reports
             // 
             this.split.Panel2.Controls.Add(this.preview);
             this.split.Panel2.Padding = new System.Windows.Forms.Padding(4, 0, 0, 0);
-            this.split.Size = new System.Drawing.Size(1000, 354);
+            this.split.Size = new System.Drawing.Size(1000, 405);
             this.split.SplitterDistance = 580;
             this.split.TabIndex = 0;
             // 
@@ -77,7 +77,7 @@ namespace STM_AnNinh.Forms.Reports
             this.grid.Dock = System.Windows.Forms.DockStyle.Fill;
             this.grid.Location = new System.Drawing.Point(0, 0);
             this.grid.Name = "grid";
-            this.grid.Size = new System.Drawing.Size(580, 354);
+            this.grid.Size = new System.Drawing.Size(580, 405);
             this.grid.TabIndex = 0;
             this.grid.CellDoubleClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.grid_CellDoubleClick);
             this.grid.SelectionChanged += new System.EventHandler(this.grid_SelectionChanged);
@@ -98,16 +98,16 @@ namespace STM_AnNinh.Forms.Reports
             this.preview.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 80F));
             this.preview.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 38F));
             this.preview.RowStyles.Add(new System.Windows.Forms.RowStyle());
-            this.preview.Size = new System.Drawing.Size(412, 354);
+            this.preview.Size = new System.Drawing.Size(412, 405);
             this.preview.TabIndex = 0;
             // 
             // picMain
             // 
-            this.picMain.BackColor = System.Drawing.Color.FromArgb(40, 40, 40);
+            this.picMain.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(40)))), ((int)(((byte)(40)))), ((int)(((byte)(40)))));
             this.picMain.Dock = System.Windows.Forms.DockStyle.Fill;
             this.picMain.Location = new System.Drawing.Point(3, 3);
             this.picMain.Name = "picMain";
-            this.picMain.Size = new System.Drawing.Size(406, 160);
+            this.picMain.Size = new System.Drawing.Size(406, 169);
             this.picMain.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
             this.picMain.TabIndex = 0;
             this.picMain.TabStop = false;
@@ -116,7 +116,7 @@ namespace STM_AnNinh.Forms.Reports
             // 
             this.picPlate.BackColor = System.Drawing.Color.White;
             this.picPlate.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.picPlate.Location = new System.Drawing.Point(3, 169);
+            this.picPlate.Location = new System.Drawing.Point(3, 178);
             this.picPlate.Name = "picPlate";
             this.picPlate.Size = new System.Drawing.Size(406, 74);
             this.picPlate.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
@@ -126,10 +126,10 @@ namespace STM_AnNinh.Forms.Reports
             // lblInfo
             // 
             this.lblInfo.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.lblInfo.Location = new System.Drawing.Point(3, 249);
+            this.lblInfo.Location = new System.Drawing.Point(3, 255);
             this.lblInfo.Name = "lblInfo";
             this.lblInfo.Padding = new System.Windows.Forms.Padding(4);
-            this.lblInfo.Size = new System.Drawing.Size(406, 60);
+            this.lblInfo.Size = new System.Drawing.Size(406, 107);
             this.lblInfo.TabIndex = 2;
             // 
             // flowActions
@@ -139,18 +139,19 @@ namespace STM_AnNinh.Forms.Reports
             this.flowActions.Controls.Add(this.btnDetail);
             this.flowActions.Controls.Add(this.btnRegBlack);
             this.flowActions.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.flowActions.Location = new System.Drawing.Point(3, 315);
+            this.flowActions.Location = new System.Drawing.Point(3, 365);
             this.flowActions.Name = "flowActions";
             this.flowActions.Padding = new System.Windows.Forms.Padding(0, 4, 0, 4);
-            this.flowActions.Size = new System.Drawing.Size(406, 36);
+            this.flowActions.Size = new System.Drawing.Size(406, 37);
             this.flowActions.TabIndex = 3;
             // 
             // btnView
             // 
             this.btnView.AutoSize = true;
+            this.btnView.Location = new System.Drawing.Point(3, 4);
             this.btnView.Margin = new System.Windows.Forms.Padding(3, 0, 3, 0);
             this.btnView.Name = "btnView";
-            this.btnView.Size = new System.Drawing.Size(83, 28);
+            this.btnView.Size = new System.Drawing.Size(84, 28);
             this.btnView.TabIndex = 0;
             this.btnView.Text = "Xem ảnh lớn";
             this.btnView.UseVisualStyleBackColor = true;
@@ -159,6 +160,7 @@ namespace STM_AnNinh.Forms.Reports
             // btnDetail
             // 
             this.btnDetail.AutoSize = true;
+            this.btnDetail.Location = new System.Drawing.Point(93, 4);
             this.btnDetail.Margin = new System.Windows.Forms.Padding(3, 0, 3, 0);
             this.btnDetail.Name = "btnDetail";
             this.btnDetail.Size = new System.Drawing.Size(80, 28);
@@ -170,9 +172,10 @@ namespace STM_AnNinh.Forms.Reports
             // btnRegBlack
             // 
             this.btnRegBlack.AutoSize = true;
+            this.btnRegBlack.Location = new System.Drawing.Point(179, 4);
             this.btnRegBlack.Margin = new System.Windows.Forms.Padding(3, 0, 3, 0);
             this.btnRegBlack.Name = "btnRegBlack";
-            this.btnRegBlack.Size = new System.Drawing.Size(150, 28);
+            this.btnRegBlack.Size = new System.Drawing.Size(153, 28);
             this.btnRegBlack.TabIndex = 2;
             this.btnRegBlack.Text = "Đăng ký biển số cảnh báo";
             this.btnRegBlack.UseVisualStyleBackColor = true;
@@ -180,12 +183,13 @@ namespace STM_AnNinh.Forms.Reports
             // 
             // pager
             // 
-            this.pager.BackColor = System.Drawing.Color.FromArgb(245, 245, 245);
+            this.pager.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(245)))), ((int)(((byte)(245)))), ((int)(((byte)(245)))));
             this.pager.Dock = System.Windows.Forms.DockStyle.Bottom;
             this.pager.Font = new System.Drawing.Font("Segoe UI", 9F);
             this.pager.Location = new System.Drawing.Point(0, 604);
             this.pager.Name = "pager";
             this.pager.Padding = new System.Windows.Forms.Padding(8, 3, 8, 3);
+            this.pager.PageSize = 100;
             this.pager.Size = new System.Drawing.Size(1000, 36);
             this.pager.TabIndex = 1;
             this.pager.PageRequested += new System.EventHandler<int>(this.pager_PageRequested);
@@ -199,7 +203,7 @@ namespace STM_AnNinh.Forms.Reports
             this.filter.Location = new System.Drawing.Point(0, 36);
             this.filter.Name = "filter";
             this.filter.Padding = new System.Windows.Forms.Padding(8, 6, 8, 4);
-            this.filter.Size = new System.Drawing.Size(1000, 214);
+            this.filter.Size = new System.Drawing.Size(1000, 163);
             this.filter.TabIndex = 2;
             this.filter.SearchClicked += new System.EventHandler(this.filter_SearchClicked);
             this.filter.ExportClicked += new System.EventHandler<STM_AnNinh.Core.Reports.Export.ExportFormat>(this.filter_ExportClicked);
@@ -207,7 +211,7 @@ namespace STM_AnNinh.Forms.Reports
             // 
             // lblTitle
             // 
-            this.lblTitle.BackColor = System.Drawing.Color.FromArgb(0, 79, 159);
+            this.lblTitle.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(79)))), ((int)(((byte)(159)))));
             this.lblTitle.Dock = System.Windows.Forms.DockStyle.Top;
             this.lblTitle.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Bold);
             this.lblTitle.ForeColor = System.Drawing.Color.White;

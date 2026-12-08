@@ -30,7 +30,7 @@ namespace STM_AnNinh.Forms.Reports
             // 
             // pic
             // 
-            this.pic.BackColor = System.Drawing.Color.FromArgb(30, 30, 30);
+            this.pic.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(30)))), ((int)(((byte)(30)))), ((int)(((byte)(30)))));
             this.pic.Dock = System.Windows.Forms.DockStyle.Fill;
             this.pic.Location = new System.Drawing.Point(0, 0);
             this.pic.Name = "pic";
@@ -42,7 +42,7 @@ namespace STM_AnNinh.Forms.Reports
             // 
             // bar
             // 
-            this.bar.BackColor = System.Drawing.Color.FromArgb(245, 245, 245);
+            this.bar.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(245)))), ((int)(((byte)(245)))), ((int)(((byte)(245)))));
             this.bar.Controls.Add(this.btnSave);
             this.bar.Controls.Add(this.btnClose);
             this.bar.Dock = System.Windows.Forms.DockStyle.Bottom;
@@ -55,6 +55,7 @@ namespace STM_AnNinh.Forms.Reports
             // btnSave
             // 
             this.btnSave.AutoSize = true;
+            this.btnSave.Location = new System.Drawing.Point(9, 6);
             this.btnSave.Margin = new System.Windows.Forms.Padding(3, 0, 3, 0);
             this.btnSave.Name = "btnSave";
             this.btnSave.Size = new System.Drawing.Size(77, 28);
@@ -65,6 +66,7 @@ namespace STM_AnNinh.Forms.Reports
             // 
             // btnClose
             // 
+            this.btnClose.Location = new System.Drawing.Point(92, 6);
             this.btnClose.Margin = new System.Windows.Forms.Padding(3, 0, 3, 0);
             this.btnClose.Name = "btnClose";
             this.btnClose.Size = new System.Drawing.Size(80, 28);
@@ -80,6 +82,7 @@ namespace STM_AnNinh.Forms.Reports
             this.Controls.Add(this.pic);
             this.Controls.Add(this.bar);
             this.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.ForeColor = System.Drawing.Color.GhostWhite;
             this.KeyPreview = true;
             this.Name = "ImageViewerForm";
             this.ShowIcon = false;

@@ -155,6 +155,8 @@ namespace STM_AnNinh.Forms.Records
                             fileAnhGoc = imageFile;
                             ipMayXuLy = dtr["processing_ip"].ToString();
                             recodingPath = imageFile + ".mp4";
+                            // chỉ cảnh báo AI (2..8: đánh nhau, vùng cấm, đám đông, vũ khí, ngã, khói cháy, che camera); khuôn mặt (0), biển số (1, 9..11) không có nút
+                            btnVideo.Visible = !string.IsNullOrEmpty(imageFile) && loaiBaoCao >= 2 && loaiBaoCao <= 8;
                             await AppState.configs.hienAnh(imageFile, picAnhDoiTuong, ipMayXuLy);
 
                             if (loaiBaoCao == 7 || loaiBaoCao == 1)
@@ -210,8 +212,47 @@ namespace STM_AnNinh.Forms.Records
         }
 
 
-        private void btnVideo_Click(object sender, EventArgs e)
+        /// <summary>Mở video đoạn cảnh báo (file .mp4 cạnh ảnh) bằng trình phát mặc định; file trên máy xử lý khác thì mở qua web của máy đó (cổng 85).</summary>
+        private async void btnVideo_Click(object sender, EventArgs e)
         {
+            string noVideo = StaticPool.language != "en-US" ? "Chưa có video cho cảnh báo này." : "There is no video for this alert.";
+            btnVideo.Enabled = false;
+            try
+            {
+                string target = STM_AnNinh.Core.Reports.ReportImages.Locate(recodingPath, ipMayXuLy);
+                bool ok;
+                if (target.StartsWith("http", StringComparison.OrdinalIgnoreCase))
+                    ok = await System.Threading.Tasks.Task.Run(() => UrlExists(target));
+                else
+                    ok = System.IO.File.Exists(target);
+                if (!ok)
+                {
+                    MessageBox.Show(this, noVideo + Environment.NewLine + Environment.NewLine + target, Text, MessageBoxButtons.OK, MessageBoxIcon.Information);
+                    return;
+                }
+                System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo(target) { UseShellExecute = true });
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(this, ex.Message, Text, MessageBoxButtons.OK, MessageBoxIcon.Warning);
+            }
+            finally
+            {
+                btnVideo.Enabled = true;
+            }
+        }
+
+        static bool UrlExists(string url)
+        {
+            try
+            {
+                var req = (System.Net.HttpWebRequest)System.Net.WebRequest.Create(url);
+                req.Method = "HEAD";
+                req.Timeout = 5000;
+                using (var resp = (System.Net.HttpWebResponse)req.GetResponse())
+                    return resp.StatusCode == System.Net.HttpStatusCode.OK;
+            }
+            catch (Exception) { return false; }
         }
 
         private void btnBatZoom_Click(object sender, EventArgs e)

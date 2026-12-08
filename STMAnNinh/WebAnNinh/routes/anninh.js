@@ -203,6 +203,7 @@ async function baocaoanninhTimKiem(req, res, typeKey, dateFrom, dateTo, cameraIn
             VehicleImagePath: GetLinkAnh(r.FileAnh, ipMayXuLy, isIPNoiMang),
             PanoramaImagePath: GetLinkAnh(r.FileAnhGoc, ipMayXuLy, isIPNoiMang),
             anninhPath: GetLinkAnh(r.FileAnh, ipMayXuLy, isIPNoiMang),
+            Gps: FormatGps(r.ViDo, r.KinhDo),
             RecordingPath: '',
             TenCam: tencam,
             LaneLocation: r.ViTri,
@@ -221,6 +222,14 @@ async function baocaoanninhTimKiem(req, res, typeKey, dateFrom, dateTo, cameraIn
         currentUser: req.user,
         reqbody: reqbody
     }));
+}
+
+// "vĩ độ, kinh độ"; rỗng khi thiếu hoặc bằng 0 (camera chưa gắn tọa độ)
+function FormatGps(lat, lon) {
+  var a = parseFloat(String(lat == null ? "" : lat).replace(",", "."));
+  var b = parseFloat(String(lon == null ? "" : lon).replace(",", "."));
+  if (!isFinite(a) || !isFinite(b) || (a === 0 && b === 0)) return "";
+  return +a.toFixed(6) + ", " + +b.toFixed(6);
 }
 
 function GetLinkAnh(path, ipMayXuLy, isIPNoiMang)

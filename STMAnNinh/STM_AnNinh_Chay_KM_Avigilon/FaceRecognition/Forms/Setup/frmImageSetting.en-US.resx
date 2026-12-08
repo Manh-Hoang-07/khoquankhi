@@ -737,6 +737,15 @@
   <data name="label23.Text" xml:space="preserve">
     <value>Location code</value>
   </data>
+  <data name="lblRecordSeconds.Location" type="System.Drawing.Point, System.Drawing">
+    <value>251, 31</value>
+  </data>
+  <data name="lblRecordSeconds.Size" type="System.Drawing.Size, System.Drawing">
+    <value>90, 17</value>
+  </data>
+  <data name="lblRecordSeconds.Text" xml:space="preserve">
+    <value>Clip length (s)</value>
+  </data>
   <data name="label26.Location" type="System.Drawing.Point, System.Drawing">
     <value>248, 62</value>
   </data>

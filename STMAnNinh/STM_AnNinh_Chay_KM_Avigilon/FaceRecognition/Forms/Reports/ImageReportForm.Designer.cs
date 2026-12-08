@@ -37,24 +37,25 @@ namespace STM_AnNinh.Forms.Reports
             // tiles
             // 
             this.tiles.AutoScroll = true;
-            this.tiles.BackColor = System.Drawing.Color.FromArgb(245, 245, 245);
+            this.tiles.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(245)))), ((int)(((byte)(245)))), ((int)(((byte)(245)))));
             this.tiles.ContextMenuStrip = this.menu;
             this.tiles.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.tiles.Location = new System.Drawing.Point(0, 250);
+            this.tiles.Location = new System.Drawing.Point(0, 199);
             this.tiles.Name = "tiles";
             this.tiles.Padding = new System.Windows.Forms.Padding(6);
-            this.tiles.Size = new System.Drawing.Size(1000, 300);
+            this.tiles.Size = new System.Drawing.Size(1000, 405);
             this.tiles.TabIndex = 0;
             this.tiles.ItemActivated += new System.EventHandler<STM_AnNinh.Core.Reports.EventItem>(this.tiles_ItemActivated);
             // 
             // pager
             // 
-            this.pager.BackColor = System.Drawing.Color.FromArgb(245, 245, 245);
+            this.pager.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(245)))), ((int)(((byte)(245)))), ((int)(((byte)(245)))));
             this.pager.Dock = System.Windows.Forms.DockStyle.Bottom;
             this.pager.Font = new System.Drawing.Font("Segoe UI", 9F);
             this.pager.Location = new System.Drawing.Point(0, 604);
             this.pager.Name = "pager";
             this.pager.Padding = new System.Windows.Forms.Padding(8, 3, 8, 3);
+            this.pager.PageSize = 100;
             this.pager.Size = new System.Drawing.Size(1000, 36);
             this.pager.TabIndex = 1;
             this.pager.PageRequested += new System.EventHandler<int>(this.pager_PageRequested);
@@ -68,14 +69,14 @@ namespace STM_AnNinh.Forms.Reports
             this.filter.Location = new System.Drawing.Point(0, 36);
             this.filter.Name = "filter";
             this.filter.Padding = new System.Windows.Forms.Padding(8, 6, 8, 4);
-            this.filter.Size = new System.Drawing.Size(1000, 214);
+            this.filter.Size = new System.Drawing.Size(1000, 163);
             this.filter.TabIndex = 2;
             this.filter.SearchClicked += new System.EventHandler(this.filter_SearchClicked);
             this.filter.ExportClicked += new System.EventHandler<STM_AnNinh.Core.Reports.Export.ExportFormat>(this.filter_ExportClicked);
             // 
             // lblTitle
             // 
-            this.lblTitle.BackColor = System.Drawing.Color.FromArgb(0, 79, 159);
+            this.lblTitle.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(79)))), ((int)(((byte)(159)))));
             this.lblTitle.Dock = System.Windows.Forms.DockStyle.Top;
             this.lblTitle.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Bold);
             this.lblTitle.ForeColor = System.Drawing.Color.White;

@@ -68,7 +68,7 @@ namespace STM_AnNinh.Forms.Reports
             // split
             // 
             this.split.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.split.Location = new System.Drawing.Point(0, 250);
+            this.split.Location = new System.Drawing.Point(0, 229);
             this.split.Name = "split";
             this.split.Orientation = System.Windows.Forms.Orientation.Horizontal;
             // 
@@ -80,17 +80,16 @@ namespace STM_AnNinh.Forms.Reports
             // 
             this.split.Panel2.BackColor = System.Drawing.Color.White;
             this.split.Panel2.Controls.Add(this.chart);
-            this.split.Size = new System.Drawing.Size(1000, 364);
-            this.split.SplitterDistance = 180;
+            this.split.Size = new System.Drawing.Size(1000, 385);
+            this.split.SplitterDistance = 190;
             this.split.TabIndex = 0;
             // 
             // grid
             // 
-            this.grid.AllowUserToOrderColumns = false;
             this.grid.Dock = System.Windows.Forms.DockStyle.Fill;
             this.grid.Location = new System.Drawing.Point(0, 0);
             this.grid.Name = "grid";
-            this.grid.Size = new System.Drawing.Size(1000, 180);
+            this.grid.Size = new System.Drawing.Size(1000, 190);
             this.grid.TabIndex = 0;
             // 
             // chart
@@ -98,13 +97,13 @@ namespace STM_AnNinh.Forms.Reports
             this.chart.Dock = System.Windows.Forms.DockStyle.Fill;
             this.chart.Location = new System.Drawing.Point(0, 0);
             this.chart.Name = "chart";
-            this.chart.Size = new System.Drawing.Size(1000, 180);
+            this.chart.Size = new System.Drawing.Size(1000, 191);
             this.chart.TabIndex = 0;
             this.chart.Text = "chart";
             // 
             // lblStatus
             // 
-            this.lblStatus.BackColor = System.Drawing.Color.FromArgb(240, 240, 240);
+            this.lblStatus.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(240)))), ((int)(((byte)(240)))), ((int)(((byte)(240)))));
             this.lblStatus.Dock = System.Windows.Forms.DockStyle.Bottom;
             this.lblStatus.Location = new System.Drawing.Point(0, 614);
             this.lblStatus.Name = "lblStatus";
@@ -122,7 +121,7 @@ namespace STM_AnNinh.Forms.Reports
             this.pnlTop.Location = new System.Drawing.Point(0, 36);
             this.pnlTop.Name = "pnlTop";
             this.pnlTop.Padding = new System.Windows.Forms.Padding(8, 6, 8, 4);
-            this.pnlTop.Size = new System.Drawing.Size(1000, 214);
+            this.pnlTop.Size = new System.Drawing.Size(1000, 193);
             this.pnlTop.TabIndex = 2;
             // 
             // flowRoot
@@ -136,7 +135,7 @@ namespace STM_AnNinh.Forms.Reports
             this.flowRoot.FlowDirection = System.Windows.Forms.FlowDirection.TopDown;
             this.flowRoot.Location = new System.Drawing.Point(8, 6);
             this.flowRoot.Name = "flowRoot";
-            this.flowRoot.Size = new System.Drawing.Size(900, 200);
+            this.flowRoot.Size = new System.Drawing.Size(966, 180);
             this.flowRoot.TabIndex = 0;
             this.flowRoot.WrapContents = false;
             // 
@@ -147,7 +146,7 @@ namespace STM_AnNinh.Forms.Reports
             this.time.Font = new System.Drawing.Font("Segoe UI", 9F);
             this.time.Location = new System.Drawing.Point(3, 3);
             this.time.Name = "time";
-            this.time.Size = new System.Drawing.Size(560, 90);
+            this.time.Size = new System.Drawing.Size(475, 82);
             this.time.TabIndex = 0;
             this.time.RangeChanged += new System.EventHandler(this.time_RangeChanged);
             // 
@@ -162,15 +161,16 @@ namespace STM_AnNinh.Forms.Reports
             this.flowRow.Controls.Add(this.cbxGrouping);
             this.flowRow.Controls.Add(this.lblCamera);
             this.flowRow.Controls.Add(this.cbxCamera);
-            this.flowRow.Location = new System.Drawing.Point(3, 99);
+            this.flowRow.Location = new System.Drawing.Point(0, 90);
             this.flowRow.Margin = new System.Windows.Forms.Padding(0, 2, 0, 0);
             this.flowRow.Name = "flowRow";
-            this.flowRow.Size = new System.Drawing.Size(900, 28);
+            this.flowRow.Size = new System.Drawing.Size(966, 26);
             this.flowRow.TabIndex = 1;
             this.flowRow.WrapContents = false;
             // 
             // lblSource
             // 
+            this.lblSource.Location = new System.Drawing.Point(0, 2);
             this.lblSource.Margin = new System.Windows.Forms.Padding(0, 2, 2, 0);
             this.lblSource.Name = "lblSource";
             this.lblSource.Size = new System.Drawing.Size(80, 24);
@@ -182,6 +182,7 @@ namespace STM_AnNinh.Forms.Reports
             // 
             this.cbxSource.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             this.cbxSource.FormattingEnabled = true;
+            this.cbxSource.Location = new System.Drawing.Point(84, 2);
             this.cbxSource.Margin = new System.Windows.Forms.Padding(2, 2, 2, 0);
             this.cbxSource.Name = "cbxSource";
             this.cbxSource.Size = new System.Drawing.Size(220, 23);
@@ -191,10 +192,11 @@ namespace STM_AnNinh.Forms.Reports
             // lblMode
             // 
             this.lblMode.AutoSize = true;
+            this.lblMode.Location = new System.Drawing.Point(312, 2);
             this.lblMode.Margin = new System.Windows.Forms.Padding(6, 2, 2, 0);
             this.lblMode.MinimumSize = new System.Drawing.Size(0, 24);
             this.lblMode.Name = "lblMode";
-            this.lblMode.Size = new System.Drawing.Size(58, 24);
+            this.lblMode.Size = new System.Drawing.Size(60, 24);
             this.lblMode.TabIndex = 2;
             this.lblMode.Text = "Thống kê:";
             this.lblMode.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
@@ -203,6 +205,7 @@ namespace STM_AnNinh.Forms.Reports
             // 
             this.cbxMode.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             this.cbxMode.FormattingEnabled = true;
+            this.cbxMode.Location = new System.Drawing.Point(376, 2);
             this.cbxMode.Margin = new System.Windows.Forms.Padding(2, 2, 2, 0);
             this.cbxMode.Name = "cbxMode";
             this.cbxMode.Size = new System.Drawing.Size(150, 23);
@@ -212,10 +215,11 @@ namespace STM_AnNinh.Forms.Reports
             // lblGrouping
             // 
             this.lblGrouping.AutoSize = true;
+            this.lblGrouping.Location = new System.Drawing.Point(534, 2);
             this.lblGrouping.Margin = new System.Windows.Forms.Padding(6, 2, 2, 0);
             this.lblGrouping.MinimumSize = new System.Drawing.Size(0, 24);
             this.lblGrouping.Name = "lblGrouping";
-            this.lblGrouping.Size = new System.Drawing.Size(57, 24);
+            this.lblGrouping.Size = new System.Drawing.Size(63, 24);
             this.lblGrouping.TabIndex = 4;
             this.lblGrouping.Text = "Gom theo:";
             this.lblGrouping.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
@@ -224,6 +228,7 @@ namespace STM_AnNinh.Forms.Reports
             // 
             this.cbxGrouping.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             this.cbxGrouping.FormattingEnabled = true;
+            this.cbxGrouping.Location = new System.Drawing.Point(601, 2);
             this.cbxGrouping.Margin = new System.Windows.Forms.Padding(2, 2, 2, 0);
             this.cbxGrouping.Name = "cbxGrouping";
             this.cbxGrouping.Size = new System.Drawing.Size(100, 23);
@@ -233,10 +238,11 @@ namespace STM_AnNinh.Forms.Reports
             // lblCamera
             // 
             this.lblCamera.AutoSize = true;
+            this.lblCamera.Location = new System.Drawing.Point(709, 2);
             this.lblCamera.Margin = new System.Windows.Forms.Padding(6, 2, 2, 0);
             this.lblCamera.MinimumSize = new System.Drawing.Size(0, 24);
             this.lblCamera.Name = "lblCamera";
-            this.lblCamera.Size = new System.Drawing.Size(48, 24);
+            this.lblCamera.Size = new System.Drawing.Size(51, 24);
             this.lblCamera.TabIndex = 6;
             this.lblCamera.Text = "Camera:";
             this.lblCamera.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
@@ -245,6 +251,7 @@ namespace STM_AnNinh.Forms.Reports
             // 
             this.cbxCamera.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             this.cbxCamera.FormattingEnabled = true;
+            this.cbxCamera.Location = new System.Drawing.Point(764, 2);
             this.cbxCamera.Margin = new System.Windows.Forms.Padding(2, 2, 2, 0);
             this.cbxCamera.Name = "cbxCamera";
             this.cbxCamera.Size = new System.Drawing.Size(200, 23);
@@ -261,15 +268,16 @@ namespace STM_AnNinh.Forms.Reports
             this.platePanel.Controls.Add(this.cbxPlateColor);
             this.platePanel.Controls.Add(this.lblTop);
             this.platePanel.Controls.Add(this.numTop);
-            this.platePanel.Location = new System.Drawing.Point(3, 131);
+            this.platePanel.Location = new System.Drawing.Point(0, 120);
             this.platePanel.Margin = new System.Windows.Forms.Padding(0, 4, 0, 0);
             this.platePanel.Name = "platePanel";
-            this.platePanel.Size = new System.Drawing.Size(800, 28);
+            this.platePanel.Size = new System.Drawing.Size(730, 26);
             this.platePanel.TabIndex = 2;
             this.platePanel.WrapContents = false;
             // 
             // lblPlate
             // 
+            this.lblPlate.Location = new System.Drawing.Point(0, 2);
             this.lblPlate.Margin = new System.Windows.Forms.Padding(0, 2, 2, 0);
             this.lblPlate.Name = "lblPlate";
             this.lblPlate.Size = new System.Drawing.Size(80, 24);
@@ -280,6 +288,7 @@ namespace STM_AnNinh.Forms.Reports
             // txtPlate
             // 
             this.txtPlate.CharacterCasing = System.Windows.Forms.CharacterCasing.Upper;
+            this.txtPlate.Location = new System.Drawing.Point(84, 3);
             this.txtPlate.Margin = new System.Windows.Forms.Padding(2, 3, 2, 0);
             this.txtPlate.Name = "txtPlate";
             this.txtPlate.Size = new System.Drawing.Size(120, 23);
@@ -289,10 +298,11 @@ namespace STM_AnNinh.Forms.Reports
             // lblVehicle
             // 
             this.lblVehicle.AutoSize = true;
+            this.lblVehicle.Location = new System.Drawing.Point(212, 2);
             this.lblVehicle.Margin = new System.Windows.Forms.Padding(6, 2, 2, 0);
             this.lblVehicle.MinimumSize = new System.Drawing.Size(0, 24);
             this.lblVehicle.Name = "lblVehicle";
-            this.lblVehicle.Size = new System.Drawing.Size(54, 24);
+            this.lblVehicle.Size = new System.Drawing.Size(46, 24);
             this.lblVehicle.TabIndex = 2;
             this.lblVehicle.Text = "Loại xe:";
             this.lblVehicle.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
@@ -301,6 +311,7 @@ namespace STM_AnNinh.Forms.Reports
             // 
             this.cbxVehicleType.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             this.cbxVehicleType.FormattingEnabled = true;
+            this.cbxVehicleType.Location = new System.Drawing.Point(262, 2);
             this.cbxVehicleType.Margin = new System.Windows.Forms.Padding(2, 2, 2, 0);
             this.cbxVehicleType.Name = "cbxVehicleType";
             this.cbxVehicleType.Size = new System.Drawing.Size(130, 23);
@@ -309,6 +320,7 @@ namespace STM_AnNinh.Forms.Reports
             // lblPlateColor
             // 
             this.lblPlateColor.AutoSize = true;
+            this.lblPlateColor.Location = new System.Drawing.Point(400, 2);
             this.lblPlateColor.Margin = new System.Windows.Forms.Padding(6, 2, 2, 0);
             this.lblPlateColor.MinimumSize = new System.Drawing.Size(0, 24);
             this.lblPlateColor.Name = "lblPlateColor";
@@ -321,6 +333,7 @@ namespace STM_AnNinh.Forms.Reports
             // 
             this.cbxPlateColor.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             this.cbxPlateColor.FormattingEnabled = true;
+            this.cbxPlateColor.Location = new System.Drawing.Point(464, 2);
             this.cbxPlateColor.Margin = new System.Windows.Forms.Padding(2, 2, 2, 0);
             this.cbxPlateColor.Name = "cbxPlateColor";
             this.cbxPlateColor.Size = new System.Drawing.Size(90, 23);
@@ -329,25 +342,43 @@ namespace STM_AnNinh.Forms.Reports
             // lblTop
             // 
             this.lblTop.AutoSize = true;
+            this.lblTop.Location = new System.Drawing.Point(562, 2);
             this.lblTop.Margin = new System.Windows.Forms.Padding(6, 2, 2, 0);
             this.lblTop.MinimumSize = new System.Drawing.Size(0, 24);
             this.lblTop.Name = "lblTop";
-            this.lblTop.Size = new System.Drawing.Size(98, 24);
+            this.lblTop.Size = new System.Drawing.Size(92, 24);
             this.lblTop.TabIndex = 6;
             this.lblTop.Text = "Số biển hiển thị:";
             this.lblTop.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             // 
             // numTop
             // 
-            this.numTop.Increment = new decimal(new int[] { 50, 0, 0, 0 });
+            this.numTop.Increment = new decimal(new int[] {
+            50,
+            0,
+            0,
+            0});
+            this.numTop.Location = new System.Drawing.Point(658, 3);
             this.numTop.Margin = new System.Windows.Forms.Padding(2, 3, 2, 0);
-            this.numTop.Maximum = new decimal(new int[] { 10000, 0, 0, 0 });
-            this.numTop.Minimum = new decimal(new int[] { 10, 0, 0, 0 });
+            this.numTop.Maximum = new decimal(new int[] {
+            10000,
+            0,
+            0,
+            0});
+            this.numTop.Minimum = new decimal(new int[] {
+            10,
+            0,
+            0,
+            0});
             this.numTop.Name = "numTop";
             this.numTop.Size = new System.Drawing.Size(70, 23);
             this.numTop.TabIndex = 7;
             this.numTop.ThousandsSeparator = true;
-            this.numTop.Value = new decimal(new int[] { 100, 0, 0, 0 });
+            this.numTop.Value = new decimal(new int[] {
+            100,
+            0,
+            0,
+            0});
             // 
             // flowButtons
             // 
@@ -356,20 +387,21 @@ namespace STM_AnNinh.Forms.Reports
             this.flowButtons.Controls.Add(this.btnExcel);
             this.flowButtons.Controls.Add(this.btnPdf);
             this.flowButtons.Controls.Add(this.btnCsv);
-            this.flowButtons.Location = new System.Drawing.Point(3, 165);
+            this.flowButtons.Location = new System.Drawing.Point(0, 152);
             this.flowButtons.Margin = new System.Windows.Forms.Padding(0, 6, 0, 0);
             this.flowButtons.Name = "flowButtons";
-            this.flowButtons.Size = new System.Drawing.Size(400, 28);
+            this.flowButtons.Size = new System.Drawing.Size(394, 28);
             this.flowButtons.TabIndex = 3;
             this.flowButtons.WrapContents = false;
             // 
             // btnRun
             // 
-            this.btnRun.BackColor = System.Drawing.Color.FromArgb(0, 79, 159);
+            this.btnRun.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(79)))), ((int)(((byte)(159)))));
             this.btnRun.FlatAppearance.BorderSize = 0;
             this.btnRun.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnRun.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
             this.btnRun.ForeColor = System.Drawing.Color.White;
+            this.btnRun.Location = new System.Drawing.Point(3, 0);
             this.btnRun.Margin = new System.Windows.Forms.Padding(3, 0, 3, 0);
             this.btnRun.Name = "btnRun";
             this.btnRun.Size = new System.Drawing.Size(100, 28);
@@ -380,6 +412,7 @@ namespace STM_AnNinh.Forms.Reports
             // 
             // btnExcel
             // 
+            this.btnExcel.Location = new System.Drawing.Point(109, 0);
             this.btnExcel.Margin = new System.Windows.Forms.Padding(3, 0, 3, 0);
             this.btnExcel.Name = "btnExcel";
             this.btnExcel.Size = new System.Drawing.Size(90, 28);
@@ -390,6 +423,7 @@ namespace STM_AnNinh.Forms.Reports
             // 
             // btnPdf
             // 
+            this.btnPdf.Location = new System.Drawing.Point(205, 0);
             this.btnPdf.Margin = new System.Windows.Forms.Padding(3, 0, 3, 0);
             this.btnPdf.Name = "btnPdf";
             this.btnPdf.Size = new System.Drawing.Size(90, 28);
@@ -400,6 +434,7 @@ namespace STM_AnNinh.Forms.Reports
             // 
             // btnCsv
             // 
+            this.btnCsv.Location = new System.Drawing.Point(301, 0);
             this.btnCsv.Margin = new System.Windows.Forms.Padding(3, 0, 3, 0);
             this.btnCsv.Name = "btnCsv";
             this.btnCsv.Size = new System.Drawing.Size(90, 28);
@@ -410,7 +445,7 @@ namespace STM_AnNinh.Forms.Reports
             // 
             // lblTitle
             // 
-            this.lblTitle.BackColor = System.Drawing.Color.FromArgb(0, 79, 159);
+            this.lblTitle.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(79)))), ((int)(((byte)(159)))));
             this.lblTitle.Dock = System.Windows.Forms.DockStyle.Top;
             this.lblTitle.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Bold);
             this.lblTitle.ForeColor = System.Drawing.Color.White;
@@ -456,7 +491,6 @@ namespace STM_AnNinh.Forms.Reports
             this.platePanel.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.numTop)).EndInit();
             this.flowButtons.ResumeLayout(false);
-            this.flowButtons.PerformLayout();
             this.ResumeLayout(false);
             this.PerformLayout();
 

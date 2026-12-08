@@ -4314,6 +4314,36 @@
   <data name="&gt;&gt;label23.ZOrder" xml:space="preserve">
     <value>4</value>
   </data>
+  <data name="lblRecordSeconds.AutoSize" type="System.Boolean, mscorlib">
+    <value>True</value>
+  </data>
+  <data name="lblRecordSeconds.Font" type="System.Drawing.Font, System.Drawing">
+    <value>Segoe UI, 9.75pt</value>
+  </data>
+  <data name="lblRecordSeconds.Location" type="System.Drawing.Point, System.Drawing">
+    <value>240, 31</value>
+  </data>
+  <data name="lblRecordSeconds.Size" type="System.Drawing.Size, System.Drawing">
+    <value>104, 17</value>
+  </data>
+  <data name="lblRecordSeconds.TabIndex" type="System.Int32, mscorlib">
+    <value>362</value>
+  </data>
+  <data name="lblRecordSeconds.Text" xml:space="preserve">
+    <value>Ghi video (giây)</value>
+  </data>
+  <data name="numRecordSeconds.Font" type="System.Drawing.Font, System.Drawing">
+    <value>Segoe UI, 9.75pt</value>
+  </data>
+  <data name="numRecordSeconds.Location" type="System.Drawing.Point, System.Drawing">
+    <value>347, 29</value>
+  </data>
+  <data name="numRecordSeconds.Size" type="System.Drawing.Size, System.Drawing">
+    <value>69, 25</value>
+  </data>
+  <data name="numRecordSeconds.TabIndex" type="System.Int32, mscorlib">
+    <value>363</value>
+  </data>
   <data name="label26.AutoSize" type="System.Boolean, mscorlib">
     <value>True</value>
   </data>

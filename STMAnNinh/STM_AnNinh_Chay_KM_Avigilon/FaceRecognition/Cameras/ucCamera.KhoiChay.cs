@@ -326,7 +326,7 @@ namespace STM_AnNinh.Cameras
                     AppState.configs.Try(() => { AppState.configs.Repo.Events.InsertTemp(EventTypes.FireSmoke, cols_commandTemp); return true; });
 
                     //ghi hình
-                    Task.Run(() => AppState.configs.ghiHinhFileMp4(hieuUngAIs.linkGhiHinh, viPham.FileAnh + ".mp4"));
+                    Task.Run(() => AppState.configs.ghiHinhFileMp4(hieuUngAIs.linkGhiHinh, viPham.FileAnh + ".mp4", hieuUngAIs.recordSeconds));
 
                     if (idEvent > 0)
                     {

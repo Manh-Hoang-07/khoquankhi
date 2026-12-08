@@ -56,12 +56,42 @@ namespace STM_AnNinh.Forms.Setup
         }
         DiemGS diemGS_current = new DiemGS();
         HieuUngAI hieuUngAI_current = new HieuUngAI();
+        /// <summary>Hiện tab "Ghi video" khi camera có ít nhất một chức năng cảnh báo AI được bật, ẩn khi không.</summary>
+        void CapNhatTabGhiVideo()
+        {
+            bool coAI = chkVungCam.Checked || chkDamDong.Checked || chkVuKhi.Checked || chkDanhNhau.Checked
+                     || chkRoiViTri.Checked || chkNga.Checked || chkChay.Checked || chkCameraBiChe.Checked;
+            bool dangHien = tabControl1.TabPages.Contains(tabPage3);
+            if (coAI && !dangHien) tabControl1.TabPages.Add(tabPage3);
+            else if (!coAI && dangHien) tabControl1.TabPages.Remove(tabPage3);
+        }
+
         private void frmImageSetting_Load(object sender, EventArgs e)
         {
             string loiCamera = null;
             try
             {
-                tabControl1.TabPages.RemoveAt(2);
+                // Tab 3 trước đây bị xóa cả tab nên không nhập được "Link ghi hình". Giữ tab, chỉ hiện phần ghi video
+                // (các ô ID View100, cổng, mã điểm/hướng GS, đầu ra điều khiển IO vẫn ẩn như trước).
+                bool en = StaticPool.language == "en-US";
+                tabPage3.Text = en ? "Video recording" : "Ghi video";
+                groupBox9.Visible = false;
+                foreach (Control c in new Control[] { label10, numGateID, label23, numIDDiemXuLy, label26, numHuongGiamSat })
+                    c.Visible = false;
+                groupBox8.Text = en ? "Alert video clip" : "Video đoạn cảnh báo";
+                groupBox8.Location = new Point(10, 10);
+                groupBox8.Size = new Size(560, 110);
+                lblRecordSeconds.Text = en ? "Clip length (s)" : "Ghi video (giây)";
+                lblRecordSeconds.Location = new Point(40, 30);
+                numRecordSeconds.Location = new Point(167, 28);
+                label44.Location = new Point(84, 66);
+                txtLinkGhiHinh.Location = new Point(167, 63);
+                txtLinkGhiHinh.Width = 380;
+
+                // chỉ camera có bật chức năng AI (cảnh báo) mới cần ghi video: nhận dạng biển số / khuôn mặt thì không hiện tab
+                foreach (CheckBox cb in new[] { chkVungCam, chkDamDong, chkVuKhi, chkDanhNhau, chkRoiViTri, chkNga, chkChay, chkCameraBiChe })
+                    cb.CheckedChanged += (s, a) => CapNhatTabGhiVideo();
+                CapNhatTabGhiVideo();
 
                 if (currentCamera != null)
                 {
@@ -217,6 +247,7 @@ namespace STM_AnNinh.Forms.Setup
                         chkCameraBiChe.Checked = btnCauHinhCamChe.Visible = hieuUngAI_current.isCameraBiChe;
 
                         txtLinkGhiHinh.Text = hieuUngAI_current.linkGhiHinh;
+                        numRecordSeconds.Value = Math.Max(numRecordSeconds.Minimum, Math.Min(numRecordSeconds.Maximum, hieuUngAI_current.recordSeconds));
                         chkChayAi2.Checked = hieuUngAI_current.isChayAiKM2;
 
                         cbxChonIO1.SelectedIndex = currentCamera.IODevice + 1;
@@ -504,6 +535,7 @@ namespace STM_AnNinh.Forms.Setup
                         hieuUngAI.viDo = diemGS_current.ViDo.ToString();
                     }
                     hieuUngAI.linkGhiHinh = txtLinkGhiHinh.Text;
+                    hieuUngAI.recordSeconds = (int)numRecordSeconds.Value;
 
                     hieuUngAI.isChayAiKM2 = chkChayAi2.Checked;
 

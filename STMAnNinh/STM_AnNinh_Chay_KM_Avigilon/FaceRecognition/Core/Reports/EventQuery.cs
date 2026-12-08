@@ -107,6 +107,7 @@ namespace STM_AnNinh.Core.Reports
             {
                 new EventColumn(ReportText.T("Thời gian", "Time"), 1.5f, e => e.Time),
                 new EventColumn(ReportText.T("Camera", "Camera"), 1.6f, e => e.CameraName),
+                new EventColumn(ReportText.T("Tọa độ GPS", "GPS"), 1.2f, e => e.Gps),
             };
             switch (kind)
             {

@@ -234,6 +234,7 @@ namespace STM_AnNinh.Forms.Reports
             var sb = new StringBuilder();
             sb.AppendLine(ReportText.T("Thời gian: ", "Time: ") + e.Time.ToString("dd/MM/yyyy HH:mm:ss"));
             sb.AppendLine(ReportText.T("Camera: ", "Camera: ") + e.CameraName);
+            if (e.Gps != "") sb.AppendLine(ReportText.T("Tọa độ GPS: ", "GPS: ") + e.Gps);
             if (e.Kind == SourceKind.Plate)
             {
                 sb.AppendLine(ReportText.T("Biển số: ", "Plate: ") + e.Plate);
@@ -268,12 +269,24 @@ namespace STM_AnNinh.Forms.Reports
             if (e == null) { args.Cancel = true; return; }
             menu.Items.Add(ReportText.T("Xem ảnh lớn", "View image"), null, (s, a) => ViewImages(e));
             menu.Items.Add(ReportText.T("Xem chi tiết", "Details"), null, (s, a) => OpenDetail(e));
+            if (e.Gps != "")
+            {
+                menu.Items.Add(ReportText.T("Xem vị trí trên bản đồ", "Show on map"), null, (s, a) => OpenMap(e.Gps));
+                menu.Items.Add(ReportText.T("Sao chép tọa độ GPS", "Copy GPS"), null, (s, a) => Clipboard.SetText(e.Gps));
+            }
             if (e.Kind == SourceKind.Plate)
             {
                 menu.Items.Add(new ToolStripSeparator());
                 menu.Items.Add(ReportText.T("Đăng ký biển số cảnh báo...", "Register alert plate..."), null, (s, a) => RegisterPlate(e, true));
                 menu.Items.Add(ReportText.T("Sao chép biển số", "Copy plate"), null, (s, a) => { if (e.Plate != "") Clipboard.SetText(e.Plate); });
             }
+        }
+
+        /// <summary>Mở tọa độ "vĩ độ, kinh độ" trên Google Maps bằng trình duyệt mặc định.</summary>
+        void OpenMap(string gps)
+        {
+            try { System.Diagnostics.Process.Start("https://www.google.com/maps?q=" + Uri.EscapeDataString(gps.Replace(" ", ""))); }
+            catch (Exception ex) { ShowError(ex); }
         }
 
         void ViewImages(EventItem e)
