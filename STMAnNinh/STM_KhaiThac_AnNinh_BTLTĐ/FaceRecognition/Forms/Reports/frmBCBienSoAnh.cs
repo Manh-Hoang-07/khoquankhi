@@ -1,6 +1,7 @@
 ﻿using Microsoft.Win32;
 using Nest;
 using System;
+using STM_KhaiThac_AnNinh.Core.Reports;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
@@ -25,6 +26,8 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports
         public frmBCBienSoAnh()
         {
             InitializeComponent();
+            Text = ReportText.T("Báo cáo ảnh biển số", "License plate photo report");
+            lblTieuDe.Text = ReportText.T("Danh sách ảnh biển số", "License plate photos");
 
 
         }
@@ -35,13 +38,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports
 
         private void frmEventList_Load(object sender, EventArgs e)
         {
-            lblTieuDe.BackColor =
-            lblDieuKienTimKiem.BackColor =
-            StaticPool.SilverSeaColors.Color_PanelTop;
 
-            dataGridView.RowsDefaultCellStyle.WrapMode = DataGridViewTriState.True;
-            dataGridView.AutoSizeRowsMode = DataGridViewAutoSizeRowsMode.AllCellsExceptHeaders;
-            dataGridView.EnableDoubleBuffer();   // bớt nháy khi cuộn và nạp trang
 
 
 
@@ -74,9 +71,6 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports
 
         private void cbxLoaiBaoCao_SelectedIndexChanged(object sender, EventArgs e)
         {
-            dataGridView.Columns[3].Visible = true;
-            dataGridView.Columns[4].Visible = true;
-            panelBS.Visible = true;
 
             lblTieuDe.Text = StaticPool.language != "en-US" ? "Danh sách biển số" : "List License plate";
             cbxCamera.Items.Clear();
@@ -110,33 +104,23 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports
         string tencamtimkiem = "";
         int indexChonSapXep = 0;
 
-        private class TongHopTimKiemBienSo
-        {
-            // Constructor
-            public TongHopTimKiemBienSo()
-            {
-                stt = 0;
-                eventDateTime = DateTime.Now;
-                countBienSo = 0;
-                countBienSoGiong = 0;
-                countBienSoKhac = 0;
-                tenBangEvent = "";
-            }
 
-            public int stt { get; set; }
-            public DateTime eventDateTime { get; set; }
-            public int countBienSo { get; set; }
-            public int countBienSoGiong { get; set; }
-            public int countBienSoKhac { get; set; }
-            public string tenBangEvent { get; set; }
-        }
 
-        List<TongHopTimKiemBienSo> dsTongHopBienSo = new List<TongHopTimKiemBienSo>();
         List<KetQuaObjectAI> dsChiTietBienSo = new List<KetQuaObjectAI>();
         List<ListDateTimeTimKiem> listDateTimeTimKiems = new List<ListDateTimeTimKiem>();
 
         private void btnRunReport_Click(object sender, EventArgs e)
         {
+            // khoảng thời gian lấy từ bộ chọn thời gian; phần tìm kiếm bên dưới vẫn đọc các ô ngày/giờ cũ (đang ẩn)
+            if (!time.IsValid)
+            {
+                MessageBox.Show(ReportText.T("Thời gian bắt đầu phải trước thời gian kết thúc.", "Start time must be before end time."), StaticPool.Information, MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+            dtpDateFrom.Value = time.From.Date;
+            dtpTimeFrom.Value = time.From;
+            dtpDateTo.Value = time.To.Date;
+            dtpTimeTo.Value = time.To;
             try
             {
                 
@@ -145,14 +129,11 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports
                 chonMauBienTimKiem = "";
                 chonLoaiXeTimKiem_term = new int[] { };
 
-                dataGridView.Rows.Clear();
                 xacNhanXoa = "false";
 
                 dsChiTietBienSo.Clear();
                 flpDoiChieu.Controls.ClearAndDispose();
 
-                if (timkiemWorker.IsBusy)
-                    timkiemWorker.CancelAsync();
                 listDateTimeTimKiems.Clear();
                 indexChonSapXep = cbxSapXep.SelectedIndex;
                 phienTimKiem++;
@@ -420,9 +401,6 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports
                 }
                 #endregion
 
-                dsTongHopBienSo.Clear();
-                dataGridView.Rows.Clear();
-                picLoading.Visible = true;
 
 
                 dateFrom_timkiem = Convert.ToDateTime(dtpDateFrom.Value.ToString("yyyy/MM/dd") + " " + dtpTimeFrom.Value.ToString("HH:mm:ss"));
@@ -504,10 +482,8 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports
 
                 if (isContinue)
                 {
-                    if (!timkiemWorker.IsBusy)
-                    {
-                        timkiemWorker.RunWorkerAsync();
-                    }
+                    currentPage = 1;
+                    rebindGridForPageChange();
                 }
 
             }
@@ -543,252 +519,9 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports
             ));
         }
 
-        private void timkiemWorker_DoWork(object sender, DoWorkEventArgs e)
-        {
-            BackgroundWorker worker = sender as BackgroundWorker;
-            if (worker.CancellationPending) return;
-            try
-            {
-                // Một truy vấn gộp theo ngày cho cả khoảng thời gian (trước đây: 1-2 truy vấn cho mỗi ngày, tuần tự):
-                // mỗi ngày (giờ +07:00) có tổng số biển và số biển đối chiếu giống.
-                DateTime tu = dateFrom_BS, den = dateTo_BS;
-                var ketQua = new List<TongHopTimKiemBienSo>();
-                string[] indices = tu <= den ? PlateEventSearch.ExistingIndices(AppState.configs.clientES, tu, den) : new string[0];
-                if (indices.Length > 0)
-                {
-                    var r = AppState.configs.clientES.Search<BienSoLuuES>(s => s
-                        .Index(Nest.Indices.Index(indices))
-                        .IgnoreUnavailable()
-                        .Size(0)
-                        .Query(TaoTruyVan(tu, den))
-                        .Aggregations(a => a.DateHistogram("ngay", h => h
-                            .Field(f => f.EventDateTime)
-                            .CalendarInterval(DateInterval.Day)
-                            .TimeZone("+07:00")
-                            .Format("yyyy-MM-dd")
-                            .MinimumDocumentCount(1)
-                            .Aggregations(aa => aa.Filter("giong", fl => fl
-                                .Filter(fq => fq.Term(t => t.Field(f => f.IsDoiChieuThanhCong).Value(true))))))));
-                    if (!r.IsValid)
-                        throw new InvalidOperationException("Tổng hợp biển số theo ngày lỗi: " + r.DebugInformation);
-
-                    foreach (var ngayBucket in r.Aggregations.DateHistogram("ngay").Buckets)
-                    {
-                        DateTime ngay = DateTime.ParseExact(ngayBucket.KeyAsString, "yyyy-MM-dd", CultureInfo.InvariantCulture);
-                        var dong = new TongHopTimKiemBienSo();
-                        dong.countBienSo = (int)(ngayBucket.DocCount ?? 0);
-                        var giong = ngayBucket.Filter("giong");
-                        dong.countBienSoGiong = giong == null ? 0 : (int)giong.DocCount;
-                        dong.countBienSoKhac = dong.countBienSo - dong.countBienSoGiong;
-                        dong.eventDateTime = ngay.Date == tu.Date ? tu : ngay;
-                        dong.stt = ketQua.Count + 1;
-                        dong.tenBangEvent = PlateEventSearch.IndexPrefix + ngay.ToString("yyyy_MM");
-                        if (dong.countBienSo > 0) ketQua.Add(dong);
-                    }
-                }
-                dsTongHopBienSo = ketQua;
-                worker.ReportProgress(100);
-            }
-            catch (Exception ex)
-            {
-                Configuration.logger.Error(ex.ToString());
-            }
-        }
-
-        private void timkiemWorker_RunWorkerCompleted(object sender, RunWorkerCompletedEventArgs e)
-        {
-            try
-            {
-                dataGridView.RowCount = dsTongHopBienSo.Count;
-                dataGridView.VirtualMode = true;
-                picLoading.Visible = false;
-
-                //Hiện các ảnh biển số của ngày tương ứng dòng đầu tiện trong GridView
-                if (dataGridView.Rows.Count > 0 && dataGridView.CurrentRow != null)
-                {
-                    hienDSAnhBienSo(dataGridView.CurrentRow);
-                }
-            }
-            catch (Exception ex)
-            {
-                Configuration.logger.Error(ex.ToString());
-            }
-        }
-        
-        private void hienDSAnhBienSo(DataGridViewRow row)
-        {
-            try
-            {
-                pageRows = AppState.configs.soKhuonMatPhanTrang;
-
-                if (loadAnhBSWorker.IsBusy)
-                {
-                    loadAnhBSWorker.CancelAsync();
-                }
-
-                picLoadingAnh.Visible = true;
-                dsChiTietBienSo.Clear();
-
-                if (!loadAnhBSWorker.IsBusy)
-                {
-                    loadAnhBSWorker.RunWorkerAsync();
-                }
-            }
-            catch (Exception ex)
-            {
-                Configuration.logger.Error(ex.ToString());
-            }
-        }
-
-        private void dataGridView_CellClick(object sender, DataGridViewCellEventArgs e)
-        {
-            if (e.RowIndex > -1)
-            {
-                hienDSAnhBienSo(dataGridView.CurrentRow);
-            }
-        }
-
-        private void dataGridView_KeyDown(object sender, KeyEventArgs e)
-        {
-            hienDSAnhBienSo(dataGridView.CurrentRow);
-        }
-
-        private void dataGridView_KeyUp(object sender, KeyEventArgs e)
-        {
-            hienDSAnhBienSo(dataGridView.CurrentRow);
-        }
-
-        private void dataGridView_CellValueNeeded(object sender, DataGridViewCellValueEventArgs e)
-        {
-            try
-            {
-                if (dsTongHopBienSo.Count > e.RowIndex)
-                {
-                    if (e.ColumnIndex == 0)
-                    {
-                        e.Value = dsTongHopBienSo[e.RowIndex].stt.ToString("n0");
-                    }
-                    else if (e.ColumnIndex == 1)
-                    {
-                        e.Value = dsTongHopBienSo[e.RowIndex].eventDateTime.ToString("dd/MM/yyyy");
-                    }
-                    else if (e.ColumnIndex == 2)
-                    {
-                        DateTime dtTime = dsTongHopBienSo[e.RowIndex].eventDateTime;
-                        DateTime dtFrom = new DateTime(dtTime.Year, dtTime.Month, dtTime.Day, 0, 0, 0);
-                        DateTime dtTo = new DateTime(dtTime.Year, dtTime.Month, dtTime.Day, 23, 59, 59);
-                        if (dtFrom.Date == dateFrom_timkiem.Date)
-                            dtFrom = dateFrom_timkiem;
-                        if (dtTo.Date == dateTo_timkiem.Date)
-                            dtTo = dateTo_timkiem;
-
-                        e.Value = dtFrom.ToString("HH:mm:ss") + " => " + dtTo.ToString("HH:mm:ss");
-                    }
-                    else if (e.ColumnIndex == 3)
-                    {
-                        e.Value = dsTongHopBienSo[e.RowIndex].countBienSoGiong.ToString("n0");
-                    }
-                    else if (e.ColumnIndex == 4)
-                    {
-                        e.Value = dsTongHopBienSo[e.RowIndex].countBienSoKhac.ToString("n0");
-                    }
-                    else if (e.ColumnIndex == 5)
-                    {
-                        e.Value = dsTongHopBienSo[e.RowIndex].countBienSo.ToString("n0");
-                    }
-                    else if (e.ColumnIndex == 6)
-                    {
-                        e.Value = dsTongHopBienSo[e.RowIndex].eventDateTime.ToString();
-                    }
-                    else if (e.ColumnIndex == 7)
-                    {
-                        e.Value = dsTongHopBienSo[e.RowIndex].tenBangEvent;
-                    }
-                }
-            }
-            catch (Exception ex)
-            {
-                Configuration.logger.Error(ex.ToString());
-            }
-        }
-
-        private void btnTien_Click(object sender, EventArgs e)
-        {
-            if (dataGridView.CurrentRow.Index < dataGridView.Rows.Count - 1)
-            {
-                dataGridView.Rows[dataGridView.CurrentRow.Index + 1].Selected = true;
-                dataGridView.CurrentCell = dataGridView[0, dataGridView.CurrentRow.Index + 1];
-
-                hienDSAnhBienSo(dataGridView.CurrentRow);
-            }
-        }
-
-        private void btnLui_Click(object sender, EventArgs e)
-        {
-            if (dataGridView.CurrentRow.Index > 0)
-            {
-                dataGridView.Rows[dataGridView.CurrentRow.Index - 1].Selected = true;
-                dataGridView.CurrentCell = dataGridView[0, dataGridView.CurrentRow.Index - 1];
-
-                hienDSAnhBienSo(dataGridView.CurrentRow);
-
-            }
-        }
-
-
-        #region BackgroundWorker load ảnh
-        private void loadAnhBSWorker_DoWork(object sender, DoWorkEventArgs e)
-        {
-            BackgroundWorker worker = sender as BackgroundWorker;
-            if (!worker.CancellationPending)
-            {
-                try
-                {
-                    string dateTimeFull = dataGridView.CurrentRow.Cells["dateTimeFull"].Value.ToString();
-
-                    if (dateTimeFull != null && dateTimeFull != "")
-                    {
-                        DateTime dtTime = Convert.ToDateTime(dateTimeFull);
-                        DateTime dtFrom = new DateTime(dtTime.Year, dtTime.Month, dtTime.Day, 0, 0, 0);
-                        DateTime dtTo = new DateTime(dtTime.Year, dtTime.Month, dtTime.Day, 23, 59, 29);
-                        if (dtFrom.Date == dateFrom_timkiem.Date)
-                            dtFrom = dateFrom_timkiem;
-                        if (dtTo.Date == dateTo_timkiem.Date)
-                            dtTo = dateTo_timkiem;
-
-                        int numRows = Convert.ToInt32(dataGridView.CurrentRow.Cells["TongKhuonMatColumn"].Value.ToString().Replace(",", ""));
-                        pagesCount = Convert.ToInt32(Math.Ceiling(numRows * 1.0 / pageRows));
-
-                    }
-                }
-                catch (Exception ex)
-                {
-                    Configuration.logger.Error(ex.ToString());
-                }
-            }
-        }
-
-        private void loadAnhBSWorker_RunWorkerCompleted(object sender, RunWorkerCompletedEventArgs e)
-        {
-            try
-            {
-                tongsoViPham = dsChiTietBienSo.Count;
-                picLoadingAnh.Visible = false;
-
-                currentPage = 1;
-                refreshPagination();
-                rebindGridForPageChange();
-            }
-            catch (Exception ex)
-            {
-                Configuration.logger.Error(ex.ToString());
-            }
-        }
-        #endregion
-
-
         #region Phân trnag hiển thị ảnh
         private int tongsoViPham = 0;
+        private int tongAnh = 0;
         private int currentPage = 1;
         private int pagesCount = 1;
         private int pageRows = 30;
@@ -803,17 +536,8 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports
         {
             try
             {
-                if (dataGridView.CurrentRow == null) return;
                 int phien = ++phienTaiAnh;
-                string dateTimeFull = dataGridView.CurrentRow.Cells["dateTimeFull"].Value.ToString();
-
-                DateTime dtTime = Convert.ToDateTime(dateTimeFull);
-                DateTime dtFrom = new DateTime(dtTime.Year, dtTime.Month, dtTime.Day, 0, 0, 0);
-                DateTime dtTo = new DateTime(dtTime.Year, dtTime.Month, dtTime.Day, 23, 59, 29);
-                if (dtFrom.Date == dateFrom_timkiem.Date)
-                    dtFrom = dateFrom_timkiem;
-                if (dtTo.Date == dateTo_timkiem.Date)
-                    dtTo = dateTo_timkiem;
+                DateTime dtFrom = dateFrom_timkiem, dtTo = dateTo_timkiem;
 
                 int size = AppState.configs.soKhuonMatPhanTrang;
                 int offset = (currentPage - 1) * pageRows;
@@ -835,6 +559,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports
                 picLoadingAnh.Visible = false;
 
                 // số trang theo tổng hiện tại trên ES
+                tongAnh = (int)Math.Min(search.Total, int.MaxValue);
                 pagesCount = Math.Max(1, (int)Math.Ceiling(search.Total * 1.0 / pageRows));
 
                 flpDoiChieu.SuspendLayout();
@@ -926,33 +651,12 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports
             }
         }
 
-        private void toolStripButton_Click(object sender, EventArgs e)
+        private void pager_PageRequested(object sender, int page)
         {
             try
             {
-                ToolStripButton ToolStripButton = ((ToolStripButton)sender);
-
-                //Determining the current page
-                if (ToolStripButton == btnBackward)
-                    currentPage--;
-                else if (ToolStripButton == btnForward)
-                    currentPage++;
-                else if (ToolStripButton == btnLast)
-                    currentPage = pagesCount;
-                else if (ToolStripButton == btnFirst)
-                    currentPage = 1;
-                else
-                    currentPage = Convert.ToInt32(ToolStripButton.Text, CultureInfo.InvariantCulture);
-
-                if (currentPage < 1)
-                    currentPage = 1;
-                else if (currentPage > pagesCount)
-                    currentPage = pagesCount;
-
-                //Rebind the Datagridview with the data.
+                currentPage = Math.Max(1, Math.Min(page, pagesCount));
                 rebindGridForPageChange();
-
-                //Change the pagiantions buttons according to page number
                 refreshPagination();
             }
             catch (Exception)
@@ -961,47 +665,9 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports
 
         private void refreshPagination()
         {
-            ToolStripButton[] items = new ToolStripButton[] { toolStripButton1, toolStripButton2, toolStripButton3, toolStripButton4, toolStripButton5 };
-
-            //pageStartIndex contains the first button number of pagination.
-            int pageStartIndex = 1;
-
-            if (pagesCount > 5 && currentPage > 2)
-                pageStartIndex = currentPage - 2;
-
-            if (pagesCount > 5 && currentPage > pagesCount - 2)
-                pageStartIndex = pagesCount - 4;
-
-            for (int i = pageStartIndex; i < pageStartIndex + 5; i++)
-            {
-                if (i > pagesCount)
-                {
-                    items[i - pageStartIndex].Visible = false;
-                }
-                else
-                {
-                    items[i - pageStartIndex].Visible = true;
-
-                    //Changing the page numbers
-                    items[i - pageStartIndex].Text = i.ToString(CultureInfo.InvariantCulture);
-                    if (items[i - pageStartIndex].Text == currentPage.ToString())
-                    {
-                        items[i - pageStartIndex].BackColor = Color.Green;
-                    }
-                    else items[i - pageStartIndex].BackColor = Color.White;
-                }
-            }
-
-            //Enabling or Disalbing pagination first, last, previous , next buttons
-            if (currentPage == 1)
-                btnBackward.Enabled = btnFirst.Enabled = false;
-            else
-                btnBackward.Enabled = btnFirst.Enabled = true;
-
-            if (currentPage == pagesCount)
-                btnForward.Enabled = btnLast.Enabled = false;
-            else
-                btnForward.Enabled = btnLast.Enabled = true;
+            pager.PageSize = pageRows;
+            pager.Set(tongAnh, currentPage);
+            pager.Status = ReportText.T("Tìm thấy ", "Found ") + tongAnh.ToString("#,##0") + ReportText.T(" ảnh biển số", " plate images");
         }
 
         #endregion
@@ -1051,8 +717,6 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports
 
         private void frmBCBienSoAnh_FormClosing(object sender, FormClosingEventArgs e)
         {
-            timkiemWorker.CancelAsync();
-            loadAnhBSWorker.CancelAsync();   
         }
     }
 

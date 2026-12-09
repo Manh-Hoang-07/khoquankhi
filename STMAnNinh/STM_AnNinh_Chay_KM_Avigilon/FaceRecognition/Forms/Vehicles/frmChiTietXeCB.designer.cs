@@ -2,15 +2,8 @@
 {
     partial class frmChiTietXeCB
     {
-        /// <summary>
-        /// Required designer variable.
-        /// </summary>
         private System.ComponentModel.IContainer components = null;
 
-        /// <summary>
-        /// Clean up any resources being used.
-        /// </summary>
-        /// <param name="disposing">true if managed resources should be disposed; otherwise, false.</param>
         protected override void Dispose(bool disposing)
         {
             if (disposing && (components != null))
@@ -22,40 +15,34 @@
 
         #region Windows Form Designer generated code
 
-        /// <summary>
-        /// Required method for Designer support - do not modify
-        /// the contents of this method with the code editor.
-        /// </summary>
         private void InitializeComponent()
         {
-            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(frmChiTietXeCB));
-            this.lblTieuDe = new System.Windows.Forms.Label();
-            this.panel2 = new System.Windows.Forms.Panel();
-            this.btnCancel = new STM_AnNinh.Controls.AppButton();
-            this.btnOK = new STM_AnNinh.Controls.AppButton();
-            this.panel1 = new System.Windows.Forms.Panel();
-            this.txtVehicleType = new STM_AnNinh.Controls.AppTextBox();
-            this.txtVehicleGroup = new STM_AnNinh.Controls.AppTextBox();
-            this.label16 = new System.Windows.Forms.Label();
-            this.txtVehicleDetailInfo = new STM_AnNinh.Controls.AppTextBox();
-            this.txtVehicleBrand = new STM_AnNinh.Controls.AppTextBox();
-            this.label14 = new System.Windows.Forms.Label();
-            this.label12 = new System.Windows.Forms.Label();
-            this.label13 = new System.Windows.Forms.Label();
-            this.txtVehicleModel = new STM_AnNinh.Controls.AppTextBox();
-            this.label5 = new System.Windows.Forms.Label();
-            this.txtVehicleColor = new STM_AnNinh.Controls.AppTextBox();
-            this.label15 = new System.Windows.Forms.Label();
-            this.panel6 = new System.Windows.Forms.Panel();
-            this.btnFromImage = new STM_AnNinh.Controls.AppButton();
-            this.txtPlateNumber = new STM_AnNinh.Controls.AppTextBox();
+            this.lblSectionPlate = new System.Windows.Forms.Label();
+            this.lineSectionPlate = new System.Windows.Forms.Panel();
             this.label1 = new System.Windows.Forms.Label();
-            this.label7 = new System.Windows.Forms.Label();
-            this.label8 = new System.Windows.Forms.Label();
-            this.label6 = new System.Windows.Forms.Label();
-            this.label4 = new System.Windows.Forms.Label();
-            this.txtOwnerName = new STM_AnNinh.Controls.AppTextBox();
+            this.txtPlateNumber = new System.Windows.Forms.TextBox();
+            this.btnFromImage = new System.Windows.Forms.Button();
             this.label2 = new System.Windows.Forms.Label();
+            this.txtOwnerName = new System.Windows.Forms.TextBox();
+            this.panel6 = new System.Windows.Forms.Panel();
+            this.label8 = new System.Windows.Forms.Label();
+            this.label7 = new System.Windows.Forms.Label();
+            this.label4 = new System.Windows.Forms.Label();
+            this.label6 = new System.Windows.Forms.Label();
+            this.lblSectionVehicle = new System.Windows.Forms.Label();
+            this.lineSectionVehicle = new System.Windows.Forms.Panel();
+            this.label12 = new System.Windows.Forms.Label();
+            this.txtVehicleType = new System.Windows.Forms.TextBox();
+            this.label5 = new System.Windows.Forms.Label();
+            this.txtVehicleColor = new System.Windows.Forms.TextBox();
+            this.label13 = new System.Windows.Forms.Label();
+            this.txtVehicleBrand = new System.Windows.Forms.TextBox();
+            this.label14 = new System.Windows.Forms.Label();
+            this.txtVehicleModel = new System.Windows.Forms.TextBox();
+            this.label15 = new System.Windows.Forms.Label();
+            this.txtVehicleGroup = new System.Windows.Forms.TextBox();
+            this.label16 = new System.Windows.Forms.Label();
+            this.txtVehicleDetailInfo = new System.Windows.Forms.TextBox();
             this.panel5 = new System.Windows.Forms.Panel();
             this.cbxWhiteListGroupName = new System.Windows.Forms.ComboBox();
             this.cbxBlackListGroupName = new System.Windows.Forms.ComboBox();
@@ -100,191 +87,262 @@
             this.label28 = new System.Windows.Forms.Label();
             this.lblGhiChu = new System.Windows.Forms.Label();
             this.txtDescription = new System.Windows.Forms.TextBox();
-            this.panel2.SuspendLayout();
-            this.panel1.SuspendLayout();
-            this.panel6.SuspendLayout();
-            this.panel5.SuspendLayout();
-            this.panel4.SuspendLayout();
-            this.panel3.SuspendLayout();
-            this.panel7.SuspendLayout();
+            this.lblTieuDe = new System.Windows.Forms.Label();
+            this.panelFooter = new System.Windows.Forms.Panel();
+            this.lineFooter = new System.Windows.Forms.Panel();
+            this.btnOK = new System.Windows.Forms.Button();
+            this.btnCancel = new System.Windows.Forms.Button();
+            this.panelBody = new System.Windows.Forms.Panel();
+            this.panelBody.SuspendLayout();
+            this.panelFooter.SuspendLayout();
+
+            this.label1Star = new System.Windows.Forms.Label();
             this.SuspendLayout();
             // 
-            // lblTieuDe
+            // lblSectionPlate
             // 
-            resources.ApplyResources(this.lblTieuDe, "lblTieuDe");
-            this.lblTieuDe.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(79)))), ((int)(((byte)(159)))));
-            this.lblTieuDe.ForeColor = System.Drawing.Color.White;
-            this.lblTieuDe.Name = "lblTieuDe";
+            this.lblSectionPlate.AutoSize = true;
+            this.lblSectionPlate.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
+            this.lblSectionPlate.ForeColor = System.Drawing.Color.FromArgb(0, 79, 159);
+            this.lblSectionPlate.Location = new System.Drawing.Point(16, 12);
+            this.lblSectionPlate.Name = "lblSectionPlate";
+            this.lblSectionPlate.Size = new System.Drawing.Size(0, 15);
+            this.lblSectionPlate.Text = "Biển số xe";
             // 
-            // panel2
+            // lineSectionPlate
             // 
-            resources.ApplyResources(this.panel2, "panel2");
-            this.panel2.BackColor = System.Drawing.Color.White;
-            this.panel2.Controls.Add(this.btnCancel);
-            this.panel2.Controls.Add(this.btnOK);
-            this.panel2.Controls.Add(this.panel1);
-            this.panel2.Controls.Add(this.panel6);
-            this.panel2.Controls.Add(this.panel5);
-            this.panel2.Controls.Add(this.panel4);
-            this.panel2.Controls.Add(this.panel3);
-            this.panel2.Controls.Add(this.panel7);
-            this.panel2.Name = "panel2";
-            // 
-            // btnCancel
-            // 
-            resources.ApplyResources(this.btnCancel, "btnCancel");
-            this.btnCancel.DialogResult = System.Windows.Forms.DialogResult.Cancel;
-            this.btnCancel.Name = "btnCancel";
-            this.btnCancel.Click += new System.EventHandler(this.btnCancel_Click);
-            // 
-            // btnOK
-            // 
-            resources.ApplyResources(this.btnOK, "btnOK");
-            this.btnOK.Name = "btnOK";
-            this.btnOK.Click += new System.EventHandler(this.btnOK_Click);
-            // 
-            // panel1
-            // 
-            resources.ApplyResources(this.panel1, "panel1");
-            this.panel1.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(192)))), ((int)(((byte)(192)))));
-            this.panel1.Controls.Add(this.txtVehicleType);
-            this.panel1.Controls.Add(this.txtVehicleGroup);
-            this.panel1.Controls.Add(this.label16);
-            this.panel1.Controls.Add(this.txtVehicleDetailInfo);
-            this.panel1.Controls.Add(this.txtVehicleBrand);
-            this.panel1.Controls.Add(this.label14);
-            this.panel1.Controls.Add(this.label12);
-            this.panel1.Controls.Add(this.label13);
-            this.panel1.Controls.Add(this.txtVehicleModel);
-            this.panel1.Controls.Add(this.label5);
-            this.panel1.Controls.Add(this.txtVehicleColor);
-            this.panel1.Controls.Add(this.label15);
-            this.panel1.Name = "panel1";
-            // 
-            // txtVehicleType
-            // 
-            resources.ApplyResources(this.txtVehicleType, "txtVehicleType");
-            this.txtVehicleType.Name = "txtVehicleType";
-            // 
-            // txtVehicleGroup
-            // 
-            resources.ApplyResources(this.txtVehicleGroup, "txtVehicleGroup");
-            this.txtVehicleGroup.Name = "txtVehicleGroup";
-            // 
-            // label16
-            // 
-            resources.ApplyResources(this.label16, "label16");
-            this.label16.Name = "label16";
-            // 
-            // txtVehicleDetailInfo
-            // 
-            resources.ApplyResources(this.txtVehicleDetailInfo, "txtVehicleDetailInfo");
-            this.txtVehicleDetailInfo.Name = "txtVehicleDetailInfo";
-            // 
-            // txtVehicleBrand
-            // 
-            resources.ApplyResources(this.txtVehicleBrand, "txtVehicleBrand");
-            this.txtVehicleBrand.Name = "txtVehicleBrand";
-            // 
-            // label14
-            // 
-            resources.ApplyResources(this.label14, "label14");
-            this.label14.Name = "label14";
-            // 
-            // label12
-            // 
-            resources.ApplyResources(this.label12, "label12");
-            this.label12.Name = "label12";
-            // 
-            // label13
-            // 
-            resources.ApplyResources(this.label13, "label13");
-            this.label13.Name = "label13";
-            // 
-            // txtVehicleModel
-            // 
-            resources.ApplyResources(this.txtVehicleModel, "txtVehicleModel");
-            this.txtVehicleModel.Name = "txtVehicleModel";
-            // 
-            // label5
-            // 
-            resources.ApplyResources(this.label5, "label5");
-            this.label5.Name = "label5";
-            // 
-            // txtVehicleColor
-            // 
-            resources.ApplyResources(this.txtVehicleColor, "txtVehicleColor");
-            this.txtVehicleColor.Name = "txtVehicleColor";
-            // 
-            // label15
-            // 
-            resources.ApplyResources(this.label15, "label15");
-            this.label15.Name = "label15";
-            // 
-            // panel6
-            // 
-            resources.ApplyResources(this.panel6, "panel6");
-            this.panel6.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(224)))), ((int)(((byte)(192)))));
-            this.panel6.Controls.Add(this.btnFromImage);
-            this.panel6.Controls.Add(this.txtPlateNumber);
-            this.panel6.Controls.Add(this.label1);
-            this.panel6.Controls.Add(this.label7);
-            this.panel6.Controls.Add(this.label8);
-            this.panel6.Controls.Add(this.label6);
-            this.panel6.Controls.Add(this.label4);
-            this.panel6.Controls.Add(this.txtOwnerName);
-            this.panel6.Controls.Add(this.label2);
-            this.panel6.Name = "panel6";
-            // 
-            // txtPlateNumber
-            // 
-            resources.ApplyResources(this.txtPlateNumber, "txtPlateNumber");
-            this.txtPlateNumber.CharacterCasing = System.Windows.Forms.CharacterCasing.Upper;
-            this.txtPlateNumber.Name = "txtPlateNumber";
-            this.txtPlateNumber.TextChanged += new System.EventHandler(this.txtPlateNumber_TextChanged);
+            this.lineSectionPlate.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) | System.Windows.Forms.AnchorStyles.Right)));
+            this.lineSectionPlate.BackColor = System.Drawing.Color.FromArgb(213, 216, 222);
+            this.lineSectionPlate.Location = new System.Drawing.Point(103, 20);
+            this.lineSectionPlate.Name = "lineSectionPlate";
+            this.lineSectionPlate.Size = new System.Drawing.Size(481, 1);
             // 
             // label1
             // 
-            resources.ApplyResources(this.label1, "label1");
+            this.label1.AutoSize = true;
+            this.label1.ForeColor = System.Drawing.Color.FromArgb(33, 43, 60);
+            this.label1.Location = new System.Drawing.Point(28, 41);
             this.label1.Name = "label1";
+            this.label1.Size = new System.Drawing.Size(0, 15);
+            this.label1.Text = "Biển số";
             // 
-            // label7
+            // txtPlateNumber
             // 
-            resources.ApplyResources(this.label7, "label7");
-            this.label7.ForeColor = System.Drawing.SystemColors.Highlight;
-            this.label7.Name = "label7";
+            this.txtPlateNumber.CharacterCasing = System.Windows.Forms.CharacterCasing.Upper;
+            this.txtPlateNumber.Font = new System.Drawing.Font("Segoe UI", 9.5F);
+            this.txtPlateNumber.Location = new System.Drawing.Point(160, 39);
+            this.txtPlateNumber.Name = "txtPlateNumber";
+            this.txtPlateNumber.AutoSize = false;
+            this.txtPlateNumber.Size = new System.Drawing.Size(316, 25);
+            this.txtPlateNumber.TabIndex = 0;
+            this.txtPlateNumber.TextChanged += new System.EventHandler(this.txtPlateNumber_TextChanged);
             // 
-            // label8
+            // btnFromImage
             // 
-            resources.ApplyResources(this.label8, "label8");
-            this.label8.ForeColor = System.Drawing.SystemColors.Highlight;
-            this.label8.Name = "label8";
-            // 
-            // label6
-            // 
-            resources.ApplyResources(this.label6, "label6");
-            this.label6.ForeColor = System.Drawing.SystemColors.Highlight;
-            this.label6.Name = "label6";
-            // 
-            // label4
-            // 
-            resources.ApplyResources(this.label4, "label4");
-            this.label4.ForeColor = System.Drawing.SystemColors.Highlight;
-            this.label4.Name = "label4";
-            // 
-            // txtOwnerName
-            // 
-            resources.ApplyResources(this.txtOwnerName, "txtOwnerName");
-            this.txtOwnerName.Name = "txtOwnerName";
+            this.btnFromImage.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
+            this.btnFromImage.Location = new System.Drawing.Point(484, 39);
+            this.btnFromImage.Size = new System.Drawing.Size(100, 25);
+            this.btnFromImage.TabIndex = 1;
+            this.btnFromImage.Text = "Từ ảnh...";
+            this.btnFromImage.UseVisualStyleBackColor = true;
+            this.btnFromImage.Name = "btnFromImage";
             // 
             // label2
             // 
-            resources.ApplyResources(this.label2, "label2");
+            this.label2.AutoSize = true;
+            this.label2.ForeColor = System.Drawing.Color.FromArgb(33, 43, 60);
+            this.label2.Location = new System.Drawing.Point(28, 79);
             this.label2.Name = "label2";
+            this.label2.Size = new System.Drawing.Size(0, 15);
+            this.label2.Text = "Chủ xe";
+            // 
+            // txtOwnerName
+            // 
+            this.txtOwnerName.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) | System.Windows.Forms.AnchorStyles.Right)));
+            this.txtOwnerName.Font = new System.Drawing.Font("Segoe UI", 9.5F);
+            this.txtOwnerName.Location = new System.Drawing.Point(160, 77);
+            this.txtOwnerName.Name = "txtOwnerName";
+            this.txtOwnerName.AutoSize = false;
+            this.txtOwnerName.Size = new System.Drawing.Size(424, 25);
+            this.txtOwnerName.TabIndex = 2;
+            // 
+            // panel6
+            // 
+            this.panel6.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) | System.Windows.Forms.AnchorStyles.Right)));
+            this.panel6.Location = new System.Drawing.Point(160, 114);
+            this.panel6.Size = new System.Drawing.Size(424, 74);
+            this.panel6.Name = "panel6";
+            // 
+            // label8
+            // 
+            this.label8.AutoSize = true;
+            this.label8.ForeColor = System.Drawing.Color.FromArgb(105, 112, 122);
+            this.label8.Location = new System.Drawing.Point(2, 0);
+            this.label8.Name = "label8";
+            this.label8.Size = new System.Drawing.Size(0, 15);
+            this.label8.Text = "Định dạng mẫu biển số:";
+            // 
+            // label7
+            // 
+            this.label7.AutoSize = true;
+            this.label7.ForeColor = System.Drawing.Color.FromArgb(105, 112, 122);
+            this.label7.Location = new System.Drawing.Point(2, 18);
+            this.label7.Name = "label7";
+            this.label7.Size = new System.Drawing.Size(0, 15);
+            this.label7.Text = "Ô tô: 29X-1234 / 29X-12345 / 29LD-12345 / 29-NN-123-44 / TC-12-34";
+            // 
+            // label4
+            // 
+            this.label4.AutoSize = true;
+            this.label4.ForeColor = System.Drawing.Color.FromArgb(105, 112, 122);
+            this.label4.Location = new System.Drawing.Point(2, 36);
+            this.label4.Name = "label4";
+            this.label4.Size = new System.Drawing.Size(0, 15);
+            this.label4.Text = "Mô tô: 29-X1-1234 / 29-X1-12345";
+            // 
+            // label6
+            // 
+            this.label6.AutoSize = true;
+            this.label6.ForeColor = System.Drawing.Color.FromArgb(105, 112, 122);
+            this.label6.Location = new System.Drawing.Point(2, 54);
+            this.label6.Name = "label6";
+            this.label6.Size = new System.Drawing.Size(0, 15);
+            this.label6.Text = "Gắn máy: 29-XA-1234 / 29-XA-12345";
+            // 
+            // lblSectionVehicle
+            // 
+            this.lblSectionVehicle.AutoSize = true;
+            this.lblSectionVehicle.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
+            this.lblSectionVehicle.ForeColor = System.Drawing.Color.FromArgb(0, 79, 159);
+            this.lblSectionVehicle.Location = new System.Drawing.Point(16, 202);
+            this.lblSectionVehicle.Name = "lblSectionVehicle";
+            this.lblSectionVehicle.Size = new System.Drawing.Size(0, 15);
+            this.lblSectionVehicle.Text = "Thông tin xe";
+            // 
+            // lineSectionVehicle
+            // 
+            this.lineSectionVehicle.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) | System.Windows.Forms.AnchorStyles.Right)));
+            this.lineSectionVehicle.BackColor = System.Drawing.Color.FromArgb(213, 216, 222);
+            this.lineSectionVehicle.Location = new System.Drawing.Point(112, 210);
+            this.lineSectionVehicle.Name = "lineSectionVehicle";
+            this.lineSectionVehicle.Size = new System.Drawing.Size(472, 1);
+            // 
+            // label12
+            // 
+            this.label12.AutoSize = true;
+            this.label12.ForeColor = System.Drawing.Color.FromArgb(33, 43, 60);
+            this.label12.Location = new System.Drawing.Point(28, 233);
+            this.label12.Name = "label12";
+            this.label12.Size = new System.Drawing.Size(0, 15);
+            this.label12.Text = "Loại xe";
+            // 
+            // txtVehicleType
+            // 
+            this.txtVehicleType.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) | System.Windows.Forms.AnchorStyles.Right)));
+            this.txtVehicleType.Font = new System.Drawing.Font("Segoe UI", 9.5F);
+            this.txtVehicleType.Location = new System.Drawing.Point(160, 231);
+            this.txtVehicleType.Name = "txtVehicleType";
+            this.txtVehicleType.AutoSize = false;
+            this.txtVehicleType.Size = new System.Drawing.Size(424, 25);
+            this.txtVehicleType.TabIndex = 3;
+            // 
+            // label5
+            // 
+            this.label5.AutoSize = true;
+            this.label5.ForeColor = System.Drawing.Color.FromArgb(33, 43, 60);
+            this.label5.Location = new System.Drawing.Point(28, 271);
+            this.label5.Name = "label5";
+            this.label5.Size = new System.Drawing.Size(0, 15);
+            this.label5.Text = "Màu xe";
+            // 
+            // txtVehicleColor
+            // 
+            this.txtVehicleColor.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) | System.Windows.Forms.AnchorStyles.Right)));
+            this.txtVehicleColor.Font = new System.Drawing.Font("Segoe UI", 9.5F);
+            this.txtVehicleColor.Location = new System.Drawing.Point(160, 269);
+            this.txtVehicleColor.Name = "txtVehicleColor";
+            this.txtVehicleColor.AutoSize = false;
+            this.txtVehicleColor.Size = new System.Drawing.Size(424, 25);
+            this.txtVehicleColor.TabIndex = 4;
+            // 
+            // label13
+            // 
+            this.label13.AutoSize = true;
+            this.label13.ForeColor = System.Drawing.Color.FromArgb(33, 43, 60);
+            this.label13.Location = new System.Drawing.Point(28, 309);
+            this.label13.Name = "label13";
+            this.label13.Size = new System.Drawing.Size(0, 15);
+            this.label13.Text = "Nhãn hiệu";
+            // 
+            // txtVehicleBrand
+            // 
+            this.txtVehicleBrand.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) | System.Windows.Forms.AnchorStyles.Right)));
+            this.txtVehicleBrand.Font = new System.Drawing.Font("Segoe UI", 9.5F);
+            this.txtVehicleBrand.Location = new System.Drawing.Point(160, 307);
+            this.txtVehicleBrand.Name = "txtVehicleBrand";
+            this.txtVehicleBrand.AutoSize = false;
+            this.txtVehicleBrand.Size = new System.Drawing.Size(424, 25);
+            this.txtVehicleBrand.TabIndex = 5;
+            // 
+            // label14
+            // 
+            this.label14.AutoSize = true;
+            this.label14.ForeColor = System.Drawing.Color.FromArgb(33, 43, 60);
+            this.label14.Location = new System.Drawing.Point(28, 347);
+            this.label14.Name = "label14";
+            this.label14.Size = new System.Drawing.Size(0, 15);
+            this.label14.Text = "Kiểu xe";
+            // 
+            // txtVehicleModel
+            // 
+            this.txtVehicleModel.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) | System.Windows.Forms.AnchorStyles.Right)));
+            this.txtVehicleModel.Font = new System.Drawing.Font("Segoe UI", 9.5F);
+            this.txtVehicleModel.Location = new System.Drawing.Point(160, 345);
+            this.txtVehicleModel.Name = "txtVehicleModel";
+            this.txtVehicleModel.AutoSize = false;
+            this.txtVehicleModel.Size = new System.Drawing.Size(424, 25);
+            this.txtVehicleModel.TabIndex = 6;
+            // 
+            // label15
+            // 
+            this.label15.AutoSize = true;
+            this.label15.ForeColor = System.Drawing.Color.FromArgb(33, 43, 60);
+            this.label15.Location = new System.Drawing.Point(28, 385);
+            this.label15.Name = "label15";
+            this.label15.Size = new System.Drawing.Size(0, 15);
+            this.label15.Text = "Nhóm xe";
+            // 
+            // txtVehicleGroup
+            // 
+            this.txtVehicleGroup.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) | System.Windows.Forms.AnchorStyles.Right)));
+            this.txtVehicleGroup.Font = new System.Drawing.Font("Segoe UI", 9.5F);
+            this.txtVehicleGroup.Location = new System.Drawing.Point(160, 383);
+            this.txtVehicleGroup.Name = "txtVehicleGroup";
+            this.txtVehicleGroup.AutoSize = false;
+            this.txtVehicleGroup.Size = new System.Drawing.Size(424, 25);
+            this.txtVehicleGroup.TabIndex = 7;
+            // 
+            // label16
+            // 
+            this.label16.AutoSize = true;
+            this.label16.ForeColor = System.Drawing.Color.FromArgb(33, 43, 60);
+            this.label16.Location = new System.Drawing.Point(28, 429);
+            this.label16.Name = "label16";
+            this.label16.Size = new System.Drawing.Size(0, 15);
+            this.label16.Text = "Thông tin khác";
+            // 
+            // txtVehicleDetailInfo
+            // 
+            this.txtVehicleDetailInfo.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) | System.Windows.Forms.AnchorStyles.Right)));
+            this.txtVehicleDetailInfo.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.txtVehicleDetailInfo.Location = new System.Drawing.Point(160, 422);
+            this.txtVehicleDetailInfo.Multiline = true;
+            this.txtVehicleDetailInfo.Name = "txtVehicleDetailInfo";
+            this.txtVehicleDetailInfo.Size = new System.Drawing.Size(424, 66);
+            this.txtVehicleDetailInfo.TabIndex = 8;
             // 
             // panel5
             // 
-            resources.ApplyResources(this.panel5, "panel5");
             this.panel5.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(192)))), ((int)(((byte)(192)))), ((int)(((byte)(255)))));
             this.panel5.Controls.Add(this.cbxWhiteListGroupName);
             this.panel5.Controls.Add(this.cbxBlackListGroupName);
@@ -298,56 +356,65 @@
             // 
             // cbxWhiteListGroupName
             // 
-            resources.ApplyResources(this.cbxWhiteListGroupName, "cbxWhiteListGroupName");
             this.cbxWhiteListGroupName.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             this.cbxWhiteListGroupName.FormattingEnabled = true;
             this.cbxWhiteListGroupName.Name = "cbxWhiteListGroupName";
+            this.cbxWhiteListGroupName.Font = new System.Drawing.Font("Segoe UI", 9.5F);
+            this.cbxWhiteListGroupName.Location = new System.Drawing.Point(0, -2);
+            this.cbxWhiteListGroupName.Size = new System.Drawing.Size(121, 25);
             // 
             // cbxBlackListGroupName
             // 
-            resources.ApplyResources(this.cbxBlackListGroupName, "cbxBlackListGroupName");
             this.cbxBlackListGroupName.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             this.cbxBlackListGroupName.FormattingEnabled = true;
             this.cbxBlackListGroupName.Items.AddRange(new object[] {
-            resources.GetString("cbxBlackListGroupName.Items"),
-            resources.GetString("cbxBlackListGroupName.Items1")});
+            "Chưa xác định",
+            "Danh sách BlackList"});
             this.cbxBlackListGroupName.Name = "cbxBlackListGroupName";
+            this.cbxBlackListGroupName.Font = new System.Drawing.Font("Segoe UI", 9.5F);
+            this.cbxBlackListGroupName.Location = new System.Drawing.Point(0, -2);
+            this.cbxBlackListGroupName.Size = new System.Drawing.Size(121, 25);
             // 
             // txtBlackList
             // 
-            resources.ApplyResources(this.txtBlackList, "txtBlackList");
             this.txtBlackList.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.txtBlackList.Name = "txtBlackList";
+            this.txtBlackList.AutoSize = false;
+            this.txtBlackList.Size = new System.Drawing.Size(100, 25);
+            this.txtBlackList.Font = new System.Drawing.Font("Segoe UI", 9.5F);
+            this.txtBlackList.Location = new System.Drawing.Point(0, -2);
             // 
             // txtWhiteList
             // 
-            resources.ApplyResources(this.txtWhiteList, "txtWhiteList");
             this.txtWhiteList.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.txtWhiteList.Name = "txtWhiteList";
+            this.txtWhiteList.AutoSize = false;
+            this.txtWhiteList.Size = new System.Drawing.Size(100, 25);
+            this.txtWhiteList.Font = new System.Drawing.Font("Segoe UI", 9.5F);
+            this.txtWhiteList.Location = new System.Drawing.Point(0, -2);
             // 
             // label26
             // 
-            resources.ApplyResources(this.label26, "label26");
             this.label26.Name = "label26";
+            this.label26.Location = new System.Drawing.Point(0, -1);
             // 
             // label27
             // 
-            resources.ApplyResources(this.label27, "label27");
             this.label27.Name = "label27";
+            this.label27.Location = new System.Drawing.Point(0, -1);
             // 
             // label25
             // 
-            resources.ApplyResources(this.label25, "label25");
             this.label25.Name = "label25";
+            this.label25.Location = new System.Drawing.Point(0, -1);
             // 
             // label24
             // 
-            resources.ApplyResources(this.label24, "label24");
             this.label24.Name = "label24";
+            this.label24.Location = new System.Drawing.Point(0, -1);
             // 
             // panel4
             // 
-            resources.ApplyResources(this.panel4, "panel4");
             this.panel4.BackColor = System.Drawing.Color.Silver;
             this.panel4.Controls.Add(this.label31);
             this.panel4.Controls.Add(this.txtNhom);
@@ -363,62 +430,70 @@
             // 
             // label31
             // 
-            resources.ApplyResources(this.label31, "label31");
             this.label31.Name = "label31";
             // 
             // txtNhom
             // 
-            resources.ApplyResources(this.txtNhom, "txtNhom");
             this.txtNhom.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.txtNhom.Name = "txtNhom";
+            this.txtNhom.AutoSize = false;
+            this.txtNhom.Size = new System.Drawing.Size(100, 25);
+            this.txtNhom.Font = new System.Drawing.Font("Segoe UI", 9.5F);
+            this.txtNhom.Location = new System.Drawing.Point(0, -1);
             // 
             // label20
             // 
-            resources.ApplyResources(this.label20, "label20");
             this.label20.Name = "label20";
             // 
             // txtDonViCanCanhBao
             // 
-            resources.ApplyResources(this.txtDonViCanCanhBao, "txtDonViCanCanhBao");
             this.txtDonViCanCanhBao.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.txtDonViCanCanhBao.Name = "txtDonViCanCanhBao";
+            this.txtDonViCanCanhBao.AutoSize = false;
+            this.txtDonViCanCanhBao.Size = new System.Drawing.Size(100, 25);
+            this.txtDonViCanCanhBao.Font = new System.Drawing.Font("Segoe UI", 9.5F);
+            this.txtDonViCanCanhBao.Location = new System.Drawing.Point(0, -1);
             // 
             // label22
             // 
-            resources.ApplyResources(this.label22, "label22");
             this.label22.Name = "label22";
             // 
             // txtLyDoTruyTim
             // 
-            resources.ApplyResources(this.txtLyDoTruyTim, "txtLyDoTruyTim");
             this.txtLyDoTruyTim.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.txtLyDoTruyTim.Name = "txtLyDoTruyTim";
+            this.txtLyDoTruyTim.AutoSize = false;
+            this.txtLyDoTruyTim.Size = new System.Drawing.Size(100, 25);
+            this.txtLyDoTruyTim.Font = new System.Drawing.Font("Segoe UI", 9.5F);
+            this.txtLyDoTruyTim.Location = new System.Drawing.Point(0, -1);
             // 
             // dtpDate
             // 
-            resources.ApplyResources(this.dtpDate, "dtpDate");
             this.dtpDate.Format = System.Windows.Forms.DateTimePickerFormat.Custom;
             this.dtpDate.Name = "dtpDate";
+            this.dtpDate.Font = new System.Drawing.Font("Segoe UI", 9.75F);
+            this.dtpDate.Location = new System.Drawing.Point(0, -1);
+            this.dtpDate.Size = new System.Drawing.Size(200, 24);
             // 
             // label10
             // 
-            resources.ApplyResources(this.label10, "label10");
             this.label10.Name = "label10";
             // 
             // label11
             // 
-            resources.ApplyResources(this.label11, "label11");
             this.label11.Name = "label11";
             // 
             // txtDonViTruyTim
             // 
-            resources.ApplyResources(this.txtDonViTruyTim, "txtDonViTruyTim");
             this.txtDonViTruyTim.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.txtDonViTruyTim.Name = "txtDonViTruyTim";
+            this.txtDonViTruyTim.AutoSize = false;
+            this.txtDonViTruyTim.Size = new System.Drawing.Size(100, 25);
+            this.txtDonViTruyTim.Font = new System.Drawing.Font("Segoe UI", 9.5F);
+            this.txtDonViTruyTim.Location = new System.Drawing.Point(0, -1);
             // 
             // panel3
             // 
-            resources.ApplyResources(this.panel3, "panel3");
             this.panel3.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(224)))), ((int)(((byte)(224)))), ((int)(((byte)(224)))));
             this.panel3.Controls.Add(this.label30);
             this.panel3.Controls.Add(this.cbxOwnerSex);
@@ -442,114 +517,126 @@
             // 
             // label30
             // 
-            resources.ApplyResources(this.label30, "label30");
             this.label30.Name = "label30";
             // 
             // cbxOwnerSex
             // 
-            resources.ApplyResources(this.cbxOwnerSex, "cbxOwnerSex");
             this.cbxOwnerSex.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             this.cbxOwnerSex.FormattingEnabled = true;
             this.cbxOwnerSex.Items.AddRange(new object[] {
-            resources.GetString("cbxOwnerSex.Items"),
-            resources.GetString("cbxOwnerSex.Items1"),
-            resources.GetString("cbxOwnerSex.Items2")});
+            "Chưa xác định",
+            "Nam",
+            "Nữ"});
             this.cbxOwnerSex.Name = "cbxOwnerSex";
+            this.cbxOwnerSex.Font = new System.Drawing.Font("Segoe UI", 9.5F);
+            this.cbxOwnerSex.Location = new System.Drawing.Point(0, -1);
+            this.cbxOwnerSex.Size = new System.Drawing.Size(121, 25);
             // 
             // label29
             // 
-            resources.ApplyResources(this.label29, "label29");
             this.label29.Name = "label29";
             // 
             // dtpOwnerBirthday
             // 
-            resources.ApplyResources(this.dtpOwnerBirthday, "dtpOwnerBirthday");
             this.dtpOwnerBirthday.Format = System.Windows.Forms.DateTimePickerFormat.Custom;
             this.dtpOwnerBirthday.Name = "dtpOwnerBirthday";
+            this.dtpOwnerBirthday.Font = new System.Drawing.Font("Segoe UI", 9.75F);
+            this.dtpOwnerBirthday.Location = new System.Drawing.Point(0, -1);
+            this.dtpOwnerBirthday.Size = new System.Drawing.Size(200, 24);
             // 
             // txtOwnerDetailInfo
             // 
-            resources.ApplyResources(this.txtOwnerDetailInfo, "txtOwnerDetailInfo");
             this.txtOwnerDetailInfo.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.txtOwnerDetailInfo.Name = "txtOwnerDetailInfo";
+            this.txtOwnerDetailInfo.AutoSize = false;
+            this.txtOwnerDetailInfo.Size = new System.Drawing.Size(100, 25);
+            this.txtOwnerDetailInfo.Font = new System.Drawing.Font("Segoe UI", 9.5F);
+            this.txtOwnerDetailInfo.Location = new System.Drawing.Point(0, -1);
             // 
             // label23
             // 
-            resources.ApplyResources(this.label23, "label23");
             this.label23.Name = "label23";
             // 
             // cbxOwnerGroup
             // 
-            resources.ApplyResources(this.cbxOwnerGroup, "cbxOwnerGroup");
             this.cbxOwnerGroup.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             this.cbxOwnerGroup.FormattingEnabled = true;
             this.cbxOwnerGroup.Name = "cbxOwnerGroup";
+            this.cbxOwnerGroup.Font = new System.Drawing.Font("Segoe UI", 9.5F);
+            this.cbxOwnerGroup.Location = new System.Drawing.Point(0, -1);
+            this.cbxOwnerGroup.Size = new System.Drawing.Size(121, 25);
             // 
             // txtOwnerCode
             // 
-            resources.ApplyResources(this.txtOwnerCode, "txtOwnerCode");
             this.txtOwnerCode.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.txtOwnerCode.Name = "txtOwnerCode";
+            this.txtOwnerCode.AutoSize = false;
+            this.txtOwnerCode.Size = new System.Drawing.Size(100, 25);
+            this.txtOwnerCode.Font = new System.Drawing.Font("Segoe UI", 9.5F);
+            this.txtOwnerCode.Location = new System.Drawing.Point(0, -1);
             // 
             // label19
             // 
-            resources.ApplyResources(this.label19, "label19");
             this.label19.Name = "label19";
             // 
             // cbxOwnerDepartment
             // 
-            resources.ApplyResources(this.cbxOwnerDepartment, "cbxOwnerDepartment");
             this.cbxOwnerDepartment.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             this.cbxOwnerDepartment.FormattingEnabled = true;
             this.cbxOwnerDepartment.Name = "cbxOwnerDepartment";
+            this.cbxOwnerDepartment.Font = new System.Drawing.Font("Segoe UI", 9.5F);
+            this.cbxOwnerDepartment.Location = new System.Drawing.Point(0, -1);
+            this.cbxOwnerDepartment.Size = new System.Drawing.Size(121, 25);
             // 
             // label21
             // 
-            resources.ApplyResources(this.label21, "label21");
             this.label21.Name = "label21";
             // 
             // label17
             // 
-            resources.ApplyResources(this.label17, "label17");
             this.label17.Name = "label17";
             // 
             // txtOwnerAddress
             // 
-            resources.ApplyResources(this.txtOwnerAddress, "txtOwnerAddress");
             this.txtOwnerAddress.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.txtOwnerAddress.Name = "txtOwnerAddress";
+            this.txtOwnerAddress.AutoSize = false;
+            this.txtOwnerAddress.Size = new System.Drawing.Size(100, 25);
+            this.txtOwnerAddress.Font = new System.Drawing.Font("Segoe UI", 9.5F);
+            this.txtOwnerAddress.Location = new System.Drawing.Point(0, -1);
             // 
             // label9
             // 
-            resources.ApplyResources(this.label9, "label9");
             this.label9.Name = "label9";
             // 
             // cbxOwnerCompany
             // 
-            resources.ApplyResources(this.cbxOwnerCompany, "cbxOwnerCompany");
             this.cbxOwnerCompany.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             this.cbxOwnerCompany.FormattingEnabled = true;
             this.cbxOwnerCompany.Name = "cbxOwnerCompany";
+            this.cbxOwnerCompany.Font = new System.Drawing.Font("Segoe UI", 9.5F);
+            this.cbxOwnerCompany.Location = new System.Drawing.Point(0, -1);
+            this.cbxOwnerCompany.Size = new System.Drawing.Size(121, 25);
             // 
             // label3
             // 
-            resources.ApplyResources(this.label3, "label3");
             this.label3.Name = "label3";
             // 
             // label18
             // 
-            resources.ApplyResources(this.label18, "label18");
             this.label18.Name = "label18";
             // 
             // txtOwnerPhone
             // 
-            resources.ApplyResources(this.txtOwnerPhone, "txtOwnerPhone");
             this.txtOwnerPhone.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.txtOwnerPhone.Name = "txtOwnerPhone";
+            this.txtOwnerPhone.AutoSize = false;
+            this.txtOwnerPhone.Size = new System.Drawing.Size(100, 25);
+            this.txtOwnerPhone.Font = new System.Drawing.Font("Segoe UI", 9.5F);
+            this.txtOwnerPhone.Location = new System.Drawing.Point(0, -1);
             // 
             // panel7
             // 
-            resources.ApplyResources(this.panel7, "panel7");
             this.panel7.BackColor = System.Drawing.SystemColors.ActiveCaption;
             this.panel7.Controls.Add(this.txtStatus);
             this.panel7.Controls.Add(this.label28);
@@ -559,203 +646,195 @@
             // 
             // txtStatus
             // 
-            resources.ApplyResources(this.txtStatus, "txtStatus");
             this.txtStatus.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.txtStatus.Name = "txtStatus";
+            this.txtStatus.AutoSize = false;
+            this.txtStatus.Size = new System.Drawing.Size(100, 25);
+            this.txtStatus.Font = new System.Drawing.Font("Segoe UI", 9.5F);
+            this.txtStatus.Location = new System.Drawing.Point(0, -1);
             // 
             // label28
             // 
-            resources.ApplyResources(this.label28, "label28");
             this.label28.Name = "label28";
             // 
             // lblGhiChu
             // 
-            resources.ApplyResources(this.lblGhiChu, "lblGhiChu");
             this.lblGhiChu.Name = "lblGhiChu";
             // 
             // txtDescription
             // 
-            resources.ApplyResources(this.txtDescription, "txtDescription");
             this.txtDescription.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.txtDescription.Name = "txtDescription";
+            this.txtDescription.AutoSize = false;
+            this.txtDescription.Size = new System.Drawing.Size(100, 25);
+            this.txtDescription.Font = new System.Drawing.Font("Segoe UI", 9.5F);
+            this.txtDescription.Location = new System.Drawing.Point(0, -1);
             // 
+            // lblTieuDe
+            // 
+            this.lblTieuDe.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(79)))), ((int)(((byte)(159)))));
+            this.lblTieuDe.ForeColor = System.Drawing.Color.White;
+            this.lblTieuDe.Name = "lblTieuDe";
+            this.panel5.Visible = false;
+            this.panel4.Visible = false;
+            this.panel3.Visible = false;
+            this.panel7.Visible = false;
+            this.lblTieuDe.Visible = false;
+            // 
+            // panelFooter
+            // 
+            this.panelFooter.Size = new System.Drawing.Size(600, 48);
+            this.panelFooter.BackColor = System.Drawing.Color.FromArgb(240, 240, 240);
+            this.panelFooter.Controls.Add(this.lineFooter);
+            this.panelFooter.Controls.Add(this.btnOK);
+            this.panelFooter.Controls.Add(this.btnCancel);
+            this.panelFooter.Dock = System.Windows.Forms.DockStyle.Bottom;
+            this.panelFooter.Location = new System.Drawing.Point(0, 508);
+            this.panelFooter.Name = "panelFooter";
+            // 
+            // lineFooter
+            // 
+            this.lineFooter.BackColor = System.Drawing.Color.FromArgb(213, 216, 222);
+            this.lineFooter.Dock = System.Windows.Forms.DockStyle.Top;
+            this.lineFooter.Location = new System.Drawing.Point(0, 0);
+            this.lineFooter.Size = new System.Drawing.Size(600, 1);
+            this.lineFooter.Name = "lineFooter";
+            // 
+            // btnOK
+            // 
+            this.btnOK.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
+            this.btnOK.Location = new System.Drawing.Point(402, 11);
+            this.btnOK.Name = "btnOK";
+            this.btnOK.Size = new System.Drawing.Size(88, 27);
+            this.btnOK.TabIndex = 9;
+            this.btnOK.Text = "Lưu";
+            this.btnOK.UseVisualStyleBackColor = true;
+            this.btnOK.Click += new System.EventHandler(this.btnOK_Click);
+            // 
+            // btnCancel
+            // 
+            this.btnCancel.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
+            this.btnCancel.DialogResult = System.Windows.Forms.DialogResult.Cancel;
+            this.btnCancel.Location = new System.Drawing.Point(496, 11);
+            this.btnCancel.Name = "btnCancel";
+            this.btnCancel.Size = new System.Drawing.Size(88, 27);
+            this.btnCancel.TabIndex = 10;
+            this.btnCancel.Text = "Hủy";
+            this.btnCancel.UseVisualStyleBackColor = true;
+            this.btnCancel.Click += new System.EventHandler(this.btnCancel_Click);
+            // 
+            // panelBody
+            // 
+            this.panelBody.BackColor = System.Drawing.Color.White;
+            this.panelBody.Controls.Add(this.lblSectionPlate);
+            this.panelBody.Controls.Add(this.lineSectionPlate);
+            this.panelBody.Controls.Add(this.label1);
+            this.panelBody.Controls.Add(this.txtPlateNumber);
+            this.panelBody.Controls.Add(this.btnFromImage);
+            this.panelBody.Controls.Add(this.label2);
+            this.panelBody.Controls.Add(this.txtOwnerName);
+            this.panelBody.Controls.Add(this.panel6);
+            this.panelBody.Controls.Add(this.lblSectionVehicle);
+            this.panelBody.Controls.Add(this.lineSectionVehicle);
+            this.panelBody.Controls.Add(this.label12);
+            this.panelBody.Controls.Add(this.txtVehicleType);
+            this.panelBody.Controls.Add(this.label5);
+            this.panelBody.Controls.Add(this.txtVehicleColor);
+            this.panelBody.Controls.Add(this.label13);
+            this.panelBody.Controls.Add(this.txtVehicleBrand);
+            this.panelBody.Controls.Add(this.label14);
+            this.panelBody.Controls.Add(this.txtVehicleModel);
+            this.panelBody.Controls.Add(this.label15);
+            this.panelBody.Controls.Add(this.txtVehicleGroup);
+            this.panelBody.Controls.Add(this.label16);
+            this.panelBody.Controls.Add(this.txtVehicleDetailInfo);
+            this.panelBody.Controls.Add(this.panel5);
+            this.panelBody.Controls.Add(this.panel4);
+            this.panelBody.Controls.Add(this.panel3);
+            this.panelBody.Controls.Add(this.panel7);
+            this.panelBody.Controls.Add(this.lblTieuDe);
+            this.panelBody.Controls.Add(this.label1Star);
+            this.panelBody.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.panelBody.Location = new System.Drawing.Point(0, 0);
+            this.panelBody.Size = new System.Drawing.Size(600, 508);
+            this.panelBody.Name = "panelBody";
+            this.panel6.Controls.Add(this.label8);
+            this.panel6.Controls.Add(this.label7);
+            this.panel6.Controls.Add(this.label4);
+            this.panel6.Controls.Add(this.label6);
+            // 
+            // label1Star
+            // 
+            this.label1Star.AutoSize = true;
+            this.label1Star.BackColor = System.Drawing.Color.Transparent;
+            this.label1Star.ForeColor = System.Drawing.Color.FromArgb(196, 43, 28);
+            this.label1Star.Location = new System.Drawing.Point(105, 41);
+            this.label1Star.Name = "label1Star";
+            this.label1Star.Size = new System.Drawing.Size(10, 21);
+            this.label1Star.TabIndex = 91;
+            this.label1Star.Text = "*";
+            //
             // frmChiTietXeCB
-            // 
-            resources.ApplyResources(this, "$this");
-            this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(79)))), ((int)(((byte)(159)))));
-            this.Controls.Add(this.panel2);
-            this.Controls.Add(this.lblTieuDe);
+            //
+            this.AcceptButton = this.btnOK;
+            this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.None;
+            this.BackColor = System.Drawing.Color.White;
+            this.CancelButton = this.btnCancel;
+            this.ClientSize = new System.Drawing.Size(600, 556);
+            this.Controls.Add(this.panelBody);
+            this.Controls.Add(this.panelFooter);
+
+            this.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.ForeColor = System.Drawing.Color.FromArgb(33, 43, 60);
             this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedDialog;
             this.MaximizeBox = false;
             this.MinimizeBox = false;
             this.Name = "frmChiTietXeCB";
+            this.ShowIcon = false;
+            this.ShowInTaskbar = false;
+            this.StartPosition = System.Windows.Forms.FormStartPosition.CenterParent;
+            this.Text = "Thông tin xe";
             this.Load += new System.EventHandler(this.frmChiTietXeCB_Load);
-            // ---- giao diện mới (ghi đè giá trị từ resx) ----
-            this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.None;
-            this.BackColor = System.Drawing.Color.White;
-            this.ClientSize = new System.Drawing.Size(600, 604);
-            this.Font = new System.Drawing.Font("Segoe UI", 9.5F);
-            this.Text = "Thông tin phương tiện / biển số xe";
-            this.lblTieuDe.Visible = false;
-            this.panel2.BackColor = System.Drawing.Color.White;
-            this.panel2.Location = new System.Drawing.Point(0, 0);
-            this.panel2.Size = new System.Drawing.Size(600, 604);
-            this.panel6.BackColor = System.Drawing.Color.White;
-            this.panel6.Location = new System.Drawing.Point(0, 0);
-            this.panel6.Size = new System.Drawing.Size(600, 236);
-            this.panel1.BackColor = System.Drawing.Color.White;
-            this.panel1.Location = new System.Drawing.Point(0, 236);
-            this.panel1.Size = new System.Drawing.Size(600, 310);
-            this.label1.AutoSize = true;
-            this.label1.Font = new System.Drawing.Font("Segoe UI", 9.5F);
-            this.label1.ForeColor = System.Drawing.Color.FromArgb(33, 43, 60);
-            this.label1.Location = new System.Drawing.Point(24, 14);
-            this.label1.Text = "Biển số";
-            this.txtPlateNumber.Location = new System.Drawing.Point(24, 36);
-            this.txtPlateNumber.Size = new System.Drawing.Size(440, 36);
-            this.txtPlateNumber.Font = new System.Drawing.Font("Segoe UI", 10F);
-            this.txtOwnerName.Location = new System.Drawing.Point(24, 108);
-            this.txtOwnerName.Size = new System.Drawing.Size(552, 36);
-            this.txtOwnerName.Font = new System.Drawing.Font("Segoe UI", 10F);
-            this.txtPlateNumber.PlaceholderText = "Ví dụ: 30A-12345";
-            this.txtPlateNumber.TabIndex = 0;
-            this.txtOwnerName.TabIndex = 2;
-            this.txtOwnerName.PlaceholderText = "Tên chủ phương tiện";
-            this.btnFromImage.ButtonStyle = STM_AnNinh.Controls.AppButtonStyle.Secondary;
-            this.btnFromImage.Icon = FontAwesome.Sharp.IconChar.Image;
-            this.btnFromImage.Location = new System.Drawing.Point(472, 36);
-            this.btnFromImage.Name = "btnFromImage";
-            this.btnFromImage.Size = new System.Drawing.Size(104, 36);
-            this.btnFromImage.TabIndex = 1;
-            this.btnFromImage.TabStop = false;
-            this.btnFromImage.Text = "Từ ảnh...";
-            this.label2.AutoSize = true;
-            this.label2.Font = new System.Drawing.Font("Segoe UI", 9.5F);
-            this.label2.ForeColor = System.Drawing.Color.FromArgb(33, 43, 60);
-            this.label2.Location = new System.Drawing.Point(24, 86);
-            this.label2.Text = "Chủ xe";
-            this.label8.AutoSize = true;
-            this.label8.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Bold);
-            this.label8.ForeColor = System.Drawing.Color.FromArgb(0, 79, 159);
-            this.label8.Location = new System.Drawing.Point(24, 158);
-            this.label8.Text = "Định dạng mẫu biển số";
-            this.label7.AutoSize = true;
-            this.label7.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Bold);
-            this.label7.ForeColor = System.Drawing.Color.FromArgb(110, 120, 135);
-            this.label7.Location = new System.Drawing.Point(24, 180);
-            this.label7.Text = "Xe ô tô: 29X-1234 / 29X-12345 / 29LD-1234 / 29LD-12345 / 29-NN-123-44 / TC-12-34";
-            this.label4.AutoSize = true;
-            this.label4.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Bold);
-            this.label4.ForeColor = System.Drawing.Color.FromArgb(110, 120, 135);
-            this.label4.Location = new System.Drawing.Point(24, 200);
-            this.label4.Text = "Xe mô tô: 29-X1-1234 / 29-X1-12345";
-            this.label6.AutoSize = true;
-            this.label6.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Bold);
-            this.label6.ForeColor = System.Drawing.Color.FromArgb(110, 120, 135);
-            this.label6.Location = new System.Drawing.Point(24, 220);
-            this.label6.Text = "Xe gắn máy: 29-XA-1234 / 29-XA-12345";
-            this.label12.AutoSize = true;
-            this.label12.Font = new System.Drawing.Font("Segoe UI", 9.5F);
-            this.label12.ForeColor = System.Drawing.Color.FromArgb(33, 43, 60);
-            this.label12.Location = new System.Drawing.Point(24, 17);
-            this.label12.Text = "Loại phương tiện";
-            this.txtVehicleType.Location = new System.Drawing.Point(200, 8);
-            this.txtVehicleType.Size = new System.Drawing.Size(376, 36);
-            this.txtVehicleType.Font = new System.Drawing.Font("Segoe UI", 10F);
-            this.txtVehicleType.TabIndex = 3;
-            this.label5.AutoSize = true;
-            this.label5.Font = new System.Drawing.Font("Segoe UI", 9.5F);
-            this.label5.ForeColor = System.Drawing.Color.FromArgb(33, 43, 60);
-            this.label5.Location = new System.Drawing.Point(24, 63);
-            this.label5.Text = "Màu sắc";
-            this.txtVehicleColor.Location = new System.Drawing.Point(200, 54);
-            this.txtVehicleColor.Size = new System.Drawing.Size(376, 36);
-            this.txtVehicleColor.Font = new System.Drawing.Font("Segoe UI", 10F);
-            this.txtVehicleColor.TabIndex = 4;
-            this.label13.AutoSize = true;
-            this.label13.Font = new System.Drawing.Font("Segoe UI", 9.5F);
-            this.label13.ForeColor = System.Drawing.Color.FromArgb(33, 43, 60);
-            this.label13.Location = new System.Drawing.Point(24, 109);
-            this.label13.Text = "Nhãn hiệu";
-            this.txtVehicleBrand.Location = new System.Drawing.Point(200, 100);
-            this.txtVehicleBrand.Size = new System.Drawing.Size(376, 36);
-            this.txtVehicleBrand.Font = new System.Drawing.Font("Segoe UI", 10F);
-            this.txtVehicleBrand.TabIndex = 5;
-            this.label14.AutoSize = true;
-            this.label14.Font = new System.Drawing.Font("Segoe UI", 9.5F);
-            this.label14.ForeColor = System.Drawing.Color.FromArgb(33, 43, 60);
-            this.label14.Location = new System.Drawing.Point(24, 155);
-            this.label14.Text = "Mã hiệu";
-            this.txtVehicleModel.Location = new System.Drawing.Point(200, 146);
-            this.txtVehicleModel.Size = new System.Drawing.Size(376, 36);
-            this.txtVehicleModel.Font = new System.Drawing.Font("Segoe UI", 10F);
-            this.txtVehicleModel.TabIndex = 6;
-            this.label15.AutoSize = true;
-            this.label15.Font = new System.Drawing.Font("Segoe UI", 9.5F);
-            this.label15.ForeColor = System.Drawing.Color.FromArgb(33, 43, 60);
-            this.label15.Location = new System.Drawing.Point(24, 201);
-            this.label15.Text = "Nhóm phương tiện";
-            this.txtVehicleGroup.Location = new System.Drawing.Point(200, 192);
-            this.txtVehicleGroup.Size = new System.Drawing.Size(376, 36);
-            this.txtVehicleGroup.Font = new System.Drawing.Font("Segoe UI", 10F);
-            this.txtVehicleGroup.TabIndex = 7;
-            this.label16.AutoSize = true;
-            this.label16.Font = new System.Drawing.Font("Segoe UI", 9.5F);
-            this.label16.ForeColor = System.Drawing.Color.FromArgb(33, 43, 60);
-            this.label16.Location = new System.Drawing.Point(24, 246);
-            this.label16.Text = "Thông tin chi tiết khác";
-            this.txtVehicleDetailInfo.Location = new System.Drawing.Point(200, 238);
-            this.txtVehicleDetailInfo.Size = new System.Drawing.Size(376, 64);
-            this.txtVehicleDetailInfo.Font = new System.Drawing.Font("Segoe UI", 10F);
-            this.txtVehicleDetailInfo.Multiline = true;
-            this.txtVehicleDetailInfo.TabIndex = 8;
-            this.btnOK.ButtonStyle = STM_AnNinh.Controls.AppButtonStyle.Primary;
-            this.btnOK.Icon = FontAwesome.Sharp.IconChar.Check;
-            this.btnOK.Font = new System.Drawing.Font("Segoe UI", 9.5F);
-            this.btnOK.Location = new System.Drawing.Point(356, 556);
-            this.btnOK.Size = new System.Drawing.Size(104, 36);
-            this.btnOK.TabIndex = 9;
-            this.btnOK.Text = "Đồng ý";
-            this.btnCancel.ButtonStyle = STM_AnNinh.Controls.AppButtonStyle.Secondary;
-            this.btnCancel.Icon = FontAwesome.Sharp.IconChar.Xmark;
-            this.btnCancel.Font = new System.Drawing.Font("Segoe UI", 9.5F);
-            this.btnCancel.Location = new System.Drawing.Point(472, 556);
-            this.btnCancel.Size = new System.Drawing.Size(104, 36);
-            this.btnCancel.TabIndex = 9;
-            this.btnCancel.Text = "Hủy bỏ";
-            this.panel1.BringToFront();
-            this.btnOK.BringToFront();
-            this.btnCancel.BringToFront();
-            this.panel2.ResumeLayout(false);
-            this.panel1.ResumeLayout(false);
-            this.panel1.PerformLayout();
-            this.panel6.ResumeLayout(false);
-            this.panel6.PerformLayout();
-            this.panel5.ResumeLayout(false);
-            this.panel5.PerformLayout();
-            this.panel4.ResumeLayout(false);
-            this.panel4.PerformLayout();
-            this.panel3.ResumeLayout(false);
-            this.panel3.PerformLayout();
-            this.panel7.ResumeLayout(false);
-            this.panel7.PerformLayout();
+
+            this.panelBody.ResumeLayout(false);
+            this.panelBody.PerformLayout();
+            this.panelFooter.ResumeLayout(false);
+            this.panelFooter.PerformLayout();
             this.ResumeLayout(false);
 
         }
 
         #endregion
-        private System.Windows.Forms.Label lblTieuDe;
-        private System.Windows.Forms.Panel panel2;
-        private System.Windows.Forms.Panel panel6;
-        private STM_AnNinh.Controls.AppButton btnFromImage;
-        private STM_AnNinh.Controls.AppTextBox txtPlateNumber;
+
+        private System.Windows.Forms.Label lblSectionPlate;
+        private System.Windows.Forms.Panel lineSectionPlate;
         private System.Windows.Forms.Label label1;
-        private System.Windows.Forms.Label label7;
+        private System.Windows.Forms.TextBox txtPlateNumber;
+        private System.Windows.Forms.Button btnFromImage;
+        private System.Windows.Forms.Label label2;
+        private System.Windows.Forms.TextBox txtOwnerName;
+        private System.Windows.Forms.Panel panel6;
         private System.Windows.Forms.Label label8;
-        private System.Windows.Forms.Label label6;
+        private System.Windows.Forms.Label label7;
         private System.Windows.Forms.Label label4;
+        private System.Windows.Forms.Label label6;
+        private System.Windows.Forms.Label lblSectionVehicle;
+        private System.Windows.Forms.Panel lineSectionVehicle;
+        private System.Windows.Forms.Label label12;
+        private System.Windows.Forms.TextBox txtVehicleType;
+        private System.Windows.Forms.Label label5;
+        private System.Windows.Forms.TextBox txtVehicleColor;
+        private System.Windows.Forms.Label label13;
+        private System.Windows.Forms.TextBox txtVehicleBrand;
+        private System.Windows.Forms.Label label14;
+        private System.Windows.Forms.TextBox txtVehicleModel;
+        private System.Windows.Forms.Label label15;
+        private System.Windows.Forms.TextBox txtVehicleGroup;
+        private System.Windows.Forms.Label label16;
+        private System.Windows.Forms.TextBox txtVehicleDetailInfo;
         private System.Windows.Forms.Panel panel5;
+        private System.Windows.Forms.ComboBox cbxWhiteListGroupName;
+        private System.Windows.Forms.ComboBox cbxBlackListGroupName;
         private System.Windows.Forms.TextBox txtBlackList;
         private System.Windows.Forms.TextBox txtWhiteList;
         private System.Windows.Forms.Label label26;
@@ -763,6 +842,10 @@
         private System.Windows.Forms.Label label25;
         private System.Windows.Forms.Label label24;
         private System.Windows.Forms.Panel panel4;
+        private System.Windows.Forms.Label label31;
+        private System.Windows.Forms.TextBox txtNhom;
+        private System.Windows.Forms.Label label20;
+        private System.Windows.Forms.TextBox txtDonViCanCanhBao;
         private System.Windows.Forms.Label label22;
         private System.Windows.Forms.TextBox txtLyDoTruyTim;
         private System.Windows.Forms.DateTimePicker dtpDate;
@@ -779,42 +862,26 @@
         private System.Windows.Forms.ComboBox cbxOwnerGroup;
         private System.Windows.Forms.TextBox txtOwnerCode;
         private System.Windows.Forms.Label label19;
-        private System.Windows.Forms.Label label2;
         private System.Windows.Forms.ComboBox cbxOwnerDepartment;
         private System.Windows.Forms.Label label21;
         private System.Windows.Forms.Label label17;
         private System.Windows.Forms.TextBox txtOwnerAddress;
         private System.Windows.Forms.Label label9;
-        private STM_AnNinh.Controls.AppTextBox txtOwnerName;
         private System.Windows.Forms.ComboBox cbxOwnerCompany;
         private System.Windows.Forms.Label label3;
         private System.Windows.Forms.Label label18;
         private System.Windows.Forms.TextBox txtOwnerPhone;
-        private System.Windows.Forms.Panel panel1;
-        private STM_AnNinh.Controls.AppTextBox txtVehicleType;
-        private STM_AnNinh.Controls.AppTextBox txtVehicleGroup;
-        private System.Windows.Forms.Label label16;
-        private STM_AnNinh.Controls.AppTextBox txtVehicleDetailInfo;
-        private STM_AnNinh.Controls.AppTextBox txtVehicleBrand;
-        private System.Windows.Forms.Label label14;
-        private System.Windows.Forms.Label label12;
-        private System.Windows.Forms.Label label13;
-        private STM_AnNinh.Controls.AppTextBox txtVehicleModel;
-        private System.Windows.Forms.Label label5;
-        private STM_AnNinh.Controls.AppTextBox txtVehicleColor;
-        private System.Windows.Forms.Label label15;
-        private STM_AnNinh.Controls.AppButton btnCancel;
-        private STM_AnNinh.Controls.AppButton btnOK;
         private System.Windows.Forms.Panel panel7;
         private System.Windows.Forms.TextBox txtStatus;
         private System.Windows.Forms.Label label28;
         private System.Windows.Forms.Label lblGhiChu;
         private System.Windows.Forms.TextBox txtDescription;
-        private System.Windows.Forms.Label label20;
-        private System.Windows.Forms.TextBox txtDonViCanCanhBao;
-        private System.Windows.Forms.ComboBox cbxWhiteListGroupName;
-        private System.Windows.Forms.ComboBox cbxBlackListGroupName;
-        private System.Windows.Forms.Label label31;
-        private System.Windows.Forms.TextBox txtNhom;
+        private System.Windows.Forms.Label lblTieuDe;
+        private System.Windows.Forms.Panel panelFooter;
+        private System.Windows.Forms.Panel lineFooter;
+        private System.Windows.Forms.Button btnOK;
+        private System.Windows.Forms.Button btnCancel;
+        private System.Windows.Forms.Panel panelBody;
+        private System.Windows.Forms.Label label1Star;
     }
 }

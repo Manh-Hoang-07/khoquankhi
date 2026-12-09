@@ -51,6 +51,8 @@
             resources.ApplyResources(this.btnCancel, "btnCancel");
             this.btnCancel.DialogResult = System.Windows.Forms.DialogResult.Cancel;
             this.btnCancel.Name = "btnCancel";
+            this.btnCancel.Size = new System.Drawing.Size(75, 25);
+            this.btnCancel.Location = new System.Drawing.Point(485, 320);
             this.btnCancel.UseVisualStyleBackColor = true;
             // 
             // btnOK
@@ -58,6 +60,8 @@
             resources.ApplyResources(this.btnOK, "btnOK");
             this.btnOK.DialogResult = System.Windows.Forms.DialogResult.OK;
             this.btnOK.Name = "btnOK";
+            this.btnOK.Size = new System.Drawing.Size(75, 25);
+            this.btnOK.Location = new System.Drawing.Point(398, 320);
             this.btnOK.UseVisualStyleBackColor = true;
             this.btnOK.Click += new System.EventHandler(this.btnOK_Click);
             // 
@@ -71,6 +75,7 @@
             0,
             0});
             this.numTGKhoaGiua2LanCBDamDong.Name = "numTGKhoaGiua2LanCBDamDong";
+            this.numTGKhoaGiua2LanCBDamDong.Font = new System.Drawing.Font("Segoe UI", 9.75F);
             this.numTGKhoaGiua2LanCBDamDong.Value = new decimal(new int[] {
             300,
             0,
@@ -91,6 +96,7 @@
             resources.GetString("cbxThuatToanDamDong.Items"),
             resources.GetString("cbxThuatToanDamDong.Items1")});
             this.cbxThuatToanDamDong.Name = "cbxThuatToanDamDong";
+            this.cbxThuatToanDamDong.Font = new System.Drawing.Font("Segoe UI", 9.5F);
             // 
             // numTimerDamDong
             // 
@@ -102,6 +108,7 @@
             0,
             0});
             this.numTimerDamDong.Name = "numTimerDamDong";
+            this.numTimerDamDong.Font = new System.Drawing.Font("Segoe UI", 9.75F);
             this.numTimerDamDong.Value = new decimal(new int[] {
             300,
             0,
@@ -118,6 +125,7 @@
             resources.ApplyResources(this.numGioiHanSoNguoi, "numGioiHanSoNguoi");
             this.numGioiHanSoNguoi.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.numGioiHanSoNguoi.Name = "numGioiHanSoNguoi";
+            this.numGioiHanSoNguoi.Font = new System.Drawing.Font("Segoe UI", 9.75F);
             this.numGioiHanSoNguoi.Value = new decimal(new int[] {
             5,
             0,

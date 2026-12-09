@@ -80,7 +80,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Employees
         {
             if (isTopPanelDragged)
             {
-                Point newPoint = lblTieuDe.PointToScreen(new Point(e.X, e.Y));
+                Point newPoint = this.PointToScreen(new Point(e.X, e.Y));
                 newPoint.Offset(offset);
                 this.Location = newPoint;
 

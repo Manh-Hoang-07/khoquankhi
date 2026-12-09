@@ -20,8 +20,8 @@ namespace STM_KhaiThac_AnNinh.Forms.Records
 
         public string TieuDe
         {
-            get { return lblTieuDe.Text; }
-            set { lblTieuDe.Text = value; }
+            get { return this.Text; }
+            set { this.Text = value; }
         }
 
         public bool Thu2

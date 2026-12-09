@@ -39,10 +39,10 @@ namespace STM_AnNinh.Forms.Admin
 
         void frmAccountManagement_Load(object sender, EventArgs e)
         {
-            txtSearch.PlaceholderText = T("Tìm theo tên đăng nhập, tên tài khoản...", "Search by username or name...");
+            STM_AnNinh.Controls.AppTheme.SetPlaceholder(txtSearch, T("Tìm theo tên đăng nhập, tên tài khoản...", "Search by username or name..."));
 
             cbxRole.SelectedIndexChanged -= Filter_Changed; // tránh lọc nhiều lần khi nạp danh sách
-            cbxRole.ClearItems();
+            cbxRole.Items.Clear();
             cbxRole.Items.Add(T("Tất cả vai trò", "All roles"));
             roleIds.Clear();
             foreach (var r in AppState.configs.VisibleRoles().OrderBy(x => x.Name, StringComparer.CurrentCulture))

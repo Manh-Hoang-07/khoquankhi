@@ -35,7 +35,7 @@ namespace STM_AnNinh.Forms.Admin
 
         void frmRoleManagement_Load(object sender, EventArgs e)
         {
-            txtSearch.PlaceholderText = T("Tìm theo tên vai trò...", "Search by role name...");
+            STM_AnNinh.Controls.AppTheme.SetPlaceholder(txtSearch, T("Tìm theo tên vai trò...", "Search by role name..."));
             LoadRoles(null);
         }
 

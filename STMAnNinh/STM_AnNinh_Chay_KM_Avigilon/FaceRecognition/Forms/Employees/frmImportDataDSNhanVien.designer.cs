@@ -75,6 +75,8 @@
             // 
             resources.ApplyResources(this.btnStart, "btnStart");
             this.btnStart.Name = "btnStart";
+            this.btnStart.Size = new System.Drawing.Size(110, 25);
+            this.btnStart.Location = new System.Drawing.Point(566, 80);
             this.btnStart.UseVisualStyleBackColor = true;
             this.btnStart.Click += new System.EventHandler(this.btnStart_Click);
             // 
@@ -82,6 +84,8 @@
             // 
             resources.ApplyResources(this.btnOpenSheet, "btnOpenSheet");
             this.btnOpenSheet.Name = "btnOpenSheet";
+            this.btnOpenSheet.FlatStyle = System.Windows.Forms.FlatStyle.Standard;
+            this.btnOpenSheet.Size = new System.Drawing.Size(110, 25);
             this.btnOpenSheet.UseVisualStyleBackColor = true;
             this.btnOpenSheet.Click += new System.EventHandler(this.btnOpenSheet_Click);
             // 
@@ -97,6 +101,8 @@
             // 
             resources.ApplyResources(this.btnOpenFile, "btnOpenFile");
             this.btnOpenFile.Name = "btnOpenFile";
+            this.btnOpenFile.Location = new System.Drawing.Point(13, 15);
+            this.btnOpenFile.Size = new System.Drawing.Size(110, 25);
             this.btnOpenFile.UseVisualStyleBackColor = true;
             this.btnOpenFile.Click += new System.EventHandler(this.btnOpenFile_Click);
             // 
@@ -106,18 +112,26 @@
             this.cbxSheet.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             this.cbxSheet.FormattingEnabled = true;
             this.cbxSheet.Name = "cbxSheet";
+            this.cbxSheet.Font = new System.Drawing.Font("Segoe UI", 9.5F);
+            this.cbxSheet.Location = new System.Drawing.Point(131, 46);
+            this.cbxSheet.Size = new System.Drawing.Size(427, 25);
             this.cbxSheet.SelectedIndexChanged += new System.EventHandler(this.cbxSheet_SelectedIndexChanged);
             // 
             // label2
             // 
             resources.ApplyResources(this.label2, "label2");
             this.label2.Name = "label2";
+            this.label2.Location = new System.Drawing.Point(13, 48);
             // 
             // txtFileName
             // 
             resources.ApplyResources(this.txtFileName, "txtFileName");
             this.txtFileName.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.txtFileName.Name = "txtFileName";
+            this.txtFileName.AutoSize = false;
+            this.txtFileName.Size = new System.Drawing.Size(427, 25);
+            this.txtFileName.Font = new System.Drawing.Font("Segoe UI", 9.5F);
+            this.txtFileName.Location = new System.Drawing.Point(131, 15);
             this.txtFileName.ReadOnly = true;
             // 
             // backgroundWorker1
@@ -140,6 +154,7 @@
             // 
             resources.ApplyResources(this.linkLabel1, "linkLabel1");
             this.linkLabel1.Name = "linkLabel1";
+            this.linkLabel1.Location = new System.Drawing.Point(565, 17);
             this.linkLabel1.TabStop = true;
             this.linkLabel1.LinkClicked += new System.Windows.Forms.LinkLabelLinkClickedEventHandler(this.linkLabel1_LinkClicked);
             // 
@@ -193,6 +208,7 @@
             // 
             resources.ApplyResources(this.label1, "label1");
             this.label1.Name = "label1";
+            this.label1.Location = new System.Drawing.Point(836, 17);
             // 
             // pictureBox4
             // 

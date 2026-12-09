@@ -1,4 +1,5 @@
 ﻿using System;
+using STM_KhaiThac_AnNinh.Core.Reports;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
@@ -60,6 +61,11 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports
         public frmBCAnNinh()
         {
             InitializeComponent();
+            // thứ tự cột hiển thị
+            { string[] thuTu = { "IDColumn", "DateColumn", "TimeColumn", "TenCameraColumn", "ConfidenceColumn", "BietDanhColumn", "VuViecColumn", "TenNhanVienColumn", "TrangThaiColumn", "GhiChuXuLyColumn", "NguoiXuLyColumn" }; for (int i = 0; i < thuTu.Length; i++) dataGridView.Columns[thuTu[i]].DisplayIndex = i; }
+            Text = ReportText.T("Báo cáo sự kiện an ninh", "Security event report");
+            btnXuatExcell.Text = ReportText.T("Xuất Excel", "Export Excel");
+            lblTieuDe.Text = ReportText.T("Hình ảnh sự kiện", "Event image");
             PermissionGuard.ApplyTo(this);   // ẩn nút xuất dữ liệu / xem video nếu không có quyền
 
         }
@@ -99,12 +105,6 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports
             try
             {
                 StaticPool.NapComboLoaiAnNinh(cbxLoaiBaoCao, TenLoaiTrongCombo);
-                lblTieuDe.BackColor =
-                lblDieuKienTimKiem.BackColor =
-                btnCopyAnhGoc.BackColor =
-                btnCopyAnh.BackColor =
-                lblNgayGio.BackColor =
-                StaticPool.SilverSeaColors.Color_PanelTop;
 
                 cbxKiemDuyet.SelectedIndex = 0;
                 cbxLoaiBaoCao.SelectedIndex = 0;
@@ -113,8 +113,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports
 
                 if (AppState.configs.soBanGhiPhanTrang >= 10000000)
                 {
-                    toolStripPaging.Visible = false;
-                    dataGridView.Height += 31;
+                    pager.Visible = false;
                 }
 
 
@@ -145,6 +144,16 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports
 
         private void btnFind_Click(object sender, EventArgs e)
         {
+            // khoảng thời gian lấy từ bộ chọn thời gian; phần tìm kiếm bên dưới vẫn đọc các ô ngày/giờ cũ (đang ẩn)
+            if (!time.IsValid)
+            {
+                MessageBox.Show(ReportText.T("Thời gian bắt đầu phải trước thời gian kết thúc.", "Start time must be before end time."), StaticPool.Information, MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+            dtpDateFrom.Value = time.From.Date;
+            dtpTimeFrom.Value = time.From;
+            dtpDateTo.Value = time.To.Date;
+            dtpTimeTo.Value = time.To;
             try
             {
                 loaiBaoCaoAnNinh = (LoaiCanhBaoAnNinh)cbxLoaiBaoCao.SelectedIndex;
@@ -244,7 +253,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports
         List<HienThiDTGrid> hienThiDTGrids = new List<HienThiDTGrid>();
 
         // Phân trang phía server: lúc tìm chỉ đếm tổng số và tải trang đầu; lật trang thì tải đúng trang đó.
-        static readonly string[] cotBaoCaoAnNinh = { "ID", "EventDateTime", "ViTri", "TrangThaiKiemDuyet", "NguoiKiemDuyet", "GhiChuKiemDuyet" };
+        static readonly string[] cotBaoCaoAnNinh = { "ID", "EventDateTime", "ViTri", "TrangThaiKiemDuyet", "NguoiKiemDuyet", "GhiChuKiemDuyet", "Confidence", "NoiDungCanhBao", "KinhDo", "ViDo" };
         List<EventCond> dieuKienTimKiem = null;   // null = chưa tìm hoặc khoảng thời gian không hợp lệ
         string bangTimKiem = "";
         string tenCanhBaoTimKiem = "";
@@ -309,6 +318,10 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports
                 hienThiDTGrid.trangThaiKiemDuyet = dtr["TrangThaiKiemDuyet"] == DBNull.Value ? 0 : Convert.ToInt32(dtr["TrangThaiKiemDuyet"]);
                 hienThiDTGrid.nguoiKiemDuyet = dtr["NguoiKiemDuyet"].ToString();
                 hienThiDTGrid.ghiChuKiemDuyet = dtr["GhiChuKiemDuyet"].ToString();
+                double cf; if (double.TryParse(dtr["Confidence"].ToString(), out cf)) hienThiDTGrid.confidence = cf;
+                hienThiDTGrid.bietDanh = dtr["NoiDungCanhBao"].ToString();
+                string vd = dtr["ViDo"].ToString(), kd = dtr["KinhDo"].ToString();
+                hienThiDTGrid.vuViec = (vd == "" && kd == "") ? "" : vd + ", " + kd;
 
                 ketQua.Add(hienThiDTGrid);
             }
@@ -333,7 +346,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports
             tongsoBanGhi = (int)Math.Min(tongSoTimThay, int.MaxValue);
             if (tongsoBanGhi > 0)
             {
-                toolStripPaging.Enabled = true;
+                pager.NavigationEnabled = true;
                 pagesCount = Convert.ToInt32(Math.Ceiling(tongsoBanGhi * 1.0 / pageRows));
             }
 
@@ -343,7 +356,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports
                 refreshPagination();
                 rebindGridForPageChange();
             }
-            lblTotal.Text = (StaticPool.language != "en-US" ? "Tổng số :" : "Total: ") + tongsoBanGhi.ToString("n0") + (StaticPool.language != "en-US" ? " bản ghi" : " records");
+            lblTotal.Text = (StaticPool.language != "en-US" ? "Tổng số: " : "Total: ") + tongsoBanGhi.ToString("n0") + (StaticPool.language != "en-US" ? " bản ghi" : " records");
             dataGridView1_CellClick(null, null);
         }
 
@@ -380,7 +393,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports
                     {
                         kiemduyet = StaticPool.language != "en-US" ? "Bỏ qua" : "Ignored";
                     }
-                    string doTinCay = dtr.confidence.ToString();
+                    string doTinCay = dtr.confidence.ToString("0.##");
                     dataGridView.Rows.Add(stt, ngay, gio, dtr.tenCam, doTinCay, dtr.tenNhanVien, dtr.idEvent, dtr.bangEvent, dtr.bietDanh, dtr.vuViec, dtr.donViCanCanhBao, dtr.maKhongMoCua, kiemduyet, ghiChuKiemDuyet, dtr.nguoiKiemDuyet);
 
                     
@@ -394,80 +407,17 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports
 
         private void refreshPagination()
         {
-            ToolStripButton[] items = new ToolStripButton[] { toolStripButton1, toolStripButton2, toolStripButton3, toolStripButton4, toolStripButton5 };
-
-            //pageStartIndex contains the first button number of pagination.
-            int pageStartIndex = 1;
-
-            if (pagesCount > 5 && currentPage > 2)
-                pageStartIndex = currentPage - 2;
-
-            if (pagesCount > 5 && currentPage > pagesCount - 2)
-                pageStartIndex = pagesCount - 4;
-
-            for (int i = pageStartIndex; i < pageStartIndex + 5; i++)
-            {
-                if (i > pagesCount)
-                {
-                    items[i - pageStartIndex].Visible = false;
-                }
-                else
-                {
-                    items[i - pageStartIndex].Visible = true;
-
-                    //Changing the page numbers
-                    items[i - pageStartIndex].Text = i.ToString(CultureInfo.InvariantCulture);
-                }
-            }
-
-            //Enabling or Disalbing pagination first, last, previous , next buttons
-            if (currentPage == 1)
-                btnBackward.Enabled = btnFirst.Enabled = false;
-            else
-                btnBackward.Enabled = btnFirst.Enabled = true;
-
-            if (currentPage == pagesCount)
-                btnForward.Enabled = btnLast.Enabled = false;
-            else
-                btnForward.Enabled = btnLast.Enabled = true;
-
-            for (int i = 0; i < toolStripPaging.Items.Count; i++)
-            {
-                if (toolStripPaging.Items[i].Text == currentPage.ToString())
-                    toolStripPaging.Items[i].BackColor = Color.Green;
-                else
-                    toolStripPaging.Items[i].BackColor = Color.White;
-
-            }
+            pager.PageSize = pageRows;
+            pager.Set(tongsoBanGhi, currentPage);
         }
 
-        private async void toolStripButton_Click(object sender, EventArgs e)
+        private async void pager_PageRequested(object sender, int page)
         {
             try
             {
                 picLoading.Visible = true;
-                toolStripPaging.Enabled = false;   // chặn bấm tiếp trong lúc đang tải trang
-
-                ToolStripButton ToolStripButton = ((ToolStripButton)sender);
-
-                //Determining the current page
-                if (ToolStripButton == btnBackward)
-                    currentPage--;
-                else if (ToolStripButton == btnForward)
-                    currentPage++;
-                else if (ToolStripButton == btnLast)
-                    currentPage = pagesCount;
-                else if (ToolStripButton == btnFirst)
-                    currentPage = 1;
-                else
-                    currentPage = Convert.ToInt32(ToolStripButton.Text, CultureInfo.InvariantCulture);
-
-                if (currentPage < 1)
-                    currentPage = 1;
-                else if (currentPage > pagesCount)
-                    currentPage = pagesCount;
-
-                //Change the pagiantions buttons according to page number
+                pager.NavigationEnabled = false;   // chặn bấm tiếp trong lúc đang tải trang
+                currentPage = Math.Max(1, Math.Min(page, pagesCount));
                 refreshPagination();
 
                 // tải đúng trang này từ CSDL (luồng nền) rồi hiển thị
@@ -480,12 +430,40 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports
             finally
             {
                 picLoading.Visible = false;
-                toolStripPaging.Enabled = tongsoBanGhi > 0;
+                pager.NavigationEnabled = tongsoBanGhi > 0;
             }
+        }
+
+        // Thông tin chi tiết của sự kiện đang chọn: loại, camera, thời gian, tọa độ GPS, độ tin cậy, trạng thái xử lý
+        static string Cell(DataGridViewRow row, string col)
+        {
+            if (row == null || !row.DataGridView.Columns.Contains(col) || row.Cells[col].Value == null) return "";
+            return row.Cells[col].Value.ToString().Trim();
+        }
+
+        string MoTaSuKien(string loai, DataRow dtr, DataGridViewRow row)
+        {
+            var sb = new System.Text.StringBuilder();
+            sb.AppendLine(loai);
+            sb.AppendLine(ReportText.T("Camera: ", "Camera: ") + dtr["ViTri"].ToString());
+            sb.AppendLine(ReportText.T("Thời gian: ", "Time: ") + DateTime.Parse(dtr["EventDateTime"].ToString()).ToString("dd/MM/yyyy HH:mm:ss"));
+            string kd = dtr.Table.Columns.Contains("KinhDo") ? dtr["KinhDo"].ToString() : "";
+            string vd = dtr.Table.Columns.Contains("ViDo") ? dtr["ViDo"].ToString() : "";
+            if (kd != "" || vd != "") sb.AppendLine(ReportText.T("Tọa độ GPS: ", "GPS: ") + vd + ", " + kd);
+            string tin = Cell(row, "TenNhanVienColumn");
+            if (tin != "") sb.AppendLine(ReportText.T("Độ tin cậy: ", "Confidence: ") + tin);
+            string tt = Cell(row, "TrangThaiColumn");
+            if (tt != "") sb.AppendLine(ReportText.T("Trạng thái: ", "State: ") + tt);
+            string nx = Cell(row, "NguoiXuLyColumn");
+            if (nx != "") sb.AppendLine(ReportText.T("Người xử lý: ", "Handled by: ") + nx);
+            string gc = Cell(row, "GhiChuXuLyColumn");
+            if (gc != "") sb.Append(ReportText.T("Ghi chú: ", "Note: ") + gc);
+            return sb.ToString().TrimEnd();
         }
 
         DateTime EventDateTime_current = DateTime.Now;
         int MaSoDiemGS_current = 0;
+        string TenCam_current = "";
         public void hienThongTin(DataGridViewRow row)
         {
             try
@@ -511,7 +489,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports
                 //D:\DuLieuAnh\2023_Thang_05\30_05_2023\Cam3\095732_338_Cam3_View100ID_63_63_1BBAI.jpgVHDD.jpg              SQL[FileAnh]
                 //D:\DuLieuAnh\2023_Thang_05\30_05_2023\Cam3\095732_338_Cam3_View100ID_63_63_1BBAI.jpgVHDD.jpg.jpg          Ko lưu đường dẫn
 
-                DataTable dt = AppState.configs.Repo.Reports.Event(bangEvent, idEvent, new[] { "FileAnhGoc", "FileAnh", "EventDateTime", "ViTri", "IPMayXuLy", "MaSoDiemGS" });
+                DataTable dt = AppState.configs.Repo.Reports.Event(bangEvent, idEvent, new[] { "FileAnhGoc", "FileAnh", "EventDateTime", "ViTri", "IPMayXuLy", "MaSoDiemGS", "KinhDo", "ViDo" });
                 if (dt != null && dt.Rows.Count > 0)
                 {
 
@@ -519,10 +497,11 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports
                     DataRow dtr = dt.Rows[0];
                     EventDateTime_current = DateTime.Parse(dtr["EventDateTime"].ToString());
                     MaSoDiemGS_current = Convert.ToInt32(dtr["MaSoDiemGS"].ToString());
+                    TenCam_current = dtr["ViTri"].ToString();
 
                     string loiCanhBao = TenCanhBao(loaiBaoCaoAnNinh);
 
-                    lblNgayGio.Text = loiCanhBao + " -- " + dtr["ViTri"].ToString() + " -- " + DateTime.Parse(dtr["EventDateTime"].ToString()).ToString("dd/MM/yyyy HH:mm:ss");
+                    lblNgayGio.Text = MoTaSuKien(loiCanhBao, dtr, dataGridView.CurrentRow);
 
                     ipMayXuLy = dtr["IPMayXuLy"].ToString();
                     if (AppState.configs.localReport)
@@ -572,10 +551,10 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports
                 printTitle2 = "";
                 commandDK = new List<EventCond>();
 
-                lblTotal.Text = "Total: 0";
+                lblTotal.Text = ReportText.T("Tổng số: 0 bản ghi", "Total: 0 records");
                 dataGridView.Rows.Clear();
                 picLoading.Visible = false;
-                toolStripPaging.Enabled = false;
+                pager.NavigationEnabled = false;
                 pagesCount = 1;
 
                 AppState.configs.SetImagePictureBox(picObject, null);
@@ -1025,39 +1004,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports
         private async void btnXemVideo_Click(object sender, EventArgs e)
         {
             if (!PermissionGuard.Demand(PermissionGuard.VideoView)) return;
-            try
-            {
-                DataTable dt = AppState.configs.Repo.RecordingFiles.GetLatestBefore(MaSoDiemGS_current, EventDateTime_current);
-                if (dt != null && dt.Rows.Count > 0)
-                {
-                    DataRow dtr = dt.Rows[0];
-                    string fileGhiHinh = dtr["Location"].ToString();
-                    DateTime CreationTime = Convert.ToDateTime(dtr["CreationTime"].ToString());
-                    double deltatime = (EventDateTime_current - CreationTime).TotalSeconds;
-                    DateTime LastWriteTime = Convert.ToDateTime(dtr["LastWriteTime"].ToString());
-                    if (LastWriteTime < EventDateTime_current && numberCut == 0)
-                    {
-                        //Check file exist or not
-                        if (MaSoDiemGS_current >= 0)
-                        {
-                            if (AppState.configs.SendCutFileRequest(MaSoDiemGS_current, Configuration.View100Server_Cam))
-                            {
-                                await Task.Delay(500);   // chờ máy chủ cắt file, không chặn giao diện
-                                numberCut = 1;
-                                btnVideo_Click(null, null);
-                                numberCut = 0;
-                                return;
-                            }
-                        }
-                    }
-
-                    AppState.configs.MoVideoTuView100(deltatime, fileGhiHinh, MaSoDiemGS_current);
-                }
-            }
-            catch (Exception ex)
-            {
-                MessageBox.Show(ex.ToString());
-            }
+            await AppState.configs.XemVideoSuKien(MaSoDiemGS_current, TenCam_current, EventDateTime_current);
         }
     }
 }

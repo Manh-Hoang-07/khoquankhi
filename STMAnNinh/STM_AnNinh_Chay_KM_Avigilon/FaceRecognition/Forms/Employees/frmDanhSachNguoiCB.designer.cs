@@ -23,38 +23,41 @@
             System.Windows.Forms.DataGridViewCellStyle cellStyle = new System.Windows.Forms.DataGridViewCellStyle();
             this.panelLeft = new System.Windows.Forms.Panel();
             this.lblTieuDe = new System.Windows.Forms.Label();
-            this.txtHoTen = new STM_AnNinh.Controls.AppTextBox();
-            this.cbxNhom = new STM_AnNinh.Controls.AppComboBox();
-            this.txtNamSinh = new STM_AnNinh.Controls.AppTextBox();
-            this.txtBietDanh = new STM_AnNinh.Controls.AppTextBox();
-            this.txtVuViec = new STM_AnNinh.Controls.AppTextBox();
-            this.txtDonViCanCanhBao = new STM_AnNinh.Controls.AppTextBox();
-            this.txtDiaChi = new STM_AnNinh.Controls.AppTextBox();
-            this.txtGhiChu = new STM_AnNinh.Controls.AppTextBox();
-            this.txtMSNV = new STM_AnNinh.Controls.AppTextBox();
-            this.txtDienThoai = new STM_AnNinh.Controls.AppTextBox();
-            this.cbxPhongBan = new STM_AnNinh.Controls.AppComboBox();
-            this.cbxChucVu = new STM_AnNinh.Controls.AppComboBox();
-            this.btnFind = new STM_AnNinh.Controls.AppButton();
+            this.txtHoTen = new System.Windows.Forms.TextBox();
+            this.cbxNhom = new System.Windows.Forms.ComboBox();
+            this.cbxNhom.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+            this.txtNamSinh = new System.Windows.Forms.TextBox();
+            this.txtBietDanh = new System.Windows.Forms.TextBox();
+            this.txtVuViec = new System.Windows.Forms.TextBox();
+            this.txtDonViCanCanhBao = new System.Windows.Forms.TextBox();
+            this.txtDiaChi = new System.Windows.Forms.TextBox();
+            this.txtGhiChu = new System.Windows.Forms.TextBox();
+            this.txtMSNV = new System.Windows.Forms.TextBox();
+            this.txtDienThoai = new System.Windows.Forms.TextBox();
+            this.cbxPhongBan = new System.Windows.Forms.ComboBox();
+            this.cbxPhongBan.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+            this.cbxChucVu = new System.Windows.Forms.ComboBox();
+            this.cbxChucVu.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+            this.btnFind = new System.Windows.Forms.Button();
             this.label4 = new System.Windows.Forms.Label();
             this.picAnhKM = new System.Windows.Forms.PictureBox();
             this.panelMain = new System.Windows.Forms.Panel();
             this.panelToolbar = new System.Windows.Forms.Panel();
             this.lblChonMatThe = new System.Windows.Forms.Label();
-            this.button1 = new STM_AnNinh.Controls.AppButton();
-            this.btnCopyAnhDangKyE = new STM_AnNinh.Controls.AppButton();
-            this.btnCopyAnhDangKyC = new STM_AnNinh.Controls.AppButton();
-            this.btnDongBoElastic = new STM_AnNinh.Controls.AppButton();
+            this.button1 = new System.Windows.Forms.Button();
+            this.btnCopyAnhDangKyE = new System.Windows.Forms.Button();
+            this.btnCopyAnhDangKyC = new System.Windows.Forms.Button();
+            this.btnDongBoElastic = new System.Windows.Forms.Button();
             this.panelTacVu = new System.Windows.Forms.Panel();
-            this.btnImportFromExcels = new STM_AnNinh.Controls.AppButton();
-            this.btnExcel = new STM_AnNinh.Controls.AppButton();
-            this.btnAdd = new STM_AnNinh.Controls.AppButton();
-            this.btnEdit = new STM_AnNinh.Controls.AppButton();
-            this.btnDelete = new STM_AnNinh.Controls.AppButton();
-            this.btnDoiTenNhom = new STM_AnNinh.Controls.AppButton();
-            this.btnKhoaNhanVien = new STM_AnNinh.Controls.AppButton();
-            this.btnGioiHanMoCua = new STM_AnNinh.Controls.AppButton();
-            this.btnDatLichMoCua = new STM_AnNinh.Controls.AppButton();
+            this.btnImportFromExcels = new System.Windows.Forms.Button();
+            this.btnExcel = new System.Windows.Forms.Button();
+            this.btnAdd = new System.Windows.Forms.Button();
+            this.btnEdit = new System.Windows.Forms.Button();
+            this.btnDelete = new System.Windows.Forms.Button();
+            this.btnDoiTenNhom = new System.Windows.Forms.Button();
+            this.btnKhoaNhanVien = new System.Windows.Forms.Button();
+            this.btnGioiHanMoCua = new System.Windows.Forms.Button();
+            this.btnDatLichMoCua = new System.Windows.Forms.Button();
             this.panelBody = new System.Windows.Forms.Panel();
             this.dataGridView = new System.Windows.Forms.DataGridView();
             this.SttColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
@@ -93,7 +96,7 @@
             this.toolStripButton5 = new System.Windows.Forms.ToolStripButton();
             this.btnForward = new System.Windows.Forms.ToolStripButton();
             this.btnLast = new System.Windows.Forms.ToolStripButton();
-            this.btnClose = new STM_AnNinh.Controls.AppButton();
+            this.btnClose = new System.Windows.Forms.Button();
             this.timerTaiDuLieu = new System.Windows.Forms.Timer(this.components);
             this.taiDuLieuTuSQL_Worker = new System.ComponentModel.BackgroundWorker();
             this.folderBrowserDialog1 = new System.Windows.Forms.FolderBrowserDialog();
@@ -144,66 +147,73 @@
             // 
             // txtHoTen
             // 
-            this.txtHoTen.Icon = FontAwesome.Sharp.IconChar.User;
             this.txtHoTen.Location = new System.Drawing.Point(16, 44);
             this.txtHoTen.Name = "txtHoTen";
-            this.txtHoTen.PlaceholderText = "Họ tên";
-            this.txtHoTen.Size = new System.Drawing.Size(280, 34);
+            this.txtHoTen.AutoSize = false;
+            this.txtHoTen.Size = new System.Drawing.Size(280, 25);
+            STM_AnNinh.Controls.AppTheme.SetPlaceholder(this.txtHoTen, "Họ tên");
             this.txtHoTen.TabIndex = 1;
             // 
             // cbxNhom
             // 
-            this.cbxNhom.Location = new System.Drawing.Point(16, 84);
+            this.cbxNhom.Location = new System.Drawing.Point(16, 82);
             this.cbxNhom.Name = "cbxNhom";
-            this.cbxNhom.Size = new System.Drawing.Size(280, 34);
+            this.cbxNhom.Font = new System.Drawing.Font("Segoe UI", 9.5F);
+            this.cbxNhom.Size = new System.Drawing.Size(280, 25);
             this.cbxNhom.TabIndex = 2;
             // 
             // txtNamSinh
             // 
             this.txtNamSinh.Location = new System.Drawing.Point(16, 124);
             this.txtNamSinh.Name = "txtNamSinh";
-            this.txtNamSinh.PlaceholderText = "Năm sinh";
-            this.txtNamSinh.Size = new System.Drawing.Size(280, 34);
+            this.txtNamSinh.AutoSize = false;
+            this.txtNamSinh.Size = new System.Drawing.Size(280, 25);
+            STM_AnNinh.Controls.AppTheme.SetPlaceholder(this.txtNamSinh, "Năm sinh");
             this.txtNamSinh.TabIndex = 3;
             // 
             // txtBietDanh
             // 
             this.txtBietDanh.Location = new System.Drawing.Point(16, 164);
             this.txtBietDanh.Name = "txtBietDanh";
-            this.txtBietDanh.PlaceholderText = "Biệt danh";
-            this.txtBietDanh.Size = new System.Drawing.Size(280, 34);
+            this.txtBietDanh.AutoSize = false;
+            this.txtBietDanh.Size = new System.Drawing.Size(280, 25);
+            STM_AnNinh.Controls.AppTheme.SetPlaceholder(this.txtBietDanh, "Biệt danh");
             this.txtBietDanh.TabIndex = 4;
             // 
             // txtVuViec
             // 
             this.txtVuViec.Location = new System.Drawing.Point(16, 204);
             this.txtVuViec.Name = "txtVuViec";
-            this.txtVuViec.PlaceholderText = "Vụ việc";
-            this.txtVuViec.Size = new System.Drawing.Size(280, 34);
+            this.txtVuViec.AutoSize = false;
+            this.txtVuViec.Size = new System.Drawing.Size(280, 25);
+            STM_AnNinh.Controls.AppTheme.SetPlaceholder(this.txtVuViec, "Vụ việc");
             this.txtVuViec.TabIndex = 5;
             // 
             // txtDonViCanCanhBao
             // 
             this.txtDonViCanCanhBao.Location = new System.Drawing.Point(16, 244);
             this.txtDonViCanCanhBao.Name = "txtDonViCanCanhBao";
-            this.txtDonViCanCanhBao.PlaceholderText = "Đơn vị cần cảnh báo";
-            this.txtDonViCanCanhBao.Size = new System.Drawing.Size(280, 34);
+            this.txtDonViCanCanhBao.AutoSize = false;
+            this.txtDonViCanCanhBao.Size = new System.Drawing.Size(280, 25);
+            STM_AnNinh.Controls.AppTheme.SetPlaceholder(this.txtDonViCanCanhBao, "Đơn vị cần cảnh báo");
             this.txtDonViCanCanhBao.TabIndex = 6;
             // 
             // txtDiaChi
             // 
             this.txtDiaChi.Location = new System.Drawing.Point(16, 284);
             this.txtDiaChi.Name = "txtDiaChi";
-            this.txtDiaChi.PlaceholderText = "Địa chỉ";
-            this.txtDiaChi.Size = new System.Drawing.Size(280, 34);
+            this.txtDiaChi.AutoSize = false;
+            this.txtDiaChi.Size = new System.Drawing.Size(280, 25);
+            STM_AnNinh.Controls.AppTheme.SetPlaceholder(this.txtDiaChi, "Địa chỉ");
             this.txtDiaChi.TabIndex = 7;
             // 
             // txtGhiChu
             // 
             this.txtGhiChu.Location = new System.Drawing.Point(16, 324);
             this.txtGhiChu.Name = "txtGhiChu";
-            this.txtGhiChu.PlaceholderText = "Ghi chú";
-            this.txtGhiChu.Size = new System.Drawing.Size(280, 34);
+            this.txtGhiChu.AutoSize = false;
+            this.txtGhiChu.Size = new System.Drawing.Size(280, 25);
+            STM_AnNinh.Controls.AppTheme.SetPlaceholder(this.txtGhiChu, "Ghi chú");
             this.txtGhiChu.TabIndex = 8;
             // 
             // txtMSNV (ẩn: bộ lọc không dùng nhưng code vẫn đọc giá trị)
@@ -219,23 +229,25 @@
             // cbxPhongBan
             // 
             this.cbxPhongBan.Name = "cbxPhongBan";
+            this.cbxPhongBan.Font = new System.Drawing.Font("Segoe UI", 9.5F);
             this.cbxPhongBan.Visible = false;
             this.cbxPhongBan.SelectedIndexChanged += new System.EventHandler(this.cbxPhongBan_SelectedIndexChanged);
             // 
             // cbxChucVu
             // 
             this.cbxChucVu.Name = "cbxChucVu";
+            this.cbxChucVu.Font = new System.Drawing.Font("Segoe UI", 9.5F);
             this.cbxChucVu.Visible = false;
             this.cbxChucVu.SelectedIndexChanged += new System.EventHandler(this.cbxChucVu_SelectedIndexChanged);
             // 
             // btnFind
             // 
-            this.btnFind.Icon = FontAwesome.Sharp.IconChar.MagnifyingGlass;
-            this.btnFind.Location = new System.Drawing.Point(16, 372);
+            this.btnFind.Location = new System.Drawing.Point(16, 378);
             this.btnFind.Name = "btnFind";
-            this.btnFind.Size = new System.Drawing.Size(280, 36);
+            this.btnFind.Size = new System.Drawing.Size(280, 25);
             this.btnFind.TabIndex = 9;
             this.btnFind.Text = "Tìm kiếm";
+            this.btnFind.UseVisualStyleBackColor = true;
             this.btnFind.Click += new System.EventHandler(this.btnFind_Click);
             // 
             // label4
@@ -299,49 +311,45 @@
             // 
             // button1
             // 
-            this.button1.ButtonStyle = STM_AnNinh.Controls.AppButtonStyle.Secondary;
-            this.button1.Icon = FontAwesome.Sharp.IconChar.Copy;
-            this.button1.Location = new System.Drawing.Point(16, 12);
+            this.button1.Location = new System.Drawing.Point(16, 17);
             this.button1.Name = "button1";
-            this.button1.Size = new System.Drawing.Size(150, 34);
+            this.button1.Size = new System.Drawing.Size(150, 25);
             this.button1.TabIndex = 12;
             this.button1.Text = "Copy ảnh đăng ký";
+            this.button1.UseVisualStyleBackColor = true;
             this.button1.Visible = false;
             this.button1.Click += new System.EventHandler(this.button1_Click_1);
             // 
             // btnCopyAnhDangKyE
             // 
-            this.btnCopyAnhDangKyE.ButtonStyle = STM_AnNinh.Controls.AppButtonStyle.Secondary;
-            this.btnCopyAnhDangKyE.Icon = FontAwesome.Sharp.IconChar.Copy;
-            this.btnCopyAnhDangKyE.Location = new System.Drawing.Point(174, 12);
+            this.btnCopyAnhDangKyE.Location = new System.Drawing.Point(174, 17);
             this.btnCopyAnhDangKyE.Name = "btnCopyAnhDangKyE";
-            this.btnCopyAnhDangKyE.Size = new System.Drawing.Size(160, 34);
+            this.btnCopyAnhDangKyE.Size = new System.Drawing.Size(160, 25);
             this.btnCopyAnhDangKyE.TabIndex = 13;
             this.btnCopyAnhDangKyE.Text = "Copy ảnh sang ổ E";
+            this.btnCopyAnhDangKyE.UseVisualStyleBackColor = true;
             this.btnCopyAnhDangKyE.Visible = false;
             this.btnCopyAnhDangKyE.Click += new System.EventHandler(this.btnCopyAnhDangKyE_Click);
             // 
             // btnCopyAnhDangKyC
             // 
-            this.btnCopyAnhDangKyC.ButtonStyle = STM_AnNinh.Controls.AppButtonStyle.Secondary;
-            this.btnCopyAnhDangKyC.Icon = FontAwesome.Sharp.IconChar.Copy;
-            this.btnCopyAnhDangKyC.Location = new System.Drawing.Point(342, 12);
+            this.btnCopyAnhDangKyC.Location = new System.Drawing.Point(342, 17);
             this.btnCopyAnhDangKyC.Name = "btnCopyAnhDangKyC";
-            this.btnCopyAnhDangKyC.Size = new System.Drawing.Size(160, 34);
+            this.btnCopyAnhDangKyC.Size = new System.Drawing.Size(160, 25);
             this.btnCopyAnhDangKyC.TabIndex = 14;
             this.btnCopyAnhDangKyC.Text = "Copy ảnh sang ổ C";
+            this.btnCopyAnhDangKyC.UseVisualStyleBackColor = true;
             this.btnCopyAnhDangKyC.Visible = false;
             this.btnCopyAnhDangKyC.Click += new System.EventHandler(this.btnCopyAnhDangKy_Click);
             // 
             // btnDongBoElastic
             // 
-            this.btnDongBoElastic.ButtonStyle = STM_AnNinh.Controls.AppButtonStyle.Secondary;
-            this.btnDongBoElastic.Icon = FontAwesome.Sharp.IconChar.ArrowsRotate;
-            this.btnDongBoElastic.Location = new System.Drawing.Point(510, 12);
+            this.btnDongBoElastic.Location = new System.Drawing.Point(510, 17);
             this.btnDongBoElastic.Name = "btnDongBoElastic";
-            this.btnDongBoElastic.Size = new System.Drawing.Size(170, 34);
+            this.btnDongBoElastic.Size = new System.Drawing.Size(170, 25);
             this.btnDongBoElastic.TabIndex = 15;
             this.btnDongBoElastic.Text = "Đồng bộ vào Elastic";
+            this.btnDongBoElastic.UseVisualStyleBackColor = true;
             this.btnDongBoElastic.Visible = false;
             this.btnDongBoElastic.Click += new System.EventHandler(this.btnDongBoElastic_Click);
             // 
@@ -357,29 +365,29 @@
             // 
             // btnExcel
             // 
-            this.btnExcel.ButtonStyle = STM_AnNinh.Controls.AppButtonStyle.Secondary;
-            this.btnExcel.Icon = FontAwesome.Sharp.IconChar.FileExport;
-            this.btnExcel.Location = new System.Drawing.Point(8, 12);
+            this.btnExcel.Location = new System.Drawing.Point(8, 15);
             this.btnExcel.Name = "btnExcel";
-            this.btnExcel.Size = new System.Drawing.Size(120, 34);
+            this.btnExcel.Size = new System.Drawing.Size(120, 25);
             this.btnExcel.TabIndex = 16;
             this.btnExcel.Text = "Xuất Excel";
+            this.btnExcel.UseVisualStyleBackColor = true;
             this.btnExcel.Click += new System.EventHandler(this.btnExcel_Click);
             // 
             // btnAdd
             // 
-            this.btnAdd.Icon = FontAwesome.Sharp.IconChar.Plus;
-            this.btnAdd.Location = new System.Drawing.Point(136, 12);
+            this.btnAdd.Location = new System.Drawing.Point(136, 15);
             this.btnAdd.Name = "btnAdd";
-            this.btnAdd.Size = new System.Drawing.Size(150, 34);
+            this.btnAdd.Size = new System.Drawing.Size(150, 25);
             this.btnAdd.TabIndex = 17;
             this.btnAdd.Text = "Thêm đối tượng";
+            this.btnAdd.UseVisualStyleBackColor = true;
             this.btnAdd.Click += new System.EventHandler(this.btnAdd_Click);
             // 
             // btnImportFromExcels (ẩn: không dùng trên giao diện, giữ lại để mã xử lý cũ vẫn chạy)
             // 
             this.btnImportFromExcels.Name = "btnImportFromExcels";
             this.btnImportFromExcels.Text = "Nhập từ Excel";
+            this.btnImportFromExcels.UseVisualStyleBackColor = true;
             this.btnImportFromExcels.Visible = false;
             this.btnImportFromExcels.Click += new System.EventHandler(this.btnImportFromExcels_Click);
             // 
@@ -387,6 +395,7 @@
             // 
             this.btnEdit.Name = "btnEdit";
             this.btnEdit.Text = "Sửa";
+            this.btnEdit.UseVisualStyleBackColor = true;
             this.btnEdit.Visible = false;
             this.btnEdit.Click += new System.EventHandler(this.btnEdit_Click);
             // 
@@ -394,6 +403,7 @@
             // 
             this.btnDelete.Name = "btnDelete";
             this.btnDelete.Text = "Xóa";
+            this.btnDelete.UseVisualStyleBackColor = true;
             this.btnDelete.Visible = false;
             this.btnDelete.Click += new System.EventHandler(this.btnDelete_Click);
             // 
@@ -401,6 +411,7 @@
             // 
             this.btnDoiTenNhom.Name = "btnDoiTenNhom";
             this.btnDoiTenNhom.Text = "Đổi tên nhóm";
+            this.btnDoiTenNhom.UseVisualStyleBackColor = true;
             this.btnDoiTenNhom.Visible = false;
             this.btnDoiTenNhom.Click += new System.EventHandler(this.btnDoiTenNhom_Click);
             // 
@@ -408,6 +419,7 @@
             // 
             this.btnKhoaNhanVien.Name = "btnKhoaNhanVien";
             this.btnKhoaNhanVien.Text = "Khóa/Mở khóa";
+            this.btnKhoaNhanVien.UseVisualStyleBackColor = true;
             this.btnKhoaNhanVien.Visible = false;
             this.btnKhoaNhanVien.Click += new System.EventHandler(this.btnKhoaNhanVien_Click);
             // 
@@ -415,6 +427,7 @@
             // 
             this.btnGioiHanMoCua.Name = "btnGioiHanMoCua";
             this.btnGioiHanMoCua.Text = "Giới hạn mở cửa";
+            this.btnGioiHanMoCua.UseVisualStyleBackColor = true;
             this.btnGioiHanMoCua.Visible = false;
             this.btnGioiHanMoCua.Click += new System.EventHandler(this.btnGioiHanMoCua_Click);
             // 
@@ -422,6 +435,7 @@
             // 
             this.btnDatLichMoCua.Name = "btnDatLichMoCua";
             this.btnDatLichMoCua.Text = "Chọn lịch mở cửa";
+            this.btnDatLichMoCua.UseVisualStyleBackColor = true;
             this.btnDatLichMoCua.Visible = false;
             this.btnDatLichMoCua.Click += new System.EventHandler(this.btnChonLichMoCua_Click);
             // 
@@ -730,6 +744,7 @@
             // 
             // panelFooter
             // 
+            this.panelFooter.Size = new System.Drawing.Size(968, 56);
             this.panelFooter.Controls.Add(this.btnClose);
             this.panelFooter.Controls.Add(this.toolStripPaging);
             this.panelFooter.Controls.Add(this.lblNumberRecord);
@@ -737,7 +752,6 @@
             this.panelFooter.Dock = System.Windows.Forms.DockStyle.Bottom;
             this.panelFooter.Location = new System.Drawing.Point(0, 664);
             this.panelFooter.Name = "panelFooter";
-            this.panelFooter.Size = new System.Drawing.Size(968, 56);
             this.panelFooter.TabIndex = 2;
             // 
             // label6
@@ -857,13 +871,12 @@
             // btnClose
             // 
             this.btnClose.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
-            this.btnClose.ButtonStyle = STM_AnNinh.Controls.AppButtonStyle.Secondary;
-            this.btnClose.Icon = FontAwesome.Sharp.IconChar.Xmark;
-            this.btnClose.Location = new System.Drawing.Point(852, 10);
+            this.btnClose.Location = new System.Drawing.Point(852, 14);
             this.btnClose.Name = "btnClose";
-            this.btnClose.Size = new System.Drawing.Size(100, 34);
+            this.btnClose.Size = new System.Drawing.Size(100, 27);
             this.btnClose.TabIndex = 3;
             this.btnClose.Text = "Đóng";
+            this.btnClose.UseVisualStyleBackColor = true;
             this.btnClose.Click += new System.EventHandler(this.btnClose_Click);
             // 
             // timerTaiDuLieu
@@ -917,38 +930,38 @@
 
         private System.Windows.Forms.Panel panelLeft;
         private System.Windows.Forms.Label lblTieuDe;
-        private STM_AnNinh.Controls.AppTextBox txtHoTen;
-        private STM_AnNinh.Controls.AppComboBox cbxNhom;
-        private STM_AnNinh.Controls.AppTextBox txtNamSinh;
-        private STM_AnNinh.Controls.AppTextBox txtBietDanh;
-        private STM_AnNinh.Controls.AppTextBox txtVuViec;
-        private STM_AnNinh.Controls.AppTextBox txtDonViCanCanhBao;
-        private STM_AnNinh.Controls.AppTextBox txtDiaChi;
-        private STM_AnNinh.Controls.AppTextBox txtGhiChu;
-        private STM_AnNinh.Controls.AppTextBox txtMSNV;
-        private STM_AnNinh.Controls.AppTextBox txtDienThoai;
-        private STM_AnNinh.Controls.AppComboBox cbxPhongBan;
-        private STM_AnNinh.Controls.AppComboBox cbxChucVu;
-        private STM_AnNinh.Controls.AppButton btnFind;
+        private System.Windows.Forms.TextBox txtHoTen;
+        private System.Windows.Forms.ComboBox cbxNhom;
+        private System.Windows.Forms.TextBox txtNamSinh;
+        private System.Windows.Forms.TextBox txtBietDanh;
+        private System.Windows.Forms.TextBox txtVuViec;
+        private System.Windows.Forms.TextBox txtDonViCanCanhBao;
+        private System.Windows.Forms.TextBox txtDiaChi;
+        private System.Windows.Forms.TextBox txtGhiChu;
+        private System.Windows.Forms.TextBox txtMSNV;
+        private System.Windows.Forms.TextBox txtDienThoai;
+        private System.Windows.Forms.ComboBox cbxPhongBan;
+        private System.Windows.Forms.ComboBox cbxChucVu;
+        private System.Windows.Forms.Button btnFind;
         private System.Windows.Forms.Label label4;
         private System.Windows.Forms.PictureBox picAnhKM;
         private System.Windows.Forms.Panel panelMain;
         private System.Windows.Forms.Panel panelToolbar;
         private System.Windows.Forms.Label lblChonMatThe;
-        private STM_AnNinh.Controls.AppButton button1;
-        private STM_AnNinh.Controls.AppButton btnCopyAnhDangKyE;
-        private STM_AnNinh.Controls.AppButton btnCopyAnhDangKyC;
-        private STM_AnNinh.Controls.AppButton btnDongBoElastic;
+        private System.Windows.Forms.Button button1;
+        private System.Windows.Forms.Button btnCopyAnhDangKyE;
+        private System.Windows.Forms.Button btnCopyAnhDangKyC;
+        private System.Windows.Forms.Button btnDongBoElastic;
         private System.Windows.Forms.Panel panelTacVu;
-        private STM_AnNinh.Controls.AppButton btnImportFromExcels;
-        private STM_AnNinh.Controls.AppButton btnExcel;
-        private STM_AnNinh.Controls.AppButton btnAdd;
-        private STM_AnNinh.Controls.AppButton btnEdit;
-        private STM_AnNinh.Controls.AppButton btnDelete;
-        private STM_AnNinh.Controls.AppButton btnDoiTenNhom;
-        private STM_AnNinh.Controls.AppButton btnKhoaNhanVien;
-        private STM_AnNinh.Controls.AppButton btnGioiHanMoCua;
-        private STM_AnNinh.Controls.AppButton btnDatLichMoCua;
+        private System.Windows.Forms.Button btnImportFromExcels;
+        private System.Windows.Forms.Button btnExcel;
+        private System.Windows.Forms.Button btnAdd;
+        private System.Windows.Forms.Button btnEdit;
+        private System.Windows.Forms.Button btnDelete;
+        private System.Windows.Forms.Button btnDoiTenNhom;
+        private System.Windows.Forms.Button btnKhoaNhanVien;
+        private System.Windows.Forms.Button btnGioiHanMoCua;
+        private System.Windows.Forms.Button btnDatLichMoCua;
         private System.Windows.Forms.Panel panelBody;
         private System.Windows.Forms.DataGridView dataGridView;
         private System.Windows.Forms.DataGridViewTextBoxColumn SttColumn;
@@ -987,7 +1000,7 @@
         private System.Windows.Forms.ToolStripButton toolStripButton5;
         private System.Windows.Forms.ToolStripButton btnForward;
         private System.Windows.Forms.ToolStripButton btnLast;
-        private STM_AnNinh.Controls.AppButton btnClose;
+        private System.Windows.Forms.Button btnClose;
         private System.Windows.Forms.Timer timerTaiDuLieu;
         private System.ComponentModel.BackgroundWorker taiDuLieuTuSQL_Worker;
         private System.Windows.Forms.FolderBrowserDialog folderBrowserDialog1;

@@ -45,13 +45,13 @@ namespace STM_AnNinh.Forms.Employees
             {
                 Text = "Watchlist faces";
                 lblTieuDe.Text = "Search filters";
-                txtHoTen.PlaceholderText = "Full name";
-                txtNamSinh.PlaceholderText = "Year of birth";
-                txtBietDanh.PlaceholderText = "Alias";
-                txtVuViec.PlaceholderText = "Case";
-                txtDonViCanCanhBao.PlaceholderText = "Alert unit";
-                txtDiaChi.PlaceholderText = "Address";
-                txtGhiChu.PlaceholderText = "Note";
+                STM_AnNinh.Controls.AppTheme.SetPlaceholder(txtHoTen, "Full name");
+                STM_AnNinh.Controls.AppTheme.SetPlaceholder(txtNamSinh, "Year of birth");
+                STM_AnNinh.Controls.AppTheme.SetPlaceholder(txtBietDanh, "Alias");
+                STM_AnNinh.Controls.AppTheme.SetPlaceholder(txtVuViec, "Case");
+                STM_AnNinh.Controls.AppTheme.SetPlaceholder(txtDonViCanCanhBao, "Alert unit");
+                STM_AnNinh.Controls.AppTheme.SetPlaceholder(txtDiaChi, "Address");
+                STM_AnNinh.Controls.AppTheme.SetPlaceholder(txtGhiChu, "Note");
                 btnFind.Text = "Search";
                 label4.Text = "Face image";
                 btnAdd.Text = "Add face";
@@ -68,8 +68,6 @@ namespace STM_AnNinh.Forms.Employees
                 DonViCanCanhBaoColumn.HeaderText = "Alert unit";
                 GhiChuColumn.HeaderText = "Note";
             }
-            btnEdit.Icon = IconChar.PenToSquare;
-            btnDelete.Icon = IconChar.TrashCan;
         }
 
         #endregion
@@ -616,6 +614,8 @@ namespace STM_AnNinh.Forms.Employees
                     if (Convert.ToBoolean(dtr["is_locked"].ToString()))
                         dataGridView.Rows[dataGridView.RowCount - 1].DefaultCellStyle.BackColor = Color.DarkGray;
                 }
+                dataGridView.CurrentCell = null;   // không tô xanh dòng đầu sau khi nạp
+                dataGridView.ClearSelection();
                 UpdateStatus();
             }
             catch (Exception ex)

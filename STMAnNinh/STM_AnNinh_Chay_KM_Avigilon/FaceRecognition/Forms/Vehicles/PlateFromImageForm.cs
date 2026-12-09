@@ -23,19 +23,19 @@ namespace STM_AnNinh.Forms.Vehicles
         readonly PictureBox pic = new PictureBox { Dock = DockStyle.Fill, SizeMode = PictureBoxSizeMode.Zoom, BackColor = Color.FromArgb(40, 40, 40) };
         readonly Label lblHint = new Label { Dock = DockStyle.Fill, TextAlign = ContentAlignment.MiddleCenter, ForeColor = Color.Gainsboro, BackColor = Color.Transparent };
         readonly DataGridView grid = new DataGridView { Dock = DockStyle.Fill };
-        readonly AppTextBox txtPlate = new AppTextBox { Height = 36, CharacterCasing = CharacterCasing.Upper, Font = new Font("Segoe UI", 10.5F, FontStyle.Bold) };
-        readonly AppTextBox txtType = new AppTextBox { Height = 36 };
-        readonly AppTextBox txtColor = new AppTextBox { Height = 36 };
-        readonly Button btnOpen = Btn(ReportText.T("Chọn ảnh...", "Open image..."), 116, AppButtonStyle.Secondary, IconChar.FolderOpen);
-        readonly Button btnPaste = Btn(ReportText.T("Dán ảnh", "Paste image"), 100, AppButtonStyle.Secondary, IconChar.Paste);
-        readonly Button btnRecognize = Btn(ReportText.T("Nhận dạng", "Recognize"), 116, AppButtonStyle.Primary, IconChar.MagnifyingGlass);
-        readonly Button btnOk = Btn(ReportText.T("Dùng biển số này", "Use this plate"), 170, AppButtonStyle.Primary, IconChar.Check);
-        readonly Button btnCancel = Btn(ReportText.T("Hủy", "Cancel"), 90, AppButtonStyle.Secondary, IconChar.Xmark);
+        readonly TextBox txtPlate = new TextBox { Height = 36, CharacterCasing = CharacterCasing.Upper, Font = new Font("Segoe UI", 10.5F, FontStyle.Bold) };
+        readonly TextBox txtType = new TextBox { Height = 36 };
+        readonly TextBox txtColor = new TextBox { Height = 36 };
+        readonly Button btnOpen = Btn(ReportText.T("Chọn ảnh...", "Open image..."), 116);
+        readonly Button btnPaste = Btn(ReportText.T("Dán ảnh", "Paste image"), 100);
+        readonly Button btnRecognize = Btn(ReportText.T("Nhận dạng", "Recognize"), 116);
+        readonly Button btnOk = Btn(ReportText.T("Dùng biển số này", "Use this plate"), 170);
+        readonly Button btnCancel = Btn(ReportText.T("Hủy", "Cancel"), 90);
         readonly Label lblStatus = new Label { AutoSize = false, Height = 44, Dock = DockStyle.Bottom, TextAlign = ContentAlignment.MiddleLeft, ForeColor = Color.FromArgb(110, 120, 135) };
 
-        static AppButton Btn(string text, int width, AppButtonStyle style, IconChar icon)
+        static Button Btn(string text, int width)
         {
-            return new AppButton { Text = text, Width = width, Height = 36, ButtonStyle = style, Icon = icon, Font = new Font("Segoe UI", 9.5F, FontStyle.Bold), Margin = new Padding(0, 0, 8, 0) };
+            return new Button { Text = text, Width = width, Height = 30, UseVisualStyleBackColor = true, Font = new Font("Segoe UI", 9.5F, FontStyle.Bold), Margin = new Padding(0, 0, 8, 0) };
         }
 
         static void StyleResultGrid(DataGridView g)

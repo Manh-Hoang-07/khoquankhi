@@ -83,6 +83,8 @@
             // 
             resources.ApplyResources(this.btnOpenFile, "btnOpenFile");
             this.btnOpenFile.Name = "btnOpenFile";
+            this.btnOpenFile.Location = new System.Drawing.Point(13, 15);
+            this.btnOpenFile.Size = new System.Drawing.Size(110, 25);
             this.btnOpenFile.UseVisualStyleBackColor = true;
             this.btnOpenFile.Click += new System.EventHandler(this.btnOpenFile_Click);
             // 
@@ -106,6 +108,7 @@
             this.label1.BackColor = System.Drawing.Color.Transparent;
             this.label1.ForeColor = System.Drawing.SystemColors.ControlText;
             this.label1.Name = "label1";
+            this.label1.Location = new System.Drawing.Point(873, 17);
             // 
             // labelCurentRow
             // 
@@ -125,6 +128,7 @@
             // 
             resources.ApplyResources(this.linkLabel1, "linkLabel1");
             this.linkLabel1.Name = "linkLabel1";
+            this.linkLabel1.Location = new System.Drawing.Point(565, 17);
             this.linkLabel1.TabStop = true;
             this.linkLabel1.LinkClicked += new System.Windows.Forms.LinkLabelLinkClickedEventHandler(this.linkLabel1_LinkClicked);
             // 
@@ -149,6 +153,10 @@
             this.txtFileName.BackColor = System.Drawing.Color.White;
             this.txtFileName.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.txtFileName.Name = "txtFileName";
+            this.txtFileName.AutoSize = false;
+            this.txtFileName.Size = new System.Drawing.Size(427, 25);
+            this.txtFileName.Font = new System.Drawing.Font("Segoe UI", 9.5F);
+            this.txtFileName.Location = new System.Drawing.Point(131, 15);
             this.txtFileName.ReadOnly = true;
             // 
             // label4
@@ -157,6 +165,7 @@
             this.label4.BackColor = System.Drawing.Color.Transparent;
             this.label4.ForeColor = System.Drawing.SystemColors.ControlText;
             this.label4.Name = "label4";
+            this.label4.Location = new System.Drawing.Point(873, 48);
             // 
             // label2
             // 
@@ -164,6 +173,7 @@
             this.label2.BackColor = System.Drawing.Color.Transparent;
             this.label2.ForeColor = System.Drawing.SystemColors.ControlText;
             this.label2.Name = "label2";
+            this.label2.Location = new System.Drawing.Point(13, 48);
             // 
             // pictureBox1
             // 
@@ -178,6 +188,9 @@
             this.cbxSheet.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             this.cbxSheet.FormattingEnabled = true;
             this.cbxSheet.Name = "cbxSheet";
+            this.cbxSheet.Font = new System.Drawing.Font("Segoe UI", 9.5F);
+            this.cbxSheet.Location = new System.Drawing.Point(131, 46);
+            this.cbxSheet.Size = new System.Drawing.Size(427, 25);
             this.cbxSheet.Click += new System.EventHandler(this.cbxSheet_SelectedIndexChanged);
             // 
             // progressBar1
@@ -191,7 +204,9 @@
             this.btnOpenSheet.BackColor = System.Drawing.Color.Transparent;
             this.btnOpenSheet.ForeColor = System.Drawing.SystemColors.ControlText;
             this.btnOpenSheet.Name = "btnOpenSheet";
-            this.btnOpenSheet.UseVisualStyleBackColor = false;
+            this.btnOpenSheet.FlatStyle = System.Windows.Forms.FlatStyle.Standard;
+            this.btnOpenSheet.Size = new System.Drawing.Size(110, 25);
+            this.btnOpenSheet.UseVisualStyleBackColor = true;
             this.btnOpenSheet.Click += new System.EventHandler(this.btnOpenSheet_Click);
             // 
             // btnStart
@@ -200,6 +215,8 @@
             this.btnStart.BackColor = System.Drawing.Color.Transparent;
             this.btnStart.ForeColor = System.Drawing.SystemColors.ControlText;
             this.btnStart.Name = "btnStart";
+            this.btnStart.Size = new System.Drawing.Size(110, 25);
+            this.btnStart.Location = new System.Drawing.Point(566, 80);
             this.btnStart.UseVisualStyleBackColor = false;
             this.btnStart.Click += new System.EventHandler(this.btnStart_Click);
             // 

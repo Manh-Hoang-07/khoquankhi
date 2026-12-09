@@ -46,6 +46,7 @@ namespace STM_AnNinh.Forms.Reports
             this.bar.Controls.Add(this.btnSave);
             this.bar.Controls.Add(this.btnClose);
             this.bar.Dock = System.Windows.Forms.DockStyle.Bottom;
+            this.bar.ForeColor = System.Drawing.SystemColors.ControlText;
             this.bar.Location = new System.Drawing.Point(0, 780);
             this.bar.Name = "bar";
             this.bar.Padding = new System.Windows.Forms.Padding(6, 6, 6, 0);
@@ -55,10 +56,10 @@ namespace STM_AnNinh.Forms.Reports
             // btnSave
             // 
             this.btnSave.AutoSize = true;
-            this.btnSave.Location = new System.Drawing.Point(9, 6);
+            this.btnSave.Location = new System.Drawing.Point(9, 8);
             this.btnSave.Margin = new System.Windows.Forms.Padding(3, 0, 3, 0);
             this.btnSave.Name = "btnSave";
-            this.btnSave.Size = new System.Drawing.Size(77, 28);
+            this.btnSave.Size = new System.Drawing.Size(85, 25);
             this.btnSave.TabIndex = 0;
             this.btnSave.Text = "Lưu ảnh...";
             this.btnSave.UseVisualStyleBackColor = true;
@@ -66,10 +67,10 @@ namespace STM_AnNinh.Forms.Reports
             // 
             // btnClose
             // 
-            this.btnClose.Location = new System.Drawing.Point(92, 6);
+            this.btnClose.Location = new System.Drawing.Point(100, 8);
             this.btnClose.Margin = new System.Windows.Forms.Padding(3, 0, 3, 0);
             this.btnClose.Name = "btnClose";
-            this.btnClose.Size = new System.Drawing.Size(80, 28);
+            this.btnClose.Size = new System.Drawing.Size(80, 25);
             this.btnClose.TabIndex = 1;
             this.btnClose.Text = "Đóng";
             this.btnClose.UseVisualStyleBackColor = true;

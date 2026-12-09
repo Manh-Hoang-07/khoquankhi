@@ -33,7 +33,6 @@ namespace STM_KhaiThac_AnNinh.Forms.Records
         public frmChiTietDIemGS_Gmap()
         {
             InitializeComponent();
-            lblTieuDe.BackColor = StaticPool.SilverSeaColors.Color_PanelTop;
 
         }
 
@@ -73,7 +72,6 @@ namespace STM_KhaiThac_AnNinh.Forms.Records
 
             if (onlyDisplayInform)
             {
-                lblTieuDe.BackColor = Color.DarkOrange;
             }
         }
 

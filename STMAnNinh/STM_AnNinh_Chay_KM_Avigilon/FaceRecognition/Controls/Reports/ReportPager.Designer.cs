@@ -60,9 +60,9 @@ namespace STM_AnNinh.Controls.Reports
             // 
             // btnFirst
             // 
-            this.btnFirst.Margin = new System.Windows.Forms.Padding(3, 0, 3, 0);
+            this.btnFirst.Margin = new System.Windows.Forms.Padding(3, 3, 3, 0);
             this.btnFirst.Name = "btnFirst";
-            this.btnFirst.Size = new System.Drawing.Size(34, 28);
+            this.btnFirst.Size = new System.Drawing.Size(34, 25);
             this.btnFirst.TabIndex = 0;
             this.btnFirst.Text = "«";
             this.btnFirst.UseVisualStyleBackColor = true;
@@ -70,9 +70,9 @@ namespace STM_AnNinh.Controls.Reports
             // 
             // btnPrev
             // 
-            this.btnPrev.Margin = new System.Windows.Forms.Padding(3, 0, 3, 0);
+            this.btnPrev.Margin = new System.Windows.Forms.Padding(3, 3, 3, 0);
             this.btnPrev.Name = "btnPrev";
-            this.btnPrev.Size = new System.Drawing.Size(34, 28);
+            this.btnPrev.Size = new System.Drawing.Size(34, 25);
             this.btnPrev.TabIndex = 1;
             this.btnPrev.Text = "‹";
             this.btnPrev.UseVisualStyleBackColor = true;
@@ -89,10 +89,11 @@ namespace STM_AnNinh.Controls.Reports
             // 
             // numPage
             // 
-            this.numPage.Margin = new System.Windows.Forms.Padding(3, 3, 3, 0);
+            this.numPage.Margin = new System.Windows.Forms.Padding(3, 3, 3, 3);
             this.numPage.Maximum = new decimal(new int[] { 1, 0, 0, 0 });
             this.numPage.Minimum = new decimal(new int[] { 1, 0, 0, 0 });
             this.numPage.Name = "numPage";
+            this.numPage.Font = new System.Drawing.Font("Segoe UI", 9.75F);
             this.numPage.Size = new System.Drawing.Size(70, 23);
             this.numPage.TabIndex = 3;
             this.numPage.Value = new decimal(new int[] { 1, 0, 0, 0 });
@@ -108,9 +109,9 @@ namespace STM_AnNinh.Controls.Reports
             // 
             // btnNext
             // 
-            this.btnNext.Margin = new System.Windows.Forms.Padding(3, 0, 3, 0);
+            this.btnNext.Margin = new System.Windows.Forms.Padding(3, 3, 3, 0);
             this.btnNext.Name = "btnNext";
-            this.btnNext.Size = new System.Drawing.Size(34, 28);
+            this.btnNext.Size = new System.Drawing.Size(34, 25);
             this.btnNext.TabIndex = 5;
             this.btnNext.Text = "›";
             this.btnNext.UseVisualStyleBackColor = true;
@@ -118,9 +119,9 @@ namespace STM_AnNinh.Controls.Reports
             // 
             // btnLast
             // 
-            this.btnLast.Margin = new System.Windows.Forms.Padding(3, 0, 3, 0);
+            this.btnLast.Margin = new System.Windows.Forms.Padding(3, 3, 3, 0);
             this.btnLast.Name = "btnLast";
-            this.btnLast.Size = new System.Drawing.Size(34, 28);
+            this.btnLast.Size = new System.Drawing.Size(34, 25);
             this.btnLast.TabIndex = 6;
             this.btnLast.Text = "»";
             this.btnLast.UseVisualStyleBackColor = true;
@@ -133,7 +134,7 @@ namespace STM_AnNinh.Controls.Reports
             this.Controls.Add(this.lblStatus);
             this.Controls.Add(this.flowNav);
             this.Dock = System.Windows.Forms.DockStyle.Bottom;
-            this.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.Font = new System.Drawing.Font("Segoe UI", 9.5F);
             this.Name = "ReportPager";
             this.Padding = new System.Windows.Forms.Padding(8, 3, 8, 3);
             this.Size = new System.Drawing.Size(640, 36);

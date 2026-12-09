@@ -25,6 +25,24 @@ namespace STM_AnNinh.Forms.Records
         public frmDuLieuHeThong()
         {
             InitializeComponent();
+            bool en = StaticPool.language == "en-US";
+            Text = en ? "System data" : "Dữ liệu hệ thống";
+            label16.Text = en ? "Locations" : "Danh sách địa điểm";
+            btnThemDiaDiem.Text = en ? "Add location" : "Thêm địa điểm";
+            btnSave.Text = en ? "Save" : "Lưu";
+            btnClose.Text = en ? "Close" : "Đóng";
+            btnSuaDiaDiem.Text = en ? "Edit location" : "Sửa địa điểm";
+            btnXoaDiaDiem.Text = en ? "Delete location" : "Xóa địa điểm";
+            listDiaDiem.DoubleClick += (s, e) => btnSuaDiaDiem_Click(s, e);
+            listDiaDiem.SelectedIndexChanged += (s, e) => UpdateCount();
+        }
+
+        /// <summary>Tổng số dòng đang có trong danh sách địa điểm.</summary>
+        void UpdateCount()
+        {
+            bool en = StaticPool.language == "en-US";
+            string t = en ? "Total: " + listDiaDiem.Items.Count + " location(s)" : "Tổng số: " + listDiaDiem.Items.Count + " địa điểm";
+            if (lblCount.Text != t) lblCount.Text = t;
         }
 
         private void frmDuLieuHeThong_Load(object sender, EventArgs e)

@@ -21,7 +21,9 @@ using Excel = Microsoft.Office.Interop.Excel;
 using System.Runtime.InteropServices;
 using SilverSea.VXVideoPlayer;
 using Advantech.Common;
+using STM_KhaiThac_AnNinh.Controls;
 using STM_KhaiThac_AnNinh.Core;
+using STM_KhaiThac_AnNinh.Core.Reports;
 using STM_KhaiThac_AnNinh.Data.Repository;
 using STM_KhaiThac_AnNinh.Forms.Records;
 using STM_KhaiThac_AnNinh.Forms.Main;
@@ -72,28 +74,69 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports
         public frmBCBienSo()
         {
             InitializeComponent();
+            ApplyLanguage();
+            FillFilterLists();
             PermissionGuard.ApplyTo(this);   // ẩn nút xuất dữ liệu / xem video nếu không có quyền
-            
+
+            // thanh phân trang phẳng, luôn nằm sát phải chân trang
+            pager.PageRequested += pager_PageRequested;
+            lblTotal.SizeChanged += (s, e) => lblTongSo.Left = lblTotal.Right + 12;
+        }
+
+        static bool En { get { return ReportText.En; } }
+        static string T(string vi, string en) { return En ? en : vi; }
+
+        /// <summary>Danh sách lựa chọn của các ô lọc (thứ tự mục = giá trị mà btnFind_Click đọc qua SelectedIndex).</summary>
+        void FillFilterLists()
+        {
+            cbxCamera.Items.Add(T("Tất cả", "All"));   // camera thật thêm ở Load
+            foreach (string s in new[] { T("Tất cả", "All"), T("Xe máy", "Motorbike"), T("Ô tô", "Car (all)"), T("Xe con", "Car"), T("Xe khách", "Bus"), T("Xe tải", "Truck") })
+                cbxLoaiXe.Items.Add(s);
+            foreach (string s in new[] { T("Tất cả", "All"), T("Biển trắng", "White"), T("Biển xanh", "Blue"), T("Biển đỏ", "Red"), T("Biển vàng", "Yellow") })
+                cbxMauBien.Items.Add(s);
+            foreach (string s in new[] { T("Tất cả", "All"), T("Đen", "Black"), T("Trắng", "White"), T("Xám & Bạc", "Gray & Silver"), T("Xanh dương", "Blue"), T("Đỏ", "Red"),
+                                         T("Xanh lá", "Green"), T("Xanh lơ", "Cyan"), T("Nâu", "Brown"), T("Nâu nhạt", "Beige"), T("Đỏ rượu vang", "Bordeaux"),
+                                         T("Vàng", "Yellow"), T("Cam", "Orange"), T("Tím", "Purple"), T("Hồng", "Pink") })
+                cbxMauXe.Items.Add(s);
+            // 0 tất cả, 1 cảnh báo, 2 không cảnh báo, 3 lưu tạm (sai định dạng), 4 đã xóa, 5 toàn bộ kể cả lưu tạm
+            foreach (string s in new[] { T("Tất cả biển số", "All plates"), T("Cảnh báo", "Alerts"), T("Không cảnh báo", "No alert"), T("Biển số lưu tạm", "Temporary plates"),
+                                         T("Biển số đã xóa", "Deleted plates"), T("Biển số toàn bộ", "Everything") })
+                cbxHienThi_BS.Items.Add(s);
+            foreach (string s in new[] { T("Mới nhất trước", "Newest first"), T("Cũ nhất trước", "Oldest first") })
+                cbxSapXep_BS.Items.Add(s);
+        }
+
+        void ApplyLanguage()
+        {
+            if (!En) return;
+            Text = "License plate event report";
+            label7.Text = "Camera"; label6.Text = "Plate"; label10.Text = "Vehicle"; label1.Text = "Plate color"; label2.Text = "Vehicle color";
+            label11.Text = "Show"; label4.Text = "Sort";
+            STM_KhaiThac_AnNinh.Controls.AppTheme.SetPlaceholder(txtBienSo, "e.g. 29A*123");
+            btnFind.Text = "Search"; btnXuatExcell.Text = "Export Excel"; btnPDF.Text = "Export PDF";
+            btnHienChonTracking.Text = "Select tracking"; btnLayLaiDuLieu.Text = "Restore data";
+            lblTieuDe.Text = "Event image";
+            btnLui.Text = "‹ Back"; btnTien.Text = "Next ›"; btnBatZoom.Text = "Zoom"; btnVideo.Text = "View video";
+            btnCopyAnh.Text = cmiCopyAnh.Text = "Save image"; btnCopyAnhGoc.Text = "Save original";
+            cmiXoaDuLieu.Text = "Delete"; cmiSuaBienSo.Text = "Edit plate";
+            IDColumn.HeaderText = "No."; ChonColumn.HeaderText = "Select"; DateColumn.HeaderText = "Date"; TimeColumn.HeaderText = "Time";
+            PlateNumberColumn.HeaderText = "Plate"; VehicleTypeByAIColumn.HeaderText = "Vehicle (AI)"; MauBienColumn.HeaderText = "Plate color";
+            MauXeColumn.HeaderText = "Vehicle color"; DoiChieuThanhCongColumn.HeaderText = "Alert match"; HoTenDoiTuongColumn.HeaderText = "Subject";
+            KinhDoColumn.HeaderText = "Longitude"; ViDoColumn.HeaderText = "Latitude"; IpMayColumn.HeaderText = "Processor IP";
+            PathImageBienSoColumn.HeaderText = "Plate image file"; PathImageToanCanhVeHinhColum.HeaderText = "Scene image file";
+            lblTotal.Text = "Total: 0 records";
         }
   
         private void frmBaoCaoBS_Load(object sender, EventArgs e)
         {
             try
             {
-                
-                lblTieuDe.BackColor =
-                lblDieuKienTimKiem.BackColor =
-                btnCopyAnhGoc.BackColor =
-                btnCopyAnh.BackColor =
-                lblNgayGio.BackColor =
-                StaticPool.SilverSeaColors.Color_PanelTop;
-
                 cbxTime.Text = "Ngày";
                 pageRows = AppState.configs.soBanGhiPhanTrang;
 
                 if (AppState.configs.soBanGhiPhanTrang >= 10000000)
                 {
-                    toolStripPaging.Visible = false;
+                    pager.Visible = false;
                     dataGridView.Height += 31;
                 }
 
@@ -355,9 +398,19 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports
 
         private void btnFind_Click(object sender, EventArgs e)
         {
+            if (!time.IsValid)
+            {
+                MessageBox.Show(T("Thời gian bắt đầu phải trước thời gian kết thúc.", "Start time must be before end time."), StaticPool.Information, MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
             try
-            {       
-                
+            {
+                // khoảng thời gian lấy từ bộ chọn thời gian mới; phần tìm kiếm bên dưới vẫn đọc các ô ngày/giờ cũ (đang ẩn)
+                dtpDateFrom.Value = time.From.Date;
+                dtpTimeFrom.Value = time.From;
+                dtpDateTo.Value = time.To.Date;
+                dtpTimeTo.Value = time.To;
+
                 btnLayLaiDuLieu.Visible = false;
 
                 resetThongTin();
@@ -437,7 +490,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports
                 }
                 #endregion
 
-                printTitle1 = StaticPool.language != "en-US" ? "Từ " : "From " + dateFrom.ToString("dd/MM/yyyy HH:mm:ss") + StaticPool.language != "en-US" ? " đến " : " to " + dateTo.ToString("dd/MM/yyyy HH:mm:ss");
+                printTitle1 = T("Từ ", "From ") + dateFrom.ToString("dd/MM/yyyy HH:mm:ss") + T(" đến ", " to ") + dateTo.ToString("dd/MM/yyyy HH:mm:ss");
 
                 #region Chọn theo tên cam / điểm giám sát
                 if (cbxCamera.SelectedIndex > 0)
@@ -774,10 +827,10 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports
             long tong = timKiemBienSo == null ? 0 : timKiemBienSo.Total;
             tongsoBanGhi = (int)Math.Min(tong, int.MaxValue);
             pagesCount = Math.Max(1, (int)Math.Ceiling(tong * 1.0 / pageRows));
-            toolStripPaging.Enabled = tong > 0;
+            pager.Enabled = tong > 0;
             btnHienChonTracking.Enabled = btnTracking.Enabled = tong > 0;
             lblTotal.Text = StaticPool.language != "en-US"
-                ? " Tổng số : " + tongsoBanGhi.ToString("n0") + " bản ghi"
+                ? "Tổng số: " + tongsoBanGhi.ToString("n0") + " bản ghi"
                 : "Total: " + tongsoBanGhi.ToString("n0") + " events";
         }
 
@@ -1081,30 +1134,12 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports
             }
         }
 
-        private async void toolStripButton_Click(object sender, EventArgs e)
+        /// <summary>Người dùng chọn trang từ thanh phân trang: lấy trang đó từ ES ở luồng nền rồi vẽ lại lưới.</summary>
+        private async void pager_PageRequested(object sender, int page)
         {
             try
             {
-                ToolStripButton ToolStripButton = ((ToolStripButton)sender);
-
-                //Determining the current page
-                if (ToolStripButton == btnBackward)
-                    currentPage--;
-                else if (ToolStripButton == btnForward)
-                    currentPage++;
-                else if (ToolStripButton == btnLast)
-                    currentPage = pagesCount;
-                else if (ToolStripButton == btnFirst)
-                    currentPage = 1;
-                else
-                    currentPage = Convert.ToInt32(ToolStripButton.Text, CultureInfo.InvariantCulture);
-
-                if (currentPage < 1)
-                    currentPage = 1;
-                else if (currentPage > pagesCount)
-                    currentPage = pagesCount;
-
-                // lấy trang từ ES ở luồng nền (theo dữ liệu hiện tại), rồi vẽ lại lưới và nút phân trang
+                currentPage = Math.Max(1, Math.Min(page, pagesCount));
                 await TaiTrangHienTai();
             }
             catch (Exception ex)
@@ -1115,55 +1150,13 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports
 
         private void refreshPagination()
         {
-            ToolStripButton[] items = new ToolStripButton[] { toolStripButton1, toolStripButton2, toolStripButton3, toolStripButton4, toolStripButton5 };
-
-            //pageStartIndex contains the first button number of pagination.
-            int pageStartIndex = 1;
-
-            if (pagesCount > 5 && currentPage > 2)
-                pageStartIndex = currentPage - 2;
-
-            if (pagesCount > 5 && currentPage > pagesCount - 2)
-                pageStartIndex = pagesCount - 4;
-
-            for (int i = pageStartIndex; i < pageStartIndex + 5; i++)
-            {
-                if (i > pagesCount)
-                {
-                    items[i - pageStartIndex].Visible = false;
-                }
-                else
-                {
-                    items[i - pageStartIndex].Visible = true;
-
-                    //Changing the page numbers
-                    items[i - pageStartIndex].Text = i.ToString(CultureInfo.InvariantCulture);
-                }
-            }
-
-            //Enabling or Disalbing pagination first, last, previous , next buttons
-            if (currentPage == 1)
-                btnBackward.Enabled = btnFirst.Enabled = false;
-            else
-                btnBackward.Enabled = btnFirst.Enabled = true;
-
-            if (currentPage == pagesCount)
-                btnForward.Enabled = btnLast.Enabled = false;
-            else
-                btnForward.Enabled = btnLast.Enabled = true;
-
-            for (int i = 0; i < toolStripPaging.Items.Count; i++)
-            {
-                if (toolStripPaging.Items[i].Text == currentPage.ToString())
-                    toolStripPaging.Items[i].BackColor = Color.Green;
-                else
-                    toolStripPaging.Items[i].BackColor = Color.White;
-
-            }
+            pager.PageSize = pageRows;
+            pager.Set(tongsoBanGhi, currentPage);
         }
 
         DateTime EventDateTime_current = DateTime.Now;
         int MaSoDiemGS_current = 0;
+        string TenCam_current = "";
         public void hienThongTin(DataGridViewRow row)
         {
             try
@@ -1186,11 +1179,8 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports
                     {
                         EventDateTime_current = item.Source.EventDateTime;
                         MaSoDiemGS_current = item.Source.MaSoDiemGS;
+                        TenCam_current = item.Source.ViTri;
 
-                        if (item.Source.IsDoiChieuThanhCong)
-                            lblChiTietBS.BackColor = Color.Red;
-                        else
-                            lblChiTietBS.BackColor = Color.FromArgb(255, 128, 0);
 
                         DateTime dtTime = item.Source.EventDateTime;
                         string bienSo = item.Source.PlateNumber;
@@ -1198,27 +1188,22 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports
 
 
                         //0-biển trắng 1-biển xanh 2-biển đỏ 3-biển vàng
-                        lblChiTietMauBien.BackColor = Color.Transparent;
                         string maubien = "Biển trắng";
                         if (item.Source.MauBien == 0)
                         {
                             maubien = "Biển trắng";
-                            lblChiTietMauBien.BackColor = Color.White;
                         }
                         else if (item.Source.MauBien == 1)
                         {
                             maubien = "Biển xanh";
-                            lblChiTietMauBien.BackColor = Color.Blue;
                         }
                         else if (item.Source.MauBien == 2)
                         {
                             maubien = "Biển đỏ";
-                            lblChiTietMauBien.BackColor = Color.Green;
                         }
                         else if (item.Source.MauBien == 3)
                         {
                             maubien = "Biển vàng";
-                            lblChiTietMauBien.BackColor = Color.Yellow;
                         }
 
 
@@ -1238,8 +1223,6 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports
                         {
                             loaixe = "Xe mô tô";
                             lblChiTietMauXe.Text = "";
-                            lblChiTietMauXe.BackColor = Color.Transparent;
-                            lblChiTietMauXe.ForeColor = Color.Black;
                         }
                         else
                         {
@@ -1260,87 +1243,69 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports
                             lblChiTietLoaiXe.Text = loaixe;
 
                             lblChiTietMauXe.Text = "";
-                            lblChiTietMauXe.BackColor = Color.Transparent;
-                            lblChiTietMauXe.ForeColor = Color.Black;
                             string mauxe = "";
                             if (item.Source.MauXe == "black")//Đen
                             {
                                 mauxe = "Đen";
-                                lblChiTietMauXe.BackColor = Color.Black;
-                                lblChiTietMauXe.ForeColor = Color.White;
                             }
                             else if (item.Source.MauXe == "white")//trang
                             {
                                 mauxe = "trắng";
-                                lblChiTietMauXe.BackColor = Color.White;
                             }
                             else if (item.Source.MauXe == "gray")//xam
                             {
                                 mauxe = "xám";
-                                lblChiTietMauXe.BackColor = Color.Gray;
                             }
                             else if (item.Source.MauXe == "grey_silver")//xam
                             {
                                 mauxe = "xám bạc";
-                                lblChiTietMauXe.BackColor = Color.Gray;
                             }
                             else if (item.Source.MauXe.Contains("blue"))//Xanh nước biển
                             {
                                 mauxe = "xanh nước biển";
-                                lblChiTietMauXe.BackColor = Color.Blue;
                             }
                             else if (item.Source.MauXe.Contains("red"))//do
                             {
                                 mauxe = "đỏ";
-                                lblChiTietMauXe.BackColor = Color.Red;
                             }
                             else if (item.Source.MauXe.Contains("green"))//Xanh lá cây
                             {
                                 mauxe = "xanh lá cây";
-                                lblChiTietMauXe.BackColor = Color.Green;
                             }
                             else if (item.Source.MauXe.Contains("cyan"))//Xanh lam
                             {
                                 mauxe = "xanh lam";
-                                lblChiTietMauXe.BackColor = Color.Cyan;
                             }
                             else if (item.Source.MauXe.Contains("brown"))//Nau
                             {
                                 mauxe = "nâu";
-                                lblChiTietMauXe.BackColor = Color.Brown;
                             }
                             else if (item.Source.MauXe.Contains("beige"))//Be
                             {
                                 mauxe = "be";
-                                lblChiTietMauXe.BackColor = Color.Beige;
                             }
                             else if (item.Source.MauXe.Contains("bordeaux"))//Đỏ booc-đô
                             {
                                 mauxe = "đỏ bordeaux";
-                                lblChiTietMauXe.BackColor = Color.Maroon;
                             }
                             else if (item.Source.MauXe.Contains("yellow"))//vang
                             {
                                 mauxe = "vàng";
-                                lblChiTietMauXe.BackColor = Color.Yellow;
 
                             }
                             else if (item.Source.MauXe.Contains("orange"))//cam
                             {
                                 mauxe = "cam";
-                                lblChiTietMauXe.BackColor = Color.Orange;
 
                             }
                             else if (item.Source.MauXe.Contains("purple") || item.Source.MauXe.Contains("violet"))//tim
                             {
                                 mauxe = "tím";
-                                lblChiTietMauXe.BackColor = Color.Purple;
 
                             }
                             else if (item.Source.MauXe.Contains("pink"))//hong
                             {
                                 mauxe = "hồng";
-                                lblChiTietMauXe.BackColor = Color.Pink;
                             }
 
                             lblChiTietMauXe.Visible = true;
@@ -1448,10 +1413,10 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports
                 dateTo = DateTime.Now;
                 commandDK = "";
 
-                lblTotal.Text = "Số bản ghi: 0";
+                lblTotal.Text = T("Tổng số: 0 bản ghi", "Total: 0 records");
                 dataGridView.Rows.Clear();
                 progressBar1.Visible = picLoading.Visible = false;
-                toolStripPaging.Enabled = false;
+                pager.Enabled = false;
                 pagesCount = 1;
 
                 AppState.configs.SetImagePictureBox(picBienSo, null);
@@ -2068,50 +2033,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports
         private async void btnVideo_Click(object sender, EventArgs e)
         {
             if (!PermissionGuard.Demand(PermissionGuard.VideoView)) return;
-            try
-            {
-                Configuration.logger.Information("[XemVideo] Bấm xem video: diemGS={Cam}, thoiDiemSuKien={At:yyyy-MM-dd HH:mm:ss}, numberCut={Cut}", MaSoDiemGS_current, EventDateTime_current, numberCut);
-                DataTable dt = AppState.configs.Repo.RecordingFiles.GetLatestBefore(MaSoDiemGS_current, EventDateTime_current);
-                Configuration.logger.Information("[XemVideo] GetLatestBefore trả về {Rows} dòng", dt == null ? -1 : dt.Rows.Count);
-                if (dt != null && dt.Rows.Count > 0)
-                {
-                    DataRow dtr = dt.Rows[0];
-                    string fileGhiHinh = dtr["Location"].ToString();
-
-                    DateTime CreationTime = Convert.ToDateTime(dtr["CreationTime"].ToString());
-                    double deltatime = (EventDateTime_current - CreationTime).TotalSeconds;
-                    DateTime LastWriteTime = Convert.ToDateTime(dtr["LastWriteTime"].ToString());
-                    Configuration.logger.Information("[XemVideo] file={File}, creation={C:yyyy-MM-dd HH:mm:ss}, lastWrite={L:yyyy-MM-dd HH:mm:ss}, delta={D}s", fileGhiHinh, CreationTime, LastWriteTime, deltatime);
-
-                    if (LastWriteTime < EventDateTime_current && numberCut == 0)
-                    {
-                        //Check file exist or not
-                        if (MaSoDiemGS_current >= 0)
-                        {
-                            if (AppState.configs.SendCutFileRequest(MaSoDiemGS_current, Configuration.View100Server_Cam))
-                            {
-                                await Task.Delay(500);   // chờ máy chủ cắt file, không chặn giao diện
-                                numberCut = 1;
-                                btnVideo_Click(null, null);
-                                numberCut = 0;
-                                return;
-                            }
-                        }
-                    }
-
-                    Configuration.logger.Information("[XemVideo] Gọi MoVideoTuView100");
-                    AppState.configs.MoVideoTuView100(deltatime, fileGhiHinh, MaSoDiemGS_current);
-                }
-                else
-                {
-                    Configuration.logger.Warning("[XemVideo] Không có file ghi hình cho điểm GS {Cam} lúc {At}", MaSoDiemGS_current, EventDateTime_current);
-                }
-            }
-            catch (Exception ex)
-            {
-                Configuration.logger.Error(ex, "[XemVideo] Lỗi khi xem video");
-                MessageBox.Show(ex.ToString());
-            }
+            await AppState.configs.XemVideoSuKien(MaSoDiemGS_current, TenCam_current, EventDateTime_current);
         }
         #endregion
 
@@ -2359,10 +2281,6 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports
             timkiemWorker.CancelAsync();
         }
 
-        private void lblDieuKienTimKiem_DoubleClick(object sender, EventArgs e)
-        {
-            textBox1.Visible = !textBox1.Visible;
-        }
 
         private void btnLui_Click(object sender, EventArgs e)
         {

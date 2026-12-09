@@ -11,6 +11,7 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 using static System.Windows.Forms.VisualStyles.VisualStyleElement.Window;
+using STM_KhaiThac_AnNinh.Controls;
 using STM_KhaiThac_AnNinh.Core;
 using STM_KhaiThac_AnNinh.Data.Repository;
 using STM_KhaiThac_AnNinh.Forms.Main;
@@ -30,111 +31,108 @@ namespace STM_KhaiThac_AnNinh.Forms.Records
         {
             InitializeComponent();
 
-            lblTieuDe.BackColor = StaticPool.SilverSeaColors.Color_PanelTop;
+            if (StaticPool.language == "en-US")
+            {
+                Text = "System data";
+                tabPage2.Text = "Groups";
+                tabPage6.Text = "Alert handling notes";
+                label9.Text = "Watchlist groups used when registering faces";
+                label13.Text = "Quick notes to choose when handling an alert";
+                btnThemNhom.Text = "Add group";
+                btnThemGhiChu.Text = "Add note";
+                dgvNhomStt.HeaderText = dgvGhiChuStt.HeaderText = "No.";
+                dgvNhomName.HeaderText = "Group name";
+                dgvGhiChuName.HeaderText = "Alert handling note";
+                btnSave.Text = "Save";
+                btnClose.Text = "Close";
+            }
 
+            bool en = StaticPool.language == "en-US";
+            foreach (var g in new[] { dgvNhom, dgvGhiChu })
+            {
+                AppTheme.StyleGrid(g);
+                g.ColumnHeadersDefaultCellStyle.Font = AppTheme.BaseFont;   // tiêu đề cột chữ thường như các form danh sách khác
+                AppTheme.EnableActionColumns(g);
+            }
+            AppTheme.SetActionIcon(dgvNhomEdit, FontAwesome.Sharp.IconChar.PenToSquare, AppTheme.EditIcon, en ? "Edit group" : "Sửa nhóm");
+            AppTheme.SetActionIcon(dgvNhomDelete, FontAwesome.Sharp.IconChar.TrashCan, AppTheme.DeleteIcon, en ? "Delete group" : "Xóa nhóm");
+            AppTheme.SetActionIcon(dgvGhiChuEdit, FontAwesome.Sharp.IconChar.PenToSquare, AppTheme.EditIcon, en ? "Edit note" : "Sửa ghi chú");
+            AppTheme.SetActionIcon(dgvGhiChuDelete, FontAwesome.Sharp.IconChar.TrashCan, AppTheme.DeleteIcon, en ? "Delete note" : "Xóa ghi chú");
+            tabControl1.SelectedIndexChanged += (s, e) => UpdateCount();
         }
-        #region FOr customize form
 
-        bool isTopPanelDragged = false;
-        bool isLeftPanelDragged = false;
-        bool isRightPanelDragged = false;
-        bool isBottomPanelDragged = false;
-        bool isTopBorderPanelDragged = false;
-        bool isWindowMaximized = false;
-        Point offset;
-        Size _normalWindowSize;
-        Point _normalWindowLocation = Point.Empty;
+        #region lưới danh sách Nhóm / Ghi chú (một cột tên + icon Sửa / Xóa)
 
-
-        private void TopPanel_MouseDown(object sender, MouseEventArgs e)
+        /// <summary>Các tên đang có trong lưới, theo thứ tự hiển thị.</summary>
+        static List<string> GridItems(DataGridView g)
         {
-            if (e.Button == MouseButtons.Left)
-            {
-                isTopPanelDragged = true;
-                Point pointStartPosition = this.PointToScreen(new Point(e.X, e.Y));
-                offset = new Point();
-                offset.X = this.Location.X - pointStartPosition.X;
-                offset.Y = this.Location.Y - pointStartPosition.Y;
-            }
-            else
-            {
-                isTopPanelDragged = false;
-            }
-            if (e.Clicks == 2)
-            {
-                isTopPanelDragged = false;
-                _MaxButton_Click(sender, e);
-            }
+            return g.Rows.Cast<DataGridViewRow>().Select(r => Convert.ToString(r.Cells[1].Value)).ToList();
         }
 
-        private void TopPanel_MouseMove(object sender, MouseEventArgs e)
+        /// <summary>Nạp lại lưới; không tự chọn dòng nào (chỉ tô xanh khi người dùng bấm vào).</summary>
+        void FillGrid(DataGridView g, IEnumerable<string> items)
         {
-            if (isTopPanelDragged)
-            {
-                Point newPoint = lblTieuDe.PointToScreen(new Point(e.X, e.Y));
-                newPoint.Offset(offset);
-                this.Location = newPoint;
-
-                if (this.Location.X > 2 || this.Location.Y > 2)
-                {
-                    if (this.WindowState == FormWindowState.Maximized)
-                    {
-                        this.Location = _normalWindowLocation;
-                        this.Size = _normalWindowSize;
-                        isWindowMaximized = false;
-                    }
-                }
-            }
+            g.Rows.Clear();
+            int i = 0;
+            foreach (string item in items) g.Rows.Add((++i).ToString(), item);
+            g.ClearSelection();
+            g.CurrentCell = null;
+            UpdateCount();
         }
 
-        private void TopPanel_MouseUp(object sender, MouseEventArgs e)
+        /// <summary>Vị trí dòng có tên trùng (không phân biệt hoa thường, như ListBox.FindStringExact); -1 nếu không có.</summary>
+        static int FindRow(DataGridView g, string name)
         {
-            isTopPanelDragged = false;
-            if (this.Location.Y <= 5)
-            {
-                if (!isWindowMaximized)
-                {
-                    _normalWindowSize = this.Size;
-                    _normalWindowLocation = this.Location;
-
-                    Rectangle rect = Screen.PrimaryScreen.WorkingArea;
-                    this.Location = new Point(0, 0);
-                    this.Size = new System.Drawing.Size(rect.Width, rect.Height);
-                    isWindowMaximized = true;
-                }
-            }
+            for (int i = 0; i < g.Rows.Count; i++)
+                if (string.Equals(Convert.ToString(g.Rows[i].Cells[1].Value), name, StringComparison.CurrentCultureIgnoreCase)) return i;
+            return -1;
         }
 
-
-        private void _CloseButton_Click(object sender, EventArgs e)
+        static int CurrentRowIndex(DataGridView g)
         {
-            this.Close();
+            return g.CurrentRow != null ? g.CurrentRow.Index : -1;
         }
 
-        private void _MaxButton_Click(object sender, EventArgs e)
+        void UpdateCount()
         {
-            if (isWindowMaximized)
-            {
-                this.Location = _normalWindowLocation;
-                this.Size = _normalWindowSize;
-                isWindowMaximized = false;
-            }
-            else
-            {
-                _normalWindowSize = this.Size;
-                _normalWindowLocation = this.Location;
-
-                Rectangle rect = Screen.PrimaryScreen.WorkingArea;
-                this.Location = new Point(0, 0);
-                this.Size = new System.Drawing.Size(rect.Width, rect.Height);
-                isWindowMaximized = true;
-            }
+            bool en = StaticPool.language == "en-US";
+            if (tabControl1.SelectedTab == tabPage2)
+                lblCount.Text = en ? "Total: " + dgvNhom.Rows.Count + " group(s)" : "Tổng số: " + dgvNhom.Rows.Count + " nhóm";
+            else if (tabControl1.SelectedTab == tabPage6)
+                lblCount.Text = en ? "Total: " + dgvGhiChu.Rows.Count + " note(s)" : "Tổng số: " + dgvGhiChu.Rows.Count + " ghi chú";
+            else lblCount.Text = "";
         }
 
-        private void _MinButton_Click(object sender, EventArgs e)
+        void ListGrid_CellMouseDown(object sender, DataGridViewCellMouseEventArgs e)
         {
-            this.WindowState = FormWindowState.Minimized;
+            var g = (DataGridView)sender;
+            if (e.RowIndex >= 0 && e.Button == MouseButtons.Left) g.CurrentCell = g[1, e.RowIndex];
         }
+
+        void dgvNhom_CellClick(object sender, DataGridViewCellEventArgs e)
+        {
+            if (e.RowIndex < 0 || e.ColumnIndex < 0) return;
+            if (dgvNhom.Columns[e.ColumnIndex] == dgvNhomEdit) btnSuaNhom_Click(sender, e);
+            else if (dgvNhom.Columns[e.ColumnIndex] == dgvNhomDelete) btnXoaNhom_Click(sender, e);
+        }
+
+        void dgvNhom_CellDoubleClick(object sender, DataGridViewCellEventArgs e)
+        {
+            if (e.RowIndex >= 0 && e.ColumnIndex >= 0 && !(dgvNhom.Columns[e.ColumnIndex] is DataGridViewImageColumn)) btnSuaNhom_Click(sender, e);
+        }
+
+        void dgvGhiChu_CellClick(object sender, DataGridViewCellEventArgs e)
+        {
+            if (e.RowIndex < 0 || e.ColumnIndex < 0) return;
+            if (dgvGhiChu.Columns[e.ColumnIndex] == dgvGhiChuEdit) btnSuaGhiChu_Click(sender, e);
+            else if (dgvGhiChu.Columns[e.ColumnIndex] == dgvGhiChuDelete) btnXoaGhiChu_Click(sender, e);
+        }
+
+        void dgvGhiChu_CellDoubleClick(object sender, DataGridViewCellEventArgs e)
+        {
+            if (e.RowIndex >= 0 && e.ColumnIndex >= 0 && !(dgvGhiChu.Columns[e.ColumnIndex] is DataGridViewImageColumn)) btnSuaGhiChu_Click(sender, e);
+        }
+
         #endregion
 
         private void frmDuLieuHeThong_Load(object sender, EventArgs e)
@@ -148,18 +146,12 @@ namespace STM_KhaiThac_AnNinh.Forms.Records
             {
                 listChucVu.Items.Add(AppState.configs.dsChucVu[i]);
             }
-            for (int i = 0; i < AppState.configs.dsNhom.Count; i++)
-            {
-                listNhom.Items.Add(AppState.configs.dsNhom[i]);
-            }
+            FillGrid(dgvNhom, AppState.configs.dsNhom);
             for (int i = 0; i < AppState.configs.dsDiaDiem.Count; i++)
             {
                 listDiaDiem.Items.Add(AppState.configs.dsDiaDiem[i]);
             }
-            for (int i = 0; i < AppState.configs.dsGhiChuXuLyCanhBao.Count; i++)
-            {
-                listGhiChu.Items.Add(AppState.configs.dsGhiChuXuLyCanhBao[i]);
-            }
+            FillGrid(dgvGhiChu, AppState.configs.dsGhiChuXuLyCanhBao);
 
             // Danh sách Nhóm chỉ dùng cho nhận dạng khuôn mặt: ẩn tab khi tắt khuôn mặt (danh sách vẫn được giữ và lưu như cũ)
             if (!StaticPool.isCoKhuonMat)
@@ -189,15 +181,16 @@ namespace STM_KhaiThac_AnNinh.Forms.Records
 
             // Ẩn tab Danh sách Địa điểm (danh sách vẫn được giữ và lưu như cũ)
             tabControl1.TabPages.Remove(tabPage1);
+            UpdateCount();
         }
 
         private void btnSave_Click(object sender, EventArgs e)
         {
             AppState.configs.dsPhongBan = listPhongBan.Items.Cast<String>().ToList();
             AppState.configs.dsChucVu = listChucVu.Items.Cast<String>().ToList();
-            AppState.configs.dsNhom = listNhom.Items.Cast<String>().ToList();
+            AppState.configs.dsNhom = GridItems(dgvNhom);
             AppState.configs.dsDiaDiem = listDiaDiem.Items.Cast<String>().ToList();
-            AppState.configs.dsGhiChuXuLyCanhBao = listGhiChu.Items.Cast<String>().ToList();
+            AppState.configs.dsGhiChuXuLyCanhBao = GridItems(dgvGhiChu);
 
             AppState.configs.UpdateOption();
 
@@ -441,11 +434,11 @@ namespace STM_KhaiThac_AnNinh.Forms.Records
                 frm.TieuDe = StaticPool.language != "en-US" ? "Tên nhóm" : "Group name";
                 if (frm.ShowDialog() == DialogResult.OK)
                 {
-                    // Find the string in ListBox2.
-                    int index = listNhom.FindStringExact(frm.ThongTin);
-                    if (index == -1) //them mới
+                    if (FindRow(dgvNhom, frm.ThongTin) == -1) //them mới
                     {
-                        listNhom.Items.Add(frm.ThongTin);
+                        var items = GridItems(dgvNhom);
+                        items.Add(frm.ThongTin);
+                        FillGrid(dgvNhom, items);
                     }
                     else
                     {
@@ -465,30 +458,32 @@ namespace STM_KhaiThac_AnNinh.Forms.Records
         {
             try
             {
-                if (listNhom.Items.Count > 0 && listNhom.SelectedItem != null)
+                int row = CurrentRowIndex(dgvNhom);
+                if (row < 0) return;
+                string tenCu = Convert.ToString(dgvNhom.Rows[row].Cells[1].Value);
+
+                frmThongTin frm = new frmThongTin();
+                frm.TieuDe = StaticPool.language != "en-US" ? "Tên nhóm" : "Group name";
+                frm.ThongTin = tenCu;
+
+                if (frm.ShowDialog() == DialogResult.OK)
                 {
-                    frmThongTin frm = new frmThongTin();
-                    frm.TieuDe = StaticPool.language != "en-US" ? "Tên nhóm" : "Group name";
-                    frm.ThongTin = listNhom.SelectedItem.ToString();
-
-                    if (frm.ShowDialog() == DialogResult.OK)
+                    if (FindRow(dgvNhom, frm.ThongTin) == -1) //sửa tên
                     {
-                        int index = listNhom.FindStringExact(frm.ThongTin);
-                        if (index == -1) //sửa tên
-                        {
-                            SuaTenThongTin suaTenThongTin = new SuaTenThongTin();
-                            suaTenThongTin.tenCu = listNhom.SelectedItem.ToString();
-                            suaTenThongTin.tenMoi = frm.ThongTin;
-                            listSuaNhom.Add(suaTenThongTin);
+                        SuaTenThongTin suaTenThongTin = new SuaTenThongTin();
+                        suaTenThongTin.tenCu = tenCu;
+                        suaTenThongTin.tenMoi = frm.ThongTin;
+                        listSuaNhom.Add(suaTenThongTin);
 
-                            listNhom.Items[listNhom.SelectedIndex] = frm.ThongTin;
-                        }
-                        else
-                        {
-                            frmMessage frm2 = new frmMessage();
-                            frm2.Message = StaticPool.language != "en-US" ? "Đã có tên nhóm này" : "This group name already exists";
-                            frm2.ShowDialog();
-                        }
+                        var items = GridItems(dgvNhom);
+                        items[row] = frm.ThongTin;
+                        FillGrid(dgvNhom, items);
+                    }
+                    else
+                    {
+                        frmMessage frm2 = new frmMessage();
+                        frm2.Message = StaticPool.language != "en-US" ? "Đã có tên nhóm này" : "This group name already exists";
+                        frm2.ShowDialog();
                     }
                 }
             }
@@ -502,13 +497,16 @@ namespace STM_KhaiThac_AnNinh.Forms.Records
         {
             try
             {
+                int row = CurrentRowIndex(dgvNhom);
+                if (row < 0) return;
                 frmQuestion frm = new frmQuestion();
                 frm.Message = StaticPool.language != "en-US" ? "Bạn có chắc muốn xoá thông tin này" : "Are you sure you want to delete this information?";
                 if (frm.ShowDialog() == DialogResult.OK)
                 {
-                    listNhom.Items.RemoveAt(listNhom.SelectedIndex);
+                    var items = GridItems(dgvNhom);
+                    items.RemoveAt(row);
+                    FillGrid(dgvNhom, items);
                 }
-
             }
             catch (Exception ex)
             {
@@ -602,11 +600,11 @@ namespace STM_KhaiThac_AnNinh.Forms.Records
                 frm.TieuDe = StaticPool.language != "en-US" ? "Tên ghi chú xử lý cảnh báo" : "Note name";
                 if (frm.ShowDialog() == DialogResult.OK)
                 {
-                    // Find the string in ListBox2.
-                    int index = listGhiChu.FindStringExact(frm.ThongTin);
-                    if (index == -1) //them mới
+                    if (FindRow(dgvGhiChu, frm.ThongTin) == -1) //them mới
                     {
-                        listGhiChu.Items.Add(frm.ThongTin);
+                        var items = GridItems(dgvGhiChu);
+                        items.Add(frm.ThongTin);
+                        FillGrid(dgvGhiChu, items);
                     }
                     else
                     {
@@ -626,26 +624,27 @@ namespace STM_KhaiThac_AnNinh.Forms.Records
         {
             try
             {
-                if (listGhiChu.Items.Count > 0 && listGhiChu.SelectedItem != null)
+                int row = CurrentRowIndex(dgvGhiChu);
+                if (row < 0) return;
+                string tenCu = Convert.ToString(dgvGhiChu.Rows[row].Cells[1].Value);
+
+                frmThongTin frm = new frmThongTin();
+                frm.TieuDe = StaticPool.language != "en-US" ? "Tên ghi chú xử lý cảnh báo" : "Note name";
+                frm.ThongTin = tenCu;
+
+                if (frm.ShowDialog() == DialogResult.OK)
                 {
-                    frmThongTin frm = new frmThongTin();
-                    frm.TieuDe = StaticPool.language != "en-US" ? "Tên ghi chú xử lý cảnh báo" : "Note name";
-                    frm.ThongTin = listGhiChu.SelectedItem.ToString();
-
-                    if (frm.ShowDialog() == DialogResult.OK)
+                    if (FindRow(dgvGhiChu, frm.ThongTin) == -1) //sửa tên
                     {
-                        int index = listGhiChu.FindStringExact(frm.ThongTin);
-                        if (index == -1) //sửa tên
-                        {
-
-                            listGhiChu.Items[listGhiChu.SelectedIndex] = frm.ThongTin;
-                        }
-                        else
-                        {
-                            frmMessage frm2 = new frmMessage();
-                            frm2.Message = StaticPool.language != "en-US" ? "Đã có tên ghi chú này" : "This note already has a name";
-                            frm2.ShowDialog();
-                        }
+                        var items = GridItems(dgvGhiChu);
+                        items[row] = frm.ThongTin;
+                        FillGrid(dgvGhiChu, items);
+                    }
+                    else
+                    {
+                        frmMessage frm2 = new frmMessage();
+                        frm2.Message = StaticPool.language != "en-US" ? "Đã có tên ghi chú này" : "This note already has a name";
+                        frm2.ShowDialog();
                     }
                 }
             }
@@ -659,13 +658,16 @@ namespace STM_KhaiThac_AnNinh.Forms.Records
         {
             try
             {
+                int row = CurrentRowIndex(dgvGhiChu);
+                if (row < 0) return;
                 frmQuestion frm = new frmQuestion();
                 frm.Message = StaticPool.language != "en-US" ? "Bạn có chắc muốn xoá thông tin này" : "Are you sure you want to delete this information?";
                 if (frm.ShowDialog() == DialogResult.OK)
                 {
-                    listGhiChu.Items.RemoveAt(listGhiChu.SelectedIndex);
+                    var items = GridItems(dgvGhiChu);
+                    items.RemoveAt(row);
+                    FillGrid(dgvGhiChu, items);
                 }
-
             }
             catch (Exception ex)
             {

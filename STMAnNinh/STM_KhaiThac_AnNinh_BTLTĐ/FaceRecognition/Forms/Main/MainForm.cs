@@ -164,11 +164,11 @@ namespace STM_KhaiThac_AnNinh.Forms.Main
             formSize = this.ClientSize;
             if (this.WindowState == FormWindowState.Normal)
             {
-                btnMaximize.IconChar = IconChar.WindowMaximize;
+                btnMaximize.Text = "1";
             }
             else
             {
-                btnMaximize.IconChar = IconChar.WindowRestore;
+                btnMaximize.Text = "2";
             }
 
             this.Text = StaticPool.SystemName + " - Version " + Application.ProductVersion + StaticPool.demoCode;
@@ -364,7 +364,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Main
         #region operator
         private void miOperator_Click(object sender, EventArgs e)
         {
-            frmUsers frm = new frmUsers();
+            frmAccountManagement frm = new frmAccountManagement();
             frm.ShowDialog();
         }
         #endregion
@@ -450,10 +450,11 @@ namespace STM_KhaiThac_AnNinh.Forms.Main
                 bool km = StaticPool.isCoKhuonMat, bs = StaticPool.isCoBienSo, an = StaticPool.isCoAnNinh;
 
                 // Bao cao (nhóm Báo cáo hiện khi có ít nhất 1 quyền xem báo cáo hoặc nhận cảnh báo)
-                ShowIf(icbBaoCao, ev || th || ma || al || lg);
+                ShowIf(icbBaoCao, ev || th || ma || al);
                 ShowIf(icbBCCapNhat, al);            // Báo cáo cập nhật = màn cảnh báo trực tiếp
-                ShowIf(icbTrangThaiThietBi, al);     // trạng thái thiết bị trực tiếp
-                ShowIf(icbBaoCaoTrangThaiTB, lg);    // thống kê sự kiện cảnh báo thiết bị (quyền báo cáo log / cảnh báo)
+                // App khai thác không dùng 2 màn trạng thái thiết bị (chỉ app chạy tại điểm mới có): luôn ẩn
+                icbTrangThaiThietBi.Visible = false;
+                icbBaoCaoTrangThaiTB.Visible = false;
                 btnLiveMonitor.Visible = false;   // nút "XEM TRỰC TIẾP" đang ẩn theo yêu cầu (trước đây: ShowIf(btnLiveMonitor, th))
                 ShowIf(icbKMSuKien, ev && km);
                 ShowIf(icbBSSuKien, ev && bs);
@@ -482,16 +483,16 @@ namespace STM_KhaiThac_AnNinh.Forms.Main
                 FitSubMenu(panelSubMenuDuLieu);
 
                 // Dang nhap & Dang xuat
-                icbDangNhap.Enabled = false;
-                icbDangXuat.Enabled = true;
+                icbDangNhap.Enabled = false; icbDangNhap.Visible = false;
+                icbDangXuat.Enabled = true; icbDangXuat.Visible = true;
 
 
                 // He thong
                 ShowIf(miOperator, um);
                 ShowIf(miOption, sm);
                 miChangePassword.Enabled = true;
-                miLogin.Enabled = false;
-                miLogout.Enabled = true;
+                miLogin.Enabled = false; miLogin.Visible = false;
+                miLogout.Enabled = true; miLogout.Visible = true;
                 // Du lieu
                 ShowIf(miDuLieu, emp);
 
@@ -549,15 +550,15 @@ namespace STM_KhaiThac_AnNinh.Forms.Main
 
 
                 // Dang nhap & Dang xuat
-                icbDangNhap.Enabled = true;
-                icbDangXuat.Enabled = false;
+                icbDangNhap.Enabled = true; icbDangNhap.Visible = true;
+                icbDangXuat.Enabled = false; icbDangXuat.Visible = false;
 
 
                 // He thong
                 miOperator.Enabled = false;
                 miChangePassword.Enabled = false;
-                miLogin.Enabled = true;
-                miLogout.Enabled = false;
+                miLogin.Enabled = true; miLogin.Visible = true;
+                miLogout.Enabled = false; miLogout.Visible = false;
                 miOption.Enabled = false;
                 // Du lieu
                 miDuLieu.Enabled = false;
@@ -1359,13 +1360,13 @@ namespace STM_KhaiThac_AnNinh.Forms.Main
             {
                 formSize = this.ClientSize;
                 this.WindowState = FormWindowState.Maximized;
-                btnMaximize.IconChar = IconChar.WindowRestore;
+                btnMaximize.Text = "2";
             }
             else
             {
                 this.WindowState = FormWindowState.Normal;
                 this.Size = formSize;
-                btnMaximize.IconChar = IconChar.WindowMaximize;
+                btnMaximize.Text = "1";
             }
 
         }
@@ -2206,7 +2207,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Main
 
             foreach (Form f in panelBaoCao.Controls) { f.Hide(); }
             
-            frmUsers frm = new frmUsers();
+            frmAccountManagement frm = new frmAccountManagement();
             frm.ShowDialog();
 
             icbHome_Click(this.icbTrangChu, null);

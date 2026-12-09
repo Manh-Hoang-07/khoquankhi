@@ -543,7 +543,6 @@
     </Compile>
     <Compile Include="Forms\Main\MainForm.Reports.cs">
       <DependentUpon>MainForm.cs</DependentUpon>
-      <SubType>Form</SubType>
     </Compile>
     <Compile Include="Forms\Main\MainForm.Menu.cs">
       <DependentUpon>MainForm.cs</DependentUpon>
@@ -592,17 +591,8 @@
     <Compile Include="Forms\Admin\frmRoleManagement.Designer.cs">
       <DependentUpon>frmRoleManagement.cs</DependentUpon>
     </Compile>
-    <Compile Include="Controls\AppButton.cs">
-      <SubType>Component</SubType>
-    </Compile>
     <Compile Include="Controls\ClickableCursor.cs" />
     <Compile Include="Controls\AppTheme.cs" />
-    <Compile Include="Controls\AppTextBox.cs">
-      <SubType>Component</SubType>
-    </Compile>
-    <Compile Include="Controls\AppComboBox.cs">
-      <SubType>Component</SubType>
-    </Compile>
     <Compile Include="Forms\Setup\frmVungHienThiGiamSat.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -831,6 +821,7 @@
     <Compile Include="Data\Repository\MachineLayoutRepository.cs" />
     <Compile Include="Core\Configuration\ConnectionConfig.cs" />
     <Compile Include="Core\Configuration\FeatureConfig.cs" />
+    <Compile Include="Core\Edition.cs" />
     <Compile Include="Core\DatabaseBootstrap.cs" />
     <Compile Include="Forms\Setup\frmKetNoiCSDL.cs">
       <SubType>Form</SubType>
@@ -838,6 +829,9 @@
     <Compile Include="Forms\Setup\frmKetNoiCSDL.Designer.cs">
       <DependentUpon>frmKetNoiCSDL.cs</DependentUpon>
     </Compile>
+    <EmbeddedResource Include="Forms\Admin\frmAccountManagement.resx">
+      <DependentUpon>frmAccountManagement.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="Forms\Reports\EventReportForm.resx">
       <DependentUpon>EventReportForm.cs</DependentUpon>
     </EmbeddedResource>
@@ -1025,23 +1019,8 @@
     <EmbeddedResource Include="Forms\Employees\frmThemAnhKhuonMat.vi.resx">
       <DependentUpon>frmThemAnhKhuonMat.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="Forms\Vehicles\frmChiTietXeCB.en-US.resx">
-      <DependentUpon>frmChiTietXeCB.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="Forms\Vehicles\frmChiTietXeCB.vi.resx">
-      <DependentUpon>frmChiTietXeCB.cs</DependentUpon>
-    </EmbeddedResource>
     <EmbeddedResource Include="Forms\Vehicles\frmImportDataDSXe.vi.resx">
       <DependentUpon>frmImportDataDSXe.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="Forms\Records\frmChiTietDiemGS.en-US.resx">
-      <DependentUpon>frmChiTietDiemGS.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="Forms\Records\frmChiTietDiemGS.resx">
-      <DependentUpon>frmChiTietDiemGS.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="Forms\Records\frmChiTietDiemGS.vi.resx">
-      <DependentUpon>frmChiTietDiemGS.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Forms\Records\frmChiTietDIemGS_Gmap.en-US.resx">
       <DependentUpon>frmChiTietDIemGS_Gmap.cs</DependentUpon>
@@ -1051,15 +1030,6 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Forms\Records\frmChiTietDIemGS_Gmap.vi.resx">
       <DependentUpon>frmChiTietDIemGS_Gmap.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="Forms\Records\frmChiTietNguoiCB.en-US.resx">
-      <DependentUpon>frmChiTietNguoiCB.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="Forms\Records\frmChiTietNguoiCB.resx">
-      <DependentUpon>frmChiTietNguoiCB.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="Forms\Records\frmChiTietNguoiCB.vi.resx">
-      <DependentUpon>frmChiTietNguoiCB.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Forms\Records\frmChonCamMoCua.vi.resx">
       <DependentUpon>frmChonCamMoCua.cs</DependentUpon>
@@ -1087,9 +1057,6 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Forms\Records\frmReplatePlateImage.vi.resx">
       <DependentUpon>frmReplatePlateImage.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="Forms\Records\frmThongTin.vi.resx">
-      <DependentUpon>frmThongTin.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Forms\Records\frmTTXuLyKhuonMat.en-US.resx">
       <DependentUpon>frmTTXuLyKhuonMat.cs</DependentUpon>
@@ -1241,10 +1208,6 @@
     <EmbeddedResource Include="Controls\AutoCompleteTextbox.resx">
       <DependentUpon>AutoCompleteTextbox.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="Forms\Vehicles\frmChiTietXeCB.resx">
-      <DependentUpon>frmChiTietXeCB.cs</DependentUpon>
-      <SubType>Designer</SubType>
-    </EmbeddedResource>
     <EmbeddedResource Include="Forms\Setup\frmCauHinhCamChe.en-US.resx">
       <DependentUpon>frmCauHinhCamChe.cs</DependentUpon>
     </EmbeddedResource>
@@ -1387,12 +1350,6 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Forms\Records\frmReplatePlateImage.resx">
       <DependentUpon>frmReplatePlateImage.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="Forms\Records\frmThongTin.en-US.resx">
-      <DependentUpon>frmThongTin.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="Forms\Records\frmThongTin.resx">
-      <DependentUpon>frmThongTin.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Forms\Setup\frmImageSetting.en-US.resx">
       <DependentUpon>frmImageSetting.cs</DependentUpon>
@@ -1640,4 +1597,11 @@
   <Target Name="AfterBuild">
   </Target>
   -->
+  <!-- Bản build: msbuild /p:Edition=Plate | FireSmoke (không truyền = bản gộp). Đặt cuối file để nối sau DefineConstants của cấu hình. -->
+  <PropertyGroup Condition="'$(Edition)' == 'Plate'">
+    <DefineConstants>$(DefineConstants);EDITION_PLATE</DefineConstants>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Edition)' == 'FireSmoke'">
+    <DefineConstants>$(DefineConstants);EDITION_FIRESMOKE</DefineConstants>
+  </PropertyGroup>
 </Project>

@@ -63,8 +63,7 @@ namespace STM_AnNinh.Core
         {
             get
             {
-                return Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.CommonApplicationData),
-                                    "STM", "STM_AnNinh_KM", "features.json");
+                return Path.Combine(Edition.ConfigDir, "features.json");
             }
         }
 

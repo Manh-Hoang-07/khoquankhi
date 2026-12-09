@@ -128,9 +128,9 @@ namespace STM_AnNinh.Forms.Setup
             //
             // btnKetNoiLai
             //
-            this.btnKetNoiLai.Location = new System.Drawing.Point(132, 12);
+            this.btnKetNoiLai.Location = new System.Drawing.Point(132, 15);
             this.btnKetNoiLai.Name = "btnKetNoiLai";
-            this.btnKetNoiLai.Size = new System.Drawing.Size(140, 30);
+            this.btnKetNoiLai.Size = new System.Drawing.Size(140, 25);
             this.btnKetNoiLai.TabIndex = 0;
             this.btnKetNoiLai.Text = "Kết nối lại ngay";
             this.btnKetNoiLai.UseVisualStyleBackColor = true;
@@ -138,9 +138,9 @@ namespace STM_AnNinh.Forms.Setup
             //
             // btnCauHinh
             //
-            this.btnCauHinh.Location = new System.Drawing.Point(278, 12);
+            this.btnCauHinh.Location = new System.Drawing.Point(278, 15);
             this.btnCauHinh.Name = "btnCauHinh";
-            this.btnCauHinh.Size = new System.Drawing.Size(140, 30);
+            this.btnCauHinh.Size = new System.Drawing.Size(140, 25);
             this.btnCauHinh.TabIndex = 1;
             this.btnCauHinh.Text = "Cấu hình CSDL...";
             this.btnCauHinh.UseVisualStyleBackColor = true;
@@ -148,9 +148,9 @@ namespace STM_AnNinh.Forms.Setup
             //
             // btnThoat
             //
-            this.btnThoat.Location = new System.Drawing.Point(424, 12);
+            this.btnThoat.Location = new System.Drawing.Point(424, 15);
             this.btnThoat.Name = "btnThoat";
-            this.btnThoat.Size = new System.Drawing.Size(124, 30);
+            this.btnThoat.Size = new System.Drawing.Size(124, 25);
             this.btnThoat.TabIndex = 2;
             this.btnThoat.Text = "Thoát";
             this.btnThoat.UseVisualStyleBackColor = true;

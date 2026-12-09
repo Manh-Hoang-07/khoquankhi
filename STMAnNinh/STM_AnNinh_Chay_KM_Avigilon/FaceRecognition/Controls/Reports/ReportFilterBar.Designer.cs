@@ -103,7 +103,8 @@ namespace STM_AnNinh.Controls.Reports
             this.cbxSource.FormattingEnabled = true;
             this.cbxSource.Margin = new System.Windows.Forms.Padding(2, 2, 2, 0);
             this.cbxSource.Name = "cbxSource";
-            this.cbxSource.Size = new System.Drawing.Size(190, 23);
+            this.cbxSource.Font = new System.Drawing.Font("Segoe UI", 9.5F);
+            this.cbxSource.Size = new System.Drawing.Size(190, 25);
             this.cbxSource.TabIndex = 1;
             this.cbxSource.SelectedIndexChanged += new System.EventHandler(this.cbxSource_SelectedIndexChanged);
             // 
@@ -124,7 +125,8 @@ namespace STM_AnNinh.Controls.Reports
             this.cbxCamera.FormattingEnabled = true;
             this.cbxCamera.Margin = new System.Windows.Forms.Padding(2, 2, 2, 0);
             this.cbxCamera.Name = "cbxCamera";
-            this.cbxCamera.Size = new System.Drawing.Size(200, 23);
+            this.cbxCamera.Font = new System.Drawing.Font("Segoe UI", 9.5F);
+            this.cbxCamera.Size = new System.Drawing.Size(200, 25);
             this.cbxCamera.TabIndex = 3;
             // 
             // lblSort
@@ -145,8 +147,9 @@ namespace STM_AnNinh.Controls.Reports
             this.cbxSort.Items.AddRange(new object[] { "Mới nhất trước", "Cũ nhất trước" });
             this.cbxSort.Margin = new System.Windows.Forms.Padding(2, 2, 2, 0);
             this.cbxSort.Name = "cbxSort";
+            this.cbxSort.Font = new System.Drawing.Font("Segoe UI", 9.5F);
             this.cbxSort.SelectedIndex = 0;
-            this.cbxSort.Size = new System.Drawing.Size(130, 23);
+            this.cbxSort.Size = new System.Drawing.Size(130, 25);
             this.cbxSort.TabIndex = 5;
             // 
             // platePanel
@@ -177,9 +180,10 @@ namespace STM_AnNinh.Controls.Reports
             // txtPlate
             // 
             this.txtPlate.CharacterCasing = System.Windows.Forms.CharacterCasing.Upper;
-            this.txtPlate.Margin = new System.Windows.Forms.Padding(2, 3, 2, 0);
+            this.txtPlate.Margin = new System.Windows.Forms.Padding(2, 2, 2, 0);
             this.txtPlate.Name = "txtPlate";
-            this.txtPlate.Size = new System.Drawing.Size(120, 23);
+            this.txtPlate.AutoSize = false;
+            this.txtPlate.Size = new System.Drawing.Size(120, 25);
             this.txtPlate.TabIndex = 1;
             this.txtPlate.KeyDown += new System.Windows.Forms.KeyEventHandler(this.txtPlate_KeyDown);
             // 
@@ -200,7 +204,8 @@ namespace STM_AnNinh.Controls.Reports
             this.cbxVehicleType.FormattingEnabled = true;
             this.cbxVehicleType.Margin = new System.Windows.Forms.Padding(2, 2, 2, 0);
             this.cbxVehicleType.Name = "cbxVehicleType";
-            this.cbxVehicleType.Size = new System.Drawing.Size(130, 23);
+            this.cbxVehicleType.Font = new System.Drawing.Font("Segoe UI", 9.5F);
+            this.cbxVehicleType.Size = new System.Drawing.Size(130, 25);
             this.cbxVehicleType.TabIndex = 3;
             // 
             // lblPlateColor
@@ -220,7 +225,8 @@ namespace STM_AnNinh.Controls.Reports
             this.cbxPlateColor.FormattingEnabled = true;
             this.cbxPlateColor.Margin = new System.Windows.Forms.Padding(2, 2, 2, 0);
             this.cbxPlateColor.Name = "cbxPlateColor";
-            this.cbxPlateColor.Size = new System.Drawing.Size(90, 23);
+            this.cbxPlateColor.Font = new System.Drawing.Font("Segoe UI", 9.5F);
+            this.cbxPlateColor.Size = new System.Drawing.Size(90, 25);
             this.cbxPlateColor.TabIndex = 5;
             // 
             // flowButtons
@@ -244,9 +250,9 @@ namespace STM_AnNinh.Controls.Reports
             this.btnSearch.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnSearch.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
             this.btnSearch.ForeColor = System.Drawing.Color.White;
-            this.btnSearch.Margin = new System.Windows.Forms.Padding(3, 0, 3, 0);
+            this.btnSearch.Margin = new System.Windows.Forms.Padding(3, 2, 3, 0);
             this.btnSearch.Name = "btnSearch";
-            this.btnSearch.Size = new System.Drawing.Size(100, 28);
+            this.btnSearch.Size = new System.Drawing.Size(100, 25);
             this.btnSearch.TabIndex = 0;
             this.btnSearch.Text = "Tìm kiếm";
             this.btnSearch.UseVisualStyleBackColor = false;
@@ -254,9 +260,9 @@ namespace STM_AnNinh.Controls.Reports
             // 
             // btnExcel
             // 
-            this.btnExcel.Margin = new System.Windows.Forms.Padding(3, 0, 3, 0);
+            this.btnExcel.Margin = new System.Windows.Forms.Padding(3, 2, 3, 0);
             this.btnExcel.Name = "btnExcel";
-            this.btnExcel.Size = new System.Drawing.Size(90, 28);
+            this.btnExcel.Size = new System.Drawing.Size(90, 25);
             this.btnExcel.TabIndex = 1;
             this.btnExcel.Text = "Xuất Excel";
             this.btnExcel.UseVisualStyleBackColor = true;
@@ -264,9 +270,9 @@ namespace STM_AnNinh.Controls.Reports
             // 
             // btnPdf
             // 
-            this.btnPdf.Margin = new System.Windows.Forms.Padding(3, 0, 3, 0);
+            this.btnPdf.Margin = new System.Windows.Forms.Padding(3, 2, 3, 0);
             this.btnPdf.Name = "btnPdf";
-            this.btnPdf.Size = new System.Drawing.Size(90, 28);
+            this.btnPdf.Size = new System.Drawing.Size(90, 25);
             this.btnPdf.TabIndex = 2;
             this.btnPdf.Text = "Xuất PDF";
             this.btnPdf.UseVisualStyleBackColor = true;
@@ -274,9 +280,9 @@ namespace STM_AnNinh.Controls.Reports
             // 
             // btnCsv
             // 
-            this.btnCsv.Margin = new System.Windows.Forms.Padding(3, 0, 3, 0);
+            this.btnCsv.Margin = new System.Windows.Forms.Padding(3, 2, 3, 0);
             this.btnCsv.Name = "btnCsv";
-            this.btnCsv.Size = new System.Drawing.Size(90, 28);
+            this.btnCsv.Size = new System.Drawing.Size(90, 25);
             this.btnCsv.TabIndex = 3;
             this.btnCsv.Text = "Xuất CSV";
             this.btnCsv.UseVisualStyleBackColor = true;
@@ -289,7 +295,7 @@ namespace STM_AnNinh.Controls.Reports
             this.AutoSizeMode = System.Windows.Forms.AutoSizeMode.GrowAndShrink;
             this.Controls.Add(this.flowRoot);
             this.Dock = System.Windows.Forms.DockStyle.Top;
-            this.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.Font = new System.Drawing.Font("Segoe UI", 9.5F);
             this.Name = "ReportFilterBar";
             this.Padding = new System.Windows.Forms.Padding(8, 6, 8, 4);
             this.Size = new System.Drawing.Size(916, 210);

@@ -340,7 +340,7 @@
     <value>4, 0, 4, 0</value>
   </data>
   <data name="btnDSNhanVien.Text" xml:space="preserve">
-    <value>DS đối tượng</value>
+    <value>Danh sách đối tượng</value>
   </data>
   <data name="&gt;&gt;lblScoreSS.Type" xml:space="preserve">
     <value>System.Windows.Forms.Label, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>

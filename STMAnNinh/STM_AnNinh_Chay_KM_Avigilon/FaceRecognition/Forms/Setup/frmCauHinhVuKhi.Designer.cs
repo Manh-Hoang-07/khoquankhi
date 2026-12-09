@@ -48,6 +48,8 @@
             resources.ApplyResources(this.btnCancel, "btnCancel");
             this.btnCancel.DialogResult = System.Windows.Forms.DialogResult.Cancel;
             this.btnCancel.Name = "btnCancel";
+            this.btnCancel.Size = new System.Drawing.Size(75, 25);
+            this.btnCancel.Location = new System.Drawing.Point(494, 320);
             this.btnCancel.UseVisualStyleBackColor = true;
             // 
             // btnOK
@@ -55,6 +57,8 @@
             resources.ApplyResources(this.btnOK, "btnOK");
             this.btnOK.DialogResult = System.Windows.Forms.DialogResult.OK;
             this.btnOK.Name = "btnOK";
+            this.btnOK.Size = new System.Drawing.Size(75, 25);
+            this.btnOK.Location = new System.Drawing.Point(407, 320);
             this.btnOK.UseVisualStyleBackColor = true;
             this.btnOK.Click += new System.EventHandler(this.btnOK_Click);
             // 
@@ -67,6 +71,7 @@
             0,
             0});
             this.numTGKhoaGiua2LanCBVuKhi.Name = "numTGKhoaGiua2LanCBVuKhi";
+            this.numTGKhoaGiua2LanCBVuKhi.Font = new System.Drawing.Font("Segoe UI", 9.75F);
             this.numTGKhoaGiua2LanCBVuKhi.Value = new decimal(new int[] {
             300,
             0,
@@ -87,6 +92,7 @@
             resources.GetString("cbxThuatToanVuKhi.Items"),
             resources.GetString("cbxThuatToanVuKhi.Items1")});
             this.cbxThuatToanVuKhi.Name = "cbxThuatToanVuKhi";
+            this.cbxThuatToanVuKhi.Font = new System.Drawing.Font("Segoe UI", 9.5F);
             // 
             // numTimerVuKhi
             // 
@@ -97,6 +103,7 @@
             0,
             0});
             this.numTimerVuKhi.Name = "numTimerVuKhi";
+            this.numTimerVuKhi.Font = new System.Drawing.Font("Segoe UI", 9.75F);
             this.numTimerVuKhi.Value = new decimal(new int[] {
             300,
             0,

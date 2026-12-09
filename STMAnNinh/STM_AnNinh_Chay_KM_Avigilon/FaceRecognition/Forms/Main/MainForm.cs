@@ -95,7 +95,7 @@ namespace STM_AnNinh.Forms.Main
                 this.msReport.Visible = false;
             }
 
-            this.labelWelcome.Text = StaticPool.SystemName;
+            this.labelWelcome.Text = "CMS-AIS";   // tiêu đề ở menu trái: cả 2 bản đều là CMS-AIS (tên đầy đủ theo bản chỉ hiện ở About)
             this.Text = StaticPool.SystemName;
         }
         #endregion
@@ -671,10 +671,12 @@ namespace STM_AnNinh.Forms.Main
                 TableLayoutRowStyleCollection styles2 = tableLayoutPanelTong.RowStyles;
                 //hàng cảnh báo                
                 RowStyle style21 = styles2[0];
-                style21.Height = (float)AppState.configs.caoPanelDoiTuong;
+                // hàng "Danh sách đăng ký" chỉ chứa khuôn mặt / biển số đăng ký trùng khớp: không có tính năng nào thì ẩn hàng (vd. bản khói cháy)
+                double caoDoiTuong = (StaticPool.isCoKhuonMat || StaticPool.isCoBienSo) ? AppState.configs.caoPanelDoiTuong : 0;
+                style21.Height = (float)caoDoiTuong;
                 //hàng còn lại
                 RowStyle style22 = styles2[1];
-                style22.Height = 100 - (float)AppState.configs.caoPanelDoiTuong;
+                style22.Height = 100 - (float)caoDoiTuong;
 
                 //layout hiển thị ảnh liên tục
                 TableLayoutColumnStyleCollection styles3 = tableLayoutPanelDanhSach.ColumnStyles;
@@ -690,7 +692,10 @@ namespace STM_AnNinh.Forms.Main
                 ColumnStyle style31 = styles3[1];
                 style31.Width = anCotKhuonMat ? 0 : (float)AppState.configs.rongPanelKhuonMat;
 
-                if (AppState.configs.rongPanelBienSo == 0)
+                // tắt nhận dạng biển số (vd. bản khói cháy) -> ẩn cột "Biển số", phần trống chia cho các cột còn lại
+                bool anCotBienSo = !StaticPool.isCoBienSo || AppState.configs.rongPanelBienSo == 0;
+                double rongBienSo = anCotBienSo ? 0 : AppState.configs.rongPanelBienSo;
+                if (anCotBienSo)
                 {
                     //lable bienso
                     ColumnStyle style32 = styles3[2];
@@ -698,9 +703,9 @@ namespace STM_AnNinh.Forms.Main
                 }
                 //panel bien so
                 ColumnStyle style33 = styles3[3];
-                style33.Width = (float)AppState.configs.rongPanelBienSo;
+                style33.Width = (float)rongBienSo;
 
-                if (AppState.configs.rongPanelBienSo + AppState.configs.rongPanelKhuonMat == 100)
+                if (rongBienSo + AppState.configs.rongPanelKhuonMat == 100)
                 {
                     //lable damdong
                     ColumnStyle style34 = styles3[4];
@@ -708,7 +713,20 @@ namespace STM_AnNinh.Forms.Main
                 }
                 //panel damdong
                 ColumnStyle style35 = styles3[5];
-                style35.Width = 100 - (float)AppState.configs.rongPanelBienSo - (float)AppState.configs.rongPanelKhuonMat;
+                style35.Width = 100 - (float)rongBienSo - (float)AppState.configs.rongPanelKhuonMat;
+
+                // tắt hết chức năng an ninh -> ẩn cột "An ninh", chia lại độ rộng cho khuôn mặt / biển số
+                if (!StaticPool.isCoAnNinh)
+                {
+                    float kmW = anCotKhuonMat ? 0f : (float)AppState.configs.rongPanelKhuonMat, bsW = (float)rongBienSo, tong = kmW + bsW;
+                    if (tong > 0)
+                    {
+                        styles3[1].Width = kmW * 100f / tong;
+                        styles3[3].Width = bsW * 100f / tong;
+                    }
+                    styles3[4].Width = 0;
+                    styles3[5].Width = 0;
+                }
 
                 // lưới video (số hàng x cột) dựng trong StartCamera / ApDungLuoiCameraNeuDoi (MainForm.LuoiCamera.cs)
             }

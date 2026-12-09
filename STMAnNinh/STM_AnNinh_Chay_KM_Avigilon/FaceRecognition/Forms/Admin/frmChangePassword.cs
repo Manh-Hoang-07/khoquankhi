@@ -18,10 +18,11 @@ namespace STM_AnNinh.Forms.Admin
             if (StaticPool.language == "en-US")
             {
                 Text = "Change password";
+                lblSectionPassword.Text = "Change sign-in password";
                 label1.Text = "Old password";
                 label2.Text = "New password";
                 label3.Text = "Confirm new password";
-                btnOK.Text = "OK";
+                btnOK.Text = "Save";
                 btnCancel.Text = "Cancel";
             }
         }

@@ -26,7 +26,7 @@ namespace STM_AnNinh.Forms.Records
             if (En)
             {
                 Text = "Monitoring locations";
-                txtSearch.PlaceholderText = "Search by code or name...";
+                STM_AnNinh.Controls.AppTheme.SetPlaceholder(txtSearch, "Search by code or name...");
                 btnAdd.Text = "Add location";
                 btnClose.Text = "Close";
                 MaSoDiemGS.HeaderText = "Location code";

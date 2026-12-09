@@ -1075,7 +1075,7 @@ AN NINH</value>
     <value>17</value>
   </data>
   <data name="icbDL_DSBienSoCB.Text" xml:space="preserve">
-    <value>   DS b/số cảnh báo</value>
+    <value>   Biển số cảnh báo</value>
   </data>
   <data name="icbDL_DSBienSoCB.TextAlign" type="System.Drawing.ContentAlignment, System.Drawing">
     <value>MiddleLeft</value>
@@ -1123,7 +1123,7 @@ AN NINH</value>
     <value>16</value>
   </data>
   <data name="icbDL_DSKhuonMatCB.Text" xml:space="preserve">
-    <value>   DS k/mặt cảnh báo</value>
+    <value>   Khuôn mặt cảnh báo</value>
   </data>
   <data name="icbDL_DSKhuonMatCB.TextAlign" type="System.Drawing.ContentAlignment, System.Drawing">
     <value>MiddleLeft</value>
@@ -1171,7 +1171,7 @@ AN NINH</value>
     <value>15</value>
   </data>
   <data name="icbDL_DSDiemGS.Text" xml:space="preserve">
-    <value>   DS điểm giám sát</value>
+    <value>   Điểm giám sát</value>
   </data>
   <data name="icbDL_DSDiemGS.TextAlign" type="System.Drawing.ContentAlignment, System.Drawing">
     <value>MiddleLeft</value>
@@ -1330,7 +1330,7 @@ AN NINH</value>
     <value>0, 120</value>
   </data>
   <data name="icbBCLog.Padding" type="System.Windows.Forms.Padding, System.Windows.Forms">
-    <value>15, 0, 0, 0</value>
+    <value>10, 0, 0, 0</value>
   </data>
   <data name="icbBCLog.Size" type="System.Drawing.Size, System.Drawing">
     <value>213, 40</value>
@@ -1339,7 +1339,7 @@ AN NINH</value>
     <value>10</value>
   </data>
   <data name="icbBCLog.Text" xml:space="preserve">
-    <value>   BC Log</value>
+    <value>   Báo cáo log</value>
   </data>
   <data name="icbBCLog.TextAlign" type="System.Drawing.ContentAlignment, System.Drawing">
     <value>MiddleLeft</value>
@@ -1594,7 +1594,7 @@ AN NINH</value>
     <value>0, 360</value>
   </data>
   <data name="icbANAnh.Padding" type="System.Windows.Forms.Padding, System.Windows.Forms">
-    <value>15, 0, 0, 0</value>
+    <value>10, 0, 0, 0</value>
   </data>
   <data name="icbANAnh.Size" type="System.Drawing.Size, System.Drawing">
     <value>213, 40</value>
@@ -1603,7 +1603,7 @@ AN NINH</value>
     <value>9</value>
   </data>
   <data name="icbANAnh.Text" xml:space="preserve">
-    <value>   BC ảnh an ninh</value>
+    <value>   Báo cáo ảnh an ninh</value>
   </data>
   <data name="icbANAnh.TextAlign" type="System.Drawing.ContentAlignment, System.Drawing">
     <value>MiddleLeft</value>
@@ -1642,7 +1642,7 @@ AN NINH</value>
     <value>0, 320</value>
   </data>
   <data name="icbANSuKien.Padding" type="System.Windows.Forms.Padding, System.Windows.Forms">
-    <value>15, 0, 0, 0</value>
+    <value>10, 0, 0, 0</value>
   </data>
   <data name="icbANSuKien.Size" type="System.Drawing.Size, System.Drawing">
     <value>213, 40</value>
@@ -1651,7 +1651,7 @@ AN NINH</value>
     <value>8</value>
   </data>
   <data name="icbANSuKien.Text" xml:space="preserve">
-    <value>   BC sự kiện an ninh</value>
+    <value>   Báo cáo sự kiện an ninh</value>
   </data>
   <data name="icbANSuKien.TextAlign" type="System.Drawing.ContentAlignment, System.Drawing">
     <value>MiddleLeft</value>
@@ -1690,7 +1690,7 @@ AN NINH</value>
     <value>0, 280</value>
   </data>
   <data name="icbBSAnh.Padding" type="System.Windows.Forms.Padding, System.Windows.Forms">
-    <value>15, 0, 0, 0</value>
+    <value>10, 0, 0, 0</value>
   </data>
   <data name="icbBSAnh.Size" type="System.Drawing.Size, System.Drawing">
     <value>213, 40</value>
@@ -1699,7 +1699,7 @@ AN NINH</value>
     <value>7</value>
   </data>
   <data name="icbBSAnh.Text" xml:space="preserve">
-    <value>   BC ảnh biển số</value>
+    <value>   Báo cáo ảnh biển số</value>
   </data>
   <data name="icbBSAnh.TextAlign" type="System.Drawing.ContentAlignment, System.Drawing">
     <value>MiddleLeft</value>
@@ -1741,7 +1741,7 @@ AN NINH</value>
     <value>0, 240</value>
   </data>
   <data name="icbBSSuKien.Padding" type="System.Windows.Forms.Padding, System.Windows.Forms">
-    <value>15, 0, 0, 0</value>
+    <value>10, 0, 0, 0</value>
   </data>
   <data name="icbBSSuKien.Size" type="System.Drawing.Size, System.Drawing">
     <value>213, 40</value>
@@ -1750,7 +1750,7 @@ AN NINH</value>
     <value>6</value>
   </data>
   <data name="icbBSSuKien.Text" xml:space="preserve">
-    <value>   BC sự kiện biển số</value>
+    <value>   Báo cáo sự kiện biển số</value>
   </data>
   <data name="icbBSSuKien.TextAlign" type="System.Drawing.ContentAlignment, System.Drawing">
     <value>MiddleLeft</value>
@@ -1792,7 +1792,7 @@ AN NINH</value>
     <value>0, 200</value>
   </data>
   <data name="icbKMAnh.Padding" type="System.Windows.Forms.Padding, System.Windows.Forms">
-    <value>15, 0, 0, 0</value>
+    <value>10, 0, 0, 0</value>
   </data>
   <data name="icbKMAnh.Size" type="System.Drawing.Size, System.Drawing">
     <value>213, 40</value>
@@ -1801,7 +1801,7 @@ AN NINH</value>
     <value>5</value>
   </data>
   <data name="icbKMAnh.Text" xml:space="preserve">
-    <value>   BC ảnh khuôn mặt</value>
+    <value>   Báo cáo ảnh khuôn mặt</value>
   </data>
   <data name="icbKMAnh.TextAlign" type="System.Drawing.ContentAlignment, System.Drawing">
     <value>MiddleLeft</value>
@@ -1840,7 +1840,7 @@ AN NINH</value>
     <value>0, 160</value>
   </data>
   <data name="icbKMDoiChieu.Padding" type="System.Windows.Forms.Padding, System.Windows.Forms">
-    <value>15, 0, 0, 0</value>
+    <value>10, 0, 0, 0</value>
   </data>
   <data name="icbKMDoiChieu.Size" type="System.Drawing.Size, System.Drawing">
     <value>213, 40</value>
@@ -1849,7 +1849,7 @@ AN NINH</value>
     <value>4</value>
   </data>
   <data name="icbKMDoiChieu.Text" xml:space="preserve">
-    <value>   BC đối chiếu k/mặt</value>
+    <value>   Báo cáo đối chiếu khuôn mặt</value>
   </data>
   <data name="icbKMDoiChieu.TextAlign" type="System.Drawing.ContentAlignment, System.Drawing">
     <value>MiddleLeft</value>
@@ -1888,7 +1888,7 @@ AN NINH</value>
     <value>0, 120</value>
   </data>
   <data name="icbKMSuKien.Padding" type="System.Windows.Forms.Padding, System.Windows.Forms">
-    <value>15, 0, 0, 0</value>
+    <value>10, 0, 0, 0</value>
   </data>
   <data name="icbKMSuKien.Size" type="System.Drawing.Size, System.Drawing">
     <value>213, 40</value>
@@ -1897,7 +1897,7 @@ AN NINH</value>
     <value>3</value>
   </data>
   <data name="icbKMSuKien.Text" xml:space="preserve">
-    <value>   BC sự kiện k/mặt</value>
+    <value>   Báo cáo sự kiện khuôn mặt</value>
   </data>
   <data name="icbKMSuKien.TextAlign" type="System.Drawing.ContentAlignment, System.Drawing">
     <value>MiddleLeft</value>
@@ -1936,7 +1936,7 @@ AN NINH</value>
     <value>0, 80</value>
   </data>
   <data name="icbBaoCaoTrangThaiTB.Padding" type="System.Windows.Forms.Padding, System.Windows.Forms">
-    <value>15, 0, 0, 0</value>
+    <value>10, 0, 0, 0</value>
   </data>
   <data name="icbBaoCaoTrangThaiTB.Size" type="System.Drawing.Size, System.Drawing">
     <value>213, 40</value>
@@ -2038,7 +2038,7 @@ AN NINH</value>
     <value>0, 0</value>
   </data>
   <data name="icbBCCapNhat.Padding" type="System.Windows.Forms.Padding, System.Windows.Forms">
-    <value>15, 0, 0, 0</value>
+    <value>10, 0, 0, 0</value>
   </data>
   <data name="icbBCCapNhat.Size" type="System.Drawing.Size, System.Drawing">
     <value>213, 40</value>
@@ -2047,7 +2047,7 @@ AN NINH</value>
     <value>2</value>
   </data>
   <data name="icbBCCapNhat.Text" xml:space="preserve">
-    <value>   BC Cập nhật</value>
+    <value>   Báo cáo cập nhật</value>
   </data>
   <data name="icbBCCapNhat.TextAlign" type="System.Drawing.ContentAlignment, System.Drawing">
     <value>MiddleLeft</value>

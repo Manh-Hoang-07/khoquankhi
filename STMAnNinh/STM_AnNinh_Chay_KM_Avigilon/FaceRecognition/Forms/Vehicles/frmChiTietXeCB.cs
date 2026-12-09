@@ -233,14 +233,20 @@ namespace STM_AnNinh.Forms.Vehicles
             {
                 Text = "Vehicle / plate information";
                 label1.Text = "Plate number"; label2.Text = "Owner";
+                lblSectionPlate.Text = "License plate"; lblSectionVehicle.Text = "Vehicle details";
                 label8.Text = "Plate format samples";
-                label7.Text = "Car: 29X-1234 / 29X-12345 / 29LD-1234 / 29LD-12345 / 29-NN-123-44 / TC-12-34";
+                label7.Text = "Car: 29X-1234 / 29X-12345 / 29LD-12345 / 29-NN-123-44 / TC-12-34";
                 label4.Text = "Motorbike: 29-X1-1234 / 29-X1-12345";
                 label6.Text = "Moped: 29-XA-1234 / 29-XA-12345";
                 label12.Text = "Vehicle type"; label5.Text = "Color"; label13.Text = "Brand"; label14.Text = "Model";
                 label15.Text = "Vehicle group"; label16.Text = "Other details";
-                btnFromImage.Text = "From image..."; btnOK.Text = "OK"; btnCancel.Text = "Cancel";
-                txtPlateNumber.PlaceholderText = "e.g. 30A-12345"; txtOwnerName.PlaceholderText = "Owner name";
+                btnFromImage.Text = "From image..."; btnOK.Text = "Save"; btnCancel.Text = "Cancel";
+                STM_AnNinh.Controls.AppTheme.SetPlaceholder(txtPlateNumber, "e.g. 30A-12345"); STM_AnNinh.Controls.AppTheme.SetPlaceholder(txtOwnerName, "Owner name");
+            }
+            else
+            {
+                btnOK.Text = "Lưu"; btnCancel.Text = "Hủy";
+                STM_AnNinh.Controls.AppTheme.SetPlaceholder(txtPlateNumber, "Ví dụ: 30A-12345"); STM_AnNinh.Controls.AppTheme.SetPlaceholder(txtOwnerName, "Tên chủ xe");
             }
         }
 

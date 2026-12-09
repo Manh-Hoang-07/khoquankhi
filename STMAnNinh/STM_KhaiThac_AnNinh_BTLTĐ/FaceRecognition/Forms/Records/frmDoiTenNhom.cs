@@ -16,7 +16,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Records
         {
             set
             {
-                lblTieuDe.Text = value;
+                this.Text = value;
             }
         }
         public string TenNhomCu
@@ -42,9 +42,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Records
         {
             InitializeComponent();
 
-            lblTieuDe.BackColor = StaticPool.SilverSeaColors.Color_PanelTop;
 
-            this.BackColor = StaticPool.SilverSeaColors.Color_PanelTop;
         }
 
         #region FOr customize form
@@ -86,7 +84,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Records
         {
             if (isTopPanelDragged)
             {
-                Point newPoint = lblTieuDe.PointToScreen(new Point(e.X, e.Y));
+                Point newPoint = this.PointToScreen(new Point(e.X, e.Y));
                 newPoint.Offset(offset);
                 this.Location = newPoint;
 

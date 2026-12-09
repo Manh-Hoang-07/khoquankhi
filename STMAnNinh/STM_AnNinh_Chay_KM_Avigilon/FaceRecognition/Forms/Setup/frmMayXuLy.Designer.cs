@@ -59,9 +59,9 @@ namespace STM_AnNinh.Forms.Setup
             this.colMayNhipTim = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.colMayGhiChu = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.pnlChiTiet = new System.Windows.Forms.Panel();
-            this.btnXoa = new STM_AnNinh.Controls.AppButton();
-            this.btnLuu = new STM_AnNinh.Controls.AppButton();
-            this.btnThem = new STM_AnNinh.Controls.AppButton();
+            this.btnXoa = new System.Windows.Forms.Button();
+            this.btnLuu = new System.Windows.Forms.Button();
+            this.btnThem = new System.Windows.Forms.Button();
             this.chkHoatDong = new System.Windows.Forms.CheckBox();
             this.txtGhiChu = new System.Windows.Forms.TextBox();
             this.lblGhiChu = new System.Windows.Forms.Label();
@@ -82,14 +82,14 @@ namespace STM_AnNinh.Forms.Setup
             this.colCamNguon = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.pnlChuyen = new System.Windows.Forms.Panel();
             this.lblChuyenGhiChu = new System.Windows.Forms.Label();
-            this.btnChuyen = new STM_AnNinh.Controls.AppButton();
+            this.btnChuyen = new System.Windows.Forms.Button();
             this.cboMayDich = new System.Windows.Forms.ComboBox();
             this.lblChuyen = new System.Windows.Forms.Label();
             this.pnlDuoi = new System.Windows.Forms.Panel();
             this.progressBar = new System.Windows.Forms.ProgressBar();
             this.lblTrangThai = new System.Windows.Forms.Label();
-            this.btnLamMoi = new STM_AnNinh.Controls.AppButton();
-            this.btnDong = new STM_AnNinh.Controls.AppButton();
+            this.btnLamMoi = new System.Windows.Forms.Button();
+            this.btnDong = new System.Windows.Forms.Button();
             this.toolTip = new System.Windows.Forms.ToolTip(this.components);
             ((System.ComponentModel.ISupportInitialize)(this.splitMain)).BeginInit();
             this.splitMain.Panel1.SuspendLayout();
@@ -103,6 +103,8 @@ namespace STM_AnNinh.Forms.Setup
             ((System.ComponentModel.ISupportInitialize)(this.dgvCamera)).BeginInit();
             this.pnlChuyen.SuspendLayout();
             this.pnlDuoi.SuspendLayout();
+            this.panelFooter = new System.Windows.Forms.Panel();
+            this.lineFooter = new System.Windows.Forms.Panel();
             this.SuspendLayout();
             //
             // splitMain
@@ -121,7 +123,7 @@ namespace STM_AnNinh.Forms.Setup
             //
             this.splitMain.Panel2.Controls.Add(this.grpCamera);
             this.splitMain.Panel2MinSize = 160;
-            this.splitMain.Size = new System.Drawing.Size(1000, 578);
+            this.splitMain.Size = new System.Drawing.Size(1000, 582);
             this.splitMain.SplitterDistance = 300;
             this.splitMain.SplitterWidth = 6;
             this.splitMain.TabIndex = 0;
@@ -291,35 +293,32 @@ namespace STM_AnNinh.Forms.Setup
             //
             // btnXoa
             //
-            this.btnXoa.Location = new System.Drawing.Point(218, 196);
-            this.btnXoa.ButtonStyle = STM_AnNinh.Controls.AppButtonStyle.Danger;
-            this.btnXoa.Icon = FontAwesome.Sharp.IconChar.TrashCan;
+            this.btnXoa.Location = new System.Drawing.Point(218, 199);
             this.btnXoa.Name = "btnXoa";
-            this.btnXoa.Size = new System.Drawing.Size(92, 30);
+            this.btnXoa.Size = new System.Drawing.Size(92, 25);
             this.btnXoa.TabIndex = 10;
             this.btnXoa.Text = "Xóa máy";
+            this.btnXoa.UseVisualStyleBackColor = true;
             this.btnXoa.Click += new System.EventHandler(this.btnXoa_Click);
             //
             // btnLuu
             //
-            this.btnLuu.Location = new System.Drawing.Point(120, 196);
-            this.btnLuu.ButtonStyle = STM_AnNinh.Controls.AppButtonStyle.Primary;
-            this.btnLuu.Icon = FontAwesome.Sharp.IconChar.FloppyDisk;
+            this.btnLuu.Location = new System.Drawing.Point(120, 199);
             this.btnLuu.Name = "btnLuu";
-            this.btnLuu.Size = new System.Drawing.Size(92, 30);
+            this.btnLuu.Size = new System.Drawing.Size(92, 25);
             this.btnLuu.TabIndex = 9;
             this.btnLuu.Text = "Lưu";
+            this.btnLuu.UseVisualStyleBackColor = true;
             this.btnLuu.Click += new System.EventHandler(this.btnLuu_Click);
             //
             // btnThem
             //
-            this.btnThem.Location = new System.Drawing.Point(16, 196);
-            this.btnThem.ButtonStyle = STM_AnNinh.Controls.AppButtonStyle.Secondary;
-            this.btnThem.Icon = FontAwesome.Sharp.IconChar.Plus;
+            this.btnThem.Location = new System.Drawing.Point(16, 199);
             this.btnThem.Name = "btnThem";
-            this.btnThem.Size = new System.Drawing.Size(98, 30);
+            this.btnThem.Size = new System.Drawing.Size(98, 25);
             this.btnThem.TabIndex = 8;
             this.btnThem.Text = "Thêm máy";
+            this.btnThem.UseVisualStyleBackColor = true;
             this.btnThem.Click += new System.EventHandler(this.btnThem_Click);
             //
             // chkHoatDong
@@ -370,6 +369,7 @@ namespace STM_AnNinh.Forms.Setup
             0,
             0});
             this.numMaxCam.Name = "numMaxCam";
+            this.numMaxCam.Font = new System.Drawing.Font("Segoe UI", 9.75F);
             this.numMaxCam.Size = new System.Drawing.Size(68, 23);
             this.numMaxCam.TabIndex = 3;
             this.numMaxCam.TextAlign = System.Windows.Forms.HorizontalAlignment.Center;
@@ -539,13 +539,12 @@ namespace STM_AnNinh.Forms.Setup
             //
             // btnChuyen
             //
-            this.btnChuyen.Location = new System.Drawing.Point(16, 62);
-            this.btnChuyen.ButtonStyle = STM_AnNinh.Controls.AppButtonStyle.Primary;
-            this.btnChuyen.Icon = FontAwesome.Sharp.IconChar.ArrowRightArrowLeft;
+            this.btnChuyen.Location = new System.Drawing.Point(16, 65);
             this.btnChuyen.Name = "btnChuyen";
-            this.btnChuyen.Size = new System.Drawing.Size(150, 30);
+            this.btnChuyen.Size = new System.Drawing.Size(150, 25);
             this.btnChuyen.TabIndex = 2;
             this.btnChuyen.Text = "Chuyển camera";
+            this.btnChuyen.UseVisualStyleBackColor = true;
             this.btnChuyen.Click += new System.EventHandler(this.btnChuyen_Click);
             //
             // cboMayDich
@@ -554,7 +553,8 @@ namespace STM_AnNinh.Forms.Setup
             this.cboMayDich.FormattingEnabled = true;
             this.cboMayDich.Location = new System.Drawing.Point(16, 30);
             this.cboMayDich.Name = "cboMayDich";
-            this.cboMayDich.Size = new System.Drawing.Size(294, 23);
+            this.cboMayDich.Font = new System.Drawing.Font("Segoe UI", 9.5F);
+            this.cboMayDich.Size = new System.Drawing.Size(294, 25);
             this.cboMayDich.TabIndex = 1;
             this.cboMayDich.SelectedIndexChanged += new System.EventHandler(this.cboMayDich_SelectedIndexChanged);
             //
@@ -569,20 +569,17 @@ namespace STM_AnNinh.Forms.Setup
             //
             // pnlDuoi
             //
-            this.pnlDuoi.Controls.Add(this.progressBar);
-            this.pnlDuoi.Controls.Add(this.lblTrangThai);
-            this.pnlDuoi.Controls.Add(this.btnLamMoi);
-            this.pnlDuoi.Controls.Add(this.btnDong);
             this.pnlDuoi.Dock = System.Windows.Forms.DockStyle.Bottom;
-            this.pnlDuoi.Location = new System.Drawing.Point(10, 588);
+            this.pnlDuoi.Location = new System.Drawing.Point(10, 536);
             this.pnlDuoi.Name = "pnlDuoi";
+            this.pnlDuoi.Visible = false;
             this.pnlDuoi.Size = new System.Drawing.Size(1000, 46);
             this.pnlDuoi.TabIndex = 1;
             //
             // progressBar
             //
-            this.progressBar.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Right)));
-            this.progressBar.Location = new System.Drawing.Point(666, 20);
+            this.progressBar.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left;
+            this.progressBar.Location = new System.Drawing.Point(676, 17);
             this.progressBar.MarqueeAnimationSpeed = 30;
             this.progressBar.Name = "progressBar";
             this.progressBar.Size = new System.Drawing.Size(110, 14);
@@ -592,10 +589,9 @@ namespace STM_AnNinh.Forms.Setup
             //
             // lblTrangThai
             //
-            this.lblTrangThai.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)
-            | System.Windows.Forms.AnchorStyles.Right)));
+            this.lblTrangThai.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left;
             this.lblTrangThai.AutoEllipsis = true;
-            this.lblTrangThai.Location = new System.Drawing.Point(0, 12);
+            this.lblTrangThai.Location = new System.Drawing.Point(10, 9);
             this.lblTrangThai.Name = "lblTrangThai";
             this.lblTrangThai.Size = new System.Drawing.Size(656, 30);
             this.lblTrangThai.TabIndex = 2;
@@ -603,27 +599,50 @@ namespace STM_AnNinh.Forms.Setup
             //
             // btnLamMoi
             //
-            this.btnLamMoi.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Right)));
-            this.btnLamMoi.Location = new System.Drawing.Point(786, 12);
-            this.btnLamMoi.ButtonStyle = STM_AnNinh.Controls.AppButtonStyle.Secondary;
-            this.btnLamMoi.Icon = FontAwesome.Sharp.IconChar.ArrowsRotate;
+            this.btnLamMoi.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right;
+            this.btnLamMoi.Location = new System.Drawing.Point(822, 11);
             this.btnLamMoi.Name = "btnLamMoi";
-            this.btnLamMoi.Size = new System.Drawing.Size(100, 30);
+            this.btnLamMoi.Font = new System.Drawing.Font("Segoe UI", 9.5F);
+            this.btnLamMoi.Size = new System.Drawing.Size(88, 27);
             this.btnLamMoi.TabIndex = 0;
             this.btnLamMoi.Text = "Làm mới";
+            this.btnLamMoi.UseVisualStyleBackColor = true;
             this.btnLamMoi.Click += new System.EventHandler(this.btnLamMoi_Click);
             //
             // btnDong
             //
-            this.btnDong.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Right)));
+            this.btnDong.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right;
             this.btnDong.DialogResult = System.Windows.Forms.DialogResult.Cancel;
-            this.btnDong.Location = new System.Drawing.Point(900, 12);
-            this.btnDong.ButtonStyle = STM_AnNinh.Controls.AppButtonStyle.Secondary;
-            this.btnDong.Icon = FontAwesome.Sharp.IconChar.Xmark;
+            this.btnDong.Location = new System.Drawing.Point(916, 11);
             this.btnDong.Name = "btnDong";
-            this.btnDong.Size = new System.Drawing.Size(100, 30);
+            this.btnDong.Font = new System.Drawing.Font("Segoe UI", 9.5F);
+            this.btnDong.Size = new System.Drawing.Size(88, 27);
             this.btnDong.TabIndex = 1;
             this.btnDong.Text = "Đóng";
+            this.btnDong.UseVisualStyleBackColor = true;
+            // 
+            // panelFooter
+            // 
+            this.panelFooter.Size = new System.Drawing.Size(1020, 48);
+            this.panelFooter.BackColor = System.Drawing.Color.FromArgb(240, 240, 240);
+            this.panelFooter.Controls.Add(this.lineFooter);
+            this.panelFooter.Controls.Add(this.btnLamMoi);
+            this.panelFooter.Controls.Add(this.btnDong);
+            this.panelFooter.Controls.Add(this.progressBar);
+            this.panelFooter.Controls.Add(this.lblTrangThai);
+            this.panelFooter.Dock = System.Windows.Forms.DockStyle.Bottom;
+            this.panelFooter.Location = new System.Drawing.Point(10, 592);
+            this.panelFooter.Name = "panelFooter";
+            this.panelFooter.TabIndex = 90;
+            // 
+            // lineFooter
+            // 
+            this.lineFooter.BackColor = System.Drawing.Color.FromArgb(213, 216, 222);
+            this.lineFooter.Dock = System.Windows.Forms.DockStyle.Top;
+            this.lineFooter.Location = new System.Drawing.Point(0, 0);
+            this.lineFooter.Name = "lineFooter";
+            this.lineFooter.Size = new System.Drawing.Size(1000, 1);
+            this.lineFooter.TabIndex = 0;
             //
             // frmMayXuLy
             //
@@ -631,14 +650,15 @@ namespace STM_AnNinh.Forms.Setup
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackColor = System.Drawing.Color.White;
             this.CancelButton = this.btnDong;
-            this.ClientSize = new System.Drawing.Size(1020, 644);
+            this.ClientSize = new System.Drawing.Size(1020, 640);
             this.Controls.Add(this.splitMain);
             this.Controls.Add(this.pnlDuoi);
+            this.Controls.Add(this.panelFooter);
             this.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.MinimizeBox = false;
             this.MinimumSize = new System.Drawing.Size(900, 560);
             this.Name = "frmMayXuLy";
-            this.Padding = new System.Windows.Forms.Padding(10);
+            this.Padding = new System.Windows.Forms.Padding(10, 10, 10, 0);
             this.ShowIcon = false;
             this.ShowInTaskbar = false;
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterParent;
@@ -678,9 +698,9 @@ namespace STM_AnNinh.Forms.Setup
         private System.Windows.Forms.DataGridViewTextBoxColumn colMayNhipTim;
         private System.Windows.Forms.DataGridViewTextBoxColumn colMayGhiChu;
         private System.Windows.Forms.Panel pnlChiTiet;
-        private STM_AnNinh.Controls.AppButton btnXoa;
-        private STM_AnNinh.Controls.AppButton btnLuu;
-        private STM_AnNinh.Controls.AppButton btnThem;
+        private System.Windows.Forms.Button btnXoa;
+        private System.Windows.Forms.Button btnLuu;
+        private System.Windows.Forms.Button btnThem;
         private System.Windows.Forms.CheckBox chkHoatDong;
         private System.Windows.Forms.TextBox txtGhiChu;
         private System.Windows.Forms.Label lblGhiChu;
@@ -701,14 +721,16 @@ namespace STM_AnNinh.Forms.Setup
         private System.Windows.Forms.DataGridViewTextBoxColumn colCamNguon;
         private System.Windows.Forms.Panel pnlChuyen;
         private System.Windows.Forms.Label lblChuyenGhiChu;
-        private STM_AnNinh.Controls.AppButton btnChuyen;
+        private System.Windows.Forms.Button btnChuyen;
         private System.Windows.Forms.ComboBox cboMayDich;
         private System.Windows.Forms.Label lblChuyen;
         private System.Windows.Forms.Panel pnlDuoi;
         private System.Windows.Forms.ProgressBar progressBar;
         private System.Windows.Forms.Label lblTrangThai;
-        private STM_AnNinh.Controls.AppButton btnLamMoi;
-        private STM_AnNinh.Controls.AppButton btnDong;
+        private System.Windows.Forms.Button btnLamMoi;
+        private System.Windows.Forms.Button btnDong;
         private System.Windows.Forms.ToolTip toolTip;
+        private System.Windows.Forms.Panel panelFooter;
+        private System.Windows.Forms.Panel lineFooter;
     }
 }

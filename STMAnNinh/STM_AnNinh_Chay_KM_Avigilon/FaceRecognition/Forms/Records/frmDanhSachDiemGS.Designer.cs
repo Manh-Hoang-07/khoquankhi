@@ -21,8 +21,8 @@ namespace STM_AnNinh.Forms.Records
             System.Windows.Forms.DataGridViewCellStyle altRowStyle = new System.Windows.Forms.DataGridViewCellStyle();
             System.Windows.Forms.DataGridViewCellStyle cellStyle = new System.Windows.Forms.DataGridViewCellStyle();
             this.panelToolbar = new System.Windows.Forms.Panel();
-            this.txtSearch = new STM_AnNinh.Controls.AppTextBox();
-            this.btnAdd = new STM_AnNinh.Controls.AppButton();
+            this.txtSearch = new System.Windows.Forms.TextBox();
+            this.btnAdd = new System.Windows.Forms.Button();
             this.panelBody = new System.Windows.Forms.Panel();
             this.dataGridView1 = new System.Windows.Forms.DataGridView();
             this.STT = new System.Windows.Forms.DataGridViewTextBoxColumn();
@@ -45,7 +45,7 @@ namespace STM_AnNinh.Forms.Records
             this.colDelete = new System.Windows.Forms.DataGridViewImageColumn();
             this.panelFooter = new System.Windows.Forms.Panel();
             this.lblCount = new System.Windows.Forms.Label();
-            this.btnClose = new STM_AnNinh.Controls.AppButton();
+            this.btnClose = new System.Windows.Forms.Button();
             this.panelToolbar.SuspendLayout();
             this.panelBody.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dataGridView1)).BeginInit();
@@ -64,23 +64,23 @@ namespace STM_AnNinh.Forms.Records
             // 
             // txtSearch
             // 
-            this.txtSearch.Icon = FontAwesome.Sharp.IconChar.MagnifyingGlass;
             this.txtSearch.Location = new System.Drawing.Point(16, 12);
             this.txtSearch.Name = "txtSearch";
-            this.txtSearch.PlaceholderText = "Tìm theo mã số, tên điểm giám sát...";
-            this.txtSearch.Size = new System.Drawing.Size(340, 34);
+            this.txtSearch.AutoSize = false;
+            this.txtSearch.Size = new System.Drawing.Size(340, 25);
+            STM_AnNinh.Controls.AppTheme.SetPlaceholder(this.txtSearch, "Tìm theo mã số, tên điểm giám sát...");
             this.txtSearch.TabIndex = 0;
             this.txtSearch.TextChanged += new System.EventHandler(this.txtSearch_TextChanged);
             // 
             // btnAdd
             // 
             this.btnAdd.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
-            this.btnAdd.Icon = FontAwesome.Sharp.IconChar.Plus;
             this.btnAdd.Location = new System.Drawing.Point(1004, 12);
             this.btnAdd.Name = "btnAdd";
-            this.btnAdd.Size = new System.Drawing.Size(160, 34);
+            this.btnAdd.Size = new System.Drawing.Size(160, 25);
             this.btnAdd.TabIndex = 1;
             this.btnAdd.Text = "Thêm điểm giám sát";
+            this.btnAdd.UseVisualStyleBackColor = true;
             this.btnAdd.Click += new System.EventHandler(this.btnAdd_Click);
             // 
             // panelBody
@@ -305,12 +305,12 @@ namespace STM_AnNinh.Forms.Records
             // 
             // panelFooter
             // 
+            this.panelFooter.Size = new System.Drawing.Size(1180, 56);
             this.panelFooter.Controls.Add(this.btnClose);
             this.panelFooter.Controls.Add(this.lblCount);
             this.panelFooter.Dock = System.Windows.Forms.DockStyle.Bottom;
             this.panelFooter.Location = new System.Drawing.Point(0, 544);
             this.panelFooter.Name = "panelFooter";
-            this.panelFooter.Size = new System.Drawing.Size(1180, 56);
             this.panelFooter.TabIndex = 2;
             // 
             // lblCount
@@ -325,13 +325,12 @@ namespace STM_AnNinh.Forms.Records
             // btnClose
             // 
             this.btnClose.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
-            this.btnClose.ButtonStyle = STM_AnNinh.Controls.AppButtonStyle.Secondary;
-            this.btnClose.Icon = FontAwesome.Sharp.IconChar.Xmark;
-            this.btnClose.Location = new System.Drawing.Point(1064, 10);
+            this.btnClose.Location = new System.Drawing.Point(1064, 14);
             this.btnClose.Name = "btnClose";
-            this.btnClose.Size = new System.Drawing.Size(100, 34);
+            this.btnClose.Size = new System.Drawing.Size(100, 27);
             this.btnClose.TabIndex = 0;
             this.btnClose.Text = "Đóng";
+            this.btnClose.UseVisualStyleBackColor = true;
             this.btnClose.Click += new System.EventHandler(this.btnClose_Click);
             // 
             // frmDanhSachDiemGS
@@ -365,8 +364,8 @@ namespace STM_AnNinh.Forms.Records
         #endregion
 
         private System.Windows.Forms.Panel panelToolbar;
-        private STM_AnNinh.Controls.AppTextBox txtSearch;
-        private STM_AnNinh.Controls.AppButton btnAdd;
+        private System.Windows.Forms.TextBox txtSearch;
+        private System.Windows.Forms.Button btnAdd;
         private System.Windows.Forms.Panel panelBody;
         private System.Windows.Forms.DataGridView dataGridView1;
         private System.Windows.Forms.DataGridViewTextBoxColumn STT;
@@ -389,6 +388,6 @@ namespace STM_AnNinh.Forms.Records
         private System.Windows.Forms.DataGridViewImageColumn colDelete;
         private System.Windows.Forms.Panel panelFooter;
         private System.Windows.Forms.Label lblCount;
-        private STM_AnNinh.Controls.AppButton btnClose;
+        private System.Windows.Forms.Button btnClose;
     }
 }

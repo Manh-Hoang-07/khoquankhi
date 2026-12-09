@@ -37,7 +37,6 @@
             this.picAnhKM5 = new System.Windows.Forms.PictureBox();
             this.picAnhKM6 = new System.Windows.Forms.PictureBox();
             this.panel1 = new System.Windows.Forms.Panel();
-            this.lblTieuDe = new System.Windows.Forms.Label();
             ((System.ComponentModel.ISupportInitialize)(this.picAnhKM1)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.picAnhKM2)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.picAnhKM3)).BeginInit();
@@ -113,26 +112,18 @@
             this.panel1.Controls.Add(this.picAnhKM3);
             this.panel1.Controls.Add(this.picAnhKM4);
             this.panel1.Name = "panel1";
+            this.panel1.Location = new System.Drawing.Point(0, 0);
+            this.panel1.Size = new System.Drawing.Size(432, 337);
             this.panel1.Paint += new System.Windows.Forms.PaintEventHandler(this.panel1_Paint);
-            // 
-            // lblTieuDe
-            // 
-            resources.ApplyResources(this.lblTieuDe, "lblTieuDe");
-            this.lblTieuDe.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(79)))), ((int)(((byte)(159)))));
-            this.lblTieuDe.ForeColor = System.Drawing.Color.White;
-            this.lblTieuDe.Name = "lblTieuDe";
-            this.lblTieuDe.MouseDown += new System.Windows.Forms.MouseEventHandler(this.TopPanel_MouseDown);
-            this.lblTieuDe.MouseMove += new System.Windows.Forms.MouseEventHandler(this.TopPanel_MouseMove);
-            this.lblTieuDe.MouseUp += new System.Windows.Forms.MouseEventHandler(this.TopPanel_MouseUp);
             // 
             // frmChonAnhKhuonMat
             // 
             resources.ApplyResources(this, "$this");
+            this.ClientSize = new System.Drawing.Size(432, 337);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(79)))), ((int)(((byte)(159)))));
-            this.Controls.Add(this.lblTieuDe);
+            this.BackColor = System.Drawing.SystemColors.Control;
             this.Controls.Add(this.panel1);
-            this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedSingle;
+            this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedDialog;
             this.MaximizeBox = false;
             this.MinimizeBox = false;
             this.Name = "frmChonAnhKhuonMat";
@@ -158,6 +149,5 @@
         private System.Windows.Forms.PictureBox picAnhKM5;
         private System.Windows.Forms.PictureBox picAnhKM6;
         private System.Windows.Forms.Panel panel1;
-        private System.Windows.Forms.Label lblTieuDe;
     }
 }

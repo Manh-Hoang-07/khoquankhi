@@ -48,6 +48,8 @@
             resources.ApplyResources(this.btnCancel, "btnCancel");
             this.btnCancel.DialogResult = System.Windows.Forms.DialogResult.Cancel;
             this.btnCancel.Name = "btnCancel";
+            this.btnCancel.Size = new System.Drawing.Size(75, 25);
+            this.btnCancel.Location = new System.Drawing.Point(494, 320);
             this.btnCancel.UseVisualStyleBackColor = true;
             // 
             // btnOK
@@ -55,6 +57,8 @@
             resources.ApplyResources(this.btnOK, "btnOK");
             this.btnOK.DialogResult = System.Windows.Forms.DialogResult.OK;
             this.btnOK.Name = "btnOK";
+            this.btnOK.Size = new System.Drawing.Size(75, 25);
+            this.btnOK.Location = new System.Drawing.Point(409, 320);
             this.btnOK.UseVisualStyleBackColor = true;
             this.btnOK.Click += new System.EventHandler(this.btnOK_Click);
             // 
@@ -72,6 +76,7 @@
             0,
             0});
             this.numTimerVungCam.Name = "numTimerVungCam";
+            this.numTimerVungCam.Font = new System.Drawing.Font("Segoe UI", 9.75F);
             this.numTimerVungCam.Value = new decimal(new int[] {
             300,
             0,
@@ -87,6 +92,8 @@
             // 
             resources.ApplyResources(this.btnDNVungCam, "btnDNVungCam");
             this.btnDNVungCam.Name = "btnDNVungCam";
+            this.btnDNVungCam.Size = new System.Drawing.Size(84, 25);
+            this.btnDNVungCam.Location = new System.Drawing.Point(218, 14);
             this.btnDNVungCam.UseVisualStyleBackColor = true;
             this.btnDNVungCam.Click += new System.EventHandler(this.btnDNVungCam_Click);
             // 
@@ -111,6 +118,7 @@
             0,
             0});
             this.numTGKhoaGiua2LanCBDanhNhau.Name = "numTGKhoaGiua2LanCBDanhNhau";
+            this.numTGKhoaGiua2LanCBDanhNhau.Font = new System.Drawing.Font("Segoe UI", 9.75F);
             this.numTGKhoaGiua2LanCBDanhNhau.Value = new decimal(new int[] {
             300,
             0,

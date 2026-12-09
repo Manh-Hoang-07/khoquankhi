@@ -51,6 +51,7 @@ namespace STM_AnNinh.Controls
             ColumnHeadersDefaultCellStyle.ForeColor = Color.White;
             ColumnHeadersDefaultCellStyle.SelectionBackColor = Color.FromArgb(0, 79, 159);
             ColumnHeadersDefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleCenter;
+            ColumnHeadersDefaultCellStyle.WrapMode = DataGridViewTriState.False;   // tiêu đề cột luôn 1 dòng ("Quản lý" không bị xuống dòng)
             DefaultCellStyle.SelectionBackColor = Color.FromArgb(51, 153, 255);
             DefaultCellStyle.SelectionForeColor = Color.White;
 
@@ -159,7 +160,7 @@ namespace STM_AnNinh.Controls
                     break;
                 case "log_report":
                     label = En ? "System log report" : "Báo cáo log hệ thống";
-                    tip = En ? "Also shows Report > Open Khai Thac (if installed); the log report itself is in the other STM applications." : "Hiện thêm Báo cáo > Mở phần mềm Khai Thác (nếu máy có cài); báo cáo log nằm ở ứng dụng STM khác.";
+                    tip = En ? "The log report itself is in the other STM applications." : "Báo cáo log nằm ở ứng dụng STM khác.";
                     break;
                 case "employee":
                     group = "data";
@@ -245,6 +246,7 @@ namespace STM_AnNinh.Controls
                 foreach (string a in actions)
                 {
                     var c = new DataGridViewCheckBoxColumn { Name = "col_" + a, HeaderText = ActionLabel(a), FillWeight = 60, Tag = a };
+                    c.MinimumWidth = TextRenderer.MeasureText(c.HeaderText, ColumnHeadersDefaultCellStyle.Font).Width + 16;
                     c.SortMode = DataGridViewColumnSortMode.NotSortable;
                     Columns.Add(c);
                 }

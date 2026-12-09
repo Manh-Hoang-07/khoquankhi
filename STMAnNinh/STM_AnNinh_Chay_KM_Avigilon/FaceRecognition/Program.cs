@@ -14,7 +14,7 @@ namespace STM_AnNinh
 
         private static string TenSuKienDangThoat
         {
-            get { return Application.ProductName + "_DangThoat"; }
+            get { return Edition.InstanceName + "_DangThoat"; }
         }
 
         /// <summary>Gọi khi phần mềm bắt đầu thoát: cửa sổ đã ẩn nhưng tiến trình còn ngắt camera thêm một lúc,
@@ -75,7 +75,7 @@ namespace STM_AnNinh
                 Application.SetCompatibleTextRenderingDefault(false);
 
                 bool ownmutex;
-                using (Mutex mutex = new Mutex(true, Application.ProductName, out ownmutex))
+                using (Mutex mutex = new Mutex(true, Edition.InstanceName, out ownmutex))
                 {
                     if (!ownmutex)
                         ownmutex = ChoPhienCuThoat(mutex);

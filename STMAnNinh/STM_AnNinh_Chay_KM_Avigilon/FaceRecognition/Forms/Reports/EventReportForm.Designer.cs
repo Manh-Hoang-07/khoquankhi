@@ -55,7 +55,7 @@ namespace STM_AnNinh.Forms.Reports
             // 
             this.split.Dock = System.Windows.Forms.DockStyle.Fill;
             this.split.FixedPanel = System.Windows.Forms.FixedPanel.Panel2;
-            this.split.Location = new System.Drawing.Point(0, 163);
+            this.split.Location = new System.Drawing.Point(0, 203);
             this.split.Name = "split";
             // 
             // split.Panel1
@@ -66,7 +66,7 @@ namespace STM_AnNinh.Forms.Reports
             // 
             this.split.Panel2.Controls.Add(this.preview);
             this.split.Panel2.Padding = new System.Windows.Forms.Padding(4, 0, 0, 0);
-            this.split.Size = new System.Drawing.Size(1000, 441);
+            this.split.Size = new System.Drawing.Size(1000, 401);
             this.split.SplitterDistance = 580;
             this.split.TabIndex = 0;
             // 
@@ -202,7 +202,7 @@ namespace STM_AnNinh.Forms.Reports
             this.filter.Location = new System.Drawing.Point(0, 0);
             this.filter.Name = "filter";
             this.filter.Padding = new System.Windows.Forms.Padding(8, 6, 8, 4);
-            this.filter.Size = new System.Drawing.Size(1000, 163);
+            this.filter.Size = new System.Drawing.Size(1000, 203);
             this.filter.TabIndex = 2;
             this.filter.SearchClicked += new System.EventHandler(this.filter_SearchClicked);
             this.filter.ExportClicked += new System.EventHandler<STM_AnNinh.Core.Reports.Export.ExportFormat>(this.filter_ExportClicked);

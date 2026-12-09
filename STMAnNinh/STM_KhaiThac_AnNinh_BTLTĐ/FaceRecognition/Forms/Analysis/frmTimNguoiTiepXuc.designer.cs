@@ -474,7 +474,7 @@
             this.btnDSNhanVien.Name = "btnDSNhanVien";
             this.btnDSNhanVien.Size = new System.Drawing.Size(139, 23);
             this.btnDSNhanVien.TabIndex = 254;
-            this.btnDSNhanVien.Text = "DS đối tượng";
+            this.btnDSNhanVien.Text = "Danh sách đối tượng";
             this.btnDSNhanVien.UseVisualStyleBackColor = true;
             this.btnDSNhanVien.Click += new System.EventHandler(this.btnDSNhanVien_Click);
             // 

@@ -14,6 +14,8 @@ using System.Globalization;
 using System.IO;
 using System.Threading.Tasks;
 using System.Runtime.InteropServices;
+using FontAwesome.Sharp;
+using STM_KhaiThac_AnNinh.Controls;
 using STM_KhaiThac_AnNinh.Core;
 using STM_KhaiThac_AnNinh.Data.Repository;
 using STM_KhaiThac_AnNinh.Forms.Records;
@@ -35,8 +37,39 @@ namespace STM_KhaiThac_AnNinh.Forms.Employees
         {
             InitializeComponent();
             PermissionGuard.ApplyTo(this);   // ẩn nút xuất dữ liệu / xem video nếu không có quyền
-            
-            lblTieuDe.BackColor = StaticPool.SilverSeaColors.Color_PanelTop;
+
+            bool en = StaticPool.language == "en-US";
+            AppTheme.SetActionIcon(colEdit, IconChar.PenToSquare, AppTheme.EditIcon, en ? "Edit" : "Sửa");
+            AppTheme.SetActionIcon(colDelete, IconChar.TrashCan, AppTheme.DeleteIcon, en ? "Delete" : "Xóa");
+            AppTheme.EnableActionColumns(dataGridView);
+            AppTheme.StylePaging(toolStripPaging);
+            if (en)
+            {
+                Text = "Watchlist faces";
+                lblTieuDe.Text = "Search filters";
+                STM_KhaiThac_AnNinh.Controls.AppTheme.SetPlaceholder(txtHoTen, "Full name");
+                STM_KhaiThac_AnNinh.Controls.AppTheme.SetPlaceholder(txtNamSinh, "Year of birth");
+                STM_KhaiThac_AnNinh.Controls.AppTheme.SetPlaceholder(txtBietDanh, "Alias");
+                STM_KhaiThac_AnNinh.Controls.AppTheme.SetPlaceholder(txtVuViec, "Case");
+                STM_KhaiThac_AnNinh.Controls.AppTheme.SetPlaceholder(txtDonViCanCanhBao, "Alert unit");
+                STM_KhaiThac_AnNinh.Controls.AppTheme.SetPlaceholder(txtDiaChi, "Address");
+                STM_KhaiThac_AnNinh.Controls.AppTheme.SetPlaceholder(txtGhiChu, "Note");
+                btnFind.Text = "Search";
+                label4.Text = "Face image";
+                btnAdd.Text = "Add face";
+                btnExcel.Text = "Export Excel";
+                btnClose.Text = "Close";
+                label6.Text = "Records:";
+                btnFirst.Text = "« First";
+                btnLast.Text = "Last »";
+                SttColumn.HeaderText = "No.";
+                HoTenColumn.HeaderText = "Full name";
+                NamSinhColumn.HeaderText = "Year of birth";
+                BietDanhColumn.HeaderText = "Alias";
+                VuViecColumn.HeaderText = "Case";
+                DonViCanCanhBaoColumn.HeaderText = "Alert unit";
+                GhiChuColumn.HeaderText = "Note";
+            }
 
         }
 
@@ -53,7 +86,6 @@ namespace STM_KhaiThac_AnNinh.Forms.Employees
         public bool isChonNhanVien = false;
         private void frmRegisterMonthlyTickets_Load(object sender, EventArgs e)
         {
-            cbxCuaDuocMo.SelectedIndex = 0;
             btnAdd.Enabled = btnImportFromExcels.Enabled = AppState.configs.currentUser.Has("employee.create");
             btnEdit.Enabled = btnDoiTenNhom.Enabled = AppState.configs.currentUser.Has("employee.update");
             btnDelete.Enabled = AppState.configs.currentUser.Has("employee.delete");
@@ -62,8 +94,8 @@ namespace STM_KhaiThac_AnNinh.Forms.Employees
 
             pageRows = AppState.configs.soBanGhiPhanTrang;
 
-            dataGridView.RowsDefaultCellStyle.WrapMode = DataGridViewTriState.True;
-            dataGridView.AutoSizeRowsMode = DataGridViewAutoSizeRowsMode.AllCellsExceptHeaders;
+            dataGridView.RowsDefaultCellStyle.WrapMode = DataGridViewTriState.False;
+            dataGridView.AutoSizeRowsMode = DataGridViewAutoSizeRowsMode.None;
             dataGridView.EnableDoubleBuffer();   // bớt nháy khi cuộn và nạp trang
 
             cbxPhongBan.Items.Add(StaticPool.language != "en-US" ? "TẤT CẢ" : "---ALL---");
@@ -76,7 +108,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Employees
                 }
             }
 
-            cbxNhom.Items.Add(StaticPool.language != "en-US" ? "TẤT CẢ" : "---ALL---");
+            cbxNhom.Items.Add(StaticPool.language != "en-US" ? "Tất cả nhóm" : "All groups");
             if (AppState.configs.dsNhom.Count > 0)
             {
 
@@ -91,7 +123,6 @@ namespace STM_KhaiThac_AnNinh.Forms.Employees
             if (AppState.configs.soBanGhiPhanTrang >= 10000000)
             {
                 toolStripPaging.Visible = false;
-                dataGridView.Height = 896;
                 cbxPhongBan.SelectedIndex = 1;
 
             }
@@ -108,13 +139,12 @@ namespace STM_KhaiThac_AnNinh.Forms.Employees
             }
             cbxChucVu.SelectedIndex = 0;
 
-            cbxTrangThai.SelectedIndex = 0;
-
             if (isChonNhanVien)
             {
                 panelTacVu.Visible = false;
                 lblChonMatThe.Visible = true;
-                lblChonMatThe.Text = StaticPool.language != "en-US" ? "KÍCH ĐÚP ĐỂ CHỌN ĐỐI TƯỢNG" : "DOUBLE CLICK TO SELECT FACE";
+                lblChonMatThe.Text = StaticPool.language != "en-US" ? "Nhấp đúp để chọn đối tượng" : "Double-click to select a face";
+                colEdit.Visible = colDelete.Visible = false;
             }
 
             isHienBaoCaoKhiMoLen = true;
@@ -229,7 +259,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Employees
 
         private void dataGridView_CellDoubleClick(object sender, DataGridViewCellEventArgs e)
         {
-            if (e.RowIndex >= 0)
+            if (e.RowIndex >= 0 && e.ColumnIndex >= 0 && !(dataGridView.Columns[e.ColumnIndex] is DataGridViewImageColumn))
             {
                 if (isChonNhanVien)
                 {
@@ -247,6 +277,17 @@ namespace STM_KhaiThac_AnNinh.Forms.Employees
         {
             if (e.RowIndex > -1)
             {
+                string col = e.ColumnIndex >= 0 ? dataGridView.Columns[e.ColumnIndex].Name : "";
+                if (col == "colEdit" || col == "colDelete")
+                {
+                    dataGridView.ClearSelection();
+                    dataGridView.Rows[e.RowIndex].Selected = true;
+                    dataGridView.CurrentCell = dataGridView[0, e.RowIndex];
+                    UpdateStatus();
+                    if (col == "colEdit" && btnEdit.Enabled) btnEdit_Click(null, null);
+                    else if (col == "colDelete" && btnDelete.Enabled) btnDelete_Click(null, null);
+                    return;
+                }
                 UpdateStatus();
             }
         }
@@ -299,7 +340,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Employees
             if (!PermissionGuard.Demand(PermissionGuard.ReportExport)) return;
             if (dataGridView.Rows.Count > 0)
             {
-                ExportDGV.PrintTitle = lblTieuDe.Text;
+                ExportDGV.PrintTitle = Text.ToUpper();
                 ExportDGV.PrintTitleDetail1 = printTitle1;
                 ExportDGV.PrintTitleDetail2 = printTitle2;
                 ExportDGV.CompanyName = AppState.configs.companyName;
@@ -409,13 +450,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Employees
                         filter.EmployeeCode = txtMSNV.Text;
                     }
 
-                    if (cbxTrangThai.SelectedIndex > 0)
-                    {
-                        if (cbxTrangThai.SelectedIndex == 1)//bình thường
-                            filter.Status = 1;
-                        else if (cbxTrangThai.SelectedIndex == 2)//bị khoá
-                            filter.Status = 2;
-                    }
+                    filter.Status = 0;   // 0 tất cả (1 bình thường, 2 bị khóa)
 
                     if (txtDiaChi.Text != "")
                     {
@@ -430,6 +465,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Employees
                     isStopTaiDuLieu = true;
                     tongsoBanGhi = 0;
                     toolStripPaging.Enabled = false;
+                    toolStripPaging.Visible = false;
                     currentDataTable = new DataTable();
 
                     long ob = AppState.configs.Try(() => (long)AppState.configs.Repo.Reports.EmployeeCount(currentFilter), 0L);
@@ -454,7 +490,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Employees
                         {
                             pagesCount = Convert.ToInt32(Math.Ceiling(tongsoBanGhi * 1.0 / pageRows));
                         }
-                        AppState.configs.SetControlPropertyValue(lblNumberRecord, "Text", tongsoBanGhi.ToString("n0"));
+                        AppState.configs.SetControlPropertyValue(lblNumberRecord, "Text", CountText(tongsoBanGhi));
 
                         tongsoBanGhi = currentDataTable.Rows.Count;
                         if (dataGridView.RowCount == 0)
@@ -466,7 +502,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Employees
                         picLoading.Visible = false;
                     }
 
-                    lblNumberRecord.Text = tongsoBanGhi.ToString();
+                    lblNumberRecord.Text = CountText(tongsoBanGhi);
 
                 }
             }
@@ -741,14 +777,13 @@ namespace STM_KhaiThac_AnNinh.Forms.Employees
             else
                 btnForward.Enabled = btnLast.Enabled = true;
 
-            for (int i = 0; i < toolStripPaging.Items.Count; i++)
-            {
-                if (toolStripPaging.Items[i].Text == currentPage.ToString())
-                    toolStripPaging.Items[i].BackColor = Color.Green;
-                else
-                    toolStripPaging.Items[i].BackColor = Color.White;
+            AppTheme.MarkCurrentPage(toolStripPaging, currentPage);
+            toolStripPaging.Visible = pagesCount > 1 && AppState.configs.soBanGhiPhanTrang < 10000000;
+        }
 
-            }
+        static string CountText(int n)
+        {
+            return StaticPool.language == "en-US" ? "Total: " + n.ToString("n0") + " record(s)" : "Tổng số: " + n.ToString("n0") + " đối tượng";
         }
 
         private void timerTaiDuLieu_Tick(object sender, EventArgs e)
@@ -775,7 +810,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Employees
                         {
                             pagesCount = Convert.ToInt32(Math.Ceiling(tongsoBanGhi * 1.0 / pageRows));
                         }
-                        AppState.configs.SetControlPropertyValue(lblNumberRecord, "Text", tongsoBanGhi.ToString("n0"));
+                        AppState.configs.SetControlPropertyValue(lblNumberRecord, "Text", CountText(tongsoBanGhi));
                         
                     }
                 }

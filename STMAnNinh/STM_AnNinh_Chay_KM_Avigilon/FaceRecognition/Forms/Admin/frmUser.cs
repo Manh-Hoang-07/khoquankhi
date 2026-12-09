@@ -24,16 +24,16 @@ namespace STM_AnNinh.Forms.Admin
             {
                 this.Text = "Account";
                 label1.Text = "Full name";
-                label2.Text = "Login";
+                lblSectionAccount.Text = "Account details";
+                label2.Text = "Username";
                 label3.Text = "Password";
                 label4.Text = "Role";
                 label5.Text = "Description";
                 lblQuyen.Text = "Permissions of the role";
-                lblHint.Text = "(view only)";
-                btnOK.Text = "OK";
+                lblHint.Text = "view only, change them in Role management";
+                btnOK.Text = "Save";
                 btnCancel.Text = "Cancel";
             }
-            lblHint.Left = lblQuyen.Right + 8;
         }
 
         private User user = new User();

@@ -248,9 +248,26 @@ namespace STM_KhaiThac_AnNinh.Forms.Vehicles
         public frmChiTietXeCB()
         {
             InitializeComponent();
-            this.BackColor = StaticPool.SilverSeaColors.Color_PanelTop;
-            lblTieuDe.BackColor = StaticPool.SilverSeaColors.Color_PanelTop;
+            if (StaticPool.language == "en-US")
+            {
+                Text = "Vehicle information";
+                lblSectionPlate.Text = "License plate";
+                lblSectionVehicle.Text = "Vehicle details";
+                label1.Text = "Plate number";
+                label8.Text = "Plate number formats:";
+                label7.Text = "Car: 29X-1234 / 29X-12345 / 29LD-12345 / 29-NN-123-44 / TC-12-34";
+                label4.Text = "Motorbike: 29-X1-1234 / 29-X1-12345";
+                label6.Text = "Moped: 29-XA-1234 / 29-XA-12345";
+                label12.Text = "Vehicle type";
+                label5.Text = "Color";
+                label13.Text = "Brand";
+                label14.Text = "Model";
+                label15.Text = "Vehicle group";
+                label16.Text = "Other details";
+                btnOK.Text = "Save";
+                btnCancel.Text = "Cancel";
             }
+        }
 
         private void frmChiTietXeCB_Load(object sender, EventArgs e)
         {

@@ -15,6 +15,7 @@ using System.Windows.Forms;
 using static System.Windows.Forms.VisualStyles.VisualStyleElement.StartPanel;
 using static System.Windows.Forms.VisualStyles.VisualStyleElement;
 using static System.Windows.Forms.VisualStyles.VisualStyleElement.Window;
+using FontAwesome.Sharp;
 using STM_KhaiThac_AnNinh.Controls;
 using STM_KhaiThac_AnNinh.Core;
 using STM_KhaiThac_AnNinh.Forms.Employees;
@@ -47,7 +48,45 @@ namespace STM_KhaiThac_AnNinh.Forms.Vehicles
             PermissionGuard.ApplyTo(this);   // ẩn nút xuất dữ liệu / xem video nếu không có quyền
 
 
+            AppTheme.SetActionIcon(colEdit, IconChar.PenToSquare, AppTheme.EditIcon, StaticPool.language != "en-US" ? "Sửa" : "Edit");
+            AppTheme.SetActionIcon(colDelete, IconChar.TrashCan, AppTheme.DeleteIcon, StaticPool.language != "en-US" ? "Xóa" : "Delete");
+            AppTheme.EnableActionColumns(dataGridView1);
+            if (StaticPool.language == "en-US")
+            {
+                Text = "Vehicle / license plate list";
+                STM_KhaiThac_AnNinh.Controls.AppTheme.SetPlaceholder(txtBienSo, "Search by license plate");
+                STM_KhaiThac_AnNinh.Controls.AppTheme.SetPlaceholder(txtHoTen, "Search by owner name");
+                btnFind.Text = "Search";
+                btnAdd.Text = "Add plate";
+                btnImportFromExcels.Text = "Import Excel";
+                btnExcel.Text = "Export Excel";
+                btnClose.Text = "Close";
+                label6.Text = "Records:";
+                btnFirst.Text = "« First";
+                btnLast.Text = "Last »";
+                PlateNumber.HeaderText = "License plate";
+                VehicleType.HeaderText = "Vehicle type";
+                VehicleColor.HeaderText = "Color";
+                VehicleBrand.HeaderText = "Brand";
+                VehicleModel.HeaderText = "Model";
+                VehicelGroup.HeaderText = "Vehicle group";
+                VehicleDetailInfo.HeaderText = "Note";
+                OwnerName.HeaderText = "Owner name";
+            }
             btnAdd.Enabled = btnEdit.Enabled = btnDelete.Enabled = true;
+            AppTheme.StylePaging(toolStripPaging);
+            panelFooter.Resize += (s, e) => CenterPaging();
+        }
+
+        static string CountText(int n)
+        {
+            return StaticPool.language == "en-US" ? "Total: " + n.ToString("n0") + " plate(s)" : "Tổng số: " + n.ToString("n0") + " biển số";
+        }
+
+        void CenterPaging()
+        {
+            toolStripPaging.Left = Math.Max(lblNumberRecord.Right + 16, (panelFooter.Width - toolStripPaging.Width) / 2);
+            toolStripPaging.Top = (panelFooter.Height - toolStripPaging.Height) / 2;
         }
 
 
@@ -143,8 +182,8 @@ namespace STM_KhaiThac_AnNinh.Forms.Vehicles
 
             pageRows = AppState.configs.soBanGhiPhanTrang;
 
-            dataGridView1.RowsDefaultCellStyle.WrapMode = DataGridViewTriState.True;
-            dataGridView1.AutoSizeRowsMode = DataGridViewAutoSizeRowsMode.AllCellsExceptHeaders;
+            dataGridView1.RowsDefaultCellStyle.WrapMode = DataGridViewTriState.False;
+            dataGridView1.AutoSizeRowsMode = DataGridViewAutoSizeRowsMode.None;
             dataGridView1.EnableDoubleBuffer();   // bớt nháy khi cuộn và nạp trang
 
             if (isChonXe)
@@ -329,9 +368,21 @@ namespace STM_KhaiThac_AnNinh.Forms.Vehicles
 
 
         }
+        private void dataGridView1_CellClick(object sender, DataGridViewCellEventArgs e)
+        {
+            if (e.RowIndex < 0 || e.ColumnIndex < 0) return;
+            string col = dataGridView1.Columns[e.ColumnIndex].Name;
+            if (col != "colEdit" && col != "colDelete") return;
+
+            dataGridView1.ClearSelection();
+            dataGridView1.Rows[e.RowIndex].Selected = true;
+            if (col == "colEdit" && btnEdit.Enabled) btnEdit_Click(null, null);
+            else if (col == "colDelete" && btnDelete.Enabled) btnDelete_Click(null, null);
+        }
+
         private void dataGridView1_CellDoubleClick(object sender, DataGridViewCellEventArgs e)
         {
-            if (e.RowIndex >= 0 && e.ColumnIndex >= 0)
+            if (e.RowIndex >= 0 && e.ColumnIndex >= 0 && !(dataGridView1.Columns[e.ColumnIndex] is DataGridViewImageColumn))
             {
                 btnEdit_Click(null, null);
             }
@@ -354,7 +405,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Vehicles
             if (!PermissionGuard.Demand(PermissionGuard.ReportExport)) return;
             if (dataGridView1.Rows.Count > 0)
             {
-                ExportDGV.PrintTitle = lblTieuDe.Text;
+                ExportDGV.PrintTitle = Text.ToUpper();
                 ExportDGV.PrintTitleDetail1 = printTitle1;
                 ExportDGV.PrintTitleDetail2 = printTitle2;
                 ExportDGV.CompanyName = AppState.configs.companyName;
@@ -449,8 +500,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Vehicles
                                         vehicle.Description);
                 }
             }
-            if (dataGridView1.RowCount > 0)
-                dataGridView1.CurrentCell = dataGridView1[0, dataGridView1.RowCount - 1];
+            dataGridView1.ClearSelection();
         }
 
         private void btnFind_Click(object sender, EventArgs e)
@@ -470,6 +520,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Vehicles
                     isStopTaiDuLieu = true;
                     tongsoBanGhi = 0;
                     toolStripPaging.Enabled = false;
+                    toolStripPaging.Visible = false;
                     currentDataTable = new DataTable();
 
                     long ob = AppState.configs.Try(() => (long)AppState.configs.Repo.Reports.VehicleCount(currentFilter[0], currentFilter[1]), 0L);
@@ -488,7 +539,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Vehicles
                         timerTaiDuLieu.Start();
                     }
 
-                    lblNumberRecord.Text = tongsoBanGhi.ToString();
+                    lblNumberRecord.Text = CountText(tongsoBanGhi);
 
                 }
             }
@@ -558,7 +609,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Vehicles
                         {
                             pagesCount = Convert.ToInt32(Math.Ceiling(tongsoBanGhi * 1.0 / pageRows));
                         }
-                        AppState.configs.SetControlPropertyValue(lblNumberRecord, "Text", tongsoBanGhi.ToString("n0"));
+                        AppState.configs.SetControlPropertyValue(lblNumberRecord, "Text", CountText(tongsoBanGhi));
 
                     }
                 }
@@ -703,6 +754,9 @@ namespace STM_KhaiThac_AnNinh.Forms.Vehicles
 
 
                 }
+                // không tự chọn dòng đầu: chỉ tô xanh khi người dùng bấm vào dòng
+                dataGridView1.ClearSelection();
+                dataGridView1.CurrentCell = null;
                 UpdateStatus();
             }
             catch (Exception ex)
@@ -751,14 +805,9 @@ namespace STM_KhaiThac_AnNinh.Forms.Vehicles
             else
                 btnForward.Enabled = btnLast.Enabled = true;
 
-            for (int i = 0; i < toolStripPaging.Items.Count; i++)
-            {
-                if (toolStripPaging.Items[i].Text == currentPage.ToString())
-                    toolStripPaging.Items[i].BackColor = Color.Green;
-                else
-                    toolStripPaging.Items[i].BackColor = Color.White;
-
-            }
+            AppTheme.MarkCurrentPage(toolStripPaging, currentPage);
+            toolStripPaging.Visible = pagesCount > 1;
+            CenterPaging();
         }
 
         //Method that handles the pagination button clicks

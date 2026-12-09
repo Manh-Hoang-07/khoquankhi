@@ -33,7 +33,7 @@ namespace STM_AnNinh.Forms.Setup
             this.tabKetNoi = new System.Windows.Forms.TabPage();
             this.grpMay = new System.Windows.Forms.GroupBox();
             this.lblMayGoiY = new System.Windows.Forms.Label();
-            this.btnThemMay = new STM_AnNinh.Controls.AppButton();
+            this.btnThemMay = new System.Windows.Forms.Button();
             this.txtTenMayMoi = new System.Windows.Forms.TextBox();
             this.lblTenMayMoi = new System.Windows.Forms.Label();
             this.cboMay = new System.Windows.Forms.ComboBox();
@@ -46,8 +46,8 @@ namespace STM_AnNinh.Forms.Setup
             this.lblPhienBan = new System.Windows.Forms.Label();
             this.grpKetNoi = new System.Windows.Forms.GroupBox();
             this.lblTrangThai = new System.Windows.Forms.Label();
-            this.btnTaoNangCap = new STM_AnNinh.Controls.AppButton();
-            this.btnKiemTra = new STM_AnNinh.Controls.AppButton();
+            this.btnTaoNangCap = new System.Windows.Forms.Button();
+            this.btnKiemTra = new System.Windows.Forms.Button();
             this.chkHienMatKhau = new System.Windows.Forms.CheckBox();
             this.txtPassword = new System.Windows.Forms.TextBox();
             this.lblPassword = new System.Windows.Forms.Label();
@@ -82,8 +82,8 @@ namespace STM_AnNinh.Forms.Setup
             this.lblThuMucAnh = new System.Windows.Forms.Label();
             this.txtIPMayChu = new System.Windows.Forms.TextBox();
             this.lblIPMayChu = new System.Windows.Forms.Label();
-            this.btnLuu = new STM_AnNinh.Controls.AppButton();
-            this.btnHuy = new STM_AnNinh.Controls.AppButton();
+            this.btnLuu = new System.Windows.Forms.Button();
+            this.btnHuy = new System.Windows.Forms.Button();
             this.lblDuongDan = new System.Windows.Forms.Label();
             this.progressBar = new System.Windows.Forms.ProgressBar();
             this.toolTip = new System.Windows.Forms.ToolTip(this.components);
@@ -99,6 +99,8 @@ namespace STM_AnNinh.Forms.Setup
             this.grpES.SuspendLayout();
             this.grpLuuTru.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.numTimeDemNguoc)).BeginInit();
+            this.panelFooter = new System.Windows.Forms.Panel();
+            this.lineFooter = new System.Windows.Forms.Panel();
             this.SuspendLayout();
             //
             // tabMain
@@ -156,27 +158,28 @@ namespace STM_AnNinh.Forms.Setup
             //
             // btnThemMay
             //
-            this.btnThemMay.Location = new System.Drawing.Point(476, 55);
-            this.btnThemMay.ButtonStyle = STM_AnNinh.Controls.AppButtonStyle.Secondary;
-            this.btnThemMay.Icon = FontAwesome.Sharp.IconChar.Plus;
+            this.btnThemMay.Location = new System.Drawing.Point(476, 56);
             this.btnThemMay.Name = "btnThemMay";
-            this.btnThemMay.Size = new System.Drawing.Size(120, 27);
+            this.btnThemMay.Size = new System.Drawing.Size(120, 25);
             this.btnThemMay.TabIndex = 4;
             this.btnThemMay.Text = "Thêm máy";
+            this.btnThemMay.UseVisualStyleBackColor = true;
             this.btnThemMay.Click += new System.EventHandler(this.btnThemMay_Click);
             //
             // txtTenMayMoi
             //
-            this.txtTenMayMoi.Location = new System.Drawing.Point(140, 57);
+            this.txtTenMayMoi.Location = new System.Drawing.Point(140, 56);
             this.txtTenMayMoi.Name = "txtTenMayMoi";
-            this.txtTenMayMoi.Size = new System.Drawing.Size(328, 23);
+            this.txtTenMayMoi.AutoSize = false;
+            this.txtTenMayMoi.Size = new System.Drawing.Size(328, 25);
+            this.txtTenMayMoi.Font = new System.Drawing.Font("Segoe UI", 9.5F);
             this.txtTenMayMoi.TabIndex = 3;
             this.toolTip.SetToolTip(this.txtTenMayMoi, "Tên gợi nhớ của máy mới, ví dụ: Máy xử lý cổng chính");
             //
             // lblTenMayMoi
             //
             this.lblTenMayMoi.AutoSize = true;
-            this.lblTenMayMoi.Location = new System.Drawing.Point(16, 60);
+            this.lblTenMayMoi.Location = new System.Drawing.Point(16, 58);
             this.lblTenMayMoi.Name = "lblTenMayMoi";
             this.lblTenMayMoi.Size = new System.Drawing.Size(86, 15);
             this.lblTenMayMoi.TabIndex = 2;
@@ -186,16 +189,17 @@ namespace STM_AnNinh.Forms.Setup
             //
             this.cboMay.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             this.cboMay.FormattingEnabled = true;
-            this.cboMay.Location = new System.Drawing.Point(140, 24);
+            this.cboMay.Location = new System.Drawing.Point(140, 22);
             this.cboMay.Name = "cboMay";
-            this.cboMay.Size = new System.Drawing.Size(456, 23);
+            this.cboMay.Font = new System.Drawing.Font("Segoe UI", 9.5F);
+            this.cboMay.Size = new System.Drawing.Size(456, 25);
             this.cboMay.TabIndex = 1;
             this.cboMay.SelectedIndexChanged += new System.EventHandler(this.cboMay_SelectedIndexChanged);
             //
             // lblMay
             //
             this.lblMay.AutoSize = true;
-            this.lblMay.Location = new System.Drawing.Point(16, 27);
+            this.lblMay.Location = new System.Drawing.Point(16, 24);
             this.lblMay.Name = "lblMay";
             this.lblMay.Size = new System.Drawing.Size(76, 15);
             this.lblMay.TabIndex = 0;
@@ -303,25 +307,23 @@ namespace STM_AnNinh.Forms.Setup
             //
             // btnTaoNangCap
             //
-            this.btnTaoNangCap.Location = new System.Drawing.Point(306, 153);
-            this.btnTaoNangCap.ButtonStyle = STM_AnNinh.Controls.AppButtonStyle.Secondary;
-            this.btnTaoNangCap.Icon = FontAwesome.Sharp.IconChar.Database;
+            this.btnTaoNangCap.Location = new System.Drawing.Point(306, 157);
             this.btnTaoNangCap.Name = "btnTaoNangCap";
-            this.btnTaoNangCap.Size = new System.Drawing.Size(180, 32);
+            this.btnTaoNangCap.Size = new System.Drawing.Size(180, 25);
             this.btnTaoNangCap.TabIndex = 16;
             this.btnTaoNangCap.Text = "Tạo / nâng cấp CSDL";
+            this.btnTaoNangCap.UseVisualStyleBackColor = true;
             this.toolTip.SetToolTip(this.btnTaoNangCap, "Chưa có CSDL thì tạo mới đầy đủ bảng và dữ liệu mặc định; đã có thì nâng cấp cấu trúc lên phiên bản mới nhất.");
             this.btnTaoNangCap.Click += new System.EventHandler(this.btnTaoNangCap_Click);
             //
             // btnKiemTra
             //
-            this.btnKiemTra.Location = new System.Drawing.Point(140, 153);
-            this.btnKiemTra.ButtonStyle = STM_AnNinh.Controls.AppButtonStyle.Secondary;
-            this.btnKiemTra.Icon = FontAwesome.Sharp.IconChar.PlugCircleCheck;
+            this.btnKiemTra.Location = new System.Drawing.Point(140, 157);
             this.btnKiemTra.Name = "btnKiemTra";
-            this.btnKiemTra.Size = new System.Drawing.Size(160, 32);
+            this.btnKiemTra.Size = new System.Drawing.Size(160, 25);
             this.btnKiemTra.TabIndex = 15;
             this.btnKiemTra.Text = "Kiểm tra kết nối";
+            this.btnKiemTra.UseVisualStyleBackColor = true;
             this.btnKiemTra.Click += new System.EventHandler(this.btnKiemTra_Click);
             //
             // chkHienMatKhau
@@ -338,16 +340,18 @@ namespace STM_AnNinh.Forms.Setup
             //
             // txtPassword
             //
-            this.txtPassword.Location = new System.Drawing.Point(140, 122);
+            this.txtPassword.Location = new System.Drawing.Point(140, 121);
             this.txtPassword.Name = "txtPassword";
-            this.txtPassword.Size = new System.Drawing.Size(250, 23);
+            this.txtPassword.AutoSize = false;
+            this.txtPassword.Size = new System.Drawing.Size(250, 25);
+            this.txtPassword.Font = new System.Drawing.Font("Segoe UI", 9.5F);
             this.txtPassword.TabIndex = 13;
             this.txtPassword.UseSystemPasswordChar = true;
             //
             // lblPassword
             //
             this.lblPassword.AutoSize = true;
-            this.lblPassword.Location = new System.Drawing.Point(16, 125);
+            this.lblPassword.Location = new System.Drawing.Point(16, 123);
             this.lblPassword.Name = "lblPassword";
             this.lblPassword.Size = new System.Drawing.Size(60, 15);
             this.lblPassword.TabIndex = 12;
@@ -355,7 +359,7 @@ namespace STM_AnNinh.Forms.Setup
             //
             // numTimeout
             //
-            this.numTimeout.Location = new System.Drawing.Point(526, 90);
+            this.numTimeout.Location = new System.Drawing.Point(526, 88);
             this.numTimeout.Maximum = new decimal(new int[] {
             300,
             0,
@@ -367,7 +371,8 @@ namespace STM_AnNinh.Forms.Setup
             0,
             0});
             this.numTimeout.Name = "numTimeout";
-            this.numTimeout.Size = new System.Drawing.Size(70, 23);
+            this.numTimeout.Font = new System.Drawing.Font("Segoe UI", 9.75F);
+            this.numTimeout.Size = new System.Drawing.Size(70, 24);
             this.numTimeout.TabIndex = 11;
             this.numTimeout.TabStop = false;
             this.numTimeout.Value = new decimal(new int[] {
@@ -379,7 +384,7 @@ namespace STM_AnNinh.Forms.Setup
             // lblTimeout
             //
             this.lblTimeout.AutoSize = true;
-            this.lblTimeout.Location = new System.Drawing.Point(410, 92);
+            this.lblTimeout.Location = new System.Drawing.Point(410, 90);
             this.lblTimeout.Name = "lblTimeout";
             this.lblTimeout.Size = new System.Drawing.Size(103, 15);
             this.lblTimeout.TabIndex = 10;
@@ -387,15 +392,17 @@ namespace STM_AnNinh.Forms.Setup
             //
             // txtUser
             //
-            this.txtUser.Location = new System.Drawing.Point(140, 89);
+            this.txtUser.Location = new System.Drawing.Point(140, 88);
             this.txtUser.Name = "txtUser";
-            this.txtUser.Size = new System.Drawing.Size(250, 23);
+            this.txtUser.AutoSize = false;
+            this.txtUser.Size = new System.Drawing.Size(250, 25);
+            this.txtUser.Font = new System.Drawing.Font("Segoe UI", 9.5F);
             this.txtUser.TabIndex = 9;
             //
             // lblUser
             //
             this.lblUser.AutoSize = true;
-            this.lblUser.Location = new System.Drawing.Point(16, 92);
+            this.lblUser.Location = new System.Drawing.Point(16, 90);
             this.lblUser.Name = "lblUser";
             this.lblUser.Size = new System.Drawing.Size(62, 15);
             this.lblUser.TabIndex = 8;
@@ -403,7 +410,7 @@ namespace STM_AnNinh.Forms.Setup
             //
             // numPoolMax
             //
-            this.numPoolMax.Location = new System.Drawing.Point(526, 57);
+            this.numPoolMax.Location = new System.Drawing.Point(526, 56);
             this.numPoolMax.Maximum = new decimal(new int[] {
             500,
             0,
@@ -415,7 +422,8 @@ namespace STM_AnNinh.Forms.Setup
             0,
             0});
             this.numPoolMax.Name = "numPoolMax";
-            this.numPoolMax.Size = new System.Drawing.Size(70, 23);
+            this.numPoolMax.Font = new System.Drawing.Font("Segoe UI", 9.75F);
+            this.numPoolMax.Size = new System.Drawing.Size(70, 24);
             this.numPoolMax.TabIndex = 7;
             this.numPoolMax.TabStop = false;
             this.numPoolMax.Value = new decimal(new int[] {
@@ -427,7 +435,7 @@ namespace STM_AnNinh.Forms.Setup
             // lblPoolMax
             //
             this.lblPoolMax.AutoSize = true;
-            this.lblPoolMax.Location = new System.Drawing.Point(410, 59);
+            this.lblPoolMax.Location = new System.Drawing.Point(410, 58);
             this.lblPoolMax.Name = "lblPoolMax";
             this.lblPoolMax.Size = new System.Drawing.Size(92, 15);
             this.lblPoolMax.TabIndex = 6;
@@ -437,13 +445,15 @@ namespace STM_AnNinh.Forms.Setup
             //
             this.txtDatabase.Location = new System.Drawing.Point(140, 56);
             this.txtDatabase.Name = "txtDatabase";
-            this.txtDatabase.Size = new System.Drawing.Size(250, 23);
+            this.txtDatabase.AutoSize = false;
+            this.txtDatabase.Size = new System.Drawing.Size(250, 25);
+            this.txtDatabase.Font = new System.Drawing.Font("Segoe UI", 9.5F);
             this.txtDatabase.TabIndex = 5;
             //
             // lblDatabase
             //
             this.lblDatabase.AutoSize = true;
-            this.lblDatabase.Location = new System.Drawing.Point(16, 59);
+            this.lblDatabase.Location = new System.Drawing.Point(16, 58);
             this.lblDatabase.Name = "lblDatabase";
             this.lblDatabase.Size = new System.Drawing.Size(59, 15);
             this.lblDatabase.TabIndex = 4;
@@ -451,7 +461,7 @@ namespace STM_AnNinh.Forms.Setup
             //
             // numPort
             //
-            this.numPort.Location = new System.Drawing.Point(526, 24);
+            this.numPort.Location = new System.Drawing.Point(526, 22);
             this.numPort.Maximum = new decimal(new int[] {
             65535,
             0,
@@ -463,7 +473,8 @@ namespace STM_AnNinh.Forms.Setup
             0,
             0});
             this.numPort.Name = "numPort";
-            this.numPort.Size = new System.Drawing.Size(70, 23);
+            this.numPort.Font = new System.Drawing.Font("Segoe UI", 9.75F);
+            this.numPort.Size = new System.Drawing.Size(70, 24);
             this.numPort.TabIndex = 3;
             this.numPort.Value = new decimal(new int[] {
             5432,
@@ -474,7 +485,7 @@ namespace STM_AnNinh.Forms.Setup
             // lblPort
             //
             this.lblPort.AutoSize = true;
-            this.lblPort.Location = new System.Drawing.Point(410, 26);
+            this.lblPort.Location = new System.Drawing.Point(410, 24);
             this.lblPort.Name = "lblPort";
             this.lblPort.Size = new System.Drawing.Size(36, 15);
             this.lblPort.TabIndex = 2;
@@ -482,16 +493,18 @@ namespace STM_AnNinh.Forms.Setup
             //
             // txtHost
             //
-            this.txtHost.Location = new System.Drawing.Point(140, 23);
+            this.txtHost.Location = new System.Drawing.Point(140, 22);
             this.txtHost.Name = "txtHost";
-            this.txtHost.Size = new System.Drawing.Size(250, 23);
+            this.txtHost.AutoSize = false;
+            this.txtHost.Size = new System.Drawing.Size(250, 25);
+            this.txtHost.Font = new System.Drawing.Font("Segoe UI", 9.5F);
             this.txtHost.TabIndex = 1;
             this.toolTip.SetToolTip(this.txtHost, "Tên máy hoặc địa chỉ IP của máy chủ PostgreSQL, ví dụ: localhost, 192.168.1.10");
             //
             // lblHost
             //
             this.lblHost.AutoSize = true;
-            this.lblHost.Location = new System.Drawing.Point(16, 26);
+            this.lblHost.Location = new System.Drawing.Point(16, 24);
             this.lblHost.Name = "lblHost";
             this.lblHost.Size = new System.Drawing.Size(55, 15);
             this.lblHost.TabIndex = 0;
@@ -530,16 +543,18 @@ namespace STM_AnNinh.Forms.Setup
             //
             // txtKeyES
             //
-            this.txtKeyES.Location = new System.Drawing.Point(180, 122);
+            this.txtKeyES.Location = new System.Drawing.Point(180, 121);
             this.txtKeyES.Name = "txtKeyES";
-            this.txtKeyES.Size = new System.Drawing.Size(416, 23);
+            this.txtKeyES.AutoSize = false;
+            this.txtKeyES.Size = new System.Drawing.Size(416, 25);
+            this.txtKeyES.Font = new System.Drawing.Font("Segoe UI", 9.5F);
             this.txtKeyES.TabIndex = 7;
             this.toolTip.SetToolTip(this.txtKeyES, "Chỉ cần khi địa chỉ dùng https");
             //
             // lblKeyES
             //
             this.lblKeyES.AutoSize = true;
-            this.lblKeyES.Location = new System.Drawing.Point(16, 125);
+            this.lblKeyES.Location = new System.Drawing.Point(16, 123);
             this.lblKeyES.Name = "lblKeyES";
             this.lblKeyES.Size = new System.Drawing.Size(132, 15);
             this.lblKeyES.TabIndex = 6;
@@ -547,16 +562,18 @@ namespace STM_AnNinh.Forms.Setup
             //
             // txtPassES
             //
-            this.txtPassES.Location = new System.Drawing.Point(180, 89);
+            this.txtPassES.Location = new System.Drawing.Point(180, 88);
             this.txtPassES.Name = "txtPassES";
-            this.txtPassES.Size = new System.Drawing.Size(220, 23);
+            this.txtPassES.AutoSize = false;
+            this.txtPassES.Size = new System.Drawing.Size(220, 25);
+            this.txtPassES.Font = new System.Drawing.Font("Segoe UI", 9.5F);
             this.txtPassES.TabIndex = 5;
             this.txtPassES.UseSystemPasswordChar = true;
             //
             // lblPassES
             //
             this.lblPassES.AutoSize = true;
-            this.lblPassES.Location = new System.Drawing.Point(16, 92);
+            this.lblPassES.Location = new System.Drawing.Point(16, 90);
             this.lblPassES.Name = "lblPassES";
             this.lblPassES.Size = new System.Drawing.Size(60, 15);
             this.lblPassES.TabIndex = 4;
@@ -564,15 +581,17 @@ namespace STM_AnNinh.Forms.Setup
             //
             // txtUserES
             //
-            this.txtUserES.Location = new System.Drawing.Point(180, 56);
+            this.txtUserES.Location = new System.Drawing.Point(180, 55);
             this.txtUserES.Name = "txtUserES";
-            this.txtUserES.Size = new System.Drawing.Size(220, 23);
+            this.txtUserES.AutoSize = false;
+            this.txtUserES.Size = new System.Drawing.Size(220, 25);
+            this.txtUserES.Font = new System.Drawing.Font("Segoe UI", 9.5F);
             this.txtUserES.TabIndex = 3;
             //
             // lblUserES
             //
             this.lblUserES.AutoSize = true;
-            this.lblUserES.Location = new System.Drawing.Point(16, 59);
+            this.lblUserES.Location = new System.Drawing.Point(16, 57);
             this.lblUserES.Name = "lblUserES";
             this.lblUserES.Size = new System.Drawing.Size(62, 15);
             this.lblUserES.TabIndex = 2;
@@ -580,16 +599,18 @@ namespace STM_AnNinh.Forms.Setup
             //
             // txtUriES
             //
-            this.txtUriES.Location = new System.Drawing.Point(180, 23);
+            this.txtUriES.Location = new System.Drawing.Point(180, 22);
             this.txtUriES.Name = "txtUriES";
-            this.txtUriES.Size = new System.Drawing.Size(416, 23);
+            this.txtUriES.AutoSize = false;
+            this.txtUriES.Size = new System.Drawing.Size(416, 25);
+            this.txtUriES.Font = new System.Drawing.Font("Segoe UI", 9.5F);
             this.txtUriES.TabIndex = 1;
             this.toolTip.SetToolTip(this.txtUriES, "Ví dụ: http://127.0.0.1:9200");
             //
             // lblUriES
             //
             this.lblUriES.AutoSize = true;
-            this.lblUriES.Location = new System.Drawing.Point(16, 26);
+            this.lblUriES.Location = new System.Drawing.Point(16, 24);
             this.lblUriES.Name = "lblUriES";
             this.lblUriES.Size = new System.Drawing.Size(46, 15);
             this.lblUriES.TabIndex = 0;
@@ -616,14 +637,15 @@ namespace STM_AnNinh.Forms.Setup
             //
             // numTimeDemNguoc
             //
-            this.numTimeDemNguoc.Location = new System.Drawing.Point(180, 120);
+            this.numTimeDemNguoc.Location = new System.Drawing.Point(180, 119);
             this.numTimeDemNguoc.Maximum = new decimal(new int[] {
             300,
             0,
             0,
             0});
             this.numTimeDemNguoc.Name = "numTimeDemNguoc";
-            this.numTimeDemNguoc.Size = new System.Drawing.Size(80, 23);
+            this.numTimeDemNguoc.Font = new System.Drawing.Font("Segoe UI", 9.75F);
+            this.numTimeDemNguoc.Size = new System.Drawing.Size(80, 24);
             this.numTimeDemNguoc.TabIndex = 7;
             this.numTimeDemNguoc.Value = new decimal(new int[] {
             20,
@@ -634,7 +656,7 @@ namespace STM_AnNinh.Forms.Setup
             // lblTimeDemNguoc
             //
             this.lblTimeDemNguoc.AutoSize = true;
-            this.lblTimeDemNguoc.Location = new System.Drawing.Point(16, 122);
+            this.lblTimeDemNguoc.Location = new System.Drawing.Point(16, 121);
             this.lblTimeDemNguoc.Name = "lblTimeDemNguoc";
             this.lblTimeDemNguoc.Size = new System.Drawing.Size(148, 15);
             this.lblTimeDemNguoc.TabIndex = 6;
@@ -662,16 +684,18 @@ namespace STM_AnNinh.Forms.Setup
             //
             // txtThuMucAnh
             //
-            this.txtThuMucAnh.Location = new System.Drawing.Point(180, 56);
+            this.txtThuMucAnh.Location = new System.Drawing.Point(180, 55);
             this.txtThuMucAnh.Name = "txtThuMucAnh";
-            this.txtThuMucAnh.Size = new System.Drawing.Size(416, 23);
+            this.txtThuMucAnh.AutoSize = false;
+            this.txtThuMucAnh.Size = new System.Drawing.Size(416, 25);
+            this.txtThuMucAnh.Font = new System.Drawing.Font("Segoe UI", 9.5F);
             this.txtThuMucAnh.TabIndex = 3;
             this.toolTip.SetToolTip(this.txtThuMucAnh, "Tên thư mục lưu ảnh sự kiện (tương đối theo thư mục phần mềm hoặc đường dẫn đầy đủ)");
             //
             // lblThuMucAnh
             //
             this.lblThuMucAnh.AutoSize = true;
-            this.lblThuMucAnh.Location = new System.Drawing.Point(16, 59);
+            this.lblThuMucAnh.Location = new System.Drawing.Point(16, 57);
             this.lblThuMucAnh.Name = "lblThuMucAnh";
             this.lblThuMucAnh.Size = new System.Drawing.Size(80, 15);
             this.lblThuMucAnh.TabIndex = 2;
@@ -679,16 +703,18 @@ namespace STM_AnNinh.Forms.Setup
             //
             // txtIPMayChu
             //
-            this.txtIPMayChu.Location = new System.Drawing.Point(180, 23);
+            this.txtIPMayChu.Location = new System.Drawing.Point(180, 22);
             this.txtIPMayChu.Name = "txtIPMayChu";
-            this.txtIPMayChu.Size = new System.Drawing.Size(220, 23);
+            this.txtIPMayChu.AutoSize = false;
+            this.txtIPMayChu.Size = new System.Drawing.Size(220, 25);
+            this.txtIPMayChu.Font = new System.Drawing.Font("Segoe UI", 9.5F);
             this.txtIPMayChu.TabIndex = 1;
             this.toolTip.SetToolTip(this.txtIPMayChu, "IP máy chủ dùng chung ảnh (máy khác tải ảnh qua địa chỉ này)");
             //
             // lblIPMayChu
             //
             this.lblIPMayChu.AutoSize = true;
-            this.lblIPMayChu.Location = new System.Drawing.Point(16, 26);
+            this.lblIPMayChu.Location = new System.Drawing.Point(16, 24);
             this.lblIPMayChu.Name = "lblIPMayChu";
             this.lblIPMayChu.Size = new System.Drawing.Size(94, 15);
             this.lblIPMayChu.TabIndex = 0;
@@ -696,35 +722,34 @@ namespace STM_AnNinh.Forms.Setup
             //
             // btnLuu
             //
-            this.btnLuu.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Right)));
-            this.btnLuu.Location = new System.Drawing.Point(452, 570);
-            this.btnLuu.ButtonStyle = STM_AnNinh.Controls.AppButtonStyle.Primary;
-            this.btnLuu.Icon = FontAwesome.Sharp.IconChar.FloppyDisk;
+            this.btnLuu.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right;
+            this.btnLuu.Location = new System.Drawing.Point(466, 11);
             this.btnLuu.Name = "btnLuu";
-            this.btnLuu.Size = new System.Drawing.Size(96, 32);
+            this.btnLuu.Font = new System.Drawing.Font("Segoe UI", 9.5F);
+            this.btnLuu.Size = new System.Drawing.Size(88, 27);
             this.btnLuu.TabIndex = 1;
             this.btnLuu.Text = "Lưu";
+            this.btnLuu.UseVisualStyleBackColor = true;
             this.btnLuu.Click += new System.EventHandler(this.btnLuu_Click);
             //
             // btnHuy
             //
-            this.btnHuy.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Right)));
+            this.btnHuy.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right;
             this.btnHuy.DialogResult = System.Windows.Forms.DialogResult.Cancel;
-            this.btnHuy.Location = new System.Drawing.Point(556, 570);
-            this.btnHuy.ButtonStyle = STM_AnNinh.Controls.AppButtonStyle.Secondary;
-            this.btnHuy.Icon = FontAwesome.Sharp.IconChar.Xmark;
+            this.btnHuy.Location = new System.Drawing.Point(560, 11);
             this.btnHuy.Name = "btnHuy";
-            this.btnHuy.Size = new System.Drawing.Size(96, 32);
+            this.btnHuy.Font = new System.Drawing.Font("Segoe UI", 9.5F);
+            this.btnHuy.Size = new System.Drawing.Size(88, 27);
             this.btnHuy.TabIndex = 2;
             this.btnHuy.Text = "Hủy";
+            this.btnHuy.UseVisualStyleBackColor = true;
             //
             // lblDuongDan
             //
-            this.lblDuongDan.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)
-            | System.Windows.Forms.AnchorStyles.Right)));
+            this.lblDuongDan.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left;
             this.lblDuongDan.AutoEllipsis = true;
             this.lblDuongDan.ForeColor = System.Drawing.Color.DimGray;
-            this.lblDuongDan.Location = new System.Drawing.Point(12, 590);
+            this.lblDuongDan.Location = new System.Drawing.Point(16, 26);
             this.lblDuongDan.Name = "lblDuongDan";
             this.lblDuongDan.Size = new System.Drawing.Size(430, 15);
             this.lblDuongDan.TabIndex = 4;
@@ -732,15 +757,37 @@ namespace STM_AnNinh.Forms.Setup
             //
             // progressBar
             //
-            this.progressBar.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)
-            | System.Windows.Forms.AnchorStyles.Right)));
-            this.progressBar.Location = new System.Drawing.Point(12, 570);
+            this.progressBar.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left;
+            this.progressBar.Location = new System.Drawing.Point(16, 8);
             this.progressBar.MarqueeAnimationSpeed = 30;
             this.progressBar.Name = "progressBar";
             this.progressBar.Size = new System.Drawing.Size(430, 14);
             this.progressBar.Style = System.Windows.Forms.ProgressBarStyle.Marquee;
             this.progressBar.TabIndex = 3;
             this.progressBar.Visible = false;
+            // 
+            // panelFooter
+            // 
+            this.panelFooter.Size = new System.Drawing.Size(664, 48);
+            this.panelFooter.BackColor = System.Drawing.Color.FromArgb(240, 240, 240);
+            this.panelFooter.Controls.Add(this.lineFooter);
+            this.panelFooter.Controls.Add(this.btnLuu);
+            this.panelFooter.Controls.Add(this.btnHuy);
+            this.panelFooter.Controls.Add(this.progressBar);
+            this.panelFooter.Controls.Add(this.lblDuongDan);
+            this.panelFooter.Dock = System.Windows.Forms.DockStyle.Bottom;
+            this.panelFooter.Location = new System.Drawing.Point(0, 562);
+            this.panelFooter.Name = "panelFooter";
+            this.panelFooter.TabIndex = 90;
+            // 
+            // lineFooter
+            // 
+            this.lineFooter.BackColor = System.Drawing.Color.FromArgb(213, 216, 222);
+            this.lineFooter.Dock = System.Windows.Forms.DockStyle.Top;
+            this.lineFooter.Location = new System.Drawing.Point(0, 0);
+            this.lineFooter.Name = "lineFooter";
+            this.lineFooter.Size = new System.Drawing.Size(664, 1);
+            this.lineFooter.TabIndex = 0;
             //
             // frmKetNoiCSDL
             //
@@ -749,12 +796,9 @@ namespace STM_AnNinh.Forms.Setup
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackColor = System.Drawing.Color.White;
             this.CancelButton = this.btnHuy;
-            this.ClientSize = new System.Drawing.Size(664, 614);
-            this.Controls.Add(this.progressBar);
-            this.Controls.Add(this.lblDuongDan);
-            this.Controls.Add(this.btnHuy);
-            this.Controls.Add(this.btnLuu);
+            this.ClientSize = new System.Drawing.Size(664, 610);
             this.Controls.Add(this.tabMain);
+            this.Controls.Add(this.panelFooter);
             this.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedDialog;
             this.MaximizeBox = false;
@@ -805,8 +849,8 @@ namespace STM_AnNinh.Forms.Setup
         private System.Windows.Forms.Label lblPassword;
         private System.Windows.Forms.TextBox txtPassword;
         private System.Windows.Forms.CheckBox chkHienMatKhau;
-        private STM_AnNinh.Controls.AppButton btnKiemTra;
-        private STM_AnNinh.Controls.AppButton btnTaoNangCap;
+        private System.Windows.Forms.Button btnKiemTra;
+        private System.Windows.Forms.Button btnTaoNangCap;
         private System.Windows.Forms.Label lblTrangThai;
         private System.Windows.Forms.GroupBox grpSchema;
         private System.Windows.Forms.Label lblPhienBan;
@@ -819,7 +863,7 @@ namespace STM_AnNinh.Forms.Setup
         private System.Windows.Forms.ComboBox cboMay;
         private System.Windows.Forms.Label lblTenMayMoi;
         private System.Windows.Forms.TextBox txtTenMayMoi;
-        private STM_AnNinh.Controls.AppButton btnThemMay;
+        private System.Windows.Forms.Button btnThemMay;
         private System.Windows.Forms.Label lblMayGoiY;
         private System.Windows.Forms.TabPage tabKhac;
         private System.Windows.Forms.GroupBox grpLuuTru;
@@ -840,10 +884,12 @@ namespace STM_AnNinh.Forms.Setup
         private System.Windows.Forms.TextBox txtPassES;
         private System.Windows.Forms.Label lblKeyES;
         private System.Windows.Forms.TextBox txtKeyES;
-        private STM_AnNinh.Controls.AppButton btnLuu;
-        private STM_AnNinh.Controls.AppButton btnHuy;
+        private System.Windows.Forms.Button btnLuu;
+        private System.Windows.Forms.Button btnHuy;
         private System.Windows.Forms.Label lblDuongDan;
         private System.Windows.Forms.ProgressBar progressBar;
         private System.Windows.Forms.ToolTip toolTip;
+        private System.Windows.Forms.Panel panelFooter;
+        private System.Windows.Forms.Panel lineFooter;
     }
 }

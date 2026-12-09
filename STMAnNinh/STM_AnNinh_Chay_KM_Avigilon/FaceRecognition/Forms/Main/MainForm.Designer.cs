@@ -50,6 +50,7 @@ namespace STM_AnNinh.Forms.Main
             this.timerAdam = new System.Windows.Forms.Timer(this.components);
             this.timerLiveImage = new System.Windows.Forms.Timer(this.components);
             this.icbHeThong = new FontAwesome.Sharp.IconButton();
+            this.icbTrangChu = new FontAwesome.Sharp.IconButton();
             this.panelSubMenuHeThong = new System.Windows.Forms.Panel();
             this.icbCamSetting = new FontAwesome.Sharp.IconButton();
             this.icbHT_MayXuLy = new FontAwesome.Sharp.IconButton();
@@ -130,6 +131,7 @@ namespace STM_AnNinh.Forms.Main
             this.chkGomNhomGiong = new System.Windows.Forms.CheckBox();
             this.labelCanhBao = new System.Windows.Forms.Label();
             this.panel6 = new System.Windows.Forms.Panel();
+            this.panelReportHost = new System.Windows.Forms.Panel();
             this.panel7 = new System.Windows.Forms.Panel();
             this.tableLLayoutPanelCam = new System.Windows.Forms.TableLayoutPanel();
             this.label1 = new System.Windows.Forms.Label();
@@ -279,6 +281,30 @@ namespace STM_AnNinh.Forms.Main
             // 
             this.timerLiveImage.Interval = 200;
             this.timerLiveImage.Tick += new System.EventHandler(this.timerLiveView_Tick);
+            // 
+            // icbTrangChu
+            // 
+            this.icbTrangChu.BackColor = System.Drawing.Color.FromArgb(25, 31, 65);
+            this.icbTrangChu.Dock = System.Windows.Forms.DockStyle.Top;
+            this.icbTrangChu.FlatAppearance.BorderSize = 0;
+            this.icbTrangChu.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.icbTrangChu.Font = new System.Drawing.Font("Arial", 10F, System.Drawing.FontStyle.Bold);
+            this.icbTrangChu.ForeColor = System.Drawing.Color.White;
+            this.icbTrangChu.IconChar = FontAwesome.Sharp.IconChar.House;
+            this.icbTrangChu.IconColor = System.Drawing.Color.White;
+            this.icbTrangChu.IconFont = FontAwesome.Sharp.IconFont.Auto;
+            this.icbTrangChu.IconSize = 30;
+            this.icbTrangChu.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.icbTrangChu.Name = "icbTrangChu";
+            this.icbTrangChu.Padding = new System.Windows.Forms.Padding(10, 0, 0, 0);
+            this.icbTrangChu.Size = new System.Drawing.Size(230, 40);
+            this.icbTrangChu.TabIndex = 41;
+            this.icbTrangChu.Tag = "TRANG CHỦ";
+            this.icbTrangChu.Text = "   TRANG CHỦ";
+            this.icbTrangChu.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.icbTrangChu.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageBeforeText;
+            this.icbTrangChu.UseVisualStyleBackColor = false;
+            this.icbTrangChu.Click += new System.EventHandler(this.icbTrangChu_Click);
             // 
             // icbHeThong
             // 
@@ -715,6 +741,7 @@ namespace STM_AnNinh.Forms.Main
             this.panelMenu.Controls.Add(this.icbDuLieu);
             this.panelMenu.Controls.Add(this.panelSubMenuHeThong);
             this.panelMenu.Controls.Add(this.icbHeThong);
+            this.panelMenu.Controls.Add(this.icbTrangChu);
             this.panelMenu.Controls.Add(this.panel1);
             this.panelMenu.Name = "panelMenu";
             // 
@@ -1174,11 +1201,20 @@ namespace STM_AnNinh.Forms.Main
             this._CloseButton.TextLocation_Y = 4;
             this._CloseButton.UseVisualStyleBackColor = true;
             // 
+            // panelReportHost
+            // 
+            this.panelReportHost.BackColor = System.Drawing.Color.White;
+            this.panelReportHost.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.panelReportHost.Name = "panelReportHost";
+            this.panelReportHost.TabIndex = 50;
+            this.panelReportHost.Visible = false;
+            // 
             // MainForm
             // 
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.None;
             this.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(13)))), ((int)(((byte)(108)))), ((int)(((byte)(182)))));
             resources.ApplyResources(this, "$this");
+            this.Controls.Add(this.panelReportHost);
             this.Controls.Add(this.tableLayoutPanelTong);
             this.Controls.Add(this.panelTilebar);
             this.Controls.Add(this.panelMenu);
@@ -1233,6 +1269,7 @@ namespace STM_AnNinh.Forms.Main
         private System.Windows.Forms.ToolStripStatusLabel tsHeadServer;
         private System.Windows.Forms.Timer timerLiveImage;
         private FontAwesome.Sharp.IconButton icbHeThong;
+        private FontAwesome.Sharp.IconButton icbTrangChu;
         private System.Windows.Forms.Panel panelSubMenuHeThong;
         private FontAwesome.Sharp.IconButton icbCamSetting;
         private FontAwesome.Sharp.IconButton icbHT_TuyChon;
@@ -1317,6 +1354,7 @@ namespace STM_AnNinh.Forms.Main
         private System.Windows.Forms.CheckBox chkGomNhomGiong;
         private System.Windows.Forms.Label labelCanhBao;
         private System.Windows.Forms.Panel panel6;
+        private System.Windows.Forms.Panel panelReportHost;
         private System.Windows.Forms.Panel panel7;
         private System.Windows.Forms.TableLayoutPanel tableLLayoutPanelCam;
         private System.Windows.Forms.Label label1;

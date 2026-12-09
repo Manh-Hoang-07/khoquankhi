@@ -123,7 +123,7 @@
   </data>
   <assembly alias="System.Windows.Forms" name="System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089" />
   <data name="chkCamera7.Dock" type="System.Windows.Forms.DockStyle, System.Windows.Forms">
-    <value>Left</value>
+    <value>None</value>
   </data>
   <data name="chkCamera7.FlatStyle" type="System.Windows.Forms.FlatStyle, System.Windows.Forms">
     <value>Flat</value>
@@ -133,7 +133,7 @@
   </data>
   <assembly alias="System.Drawing" name="System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" />
   <data name="chkCamera7.Location" type="System.Drawing.Point, System.Drawing">
-    <value>0, 0</value>
+    <value>0, 7</value>
   </data>
   <data name="chkCamera7.Size" type="System.Drawing.Size, System.Drawing">
     <value>87, 31</value>
@@ -160,7 +160,7 @@
     <value>True</value>
   </data>
   <data name="chkCamera8.Dock" type="System.Windows.Forms.DockStyle, System.Windows.Forms">
-    <value>Left</value>
+    <value>None</value>
   </data>
   <data name="chkCamera8.FlatStyle" type="System.Windows.Forms.FlatStyle, System.Windows.Forms">
     <value>Flat</value>
@@ -169,10 +169,10 @@
     <value>NoControl</value>
   </data>
   <data name="chkCamera8.Location" type="System.Drawing.Point, System.Drawing">
-    <value>0, 0</value>
+    <value>0, 7</value>
   </data>
   <data name="chkCamera8.Size" type="System.Drawing.Size, System.Drawing">
-    <value>87, 39</value>
+    <value>87, 31</value>
   </data>
   <data name="chkCamera8.TabIndex" type="System.Int32, mscorlib">
     <value>3</value>
@@ -232,7 +232,7 @@
     <value>NoControl</value>
   </data>
   <data name="label1.Location" type="System.Drawing.Point, System.Drawing">
-    <value>16, 20</value>
+    <value>16, 17</value>
   </data>
   <data name="label1.Size" type="System.Drawing.Size, System.Drawing">
     <value>69, 17</value>
@@ -259,7 +259,7 @@
     <value>True</value>
   </data>
   <data name="chkCamera6.Dock" type="System.Windows.Forms.DockStyle, System.Windows.Forms">
-    <value>Left</value>
+    <value>None</value>
   </data>
   <data name="chkCamera6.FlatStyle" type="System.Windows.Forms.FlatStyle, System.Windows.Forms">
     <value>Flat</value>
@@ -268,7 +268,7 @@
     <value>NoControl</value>
   </data>
   <data name="chkCamera6.Location" type="System.Drawing.Point, System.Drawing">
-    <value>0, 0</value>
+    <value>0, 7</value>
   </data>
   <data name="chkCamera6.Size" type="System.Drawing.Size, System.Drawing">
     <value>87, 31</value>
@@ -295,7 +295,7 @@
     <value>True</value>
   </data>
   <data name="chkCamera4.Dock" type="System.Windows.Forms.DockStyle, System.Windows.Forms">
-    <value>Left</value>
+    <value>None</value>
   </data>
   <data name="chkCamera4.FlatStyle" type="System.Windows.Forms.FlatStyle, System.Windows.Forms">
     <value>Flat</value>
@@ -304,7 +304,7 @@
     <value>NoControl</value>
   </data>
   <data name="chkCamera4.Location" type="System.Drawing.Point, System.Drawing">
-    <value>0, 0</value>
+    <value>0, 7</value>
   </data>
   <data name="chkCamera4.Size" type="System.Drawing.Size, System.Drawing">
     <value>87, 31</value>
@@ -331,7 +331,7 @@
     <value>True</value>
   </data>
   <data name="chkCamera5.Dock" type="System.Windows.Forms.DockStyle, System.Windows.Forms">
-    <value>Left</value>
+    <value>None</value>
   </data>
   <data name="chkCamera5.FlatStyle" type="System.Windows.Forms.FlatStyle, System.Windows.Forms">
     <value>Flat</value>
@@ -340,7 +340,7 @@
     <value>NoControl</value>
   </data>
   <data name="chkCamera5.Location" type="System.Drawing.Point, System.Drawing">
-    <value>0, 0</value>
+    <value>0, 7</value>
   </data>
   <data name="chkCamera5.Size" type="System.Drawing.Size, System.Drawing">
     <value>87, 31</value>
@@ -367,7 +367,7 @@
     <value>True</value>
   </data>
   <data name="chkCamera1.Dock" type="System.Windows.Forms.DockStyle, System.Windows.Forms">
-    <value>Left</value>
+    <value>None</value>
   </data>
   <data name="chkCamera1.FlatStyle" type="System.Windows.Forms.FlatStyle, System.Windows.Forms">
     <value>Flat</value>
@@ -376,7 +376,7 @@
     <value>NoControl</value>
   </data>
   <data name="chkCamera1.Location" type="System.Drawing.Point, System.Drawing">
-    <value>0, 0</value>
+    <value>0, 7</value>
   </data>
   <data name="chkCamera1.Size" type="System.Drawing.Size, System.Drawing">
     <value>87, 31</value>
@@ -403,7 +403,7 @@
     <value>True</value>
   </data>
   <data name="chkCamera2.Dock" type="System.Windows.Forms.DockStyle, System.Windows.Forms">
-    <value>Left</value>
+    <value>None</value>
   </data>
   <data name="chkCamera2.FlatStyle" type="System.Windows.Forms.FlatStyle, System.Windows.Forms">
     <value>Flat</value>
@@ -412,7 +412,7 @@
     <value>NoControl</value>
   </data>
   <data name="chkCamera2.Location" type="System.Drawing.Point, System.Drawing">
-    <value>0, 0</value>
+    <value>0, 7</value>
   </data>
   <data name="chkCamera2.Size" type="System.Drawing.Size, System.Drawing">
     <value>87, 31</value>
@@ -439,7 +439,7 @@
     <value>True</value>
   </data>
   <data name="chkCamera3.Dock" type="System.Windows.Forms.DockStyle, System.Windows.Forms">
-    <value>Left</value>
+    <value>None</value>
   </data>
   <data name="chkCamera3.FlatStyle" type="System.Windows.Forms.FlatStyle, System.Windows.Forms">
     <value>Flat</value>
@@ -448,7 +448,7 @@
     <value>NoControl</value>
   </data>
   <data name="chkCamera3.Location" type="System.Drawing.Point, System.Drawing">
-    <value>0, 0</value>
+    <value>0, 7</value>
   </data>
   <data name="chkCamera3.Size" type="System.Drawing.Size, System.Drawing">
     <value>87, 31</value>
@@ -472,16 +472,16 @@
     <value>2</value>
   </data>
   <data name="txtCamera1.Dock" type="System.Windows.Forms.DockStyle, System.Windows.Forms">
-    <value>Fill</value>
+    <value>None</value>
   </data>
   <data name="txtCamera1.Font" type="System.Drawing.Font, System.Drawing">
     <value>Segoe UI, 9.75pt</value>
   </data>
   <data name="txtCamera1.Location" type="System.Drawing.Point, System.Drawing">
-    <value>87, 0</value>
+    <value>87, 3</value>
   </data>
   <data name="txtCamera1.Size" type="System.Drawing.Size, System.Drawing">
-    <value>725, 31</value>
+    <value>725, 25</value>
   </data>
   <data name="txtCamera1.TabIndex" type="System.Int32, mscorlib">
     <value>5</value>
@@ -490,7 +490,7 @@
     <value>txtCamera1</value>
   </data>
   <data name="&gt;&gt;txtCamera1.Type" xml:space="preserve">
-    <value>STM_AnNinh.Controls.AppTextBox, CMS-AIS, Version=12.4.0.1, Culture=neutral, PublicKeyToken=null</value>
+    <value>System.Windows.Forms.TextBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;txtCamera1.Parent" xml:space="preserve">
     <value>panel1</value>
@@ -499,7 +499,7 @@
     <value>0</value>
   </data>
   <data name="btnCamera1_ThietLap.Dock" type="System.Windows.Forms.DockStyle, System.Windows.Forms">
-    <value>Right</value>
+    <value>None</value>
   </data>
   <data name="btnCamera1_ThietLap.FlatStyle" type="System.Windows.Forms.FlatStyle, System.Windows.Forms">
     <value>Flat</value>
@@ -507,28 +507,14 @@
   <data name="btnCamera1_ThietLap.Font" type="System.Drawing.Font, System.Drawing">
     <value>Segoe UI, 9.75pt</value>
   </data>
-  <data name="btnCamera1_ThietLap.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
-    <value>
-        iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAABGdBTUEAALGPC/xhBQAAACBjSFJNAAB6
-        JgAAgIQAAPoAAACA6AAAdTAAAOpgAAA6mAAAF3CculE8AAAACXBIWXMAAA64AAAOuAFqQfVbAAABpklE
-        QVQ4T72SvUtCYRTG/Teag9YGg5qCQqhwqbHFaGmqqIwGt0wKqeu9ZlgXDYW8eqUvpWiIKDAIIQQHg4as
-        iIJo8F944jlwX7qVYx14eL/O+Z0PXo/nP+z05AS5nI3pmQXoehzf39uaZVloNO5Qr9dxcX6OlZUIRoZH
-        2gMYEAqFxNFRPG7AtguixWDwd4CmaaCODg9F3BuGDtM05czsVKVSkTdXMB0CEwFMxcrQ7GtksxnJWq1W
-        0Ww2UavVJJBt8Mx5uADM4vP5EDBuMRapgW1QdGYgART9uLISF4Dm9XrR0dmDgfGwKpsVcCWMd9TXPaUA
-        LHltbh7FdBrlUhml45IreDO1Bz1lKWnZfXlTADpdra7icmdHAtknS+W9f/0G3o17DJqPGM2/YvKshdnL
-        lsxKzYOOzqTtQkHoLoD+jMHdN/itd4wVPwTyA+BkdoZIAFsbWrtG98YTehMvLghjFIA05y8kk0kF4dkX
-        vkJX5EEgfVsv6DdfBZTYTklSNQd+HGbkyjaYgT8xGM1gLnaAJaOIUDwvWtbT8qaCHeM3pqLR6O8Of2Gf
-        NIrMqP1TJHgAAAAASUVORK5CYII=
-</value>
-  </data>
   <data name="btnCamera1_ThietLap.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
     <value>NoControl</value>
   </data>
   <data name="btnCamera1_ThietLap.Location" type="System.Drawing.Point, System.Drawing">
-    <value>812, 0</value>
+    <value>812, 3</value>
   </data>
   <data name="btnCamera1_ThietLap.Size" type="System.Drawing.Size, System.Drawing">
-    <value>28, 31</value>
+    <value>28, 25</value>
   </data>
   <data name="btnCamera1_ThietLap.TabIndex" type="System.Int32, mscorlib">
     <value>10</value>
@@ -540,7 +526,7 @@
     <value>btnCamera1_ThietLap</value>
   </data>
   <data name="&gt;&gt;btnCamera1_ThietLap.Type" xml:space="preserve">
-    <value>STM_AnNinh.Controls.AppButton, CMS-AIS, Version=12.4.0.1, Culture=neutral, PublicKeyToken=null</value>
+    <value>FontAwesome.Sharp.IconButton, FontAwesome.Sharp, Version=6.3.0.0, Culture=neutral, PublicKeyToken=d16d1e4e568ec10f</value>
   </data>
   <data name="&gt;&gt;btnCamera1_ThietLap.Parent" xml:space="preserve">
     <value>panel1</value>
@@ -549,95 +535,22 @@
     <value>1</value>
   </data>
   <data name="btnCamera1_Setting.Dock" type="System.Windows.Forms.DockStyle, System.Windows.Forms">
-    <value>Right</value>
+    <value>None</value>
   </data>
   <data name="btnCamera1_Setting.FlatStyle" type="System.Windows.Forms.FlatStyle, System.Windows.Forms">
     <value>Flat</value>
   </data>
   <data name="btnCamera1_Setting.Font" type="System.Drawing.Font, System.Drawing">
-    <value>Segoe UI, 9pt, style=Bold</value>
-  </data>
-  <data name="btnCamera1_Setting.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
-    <value>
-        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
-        rRCIOwAAAABJRU5ErkJggg==
-</value>
+    <value>Segoe UI, 9.75pt</value>
   </data>
   <data name="btnCamera1_Setting.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
     <value>NoControl</value>
   </data>
   <data name="btnCamera1_Setting.Location" type="System.Drawing.Point, System.Drawing">
-    <value>840, 0</value>
+    <value>840, 3</value>
   </data>
   <data name="btnCamera1_Setting.Size" type="System.Drawing.Size, System.Drawing">
-    <value>28, 31</value>
+    <value>28, 25</value>
   </data>
   <data name="btnCamera1_Setting.TabIndex" type="System.Int32, mscorlib">
     <value>12</value>
@@ -646,7 +559,7 @@
     <value>btnCamera1_Setting</value>
   </data>
   <data name="&gt;&gt;btnCamera1_Setting.Type" xml:space="preserve">
-    <value>STM_AnNinh.Controls.AppButton, CMS-AIS, Version=12.4.0.1, Culture=neutral, PublicKeyToken=null</value>
+    <value>FontAwesome.Sharp.IconButton, FontAwesome.Sharp, Version=6.3.0.0, Culture=neutral, PublicKeyToken=d16d1e4e568ec10f</value>
   </data>
   <data name="&gt;&gt;btnCamera1_Setting.Parent" xml:space="preserve">
     <value>panel1</value>
@@ -679,16 +592,16 @@
     <value>2</value>
   </data>
   <data name="txtCamera2.Dock" type="System.Windows.Forms.DockStyle, System.Windows.Forms">
-    <value>Fill</value>
+    <value>None</value>
   </data>
   <data name="txtCamera2.Font" type="System.Drawing.Font, System.Drawing">
     <value>Segoe UI, 9.75pt</value>
   </data>
   <data name="txtCamera2.Location" type="System.Drawing.Point, System.Drawing">
-    <value>87, 0</value>
+    <value>87, 3</value>
   </data>
   <data name="txtCamera2.Size" type="System.Drawing.Size, System.Drawing">
-    <value>725, 31</value>
+    <value>725, 25</value>
   </data>
   <data name="txtCamera2.TabIndex" type="System.Int32, mscorlib">
     <value>4</value>
@@ -697,7 +610,7 @@
     <value>txtCamera2</value>
   </data>
   <data name="&gt;&gt;txtCamera2.Type" xml:space="preserve">
-    <value>STM_AnNinh.Controls.AppTextBox, CMS-AIS, Version=12.4.0.1, Culture=neutral, PublicKeyToken=null</value>
+    <value>System.Windows.Forms.TextBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;txtCamera2.Parent" xml:space="preserve">
     <value>panel2</value>
@@ -706,7 +619,7 @@
     <value>0</value>
   </data>
   <data name="btnCamera2_ThietLap.Dock" type="System.Windows.Forms.DockStyle, System.Windows.Forms">
-    <value>Right</value>
+    <value>None</value>
   </data>
   <data name="btnCamera2_ThietLap.FlatStyle" type="System.Windows.Forms.FlatStyle, System.Windows.Forms">
     <value>Flat</value>
@@ -714,40 +627,23 @@
   <data name="btnCamera2_ThietLap.Font" type="System.Drawing.Font, System.Drawing">
     <value>Segoe UI, 9.75pt</value>
   </data>
-  <data name="btnCamera2_ThietLap.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
-    <value>
-        iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAABGdBTUEAALGPC/xhBQAAACBjSFJNAAB6
-        JgAAgIQAAPoAAACA6AAAdTAAAOpgAAA6mAAAF3CculE8AAAACXBIWXMAAA64AAAOuAFqQfVbAAABpklE
-        QVQ4T72SvUtCYRTG/Teag9YGg5qCQqhwqbHFaGmqqIwGt0wKqeu9ZlgXDYW8eqUvpWiIKDAIIQQHg4as
-        iIJo8F944jlwX7qVYx14eL/O+Z0PXo/nP+z05AS5nI3pmQXoehzf39uaZVloNO5Qr9dxcX6OlZUIRoZH
-        2gMYEAqFxNFRPG7AtguixWDwd4CmaaCODg9F3BuGDtM05czsVKVSkTdXMB0CEwFMxcrQ7GtksxnJWq1W
-        0Ww2UavVJJBt8Mx5uADM4vP5EDBuMRapgW1QdGYgART9uLISF4Dm9XrR0dmDgfGwKpsVcCWMd9TXPaUA
-        LHltbh7FdBrlUhml45IreDO1Bz1lKWnZfXlTADpdra7icmdHAtknS+W9f/0G3o17DJqPGM2/YvKshdnL
-        lsxKzYOOzqTtQkHoLoD+jMHdN/itd4wVPwTyA+BkdoZIAFsbWrtG98YTehMvLghjFIA05y8kk0kF4dkX
-        vkJX5EEgfVsv6DdfBZTYTklSNQd+HGbkyjaYgT8xGM1gLnaAJaOIUDwvWtbT8qaCHeM3pqLR6O8Of2Gf
-        NIrMqP1TJHgAAAAASUVORK5CYII=
-</value>
-  </data>
   <data name="btnCamera2_ThietLap.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
     <value>NoControl</value>
   </data>
   <data name="btnCamera2_ThietLap.Location" type="System.Drawing.Point, System.Drawing">
-    <value>812, 0</value>
+    <value>812, 3</value>
   </data>
   <data name="btnCamera2_ThietLap.Size" type="System.Drawing.Size, System.Drawing">
-    <value>28, 31</value>
+    <value>28, 25</value>
   </data>
   <data name="btnCamera2_ThietLap.TabIndex" type="System.Int32, mscorlib">
     <value>8</value>
-  </data>
-  <data name="btnCamera2_ThietLap.TextImageRelation" type="System.Windows.Forms.TextImageRelation, System.Windows.Forms">
-    <value>ImageBeforeText</value>
   </data>
   <data name="&gt;&gt;btnCamera2_ThietLap.Name" xml:space="preserve">
     <value>btnCamera2_ThietLap</value>
   </data>
   <data name="&gt;&gt;btnCamera2_ThietLap.Type" xml:space="preserve">
-    <value>STM_AnNinh.Controls.AppButton, CMS-AIS, Version=12.4.0.1, Culture=neutral, PublicKeyToken=null</value>
+    <value>System.Windows.Forms.Button, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;btnCamera2_ThietLap.Parent" xml:space="preserve">
     <value>panel2</value>
@@ -756,95 +652,22 @@
     <value>1</value>
   </data>
   <data name="btnCamera2_Setting.Dock" type="System.Windows.Forms.DockStyle, System.Windows.Forms">
-    <value>Right</value>
+    <value>None</value>
   </data>
   <data name="btnCamera2_Setting.FlatStyle" type="System.Windows.Forms.FlatStyle, System.Windows.Forms">
     <value>Flat</value>
   </data>
   <data name="btnCamera2_Setting.Font" type="System.Drawing.Font, System.Drawing">
-    <value>Segoe UI, 9pt, style=Bold</value>
-  </data>
-  <data name="btnCamera2_Setting.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
-    <value>
-        iVBORw0KGgoAAAANSUhEUgAAACgAAAAoCAYAAACM/rhtAAAABGdBTUEAALGOfPtRkwAAACBjSFJNAACH
-        DwAAjA8AAP1SAACBQAAAfXkAAOmLAAA85QAAGcxzPIV3AAAKOWlDQ1BQaG90b3Nob3AgSUNDIHByb2Zp
-        bGUAAEjHnZZ3VFTXFofPvXd6oc0w0hl6ky4wgPQuIB0EURhmBhjKAMMMTWyIqEBEEREBRZCggAGjoUis
-        iGIhKKhgD0gQUGIwiqioZEbWSnx5ee/l5ffHvd/aZ+9z99l7n7UuACRPHy4vBZYCIJkn4Ad6ONNXhUfQ
-        sf0ABniAAaYAMFnpqb5B7sFAJC83F3q6yAn8i94MAUj8vmXo6U+ng/9P0qxUvgAAyF/E5mxOOkvE+SJO
-        yhSkiu0zIqbGJIoZRomZL0pQxHJijlvkpZ99FtlRzOxkHlvE4pxT2clsMfeIeHuGkCNixEfEBRlcTqaI
-        b4tYM0mYzBXxW3FsMoeZDgCKJLYLOKx4EZuImMQPDnQR8XIAcKS4LzjmCxZwsgTiQ7mkpGbzuXHxArou
-        S49uam3NoHtyMpM4AoGhP5OVyOSz6S4pyalMXjYAi2f+LBlxbemiIluaWltaGpoZmX5RqP+6+Dcl7u0i
-        vQr43DOI1veH7a/8UuoAYMyKarPrD1vMfgA6tgIgd/8Pm+YhACRFfWu/8cV5aOJ5iRcIUm2MjTMzM424
-        HJaRuKC/6386/A198T0j8Xa/l4fuyollCpMEdHHdWClJKUI+PT2VyeLQDf88xP848K/zWBrIieXwOTxR
-        RKhoyri8OFG7eWyugJvCo3N5/6mJ/zDsT1qca5Eo9Z8ANcoISN2gAuTnPoCiEAESeVDc9d/75oMPBeKb
-        F6Y6sTj3nwX9+65wifiRzo37HOcSGExnCfkZi2viawnQgAAkARXIAxWgAXSBITADVsAWOAI3sAL4gWAQ
-        DtYCFogHyYAPMkEu2AwKQBHYBfaCSlAD6kEjaAEnQAc4DS6Ay+A6uAnugAdgBIyD52AGvAHzEARhITJE
-        geQhVUgLMoDMIAZkD7lBPlAgFA5FQ3EQDxJCudAWqAgqhSqhWqgR+hY6BV2ArkID0D1oFJqCfoXewwhM
-        gqmwMqwNG8MM2An2hoPhNXAcnAbnwPnwTrgCroOPwe3wBfg6fAcegZ/DswhAiAgNUUMMEQbigvghEUgs
-        wkc2IIVIOVKHtCBdSC9yCxlBppF3KAyKgqKjDFG2KE9UCIqFSkNtQBWjKlFHUe2oHtQt1ChqBvUJTUYr
-        oQ3QNmgv9Cp0HDoTXYAuRzeg29CX0HfQ4+g3GAyGhtHBWGE8MeGYBMw6TDHmAKYVcx4zgBnDzGKxWHms
-        AdYO64dlYgXYAux+7DHsOewgdhz7FkfEqeLMcO64CBwPl4crxzXhzuIGcRO4ebwUXgtvg/fDs/HZ+BJ8
-        Pb4LfwM/jp8nSBN0CHaEYEICYTOhgtBCuER4SHhFJBLVidbEACKXuIlYQTxOvEIcJb4jyZD0SS6kSJKQ
-        tJN0hHSedI/0ikwma5MdyRFkAXknuZF8kfyY/FaCImEk4SXBltgoUSXRLjEo8UISL6kl6SS5VjJHslzy
-        pOQNyWkpvJS2lIsUU2qDVJXUKalhqVlpirSptJ90snSxdJP0VelJGayMtoybDFsmX+awzEWZMQpC0aC4
-        UFiULZR6yiXKOBVD1aF6UROoRdRvqP3UGVkZ2WWyobJZslWyZ2RHaAhNm+ZFS6KV0E7QhmjvlygvcVrC
-        WbJjScuSwSVzcopyjnIcuUK5Vrk7cu/l6fJu8onyu+U75B8poBT0FQIUMhUOKlxSmFakKtoqshQLFU8o
-        3leClfSVApXWKR1W6lOaVVZR9lBOVd6vfFF5WoWm4qiSoFKmclZlSpWiaq/KVS1TPaf6jC5Ld6In0Svo
-        PfQZNSU1TzWhWq1av9q8uo56iHqeeqv6Iw2CBkMjVqNMo1tjRlNV01czV7NZ874WXouhFa+1T6tXa05b
-        RztMe5t2h/akjpyOl06OTrPOQ12yroNumm6d7m09jB5DL1HvgN5NfVjfQj9ev0r/hgFsYGnANThgMLAU
-        vdR6KW9p3dJhQ5Khk2GGYbPhqBHNyMcoz6jD6IWxpnGE8W7jXuNPJhYmSSb1Jg9MZUxXmOaZdpn+aqZv
-        xjKrMrttTjZ3N99o3mn+cpnBMs6yg8vuWlAsfC22WXRbfLS0suRbtlhOWWlaRVtVWw0zqAx/RjHjijXa
-        2tl6o/Vp63c2ljYCmxM2v9ga2ibaNtlOLtdZzllev3zMTt2OaVdrN2JPt4+2P2Q/4qDmwHSoc3jiqOHI
-        dmxwnHDSc0pwOub0wtnEme/c5jznYuOy3uW8K+Lq4Vro2u8m4xbiVun22F3dPc692X3Gw8Jjncd5T7Sn
-        t+duz2EvZS+WV6PXzAqrFetX9HiTvIO8K72f+Oj78H26fGHfFb57fB+u1FrJW9nhB/y8/Pb4PfLX8U/z
-        /z4AE+AfUBXwNNA0MDewN4gSFBXUFPQm2Dm4JPhBiG6IMKQ7VDI0MrQxdC7MNaw0bGSV8ar1q66HK4Rz
-        wzsjsBGhEQ0Rs6vdVu9dPR5pEVkQObRGZ03WmqtrFdYmrT0TJRnFjDoZjY4Oi26K/sD0Y9YxZ2O8Yqpj
-        ZlgurH2s52xHdhl7imPHKeVMxNrFlsZOxtnF7YmbineIL4+f5rpwK7kvEzwTahLmEv0SjyQuJIUltSbj
-        kqOTT/FkeIm8nhSVlKyUgVSD1ILUkTSbtL1pM3xvfkM6lL4mvVNAFf1M9Ql1hVuFoxn2GVUZbzNDM09m
-        SWfxsvqy9bN3ZE/kuOd8vQ61jrWuO1ctd3Pu6Hqn9bUboA0xG7o3amzM3zi+yWPT0c2EzYmbf8gzySvN
-        e70lbEtXvnL+pvyxrR5bmwskCvgFw9tst9VsR23nbu/fYb5j/45PhezCa0UmReVFH4pZxde+Mv2q4quF
-        nbE7+0ssSw7uwuzi7Rra7bD7aKl0aU7p2B7fPe1l9LLCstd7o/ZeLV9WXrOPsE+4b6TCp6Jzv+b+Xfs/
-        VMZX3qlyrmqtVqreUT13gH1g8KDjwZYa5ZqimveHuIfu1nrUttdp15UfxhzOOPy0PrS+92vG140NCg1F
-        DR+P8I6MHA082tNo1djYpNRU0gw3C5unjkUeu/mN6zedLYYtta201qLj4Ljw+LNvo78dOuF9ovsk42TL
-        d1rfVbdR2grbofbs9pmO+I6RzvDOgVMrTnV32Xa1fW/0/ZHTaqerzsieKTlLOJt/duFczrnZ86nnpy/E
-        XRjrjup+cHHVxds9AT39l7wvXbnsfvlir1PvuSt2V05ftbl66hrjWsd1y+vtfRZ9bT9Y/NDWb9nffsPq
-        RudN65tdA8sHzg46DF645Xrr8m2v29fvrLwzMBQydHc4cnjkLvvu5L2key/vZ9yff7DpIfph4SOpR+WP
-        lR7X/aj3Y+uI5ciZUdfRvidBTx6Mscae/5T+04fx/Kfkp+UTqhONk2aTp6fcp24+W/1s/Hnq8/npgp+l
-        f65+ofviu18cf+mbWTUz/pL/cuHX4lfyr468Xva6e9Z/9vGb5Dfzc4Vv5d8efcd41/s+7P3EfOYH7IeK
-        j3ofuz55f3q4kLyw8Bv3hPP74uYdwgAAAAlwSFlzAAALDAAACwwBP0AiyAAABTFJREFUWEfNmEtIXFcY
-        x79AQBQKAesqS62SGkRNQVRqVdwoiRDqRkH3EVpwoShdNHRtiojbUpBsRFLwlRhjolFHo4nx/UjiK2ri
-        I47vx6jRr/xP/IbDOXdGSqg68HMY7zn3+53/+e7M5RIz00Xmy58vr0tEdJmIgojoChEFE1HIGYOaqA0H
-        uFwSwUtFRUXfuN3uPw8PDxf5nF4ej2d5dHT0r7CwsO+J6FsiChDBy6urq2XHx8d8EXC5XP8QUYySPBEM
-        Ojg4cB8dHfFFYHNzc5uIfiai70TwyufPn/kicHh4qCCiX4joBxEMPjg44PNmf39fsbe3B6nfiOhHEQyR
-        g+eFx+NR7O7u8s7ODqR+J6KfvIKwPi8gBba3t3lra0txIpjsFZRBZw3SApDa3NxUbGxs2IKwP2skLUit
-        r68r1tbW2O1224Jif1YgJQCp1dVVBcRWVlb406dPtqBMkEn/J0gJQApCIrW8vMxLS0u8uLhoC8okffJp
-        zM7O8sTEBE9PT/PCwoIqZI4xQUqSFIR0KZwDfPz40RaUiU7IKk1evHjB9+/f54cPH3JPTw+/e/dOnRxp
-        mGMlJSBCIoU5wocPH3h+ft4WlMk6skJfNDY28u3btzk1NZXLysrU59evX/PU1JQqBhFJSE/JlBHm5ubU
-        rrx//94WlJPoyCp98ejRI87KyuLQ0FAODw/nvLw8rqys5CdPnnB/f7/aehQWKV0IMiIkUjMzM2oOsARl
-        //U+OA0klp2dzWFhYRwREcHXrl3jGzducEFBAVdXV3NLSwsPDAyoREVEZERIpDBmcnJSgb62BLE6Ez1+
-        J5AgBCF3/fp1jo6OVoIgLS2N7927x62trTwyMqIEREiXEjFIoYfB27dvbUGJ3IzeH7g4cnJyODIykmNi
-        Yjg+Pp6TkpI4OTlZvSckJHB+fr66mCAlQrqUiEHqzZs3ivHxcVtQX50T0hs6dXV1SjAqKorj4uI4JSWF
-        MzIy+NatW3zz5k3OzMzk8vJyJQEpf0JjY2M8OjqqQOKWoL46J6Q/dGpra5UgtjYxMZHT09PVRYP/lZaW
-        qsLoVSwQYpASMZESMUgNDw8rhoaGbEFZnRPSGyYQzM3N5djYWLWlSKyoqEhtKcTQBlgIpCCkJwUhkYLQ
-        4OCgF1xYlqCsTke2wBfNzc18584ddVFgS3Hl6mIYYyYEGUFk8JUk9PX1KSxBWaEevRPSJwAnLCws5Lt3
-        7yoZbCWSxThzy0RGhEREwBd8b2+v4tWrV7ag3qBOSDEzBRSTxDEfx/WtMmV0EV3o5cuXCvxkAkvQqbhT
-        b+gp4N1fMmYquogu093drfpWxxI0BfTeMIsKemEdJwkR0WW6uroUnZ2dFpagPwmnBPSC/tBFRMblcik6
-        Ojp8Ygn6EzFXrxf0l4KIiEx7e7sjbW1tXp4/f66wBH3JiJBZUE/ALGgWl6Im+J0WcGOhYwk69YWvlTsV
-        1Yv5K/zs2TMvT58+9YklqG+Tk5hI+St+mgi+2HVw3+gEjlmC+nbpCYmIU0Gnok4CTU1N/xlL0CklETOF
-        zBWbJwePHz/+Kk4EvY8+gpubm9f0pEwZsyjupgXcuPoD942noY9/8OCBx3x4dKWysvJvPSUzDScZs4hO
-        Q0ODor6+/lRkrMwtLi4eJKJf9cdvQVevXo2sqKioq6mp2dLTEimzsF4cN65fC85TVVW1V1JSMhQYGPgH
-        EWURUbgI4oE1HmLHnhzAw0NEjD44S1ATycEBLiEiiCf8ASeS4Spa7D+aFFfS2YBaqInacIBLwL/T+cZK
-        rRCIOwAAAABJRU5ErkJggg==
-</value>
+    <value>Segoe UI, 9.75pt</value>
   </data>
   <data name="btnCamera2_Setting.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
     <value>NoControl</value>
   </data>
   <data name="btnCamera2_Setting.Location" type="System.Drawing.Point, System.Drawing">
-    <value>840, 0</value>
+    <value>840, 3</value>
   </data>
   <data name="btnCamera2_Setting.Size" type="System.Drawing.Size, System.Drawing">
-    <value>28, 31</value>
+    <value>28, 25</value>
   </data>
   <data name="btnCamera2_Setting.TabIndex" type="System.Int32, mscorlib">
     <value>11</value>
@@ -853,7 +676,7 @@
     <value>btnCamera2_Setting</value>
   </data>
   <data name="&gt;&gt;btnCamera2_Setting.Type" xml:space="preserve">
-    <value>STM_AnNinh.Controls.AppButton, CMS-AIS, Version=12.4.0.1, Culture=neutral, PublicKeyToken=null</value>
+    <value>System.Windows.Forms.Button, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;btnCamera2_Setting.Parent" xml:space="preserve">
     <value>panel2</value>
@@ -886,16 +709,16 @@
     <value>6</value>
   </data>
   <data name="txtCamera3.Dock" type="System.Windows.Forms.DockStyle, System.Windows.Forms">
-    <value>Fill</value>
+    <value>None</value>
   </data>
   <data name="txtCamera3.Font" type="System.Drawing.Font, System.Drawing">
     <value>Segoe UI, 9.75pt</value>
   </data>
   <data name="txtCamera3.Location" type="System.Drawing.Point, System.Drawing">
-    <value>87, 0</value>
+    <value>87, 3</value>
   </data>
   <data name="txtCamera3.Size" type="System.Drawing.Size, System.Drawing">
-    <value>725, 31</value>
+    <value>725, 25</value>
   </data>
   <data name="txtCamera3.TabIndex" type="System.Int32, mscorlib">
     <value>14</value>
@@ -904,7 +727,7 @@
     <value>txtCamera3</value>
   </data>
   <data name="&gt;&gt;txtCamera3.Type" xml:space="preserve">
-    <value>STM_AnNinh.Controls.AppTextBox, CMS-AIS, Version=12.4.0.1, Culture=neutral, PublicKeyToken=null</value>
+    <value>System.Windows.Forms.TextBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;txtCamera3.Parent" xml:space="preserve">
     <value>panel3</value>
@@ -913,7 +736,7 @@
     <value>0</value>
   </data>
   <data name="btnCamera3_ThietLap.Dock" type="System.Windows.Forms.DockStyle, System.Windows.Forms">
-    <value>Right</value>
+    <value>None</value>
   </data>
   <data name="btnCamera3_ThietLap.FlatStyle" type="System.Windows.Forms.FlatStyle, System.Windows.Forms">
     <value>Flat</value>
@@ -921,40 +744,23 @@
   <data name="btnCamera3_ThietLap.Font" type="System.Drawing.Font, System.Drawing">
     <value>Segoe UI, 9.75pt</value>
   </data>
-  <data name="btnCamera3_ThietLap.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
-    <value>
-        iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAABGdBTUEAALGPC/xhBQAAACBjSFJNAAB6
-        JgAAgIQAAPoAAACA6AAAdTAAAOpgAAA6mAAAF3CculE8AAAACXBIWXMAAA64AAAOuAFqQfVbAAABpklE
-        QVQ4T72SvUtCYRTG/Teag9YGg5qCQqhwqbHFaGmqqIwGt0wKqeu9ZlgXDYW8eqUvpWiIKDAIIQQHg4as
-        iIJo8F944jlwX7qVYx14eL/O+Z0PXo/nP+z05AS5nI3pmQXoehzf39uaZVloNO5Qr9dxcX6OlZUIRoZH
-        2gMYEAqFxNFRPG7AtguixWDwd4CmaaCODg9F3BuGDtM05czsVKVSkTdXMB0CEwFMxcrQ7GtksxnJWq1W
-        0Ww2UavVJJBt8Mx5uADM4vP5EDBuMRapgW1QdGYgART9uLISF4Dm9XrR0dmDgfGwKpsVcCWMd9TXPaUA
-        LHltbh7FdBrlUhml45IreDO1Bz1lKWnZfXlTADpdra7icmdHAtknS+W9f/0G3o17DJqPGM2/YvKshdnL
-        lsxKzYOOzqTtQkHoLoD+jMHdN/itd4wVPwTyA+BkdoZIAFsbWrtG98YTehMvLghjFIA05y8kk0kF4dkX
-        vkJX5EEgfVsv6DdfBZTYTklSNQd+HGbkyjaYgT8xGM1gLnaAJaOIUDwvWtbT8qaCHeM3pqLR6O8Of2Gf
-        NIrMqP1TJHgAAAAASUVORK5CYII=
-</value>
-  </data>
   <data name="btnCamera3_ThietLap.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
     <value>NoControl</value>
   </data>
   <data name="btnCamera3_ThietLap.Location" type="System.Drawing.Point, System.Drawing">
-    <value>812, 0</value>
+    <value>812, 3</value>
   </data>
   <data name="btnCamera3_ThietLap.Size" type="System.Drawing.Size, System.Drawing">
-    <value>28, 31</value>
+    <value>28, 25</value>
   </data>
   <data name="btnCamera3_ThietLap.TabIndex" type="System.Int32, mscorlib">
     <value>15</value>
-  </data>
-  <data name="btnCamera3_ThietLap.TextImageRelation" type="System.Windows.Forms.TextImageRelation, System.Windows.Forms">
-    <value>ImageBeforeText</value>
   </data>
   <data name="&gt;&gt;btnCamera3_ThietLap.Name" xml:space="preserve">
     <value>btnCamera3_ThietLap</value>
   </data>
   <data name="&gt;&gt;btnCamera3_ThietLap.Type" xml:space="preserve">
-    <value>STM_AnNinh.Controls.AppButton, CMS-AIS, Version=12.4.0.1, Culture=neutral, PublicKeyToken=null</value>
+    <value>System.Windows.Forms.Button, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;btnCamera3_ThietLap.Parent" xml:space="preserve">
     <value>panel3</value>
@@ -963,95 +769,22 @@
     <value>1</value>
   </data>
   <data name="btnCamera3_Setting.Dock" type="System.Windows.Forms.DockStyle, System.Windows.Forms">
-    <value>Right</value>
+    <value>None</value>
   </data>
   <data name="btnCamera3_Setting.FlatStyle" type="System.Windows.Forms.FlatStyle, System.Windows.Forms">
     <value>Flat</value>
   </data>
   <data name="btnCamera3_Setting.Font" type="System.Drawing.Font, System.Drawing">
-    <value>Segoe UI, 9pt, style=Bold</value>
-  </data>
-  <data name="btnCamera3_Setting.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
-    <value>
-        iVBORw0KGgoAAAANSUhEUgAAACgAAAAoCAYAAACM/rhtAAAABGdBTUEAALGOfPtRkwAAACBjSFJNAACH
-        DwAAjA8AAP1SAACBQAAAfXkAAOmLAAA85QAAGcxzPIV3AAAKOWlDQ1BQaG90b3Nob3AgSUNDIHByb2Zp
-        bGUAAEjHnZZ3VFTXFofPvXd6oc0w0hl6ky4wgPQuIB0EURhmBhjKAMMMTWyIqEBEEREBRZCggAGjoUis
-        iGIhKKhgD0gQUGIwiqioZEbWSnx5ee/l5ffHvd/aZ+9z99l7n7UuACRPHy4vBZYCIJkn4Ad6ONNXhUfQ
-        sf0ABniAAaYAMFnpqb5B7sFAJC83F3q6yAn8i94MAUj8vmXo6U+ng/9P0qxUvgAAyF/E5mxOOkvE+SJO
-        yhSkiu0zIqbGJIoZRomZL0pQxHJijlvkpZ99FtlRzOxkHlvE4pxT2clsMfeIeHuGkCNixEfEBRlcTqaI
-        b4tYM0mYzBXxW3FsMoeZDgCKJLYLOKx4EZuImMQPDnQR8XIAcKS4LzjmCxZwsgTiQ7mkpGbzuXHxArou
-        S49uam3NoHtyMpM4AoGhP5OVyOSz6S4pyalMXjYAi2f+LBlxbemiIluaWltaGpoZmX5RqP+6+Dcl7u0i
-        vQr43DOI1veH7a/8UuoAYMyKarPrD1vMfgA6tgIgd/8Pm+YhACRFfWu/8cV5aOJ5iRcIUm2MjTMzM424
-        HJaRuKC/6386/A198T0j8Xa/l4fuyollCpMEdHHdWClJKUI+PT2VyeLQDf88xP848K/zWBrIieXwOTxR
-        RKhoyri8OFG7eWyugJvCo3N5/6mJ/zDsT1qca5Eo9Z8ANcoISN2gAuTnPoCiEAESeVDc9d/75oMPBeKb
-        F6Y6sTj3nwX9+65wifiRzo37HOcSGExnCfkZi2viawnQgAAkARXIAxWgAXSBITADVsAWOAI3sAL4gWAQ
-        DtYCFogHyYAPMkEu2AwKQBHYBfaCSlAD6kEjaAEnQAc4DS6Ay+A6uAnugAdgBIyD52AGvAHzEARhITJE
-        geQhVUgLMoDMIAZkD7lBPlAgFA5FQ3EQDxJCudAWqAgqhSqhWqgR+hY6BV2ArkID0D1oFJqCfoXewwhM
-        gqmwMqwNG8MM2An2hoPhNXAcnAbnwPnwTrgCroOPwe3wBfg6fAcegZ/DswhAiAgNUUMMEQbigvghEUgs
-        wkc2IIVIOVKHtCBdSC9yCxlBppF3KAyKgqKjDFG2KE9UCIqFSkNtQBWjKlFHUe2oHtQt1ChqBvUJTUYr
-        oQ3QNmgv9Cp0HDoTXYAuRzeg29CX0HfQ4+g3GAyGhtHBWGE8MeGYBMw6TDHmAKYVcx4zgBnDzGKxWHms
-        AdYO64dlYgXYAux+7DHsOewgdhz7FkfEqeLMcO64CBwPl4crxzXhzuIGcRO4ebwUXgtvg/fDs/HZ+BJ8
-        Pb4LfwM/jp8nSBN0CHaEYEICYTOhgtBCuER4SHhFJBLVidbEACKXuIlYQTxOvEIcJb4jyZD0SS6kSJKQ
-        tJN0hHSedI/0ikwma5MdyRFkAXknuZF8kfyY/FaCImEk4SXBltgoUSXRLjEo8UISL6kl6SS5VjJHslzy
-        pOQNyWkpvJS2lIsUU2qDVJXUKalhqVlpirSptJ90snSxdJP0VelJGayMtoybDFsmX+awzEWZMQpC0aC4
-        UFiULZR6yiXKOBVD1aF6UROoRdRvqP3UGVkZ2WWyobJZslWyZ2RHaAhNm+ZFS6KV0E7QhmjvlygvcVrC
-        WbJjScuSwSVzcopyjnIcuUK5Vrk7cu/l6fJu8onyu+U75B8poBT0FQIUMhUOKlxSmFakKtoqshQLFU8o
-        3leClfSVApXWKR1W6lOaVVZR9lBOVd6vfFF5WoWm4qiSoFKmclZlSpWiaq/KVS1TPaf6jC5Ld6In0Svo
-        PfQZNSU1TzWhWq1av9q8uo56iHqeeqv6Iw2CBkMjVqNMo1tjRlNV01czV7NZ874WXouhFa+1T6tXa05b
-        RztMe5t2h/akjpyOl06OTrPOQ12yroNumm6d7m09jB5DL1HvgN5NfVjfQj9ev0r/hgFsYGnANThgMLAU
-        vdR6KW9p3dJhQ5Khk2GGYbPhqBHNyMcoz6jD6IWxpnGE8W7jXuNPJhYmSSb1Jg9MZUxXmOaZdpn+aqZv
-        xjKrMrttTjZ3N99o3mn+cpnBMs6yg8vuWlAsfC22WXRbfLS0suRbtlhOWWlaRVtVWw0zqAx/RjHjijXa
-        2tl6o/Vp63c2ljYCmxM2v9ga2ibaNtlOLtdZzllev3zMTt2OaVdrN2JPt4+2P2Q/4qDmwHSoc3jiqOHI
-        dmxwnHDSc0pwOub0wtnEme/c5jznYuOy3uW8K+Lq4Vro2u8m4xbiVun22F3dPc692X3Gw8Jjncd5T7Sn
-        t+duz2EvZS+WV6PXzAqrFetX9HiTvIO8K72f+Oj78H26fGHfFb57fB+u1FrJW9nhB/y8/Pb4PfLX8U/z
-        /z4AE+AfUBXwNNA0MDewN4gSFBXUFPQm2Dm4JPhBiG6IMKQ7VDI0MrQxdC7MNaw0bGSV8ar1q66HK4Rz
-        wzsjsBGhEQ0Rs6vdVu9dPR5pEVkQObRGZ03WmqtrFdYmrT0TJRnFjDoZjY4Oi26K/sD0Y9YxZ2O8Yqpj
-        ZlgurH2s52xHdhl7imPHKeVMxNrFlsZOxtnF7YmbineIL4+f5rpwK7kvEzwTahLmEv0SjyQuJIUltSbj
-        kqOTT/FkeIm8nhSVlKyUgVSD1ILUkTSbtL1pM3xvfkM6lL4mvVNAFf1M9Ql1hVuFoxn2GVUZbzNDM09m
-        SWfxsvqy9bN3ZE/kuOd8vQ61jrWuO1ctd3Pu6Hqn9bUboA0xG7o3amzM3zi+yWPT0c2EzYmbf8gzySvN
-        e70lbEtXvnL+pvyxrR5bmwskCvgFw9tst9VsR23nbu/fYb5j/45PhezCa0UmReVFH4pZxde+Mv2q4quF
-        nbE7+0ssSw7uwuzi7Rra7bD7aKl0aU7p2B7fPe1l9LLCstd7o/ZeLV9WXrOPsE+4b6TCp6Jzv+b+Xfs/
-        VMZX3qlyrmqtVqreUT13gH1g8KDjwZYa5ZqimveHuIfu1nrUttdp15UfxhzOOPy0PrS+92vG140NCg1F
-        DR+P8I6MHA082tNo1djYpNRU0gw3C5unjkUeu/mN6zedLYYtta201qLj4Ljw+LNvo78dOuF9ovsk42TL
-        d1rfVbdR2grbofbs9pmO+I6RzvDOgVMrTnV32Xa1fW/0/ZHTaqerzsieKTlLOJt/duFczrnZ86nnpy/E
-        XRjrjup+cHHVxds9AT39l7wvXbnsfvlir1PvuSt2V05ftbl66hrjWsd1y+vtfRZ9bT9Y/NDWb9nffsPq
-        RudN65tdA8sHzg46DF645Xrr8m2v29fvrLwzMBQydHc4cnjkLvvu5L2key/vZ9yff7DpIfph4SOpR+WP
-        lR7X/aj3Y+uI5ciZUdfRvidBTx6Mscae/5T+04fx/Kfkp+UTqhONk2aTp6fcp24+W/1s/Hnq8/npgp+l
-        f65+ofviu18cf+mbWTUz/pL/cuHX4lfyr468Xva6e9Z/9vGb5Dfzc4Vv5d8efcd41/s+7P3EfOYH7IeK
-        j3ofuz55f3q4kLyw8Bv3hPP74uYdwgAAAAlwSFlzAAALDAAACwwBP0AiyAAABTFJREFUWEfNmEtIXFcY
-        x79AQBQKAesqS62SGkRNQVRqVdwoiRDqRkH3EVpwoShdNHRtiojbUpBsRFLwlRhjolFHo4nx/UjiK2ri
-        I47vx6jRr/xP/IbDOXdGSqg68HMY7zn3+53/+e7M5RIz00Xmy58vr0tEdJmIgojoChEFE1HIGYOaqA0H
-        uFwSwUtFRUXfuN3uPw8PDxf5nF4ej2d5dHT0r7CwsO+J6FsiChDBy6urq2XHx8d8EXC5XP8QUYySPBEM
-        Ojg4cB8dHfFFYHNzc5uIfiai70TwyufPn/kicHh4qCCiX4joBxEMPjg44PNmf39fsbe3B6nfiOhHEQyR
-        g+eFx+NR7O7u8s7ODqR+J6KfvIKwPi8gBba3t3lra0txIpjsFZRBZw3SApDa3NxUbGxs2IKwP2skLUit
-        r68r1tbW2O1224Jif1YgJQCp1dVVBcRWVlb406dPtqBMkEn/J0gJQApCIrW8vMxLS0u8uLhoC8okffJp
-        zM7O8sTEBE9PT/PCwoIqZI4xQUqSFIR0KZwDfPz40RaUiU7IKk1evHjB9+/f54cPH3JPTw+/e/dOnRxp
-        mGMlJSBCIoU5wocPH3h+ft4WlMk6skJfNDY28u3btzk1NZXLysrU59evX/PU1JQqBhFJSE/JlBHm5ubU
-        rrx//94WlJPoyCp98ejRI87KyuLQ0FAODw/nvLw8rqys5CdPnnB/f7/aehQWKV0IMiIkUjMzM2oOsARl
-        //U+OA0klp2dzWFhYRwREcHXrl3jGzducEFBAVdXV3NLSwsPDAyoREVEZERIpDBmcnJSgb62BLE6Ez1+
-        J5AgBCF3/fp1jo6OVoIgLS2N7927x62trTwyMqIEREiXEjFIoYfB27dvbUGJ3IzeH7g4cnJyODIykmNi
-        Yjg+Pp6TkpI4OTlZvSckJHB+fr66mCAlQrqUiEHqzZs3ivHxcVtQX50T0hs6dXV1SjAqKorj4uI4JSWF
-        MzIy+NatW3zz5k3OzMzk8vJyJQEpf0JjY2M8OjqqQOKWoL46J6Q/dGpra5UgtjYxMZHT09PVRYP/lZaW
-        qsLoVSwQYpASMZESMUgNDw8rhoaGbEFZnRPSGyYQzM3N5djYWLWlSKyoqEhtKcTQBlgIpCCkJwUhkYLQ
-        4OCgF1xYlqCsTke2wBfNzc18584ddVFgS3Hl6mIYYyYEGUFk8JUk9PX1KSxBWaEevRPSJwAnLCws5Lt3
-        7yoZbCWSxThzy0RGhEREwBd8b2+v4tWrV7ag3qBOSDEzBRSTxDEfx/WtMmV0EV3o5cuXCvxkAkvQqbhT
-        b+gp4N1fMmYquogu093drfpWxxI0BfTeMIsKemEdJwkR0WW6uroUnZ2dFpagPwmnBPSC/tBFRMblcik6
-        Ojp8Ygn6EzFXrxf0l4KIiEx7e7sjbW1tXp4/f66wBH3JiJBZUE/ALGgWl6Im+J0WcGOhYwk69YWvlTsV
-        1Yv5K/zs2TMvT58+9YklqG+Tk5hI+St+mgi+2HVw3+gEjlmC+nbpCYmIU0Gnok4CTU1N/xlL0CklETOF
-        zBWbJwePHz/+Kk4EvY8+gpubm9f0pEwZsyjupgXcuPoD942noY9/8OCBx3x4dKWysvJvPSUzDScZs4hO
-        Q0ODor6+/lRkrMwtLi4eJKJf9cdvQVevXo2sqKioq6mp2dLTEimzsF4cN65fC85TVVW1V1JSMhQYGPgH
-        EWURUbgI4oE1HmLHnhzAw0NEjD44S1ATycEBLiEiiCf8ASeS4Spa7D+aFFfS2YBaqInacIBLwL/T+cZK
-        rRCIOwAAAABJRU5ErkJggg==
-</value>
+    <value>Segoe UI, 9.75pt</value>
   </data>
   <data name="btnCamera3_Setting.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
     <value>NoControl</value>
   </data>
   <data name="btnCamera3_Setting.Location" type="System.Drawing.Point, System.Drawing">
-    <value>840, 0</value>
+    <value>840, 3</value>
   </data>
   <data name="btnCamera3_Setting.Size" type="System.Drawing.Size, System.Drawing">
-    <value>28, 31</value>
+    <value>28, 25</value>
   </data>
   <data name="btnCamera3_Setting.TabIndex" type="System.Int32, mscorlib">
     <value>16</value>
@@ -1060,7 +793,7 @@
     <value>btnCamera3_Setting</value>
   </data>
   <data name="&gt;&gt;btnCamera3_Setting.Type" xml:space="preserve">
-    <value>STM_AnNinh.Controls.AppButton, CMS-AIS, Version=12.4.0.1, Culture=neutral, PublicKeyToken=null</value>
+    <value>System.Windows.Forms.Button, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;btnCamera3_Setting.Parent" xml:space="preserve">
     <value>panel3</value>
@@ -1093,16 +826,16 @@
     <value>8</value>
   </data>
   <data name="txtCamera4.Dock" type="System.Windows.Forms.DockStyle, System.Windows.Forms">
-    <value>Fill</value>
+    <value>None</value>
   </data>
   <data name="txtCamera4.Font" type="System.Drawing.Font, System.Drawing">
     <value>Segoe UI, 9.75pt</value>
   </data>
   <data name="txtCamera4.Location" type="System.Drawing.Point, System.Drawing">
-    <value>87, 0</value>
+    <value>87, 3</value>
   </data>
   <data name="txtCamera4.Size" type="System.Drawing.Size, System.Drawing">
-    <value>725, 31</value>
+    <value>725, 25</value>
   </data>
   <data name="txtCamera4.TabIndex" type="System.Int32, mscorlib">
     <value>5</value>
@@ -1111,7 +844,7 @@
     <value>txtCamera4</value>
   </data>
   <data name="&gt;&gt;txtCamera4.Type" xml:space="preserve">
-    <value>STM_AnNinh.Controls.AppTextBox, CMS-AIS, Version=12.4.0.1, Culture=neutral, PublicKeyToken=null</value>
+    <value>System.Windows.Forms.TextBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;txtCamera4.Parent" xml:space="preserve">
     <value>panel4</value>
@@ -1120,7 +853,7 @@
     <value>0</value>
   </data>
   <data name="btnCamera4_ThietLap.Dock" type="System.Windows.Forms.DockStyle, System.Windows.Forms">
-    <value>Right</value>
+    <value>None</value>
   </data>
   <data name="btnCamera4_ThietLap.FlatStyle" type="System.Windows.Forms.FlatStyle, System.Windows.Forms">
     <value>Flat</value>
@@ -1128,40 +861,23 @@
   <data name="btnCamera4_ThietLap.Font" type="System.Drawing.Font, System.Drawing">
     <value>Segoe UI, 9.75pt</value>
   </data>
-  <data name="btnCamera4_ThietLap.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
-    <value>
-        iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAABGdBTUEAALGPC/xhBQAAACBjSFJNAAB6
-        JgAAgIQAAPoAAACA6AAAdTAAAOpgAAA6mAAAF3CculE8AAAACXBIWXMAAA64AAAOuAFqQfVbAAABpklE
-        QVQ4T72SvUtCYRTG/Teag9YGg5qCQqhwqbHFaGmqqIwGt0wKqeu9ZlgXDYW8eqUvpWiIKDAIIQQHg4as
-        iIJo8F944jlwX7qVYx14eL/O+Z0PXo/nP+z05AS5nI3pmQXoehzf39uaZVloNO5Qr9dxcX6OlZUIRoZH
-        2gMYEAqFxNFRPG7AtguixWDwd4CmaaCODg9F3BuGDtM05czsVKVSkTdXMB0CEwFMxcrQ7GtksxnJWq1W
-        0Ww2UavVJJBt8Mx5uADM4vP5EDBuMRapgW1QdGYgART9uLISF4Dm9XrR0dmDgfGwKpsVcCWMd9TXPaUA
-        LHltbh7FdBrlUhml45IreDO1Bz1lKWnZfXlTADpdra7icmdHAtknS+W9f/0G3o17DJqPGM2/YvKshdnL
-        lsxKzYOOzqTtQkHoLoD+jMHdN/itd4wVPwTyA+BkdoZIAFsbWrtG98YTehMvLghjFIA05y8kk0kF4dkX
-        vkJX5EEgfVsv6DdfBZTYTklSNQd+HGbkyjaYgT8xGM1gLnaAJaOIUDwvWtbT8qaCHeM3pqLR6O8Of2Gf
-        NIrMqP1TJHgAAAAASUVORK5CYII=
-</value>
-  </data>
   <data name="btnCamera4_ThietLap.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
     <value>NoControl</value>
   </data>
   <data name="btnCamera4_ThietLap.Location" type="System.Drawing.Point, System.Drawing">
-    <value>812, 0</value>
+    <value>812, 3</value>
   </data>
   <data name="btnCamera4_ThietLap.Size" type="System.Drawing.Size, System.Drawing">
-    <value>28, 31</value>
+    <value>28, 25</value>
   </data>
   <data name="btnCamera4_ThietLap.TabIndex" type="System.Int32, mscorlib">
     <value>10</value>
-  </data>
-  <data name="btnCamera4_ThietLap.TextImageRelation" type="System.Windows.Forms.TextImageRelation, System.Windows.Forms">
-    <value>ImageBeforeText</value>
   </data>
   <data name="&gt;&gt;btnCamera4_ThietLap.Name" xml:space="preserve">
     <value>btnCamera4_ThietLap</value>
   </data>
   <data name="&gt;&gt;btnCamera4_ThietLap.Type" xml:space="preserve">
-    <value>STM_AnNinh.Controls.AppButton, CMS-AIS, Version=12.4.0.1, Culture=neutral, PublicKeyToken=null</value>
+    <value>System.Windows.Forms.Button, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;btnCamera4_ThietLap.Parent" xml:space="preserve">
     <value>panel4</value>
@@ -1170,95 +886,22 @@
     <value>1</value>
   </data>
   <data name="btnCamera4_Setting.Dock" type="System.Windows.Forms.DockStyle, System.Windows.Forms">
-    <value>Right</value>
+    <value>None</value>
   </data>
   <data name="btnCamera4_Setting.FlatStyle" type="System.Windows.Forms.FlatStyle, System.Windows.Forms">
     <value>Flat</value>
   </data>
   <data name="btnCamera4_Setting.Font" type="System.Drawing.Font, System.Drawing">
-    <value>Segoe UI, 9pt, style=Bold</value>
-  </data>
-  <data name="btnCamera4_Setting.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
-    <value>
-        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
-        rRCIOwAAAABJRU5ErkJggg==
-</value>
+    <value>Segoe UI, 9.75pt</value>
   </data>
   <data name="btnCamera4_Setting.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
     <value>NoControl</value>
   </data>
   <data name="btnCamera4_Setting.Location" type="System.Drawing.Point, System.Drawing">
-    <value>840, 0</value>
+    <value>840, 3</value>
   </data>
   <data name="btnCamera4_Setting.Size" type="System.Drawing.Size, System.Drawing">
-    <value>28, 31</value>
+    <value>28, 25</value>
   </data>
   <data name="btnCamera4_Setting.TabIndex" type="System.Int32, mscorlib">
     <value>13</value>
@@ -1267,7 +910,7 @@
     <value>btnCamera4_Setting</value>
   </data>
   <data name="&gt;&gt;btnCamera4_Setting.Type" xml:space="preserve">
-    <value>STM_AnNinh.Controls.AppButton, CMS-AIS, Version=12.4.0.1, Culture=neutral, PublicKeyToken=null</value>
+    <value>System.Windows.Forms.Button, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;btnCamera4_Setting.Parent" xml:space="preserve">
     <value>panel4</value>
@@ -1300,16 +943,16 @@
     <value>9</value>
   </data>
   <data name="txtCamera5.Dock" type="System.Windows.Forms.DockStyle, System.Windows.Forms">
-    <value>Fill</value>
+    <value>None</value>
   </data>
   <data name="txtCamera5.Font" type="System.Drawing.Font, System.Drawing">
     <value>Segoe UI, 9.75pt</value>
   </data>
   <data name="txtCamera5.Location" type="System.Drawing.Point, System.Drawing">
-    <value>87, 0</value>
+    <value>87, 3</value>
   </data>
   <data name="txtCamera5.Size" type="System.Drawing.Size, System.Drawing">
-    <value>725, 31</value>
+    <value>725, 25</value>
   </data>
   <data name="txtCamera5.TabIndex" type="System.Int32, mscorlib">
     <value>4</value>
@@ -1318,7 +961,7 @@
     <value>txtCamera5</value>
   </data>
   <data name="&gt;&gt;txtCamera5.Type" xml:space="preserve">
-    <value>STM_AnNinh.Controls.AppTextBox, CMS-AIS, Version=12.4.0.1, Culture=neutral, PublicKeyToken=null</value>
+    <value>System.Windows.Forms.TextBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;txtCamera5.Parent" xml:space="preserve">
     <value>panel5</value>
@@ -1327,7 +970,7 @@
     <value>0</value>
   </data>
   <data name="btnCamera5_ThietLap.Dock" type="System.Windows.Forms.DockStyle, System.Windows.Forms">
-    <value>Right</value>
+    <value>None</value>
   </data>
   <data name="btnCamera5_ThietLap.FlatStyle" type="System.Windows.Forms.FlatStyle, System.Windows.Forms">
     <value>Flat</value>
@@ -1335,40 +978,23 @@
   <data name="btnCamera5_ThietLap.Font" type="System.Drawing.Font, System.Drawing">
     <value>Segoe UI, 9.75pt</value>
   </data>
-  <data name="btnCamera5_ThietLap.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
-    <value>
-        iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAABGdBTUEAALGPC/xhBQAAACBjSFJNAAB6
-        JgAAgIQAAPoAAACA6AAAdTAAAOpgAAA6mAAAF3CculE8AAAACXBIWXMAAA64AAAOuAFqQfVbAAABpklE
-        QVQ4T72SvUtCYRTG/Teag9YGg5qCQqhwqbHFaGmqqIwGt0wKqeu9ZlgXDYW8eqUvpWiIKDAIIQQHg4as
-        iIJo8F944jlwX7qVYx14eL/O+Z0PXo/nP+z05AS5nI3pmQXoehzf39uaZVloNO5Qr9dxcX6OlZUIRoZH
-        2gMYEAqFxNFRPG7AtguixWDwd4CmaaCODg9F3BuGDtM05czsVKVSkTdXMB0CEwFMxcrQ7GtksxnJWq1W
-        0Ww2UavVJJBt8Mx5uADM4vP5EDBuMRapgW1QdGYgART9uLISF4Dm9XrR0dmDgfGwKpsVcCWMd9TXPaUA
-        LHltbh7FdBrlUhml45IreDO1Bz1lKWnZfXlTADpdra7icmdHAtknS+W9f/0G3o17DJqPGM2/YvKshdnL
-        lsxKzYOOzqTtQkHoLoD+jMHdN/itd4wVPwTyA+BkdoZIAFsbWrtG98YTehMvLghjFIA05y8kk0kF4dkX
-        vkJX5EEgfVsv6DdfBZTYTklSNQd+HGbkyjaYgT8xGM1gLnaAJaOIUDwvWtbT8qaCHeM3pqLR6O8Of2Gf
-        NIrMqP1TJHgAAAAASUVORK5CYII=
-</value>
-  </data>
   <data name="btnCamera5_ThietLap.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
     <value>NoControl</value>
   </data>
   <data name="btnCamera5_ThietLap.Location" type="System.Drawing.Point, System.Drawing">
-    <value>812, 0</value>
+    <value>812, 3</value>
   </data>
   <data name="btnCamera5_ThietLap.Size" type="System.Drawing.Size, System.Drawing">
-    <value>28, 31</value>
+    <value>28, 25</value>
   </data>
   <data name="btnCamera5_ThietLap.TabIndex" type="System.Int32, mscorlib">
     <value>8</value>
-  </data>
-  <data name="btnCamera5_ThietLap.TextImageRelation" type="System.Windows.Forms.TextImageRelation, System.Windows.Forms">
-    <value>ImageBeforeText</value>
   </data>
   <data name="&gt;&gt;btnCamera5_ThietLap.Name" xml:space="preserve">
     <value>btnCamera5_ThietLap</value>
   </data>
   <data name="&gt;&gt;btnCamera5_ThietLap.Type" xml:space="preserve">
-    <value>STM_AnNinh.Controls.AppButton, CMS-AIS, Version=12.4.0.1, Culture=neutral, PublicKeyToken=null</value>
+    <value>System.Windows.Forms.Button, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;btnCamera5_ThietLap.Parent" xml:space="preserve">
     <value>panel5</value>
@@ -1377,95 +1003,22 @@
     <value>1</value>
   </data>
   <data name="btnCamera5_Setting.Dock" type="System.Windows.Forms.DockStyle, System.Windows.Forms">
-    <value>Right</value>
+    <value>None</value>
   </data>
   <data name="btnCamera5_Setting.FlatStyle" type="System.Windows.Forms.FlatStyle, System.Windows.Forms">
     <value>Flat</value>
   </data>
   <data name="btnCamera5_Setting.Font" type="System.Drawing.Font, System.Drawing">
-    <value>Segoe UI, 9pt, style=Bold</value>
-  </data>
-  <data name="btnCamera5_Setting.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
-    <value>
-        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
-        rRCIOwAAAABJRU5ErkJggg==
-</value>
+    <value>Segoe UI, 9.75pt</value>
   </data>
   <data name="btnCamera5_Setting.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
     <value>NoControl</value>
   </data>
   <data name="btnCamera5_Setting.Location" type="System.Drawing.Point, System.Drawing">
-    <value>840, 0</value>
+    <value>840, 3</value>
   </data>
   <data name="btnCamera5_Setting.Size" type="System.Drawing.Size, System.Drawing">
-    <value>28, 31</value>
+    <value>28, 25</value>
   </data>
   <data name="btnCamera5_Setting.TabIndex" type="System.Int32, mscorlib">
     <value>12</value>
@@ -1474,7 +1027,7 @@
     <value>btnCamera5_Setting</value>
   </data>
   <data name="&gt;&gt;btnCamera5_Setting.Type" xml:space="preserve">
-    <value>STM_AnNinh.Controls.AppButton, CMS-AIS, Version=12.4.0.1, Culture=neutral, PublicKeyToken=null</value>
+    <value>System.Windows.Forms.Button, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;btnCamera5_Setting.Parent" xml:space="preserve">
     <value>panel5</value>
@@ -1507,16 +1060,16 @@
     <value>7</value>
   </data>
   <data name="txtCamera6.Dock" type="System.Windows.Forms.DockStyle, System.Windows.Forms">
-    <value>Fill</value>
+    <value>None</value>
   </data>
   <data name="txtCamera6.Font" type="System.Drawing.Font, System.Drawing">
     <value>Segoe UI, 9.75pt</value>
   </data>
   <data name="txtCamera6.Location" type="System.Drawing.Point, System.Drawing">
-    <value>87, 0</value>
+    <value>87, 3</value>
   </data>
   <data name="txtCamera6.Size" type="System.Drawing.Size, System.Drawing">
-    <value>725, 31</value>
+    <value>725, 25</value>
   </data>
   <data name="txtCamera6.TabIndex" type="System.Int32, mscorlib">
     <value>18</value>
@@ -1525,7 +1078,7 @@
     <value>txtCamera6</value>
   </data>
   <data name="&gt;&gt;txtCamera6.Type" xml:space="preserve">
-    <value>STM_AnNinh.Controls.AppTextBox, CMS-AIS, Version=12.4.0.1, Culture=neutral, PublicKeyToken=null</value>
+    <value>System.Windows.Forms.TextBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;txtCamera6.Parent" xml:space="preserve">
     <value>panel6</value>
@@ -1534,7 +1087,7 @@
     <value>0</value>
   </data>
   <data name="btnCamera6_ThietLap.Dock" type="System.Windows.Forms.DockStyle, System.Windows.Forms">
-    <value>Right</value>
+    <value>None</value>
   </data>
   <data name="btnCamera6_ThietLap.FlatStyle" type="System.Windows.Forms.FlatStyle, System.Windows.Forms">
     <value>Flat</value>
@@ -1542,40 +1095,23 @@
   <data name="btnCamera6_ThietLap.Font" type="System.Drawing.Font, System.Drawing">
     <value>Segoe UI, 9.75pt</value>
   </data>
-  <data name="btnCamera6_ThietLap.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
-    <value>
-        iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAABGdBTUEAALGPC/xhBQAAACBjSFJNAAB6
-        JgAAgIQAAPoAAACA6AAAdTAAAOpgAAA6mAAAF3CculE8AAAACXBIWXMAAA64AAAOuAFqQfVbAAABpklE
-        QVQ4T72SvUtCYRTG/Teag9YGg5qCQqhwqbHFaGmqqIwGt0wKqeu9ZlgXDYW8eqUvpWiIKDAIIQQHg4as
-        iIJo8F944jlwX7qVYx14eL/O+Z0PXo/nP+z05AS5nI3pmQXoehzf39uaZVloNO5Qr9dxcX6OlZUIRoZH
-        2gMYEAqFxNFRPG7AtguixWDwd4CmaaCODg9F3BuGDtM05czsVKVSkTdXMB0CEwFMxcrQ7GtksxnJWq1W
-        0Ww2UavVJJBt8Mx5uADM4vP5EDBuMRapgW1QdGYgART9uLISF4Dm9XrR0dmDgfGwKpsVcCWMd9TXPaUA
-        LHltbh7FdBrlUhml45IreDO1Bz1lKWnZfXlTADpdra7icmdHAtknS+W9f/0G3o17DJqPGM2/YvKshdnL
-        lsxKzYOOzqTtQkHoLoD+jMHdN/itd4wVPwTyA+BkdoZIAFsbWrtG98YTehMvLghjFIA05y8kk0kF4dkX
-        vkJX5EEgfVsv6DdfBZTYTklSNQd+HGbkyjaYgT8xGM1gLnaAJaOIUDwvWtbT8qaCHeM3pqLR6O8Of2Gf
-        NIrMqP1TJHgAAAAASUVORK5CYII=
-</value>
-  </data>
   <data name="btnCamera6_ThietLap.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
     <value>NoControl</value>
   </data>
   <data name="btnCamera6_ThietLap.Location" type="System.Drawing.Point, System.Drawing">
-    <value>812, 0</value>
+    <value>812, 3</value>
   </data>
   <data name="btnCamera6_ThietLap.Size" type="System.Drawing.Size, System.Drawing">
-    <value>28, 31</value>
+    <value>28, 25</value>
   </data>
   <data name="btnCamera6_ThietLap.TabIndex" type="System.Int32, mscorlib">
     <value>19</value>
-  </data>
-  <data name="btnCamera6_ThietLap.TextImageRelation" type="System.Windows.Forms.TextImageRelation, System.Windows.Forms">
-    <value>ImageBeforeText</value>
   </data>
   <data name="&gt;&gt;btnCamera6_ThietLap.Name" xml:space="preserve">
     <value>btnCamera6_ThietLap</value>
   </data>
   <data name="&gt;&gt;btnCamera6_ThietLap.Type" xml:space="preserve">
-    <value>STM_AnNinh.Controls.AppButton, CMS-AIS, Version=12.4.0.1, Culture=neutral, PublicKeyToken=null</value>
+    <value>System.Windows.Forms.Button, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;btnCamera6_ThietLap.Parent" xml:space="preserve">
     <value>panel6</value>
@@ -1584,95 +1120,22 @@
     <value>1</value>
   </data>
   <data name="btnCamera6_Setting.Dock" type="System.Windows.Forms.DockStyle, System.Windows.Forms">
-    <value>Right</value>
+    <value>None</value>
   </data>
   <data name="btnCamera6_Setting.FlatStyle" type="System.Windows.Forms.FlatStyle, System.Windows.Forms">
     <value>Flat</value>
   </data>
   <data name="btnCamera6_Setting.Font" type="System.Drawing.Font, System.Drawing">
-    <value>Segoe UI, 9pt, style=Bold</value>
-  </data>
-  <data name="btnCamera6_Setting.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
-    <value>
-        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
-        rRCIOwAAAABJRU5ErkJggg==
-</value>
+    <value>Segoe UI, 9.75pt</value>
   </data>
   <data name="btnCamera6_Setting.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
     <value>NoControl</value>
   </data>
   <data name="btnCamera6_Setting.Location" type="System.Drawing.Point, System.Drawing">
-    <value>840, 0</value>
+    <value>840, 3</value>
   </data>
   <data name="btnCamera6_Setting.Size" type="System.Drawing.Size, System.Drawing">
-    <value>28, 31</value>
+    <value>28, 25</value>
   </data>
   <data name="btnCamera6_Setting.TabIndex" type="System.Int32, mscorlib">
     <value>20</value>
@@ -1681,7 +1144,7 @@
     <value>btnCamera6_Setting</value>
   </data>
   <data name="&gt;&gt;btnCamera6_Setting.Type" xml:space="preserve">
-    <value>STM_AnNinh.Controls.AppButton, CMS-AIS, Version=12.4.0.1, Culture=neutral, PublicKeyToken=null</value>
+    <value>System.Windows.Forms.Button, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;btnCamera6_Setting.Parent" xml:space="preserve">
     <value>panel6</value>
@@ -1714,16 +1177,16 @@
     <value>5</value>
   </data>
   <data name="txtCamera7.Dock" type="System.Windows.Forms.DockStyle, System.Windows.Forms">
-    <value>Fill</value>
+    <value>None</value>
   </data>
   <data name="txtCamera7.Font" type="System.Drawing.Font, System.Drawing">
     <value>Segoe UI, 9.75pt</value>
   </data>
   <data name="txtCamera7.Location" type="System.Drawing.Point, System.Drawing">
-    <value>87, 0</value>
+    <value>87, 3</value>
   </data>
   <data name="txtCamera7.Size" type="System.Drawing.Size, System.Drawing">
-    <value>725, 31</value>
+    <value>725, 25</value>
   </data>
   <data name="txtCamera7.TabIndex" type="System.Int32, mscorlib">
     <value>5</value>
@@ -1732,7 +1195,7 @@
     <value>txtCamera7</value>
   </data>
   <data name="&gt;&gt;txtCamera7.Type" xml:space="preserve">
-    <value>STM_AnNinh.Controls.AppTextBox, CMS-AIS, Version=12.4.0.1, Culture=neutral, PublicKeyToken=null</value>
+    <value>System.Windows.Forms.TextBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;txtCamera7.Parent" xml:space="preserve">
     <value>panel7</value>
@@ -1741,7 +1204,7 @@
     <value>0</value>
   </data>
   <data name="btnCamera7_ThietLap.Dock" type="System.Windows.Forms.DockStyle, System.Windows.Forms">
-    <value>Right</value>
+    <value>None</value>
   </data>
   <data name="btnCamera7_ThietLap.FlatStyle" type="System.Windows.Forms.FlatStyle, System.Windows.Forms">
     <value>Flat</value>
@@ -1749,40 +1212,23 @@
   <data name="btnCamera7_ThietLap.Font" type="System.Drawing.Font, System.Drawing">
     <value>Segoe UI, 9.75pt</value>
   </data>
-  <data name="btnCamera7_ThietLap.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
-    <value>
-        iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAABGdBTUEAALGPC/xhBQAAACBjSFJNAAB6
-        JgAAgIQAAPoAAACA6AAAdTAAAOpgAAA6mAAAF3CculE8AAAACXBIWXMAAA64AAAOuAFqQfVbAAABpklE
-        QVQ4T72SvUtCYRTG/Teag9YGg5qCQqhwqbHFaGmqqIwGt0wKqeu9ZlgXDYW8eqUvpWiIKDAIIQQHg4as
-        iIJo8F944jlwX7qVYx14eL/O+Z0PXo/nP+z05AS5nI3pmQXoehzf39uaZVloNO5Qr9dxcX6OlZUIRoZH
-        2gMYEAqFxNFRPG7AtguixWDwd4CmaaCODg9F3BuGDtM05czsVKVSkTdXMB0CEwFMxcrQ7GtksxnJWq1W
-        0Ww2UavVJJBt8Mx5uADM4vP5EDBuMRapgW1QdGYgART9uLISF4Dm9XrR0dmDgfGwKpsVcCWMd9TXPaUA
-        LHltbh7FdBrlUhml45IreDO1Bz1lKWnZfXlTADpdra7icmdHAtknS+W9f/0G3o17DJqPGM2/YvKshdnL
-        lsxKzYOOzqTtQkHoLoD+jMHdN/itd4wVPwTyA+BkdoZIAFsbWrtG98YTehMvLghjFIA05y8kk0kF4dkX
-        vkJX5EEgfVsv6DdfBZTYTklSNQd+HGbkyjaYgT8xGM1gLnaAJaOIUDwvWtbT8qaCHeM3pqLR6O8Of2Gf
-        NIrMqP1TJHgAAAAASUVORK5CYII=
-</value>
-  </data>
   <data name="btnCamera7_ThietLap.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
     <value>NoControl</value>
   </data>
   <data name="btnCamera7_ThietLap.Location" type="System.Drawing.Point, System.Drawing">
-    <value>812, 0</value>
+    <value>812, 3</value>
   </data>
   <data name="btnCamera7_ThietLap.Size" type="System.Drawing.Size, System.Drawing">
-    <value>28, 31</value>
+    <value>28, 25</value>
   </data>
   <data name="btnCamera7_ThietLap.TabIndex" type="System.Int32, mscorlib">
     <value>10</value>
-  </data>
-  <data name="btnCamera7_ThietLap.TextImageRelation" type="System.Windows.Forms.TextImageRelation, System.Windows.Forms">
-    <value>ImageBeforeText</value>
   </data>
   <data name="&gt;&gt;btnCamera7_ThietLap.Name" xml:space="preserve">
     <value>btnCamera7_ThietLap</value>
   </data>
   <data name="&gt;&gt;btnCamera7_ThietLap.Type" xml:space="preserve">
-    <value>STM_AnNinh.Controls.AppButton, CMS-AIS, Version=12.4.0.1, Culture=neutral, PublicKeyToken=null</value>
+    <value>System.Windows.Forms.Button, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;btnCamera7_ThietLap.Parent" xml:space="preserve">
     <value>panel7</value>
@@ -1791,95 +1237,22 @@
     <value>1</value>
   </data>
   <data name="btnCamera7_Setting.Dock" type="System.Windows.Forms.DockStyle, System.Windows.Forms">
-    <value>Right</value>
+    <value>None</value>
   </data>
   <data name="btnCamera7_Setting.FlatStyle" type="System.Windows.Forms.FlatStyle, System.Windows.Forms">
     <value>Flat</value>
   </data>
   <data name="btnCamera7_Setting.Font" type="System.Drawing.Font, System.Drawing">
-    <value>Segoe UI, 9pt, style=Bold</value>
-  </data>
-  <data name="btnCamera7_Setting.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
-    <value>
-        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
-        rRCIOwAAAABJRU5ErkJggg==
-</value>
+    <value>Segoe UI, 9.75pt</value>
   </data>
   <data name="btnCamera7_Setting.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
     <value>NoControl</value>
   </data>
   <data name="btnCamera7_Setting.Location" type="System.Drawing.Point, System.Drawing">
-    <value>840, 0</value>
+    <value>840, 3</value>
   </data>
   <data name="btnCamera7_Setting.Size" type="System.Drawing.Size, System.Drawing">
-    <value>28, 31</value>
+    <value>28, 25</value>
   </data>
   <data name="btnCamera7_Setting.TabIndex" type="System.Int32, mscorlib">
     <value>20</value>
@@ -1888,7 +1261,7 @@
     <value>btnCamera7_Setting</value>
   </data>
   <data name="&gt;&gt;btnCamera7_Setting.Type" xml:space="preserve">
-    <value>STM_AnNinh.Controls.AppButton, CMS-AIS, Version=12.4.0.1, Culture=neutral, PublicKeyToken=null</value>
+    <value>System.Windows.Forms.Button, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;btnCamera7_Setting.Parent" xml:space="preserve">
     <value>panel7</value>
@@ -1921,16 +1294,16 @@
     <value>4</value>
   </data>
   <data name="txtCamera8.Dock" type="System.Windows.Forms.DockStyle, System.Windows.Forms">
-    <value>Fill</value>
+    <value>None</value>
   </data>
   <data name="txtCamera8.Font" type="System.Drawing.Font, System.Drawing">
     <value>Segoe UI, 9.75pt</value>
   </data>
   <data name="txtCamera8.Location" type="System.Drawing.Point, System.Drawing">
-    <value>87, 0</value>
+    <value>87, 3</value>
   </data>
   <data name="txtCamera8.Size" type="System.Drawing.Size, System.Drawing">
-    <value>725, 39</value>
+    <value>725, 25</value>
   </data>
   <data name="txtCamera8.TabIndex" type="System.Int32, mscorlib">
     <value>4</value>
@@ -1939,7 +1312,7 @@
     <value>txtCamera8</value>
   </data>
   <data name="&gt;&gt;txtCamera8.Type" xml:space="preserve">
-    <value>STM_AnNinh.Controls.AppTextBox, CMS-AIS, Version=12.4.0.1, Culture=neutral, PublicKeyToken=null</value>
+    <value>System.Windows.Forms.TextBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;txtCamera8.Parent" xml:space="preserve">
     <value>panel8</value>
@@ -1948,7 +1321,7 @@
     <value>0</value>
   </data>
   <data name="btnCamera8_ThietLap.Dock" type="System.Windows.Forms.DockStyle, System.Windows.Forms">
-    <value>Right</value>
+    <value>None</value>
   </data>
   <data name="btnCamera8_ThietLap.FlatStyle" type="System.Windows.Forms.FlatStyle, System.Windows.Forms">
     <value>Flat</value>
@@ -1956,40 +1329,23 @@
   <data name="btnCamera8_ThietLap.Font" type="System.Drawing.Font, System.Drawing">
     <value>Segoe UI, 9.75pt</value>
   </data>
-  <data name="btnCamera8_ThietLap.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
-    <value>
-        iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAABGdBTUEAALGPC/xhBQAAACBjSFJNAAB6
-        JgAAgIQAAPoAAACA6AAAdTAAAOpgAAA6mAAAF3CculE8AAAACXBIWXMAAA64AAAOuAFqQfVbAAABpklE
-        QVQ4T72SvUtCYRTG/Teag9YGg5qCQqhwqbHFaGmqqIwGt0wKqeu9ZlgXDYW8eqUvpWiIKDAIIQQHg4as
-        iIJo8F944jlwX7qVYx14eL/O+Z0PXo/nP+z05AS5nI3pmQXoehzf39uaZVloNO5Qr9dxcX6OlZUIRoZH
-        2gMYEAqFxNFRPG7AtguixWDwd4CmaaCODg9F3BuGDtM05czsVKVSkTdXMB0CEwFMxcrQ7GtksxnJWq1W
-        0Ww2UavVJJBt8Mx5uADM4vP5EDBuMRapgW1QdGYgART9uLISF4Dm9XrR0dmDgfGwKpsVcCWMd9TXPaUA
-        LHltbh7FdBrlUhml45IreDO1Bz1lKWnZfXlTADpdra7icmdHAtknS+W9f/0G3o17DJqPGM2/YvKshdnL
-        lsxKzYOOzqTtQkHoLoD+jMHdN/itd4wVPwTyA+BkdoZIAFsbWrtG98YTehMvLghjFIA05y8kk0kF4dkX
-        vkJX5EEgfVsv6DdfBZTYTklSNQd+HGbkyjaYgT8xGM1gLnaAJaOIUDwvWtbT8qaCHeM3pqLR6O8Of2Gf
-        NIrMqP1TJHgAAAAASUVORK5CYII=
-</value>
-  </data>
   <data name="btnCamera8_ThietLap.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
     <value>NoControl</value>
   </data>
   <data name="btnCamera8_ThietLap.Location" type="System.Drawing.Point, System.Drawing">
-    <value>812, 0</value>
+    <value>812, 3</value>
   </data>
   <data name="btnCamera8_ThietLap.Size" type="System.Drawing.Size, System.Drawing">
-    <value>28, 39</value>
+    <value>28, 25</value>
   </data>
   <data name="btnCamera8_ThietLap.TabIndex" type="System.Int32, mscorlib">
     <value>8</value>
-  </data>
-  <data name="btnCamera8_ThietLap.TextImageRelation" type="System.Windows.Forms.TextImageRelation, System.Windows.Forms">
-    <value>ImageBeforeText</value>
   </data>
   <data name="&gt;&gt;btnCamera8_ThietLap.Name" xml:space="preserve">
     <value>btnCamera8_ThietLap</value>
   </data>
   <data name="&gt;&gt;btnCamera8_ThietLap.Type" xml:space="preserve">
-    <value>STM_AnNinh.Controls.AppButton, CMS-AIS, Version=12.4.0.1, Culture=neutral, PublicKeyToken=null</value>
+    <value>System.Windows.Forms.Button, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;btnCamera8_ThietLap.Parent" xml:space="preserve">
     <value>panel8</value>
@@ -1998,95 +1354,22 @@
     <value>1</value>
   </data>
   <data name="btnCamera8_Setting.Dock" type="System.Windows.Forms.DockStyle, System.Windows.Forms">
-    <value>Right</value>
+    <value>None</value>
   </data>
   <data name="btnCamera8_Setting.FlatStyle" type="System.Windows.Forms.FlatStyle, System.Windows.Forms">
     <value>Flat</value>
   </data>
   <data name="btnCamera8_Setting.Font" type="System.Drawing.Font, System.Drawing">
-    <value>Segoe UI, 9pt, style=Bold</value>
-  </data>
-  <data name="btnCamera8_Setting.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
-    <value>
-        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
-        rRCIOwAAAABJRU5ErkJggg==
-</value>
+    <value>Segoe UI, 9.75pt</value>
   </data>
   <data name="btnCamera8_Setting.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
     <value>NoControl</value>
   </data>
   <data name="btnCamera8_Setting.Location" type="System.Drawing.Point, System.Drawing">
-    <value>840, 0</value>
+    <value>840, 3</value>
   </data>
   <data name="btnCamera8_Setting.Size" type="System.Drawing.Size, System.Drawing">
-    <value>28, 39</value>
+    <value>28, 25</value>
   </data>
   <data name="btnCamera8_Setting.TabIndex" type="System.Int32, mscorlib">
     <value>19</value>
@@ -2095,7 +1378,7 @@
     <value>btnCamera8_Setting</value>
   </data>
   <data name="&gt;&gt;btnCamera8_Setting.Type" xml:space="preserve">
-    <value>STM_AnNinh.Controls.AppButton, CMS-AIS, Version=12.4.0.1, Culture=neutral, PublicKeyToken=null</value>
+    <value>System.Windows.Forms.Button, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;btnCamera8_Setting.Parent" xml:space="preserve">
     <value>panel8</value>
@@ -2107,7 +1390,7 @@
     <value>6, 244</value>
   </data>
   <data name="panel8.Size" type="System.Drawing.Size, System.Drawing">
-    <value>868, 39</value>
+    <value>868, 31</value>
   </data>
   <data name="panel8.TabIndex" type="System.Int32, mscorlib">
     <value>94</value>
@@ -2128,16 +1411,16 @@
     <value>3</value>
   </data>
   <data name="txtCamera10.Dock" type="System.Windows.Forms.DockStyle, System.Windows.Forms">
-    <value>Fill</value>
+    <value>None</value>
   </data>
   <data name="txtCamera10.Font" type="System.Drawing.Font, System.Drawing">
     <value>Segoe UI, 9.75pt</value>
   </data>
   <data name="txtCamera10.Location" type="System.Drawing.Point, System.Drawing">
-    <value>87, 0</value>
+    <value>87, 3</value>
   </data>
   <data name="txtCamera10.Size" type="System.Drawing.Size, System.Drawing">
-    <value>725, 39</value>
+    <value>725, 25</value>
   </data>
   <data name="txtCamera10.TabIndex" type="System.Int32, mscorlib">
     <value>4</value>
@@ -2146,7 +1429,7 @@
     <value>txtCamera10</value>
   </data>
   <data name="&gt;&gt;txtCamera10.Type" xml:space="preserve">
-    <value>STM_AnNinh.Controls.AppTextBox, CMS-AIS, Version=12.4.0.1, Culture=neutral, PublicKeyToken=null</value>
+    <value>System.Windows.Forms.TextBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;txtCamera10.Parent" xml:space="preserve">
     <value>panelCam10</value>
@@ -2155,7 +1438,7 @@
     <value>0</value>
   </data>
   <data name="btnCamera10_ThietLap.Dock" type="System.Windows.Forms.DockStyle, System.Windows.Forms">
-    <value>Right</value>
+    <value>None</value>
   </data>
   <data name="btnCamera10_ThietLap.FlatStyle" type="System.Windows.Forms.FlatStyle, System.Windows.Forms">
     <value>Flat</value>
@@ -2163,40 +1446,23 @@
   <data name="btnCamera10_ThietLap.Font" type="System.Drawing.Font, System.Drawing">
     <value>Segoe UI, 9.75pt</value>
   </data>
-  <data name="btnCamera10_ThietLap.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
-    <value>
-        iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAABGdBTUEAALGPC/xhBQAAACBjSFJNAAB6
-        JgAAgIQAAPoAAACA6AAAdTAAAOpgAAA6mAAAF3CculE8AAAACXBIWXMAAA64AAAOuAFqQfVbAAABpklE
-        QVQ4T72SvUtCYRTG/Teag9YGg5qCQqhwqbHFaGmqqIwGt0wKqeu9ZlgXDYW8eqUvpWiIKDAIIQQHg4as
-        iIJo8F944jlwX7qVYx14eL/O+Z0PXo/nP+z05AS5nI3pmQXoehzf39uaZVloNO5Qr9dxcX6OlZUIRoZH
-        2gMYEAqFxNFRPG7AtguixWDwd4CmaaCODg9F3BuGDtM05czsVKVSkTdXMB0CEwFMxcrQ7GtksxnJWq1W
-        0Ww2UavVJJBt8Mx5uADM4vP5EDBuMRapgW1QdGYgART9uLISF4Dm9XrR0dmDgfGwKpsVcCWMd9TXPaUA
-        LHltbh7FdBrlUhml45IreDO1Bz1lKWnZfXlTADpdra7icmdHAtknS+W9f/0G3o17DJqPGM2/YvKshdnL
-        lsxKzYOOzqTtQkHoLoD+jMHdN/itd4wVPwTyA+BkdoZIAFsbWrtG98YTehMvLghjFIA05y8kk0kF4dkX
-        vkJX5EEgfVsv6DdfBZTYTklSNQd+HGbkyjaYgT8xGM1gLnaAJaOIUDwvWtbT8qaCHeM3pqLR6O8Of2Gf
-        NIrMqP1TJHgAAAAASUVORK5CYII=
-</value>
-  </data>
   <data name="btnCamera10_ThietLap.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
     <value>NoControl</value>
   </data>
   <data name="btnCamera10_ThietLap.Location" type="System.Drawing.Point, System.Drawing">
-    <value>812, 0</value>
+    <value>812, 3</value>
   </data>
   <data name="btnCamera10_ThietLap.Size" type="System.Drawing.Size, System.Drawing">
-    <value>28, 39</value>
+    <value>28, 25</value>
   </data>
   <data name="btnCamera10_ThietLap.TabIndex" type="System.Int32, mscorlib">
     <value>8</value>
-  </data>
-  <data name="btnCamera10_ThietLap.TextImageRelation" type="System.Windows.Forms.TextImageRelation, System.Windows.Forms">
-    <value>ImageBeforeText</value>
   </data>
   <data name="&gt;&gt;btnCamera10_ThietLap.Name" xml:space="preserve">
     <value>btnCamera10_ThietLap</value>
   </data>
   <data name="&gt;&gt;btnCamera10_ThietLap.Type" xml:space="preserve">
-    <value>STM_AnNinh.Controls.AppButton, CMS-AIS, Version=12.4.0.1, Culture=neutral, PublicKeyToken=null</value>
+    <value>System.Windows.Forms.Button, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;btnCamera10_ThietLap.Parent" xml:space="preserve">
     <value>panelCam10</value>
@@ -2208,7 +1474,7 @@
     <value>True</value>
   </data>
   <data name="chkCamera10.Dock" type="System.Windows.Forms.DockStyle, System.Windows.Forms">
-    <value>Left</value>
+    <value>None</value>
   </data>
   <data name="chkCamera10.FlatStyle" type="System.Windows.Forms.FlatStyle, System.Windows.Forms">
     <value>Flat</value>
@@ -2217,10 +1483,10 @@
     <value>NoControl</value>
   </data>
   <data name="chkCamera10.Location" type="System.Drawing.Point, System.Drawing">
-    <value>0, 0</value>
+    <value>0, 7</value>
   </data>
   <data name="chkCamera10.Size" type="System.Drawing.Size, System.Drawing">
-    <value>87, 39</value>
+    <value>87, 31</value>
   </data>
   <data name="chkCamera10.TabIndex" type="System.Int32, mscorlib">
     <value>3</value>
@@ -2241,95 +1507,22 @@
     <value>2</value>
   </data>
   <data name="btnCamera10_Setting.Dock" type="System.Windows.Forms.DockStyle, System.Windows.Forms">
-    <value>Right</value>
+    <value>None</value>
   </data>
   <data name="btnCamera10_Setting.FlatStyle" type="System.Windows.Forms.FlatStyle, System.Windows.Forms">
     <value>Flat</value>
   </data>
   <data name="btnCamera10_Setting.Font" type="System.Drawing.Font, System.Drawing">
-    <value>Segoe UI, 9pt, style=Bold</value>
-  </data>
-  <data name="btnCamera10_Setting.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
-    <value>
-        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
-        rRCIOwAAAABJRU5ErkJggg==
-</value>
+    <value>Segoe UI, 9.75pt</value>
   </data>
   <data name="btnCamera10_Setting.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
     <value>NoControl</value>
   </data>
   <data name="btnCamera10_Setting.Location" type="System.Drawing.Point, System.Drawing">
-    <value>840, 0</value>
+    <value>840, 3</value>
   </data>
   <data name="btnCamera10_Setting.Size" type="System.Drawing.Size, System.Drawing">
-    <value>28, 39</value>
+    <value>28, 25</value>
   </data>
   <data name="btnCamera10_Setting.TabIndex" type="System.Int32, mscorlib">
     <value>19</value>
@@ -2338,7 +1531,7 @@
     <value>btnCamera10_Setting</value>
   </data>
   <data name="&gt;&gt;btnCamera10_Setting.Type" xml:space="preserve">
-    <value>STM_AnNinh.Controls.AppButton, CMS-AIS, Version=12.4.0.1, Culture=neutral, PublicKeyToken=null</value>
+    <value>System.Windows.Forms.Button, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;btnCamera10_Setting.Parent" xml:space="preserve">
     <value>panelCam10</value>
@@ -2347,10 +1540,10 @@
     <value>3</value>
   </data>
   <data name="panelCam10.Location" type="System.Drawing.Point, System.Drawing">
-    <value>6, 326</value>
+    <value>6, 312</value>
   </data>
   <data name="panelCam10.Size" type="System.Drawing.Size, System.Drawing">
-    <value>868, 39</value>
+    <value>868, 31</value>
   </data>
   <data name="panelCam10.TabIndex" type="System.Int32, mscorlib">
     <value>96</value>
@@ -2371,16 +1564,16 @@
     <value>0</value>
   </data>
   <data name="txtCamera9.Dock" type="System.Windows.Forms.DockStyle, System.Windows.Forms">
-    <value>Fill</value>
+    <value>None</value>
   </data>
   <data name="txtCamera9.Font" type="System.Drawing.Font, System.Drawing">
     <value>Segoe UI, 9.75pt</value>
   </data>
   <data name="txtCamera9.Location" type="System.Drawing.Point, System.Drawing">
-    <value>87, 0</value>
+    <value>87, 3</value>
   </data>
   <data name="txtCamera9.Size" type="System.Drawing.Size, System.Drawing">
-    <value>725, 39</value>
+    <value>725, 25</value>
   </data>
   <data name="txtCamera9.TabIndex" type="System.Int32, mscorlib">
     <value>4</value>
@@ -2389,7 +1582,7 @@
     <value>txtCamera9</value>
   </data>
   <data name="&gt;&gt;txtCamera9.Type" xml:space="preserve">
-    <value>STM_AnNinh.Controls.AppTextBox, CMS-AIS, Version=12.4.0.1, Culture=neutral, PublicKeyToken=null</value>
+    <value>System.Windows.Forms.TextBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;txtCamera9.Parent" xml:space="preserve">
     <value>panelCam9</value>
@@ -2398,7 +1591,7 @@
     <value>0</value>
   </data>
   <data name="btnCamera9_ThietLap.Dock" type="System.Windows.Forms.DockStyle, System.Windows.Forms">
-    <value>Right</value>
+    <value>None</value>
   </data>
   <data name="btnCamera9_ThietLap.FlatStyle" type="System.Windows.Forms.FlatStyle, System.Windows.Forms">
     <value>Flat</value>
@@ -2406,40 +1599,23 @@
   <data name="btnCamera9_ThietLap.Font" type="System.Drawing.Font, System.Drawing">
     <value>Segoe UI, 9.75pt</value>
   </data>
-  <data name="btnCamera9_ThietLap.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
-    <value>
-        iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAABGdBTUEAALGPC/xhBQAAACBjSFJNAAB6
-        JgAAgIQAAPoAAACA6AAAdTAAAOpgAAA6mAAAF3CculE8AAAACXBIWXMAAA64AAAOuAFqQfVbAAABpklE
-        QVQ4T72SvUtCYRTG/Teag9YGg5qCQqhwqbHFaGmqqIwGt0wKqeu9ZlgXDYW8eqUvpWiIKDAIIQQHg4as
-        iIJo8F944jlwX7qVYx14eL/O+Z0PXo/nP+z05AS5nI3pmQXoehzf39uaZVloNO5Qr9dxcX6OlZUIRoZH
-        2gMYEAqFxNFRPG7AtguixWDwd4CmaaCODg9F3BuGDtM05czsVKVSkTdXMB0CEwFMxcrQ7GtksxnJWq1W
-        0Ww2UavVJJBt8Mx5uADM4vP5EDBuMRapgW1QdGYgART9uLISF4Dm9XrR0dmDgfGwKpsVcCWMd9TXPaUA
-        LHltbh7FdBrlUhml45IreDO1Bz1lKWnZfXlTADpdra7icmdHAtknS+W9f/0G3o17DJqPGM2/YvKshdnL
-        lsxKzYOOzqTtQkHoLoD+jMHdN/itd4wVPwTyA+BkdoZIAFsbWrtG98YTehMvLghjFIA05y8kk0kF4dkX
-        vkJX5EEgfVsv6DdfBZTYTklSNQd+HGbkyjaYgT8xGM1gLnaAJaOIUDwvWtbT8qaCHeM3pqLR6O8Of2Gf
-        NIrMqP1TJHgAAAAASUVORK5CYII=
-</value>
-  </data>
   <data name="btnCamera9_ThietLap.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
     <value>NoControl</value>
   </data>
   <data name="btnCamera9_ThietLap.Location" type="System.Drawing.Point, System.Drawing">
-    <value>812, 0</value>
+    <value>812, 3</value>
   </data>
   <data name="btnCamera9_ThietLap.Size" type="System.Drawing.Size, System.Drawing">
-    <value>28, 39</value>
+    <value>28, 25</value>
   </data>
   <data name="btnCamera9_ThietLap.TabIndex" type="System.Int32, mscorlib">
     <value>8</value>
-  </data>
-  <data name="btnCamera9_ThietLap.TextImageRelation" type="System.Windows.Forms.TextImageRelation, System.Windows.Forms">
-    <value>ImageBeforeText</value>
   </data>
   <data name="&gt;&gt;btnCamera9_ThietLap.Name" xml:space="preserve">
     <value>btnCamera9_ThietLap</value>
   </data>
   <data name="&gt;&gt;btnCamera9_ThietLap.Type" xml:space="preserve">
-    <value>STM_AnNinh.Controls.AppButton, CMS-AIS, Version=12.4.0.1, Culture=neutral, PublicKeyToken=null</value>
+    <value>System.Windows.Forms.Button, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;btnCamera9_ThietLap.Parent" xml:space="preserve">
     <value>panelCam9</value>
@@ -2451,7 +1627,7 @@
     <value>True</value>
   </data>
   <data name="chkCamera9.Dock" type="System.Windows.Forms.DockStyle, System.Windows.Forms">
-    <value>Left</value>
+    <value>None</value>
   </data>
   <data name="chkCamera9.FlatStyle" type="System.Windows.Forms.FlatStyle, System.Windows.Forms">
     <value>Flat</value>
@@ -2460,10 +1636,10 @@
     <value>NoControl</value>
   </data>
   <data name="chkCamera9.Location" type="System.Drawing.Point, System.Drawing">
-    <value>0, 0</value>
+    <value>0, 7</value>
   </data>
   <data name="chkCamera9.Size" type="System.Drawing.Size, System.Drawing">
-    <value>87, 39</value>
+    <value>87, 31</value>
   </data>
   <data name="chkCamera9.TabIndex" type="System.Int32, mscorlib">
     <value>3</value>
@@ -2484,95 +1660,22 @@
     <value>2</value>
   </data>
   <data name="btnCamera9_Setting.Dock" type="System.Windows.Forms.DockStyle, System.Windows.Forms">
-    <value>Right</value>
+    <value>None</value>
   </data>
   <data name="btnCamera9_Setting.FlatStyle" type="System.Windows.Forms.FlatStyle, System.Windows.Forms">
     <value>Flat</value>
   </data>
   <data name="btnCamera9_Setting.Font" type="System.Drawing.Font, System.Drawing">
-    <value>Segoe UI, 9pt, style=Bold</value>
-  </data>
-  <data name="btnCamera9_Setting.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
-    <value>
-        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
-        rRCIOwAAAABJRU5ErkJggg==
-</value>
+    <value>Segoe UI, 9.75pt</value>
   </data>
   <data name="btnCamera9_Setting.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
     <value>NoControl</value>
   </data>
   <data name="btnCamera9_Setting.Location" type="System.Drawing.Point, System.Drawing">
-    <value>840, 0</value>
+    <value>840, 3</value>
   </data>
   <data name="btnCamera9_Setting.Size" type="System.Drawing.Size, System.Drawing">
-    <value>28, 39</value>
+    <value>28, 25</value>
   </data>
   <data name="btnCamera9_Setting.TabIndex" type="System.Int32, mscorlib">
     <value>19</value>
@@ -2581,7 +1684,7 @@
     <value>btnCamera9_Setting</value>
   </data>
   <data name="&gt;&gt;btnCamera9_Setting.Type" xml:space="preserve">
-    <value>STM_AnNinh.Controls.AppButton, CMS-AIS, Version=12.4.0.1, Culture=neutral, PublicKeyToken=null</value>
+    <value>System.Windows.Forms.Button, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;btnCamera9_Setting.Parent" xml:space="preserve">
     <value>panelCam9</value>
@@ -2590,10 +1693,10 @@
     <value>3</value>
   </data>
   <data name="panelCam9.Location" type="System.Drawing.Point, System.Drawing">
-    <value>6, 281</value>
+    <value>6, 278</value>
   </data>
   <data name="panelCam9.Size" type="System.Drawing.Size, System.Drawing">
-    <value>868, 39</value>
+    <value>868, 31</value>
   </data>
   <data name="panelCam9.TabIndex" type="System.Int32, mscorlib">
     <value>95</value>
@@ -2650,7 +1753,7 @@
     <value>93, 0</value>
   </data>
   <data name="txtIODevice10.Size" type="System.Drawing.Size, System.Drawing">
-    <value>719, 31</value>
+    <value>719, 25</value>
   </data>
   <data name="txtIODevice10.TabIndex" type="System.Int32, mscorlib">
     <value>4</value>
@@ -2659,7 +1762,7 @@
     <value>txtIODevice10</value>
   </data>
   <data name="&gt;&gt;txtIODevice10.Type" xml:space="preserve">
-    <value>STM_AnNinh.Controls.AppTextBox, CMS-AIS, Version=12.4.0.1, Culture=neutral, PublicKeyToken=null</value>
+    <value>System.Windows.Forms.TextBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;txtIODevice10.Parent" xml:space="preserve">
     <value>panel20</value>
@@ -2709,7 +1812,7 @@
     <value>btnIODevice10_ThietLap</value>
   </data>
   <data name="&gt;&gt;btnIODevice10_ThietLap.Type" xml:space="preserve">
-    <value>STM_AnNinh.Controls.AppButton, CMS-AIS, Version=12.4.0.1, Culture=neutral, PublicKeyToken=null</value>
+    <value>System.Windows.Forms.Button, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;btnIODevice10_ThietLap.Parent" xml:space="preserve">
     <value>panel20</value>
@@ -2851,7 +1954,7 @@
     <value>btnIODevice10_Setting</value>
   </data>
   <data name="&gt;&gt;btnIODevice10_Setting.Type" xml:space="preserve">
-    <value>STM_AnNinh.Controls.AppButton, CMS-AIS, Version=12.4.0.1, Culture=neutral, PublicKeyToken=null</value>
+    <value>System.Windows.Forms.Button, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;btnIODevice10_Setting.Parent" xml:space="preserve">
     <value>panel20</value>
@@ -2890,7 +1993,7 @@
     <value>93, 0</value>
   </data>
   <data name="txtIODevice9.Size" type="System.Drawing.Size, System.Drawing">
-    <value>719, 31</value>
+    <value>719, 25</value>
   </data>
   <data name="txtIODevice9.TabIndex" type="System.Int32, mscorlib">
     <value>4</value>
@@ -2899,7 +2002,7 @@
     <value>txtIODevice9</value>
   </data>
   <data name="&gt;&gt;txtIODevice9.Type" xml:space="preserve">
-    <value>STM_AnNinh.Controls.AppTextBox, CMS-AIS, Version=12.4.0.1, Culture=neutral, PublicKeyToken=null</value>
+    <value>System.Windows.Forms.TextBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;txtIODevice9.Parent" xml:space="preserve">
     <value>panel19</value>
@@ -2949,7 +2052,7 @@
     <value>btnIODevice9_ThietLap</value>
   </data>
   <data name="&gt;&gt;btnIODevice9_ThietLap.Type" xml:space="preserve">
-    <value>STM_AnNinh.Controls.AppButton, CMS-AIS, Version=12.4.0.1, Culture=neutral, PublicKeyToken=null</value>
+    <value>System.Windows.Forms.Button, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;btnIODevice9_ThietLap.Parent" xml:space="preserve">
     <value>panel19</value>
@@ -3091,7 +2194,7 @@
     <value>btnIODevice9_Setting</value>
   </data>
   <data name="&gt;&gt;btnIODevice9_Setting.Type" xml:space="preserve">
-    <value>STM_AnNinh.Controls.AppButton, CMS-AIS, Version=12.4.0.1, Culture=neutral, PublicKeyToken=null</value>
+    <value>System.Windows.Forms.Button, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;btnIODevice9_Setting.Parent" xml:space="preserve">
     <value>panel19</value>
@@ -3130,7 +2233,7 @@
     <value>93, 0</value>
   </data>
   <data name="txtIODevice1.Size" type="System.Drawing.Size, System.Drawing">
-    <value>719, 31</value>
+    <value>719, 25</value>
   </data>
   <data name="txtIODevice1.TabIndex" type="System.Int32, mscorlib">
     <value>5</value>
@@ -3139,7 +2242,7 @@
     <value>txtIODevice1</value>
   </data>
   <data name="&gt;&gt;txtIODevice1.Type" xml:space="preserve">
-    <value>STM_AnNinh.Controls.AppTextBox, CMS-AIS, Version=12.4.0.1, Culture=neutral, PublicKeyToken=null</value>
+    <value>System.Windows.Forms.TextBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;txtIODevice1.Parent" xml:space="preserve">
     <value>panel9</value>
@@ -3189,7 +2292,7 @@
     <value>btnIODevice1_ThietLap</value>
   </data>
   <data name="&gt;&gt;btnIODevice1_ThietLap.Type" xml:space="preserve">
-    <value>STM_AnNinh.Controls.AppButton, CMS-AIS, Version=12.4.0.1, Culture=neutral, PublicKeyToken=null</value>
+    <value>System.Windows.Forms.Button, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;btnIODevice1_ThietLap.Parent" xml:space="preserve">
     <value>panel9</value>
@@ -3331,7 +2434,7 @@
     <value>btnIODevice1_Setting</value>
   </data>
   <data name="&gt;&gt;btnIODevice1_Setting.Type" xml:space="preserve">
-    <value>STM_AnNinh.Controls.AppButton, CMS-AIS, Version=12.4.0.1, Culture=neutral, PublicKeyToken=null</value>
+    <value>System.Windows.Forms.Button, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;btnIODevice1_Setting.Parent" xml:space="preserve">
     <value>panel9</value>
@@ -3370,7 +2473,7 @@
     <value>93, 0</value>
   </data>
   <data name="txtIODevice8.Size" type="System.Drawing.Size, System.Drawing">
-    <value>719, 31</value>
+    <value>719, 25</value>
   </data>
   <data name="txtIODevice8.TabIndex" type="System.Int32, mscorlib">
     <value>4</value>
@@ -3379,7 +2482,7 @@
     <value>txtIODevice8</value>
   </data>
   <data name="&gt;&gt;txtIODevice8.Type" xml:space="preserve">
-    <value>STM_AnNinh.Controls.AppTextBox, CMS-AIS, Version=12.4.0.1, Culture=neutral, PublicKeyToken=null</value>
+    <value>System.Windows.Forms.TextBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;txtIODevice8.Parent" xml:space="preserve">
     <value>panel10</value>
@@ -3429,7 +2532,7 @@
     <value>btnIODevice8_ThietLap</value>
   </data>
   <data name="&gt;&gt;btnIODevice8_ThietLap.Type" xml:space="preserve">
-    <value>STM_AnNinh.Controls.AppButton, CMS-AIS, Version=12.4.0.1, Culture=neutral, PublicKeyToken=null</value>
+    <value>System.Windows.Forms.Button, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;btnIODevice8_ThietLap.Parent" xml:space="preserve">
     <value>panel10</value>
@@ -3571,7 +2674,7 @@
     <value>btnIODevice8_Setting</value>
   </data>
   <data name="&gt;&gt;btnIODevice8_Setting.Type" xml:space="preserve">
-    <value>STM_AnNinh.Controls.AppButton, CMS-AIS, Version=12.4.0.1, Culture=neutral, PublicKeyToken=null</value>
+    <value>System.Windows.Forms.Button, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;btnIODevice8_Setting.Parent" xml:space="preserve">
     <value>panel10</value>
@@ -3610,7 +2713,7 @@
     <value>93, 0</value>
   </data>
   <data name="txtIODevice7.Size" type="System.Drawing.Size, System.Drawing">
-    <value>719, 31</value>
+    <value>719, 25</value>
   </data>
   <data name="txtIODevice7.TabIndex" type="System.Int32, mscorlib">
     <value>5</value>
@@ -3619,7 +2722,7 @@
     <value>txtIODevice7</value>
   </data>
   <data name="&gt;&gt;txtIODevice7.Type" xml:space="preserve">
-    <value>STM_AnNinh.Controls.AppTextBox, CMS-AIS, Version=12.4.0.1, Culture=neutral, PublicKeyToken=null</value>
+    <value>System.Windows.Forms.TextBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;txtIODevice7.Parent" xml:space="preserve">
     <value>panel11</value>
@@ -3669,7 +2772,7 @@
     <value>btnIODevice7_ThietLap</value>
   </data>
   <data name="&gt;&gt;btnIODevice7_ThietLap.Type" xml:space="preserve">
-    <value>STM_AnNinh.Controls.AppButton, CMS-AIS, Version=12.4.0.1, Culture=neutral, PublicKeyToken=null</value>
+    <value>System.Windows.Forms.Button, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;btnIODevice7_ThietLap.Parent" xml:space="preserve">
     <value>panel11</value>
@@ -3811,7 +2914,7 @@
     <value>btnIODevice7_Setting</value>
   </data>
   <data name="&gt;&gt;btnIODevice7_Setting.Type" xml:space="preserve">
-    <value>STM_AnNinh.Controls.AppButton, CMS-AIS, Version=12.4.0.1, Culture=neutral, PublicKeyToken=null</value>
+    <value>System.Windows.Forms.Button, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;btnIODevice7_Setting.Parent" xml:space="preserve">
     <value>panel11</value>
@@ -3850,7 +2953,7 @@
     <value>93, 0</value>
   </data>
   <data name="txtIODevice6.Size" type="System.Drawing.Size, System.Drawing">
-    <value>719, 31</value>
+    <value>719, 25</value>
   </data>
   <data name="txtIODevice6.TabIndex" type="System.Int32, mscorlib">
     <value>18</value>
@@ -3859,7 +2962,7 @@
     <value>txtIODevice6</value>
   </data>
   <data name="&gt;&gt;txtIODevice6.Type" xml:space="preserve">
-    <value>STM_AnNinh.Controls.AppTextBox, CMS-AIS, Version=12.4.0.1, Culture=neutral, PublicKeyToken=null</value>
+    <value>System.Windows.Forms.TextBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;txtIODevice6.Parent" xml:space="preserve">
     <value>panel12</value>
@@ -3909,7 +3012,7 @@
     <value>btnIODevice6_ThietLap</value>
   </data>
   <data name="&gt;&gt;btnIODevice6_ThietLap.Type" xml:space="preserve">
-    <value>STM_AnNinh.Controls.AppButton, CMS-AIS, Version=12.4.0.1, Culture=neutral, PublicKeyToken=null</value>
+    <value>System.Windows.Forms.Button, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;btnIODevice6_ThietLap.Parent" xml:space="preserve">
     <value>panel12</value>
@@ -4051,7 +3154,7 @@
     <value>btnIODevice6_Setting</value>
   </data>
   <data name="&gt;&gt;btnIODevice6_Setting.Type" xml:space="preserve">
-    <value>STM_AnNinh.Controls.AppButton, CMS-AIS, Version=12.4.0.1, Culture=neutral, PublicKeyToken=null</value>
+    <value>System.Windows.Forms.Button, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;btnIODevice6_Setting.Parent" xml:space="preserve">
     <value>panel12</value>
@@ -4090,7 +3193,7 @@
     <value>93, 0</value>
   </data>
   <data name="txtIODevice2.Size" type="System.Drawing.Size, System.Drawing">
-    <value>719, 31</value>
+    <value>719, 25</value>
   </data>
   <data name="txtIODevice2.TabIndex" type="System.Int32, mscorlib">
     <value>4</value>
@@ -4099,7 +3202,7 @@
     <value>txtIODevice2</value>
   </data>
   <data name="&gt;&gt;txtIODevice2.Type" xml:space="preserve">
-    <value>STM_AnNinh.Controls.AppTextBox, CMS-AIS, Version=12.4.0.1, Culture=neutral, PublicKeyToken=null</value>
+    <value>System.Windows.Forms.TextBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;txtIODevice2.Parent" xml:space="preserve">
     <value>panel13</value>
@@ -4149,7 +3252,7 @@
     <value>btnIODevice2_ThietLap</value>
   </data>
   <data name="&gt;&gt;btnIODevice2_ThietLap.Type" xml:space="preserve">
-    <value>STM_AnNinh.Controls.AppButton, CMS-AIS, Version=12.4.0.1, Culture=neutral, PublicKeyToken=null</value>
+    <value>System.Windows.Forms.Button, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;btnIODevice2_ThietLap.Parent" xml:space="preserve">
     <value>panel13</value>
@@ -4291,7 +3394,7 @@
     <value>btnIODevice2_Setting</value>
   </data>
   <data name="&gt;&gt;btnIODevice2_Setting.Type" xml:space="preserve">
-    <value>STM_AnNinh.Controls.AppButton, CMS-AIS, Version=12.4.0.1, Culture=neutral, PublicKeyToken=null</value>
+    <value>System.Windows.Forms.Button, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;btnIODevice2_Setting.Parent" xml:space="preserve">
     <value>panel13</value>
@@ -4330,7 +3433,7 @@
     <value>93, 0</value>
   </data>
   <data name="txtIODevice5.Size" type="System.Drawing.Size, System.Drawing">
-    <value>719, 31</value>
+    <value>719, 25</value>
   </data>
   <data name="txtIODevice5.TabIndex" type="System.Int32, mscorlib">
     <value>4</value>
@@ -4339,7 +3442,7 @@
     <value>txtIODevice5</value>
   </data>
   <data name="&gt;&gt;txtIODevice5.Type" xml:space="preserve">
-    <value>STM_AnNinh.Controls.AppTextBox, CMS-AIS, Version=12.4.0.1, Culture=neutral, PublicKeyToken=null</value>
+    <value>System.Windows.Forms.TextBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;txtIODevice5.Parent" xml:space="preserve">
     <value>panel14</value>
@@ -4389,7 +3492,7 @@
     <value>btnIODevice5_ThietLap</value>
   </data>
   <data name="&gt;&gt;btnIODevice5_ThietLap.Type" xml:space="preserve">
-    <value>STM_AnNinh.Controls.AppButton, CMS-AIS, Version=12.4.0.1, Culture=neutral, PublicKeyToken=null</value>
+    <value>System.Windows.Forms.Button, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;btnIODevice5_ThietLap.Parent" xml:space="preserve">
     <value>panel14</value>
@@ -4531,7 +3634,7 @@
     <value>btnIODevice5_Setting</value>
   </data>
   <data name="&gt;&gt;btnIODevice5_Setting.Type" xml:space="preserve">
-    <value>STM_AnNinh.Controls.AppButton, CMS-AIS, Version=12.4.0.1, Culture=neutral, PublicKeyToken=null</value>
+    <value>System.Windows.Forms.Button, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;btnIODevice5_Setting.Parent" xml:space="preserve">
     <value>panel14</value>
@@ -4570,7 +3673,7 @@
     <value>93, 0</value>
   </data>
   <data name="txtIODevice3.Size" type="System.Drawing.Size, System.Drawing">
-    <value>719, 31</value>
+    <value>719, 25</value>
   </data>
   <data name="txtIODevice3.TabIndex" type="System.Int32, mscorlib">
     <value>14</value>
@@ -4579,7 +3682,7 @@
     <value>txtIODevice3</value>
   </data>
   <data name="&gt;&gt;txtIODevice3.Type" xml:space="preserve">
-    <value>STM_AnNinh.Controls.AppTextBox, CMS-AIS, Version=12.4.0.1, Culture=neutral, PublicKeyToken=null</value>
+    <value>System.Windows.Forms.TextBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;txtIODevice3.Parent" xml:space="preserve">
     <value>panel15</value>
@@ -4629,7 +3732,7 @@
     <value>btnIODevice3_ThietLap</value>
   </data>
   <data name="&gt;&gt;btnIODevice3_ThietLap.Type" xml:space="preserve">
-    <value>STM_AnNinh.Controls.AppButton, CMS-AIS, Version=12.4.0.1, Culture=neutral, PublicKeyToken=null</value>
+    <value>System.Windows.Forms.Button, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;btnIODevice3_ThietLap.Parent" xml:space="preserve">
     <value>panel15</value>
@@ -4771,7 +3874,7 @@
     <value>btnIODevice3_Setting</value>
   </data>
   <data name="&gt;&gt;btnIODevice3_Setting.Type" xml:space="preserve">
-    <value>STM_AnNinh.Controls.AppButton, CMS-AIS, Version=12.4.0.1, Culture=neutral, PublicKeyToken=null</value>
+    <value>System.Windows.Forms.Button, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;btnIODevice3_Setting.Parent" xml:space="preserve">
     <value>panel15</value>
@@ -4810,7 +3913,7 @@
     <value>93, 0</value>
   </data>
   <data name="txtIODevice4.Size" type="System.Drawing.Size, System.Drawing">
-    <value>719, 31</value>
+    <value>719, 25</value>
   </data>
   <data name="txtIODevice4.TabIndex" type="System.Int32, mscorlib">
     <value>5</value>
@@ -4819,7 +3922,7 @@
     <value>txtIODevice4</value>
   </data>
   <data name="&gt;&gt;txtIODevice4.Type" xml:space="preserve">
-    <value>STM_AnNinh.Controls.AppTextBox, CMS-AIS, Version=12.4.0.1, Culture=neutral, PublicKeyToken=null</value>
+    <value>System.Windows.Forms.TextBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;txtIODevice4.Parent" xml:space="preserve">
     <value>panel16</value>
@@ -4869,7 +3972,7 @@
     <value>btnIODevice4_ThietLap</value>
   </data>
   <data name="&gt;&gt;btnIODevice4_ThietLap.Type" xml:space="preserve">
-    <value>STM_AnNinh.Controls.AppButton, CMS-AIS, Version=12.4.0.1, Culture=neutral, PublicKeyToken=null</value>
+    <value>System.Windows.Forms.Button, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;btnIODevice4_ThietLap.Parent" xml:space="preserve">
     <value>panel16</value>
@@ -5011,7 +4114,7 @@
     <value>btnIODevice4_Setting</value>
   </data>
   <data name="&gt;&gt;btnIODevice4_Setting.Type" xml:space="preserve">
-    <value>STM_AnNinh.Controls.AppButton, CMS-AIS, Version=12.4.0.1, Culture=neutral, PublicKeyToken=null</value>
+    <value>System.Windows.Forms.Button, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;btnIODevice4_Setting.Parent" xml:space="preserve">
     <value>panel16</value>
@@ -5089,7 +4192,7 @@
     <value>0</value>
   </data>
   <data name="cboMayXuLy.Font" type="System.Drawing.Font, System.Drawing">
-    <value>Segoe UI, 9.75pt, style=Bold</value>
+    <value>Segoe UI, 9.5pt</value>
   </data>
   <data name="cboMayXuLy.Location" type="System.Drawing.Point, System.Drawing">
     <value>102, 16</value>
@@ -5104,7 +4207,7 @@
     <value>cboMayXuLy</value>
   </data>
   <data name="&gt;&gt;cboMayXuLy.Type" xml:space="preserve">
-    <value>STM_AnNinh.Controls.AppComboBox, CMS-AIS, Version=12.4.0.1, Culture=neutral, PublicKeyToken=null</value>
+    <value>System.Windows.Forms.ComboBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;cboMayXuLy.Parent" xml:space="preserve">
     <value>$this</value>
@@ -5112,11 +4215,11 @@
   <data name="&gt;&gt;cboMayXuLy.ZOrder" xml:space="preserve">
     <value>2</value>
   </data>
-  <data name="btnSaveLane.FlatStyle" type="System.Windows.Forms.FlatStyle, System.Windows.Forms">
-    <value>Flat</value>
+  <data name="btnSaveLane.Anchor" type="System.Windows.Forms.AnchorStyles, System.Windows.Forms">
+    <value>Top, Right</value>
   </data>
   <data name="btnSaveLane.Font" type="System.Drawing.Font, System.Drawing">
-    <value>Arial, 12pt, style=Bold</value>
+    <value>Segoe UI, 9.5pt</value>
   </data>
   <data name="btnSaveLane.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
     <value>
@@ -5137,10 +4240,10 @@
     <value>NoControl</value>
   </data>
   <data name="btnSaveLane.Location" type="System.Drawing.Point, System.Drawing">
-    <value>707, 477</value>
+    <value>720, 11</value>
   </data>
   <data name="btnSaveLane.Size" type="System.Drawing.Size, System.Drawing">
-    <value>90, 35</value>
+    <value>88, 27</value>
   </data>
   <data name="btnSaveLane.TabIndex" type="System.Int32, mscorlib">
     <value>6</value>
@@ -5155,19 +4258,19 @@
     <value>btnSaveLane</value>
   </data>
   <data name="&gt;&gt;btnSaveLane.Type" xml:space="preserve">
-    <value>STM_AnNinh.Controls.AppButton, CMS-AIS, Version=12.4.0.1, Culture=neutral, PublicKeyToken=null</value>
+    <value>System.Windows.Forms.Button, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;btnSaveLane.Parent" xml:space="preserve">
-    <value>$this</value>
+    <value>panelFooter</value>
   </data>
   <data name="&gt;&gt;btnSaveLane.ZOrder" xml:space="preserve">
-    <value>4</value>
+    <value>1</value>
   </data>
-  <data name="btnClose.FlatStyle" type="System.Windows.Forms.FlatStyle, System.Windows.Forms">
-    <value>Flat</value>
+  <data name="btnClose.Anchor" type="System.Windows.Forms.AnchorStyles, System.Windows.Forms">
+    <value>Top, Right</value>
   </data>
   <data name="btnClose.Font" type="System.Drawing.Font, System.Drawing">
-    <value>Arial, 12pt, style=Bold</value>
+    <value>Segoe UI, 9.5pt</value>
   </data>
   <data name="btnClose.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
     <value>
@@ -5194,10 +4297,10 @@
     <value>NoControl</value>
   </data>
   <data name="btnClose.Location" type="System.Drawing.Point, System.Drawing">
-    <value>803, 477</value>
+    <value>814, 11</value>
   </data>
   <data name="btnClose.Size" type="System.Drawing.Size, System.Drawing">
-    <value>90, 35</value>
+    <value>88, 27</value>
   </data>
   <data name="btnClose.TabIndex" type="System.Int32, mscorlib">
     <value>5</value>
@@ -5212,19 +4315,67 @@
     <value>btnClose</value>
   </data>
   <data name="&gt;&gt;btnClose.Type" xml:space="preserve">
-    <value>STM_AnNinh.Controls.AppButton, CMS-AIS, Version=12.4.0.1, Culture=neutral, PublicKeyToken=null</value>
+    <value>System.Windows.Forms.Button, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;btnClose.Parent" xml:space="preserve">
-    <value>$this</value>
+    <value>panelFooter</value>
   </data>
   <data name="&gt;&gt;btnClose.ZOrder" xml:space="preserve">
-    <value>5</value>
+    <value>2</value>
+  </data>
+  <data name="lineFooter.Dock" type="System.Windows.Forms.DockStyle, System.Windows.Forms">
+    <value>Top</value>
+  </data>
+  <data name="lineFooter.Location" type="System.Drawing.Point, System.Drawing">
+    <value>0, 0</value>
+  </data>
+  <data name="lineFooter.Size" type="System.Drawing.Size, System.Drawing">
+    <value>914, 1</value>
+  </data>
+  <data name="lineFooter.TabIndex" type="System.Int32, mscorlib">
+    <value>0</value>
+  </data>
+  <data name="&gt;&gt;lineFooter.Name" xml:space="preserve">
+    <value>lineFooter</value>
+  </data>
+  <data name="&gt;&gt;lineFooter.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Panel, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;lineFooter.Parent" xml:space="preserve">
+    <value>panelFooter</value>
+  </data>
+  <data name="&gt;&gt;lineFooter.ZOrder" xml:space="preserve">
+    <value>0</value>
+  </data>
+  <data name="panelFooter.Dock" type="System.Windows.Forms.DockStyle, System.Windows.Forms">
+    <value>Bottom</value>
+  </data>
+  <data name="panelFooter.Location" type="System.Drawing.Point, System.Drawing">
+    <value>0, 469</value>
+  </data>
+  <data name="panelFooter.Size" type="System.Drawing.Size, System.Drawing">
+    <value>914, 48</value>
+  </data>
+  <data name="panelFooter.TabIndex" type="System.Int32, mscorlib">
+    <value>90</value>
+  </data>
+  <data name="&gt;&gt;panelFooter.Name" xml:space="preserve">
+    <value>panelFooter</value>
+  </data>
+  <data name="&gt;&gt;panelFooter.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Panel, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;panelFooter.Parent" xml:space="preserve">
+    <value>$this</value>
+  </data>
+  <data name="&gt;&gt;panelFooter.ZOrder" xml:space="preserve">
+    <value>4</value>
   </data>
   <metadata name="$this.Localizable" type="System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
     <value>True</value>
   </metadata>
   <data name="$this.ClientSize" type="System.Drawing.Size, System.Drawing">
-    <value>914, 522</value>
+    <value>914, 517</value>
   </data>
   <data name="$this.Font" type="System.Drawing.Font, System.Drawing">
     <value>Segoe UI, 9.75pt</value>
@@ -7930,9 +7081,6 @@
         AAAD//////8f/////////8AAAf/////////////////4AAH//////////////////wAD////////////
         ///////8B///////////////////////////////////////////////
 </value>
-  </data>
-  <data name="$this.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
-    <value>NoControl</value>
   </data>
   <data name="$this.Margin" type="System.Windows.Forms.Padding, System.Windows.Forms">
     <value>4, 4, 4, 4</value>

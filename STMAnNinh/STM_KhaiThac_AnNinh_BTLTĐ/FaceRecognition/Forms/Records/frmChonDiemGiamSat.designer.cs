@@ -42,6 +42,8 @@
             this.btnChonTatCa = new System.Windows.Forms.Button();
             this.btnOK = new System.Windows.Forms.Button();
             ((System.ComponentModel.ISupportInitialize)(this.dataGridView)).BeginInit();
+            this.panelFooter = new System.Windows.Forms.Panel();
+            this.lineFooter = new System.Windows.Forms.Panel();
             this.SuspendLayout();
             // 
             // dataGridView
@@ -123,6 +125,11 @@
             resources.ApplyResources(this.btnCancel, "btnCancel");
             this.btnCancel.DialogResult = System.Windows.Forms.DialogResult.Cancel;
             this.btnCancel.Name = "btnCancel";
+            this.btnCancel.Font = new System.Drawing.Font("Segoe UI", 9.5F);
+            this.btnCancel.Image = null;
+            this.btnCancel.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right;
+            this.btnCancel.Location = new System.Drawing.Point(885, 11);
+            this.btnCancel.Size = new System.Drawing.Size(88, 27);
             this.btnCancel.UseVisualStyleBackColor = true;
             this.btnCancel.Click += new System.EventHandler(this.btnCancel_Click);
             // 
@@ -131,6 +138,9 @@
             resources.ApplyResources(this.btnChonTatCa, "btnChonTatCa");
             this.btnChonTatCa.DialogResult = System.Windows.Forms.DialogResult.Cancel;
             this.btnChonTatCa.Name = "btnChonTatCa";
+            this.btnChonTatCa.Font = new System.Drawing.Font("Segoe UI", 9.5F);
+            this.btnChonTatCa.Location = new System.Drawing.Point(648, 10);
+            this.btnChonTatCa.Size = new System.Drawing.Size(136, 27);
             this.btnChonTatCa.UseVisualStyleBackColor = true;
             this.btnChonTatCa.Click += new System.EventHandler(this.btnChonTatCa_Click);
             // 
@@ -138,18 +148,44 @@
             // 
             resources.ApplyResources(this.btnOK, "btnOK");
             this.btnOK.Name = "btnOK";
+            this.btnOK.Font = new System.Drawing.Font("Segoe UI", 9.5F);
+            this.btnOK.Image = null;
+            this.btnOK.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right;
+            this.btnOK.Location = new System.Drawing.Point(791, 11);
+            this.btnOK.Size = new System.Drawing.Size(88, 27);
             this.btnOK.UseVisualStyleBackColor = true;
             this.btnOK.Click += new System.EventHandler(this.btnOK_Click);
+            // 
+            // panelFooter
+            // 
+            this.panelFooter.Size = new System.Drawing.Size(989, 48);
+            this.panelFooter.BackColor = System.Drawing.Color.FromArgb(240, 240, 240);
+            this.panelFooter.Controls.Add(this.lineFooter);
+            this.panelFooter.Controls.Add(this.btnOK);
+            this.panelFooter.Controls.Add(this.btnCancel);
+            this.panelFooter.Controls.Add(this.btnChonTatCa);
+            this.panelFooter.Dock = System.Windows.Forms.DockStyle.Bottom;
+            this.panelFooter.Location = new System.Drawing.Point(0, 584);
+            this.panelFooter.Name = "panelFooter";
+            this.panelFooter.TabIndex = 90;
+            // 
+            // lineFooter
+            // 
+            this.lineFooter.BackColor = System.Drawing.Color.FromArgb(213, 216, 222);
+            this.lineFooter.Dock = System.Windows.Forms.DockStyle.Top;
+            this.lineFooter.Location = new System.Drawing.Point(0, 0);
+            this.lineFooter.Name = "lineFooter";
+            this.lineFooter.Size = new System.Drawing.Size(989, 1);
+            this.lineFooter.TabIndex = 0;
             // 
             // frmChonDiemGiamSat
             // 
             resources.ApplyResources(this, "$this");
+            this.ClientSize = new System.Drawing.Size(989, 632);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.Controls.Add(this.btnOK);
-            this.Controls.Add(this.btnCancel);
-            this.Controls.Add(this.btnChonTatCa);
             this.Controls.Add(this.lblTenDanhSach);
             this.Controls.Add(this.dataGridView);
+            this.Controls.Add(this.panelFooter);
             this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedDialog;
             this.MaximizeBox = false;
             this.MinimizeBox = false;
@@ -172,5 +208,7 @@
         private System.Windows.Forms.DataGridViewTextBoxColumn MoTaHuongGS;
         private System.Windows.Forms.DataGridViewTextBoxColumn MaSoDiemGSColumn;
         private System.Windows.Forms.DataGridViewTextBoxColumn MaSoHuongGSColumn;
+        private System.Windows.Forms.Panel panelFooter;
+        private System.Windows.Forms.Panel lineFooter;
     }
 }

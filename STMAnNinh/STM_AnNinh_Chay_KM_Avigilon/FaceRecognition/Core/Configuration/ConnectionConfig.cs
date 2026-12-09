@@ -114,8 +114,25 @@ namespace STM_AnNinh.Core
         {
             get
             {
-                return Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.CommonApplicationData),
-                                    "STM", "STM_AnNinh_KM", "connection.json");
+                return Path.Combine(Edition.ConfigDir, "connection.json");
+            }
+        }
+
+        /// <summary>Bản tách chạy lần đầu: chép connection.json từ thư mục cũ (STM\STM_AnNinh_KM) nếu có. Không chép features.json.</summary>
+        static void MigrateFromLegacyDir()
+        {
+            try
+            {
+                if (!Edition.IsSplit || File.Exists(FilePath)) return;
+                string old = Path.Combine(Edition.LegacyConfigDir, "connection.json");
+                if (!File.Exists(old)) return;
+                Directory.CreateDirectory(Path.GetDirectoryName(FilePath));
+                File.Copy(old, FilePath);
+                Configuration.logger.Information("Đã chép cấu hình kết nối từ " + old + " sang " + FilePath);
+            }
+            catch (Exception ex)
+            {
+                Configuration.logger.Error("Chép cấu hình cũ lỗi: " + ex.Message);
             }
         }
 
@@ -124,6 +141,7 @@ namespace STM_AnNinh.Core
         {
             try
             {
+                MigrateFromLegacyDir();
                 if (!File.Exists(FilePath)) return null;
                 return JsonConvert.DeserializeObject<ConnectionConfig>(File.ReadAllText(FilePath, Encoding.UTF8));
             }

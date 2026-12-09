@@ -121,6 +121,8 @@
             // 
             resources.ApplyResources(this.btnClose, "btnClose");
             this.btnClose.Name = "btnClose";
+            this.btnClose.Size = new System.Drawing.Size(90, 25);
+            this.btnClose.Location = new System.Drawing.Point(905, 456);
             this.btnClose.UseVisualStyleBackColor = true;
             this.btnClose.Click += new System.EventHandler(this.btnClose_Click);
             // 
@@ -128,6 +130,8 @@
             // 
             resources.ApplyResources(this.btnXoaUser, "btnXoaUser");
             this.btnXoaUser.Name = "btnXoaUser";
+            this.btnXoaUser.Size = new System.Drawing.Size(96, 25);
+            this.btnXoaUser.Location = new System.Drawing.Point(529, 456);
             this.btnXoaUser.UseVisualStyleBackColor = true;
             this.btnXoaUser.Click += new System.EventHandler(this.btnXoaUser_Click);
             // 
@@ -135,6 +139,8 @@
             // 
             resources.ApplyResources(this.btnSuaUser, "btnSuaUser");
             this.btnSuaUser.Name = "btnSuaUser";
+            this.btnSuaUser.Size = new System.Drawing.Size(90, 25);
+            this.btnSuaUser.Location = new System.Drawing.Point(433, 456);
             this.btnSuaUser.UseVisualStyleBackColor = true;
             this.btnSuaUser.Click += new System.EventHandler(this.btnSuaUser_Click);
             // 
@@ -142,6 +148,8 @@
             // 
             resources.ApplyResources(this.btnThemUser, "btnThemUser");
             this.btnThemUser.Name = "btnThemUser";
+            this.btnThemUser.Size = new System.Drawing.Size(90, 25);
+            this.btnThemUser.Location = new System.Drawing.Point(335, 456);
             this.btnThemUser.UseVisualStyleBackColor = true;
             this.btnThemUser.Click += new System.EventHandler(this.btnThemUser_Click);
             // 
@@ -149,6 +157,8 @@
             // 
             resources.ApplyResources(this.btnXoaNhomUser, "btnXoaNhomUser");
             this.btnXoaNhomUser.Name = "btnXoaNhomUser";
+            this.btnXoaNhomUser.Size = new System.Drawing.Size(108, 25);
+            this.btnXoaNhomUser.Location = new System.Drawing.Point(205, 456);
             this.btnXoaNhomUser.UseVisualStyleBackColor = true;
             this.btnXoaNhomUser.Click += new System.EventHandler(this.btnXoaNhomUser_Click);
             // 
@@ -156,6 +166,8 @@
             // 
             resources.ApplyResources(this.btnSuaNhomUser, "btnSuaNhomUser");
             this.btnSuaNhomUser.Name = "btnSuaNhomUser";
+            this.btnSuaNhomUser.Size = new System.Drawing.Size(93, 25);
+            this.btnSuaNhomUser.Location = new System.Drawing.Point(106, 456);
             this.btnSuaNhomUser.UseVisualStyleBackColor = true;
             this.btnSuaNhomUser.Click += new System.EventHandler(this.btnSuaNhomUser_Click);
             // 
@@ -163,6 +175,8 @@
             // 
             resources.ApplyResources(this.btnThemNhomUser, "btnThemNhomUser");
             this.btnThemNhomUser.Name = "btnThemNhomUser";
+            this.btnThemNhomUser.Size = new System.Drawing.Size(93, 25);
+            this.btnThemNhomUser.Location = new System.Drawing.Point(8, 456);
             this.btnThemNhomUser.UseVisualStyleBackColor = true;
             this.btnThemNhomUser.Click += new System.EventHandler(this.btnThemNhomUser_Click);
             // 

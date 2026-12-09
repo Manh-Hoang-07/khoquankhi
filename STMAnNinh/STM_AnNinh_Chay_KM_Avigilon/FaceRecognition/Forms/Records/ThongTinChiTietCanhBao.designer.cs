@@ -71,6 +71,8 @@
             this.btnCopyAnh.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(2)))), ((int)(((byte)(68)))), ((int)(((byte)(141)))));
             this.btnCopyAnh.ForeColor = System.Drawing.Color.White;
             this.btnCopyAnh.Name = "btnCopyAnh";
+            this.btnCopyAnh.Size = new System.Drawing.Size(95, 25);
+            this.btnCopyAnh.Location = new System.Drawing.Point(971, 6);
             this.btnCopyAnh.UseVisualStyleBackColor = false;
             this.btnCopyAnh.Click += new System.EventHandler(this.btnCopyAnh_Click);
             // 
@@ -90,6 +92,8 @@
             // 
             resources.ApplyResources(this.btnVideo, "btnVideo");
             this.btnVideo.Name = "btnVideo";
+            this.btnVideo.Size = new System.Drawing.Size(73, 25);
+            this.btnVideo.Location = new System.Drawing.Point(899, 6);
             this.btnVideo.UseVisualStyleBackColor = true;
             this.btnVideo.Click += new System.EventHandler(this.btnVideo_Click);
             // 
@@ -110,6 +114,8 @@
             // 
             resources.ApplyResources(this.btnBatZoom, "btnBatZoom");
             this.btnBatZoom.Name = "btnBatZoom";
+            this.btnBatZoom.Size = new System.Drawing.Size(75, 25);
+            this.btnBatZoom.Location = new System.Drawing.Point(5, 61);
             this.btnBatZoom.UseVisualStyleBackColor = true;
             this.btnBatZoom.Click += new System.EventHandler(this.btnBatZoom_Click);
             // 
@@ -119,6 +125,8 @@
             this.btnXacNhanXuLy.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(2)))), ((int)(((byte)(68)))), ((int)(((byte)(141)))));
             this.btnXacNhanXuLy.ForeColor = System.Drawing.Color.White;
             this.btnXacNhanXuLy.Name = "btnXacNhanXuLy";
+            this.btnXacNhanXuLy.Size = new System.Drawing.Size(105, 25);
+            this.btnXacNhanXuLy.Location = new System.Drawing.Point(1065, 6);
             this.btnXacNhanXuLy.UseVisualStyleBackColor = false;
             this.btnXacNhanXuLy.Click += new System.EventHandler(this.btnXacNhanXuLy_Click);
             // 

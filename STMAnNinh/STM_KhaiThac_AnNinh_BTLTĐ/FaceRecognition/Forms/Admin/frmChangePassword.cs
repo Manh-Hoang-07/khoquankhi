@@ -1,10 +1,8 @@
-﻿using FontAwesome.Sharp;
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
 using System.Drawing;
-using System.Runtime.InteropServices;
 using System.Text;
 using System.Windows.Forms;
 using STM_KhaiThac_AnNinh.Core;
@@ -16,12 +14,20 @@ namespace STM_KhaiThac_AnNinh.Forms.Admin
         public frmChangePassword()
         {
             InitializeComponent();
+            if (StaticPool.language == "en-US")
+            {
+                Text = "Change password";
+                lblSectionPassword.Text = "Change sign-in password";
+                label1.Text = "Old password";
+                label2.Text = "New password";
+                label3.Text = "Confirm new password";
+                btnOK.Text = "Save";
+                btnCancel.Text = "Cancel";
+            }
         }
 
         private void frmChangePassword_Load(object sender, EventArgs e)
         {
-
-
             btnOK.Enabled = AppState.configs.currentUser != null;
         }
 
@@ -45,19 +51,5 @@ namespace STM_KhaiThac_AnNinh.Forms.Admin
                 this.Close();
             }
         }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
     }
 }

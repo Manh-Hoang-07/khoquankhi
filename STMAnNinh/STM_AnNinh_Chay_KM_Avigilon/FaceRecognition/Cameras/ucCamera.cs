@@ -79,6 +79,12 @@ namespace STM_AnNinh.Cameras
         private string tenCameras = "Chưa thiết lập";
         private DiemGS currentDiemGS = new DiemGS();
 
+        /// <summary>Mã điểm giám sát ghi vào sự kiện (point_code) lấy từ điểm giám sát đã gán cho camera; ô "mã điểm GS" trong cài đặt ảnh đã ẩn nên giá trị lưu ở đó thường là 0/-1.</summary>
+        void DongBoMaDiemGS()
+        {
+            if (currentDiemGS != null && currentDiemGS.MaSoDiemGS > 0) hieuUngAIs.maSoDiemGS = currentDiemGS.MaSoDiemGS;
+        }
+
         public ConcurrentDictionary<FileChoXoa,DateTime> listFileChoXoas = new ConcurrentDictionary<FileChoXoa, DateTime>();
 
         public ConcurrentDictionary<string, string> listFileCoDuLieu_KMs = new ConcurrentDictionary<string, string>();
@@ -215,6 +221,7 @@ namespace STM_AnNinh.Cameras
                     // lay cac thong tin ve diem giam sat
                     // camera chưa gán điểm giám sát -> GetDiemGiamSatByTenDiemGS trả null, các chỗ dùng currentDiemGS.* sẽ lỗi và bị nuốt (không hiện cảnh báo)
                     currentDiemGS = AppState.configs.diemGSs.GetDiemGiamSatByTenDiemGS(tenCameras) ?? new DiemGS();
+                    DongBoMaDiemGS();
 
                     {
                         KhoiDongCamera.Chay(currentCamera);
@@ -1069,6 +1076,7 @@ namespace STM_AnNinh.Cameras
 
                         // lấy các setting AI của camera
                         hieuUngAIs = DocHieuUngAI(currentCamera.GPS);
+                        DongBoMaDiemGS();
                         selected_ai = get_selected_ai_description(hieuUngAIs);
                         labelCameraName.Text = "CAM" + (indexCamera + 1) + " [" + selected_ai + "]";
 

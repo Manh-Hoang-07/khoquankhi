@@ -16,14 +16,14 @@ namespace STM_AnNinh.Forms.Admin
             if (StaticPool.language == "en-US")
             {
                 Text = "Role information";
+                lblSectionRole.Text = "Role details";
                 label1.Text = "Role name";
                 label5.Text = "Description";
                 label2.Text = "Role permissions";
                 lblHint.Text = "(ticking Add/Edit/Delete also ticks View)";
-                btnOK.Text = "OK";
+                btnOK.Text = "Save";
                 btnCancel.Text = "Cancel";
             }
-            lblHint.Left = label2.Right + 8;
         }
 
         private NhomUser nhomUser = new NhomUser();

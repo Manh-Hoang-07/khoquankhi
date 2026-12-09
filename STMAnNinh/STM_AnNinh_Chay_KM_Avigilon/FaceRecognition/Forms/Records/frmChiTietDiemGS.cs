@@ -22,6 +22,42 @@ namespace STM_AnNinh.Forms.Records
         public frmChiTietDiemGS()
         {
             InitializeComponent();
+            bool en = StaticPool.language == "en-US";
+            // thứ tự mục = giá trị TrangThaiSuDung (0 chưa xác định, 1 sử dụng, 2 không sử dụng)
+            cbxTrangThaiSuDung.Items.Add(en ? "Undefined" : "Chưa xác định");
+            cbxTrangThaiSuDung.Items.Add(en ? "In use" : "Sử dụng");
+            cbxTrangThaiSuDung.Items.Add(en ? "Not in use" : "Không sử dụng");
+
+            if (en)
+            {
+                Text = "Monitoring location details";
+                lblSectionGeneral.Text = "General";
+                lblSectionLocation.Text = "Location and connection";
+                lblSectionMap.Text = "Map";
+                label1.Text = "Location code";
+                label2.Text = "Location name";
+                label3.Text = "Description";
+                label4.Text = "Direction code";
+                label7.Text = "Direction";
+                label6.Text = "Managing unit";
+                label5.Text = "Note";
+                label8.Text = "Province / City";
+                label9.Text = "District";
+                label10.Text = "Ward / Commune";
+                label11.Text = "Road";
+                label12.Text = "Operating unit";
+                label13.Text = "Location IP";
+                label14.Text = "VMS IP";
+                label15.Text = "Processor IP";
+                label16.Text = "Status";
+                label17.Text = "Longitude";
+                label18.Text = "Latitude";
+                label19.Text = "Image folder";
+                btnBrowsePicture.Text = "Choose image";
+                btbChonToaDo.Text = "Pick location";
+                btnOK.Text = "Save";
+                btnCancel.Text = "Cancel";
+            }
         }
 
         private void frmChiTietDiemGS_Load(object sender, EventArgs e)

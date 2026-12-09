@@ -18,8 +18,8 @@ namespace STM_AnNinh.Forms.Main
     public partial class MainForm
     {
         Panel panelSubMenuBaoCao;
-        IconButton icbBC_SuKien, icbBC_Anh, icbBC_ThongKe, icbBC_KhaiThac;
-        ToolStripMenuItem miBC_SuKien, miBC_Anh, miBC_ThongKe, miBC_KhaiThac;
+        IconButton icbBC_SuKien, icbBC_Anh, icbBC_ThongKe;
+        ToolStripMenuItem miBC_SuKien, miBC_Anh, miBC_ThongKe;
 
         /// <summary>Tạo menu báo cáo (gọi một lần sau InitializeComponent).</summary>
         void InitReportMenu()
@@ -31,11 +31,10 @@ namespace STM_AnNinh.Forms.Main
                 Visible = false,
             };
             // panel Dock=Top xếp theo thứ tự ngược: thêm rồi đặt ngay trước nút Báo cáo để nằm ngay dưới nút
-            icbBC_KhaiThac = SubMenuButton(ReportText.T("Mở phần mềm Khai Thác", "Open Khai Thac"), IconChar.UpRightFromSquare, (s, e) => OpenKhaiThac());
             icbBC_ThongKe = SubMenuButton(ReportText.T("Báo cáo thống kê", "Statistics report"), IconChar.ChartColumn, (s, e) => ShowReport(s, () => new StatisticsReportForm()));
             icbBC_Anh = SubMenuButton(ReportText.T("Báo cáo ảnh", "Image report"), IconChar.Images, (s, e) => ShowReport(s, () => new ImageReportForm()));
             icbBC_SuKien = SubMenuButton(ReportText.T("Báo cáo sự kiện", "Event report"), IconChar.ListUl, (s, e) => ShowReport(s, () => new EventReportForm()));
-            panelSubMenuBaoCao.Controls.AddRange(new Control[] { icbBC_KhaiThac, icbBC_ThongKe, icbBC_Anh, icbBC_SuKien });
+            panelSubMenuBaoCao.Controls.AddRange(new Control[] { icbBC_ThongKe, icbBC_Anh, icbBC_SuKien });
             panelMenu.Controls.Add(panelSubMenuBaoCao);
             panelMenu.Controls.SetChildIndex(panelSubMenuBaoCao, panelMenu.Controls.GetChildIndex(icbBaoCao));
             FitSubMenu(panelSubMenuBaoCao);
@@ -45,8 +44,7 @@ namespace STM_AnNinh.Forms.Main
             miBC_SuKien = new ToolStripMenuItem(icbBC_SuKien.Text.Trim(), null, (s, e) => ShowReport(null, () => new EventReportForm()));
             miBC_Anh = new ToolStripMenuItem(icbBC_Anh.Text.Trim(), null, (s, e) => ShowReport(null, () => new ImageReportForm()));
             miBC_ThongKe = new ToolStripMenuItem(icbBC_ThongKe.Text.Trim(), null, (s, e) => ShowReport(null, () => new StatisticsReportForm()));
-            miBC_KhaiThac = new ToolStripMenuItem(icbBC_KhaiThac.Text.Trim(), null, (s, e) => OpenKhaiThac());
-            msReport.DropDownItems.AddRange(new ToolStripItem[] { miBC_SuKien, miBC_Anh, miBC_ThongKe, new ToolStripSeparator(), miBC_KhaiThac });
+            msReport.DropDownItems.AddRange(new ToolStripItem[] { miBC_SuKien, miBC_Anh, miBC_ThongKe });
         }
 
         IconButton SubMenuButton(string text, IconChar icon, EventHandler click)
@@ -91,12 +89,28 @@ namespace STM_AnNinh.Forms.Main
             }
         }
 
+        Form currentReport;
+
+        /// <summary>Hiện báo cáo ngay trong cửa sổ chính (không mở cửa sổ mới).</summary>
         void ShowReport(object sender, Func<Form> create)
         {
             try
             {
+                CloseReport();
                 if (sender != null) ActivateSubMenuButton(sender, StaticPool.SilverSeaColors.Color_SubMenuActive);
-                using (var f = create()) f.ShowDialog(this);
+                var f = create();
+                currentReport = f;
+                f.WindowState = FormWindowState.Normal;
+                f.TopLevel = false;
+                f.FormBorderStyle = FormBorderStyle.None;
+                f.Dock = DockStyle.Fill;
+                f.FormClosed += (s, e) => { if (currentReport == f) { currentReport = null; panelReportHost.Visible = false; HighlightHome(); } f.Dispose(); };
+                panelReportHost.Controls.Add(f);
+                f.BringToFront();
+                panelReportHost.Visible = true;
+                panelReportHost.BringToFront();
+                f.Show();
+                labelTitleChildForm.Text = f.Text;
             }
             catch (Exception ex)
             {
@@ -105,9 +119,24 @@ namespace STM_AnNinh.Forms.Main
             }
         }
 
-        void OpenKhaiThac()
+        void CloseReport()
         {
-            msReport_Click(null, EventArgs.Empty);
+            if (currentReport != null && !currentReport.IsDisposed) currentReport.Close();
+            currentReport = null;
+            panelReportHost.Visible = false;
+        }
+
+        /// <summary>Menu Trang chủ: đóng báo cáo đang mở, quay về lưới camera.</summary>
+        void icbTrangChu_Click(object sender, EventArgs e)
+        {
+            hideSubMenu();
+            CloseReport();
+            HighlightHome();
+        }
+
+        void HighlightHome()
+        {
+            ActivateMenuButton(icbTrangChu, StaticPool.SilverSeaColors.Color_MenuActive);
         }
 
         /// <summary>Hiện từng báo cáo theo quyền; user null = chưa đăng nhập.</summary>
@@ -121,7 +150,6 @@ namespace STM_AnNinh.Forms.Main
                 return;
             }
             bool evPerm = user.Has("event_report.view"), imgPerm = user.Has("thumbnail_report.view");
-            bool kt = (evPerm || imgPerm || user.Has("log_report.view")) && TimPhanMemKhaiThac() != null;
 
             // tắt hết chức năng trong features.json thì 3 báo cáo không có loại nào để chọn nên ẩn đi
             bool any = ReportSource.AnyEnabled();
@@ -130,16 +158,13 @@ namespace STM_AnNinh.Forms.Main
             ShowIf(icbBC_SuKien, ev);
             ShowIf(icbBC_Anh, img);
             ShowIf(icbBC_ThongKe, st);
-            ShowIf(icbBC_KhaiThac, kt);
             FitSubMenu(panelSubMenuBaoCao);
 
             miBC_SuKien.Visible = ev;
             miBC_Anh.Visible = img;
             miBC_ThongKe.Visible = st;
-            miBC_KhaiThac.Visible = kt;
-            msReport.DropDownItems[3].Visible = kt && (ev || img || st);
 
-            msReport.Enabled = ev || img || st || kt;
+            msReport.Enabled = ev || img || st;
             ShowIf(icbBaoCao, msReport.Enabled);
         }
     }

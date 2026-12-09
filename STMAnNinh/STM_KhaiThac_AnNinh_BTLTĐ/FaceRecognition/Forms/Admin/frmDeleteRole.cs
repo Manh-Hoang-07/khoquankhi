@@ -8,6 +8,7 @@ using System.Runtime.InteropServices;
 using System.Text;
 using System.Windows.Forms;
 using STM_KhaiThac_AnNinh.Core;
+using STM_KhaiThac_AnNinh.Forms.Main;
 using STM_KhaiThac_AnNinh.Models.Users;
 
 namespace STM_KhaiThac_AnNinh.Forms.Admin
@@ -17,6 +18,16 @@ namespace STM_KhaiThac_AnNinh.Forms.Admin
         public frmDeleteRole()
         {
             InitializeComponent();
+            if (StaticPool.language == "en-US")
+            {
+                Text = "Delete role";
+                lblSectionAccounts.Text = "Accounts with this role";
+                radChuyen.Text = "Move them to role";
+                radXoa.Text = "Delete these accounts too";
+                btnOK.Text = "Delete";
+                btnCancel.Text = "Cancel";
+            }
+            radChuyen.CheckedChanged += (s, e) => cbxTargetRole.Enabled = radChuyen.Checked;
         }
 
         private Role role = new Role();
@@ -26,8 +37,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Admin
         }
         private void frmQuestion_Load(object sender, EventArgs e)
         {
-            this.TopMost = true;
-            labelMessage.Text = StaticPool.language != "en-US" ? "Tùy chọn khi xóa vai trò: " : "Option to delete: " + role.RoleName;
+            labelMessage.Text = (StaticPool.language != "en-US" ? "Xóa vai trò: " : "Delete role: ") + role.RoleName;
             AppState.configs.DisplayRoles(cbxTargetRole);
             if (cbxTargetRole.Items.Count > 0)
                 cbxTargetRole.SelectedIndex = 0;

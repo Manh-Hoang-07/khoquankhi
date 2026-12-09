@@ -48,8 +48,8 @@ namespace STM_AnNinh.Forms.Vehicles
             if (StaticPool.language == "en-US")
             {
                 Text = "Vehicle / license plate list";
-                txtBienSo.PlaceholderText = "Search by license plate";
-                txtHoTen.PlaceholderText = "Search by owner name";
+                STM_AnNinh.Controls.AppTheme.SetPlaceholder(txtBienSo, "Search by license plate");
+                STM_AnNinh.Controls.AppTheme.SetPlaceholder(txtHoTen, "Search by owner name");
                 btnFind.Text = "Search";
                 btnAdd.Text = "Add plate";
                 btnImportFromExcels.Text = "Import Excel";
@@ -458,6 +458,7 @@ namespace STM_AnNinh.Forms.Vehicles
                                         vehicle.Description);
                 }
             }
+            dataGridView1.CurrentCell = null;
             dataGridView1.ClearSelection();
         }
 
@@ -691,6 +692,8 @@ namespace STM_AnNinh.Forms.Vehicles
                                             dtr["status"].ToString(),
                                             dtr["description"].ToString());
                 }
+                dataGridView1.CurrentCell = null;   // không tô xanh dòng đầu sau khi nạp
+                dataGridView1.ClearSelection();
                 UpdateStatus();
             }
             catch (Exception ex)

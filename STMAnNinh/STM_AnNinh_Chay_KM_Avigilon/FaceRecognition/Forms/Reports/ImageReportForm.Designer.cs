@@ -39,10 +39,10 @@ namespace STM_AnNinh.Forms.Reports
             this.tiles.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(245)))), ((int)(((byte)(245)))), ((int)(((byte)(245)))));
             this.tiles.ContextMenuStrip = this.menu;
             this.tiles.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.tiles.Location = new System.Drawing.Point(0, 199);
+            this.tiles.Location = new System.Drawing.Point(0, 203);
             this.tiles.Name = "tiles";
             this.tiles.Padding = new System.Windows.Forms.Padding(6);
-            this.tiles.Size = new System.Drawing.Size(1000, 405);
+            this.tiles.Size = new System.Drawing.Size(1000, 401);
             this.tiles.TabIndex = 0;
             this.tiles.ItemActivated += new System.EventHandler<STM_AnNinh.Core.Reports.EventItem>(this.tiles_ItemActivated);
             // 
@@ -68,7 +68,7 @@ namespace STM_AnNinh.Forms.Reports
             this.filter.Location = new System.Drawing.Point(0, 36);
             this.filter.Name = "filter";
             this.filter.Padding = new System.Windows.Forms.Padding(8, 6, 8, 4);
-            this.filter.Size = new System.Drawing.Size(1000, 163);
+            this.filter.Size = new System.Drawing.Size(1000, 203);
             this.filter.TabIndex = 2;
             this.filter.SearchClicked += new System.EventHandler(this.filter_SearchClicked);
             this.filter.ExportClicked += new System.EventHandler<STM_AnNinh.Core.Reports.Export.ExportFormat>(this.filter_ExportClicked);

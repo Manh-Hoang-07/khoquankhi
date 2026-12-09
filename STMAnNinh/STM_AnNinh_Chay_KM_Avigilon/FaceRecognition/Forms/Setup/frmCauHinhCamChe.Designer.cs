@@ -62,6 +62,8 @@
             resources.ApplyResources(this.btnCancel, "btnCancel");
             this.btnCancel.DialogResult = System.Windows.Forms.DialogResult.Cancel;
             this.btnCancel.Name = "btnCancel";
+            this.btnCancel.Size = new System.Drawing.Size(75, 25);
+            this.btnCancel.Location = new System.Drawing.Point(494, 320);
             this.btnCancel.UseVisualStyleBackColor = true;
             // 
             // btnOK
@@ -69,6 +71,8 @@
             resources.ApplyResources(this.btnOK, "btnOK");
             this.btnOK.DialogResult = System.Windows.Forms.DialogResult.OK;
             this.btnOK.Name = "btnOK";
+            this.btnOK.Size = new System.Drawing.Size(75, 25);
+            this.btnOK.Location = new System.Drawing.Point(407, 320);
             this.btnOK.UseVisualStyleBackColor = true;
             this.btnOK.Click += new System.EventHandler(this.btnOK_Click);
             // 
@@ -82,6 +86,7 @@
             0,
             0});
             this.numTGKhoaGiua2LanCBCamChe.Name = "numTGKhoaGiua2LanCBCamChe";
+            this.numTGKhoaGiua2LanCBCamChe.Font = new System.Drawing.Font("Segoe UI", 9.75F);
             this.numTGKhoaGiua2LanCBCamChe.Value = new decimal(new int[] {
             300,
             0,
@@ -108,6 +113,7 @@
             0,
             0});
             this.numTimerCamChe.Name = "numTimerCamChe";
+            this.numTimerCamChe.Font = new System.Drawing.Font("Segoe UI", 9.75F);
             this.numTimerCamChe.Value = new decimal(new int[] {
             300,
             0,
@@ -128,6 +134,8 @@
             // 
             resources.ApplyResources(this.btnVungKiemTra, "btnVungKiemTra");
             this.btnVungKiemTra.Name = "btnVungKiemTra";
+            this.btnVungKiemTra.Size = new System.Drawing.Size(135, 25);
+            this.btnVungKiemTra.Location = new System.Drawing.Point(211, 178);
             this.btnVungKiemTra.UseVisualStyleBackColor = true;
             this.btnVungKiemTra.Click += new System.EventHandler(this.btnVungKiemTra_Click);
             // 
@@ -148,6 +156,7 @@
             0,
             0});
             this.numCamCheNguongRed.Name = "numCamCheNguongRed";
+            this.numCamCheNguongRed.Font = new System.Drawing.Font("Segoe UI", 9.75F);
             this.numCamCheNguongRed.Value = new decimal(new int[] {
             90,
             0,
@@ -164,6 +173,7 @@
             resources.ApplyResources(this.numCamCheDongMau, "numCamCheDongMau");
             this.numCamCheDongMau.BorderStyle = System.Windows.Forms.BorderStyle.None;
             this.numCamCheDongMau.Name = "numCamCheDongMau";
+            this.numCamCheDongMau.Font = new System.Drawing.Font("Segoe UI", 9.75F);
             this.numCamCheDongMau.Value = new decimal(new int[] {
             100,
             0,
@@ -180,6 +190,7 @@
             resources.ApplyResources(this.dtpCamCheTimeTo, "dtpCamCheTimeTo");
             this.dtpCamCheTimeTo.Format = System.Windows.Forms.DateTimePickerFormat.Custom;
             this.dtpCamCheTimeTo.Name = "dtpCamCheTimeTo";
+            this.dtpCamCheTimeTo.Font = new System.Drawing.Font("Segoe UI", 9.75F);
             this.dtpCamCheTimeTo.ShowUpDown = true;
             this.dtpCamCheTimeTo.Value = new System.DateTime(2011, 12, 31, 23, 59, 59, 0);
             // 
@@ -194,6 +205,7 @@
             resources.ApplyResources(this.dtpCamCheTimeFrom, "dtpCamCheTimeFrom");
             this.dtpCamCheTimeFrom.Format = System.Windows.Forms.DateTimePickerFormat.Custom;
             this.dtpCamCheTimeFrom.Name = "dtpCamCheTimeFrom";
+            this.dtpCamCheTimeFrom.Font = new System.Drawing.Font("Segoe UI", 9.75F);
             this.dtpCamCheTimeFrom.ShowUpDown = true;
             this.dtpCamCheTimeFrom.Value = new System.DateTime(2010, 8, 2, 0, 0, 0, 0);
             // 
@@ -221,6 +233,7 @@
             resources.GetString("cbxSoFrameHinhLienTiepXacNhanBiChe.Items5"),
             resources.GetString("cbxSoFrameHinhLienTiepXacNhanBiChe.Items6")});
             this.cbxSoFrameHinhLienTiepXacNhanBiChe.Name = "cbxSoFrameHinhLienTiepXacNhanBiChe";
+            this.cbxSoFrameHinhLienTiepXacNhanBiChe.Font = new System.Drawing.Font("Segoe UI", 9.5F);
             // 
             // label6
             // 
@@ -239,6 +252,7 @@
             resources.GetString("cbxSoFrameHinhLienTiepXacNhanKoChe.Items3"),
             resources.GetString("cbxSoFrameHinhLienTiepXacNhanKoChe.Items4")});
             this.cbxSoFrameHinhLienTiepXacNhanKoChe.Name = "cbxSoFrameHinhLienTiepXacNhanKoChe";
+            this.cbxSoFrameHinhLienTiepXacNhanKoChe.Font = new System.Drawing.Font("Segoe UI", 9.5F);
             // 
             // frmCauHinhCamChe
             // 

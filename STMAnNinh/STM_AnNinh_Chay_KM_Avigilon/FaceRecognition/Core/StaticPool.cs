@@ -30,21 +30,27 @@ namespace STM_AnNinh.Core
 
         // các chức năng AI được bật
         public static bool isCoKhuonMat = false;
-        public static bool isCoBienSo = true;
+        public static bool isCoBienSo = Edition.HasPlate;
         public static bool isCoDamDong = false;
         public static bool isCoVungCam = false;
         public static bool isCoVuKhi = false;
         public static bool isCoNga = false;
-        public static bool isCoKhoiChay = true;
+        public static bool isCoKhoiChay = Edition.HasFireSmoke;
         public static bool isCoCamChe = false;
         public static bool isCoDanhNhau = false;
         public static bool isCoNguoiRoiViTri = false;
+
+        /// <summary>Có ít nhất một chức năng an ninh (đám đông, vùng cấm, vũ khí, khói cháy, ngã, che camera, đánh nhau, người rời vị trí). Tắt hết thì ẩn cột/ô "An ninh".</summary>
+        public static bool isCoAnNinh
+        {
+            get { return isCoDamDong || isCoVungCam || isCoVuKhi || isCoKhoiChay || isCoNga || isCoCamChe || isCoDanhNhau || isCoNguoiRoiViTri; }
+        }
 
         public static bool allowCamToanCanh = true;
         public static bool showAbout = true;
 
         // thông tin hệ thống hiển thị
-        public static string SystemName = "CMS-AIS";
+        public static string SystemName = Edition.SystemName;
         public static string SystemDescription = "CMS-AIS Software";
         public static string copyright = "Copyright © Silver Sea Software 2010 - 2026";
         public static string buildDate = "Buid Date: 26/11/2026";

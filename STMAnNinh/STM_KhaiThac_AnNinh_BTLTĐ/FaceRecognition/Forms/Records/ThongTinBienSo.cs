@@ -437,25 +437,10 @@ namespace STM_KhaiThac_AnNinh.Forms.Records
             }
         }
 
-        private void btnVideo_Click(object sender, EventArgs e)
+        private async void btnVideo_Click(object sender, EventArgs e)
         {
             if (!PermissionGuard.Demand(PermissionGuard.VideoView)) return;
-            try
-            {
-                DataTable dt = AppState.configs.Repo.RecordingFiles.GetLatestBefore(Convert.ToInt32(objectBS.MaSoDiemGS), Convert.ToDateTime(objectBS.EventDateTime));
-                if (dt != null && dt.Rows.Count > 0)
-                {
-                    DataRow dtr = dt.Rows[0];
-                    string fileGhiHinh = dtr["Location"].ToString();
-                    DateTime CreationTime = Convert.ToDateTime(dtr["CreationTime"].ToString());
-                    double deltatime = (objectBS.EventDateTime - CreationTime).TotalSeconds;
-                    AppState.configs.MoVideoTuView100(deltatime, fileGhiHinh);
-                }
-            }
-            catch (Exception ex)
-            {
-                MessageBox.Show(ex.ToString());
-            }
+            await AppState.configs.XemVideoSuKien(Convert.ToInt32(objectBS.MaSoDiemGS), objectBS.TenCam, Convert.ToDateTime(objectBS.EventDateTime));
         }
 
         private void btnXacNhanXuLy_Click(object sender, EventArgs e)

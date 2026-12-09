@@ -80,6 +80,8 @@ namespace STM_AnNinh.Forms.Setup
                 label62.Location = label61.Location;
                 numValBienSo.Location = numValKhuonMat.Location;
             }
+            // "An ninh" trong Kích cỡ các vùng hiển thị: ẩn khi tắt hết chức năng an ninh
+            panel1.Visible = StaticPool.isCoAnNinh;
             if (StaticPool.isCoVungCam || StaticPool.isCoDamDong || StaticPool.isCoDanhNhau || StaticPool.isCoNguoiRoiViTri || StaticPool.isCoNga)
             {
                 groupBoxNguoi.Visible = true;
@@ -116,7 +118,7 @@ namespace STM_AnNinh.Forms.Setup
                 btnSave.Enabled = AppState.configs.currentUser.Has("system.manage");
 
                 // khởi động cùng với windows
-                chkAutoStartWithWindows.Checked = SystemUntils.IsProgramStartWithWindows(this.ProductName);
+                chkAutoStartWithWindows.Checked = SystemUntils.IsProgramStartWithWindows(STM_AnNinh.Core.Edition.InstanceName);
                 // cho phép người sử dụng thu nhỏ chương trình xuống khay hệ thống
                 chkPermitMaxMinProgram.Checked = AppState.configs.isLockMaxMinProgram;
                 chkKhoiDongLaiPMLuc0Gio.Checked = AppState.configs.isKhoiDongLaiPMLuc0Gio;
@@ -276,7 +278,7 @@ namespace STM_AnNinh.Forms.Setup
 
                 trackBar1_Scroll(null, null);
                 trackBar2_Scroll(null, null);
-                panel1.Visible = true;
+                panel1.Visible = StaticPool.isCoAnNinh;
             }
             catch (Exception ex)
             {
@@ -296,7 +298,7 @@ namespace STM_AnNinh.Forms.Setup
         {            
             #region setting 1
             // khởi động cùng với windows
-            SystemUntils.SetProgramStartWithWindows(this.ProductName, chkAutoStartWithWindows.Checked);
+            SystemUntils.SetProgramStartWithWindows(STM_AnNinh.Core.Edition.InstanceName, chkAutoStartWithWindows.Checked);
             // fullscreen
             AppState.configs.isLockMaxMinProgram = chkPermitMaxMinProgram.Checked;
             AppState.configs.isKhoiDongLaiPMLuc0Gio = chkKhoiDongLaiPMLuc0Gio.Checked;

@@ -21,9 +21,10 @@ namespace STM_AnNinh.Forms.Admin
             if (StaticPool.language == "en-US")
             {
                 Text = "Delete role";
-                radChuyen.Text = "Move all accounts with this role to role";
-                radXoa.Text = "Delete all accounts with this role";
-                btnOK.Text = "OK";
+                lblSectionAccounts.Text = "Accounts that have this role";
+                radChuyen.Text = "Move accounts to role";
+                radXoa.Text = "Delete these accounts too";
+                btnOK.Text = "Delete";
                 btnCancel.Text = "Cancel";
             }
         }

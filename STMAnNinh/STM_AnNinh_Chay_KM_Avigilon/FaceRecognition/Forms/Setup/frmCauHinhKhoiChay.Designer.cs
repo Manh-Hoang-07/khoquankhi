@@ -50,6 +50,8 @@
             resources.ApplyResources(this.btnCancel, "btnCancel");
             this.btnCancel.DialogResult = System.Windows.Forms.DialogResult.Cancel;
             this.btnCancel.Name = "btnCancel";
+            this.btnCancel.Size = new System.Drawing.Size(75, 25);
+            this.btnCancel.Location = new System.Drawing.Point(494, 320);
             this.btnCancel.UseVisualStyleBackColor = true;
             // 
             // btnOK
@@ -57,6 +59,8 @@
             resources.ApplyResources(this.btnOK, "btnOK");
             this.btnOK.DialogResult = System.Windows.Forms.DialogResult.OK;
             this.btnOK.Name = "btnOK";
+            this.btnOK.Size = new System.Drawing.Size(75, 25);
+            this.btnOK.Location = new System.Drawing.Point(407, 320);
             this.btnOK.UseVisualStyleBackColor = true;
             // 
             // numTGKhoaGiua2LanCBKhoiChay
@@ -68,6 +72,7 @@
             0,
             0});
             this.numTGKhoaGiua2LanCBKhoiChay.Name = "numTGKhoaGiua2LanCBKhoiChay";
+            this.numTGKhoaGiua2LanCBKhoiChay.Font = new System.Drawing.Font("Segoe UI", 9.75F);
             this.numTGKhoaGiua2LanCBKhoiChay.Value = new decimal(new int[] {
             300,
             0,
@@ -88,6 +93,7 @@
             0,
             0});
             this.numTimerKhoiChay.Name = "numTimerKhoiChay";
+            this.numTimerKhoiChay.Font = new System.Drawing.Font("Segoe UI", 9.75F);
             this.numTimerKhoiChay.Value = new decimal(new int[] {
             300,
             0,

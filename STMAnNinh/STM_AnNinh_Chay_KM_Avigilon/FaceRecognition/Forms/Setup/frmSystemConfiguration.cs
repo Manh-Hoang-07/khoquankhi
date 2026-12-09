@@ -31,16 +31,16 @@ namespace STM_AnNinh.Forms.Setup
             public Camera Cam;
             public Panel Panel;
             public CheckBox Check;
-            public AppTextBox Info;
-            public AppButton ThietLap;
-            public AppButton Play;
-            public AppButton Xoa;
+            public TextBox Info;
+            public Button ThietLap;
+            public Button Play;
+            public Button Xoa;
             /// <summary>Ô hiển thị trên lưới video: mục 0 = tự động, mục k = ô k-1.</summary>
-            public AppComboBox O;
+            public ComboBox O;
         }
         private readonly List<CameraRow> cameraRows = new List<CameraRow>();
         private Panel pnlCameraRows;
-        private AppButton btnAddCamera;
+        private Button btnAddCamera;
         private int rowPitch;
         private int rowWidth;
 
@@ -196,15 +196,13 @@ namespace STM_AnNinh.Forms.Setup
             tabPage1.Controls.Add(pnlCameraRows);
 
             // nút thêm camera, đặt cùng hàng với nút Lưu / Đóng
-            btnAddCamera = new AppButton();
-            btnAddCamera.Icon = FontAwesome.Sharp.IconChar.Plus;
+            btnAddCamera = new Button();
             btnAddCamera.Text = "Thêm camera";
             btnAddCamera.Size = new Size(130, btnSaveLane.Height);
             btnAddCamera.Location = new Point(tabControl1.Left, btnSaveLane.Top);
-            btnAddCamera.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
+            btnAddCamera.Anchor = AnchorStyles.Top | AnchorStyles.Left;
             btnAddCamera.Click += btnAddCamera_Click;
-            this.Controls.Add(btnAddCamera);
-            btnAddCamera.BringToFront();
+            btnSaveLane.Parent.Controls.Add(btnAddCamera);   // cùng dải chân trang với Lưu / Đóng
         }
 
         private void HienThiDanhSachCamera()
@@ -258,39 +256,41 @@ namespace STM_AnNinh.Forms.Setup
             row.Check.Text = "Camera " + (index + 1).ToString("00");
             row.Check.Checked = camera.Enable;
 
-            row.Info = (AppTextBox)SaoChep(txtCamera1);
+            row.Info = (TextBox)SaoChep(txtCamera1);
             row.Info.ReadOnly = true;
             row.Info.Text = GetCameraInfo(camera);
 
-            row.ThietLap = (AppButton)SaoChep(btnCamera1_ThietLap);
+            row.ThietLap = (Button)SaoChep(btnCamera1_ThietLap);
             row.ThietLap.Click += delegate { ThietLapCamera(cameraRows.IndexOf(row)); };
 
-            row.Play = (AppButton)SaoChep(btnCamera1_Setting);
+            row.Play = (Button)SaoChep(btnCamera1_Setting);
             var tip = new ToolTip();
             tip.SetToolTip(row.ThietLap, "Thiết lập camera");
             tip.SetToolTip(row.Play, "Cài đặt ảnh");
             row.Play.Click += delegate { CaiDatAnhCamera(cameraRows.IndexOf(row)); };
 
-            // nút xóa ở cuối dòng và ô chọn vị trí hiển thị: thu hẹp ô thông tin và dời 2 nút sang trái để lấy chỗ
-            const int choNutXoa = 32;
-            const int choO = 100;
-            row.Info.Width -= choNutXoa + choO;
-            row.ThietLap.Left -= choNutXoa;
-            row.Play.Left -= choNutXoa;
-            row.Xoa = new AppButton();
-            row.Xoa.ButtonStyle = AppButtonStyle.Danger;
-            row.Xoa.Icon = FontAwesome.Sharp.IconChar.TrashCan;
-            row.Xoa.Size = new Size(28, row.Play.Height);
-            row.Xoa.Location = new Point(row.Play.Right + 4, row.Play.Top);
+            // nút chữ (Button chuẩn không có icon): xếp từ phải sang trái  [ô chọn vị trí][Thiết lập][Hình ảnh][Xóa], ô thông tin lấy phần còn lại
+            const int wXoa = 30, wAnh = 30, wThietLap = 30, wO = 100, gap = 4;
+            FontAwesome.Sharp.IconButton btnXoa = new FontAwesome.Sharp.IconButton();
+            btnXoa.IconChar = FontAwesome.Sharp.IconChar.TrashCan; btnXoa.IconColor = AppTheme.DeleteIcon;
+            btnXoa.IconFont = FontAwesome.Sharp.IconFont.Auto; btnXoa.IconSize = 16;
+            row.Xoa = btnXoa;
+            row.Xoa.Size = new Size(wXoa, row.Play.Height);
+            row.Xoa.Location = new Point(rowWidth - wXoa, row.Play.Top);
             row.Xoa.Anchor = row.Play.Anchor;
+            row.Play.Size = new Size(wAnh, row.Play.Height);
+            row.Play.Left = row.Xoa.Left - gap - wAnh;
+            row.ThietLap.Size = new Size(wThietLap, row.ThietLap.Height);
+            row.ThietLap.Left = row.Play.Left - gap - wThietLap;
+            int oLeft = row.ThietLap.Left - gap - wO;
+            row.Info.Width = oLeft - gap - row.Info.Left;
             row.Xoa.Enabled = AppState.configs.currentUser.Has("camera.manage");
             row.Xoa.Click += delegate { XoaCamera(cameraRows.IndexOf(row)); };
             new ToolTip().SetToolTip(row.Xoa, "Xóa camera này");
 
-            row.O = new AppComboBox();
-            row.O.Height = row.Panel.Height;
-            row.O.Location = new Point(row.Info.Right + 4, row.Info.Top);
-            row.O.Width = choO - 8;
+            row.O = new ComboBox(); row.O.DropDownStyle = ComboBoxStyle.DropDownList;
+            row.O.Location = new Point(oLeft, row.Info.Top);
+            row.O.Width = wO;
             row.O.Anchor = row.Play.Anchor;
             row.O.Items.Add("Ô: tự động");
             int soO = MainForm.maxCamera;
@@ -316,9 +316,10 @@ namespace STM_AnNinh.Forms.Setup
         {
             Control c;
             if (src is CheckBox) c = new CheckBox();
-            else if (src is AppTextBox) c = new AppTextBox();
-            else c = new AppButton();
+            else if (src is TextBox) c = new TextBox();
+            else c = new FontAwesome.Sharp.IconButton();
 
+            if (c is TextBox) ((TextBox)c).AutoSize = false;
             c.Location = src.Location;
             c.Size = src.Size;
             c.Font = src.Font;
@@ -333,17 +334,16 @@ namespace STM_AnNinh.Forms.Setup
                 d.CheckAlign = s.CheckAlign;
                 d.TextAlign = s.TextAlign;
             }
-            else if (src is AppTextBox)
+            else if (src is TextBox)
             {
-                AppTextBox s = (AppTextBox)src, d = (AppTextBox)c;
-                d.Icon = s.Icon;
-                d.PlaceholderText = s.PlaceholderText;
+                TextBox s = (TextBox)src, d = (TextBox)c;
+                STM_AnNinh.Controls.AppTheme.SetPlaceholder(d, STM_AnNinh.Controls.AppTheme.GetPlaceholder(s));
             }
             else
             {
-                AppButton s = (AppButton)src, d = (AppButton)c;
-                d.Icon = s.Icon;
-                d.ButtonStyle = s.ButtonStyle;
+                FontAwesome.Sharp.IconButton s = (FontAwesome.Sharp.IconButton)src, d = (FontAwesome.Sharp.IconButton)c;
+                d.IconChar = s.IconChar; d.IconColor = s.IconColor; d.IconFont = s.IconFont; d.IconSize = s.IconSize;
+                d.ImageAlign = s.ImageAlign;
             }
             return c;
         }

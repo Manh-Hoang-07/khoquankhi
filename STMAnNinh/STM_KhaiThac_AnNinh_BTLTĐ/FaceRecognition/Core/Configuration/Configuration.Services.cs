@@ -132,52 +132,61 @@ namespace STM_KhaiThac_AnNinh.Core
             return listTen;
         }
 
-        public void MoVideoTuView100(double deltatime, string fileVideo)
+        /// <summary>Giữ cho chỗ gọi cũ: chuyển sang bản có URL + token (bản cũ mở VLC với đường dẫn file trần nên VLC không phát được gì).</summary>
+        public void MoVideoTuView100(double deltatime, string fileVideo, string tenCamera)
         {
-            if (!PermissionGuard.Has(PermissionGuard.VideoView)) return;   // các nút "Xem video" đã báo lỗi quyền trước khi gọi tới đây
+            MoVideoTuView100(deltatime, fileVideo, -1, tenCamera);
+        }
+        /// <summary>
+        /// Xem video quanh thời điểm sự kiện. Tìm file ghi hình bắt đầu gần nhất trước sự kiện; file ghi 15 phút, nếu sự kiện nằm sau thời điểm file được ghi xong
+        /// (file chứa sự kiện đang ghi dở nên chưa có trong CSDL) thì báo chưa có video, KHÔNG ép VMS cắt file (mỗi file cố định 15 phút). Không phát
+        /// nhầm cuối file cũ (trước đây vẫn phát file cũ ở giây vượt quá độ dài file nên xem không thấy gì).
+        /// </summary>
+        public async Task XemVideoSuKien(int maSoDiemGS, string tenCamera, DateTime thoiDiemSuKien)
+        {
             try
             {
-                deltatime = deltatime - 7;
-                if (deltatime < 0)
-                    deltatime = 0;
-
-                logger.Information(deltatime + " " + fileVideo);
-
-                Process process = new Process();
-                ProcessStartInfo startInfo = new ProcessStartInfo();
-                startInfo.WindowStyle = ProcessWindowStyle.Hidden;
-                startInfo.WorkingDirectory = Path.GetDirectoryName(vlcLink);
-                startInfo.FileName = "cmd.exe";
-                startInfo.Arguments = "/c vlc.exe --start-time=" + deltatime + " " + fileVideo;
-
-                process.StartInfo = startInfo;
-                process.Start();
-
+                DataTable dt = await Task.Run(() => Repo.RecordingFiles.GetLatestBefore(maSoDiemGS, thoiDiemSuKien, tenCamera));
+                DataRow dtr = (dt != null && dt.Rows.Count > 0) ? dt.Rows[0] : null;
+                if (dtr == null)
+                {
+                    logger.Warning("[XemVideo] Không có file ghi hình cho điểm GS {Cam} ({Ten}) lúc {At}", maSoDiemGS, tenCamera, thoiDiemSuKien);
+                    MessageBox.Show("Không có file ghi hình của camera này tại thời điểm " + thoiDiemSuKien.ToString("dd/MM/yyyy HH:mm:ss") + ".", "Xem video", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                    return;
+                }
+                DateTime batDauFile = Convert.ToDateTime(dtr["CreationTime"].ToString());
+                DateTime ketThucFile = Convert.ToDateTime(dtr["LastWriteTime"].ToString());
+                double delta = (thoiDiemSuKien - batDauFile).TotalSeconds;
+                logger.Information("[XemVideo] file={File}, bắt đầu {C:HH:mm:ss}, ghi xong {L:HH:mm:ss}, sự kiện {E:HH:mm:ss} (giây {D:0})", dtr["Location"], batDauFile, ketThucFile, thoiDiemSuKien, delta);
+                if (thoiDiemSuKien > ketThucFile.AddSeconds(3))
+                {
+                    MessageBox.Show("Đoạn ghi hình chứa sự kiện lúc " + thoiDiemSuKien.ToString("HH:mm:ss") + " chưa được lưu (file gần nhất chỉ ghi tới " + ketThucFile.ToString("HH:mm:ss") + "). File ghi hình 15 phút một file, hãy thử lại sau khi file đó ghi xong.", "Xem video", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                    return;
+                }
+                MoVideoTuView100(delta, dtr["Location"].ToString(), maSoDiemGS, tenCamera);
             }
             catch (Exception ex)
             {
-                Configuration.logger.Error(ex.ToString());
+                logger.Error(ex, "[XemVideo] Lỗi khi xem video");
+                MessageBox.Show(ex.Message, "Xem video", MessageBoxButtons.OK, MessageBoxIcon.Warning);
             }
-
         }
+
         public static string View100Server_Cam = "192.168.1.115";
         /// <summary>Số giây video phát trước / sau thời điểm xảy ra sự kiện khi bấm "Xem video".</summary>
         public const int VideoTruocSuKienGiay = 7;
         public const int VideoSauSuKienGiay = 10;
-        public async void MoVideoTuView100(double deltatime, string fileVideo, int idGiamSat = -1)
+        public async void MoVideoTuView100(double deltatime, string fileVideo, int idGiamSat = -1, string tenCamera = null)
         {
             if (!PermissionGuard.Has(PermissionGuard.VideoView)) return;
             try
             {
                 string ipView100 = View100Server_Cam;
-                if (idGiamSat >= 0)
-                {
-                    var diemGs = diemGSs.GetDiemGiamSatByID(idGiamSat);
-                    if (diemGs != null)
-                    {
-                        ipView100 = diemGs.IPMayVMS;
-                    }
-                }
+                // máy VMS của điểm giám sát: theo mã điểm; sự kiện không lưu mã (0/-1) thì theo tên camera của sự kiện
+                STM_KhaiThac_AnNinh.Models.Domain.DiemGS diemGs = idGiamSat > 0 ? diemGSs.GetDiemGiamSatByMaSoDiemGS(idGiamSat) : null;
+                if (diemGs == null && !string.IsNullOrWhiteSpace(tenCamera)) diemGs = diemGSs.GetDiemGiamSatByTenDiemGS(tenCamera);
+                if (diemGs != null && !string.IsNullOrWhiteSpace(diemGs.IPMayVMS)) ipView100 = diemGs.IPMayVMS.Trim();
+                else logger.Warning("[XemVideo] Không xác định được máy VMS của điểm giám sát (mã {Id}, camera {Cam}), dùng mặc định {Ip}", idGiamSat, tenCamera, ipView100);
 
                 fileVideo = "http://" + ipView100 + ":10248/record/" + fileVideo;
 
@@ -189,6 +198,16 @@ namespace STM_KhaiThac_AnNinh.Core
                 string urlLog = fileVideo;   // bản ghi log: không chứa token
                 if (!string.IsNullOrEmpty(token))
                     fileVideo += "?token=" + Uri.EscapeDataString(token);
+                else
+                {
+                    MessageBox.Show("Không lấy được token đăng nhập máy ghi hình " + ipView100 + " nên không phát được video (xem chi tiết trong thư mục logs).", "Xem video", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    return;
+                }
+                if (!File.Exists(vlcLink))
+                {
+                    MessageBox.Show("Không tìm thấy trình phát VLC tại: " + vlcLink, "Xem video", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    return;
+                }
 
                 // File VMS dài ~15 phút: chỉ phát đoạn quanh sự kiện (VideoTruocSuKienGiay trước, VideoSauSuKienGiay sau) rồi VLC tự đóng.
                 double suKien = deltatime;

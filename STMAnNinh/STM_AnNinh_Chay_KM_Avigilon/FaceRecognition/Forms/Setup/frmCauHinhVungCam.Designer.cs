@@ -54,6 +54,8 @@
             this.btnCancel.DialogResult = System.Windows.Forms.DialogResult.Cancel;
             resources.ApplyResources(this.btnCancel, "btnCancel");
             this.btnCancel.Name = "btnCancel";
+            this.btnCancel.Size = new System.Drawing.Size(75, 25);
+            this.btnCancel.Location = new System.Drawing.Point(494, 320);
             this.btnCancel.UseVisualStyleBackColor = true;
             // 
             // btnOK
@@ -61,6 +63,8 @@
             this.btnOK.DialogResult = System.Windows.Forms.DialogResult.OK;
             resources.ApplyResources(this.btnOK, "btnOK");
             this.btnOK.Name = "btnOK";
+            this.btnOK.Size = new System.Drawing.Size(75, 25);
+            this.btnOK.Location = new System.Drawing.Point(409, 320);
             this.btnOK.UseVisualStyleBackColor = true;
             this.btnOK.Click += new System.EventHandler(this.btnOK_Click);
             // 
@@ -79,6 +83,7 @@
             resources.GetString("cbxThuatToanVungCam.Items1"),
             resources.GetString("cbxThuatToanVungCam.Items2")});
             this.cbxThuatToanVungCam.Name = "cbxThuatToanVungCam";
+            this.cbxThuatToanVungCam.Font = new System.Drawing.Font("Segoe UI", 9.5F);
             // 
             // numTimerVungCam
             // 
@@ -89,6 +94,7 @@
             0,
             0});
             this.numTimerVungCam.Name = "numTimerVungCam";
+            this.numTimerVungCam.Font = new System.Drawing.Font("Segoe UI", 9.75F);
             this.numTimerVungCam.Value = new decimal(new int[] {
             300,
             0,
@@ -104,6 +110,8 @@
             // 
             resources.ApplyResources(this.btnDNVungCam, "btnDNVungCam");
             this.btnDNVungCam.Name = "btnDNVungCam";
+            this.btnDNVungCam.Size = new System.Drawing.Size(111, 25);
+            this.btnDNVungCam.Location = new System.Drawing.Point(408, 14);
             this.btnDNVungCam.UseVisualStyleBackColor = true;
             this.btnDNVungCam.Click += new System.EventHandler(this.btnDNVungCam_Click);
             // 
@@ -116,6 +124,7 @@
             0,
             0});
             this.numTGKhoaGiua2LanCBVungCam.Name = "numTGKhoaGiua2LanCBVungCam";
+            this.numTGKhoaGiua2LanCBVungCam.Font = new System.Drawing.Font("Segoe UI", 9.75F);
             this.numTGKhoaGiua2LanCBVungCam.Value = new decimal(new int[] {
             300,
             0,
@@ -149,6 +158,7 @@
             resources.ApplyResources(this.dtpTimeFrom, "dtpTimeFrom");
             this.dtpTimeFrom.Format = System.Windows.Forms.DateTimePickerFormat.Custom;
             this.dtpTimeFrom.Name = "dtpTimeFrom";
+            this.dtpTimeFrom.Font = new System.Drawing.Font("Segoe UI", 9.75F);
             this.dtpTimeFrom.ShowUpDown = true;
             this.dtpTimeFrom.Value = new System.DateTime(2010, 8, 2, 0, 0, 0, 0);
             // 
@@ -162,6 +172,7 @@
             resources.ApplyResources(this.dtpTimeTo, "dtpTimeTo");
             this.dtpTimeTo.Format = System.Windows.Forms.DateTimePickerFormat.Custom;
             this.dtpTimeTo.Name = "dtpTimeTo";
+            this.dtpTimeTo.Font = new System.Drawing.Font("Segoe UI", 9.75F);
             this.dtpTimeTo.ShowUpDown = true;
             this.dtpTimeTo.Value = new System.DateTime(2010, 8, 2, 23, 59, 59, 0);
             // 

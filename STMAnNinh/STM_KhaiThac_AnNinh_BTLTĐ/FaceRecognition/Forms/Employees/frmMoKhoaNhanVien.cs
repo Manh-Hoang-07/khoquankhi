@@ -19,7 +19,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Employees
         {
             set
             {
-                lblTieuDe.Text = value;
+                this.Text = value;
             }
         }
 

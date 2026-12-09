@@ -22,16 +22,16 @@ namespace STM_AnNinh.Forms.Vehicles
             System.Windows.Forms.DataGridViewCellStyle altRowStyle = new System.Windows.Forms.DataGridViewCellStyle();
             System.Windows.Forms.DataGridViewCellStyle cellStyle = new System.Windows.Forms.DataGridViewCellStyle();
             this.panelToolbar = new System.Windows.Forms.Panel();
-            this.txtBienSo = new STM_AnNinh.Controls.AppTextBox();
-            this.txtHoTen = new STM_AnNinh.Controls.AppTextBox();
-            this.btnFind = new STM_AnNinh.Controls.AppButton();
+            this.txtBienSo = new System.Windows.Forms.TextBox();
+            this.txtHoTen = new System.Windows.Forms.TextBox();
+            this.btnFind = new System.Windows.Forms.Button();
             this.panelTacVu = new System.Windows.Forms.Panel();
-            this.btnImportFromExcels = new STM_AnNinh.Controls.AppButton();
-            this.btnExcel = new STM_AnNinh.Controls.AppButton();
-            this.btnAdd = new STM_AnNinh.Controls.AppButton();
-            this.btnEdit = new STM_AnNinh.Controls.AppButton();
-            this.btnDelete = new STM_AnNinh.Controls.AppButton();
-            this.btnDoiTenNhom = new STM_AnNinh.Controls.AppButton();
+            this.btnImportFromExcels = new System.Windows.Forms.Button();
+            this.btnExcel = new System.Windows.Forms.Button();
+            this.btnAdd = new System.Windows.Forms.Button();
+            this.btnEdit = new System.Windows.Forms.Button();
+            this.btnDelete = new System.Windows.Forms.Button();
+            this.btnDoiTenNhom = new System.Windows.Forms.Button();
             this.panelBody = new System.Windows.Forms.Panel();
             this.dataGridView1 = new System.Windows.Forms.DataGridView();
             this.STT = new System.Windows.Forms.DataGridViewTextBoxColumn();
@@ -80,7 +80,7 @@ namespace STM_AnNinh.Forms.Vehicles
             this.toolStripButton5 = new System.Windows.Forms.ToolStripButton();
             this.btnForward = new System.Windows.Forms.ToolStripButton();
             this.btnLast = new System.Windows.Forms.ToolStripButton();
-            this.btnClose = new STM_AnNinh.Controls.AppButton();
+            this.btnClose = new System.Windows.Forms.Button();
             this.timerTaiDuLieu = new System.Windows.Forms.Timer(this.components);
             this.taiDuLieuTuSQL_Worker = new System.ComponentModel.BackgroundWorker();
             this.folderBrowserDialog1 = new System.Windows.Forms.FolderBrowserDialog();
@@ -107,30 +107,30 @@ namespace STM_AnNinh.Forms.Vehicles
             // 
             // txtBienSo
             // 
-            this.txtBienSo.Icon = FontAwesome.Sharp.IconChar.MagnifyingGlass;
             this.txtBienSo.Location = new System.Drawing.Point(16, 12);
             this.txtBienSo.Name = "txtBienSo";
-            this.txtBienSo.PlaceholderText = "Tìm theo biển số";
-            this.txtBienSo.Size = new System.Drawing.Size(230, 34);
+            this.txtBienSo.AutoSize = false;
+            this.txtBienSo.Size = new System.Drawing.Size(230, 25);
+            STM_AnNinh.Controls.AppTheme.SetPlaceholder(this.txtBienSo, "Tìm theo biển số");
             this.txtBienSo.TabIndex = 0;
             // 
             // txtHoTen
             // 
-            this.txtHoTen.Icon = FontAwesome.Sharp.IconChar.User;
             this.txtHoTen.Location = new System.Drawing.Point(258, 12);
             this.txtHoTen.Name = "txtHoTen";
-            this.txtHoTen.PlaceholderText = "Tìm theo tên chủ xe";
-            this.txtHoTen.Size = new System.Drawing.Size(230, 34);
+            this.txtHoTen.AutoSize = false;
+            this.txtHoTen.Size = new System.Drawing.Size(230, 25);
+            STM_AnNinh.Controls.AppTheme.SetPlaceholder(this.txtHoTen, "Tìm theo tên chủ xe");
             this.txtHoTen.TabIndex = 1;
             // 
             // btnFind
             // 
-            this.btnFind.Icon = FontAwesome.Sharp.IconChar.MagnifyingGlass;
             this.btnFind.Location = new System.Drawing.Point(500, 12);
             this.btnFind.Name = "btnFind";
-            this.btnFind.Size = new System.Drawing.Size(120, 34);
+            this.btnFind.Size = new System.Drawing.Size(120, 25);
             this.btnFind.TabIndex = 2;
             this.btnFind.Text = "Tìm kiếm";
+            this.btnFind.UseVisualStyleBackColor = true;
             this.btnFind.Click += new System.EventHandler(this.btnFind_Click);
             // 
             // panelTacVu
@@ -149,43 +149,42 @@ namespace STM_AnNinh.Forms.Vehicles
             // 
             // btnImportFromExcels
             // 
-            this.btnImportFromExcels.ButtonStyle = STM_AnNinh.Controls.AppButtonStyle.Secondary;
-            this.btnImportFromExcels.Icon = FontAwesome.Sharp.IconChar.FileImport;
             this.btnImportFromExcels.Location = new System.Drawing.Point(8, 12);
             this.btnImportFromExcels.Name = "btnImportFromExcels";
-            this.btnImportFromExcels.Size = new System.Drawing.Size(140, 34);
+            this.btnImportFromExcels.Size = new System.Drawing.Size(140, 25);
             this.btnImportFromExcels.TabIndex = 0;
             this.btnImportFromExcels.Text = "Nhập từ Excel";
+            this.btnImportFromExcels.UseVisualStyleBackColor = true;
             this.btnImportFromExcels.Click += new System.EventHandler(this.btnImportFromExcels_Click);
             // 
             // btnExcel
             // 
-            this.btnExcel.ButtonStyle = STM_AnNinh.Controls.AppButtonStyle.Secondary;
-            this.btnExcel.Icon = FontAwesome.Sharp.IconChar.FileExport;
             this.btnExcel.Location = new System.Drawing.Point(156, 12);
             this.btnExcel.Name = "btnExcel";
-            this.btnExcel.Size = new System.Drawing.Size(130, 34);
+            this.btnExcel.Size = new System.Drawing.Size(130, 25);
             this.btnExcel.TabIndex = 1;
             this.btnExcel.Text = "Xuất Excel";
+            this.btnExcel.UseVisualStyleBackColor = true;
             this.btnExcel.Click += new System.EventHandler(this.btnExcel_Click);
             // 
             // btnAdd
             // 
-            this.btnAdd.Icon = FontAwesome.Sharp.IconChar.Plus;
             this.btnAdd.Location = new System.Drawing.Point(294, 12);
             this.btnAdd.Name = "btnAdd";
-            this.btnAdd.Size = new System.Drawing.Size(146, 34);
+            this.btnAdd.Size = new System.Drawing.Size(146, 25);
             this.btnAdd.TabIndex = 2;
             this.btnAdd.Text = "Thêm biển số";
+            this.btnAdd.UseVisualStyleBackColor = true;
             this.btnAdd.Click += new System.EventHandler(this.btnAdd_Click);
             // 
             // btnEdit (ẩn: thao tác Sửa/Xóa nằm ở icon trên từng dòng; giữ nút để dùng chung logic và cờ quyền)
             // 
             this.btnEdit.Location = new System.Drawing.Point(0, 0);
             this.btnEdit.Name = "btnEdit";
-            this.btnEdit.Size = new System.Drawing.Size(40, 24);
+            this.btnEdit.Size = new System.Drawing.Size(40, 25);
             this.btnEdit.TabIndex = 3;
             this.btnEdit.Text = "Sửa";
+            this.btnEdit.UseVisualStyleBackColor = true;
             this.btnEdit.Visible = false;
             this.btnEdit.Click += new System.EventHandler(this.btnEdit_Click);
             // 
@@ -193,9 +192,10 @@ namespace STM_AnNinh.Forms.Vehicles
             // 
             this.btnDelete.Location = new System.Drawing.Point(0, 0);
             this.btnDelete.Name = "btnDelete";
-            this.btnDelete.Size = new System.Drawing.Size(40, 24);
+            this.btnDelete.Size = new System.Drawing.Size(40, 25);
             this.btnDelete.TabIndex = 4;
             this.btnDelete.Text = "Xóa";
+            this.btnDelete.UseVisualStyleBackColor = true;
             this.btnDelete.Visible = false;
             this.btnDelete.Click += new System.EventHandler(this.btnDelete_Click);
             // 
@@ -203,9 +203,10 @@ namespace STM_AnNinh.Forms.Vehicles
             // 
             this.btnDoiTenNhom.Location = new System.Drawing.Point(0, 0);
             this.btnDoiTenNhom.Name = "btnDoiTenNhom";
-            this.btnDoiTenNhom.Size = new System.Drawing.Size(40, 24);
+            this.btnDoiTenNhom.Size = new System.Drawing.Size(40, 25);
             this.btnDoiTenNhom.TabIndex = 5;
             this.btnDoiTenNhom.Text = "Đổi tên nhóm";
+            this.btnDoiTenNhom.UseVisualStyleBackColor = true;
             this.btnDoiTenNhom.Visible = false;
             // 
             // panelBody
@@ -622,6 +623,7 @@ namespace STM_AnNinh.Forms.Vehicles
             // 
             // panelFooter
             // 
+            this.panelFooter.Size = new System.Drawing.Size(1280, 56);
             this.panelFooter.Controls.Add(this.btnClose);
             this.panelFooter.Controls.Add(this.toolStripPaging);
             this.panelFooter.Controls.Add(this.lblNumberRecord);
@@ -629,7 +631,6 @@ namespace STM_AnNinh.Forms.Vehicles
             this.panelFooter.Dock = System.Windows.Forms.DockStyle.Bottom;
             this.panelFooter.Location = new System.Drawing.Point(0, 664);
             this.panelFooter.Name = "panelFooter";
-            this.panelFooter.Size = new System.Drawing.Size(1280, 56);
             this.panelFooter.TabIndex = 2;
             // 
             // label6
@@ -749,13 +750,12 @@ namespace STM_AnNinh.Forms.Vehicles
             // btnClose
             // 
             this.btnClose.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
-            this.btnClose.ButtonStyle = STM_AnNinh.Controls.AppButtonStyle.Secondary;
-            this.btnClose.Icon = FontAwesome.Sharp.IconChar.Xmark;
-            this.btnClose.Location = new System.Drawing.Point(1164, 10);
+            this.btnClose.Location = new System.Drawing.Point(1164, 14);
             this.btnClose.Name = "btnClose";
-            this.btnClose.Size = new System.Drawing.Size(100, 34);
+            this.btnClose.Size = new System.Drawing.Size(100, 27);
             this.btnClose.TabIndex = 3;
             this.btnClose.Text = "Đóng";
+            this.btnClose.UseVisualStyleBackColor = true;
             this.btnClose.Click += new System.EventHandler(this.btnClose_Click);
             // 
             // timerTaiDuLieu
@@ -804,16 +804,16 @@ namespace STM_AnNinh.Forms.Vehicles
         #endregion
 
         private System.Windows.Forms.Panel panelToolbar;
-        private STM_AnNinh.Controls.AppTextBox txtBienSo;
-        private STM_AnNinh.Controls.AppTextBox txtHoTen;
-        private STM_AnNinh.Controls.AppButton btnFind;
+        private System.Windows.Forms.TextBox txtBienSo;
+        private System.Windows.Forms.TextBox txtHoTen;
+        private System.Windows.Forms.Button btnFind;
         private System.Windows.Forms.Panel panelTacVu;
-        private STM_AnNinh.Controls.AppButton btnImportFromExcels;
-        private STM_AnNinh.Controls.AppButton btnExcel;
-        private STM_AnNinh.Controls.AppButton btnAdd;
-        private STM_AnNinh.Controls.AppButton btnEdit;
-        private STM_AnNinh.Controls.AppButton btnDelete;
-        private STM_AnNinh.Controls.AppButton btnDoiTenNhom;
+        private System.Windows.Forms.Button btnImportFromExcels;
+        private System.Windows.Forms.Button btnExcel;
+        private System.Windows.Forms.Button btnAdd;
+        private System.Windows.Forms.Button btnEdit;
+        private System.Windows.Forms.Button btnDelete;
+        private System.Windows.Forms.Button btnDoiTenNhom;
         private System.Windows.Forms.Panel panelBody;
         private System.Windows.Forms.DataGridView dataGridView1;
         private System.Windows.Forms.DataGridViewTextBoxColumn STT;
@@ -862,7 +862,7 @@ namespace STM_AnNinh.Forms.Vehicles
         private System.Windows.Forms.ToolStripButton toolStripButton5;
         private System.Windows.Forms.ToolStripButton btnForward;
         private System.Windows.Forms.ToolStripButton btnLast;
-        private STM_AnNinh.Controls.AppButton btnClose;
+        private System.Windows.Forms.Button btnClose;
         private System.Windows.Forms.Timer timerTaiDuLieu;
         private System.ComponentModel.BackgroundWorker taiDuLieuTuSQL_Worker;
         private System.Windows.Forms.FolderBrowserDialog folderBrowserDialog1;

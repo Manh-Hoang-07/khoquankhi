@@ -131,6 +131,9 @@
             this.btnXoaLich = new System.Windows.Forms.Button();
             this.btnClose = new System.Windows.Forms.Button();
             this.btnSave = new System.Windows.Forms.Button();
+            this.panelFooter = new System.Windows.Forms.Panel();
+            this.lblCount = new System.Windows.Forms.Label();
+            this.panelFooter.SuspendLayout();
             this.tabControl1.SuspendLayout();
             this.tabPage1.SuspendLayout();
             this.panel5.SuspendLayout();
@@ -158,6 +161,7 @@
             this.tabChuNhat.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dataGridViewCN)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.dataGridViewLichMoCua)).BeginInit();
+            this.lineFooter = new System.Windows.Forms.Panel();
             this.SuspendLayout();
             // 
             // tabControl1
@@ -169,52 +173,74 @@
             this.tabControl1.Controls.Add(this.tabPage4);
             this.tabControl1.Controls.Add(this.tabPage5);
             this.tabControl1.Name = "tabControl1";
+            this.tabControl1.Visible = false;
             this.tabControl1.SelectedIndex = 0;
             // 
             // tabPage1
             // 
             resources.ApplyResources(this.tabPage1, "tabPage1");
             this.tabPage1.BackColor = System.Drawing.SystemColors.Control;
-            this.tabPage1.Controls.Add(this.panel5);
             this.tabPage1.Name = "tabPage1";
             // 
             // panel5
             // 
             resources.ApplyResources(this.panel5, "panel5");
-            this.panel5.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.panel5.BackColor = System.Drawing.Color.White;
+            this.panel5.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.panel5.Padding = new System.Windows.Forms.Padding(16, 12, 16, 0);
             this.panel5.Controls.Add(this.label16);
             this.panel5.Controls.Add(this.btnThemDiaDiem);
             this.panel5.Controls.Add(this.listDiaDiem);
             this.panel5.Controls.Add(this.btnSuaDiaDiem);
             this.panel5.Controls.Add(this.btnXoaDiaDiem);
             this.panel5.Name = "panel5";
+            this.panel5.Location = new System.Drawing.Point(0, 0);
+            this.panel5.Size = new System.Drawing.Size(760, 452);
             // 
             // label16
             // 
             resources.ApplyResources(this.label16, "label16");
-            this.label16.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(79)))), ((int)(((byte)(159)))));
-            this.label16.ForeColor = System.Drawing.Color.White;
+            this.label16.AutoSize = true;
+            this.label16.BackColor = System.Drawing.Color.Transparent;
+            this.label16.Font = new System.Drawing.Font("Segoe UI", 13F, System.Drawing.FontStyle.Bold);
+            this.label16.ForeColor = System.Drawing.Color.FromArgb(0, 79, 159);
+            this.label16.Location = new System.Drawing.Point(14, 12);
             this.label16.Name = "label16";
+            this.label16.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             // 
             // btnThemDiaDiem
             // 
             resources.ApplyResources(this.btnThemDiaDiem, "btnThemDiaDiem");
+            this.btnThemDiaDiem.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
+            this.btnThemDiaDiem.Location = new System.Drawing.Point(605, 13);
             this.btnThemDiaDiem.Name = "btnThemDiaDiem";
+            this.btnThemDiaDiem.Font = new System.Drawing.Font("Segoe UI", 9.5F);
+            this.btnThemDiaDiem.FlatStyle = System.Windows.Forms.FlatStyle.Standard;
             this.btnThemDiaDiem.UseVisualStyleBackColor = true;
+            this.btnThemDiaDiem.Size = new System.Drawing.Size(132, 25);
             this.btnThemDiaDiem.Click += new System.EventHandler(this.btnThemDiaDiem_Click);
             // 
             // listDiaDiem
             // 
             resources.ApplyResources(this.listDiaDiem, "listDiaDiem");
-            this.listDiaDiem.BackColor = System.Drawing.SystemColors.Window;
-            this.listDiaDiem.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.listDiaDiem.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
+            | System.Windows.Forms.AnchorStyles.Left) 
+            | System.Windows.Forms.AnchorStyles.Right)));
             this.listDiaDiem.FormattingEnabled = true;
+            this.listDiaDiem.Location = new System.Drawing.Point(16, 56);
             this.listDiaDiem.Name = "listDiaDiem";
+            this.listDiaDiem.Size = new System.Drawing.Size(728, 440);
             // 
             // btnSuaDiaDiem
             // 
             resources.ApplyResources(this.btnSuaDiaDiem, "btnSuaDiaDiem");
             this.btnSuaDiaDiem.Name = "btnSuaDiaDiem";
+            this.btnSuaDiaDiem.Font = new System.Drawing.Font("Segoe UI", 9.5F);
+            this.btnSuaDiaDiem.FlatStyle = System.Windows.Forms.FlatStyle.Standard;
+            this.btnSuaDiaDiem.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right;
+            this.btnSuaDiaDiem.Location = new System.Drawing.Point(468, 13);
+            this.btnSuaDiaDiem.Size = new System.Drawing.Size(132, 25);
+            this.btnSuaDiaDiem.Visible = true;
             this.btnSuaDiaDiem.UseVisualStyleBackColor = true;
             this.btnSuaDiaDiem.Click += new System.EventHandler(this.btnSuaDiaDiem_Click);
             // 
@@ -222,6 +248,12 @@
             // 
             resources.ApplyResources(this.btnXoaDiaDiem, "btnXoaDiaDiem");
             this.btnXoaDiaDiem.Name = "btnXoaDiaDiem";
+            this.btnXoaDiaDiem.Font = new System.Drawing.Font("Segoe UI", 9.5F);
+            this.btnXoaDiaDiem.FlatStyle = System.Windows.Forms.FlatStyle.Standard;
+            this.btnXoaDiaDiem.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right;
+            this.btnXoaDiaDiem.Location = new System.Drawing.Point(324, 13);
+            this.btnXoaDiaDiem.Size = new System.Drawing.Size(132, 25);
+            this.btnXoaDiaDiem.Visible = true;
             this.btnXoaDiaDiem.UseVisualStyleBackColor = true;
             this.btnXoaDiaDiem.Click += new System.EventHandler(this.btnXoaDiaDiem_Click);
             // 
@@ -254,6 +286,8 @@
             // 
             resources.ApplyResources(this.btnThemNhom, "btnThemNhom");
             this.btnThemNhom.Name = "btnThemNhom";
+            this.btnThemNhom.Size = new System.Drawing.Size(56, 25);
+            this.btnThemNhom.Location = new System.Drawing.Point(3, 376);
             this.btnThemNhom.UseVisualStyleBackColor = true;
             this.btnThemNhom.Click += new System.EventHandler(this.btnThemNhom_Click);
             // 
@@ -269,6 +303,8 @@
             // 
             resources.ApplyResources(this.btnSuaNhom, "btnSuaNhom");
             this.btnSuaNhom.Name = "btnSuaNhom";
+            this.btnSuaNhom.Size = new System.Drawing.Size(56, 25);
+            this.btnSuaNhom.Location = new System.Drawing.Point(69, 376);
             this.btnSuaNhom.UseVisualStyleBackColor = true;
             this.btnSuaNhom.Click += new System.EventHandler(this.btnSuaNhom_Click);
             // 
@@ -276,6 +312,8 @@
             // 
             resources.ApplyResources(this.btnXoaNhom, "btnXoaNhom");
             this.btnXoaNhom.Name = "btnXoaNhom";
+            this.btnXoaNhom.Size = new System.Drawing.Size(56, 25);
+            this.btnXoaNhom.Location = new System.Drawing.Point(135, 376);
             this.btnXoaNhom.UseVisualStyleBackColor = true;
             this.btnXoaNhom.Click += new System.EventHandler(this.btnXoaNhom_Click);
             // 
@@ -308,6 +346,8 @@
             // 
             resources.ApplyResources(this.btnThemPhongBan, "btnThemPhongBan");
             this.btnThemPhongBan.Name = "btnThemPhongBan";
+            this.btnThemPhongBan.Size = new System.Drawing.Size(56, 25);
+            this.btnThemPhongBan.Location = new System.Drawing.Point(3, 376);
             this.btnThemPhongBan.UseVisualStyleBackColor = true;
             this.btnThemPhongBan.Click += new System.EventHandler(this.btnThemPhongBan_Click);
             // 
@@ -323,6 +363,8 @@
             // 
             resources.ApplyResources(this.btnSuaPhongBan, "btnSuaPhongBan");
             this.btnSuaPhongBan.Name = "btnSuaPhongBan";
+            this.btnSuaPhongBan.Size = new System.Drawing.Size(56, 25);
+            this.btnSuaPhongBan.Location = new System.Drawing.Point(69, 376);
             this.btnSuaPhongBan.UseVisualStyleBackColor = true;
             this.btnSuaPhongBan.Click += new System.EventHandler(this.btnSuaPhongBan_Click);
             // 
@@ -330,6 +372,8 @@
             // 
             resources.ApplyResources(this.btnXoaPhongBan, "btnXoaPhongBan");
             this.btnXoaPhongBan.Name = "btnXoaPhongBan";
+            this.btnXoaPhongBan.Size = new System.Drawing.Size(56, 25);
+            this.btnXoaPhongBan.Location = new System.Drawing.Point(135, 376);
             this.btnXoaPhongBan.UseVisualStyleBackColor = true;
             this.btnXoaPhongBan.Click += new System.EventHandler(this.btnXoaPhongBan_Click);
             // 
@@ -363,6 +407,8 @@
             // 
             resources.ApplyResources(this.btnThemChucVu, "btnThemChucVu");
             this.btnThemChucVu.Name = "btnThemChucVu";
+            this.btnThemChucVu.Size = new System.Drawing.Size(56, 25);
+            this.btnThemChucVu.Location = new System.Drawing.Point(3, 376);
             this.btnThemChucVu.UseVisualStyleBackColor = true;
             this.btnThemChucVu.Click += new System.EventHandler(this.btnThemChucVu_Click);
             // 
@@ -378,6 +424,8 @@
             // 
             resources.ApplyResources(this.btnSuaChucVu, "btnSuaChucVu");
             this.btnSuaChucVu.Name = "btnSuaChucVu";
+            this.btnSuaChucVu.Size = new System.Drawing.Size(56, 25);
+            this.btnSuaChucVu.Location = new System.Drawing.Point(69, 376);
             this.btnSuaChucVu.UseVisualStyleBackColor = true;
             this.btnSuaChucVu.Click += new System.EventHandler(this.btnSuaChucVu_Click);
             // 
@@ -385,6 +433,8 @@
             // 
             resources.ApplyResources(this.btnXoaChucVu, "btnXoaChucVu");
             this.btnXoaChucVu.Name = "btnXoaChucVu";
+            this.btnXoaChucVu.Size = new System.Drawing.Size(56, 25);
+            this.btnXoaChucVu.Location = new System.Drawing.Point(135, 376);
             this.btnXoaChucVu.UseVisualStyleBackColor = true;
             this.btnXoaChucVu.Click += new System.EventHandler(this.btnXoaChucVu_Click);
             // 
@@ -435,6 +485,8 @@
             // 
             resources.ApplyResources(this.btnLuu, "btnLuu");
             this.btnLuu.Name = "btnLuu";
+            this.btnLuu.Size = new System.Drawing.Size(65, 25);
+            this.btnLuu.Location = new System.Drawing.Point(3, 350);
             this.btnLuu.UseVisualStyleBackColor = true;
             this.btnLuu.Click += new System.EventHandler(this.btnLuu_Click);
             // 
@@ -442,6 +494,8 @@
             // 
             resources.ApplyResources(this.btnHuy, "btnHuy");
             this.btnHuy.Name = "btnHuy";
+            this.btnHuy.Size = new System.Drawing.Size(57, 25);
+            this.btnHuy.Location = new System.Drawing.Point(76, 350);
             this.btnHuy.UseVisualStyleBackColor = true;
             this.btnHuy.Click += new System.EventHandler(this.btnHuy_Click);
             // 
@@ -923,6 +977,8 @@
             // 
             resources.ApplyResources(this.btnThem, "btnThem");
             this.btnThem.Name = "btnThem";
+            this.btnThem.Size = new System.Drawing.Size(68, 25);
+            this.btnThem.Location = new System.Drawing.Point(399, 136);
             this.btnThem.UseVisualStyleBackColor = true;
             this.btnThem.Click += new System.EventHandler(this.btnThem_Click);
             // 
@@ -930,6 +986,8 @@
             // 
             resources.ApplyResources(this.btnXoa, "btnXoa");
             this.btnXoa.Name = "btnXoa";
+            this.btnXoa.Size = new System.Drawing.Size(68, 25);
+            this.btnXoa.Location = new System.Drawing.Point(399, 195);
             this.btnXoa.UseVisualStyleBackColor = true;
             this.btnXoa.Click += new System.EventHandler(this.btnXoa_Click);
             // 
@@ -937,6 +995,8 @@
             // 
             resources.ApplyResources(this.btnSua, "btnSua");
             this.btnSua.Name = "btnSua";
+            this.btnSua.Size = new System.Drawing.Size(68, 25);
+            this.btnSua.Location = new System.Drawing.Point(399, 166);
             this.btnSua.UseVisualStyleBackColor = true;
             this.btnSua.Click += new System.EventHandler(this.btnSua_Click);
             // 
@@ -993,6 +1053,8 @@
             // 
             resources.ApplyResources(this.btnThemLich, "btnThemLich");
             this.btnThemLich.Name = "btnThemLich";
+            this.btnThemLich.Size = new System.Drawing.Size(90, 25);
+            this.btnThemLich.Location = new System.Drawing.Point(7, 382);
             this.btnThemLich.UseVisualStyleBackColor = true;
             this.btnThemLich.Click += new System.EventHandler(this.btnThemLich_Click);
             // 
@@ -1000,6 +1062,8 @@
             // 
             resources.ApplyResources(this.btnSuaLich, "btnSuaLich");
             this.btnSuaLich.Name = "btnSuaLich";
+            this.btnSuaLich.Size = new System.Drawing.Size(90, 25);
+            this.btnSuaLich.Location = new System.Drawing.Point(105, 382);
             this.btnSuaLich.UseVisualStyleBackColor = true;
             this.btnSuaLich.Click += new System.EventHandler(this.btnSuaLich_Click);
             // 
@@ -1007,38 +1071,88 @@
             // 
             resources.ApplyResources(this.btnXoaLich, "btnXoaLich");
             this.btnXoaLich.Name = "btnXoaLich";
+            this.btnXoaLich.Size = new System.Drawing.Size(90, 25);
+            this.btnXoaLich.Location = new System.Drawing.Point(203, 382);
             this.btnXoaLich.UseVisualStyleBackColor = true;
             this.btnXoaLich.Click += new System.EventHandler(this.btnXoaLich_Click);
             // 
             // btnClose
             // 
             resources.ApplyResources(this.btnClose, "btnClose");
+            this.btnClose.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
+            this.btnClose.DialogResult = System.Windows.Forms.DialogResult.Cancel;
+            this.btnClose.Location = new System.Drawing.Point(656, 11);
             this.btnClose.Name = "btnClose";
+            this.btnClose.Image = null;
+            this.btnClose.Font = new System.Drawing.Font("Segoe UI", 9.5F);
+            this.btnClose.FlatStyle = System.Windows.Forms.FlatStyle.Standard;
             this.btnClose.UseVisualStyleBackColor = true;
+            this.btnClose.Size = new System.Drawing.Size(88, 27);
+            this.btnClose.TabIndex = 1;
             this.btnClose.Click += new System.EventHandler(this.btnClose_Click);
             // 
             // btnSave
             // 
             resources.ApplyResources(this.btnSave, "btnSave");
             this.btnSave.DialogResult = System.Windows.Forms.DialogResult.OK;
+            this.btnSave.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
+            this.btnSave.Location = new System.Drawing.Point(562, 11);
             this.btnSave.Name = "btnSave";
+            this.btnSave.Image = null;
+            this.btnSave.Font = new System.Drawing.Font("Segoe UI", 9.5F);
+            this.btnSave.FlatStyle = System.Windows.Forms.FlatStyle.Standard;
             this.btnSave.UseVisualStyleBackColor = true;
+            this.btnSave.Size = new System.Drawing.Size(88, 27);
+            this.btnSave.TabIndex = 0;
             this.btnSave.Click += new System.EventHandler(this.btnSave_Click);
+            // 
+            // lblCount
+            // 
+            this.lblCount.AutoSize = true;
+            this.lblCount.ForeColor = System.Drawing.Color.FromArgb(110, 120, 135);
+            this.lblCount.Location = new System.Drawing.Point(16, 22);
+            this.lblCount.Name = "lblCount";
+            this.lblCount.TabIndex = 2;
+            // 
+            // panelFooter
+            // 
+            this.panelFooter.Size = new System.Drawing.Size(760, 48);
+            this.panelFooter.BackColor = System.Drawing.Color.FromArgb(240, 240, 240);
+            this.panelFooter.Controls.Add(this.lineFooter);
+            this.panelFooter.Controls.Add(this.lblCount);
+            this.panelFooter.Controls.Add(this.btnSave);
+            this.panelFooter.Controls.Add(this.btnClose);
+            this.panelFooter.Dock = System.Windows.Forms.DockStyle.Bottom;
+            this.panelFooter.Name = "panelFooter";
+            this.panelFooter.Location = new System.Drawing.Point(0, 452);
+            this.panelFooter.Padding = new System.Windows.Forms.Padding(0);
+            // 
+            // lineFooter
+            // 
+            this.lineFooter.BackColor = System.Drawing.Color.FromArgb(213, 216, 222);
+            this.lineFooter.Dock = System.Windows.Forms.DockStyle.Top;
+            this.lineFooter.Location = new System.Drawing.Point(0, 0);
+            this.lineFooter.Name = "lineFooter";
+            this.lineFooter.Size = new System.Drawing.Size(760, 1);
+            this.lineFooter.TabIndex = 0;
             // 
             // frmDuLieuHeThong
             // 
             resources.ApplyResources(this, "$this");
+            this.ClientSize = new System.Drawing.Size(760, 560);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackColor = System.Drawing.Color.White;
+            this.Controls.Add(this.panel5);
+            this.Controls.Add(this.panelFooter);
             this.Controls.Add(this.tabControl1);
-            this.Controls.Add(this.btnClose);
-            this.Controls.Add(this.btnSave);
             this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedDialog;
             this.MaximizeBox = false;
             this.MinimizeBox = false;
             this.Name = "frmDuLieuHeThong";
             this.ShowIcon = false;
             this.Load += new System.EventHandler(this.frmDuLieuHeThong_Load);
+            this.panelFooter.ResumeLayout(false);
+            this.panelFooter.PerformLayout();
             this.tabControl1.ResumeLayout(false);
             this.tabPage1.ResumeLayout(false);
             this.panel5.ResumeLayout(false);
@@ -1085,6 +1199,8 @@
         private System.Windows.Forms.TabPage tabPage2;
         private System.Windows.Forms.Button btnClose;
         private System.Windows.Forms.Button btnSave;
+        private System.Windows.Forms.Panel panelFooter;
+        private System.Windows.Forms.Label lblCount;
         private System.Windows.Forms.TabPage tabPage3;
         private System.Windows.Forms.TabPage tabPage4;
         private System.Windows.Forms.Panel panel1;
@@ -1182,5 +1298,6 @@
         private System.Windows.Forms.DataGridViewTextBoxColumn IDColumn;
         private System.Windows.Forms.DataGridViewTextBoxColumn TenLichColumn;
         private System.Windows.Forms.DataGridViewTextBoxColumn TrangThaiColumn;
+        private System.Windows.Forms.Panel lineFooter;
     }
 }

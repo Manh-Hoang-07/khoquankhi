@@ -79,6 +79,7 @@
             // 
             resources.ApplyResources(this.btnOpenSheet, "btnOpenSheet");
             this.btnOpenSheet.Name = "btnOpenSheet";
+            this.btnOpenSheet.Size = new System.Drawing.Size(110, 25);
             this.btnOpenSheet.UseVisualStyleBackColor = true;
             this.btnOpenSheet.Click += new System.EventHandler(this.btnOpenSheet_Click);
             // 
@@ -94,6 +95,8 @@
             // 
             resources.ApplyResources(this.btnOpenFile, "btnOpenFile");
             this.btnOpenFile.Name = "btnOpenFile";
+            this.btnOpenFile.Location = new System.Drawing.Point(13, 16);
+            this.btnOpenFile.Size = new System.Drawing.Size(110, 25);
             this.btnOpenFile.UseVisualStyleBackColor = true;
             this.btnOpenFile.Click += new System.EventHandler(this.btnOpenFile_Click);
             // 
@@ -103,17 +106,23 @@
             this.cbxSheet.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             this.cbxSheet.FormattingEnabled = true;
             this.cbxSheet.Name = "cbxSheet";
+            this.cbxSheet.Font = new System.Drawing.Font("Segoe UI", 9.5F);
             this.cbxSheet.SelectedIndexChanged += new System.EventHandler(this.cbxSheet_SelectedIndexChanged);
             // 
             // label2
             // 
             resources.ApplyResources(this.label2, "label2");
             this.label2.Name = "label2";
+            this.label2.Location = new System.Drawing.Point(13, 49);
             // 
             // txtFileName
             // 
             resources.ApplyResources(this.txtFileName, "txtFileName");
             this.txtFileName.Name = "txtFileName";
+            this.txtFileName.AutoSize = false;
+            this.txtFileName.Font = new System.Drawing.Font("Segoe UI", 9.5F);
+            this.txtFileName.Location = new System.Drawing.Point(131, 16);
+            this.txtFileName.Size = new System.Drawing.Size(427, 25);
             this.txtFileName.ReadOnly = true;
             // 
             // backgroundWorker1
@@ -134,6 +143,7 @@
             // 
             resources.ApplyResources(this.linkLabel1, "linkLabel1");
             this.linkLabel1.Name = "linkLabel1";
+            this.linkLabel1.Location = new System.Drawing.Point(565, 18);
             this.linkLabel1.TabStop = true;
             this.linkLabel1.LinkClicked += new System.Windows.Forms.LinkLabelLinkClickedEventHandler(this.linkLabel1_LinkClicked);
             // 

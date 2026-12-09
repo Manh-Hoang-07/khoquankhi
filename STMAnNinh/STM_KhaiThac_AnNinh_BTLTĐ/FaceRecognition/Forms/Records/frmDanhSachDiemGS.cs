@@ -1,204 +1,203 @@
-﻿
 using System;
-using System.Collections.Generic;
-using System.ComponentModel;
-using System.Data;
-using System.Drawing;
-using System.Linq;
-using System.Runtime.InteropServices;
-using System.Text;
-using System.Threading.Tasks;
 using System.Windows.Forms;
+using FontAwesome.Sharp;
+using STM_KhaiThac_AnNinh.Controls;
 using STM_KhaiThac_AnNinh.Core;
 using STM_KhaiThac_AnNinh.Models.Domain;
 
 namespace STM_KhaiThac_AnNinh.Forms.Records
 {
+    /// <summary>Danh sách điểm giám sát: nút Thêm phía trên danh sách, Sửa/Xóa là icon trên từng dòng.</summary>
     public partial class frmDanhSachDiemGS : Form
     {
-
         public bool isCoThayDoi = false;
+
+        static bool En { get { return StaticPool.language == "en-US"; } }
+        static string T(string vi, string en) { return En ? en : vi; }
 
         public frmDanhSachDiemGS()
         {
             InitializeComponent();
+            AppTheme.SetActionIcon(colEdit, IconChar.PenToSquare, AppTheme.EditIcon, T("Sửa điểm giám sát", "Edit location"));
+            AppTheme.SetActionIcon(colDelete, IconChar.TrashCan, AppTheme.DeleteIcon, T("Xóa điểm giám sát", "Delete location"));
+            AppTheme.EnableActionColumns(dataGridView1);
 
-            
-
-
-            lblTieuDe.BackColor = StaticPool.SilverSeaColors.Color_PanelTop;
-       
-
-            
+            if (En)
+            {
+                Text = "Monitoring locations";
+                STM_KhaiThac_AnNinh.Controls.AppTheme.SetPlaceholder(txtSearch, "Search by code or name...");
+                btnAdd.Text = "Add location";
+                btnClose.Text = "Close";
+                MaSoDiemGS.HeaderText = "Location code";
+                TenDiemGS.HeaderText = "Location name";
+                MoTaDiemGS.HeaderText = "Location description";
+                MoTaHuongGS.HeaderText = "Direction";
+                DonViQuanLy.HeaderText = "Managing unit";
+                GhiChu.HeaderText = "Note";
+                KinhDo.HeaderText = "Longitude";
+                ViDo.HeaderText = "Latitude";
+                DonViKhaiThac.HeaderText = "Operating unit";
+                IPDIemGS.HeaderText = "Location IP";
+                IPMayVMS.HeaderText = "VMS IP";
+                IPMayXuLy.HeaderText = "Processor IP";
+                ThuMucLuuAnh.HeaderText = "Image folder";
+                TrangThaiSuDung.HeaderText = "Status";
+            }
         }
-
-
 
         private void frmDanhSachDiemGS_Load(object sender, EventArgs e)
         {
-
-
-            btnAdd.Enabled = btnEdit.Enabled = btnDelete.Enabled = true;
-            DisplayDiemGiamSat();
-
+            DisplayDiemGiamSat(true);
         }
 
-        // Display
-        private void DisplayDiemGiamSat()
+        // Display (reload = nạp lại từ DB; ngược lại chỉ lọc lại danh sách đang có)
+        private void DisplayDiemGiamSat(bool reload)
         {
-            AppState.configs.LoadDiemGS();
+            if (reload) AppState.configs.LoadDiemGS();
+            string kw = (txtSearch.Text ?? "").Trim().ToLowerInvariant();
+
+            dataGridView1.SuspendLayout();
             dataGridView1.Rows.Clear();
             int i = 0;
-            foreach (DiemGS diemGiamSat in AppState.configs.diemGSs)
+            foreach (DiemGS d in AppState.configs.diemGSs)
             {
+                if (kw.Length > 0 &&
+                    d.MaSoDiemGS.ToString().ToLowerInvariant().IndexOf(kw, StringComparison.Ordinal) < 0 &&
+                    (d.TenDiemGS ?? "").ToLowerInvariant().IndexOf(kw, StringComparison.Ordinal) < 0 &&
+                    (d.MoTaDiemGS ?? "").ToLowerInvariant().IndexOf(kw, StringComparison.Ordinal) < 0) continue;
 
                 i++;
                 dataGridView1.Rows.Add(i.ToString(),
-                    diemGiamSat.ID.ToString(),
-                    diemGiamSat.MaSoDiemGS.ToString(),
-                    diemGiamSat.TenDiemGS,
-                    diemGiamSat.MoTaDiemGS,
-                    diemGiamSat.MoTaHuongGS,
-                    diemGiamSat.DonViQuanLy,
-                    diemGiamSat.GhiChu,
-                    diemGiamSat.KinhDo.ToString(),
-                    diemGiamSat.ViDo.ToString(),
-                    diemGiamSat.DonViKhaiThac,
-                    diemGiamSat.IPDiemGiamSat,
-                    diemGiamSat.IPMayVMS,
-                    diemGiamSat.IPMayXuLy,
-                    diemGiamSat.ThuMucLuuAnh,
-                    diemGiamSat.TrangThaiSuDung.ToString());
+                    d.ID.ToString(),
+                    d.MaSoDiemGS.ToString(),
+                    d.TenDiemGS,
+                    d.MoTaDiemGS,
+                    d.MoTaHuongGS,
+                    d.DonViQuanLy,
+                    d.GhiChu,
+                    d.KinhDo.ToString(),
+                    d.ViDo.ToString(),
+                    d.DonViKhaiThac,
+                    d.IPDiemGiamSat,
+                    d.IPMayVMS,
+                    d.IPMayXuLy,
+                    d.ThuMucLuuAnh,
+                    d.TrangThaiSuDung.ToString());
             }
-            if (dataGridView1.RowCount > 0)
-                dataGridView1.CurrentCell = dataGridView1[0, dataGridView1.RowCount - 1];
+            dataGridView1.ResumeLayout();
+            if (dataGridView1.RowCount > 0) dataGridView1.ClearSelection();
+            lblCount.Text = En ? "Total: " + i + " location(s)" : "Tổng số: " + i + " điểm giám sát";
+        }
+
+        private void txtSearch_TextChanged(object sender, EventArgs e) { DisplayDiemGiamSat(false); }
+
+        static void Warn(string vi, string en)
+        {
+            MessageBox.Show(StaticPool.language != "en-US" ? vi : en, StaticPool.Information, MessageBoxButtons.OK, MessageBoxIcon.Warning);
         }
 
         private void btnAdd_Click(object sender, EventArgs e)
         {
-            frmChiTietDiemGS frm = new frmChiTietDiemGS();
-
-        Loop:
-            if (frm.ShowDialog() == DialogResult.OK)
+            using (frmChiTietDiemGS frm = new frmChiTietDiemGS())
             {
-                DiemGS diemGiamSat1 = AppState.configs.diemGSs.GetDiemGiamSatByMaSoDiemGS(frm.DiemGiamSat.MaSoDiemGS);
-
-                if (diemGiamSat1 != null)
+                while (frm.ShowDialog(this) == DialogResult.OK)
                 {
-                    MessageBox.Show(StaticPool.language != "en-US" ? "Đã tồn tại mã điểm giám sát này trong danh sách điểm giám sát.\nHãy nhập tên mã giám sát khác." : "This location code already exists in the location list.\nPlease enter another location code name.", StaticPool.Information, MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    if (AppState.configs.diemGSs.GetDiemGiamSatByMaSoDiemGS(frm.DiemGiamSat.MaSoDiemGS) != null)
+                    {
+                        Warn("Đã tồn tại mã điểm giám sát này trong danh sách điểm giám sát.\nHãy nhập mã điểm giám sát khác.",
+                             "This location code already exists in the location list.\nPlease enter another location code.");
+                        continue;
+                    }
+                    if (AppState.configs.diemGSs.GetDiemGiamSatByTenDiemGS(frm.DiemGiamSat.TenDiemGS) != null)
+                    {
+                        Warn("Đã tồn tại tên điểm giám sát này trong danh sách điểm giám sát.\nHãy nhập tên điểm giám sát khác.",
+                             "This location already exists in the location list.\nPlease enter another location name.");
+                        continue;
+                    }
 
-                    goto Loop;
-                }
-                DiemGS diemGiamSat2 = AppState.configs.diemGSs.GetDiemGiamSatByTenDiemGS(frm.DiemGiamSat.TenDiemGS);
-
-                if (diemGiamSat2 != null)
-                {
-                    MessageBox.Show(StaticPool.language != "en-US" ? "Đã tồn tại tên điểm giám sát này trong danh sách điểm giám sát.\nHãy nhập tên điểm giám sát khác." : "This Location already exists in the location list.\nPlease enter another location name.", StaticPool.Information, MessageBoxButtons.OK, MessageBoxIcon.Warning);
-
-                    goto Loop;
-                }
-
-                if (AppState.configs.AddDiemGS(frm.DiemGiamSat))
-                {
-                    isCoThayDoi = true;
-                    DisplayDiemGiamSat();
-                    Configuration.logger.Information("Them diem giam sat: " + frm.DiemGiamSat.TenDiemGS);
+                    if (AppState.configs.AddDiemGS(frm.DiemGiamSat))
+                    {
+                        isCoThayDoi = true;
+                        DisplayDiemGiamSat(true);
+                        Configuration.logger.Information("Them diem giam sat: " + frm.DiemGiamSat.TenDiemGS);
+                    }
+                    break;
                 }
             }
         }
 
-        private void btnEdit_Click(object sender, EventArgs e)
+        private DiemGS DiemGSAt(int rowIndex)
         {
-            if (dataGridView1.RowCount > 0)
+            if (rowIndex < 0 || rowIndex >= dataGridView1.RowCount) return null;
+            int id = Convert.ToInt32(dataGridView1.Rows[rowIndex].Cells["ID"].Value);
+            return AppState.configs.diemGSs.GetDiemGiamSatByID(id);
+        }
+
+        private void EditAt(int rowIndex)
+        {
+            DiemGS diemGiamSat = DiemGSAt(rowIndex);
+            if (diemGiamSat == null) return;
+
+            using (frmChiTietDiemGS frm = new frmChiTietDiemGS())
             {
-                int _id = Convert.ToInt32(dataGridView1.CurrentRow.Cells["ID"].Value.ToString());
-                DiemGS diemGiamSat = AppState.configs.diemGSs.GetDiemGiamSatByID(_id);
-                if (diemGiamSat != null)
+                frm.DiemGiamSat = diemGiamSat;
+                while (frm.ShowDialog(this) == DialogResult.OK)
                 {
-                    frmChiTietDiemGS frm = new frmChiTietDiemGS();
-                    frm.DiemGiamSat = diemGiamSat;
-                Loop:
-                    if (frm.ShowDialog() == DialogResult.OK)
+                    if (diemGiamSat.MaSoDiemGS != frm.DiemGiamSat.MaSoDiemGS &&
+                        AppState.configs.diemGSs.GetDiemGiamSatByMaSoDiemGS(frm.DiemGiamSat.MaSoDiemGS) != null)
                     {
-                        if (diemGiamSat.MaSoDiemGS != frm.DiemGiamSat.MaSoDiemGS)
-                        {
-                            DiemGS diemGiamSat1 = AppState.configs.diemGSs.GetDiemGiamSatByMaSoDiemGS(frm.DiemGiamSat.MaSoDiemGS);
-                            if (diemGiamSat1 != null)
-                            {
-                                MessageBox.Show(StaticPool.language != "en-US" ? "Đã tồn tại tên điểm giám sát này trong danh sách điểm giám sát.\nHãy nhập tên điểm giám sát khác." : "This Location already exists in the location list.\nPlease enter another location name.", StaticPool.Information, MessageBoxButtons.OK, MessageBoxIcon.Warning);
-
-                                goto Loop;
-                            }
-                        }
-
-                        if (diemGiamSat.TenDiemGS != frm.DiemGiamSat.TenDiemGS)
-                        {
-                            DiemGS diemGiamSat2 = AppState.configs.diemGSs.GetDiemGiamSatByTenDiemGS(frm.DiemGiamSat.TenDiemGS);
-
-                            if (diemGiamSat2 != null)
-                            {
-                                MessageBox.Show(StaticPool.language != "en-US" ? "Đã tồn tại tên điểm giám sát này trong danh sách điểm giám sát.\nHãy nhập tên điểm giám sát khác." : "This Location already exists in the location list.\nPlease enter another location name.", StaticPool.Information, MessageBoxButtons.OK, MessageBoxIcon.Warning);
-
-                                goto Loop;
-                            }
-                        }
-
-                        if (AppState.configs.EditDiemGS(diemGiamSat, frm.DiemGiamSat))
-                        {
-                            isCoThayDoi = true;
-                            DisplayDiemGiamSat();
-                        }
+                        Warn("Đã tồn tại mã điểm giám sát này trong danh sách điểm giám sát.\nHãy nhập mã điểm giám sát khác.",
+                             "This location code already exists in the location list.\nPlease enter another location code.");
+                        continue;
                     }
+                    if (diemGiamSat.TenDiemGS != frm.DiemGiamSat.TenDiemGS &&
+                        AppState.configs.diemGSs.GetDiemGiamSatByTenDiemGS(frm.DiemGiamSat.TenDiemGS) != null)
+                    {
+                        Warn("Đã tồn tại tên điểm giám sát này trong danh sách điểm giám sát.\nHãy nhập tên điểm giám sát khác.",
+                             "This location already exists in the location list.\nPlease enter another location name.");
+                        continue;
+                    }
+
+                    if (AppState.configs.EditDiemGS(diemGiamSat, frm.DiemGiamSat))
+                    {
+                        isCoThayDoi = true;
+                        DisplayDiemGiamSat(true);
+                    }
+                    break;
                 }
             }
         }
 
-        private void btnDelete_Click(object sender, EventArgs e)
+        private void DeleteAt(int rowIndex)
         {
-            if (dataGridView1.RowCount > 0)
+            DiemGS diemGS = DiemGSAt(rowIndex);
+            if (diemGS == null) return;
+
+            if (MessageBox.Show(StaticPool.language != "en-US" ? "Bạn có thực sự muốn xóa không?" : "Do you really want to delete?", StaticPool.Information, MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.Yes
+                && AppState.configs.DeleteDiemGS(diemGS))
             {
-                int id = Convert.ToInt32(dataGridView1.CurrentRow.Cells["ID"].Value.ToString());
-
-                DiemGS diemGS = AppState.configs.diemGSs.GetDiemGiamSatByID(id);
-                if (diemGS != null)
-                {
-
-                    if (MessageBox.Show(StaticPool.language != "en-US" ? "Bạn có thực sự muốn xóa không?" : "Do you really want to delete?", StaticPool.Information, MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.Yes)
-                    {
-                        if (AppState.configs.DeleteDiemGS(diemGS))
-                        {
-                            isCoThayDoi = true;
-                            DisplayDiemGiamSat();
-                        }
-                    }
-                }
+                isCoThayDoi = true;
+                DisplayDiemGiamSat(true);
             }
+        }
 
+        private void dataGridView1_CellClick(object sender, DataGridViewCellEventArgs e)
+        {
+            if (e.RowIndex < 0 || e.ColumnIndex < 0) return;
+            string col = dataGridView1.Columns[e.ColumnIndex].Name;
+            if (col == "colEdit") EditAt(e.RowIndex);
+            else if (col == "colDelete") DeleteAt(e.RowIndex);
         }
 
         private void dataGridView1_CellDoubleClick(object sender, DataGridViewCellEventArgs e)
         {
-            if (e.RowIndex >= 0 && e.ColumnIndex >= 0)
-            {
-                btnEdit_Click(null, null);
-            }
-        }
-
-        private void dataGridView1_CellMouseDown(object sender, DataGridViewCellMouseEventArgs e)
-        {
-            if (e.RowIndex >= 0)
-                dataGridView1.CurrentCell = dataGridView1[0, e.RowIndex];
+            if (e.RowIndex >= 0 && e.ColumnIndex >= 0 && !(dataGridView1.Columns[e.ColumnIndex] is DataGridViewImageColumn))
+                EditAt(e.RowIndex);
         }
 
         private void btnClose_Click(object sender, EventArgs e)
         {
             this.Close();
         }
-
-        private void _MaxButton_Click_1(object sender, EventArgs e)
-        {
-
-        }
     }
-
 }

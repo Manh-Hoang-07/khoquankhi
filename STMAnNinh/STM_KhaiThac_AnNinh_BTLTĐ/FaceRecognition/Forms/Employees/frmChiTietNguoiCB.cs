@@ -35,11 +35,32 @@ namespace STM_KhaiThac_AnNinh.Forms.Employees
         public frmChiTietNguoiCB()
         {
             InitializeComponent();
-
-            lblTieuDe.BackColor = StaticPool.SilverSeaColors.Color_PanelTop;
-
-            this.BackColor = StaticPool.SilverSeaColors.Color_PanelTop;
-
+            if (StaticPool.language == "en-US")
+            {
+                Text = "Person information";
+                lblSectionInfo.Text = "Person details";
+                label1.Text = "Full name";
+                label15.Text = "Case";
+                label16.Text = "Unit to alert";
+                label8.Text = "Note";
+                label12.Text = "Year of birth";
+                label14.Text = "Alias";
+                label3.Text = "Address";
+                label18.Text = "Group";
+                lblSectionFace.Text = "Face images";
+                lblFaceHint.Text = "double-click a row to edit the image";
+                label24.Text = "Main image";
+                label7.Text = "Other image (selected row)";
+                label23.Text = "Registered images";
+                SttColumn.HeaderText = "No";
+                LoaiAnhColumn.HeaderText = "Type";
+                FileAnhColumn.HeaderText = "Face image file";
+                btnThemAnhKM.Text = "Add";
+                btnSuaAnhKM.Text = "Edit";
+                btnXoaAnhKM.Text = "Delete";
+                btnOK.Text = "Save";
+                btnCancel.Text = "Cancel";
+            }
         }
         #endregion
 

@@ -60,6 +60,8 @@
             resources.ApplyResources(this.btnCancel, "btnCancel");
             this.btnCancel.DialogResult = System.Windows.Forms.DialogResult.Cancel;
             this.btnCancel.Name = "btnCancel";
+            this.btnCancel.Size = new System.Drawing.Size(75, 25);
+            this.btnCancel.Location = new System.Drawing.Point(494, 320);
             this.btnCancel.UseVisualStyleBackColor = true;
             // 
             // btnOK
@@ -67,6 +69,8 @@
             resources.ApplyResources(this.btnOK, "btnOK");
             this.btnOK.DialogResult = System.Windows.Forms.DialogResult.OK;
             this.btnOK.Name = "btnOK";
+            this.btnOK.Size = new System.Drawing.Size(75, 25);
+            this.btnOK.Location = new System.Drawing.Point(407, 320);
             this.btnOK.UseVisualStyleBackColor = true;
             this.btnOK.Click += new System.EventHandler(this.btnOK_Click);
             // 
@@ -79,6 +83,7 @@
             0,
             0});
             this.numHeightAnhDanhNhau.Name = "numHeightAnhDanhNhau";
+            this.numHeightAnhDanhNhau.Font = new System.Drawing.Font("Segoe UI", 9.75F);
             this.numHeightAnhDanhNhau.Value = new decimal(new int[] {
             960,
             0,
@@ -99,6 +104,7 @@
             0,
             0});
             this.numWidthAnhDanhNhau.Name = "numWidthAnhDanhNhau";
+            this.numWidthAnhDanhNhau.Font = new System.Drawing.Font("Segoe UI", 9.75F);
             this.numWidthAnhDanhNhau.Value = new decimal(new int[] {
             1280,
             0,
@@ -115,6 +121,7 @@
             // 
             resources.ApplyResources(this.numGHSoLanCanhBaoDanhNhau, "numGHSoLanCanhBaoDanhNhau");
             this.numGHSoLanCanhBaoDanhNhau.Name = "numGHSoLanCanhBaoDanhNhau";
+            this.numGHSoLanCanhBaoDanhNhau.Font = new System.Drawing.Font("Segoe UI", 9.75F);
             this.numGHSoLanCanhBaoDanhNhau.Value = new decimal(new int[] {
             2,
             0,
@@ -150,6 +157,7 @@
             resources.GetString("cbxThuatToanDanhNhau.Items"),
             resources.GetString("cbxThuatToanDanhNhau.Items1")});
             this.cbxThuatToanDanhNhau.Name = "cbxThuatToanDanhNhau";
+            this.cbxThuatToanDanhNhau.Font = new System.Drawing.Font("Segoe UI", 9.5F);
             // 
             // label1
             // 
@@ -170,6 +178,7 @@
             0,
             0});
             this.numTimerDanhNhau.Name = "numTimerDanhNhau";
+            this.numTimerDanhNhau.Font = new System.Drawing.Font("Segoe UI", 9.75F);
             this.numTimerDanhNhau.Value = new decimal(new int[] {
             300,
             0,
@@ -190,6 +199,7 @@
             0,
             0});
             this.numTGKhoaGiua2LanCBDanhNhau.Name = "numTGKhoaGiua2LanCBDanhNhau";
+            this.numTGKhoaGiua2LanCBDanhNhau.Font = new System.Drawing.Font("Segoe UI", 9.75F);
             this.numTGKhoaGiua2LanCBDanhNhau.Value = new decimal(new int[] {
             300,
             0,

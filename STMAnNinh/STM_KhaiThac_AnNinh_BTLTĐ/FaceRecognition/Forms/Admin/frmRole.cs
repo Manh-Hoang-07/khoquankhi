@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.Windows.Forms;
 using STM_KhaiThac_AnNinh.Core;
+using STM_KhaiThac_AnNinh.Forms.Main;
 using STM_KhaiThac_AnNinh.Models.Users;
 
 namespace STM_KhaiThac_AnNinh.Forms.Admin
@@ -14,15 +15,15 @@ namespace STM_KhaiThac_AnNinh.Forms.Admin
             InitializeComponent();
             if (StaticPool.language == "en-US")
             {
-                Text = "Role";
+                Text = "Role information";
+                lblSectionRole.Text = "Role details";
                 label1.Text = "Role name";
                 label5.Text = "Description";
                 label2.Text = "Role permissions";
-                lblHint.Text = "(ticking Add/Edit/Delete also ticks View)";
-                btnOK.Text = "OK";
+                lblHint.Text = "ticking Add / Edit / Delete also ticks View";
+                btnOK.Text = "Save";
                 btnCancel.Text = "Cancel";
             }
-            lblHint.Left = label2.Right + 8;
         }
 
         private Role role = new Role();
@@ -34,6 +35,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Admin
 
         private void frmRole_Load(object sender, EventArgs e)
         {
+            Text = role.ID > 0 ? (StaticPool.language == "en-US" ? "Edit role" : "Sửa vai trò") : (StaticPool.language == "en-US" ? "New role" : "Thêm vai trò");
             txtRoleName.Text = role.RoleName;
             txtDescription.Text = role.GhiChu;
             btnOK.Enabled = txtRoleName.Text.Trim() != "";

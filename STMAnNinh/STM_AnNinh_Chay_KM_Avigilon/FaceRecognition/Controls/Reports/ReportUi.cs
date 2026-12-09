@@ -68,7 +68,7 @@ namespace STM_AnNinh.Controls.Reports
             var b = new Button
             {
                 Text = text,
-                Height = 28,
+                Height = 25,
                 UseVisualStyleBackColor = true,
                 Margin = new Padding(3, 0, 3, 0),
             };

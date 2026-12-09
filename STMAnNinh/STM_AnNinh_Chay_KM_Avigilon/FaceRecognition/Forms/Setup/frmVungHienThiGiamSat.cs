@@ -35,6 +35,7 @@ namespace STM_AnNinh.Forms.Setup
         public frmVungHienThiGiamSat()
         {
             InitializeComponent();
+            btnVeHinh.Size = btnClean.Size = new System.Drawing.Size(88, 27);
        }
 
         private Camera currentCamera = null;

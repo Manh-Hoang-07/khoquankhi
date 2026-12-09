@@ -36,11 +36,12 @@ namespace STM_AnNinh.Forms.Records
         {
             InitializeComponent();
 
-            this.BackColor = StaticPool.SilverSeaColors.Color_PanelTop;
-
             bool en = StaticPool.language == "en-US";
             AppTheme.SetActionIcon(colEdit, IconChar.PenToSquare, AppTheme.EditIcon, en ? "Edit image" : "Sửa ảnh");
             AppTheme.SetActionIcon(colDelete, IconChar.TrashCan, AppTheme.DeleteIcon, en ? "Delete image" : "Xóa ảnh");
+            Text = en ? "Register face" : "Đăng ký khuôn mặt";
+            AppTheme.StyleGrid(dataGridViewKM);
+            dataGridViewKM.ColumnHeadersDefaultCellStyle.Font = AppTheme.BaseFont;
             AppTheme.EnableActionColumns(dataGridViewKM);
             cbxGioiTinh.Items.Add(en ? "None" : "Chưa xác định");
             cbxGioiTinh.Items.Add(en ? "Male" : "Nam");
@@ -54,12 +55,15 @@ namespace STM_AnNinh.Forms.Records
                 label15.Text = "Email"; label17.Text = "Department";
             }
             label36.Text = en ? "Information" : "Thông tin";
-            label29.Text = en ? "Face image information" : "Thông tin ảnh khuôn mặt";
-            label23.Text = en ? "Image preview" : "Hiển thị ảnh";
+            label29.Text = en ? "Face images" : "Ảnh khuôn mặt";
+            label23.Text = en ? "Registered images" : "Ảnh đã đăng ký";
+            lblFaceHint.Text = en ? "double-click a row to edit the image" : "nhấp đúp một dòng để sửa ảnh";
+            label24.Text = en ? "Main image" : "Ảnh chính";
+            label7.Text = en ? "Secondary image (selected row)" : "Ảnh phụ (dòng đang chọn)";
             SttColumn.HeaderText = en ? "No." : "STT";
             LoaiAnhColumn.HeaderText = en ? "Type" : "Loại ảnh";
             btnThemAnhKM.Text = en ? "Add" : "Thêm";
-            btnOK.Text = en ? "OK" : "Đồng ý";
+            btnOK.Text = en ? "Save" : "Lưu";
             btnCancel.Text = en ? "Cancel" : "Hủy";
         }
         #endregion

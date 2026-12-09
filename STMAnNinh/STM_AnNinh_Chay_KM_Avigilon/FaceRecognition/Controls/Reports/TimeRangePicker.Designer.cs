@@ -90,9 +90,9 @@ namespace STM_AnNinh.Controls.Reports
             // btnToday
             //
             this.btnToday.AutoSize = true;
-            this.btnToday.Margin = new System.Windows.Forms.Padding(0, 0, 4, 0);
+            this.btnToday.Margin = new System.Windows.Forms.Padding(0, 1, 4, 0);
             this.btnToday.Name = "btnToday";
-            this.btnToday.Size = new System.Drawing.Size(70, 26);
+            this.btnToday.Size = new System.Drawing.Size(70, 25);
             this.btnToday.TabIndex = 1;
             this.btnToday.Tag = STM_AnNinh.Core.Reports.QuickRange.Today;
             this.btnToday.Text = "Hôm nay";
@@ -102,9 +102,9 @@ namespace STM_AnNinh.Controls.Reports
             // btnYesterday
             //
             this.btnYesterday.AutoSize = true;
-            this.btnYesterday.Margin = new System.Windows.Forms.Padding(0, 0, 4, 0);
+            this.btnYesterday.Margin = new System.Windows.Forms.Padding(0, 1, 4, 0);
             this.btnYesterday.Name = "btnYesterday";
-            this.btnYesterday.Size = new System.Drawing.Size(70, 26);
+            this.btnYesterday.Size = new System.Drawing.Size(70, 25);
             this.btnYesterday.TabIndex = 2;
             this.btnYesterday.Tag = STM_AnNinh.Core.Reports.QuickRange.Yesterday;
             this.btnYesterday.Text = "Hôm qua";
@@ -114,9 +114,9 @@ namespace STM_AnNinh.Controls.Reports
             // btnLast3Days
             //
             this.btnLast3Days.AutoSize = true;
-            this.btnLast3Days.Margin = new System.Windows.Forms.Padding(0, 0, 4, 0);
+            this.btnLast3Days.Margin = new System.Windows.Forms.Padding(0, 1, 4, 0);
             this.btnLast3Days.Name = "btnLast3Days";
-            this.btnLast3Days.Size = new System.Drawing.Size(85, 26);
+            this.btnLast3Days.Size = new System.Drawing.Size(85, 25);
             this.btnLast3Days.TabIndex = 3;
             this.btnLast3Days.Tag = STM_AnNinh.Core.Reports.QuickRange.Last3Days;
             this.btnLast3Days.Text = "3 ngày trước";
@@ -126,9 +126,9 @@ namespace STM_AnNinh.Controls.Reports
             // btnThisWeek
             //
             this.btnThisWeek.AutoSize = true;
-            this.btnThisWeek.Margin = new System.Windows.Forms.Padding(0, 0, 4, 0);
+            this.btnThisWeek.Margin = new System.Windows.Forms.Padding(0, 1, 4, 0);
             this.btnThisWeek.Name = "btnThisWeek";
-            this.btnThisWeek.Size = new System.Drawing.Size(70, 26);
+            this.btnThisWeek.Size = new System.Drawing.Size(70, 25);
             this.btnThisWeek.TabIndex = 4;
             this.btnThisWeek.Tag = STM_AnNinh.Core.Reports.QuickRange.ThisWeek;
             this.btnThisWeek.Text = "Tuần này";
@@ -138,9 +138,9 @@ namespace STM_AnNinh.Controls.Reports
             // btnThisMonth
             //
             this.btnThisMonth.AutoSize = true;
-            this.btnThisMonth.Margin = new System.Windows.Forms.Padding(0, 0, 4, 0);
+            this.btnThisMonth.Margin = new System.Windows.Forms.Padding(0, 1, 4, 0);
             this.btnThisMonth.Name = "btnThisMonth";
-            this.btnThisMonth.Size = new System.Drawing.Size(70, 26);
+            this.btnThisMonth.Size = new System.Drawing.Size(70, 25);
             this.btnThisMonth.TabIndex = 5;
             this.btnThisMonth.Tag = STM_AnNinh.Core.Reports.QuickRange.ThisMonth;
             this.btnThisMonth.Text = "Tháng này";
@@ -182,7 +182,8 @@ namespace STM_AnNinh.Controls.Reports
             this.cbxKind.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             this.cbxKind.FormattingEnabled = true;
             this.cbxKind.Name = "cbxKind";
-            this.cbxKind.Size = new System.Drawing.Size(95, 23);
+            this.cbxKind.Font = new System.Drawing.Font("Segoe UI", 9.5F);
+            this.cbxKind.Size = new System.Drawing.Size(95, 25);
             this.cbxKind.TabIndex = 1;
             this.cbxKind.SelectedIndexChanged += new System.EventHandler(this.cbxKind_SelectedIndexChanged);
             //
@@ -191,6 +192,7 @@ namespace STM_AnNinh.Controls.Reports
             this.dtpAnchor.CustomFormat = "dd/MM/yyyy";
             this.dtpAnchor.Format = System.Windows.Forms.DateTimePickerFormat.Custom;
             this.dtpAnchor.Name = "dtpAnchor";
+            this.dtpAnchor.Font = new System.Drawing.Font("Segoe UI", 9.75F);
             this.dtpAnchor.Size = new System.Drawing.Size(110, 23);
             this.dtpAnchor.TabIndex = 2;
             this.dtpAnchor.ValueChanged += new System.EventHandler(this.Input_Changed);
@@ -200,7 +202,8 @@ namespace STM_AnNinh.Controls.Reports
             this.cbxMonth.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             this.cbxMonth.FormattingEnabled = true;
             this.cbxMonth.Name = "cbxMonth";
-            this.cbxMonth.Size = new System.Drawing.Size(90, 23);
+            this.cbxMonth.Font = new System.Drawing.Font("Segoe UI", 9.5F);
+            this.cbxMonth.Size = new System.Drawing.Size(90, 25);
             this.cbxMonth.TabIndex = 3;
             this.cbxMonth.SelectedIndexChanged += new System.EventHandler(this.Input_Changed);
             //
@@ -209,7 +212,8 @@ namespace STM_AnNinh.Controls.Reports
             this.cbxQuarter.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             this.cbxQuarter.FormattingEnabled = true;
             this.cbxQuarter.Name = "cbxQuarter";
-            this.cbxQuarter.Size = new System.Drawing.Size(80, 23);
+            this.cbxQuarter.Font = new System.Drawing.Font("Segoe UI", 9.5F);
+            this.cbxQuarter.Size = new System.Drawing.Size(80, 25);
             this.cbxQuarter.TabIndex = 4;
             this.cbxQuarter.SelectedIndexChanged += new System.EventHandler(this.Input_Changed);
             //
@@ -218,6 +222,7 @@ namespace STM_AnNinh.Controls.Reports
             this.numYear.Maximum = new decimal(new int[] { 2100, 0, 0, 0 });
             this.numYear.Minimum = new decimal(new int[] { 2000, 0, 0, 0 });
             this.numYear.Name = "numYear";
+            this.numYear.Font = new System.Drawing.Font("Segoe UI", 9.75F);
             this.numYear.Size = new System.Drawing.Size(65, 23);
             this.numYear.TabIndex = 5;
             this.numYear.Value = new decimal(new int[] { 2000, 0, 0, 0 });
@@ -237,6 +242,7 @@ namespace STM_AnNinh.Controls.Reports
             this.dtpFrom.CustomFormat = "dd/MM/yyyy HH:mm:ss";
             this.dtpFrom.Format = System.Windows.Forms.DateTimePickerFormat.Custom;
             this.dtpFrom.Name = "dtpFrom";
+            this.dtpFrom.Font = new System.Drawing.Font("Segoe UI", 9.75F);
             this.dtpFrom.Size = new System.Drawing.Size(150, 23);
             this.dtpFrom.TabIndex = 7;
             this.dtpFrom.ValueChanged += new System.EventHandler(this.Input_Changed);
@@ -255,6 +261,7 @@ namespace STM_AnNinh.Controls.Reports
             this.dtpTo.CustomFormat = "dd/MM/yyyy HH:mm:ss";
             this.dtpTo.Format = System.Windows.Forms.DateTimePickerFormat.Custom;
             this.dtpTo.Name = "dtpTo";
+            this.dtpTo.Font = new System.Drawing.Font("Segoe UI", 9.75F);
             this.dtpTo.Size = new System.Drawing.Size(150, 23);
             this.dtpTo.TabIndex = 9;
             this.dtpTo.ValueChanged += new System.EventHandler(this.Input_Changed);
@@ -275,7 +282,7 @@ namespace STM_AnNinh.Controls.Reports
             this.AutoSize = true;
             this.AutoSizeMode = System.Windows.Forms.AutoSizeMode.GrowAndShrink;
             this.Controls.Add(this.flowRoot);
-            this.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.Font = new System.Drawing.Font("Segoe UI", 9.5F);
             this.Name = "TimeRangePicker";
             this.Size = new System.Drawing.Size(560, 90);
             this.flowRoot.ResumeLayout(false);

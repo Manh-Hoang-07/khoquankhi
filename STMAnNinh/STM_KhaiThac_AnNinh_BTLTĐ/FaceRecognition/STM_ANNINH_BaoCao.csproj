@@ -495,6 +495,32 @@
     <Compile Include="Models\Domain\DiemGSCollection.cs" />
     <Compile Include="Models\Domain\TuKyThuatCollection.cs" />
     <Compile Include="Models\Domain\TuKyThuatObject.cs" />
+    <Compile Include="Controls\AppTheme.cs" />
+    <Compile Include="Forms\Admin\frmAccountManagement.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\Admin\frmAccountManagement.Designer.cs">
+      <DependentUpon>frmAccountManagement.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\Admin\frmRoleManagement.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\Admin\frmRoleManagement.Designer.cs">
+      <DependentUpon>frmRoleManagement.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Core\Reports\ReportPeriod.cs" />
+    <Compile Include="Controls\Reports\ReportPager.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Controls\Reports\ReportPager.Designer.cs">
+      <DependentUpon>ReportPager.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Controls\Reports\TimeRangePicker.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Controls\Reports\TimeRangePicker.Designer.cs">
+      <DependentUpon>TimeRangePicker.cs</DependentUpon>
+    </Compile>
     <Compile Include="Controls\AutoCompleteTextbox.cs">
       <SubType>Component</SubType>
     </Compile>
@@ -692,12 +718,6 @@
     </Compile>
     <Compile Include="Forms\Admin\frmUser.designer.cs">
       <DependentUpon>frmUser.cs</DependentUpon>
-    </Compile>
-    <Compile Include="Forms\Admin\frmUsers.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="Forms\Admin\frmUsers.designer.cs">
-      <DependentUpon>frmUsers.cs</DependentUpon>
     </Compile>
     <Compile Include="Forms\Admin\frmDeleteRole.cs">
       <SubType>Form</SubType>
@@ -968,12 +988,6 @@
     <EmbeddedResource Include="Forms\Reports\frmBCAnNinhAnh.vi.resx">
       <DependentUpon>frmBCAnNinhAnh.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="Forms\Reports\frmBCBienSo.en-US.resx">
-      <DependentUpon>frmBCBienSo.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="Forms\Reports\frmBCBienSo.vi.resx">
-      <DependentUpon>frmBCBienSo.cs</DependentUpon>
-    </EmbeddedResource>
     <EmbeddedResource Include="Forms\Reports\frmBCBienSoAnh.en-US.resx">
       <DependentUpon>frmBCBienSoAnh.cs</DependentUpon>
     </EmbeddedResource>
@@ -1006,12 +1020,6 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Forms\Reports\frmBCKhuonMatDoiChieu.vi.resx">
       <DependentUpon>frmBCKhuonMatDoiChieu.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="Forms\Reports\frmBCLogHeThong.en-US.resx">
-      <DependentUpon>frmBCLogHeThong.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="Forms\Reports\frmBCLogHeThong.vi.resx">
-      <DependentUpon>frmBCLogHeThong.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Forms\Reports\frmLiveMonitor.resx">
       <DependentUpon>frmLiveMonitor.cs</DependentUpon>
@@ -1070,15 +1078,6 @@
     <EmbeddedResource Include="Forms\Records\ThongTinKhuonMatKhac2.vi.resx">
       <DependentUpon>ThongTinKhuonMatKhac2.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="Forms\Records\frmChiTietDiemGS.en-US.resx">
-      <DependentUpon>frmChiTietDiemGS.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="Forms\Records\frmChiTietDiemGS.resx">
-      <DependentUpon>frmChiTietDiemGS.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="Forms\Records\frmChiTietDiemGS.vi.resx">
-      <DependentUpon>frmChiTietDiemGS.cs</DependentUpon>
-    </EmbeddedResource>
     <EmbeddedResource Include="Forms\Records\frmChiTietDIemGS_Gmap.en-US.resx">
       <DependentUpon>frmChiTietDIemGS_Gmap.cs</DependentUpon>
     </EmbeddedResource>
@@ -1087,15 +1086,6 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Forms\Records\frmChiTietDIemGS_Gmap.vi.resx">
       <DependentUpon>frmChiTietDIemGS_Gmap.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="Forms\Employees\frmChiTietNguoiCB.en-US.resx">
-      <DependentUpon>frmChiTietNguoiCB.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="Forms\Employees\frmChiTietNguoiCB.resx">
-      <DependentUpon>frmChiTietNguoiCB.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="Forms\Employees\frmChiTietNguoiCB.vi.resx">
-      <DependentUpon>frmChiTietNguoiCB.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Forms\Employees\frmChonAnhKhuonMat.vi.resx">
       <DependentUpon>frmChonAnhKhuonMat.cs</DependentUpon>
@@ -1123,24 +1113,6 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Forms\Records\frmChonDiemGiamSat.vi.resx">
       <DependentUpon>frmChonDiemGiamSat.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="Forms\Records\frmDanhSachDiemGS.en-US.resx">
-      <DependentUpon>frmDanhSachDiemGS.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="Forms\Records\frmDanhSachDiemGS.resx">
-      <DependentUpon>frmDanhSachDiemGS.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="Forms\Records\frmDanhSachDiemGS.vi.resx">
-      <DependentUpon>frmDanhSachDiemGS.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="Forms\Employees\frmDanhSachNguoiCB.en-US.resx">
-      <DependentUpon>frmDanhSachNguoiCB.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="Forms\Employees\frmDanhSachNguoiCB.resx">
-      <DependentUpon>frmDanhSachNguoiCB.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="Forms\Employees\frmDanhSachNguoiCB.vi.resx">
-      <DependentUpon>frmDanhSachNguoiCB.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Forms\Records\frmDoiTenNhom.vi.resx">
       <DependentUpon>frmDoiTenNhom.cs</DependentUpon>
@@ -1178,9 +1150,6 @@
     <EmbeddedResource Include="Forms\Employees\frmThemAnhKhuonMat.vi.resx">
       <DependentUpon>frmThemAnhKhuonMat.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="Forms\Records\frmThongTin.vi.resx">
-      <DependentUpon>frmThongTin.cs</DependentUpon>
-    </EmbeddedResource>
     <EmbeddedResource Include="Forms\Records\frmXacNhanXuLyCanhBao.en-US.resx">
       <DependentUpon>frmXacNhanXuLyCanhBao.cs</DependentUpon>
     </EmbeddedResource>
@@ -1214,12 +1183,6 @@
     <EmbeddedResource Include="Forms\Main\MainForm.vi.resx">
       <DependentUpon>MainForm.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="Forms\Admin\frmDeleteRole.en-US.resx">
-      <DependentUpon>frmDeleteRole.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="Forms\Admin\frmDeleteRole.vi.resx">
-      <DependentUpon>frmDeleteRole.cs</DependentUpon>
-    </EmbeddedResource>
     <EmbeddedResource Include="Forms\Setup\frmImageSetting.vi.resx">
       <DependentUpon>frmImageSetting.cs</DependentUpon>
     </EmbeddedResource>
@@ -1251,9 +1214,6 @@
     <EmbeddedResource Include="Forms\Reports\frmBCKhuonMatAnh.resx">
       <DependentUpon>frmBCKhuonMatAnh.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="Forms\Reports\frmBCBienSo.resx">
-      <DependentUpon>frmBCBienSo.cs</DependentUpon>
-    </EmbeddedResource>
     <EmbeddedResource Include="Forms\Reports\frmBCKhuonMat.resx">
       <DependentUpon>frmBCKhuonMat.cs</DependentUpon>
     </EmbeddedResource>
@@ -1263,9 +1223,6 @@
     <EmbeddedResource Include="Forms\Reports\frmBCKhuonMatDoiChieu.resx">
       <DependentUpon>frmBCKhuonMatDoiChieu.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="Forms\Reports\frmBCLogHeThong.resx">
-      <DependentUpon>frmBCLogHeThong.cs</DependentUpon>
-    </EmbeddedResource>
     <EmbeddedResource Include="Forms\Analysis\frmPhanTichVideo2.resx">
       <DependentUpon>frmPhanTichVideo2.cs</DependentUpon>
     </EmbeddedResource>
@@ -1274,9 +1231,6 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Forms\Analysis\frmBaoCaoTongHop.resx">
       <DependentUpon>frmBaoCaoTongHop.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="Forms\Vehicles\frmDanhSachXeCB.resx">
-      <DependentUpon>frmDanhSachXeCB.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Forms\CameraView\frmViewCamera16.resx">
       <DependentUpon>frmViewCamera16.cs</DependentUpon>
@@ -1289,9 +1243,6 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Forms\CameraView\frmViewCamera.resx">
       <DependentUpon>frmViewCamera.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="Forms\Vehicles\frmChiTietXeCB.resx">
-      <DependentUpon>frmChiTietXeCB.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Forms\Records\frmChonDiemGiamSat.resx">
       <DependentUpon>frmChonDiemGiamSat.cs</DependentUpon>
@@ -1365,18 +1316,6 @@
     <EmbeddedResource Include="Forms\Setup\frmOption.resx">
       <DependentUpon>frmOption.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="Forms\Admin\frmUsers.en-US.resx">
-      <DependentUpon>frmUsers.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="Forms\Admin\frmUsers.resx">
-      <DependentUpon>frmUsers.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="Forms\Admin\frmUsers.vi.resx">
-      <DependentUpon>frmUsers.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="Forms\Admin\frmDeleteRole.resx">
-      <DependentUpon>frmDeleteRole.cs</DependentUpon>
-    </EmbeddedResource>
     <EmbeddedResource Include="Forms\Main\frmDelayStartLane.resx">
       <DependentUpon>frmDelayStartLane.cs</DependentUpon>
     </EmbeddedResource>
@@ -1389,12 +1328,6 @@
     <EmbeddedResource Include="Forms\Records\frmReplatePlateImage.resx">
       <DependentUpon>frmReplatePlateImage.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="Forms\Records\frmThongTin.en-US.resx">
-      <DependentUpon>frmThongTin.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="Forms\Records\frmThongTin.resx">
-      <DependentUpon>frmThongTin.cs</DependentUpon>
-    </EmbeddedResource>
     <EmbeddedResource Include="Forms\Main\MainForm.en-US.resx">
       <DependentUpon>MainForm.cs</DependentUpon>
     </EmbeddedResource>
@@ -1406,18 +1339,6 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Forms\Main\frmMessage.resx">
       <DependentUpon>frmMessage.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="Forms\Admin\frmChangePassword.en-US.resx">
-      <DependentUpon>frmChangePassword.cs</DependentUpon>
-      <SubType>Designer</SubType>
-    </EmbeddedResource>
-    <EmbeddedResource Include="Forms\Admin\frmChangePassword.resx">
-      <DependentUpon>frmChangePassword.cs</DependentUpon>
-      <SubType>Designer</SubType>
-    </EmbeddedResource>
-    <EmbeddedResource Include="Forms\Admin\frmChangePassword.vi.resx">
-      <DependentUpon>frmChangePassword.cs</DependentUpon>
-      <SubType>Designer</SubType>
     </EmbeddedResource>
     <EmbeddedResource Include="Forms\Admin\frmLogin.en-US.resx">
       <DependentUpon>frmLogin.cs</DependentUpon>

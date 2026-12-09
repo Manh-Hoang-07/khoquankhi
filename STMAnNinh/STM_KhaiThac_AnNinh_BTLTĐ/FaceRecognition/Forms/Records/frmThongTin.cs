@@ -6,6 +6,7 @@ using System.Drawing;
 using System.Linq;
 using System.Text;
 using System.Windows.Forms;
+using STM_KhaiThac_AnNinh.Core;
 
 namespace STM_KhaiThac_AnNinh.Forms.Records
 {
@@ -14,11 +15,27 @@ namespace STM_KhaiThac_AnNinh.Forms.Records
         public frmThongTin()
         {
             InitializeComponent();
+            if (StaticPool.language == "en-US")
+            {
+                Text = "Information";
+                btnOK.Text = "Save";
+                btnCancel.Text = "Cancel";
+            }
         }
 
         public string TieuDe
         {
-            set { lblTieuDe.Text = value; }
+            set { lblTieuDe.Text = value; FitInput(); }
+        }
+
+        /// <summary>Ô nhập bắt đầu sau nhãn (nhãn dài như "Tên ghi chú xử lý cảnh báo" không đè lên ô), giữ ô rộng tối thiểu 260px.</summary>
+        void FitInput()
+        {
+            int left = Math.Max(140, lblTieuDe.Left + lblTieuDe.PreferredWidth + 12);
+            int width = Math.Max(260, panelBody.ClientSize.Width - 16 - left);
+            ClientSize = new Size(left + width + 16, ClientSize.Height);
+            foreach (Control c in new Control[] { txtThongTin, numThongTin })
+                c.SetBounds(left, c.Top, width, c.Height);
         }
 
         private string thongTin = "";
@@ -49,6 +66,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Records
             {
                 numThongTin.Visible = false;
                 txtThongTin.Visible = true;
+                ActiveControl = txtThongTin;
             }
         }
 
