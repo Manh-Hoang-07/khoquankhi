@@ -47,7 +47,13 @@ namespace STM_KhaiThac_AnNinh.Core
             {
                 if (bmp != null)
                 {
-                    bmp.Save(path, ImageFormat.Jpeg);
+                    // JPEG chất lượng cao nhất: ảnh này dùng để phóng to xem chi tiết, mức nén mặc định (75) làm ảnh bị vỡ khối khi zoom
+                    var jpeg = ImageCodecInfo.GetImageEncoders().First(c => c.FormatID == ImageFormat.Jpeg.Guid);
+                    using (var ep = new EncoderParameters(1))
+                    {
+                        ep.Param[0] = new EncoderParameter(System.Drawing.Imaging.Encoder.Quality, 100L);
+                        bmp.Save(path, jpeg, ep);
+                    }
 
                     //// thay vì việc lưu ảnh trực tiếp và ổ đĩa mạng
                     //// thì lưu tạm vào ổ local sau đó copy vào ổ đĩa mạng

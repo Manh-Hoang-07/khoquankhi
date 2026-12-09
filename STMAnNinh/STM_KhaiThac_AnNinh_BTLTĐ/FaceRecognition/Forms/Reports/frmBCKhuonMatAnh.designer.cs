@@ -428,7 +428,11 @@
             // 
             resources.ApplyResources(this.btnFind, "btnFind");
             this.btnFind.Name = "btnFind";
-            this.btnFind.UseVisualStyleBackColor = true;
+            this.btnFind.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(79)))), ((int)(((byte)(159)))));
+            this.btnFind.FlatAppearance.BorderSize = 0;
+            this.btnFind.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnFind.ForeColor = System.Drawing.Color.White;
+            this.btnFind.UseVisualStyleBackColor = false;
             this.btnFind.Click += new System.EventHandler(this.btnRunReport_Click);
             // 
             // panelKM

@@ -457,12 +457,14 @@
             this.btnFind.Padding = new System.Windows.Forms.Padding(0);
             this.btnFind.Margin = new System.Windows.Forms.Padding(0, 0, 8, 0);
             this.btnFind.Size = new System.Drawing.Size(140, 25);
-            this.btnFind.FlatStyle = System.Windows.Forms.FlatStyle.Standard;
             this.btnFind.Font = new System.Drawing.Font("Segoe UI", 9.5F);
             this.btnFind.Image = null;
             this.btnFind.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left;
-            this.btnFind.UseVisualStyleBackColor = true;
-            this.btnFind.ForeColor = System.Drawing.SystemColors.ControlText;
+            this.btnFind.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(79)))), ((int)(((byte)(159)))));
+            this.btnFind.FlatAppearance.BorderSize = 0;
+            this.btnFind.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnFind.ForeColor = System.Drawing.Color.White;
+            this.btnFind.UseVisualStyleBackColor = false;
             this.btnFind.Click += new System.EventHandler(this.btnFind_Click);
             // 
             // cbxCamera

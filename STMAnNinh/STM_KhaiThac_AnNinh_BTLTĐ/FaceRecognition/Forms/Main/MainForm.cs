@@ -57,6 +57,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Main
         public MainForm()
         {
             InitializeComponent();
+            InitStatisticsMenu();
 
             leftBoderBtn = new Panel();
             leftBoderBtn.Size = new Size(3, icbTrangChu.Height);
@@ -478,6 +479,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Main
                 ShowIf(icbDL_DSKhuonMatCB, emp && km);
                 ShowIf(icbDL_DSBienSoCB, emp && bs);
 
+                ApplyStatisticsPermission(user);
                 FitSubMenu(panelSubMenuBaoCao);
                 FitSubMenu(panelSubMenuHeThong);
                 FitSubMenu(panelSubMenuDuLieu);
@@ -533,6 +535,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Main
                 icbBSAnh.Enabled = false;
                 icbANSuKien.Enabled = false;
                 icbANAnh.Enabled = false;
+                icbBCThongKe.Enabled = false;
 
                 // He thong
                 icbHeThong.Enabled = false;

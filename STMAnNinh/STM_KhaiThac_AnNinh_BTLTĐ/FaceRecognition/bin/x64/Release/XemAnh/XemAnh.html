@@ -52,3 +52,23 @@
     <script src="./XemAnh/index.js.download"></script>
     <link rel="stylesheet" href="./XemAnh/github.min.css">
     <script src="./XemAnh/highlight.min.js.download"></script>
+    <script>
+      // Giữ đúng tỉ lệ ảnh: khung xem co về tỉ lệ ảnh gốc, vừa trong cửa sổ (không kéo giãn ảnh theo khung).
+      (function () {
+        var host = document.querySelector('[mag-thumb="drag"]');
+        var probe = new Image();
+        function fit() {
+          if (!probe.naturalWidth) return;
+          var W = window.innerWidth, H = window.innerHeight;   // khung xem phủ kín cửa sổ
+          var s = Math.min(W / probe.naturalWidth, H / probe.naturalHeight);
+          var w = Math.floor(probe.naturalWidth * s), h = Math.floor(probe.naturalHeight * s);
+          host.style.width = w + 'px';
+          host.style.height = h + 'px';
+          host.style.left = Math.floor((W - w) / 2) + 'px';
+          host.style.top = Math.floor((H - h) / 2) + 'px';
+        }
+        probe.onload = fit;
+        probe.src = './XemAnh.jpg?t=' + Date.now();
+        window.addEventListener('resize', fit);
+      })();
+    </script>

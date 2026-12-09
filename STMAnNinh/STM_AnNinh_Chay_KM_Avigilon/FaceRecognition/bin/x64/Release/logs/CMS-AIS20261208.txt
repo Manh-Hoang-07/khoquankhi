@@ -5334,3 +5334,76 @@ Parameter name: startIndex
    --- End of inner exception stack trace ---
    at System.ServiceProcess.ServiceController.Start(String[] args)
    at STM_AnNinh.Core.Configuration.<>c__DisplayClass222_0.<StartServiceAsyn>b__0() in D:\BienBac\Sources\kho_qk\STMAnNinh\STM_AnNinh_Chay_KM_Avigilon\FaceRecognition\Core\Configuration\Configuration.ElasticSearch.cs:line 76
+2026-12-08 17:38:46.004 +07:00 [ERR] Error while start service [elasticsearch-service-x64]System.InvalidOperationException: Cannot start service elasticsearch-service-x64 on computer '.'. ---> System.ComponentModel.Win32Exception: The service cannot be started, either because it is disabled or because it has no enabled devices associated with it
+   --- End of inner exception stack trace ---
+   at System.ServiceProcess.ServiceController.Start(String[] args)
+   at STM_AnNinh.Core.Configuration.<>c__DisplayClass222_0.<StartServiceAsyn>b__0() in D:\BienBac\Sources\kho_qk\STMAnNinh\STM_AnNinh_Chay_KM_Avigilon\FaceRecognition\Core\Configuration\Configuration.ElasticSearch.cs:line 76
+2026-12-08 17:39:15.957 +07:00 [ERR] Error while start service [elasticsearch-service-x64]System.InvalidOperationException: Cannot start service elasticsearch-service-x64 on computer '.'. ---> System.ComponentModel.Win32Exception: The service cannot be started, either because it is disabled or because it has no enabled devices associated with it
+   --- End of inner exception stack trace ---
+   at System.ServiceProcess.ServiceController.Start(String[] args)
+   at STM_AnNinh.Core.Configuration.<>c__DisplayClass222_0.<StartServiceAsyn>b__0() in D:\BienBac\Sources\kho_qk\STMAnNinh\STM_AnNinh_Chay_KM_Avigilon\FaceRecognition\Core\Configuration\Configuration.ElasticSearch.cs:line 76
+2026-12-08 17:39:46.085 +07:00 [ERR] Error while start service [elasticsearch-service-x64]System.InvalidOperationException: Cannot start service elasticsearch-service-x64 on computer '.'. ---> System.ComponentModel.Win32Exception: The service cannot be started, either because it is disabled or because it has no enabled devices associated with it
+   --- End of inner exception stack trace ---
+   at System.ServiceProcess.ServiceController.Start(String[] args)
+   at STM_AnNinh.Core.Configuration.<>c__DisplayClass222_0.<StartServiceAsyn>b__0() in D:\BienBac\Sources\kho_qk\STMAnNinh\STM_AnNinh_Chay_KM_Avigilon\FaceRecognition\Core\Configuration\Configuration.ElasticSearch.cs:line 76
+2026-12-08 17:40:16.028 +07:00 [ERR] Error while start service [elasticsearch-service-x64]System.InvalidOperationException: Cannot start service elasticsearch-service-x64 on computer '.'. ---> System.ComponentModel.Win32Exception: The service cannot be started, either because it is disabled or because it has no enabled devices associated with it
+   --- End of inner exception stack trace ---
+   at System.ServiceProcess.ServiceController.Start(String[] args)
+   at STM_AnNinh.Core.Configuration.<>c__DisplayClass222_0.<StartServiceAsyn>b__0() in D:\BienBac\Sources\kho_qk\STMAnNinh\STM_AnNinh_Chay_KM_Avigilon\FaceRecognition\Core\Configuration\Configuration.ElasticSearch.cs:line 76
+2026-12-08 17:40:45.965 +07:00 [ERR] Error while start service [elasticsearch-service-x64]System.InvalidOperationException: Cannot start service elasticsearch-service-x64 on computer '.'. ---> System.ComponentModel.Win32Exception: The service cannot be started, either because it is disabled or because it has no enabled devices associated with it
+   --- End of inner exception stack trace ---
+   at System.ServiceProcess.ServiceController.Start(String[] args)
+   at STM_AnNinh.Core.Configuration.<>c__DisplayClass222_0.<StartServiceAsyn>b__0() in D:\BienBac\Sources\kho_qk\STMAnNinh\STM_AnNinh_Chay_KM_Avigilon\FaceRecognition\Core\Configuration\Configuration.ElasticSearch.cs:line 76
+2026-12-08 17:41:16.007 +07:00 [ERR] Error while start service [elasticsearch-service-x64]System.InvalidOperationException: Cannot start service elasticsearch-service-x64 on computer '.'. ---> System.ComponentModel.Win32Exception: The service cannot be started, either because it is disabled or because it has no enabled devices associated with it
+   --- End of inner exception stack trace ---
+   at System.ServiceProcess.ServiceController.Start(String[] args)
+   at STM_AnNinh.Core.Configuration.<>c__DisplayClass222_0.<StartServiceAsyn>b__0() in D:\BienBac\Sources\kho_qk\STMAnNinh\STM_AnNinh_Chay_KM_Avigilon\FaceRecognition\Core\Configuration\Configuration.ElasticSearch.cs:line 76
+2026-12-08 17:41:45.992 +07:00 [ERR] Error while start service [elasticsearch-service-x64]System.InvalidOperationException: Cannot start service elasticsearch-service-x64 on computer '.'. ---> System.ComponentModel.Win32Exception: The service cannot be started, either because it is disabled or because it has no enabled devices associated with it
+   --- End of inner exception stack trace ---
+   at System.ServiceProcess.ServiceController.Start(String[] args)
+   at STM_AnNinh.Core.Configuration.<>c__DisplayClass222_0.<StartServiceAsyn>b__0() in D:\BienBac\Sources\kho_qk\STMAnNinh\STM_AnNinh_Chay_KM_Avigilon\FaceRecognition\Core\Configuration\Configuration.ElasticSearch.cs:line 76
+2026-12-08 17:42:15.966 +07:00 [ERR] Error while start service [elasticsearch-service-x64]System.InvalidOperationException: Cannot start service elasticsearch-service-x64 on computer '.'. ---> System.ComponentModel.Win32Exception: The service cannot be started, either because it is disabled or because it has no enabled devices associated with it
+   --- End of inner exception stack trace ---
+   at System.ServiceProcess.ServiceController.Start(String[] args)
+   at STM_AnNinh.Core.Configuration.<>c__DisplayClass222_0.<StartServiceAsyn>b__0() in D:\BienBac\Sources\kho_qk\STMAnNinh\STM_AnNinh_Chay_KM_Avigilon\FaceRecognition\Core\Configuration\Configuration.ElasticSearch.cs:line 76
+2026-12-08 17:42:46.054 +07:00 [ERR] Error while start service [elasticsearch-service-x64]System.InvalidOperationException: Cannot start service elasticsearch-service-x64 on computer '.'. ---> System.ComponentModel.Win32Exception: The service cannot be started, either because it is disabled or because it has no enabled devices associated with it
+   --- End of inner exception stack trace ---
+   at System.ServiceProcess.ServiceController.Start(String[] args)
+   at STM_AnNinh.Core.Configuration.<>c__DisplayClass222_0.<StartServiceAsyn>b__0() in D:\BienBac\Sources\kho_qk\STMAnNinh\STM_AnNinh_Chay_KM_Avigilon\FaceRecognition\Core\Configuration\Configuration.ElasticSearch.cs:line 76
+2026-12-08 17:43:15.977 +07:00 [ERR] Error while start service [elasticsearch-service-x64]System.InvalidOperationException: Cannot start service elasticsearch-service-x64 on computer '.'. ---> System.ComponentModel.Win32Exception: The service cannot be started, either because it is disabled or because it has no enabled devices associated with it
+   --- End of inner exception stack trace ---
+   at System.ServiceProcess.ServiceController.Start(String[] args)
+   at STM_AnNinh.Core.Configuration.<>c__DisplayClass222_0.<StartServiceAsyn>b__0() in D:\BienBac\Sources\kho_qk\STMAnNinh\STM_AnNinh_Chay_KM_Avigilon\FaceRecognition\Core\Configuration\Configuration.ElasticSearch.cs:line 76
+2026-12-08 17:43:46.005 +07:00 [ERR] Error while start service [elasticsearch-service-x64]System.InvalidOperationException: Cannot start service elasticsearch-service-x64 on computer '.'. ---> System.ComponentModel.Win32Exception: The service cannot be started, either because it is disabled or because it has no enabled devices associated with it
+   --- End of inner exception stack trace ---
+   at System.ServiceProcess.ServiceController.Start(String[] args)
+   at STM_AnNinh.Core.Configuration.<>c__DisplayClass222_0.<StartServiceAsyn>b__0() in D:\BienBac\Sources\kho_qk\STMAnNinh\STM_AnNinh_Chay_KM_Avigilon\FaceRecognition\Core\Configuration\Configuration.ElasticSearch.cs:line 76
+2026-12-08 17:44:20.583 +07:00 [ERR] SQL lỗi: Exception while reading from stream | select sender_machine from tbl_notify_settings where id = 0
+2026-12-08 17:44:20.583 +07:00 [ERR] NotifyService: Exception while reading from stream
+2026-12-08 17:44:21.470 +07:00 [INF] reconnect to main database
+2026-12-08 17:44:21.519 +07:00 [ERR] Error while start service [elasticsearch-service-x64]System.InvalidOperationException: Cannot start service elasticsearch-service-x64 on computer '.'. ---> System.ComponentModel.Win32Exception: The service cannot be started, either because it is disabled or because it has no enabled devices associated with it
+   --- End of inner exception stack trace ---
+   at System.ServiceProcess.ServiceController.Start(String[] args)
+   at STM_AnNinh.Core.Configuration.<>c__DisplayClass222_0.<StartServiceAsyn>b__0() in D:\BienBac\Sources\kho_qk\STMAnNinh\STM_AnNinh_Chay_KM_Avigilon\FaceRecognition\Core\Configuration\Configuration.ElasticSearch.cs:line 76
+2026-12-08 17:44:24.753 +07:00 [WRN] Heartbeat máy xử lý lỗi: The connection was previously broken because of the following exception
+2026-12-08 17:44:45.957 +07:00 [ERR] Error while start service [elasticsearch-service-x64]System.InvalidOperationException: Cannot start service elasticsearch-service-x64 on computer '.'. ---> System.ComponentModel.Win32Exception: The service cannot be started, either because it is disabled or because it has no enabled devices associated with it
+   --- End of inner exception stack trace ---
+   at System.ServiceProcess.ServiceController.Start(String[] args)
+   at STM_AnNinh.Core.Configuration.<>c__DisplayClass222_0.<StartServiceAsyn>b__0() in D:\BienBac\Sources\kho_qk\STMAnNinh\STM_AnNinh_Chay_KM_Avigilon\FaceRecognition\Core\Configuration\Configuration.ElasticSearch.cs:line 76
+2026-12-08 17:45:15.989 +07:00 [ERR] Error while start service [elasticsearch-service-x64]System.InvalidOperationException: Cannot start service elasticsearch-service-x64 on computer '.'. ---> System.ComponentModel.Win32Exception: The service cannot be started, either because it is disabled or because it has no enabled devices associated with it
+   --- End of inner exception stack trace ---
+   at System.ServiceProcess.ServiceController.Start(String[] args)
+   at STM_AnNinh.Core.Configuration.<>c__DisplayClass222_0.<StartServiceAsyn>b__0() in D:\BienBac\Sources\kho_qk\STMAnNinh\STM_AnNinh_Chay_KM_Avigilon\FaceRecognition\Core\Configuration\Configuration.ElasticSearch.cs:line 76
+2026-12-08 17:45:41.860 +07:00 [WRN] Giao diện bị đứng 150 ms; tác vụ hiển thị gần nhất: ; hàng đợi: 0; GC0/1/2: 1355/515/475; RAM quản lý: 11 MB
+2026-12-08 17:45:45.998 +07:00 [ERR] Error while start service [elasticsearch-service-x64]System.InvalidOperationException: Cannot start service elasticsearch-service-x64 on computer '.'. ---> System.ComponentModel.Win32Exception: The service cannot be started, either because it is disabled or because it has no enabled devices associated with it
+   --- End of inner exception stack trace ---
+   at System.ServiceProcess.ServiceController.Start(String[] args)
+   at STM_AnNinh.Core.Configuration.<>c__DisplayClass222_0.<StartServiceAsyn>b__0() in D:\BienBac\Sources\kho_qk\STMAnNinh\STM_AnNinh_Chay_KM_Avigilon\FaceRecognition\Core\Configuration\Configuration.ElasticSearch.cs:line 76
+2026-12-08 17:46:16.080 +07:00 [ERR] Error while start service [elasticsearch-service-x64]System.InvalidOperationException: Cannot start service elasticsearch-service-x64 on computer '.'. ---> System.ComponentModel.Win32Exception: The service cannot be started, either because it is disabled or because it has no enabled devices associated with it
+   --- End of inner exception stack trace ---
+   at System.ServiceProcess.ServiceController.Start(String[] args)
+   at STM_AnNinh.Core.Configuration.<>c__DisplayClass222_0.<StartServiceAsyn>b__0() in D:\BienBac\Sources\kho_qk\STMAnNinh\STM_AnNinh_Chay_KM_Avigilon\FaceRecognition\Core\Configuration\Configuration.ElasticSearch.cs:line 76
+2026-12-08 17:46:46.048 +07:00 [ERR] Error while start service [elasticsearch-service-x64]System.InvalidOperationException: Cannot start service elasticsearch-service-x64 on computer '.'. ---> System.ComponentModel.Win32Exception: The service cannot be started, either because it is disabled or because it has no enabled devices associated with it
+   --- End of inner exception stack trace ---
+   at System.ServiceProcess.ServiceController.Start(String[] args)
+   at STM_AnNinh.Core.Configuration.<>c__DisplayClass222_0.<StartServiceAsyn>b__0() in D:\BienBac\Sources\kho_qk\STMAnNinh\STM_AnNinh_Chay_KM_Avigilon\FaceRecognition\Core\Configuration\Configuration.ElasticSearch.cs:line 76

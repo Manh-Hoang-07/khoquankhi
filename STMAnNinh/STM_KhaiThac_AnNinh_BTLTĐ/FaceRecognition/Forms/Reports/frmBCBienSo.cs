@@ -1163,6 +1163,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports
             {
 
                 panelXemAnh.Visible = false;
+                btnBatZoom.Text = T("Phóng to", "Zoom");
 
                 string bienso = dataGridView.CurrentRow.Cells["PlateNumberColumn"].Value.ToString();
                 string fileAnhBienSoTimKiem = dataGridView.CurrentRow.Cells["PathImageToanCanhVeHinhColum"].Value.ToString();
@@ -2019,10 +2020,20 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports
 
         private void btnBatZoom_Click(object sender, EventArgs e)
         {
+            if (panelXemAnh.Visible) // bấm lần nữa: tắt zoom
+            {
+                panelXemAnh.Visible = false;
+                btnBatZoom.Text = T("Phóng to", "Zoom");
+                return;
+            }
             if (picAnh.Image != null)
             {
+                btnBatZoom.Text = T("Tắt zoom", "Close zoom");
+                btnBatZoom.BringToFront();   // panel xem ảnh phủ lên nút nên đưa nút lên trên để còn bấm tắt được
+                // ảnh có thể tải nền nên lưu ảnh HIỆN TẠI ngay lúc bấm Zoom; ?t= để trình duyệt không dùng ảnh cũ trong cache
+                AppState.configs.SaveImage((Bitmap)picAnh.Image, Application.StartupPath + "/XemAnh/XemAnh.jpg");
                 panelXemAnh.Visible = true;
-                chromiumWebBrowser1.LoadUrl("file:///" + Application.StartupPath + "/XemAnh/XemAnh.html");
+                chromiumWebBrowser1.LoadUrl("file:///" + Application.StartupPath + "/XemAnh/XemAnh.html?t=" + DateTime.Now.Ticks);
             }
         }
 

@@ -172,6 +172,15 @@
     <Reference Include="EPPlus, Version=5.8.2.0, Culture=neutral, PublicKeyToken=ea159fdaa78159a1, processorArchitecture=MSIL">
       <HintPath>..\packages\EPPlus.5.8.2\lib\net45\EPPlus.dll</HintPath>
     </Reference>
+    <Reference Include="MigraDoc.DocumentObjectModel-gdi, Version=1.50.5147.0, Culture=neutral, PublicKeyToken=f94615aa0424f9eb, processorArchitecture=MSIL">
+      <HintPath>..\packages\PDFsharp-MigraDoc-gdi.1.50.5147\lib\net20\MigraDoc.DocumentObjectModel-gdi.dll</HintPath>
+    </Reference>
+    <Reference Include="MigraDoc.Rendering-gdi, Version=1.50.5147.0, Culture=neutral, PublicKeyToken=f94615aa0424f9eb, processorArchitecture=MSIL">
+      <HintPath>..\packages\PDFsharp-MigraDoc-gdi.1.50.5147\lib\net20\MigraDoc.Rendering-gdi.dll</HintPath>
+    </Reference>
+    <Reference Include="PdfSharp-gdi, Version=1.50.5147.0, Culture=neutral, PublicKeyToken=f94615aa0424f9eb, processorArchitecture=MSIL">
+      <HintPath>..\packages\PDFsharp-MigraDoc-gdi.1.50.5147\lib\net20\PdfSharp-gdi.dll</HintPath>
+    </Reference>
     <Reference Include="FontAwesome.Sharp, Version=6.3.0.0, Culture=neutral, PublicKeyToken=d16d1e4e568ec10f, processorArchitecture=MSIL">
       <HintPath>..\packages\FontAwesome.Sharp.6.3.0\lib\net48\FontAwesome.Sharp.dll</HintPath>
     </Reference>
@@ -509,6 +518,23 @@
       <DependentUpon>frmRoleManagement.cs</DependentUpon>
     </Compile>
     <Compile Include="Core\Reports\ReportPeriod.cs" />
+    <Compile Include="Core\Reports\ReportSource.cs" />
+    <Compile Include="Core\Reports\ReportImages.cs" />
+    <Compile Include="Core\Reports\StatisticsBuilder.cs" />
+    <Compile Include="Core\Reports\Export\ReportTable.cs" />
+    <Compile Include="Core\Reports\Export\ReportExport.cs" />
+    <Compile Include="Core\Reports\Export\ExcelExporter.cs" />
+    <Compile Include="Core\Reports\Export\PdfExporter.cs" />
+    <Compile Include="Controls\Reports\ReportUi.cs" />
+    <Compile Include="Controls\Reports\StatisticsChart.cs" />
+    <Compile Include="Data\Repository\StatisticsRepository.cs" />
+    <Compile Include="Data\Repository\PlateReportRepository.cs" />
+    <Compile Include="Forms\Reports\StatisticsReportForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\Reports\StatisticsReportForm.Designer.cs">
+      <DependentUpon>StatisticsReportForm.cs</DependentUpon>
+    </Compile>
     <Compile Include="Controls\Reports\ReportPager.cs">
       <SubType>UserControl</SubType>
     </Compile>
@@ -915,6 +941,7 @@
     <Compile Include="Forms\Main\frmQuestion.Designer.cs">
       <DependentUpon>frmQuestion.cs</DependentUpon>
     </Compile>
+    <Compile Include="Forms\Main\MainForm.Statistics.cs" />
     <Compile Include="Forms\Main\MainForm.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -1213,6 +1240,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Forms\Reports\frmBCKhuonMatAnh.resx">
       <DependentUpon>frmBCKhuonMatAnh.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\Reports\StatisticsReportForm.resx">
+      <DependentUpon>StatisticsReportForm.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Forms\Reports\frmBCKhuonMat.resx">
       <DependentUpon>frmBCKhuonMat.cs</DependentUpon>
