@@ -17,6 +17,7 @@ using OfficeOpenXml;
 using Serilog.Core;
 using System.Diagnostics;
 using STM_KhaiThac_AnNinh.Core;
+using STM_KhaiThac_AnNinh.Core.Reports;
 using STM_KhaiThac_AnNinh.Data.Repository;
 using STM_KhaiThac_AnNinh.Forms.Records;
 using STM_KhaiThac_AnNinh.Forms.Main;
@@ -32,7 +33,26 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports
         public frmBCKhuonMat()
         {
             InitializeComponent();
+            Lang.Apply(this);
+            ApplyLanguage();
             PermissionGuard.ApplyTo(this);   // ẩn nút xuất dữ liệu / xem video nếu không có quyền
+        }
+
+        /// <summary>Chữ tiếng Anh cho các mục đã đổi chữ trong Designer (bản tiếng Việt nằm trong Designer).</summary>
+        void ApplyLanguage()
+        {
+            if (!ReportText.En) return;
+            Text = "Face event report";
+            btnXuatExcell.Text = "Export Excel";
+            btnHienChonTracking.Text = "Select tracking";
+            lblTieuDe.Text = "Event image";
+            lblDetectedFace.Text = "Detected";
+            lblRegisteredFace.Text = "Registered";
+            lblThongTinDoiTuong.Text = "Subject information";
+            label10.Text = "Card ID"; label12.Text = "Email"; label1.Text = "Phone number";
+            btnLui.Text = "‹ Back"; btnTien.Text = "Next ›"; btnBatZoom.Text = "Zoom"; btnVideo.Text = "View video";
+            btnCopyAnh.Text = cmiCopyAnh.Text = "Save image"; btnCopyAnhGoc.Text = "Save original";
+            lblTotal.Text = "Total: 0 records";
         }
 
         private void frmBaoCaoKM_Load(object sender, EventArgs e)
@@ -49,20 +69,10 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports
                     cboNhom.Items.Insert(0, StaticPool.language != "en-US" ? "---Tất cả---" : "All");
                 }
 
-                lblTieuDe.BackColor =
-                lblDieuKienTimKiem.BackColor =
-                btnCopyAnhGoc.BackColor =
-                btnCopyAnh.BackColor =
-                lblThongTinDoiTuong.BackColor =
-                StaticPool.SilverSeaColors.Color_PanelTop;
-
                 pageRows = AppState.configs.soBanGhiPhanTrang;
 
                 if (AppState.configs.soBanGhiPhanTrang >= 10000000)
-                {
-                    toolStripPaging.Visible = false;
-                    dataGridView.Height += 31;
-                }
+                    pager.Visible = false;
 
                 foreach (CameraItem cam in AppState.configs.LoadCameraItems())
                     cbxCamera.Items.Add(cam);
@@ -110,6 +120,16 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports
         int chonKinh = 0;//0-tat ca, 1-kinh trang,2-kinh ram,3-trang+ram, 4-Khong kinh
         private void btnFind_Click(object sender, EventArgs e)
         {
+            // khoảng thời gian lấy từ bộ chọn thời gian; phần tìm kiếm bên dưới vẫn đọc các ô ngày/giờ cũ (đang ẩn)
+            if (!time.IsValid)
+            {
+                MessageBox.Show(ReportText.T("Thời gian bắt đầu phải trước thời gian kết thúc.", "Start time must be before end time."), StaticPool.Information, MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+            dtpDateFrom.Value = time.From.Date;
+            dtpTimeFrom.Value = time.From;
+            dtpDateTo.Value = time.To.Date;
+            dtpTimeTo.Value = time.To;
             try
             {
                 phienTimKiem++;   // trang đang tải dở của lần tìm trước (nếu có) sẽ bị bỏ
@@ -341,18 +361,16 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports
             picLoading.Visible = false;
             tongsoBanGhi = (int)Math.Min(tongSoTimThay, int.MaxValue);
             if (tongsoBanGhi > 0)
-            {
-                toolStripPaging.Enabled = true;
                 pagesCount = Convert.ToInt32(Math.Ceiling(tongsoBanGhi * 1.0 / pageRows));
-            }
 
             if (dataGridView.RowCount == 0)
             {
                 currentPage = 1;
-                refreshPagination();
                 rebindGridForPageChange();
             }
-            lblTotal.Text = (StaticPool.language != "en-US" ? "Tổng số : " : "Total: ") + tongsoBanGhi.ToString("n0") + (StaticPool.language != "en-US" ? " bản ghi" : " events");
+            refreshPagination();
+            pager.NavigationEnabled = tongsoBanGhi > 0;
+            lblTotal.Text = (StaticPool.language != "en-US" ? "Tổng số: " : "Total: ") + tongsoBanGhi.ToString("n0") + (StaticPool.language != "en-US" ? " bản ghi" : " records");
             if (tongsoBanGhi > 0)
                 btnHienChonTracking.Enabled = true;
             dataGridView_CellClick(null, null);
@@ -361,51 +379,8 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports
 
         private void refreshPagination()
         {
-            ToolStripButton[] items = new ToolStripButton[] { toolStripButton1, toolStripButton2, toolStripButton3, toolStripButton4, toolStripButton5 };
-
-            //pageStartIndex contains the first button number of pagination.
-            int pageStartIndex = 1;
-
-            if (pagesCount > 5 && currentPage > 2)
-                pageStartIndex = currentPage - 2;
-
-            if (pagesCount > 5 && currentPage > pagesCount - 2)
-                pageStartIndex = pagesCount - 4;
-
-            for (int i = pageStartIndex; i < pageStartIndex + 5; i++)
-            {
-                if (i > pagesCount)
-                {
-                    items[i - pageStartIndex].Visible = false;
-                }
-                else
-                {
-                    items[i - pageStartIndex].Visible = true;
-
-                    //Changing the page numbers
-                    items[i - pageStartIndex].Text = i.ToString(CultureInfo.InvariantCulture);
-                }
-            }
-
-            //Enabling or Disalbing pagination first, last, previous , next buttons
-            if (currentPage == 1)
-                btnBackward.Enabled = btnFirst.Enabled = false;
-            else
-                btnBackward.Enabled = btnFirst.Enabled = true;
-
-            if (currentPage == pagesCount)
-                btnForward.Enabled = btnLast.Enabled = false;
-            else
-                btnForward.Enabled = btnLast.Enabled = true;
-
-            for (int i = 0; i < toolStripPaging.Items.Count; i++)
-            {
-                if (toolStripPaging.Items[i].Text == currentPage.ToString())
-                    toolStripPaging.Items[i].BackColor = Color.Green;
-                else
-                    toolStripPaging.Items[i].BackColor = Color.White;
-
-            }
+            pager.PageSize = pageRows;
+            pager.Set(tongsoBanGhi, currentPage);
         }
 
         private void rebindGridForPageChange()
@@ -456,33 +431,14 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports
             }
         }
 
-        private async void toolStripButton_Click(object sender, EventArgs e)
+        /// <summary>Người dùng chọn trang trên thanh phân trang: tải đúng trang đó rồi vẽ lại lưới.</summary>
+        private async void pager_PageRequested(object sender, int page)
         {
             try
             {
                 picLoading.Visible = true;
-                toolStripPaging.Enabled = false;   // chặn bấm tiếp trong lúc đang tải trang
-
-                ToolStripButton ToolStripButton = ((ToolStripButton)sender);
-
-                //Determining the current page
-                if (ToolStripButton == btnBackward)
-                    currentPage--;
-                else if (ToolStripButton == btnForward)
-                    currentPage++;
-                else if (ToolStripButton == btnLast)
-                    currentPage = pagesCount;
-                else if (ToolStripButton == btnFirst)
-                    currentPage = 1;
-                else
-                    currentPage = Convert.ToInt32(ToolStripButton.Text, CultureInfo.InvariantCulture);
-
-                if (currentPage < 1)
-                    currentPage = 1;
-                else if (currentPage > pagesCount)
-                    currentPage = pagesCount;
-
-                //Change the pagiantions buttons according to page number
+                pager.NavigationEnabled = false;   // chặn bấm tiếp trong lúc đang tải trang
+                currentPage = Math.Max(1, Math.Min(page, pagesCount));
                 refreshPagination();
 
                 // tải đúng trang này từ CSDL (luồng nền) rồi hiển thị
@@ -495,7 +451,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports
             finally
             {
                 picLoading.Visible = false;
-                toolStripPaging.Enabled = tongsoBanGhi > 0;
+                pager.NavigationEnabled = tongsoBanGhi > 0;
             }
         }
 
@@ -548,10 +504,11 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports
                 dateTo = DateTime.Now;
                 commandDK = new List<EventCond>();
 
-                lblTotal.Text = StaticPool.language != "en-US" ? "Số bản ghi: 0" : "Total: ";
+                lblTotal.Text = ReportText.T("Tổng số: 0 bản ghi", "Total: 0 records");
                 dataGridView.Rows.Clear();
                 picLoading.Visible = false;
-                toolStripPaging.Enabled = false;
+                pager.Set(0, 1);
+                pager.NavigationEnabled = false;
                 pagesCount = 1;
 
                 AppState.configs.SetControlPropertyValue(txtTenNhanVien, "Text", "");
@@ -650,13 +607,14 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports
                     string maKhongMoCua = dtr["MaKhongMoCua"].ToString();
                     if (maKhongMoCua.Contains("999"))
                     {
-                        lblTieuDe.Text = StaticPool.language != "en-US" ? "KHUÔN MẶT PHÁT HIỆN - NGHI NGỜ GIẢ MẠO" : "FACE - SPOOFING";
-                        lblTieuDe.BackColor = Color.FromArgb(255, 128, 0);
+                        // nghi ngờ giả mạo: tiêu đề màu cam để dễ nhận ra
+                        lblTieuDe.Text = ReportText.T("Hình ảnh sự kiện - nghi ngờ giả mạo", "Event image - spoofing suspected");
+                        lblTieuDe.ForeColor = Color.FromArgb(230, 110, 0);
                     }
                     else
                     {
-                        lblTieuDe.Text = StaticPool.language != "en-US" ? "KHUÔN MẶT PHÁT HIỆN" : "FACE";
-                        lblTieuDe.BackColor = Color.FromArgb(2, 68, 141);
+                        lblTieuDe.Text = ReportText.T("Hình ảnh sự kiện", "Event image");
+                        lblTieuDe.ForeColor = Color.FromArgb(0, 79, 159);
                     }
 
                     if (picAnh.Image != null)
@@ -862,7 +820,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports
                         {
                             Int64 idFaceEvent = Convert.ToInt64(row.Cells["IDEventColumn"].Value.ToString());
                             string bangEvent = row.Cells["BangEventColumn"].Value.ToString();
-                            if (frm.LyDo == (StaticPool.language != "en-US" ? "Bỏ qua" : "Ignored"))
+                            if (frm.LyDo == Lang.T("Bỏ qua"))
                             {
                                 var sets = new Dictionary<string, object> { { "TrangThaiKiemDuyet", 2 }, { "NguoiKiemDuyet", AppState.configs.currentUser.Name } };
                                 if (AppState.configs.Try(() => AppState.configs.Repo.Reports.UpdateEvent(bangEvent, idFaceEvent, sets)))

@@ -93,7 +93,7 @@ namespace STM_KhaiThac_AnNinh.Core
         #region Nhan vien
         public void LoadNhanviens()
         {
-            nhanViens.Clear();
+            var loaded = new NhanVienCollection();   // tải vào danh sách mới, xong mới thay: giao diện đang duyệt danh sách cũ không bị lỗi
             try
             {
                 DataTable dt = Repo.Employees.GetAllTable();
@@ -175,11 +175,12 @@ namespace STM_KhaiThac_AnNinh.Core
                         nhanVien.Description = dtr["description"].ToString();
 
 
-                        nhanViens.Add(nhanVien);                  
+                        loaded.Add(nhanVien);                  
                     }
 
                     dt.Dispose();
                 }
+                nhanViens = loaded;
             }
             catch (Exception ex)
             {
@@ -258,7 +259,7 @@ namespace STM_KhaiThac_AnNinh.Core
                 }
                 else
                 {
-                    MessageBox.Show("có lỗi kết nối service AI");
+                    MessageBox.Show(Lang.T("có lỗi kết nối service AI"));
                     return false;
                 }
             }
@@ -299,7 +300,7 @@ namespace STM_KhaiThac_AnNinh.Core
                 }
                 else
                 {
-                    MessageBox.Show("có lỗi kết nối service AI");
+                    MessageBox.Show(Lang.T("có lỗi kết nối service AI"));
                     return false;
                 }
             }
@@ -338,7 +339,7 @@ namespace STM_KhaiThac_AnNinh.Core
                 }
                 else
                 {
-                    MessageBox.Show("có lỗi kết nối service AI");
+                    MessageBox.Show(Lang.T("có lỗi kết nối service AI"));
                     return false;
                 }
             }
@@ -474,7 +475,7 @@ namespace STM_KhaiThac_AnNinh.Core
         {
             try
             {
-                diemGSs.Clear();
+                var loaded = new DiemGSCollection();   // tải vào danh sách mới, xong mới thay: giao diện đang duyệt danh sách cũ không bị lỗi
                 DataTable table = Repo.Points.GetAllTable();
                 if (table != null)
                 {
@@ -522,15 +523,17 @@ namespace STM_KhaiThac_AnNinh.Core
                                 diemGiamSat.ThuMucLuuAnh =  dtr["image_folder"].ToString();
                                 diemGiamSat.TrangThaiSuDung = Convert.ToInt32(dtr["status"].ToString());
 
-                                diemGSs.Add(diemGiamSat);
+                                loaded.Add(diemGiamSat);
                             }
                         }
                         catch (Exception ex)
                         {
-                            MessageBox.Show("Lỗi truy cập CSDL/LoadDiemGiamSats(): " + ex.Message);
-                            logger.Error(ex.ToString());
+                            // không MessageBox: hàm này chạy cả ở luồng nền (tải lại cấu hình); lỗi thì giữ danh sách cũ
+                            logger.Error("Lỗi truy cập CSDL/LoadDiemGiamSats(): " + ex);
+                            return;
                         }
                     }
+                    diemGSs = loaded;
                 }
 
             }
@@ -673,7 +676,7 @@ namespace STM_KhaiThac_AnNinh.Core
 
         public void LoadLichMoCuas()
         {
-            lichMoCuas.Clear();
+            var loaded = new LichMoCuaCollection();   // tải vào danh sách mới, xong mới thay: giao diện đang duyệt danh sách cũ không bị lỗi
 
             try
             {
@@ -740,7 +743,7 @@ namespace STM_KhaiThac_AnNinh.Core
                         }
                         #endregion
 
-                        lichMoCuas.Add(lichMoCua);
+                        loaded.Add(lichMoCua);
 
                         if (lichMoCua.IsActive)
                         {
@@ -793,6 +796,7 @@ namespace STM_KhaiThac_AnNinh.Core
 
                     dt.Dispose();
                 }
+                lichMoCuas = loaded;
             }
             catch (Exception ex)
             {
@@ -880,7 +884,7 @@ namespace STM_KhaiThac_AnNinh.Core
                         }
                         catch (Exception ex)
                         {
-                            MessageBox.Show("Lỗi truy cập CSDL/LoadVehicle(): " + ex.Message);
+                            MessageBox.Show(Lang.T("Lỗi truy cập CSDL/LoadVehicle(): ") + ex.Message);
                             logger.Error(ex.ToString());
                         }
                     }

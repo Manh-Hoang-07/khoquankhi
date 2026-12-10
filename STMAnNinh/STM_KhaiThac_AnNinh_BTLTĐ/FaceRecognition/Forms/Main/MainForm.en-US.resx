@@ -117,18 +117,6 @@
   <resheader name="writer">
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
-  <data name="lblUserName.Text" xml:space="preserve">
-    <value>Not Logged In</value>
-  </data>
-  <data name="icbDangNhap.Text" xml:space="preserve">
-    <value>   SIGN IN</value>
-  </data>
-  <data name="icbDangXuat.Text" xml:space="preserve">
-    <value>   LOG OUT</value>
-  </data>
-  <data name="icbThoat.Text" xml:space="preserve">
-    <value> EXIT</value>
-  </data>
   <data name="icbTG_GioiThieu.Text" xml:space="preserve">
     <value>   About</value>
   </data>
@@ -165,9 +153,6 @@
   </data>
   <data name="icbHT_TuyChon.Text" xml:space="preserve">
     <value>   Option</value>
-  </data>
-  <data name="icbHT_DoiMatKhau.Text" xml:space="preserve">
-    <value>   Change Password</value>
   </data>
   <data name="icbHT_QuantriNguoiDung.Text" xml:space="preserve">
     <value>   Users</value>

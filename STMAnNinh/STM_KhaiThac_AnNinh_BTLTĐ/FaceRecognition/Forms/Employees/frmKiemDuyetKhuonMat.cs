@@ -14,6 +14,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Employees
         public frmKiemDuyetKhuonMat()
         {
             InitializeComponent();
+            Lang.Apply(this);
         }
 
         private int kiemDuyetKM = 0;

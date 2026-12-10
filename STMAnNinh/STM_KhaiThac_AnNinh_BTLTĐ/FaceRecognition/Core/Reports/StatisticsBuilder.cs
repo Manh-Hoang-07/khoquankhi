@@ -58,7 +58,7 @@ namespace STM_KhaiThac_AnNinh.Core.Reports
 
             if (mode == StatisticsMode.ByPeriod && ReportPeriod.Buckets(grouping, f.From, f.To).Count > MaxBuckets)
                 throw new InvalidOperationException(string.Format(ReportText.T(
-                    "Khoảng thời gian quá dài để gom theo {0} (hơn {1:#,##0} dòng). Hãy chọn mức gom lớn hơn.",
+                    Lang.T("Khoảng thời gian quá dài để gom theo {0} (hơn {1:#,##0} dòng). Hãy chọn mức gom lớn hơn."),
                     "The time range is too long to group by {0} (more than {1:#,##0} rows). Choose a larger grouping."),
                     ReportPeriod.KindName(grouping).ToLowerInvariant(), MaxBuckets));
 

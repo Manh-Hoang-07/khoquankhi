@@ -74,6 +74,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports
         public frmBCBienSo()
         {
             InitializeComponent();
+            Lang.Apply(this);
             ApplyLanguage();
             FillFilterLists();
             PermissionGuard.ApplyTo(this);   // ẩn nút xuất dữ liệu / xem video nếu không có quyền
@@ -131,7 +132,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports
         {
             try
             {
-                cbxTime.Text = "Ngày";
+                cbxTime.Text = Lang.T("Ngày");
                 pageRows = AppState.configs.soBanGhiPhanTrang;
 
                 if (AppState.configs.soBanGhiPhanTrang >= 10000000)
@@ -225,14 +226,14 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports
             // Loại bỏ tất cả các sự kiện trước đó
             RemoveAllHandlers();
 
-            if (cbxTime.Text == "Ngày")
+            if (cbxTime.Text == Lang.T("Ngày"))
             {
                 // Đặt khoảng thời gian mặc định là 1 tuần
                 dtpDateFrom.Value = DateTime.Now.Date;
                 dtpDateTo.Value = DateTime.Now.Date;
 
             }
-            else if (cbxTime.Text == "Tuần")
+            else if (cbxTime.Text == Lang.T("Tuần"))
             {
                 // Đặt khoảng thời gian mặc định là 1 tuần
                 dtpDateFrom.Value = DateTime.Now.Date;
@@ -242,7 +243,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports
                 dtpDateFrom.ValueChanged += dtpDateFrom_ValueChanged_Week;
                 dtpDateTo.ValueChanged += dtpDateTo_ValueChanged_Week;
             }
-            else if (cbxTime.Text == "Tháng")
+            else if (cbxTime.Text == Lang.T("Tháng"))
             {
                 // Đặt khoảng thời gian mặc định theo tháng
                 var now = DateTime.Now;
@@ -253,7 +254,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports
                 dtpDateFrom.ValueChanged += dtpDateFrom_ValueChanged_Month;
                 dtpDateTo.ValueChanged += dtpDateTo_ValueChanged_Month;
             }
-            else if (cbxTime.Text == "Quý")
+            else if (cbxTime.Text == Lang.T("Quý"))
             {
                 // Xác định quý hiện tại
                 var now = DateTime.Now;
@@ -265,7 +266,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports
                 dtpDateFrom.ValueChanged += dtpDateFrom_ValueChanged_Quarter;
                 dtpDateTo.ValueChanged += dtpDateTo_ValueChanged_Quarter;
             }
-            else if (cbxTime.Text == "Năm")
+            else if (cbxTime.Text == Lang.T("Năm"))
             {
                 // Đặt khoảng thời gian mặc định theo năm
                 var now = DateTime.Now;
@@ -297,7 +298,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports
         // Xử lý Tuần
         private void dtpDateFrom_ValueChanged_Week(object sender, EventArgs e)
         {
-            if (cbxTime.Text == "Tuần")
+            if (cbxTime.Text == Lang.T("Tuần"))
             {
                 dtpDateTo.ValueChanged -= dtpDateTo_ValueChanged_Week;
                 dtpDateTo.Value = dtpDateFrom.Value.AddDays(7);
@@ -307,7 +308,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports
 
         private void dtpDateTo_ValueChanged_Week(object sender, EventArgs e)
         {
-            if (cbxTime.Text == "Tuần")
+            if (cbxTime.Text == Lang.T("Tuần"))
             {
                 dtpDateFrom.ValueChanged -= dtpDateFrom_ValueChanged_Week;
                 dtpDateFrom.Value = dtpDateTo.Value.AddDays(-7);
@@ -318,7 +319,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports
         // Xử lý Tháng
         private void dtpDateFrom_ValueChanged_Month(object sender, EventArgs e)
         {
-            if (cbxTime.Text == "Tháng")
+            if (cbxTime.Text == Lang.T("Tháng"))
             {
                 // Khi chọn một ngày trong tháng, khoảng thời gian sẽ là cả tháng
                 var dateFrom = dtpDateFrom.Value;
@@ -331,7 +332,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports
 
         private void dtpDateTo_ValueChanged_Month(object sender, EventArgs e)
         {
-            if (cbxTime.Text == "Tháng")
+            if (cbxTime.Text == Lang.T("Tháng"))
             {
                 // Khi chọn một ngày trong tháng, khoảng thời gian sẽ là cả tháng
                 var dateTo = dtpDateTo.Value;
@@ -346,7 +347,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports
         // Xử lý Quý
         private void dtpDateFrom_ValueChanged_Quarter(object sender, EventArgs e)
         {
-            if (cbxTime.Text == "Quý")
+            if (cbxTime.Text == Lang.T("Quý"))
             {
                 var dateFrom = dtpDateFrom.Value;
                 int quarter = (dateFrom.Month - 1) / 3 + 1;
@@ -359,7 +360,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports
 
         private void dtpDateTo_ValueChanged_Quarter(object sender, EventArgs e)
         {
-            if (cbxTime.Text == "Quý")
+            if (cbxTime.Text == Lang.T("Quý"))
             {
                 var dateTo = dtpDateTo.Value;
                 int quarter = (dateTo.Month - 1) / 3 + 1;
@@ -373,7 +374,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports
         // Xử lý Năm
         private void dtpDateFrom_ValueChanged_Year(object sender, EventArgs e)
         {
-            if (cbxTime.Text == "Năm")
+            if (cbxTime.Text == Lang.T("Năm"))
             {
                 var dateFrom = dtpDateFrom.Value;
                 dtpDateTo.ValueChanged -= dtpDateTo_ValueChanged_Year;
@@ -385,7 +386,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports
 
         private void dtpDateTo_ValueChanged_Year(object sender, EventArgs e)
         {
-            if (cbxTime.Text == "Năm")
+            if (cbxTime.Text == Lang.T("Năm"))
             {
                 var dateTo = dtpDateTo.Value;
                 dtpDateFrom.ValueChanged -= dtpDateFrom_ValueChanged_Year;
@@ -800,12 +801,12 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports
                 timKiemMoi = search;
                 worker.ReportProgress(100);
 
-                AppState.configs.SetControlPropertyValue(lblTongSo, "Text", "Tổng " + search.Total.ToString("n0") + " / " + search.TotalInIndices.ToString("n0") + " sự kiện");
+                AppState.configs.SetControlPropertyValue(lblTongSo, "Text", Lang.T("Tổng ") + search.Total.ToString("n0") + " / " + search.TotalInIndices.ToString("n0") + Lang.T(" sự kiện"));
             }
             catch (Exception ex)
             {
                 Configuration.logger.Error(ex.ToString());
-                AppState.configs.SetControlPropertyValue(lblTongSo, "Text", "Lỗi tìm kiếm Elasticsearch, xem log");
+                AppState.configs.SetControlPropertyValue(lblTongSo, "Text", Lang.T("Lỗi tìm kiếm Elasticsearch, xem log"));
             }
         }
 
@@ -830,7 +831,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports
             pager.Enabled = tong > 0;
             btnHienChonTracking.Enabled = btnTracking.Enabled = tong > 0;
             lblTotal.Text = StaticPool.language != "en-US"
-                ? "Tổng số: " + tongsoBanGhi.ToString("n0") + " bản ghi"
+                ? Lang.T("Tổng số: ") + tongsoBanGhi.ToString("n0") + Lang.T(" bản ghi")
                 : "Total: " + tongsoBanGhi.ToString("n0") + " events";
         }
 
@@ -872,7 +873,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports
             catch (Exception ex)
             {
                 Configuration.logger.Error(ex.ToString());
-                MessageBox.Show("Không tải được trang từ Elasticsearch: " + ex.Message);
+                MessageBox.Show(Lang.T("Không tải được trang từ Elasticsearch: ") + ex.Message);
             }
             finally
             {
@@ -969,31 +970,31 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports
                     string tenmauxe = mauXeTA;
                     if (mauXeTA == "black" && StaticPool.language != "en-US")//Đen
                     {
-                        tenmauxe = "Đen";
+                        tenmauxe = Lang.T("Đen");
                     }
                     else if (mauXeTA == "white" && StaticPool.language != "en-US")//trang
                     {
-                        tenmauxe = "trắng";
+                        tenmauxe = Lang.T("trắng");
                     }
                     else if (mauXeTA == "gray" && StaticPool.language != "en-US")//xam
                     {
-                        tenmauxe = "xám";
+                        tenmauxe = Lang.T("xám");
                     }
                     else if (mauXeTA == "grey_silver" && StaticPool.language != "en-US")//xam
                     {
-                        tenmauxe = "xám bạc";
+                        tenmauxe = Lang.T("xám bạc");
                     }
                     else if (mauXeTA == "blue" && StaticPool.language != "en-US")//Xanh nước biển
                     {
-                        tenmauxe = "xanh nước biển";
+                        tenmauxe = Lang.T("xanh nước biển");
                     }
                     else if (mauXeTA == "red" && StaticPool.language != "en-US")//do
                     {
-                        tenmauxe = "đỏ";
+                        tenmauxe = Lang.T("đỏ");
                     }
                     else if (mauXeTA == "green" && StaticPool.language != "en-US")//Xanh lá cây
                     {
-                        tenmauxe = "xanh lá cây";
+                        tenmauxe = Lang.T("xanh lá cây");
                     }
                     else if (mauXeTA == "cyan" && StaticPool.language != "en-US")//Xanh lam
                     {
@@ -1001,7 +1002,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports
                     }
                     else if (mauXeTA == "brown" && StaticPool.language != "en-US")//Nau
                     {
-                        tenmauxe = "nâu";
+                        tenmauxe = Lang.T("nâu");
                     }
                     else if (mauXeTA == "beige" && StaticPool.language != "en-US")//Be
                     {
@@ -1009,11 +1010,11 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports
                     }
                     else if (mauXeTA == "bordeaux" && StaticPool.language != "en-US")//Đỏ booc-đô
                     {
-                        tenmauxe = "đỏ bordeaux";
+                        tenmauxe = Lang.T("đỏ bordeaux");
                     }
                     else if (mauXeTA == "yellow" && StaticPool.language != "en-US")//vang
                     {
-                        tenmauxe = "vàng";
+                        tenmauxe = Lang.T("vàng");
 
                     }
                     else if (mauXeTA == "orange" && StaticPool.language != "en-US")//cam
@@ -1023,12 +1024,12 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports
                     }
                     else if ((mauXeTA == "purple" || mauXeTA == "violet") && StaticPool.language != "en-US")//tim
                     {
-                        tenmauxe = "tím";
+                        tenmauxe = Lang.T("tím");
 
                     }
                     else if (mauXeTA=="pink" && StaticPool.language != "en-US")//hong
                     {
-                        tenmauxe = "hồng";
+                        tenmauxe = Lang.T("hồng");
                     }
 
                     string dauXeDuoiXe = source.DauXeDuoiXe;
@@ -1189,57 +1190,57 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports
 
 
                         //0-biển trắng 1-biển xanh 2-biển đỏ 3-biển vàng
-                        string maubien = "Biển trắng";
+                        string maubien = Lang.T("Biển trắng");
                         if (item.Source.MauBien == 0)
                         {
-                            maubien = "Biển trắng";
+                            maubien = Lang.T("Biển trắng");
                         }
                         else if (item.Source.MauBien == 1)
                         {
-                            maubien = "Biển xanh";
+                            maubien = Lang.T("Biển xanh");
                         }
                         else if (item.Source.MauBien == 2)
                         {
-                            maubien = "Biển đỏ";
+                            maubien = Lang.T("Biển đỏ");
                         }
                         else if (item.Source.MauBien == 3)
                         {
-                            maubien = "Biển vàng";
+                            maubien = Lang.T("Biển vàng");
                         }
 
 
                         lblChiTietMauBien.Text = maubien;
 
-                        string loaixe = "Xe mô tô";
+                        string loaixe = Lang.T("Xe mô tô");
                         //-1 xe may dien, 0-xe gan may, 1-xe moto, 2-xe oto con, 3-oto tai, 4-bus
                         if (item.Source.VehicleType == -1)
-                            loaixe = "Xe máy điện";
+                            loaixe = Lang.T("Xe máy điện");
                         else if (item.Source.VehicleType == 0)
-                            loaixe = "Xe gắn máy";
+                            loaixe = Lang.T("Xe gắn máy");
                         else if (item.Source.VehicleType == 1)
-                            loaixe = "Xe mô tô";
+                            loaixe = Lang.T("Xe mô tô");
                         else if (item.Source.VehicleType >= 2)
-                            loaixe = "Ôtô";
+                            loaixe = Lang.T("Ôtô");
                         if (item.Source.VehicleTypeByAI == "motor")
                         {
-                            loaixe = "Xe mô tô";
+                            loaixe = Lang.T("Xe mô tô");
                             lblChiTietMauXe.Text = "";
                         }
                         else
                         {
-                            loaixe = "Ôtô";
+                            loaixe = Lang.T("Ôtô");
 
                         }
                         lblChiTietLoaiXe.Text = loaixe;
 
-                        if (loaixe.Contains("Ôtô"))
+                        if (loaixe.Contains(Lang.T("Ôtô")))
                         {
                             if (item.Source.VehicleTypeByAI == "car")
-                                loaixe = "Ôtô con";
+                                loaixe = Lang.T("Ôtô con");
                             else if (item.Source.VehicleTypeByAI == "truck")
-                                loaixe = "Ôtô tải";
+                                loaixe = Lang.T("Ôtô tải");
                             else if (item.Source.VehicleTypeByAI == "bus")
-                                loaixe = "Ôtô khách";
+                                loaixe = Lang.T("Ôtô khách");
 
                             lblChiTietLoaiXe.Text = loaixe;
 
@@ -1247,31 +1248,31 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports
                             string mauxe = "";
                             if (item.Source.MauXe == "black")//Đen
                             {
-                                mauxe = "Đen";
+                                mauxe = Lang.T("Đen");
                             }
                             else if (item.Source.MauXe == "white")//trang
                             {
-                                mauxe = "trắng";
+                                mauxe = Lang.T("trắng");
                             }
                             else if (item.Source.MauXe == "gray")//xam
                             {
-                                mauxe = "xám";
+                                mauxe = Lang.T("xám");
                             }
                             else if (item.Source.MauXe == "grey_silver")//xam
                             {
-                                mauxe = "xám bạc";
+                                mauxe = Lang.T("xám bạc");
                             }
                             else if (item.Source.MauXe.Contains("blue"))//Xanh nước biển
                             {
-                                mauxe = "xanh nước biển";
+                                mauxe = Lang.T("xanh nước biển");
                             }
                             else if (item.Source.MauXe.Contains("red"))//do
                             {
-                                mauxe = "đỏ";
+                                mauxe = Lang.T("đỏ");
                             }
                             else if (item.Source.MauXe.Contains("green"))//Xanh lá cây
                             {
-                                mauxe = "xanh lá cây";
+                                mauxe = Lang.T("xanh lá cây");
                             }
                             else if (item.Source.MauXe.Contains("cyan"))//Xanh lam
                             {
@@ -1279,7 +1280,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports
                             }
                             else if (item.Source.MauXe.Contains("brown"))//Nau
                             {
-                                mauxe = "nâu";
+                                mauxe = Lang.T("nâu");
                             }
                             else if (item.Source.MauXe.Contains("beige"))//Be
                             {
@@ -1287,11 +1288,11 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports
                             }
                             else if (item.Source.MauXe.Contains("bordeaux"))//Đỏ booc-đô
                             {
-                                mauxe = "đỏ bordeaux";
+                                mauxe = Lang.T("đỏ bordeaux");
                             }
                             else if (item.Source.MauXe.Contains("yellow"))//vang
                             {
-                                mauxe = "vàng";
+                                mauxe = Lang.T("vàng");
 
                             }
                             else if (item.Source.MauXe.Contains("orange"))//cam
@@ -1301,16 +1302,16 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports
                             }
                             else if (item.Source.MauXe.Contains("purple") || item.Source.MauXe.Contains("violet"))//tim
                             {
-                                mauxe = "tím";
+                                mauxe = Lang.T("tím");
 
                             }
                             else if (item.Source.MauXe.Contains("pink"))//hong
                             {
-                                mauxe = "hồng";
+                                mauxe = Lang.T("hồng");
                             }
 
                             lblChiTietMauXe.Visible = true;
-                            lblChiTietMauXe.Text = "Màu xe: " + mauxe;
+                            lblChiTietMauXe.Text = Lang.T("Màu xe: ") + mauxe;
                         }
                         else
                         {
@@ -1440,7 +1441,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports
             try
             {
                 frmQuestion frm = new frmQuestion();
-                frm.Message = "Bạn muốn xuất dữ liệu excel cho " + tongsoBanGhi.ToString("n0") + " bản ghi?";
+                frm.Message = Lang.T("Bạn muốn xuất dữ liệu excel cho ") + tongsoBanGhi.ToString("n0") + Lang.T(" bản ghi?");
                 if (frm.ShowDialog() == DialogResult.OK)
                 {
                     AppState.configs.SetControlPropertyValue(picLoading, "Visible", true);
@@ -1457,7 +1458,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports
                             {
                                 //create an instance of the the first sheet in the loaded file
                                 ExcelWorksheet worksheet = excelPackage.Workbook.Worksheets[0];
-                                worksheet.Cells[1, 1].Value = "Báo cáo số liệu nhận dạng biển số từ " + dateFrom.ToString("dd/MM/yyyy HH:mm:ss") + " đến " + dateTo.ToString("dd/MM/yyyy HH:mm:ss");
+                                worksheet.Cells[1, 1].Value = Lang.T("Báo cáo số liệu nhận dạng biển số từ ") + dateFrom.ToString("dd/MM/yyyy HH:mm:ss") + Lang.T(" đến ") + dateTo.ToString("dd/MM/yyyy HH:mm:ss");
                                 int k = 4;
                                 if (!frm2.BienSo) worksheet.DeleteColumn(k); else k++;
                                 if (!frm2.MauBien) worksheet.DeleteColumn(k); else k++;
@@ -1673,66 +1674,66 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports
                         string vehicleTypeByAI = source.VehicleTypeByAI;
                         if(vehicleTypeByAI == "motor")
                         {
-                            vehicleTypeByAI = "Xe máy";
+                            vehicleTypeByAI = Lang.T("Xe máy");
                         }
                         else if (vehicleTypeByAI == "car")
                         {
-                            vehicleTypeByAI = "Ô tô con";
+                            vehicleTypeByAI = Lang.T("Ô tô con");
                         }
                         else if (vehicleTypeByAI == "truck")
                         {
-                            vehicleTypeByAI = "Ô tô tải";
+                            vehicleTypeByAI = Lang.T("Ô tô tải");
                         }
                         else if (vehicleTypeByAI == "bus")
                         {
-                            vehicleTypeByAI = "Ô tô buýt";
+                            vehicleTypeByAI = Lang.T("Ô tô buýt");
                         }
 
                         int vehicleType = source.VehicleType;
 
-                        string maubien = "Biển trắng";
+                        string maubien = Lang.T("Biển trắng");
                         if (source.MauBien == 0)
                         {
-                            maubien = "Biển trắng";
+                            maubien = Lang.T("Biển trắng");
                         }
                         else if (source.MauBien == 1)
                         {
-                            maubien = "Biển xanh";
+                            maubien = Lang.T("Biển xanh");
                         }
                         else if (source.MauBien == 2)
                         {
-                            maubien = "Biển đỏ";
+                            maubien = Lang.T("Biển đỏ");
                         }
                         else if (source.MauBien == 3)
                         {
-                            maubien = "Biển vàng";
+                            maubien = Lang.T("Biển vàng");
                         }
 
                         string mauXeTA = source.MauXe;
                         string tenmauxe = "";
                         if (mauXeTA == "black")//Đen
                         {
-                            tenmauxe = "Đen";
+                            tenmauxe = Lang.T("Đen");
                         }
                         else if (mauXeTA == "white")//trang
                         {
-                            tenmauxe = "trắng";
+                            tenmauxe = Lang.T("trắng");
                         }
                         else if (mauXeTA == "gray")//xam
                         {
-                            tenmauxe = "xám";
+                            tenmauxe = Lang.T("xám");
                         }
                         else if (mauXeTA == "blue")//Xanh nước biển
                         {
-                            tenmauxe = "xanh nước biển";
+                            tenmauxe = Lang.T("xanh nước biển");
                         }
                         else if (mauXeTA == "red")//do
                         {
-                            tenmauxe = "đỏ";
+                            tenmauxe = Lang.T("đỏ");
                         }
                         else if (mauXeTA == "green")//Xanh lá cây
                         {
-                            tenmauxe = "xanh lá cây";
+                            tenmauxe = Lang.T("xanh lá cây");
                         }
                         else if (mauXeTA == "cyan")//Xanh lam
                         {
@@ -1740,7 +1741,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports
                         }
                         else if (mauXeTA == "brown")//Nau
                         {
-                            tenmauxe = "nâu";
+                            tenmauxe = Lang.T("nâu");
                         }
                         else if (mauXeTA == "beige")//Be
                         {
@@ -1748,11 +1749,11 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports
                         }
                         else if (mauXeTA == "bordeaux")//Đỏ booc-đô
                         {
-                            tenmauxe = "đỏ bordeaux";
+                            tenmauxe = Lang.T("đỏ bordeaux");
                         }
                         else if (mauXeTA == "yellow")//vang
                         {
-                            tenmauxe = "vàng";
+                            tenmauxe = Lang.T("vàng");
 
                         }
                         else if (mauXeTA == "orange")//cam
@@ -1762,12 +1763,12 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports
                         }
                         else if (mauXeTA == "purple" || mauXeTA == "violet")//tim
                         {
-                            tenmauxe = "tím";
+                            tenmauxe = Lang.T("tím");
 
                         }
                         else if (mauXeTA == "pink")//hong
                         {
-                            tenmauxe = "hồng";
+                            tenmauxe = Lang.T("hồng");
                         }
 
 
@@ -1855,7 +1856,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports
             try
             {
                 frmThongTin frm = new frmThongTin();
-                frm.TieuDe = "Biển số mới";
+                frm.TieuDe = Lang.T("Biển số mới");
                 frm.ThongTin = dataGridView.CurrentRow.Cells["PlateNumberColumn"].Value.ToString();
 
                 if (frm.ShowDialog() == DialogResult.OK)
@@ -1913,7 +1914,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports
             {
                 {
                     frmQuestion frm = new frmQuestion();
-                    frm.Message = "Bạn có chắc muốn xóa thông tin này ?";
+                    frm.Message = Lang.T("Bạn có chắc muốn xóa thông tin này ?");
                     if (frm.ShowDialog() == DialogResult.OK)
                     {
                         if (dataGridView.RowCount > 0 && dataGridView.CurrentRow != null)
@@ -1985,7 +1986,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports
             {
                 {
                     frmQuestion frm = new frmQuestion();
-                    frm.Message = "Bạn có chắc muốn lấy lại thông tin này ?";
+                    frm.Message = Lang.T("Bạn có chắc muốn lấy lại thông tin này ?");
                     if (frm.ShowDialog() == DialogResult.OK)
                     {
                         if (dataGridView.RowCount > 0 && dataGridView.CurrentRow != null)
@@ -2370,7 +2371,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports
             {
                 string filePath = System.Windows.Forms.Application.StartupPath + "/Excel/BaoCaoBS_" + DateTime.Now.ToString("dd_MM_yyyy_HH_mm_ss") + ".xlsx";
                 frmQuestion frm = new frmQuestion();
-                frm.Message = "Bạn muốn xuất dữ liệu PDF cho " + tongsoBanGhi.ToString("n0") + " bản ghi?";
+                frm.Message = Lang.T("Bạn muốn xuất dữ liệu PDF cho ") + tongsoBanGhi.ToString("n0") + Lang.T(" bản ghi?");
                 if (frm.ShowDialog() == DialogResult.OK)
                 {
                     AppState.configs.SetControlPropertyValue(picLoading, "Visible", true);
@@ -2387,7 +2388,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports
                             {
                                 //create an instance of the the first sheet in the loaded file
                                 ExcelWorksheet worksheet = excelPackage.Workbook.Worksheets[0];
-                                worksheet.Cells[1, 1].Value = "Báo cáo số liệu nhận dạng biển số từ " + dateFrom.ToString("dd/MM/yyyy HH:mm:ss") + " đến " + dateTo.ToString("dd/MM/yyyy HH:mm:ss");
+                                worksheet.Cells[1, 1].Value = Lang.T("Báo cáo số liệu nhận dạng biển số từ ") + dateFrom.ToString("dd/MM/yyyy HH:mm:ss") + Lang.T(" đến ") + dateTo.ToString("dd/MM/yyyy HH:mm:ss");
                                 int k = 4;
                                 if (!frm2.BienSo) worksheet.DeleteColumn(k); else k++;
                                 if (!frm2.MauBien) worksheet.DeleteColumn(k); else k++;

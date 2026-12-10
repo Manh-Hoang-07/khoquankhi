@@ -13,6 +13,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Admin
         public frmRole()
         {
             InitializeComponent();
+            Lang.Apply(this);
             if (StaticPool.language == "en-US")
             {
                 Text = "Role information";
@@ -46,7 +47,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Admin
             catch (Exception ex)
             {
                 Configuration.logger.Error(ex.ToString());
-                MessageBox.Show("Không dựng được bảng quyền: " + ex.Message, StaticPool.Information, MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show(Lang.T("Không dựng được bảng quyền: ") + ex.Message, StaticPool.Information, MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
 

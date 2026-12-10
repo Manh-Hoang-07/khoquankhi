@@ -20,6 +20,7 @@ namespace STM_KhaiThac_AnNinh.Controls.Reports
         public TimeRangePicker()
         {
             InitializeComponent();
+            Lang.Apply(this);
             ApplyLanguage();
 
             updating = true;

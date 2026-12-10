@@ -40,6 +40,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Employees
         public frmImportDataBlackList()
         {
             InitializeComponent();
+            Lang.Apply(this);
 
             UISync.Init(this);
         }
@@ -64,7 +65,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Employees
                 {
                     FileInfo existingFile = new FileInfo(fileName);
                     fileName = ConvertXLS_XLSX(existingFile);
-                    MessageBox.Show("File excel có định dạng [*.xls] cũ đã tự động chuyển sang định dạng [*.xlsx] mới");
+                    MessageBox.Show(Lang.T("File excel có định dạng [*.xls] cũ đã tự động chuyển sang định dạng [*.xlsx] mới"));
                 }
                 List<string> sheets = getListSheet(fileName);
                 cbxSheet.DataSource = sheets;
@@ -170,7 +171,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Employees
         {
             if (dataGridView1.Columns.Count < 3)
             {
-                MessageBox.Show("File excels phải có ít nhất "+ columnHeaderNames.Count + " cột: " + ColumnHeaderNameString, "Thông báo");
+                MessageBox.Show(Lang.T("File excels phải có ít nhất ")+ columnHeaderNames.Count + Lang.T(" cột: ") + ColumnHeaderNameString, Lang.T("Thông báo"));
                 return;
             }
             totalRows = dataGridView1.RowCount;
@@ -196,7 +197,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Employees
                 {
                     progressBar1.SafeInvoke(d => d.Maximum = totalRows);
                     progressBar1.SafeInvoke(d => d.Value = 0);
-                    labelImportStatus.SafeInvoke(d => d.Text = "Bắt đầu nhập dữ liệu");
+                    labelImportStatus.SafeInvoke(d => d.Text = Lang.T("Bắt đầu nhập dữ liệu"));
                     rowCompleteCount = 0;
 
                     for (int i = 0; i < totalRows; i++)
@@ -480,8 +481,8 @@ namespace STM_KhaiThac_AnNinh.Forms.Employees
         {
             AppState.configs.LoadNhanviens();
 
-            labelImportStatus.SafeInvoke(d => d.Text = "ĐÃ NHẬP XONG " + rowCompleteCount + " ĐỐI TƯỢNG");
-            MessageBox.Show("ĐÃ NHẬP XONG " + rowCompleteCount + " ĐỐI TƯỢNG", "THÔNG BÁO");
+            labelImportStatus.SafeInvoke(d => d.Text = Lang.T("ĐÃ NHẬP XONG ") + rowCompleteCount + Lang.T(" ĐỐI TƯỢNG"));
+            MessageBox.Show(Lang.T("ĐÃ NHẬP XONG ") + rowCompleteCount + Lang.T(" ĐỐI TƯỢNG"), Lang.T("THÔNG BÁO"));
             rowCompleteCount = 0;
         }
 

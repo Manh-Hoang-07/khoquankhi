@@ -22,6 +22,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Records
         public ThongTinChiTietCanhBao()
         {
             InitializeComponent();
+            Lang.Apply(this);
             PermissionGuard.ApplyTo(this);   // ẩn nút xuất dữ liệu / xem video nếu không có quyền
             if (Screen.PrimaryScreen.Bounds.Width < 1900)
             {
@@ -62,47 +63,47 @@ namespace STM_KhaiThac_AnNinh.Forms.Records
 
                 if (loaiBaoCao == 1)
                 {
-                    lblTieuDe.Text = "BIỂN SỐ";
+                    lblTieuDe.Text = Lang.T("BIỂN SỐ");
                 }
                 else if (loaiBaoCao == 2)
                 {
-                    lblTieuDe.Text = "CẢNH BÁO ĐÁNH NHAU";
+                    lblTieuDe.Text = Lang.T("CẢNH BÁO ĐÁNH NHAU");
                 }
                 else if (loaiBaoCao == 3)
                 {
-                    lblTieuDe.Text = "CẢNH BÁO NGƯỜI XÂM NHẬP VÙNG CẤM";
+                    lblTieuDe.Text = Lang.T("CẢNH BÁO NGƯỜI XÂM NHẬP VÙNG CẤM");
                 }
                 else if (loaiBaoCao == 4)
                 {
-                    lblTieuDe.Text = "CẢNH BÁO ĐÁM ĐÔNG";
+                    lblTieuDe.Text = Lang.T("CẢNH BÁO ĐÁM ĐÔNG");
                 }
                 else if (loaiBaoCao == 5)
                 {
-                    lblTieuDe.Text = "CẢNH BÁO VŨ KHÍ";
+                    lblTieuDe.Text = Lang.T("CẢNH BÁO VŨ KHÍ");
                 }
                 else if (loaiBaoCao == 6)
                 {
-                    lblTieuDe.Text = "CẢNH BÁO NGÃ";
+                    lblTieuDe.Text = Lang.T("CẢNH BÁO NGÃ");
                 }
                 else if (loaiBaoCao == 7)
                 {
-                    lblTieuDe.Text = "CẢNH BÁO KHÓI CHÁY";
+                    lblTieuDe.Text = Lang.T("CẢNH BÁO KHÓI CHÁY");
                 }
                 else if (loaiBaoCao == 8)
                 {
-                    lblTieuDe.Text = "CẢNH BÁO CAMERA BỊ CHE";
+                    lblTieuDe.Text = Lang.T("CẢNH BÁO CAMERA BỊ CHE");
                 }
                 else if (loaiBaoCao == 9)
                 {
-                    lblTieuDe.Text = "CẢNH BÁO TAI NẠN";
+                    lblTieuDe.Text = Lang.T("CẢNH BÁO TAI NẠN");
                 }
                 else if (loaiBaoCao == 10)
                 {
-                    lblTieuDe.Text = "XE KHÔNG BIỂN SỐ";
+                    lblTieuDe.Text = Lang.T("XE KHÔNG BIỂN SỐ");
                 }
                 else if (loaiBaoCao == 11)
                 {
-                    lblTieuDe.Text = "XE QUÁ KHỔ";
+                    lblTieuDe.Text = Lang.T("XE QUÁ KHỔ");
                 }
 
                 DataTable table = null;
@@ -120,11 +121,11 @@ namespace STM_KhaiThac_AnNinh.Forms.Records
                             {
                                 string NoiDungCanhBao = dtr["NoiDungCanhBao"].ToString();
                                 if (NoiDungCanhBao == "sung")
-                                    lblTieuDe.Text += " SÚNG";
+                                    lblTieuDe.Text += Lang.T(" SÚNG");
                                 else if (NoiDungCanhBao == "smoke")
-                                    lblTieuDe.Text += " KHÓI";
+                                    lblTieuDe.Text += Lang.T(" KHÓI");
                                 else if (NoiDungCanhBao == "fire")
-                                    lblTieuDe.Text += " CHÁY";
+                                    lblTieuDe.Text += Lang.T(" CHÁY");
                             }
 
                             DateTime dtTime = Convert.ToDateTime(dtr["EventDateTime"].ToString());
@@ -253,7 +254,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Records
 
                         Int64 idFaceEvent = IDEvent;
                         string bangEvent = EventTables.FromLegacy(tblTenBang);
-                        if (frm.LyDo == "Bỏ qua")
+                        if (frm.LyDo == Lang.T("Bỏ qua"))
                         {
                             var sets = new Dictionary<string, object> { { "TrangThaiKiemDuyet", 2 }, { "NguoiKiemDuyet", AppState.configs.currentUser.Name } };
                             if (loaiBaoCao == 9 || loaiBaoCao == 10 || loaiBaoCao == 11)//tai nan, giao thong
@@ -295,7 +296,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Records
                         AppState.configs.thongTinObjectKhongHienThi.canhbaoKMBSAN = 3;
                         if (loaiBaoCao == 1)
                         {
-                            lblTieuDe.Text = "BIỂN SỐ";
+                            lblTieuDe.Text = Lang.T("BIỂN SỐ");
                             AppState.configs.thongTinObjectKhongHienThi.loaiCanhBaoChiTiet = "BienSo";
                         }
                         else if (loaiBaoCao == 2)

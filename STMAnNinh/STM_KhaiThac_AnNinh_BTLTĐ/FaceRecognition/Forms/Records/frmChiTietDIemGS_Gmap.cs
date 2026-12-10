@@ -33,6 +33,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Records
         public frmChiTietDIemGS_Gmap()
         {
             InitializeComponent();
+            Lang.Apply(this);
 
         }
 

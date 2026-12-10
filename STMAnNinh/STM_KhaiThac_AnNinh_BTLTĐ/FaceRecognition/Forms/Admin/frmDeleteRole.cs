@@ -18,6 +18,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Admin
         public frmDeleteRole()
         {
             InitializeComponent();
+            Lang.Apply(this);
             if (StaticPool.language == "en-US")
             {
                 Text = "Delete role";

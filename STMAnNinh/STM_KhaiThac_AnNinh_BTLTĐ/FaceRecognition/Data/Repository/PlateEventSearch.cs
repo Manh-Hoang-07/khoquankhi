@@ -44,6 +44,8 @@ namespace STM_KhaiThac_AnNinh.Data.Repository
         public PlateEventSearch(IElasticClient client, DateTime from, DateTime to,
                                 Func<QueryContainerDescriptor<BienSoLuuES>, QueryContainer> query, bool descending)
         {
+            if (client == null)
+                throw new InvalidOperationException(Lang.T("Chưa kết nối được Elasticsearch (xem mục elasticsearch trong configFile\\connections.json và nhật ký)."));
             this.client = client;
             this.query = query;
             this.descending = descending;
@@ -65,7 +67,7 @@ namespace STM_KhaiThac_AnNinh.Data.Repository
             var wanted = MonthIndices(from, to);
             if (wanted.Count == 0) return new string[0];
             var cat = client.Cat.Indices(c => c.Index(IndexPrefix + "*"));
-            if (!cat.IsValid) throw new InvalidOperationException("Không đọc được danh sách index biển số: " + cat.DebugInformation);
+            if (!cat.IsValid) throw new InvalidOperationException(Lang.T("Không đọc được danh sách index biển số: ") + cat.DebugInformation);
             var have = new HashSet<string>(cat.Records.Select(r => r.Index));
             return wanted.Where(have.Contains).ToArray();
         }
@@ -208,7 +210,7 @@ namespace STM_KhaiThac_AnNinh.Data.Repository
                 .Sort(so => so.Field(f => f.EventDateTime, order).Field(TieBreaker, order))));
 
             if (!r.IsValid)
-                throw new InvalidOperationException("Tìm biển số trên Elasticsearch lỗi: " + r.DebugInformation);
+                throw new InvalidOperationException(Lang.T("Tìm biển số trên Elasticsearch lỗi: ") + r.DebugInformation);
             return r;
         }
     }

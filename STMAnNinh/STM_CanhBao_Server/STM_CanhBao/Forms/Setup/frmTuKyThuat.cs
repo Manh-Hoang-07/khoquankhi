@@ -6,6 +6,7 @@ using System.Drawing;
 using System.Linq;
 using System.Text;
 using System.Windows.Forms;
+using STM_CanhBao.Controls;
 using STM_CanhBao.Core;
 using STM_CanhBao.Models.Domain;
 
@@ -20,93 +21,24 @@ namespace STM_CanhBao.Forms.Setup
         public frmTuKyThuat()
         {
             InitializeComponent();
-            // biểu tượng xóa trên mỗi dòng (vẽ bằng GDI+), không hiện dấu X đỏ khi ô trống
-            iconXoa = RowIcons.Delete(Color.FromArgb(180, 35, 24));
-            colXoaBaoDong.DefaultCellStyle.NullValue = null;
-            colXoaCam.DefaultCellStyle.NullValue = null;
+            // kiểu dáng viết trong Designer; ở đây chỉ gán icon xóa (vẽ bằng GDI+) và đánh lại STT khi thêm/xóa dòng
+            iconXoa = AppTheme.DeleteBitmap;
             colXoaBaoDong.Image = iconXoa;
             colXoaCam.Image = iconXoa;
-
-            StyleGrid(dgvBaoDong);
-            StyleGrid(dgvCam);
-            colSttBD.DefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleCenter;
-            colSttCam.DefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleCenter;
-            colSttBD.DefaultCellStyle.ForeColor = Color.FromArgb(108, 117, 125);
-            colSttCam.DefaultCellStyle.ForeColor = Color.FromArgb(108, 117, 125);
+            AppTheme.EnableActionColumns(dgvBaoDong);
+            AppTheme.EnableActionColumns(dgvCam);
             dgvBaoDong.RowsAdded += (s, e) => Renumber(dgvBaoDong, colSttBD);
             dgvBaoDong.RowsRemoved += (s, e) => Renumber(dgvBaoDong, colSttBD);
             dgvCam.RowsAdded += (s, e) => Renumber(dgvCam, colSttCam);
             dgvCam.RowsRemoved += (s, e) => Renumber(dgvCam, colSttCam);
-            StyleButton(btnThemBaoDong, false);
-            StyleButton(btnThemCam, false);
-            btnOK.Image = null;
-            btnCancel.Image = null;
-            StyleButton(btnOK, true);
-            StyleButton(btnCancel, false);
-            colXoaBaoDong.DefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleCenter;
-            colXoaCam.DefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleCenter;
-            colXoaBaoDong.DefaultCellStyle.Padding = Padding.Empty;
-            colXoaCam.DefaultCellStyle.Padding = Padding.Empty;
-            foreach (GroupBox gb in new[] { gbBaoDong, gbCamera })
-                gb.ForeColor = Color.FromArgb(2, 68, 141);
         }
 
         private readonly Bitmap iconXoa;
-
-        // Giao diện lưới phẳng, thoáng: chỉ kẻ ngang, tiêu đề xám nhạt, chọn dòng màu xanh nhạt
-        private static void StyleGrid(DataGridView g)
-        {
-            Color ink = Color.FromArgb(33, 37, 41);
-            g.BorderStyle = BorderStyle.FixedSingle;
-            g.BackgroundColor = Color.White;
-            g.GridColor = Color.FromArgb(230, 232, 236);
-            g.CellBorderStyle = DataGridViewCellBorderStyle.SingleHorizontal;
-            g.EnableHeadersVisualStyles = false;
-            g.ColumnHeadersBorderStyle = DataGridViewHeaderBorderStyle.None;
-            g.ColumnHeadersDefaultCellStyle.BackColor = Color.FromArgb(241, 243, 246);
-            g.ColumnHeadersDefaultCellStyle.ForeColor = Color.FromArgb(73, 80, 87);
-            g.ColumnHeadersDefaultCellStyle.Font = new Font(g.Font, FontStyle.Bold);
-            g.ColumnHeadersDefaultCellStyle.SelectionBackColor = Color.FromArgb(241, 243, 246);
-            g.ColumnHeadersDefaultCellStyle.SelectionForeColor = Color.FromArgb(73, 80, 87);
-            g.ColumnHeadersDefaultCellStyle.Padding = new Padding(6, 0, 0, 0);
-            g.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.DisableResizing;
-            g.ColumnHeadersHeight = 34;
-            g.RowTemplate.Height = 32;
-            g.RowHeadersVisible = false;
-            g.DefaultCellStyle.ForeColor = ink;
-            g.DefaultCellStyle.BackColor = Color.White;
-            g.DefaultCellStyle.SelectionBackColor = Color.FromArgb(222, 235, 252);
-            g.DefaultCellStyle.SelectionForeColor = ink;
-            g.DefaultCellStyle.Padding = new Padding(4, 0, 0, 0);
-            g.AlternatingRowsDefaultCellStyle.BackColor = Color.FromArgb(250, 251, 252);
-            g.AlternatingRowsDefaultCellStyle.SelectionBackColor = Color.FromArgb(222, 235, 252);
-            g.AlternatingRowsDefaultCellStyle.SelectionForeColor = ink;
-        }
 
         private static void Renumber(DataGridView g, DataGridViewColumn stt)
         {
             for (int i = 0; i < g.Rows.Count; i++)
                 g.Rows[i].Cells[stt.Index].Value = (i + 1).ToString();
-        }
-
-        private static void StyleButton(Button b, bool primary)
-        {
-            b.FlatStyle = FlatStyle.Flat;
-            b.UseVisualStyleBackColor = false;
-            b.Cursor = Cursors.Hand;
-            b.FlatAppearance.BorderSize = 1;
-            if (primary)
-            {
-                b.BackColor = Color.FromArgb(2, 68, 141);
-                b.ForeColor = Color.White;
-                b.FlatAppearance.BorderColor = Color.FromArgb(2, 68, 141);
-            }
-            else
-            {
-                b.BackColor = Color.White;
-                b.ForeColor = Color.FromArgb(2, 68, 141);
-                b.FlatAppearance.BorderColor = Color.FromArgb(160, 175, 200);
-            }
         }
 
         // id
@@ -200,8 +132,20 @@ namespace STM_CanhBao.Forms.Setup
         // Biểu tượng xóa ở cuối mỗi dòng
         private void dgvBaoDong_CellClick(object sender, DataGridViewCellEventArgs e)
         {
-            if (e.RowIndex >= 0 && e.ColumnIndex == colXoaBaoDong.Index)
+            if (e.RowIndex < 0) return;
+            if (e.ColumnIndex == colXoaBaoDong.Index)
+            {
                 dgvBaoDong.Rows.RemoveAt(e.RowIndex);
+                return;
+            }
+            // Cột chọn (Bộ IO, Kênh) không vẽ mũi tên; bấm một lần là mở danh sách luôn
+            if (e.ColumnIndex == colBoIO.Index || e.ColumnIndex == colKenh.Index)
+            {
+                dgvBaoDong.CurrentCell = dgvBaoDong[e.ColumnIndex, e.RowIndex];
+                dgvBaoDong.BeginEdit(true);
+                var combo = dgvBaoDong.EditingControl as ComboBox;
+                if (combo != null) combo.DroppedDown = true;
+            }
         }
         #endregion
 

@@ -14,6 +14,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Main
         public frmThongBao()
         {
             InitializeComponent();
+            Lang.Apply(this);
         }
 
         public string ThongTin

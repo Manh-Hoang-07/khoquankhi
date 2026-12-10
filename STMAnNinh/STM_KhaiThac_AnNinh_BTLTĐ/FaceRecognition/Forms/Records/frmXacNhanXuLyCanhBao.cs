@@ -15,6 +15,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Records
         public frmXacNhanXuLyCanhBao()
         {
             InitializeComponent();
+            Lang.Apply(this);
         }
         // ghi chu
         private string lydo = "";

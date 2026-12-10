@@ -49,8 +49,6 @@ namespace STM_KhaiThac_AnNinh.Core
 
         #region variable
         public bool isGuiLenhCapNhatThongTin = false;
-        public bool isDangChayBaoCaoCapNhat = false;
-        public bool isDangChayBaoCaoCapNhatBanDoSo = false;
         public bool isDangChayBaoCaoBieuDo = false;
 
         #region config file
@@ -59,16 +57,17 @@ namespace STM_KhaiThac_AnNinh.Core
 
         public string duongDanhThuMucChayApp = Application.StartupPath;
     
-        public static string databaseConfigFile = Application.StartupPath + @"\configFile\database_AnNinh.config";
-        public static string databaseConfigFile_Cam = Application.StartupPath + @"\configFile\database_Cam.config";
-
-        public static string dbelasticsearch = Application.StartupPath + @"\configFile\dbelasticsearch.json";
+        // File cấu hình (JSON) trong configFile; các file cũ (database_AnNinh.config, database_Cam.config, dbelasticsearch.json,
+        // setting_BaoCao.config) được tự chuyển sang 2 file này ở lần chạy đầu (LegacyConfigMigration)
+        public static readonly string configFolder = Path.Combine(Application.StartupPath, "configFile");
+        /// <summary>Kết nối: CSDL chính, CSDL VMS, Elasticsearch, IP máy chủ (Models/Settings/ConnectionSettings.cs).</summary>
+        public static readonly string connectionsFile = Path.Combine(configFolder, "connections.json");
+        /// <summary>Thiết lập của máy này (Models/Settings/AppSettings.cs).</summary>
+        public static readonly string appSettingsFile = Path.Combine(configFolder, "appsettings.json");
 
         public static string ipMayXuLyKhuonMat = "127.0.0.1";
         public static string ipMayXuLyBienSo = "127.0.0.1";
         public static string ipMayLuuElasticBienSo = "127.0.0.1";
-
-        private string appSettingFile = Application.StartupPath + @"\configFile\setting_BaoCao.config";
         #endregion
 
         public Int64 id_FaceInfo_DK_BaoCao = -1;
@@ -86,7 +85,7 @@ namespace STM_KhaiThac_AnNinh.Core
         Repositories repo;
         public Repositories Repo { get { return repo ?? (repo = new Repositories(db, GetVmsDb)); } }
 
-        // CSDL ghi hình ViewPro/VMS (configFile\database_Cam.config): chỉ để tra file video khi bấm "Xem video". Không có file cấu hình thì null.
+        // CSDL ghi hình ViewPro/VMS (mục vmsDatabase trong connections.json): chỉ để tra file video khi bấm "Xem video". Chưa cấu hình thì null.
         Db dbVms;
         bool vmsDaNap;
         public Db GetVmsDb()
@@ -96,22 +95,18 @@ namespace STM_KhaiThac_AnNinh.Core
                 vmsDaNap = true;
                 try
                 {
-                    if (File.Exists(databaseConfigFile_Cam))
-                    {
-                        LoadDatabaseConfigFile_Cam(databaseConfigFile_Cam);
-                        if (!string.IsNullOrWhiteSpace(databaseName_Cam) && databaseName_Cam.IndexOf('\\') < 0)
-                            dbVms = new Db(new PgOptions { Host = databaseServerName_Cam, Database = databaseName_Cam, Username = databaseUserName_Cam, Password = databasePassword_Cam, ApplicationName = "STM-KhaiThac-VMS" });
-                    }
+                    if (LoadVmsDatabase() && !string.IsNullOrWhiteSpace(databaseName_Cam) && databaseName_Cam.IndexOf('\\') < 0)
+                        dbVms = new Db(new PgOptions { Host = databaseServerName_Cam, Database = databaseName_Cam, Username = databaseUserName_Cam, Password = databasePassword_Cam, ApplicationName = "STM-KhaiThac-VMS" });
                 }
                 catch (Exception ex)
                 {
-                    logger.Error("Không đọc được database_Cam.config: " + ex.ToString());
+                    logger.Error("Không tạo được kết nối CSDL VMS: " + ex.ToString());
                 }
             }
             return dbVms;
         }
         // ip server computer
-        public static string IPMayChu = "192.168.1.1";
+        public static string IPMayChu = "127.0.0.1";
         public string ipMayChuLuuAnh = "127.0.0.1";
         public string thisComputerIP = "127.0.0.1";
         // data folder
@@ -141,7 +136,11 @@ namespace STM_KhaiThac_AnNinh.Core
         #endregion
 
         // Thoi gian dong bo voi may chu
-        public DateTime ServerTimeNow = DateTime.Now;
+        /// <summary>
+        /// Giờ hiện tại dùng cho giao diện và dữ liệu ghi xuống (vd. ngày tạo lịch mở cửa). Trước đây là biến tự cộng 1 giây
+        /// theo timer nên lệch dần; thực chất vẫn là giờ máy này (GetDateTimeFromServer trả DateTime.Now), nay lấy thẳng.
+        /// </summary>
+        public DateTime ServerTimeNow { get { return DateTime.Now; } }
 
         // option check auto start with windows
         public bool autoStartWithWindows = false;
@@ -265,10 +264,57 @@ namespace STM_KhaiThac_AnNinh.Core
         public ThongTinObjectKhongHienThi thongTinObjectKhongHienThi = new ThongTinObjectKhongHienThi();
         public int bienDoID_GomNhom = 100;//Biên độ ID gom nhóm
         // logger
-        public static ILogger logger = new LoggerConfiguration()
-             .MinimumLevel.Debug()
-             .WriteTo.File("logs\\log.txt", retainedFileCountLimit: 30, rollingInterval: RollingInterval.Day)
-             .CreateLogger();
+        /// <summary>
+        /// Mức log, đổi được lúc chạy: đọc từ configFile\appsettings.json (khóa "logLevel")
+        /// (Verbose, Debug, Information, Warning, Error, Fatal). Không khai báo thì dùng Information.
+        /// Phải khai báo trước logger (khởi tạo static theo thứ tự trong file).
+        /// </summary>
+        public static readonly Serilog.Core.LoggingLevelSwitch logLevelSwitch = new Serilog.Core.LoggingLevelSwitch(Serilog.Events.LogEventLevel.Information);
+
+        public static ILogger logger = CreateLogger();
+
+        // Đường dẫn tuyệt đối theo thư mục exe: đường dẫn tương đối "logs\log.txt" bị tính theo thư mục làm việc hiện tại,
+        // nên khi tự khởi động cùng Windows log rơi vào System32, còn Designer của Visual Studio thì tạo thư mục logs trong mã nguồn.
+        static ILogger CreateLogger()
+        {
+            if (IsDesignerProcess()) return Serilog.Core.Logger.None;
+            try
+            {
+                return new LoggerConfiguration()
+                     .MinimumLevel.ControlledBy(logLevelSwitch)
+                     .WriteTo.File(Path.Combine(Application.StartupPath, "logs", "log.txt"), retainedFileCountLimit: 30, rollingInterval: RollingInterval.Day)
+                     .CreateLogger();
+            }
+            catch (Exception ex)
+            {
+                // không tạo được thư mục/file log (thiếu quyền ghi): chạy tiếp không ghi log, thay vì lỗi khởi tạo cả lớp Configuration
+                StaticPool.SaveToLogFile_AppUnhandle("Không tạo được log Serilog: " + ex.Message);
+                return Serilog.Core.Logger.None;
+            }
+        }
+
+        // Designer của Visual Studio (.NET Framework) chạy form ngay trong devenv.exe: không ghi log khi đó
+        static bool IsDesignerProcess()
+        {
+            try { return string.Equals(Process.GetCurrentProcess().ProcessName, "devenv", StringComparison.OrdinalIgnoreCase); }
+            catch { return false; }
+        }
+
+        /// <summary>Đặt mức log theo tên (không phân biệt hoa thường). Tên không hợp lệ thì giữ mức hiện tại.</summary>
+        /// <summary>Đang chạy trên luồng giao diện (STA) hay không: thông báo MessageBox chỉ hiện ở luồng giao diện, luồng nền thì chỉ ghi log.</summary>
+        public static bool IsUiThread()
+        {
+            return System.Threading.Thread.CurrentThread.GetApartmentState() == System.Threading.ApartmentState.STA;
+        }
+
+        public static void SetLogLevel(string level)
+        {
+            Serilog.Events.LogEventLevel lv;
+            if (!string.IsNullOrWhiteSpace(level) && Enum.TryParse(level.Trim(), true, out lv) && Enum.IsDefined(typeof(Serilog.Events.LogEventLevel), lv))
+                logLevelSwitch.MinimumLevel = lv;
+            else if (!string.IsNullOrWhiteSpace(level))
+                logger.Warning("Mức log không hợp lệ trong appsettings.json: '" + level + "', giữ " + logLevelSwitch.MinimumLevel);
+        }
         #endregion
 
         #region Constructor
@@ -287,7 +333,7 @@ namespace STM_KhaiThac_AnNinh.Core
                 lastDbError = dbError;
                 logger.Error("Không kết nối được CSDL PostgreSQL: " + dbError);
                 frmMessage frm = new frmMessage();
-                frm.Message = "Lỗi kết nối tới CSDL PostgreSQL";
+                frm.Message = Lang.T("Lỗi kết nối tới CSDL PostgreSQL");
                 frm.ShowDialog();
 
                 Application.Exit();
@@ -356,14 +402,14 @@ namespace STM_KhaiThac_AnNinh.Core
         {
             Exception ex = lastTryError;
             var pg = ex as Npgsql.PostgresException;
-            if (pg != null && pg.SqlState == "23505") return "dữ liệu bị trùng (ví dụ tên đăng nhập đã tồn tại).";
-            if (pg != null && pg.SqlState == "23503") return "dữ liệu đang được sử dụng ở nơi khác.";
-            return ex != null ? ex.Message : "lỗi không xác định (xem nhật ký).";
+            if (pg != null && pg.SqlState == "23505") return Lang.T("dữ liệu bị trùng (ví dụ tên đăng nhập đã tồn tại).");
+            if (pg != null && pg.SqlState == "23503") return Lang.T("dữ liệu đang được sử dụng ở nơi khác.");
+            return ex != null ? ex.Message : Lang.T("lỗi không xác định (xem nhật ký).");
         }
 
         void ShowTryError(string action)
         {
-            MessageBox.Show(action + ": " + DescribeLastError(), "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+            MessageBox.Show(action + ": " + DescribeLastError(), Lang.T("Thông báo"), MessageBoxButtons.OK, MessageBoxIcon.Warning);
         }
 
         public bool IsMainDatabaseConnected()
@@ -392,9 +438,7 @@ namespace STM_KhaiThac_AnNinh.Core
             logger.Error("SQL lỗi: " + ex.Message + " | " + sql);
         }
 
-        public const string SchemaModuleKhaiThac = "khaithac";
-
-        // get current datetime
+        // Lưu ý: tên cũ, thực chất trả giờ máy này (không hỏi máy chủ). Giữ tên vì còn nhiều chỗ gọi.
         public DateTime GetDateTimeFromServer()
         {
             return DateTime.Now;
@@ -432,9 +476,10 @@ namespace STM_KhaiThac_AnNinh.Core
             try
             {
                 LoadIoModules();
-                tuKyThuats.Clear();
+                var loaded = new TuKyThuatCollection();   // tải vào danh sách mới, xong mới thay: giao diện đang duyệt danh sách cũ không bị lỗi
                 foreach (CabinetDetail d in Repo.Cabinets.GetAllWithDevices())
-                    tuKyThuats.Add(CabinetMap.ToObject(d));
+                    loaded.Add(CabinetMap.ToObject(d));
+                tuKyThuats = loaded;
             }
             catch (Exception ex)
             {
@@ -447,9 +492,10 @@ namespace STM_KhaiThac_AnNinh.Core
         {
             try
             {
-                mayTinhs.Clear();
+                var loaded = new MayTinhCollection();   // tải vào danh sách mới, xong mới thay: giao diện đang duyệt danh sách cũ không bị lỗi
                 foreach (MonitoredComputerRecord r in Repo.Computers.GetAll())
-                    mayTinhs.Add(CabinetMap.ToObject(r));
+                    loaded.Add(CabinetMap.ToObject(r));
+                mayTinhs = loaded;
             }
             catch (Exception ex)
             {

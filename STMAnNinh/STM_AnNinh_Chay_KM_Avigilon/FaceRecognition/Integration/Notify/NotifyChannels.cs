@@ -26,6 +26,10 @@ namespace STM_AnNinh.Integration.Notify
         public string Body { get; set; }
         public string ImagePath { get; set; }
         public int Attempts { get; set; }
+        /// <summary>Loại cảnh báo ("face", "plate", mã sự kiện AI); dùng cho kênh loa.</summary>
+        public string AlertType { get; set; }
+        /// <summary>Số giây từ lúc xếp hàng đến lúc lấy ra gửi (tính theo giờ CSDL).</summary>
+        public int AgeSeconds { get; set; }
     }
 
     /// <summary>Lỗi không đáng thử lại (cấu hình sai, kênh chưa bật): dòng được đánh dấu thất bại ngay.</summary>

@@ -1,7 +1,9 @@
 # Cấu trúc CSDL PostgreSQL – STM An Ninh (kho quân khí)
 
 Tài liệu tham chiếu đầy đủ về bảng, cột, kiểu dữ liệu, khóa và ghi chú của DB đích (PostgreSQL), đối chiếu với DB nguồn SQL Server `DBSTMANNINH_KhoQuanKhi` (đọc ngày 2026-11-17).
-Tài liệu liên quan: `KE_HOACH_CHUYEN_DB.md` (kế hoạch + tiến độ), thư mục `Database/` (DDL: 01_rbac, 02_tables, 03_partitions, 04_triggers), `Tools/DbMigrator` (chuyển dữ liệu SQL Server → PostgreSQL; `column_map.tsv` = ánh xạ cột cũ → mới). **Cập nhật 2026-11-20:** các bảng sự kiện cảnh báo AI đã gộp thành `tbl_events` (xem mục tbl_events).
+> **Cập nhật 2026-12-10 (bản phát hành đầu tiên):** CSDL của cả hệ thống chỉ tạo từ thư mục `Database/`: `V001__initial_schema.sql` (cấu trúc) và `V002__initial_data.sql` (dữ liệu khởi tạo). CMS-AIS nhúng và tự chạy; `Database/tao_db.ps1` để dựng bằng tay. Các file đó là nguồn đúng; tài liệu dưới đây là bản đối chiếu với SQL Server cũ, có chỗ đã khác (bỏ cột cũ của tủ kỹ thuật, `legacy_id`, các bảng log video / lệnh / xóa file không dùng; chỉ tạo tài khoản `admin`).
+
+Tài liệu liên quan: `KE_HOACH_CHUYEN_DB.md` (kế hoạch + tiến độ). **Cập nhật 2026-11-20:** các bảng sự kiện cảnh báo AI đã gộp thành `tbl_events` (xem mục tbl_events).
 
 ## 1. Quy ước
 - Bảng: `tbl_<tên_số_nhiều>`; cột: `snake_case` chữ thường, không ngoặc kép.

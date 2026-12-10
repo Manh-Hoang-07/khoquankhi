@@ -122,9 +122,6 @@
     <value>True</value>
   </data>
   <assembly alias="System.Windows.Forms" name="System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089" />
-  <data name="chkCamera7.Dock" type="System.Windows.Forms.DockStyle, System.Windows.Forms">
-    <value>None</value>
-  </data>
   <data name="chkCamera7.FlatStyle" type="System.Windows.Forms.FlatStyle, System.Windows.Forms">
     <value>Flat</value>
   </data>
@@ -136,7 +133,7 @@
     <value>0, 7</value>
   </data>
   <data name="chkCamera7.Size" type="System.Drawing.Size, System.Drawing">
-    <value>87, 31</value>
+    <value>87, 21</value>
   </data>
   <data name="chkCamera7.TabIndex" type="System.Int32, mscorlib">
     <value>2</value>
@@ -159,9 +156,6 @@
   <data name="chkCamera8.AutoSize" type="System.Boolean, mscorlib">
     <value>True</value>
   </data>
-  <data name="chkCamera8.Dock" type="System.Windows.Forms.DockStyle, System.Windows.Forms">
-    <value>None</value>
-  </data>
   <data name="chkCamera8.FlatStyle" type="System.Windows.Forms.FlatStyle, System.Windows.Forms">
     <value>Flat</value>
   </data>
@@ -172,7 +166,7 @@
     <value>0, 7</value>
   </data>
   <data name="chkCamera8.Size" type="System.Drawing.Size, System.Drawing">
-    <value>87, 31</value>
+    <value>87, 21</value>
   </data>
   <data name="chkCamera8.TabIndex" type="System.Int32, mscorlib">
     <value>3</value>
@@ -258,9 +252,6 @@
   <data name="chkCamera6.AutoSize" type="System.Boolean, mscorlib">
     <value>True</value>
   </data>
-  <data name="chkCamera6.Dock" type="System.Windows.Forms.DockStyle, System.Windows.Forms">
-    <value>None</value>
-  </data>
   <data name="chkCamera6.FlatStyle" type="System.Windows.Forms.FlatStyle, System.Windows.Forms">
     <value>Flat</value>
   </data>
@@ -271,7 +262,7 @@
     <value>0, 7</value>
   </data>
   <data name="chkCamera6.Size" type="System.Drawing.Size, System.Drawing">
-    <value>87, 31</value>
+    <value>87, 21</value>
   </data>
   <data name="chkCamera6.TabIndex" type="System.Int32, mscorlib">
     <value>7</value>
@@ -294,9 +285,6 @@
   <data name="chkCamera4.AutoSize" type="System.Boolean, mscorlib">
     <value>True</value>
   </data>
-  <data name="chkCamera4.Dock" type="System.Windows.Forms.DockStyle, System.Windows.Forms">
-    <value>None</value>
-  </data>
   <data name="chkCamera4.FlatStyle" type="System.Windows.Forms.FlatStyle, System.Windows.Forms">
     <value>Flat</value>
   </data>
@@ -307,7 +295,7 @@
     <value>0, 7</value>
   </data>
   <data name="chkCamera4.Size" type="System.Drawing.Size, System.Drawing">
-    <value>87, 31</value>
+    <value>87, 21</value>
   </data>
   <data name="chkCamera4.TabIndex" type="System.Int32, mscorlib">
     <value>5</value>
@@ -330,9 +318,6 @@
   <data name="chkCamera5.AutoSize" type="System.Boolean, mscorlib">
     <value>True</value>
   </data>
-  <data name="chkCamera5.Dock" type="System.Windows.Forms.DockStyle, System.Windows.Forms">
-    <value>None</value>
-  </data>
   <data name="chkCamera5.FlatStyle" type="System.Windows.Forms.FlatStyle, System.Windows.Forms">
     <value>Flat</value>
   </data>
@@ -343,7 +328,7 @@
     <value>0, 7</value>
   </data>
   <data name="chkCamera5.Size" type="System.Drawing.Size, System.Drawing">
-    <value>87, 31</value>
+    <value>87, 21</value>
   </data>
   <data name="chkCamera5.TabIndex" type="System.Int32, mscorlib">
     <value>6</value>
@@ -366,9 +351,6 @@
   <data name="chkCamera1.AutoSize" type="System.Boolean, mscorlib">
     <value>True</value>
   </data>
-  <data name="chkCamera1.Dock" type="System.Windows.Forms.DockStyle, System.Windows.Forms">
-    <value>None</value>
-  </data>
   <data name="chkCamera1.FlatStyle" type="System.Windows.Forms.FlatStyle, System.Windows.Forms">
     <value>Flat</value>
   </data>
@@ -379,7 +361,7 @@
     <value>0, 7</value>
   </data>
   <data name="chkCamera1.Size" type="System.Drawing.Size, System.Drawing">
-    <value>87, 31</value>
+    <value>87, 21</value>
   </data>
   <data name="chkCamera1.TabIndex" type="System.Int32, mscorlib">
     <value>2</value>
@@ -402,9 +384,6 @@
   <data name="chkCamera2.AutoSize" type="System.Boolean, mscorlib">
     <value>True</value>
   </data>
-  <data name="chkCamera2.Dock" type="System.Windows.Forms.DockStyle, System.Windows.Forms">
-    <value>None</value>
-  </data>
   <data name="chkCamera2.FlatStyle" type="System.Windows.Forms.FlatStyle, System.Windows.Forms">
     <value>Flat</value>
   </data>
@@ -415,7 +394,7 @@
     <value>0, 7</value>
   </data>
   <data name="chkCamera2.Size" type="System.Drawing.Size, System.Drawing">
-    <value>87, 31</value>
+    <value>87, 21</value>
   </data>
   <data name="chkCamera2.TabIndex" type="System.Int32, mscorlib">
     <value>3</value>
@@ -438,9 +417,6 @@
   <data name="chkCamera3.AutoSize" type="System.Boolean, mscorlib">
     <value>True</value>
   </data>
-  <data name="chkCamera3.Dock" type="System.Windows.Forms.DockStyle, System.Windows.Forms">
-    <value>None</value>
-  </data>
   <data name="chkCamera3.FlatStyle" type="System.Windows.Forms.FlatStyle, System.Windows.Forms">
     <value>Flat</value>
   </data>
@@ -451,7 +427,7 @@
     <value>0, 7</value>
   </data>
   <data name="chkCamera3.Size" type="System.Drawing.Size, System.Drawing">
-    <value>87, 31</value>
+    <value>87, 21</value>
   </data>
   <data name="chkCamera3.TabIndex" type="System.Int32, mscorlib">
     <value>4</value>
@@ -470,9 +446,6 @@
   </data>
   <data name="&gt;&gt;chkCamera3.ZOrder" xml:space="preserve">
     <value>2</value>
-  </data>
-  <data name="txtCamera1.Dock" type="System.Windows.Forms.DockStyle, System.Windows.Forms">
-    <value>None</value>
   </data>
   <data name="txtCamera1.Font" type="System.Drawing.Font, System.Drawing">
     <value>Segoe UI, 9.75pt</value>
@@ -497,9 +470,6 @@
   </data>
   <data name="&gt;&gt;txtCamera1.ZOrder" xml:space="preserve">
     <value>0</value>
-  </data>
-  <data name="btnCamera1_ThietLap.Dock" type="System.Windows.Forms.DockStyle, System.Windows.Forms">
-    <value>None</value>
   </data>
   <data name="btnCamera1_ThietLap.FlatStyle" type="System.Windows.Forms.FlatStyle, System.Windows.Forms">
     <value>Flat</value>
@@ -533,9 +503,6 @@
   </data>
   <data name="&gt;&gt;btnCamera1_ThietLap.ZOrder" xml:space="preserve">
     <value>1</value>
-  </data>
-  <data name="btnCamera1_Setting.Dock" type="System.Windows.Forms.DockStyle, System.Windows.Forms">
-    <value>None</value>
   </data>
   <data name="btnCamera1_Setting.FlatStyle" type="System.Windows.Forms.FlatStyle, System.Windows.Forms">
     <value>Flat</value>
@@ -591,9 +558,6 @@
   <data name="&gt;&gt;panel1.ZOrder" xml:space="preserve">
     <value>2</value>
   </data>
-  <data name="txtCamera2.Dock" type="System.Windows.Forms.DockStyle, System.Windows.Forms">
-    <value>None</value>
-  </data>
   <data name="txtCamera2.Font" type="System.Drawing.Font, System.Drawing">
     <value>Segoe UI, 9.75pt</value>
   </data>
@@ -618,9 +582,6 @@
   <data name="&gt;&gt;txtCamera2.ZOrder" xml:space="preserve">
     <value>0</value>
   </data>
-  <data name="btnCamera2_ThietLap.Dock" type="System.Windows.Forms.DockStyle, System.Windows.Forms">
-    <value>None</value>
-  </data>
   <data name="btnCamera2_ThietLap.FlatStyle" type="System.Windows.Forms.FlatStyle, System.Windows.Forms">
     <value>Flat</value>
   </data>
@@ -643,16 +604,13 @@
     <value>btnCamera2_ThietLap</value>
   </data>
   <data name="&gt;&gt;btnCamera2_ThietLap.Type" xml:space="preserve">
-    <value>System.Windows.Forms.Button, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    <value>FontAwesome.Sharp.IconButton, FontAwesome.Sharp, Version=6.3.0.0, Culture=neutral, PublicKeyToken=d16d1e4e568ec10f</value>
   </data>
   <data name="&gt;&gt;btnCamera2_ThietLap.Parent" xml:space="preserve">
     <value>panel2</value>
   </data>
   <data name="&gt;&gt;btnCamera2_ThietLap.ZOrder" xml:space="preserve">
     <value>1</value>
-  </data>
-  <data name="btnCamera2_Setting.Dock" type="System.Windows.Forms.DockStyle, System.Windows.Forms">
-    <value>None</value>
   </data>
   <data name="btnCamera2_Setting.FlatStyle" type="System.Windows.Forms.FlatStyle, System.Windows.Forms">
     <value>Flat</value>
@@ -676,7 +634,7 @@
     <value>btnCamera2_Setting</value>
   </data>
   <data name="&gt;&gt;btnCamera2_Setting.Type" xml:space="preserve">
-    <value>System.Windows.Forms.Button, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    <value>FontAwesome.Sharp.IconButton, FontAwesome.Sharp, Version=6.3.0.0, Culture=neutral, PublicKeyToken=d16d1e4e568ec10f</value>
   </data>
   <data name="&gt;&gt;btnCamera2_Setting.Parent" xml:space="preserve">
     <value>panel2</value>
@@ -708,9 +666,6 @@
   <data name="&gt;&gt;panel2.ZOrder" xml:space="preserve">
     <value>6</value>
   </data>
-  <data name="txtCamera3.Dock" type="System.Windows.Forms.DockStyle, System.Windows.Forms">
-    <value>None</value>
-  </data>
   <data name="txtCamera3.Font" type="System.Drawing.Font, System.Drawing">
     <value>Segoe UI, 9.75pt</value>
   </data>
@@ -735,9 +690,6 @@
   <data name="&gt;&gt;txtCamera3.ZOrder" xml:space="preserve">
     <value>0</value>
   </data>
-  <data name="btnCamera3_ThietLap.Dock" type="System.Windows.Forms.DockStyle, System.Windows.Forms">
-    <value>None</value>
-  </data>
   <data name="btnCamera3_ThietLap.FlatStyle" type="System.Windows.Forms.FlatStyle, System.Windows.Forms">
     <value>Flat</value>
   </data>
@@ -760,16 +712,13 @@
     <value>btnCamera3_ThietLap</value>
   </data>
   <data name="&gt;&gt;btnCamera3_ThietLap.Type" xml:space="preserve">
-    <value>System.Windows.Forms.Button, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    <value>FontAwesome.Sharp.IconButton, FontAwesome.Sharp, Version=6.3.0.0, Culture=neutral, PublicKeyToken=d16d1e4e568ec10f</value>
   </data>
   <data name="&gt;&gt;btnCamera3_ThietLap.Parent" xml:space="preserve">
     <value>panel3</value>
   </data>
   <data name="&gt;&gt;btnCamera3_ThietLap.ZOrder" xml:space="preserve">
     <value>1</value>
-  </data>
-  <data name="btnCamera3_Setting.Dock" type="System.Windows.Forms.DockStyle, System.Windows.Forms">
-    <value>None</value>
   </data>
   <data name="btnCamera3_Setting.FlatStyle" type="System.Windows.Forms.FlatStyle, System.Windows.Forms">
     <value>Flat</value>
@@ -793,7 +742,7 @@
     <value>btnCamera3_Setting</value>
   </data>
   <data name="&gt;&gt;btnCamera3_Setting.Type" xml:space="preserve">
-    <value>System.Windows.Forms.Button, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    <value>FontAwesome.Sharp.IconButton, FontAwesome.Sharp, Version=6.3.0.0, Culture=neutral, PublicKeyToken=d16d1e4e568ec10f</value>
   </data>
   <data name="&gt;&gt;btnCamera3_Setting.Parent" xml:space="preserve">
     <value>panel3</value>
@@ -825,9 +774,6 @@
   <data name="&gt;&gt;panel3.ZOrder" xml:space="preserve">
     <value>8</value>
   </data>
-  <data name="txtCamera4.Dock" type="System.Windows.Forms.DockStyle, System.Windows.Forms">
-    <value>None</value>
-  </data>
   <data name="txtCamera4.Font" type="System.Drawing.Font, System.Drawing">
     <value>Segoe UI, 9.75pt</value>
   </data>
@@ -852,9 +798,6 @@
   <data name="&gt;&gt;txtCamera4.ZOrder" xml:space="preserve">
     <value>0</value>
   </data>
-  <data name="btnCamera4_ThietLap.Dock" type="System.Windows.Forms.DockStyle, System.Windows.Forms">
-    <value>None</value>
-  </data>
   <data name="btnCamera4_ThietLap.FlatStyle" type="System.Windows.Forms.FlatStyle, System.Windows.Forms">
     <value>Flat</value>
   </data>
@@ -877,16 +820,13 @@
     <value>btnCamera4_ThietLap</value>
   </data>
   <data name="&gt;&gt;btnCamera4_ThietLap.Type" xml:space="preserve">
-    <value>System.Windows.Forms.Button, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    <value>FontAwesome.Sharp.IconButton, FontAwesome.Sharp, Version=6.3.0.0, Culture=neutral, PublicKeyToken=d16d1e4e568ec10f</value>
   </data>
   <data name="&gt;&gt;btnCamera4_ThietLap.Parent" xml:space="preserve">
     <value>panel4</value>
   </data>
   <data name="&gt;&gt;btnCamera4_ThietLap.ZOrder" xml:space="preserve">
     <value>1</value>
-  </data>
-  <data name="btnCamera4_Setting.Dock" type="System.Windows.Forms.DockStyle, System.Windows.Forms">
-    <value>None</value>
   </data>
   <data name="btnCamera4_Setting.FlatStyle" type="System.Windows.Forms.FlatStyle, System.Windows.Forms">
     <value>Flat</value>
@@ -910,7 +850,7 @@
     <value>btnCamera4_Setting</value>
   </data>
   <data name="&gt;&gt;btnCamera4_Setting.Type" xml:space="preserve">
-    <value>System.Windows.Forms.Button, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    <value>FontAwesome.Sharp.IconButton, FontAwesome.Sharp, Version=6.3.0.0, Culture=neutral, PublicKeyToken=d16d1e4e568ec10f</value>
   </data>
   <data name="&gt;&gt;btnCamera4_Setting.Parent" xml:space="preserve">
     <value>panel4</value>
@@ -942,9 +882,6 @@
   <data name="&gt;&gt;panel4.ZOrder" xml:space="preserve">
     <value>9</value>
   </data>
-  <data name="txtCamera5.Dock" type="System.Windows.Forms.DockStyle, System.Windows.Forms">
-    <value>None</value>
-  </data>
   <data name="txtCamera5.Font" type="System.Drawing.Font, System.Drawing">
     <value>Segoe UI, 9.75pt</value>
   </data>
@@ -969,9 +906,6 @@
   <data name="&gt;&gt;txtCamera5.ZOrder" xml:space="preserve">
     <value>0</value>
   </data>
-  <data name="btnCamera5_ThietLap.Dock" type="System.Windows.Forms.DockStyle, System.Windows.Forms">
-    <value>None</value>
-  </data>
   <data name="btnCamera5_ThietLap.FlatStyle" type="System.Windows.Forms.FlatStyle, System.Windows.Forms">
     <value>Flat</value>
   </data>
@@ -994,16 +928,13 @@
     <value>btnCamera5_ThietLap</value>
   </data>
   <data name="&gt;&gt;btnCamera5_ThietLap.Type" xml:space="preserve">
-    <value>System.Windows.Forms.Button, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    <value>FontAwesome.Sharp.IconButton, FontAwesome.Sharp, Version=6.3.0.0, Culture=neutral, PublicKeyToken=d16d1e4e568ec10f</value>
   </data>
   <data name="&gt;&gt;btnCamera5_ThietLap.Parent" xml:space="preserve">
     <value>panel5</value>
   </data>
   <data name="&gt;&gt;btnCamera5_ThietLap.ZOrder" xml:space="preserve">
     <value>1</value>
-  </data>
-  <data name="btnCamera5_Setting.Dock" type="System.Windows.Forms.DockStyle, System.Windows.Forms">
-    <value>None</value>
   </data>
   <data name="btnCamera5_Setting.FlatStyle" type="System.Windows.Forms.FlatStyle, System.Windows.Forms">
     <value>Flat</value>
@@ -1027,7 +958,7 @@
     <value>btnCamera5_Setting</value>
   </data>
   <data name="&gt;&gt;btnCamera5_Setting.Type" xml:space="preserve">
-    <value>System.Windows.Forms.Button, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    <value>FontAwesome.Sharp.IconButton, FontAwesome.Sharp, Version=6.3.0.0, Culture=neutral, PublicKeyToken=d16d1e4e568ec10f</value>
   </data>
   <data name="&gt;&gt;btnCamera5_Setting.Parent" xml:space="preserve">
     <value>panel5</value>
@@ -1059,9 +990,6 @@
   <data name="&gt;&gt;panel5.ZOrder" xml:space="preserve">
     <value>7</value>
   </data>
-  <data name="txtCamera6.Dock" type="System.Windows.Forms.DockStyle, System.Windows.Forms">
-    <value>None</value>
-  </data>
   <data name="txtCamera6.Font" type="System.Drawing.Font, System.Drawing">
     <value>Segoe UI, 9.75pt</value>
   </data>
@@ -1086,9 +1014,6 @@
   <data name="&gt;&gt;txtCamera6.ZOrder" xml:space="preserve">
     <value>0</value>
   </data>
-  <data name="btnCamera6_ThietLap.Dock" type="System.Windows.Forms.DockStyle, System.Windows.Forms">
-    <value>None</value>
-  </data>
   <data name="btnCamera6_ThietLap.FlatStyle" type="System.Windows.Forms.FlatStyle, System.Windows.Forms">
     <value>Flat</value>
   </data>
@@ -1111,16 +1036,13 @@
     <value>btnCamera6_ThietLap</value>
   </data>
   <data name="&gt;&gt;btnCamera6_ThietLap.Type" xml:space="preserve">
-    <value>System.Windows.Forms.Button, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    <value>FontAwesome.Sharp.IconButton, FontAwesome.Sharp, Version=6.3.0.0, Culture=neutral, PublicKeyToken=d16d1e4e568ec10f</value>
   </data>
   <data name="&gt;&gt;btnCamera6_ThietLap.Parent" xml:space="preserve">
     <value>panel6</value>
   </data>
   <data name="&gt;&gt;btnCamera6_ThietLap.ZOrder" xml:space="preserve">
     <value>1</value>
-  </data>
-  <data name="btnCamera6_Setting.Dock" type="System.Windows.Forms.DockStyle, System.Windows.Forms">
-    <value>None</value>
   </data>
   <data name="btnCamera6_Setting.FlatStyle" type="System.Windows.Forms.FlatStyle, System.Windows.Forms">
     <value>Flat</value>
@@ -1144,7 +1066,7 @@
     <value>btnCamera6_Setting</value>
   </data>
   <data name="&gt;&gt;btnCamera6_Setting.Type" xml:space="preserve">
-    <value>System.Windows.Forms.Button, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    <value>FontAwesome.Sharp.IconButton, FontAwesome.Sharp, Version=6.3.0.0, Culture=neutral, PublicKeyToken=d16d1e4e568ec10f</value>
   </data>
   <data name="&gt;&gt;btnCamera6_Setting.Parent" xml:space="preserve">
     <value>panel6</value>
@@ -1176,9 +1098,6 @@
   <data name="&gt;&gt;panel6.ZOrder" xml:space="preserve">
     <value>5</value>
   </data>
-  <data name="txtCamera7.Dock" type="System.Windows.Forms.DockStyle, System.Windows.Forms">
-    <value>None</value>
-  </data>
   <data name="txtCamera7.Font" type="System.Drawing.Font, System.Drawing">
     <value>Segoe UI, 9.75pt</value>
   </data>
@@ -1203,9 +1122,6 @@
   <data name="&gt;&gt;txtCamera7.ZOrder" xml:space="preserve">
     <value>0</value>
   </data>
-  <data name="btnCamera7_ThietLap.Dock" type="System.Windows.Forms.DockStyle, System.Windows.Forms">
-    <value>None</value>
-  </data>
   <data name="btnCamera7_ThietLap.FlatStyle" type="System.Windows.Forms.FlatStyle, System.Windows.Forms">
     <value>Flat</value>
   </data>
@@ -1228,16 +1144,13 @@
     <value>btnCamera7_ThietLap</value>
   </data>
   <data name="&gt;&gt;btnCamera7_ThietLap.Type" xml:space="preserve">
-    <value>System.Windows.Forms.Button, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    <value>FontAwesome.Sharp.IconButton, FontAwesome.Sharp, Version=6.3.0.0, Culture=neutral, PublicKeyToken=d16d1e4e568ec10f</value>
   </data>
   <data name="&gt;&gt;btnCamera7_ThietLap.Parent" xml:space="preserve">
     <value>panel7</value>
   </data>
   <data name="&gt;&gt;btnCamera7_ThietLap.ZOrder" xml:space="preserve">
     <value>1</value>
-  </data>
-  <data name="btnCamera7_Setting.Dock" type="System.Windows.Forms.DockStyle, System.Windows.Forms">
-    <value>None</value>
   </data>
   <data name="btnCamera7_Setting.FlatStyle" type="System.Windows.Forms.FlatStyle, System.Windows.Forms">
     <value>Flat</value>
@@ -1261,7 +1174,7 @@
     <value>btnCamera7_Setting</value>
   </data>
   <data name="&gt;&gt;btnCamera7_Setting.Type" xml:space="preserve">
-    <value>System.Windows.Forms.Button, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    <value>FontAwesome.Sharp.IconButton, FontAwesome.Sharp, Version=6.3.0.0, Culture=neutral, PublicKeyToken=d16d1e4e568ec10f</value>
   </data>
   <data name="&gt;&gt;btnCamera7_Setting.Parent" xml:space="preserve">
     <value>panel7</value>
@@ -1293,9 +1206,6 @@
   <data name="&gt;&gt;panel7.ZOrder" xml:space="preserve">
     <value>4</value>
   </data>
-  <data name="txtCamera8.Dock" type="System.Windows.Forms.DockStyle, System.Windows.Forms">
-    <value>None</value>
-  </data>
   <data name="txtCamera8.Font" type="System.Drawing.Font, System.Drawing">
     <value>Segoe UI, 9.75pt</value>
   </data>
@@ -1320,9 +1230,6 @@
   <data name="&gt;&gt;txtCamera8.ZOrder" xml:space="preserve">
     <value>0</value>
   </data>
-  <data name="btnCamera8_ThietLap.Dock" type="System.Windows.Forms.DockStyle, System.Windows.Forms">
-    <value>None</value>
-  </data>
   <data name="btnCamera8_ThietLap.FlatStyle" type="System.Windows.Forms.FlatStyle, System.Windows.Forms">
     <value>Flat</value>
   </data>
@@ -1345,16 +1252,13 @@
     <value>btnCamera8_ThietLap</value>
   </data>
   <data name="&gt;&gt;btnCamera8_ThietLap.Type" xml:space="preserve">
-    <value>System.Windows.Forms.Button, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    <value>FontAwesome.Sharp.IconButton, FontAwesome.Sharp, Version=6.3.0.0, Culture=neutral, PublicKeyToken=d16d1e4e568ec10f</value>
   </data>
   <data name="&gt;&gt;btnCamera8_ThietLap.Parent" xml:space="preserve">
     <value>panel8</value>
   </data>
   <data name="&gt;&gt;btnCamera8_ThietLap.ZOrder" xml:space="preserve">
     <value>1</value>
-  </data>
-  <data name="btnCamera8_Setting.Dock" type="System.Windows.Forms.DockStyle, System.Windows.Forms">
-    <value>None</value>
   </data>
   <data name="btnCamera8_Setting.FlatStyle" type="System.Windows.Forms.FlatStyle, System.Windows.Forms">
     <value>Flat</value>
@@ -1378,7 +1282,7 @@
     <value>btnCamera8_Setting</value>
   </data>
   <data name="&gt;&gt;btnCamera8_Setting.Type" xml:space="preserve">
-    <value>System.Windows.Forms.Button, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    <value>FontAwesome.Sharp.IconButton, FontAwesome.Sharp, Version=6.3.0.0, Culture=neutral, PublicKeyToken=d16d1e4e568ec10f</value>
   </data>
   <data name="&gt;&gt;btnCamera8_Setting.Parent" xml:space="preserve">
     <value>panel8</value>
@@ -1410,9 +1314,6 @@
   <data name="&gt;&gt;panel8.ZOrder" xml:space="preserve">
     <value>3</value>
   </data>
-  <data name="txtCamera10.Dock" type="System.Windows.Forms.DockStyle, System.Windows.Forms">
-    <value>None</value>
-  </data>
   <data name="txtCamera10.Font" type="System.Drawing.Font, System.Drawing">
     <value>Segoe UI, 9.75pt</value>
   </data>
@@ -1437,9 +1338,6 @@
   <data name="&gt;&gt;txtCamera10.ZOrder" xml:space="preserve">
     <value>0</value>
   </data>
-  <data name="btnCamera10_ThietLap.Dock" type="System.Windows.Forms.DockStyle, System.Windows.Forms">
-    <value>None</value>
-  </data>
   <data name="btnCamera10_ThietLap.FlatStyle" type="System.Windows.Forms.FlatStyle, System.Windows.Forms">
     <value>Flat</value>
   </data>
@@ -1462,7 +1360,7 @@
     <value>btnCamera10_ThietLap</value>
   </data>
   <data name="&gt;&gt;btnCamera10_ThietLap.Type" xml:space="preserve">
-    <value>System.Windows.Forms.Button, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    <value>FontAwesome.Sharp.IconButton, FontAwesome.Sharp, Version=6.3.0.0, Culture=neutral, PublicKeyToken=d16d1e4e568ec10f</value>
   </data>
   <data name="&gt;&gt;btnCamera10_ThietLap.Parent" xml:space="preserve">
     <value>panelCam10</value>
@@ -1472,9 +1370,6 @@
   </data>
   <data name="chkCamera10.AutoSize" type="System.Boolean, mscorlib">
     <value>True</value>
-  </data>
-  <data name="chkCamera10.Dock" type="System.Windows.Forms.DockStyle, System.Windows.Forms">
-    <value>None</value>
   </data>
   <data name="chkCamera10.FlatStyle" type="System.Windows.Forms.FlatStyle, System.Windows.Forms">
     <value>Flat</value>
@@ -1486,7 +1381,7 @@
     <value>0, 7</value>
   </data>
   <data name="chkCamera10.Size" type="System.Drawing.Size, System.Drawing">
-    <value>87, 31</value>
+    <value>87, 21</value>
   </data>
   <data name="chkCamera10.TabIndex" type="System.Int32, mscorlib">
     <value>3</value>
@@ -1505,9 +1400,6 @@
   </data>
   <data name="&gt;&gt;chkCamera10.ZOrder" xml:space="preserve">
     <value>2</value>
-  </data>
-  <data name="btnCamera10_Setting.Dock" type="System.Windows.Forms.DockStyle, System.Windows.Forms">
-    <value>None</value>
   </data>
   <data name="btnCamera10_Setting.FlatStyle" type="System.Windows.Forms.FlatStyle, System.Windows.Forms">
     <value>Flat</value>
@@ -1531,7 +1423,7 @@
     <value>btnCamera10_Setting</value>
   </data>
   <data name="&gt;&gt;btnCamera10_Setting.Type" xml:space="preserve">
-    <value>System.Windows.Forms.Button, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    <value>FontAwesome.Sharp.IconButton, FontAwesome.Sharp, Version=6.3.0.0, Culture=neutral, PublicKeyToken=d16d1e4e568ec10f</value>
   </data>
   <data name="&gt;&gt;btnCamera10_Setting.Parent" xml:space="preserve">
     <value>panelCam10</value>
@@ -1563,9 +1455,6 @@
   <data name="&gt;&gt;panelCam10.ZOrder" xml:space="preserve">
     <value>0</value>
   </data>
-  <data name="txtCamera9.Dock" type="System.Windows.Forms.DockStyle, System.Windows.Forms">
-    <value>None</value>
-  </data>
   <data name="txtCamera9.Font" type="System.Drawing.Font, System.Drawing">
     <value>Segoe UI, 9.75pt</value>
   </data>
@@ -1590,9 +1479,6 @@
   <data name="&gt;&gt;txtCamera9.ZOrder" xml:space="preserve">
     <value>0</value>
   </data>
-  <data name="btnCamera9_ThietLap.Dock" type="System.Windows.Forms.DockStyle, System.Windows.Forms">
-    <value>None</value>
-  </data>
   <data name="btnCamera9_ThietLap.FlatStyle" type="System.Windows.Forms.FlatStyle, System.Windows.Forms">
     <value>Flat</value>
   </data>
@@ -1615,7 +1501,7 @@
     <value>btnCamera9_ThietLap</value>
   </data>
   <data name="&gt;&gt;btnCamera9_ThietLap.Type" xml:space="preserve">
-    <value>System.Windows.Forms.Button, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    <value>FontAwesome.Sharp.IconButton, FontAwesome.Sharp, Version=6.3.0.0, Culture=neutral, PublicKeyToken=d16d1e4e568ec10f</value>
   </data>
   <data name="&gt;&gt;btnCamera9_ThietLap.Parent" xml:space="preserve">
     <value>panelCam9</value>
@@ -1625,9 +1511,6 @@
   </data>
   <data name="chkCamera9.AutoSize" type="System.Boolean, mscorlib">
     <value>True</value>
-  </data>
-  <data name="chkCamera9.Dock" type="System.Windows.Forms.DockStyle, System.Windows.Forms">
-    <value>None</value>
   </data>
   <data name="chkCamera9.FlatStyle" type="System.Windows.Forms.FlatStyle, System.Windows.Forms">
     <value>Flat</value>
@@ -1639,7 +1522,7 @@
     <value>0, 7</value>
   </data>
   <data name="chkCamera9.Size" type="System.Drawing.Size, System.Drawing">
-    <value>87, 31</value>
+    <value>87, 21</value>
   </data>
   <data name="chkCamera9.TabIndex" type="System.Int32, mscorlib">
     <value>3</value>
@@ -1658,9 +1541,6 @@
   </data>
   <data name="&gt;&gt;chkCamera9.ZOrder" xml:space="preserve">
     <value>2</value>
-  </data>
-  <data name="btnCamera9_Setting.Dock" type="System.Windows.Forms.DockStyle, System.Windows.Forms">
-    <value>None</value>
   </data>
   <data name="btnCamera9_Setting.FlatStyle" type="System.Windows.Forms.FlatStyle, System.Windows.Forms">
     <value>Flat</value>
@@ -1684,7 +1564,7 @@
     <value>btnCamera9_Setting</value>
   </data>
   <data name="&gt;&gt;btnCamera9_Setting.Type" xml:space="preserve">
-    <value>System.Windows.Forms.Button, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    <value>FontAwesome.Sharp.IconButton, FontAwesome.Sharp, Version=6.3.0.0, Culture=neutral, PublicKeyToken=d16d1e4e568ec10f</value>
   </data>
   <data name="&gt;&gt;btnCamera9_Setting.Parent" xml:space="preserve">
     <value>panelCam9</value>
@@ -4221,21 +4101,6 @@
   <data name="btnSaveLane.Font" type="System.Drawing.Font, System.Drawing">
     <value>Segoe UI, 9.5pt</value>
   </data>
-  <data name="btnSaveLane.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
-    <value>
-        iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAABGdBTUEAALGPC/xhBQAAACBjSFJNAAB6
-        JgAAgIQAAPoAAACA6AAAdTAAAOpgAAA6mAAAF3CculE8AAAACXBIWXMAAA64AAAOuAFqQfVbAAAB9UlE
-        QVQ4T9WQT0iTARjGn8TaKJ1tS8uJimQj9RBq2qUQOlmXKZTQP8whUogsqSZjdDDB4QyrW0F/iCzo29q0
-        7cu1kVjSQh2IO7lDbbmG2QwPGWQ0n9gwbF/RuX7H931+8Lwv8H+hRrZh0OC1uCx++Q55sXT9d7KhNgmm
-        yeBCkLPxWTqC9gVFhaImPaRETvpgjTxsNw1dDI7PvaA/6mcgFuDlcSMVJzYMpGqV6PJb9YOHxqzBs99R
-        Am2arEHhJU9nyBdx0Bd2czTs5TlvM0steIcC7IKqIdNwJ9xCW8zI4Q9m1l4ovfLTlRXKdnaPtkeezt2i
-        GLlH99uH1Iv11PYjhHwUpUIb63C6PbCVwseTdH3qYO+MLg5ArirfVD4w3RIT5610vb/Kx+FrPOauYZkF
-        M8mT1isqoDo4hJUbSzLal/fR8+UU63uU1+++aYp7lowU42YK0S4eH9FyjxWvkQPlurxGQSect5czKCTk
-        tCW20PYtj46vFbR/3s9Hi40881LDyj48Ry6ypG6KrFroukMaenmAPtZxhJV0rm6jsJLL81NqVvfiSfIs
-        qfcrmQ1O5fwEOzhJA1+xmWOJIzRPF3FvDx4kXyUVfqO4Ff33o00cjuvpWmyjeaqM1SbcBJAhzf6RzbtR
-        ddiJ1UYRPPoMiaou9Ekz/yY/AO8X4oi3p+ZPAAAAAElFTkSuQmCC
-</value>
-  </data>
   <data name="btnSaveLane.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
     <value>NoControl</value>
   </data>
@@ -4271,27 +4136,6 @@
   </data>
   <data name="btnClose.Font" type="System.Drawing.Font, System.Drawing">
     <value>Segoe UI, 9.5pt</value>
-  </data>
-  <data name="btnClose.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
-    <value>
-        iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAABGdBTUEAALGPC/xhBQAAACBjSFJNAAB6
-        JgAAgIQAAPoAAACA6AAAdTAAAOpgAAA6mAAAF3CculE8AAAACXBIWXMAAA64AAAOuAFqQfVbAAADUUlE
-        QVQ4T43Tf0jUdxzH8ff8sT8SywmbdLDJxig2XYNlmb9vklyp3QguJMR+UBDl7EsMqSiH7Q8jJIkrw3YV
-        ERQNs4Ss3A5EPVkq0/zRHdY57/x1eurN08t5orvnuO+Xjf25D7z/+PzxerzffD68RURkvUj8Ab1eKSsq
-        qizbv79SKS6uVEpKKk8dPFh56vBhtb47cuTfMqWllYhIVDir5psuXHAOPnyIvb6eoUePeNPYyO9PnuB6
-        9ozR5mbGrFYmWlqYbG3F097OTG8vtYryk4i8Izvi4g50ms38du0aL69fZ+DGDewWC0O3bzPe1YW7uRnX
-        /fuMPnjAWH094w0NTDQ2MnzvXihOJFG+Ejlpq6igu6qK3kuX6K+uxl5Tw9CVK4RPwOnEXVfHuMXCxK1b
-        eO7cYeruXV6dPs37Il9KiohiPXqUrrNn6Tl3jv7Ll3FbrQxdvKgCbx0OPM+f4+3uZuLqVbxmM7O1tQwW
-        FhIXBlJFlGaTic4TJ+g9f55lv5/Q2hqu6moVWBoYYNFm06YZGWG2qgpfaSmvoqP/AxgMvCguZrqjg1Ao
-        xJjZzJtjxzSgpwePorDU0qLe/TdvMqP7gNcJ8RqQFgYyMvjVaGQ1GCQwOIjDZMJZVMRbm40/6urwHjqE
-        7/hxQsEgy+1tzG7+iOHkTzQgW0T5ecsWuvLz1Q5zTU048vJw7trFaEEBHqORGYOBmU2fsjrsZNX5Gt/2
-        z3Glf6EBuWEgMZGOpCRWFxcJ2O04UlIYTk3FnZzMREICU+9GM73pY/5aWWHF1sr811sZy9umAYYwEBtL
-        W3w8UxaLOsVoeTlDkZG4RJgUYeq99QQeN2i/8n0587vT8BRmaN9YIKL8IkKbCN0bNrDU16c+5PzTp0yX
-        lTF35gzLgwNqONj0WO3u35OJd2+OBuyNijppFaFdhE4R+mNjmaupYc3nU0Phs+Z2EfihAt/2JOZzU/B/
-        k82cKVcDtkZG5r/QbQzZROgS4aUIDhGGIyKY1Onw6jYykxCvvrxv22caYMzCXqhfiBFJCC/TutIPdT/2
-        Z6X/OZKTyag+k0l9Ft6cTHzZGfizM1jYqWdx904CRgML+/bQV5A3tyMm5lsRifhnI9dJeByR9P9RaSKy
-        WUSiw8G/Af91SVTLz0EkAAAAAElFTkSuQmCC
-</value>
   </data>
   <data name="btnClose.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
     <value>NoControl</value>

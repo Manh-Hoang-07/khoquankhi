@@ -26,7 +26,7 @@ namespace STM_KhaiThac_AnNinh.Controls
             set
             {
                 mayTinhGSObject = value;
-                lblMaSoMay.Text = "MÁY TÍNH " + mayTinhGSObject.MaSo;
+                lblMaSoMay.Text = Lang.T("MÁY TÍNH ") + mayTinhGSObject.MaSo;
                 lblTenMayTinh.Text = mayTinhGSObject.TenMayTinh;
                 lblIPMayTinh.Text = mayTinhGSObject.IPMayTinh;
             }
@@ -35,6 +35,7 @@ namespace STM_KhaiThac_AnNinh.Controls
         public MayTinhControl_Client()
         {
             InitializeComponent();
+            Lang.Apply(this);
             timer1.Start();
         }
 
@@ -70,7 +71,8 @@ namespace STM_KhaiThac_AnNinh.Controls
             {
                 try
                 {
-                    if (mayTinhGSObject.listDataMQTT.Count > 0 && mayTinhGSObject.listDataMQTT.TryDequeue(out string datastring))
+                    string datastring = mayTinhGSObject.listDataMQTT.DequeueLatest();   // mỗi bản tin là trạng thái đầy đủ: chỉ cần bản mới nhất
+                    if (datastring != null)
                     {
                         lastEventXuLy = DateTime.Now;
                         MQTT_MayTinh_Object mayTinh_Object = JsonConvert.DeserializeObject<MQTT_MayTinh_Object>(datastring);

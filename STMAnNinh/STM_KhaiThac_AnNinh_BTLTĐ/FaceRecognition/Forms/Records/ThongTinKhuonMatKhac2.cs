@@ -46,6 +46,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Records
         public ThongTinKhuonMatKhac2()
         {
             InitializeComponent();
+            Lang.Apply(this);
             PermissionGuard.ApplyTo(this);   // ẩn nút xuất dữ liệu / xem video nếu không có quyền
 
             lblTieuDe.BackColor = lblNgayGio.BackColor = btnCopyAnh.BackColor =  StaticPool.SilverSeaColors.Color_PanelTop;

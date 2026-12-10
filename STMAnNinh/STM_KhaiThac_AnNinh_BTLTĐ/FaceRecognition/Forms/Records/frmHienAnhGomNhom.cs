@@ -23,6 +23,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Records
         public frmHienAnhGomNhom()
         {
             InitializeComponent();
+            Lang.Apply(this);
         }
 
         private Int64 idEventMin = -1;
@@ -48,7 +49,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Records
         {
             try
             {
-                lblNgay.Text = "Ngày " + evDateTime.ToString("dd/MM/yyyy");
+                lblNgay.Text = Lang.T("Ngày ") + evDateTime.ToString("dd/MM/yyyy");
                 DateTime dtFrom = new DateTime(evDateTime.Year, evDateTime.Month, evDateTime.Day, 0, 0, 0);
                 DateTime dtTo = new DateTime(evDateTime.Year, evDateTime.Month, evDateTime.Day, 23, 59, 59);
                 DataTable dt = AppState.configs.Repo.Reports.FaceGroup(idEventMin, AppState.configs.bienDoID_GomNhom, maUID);

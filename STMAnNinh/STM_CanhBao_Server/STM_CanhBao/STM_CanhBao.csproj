@@ -189,11 +189,12 @@
       <DependentUpon>frmBoIOEdit.cs</DependentUpon>
     </Compile>
     <Compile Include="Core\RowIcons.cs" />
+    <Compile Include="Controls\AppTheme.cs" />
     <Compile Include="Data\Pg\Db.cs" />
     <Compile Include="Data\Pg\PgOptions.cs" />
     <Compile Include="Data\Pg\PgSetup.cs" />
-    <Compile Include="Data\Pg\Migrator.cs" />
     <Compile Include="Integration\IoModuleHub.cs" />
+    <Compile Include="Integration\IoModuleClient.cs" />
     <Compile Include="Data\Pg\Crud\EntityMap.cs" />
     <Compile Include="Data\Pg\Crud\EntityRepository.cs" />
     <Compile Include="Data\Repository\Entities.cs" />
@@ -330,21 +331,6 @@
       <DependentUpon>TuKyThuatControl.cs</DependentUpon>
     </Compile>
     <Compile Include="Core\Win32.cs" />
-    <EmbeddedResource Include="Data\Migrations\V001__io_modules_va_camera.sql">
-      <LogicalName>Migrations.V001__io_modules_va_camera.sql</LogicalName>
-    </EmbeddedResource>
-    <EmbeddedResource Include="Data\Migrations\V002__chuyen_du_lieu_tu_cot_cu.sql">
-      <LogicalName>Migrations.V002__chuyen_du_lieu_tu_cot_cu.sql</LogicalName>
-    </EmbeddedResource>
-    <EmbeddedResource Include="Data\Migrations\V003__danh_dau_cot_cu_deprecated.sql">
-      <LogicalName>Migrations.V003__danh_dau_cot_cu_deprecated.sql</LogicalName>
-    </EmbeddedResource>
-    <EmbeddedResource Include="Data\Migrations\V004__gop_su_kien_tbl_events.sql">
-      <LogicalName>Migrations.V004__gop_su_kien_tbl_events.sql</LogicalName>
-    </EmbeddedResource>
-    <EmbeddedResource Include="Data\Migrations\V005__gop_dang_nhap_web.sql">
-      <LogicalName>Migrations.V005__gop_dang_nhap_web.sql</LogicalName>
-    </EmbeddedResource>
     <EmbeddedResource Include="Controls\AnalogClockNew.resx">
       <DependentUpon>AnalogClockNew.cs</DependentUpon>
     </EmbeddedResource>

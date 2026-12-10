@@ -24,6 +24,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Records
         public ThongTinDoiTuongKhac()
         {
             InitializeComponent();
+            Lang.Apply(this);
             PermissionGuard.ApplyTo(this);   // ẩn nút xuất dữ liệu / xem video nếu không có quyền
             if (Screen.PrimaryScreen.Bounds.Width < 1900)
             {

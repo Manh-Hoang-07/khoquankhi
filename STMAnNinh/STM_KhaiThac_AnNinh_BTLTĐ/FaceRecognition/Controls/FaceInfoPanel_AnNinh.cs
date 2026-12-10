@@ -19,6 +19,7 @@ namespace STM_KhaiThac_AnNinh.Controls
         public FaceInfoPanel_AnNinh()
         {
             InitializeComponent();
+            Lang.Apply(this);
             picGiaMao.Parent = pictureBoxFaceImage;
         }
 

@@ -2,10 +2,8 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Net.NetworkInformation;
-using System.Net.Sockets;
 using System.Threading;
 using System.Threading.Tasks;
-using Advantech.Adam;
 using STM_CanhBao.Core;
 using Configuration = STM_CanhBao.Core.Configuration;
 using STM_CanhBao.Models.Domain;
@@ -26,7 +24,7 @@ namespace STM_CanhBao.Integration
     }
 
     /// <summary>
-    /// Đọc input của các bộ IO (Advantech Adam, Modbus TCP). Mỗi bộ IO có một luồng nền riêng, tự ping, kết nối và đọc lại
+    /// Đọc input của các bộ IO (Modbus TCP hoặc RTU qua COM, xem IoModuleClient). Mỗi bộ IO có một luồng nền riêng, tự ping, kết nối và đọc lại
     /// định kỳ; nhiều tủ dùng chung một bộ IO chỉ tốn một kết nối và một lần đọc mỗi chu kỳ. Giao diện chỉ đọc ảnh chụp trạng thái.
     /// </summary>
     public sealed class IoModuleHub
@@ -63,7 +61,7 @@ namespace STM_CanhBao.Integration
             }
         }
 
-        /// <summary>Gọi sau khi danh sách bộ IO đổi: dừng luồng của bộ IO đã xóa hoặc đổi IP/cổng/số kênh (sẽ tự bắt đầu lại khi có người hỏi).</summary>
+        /// <summary>Gọi sau khi danh sách bộ IO đổi: dừng luồng của bộ IO đã xóa hoặc đổi thông số kết nối hoặc địa chỉ (sẽ tự bắt đầu lại khi có người hỏi).</summary>
         public void Reload(IEnumerable<IoModuleObject> modules)
         {
             var current = modules.ToDictionary(m => m.ID);
@@ -73,7 +71,7 @@ namespace STM_CanhBao.Integration
                 {
                     IoModuleObject m;
                     Worker w = workers[id];
-                    if (!current.TryGetValue(id, out m) || m.IP != w.Module.IP || m.Port != w.Module.Port || m.ChannelCount != w.Module.ChannelCount)
+                    if (!current.TryGetValue(id, out m) || !ToSpec(m).SameConnection(ToSpec(w.Module)))
                     {
                         w.Cts.Cancel();
                         workers.Remove(id);
@@ -93,7 +91,23 @@ namespace STM_CanhBao.Integration
 
         static IoModuleObject Copy(IoModuleObject m)
         {
-            return new IoModuleObject { ID = m.ID, Name = m.Name, IP = m.IP, Port = m.Port, ModuleType = m.ModuleType, ChannelCount = m.ChannelCount };
+            return new IoModuleObject
+            {
+                ID = m.ID, Name = m.Name, IP = m.IP, Port = m.Port, ModuleType = m.ModuleType, ChannelCount = m.ChannelCount,
+                ConnectionType = m.ConnectionType, ComPort = m.ComPort, BaudRate = m.BaudRate, UnitId = m.UnitId,
+                DiAddress = m.DiAddress, DiMode = m.DiMode, DoAddress = m.DoAddress, DoCount = m.DoCount
+            };
+        }
+
+        /// <summary>Thông số kết nối Modbus của bộ IO (dùng cho IoModuleClient).</summary>
+        public static IoModuleSpec ToSpec(IoModuleObject m)
+        {
+            return new IoModuleSpec
+            {
+                Id = m.ID, Name = m.Name, ConnectionType = m.IsSerial ? IoModuleSpec.Serial : IoModuleSpec.Tcp,
+                Ip = m.IP, Port = m.Port, ComPort = m.ComPort, BaudRate = m.BaudRate, UnitId = m.UnitId,
+                DiAddress = m.DiAddress, DiCount = m.ChannelCount, DiMode = m.DiMode, DoAddress = m.DoAddress, DoCount = m.DoCount
+            };
         }
 
         static void Sleep(Worker w, int ms)
@@ -103,65 +117,69 @@ namespace STM_CanhBao.Integration
 
         static void Loop(Worker w)
         {
-            AdamSocket socket = null;
+            IoModuleSpec spec = ToSpec(w.Module);
+            IoModuleClient client = null;
             Ping ping = new Ping();
             while (!w.Cts.IsCancellationRequested)
             {
                 try
                 {
-                    if (socket == null)
+                    if (client == null)
                     {
-                        bool pingOk = false;
-                        try { pingOk = ping.Send(w.Module.IP, PingTimeoutMs).Status == IPStatus.Success; }
-                        catch { pingOk = false; }
-                        if (!pingOk)
+                        if (!spec.IsSerial)
                         {
-                            w.State = new IoModuleState { Checked = true, Connected = false, Error = "Không ping được " + w.Module.IP };
-                            Sleep(w, RetryIntervalMs);
-                            continue;
+                            bool pingOk = false;
+                            try { pingOk = ping.Send(spec.Ip, PingTimeoutMs).Status == IPStatus.Success; }
+                            catch { pingOk = false; }
+                            if (!pingOk)
+                            {
+                                w.State = new IoModuleState { Checked = true, Connected = false, Error = "Không ping được " + spec.Ip };
+                                Sleep(w, RetryIntervalMs);
+                                continue;
+                            }
                         }
 
-                        socket = new AdamSocket();
-                        socket.SetTimeout(1000, 1000, 1000);
-                        if (!socket.Connect(w.Module.IP, ProtocolType.Tcp, w.Module.Port))
+                        client = new IoModuleClient(spec);
+                        string err;
+                        if (!client.Connect(out err))
                         {
-                            Close(ref socket);
-                            w.State = new IoModuleState { Checked = true, Connected = false, Error = "Không kết nối Modbus " + w.Module.IP + ":" + w.Module.Port };
-                            Configuration.logger.Error("Bộ IO " + w.Module.Name + ": không kết nối Modbus " + w.Module.IP + ":" + w.Module.Port);
+                            Close(ref client);
+                            w.State = new IoModuleState { Checked = true, Connected = false, Error = err };
+                            Configuration.logger.Error("Bộ IO " + spec.Name + " (" + spec.Endpoint + "): " + err);
                             Sleep(w, RetryIntervalMs);
                             continue;
                         }
                     }
 
                     bool[] data;
-                    if (socket.Modbus().ReadCoilStatus(1, w.Module.ChannelCount, out data) && data != null)
+                    if (client.ReadInputs(out data))
                     {
                         w.State = new IoModuleState { Checked = true, Connected = true, Inputs = data, LastRead = DateTime.Now };
                         Sleep(w, ReadIntervalMs);
                     }
                     else
                     {
-                        Close(ref socket);
-                        w.State = new IoModuleState { Checked = true, Connected = false, Error = "Không đọc được input của " + w.Module.IP };
+                        Close(ref client);
+                        w.State = new IoModuleState { Checked = true, Connected = false, Error = "Không đọc được đầu vào của " + spec.Endpoint };
                         Sleep(w, RetryIntervalMs);
                     }
                 }
                 catch (Exception ex)
                 {
-                    Configuration.logger.Error("Bộ IO " + w.Module.Name + ": " + ex);
-                    Close(ref socket);
+                    Configuration.logger.Error("Bộ IO " + spec.Name + ": " + ex);
+                    Close(ref client);
                     w.State = new IoModuleState { Checked = true, Connected = false, Error = ex.Message };
                     Sleep(w, RetryIntervalMs);
                 }
             }
-            Close(ref socket);
+            Close(ref client);
         }
 
-        static void Close(ref AdamSocket socket)
+        static void Close(ref IoModuleClient client)
         {
-            if (socket == null) return;
-            try { socket.Disconnect(); } catch { }
-            socket = null;
+            if (client == null) return;
+            try { client.Dispose(); } catch { }
+            client = null;
         }
     }
 }

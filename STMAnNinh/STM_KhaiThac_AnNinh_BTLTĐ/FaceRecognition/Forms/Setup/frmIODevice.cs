@@ -92,6 +92,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Setup
         public frmIODevice()
         {
             InitializeComponent();
+            Lang.Apply(this);
 
             CustomizeForm();
             this.Height = this.Height - 35;
@@ -144,7 +145,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Setup
             {
                 if (cbxCOM.Text == "")
                 {
-                    MessageBox.Show("Bạn hãy chọn cổng COM.", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    MessageBox.Show(Lang.T("Bạn hãy chọn cổng COM."), Lang.T("Thông báo"), MessageBoxButtons.OK, MessageBoxIcon.Warning);
                     return;
                 }
 

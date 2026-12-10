@@ -15,6 +15,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Records
         public frmChonCamMoCua()
         {
             InitializeComponent();
+            Lang.Apply(this);
         }
         public bool HienTatCaCamera
         {

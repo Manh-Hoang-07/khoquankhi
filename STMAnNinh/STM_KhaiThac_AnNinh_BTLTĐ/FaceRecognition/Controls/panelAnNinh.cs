@@ -70,6 +70,7 @@ namespace STM_KhaiThac_AnNinh.Controls
         public panelAnNinh()
         {
             InitializeComponent();
+            Lang.Apply(this);
         }
         private void panelAnNinh_Load(object sender, EventArgs e)
         {

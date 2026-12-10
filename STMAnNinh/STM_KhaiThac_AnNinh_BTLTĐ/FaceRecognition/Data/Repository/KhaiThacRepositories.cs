@@ -12,7 +12,7 @@ namespace STM_KhaiThac_AnNinh.Data.Repository
         public string Name { get; set; }
         public bool Enable { get; set; }
         public string Source { get; set; }
-        public override string ToString() { return No + " - " + (string.IsNullOrWhiteSpace(Name) ? "Camera" : Name) + (Enable ? "" : " (tắt)"); }
+        public override string ToString() { return No + " - " + (string.IsNullOrWhiteSpace(Name) ? "Camera" : Name) + (Enable ? "" : Lang.T(" (tắt)")); }
     }
 
     /// <summary>Tên camera đã cấu hình ở phần mềm nhận dạng (tbl_cameras), dùng cho các ô lọc camera ở báo cáo.</summary>
@@ -41,7 +41,7 @@ namespace STM_KhaiThac_AnNinh.Data.Repository
     }
 
     /// <summary>
-    /// Bản ghi file ghi hình. Ưu tiên đọc từ CSDL ViewPro/VMS khai báo trong configFile\database_Cam.config (bảng tblRecordingFile hoặc tbl_recording_files,
+    /// Bản ghi file ghi hình. Ưu tiên đọc từ CSDL ViewPro/VMS khai báo trong configFile\connections.json, mục vmsDatabase (bảng tblRecordingFile hoặc tbl_recording_files,
     /// tự nhận cột theo tên); không có file cấu hình đó thì đọc tbl_recording_files trong CSDL chính.
     /// </summary>
     public class RecordingFileRepository
@@ -64,18 +64,18 @@ namespace STM_KhaiThac_AnNinh.Data.Repository
                 "select table_schema as Schema, table_name as TableName, column_name as ColumnName from information_schema.columns " +
                 "where lower(table_name) in ('tblrecordingfile', 'tbl_recording_files') order by table_schema, table_name, ordinal_position");
             if (rows.Count == 0)
-                throw new InvalidOperationException("Không tìm thấy bảng tblRecordingFile hoặc tbl_recording_files trong CSDL ghi hình (database_Cam.config).");
+                throw new InvalidOperationException(Lang.T("Không tìm thấy bảng tblRecordingFile hoặc tbl_recording_files trong CSDL ghi hình (mục vmsDatabase trong connections.json)."));
             string schema = rows[0].Schema, table = rows[0].TableName;
             var cols = new Dictionary<string, string>();
             foreach (ColumnInfo c in rows)
                 if (c.Schema == schema && c.TableName == table) cols[Norm(c.ColumnName)] = Quote(c.ColumnName);
             string[] need = { "location" };
             foreach (string n in need)
-                if (!cols.ContainsKey(n)) throw new InvalidOperationException("Bảng " + table + " không có cột " + n + ".");
+                if (!cols.ContainsKey(n)) throw new InvalidOperationException(Lang.T("Bảng ") + table + Lang.T(" không có cột ") + n + ".");
             if (!cols.ContainsKey("cameraid"))
-                throw new InvalidOperationException("Bảng " + table + " không có cột CameraID/camera_id.");
+                throw new InvalidOperationException(Lang.T("Bảng ") + table + Lang.T(" không có cột CameraID/camera_id."));
             if (!cols.ContainsKey("creationtime") && !cols.ContainsKey("createdat"))
-                throw new InvalidOperationException("Bảng " + table + " không có cột CreationTime/created_at.");
+                throw new InvalidOperationException(Lang.T("Bảng ") + table + Lang.T(" không có cột CreationTime/created_at."));
             vmsColumns = cols;
             vmsTable = Quote(schema) + "." + Quote(table);
         }
@@ -104,7 +104,7 @@ namespace STM_KhaiThac_AnNinh.Data.Repository
             if (point == null && !string.IsNullOrWhiteSpace(cameraName))
                 point = new PointInfo { Name = cameraName };   // sự kiện không lưu mã điểm giám sát: tìm camera theo tên camera của sự kiện
             if (point == null)
-                throw new InvalidOperationException("Không có điểm giám sát số " + pointCode + " trong CSDL chính.");
+                throw new InvalidOperationException(Lang.T("Không có điểm giám sát số ") + pointCode + Lang.T(" trong CSDL chính."));
 
             string ip = (point.Ip ?? "").Trim(), name = (point.Name ?? "").Trim();
             if (ip != "")
@@ -117,8 +117,8 @@ namespace STM_KhaiThac_AnNinh.Data.Repository
                 Guid? byName = v.QueryFirstOrDefault<Guid?>("select id from tbl_cameras where lower(name) = lower(@n) limit 1", new { n = name });
                 if (byName.HasValue) return byName.Value;
             }
-            throw new InvalidOperationException("Không tìm thấy camera trong CSDL ghi hình (vms.tbl_cameras) ứng với điểm giám sát số " + pointCode +
-                " (IP camera '" + ip + "', tên '" + name + "'). Cần khai báo camera này trong VMS với đúng IP hoặc tên.");
+            throw new InvalidOperationException(Lang.T("Không tìm thấy camera trong CSDL ghi hình (vms.tbl_cameras) ứng với điểm giám sát số ") + pointCode +
+                " (IP camera '" + ip + Lang.T("', tên '") + name + Lang.T("'). Cần khai báo camera này trong VMS với đúng IP hoặc tên."));
         }
 
         class PointInfo { public string Ip { get; set; } public string Name { get; set; } }

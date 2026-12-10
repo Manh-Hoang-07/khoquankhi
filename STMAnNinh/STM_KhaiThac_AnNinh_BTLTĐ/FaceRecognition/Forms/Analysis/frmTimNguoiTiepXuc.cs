@@ -40,6 +40,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Analysis
         public frmTimNguoiTiepXuc()
         {
             InitializeComponent();
+            Lang.Apply(this);
 
         }
 
@@ -209,7 +210,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Analysis
                 if (picKM.Image == null)
                 {
                     frmMessage frm = new frmMessage();
-                    frm.Message = "Chưa chọn khuôn mặt";
+                    frm.Message = Lang.T("Chưa chọn khuôn mặt");
                     frm.ShowDialog();
 
                     picLoading.Visible = false;
@@ -242,7 +243,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Analysis
                     if ((dateTo - dateFrom).TotalDays > 30 * AppState.configs.soThangLuuDuLieuFaceSearch)
                     {
                         frmMessage frm = new frmMessage();
-                        frm.Message = "Báo cáo đối chiếu giới hạn tìm kiếm trong " + AppState.configs.soThangLuuDuLieuFaceSearch + " tháng";
+                        frm.Message = Lang.T("Báo cáo đối chiếu giới hạn tìm kiếm trong ") + AppState.configs.soThangLuuDuLieuFaceSearch + Lang.T(" tháng");
                         frm.ShowDialog();
                     }
                     else
@@ -256,7 +257,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Analysis
                     }
 
 
-                    printTitle1 = "Từ " + dateFrom.ToString("dd/MM/yyyy HH:mm:ss") + " đến " + dateTo.ToString("dd/MM/yyyy HH:mm:ss");
+                    printTitle1 = Lang.T("Từ ") + dateFrom.ToString("dd/MM/yyyy HH:mm:ss") + Lang.T(" đến ") + dateTo.ToString("dd/MM/yyyy HH:mm:ss");
                 }
             }
             catch (Exception ex)
@@ -854,7 +855,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Analysis
                         {
 
                             frmMessage frm = new frmMessage();
-                            frm.Message = "Không có khuôn mặt trùng khớp";
+                            frm.Message = Lang.T("Không có khuôn mặt trùng khớp");
                             frm.ShowDialog();
                         }
                     }
@@ -982,7 +983,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Analysis
                     }
                 }
                 else
-                    MessageBox.Show("có lỗi kết nối với máy chủ");
+                    MessageBox.Show(Lang.T("có lỗi kết nối với máy chủ"));
 
             }
             catch (Exception ex)

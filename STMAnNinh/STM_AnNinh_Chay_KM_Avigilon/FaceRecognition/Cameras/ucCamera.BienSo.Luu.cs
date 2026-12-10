@@ -309,6 +309,7 @@ namespace STM_AnNinh.Cameras
                         LuuBienSoVaoElasticSearch(bsLuuES, ref idElasticBienSo, ngayGio);
 
                         TaoEventRaMainForm(objectLuuES.chiTietJsonBienSoAI, bsLuuES, idElasticBienSo, ngayGio);
+                        XepThongBaoBienSo(bsLuuES, ngayGio);
                     }
                 }
                 else
@@ -374,6 +375,32 @@ namespace STM_AnNinh.Cameras
                 Configuration.logger.Error(ex.ToString());
             }
         }
+        /// <summary>Biển số đối chiếu thành công với danh sách biển số cảnh báo: xếp vào hàng đợi gửi thông báo (Email / Zalo / SMS). Không làm chậm luồng lưu biển số.</summary>
+        private void XepThongBaoBienSo(BienSoLuuES biensoluu, DateTime ngayGio)
+        {
+            if (!biensoluu.IsDoiChieuThanhCong || !StaticPool.isCoBienSo) return;
+            string bienSo = biensoluu.PlateNumber, viTri = biensoluu.ViTri, tenDoiTuong = biensoluu.HoTenDoiTuong, donVi = biensoluu.RegDonViCanCanhBao;
+            string anh = biensoluu.PathImagePhuongTien;
+            int camId = biensoluu.CamID;
+            System.Threading.Tasks.Task.Run(() =>
+            {
+                try
+                {
+                    string cam = string.IsNullOrWhiteSpace(viTri) ? "Cam " + camId : viTri;
+                    string subject = "CANH BAO BIEN SO " + bienSo + " - " + cam;
+                    string body = "Bien so: " + bienSo + (string.IsNullOrWhiteSpace(tenDoiTuong) ? "" : " (" + tenDoiTuong + ")") +
+                                  "\nCamera: " + cam + "\nThoi gian: " + ngayGio.ToString("HH:mm:ss dd/MM/yyyy") +
+                                  (string.IsNullOrWhiteSpace(donVi) ? "" : "\nDon vi can canh bao: " + donVi);
+                    STM_AnNinh.Integration.Notify.NotifyQueue.EnqueueAlert(AppState.configs.db, "plate_alert", 0,
+                        STM_AnNinh.Integration.Notify.NotifyQueue.TypePlate, "plate:" + bienSo, subject, body, STM_AnNinh.Integration.Notify.NotifyQueue.ImageForQueue(anh, AppState.configs.ipMayTinh));
+                }
+                catch (Exception ex)
+                {
+                    Configuration.logger.Error("Xếp thông báo biển số: " + ex.Message);
+                }
+            });
+        }
+
         private void TaoEventRaMainForm(List<BienSoAI> chiTietJsonBienSoAI, BienSoLuuES biensoluu, string idElasticBienSo, DateTime ngayGio)
         {
             try

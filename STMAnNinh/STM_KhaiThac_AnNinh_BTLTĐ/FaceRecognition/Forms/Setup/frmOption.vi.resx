@@ -165,7 +165,7 @@
     <value>121, 28</value>
   </data>
   <data name="btnEmail.Text" xml:space="preserve">
-    <value>Thiết lập Email</value>
+    <value>Thiết lập</value>
   </data>
   <assembly alias="mscorlib" name="mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089" />
   <data name="btnEmail.Visible" type="System.Boolean, mscorlib">
@@ -181,24 +181,9 @@
     <value>121, 28</value>
   </data>
   <data name="btnSMS.Text" xml:space="preserve">
-    <value>Thiết lập SMS</value>
+    <value>Thiết lập</value>
   </data>
   <data name="btnSMS.Visible" type="System.Boolean, mscorlib">
-    <value>False</value>
-  </data>
-  <data name="btnIO.ImageAlign" type="System.Drawing.ContentAlignment, System.Drawing">
-    <value>MiddleLeft</value>
-  </data>
-  <data name="btnIO.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
-    <value>NoControl</value>
-  </data>
-  <data name="btnIO.Size" type="System.Drawing.Size, System.Drawing">
-    <value>121, 28</value>
-  </data>
-  <data name="btnIO.Text" xml:space="preserve">
-    <value>Thiết lập I/O</value>
-  </data>
-  <data name="btnIO.Visible" type="System.Boolean, mscorlib">
     <value>False</value>
   </data>
   <data name="chkEmail.AutoSize" type="System.Boolean, mscorlib">
@@ -213,11 +198,8 @@
   <data name="chkEmail.Margin" type="System.Windows.Forms.Padding, System.Windows.Forms">
     <value>4, 4, 4, 4</value>
   </data>
-  <data name="chkEmail.Size" type="System.Drawing.Size, System.Drawing">
-    <value>196, 21</value>
-  </data>
   <data name="chkEmail.Text" xml:space="preserve">
-    <value>Thiết lập cảnh báo qua Email</value>
+    <value>Gửi cảnh báo qua Email</value>
   </data>
   <data name="chkSMS.Font" type="System.Drawing.Font, System.Drawing">
     <value>Segoe UI, 9.75pt</value>
@@ -228,26 +210,8 @@
   <data name="chkSMS.Margin" type="System.Windows.Forms.Padding, System.Windows.Forms">
     <value>4, 4, 4, 4</value>
   </data>
-  <data name="chkSMS.Size" type="System.Drawing.Size, System.Drawing">
-    <value>191, 21</value>
-  </data>
   <data name="chkSMS.Text" xml:space="preserve">
-    <value>Thiết lập cảnh báo qua SMS</value>
-  </data>
-  <data name="chkIO.Font" type="System.Drawing.Font, System.Drawing">
-    <value>Segoe UI, 9.75pt</value>
-  </data>
-  <data name="chkIO.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
-    <value>NoControl</value>
-  </data>
-  <data name="chkIO.Margin" type="System.Windows.Forms.Padding, System.Windows.Forms">
-    <value>4, 4, 4, 4</value>
-  </data>
-  <data name="chkIO.Size" type="System.Drawing.Size, System.Drawing">
-    <value>99, 21</value>
-  </data>
-  <data name="chkIO.Text" xml:space="preserve">
-    <value>Thiết lập I/O</value>
+    <value>Gửi cảnh báo qua SMS</value>
   </data>
   <data name="chkKhoiDongLaiPMLuc0Gio.Location" type="System.Drawing.Point, System.Drawing">
     <value>24, 235</value>
@@ -2552,6 +2516,6 @@
     <value>Inherit</value>
   </data>
   <data name="$this.Text" xml:space="preserve">
-    <value>Tùy chọn </value>
+    <value>TÙY CHỌN</value>
   </data>
 </root>

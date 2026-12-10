@@ -22,6 +22,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports
         public frmBCLogHeThong()
         {
             InitializeComponent();
+            Lang.Apply(this);
             PermissionGuard.ApplyTo(this);   // ẩn nút xuất dữ liệu nếu không có quyền
 
             if (En)

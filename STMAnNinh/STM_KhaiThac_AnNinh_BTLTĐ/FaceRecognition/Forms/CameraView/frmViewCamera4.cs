@@ -19,6 +19,7 @@ namespace STM_KhaiThac_AnNinh.Forms.CameraView
         public frmViewCamera4()
         {
             InitializeComponent();
+            Lang.Apply(this);
         }
 
         private void frmBlackList_Load(object sender, EventArgs e)

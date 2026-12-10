@@ -31,8 +31,8 @@ namespace STM_KhaiThac_AnNinh.Core
         private static int NoticePos = 0;
         public static bool PrintDateTime = false;
         private static bool isPrintDateTime = false;
-        private static string dateTimeString = "Ngày .... tháng .... năm ....";
-        private static string personReview = "Người thống kê";
+        private static string dateTimeString = Lang.T("Ngày .... tháng .... năm ....");
+        private static string personReview = Lang.T("Người thống kê");
         private static bool isPrintLastPageNumber = false;
 
         private static int TotalWidth;          // Summation of Columns widths

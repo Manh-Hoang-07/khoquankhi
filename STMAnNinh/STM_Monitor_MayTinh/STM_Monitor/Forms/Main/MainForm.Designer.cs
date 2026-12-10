@@ -76,6 +76,12 @@
             this.lblDiskData = new System.Windows.Forms.Label();
             this.lblRam = new System.Windows.Forms.Label();
             this.lblDiskSSD = new System.Windows.Forms.Label();
+            this.lblNameCPU = new System.Windows.Forms.Label();
+            this.lblNameRam = new System.Windows.Forms.Label();
+            this.lblNameNetworkDownload = new System.Windows.Forms.Label();
+            this.lblNameNetworkUpload = new System.Windows.Forms.Label();
+            this.lblNameDiskSSD = new System.Windows.Forms.Label();
+            this.lblNameDiskData = new System.Windows.Forms.Label();
             this.databaseWorker = new System.ComponentModel.BackgroundWorker();
             this.contextMenuStrip1 = new System.Windows.Forms.ContextMenuStrip(this.components);
             this.mởToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
@@ -103,6 +109,7 @@
             this.toolStripStatusLabel1});
             this.statusStrip1.Location = new System.Drawing.Point(0, 499);
             this.statusStrip1.Name = "statusStrip1";
+            this.statusStrip1.BackColor = System.Drawing.Color.White;
             this.statusStrip1.Padding = new System.Windows.Forms.Padding(1, 0, 16, 0);
             this.statusStrip1.Size = new System.Drawing.Size(850, 22);
             this.statusStrip1.TabIndex = 78;
@@ -168,6 +175,7 @@
             this.miAbout});
             this.menuStrip1.Location = new System.Drawing.Point(0, 0);
             this.menuStrip1.Name = "menuStrip1";
+            this.menuStrip1.BackColor = System.Drawing.Color.White;
             this.menuStrip1.Padding = new System.Windows.Forms.Padding(7, 2, 0, 2);
             this.menuStrip1.Size = new System.Drawing.Size(850, 25);
             this.menuStrip1.TabIndex = 79;
@@ -217,8 +225,8 @@
             // tssGioiThieu
             // 
             this.tssGioiThieu.Name = "tssGioiThieu";
-            this.tssGioiThieu.Size = new System.Drawing.Size(75, 21);
-            this.tssGioiThieu.Text = "Giới thiệu";
+            this.tssGioiThieu.Size = new System.Drawing.Size(90, 21);
+            this.tssGioiThieu.Text = "GIỚI THIỆU";
             this.tssGioiThieu.Click += new System.EventHandler(this.tssGioiThieu_Click);
             // 
             // miAbout
@@ -248,7 +256,7 @@
             // lblGiamSat1
             // 
             this.lblGiamSat1.AutoSize = true;
-            this.lblGiamSat1.Location = new System.Drawing.Point(3, 31);
+            this.lblGiamSat1.Location = new System.Drawing.Point(3, 28);
             this.lblGiamSat1.Name = "lblGiamSat1";
             this.lblGiamSat1.Size = new System.Drawing.Size(113, 20);
             this.lblGiamSat1.TabIndex = 80;
@@ -311,7 +319,7 @@
             // lblGiamSat2
             // 
             this.lblGiamSat2.AutoSize = true;
-            this.lblGiamSat2.Location = new System.Drawing.Point(3, 31);
+            this.lblGiamSat2.Location = new System.Drawing.Point(3, 28);
             this.lblGiamSat2.Name = "lblGiamSat2";
             this.lblGiamSat2.Size = new System.Drawing.Size(113, 20);
             this.lblGiamSat2.TabIndex = 80;
@@ -339,7 +347,7 @@
             // lblGiamSat3
             // 
             this.lblGiamSat3.AutoSize = true;
-            this.lblGiamSat3.Location = new System.Drawing.Point(3, 31);
+            this.lblGiamSat3.Location = new System.Drawing.Point(3, 28);
             this.lblGiamSat3.Name = "lblGiamSat3";
             this.lblGiamSat3.Size = new System.Drawing.Size(113, 20);
             this.lblGiamSat3.TabIndex = 80;
@@ -411,6 +419,12 @@
             // panel4
             // 
             this.panel4.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.panel4.Controls.Add(this.lblNameCPU);
+            this.panel4.Controls.Add(this.lblNameRam);
+            this.panel4.Controls.Add(this.lblNameNetworkDownload);
+            this.panel4.Controls.Add(this.lblNameNetworkUpload);
+            this.panel4.Controls.Add(this.lblNameDiskSSD);
+            this.panel4.Controls.Add(this.lblNameDiskData);
             this.panel4.Controls.Add(this.lblTenMayTinh);
             this.panel4.Controls.Add(this.lblNetworkDownload);
             this.panel4.Controls.Add(this.lblNetworkUpload);
@@ -426,11 +440,11 @@
             // 
             // lblTenMayTinh
             // 
-            this.lblTenMayTinh.Font = new System.Drawing.Font("Times New Roman", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblTenMayTinh.Font = new System.Drawing.Font("Segoe UI", 11.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblTenMayTinh.ForeColor = System.Drawing.Color.Black;
-            this.lblTenMayTinh.Location = new System.Drawing.Point(-1, 39);
+            this.lblTenMayTinh.Location = new System.Drawing.Point(0, 39);
             this.lblTenMayTinh.Name = "lblTenMayTinh";
-            this.lblTenMayTinh.Size = new System.Drawing.Size(324, 35);
+            this.lblTenMayTinh.Size = new System.Drawing.Size(322, 35);
             this.lblTenMayTinh.TabIndex = 303;
             this.lblTenMayTinh.Text = "...";
             this.lblTenMayTinh.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
@@ -438,32 +452,32 @@
             // lblNetworkDownload
             // 
             this.lblNetworkDownload.AutoSize = true;
-            this.lblNetworkDownload.Font = new System.Drawing.Font("Times New Roman", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblNetworkDownload.Font = new System.Drawing.Font("Segoe UI", 11.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblNetworkDownload.ForeColor = System.Drawing.Color.Black;
-            this.lblNetworkDownload.Location = new System.Drawing.Point(14, 155);
+            this.lblNetworkDownload.Location = new System.Drawing.Point(170, 155);
             this.lblNetworkDownload.Name = "lblNetworkDownload";
             this.lblNetworkDownload.Size = new System.Drawing.Size(124, 19);
             this.lblNetworkDownload.TabIndex = 301;
-            this.lblNetworkDownload.Text = "MẠNG Download";
+            this.lblNetworkDownload.Text = "-";
             this.lblNetworkDownload.TextAlign = System.Drawing.ContentAlignment.TopRight;
             // 
             // lblNetworkUpload
             // 
             this.lblNetworkUpload.AutoSize = true;
-            this.lblNetworkUpload.Font = new System.Drawing.Font("Times New Roman", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblNetworkUpload.Font = new System.Drawing.Font("Segoe UI", 11.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblNetworkUpload.ForeColor = System.Drawing.Color.Black;
-            this.lblNetworkUpload.Location = new System.Drawing.Point(14, 186);
+            this.lblNetworkUpload.Location = new System.Drawing.Point(170, 186);
             this.lblNetworkUpload.Name = "lblNetworkUpload";
             this.lblNetworkUpload.Size = new System.Drawing.Size(106, 19);
             this.lblNetworkUpload.TabIndex = 302;
-            this.lblNetworkUpload.Text = "MẠNG Upload";
+            this.lblNetworkUpload.Text = "-";
             this.lblNetworkUpload.TextAlign = System.Drawing.ContentAlignment.TopRight;
             // 
             // lblIPMay
             // 
             this.lblIPMay.BackColor = System.Drawing.Color.LightGreen;
             this.lblIPMay.Dock = System.Windows.Forms.DockStyle.Top;
-            this.lblIPMay.Font = new System.Drawing.Font("Times New Roman", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblIPMay.Font = new System.Drawing.Font("Segoe UI", 11.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblIPMay.ForeColor = System.Drawing.Color.Black;
             this.lblIPMay.Location = new System.Drawing.Point(0, 0);
             this.lblIPMay.Name = "lblIPMay";
@@ -475,50 +489,98 @@
             // lblCPU
             // 
             this.lblCPU.AutoSize = true;
-            this.lblCPU.Font = new System.Drawing.Font("Times New Roman", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblCPU.Font = new System.Drawing.Font("Segoe UI", 11.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblCPU.ForeColor = System.Drawing.Color.Black;
-            this.lblCPU.Location = new System.Drawing.Point(14, 93);
+            this.lblCPU.Location = new System.Drawing.Point(170, 93);
             this.lblCPU.Name = "lblCPU";
             this.lblCPU.Size = new System.Drawing.Size(40, 19);
             this.lblCPU.TabIndex = 296;
-            this.lblCPU.Text = "CPU";
+            this.lblCPU.Text = "-";
             this.lblCPU.TextAlign = System.Drawing.ContentAlignment.TopRight;
             // 
             // lblDiskData
             // 
             this.lblDiskData.AutoSize = true;
-            this.lblDiskData.Font = new System.Drawing.Font("Times New Roman", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblDiskData.Font = new System.Drawing.Font("Segoe UI", 11.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblDiskData.ForeColor = System.Drawing.Color.Black;
-            this.lblDiskData.Location = new System.Drawing.Point(14, 254);
+            this.lblDiskData.Location = new System.Drawing.Point(170, 254);
             this.lblDiskData.Name = "lblDiskData";
             this.lblDiskData.Size = new System.Drawing.Size(138, 19);
             this.lblDiskData.TabIndex = 299;
-            this.lblDiskData.Text = "Ổ CỨNG DATA (D)";
+            this.lblDiskData.Text = "-";
             this.lblDiskData.TextAlign = System.Drawing.ContentAlignment.TopRight;
             // 
             // lblRam
             // 
             this.lblRam.AutoSize = true;
-            this.lblRam.Font = new System.Drawing.Font("Times New Roman", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblRam.Font = new System.Drawing.Font("Segoe UI", 11.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblRam.ForeColor = System.Drawing.Color.Black;
-            this.lblRam.Location = new System.Drawing.Point(14, 124);
+            this.lblRam.Location = new System.Drawing.Point(170, 124);
             this.lblRam.Name = "lblRam";
             this.lblRam.Size = new System.Drawing.Size(44, 19);
             this.lblRam.TabIndex = 297;
-            this.lblRam.Text = "RAM";
+            this.lblRam.Text = "-";
             this.lblRam.TextAlign = System.Drawing.ContentAlignment.TopRight;
             // 
             // lblDiskSSD
             // 
             this.lblDiskSSD.AutoSize = true;
-            this.lblDiskSSD.Font = new System.Drawing.Font("Times New Roman", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblDiskSSD.Font = new System.Drawing.Font("Segoe UI", 11.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblDiskSSD.ForeColor = System.Drawing.Color.Black;
-            this.lblDiskSSD.Location = new System.Drawing.Point(14, 221);
+            this.lblDiskSSD.Location = new System.Drawing.Point(170, 221);
             this.lblDiskSSD.Name = "lblDiskSSD";
             this.lblDiskSSD.Size = new System.Drawing.Size(129, 19);
             this.lblDiskSSD.TabIndex = 298;
-            this.lblDiskSSD.Text = "Ổ CỨNG SSD (C)";
+            this.lblDiskSSD.Text = "-";
             this.lblDiskSSD.TextAlign = System.Drawing.ContentAlignment.TopRight;
+            // 
+            // lblNameCPU
+            // 
+            this.lblNameCPU.AutoSize = true;
+            this.lblNameCPU.Location = new System.Drawing.Point(14, 93);
+            this.lblNameCPU.Name = "lblNameCPU";
+            this.lblNameCPU.TabIndex = 304;
+            this.lblNameCPU.Text = "CPU";
+            // 
+            // lblNameRam
+            // 
+            this.lblNameRam.AutoSize = true;
+            this.lblNameRam.Location = new System.Drawing.Point(14, 124);
+            this.lblNameRam.Name = "lblNameRam";
+            this.lblNameRam.TabIndex = 305;
+            this.lblNameRam.Text = "RAM";
+            // 
+            // lblNameNetworkDownload
+            // 
+            this.lblNameNetworkDownload.AutoSize = true;
+            this.lblNameNetworkDownload.Location = new System.Drawing.Point(14, 155);
+            this.lblNameNetworkDownload.Name = "lblNameNetworkDownload";
+            this.lblNameNetworkDownload.TabIndex = 306;
+            this.lblNameNetworkDownload.Text = "Download";
+            // 
+            // lblNameNetworkUpload
+            // 
+            this.lblNameNetworkUpload.AutoSize = true;
+            this.lblNameNetworkUpload.Location = new System.Drawing.Point(14, 186);
+            this.lblNameNetworkUpload.Name = "lblNameNetworkUpload";
+            this.lblNameNetworkUpload.TabIndex = 307;
+            this.lblNameNetworkUpload.Text = "Upload";
+            // 
+            // lblNameDiskSSD
+            // 
+            this.lblNameDiskSSD.AutoSize = true;
+            this.lblNameDiskSSD.Location = new System.Drawing.Point(14, 221);
+            this.lblNameDiskSSD.Name = "lblNameDiskSSD";
+            this.lblNameDiskSSD.TabIndex = 308;
+            this.lblNameDiskSSD.Text = "Ổ CỨNG SSD (C)";
+            // 
+            // lblNameDiskData
+            // 
+            this.lblNameDiskData.AutoSize = true;
+            this.lblNameDiskData.Location = new System.Drawing.Point(14, 254);
+            this.lblNameDiskData.Name = "lblNameDiskData";
+            this.lblNameDiskData.TabIndex = 309;
+            this.lblNameDiskData.Text = "Ổ CỨNG DATA (D)";
             // 
             // databaseWorker
             // 
@@ -548,9 +610,10 @@
             // 
             // MainForm
             // 
-            this.AutoScaleDimensions = new System.Drawing.SizeF(9F, 20F);
+            this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 20F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(850, 521);
+            this.BackColor = System.Drawing.Color.White;
             this.Controls.Add(this.panel4);
             this.Controls.Add(this.btnXoaTranIndexES);
             this.Controls.Add(this.btnDBTime);
@@ -563,7 +626,7 @@
             this.Controls.Add(this.lblLichKhoiDong);
             this.Controls.Add(this.statusStrip1);
             this.Controls.Add(this.menuStrip1);
-            this.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.Font = new System.Drawing.Font("Segoe UI", 11.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedDialog;
             this.Icon = ((System.Drawing.Icon)(resources.GetObject("$this.Icon")));
             this.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
@@ -637,6 +700,12 @@
         public System.Windows.Forms.Label lblRam;
         public System.Windows.Forms.Label lblDiskSSD;
         public System.Windows.Forms.Label lblTenMayTinh;
+        private System.Windows.Forms.Label lblNameCPU;
+        private System.Windows.Forms.Label lblNameRam;
+        private System.Windows.Forms.Label lblNameNetworkDownload;
+        private System.Windows.Forms.Label lblNameNetworkUpload;
+        private System.Windows.Forms.Label lblNameDiskSSD;
+        private System.Windows.Forms.Label lblNameDiskData;
         private System.Windows.Forms.ToolStripStatusLabel tsMainDatabaseStatus;
         private System.ComponentModel.BackgroundWorker databaseWorker;
         private System.Windows.Forms.ToolStripMenuItem tssGioiThieu;

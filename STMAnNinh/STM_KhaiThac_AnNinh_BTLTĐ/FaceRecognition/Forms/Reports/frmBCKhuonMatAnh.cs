@@ -14,6 +14,7 @@ using Nest;
 using System.ComponentModel.Design;
 using STM_KhaiThac_AnNinh.Controls;
 using STM_KhaiThac_AnNinh.Core;
+using STM_KhaiThac_AnNinh.Core.Reports;
 using STM_KhaiThac_AnNinh.Data.Repository;
 using STM_KhaiThac_AnNinh.Forms.Main;
 using STM_KhaiThac_AnNinh.Forms.Employees;
@@ -27,13 +28,26 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports
         public frmBCKhuonMatAnh()
         {
             InitializeComponent();
-
+            Lang.Apply(this);
+            ApplyLanguage();
         }
-   
+
+        /// <summary>Chữ tiếng Anh cho các mục đã đổi chữ trong Designer (bản tiếng Việt nằm trong Designer).</summary>
+        void ApplyLanguage()
+        {
+            if (!ReportText.En) return;
+            Text = "Face photo report";
+            lblTieuDe.Text = "Face photos";
+            lblDailySummary.Text = "Daily summary";
+        }
+
+        // true khi nơi mở form (phân tích video) đã đặt sẵn khoảng thời gian: lần tìm đầu dùng khoảng đó thay cho bộ chọn thời gian
+        bool useExternalRange = false;
+
         public string TenVideo
-        { 
-            set 
-            { 
+        {
+            set
+            {
                 cbxHienThi.SelectedIndex = 3;
             }
         }
@@ -44,6 +58,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports
             {
                 dtpDateFrom.Value = value;
                 dtpTimeFrom.Value = value;
+                useExternalRange = true;
             }
         }
 
@@ -53,6 +68,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports
             {
                 dtpDateTo.Value = value;
                 dtpTimeTo.Value = value;
+                useExternalRange = true;
             }
         }
 
@@ -72,9 +88,8 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports
                 cboNhom.Items.Insert(0, StaticPool.language != "en-US" ? "Tất cả" : "All");
             }
 
-            lblTieuDe.BackColor =
-            lblDieuKienTimKiem.BackColor =
-            StaticPool.SilverSeaColors.Color_PanelTop;
+            pageRows = AppState.configs.soKhuonMatPhanTrang;
+            refreshPagination();
 
             dataGridView1.RowsDefaultCellStyle.WrapMode = DataGridViewTriState.True;
             dataGridView1.AutoSizeRowsMode = DataGridViewAutoSizeRowsMode.AllCellsExceptHeaders;
@@ -103,8 +118,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports
         {
             dataGridView1.Columns[3].Visible = true;
             dataGridView1.Columns[4].Visible = true;
-            panelKM.Visible = true;
-            lblTieuDe.Text = StaticPool.language != "en-US" ? "Danh sách khuôn mặt" : "FACES";
+            lblTieuDe.Text = ReportText.T("Danh sách ảnh khuôn mặt", "Face photos");
         }
 
 
@@ -176,10 +190,28 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports
         int chonKinh = 0;//0-tat ca, 1-kinh trang,2-kinh ram,3-trang+ram, 4-Khong kinh
         private void btnRunReport_Click(object sender, EventArgs e)
         {
+            // khoảng thời gian lấy từ bộ chọn thời gian; phần tìm kiếm bên dưới vẫn đọc các ô ngày/giờ cũ (đang ẩn)
+            if (useExternalRange)
+                useExternalRange = false;   // lần tìm tự động khi mở từ phân tích video: giữ khoảng đã đặt sẵn
+            else
+            {
+                if (!time.IsValid)
+                {
+                    MessageBox.Show(ReportText.T("Thời gian bắt đầu phải trước thời gian kết thúc.", "Start time must be before end time."), StaticPool.Information, MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    return;
+                }
+                dtpDateFrom.Value = time.From.Date;
+                dtpTimeFrom.Value = time.From;
+                dtpDateTo.Value = time.To.Date;
+                dtpTimeTo.Value = time.To;
+            }
             try
             {
                 dataGridView1.Rows.Clear();
                 xacNhanXoa = false;
+                tongsoViPham = 0;
+                currentPage = 1;
+                refreshPagination();
 
                 isCoGomNhom = chkGomNhom.Checked;
                 chonKhauTrang = cboKhauTrang.SelectedIndex;
@@ -750,83 +782,25 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports
             }
         }
 
-        //Method that handles the pagination button clicks
-        private void ToolStripButtonClick(object sender, EventArgs e)
+        /// <summary>Người dùng chọn trang trên thanh phân trang: hiện ảnh của trang đó (danh sách ảnh đã tải sẵn).</summary>
+        private void pager_PageRequested(object sender, int page)
         {
             try
             {
-                ToolStripButton ToolStripButton = ((ToolStripButton)sender);
-
-                //Determining the current page
-                if (ToolStripButton == btnBackward)
-                    currentPage--;
-                else if (ToolStripButton == btnForward)
-                    currentPage++;
-                else if (ToolStripButton == btnLast)
-                    currentPage = pagesCount;
-                else if (ToolStripButton == btnFirst)
-                    currentPage = 1;
-                else
-                    currentPage = Convert.ToInt32(ToolStripButton.Text, CultureInfo.InvariantCulture);
-
-                if (currentPage < 1)
-                    currentPage = 1;
-                else if (currentPage > pagesCount)
-                    currentPage = pagesCount;
-
-                //Rebind the Datagridview with the data.
+                currentPage = Math.Max(1, Math.Min(page, Math.Max(1, pagesCount)));
                 rebindGridForPageChange();
-
-                //Change the pagiantions buttons according to page number
                 refreshPagination();
             }
-            catch (Exception)
-            { }
+            catch (Exception ex)
+            {
+                Configuration.logger.Error(ex.ToString());
+            }
         }
 
         private void refreshPagination()
         {
-            ToolStripButton[] items = new ToolStripButton[] { toolStripButton1, toolStripButton2, toolStripButton3, toolStripButton4, toolStripButton5 };
-
-            //pageStartIndex contains the first button number of pagination.
-            int pageStartIndex = 1;
-
-            if (pagesCount > 5 && currentPage > 2)
-                pageStartIndex = currentPage - 2;
-
-            if (pagesCount > 5 && currentPage > pagesCount - 2)
-                pageStartIndex = pagesCount - 4;
-
-            for (int i = pageStartIndex; i < pageStartIndex + 5; i++)
-            {
-                if (i > pagesCount)
-                {
-                    items[i - pageStartIndex].Visible = false;
-                }
-                else
-                {
-                    items[i - pageStartIndex].Visible = true;
-
-                    //Changing the page numbers
-                    items[i - pageStartIndex].Text = i.ToString(CultureInfo.InvariantCulture);
-                    if (items[i - pageStartIndex].Text == currentPage.ToString())
-                    {
-                        items[i - pageStartIndex].BackColor = Color.Green;
-                    }
-                    else items[i - pageStartIndex].BackColor = Color.White;
-                }
-            }
-
-            //Enabling or Disalbing pagination first, last, previous , next buttons
-            if (currentPage == 1)
-                btnBackward.Enabled = btnFirst.Enabled = false;
-            else
-                btnBackward.Enabled = btnFirst.Enabled = true;
-
-            if (currentPage == pagesCount)
-                btnForward.Enabled = btnLast.Enabled = false;
-            else
-                btnForward.Enabled = btnLast.Enabled = true;
+            pager.PageSize = Math.Max(1, pageRows);
+            pager.Set(tongsoViPham, currentPage);
         }
 
         #endregion

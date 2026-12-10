@@ -248,6 +248,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Vehicles
         public frmChiTietXeCB()
         {
             InitializeComponent();
+            Lang.Apply(this);
             if (StaticPool.language == "en-US")
             {
                 Text = "Vehicle information";
@@ -442,13 +443,13 @@ namespace STM_KhaiThac_AnNinh.Forms.Vehicles
             if (plateNumber == "")
             {
                 frmMessage frm = new frmMessage();
-                frm.Message = "Chưa gõ biển số xe";
+                frm.Message = Lang.T("Chưa gõ biển số xe");
                 frm.ShowDialog();
             }
             else if (plateNumber.Length < 8)
             {
                 frmMessage frm = new frmMessage();
-                frm.Message = "Biển số chưa đúng đúng định dạng";
+                frm.Message = Lang.T("Biển số chưa đúng đúng định dạng");
                 frm.ShowDialog();
             }
             else

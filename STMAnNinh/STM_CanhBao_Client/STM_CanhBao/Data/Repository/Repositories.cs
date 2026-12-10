@@ -19,10 +19,30 @@ namespace STM_CanhBao.Data.Repository
     {
         public IoModuleRepository(Db db) : base(db) { }
 
-        /// <summary>Đã có bộ IO khác (id khác exceptId) dùng cùng IP và cổng chưa.</summary>
+        /// <summary>Đã có bộ IO khác (id khác exceptId) dùng cùng IP và cổng (qua mạng) chưa.</summary>
         public bool IpExists(string ip, int port, long exceptId)
         {
-            return Db.Scalar<long>("select count(*) from tbl_io_modules where ip = @ip and port = @port and id <> @id", new { ip, port, id = exceptId }) > 0;
+            return Db.Scalar<long>("select count(*) from tbl_io_modules where connection_type = 'tcp' and ip = @ip and port = @port and id <> @id", new { ip, port, id = exceptId }) > 0;
+        }
+
+        /// <summary>Đã có bộ IO khác dùng cùng cổng COM và địa chỉ thiết bị chưa.</summary>
+        public bool ComExists(int comPort, int unitId, long exceptId)
+        {
+            return Db.Scalar<long>("select count(*) from tbl_io_modules where connection_type = 'serial' and com_port = @comPort and unit_id = @unitId and id <> @id", new { comPort, unitId, id = exceptId }) > 0;
+        }
+
+        /// <summary>Số loại cảnh báo đang bật loa qua bộ IO này (bảng tbl_speaker_relays của CMS-AIS; 0 nếu chưa có bảng).</summary>
+        public int CountSpeakerRelays(long moduleId)
+        {
+            if (!Db.Scalar<bool>("select to_regclass('tbl_speaker_relays') is not null")) return 0;
+            return Db.Scalar<int>("select count(*) from tbl_speaker_relays where io_module_id = @id", new { id = moduleId });
+        }
+
+        /// <summary>Danh mục mẫu bộ IO (tbl_io_module_types); rỗng nếu chưa có bảng.</summary>
+        public List<IoModuleTypeRecord> GetTypes()
+        {
+            if (!Db.Scalar<bool>("select to_regclass('tbl_io_module_types') is not null")) return new List<IoModuleTypeRecord>();
+            return Db.Query<IoModuleTypeRecord>("select * from tbl_io_module_types order by sort_order, model");
         }
 
         /// <summary>Số điểm báo động đang dùng bộ IO này.</summary>

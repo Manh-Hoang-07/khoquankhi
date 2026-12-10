@@ -1,11 +1,8 @@
 using System;
-using System.Collections.Generic;
-using System.ComponentModel;
-using System.Data;
 using System.Drawing;
 using System.Linq;
-using System.Text;
 using System.Windows.Forms;
+using STM_CanhBao.Controls;
 using STM_CanhBao.Core;
 using STM_CanhBao.Forms.Main;
 using STM_CanhBao.Models.Domain;
@@ -13,23 +10,21 @@ using STM_CanhBao.Models.Domain;
 namespace STM_CanhBao.Forms.Setup
 {
     /// <summary>
-    /// Danh sách bộ IO (menu Khai báo &gt; Bộ IO): mỗi dòng có biểu tượng Sửa và Xóa, nút "+ Thêm mới" ở trên.
+    /// Danh sách bộ IO (menu Khai báo &gt; Bộ IO): tìm kiếm + nút Thêm ở trên, Sửa/Xóa là icon trên từng dòng.
     /// Tủ kỹ thuật chỉ chọn các bộ IO khai báo ở đây.
     /// </summary>
     public partial class frmBoIO : Form
     {
         public bool isCoThayDoi = false;
-        Bitmap iconSua = RowIcons.Edit(Color.FromArgb(70, 80, 95));
-        Bitmap iconXoa = RowIcons.Delete(Color.FromArgb(180, 35, 24));
 
         public frmBoIO()
         {
             InitializeComponent();
-            colSua.DefaultCellStyle.NullValue = null;
-            colXoa.DefaultCellStyle.NullValue = null;
-            colSua.Image = iconSua;
-            colXoa.Image = iconXoa;
-            lblThongBao.MaximumSize = new Size(720, 0);   // thông báo dài thì xuống dòng
+            AppTheme.SetActionIcon(colSua, AppTheme.EditBitmap, "Sửa bộ IO");
+            AppTheme.SetActionIcon(colXoa, AppTheme.DeleteBitmap, "Xóa bộ IO");
+            AppTheme.EnableActionColumns(dgv);
+            AppTheme.SetPlaceholder(txtSearch, "Tìm theo tên, IP, loại bộ IO...");
+            lblThongBao.MaximumSize = new Size(ClientSize.Width - 160, 0);   // thông báo dài thì xuống dòng
         }
 
         private void frmBoIO_Load(object sender, EventArgs e)
@@ -41,19 +36,18 @@ namespace STM_CanhBao.Forms.Setup
         private void HienThi()
         {
             AppState.configs.DisplayIoModules(dgv);
-            foreach (DataGridViewRow row in dgv.Rows)
-            {
-                row.Cells[colSua.Index].Value = iconSua;
-                row.Cells[colXoa.Index].Value = iconXoa;
-                row.Cells[colSua.Index].ToolTipText = "Sửa";
-                row.Cells[colXoa.Index].ToolTipText = "Xóa";
-            }
+            ListFilter.Apply(dgv, txtSearch.Text);
+            dgv.ClearSelection();
+        }
+
+        private void txtSearch_TextChanged(object sender, EventArgs e)
+        {
+            ListFilter.Apply(dgv, txtSearch.Text);
         }
 
         private void ThongBao(string text, bool loi)
         {
-            lblThongBao.ForeColor = loi ? Color.Firebrick : Color.SeaGreen;
-            lblThongBao.Text = text;
+            AppTheme.ShowStatus(lblThongBao, text, loi);
         }
 
         private IoModuleObject DongHienTai(int rowIndex)
@@ -77,45 +71,55 @@ namespace STM_CanhBao.Forms.Setup
             }
         }
 
+        private void SuaDong(int rowIndex)
+        {
+            IoModuleObject m = DongHienTai(rowIndex);
+            if (m == null) return;
+            using (frmBoIOEdit frm = new frmBoIOEdit(m))
+            {
+                if (frm.ShowDialog(this) == DialogResult.OK)
+                {
+                    isCoThayDoi = true;
+                    AppState.configs.LoadIoModules();
+                    HienThi();
+                    ThongBao("Đã lưu thay đổi.", false);
+                }
+            }
+        }
+
+        private void XoaDong(int rowIndex)
+        {
+            IoModuleObject m = DongHienTai(rowIndex);
+            if (m == null) return;
+            frmQuestion frm = new frmQuestion();
+            frm.Message = "Bạn muốn xóa bộ IO \"" + m.ToString() + "\"?";
+            if (frm.ShowDialog() != DialogResult.OK) return;
+
+            string loi = AppState.configs.DeleteIoModule(m);
+            if (loi == null)
+            {
+                isCoThayDoi = true;
+                AppState.configs.LoadIoModules();
+                HienThi();
+                ThongBao("Đã xóa bộ IO.", false);
+            }
+            else
+            {
+                ThongBao(loi, true);
+            }
+        }
+
         private void dgv_CellClick(object sender, DataGridViewCellEventArgs e)
         {
             if (e.RowIndex < 0) return;
-            IoModuleObject m = DongHienTai(e.RowIndex);
-            if (m == null) return;
+            if (e.ColumnIndex == colSua.Index) SuaDong(e.RowIndex);
+            else if (e.ColumnIndex == colXoa.Index) XoaDong(e.RowIndex);
+        }
 
-            if (e.ColumnIndex == colSua.Index)
-            {
-                using (frmBoIOEdit frm = new frmBoIOEdit(m))
-                {
-                    if (frm.ShowDialog(this) == DialogResult.OK)
-                    {
-                        isCoThayDoi = true;
-                        AppState.configs.LoadIoModules();
-                        HienThi();
-                        ThongBao("Đã lưu thay đổi.", false);
-                    }
-                }
-            }
-            else if (e.ColumnIndex == colXoa.Index)
-            {
-                frmQuestion frm = new frmQuestion();
-                frm.Message = "Bạn muốn xóa bộ IO \"" + m.ToString() + "\"?";
-                if (frm.ShowDialog() == DialogResult.OK)
-                {
-                    string loi = AppState.configs.DeleteIoModule(m);
-                    if (loi == null)
-                    {
-                        isCoThayDoi = true;
-                        AppState.configs.LoadIoModules();
-                        HienThi();
-                        ThongBao("Đã xóa bộ IO.", false);
-                    }
-                    else
-                    {
-                        ThongBao(loi, true);
-                    }
-                }
-            }
+        private void dgv_CellDoubleClick(object sender, DataGridViewCellEventArgs e)
+        {
+            if (e.RowIndex >= 0 && e.ColumnIndex >= 0 && !(dgv.Columns[e.ColumnIndex] is DataGridViewImageColumn))
+                SuaDong(e.RowIndex);
         }
 
         private void btnDong_Click(object sender, EventArgs e)

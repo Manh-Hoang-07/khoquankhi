@@ -20,6 +20,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports
         public frmBaoCaoCanhBao()
         {
             InitializeComponent();
+            Lang.Apply(this);
             PermissionGuard.ApplyTo(this);   // ẩn nút xuất dữ liệu / xem video nếu không có quyền
             cbxReportType.SelectedIndex = 0;
             cbxMonth.SelectedIndex = DateTime.Now.Month - 1;
@@ -33,7 +34,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports
         private void btnPrintPreview_Click(object sender, EventArgs e)
         {
             if (!PermissionGuard.Demand(PermissionGuard.ReportExport)) return;
-            PrintDGV_Direct_ThongKe.PrintTitle = "THỐNG KÊ SỰ KIỆN CẢNH BÁO";
+            PrintDGV_Direct_ThongKe.PrintTitle = Lang.T("THỐNG KÊ SỰ KIỆN CẢNH BÁO");
 
             PrintDGV_Direct_ThongKe.PrintTitleDetail1 = printTitle1;
             PrintDGV_Direct_ThongKe.PrintTitleDetail2 = printTitle2;
@@ -50,7 +51,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports
         private void btnExport_Click(object sender, EventArgs e)
         {
             if (!PermissionGuard.Demand(PermissionGuard.ReportExport)) return;
-            ExportDGV.PrintTitle = "THỐNG KÊ SỰ KIỆN CẢNH BÁO";
+            ExportDGV.PrintTitle = Lang.T("THỐNG KÊ SỰ KIỆN CẢNH BÁO");
             ExportDGV.PrintTitleDetail1 = printTitle1;
             ExportDGV.PrintTitleDetail2 = printTitle2;
             ExportDGV.IsLanscape = false;
@@ -71,14 +72,14 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports
             AppState.configs.LoadTuKyThuat();
             AppState.configs.LoadMayTinhGiamSat();
 
-            cbxTuKyThuat.Items.Add("Tất cả");
+            cbxTuKyThuat.Items.Add(Lang.T("Tất cả"));
             for (int i = 0; i < AppState.configs.tuKyThuats.Count; i++)
             {
                 cbxTuKyThuat.Items.Add(AppState.configs.tuKyThuats[i].ViTri);
             }
             cbxTuKyThuat.SelectedIndex = 0;
 
-            cbxMayTinhGiamSat.Items.Add("Tất cả");
+            cbxMayTinhGiamSat.Items.Add(Lang.T("Tất cả"));
             for (int i = 0; i < AppState.configs.mayTinhs.Count; i++)
             {
                 cbxMayTinhGiamSat.Items.Add(AppState.configs.mayTinhs[i].TenMayTinh);
@@ -132,7 +133,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports
                 {
                     int month = Convert.ToInt16(cbxMonth.Text);
                     int year = Convert.ToInt32(cbxYear.Text);
-                    textMonth = "Tháng " + month.ToString() + " năm " + year.ToString();
+                    textMonth = Lang.T("Tháng ") + month.ToString() + Lang.T(" năm ") + year.ToString();
                     // find date Begin and End of month (because month 2 have 28 or 29 days, some month have 30 days and others have 31 days)
                     dateFrom = new DateTime(year, month, 1, 0, 0, 0);   // begin
                     dateTo = new DateTime(year, month, 1, 23, 59, 59);
@@ -193,15 +194,15 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports
                             bool CanhBaoBaoDong = Convert.ToBoolean(dtr["is_alarm_unit_alert"].ToString());
                             string CanhBaoBaoDongString = "";
                             if (CanhBaoBaoDong)
-                                CanhBaoBaoDongString = "Lỗi nguồn";
+                                CanhBaoBaoDongString = Lang.T("Lỗi nguồn");
 
                             bool CanhBaoIP = Convert.ToBoolean(dtr["is_ip_alert"].ToString());
                             string CanhBaoIPString = "";
                             if (CanhBaoIP)
-                                CanhBaoIPString = "Lỗi IP";
+                                CanhBaoIPString = Lang.T("Lỗi IP");
 
                             int matu = Convert.ToInt16(dtr["cabinet_code"].ToString());
-                            string tenTuKyThuat = "Tủ kỹ thuật " + matu.ToString();
+                            string tenTuKyThuat = Lang.T("Tủ kỹ thuật ") + matu.ToString();
                             int num = i + 1;
                             dataGridViewTuKyThuat.Rows.Add(num.ToString(), Convert.ToDateTime(dtr["alert_time"].ToString()).ToString("dd/MM/yyyy HH:mm:ss"), tenTuKyThuat, dtr["location"].ToString(), CanhBaoBaoDongString, dtr["alarm_unit_alert_reason"].ToString(), CanhBaoIPString, dtr["ip_alert_reason"].ToString());
 
@@ -253,15 +254,15 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports
                             bool CanhBaoPhanCung = Convert.ToBoolean(dtr["is_hardware_alert"].ToString());
                             string CanhBaoPhanCungString = "";
                             if (CanhBaoPhanCung)
-                                CanhBaoPhanCungString = "Cảnh báo phần cứng";
+                                CanhBaoPhanCungString = Lang.T("Cảnh báo phần cứng");
 
                             bool CanhBaoPhanMem = Convert.ToBoolean(dtr["is_software_alert"].ToString());
                             string CanhBaoPhanMemString = "";
                             if (CanhBaoPhanMem)
-                                CanhBaoPhanMemString = "Cảnh báo phần mềm";
+                                CanhBaoPhanMemString = Lang.T("Cảnh báo phần mềm");
 
                             int maSo = Convert.ToInt16(dtr["computer_code"].ToString());
-                            string maSoString = "Máy tính " + maSo.ToString();
+                            string maSoString = Lang.T("Máy tính ") + maSo.ToString();
                             int num = i + 1;
                             dataGridViewMayTinh.Rows.Add(num.ToString(), Convert.ToDateTime(dtr["alert_time"].ToString()).ToString("dd/MM/yyyy HH:mm:ss"), maSoString, dtr["computer_name"].ToString(), CanhBaoPhanCungString, dtr["hardware_alert_reason"].ToString(), CanhBaoPhanMemString, dtr["software_alert_reason"].ToString());
 

@@ -308,7 +308,7 @@
             resources.ApplyResources(this.btnCamera2_ThietLap, "btnCamera2_ThietLap");
             this.btnCamera2_ThietLap.ForeColor = System.Drawing.SystemColors.ControlText;
             this.btnCamera2_ThietLap.IconChar = FontAwesome.Sharp.IconChar.Gear;
-            this.btnCamera2_ThietLap.IconColor = System.Drawing.Color.FromArgb(0, 102, 204);
+            this.btnCamera2_ThietLap.IconColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(102)))), ((int)(((byte)(204)))));
             this.btnCamera2_ThietLap.IconFont = FontAwesome.Sharp.IconFont.Auto;
             this.btnCamera2_ThietLap.IconSize = 16;
             this.btnCamera2_ThietLap.Name = "btnCamera2_ThietLap";
@@ -321,7 +321,7 @@
             this.btnCamera2_Setting.Cursor = System.Windows.Forms.Cursors.WaitCursor;
             resources.ApplyResources(this.btnCamera2_Setting, "btnCamera2_Setting");
             this.btnCamera2_Setting.IconChar = FontAwesome.Sharp.IconChar.Sliders;
-            this.btnCamera2_Setting.IconColor = System.Drawing.Color.FromArgb(0, 102, 204);
+            this.btnCamera2_Setting.IconColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(102)))), ((int)(((byte)(204)))));
             this.btnCamera2_Setting.IconFont = FontAwesome.Sharp.IconFont.Auto;
             this.btnCamera2_Setting.IconSize = 16;
             this.btnCamera2_Setting.Name = "btnCamera2_Setting";
@@ -353,7 +353,7 @@
             resources.ApplyResources(this.btnCamera3_ThietLap, "btnCamera3_ThietLap");
             this.btnCamera3_ThietLap.ForeColor = System.Drawing.SystemColors.ControlText;
             this.btnCamera3_ThietLap.IconChar = FontAwesome.Sharp.IconChar.Gear;
-            this.btnCamera3_ThietLap.IconColor = System.Drawing.Color.FromArgb(0, 102, 204);
+            this.btnCamera3_ThietLap.IconColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(102)))), ((int)(((byte)(204)))));
             this.btnCamera3_ThietLap.IconFont = FontAwesome.Sharp.IconFont.Auto;
             this.btnCamera3_ThietLap.IconSize = 16;
             this.btnCamera3_ThietLap.Name = "btnCamera3_ThietLap";
@@ -366,7 +366,7 @@
             this.btnCamera3_Setting.Cursor = System.Windows.Forms.Cursors.WaitCursor;
             resources.ApplyResources(this.btnCamera3_Setting, "btnCamera3_Setting");
             this.btnCamera3_Setting.IconChar = FontAwesome.Sharp.IconChar.Sliders;
-            this.btnCamera3_Setting.IconColor = System.Drawing.Color.FromArgb(0, 102, 204);
+            this.btnCamera3_Setting.IconColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(102)))), ((int)(((byte)(204)))));
             this.btnCamera3_Setting.IconFont = FontAwesome.Sharp.IconFont.Auto;
             this.btnCamera3_Setting.IconSize = 16;
             this.btnCamera3_Setting.Name = "btnCamera3_Setting";
@@ -398,7 +398,7 @@
             resources.ApplyResources(this.btnCamera4_ThietLap, "btnCamera4_ThietLap");
             this.btnCamera4_ThietLap.ForeColor = System.Drawing.SystemColors.ControlText;
             this.btnCamera4_ThietLap.IconChar = FontAwesome.Sharp.IconChar.Gear;
-            this.btnCamera4_ThietLap.IconColor = System.Drawing.Color.FromArgb(0, 102, 204);
+            this.btnCamera4_ThietLap.IconColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(102)))), ((int)(((byte)(204)))));
             this.btnCamera4_ThietLap.IconFont = FontAwesome.Sharp.IconFont.Auto;
             this.btnCamera4_ThietLap.IconSize = 16;
             this.btnCamera4_ThietLap.Name = "btnCamera4_ThietLap";
@@ -411,7 +411,7 @@
             this.btnCamera4_Setting.Cursor = System.Windows.Forms.Cursors.WaitCursor;
             resources.ApplyResources(this.btnCamera4_Setting, "btnCamera4_Setting");
             this.btnCamera4_Setting.IconChar = FontAwesome.Sharp.IconChar.Sliders;
-            this.btnCamera4_Setting.IconColor = System.Drawing.Color.FromArgb(0, 102, 204);
+            this.btnCamera4_Setting.IconColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(102)))), ((int)(((byte)(204)))));
             this.btnCamera4_Setting.IconFont = FontAwesome.Sharp.IconFont.Auto;
             this.btnCamera4_Setting.IconSize = 16;
             this.btnCamera4_Setting.Name = "btnCamera4_Setting";
@@ -443,7 +443,7 @@
             resources.ApplyResources(this.btnCamera5_ThietLap, "btnCamera5_ThietLap");
             this.btnCamera5_ThietLap.ForeColor = System.Drawing.SystemColors.ControlText;
             this.btnCamera5_ThietLap.IconChar = FontAwesome.Sharp.IconChar.Gear;
-            this.btnCamera5_ThietLap.IconColor = System.Drawing.Color.FromArgb(0, 102, 204);
+            this.btnCamera5_ThietLap.IconColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(102)))), ((int)(((byte)(204)))));
             this.btnCamera5_ThietLap.IconFont = FontAwesome.Sharp.IconFont.Auto;
             this.btnCamera5_ThietLap.IconSize = 16;
             this.btnCamera5_ThietLap.Name = "btnCamera5_ThietLap";
@@ -456,7 +456,7 @@
             this.btnCamera5_Setting.Cursor = System.Windows.Forms.Cursors.WaitCursor;
             resources.ApplyResources(this.btnCamera5_Setting, "btnCamera5_Setting");
             this.btnCamera5_Setting.IconChar = FontAwesome.Sharp.IconChar.Sliders;
-            this.btnCamera5_Setting.IconColor = System.Drawing.Color.FromArgb(0, 102, 204);
+            this.btnCamera5_Setting.IconColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(102)))), ((int)(((byte)(204)))));
             this.btnCamera5_Setting.IconFont = FontAwesome.Sharp.IconFont.Auto;
             this.btnCamera5_Setting.IconSize = 16;
             this.btnCamera5_Setting.Name = "btnCamera5_Setting";
@@ -486,7 +486,7 @@
             resources.ApplyResources(this.btnCamera6_ThietLap, "btnCamera6_ThietLap");
             this.btnCamera6_ThietLap.ForeColor = System.Drawing.SystemColors.ControlText;
             this.btnCamera6_ThietLap.IconChar = FontAwesome.Sharp.IconChar.Gear;
-            this.btnCamera6_ThietLap.IconColor = System.Drawing.Color.FromArgb(0, 102, 204);
+            this.btnCamera6_ThietLap.IconColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(102)))), ((int)(((byte)(204)))));
             this.btnCamera6_ThietLap.IconFont = FontAwesome.Sharp.IconFont.Auto;
             this.btnCamera6_ThietLap.IconSize = 16;
             this.btnCamera6_ThietLap.Name = "btnCamera6_ThietLap";
@@ -498,7 +498,7 @@
             this.btnCamera6_Setting.Cursor = System.Windows.Forms.Cursors.Hand;
             resources.ApplyResources(this.btnCamera6_Setting, "btnCamera6_Setting");
             this.btnCamera6_Setting.IconChar = FontAwesome.Sharp.IconChar.Sliders;
-            this.btnCamera6_Setting.IconColor = System.Drawing.Color.FromArgb(0, 102, 204);
+            this.btnCamera6_Setting.IconColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(102)))), ((int)(((byte)(204)))));
             this.btnCamera6_Setting.IconFont = FontAwesome.Sharp.IconFont.Auto;
             this.btnCamera6_Setting.IconSize = 16;
             this.btnCamera6_Setting.Name = "btnCamera6_Setting";
@@ -527,7 +527,7 @@
             resources.ApplyResources(this.btnCamera7_ThietLap, "btnCamera7_ThietLap");
             this.btnCamera7_ThietLap.ForeColor = System.Drawing.SystemColors.ControlText;
             this.btnCamera7_ThietLap.IconChar = FontAwesome.Sharp.IconChar.Gear;
-            this.btnCamera7_ThietLap.IconColor = System.Drawing.Color.FromArgb(0, 102, 204);
+            this.btnCamera7_ThietLap.IconColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(102)))), ((int)(((byte)(204)))));
             this.btnCamera7_ThietLap.IconFont = FontAwesome.Sharp.IconFont.Auto;
             this.btnCamera7_ThietLap.IconSize = 16;
             this.btnCamera7_ThietLap.Name = "btnCamera7_ThietLap";
@@ -539,7 +539,7 @@
             this.btnCamera7_Setting.Cursor = System.Windows.Forms.Cursors.Hand;
             resources.ApplyResources(this.btnCamera7_Setting, "btnCamera7_Setting");
             this.btnCamera7_Setting.IconChar = FontAwesome.Sharp.IconChar.Sliders;
-            this.btnCamera7_Setting.IconColor = System.Drawing.Color.FromArgb(0, 102, 204);
+            this.btnCamera7_Setting.IconColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(102)))), ((int)(((byte)(204)))));
             this.btnCamera7_Setting.IconFont = FontAwesome.Sharp.IconFont.Auto;
             this.btnCamera7_Setting.IconSize = 16;
             this.btnCamera7_Setting.Name = "btnCamera7_Setting";
@@ -568,7 +568,7 @@
             resources.ApplyResources(this.btnCamera8_ThietLap, "btnCamera8_ThietLap");
             this.btnCamera8_ThietLap.ForeColor = System.Drawing.SystemColors.ControlText;
             this.btnCamera8_ThietLap.IconChar = FontAwesome.Sharp.IconChar.Gear;
-            this.btnCamera8_ThietLap.IconColor = System.Drawing.Color.FromArgb(0, 102, 204);
+            this.btnCamera8_ThietLap.IconColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(102)))), ((int)(((byte)(204)))));
             this.btnCamera8_ThietLap.IconFont = FontAwesome.Sharp.IconFont.Auto;
             this.btnCamera8_ThietLap.IconSize = 16;
             this.btnCamera8_ThietLap.Name = "btnCamera8_ThietLap";
@@ -580,7 +580,7 @@
             this.btnCamera8_Setting.Cursor = System.Windows.Forms.Cursors.Hand;
             resources.ApplyResources(this.btnCamera8_Setting, "btnCamera8_Setting");
             this.btnCamera8_Setting.IconChar = FontAwesome.Sharp.IconChar.Sliders;
-            this.btnCamera8_Setting.IconColor = System.Drawing.Color.FromArgb(0, 102, 204);
+            this.btnCamera8_Setting.IconColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(102)))), ((int)(((byte)(204)))));
             this.btnCamera8_Setting.IconFont = FontAwesome.Sharp.IconFont.Auto;
             this.btnCamera8_Setting.IconSize = 16;
             this.btnCamera8_Setting.Name = "btnCamera8_Setting";
@@ -633,7 +633,7 @@
             resources.ApplyResources(this.btnCamera10_ThietLap, "btnCamera10_ThietLap");
             this.btnCamera10_ThietLap.ForeColor = System.Drawing.SystemColors.ControlText;
             this.btnCamera10_ThietLap.IconChar = FontAwesome.Sharp.IconChar.Gear;
-            this.btnCamera10_ThietLap.IconColor = System.Drawing.Color.FromArgb(0, 102, 204);
+            this.btnCamera10_ThietLap.IconColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(102)))), ((int)(((byte)(204)))));
             this.btnCamera10_ThietLap.IconFont = FontAwesome.Sharp.IconFont.Auto;
             this.btnCamera10_ThietLap.IconSize = 16;
             this.btnCamera10_ThietLap.Name = "btnCamera10_ThietLap";
@@ -652,7 +652,7 @@
             this.btnCamera10_Setting.Cursor = System.Windows.Forms.Cursors.Hand;
             resources.ApplyResources(this.btnCamera10_Setting, "btnCamera10_Setting");
             this.btnCamera10_Setting.IconChar = FontAwesome.Sharp.IconChar.Sliders;
-            this.btnCamera10_Setting.IconColor = System.Drawing.Color.FromArgb(0, 102, 204);
+            this.btnCamera10_Setting.IconColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(102)))), ((int)(((byte)(204)))));
             this.btnCamera10_Setting.IconFont = FontAwesome.Sharp.IconFont.Auto;
             this.btnCamera10_Setting.IconSize = 16;
             this.btnCamera10_Setting.Name = "btnCamera10_Setting";
@@ -681,7 +681,7 @@
             resources.ApplyResources(this.btnCamera9_ThietLap, "btnCamera9_ThietLap");
             this.btnCamera9_ThietLap.ForeColor = System.Drawing.SystemColors.ControlText;
             this.btnCamera9_ThietLap.IconChar = FontAwesome.Sharp.IconChar.Gear;
-            this.btnCamera9_ThietLap.IconColor = System.Drawing.Color.FromArgb(0, 102, 204);
+            this.btnCamera9_ThietLap.IconColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(102)))), ((int)(((byte)(204)))));
             this.btnCamera9_ThietLap.IconFont = FontAwesome.Sharp.IconFont.Auto;
             this.btnCamera9_ThietLap.IconSize = 16;
             this.btnCamera9_ThietLap.Name = "btnCamera9_ThietLap";
@@ -700,7 +700,7 @@
             this.btnCamera9_Setting.Cursor = System.Windows.Forms.Cursors.Hand;
             resources.ApplyResources(this.btnCamera9_Setting, "btnCamera9_Setting");
             this.btnCamera9_Setting.IconChar = FontAwesome.Sharp.IconChar.Sliders;
-            this.btnCamera9_Setting.IconColor = System.Drawing.Color.FromArgb(0, 102, 204);
+            this.btnCamera9_Setting.IconColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(102)))), ((int)(((byte)(204)))));
             this.btnCamera9_Setting.IconFont = FontAwesome.Sharp.IconFont.Auto;
             this.btnCamera9_Setting.IconSize = 16;
             this.btnCamera9_Setting.Name = "btnCamera9_Setting";
@@ -1136,7 +1136,6 @@
             this.btnSaveLane.Cursor = System.Windows.Forms.Cursors.Hand;
             this.btnSaveLane.DialogResult = System.Windows.Forms.DialogResult.OK;
             this.btnSaveLane.Name = "btnSaveLane";
-            this.btnSaveLane.Image = null;
             this.btnSaveLane.UseVisualStyleBackColor = true;
             this.btnSaveLane.Click += new System.EventHandler(this.btnSaveLane_Click);
             // 
@@ -1145,7 +1144,6 @@
             resources.ApplyResources(this.btnClose, "btnClose");
             this.btnClose.Cursor = System.Windows.Forms.Cursors.Hand;
             this.btnClose.Name = "btnClose";
-            this.btnClose.Image = null;
             this.btnClose.UseVisualStyleBackColor = true;
             this.btnClose.Click += new System.EventHandler(this.btnClose_Click);
             // 

@@ -14,6 +14,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Records
         public frmLichMoCua()
         {
             InitializeComponent();
+            Lang.Apply(this);
         }
 
 

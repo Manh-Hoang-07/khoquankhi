@@ -26,12 +26,14 @@ using Win32 = STM_KhaiThac_AnNinh.Core.Win32;
 
 namespace STM_KhaiThac_AnNinh.Forms.Analysis
 {
-    public partial class frmPhanTichVideo2 : Form
+    // đang phân tích video thì phải chạy tiếp khi người dùng chuyển sang màn khác
+    public partial class frmPhanTichVideo2 : Form, IKeepRunningWhenHidden
     {
 
         public frmPhanTichVideo2()
         {
             InitializeComponent();
+            Lang.Apply(this);
 
         }
         // Full screen
@@ -108,7 +110,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Analysis
 
             currentTenfile = tenfile;
 
-            lblTenFile.Text = "Tên file: " + tenfile;
+            lblTenFile.Text = Lang.T("Tên file: ") + tenfile;
             string tenFolder = DateTime.Now.ToString("HH_mm_sss_fff");
             AppState.configs.CreateImageFolderC(tenFolder);
 
@@ -126,8 +128,8 @@ namespace STM_KhaiThac_AnNinh.Forms.Analysis
             int outputFilesCount = Directory.EnumerateFiles(tempPath).Count();
             int dodai = outputFilesCount.ToString().Length;
             double deltatime = (DateTime.Now - timestart).TotalSeconds;
-            lblThoiGian.Text = "Thời gian trích xuất ảnh từ Video " + (int)deltatime + " (giây)";
-            dataGridView1.Rows[indexRow].Cells["TGTrichXuatHinhAnhColumn"].Value = (int)deltatime + " giây";
+            lblThoiGian.Text = Lang.T("Thời gian trích xuất ảnh từ Video ") + (int)deltatime + Lang.T(" (giây)");
+            dataGridView1.Rows[indexRow].Cells["TGTrichXuatHinhAnhColumn"].Value = (int)deltatime + Lang.T(" giây");
             List<string> listFileAnhs = new List<string>();
             for (int i = 0; i < outputFilesCount; i++)
             {
@@ -325,7 +327,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Analysis
 
                             string chitiethoten = danhsachTenDoiChieuOK;
                             if (danhsachTenDoiChieuOK_CB != "")
-                                chitiethoten = chitiethoten + " (Cảnh báo: " + danhsachTenDoiChieuOK_CB + ")";
+                                chitiethoten = chitiethoten + Lang.T(" (Cảnh báo: ") + danhsachTenDoiChieuOK_CB + ")";
 
                             dataGridView1.Rows[currentIndexRow].Cells["ChiTietHoTenColumn"].Value = chitiethoten;
                             isDangChayXuLy = false;
@@ -726,9 +728,9 @@ namespace STM_KhaiThac_AnNinh.Forms.Analysis
                 if (isDaChayXuLy)
                 {
                     frmQuestion frm = new frmQuestion();
-                    frm.Message = "Bạn muốn chạy tiếp hay chạy lại từ đầu";
-                    frm.ButtonOkText = "Chạy tiếp";
-                    frm.ButtonOkText = "Chạy từ đầu";
+                    frm.Message = Lang.T("Bạn muốn chạy tiếp hay chạy lại từ đầu");
+                    frm.ButtonOkText = Lang.T("Chạy tiếp");
+                    frm.ButtonOkText = Lang.T("Chạy từ đầu");
                     if (frm.ShowDialog() == DialogResult.OK)
                     {
                         //chay lai tu dau

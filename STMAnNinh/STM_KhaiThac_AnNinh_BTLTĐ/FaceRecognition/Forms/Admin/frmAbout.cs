@@ -15,6 +15,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Admin
         public frmAbout()
         {
             InitializeComponent();
+            Lang.Apply(this);
         }
 
         private void frmAbout_Load(object sender, EventArgs e)

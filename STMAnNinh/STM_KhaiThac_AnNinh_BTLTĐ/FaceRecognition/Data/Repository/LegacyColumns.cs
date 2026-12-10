@@ -6,7 +6,7 @@ namespace STM_KhaiThac_AnNinh.Data.Repository
 {
     /// <summary>
     /// Ánh xạ tên cột cũ (SQL Server, tiếng Việt) → cột mới của PostgreSQL (snake_case) cho các bảng KhaiThac đọc.
-    /// Nguồn: Avigilon\Tools\DbMigrator\column_map.tsv. Repository trả DataTable với **tên cột cũ** (select cột_mới as "TênCũ")
+    /// Repository trả DataTable với **tên cột cũ** (select cột_mới as "TênCũ")
     /// để các form báo cáo giữ nguyên cách đọc dtr["EventDateTime"]...; mọi điều kiện/giá trị đều là tham số, tên cột chỉ lấy từ bảng này.
     /// </summary>
     public static class LegacyColumns

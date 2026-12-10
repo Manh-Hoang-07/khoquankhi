@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Text;
 using System.Net;
 using System.IO;
+using System.Linq;
 using System.Windows.Forms;
 using System.Drawing;
 using STM_KhaiThac_AnNinh.Data.Repository;
@@ -34,17 +35,20 @@ namespace STM_KhaiThac_AnNinh.Core
 
 
         public static bool isRestartAppByError = false;
+        // người dùng đổi ngôn ngữ: đóng form chính rồi Program mở lại phần mềm
+        public static bool restartForLanguage = false;
 
         public static string SystemName = "CMS-AIS_Client";
-        public static string SystemDescription = "Phần mềm tích hợp, khai thác dữ liệu AI";
+        static string systemDescription = "Phần mềm tích hợp, khai thác dữ liệu AI";
+        public static string SystemDescription { get { return Lang.T(systemDescription); } set { systemDescription = value; } }
         public static string copyright = "Copyright © Silver Sea Software 2010 - 2026";
         public static string buildDate = "Buid Date: 03/12/2026";
         public static string Information = "Thông báo";
         public static string License = "";
 
-        // Bật/tắt các nhóm báo cáo và loại cảnh báo an ninh: cấu hình trong file baocao.json cạnh exe
+        // Bật/tắt các nhóm báo cáo và loại cảnh báo an ninh: cấu hình trong file configFile\features.json
         // (xem LoadBaoCaoConfig). Mặc định BẬT HẾT khi không có file / file lỗi / thiếu khóa;
-        // muốn tắt thì chỉnh trong baocao.json.
+        // muốn tắt thì chỉnh trong features.json (phần mềm tự tạo file này nếu chưa có).
         public static bool isCoKhuonMat = true;
         public static bool isCoBienSo = true;
         public static bool isCoAnNinh = true;
@@ -91,43 +95,81 @@ namespace STM_KhaiThac_AnNinh.Core
         }
 
         /// <summary>
-        /// Đọc baocao.json cạnh exe: { "khuonMat": bool, "bienSo": bool, "anNinh": ["dam_dong","vung_cam","khoi_chay","vung_cam_km","danh_nhau"] }.
-        /// anNinh = true / "all" hiện tất cả. Thiếu file / thiếu khóa / lỗi -> giữ giá trị mặc định. Khóa không nhận ra được ghi vào log.
+        /// Đọc configFile\features.json, mỗi tính năng / loại cảnh báo một dòng true (hiện) / false (ẩn):
+        /// face, plate, fireSmoke, crowd, restrictedArea, restrictedAreaFace, fight. Thiếu khóa = hiện.
+        /// Vẫn đọc được file cũ baocao.json (khóa khuonMat, bienSo, anNinh...) nếu chưa có features.json.
+        /// Không có file nào thì tạo features.json bật hết (máy mới cài); file lỗi -> giữ mặc định (hiện hết).
         /// </summary>
         public static void LoadBaoCaoConfig()
         {
             try
             {
-                string path = Path.Combine(Application.StartupPath, "baocao.json");
-                if (!File.Exists(path)) return;
+                string path = Path.Combine(Application.StartupPath, "configFile", "features.json");
+                bool legacy = false;
+                string old = Path.Combine(Application.StartupPath, "configFile", "baocao.json");
+                if (!File.Exists(path))
+                {
+                    string oldRoot = Path.Combine(Application.StartupPath, "baocao.json");
+                    if (!File.Exists(old) && !File.Exists(oldRoot))
+                    {
+                        // máy mới: tạo features.json bật hết (đúng như mặc định) để có sẵn file mà sửa
+                        JsonConfigFile.Save(path, new { face = true, plate = true, fireSmoke = true, crowd = true, restrictedArea = true, restrictedAreaFace = true, fight = true });
+                        return;
+                    }
+                    path = File.Exists(old) ? old : oldRoot;   // file cũ
+                    legacy = true;
+                }
                 var cfg = Newtonsoft.Json.Linq.JObject.Parse(File.ReadAllText(path));
 
-                var km = cfg["khuonMat"]; if (km != null && km.Type == Newtonsoft.Json.Linq.JTokenType.Boolean) isCoKhuonMat = (bool)km;
-                var bs = cfg["bienSo"]; if (bs != null && bs.Type == Newtonsoft.Json.Linq.JTokenType.Boolean) isCoBienSo = (bool)bs;
+                Action<string, Action<bool>> flag = (key, set) =>
+                {
+                    var v = cfg[key];
+                    if (v != null && v.Type == Newtonsoft.Json.Linq.JTokenType.Boolean) set((bool)v);
+                };
+                flag(legacy ? "khuonMat" : "face", b => isCoKhuonMat = b);
+                flag(legacy ? "bienSo" : "plate", b => isCoBienSo = b);
 
+                // kiểu cũ: "anNinh": true/false/"all"/["khoi_chay", ...]
                 var an = cfg["anNinh"];
-                if (an == null) return;
-                if (an.Type == Newtonsoft.Json.Linq.JTokenType.Boolean)
+                if (an != null)
                 {
-                    isCoAnNinh = (bool)an;
-                    loaiAnNinhHienThi = null;
+                    if (an.Type == Newtonsoft.Json.Linq.JTokenType.Boolean) { isCoAnNinh = (bool)an; loaiAnNinhHienThi = null; }
+                    else if (an.Type == Newtonsoft.Json.Linq.JTokenType.String && string.Equals((string)an, "all", StringComparison.OrdinalIgnoreCase)) { isCoAnNinh = true; loaiAnNinhHienThi = null; }
+                    else if (an.Type == Newtonsoft.Json.Linq.JTokenType.Array)
+                    {
+                        var ds = new List<LoaiCanhBaoAnNinh>();
+                        foreach (var t in an)
+                        {
+                            LoaiCanhBaoAnNinh loai;
+                            if (TryLayLoai((string)t, out loai)) { if (!ds.Contains(loai)) ds.Add(loai); }
+                            else SaveToLogFile("LoadBaoCaoConfig: bỏ qua loại an ninh không nhận ra '" + (string)t + "'");
+                        }
+                        loaiAnNinhHienThi = ds.ToArray();
+                        isCoAnNinh = ds.Count > 0;
+                    }
+                    return;
                 }
-                else if (an.Type == Newtonsoft.Json.Linq.JTokenType.String)
+
+                // kiểu mới: mỗi loại một dòng
+                var map = new[]
                 {
-                    if (string.Equals((string)an, "all", StringComparison.OrdinalIgnoreCase)) { isCoAnNinh = true; loaiAnNinhHienThi = null; }
-                    else SaveToLogFile("LoadBaoCaoConfig: giá trị anNinh không hợp lệ '" + (string)an + "' (dùng true/false, \"all\" hoặc danh sách)");
-                }
-                else if (an.Type == Newtonsoft.Json.Linq.JTokenType.Array)
+                    new KeyValuePair<string, LoaiCanhBaoAnNinh>("crowd", LoaiCanhBaoAnNinh.DamDong),
+                    new KeyValuePair<string, LoaiCanhBaoAnNinh>("restrictedArea", LoaiCanhBaoAnNinh.VungCam),
+                    new KeyValuePair<string, LoaiCanhBaoAnNinh>("fireSmoke", LoaiCanhBaoAnNinh.KhoiChay),
+                    new KeyValuePair<string, LoaiCanhBaoAnNinh>("restrictedAreaFace", LoaiCanhBaoAnNinh.VungCamKM),
+                    new KeyValuePair<string, LoaiCanhBaoAnNinh>("fight", LoaiCanhBaoAnNinh.DanhNhau)
+                };
+                if (map.Any(m => cfg[m.Key] != null))
                 {
                     var ds = new List<LoaiCanhBaoAnNinh>();
-                    foreach (var t in an)
+                    foreach (var m in map)
                     {
-                        LoaiCanhBaoAnNinh loai;
-                        if (TryLayLoai((string)t, out loai)) { if (!ds.Contains(loai)) ds.Add(loai); }
-                        else SaveToLogFile("LoadBaoCaoConfig: bỏ qua loại an ninh không nhận ra '" + (string)t + "'");
+                        bool on = true;
+                        flag(m.Key, b => on = b);
+                        if (on) ds.Add(m.Value);
                     }
                     loaiAnNinhHienThi = ds.ToArray();
-                    isCoAnNinh = ds.Count > 0; // không bật loại nào -> ẩn luôn menu báo cáo an ninh
+                    isCoAnNinh = ds.Count > 0;   // tắt hết -> ẩn luôn menu báo cáo an ninh
                 }
             }
             catch (Exception ex)
@@ -135,7 +177,6 @@ namespace STM_KhaiThac_AnNinh.Core
                 SaveToLogFile("LoadBaoCaoConfig: " + ex.Message);
             }
         }
-
         /// <summary>Loại cảnh báo an ninh có đang được bật hiển thị không (null = bật tất cả).</summary>
         public static bool CoHienLoaiAnNinh(LoaiCanhBaoAnNinh loai)
         {

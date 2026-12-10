@@ -22,6 +22,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Admin
         public frmAccountManagement()
         {
             InitializeComponent();
+            Lang.Apply(this);
             if (En) Text = "Account management";
 
             AppTheme.SetActionIcon(colEdit, IconChar.PenToSquare, AppTheme.EditIcon, T("Sửa tài khoản", "Edit account"));
@@ -34,23 +35,12 @@ namespace STM_KhaiThac_AnNinh.Forms.Admin
             colRole.HeaderText = T("Vai trò", "Role");
             colDescription.HeaderText = T("Mô tả", "Description");
             btnAdd.Text = T("Thêm tài khoản", "Add account");
-            btnRoles.Text = T("Quản lý vai trò", "Manage roles");
             btnClose.Text = T("Đóng", "Close");
         }
 
         void frmAccountManagement_Load(object sender, EventArgs e)
         {
             STM_KhaiThac_AnNinh.Controls.AppTheme.SetPlaceholder(txtSearch, T("Tìm theo tên đăng nhập, tên tài khoản...", "Search by username or name..."));
-            LoadRoleFilter();
-            LoadAccounts(null);
-        }
-
-        /// <summary>Mở form Quản lý vai trò; đóng lại thì nạp lại bộ lọc vai trò và danh sách (tên vai trò / số tài khoản có thể đã đổi).</summary>
-        void btnRoles_Click(object sender, EventArgs e)
-        {
-            using (frmRoleManagement frm = new frmRoleManagement())
-                frm.ShowDialog(this);
-            AppState.configs.LoadUsers();
             LoadRoleFilter();
             LoadAccounts(null);
         }

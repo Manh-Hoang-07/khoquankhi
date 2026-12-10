@@ -216,6 +216,15 @@
     <Reference Include="SilverSea.IODeviceX64">
       <HintPath>..\References\Release_X64\SilverSea.IODeviceX64.dll</HintPath>
     </Reference>
+    <Reference Include="Advantech.Adam">
+      <HintPath>..\References\Release_X64\Advantech.Adam.dll</HintPath>
+    </Reference>
+    <Reference Include="Advantech.Common">
+      <HintPath>..\References\Release_X64\Advantech.Common.dll</HintPath>
+    </Reference>
+    <Reference Include="Advantech.Protocol">
+      <HintPath>..\References\Release_X64\Advantech.Protocol.dll</HintPath>
+    </Reference>
     <Reference Include="SilverSea.RegistrationX64">
       <HintPath>..\References\Release_X64\SilverSea.RegistrationX64.dll</HintPath>
     </Reference>
@@ -543,6 +552,7 @@
     </Compile>
     <Compile Include="Forms\Main\MainForm.Reports.cs">
       <DependentUpon>MainForm.cs</DependentUpon>
+      <SubType>Form</SubType>
     </Compile>
     <Compile Include="Forms\Main\MainForm.Menu.cs">
       <DependentUpon>MainForm.cs</DependentUpon>
@@ -707,30 +717,21 @@
     <Compile Include="Core\Configuration\Configuration.MachineSettings.cs" />
     <Compile Include="Core\Configuration\Configuration.Ui.cs" />
     <Compile Include="Integration\Notify\NotifyChannels.cs" />
+    <Compile Include="Integration\Notify\NotifyQueue.cs" />
+    <Compile Include="Integration\Notify\SpeakerChannel.cs" />
+    <Compile Include="Integration\Io\IoModuleClient.cs" />
+    <Compile Include="Integration\Io\IoModuleStore.cs" />
     <Compile Include="Integration\Notify\NotifyService.cs" />
     <EmbeddedResource Include="Controls\Reports\ReportFilterBar.resx">
       <DependentUpon>ReportFilterBar.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="Data\Migrations\V001__baseline.sql">
-      <LogicalName>Migrations.V001__baseline.sql</LogicalName>
+    <EmbeddedResource Include="..\Database\V001__initial_schema.sql">
+      <Link>Database\V001__initial_schema.sql</Link>
+      <LogicalName>Migrations.V001__initial_schema.sql</LogicalName>
     </EmbeddedResource>
-    <EmbeddedResource Include="Data\Migrations\V002__index_bao_cao.sql">
-      <LogicalName>Migrations.V002__index_bao_cao.sql</LogicalName>
-    </EmbeddedResource>
-    <EmbeddedResource Include="Data\Migrations\V003__partition_default_fix.sql">
-      <LogicalName>Migrations.V003__partition_default_fix.sql</LogicalName>
-    </EmbeddedResource>
-    <EmbeddedResource Include="Data\Migrations\V004__processing_machines.sql">
-      <LogicalName>Migrations.V004__processing_machines.sql</LogicalName>
-    </EmbeddedResource>
-    <EmbeddedResource Include="Data\Migrations\V005__machine_layout_settings.sql">
-      <LogicalName>Migrations.V005__machine_layout_settings.sql</LogicalName>
-    </EmbeddedResource>
-    <EmbeddedResource Include="Data\Migrations\V006__machine_layout_decimal.sql">
-      <LogicalName>Migrations.V006__machine_layout_decimal.sql</LogicalName>
-    </EmbeddedResource>
-    <EmbeddedResource Include="Data\Migrations\V007__statistics_report_permission.sql">
-      <LogicalName>Migrations.V007__statistics_report_permission.sql</LogicalName>
+    <EmbeddedResource Include="..\Database\V002__initial_data.sql">
+      <Link>Database\V002__initial_data.sql</Link>
+      <LogicalName>Migrations.V002__initial_data.sql</LogicalName>
     </EmbeddedResource>
     <Compile Include="Data\Repository\CameraRepository.cs" />
     <Compile Include="Data\Repository\EventReportRepository.cs" />
@@ -878,6 +879,7 @@
     <Compile Include="Models\AI\HieuUngAI.cs" />
     <Compile Include="Models\FileXuLy.cs" />
     <Compile Include="Models\JsonCauHinh.cs" />
+    <Compile Include="Models\SpeakerRelay.cs" />
     <Compile Include="Forms\Setup\frmImageSetting.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -901,6 +903,43 @@
     </Compile>
     <Compile Include="Forms\Admin\frmLogin.designer.cs">
       <DependentUpon>frmLogin.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\Setup\NotifyConfigStore.cs" />
+    <Compile Include="Forms\Setup\frmEmailSettings.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\Setup\frmEmailSettings.Designer.cs">
+      <DependentUpon>frmEmailSettings.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\Setup\frmZaloSettings.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\Setup\frmZaloSettings.Designer.cs">
+      <DependentUpon>frmZaloSettings.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\Setup\frmSmsSettings.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\Setup\frmSmsSettings.Designer.cs">
+      <DependentUpon>frmSmsSettings.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\Setup\frmNotifyRecipients.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\Setup\frmNotifyRecipients.Designer.cs">
+      <DependentUpon>frmNotifyRecipients.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\Setup\frmSpeakerRelays.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\Setup\frmSpeakerRelays.Designer.cs">
+      <DependentUpon>frmSpeakerRelays.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\Setup\frmNotifyRecipientEdit.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\Setup\frmNotifyRecipientEdit.Designer.cs">
+      <DependentUpon>frmNotifyRecipientEdit.cs</DependentUpon>
     </Compile>
     <Compile Include="Forms\Setup\frmOption.cs">
       <SubType>Form</SubType>
@@ -1195,15 +1234,6 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Forms\Setup\frmVungHienThiGiamSat.vi.resx">
       <DependentUpon>frmVungHienThiGiamSat.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="Forms\Admin\frmAbout.en-US.resx">
-      <DependentUpon>frmAbout.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="Forms\Admin\frmAbout.resx">
-      <DependentUpon>frmAbout.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="Forms\Admin\frmAbout.vi.resx">
-      <DependentUpon>frmAbout.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Controls\AutoCompleteTextbox.resx">
       <DependentUpon>AutoCompleteTextbox.cs</DependentUpon>

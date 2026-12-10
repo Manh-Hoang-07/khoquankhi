@@ -63,6 +63,7 @@ namespace STM_AnNinh.Forms.Main
             this.icbBaoCao = new FontAwesome.Sharp.IconButton();
             this.panelSubMenuDuLieu = new System.Windows.Forms.Panel();
             this.icbDL_DSBienSoCB = new FontAwesome.Sharp.IconButton();
+            this.icbDL_NguoiNhanCB = new FontAwesome.Sharp.IconButton();
             this.icbDL_DSKhuonMatCB = new FontAwesome.Sharp.IconButton();
             this.icbDL_DSDiemGS = new FontAwesome.Sharp.IconButton();
             this.icbDL_DuLieuHeThong = new FontAwesome.Sharp.IconButton();
@@ -103,6 +104,7 @@ namespace STM_AnNinh.Forms.Main
             this.miExit = new System.Windows.Forms.ToolStripMenuItem();
             this.msData = new System.Windows.Forms.ToolStripMenuItem();
             this.miDuLieuHeThong = new System.Windows.Forms.ToolStripMenuItem();
+            this.miNguoiNhanCB = new System.Windows.Forms.ToolStripMenuItem();
             this.miDSKhuonMatCanhBao = new System.Windows.Forms.ToolStripMenuItem();
             this.miDSBienSoCanhBao = new System.Windows.Forms.ToolStripMenuItem();
             this.danhSáchĐiểmGSToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
@@ -485,6 +487,7 @@ namespace STM_AnNinh.Forms.Main
             // panelSubMenuDuLieu
             // 
             this.panelSubMenuDuLieu.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(51)))), ((int)(((byte)(51)))), ((int)(((byte)(51)))));
+            this.panelSubMenuDuLieu.Controls.Add(this.icbDL_NguoiNhanCB);
             this.panelSubMenuDuLieu.Controls.Add(this.icbDL_DSBienSoCB);
             this.panelSubMenuDuLieu.Controls.Add(this.icbDL_DSKhuonMatCB);
             this.panelSubMenuDuLieu.Controls.Add(this.icbDL_DSDiemGS);
@@ -492,6 +495,28 @@ namespace STM_AnNinh.Forms.Main
             resources.ApplyResources(this.panelSubMenuDuLieu, "panelSubMenuDuLieu");
             this.panelSubMenuDuLieu.Name = "panelSubMenuDuLieu";
             // 
+            // icbDL_NguoiNhanCB
+            // 
+            this.icbDL_NguoiNhanCB.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(51)))), ((int)(((byte)(51)))), ((int)(((byte)(51)))));
+            this.icbDL_NguoiNhanCB.Dock = System.Windows.Forms.DockStyle.Top;
+            this.icbDL_NguoiNhanCB.FlatAppearance.BorderSize = 0;
+            this.icbDL_NguoiNhanCB.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.icbDL_NguoiNhanCB.Font = new System.Drawing.Font("Arial", 10F, System.Drawing.FontStyle.Bold);
+            this.icbDL_NguoiNhanCB.ForeColor = System.Drawing.Color.White;
+            this.icbDL_NguoiNhanCB.IconChar = FontAwesome.Sharp.IconChar.UsersRays;
+            this.icbDL_NguoiNhanCB.IconColor = System.Drawing.Color.White;
+            this.icbDL_NguoiNhanCB.IconFont = FontAwesome.Sharp.IconFont.Auto;
+            this.icbDL_NguoiNhanCB.IconSize = 20;
+            this.icbDL_NguoiNhanCB.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.icbDL_NguoiNhanCB.Name = "icbDL_NguoiNhanCB";
+            this.icbDL_NguoiNhanCB.Padding = new System.Windows.Forms.Padding(15, 0, 0, 0);
+            this.icbDL_NguoiNhanCB.Size = new System.Drawing.Size(230, 40);
+            this.icbDL_NguoiNhanCB.Tag = "Người nhận cảnh báo";
+            this.icbDL_NguoiNhanCB.Text = "   Người nhận cảnh báo";
+            this.icbDL_NguoiNhanCB.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.icbDL_NguoiNhanCB.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageBeforeText;
+            this.icbDL_NguoiNhanCB.UseVisualStyleBackColor = false;
+            this.icbDL_NguoiNhanCB.Click += new System.EventHandler(this.icbDL_NguoiNhanCB_Click);            // 
             // icbDL_DSBienSoCB
             // 
             this.icbDL_DSBienSoCB.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(51)))), ((int)(((byte)(51)))), ((int)(((byte)(51)))));
@@ -918,7 +943,8 @@ namespace STM_AnNinh.Forms.Main
             this.miDuLieuHeThong,
             this.miDSKhuonMatCanhBao,
             this.miDSBienSoCanhBao,
-            this.danhSáchĐiểmGSToolStripMenuItem});
+            this.danhSáchĐiểmGSToolStripMenuItem,
+            this.miNguoiNhanCB});
             this.msData.Name = "msData";
             resources.ApplyResources(this.msData, "msData");
             // 
@@ -928,6 +954,12 @@ namespace STM_AnNinh.Forms.Main
             resources.ApplyResources(this.miDuLieuHeThong, "miDuLieuHeThong");
             this.miDuLieuHeThong.Click += new System.EventHandler(this.miDuLieuHeThong_Click);
             // 
+            // miNguoiNhanCB
+            // 
+            this.miNguoiNhanCB.Name = "miNguoiNhanCB";
+            this.miNguoiNhanCB.Size = new System.Drawing.Size(259, 22);
+            this.miNguoiNhanCB.Text = "Người nhận cảnh báo";
+            this.miNguoiNhanCB.Click += new System.EventHandler(this.miNguoiNhanCB_Click);            // 
             // miDSKhuonMatCanhBao
             // 
             this.miDSKhuonMatCanhBao.Name = "miDSKhuonMatCanhBao";
@@ -1282,6 +1314,7 @@ namespace STM_AnNinh.Forms.Main
         private FontAwesome.Sharp.IconButton icbBaoCao;
         private System.Windows.Forms.Panel panelSubMenuDuLieu;
         private FontAwesome.Sharp.IconButton icbDL_DSBienSoCB;
+        private FontAwesome.Sharp.IconButton icbDL_NguoiNhanCB;
         private FontAwesome.Sharp.IconButton icbDL_DSKhuonMatCB;
         private FontAwesome.Sharp.IconButton icbDL_DSDiemGS;
         private FontAwesome.Sharp.IconButton icbDL_DuLieuHeThong;
@@ -1319,6 +1352,7 @@ namespace STM_AnNinh.Forms.Main
         private System.Windows.Forms.ToolStripMenuItem miExit;
         private System.Windows.Forms.ToolStripMenuItem msData;
         private System.Windows.Forms.ToolStripMenuItem miDuLieuHeThong;
+        private System.Windows.Forms.ToolStripMenuItem miNguoiNhanCB;
         private System.Windows.Forms.ToolStripMenuItem miDSKhuonMatCanhBao;
         private System.Windows.Forms.ToolStripMenuItem miDSBienSoCanhBao;
         private System.Windows.Forms.ToolStripMenuItem danhSáchĐiểmGSToolStripMenuItem;

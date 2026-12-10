@@ -19,6 +19,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Admin
         public frmRoleManagement()
         {
             InitializeComponent();
+            Lang.Apply(this);
             if (En) Text = "Role management";
 
             AppTheme.SetActionIcon(colEdit, IconChar.PenToSquare, AppTheme.EditIcon, T("Sửa vai trò", "Edit role"));

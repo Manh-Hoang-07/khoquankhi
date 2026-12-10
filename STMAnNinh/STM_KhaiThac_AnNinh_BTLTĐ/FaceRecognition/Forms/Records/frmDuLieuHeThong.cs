@@ -30,6 +30,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Records
         public frmDuLieuHeThong()
         {
             InitializeComponent();
+            Lang.Apply(this);
 
             if (StaticPool.language == "en-US")
             {

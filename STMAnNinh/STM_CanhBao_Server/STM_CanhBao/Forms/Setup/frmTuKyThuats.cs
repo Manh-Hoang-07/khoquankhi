@@ -1,115 +1,106 @@
-﻿using System;
-using System.Collections.Generic;
-using System.ComponentModel;
-using System.Data;
-using System.Drawing;
-using System.Linq;
-using System.Text;
+using System;
 using System.Windows.Forms;
-using log4net;
-using log4net.Config;
-using log4net.Core;
+using STM_CanhBao.Controls;
 using STM_CanhBao.Core;
 using STM_CanhBao.Forms.Main;
 using STM_CanhBao.Models.Domain;
 
 namespace STM_CanhBao.Forms.Setup
 {
+    /// <summary>Danh sách tủ kỹ thuật: tìm kiếm + nút Thêm ở trên, Sửa/Xóa là icon trên từng dòng (cùng kiểu app Avigilon).</summary>
     public partial class frmTuKyThuats : Form
     {
+        public bool isCoThayDoi = false;
+
         public frmTuKyThuats()
         {
             InitializeComponent();
+            AppTheme.SetActionIcon(colEdit, AppTheme.EditBitmap, "Sửa tủ kỹ thuật");
+            AppTheme.SetActionIcon(colDelete, AppTheme.DeleteBitmap, "Xóa tủ kỹ thuật");
+            AppTheme.EnableActionColumns(dataGridView);
+            AppTheme.SetPlaceholder(txtSearch, "Tìm theo mã tủ, vị trí, bộ IO, camera...");
         }
 
-        //// id diem giam sat
-        //private int idTuKyThuat = 0;
-        //public int IDTuKyThuat
-        //{
-        //    get { return idDiemGS; }
-        //    set { idDiemGS = value; }
-        //}
-        public bool isCoThayDoi = false;
         private void frmCustomers_Load(object sender, EventArgs e)
         {
             AppState.configs.LoadTuKyThuat();
+            HienThi();
+        }
+
+        private void HienThi()
+        {
             AppState.configs.DisplayTuKyThuat(dataGridView);
-            contextMenuStrip1.Visible = btnAdd.Visible = btnEdit.Visible = btnDelete.Visible;
+            ListFilter.Apply(dataGridView, txtSearch.Text);
+            dataGridView.ClearSelection();
+            AppTheme.ShowCount(lblCount, dataGridView, "tủ kỹ thuật");
+        }
+
+        private void txtSearch_TextChanged(object sender, EventArgs e)
+        {
+            ListFilter.Apply(dataGridView, txtSearch.Text);
+            AppTheme.ShowCount(lblCount, dataGridView, "tủ kỹ thuật");
+        }
+
+        private TuKyThuatObject TuAt(int rowIndex)
+        {
+            if (rowIndex < 0 || rowIndex >= dataGridView.RowCount) return null;
+            int id = Convert.ToInt32(dataGridView.Rows[rowIndex].Cells["ID"].Value);
+            return AppState.configs.tuKyThuats.GetTuKyThuatByID(id);
         }
 
         private void btnAdd_Click(object sender, EventArgs e)
         {
             frmTuKyThuat frm = new frmTuKyThuat();
-            if (frm.ShowDialog(this) == DialogResult.OK)
+            if (frm.ShowDialog(this) != DialogResult.OK) return;
+            if (AppState.configs.AddTuKyThuat(frm.TuKyThuat))
             {
-                if (AppState.configs.AddTuKyThuat(frm.TuKyThuat))
-                {
-                    isCoThayDoi = true;
-                    AppState.configs.LoadTuKyThuat();
-                    AppState.configs.DisplayTuKyThuat(dataGridView);
- 
-                    btnEdit.Enabled = btnDelete.Enabled = dataGridView.RowCount > 0;
-                    cmiEdit.Enabled = cmiDelete.Enabled = dataGridView.RowCount > 0;
-                }
-                else
-                    Console.WriteLine("Lỗi thêm tủ kỹ thuật");
+                isCoThayDoi = true;
+                AppState.configs.LoadTuKyThuat();
+                HienThi();
             }
+            else
+                MessageBox.Show("Lỗi thêm tủ kỹ thuật", "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
         }
 
-        private void btnEdit_Click(object sender, EventArgs e)
+        private void EditRow(int rowIndex)
         {
-            if (dataGridView.RowCount > 0)
+            TuKyThuatObject tuKyThuat = TuAt(rowIndex);
+            if (tuKyThuat == null) return;
+            frmTuKyThuat frm = new frmTuKyThuat();
+            frm.TuKyThuat = tuKyThuat;
+            if (frm.ShowDialog(this) == DialogResult.OK && AppState.configs.EditTuKyThuat(tuKyThuat, frm.TuKyThuat))
             {
-                DataGridViewRow row = dataGridView.CurrentRow;
-                int ID = Convert.ToInt16(row.Cells["ID"].Value.ToString());
-                TuKyThuatObject tuKyThuat = AppState.configs.tuKyThuats.GetTuKyThuatByID(ID);
-                
-                if (tuKyThuat != null)
-                {
-                    frmTuKyThuat frm = new frmTuKyThuat();
-                    frm.TuKyThuat = tuKyThuat;
-
-                    if (frm.ShowDialog(this) == DialogResult.OK)
-                    {
-                        if (AppState.configs.EditTuKyThuat(tuKyThuat, frm.TuKyThuat))
-                        {
-                            isCoThayDoi = true;
-                            AppState.configs.DisplayTuKyThuat(dataGridView);
-
-                            btnEdit.Enabled = btnDelete.Enabled = dataGridView.RowCount > 0;
-                            cmiEdit.Enabled = cmiDelete.Enabled = dataGridView.RowCount > 0;
-                        }                        
-                    }
-                }
-                else MessageBox.Show("Lỗi sửa tủ kỹ thuật");
+                isCoThayDoi = true;
+                HienThi();
             }
         }
 
-        private void btnDelete_Click(object sender, EventArgs e)
-        {            
-            if (dataGridView.RowCount > 0)
+        private void DeleteRow(int rowIndex)
+        {
+            TuKyThuatObject tuKyThuat = TuAt(rowIndex);
+            if (tuKyThuat == null) return;
+            frmQuestion frm = new frmQuestion();
+            frm.Message = "Bạn muốn xóa tủ kỹ thuật này?";
+            if (frm.ShowDialog() != DialogResult.OK) return;
+            if (AppState.configs.DeleteTuKyThuat(tuKyThuat))
             {
-                frmQuestion frm = new frmQuestion();
-                frm.Message = "Bạn muốn xóa dữ liệu này?";
-                if (frm.ShowDialog() == DialogResult.OK)
-                {
-                    DataGridViewRow row = dataGridView.CurrentRow;
-                    int ID = Convert.ToInt16(row.Cells["ID"].Value.ToString());
-                    TuKyThuatObject tuKyThuat = AppState.configs.tuKyThuats.GetTuKyThuatByID(ID);
-
-                    if (tuKyThuat != null)
-                    {
-                        //logger.Info("Xoa du lieu TuKyThuat: " + tuKyThuat.MoTaDiemGS + " _ " + diemGiamSat.MoTaHuongGS + " boi : " + AppState.configs.currentUser.Name + " luc " + DateTime.Now.ToString("dd/MM/yyyy HH:mm:ss"));
-
-                        if (AppState.configs.DeleteTuKyThuat(tuKyThuat))
-                        {
-                            isCoThayDoi = true;
-                            dataGridView.Rows.RemoveAt(row.Index);
-                            AppState.configs.LoadTuKyThuat();
-                        }
-                    }
-                }
+                isCoThayDoi = true;
+                AppState.configs.LoadTuKyThuat();
+                HienThi();
             }
+        }
+
+        private void dataGridView_CellClick(object sender, DataGridViewCellEventArgs e)
+        {
+            if (e.RowIndex < 0) return;
+            if (e.ColumnIndex == colEdit.Index) EditRow(e.RowIndex);
+            else if (e.ColumnIndex == colDelete.Index) DeleteRow(e.RowIndex);
+        }
+
+        private void dataGridView_CellDoubleClick(object sender, DataGridViewCellEventArgs e)
+        {
+            if (e.RowIndex >= 0 && e.ColumnIndex >= 0 && !(dataGridView.Columns[e.ColumnIndex] is DataGridViewImageColumn))
+                EditRow(e.RowIndex);
         }
 
         private void btnClose_Click(object sender, EventArgs e)
@@ -117,39 +108,15 @@ namespace STM_CanhBao.Forms.Setup
             this.Close();
         }
 
-        private void dataGridView_CellMouseDown(object sender, DataGridViewCellMouseEventArgs e)
-        {
-            if (e.RowIndex > -1)
-            {
-                this.dataGridView.CurrentCell = this.dataGridView[0, e.RowIndex];
-            }
-        }
-
-        private void dataGridView_CellDoubleClick(object sender, DataGridViewCellEventArgs e)
-        {
-            if (e.RowIndex >= 0)
-            {
-                    btnEdit_Click(null, null);
-            }
-        }
-
         protected override bool ProcessCmdKey(ref Message msg, Keys keyData)
         {
-            const int WM_KEYDOWN = 0x100;
-            const int WM_SYSKEYDOWN = 0x104;
-
-            if ((msg.Msg == WM_KEYDOWN) || (msg.Msg == WM_SYSKEYDOWN))
+            // phím Delete trên lưới = xóa dòng đang chọn
+            if (keyData == Keys.Delete && dataGridView.Focused && dataGridView.CurrentRow != null)
             {
-                switch (keyData)
-                {
-                    case Keys.Delete:
-                        btnDelete_Click(null, null);
-                        break;
-                }
+                DeleteRow(dataGridView.CurrentRow.Index);
+                return true;
             }
-
             return base.ProcessCmdKey(ref msg, keyData);
         }
-        
     }
 }

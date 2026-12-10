@@ -28,174 +28,179 @@
         /// </summary>
         private void InitializeComponent()
         {
-            this.label1 = new System.Windows.Forms.Label();
-            this.btnOK = new System.Windows.Forms.Button();
             this.pictureBox1 = new System.Windows.Forms.PictureBox();
-            this.pictureBox2 = new System.Windows.Forms.PictureBox();
-            this.label4 = new System.Windows.Forms.Label();
-            this.label3 = new System.Windows.Forms.Label();
             this.lblVersion = new System.Windows.Forms.Label();
+            this.label4 = new System.Windows.Forms.Label();
             this.label2 = new System.Windows.Forms.Label();
+            this.label3 = new System.Windows.Forms.Label();
             this.label5 = new System.Windows.Forms.Label();
-            this.label6 = new System.Windows.Forms.Label();
-            this.label7 = new System.Windows.Forms.Label();
             this.label8 = new System.Windows.Forms.Label();
+            this.label6 = new System.Windows.Forms.Label();
+            this.panelFooter = new System.Windows.Forms.Panel();
+            this.btnOK = new System.Windows.Forms.Button();
+            this.panelHeader = new System.Windows.Forms.Panel();
+            this.label1 = new System.Windows.Forms.Label();
+            this.label7 = new System.Windows.Forms.Label();
+            this.panelFooter.SuspendLayout();
+            this.panelHeader.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.pictureBox2)).BeginInit();
             this.SuspendLayout();
-            // 
-            // label1
-            // 
-            this.label1.BackColor = System.Drawing.SystemColors.Control;
-            this.label1.Dock = System.Windows.Forms.DockStyle.Top;
-            this.label1.Font = new System.Drawing.Font("Arial", 27.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label1.ForeColor = System.Drawing.Color.Red;
-            this.label1.Location = new System.Drawing.Point(0, 0);
-            this.label1.Name = "label1";
-            this.label1.Size = new System.Drawing.Size(519, 45);
-            this.label1.TabIndex = 0;
-            this.label1.Text = "CMS-AIS";
-            this.label1.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
-            // 
-            // btnOK
-            // 
-            this.btnOK.DialogResult = System.Windows.Forms.DialogResult.OK;
-            this.btnOK.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btnOK.Location = new System.Drawing.Point(166, 254);
-            this.btnOK.Name = "btnOK";
-            this.btnOK.Size = new System.Drawing.Size(156, 47);
-            this.btnOK.TabIndex = 2;
-            this.btnOK.Text = "OK";
-            this.btnOK.UseVisualStyleBackColor = true;
             // 
             // pictureBox1
             // 
             this.pictureBox1.Image = global::STM_CanhBao.Properties.Resources.LOGO_BB_1;
-            this.pictureBox1.Location = new System.Drawing.Point(8, 88);
-            this.pictureBox1.Name = "pictureBox1";
-            this.pictureBox1.Size = new System.Drawing.Size(222, 126);
-            this.pictureBox1.SizeMode = System.Windows.Forms.PictureBoxSizeMode.StretchImage;
-            this.pictureBox1.TabIndex = 4;
+            this.pictureBox1.Location = new System.Drawing.Point(20, 108);
+            this.pictureBox1.Size = new System.Drawing.Size(190, 108);
+            this.pictureBox1.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
+            this.pictureBox1.TabIndex = 0;
             this.pictureBox1.TabStop = false;
-            // 
-            // pictureBox2
-            // 
-            this.pictureBox2.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.pictureBox2.Dock = System.Windows.Forms.DockStyle.Top;
-            this.pictureBox2.Location = new System.Drawing.Point(0, 45);
-            this.pictureBox2.Name = "pictureBox2";
-            this.pictureBox2.Size = new System.Drawing.Size(519, 2);
-            this.pictureBox2.TabIndex = 5;
-            this.pictureBox2.TabStop = false;
-            // 
-            // label4
-            // 
-            this.label4.AutoSize = true;
-            this.label4.Font = new System.Drawing.Font("Arial", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label4.Location = new System.Drawing.Point(250, 113);
-            this.label4.Name = "label4";
-            this.label4.Size = new System.Drawing.Size(169, 18);
-            this.label4.TabIndex = 14;
-            this.label4.Text = "Build Date: 01/10/2025";
-            // 
-            // label3
-            // 
-            this.label3.AutoSize = true;
-            this.label3.Font = new System.Drawing.Font("Arial", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label3.Location = new System.Drawing.Point(250, 173);
-            this.label3.Name = "label3";
-            this.label3.Size = new System.Drawing.Size(136, 18);
-            this.label3.TabIndex = 13;
-            this.label3.Text = "All rights reserved.";
+            this.pictureBox1.Name = "pictureBox1";
             // 
             // lblVersion
             // 
             this.lblVersion.AutoSize = true;
-            this.lblVersion.Font = new System.Drawing.Font("Arial", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblVersion.Location = new System.Drawing.Point(250, 84);
-            this.lblVersion.Name = "lblVersion";
-            this.lblVersion.Size = new System.Drawing.Size(113, 18);
-            this.lblVersion.TabIndex = 12;
+            this.lblVersion.Location = new System.Drawing.Point(232, 108);
+            this.lblVersion.TabIndex = 1;
             this.lblVersion.Text = "Version 1.2.0.0";
+            this.lblVersion.Name = "lblVersion";
+            // 
+            // label4
+            // 
+            this.label4.AutoSize = true;
+            this.label4.Location = new System.Drawing.Point(232, 131);
+            this.label4.TabIndex = 2;
+            this.label4.Text = "Build Date: 01/10/2025";
+            this.label4.Name = "label4";
             // 
             // label2
             // 
             this.label2.AutoSize = true;
-            this.label2.Font = new System.Drawing.Font("Arial", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label2.Location = new System.Drawing.Point(250, 143);
-            this.label2.Name = "label2";
-            this.label2.Size = new System.Drawing.Size(264, 18);
-            this.label2.TabIndex = 11;
+            this.label2.Location = new System.Drawing.Point(232, 154);
+            this.label2.TabIndex = 3;
             this.label2.Text = "Copyright © 2024-2025 SILVERSEA";
+            this.label2.Name = "label2";
+            // 
+            // label3
+            // 
+            this.label3.AutoSize = true;
+            this.label3.Location = new System.Drawing.Point(232, 177);
+            this.label3.TabIndex = 4;
+            this.label3.Text = "All rights reserved.";
+            this.label3.Name = "label3";
             // 
             // label5
             // 
             this.label5.AutoSize = true;
-            this.label5.Font = new System.Drawing.Font("Arial", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label5.Location = new System.Drawing.Point(250, 202);
-            this.label5.Name = "label5";
-            this.label5.Size = new System.Drawing.Size(226, 18);
-            this.label5.TabIndex = 15;
+            this.label5.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
+            this.label5.Location = new System.Drawing.Point(232, 200);
+            this.label5.TabIndex = 5;
             this.label5.Text = "HỖ TRỢ KỸ THUẬT: 19006426";
-            // 
-            // label6
-            // 
-            this.label6.AutoSize = true;
-            this.label6.Font = new System.Drawing.Font("Arial", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label6.Location = new System.Drawing.Point(5, 311);
-            this.label6.Name = "label6";
-            this.label6.Size = new System.Drawing.Size(474, 18);
-            this.label6.TabIndex = 16;
-            this.label6.Text = "BẢN QUYỀN PHẦN MỀM THUỘC CÔNG TY CỔ PHẦN BIỂN BẠC";
-            // 
-            // label7
-            // 
-            this.label7.AutoSize = true;
-            this.label7.Font = new System.Drawing.Font("Arial", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label7.Location = new System.Drawing.Point(40, 50);
-            this.label7.Name = "label7";
-            this.label7.Size = new System.Drawing.Size(410, 18);
-            this.label7.TabIndex = 18;
-            this.label7.Text = "PHẦN MỀM QUẢN LÝ TRẠNG THÁI HỆ THỐNG THIẾT BỊ";
+            this.label5.Name = "label5";
             // 
             // label8
             // 
-            this.label8.AutoSize = true;
-            this.label8.Font = new System.Drawing.Font("Arial", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label8.Location = new System.Drawing.Point(16, 229);
-            this.label8.Name = "label8";
-            this.label8.Size = new System.Drawing.Size(490, 18);
-            this.label8.TabIndex = 19;
+            this.label8.Location = new System.Drawing.Point(20, 242);
+            this.label8.Size = new System.Drawing.Size(480, 20);
+            this.label8.TabIndex = 6;
             this.label8.Text = "BẢN QUYỀN KẾT NỐI 154 THIẾT BỊ: FTAYW-KYDP8-L7DT7-8OVKD";
+            this.label8.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            this.label8.Name = "label8";
+            // 
+            // label6
+            // 
+            this.label6.ForeColor = System.Drawing.Color.FromArgb(110, 120, 135);
+            this.label6.Location = new System.Drawing.Point(20, 268);
+            this.label6.Size = new System.Drawing.Size(480, 20);
+            this.label6.TabIndex = 7;
+            this.label6.Text = "BẢN QUYỀN PHẦN MỀM THUỘC CÔNG TY CỔ PHẦN BIỂN BẠC";
+            this.label6.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            this.label6.Name = "label6";
+            // 
+            // panelFooter
+            // 
+            this.panelFooter.Controls.Add(this.btnOK);
+            this.panelFooter.BackColor = System.Drawing.Color.White;
+            this.panelFooter.Dock = System.Windows.Forms.DockStyle.Bottom;
+            this.panelFooter.Size = new System.Drawing.Size(520, 50);
+            this.panelFooter.TabIndex = 8;
+            this.panelFooter.Name = "panelFooter";
+            // 
+            // btnOK
+            // 
+            this.btnOK.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
+            this.btnOK.DialogResult = System.Windows.Forms.DialogResult.OK;
+            this.btnOK.Location = new System.Drawing.Point(420, 11);
+            this.btnOK.Size = new System.Drawing.Size(88, 28);
+            this.btnOK.TabIndex = 0;
+            this.btnOK.Text = "Đóng";
+            this.btnOK.UseVisualStyleBackColor = true;
+            this.btnOK.Name = "btnOK";
+            // 
+            // panelHeader
+            // 
+            this.panelHeader.Controls.Add(this.label1);
+            this.panelHeader.Controls.Add(this.label7);
+            this.panelHeader.BackColor = System.Drawing.SystemColors.Control;
+            this.panelHeader.Dock = System.Windows.Forms.DockStyle.Top;
+            this.panelHeader.Size = new System.Drawing.Size(520, 86);
+            this.panelHeader.TabIndex = 9;
+            this.panelHeader.Name = "panelHeader";
+            // 
+            // label1
+            // 
+            this.label1.Font = new System.Drawing.Font("Segoe UI", 20F, System.Drawing.FontStyle.Bold);
+            this.label1.ForeColor = System.Drawing.Color.Red;
+            this.label1.Location = new System.Drawing.Point(0, 8);
+            this.label1.Size = new System.Drawing.Size(520, 42);
+            this.label1.TabIndex = 0;
+            this.label1.Text = "CMS-AIS";
+            this.label1.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            this.label1.Name = "label1";
+            // 
+            // label7
+            // 
+            this.label7.Font = new System.Drawing.Font("Segoe UI", 9.75F);
+            this.label7.ForeColor = System.Drawing.Color.FromArgb(33, 43, 60);
+            this.label7.Location = new System.Drawing.Point(0, 54);
+            this.label7.Size = new System.Drawing.Size(520, 22);
+            this.label7.TabIndex = 1;
+            this.label7.Text = "PHẦN MỀM QUẢN LÝ TRẠNG THÁI HỆ THỐNG THIẾT BỊ";
+            this.label7.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            this.label7.Name = "label7";
             // 
             // frmAbout
             // 
-            this.AcceptButton = this.btnOK;
-            this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
+            this.AutoScaleDimensions = new System.Drawing.SizeF(7F, 15F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackColor = System.Drawing.Color.White;
-            this.ClientSize = new System.Drawing.Size(519, 337);
-            this.Controls.Add(this.label8);
-            this.Controls.Add(this.label7);
-            this.Controls.Add(this.label6);
-            this.Controls.Add(this.label5);
-            this.Controls.Add(this.label4);
-            this.Controls.Add(this.label3);
-            this.Controls.Add(this.lblVersion);
-            this.Controls.Add(this.label2);
-            this.Controls.Add(this.pictureBox2);
+            this.ClientSize = new System.Drawing.Size(520, 352);
             this.Controls.Add(this.pictureBox1);
-            this.Controls.Add(this.btnOK);
-            this.Controls.Add(this.label1);
+            this.Controls.Add(this.lblVersion);
+            this.Controls.Add(this.label4);
+            this.Controls.Add(this.label2);
+            this.Controls.Add(this.label3);
+            this.Controls.Add(this.label5);
+            this.Controls.Add(this.label8);
+            this.Controls.Add(this.label6);
+            this.Controls.Add(this.panelFooter);
+            this.Controls.Add(this.panelHeader);
+            this.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.ForeColor = System.Drawing.Color.FromArgb(33, 43, 60);
             this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedDialog;
             this.MaximizeBox = false;
             this.MinimizeBox = false;
-            this.Name = "frmAbout";
+            this.ShowIcon = false;
+            this.ShowInTaskbar = false;
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Text = "Giới thiệu";
+            this.AcceptButton = this.btnOK;
+            this.Name = "frmAbout";
             this.Load += new System.EventHandler(this.frmAbout_Load);
+            this.panelFooter.ResumeLayout(false);
+            this.panelFooter.PerformLayout();
+            this.panelHeader.ResumeLayout(false);
+            this.panelHeader.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.pictureBox2)).EndInit();
             this.ResumeLayout(false);
             this.PerformLayout();
 
@@ -203,17 +208,18 @@
 
         #endregion
 
-        private System.Windows.Forms.Label label1;
-        private System.Windows.Forms.Button btnOK;
         private System.Windows.Forms.PictureBox pictureBox1;
-        private System.Windows.Forms.PictureBox pictureBox2;
-        private System.Windows.Forms.Label label4;
-        private System.Windows.Forms.Label label3;
         private System.Windows.Forms.Label lblVersion;
+        private System.Windows.Forms.Label label4;
         private System.Windows.Forms.Label label2;
+        private System.Windows.Forms.Label label3;
         private System.Windows.Forms.Label label5;
-        private System.Windows.Forms.Label label6;
-        private System.Windows.Forms.Label label7;
         private System.Windows.Forms.Label label8;
+        private System.Windows.Forms.Label label6;
+        private System.Windows.Forms.Panel panelFooter;
+        private System.Windows.Forms.Button btnOK;
+        private System.Windows.Forms.Panel panelHeader;
+        private System.Windows.Forms.Label label1;
+        private System.Windows.Forms.Label label7;
     }
 }

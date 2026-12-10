@@ -40,6 +40,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports
         public frmBaoCaoVuViecTracking2()
         {
             InitializeComponent();
+            Lang.Apply(this);
 
         }
 

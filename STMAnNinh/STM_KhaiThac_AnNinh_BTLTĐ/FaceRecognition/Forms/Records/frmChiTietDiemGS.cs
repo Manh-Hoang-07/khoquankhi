@@ -29,6 +29,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Records
         public frmChiTietDiemGS()
         {
             InitializeComponent();
+            Lang.Apply(this);
             bool en = StaticPool.language == "en-US";
             // thứ tự mục = giá trị TrangThaiSuDung (0 chưa xác định, 1 sử dụng, 2 không sử dụng)
             cbxTrangThaiSuDung.Items.Add(en ? "Undefined" : "Chưa xác định");

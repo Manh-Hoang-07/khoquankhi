@@ -25,6 +25,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Employees
         public frmChonAnhKhuonMat3()
         {
             InitializeComponent();
+            Lang.Apply(this);
         }
 
         private int indexAnhKM = 0;

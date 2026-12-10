@@ -17,7 +17,6 @@ STM_CanhBao_Server/
 ├─ packages/                gói NuGet đã restore (không đưa vào git)
 ├─ Installer/               CaiDat.iss (Inno Setup, đóng gói bin\x86\Release) + mau/ (file cấu hình mẫu)
 ├─ Tools/
-│  ├─ MigrationCheck/       kiểm tra migrate + repository trên DB thử (xem README.md trong đó)
 │  └─ CanhBaoSim/           giả lập thiết bị khi không có phần cứng: bộ IO Modbus TCP (kiểu ADAM, cổng 502)
 │                           và MQTT broker (cổng 1883) để test Server/Client
 ├─ docs/                    tài liệu
@@ -111,4 +110,4 @@ Còn lại (chủ ý, sẽ xử lý dần):
 
 1. Build Release|x86 không lỗi.
 2. So `GetManifestResourceNames()` trước/sau: chỉ được đổi tiền tố namespace, và mỗi `X.resources` phải ứng với một kiểu `X` trong assembly.
-3. `dotnet build Tools/MigrationCheck` không lỗi (tool link thẳng `Data/Pg` và `Data/Repository`).
+3. CSDL do CMS-AIS tạo (`STM_AnNinh_Chay_KM_Avigilon\Database\Vxxx__*.sql`: cấu trúc ở V001, dữ liệu khởi tạo ở V002); phần mềm này không tự tạo / sửa bảng.

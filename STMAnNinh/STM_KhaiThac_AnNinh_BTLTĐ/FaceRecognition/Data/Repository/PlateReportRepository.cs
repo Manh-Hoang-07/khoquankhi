@@ -181,7 +181,7 @@ namespace STM_KhaiThac_AnNinh.Data.Repository
             string[] idx = Indices(f);
             if (idx.Length == 0) return 0;
             var r = client.Count<BienSoLuuES>(c => c.Index(Nest.Indices.Index(idx)).IgnoreUnavailable().Query(BuildQuery(f)));
-            if (!r.IsValid) throw new InvalidOperationException("Đếm biển số trên Elasticsearch lỗi: " + r.DebugInformation);
+            if (!r.IsValid) throw new InvalidOperationException(Lang.T("Đếm biển số trên Elasticsearch lỗi: ") + r.DebugInformation);
             return r.Count;
         }
 
@@ -296,7 +296,7 @@ namespace STM_KhaiThac_AnNinh.Data.Repository
 
         static void Check(ISearchResponse<BienSoLuuES> r)
         {
-            if (!r.IsValid) throw new InvalidOperationException("Thống kê biển số trên Elasticsearch lỗi: " + r.DebugInformation);
+            if (!r.IsValid) throw new InvalidOperationException(Lang.T("Thống kê biển số trên Elasticsearch lỗi: ") + r.DebugInformation);
         }
 
         static DateInterval Interval(PeriodKind kind)

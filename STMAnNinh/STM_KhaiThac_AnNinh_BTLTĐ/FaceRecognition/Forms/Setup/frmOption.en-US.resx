@@ -148,11 +148,8 @@
   <data name="chkAutoStartWithWindows.Size" type="System.Drawing.Size, System.Drawing">
     <value>168, 21</value>
   </data>
-  <data name="radKhongXoa.Text" xml:space="preserve">
-    <value>None</value>
-  </data>
   <data name="tabPageSetting1.Text" xml:space="preserve">
-    <value>Common</value>
+    <value>General</value>
   </data>
   <data name="label8.Text" xml:space="preserve">
     <value>Limit point for gathering groups of strangers</value>
@@ -193,9 +190,6 @@
   <data name="label19.Text" xml:space="preserve">
     <value>Address</value>
   </data>
-  <data name="label10.Text" xml:space="preserve">
-    <value>(GB)</value>
-  </data>
   <data name="label4.Text" xml:space="preserve">
     <value> (s)</value>
   </data>
@@ -205,9 +199,6 @@
   <data name="label5.Size" type="System.Drawing.Size, System.Drawing">
     <value>153, 17</value>
   </data>
-  <data name="label10.Size" type="System.Drawing.Size, System.Drawing">
-    <value>32, 17</value>
-  </data>
   <data name="tabPageCompany.Text" xml:space="preserve">
     <value>Company info</value>
   </data>
@@ -216,12 +207,6 @@
   </data>
   <data name="label40.Size" type="System.Drawing.Size, System.Drawing">
     <value>61, 17</value>
-  </data>
-  <data name="radKhongXoa.Size" type="System.Drawing.Size, System.Drawing">
-    <value>58, 21</value>
-  </data>
-  <data name="label10.Location" type="System.Drawing.Point, System.Drawing">
-    <value>328, 96</value>
   </data>
   <data name="label6.Text" xml:space="preserve">
     <value>VLC Path</value>
@@ -289,20 +274,14 @@
   <data name="chkGomNhomDoiChieuKhac.Size" type="System.Drawing.Size, System.Drawing">
     <value>416, 21</value>
   </data>
-  <data name="numDungLuongXoaTran.Location" type="System.Drawing.Point, System.Drawing">
-    <value>269, 92</value>
-  </data>
   <data name="groupBox4.Text" xml:space="preserve">
-    <value>Report</value>
+    <value>Display</value>
   </data>
   <data name="label2.Text" xml:space="preserve">
     <value>(s)</value>
   </data>
   <data name="label42.Size" type="System.Drawing.Size, System.Drawing">
     <value>150, 17</value>
-  </data>
-  <data name="chkHienKichThuocKM.Text" xml:space="preserve">
-    <value>Show face size</value>
   </data>
   <data name="label40.Text" xml:space="preserve">
     <value>Low level</value>
@@ -323,7 +302,7 @@
     <value>Recognize facial emotions (happy, sad, surprised, angry...)</value>
   </data>
   <data name="groupBox2.Text" xml:space="preserve">
-    <value>System</value>
+    <value>Alerts</value>
   </data>
   <data name="chkGomNhomDoiChieuGiong.Text" xml:space="preserve">
     <value>Gather a comparison group with the same face as the registration</value>
@@ -2627,9 +2606,6 @@
   <data name="tabPage2.Text" xml:space="preserve">
     <value>Face recognition</value>
   </data>
-  <data name="label11.Text" xml:space="preserve">
-    <value>(day)</value>
-  </data>
   <data name="numSoKhuonMatPhanTrang.Location" type="System.Drawing.Point, System.Drawing">
     <value>344, 62</value>
   </data>
@@ -2645,17 +2621,8 @@
   <data name="chkAutoStartWithWindows.Text" xml:space="preserve">
     <value>Auto start with Windows</value>
   </data>
-  <data name="groupBox1.Text" xml:space="preserve">
-    <value>Face service</value>
-  </data>
-  <data name="label11.Size" type="System.Drawing.Size, System.Drawing">
-    <value>37, 17</value>
-  </data>
   <data name="groupBoxCompany.Size" type="System.Drawing.Size, System.Drawing">
     <value>1057, 310</value>
-  </data>
-  <data name="numSoNgayXoaDuLieuTuDong.Location" type="System.Drawing.Point, System.Drawing">
-    <value>269, 60</value>
   </data>
   <data name="btnDiemMacDinh.Text" xml:space="preserve">
     <value>Default</value>
@@ -2665,12 +2632,6 @@
   </data>
   <data name="groupBoxCompany.Location" type="System.Drawing.Point, System.Drawing">
     <value>6, 6</value>
-  </data>
-  <data name="radXoaTran.Size" type="System.Drawing.Size, System.Drawing">
-    <value>147, 21</value>
-  </data>
-  <data name="groupBox6.Text" xml:space="preserve">
-    <value>Condition for automatic open barrier when check out</value>
   </data>
   <data name="chkLuuKMKhongCoDacTrung.Size" type="System.Drawing.Size, System.Drawing">
     <value>249, 21</value>
@@ -2684,14 +2645,8 @@
   <data name="label42.Text" xml:space="preserve">
     <value>Limit comparison scores</value>
   </data>
-  <data name="radXoaTheoNgay.Size" type="System.Drawing.Size, System.Drawing">
-    <value>110, 21</value>
-  </data>
   <data name="chkGomNhomDoiChieuGiong.Size" type="System.Drawing.Size, System.Drawing">
     <value>412, 21</value>
-  </data>
-  <data name="radXoaTheoNgay.Text" xml:space="preserve">
-    <value>Delete by time</value>
   </data>
   <data name="$this.Text" xml:space="preserve">
     <value>Options</value>
@@ -2702,14 +2657,11 @@
   <data name="chkFaceKhauTrang.Size" type="System.Drawing.Size, System.Drawing">
     <value>481, 21</value>
   </data>
-  <data name="chkHienKichThuocKM.Size" type="System.Drawing.Size, System.Drawing">
-    <value>112, 21</value>
-  </data>
   <data name="label14.Text" xml:space="preserve">
     <value>Face width at threshold 2 &gt;=</value>
   </data>
   <data name="groupBox3.Text" xml:space="preserve">
-    <value>Interface</value>
+    <value>Face recognition</value>
   </data>
   <data name="label5.Text" xml:space="preserve">
     <value>Warning countdown time</value>
@@ -2726,9 +2678,6 @@
   </data>
   <data name="chkLuuKMKhongCoDacTrung.Text" xml:space="preserve">
     <value>Saving faces does not extract features</value>
-  </data>
-  <data name="radXoaTran.Text" xml:space="preserve">
-    <value>By minimum capacity</value>
   </data>
   <data name="numTGHienCanhBao.Location" type="System.Drawing.Point, System.Drawing">
     <value>344, 93</value>
@@ -2754,4 +2703,6 @@
         ddiJ1UYRPPoMiaou9Ekz/yY/AO8X4oi3p+ZPAAAAAElFTkSuQmCC
 </value>
   </data>
+  <data name="chkEmail.Text" xml:space="preserve"><value>Send alerts via Email</value></data>
+  <data name="chkSMS.Text" xml:space="preserve"><value>Send alerts via SMS</value></data>
 </root>

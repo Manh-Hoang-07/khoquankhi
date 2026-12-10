@@ -16,6 +16,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Main
         public frmCheckbox()
         {
             InitializeComponent();
+            Lang.Apply(this);
 
             this.lblTieuDe.BackColor = StaticPool.SilverSeaColors.Color_PanelTop;
             this.BackColor = StaticPool.SilverSeaColors.Color_PanelTop;

@@ -26,6 +26,19 @@ namespace STM_KhaiThac_AnNinh.Forms.Setup
         public tblOption()
         {
             InitializeComponent();
+            Lang.Apply(this);
+
+            // bảng service trên tab "Thông tin máy chủ" (giống app Avigilon): chữ tiếng Anh khi chạy giao diện tiếng Anh
+            if (StaticPool.language == "en-US")
+            {
+                lblServiceSection.Text = "AI services";
+                lblColIP.Text = "Server IP";
+                lblColPort.Text = "Port";
+                lblColKey.Text = "Activation key";
+                lblSvcFace.Text = "Face recognition";
+                toolTip1.SetToolTip(btnFaceKey, "Get key from the service");
+                chkZalo.Text = "Send alerts via Zalo";
+            }
         }
         #endregion
 
@@ -106,27 +119,9 @@ namespace STM_KhaiThac_AnNinh.Forms.Setup
 
                 #endregion
 
-                switch (AppState.configs.CheDoXoaDuLieu)
-                {
-                    case 0:
-                        radKhongXoa.Checked = true;
-                        break;
-                    case 1:
-                        radXoaTheoNgay.Checked = true;
-                        break;
-                    case 2:
-                        radXoaTran.Checked = true;
-                        break;
-                }
-
-                StaticPool.SetValue(numSoNgayXoaDuLieuTuDong, AppState.configs.soNgayTuDongXoaDuLieu);
-                if (AppState.configs.dungLuongXoaTran <= 0)
-                    AppState.configs.dungLuongXoaTran = 1;
-
-                StaticPool.SetValue(numDungLuongXoaTran, AppState.configs.dungLuongXoaTran);
-                chkIO.Checked = AppState.configs.isIO;
-                chkSMS.Checked = AppState.configs.isSMS;
+                chkSMS.Checked = false;   // kênh SMS đang ẩn
                 chkEmail.Checked = AppState.configs.isEmail;
+                LoadNotifyChannelFlags();
                 txtAPIFaceIP.Text = AppState.configs.apiFaceIP;
                 StaticPool.SetValue(numAPIFacePort, AppState.configs.apiFacePort);
                 txtAPIFaceKey.Text = AppState.configs.apiFaceKey;
@@ -135,22 +130,11 @@ namespace STM_KhaiThac_AnNinh.Forms.Setup
                 trackBar1_Scroll(null, null);
                 trackBar2_Scroll(null, null);
 
-                // Không có khuôn mặt: ẩn tab Nhận dạng, tab Thông tin máy chủ (service nhận dạng khuôn mặt)
-                // và các ô nhận dạng khuôn mặt trong tab Thiết lập (giữ lại đường dẫn VLC, xóa dữ liệu, IO/SMS/Email...)
-                // (giá trị các điều khiển vẫn được nạp và lưu như cũ)
+                // Không có khuôn mặt: ẩn khung "Nhận dạng khuôn mặt", tab Nhận dạng và tab Thông tin máy chủ
+                // (app khai thác chỉ dùng service nhận dạng khuôn mặt). Giá trị vẫn được nạp và lưu như cũ.
                 if (!StaticPool.isCoKhuonMat)
                 {
-                    // chuyển các ô không phải khuôn mặt (VLC...) ra khỏi khung "Nhận dạng khuôn mặt" rồi ẩn cả khung
-                    foreach (Control c in new Control[] { label6, txtDuongDanVLC, chkMayNoiBoCATP })
-                    {
-                        Point pt = new Point(c.Left + groupBox3.Left, c.Top + groupBox3.Top);
-                        groupBox3.Controls.Remove(c);
-                        tabPageSetting1.Controls.Add(c);
-                        c.Location = pt;
-                        c.BringToFront();
-                    }
                     groupBox3.Visible = false;
-                    chkHienKichThuocKM.Visible = false;
                     tabControl1.TabPages.Remove(tabPage2);
                     tabControl1.TabPages.Remove(tabPage3);
                 }
@@ -173,35 +157,9 @@ namespace STM_KhaiThac_AnNinh.Forms.Setup
         private void btnSave_Click(object sender, EventArgs e)
         {            
             #region setting 1
-            // khởi động cùng với windows
-            SystemUntils.SetProgramStartWithWindows(this.ProductName, chkAutoStartWithWindows.Checked);
-            // fullscreen
-            AppState.configs.isLockMaxMinProgram = chkPermitMaxMinProgram.Checked;
-            AppState.configs.isKhoiDongLaiPMLuc0Gio = chkKhoiDongLaiPMLuc0Gio.Checked;
-
-            if (radKhongXoa.Checked)
-                AppState.configs.CheDoXoaDuLieu = 0;
-            else if (radXoaTheoNgay.Checked)
-                AppState.configs.CheDoXoaDuLieu = 1;
-            else if (radXoaTran.Checked)
-                AppState.configs.CheDoXoaDuLieu = 2;
-
-            AppState.configs.soNgayTuDongXoaDuLieu = (int)numSoNgayXoaDuLieuTuDong.Value;
-            AppState.configs.dungLuongXoaTran = (int)numDungLuongXoaTran.Value;
-            if (AppState.configs.dungLuongXoaTran > 100) //100gb
-            {
-                string tenOCung = "D";
-                double fullspace = 0;
-                if (AppState.configs.CheckDungLuongFullOCung(tenOCung, ref fullspace))
-                {
-                    double half_FullSpace = fullspace / 2;
-                    if (AppState.configs.dungLuongXoaTran > half_FullSpace)
-                    {
-                        MessageBox.Show(StaticPool.language != "en-US" ? "Dung lượng xóa tràn lớn hơn nửa dung lượng ổ cứng !!!" : "The overflow deletion capacity is larger than half of the hard drive capacity!!!");
-                        AppState.configs.dungLuongXoaTran = (int)half_FullSpace;
-                    }
-                }
-            }
+            // Tự bật cùng Windows, khóa thu nhỏ, khởi động lại lúc 0 giờ: các ô này luôn ẩn ở app khai thác và không được nạp,
+            // nên không ghi đè (trước đây mỗi lần Lưu đều ghi false, xóa cả khởi động cùng Windows).
+            // Xóa dữ liệu tự động và IO không dùng ở app khai thác (máy khai thác không lưu ảnh, không điều khiển IO): đã bỏ khỏi form.
 
             AppState.configs.apiFaceIP = txtAPIFaceIP.Text;
             AppState.configs.apiFacePort = (int)numAPIFacePort.Value;
@@ -216,9 +174,9 @@ namespace STM_KhaiThac_AnNinh.Forms.Setup
             AppState.configs.soBanGhiPhanTrang = (int)numSoBanGhiPhanTrang.Value;
             AppState.configs.soKhuonMatPhanTrang = (int)numSoKhuonMatPhanTrang.Value;
 
-            AppState.configs.isIO = chkIO.Checked;
             AppState.configs.isSMS = chkSMS.Checked;
             AppState.configs.isEmail = chkEmail.Checked;
+            SaveNotifyChannelFlags();
 
             AppState.configs.isLuuKMKhongCoDacTrung = chkLuuKMKhongCoDacTrung.Checked;
       
@@ -334,11 +292,6 @@ namespace STM_KhaiThac_AnNinh.Forms.Setup
             }
         }
 
-        private void chkIO_CheckedChanged(object sender, EventArgs e)
-        {
-            btnIO.Visible = chkIO.Checked;
-        }
-
         private void chkSMS_CheckedChanged(object sender, EventArgs e)
         {
             btnSMS.Visible = chkSMS.Checked;
@@ -349,25 +302,61 @@ namespace STM_KhaiThac_AnNinh.Forms.Setup
             btnEmail.Visible = chkEmail.Checked;
         }
 
-        private void btnIO_Click(object sender, EventArgs e)
+        // Ô tích bên ngoài = bật/tắt kênh (lưu trong CSDL: tbl_notify_channel_config, khóa "enabled"; CMS-AIS đọc để quyết định gửi).
+        // Nút bên cạnh mở form cấu hình riêng của kênh đó.
+        private void LoadNotifyChannelFlags()
         {
-            frmIODevice frm = new frmIODevice();
-            
-            if (frm.ShowDialog() == DialogResult.OK)
+            try
             {
+                var db = AppState.configs.db;
+                chkSMS.Checked = false;   // kênh SMS đang ẩn: lưu lại thì tắt SMS
+                chkEmail.Checked = NotifyConfigStore.IsEnabled(db, NotifyConfigStore.Email);
+                chkZalo.Checked = NotifyConfigStore.IsEnabled(db, NotifyConfigStore.Zalo);
+                chkSpeaker.Checked = NotifyConfigStore.IsEnabled(db, NotifyConfigStore.Speaker);
             }
+            catch (Exception)
+            {
+                // Chưa kết nối được CSDL: giữ giá trị trong file cấu hình, không chặn mở form Tùy chọn.
+            }
+        }
+
+        private void SaveNotifyChannelFlags()
+        {
+            try
+            {
+                var db = AppState.configs.db;
+                NotifyConfigStore.SetEnabled(db, NotifyConfigStore.Sms, chkSMS.Checked);
+                NotifyConfigStore.SetEnabled(db, NotifyConfigStore.Email, chkEmail.Checked);
+                NotifyConfigStore.SetEnabled(db, NotifyConfigStore.Zalo, chkZalo.Checked);
+                NotifyConfigStore.SetEnabled(db, NotifyConfigStore.Speaker, chkSpeaker.Checked);
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(Lang.T("Không lưu được bật/tắt kênh thông báo: ") + ex.Message, Lang.T("Lỗi"), MessageBoxButtons.OK, MessageBoxIcon.Warning);
+            }
+        }
+
+        private void chkZalo_CheckedChanged(object sender, EventArgs e)
+        {
+            btnZalo.Visible = chkZalo.Checked;
         }
 
         private void btnSMS_Click(object sender, EventArgs e)
         {
-            // Cấu hình gửi tin (Email/Zalo/SMS) dùng chung một form; việc gửi do CMS-AIS thực hiện
-            new frmCauHinhThongBao().ShowDialog();
+            using (var frm = new frmSmsSettings()) frm.ShowDialog(this);
         }
 
         private void btnEmail_Click(object sender, EventArgs e)
         {
-            new frmCauHinhThongBao().ShowDialog();
+            using (var frm = new frmEmailSettings()) frm.ShowDialog(this);
         }
+
+        private void btnZalo_Click(object sender, EventArgs e)
+        {
+            using (var frm = new frmZaloSettings()) frm.ShowDialog(this);
+        }
+
+
 
 
 

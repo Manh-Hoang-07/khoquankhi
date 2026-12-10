@@ -17,6 +17,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Records
         public frmChonDiemGiamSat()
         {
             InitializeComponent();
+            Lang.Apply(this);
         }
 
 

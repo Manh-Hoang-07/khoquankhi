@@ -1,0 +1,760 @@
+﻿Không kết nối được đến Cơ sở dữ liệu PostgreSQL [	Cannot connect to the PostgreSQL database [
+Bạn có muốn cấu hình lại kết nối không?	Do you want to reconfigure the connection?
+Thông báo	Message
+Bạn cần thiết lập để chạy chương trình với quyền Quản trị hệ thống (Run as Administrator).	The application must be run with administrator rights (Run as Administrator).
+File cấu hình rỗng:	Empty configuration file:
+Không đọc được file cấu hình	Cannot read configuration file
+Không tải được ảnh biển số từ Elasticsearch:	Cannot load the plate image from Elasticsearch:
+Cảnh báo đám đông	Crowd warning
+Người xâm nhập vùng cấm	Intrusion into restricted area
+Cảnh báo khói/cháy	Smoke/fire warning
+Xâm nhập vùng cấm (Khuôn mặt)	Restricted area intrusion (face)
+Người nằm xuống	Person lying down
+Cảnh báo đánh nhau	Fight warning
+THỐNG KÊ SỰ KIỆN CẢNH BÁO	ALERT EVENT STATISTICS
+Tất cả	All
+Tháng	Month
+năm	year
+Lỗi nguồn	Power failure
+Lỗi IP	IP failure
+Tủ kỹ thuật	Technical cabinet
+Cảnh báo phần cứng	Hardware warning
+Cảnh báo phần mềm	Software warning
+Máy tính	Computer
+THÔNG TIN CẢNH BÁO BIỂN SỐ TRONG DANH SÁCH	LISTED LICENSE PLATE ALERT
+Biển trắng	White plate
+Biển xanh	Blue plate
+Biển đỏ	Red plate
+Biển vàng	Yellow plate
+Màu biển:	Plate color:
+Xe mô tô	Motorcycle
+Ôtô con	Car (passenger)
+Ôtô tải	Car (truck)
+Khách/buýt	Coach/bus
+Loại xe:	Vehicle type:
+Ôtô	Car
+Đen	Black
+trắng	white
+xám	gray
+xanh nước biển	navy blue
+đỏ	red
+xanh lá cây	green
+nâu	brown
+đỏ bordeaux	bordeaux red
+vàng	yellow
+tím	purple
+hồng	pink
+Màu xe:	Vehicle color:
+Tên điểm GS:	Monitoring point:
+Kinh độ :	Longitude:
+Vĩ độ :	Latitude:
+Bỏ qua	Skip
+Xe máy điện	Electric motorbike
+Xe gắn máy	Moped
+Ôtô khách	Car (coach)
+BIỂN SỐ	LICENSE PLATE
+CẢNH BÁO ĐÁNH NHAU	FIGHT WARNING
+CẢNH BÁO NGƯỜI XÂM NHẬP VÙNG CẤM	RESTRICTED AREA INTRUSION WARNING
+CẢNH BÁO ĐÁM ĐÔNG	CROWD WARNING
+CẢNH BÁO VŨ KHÍ	WEAPON WARNING
+CẢNH BÁO NGÃ	FALL WARNING
+CẢNH BÁO KHÓI CHÁY	SMOKE/FIRE WARNING
+CẢNH BÁO CAMERA BỊ CHE	BLOCKED CAMERA WARNING
+CẢNH BÁO TAI NẠN	ACCIDENT WARNING
+XE KHÔNG BIỂN SỐ	VEHICLE WITHOUT PLATE
+XE QUÁ KHỔ	OVERSIZED VEHICLE
+SÚNG	GUN
+KHÓI	SMOKE
+CHÁY	FIRE
+Đã tồn tại mã điểm giám sát này trong danh sách điểm giám sát.\nHãy nhập mã điểm giám sát khác.	This monitoring point code already exists.\nPlease enter another code.
+Đã tồn tại tên điểm giám sát này trong danh sách điểm giám sát.\nHãy nhập tên điểm giám sát khác.	This monitoring point name already exists.\nPlease enter another name.
+CHỌN LỊCH MỞ CỬA ĐỐI TƯỢNG	SELECT ACCESS SCHEDULE FOR
+CHỌN LỊCH MỞ CỬA ĐỐI TƯỢNG HÀNG LOẠT	SELECT ACCESS SCHEDULE FOR MULTIPLE PEOPLE
+BẠN VỪA LỊCH MỞ CỬA CHO	ACCESS SCHEDULE UPDATED FOR
+ĐỐI TƯỢNG.	PEOPLE.
+Ngày	Day
+Tuần	Week
+Quý	Quarter
+Năm	Year
+Tổng	Total
+sự kiện	events
+Lỗi tìm kiếm Elasticsearch, xem log	Elasticsearch search error, see the log
+Tổng số:	Total:
+bản ghi	records
+Không tải được trang từ Elasticsearch:	Cannot load the page from Elasticsearch:
+xám bạc	silver gray
+Bạn muốn xuất dữ liệu excel cho	Export to Excel
+bản ghi?	records?
+Báo cáo số liệu nhận dạng biển số từ	License plate recognition report from
+đến	to
+Xe máy	Motorbike
+Ô tô con	Passenger car
+Ô tô tải	Truck
+Ô tô buýt	Bus
+Biển số mới	New license plate
+Bạn có chắc muốn xóa thông tin này ?	Are you sure you want to delete this record?
+Bạn có chắc muốn lấy lại thông tin này ?	Are you sure you want to restore this record?
+Bạn muốn xuất dữ liệu PDF cho	Export to PDF
+Chưa chọn khuôn mặt	No face selected
+Báo cáo đối chiếu giới hạn tìm kiếm trong	The comparison report only searches within
+tháng	months
+Từ	From
+Không có khuôn mặt trùng khớp	No matching face
+có lỗi kết nối với máy chủ	Server connection error
+Tên file:	File name:
+Thời gian trích xuất ảnh từ Video	Time of the image extracted from the video
+(giây)	(seconds)
+giây	seconds
+(Cảnh báo:	(Alert:
+Bạn muốn chạy tiếp hay chạy lại từ đầu	Continue or restart from the beginning?
+Chạy tiếp	Continue
+Chạy từ đầu	Restart
+Đã xử lý	Processed
+Ngày bắt đầu không thể nhỏ hơn ngày kết thúc.	The start date cannot be earlier than the end date.
+Vui lòng chọn khoảng thời gian <= 31 ngày	Please select a period of 31 days or less
+Tháng:	Month:
+Năm:	Year:
+BÁO CÁO TỔNG HỢP	SUMMARY REPORT
+DANH SÁCH NHÂN VIÊN ĐI MUỘN	LATE EMPLOYEES
+DANH SÁCH NHÂN VIÊN VỀ SỚM	EMPLOYEES LEAVING EARLY
+DANH SÁCH NHÂN VIÊN ĐI MUỘN + VỀ SỚM	LATE AND EARLY-LEAVING EMPLOYEES
+Giờ hành chính:	Office hours:
+Tên ~	Name ~
+Phòng ban ~	Department ~
+Đã tồn tại biển số này trong danh sách xe đen.\nHãy nhập biển số khác.	This plate is already on the blacklist.\nPlease enter another plate.
+Đã tồn tại biển số này trong danh sách xe đặc biệt.\nHãy nhập biển số khác.	This plate is already on the special list.\nPlease enter another plate.
+Bạn có thực sự muốn xóa không?	Are you sure you want to delete?
+Chưa gõ biển số xe	License plate not entered
+Biển số chưa đúng đúng định dạng	Invalid license plate format
+File excel có định dạng [*.xls] cũ đã tự động chuyển sang định dạng [*.xlsx] mới	The old [*.xls] file was automatically converted to the [*.xlsx] format
+File excels phải có ít nhất	The Excel file must have at least
+cột:	columns:
+Bắt đầu nhập dữ liệu	Import started
+ĐÃ NHẬP XONG	IMPORTED
+ĐỐI TƯỢNG	RECORDS
+THÔNG BÁO	NOTICE
+Cam giao thông	Traffic camera
+Không dựng được bảng quyền:	Cannot build the permission table:
+Không lưu được bật/tắt kênh thông báo:	Cannot save the notification channel switch:
+Lỗi	Error
+Đã tồn tại Người sử dụng này. Hãy nhập tên khác.	This user already exists. Please enter another name.
+Đã tồn tại Người sử dụng với tên truy cập này. Hãy nhập tên truy cập khác.	This user name already exists. Please enter another user name.
+Bạn hãy chọn cổng COM.	Please select a COM port.
+MÁY TÍNH	COMPUTER
+TỦ TRUNG TÂM	CENTRAL CABINET
+TỦ KỸ THUẬT	TECHNICAL CABINET
+Bộ IO	IO module
+- Bất thường	- Abnormal
+- Lỗi	- Error
+Báo động	Alarm
+Lỗi kết nối tới CSDL PostgreSQL	PostgreSQL database connection error
+dữ liệu bị trùng (ví dụ tên đăng nhập đã tồn tại).	duplicate data (for example, the user name already exists).
+dữ liệu đang được sử dụng ở nơi khác.	the data is being used elsewhere.
+lỗi không xác định (xem nhật ký).	unknown error (see the log).
+Lỗi đọc file cấu hình:	Configuration file read error:
+Không ghi được file cấu hình	Cannot write configuration file
+Có lỗi lưu dữ liệu	Error saving data
+Đã xảy ra lỗi khi cập nhật thông tin về Đơn vị sử dụng	An error occurred while updating the organization information
+Chưa cấu hình Elasticsearch (mục elasticsearch trong	Elasticsearch is not configured (elasticsearch section in
+; đặt bằng Tools\\DatTaiKhoanElastic.ps1).	; set it with Tools\\DatTaiKhoanElastic.ps1).
+Không thể xóa Vai trò đang đăng nhập.	The role currently signed in cannot be deleted.
+Bạn có thực sự muốn xóa Vai trò này?	Are you sure you want to delete this role?
+Không thêm được người dùng	Cannot add the user
+Không sửa được người dùng	Cannot edit the user
+Không thể xóa Người sử dụng đang đăng nhập.	The user currently signed in cannot be deleted.
+Bạn có thực sự muốn xóa Người sử dụng này?	Are you sure you want to delete this user?
+Không xóa được người dùng	Cannot delete the user
+Không đổi được mật khẩu	Cannot change the password
+có lỗi kết nối service AI	AI service connection error
+Lỗi truy cập CSDL/LoadVehicle():	Database access error/LoadVehicle():
+Địa chỉ Elasticsearch (elasticsearch.uri) trống hoặc không hợp lệ: '	Elasticsearch address (elasticsearch.uri) is empty or invalid: '
+Không tạo được kết nối Elasticsearch:	Cannot create the Elasticsearch connection:
+Không có file ghi hình của camera này tại thời điểm	No recording file for this camera at
+Đoạn ghi hình chứa sự kiện lúc	The recording containing the event at
+chưa được lưu (file gần nhất chỉ ghi tới	has not been saved yet (the latest file only reaches
+). File ghi hình 15 phút một file, hãy thử lại sau khi file đó ghi xong.	). Recordings are saved every 15 minutes, please try again after the file is complete.
+Không lấy được token đăng nhập máy ghi hình	Cannot get the sign-in token of the video recorder
+nên không phát được video (xem chi tiết trong thư mục logs).	so the video cannot be played (see the logs folder for details).
+Không tìm thấy trình phát VLC tại:	VLC player not found at:
+Cấu hình kết nối PostgreSQL	PostgreSQL connection settings
+Máy chủ (host hoặc host:cổng)	Server (host or host:port)
+Tên CSDL	Database name
+Tài khoản	Account
+Mật khẩu	Password
+Kiểm tra kết nối	Test connection
+Lưu	Save
+Hủy	Cancel
+Hãy nhập máy chủ, tên CSDL và tài khoản.	Please enter the server, database name and account.
+Kết nối thành công.	Connection successful.
+Không kết nối được:	Cannot connect:
+Không ghi được file cấu hình:	Cannot write the configuration file:
+Cổng SMTP không hợp lệ.	Invalid SMTP port.
+Sửa	Edit
+Xóa	Delete
+Tìm theo tên, đơn vị, email...	Search by name, organization, email...
+người nhận	recipient(s)
+Chọn một người nhận.	Select a recipient.
+Xóa người nhận \"	Delete recipient \"
+Xác nhận	Confirm
+Đã xếp vào hàng đợi, máy gửi (CMS-AIS) sẽ gửi trong vài giây.	Queued. The sending machine (CMS-AIS) will send it within a few seconds.
+Người nhận chưa có thông tin cho kênh này.	The recipient has no information for this channel.
+Thêm người nhận cảnh báo	Add alert recipient
+Sửa người nhận cảnh báo	Edit alert recipient
+Người nhận không còn tồn tại.	The recipient no longer exists.
+Nhập họ tên người nhận.	Enter the recipient's full name.
+Chọn ít nhất một kênh nhận (Email / Zalo).	Select at least one channel (Email / Zalo).
+Nhập địa chỉ Email.	Enter the email address.
+Nhập Zalo user id.	Enter the Zalo user id.
+Nhập số điện thoại.	Enter the phone number.
+Chọn ít nhất một loại cảnh báo, hoặc tích \"Tất cả các loại cảnh báo\".	Select at least one alert type, or tick \"All alert types\".
+(chưa có)	(none)
+Đã lưu máy gửi.	Sending machine saved.
+(tắt)	(disabled)
+Không tìm thấy bảng tblRecordingFile hoặc tbl_recording_files trong CSDL ghi hình (mục vmsDatabase trong connections.json).	Table tblRecordingFile or tbl_recording_files not found in the recording database (vmsDatabase section in connections.json).
+Bảng	Table
+không có cột	has no column
+không có cột CameraID/camera_id.	has no CameraID/camera_id column.
+không có cột CreationTime/created_at.	has no CreationTime/created_at column.
+Không có điểm giám sát số	No monitoring point number
+trong CSDL chính.	in the main database.
+Không tìm thấy camera trong CSDL ghi hình (vms.tbl_cameras) ứng với điểm giám sát số	No camera found in the recording database (vms.tbl_cameras) for monitoring point number
+', tên '	', name '
+'). Cần khai báo camera này trong VMS với đúng IP hoặc tên.	'). This camera must be declared in the VMS with the correct IP or name.
+Chưa kết nối được Elasticsearch (xem mục elasticsearch trong configFile\\connections.json và nhật ký).	Not connected to Elasticsearch (see the elasticsearch section in configFile\\connections.json and the log).
+Không đọc được danh sách index biển số:	Cannot read the license plate index list:
+Tìm biển số trên Elasticsearch lỗi:	Elasticsearch plate search error:
+Đếm biển số trên Elasticsearch lỗi:	Elasticsearch plate count error:
+Thống kê biển số trên Elasticsearch lỗi:	Elasticsearch plate statistics error:
+Khoảng thời gian quá dài để gom theo {0} (hơn {1:#,##0} dòng). Hãy chọn mức gom lớn hơn.	The period is too long to group by {0} (more than {1:#,##0} rows). Please choose a larger grouping.
+Ngày .... tháng .... năm ....	Date .... month .... year ....
+Người thống kê	Prepared by
+Các chức năng biển số / đối chiếu khuôn mặt sẽ không dùng được cho tới khi sửa cấu hình (Tools\\DatTaiKhoanElastic.ps1).	License plate / face comparison functions will not work until the configuration is fixed (Tools\\DatTaiKhoanElastic.ps1).
+Danh sách ảnh biển số	License plate image list
+Địa chỉ lưu	Storage path
+KHUÔN MẶT CẢNH BÁO	ALERT FACE
+Khuôn mặt + Biển số + An ninh	Face + Plate + Security
+Khuôn mặt + Biển số	Face + Plate
+Khuôn mặt + An Ninh	Face + Security
+Biển số + An Ninh	Plate + Security
+Khuôn mặt	Face
+Biển số	License plate
+Hiện lựa chọn	Show options
+Thêm ảnh chọn vào 1 CB	Add selected images to 1 alert
+BIỂN SỐ CẢNH BÁO	ALERT PLATES
+BIỂN SỐ CẬP NHẬT	PLATE UPDATES
+KHUÔN MẶT CẬP NHẬT	FACE UPDATES
+CẢNH BÁO AN NINH	SECURITY ALERTS
+BÁO CÁO CẬP NHẬT	LIVE REPORT
+KẾT XUẤT EXCEL	EXPORT TO EXCEL
+IN DANH SÁCH	PRINT LIST
+MÁY TÍNH GIÁM SÁT	MONITORING COMPUTERS
+Báo cáo máy tính giám sát	Monitoring computer report
+Báo cáo tủ kỹ thuật	Technical cabinet report
+Thời gian	Time
+Máy tính giám sát	Monitoring computer
+Hiển thị MT	Show PCs
+Máy tính GS	Monitoring PC
+Hiển thị TKT	Show cabinets
+&Hiển thị báo cáo	&Show report
+ĐIỀU KIỆN TÌM KIẾM	SEARCH CRITERIA
+Loại báo cáo	Report type
+NGÀY GIỜ	DATE TIME
+MÃ SỐ	CODE
+TÊN MÁY TÍNH (IP MÁY)	COMPUTER NAME (IP)
+CẢNH BÁO PHẦN CỨNG	HARDWARE WARNING
+CHI TIẾT CB PHẦN CỨNG	HARDWARE WARNING DETAILS
+CẢNH BÁO PHẦN MỀM	SOFTWARE WARNING
+CHI TIẾT CB PHẦN MỀM	SOFTWARE WARNING DETAILS
+VỊ TRÍ	LOCATION
+CẢNH BÁO BỘ BÁO ĐỘNG	ALARM UNIT WARNING
+CHI TIẾT CB BỘ BÁO ĐỘNG	ALARM UNIT WARNING DETAILS
+CẢNH BÁO IP	IP WARNING
+CHI TIẾT CẢNH BÁO IP	IP WARNING DETAILS
+Thống kê cảnh báo	Alert statistics
+QUẢN LÝ TRẠNG THÁI HỆ THỐNG THIẾT BỊ	DEVICE SYSTEM STATUS MANAGEMENT
+Thông tin chung	General information
+Mã số điểm GS	Monitoring point code
+Tên điểm GS	Monitoring point name
+Mô tả điểm GS	Monitoring point description
+Mã số hướng GS	Direction code
+Mô tả hướng GS	Direction description
+Đơn vị quản lý	Managing unit
+Ghi chú	Note
+Vị trí và kết nối	Location and connection
+Tỉnh / Thành phố	Province / City
+Quận / Huyện	District
+Phường / Xã	Ward
+Tuyến đường	Street
+Đơn vị khai thác	Operating unit
+IP điểm GS	Monitoring point IP
+IP máy VMS	VMS server IP
+IP máy xử lý	Processing server IP
+Trạng thái	Status
+Bản đồ	Map
+Chọn ảnh	Choose image
+Chọn vị trí	Pick location
+Kinh độ	Longitude
+Vĩ độ	Latitude
+Thư mục ảnh	Image folder
+CHI TIẾT ĐIỂM GIÁM SÁT	MONITORING POINT DETAILS
+Ảnh (*.jpg;*.png;*.bmp;*.gif)|*.jpg;*.jpeg;*.png;*.bmp;*.gif|Tất cả|*.*	Images (*.jpg;*.png;*.bmp;*.gif)|*.jpg;*.jpeg;*.png;*.bmp;*.gif|All|*.*
+Chi tiết điểm giám sát	Monitoring point details
+Thông tin đối tượng	Person information
+Họ tên	Full name
+Vụ việc	Case
+Đơn vị cần cảnh báo	Unit to alert
+Năm sinh	Birth year
+Biệt danh	Alias
+Địa chỉ	Address
+Nhóm	Group
+Ảnh khuôn mặt	Face images
+nhấp đúp một dòng để sửa ảnh	double-click a row to edit the image
+Loại ảnh	Image type
+File ảnh khuôn mặt	Face image file
+Thêm	Add
+Ảnh chính	Main image
+Ảnh phụ (dòng đang chọn)	Secondary image (selected row)
+Ảnh đã đăng ký	Registered images
+THÔNG TIN ĐỐI TƯỢNG	PERSON INFORMATION
+Chưa xác định	Undefined
+Nữ	Female
+Lịch chung	Common schedule
+Tìm theo mã số, tên điểm giám sát...	Search by monitoring point code or name...
+Thêm điểm giám sát	Add monitoring point
+Thư mục lưu ảnh	Image storage folder
+Trạng thái sử dụng	Usage status
+Đóng	Close
+Danh sách điểm giám sát	Monitoring point list
+Bộ lọc tìm kiếm	Search filters
+Tìm kiếm	Search
+Ảnh đối tượng	Person images
+Nhấp đúp để chọn đối tượng	Double-click to select a person
+Copy ảnh đăng ký	Copy registered image
+Copy ảnh sang ổ E	Copy images to drive E
+Copy ảnh sang ổ C	Copy images to drive C
+Đồng bộ vào Elastic	Sync to Elastic
+Xuất Excel	Export Excel
+Thêm đối tượng	Add person
+Nhập từ Excel	Import from Excel
+Đổi tên nhóm	Rename group
+Khóa/Mở khóa	Lock/Unlock
+Giới hạn mở cửa	Access limits
+Chọn lịch mở cửa	Select access schedule
+Điện thoại	Phone
+Mã số	Code
+Giới tính	Gender
+Chức vụ	Position
+Phòng ban	Department
+Lịch mở cửa	Access schedule
+Tài khoản AD	AD account
+Tên nhóm	Group name
+Số bản ghi:	Records:
+« Đầu	« First
+Cuối »	Last »
+Danh sách khuôn mặt cảnh báo	Alert face list
+TUỲ CHỌN BÁO CÁO	REPORT OPTIONS
+Ảnh phương tiện	Vehicle image
+Vị trí	Location
+Ảnh Biến số	Plate image
+IP Máy	Computer IP
+Màu xe	Vehicle color
+Loại xe	Vehicle type
+Họ tên đối tượng	Person name
+Màu biển	Plate color
+Hủy bỏ	Cancel
+Đồng ý	OK
+Loại tài khoản	Account type
+Mail người nhận	Recipient mail
+Tên truy cập	User name
+Địa chỉ Email	Email address
+Tên người gửi	Sender name
+Xuất xứ Việt Nam	Made in Vietnam
+Nhận dạng khuôn mặt	Face recognition
+Giới thiệu	About
+Tìm kiếm...	Search...
+Thêm tài khoản	Add account
+Tên đăng nhập	User name
+Tên tài khoản	Account name
+Vai trò	Role
+Mô tả	Description
+Quản lý tài khoản	Account management
+Thêm vai trò	Add role
+Tên vai trò	Role name
+Số tài khoản	Accounts
+Quản lý vai trò	Role management
+Chọn thời gian, cách thống kê rồi bấm Thống kê.	Choose the period and grouping, then click Statistics.
+Loại sự kiện:	Event type:
+Thống kê:	Group by:
+Biển số:	Plate:
+Số biển hiển thị:	Plates shown:
+Thống kê	Statistics
+Xuất PDF	Export PDF
+Xuất CSV	Export CSV
+BÁO CÁO THỐNG KÊ	STATISTICS REPORT
+Chọn nhanh:	Quick select:
+Hôm nay	Today
+Hôm qua	Yesterday
+3 ngày trước	Last 3 days
+Tuần này	This week
+Tháng này	This month
+Theo kỳ:	By period:
+Hiện cảnh báo	Show alerts
+Ấn phím Shift và Kích, Giữ chuột trái để chọn nhiều vị trí camera	Hold Shift and click and drag with the left mouse button to select several cameras
+Cam AI (18 vị trí)	AI cameras (18 locations)
+An ninh (08 vị trí)	Security (08 locations)
+Giao thông (10 vị trí)	Traffic (10 locations)
+Hiện bản đồ	Show map
+BẢN ĐỒ SỐ	DIGITAL MAP
+Thống kê theo ngày	Daily statistics
+Danh sách ảnh khuôn mặt	Face image list
+Báo cáo ảnh khuôn mặt	Face image report
+Hiển thị	Display
+Sắp xếp	Sort
+Chọn tracking	Select tracking
+Lấy lại dữ liệu	Restore data
+Tỉnh	Province
+Chọn	Select
+Giờ	Hour
+Loại xe (AI)	Vehicle type (AI)
+Loại xe(BS)	Vehicle type (plate)
+Mã sự kiện	Event code
+Tên bảng	Table name
+Đầu đuôi	Front/rear
+Tốc độ	Speed
+File ảnh biển số	Plate image file
+File ảnh toàn cảnh	Overview image file
+Đúng định dạng BS	Valid plate format
+Xác nhận xóa	Confirm deletion
+Lý do bỏ biển số	Reason for removing the plate
+Đối chiếu cảnh báo	Alert comparison
+ID đối tượng	Person ID
+Địa chỉ đối tượng	Person address
+Ghi chú đối tượng	Person note
+Cán bộ liên hệ	Contact officer
+Đơn vị	Unit
+Năm sinh đối tượng	Person's birth year
+Biệt danh đối tượng	Person's alias
+Vụ Việc	Case
+Hình ảnh sự kiện	Event image
+‹ Lùi	‹ Back
+Tiến ›	Next ›
+Phóng to	Zoom
+Lưu ảnh	Save image
+Lưu ảnh gốc	Save original image
+Tổng số: 0 bản ghi	Total: 0 records
+Xóa thông tin	Delete record
+Sửa biển số	Edit plate
+Báo cáo sự kiện biển số	License plate event report
+Ảnh phát hiện	Detected image
+Ảnh đăng ký	Registered image
+Mã định danh	Identifier
+Báo cáo sự kiện khuôn mặt	Face event report
+KHUÔN MẶT TRÙNG KHỚP TÌM KIẾM	MATCHING SEARCH FACES
+Số KM đối chiếu:	Faces compared:
+Điểm mặc định	Default score
+Ngưỡng đối chiếu	Match threshold
+Ngày giờ	Date time
+Điểm số	Score
+Điểm số gốc	Original score
+DANH SÁCH SO SÁNH	COMPARISON LIST
+LỰA CHỌN	OPTIONS
+Danh sách đối tượng	Person list
+Chọn file	Choose file
+Sắp xếp theo Điểm số	Sort by score
+Sắp xếp theo Thời gian	Sort by time
+<< Trang đầu	<< First page
+Trang cuối >>	Last page >>
+KHUÔN MẶT TIẾP XÚC GẦN	NEARBY CONTACT FACES
+Hiện tất cả ảnh	Show all images
+Gom nhóm	Group
+Ảnh đối chiếu	Comparison image
+Sắp xếp theo điểm số	Sort by score
+Sắp xếp theo thời gian	Sort by time
+Khuôn mặt cần đối chiếu	Face to compare
+Ảnh gốc (nháy đúp để xem)	Original image (double-click to view)
+Chọn ảnh...	Choose image...
+Danh sách so sánh	Comparison list
+Khuôn mặt trùng khớp	Matching faces
+Số khuôn mặt đã đối chiếu:	Faces compared:
+Trùng khớp: 0	Matches: 0
+Báo cáo đối chiếu khuôn mặt	Face comparison report
+Tìm theo nội dung thao tác...	Search by activity...
+Nội dung thao tác	Activity
+Báo cáo log	Log report
+KHUÔN MẶT	FACE
+Tên file	File name
+Thời gian trích xuất ra file ảnh	Image extraction time
+Chọn file video KM	Choose face video file
+Chi tiết	Details
+Đối chiếu CSDL	Database comparison
+Xử lý 5:	Process 5:
+Xử lý 4:	Process 4:
+Xử lý 3:	Process 3:
+Xử lý 2:	Process 2:
+Xử lý 1:	Process 1:
+Xử lý 10:	Process 10:
+Xử lý 9:	Process 9:
+Xử lý 8:	Process 8:
+Xử lý 7:	Process 7:
+Xử lý 6:	Process 6:
+Ngưỡng chính xác	Accuracy threshold
+Chạy KM	Run face
+Dừng KM	Stop face
+Độ dài video	Video length
+Độ phân giải	Resolution
+Số hình giây (fps)	Frames per second (fps)
+Trạng thái upload	Upload status
+Hủy upload	Cancel upload
+Thời gian trích xuất hình ảnh	Image extraction time
+Thời gian nhận dạng khuôn mặt	Face recognition time
+Khuôn mặt phát hiện	Detected faces
+Giống khuôn mặt đã đăng ký	Matches registered faces
+Chi tiết họ tên	Full name details
+Tên file full	Full file name
+Xem chi tiết	View details
+ĐANG XỬ LÝ NHẬN DẠNG	RECOGNITION IN PROGRESS
+Nhóm đối tượng cảnh báo	Alert person group
+TẤT CẢ	ALL
+Dừng BS	Stop plate
+Chạy BS	Run plate
+Chọn file video BS	Choose plate video file
+Biển số cảnh báo	Alert plate
+BÁO CÁO	REPORT
+Độ tin cậy	Confidence
+Nội dung	Content
+Tọa độ (vĩ độ, kinh độ)	Coordinates (latitude, longitude)
+Nạp lại	Reload
+Kết xuất Excels	Export Excel
+Điều kiện tìm kiếm	Search criteria
+Nhân viên	Employee
+Kết thúc:	End:
+Bắt đầu:	Start:
+Giờ hành chính	Office hours
+Báo cáo:	Report:
+----- Tất cả -----	----- All -----
+Đi muộn	Late arrival
+Về sớm	Early leave
+Đi muộn + Về sớm	Late + Early leave
+Khoảng thời gian	Date range
+Họ và tên	Full name
+Giờ đến	Arrival time
+Giờ về	Leave time
+Tổng thời gian	Total time
+Báo cáo tổng hợp	Summary report
+Tìm theo biển số	Search by plate
+Tìm theo tên chủ xe	Search by owner name
+Thêm biển số	Add plate
+Nhãn hiệu xe	Vehicle brand
+Mã xe	Model code
+Nhóm xe	Vehicle group
+Định danh chủ xe	Owner ID number
+Tên chủ xe	Owner name
+Ngày sinh	Date of birth
+Số điện thoại	Phone number
+Nhóm chủ phương tiện	Owner group
+Đơn vị công tác	Workplace
+Phòng / bộ phận	Department / section
+Thông tin chi tiết chủ xe	Owner details
+Ngày phát lệnh truy tìm	Search warrant date
+Đơn vị truy tìm	Searching unit
+Lý do truy tìm	Search reason
+Danh sách đen	Blacklist
+Tên nhóm danh sách đen	Blacklist group name
+Danh sách trắng	Whitelist
+Tên nhóm danh sách trắng	Whitelist group name
+Danh sách phương tiện / biển số xe	Vehicle / license plate list
+Biển số xe	License plate
+Định dạng mẫu biển số:	Sample plate formats:
+Ô tô: 29X-1234 / 29X-12345 / 29LD-12345 / 29-NN-123-44 / TC-12-34	Car: 29X-1234 / 29X-12345 / 29LD-12345 / 29-NN-123-44 / TC-12-34
+Mô tô: 29-X1-1234 / 29-X1-12345	Motorcycle: 29-X1-1234 / 29-X1-12345
+Gắn máy: 29-XA-1234 / 29-XA-12345	Moped: 29-XA-1234 / 29-XA-12345
+Thông tin xe	Vehicle information
+Nhãn hiệu	Brand
+Kiểu xe	Model
+Thông tin khác	Other information
+Tên nhóm Cảnh báo	Alert group name
+Mã nhóm cảnh báo	Alert group code
+Tên nhóm VIP	VIP group name
+Mã nhóm VIP	VIP group code
+Ngày phát lệnh tìm	Warrant date
+Mã định danh chủ p.tiện	Owner identifier
+Họ tên chủ phương tiện	Vehicle owner name
+Thông tiện chi tiết khác	Other details
+Phòng ban / Bộ phận	Department / Section
+Công ty	Company
+THÔNG TIN XE	VEHICLE INFORMATION
+File danh danh sách vé xe	Vehicle ticket list file
+Thông tin vai trò	Role information
+Quyền của vai trò	Role permissions
+tick Thêm / Sửa / Xóa sẽ tự tick Xem	ticking Add / Edit / Delete also ticks View
+File ảnh	Image file
+Gửi cảnh báo qua Zalo	Send alerts via Zalo
+Thiết lập	Setup
+Gửi cảnh báo qua loa	Send alerts via speaker
+IP máy chủ	Server IP
+Cổng	Port
+Khóa kích hoạt	Activation key
+Lấy khóa từ service	Get key from service
+Thông tin tài khoản	Account information
+Quyền theo vai trò	Permissions by role
+chỉ xem, đổi quyền tại Quản lý vai trò	view only, change permissions in Role management
+Tài khoản đang có vai trò này	Accounts with this role
+Chuyển sang vai trò	Move to role
+Xóa luôn các tài khoản này	Also delete these accounts
+Xóa vai trò	Delete role
+CHỈNH SỬA ẢNH	EDIT IMAGE
+Thông tin	Information
+Danh sách nhóm	Group list
+Nhóm đối tượng dùng khi khai báo khuôn mặt cảnh báo	Person groups used when registering alert faces
+Thêm nhóm	Add group
+Sửa nhóm	Edit group
+Xóa nhóm	Delete group
+Ghi chú xử lý cảnh báo	Alert handling notes
+Các ghi chú chọn nhanh khi xử lý cảnh báo	Quick-select notes for handling alerts
+Thêm ghi chú	Add note
+Sửa ghi chú	Edit note
+Xóa ghi chú	Delete note
+Dữ liệu hệ thống	System data
+THÔNG TIN	INFORMATION
+Tiêu đề	Title
+MÁY TÍNH 01	COMPUTER 01
+Phần mềm 1	Software 1
+IP máy tính	Computer IP
+Phần mềm 2	Software 2
+Phần mềm 3	Software 3
+Thực tế	Actual
+Đăng ký	Registered
+Tên thiết bị	Device name
+Loại thiết bị	Device type
+Kiểu truyền thông	Communication type
+Tốc độ Baud	Baud rate
+Cổng COM	COM port
+Trạng thái bình thường	Normal state
+Mã hiệu	Model
+Máy chủ SMTP	SMTP server
+Địa chỉ gửi (From)	Sender address (From)
+Tên hiển thị	Display name
+Gmail: dùng mật khẩu ứng dụng (App password), cổng 587, bật SSL/TLS. Địa chỉ email nhận nhập ở từng người nhận.	Gmail: use an App password, port 587, SSL/TLS on. Recipient email addresses are entered for each recipient.
+Cấu hình Email (SMTP)	Email settings (SMTP)
+Thiết lập cảnh báo qua Email	Email alert setup
+Chỉ cần nhập refresh token ban đầu; CMS-AIS tự làm mới access token và ghi lại vào CSDL. Người nhận phải đã quan tâm Official Account; Zalo user id nhập ở từng người nhận.	Only the initial refresh token is needed; CMS-AIS renews the access token and saves it to the database. Recipients must follow the Official Account; the Zalo user id is entered for each recipient.
+Cấu hình Zalo Official Account	Zalo Official Account settings
+Thiết lập cảnh báo qua Zalo	Zalo alert setup
+Modem cắm ở máy gửi	Modem connected to the sending machine
+Quét lại cổng	Rescan ports
+Số nhận mặc định	Default recipient number
+Cổng COM / baud là của máy gửi (máy cắm modem). Số điện thoại từng người nhận nhập ở danh sách người nhận. Việc gửi SMS qua modem chưa được cài đặt.	The COM port / baud rate belong to the sending machine (with the modem). Phone numbers are entered in the recipient list. SMS sending via modem is not implemented yet.
+Cấu hình SMS (Modem GSM/4G)	SMS settings (GSM/4G modem)
+Thiết lập cảnh báo qua SMS	SMS alert setup
+Thử gửi Email	Send test email
+Thử gửi Zalo	Send test Zalo
+Thêm người nhận	Add recipient
+Mã	Code
+Kênh nhận	Channels
+Nhận cảnh báo	Receives alerts
+Hoạt động	Active
+Người nhận cảnh báo	Alert recipients
+Thông tin người nhận	Recipient information
+Đang nhận cảnh báo	Receiving alerts
+Nhận qua kênh nào	Delivery channels
+Nhận cảnh báo loại nào	Alert types
+Tất cả các loại cảnh báo	All alert types
+Máy gửi	Sending machine
+Máy được phép gửi	Machine allowed to send
+Dùng máy này	Use this machine
+Lần hoạt động cuối:	Last active:
+Tên máy chạy CMS-AIS (và giữ token / modem). Chỉ máy này gửi tin; để trống thì không máy nào gửi.	Name of the machine running CMS-AIS (holding the token / modem). Only this machine sends messages; if empty, no machine sends.
+Làm mới	Refresh
+Gửi lại dòng thất bại đã chọn	Resend selected failed rows
+Nguồn	Source
+Kênh	Channel
+Người nhận	Recipient
+Lần	Attempts
+Đã gửi lúc	Sent at
+Nhật ký gửi thông báo	Notification log
+Đổi mật khẩu đăng nhập	Change sign-in password
+Mật khẩu cũ	Old password
+Mật khẩu mới	New password
+Xác nhận mật khẩu mới	Confirm new password
+Đổi mật khẩu	Change password
+Đăng nhập	Sign in
+Đăng xuất	Sign out
+Tiếng Việt	Tiếng Việt
+TỦ KỸ THUẬT 01	TECHNICAL CABINET 01
+Copy ảnh	Copy image
+Copy ảnh gốc	Copy original image
+Biển số toàn bộ	All plates
+Có cảnh báo	With alerts
+Biến số lưu tạm	Temporarily saved plates
+Tất cả biển số	All plates
+Không cảnh báo	Without alerts
+Tên điểm giám :	Monitoring point name:
+Đặc tính phương tiện	Vehicle characteristics
+Thông tin biển số đăng ký	Registered plate information
+Bật Zoom	Enable zoom
+Thông tin sự kiện biển số	License plate event information
+Xác nhận xử lý	Confirm handling
+Thông Tin	Information
+Đổi ảnh	Change image
+BIỂN SỐ PHÁT HIỆN	DETECTED PLATE
+Mở camera	Open camera
+Ghi chú xử lý	Handling note
+Bảng event	Event table
+Trạng thái xử lý	Handling status
+Người xử lý	Handled by
+Mã không mở cửa	No-access code
+Mã số điểm gs	Monitoring point code
+Mã số hướng gs	Direction code
+CHỌN CÁC CỬA ĐƯỢC MỞ	SELECT DOORS ALLOWED TO OPEN
+Tất cả cửa	All doors
+Ảnh mẫu kém chất lượng	Poor quality sample image
+Khuôn mặt ở xa quá nên bị mờ	The face is too far away and blurred
+Khuôn mặt bị che khuất quá nhiều (khẩu trang, mũ, kính râm,...)	The face is too covered (mask, hat, sunglasses,...)
+Khuôn mặt bị quay ngang, lệch góc	The face is turned sideways or tilted
+Nguyên nhân khác	Other reason
+CHỌN LỊCH MỞ CỬA	SELECT ACCESS SCHEDULE
+Phần mềm chạy trên máy nội bộ CATP (không thông mạng sang Thủ Đức)	The software runs on an internal CATP machine (no network to Thu Duc)
+Định nghĩa ...	Definition ...
+Giới hạn vùng phát hiện biển số	Limit the plate detection area
+Xin chào Biển Bạc	Hello Bien Bac
+CSDLChính	Main database
+Công ty Cổ phần Biển Bạc	Bien Bac Joint Stock Company
+XEM TRỰC TIẾP	LIVE VIEW
+BÁO CÁO \nKHUÔN MẶT	FACE \nREPORT
+BÁO CÁO \nẢNH K/M	FACE IMAGE\nREPORT
+BÁO CÁO \nẢNH A/N	SECURITY IMAGE\nREPORT
+BÁO CÁO \nĐ/CHIẾU KM	FACE MATCH\nREPORT
+BÁO CÁO \nẢNH B.SỐ	PLATE IMAGE\nREPORT
+BÁO CÁO \nCẬP NHẬT	LIVE \nREPORT
+BÁO CÁO \nBIỂN SỐ	PLATE \nREPORT
+BÁO CÁO \nLOG	LOG \nREPORT
+BÁO CÁO \nAN NINH	SECURITY \nREPORT
+Báo cáo trạng thái	Status report
+Trạng thái thiết bị	Device status
+Danh sách biển số cảnh báo	Alert plate list
+Dữ liệu	Data
+THÔNG TIN LỊCH MỞ CỬA	ACCESS SCHEDULE INFORMATION
+THÊM MỚI	ADD NEW
+Xóa Lịch	Delete schedule
+LỊCH MỞ CỬA THỨ 3	SCHEDULE FOR TUESDAY
+Thứ 7	Saturday
+Tên lịch	Schedule name
+Huỷ	Cancel
+Chủ nhật	Sunday
+LỊCH MỞ CỬA THỨ 7	SCHEDULE FOR SATURDAY
+Lưu mới	Save as new
+LỊCH MỞ CỬA CHỦ NHẬT	SCHEDULE FOR SUNDAY
+Thứ 2	Monday
+Thứ 6	Friday
+Thứ 5	Thursday
+LỊCH MỞ CỬA THỨ 4	SCHEDULE FOR WEDNESDAY
+DANH SÁCH LỊCH MỞ CỬA	ACCESS SCHEDULE LIST
+Sửa Lịch	Edit schedule
+LỊCH MỞ CỬA THỨ 2	SCHEDULE FOR MONDAY
+Thêm Lịch	Add schedule
+LỊCH MỞ CỬA THỨ 6	SCHEDULE FOR FRIDAY
+Thứ 3	Tuesday
+Thứ 4	Wednesday
+LỊCH MỞ CỬA THỨ 5	SCHEDULE FOR THURSDAY
+Áp dụng cho ngày khác	Apply to other days
+Phần mềm tích hợp, khai thác dữ liệu AI	AI data integration and exploitation software

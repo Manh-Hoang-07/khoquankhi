@@ -19,6 +19,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Admin
         public frmLogin()
         {
             InitializeComponent();
+            Lang.Apply(this);
 
             // label2 chỉ có chữ ở bản tiếng Anh; để trống thì nó nằm đè lên và che mất đuôi chữ "Nhớ tên truy cập và mật khẩu"
             label2.Visible = !string.IsNullOrEmpty(label2.Text);

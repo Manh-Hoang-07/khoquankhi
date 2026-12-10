@@ -26,6 +26,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports
         public frmBCBienSoAnh()
         {
             InitializeComponent();
+            Lang.Apply(this);
             Text = ReportText.T("Báo cáo ảnh biển số", "License plate photo report");
             lblTieuDe.Text = ReportText.T("Danh sách ảnh biển số", "License plate photos");
 
@@ -647,7 +648,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports
             {
                 picLoadingAnh.Visible = false;
                 Configuration.logger.Error(ex.ToString());
-                MessageBox.Show("Không tải được ảnh biển số từ Elasticsearch: " + ex.Message);
+                MessageBox.Show(Lang.T("Không tải được ảnh biển số từ Elasticsearch: ") + ex.Message);
             }
         }
 

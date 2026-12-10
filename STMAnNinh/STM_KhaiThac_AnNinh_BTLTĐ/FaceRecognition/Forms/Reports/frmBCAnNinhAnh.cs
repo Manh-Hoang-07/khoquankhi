@@ -27,6 +27,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports
         public frmBCAnNinhAnh()
         {
             InitializeComponent();
+            Lang.Apply(this);
             Text = ReportText.T("Báo cáo ảnh an ninh", "Security photo report");
 
         }
@@ -38,11 +39,11 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports
             bool btltd = StaticPool.oemInfo == "BTLTD";
             switch (loai)
             {
-                case LoaiCanhBaoAnNinh.DamDong: return "Cảnh báo đám đông";
-                case LoaiCanhBaoAnNinh.VungCam: return "Người xâm nhập vùng cấm";
-                case LoaiCanhBaoAnNinh.KhoiChay: return "Cảnh báo khói/cháy";
-                case LoaiCanhBaoAnNinh.VungCamKM: return btltd ? "Xâm nhập vùng cấm (Khuôn mặt)" : "Người nằm xuống";
-                case LoaiCanhBaoAnNinh.DanhNhau: return "Cảnh báo đánh nhau";
+                case LoaiCanhBaoAnNinh.DamDong: return Lang.T("Cảnh báo đám đông");
+                case LoaiCanhBaoAnNinh.VungCam: return Lang.T("Người xâm nhập vùng cấm");
+                case LoaiCanhBaoAnNinh.KhoiChay: return Lang.T("Cảnh báo khói/cháy");
+                case LoaiCanhBaoAnNinh.VungCamKM: return btltd ? Lang.T("Xâm nhập vùng cấm (Khuôn mặt)") : Lang.T("Người nằm xuống");
+                case LoaiCanhBaoAnNinh.DanhNhau: return Lang.T("Cảnh báo đánh nhau");
                 default: return loai.ToString();
             }
         }

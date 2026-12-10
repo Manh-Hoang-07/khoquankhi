@@ -57,7 +57,24 @@ namespace STM_KhaiThac_AnNinh.Forms.Main
         public MainForm()
         {
             InitializeComponent();
+            Lang.Apply(this);
             InitStatisticsMenu();
+            // màn báo cáo bị ẩn khi chuyển màn: tạm dừng timer của nó cho tới khi hiện lại (trừ màn đánh dấu IKeepRunningWhenHidden)
+            panelBaoCao.ControlAdded += (s, e) =>
+            {
+                Form f = e.Control as Form;
+                if (f != null) HiddenFormTimers.PauseWhileHidden(f);
+            };
+            if (StaticPool.language == "en-US")
+            {
+                icbDL_NguoiNhanCB.Text = "   Alert recipients";
+                miNguoiNhanCB.Text = "Alert recipients";
+            }
+
+            // CollapseMenu lấy lại chữ trên nút menu từ Tag: gán theo chữ đang hiển thị để đúng ngôn ngữ
+            foreach (Panel panel in new[] { panelMenu, panelSubMenuBaoCao, panelSubMenuHeThong, panelSubMenuDuLieu, panelSubMenuTroGiup })
+                foreach (Button menuButton in panel.Controls.OfType<Button>())
+                    menuButton.Tag = menuButton.Text.Trim();
 
             leftBoderBtn = new Panel();
             leftBoderBtn.Size = new Size(3, icbTrangChu.Height);
@@ -94,9 +111,6 @@ namespace STM_KhaiThac_AnNinh.Forms.Main
 
             // lấy địa chỉ IP máy này
             AppState.configs.GetIPAddress();
-
-            // lay thoi gian may chu
-            AppState.configs.ServerTimeNow = AppState.configs.GetDateTimeFromServer();
             #endregion
 
             GiaoDienOemInfor();
@@ -199,7 +213,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Main
             btnMaximize_Click(this.btnMaximize, null);
 
 
-            icbDangNhap_Click(this.icbDangNhap, null);
+            ShowLoginDialog();
             st2.Stop();
             Configuration.logger.Information("aa " + st2.ElapsedMilliseconds.ToString());
 
@@ -208,29 +222,12 @@ namespace STM_KhaiThac_AnNinh.Forms.Main
             Stopwatch st = new Stopwatch();
             st.Start();
             #region ket noi Elasticsearch Bien So
-            string text = File.ReadAllText(Configuration.dbelasticsearch);
-            List<NodeElastic> listNodeElastics = JsonConvert.DeserializeObject<List<NodeElastic>>(text);
-            if (listNodeElastics.Count > 0)
+            // thiếu/sai file cấu hình: không dừng chương trình, chỉ báo (các màn biển số sẽ báo chưa kết nối khi tìm kiếm)
+            string loiES;
+            if (!AppState.configs.ConnectElasticsearch(out loiES) && (StaticPool.isCoBienSo || StaticPool.isCoKhuonMat))
             {
-                listNodeElastics[0].keyES = AppState.configs.Decrypt(listNodeElastics[0].keyES);
-                listNodeElastics[0].userES = AppState.configs.Decrypt(listNodeElastics[0].userES);
-                listNodeElastics[0].passES = AppState.configs.Decrypt(listNodeElastics[0].passES);
-
-                if (listNodeElastics[0].uriES.Contains("https"))
-                {
-                    var settings = new ConnectionSettings(new Uri(listNodeElastics[0].uriES))
-                        .CertificateFingerprint(listNodeElastics[0].keyES)
-                        .BasicAuthentication(listNodeElastics[0].userES, listNodeElastics[0].passES);
-
-                    AppState.configs.clientES = new ElasticClient(settings);
-                }
-                else
-                {
-                    var settings = new ConnectionSettings(new Uri(listNodeElastics[0].uriES))
-                        .BasicAuthentication(listNodeElastics[0].userES, listNodeElastics[0].passES);
-
-                    AppState.configs.clientES = new ElasticClient(settings);
-                }
+                MessageBox.Show(loiES + Lang.T("\n\nCác chức năng biển số / đối chiếu khuôn mặt sẽ không dùng được cho tới khi sửa cấu hình (Tools\\DatTaiKhoanElastic.ps1)."),
+                    Lang.T("Thông báo"), MessageBoxButtons.OK, MessageBoxIcon.Warning);
             }
             #endregion
             st.Stop();
@@ -283,7 +280,8 @@ namespace STM_KhaiThac_AnNinh.Forms.Main
         {
             if (!StaticPool.isRestartAppByError)
             {
-                if (SilverSeaMessageBox.Show(
+                // đổi ngôn ngữ đã hỏi xác nhận trước khi đóng
+                if (StaticPool.restartForLanguage || SilverSeaMessageBox.Show(
                     StaticPool.language != "en-US" ? "Bạn có thực sự muốn đóng chương trình ?" : "Do you want to exit ?", 
                     StaticPool.language != "en-US" ? "Thông báo" : "Confirm", 
                     MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.Yes)
@@ -392,10 +390,74 @@ namespace STM_KhaiThac_AnNinh.Forms.Main
                 Login(AppState.configs.currentUser);
 
                 Configuration.logger.Information("Login: " + AppState.configs.currentUser.Name);
-                lblUserName.Text = "Welcome: " + AppState.configs.currentUser.Name;
-                lblUserName.ForeColor = Color.LightGreen;
 
             }
+        }
+        #endregion
+
+        #region language button (title bar)
+        private void btnLanguage_Click(object sender, EventArgs e)
+        {
+            miLanguageVietnamese.Checked = StaticPool.language != "en-US";
+            miLanguageEnglish.Checked = StaticPool.language == "en-US";
+            cmsLanguage.Show(btnLanguage, new Point(btnLanguage.Width, btnLanguage.Height), ToolStripDropDownDirection.BelowLeft);
+        }
+
+        private void miLanguageVietnamese_Click(object sender, EventArgs e)
+        {
+            ChangeLanguage("vi");
+        }
+
+        private void miLanguageEnglish_Click(object sender, EventArgs e)
+        {
+            ChangeLanguage("en-US");
+        }
+
+        // Chữ trên các form được nạp lúc tạo form nên đổi ngôn ngữ phải khởi động lại phần mềm
+        private void ChangeLanguage(string language)
+        {
+            if (language == StaticPool.language) return;
+
+            bool english = StaticPool.language == "en-US";
+            if (SilverSeaMessageBox.Show(
+                    english ? "The application will restart to change the language and you will need to log in again. Continue?"
+                            : "Phần mềm sẽ khởi động lại để đổi ngôn ngữ, bạn cần đăng nhập lại. Tiếp tục?",
+                    english ? "Confirm" : "Thông báo",
+                    MessageBoxButtons.YesNo, MessageBoxIcon.Question) != DialogResult.Yes)
+                return;
+
+            StaticPool.language = language;
+            AppState.configs.SaveAppSettingFile();
+            Configuration.logger.Information("Change language: " + language);
+            StaticPool.restartForLanguage = true;
+            this.Close();
+        }
+        #endregion
+
+        #region account button (title bar)
+        private void ShowAccount(User user)
+        {
+            bool english = StaticPool.language == "en-US";
+            miAccountLogin.Text = english ? "Log in" : "Đăng nhập";
+            miAccountChangePassword.Text = english ? "Change password" : "Đổi mật khẩu";
+            miAccountLogout.Text = english ? "Log out" : "Đăng xuất";
+            lblAccountName.Text = user == null ? "" : (user.Name ?? "").Replace("&", "&&");
+
+            // Available thay cho Visible: Visible trả về false khi menu chưa mở
+            miAccountLogin.Available = user == null;
+            lblAccountName.Available = sepAccount.Available = user != null;
+            miAccountChangePassword.Available = miAccountLogout.Available = user != null;
+        }
+
+        private void btnAccount_Click(object sender, EventArgs e)
+        {
+            // mở xuống dưới, canh mép phải theo nút
+            cmsAccount.Show(btnAccount, new Point(btnAccount.Width, btnAccount.Height), ToolStripDropDownDirection.BelowLeft);
+        }
+
+        private void miAccountLogin_Click(object sender, EventArgs e)
+        {
+            ShowLoginDialog();
         }
         #endregion
 
@@ -426,12 +488,16 @@ namespace STM_KhaiThac_AnNinh.Forms.Main
         // dừng nhận cảnh báo trực tiếp cho tới khi người mới mở lại màn cảnh báo.
         void CloseReportForms()
         {
-            AppState.configs.isDangChayBaoCaoCapNhat = false;
-            AppState.configs.isDangChayBaoCaoCapNhatBanDoSo = false;
             AppState.configs.isDangChayBaoCaoBieuDo = false;
             foreach (Form frm in panelBaoCao.Controls.OfType<Form>().ToList())
             {
                 if (frm is frmHome) continue;
+                try { frm.Close(); }
+                catch (Exception ex) { Configuration.logger.Error(ex.ToString()); }
+            }
+            // cửa sổ giám sát trực tiếp mở riêng: đóng luôn, người mới có thể không có quyền xem cảnh báo
+            foreach (Form frm in Application.OpenForms.OfType<frmLiveMonitor>().ToList())
+            {
                 try { frm.Close(); }
                 catch (Exception ex) { Configuration.logger.Error(ex.ToString()); }
             }
@@ -440,6 +506,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Main
         private void Login(User user)
         {
             CloseReportForms();
+            ShowAccount(user);
             if (user != null)
             {
                 // Chức năng không có quyền thì ẩn hẳn (không chỉ làm mờ). Menu theo tính năng
@@ -466,15 +533,15 @@ namespace STM_KhaiThac_AnNinh.Forms.Main
                 ShowIf(icbKMDoiChieu, ma && km);
 
                 // He thong
-                icbHeThong.Enabled = true;
+                ShowIf(icbHeThong, um || sm || lg);   // không có mục con nào thì ẩn cả nhóm
                 ShowIf(icbBCLog, lg);
                 ShowIf(icbHT_QuantriNguoiDung, um);
-                icbHT_DoiMatKhau.Enabled = true;
                 ShowIf(icbHT_TuyChon, sm);
 
                 // Du lieu
                 ShowIf(icbDuLieu, emp);
                 ShowIf(icbDL_DuLieuHeThong, emp);
+                ShowIf(icbDL_NguoiNhanCB, emp && sm);   // người nhận cảnh báo: chỉ người quản trị hệ thống
                 ShowIf(icbDL_DSDiemGS, emp);
                 ShowIf(icbDL_DSKhuonMatCB, emp && km);
                 ShowIf(icbDL_DSBienSoCB, emp && bs);
@@ -483,10 +550,6 @@ namespace STM_KhaiThac_AnNinh.Forms.Main
                 FitSubMenu(panelSubMenuBaoCao);
                 FitSubMenu(panelSubMenuHeThong);
                 FitSubMenu(panelSubMenuDuLieu);
-
-                // Dang nhap & Dang xuat
-                icbDangNhap.Enabled = false; icbDangNhap.Visible = false;
-                icbDangXuat.Enabled = true; icbDangXuat.Visible = true;
 
 
                 // He thong
@@ -497,6 +560,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Main
                 miLogout.Enabled = true; miLogout.Visible = true;
                 // Du lieu
                 ShowIf(miDuLieu, emp);
+                ShowIf(miNguoiNhanCB, sm);
 
                 btnBaoCaoSuKienKhuonMat.Enabled =
                 btnBaoCaoSuKienBienSo.Enabled =
@@ -541,20 +605,16 @@ namespace STM_KhaiThac_AnNinh.Forms.Main
                 icbHeThong.Enabled = false;
                 icbBCLog.Enabled = false;
                 icbHT_QuantriNguoiDung.Enabled = false;
-                icbHT_DoiMatKhau.Enabled = false;
                 icbHT_TuyChon.Enabled = false;
 
                 // Du lieu
                 icbDuLieu.Enabled = false;
                 icbDL_DuLieuHeThong.Enabled = false;
+                icbDL_NguoiNhanCB.Enabled = false;
                 icbDL_DSDiemGS.Enabled = false;
                 icbDL_DSKhuonMatCB.Enabled = false;
                 icbDL_DSBienSoCB.Enabled = false;
 
-
-                // Dang nhap & Dang xuat
-                icbDangNhap.Enabled = true; icbDangNhap.Visible = true;
-                icbDangXuat.Enabled = false; icbDangXuat.Visible = false;
 
 
                 // He thong
@@ -594,8 +654,6 @@ namespace STM_KhaiThac_AnNinh.Forms.Main
             Login(null);
 
             Configuration.logger.Information("Logout: " + AppState.configs.currentUser.Name);
-            lblUserName.Text = StaticPool.language != "en-US" ? "Chưa đăng nhập" : "Not Logged In";
-            lblUserName.ForeColor = Color.Red;
 
             AppState.configs.currentUser = null;
         }
@@ -707,23 +765,11 @@ namespace STM_KhaiThac_AnNinh.Forms.Main
 
         #endregion
 
-        #region timer synchronyze date time from server
+        #region đồng hồ trên thanh trạng thái
+        // Hiển thị giờ máy (không tự cộng giây theo timer nữa nên không bị lệch)
         private void ServerTime_Tick(object sender, EventArgs e)
         {
-            AppState.configs.ServerTimeNow.AddSeconds(1);
-            tsDateTime.Text = AppState.configs.ServerTimeNow.ToString("dd/MM/yyyy HH:mm:ss");
-            AppState.configs.ServerTimeNow = AppState.configs.ServerTimeNow.AddSeconds(1);
-
-            // 30 phút đồng bộ 1 lần
-            DateTime now = DateTime.Now;
-            if (now.ToString("ss") == "00")
-            {
-                int minute = Convert.ToInt32(now.ToString("mm"));
-                if (minute % 30 == 0)
-                    AppState.configs.ServerTimeNow = AppState.configs.GetDateTimeFromServer();
-            }
-
-
+            tsDateTime.Text = AppState.configs.ServerTimeNow.ToString("dd/MM/yyyy HH:mm:ss", System.Globalization.CultureInfo.InvariantCulture);
         }
         #endregion
 
@@ -750,6 +796,24 @@ namespace STM_KhaiThac_AnNinh.Forms.Main
         #endregion
 
         #region check connection to main database
+        int restartRequested;   // 1 = đã yêu cầu khởi động lại (chỉ một lần)
+
+        // Application.Restart phải chạy trên luồng giao diện (gọi từ luồng nền sẽ đóng form sai luồng, có thể treo/lỗi).
+        void RestartOnUiThread(string reason)
+        {
+            if (System.Threading.Interlocked.Exchange(ref restartRequested, 1) == 1) return;
+            Configuration.logger.Warning("Khởi động lại phần mềm: " + reason);
+            try
+            {
+                if (IsDisposed || !IsHandleCreated) return;
+                BeginInvoke((MethodInvoker)(() => Application.Restart()));
+            }
+            catch (Exception ex)
+            {
+                Configuration.logger.Error("Không khởi động lại được: " + ex);
+            }
+        }
+
         int countSoLanLoiKetNoi = 0;
         private void CheckConnectionToMainDatabase()
         {
@@ -759,7 +823,10 @@ namespace STM_KhaiThac_AnNinh.Forms.Main
                 {
                     countSoLanLoiKetNoi++;
                     if (countSoLanLoiKetNoi >= 5)
-                        Application.Restart();
+                    {
+                        RestartOnUiThread("mất kết nối CSDL chính " + countSoLanLoiKetNoi + " lần liên tiếp");
+                        return;
+                    }
 
                     SetStatusStripMainDatabase(Color.Red);
                     // kết nối lại
@@ -849,8 +916,6 @@ namespace STM_KhaiThac_AnNinh.Forms.Main
 
         private void btnBaoCaoSuKienKhuonMat_Click(object sender, EventArgs e)
         {
-            AppState.configs.isDangChayBaoCaoCapNhat = false;
-            AppState.configs.isDangChayBaoCaoCapNhatBanDoSo = false;
             AppState.configs.isDangChayBaoCaoBieuDo = false;
 
             SetActiveButton(sender);
@@ -886,8 +951,6 @@ namespace STM_KhaiThac_AnNinh.Forms.Main
 
         private void btnBaoCaoAnhKhuonMat_Click(object sender, EventArgs e)
         {
-            AppState.configs.isDangChayBaoCaoCapNhat = false;
-            AppState.configs.isDangChayBaoCaoCapNhatBanDoSo = false;
             AppState.configs.isDangChayBaoCaoBieuDo = false;
             SetActiveButton(sender);
 
@@ -914,8 +977,6 @@ namespace STM_KhaiThac_AnNinh.Forms.Main
 
         private void btnBaoCaoDoiChieu_Click(object sender, EventArgs e)
         {
-            AppState.configs.isDangChayBaoCaoCapNhat = false;
-            AppState.configs.isDangChayBaoCaoCapNhatBanDoSo = false;
             AppState.configs.isDangChayBaoCaoBieuDo = false;
 
             SetActiveButton(sender);
@@ -945,8 +1006,6 @@ namespace STM_KhaiThac_AnNinh.Forms.Main
 
         private void btnBaoCaoSuKienBienSo_Click(object sender, EventArgs e)
         {
-            AppState.configs.isDangChayBaoCaoCapNhat = false;
-            AppState.configs.isDangChayBaoCaoCapNhatBanDoSo = false;
             AppState.configs.isDangChayBaoCaoBieuDo = false;
 
             SetActiveButton(sender);
@@ -974,8 +1033,6 @@ namespace STM_KhaiThac_AnNinh.Forms.Main
 
         private void btnBaoCaoAnhBienSo_Click(object sender, EventArgs e)
         {
-            AppState.configs.isDangChayBaoCaoCapNhat = false;
-            AppState.configs.isDangChayBaoCaoCapNhatBanDoSo = false;
             AppState.configs.isDangChayBaoCaoBieuDo = false;
 
             SetActiveButton(sender);
@@ -1005,8 +1062,6 @@ namespace STM_KhaiThac_AnNinh.Forms.Main
 
         private void btnBaoCaoSuKienAnNinh_Click(object sender, EventArgs e)
         {
-            AppState.configs.isDangChayBaoCaoCapNhat = false;
-            AppState.configs.isDangChayBaoCaoCapNhatBanDoSo = false;
             AppState.configs.isDangChayBaoCaoBieuDo = false;
 
             SetActiveButton(sender);
@@ -1034,8 +1089,6 @@ namespace STM_KhaiThac_AnNinh.Forms.Main
 
         private void btnBaoCaoAnhAnNinh_Click(object sender, EventArgs e)
         {
-            AppState.configs.isDangChayBaoCaoCapNhat = false;
-            AppState.configs.isDangChayBaoCaoCapNhatBanDoSo = false;
             AppState.configs.isDangChayBaoCaoBieuDo = false;
             SetActiveButton(sender);
 
@@ -1063,8 +1116,6 @@ namespace STM_KhaiThac_AnNinh.Forms.Main
 
         private void btnBaoCaoCapNhat_Click(object sender, EventArgs e)
         {
-            AppState.configs.isDangChayBaoCaoCapNhat = true;
-            AppState.configs.isDangChayBaoCaoCapNhatBanDoSo = false;
             AppState.configs.isDangChayBaoCaoBieuDo = false;
 
             SetActiveButton(sender);
@@ -1093,8 +1144,6 @@ namespace STM_KhaiThac_AnNinh.Forms.Main
 
         private void btnBaoCaoLog_Click(object sender, EventArgs e)
         {
-            AppState.configs.isDangChayBaoCaoCapNhat = false;
-            AppState.configs.isDangChayBaoCaoCapNhatBanDoSo = false;
             AppState.configs.isDangChayBaoCaoBieuDo = false;
 
             SetActiveButton(sender);
@@ -1162,8 +1211,6 @@ namespace STM_KhaiThac_AnNinh.Forms.Main
 
         private void btnBanDoSo_Click(object sender, EventArgs e)
         {
-            AppState.configs.isDangChayBaoCaoCapNhat = false;
-            AppState.configs.isDangChayBaoCaoCapNhatBanDoSo = true;
             AppState.configs.isDangChayBaoCaoBieuDo = false;
             btnBaoCaoSuKienBienSo.BackColor = Color.Transparent;
             btnBaoCaoSuKienKhuonMat.BackColor = Color.Transparent;
@@ -1200,8 +1247,6 @@ namespace STM_KhaiThac_AnNinh.Forms.Main
 
         private void btnPhanTichVideo_Click(object sender, EventArgs e)
         {
-            AppState.configs.isDangChayBaoCaoCapNhat = false;
-            AppState.configs.isDangChayBaoCaoCapNhatBanDoSo = false;
             AppState.configs.isDangChayBaoCaoBieuDo = false;
             btnBaoCaoSuKienAnNinh.BackColor = Color.Transparent;
             btnBaoCaoSuKienBienSo.BackColor = Color.Transparent;
@@ -1315,6 +1360,11 @@ namespace STM_KhaiThac_AnNinh.Forms.Main
             }
         }
 
+        private void miNguoiNhanCB_Click(object sender, EventArgs e)
+        {
+            using (var frm = new frmNotifyRecipients()) frm.ShowDialog(this);
+        }
+
         private void miDuLieuHeThong_Click(object sender, EventArgs e)
         {
             frmDuLieuHeThong frm = new frmDuLieuHeThong();
@@ -1338,8 +1388,6 @@ namespace STM_KhaiThac_AnNinh.Forms.Main
 
         private void btnLiveMonitor_Click(object sender, EventArgs e)
         {
-            AppState.configs.isDangChayBaoCaoCapNhat = true;
-            AppState.configs.isDangChayBaoCaoCapNhatBanDoSo = false;
             AppState.configs.isDangChayBaoCaoBieuDo = false;
 
             SetActiveButton(sender);
@@ -1399,8 +1447,6 @@ namespace STM_KhaiThac_AnNinh.Forms.Main
             ActivateMenuButton(sender, StaticPool.SilverSeaColors.Color_MenuActive);
 
 
-            AppState.configs.isDangChayBaoCaoCapNhat = false;
-            AppState.configs.isDangChayBaoCaoCapNhatBanDoSo = false;
             AppState.configs.isDangChayBaoCaoBieuDo = false;
 
 
@@ -1509,8 +1555,6 @@ namespace STM_KhaiThac_AnNinh.Forms.Main
         {
             ActivateSubMenuButton(sender, StaticPool.SilverSeaColors.Color_SubMenuActive);
 
-            AppState.configs.isDangChayBaoCaoCapNhat = false;
-            AppState.configs.isDangChayBaoCaoCapNhatBanDoSo = false;
             AppState.configs.isDangChayBaoCaoBieuDo = false;
 
             bool exist = false;
@@ -1539,8 +1583,6 @@ namespace STM_KhaiThac_AnNinh.Forms.Main
         {
             ActivateSubMenuButton(sender, StaticPool.SilverSeaColors.Color_SubMenuActive);
 
-            AppState.configs.isDangChayBaoCaoCapNhat = false;
-            AppState.configs.isDangChayBaoCaoCapNhatBanDoSo = false;
             AppState.configs.isDangChayBaoCaoBieuDo = false;
 
 
@@ -1571,8 +1613,6 @@ namespace STM_KhaiThac_AnNinh.Forms.Main
 
             ActivateSubMenuButton(sender, StaticPool.SilverSeaColors.Color_SubMenuActive);
 
-            AppState.configs.isDangChayBaoCaoCapNhat = false;
-            AppState.configs.isDangChayBaoCaoCapNhatBanDoSo = false;
             AppState.configs.isDangChayBaoCaoBieuDo = false;
 
             bool exist = false;
@@ -1602,8 +1642,6 @@ namespace STM_KhaiThac_AnNinh.Forms.Main
 
             ActivateSubMenuButton(sender, StaticPool.SilverSeaColors.Color_SubMenuActive);
 
-            AppState.configs.isDangChayBaoCaoCapNhat = false;
-            AppState.configs.isDangChayBaoCaoCapNhatBanDoSo = false;
             AppState.configs.isDangChayBaoCaoBieuDo = false;
 
 
@@ -1633,8 +1671,6 @@ namespace STM_KhaiThac_AnNinh.Forms.Main
 
             ActivateSubMenuButton(sender, StaticPool.SilverSeaColors.Color_SubMenuActive);
             
-            AppState.configs.isDangChayBaoCaoCapNhat = false;
-            AppState.configs.isDangChayBaoCaoCapNhatBanDoSo = false;
             AppState.configs.isDangChayBaoCaoBieuDo = false;
 
 
@@ -1664,8 +1700,6 @@ namespace STM_KhaiThac_AnNinh.Forms.Main
         {
             ActivateSubMenuButton(sender, StaticPool.SilverSeaColors.Color_SubMenuActive);
 
-            AppState.configs.isDangChayBaoCaoCapNhat = false;
-            AppState.configs.isDangChayBaoCaoCapNhatBanDoSo = false;
             AppState.configs.isDangChayBaoCaoBieuDo = false;
 
 
@@ -1694,8 +1728,6 @@ namespace STM_KhaiThac_AnNinh.Forms.Main
         {
 
             ActivateSubMenuButton(sender, StaticPool.SilverSeaColors.Color_SubMenuActive);
-            AppState.configs.isDangChayBaoCaoCapNhat = false;
-            AppState.configs.isDangChayBaoCaoCapNhatBanDoSo = false;
             AppState.configs.isDangChayBaoCaoBieuDo = false;
 
             bool exist = false;
@@ -1735,7 +1767,6 @@ namespace STM_KhaiThac_AnNinh.Forms.Main
                 panelBaoCao.Left = panelBaoCao.Left - 230 + 60;
                 panelBaoCao.Width = panelBaoCao.Width + 230 - 60;
                 labelWelcome.Font = new Font("Arial", 12,FontStyle.Bold);
-                lblUserName.Font = new Font("Arial", 9, FontStyle.Bold);
                 foreach (Button menuButton in panelMenu.Controls.OfType<Button>())
                 {
                     menuButton.Text = "";
@@ -1777,7 +1808,6 @@ namespace STM_KhaiThac_AnNinh.Forms.Main
                 panelBaoCao.Left = panelBaoCao.Left + 230 - 60;
                 panelBaoCao.Width = panelBaoCao.Width - 230 + 60;
                 labelWelcome.Font = new Font("Arial", 24, FontStyle.Bold);
-                lblUserName.Font = new Font("Arial", 12, FontStyle.Bold);
 
 
                 foreach (Button menuButton in panelMenu.Controls.OfType<Button>())
@@ -2059,6 +2089,18 @@ namespace STM_KhaiThac_AnNinh.Forms.Main
 
         #endregion
 
+        private void icbDL_NguoiNhanCB_Click(object sender, EventArgs e)
+        {
+            ActivateSubMenuButton(sender, StaticPool.SilverSeaColors.Color_SubMenuActive);
+            foreach (Form f in panelBaoCao.Controls)
+            {
+                f.Hide();
+            }
+
+            using (var frm = new frmNotifyRecipients()) frm.ShowDialog(this);
+            icbHome_Click(this.icbTrangChu, null);
+        }
+
         private void icbDL_DuLieuHeThong_Click(object sender, EventArgs e)
         {
             ActivateSubMenuButton(sender, StaticPool.SilverSeaColors.Color_SubMenuActive);
@@ -2164,10 +2206,8 @@ namespace STM_KhaiThac_AnNinh.Forms.Main
 
         }
 
-        private void icbDangNhap_Click(object sender, EventArgs e)
+        private void ShowLoginDialog()
         {
-            ActivateMenuButtonBottom(sender, StaticPool.SilverSeaColors.Color_MenuActive);
-
             AppState.configs.LoadUsers();
             frmLogin frm = new frmLogin();
             if (frm.ShowDialog() == DialogResult.OK)
@@ -2175,8 +2215,6 @@ namespace STM_KhaiThac_AnNinh.Forms.Main
                 Login(AppState.configs.currentUser);
 
                 Configuration.logger.Information("Login: " + AppState.configs.currentUser.Name);
-                lblUserName.Text = "Welcome: " + AppState.configs.currentUser.Name;
-                lblUserName.ForeColor = Color.LightGreen;
 
                 iconCurrentChildForm.IconChar = IconChar.UserLarge;
                 iconCurrentChildForm.IconColor = Color.White;
@@ -2184,20 +2222,17 @@ namespace STM_KhaiThac_AnNinh.Forms.Main
             }
         }
 
-        private void icbDangXuat_Click(object sender, EventArgs e)
+        private void miAccountLogout_Click(object sender, EventArgs e)
         {
             Reset();
             hideSubMenu();
-            ActivateMenuButtonBottom(sender, StaticPool.SilverSeaColors.Color_SubMenuActive);
 
             icbHome_Click(this.icbTrangChu, null);
             AppState.configs.LoadUsers();
             Login(null);
 
             Configuration.logger.Information("Logout: " + AppState.configs.currentUser.Name);
-            lblUserName.Text = StaticPool.language != "en-US" ? "Chưa đăng nhập" : "Not Logged In";
             AppState.configs.currentUser = null;
-            lblUserName.ForeColor = Color.Red;
 
             iconCurrentChildForm.IconChar = IconChar.UserLarge;
             iconCurrentChildForm.IconColor = Color.Red;
@@ -2236,31 +2271,6 @@ namespace STM_KhaiThac_AnNinh.Forms.Main
 
         }
 
-        private void icbHT_DoiMatKhau_Click(object sender, EventArgs e)
-        {
-
-            ActivateSubMenuButton(sender, StaticPool.SilverSeaColors.Color_SubMenuActive);
-
-            foreach (Form f in panelBaoCao.Controls) { f.Hide(); }
-
-            frmChangePassword frm = new frmChangePassword();
-            if (frm.ShowDialog() == DialogResult.OK)
-            {
-                MessageBox.Show(StaticPool.language != "en-US" ? "Đã đổi mật khẩu thành công." : "Password changed successfully.", StaticPool.Information, MessageBoxButtons.OK, MessageBoxIcon.Information);
-                Configuration.logger.Information("Change Password");
-            }
-            icbHome_Click(this.icbTrangChu, null);
-        }
-
-        private void icbThoat_Click(object sender, EventArgs e)
-        {
-            ActivateMenuButtonBottom(sender, StaticPool.SilverSeaColors.Color_MenuActive);
-
-
-            this.Close();
-
-        }
-
         private void panelTilebar_Click(object sender, EventArgs e)
         {
             btnMaximize_Click(null, null);
@@ -2270,8 +2280,6 @@ namespace STM_KhaiThac_AnNinh.Forms.Main
         {
             ActivateSubMenuButton(sender, StaticPool.SilverSeaColors.Color_SubMenuActive);
 
-            AppState.configs.isDangChayBaoCaoCapNhat = true;
-            AppState.configs.isDangChayBaoCaoCapNhatBanDoSo = false;
             AppState.configs.isDangChayBaoCaoBieuDo = false;
 
             SetActiveButton(sender);
@@ -2300,8 +2308,6 @@ namespace STM_KhaiThac_AnNinh.Forms.Main
         private void icbBCLog_Click(object sender, EventArgs e)
         {
             ActivateSubMenuButton(sender, StaticPool.SilverSeaColors.Color_SubMenuActive);
-            AppState.configs.isDangChayBaoCaoCapNhat = false;
-            AppState.configs.isDangChayBaoCaoCapNhatBanDoSo = false;
             AppState.configs.isDangChayBaoCaoBieuDo = false;
 
             bool exist = false;
@@ -2331,8 +2337,6 @@ namespace STM_KhaiThac_AnNinh.Forms.Main
         {
             ActivateSubMenuButton(sender, StaticPool.SilverSeaColors.Color_SubMenuActive);
 
-            AppState.configs.isDangChayBaoCaoCapNhat = false;
-            AppState.configs.isDangChayBaoCaoCapNhatBanDoSo = false;
             AppState.configs.isDangChayBaoCaoBieuDo = false;
 
             bool exist = false;
@@ -2361,8 +2365,6 @@ namespace STM_KhaiThac_AnNinh.Forms.Main
         {
             ActivateSubMenuButton(sender, StaticPool.SilverSeaColors.Color_SubMenuActive);
 
-            AppState.configs.isDangChayBaoCaoCapNhat = false;
-            AppState.configs.isDangChayBaoCaoCapNhatBanDoSo = false;
             AppState.configs.isDangChayBaoCaoBieuDo = false;
 
             bool exist = false;

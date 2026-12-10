@@ -2,7 +2,7 @@ using System;
 using System.Collections.Concurrent;
 using System.Collections.Generic;
 using System.Text;
-using System.Web.UI.WebControls;
+using STM_KhaiThac_AnNinh.Core;
 
 namespace STM_KhaiThac_AnNinh.Models.Domain
 {
@@ -77,7 +77,7 @@ namespace STM_KhaiThac_AnNinh.Models.Domain
             ViTri = "";
             AlarmPoints = new List<AlarmPointObject>();
             Cameras = new List<CabinetCameraObject>();
-            listDataMQTT = new ConcurrentQueue<string>();
+            listDataMQTT = new BoundedQueue(20);
         }
 
         public int ID { get; set; }
@@ -90,8 +90,8 @@ namespace STM_KhaiThac_AnNinh.Models.Domain
         /// <summary>Các camera của tủ (số lượng tùy ý).</summary>
         public List<CabinetCameraObject> Cameras { get; set; }
 
-        /// <summary>Hàng đợi bản tin MQTT nhận từ Server cho tủ này.</summary>
-        public ConcurrentQueue<string> listDataMQTT { get; set; }
+        /// <summary>Bản tin trạng thái MQTT nhận từ Server cho tủ này (mỗi bản tin là trạng thái đầy đủ: giữ tối đa 20, chỉ cần bản mới nhất).</summary>
+        public BoundedQueue listDataMQTT { get; set; }
     }
 
     public class MayTinhObject
@@ -117,7 +117,7 @@ namespace STM_KhaiThac_AnNinh.Models.Domain
             trangThaiPM2 = "";
             tenPM3 = "";
             trangThaiPM3 = "";
-            listDataMQTT = new ConcurrentQueue<string>();
+            listDataMQTT = new BoundedQueue(20);
         }
 
         public int ID { get; set; }
@@ -139,6 +139,7 @@ namespace STM_KhaiThac_AnNinh.Models.Domain
         public string tenPM3 { get; set; }
         public string trangThaiPM3 { get; set; }
 
-        public ConcurrentQueue<string> listDataMQTT { get; set; }
+        /// <summary>Bản tin trạng thái MQTT của máy (giữ tối đa 20, chỉ cần bản mới nhất).</summary>
+        public BoundedQueue listDataMQTT { get; set; }
     }
 }

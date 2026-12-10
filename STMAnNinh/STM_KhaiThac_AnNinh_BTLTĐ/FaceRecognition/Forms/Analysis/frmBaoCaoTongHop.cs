@@ -17,6 +17,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Analysis
         public frmBaoCaoTongHop()
         {
             InitializeComponent();
+            Lang.Apply(this);
             PermissionGuard.ApplyTo(this);   // ẩn nút xuất dữ liệu / xem video nếu không có quyền
 
             dtpDateFrom.Value = DateTime.Now;
@@ -74,17 +75,17 @@ namespace STM_KhaiThac_AnNinh.Forms.Analysis
             {
                 if (dateFrom > dateTo)
                 {
-                    MessageBox.Show("Ngày bắt đầu không thể nhỏ hơn ngày kết thúc.", "Thông báo");
+                    MessageBox.Show(Lang.T("Ngày bắt đầu không thể nhỏ hơn ngày kết thúc."), Lang.T("Thông báo"));
                     return;
                 }
 
                 if (dateTo.Subtract(dateFrom).TotalDays > 31)
                 {
-                    MessageBox.Show("Vui lòng chọn khoảng thời gian <= 31 ngày");
+                    MessageBox.Show(Lang.T("Vui lòng chọn khoảng thời gian <= 31 ngày"));
                     return;
                 }
 
-                printTitle1 = "Từ " + dateFrom.ToString("dd/MM/yyyy HH:mm:ss") + " đến " + dateTo.ToString("dd/MM/yyyy HH:mm:ss");
+                printTitle1 = Lang.T("Từ ") + dateFrom.ToString("dd/MM/yyyy HH:mm:ss") + Lang.T(" đến ") + dateTo.ToString("dd/MM/yyyy HH:mm:ss");
             }
             if (cbxThoiGian.SelectedIndex == 1) // theo tháng
             {
@@ -96,25 +97,25 @@ namespace STM_KhaiThac_AnNinh.Forms.Analysis
                 dateTo = new DateTime(year, month, 1, 23, 59, 59);
                 dateTo = dateTo.AddMonths(1).AddDays(-1);           // end
 
-                printTitle1 = "Tháng: " + cbxMonth.Text + " Năm: " + cbxMonth_Year.Text;
+                printTitle1 = Lang.T("Tháng: ") + cbxMonth.Text + Lang.T(" Năm: ") + cbxMonth_Year.Text;
             }
 
-            title = "BÁO CÁO TỔNG HỢP";
+            title = Lang.T("BÁO CÁO TỔNG HỢP");
             if (cbxBaoCao.SelectedIndex == 1)
-                title = "DANH SÁCH NHÂN VIÊN ĐI MUỘN";
+                title = Lang.T("DANH SÁCH NHÂN VIÊN ĐI MUỘN");
             else if (cbxBaoCao.SelectedIndex == 2)
-                title = "DANH SÁCH NHÂN VIÊN VỀ SỚM";
+                title = Lang.T("DANH SÁCH NHÂN VIÊN VỀ SỚM");
             else if (cbxBaoCao.SelectedIndex == 3)
-                title = "DANH SÁCH NHÂN VIÊN ĐI MUỘN + VỀ SỚM";
+                title = Lang.T("DANH SÁCH NHÂN VIÊN ĐI MUỘN + VỀ SỚM");
 
             printTitle2 = "";
-            printTitle3 = "Giờ hành chính: " + dtpCa1From.Text + " - " + dtpCa1To.Text;
+            printTitle3 = Lang.T("Giờ hành chính: ") + dtpCa1From.Text + " - " + dtpCa1To.Text;
 
             printTitle2 += "";
             if (txtTenNhanVienTimKiem.Text != "")
-                printTitle2 += "Tên ~ " + txtTenNhanVienTimKiem.Text + "; ";
+                printTitle2 += Lang.T("Tên ~ ") + txtTenNhanVienTimKiem.Text + "; ";
             if (cbxPhongBan.SelectedIndex > 0)
-                printTitle2 += "Phòng ban ~ " + cbxPhongBan.Text + "; ";
+                printTitle2 += Lang.T("Phòng ban ~ ") + cbxPhongBan.Text + "; ";
 
             DataTable dtTongHop = AppState.configs.Repo.Reports.AttendanceSummary(dateFrom, dateTo, txtTenNhanVienTimKiem.Text,
                 cbxPhongBan.SelectedIndex > 0 ? cbxPhongBan.Text : "", cbxBaoCao.SelectedIndex, dtpCa1From.Value.TimeOfDay, dtpCa1To.Value.TimeOfDay);

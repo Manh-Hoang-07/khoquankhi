@@ -56,8 +56,6 @@ namespace STM_KhaiThac_AnNinh.Forms.Main
         {
             ActivateSubMenuButton(sender, StaticPool.SilverSeaColors.Color_SubMenuActive);
 
-            AppState.configs.isDangChayBaoCaoCapNhat = false;
-            AppState.configs.isDangChayBaoCaoCapNhatBanDoSo = false;
             AppState.configs.isDangChayBaoCaoBieuDo = false;
 
             bool exist = false;

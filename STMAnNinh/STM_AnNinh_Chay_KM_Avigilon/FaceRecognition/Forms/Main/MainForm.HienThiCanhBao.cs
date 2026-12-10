@@ -82,7 +82,8 @@ namespace STM_AnNinh.Forms.Main
                 {
                     danhSach.Controls.Add(the);
                     danhSach.Controls.SetChildIndex(the, 0);
-                    if (danhSach.Controls.Count >= soToiDa)
+                    // giữ đúng soToiDa thẻ (số cấu hình "Số lượng sự kiện hiển thị trong mỗi vùng")
+                    while (soToiDa > 0 && danhSach.Controls.Count > soToiDa)
                         GoTheCanhBao(danhSach.Controls[danhSach.Controls.Count - 1]);
                 }
                 finally
@@ -306,7 +307,7 @@ namespace STM_AnNinh.Forms.Main
                                         anhHienTai = null;
                                         if (the is ucFaceTCB) anhDangKy = null;
 
-                                        ThemTheLenDau(flpDSTrungKhop, the, AppState.configs.soKMCanhBaoHienThi + 1);
+                                        ThemTheLenDau(flpDSTrungKhop, the, AppState.configs.soKMCanhBaoHienThi);
                                         isHienPopupCanhBao = true;
                                     });
                                 }
@@ -326,7 +327,7 @@ namespace STM_AnNinh.Forms.Main
                                             anhHienTai = null;
                                             ketQuaKhuonMat.MaUID = ucKhuonMatLienTuc.MaUID;
 
-                                            ThemTheLenDau(flpDSKhuonMat, ucKhuonMatLienTuc, AppState.configs.soKMXuLyHienThi + 1);
+                                            ThemTheLenDau(flpDSKhuonMat, ucKhuonMatLienTuc, AppState.configs.soKMXuLyHienThi);
                                         });
                                     }
 

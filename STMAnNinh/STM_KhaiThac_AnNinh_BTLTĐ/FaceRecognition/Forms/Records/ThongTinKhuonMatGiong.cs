@@ -45,6 +45,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Records
         public ThongTinKhuonMatGiong()
         {
             InitializeComponent();
+            Lang.Apply(this);
             PermissionGuard.ApplyTo(this);   // ẩn nút xuất dữ liệu / xem video nếu không có quyền
 
 

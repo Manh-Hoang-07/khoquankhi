@@ -52,6 +52,8 @@ namespace STM_KhaiThac_AnNinh.Forms.Setup
             this.txtDescription = new System.Windows.Forms.TextBox();
             this.label9 = new System.Windows.Forms.Label();
             this.btnOK = new System.Windows.Forms.Button();
+            this.panelFooter = new System.Windows.Forms.Panel();
+            this.lineFooter = new System.Windows.Forms.Panel();
             this.btnCancel = new System.Windows.Forms.Button();
             this.cbxNormalState = new System.Windows.Forms.ComboBox();
             this.label11 = new System.Windows.Forms.Label();
@@ -398,30 +400,28 @@ namespace STM_KhaiThac_AnNinh.Forms.Setup
             // btnOK
             // 
             this.btnOK.Enabled = false;
-            this.btnOK.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnOK.Image = ((System.Drawing.Image)(resources.GetObject("btnOK.Image")));
+            this.btnOK.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
+            this.btnOK.FlatStyle = System.Windows.Forms.FlatStyle.Standard;
             this.btnOK.ImeMode = System.Windows.Forms.ImeMode.NoControl;
-            this.btnOK.Location = new System.Drawing.Point(238, 391);
+            this.btnOK.Location = new System.Drawing.Point(239, 11);
             this.btnOK.Name = "btnOK";
-            this.btnOK.Size = new System.Drawing.Size(90, 28);
+            this.btnOK.Size = new System.Drawing.Size(88, 27);
             this.btnOK.TabIndex = 15;
-            this.btnOK.Text = "Đồng ý";
-            this.btnOK.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageBeforeText;
+            this.btnOK.Text = "Lưu";
             this.btnOK.UseVisualStyleBackColor = true;
             this.btnOK.Click += new System.EventHandler(this.btnOK_Click);
             // 
             // btnCancel
             // 
             this.btnCancel.DialogResult = System.Windows.Forms.DialogResult.Cancel;
-            this.btnCancel.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnCancel.Image = ((System.Drawing.Image)(resources.GetObject("btnCancel.Image")));
+            this.btnCancel.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
+            this.btnCancel.FlatStyle = System.Windows.Forms.FlatStyle.Standard;
             this.btnCancel.ImeMode = System.Windows.Forms.ImeMode.NoControl;
-            this.btnCancel.Location = new System.Drawing.Point(334, 391);
+            this.btnCancel.Location = new System.Drawing.Point(335, 11);
             this.btnCancel.Name = "btnCancel";
-            this.btnCancel.Size = new System.Drawing.Size(90, 28);
+            this.btnCancel.Size = new System.Drawing.Size(88, 27);
             this.btnCancel.TabIndex = 16;
-            this.btnCancel.Text = "Hủy bỏ";
-            this.btnCancel.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageBeforeText;
+            this.btnCancel.Text = "Hủy";
             this.btnCancel.UseVisualStyleBackColor = true;
             // 
             // cbxNormalState
@@ -499,16 +499,14 @@ namespace STM_KhaiThac_AnNinh.Forms.Setup
             this.panel1.Controls.Add(this.label4);
             this.panel1.Controls.Add(this.label11);
             this.panel1.Controls.Add(this.cbxCommType);
-            this.panel1.Controls.Add(this.btnOK);
             this.panel1.Controls.Add(this.grxTCPIP);
-            this.panel1.Controls.Add(this.btnCancel);
             this.panel1.Controls.Add(this.grxSerial);
             this.panel1.Controls.Add(this.txtDescription);
             this.panel1.Controls.Add(this.label9);
             this.panel1.Dock = System.Windows.Forms.DockStyle.Fill;
             this.panel1.Location = new System.Drawing.Point(0, 0);
             this.panel1.Name = "panel1";
-            this.panel1.Size = new System.Drawing.Size(437, 432);
+            this.panel1.Size = new System.Drawing.Size(437, 390);
             this.panel1.TabIndex = 284;
             // 
             // _MinButton
@@ -573,16 +571,32 @@ namespace STM_KhaiThac_AnNinh.Forms.Setup
             this._CloseButton.TextLocation_Y = 4;
             this._CloseButton.UseVisualStyleBackColor = true;
             // 
-            // frmIODevice
+            // panelFooter: dải nút xám nhạt, nút căn phải (giống form Tài khoản)
             // 
+            this.lineFooter.BackColor = System.Drawing.Color.FromArgb(213, 216, 222);
+            this.lineFooter.Dock = System.Windows.Forms.DockStyle.Top;
+            this.lineFooter.Name = "lineFooter";
+            this.lineFooter.Size = new System.Drawing.Size(437, 1);
+            this.panelFooter.BackColor = System.Drawing.Color.FromArgb(240, 240, 240);
+            this.panelFooter.Controls.Add(this.lineFooter);
+            this.panelFooter.Controls.Add(this.btnOK);
+            this.panelFooter.Controls.Add(this.btnCancel);
+            this.panelFooter.Dock = System.Windows.Forms.DockStyle.Bottom;
+            this.panelFooter.Name = "panelFooter";
+            this.panelFooter.Size = new System.Drawing.Size(437, 48);
+            this.btnOK.Location = new System.Drawing.Point(239, 11);   // đặt sau khi dải chân đã đủ rộng (nút neo phải)
+            this.btnCancel.Location = new System.Drawing.Point(335, 11);
+            // 
+            // frmIODevice            // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.CancelButton = this.btnCancel;
-            this.ClientSize = new System.Drawing.Size(437, 432);
+            this.ClientSize = new System.Drawing.Size(437, 473);
             this.Controls.Add(this._MinButton);
             this.Controls.Add(this._MaxButton);
             this.Controls.Add(this._CloseButton);
             this.Controls.Add(this.lblTieuDe);
+            this.Controls.Add(this.panelFooter);
             this.Controls.Add(this.panel1);
             this.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedDialog;
@@ -638,5 +652,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Setup
         private ButtonZ _CloseButton;
         private System.Windows.Forms.Label lblTieuDe;
         private System.Windows.Forms.Panel panel1;
+        private System.Windows.Forms.Panel panelFooter;
+        private System.Windows.Forms.Panel lineFooter;
     }
 }

@@ -15,6 +15,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Records
         public frmThongTin()
         {
             InitializeComponent();
+            Lang.Apply(this);
             if (StaticPool.language == "en-US")
             {
                 Text = "Information";

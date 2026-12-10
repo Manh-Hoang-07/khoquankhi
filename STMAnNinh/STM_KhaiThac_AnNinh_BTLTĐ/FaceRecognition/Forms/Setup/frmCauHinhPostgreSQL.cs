@@ -8,7 +8,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Setup
 {
     /// <summary>
     /// Cấu hình kết nối CSDL PostgreSQL (máy chủ[:cổng], tên CSDL, tài khoản, mật khẩu), có kiểm tra kết nối trước khi lưu.
-    /// Hiện khi khởi động không kết nối được; ghi vào configFile\database_AnNinh.config (tài khoản/mật khẩu được mã hóa như trước).
+    /// Hiện khi khởi động không kết nối được; ghi vào configFile\connections.json (tài khoản/mật khẩu được mã hóa như trước).
     /// </summary>
     public class frmCauHinhPostgreSQL : Form
     {
@@ -20,7 +20,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Setup
 
         public frmCauHinhPostgreSQL()
         {
-            Text = "Cấu hình kết nối PostgreSQL";
+            Text = Lang.T("Cấu hình kết nối PostgreSQL");
             FormBorderStyle = FormBorderStyle.FixedDialog;
             MaximizeBox = false;
             MinimizeBox = false;
@@ -34,14 +34,14 @@ namespace STM_KhaiThac_AnNinh.Forms.Setup
                 table.Controls.Add(new Label { Text = label, AutoSize = true, Anchor = AnchorStyles.Left, Margin = new Padding(0, 6, 8, 0) });
                 table.Controls.Add(box);
             };
-            row("Máy chủ (host hoặc host:cổng)", txtServer);
-            row("Tên CSDL", txtDatabase);
-            row("Tài khoản", txtUser);
-            row("Mật khẩu", txtPassword);
+            row(Lang.T("Máy chủ (host hoặc host:cổng)"), txtServer);
+            row(Lang.T("Tên CSDL"), txtDatabase);
+            row(Lang.T("Tài khoản"), txtUser);
+            row(Lang.T("Mật khẩu"), txtPassword);
 
-            var btnTest = new Button { Text = "Kiểm tra kết nối", AutoSize = true, Margin = new Padding(4) };
-            var btnSave = new Button { Text = "Lưu", AutoSize = true, Margin = new Padding(4) };
-            var btnCancel = new Button { Text = "Hủy", AutoSize = true, Margin = new Padding(4), DialogResult = DialogResult.Cancel };
+            var btnTest = new Button { Text = Lang.T("Kiểm tra kết nối"), AutoSize = true, Margin = new Padding(4) };
+            var btnSave = new Button { Text = Lang.T("Lưu"), AutoSize = true, Margin = new Padding(4) };
+            var btnCancel = new Button { Text = Lang.T("Hủy"), AutoSize = true, Margin = new Padding(4), DialogResult = DialogResult.Cancel };
             btnTest.Click += (s, e) => KiemTra();
             btnSave.Click += (s, e) => Luu();
             var buttons = new FlowLayoutPanel { AutoSize = true, FlowDirection = FlowDirection.LeftToRight };
@@ -79,7 +79,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Setup
             if (txtServer.Text.Trim() == "" || txtDatabase.Text.Trim() == "" || txtUser.Text.Trim() == "")
             {
                 lblKetQua.ForeColor = Color.Firebrick;
-                lblKetQua.Text = "Hãy nhập máy chủ, tên CSDL và tài khoản.";
+                lblKetQua.Text = Lang.T("Hãy nhập máy chủ, tên CSDL và tài khoản.");
                 return false;
             }
             return true;
@@ -97,7 +97,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Setup
         bool Report(bool ok, string loi)
         {
             lblKetQua.ForeColor = ok ? Color.ForestGreen : Color.Firebrick;
-            lblKetQua.Text = ok ? "Kết nối thành công." : "Không kết nối được: " + loi;
+            lblKetQua.Text = ok ? Lang.T("Kết nối thành công.") : Lang.T("Không kết nối được: ") + loi;
             return ok;
         }
 
@@ -110,7 +110,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Setup
                 Configuration.databaseName = txtDatabase.Text.Trim();
                 Configuration.databaseUserName = txtUser.Text.Trim();
                 Configuration.databasePassword = txtPassword.Text;
-                Configuration.SaveDatabaseConfigFile(Configuration.databaseConfigFile);
+                Configuration.SaveDatabaseConnection();
                 DialogResult = DialogResult.OK;
                 Close();
             }
@@ -118,7 +118,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Setup
             {
                 Configuration.logger.Error("Không ghi được cấu hình CSDL: " + ex);
                 lblKetQua.ForeColor = Color.Firebrick;
-                lblKetQua.Text = "Không ghi được file cấu hình: " + ex.Message;
+                lblKetQua.Text = Lang.T("Không ghi được file cấu hình: ") + ex.Message;
             }
         }
     }

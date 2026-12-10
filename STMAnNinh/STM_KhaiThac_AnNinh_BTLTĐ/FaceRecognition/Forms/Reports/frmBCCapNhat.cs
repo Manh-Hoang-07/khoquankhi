@@ -26,17 +26,23 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports
 {
     public partial class frmBCCapNhat : Form
     {
+        // hàng đợi cảnh báo riêng của màn này (không giành sự kiện với cửa sổ giám sát).
+        // Chỉ nhận khi màn đang hiện: chuyển sang màn khác thì bỏ sự kiện như trước, không dồn lại.
+        readonly LiveEventSubscriber live = LiveEventHub.Subscribe();
+
         public frmBCCapNhat()
         {
             InitializeComponent();
-
-
+            Lang.Apply(this);
+            live.ReceiveCameraFrames = false;   // màn này không hiển thị khung hình camera
+            VisibleChanged += (s, e) => live.Active = Visible && !IsDisposed;
+            Disposed += (s, e) => live.Dispose();
         }
 
        
         private void frmBaoCaoCapNhat_Load(object sender, EventArgs e)
         {
-            // Ẩn các lựa chọn có chứa nhóm báo cáo đang tắt trong baocao.json (thứ tự theo item gốc của combo)
+            // Ẩn các lựa chọn có chứa nhóm báo cáo đang tắt trong features.json (thứ tự theo item gốc của combo)
             const TinhNangBaoCao KM = TinhNangBaoCao.KhuonMat, BS = TinhNangBaoCao.BienSo, AN = TinhNangBaoCao.AnNinh;
             StaticPool.LocComboTheoTinhNang(cbxLoaiHienThi, new[] { KM | BS | AN, KM | BS, KM | AN, BS | AN, KM, BS, AN });
             cbxLoaiHienThi.SelectedIndex = 5; // mặc định "Biển số"; nếu đang bị ẩn thì tự chọn mục hiển thị đầu tiên
@@ -285,9 +291,9 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports
                     styleBienSo.Width = 37;
                     styleAnNinh.Width = 26;
 
-                    AppState.configs.isKhuonMatBCCapNhat = true;
-                    AppState.configs.isBienSoBCCapNhat = true;
-                    AppState.configs.isAnNinhBCCapNhat = true;
+                    live.ReceiveFaces = true;
+                    live.ReceivePlates = true;
+                    live.ReceiveSecurity = true;
                 }
                 else if(cbxLoaiHienThi.SelectedIndex == 1)
                 {
@@ -296,9 +302,9 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports
                     styleBienSo.Width = 50;
                     styleAnNinh.Width = 0;
 
-                    AppState.configs.isKhuonMatBCCapNhat = true;
-                    AppState.configs.isBienSoBCCapNhat = true;
-                    AppState.configs.isAnNinhBCCapNhat = false;
+                    live.ReceiveFaces = true;
+                    live.ReceivePlates = true;
+                    live.ReceiveSecurity = false;
                 }
                 else if (cbxLoaiHienThi.SelectedIndex == 2)
                 {
@@ -306,9 +312,9 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports
                     styleKhuonMat.Width = 50;
                     styleBienSo.Width = 0;
                     styleAnNinh.Width = 50;
-                    AppState.configs.isKhuonMatBCCapNhat = true;
-                    AppState.configs.isBienSoBCCapNhat = false;
-                    AppState.configs.isAnNinhBCCapNhat = true;
+                    live.ReceiveFaces = true;
+                    live.ReceivePlates = false;
+                    live.ReceiveSecurity = true;
                 }
                 else if (cbxLoaiHienThi.SelectedIndex == 3)
                 {
@@ -316,42 +322,42 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports
                     styleKhuonMat.Width = 0;
                     styleBienSo.Width = 50;
                     styleAnNinh.Width = 50;
-                    AppState.configs.isKhuonMatBCCapNhat = false;
-                    AppState.configs.isBienSoBCCapNhat = true;
-                    AppState.configs.isAnNinhBCCapNhat = true;
+                    live.ReceiveFaces = false;
+                    live.ReceivePlates = true;
+                    live.ReceiveSecurity = true;
                 }
                 else if (cbxLoaiHienThi.SelectedIndex == 4)
                 {
                     styleKhuonMat.Width = 100;
                     styleBienSo.Width = 0;
                     styleAnNinh.Width = 0;
-                    AppState.configs.isKhuonMatBCCapNhat = true;
-                    AppState.configs.isBienSoBCCapNhat = false;
-                    AppState.configs.isAnNinhBCCapNhat = false;
+                    live.ReceiveFaces = true;
+                    live.ReceivePlates = false;
+                    live.ReceiveSecurity = false;
                 }
                 else if (cbxLoaiHienThi.SelectedIndex == 5)
                 {
                     styleKhuonMat.Width = 0;
                     styleBienSo.Width = 100;
                     styleAnNinh.Width = 0;
-                    AppState.configs.isKhuonMatBCCapNhat = false;
-                    AppState.configs.isBienSoBCCapNhat = true;
-                    AppState.configs.isAnNinhBCCapNhat = false;
+                    live.ReceiveFaces = false;
+                    live.ReceivePlates = true;
+                    live.ReceiveSecurity = false;
                 }
                 else if (cbxLoaiHienThi.SelectedIndex == 6)
                 {
                     styleKhuonMat.Width = 0;
                     styleBienSo.Width = 0;
                     styleAnNinh.Width = 100;
-                    AppState.configs.isKhuonMatBCCapNhat = false;
-                    AppState.configs.isBienSoBCCapNhat = false;
-                    AppState.configs.isAnNinhBCCapNhat = true;
+                    live.ReceiveFaces = false;
+                    live.ReceivePlates = false;
+                    live.ReceiveSecurity = true;
                 }
 
                 if (!StaticPool.isCoKhuonMat)
                 {
                     styleKhuonMat.Width = 0;
-                    AppState.configs.isKhuonMatBCCapNhat = false;
+                    live.ReceiveFaces = false;
                 }
             }
             catch (Exception ex)
@@ -372,7 +378,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports
                 BackgroundWorker worker = sender as BackgroundWorker;
                 if (worker.CancellationPending) return;
 
-                List<KetQuaObjectAI> items = LiveEventFeed.ReadBatch(AppState.configs.listKhuonMatsBCCapNhat, km =>
+                List<KetQuaObjectAI> items = LiveEventFeed.ReadBatch(live.Faces, km =>
                 {
                     if (!AppState.configs.localReport)
                     {
@@ -472,7 +478,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports
                 BackgroundWorker worker = sender as BackgroundWorker;
                 if (worker.CancellationPending) return;
 
-                List<KetQuaObjectAI> items = LiveEventFeed.ReadBatch(AppState.configs.listBienSosBCCapNhat, bs =>
+                List<KetQuaObjectAI> items = LiveEventFeed.ReadBatch(live.Plates, bs =>
                 {
                     if (!AppState.configs.localReport)
                     {
@@ -513,7 +519,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports
                 BackgroundWorker worker = sender as BackgroundWorker;
                 if (worker.CancellationPending) return;
 
-                List<KetQuaObjectAI> items = LiveEventFeed.ReadBatch(AppState.configs.listAnNinhsBCCapNhat, an =>
+                List<KetQuaObjectAI> items = LiveEventFeed.ReadBatch(live.Security, an =>
                 {
                     if (!StaticPool.CoHienLoaiAnNinh(an.LoaiBaoCao))
                         return false; // loại cảnh báo an ninh đang ẩn
@@ -550,7 +556,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports
                 {
                     // form này không hiển thị khung hình camera: chỉ bỏ dữ liệu cho hàng đợi khỏi đầy,
                     // không giải mã (trước đây giải mã trên luồng giao diện rồi bỏ, không Dispose)
-                    AppState.configs.listImage.Clear();
+                    live.CameraFrames.Clear();
                 }
             }
             catch (Exception ex)

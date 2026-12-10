@@ -10,14 +10,17 @@ using STM_AnNinh.Core;
 namespace STM_AnNinh.Integration.Notify
 {
     /// <summary>
-    /// Luồng nền gửi thông báo (Email / Zalo / SMS) chạy trong CMS-AIS.
-    /// Mỗi vòng: (1) đọc sự kiện mới từ tbl_events, tbl_computer_alerts, tbl_cabinet_alerts, đối chiếu quy tắc rồi xếp vào
-    /// tbl_notify_queue; (2) lấy các dòng chờ gửi và gửi qua kênh. Chỉ máy có tên trùng tbl_notify_settings.sender_machine mới chạy.
-    /// Chống gửi lặp theo (nguồn, loại, camera, người nhận, kênh) trong min_interval_seconds của quy tắc.
+    /// Luồng nền gửi thông báo (Email / Zalo / SMS / loa) chạy trong CMS-AIS.
+    /// Loa (SpeakerChannel): máy gửi bật relay của bộ IO (Modbus) theo bảng tbl_speaker_relays.
+    /// Mỗi vòng: (1) đọc sự kiện mới từ tbl_events, tbl_face_events, đối chiếu cài đặt chung (tbl_notify_settings) rồi xếp vào
+    /// tbl_notify_queue; (2) lấy các dòng chờ gửi và gửi qua kênh. Chỉ một máy gửi (tự nhận, xem IsSenderMachine).
+    /// Mỗi người nhận chỉ nhận qua kênh họ chọn và loại cảnh báo họ chọn (xem NotifyQueue); loại đang tắt ở máy gửi thì không gửi.
+    /// Biển số do ucCamera.BienSo.Luu xếp trực tiếp khi đối chiếu thành công. Chống gửi lặp trong min_interval_seconds.
     /// </summary>
     public class NotifyService
     {
-        const int TickMs = 5000;
+        // 1 giây: loa phải kêu ngay sau sự kiện (Email / Zalo / SMS không cần nhanh vậy nhưng truy vấn mỗi vòng rất nhẹ)
+        const int TickMs = 1000;
 
         readonly Db db;
         readonly Dictionary<string, INotifyChannel> channels;
@@ -27,7 +30,7 @@ namespace STM_AnNinh.Integration.Notify
         public NotifyService(Db db)
         {
             this.db = db;
-            channels = new INotifyChannel[] { new EmailChannel(), new ZaloChannel(db), new SmsChannel() }
+            channels = new INotifyChannel[] { new EmailChannel(), new ZaloChannel(db), new SmsChannel(), new SpeakerChannel() }
                 .ToDictionary(c => c.Name, StringComparer.OrdinalIgnoreCase);
         }
 
@@ -50,10 +53,11 @@ namespace STM_AnNinh.Integration.Notify
             {
                 try
                 {
-                    if (IsSenderMachine())   // bảng tbl_notify_* do migration V001 tạo
+                    // Máy gửi: quét sự kiện vào hàng đợi rồi gửi Email / Zalo / SMS và bật loa (bảng tbl_notify_* do Database\V001__initial_schema.sql tạo).
+                    if (IsSenderMachine())
                     {
                         EnqueueFromSources();
-                        ProcessQueue();
+                        ProcessQueue(NotifyQueue.AllChannels);
                     }
                 }
                 catch (Exception ex)
@@ -64,30 +68,52 @@ namespace STM_AnNinh.Integration.Notify
             }
         }
 
+        /// <summary>Thời gian máy gửi không hoạt động thì máy CMS-AIS khác được nhận thay.</summary>
+        const int SenderTimeoutMinutes = 10;
+
+        /// <summary>
+        /// Máy này có phải máy gửi không. Không cần khai báo tay: máy CMS-AIS đầu tiên chạy sẽ tự nhận làm máy gửi
+        /// (ghi tên vào tbl_notify_settings.sender_machine); nếu máy gửi ngừng hoạt động quá SenderTimeoutMinutes phút thì máy khác nhận thay.
+        /// Mỗi vòng máy gửi cập nhật sender_heartbeat. Một câu lệnh update nên hai máy không cùng nhận được.
+        /// </summary>
         bool IsSenderMachine()
         {
-            string machine = db.Scalar<string>("select sender_machine from tbl_notify_settings where id = 0");
-            if (string.IsNullOrWhiteSpace(machine) || !string.Equals(machine.Trim(), Environment.MachineName, StringComparison.OrdinalIgnoreCase))
-                return false;
-            db.Execute("update tbl_notify_settings set sender_heartbeat = now() where id = 0");
-            return true;
+            int n = db.Execute(@"update tbl_notify_settings set sender_machine = @m, sender_heartbeat = now()
+                                 where id = 0
+                                   and (coalesce(trim(sender_machine), '') = ''
+                                        or lower(trim(sender_machine)) = lower(@m)
+                                        or sender_heartbeat is null
+                                        or sender_heartbeat < now() - make_interval(mins => @mins))",
+                new { m = Environment.MachineName, mins = SenderTimeoutMinutes });
+            return n > 0;
+        }
+
+        /// <summary>
+        /// Loại cảnh báo có đang bật ở máy gửi không (cùng cờ dùng ẩn/hiện ở báo cáo, form người nhận): loại đang tắt thì không gửi,
+        /// kể cả với người nhận chọn "Tất cả các loại cảnh báo". Mã sự kiện không có trong danh sách thì vẫn gửi.
+        /// </summary>
+        static bool IsEventTypeEnabled(int eventType)
+        {
+            var s = STM_AnNinh.Core.Reports.ReportSource.AiTypes.FirstOrDefault(t => t.AiType == eventType);
+            return s == null || s.Enabled;
         }
 
         #region Đưa sự kiện vào hàng đợi
 
-        class RuleRow
+        class FaceAlertRow
         {
-            public int Id { get; set; }
-            public string Name { get; set; }
-            public short? EventType { get; set; }
+            public long Id { get; set; }
+            public DateTime EventTime { get; set; }
+            public string CameraName { get; set; }
             public int? CameraIndex { get; set; }
-            public string Channels { get; set; }
-            public int MinIntervalSeconds { get; set; }
-            public TimeSpan? ActiveFrom { get; set; }
-            public TimeSpan? ActiveTo { get; set; }
-            public bool IncludeImage { get; set; }
+            public string EmployeeName { get; set; }
+            public string EmployeeCode { get; set; }
+            public string Department { get; set; }
+            public string AlertUnit { get; set; }
+            public string Note { get; set; }
+            public string ImageFile { get; set; }
+            public string ProcessingIp { get; set; }
         }
-
         class EventRow
         {
             public long Id { get; set; }
@@ -97,152 +123,57 @@ namespace STM_AnNinh.Integration.Notify
             public int? CameraIndex { get; set; }
             public string CameraName { get; set; }
             public string ImageFile { get; set; }
+            public string ProcessingIp { get; set; }
             public string AlertContent { get; set; }
             public string Latitude { get; set; }
             public string Longitude { get; set; }
         }
 
-        class ComputerAlertRow
-        {
-            public long Id { get; set; }
-            public DateTime? AlertTime { get; set; }
-            public string ComputerIp { get; set; }
-            public int? ComputerCode { get; set; }
-            public string ComputerName { get; set; }
-            public string DirectionDescription { get; set; }
-            public bool? IsHardwareAlert { get; set; }
-            public string HardwareAlertReason { get; set; }
-            public bool? IsSoftwareAlert { get; set; }
-            public string SoftwareAlertReason { get; set; }
-            public bool? IsIpAlert { get; set; }
-            public string IpAlertReason { get; set; }
-        }
-
-        class CabinetAlertRow
-        {
-            public long Id { get; set; }
-            public DateTime? AlertTime { get; set; }
-            public int? CabinetCode { get; set; }
-            public string Location { get; set; }
-            public string DirectionDescription { get; set; }
-            public bool? IsAlarmUnitAlert { get; set; }
-            public string AlarmUnitAlertReason { get; set; }
-            public bool? IsIpAlert { get; set; }
-            public string IpAlertReason { get; set; }
-        }
-
         void EnqueueFromSources()
         {
-            var rules = db.Query<RuleRow>(@"select id, name, event_type, camera_index, channels, min_interval_seconds, active_from, active_to, include_image
-                                            from tbl_notify_rules where is_active and source = @s", new { s = "event" });
+            var on = NotifyQueue.EnabledChannels(db);
+
             long last = GetCursor("event", "select coalesce(max(id), 0) from tbl_events");
             var events = db.Query<EventRow>(@"select e.id, e.event_time, e.event_type, t.display_name as type_name, e.camera_index, e.camera_name,
-                                                     e.image_file, e.alert_content, e.latitude, e.longitude
+                                                     e.image_file, e.processing_ip, e.alert_content, e.latitude, e.longitude
                                               from tbl_events e left join tbl_event_types t on t.code = e.event_type
                                               where e.id > @last and e.event_time > now() - interval '1 day' and coalesce(e.is_confirmed_delete, false) = false
                                               order by e.id limit 100", new { last });
             foreach (var e in events)
             {
-                string cam = !string.IsNullOrWhiteSpace(e.CameraName) ? e.CameraName : "Cam " + e.CameraIndex;
-                string subject = "CANH BAO " + (e.TypeName ?? ("loai " + e.EventType)).ToUpperInvariant() + " - " + cam;
-                string body = "Loai: " + (e.TypeName ?? e.EventType.ToString()) + "\nCamera: " + cam +
-                              "\nThoi gian: " + e.EventTime.ToString("HH:mm:ss dd/MM/yyyy") +
-                              (string.IsNullOrWhiteSpace(e.AlertContent) ? "" : "\nNoi dung: " + e.AlertContent) +
-                              (string.IsNullOrWhiteSpace(e.Latitude) || string.IsNullOrWhiteSpace(e.Longitude) ? "" : "\nVi tri: " + e.Latitude + "," + e.Longitude);
-                foreach (var rule in rules.Where(r => Matches(r, e.EventType, e.CameraIndex, e.EventTime)))
-                    Enqueue(rule, "event", e.Id, subject, body, e.ImageFile, "event:" + e.EventType + ":" + e.CameraIndex);
+                if (on.Count > 0 && IsEventTypeEnabled(e.EventType))
+                {
+                    string cam = !string.IsNullOrWhiteSpace(e.CameraName) ? e.CameraName : "Cam " + e.CameraIndex;
+                    string subject = "CANH BAO " + (e.TypeName ?? ("loai " + e.EventType)).ToUpperInvariant() + " - " + cam;
+                    string body = "Loai: " + (e.TypeName ?? e.EventType.ToString()) + "\nCamera: " + cam +
+                                  "\nThoi gian: " + e.EventTime.ToString("HH:mm:ss dd/MM/yyyy") +
+                                  (string.IsNullOrWhiteSpace(e.AlertContent) ? "" : "\nNoi dung: " + e.AlertContent) +
+                                  (string.IsNullOrWhiteSpace(e.Latitude) || string.IsNullOrWhiteSpace(e.Longitude) ? "" : "\nVi tri: " + e.Latitude + "," + e.Longitude);
+                    NotifyQueue.EnqueueAlert(db, on, "event", e.Id, e.EventType.ToString(), "event:" + e.EventType + ":" + e.CameraIndex, subject, body, NotifyQueue.ImageForQueue(e.ImageFile, e.ProcessingIp));
+                }
                 SetCursor("event", e.Id);
             }
 
-            var ruleComputer = db.Query<RuleRow>(@"select id, name, event_type, camera_index, channels, min_interval_seconds, active_from, active_to, include_image
-                                                   from tbl_notify_rules where is_active and source = @s", new { s = "computer_alert" });
-            last = GetCursor("computer_alert", "select coalesce(max(id), 0) from tbl_computer_alerts");
-            var comps = db.Query<ComputerAlertRow>(@"select id, alert_time, computer_ip, computer_code, computer_name, direction_description, is_hardware_alert,
-                                                            hardware_alert_reason, is_software_alert, software_alert_reason, is_ip_alert, ip_alert_reason
-                                                     from tbl_computer_alerts where id > @last order by id limit 100", new { last });
-            foreach (var a in comps)
+            last = GetCursor("face_alert", "select coalesce(max(id), 0) from tbl_face_events");
+            var faces = db.Query<FaceAlertRow>(@"select id, event_time, camera_name, camera_index, employee_name, employee_code, department, alert_unit, note, image_file, processing_ip
+                                                 from tbl_face_events
+                                                 where id > @last and coalesce(is_match_success, false) = true and event_time > now() - interval '1 day'
+                                                 order by id limit 100", new { last });
+            foreach (var f in faces)
             {
-                var reasons = new List<string>();
-                if (a.IsHardwareAlert == true) reasons.Add("Phan cung: " + a.HardwareAlertReason);
-                if (a.IsSoftwareAlert == true) reasons.Add("Phan mem: " + a.SoftwareAlertReason);
-                if (a.IsIpAlert == true) reasons.Add("Mang: " + a.IpAlertReason);
-                if (reasons.Count > 0)
+                if (on.Count > 0 && StaticPool.isCoKhuonMat)
                 {
-                    DateTime when = a.AlertTime ?? DateTime.Now;
-                    string subject = "CANH BAO MAY TINH - " + a.ComputerName;
-                    string body = "May: " + a.ComputerName + " (" + a.ComputerIp + ")\nThoi gian: " + when.ToString("HH:mm:ss dd/MM/yyyy") +
-                                  "\n" + string.Join("\n", reasons) + (string.IsNullOrWhiteSpace(a.DirectionDescription) ? "" : "\n" + a.DirectionDescription);
-                    foreach (var rule in ruleComputer.Where(r => Matches(r, null, null, when)))
-                        Enqueue(rule, "computer_alert", a.Id, subject, body, null, "computer:" + a.ComputerCode);
+                    string cam = !string.IsNullOrWhiteSpace(f.CameraName) ? f.CameraName : "Cam " + f.CameraIndex;
+                    string who = string.IsNullOrWhiteSpace(f.EmployeeName) ? "(khong ro ten)" : f.EmployeeName;
+                    string subject = "CANH BAO KHUON MAT - " + who + " - " + cam;
+                    string body = "Doi tuong: " + who + (string.IsNullOrWhiteSpace(f.EmployeeCode) ? "" : " (" + f.EmployeeCode + ")") +
+                                  "\nCamera: " + cam + "\nThoi gian: " + f.EventTime.ToString("HH:mm:ss dd/MM/yyyy") +
+                                  (string.IsNullOrWhiteSpace(f.Department) ? "" : "\nDon vi: " + f.Department) +
+                                  (string.IsNullOrWhiteSpace(f.AlertUnit) ? "" : "\nDon vi can canh bao: " + f.AlertUnit) +
+                                  (string.IsNullOrWhiteSpace(f.Note) ? "" : "\nGhi chu: " + f.Note);
+                    NotifyQueue.EnqueueAlert(db, on, "face_alert", f.Id, NotifyQueue.TypeFace, "face:" + f.EmployeeCode + ":" + f.CameraIndex, subject, body, NotifyQueue.ImageForQueue(f.ImageFile, f.ProcessingIp));
                 }
-                SetCursor("computer_alert", a.Id);
-            }
-
-            var ruleCabinet = db.Query<RuleRow>(@"select id, name, event_type, camera_index, channels, min_interval_seconds, active_from, active_to, include_image
-                                                  from tbl_notify_rules where is_active and source = @s", new { s = "cabinet_alert" });
-            last = GetCursor("cabinet_alert", "select coalesce(max(id), 0) from tbl_cabinet_alerts");
-            var cabs = db.Query<CabinetAlertRow>(@"select id, alert_time, cabinet_code, location, direction_description, is_alarm_unit_alert,
-                                                          alarm_unit_alert_reason, is_ip_alert, ip_alert_reason
-                                                   from tbl_cabinet_alerts where id > @last order by id limit 100", new { last });
-            foreach (var a in cabs)
-            {
-                var reasons = new List<string>();
-                if (a.IsAlarmUnitAlert == true) reasons.Add("Bao dong: " + a.AlarmUnitAlertReason);
-                if (a.IsIpAlert == true) reasons.Add("Mang: " + a.IpAlertReason);
-                if (reasons.Count > 0)
-                {
-                    DateTime when = a.AlertTime ?? DateTime.Now;
-                    string subject = "CANH BAO TU KY THUAT " + a.CabinetCode + " - " + a.Location;
-                    string body = "Tu: " + a.CabinetCode + " (" + a.Location + ")\nThoi gian: " + when.ToString("HH:mm:ss dd/MM/yyyy") +
-                                  "\n" + string.Join("\n", reasons) + (string.IsNullOrWhiteSpace(a.DirectionDescription) ? "" : "\n" + a.DirectionDescription);
-                    foreach (var rule in ruleCabinet.Where(r => Matches(r, null, null, when)))
-                        Enqueue(rule, "cabinet_alert", a.Id, subject, body, null, "cabinet:" + a.CabinetCode);
-                }
-                SetCursor("cabinet_alert", a.Id);
-            }
-        }
-
-        static bool Matches(RuleRow r, short? eventType, int? camera, DateTime when)
-        {
-            if (r.EventType.HasValue && eventType.HasValue && r.EventType.Value != eventType.Value) return false;
-            if (r.CameraIndex.HasValue && camera.HasValue && r.CameraIndex.Value != camera.Value) return false;
-            if (r.ActiveFrom.HasValue && r.ActiveTo.HasValue)
-            {
-                TimeSpan t = when.TimeOfDay, a = r.ActiveFrom.Value, b = r.ActiveTo.Value;
-                bool inside = a <= b ? (t >= a && t <= b) : (t >= a || t <= b);   // khung giờ qua nửa đêm
-                if (!inside) return false;
-            }
-            return true;
-        }
-
-        /// <summary>Mỗi (người nhận × kênh) một dòng hàng đợi; bỏ qua nếu cùng khóa đã xếp trong min_interval_seconds.</summary>
-        void Enqueue(RuleRow rule, string source, long sourceId, string subject, string body, string image, string keyPrefix)
-        {
-            foreach (string ch in (rule.Channels ?? "").Split(new[] { ',', ';' }, StringSplitOptions.RemoveEmptyEntries).Select(x => x.Trim().ToLowerInvariant()).Distinct())
-            {
-                db.Execute(@"insert into tbl_notify_queue (source, source_id, rule_id, recipient_id, channel, to_address, subject, body, image_path, dedupe_key)
-                             select @source, @sid, @rule, r.id, @ch,
-                                    case @ch when 'email' then r.email when 'zalo' then r.zalo_user_id else r.phone end,
-                                    @subject, @body, @img, @prefix || ':' || r.id || ':' || @ch
-                             from tbl_notify_recipients r
-                             join tbl_notify_rule_recipients rr on rr.recipient_id = r.id and rr.rule_id = @rule
-                             where r.is_active
-                               and coalesce(case @ch when 'email' then r.email when 'zalo' then r.zalo_user_id else r.phone end, '') <> ''
-                               and not exists (select 1 from tbl_notify_queue q
-                                               where q.dedupe_key = @prefix || ':' || r.id || ':' || @ch
-                                                 and q.created_at > now() - make_interval(secs => @secs))",
-                    new
-                    {
-                        source,
-                        sid = sourceId,
-                        rule = rule.Id,
-                        ch,
-                        subject,
-                        body,
-                        img = rule.IncludeImage ? image : null,
-                        prefix = keyPrefix,
-                        secs = (double)Math.Max(0, rule.MinIntervalSeconds)
-                    });
+                SetCursor("face_alert", f.Id);
             }
         }
 
@@ -265,16 +196,34 @@ namespace STM_AnNinh.Integration.Notify
 
         #region Gửi
 
-        void ProcessQueue()
+        /// <summary>Lỗi kèm mọi lỗi bên trong ("Failure sending mail." của SmtpClient không nói gì, nguyên nhân thật nằm ở InnerException) và mã trạng thái SMTP.</summary>
+        static string ErrorText(Exception ex)
+        {
+            var parts = new List<string>();
+            for (Exception e = ex; e != null; e = e.InnerException)
+            {
+                string m = e.Message;
+                var smtp = e as System.Net.Mail.SmtpException;
+                if (smtp != null) m = "[SMTP " + smtp.StatusCode + "] " + m;
+                if (!parts.Contains(m)) parts.Add(m);
+            }
+            return string.Join(" → ", parts);
+        }
+
+        /// <param name="handledChannels">Các kênh máy này xử lý.</param>
+        void ProcessQueue(string[] handledChannels)
         {
             int maxAttempts = Math.Max(1, db.Scalar<int?>("select max_attempts from tbl_notify_settings where id = 0") ?? 3);
             // Lấy tối đa 10 dòng; dòng "đang gửi" quá 5 phút (tiến trình chết giữa chừng) được lấy lại.
             var items = db.Query<NotifyItem>(@"update tbl_notify_queue set status = 1, locked_at = now(), attempts = attempts + 1
                                                where id in (select id from tbl_notify_queue
-                                                            where (status = 0 and next_attempt_at <= now())
-                                                               or (status = 1 and locked_at < now() - interval '5 minutes')
+                                                            where ((status = 0 and next_attempt_at <= now())
+                                                                   or (status = 1 and locked_at < now() - interval '5 minutes'))
+                                                              and channel = any(@chs)
                                                             order by id limit 10 for update skip locked)
-                                               returning id, source, channel, to_address, subject, body, image_path, attempts");
+                                               returning id, source, channel, to_address, subject, body, image_path, attempts, alert_type,
+                                                         extract(epoch from now() - created_at)::int as age_seconds",
+                new { chs = handledChannels });
             foreach (var item in items)
             {
                 try
@@ -282,14 +231,17 @@ namespace STM_AnNinh.Integration.Notify
                     INotifyChannel ch;
                     if (!channels.TryGetValue(item.Channel ?? "", out ch)) throw new NotifyPermanentException("Kênh không hỗ trợ: " + item.Channel);
                     string cfg = db.Scalar<string>("select config_json from tbl_notify_channel_config where channel = @c", new { c = ch.Name });
+                    // Ảnh có thể ở máy xử lý khác: lấy về máy này trước; không lấy được thì vẫn gửi chữ
+                    item.ImagePath = NotifyQueue.ImageForSend(item.ImagePath);
                     ch.Send(item, cfg);
                     db.Execute("update tbl_notify_queue set status = 2, sent_at = now(), last_error = null where id = @id", new { id = item.Id });
                 }
                 catch (Exception ex)
                 {
-                    string err = ex.Message.Length > 480 ? ex.Message.Substring(0, 480) : ex.Message;
+                    string full = ErrorText(ex);
+                    string err = full.Length > 480 ? full.Substring(0, 480) : full;
                     bool final = ex is NotifyPermanentException || item.Attempts >= maxAttempts;
-                    Configuration.logger.Warning("NotifyService: gửi thất bại #" + item.Id + " (" + item.Channel + ", lần " + item.Attempts + "): " + ex.Message);
+                    Configuration.logger.Warning("NotifyService: gửi thất bại #" + item.Id + " (" + item.Channel + ", lần " + item.Attempts + "): " + full);
                     if (final)
                         db.Execute("update tbl_notify_queue set status = 3, last_error = @err where id = @id", new { id = item.Id, err });
                     else

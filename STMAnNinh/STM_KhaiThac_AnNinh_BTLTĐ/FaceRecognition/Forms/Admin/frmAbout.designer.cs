@@ -28,76 +28,151 @@
         /// </summary>
         private void InitializeComponent()
         {
-            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(frmAbout));
             this.labelCopyright = new System.Windows.Forms.Label();
             this.lblVersion = new System.Windows.Forms.Label();
             this.labelBuildDate = new System.Windows.Forms.Label();
+            this.lblLicense = new System.Windows.Forms.Label();
+            this.panelFooter = new System.Windows.Forms.Panel();
+            this.btnOK = new System.Windows.Forms.Button();
+            this.panelHeader = new System.Windows.Forms.Panel();
             this.labelInfo1 = new System.Windows.Forms.Label();
             this.labelInfo2 = new System.Windows.Forms.Label();
-            this.lblLicense = new System.Windows.Forms.Label();
+            this.panelFooter.SuspendLayout();
+            this.panelHeader.SuspendLayout();
             this.SuspendLayout();
             // 
             // labelCopyright
             // 
-            resources.ApplyResources(this.labelCopyright, "labelCopyright");
+            this.labelCopyright.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
+            this.labelCopyright.Location = new System.Drawing.Point(12, 104);
+            this.labelCopyright.Size = new System.Drawing.Size(456, 20);
+            this.labelCopyright.TabIndex = 0;
+            this.labelCopyright.Text = "Xuất xứ Việt Nam";
+            this.labelCopyright.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             this.labelCopyright.Name = "labelCopyright";
             // 
             // lblVersion
             // 
-            resources.ApplyResources(this.lblVersion, "lblVersion");
+            this.lblVersion.Location = new System.Drawing.Point(12, 130);
+            this.lblVersion.Size = new System.Drawing.Size(456, 20);
+            this.lblVersion.TabIndex = 1;
+            this.lblVersion.Text = "Version 1.0.0.0";
+            this.lblVersion.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             this.lblVersion.Name = "lblVersion";
             // 
             // labelBuildDate
             // 
-            resources.ApplyResources(this.labelBuildDate, "labelBuildDate");
+            this.labelBuildDate.Location = new System.Drawing.Point(12, 154);
+            this.labelBuildDate.Size = new System.Drawing.Size(456, 20);
+            this.labelBuildDate.TabIndex = 2;
+            this.labelBuildDate.Text = "Build Date:";
+            this.labelBuildDate.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             this.labelBuildDate.Name = "labelBuildDate";
-            this.labelBuildDate.Tag = "4";
+            // 
+            // lblLicense
+            // 
+            this.lblLicense.Location = new System.Drawing.Point(12, 178);
+            this.lblLicense.Size = new System.Drawing.Size(456, 20);
+            this.lblLicense.TabIndex = 3;
+            this.lblLicense.Text = "License key:";
+            this.lblLicense.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            this.lblLicense.Name = "lblLicense";
+            // 
+            // panelFooter
+            // 
+            this.panelFooter.Controls.Add(this.btnOK);
+            this.panelFooter.BackColor = System.Drawing.Color.White;
+            this.panelFooter.Dock = System.Windows.Forms.DockStyle.Bottom;
+            this.panelFooter.Size = new System.Drawing.Size(480, 50);
+            this.panelFooter.TabIndex = 4;
+            this.panelFooter.Name = "panelFooter";
+            // 
+            // btnOK
+            // 
+            this.btnOK.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
+            this.btnOK.DialogResult = System.Windows.Forms.DialogResult.OK;
+            this.btnOK.Location = new System.Drawing.Point(380, 11);
+            this.btnOK.Size = new System.Drawing.Size(88, 28);
+            this.btnOK.TabIndex = 0;
+            this.btnOK.Text = "Đóng";
+            this.btnOK.UseVisualStyleBackColor = true;
+            this.btnOK.Name = "btnOK";
+            // 
+            // panelHeader
+            // 
+            this.panelHeader.Controls.Add(this.labelInfo1);
+            this.panelHeader.Controls.Add(this.labelInfo2);
+            this.panelHeader.BackColor = System.Drawing.SystemColors.Control;
+            this.panelHeader.Dock = System.Windows.Forms.DockStyle.Top;
+            this.panelHeader.Size = new System.Drawing.Size(480, 86);
+            this.panelHeader.TabIndex = 5;
+            this.panelHeader.Name = "panelHeader";
             // 
             // labelInfo1
             // 
-            resources.ApplyResources(this.labelInfo1, "labelInfo1");
+            this.labelInfo1.Font = new System.Drawing.Font("Segoe UI", 15F, System.Drawing.FontStyle.Bold);
             this.labelInfo1.ForeColor = System.Drawing.Color.Red;
+            this.labelInfo1.Location = new System.Drawing.Point(0, 8);
+            this.labelInfo1.Size = new System.Drawing.Size(480, 42);
+            this.labelInfo1.TabIndex = 0;
+            this.labelInfo1.Text = "AI ANNINH";
+            this.labelInfo1.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             this.labelInfo1.Name = "labelInfo1";
             // 
             // labelInfo2
             // 
-            resources.ApplyResources(this.labelInfo2, "labelInfo2");
-            this.labelInfo2.ForeColor = System.Drawing.Color.Red;
+            this.labelInfo2.Font = new System.Drawing.Font("Segoe UI", 9.75F);
+            this.labelInfo2.ForeColor = System.Drawing.Color.FromArgb(33, 43, 60);
+            this.labelInfo2.Location = new System.Drawing.Point(0, 54);
+            this.labelInfo2.Size = new System.Drawing.Size(480, 22);
+            this.labelInfo2.TabIndex = 1;
+            this.labelInfo2.Text = "Nhận dạng khuôn mặt";
+            this.labelInfo2.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             this.labelInfo2.Name = "labelInfo2";
-            // 
-            // lblLicense
-            // 
-            resources.ApplyResources(this.lblLicense, "lblLicense");
-            this.lblLicense.Name = "lblLicense";
-            this.lblLicense.Tag = "4";
             // 
             // frmAbout
             // 
-            resources.ApplyResources(this, "$this");
+            this.AutoScaleDimensions = new System.Drawing.SizeF(7F, 15F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackColor = System.Drawing.Color.White;
-            this.Controls.Add(this.lblLicense);
-            this.Controls.Add(this.labelInfo2);
-            this.Controls.Add(this.labelInfo1);
+            this.ClientSize = new System.Drawing.Size(480, 268);
             this.Controls.Add(this.labelCopyright);
-            this.Controls.Add(this.labelBuildDate);
             this.Controls.Add(this.lblVersion);
-            this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedSingle;
+            this.Controls.Add(this.labelBuildDate);
+            this.Controls.Add(this.lblLicense);
+            this.Controls.Add(this.panelFooter);
+            this.Controls.Add(this.panelHeader);
+            this.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.ForeColor = System.Drawing.Color.FromArgb(33, 43, 60);
+            this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedDialog;
             this.MaximizeBox = false;
             this.MinimizeBox = false;
-            this.Name = "frmAbout";
             this.ShowIcon = false;
+            this.ShowInTaskbar = false;
+            this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
+            this.Text = "Giới thiệu";
+            this.AcceptButton = this.btnOK;
+            this.Name = "frmAbout";
             this.Load += new System.EventHandler(this.frmAbout_Load);
+            this.panelFooter.ResumeLayout(false);
+            this.panelFooter.PerformLayout();
+            this.panelHeader.ResumeLayout(false);
+            this.panelHeader.PerformLayout();
             this.ResumeLayout(false);
+            this.PerformLayout();
 
         }
 
         #endregion
+
         private System.Windows.Forms.Label labelCopyright;
         private System.Windows.Forms.Label lblVersion;
         private System.Windows.Forms.Label labelBuildDate;
+        private System.Windows.Forms.Label lblLicense;
+        private System.Windows.Forms.Panel panelFooter;
+        private System.Windows.Forms.Button btnOK;
+        private System.Windows.Forms.Panel panelHeader;
         private System.Windows.Forms.Label labelInfo1;
         private System.Windows.Forms.Label labelInfo2;
-        private System.Windows.Forms.Label lblLicense;
     }
 }

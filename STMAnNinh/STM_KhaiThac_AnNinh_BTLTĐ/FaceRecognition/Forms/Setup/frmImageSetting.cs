@@ -32,6 +32,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Setup
         public frmImageSetting()
         {
             InitializeComponent();
+            Lang.Apply(this);
 
             string[] colorNames = System.Enum.GetNames(typeof(KnownColor));
             cbxFontColor.Items.AddRange(colorNames);

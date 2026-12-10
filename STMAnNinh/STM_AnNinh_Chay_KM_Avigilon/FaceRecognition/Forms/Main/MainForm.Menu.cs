@@ -284,6 +284,7 @@ namespace STM_AnNinh.Forms.Main
                 ShowIf(icbDL_DSDiemGS, emp);
                 ShowIf(icbDL_DSKhuonMatCB, emp && km);
                 ShowIf(icbDL_DSBienSoCB, emp && bs);
+                ShowIf(icbDL_NguoiNhanCB, emp && sm);   // người nhận cảnh báo: chỉ người quản trị hệ thống
 
                 FitSubMenu(panelSubMenuHeThong);
                 FitSubMenu(panelSubMenuDuLieu);
@@ -304,6 +305,7 @@ namespace STM_AnNinh.Forms.Main
 
                 // Du lieu
                 ShowIf(msData, emp);
+                ShowIf(miNguoiNhanCB, sm);
 
                 // Bao cao: từng báo cáo theo quyền (MainForm.Reports.cs)
                 ApplyReportPermissions(user);
@@ -325,6 +327,7 @@ namespace STM_AnNinh.Forms.Main
                 icbDL_DSDiemGS.Enabled = false;
                 icbDL_DSKhuonMatCB.Enabled = false;
                 icbDL_DSBienSoCB.Enabled = false;
+                icbDL_NguoiNhanCB.Enabled = false;
 
                 // Dang nhap & Dang xuat
                 icbDangNhap.Visible = true;
@@ -640,8 +643,18 @@ namespace STM_AnNinh.Forms.Main
             AppState.configs.isTamDungXuLyDoMoDSKhuonMatCanhBao = false;
         }
 
-        private void icbDL_DSBienSoCB_Click(object sender, EventArgs e)
+        private void icbDL_NguoiNhanCB_Click(object sender, EventArgs e)
         {
+            ActivateSubMenuButton(sender, StaticPool.SilverSeaColors.Color_SubMenuActive);
+            using (var frm = new STM_AnNinh.Forms.Setup.frmNotifyRecipients()) frm.ShowDialog(this);
+        }
+
+        private void miNguoiNhanCB_Click(object sender, EventArgs e)
+        {
+            using (var frm = new STM_AnNinh.Forms.Setup.frmNotifyRecipients()) frm.ShowDialog(this);
+        }
+
+        private void icbDL_DSBienSoCB_Click(object sender, EventArgs e)        {
             ActivateSubMenuButton(sender, StaticPool.SilverSeaColors.Color_SubMenuActive);
 
             frmDanhSachXeCB frm = new frmDanhSachXeCB();

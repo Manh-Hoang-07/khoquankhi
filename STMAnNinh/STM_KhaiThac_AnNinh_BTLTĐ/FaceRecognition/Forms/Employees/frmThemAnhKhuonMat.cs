@@ -32,6 +32,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Employees
         public frmThemAnhKhuonMat()
         {
             InitializeComponent();
+            Lang.Apply(this);
         }
         public string tienTo = "KM_";    
 

@@ -43,6 +43,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Records
         public ThongTinBienSo()
         {
             InitializeComponent();
+            Lang.Apply(this);
             PermissionGuard.ApplyTo(this);   // ẩn nút xuất dữ liệu / xem video nếu không có quyền
 
 
@@ -76,7 +77,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Records
 
                 if (objectBS.IsDoiChieuOK)
                 {
-                    lblTieuDe.Text = "THÔNG TIN CẢNH BÁO BIỂN SỐ TRONG DANH SÁCH";
+                    lblTieuDe.Text = Lang.T("THÔNG TIN CẢNH BÁO BIỂN SỐ TRONG DANH SÁCH");
 
                     lblTieuDe.BackColor = lblThongTin.BackColor = btnCopyAnh.BackColor = lblTime.BackColor = btnXacNhanXuLy.BackColor = Color.FromArgb(255, 128, 0);
 
@@ -112,79 +113,79 @@ namespace STM_KhaiThac_AnNinh.Forms.Records
 
                 #region  Màubiển
                 int mauBien = objectBS.MauBien;
-                string tenMaubien = "Biển trắng";
+                string tenMaubien = Lang.T("Biển trắng");
                 if (mauBien == 0)
                 {
-                    tenMaubien = "Biển trắng";
+                    tenMaubien = Lang.T("Biển trắng");
                     lblMauBien.BackColor = Color.White;
                 }
                 else if (mauBien == 1)
                 {
-                    tenMaubien = "Biển xanh";
+                    tenMaubien = Lang.T("Biển xanh");
                     lblMauBien.BackColor = Color.Blue;
                 }
                 else if (mauBien == 2)
                 {
-                    tenMaubien = "Biển đỏ";
+                    tenMaubien = Lang.T("Biển đỏ");
                     lblMauBien.BackColor = Color.Green;
                 }
                 else if (mauBien == 3)
                 {
-                    tenMaubien = "Biển vàng";
+                    tenMaubien = Lang.T("Biển vàng");
                     lblMauBien.BackColor = Color.Yellow;
                 }
-                lblMauBien.Text = "Màu biển: " + tenMaubien;
+                lblMauBien.Text = Lang.T("Màu biển: ") + tenMaubien;
                 #endregion
 
                 #region loaixe
                 string loaiXe = objectBS.LoaiXeByAI;
-                string tenloaixe = "Xe mô tô";
+                string tenloaixe = Lang.T("Xe mô tô");
                 if (loaiXe == "motor")
-                    tenloaixe = "Xe mô tô";
+                    tenloaixe = Lang.T("Xe mô tô");
                 else if (loaiXe == "car")
-                    tenloaixe = "Ôtô con";
+                    tenloaixe = Lang.T("Ôtô con");
                 else if (loaiXe == "truck")
-                    tenloaixe = "Ôtô tải";
+                    tenloaixe = Lang.T("Ôtô tải");
                 else if (loaiXe == "bus")
-                    tenloaixe = "Khách/buýt";
-                lblLoaiXe.Text = "Loại xe: " + tenloaixe;
+                    tenloaixe = Lang.T("Khách/buýt");
+                lblLoaiXe.Text = Lang.T("Loại xe: ") + tenloaixe;
                 #endregion
 
                 #region mauxe
                 string mauXe = objectBS.MauXe;
-                if (tenloaixe.Contains("Ôtô"))
+                if (tenloaixe.Contains(Lang.T("Ôtô")))
                 {
                     lblMauXe.ForeColor = Color.Black;
                     string tenmauxe = "";
                     if (mauXe == "black")//Đen
                     {
-                        tenmauxe = "Đen";
+                        tenmauxe = Lang.T("Đen");
                         lblMauXe.BackColor = Color.Black;
                         lblMauXe.ForeColor = Color.White;
                     }
                     else if (mauXe == "white")//trang
                     {
-                        tenmauxe = "trắng";
+                        tenmauxe = Lang.T("trắng");
                         lblMauXe.BackColor = Color.White;
                     }
                     else if (mauXe == "gray")//xam
                     {
-                        tenmauxe = "xám";
+                        tenmauxe = Lang.T("xám");
                         lblMauXe.BackColor = Color.Gray;
                     }
                     else if (mauXe.Contains("blue"))//Xanh nước biển
                     {
-                        tenmauxe = "xanh nước biển";
+                        tenmauxe = Lang.T("xanh nước biển");
                         lblMauXe.BackColor = Color.Blue;
                     }
                     else if (mauXe.Contains("red"))//do
                     {
-                        tenmauxe = "đỏ";
+                        tenmauxe = Lang.T("đỏ");
                         lblMauXe.BackColor = Color.Green;
                     }
                     else if (mauXe.Contains("green"))//Xanh lá cây
                     {
-                        tenmauxe = "xanh lá cây";
+                        tenmauxe = Lang.T("xanh lá cây");
                         lblMauXe.BackColor = Color.Green;
                     }
                     else if (mauXe.Contains("cyan"))//Xanh lam
@@ -194,7 +195,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Records
                     }
                     else if (mauXe.Contains("brown"))//Nau
                     {
-                        tenmauxe = "nâu";
+                        tenmauxe = Lang.T("nâu");
                         lblMauXe.BackColor = Color.Brown;
                     }
                     else if (mauXe.Contains("beige"))//Be
@@ -204,12 +205,12 @@ namespace STM_KhaiThac_AnNinh.Forms.Records
                     }
                     else if (mauXe.Contains("bordeaux"))//Đỏ booc-đô
                     {
-                        tenmauxe = "đỏ bordeaux";
+                        tenmauxe = Lang.T("đỏ bordeaux");
                         lblMauXe.BackColor = Color.Maroon;
                     }
                     else if (mauXe.Contains("yellow"))//vang
                     {
-                        tenmauxe = "vàng";
+                        tenmauxe = Lang.T("vàng");
                         lblMauXe.BackColor = Color.Yellow;
 
                     }
@@ -221,26 +222,26 @@ namespace STM_KhaiThac_AnNinh.Forms.Records
                     }
                     else if (mauXe.Contains("purple") || mauXe.Contains("violet"))//tim
                     {
-                        tenmauxe = "tím";
+                        tenmauxe = Lang.T("tím");
                         lblMauXe.BackColor = Color.Purple;
 
                     }
                     else if (mauXe.Contains("pink"))//hong
                     {
-                        tenmauxe = "hồng";
+                        tenmauxe = Lang.T("hồng");
                         lblMauXe.BackColor = Color.Pink;
                     }
 
                     lblMauXe.Visible = true;
-                    lblMauXe.Text = "Màu xe: " + tenmauxe;
+                    lblMauXe.Text = Lang.T("Màu xe: ") + tenmauxe;
                 }
                 else
                     lblMauXe.Visible = false;
                 #endregion
 
-                txtTenDiemGS.Text = "Tên điểm GS: " + objectBS.TenCam;
-                txtKinhDo.Text = "Kinh độ : " + objectBS.KinhDo;
-                txtViDo.Text = "Vĩ độ : " + objectBS.ViDo;
+                txtTenDiemGS.Text = Lang.T("Tên điểm GS: ") + objectBS.TenCam;
+                txtKinhDo.Text = Lang.T("Kinh độ : ") + objectBS.KinhDo;
+                txtViDo.Text = Lang.T("Vĩ độ : ") + objectBS.ViDo;
 
                 khoiTaoMapControl();
 
@@ -457,7 +458,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Records
 
 
 
-                        if (frm.LyDo == "Bỏ qua")
+                        if (frm.LyDo == Lang.T("Bỏ qua"))
                         {
                             var response = AppState.configs.clientES.Update<BienSoLuuES, BienSoLuuES_KiemDuyet>(idEvent, d => d
                             .Index(bangEvent)

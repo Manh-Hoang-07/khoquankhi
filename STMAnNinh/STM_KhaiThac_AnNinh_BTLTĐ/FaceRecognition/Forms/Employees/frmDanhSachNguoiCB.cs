@@ -36,6 +36,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Employees
         public frmDanhSachNguoiCB()
         {
             InitializeComponent();
+            Lang.Apply(this);
             PermissionGuard.ApplyTo(this);   // ẩn nút xuất dữ liệu / xem video nếu không có quyền
 
             bool en = StaticPool.language == "en-US";
@@ -987,10 +988,10 @@ namespace STM_KhaiThac_AnNinh.Forms.Employees
                 {
                     frmChonLichMoCua frm = new frmChonLichMoCua();
 
-                    string tieuDe = "CHỌN LỊCH MỞ CỬA ĐỐI TƯỢNG " + dataGridView.CurrentRow.Cells["HoTenColumn"].Value.ToString();
+                    string tieuDe = Lang.T("CHỌN LỊCH MỞ CỬA ĐỐI TƯỢNG ") + dataGridView.CurrentRow.Cells["HoTenColumn"].Value.ToString();
                     if (dataGridView.SelectedRows.Count > 1)
                     {
-                        tieuDe = "CHỌN LỊCH MỞ CỬA ĐỐI TƯỢNG HÀNG LOẠT";
+                        tieuDe = Lang.T("CHỌN LỊCH MỞ CỬA ĐỐI TƯỢNG HÀNG LOẠT");
                     }
                     else
                     {
@@ -1031,7 +1032,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Employees
                         if (soNhanVienThayDoi > 1)
                         {
                             frmMessage frmM = new frmMessage();
-                            frmM.Message = "BẠN VỪA LỊCH MỞ CỬA CHO " + soNhanVienThayDoi.ToString("n0") + " ĐỐI TƯỢNG.";
+                            frmM.Message = Lang.T("BẠN VỪA LỊCH MỞ CỬA CHO ") + soNhanVienThayDoi.ToString("n0") + Lang.T(" ĐỐI TƯỢNG.");
                             frmM.ShowDialog();
                         }
                     }

@@ -92,6 +92,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Setup
         public frmEmail()
         {
             InitializeComponent();
+            Lang.Apply(this);
 
             CustomizeForm();
             this.Height = this.Height - 35;

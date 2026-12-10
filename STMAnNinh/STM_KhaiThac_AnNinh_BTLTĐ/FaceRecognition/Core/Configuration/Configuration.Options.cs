@@ -31,6 +31,7 @@ using System.Security.Policy;
 using System.Diagnostics;
 using static System.Windows.Forms.VisualStyles.VisualStyleElement.TrackBar;
 using STM_KhaiThac_AnNinh.Models;
+using STM_KhaiThac_AnNinh.Models.Settings;
 using RestSharp;
 
 namespace STM_KhaiThac_AnNinh.Core
@@ -149,7 +150,7 @@ namespace STM_KhaiThac_AnNinh.Core
                 };
                 if (!Try(() => { Repo.Options.Update(cols); return true; }))
                 {
-                    MessageBox.Show("Có lỗi lưu dữ liệu");
+                    MessageBox.Show(Lang.T("Có lỗi lưu dữ liệu"));
                 }
             }
             catch (Exception ex)
@@ -163,7 +164,7 @@ namespace STM_KhaiThac_AnNinh.Core
             {
                 if (!Try(() => { Repo.Options.Touch(GetDateTimeFromServer(), true); return true; }))
                 {
-                    MessageBox.Show("Có lỗi lưu dữ liệu");
+                    MessageBox.Show(Lang.T("Có lỗi lưu dữ liệu"));
                 }
             }
             catch (Exception ex)
@@ -256,7 +257,7 @@ namespace STM_KhaiThac_AnNinh.Core
             }
             else
             {
-                MessageBox.Show("Đã xảy ra lỗi khi cập nhật thông tin về Đơn vị sử dụng");
+                MessageBox.Show(Lang.T("Đã xảy ra lỗi khi cập nhật thông tin về Đơn vị sử dụng"));
             }
         }
 
@@ -264,361 +265,113 @@ namespace STM_KhaiThac_AnNinh.Core
 
         #region database config
 
-        // load database config file
-        public static void LoadDatabaseConfigFile(string path)
+        // Kết nối lưu ở configFile\connections.json (Models/Settings/AppConnections.cs).
+
+        // đọc connections.json, chuyển file cấu hình cũ trước nếu còn. Không có file: null, error = null
+        static AppConnections ReadConnections(out string error)
         {
-            // check file existance
-            if (File.Exists(path))
-            {
-                FileStream fs = null;
-                XmlTextReader xmlIn = null;
-
-                try
-                {
-                    // open file
-                    fs = new FileStream(path, FileMode.Open);
-                    // create XML reader
-                    xmlIn = new XmlTextReader(fs);
-
-                    xmlIn.WhitespaceHandling = WhitespaceHandling.None;
-                    xmlIn.MoveToContent();
-
-                    // check for main node
-                    if (xmlIn.Name != "configuration")
-                        throw new ApplicationException("database configuration not found!");
-
-                    // move to next node
-                    xmlIn.Read();
-                    if (xmlIn.NodeType == XmlNodeType.EndElement)
-                        xmlIn.Read();
-
-                    // check for Database Type node
-                    if (xmlIn.Name != "DatabaseType")
-                        throw new ApplicationException("database type node not found!");
-
-                    // read server name
-                    databaseType = Convert.ToInt32(xmlIn.GetAttribute("databaseType"));
-
-                    // move to next node
-                    xmlIn.Read();
-                    if (xmlIn.NodeType == XmlNodeType.EndElement)
-                        xmlIn.Read();
-
-                    // check for Server node
-                    if (xmlIn.Name != "Server")
-                        throw new ApplicationException("server node not found!");
-
-                    // read server name
-                    databaseServerName = xmlIn.GetAttribute("server");
-
-                    // move to next node
-                    xmlIn.Read();
-                    if (xmlIn.NodeType == XmlNodeType.EndElement)
-                        xmlIn.Read();
-
-                    // check for Database node
-                    if (xmlIn.Name != "Database")
-                        throw new ApplicationException("database node notfound!");
-
-                    databaseName = xmlIn.GetAttribute("database");
-
-                    // move to next node
-                    xmlIn.Read();
-                    if (xmlIn.NodeType == XmlNodeType.EndElement)
-                        xmlIn.Read();
-
-                    // check for Authentication node
-                    if (xmlIn.Name != "Authentication")
-                        throw new ApplicationException("authentication node notfound!");
-
-                    databaseAuthentication = Convert.ToInt32(xmlIn.GetAttribute("authentication"));
-
-                    // move to next node
-                    xmlIn.Read();
-                    if (xmlIn.NodeType == XmlNodeType.EndElement)
-                        xmlIn.Read();
-
-                    // check for user name node
-                    if (xmlIn.Name != "UserName")
-                        throw new ApplicationException("user name node not found!");
-
-                    databaseUserName = xmlIn.GetAttribute("username");
-                    databaseUserName = CryptorEngine.Decrypt(databaseUserName, true);
-                    // move to next node
-                    xmlIn.Read();
-                    if (xmlIn.NodeType == XmlNodeType.EndElement)
-                        xmlIn.Read();
-
-                    // check for password node
-                    if (xmlIn.Name != "Password")
-                        throw new ApplicationException("password node not found!");
-
-                    databasePassword = xmlIn.GetAttribute("password");
-                    databasePassword = CryptorEngine.Decrypt(databasePassword, true);
-                    // move to next node
-                    xmlIn.Read();
-                    if (xmlIn.NodeType == XmlNodeType.EndElement)
-                        xmlIn.Read();
-
-                    // check for enable MARS node
-                    if (xmlIn.Name != "EnableMARS")
-                        throw new ApplicationException("mars node not found!");
-
-                    databaseEnableMARS = Convert.ToBoolean(xmlIn.GetAttribute("enableMARS"));
-
-                    // move to next node
-                    xmlIn.Read();
-                    if (xmlIn.NodeType == XmlNodeType.EndElement)
-                        xmlIn.Read();
-
-                    ////giai ma username va password cua Database
-
-                    // check for enable MARS node
-                    if (xmlIn.Name != "IPMayChu")
-                        throw new ApplicationException("IPMayChu node not found!");
-
-                    IPMayChu = xmlIn.GetAttribute("ipMayChu");
-
-                    // move to next node
-                    xmlIn.Read();
-                    if (xmlIn.NodeType == XmlNodeType.EndElement)
-                        xmlIn.Read();
-
-                    // check for enable MARS node
-                    if (xmlIn.Name != "IPMayXuLyKM")
-                        throw new ApplicationException("IPMayXuLyKM node not found!");
-
-                    ipMayXuLyKhuonMat = xmlIn.GetAttribute("ipMayXuLyKM");
-
-                    // move to next node
-                    xmlIn.Read();
-                    if (xmlIn.NodeType == XmlNodeType.EndElement)
-                        xmlIn.Read();
-
-                    // check for enable MARS node
-                    if (xmlIn.Name != "TenThuMucAnh")
-                        throw new ApplicationException("TenThuMucAnh node not found!");
-
-                    imageFolder = xmlIn.GetAttribute("tenThuMucAnh");
-
-                    // move to next node
-                    xmlIn.Read();
-                    if (xmlIn.NodeType == XmlNodeType.EndElement)
-                        xmlIn.Read();
-
-                    // check for enable MARS node
-                    if (xmlIn.Name != "NhanDangKM")
-                        throw new ApplicationException("NhanDangKM node not found!");
-
-                    nhanDangKM = Convert.ToBoolean(xmlIn.GetAttribute("nhanDangKM"));
-
-                    // move to next node
-                    xmlIn.Read();
-                    if (xmlIn.NodeType == XmlNodeType.EndElement)
-                        xmlIn.Read();
-
-                    // check for enable MARS node
-                    if (xmlIn.Name != "NhanDangNhieuKM")
-                        throw new ApplicationException("NhanDangNhieuKM node not found!");
-
-                    nhanDangNhieuKM = Convert.ToBoolean(xmlIn.GetAttribute("nhanDangNhieuKM"));
-
-                    // move to next node
-                    xmlIn.Read();
-                    if (xmlIn.NodeType == XmlNodeType.EndElement)
-                        xmlIn.Read();
-
-                    // check for enable MARS node
-                    if (xmlIn.Name != "TimeDemNguoc")
-                        throw new ApplicationException("timeDemNguoc node not found!");
-
-                    timeDemNguoc = Convert.ToInt16(xmlIn.GetAttribute("timeDemNguoc"));
-
-                    // move to next node
-                    xmlIn.Read();
-                    if (xmlIn.NodeType == XmlNodeType.EndElement)
-                        xmlIn.Read();
-
-                }
-                catch (Exception ex)
-                {
-                    logger.Error(ex.ToString());
-                    Application.Restart();
-                }
-                finally
-                {
-                    if (xmlIn != null)
-                        xmlIn.Close();
-                }
-            }
-            else
-            {
-                MessageBox.Show("Không tìm thấy file cấu hình hệ thống.", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-            }
+            LegacyConfigMigration.Run(configFolder, connectionsFile, appSettingsFile);
+            return JsonConfigFile.Load<AppConnections>(connectionsFile, out error);
         }
+
         /// <summary>
-        /// Ghi file configFile\database_AnNinh.config từ các giá trị tĩnh hiện tại (đúng thứ tự node mà LoadDatabaseConfigFile đọc);
-        /// tài khoản và mật khẩu được mã hóa bằng CryptorEngine như công cụ cấu hình cũ. Dùng ở form cấu hình kết nối PostgreSQL.
+        /// Nạp kết nối CSDL chính và IP máy chủ vào các biến tĩnh. Chưa cấu hình hoặc file lỗi: ghi log (file lỗi thì báo),
+        /// giữ giá trị mặc định và trả false; bước kiểm tra kết nối sau đó sẽ mời nhập lại kết nối.
         /// </summary>
-        public static void SaveDatabaseConfigFile(string path)
+        public static bool LoadConnectionSettings()
         {
-            string dir = Path.GetDirectoryName(path);
-            if (!string.IsNullOrEmpty(dir)) Directory.CreateDirectory(dir);
-
-            using (var fs = new FileStream(path, FileMode.Create))
-            using (var xmlOut = new XmlTextWriter(fs, Encoding.UTF8))
+            string error;
+            AppConnections s = ReadConnections(out error);
+            if (error != null)
             {
-                xmlOut.Formatting = System.Xml.Formatting.Indented;
-                xmlOut.WriteStartDocument();
-                xmlOut.WriteStartElement("configuration");
-
-                Action<string, string, string> node = (name, attr, value) =>
-                {
-                    xmlOut.WriteStartElement(name);
-                    xmlOut.WriteAttributeString(attr, value);
-                    xmlOut.WriteEndElement();
-                };
-                node("DatabaseType", "databaseType", databaseType.ToString());
-                node("Server", "server", databaseServerName ?? "");
-                node("Database", "database", databaseName ?? "");
-                node("Authentication", "authentication", databaseAuthentication.ToString());
-                node("UserName", "username", CryptorEngine.Encrypt(databaseUserName ?? "", true));
-                node("Password", "password", CryptorEngine.Encrypt(databasePassword ?? "", true));
-                node("EnableMARS", "enableMARS", databaseEnableMARS.ToString());
-                node("IPMayChu", "ipMayChu", IPMayChu ?? "");
-                node("IPMayXuLyKM", "ipMayXuLyKM", ipMayXuLyKhuonMat ?? "");
-                node("TenThuMucAnh", "tenThuMucAnh", imageFolder ?? "");
-                node("NhanDangKM", "nhanDangKM", nhanDangKM.ToString());
-                node("NhanDangNhieuKM", "nhanDangNhieuKM", nhanDangNhieuKM.ToString());
-                node("TimeDemNguoc", "timeDemNguoc", timeDemNguoc.ToString());
-
-                xmlOut.WriteEndElement();
-                xmlOut.WriteEndDocument();
+                StaticPool.SaveToLogFile(error);
+                MessageBox.Show(error, Lang.T("Thông báo"), MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return false;
             }
+            if (s == null || s.Database == null)
+            {
+                // máy mới cài chưa có kết nối là bình thường, không cần báo thêm
+                logger.Warning("Chưa cấu hình kết nối CSDL (mục database trong " + connectionsFile + ").");
+                return false;
+            }
+
+            IPMayChu = s.MainServerIp ?? "";
+            ipMayXuLyKhuonMat = s.FaceServerIp ?? "";
+            databaseServerName = s.Database.Server ?? "";
+            databaseName = s.Database.Database ?? "";
+            try
+            {
+                databaseUserName = DecryptSecret(s.Database.UserNameEncrypted);
+                databasePassword = DecryptSecret(s.Database.PasswordEncrypted);
+            }
+            catch (Exception ex)
+            {
+                logger.Error("Không giải mã được tài khoản CSDL trong " + connectionsFile + ": " + ex.Message);
+                databaseUserName = databasePassword = "";
+            }
+            return true;
         }
 
-        public static void LoadDatabaseConfigFile_Cam(string path)
+        /// <summary>
+        /// Ghi kết nối CSDL chính (từ các biến tĩnh) vào connections.json, giữ nguyên các mục khác (VMS, Elasticsearch).
+        /// Tài khoản và mật khẩu mã hóa bằng CryptorEngine. Dùng ở form cấu hình kết nối PostgreSQL. Lỗi thì ném.
+        /// </summary>
+        public static void SaveDatabaseConnection()
         {
-            // check file existance
-            if (File.Exists(path))
+            string error;
+            AppConnections s = ReadConnections(out error);
+            if (error != null) throw new InvalidOperationException(error);   // không ghi đè file đang lỗi (mất mục VMS/Elasticsearch)
+            if (s == null) s = new AppConnections { MainServerIp = IPMayChu ?? "", FaceServerIp = ipMayXuLyKhuonMat ?? "" };
+
+            s.Database = new DatabaseConnection
             {
-                FileStream fs = null;
-                XmlTextReader xmlIn = null;
+                Server = databaseServerName ?? "",
+                Database = databaseName ?? "",
+                UserNameEncrypted = CryptorEngine.Encrypt(databaseUserName ?? "", true),
+                PasswordEncrypted = CryptorEngine.Encrypt(databasePassword ?? "", true),
+            };
+            JsonConfigFile.Save(connectionsFile, s);
+        }
 
-                try
-                {
-                    fs = new FileStream(path, FileMode.Open);
-                    // create XML reader
-                    xmlIn = new XmlTextReader(fs);
+        /// <summary>Nạp kết nối CSDL ghi hình ViewPro/VMS. Chưa cấu hình hoặc lỗi thì trả false (đã ghi log), không báo.</summary>
+        static bool LoadVmsDatabase()
+        {
+            string error;
+            AppConnections s = ReadConnections(out error);
+            if (s == null || s.VmsDatabase == null) return false;
 
-                    xmlIn.WhitespaceHandling = WhitespaceHandling.None;
-                    xmlIn.MoveToContent();
-
-                    // check for main node
-                    if (xmlIn.Name != "configuration")
-                        throw new ApplicationException("database configuration not found!");
-
-                    // move to next node
-                    xmlIn.Read();
-                    if (xmlIn.NodeType == XmlNodeType.EndElement)
-                        xmlIn.Read();
-
-                    // check for Database Type node
-                    if (xmlIn.Name != "DatabaseType")
-                        throw new ApplicationException("database type node not found!");
-
-                    // read server name
-                    databaseType_Cam = Convert.ToInt32(xmlIn.GetAttribute("databaseType"));
-
-                    // move to next node
-                    xmlIn.Read();
-                    if (xmlIn.NodeType == XmlNodeType.EndElement)
-                        xmlIn.Read();
-
-                    // check for Server node
-                    if (xmlIn.Name != "Server")
-                        throw new ApplicationException("server node not found!");
-
-                    // read server name
-                    databaseServerName_Cam = xmlIn.GetAttribute("server");
-
-                    // move to next node
-                    xmlIn.Read();
-                    if (xmlIn.NodeType == XmlNodeType.EndElement)
-                        xmlIn.Read();
-
-                    // check for Database node
-                    if (xmlIn.Name != "Database")
-                        throw new ApplicationException("database node notfound!");
-
-                    databaseName_Cam = xmlIn.GetAttribute("database");
-
-                    // move to next node
-                    xmlIn.Read();
-                    if (xmlIn.NodeType == XmlNodeType.EndElement)
-                        xmlIn.Read();
-
-                    // check for Authentication node
-                    if (xmlIn.Name != "Authentication")
-                        throw new ApplicationException("authentication node notfound!");
-
-                    databaseAuthentication_Cam = Convert.ToInt32(xmlIn.GetAttribute("authentication"));
-
-                    // move to next node
-                    xmlIn.Read();
-                    if (xmlIn.NodeType == XmlNodeType.EndElement)
-                        xmlIn.Read();
-
-                    // check for user name node
-                    if (xmlIn.Name != "UserName")
-                        throw new ApplicationException("user name node not found!");
-
-                    databaseUserName_Cam = xmlIn.GetAttribute("username");
-                    databaseUserName_Cam = CryptorEngine.Decrypt(databaseUserName_Cam, true);
-                    // move to next node
-                    xmlIn.Read();
-                    if (xmlIn.NodeType == XmlNodeType.EndElement)
-                        xmlIn.Read();
-
-                    // check for password node
-                    if (xmlIn.Name != "Password")
-                        throw new ApplicationException("password node not found!");
-
-                    databasePassword_Cam = xmlIn.GetAttribute("password");
-                    databasePassword_Cam = CryptorEngine.Decrypt(databasePassword_Cam, true);
-                    // move to next node
-                    xmlIn.Read();
-                    if (xmlIn.NodeType == XmlNodeType.EndElement)
-                        xmlIn.Read();
-
-                    // check for enable MARS node
-                    if (xmlIn.Name != "EnableMARS")
-                        throw new ApplicationException("mars node not found!");
-
-                    databaseEnableMARS_Cam = Convert.ToBoolean(xmlIn.GetAttribute("enableMARS"));
-
-
-                    // move to next node
-                    xmlIn.Read();
-                    if (xmlIn.NodeType == XmlNodeType.EndElement)
-                        xmlIn.Read();
-
-                }
-                catch (Exception ex)
-                {
-                    logger.Error(ex.ToString());
-                    Application.Restart();
-                }
-                finally
-                {
-                    if (xmlIn != null)
-                        xmlIn.Close();
-                }
-            }
-            else
+            try
             {
-                MessageBox.Show("Không tìm thấy file cấu hình hệ thống.", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                databaseUserName_Cam = DecryptSecret(s.VmsDatabase.UserNameEncrypted);
+                databasePassword_Cam = DecryptSecret(s.VmsDatabase.PasswordEncrypted);
             }
+            catch (Exception ex)
+            {
+                logger.Error("Không giải mã được tài khoản CSDL VMS trong " + connectionsFile + ": " + ex.Message);
+                return false;
+            }
+            databaseServerName_Cam = s.VmsDatabase.Server ?? "";
+            databaseName_Cam = s.VmsDatabase.Database ?? "";
+            return true;
+        }
+
+        /// <summary>Mục elasticsearch trong connections.json; chưa cấu hình hoặc lỗi thì null, error = lý do.</summary>
+        static ElasticsearchConnection LoadElasticsearchConnection(out string error)
+        {
+            AppConnections s = ReadConnections(out error);
+            if (error != null) return null;
+            if (s == null || s.Elasticsearch == null)
+            {
+                error = Lang.T("Chưa cấu hình Elasticsearch (mục elasticsearch trong ") + connectionsFile + Lang.T("; đặt bằng Tools\\DatTaiKhoanElastic.ps1).");
+                return null;
+            }
+            return s.Elasticsearch;
+        }
+
+        // giải mã tài khoản/mật khẩu CryptorEngine; rỗng thì rỗng
+        static string DecryptSecret(string encrypted)
+        {
+            return string.IsNullOrEmpty(encrypted) ? "" : CryptorEngine.Decrypt(encrypted, true);
         }
 
         public static bool CheckDatabaseConnection()

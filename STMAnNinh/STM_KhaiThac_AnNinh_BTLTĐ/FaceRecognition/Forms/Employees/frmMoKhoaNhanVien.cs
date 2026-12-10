@@ -26,6 +26,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Employees
         public frmMoKhoaNhanVien()
         {
             InitializeComponent();
+            Lang.Apply(this);
         }
 
         // form load

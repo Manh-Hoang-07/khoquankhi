@@ -136,7 +136,7 @@ namespace STM_AnNinh.Data.Repository
             new[] {"description", "Description"}
         };
 
-        // Bảng tbl_cameras / tbl_io_devices do migration tạo (Data\Migrations\V001__baseline.sql, V004, V005).
+        // Bảng tbl_cameras / tbl_io_devices do Database\V001__initial_schema.sql tạo.
 
         #region machine id (lưu cục bộ)
         private static string MachineFile(string configDir)

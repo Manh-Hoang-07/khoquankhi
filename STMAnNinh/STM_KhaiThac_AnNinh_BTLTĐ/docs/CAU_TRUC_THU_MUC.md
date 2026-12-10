@@ -121,9 +121,13 @@ Còn 7 file mở thẳng một cửa sổ nên cần `using` lên `Forms` (chủ
 Forms --> AppState.configs (Configuration: bộ đệm + nghiệp vụ) --> Data/Repository (SQL tham số hóa) --> Pg.Db --> PostgreSQL
                                    \--> Integration/Mqtt (cảnh báo thời gian thực)
                                    \--> Elasticsearch/NEST (biển số, đối chiếu khuôn mặt)
-                                   \--> CSDL ghi hình ViewPro/VMS (database_Cam.config): chỉ tra file video khi bấm "Xem video"
+                                   \--> CSDL ghi hình ViewPro/VMS (mục vmsDatabase trong connections.json): chỉ tra file video khi bấm "Xem video"
 ```
-- Cấu hình kết nối: `configFile\database_AnNinh.config` (tài khoản/mật khẩu mã hóa), ghi bằng `Configuration.SaveDatabaseConfigFile`.
+- File cấu hình trong `configFile` (JSON, lớp tương ứng ở `Models/Settings`):
+  - `connections.json`: mọi kết nối: `database` (PostgreSQL chính), `vmsDatabase` (ViewPro/VMS, có thể null), `elasticsearch`, `mainServerIp`, `faceServerIp`. Tài khoản/mật khẩu lưu mã hóa: CSDL ghi bằng form cấu hình PostgreSQL (`Configuration.SaveDatabaseConnection`), Elasticsearch ghi bằng `Tools\DatTaiKhoanElastic.ps1`.
+  - `appsettings.json`: thiết lập của máy (mức log, đếm ngược khởi động, thư mục ảnh, camera/IO, xóa dữ liệu, VLC, tài khoản VMS, ghi nhớ đăng nhập). Chưa có thì phần mềm tự tạo với giá trị mặc định.
+  - `features.json`: bật/tắt nhóm báo cáo; chưa có thì phần mềm tự tạo (bật hết).
+  - File cũ (`database_AnNinh.config`, `database_Cam.config`, `dbelasticsearch.json`, `setting_BaoCao.config`) được tự chuyển sang hai file trên ở lần chạy đầu (`Core/LegacyConfigMigration.cs`) rồi đổi đuôi thành `.bak`.
 - Quyền: theo vai trò (`tbl_roles` -> `tbl_role_permissions`), mã quyền dạng `employee.update`; module của app: `common`, `giamsat`.
   Mã quyền dùng trong code khai báo ở `Core/PermissionGuard.cs`: `Demand(code)` kiểm tra khi bấm nút, `ApplyTo(form)` ẩn nút xuất dữ liệu / xem video theo tên control.
   Ngoài quyền xem/sửa/xóa còn: `alert.view` (nhận cảnh báo trực tiếp: Báo cáo cập nhật, Trạng thái thiết bị), `report.export` (xuất Excel/PDF/in), `video.view` (xem video, camera).

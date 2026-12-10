@@ -57,7 +57,37 @@ namespace STM_AnNinh.Core.Reports
             if (IsLoopback(host)) host = (Configuration.IPMayChu ?? "").Trim();   // "IP máy chủ ảnh" trong Cấu hình cơ sở dữ liệu
             if (IsLoopback(host)) host = DatabaseHost();
             if (host == "") return path;
+            return WebUrl(rel, host);
+        }
+
+        static string WebUrl(string rel, string host)
+        {
             return "http://" + host + ":" + ImageWebPort + "/" + string.Join("/", rel.Split(new[] { '\\', '/' }, StringSplitOptions.RemoveEmptyEntries).Select(Uri.EscapeDataString));
+        }
+
+        /// <summary>Đường dẫn http://{host}:85/... của ảnh nằm trong thư mục ảnh; null nếu host trống/127.0.0.1 hoặc ảnh không nằm trong thư mục ảnh.</summary>
+        public static string ToWebUrl(string path, string host)
+        {
+            if (string.IsNullOrWhiteSpace(path) || IsLoopback(host)) return null;
+            string rel = RelativeToImageRoot(path);
+            return rel == null ? null : WebUrl(rel, host.Trim());
+        }
+
+        /// <summary>File trong thư mục ảnh của máy này ứng với đường dẫn http://...:85/... (khi chính máy này là máy xử lý); null nếu không có.</summary>
+        public static string LocalFileOfWebUrl(string url)
+        {
+            try
+            {
+                string root = Configuration.imageFolder;
+                if (string.IsNullOrEmpty(root)) return null;
+                string rel = Uri.UnescapeDataString(new Uri(url).AbsolutePath).TrimStart('/').Replace('/', '\\');
+                string file = Path.Combine(root, rel);
+                return File.Exists(file) ? file : null;
+            }
+            catch
+            {
+                return null;
+            }
         }
 
         static bool IsLoopback(string h)

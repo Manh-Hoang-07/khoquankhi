@@ -21,6 +21,7 @@ using Nest;
 using System.Runtime.Remoting.Lifetime;
 using STM_KhaiThac_AnNinh.Controls;
 using STM_KhaiThac_AnNinh.Core;
+using STM_KhaiThac_AnNinh.Core.Reports;
 using STM_KhaiThac_AnNinh.Data.Repository;
 using STM_KhaiThac_AnNinh.Forms.Main;
 using STM_KhaiThac_AnNinh.Forms.Employees;
@@ -49,8 +50,32 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports
         public frmBCKhuonMatDoiChieu()
         {
             InitializeComponent();
+            Lang.Apply(this);
+            ApplyLanguage();
+        }
 
+        // chữ tiếng Việt đặt trong Designer; bản tiếng Anh đặt ở đây
+        private void ApplyLanguage()
+        {
+            if (!ReportText.En) return;
+            Text = "Face comparison report";
+            lblTieuDe.Text = "Matching faces";
+            label2.Text = "Comparison list";
+            btnMoFile.Text = "Choose image...";
+            lblQueryLabel.Text = "Comparison image";
+            lblQueryTitle.Text = "Face to compare";
+            lblSourceImage.Text = "Source image (double-click)";
+            lblFaceImage.Text = "Face";
+            btnSapXepTheoDiemSo.Text = "Sort by score";
+            btnSapXepTheoThoiGian.Text = "Sort by time";
+            btnHienChonTracking.Text = "Select tracking";
+            label3.Text = "Faces compared:";
+            lblMatchCount.Text = "Matches: 0";
+        }
 
+        private void ShowMatchCount(int count)
+        {
+            lblMatchCount.Text = ReportText.T("Trùng khớp: ", "Matches: ") + count.ToString("n0");
         }
 
 
@@ -58,16 +83,11 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports
         double b = 0;
         private void frmBaoCaoKMDoiChieu_Load(object sender, EventArgs e)
         {
-            lblTieuDe.BackColor =
-            lblDieuKienTimKiem.BackColor =
-            btnMoFile.BackColor =
-            btnDSNhanVien.BackColor = StaticPool.SilverSeaColors.Color_PanelTop;
-
-            a = (double)(AppState.configs.nguongScoreCaoNhat * 100 - AppState.configs.nguongScoreThapNhat * 100) / (100 - 50);
+            a =(double)(AppState.configs.nguongScoreCaoNhat * 100 - AppState.configs.nguongScoreThapNhat * 100) / (100 - 50);
             b = (double)(AppState.configs.nguongScoreThapNhat * 100 -   a*50);
 
             pageRows = AppState.configs.soKhuonMatPhanTrang;
-
+            refreshPagination();
 
             AppState.configs.id_FaceInfo_DK_BaoCao = -1;
 
@@ -118,6 +138,16 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports
         {
             try
             {
+                if (!time.IsValid)
+                {
+                    MessageBox.Show(ReportText.T("Thời gian bắt đầu phải trước thời gian kết thúc.", "Start time must be before end time."), StaticPool.Information, MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    return;
+                }
+                dtpDateFrom.Value = time.From.Date;
+                dtpTimeFrom.Value = time.From;
+                dtpDateTo.Value = time.To.Date;
+                dtpTimeTo.Value = time.To;
+
                 picLoading.Visible = true;
                 progressBar.Visible = true;
                 dataGridView.Rows.Clear();
@@ -141,6 +171,9 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports
                     lblKhuonMatDaDoiChieu.Text = "0";
                     soKhuonMatDoiChieu = 0;
                     listKQSoSanhs.Clear();
+                    ShowMatchCount(0);
+                    currentPage = 1;
+                    refreshPagination();
 
                     dataGridView.Rows.Clear();
                     flpDoiChieu.Controls.ClearAndDispose();
@@ -334,6 +367,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports
 
             refreshPagination();
             rebindGridForPageChange();
+            ShowMatchCount(numRows);
 
             if (numRows > 0)
             {
@@ -1039,80 +1073,25 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports
 
         private void refreshPagination()
         {
-            ToolStripButton[] items = new ToolStripButton[] { toolStripButton1, toolStripButton2, toolStripButton3, toolStripButton4, toolStripButton5 };
-
-            //pageStartIndex contains the first button number of pagination.
-            int pageStartIndex = 1;
-
-            if (pagesCount > 5 && currentPage > 2)
-                pageStartIndex = currentPage - 2;
-
-            if (pagesCount > 5 && currentPage > pagesCount - 2)
-                pageStartIndex = pagesCount - 4;
-
-            for (int i = pageStartIndex; i < pageStartIndex + 5; i++)
-            {
-                if (i > pagesCount)
-                {
-                    items[i - pageStartIndex].Visible = false;
-                }
-                else
-                {
-                    items[i - pageStartIndex].Visible = true;
-
-                    //Changing the page numbers
-                    items[i - pageStartIndex].Text = i.ToString(CultureInfo.InvariantCulture);
-                    if (items[i - pageStartIndex].Text == currentPage.ToString())
-                    {
-                        items[i - pageStartIndex].BackColor = Color.Green;
-                    }
-                    else items[i - pageStartIndex].BackColor = Color.White;
-                }
-            }
-
-            //Enabling or Disalbing pagination first, last, previous , next buttons
-            if (currentPage == 1)
-                btnBackward.Enabled = btnFirst.Enabled = false;
-            else
-                btnBackward.Enabled = btnFirst.Enabled = true;
-
-            if (currentPage == pagesCount)
-                btnForward.Enabled = btnLast.Enabled = false;
-            else
-                btnForward.Enabled = btnLast.Enabled = true;
+            pager.PageSize = Math.Max(1, pageRows);
+            pager.Set(listKQSoSanhs.Count, currentPage);
+            pager.NavigationEnabled = listKQSoSanhs.Count > 0;
         }
 
-        private void toolStripButton_Click(object sender, EventArgs e)
+        private void pager_PageRequested(object sender, int page)
         {
             try
             {
-                ToolStripButton ToolStripButton = ((ToolStripButton)sender);
-
-                //Determining the current page
-                if (ToolStripButton == btnBackward)
-                    currentPage--;
-                else if (ToolStripButton == btnForward)
-                    currentPage++;
-                else if (ToolStripButton == btnLast)
-                    currentPage = pagesCount;
-                else if (ToolStripButton == btnFirst)
-                    currentPage = 1;
-                else
-                    currentPage = Convert.ToInt32(ToolStripButton.Text, CultureInfo.InvariantCulture);
-
-                if (currentPage < 1)
-                    currentPage = 1;
-                else if (currentPage > pagesCount)
-                    currentPage = pagesCount;
+                currentPage = Math.Max(1, Math.Min(page, Math.Max(1, pagesCount)));
 
                 //Rebind the Datagridview with the data.
                 rebindGridForPageChange();
-
-                //Change the pagiantions buttons according to page number
                 refreshPagination();
             }
-            catch (Exception)
-            { }
+            catch (Exception ex)
+            {
+                Configuration.logger.Error(ex.ToString());
+            }
         }
 
         #endregion

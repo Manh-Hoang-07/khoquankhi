@@ -31,7 +31,9 @@ using System.Security.Policy;
 using System.Diagnostics;
 using static System.Windows.Forms.VisualStyles.VisualStyleElement.TrackBar;
 using STM_KhaiThac_AnNinh.Data.Repository;
+using STM_KhaiThac_AnNinh.Models;
 using STM_KhaiThac_AnNinh.Models.AI;
+using STM_KhaiThac_AnNinh.Integration.Mqtt;
 using RestSharp;
 
 namespace STM_KhaiThac_AnNinh.Core
@@ -39,6 +41,42 @@ namespace STM_KhaiThac_AnNinh.Core
     /// <summary>Mã hóa khóa API/Elasticsearch, video View100, MQTT.</summary>
     public partial class Configuration
     {
+        #region kết nối Elasticsearch (biển số, đối chiếu khuôn mặt)
+        /// <summary>
+        /// Tạo clientES từ mục elasticsearch trong configFile\connections.json. Không ném lỗi: chưa cấu hình, file sai, thiếu địa chỉ
+        /// thì clientES = null, trả false và lý do trong error (đã ghi log). Tạo client không mở kết nối mạng nên không làm chậm khởi động.
+        /// </summary>
+        public bool ConnectElasticsearch(out string error)
+        {
+            clientES = null;
+            try
+            {
+                var es = LoadElasticsearchConnection(out error);
+                Uri uri;
+                if (es == null) { }
+                else if (string.IsNullOrWhiteSpace(es.Uri) || !Uri.TryCreate(es.Uri.Trim(), UriKind.Absolute, out uri))
+                    error = Lang.T("Địa chỉ Elasticsearch (elasticsearch.uri) trống hoặc không hợp lệ: '") + es.Uri + "'";
+                else
+                {
+                    string user = Decrypt(es.UserEncrypted ?? "");
+                    string pass = Decrypt(es.PasswordEncrypted ?? "");
+
+                    var settings = new ConnectionSettings(uri).BasicAuthentication(user, pass);
+                    if (uri.Scheme == Uri.UriSchemeHttps)
+                        settings = settings.CertificateFingerprint(Decrypt(es.CertificateFingerprintEncrypted ?? ""));
+                    clientES = new ElasticClient(settings);
+                }
+            }
+            catch (Exception ex)
+            {
+                error = Lang.T("Không tạo được kết nối Elasticsearch: ") + ex.Message;
+            }
+
+            if (error != null) logger.Error(error);
+            return clientES != null;
+        }
+        #endregion
+
         #region mã hóa khóa API / Elasticsearch (AES-CBC, cùng khóa với phía Node)
         public string Encrypt(string toEncrypt)
         {
@@ -151,7 +189,7 @@ namespace STM_KhaiThac_AnNinh.Core
                 if (dtr == null)
                 {
                     logger.Warning("[XemVideo] Không có file ghi hình cho điểm GS {Cam} ({Ten}) lúc {At}", maSoDiemGS, tenCamera, thoiDiemSuKien);
-                    MessageBox.Show("Không có file ghi hình của camera này tại thời điểm " + thoiDiemSuKien.ToString("dd/MM/yyyy HH:mm:ss") + ".", "Xem video", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                    MessageBox.Show(Lang.T("Không có file ghi hình của camera này tại thời điểm ") + thoiDiemSuKien.ToString("dd/MM/yyyy HH:mm:ss") + ".", "Xem video", MessageBoxButtons.OK, MessageBoxIcon.Information);
                     return;
                 }
                 DateTime batDauFile = Convert.ToDateTime(dtr["CreationTime"].ToString());
@@ -160,7 +198,7 @@ namespace STM_KhaiThac_AnNinh.Core
                 logger.Information("[XemVideo] file={File}, bắt đầu {C:HH:mm:ss}, ghi xong {L:HH:mm:ss}, sự kiện {E:HH:mm:ss} (giây {D:0})", dtr["Location"], batDauFile, ketThucFile, thoiDiemSuKien, delta);
                 if (thoiDiemSuKien > ketThucFile.AddSeconds(3))
                 {
-                    MessageBox.Show("Đoạn ghi hình chứa sự kiện lúc " + thoiDiemSuKien.ToString("HH:mm:ss") + " chưa được lưu (file gần nhất chỉ ghi tới " + ketThucFile.ToString("HH:mm:ss") + "). File ghi hình 15 phút một file, hãy thử lại sau khi file đó ghi xong.", "Xem video", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                    MessageBox.Show(Lang.T("Đoạn ghi hình chứa sự kiện lúc ") + thoiDiemSuKien.ToString("HH:mm:ss") + Lang.T(" chưa được lưu (file gần nhất chỉ ghi tới ") + ketThucFile.ToString("HH:mm:ss") + Lang.T("). File ghi hình 15 phút một file, hãy thử lại sau khi file đó ghi xong."), "Xem video", MessageBoxButtons.OK, MessageBoxIcon.Information);
                     return;
                 }
                 MoVideoTuView100(delta, dtr["Location"].ToString(), maSoDiemGS, tenCamera);
@@ -200,12 +238,12 @@ namespace STM_KhaiThac_AnNinh.Core
                     fileVideo += "?token=" + Uri.EscapeDataString(token);
                 else
                 {
-                    MessageBox.Show("Không lấy được token đăng nhập máy ghi hình " + ipView100 + " nên không phát được video (xem chi tiết trong thư mục logs).", "Xem video", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    MessageBox.Show(Lang.T("Không lấy được token đăng nhập máy ghi hình ") + ipView100 + Lang.T(" nên không phát được video (xem chi tiết trong thư mục logs)."), "Xem video", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                     return;
                 }
                 if (!File.Exists(vlcLink))
                 {
-                    MessageBox.Show("Không tìm thấy trình phát VLC tại: " + vlcLink, "Xem video", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    MessageBox.Show(Lang.T("Không tìm thấy trình phát VLC tại: ") + vlcLink, "Xem video", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                     return;
                 }
 
@@ -326,13 +364,18 @@ namespace STM_KhaiThac_AnNinh.Core
                 AppState.configs.mqtt_Subscriber.NewAIEvent += Mqtt_Subscriber_NewAIEvent;
                 AppState.configs.mqtt_Subscriber.Start();
 
-                AppState.configs.mqtt_Subscriber.Subscribe("STM_AnNinh/BienSo");
-                AppState.configs.mqtt_Subscriber.Subscribe("STM_AnNinh/AnNinh");
-                AppState.configs.mqtt_Subscriber.Subscribe("STM_AnNinh/KhuonMat");
-                AppState.configs.mqtt_Subscriber.Subscribe("STM_AnNinh/Cam");
+                AppState.configs.mqtt_Subscriber.Subscribe(LiveEventHub.TopicPlate);
+                AppState.configs.mqtt_Subscriber.Subscribe(LiveEventHub.TopicSecurity);
+                AppState.configs.mqtt_Subscriber.Subscribe(LiveEventHub.TopicFace);
+                AppState.configs.mqtt_Subscriber.Subscribe(LiveEventHub.TopicCamera);
 
-                AppState.configs.mqtt_Subscriber_Device.ServerIP = AppState.configs.thongTinMQTTServer.serverIP;
-                AppState.configs.mqtt_Subscriber_Device.serverPort = AppState.configs.thongTinMQTTServer.serverPort;//1883;
+                // kênh trạng thái thiết bị: màn Trạng thái thiết bị tự Start khi mở; đang chạy thì chạy lại theo máy chủ mới
+                MqttClient_Subscriber device = AppState.configs.mqtt_Subscriber_Device;
+                bool deviceDangChay = device.IsStarted;
+                if (deviceDangChay) device.Stop();
+                device.ServerIP = AppState.configs.thongTinMQTTServer.serverIP;
+                device.serverPort = AppState.configs.thongTinMQTTServer.serverPort;//1883;
+                if (deviceDangChay) device.Start();
             }
             catch (Exception ex)
             {
@@ -346,55 +389,14 @@ namespace STM_KhaiThac_AnNinh.Core
             AppState.configs.mqtt_Subscriber.Stop();
         }
 
-        // luồng MQTT ghi, luồng giao diện đọc → hàng đợi an toàn đa luồng, có giới hạn
-        public BoundedQueue listBienSosBCCapNhat = new BoundedQueue(500);
-        public BoundedQueue listKhuonMatsBCCapNhat = new BoundedQueue(500);
-        public BoundedQueue listAnNinhsBCCapNhat = new BoundedQueue(500);
-        public BoundedQueue listImage = new BoundedQueue(2);   // chỉ cần khung hình mới nhất
-
-        public bool isKhuonMatBCCapNhat = true;
-        public bool isBienSoBCCapNhat = true;
-        public bool isAnNinhBCCapNhat = true;
-        public BoundedQueue listBienSosBCCapNhatBanDoSo = new BoundedQueue(500);
-        public BoundedQueue listKhuonMatsBCCapNhatBanDoSo = new BoundedQueue(500);
-        public BoundedQueue listAnNinhsBCCapNhatBanDoSo = new BoundedQueue(500);
-        public bool isKhuonMatBCCapNhatBanDoSo = true;
-        public bool isBienSoBCCapNhatBanDoSo = true;
-        public bool isAnNinhBCCapNhatBanDoSo = true;
-
         public Int64 CountBienSoTucThoi = 0;
         public List<ObjectResponseLuuLuongSearch> listLuuLuongTucThois = new List<ObjectResponseLuuLuongSearch>();
         private void Mqtt_Subscriber_NewAIEvent(object sender, string topic, string data)
         {
             try
             {
-                if (isDangChayBaoCaoCapNhat)
-                {
-                    if (topic == "STM_AnNinh/KhuonMat")
-                    {
-                        if (isKhuonMatBCCapNhat)
-                            listKhuonMatsBCCapNhat.Enqueue(data);
-                    }
-                    else if (topic == "STM_AnNinh/BienSo")
-                    {
-                        if (isBienSoBCCapNhat)
-                        {
-                            listBienSosBCCapNhat.Enqueue(data);
-                        }
-                    }
-                    else if (topic == "STM_AnNinh/AnNinh")
-                    {
-                        if (isAnNinhBCCapNhat)
-                            listAnNinhsBCCapNhat.Enqueue(data);
-                    }
-
-                    else if (topic == "STM_AnNinh/Cam")
-                    {
-                        listImage.Enqueue(data);
-                    }
-                }
-
-
+                // mỗi màn cảnh báo trực tiếp có hàng đợi và bộ lọc riêng (LiveEventHub)
+                LiveEventHub.Publish(topic, data);
             }
             catch (Exception ex)
             {

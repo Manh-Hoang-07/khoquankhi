@@ -61,6 +61,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports
         public frmBCAnNinh()
         {
             InitializeComponent();
+            Lang.Apply(this);
             // thứ tự cột hiển thị
             { string[] thuTu = { "IDColumn", "DateColumn", "TimeColumn", "TenCameraColumn", "ConfidenceColumn", "BietDanhColumn", "VuViecColumn", "TenNhanVienColumn", "TrangThaiColumn", "GhiChuXuLyColumn", "NguoiXuLyColumn" }; for (int i = 0; i < thuTu.Length; i++) dataGridView.Columns[thuTu[i]].DisplayIndex = i; }
             Text = ReportText.T("Báo cáo sự kiện an ninh", "Security event report");
@@ -91,11 +92,11 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports
             bool btltd = StaticPool.oemInfo == "BTLTD";
             switch (loai)
             {
-                case LoaiCanhBaoAnNinh.DamDong: return "Cảnh báo đám đông";
-                case LoaiCanhBaoAnNinh.VungCam: return "Người xâm nhập vùng cấm";
-                case LoaiCanhBaoAnNinh.KhoiChay: return "Cảnh báo khói/cháy";
-                case LoaiCanhBaoAnNinh.VungCamKM: return btltd ? "Xâm nhập vùng cấm (Khuôn mặt)" : "Người nằm xuống";
-                case LoaiCanhBaoAnNinh.DanhNhau: return "Cảnh báo đánh nhau";
+                case LoaiCanhBaoAnNinh.DamDong: return Lang.T("Cảnh báo đám đông");
+                case LoaiCanhBaoAnNinh.VungCam: return Lang.T("Người xâm nhập vùng cấm");
+                case LoaiCanhBaoAnNinh.KhoiChay: return Lang.T("Cảnh báo khói/cháy");
+                case LoaiCanhBaoAnNinh.VungCamKM: return btltd ? Lang.T("Xâm nhập vùng cấm (Khuôn mặt)") : Lang.T("Người nằm xuống");
+                case LoaiCanhBaoAnNinh.DanhNhau: return Lang.T("Cảnh báo đánh nhau");
                 default: return loai.ToString();
             }
         }
@@ -654,7 +655,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports
                         {
                             Int64 idFaceEvent = Convert.ToInt64(row.Cells["IDEventColumn"].Value.ToString());
                             string bangEvent = row.Cells["BangEventColumn"].Value.ToString();
-                            if (frm.LyDo == "Bỏ qua")
+                            if (frm.LyDo == Lang.T("Bỏ qua"))
                             {
                                 var sets = new Dictionary<string, object> { { "TrangThaiKiemDuyet", 2 }, { "NguoiKiemDuyet", AppState.configs.currentUser.Name } };
                                 if (AppState.configs.Try(() => AppState.configs.Repo.Reports.UpdateEvent(bangEvent, idFaceEvent, sets)))
@@ -670,7 +671,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports
                                 if (AppState.configs.Try(() => AppState.configs.Repo.Reports.UpdateEvent(bangEvent, idFaceEvent, sets)))
                                 {
                                     row.Cells["NguoiXuLyColumn"].Value = AppState.configs.currentUser.Name;
-                                    row.Cells["TrangThaiColumn"].Value = "Đã xử lý";
+                                    row.Cells["TrangThaiColumn"].Value = Lang.T("Đã xử lý");
                                     row.Cells["GhiChuXuLyColumn"].Value = frm.LyDo;
                                 }
                             }

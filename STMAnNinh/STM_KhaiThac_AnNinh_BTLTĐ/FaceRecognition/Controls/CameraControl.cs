@@ -21,7 +21,8 @@ namespace STM_KhaiThac_AnNinh.Controls
         public ObjectCamera ob = new ObjectCamera();
         public CameraControl()
         {
-            InitializeComponent(); 
+            InitializeComponent();
+            Lang.Apply(this);
         }
         VXVideoPlayer vxVideoPayer1 = null;
 

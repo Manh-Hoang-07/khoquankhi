@@ -26,6 +26,8 @@ namespace STM_CanhBao.Forms.Reports
         // Configuration.logger
         //private static ILog Configuration.logger = LogManager.GetConfiguration.logger(System.Reflection.MethodBase.GetCurrentMethod().DeclaringType);
 
+        private bool updatingPager;   // đang gán số trang bằng code thì bỏ qua ValueChanged
+
         // Pagination variables for TuKyThuat
         private List<DataRow> allTuKyThuatData = new List<DataRow>();
         private int currentPageTuKyThuat = 1;
@@ -296,10 +298,6 @@ namespace STM_CanhBao.Forms.Reports
             // TuKyThuat pagination
             cbxPageSizeTuKyThuat.Items.AddRange(new object[] { "20", "50", "100", "200", "10000", "20000" });
             cbxPageSizeTuKyThuat.SelectedIndex = 1; // Default 50
-            btnPrevTuKyThuat.Text = "<";
-            btnNextTuKyThuat.Text = ">";
-            btnPrevTuKyThuat.Size = new Size(40, 25);
-            btnNextTuKyThuat.Size = new Size(40, 25);
             btnPrevTuKyThuat.Click += btnPrevTuKyThuat_Click;
             btnNextTuKyThuat.Click += btnNextTuKyThuat_Click;
             cbxPageSizeTuKyThuat.SelectedIndexChanged += cbxPageSizeTuKyThuat_SelectedIndexChanged;
@@ -308,10 +306,6 @@ namespace STM_CanhBao.Forms.Reports
             // MayTinh pagination
             cbxPageSizeMayTinh.Items.AddRange(new object[] { "20", "50", "100", "200", "10000", "20000" });
             cbxPageSizeMayTinh.SelectedIndex = 1; // Default 50
-            btnPrevMayTinh.Text = "<";
-            btnNextMayTinh.Text = ">";
-            btnPrevMayTinh.Size = new Size(40, 25);
-            btnNextMayTinh.Size = new Size(40, 25);
             btnPrevMayTinh.Click += btnPrevMayTinh_Click;
             btnNextMayTinh.Click += btnNextMayTinh_Click;
             cbxPageSizeMayTinh.SelectedIndexChanged += cbxPageSizeMayTinh_SelectedIndexChanged;
@@ -563,7 +557,7 @@ namespace STM_CanhBao.Forms.Reports
                     });
 
                     if ((i - startIndex) % 2 == 0)
-                        backColor = Color.Beige;
+                        backColor = Color.FromArgb(236, 242, 250);   // xanh nhạt, cùng màu dòng xen kẽ của các lưới khác
                     else
                         backColor = Color.White;
                     
@@ -590,10 +584,15 @@ namespace STM_CanhBao.Forms.Reports
 
         private void UpdatePaginationControlsTuKyThuat()
         {
-            lblPageInfoTuKyThuat.Text = string.Format("Trang {0}/{1} (Tổng: {2} bản ghi)", 
-                currentPageTuKyThuat, totalPagesTuKyThuat, allTuKyThuatData.Count);
-            btnPrevTuKyThuat.Enabled = currentPageTuKyThuat > 1;
-            btnNextTuKyThuat.Enabled = currentPageTuKyThuat < totalPagesTuKyThuat;
+            lblPageInfoTuKyThuat.Text = "Tổng số: " + allTuKyThuatData.Count.ToString("#,##0") + " bản ghi";
+
+            updatingPager = true;
+            numPageTuKyThuat.Maximum = Math.Max(1, totalPagesTuKyThuat);
+            numPageTuKyThuat.Value = Math.Max(1, Math.Min(currentPageTuKyThuat, totalPagesTuKyThuat));
+            updatingPager = false;
+            lblPagesTuKyThuat.Text = "/ " + totalPagesTuKyThuat.ToString("#,##0");
+            btnFirstTuKyThuat.Enabled = btnPrevTuKyThuat.Enabled = currentPageTuKyThuat > 1;
+            btnNextTuKyThuat.Enabled = btnLastTuKyThuat.Enabled = currentPageTuKyThuat < totalPagesTuKyThuat;
             
             // Show/hide pagination panel based on data
             panelPaginationTuKyThuat.Visible = chkBaoCaoTuKyThuat.Checked;
@@ -732,7 +731,7 @@ namespace STM_CanhBao.Forms.Reports
                     });
 
                     if ((i - startIndex) % 2 == 0)
-                        backColor = Color.Beige;
+                        backColor = Color.FromArgb(236, 242, 250);   // xanh nhạt, cùng màu dòng xen kẽ của các lưới khác
                     else
                         backColor = Color.White;
                     
@@ -759,10 +758,15 @@ namespace STM_CanhBao.Forms.Reports
 
         private void UpdatePaginationControlsMayTinh()
         {
-            lblPageInfoMayTinh.Text = string.Format("Trang {0}/{1} (Tổng: {2} bản ghi)", 
-                currentPageMayTinh, totalPagesMayTinh, allMayTinhData.Count);
-            btnPrevMayTinh.Enabled = currentPageMayTinh > 1;
-            btnNextMayTinh.Enabled = currentPageMayTinh < totalPagesMayTinh;
+            lblPageInfoMayTinh.Text = "Tổng số: " + allMayTinhData.Count.ToString("#,##0") + " bản ghi";
+
+            updatingPager = true;
+            numPageMayTinh.Maximum = Math.Max(1, totalPagesMayTinh);
+            numPageMayTinh.Value = Math.Max(1, Math.Min(currentPageMayTinh, totalPagesMayTinh));
+            updatingPager = false;
+            lblPagesMayTinh.Text = "/ " + totalPagesMayTinh.ToString("#,##0");
+            btnFirstMayTinh.Enabled = btnPrevMayTinh.Enabled = currentPageMayTinh > 1;
+            btnNextMayTinh.Enabled = btnLastMayTinh.Enabled = currentPageMayTinh < totalPagesMayTinh;
             
             // Show/hide pagination panel based on data
             panelPaginationMayTinh.Visible = chkBaoCaoMayTinhGiamSat.Checked;
@@ -819,6 +823,22 @@ namespace STM_CanhBao.Forms.Reports
             //this.Close();
         }
 
+        // Nút chọn nhanh thời gian (giống báo cáo Avigilon): chuyển về báo cáo theo ngày và đặt khoảng từ - đến
+        private void btnQuick_Click(object sender, EventArgs e)
+        {
+            DateTime today = DateTime.Today;
+            DateTime from = today, to = today;
+            switch (Convert.ToString(((Button)sender).Tag))
+            {
+                case "yesterday": from = to = today.AddDays(-1); break;
+                case "last7": from = today.AddDays(-6); break;
+                case "month": from = new DateTime(today.Year, today.Month, 1); break;
+            }
+            if (cbxReportType.SelectedIndex != 0) cbxReportType.SelectedIndex = 0;
+            dtpDateFrom.Value = from;
+            dtpDateTo.Value = to;
+        }
+
         private void cbxDisplay_SelectedIndexChanged(object sender, EventArgs e)
         {
 
@@ -839,8 +859,21 @@ namespace STM_CanhBao.Forms.Reports
 
         }
 
+        // Chỉ hiện bảng của báo cáo được tích; bỏ tích thì ẩn cả khối, bảng còn lại chiếm hết chỗ
+        private void UpdateReportPanels()
+        {
+            bool showCabinet = chkBaoCaoTuKyThuat.Checked;
+            bool showMachine = chkBaoCaoMayTinhGiamSat.Checked;
+            splitContainer1.Visible = showCabinet || showMachine;
+            if (!splitContainer1.Visible) return;
+            splitContainer1.Panel1Collapsed = !showCabinet;
+            splitContainer1.Panel2Collapsed = !showMachine;
+            if (showCabinet && showMachine) AdjustLayoutForSplitScreen();
+        }
+
         private void chkBaoCaoTuKyThuat_CheckedChanged(object sender, EventArgs e)
         {
+            UpdateReportPanels();
             dataGridViewTuKyThuat.Enabled = chkBaoCaoTuKyThuat.Checked;
             panelPaginationTuKyThuat.Visible = chkBaoCaoTuKyThuat.Checked;
             if (!chkBaoCaoTuKyThuat.Checked)
@@ -855,6 +888,7 @@ namespace STM_CanhBao.Forms.Reports
 
         private void chkBaoCaoMayTinhGiamSat_CheckedChanged(object sender, EventArgs e)
         {
+            UpdateReportPanels();
             dataGridViewMayTinh.Enabled = chkBaoCaoMayTinhGiamSat.Checked;
             panelPaginationMayTinh.Visible = chkBaoCaoMayTinhGiamSat.Checked;
             if (!chkBaoCaoMayTinhGiamSat.Checked)
@@ -868,6 +902,18 @@ namespace STM_CanhBao.Forms.Reports
         }
 
         // Pagination event handlers for TuKyThuat
+        private void GoToPageTuKyThuat(int page)
+        {
+            page = Math.Max(1, Math.Min(page, totalPagesTuKyThuat));
+            if (page == currentPageTuKyThuat) return;
+            currentPageTuKyThuat = page;
+            ApplyPaginationTuKyThuat();
+        }
+
+        private void btnFirstTuKyThuat_Click(object sender, EventArgs e) { GoToPageTuKyThuat(1); }
+        private void btnLastTuKyThuat_Click(object sender, EventArgs e) { GoToPageTuKyThuat(totalPagesTuKyThuat); }
+        private void numPageTuKyThuat_ValueChanged(object sender, EventArgs e) { if (!updatingPager) GoToPageTuKyThuat((int)numPageTuKyThuat.Value); }
+
         private void btnPrevTuKyThuat_Click(object sender, EventArgs e)
         {
             if (currentPageTuKyThuat > 1)
@@ -899,6 +945,18 @@ namespace STM_CanhBao.Forms.Reports
         }
 
         // Pagination event handlers for MayTinh
+        private void GoToPageMayTinh(int page)
+        {
+            page = Math.Max(1, Math.Min(page, totalPagesMayTinh));
+            if (page == currentPageMayTinh) return;
+            currentPageMayTinh = page;
+            ApplyPaginationMayTinh();
+        }
+
+        private void btnFirstMayTinh_Click(object sender, EventArgs e) { GoToPageMayTinh(1); }
+        private void btnLastMayTinh_Click(object sender, EventArgs e) { GoToPageMayTinh(totalPagesMayTinh); }
+        private void numPageMayTinh_ValueChanged(object sender, EventArgs e) { if (!updatingPager) GoToPageMayTinh((int)numPageMayTinh.Value); }
+
         private void btnPrevMayTinh_Click(object sender, EventArgs e)
         {
             if (currentPageMayTinh > 1)

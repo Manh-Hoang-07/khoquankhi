@@ -1390,8 +1390,8 @@ namespace STM_Monitor.Forms.Main
                     {
                         int cpuUsage = (int)(Math.Ceiling(cpuCounter.NextValue() + 0.5));
                         int ramUsage = (int)(Math.Ceiling(ramCounter.NextValue() + 0.5));
-                        AppState.configs.SetControlPropertyValue(lblCPU, "Text", "CPU " + cpuUsage + "%");
-                        AppState.configs.SetControlPropertyValue(lblRam, "Text", "RAM " + ramUsage + "%");
+                        AppState.configs.SetControlPropertyValue(lblCPU, "Text", cpuUsage + "%");
+                        AppState.configs.SetControlPropertyValue(lblRam, "Text", ramUsage + "%");
                         cpu_sql = cpuUsage + "%";
                         ram_sql = ramUsage + "%";
                         if (cpuUsage > 90)
@@ -1421,24 +1421,24 @@ namespace STM_Monitor.Forms.Main
                     float bytesSent_Mbps = (bytesSent / 1024 / 1024) * 8;
                     if (bytesReceived_Mbps >= 0.1)
                     {
-                        AppState.configs.SetControlPropertyValue(lblNetworkDownload, "Text", "Download Speed: " + bytesReceived_Mbps.ToString("N1") + " Mbps");
+                        AppState.configs.SetControlPropertyValue(lblNetworkDownload, "Text", bytesReceived_Mbps.ToString("N1") + " Mbps");
                         download_sql = bytesReceived_Mbps.ToString("N1") + " Mbps";
                         
                     }
                     else
                     {
-                        AppState.configs.SetControlPropertyValue(lblNetworkDownload, "Text", "Download Speed: " + bytesReceived_Kbps.ToString("N1") + " Kbps");
+                        AppState.configs.SetControlPropertyValue(lblNetworkDownload, "Text", bytesReceived_Kbps.ToString("N1") + " Kbps");
                         download_sql = bytesReceived_Kbps.ToString("N1") + " Kbps";
                     }
 
                     if (bytesSent_Mbps >= 0.1)
                     {
-                        AppState.configs.SetControlPropertyValue(lblNetworkUpload, "Text", "Upload Speed: " + bytesSent_Mbps.ToString("N1") + " Mbps");
+                        AppState.configs.SetControlPropertyValue(lblNetworkUpload, "Text", bytesSent_Mbps.ToString("N1") + " Mbps");
                         upload_sql = bytesSent_Mbps.ToString("N1") + " Mbps";
                     }
                     else
                     {
-                        AppState.configs.SetControlPropertyValue(lblNetworkUpload, "Text", "Upload Speed: " + bytesSent_Kbps.ToString("N1") + " Kbps");
+                        AppState.configs.SetControlPropertyValue(lblNetworkUpload, "Text", bytesSent_Kbps.ToString("N1") + " Kbps");
                         upload_sql = bytesSent_Kbps.ToString("N1") + " Kbps";
                     }
 
@@ -1451,7 +1451,7 @@ namespace STM_Monitor.Forms.Main
                         {
                             double freespace = di.TotalFreeSpace / 1024.00 / 1024.00 / 1024.00; //don vi Gb
                             double totalSize = di.TotalSize / 1024.00 / 1024.00 / 1024.00; //don vi Gb
-                            AppState.configs.SetControlPropertyValue(lblDiskSSD, "Text", "Ổ CỨNG SSD (C) " + (totalSize - freespace).ToString("N2") + "/" + totalSize.ToString("N2") + "(GB)");
+                            AppState.configs.SetControlPropertyValue(lblDiskSSD, "Text", (totalSize - freespace).ToString("N2") + "/" + totalSize.ToString("N2") + " GB");
                             ssd_sql = (totalSize - freespace).ToString("N2") + "/" + totalSize.ToString("N2") + "(GB)";
                             if (freespace < 0.099 * totalSize)
                             {
@@ -1481,7 +1481,7 @@ namespace STM_Monitor.Forms.Main
                             double freespace = di.TotalFreeSpace / 1024.00 / 1024.00 / 1024.00 / 1024.00; //don vi Tb
                             double totalSize = di.TotalSize / 1024.00 / 1024.00 / 1024.00 / 1024.00; //don vi Tb
                                                                                                      //lblDiskData.Text = "D " + (totalSize - freespace) + "/" + totalSize.ToString() + "(Tb)";
-                            AppState.configs.SetControlPropertyValue(lblDiskData, "Text", "Ổ CỨNG DATA (D) " + (totalSize - freespace).ToString("N2") + "/" + totalSize.ToString("N2") + "(TB)");
+                            AppState.configs.SetControlPropertyValue(lblDiskData, "Text", (totalSize - freespace).ToString("N2") + "/" + totalSize.ToString("N2") + " TB");
                             data_sql = (totalSize - freespace).ToString("N2") + "/" + totalSize.ToString("N2") + "(TB)";
                             if (freespace < 0.099 * totalSize)
                             {
@@ -1891,8 +1891,8 @@ namespace STM_Monitor.Forms.Main
                 {
                     float bytesSent = bytesSentCounter.NextValue();
                     float bytesReceived = bytesReceivedCounter.NextValue();
-                    AppState.configs.SetControlPropertyValue(lblNetworkDownload, "Text", "Download Speed: " + bytesReceived / 1024 + " KM/s");
-                    AppState.configs.SetControlPropertyValue(lblNetworkUpload, "Text", "Upload Speed: " + bytesSent / 1024 + " KM/s");
+                    AppState.configs.SetControlPropertyValue(lblNetworkDownload, "Text", bytesReceived / 1024 + " KM/s");
+                    AppState.configs.SetControlPropertyValue(lblNetworkUpload, "Text", bytesSent / 1024 + " KM/s");
 
                     Thread.Sleep(1000); // Chờ 1 giây trước khi lấy dữ liệu tiếp theo
                 }

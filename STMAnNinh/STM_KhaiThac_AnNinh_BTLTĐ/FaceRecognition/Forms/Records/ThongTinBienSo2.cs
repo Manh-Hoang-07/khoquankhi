@@ -24,6 +24,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Records
         public ThongTinBienSo2()
         {
             InitializeComponent();
+            Lang.Apply(this);
       
         }
 
@@ -116,78 +117,78 @@ namespace STM_KhaiThac_AnNinh.Forms.Records
                         AppState.configs.LoadAnh(pathImageToanCanhVeHinh, picAnhDoiTuong);
 
                         //0-biển trắng 1-biển xanh 2-biển đỏ 3-biển vàng
-                        string maubien = "Biển trắng";
+                        string maubien = Lang.T("Biển trắng");
                         if (item.Source.MauBien == 0)
                         {
-                            maubien = "Biển trắng";
+                            maubien = Lang.T("Biển trắng");
                             lblMauBien.BackColor = Color.White;
                         }
                         else if (item.Source.MauBien == 1)
                         {
-                            maubien = "Biển xanh";
+                            maubien = Lang.T("Biển xanh");
                             lblMauBien.BackColor = Color.Blue;
                         }
                         else if (item.Source.MauBien == 2)
                         {
-                            maubien = "Biển đỏ";
+                            maubien = Lang.T("Biển đỏ");
                             lblMauBien.BackColor = Color.Red;
                         }
                         else if (item.Source.MauBien == 3)
                         {
-                            maubien = "Biển vàng";
+                            maubien = Lang.T("Biển vàng");
                             lblMauBien.BackColor = Color.Yellow;
                         }
-                        lblMauBien.Text = "Màu biển: " + maubien;
+                        lblMauBien.Text = Lang.T("Màu biển: ") + maubien;
 
-                        string loaixe = "Xe mô tô";
+                        string loaixe = Lang.T("Xe mô tô");
                         //-1 xe may dien, 0-xe gan may, 1-xe moto, 2-xe oto con, 3-oto tai, 4-bus
                         if (item.Source.VehicleType == -1)
-                            loaixe = "Xe máy điện";
+                            loaixe = Lang.T("Xe máy điện");
                         else if (item.Source.VehicleType == 0)
-                            loaixe = "Xe gắn máy";
+                            loaixe = Lang.T("Xe gắn máy");
                         else if (item.Source.VehicleType == 1)
-                            loaixe = "Xe mô tô";
+                            loaixe = Lang.T("Xe mô tô");
                         else if (item.Source.VehicleType == 2)
-                            loaixe = "Ôtô con";
+                            loaixe = Lang.T("Ôtô con");
                         else if (item.Source.VehicleType == 3)
-                            loaixe = "Ôtô tải";
+                            loaixe = Lang.T("Ôtô tải");
                         else if (item.Source.VehicleType == 4)
-                            loaixe = "Ôtô khách";
-                        lblLoaiXe.Text = "Loại xe: " + loaixe;
+                            loaixe = Lang.T("Ôtô khách");
+                        lblLoaiXe.Text = Lang.T("Loại xe: ") + loaixe;
 
-                        if (loaixe.Contains("Ôtô"))
+                        if (loaixe.Contains(Lang.T("Ôtô")))
                         {
                             lblMauXe.ForeColor = Color.Black;
                             string mauxe = "";
                             if (item.Source.MauXe == "black")//Đen
                             {
-                                mauxe = "Đen";
+                                mauxe = Lang.T("Đen");
                                 lblMauXe.BackColor = Color.Black;
                                 lblMauXe.ForeColor = Color.White;
                             }
                             else if (item.Source.MauXe == "white")//trang
                             {
-                                mauxe = "trắng";
+                                mauxe = Lang.T("trắng");
                                 lblMauXe.BackColor = Color.White;
                             }
                             else if (item.Source.MauXe == "gray")//xam
                             {
-                                mauxe = "xám";
+                                mauxe = Lang.T("xám");
                                 lblMauXe.BackColor = Color.Gray;
                             }
                             else if (item.Source.MauXe.Contains("blue"))//Xanh nước biển
                             {
-                                mauxe = "xanh nước biển";
+                                mauxe = Lang.T("xanh nước biển");
                                 lblMauXe.BackColor = Color.Blue;
                             }
                             else if (item.Source.MauXe.Contains("red"))//do
                             {
-                                mauxe = "đỏ";
+                                mauxe = Lang.T("đỏ");
                                 lblMauXe.BackColor = Color.Red;
                             }
                             else if (item.Source.MauXe.Contains("green"))//Xanh lá cây
                             {
-                                mauxe = "xanh lá cây";
+                                mauxe = Lang.T("xanh lá cây");
                                 lblMauXe.BackColor = Color.Green;
                             }
                             else if (item.Source.MauXe.Contains("cyan"))//Xanh lam
@@ -197,7 +198,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Records
                             }
                             else if (item.Source.MauXe.Contains("brown"))//Nau
                             {
-                                mauxe = "nâu";
+                                mauxe = Lang.T("nâu");
                                 lblMauXe.BackColor = Color.Brown;
                             }
                             else if (item.Source.MauXe.Contains("beige"))//Be
@@ -207,12 +208,12 @@ namespace STM_KhaiThac_AnNinh.Forms.Records
                             }
                             else if (item.Source.MauXe.Contains("bordeaux"))//Đỏ booc-đô
                             {
-                                mauxe = "đỏ bordeaux";
+                                mauxe = Lang.T("đỏ bordeaux");
                                 lblMauXe.BackColor = Color.Maroon;
                             }
                             else if (item.Source.MauXe.Contains("yellow"))//vang
                             {
-                                mauxe = "vàng";
+                                mauxe = Lang.T("vàng");
                                 lblMauXe.BackColor = Color.Yellow;
 
                             }
@@ -224,18 +225,18 @@ namespace STM_KhaiThac_AnNinh.Forms.Records
                             }
                             else if (item.Source.MauXe.Contains("purple") || item.Source.MauXe.Contains("violet"))//tim
                             {
-                                mauxe = "tím";
+                                mauxe = Lang.T("tím");
                                 lblMauXe.BackColor = Color.Purple;
 
                             }
                             else if (item.Source.MauXe.Contains("pink"))//hong
                             {
-                                mauxe = "hồng";
+                                mauxe = Lang.T("hồng");
                                 lblMauXe.BackColor = Color.Pink;
                             }
 
                             lblMauXe.Visible = true;
-                            lblMauXe.Text = "Màu xe: " + mauxe;
+                            lblMauXe.Text = Lang.T("Màu xe: ") + mauxe;
                         }
                         else
                             lblMauXe.Visible = false;
@@ -383,7 +384,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Records
 
                         string idEvent = idElasticBienSo;
                         string bangEvent = tenBang;
-                        if (frm.LyDo == "Bỏ qua")
+                        if (frm.LyDo == Lang.T("Bỏ qua"))
                         {
                             var response = AppState.configs.clientES.Update<BienSoLuuES, BienSoLuuES_KiemDuyet>(idEvent, d => d
                             .Index(bangEvent)

@@ -58,6 +58,7 @@ namespace STM_KhaiThac_AnNinh.Controls
         public panelBienSo()
         {
             InitializeComponent();
+            Lang.Apply(this);
         }
         private void panelBienSo_Load(object sender, EventArgs e)
         {

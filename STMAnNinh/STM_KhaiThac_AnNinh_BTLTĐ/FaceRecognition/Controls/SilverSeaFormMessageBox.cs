@@ -33,6 +33,7 @@ namespace STM_KhaiThac_AnNinh.Controls
         public SilverSeaFormMessageBox(string text)
         {
             InitializeComponent();
+            Lang.Apply(this);
             InitializeItems();
             this.PrimaryColor = primaryColor;
             this.labelMessage.Text = text;
@@ -43,6 +44,7 @@ namespace STM_KhaiThac_AnNinh.Controls
         public SilverSeaFormMessageBox(string text, string caption)
         {
             InitializeComponent();
+            Lang.Apply(this);
             InitializeItems();
             this.PrimaryColor = primaryColor;
             this.labelMessage.Text = text;
@@ -53,6 +55,7 @@ namespace STM_KhaiThac_AnNinh.Controls
         public SilverSeaFormMessageBox(string text, string caption, MessageBoxButtons buttons)
         {
             InitializeComponent();
+            Lang.Apply(this);
             InitializeItems();
             this.PrimaryColor = primaryColor;
             this.labelMessage.Text = text;
@@ -63,6 +66,7 @@ namespace STM_KhaiThac_AnNinh.Controls
         public SilverSeaFormMessageBox(string text, string caption, MessageBoxButtons buttons, MessageBoxIcon icon)
         {
             InitializeComponent();
+            Lang.Apply(this);
             InitializeItems();
             this.PrimaryColor = primaryColor;
             this.labelMessage.Text = text;
@@ -74,6 +78,7 @@ namespace STM_KhaiThac_AnNinh.Controls
         public SilverSeaFormMessageBox(string text, string caption, MessageBoxButtons buttons, MessageBoxIcon icon, MessageBoxDefaultButton defaultButton)
         {
             InitializeComponent();
+            Lang.Apply(this);
             InitializeItems();
             this.PrimaryColor = primaryColor;
             this.labelMessage.Text = text;

@@ -116,6 +116,15 @@
             this.numSoNgayXoaDuLieuTuDong = new System.Windows.Forms.NumericUpDown();
             this.label11 = new System.Windows.Forms.Label();
             this.groupBox2 = new System.Windows.Forms.GroupBox();
+            this.grpNotify = new System.Windows.Forms.GroupBox();
+            this.chkSMS = new System.Windows.Forms.CheckBox();
+            this.chkEmail = new System.Windows.Forms.CheckBox();
+            this.chkZalo = new System.Windows.Forms.CheckBox();
+            this.chkSpeaker = new System.Windows.Forms.CheckBox();
+            this.btnSpeaker = new System.Windows.Forms.Button();
+            this.btnSMS = new System.Windows.Forms.Button();
+            this.btnEmail = new System.Windows.Forms.Button();
+            this.btnZalo = new System.Windows.Forms.Button();
             this.chkKhoiDongLaiPMLuc0Gio = new System.Windows.Forms.CheckBox();
             this.chkPermitMaxMinProgram = new System.Windows.Forms.CheckBox();
             this.chkAutoStartWithWindows = new System.Windows.Forms.CheckBox();
@@ -544,6 +553,7 @@
             this.tabPageSetting1.Controls.Add(this.groupBox13);
             this.tabPageSetting1.Controls.Add(this.groupBox6);
             this.tabPageSetting1.Controls.Add(this.groupBox2);
+            this.tabPageSetting1.Controls.Add(this.grpNotify);
             resources.ApplyResources(this.tabPageSetting1, "tabPageSetting1");
             this.tabPageSetting1.Name = "tabPageSetting1";
             //
@@ -1260,6 +1270,116 @@
             this.groupBox2.ForeColor = System.Drawing.Color.Green;
             this.groupBox2.Name = "groupBox2";
             this.groupBox2.TabStop = false;
+            // 
+            // grpNotify: bật/tắt và thiết lập gửi cảnh báo (đặt vào chỗ nhóm "Tùy chọn hệ thống" đang ẩn)
+            // 
+            this.grpNotify.Controls.Add(this.btnZalo);
+            this.grpNotify.Controls.Add(this.btnEmail);
+            this.grpNotify.Controls.Add(this.btnSMS);
+            this.grpNotify.Controls.Add(this.btnSpeaker);
+            this.grpNotify.Controls.Add(this.chkSpeaker);
+            this.grpNotify.Controls.Add(this.chkZalo);
+            this.grpNotify.Controls.Add(this.chkEmail);
+            this.grpNotify.Controls.Add(this.chkSMS);
+            this.grpNotify.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Bold);
+            this.grpNotify.Location = new System.Drawing.Point(451, 403);
+            this.grpNotify.Name = "grpNotify";
+            this.grpNotify.Size = new System.Drawing.Size(531, 179);
+            this.grpNotify.TabStop = false;
+            this.grpNotify.Text = "Gửi cảnh báo";
+            // 
+            // chkSMS: bật/tắt gửi cảnh báo qua kênh SMS (lưu trong CSDL)
+            // 
+            this.chkSMS.AutoSize = true;
+            this.chkSMS.Font = new System.Drawing.Font("Segoe UI", 9.75F);
+            this.chkSMS.ForeColor = System.Drawing.Color.Black;
+            this.chkSMS.Location = new System.Drawing.Point(14, 33);
+            this.chkSMS.Name = "chkSMS";
+            this.chkSMS.Text = "Gửi cảnh báo qua SMS";
+            this.chkSMS.Visible = false;
+            this.chkSMS.UseVisualStyleBackColor = true;
+            this.chkSMS.CheckedChanged += new System.EventHandler(this.chkSMS_CheckedChanged);
+            // 
+            // btnSMS: mở form cấu hình kênh SMS
+            // 
+            this.btnSMS.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.btnSMS.ForeColor = System.Drawing.SystemColors.ControlText;
+            this.btnSMS.Location = new System.Drawing.Point(240, 30);
+            this.btnSMS.Name = "btnSMS";
+            this.btnSMS.Size = new System.Drawing.Size(80, 25);
+            this.btnSMS.Text = "Thiết lập";
+            this.btnSMS.UseVisualStyleBackColor = true;
+            this.btnSMS.Visible = false;
+            this.btnSMS.Click += new System.EventHandler(this.btnSMS_Click);
+            // 
+            // chkEmail: bật/tắt gửi cảnh báo qua kênh Email (lưu trong CSDL)
+            // 
+            this.chkEmail.AutoSize = true;
+            this.chkEmail.Font = new System.Drawing.Font("Segoe UI", 9.75F);
+            this.chkEmail.ForeColor = System.Drawing.Color.Black;
+            this.chkEmail.Location = new System.Drawing.Point(20, 38);
+            this.chkEmail.Name = "chkEmail";
+            this.chkEmail.Text = "Gửi cảnh báo qua Email";
+            this.chkEmail.UseVisualStyleBackColor = true;
+            this.chkEmail.CheckedChanged += new System.EventHandler(this.chkEmail_CheckedChanged);
+            // 
+            // btnEmail: mở form cấu hình kênh Email
+            // 
+            this.btnEmail.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.btnEmail.ForeColor = System.Drawing.SystemColors.ControlText;
+            this.btnEmail.Location = new System.Drawing.Point(250, 35);
+            this.btnEmail.Name = "btnEmail";
+            this.btnEmail.Size = new System.Drawing.Size(80, 25);
+            this.btnEmail.Text = "Thiết lập";
+            this.btnEmail.UseVisualStyleBackColor = true;
+            this.btnEmail.Visible = false;
+            this.btnEmail.Click += new System.EventHandler(this.btnEmail_Click);
+            // 
+            // chkZalo: bật/tắt gửi cảnh báo qua kênh Zalo (lưu trong CSDL)
+            // 
+            this.chkZalo.AutoSize = true;
+            this.chkZalo.Font = new System.Drawing.Font("Segoe UI", 9.75F);
+            this.chkZalo.ForeColor = System.Drawing.Color.Black;
+            this.chkZalo.Location = new System.Drawing.Point(20, 78);
+            this.chkZalo.Name = "chkZalo";
+            this.chkZalo.Text = "Gửi cảnh báo qua Zalo";
+            this.chkZalo.UseVisualStyleBackColor = true;
+            this.chkZalo.CheckedChanged += new System.EventHandler(this.chkZalo_CheckedChanged);
+            //
+            // chkSpeaker: bật/tắt cảnh báo qua loa (relay bộ IO; loa của từng loại cảnh báo gán ở nút Thiết lập bên cạnh, bảng tbl_speaker_relays)
+            //
+            this.chkSpeaker.AutoSize = true;
+            this.chkSpeaker.Font = new System.Drawing.Font("Segoe UI", 9.75F);
+            this.chkSpeaker.ForeColor = System.Drawing.Color.Black;
+            this.chkSpeaker.Location = new System.Drawing.Point(20, 118);
+            this.chkSpeaker.Name = "chkSpeaker";
+            this.chkSpeaker.Text = "Gửi cảnh báo qua loa";
+            this.chkSpeaker.UseVisualStyleBackColor = true;
+            this.chkSpeaker.CheckedChanged += new System.EventHandler(this.chkSpeaker_CheckedChanged);
+            //
+            // btnSpeaker: mở form Loa cảnh báo (gán relay bộ IO cho từng loại cảnh báo của máy này)
+            //
+            this.btnSpeaker.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.btnSpeaker.ForeColor = System.Drawing.SystemColors.ControlText;
+            this.btnSpeaker.Location = new System.Drawing.Point(250, 115);
+            this.btnSpeaker.Name = "btnSpeaker";
+            this.btnSpeaker.Size = new System.Drawing.Size(80, 25);
+            this.btnSpeaker.Text = "Thiết lập";
+            this.btnSpeaker.UseVisualStyleBackColor = true;
+            this.btnSpeaker.Visible = false;
+            this.btnSpeaker.Click += new System.EventHandler(this.btnSpeaker_Click);
+            // 
+            // btnZalo: mở form cấu hình kênh Zalo
+            // 
+            this.btnZalo.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.btnZalo.ForeColor = System.Drawing.SystemColors.ControlText;
+            this.btnZalo.Location = new System.Drawing.Point(250, 75);
+            this.btnZalo.Name = "btnZalo";
+            this.btnZalo.Size = new System.Drawing.Size(80, 25);
+            this.btnZalo.Text = "Thiết lập";
+            this.btnZalo.UseVisualStyleBackColor = true;
+            this.btnZalo.Visible = false;
+            this.btnZalo.Click += new System.EventHandler(this.btnZalo_Click);
             // 
             // chkKhoiDongLaiPMLuc0Gio
             // 
@@ -2999,6 +3119,15 @@
         private System.Windows.Forms.NumericUpDown numSoBanGhiPhanTrang;
         private System.Windows.Forms.Label label52;
         private System.Windows.Forms.GroupBox groupBox2;
+        private System.Windows.Forms.GroupBox grpNotify;
+        private System.Windows.Forms.CheckBox chkSMS;
+        private System.Windows.Forms.CheckBox chkEmail;
+        private System.Windows.Forms.CheckBox chkZalo;
+        private System.Windows.Forms.CheckBox chkSpeaker;
+        private System.Windows.Forms.Button btnSpeaker;
+        private System.Windows.Forms.Button btnSMS;
+        private System.Windows.Forms.Button btnEmail;
+        private System.Windows.Forms.Button btnZalo;
         private System.Windows.Forms.CheckBox chkKhoiDongLaiPMLuc0Gio;
         private System.Windows.Forms.CheckBox chkPermitMaxMinProgram;
         private System.Windows.Forms.CheckBox chkAutoStartWithWindows;

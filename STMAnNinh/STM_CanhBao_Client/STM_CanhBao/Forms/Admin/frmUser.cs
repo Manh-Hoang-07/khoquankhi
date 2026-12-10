@@ -73,7 +73,8 @@ namespace STM_CanhBao.Forms.Admin
                 txtLogin.Text = currentUser.Login;
                 // mật khẩu chỉ lưu dạng băm nên không hiển thị được; để trống khi sửa = giữ mật khẩu hiện tại
                 txtPassword.Text = "";
-                new ToolTip().SetToolTip(txtPassword, "Để trống nếu không đổi mật khẩu");
+                STM_CanhBao.Controls.AppTheme.SetPlaceholder(txtPassword, "Để trống nếu không đổi mật khẩu");
+                this.Text = "Sửa người dùng";
                 txtDescription.Text = currentUser.Description;
                 cbxVaiTro.SelectedIndex = roles.FindIndex(r => r.Id == currentUser.IdNhomUser);   // cập nhật luôn 3 ô quyền
                 

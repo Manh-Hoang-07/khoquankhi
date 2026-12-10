@@ -73,7 +73,7 @@ namespace STM_KhaiThac_AnNinh.Core
         public int nextRoleId = 0;
         public void LoadRoles()
         {
-            roles.Clear();
+            var loaded = new RoleCollection();   // tải vào danh sách mới, xong mới thay: giao diện đang duyệt danh sách cũ không bị lỗi
             try
             {
                 foreach (RoleRecord r in VisibleRoles())
@@ -85,13 +85,14 @@ namespace STM_KhaiThac_AnNinh.Core
                     role.IsSystem = r.IsSystem;
                     role.Permissions = new HashSet<string>(r.Permissions);
 
-                    roles.Add(role);
+                    loaded.Add(role);
                     nextRoleId = role.ID + 1;
                 }
+                roles = loaded;
             }
             catch (Exception ex)
             {
-                MessageBox.Show("Error while loading table Role: " + ex.Message, "Message", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                if (IsUiThread()) MessageBox.Show("Error while loading table Role: " + ex.Message, "Message", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 logger.Error(ex.ToString());
             }
         }
@@ -182,11 +183,11 @@ namespace STM_KhaiThac_AnNinh.Core
         {
             if (role == roles.GetRoleById(currentUser.RoleId))
             {
-                MessageBox.Show("Không thể xóa Vai trò đang đăng nhập.", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                MessageBox.Show(Lang.T("Không thể xóa Vai trò đang đăng nhập."), Lang.T("Thông báo"), MessageBoxButtons.OK, MessageBoxIcon.Warning);
             }
             else
             {
-                if (MessageBox.Show("Bạn có thực sự muốn xóa Vai trò này?", "Thông báo", MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.Yes)
+                if (MessageBox.Show(Lang.T("Bạn có thực sự muốn xóa Vai trò này?"), Lang.T("Thông báo"), MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.Yes)
                 {
                     if (Try(() => Repo.Rbac.DeleteRole(role.ID)))
                     {
@@ -227,7 +228,7 @@ namespace STM_KhaiThac_AnNinh.Core
 
             UpgradeLegacyCredentials();
 
-            users.Clear();
+            var loaded = new UserCollection();   // tải vào danh sách mới, xong mới thay: giao diện đang duyệt danh sách cũ không bị lỗi
             try
             {
                 foreach (UserRecord r in VisibleUsers())
@@ -241,13 +242,14 @@ namespace STM_KhaiThac_AnNinh.Core
                     user.Description = r.Description ?? "";
                     user.Permissions = new HashSet<string>(r.Permissions);
 
-                    users.Add(user);
+                    loaded.Add(user);
                     nextUserID = user.ID + 1;
                 }
+                users = loaded;
             }
             catch (Exception ex)
             {
-                MessageBox.Show("Error while loading table User: " + ex.Message, "Message", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                if (IsUiThread()) MessageBox.Show("Error while loading table User: " + ex.Message, "Message", MessageBoxButtons.OK, MessageBoxIcon.Warning);   // luồng nền (tải lại cấu hình): chỉ ghi log
                 logger.Error(ex.ToString());
             }
         }
@@ -339,7 +341,7 @@ namespace STM_KhaiThac_AnNinh.Core
                 return true;
             }
 
-            ShowTryError("Không thêm được người dùng");
+            ShowTryError(Lang.T("Không thêm được người dùng"));
             return false;
         }
 
@@ -362,7 +364,7 @@ namespace STM_KhaiThac_AnNinh.Core
                 return true;
             }
 
-            ShowTryError("Không sửa được người dùng");
+            ShowTryError(Lang.T("Không sửa được người dùng"));
             return false;
         }
 
@@ -371,11 +373,11 @@ namespace STM_KhaiThac_AnNinh.Core
         {
             if (user == currentUser)
             {
-                MessageBox.Show("Không thể xóa Người sử dụng đang đăng nhập.", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                MessageBox.Show(Lang.T("Không thể xóa Người sử dụng đang đăng nhập."), Lang.T("Thông báo"), MessageBoxButtons.OK, MessageBoxIcon.Warning);
             }
             else
             {
-                if (MessageBox.Show("Bạn có thực sự muốn xóa Người sử dụng này?", "Thông báo", MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.Yes)
+                if (MessageBox.Show(Lang.T("Bạn có thực sự muốn xóa Người sử dụng này?"), Lang.T("Thông báo"), MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.Yes)
                 {
                     if (Try(() => { Repo.Rbac.DeleteUser(user.ID); return true; }))
                     {
@@ -386,7 +388,7 @@ namespace STM_KhaiThac_AnNinh.Core
                         return true;
                     }
 
-                    ShowTryError("Không xóa được người dùng");
+                    ShowTryError(Lang.T("Không xóa được người dùng"));
 
                 }
             }
@@ -453,7 +455,7 @@ namespace STM_KhaiThac_AnNinh.Core
 
                 return true;
             }
-            ShowTryError("Không đổi được mật khẩu");
+            ShowTryError(Lang.T("Không đổi được mật khẩu"));
             return false;
         }
 

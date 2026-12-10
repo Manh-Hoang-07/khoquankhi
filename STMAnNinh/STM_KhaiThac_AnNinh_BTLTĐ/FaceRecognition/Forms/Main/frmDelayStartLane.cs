@@ -14,6 +14,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Main
         public frmDelayStartLane()
         {
             InitializeComponent();
+            Lang.Apply(this);
         }
 
         private int timeDelay = 20;//giay

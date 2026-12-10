@@ -122,6 +122,7 @@ namespace STM_AnNinh.Forms.Setup
                 // cho phép người sử dụng thu nhỏ chương trình xuống khay hệ thống
                 chkPermitMaxMinProgram.Checked = AppState.configs.isLockMaxMinProgram;
                 chkKhoiDongLaiPMLuc0Gio.Checked = AppState.configs.isKhoiDongLaiPMLuc0Gio;
+                LoadNotifyChannelFlags();
 
                 StaticPool.SetValue(numNDTDKhuonMat, AppState.configs.timerNDKM);
 
@@ -287,6 +288,67 @@ namespace STM_AnNinh.Forms.Setup
         }
         #endregion
 
+        #region thông báo Email / Zalo / SMS
+        // Ô tích = bật/tắt kênh (lưu trong CSDL: tbl_notify_channel_config, khóa "enabled"; máy gửi đọc để quyết định gửi).
+        // Nút "Thiết lập" bên cạnh mở form cấu hình riêng của kênh đó; người nhận khai báo ở Dữ liệu → Người nhận cảnh báo.
+        private void LoadNotifyChannelFlags()
+        {
+            try
+            {
+                var db = AppState.configs.db;
+                chkSMS.Checked = false;   // kênh SMS đang ẩn: lưu lại thì tắt SMS
+                chkEmail.Checked = NotifyConfigStore.IsEnabled(db, NotifyConfigStore.Email);
+                chkZalo.Checked = NotifyConfigStore.IsEnabled(db, NotifyConfigStore.Zalo);
+                chkSpeaker.Checked = NotifyConfigStore.IsEnabled(db, NotifyConfigStore.Speaker);
+            }
+            catch (Exception)
+            {
+                // Chưa kết nối được CSDL: không chặn mở form Tùy chọn.
+            }
+        }
+
+        private void SaveNotifyChannelFlags()
+        {
+            try
+            {
+                var db = AppState.configs.db;
+                NotifyConfigStore.SetEnabled(db, NotifyConfigStore.Sms, chkSMS.Checked);
+                NotifyConfigStore.SetEnabled(db, NotifyConfigStore.Email, chkEmail.Checked);
+                NotifyConfigStore.SetEnabled(db, NotifyConfigStore.Zalo, chkZalo.Checked);
+                NotifyConfigStore.SetEnabled(db, NotifyConfigStore.Speaker, chkSpeaker.Checked);
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Không lưu được bật/tắt kênh thông báo: " + ex.Message, "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+            }
+        }
+
+        private void chkSMS_CheckedChanged(object sender, EventArgs e) { btnSMS.Visible = chkSMS.Checked; }
+        private void chkEmail_CheckedChanged(object sender, EventArgs e) { btnEmail.Visible = chkEmail.Checked; }
+        private void chkZalo_CheckedChanged(object sender, EventArgs e) { btnZalo.Visible = chkZalo.Checked; }
+        private void chkSpeaker_CheckedChanged(object sender, EventArgs e) { btnSpeaker.Visible = chkSpeaker.Checked; }
+
+        private void btnSpeaker_Click(object sender, EventArgs e)
+        {
+            using (var frm = new frmSpeakerRelays()) frm.ShowDialog(this);
+        }
+
+        private void btnSMS_Click(object sender, EventArgs e)
+        {
+            using (var frm = new frmSmsSettings()) frm.ShowDialog(this);
+        }
+
+        private void btnEmail_Click(object sender, EventArgs e)
+        {
+            using (var frm = new frmEmailSettings()) frm.ShowDialog(this);
+        }
+
+        private void btnZalo_Click(object sender, EventArgs e)
+        {
+            using (var frm = new frmZaloSettings()) frm.ShowDialog(this);
+        }
+        #endregion
+
         #region form closing
         private void frmOption_FormClosing(object sender, FormClosingEventArgs e)
         {
@@ -302,6 +364,7 @@ namespace STM_AnNinh.Forms.Setup
             // fullscreen
             AppState.configs.isLockMaxMinProgram = chkPermitMaxMinProgram.Checked;
             AppState.configs.isKhoiDongLaiPMLuc0Gio = chkKhoiDongLaiPMLuc0Gio.Checked;
+            SaveNotifyChannelFlags();
 
             AppState.configs.timerNDKM = (int)numNDTDKhuonMat.Value;
 

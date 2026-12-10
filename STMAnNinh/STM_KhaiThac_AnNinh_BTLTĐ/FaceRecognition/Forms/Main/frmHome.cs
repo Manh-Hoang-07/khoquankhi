@@ -16,6 +16,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Main
         public frmHome()
         {
             InitializeComponent();
+            Lang.Apply(this);
         }
 
         private void frmHome_Load(object sender, EventArgs e)

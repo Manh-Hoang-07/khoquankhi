@@ -25,6 +25,7 @@ namespace STM_KhaiThac_AnNinh.Controls.Reports
         public ReportPager(int pageSize)
         {
             InitializeComponent();
+            Lang.Apply(this);
             PageSize = pageSize;
             Page = 1;
             if (ReportText.En) lblPage.Text = "Page";

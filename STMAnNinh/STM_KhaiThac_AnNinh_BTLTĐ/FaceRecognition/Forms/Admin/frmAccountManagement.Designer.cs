@@ -21,7 +21,6 @@ namespace STM_KhaiThac_AnNinh.Forms.Admin
             this.txtSearch = new System.Windows.Forms.TextBox();
             this.cbxRole = new System.Windows.Forms.ComboBox();
             this.btnAdd = new System.Windows.Forms.Button();
-            this.btnRoles = new System.Windows.Forms.Button();
             this.panelBody = new System.Windows.Forms.Panel();
             this.dgvAccounts = new System.Windows.Forms.DataGridView();
             System.Windows.Forms.DataGridViewCellStyle headerStyle = new System.Windows.Forms.DataGridViewCellStyle();
@@ -48,7 +47,6 @@ namespace STM_KhaiThac_AnNinh.Forms.Admin
             // panelToolbar
             //
             this.panelToolbar.Controls.Add(this.btnAdd);
-            this.panelToolbar.Controls.Add(this.btnRoles);
             this.panelToolbar.Controls.Add(this.cbxRole);
             this.panelToolbar.Controls.Add(this.txtSearch);
             this.panelToolbar.Dock = System.Windows.Forms.DockStyle.Top;
@@ -86,17 +84,6 @@ namespace STM_KhaiThac_AnNinh.Forms.Admin
             this.btnAdd.TabIndex = 2;
             this.btnAdd.Text = "Thêm tài khoản";
             this.btnAdd.Click += new System.EventHandler(this.btnAdd_Click);
-            //
-            // btnRoles
-            //
-            this.btnRoles.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
-            this.btnRoles.Location = new System.Drawing.Point(596, 16);
-            this.btnRoles.Name = "btnRoles";
-            this.btnRoles.UseVisualStyleBackColor = true;
-            this.btnRoles.Size = new System.Drawing.Size(160, 25);
-            this.btnRoles.TabIndex = 3;
-            this.btnRoles.Text = "Quản lý vai trò";
-            this.btnRoles.Click += new System.EventHandler(this.btnRoles_Click);
             //
             // panelBody
             //
@@ -280,7 +267,6 @@ namespace STM_KhaiThac_AnNinh.Forms.Admin
         private System.Windows.Forms.TextBox txtSearch;
         private System.Windows.Forms.ComboBox cbxRole;
         private System.Windows.Forms.Button btnAdd;
-        private System.Windows.Forms.Button btnRoles;
         private System.Windows.Forms.Panel panelBody;
         private System.Windows.Forms.DataGridView dgvAccounts;
         private System.Windows.Forms.DataGridViewTextBoxColumn colStt;

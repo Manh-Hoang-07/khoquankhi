@@ -20,13 +20,6 @@ namespace STM_KhaiThac_AnNinh
         [STAThread]
         static void Main(string[] args)
         {
-            // "--migrate": chỉ nâng cấp CSDL (module khaithac) rồi thoát; phần mềm không tự nâng cấp khi khởi động
-            if (args != null && args.Any(a => string.Equals(a, "--migrate", StringComparison.OrdinalIgnoreCase)))
-            {
-                ChayMigrate();
-                return;
-            }
-
             // Add the event handler for handling UI thread exceptions to the event.
             Application.ThreadException += new System.Threading.ThreadExceptionEventHandler(Application_ThreadException);
             // Set the unhandled exception mode to force all Windows Forms errors to go through our handler.
@@ -39,11 +32,7 @@ namespace STM_KhaiThac_AnNinh
                 Application.EnableVisualStyles();
                 Application.SetCompatibleTextRenderingDefault(false);
 
-                // Apply language: đặt cho MỌI luồng (luồng nền, Task.Run, BackgroundWorker...) chứ không chỉ luồng chính,
-                // nếu không form/control tạo ở luồng khác sẽ lấy ngôn ngữ của Windows (en-US) và hiện chữ tiếng Anh.
-                var uiCulture = new System.Globalization.CultureInfo(StaticPool.language);
-                System.Globalization.CultureInfo.DefaultThreadCurrentUICulture = uiCulture;
-                Thread.CurrentThread.CurrentUICulture = uiCulture;
+                ApplyLanguage();
 
                 bool ownmutex;
                 using (Mutex mutex = new Mutex(true, "STM-KhaiThac_AnNinh", out ownmutex))
@@ -62,11 +51,6 @@ namespace STM_KhaiThac_AnNinh
 
                             if (!flag)
                             {
-                                if (StaticPool.language == "en-US")
-                                {
-                                    StaticPool.Information = "Information";
-                                }
-
                                 CryptorEngine.SetKey("SPM - 2011");
                                 // check for register
                                 RegisterEx register = new RegisterEx(Environment.GetFolderPath(Environment.SpecialFolder.System) + "\\SPMDKEx.ini", Environment.GetFolderPath(Environment.SpecialFolder.System) + "\\SPMATEx.ini", "PM");
@@ -98,16 +82,18 @@ namespace STM_KhaiThac_AnNinh
                                 {
                                     CryptorEngine.SetKey("STM - 2011 - 1");
 
-                                    StaticPool.SaveToLogFile("LoadDatabaseConfigFile");
-                                    Configuration.LoadDatabaseConfigFile(Configuration.databaseConfigFile);
+                                    StaticPool.SaveToLogFile("LoadConnectionSettings");
+                                    Configuration.LoadConnectionSettings();
+                                    Configuration.LoadStartupSettings();
+                                    ApplyLanguage();
 
                                     StaticPool.SaveToLogFile("CheckDatabaseConnection");
                                     bool dbOk = Configuration.CheckDatabaseConnection();
                                     // không kết nối được: cho cấu hình lại kết nối PostgreSQL rồi thử lại, tới khi được hoặc người dùng bỏ
                                     while (!dbOk)
                                     {
-                                        string loi = "Không kết nối được đến Cơ sở dữ liệu PostgreSQL [" + Configuration.databaseServerName + ", Database: " + Configuration.databaseName + "]." + "\n\nBạn có muốn cấu hình lại kết nối không?";
-                                        if (MessageBox.Show(loi, "Thông báo", MessageBoxButtons.YesNo, MessageBoxIcon.Warning) != DialogResult.Yes) break;
+                                        string loi = Lang.T("Không kết nối được đến Cơ sở dữ liệu PostgreSQL [") + Configuration.databaseServerName + ", Database: " + Configuration.databaseName + "]." + Lang.T("\n\nBạn có muốn cấu hình lại kết nối không?");
+                                        if (MessageBox.Show(loi, Lang.T("Thông báo"), MessageBoxButtons.YesNo, MessageBoxIcon.Warning) != DialogResult.Yes) break;
                                         using (var frmCauHinh = new frmCauHinhPostgreSQL())
                                             if (frmCauHinh.ShowDialog() != DialogResult.OK) break;
                                         dbOk = Configuration.CheckDatabaseConnection();
@@ -115,7 +101,8 @@ namespace STM_KhaiThac_AnNinh
 
                                     if (dbOk)
                                     {
-                                        if (Configuration.timeDemNguoc > 0)
+                                        // mở lại sau khi đổi ngôn ngữ thì không đếm ngược nữa
+                                        if (Configuration.timeDemNguoc > 0 && !Environment.GetCommandLineArgs().Contains(LanguageRestartArgument))
                                         {
                                             frmDelayStartLane frm = new frmDelayStartLane();
                                             frm.TimeDelay = Configuration.timeDemNguoc; //giay
@@ -142,7 +129,7 @@ namespace STM_KhaiThac_AnNinh
                         }
                         else
                         {
-                            MessageBox.Show("Bạn cần thiết lập để chạy chương trình với quyền Quản trị hệ thống (Run as Administrator).", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                            MessageBox.Show(Lang.T("Bạn cần thiết lập để chạy chương trình với quyền Quản trị hệ thống (Run as Administrator)."), Lang.T("Thông báo"), MessageBoxButtons.OK, MessageBoxIcon.Warning);
                             Application.Exit();
                         }
                     }
@@ -152,6 +139,10 @@ namespace STM_KhaiThac_AnNinh
                         SilverSea.Untilities.Win32.ShowFirstInstance();
                     }
                 }
+
+                // mở lại sau khi đã giải phóng mutex ở trên, nếu không bản mới sẽ tưởng phần mềm đang chạy
+                if (StaticPool.restartForLanguage)
+                    System.Diagnostics.Process.Start(Application.ExecutablePath, LanguageRestartArgument);
             }
             catch (Exception ex)
             {
@@ -159,29 +150,16 @@ namespace STM_KhaiThac_AnNinh
             }
         }
 
-        static void ChayMigrate()
+        const string LanguageRestartArgument = "--language-restart";
+
+        // Đặt cho MỌI luồng (luồng nền, Task.Run, BackgroundWorker...) chứ không chỉ luồng chính,
+        // nếu không form/control tạo ở luồng khác sẽ lấy ngôn ngữ của Windows (en-US) và hiện chữ tiếng Anh.
+        static void ApplyLanguage()
         {
-            Application.EnableVisualStyles();
-            CryptorEngine.SetKey("STM - 2011 - 1");   // để đọc được tài khoản mã hóa trong database_AnNinh.config
-            string ketQua;
-            try
-            {
-                Configuration.LoadDatabaseConfigFile(Configuration.databaseConfigFile);
-                var db = new Pg.Db(new Pg.PgOptions { Host = Configuration.databaseServerName, Database = Configuration.databaseName, Username = Configuration.databaseUserName, Password = Configuration.databasePassword });
-                string loiKetNoi;
-                if (!db.Ping(out loiKetNoi))
-                    ketQua = "Không kết nối được CSDL: " + loiKetNoi;
-                else
-                {
-                    var r = Pg.Migrator.Run(db, Configuration.SchemaModuleKhaiThac, Pg.Migrator.LoadEmbedded(typeof(Program).Assembly, "Migrations."));
-                    ketQua = "CSDL (module '" + Configuration.SchemaModuleKhaiThac + "') đang ở version " + r.CurrentVersion + (r.Applied.Count > 0 ? ", đã áp dụng: " + string.Join(", ", r.Applied) : ", đã là mới nhất.");
-                }
-            }
-            catch (Exception ex)
-            {
-                ketQua = "Nâng cấp CSDL thất bại:" + Environment.NewLine + ex.Message;
-            }
-            MessageBox.Show(ketQua, "Nâng cấp CSDL", MessageBoxButtons.OK, MessageBoxIcon.Information);
+            var uiCulture = new System.Globalization.CultureInfo(StaticPool.language);
+            System.Globalization.CultureInfo.DefaultThreadCurrentUICulture = uiCulture;
+            Thread.CurrentThread.CurrentUICulture = uiCulture;
+            StaticPool.Information = StaticPool.language == "en-US" ? "Information" : "Thông báo";
         }
 
         static void CurrentDomain_UnhandledException(object sender, UnhandledExceptionEventArgs e)

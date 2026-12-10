@@ -498,6 +498,8 @@ namespace STM_AnNinh.Forms.Main
                 icbDL_DSDiemGS.Tag = "Locations";
                 icbDL_DSKhuonMatCB.Tag = "Register face";
                 icbDL_DSBienSoCB.Tag = "Register vehicle";
+                icbDL_NguoiNhanCB.Tag = "Alert recipients";
+                miNguoiNhanCB.Text = "Alert recipients";
                 icbTroGiup.Tag = "SUPPORT";
                 icbTG_HDSD.Tag = "User manual";
                 icbTG_HoTroOnline.Tag = "Online support";
@@ -520,6 +522,8 @@ namespace STM_AnNinh.Forms.Main
                 icbDL_DSDiemGS.Tag = "Điểm giám sát";
                 icbDL_DSKhuonMatCB.Tag = "Khuôn mặt cảnh báo";
                 icbDL_DSBienSoCB.Tag = "Biển số cảnh báo";
+                icbDL_NguoiNhanCB.Tag = "Người nhận cảnh báo";
+                miNguoiNhanCB.Text = "Người nhận cảnh báo";
                 icbTroGiup.Tag = "TRỢ GIÚP";
                 icbTG_HDSD.Tag = "Hướng dẫn sử dụng";
                 icbTG_HoTroOnline.Tag = "Hỗ trợ online";
@@ -529,6 +533,8 @@ namespace STM_AnNinh.Forms.Main
                 icbDangXuat.Tag = "Đăng xuất";
                 icbThoat.Tag = "Thoát";
             }
+
+            icbDL_NguoiNhanCB.Text = "   " + icbDL_NguoiNhanCB.Tag;
 
             if (!StaticPool.showAbout)
             {
@@ -554,6 +560,7 @@ namespace STM_AnNinh.Forms.Main
             int chieuCaoMenuDuLieu = icbDL_DSDiemGS.Height;
             if (StaticPool.isCoKhuonMat) chieuCaoMenuDuLieu += icbDL_DSKhuonMatCB.Height;
             if (StaticPool.isCoBienSo) chieuCaoMenuDuLieu += icbDL_DSBienSoCB.Height;
+            chieuCaoMenuDuLieu += icbDL_NguoiNhanCB.Height;
             panelSubMenuDuLieu.Height = chieuCaoMenuDuLieu;
 
             chkGomNhomGiong.Checked = AppState.configs.isGomNhomDoiChieuGiong;
@@ -761,6 +768,8 @@ namespace STM_AnNinh.Forms.Main
                         // stop update status
                         timerStatus.Stop();
                         if (notifyService != null) notifyService.Stop();
+                        // tắt loa đang kêu (relay giữ trạng thái bật nếu thoát giữa chừng)
+                        try { STM_AnNinh.Integration.Notify.SpeakerRelayDriver.AllOff(); } catch { }
                         backgroundWorkerReloadDatabase.CancelAsync();
 
                         StopMqttClient();

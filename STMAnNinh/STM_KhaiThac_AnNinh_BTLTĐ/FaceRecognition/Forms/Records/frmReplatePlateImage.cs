@@ -15,6 +15,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Records
         public frmReplatePlateImage()
         {
             InitializeComponent();
+            Lang.Apply(this);
             this.Cursor = System.Windows.Forms.Cursors.Cross;
             this.DoubleBuffered = true;
         }

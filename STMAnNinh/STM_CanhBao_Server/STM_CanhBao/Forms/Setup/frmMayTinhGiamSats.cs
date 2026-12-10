@@ -1,113 +1,106 @@
-﻿using System;
-using System.Collections.Generic;
-using System.ComponentModel;
-using System.Data;
-using System.Drawing;
-using System.Linq;
-using System.Text;
+using System;
 using System.Windows.Forms;
-using log4net;
-using log4net.Config;
-using log4net.Core;
+using STM_CanhBao.Controls;
 using STM_CanhBao.Core;
 using STM_CanhBao.Forms.Main;
 using STM_CanhBao.Models.Domain;
 
 namespace STM_CanhBao.Forms.Setup
 {
+    /// <summary>Danh sách máy tính cần giám sát: tìm kiếm + nút Thêm ở trên, Sửa/Xóa là icon trên từng dòng (cùng kiểu app Avigilon).</summary>
     public partial class frmMayTinhGiamSats : Form
     {
+        public bool isCoThayDoi = false;
+
         public frmMayTinhGiamSats()
         {
             InitializeComponent();
+            AppTheme.SetActionIcon(colEdit, AppTheme.EditBitmap, "Sửa máy tính");
+            AppTheme.SetActionIcon(colDelete, AppTheme.DeleteBitmap, "Xóa máy tính");
+            AppTheme.EnableActionColumns(dataGridView);
+            AppTheme.SetPlaceholder(txtSearch, "Tìm theo mã số, tên máy, IP...");
         }
 
-        //// id diem giam sat
-        //private int idTuKyThuat = 0;
-        //public int IDTuKyThuat
-        //{
-        //    get { return idDiemGS; }
-        //    set { idDiemGS = value; }
-        //}
-        public bool isCoThayDoi = false;
         private void frmCustomers_Load(object sender, EventArgs e)
         {
             AppState.configs.LoadMayTinhGiamSat();
+            HienThi();
+        }
+
+        private void HienThi()
+        {
             AppState.configs.DisplayMayTinhGiamSat(dataGridView);
-            contextMenuStrip1.Visible = btnAdd.Visible = btnEdit.Visible = btnDelete.Visible;
+            ListFilter.Apply(dataGridView, txtSearch.Text);
+            dataGridView.ClearSelection();
+            AppTheme.ShowCount(lblCount, dataGridView, "máy tính");
+        }
+
+        private void txtSearch_TextChanged(object sender, EventArgs e)
+        {
+            ListFilter.Apply(dataGridView, txtSearch.Text);
+            AppTheme.ShowCount(lblCount, dataGridView, "máy tính");
+        }
+
+        private MayTinhObject MayAt(int rowIndex)
+        {
+            if (rowIndex < 0 || rowIndex >= dataGridView.RowCount) return null;
+            int id = Convert.ToInt32(dataGridView.Rows[rowIndex].Cells["ID"].Value);
+            return AppState.configs.mayTinhs.GetMayTinhByID(id);
         }
 
         private void btnAdd_Click(object sender, EventArgs e)
         {
             frmMayTinhGiamSat frm = new frmMayTinhGiamSat();
-            if (frm.ShowDialog(this) == DialogResult.OK)
+            if (frm.ShowDialog(this) != DialogResult.OK) return;
+            if (AppState.configs.AddMayTinhGiamSat(frm.MayTinhGS))
             {
-                if (AppState.configs.AddMayTinhGiamSat(frm.MayTinhGS))
-                {
-                    isCoThayDoi = true;
-                    AppState.configs.LoadMayTinhGiamSat();
-                    AppState.configs.DisplayMayTinhGiamSat(dataGridView);
- 
-                    btnEdit.Enabled = btnDelete.Enabled = dataGridView.RowCount > 0;
-                    cmiEdit.Enabled = cmiDelete.Enabled = dataGridView.RowCount > 0;
-                }
+                isCoThayDoi = true;
+                AppState.configs.LoadMayTinhGiamSat();
+                HienThi();
             }
+            else
+                MessageBox.Show("Lỗi thêm máy tính giám sát", "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
         }
 
-        private void btnEdit_Click(object sender, EventArgs e)
+        private void EditRow(int rowIndex)
         {
-            if (dataGridView.RowCount > 0)
+            MayTinhObject mayTinh = MayAt(rowIndex);
+            if (mayTinh == null) return;
+            frmMayTinhGiamSat frm = new frmMayTinhGiamSat();
+            frm.MayTinhGS = mayTinh;
+            if (frm.ShowDialog(this) == DialogResult.OK && AppState.configs.EditMayTinhGiamSat(mayTinh, frm.MayTinhGS))
             {
-                DataGridViewRow row = dataGridView.CurrentRow;
-                int ID = Convert.ToInt16(row.Cells["ID"].Value.ToString());
-                MayTinhObject tuKyThuat = AppState.configs.mayTinhs.GetMayTinhByID(ID);
-                
-                if (tuKyThuat != null)
-                {
-                    frmMayTinhGiamSat frm = new frmMayTinhGiamSat();
-                    frm.MayTinhGS = tuKyThuat;
-
-                    if (frm.ShowDialog(this) == DialogResult.OK)
-                    {
-                        if (AppState.configs.EditMayTinhGiamSat(tuKyThuat, frm.MayTinhGS))
-                        {
-                            isCoThayDoi = true;
-                            AppState.configs.DisplayMayTinhGiamSat(dataGridView);
-
-                            btnEdit.Enabled = btnDelete.Enabled = dataGridView.RowCount > 0;
-                            cmiEdit.Enabled = cmiDelete.Enabled = dataGridView.RowCount > 0;
-                        }                        
-                    }
-                }
-                else MessageBox.Show("Lỗi sửa máy tính giám sát");
+                isCoThayDoi = true;
+                HienThi();
             }
         }
 
-        private void btnDelete_Click(object sender, EventArgs e)
-        {            
-            if (dataGridView.RowCount > 0)
+        private void DeleteRow(int rowIndex)
+        {
+            MayTinhObject mayTinh = MayAt(rowIndex);
+            if (mayTinh == null) return;
+            frmQuestion frm = new frmQuestion();
+            frm.Message = "Bạn muốn xóa máy tính này?";
+            if (frm.ShowDialog() != DialogResult.OK) return;
+            if (AppState.configs.DeleteMayTinhGiamSat(mayTinh))
             {
-                frmQuestion frm = new frmQuestion();
-                frm.Message = "Bạn muốn xóa dữ liệu này?";
-                if (frm.ShowDialog() == DialogResult.OK)
-                {
-                    DataGridViewRow row = dataGridView.CurrentRow;
-                    int ID = Convert.ToInt16(row.Cells["ID"].Value.ToString());
-                    MayTinhObject tuKyThuat = AppState.configs.mayTinhs.GetMayTinhByID(ID);
-
-                    if (tuKyThuat != null)
-                    {
-                        //logger.Info("Xoa du lieu TuKyThuat: " + tuKyThuat.MoTaDiemGS + " _ " + diemGiamSat.MoTaHuongGS + " boi : " + AppState.configs.currentUser.Name + " luc " + DateTime.Now.ToString("dd/MM/yyyy HH:mm:ss"));
-
-                        if (AppState.configs.DeleteMayTinhGiamSat(tuKyThuat))
-                        {
-                            isCoThayDoi = true;
-                            dataGridView.Rows.RemoveAt(row.Index);
-                            AppState.configs.LoadMayTinhGiamSat();
-                        }
-                    }
-                }
+                isCoThayDoi = true;
+                AppState.configs.LoadMayTinhGiamSat();
+                HienThi();
             }
+        }
+
+        private void dataGridView_CellClick(object sender, DataGridViewCellEventArgs e)
+        {
+            if (e.RowIndex < 0) return;
+            if (e.ColumnIndex == colEdit.Index) EditRow(e.RowIndex);
+            else if (e.ColumnIndex == colDelete.Index) DeleteRow(e.RowIndex);
+        }
+
+        private void dataGridView_CellDoubleClick(object sender, DataGridViewCellEventArgs e)
+        {
+            if (e.RowIndex >= 0 && e.ColumnIndex >= 0 && !(dataGridView.Columns[e.ColumnIndex] is DataGridViewImageColumn))
+                EditRow(e.RowIndex);
         }
 
         private void btnClose_Click(object sender, EventArgs e)
@@ -115,39 +108,15 @@ namespace STM_CanhBao.Forms.Setup
             this.Close();
         }
 
-        private void dataGridView_CellMouseDown(object sender, DataGridViewCellMouseEventArgs e)
-        {
-            if (e.RowIndex > -1)
-            {
-                this.dataGridView.CurrentCell = this.dataGridView[0, e.RowIndex];
-            }
-        }
-
-        private void dataGridView_CellDoubleClick(object sender, DataGridViewCellEventArgs e)
-        {
-            if (e.RowIndex >= 0)
-            {
-                    btnEdit_Click(null, null);
-            }
-        }
-
         protected override bool ProcessCmdKey(ref Message msg, Keys keyData)
         {
-            const int WM_KEYDOWN = 0x100;
-            const int WM_SYSKEYDOWN = 0x104;
-
-            if ((msg.Msg == WM_KEYDOWN) || (msg.Msg == WM_SYSKEYDOWN))
+            // phím Delete trên lưới = xóa dòng đang chọn
+            if (keyData == Keys.Delete && dataGridView.Focused && dataGridView.CurrentRow != null)
             {
-                switch (keyData)
-                {
-                    case Keys.Delete:
-                        btnDelete_Click(null, null);
-                        break;
-                }
+                DeleteRow(dataGridView.CurrentRow.Index);
+                return true;
             }
-
             return base.ProcessCmdKey(ref msg, keyData);
         }
-        
     }
 }

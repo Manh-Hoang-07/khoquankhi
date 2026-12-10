@@ -33,6 +33,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports
         public StatisticsReportForm()
         {
             InitializeComponent();
+            Lang.Apply(this);
             ApplyLanguage();
             ReportUi.StyleGrid(grid);
             StatisticsChart.Style(chart);

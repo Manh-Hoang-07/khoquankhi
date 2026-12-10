@@ -21,7 +21,7 @@ namespace STM_KhaiThac_AnNinh.Core
         DanhNhau = 4    // "danh_nhau"   Cảnh báo đánh nhau
     }
 
-    /// <summary>Nhóm báo cáo bật/tắt trong baocao.json (dùng để lọc combo "Loại hiển thị").</summary>
+    /// <summary>Nhóm báo cáo bật/tắt trong features.json (dùng để lọc combo "Loại hiển thị").</summary>
     [Flags]
     public enum TinhNangBaoCao
     {

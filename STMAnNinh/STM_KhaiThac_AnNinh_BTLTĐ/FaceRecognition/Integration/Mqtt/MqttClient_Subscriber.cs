@@ -88,79 +88,74 @@ namespace STM_KhaiThac_AnNinh.Integration.Mqtt
             this.serverPort = serverPort;
         }
 
-        public async void Start()
+        // Một đối tượng chỉ giữ một client: Start khi đang chạy thì bỏ qua (trước đây tạo thêm client cùng ClientId, hai client
+        // đá nhau liên tục và client mới mất các topic đã đăng ký). Topic được nhớ lại để Start sau Stop tự đăng ký lại.
+        readonly object gate = new object();
+        readonly HashSet<string> topics = new HashSet<string>();
+        bool clientIdTuSinh;
+
+        /// <summary>Đang chạy (đã Start, chưa Stop).</summary>
+        public bool IsStarted { get { lock (gate) return managedMqttClientSubscriber != null; } }
+
+        public void Start()
         {
             try
             {
-                if (string.IsNullOrEmpty(clientID))
+                IManagedMqttClient client;
+                List<string> dangKy;
+                ManagedMqttClientOptions managedOptions;
+                lock (gate)
                 {
-                    clientID = "ClientSubscriber_" + AppState.configs.GetSyncID();
-                }
+                    if (managedMqttClientSubscriber != null) return;
 
-                var mqttFactory = new MqttFactory();
-
-                var tlsOptions = new MqttClientTlsOptions
-                {
-                    UseTls = false,
-                    IgnoreCertificateChainErrors = true,
-                    IgnoreCertificateRevocationErrors = true,
-                    AllowUntrustedCertificates = true
-                };
-
-                var options = new MqttClientOptions
-                {
-                    ClientId = clientID,
-                    ProtocolVersion = MqttProtocolVersion.V311,
-                    ChannelOptions = new MqttClientTcpOptions
+                    // ClientId tự sinh thì đổi mỗi lần Start: client cũ đang dừng dở không đá client mới
+                    if (string.IsNullOrEmpty(clientID) || clientIdTuSinh)
                     {
-                        Server = serverIP,
-                        Port = serverPort,
-                        TlsOptions = tlsOptions
+                        clientID = "ClientSubscriber_" + AppState.configs.GetSyncID();
+                        clientIdTuSinh = true;
                     }
-                };
 
-                if (options.ChannelOptions == null)
-                {
-                    throw new InvalidOperationException();
-                }
-
-                options.Credentials = new MqttClientCredentials
-                {
-                    Username = serverUserName,
-                    Password = Encoding.UTF8.GetBytes(serverPassword)
-                };
-
-                options.CleanSession = true;
-                options.KeepAlivePeriod = TimeSpan.FromSeconds(5);
-
-                this.managedMqttClientSubscriber = mqttFactory.CreateManagedMqttClient();
-                this.managedMqttClientSubscriber.ConnectedHandler = new MqttClientConnectedHandlerDelegate(OnSubscriberConnected);
-                this.managedMqttClientSubscriber.DisconnectedHandler = new MqttClientDisconnectedHandlerDelegate(OnSubscriberDisconnected);
-                this.managedMqttClientSubscriber.ApplicationMessageReceivedHandler = new MqttApplicationMessageReceivedHandlerDelegate(this.OnSubscriberMessageReceived);
-
-                await this.managedMqttClientSubscriber.StartAsync(
-                    new ManagedMqttClientOptions
+                    var options = new MqttClientOptions
                     {
-                        ClientOptions = options
-                    });
-            }
-            catch (Exception ex)
-            {
-                Configuration.logger.Error(ex.ToString());
-            }
-        }
+                        ClientId = clientID,
+                        ProtocolVersion = MqttProtocolVersion.V311,
+                        ChannelOptions = new MqttClientTcpOptions
+                        {
+                            Server = serverIP,
+                            Port = serverPort,
+                            TlsOptions = new MqttClientTlsOptions
+                            {
+                                UseTls = false,
+                                IgnoreCertificateChainErrors = true,
+                                IgnoreCertificateRevocationErrors = true,
+                                AllowUntrustedCertificates = true
+                            }
+                        },
+                        Credentials = new MqttClientCredentials
+                        {
+                            Username = serverUserName,
+                            Password = Encoding.UTF8.GetBytes(serverPassword)
+                        },
+                        CleanSession = true,
+                        KeepAlivePeriod = TimeSpan.FromSeconds(5)
+                    };
+                    managedOptions = new ManagedMqttClientOptions { ClientOptions = options };
 
-        public async void Stop()
-        {
-            try
-            {
-                if (this.managedMqttClientSubscriber == null)
-                {
-                    return;
+                    client = new MqttFactory().CreateManagedMqttClient();
+                    client.ConnectedHandler = new MqttClientConnectedHandlerDelegate(OnSubscriberConnected);
+                    client.DisconnectedHandler = new MqttClientDisconnectedHandlerDelegate(OnSubscriberDisconnected);
+                    client.ApplicationMessageReceivedHandler = new MqttApplicationMessageReceivedHandlerDelegate(OnSubscriberMessageReceived);
+                    managedMqttClientSubscriber = client;
+                    dangKy = topics.ToList();
                 }
 
-                await this.managedMqttClientSubscriber.StopAsync();
-                this.managedMqttClientSubscriber = null;
+                RunInBackground("Start", async () =>
+                {
+                    // client "managed" giữ danh sách đăng ký và tự đăng ký lại sau mỗi lần kết nối lại
+                    if (dangKy.Count > 0)
+                        await client.SubscribeAsync(dangKy.Select(TaoBoLoc).ToArray());
+                    await client.StartAsync(managedOptions);
+                });
             }
             catch (Exception ex)
             {
@@ -168,22 +163,64 @@ namespace STM_KhaiThac_AnNinh.Integration.Mqtt
             }
         }
 
-        public async void Subscribe()
+        public void Stop()
         {
-            var topicFilter = new MqttTopicFilter { 
-                Topic = topic,
-                QualityOfServiceLevel = qosMode == 2 ? MQTTnet.Protocol.MqttQualityOfServiceLevel.ExactlyOnce : (qosMode == 1 ? MQTTnet.Protocol.MqttQualityOfServiceLevel.AtLeastOnce : MQTTnet.Protocol.MqttQualityOfServiceLevel.AtMostOnce)
-            };
-            await this.managedMqttClientSubscriber.SubscribeAsync(topicFilter);
-        }
-        public async void Subscribe(string topic)
-        {
-            var topicFilter = new MqttTopicFilter
+            IManagedMqttClient client;
+            lock (gate)
             {
-                Topic = topic,
+                client = managedMqttClientSubscriber;
+                managedMqttClientSubscriber = null;   // gỡ ngay: Start gọi liền sau sẽ tạo client mới, không bị lệnh Stop này xóa mất
+            }
+            if (client == null) return;
+
+            RunInBackground("Stop", async () =>
+            {
+                try
+                {
+                    await client.StopAsync();
+                }
+                finally
+                {
+                    client.Dispose();
+                }
+            });
+        }
+
+        /// <summary>Đăng ký topic mặc định (thuộc tính Topic).</summary>
+        public void Subscribe()
+        {
+            Subscribe(topic);
+        }
+
+        /// <summary>Đăng ký topic; gọi trước hay sau Start đều được, đăng ký lại một topic không có tác dụng gì thêm.</summary>
+        public void Subscribe(string topic)
+        {
+            if (string.IsNullOrEmpty(topic)) return;
+            IManagedMqttClient client;
+            lock (gate)
+            {
+                if (!topics.Add(topic)) return;
+                client = managedMqttClientSubscriber;
+            }
+            if (client != null)
+                RunInBackground("Subscribe " + topic, () => client.SubscribeAsync(TaoBoLoc(topic)));
+        }
+
+        MqttTopicFilter TaoBoLoc(string t)
+        {
+            return new MqttTopicFilter
+            {
+                Topic = t,
                 QualityOfServiceLevel = qosMode == 2 ? MQTTnet.Protocol.MqttQualityOfServiceLevel.ExactlyOnce : (qosMode == 1 ? MQTTnet.Protocol.MqttQualityOfServiceLevel.AtLeastOnce : MQTTnet.Protocol.MqttQualityOfServiceLevel.AtMostOnce)
             };
-            await this.managedMqttClientSubscriber.SubscribeAsync(topicFilter);
+        }
+
+        // chạy tác vụ MQTT không chờ; lỗi chỉ ghi log (trước đây là async void: lỗi làm sập cả phần mềm)
+        void RunInBackground(string viec, Func<Task> tacVu)
+        {
+            Task.Run(tacVu).ContinueWith(t =>
+                Configuration.logger.Error("MQTT " + viec + " " + serverIP + ":" + serverPort + " lỗi: " + t.Exception.GetBaseException()),
+                TaskContinuationOptions.OnlyOnFaulted);
         }
 
         /// <summary>
@@ -205,28 +242,29 @@ namespace STM_KhaiThac_AnNinh.Integration.Mqtt
         }
 
         /// <summary>
-        /// Handles the received subscriber message event.
         /// </summary>
         /// <param name="x">The MQTT application message received event args.</param>
         private void OnSubscriberMessageReceived(MqttApplicationMessageReceivedEventArgs x)
         {
-            Configuration.logger.Debug("MQTT nhận topic " + x.ApplicationMessage.Topic);
-            string item = x.ApplicationMessage.ConvertPayloadToString();
-            string topic = x.ApplicationMessage.Topic;
+            try
+            {
+                Configuration.logger.Debug("MQTT nhận topic " + x.ApplicationMessage.Topic);
+                string item = x.ApplicationMessage.ConvertPayloadToString();
+                string topic = x.ApplicationMessage.Topic;
 
-            if (NewAIEvent != null)
-                NewAIEvent(this, topic, item);
-
-
-            ////AppState.configs.mqtt_Subscriber.Subscribe("DenXanhDo");
-            ////AppState.configs.mqtt_Subscriber.Subscribe("DuongCam");
-            ////AppState.configs.mqtt_Subscriber.Subscribe("SaiLan");
-            ////AppState.configs.mqtt_Subscriber.Subscribe("NguocChieu");
-            ////AppState.configs.mqtt_Subscriber.Subscribe("DungDo");
-            ////AppState.configs.mqtt_Subscriber.Subscribe("MuBaoHiem");
-            ////AppState.configs.mqtt_Subscriber.Subscribe("QuaSoNguoi");
-            ////AppState.configs.mqtt_Subscriber.Subscribe("DeVach");
-
+                NewAIEventHandler handlers = NewAIEvent;
+                if (handlers == null) return;
+                // từng nơi nhận riêng: một nơi lỗi không làm mất bản tin của các nơi khác
+                foreach (NewAIEventHandler h in handlers.GetInvocationList())
+                {
+                    try { h(this, topic, item); }
+                    catch (Exception ex) { Configuration.logger.Error("Lỗi xử lý bản tin MQTT " + topic + ": " + ex); }
+                }
+            }
+            catch (Exception ex)
+            {
+                Configuration.logger.Error(ex.ToString());
+            }
         }
     }
 }

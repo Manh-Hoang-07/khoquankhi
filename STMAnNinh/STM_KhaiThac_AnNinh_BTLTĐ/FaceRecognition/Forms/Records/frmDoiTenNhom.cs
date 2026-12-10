@@ -41,6 +41,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Records
         public frmDoiTenNhom()
         {
             InitializeComponent();
+            Lang.Apply(this);
 
 
         }

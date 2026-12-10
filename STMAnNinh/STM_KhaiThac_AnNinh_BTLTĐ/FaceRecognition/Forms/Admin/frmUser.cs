@@ -18,6 +18,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Admin
         public frmUser()
         {
             InitializeComponent();
+            Lang.Apply(this);
 
             // Quyền đi theo vai trò (RBAC): bảng quyền chỉ để xem, muốn đổi quyền thì sửa Vai trò
             if (En)
@@ -109,7 +110,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Admin
             {
                 if (AppState.configs.users.GetUserByName(txtName.Text) != null)
                 {
-                    MessageBox.Show("Đã tồn tại Người sử dụng này. Hãy nhập tên khác.", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    MessageBox.Show(Lang.T("Đã tồn tại Người sử dụng này. Hãy nhập tên khác."), Lang.T("Thông báo"), MessageBoxButtons.OK, MessageBoxIcon.Warning);
                     return;
                 }
             }
@@ -118,7 +119,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Admin
             {
                 if (AppState.configs.users.GetUserByLogin(txtLogin.Text) != null)
                 {
-                    MessageBox.Show("Đã tồn tại Người sử dụng với tên truy cập này. Hãy nhập tên truy cập khác.", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    MessageBox.Show(Lang.T("Đã tồn tại Người sử dụng với tên truy cập này. Hãy nhập tên truy cập khác."), Lang.T("Thông báo"), MessageBoxButtons.OK, MessageBoxIcon.Warning);
                     return;
                 }
             }

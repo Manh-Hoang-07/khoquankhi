@@ -70,6 +70,7 @@ namespace STM_KhaiThac_AnNinh.Controls
         public panelKhuonMat2Anh()
         {
             InitializeComponent();
+            Lang.Apply(this);
 
             picGiaMao.Parent = pictureBoxFaceImage;
         }

@@ -16,6 +16,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Records
         public frmChonLichMoCua()
         {
             InitializeComponent();
+            Lang.Apply(this);
         }
 
         private int idLichMoCua = -1;

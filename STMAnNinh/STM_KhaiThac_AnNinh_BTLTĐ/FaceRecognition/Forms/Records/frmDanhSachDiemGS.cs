@@ -18,6 +18,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Records
         public frmDanhSachDiemGS()
         {
             InitializeComponent();
+            Lang.Apply(this);
             AppTheme.SetActionIcon(colEdit, IconChar.PenToSquare, AppTheme.EditIcon, T("Sửa điểm giám sát", "Edit location"));
             AppTheme.SetActionIcon(colDelete, IconChar.TrashCan, AppTheme.DeleteIcon, T("Xóa điểm giám sát", "Delete location"));
             AppTheme.EnableActionColumns(dataGridView1);
@@ -104,13 +105,13 @@ namespace STM_KhaiThac_AnNinh.Forms.Records
                 {
                     if (AppState.configs.diemGSs.GetDiemGiamSatByMaSoDiemGS(frm.DiemGiamSat.MaSoDiemGS) != null)
                     {
-                        Warn("Đã tồn tại mã điểm giám sát này trong danh sách điểm giám sát.\nHãy nhập mã điểm giám sát khác.",
+                        Warn(Lang.T("Đã tồn tại mã điểm giám sát này trong danh sách điểm giám sát.\nHãy nhập mã điểm giám sát khác."),
                              "This location code already exists in the location list.\nPlease enter another location code.");
                         continue;
                     }
                     if (AppState.configs.diemGSs.GetDiemGiamSatByTenDiemGS(frm.DiemGiamSat.TenDiemGS) != null)
                     {
-                        Warn("Đã tồn tại tên điểm giám sát này trong danh sách điểm giám sát.\nHãy nhập tên điểm giám sát khác.",
+                        Warn(Lang.T("Đã tồn tại tên điểm giám sát này trong danh sách điểm giám sát.\nHãy nhập tên điểm giám sát khác."),
                              "This location already exists in the location list.\nPlease enter another location name.");
                         continue;
                     }
@@ -146,14 +147,14 @@ namespace STM_KhaiThac_AnNinh.Forms.Records
                     if (diemGiamSat.MaSoDiemGS != frm.DiemGiamSat.MaSoDiemGS &&
                         AppState.configs.diemGSs.GetDiemGiamSatByMaSoDiemGS(frm.DiemGiamSat.MaSoDiemGS) != null)
                     {
-                        Warn("Đã tồn tại mã điểm giám sát này trong danh sách điểm giám sát.\nHãy nhập mã điểm giám sát khác.",
+                        Warn(Lang.T("Đã tồn tại mã điểm giám sát này trong danh sách điểm giám sát.\nHãy nhập mã điểm giám sát khác."),
                              "This location code already exists in the location list.\nPlease enter another location code.");
                         continue;
                     }
                     if (diemGiamSat.TenDiemGS != frm.DiemGiamSat.TenDiemGS &&
                         AppState.configs.diemGSs.GetDiemGiamSatByTenDiemGS(frm.DiemGiamSat.TenDiemGS) != null)
                     {
-                        Warn("Đã tồn tại tên điểm giám sát này trong danh sách điểm giám sát.\nHãy nhập tên điểm giám sát khác.",
+                        Warn(Lang.T("Đã tồn tại tên điểm giám sát này trong danh sách điểm giám sát.\nHãy nhập tên điểm giám sát khác."),
                              "This location already exists in the location list.\nPlease enter another location name.");
                         continue;
                     }

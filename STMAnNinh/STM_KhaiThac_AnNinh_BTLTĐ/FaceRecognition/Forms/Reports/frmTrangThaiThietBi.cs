@@ -7,80 +7,51 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
-using System.Windows.Markup;
 using STM_KhaiThac_AnNinh.Controls;
 using STM_KhaiThac_AnNinh.Core;
 
 namespace STM_KhaiThac_AnNinh.Forms.Reports
 {
-    public partial class frmTrangThaiThietBi : Form
+    // trạng thái thiết bị nhận qua MQTT phải xử lý liên tục, kể cả khi đang xem màn khác
+    public partial class frmTrangThaiThietBi : Form, IKeepRunningWhenHidden
     {
+        // topic MQTT -> hàng đợi của ô đang hiển thị (giữ đúng đối tượng của ô: tải lại cấu hình thay danh sách
+        // tủ/máy trong Configuration bằng đối tượng mới, nếu tra theo danh sách đó thì ô đang hiện sẽ không nhận được tin)
+        readonly Dictionary<string, BoundedQueue> hangDoiTheoTopic = new Dictionary<string, BoundedQueue>();
+
         public frmTrangThaiThietBi()
         {
             InitializeComponent();
+            Lang.Apply(this);
         }
 
         private void frmTrangThaiThietBi_Load(object sender, EventArgs e)
         {
             try
             {
-                for (int i = 0; i < AppState.configs.tuKyThuats.Count; i++)
+                foreach (var tu in AppState.configs.tuKyThuats.Cast<Models.Domain.TuKyThuatObject>())
                 {
                     TuKyThuatControl_Client tukythuat = new TuKyThuatControl_Client();
-                    tukythuat.TuKyThuatObject = AppState.configs.tuKyThuats[i];
+                    tukythuat.TuKyThuatObject = tu;
                     flpTrafficeBox.Controls.Add(tukythuat);
+                    hangDoiTheoTopic["TuKyThuat" + tu.MaTu] = tu.listDataMQTT;
                 }
-                for (int i = 0; i < AppState.configs.mayTinhs.Count; i++)
+                foreach (var may in AppState.configs.mayTinhs.Cast<Models.Domain.MayTinhObject>())
                 {
                     MayTinhControl_Client maytinhGS = new MayTinhControl_Client();
-                    maytinhGS.MayTinhGSObject = AppState.configs.mayTinhs[i];
+                    maytinhGS.MayTinhGSObject = may;
                     flpMayTinhBox.Controls.Add(maytinhGS);
+                    hangDoiTheoTopic["MayTinh" + may.MaSo] = may.listDataMQTT;
                 }
 
-                //MQTT
-                AppState.configs.mqtt_Subscriber.NewAIEvent += Mqtt_Subscriber_NewStateEvent;
-                AppState.configs.mqtt_Subscriber.Start();
-                for (int i = 0; i < AppState.configs.tuKyThuats.Count; i++)
-                {
-                    AppState.configs.mqtt_Subscriber_Device.Subscribe("TuKyThuat" + AppState.configs.tuKyThuats[i].MaTu);
-                }
-                for (int i = 0; i < AppState.configs.mayTinhs.Count; i++)
-                {
-                    AppState.configs.mqtt_Subscriber_Device.Subscribe("MayTinh" + AppState.configs.mayTinhs[i].MaSo);
-                }
-            }
-            catch (Exception ex)
-            {
-                Console.WriteLine(ex.ToString());
-            }
-            
-        }
-
-        private void Mqtt_Subscriber_NewStateEvent(object sender, string topic, string eventString)
-        {
-            try
-            {
-                if (topic.Contains("TuKyThuat"))
-                {
-                    for (int i = 0; i < AppState.configs.tuKyThuats.Count; i++)
-                    {
-                        if (topic == "TuKyThuat" + AppState.configs.tuKyThuats[i].MaTu)
-                        {
-                            AppState.configs.tuKyThuats[i].listDataMQTT.Enqueue(eventString);
-                        }
-                    }
-                }
-                else if (topic.Contains("MayTinh"))
-                {
-                    for (int i = 0; i < AppState.configs.mayTinhs.Count; i++)
-                    {
-                        if (topic == "MayTinh" + AppState.configs.mayTinhs[i].MaSo)
-                        {
-                            AppState.configs.mayTinhs[i].listDataMQTT.Enqueue(eventString);
-                        }
-                        AppState.configs.mqtt_Subscriber.Subscribe("MayTinh" + AppState.configs.mayTinhs[i].MaSo);
-                    }
-                }
+                // MQTT: kênh riêng cho thiết bị (trước đây gọi Start lần nữa trên kênh cảnh báo, tạo thêm client cùng
+                // ClientId làm mất các topic cảnh báo, còn topic thiết bị lại đăng ký trên kênh chưa từng Start)
+                var device = AppState.configs.mqtt_Subscriber_Device;
+                device.NewAIEvent -= Mqtt_Subscriber_NewStateEvent;
+                device.NewAIEvent += Mqtt_Subscriber_NewStateEvent;
+                foreach (string topic in hangDoiTheoTopic.Keys)
+                    device.Subscribe(topic);
+                device.Start();
             }
             catch (Exception ex)
             {
@@ -88,10 +59,19 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports
             }
         }
 
+        // luồng MQTT: chỉ đưa bản tin vào hàng đợi của ô tương ứng, ô tự lấy bản mới nhất theo timer
+        private void Mqtt_Subscriber_NewStateEvent(object sender, string topic, string eventString)
+        {
+            BoundedQueue hangDoi;
+            if (topic != null && hangDoiTheoTopic.TryGetValue(topic, out hangDoi))
+                hangDoi.Enqueue(eventString);
+        }
+
         private void frmTrangThaiThietBi_FormClosing(object sender, FormClosingEventArgs e)
         {
             try
             {
+                AppState.configs.mqtt_Subscriber_Device.NewAIEvent -= Mqtt_Subscriber_NewStateEvent;
                 AppState.configs.mqtt_Subscriber_Device.Stop();
             }
             catch (Exception ex)

@@ -46,9 +46,9 @@ namespace STM_KhaiThac_AnNinh.Controls
             {
                 tuKyThuatObject = value;
                 if (tuKyThuatObject.MaTu == 0)
-                    lblTenTu.SafeInvoke(d => d.Text = "TỦ TRUNG TÂM");
+                    lblTenTu.SafeInvoke(d => d.Text = Lang.T("TỦ TRUNG TÂM"));
                 else
-                    lblTenTu.SafeInvoke(d => d.Text = "TỦ KỸ THUẬT " + tuKyThuatObject.MaTu);
+                    lblTenTu.SafeInvoke(d => d.Text = Lang.T("TỦ KỸ THUẬT ") + tuKyThuatObject.MaTu);
                 lblViTri.SafeInvoke(d => d.Text = tuKyThuatObject.ViTri);
 
                 this.SafeInvoke(c => c.BuildItems());
@@ -58,6 +58,7 @@ namespace STM_KhaiThac_AnNinh.Controls
         public TuKyThuatControl_Client()
         {
             InitializeComponent();
+            Lang.Apply(this);
         }
 
         #region Vẽ danh sách thiết bị (giống Server: bộ IO đang dùng, điểm báo động, camera có IP thật)
@@ -83,7 +84,7 @@ namespace STM_KhaiThac_AnNinh.Controls
             }
             foreach (IoModuleObject m in usedModules)
             {
-                var row = new ItemRow { Name = "Bộ IO " + m.ToString(), Ip = m.IP };
+                var row = new ItemRow { Name = Lang.T("Bộ IO ") + m.ToString(), Ip = m.IP };
                 AddRow(row, row.Name, ref y);
                 SetRow(row, Properties.Resources.NA, row.Name, Color.Black);
                 moduleRows.Add(row);
@@ -188,11 +189,11 @@ namespace STM_KhaiThac_AnNinh.Controls
 
             int[] bd = { m.trangThaiBaoDong1, m.trangThaiBaoDong2, m.trangThaiBaoDong3, m.trangThaiBaoDong4, m.trangThaiBaoDong5 };
             for (int i = 0; i < alarmRows.Count; i++)
-                HienThiTrangThai(alarmRows[i], i < bd.Length ? bd[i] : 0, " - Bất thường");
+                HienThiTrangThai(alarmRows[i], i < bd.Length ? bd[i] : 0, Lang.T(" - Bất thường"));
 
             int[] cam = { m.trangThaiCam1, m.trangThaiCam2, m.trangThaiCam3, m.trangThaiCam4, m.trangThaiCam5, m.trangThaiCam6 };
             for (int i = 0; i < camRows.Count; i++)
-                HienThiTrangThai(camRows[i], i < cam.Length ? cam[i] : 0, " - Lỗi");
+                HienThiTrangThai(camRows[i], i < cam.Length ? cam[i] : 0, Lang.T(" - Lỗi"));
         }
 
         private void Form1_FormClosing(object sender, FormClosingEventArgs e)
@@ -225,8 +226,8 @@ namespace STM_KhaiThac_AnNinh.Controls
             {
                 try
                 {
-                    string datastring;
-                    if (tuKyThuatObject.listDataMQTT.Count > 0 && tuKyThuatObject.listDataMQTT.TryDequeue(out datastring))
+                    string datastring = tuKyThuatObject.listDataMQTT.DequeueLatest();   // mỗi bản tin là trạng thái đầy đủ: chỉ cần bản mới nhất
+                    if (datastring != null)
                     {
                         lastEventXuLy = DateTime.Now;
                         MQTT_TuKyThuat_Object m = JsonConvert.DeserializeObject<MQTT_TuKyThuat_Object>(datastring);
@@ -239,12 +240,12 @@ namespace STM_KhaiThac_AnNinh.Controls
                         {
                             // bộ IO: Server gửi theo từng bộ IO của tủ; nếu thiếu danh sách thì dùng trạng thái tổng hợp trangThaiAdam
                             if (m.boIO.Count > 0)
-                                HienThiDanhSach(moduleRows, m.boIO, "", "Bộ IO");
+                                HienThiDanhSach(moduleRows, m.boIO, "", Lang.T("Bộ IO"));
                             else
                                 foreach (ItemRow r in moduleRows) HienThiTrangThai(r, m.trangThaiAdam);
 
-                            HienThiDanhSach(alarmRows, m.baoDong, " - Bất thường", "Báo động");
-                            HienThiDanhSach(camRows, m.cam, " - Lỗi", "Camera");
+                            HienThiDanhSach(alarmRows, m.baoDong, Lang.T(" - Bất thường"), Lang.T("Báo động"));
+                            HienThiDanhSach(camRows, m.cam, Lang.T(" - Lỗi"), "Camera");
                         }
 
                         if (m.isCoCanhBao)

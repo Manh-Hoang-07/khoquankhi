@@ -45,6 +45,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Vehicles
         public frmDanhSachXeCB()
         {
             InitializeComponent();
+            Lang.Apply(this);
             PermissionGuard.ApplyTo(this);   // ẩn nút xuất dữ liệu / xem video nếu không có quyền
 
 
@@ -107,11 +108,11 @@ namespace STM_KhaiThac_AnNinh.Forms.Vehicles
                 {
                     if (vehicleBlackList.Status == 0)
                     {
-                        MessageBox.Show("Đã tồn tại biển số này trong danh sách xe đen.\nHãy nhập biển số khác.", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                        MessageBox.Show(Lang.T("Đã tồn tại biển số này trong danh sách xe đen.\nHãy nhập biển số khác."), Lang.T("Thông báo"), MessageBoxButtons.OK, MessageBoxIcon.Warning);
                     }
                     else if (vehicleBlackList.Status == 1)
                     {
-                        MessageBox.Show("Đã tồn tại biển số này trong danh sách xe đặc biệt.\nHãy nhập biển số khác.", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                        MessageBox.Show(Lang.T("Đã tồn tại biển số này trong danh sách xe đặc biệt.\nHãy nhập biển số khác."), Lang.T("Thông báo"), MessageBoxButtons.OK, MessageBoxIcon.Warning);
                     }
                     goto Loop;
                 }
@@ -256,11 +257,11 @@ namespace STM_KhaiThac_AnNinh.Forms.Vehicles
                             {
                                 if (vehicleBlackList.Status == 0)
                                 {
-                                    MessageBox.Show("Đã tồn tại biển số này trong danh sách xe đen.\nHãy nhập biển số khác.", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                                    MessageBox.Show(Lang.T("Đã tồn tại biển số này trong danh sách xe đen.\nHãy nhập biển số khác."), Lang.T("Thông báo"), MessageBoxButtons.OK, MessageBoxIcon.Warning);
                                 }
                                 else if (vehicleBlackList.Status == 1)
                                 {
-                                    MessageBox.Show("Đã tồn tại biển số này trong danh sách xe đặc biệt.\nHãy nhập biển số khác.", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                                    MessageBox.Show(Lang.T("Đã tồn tại biển số này trong danh sách xe đặc biệt.\nHãy nhập biển số khác."), Lang.T("Thông báo"), MessageBoxButtons.OK, MessageBoxIcon.Warning);
                                 }
                                 goto Loop;
                             }
@@ -322,7 +323,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Vehicles
                 if (vehicle != null)
                 {
 
-                    if (MessageBox.Show("Bạn có thực sự muốn xóa không?", "Thông báo", MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.Yes)
+                    if (MessageBox.Show(Lang.T("Bạn có thực sự muốn xóa không?"), Lang.T("Thông báo"), MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.Yes)
                     {
                         if (AppState.configs.DeleteVehicle(vehicle))
                         {
@@ -342,7 +343,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Vehicles
         }
         private void btnDelete_Click(object sender, EventArgs e)
         {
-            if (SilverSeaMessageBox.Show("Bạn có thực sự muốn xóa không?", "Thông báo", MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.Yes)
+            if (SilverSeaMessageBox.Show(Lang.T("Bạn có thực sự muốn xóa không?"), Lang.T("Thông báo"), MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.Yes)
             {
                 if (dataGridView1.RowCount > 0)
                 {

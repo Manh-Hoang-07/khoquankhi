@@ -16,7 +16,8 @@ namespace STM_KhaiThac_AnNinh.Controls
     {
         public panelKhuonMat()
         {
-            InitializeComponent(); 
+            InitializeComponent();
+            Lang.Apply(this);
         }
 
         public Bitmap FaceImage

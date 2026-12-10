@@ -194,7 +194,7 @@ namespace STM_AnNinh.Data.Repository
             db.Execute("delete from " + EventTables.TempEvents + " where event_time < @t", new { t = before });
         }
 
-        /// <summary>Tạo trước partition theo tháng cho tbl_face_events và tbl_events (hàm fn_create_all_event_partitions trong Database\03_partitions.sql).</summary>
+        /// <summary>Tạo trước partition theo tháng cho tbl_face_events và tbl_events (hàm fn_create_all_event_partitions trong Database\V001__initial_schema.sql).</summary>
         public void CreatePartitions(int months)
         {
             db.Scalar<object>("select fn_create_all_event_partitions(@m)", new { m = months });

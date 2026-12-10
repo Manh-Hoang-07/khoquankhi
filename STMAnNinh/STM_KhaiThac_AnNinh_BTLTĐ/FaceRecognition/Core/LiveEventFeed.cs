@@ -82,7 +82,8 @@ namespace STM_KhaiThac_AnNinh.Core
         {
             flp.Controls.Add(panel);
             flp.Controls.SetChildIndex(panel, 0);
-            while (max > 0 && flp.Controls.Count >= max)
+            // giữ đúng max panel (trước đây ">=" làm luôn thiếu 1 so với cấu hình)
+            while (max > 0 && flp.Controls.Count > max)
                 flp.Controls.RemoveAtAndDispose(flp.Controls.Count - 1);
         }
     }

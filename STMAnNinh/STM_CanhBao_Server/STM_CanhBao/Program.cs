@@ -18,13 +18,6 @@ namespace STM_CanhBao
         [STAThread]
         static void Main(string[] args)
         {
-            // "STM_CanhBao.exe --migrate": chỉ nâng cấp CSDL theo version rồi thoát (phần mềm không tự nâng cấp khi khởi động)
-            if (args != null && args.Any(a => string.Equals(a, "--migrate", StringComparison.OrdinalIgnoreCase)))
-            {
-                ChayMigrate();
-                return;
-            }
-
             // ngôn ngữ giao diện cho mọi luồng (form tạo ở luồng nền không lấy ngôn ngữ Windows)
             System.Globalization.CultureInfo.DefaultThreadCurrentUICulture = new System.Globalization.CultureInfo(StaticPool.language);
             System.Threading.Thread.CurrentThread.CurrentUICulture = new System.Globalization.CultureInfo(StaticPool.language);
@@ -73,27 +66,6 @@ namespace STM_CanhBao
                 }
             }
         }
-        static void ChayMigrate()
-        {
-            // ngôn ngữ giao diện cho mọi luồng (form tạo ở luồng nền không lấy ngôn ngữ Windows)
-            System.Globalization.CultureInfo.DefaultThreadCurrentUICulture = new System.Globalization.CultureInfo(StaticPool.language);
-            System.Threading.Thread.CurrentThread.CurrentUICulture = new System.Globalization.CultureInfo(StaticPool.language);
-
-            Application.EnableVisualStyles();
-            CryptorEngine.SetKey("STM - 2011 - 1");   // để đọc được mật khẩu mã hóa trong database.config
-            Configuration cfg = AppState.configs;
-            cfg.LoadDatabaseConfigFile();
-            string ketQua;
-            if (!cfg.OpenDatabase())
-                ketQua = "Không kết nối được CSDL: " + cfg.lastDbError;
-            else
-            {
-                string loi = cfg.MigrateDatabase();
-                ketQua = loi == null ? "CSDL đã ở version " + cfg.GetSchemaVersion() + "." : "Nâng cấp CSDL thất bại:" + Environment.NewLine + loi;
-            }
-            MessageBox.Show(ketQua, "Nâng cấp CSDL", MessageBoxButtons.OK, MessageBoxIcon.Information);
-        }
-
         static void CurrentDomain_UnhandledException(object sender, UnhandledExceptionEventArgs e)
         {
             try

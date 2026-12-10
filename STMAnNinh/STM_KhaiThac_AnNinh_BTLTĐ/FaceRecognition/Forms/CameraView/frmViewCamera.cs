@@ -19,6 +19,7 @@ namespace STM_KhaiThac_AnNinh.Forms.CameraView
         public frmViewCamera()
         {
             InitializeComponent();
+            Lang.Apply(this);
         }
 
 

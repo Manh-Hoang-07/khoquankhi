@@ -14,6 +14,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Admin
         public frmChangePassword()
         {
             InitializeComponent();
+            Lang.Apply(this);
             if (StaticPool.language == "en-US")
             {
                 Text = "Change password";

@@ -186,6 +186,7 @@
       <DependentUpon>frmBoIOEdit.cs</DependentUpon>
     </Compile>
     <Compile Include="Core\RowIcons.cs" />
+    <Compile Include="Controls\AppTheme.cs" />
     <Compile Include="Data\Pg\Db.cs" />
     <Compile Include="Data\Pg\PgOptions.cs" />
     <Compile Include="Data\Pg\PgSetup.cs" />

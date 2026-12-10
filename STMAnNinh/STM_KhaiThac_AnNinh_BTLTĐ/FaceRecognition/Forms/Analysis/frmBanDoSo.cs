@@ -37,10 +37,16 @@ namespace STM_KhaiThac_AnNinh.Forms.Analysis
 {
     public partial class frmBanDoSo : Form
     {
+        // Hàng đợi cảnh báo riêng, CHƯA BẬT (Active = false): phần hiển thị cảnh báo trên bản đồ chưa làm xong
+        // (đọc sai kiểu bản tin, lỗi thì hiện MessageBox). Trước đây trên thực tế bản đồ cũng không nhận được sự kiện
+        // vì cờ cho phép nhận bị tắt khi mở màn bản đồ. Làm xong phần hiển thị thì đổi thành Subscribe().
+        readonly LiveEventSubscriber live = LiveEventHub.Subscribe(active: false);
+
         public frmBanDoSo()
         {
             InitializeComponent();
-
+            Lang.Apply(this);
+            Disposed += (s, e) => live.Dispose();
         }
         private List<DoiTuongChonTracking> listDoiTuongChonTrackings = new List<DoiTuongChonTracking>();
         public List<DoiTuongChonTracking> ListDoiTuongChonTrackings
@@ -230,7 +236,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Analysis
                             double kinhDo = Convert.ToDouble(diemGiamSats_GT[i].KinhDo);
                             PointLatLng point = new PointLatLng(vido, kinhDo);
 
-                            AddMarker(point, diemGiamSats_GT[i].MaSoDiemGS.ToString(), diemGiamSats_GT[i].MoTaDiemGS, bmp, "Cam giao thông");
+                            AddMarker(point, diemGiamSats_GT[i].MaSoDiemGS.ToString(), diemGiamSats_GT[i].MoTaDiemGS, bmp, Lang.T("Cam giao thông"));
                         }
                     }
                 }
@@ -440,9 +446,9 @@ namespace STM_KhaiThac_AnNinh.Forms.Analysis
                     styleBienSo.Width = 33;
                     styleAnNinh.Width = 34;
 
-                    AppState.configs.isKhuonMatBCCapNhat = true;
-                    AppState.configs.isBienSoBCCapNhat = true;
-                    AppState.configs.isAnNinhBCCapNhat = true;
+                    live.ReceiveFaces = true;
+                    live.ReceivePlates = true;
+                    live.ReceiveSecurity = true;
                 }
                 else if (cbxLoaiHienThi.SelectedIndex == 1)
                 {
@@ -451,9 +457,9 @@ namespace STM_KhaiThac_AnNinh.Forms.Analysis
                     styleBienSo.Width = 50;
                     styleAnNinh.Width = 0;
 
-                    AppState.configs.isKhuonMatBCCapNhat = true;
-                    AppState.configs.isBienSoBCCapNhat = true;
-                    AppState.configs.isAnNinhBCCapNhat = false;
+                    live.ReceiveFaces = true;
+                    live.ReceivePlates = true;
+                    live.ReceiveSecurity = false;
                 }
                 else if (cbxLoaiHienThi.SelectedIndex == 2)
                 {
@@ -461,9 +467,9 @@ namespace STM_KhaiThac_AnNinh.Forms.Analysis
                     styleKhuonMat.Width = 50;
                     styleBienSo.Width = 0;
                     styleAnNinh.Width = 50;
-                    AppState.configs.isKhuonMatBCCapNhat = true;
-                    AppState.configs.isBienSoBCCapNhat = false;
-                    AppState.configs.isAnNinhBCCapNhat = true;
+                    live.ReceiveFaces = true;
+                    live.ReceivePlates = false;
+                    live.ReceiveSecurity = true;
                 }
                 else if (cbxLoaiHienThi.SelectedIndex == 3)
                 {
@@ -471,36 +477,36 @@ namespace STM_KhaiThac_AnNinh.Forms.Analysis
                     styleKhuonMat.Width = 0;
                     styleBienSo.Width = 50;
                     styleAnNinh.Width = 50;
-                    AppState.configs.isKhuonMatBCCapNhat = false;
-                    AppState.configs.isBienSoBCCapNhat = true;
-                    AppState.configs.isAnNinhBCCapNhat = true;
+                    live.ReceiveFaces = false;
+                    live.ReceivePlates = true;
+                    live.ReceiveSecurity = true;
                 }
                 else if (cbxLoaiHienThi.SelectedIndex == 4)
                 {
                     styleKhuonMat.Width = 100;
                     styleBienSo.Width = 0;
                     styleAnNinh.Width = 0;
-                    AppState.configs.isKhuonMatBCCapNhat = true;
-                    AppState.configs.isBienSoBCCapNhat = false;
-                    AppState.configs.isAnNinhBCCapNhat = false;
+                    live.ReceiveFaces = true;
+                    live.ReceivePlates = false;
+                    live.ReceiveSecurity = false;
                 }
                 else if (cbxLoaiHienThi.SelectedIndex == 5)
                 {
                     styleKhuonMat.Width = 0;
                     styleBienSo.Width = 100;
                     styleAnNinh.Width = 0;
-                    AppState.configs.isKhuonMatBCCapNhat = false;
-                    AppState.configs.isBienSoBCCapNhat = true;
-                    AppState.configs.isAnNinhBCCapNhat = false;
+                    live.ReceiveFaces = false;
+                    live.ReceivePlates = true;
+                    live.ReceiveSecurity = false;
                 }
                 else if (cbxLoaiHienThi.SelectedIndex == 6)
                 {
                     styleKhuonMat.Width = 0;
                     styleBienSo.Width = 0;
                     styleAnNinh.Width = 100;
-                    AppState.configs.isKhuonMatBCCapNhat = false;
-                    AppState.configs.isBienSoBCCapNhat = false;
-                    AppState.configs.isAnNinhBCCapNhat = true;
+                    live.ReceiveFaces = false;
+                    live.ReceivePlates = false;
+                    live.ReceiveSecurity = true;
                 }
 
             }
@@ -524,20 +530,18 @@ namespace STM_KhaiThac_AnNinh.Forms.Analysis
                 {
                     styleBanDoSo.Height = 75;
                     styleCanhBao.Height = 25;
-                    AppState.configs.isDangChayBaoCaoCapNhatBanDoSo = true;
-                    AppState.configs.isKhuonMatBCCapNhat = true;
-                    AppState.configs.isBienSoBCCapNhat = true;
-                    AppState.configs.isAnNinhBCCapNhat = true;
+                    live.ReceiveFaces = true;
+                    live.ReceivePlates = true;
+                    live.ReceiveSecurity = true;
                     cbxLoaiHienThi.SelectedIndex = 0;
                 }
                 else
                 {
                     styleBanDoSo.Height = 100;
                     styleCanhBao.Height = 0;
-                    AppState.configs.isDangChayBaoCaoCapNhatBanDoSo = false;
-                    AppState.configs.isKhuonMatBCCapNhat = false;
-                    AppState.configs.isBienSoBCCapNhat = false;
-                    AppState.configs.isAnNinhBCCapNhat = false;
+                    live.ReceiveFaces = false;
+                    live.ReceivePlates = false;
+                    live.ReceiveSecurity = false;
                     cbxLoaiHienThi.SelectedIndex = 0;
                 }
             }
@@ -570,11 +574,11 @@ namespace STM_KhaiThac_AnNinh.Forms.Analysis
             {
                 this.Invoke((MethodInvoker)delegate
                 {
-                    while (AppState.configs.listKhuonMatsBCCapNhat.Count > 0)
+                    while (live.Faces.Count > 0)
                     {
                         try
                         {
-                            string data = (string)AppState.configs.listKhuonMatsBCCapNhat.Dequeue();
+                            string data = (string)live.Faces.Dequeue();
 
                             MQTT_WebBaoCao_KM mqtt_WebBaoCao_KM = JsonConvert.DeserializeObject<MQTT_WebBaoCao_KM>(data);
                             if (mqtt_WebBaoCao_KM.isThemMoi)
@@ -634,11 +638,11 @@ namespace STM_KhaiThac_AnNinh.Forms.Analysis
             {
                 this.Invoke((MethodInvoker)delegate
                 {
-                    while (AppState.configs.listBienSosBCCapNhat.Count > 0)
+                    while (live.Plates.Count > 0)
                     {
                         try
                         {
-                            string data = (string)AppState.configs.listBienSosBCCapNhat.Dequeue();
+                            string data = (string)live.Plates.Dequeue();
 
                             KetQuaKhuonMat mqtt_WebBaoCao_BS = JsonConvert.DeserializeObject<KetQuaKhuonMat>(data);
 
@@ -668,11 +672,11 @@ namespace STM_KhaiThac_AnNinh.Forms.Analysis
             {
                 this.Invoke((MethodInvoker)delegate
                 {
-                    while (AppState.configs.listBienSosBCCapNhat.Count > 0)
+                    while (live.Plates.Count > 0)
                     {
                         try
                         {
-                            string data = (string)AppState.configs.listBienSosBCCapNhat.Dequeue();
+                            string data = (string)live.Plates.Dequeue();
 
                             MQTT_WebBaoCao_BS mqtt_WebBaoCao_BS = JsonConvert.DeserializeObject<MQTT_WebBaoCao_BS>(data);
 

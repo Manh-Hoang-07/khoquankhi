@@ -16,6 +16,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Main
         public frmQuestion()
         {
             InitializeComponent();
+            Lang.Apply(this);
 
             lblTieuDe.BackColor = StaticPool.SilverSeaColors.Color_PanelTop;
             this.BackColor = StaticPool.SilverSeaColors.Color_PanelTop;

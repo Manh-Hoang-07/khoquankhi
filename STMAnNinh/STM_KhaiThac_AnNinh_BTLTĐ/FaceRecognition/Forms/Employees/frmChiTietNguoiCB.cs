@@ -35,6 +35,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Employees
         public frmChiTietNguoiCB()
         {
             InitializeComponent();
+            Lang.Apply(this);
             if (StaticPool.language == "en-US")
             {
                 Text = "Person information";
