@@ -1,0 +1,258 @@
+using System;
+using System.Diagnostics;
+using System.Globalization;
+using System.IO;
+using System.Net;
+using System.Threading.Tasks;
+using System.Windows.Forms;
+using Newtonsoft.Json;
+using Newtonsoft.Json.Linq;
+using Pg;
+using RestSharp;
+using STM_AnNinh.Core.Reports;
+using STM_AnNinh.Data.Repository;
+
+namespace STM_AnNinh.Core.Video
+{
+    /// <summary>
+    /// Xem video quanh thời điểm sự kiện (chuyển từ phần mềm khai thác): tìm file ghi hình bắt đầu gần nhất trước sự kiện trong CSDL VMS,
+    /// lấy token của máy VMS rồi mở VLC phát đoạn từ vài giây trước đến vài giây sau sự kiện. File VMS ghi 15 phút một file; nếu sự kiện nằm
+    /// sau thời điểm file gần nhất ghi xong (file chứa sự kiện đang ghi dở) thì báo chưa có video, không phát nhầm cuối file cũ.
+    /// Cấu hình ở mục "video" của connection.json (<see cref="VideoPlaybackConfig"/>).
+    /// </summary>
+    public static class EventVideoPlayer
+    {
+        static readonly string Title = ReportText.T("Xem video", "View video");
+        static Db vmsDb;
+        static string vmsDbKey;
+
+        /// <summary>Đã khai báo CSDL ghi hình hay chưa (ẩn / khóa nút "Xem video" khi chưa có).</summary>
+        public static bool IsConfigured
+        {
+            get
+            {
+                var v = Config;
+                return v != null && v.HasVmsDatabase;
+            }
+        }
+
+        static VideoPlaybackConfig Config
+        {
+            get
+            {
+                ConnectionConfig cc = DatabaseBootstrap.Current;
+                return cc == null ? null : cc.Video;
+            }
+        }
+
+        public static async Task PlayAsync(IWin32Window owner, EventItem e)
+        {
+            if (e == null) return;
+            if (AppState.configs != null && !AppState.configs.Can("video.view"))
+            {
+                Info(owner, ReportText.T("Bạn không có quyền xem video.", "You are not allowed to view video."));
+                return;
+            }
+            VideoPlaybackConfig cfg = Config;
+            if (cfg == null || !cfg.HasVmsDatabase)
+            {
+                Info(owner, ReportText.T("Chưa cấu hình máy VMS (Cấu hình cơ sở dữ liệu, tab \"VMS (xem video)\"; lưu ở ", "The VMS is not configured (database settings, \"VMS (xem video)\" tab; saved in ") + ConnectionConfigStore.FilePath + ").");
+                return;
+            }
+            string vlc = FindVlc(cfg.VlcPath);
+            if (vlc == null)
+            {
+                Info(owner, ReportText.T("Không tìm thấy trình phát VLC", "VLC player not found") + (string.IsNullOrWhiteSpace(cfg.VlcPath) ? "." : ": " + cfg.VlcPath));
+                return;
+            }
+
+            int point = e.PointCode;
+            string camera = e.CameraName;
+            DateTime at = e.Time;
+            try
+            {
+                SaveProtectedSecrets(cfg);
+                var repo = new RecordingFileRepository(AppState.configs.db, VmsDb(cfg));
+                RecordingFile file = await Task.Run(() => repo.GetLatestBefore(point, camera, at));
+                // máy VMS = máy chủ khai báo ở tab "VMS (xem video)" của Cấu hình cơ sở dữ liệu
+                string vmsIp = cfg.VmsDbHost.Trim();
+                if (file == null)
+                {
+                    Configuration.logger.Warning("[XemVideo] Không có file ghi hình cho điểm GS {Point} ({Cam}) lúc {At}", point, camera, at);
+                    Info(owner, ReportText.T("Không có file ghi hình của camera này tại thời điểm ", "There is no recording of this camera at ") + at.ToString("dd/MM/yyyy HH:mm:ss") + ".");
+                    return;
+                }
+                if (at > file.LastWriteTime.AddSeconds(3))
+                {
+                    Info(owner, ReportText.T("Đoạn ghi hình chứa sự kiện lúc ", "The recording containing the event at ") + at.ToString("HH:mm:ss")
+                        + ReportText.T(" chưa được lưu (file gần nhất chỉ ghi tới ", " has not been saved yet (the latest file ends at ") + file.LastWriteTime.ToString("HH:mm:ss")
+                        + ReportText.T("). File ghi hình 15 phút một file, hãy thử lại sau khi file đó ghi xong.", "). Recordings are split every 15 minutes, please try again later."));
+                    return;
+                }
+                string token = await Task.Run(() => GetToken(vmsIp, cfg.VmsUser, cfg.VmsPassword));
+                if (string.IsNullOrEmpty(token))
+                {
+                    Info(owner, ReportText.T("Không lấy được token đăng nhập máy ghi hình ", "Could not sign in to the recorder ") + vmsIp
+                        + ReportText.T(" nên không phát được video (xem chi tiết trong thư mục logs).", ", so the video cannot be played (see the logs folder)."));
+                    return;
+                }
+
+                string url = ("http://" + vmsIp + ":10248/record/" + file.Location).Replace(@"\", "/");
+                double second = (at - file.CreationTime).TotalSeconds;
+                int start = (int)Math.Max(0, Math.Floor(second - Math.Max(0, cfg.SecondsBefore)));
+                int stop = (int)Math.Ceiling(Math.Max(second, 0) + Math.Max(1, cfg.SecondsAfter));
+                Configuration.logger.Information("[XemVideo] sự kiện tại giây {Event} của {Url}, phát từ {Start} đến {Stop}", second, url, start, stop);
+
+                // cắt riêng đoạn quanh sự kiện để VLC chỉ hiện đúng đoạn đó (không phải cả file 15 phút); cắt không được thì phát thẳng từ máy VMS
+                string source = url + "?token=" + Uri.EscapeDataString(token);
+                string clip = await Task.Run(() => CutClip(source, start, stop - start, "diem" + point + "_" + at.ToString("yyyyMMdd_HHmmss")));
+                string play = clip != null
+                    ? "\"" + clip + "\""
+                    : "--start-time=" + start.ToString(CultureInfo.InvariantCulture) + " --stop-time=" + stop.ToString(CultureInfo.InvariantCulture) + " \"" + source + "\"";
+
+                Process.Start(new ProcessStartInfo
+                {
+                    FileName = vlc,
+                    WorkingDirectory = Path.GetDirectoryName(vlc),
+                    Arguments = "--play-and-exit " + play,
+                    UseShellExecute = false,
+                });
+            }
+            catch (Exception ex)
+            {
+                Configuration.logger.Error(ex, "[XemVideo] Lỗi khi xem video");
+                MessageBox.Show(owner, ex.Message, Title, MessageBoxButtons.OK, MessageBoxIcon.Warning);
+            }
+        }
+
+        /// <summary>
+        /// Dùng ffmpeg.exe cạnh phần mềm cắt đoạn [start, start + seconds] của file ghi hình về thư mục tạm. Nén lại hình để đoạn cắt dài
+        /// đúng số giây yêu cầu (chép nguyên luồng thì bị kéo về khung hình chính, dài hơn vài giây). null nếu không cắt được. Không ghi token vào log.
+        /// </summary>
+        static string CutClip(string source, int start, int seconds, string name)
+        {
+            try
+            {
+                string ffmpeg = Path.Combine(Application.StartupPath, "ffmpeg.exe");
+                if (!File.Exists(ffmpeg)) return null;
+                string dir = Path.Combine(Path.GetTempPath(), "STM_Video");
+                Directory.CreateDirectory(dir);
+                foreach (string old in Directory.GetFiles(dir, "*.mp4"))
+                {
+                    // dọn đoạn cắt của hôm trước; file đang mở thì để lại
+                    try { if (File.GetLastWriteTime(old) < DateTime.Now.AddDays(-1)) File.Delete(old); } catch { }
+                }
+                string output = Path.Combine(dir, name + "_" + DateTime.Now.ToString("HHmmssfff") + ".mp4");
+
+                // -ss đặt TRƯỚC -i: nhảy thẳng tới đoạn cần, không tải cả file
+                var psi = new ProcessStartInfo(ffmpeg, "-nostdin -loglevel error -y -ss " + start.ToString(CultureInfo.InvariantCulture) + " -i \"" + source + "\""
+                    + " -t " + seconds.ToString(CultureInfo.InvariantCulture) + " -c:v libx264 -preset ultrafast -crf 23 -pix_fmt yuv420p -c:a aac -movflags +faststart \"" + output + "\"")
+                {
+                    UseShellExecute = false,
+                    CreateNoWindow = true,
+                    RedirectStandardError = true,
+                };
+                using (var p = Process.Start(psi))
+                {
+                    Task<string> error = p.StandardError.ReadToEndAsync();
+                    if (!p.WaitForExit(30000))
+                    {
+                        p.Kill();
+                        Configuration.logger.Warning("[XemVideo] ffmpeg cắt đoạn quá 30 giây, phát thẳng từ máy VMS");
+                        return null;
+                    }
+                    if (p.ExitCode == 0 && File.Exists(output) && new FileInfo(output).Length > 0) return output;
+                    string detail = error.Result.Replace(source, source.Split('?')[0]);
+                    Configuration.logger.Warning("[XemVideo] ffmpeg không cắt được (mã {Code}): {Error}", p.ExitCode, detail.Trim());
+                    return null;
+                }
+            }
+            catch (Exception ex)
+            {
+                Configuration.logger.Warning("[XemVideo] Lỗi cắt đoạn video: {Error}", ex.Message);
+                return null;
+            }
+        }
+
+        static void Info(IWin32Window owner, string msg)
+        {
+            MessageBox.Show(owner, msg, Title, MessageBoxButtons.OK, MessageBoxIcon.Information);
+        }
+
+        /// <summary>Một kết nối CSDL VMS dùng lại cho các lần bấm; đổi cấu hình thì tạo lại.</summary>
+        static Db VmsDb(VideoPlaybackConfig cfg)
+        {
+            string key = cfg.VmsDbHost + "|" + cfg.VmsDbPort + "|" + cfg.VmsDbName + "|" + cfg.VmsDbUsername + "|" + cfg.VmsDbPasswordProtected;
+            if (vmsDb == null || key != vmsDbKey)
+            {
+                vmsDb = new Db(cfg.ToPgOptions());
+                vmsDbKey = key;
+            }
+            return vmsDb;
+        }
+
+        /// <summary>Mật khẩu gõ dạng rõ vào connection.json: mã hóa DPAPI rồi ghi lại file.</summary>
+        static void SaveProtectedSecrets(VideoPlaybackConfig cfg)
+        {
+            if (!cfg.HasPlainSecrets) return;
+            try
+            {
+                cfg.ProtectSecrets();
+                ConnectionConfig onDisk = ConnectionConfigStore.Load();
+                if (onDisk != null && onDisk.Video != null)
+                {
+                    onDisk.Video.ProtectSecrets();
+                    ConnectionConfigStore.Save(onDisk);
+                }
+            }
+            catch (Exception ex)
+            {
+                Configuration.logger.Error("[XemVideo] Không mã hóa lại được mật khẩu trong connection.json: " + ex.Message);
+            }
+        }
+
+        static string FindVlc(string configured)
+        {
+            if (!string.IsNullOrWhiteSpace(configured)) return File.Exists(configured) ? configured : null;
+            foreach (var folder in new[] { Environment.SpecialFolder.ProgramFiles, Environment.SpecialFolder.ProgramFilesX86 })
+            {
+                string p = Path.Combine(Environment.GetFolderPath(folder), "VideoLAN", "VLC", "vlc.exe");
+                if (File.Exists(p)) return p;
+            }
+            return null;
+        }
+
+        /// <summary>Đăng nhập API VMS (POST http://host:10243/vms/get_token); null nếu không lấy được. Không ghi token / mật khẩu vào log.</summary>
+        static string GetToken(string host, string user, string password)
+        {
+            try
+            {
+                if (string.IsNullOrEmpty(password))
+                {
+                    Configuration.logger.Warning("[XemVideo] Chưa cấu hình mật khẩu VMS (vmsPassword trong mục video của connection.json).");
+                    return null;
+                }
+                var client = new RestClient("http://" + host + ":10243") { Timeout = 5000 };
+                var request = new RestRequest("/vms/get_token", Method.POST);
+                request.AddParameter("application/json", JsonConvert.SerializeObject(new { username = user, password }), ParameterType.RequestBody);
+                var response = client.Execute(request);
+                if (response.StatusCode != HttpStatusCode.OK || string.IsNullOrEmpty(response.Content))
+                {
+                    Configuration.logger.Warning("[XemVideo] get_token thất bại: HTTP {Status} {Error}", (int)response.StatusCode, response.ErrorMessage);
+                    return null;
+                }
+                var json = JObject.Parse(response.Content);
+                var data = json["data"];
+                string token = data == null ? null : (string)data["token"];
+                if (string.IsNullOrEmpty(token))
+                    Configuration.logger.Warning("[XemVideo] get_token không trả token: code={Code}, msg={Msg}", (string)json["code"], (string)json["msg"]);
+                return token;
+            }
+            catch (Exception ex)
+            {
+                Configuration.logger.Error(ex, "[XemVideo] Lỗi lấy token VMS");
+                return null;
+            }
+        }
+    }
+}

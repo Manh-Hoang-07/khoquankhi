@@ -1,0 +1,6 @@
+/* ô bắt buộc và lỗi dưới ô (đi cùng /js/field-validator.js) */
+label.is-required::after { content: " *"; color: #d32f2f; }
+.field-error { color: #d32f2f; font-size: 12.5px; margin-top: 4px; text-align: left; }
+.has-field-error.form-control,
+.has-field-error .form-control,
+.has-field-error .input-group-addon { border-color: #d32f2f !important; }

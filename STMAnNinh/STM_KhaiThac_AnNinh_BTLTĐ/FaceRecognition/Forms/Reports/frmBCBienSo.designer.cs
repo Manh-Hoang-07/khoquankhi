@@ -46,28 +46,16 @@
             this.cbxMauBien = new System.Windows.Forms.ComboBox();
             this.label2 = new System.Windows.Forms.Label();
             this.cbxMauXe = new System.Windows.Forms.ComboBox();
-            this.flowActions = new System.Windows.Forms.FlowLayoutPanel();
             this.label11 = new System.Windows.Forms.Label();
             this.cbxHienThi_BS = new System.Windows.Forms.ComboBox();
             this.label4 = new System.Windows.Forms.Label();
             this.cbxSapXep_BS = new System.Windows.Forms.ComboBox();
-            this.btnFind = new System.Windows.Forms.Button();
-            this.btnXuatExcell = new System.Windows.Forms.Button();
-            this.btnPDF = new System.Windows.Forms.Button();
+            this.btnFind = new FontAwesome.Sharp.IconButton();
+            this.btnXuatExcell = new System.Windows.Forms.ToolStripMenuItem();
+            this.btnPDF = new System.Windows.Forms.ToolStripMenuItem();
             this.btnHienChonTracking = new System.Windows.Forms.Button();
             this.btnTracking = new System.Windows.Forms.Button();
             this.btnLayLaiDuLieu = new System.Windows.Forms.Button();
-            this.panelHidden = new System.Windows.Forms.Panel();
-            this.dtpDateFrom = new System.Windows.Forms.DateTimePicker();
-            this.dtpDateTo = new System.Windows.Forms.DateTimePicker();
-            this.dtpTimeFrom = new System.Windows.Forms.DateTimePicker();
-            this.dtpTimeTo = new System.Windows.Forms.DateTimePicker();
-            this.labelFrom = new System.Windows.Forms.Label();
-            this.labelTo = new System.Windows.Forms.Label();
-            this.cbxTime = new System.Windows.Forms.ComboBox();
-            this.cbxTinh = new System.Windows.Forms.ComboBox();
-            this.label3 = new System.Windows.Forms.Label();
-            this.picTemp = new System.Windows.Forms.PictureBox();
             this.panelBody = new System.Windows.Forms.Panel();
             this.picLoading = new System.Windows.Forms.PictureBox();
             this.dataGridView = new System.Windows.Forms.DataGridView();
@@ -126,7 +114,7 @@
             this.tablePreview = new System.Windows.Forms.TableLayoutPanel();
             this.lblTieuDe = new System.Windows.Forms.Label();
             this.panelViewAnh = new System.Windows.Forms.Panel();
-            this.picAnh = new System.Windows.Forms.PictureBox();
+            this.picAnh = new STM_KhaiThac_AnNinh.Controls.Reports.ZoomPictureBox();
             this.panelXemAnh = new System.Windows.Forms.Panel();
             this.chromiumWebBrowser1 = new CefSharp.WinForms.ChromiumWebBrowser();
             this.panelPlate = new System.Windows.Forms.Panel();
@@ -136,13 +124,10 @@
             this.lblChiTietLoaiXe = new System.Windows.Forms.Label();
             this.lblChiTietMauBien = new System.Windows.Forms.Label();
             this.lblChiTietMauXe = new System.Windows.Forms.Label();
-            this.flowImageActions = new System.Windows.Forms.FlowLayoutPanel();
-            this.btnLui = new System.Windows.Forms.Button();
-            this.btnTien = new System.Windows.Forms.Button();
-            this.btnBatZoom = new System.Windows.Forms.Button();
-            this.btnVideo = new System.Windows.Forms.Button();
-            this.btnCopyAnh = new System.Windows.Forms.Button();
-            this.btnCopyAnhGoc = new System.Windows.Forms.Button();
+            this.btnBatZoom = new FontAwesome.Sharp.IconButton();
+            this.btnVideo = new FontAwesome.Sharp.IconButton();
+            this.btnCopyAnh = new System.Windows.Forms.ToolStripMenuItem();
+            this.btnCopyAnhGoc = new System.Windows.Forms.ToolStripMenuItem();
             this.panelFooter = new System.Windows.Forms.Panel();
             this.pager = new STM_KhaiThac_AnNinh.Controls.Reports.ReportPager();
             this.lblTotal = new System.Windows.Forms.Label();
@@ -156,20 +141,40 @@
             this.saveFileDialog2 = new System.Windows.Forms.SaveFileDialog();
             this.saveFileDialog3 = new System.Windows.Forms.SaveFileDialog();
             this.timkiemWorker = new System.ComponentModel.BackgroundWorker();
+            this.cellCamera = new System.Windows.Forms.TableLayoutPanel();
+            this.cellBienSo = new System.Windows.Forms.TableLayoutPanel();
+            this.cellLoaiXe = new System.Windows.Forms.TableLayoutPanel();
+            this.cellMauBien = new System.Windows.Forms.TableLayoutPanel();
+            this.cellMauXe = new System.Windows.Forms.TableLayoutPanel();
+            this.cellHienThi_BS = new System.Windows.Forms.TableLayoutPanel();
+            this.cellSapXep_BS = new System.Windows.Forms.TableLayoutPanel();
+            this.menuExport = new System.Windows.Forms.ContextMenuStrip(this.components);
+            this.btnExport = new FontAwesome.Sharp.IconButton();
+            this.lblCameraBS = new System.Windows.Forms.Label();
+            this.lblDoiTuongBS = new System.Windows.Forms.Label();
+            this.lblCameraKey = new System.Windows.Forms.Label();
+            this.lblLoaiXeKey = new System.Windows.Forms.Label();
+            this.lblMauXeKey = new System.Windows.Forms.Label();
+            this.lblMauBienKey = new System.Windows.Forms.Label();
+            this.lblDoiTuongKey = new System.Windows.Forms.Label();
+            this.tblInfo = new System.Windows.Forms.TableLayoutPanel();
+            this.tblActions = new System.Windows.Forms.TableLayoutPanel();
+            this.btnDetail = new FontAwesome.Sharp.IconButton();
+            this.btnRegPlate = new FontAwesome.Sharp.IconButton();
+            this.btnSaveImage = new FontAwesome.Sharp.IconButton();
+            this.menuSaveImage = new System.Windows.Forms.ContextMenuStrip(this.components);
+            this.btnSort = new FontAwesome.Sharp.IconButton();
+            this.menuSort = new System.Windows.Forms.ContextMenuStrip(this.components);
             this.panelFilter.SuspendLayout();
             this.flowFilter.SuspendLayout();
-            this.flowActions.SuspendLayout();
-            this.panelHidden.SuspendLayout();
             this.panelBody.SuspendLayout();
             this.panelPreview.SuspendLayout();
             this.tablePreview.SuspendLayout();
             this.panelViewAnh.SuspendLayout();
             this.panelXemAnh.SuspendLayout();
             this.panelPlate.SuspendLayout();
-            this.flowImageActions.SuspendLayout();
             this.panelFooter.SuspendLayout();
             this.contextMenuStrip1.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.picTemp)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.picLoading)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.dataGridView)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.picAnh)).BeginInit();
@@ -201,14 +206,13 @@
             this.panelFilter.BackColor = System.Drawing.Color.White;
             this.panelFilter.Dock = System.Windows.Forms.DockStyle.Top;
             this.panelFilter.Location = new System.Drawing.Point(0, 0);
-            this.panelFilter.Size = new System.Drawing.Size(1280, 192);
             this.panelFilter.TabIndex = 0;
-            this.panelFilter.Controls.Add(this.panelHidden);
             this.panelFilter.Controls.Add(this.textBox1);
-            this.panelFilter.Controls.Add(this.flowActions);
+            this.panelFilter.Name = "panelFilter";
+            this.panelFilter.Padding = new System.Windows.Forms.Padding(16, 10, 8, 4);
+            this.panelFilter.Size = new System.Drawing.Size(1280, 180);
             this.panelFilter.Controls.Add(this.flowFilter);
             this.panelFilter.Controls.Add(this.time);
-            this.panelFilter.Name = "panelFilter";
             // 
             // time
             // 
@@ -216,10 +220,10 @@
             this.time.AutoSizeMode = System.Windows.Forms.AutoSizeMode.GrowAndShrink;
             this.time.BackColor = System.Drawing.Color.White;
             this.time.Font = new System.Drawing.Font("Segoe UI", 9.5F);
-            this.time.Location = new System.Drawing.Point(16, 10);
             this.time.Size = new System.Drawing.Size(560, 90);
             this.time.TabIndex = 1;
             this.time.Name = "time";
+            this.time.Dock = System.Windows.Forms.DockStyle.Top;
             // 
             // textBox1
             // 
@@ -233,36 +237,40 @@
             // 
             // flowFilter
             // 
-            this.flowFilter.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) | System.Windows.Forms.AnchorStyles.Right)));
-            this.flowFilter.Location = new System.Drawing.Point(16, 106);
-            this.flowFilter.Size = new System.Drawing.Size(1248, 32);
             this.flowFilter.TabIndex = 2;
-            this.flowFilter.WrapContents = false;
-            this.flowFilter.Controls.Add(this.label7);
-            this.flowFilter.Controls.Add(this.cbxCamera);
-            this.flowFilter.Controls.Add(this.label6);
-            this.flowFilter.Controls.Add(this.txtBienSo);
-            this.flowFilter.Controls.Add(this.label10);
-            this.flowFilter.Controls.Add(this.cbxLoaiXe);
-            this.flowFilter.Controls.Add(this.label1);
-            this.flowFilter.Controls.Add(this.cbxMauBien);
-            this.flowFilter.Controls.Add(this.label2);
-            this.flowFilter.Controls.Add(this.cbxMauXe);
+            this.flowFilter.WrapContents = true;
             this.flowFilter.Name = "flowFilter";
+            this.flowFilter.Controls.Add(this.cellCamera);
+            this.flowFilter.Controls.Add(this.cellBienSo);
+            this.flowFilter.Controls.Add(this.cellLoaiXe);
+            this.flowFilter.Controls.Add(this.cellMauBien);
+            this.flowFilter.Controls.Add(this.cellMauXe);
+            this.flowFilter.Controls.Add(this.cellHienThi_BS);
+            this.flowFilter.Controls.Add(this.btnFind);
+            this.flowFilter.Controls.Add(this.btnSort);
+            this.flowFilter.Controls.Add(this.cellSapXep_BS);
+            this.flowFilter.Controls.Add(this.btnExport);
+            this.flowFilter.Controls.Add(this.btnHienChonTracking);
+            this.flowFilter.Controls.Add(this.btnTracking);
+            this.flowFilter.Controls.Add(this.btnLayLaiDuLieu);
+            this.flowFilter.AutoSize = true;
+            this.flowFilter.AutoSizeMode = System.Windows.Forms.AutoSizeMode.GrowAndShrink;
+            this.flowFilter.Dock = System.Windows.Forms.DockStyle.Top;
+            this.flowFilter.Margin = new System.Windows.Forms.Padding(0, 0, 0, 0);
+            this.flowFilter.Padding = new System.Windows.Forms.Padding(0, 6, 0, 0);
             // 
             // label7
             // 
             this.label7.AutoSize = true;
-            this.label7.ForeColor = System.Drawing.Color.FromArgb(33, 43, 60);
-            this.label7.Location = new System.Drawing.Point(0, 0);
+            this.label7.ForeColor = System.Drawing.Color.FromArgb(118, 128, 142);
             this.label7.Text = "Camera";
-            this.label7.Margin = new System.Windows.Forms.Padding(0, 7, 6, 0);
+            this.label7.Margin = new System.Windows.Forms.Padding(0, 0, 0, 3);
             this.label7.Name = "label7";
             // 
             // cbxCamera
             // 
             this.cbxCamera.Font = new System.Drawing.Font("Segoe UI", 9.5F);
-            this.cbxCamera.Margin = new System.Windows.Forms.Padding(0, 0, 14, 0);
+            this.cbxCamera.Margin = new System.Windows.Forms.Padding(0, 0, 0, 0);
             this.cbxCamera.Size = new System.Drawing.Size(220, 25);
             this.cbxCamera.TabIndex = 3;
             this.cbxCamera.SelectedIndexChanged += new System.EventHandler(this.cbxCamera_SelectedIndexChanged);
@@ -271,17 +279,16 @@
             // label6
             // 
             this.label6.AutoSize = true;
-            this.label6.ForeColor = System.Drawing.Color.FromArgb(33, 43, 60);
-            this.label6.Location = new System.Drawing.Point(0, 0);
+            this.label6.ForeColor = System.Drawing.Color.FromArgb(118, 128, 142);
             this.label6.Text = "Biển số";
-            this.label6.Margin = new System.Windows.Forms.Padding(0, 7, 6, 0);
+            this.label6.Margin = new System.Windows.Forms.Padding(0, 0, 0, 3);
             this.label6.Name = "label6";
             // 
             // txtBienSo
             // 
             this.txtBienSo.CharacterCasing = System.Windows.Forms.CharacterCasing.Upper;
             this.txtBienSo.Font = new System.Drawing.Font("Segoe UI", 9.5F);
-            this.txtBienSo.Margin = new System.Windows.Forms.Padding(0, 0, 14, 0);
+            this.txtBienSo.Margin = new System.Windows.Forms.Padding(0, 0, 0, 0);
             STM_KhaiThac_AnNinh.Controls.AppTheme.SetPlaceholder(this.txtBienSo, "VD: 29A*123");
             this.txtBienSo.AutoSize = false;
             this.txtBienSo.Size = new System.Drawing.Size(140, 25);
@@ -292,16 +299,15 @@
             // label10
             // 
             this.label10.AutoSize = true;
-            this.label10.ForeColor = System.Drawing.Color.FromArgb(33, 43, 60);
-            this.label10.Location = new System.Drawing.Point(0, 0);
+            this.label10.ForeColor = System.Drawing.Color.FromArgb(118, 128, 142);
             this.label10.Text = "Loại xe";
-            this.label10.Margin = new System.Windows.Forms.Padding(0, 7, 6, 0);
+            this.label10.Margin = new System.Windows.Forms.Padding(0, 0, 0, 3);
             this.label10.Name = "label10";
             // 
             // cbxLoaiXe
             // 
             this.cbxLoaiXe.Font = new System.Drawing.Font("Segoe UI", 9.5F);
-            this.cbxLoaiXe.Margin = new System.Windows.Forms.Padding(0, 0, 14, 0);
+            this.cbxLoaiXe.Margin = new System.Windows.Forms.Padding(0, 0, 0, 0);
             this.cbxLoaiXe.Size = new System.Drawing.Size(120, 25);
             this.cbxLoaiXe.TabIndex = 5;
             this.cbxLoaiXe.Name = "cbxLoaiXe";
@@ -309,16 +315,15 @@
             // label1
             // 
             this.label1.AutoSize = true;
-            this.label1.ForeColor = System.Drawing.Color.FromArgb(33, 43, 60);
-            this.label1.Location = new System.Drawing.Point(0, 0);
+            this.label1.ForeColor = System.Drawing.Color.FromArgb(118, 128, 142);
             this.label1.Text = "Màu biển";
-            this.label1.Margin = new System.Windows.Forms.Padding(0, 7, 6, 0);
+            this.label1.Margin = new System.Windows.Forms.Padding(0, 0, 0, 3);
             this.label1.Name = "label1";
             // 
             // cbxMauBien
             // 
             this.cbxMauBien.Font = new System.Drawing.Font("Segoe UI", 9.5F);
-            this.cbxMauBien.Margin = new System.Windows.Forms.Padding(0, 0, 14, 0);
+            this.cbxMauBien.Margin = new System.Windows.Forms.Padding(0, 0, 0, 0);
             this.cbxMauBien.Size = new System.Drawing.Size(120, 25);
             this.cbxMauBien.TabIndex = 6;
             this.cbxMauBien.Name = "cbxMauBien";
@@ -326,52 +331,32 @@
             // label2
             // 
             this.label2.AutoSize = true;
-            this.label2.ForeColor = System.Drawing.Color.FromArgb(33, 43, 60);
-            this.label2.Location = new System.Drawing.Point(0, 0);
+            this.label2.ForeColor = System.Drawing.Color.FromArgb(118, 128, 142);
             this.label2.Text = "Màu xe";
-            this.label2.Margin = new System.Windows.Forms.Padding(0, 7, 6, 0);
+            this.label2.Margin = new System.Windows.Forms.Padding(0, 0, 0, 3);
             this.label2.Name = "label2";
             // 
             // cbxMauXe
             // 
             this.cbxMauXe.Font = new System.Drawing.Font("Segoe UI", 9.5F);
-            this.cbxMauXe.Margin = new System.Windows.Forms.Padding(0, 0, 14, 0);
+            this.cbxMauXe.Margin = new System.Windows.Forms.Padding(0, 0, 0, 0);
             this.cbxMauXe.Size = new System.Drawing.Size(130, 25);
             this.cbxMauXe.TabIndex = 7;
             this.cbxMauXe.Name = "cbxMauXe";
             // 
-            // flowActions
-            // 
-            this.flowActions.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) | System.Windows.Forms.AnchorStyles.Right)));
-            this.flowActions.Location = new System.Drawing.Point(16, 146);
-            this.flowActions.Size = new System.Drawing.Size(1248, 36);
-            this.flowActions.TabIndex = 8;
-            this.flowActions.WrapContents = false;
-            this.flowActions.Controls.Add(this.label11);
-            this.flowActions.Controls.Add(this.cbxHienThi_BS);
-            this.flowActions.Controls.Add(this.label4);
-            this.flowActions.Controls.Add(this.cbxSapXep_BS);
-            this.flowActions.Controls.Add(this.btnFind);
-            this.flowActions.Controls.Add(this.btnXuatExcell);
-            this.flowActions.Controls.Add(this.btnPDF);
-            this.flowActions.Controls.Add(this.btnHienChonTracking);
-            this.flowActions.Controls.Add(this.btnTracking);
-            this.flowActions.Controls.Add(this.btnLayLaiDuLieu);
-            this.flowActions.Name = "flowActions";
             // 
             // label11
             // 
             this.label11.AutoSize = true;
-            this.label11.ForeColor = System.Drawing.Color.FromArgb(33, 43, 60);
-            this.label11.Location = new System.Drawing.Point(0, 0);
+            this.label11.ForeColor = System.Drawing.Color.FromArgb(118, 128, 142);
             this.label11.Text = "Hiển thị";
-            this.label11.Margin = new System.Windows.Forms.Padding(0, 7, 6, 0);
+            this.label11.Margin = new System.Windows.Forms.Padding(0, 0, 0, 3);
             this.label11.Name = "label11";
             // 
             // cbxHienThi_BS
             // 
             this.cbxHienThi_BS.Font = new System.Drawing.Font("Segoe UI", 9.5F);
-            this.cbxHienThi_BS.Margin = new System.Windows.Forms.Padding(0, 0, 14, 0);
+            this.cbxHienThi_BS.Margin = new System.Windows.Forms.Padding(0, 0, 0, 0);
             this.cbxHienThi_BS.Size = new System.Drawing.Size(160, 25);
             this.cbxHienThi_BS.TabIndex = 9;
             this.cbxHienThi_BS.Name = "cbxHienThi_BS";
@@ -379,57 +364,60 @@
             // label4
             // 
             this.label4.AutoSize = true;
-            this.label4.ForeColor = System.Drawing.Color.FromArgb(33, 43, 60);
-            this.label4.Location = new System.Drawing.Point(0, 0);
+            this.label4.ForeColor = System.Drawing.Color.FromArgb(118, 128, 142);
             this.label4.Text = "Sắp xếp";
-            this.label4.Margin = new System.Windows.Forms.Padding(0, 7, 6, 0);
+            this.label4.Margin = new System.Windows.Forms.Padding(0, 0, 0, 3);
             this.label4.Name = "label4";
             // 
             // cbxSapXep_BS
             // 
             this.cbxSapXep_BS.Font = new System.Drawing.Font("Segoe UI", 9.5F);
-            this.cbxSapXep_BS.Margin = new System.Windows.Forms.Padding(0, 0, 18, 0);
+            this.cbxSapXep_BS.Margin = new System.Windows.Forms.Padding(0, 0, 0, 0);
             this.cbxSapXep_BS.Size = new System.Drawing.Size(160, 25);
             this.cbxSapXep_BS.TabIndex = 10;
             this.cbxSapXep_BS.Name = "cbxSapXep_BS";
             // 
             // btnFind
             // 
-            this.btnFind.Margin = new System.Windows.Forms.Padding(0, 0, 8, 0);
-            this.btnFind.Size = new System.Drawing.Size(140, 25);
-            this.btnFind.TabIndex = 11;
-            this.btnFind.Text = "Tìm kiếm";
-            this.btnFind.Click += new System.EventHandler(this.btnFind_Click);
-            this.btnFind.Name = "btnFind";
-            this.btnFind.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(79)))), ((int)(((byte)(159)))));
-            this.btnFind.FlatAppearance.BorderSize = 0;
+            this.btnFind.BackColor = System.Drawing.Color.FromArgb(0, 79, 159);
+            this.btnFind.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btnFind.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(0, 79, 159);
+            this.btnFind.FlatAppearance.MouseOverBackColor = System.Drawing.Color.FromArgb(0, 98, 196);
             this.btnFind.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnFind.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
             this.btnFind.ForeColor = System.Drawing.Color.White;
+            this.btnFind.IconChar = FontAwesome.Sharp.IconChar.MagnifyingGlass;
+            this.btnFind.IconColor = System.Drawing.Color.White;
+            this.btnFind.IconFont = FontAwesome.Sharp.IconFont.Auto;
+            this.btnFind.IconSize = 15;
+            this.btnFind.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.btnFind.Margin = new System.Windows.Forms.Padding(0, 20, 8, 4);
+            this.btnFind.Name = "btnFind";
+            this.btnFind.Padding = new System.Windows.Forms.Padding(6, 0, 4, 0);
+            this.btnFind.Size = new System.Drawing.Size(112, 27);
+            this.btnFind.TabIndex = 20;
+            this.btnFind.Text = "Tìm kiếm";
+            this.btnFind.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageBeforeText;
             this.btnFind.UseVisualStyleBackColor = false;
+            this.btnFind.Click += new System.EventHandler(this.btnFind_Click);
             // 
             // btnXuatExcell
             // 
-            this.btnXuatExcell.Margin = new System.Windows.Forms.Padding(0, 0, 8, 0);
-            this.btnXuatExcell.Size = new System.Drawing.Size(120, 25);
-            this.btnXuatExcell.TabIndex = 12;
+            this.btnXuatExcell.Name = "btnXuatExcell";
+            this.btnXuatExcell.Size = new System.Drawing.Size(150, 24);
             this.btnXuatExcell.Text = "Xuất Excel";
             this.btnXuatExcell.Click += new System.EventHandler(this.btnXuatExcell_Click);
-            this.btnXuatExcell.Name = "btnXuatExcell";
-            this.btnXuatExcell.UseVisualStyleBackColor = true;
             // 
             // btnPDF
             // 
-            this.btnPDF.Margin = new System.Windows.Forms.Padding(0, 0, 8, 0);
-            this.btnPDF.Size = new System.Drawing.Size(110, 25);
-            this.btnPDF.TabIndex = 13;
+            this.btnPDF.Name = "btnPDF";
+            this.btnPDF.Size = new System.Drawing.Size(150, 24);
             this.btnPDF.Text = "Xuất PDF";
             this.btnPDF.Click += new System.EventHandler(this.btnPDF_Click);
-            this.btnPDF.Name = "btnPDF";
-            this.btnPDF.UseVisualStyleBackColor = true;
             // 
             // btnHienChonTracking
             // 
-            this.btnHienChonTracking.Margin = new System.Windows.Forms.Padding(0, 0, 8, 0);
+            this.btnHienChonTracking.Margin = new System.Windows.Forms.Padding(0, 20, 8, 6);
             this.btnHienChonTracking.Size = new System.Drawing.Size(136, 25);
             this.btnHienChonTracking.TabIndex = 14;
             this.btnHienChonTracking.Text = "Chọn tracking";
@@ -439,7 +427,7 @@
             // 
             // btnTracking
             // 
-            this.btnTracking.Margin = new System.Windows.Forms.Padding(0, 0, 8, 0);
+            this.btnTracking.Margin = new System.Windows.Forms.Padding(0, 20, 8, 6);
             this.btnTracking.Size = new System.Drawing.Size(110, 25);
             this.btnTracking.TabIndex = 15;
             this.btnTracking.Text = "Tracking";
@@ -450,7 +438,7 @@
             // 
             // btnLayLaiDuLieu
             // 
-            this.btnLayLaiDuLieu.Margin = new System.Windows.Forms.Padding(0, 0, 8, 0);
+            this.btnLayLaiDuLieu.Margin = new System.Windows.Forms.Padding(0, 20, 8, 6);
             this.btnLayLaiDuLieu.Size = new System.Drawing.Size(140, 25);
             this.btnLayLaiDuLieu.TabIndex = 16;
             this.btnLayLaiDuLieu.Text = "Lấy lại dữ liệu";
@@ -458,97 +446,6 @@
             this.btnLayLaiDuLieu.Visible = false;
             this.btnLayLaiDuLieu.Name = "btnLayLaiDuLieu";
             this.btnLayLaiDuLieu.UseVisualStyleBackColor = true;
-            // 
-            // panelHidden
-            // 
-            this.panelHidden.Location = new System.Drawing.Point(0, 0);
-            this.panelHidden.Size = new System.Drawing.Size(10, 10);
-            this.panelHidden.Visible = false;
-            this.panelHidden.Controls.Add(this.dtpDateFrom);
-            this.panelHidden.Controls.Add(this.dtpTimeFrom);
-            this.panelHidden.Controls.Add(this.dtpDateTo);
-            this.panelHidden.Controls.Add(this.dtpTimeTo);
-            this.panelHidden.Controls.Add(this.labelFrom);
-            this.panelHidden.Controls.Add(this.labelTo);
-            this.panelHidden.Controls.Add(this.cbxTime);
-            this.panelHidden.Controls.Add(this.cbxTinh);
-            this.panelHidden.Controls.Add(this.label3);
-            this.panelHidden.Controls.Add(this.picTemp);
-            this.panelHidden.Name = "panelHidden";
-            // 
-            // dtpDateFrom
-            // 
-            this.dtpDateFrom.Format = System.Windows.Forms.DateTimePickerFormat.Short;
-            this.dtpDateFrom.Name = "dtpDateFrom";
-            // 
-            // dtpDateTo
-            // 
-            this.dtpDateTo.Format = System.Windows.Forms.DateTimePickerFormat.Short;
-            this.dtpDateTo.Name = "dtpDateTo";
-            // 
-            // dtpTimeFrom
-            // 
-            this.dtpTimeFrom.Format = System.Windows.Forms.DateTimePickerFormat.Time;
-            this.dtpTimeFrom.ShowUpDown = true;
-            this.dtpTimeFrom.Value = new System.DateTime(2000, 1, 1, 0, 0, 0, 0);
-            this.dtpTimeFrom.Name = "dtpTimeFrom";
-            // 
-            // dtpTimeTo
-            // 
-            this.dtpTimeTo.Format = System.Windows.Forms.DateTimePickerFormat.Time;
-            this.dtpTimeTo.ShowUpDown = true;
-            this.dtpTimeTo.Value = new System.DateTime(2000, 1, 1, 23, 59, 59, 0);
-            this.dtpTimeTo.Name = "dtpTimeTo";
-            // 
-            // labelFrom
-            // 
-            this.labelFrom.AutoSize = true;
-            this.labelFrom.ForeColor = System.Drawing.Color.FromArgb(33, 43, 60);
-            this.labelFrom.Location = new System.Drawing.Point(0, 0);
-            this.labelFrom.Text = "Từ";
-            this.labelFrom.Name = "labelFrom";
-            // 
-            // labelTo
-            // 
-            this.labelTo.AutoSize = true;
-            this.labelTo.ForeColor = System.Drawing.Color.FromArgb(33, 43, 60);
-            this.labelTo.Location = new System.Drawing.Point(0, 0);
-            this.labelTo.Text = "đến";
-            this.labelTo.Name = "labelTo";
-            // 
-            // cbxTime
-            // 
-            this.cbxTime.FormattingEnabled = true;
-            this.cbxTime.Items.AddRange(new object[] {
-            "Ngày",
-            "Tuần",
-            "Tháng",
-            "Quý",
-            "Năm"});
-            this.cbxTime.SelectedIndexChanged += new System.EventHandler(this.cbxTime_SelectedIndexChanged);
-            this.cbxTime.Name = "cbxTime";
-            // 
-            // cbxTinh
-            // 
-            this.cbxTinh.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
-            this.cbxTinh.FormattingEnabled = true;
-            this.cbxTinh.Items.AddRange(new object[] {
-            "Tất cả"});
-            this.cbxTinh.Name = "cbxTinh";
-            // 
-            // label3
-            // 
-            this.label3.AutoSize = true;
-            this.label3.ForeColor = System.Drawing.Color.FromArgb(33, 43, 60);
-            this.label3.Location = new System.Drawing.Point(0, 0);
-            this.label3.Text = "Tỉnh";
-            this.label3.Name = "label3";
-            // 
-            // picTemp
-            // 
-            this.picTemp.TabStop = false;
-            this.picTemp.Click += new System.EventHandler(this.picBienSo_Click);
-            this.picTemp.Name = "picTemp";
             // 
             // panelBody
             // 
@@ -650,6 +547,7 @@
             this.dataGridView.Size = new System.Drawing.Size(792, 476);
             this.dataGridView.TabIndex = 18;
             this.dataGridView.CellClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dataGridView1_CellClick);
+            this.dataGridView.CellDoubleClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dataGridView_CellDoubleClick);
             this.dataGridView.CellContentClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dataGridView_CellContentClick);
             this.dataGridView.CellMouseUp += new System.Windows.Forms.DataGridViewCellMouseEventHandler(this.dataGridView_CellMouseUp);
             this.dataGridView.KeyDown += new System.Windows.Forms.KeyEventHandler(this.dataGridView1_KeyDown);
@@ -1116,13 +1014,13 @@
             this.tablePreview.Controls.Add(this.lblTieuDe, 0, 0);
             this.tablePreview.Controls.Add(this.panelViewAnh, 0, 1);
             this.tablePreview.Controls.Add(this.panelPlate, 0, 2);
-            this.tablePreview.Controls.Add(this.flowImageActions, 0, 3);
+            this.tablePreview.Controls.Add(this.tblActions, 0, 3);
             this.tablePreview.Dock = System.Windows.Forms.DockStyle.Fill;
             this.tablePreview.Location = new System.Drawing.Point(14, 0);
             this.tablePreview.RowCount = 4;
             this.tablePreview.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 30F));
             this.tablePreview.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 100F));
-            this.tablePreview.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 116F));
+            this.tablePreview.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 246F));
             this.tablePreview.RowStyles.Add(new System.Windows.Forms.RowStyle());
             this.tablePreview.Size = new System.Drawing.Size(442, 476);
             this.tablePreview.TabIndex = 20;
@@ -1186,9 +1084,7 @@
             this.panelPlate.Controls.Add(this.picBienSo);
             this.panelPlate.Controls.Add(this.lblChiTietBS);
             this.panelPlate.Controls.Add(this.lblNgayGio);
-            this.panelPlate.Controls.Add(this.lblChiTietLoaiXe);
-            this.panelPlate.Controls.Add(this.lblChiTietMauBien);
-            this.panelPlate.Controls.Add(this.lblChiTietMauXe);
+            this.panelPlate.Controls.Add(this.tblInfo);
             this.panelPlate.Name = "panelPlate";
             // 
             // picBienSo
@@ -1206,137 +1102,216 @@
             // lblChiTietBS
             // 
             this.lblChiTietBS.BackColor = System.Drawing.Color.Transparent;
-            this.lblChiTietBS.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.lblChiTietBS.Font = new System.Drawing.Font("Segoe UI", 13F, System.Drawing.FontStyle.Bold);
-            this.lblChiTietBS.ForeColor = System.Drawing.Color.FromArgb(33, 43, 60);
-            this.lblChiTietBS.Location = new System.Drawing.Point(192, 10);
-            this.lblChiTietBS.Size = new System.Drawing.Size(180, 32);
-            this.lblChiTietBS.Text = "...";
-            this.lblChiTietBS.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            this.lblChiTietBS.Click += new System.EventHandler(this.lblChiTietBS_Click);
+            this.lblChiTietBS.Font = new System.Drawing.Font("Segoe UI", 15F, System.Drawing.FontStyle.Bold);
+            this.lblChiTietBS.ForeColor = System.Drawing.Color.FromArgb(30, 36, 44);
+            this.lblChiTietBS.Location = new System.Drawing.Point(192, 16);
             this.lblChiTietBS.Name = "lblChiTietBS";
+            this.lblChiTietBS.Size = new System.Drawing.Size(240, 34);
+            this.lblChiTietBS.Text = "—";
+            this.lblChiTietBS.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.lblChiTietBS.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.lblChiTietBS.Click += new System.EventHandler(this.lblChiTietBS_Click);
             // 
             // lblNgayGio
             // 
-            this.lblNgayGio.AutoSize = true;
-            this.lblNgayGio.ForeColor = System.Drawing.Color.FromArgb(110, 120, 135);
-            this.lblNgayGio.Location = new System.Drawing.Point(192, 48);
-            this.lblNgayGio.Text = "...";
+            this.lblNgayGio.BackColor = System.Drawing.Color.Transparent;
+            this.lblNgayGio.Font = new System.Drawing.Font("Segoe UI", 9.5F);
+            this.lblNgayGio.ForeColor = System.Drawing.Color.FromArgb(118, 128, 142);
+            this.lblNgayGio.Location = new System.Drawing.Point(192, 52);
             this.lblNgayGio.Name = "lblNgayGio";
+            this.lblNgayGio.Size = new System.Drawing.Size(240, 22);
+            this.lblNgayGio.Text = "—";
+            this.lblNgayGio.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             // 
             // lblChiTietLoaiXe
             // 
-            this.lblChiTietLoaiXe.AutoSize = true;
-            this.lblChiTietLoaiXe.ForeColor = System.Drawing.Color.FromArgb(33, 43, 60);
-            this.lblChiTietLoaiXe.Location = new System.Drawing.Point(192, 70);
-            this.lblChiTietLoaiXe.Text = "...";
-            this.lblChiTietLoaiXe.Padding = new System.Windows.Forms.Padding(4, 2, 4, 2);
+            this.lblChiTietLoaiXe.AutoEllipsis = true;
+            this.lblChiTietLoaiXe.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.lblChiTietLoaiXe.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Bold);
+            this.lblChiTietLoaiXe.ForeColor = System.Drawing.Color.FromArgb(30, 36, 44);
+            this.lblChiTietLoaiXe.Margin = new System.Windows.Forms.Padding(0);
             this.lblChiTietLoaiXe.Name = "lblChiTietLoaiXe";
+            this.lblChiTietLoaiXe.Text = "—";
+            this.lblChiTietLoaiXe.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             // 
             // lblChiTietMauBien
             // 
-            this.lblChiTietMauBien.AutoSize = true;
-            this.lblChiTietMauBien.ForeColor = System.Drawing.Color.FromArgb(33, 43, 60);
-            this.lblChiTietMauBien.Location = new System.Drawing.Point(300, 70);
-            this.lblChiTietMauBien.Text = "...";
-            this.lblChiTietMauBien.Padding = new System.Windows.Forms.Padding(4, 2, 4, 2);
+            this.lblChiTietMauBien.AutoEllipsis = true;
+            this.lblChiTietMauBien.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.lblChiTietMauBien.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Bold);
+            this.lblChiTietMauBien.ForeColor = System.Drawing.Color.FromArgb(30, 36, 44);
+            this.lblChiTietMauBien.Margin = new System.Windows.Forms.Padding(0);
             this.lblChiTietMauBien.Name = "lblChiTietMauBien";
+            this.lblChiTietMauBien.Text = "—";
+            this.lblChiTietMauBien.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             // 
             // lblChiTietMauXe
             // 
-            this.lblChiTietMauXe.AutoSize = true;
-            this.lblChiTietMauXe.ForeColor = System.Drawing.Color.FromArgb(33, 43, 60);
-            this.lblChiTietMauXe.Location = new System.Drawing.Point(192, 92);
-            this.lblChiTietMauXe.Text = "...";
-            this.lblChiTietMauXe.Padding = new System.Windows.Forms.Padding(4, 2, 4, 2);
+            this.lblChiTietMauXe.AutoEllipsis = true;
+            this.lblChiTietMauXe.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.lblChiTietMauXe.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Bold);
+            this.lblChiTietMauXe.ForeColor = System.Drawing.Color.FromArgb(30, 36, 44);
+            this.lblChiTietMauXe.Margin = new System.Windows.Forms.Padding(0);
             this.lblChiTietMauXe.Name = "lblChiTietMauXe";
+            this.lblChiTietMauXe.Text = "—";
+            this.lblChiTietMauXe.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             // 
-            // flowImageActions
+            // tblActions
             // 
-            this.flowImageActions.AutoSize = true;
-            this.flowImageActions.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.flowImageActions.Location = new System.Drawing.Point(0, 446);
-            this.flowImageActions.Margin = new System.Windows.Forms.Padding(0, 4, 0, 0);
-            this.flowImageActions.Size = new System.Drawing.Size(442, 30);
-            this.flowImageActions.Controls.Add(this.btnLui);
-            this.flowImageActions.Controls.Add(this.btnTien);
-            this.flowImageActions.Controls.Add(this.btnBatZoom);
-            this.flowImageActions.Controls.Add(this.btnVideo);
-            this.flowImageActions.Controls.Add(this.btnCopyAnh);
-            this.flowImageActions.Controls.Add(this.btnCopyAnhGoc);
-            this.flowImageActions.Name = "flowImageActions";
+            this.tblActions.AutoSize = true;
+            this.tblActions.ColumnCount = 2;
+            this.tblActions.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 50F));
+            this.tblActions.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 50F));
+            this.tblActions.Controls.Add(this.btnVideo, 0, 0);
+            this.tblActions.Controls.Add(this.btnSaveImage, 1, 0);
+            this.tblActions.Controls.Add(this.btnBatZoom, 0, 1);
+            this.tblActions.Controls.Add(this.btnDetail, 1, 1);
+            this.tblActions.Controls.Add(this.btnRegPlate, 0, 2);
+            this.tblActions.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.tblActions.Margin = new System.Windows.Forms.Padding(0, 8, 0, 0);
+            this.tblActions.Name = "tblActions";
+            this.tblActions.RowCount = 3;
+            this.tblActions.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 38F));
+            this.tblActions.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 38F));
+            this.tblActions.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 32F));
+            this.tblActions.Size = new System.Drawing.Size(442, 108);
+            this.tblActions.SetColumnSpan(this.btnRegPlate, 2);
             // 
-            // btnLui
+            // btnSaveImage
             // 
-            this.btnLui.AutoSize = true;
-            this.btnLui.Margin = new System.Windows.Forms.Padding(0, 0, 6, 0);
-            this.btnLui.MinimumSize = new System.Drawing.Size(0, 28);
-            this.btnLui.Size = new System.Drawing.Size(80, 28);
-            this.btnLui.TabIndex = 21;
-            this.btnLui.Text = "‹ Lùi";
-            this.btnLui.UseVisualStyleBackColor = true;
-            this.btnLui.Click += new System.EventHandler(this.btnLui_Click);
-            this.btnLui.Name = "btnLui";
+            this.btnSaveImage.BackColor = System.Drawing.Color.White;
+            this.btnSaveImage.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btnSaveImage.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.btnSaveImage.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(200, 206, 214);
+            this.btnSaveImage.FlatAppearance.MouseOverBackColor = System.Drawing.Color.FromArgb(240, 245, 251);
+            this.btnSaveImage.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnSaveImage.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.btnSaveImage.ForeColor = System.Drawing.Color.FromArgb(45, 52, 62);
+            this.btnSaveImage.IconChar = FontAwesome.Sharp.IconChar.Download;
+            this.btnSaveImage.IconColor = System.Drawing.Color.FromArgb(95, 104, 116);
+            this.btnSaveImage.IconFont = FontAwesome.Sharp.IconFont.Auto;
+            this.btnSaveImage.IconSize = 16;
+            this.btnSaveImage.Margin = new System.Windows.Forms.Padding(4, 0, 0, 6);
+            this.btnSaveImage.Name = "btnSaveImage";
+            this.btnSaveImage.Size = new System.Drawing.Size(200, 32);
+            this.btnSaveImage.TabIndex = 25;
+            this.btnSaveImage.Text = "Lưu ảnh";
+            this.btnSaveImage.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageBeforeText;
+            this.btnSaveImage.UseVisualStyleBackColor = false;
+            this.btnSaveImage.Padding = new System.Windows.Forms.Padding(0, 0, 18, 0);
+            this.btnSaveImage.Click += new System.EventHandler(this.btnSaveImage_Click);
+            this.btnSaveImage.Paint += new System.Windows.Forms.PaintEventHandler(this.DropDownButton_Paint);
             // 
-            // btnTien
+            // btnDetail
             // 
-            this.btnTien.AutoSize = true;
-            this.btnTien.Margin = new System.Windows.Forms.Padding(0, 0, 6, 0);
-            this.btnTien.MinimumSize = new System.Drawing.Size(0, 28);
-            this.btnTien.Size = new System.Drawing.Size(80, 28);
-            this.btnTien.TabIndex = 22;
-            this.btnTien.Text = "Tiến ›";
-            this.btnTien.UseVisualStyleBackColor = true;
-            this.btnTien.Click += new System.EventHandler(this.btnTien_Click);
-            this.btnTien.Name = "btnTien";
+            this.btnDetail.BackColor = System.Drawing.Color.White;
+            this.btnDetail.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btnDetail.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.btnDetail.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(200, 206, 214);
+            this.btnDetail.FlatAppearance.MouseOverBackColor = System.Drawing.Color.FromArgb(240, 245, 251);
+            this.btnDetail.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnDetail.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.btnDetail.ForeColor = System.Drawing.Color.FromArgb(45, 52, 62);
+            this.btnDetail.IconChar = FontAwesome.Sharp.IconChar.CircleInfo;
+            this.btnDetail.IconColor = System.Drawing.Color.FromArgb(95, 104, 116);
+            this.btnDetail.IconFont = FontAwesome.Sharp.IconFont.Auto;
+            this.btnDetail.IconSize = 16;
+            this.btnDetail.Margin = new System.Windows.Forms.Padding(4, 0, 0, 6);
+            this.btnDetail.Name = "btnDetail";
+            this.btnDetail.Size = new System.Drawing.Size(200, 32);
+            this.btnDetail.TabIndex = 27;
+            this.btnDetail.Text = "Xem chi tiết";
+            this.btnDetail.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageBeforeText;
+            this.btnDetail.UseVisualStyleBackColor = false;
+            this.btnDetail.Click += new System.EventHandler(this.btnDetail_Click);
+            // 
+            // btnRegPlate
+            // 
+            this.btnRegPlate.BackColor = System.Drawing.Color.White;
+            this.btnRegPlate.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btnRegPlate.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.btnRegPlate.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(200, 206, 214);
+            this.btnRegPlate.FlatAppearance.MouseOverBackColor = System.Drawing.Color.FromArgb(240, 245, 251);
+            this.btnRegPlate.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnRegPlate.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.btnRegPlate.ForeColor = System.Drawing.Color.FromArgb(45, 52, 62);
+            this.btnRegPlate.IconChar = FontAwesome.Sharp.IconChar.Ban;
+            this.btnRegPlate.IconColor = System.Drawing.Color.FromArgb(95, 104, 116);
+            this.btnRegPlate.IconFont = FontAwesome.Sharp.IconFont.Auto;
+            this.btnRegPlate.IconSize = 16;
+            this.btnRegPlate.Margin = new System.Windows.Forms.Padding(0, 0, 0, 0);
+            this.btnRegPlate.Name = "btnRegPlate";
+            this.btnRegPlate.Size = new System.Drawing.Size(200, 32);
+            this.btnRegPlate.TabIndex = 28;
+            this.btnRegPlate.Text = "Đăng ký biển số cảnh báo";
+            this.btnRegPlate.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageBeforeText;
+            this.btnRegPlate.UseVisualStyleBackColor = false;
+            this.btnRegPlate.Click += new System.EventHandler(this.btnRegPlate_Click);
+            // 
+            // menuSaveImage
+            // 
+            this.menuSaveImage.Items.AddRange(new System.Windows.Forms.ToolStripItem[] { this.btnCopyAnh, this.btnCopyAnhGoc });
+            this.menuSaveImage.Name = "menuSaveImage";
             // 
             // btnBatZoom
             // 
-            this.btnBatZoom.AutoSize = true;
-            this.btnBatZoom.Margin = new System.Windows.Forms.Padding(0, 0, 6, 0);
-            this.btnBatZoom.MinimumSize = new System.Drawing.Size(0, 28);
-            this.btnBatZoom.Size = new System.Drawing.Size(80, 28);
-            this.btnBatZoom.TabIndex = 23;
-            this.btnBatZoom.Text = "Phóng to";
-            this.btnBatZoom.UseVisualStyleBackColor = true;
-            this.btnBatZoom.Click += new System.EventHandler(this.btnBatZoom_Click);
+            this.btnBatZoom.BackColor = System.Drawing.Color.White;
+            this.btnBatZoom.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btnBatZoom.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.btnBatZoom.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(200, 206, 214);
+            this.btnBatZoom.FlatAppearance.MouseOverBackColor = System.Drawing.Color.FromArgb(240, 245, 251);
+            this.btnBatZoom.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnBatZoom.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.btnBatZoom.ForeColor = System.Drawing.Color.FromArgb(45, 52, 62);
+            this.btnBatZoom.IconChar = FontAwesome.Sharp.IconChar.Expand;
+            this.btnBatZoom.IconColor = System.Drawing.Color.FromArgb(95, 104, 116);
+            this.btnBatZoom.IconFont = FontAwesome.Sharp.IconFont.Auto;
+            this.btnBatZoom.IconSize = 16;
+            this.btnBatZoom.Margin = new System.Windows.Forms.Padding(0, 0, 4, 6);
             this.btnBatZoom.Name = "btnBatZoom";
+            this.btnBatZoom.Size = new System.Drawing.Size(200, 32);
+            this.btnBatZoom.TabIndex = 26;
+            this.btnBatZoom.Text = "Xem ảnh lớn";
+            this.btnBatZoom.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageBeforeText;
+            this.btnBatZoom.UseVisualStyleBackColor = false;
+            this.btnBatZoom.Click += new System.EventHandler(this.btnBatZoom_Click);
             // 
             // btnVideo
             // 
-            this.btnVideo.AutoSize = true;
-            this.btnVideo.Margin = new System.Windows.Forms.Padding(0, 0, 6, 0);
-            this.btnVideo.MinimumSize = new System.Drawing.Size(0, 28);
-            this.btnVideo.Size = new System.Drawing.Size(80, 28);
+            this.btnVideo.BackColor = System.Drawing.Color.FromArgb(0, 79, 159);
+            this.btnVideo.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btnVideo.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.btnVideo.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(0, 79, 159);
+            this.btnVideo.FlatAppearance.MouseOverBackColor = System.Drawing.Color.FromArgb(0, 98, 196);
+            this.btnVideo.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnVideo.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
+            this.btnVideo.ForeColor = System.Drawing.Color.White;
+            this.btnVideo.IconChar = FontAwesome.Sharp.IconChar.CirclePlay;
+            this.btnVideo.IconColor = System.Drawing.Color.White;
+            this.btnVideo.IconFont = FontAwesome.Sharp.IconFont.Auto;
+            this.btnVideo.IconSize = 16;
+            this.btnVideo.Margin = new System.Windows.Forms.Padding(0, 0, 4, 6);
+            this.btnVideo.Name = "btnVideo";
+            this.btnVideo.Size = new System.Drawing.Size(200, 32);
             this.btnVideo.TabIndex = 24;
             this.btnVideo.Text = "Xem video";
-            this.btnVideo.UseVisualStyleBackColor = true;
+            this.btnVideo.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageBeforeText;
+            this.btnVideo.UseVisualStyleBackColor = false;
             this.btnVideo.Click += new System.EventHandler(this.btnVideo_Click);
-            this.btnVideo.Name = "btnVideo";
             // 
             // btnCopyAnh
             // 
-            this.btnCopyAnh.AutoSize = true;
-            this.btnCopyAnh.Margin = new System.Windows.Forms.Padding(0, 0, 6, 0);
-            this.btnCopyAnh.MinimumSize = new System.Drawing.Size(0, 28);
-            this.btnCopyAnh.Size = new System.Drawing.Size(80, 28);
-            this.btnCopyAnh.TabIndex = 25;
-            this.btnCopyAnh.Text = "Lưu ảnh";
-            this.btnCopyAnh.UseVisualStyleBackColor = true;
-            this.btnCopyAnh.Click += new System.EventHandler(this.btnCopyAnh_Click);
             this.btnCopyAnh.Name = "btnCopyAnh";
+            this.btnCopyAnh.Size = new System.Drawing.Size(170, 24);
+            this.btnCopyAnh.Text = "Lưu ảnh";
+            this.btnCopyAnh.Click += new System.EventHandler(this.btnCopyAnh_Click);
             // 
             // btnCopyAnhGoc
             // 
-            this.btnCopyAnhGoc.AutoSize = true;
-            this.btnCopyAnhGoc.Margin = new System.Windows.Forms.Padding(0, 0, 6, 0);
-            this.btnCopyAnhGoc.MinimumSize = new System.Drawing.Size(0, 28);
-            this.btnCopyAnhGoc.Size = new System.Drawing.Size(80, 28);
-            this.btnCopyAnhGoc.TabIndex = 26;
-            this.btnCopyAnhGoc.Text = "Lưu ảnh gốc";
-            this.btnCopyAnhGoc.UseVisualStyleBackColor = true;
-            this.btnCopyAnhGoc.Click += new System.EventHandler(this.btnCopyAnhGoc_Click);
             this.btnCopyAnhGoc.Name = "btnCopyAnhGoc";
+            this.btnCopyAnhGoc.Size = new System.Drawing.Size(170, 24);
+            this.btnCopyAnhGoc.Text = "Lưu ảnh gốc";
+            this.btnCopyAnhGoc.Click += new System.EventHandler(this.btnCopyAnhGoc_Click);
             // 
             // panelFooter
             // 
@@ -1428,6 +1403,269 @@
             this.timkiemWorker.DoWork += new System.ComponentModel.DoWorkEventHandler(this.timkiemWorker_DoWork);
             this.timkiemWorker.ProgressChanged += new System.ComponentModel.ProgressChangedEventHandler(this.timkiemWorker_ProgressChanged);
             this.timkiemWorker.RunWorkerCompleted += new System.ComponentModel.RunWorkerCompletedEventHandler(this.timkiemWorker_RunWorkerCompleted);
+            // 
+            // cellCamera
+            // 
+            this.cellCamera.AutoSize = true;
+            this.cellCamera.AutoSizeMode = System.Windows.Forms.AutoSizeMode.GrowAndShrink;
+            this.cellCamera.ColumnCount = 1;
+            this.cellCamera.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle());
+            this.cellCamera.Controls.Add(this.label7, 0, 0);
+            this.cellCamera.Controls.Add(this.cbxCamera, 0, 1);
+            this.cellCamera.Margin = new System.Windows.Forms.Padding(0, 0, 14, 6);
+            this.cellCamera.Name = "cellCamera";
+            this.cellCamera.RowCount = 2;
+            this.cellCamera.RowStyles.Add(new System.Windows.Forms.RowStyle());
+            this.cellCamera.RowStyles.Add(new System.Windows.Forms.RowStyle());
+            // 
+            // cellBienSo
+            // 
+            this.cellBienSo.AutoSize = true;
+            this.cellBienSo.AutoSizeMode = System.Windows.Forms.AutoSizeMode.GrowAndShrink;
+            this.cellBienSo.ColumnCount = 1;
+            this.cellBienSo.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle());
+            this.cellBienSo.Controls.Add(this.label6, 0, 0);
+            this.cellBienSo.Controls.Add(this.txtBienSo, 0, 1);
+            this.cellBienSo.Margin = new System.Windows.Forms.Padding(0, 0, 14, 6);
+            this.cellBienSo.Name = "cellBienSo";
+            this.cellBienSo.RowCount = 2;
+            this.cellBienSo.RowStyles.Add(new System.Windows.Forms.RowStyle());
+            this.cellBienSo.RowStyles.Add(new System.Windows.Forms.RowStyle());
+            // 
+            // cellLoaiXe
+            // 
+            this.cellLoaiXe.AutoSize = true;
+            this.cellLoaiXe.AutoSizeMode = System.Windows.Forms.AutoSizeMode.GrowAndShrink;
+            this.cellLoaiXe.ColumnCount = 1;
+            this.cellLoaiXe.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle());
+            this.cellLoaiXe.Controls.Add(this.label10, 0, 0);
+            this.cellLoaiXe.Controls.Add(this.cbxLoaiXe, 0, 1);
+            this.cellLoaiXe.Margin = new System.Windows.Forms.Padding(0, 0, 14, 6);
+            this.cellLoaiXe.Name = "cellLoaiXe";
+            this.cellLoaiXe.RowCount = 2;
+            this.cellLoaiXe.RowStyles.Add(new System.Windows.Forms.RowStyle());
+            this.cellLoaiXe.RowStyles.Add(new System.Windows.Forms.RowStyle());
+            // 
+            // cellMauBien
+            // 
+            this.cellMauBien.AutoSize = true;
+            this.cellMauBien.AutoSizeMode = System.Windows.Forms.AutoSizeMode.GrowAndShrink;
+            this.cellMauBien.ColumnCount = 1;
+            this.cellMauBien.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle());
+            this.cellMauBien.Controls.Add(this.label1, 0, 0);
+            this.cellMauBien.Controls.Add(this.cbxMauBien, 0, 1);
+            this.cellMauBien.Margin = new System.Windows.Forms.Padding(0, 0, 14, 6);
+            this.cellMauBien.Name = "cellMauBien";
+            this.cellMauBien.RowCount = 2;
+            this.cellMauBien.RowStyles.Add(new System.Windows.Forms.RowStyle());
+            this.cellMauBien.RowStyles.Add(new System.Windows.Forms.RowStyle());
+            // 
+            // cellMauXe
+            // 
+            this.cellMauXe.AutoSize = true;
+            this.cellMauXe.AutoSizeMode = System.Windows.Forms.AutoSizeMode.GrowAndShrink;
+            this.cellMauXe.ColumnCount = 1;
+            this.cellMauXe.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle());
+            this.cellMauXe.Controls.Add(this.label2, 0, 0);
+            this.cellMauXe.Controls.Add(this.cbxMauXe, 0, 1);
+            this.cellMauXe.Margin = new System.Windows.Forms.Padding(0, 0, 14, 6);
+            this.cellMauXe.Name = "cellMauXe";
+            this.cellMauXe.RowCount = 2;
+            this.cellMauXe.RowStyles.Add(new System.Windows.Forms.RowStyle());
+            this.cellMauXe.RowStyles.Add(new System.Windows.Forms.RowStyle());
+            // 
+            // cellHienThi_BS
+            // 
+            this.cellHienThi_BS.AutoSize = true;
+            this.cellHienThi_BS.AutoSizeMode = System.Windows.Forms.AutoSizeMode.GrowAndShrink;
+            this.cellHienThi_BS.ColumnCount = 1;
+            this.cellHienThi_BS.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle());
+            this.cellHienThi_BS.Controls.Add(this.label11, 0, 0);
+            this.cellHienThi_BS.Controls.Add(this.cbxHienThi_BS, 0, 1);
+            this.cellHienThi_BS.Margin = new System.Windows.Forms.Padding(0, 0, 14, 6);
+            this.cellHienThi_BS.Name = "cellHienThi_BS";
+            this.cellHienThi_BS.RowCount = 2;
+            this.cellHienThi_BS.RowStyles.Add(new System.Windows.Forms.RowStyle());
+            this.cellHienThi_BS.RowStyles.Add(new System.Windows.Forms.RowStyle());
+            // 
+            // btnSort
+            // 
+            this.btnSort.BackColor = System.Drawing.Color.White;
+            this.btnSort.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btnSort.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(200, 206, 214);
+            this.btnSort.FlatAppearance.MouseOverBackColor = System.Drawing.Color.FromArgb(240, 245, 251);
+            this.btnSort.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnSort.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.btnSort.ForeColor = System.Drawing.Color.FromArgb(45, 52, 62);
+            this.btnSort.IconChar = FontAwesome.Sharp.IconChar.ArrowDownWideShort;
+            this.btnSort.IconColor = System.Drawing.Color.FromArgb(95, 104, 116);
+            this.btnSort.IconFont = FontAwesome.Sharp.IconFont.Auto;
+            this.btnSort.IconSize = 15;
+            this.btnSort.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.btnSort.Margin = new System.Windows.Forms.Padding(0, 20, 0, 4);
+            this.btnSort.Name = "btnSort";
+            this.btnSort.Padding = new System.Windows.Forms.Padding(8, 0, 22, 0);
+            this.btnSort.Size = new System.Drawing.Size(124, 27);
+            this.btnSort.TabIndex = 21;
+            this.btnSort.Text = "Mới nhất";
+            this.btnSort.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageBeforeText;
+            this.btnSort.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.btnSort.UseVisualStyleBackColor = false;
+            // 
+            // menuSort
+            // 
+            this.menuSort.Name = "menuSort";
+            // 
+            // cellSapXep_BS
+            // 
+            this.cellSapXep_BS.AutoSize = true;
+            this.cellSapXep_BS.AutoSizeMode = System.Windows.Forms.AutoSizeMode.GrowAndShrink;
+            this.cellSapXep_BS.ColumnCount = 1;
+            this.cellSapXep_BS.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle());
+            this.cellSapXep_BS.Controls.Add(this.label4, 0, 0);
+            this.cellSapXep_BS.Controls.Add(this.cbxSapXep_BS, 0, 1);
+            this.cellSapXep_BS.Margin = new System.Windows.Forms.Padding(0, 0, 14, 6);
+            this.cellSapXep_BS.Name = "cellSapXep_BS";
+            this.cellSapXep_BS.Visible = false;
+            this.cellSapXep_BS.RowCount = 2;
+            this.cellSapXep_BS.RowStyles.Add(new System.Windows.Forms.RowStyle());
+            this.cellSapXep_BS.RowStyles.Add(new System.Windows.Forms.RowStyle());
+            // 
+            // menuExport
+            // 
+            this.menuExport.Items.AddRange(new System.Windows.Forms.ToolStripItem[] { this.btnXuatExcell, this.btnPDF });
+            this.menuExport.Name = "menuExport";
+            // 
+            // btnExport
+            // 
+            this.btnExport.BackColor = System.Drawing.Color.White;
+            this.btnExport.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btnExport.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(200, 206, 214);
+            this.btnExport.FlatAppearance.MouseOverBackColor = System.Drawing.Color.FromArgb(240, 245, 251);
+            this.btnExport.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnExport.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.btnExport.ForeColor = System.Drawing.Color.FromArgb(45, 52, 62);
+            this.btnExport.IconChar = FontAwesome.Sharp.IconChar.FileArrowDown;
+            this.btnExport.IconColor = System.Drawing.Color.FromArgb(95, 104, 116);
+            this.btnExport.IconFont = FontAwesome.Sharp.IconFont.Auto;
+            this.btnExport.IconSize = 15;
+            this.btnExport.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.btnExport.Margin = new System.Windows.Forms.Padding(6, 20, 8, 4);
+            this.btnExport.Name = "btnExport";
+            this.btnExport.Padding = new System.Windows.Forms.Padding(8, 0, 22, 0);
+            this.btnExport.Size = new System.Drawing.Size(124, 27);
+            this.btnExport.TabIndex = 22;
+            this.btnExport.Text = "Xuất file";
+            this.btnExport.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageBeforeText;
+            this.btnExport.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.btnExport.UseVisualStyleBackColor = false;
+            this.btnExport.Click += new System.EventHandler(this.btnExport_Click);
+            this.btnExport.Paint += new System.Windows.Forms.PaintEventHandler(this.DropDownButton_Paint);
+            // 
+            // lblCameraBS
+            // 
+            this.lblCameraBS.AutoEllipsis = true;
+            this.lblCameraBS.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.lblCameraBS.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Bold);
+            this.lblCameraBS.ForeColor = System.Drawing.Color.FromArgb(30, 36, 44);
+            this.lblCameraBS.Margin = new System.Windows.Forms.Padding(0);
+            this.lblCameraBS.Name = "lblCameraBS";
+            this.lblCameraBS.Text = "—";
+            this.lblCameraBS.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            // 
+            // lblDoiTuongBS
+            // 
+            this.lblDoiTuongBS.AutoEllipsis = true;
+            this.lblDoiTuongBS.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.lblDoiTuongBS.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Bold);
+            this.lblDoiTuongBS.ForeColor = System.Drawing.Color.FromArgb(30, 36, 44);
+            this.lblDoiTuongBS.Margin = new System.Windows.Forms.Padding(0);
+            this.lblDoiTuongBS.Name = "lblDoiTuongBS";
+            this.lblDoiTuongBS.Text = "—";
+            this.lblDoiTuongBS.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            // 
+            // lblCameraKey
+            // 
+            this.lblCameraKey.AutoEllipsis = true;
+            this.lblCameraKey.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.lblCameraKey.Font = new System.Drawing.Font("Segoe UI", 9.5F);
+            this.lblCameraKey.ForeColor = System.Drawing.Color.FromArgb(118, 128, 142);
+            this.lblCameraKey.Margin = new System.Windows.Forms.Padding(0);
+            this.lblCameraKey.Name = "lblCameraKey";
+            this.lblCameraKey.Text = "Camera";
+            this.lblCameraKey.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            // 
+            // lblLoaiXeKey
+            // 
+            this.lblLoaiXeKey.AutoEllipsis = true;
+            this.lblLoaiXeKey.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.lblLoaiXeKey.Font = new System.Drawing.Font("Segoe UI", 9.5F);
+            this.lblLoaiXeKey.ForeColor = System.Drawing.Color.FromArgb(118, 128, 142);
+            this.lblLoaiXeKey.Margin = new System.Windows.Forms.Padding(0);
+            this.lblLoaiXeKey.Name = "lblLoaiXeKey";
+            this.lblLoaiXeKey.Text = "Loại xe";
+            this.lblLoaiXeKey.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            // 
+            // lblMauXeKey
+            // 
+            this.lblMauXeKey.AutoEllipsis = true;
+            this.lblMauXeKey.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.lblMauXeKey.Font = new System.Drawing.Font("Segoe UI", 9.5F);
+            this.lblMauXeKey.ForeColor = System.Drawing.Color.FromArgb(118, 128, 142);
+            this.lblMauXeKey.Margin = new System.Windows.Forms.Padding(0);
+            this.lblMauXeKey.Name = "lblMauXeKey";
+            this.lblMauXeKey.Text = "Màu xe";
+            this.lblMauXeKey.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            // 
+            // lblMauBienKey
+            // 
+            this.lblMauBienKey.AutoEllipsis = true;
+            this.lblMauBienKey.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.lblMauBienKey.Font = new System.Drawing.Font("Segoe UI", 9.5F);
+            this.lblMauBienKey.ForeColor = System.Drawing.Color.FromArgb(118, 128, 142);
+            this.lblMauBienKey.Margin = new System.Windows.Forms.Padding(0);
+            this.lblMauBienKey.Name = "lblMauBienKey";
+            this.lblMauBienKey.Text = "Màu biển";
+            this.lblMauBienKey.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            // 
+            // lblDoiTuongKey
+            // 
+            this.lblDoiTuongKey.AutoEllipsis = true;
+            this.lblDoiTuongKey.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.lblDoiTuongKey.Font = new System.Drawing.Font("Segoe UI", 9.5F);
+            this.lblDoiTuongKey.ForeColor = System.Drawing.Color.FromArgb(118, 128, 142);
+            this.lblDoiTuongKey.Margin = new System.Windows.Forms.Padding(0);
+            this.lblDoiTuongKey.Name = "lblDoiTuongKey";
+            this.lblDoiTuongKey.Text = "Đối tượng";
+            this.lblDoiTuongKey.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            // 
+            // tblInfo
+            // 
+            this.tblInfo.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) | System.Windows.Forms.AnchorStyles.Right)));
+            this.tblInfo.BackColor = System.Drawing.Color.FromArgb(248, 249, 251);
+            this.tblInfo.ColumnCount = 2;
+            this.tblInfo.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Absolute, 100F));
+            this.tblInfo.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 100F));
+            this.tblInfo.Controls.Add(this.lblCameraKey, 0, 0);
+            this.tblInfo.Controls.Add(this.lblCameraBS, 1, 0);
+            this.tblInfo.Controls.Add(this.lblLoaiXeKey, 0, 1);
+            this.tblInfo.Controls.Add(this.lblChiTietLoaiXe, 1, 1);
+            this.tblInfo.Controls.Add(this.lblMauXeKey, 0, 2);
+            this.tblInfo.Controls.Add(this.lblChiTietMauXe, 1, 2);
+            this.tblInfo.Controls.Add(this.lblMauBienKey, 0, 3);
+            this.tblInfo.Controls.Add(this.lblChiTietMauBien, 1, 3);
+            this.tblInfo.Controls.Add(this.lblDoiTuongKey, 0, 4);
+            this.tblInfo.Controls.Add(this.lblDoiTuongBS, 1, 4);
+            this.tblInfo.Location = new System.Drawing.Point(0, 106);
+            this.tblInfo.Name = "tblInfo";
+            this.tblInfo.Padding = new System.Windows.Forms.Padding(12, 6, 12, 6);
+            this.tblInfo.RowCount = 5;
+            this.tblInfo.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 24F));
+            this.tblInfo.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 24F));
+            this.tblInfo.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 24F));
+            this.tblInfo.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 24F));
+            this.tblInfo.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 24F));
+            this.tblInfo.Size = new System.Drawing.Size(442, 132);
             //
             // frmBCBienSo
             //
@@ -1446,7 +1684,6 @@
             this.Text = "Báo cáo sự kiện biển số";
             this.FormClosing += new System.Windows.Forms.FormClosingEventHandler(this.frmBCBienSo_FormClosing);
             this.Load += new System.EventHandler(this.frmBaoCaoBS_Load);
-            ((System.ComponentModel.ISupportInitialize)(this.picTemp)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.picLoading)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.dataGridView)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.picAnh)).EndInit();
@@ -1455,8 +1692,6 @@
             this.contextMenuStrip1.PerformLayout();
             this.panelFooter.ResumeLayout(false);
             this.panelFooter.PerformLayout();
-            this.flowImageActions.ResumeLayout(false);
-            this.flowImageActions.PerformLayout();
             this.panelPlate.ResumeLayout(false);
             this.panelPlate.PerformLayout();
             this.panelXemAnh.ResumeLayout(false);
@@ -1469,10 +1704,6 @@
             this.panelPreview.PerformLayout();
             this.panelBody.ResumeLayout(false);
             this.panelBody.PerformLayout();
-            this.panelHidden.ResumeLayout(false);
-            this.panelHidden.PerformLayout();
-            this.flowActions.ResumeLayout(false);
-            this.flowActions.PerformLayout();
             this.flowFilter.ResumeLayout(false);
             this.flowFilter.PerformLayout();
             this.panelFilter.ResumeLayout(false);
@@ -1497,28 +1728,18 @@
         private System.Windows.Forms.ComboBox cbxMauBien;
         private System.Windows.Forms.Label label2;
         private System.Windows.Forms.ComboBox cbxMauXe;
-        private System.Windows.Forms.FlowLayoutPanel flowActions;
         private System.Windows.Forms.Label label11;
         private System.Windows.Forms.ComboBox cbxHienThi_BS;
         private System.Windows.Forms.Label label4;
         private System.Windows.Forms.ComboBox cbxSapXep_BS;
-        private System.Windows.Forms.Button btnFind;
-        private System.Windows.Forms.Button btnXuatExcell;
-        private System.Windows.Forms.Button btnPDF;
+        private FontAwesome.Sharp.IconButton btnFind;
+        private System.Windows.Forms.ToolStripMenuItem btnXuatExcell;
+        private System.Windows.Forms.ToolStripMenuItem btnPDF;
+        private System.Windows.Forms.ContextMenuStrip menuExport;
+        private FontAwesome.Sharp.IconButton btnExport;
         private System.Windows.Forms.Button btnHienChonTracking;
         private System.Windows.Forms.Button btnTracking;
         private System.Windows.Forms.Button btnLayLaiDuLieu;
-        private System.Windows.Forms.Panel panelHidden;
-        private System.Windows.Forms.DateTimePicker dtpDateFrom;
-        private System.Windows.Forms.DateTimePicker dtpDateTo;
-        private System.Windows.Forms.DateTimePicker dtpTimeFrom;
-        private System.Windows.Forms.DateTimePicker dtpTimeTo;
-        private System.Windows.Forms.Label labelFrom;
-        private System.Windows.Forms.Label labelTo;
-        private System.Windows.Forms.ComboBox cbxTime;
-        private System.Windows.Forms.ComboBox cbxTinh;
-        private System.Windows.Forms.Label label3;
-        private System.Windows.Forms.PictureBox picTemp;
         private System.Windows.Forms.Panel panelBody;
         private System.Windows.Forms.PictureBox picLoading;
         private System.Windows.Forms.DataGridView dataGridView;
@@ -1577,7 +1798,7 @@
         private System.Windows.Forms.TableLayoutPanel tablePreview;
         private System.Windows.Forms.Label lblTieuDe;
         private System.Windows.Forms.Panel panelViewAnh;
-        private System.Windows.Forms.PictureBox picAnh;
+        private STM_KhaiThac_AnNinh.Controls.Reports.ZoomPictureBox picAnh;
         private System.Windows.Forms.Panel panelXemAnh;
         private CefSharp.WinForms.ChromiumWebBrowser chromiumWebBrowser1;
         private System.Windows.Forms.Panel panelPlate;
@@ -1587,13 +1808,10 @@
         private System.Windows.Forms.Label lblChiTietLoaiXe;
         private System.Windows.Forms.Label lblChiTietMauBien;
         private System.Windows.Forms.Label lblChiTietMauXe;
-        private System.Windows.Forms.FlowLayoutPanel flowImageActions;
-        private System.Windows.Forms.Button btnLui;
-        private System.Windows.Forms.Button btnTien;
-        private System.Windows.Forms.Button btnBatZoom;
-        private System.Windows.Forms.Button btnVideo;
-        private System.Windows.Forms.Button btnCopyAnh;
-        private System.Windows.Forms.Button btnCopyAnhGoc;
+        private FontAwesome.Sharp.IconButton btnBatZoom;
+        private FontAwesome.Sharp.IconButton btnVideo;
+        private System.Windows.Forms.ToolStripMenuItem btnCopyAnh;
+        private System.Windows.Forms.ToolStripMenuItem btnCopyAnhGoc;
         private System.Windows.Forms.Panel panelFooter;
         private System.Windows.Forms.Label lblTotal;
         private STM_KhaiThac_AnNinh.Controls.Reports.ReportPager pager;
@@ -1607,5 +1825,27 @@
         private System.Windows.Forms.SaveFileDialog saveFileDialog2;
         private System.Windows.Forms.SaveFileDialog saveFileDialog3;
         private System.ComponentModel.BackgroundWorker timkiemWorker;
+        private System.Windows.Forms.TableLayoutPanel cellCamera;
+        private System.Windows.Forms.TableLayoutPanel cellBienSo;
+        private System.Windows.Forms.TableLayoutPanel cellLoaiXe;
+        private System.Windows.Forms.TableLayoutPanel cellMauBien;
+        private System.Windows.Forms.TableLayoutPanel cellMauXe;
+        private System.Windows.Forms.TableLayoutPanel cellHienThi_BS;
+        private System.Windows.Forms.TableLayoutPanel cellSapXep_BS;
+        private System.Windows.Forms.Label lblCameraBS;
+        private System.Windows.Forms.Label lblDoiTuongBS;
+        private System.Windows.Forms.Label lblCameraKey;
+        private System.Windows.Forms.Label lblLoaiXeKey;
+        private System.Windows.Forms.Label lblMauXeKey;
+        private System.Windows.Forms.Label lblMauBienKey;
+        private System.Windows.Forms.Label lblDoiTuongKey;
+        private System.Windows.Forms.TableLayoutPanel tblInfo;
+        private System.Windows.Forms.TableLayoutPanel tblActions;
+        private FontAwesome.Sharp.IconButton btnDetail;
+        private FontAwesome.Sharp.IconButton btnRegPlate;
+        private FontAwesome.Sharp.IconButton btnSaveImage;
+        private System.Windows.Forms.ContextMenuStrip menuSaveImage;
+        private FontAwesome.Sharp.IconButton btnSort;
+        private System.Windows.Forms.ContextMenuStrip menuSort;
     }
 }

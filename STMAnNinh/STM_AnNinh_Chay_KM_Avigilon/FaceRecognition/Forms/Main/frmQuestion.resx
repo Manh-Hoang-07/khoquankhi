@@ -5740,7 +5740,7 @@
     <value>2</value>
   </data>
   <data name="label1.Text" xml:space="preserve">
-    <value>Ấn Enter để đồng ý, ấn Escape (Esc) đển Hủy bỏ</value>
+    <value>Ấn Enter để đồng ý, ấn Escape (Esc) để Hủy bỏ</value>
   </data>
   <data name="labelCount.Size" type="System.Drawing.Size, System.Drawing">
     <value>16, 17</value>

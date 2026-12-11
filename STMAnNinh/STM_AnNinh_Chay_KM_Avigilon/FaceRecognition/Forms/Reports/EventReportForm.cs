@@ -9,6 +9,7 @@ using STM_AnNinh.Controls.Reports;
 using STM_AnNinh.Core;
 using STM_AnNinh.Core.Reports;
 using STM_AnNinh.Core.Reports.Export;
+using STM_AnNinh.Core.Video;
 using STM_AnNinh.Data.Repository;
 using STM_AnNinh.Forms.Records;
 using STM_AnNinh.Forms.Vehicles;
@@ -54,9 +55,17 @@ namespace STM_AnNinh.Forms.Reports
         {
             if (!ReportText.En) return;
             Text = "EVENT REPORT";
-            btnView.Text = "View image";
+            btnVideo.Text = "View video";
+            lblVehicleKey.Text = "Vehicle";
+            lblVehicleColorKey.Text = "Vehicle color";
+            lblPlateColorKey.Text = "Plate color";
+            lblGpsKey.Text = "GPS";
+            lblNoteKey.Text = "Note";
+            btnSave.Text = "Save image";
+            btnView.Text = "Full image";
             btnDetail.Text = "Details";
             btnRegBlack.Text = "Register alert plate";
+            toolTip.SetToolTip(btnVideo, "Open the recording around the event time");
         }
 
         void filter_SearchClicked(object sender, EventArgs e) { Search(); }
@@ -66,6 +75,14 @@ namespace STM_AnNinh.Forms.Reports
         void grid_SelectionChanged(object sender, EventArgs e) { ShowPreview(Selected); }
         void grid_CellDoubleClick(object sender, DataGridViewCellEventArgs e) { if (e.RowIndex >= 0) OpenDetail(Selected); }
         void btnView_Click(object sender, EventArgs e) { ViewImages(Selected); }
+        async void btnVideo_Click(object sender, EventArgs e)
+        {
+            btnVideo.Enabled = false;
+            try { await EventVideoPlayer.PlayAsync(this, Selected); }
+            finally { btnVideo.Enabled = Selected != null; }
+        }
+        void btnSave_Click(object sender, EventArgs e) { ShowSaveMenu(Selected); }
+        void DropDownButton_Paint(object sender, PaintEventArgs e) { ReportUi.DrawDropDownArrow(sender, e); }
         void btnDetail_Click(object sender, EventArgs e) { OpenDetail(Selected); }
         void btnRegBlack_Click(object sender, EventArgs e) { RegisterPlate(Selected, true); }
         void menu_Opening(object sender, System.ComponentModel.CancelEventArgs e) { BuildMenu(e); }
@@ -78,7 +95,7 @@ namespace STM_AnNinh.Forms.Reports
         protected override async void OnLoad(EventArgs e)
         {
             base.OnLoad(e);
-            split.SplitterDistance = Math.Max(300, split.Width - 420);
+            split.SplitterDistance = Math.Max(300, split.Width - 440);
             await filter.LoadCamerasAsync();
         }
 
@@ -202,23 +219,20 @@ namespace STM_AnNinh.Forms.Reports
         {
             int my = ++previewSession;
             UpdatePreviewButtons(e);
-            SetImage(picMain, null);
+            SetMainImage(null);
             SetImage(picPlate, null);
-            if (e == null)
-            {
-                lblInfo.Text = "";
-                return;
-            }
-            lblInfo.Text = Describe(e);
+            ShowInfo(e);
+            if (e == null) return;
             string main = e.BestImage(), plate = e.Kind == SourceKind.Plate ? e.Locate(e.PlateImagePath) : null;
-            var images = await Task.Run(() => Tuple.Create(ReportImages.LoadThumbnail(main, 1024, 768), plate == null ? null : ReportImages.LoadThumbnail(plate, 400, 120)));
+            // ảnh đầy đủ (không thu nhỏ) để phóng to xem chi tiết
+            var images = await Task.Run(() => Tuple.Create(ReportImages.Load(main), plate == null ? null : ReportImages.LoadThumbnail(plate, 400, 120)));
             if (my != previewSession || IsDisposed)
             {
                 images.Item1?.Dispose();
                 images.Item2?.Dispose();
                 return;
             }
-            SetImage(picMain, images.Item1 ?? (string.IsNullOrEmpty(main) ? null : ReportImages.Placeholder(400, 200, ReportText.T("Không tìm thấy file ảnh\n(ảnh nằm trên máy khác?)", "Image file not found\n(stored on another machine?)"))));
+            SetMainImage(images.Item1 ?? (string.IsNullOrEmpty(main) ? null : ReportImages.Placeholder(400, 200, ReportText.T("Không tìm thấy file ảnh\n(ảnh nằm trên máy khác?)", "Image file not found\n(stored on another machine?)"))));
             SetImage(picPlate, images.Item2);
         }
 
@@ -229,35 +243,118 @@ namespace STM_AnNinh.Forms.Reports
             old?.Dispose();
         }
 
-        static string Describe(EventItem e)
+        void SetMainImage(Image img)
         {
-            var sb = new StringBuilder();
-            sb.AppendLine(ReportText.T("Thời gian: ", "Time: ") + e.Time.ToString("dd/MM/yyyy HH:mm:ss"));
-            sb.AppendLine(ReportText.T("Camera: ", "Camera: ") + e.CameraName);
-            if (e.Gps != "") sb.AppendLine(ReportText.T("Tọa độ GPS: ", "GPS: ") + e.Gps);
-            if (e.Kind == SourceKind.Plate)
+            var old = picMain.Image;
+            picMain.Image = img;
+            old?.Dispose();
+        }
+
+        /// <summary>Tiêu đề (biển số / loại sự kiện), dòng thời gian - camera, nhãn trạng thái và bảng thông tin của sự kiện.</summary>
+        void ShowInfo(EventItem e)
+        {
+            if (e == null)
             {
-                sb.AppendLine(ReportText.T("Biển số: ", "Plate: ") + e.Plate);
-                sb.AppendLine(ReportText.T("Loại xe: ", "Vehicle: ") + e.VehicleType + "   " + ReportText.T("Màu xe: ", "Color: ") + e.VehicleColor);
-                sb.AppendLine(ReportText.T("Màu biển: ", "Plate color: ") + e.PlateColor);
-                if (e.Content != "") sb.AppendLine(ReportText.T("Đối tượng: ", "Owner: ") + e.Content);
+                lblTitle.Text = ReportText.T("Chưa chọn sự kiện", "No event selected");
+                lblSubtitle.Text = ReportText.T("Chọn một dòng trong danh sách để xem ảnh và thông tin.", "Select a row to see its image and details.");
+                lblBadge.Visible = false;
+                tblInfo.Visible = false;
+                return;
             }
-            else
+
+            bool plate = e.Kind == SourceKind.Plate;
+            lblTitle.Text = plate ? (e.Plate != "" ? e.Plate : ReportText.T("Không đọc được biển", "Plate not read")) : e.TypeName;
+            lblSubtitle.Text = e.Time.ToString("dd/MM/yyyy  HH:mm:ss");
+            lblBadge.Text = e.Status;
+            lblBadge.Visible = e.Status != "";
+
+            tblInfo.SuspendLayout();
+            lblContentKey.Text = plate ? ReportText.T("Đối tượng", "Owner") : ReportText.T("Nội dung", "Content");
+            // các dòng của phương tiện chỉ có ở sự kiện biển số
+            foreach (var c in new[] { lblVehicleKey, lblVehicle, lblVehicleColorKey, lblVehicleColor, lblPlateColorKey, lblPlateColor })
+                c.Visible = plate;
+            SetInfo(lblCamera, e.CameraName);
+            SetInfo(lblVehicle, e.VehicleType);
+            SetInfo(lblVehicleColor, e.VehicleColor);
+            SetInfo(lblPlateColor, e.PlateColor);
+            SetInfo(lblContent, e.Content);
+            SetInfo(lblGps, e.Gps);
+            SetInfo(lblNote, e.Note);
+            tblInfo.Visible = true;
+            tblInfo.ResumeLayout();
+        }
+
+        /// <summary>
+        /// Ghi giá trị vào một dòng của bảng thông tin. Dòng luôn hiện (giá trị rỗng ghi "—" màu nhạt)
+        /// để các sự kiện cùng loại có bảng giống nhau và các nút bên dưới không bị xê dịch.
+        /// </summary>
+        void SetInfo(Label label, string value)
+        {
+            bool empty = string.IsNullOrWhiteSpace(value);
+            label.MaximumSize = new Size(Math.Max(120, tblInfo.Width - 130), 0);
+            label.Font = empty ? lblCameraKey.Font : lblCamera.Font;
+            label.ForeColor = empty ? Color.FromArgb(160, 166, 174) : Color.FromArgb(30, 36, 44);
+            label.Text = empty ? "—" : value;
+        }
+
+        EventItem saveEvent;
+
+        /// <summary>Menu "Lưu ảnh": từng ảnh của sự kiện (ảnh phương tiện, toàn cảnh, biển số / ảnh sự kiện, ảnh gốc).</summary>
+        void ShowSaveMenu(EventItem e)
+        {
+            if (e == null) return;
+            saveEvent = e;
+            var images = ImageViewerForm.ImagesOf(e).Where(i => !string.IsNullOrEmpty(i.Value)).ToList();
+            if (images.Count == 0)
             {
-                sb.AppendLine(ReportText.T("Loại: ", "Type: ") + e.TypeName + (e.Content != "" ? " - " + e.Content : ""));
+                MessageBox.Show(this, ReportText.T("Sự kiện này không có ảnh.", "This event has no image."), StaticPool.Information, MessageBoxButtons.OK, MessageBoxIcon.Information);
+                return;
             }
-            if (e.Status != "") sb.AppendLine(ReportText.T("Trạng thái: ", "Status: ") + e.Status);
-            if (e.Note != "") sb.AppendLine(ReportText.T("Ghi chú: ", "Note: ") + e.Note);
-            return sb.ToString();
+            var items = new[] { miSave1, miSave2, miSave3 };
+            for (int i = 0; i < items.Length; i++)
+            {
+                items[i].Visible = i < images.Count;
+                if (i >= images.Count) continue;
+                items[i].Text = images[i].Key + "...";
+                items[i].Tag = images[i];
+            }
+            menuSave.Show(btnSave, 0, btnSave.Height);
+        }
+
+        void miSave_Click(object sender, EventArgs e)
+        {
+            var img = (KeyValuePair<string, string>)((ToolStripMenuItem)sender).Tag;
+            SaveImage(saveEvent, img.Key, img.Value);
+        }
+
+        /// <summary>Lưu một ảnh của sự kiện ra file: ảnh trên máy này thì chép nguyên file, ảnh ở máy xử lý khác thì tải về.</summary>
+        void SaveImage(EventItem e, string name, string path)
+        {
+            string file = path;
+            try { file = System.IO.Path.GetFileName(Uri.UnescapeDataString(path.Split('?')[0])); } catch { }
+            if (string.IsNullOrWhiteSpace(file)) file = e.Time.ToString("yyyyMMdd_HHmmss") + ".jpg";
+            using (var dlg = new SaveFileDialog { FileName = file, Filter = "JPEG (*.jpg)|*.jpg|" + ReportText.T("Tất cả", "All") + " (*.*)|*.*", Title = name })
+            {
+                if (dlg.ShowDialog(this) != DialogResult.OK) return;
+                try
+                {
+                    using (var img = ReportImages.Load(path))
+                    {
+                        if (img == null) throw new InvalidOperationException(ReportText.T("Không đọc được ảnh: ", "Cannot read the image: ") + path);
+                        System.IO.File.WriteAllBytes(dlg.FileName, ReportImages.Jpeg(img, 95));
+                    }
+                }
+                catch (Exception ex) { ShowError(ex); }
+            }
         }
 
         void UpdatePreviewButtons(EventItem e)
         {
             bool plate = e != null ? e.Kind == SourceKind.Plate : (filter.Source != null && filter.Source.Kind == SourceKind.Plate);
-            preview.RowStyles[1].Height = plate ? 80 : 0;
-            btnView.Enabled = e != null;
-            btnDetail.Visible = true;
-            btnDetail.Enabled = e != null;
+            picPlate.Visible = plate;
+            btnVideo.Enabled = e != null;
+            btnVideo.Visible = AppState.configs == null || AppState.configs.Can("video.view");
+            btnSave.Enabled = btnView.Enabled = btnDetail.Enabled = e != null;
             btnRegBlack.Visible = plate;
             btnRegBlack.Enabled = e != null;
         }
@@ -269,6 +366,7 @@ namespace STM_AnNinh.Forms.Reports
             if (e == null) { args.Cancel = true; return; }
             menu.Items.Add(ReportText.T("Xem ảnh lớn", "View image"), null, (s, a) => ViewImages(e));
             menu.Items.Add(ReportText.T("Xem chi tiết", "Details"), null, (s, a) => OpenDetail(e));
+            if (btnVideo.Visible) menu.Items.Add(ReportText.T("Xem video", "View video"), null, async (s, a) => await EventVideoPlayer.PlayAsync(this, e));
             if (e.Gps != "")
             {
                 menu.Items.Add(ReportText.T("Xem vị trí trên bản đồ", "Show on map"), null, (s, a) => OpenMap(e.Gps));
@@ -346,7 +444,7 @@ namespace STM_AnNinh.Forms.Reports
                 IsDoiChieuOK = d.IsDoiChieuThanhCong,
                 IsDungDinhDangBS = d.IsDungDinhDangBS,
                 LoaiBaoCao = "bien_so",
-                TenDoiTuong = string.IsNullOrEmpty(d.HoTenDoiTuong) ? d.PlateNumber : d.HoTenDoiTuong,
+                TenDoiTuong = !string.IsNullOrEmpty(d.HoTenDoiTuong) ? d.HoTenDoiTuong : !string.IsNullOrEmpty(d.RegOwnerName) ? d.RegOwnerName : d.PlateNumber,
                 LoaiXeByAI = d.VehicleTypeByAI,
                 LoaiXe = d.VehicleType,
                 MauXe = d.MauXe,
@@ -354,11 +452,11 @@ namespace STM_AnNinh.Forms.Reports
                 IdDoiTuong = d.IDDoiTuong,
                 DonViTruyTim = d.DonVi,
                 GhiChuBienSoDen = d.GhiChuDoiTuong,
-                PathImageAIObj = ReportImages.ToLocalFile(d.PathImageBienSo, ip),
-                PathImagePhuongTien = ReportImages.ToLocalFile(d.PathImagePhuongTien, ip),
-                PathImageToanCanh = ReportImages.ToLocalFile(d.PathImageToanCanh, ip),
-                PathImageToanCanh2 = ReportImages.ToLocalFile(d.PathImageToanCanh2, ip),
-                PathImageToanCanhVeHinh = ReportImages.ToLocalFile(!string.IsNullOrEmpty(d.PathImageToanCanhVeHinh) ? d.PathImageToanCanhVeHinh : d.PathImageToanCanh, ip),
+                PathImageAIObj = ReportImages.ToLocalFile(d.PathImageBienSo),
+                PathImagePhuongTien = ReportImages.ToLocalFile(d.PathImagePhuongTien),
+                PathImageToanCanh = ReportImages.ToLocalFile(d.PathImageToanCanh),
+                PathImageToanCanh2 = ReportImages.ToLocalFile(d.PathImageToanCanh2),
+                PathImageToanCanhVeHinh = ReportImages.ToLocalFile(!string.IsNullOrEmpty(d.PathImageToanCanhVeHinh) ? d.PathImageToanCanhVeHinh : d.PathImageToanCanh),
                 RecPhuongTien = ParseRect(d.RecPhuongTien),
                 RecBienSo = ParseRect(d.RecBienSo),
             };
@@ -470,7 +568,7 @@ namespace STM_AnNinh.Forms.Reports
         {
             session++;
             previewSession++;
-            SetImage(picMain, null);
+            SetMainImage(null);
             SetImage(picPlate, null);
             base.OnFormClosed(e);
         }

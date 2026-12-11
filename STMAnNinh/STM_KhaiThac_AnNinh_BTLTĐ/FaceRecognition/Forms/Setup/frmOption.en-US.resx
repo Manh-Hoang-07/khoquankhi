@@ -118,9 +118,6 @@
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
   <assembly alias="System.Drawing" name="System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" />
-  <data name="chkPermitMaxMinProgram.Size" type="System.Drawing.Size, System.Drawing">
-    <value>150, 21</value>
-  </data>
   <data name="label39.Size" type="System.Drawing.Size, System.Drawing">
     <value>65, 17</value>
   </data>
@@ -144,9 +141,6 @@
   </data>
   <data name="chkMayNoiBoCATP.Location" type="System.Drawing.Point, System.Drawing">
     <value>16, 229</value>
-  </data>
-  <data name="chkAutoStartWithWindows.Size" type="System.Drawing.Size, System.Drawing">
-    <value>168, 21</value>
   </data>
   <data name="tabPageSetting1.Text" xml:space="preserve">
     <value>General</value>
@@ -238,9 +232,6 @@
   <data name="chkDatNguongRiengChoMatRoNet.Text" xml:space="preserve">
     <value>Set a separate threshold for clear faces (frontal face, no mask)</value>
   </data>
-  <data name="chkKhoiDongLaiPMLuc0Gio.Size" type="System.Drawing.Size, System.Drawing">
-    <value>214, 21</value>
-  </data>
   <data name="btnClose.Text" xml:space="preserve">
     <value>Close</value>
   </data>
@@ -286,17 +277,11 @@
   <data name="label40.Text" xml:space="preserve">
     <value>Low level</value>
   </data>
-  <data name="label44.Size" type="System.Drawing.Size, System.Drawing">
-    <value>293, 17</value>
-  </data>
   <data name="label12.Text" xml:space="preserve">
     <value>Limit the number of image report pagination records</value>
   </data>
   <data name="label80.Size" type="System.Drawing.Size, System.Drawing">
     <value>102, 17</value>
-  </data>
-  <data name="chkKhoiDongLaiPMLuc0Gio.Text" xml:space="preserve">
-    <value>Restart the software at 0 o'clock</value>
   </data>
   <data name="chkFaceEmotion.Text" xml:space="preserve">
     <value>Recognize facial emotions (happy, sad, surprised, angry...)</value>
@@ -309,9 +294,6 @@
   </data>
   <data name="btnSave.Text" xml:space="preserve">
     <value>Save</value>
-  </data>
-  <data name="label44.Text" xml:space="preserve">
-    <value>Number of months of data saved for FaceSearch</value>
   </data>
   <data name="label52.Size" type="System.Drawing.Size, System.Drawing">
     <value>216, 17</value>
@@ -2618,9 +2600,6 @@
   <data name="lblNguongChinhXac.Location" type="System.Drawing.Point, System.Drawing">
     <value>179, 7</value>
   </data>
-  <data name="chkAutoStartWithWindows.Text" xml:space="preserve">
-    <value>Auto start with Windows</value>
-  </data>
   <data name="groupBoxCompany.Size" type="System.Drawing.Size, System.Drawing">
     <value>1057, 310</value>
   </data>
@@ -2681,9 +2660,6 @@
   </data>
   <data name="numTGHienCanhBao.Location" type="System.Drawing.Point, System.Drawing">
     <value>344, 93</value>
-  </data>
-  <data name="chkPermitMaxMinProgram.Text" xml:space="preserve">
-    <value>Lock minimize button</value>
   </data>
   <data name="label45.Size" type="System.Drawing.Size, System.Drawing">
     <value>289, 17</value>

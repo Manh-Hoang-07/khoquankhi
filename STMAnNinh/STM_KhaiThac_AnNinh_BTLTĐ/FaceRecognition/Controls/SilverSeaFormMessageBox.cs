@@ -14,8 +14,8 @@ namespace STM_KhaiThac_AnNinh.Controls
     public partial class SilverSeaFormMessageBox : Form
     {
         //Fields
-        private Color primaryColor = Color.CornflowerBlue;
-        private int borderSize = 2;
+        private Color primaryColor = AppTheme.Blue;
+        private int borderSize = 1;
 
         //Properties
         public Color PrimaryColor
@@ -135,7 +135,6 @@ namespace STM_KhaiThac_AnNinh.Controls
                     button2.Location = new Point(xCenter + (button2.Width / 2) + 5, yCenter);
                     button2.Text = "Cancel";
                     button2.DialogResult = DialogResult.Cancel;//Set DialogResult
-                    button2.BackColor = Color.DimGray;
 
                     //Set Default Button
                     if (defaultButton != MessageBoxDefaultButton.Button3)//There are only 2 buttons, so the Default Button cannot be Button3
@@ -155,7 +154,6 @@ namespace STM_KhaiThac_AnNinh.Controls
                     button2.Location = new Point(xCenter + (button2.Width / 2) + 5, yCenter);
                     button2.Text = "Cancel";
                     button2.DialogResult = DialogResult.Cancel;//Set DialogResult
-                    button2.BackColor = Color.DimGray;
 
                     //Set Default Button
                     if (defaultButton != MessageBoxDefaultButton.Button3)//There are only 2 buttons, so the Default Button cannot be Button3
@@ -175,7 +173,6 @@ namespace STM_KhaiThac_AnNinh.Controls
                     button2.Location = new Point(xCenter + (button2.Width / 2) + 5, yCenter);
                     button2.Text = "No";
                     button2.DialogResult = DialogResult.No;//Set DialogResult
-                    button2.BackColor = Color.IndianRed;
 
                     //Set Default Button
                     if (defaultButton != MessageBoxDefaultButton.Button3)//There are only 2 buttons, so the Default Button cannot be Button3
@@ -194,14 +191,12 @@ namespace STM_KhaiThac_AnNinh.Controls
                     button2.Location = new Point(xCenter, yCenter);
                     button2.Text = "No";
                     button2.DialogResult = DialogResult.No;//Set DialogResult
-                    button2.BackColor = Color.IndianRed;
 
                     //Cancel Button
                     button3.Visible = true;
                     button3.Location = new Point(xCenter + button2.Width + 5, yCenter);
                     button3.Text = "Cancel";
                     button3.DialogResult = DialogResult.Cancel;//Set DialogResult
-                    button3.BackColor = Color.DimGray;
 
                     //Set Default Button
                     SetDefaultButton(defaultButton);
@@ -213,7 +208,6 @@ namespace STM_KhaiThac_AnNinh.Controls
                     button1.Location = new Point(xCenter - button1.Width - 5, yCenter);
                     button1.Text = "Abort";
                     button1.DialogResult = DialogResult.Abort;//Set DialogResult
-                    button1.BackColor = Color.Goldenrod;
 
                     //Retry Button
                     button2.Visible = true;
@@ -226,32 +220,32 @@ namespace STM_KhaiThac_AnNinh.Controls
                     button3.Location = new Point(xCenter + button2.Width + 5, yCenter);
                     button3.Text = "Ignore";
                     button3.DialogResult = DialogResult.Ignore;//Set DialogResult
-                    button3.BackColor = Color.IndianRed;
 
                     //Set Default Button
                     SetDefaultButton(defaultButton);
                     break;
             }
+            AlignButtons();
         }
         private void SetDefaultButton(MessageBoxDefaultButton defaultButton)
         {
-            switch (defaultButton)
+            Button button = defaultButton == MessageBoxDefaultButton.Button2 ? button2
+                : defaultButton == MessageBoxDefaultButton.Button3 ? button3 : button1;
+            button.Select();
+            this.AcceptButton = button;
+        }
+        /// <summary>Dồn các nút đang hiện về bên phải thanh nút.</summary>
+        private void AlignButtons()
+        {
+            int right = this.panelButtons.Width - 16;
+            foreach (Button button in new[] { button3, button2, button1 })
             {
-                case MessageBoxDefaultButton.Button1://Focus button 1
-                    button1.Select();
-                    button1.ForeColor = Color.White;
-                    button1.Font = new Font(button1.Font, FontStyle.Underline);
-                    break;
-                case MessageBoxDefaultButton.Button2://Focus button 2
-                    button2.Select();
-                    button2.ForeColor = Color.White;
-                    button2.Font = new Font(button2.Font, FontStyle.Underline);
-                    break;
-                case MessageBoxDefaultButton.Button3://Focus button 3
-                    button3.Select();
-                    button3.ForeColor = Color.White;
-                    button3.Font = new Font(button3.Font, FontStyle.Underline);
-                    break;
+                // Visible luôn false khi form chưa hiện, nên xét theo chữ đã gán
+                if (button.Text == button.Name) continue;
+                right -= button.Width;
+                button.Location = new Point(right, (this.panelButtons.Height - button.Height) / 2);
+                button.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+                right -= 6;
             }
         }
         private void SetIcon(MessageBoxIcon icon)
@@ -260,24 +254,18 @@ namespace STM_KhaiThac_AnNinh.Controls
             {
                 case MessageBoxIcon.Error: //Error
                     this.pictureBoxIcon.Image = Properties.Resources.message_error;
-                    PrimaryColor = Color.FromArgb(224, 79, 95);
-                    this.btnClose.FlatAppearance.MouseOverBackColor = Color.Crimson;
                     break;
                 case MessageBoxIcon.Information: //Information
                     this.pictureBoxIcon.Image = Properties.Resources.message_information;
-                    PrimaryColor = Color.FromArgb(38, 191, 166);
                     break;
                 case MessageBoxIcon.Question://Question
                     this.pictureBoxIcon.Image = Properties.Resources.message_question;
-                    PrimaryColor = Color.FromArgb(10, 119, 232);
                     break;
                 case MessageBoxIcon.Exclamation://Exclamation
                     this.pictureBoxIcon.Image = Properties.Resources.message_exclamation;
-                    PrimaryColor = Color.FromArgb(255, 140, 0);
                     break;
                 case MessageBoxIcon.None: //None
                     this.pictureBoxIcon.Image = Properties.Resources.message_chat;
-                    PrimaryColor = Color.CornflowerBlue;
                     break;
             }
         }

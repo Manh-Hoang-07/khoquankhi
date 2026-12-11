@@ -32,7 +32,6 @@ namespace STM_AnNinh.Forms.Records
         string CameraID = "";
         string rtspLink = "";
         string tenCam = "";
-        string ipMayXuLy = "";
         string recodingPath = "";
 
         public ThongTinChiTietCanhBao()
@@ -153,18 +152,17 @@ namespace STM_AnNinh.Forms.Records
                             }
 
                             fileAnhGoc = imageFile;
-                            ipMayXuLy = dtr["processing_ip"].ToString();
                             recodingPath = imageFile + ".mp4";
                             // chỉ cảnh báo AI (2..8: đánh nhau, vùng cấm, đám đông, vũ khí, ngã, khói cháy, che camera); khuôn mặt (0), biển số (1, 9..11) không có nút
-                            btnVideo.Visible = !string.IsNullOrEmpty(imageFile) && loaiBaoCao >= 2 && loaiBaoCao <= 8;
-                            await AppState.configs.hienAnh(imageFile, picAnhDoiTuong, ipMayXuLy);
+                            btnVideo.Visible = !string.IsNullOrEmpty(imageFile) && loaiBaoCao >= 2 && loaiBaoCao <= 8 && AppState.configs.Can("video.view");
+                            await AppState.configs.hienAnh(imageFile, picAnhDoiTuong);
 
                             if (loaiBaoCao == 7 || loaiBaoCao == 1)
                             {
                                 picMatDoiTuong0.Image = null;
                             }
                             else
-                                await AppState.configs.hienAnh(imageFile + ".jpg", picMatDoiTuong0, ipMayXuLy);
+                                await AppState.configs.hienAnh(imageFile + ".jpg", picMatDoiTuong0);
                         }
                         catch (Exception ex)
                         {
@@ -219,7 +217,7 @@ namespace STM_AnNinh.Forms.Records
             btnVideo.Enabled = false;
             try
             {
-                string target = STM_AnNinh.Core.Reports.ReportImages.Locate(recodingPath, ipMayXuLy);
+                string target = STM_AnNinh.Core.Reports.ReportImages.Locate(recodingPath);
                 bool ok;
                 if (target.StartsWith("http", StringComparison.OrdinalIgnoreCase))
                     ok = await System.Threading.Tasks.Task.Run(() => UrlExists(target));

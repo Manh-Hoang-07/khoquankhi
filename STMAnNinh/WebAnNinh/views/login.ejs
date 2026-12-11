@@ -21,7 +21,7 @@
             }
         }
     </style>
-    <link rel="stylesheet" href="/css/theme.css">
+    <link rel="stylesheet" href="/css/login.css">
 </head>
 <body class="trang-dang-nhap">
 	<div class="container-fluid">
@@ -48,16 +48,18 @@
 		            </div>
 		                <% } %>
 
-                    <form id="loginform" class="form-horizontal" action="/login" method="post">
+                    <form id="loginform" class="form-horizontal" action="/login" method="post" novalidate>
 
-                        <div style="margin-top: 25px" class="input-group">
+                        <label class="is-required" for="login-username" style="margin-top: 20px">Tên đăng nhập</label>
+                        <div class="input-group">
                             <span class="input-group-addon"><i class="glyphicon glyphicon-user"></i></span>
-                            <input id="login-username" type="text" class="form-control" name="username" value="" placeholder="Tên đăng nhập">
+                            <input id="login-username" type="text" class="form-control" name="username" value="" placeholder="Tên đăng nhập" autocomplete="username" required data-required-message="Vui lòng nhập tên đăng nhập.">
                         </div>
 
-                        <div style="margin-top: 25px" class="input-group">
+                        <label class="is-required" for="login-password" style="margin-top: 16px">Mật khẩu</label>
+                        <div class="input-group">
                             <span class="input-group-addon"><i class="glyphicon glyphicon-lock"></i></span>
-                            <input id="login-password" type="password" class="form-control" name="password" placeholder="Mật khẩu">
+                            <input id="login-password" type="password" class="form-control" name="password" placeholder="Mật khẩu" autocomplete="current-password" required data-required-message="Vui lòng nhập mật khẩu.">
                         </div>
 
 		                    <div style="margin-top: 25px" class="input-group">
@@ -76,4 +78,12 @@
             </div>
         </div>
     </div>
+<link rel="stylesheet" href="/css/field-validator.css">
+<script src="/js/field-validator.js"></script>
+<script>
+  (function () {
+    var form = document.getElementById('loginform'), fields = FieldValidator(form);
+    form.addEventListener('submit', function (event) { if (!fields.validate()) event.preventDefault(); });
+  })();
+</script>
 <% include ./partials/footer %>

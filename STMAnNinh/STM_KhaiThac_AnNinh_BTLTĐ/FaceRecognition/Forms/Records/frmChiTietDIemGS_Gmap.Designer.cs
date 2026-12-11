@@ -59,6 +59,7 @@
             this.map.MouseWheelZoomEnabled = true;
             this.map.MouseWheelZoomType = GMap.NET.MouseWheelZoomType.MousePositionAndCenter;
             this.map.Name = "map";
+            this.map.Font = new System.Drawing.Font("Segoe UI", 9F);
             this.map.Size = new System.Drawing.Size(778, 291);
             this.map.NegativeMode = false;
             this.map.PolygonsEnabled = true;
@@ -75,31 +76,32 @@
             resources.ApplyResources(this.btnCancel, "btnCancel");
             this.btnCancel.DialogResult = System.Windows.Forms.DialogResult.Cancel;
             this.btnCancel.Name = "btnCancel";
-            this.btnCancel.Font = new System.Drawing.Font("Segoe UI", 9.5F);
+            this.btnCancel.Font = new System.Drawing.Font("Segoe UI", 9F);
             this.btnCancel.FlatStyle = System.Windows.Forms.FlatStyle.Standard;
+            this.btnCancel.UseVisualStyleBackColor = true;
             this.btnCancel.Image = null;
             this.btnCancel.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right;
             this.btnCancel.Location = new System.Drawing.Point(696, 11);
             this.btnCancel.Size = new System.Drawing.Size(88, 27);
-            this.btnCancel.UseVisualStyleBackColor = true;
             // 
             // btnOK
             // 
             resources.ApplyResources(this.btnOK, "btnOK");
             this.btnOK.Name = "btnOK";
-            this.btnOK.Font = new System.Drawing.Font("Segoe UI", 9.5F);
+            this.btnOK.Font = new System.Drawing.Font("Segoe UI", 9F);
             this.btnOK.FlatStyle = System.Windows.Forms.FlatStyle.Standard;
+            this.btnOK.UseVisualStyleBackColor = true;
             this.btnOK.Image = null;
             this.btnOK.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right;
             this.btnOK.Location = new System.Drawing.Point(602, 11);
             this.btnOK.Size = new System.Drawing.Size(88, 27);
-            this.btnOK.UseVisualStyleBackColor = true;
             this.btnOK.Click += new System.EventHandler(this.btnOK_Click);
             // 
             // label13
             // 
             resources.ApplyResources(this.label13, "label13");
             this.label13.Name = "label13";
+            this.label13.Font = new System.Drawing.Font("Segoe UI", 9F);
             this.label13.Location = new System.Drawing.Point(27, 334);
             // 
             // txtViDo
@@ -107,8 +109,9 @@
             resources.ApplyResources(this.txtViDo, "txtViDo");
             this.txtViDo.BackColor = System.Drawing.Color.White;
             this.txtViDo.Name = "txtViDo";
+            this.txtViDo.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.txtViDo.BorderStyle = System.Windows.Forms.BorderStyle.Fixed3D;
             this.txtViDo.AutoSize = false;
-            this.txtViDo.Font = new System.Drawing.Font("Segoe UI", 9.5F);
             this.txtViDo.Location = new System.Drawing.Point(86, 333);
             this.txtViDo.ReadOnly = true;
             // 
@@ -117,8 +120,9 @@
             resources.ApplyResources(this.txtKinhDo, "txtKinhDo");
             this.txtKinhDo.BackColor = System.Drawing.Color.White;
             this.txtKinhDo.Name = "txtKinhDo";
+            this.txtKinhDo.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.txtKinhDo.BorderStyle = System.Windows.Forms.BorderStyle.Fixed3D;
             this.txtKinhDo.AutoSize = false;
-            this.txtKinhDo.Font = new System.Drawing.Font("Segoe UI", 9.5F);
             this.txtKinhDo.Location = new System.Drawing.Point(86, 306);
             this.txtKinhDo.ReadOnly = true;
             // 
@@ -126,6 +130,7 @@
             // 
             resources.ApplyResources(this.label9, "label9");
             this.label9.Name = "label9";
+            this.label9.Font = new System.Drawing.Font("Segoe UI", 9F);
             this.label9.Location = new System.Drawing.Point(16, 307);
             // 
             // panel1
@@ -166,14 +171,15 @@
             // 
             resources.ApplyResources(this, "$this");
             this.ClientSize = new System.Drawing.Size(800, 427);
-            this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.BackColor = System.Drawing.SystemColors.Control;
+            this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.None;
             this.Controls.Add(this.panel1);
             this.Controls.Add(this.panelFooter);
             this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedDialog;
             this.MaximizeBox = false;
             this.MinimizeBox = false;
             this.Name = "frmChiTietDIemGS_Gmap";
+            this.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.BackColor = System.Drawing.Color.White;
             this.ShowIcon = false;
             this.Load += new System.EventHandler(this.frmChiTietDIemGS_Gmap_Load);
             this.panel1.ResumeLayout(false);

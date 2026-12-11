@@ -70,38 +70,17 @@ namespace STM_AnNinh.Forms.Records
                     lblTieuDe.ForeColor = lblThongTin.ForeColor = btnCopyAnh.ForeColor = Color.White;
                     lblBienSo.Text = StaticPool.language != "en-US" ? "NGƯỜI RỜI VỊ TRÍ" : "LEAVE POSITION";
                 }
-                if (File.Exists(objectAN.PathImageAIObj))
-                {
-                    picBienSo.Image = new Bitmap(Image.FromFile(objectAN.PathImageAIObj));
-                }
-                else
-                {
-                    picBienSo.Image = null;
-                }
+                picBienSo.Image = STM_AnNinh.Core.Reports.ReportImages.Load(objectAN.PathImageAIObj);
 
-                if (File.Exists(objectAN.PathImageToanCanh2))
-                {
-                    picKM.Image = new Bitmap(Image.FromFile(objectAN.PathImageToanCanh2));
-                }
-                else
-                {
-                    picKM.Image = null;
-                }
+                picKM.Image = STM_AnNinh.Core.Reports.ReportImages.Load(objectAN.PathImageToanCanh2);
 
-                if (File.Exists(objectAN.PathImageToanCanhVeHinh))
+                if (!string.IsNullOrEmpty(objectAN.PathImageToanCanhVeHinh))
                 {
                     picAnhToanCanh.Image = VeHinhChuNhatLenAnh(objectAN.PathImageToanCanhVeHinh);
                 }
                 else
                 {
-                    if (File.Exists(objectAN.PathImageToanCanh))
-                    {
-                        picAnhToanCanh.Image = Image.FromFile(objectAN.PathImageToanCanh);
-                    }
-                    else
-                    {
-                        picAnhToanCanh.Image = null;
-                    }
+                    picAnhToanCanh.Image = STM_AnNinh.Core.Reports.ReportImages.Load(objectAN.PathImageToanCanh);
                 }
             }
         }
@@ -176,38 +155,17 @@ namespace STM_AnNinh.Forms.Records
                     lblBienSo.Text = StaticPool.language != "en-US" ? "NGƯỜI RỜI VỊ TRÍ" : "LEAVE POSITION";
                 }
 
-                if (File.Exists(objectAN.PathImageAIObj))
-                {
-                    picBienSo.Image = new Bitmap(Image.FromFile(objectAN.PathImageAIObj));
-                }
-                else
-                {
-                    picBienSo.Image = null;
-                }
+                picBienSo.Image = STM_AnNinh.Core.Reports.ReportImages.Load(objectAN.PathImageAIObj);
 
-                if (File.Exists(objectAN.PathImageToanCanh2))
-                {
-                    picKM.Image = new Bitmap(Image.FromFile(objectAN.PathImageToanCanh2));
-                }
-                else
-                {
-                    picKM.Image = null;
-                }
+                picKM.Image = STM_AnNinh.Core.Reports.ReportImages.Load(objectAN.PathImageToanCanh2);
 
-                if (File.Exists(objectAN.PathImageToanCanhVeHinh))
+                if (!string.IsNullOrEmpty(objectAN.PathImageToanCanhVeHinh))
                 {
                     picAnhToanCanh.Image = VeHinhChuNhatLenAnh(objectAN.PathImageToanCanhVeHinh);
                 }
                 else
                 {
-                    if (File.Exists(objectAN.PathImageToanCanh))
-                    {
-                        picAnhToanCanh.Image = Image.FromFile(objectAN.PathImageToanCanh);
-                    }
-                    else
-                    {
-                        picAnhToanCanh.Image = null;
-                    }
+                    picAnhToanCanh.Image = STM_AnNinh.Core.Reports.ReportImages.Load(objectAN.PathImageToanCanh);
                 }
                 if (picAnhToanCanh.Image != null)
                 {
@@ -226,7 +184,12 @@ namespace STM_AnNinh.Forms.Records
         }
         private Bitmap VeHinhChuNhatLenAnh(string pathFile)
         {
-            Bitmap image = new Bitmap(Image.FromFile(pathFile));
+            Bitmap image;
+            using (var source = STM_AnNinh.Core.Reports.ReportImages.Load(pathFile))
+            {
+                if (source == null) return null;
+                image = new Bitmap(source);
+            }
 
             Pen penRed = new Pen(Color.Red, 4);
 
@@ -254,13 +217,14 @@ namespace STM_AnNinh.Forms.Records
         {
             try
             {
-                if (System.IO.File.Exists(objectAN.PathImageToanCanh))
+                string anh = STM_AnNinh.Core.Reports.ReportImages.ToLocalFile(objectAN.PathImageToanCanh);
+                if (anh != "")
                 {
                     saveFileDialog1.FileName = objectAN.PathImageToanCanh.Substring(objectAN.PathImageToanCanh.LastIndexOf("\\") + 1);
                     if (saveFileDialog1.ShowDialog() == DialogResult.OK)
                     {
                         string copyAdrress = saveFileDialog1.FileName;
-                        System.IO.File.Copy(objectAN.PathImageToanCanh, copyAdrress);
+                        System.IO.File.Copy(anh, copyAdrress);
                     }
                 }
             }

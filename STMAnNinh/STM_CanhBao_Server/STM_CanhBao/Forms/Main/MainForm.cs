@@ -173,17 +173,12 @@ namespace STM_CanhBao.Forms.Main
             // Đổi mật khẩu - enable cho tất cả user đã đăng nhập
             miDoiMatKhau.Enabled = true;
             
-            // Quản lý người dùng - chỉ enable nếu có quyền QuanLyNguoiDung
-            miQuanLyNguoiDung.Enabled = true;
-            
-            // Cấu hình hệ thống - chỉ enable nếu có quyền CauHinhHeThong
-            miOption.Enabled = true;
-            
-            // Báo cáo - chỉ enable nếu có quyền BaoCaoLog
-            msReport.Enabled = true;
-            
-            // Khai báo - enable cho tất cả user đã đăng nhập
-            miKhaiBao.Enabled = true;
+            // Chức năng không có quyền thì ẩn hẳn
+            miQuanLyNguoiDung.Enabled = miOption.Enabled = msReport.Enabled = miKhaiBao.Enabled = true;
+            miQuanLyNguoiDung.Visible = user.Has("user.manage");
+            miOption.Visible = user.Has("system.option");
+            msReport.Visible = user.Has("device_alert_report.view");
+            miKhaiBao.Visible = user.Has("device.manage");
         }
 
         private void btnClose_Click(object sender, EventArgs e)
@@ -315,7 +310,7 @@ namespace STM_CanhBao.Forms.Main
         private void msReport_Click(object sender, EventArgs e)
         {
             // Kiểm tra quyền trước khi mở form
-            if (AppState.configs.currentUser == null || !AppState.configs.currentUser.Has("log_report.view"))
+            if (AppState.configs.currentUser == null || !AppState.configs.currentUser.Has("device_alert_report.view"))
             {
                 MessageBox.Show("Bạn không có quyền truy cập chức năng này!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
@@ -436,7 +431,7 @@ namespace STM_CanhBao.Forms.Main
         private void miOption_Click(object sender, EventArgs e)
         {
             // Kiểm tra quyền trước khi mở form
-            if (AppState.configs.currentUser == null || !AppState.configs.currentUser.Has("system.manage"))
+            if (AppState.configs.currentUser == null || !AppState.configs.currentUser.Has("system.option"))
             {
                 MessageBox.Show("Bạn không có quyền truy cập chức năng này!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;

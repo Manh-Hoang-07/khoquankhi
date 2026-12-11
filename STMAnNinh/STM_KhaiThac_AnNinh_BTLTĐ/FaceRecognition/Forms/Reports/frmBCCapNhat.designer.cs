@@ -35,7 +35,6 @@
             this.flpKhuonMat = new System.Windows.Forms.FlowLayoutPanel();
             this.cbxLoaiHienThi = new STM_KhaiThac_AnNinh.Core.ComboLoc();
             this.btnHienLuaChon = new System.Windows.Forms.Button();
-            this.btnThemAnhHangLoat = new System.Windows.Forms.Button();
             this.tableLayoutPanelTong = new System.Windows.Forms.TableLayoutPanel();
             this.label8 = new System.Windows.Forms.Label();
             this.label6 = new System.Windows.Forms.Label();
@@ -93,12 +92,6 @@
             resources.ApplyResources(this.btnHienLuaChon, "btnHienLuaChon");
             this.btnHienLuaChon.Name = "btnHienLuaChon";
             this.btnHienLuaChon.UseVisualStyleBackColor = true;
-            // 
-            // btnThemAnhHangLoat
-            // 
-            resources.ApplyResources(this.btnThemAnhHangLoat, "btnThemAnhHangLoat");
-            this.btnThemAnhHangLoat.Name = "btnThemAnhHangLoat";
-            this.btnThemAnhHangLoat.UseVisualStyleBackColor = true;
             // 
             // tableLayoutPanelTong
             // 
@@ -213,7 +206,6 @@
             this.BackColor = System.Drawing.Color.White;
             this.Controls.Add(this.cbxLoaiHienThi);
             this.Controls.Add(this.tableLayoutPanelTong);
-            this.Controls.Add(this.btnThemAnhHangLoat);
             this.Controls.Add(this.btnHienLuaChon);
             this.DoubleBuffered = true;
             this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedDialog;
@@ -233,7 +225,6 @@
         private System.Windows.Forms.Label lblKhuonMatCB;
         private System.Windows.Forms.FlowLayoutPanel flpKhuonMat;
         private System.Windows.Forms.Button btnHienLuaChon;
-        private System.Windows.Forms.Button btnThemAnhHangLoat;
         private STM_KhaiThac_AnNinh.Core.ComboLoc cbxLoaiHienThi;
         private System.Windows.Forms.TableLayoutPanel tableLayoutPanelTong;
         private System.Windows.Forms.FlowLayoutPanel flpBienSo;

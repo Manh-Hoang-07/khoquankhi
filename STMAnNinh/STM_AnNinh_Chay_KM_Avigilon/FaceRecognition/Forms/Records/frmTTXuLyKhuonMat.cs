@@ -53,7 +53,7 @@ namespace STM_AnNinh.Forms.Records
 
                             DataRow dtr = table.Rows[0];
                             lastDateTime = Convert.ToDateTime(dtr["event_time"].ToString());
-                            string imageFile = dtr["original_image_file"].ToString();
+                            string imageFile = STM_AnNinh.Core.Reports.ReportImages.ToLocalFile(dtr["original_image_file"].ToString());
                             string chitietJson = dtr["detail_json"].ToString();
 
                             if (File.Exists(imageFile))

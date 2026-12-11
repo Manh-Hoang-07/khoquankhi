@@ -255,13 +255,20 @@ namespace STM_KhaiThac_AnNinh.Core
                                          " --stop-time=" + ketThuc.ToString(CultureInfo.InvariantCulture) + " --play-and-exit";
 
                 logger.Information("[XemVideo] sự kiện tại giây {Event}, phát từ {Start} đến {Stop}: {Url}", suKien, batDau, ketThuc, urlLog);
+
+                // cắt riêng đoạn quanh sự kiện để VLC chỉ hiện đúng đoạn đó (không phải cả file 15 phút); cắt không được thì phát thẳng từ máy VMS
+                string nguon = fileVideo;
+                string doanCat = await Task.Run(() => CatDoanVideo(nguon, batDau, ketThuc - batDau));
+                string thamSo = doanCat != null
+                    ? "--play-and-exit \"" + doanCat + "\""
+                    : tuyChonThoiGian + " \"" + fileVideo + "\"";
                 logger.Information("[XemVideo] vlcLink={Vlc}, tồn tại={Exists}, ipView100={Ip}, coToken={HasToken}", vlcLink, File.Exists(vlcLink), ipView100, !string.IsNullOrEmpty(token));
                 Process process = new Process();
                 ProcessStartInfo startInfo = new ProcessStartInfo();
                 startInfo.WindowStyle = ProcessWindowStyle.Hidden;
                 startInfo.WorkingDirectory = Path.GetDirectoryName(vlcLink);
                 startInfo.FileName = "cmd.exe";
-                startInfo.Arguments = "/c vlc.exe " + tuyChonThoiGian + " \"" + fileVideo + "\"";
+                startInfo.Arguments = "/c vlc.exe " + thamSo;
 
                 process.StartInfo = startInfo;
                 process.Start();
@@ -272,6 +279,54 @@ namespace STM_KhaiThac_AnNinh.Core
                 Configuration.logger.Error(ex, "[XemVideo] MoVideoTuView100 lỗi");
             }
         }
+        /// <summary>
+        /// Dùng ffmpeg.exe cạnh phần mềm cắt đoạn [batDau, batDau + soGiay] của file ghi hình về thư mục tạm. Nén lại hình để đoạn cắt dài
+        /// đúng số giây yêu cầu. null nếu không cắt được. Không ghi token vào log.
+        /// </summary>
+        static string CatDoanVideo(string nguon, int batDau, int soGiay)
+        {
+            try
+            {
+                string ffmpeg = Path.Combine(System.Windows.Forms.Application.StartupPath, "ffmpeg.exe");
+                if (!File.Exists(ffmpeg)) return null;
+                string thuMuc = Path.Combine(Path.GetTempPath(), "STM_Video");
+                Directory.CreateDirectory(thuMuc);
+                foreach (string cu in Directory.GetFiles(thuMuc, "*.mp4"))
+                {
+                    // dọn đoạn cắt của hôm trước; file đang mở thì để lại
+                    try { if (File.GetLastWriteTime(cu) < DateTime.Now.AddDays(-1)) File.Delete(cu); } catch { }
+                }
+                string ketQua = Path.Combine(thuMuc, "sukien_" + DateTime.Now.ToString("yyyyMMdd_HHmmssfff") + ".mp4");
+
+                // -ss đặt TRƯỚC -i: nhảy thẳng tới đoạn cần, không tải cả file
+                var psi = new ProcessStartInfo(ffmpeg, "-nostdin -loglevel error -y -ss " + batDau.ToString(CultureInfo.InvariantCulture) + " -i \"" + nguon + "\""
+                    + " -t " + soGiay.ToString(CultureInfo.InvariantCulture) + " -c:v libx264 -preset ultrafast -crf 23 -pix_fmt yuv420p -c:a aac -movflags +faststart \"" + ketQua + "\"")
+                {
+                    UseShellExecute = false,
+                    CreateNoWindow = true,
+                    RedirectStandardError = true,
+                };
+                using (var p = Process.Start(psi))
+                {
+                    Task<string> loi = p.StandardError.ReadToEndAsync();
+                    if (!p.WaitForExit(30000))
+                    {
+                        p.Kill();
+                        logger.Warning("[XemVideo] ffmpeg cắt đoạn quá 30 giây, phát thẳng từ máy VMS");
+                        return null;
+                    }
+                    if (p.ExitCode == 0 && File.Exists(ketQua) && new FileInfo(ketQua).Length > 0) return ketQua;
+                    logger.Warning("[XemVideo] ffmpeg không cắt được (mã {Code}): {Error}", p.ExitCode, loi.Result.Replace(nguon, nguon.Split('?')[0]).Trim());
+                    return null;
+                }
+            }
+            catch (Exception ex)
+            {
+                logger.Warning("[XemVideo] Lỗi cắt đoạn video: {Error}", ex.Message);
+                return null;
+            }
+        }
+
         /// <summary>Đăng nhập API VMS (POST http://host:10243/vms/get_token) bằng tài khoản trong file cấu hình, trả về token hoặc null nếu không lấy được. Không ghi token/mật khẩu vào log.</summary>
         string LayTokenVms(string host)
         {

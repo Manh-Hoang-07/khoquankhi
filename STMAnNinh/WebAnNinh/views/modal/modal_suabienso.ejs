@@ -1,3 +1,5 @@
+<link rel="stylesheet" href="/css/field-validator.css">
+<script src="/js/field-validator.js"></script>
   <!-- Modal login -->
   <div class="modal fade" id="modalSuaBienSo" role="dialog">
     <div class="modal-dialog">
@@ -9,14 +11,15 @@
           <h4 class="modal-title">SỬA BIỂN SỐ</h4>
         </div>
         <div class="modal-body" style="padding:30px;">
-          <form role="form">
+          <form role="form" id="formSuaBienSo" novalidate>
               <center>
                 <img id="anhBienSoOnly" src="" height="100" width="160"/>
               </center>
               <p>
               </p>
             <div class="form-group">
-              <input type="text" class="form-control" id="biensomoi" name="biensomoi" value="" placeholder="Biển số mới" style="text-transform:uppercase">
+              <label class="is-required" for="biensomoi">Biển số mới</label>
+              <input type="text" class="form-control" id="biensomoi" name="biensomoi" value="" placeholder="Biển số mới" style="text-transform:uppercase" required data-required-message="Vui lòng nhập biển số mới.">
               <input type="hidden" class="form-control" name="tenbangsql" value="">
               <input type="hidden" class="form-control" name="idevent" value="">
               <input type="hidden" class="form-control" name="sotrang" value="">

@@ -166,12 +166,6 @@
   <data name="label1.Text" xml:space="preserve">
     <value>None</value>
   </data>
-  <data name="label3.Size" type="System.Drawing.Size, System.Drawing">
-    <value>257, 16</value>
-  </data>
-  <data name="label3.Text" xml:space="preserve">
-    <value>Available data =&gt; update other information</value>
-  </data>
   <data name="$this.Icon" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
     <value>
         AAABAAUAgIAAAAEAIAAoCAEAVgAAADAwAAABACAAqCUAAKYQAgAgIAAAAQAgAKgQAAD2WwIAGBgAAAEA

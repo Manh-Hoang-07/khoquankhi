@@ -184,9 +184,6 @@
   <data name="btnCopyAnhGoc.Text" xml:space="preserve">
     <value>Save original image</value>
   </data>
-  <data name="btnXemCamera.Location" type="System.Drawing.Point, System.Drawing">
-    <value>969, 2</value>
-  </data>
   <data name="btnDoiAnhGomNhom.Location" type="System.Drawing.Point, System.Drawing">
     <value>952, 2</value>
   </data>

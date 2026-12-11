@@ -20,6 +20,8 @@ namespace STM_AnNinh.Core.Reports
         public string TypeName = "";
         public int CameraId;
         public string CameraName = "";
+        /// <summary>Mã điểm giám sát (0 = sự kiện không lưu mã; khi đó tìm theo tên camera).</summary>
+        public int PointCode;
 
         // biển số
         public string Plate = "";
@@ -47,19 +49,16 @@ namespace STM_AnNinh.Core.Reports
         /// <summary>Tài liệu biển số gốc trên Elasticsearch (để mở form chi tiết biển số); null với sự kiện khác.</summary>
         public BienSoLuuES PlateDoc;
 
-        /// <summary>Ảnh tốt nhất để hiển thị: ảnh đại diện còn tồn tại, nếu không thì ảnh toàn cảnh, ảnh biển số.</summary>
+        /// <summary>Ảnh tốt nhất để hiển thị: ảnh đại diện, nếu không có thì ảnh toàn cảnh, ảnh biển số.</summary>
         public string BestImage()
         {
-            foreach (string p in new[] { ImagePath, FullImagePath, PlateImagePath })
-                if (!string.IsNullOrEmpty(p) && ReportImages.Resolve(p) != null) return ReportImages.Resolve(p);
-            // không có trên máy này: lấy qua web của máy xử lý (như phần mềm Khai Thác)
             foreach (string p in new[] { ImagePath, FullImagePath, PlateImagePath })
                 if (!string.IsNullOrEmpty(p)) return Locate(p);
             return "";
         }
 
-        /// <summary>Vị trí đọc ảnh (file trên máy này hoặc đường dẫn web của máy xử lý).</summary>
-        public string Locate(string path) { return ReportImages.Locate(path, ProcessingIp); }
+        /// <summary>Vị trí đọc ảnh (đường dẫn web của máy chủ ảnh).</summary>
+        public string Locate(string path) { return ReportImages.Locate(path); }
 
         static bool SafeExists(string p)
         {
@@ -90,6 +89,7 @@ namespace STM_AnNinh.Core.Reports
                 Time = t,
                 TypeName = ReportSource.Plate.Name,
                 CameraId = d.CamID,
+                PointCode = d.MaSoDiemGS,
                 CameraName = !string.IsNullOrEmpty(cameraName(d.CamID)) ? cameraName(d.CamID) : d.ViTri,
                 Plate = d.PlateNumber ?? "",
                 VehicleTypeRaw = d.VehicleTypeByAI ?? "",
@@ -125,6 +125,7 @@ namespace STM_AnNinh.Core.Reports
                 TypeName = ReportSource.AiTypeName(type),
                 CameraId = ToInt(r["camera_index"]),
                 CameraName = Str(r["camera_name"]),
+                PointCode = r.Table.Columns.Contains("point_code") ? ToInt(r["point_code"]) : 0,
                 Content = AlertContentName(Str(r["alert_content"])),
                 ImagePath = Str(r["image_file"]),
                 FullImagePath = Str(r["original_image_file"]),

@@ -131,9 +131,6 @@
   <data name="&gt;&gt;label2.Type" xml:space="preserve">
     <value>System.Windows.Forms.Label, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
-  <data name="btnThemAnhHangLoat.Visible" type="System.Boolean, mscorlib">
-    <value>False</value>
-  </data>
   <assembly alias="System.Drawing" name="System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" />
   <data name="label6.Size" type="System.Drawing.Size, System.Drawing">
     <value>499, 24</value>
@@ -149,9 +146,6 @@
   </data>
   <data name="&gt;&gt;label6.ZOrder" xml:space="preserve">
     <value>1</value>
-  </data>
-  <data name="btnThemAnhHangLoat.Text" xml:space="preserve">
-    <value>Thêm ảnh chọn vào 1 CB</value>
   </data>
   <data name="label2.TextAlign" type="System.Drawing.ContentAlignment, System.Drawing">
     <value>MiddleCenter</value>
@@ -218,9 +212,6 @@
   </data>
   <data name="&gt;&gt;tableLayoutPanelTong.Name" xml:space="preserve">
     <value>tableLayoutPanelTong</value>
-  </data>
-  <data name="&gt;&gt;btnThemAnhHangLoat.Type" xml:space="preserve">
-    <value>System.Windows.Forms.Button, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="flpBSCanhBao.TabIndex" type="System.Int32, mscorlib">
     <value>269</value>
@@ -366,9 +357,6 @@
   <data name="btnHienLuaChon.Size" type="System.Drawing.Size, System.Drawing">
     <value>105, 30</value>
   </data>
-  <data name="&gt;&gt;btnThemAnhHangLoat.ZOrder" xml:space="preserve">
-    <value>2</value>
-  </data>
   <data name="&gt;&gt;label4.ZOrder" xml:space="preserve">
     <value>4</value>
   </data>
@@ -459,9 +447,6 @@
   <data name="&gt;&gt;timer2.Name" xml:space="preserve">
     <value>timer2</value>
   </data>
-  <data name="btnThemAnhHangLoat.Location" type="System.Drawing.Point, System.Drawing">
-    <value>1614, 897</value>
-  </data>
   <data name="tableLayoutPanelTong.RowCount" type="System.Int32, mscorlib">
     <value>4</value>
   </data>
@@ -516,9 +501,6 @@
   <data name="&gt;&gt;HienThiBSWorker.Type" xml:space="preserve">
     <value>System.ComponentModel.BackgroundWorker, System, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
-  <data name="btnThemAnhHangLoat.Size" type="System.Drawing.Size, System.Drawing">
-    <value>182, 30</value>
-  </data>
   <data name="&gt;&gt;label8.ZOrder" xml:space="preserve">
     <value>0</value>
   </data>
@@ -561,9 +543,6 @@
   <data name="&gt;&gt;cbxLoaiHienThi.Name" xml:space="preserve">
     <value>cbxLoaiHienThi</value>
   </data>
-  <data name="&gt;&gt;btnThemAnhHangLoat.Parent" xml:space="preserve">
-    <value>$this</value>
-  </data>
   <data name="&gt;&gt;HienThiANWorker.Name" xml:space="preserve">
     <value>HienThiANWorker</value>
   </data>
@@ -572,9 +551,6 @@
   </data>
   <data name="lblKhuonMatCB.Text" xml:space="preserve">
     <value>KHUÔN MẶT CẢNH BÁO</value>
-  </data>
-  <data name="&gt;&gt;btnThemAnhHangLoat.Name" xml:space="preserve">
-    <value>btnThemAnhHangLoat</value>
   </data>
   <data name="&gt;&gt;flpBienSo.Parent" xml:space="preserve">
     <value>tableLayoutPanelTong</value>
@@ -629,9 +605,6 @@
   </data>
   <data name="label8.Size" type="System.Drawing.Size, System.Drawing">
     <value>499, 25</value>
-  </data>
-  <data name="btnThemAnhHangLoat.TabIndex" type="System.Int32, mscorlib">
-    <value>134</value>
   </data>
   <data name="label8.Dock" type="System.Windows.Forms.DockStyle, System.Windows.Forms">
     <value>Fill</value>

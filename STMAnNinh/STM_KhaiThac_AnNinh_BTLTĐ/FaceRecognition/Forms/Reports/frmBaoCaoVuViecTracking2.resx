@@ -161,9 +161,6 @@
   <data name="&gt;&gt;panelBanDo.Type" xml:space="preserve">
     <value>System.Windows.Forms.Panel, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
-  <data name="btnVideo.Location" type="System.Drawing.Point, System.Drawing">
-    <value>2143, 8</value>
-  </data>
   <data name="textBox1.WordWrap" type="System.Boolean, mscorlib">
     <value>False</value>
   </data>
@@ -172,9 +169,6 @@
   </data>
   <data name="&gt;&gt;map.Name" xml:space="preserve">
     <value>map</value>
-  </data>
-  <data name="&gt;&gt;btnVideo.Parent" xml:space="preserve">
-    <value>$this</value>
   </data>
   <data name="&gt;&gt;STTColumn.Name" xml:space="preserve">
     <value>STTColumn</value>
@@ -200,12 +194,6 @@
   </data>
   <data name="&gt;&gt;lblTieuDe.Type" xml:space="preserve">
     <value>System.Windows.Forms.Label, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </data>
-  <data name="btnVideo.Margin" type="System.Windows.Forms.Padding, System.Windows.Forms">
-    <value>4, 3, 4, 3</value>
-  </data>
-  <data name="btnVideo.TabIndex" type="System.Int32, mscorlib">
-    <value>248</value>
   </data>
   <data name="&gt;&gt;button3.Name" xml:space="preserve">
     <value>button3</value>
@@ -249,17 +237,11 @@
   <data name="&gt;&gt;btnCopyAnh.Name" xml:space="preserve">
     <value>btnCopyAnh</value>
   </data>
-  <data name="btnVideo.Text" xml:space="preserve">
-    <value>Video</value>
-  </data>
   <data name="textBox1.Margin" type="System.Windows.Forms.Padding, System.Windows.Forms">
     <value>4, 3, 4, 3</value>
   </data>
   <data name="&gt;&gt;ChonColumn.Type" xml:space="preserve">
     <value>System.Windows.Forms.DataGridViewCheckBoxColumn, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </data>
-  <data name="btnVideo.Size" type="System.Drawing.Size, System.Drawing">
-    <value>94, 34</value>
   </data>
   <data name="lblTieuDe.Font" type="System.Drawing.Font, System.Drawing">
     <value>Microsoft Sans Serif, 12pt, style=Bold</value>
@@ -318,20 +300,11 @@
   <data name="&gt;&gt;ViTriColumn.Type" xml:space="preserve">
     <value>System.Windows.Forms.DataGridViewTextBoxColumn, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
-  <data name="&gt;&gt;btnVideo.Type" xml:space="preserve">
-    <value>System.Windows.Forms.Button, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </data>
-  <data name="&gt;&gt;btnVideo.Name" xml:space="preserve">
-    <value>btnVideo</value>
-  </data>
   <data name="&gt;&gt;dataGridView.ZOrder" xml:space="preserve">
     <value>0</value>
   </data>
   <data name="GhiChuColumn.Width" type="System.Int32, mscorlib">
     <value>300</value>
-  </data>
-  <data name="btnVideo.Visible" type="System.Boolean, mscorlib">
-    <value>False</value>
   </data>
   <data name="&gt;&gt;panelBanDo.ZOrder" xml:space="preserve">
     <value>1</value>
@@ -368,9 +341,6 @@
   </data>
   <data name="$this.ClientSize" type="System.Drawing.Size, System.Drawing">
     <value>1904, 1041</value>
-  </data>
-  <data name="btnVideo.Font" type="System.Drawing.Font, System.Drawing">
-    <value>Microsoft Sans Serif, 9.75pt</value>
   </data>
   <data name="TrangThaiColumn.HeaderText" xml:space="preserve">
     <value>Nguồn dữ liệu</value>
@@ -440,9 +410,6 @@
   </data>
   <data name="&gt;&gt;TimeColumn.Name" xml:space="preserve">
     <value>TimeColumn</value>
-  </data>
-  <data name="&gt;&gt;btnVideo.ZOrder" xml:space="preserve">
-    <value>4</value>
   </data>
   <data name="&gt;&gt;map.ZOrder" xml:space="preserve">
     <value>0</value>

@@ -14,7 +14,7 @@ namespace STM_AnNinh.Forms.Setup
         public frmZaloSettings()
         {
             InitializeComponent();
-            btnSave.Enabled = AppState.configs.currentUser.Has("system.manage");
+            btnSave.Enabled = AppState.configs.Can("notify.manage");
             Load += (s, e) => LoadSettings();
         }
 

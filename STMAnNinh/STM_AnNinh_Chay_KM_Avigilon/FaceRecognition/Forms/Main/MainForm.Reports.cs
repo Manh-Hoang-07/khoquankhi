@@ -17,62 +17,29 @@ namespace STM_AnNinh.Forms.Main
     /// </summary>
     public partial class MainForm
     {
-        Panel panelSubMenuBaoCao;
-        IconButton icbBC_SuKien, icbBC_Anh, icbBC_ThongKe;
-        ToolStripMenuItem miBC_SuKien, miBC_Anh, miBC_ThongKe;
-
-        /// <summary>Tạo menu báo cáo (gọi một lần sau InitializeComponent).</summary>
-        void InitReportMenu()
+        /// <summary>Cập nhật nhãn menu báo cáo đã khai báo trong WinForms Designer.</summary>
+        void UpdateReportMenuText()
         {
-            panelSubMenuBaoCao = new Panel
-            {
-                Dock = DockStyle.Top,
-                BackColor = Color.FromArgb(51, 51, 51),
-                Visible = false,
-            };
-            // panel Dock=Top xếp theo thứ tự ngược: thêm rồi đặt ngay trước nút Báo cáo để nằm ngay dưới nút
-            icbBC_ThongKe = SubMenuButton(ReportText.T("Báo cáo thống kê", "Statistics report"), IconChar.ChartColumn, (s, e) => ShowReport(s, () => new StatisticsReportForm()));
-            icbBC_Anh = SubMenuButton(ReportText.T("Báo cáo ảnh", "Image report"), IconChar.Images, (s, e) => ShowReport(s, () => new ImageReportForm()));
-            icbBC_SuKien = SubMenuButton(ReportText.T("Báo cáo sự kiện", "Event report"), IconChar.ListUl, (s, e) => ShowReport(s, () => new EventReportForm()));
-            panelSubMenuBaoCao.Controls.AddRange(new Control[] { icbBC_ThongKe, icbBC_Anh, icbBC_SuKien });
-            panelMenu.Controls.Add(panelSubMenuBaoCao);
-            panelMenu.Controls.SetChildIndex(panelSubMenuBaoCao, panelMenu.Controls.GetChildIndex(icbBaoCao));
-            FitSubMenu(panelSubMenuBaoCao);
-
-            // menu trên: Báo cáo ▸ các mục (thay cho bấm thẳng mở Khai Thác)
-            msReport.Click -= msReport_Click;
-            miBC_SuKien = new ToolStripMenuItem(icbBC_SuKien.Text.Trim(), null, (s, e) => ShowReport(null, () => new EventReportForm()));
-            miBC_Anh = new ToolStripMenuItem(icbBC_Anh.Text.Trim(), null, (s, e) => ShowReport(null, () => new ImageReportForm()));
-            miBC_ThongKe = new ToolStripMenuItem(icbBC_ThongKe.Text.Trim(), null, (s, e) => ShowReport(null, () => new StatisticsReportForm()));
-            msReport.DropDownItems.AddRange(new ToolStripItem[] { miBC_SuKien, miBC_Anh, miBC_ThongKe });
+            string eventText = ReportText.T("Báo cáo sự kiện", "Event report");
+            string imageText = ReportText.T("Báo cáo ảnh", "Image report");
+            string statsText = ReportText.T("Báo cáo thống kê", "Statistics report");
+            icbBC_SuKien.Text = "   " + eventText;
+            icbBC_SuKien.Tag = eventText;
+            miBC_SuKien.Text = eventText;
+            icbBC_Anh.Text = "   " + imageText;
+            icbBC_Anh.Tag = imageText;
+            miBC_Anh.Text = imageText;
+            icbBC_ThongKe.Text = "   " + statsText;
+            icbBC_ThongKe.Tag = statsText;
+            miBC_ThongKe.Text = statsText;
         }
 
-        IconButton SubMenuButton(string text, IconChar icon, EventHandler click)
-        {
-            var b = new IconButton
-            {
-                Text = "   " + text,
-                Tag = text,
-                Dock = DockStyle.Top,
-                Size = new Size(230, 40),
-                BackColor = Color.FromArgb(51, 51, 51),
-                ForeColor = Color.White,
-                Font = new Font("Arial", 10F, FontStyle.Bold),
-                FlatStyle = FlatStyle.Flat,
-                IconChar = icon,
-                IconColor = Color.White,
-                IconFont = IconFont.Auto,
-                IconSize = 20,
-                ImageAlign = ContentAlignment.MiddleLeft,
-                TextAlign = ContentAlignment.MiddleLeft,
-                TextImageRelation = TextImageRelation.ImageBeforeText,
-                Padding = new Padding(15, 0, 0, 0),
-                UseVisualStyleBackColor = false,
-            };
-            b.FlatAppearance.BorderSize = 0;
-            b.Click += click;
-            return b;
-        }
+        private void icbBC_SuKien_Click(object sender, EventArgs e) => ShowReport(sender, () => new EventReportForm());
+        private void icbBC_Anh_Click(object sender, EventArgs e) => ShowReport(sender, () => new ImageReportForm());
+        private void icbBC_ThongKe_Click(object sender, EventArgs e) => ShowReport(sender, () => new StatisticsReportForm());
+        private void miBC_SuKien_Click(object sender, EventArgs e) => ShowReport(null, () => new EventReportForm());
+        private void miBC_Anh_Click(object sender, EventArgs e) => ShowReport(null, () => new ImageReportForm());
+        private void miBC_ThongKe_Click(object sender, EventArgs e) => ShowReport(null, () => new StatisticsReportForm());
 
         void ToggleReportMenu(object sender)
         {

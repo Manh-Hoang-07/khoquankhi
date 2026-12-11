@@ -261,11 +261,13 @@ namespace STM_AnNinh.Forms.Main
         }
         private void Login(User user)
         {
+            UpdateHeaderAccount(user);
             if (user != null)
             {
                 // Chức năng không có quyền thì ẩn hẳn (không chỉ làm mờ). Menu theo tính năng
                 // (khuôn mặt / biển số) vẫn ẩn nếu tính năng đó đang tắt trong cấu hình.
-                bool um = user.Has("user.manage"), sm = user.Has("system.manage"), cam = user.Has("camera.manage"), emp = user.Has("employee.view");
+                bool so = user.Has("system.option"), sc = user.Has("system.connection"), nm = user.Has("notify.manage");
+                bool um = user.Has("user.manage"), cam = user.Has("camera.manage"), emp = user.Has("employee.view");
                 bool km = StaticPool.isCoKhuonMat, bs = StaticPool.isCoBienSo;
 
                 // He thong
@@ -274,9 +276,9 @@ namespace STM_AnNinh.Forms.Main
                 ShowIf(icbHT_Roles, false); // ẩn menu Vai trò (vẫn giữ form frmRoleManagement)
                 icbHT_DoiMatKhau.Enabled = true;
                 ShowIf(icbCamSetting, cam);
-                ShowIf(icbHT_TuyChon, sm);
-                ShowIf(icbHT_MayXuLy, sm);
-                ShowIf(icbHT_KetNoiCSDL, sm);
+                ShowIf(icbHT_TuyChon, so);
+                ShowIf(icbHT_MayXuLy, sc);
+                ShowIf(icbHT_KetNoiCSDL, sc);
 
                 // Du lieu
                 ShowIf(icbDuLieu, emp);
@@ -284,28 +286,24 @@ namespace STM_AnNinh.Forms.Main
                 ShowIf(icbDL_DSDiemGS, emp);
                 ShowIf(icbDL_DSKhuonMatCB, emp && km);
                 ShowIf(icbDL_DSBienSoCB, emp && bs);
-                ShowIf(icbDL_NguoiNhanCB, emp && sm);   // người nhận cảnh báo: chỉ người quản trị hệ thống
+                ShowIf(icbDL_NguoiNhanCB, emp && nm);
 
                 FitSubMenu(panelSubMenuHeThong);
                 FitSubMenu(panelSubMenuDuLieu);
 
-                // Dang nhap & Dang xuat
-                icbDangNhap.Visible = false;
-                icbDangXuat.Visible = true;
-
                 // He thong
                 ShowIf(miOperator, um);
                 ShowIf(miConfiguration, cam);
-                ShowIf(miOption, sm);
-                ShowIf(miMayXuLy, sm);
-                ShowIf(miKetNoiCSDL, sm);
+                ShowIf(miOption, so);
+                ShowIf(miMayXuLy, sc);
+                ShowIf(miKetNoiCSDL, sc);
                 miChangePassword.Enabled = true;
                 miLogin.Enabled = false;
                 miLogout.Enabled = true;
 
                 // Du lieu
                 ShowIf(msData, emp);
-                ShowIf(miNguoiNhanCB, sm);
+                ShowIf(miNguoiNhanCB, nm);
 
                 // Bao cao: từng báo cáo theo quyền (MainForm.Reports.cs)
                 ApplyReportPermissions(user);
@@ -329,10 +327,6 @@ namespace STM_AnNinh.Forms.Main
                 icbDL_DSBienSoCB.Enabled = false;
                 icbDL_NguoiNhanCB.Enabled = false;
 
-                // Dang nhap & Dang xuat
-                icbDangNhap.Visible = true;
-                icbDangXuat.Visible = false;
-
                 msData.Enabled = false;
                 ApplyReportPermissions(null);
 
@@ -345,8 +339,6 @@ namespace STM_AnNinh.Forms.Main
                 miMayXuLy.Enabled = false;
                 miKetNoiCSDL.Enabled = false;
 
-                lblUserName.Text = StaticPool.language != "en-US" ? "Chưa đăng nhập" : "Not Logged In";
-                lblUserName.ForeColor = Color.Red;
             }
         }
         #endregion
@@ -404,44 +396,6 @@ namespace STM_AnNinh.Forms.Main
             ToggleReportMenu(sender);
         }
 
-        private void msReport_Click(object sender, EventArgs e)
-        {
-            try
-            {
-                string khaiThac = TimPhanMemKhaiThac();
-                if (khaiThac == null)
-                {
-                    MessageBox.Show("Máy này chưa cài phần mềm Khai Thác (CMS-AIS Khai Thac).", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
-                    return;
-                }
-                // Khai Thác đọc một số file theo thư mục làm việc nên phải đặt WorkingDirectory
-                System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo(khaiThac) { WorkingDirectory = Path.GetDirectoryName(khaiThac) });
-            }
-            catch (Exception ex)
-            {
-                Configuration.logger.Error(ex.ToString());
-                MessageBox.Show(ex.Message);
-            }
-        }
-
-        private static string TimPhanMemKhaiThac()
-        {
-            const string tenFile = "CMS-AIS_Client.exe";
-            // thư mục cài mà bộ cài Khai Thác ghi vào registry (AppId trong CMS-AIS_Client.iss)
-            const string khoaGoCai = @"SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\{B3A94D72-8E15-4F6A-A0C9-71D2E5B83F40}_is1";
-            List<string> thuMuc = new List<string>();
-            using (var hklm = Microsoft.Win32.RegistryKey.OpenBaseKey(Microsoft.Win32.RegistryHive.LocalMachine, Microsoft.Win32.RegistryView.Registry64))
-            using (var khoa = hklm.OpenSubKey(khoaGoCai))
-            {
-                string noiCai = khoa == null ? null : khoa.GetValue("InstallLocation") as string;
-                if (!string.IsNullOrEmpty(noiCai))
-                    thuMuc.Add(noiCai);
-            }
-            // bản chép tay: đặt trong BaoCao\ hoặc cạnh thư mục của phần mềm này
-            thuMuc.Add(Path.Combine(Application.StartupPath, "BaoCao"));
-            thuMuc.Add(Path.Combine(Application.StartupPath, @"..\CMS-AIS_KhaiThac"));
-            return thuMuc.Select(t => Path.GetFullPath(Path.Combine(t, tenFile))).FirstOrDefault(File.Exists);
-        }
         #endregion
 
         #region Help
@@ -473,8 +427,7 @@ namespace STM_AnNinh.Forms.Main
 
         private void btnMenu_Click(object sender, EventArgs e)
         {
-            Reset();
-
+            // chỉ ẩn/hiện, giữ nguyên mục đang chọn và menu con đang mở
             CollapseMenu();
         }
 
@@ -523,6 +476,7 @@ namespace STM_AnNinh.Forms.Main
         private void icbTroGiup_Click(object sender, EventArgs e)
         {
             Reset();
+            FitSubMenu(panelSubMenuTroGiup);
             showSubMenu(panelSubMenuTroGiup);
             ActivateMenuButton(sender, StaticPool.SilverSeaColors.Color_MenuActive);
 
@@ -688,52 +642,6 @@ namespace STM_AnNinh.Forms.Main
 
         #endregion
 
-        private void icbDangNhap_Click(object sender, EventArgs e)
-        {
-            ActivateMenuButtonBottom(sender, StaticPool.SilverSeaColors.Color_MenuActive);
-
-            AppState.configs.LoadUsers();
-            frmLogin frm = new frmLogin();
-            if (frm.ShowDialog() == DialogResult.OK)
-            {
-                Login(AppState.configs.currentUser);
-
-                Configuration.logger.Information("Login: " + AppState.configs.currentUser.Name);
-                lblUserName.Text = (StaticPool.language != "en-US" ? "Xin chào: " : "Welcome: ") + AppState.configs.currentUser.Name;
-                lblUserName.ForeColor = Color.LightGreen;
-
-                iconCurrentChildForm.IconChar = IconChar.UserLarge;
-                iconCurrentChildForm.IconColor = Color.White;
-                labelTitleChildForm.Text = "Login :" + AppState.configs.currentUser.Name;
-
-                btnMenu_Click(null, null);
-            }
-        }
-
-        private void icbDangXuat_Click(object sender, EventArgs e)
-        {
-            Reset();
-            hideSubMenu();
-            ActivateMenuButtonBottom(sender, StaticPool.SilverSeaColors.Color_SubMenuActive);
-
-            AppState.configs.LoadUsers();
-            Login(null);
-
-            Configuration.logger.Information("Logout: " + AppState.configs.currentUser.Name);
-            lblUserName.Text = StaticPool.language != "en-US" ? "Chưa đăng nhập" : "Not Logged In";
-            AppState.configs.currentUser = null;
-            lblUserName.ForeColor = Color.Red;
-
-            iconCurrentChildForm.IconChar = IconChar.UserLarge;
-            iconCurrentChildForm.IconColor = Color.Red;
-            labelTitleChildForm.Text = StaticPool.language != "en-US" ? "Chưa đăng nhập" : "Not Logged In";
-        }
-
-        private void icbThoat_Click(object sender, EventArgs e)
-        {
-            this.Close();
-        }
-
         private async void labelCanhBao_DoubleClick(object sender, EventArgs e)
         {
         }
@@ -747,17 +655,8 @@ namespace STM_AnNinh.Forms.Main
         {
         }
 
-        private void icbTG_NgonNgu_Click(object sender, EventArgs e)
+        private void ApplyLanguageChange(string selectedLanguage)
         {
-            string selectedLanguage = "vi"; // Hoặc "en" tùy thuộc vào lựa chọn
-            if (icbTG_NgonNgu.Tag.ToString() == "English")
-            {
-                selectedLanguage = "en-US";
-            }
-            else if (icbTG_NgonNgu.Tag.ToString() == "Tiếng việt")
-            {
-                selectedLanguage = "vi";
-            }
             frmMessage frm = new frmMessage();
             if (selectedLanguage == "vi")
             {

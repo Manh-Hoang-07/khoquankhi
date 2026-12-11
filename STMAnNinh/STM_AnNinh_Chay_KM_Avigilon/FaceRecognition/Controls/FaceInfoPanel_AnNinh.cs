@@ -79,7 +79,6 @@ namespace STM_AnNinh.Controls
         }
         public Int64 IDEvent = -1;
         public string tblTenBang = "";
-        public string ipMayXuLy = "";
         public int loaiBaoCao = 0;//0-khuon mat;1-Bien so
         public bool isDoiChieuOK = false;
 
@@ -104,24 +103,7 @@ namespace STM_AnNinh.Controls
         public string MaDuyNhat = "";
         public string FaceImageFile
         {
-            set {
-                if (ipMayXuLy != "")
-                {
-                    string path = value;
-                    string path1 = path.Substring(13);
-                    string path2 = path.Substring(15);
-
-                    if (char.IsDigit(path1[0]))
-                        path2 = path1;
-
-                    path2 = "http://" + ipMayXuLy + ":85/" + path2;              
-                    pictureBoxFaceImage.LoadAsync(path2);
-                }
-                else
-                {
-                    pictureBoxFaceImage.LoadAsync(value);
-                }
-            }
+            set { pictureBoxFaceImage.LoadAsync(STM_AnNinh.Core.Reports.ReportImages.Locate(value)); }
         }
 
         //public Bitmap FaceImage

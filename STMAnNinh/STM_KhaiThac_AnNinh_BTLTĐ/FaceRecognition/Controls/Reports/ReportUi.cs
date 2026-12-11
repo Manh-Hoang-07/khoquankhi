@@ -38,6 +38,61 @@ namespace STM_KhaiThac_AnNinh.Controls.Reports
             };
         }
 
+        /// <summary>Cho vùng lọc cao vừa đủ khi hàng bộ lọc tự xuống dòng (AutoSize của Panel không tính được trường hợp này).</summary>
+        public static void FitHeight(Panel filter, Control rows)
+        {
+            System.Action fit = () => filter.Height = rows.Bottom + filter.Padding.Bottom;
+            rows.SizeChanged += (s, e) => fit();
+            rows.LocationChanged += (s, e) => fit();
+            fit();
+        }
+
+        /// <summary>Nút "Sắp xếp" giống app Avigilon: bấm xổ menu; lựa chọn vẫn lưu ở combo (ẩn) mà form đang đọc.</summary>
+        public static void BindSortButton(FontAwesome.Sharp.IconButton button, ContextMenuStrip menu, ComboBox combo)
+        {
+            System.Action show = () =>
+            {
+                bool oldest = combo.SelectedIndex > 0;
+                button.IconChar = oldest ? FontAwesome.Sharp.IconChar.ArrowUpWideShort : FontAwesome.Sharp.IconChar.ArrowDownWideShort;
+                button.Text = STM_KhaiThac_AnNinh.Lang.T(oldest ? "Cũ nhất" : "Mới nhất");
+            };
+            combo.SelectedIndexChanged += (s, e) => show();
+            button.Click += (s, e) =>
+            {
+                menu.Items.Clear();
+                for (int i = 0; i < combo.Items.Count; i++)
+                {
+                    int index = i;
+                    var item = new ToolStripMenuItem(combo.GetItemText(combo.Items[i]), null, (a, b) => combo.SelectedIndex = index);
+                    item.Checked = i == combo.SelectedIndex;
+                    menu.Items.Add(item);
+                }
+                menu.Show(button, 0, button.Height);
+            };
+            button.Paint += DrawDropDownArrow;
+            show();
+        }
+
+        /// <summary>Vẽ mũi tên xổ xuống (chevron) sát mép phải của nút có menu (gọi trong sự kiện Paint của nút).</summary>
+        public static void DrawDropDownArrow(object sender, PaintEventArgs e)
+        {
+            var b = (Control)sender;
+            int cx = b.Width - 13, cy = b.Height / 2;
+            var g = e.Graphics;
+            var mode = g.SmoothingMode;
+            g.SmoothingMode = System.Drawing.Drawing2D.SmoothingMode.AntiAlias;
+            using (var pen = new Pen(b.Enabled ? Color.FromArgb(95, 104, 116) : Color.Silver, 1.6f))
+                g.DrawLines(pen, new[] { new PointF(cx - 4, cy - 2), new PointF(cx, cy + 2), new PointF(cx + 4, cy - 2) });
+            g.SmoothingMode = mode;
+        }
+
+        /// <summary>Đường kẻ mảnh ở mép dưới thanh lọc, tách khỏi bảng kết quả.</summary>
+        public static void DrawBottomLine(Control c, Graphics g)
+        {
+            using (var pen = new Pen(Color.FromArgb(222, 226, 232)))
+                g.DrawLine(pen, 0, c.Height - 1, c.Width, c.Height - 1);
+        }
+
         public static void StyleGrid(DataGridView g)
         {
             g.ReadOnly = true;

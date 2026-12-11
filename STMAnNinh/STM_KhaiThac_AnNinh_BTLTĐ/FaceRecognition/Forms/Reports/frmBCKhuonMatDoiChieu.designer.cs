@@ -38,8 +38,6 @@
             this.flpDoiChieu = new System.Windows.Forms.FlowLayoutPanel();
             this.flpDangKy = new System.Windows.Forms.FlowLayoutPanel();
             this.picLoading2 = new System.Windows.Forms.PictureBox();
-            this.label7 = new System.Windows.Forms.Label();
-            this.cbxCamera = new System.Windows.Forms.ComboBox();
             this.lblKhuonMatDaDoiChieu = new System.Windows.Forms.Label();
             this.label3 = new System.Windows.Forms.Label();
             this.lblScoreSS = new System.Windows.Forms.Label();
@@ -60,13 +58,6 @@
             this.FileAnhColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.label2 = new System.Windows.Forms.Label();
             this.btnFind = new System.Windows.Forms.Button();
-            this.dtpTimeFrom = new System.Windows.Forms.DateTimePicker();
-            this.dtpTimeTo = new System.Windows.Forms.DateTimePicker();
-            this.labelFrom = new System.Windows.Forms.Label();
-            this.dtpDateTo = new System.Windows.Forms.DateTimePicker();
-            this.labelTo = new System.Windows.Forms.Label();
-            this.dtpDateFrom = new System.Windows.Forms.DateTimePicker();
-            this.btnDSNhanVien = new System.Windows.Forms.Button();
             this.picKM = new System.Windows.Forms.PictureBox();
             this.btnMoFile = new System.Windows.Forms.Button();
             this.picFileAnh = new System.Windows.Forms.PictureBox();
@@ -78,7 +69,6 @@
             this.btnHienChonTracking = new System.Windows.Forms.Button();
             this.btnTracking = new System.Windows.Forms.Button();
             this.panelFilter = new System.Windows.Forms.Panel();
-            this.panelHidden = new System.Windows.Forms.Panel();
             this.time = new STM_KhaiThac_AnNinh.Controls.Reports.TimeRangePicker();
             this.flowFilter = new System.Windows.Forms.FlowLayoutPanel();
             this.flowActions = new System.Windows.Forms.FlowLayoutPanel();
@@ -103,7 +93,6 @@
             ((System.ComponentModel.ISupportInitialize)(this.picFileAnh)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.picLoading)).BeginInit();
             this.panelFilter.SuspendLayout();
-            this.panelHidden.SuspendLayout();
             this.flowFilter.SuspendLayout();
             this.flowActions.SuspendLayout();
             this.panelQuery.SuspendLayout();
@@ -156,7 +145,6 @@
             this.panelFilter.Location = new System.Drawing.Point(0, 0);
             this.panelFilter.Size = new System.Drawing.Size(1280, 192);
             this.panelFilter.TabIndex = 0;
-            this.panelFilter.Controls.Add(this.panelHidden);
             this.panelFilter.Controls.Add(this.flowActions);
             this.panelFilter.Controls.Add(this.flowFilter);
             this.panelFilter.Controls.Add(this.time);
@@ -182,7 +170,6 @@
             this.flowFilter.WrapContents = false;
             this.flowFilter.Controls.Add(this.lblQueryLabel);
             this.flowFilter.Controls.Add(this.btnMoFile);
-            this.flowFilter.Controls.Add(this.btnDSNhanVien);
             this.flowFilter.Controls.Add(this.label6);
             this.flowFilter.Controls.Add(this.trackBarScoreDoiChieu);
             this.flowFilter.Controls.Add(this.lblNguongChinhXac);
@@ -448,87 +435,9 @@
             //
             // btnDSNhanVien (resx để ẩn như trước)
             //
-            resources.ApplyResources(this.btnDSNhanVien, "btnDSNhanVien");
-            this.btnDSNhanVien.Name = "btnDSNhanVien";
-            this.btnDSNhanVien.Font = new System.Drawing.Font("Segoe UI", 9.5F);
-            this.btnDSNhanVien.Image = null;
-            this.btnDSNhanVien.Padding = new System.Windows.Forms.Padding(0);
-            this.btnDSNhanVien.Margin = new System.Windows.Forms.Padding(0, 0, 8, 0);
-            this.btnDSNhanVien.Size = new System.Drawing.Size(150, 25);
-            this.btnDSNhanVien.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left;
-            this.btnDSNhanVien.Dock = System.Windows.Forms.DockStyle.None;
-            this.btnDSNhanVien.FlatStyle = System.Windows.Forms.FlatStyle.Standard;
-            this.btnDSNhanVien.BackColor = System.Drawing.SystemColors.Control;
-            this.btnDSNhanVien.ForeColor = System.Drawing.Color.FromArgb(33, 43, 60);
-            this.btnDSNhanVien.UseVisualStyleBackColor = true;
-            this.btnDSNhanVien.Click += new System.EventHandler(this.btnDSNhanVien_Click);
             //
             // panelHidden: các ô ngày giờ cũ (code vẫn đọc từ đây) và lọc camera vốn đã ẩn
             //
-            this.panelHidden.Location = new System.Drawing.Point(0, 0);
-            this.panelHidden.Size = new System.Drawing.Size(10, 10);
-            this.panelHidden.Visible = false;
-            this.panelHidden.Controls.Add(this.dtpDateFrom);
-            this.panelHidden.Controls.Add(this.dtpDateTo);
-            this.panelHidden.Controls.Add(this.dtpTimeFrom);
-            this.panelHidden.Controls.Add(this.dtpTimeTo);
-            this.panelHidden.Controls.Add(this.labelFrom);
-            this.panelHidden.Controls.Add(this.labelTo);
-            this.panelHidden.Controls.Add(this.label7);
-            this.panelHidden.Controls.Add(this.cbxCamera);
-            this.panelHidden.Name = "panelHidden";
-            //
-            // dtpTimeFrom
-            //
-            resources.ApplyResources(this.dtpTimeFrom, "dtpTimeFrom");
-            this.dtpTimeFrom.Format = System.Windows.Forms.DateTimePickerFormat.Custom;
-            this.dtpTimeFrom.Name = "dtpTimeFrom";
-            this.dtpTimeFrom.ShowUpDown = true;
-            this.dtpTimeFrom.Value = new System.DateTime(2010, 8, 2, 0, 0, 0, 0);
-            //
-            // dtpTimeTo
-            //
-            resources.ApplyResources(this.dtpTimeTo, "dtpTimeTo");
-            this.dtpTimeTo.Format = System.Windows.Forms.DateTimePickerFormat.Custom;
-            this.dtpTimeTo.Name = "dtpTimeTo";
-            this.dtpTimeTo.ShowUpDown = true;
-            this.dtpTimeTo.Value = new System.DateTime(2010, 8, 2, 23, 59, 59, 0);
-            //
-            // labelFrom
-            //
-            resources.ApplyResources(this.labelFrom, "labelFrom");
-            this.labelFrom.Name = "labelFrom";
-            //
-            // dtpDateTo
-            //
-            resources.ApplyResources(this.dtpDateTo, "dtpDateTo");
-            this.dtpDateTo.Format = System.Windows.Forms.DateTimePickerFormat.Custom;
-            this.dtpDateTo.Name = "dtpDateTo";
-            //
-            // labelTo
-            //
-            resources.ApplyResources(this.labelTo, "labelTo");
-            this.labelTo.Name = "labelTo";
-            //
-            // dtpDateFrom
-            //
-            resources.ApplyResources(this.dtpDateFrom, "dtpDateFrom");
-            this.dtpDateFrom.Format = System.Windows.Forms.DateTimePickerFormat.Custom;
-            this.dtpDateFrom.Name = "dtpDateFrom";
-            //
-            // label7
-            //
-            resources.ApplyResources(this.label7, "label7");
-            this.label7.Name = "label7";
-            //
-            // cbxCamera
-            //
-            resources.ApplyResources(this.cbxCamera, "cbxCamera");
-            this.cbxCamera.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
-            this.cbxCamera.FormattingEnabled = true;
-            this.cbxCamera.Items.AddRange(new object[] {
-            resources.GetString("cbxCamera.Items")});
-            this.cbxCamera.Name = "cbxCamera";
             //
             // ===================== THÂN =====================
             //
@@ -853,8 +762,6 @@
             this.panelLeft.ResumeLayout(false);
             this.panelBody.ResumeLayout(false);
             this.panelQuery.ResumeLayout(false);
-            this.panelHidden.ResumeLayout(false);
-            this.panelHidden.PerformLayout();
             this.flowActions.ResumeLayout(false);
             this.flowActions.PerformLayout();
             this.flowFilter.ResumeLayout(false);
@@ -870,8 +777,6 @@
         private System.Windows.Forms.Label lblTieuDe;
         private System.Windows.Forms.FlowLayoutPanel flpDoiChieu;
         private System.Windows.Forms.PictureBox picLoading2;
-        private System.Windows.Forms.Label label7;
-        private System.Windows.Forms.ComboBox cbxCamera;
         private System.Windows.Forms.FlowLayoutPanel flpDangKy;
         private System.Windows.Forms.OpenFileDialog openFileDialog;
         private System.Windows.Forms.DataGridView dataGridView;
@@ -885,17 +790,10 @@
         private System.Windows.Forms.Label label3;
         private System.Windows.Forms.Label label6;
         private System.Windows.Forms.PictureBox picKM;
-        private System.Windows.Forms.Button btnDSNhanVien;
         private System.Windows.Forms.TrackBar trackBarScoreDoiChieu;
         private System.Windows.Forms.Label lblNguongChinhXac;
         private System.Windows.Forms.PictureBox picLoading;
         private System.Windows.Forms.ProgressBar progressBar;
-        private System.Windows.Forms.DateTimePicker dtpTimeFrom;
-        private System.Windows.Forms.DateTimePicker dtpTimeTo;
-        private System.Windows.Forms.Label labelFrom;
-        private System.Windows.Forms.DateTimePicker dtpDateTo;
-        private System.Windows.Forms.Label labelTo;
-        private System.Windows.Forms.DateTimePicker dtpDateFrom;
         private System.Windows.Forms.Button btnDiemMacDinh;
         private System.Windows.Forms.Button btnHienChonTracking;
         private System.Windows.Forms.Button btnTracking;
@@ -911,7 +809,6 @@
         private System.Windows.Forms.DataGridViewTextBoxColumn IPMayXuLyColumn;
         private System.Windows.Forms.DataGridViewTextBoxColumn FileAnhColumn;
         private System.Windows.Forms.Panel panelFilter;
-        private System.Windows.Forms.Panel panelHidden;
         private STM_KhaiThac_AnNinh.Controls.Reports.TimeRangePicker time;
         private System.Windows.Forms.FlowLayoutPanel flowFilter;
         private System.Windows.Forms.FlowLayoutPanel flowActions;

@@ -6,7 +6,7 @@ using STM_AnNinh.Core.Reports;
 
 namespace STM_AnNinh.Controls.Reports
 {
-    /// <summary>Biểu đồ của báo cáo thống kê: cột chồng theo loại sự kiện (theo kỳ / camera), thanh ngang theo biển số.</summary>
+    /// <summary>Biểu đồ của báo cáo thống kê: cột riêng cạnh nhau theo loại sự kiện (theo kỳ / camera).</summary>
     public static class StatisticsChart
     {
         static readonly Color[] Palette =
@@ -41,7 +41,7 @@ namespace STM_AnNinh.Controls.Reports
             area.AxisY.LabelStyle.Format = "#,##0";
             area.AxisY.IsLabelAutoFit = false;
             chart.ChartAreas.Add(area);
-            chart.Legends.Add(new Legend("legend") { Docking = Docking.Bottom, Font = new Font("Segoe UI", 8.5F), Alignment = StringAlignment.Center, LegendItemOrder = LegendItemOrder.ReversedSeriesOrder });
+            chart.Legends.Add(new Legend("legend") { Docking = Docking.Bottom, Font = new Font("Segoe UI", 8.5F), Alignment = StringAlignment.Center, LegendItemOrder = LegendItemOrder.SameAsSeriesOrder });
             chart.Titles.Add(new Title { Font = new Font("Segoe UI", 10F, FontStyle.Bold), ForeColor = ReportUi.Blue });
         }
 
@@ -50,7 +50,6 @@ namespace STM_AnNinh.Controls.Reports
             chart.Series.Clear();
             chart.Titles[0].Text = title ?? "";
             if (r == null) return;
-            bool plate = r.Mode == StatisticsMode.ByPlate;
             for (int s = 0; s < r.Series.Count; s++)
             {
                 var data = r.Series[s];
@@ -60,18 +59,12 @@ namespace STM_AnNinh.Controls.Reports
                 if (!any && r.Series.Count > 1) continue;
                 var series = new Series(data.Key)
                 {
-                    ChartType = plate ? SeriesChartType.Bar : SeriesChartType.StackedColumn,
+                    ChartType = SeriesChartType.Column,
                     Color = Palette[s % Palette.Length],
-                    IsVisibleInLegend = !plate,
                     ToolTip = "#SERIESNAME: #VALY{#,##0}",
                 };
-                // biểu đồ thanh ngang vẽ từ dưới lên: đảo để biển nhiều lượt nhất ở trên cùng
                 for (int i = 0; i < r.Categories.Count; i++)
-                {
-                    int k = plate ? r.Categories.Count - 1 - i : i;
-                    series.Points.AddXY(r.Categories[k], data.Value[k]);
-                }
-                if (plate) { series.IsValueShownAsLabel = true; series.LabelFormat = "#,##0"; }
+                    series.Points.AddXY(r.Categories[i], data.Value[i]);
                 chart.Series.Add(series);
             }
             var area = chart.ChartAreas[0];

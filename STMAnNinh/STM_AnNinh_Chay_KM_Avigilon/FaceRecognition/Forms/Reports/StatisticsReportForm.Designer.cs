@@ -20,6 +20,7 @@ namespace STM_AnNinh.Forms.Reports
         /// <summary>Required method for Designer support - do not modify the contents of this method with the code editor.</summary>
         private void InitializeComponent()
         {
+            this.components = new System.ComponentModel.Container();
             this.split = new System.Windows.Forms.SplitContainer();
             this.grid = new System.Windows.Forms.DataGridView();
             this.chart = new System.Windows.Forms.DataVisualization.Charting.Chart();
@@ -27,29 +28,34 @@ namespace STM_AnNinh.Forms.Reports
             this.pnlTop = new System.Windows.Forms.Panel();
             this.flowRoot = new System.Windows.Forms.FlowLayoutPanel();
             this.time = new STM_AnNinh.Controls.Reports.TimeRangePicker();
-            this.flowRow = new System.Windows.Forms.FlowLayoutPanel();
+            this.tblRow = new System.Windows.Forms.TableLayoutPanel();
+            this.flowFields = new System.Windows.Forms.FlowLayoutPanel();
+            this.fieldSource = new System.Windows.Forms.FlowLayoutPanel();
             this.lblSource = new System.Windows.Forms.Label();
             this.cbxSource = new System.Windows.Forms.ComboBox();
+            this.fieldMode = new System.Windows.Forms.FlowLayoutPanel();
             this.lblMode = new System.Windows.Forms.Label();
             this.cbxMode = new System.Windows.Forms.ComboBox();
+            this.fieldGrouping = new System.Windows.Forms.FlowLayoutPanel();
             this.lblGrouping = new System.Windows.Forms.Label();
             this.cbxGrouping = new System.Windows.Forms.ComboBox();
+            this.fieldCamera = new System.Windows.Forms.FlowLayoutPanel();
             this.lblCamera = new System.Windows.Forms.Label();
             this.cbxCamera = new System.Windows.Forms.ComboBox();
-            this.platePanel = new System.Windows.Forms.FlowLayoutPanel();
-            this.lblPlate = new System.Windows.Forms.Label();
-            this.txtPlate = new System.Windows.Forms.TextBox();
+            this.fieldVehicle = new System.Windows.Forms.FlowLayoutPanel();
             this.lblVehicle = new System.Windows.Forms.Label();
             this.cbxVehicleType = new System.Windows.Forms.ComboBox();
+            this.fieldPlateColor = new System.Windows.Forms.FlowLayoutPanel();
             this.lblPlateColor = new System.Windows.Forms.Label();
             this.cbxPlateColor = new System.Windows.Forms.ComboBox();
-            this.lblTop = new System.Windows.Forms.Label();
-            this.numTop = new System.Windows.Forms.NumericUpDown();
-            this.flowButtons = new System.Windows.Forms.FlowLayoutPanel();
-            this.btnRun = new System.Windows.Forms.Button();
-            this.btnExcel = new System.Windows.Forms.Button();
-            this.btnPdf = new System.Windows.Forms.Button();
-            this.btnCsv = new System.Windows.Forms.Button();
+            this.btnRun = new FontAwesome.Sharp.IconButton();
+            this.flowTools = new System.Windows.Forms.FlowLayoutPanel();
+            this.btnExport = new FontAwesome.Sharp.IconButton();
+            this.menuExport = new System.Windows.Forms.ContextMenuStrip(this.components);
+            this.toolTip = new System.Windows.Forms.ToolTip(this.components);
+            this.miExcel = new System.Windows.Forms.ToolStripMenuItem();
+            this.miPdf = new System.Windows.Forms.ToolStripMenuItem();
+            this.miCsv = new System.Windows.Forms.ToolStripMenuItem();
             ((System.ComponentModel.ISupportInitialize)(this.split)).BeginInit();
             this.split.Panel1.SuspendLayout();
             this.split.Panel2.SuspendLayout();
@@ -58,16 +64,22 @@ namespace STM_AnNinh.Forms.Reports
             ((System.ComponentModel.ISupportInitialize)(this.chart)).BeginInit();
             this.pnlTop.SuspendLayout();
             this.flowRoot.SuspendLayout();
-            this.flowRow.SuspendLayout();
-            this.platePanel.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.numTop)).BeginInit();
-            this.flowButtons.SuspendLayout();
+            this.tblRow.SuspendLayout();
+            this.flowFields.SuspendLayout();
+            this.fieldSource.SuspendLayout();
+            this.fieldMode.SuspendLayout();
+            this.fieldGrouping.SuspendLayout();
+            this.fieldCamera.SuspendLayout();
+            this.fieldVehicle.SuspendLayout();
+            this.fieldPlateColor.SuspendLayout();
+            this.flowTools.SuspendLayout();
+            this.menuExport.SuspendLayout();
             this.SuspendLayout();
             // 
             // split
             // 
             this.split.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.split.Location = new System.Drawing.Point(0, 203);
+            this.split.Location = new System.Drawing.Point(0, 172);
             this.split.Name = "split";
             this.split.Orientation = System.Windows.Forms.Orientation.Horizontal;
             // 
@@ -79,8 +91,8 @@ namespace STM_AnNinh.Forms.Reports
             // 
             this.split.Panel2.BackColor = System.Drawing.Color.White;
             this.split.Panel2.Controls.Add(this.chart);
-            this.split.Size = new System.Drawing.Size(1000, 411);
-            this.split.SplitterDistance = 190;
+            this.split.Size = new System.Drawing.Size(1000, 442);
+            this.split.SplitterDistance = 200;
             this.split.TabIndex = 0;
             // 
             // grid
@@ -88,7 +100,7 @@ namespace STM_AnNinh.Forms.Reports
             this.grid.Dock = System.Windows.Forms.DockStyle.Fill;
             this.grid.Location = new System.Drawing.Point(0, 0);
             this.grid.Name = "grid";
-            this.grid.Size = new System.Drawing.Size(1000, 190);
+            this.grid.Size = new System.Drawing.Size(1000, 200);
             this.grid.TabIndex = 0;
             // 
             // chart
@@ -96,13 +108,13 @@ namespace STM_AnNinh.Forms.Reports
             this.chart.Dock = System.Windows.Forms.DockStyle.Fill;
             this.chart.Location = new System.Drawing.Point(0, 0);
             this.chart.Name = "chart";
-            this.chart.Size = new System.Drawing.Size(1000, 191);
+            this.chart.Size = new System.Drawing.Size(1000, 238);
             this.chart.TabIndex = 0;
             this.chart.Text = "chart";
             // 
             // lblStatus
             // 
-            this.lblStatus.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(240)))), ((int)(((byte)(240)))), ((int)(((byte)(240)))));
+            this.lblStatus.BackColor = System.Drawing.Color.FromArgb(240, 240, 240);
             this.lblStatus.Dock = System.Windows.Forms.DockStyle.Bottom;
             this.lblStatus.Location = new System.Drawing.Point(0, 614);
             this.lblStatus.Name = "lblStatus";
@@ -115,26 +127,29 @@ namespace STM_AnNinh.Forms.Reports
             // pnlTop
             // 
             this.pnlTop.AutoSize = true;
+            this.pnlTop.BackColor = System.Drawing.Color.White;
             this.pnlTop.Controls.Add(this.flowRoot);
             this.pnlTop.Dock = System.Windows.Forms.DockStyle.Top;
-            this.pnlTop.Location = new System.Drawing.Point(0, 36);
+            this.pnlTop.Font = new System.Drawing.Font("Segoe UI", 9.5F);
+            this.pnlTop.Location = new System.Drawing.Point(0, 0);
             this.pnlTop.Name = "pnlTop";
-            this.pnlTop.Padding = new System.Windows.Forms.Padding(8, 6, 8, 4);
-            this.pnlTop.Size = new System.Drawing.Size(1000, 203);
+            this.pnlTop.Padding = new System.Windows.Forms.Padding(12, 8, 12, 10);
+            this.pnlTop.Size = new System.Drawing.Size(1000, 172);
             this.pnlTop.TabIndex = 2;
+            this.pnlTop.SizeChanged += new System.EventHandler(this.pnlTop_SizeChanged);
+            this.pnlTop.Paint += new System.Windows.Forms.PaintEventHandler(this.pnlTop_Paint);
             // 
             // flowRoot
             // 
             this.flowRoot.AutoSize = true;
             this.flowRoot.AutoSizeMode = System.Windows.Forms.AutoSizeMode.GrowAndShrink;
             this.flowRoot.Controls.Add(this.time);
-            this.flowRoot.Controls.Add(this.flowRow);
-            this.flowRoot.Controls.Add(this.platePanel);
-            this.flowRoot.Controls.Add(this.flowButtons);
+            this.flowRoot.Controls.Add(this.tblRow);
             this.flowRoot.FlowDirection = System.Windows.Forms.FlowDirection.TopDown;
-            this.flowRoot.Location = new System.Drawing.Point(8, 6);
+            this.flowRoot.Location = new System.Drawing.Point(12, 8);
+            this.flowRoot.Margin = new System.Windows.Forms.Padding(0, 0, 0, 0);
             this.flowRoot.Name = "flowRoot";
-            this.flowRoot.Size = new System.Drawing.Size(473, 91);
+            this.flowRoot.Size = new System.Drawing.Size(976, 154);
             this.flowRoot.TabIndex = 0;
             this.flowRoot.WrapContents = false;
             // 
@@ -143,315 +158,341 @@ namespace STM_AnNinh.Forms.Reports
             this.time.AutoSize = true;
             this.time.AutoSizeMode = System.Windows.Forms.AutoSizeMode.GrowAndShrink;
             this.time.Font = new System.Drawing.Font("Segoe UI", 9F);
-            this.time.Location = new System.Drawing.Point(3, 3);
+            this.time.Margin = new System.Windows.Forms.Padding(0, 0, 0, 6);
             this.time.Name = "time";
-            this.time.Size = new System.Drawing.Size(473, 91);
+            this.time.Size = new System.Drawing.Size(560, 90);
             this.time.TabIndex = 0;
             this.time.RangeChanged += new System.EventHandler(this.time_RangeChanged);
             // 
-            // flowRow
+            // tblRow
             // 
-            this.flowRow.AutoSize = true;
-            this.flowRow.Controls.Add(this.lblSource);
-            this.flowRow.Controls.Add(this.cbxSource);
-            this.flowRow.Controls.Add(this.lblMode);
-            this.flowRow.Controls.Add(this.cbxMode);
-            this.flowRow.Controls.Add(this.lblGrouping);
-            this.flowRow.Controls.Add(this.cbxGrouping);
-            this.flowRow.Controls.Add(this.lblCamera);
-            this.flowRow.Controls.Add(this.cbxCamera);
-            this.flowRow.Location = new System.Drawing.Point(0, 99);
-            this.flowRow.Margin = new System.Windows.Forms.Padding(0, 2, 0, 0);
-            this.flowRow.Name = "flowRow";
-            this.flowRow.Size = new System.Drawing.Size(966, 26);
-            this.flowRow.TabIndex = 1;
-            this.flowRow.WrapContents = false;
+            this.tblRow.ColumnCount = 2;
+            this.tblRow.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 100F));
+            this.tblRow.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.AutoSize));
+            this.tblRow.Controls.Add(this.flowFields, 0, 0);
+            this.tblRow.Controls.Add(this.flowTools, 1, 0);
+            this.tblRow.Margin = new System.Windows.Forms.Padding(0, 0, 0, 0);
+            this.tblRow.Name = "tblRow";
+            this.tblRow.RowCount = 1;
+            this.tblRow.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.AutoSize));
+            this.tblRow.Size = new System.Drawing.Size(976, 48);
+            this.tblRow.TabIndex = 1;
+            // 
+            // flowFields
+            // 
+            this.flowFields.AutoSize = true;
+            this.flowFields.AutoSizeMode = System.Windows.Forms.AutoSizeMode.GrowAndShrink;
+            this.flowFields.Controls.Add(this.fieldSource);
+            this.flowFields.Controls.Add(this.fieldMode);
+            this.flowFields.Controls.Add(this.fieldGrouping);
+            this.flowFields.Controls.Add(this.fieldCamera);
+            this.flowFields.Controls.Add(this.fieldVehicle);
+            this.flowFields.Controls.Add(this.fieldPlateColor);
+            this.flowFields.Controls.Add(this.btnRun);
+            this.flowFields.Margin = new System.Windows.Forms.Padding(0, 0, 0, 0);
+            this.flowFields.Name = "flowFields";
+            this.flowFields.Size = new System.Drawing.Size(800, 48);
+            this.flowFields.TabIndex = 0;
+            // 
+            // fieldSource
+            // 
+            this.fieldSource.AutoSize = true;
+            this.fieldSource.AutoSizeMode = System.Windows.Forms.AutoSizeMode.GrowAndShrink;
+            this.fieldSource.Controls.Add(this.lblSource);
+            this.fieldSource.Controls.Add(this.cbxSource);
+            this.fieldSource.FlowDirection = System.Windows.Forms.FlowDirection.TopDown;
+            this.fieldSource.Margin = new System.Windows.Forms.Padding(0, 0, 12, 4);
+            this.fieldSource.Name = "fieldSource";
+            this.fieldSource.Size = new System.Drawing.Size(160, 44);
+            this.fieldSource.TabIndex = 0;
+            this.fieldSource.WrapContents = false;
             // 
             // lblSource
             // 
-            this.lblSource.Location = new System.Drawing.Point(0, 2);
-            this.lblSource.Margin = new System.Windows.Forms.Padding(0, 2, 2, 0);
+            this.lblSource.AutoSize = true;
+            this.lblSource.Font = new System.Drawing.Font("Segoe UI", 8.75F);
+            this.lblSource.ForeColor = System.Drawing.Color.FromArgb(95, 104, 116);
+            this.lblSource.Margin = new System.Windows.Forms.Padding(1, 0, 0, 3);
             this.lblSource.Name = "lblSource";
-            this.lblSource.Size = new System.Drawing.Size(80, 24);
+            this.lblSource.Size = new System.Drawing.Size(60, 15);
             this.lblSource.TabIndex = 0;
-            this.lblSource.Text = "Loại sự kiện:";
-            this.lblSource.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.lblSource.Text = "Loại sự kiện";
             // 
             // cbxSource
             // 
             this.cbxSource.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
-            this.cbxSource.FormattingEnabled = true;
-            this.cbxSource.Location = new System.Drawing.Point(84, 2);
-            this.cbxSource.Margin = new System.Windows.Forms.Padding(2, 2, 2, 0);
-            this.cbxSource.Name = "cbxSource";
             this.cbxSource.Font = new System.Drawing.Font("Segoe UI", 9.5F);
-            this.cbxSource.Size = new System.Drawing.Size(220, 25);
+            this.cbxSource.FormattingEnabled = true;
+            this.cbxSource.Margin = new System.Windows.Forms.Padding(0, 0, 0, 0);
+            this.cbxSource.Name = "cbxSource";
+            this.cbxSource.Size = new System.Drawing.Size(160, 25);
             this.cbxSource.TabIndex = 1;
             this.cbxSource.SelectedIndexChanged += new System.EventHandler(this.cbxSource_SelectedIndexChanged);
+            // 
+            // fieldMode
+            // 
+            this.fieldMode.AutoSize = true;
+            this.fieldMode.AutoSizeMode = System.Windows.Forms.AutoSizeMode.GrowAndShrink;
+            this.fieldMode.Controls.Add(this.lblMode);
+            this.fieldMode.Controls.Add(this.cbxMode);
+            this.fieldMode.FlowDirection = System.Windows.Forms.FlowDirection.TopDown;
+            this.fieldMode.Margin = new System.Windows.Forms.Padding(0, 0, 12, 4);
+            this.fieldMode.Name = "fieldMode";
+            this.fieldMode.Size = new System.Drawing.Size(140, 44);
+            this.fieldMode.TabIndex = 1;
+            this.fieldMode.WrapContents = false;
             // 
             // lblMode
             // 
             this.lblMode.AutoSize = true;
-            this.lblMode.Location = new System.Drawing.Point(312, 2);
-            this.lblMode.Margin = new System.Windows.Forms.Padding(6, 2, 2, 0);
-            this.lblMode.MinimumSize = new System.Drawing.Size(0, 24);
+            this.lblMode.Font = new System.Drawing.Font("Segoe UI", 8.75F);
+            this.lblMode.ForeColor = System.Drawing.Color.FromArgb(95, 104, 116);
+            this.lblMode.Margin = new System.Windows.Forms.Padding(1, 0, 0, 3);
             this.lblMode.Name = "lblMode";
-            this.lblMode.Size = new System.Drawing.Size(60, 24);
-            this.lblMode.TabIndex = 2;
-            this.lblMode.Text = "Thống kê:";
-            this.lblMode.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.lblMode.Size = new System.Drawing.Size(60, 15);
+            this.lblMode.TabIndex = 0;
+            this.lblMode.Text = "Thống kê";
             // 
             // cbxMode
             // 
             this.cbxMode.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
-            this.cbxMode.FormattingEnabled = true;
-            this.cbxMode.Location = new System.Drawing.Point(376, 2);
-            this.cbxMode.Margin = new System.Windows.Forms.Padding(2, 2, 2, 0);
-            this.cbxMode.Name = "cbxMode";
             this.cbxMode.Font = new System.Drawing.Font("Segoe UI", 9.5F);
-            this.cbxMode.Size = new System.Drawing.Size(150, 25);
-            this.cbxMode.TabIndex = 3;
+            this.cbxMode.FormattingEnabled = true;
+            this.cbxMode.Margin = new System.Windows.Forms.Padding(0, 0, 0, 0);
+            this.cbxMode.Name = "cbxMode";
+            this.cbxMode.Size = new System.Drawing.Size(140, 25);
+            this.cbxMode.TabIndex = 1;
             this.cbxMode.SelectedIndexChanged += new System.EventHandler(this.cbxMode_SelectedIndexChanged);
+            // 
+            // fieldGrouping
+            // 
+            this.fieldGrouping.AutoSize = true;
+            this.fieldGrouping.AutoSizeMode = System.Windows.Forms.AutoSizeMode.GrowAndShrink;
+            this.fieldGrouping.Controls.Add(this.lblGrouping);
+            this.fieldGrouping.Controls.Add(this.cbxGrouping);
+            this.fieldGrouping.FlowDirection = System.Windows.Forms.FlowDirection.TopDown;
+            this.fieldGrouping.Margin = new System.Windows.Forms.Padding(0, 0, 12, 4);
+            this.fieldGrouping.Name = "fieldGrouping";
+            this.fieldGrouping.Size = new System.Drawing.Size(100, 44);
+            this.fieldGrouping.TabIndex = 2;
+            this.fieldGrouping.WrapContents = false;
             // 
             // lblGrouping
             // 
             this.lblGrouping.AutoSize = true;
-            this.lblGrouping.Location = new System.Drawing.Point(534, 2);
-            this.lblGrouping.Margin = new System.Windows.Forms.Padding(6, 2, 2, 0);
-            this.lblGrouping.MinimumSize = new System.Drawing.Size(0, 24);
+            this.lblGrouping.Font = new System.Drawing.Font("Segoe UI", 8.75F);
+            this.lblGrouping.ForeColor = System.Drawing.Color.FromArgb(95, 104, 116);
+            this.lblGrouping.Margin = new System.Windows.Forms.Padding(1, 0, 0, 3);
             this.lblGrouping.Name = "lblGrouping";
-            this.lblGrouping.Size = new System.Drawing.Size(63, 24);
-            this.lblGrouping.TabIndex = 4;
-            this.lblGrouping.Text = "Gom theo:";
-            this.lblGrouping.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.lblGrouping.Size = new System.Drawing.Size(60, 15);
+            this.lblGrouping.TabIndex = 0;
+            this.lblGrouping.Text = "Gom theo";
             // 
             // cbxGrouping
             // 
             this.cbxGrouping.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
-            this.cbxGrouping.FormattingEnabled = true;
-            this.cbxGrouping.Location = new System.Drawing.Point(601, 2);
-            this.cbxGrouping.Margin = new System.Windows.Forms.Padding(2, 2, 2, 0);
-            this.cbxGrouping.Name = "cbxGrouping";
             this.cbxGrouping.Font = new System.Drawing.Font("Segoe UI", 9.5F);
+            this.cbxGrouping.FormattingEnabled = true;
+            this.cbxGrouping.Margin = new System.Windows.Forms.Padding(0, 0, 0, 0);
+            this.cbxGrouping.Name = "cbxGrouping";
             this.cbxGrouping.Size = new System.Drawing.Size(100, 25);
-            this.cbxGrouping.TabIndex = 5;
+            this.cbxGrouping.TabIndex = 1;
             this.cbxGrouping.SelectedIndexChanged += new System.EventHandler(this.cbxGrouping_SelectedIndexChanged);
+            // 
+            // fieldCamera
+            // 
+            this.fieldCamera.AutoSize = true;
+            this.fieldCamera.AutoSizeMode = System.Windows.Forms.AutoSizeMode.GrowAndShrink;
+            this.fieldCamera.Controls.Add(this.lblCamera);
+            this.fieldCamera.Controls.Add(this.cbxCamera);
+            this.fieldCamera.FlowDirection = System.Windows.Forms.FlowDirection.TopDown;
+            this.fieldCamera.Margin = new System.Windows.Forms.Padding(0, 0, 12, 4);
+            this.fieldCamera.Name = "fieldCamera";
+            this.fieldCamera.Size = new System.Drawing.Size(180, 44);
+            this.fieldCamera.TabIndex = 3;
+            this.fieldCamera.WrapContents = false;
             // 
             // lblCamera
             // 
             this.lblCamera.AutoSize = true;
-            this.lblCamera.Location = new System.Drawing.Point(709, 2);
-            this.lblCamera.Margin = new System.Windows.Forms.Padding(6, 2, 2, 0);
-            this.lblCamera.MinimumSize = new System.Drawing.Size(0, 24);
+            this.lblCamera.Font = new System.Drawing.Font("Segoe UI", 8.75F);
+            this.lblCamera.ForeColor = System.Drawing.Color.FromArgb(95, 104, 116);
+            this.lblCamera.Margin = new System.Windows.Forms.Padding(1, 0, 0, 3);
             this.lblCamera.Name = "lblCamera";
-            this.lblCamera.Size = new System.Drawing.Size(51, 24);
-            this.lblCamera.TabIndex = 6;
-            this.lblCamera.Text = "Camera:";
-            this.lblCamera.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.lblCamera.Size = new System.Drawing.Size(60, 15);
+            this.lblCamera.TabIndex = 0;
+            this.lblCamera.Text = "Camera";
             // 
             // cbxCamera
             // 
             this.cbxCamera.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
-            this.cbxCamera.FormattingEnabled = true;
-            this.cbxCamera.Location = new System.Drawing.Point(764, 2);
-            this.cbxCamera.Margin = new System.Windows.Forms.Padding(2, 2, 2, 0);
-            this.cbxCamera.Name = "cbxCamera";
             this.cbxCamera.Font = new System.Drawing.Font("Segoe UI", 9.5F);
-            this.cbxCamera.Size = new System.Drawing.Size(200, 25);
-            this.cbxCamera.TabIndex = 7;
+            this.cbxCamera.FormattingEnabled = true;
+            this.cbxCamera.Margin = new System.Windows.Forms.Padding(0, 0, 0, 0);
+            this.cbxCamera.Name = "cbxCamera";
+            this.cbxCamera.Size = new System.Drawing.Size(180, 25);
+            this.cbxCamera.TabIndex = 1;
             // 
-            // platePanel
+            // fieldVehicle
             // 
-            this.platePanel.AutoSize = true;
-            this.platePanel.Controls.Add(this.lblPlate);
-            this.platePanel.Controls.Add(this.txtPlate);
-            this.platePanel.Controls.Add(this.lblVehicle);
-            this.platePanel.Controls.Add(this.cbxVehicleType);
-            this.platePanel.Controls.Add(this.lblPlateColor);
-            this.platePanel.Controls.Add(this.cbxPlateColor);
-            this.platePanel.Controls.Add(this.lblTop);
-            this.platePanel.Controls.Add(this.numTop);
-            this.platePanel.Location = new System.Drawing.Point(0, 129);
-            this.platePanel.Margin = new System.Windows.Forms.Padding(0, 4, 0, 0);
-            this.platePanel.Name = "platePanel";
-            this.platePanel.Size = new System.Drawing.Size(561, 27);
-            this.platePanel.TabIndex = 2;
-            this.platePanel.WrapContents = false;
-            // 
-            // lblPlate
-            // 
-            this.lblPlate.Location = new System.Drawing.Point(0, 2);
-            this.lblPlate.Margin = new System.Windows.Forms.Padding(0, 2, 2, 0);
-            this.lblPlate.Name = "lblPlate";
-            this.lblPlate.Size = new System.Drawing.Size(80, 24);
-            this.lblPlate.TabIndex = 0;
-            this.lblPlate.Text = "Biển số:";
-            this.lblPlate.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            // 
-            // txtPlate
-            // 
-            this.txtPlate.CharacterCasing = System.Windows.Forms.CharacterCasing.Upper;
-            this.txtPlate.Location = new System.Drawing.Point(84, 3);
-            this.txtPlate.Margin = new System.Windows.Forms.Padding(2, 2, 2, 0);
-            this.txtPlate.Name = "txtPlate";
-            this.txtPlate.AutoSize = false;
-            this.txtPlate.Size = new System.Drawing.Size(120, 25);
-            this.txtPlate.Font = new System.Drawing.Font("Segoe UI", 9.5F);
-            this.txtPlate.TabIndex = 1;
-            this.txtPlate.KeyDown += new System.Windows.Forms.KeyEventHandler(this.txtPlate_KeyDown);
+            this.fieldVehicle.AutoSize = true;
+            this.fieldVehicle.AutoSizeMode = System.Windows.Forms.AutoSizeMode.GrowAndShrink;
+            this.fieldVehicle.Controls.Add(this.lblVehicle);
+            this.fieldVehicle.Controls.Add(this.cbxVehicleType);
+            this.fieldVehicle.FlowDirection = System.Windows.Forms.FlowDirection.TopDown;
+            this.fieldVehicle.Margin = new System.Windows.Forms.Padding(0, 0, 12, 4);
+            this.fieldVehicle.Name = "fieldVehicle";
+            this.fieldVehicle.Size = new System.Drawing.Size(120, 44);
+            this.fieldVehicle.TabIndex = 5;
+            this.fieldVehicle.WrapContents = false;
             // 
             // lblVehicle
             // 
             this.lblVehicle.AutoSize = true;
-            this.lblVehicle.Location = new System.Drawing.Point(212, 2);
-            this.lblVehicle.Margin = new System.Windows.Forms.Padding(6, 2, 2, 0);
-            this.lblVehicle.MinimumSize = new System.Drawing.Size(0, 24);
+            this.lblVehicle.Font = new System.Drawing.Font("Segoe UI", 8.75F);
+            this.lblVehicle.ForeColor = System.Drawing.Color.FromArgb(95, 104, 116);
+            this.lblVehicle.Margin = new System.Windows.Forms.Padding(1, 0, 0, 3);
             this.lblVehicle.Name = "lblVehicle";
-            this.lblVehicle.Size = new System.Drawing.Size(46, 24);
-            this.lblVehicle.TabIndex = 2;
-            this.lblVehicle.Text = "Loại xe:";
-            this.lblVehicle.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.lblVehicle.Size = new System.Drawing.Size(60, 15);
+            this.lblVehicle.TabIndex = 0;
+            this.lblVehicle.Text = "Loại xe";
             // 
             // cbxVehicleType
             // 
             this.cbxVehicleType.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
-            this.cbxVehicleType.FormattingEnabled = true;
-            this.cbxVehicleType.Location = new System.Drawing.Point(262, 2);
-            this.cbxVehicleType.Margin = new System.Windows.Forms.Padding(2, 2, 2, 0);
-            this.cbxVehicleType.Name = "cbxVehicleType";
             this.cbxVehicleType.Font = new System.Drawing.Font("Segoe UI", 9.5F);
-            this.cbxVehicleType.Size = new System.Drawing.Size(130, 25);
-            this.cbxVehicleType.TabIndex = 3;
+            this.cbxVehicleType.FormattingEnabled = true;
+            this.cbxVehicleType.Margin = new System.Windows.Forms.Padding(0, 0, 0, 0);
+            this.cbxVehicleType.Name = "cbxVehicleType";
+            this.cbxVehicleType.Size = new System.Drawing.Size(120, 25);
+            this.cbxVehicleType.TabIndex = 1;
+            // 
+            // fieldPlateColor
+            // 
+            this.fieldPlateColor.AutoSize = true;
+            this.fieldPlateColor.AutoSizeMode = System.Windows.Forms.AutoSizeMode.GrowAndShrink;
+            this.fieldPlateColor.Controls.Add(this.lblPlateColor);
+            this.fieldPlateColor.Controls.Add(this.cbxPlateColor);
+            this.fieldPlateColor.FlowDirection = System.Windows.Forms.FlowDirection.TopDown;
+            this.fieldPlateColor.Margin = new System.Windows.Forms.Padding(0, 0, 12, 4);
+            this.fieldPlateColor.Name = "fieldPlateColor";
+            this.fieldPlateColor.Size = new System.Drawing.Size(90, 44);
+            this.fieldPlateColor.TabIndex = 6;
+            this.fieldPlateColor.WrapContents = false;
             // 
             // lblPlateColor
             // 
             this.lblPlateColor.AutoSize = true;
-            this.lblPlateColor.Location = new System.Drawing.Point(400, 2);
-            this.lblPlateColor.Margin = new System.Windows.Forms.Padding(6, 2, 2, 0);
-            this.lblPlateColor.MinimumSize = new System.Drawing.Size(0, 24);
+            this.lblPlateColor.Font = new System.Drawing.Font("Segoe UI", 8.75F);
+            this.lblPlateColor.ForeColor = System.Drawing.Color.FromArgb(95, 104, 116);
+            this.lblPlateColor.Margin = new System.Windows.Forms.Padding(1, 0, 0, 3);
             this.lblPlateColor.Name = "lblPlateColor";
-            this.lblPlateColor.Size = new System.Drawing.Size(60, 24);
-            this.lblPlateColor.TabIndex = 4;
-            this.lblPlateColor.Text = "Màu biển:";
-            this.lblPlateColor.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.lblPlateColor.Size = new System.Drawing.Size(60, 15);
+            this.lblPlateColor.TabIndex = 0;
+            this.lblPlateColor.Text = "Màu biển";
             // 
             // cbxPlateColor
             // 
             this.cbxPlateColor.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
-            this.cbxPlateColor.FormattingEnabled = true;
-            this.cbxPlateColor.Location = new System.Drawing.Point(464, 2);
-            this.cbxPlateColor.Margin = new System.Windows.Forms.Padding(2, 2, 2, 0);
-            this.cbxPlateColor.Name = "cbxPlateColor";
             this.cbxPlateColor.Font = new System.Drawing.Font("Segoe UI", 9.5F);
+            this.cbxPlateColor.FormattingEnabled = true;
+            this.cbxPlateColor.Margin = new System.Windows.Forms.Padding(0, 0, 0, 0);
+            this.cbxPlateColor.Name = "cbxPlateColor";
             this.cbxPlateColor.Size = new System.Drawing.Size(90, 25);
-            this.cbxPlateColor.TabIndex = 5;
-            // 
-            // lblTop
-            // 
-            this.lblTop.AutoSize = true;
-            this.lblTop.Location = new System.Drawing.Point(562, 2);
-            this.lblTop.Margin = new System.Windows.Forms.Padding(6, 2, 2, 0);
-            this.lblTop.MinimumSize = new System.Drawing.Size(0, 24);
-            this.lblTop.Name = "lblTop";
-            this.lblTop.Size = new System.Drawing.Size(92, 24);
-            this.lblTop.TabIndex = 6;
-            this.lblTop.Text = "Số biển hiển thị:";
-            this.lblTop.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            // 
-            // numTop
-            // 
-            this.numTop.Increment = new decimal(new int[] {
-            50,
-            0,
-            0,
-            0});
-            this.numTop.Location = new System.Drawing.Point(658, 3);
-            this.numTop.Margin = new System.Windows.Forms.Padding(2, 2, 2, 0);
-            this.numTop.Maximum = new decimal(new int[] {
-            10000,
-            0,
-            0,
-            0});
-            this.numTop.Minimum = new decimal(new int[] {
-            10,
-            0,
-            0,
-            0});
-            this.numTop.Name = "numTop";
-            this.numTop.Font = new System.Drawing.Font("Segoe UI", 9.75F);
-            this.numTop.Size = new System.Drawing.Size(70, 24);
-            this.numTop.TabIndex = 7;
-            this.numTop.ThousandsSeparator = true;
-            this.numTop.Value = new decimal(new int[] {
-            100,
-            0,
-            0,
-            0});
-            // 
-            // flowButtons
-            // 
-            this.flowButtons.AutoSize = true;
-            this.flowButtons.Controls.Add(this.btnRun);
-            this.flowButtons.Controls.Add(this.btnExcel);
-            this.flowButtons.Controls.Add(this.btnPdf);
-            this.flowButtons.Controls.Add(this.btnCsv);
-            this.flowButtons.Location = new System.Drawing.Point(0, 162);
-            this.flowButtons.Margin = new System.Windows.Forms.Padding(0, 6, 0, 0);
-            this.flowButtons.Name = "flowButtons";
-            this.flowButtons.Size = new System.Drawing.Size(394, 28);
-            this.flowButtons.TabIndex = 3;
-            this.flowButtons.WrapContents = false;
+            this.cbxPlateColor.TabIndex = 1;
             // 
             // btnRun
             // 
-            this.btnRun.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(79)))), ((int)(((byte)(159)))));
-            this.btnRun.FlatAppearance.BorderSize = 0;
+            this.btnRun.BackColor = System.Drawing.Color.FromArgb(0, 79, 159);
+            this.btnRun.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btnRun.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(0, 79, 159);
+            this.btnRun.FlatAppearance.MouseOverBackColor = System.Drawing.Color.FromArgb(0, 98, 196);
             this.btnRun.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnRun.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
             this.btnRun.ForeColor = System.Drawing.Color.White;
-            this.btnRun.Location = new System.Drawing.Point(3, 0);
-            this.btnRun.Margin = new System.Windows.Forms.Padding(3, 0, 3, 0);
+            this.btnRun.IconChar = FontAwesome.Sharp.IconChar.ChartColumn;
+            this.btnRun.IconColor = System.Drawing.Color.White;
+            this.btnRun.IconFont = FontAwesome.Sharp.IconFont.Auto;
+            this.btnRun.IconSize = 15;
+            this.btnRun.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.btnRun.Margin = new System.Windows.Forms.Padding(4, 18, 0, 4);
             this.btnRun.Name = "btnRun";
-            this.btnRun.Size = new System.Drawing.Size(100, 28);
-            this.btnRun.TabIndex = 0;
+            this.btnRun.Padding = new System.Windows.Forms.Padding(6, 0, 4, 0);
+            this.btnRun.Size = new System.Drawing.Size(104, 25);
+            this.btnRun.TabIndex = 8;
             this.btnRun.Text = "Thống kê";
+            this.btnRun.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageBeforeText;
             this.btnRun.UseVisualStyleBackColor = false;
             this.btnRun.Click += new System.EventHandler(this.btnRun_Click);
             // 
-            // btnExcel
+            // flowTools
             // 
-            this.btnExcel.Location = new System.Drawing.Point(109, 0);
-            this.btnExcel.Margin = new System.Windows.Forms.Padding(3, 0, 3, 0);
-            this.btnExcel.Name = "btnExcel";
-            this.btnExcel.Size = new System.Drawing.Size(90, 28);
-            this.btnExcel.TabIndex = 1;
-            this.btnExcel.Text = "Xuất Excel";
-            this.btnExcel.UseVisualStyleBackColor = true;
-            this.btnExcel.Click += new System.EventHandler(this.btnExcel_Click);
+            this.flowTools.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Right)));
+            this.flowTools.AutoSize = true;
+            this.flowTools.AutoSizeMode = System.Windows.Forms.AutoSizeMode.GrowAndShrink;
+            this.flowTools.Controls.Add(this.btnExport);
+            this.flowTools.Margin = new System.Windows.Forms.Padding(16, 0, 0, 4);
+            this.flowTools.Name = "flowTools";
+            this.flowTools.Size = new System.Drawing.Size(124, 25);
+            this.flowTools.TabIndex = 1;
+            this.flowTools.WrapContents = false;
             // 
-            // btnPdf
+            // btnExport
             // 
-            this.btnPdf.Location = new System.Drawing.Point(205, 0);
-            this.btnPdf.Margin = new System.Windows.Forms.Padding(3, 0, 3, 0);
-            this.btnPdf.Name = "btnPdf";
-            this.btnPdf.Size = new System.Drawing.Size(90, 28);
-            this.btnPdf.TabIndex = 2;
-            this.btnPdf.Text = "Xuất PDF";
-            this.btnPdf.UseVisualStyleBackColor = true;
-            this.btnPdf.Click += new System.EventHandler(this.btnPdf_Click);
+            this.btnExport.BackColor = System.Drawing.Color.White;
+            this.btnExport.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btnExport.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(200, 206, 214);
+            this.btnExport.FlatAppearance.MouseOverBackColor = System.Drawing.Color.FromArgb(240, 245, 251);
+            this.btnExport.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnExport.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.btnExport.ForeColor = System.Drawing.Color.FromArgb(45, 52, 62);
+            this.btnExport.IconChar = FontAwesome.Sharp.IconChar.FileArrowDown;
+            this.btnExport.IconColor = System.Drawing.Color.FromArgb(95, 104, 116);
+            this.btnExport.IconFont = FontAwesome.Sharp.IconFont.Auto;
+            this.btnExport.IconSize = 15;
+            this.btnExport.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.btnExport.Margin = new System.Windows.Forms.Padding(0, 0, 0, 0);
+            this.btnExport.Name = "btnExport";
+            this.btnExport.Padding = new System.Windows.Forms.Padding(8, 0, 22, 0);
+            this.btnExport.Size = new System.Drawing.Size(124, 25);
+            this.btnExport.TabIndex = 0;
+            this.btnExport.Text = "Xuất file";
+            this.btnExport.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageBeforeText;
+            this.btnExport.UseVisualStyleBackColor = false;
+            this.btnExport.Click += new System.EventHandler(this.btnExport_Click);
+            this.btnExport.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.btnExport.Paint += new System.Windows.Forms.PaintEventHandler(this.DropDownButton_Paint);
             // 
-            // btnCsv
+            // menuExport
             // 
-            this.btnCsv.Location = new System.Drawing.Point(301, 0);
-            this.btnCsv.Margin = new System.Windows.Forms.Padding(3, 0, 3, 0);
-            this.btnCsv.Name = "btnCsv";
-            this.btnCsv.Size = new System.Drawing.Size(90, 28);
-            this.btnCsv.TabIndex = 3;
-            this.btnCsv.Text = "Xuất CSV";
-            this.btnCsv.UseVisualStyleBackColor = true;
-            this.btnCsv.Click += new System.EventHandler(this.btnCsv_Click);
+            this.menuExport.Items.AddRange(new System.Windows.Forms.ToolStripItem[] { this.miExcel, this.miPdf, this.miCsv });
+            this.menuExport.Name = "menuExport";
+            this.menuExport.Size = new System.Drawing.Size(170, 76);
             // 
+            // miExcel
             // 
+            this.miExcel.Name = "miExcel";
+            this.miExcel.Size = new System.Drawing.Size(169, 24);
+            this.miExcel.Text = "Excel (.xlsx)";
+            this.miExcel.Click += new System.EventHandler(this.miExcel_Click);
+            // 
+            // miPdf
+            // 
+            this.miPdf.Name = "miPdf";
+            this.miPdf.Size = new System.Drawing.Size(169, 24);
+            this.miPdf.Text = "PDF (.pdf)";
+            this.miPdf.Click += new System.EventHandler(this.miPdf_Click);
+            // 
+            // miCsv
+            // 
+            this.miCsv.Name = "miCsv";
+            this.miCsv.Size = new System.Drawing.Size(169, 24);
+            this.miCsv.Text = "CSV (.csv)";
+            this.miCsv.Click += new System.EventHandler(this.miCsv_Click);
+            // 
+            // toolTip
+            // 
+            this.toolTip.SetToolTip(this.btnExport, "Xuất dữ liệu ra file");
             // 
             // StatisticsReportForm
             // 
@@ -477,16 +518,29 @@ namespace STM_AnNinh.Forms.Reports
             this.split.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)(this.grid)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.chart)).EndInit();
-            this.pnlTop.ResumeLayout(false);
-            this.pnlTop.PerformLayout();
+            this.menuExport.ResumeLayout(false);
+            this.flowTools.ResumeLayout(false);
+            this.flowTools.PerformLayout();
+            this.fieldPlateColor.ResumeLayout(false);
+            this.fieldPlateColor.PerformLayout();
+            this.fieldVehicle.ResumeLayout(false);
+            this.fieldVehicle.PerformLayout();
+            this.fieldCamera.ResumeLayout(false);
+            this.fieldCamera.PerformLayout();
+            this.fieldGrouping.ResumeLayout(false);
+            this.fieldGrouping.PerformLayout();
+            this.fieldMode.ResumeLayout(false);
+            this.fieldMode.PerformLayout();
+            this.fieldSource.ResumeLayout(false);
+            this.fieldSource.PerformLayout();
+            this.flowFields.ResumeLayout(false);
+            this.flowFields.PerformLayout();
+            this.tblRow.ResumeLayout(false);
+            this.tblRow.PerformLayout();
             this.flowRoot.ResumeLayout(false);
             this.flowRoot.PerformLayout();
-            this.flowRow.ResumeLayout(false);
-            this.flowRow.PerformLayout();
-            this.platePanel.ResumeLayout(false);
-            this.platePanel.PerformLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.numTop)).EndInit();
-            this.flowButtons.ResumeLayout(false);
+            this.pnlTop.ResumeLayout(false);
+            this.pnlTop.PerformLayout();
             this.ResumeLayout(false);
             this.PerformLayout();
 
@@ -501,28 +555,33 @@ namespace STM_AnNinh.Forms.Reports
         private System.Windows.Forms.Panel pnlTop;
         private System.Windows.Forms.FlowLayoutPanel flowRoot;
         private STM_AnNinh.Controls.Reports.TimeRangePicker time;
-        private System.Windows.Forms.FlowLayoutPanel flowRow;
+        private System.Windows.Forms.TableLayoutPanel tblRow;
+        private System.Windows.Forms.FlowLayoutPanel flowFields;
+        private System.Windows.Forms.FlowLayoutPanel fieldSource;
         private System.Windows.Forms.Label lblSource;
         private System.Windows.Forms.ComboBox cbxSource;
+        private System.Windows.Forms.FlowLayoutPanel fieldMode;
         private System.Windows.Forms.Label lblMode;
         private System.Windows.Forms.ComboBox cbxMode;
+        private System.Windows.Forms.FlowLayoutPanel fieldGrouping;
         private System.Windows.Forms.Label lblGrouping;
         private System.Windows.Forms.ComboBox cbxGrouping;
+        private System.Windows.Forms.FlowLayoutPanel fieldCamera;
         private System.Windows.Forms.Label lblCamera;
         private System.Windows.Forms.ComboBox cbxCamera;
-        private System.Windows.Forms.FlowLayoutPanel platePanel;
-        private System.Windows.Forms.Label lblPlate;
-        private System.Windows.Forms.TextBox txtPlate;
+        private System.Windows.Forms.FlowLayoutPanel fieldVehicle;
         private System.Windows.Forms.Label lblVehicle;
         private System.Windows.Forms.ComboBox cbxVehicleType;
+        private System.Windows.Forms.FlowLayoutPanel fieldPlateColor;
         private System.Windows.Forms.Label lblPlateColor;
         private System.Windows.Forms.ComboBox cbxPlateColor;
-        private System.Windows.Forms.Label lblTop;
-        private System.Windows.Forms.NumericUpDown numTop;
-        private System.Windows.Forms.FlowLayoutPanel flowButtons;
-        private System.Windows.Forms.Button btnRun;
-        private System.Windows.Forms.Button btnExcel;
-        private System.Windows.Forms.Button btnPdf;
-        private System.Windows.Forms.Button btnCsv;
+        private FontAwesome.Sharp.IconButton btnRun;
+        private System.Windows.Forms.FlowLayoutPanel flowTools;
+        private FontAwesome.Sharp.IconButton btnExport;
+        private System.Windows.Forms.ContextMenuStrip menuExport;
+        private System.Windows.Forms.ToolTip toolTip;
+        private System.Windows.Forms.ToolStripMenuItem miExcel;
+        private System.Windows.Forms.ToolStripMenuItem miPdf;
+        private System.Windows.Forms.ToolStripMenuItem miCsv;
     }
 }

@@ -10,8 +10,10 @@ namespace STM_KhaiThac_AnNinh.Core
     public static class PermissionGuard
     {
         public const string UserManage = "user.manage";
-        public const string SystemManage = "system.manage";
-        public const string LogReportView = "log_report.view";
+        public const string SystemOption = "system.option";
+        public const string NotifyManage = "notify.manage";
+        public const string SystemLogView = "system_log.view";
+        public const string CheckpointManage = "checkpoint.manage";
         public const string EmployeeView = "employee.view";
         public const string EventReportView = "event_report.view";
         public const string ThumbnailReportView = "thumbnail_report.view";
@@ -78,7 +80,10 @@ namespace STM_KhaiThac_AnNinh.Core
                 case AlertView: return En ? "Receive live alerts" : "Nhận cảnh báo trực tiếp";
                 case ReportExport: return En ? "Export data (Excel, PDF, print)" : "Xuất dữ liệu (Excel, PDF, in)";
                 case VideoView: return En ? "View video / camera" : "Xem video, camera";
-                case SystemManage: return En ? "System options" : "Tùy chọn hệ thống";
+                case SystemOption: return En ? "System options" : "Tùy chọn hệ thống";
+                case NotifyManage: return En ? "Notifications & recipients" : "Thông báo, người nhận";
+                case SystemLogView: return En ? "System log report" : "Báo cáo nhật ký hệ thống";
+                case CheckpointManage: return En ? "Monitoring points & system data" : "Điểm giám sát, dữ liệu hệ thống";
                 case UserManage: return En ? "User management" : "Quản trị người dùng";
                 default: return code;
             }

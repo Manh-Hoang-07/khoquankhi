@@ -713,6 +713,7 @@
     <Compile Include="Core\Configuration\Configuration.Motion.cs" />
     <Compile Include="Core\Configuration\Configuration.Options.cs" />
     <Compile Include="Core\Configuration\Configuration.Rbac.cs" />
+    <Compile Include="Core\Configuration\AppSettingsFile.cs" />
     <Compile Include="Core\Configuration\Configuration.Settings.cs" />
     <Compile Include="Core\Configuration\Configuration.MachineSettings.cs" />
     <Compile Include="Core\Configuration\Configuration.Ui.cs" />
@@ -746,6 +747,17 @@
     <Compile Include="Core\Reports\Export\ReportTable.cs" />
     <Compile Include="Core\Reports\StatisticsBuilder.cs" />
     <Compile Include="Controls\Reports\StatisticsChart.cs" />
+    <Compile Include="Controls\CardTable.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Controls\RoundButton.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Controls\Reports\ZoomPictureBox.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Core\Video\EventVideoPlayer.cs" />
+    <Compile Include="Data\Repository\RecordingFileRepository.cs" />
     <Compile Include="Forms\Reports\StatisticsReportForm.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -879,6 +891,7 @@
     <Compile Include="Models\AI\HieuUngAI.cs" />
     <Compile Include="Models\FileXuLy.cs" />
     <Compile Include="Models\JsonCauHinh.cs" />
+    <Compile Include="Models\Settings\AppSettings.cs" />
     <Compile Include="Models\SpeakerRelay.cs" />
     <Compile Include="Forms\Setup\frmImageSetting.cs">
       <SubType>Form</SubType>
@@ -1103,15 +1116,6 @@
     <EmbeddedResource Include="Forms\Records\frmTTXuLyKhuonMat.vi.resx">
       <DependentUpon>frmTTXuLyKhuonMat.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="Forms\Records\frmXacNhanXuLyCanhBao.en-US.resx">
-      <DependentUpon>frmXacNhanXuLyCanhBao.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="Forms\Records\frmXacNhanXuLyCanhBao.resx">
-      <DependentUpon>frmXacNhanXuLyCanhBao.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="Forms\Records\frmXacNhanXuLyCanhBao.vi.resx">
-      <DependentUpon>frmXacNhanXuLyCanhBao.cs</DependentUpon>
-    </EmbeddedResource>
     <EmbeddedResource Include="Forms\Records\ThongTinAnNinh.en-US.resx">
       <DependentUpon>ThongTinAnNinh.cs</DependentUpon>
     </EmbeddedResource>
@@ -1120,15 +1124,6 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Forms\Records\ThongTinAnNinh.vi.resx">
       <DependentUpon>ThongTinAnNinh.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="Forms\Records\ThongTinBienSo.en-US.resx">
-      <DependentUpon>ThongTinBienSo.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="Forms\Records\ThongTinBienSo.resx">
-      <DependentUpon>ThongTinBienSo.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="Forms\Records\ThongTinBienSo.vi.resx">
-      <DependentUpon>ThongTinBienSo.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Forms\Records\ThongTinChiTietCanhBao.en-US.resx">
       <DependentUpon>ThongTinChiTietCanhBao.cs</DependentUpon>

@@ -29,9 +29,6 @@ namespace STM_KhaiThac_AnNinh.Forms.Vehicles
             this.btnImportFromExcels = new System.Windows.Forms.Button();
             this.btnExcel = new System.Windows.Forms.Button();
             this.btnAdd = new System.Windows.Forms.Button();
-            this.btnEdit = new System.Windows.Forms.Button();
-            this.btnDelete = new System.Windows.Forms.Button();
-            this.btnDoiTenNhom = new System.Windows.Forms.Button();
             this.panelBody = new System.Windows.Forms.Panel();
             this.dataGridView1 = new System.Windows.Forms.DataGridView();
             this.STT = new System.Windows.Forms.DataGridViewTextBoxColumn();
@@ -140,9 +137,6 @@ namespace STM_KhaiThac_AnNinh.Forms.Vehicles
             this.panelTacVu.Controls.Add(this.btnAdd);
             this.panelTacVu.Controls.Add(this.btnExcel);
             this.panelTacVu.Controls.Add(this.btnImportFromExcels);
-            this.panelTacVu.Controls.Add(this.btnEdit);
-            this.panelTacVu.Controls.Add(this.btnDelete);
-            this.panelTacVu.Controls.Add(this.btnDoiTenNhom);
             this.panelTacVu.Dock = System.Windows.Forms.DockStyle.Right;
             this.panelTacVu.FlowDirection = System.Windows.Forms.FlowDirection.RightToLeft;
             this.panelTacVu.WrapContents = false;
@@ -184,35 +178,6 @@ namespace STM_KhaiThac_AnNinh.Forms.Vehicles
             // 
             // btnEdit (ẩn: thao tác Sửa/Xóa nằm ở icon trên từng dòng; giữ nút để dùng chung logic và cờ quyền)
             // 
-            this.btnEdit.Location = new System.Drawing.Point(0, -1);
-            this.btnEdit.Name = "btnEdit";
-            this.btnEdit.UseVisualStyleBackColor = true;
-            this.btnEdit.Size = new System.Drawing.Size(40, 25);
-            this.btnEdit.TabIndex = 3;
-            this.btnEdit.Text = "Sửa";
-            this.btnEdit.Visible = false;
-            this.btnEdit.Click += new System.EventHandler(this.btnEdit_Click);
-            // 
-            // btnDelete
-            // 
-            this.btnDelete.Location = new System.Drawing.Point(0, -1);
-            this.btnDelete.Name = "btnDelete";
-            this.btnDelete.UseVisualStyleBackColor = true;
-            this.btnDelete.Size = new System.Drawing.Size(40, 25);
-            this.btnDelete.TabIndex = 4;
-            this.btnDelete.Text = "Xóa";
-            this.btnDelete.Visible = false;
-            this.btnDelete.Click += new System.EventHandler(this.btnDelete_Click);
-            // 
-            // btnDoiTenNhom
-            // 
-            this.btnDoiTenNhom.Location = new System.Drawing.Point(0, -1);
-            this.btnDoiTenNhom.Name = "btnDoiTenNhom";
-            this.btnDoiTenNhom.UseVisualStyleBackColor = true;
-            this.btnDoiTenNhom.Size = new System.Drawing.Size(40, 25);
-            this.btnDoiTenNhom.TabIndex = 5;
-            this.btnDoiTenNhom.Text = "Đổi tên nhóm";
-            this.btnDoiTenNhom.Visible = false;
             // 
             // panelBody
             // 
@@ -828,9 +793,6 @@ namespace STM_KhaiThac_AnNinh.Forms.Vehicles
         private System.Windows.Forms.Button btnImportFromExcels;
         private System.Windows.Forms.Button btnExcel;
         private System.Windows.Forms.Button btnAdd;
-        private System.Windows.Forms.Button btnEdit;
-        private System.Windows.Forms.Button btnDelete;
-        private System.Windows.Forms.Button btnDoiTenNhom;
         private System.Windows.Forms.Panel panelBody;
         private System.Windows.Forms.DataGridView dataGridView1;
         private System.Windows.Forms.DataGridViewTextBoxColumn STT;

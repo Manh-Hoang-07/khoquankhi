@@ -1,2 +1,5 @@
 !.env.example
 .env
+
+# bật/tắt chức năng theo từng nơi cài (mẫu: configFile/features.example.json)
+configFile/features.json

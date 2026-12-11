@@ -32,7 +32,6 @@
             this.btnHuyBo = new System.Windows.Forms.Button();
             this.btnDongY = new System.Windows.Forms.Button();
             this.lblTieuDe = new System.Windows.Forms.Label();
-            this.lblSizeAnh = new System.Windows.Forms.Label();
             this.openFileDialog = new System.Windows.Forms.OpenFileDialog();
             this.radChonTheoFileAnh = new System.Windows.Forms.RadioButton();
             this.btnMoFile = new System.Windows.Forms.Button();
@@ -52,24 +51,24 @@
             resources.ApplyResources(this.btnHuyBo, "btnHuyBo");
             this.btnHuyBo.DialogResult = System.Windows.Forms.DialogResult.Cancel;
             this.btnHuyBo.Name = "btnHuyBo";
-            this.btnHuyBo.Font = new System.Drawing.Font("Segoe UI", 9.5F);
+            this.btnHuyBo.Font = new System.Drawing.Font("Segoe UI", 9F);
             this.btnHuyBo.FlatStyle = System.Windows.Forms.FlatStyle.Standard;
+            this.btnHuyBo.UseVisualStyleBackColor = true;
             this.btnHuyBo.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right;
             this.btnHuyBo.Location = new System.Drawing.Point(570, 11);
             this.btnHuyBo.Size = new System.Drawing.Size(88, 27);
-            this.btnHuyBo.UseVisualStyleBackColor = true;
             // 
             // btnDongY
             // 
             resources.ApplyResources(this.btnDongY, "btnDongY");
             this.btnDongY.DialogResult = System.Windows.Forms.DialogResult.OK;
             this.btnDongY.Name = "btnDongY";
-            this.btnDongY.Font = new System.Drawing.Font("Segoe UI", 9.5F);
+            this.btnDongY.Font = new System.Drawing.Font("Segoe UI", 9F);
             this.btnDongY.FlatStyle = System.Windows.Forms.FlatStyle.Standard;
+            this.btnDongY.UseVisualStyleBackColor = true;
             this.btnDongY.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right;
             this.btnDongY.Location = new System.Drawing.Point(476, 11);
             this.btnDongY.Size = new System.Drawing.Size(88, 27);
-            this.btnDongY.UseVisualStyleBackColor = true;
             this.btnDongY.Click += new System.EventHandler(this.btnOK_Click);
             // 
             // lblTieuDe
@@ -77,11 +76,7 @@
             resources.ApplyResources(this.lblTieuDe, "lblTieuDe");
             this.lblTieuDe.ForeColor = System.Drawing.Color.Purple;
             this.lblTieuDe.Name = "lblTieuDe";
-            // 
-            // lblSizeAnh
-            // 
-            resources.ApplyResources(this.lblSizeAnh, "lblSizeAnh");
-            this.lblSizeAnh.Name = "lblSizeAnh";
+            this.lblTieuDe.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
             // 
             // openFileDialog
             // 
@@ -93,15 +88,17 @@
             resources.ApplyResources(this.radChonTheoFileAnh, "radChonTheoFileAnh");
             this.radChonTheoFileAnh.Checked = true;
             this.radChonTheoFileAnh.Name = "radChonTheoFileAnh";
+            this.radChonTheoFileAnh.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.radChonTheoFileAnh.FlatStyle = System.Windows.Forms.FlatStyle.Standard;
             this.radChonTheoFileAnh.TabStop = true;
             this.radChonTheoFileAnh.UseVisualStyleBackColor = true;
             // 
             // btnMoFile
             // 
             resources.ApplyResources(this.btnMoFile, "btnMoFile");
-            this.btnMoFile.FlatStyle = System.Windows.Forms.FlatStyle.Standard;
             this.btnMoFile.Size = new System.Drawing.Size(86, 25);
             this.btnMoFile.Name = "btnMoFile";
+            this.btnMoFile.FlatStyle = System.Windows.Forms.FlatStyle.Standard;
             this.btnMoFile.UseVisualStyleBackColor = true;
             this.btnMoFile.Click += new System.EventHandler(this.btnMoFile_Click);
             // 
@@ -109,6 +106,7 @@
             // 
             resources.ApplyResources(this.chkDatLamAnhChinh, "chkDatLamAnhChinh");
             this.chkDatLamAnhChinh.Name = "chkDatLamAnhChinh";
+            this.chkDatLamAnhChinh.FlatStyle = System.Windows.Forms.FlatStyle.Standard;
             this.chkDatLamAnhChinh.UseVisualStyleBackColor = true;
             // 
             // label1
@@ -116,6 +114,7 @@
             resources.ApplyResources(this.label1, "label1");
             this.label1.ForeColor = System.Drawing.Color.Purple;
             this.label1.Name = "label1";
+            this.label1.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
             // 
             // picAnhKM
             // 
@@ -136,6 +135,7 @@
             // 
             resources.ApplyResources(this.lblThoiGian, "lblThoiGian");
             this.lblThoiGian.Name = "lblThoiGian";
+            this.lblThoiGian.Font = new System.Drawing.Font("Segoe UI", 9F);
             // 
             // panelFooter
             // 
@@ -162,14 +162,13 @@
             // 
             resources.ApplyResources(this, "$this");
             this.ClientSize = new System.Drawing.Size(674, 542);
-            this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
+            this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.None;
             this.Controls.Add(this.lblThoiGian);
             this.Controls.Add(this.label1);
             this.Controls.Add(this.picAnhKM);
             this.Controls.Add(this.chkDatLamAnhChinh);
             this.Controls.Add(this.btnMoFile);
             this.Controls.Add(this.radChonTheoFileAnh);
-            this.Controls.Add(this.lblSizeAnh);
             this.Controls.Add(this.lblTieuDe);
             this.Controls.Add(this.picFileAnh);
             this.Controls.Add(this.panelFooter);
@@ -177,6 +176,8 @@
             this.MaximizeBox = false;
             this.MinimizeBox = false;
             this.Name = "frmThemAnhKhuonMat";
+            this.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.BackColor = System.Drawing.Color.White;
             this.ShowIcon = false;
             this.Load += new System.EventHandler(this.frmEditPlateNumber_Load);
             ((System.ComponentModel.ISupportInitialize)(this.picAnhKM)).EndInit();
@@ -190,7 +191,6 @@
         private System.Windows.Forms.Button btnHuyBo;
         private System.Windows.Forms.Button btnDongY;
         private System.Windows.Forms.Label lblTieuDe;
-        private System.Windows.Forms.Label lblSizeAnh;
         private System.Windows.Forms.PictureBox picFileAnh;
         private System.Windows.Forms.OpenFileDialog openFileDialog;
         private System.Windows.Forms.RadioButton radChonTheoFileAnh;

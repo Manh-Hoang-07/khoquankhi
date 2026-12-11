@@ -492,6 +492,12 @@
     <Compile Include="Models\Domain\TuKyThuatCollection.cs" />
     <Compile Include="Models\Domain\TuKyThuatObject.cs" />
     <Compile Include="Controls\AppTheme.cs" />
+    <Compile Include="Controls\CardTable.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Controls\RoundButton.cs">
+      <SubType>Component</SubType>
+    </Compile>
     <Compile Include="Forms\Admin\frmAccountManagement.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -514,6 +520,18 @@
     <Compile Include="Core\Reports\Export\PdfExporter.cs" />
     <Compile Include="Controls\Reports\ReportUi.cs" />
     <Compile Include="Controls\Reports\StatisticsChart.cs" />
+    <Compile Include="Controls\Reports\ZoomPictureBox.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Forms\Reports\ImageViewerForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\Reports\ImageViewerForm.Designer.cs">
+      <DependentUpon>ImageViewerForm.cs</DependentUpon>
+    </Compile>
+    <EmbeddedResource Include="Forms\Reports\ImageViewerForm.resx">
+      <DependentUpon>ImageViewerForm.cs</DependentUpon>
+    </EmbeddedResource>
     <Compile Include="Data\Repository\StatisticsRepository.cs" />
     <Compile Include="Data\Repository\PlateReportRepository.cs" />
     <Compile Include="Forms\Reports\StatisticsReportForm.cs">
@@ -856,6 +874,9 @@
     <Compile Include="Forms\Setup\frmCauHinhPostgreSQL.cs">
       <SubType>Form</SubType>
     </Compile>
+    <Compile Include="Forms\Setup\frmCauHinhPostgreSQL.Designer.cs">
+      <DependentUpon>frmCauHinhPostgreSQL.cs</DependentUpon>
+    </Compile>
     <Compile Include="Forms\Setup\NotifyConfigStore.cs" />
     <Compile Include="Forms\Setup\frmEmailSettings.cs">
       <SubType>Form</SubType>
@@ -949,7 +970,9 @@
     <Compile Include="Forms\Main\frmQuestion.Designer.cs">
       <DependentUpon>frmQuestion.cs</DependentUpon>
     </Compile>
-    <Compile Include="Forms\Main\MainForm.Statistics.cs" />
+    <Compile Include="Forms\Main\MainForm.Statistics.cs">
+      <SubType>Form</SubType>
+    </Compile>
     <Compile Include="Forms\Main\MainForm.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -1074,23 +1097,11 @@
     <EmbeddedResource Include="Forms\Records\ThongTinAnNinh.vi.resx">
       <DependentUpon>ThongTinAnNinh.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="Forms\Records\ThongTinBienSo.resx">
-      <DependentUpon>ThongTinBienSo.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="Forms\Records\ThongTinBienSo.vi.resx">
-      <DependentUpon>ThongTinBienSo.cs</DependentUpon>
-    </EmbeddedResource>
     <EmbeddedResource Include="Forms\Records\ThongTinBienSo2.resx">
       <DependentUpon>ThongTinBienSo2.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Forms\Records\ThongTinBienSo2.vi.resx">
       <DependentUpon>ThongTinBienSo2.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="Forms\Records\ThongTinChiTietCanhBao.resx">
-      <DependentUpon>ThongTinChiTietCanhBao.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="Forms\Records\ThongTinChiTietCanhBao.vi.resx">
-      <DependentUpon>ThongTinChiTietCanhBao.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Forms\Records\ThongTinDoiTuongKhac.en-US.resx">
       <DependentUpon>ThongTinDoiTuongKhac.cs</DependentUpon>
@@ -1100,18 +1111,6 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Forms\Records\ThongTinDoiTuongKhac.vi.resx">
       <DependentUpon>ThongTinDoiTuongKhac.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="Forms\Records\ThongTinKhuonMatGiong.en-US.resx">
-      <DependentUpon>ThongTinKhuonMatGiong.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="Forms\Records\ThongTinKhuonMatGiong.vi.resx">
-      <DependentUpon>ThongTinKhuonMatGiong.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="Forms\Records\ThongTinKhuonMatKhac2.en-US.resx">
-      <DependentUpon>ThongTinKhuonMatKhac2.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="Forms\Records\ThongTinKhuonMatKhac2.vi.resx">
-      <DependentUpon>ThongTinKhuonMatKhac2.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Forms\Records\frmChiTietDIemGS_Gmap.en-US.resx">
       <DependentUpon>frmChiTietDIemGS_Gmap.cs</DependentUpon>
@@ -1184,12 +1183,6 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Forms\Employees\frmThemAnhKhuonMat.vi.resx">
       <DependentUpon>frmThemAnhKhuonMat.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="Forms\Records\frmXacNhanXuLyCanhBao.en-US.resx">
-      <DependentUpon>frmXacNhanXuLyCanhBao.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="Forms\Records\frmXacNhanXuLyCanhBao.vi.resx">
-      <DependentUpon>frmXacNhanXuLyCanhBao.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Forms\Main\frmDelayStartLane.en-US.resx">
       <DependentUpon>frmDelayStartLane.cs</DependentUpon>
@@ -1274,9 +1267,6 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Forms\Records\frmChonDiemGiamSat.resx">
       <DependentUpon>frmChonDiemGiamSat.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="Forms\Records\frmXacNhanXuLyCanhBao.resx">
-      <DependentUpon>frmXacNhanXuLyCanhBao.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Forms\Records\frmChonCamMoCua.en-US.resx">
       <DependentUpon>frmChonCamMoCua.cs</DependentUpon>
@@ -1422,12 +1412,6 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Forms\Setup\frmIODevice.resx">
       <DependentUpon>frmIODevice.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="Forms\Records\ThongTinKhuonMatKhac2.resx">
-      <DependentUpon>ThongTinKhuonMatKhac2.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="Forms\Records\ThongTinKhuonMatGiong.resx">
-      <DependentUpon>ThongTinKhuonMatGiong.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Controls\TuKyThuatControl_Client.resx">
       <DependentUpon>TuKyThuatControl_Client.cs</DependentUpon>

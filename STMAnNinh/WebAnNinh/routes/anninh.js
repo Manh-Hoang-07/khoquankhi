@@ -7,6 +7,8 @@ var express     = require("express"),
 
 var router      = express.Router();
 const middleware = require("../middleware");
+const { vmsVideoLink } = require("../utils/vms");
+const { formatGps, imageLink: GetLinkAnh } = require("../utils/media");
 const { isLoggedIn } = middleware;
 const { yeuCau } = require("../middleware/quyen");
 var MobileDetect = require('mobile-detect');
@@ -14,24 +16,29 @@ var MobileDetect = require('mobile-detect');
 // thông số vận hành (xem config.js)
 var configFile = require("../config").web;
 
-// Báo cáo an ninh: xâm nhập vùng cấm, đánh nhau, đám đông, vũ khí, ngã, khói cháy, camera bị che (tất cả trong tbl_events, lọc theo loại)
+// Loại mở mặc định: loại bật đầu tiên trong features.json (yeuCau("anNinh") bảo đảm có ít nhất một loại)
+function defaultType() { return events.ENABLED_AI_TYPES[0]; }
+
+// Báo cáo an ninh: xâm nhập vùng cấm, đánh nhau, đám đông, vũ khí, ngã, khói cháy, camera bị che (tất cả trong tbl_events, lọc theo loại).
+// Chỉ các loại đang bật trong features.json được chọn.
 router.get("/anninh", isLoggedIn, yeuCau("anNinh"), async function (req, res) {
+    var t = defaultType();
     var reqbody = {
         datefrom: moment().format("YYYY-MM-DD"),
         dateto: moment().format("YYYY-MM-DD"),
         timefrom: "00:00:00",
         timeto: "23:59:59",
-        lblThongTin: "Dữ liệu khói cháy ngày " + moment().format("DD/MM/YYYY"),
+        lblThongTin: "Dữ liệu " + t.name.toLowerCase() + " ngày " + moment().format("DD/MM/YYYY"),
         sldiemgiamsat: "0",
         slhienthi: "0",
-        slloaibaocao: "5",
+        slloaibaocao: t.reportIndex,
         loaitimkiem: 0
     }
     try
     {
         var dateFrom = moment({hour: 0}).format("YYYY-MM-DD HH:mm:ss");
         var dateTo = moment({hour: 23, minute: 59, seconds: 59}).format("YYYY-MM-DD HH:mm:ss");
-        await baocaoanninhTimKiem(req, res, "khoichay", dateFrom, dateTo, null, 1, reqbody, "Khói cháy");
+        await baocaoanninhTimKiem(req, res, t.key, dateFrom, dateTo, null, 1, reqbody, t.name);
     }
     catch (err) {
         console.log(err);
@@ -48,7 +55,7 @@ router.post("/anninh", isLoggedIn, yeuCau("anNinh"), async function(req, res){
       lblThongTin: "Dữ liệu ngày " + moment().format("DD/MM/YYYY"),
       sldiemgiamsat: "0",
       slhienthi: "0",
-      slloaibaocao: "5",
+      slloaibaocao: defaultType().reportIndex,
       loaitimkiem: 0
     }
     try{
@@ -56,9 +63,11 @@ router.post("/anninh", isLoggedIn, yeuCau("anNinh"), async function(req, res){
         var dateto = moment(req.body.dateto + " " + req.body.timeto).format("YYYY-MM-DD HH:mm:ss");
 
         var sldiemgiamsat = req.body.sldiemgiamsat;
-        var slloaibaocao = req.body.slloaibaocao;
-        // vùng cấm (0) và đám đông (2) đang ẩn khỏi ô chọn: nếu trình duyệt còn gửi giá trị cũ thì coi như khói cháy để ô chọn và dữ liệu khớp nhau
-        if (String(slloaibaocao) === "0" || String(slloaibaocao) === "2") slloaibaocao = "5";
+        // loại báo cáo: chỉ nhận chỉ số 0..6 trong danh sách cố định và loại đó phải đang bật;
+        // không thì dùng loại mặc định để ô chọn và dữ liệu khớp nhau
+        var typeKey = events.typeKeyOfReportIndex(req.body.slloaibaocao);
+        if (typeKey === undefined || !events.aiTypeEnabled(typeKey)) typeKey = defaultType().key;
+        var slloaibaocao = events.ENABLED_AI_TYPES.filter(function (x) { return x.key === typeKey; })[0].reportIndex;
 
         reqbody.datefrom = req.body.datefrom;
         reqbody.dateto = req.body.dateto;
@@ -70,9 +79,6 @@ router.post("/anninh", isLoggedIn, yeuCau("anNinh"), async function(req, res){
 
         var lblThongTin = "TG: " + datefrom + "->" + dateto;
 
-        // loại báo cáo: chỉ nhận chỉ số 0..6 trong danh sách cố định
-        var typeKey = events.typeKeyOfReportIndex(slloaibaocao);
-        if (typeKey === undefined) typeKey = "khoichay";
         var loaiBaoCao = events.aiType(typeKey).name;
 
         // camera: -1 hoặc rỗng = tất cả (cột LaneLocation của bảng cũ không còn ở bảng sự kiện AI)
@@ -117,6 +123,7 @@ function CheckIpNoiMang(remoteIPAddress){
 function viewData(req, extra)
 {
     var base = {
+        alertTypes: events.ENABLED_AI_TYPES,
         diemGSs: diemGS.GetListDiemGS_all(),
         isIPNoiMang: CheckIpNoiMang(req.socket.remoteAddress),
         ipKhuonMat: configFile.ipKhuonMat,
@@ -203,8 +210,8 @@ async function baocaoanninhTimKiem(req, res, typeKey, dateFrom, dateTo, cameraIn
             VehicleImagePath: GetLinkAnh(r.FileAnh, ipMayXuLy, isIPNoiMang),
             PanoramaImagePath: GetLinkAnh(r.FileAnhGoc, ipMayXuLy, isIPNoiMang),
             anninhPath: GetLinkAnh(r.FileAnh, ipMayXuLy, isIPNoiMang),
-            Gps: FormatGps(r.ViDo, r.KinhDo),
-            RecordingPath: '',
+            Gps: formatGps(r.ViDo, r.KinhDo),
+            RecordingPath: await vmsVideoLink({ name: r.ViTri, ip: r.IPMayXuLy, at: db.formatTime(r.EventDateTime, 'YYYY-MM-DD HH:mm:ss') }),
             TenCam: tencam,
             LaneLocation: r.ViTri,
             DiemGiamSat: diemGS.GetThongTinDiemGS_all(),
@@ -222,27 +229,6 @@ async function baocaoanninhTimKiem(req, res, typeKey, dateFrom, dateTo, cameraIn
         currentUser: req.user,
         reqbody: reqbody
     }));
-}
-
-// "vĩ độ, kinh độ"; rỗng khi thiếu hoặc bằng 0 (camera chưa gắn tọa độ)
-function FormatGps(lat, lon) {
-  var a = parseFloat(String(lat == null ? "" : lat).replace(",", "."));
-  var b = parseFloat(String(lon == null ? "" : lon).replace(",", "."));
-  if (!isFinite(a) || !isFinite(b) || (a === 0 && b === 0)) return "";
-  return +a.toFixed(6) + ", " + +b.toFixed(6);
-}
-
-function GetLinkAnh(path, ipMayXuLy, isIPNoiMang)
-{
-  try {
-    var path1 = path.substring(13);
-    var path2 = path.substring(15);
-    if (isCharNumber(path1[0]))
-        path2 = path1;
-    return path2
-  } catch (err) {
-      return path
-  }
 }
 function isCharNumber(c) {
   return c >= '0' && c <= '9';

@@ -28,6 +28,8 @@ namespace STM_AnNinh.Controls.Reports
             this.btnLast3Days = new System.Windows.Forms.Button();
             this.btnThisWeek = new System.Windows.Forms.Button();
             this.btnThisMonth = new System.Windows.Forms.Button();
+            this.btnCustom = new System.Windows.Forms.Button();
+            this.flowCustom = new System.Windows.Forms.FlowLayoutPanel();
             this.flowKind = new System.Windows.Forms.FlowLayoutPanel();
             this.lblKind = new System.Windows.Forms.Label();
             this.cbxKind = new System.Windows.Forms.ComboBox();
@@ -43,6 +45,7 @@ namespace STM_AnNinh.Controls.Reports
             this.flowRoot.SuspendLayout();
             this.flowQuick.SuspendLayout();
             this.flowKind.SuspendLayout();
+            this.flowCustom.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.numYear)).BeginInit();
             this.SuspendLayout();
             //
@@ -70,6 +73,7 @@ namespace STM_AnNinh.Controls.Reports
             this.flowQuick.Controls.Add(this.btnLast3Days);
             this.flowQuick.Controls.Add(this.btnThisWeek);
             this.flowQuick.Controls.Add(this.btnThisMonth);
+            this.flowQuick.Controls.Add(this.btnCustom);
             this.flowQuick.Location = new System.Drawing.Point(0, 0);
             this.flowQuick.Margin = new System.Windows.Forms.Padding(0, 0, 0, 4);
             this.flowQuick.Name = "flowQuick";
@@ -147,6 +151,17 @@ namespace STM_AnNinh.Controls.Reports
             this.btnThisMonth.UseVisualStyleBackColor = true;
             this.btnThisMonth.Click += new System.EventHandler(this.btnQuick_Click);
             //
+            // btnCustom
+            //
+            this.btnCustom.AutoSize = true;
+            this.btnCustom.Margin = new System.Windows.Forms.Padding(0, 1, 4, 0);
+            this.btnCustom.Name = "btnCustom";
+            this.btnCustom.Size = new System.Drawing.Size(70, 25);
+            this.btnCustom.TabIndex = 6;
+            this.btnCustom.Text = "Tùy chọn";
+            this.btnCustom.UseVisualStyleBackColor = true;
+            this.btnCustom.Click += new System.EventHandler(this.btnCustom_Click);
+            //
             // flowKind
             //
             this.flowKind.AutoSize = true;
@@ -156,10 +171,7 @@ namespace STM_AnNinh.Controls.Reports
             this.flowKind.Controls.Add(this.cbxMonth);
             this.flowKind.Controls.Add(this.cbxQuarter);
             this.flowKind.Controls.Add(this.numYear);
-            this.flowKind.Controls.Add(this.lblFromTo);
-            this.flowKind.Controls.Add(this.dtpFrom);
-            this.flowKind.Controls.Add(this.lblArrow);
-            this.flowKind.Controls.Add(this.dtpTo);
+            this.flowKind.Controls.Add(this.flowCustom);
             this.flowKind.Location = new System.Drawing.Point(0, 30);
             this.flowKind.Margin = new System.Windows.Forms.Padding(0, 0, 0, 4);
             this.flowKind.Name = "flowKind";
@@ -228,6 +240,20 @@ namespace STM_AnNinh.Controls.Reports
             this.numYear.Value = new decimal(new int[] { 2000, 0, 0, 0 });
             this.numYear.ValueChanged += new System.EventHandler(this.Input_Changed);
             //
+            // flowCustom
+            //
+            this.flowCustom.AutoSize = true;
+            this.flowCustom.AutoSizeMode = System.Windows.Forms.AutoSizeMode.GrowAndShrink;
+            this.flowCustom.Controls.Add(this.lblFromTo);
+            this.flowCustom.Controls.Add(this.dtpFrom);
+            this.flowCustom.Controls.Add(this.lblArrow);
+            this.flowCustom.Controls.Add(this.dtpTo);
+            this.flowCustom.Margin = new System.Windows.Forms.Padding(0);
+            this.flowCustom.Name = "flowCustom";
+            this.flowCustom.Size = new System.Drawing.Size(360, 28);
+            this.flowCustom.TabIndex = 6;
+            this.flowCustom.WrapContents = false;
+            //
             // lblFromTo
             //
             this.lblFromTo.AutoSize = true;
@@ -289,6 +315,8 @@ namespace STM_AnNinh.Controls.Reports
             this.flowRoot.PerformLayout();
             this.flowQuick.ResumeLayout(false);
             this.flowQuick.PerformLayout();
+            this.flowCustom.ResumeLayout(false);
+            this.flowCustom.PerformLayout();
             this.flowKind.ResumeLayout(false);
             this.flowKind.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.numYear)).EndInit();
@@ -307,6 +335,8 @@ namespace STM_AnNinh.Controls.Reports
         private System.Windows.Forms.Button btnLast3Days;
         private System.Windows.Forms.Button btnThisWeek;
         private System.Windows.Forms.Button btnThisMonth;
+        private System.Windows.Forms.Button btnCustom;
+        private System.Windows.Forms.FlowLayoutPanel flowCustom;
         private System.Windows.Forms.FlowLayoutPanel flowKind;
         private System.Windows.Forms.Label lblKind;
         private System.Windows.Forms.ComboBox cbxKind;

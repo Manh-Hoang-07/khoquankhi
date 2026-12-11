@@ -35,7 +35,7 @@
         $('#lblViTri_modal').text(currentToast.viTri);
         $('#lblLoaiXe_modal').text("Loại xe: " + currentToast.loaiXe);
         $('#lblMauBien_modal').text("Màu biển: " + currentToast.mauBien);
-        $('#lblMauXe_modal').text("Màu xe: " + currentToast.mauXe);
+        $('#lblMauXe_modal').text("Màu xe: " + (currentToast.mauXe || "—"));
         $('#lblBienSoDen_modal').text("Cảnh báo: " + currentToast.bienSo);
         $('#lblChuXe_modal').text("Chủ xe: " + currentToast.hoTenDoiTuong);
         $('#lblDiaChi_modal').text("Biệt danh: " + currentToast.diaChiDoiTuong);
@@ -209,7 +209,7 @@
 
           $('#lblLoaiXe_modal').text("Loại xe: " + currentToast.loaiXe);
           $('#lblMauBien_modal').text("Màu biển: " + currentToast.mauBien);
-          $('#lblMauXe_modal').text("Màu xe: " + currentToast.mauXe);
+          $('#lblMauXe_modal').text("Màu xe: " + (currentToast.mauXe || "—"));
           $('#lblBienSoDen_modal').text("Cảnh báo: " + currentToast.bienSo);
           $('#lblChuXe_modal').text("Chủ xe: " + currentToast.hoTenDoiTuong);
           $('#lblDiaChi_modal').text("Biệt danh: " + currentToast.diaChiDoiTuong);
@@ -276,10 +276,6 @@
 
       $(e.currentTarget).find('#lblThoiGian_modal').text($(e.relatedTarget).data('thoigian'));
       $(e.currentTarget).find('#lblViTri_modal').text($(e.relatedTarget).data('vitri'));
-      var gps = String($(e.relatedTarget).data('gps') || '').trim();
-      $(e.currentTarget).find('#divGps_modal').attr("hidden", gps === '');
-      $(e.currentTarget).find('#lnkGps_modal').text(gps).attr("href", gps === '' ? '#' : 'https://www.google.com/maps?q=' + encodeURIComponent(gps.replace(/ /g, '')));
-      $(e.currentTarget).find('#btnVideo').text('Xem video');
 
       $(e.currentTarget).find('#lblDeltaTime_modal').text(0);
 
@@ -290,8 +286,6 @@
       $(e.currentTarget).find('#lblDonViCanCanhBao_modal_').attr("hidden", true);
       $(e.currentTarget).find('#lblDonViCanCanhBao_modal').attr("hidden", true);
 
-      $(e.currentTarget).find('#xemVideo').attr("hidden", true);
-      $(e.currentTarget).find('#xemVideo').attr("src", anhbs + ".mp4");
 
 
      var xemAnh = $(e.currentTarget).find('#xemAnh');
@@ -307,31 +301,10 @@
      xemAnh.attr("src", anhbs);
      xemAnh2.attr("src", anhbs);
      xemAnh3.attr("src", anhbs);
+     setEventMedia($(e.relatedTarget).data('video') || anhbs + ".mp4", $(e.relatedTarget).data('gps'));
     }
   });
 
-  //ham kich phan trang
-  $("ul").on("click", "li", function(event) {
-
-   if (this.id != 'trang...') {
-     if (this.id == 'trangdau')
-       $("input[name='page']").val(1);
-     else if (this.id == 'trangcuoi')
-       $("input[name='page']").val(<%=pageCount%>);
-     else
-       $("input[name='page']").val($(this).text());
-
-     if ($(this).attr('class') == undefined)
-     {
-       $("#timkiem2").click();
-       // var loaitimkiem = $("input[name='loaitimkiem']").val();
-       // if (loaitimkiem == 1)
-       //   $("#timkiem2").click();
-       // else
-         // $("#timkiem1").click();
-     }
-   }
-  });
 
 
 </script>

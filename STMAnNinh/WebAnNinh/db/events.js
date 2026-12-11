@@ -4,20 +4,35 @@
 // Trình duyệt chỉ gửi MÃ LOẠI (vungcam, damdong...) và id; tên bảng/cột do mã này chọn từ danh sách cố định (không nhận tên bảng từ client).
 // Mọi giá trị đi qua tham số $n. Khoảng thời gian truy vấn trực tiếp trên bảng cha (PostgreSQL tự chọn partition), không còn "mỗi tháng một bảng".
 const db = require('./index');
+const features = require('../features');
 
-// mã loại (cột event_type, khớp tbl_event_types)
+// mã loại (cột event_type, khớp tbl_event_types); feature: khóa bật/tắt trong features.json
 const AI_TYPES = {
-    khoichay: { code: 1, name: 'Khói cháy' },
-    damdong:  { code: 2, name: 'Đám đông' },
-    vungcam:  { code: 3, name: 'Xâm nhập vùng cấm' },
-    danhnhau: { code: 4, name: 'Đánh nhau' },
-    nga:      { code: 5, name: 'Ngã' },
-    vukhi:    { code: 6, name: 'Vũ khí' },
-    camche:   { code: 7, name: 'Camera bị che' }
+    khoichay: { code: 1, name: 'Khói cháy',         feature: 'FireSmoke' },
+    damdong:  { code: 2, name: 'Đám đông',          feature: 'Crowd' },
+    vungcam:  { code: 3, name: 'Xâm nhập vùng cấm', feature: 'RestrictedArea' },
+    danhnhau: { code: 4, name: 'Đánh nhau',         feature: 'Fight' },
+    nga:      { code: 5, name: 'Ngã',               feature: 'Fall' },
+    vukhi:    { code: 6, name: 'Vũ khí',            feature: 'Weapon' },
+    camche:   { code: 7, name: 'Camera bị che',     feature: 'CameraTamper' }
 };
 
 // ô chọn "loại báo cáo" trên giao diện an ninh (slloaibaocao) -> mã loại
 const REPORT_INDEX = { '0': 'vungcam', '1': 'danhnhau', '2': 'damdong', '3': 'vukhi', '4': 'nga', '5': 'khoichay', '6': 'camche' };
+
+// Các loại cảnh báo AI đang bật trong features.json, theo thứ tự mã: [{ key, code, name, reportIndex }]
+const ENABLED_AI_TYPES = Object.freeze(Object.keys(AI_TYPES)
+    .filter(function (k) { return features.enabled(AI_TYPES[k].feature); })
+    .map(function (k) {
+        var t = AI_TYPES[k];
+        var index = Object.keys(REPORT_INDEX).filter(function (i) { return REPORT_INDEX[i] === k; })[0];
+        return Object.freeze({ key: k, code: t.code, name: t.name, reportIndex: index });
+    })
+    .sort(function (a, b) { return a.code - b.code; }));
+
+function aiTypeEnabled(key) {
+    return ENABLED_AI_TYPES.some(function (t) { return t.key === key; });
+}
 
 function aiType(key) {
     // chỉ khóa riêng của AI_TYPES (không nhận '__proto__', 'constructor'... từ trình duyệt)
@@ -127,7 +142,7 @@ async function searchFace(from, to, opts, page, pageSize) {
 // Chi tiết một sự kiện khuôn mặt, theo id hoặc (nhánh tìm theo ảnh) theo tên file ảnh. isMatch: lấy thêm thông tin đối tượng trùng khớp.
 async function faceDetail(ref, isMatch) {
     var cols = 'detail_json as "ChiTietJson", gender as "GioiTinh", age as "Tuoi", emotion_text as "CamXuc", mask as "KhauTrang", ' +
-               'glasses as "DeoKinh", beard as "RauRia", display_match_score as "DiemDoiChieuHienThi", match_trackbar_threshold as "NguongChonTrackbarDoiChieu"';
+               'glasses as "DeoKinh", beard as "RauRia", display_match_score as "DiemDoiChieuHienThi", match_trackbar_threshold as "NguongChonTrackbarDoiChieu", event_time as "EventDateTime", camera_name as "TenCam", original_image_file as "FileAnhGoc", processing_ip as "IPMayXuLy", latitude as "ViDo", longitude as "KinhDo"';
     if (isMatch) {
         cols += ', employee_name as "TenNhanVien", birth_year as "NamSinh", alias as "BietDanh", case_name as "VuViec", ' +
                 'alert_unit as "DonViCanCanhBao", matched_image_file as "FileAnhTrungKhop"';
@@ -143,4 +158,4 @@ async function faceDetail(ref, isMatch) {
     return rows.length ? rows[0] : null;
 }
 
-module.exports = { toInt, AI_TYPES, REPORT_INDEX, typeKeyOfReportIndex, aiType, searchAi, searchFace, faceDetail };
+module.exports = { toInt, AI_TYPES, REPORT_INDEX, ENABLED_AI_TYPES, aiTypeEnabled, typeKeyOfReportIndex, aiType, searchAi, searchFace, faceDetail };

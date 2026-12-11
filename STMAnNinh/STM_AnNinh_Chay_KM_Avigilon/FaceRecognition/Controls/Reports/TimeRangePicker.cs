@@ -51,6 +51,7 @@ namespace STM_AnNinh.Controls.Reports
             btnLast3Days.Text = "Last 3 days";
             btnThisWeek.Text = "This week";
             btnThisMonth.Text = "This month";
+            btnCustom.Text = "Custom";
             lblKind.Text = "Period:";
             lblFromTo.Text = "From";
         }
@@ -58,6 +59,20 @@ namespace STM_AnNinh.Controls.Reports
         void btnQuick_Click(object sender, EventArgs e)
         {
             ApplyQuick((QuickRange)((Button)sender).Tag);
+        }
+
+        /// <summary>Nút "Tùy chọn": chuyển ô "Theo kỳ" sang Tùy chọn, bắt đầu từ khoảng đang chọn.</summary>
+        void btnCustom_Click(object sender, EventArgs e)
+        {
+            if (Kind != PeriodKind.Custom)
+            {
+                updating = true;
+                dtpFrom.Value = From;
+                dtpTo.Value = To;
+                updating = false;
+                cbxKind.SelectedIndex = Array.IndexOf(Kinds, PeriodKind.Custom);
+            }
+            dtpFrom.Focus();
         }
 
         void cbxKind_SelectedIndexChanged(object sender, EventArgs e)
@@ -121,7 +136,7 @@ namespace STM_AnNinh.Controls.Reports
             cbxQuarter.Visible = k == PeriodKind.Quarter;
             numYear.Visible = k == PeriodKind.Month || k == PeriodKind.Quarter || k == PeriodKind.Year;
             bool custom = k == PeriodKind.Custom;
-            lblFromTo.Visible = lblArrow.Visible = dtpFrom.Visible = dtpTo.Visible = custom;
+            flowCustom.Visible = custom;   // ẩn/hiện cả nhóm để giữ đúng thứ tự các ô
         }
 
         void Recalc()

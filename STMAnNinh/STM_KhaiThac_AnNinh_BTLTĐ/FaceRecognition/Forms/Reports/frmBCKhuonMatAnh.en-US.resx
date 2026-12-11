@@ -169,24 +169,6 @@
   <data name="toolStripPaging.Size" type="System.Drawing.Size, System.Drawing">
     <value>330, 25</value>
   </data>
-  <data name="labelFrom.Location" type="System.Drawing.Point, System.Drawing">
-    <value>84, 45</value>
-  </data>
-  <data name="labelFrom.Size" type="System.Drawing.Size, System.Drawing">
-    <value>40, 16</value>
-  </data>
-  <data name="labelFrom.Text" xml:space="preserve">
-    <value>From</value>
-  </data>
-  <data name="labelTo.Location" type="System.Drawing.Point, System.Drawing">
-    <value>102, 71</value>
-  </data>
-  <data name="labelTo.Size" type="System.Drawing.Size, System.Drawing">
-    <value>22, 16</value>
-  </data>
-  <data name="labelTo.Text" xml:space="preserve">
-    <value>To</value>
-  </data>
   <data name="lblDieuKienTimKiem.Text" xml:space="preserve">
     <value>SEARCH CONDITIONS</value>
   </data>

@@ -35,6 +35,7 @@
             this.timer1 = new System.Windows.Forms.Timer(this.components);
             this.lblTieuDe = new System.Windows.Forms.Label();
             this.panel1 = new System.Windows.Forms.Panel();
+            this.panelFooter = new System.Windows.Forms.Panel();
             this.panel1.SuspendLayout();
             this.SuspendLayout();
             // 
@@ -42,8 +43,12 @@
             // 
             resources.ApplyResources(this.btnOK, "btnOK");
             this.btnOK.DialogResult = System.Windows.Forms.DialogResult.OK;
-            this.btnOK.Image = global::STM_KhaiThac_AnNinh.Properties.Resources.button_ok;
             this.btnOK.Name = "btnOK";
+            this.btnOK.Size = new System.Drawing.Size(88, 27);
+            this.btnOK.Location = new System.Drawing.Point(416, 11);
+            this.btnOK.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.btnOK.Image = null;
+            this.btnOK.FlatStyle = System.Windows.Forms.FlatStyle.Standard;
             this.btnOK.UseVisualStyleBackColor = true;
             this.btnOK.Click += new System.EventHandler(this.btnOK_Click);
             // 
@@ -51,6 +56,12 @@
             // 
             resources.ApplyResources(this.labelMessage, "labelMessage");
             this.labelMessage.Name = "labelMessage";
+            this.labelMessage.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            this.labelMessage.Font = new System.Drawing.Font("Segoe UI", 11F);
+            this.labelMessage.Size = new System.Drawing.Size(472, 112);
+            this.labelMessage.Location = new System.Drawing.Point(24, 12);
+            this.labelMessage.Dock = System.Windows.Forms.DockStyle.None;
+            this.labelMessage.AutoSize = false;
             // 
             // timer1
             // 
@@ -60,9 +71,11 @@
             // lblTieuDe
             // 
             resources.ApplyResources(this.lblTieuDe, "lblTieuDe");
-            this.lblTieuDe.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(79)))), ((int)(((byte)(159)))));
+            this.lblTieuDe.BackColor = System.Drawing.Color.FromArgb(0, 79, 159);
             this.lblTieuDe.ForeColor = System.Drawing.Color.White;
             this.lblTieuDe.Name = "lblTieuDe";
+            this.lblTieuDe.Size = new System.Drawing.Size(520, 36);
+            this.lblTieuDe.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Bold);
             this.lblTieuDe.MouseDown += new System.Windows.Forms.MouseEventHandler(this.TopPanel_MouseDown);
             this.lblTieuDe.MouseMove += new System.Windows.Forms.MouseEventHandler(this.TopPanel_MouseMove);
             this.lblTieuDe.MouseUp += new System.Windows.Forms.MouseEventHandler(this.TopPanel_MouseUp);
@@ -72,21 +85,33 @@
             resources.ApplyResources(this.panel1, "panel1");
             this.panel1.BackColor = System.Drawing.Color.White;
             this.panel1.Controls.Add(this.labelMessage);
-            this.panel1.Controls.Add(this.btnOK);
+            this.panelFooter.Controls.Add(this.btnOK);
             this.panel1.Name = "panel1";
+            this.panel1.Controls.Add(this.panelFooter);
+            //
+            // panelFooter
+            //
+            this.panelFooter.BackColor = System.Drawing.Color.FromArgb(240, 240, 240);
+            this.panelFooter.Dock = System.Windows.Forms.DockStyle.Bottom;
+            this.panelFooter.Location = new System.Drawing.Point(0, 136);
+            this.panelFooter.Name = "panelFooter";
+            this.panelFooter.Size = new System.Drawing.Size(520, 48);
+            this.panel1.Dock = System.Windows.Forms.DockStyle.Fill;
             // 
             // frmMessage
             // 
             this.AcceptButton = this.btnOK;
             resources.ApplyResources(this, "$this");
-            this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(79)))), ((int)(((byte)(159)))));
+            this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.None;
             this.Controls.Add(this.panel1);
             this.Controls.Add(this.lblTieuDe);
             this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedSingle;
             this.MaximizeBox = false;
             this.MinimizeBox = false;
             this.Name = "frmMessage";
+            this.ClientSize = new System.Drawing.Size(520, 220);
+            this.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.BackColor = System.Drawing.Color.White;
             this.TopMost = true;
             this.Load += new System.EventHandler(this.frmMessage_Load);
             this.panel1.ResumeLayout(false);
@@ -95,6 +120,7 @@
         }
 
         #endregion
+        private System.Windows.Forms.Panel panelFooter;
 
         private System.Windows.Forms.Button btnOK;
         private System.Windows.Forms.Label labelMessage;

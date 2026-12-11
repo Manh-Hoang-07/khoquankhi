@@ -52,15 +52,15 @@ namespace STM_AnNinh.Integration.Notify
         /// <param name="keyPrefix">Khóa chống gửi lặp (ví dụ "plate:51A12345").</param>
         /// <summary>
         /// Ảnh lưu vào hàng đợi, dùng được ở máy gửi (có thể khác máy xử lý đã chụp ảnh): file nếu máy này đọc được,
-        /// không thì http://{máy xử lý}:85/... (web chia sẻ thư mục ảnh, cùng cách app Khai Thác xem ảnh).
+        /// không thì http://{máy chủ ảnh}:85/... (web chia sẻ thư mục ảnh, cùng cách app Khai Thác xem ảnh).
         /// </summary>
-        public static string ImageForQueue(string path, string processingIp)
+        public static string ImageForQueue(string path)
         {
             if (string.IsNullOrWhiteSpace(path)) return null;
             if (!File.Exists(path))
-                return STM_AnNinh.Core.Reports.ReportImages.Locate(path, processingIp);
-            // File có ở máy này: nếu biết IP máy này thì lưu dạng web để máy gửi khác vẫn lấy được
-            return STM_AnNinh.Core.Reports.ReportImages.ToWebUrl(path, processingIp) ?? path;
+                return STM_AnNinh.Core.Reports.ReportImages.Locate(path);
+            // File có ở máy này: lưu dạng web của máy chủ ảnh để máy gửi khác vẫn lấy được
+            return STM_AnNinh.Core.Reports.ReportImages.ToWebUrl(path) ?? path;
         }
 
         /// <summary>File ảnh để đính kèm lúc gửi: file có sẵn, file cùng đường dẫn web trong thư mục ảnh máy này, hoặc tải về thư mục tạm. null nếu không lấy được.</summary>
@@ -75,7 +75,7 @@ namespace STM_AnNinh.Integration.Notify
                     string local = STM_AnNinh.Core.Reports.ReportImages.LocalFileOfWebUrl(image);
                     if (local != null) return local;
                 }
-                string file = STM_AnNinh.Core.Reports.ReportImages.ToLocalFile(image, null);
+                string file = STM_AnNinh.Core.Reports.ReportImages.ToLocalFile(image);
                 return string.IsNullOrEmpty(file) ? null : file;
             }
             catch

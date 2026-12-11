@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Windows.Forms;
 using STM_AnNinh.Core;
+using STM_AnNinh.Core.Reports;
 using STM_AnNinh.Forms.Main;
 
 namespace STM_AnNinh.Forms.Records
@@ -13,6 +14,13 @@ namespace STM_AnNinh.Forms.Records
         public frmXacNhanXuLyCanhBao()
         {
             InitializeComponent();
+            if (ReportText.En)
+            {
+                Text = "Process alert";
+                LyDoColumn.HeaderText = "Processing note";
+                btnOK.Text = "OK";
+                btnCancel.Text = "Cancel";
+            }
         }
         public string LyDo
         {
@@ -22,13 +30,8 @@ namespace STM_AnNinh.Forms.Records
 
         private void frmCustomer_Load(object sender, EventArgs e)
         {
-            if (AppState.configs.dsGhiChuXuLyCanhBao.Count > 0)
-            {
-                for (int i = 0; i < AppState.configs.dsGhiChuXuLyCanhBao.Count; i++)
-                {
-                    dataGridView1.Rows.Add(dataGridView1.RowCount + 1, AppState.configs.dsGhiChuXuLyCanhBao[i]);
-                }
-            }
+            foreach (var ghiChu in AppState.configs.dsGhiChuXuLyCanhBao)
+                dataGridView1.Rows.Add(dataGridView1.RowCount + 1, ghiChu);
             dataGridView1.Rows.Add(dataGridView1.RowCount + 1, StaticPool.language != "en-US" ? "Bỏ qua" : "Skip");
         }
 
@@ -36,7 +39,7 @@ namespace STM_AnNinh.Forms.Records
         {
             try
             {
-                if(dataGridView1.CurrentRow != null)
+                if (dataGridView1.CurrentRow != null)
                     lydo = dataGridView1.CurrentRow.Cells["LyDoColumn"].Value.ToString();
 
                 this.DialogResult = DialogResult.OK;
@@ -46,8 +49,11 @@ namespace STM_AnNinh.Forms.Records
             {
                 Configuration.logger.Error(ex.ToString());
             }
+        }
 
-            
+        private void dataGridView1_CellDoubleClick(object sender, DataGridViewCellEventArgs e)
+        {
+            if (e.RowIndex >= 0) btnOK_Click(null, null);
         }
 
         // if a key press
@@ -62,17 +68,13 @@ namespace STM_AnNinh.Forms.Records
                 switch (keyData)
                 {
                     case Keys.Enter:
+                        if (btnCancel.Focused) break;   // Enter trên nút Hủy bỏ là hủy
                         btnOK_Click(null, null);
                         break;
                 }
             }
 
             return base.ProcessCmdKey(ref msg, keyData);
-        }
-
-        private void dataGridView1_CellDoubleClick(object sender, DataGridViewCellEventArgs e)
-        {
-            btnOK_Click(null, null);
         }
     }
 }

@@ -159,7 +159,7 @@ namespace STM_AnNinh.Forms.Main
                             if (ketQuaKhuonMat.IsDoiChieuOK)
                             {
                                 anhHienTai = Configuration.DocAnhThuNho(ketQuaKhuonMat.PathImageAIObj);
-                                if (AppState.configs.isHienKemAnhDangKy && File.Exists(ketQuaKhuonMat.FileAnhTrungKhop))
+                                if (AppState.configs.isHienKemAnhDangKy && !string.IsNullOrEmpty(ketQuaKhuonMat.FileAnhTrungKhop))
                                     anhDangKy = Configuration.DocAnhThuNho(ketQuaKhuonMat.FileAnhTrungKhop + "KM.jpg");
                             }
 

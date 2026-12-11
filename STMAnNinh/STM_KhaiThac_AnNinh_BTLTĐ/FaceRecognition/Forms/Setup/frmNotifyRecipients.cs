@@ -1,4 +1,5 @@
 using System;
+using System.Data;
 using System.Windows.Forms;
 using FontAwesome.Sharp;
 using Pg;
@@ -20,7 +21,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Setup
         {
             InitializeComponent();
             Lang.Apply(this);
-            canEdit = AppState.configs.currentUser.Has("system.manage");
+            canEdit = AppState.configs.currentUser.Has("notify.manage");
 
             AppTheme.SetActionIcon(colEdit, IconChar.PenToSquare, AppTheme.EditIcon, Lang.T("Sửa"));
             AppTheme.SetActionIcon(colDelete, IconChar.TrashCan, AppTheme.DeleteIcon, Lang.T("Xóa"));
@@ -50,6 +51,14 @@ namespace STM_KhaiThac_AnNinh.Forms.Setup
                                                              case when coalesce(alert_types, '') = '' then 'Tất cả'
                                                                   else array_length(string_to_array(alert_types, ','), 1)::text || ' loại' end as alert_summary
                                                       from tbl_notify_recipients order by id");
+            if (StaticPool.language == "en-US")
+                foreach (DataRow row in table.Rows)
+                {
+                    string summary = Convert.ToString(row["alert_summary"]);
+                    if (summary == "Tất cả") row["alert_summary"] = Lang.T(summary);
+                    else if (summary.EndsWith(" loại", StringComparison.Ordinal))
+                        row["alert_summary"] = summary.Substring(0, summary.Length - " loại".Length) + Lang.T(" loại");
+                }
             gridRecipients.DataSource = table;
             ApplyFilter();
             if (id != null)

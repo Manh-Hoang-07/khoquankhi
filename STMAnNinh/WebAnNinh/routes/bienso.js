@@ -8,6 +8,9 @@ var express     = require("express"),
 
 var router      = express.Router();
 const middleware = require("../middleware");
+const { vmsVideoLink } = require("../utils/vms");
+const catalog = require("../db/catalog");
+const { formatGps, videoOfImage, imageLink: GetLinkAnh } = require("../utils/media");
 const { isLoggedIn, isLoggedInApi } = middleware;
 const { yeuCau, duocDung } = require("../middleware/quyen");
 
@@ -42,7 +45,7 @@ router.get("/bienso", isLoggedIn, yeuCau("bienSo"), function (req, res) {
         // console.log(req.query);
         var reqbody = {
             bienso1: "",
-            datefrom: moment().format("YYYY-MM-DD"),
+            datefrom: moment().startOf("month").format("YYYY-MM-DD"),
             dateto: moment().format("YYYY-MM-DD"),
             timefrom: "00:00:00",
             timeto: "23:59:59",
@@ -50,7 +53,7 @@ router.get("/bienso", isLoggedIn, yeuCau("bienSo"), function (req, res) {
             sldiemgiamsat: "",
             slxetinh: "0",
             slloaixe: "0",
-            slhienthi: "4",
+            slhienthi: "0",
             bienso2: "",
             loaitimkiem: 1,
             slmauxe: "0",
@@ -356,54 +359,7 @@ async function baocaobiensoTimKiem (req, res, caulenhs, reqbody, bangdbs) {
         ipBienSo: configFile.ipBienSo
         });
   }
-}
-function GetLinkAnh(path, ipMayXuLy, isIPNoiMang)
-{
-  try {
-    var path1 = path.substring(13);
-    var path2 = path.substring(15);
-    // console.log(isCharNumber(path1[0]));
-    if (isCharNumber(path1[0]))
-        path2 = path1;
-    // console.log(path2)
-// path2 =
-    // path2 = "http://" + ipMayXuLy + ":85/" + path2;
-    // if (isIPNoiMang == false) {
-    //   if (ipMayXuLy + ":85" == configFile.ipBienSo.lan) {
-    //     path2 = path2.replace(configFile.ipBienSo.lan, configFile.ipBienSo.internet);
-    //   }
-    //   else if (ipMayXuLy + ":85" == configFile.ipKhuonMat.lan) {
-    //     path2 = path2.replace(configFile.ipKhuonMat.lan, configFile.ipKhuonMat.internet);
-    //   }
-    //   else if (ipMayXuLy + ":85" == configFile.ipAnNinh.lan) {
-    //     path2 = path2.replace(configFile.ipAnNinh.lan, configFile.ipAnNinh.internet);
-    //   }
-    //   else if (ipMayXuLy + ":85" == configFile.ipDenDo.lan) {
-    //     path2 = path2.replace(configFile.ipDenDo.lan, configFile.ipDenDo.internet);
-    //   }
-    //   else if (ipMayXuLy + ":85" == configFile.ip181.lan) {
-    //     path2 = path2.replace(configFile.ip181.lan, configFile.ip181.internet);
-    //   }
-    //   else if (ipMayXuLy + ":85" == configFile.ip182.lan) {
-    //     path2 = path2.replace(configFile.ip182.lan, configFile.ip182.internet);
-    //   }
-    //   else if (ipMayXuLy + ":85" == configFile.ip183.lan) {
-    //     path2 = path2.replace(configFile.ip183.lan, configFile.ip183.internet);
-    //   }
-    //   else if (ipMayXuLy + ":85" == configFile.ip184.lan) {
-    //     path2 = path2.replace(configFile.ip184.lan, configFile.ip184.internet);
-    //   }
-    //   else if (ipMayXuLy + ":85" == configFile.ip121.lan) {
-    //     path2 = path2.replace(configFile.ip121.lan, configFile.ip121.internet);
-    //   }
-    // }
-    return path2
-  } catch (err) {
-      console.log(err);
-      return path
-  }
-}
-function isCharNumber(c) {
+}function isCharNumber(c) {
   return c >= '0' && c <= '9';
 }
 function onlyNumbers(str) {// true or false
@@ -898,6 +854,16 @@ catch (err) {
         if (!res.headersSent) res.status(500).send('error');
     }
 })
+async function toaDoDiemGS(maSoDiemGS) {
+  try {
+    var p = await catalog.pointLocation(maSoDiemGS);
+    return p ? formatGps(p.ViDo, p.KinhDo) : "";
+  } catch (e) {
+    console.log("Không đọc được tọa độ điểm giám sát: " + e.message);
+    return "";
+  }
+}
+
 async function LayThongTinTuElasticSearch (req, res, caulenh) {
   try {
     var ngaygio = req.body.ngaygio;
@@ -1017,7 +983,10 @@ async function LayThongTinTuElasticSearch (req, res, caulenh) {
            diaChiDoiTuong: biensos.diaChiDoiTuong,
            ghiChuDoiTuong: biensos.ghiChuDoiTuong,
            donVi: biensos.donVi,
-           fileRec: "",
+           // giống phần mềm khai thác: video là <ảnh toàn cảnh>.mp4; tọa độ lấy theo sự kiện, thiếu thì lấy của điểm giám sát
+           fileRec: await vmsVideoLink({ point: biensos.maSoDiemGS, name: biensos.viTri, ip: biensos.iPMay,
+                                        at: moment(biensos.eventDateTime).format("YYYY-MM-DD HH:mm:ss") }) || (biensos.pathImageToanCanh ? videoOfImage(GetLinkAnh(biensos.pathImageToanCanh, biensos.iPMay, isIPNoiMang)) : ""),
+           gps: formatGps(biensos.viDo, biensos.kinhDo) || await toaDoDiemGS(biensos.maSoDiemGS),
            deltaTime : 0
         }
 

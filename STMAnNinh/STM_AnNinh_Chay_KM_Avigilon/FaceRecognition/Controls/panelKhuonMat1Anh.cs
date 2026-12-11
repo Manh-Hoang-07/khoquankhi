@@ -28,7 +28,7 @@ namespace STM_AnNinh.Controls
                     AppState.configs.SetControlPropertyValue(labelThongTin, "Text", objectKM.TenCam + " - " + objectKM.EventDateTime.ToString("HH:mm:ss"));
                 }
 
-                if (File.Exists(objectKM.PathImageAIObj))
+                if (!string.IsNullOrEmpty(objectKM.PathImageAIObj))
                 {
                     AppState.configs.LoadAnh(objectKM.PathImageAIObj, pictureBoxFaceImage);
                 }

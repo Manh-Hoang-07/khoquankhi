@@ -156,9 +156,6 @@
   <data name="&gt;&gt;labelColumnHeader.Type" xml:space="preserve">
     <value>System.Windows.Forms.Label, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
-  <data name="pictureBox5.Location" type="System.Drawing.Point, System.Drawing">
-    <value>771, 85</value>
-  </data>
   <data name="&gt;&gt;label4.Type" xml:space="preserve">
     <value>System.Windows.Forms.Label, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
@@ -197,9 +194,6 @@
   </data>
   <data name="linkLabel1.AutoSize" type="System.Boolean, mscorlib">
     <value>True</value>
-  </data>
-  <data name="&gt;&gt;pictureBox5.Type" xml:space="preserve">
-    <value>System.Windows.Forms.PictureBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="labelImportStatus.Text" xml:space="preserve">
     <value>Import Status</value>
@@ -273,9 +267,6 @@
   <data name="btnStart.Location" type="System.Drawing.Point, System.Drawing">
     <value>566, 79</value>
   </data>
-  <data name="&gt;&gt;pictureBox5.Parent" xml:space="preserve">
-    <value>$this</value>
-  </data>
   <data name="btnStart.Enabled" type="System.Boolean, mscorlib">
     <value>False</value>
   </data>
@@ -324,9 +315,6 @@
   <data name="label1.Size" type="System.Drawing.Size, System.Drawing">
     <value>368, 16</value>
   </data>
-  <data name="&gt;&gt;label3.ZOrder" xml:space="preserve">
-    <value>0</value>
-  </data>
   <data name="&gt;&gt;label2.Name" xml:space="preserve">
     <value>label2</value>
   </data>
@@ -339,9 +327,6 @@
   <data name="btnOpenFile.Size" type="System.Drawing.Size, System.Drawing">
     <value>110, 28</value>
   </data>
-  <data name="pictureBox5.TabIndex" type="System.Int32, mscorlib">
-    <value>36</value>
-  </data>
   <data name="&gt;&gt;txtFileName.Parent" xml:space="preserve">
     <value>$this</value>
   </data>
@@ -353,12 +338,6 @@
   </data>
   <data name="&gt;&gt;labelColumnHeader.ZOrder" xml:space="preserve">
     <value>16</value>
-  </data>
-  <data name="&gt;&gt;pictureBox5.ZOrder" xml:space="preserve">
-    <value>1</value>
-  </data>
-  <data name="label3.TabIndex" type="System.Int32, mscorlib">
-    <value>37</value>
   </data>
   <data name="pictureBox2.Location" type="System.Drawing.Point, System.Drawing">
     <value>771, 59</value>
@@ -402,20 +381,11 @@
   <data name="btnOpenSheet.Size" type="System.Drawing.Size, System.Drawing">
     <value>110, 28</value>
   </data>
-  <data name="label3.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
-    <value>NoControl</value>
-  </data>
   <data name="&gt;&gt;labelCurentRow.Name" xml:space="preserve">
     <value>labelCurentRow</value>
   </data>
-  <data name="label3.AutoSize" type="System.Boolean, mscorlib">
-    <value>True</value>
-  </data>
   <data name="txtFileName.TabIndex" type="System.Int32, mscorlib">
     <value>14</value>
-  </data>
-  <data name="pictureBox5.Visible" type="System.Boolean, mscorlib">
-    <value>False</value>
   </data>
   <data name="labelCurentRow.TabIndex" type="System.Int32, mscorlib">
     <value>24</value>
@@ -434,9 +404,6 @@
   </data>
   <data name="txtFileName.Size" type="System.Drawing.Size, System.Drawing">
     <value>427, 22</value>
-  </data>
-  <data name="pictureBox5.Size" type="System.Drawing.Size, System.Drawing">
-    <value>20, 20</value>
   </data>
   <data name="&gt;&gt;pictureBox4.Parent" xml:space="preserve">
     <value>$this</value>
@@ -3376,9 +3343,6 @@
   <data name="label5.Location" type="System.Drawing.Point, System.Drawing">
     <value>797, 61</value>
   </data>
-  <data name="&gt;&gt;label3.Type" xml:space="preserve">
-    <value>System.Windows.Forms.Label, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </data>
   <data name="btnStart.Size" type="System.Drawing.Size, System.Drawing">
     <value>110, 28</value>
   </data>
@@ -3388,17 +3352,11 @@
   <data name="&gt;&gt;btnStart.Type" xml:space="preserve">
     <value>System.Windows.Forms.Button, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
-  <data name="&gt;&gt;pictureBox5.Name" xml:space="preserve">
-    <value>pictureBox5</value>
-  </data>
   <data name="&gt;&gt;labelImportStatus.Type" xml:space="preserve">
     <value>System.Windows.Forms.Label, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="progressBar1.Location" type="System.Drawing.Point, System.Drawing">
     <value>131, 79</value>
-  </data>
-  <data name="label3.Location" type="System.Drawing.Point, System.Drawing">
-    <value>797, 87</value>
   </data>
   <data name="&gt;&gt;btnOpenFile.Type" xml:space="preserve">
     <value>System.Windows.Forms.Button, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
@@ -3407,9 +3365,6 @@
     <value>Dòng 0/0</value>
   </data>
   <data name="&gt;&gt;label4.Parent" xml:space="preserve">
-    <value>$this</value>
-  </data>
-  <data name="&gt;&gt;label3.Parent" xml:space="preserve">
     <value>$this</value>
   </data>
   <data name="label2.Text" xml:space="preserve">
@@ -3451,17 +3406,11 @@
   <data name="labelImportStatus.Location" type="System.Drawing.Point, System.Drawing">
     <value>13, 110</value>
   </data>
-  <data name="label3.Size" type="System.Drawing.Size, System.Drawing">
-    <value>312, 16</value>
-  </data>
   <data name="&gt;&gt;backgroundWorker1.Name" xml:space="preserve">
     <value>backgroundWorker1</value>
   </data>
   <data name="label5.Size" type="System.Drawing.Size, System.Drawing">
     <value>230, 16</value>
-  </data>
-  <data name="pictureBox5.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
-    <value>NoControl</value>
   </data>
   <data name="&gt;&gt;btnOpenFile.ZOrder" xml:space="preserve">
     <value>12</value>
@@ -3484,9 +3433,6 @@
   <data name="&gt;&gt;pictureBox1.ZOrder" xml:space="preserve">
     <value>7</value>
   </data>
-  <data name="label3.Text" xml:space="preserve">
-    <value>Dữ liệu biển số đã có =&gt; cập nhật các thông tin khác</value>
-  </data>
   <data name="&gt;&gt;pictureBox4.Name" xml:space="preserve">
     <value>pictureBox4</value>
   </data>
@@ -3504,9 +3450,6 @@
   </data>
   <data name="label1.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
     <value>NoControl</value>
-  </data>
-  <data name="&gt;&gt;label3.Name" xml:space="preserve">
-    <value>label3</value>
   </data>
   <data name="&gt;&gt;btnOpenSheet.Name" xml:space="preserve">
     <value>btnOpenSheet</value>
@@ -3528,9 +3471,6 @@
   </data>
   <data name="&gt;&gt;label1.Name" xml:space="preserve">
     <value>label1</value>
-  </data>
-  <data name="label3.Visible" type="System.Boolean, mscorlib">
-    <value>False</value>
   </data>
   <data name="btnOpenSheet.TabIndex" type="System.Int32, mscorlib">
     <value>19</value>

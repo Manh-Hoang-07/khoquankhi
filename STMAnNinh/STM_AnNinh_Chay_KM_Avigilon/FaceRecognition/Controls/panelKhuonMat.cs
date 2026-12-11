@@ -14,17 +14,7 @@ namespace STM_AnNinh.Controls
 
         public string FileAnhKM
         {
-            set
-            {
-                if (AppState.configs.ipMayTinh != "127.0.0.1" && Configuration.IPMayChu != "127.0.0.1" && AppState.configs.ipMayTinh != Configuration.IPMayChu)
-                {
-                    AppState.configs.LoadAnh(value, pictureBoxFaceImage, Configuration.IPMayChu);
-                }
-                else
-                {
-                    AppState.configs.LoadAnh(value, pictureBoxFaceImage);
-                }
-            }
+            set { AppState.configs.LoadAnh(value, pictureBoxFaceImage); }
         }
     }
 }

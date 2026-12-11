@@ -65,7 +65,6 @@
             this.label19 = new System.Windows.Forms.Label();
             this.txtThuMucDuLieuAnh = new System.Windows.Forms.TextBox();
             this.btnChonThuMucDuLieuAnh = new System.Windows.Forms.Button();
-            this.lblTieuDe = new System.Windows.Forms.Label();
             this.openFileDialog = new System.Windows.Forms.OpenFileDialog();
             this.folderBrowserDialog = new System.Windows.Forms.FolderBrowserDialog();
             this.panelFooter = new System.Windows.Forms.Panel();
@@ -514,16 +513,6 @@
             this.btnChonThuMucDuLieuAnh.Click += new System.EventHandler(this.btnChonThuMucDuLieuAnh_Click);
             this.btnChonThuMucDuLieuAnh.Name = "btnChonThuMucDuLieuAnh";
             // 
-            // lblTieuDe
-            // 
-            this.lblTieuDe.AutoSize = true;
-            this.lblTieuDe.ForeColor = System.Drawing.Color.FromArgb(33, 43, 60);
-            this.lblTieuDe.Location = new System.Drawing.Point(0, 0);
-            this.lblTieuDe.Name = "lblTieuDe";
-            this.lblTieuDe.Size = new System.Drawing.Size(0, 15);
-            this.lblTieuDe.Text = "CHI TIẾT ĐIỂM GIÁM SÁT";
-            this.lblTieuDe.Visible = false;
-            // 
             // openFileDialog
             // 
             this.openFileDialog.Filter = "Ảnh (*.jpg;*.png;*.bmp;*.gif)|*.jpg;*.jpeg;*.png;*.bmp;*.gif|Tất cả|*.*";
@@ -634,7 +623,6 @@
             this.panelBody.Controls.Add(this.label19);
             this.panelBody.Controls.Add(this.txtThuMucDuLieuAnh);
             this.panelBody.Controls.Add(this.btnChonThuMucDuLieuAnh);
-            this.panelBody.Controls.Add(this.lblTieuDe);
             this.panelBody.Controls.Add(this.label2Star);
             this.panelBody.Dock = System.Windows.Forms.DockStyle.Fill;
             this.panelBody.Location = new System.Drawing.Point(0, 0);
@@ -721,7 +709,6 @@
         private System.Windows.Forms.Label label19;
         private System.Windows.Forms.TextBox txtThuMucDuLieuAnh;
         private System.Windows.Forms.Button btnChonThuMucDuLieuAnh;
-        private System.Windows.Forms.Label lblTieuDe;
         private System.Windows.Forms.OpenFileDialog openFileDialog;
         private System.Windows.Forms.FolderBrowserDialog folderBrowserDialog;
         private System.Windows.Forms.Panel panelFooter;

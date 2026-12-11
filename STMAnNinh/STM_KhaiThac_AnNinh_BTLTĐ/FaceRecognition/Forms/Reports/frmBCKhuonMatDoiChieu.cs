@@ -32,6 +32,8 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports
 {
     public partial class frmBCKhuonMatDoiChieu : Form
     {
+        // khoảng thời gian đang tìm kiếm
+        DateTime rangeFrom = DateTime.Now, rangeTo = DateTime.Now;
         // camera khai báo trong tbl_cameras, nạp khi mở form
         private List<CameraItem> cameraItems = new List<CameraItem>();
         private CameraItem TimCamera(int no)
@@ -93,8 +95,6 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports
 
             cameraItems = AppState.configs.LoadCameraItems();
             foreach (CameraItem cam in cameraItems)
-                cbxCamera.Items.Add(cam);
-            cbxCamera.SelectedIndex = 0;
 
             trackBarScoreDoiChieu_MouseUp(null, null);
         }
@@ -143,10 +143,8 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports
                     MessageBox.Show(ReportText.T("Thời gian bắt đầu phải trước thời gian kết thúc.", "Start time must be before end time."), StaticPool.Information, MessageBoxButtons.OK, MessageBoxIcon.Warning);
                     return;
                 }
-                dtpDateFrom.Value = time.From.Date;
-                dtpTimeFrom.Value = time.From;
-                dtpDateTo.Value = time.To.Date;
-                dtpTimeTo.Value = time.To;
+                rangeFrom = time.From;
+                rangeTo = time.To;
 
                 picLoading.Visible = true;
                 progressBar.Visible = true;
@@ -186,8 +184,8 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports
                     commandStringDK = "";
                     picLoading2.Visible = true;
 
-                    dateFrom = Convert.ToDateTime(dtpDateFrom.Value.ToString("yyyy/MM/dd") + " " + dtpTimeFrom.Value.ToString("HH:mm:ss"));
-                    dateTo = Convert.ToDateTime(dtpDateTo.Value.ToString("yyyy/MM/dd") + " " + dtpTimeTo.Value.ToString("HH:mm:ss"));
+                    dateFrom = rangeFrom;
+                    dateTo = rangeTo;
 
                     if ((dateTo - dateFrom).TotalDays > 30 * AppState.configs.soThangLuuDuLieuFaceSearch)
                     {
@@ -198,8 +196,6 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports
                     else
                     {
                         loaiBaoCao = 0;
-                        if (cbxCamera.SelectedIndex > 0)//không phải tất cả
-                            commandStringDK += " and indexCamera = " + ((CameraItem)cbxCamera.SelectedItem).No;
 
                         if (!doiChieuWorker.IsBusy)
                             doiChieuWorker.RunWorkerAsync();
@@ -769,40 +765,6 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports
         #endregion
 
         #region Chọn từ DSKM đã có để đối chiếu
-        private void btnDSNhanVien_Click(object sender, EventArgs e)
-        {
-            frmDanhSachNguoiCB frm = new frmDanhSachNguoiCB();
-            frm.isChonNhanVien = true;
-            if (frm.ShowDialog() == DialogResult.OK)
-            {
-                if (frm.nhanVien != null && frm.nhanVien.FileAnhKhuonMatChinh != "")
-                {
-                    try
-                    {
-                        string path = "";
-                        if (AppState.configs.localReport)
-                        {
-                            path = frm.nhanVien.FileAnhKhuonMatChinh;
-                        }
-                        else
-                        {
-                            path = AppState.configs.ConvertPathImageToNetworkLink(frm.nhanVien.FileAnhKhuonMatChinh, AppState.configs.ipMayChuLuuAnh);
-                        }
-
-                        nhanDangKhuonMatTuAnhDoiTuong(path);
-
-                    }
-                    catch (Exception ex)
-                    {
-                        Configuration.logger.Error(ex.ToString());
-                    }
-                }
-            }
-
-
-
-        }
-
         private void nhanDangKhuonMatTuAnhDoiTuong(string currentFilePath)
         {
             isHienMoi = true;

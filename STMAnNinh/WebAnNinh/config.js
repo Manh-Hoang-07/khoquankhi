@@ -13,7 +13,10 @@
 //   PAGE_SIZE (36)                                    số kết quả mỗi trang
 //   NAP_LAI_QUYEN_GIAY (60)                           chu kỳ nạp lại tài khoản và quyền
 //   TEN_DON_VI (Xưởng SCTH)                           tên đơn vị hiện trên các trang; để rỗng thì không hiện
+//   FEATURES_FILE (configFile\features.json)          bật/tắt chức năng AI, cùng file với phần mềm (xem features.js)
 //   ES_URL (http://127.0.0.1:9200), FACE_API_URL (http://10.82.160.131:8080)
+//   IMAGE_PORT (85)                                  cổng ảnh/video của máy xử lý khác (routes/media.js)
+//   IMAGE_URL                                     máy ảnh riêng, http://ip:port; có thì mọi ảnh/video lấy từ đó
 //   IP_KHUONMAT_LAN/_INTERNET, IP_ANNINH_..., IP_DENDO_..., IP_BIENSO_...   địa chỉ máy ảnh khi truy cập từ ngoài mạng nội bộ
 //   IP_VMS1_LAN/_INTERNET ... IP_VMS7_...                                   tương tự, cho link xem lại video
 const fs = require('fs');

@@ -111,12 +111,12 @@
             // 
             this.label8.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
             | System.Windows.Forms.AnchorStyles.Right)));
-            this.label8.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(128)))), ((int)(((byte)(0)))));
-            this.label8.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Bold);
+            this.label8.BackColor = System.Drawing.Color.FromArgb(0, 79, 159);
             this.label8.ForeColor = System.Drawing.Color.White;
             this.label8.Location = new System.Drawing.Point(639, 7);
             this.label8.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.label8.Name = "label8";
+            this.label8.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Bold);
             this.label8.Size = new System.Drawing.Size(418, 31);
             this.label8.TabIndex = 7;
             this.label8.Text = "KHUÔN MẶT TRÙNG KHỚP TÌM KIẾM";
@@ -150,11 +150,11 @@
             // dtpDateTo
             // 
             this.dtpDateTo.CustomFormat = "dd/MM/yyyy";
-            this.dtpDateTo.Font = new System.Drawing.Font("Arial", 10F);
             this.dtpDateTo.Format = System.Windows.Forms.DateTimePickerFormat.Custom;
             this.dtpDateTo.Location = new System.Drawing.Point(456, 91);
             this.dtpDateTo.Margin = new System.Windows.Forms.Padding(4);
             this.dtpDateTo.Name = "dtpDateTo";
+            this.dtpDateTo.Font = new System.Drawing.Font("Segoe UI", 9F);
             this.dtpDateTo.Size = new System.Drawing.Size(89, 23);
             this.dtpDateTo.TabIndex = 25;
             // 
@@ -173,21 +173,21 @@
             // 
             this.dtpDateFrom.CalendarFont = new System.Drawing.Font("Arial", 10F);
             this.dtpDateFrom.CustomFormat = "dd/MM/yyyy";
-            this.dtpDateFrom.Font = new System.Drawing.Font("Arial", 10F);
             this.dtpDateFrom.Format = System.Windows.Forms.DateTimePickerFormat.Custom;
             this.dtpDateFrom.Location = new System.Drawing.Point(456, 65);
             this.dtpDateFrom.Margin = new System.Windows.Forms.Padding(4);
             this.dtpDateFrom.Name = "dtpDateFrom";
+            this.dtpDateFrom.Font = new System.Drawing.Font("Segoe UI", 9F);
             this.dtpDateFrom.Size = new System.Drawing.Size(89, 23);
             this.dtpDateFrom.TabIndex = 23;
             // 
             // label7
             // 
             this.label7.AutoSize = true;
-            this.label7.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.label7.Location = new System.Drawing.Point(417, 122);
             this.label7.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.label7.Name = "label7";
+            this.label7.Font = new System.Drawing.Font("Segoe UI", 11F);
             this.label7.Size = new System.Drawing.Size(65, 20);
             this.label7.TabIndex = 111;
             this.label7.Text = "Camera";
@@ -196,23 +196,23 @@
             // cbxCamera
             // 
             this.cbxCamera.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
-            this.cbxCamera.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.cbxCamera.FormattingEnabled = true;
             this.cbxCamera.Items.AddRange(new object[] {
             "Tất cả"});
             this.cbxCamera.Location = new System.Drawing.Point(483, 121);
             this.cbxCamera.Margin = new System.Windows.Forms.Padding(4, 3, 4, 3);
             this.cbxCamera.Name = "cbxCamera";
+            this.cbxCamera.Font = new System.Drawing.Font("Segoe UI", 9F);
             this.cbxCamera.Size = new System.Drawing.Size(138, 24);
             this.cbxCamera.TabIndex = 112;
             // 
             // lblKhuonMatDaDoiChieu
             // 
             this.lblKhuonMatDaDoiChieu.AutoSize = true;
-            this.lblKhuonMatDaDoiChieu.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblKhuonMatDaDoiChieu.Location = new System.Drawing.Point(124, 237);
             this.lblKhuonMatDaDoiChieu.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.lblKhuonMatDaDoiChieu.Name = "lblKhuonMatDaDoiChieu";
+            this.lblKhuonMatDaDoiChieu.Font = new System.Drawing.Font("Segoe UI", 11F);
             this.lblKhuonMatDaDoiChieu.Size = new System.Drawing.Size(18, 20);
             this.lblKhuonMatDaDoiChieu.TabIndex = 4;
             this.lblKhuonMatDaDoiChieu.Text = "0";
@@ -220,24 +220,25 @@
             // label3
             // 
             this.label3.AutoSize = true;
-            this.label3.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.label3.Location = new System.Drawing.Point(-1, 237);
             this.label3.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.label3.Name = "label3";
+            this.label3.Font = new System.Drawing.Font("Segoe UI", 11F);
             this.label3.Size = new System.Drawing.Size(127, 20);
             this.label3.TabIndex = 3;
             this.label3.Text = "Số KM đối chiếu:";
             // 
             // btnTimKiem
             // 
-            this.btnTimKiem.Font = new System.Drawing.Font("Arial", 14.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnTimKiem.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
             this.btnTimKiem.Location = new System.Drawing.Point(421, 147);
             this.btnTimKiem.Name = "btnTimKiem";
+            this.btnTimKiem.Font = new System.Drawing.Font("Segoe UI", 11F, System.Drawing.FontStyle.Bold);
+            this.btnTimKiem.FlatStyle = System.Windows.Forms.FlatStyle.Standard;
+            this.btnTimKiem.UseVisualStyleBackColor = true;
             this.btnTimKiem.Size = new System.Drawing.Size(200, 47);
             this.btnTimKiem.TabIndex = 135;
             this.btnTimKiem.Text = "Tìm kiếm";
-            this.btnTimKiem.UseVisualStyleBackColor = true;
             this.btnTimKiem.Click += new System.EventHandler(this.btnTimKiem_Click);
             // 
             // panelGioiHan
@@ -247,22 +248,23 @@
             this.panelGioiHan.Controls.Add(this.lblNguongChinhXac);
             this.panelGioiHan.Controls.Add(this.trackBar1);
             this.panelGioiHan.Controls.Add(this.label6);
-            this.panelGioiHan.Font = new System.Drawing.Font("Arial", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.panelGioiHan.Location = new System.Drawing.Point(283, 200);
             this.panelGioiHan.Name = "panelGioiHan";
+            this.panelGioiHan.Font = new System.Drawing.Font("Segoe UI", 11F);
             this.panelGioiHan.Size = new System.Drawing.Size(337, 58);
             this.panelGioiHan.TabIndex = 133;
             // 
             // btnDiemMacDinh
             // 
-            this.btnDiemMacDinh.Font = new System.Drawing.Font("Microsoft Sans Serif", 8F);
             this.btnDiemMacDinh.ImeMode = System.Windows.Forms.ImeMode.NoControl;
             this.btnDiemMacDinh.Location = new System.Drawing.Point(241, 2);
             this.btnDiemMacDinh.Name = "btnDiemMacDinh";
+            this.btnDiemMacDinh.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.btnDiemMacDinh.FlatStyle = System.Windows.Forms.FlatStyle.Standard;
+            this.btnDiemMacDinh.UseVisualStyleBackColor = true;
             this.btnDiemMacDinh.Size = new System.Drawing.Size(92, 23);
             this.btnDiemMacDinh.TabIndex = 307;
             this.btnDiemMacDinh.Text = "Điểm mặc định";
-            this.btnDiemMacDinh.UseVisualStyleBackColor = true;
             this.btnDiemMacDinh.Click += new System.EventHandler(this.btnDiemMacDinh_Click);
             // 
             // lblNguongChinhXac
@@ -314,7 +316,6 @@
             this.dataGridView1.AllowUserToResizeRows = false;
             this.dataGridView1.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
             | System.Windows.Forms.AnchorStyles.Left)));
-            this.dataGridView1.BackgroundColor = System.Drawing.Color.White;
             this.dataGridView1.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             this.dataGridView1.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] {
             this.IDColumn,
@@ -329,6 +330,14 @@
             this.dataGridView1.Margin = new System.Windows.Forms.Padding(4, 3, 4, 3);
             this.dataGridView1.MultiSelect = false;
             this.dataGridView1.Name = "dataGridView1";
+            this.dataGridView1.BackgroundColor = System.Drawing.Color.White;
+            this.dataGridView1.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.dataGridView1.EnableHeadersVisualStyles = false;
+            this.dataGridView1.GridColor = System.Drawing.Color.FromArgb(232, 236, 242);
+            this.dataGridView1.ColumnHeadersDefaultCellStyle.BackColor = System.Drawing.Color.FromArgb(0, 79, 159);
+            this.dataGridView1.ColumnHeadersDefaultCellStyle.ForeColor = System.Drawing.Color.White;
+            this.dataGridView1.ColumnHeadersDefaultCellStyle.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Bold);
+            this.dataGridView1.ColumnHeadersHeight = 32;
             this.dataGridView1.RowHeadersVisible = false;
             this.dataGridView1.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
             this.dataGridView1.Size = new System.Drawing.Size(622, 594);
@@ -392,12 +401,12 @@
             // 
             // label2
             // 
-            this.label2.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(128)))), ((int)(((byte)(0)))));
-            this.label2.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Bold);
+            this.label2.BackColor = System.Drawing.Color.FromArgb(0, 79, 159);
             this.label2.ForeColor = System.Drawing.Color.White;
             this.label2.Location = new System.Drawing.Point(13, 271);
             this.label2.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.label2.Name = "label2";
+            this.label2.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Bold);
             this.label2.Size = new System.Drawing.Size(627, 40);
             this.label2.TabIndex = 139;
             this.label2.Text = "DANH SÁCH SO SÁNH";
@@ -405,12 +414,12 @@
             // 
             // label4
             // 
-            this.label4.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(79)))), ((int)(((byte)(159)))));
-            this.label4.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Bold);
+            this.label4.BackColor = System.Drawing.Color.FromArgb(0, 79, 159);
             this.label4.ForeColor = System.Drawing.Color.White;
             this.label4.Location = new System.Drawing.Point(-2, 0);
             this.label4.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.label4.Name = "label4";
+            this.label4.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Bold);
             this.label4.Size = new System.Drawing.Size(628, 31);
             this.label4.TabIndex = 0;
             this.label4.Text = "LỰA CHỌN";
@@ -444,11 +453,11 @@
             // dtpTimeFrom
             // 
             this.dtpTimeFrom.CustomFormat = "HH:mm:ss";
-            this.dtpTimeFrom.Font = new System.Drawing.Font("Arial", 10F);
             this.dtpTimeFrom.Format = System.Windows.Forms.DateTimePickerFormat.Custom;
             this.dtpTimeFrom.Location = new System.Drawing.Point(547, 65);
             this.dtpTimeFrom.Margin = new System.Windows.Forms.Padding(2, 4, 2, 4);
             this.dtpTimeFrom.Name = "dtpTimeFrom";
+            this.dtpTimeFrom.Font = new System.Drawing.Font("Segoe UI", 9F);
             this.dtpTimeFrom.ShowUpDown = true;
             this.dtpTimeFrom.Size = new System.Drawing.Size(75, 23);
             this.dtpTimeFrom.TabIndex = 255;
@@ -457,11 +466,11 @@
             // dtpTimeTo
             // 
             this.dtpTimeTo.CustomFormat = "HH:mm:ss";
-            this.dtpTimeTo.Font = new System.Drawing.Font("Arial", 10F);
             this.dtpTimeTo.Format = System.Windows.Forms.DateTimePickerFormat.Custom;
             this.dtpTimeTo.Location = new System.Drawing.Point(547, 91);
             this.dtpTimeTo.Margin = new System.Windows.Forms.Padding(2, 4, 2, 4);
             this.dtpTimeTo.Name = "dtpTimeTo";
+            this.dtpTimeTo.Font = new System.Drawing.Font("Segoe UI", 9F);
             this.dtpTimeTo.ShowUpDown = true;
             this.dtpTimeTo.Size = new System.Drawing.Size(75, 23);
             this.dtpTimeTo.TabIndex = 256;
@@ -469,13 +478,14 @@
             // 
             // btnDSNhanVien
             // 
-            this.btnDSNhanVien.Font = new System.Drawing.Font("Arial", 10F);
             this.btnDSNhanVien.Location = new System.Drawing.Point(483, 4);
             this.btnDSNhanVien.Name = "btnDSNhanVien";
+            this.btnDSNhanVien.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.btnDSNhanVien.FlatStyle = System.Windows.Forms.FlatStyle.Standard;
+            this.btnDSNhanVien.UseVisualStyleBackColor = true;
             this.btnDSNhanVien.Size = new System.Drawing.Size(139, 23);
             this.btnDSNhanVien.TabIndex = 254;
             this.btnDSNhanVien.Text = "Danh sách đối tượng";
-            this.btnDSNhanVien.UseVisualStyleBackColor = true;
             this.btnDSNhanVien.Click += new System.EventHandler(this.btnDSNhanVien_Click);
             // 
             // picKM
@@ -490,13 +500,14 @@
             // 
             // btnMoFile
             // 
-            this.btnMoFile.Font = new System.Drawing.Font("Arial", 10F);
             this.btnMoFile.Location = new System.Drawing.Point(2, 4);
             this.btnMoFile.Name = "btnMoFile";
+            this.btnMoFile.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.btnMoFile.FlatStyle = System.Windows.Forms.FlatStyle.Standard;
+            this.btnMoFile.UseVisualStyleBackColor = true;
             this.btnMoFile.Size = new System.Drawing.Size(86, 23);
             this.btnMoFile.TabIndex = 1;
             this.btnMoFile.Text = "Chọn file";
-            this.btnMoFile.UseVisualStyleBackColor = true;
             this.btnMoFile.Click += new System.EventHandler(this.btnMoFile_Click);
             // 
             // picFileAnh
@@ -529,34 +540,36 @@
             // 
             // btnSapXepTheoDiemSo
             // 
-            this.btnSapXepTheoDiemSo.Font = new System.Drawing.Font("Arial", 8F);
             this.btnSapXepTheoDiemSo.Location = new System.Drawing.Point(502, 271);
             this.btnSapXepTheoDiemSo.Name = "btnSapXepTheoDiemSo";
+            this.btnSapXepTheoDiemSo.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.btnSapXepTheoDiemSo.FlatStyle = System.Windows.Forms.FlatStyle.Standard;
+            this.btnSapXepTheoDiemSo.UseVisualStyleBackColor = true;
             this.btnSapXepTheoDiemSo.Size = new System.Drawing.Size(138, 21);
             this.btnSapXepTheoDiemSo.TabIndex = 4;
             this.btnSapXepTheoDiemSo.Text = "Sắp xếp theo Điểm số";
-            this.btnSapXepTheoDiemSo.UseVisualStyleBackColor = true;
             this.btnSapXepTheoDiemSo.Click += new System.EventHandler(this.btnSapXepTheoDiemSo_Click);
             // 
             // btnSapXepTheoThoiGian
             // 
-            this.btnSapXepTheoThoiGian.Font = new System.Drawing.Font("Arial", 8F);
             this.btnSapXepTheoThoiGian.Location = new System.Drawing.Point(502, 291);
             this.btnSapXepTheoThoiGian.Name = "btnSapXepTheoThoiGian";
+            this.btnSapXepTheoThoiGian.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.btnSapXepTheoThoiGian.FlatStyle = System.Windows.Forms.FlatStyle.Standard;
+            this.btnSapXepTheoThoiGian.UseVisualStyleBackColor = true;
             this.btnSapXepTheoThoiGian.Size = new System.Drawing.Size(138, 21);
             this.btnSapXepTheoThoiGian.TabIndex = 5;
             this.btnSapXepTheoThoiGian.Text = "Sắp xếp theo Thời gian";
-            this.btnSapXepTheoThoiGian.UseVisualStyleBackColor = true;
             this.btnSapXepTheoThoiGian.Click += new System.EventHandler(this.btnSapXepTheoThoiGian_Click);
             // 
             // PagingPanel
             // 
             this.PagingPanel.BackColor = System.Drawing.Color.White;
             this.PagingPanel.Controls.Add(this.toolStripPaging);
-            this.PagingPanel.Font = new System.Drawing.Font("Arial", 14.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.PagingPanel.Location = new System.Drawing.Point(12, 912);
             this.PagingPanel.Margin = new System.Windows.Forms.Padding(2, 3, 2, 3);
             this.PagingPanel.Name = "PagingPanel";
+            this.PagingPanel.Font = new System.Drawing.Font("Segoe UI", 11F, System.Drawing.FontStyle.Bold);
             this.PagingPanel.Size = new System.Drawing.Size(623, 29);
             this.PagingPanel.TabIndex = 261;
             // 
@@ -567,7 +580,6 @@
             this.toolStripPaging.BackgroundImageLayout = System.Windows.Forms.ImageLayout.None;
             this.toolStripPaging.CanOverflow = false;
             this.toolStripPaging.Dock = System.Windows.Forms.DockStyle.None;
-            this.toolStripPaging.Font = new System.Drawing.Font("Segoe UI", 14.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.toolStripPaging.GripStyle = System.Windows.Forms.ToolStripGripStyle.Hidden;
             this.toolStripPaging.Items.AddRange(new System.Windows.Forms.ToolStripItem[] {
             this.btnFirst,
@@ -582,6 +594,7 @@
             this.toolStripPaging.LayoutStyle = System.Windows.Forms.ToolStripLayoutStyle.HorizontalStackWithOverflow;
             this.toolStripPaging.Location = new System.Drawing.Point(1, -1);
             this.toolStripPaging.Name = "toolStripPaging";
+            this.toolStripPaging.Font = new System.Drawing.Font("Segoe UI", 11F);
             this.toolStripPaging.ShowItemToolTips = false;
             this.toolStripPaging.Size = new System.Drawing.Size(455, 32);
             this.toolStripPaging.TabIndex = 1;
@@ -709,12 +722,12 @@
             // 
             this.label1.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
             | System.Windows.Forms.AnchorStyles.Right)));
-            this.label1.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(128)))), ((int)(((byte)(0)))));
-            this.label1.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Bold);
+            this.label1.BackColor = System.Drawing.Color.FromArgb(0, 79, 159);
             this.label1.ForeColor = System.Drawing.Color.White;
             this.label1.Location = new System.Drawing.Point(1062, 7);
             this.label1.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.label1.Name = "label1";
+            this.label1.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Bold);
             this.label1.Size = new System.Drawing.Size(845, 31);
             this.label1.TabIndex = 265;
             this.label1.Text = "KHUÔN MẶT TIẾP XÚC GẦN";
@@ -722,13 +735,14 @@
             // 
             // btnHienTatCa
             // 
-            this.btnHienTatCa.Font = new System.Drawing.Font("Arial", 12F);
             this.btnHienTatCa.Location = new System.Drawing.Point(1790, 13);
             this.btnHienTatCa.Name = "btnHienTatCa";
+            this.btnHienTatCa.Font = new System.Drawing.Font("Segoe UI", 11F);
+            this.btnHienTatCa.FlatStyle = System.Windows.Forms.FlatStyle.Standard;
+            this.btnHienTatCa.UseVisualStyleBackColor = true;
             this.btnHienTatCa.Size = new System.Drawing.Size(120, 28);
             this.btnHienTatCa.TabIndex = 266;
             this.btnHienTatCa.Text = "Hiện tất cả ảnh";
-            this.btnHienTatCa.UseVisualStyleBackColor = true;
             this.btnHienTatCa.Click += new System.EventHandler(this.btnHienTatCa_Click);
             // 
             // picAnhDoiTuong
@@ -746,9 +760,10 @@
             this.chkGomNhom.AutoSize = true;
             this.chkGomNhom.Checked = true;
             this.chkGomNhom.CheckState = System.Windows.Forms.CheckState.Checked;
-            this.chkGomNhom.Font = new System.Drawing.Font("Arial", 9F);
             this.chkGomNhom.Location = new System.Drawing.Point(1790, -2);
             this.chkGomNhom.Name = "chkGomNhom";
+            this.chkGomNhom.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.chkGomNhom.FlatStyle = System.Windows.Forms.FlatStyle.Standard;
             this.chkGomNhom.Size = new System.Drawing.Size(118, 19);
             this.chkGomNhom.TabIndex = 268;
             this.chkGomNhom.Text = "Gom nhóm          ";
@@ -757,7 +772,7 @@
             // frmTimNguoiTiepXuc
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(9F, 18F);
-            this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
+            this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.None;
             this.ClientSize = new System.Drawing.Size(1918, 946);
             this.Controls.Add(this.btnHienTatCa);
             this.Controls.Add(this.chkGomNhom);
@@ -775,12 +790,13 @@
             this.Controls.Add(this.label2);
             this.Controls.Add(this.dataGridView1);
             this.Controls.Add(this.label8);
-            this.Font = new System.Drawing.Font("Arial", 12F);
             this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedDialog;
             this.Margin = new System.Windows.Forms.Padding(4);
             this.MaximizeBox = false;
             this.MinimizeBox = false;
             this.Name = "frmTimNguoiTiepXuc";
+            this.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.BackColor = System.Drawing.Color.White;
             this.ShowIcon = false;
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Text = "zzzzzzzzzzzzzz";

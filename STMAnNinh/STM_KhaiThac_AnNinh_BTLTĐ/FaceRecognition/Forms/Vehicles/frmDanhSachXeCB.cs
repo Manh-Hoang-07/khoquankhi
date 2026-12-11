@@ -74,7 +74,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Vehicles
                 VehicleDetailInfo.HeaderText = "Note";
                 OwnerName.HeaderText = "Owner name";
             }
-            btnAdd.Enabled = btnEdit.Enabled = btnDelete.Enabled = true;
+            btnAdd.Enabled = canEdit = canDelete = true;
             AppTheme.StylePaging(toolStripPaging);
             panelFooter.Resize += (s, e) => CenterPaging();
         }
@@ -169,6 +169,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Vehicles
         private int currentPage = 1;
         int pagesCount = 1;
         int pageRows = 10;
+        bool canEdit, canDelete;
         bool isHienBaoCaoKhiMoLen = false;
         public Vehicle xeCanhBao = new Vehicle();
         public bool isChonXe = false;
@@ -176,8 +177,8 @@ namespace STM_KhaiThac_AnNinh.Forms.Vehicles
         {
 
             btnAdd.Enabled = btnImportFromExcels.Enabled = AppState.configs.currentUser.Has("employee.create");
-            btnEdit.Enabled = btnDoiTenNhom.Enabled = AppState.configs.currentUser.Has("employee.update");
-            btnDelete.Enabled = AppState.configs.currentUser.Has("employee.delete");
+            canEdit = AppState.configs.currentUser.Has("employee.update");
+            canDelete = AppState.configs.currentUser.Has("employee.delete");
 
             panelTacVu.Enabled = true;
 
@@ -202,7 +203,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Vehicles
         #endregion
         
 
-        private void btnEdit_Click(object sender, EventArgs e)
+        private void EditSelected()
         {
             if (dataGridView1.RowCount > 0)
             {
@@ -341,7 +342,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Vehicles
 
 
         }
-        private void btnDelete_Click(object sender, EventArgs e)
+        private void DeleteSelected()
         {
             if (SilverSeaMessageBox.Show(Lang.T("Bạn có thực sự muốn xóa không?"), Lang.T("Thông báo"), MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.Yes)
             {
@@ -377,15 +378,15 @@ namespace STM_KhaiThac_AnNinh.Forms.Vehicles
 
             dataGridView1.ClearSelection();
             dataGridView1.Rows[e.RowIndex].Selected = true;
-            if (col == "colEdit" && btnEdit.Enabled) btnEdit_Click(null, null);
-            else if (col == "colDelete" && btnDelete.Enabled) btnDelete_Click(null, null);
+            if (col == "colEdit" && canEdit) EditSelected();
+            else if (col == "colDelete" && canDelete) DeleteSelected();
         }
 
         private void dataGridView1_CellDoubleClick(object sender, DataGridViewCellEventArgs e)
         {
             if (e.RowIndex >= 0 && e.ColumnIndex >= 0 && !(dataGridView1.Columns[e.ColumnIndex] is DataGridViewImageColumn))
             {
-                btnEdit_Click(null, null);
+                EditSelected();
             }
         }
 
@@ -649,15 +650,15 @@ namespace STM_KhaiThac_AnNinh.Forms.Vehicles
 
             if (dataGridView1.RowCount > 0)
             {
-                btnEdit.Enabled = btnDoiTenNhom.Enabled = AppState.configs.currentUser.Has("employee.update");
-                btnDelete.Enabled = AppState.configs.currentUser.Has("employee.delete");
+                canEdit = AppState.configs.currentUser.Has("employee.update");
+                canDelete = AppState.configs.currentUser.Has("employee.delete");
                 btnExcel.Enabled = true;
 
             }
             else
             {
-                btnEdit.Enabled = btnDoiTenNhom.Enabled = false;
-                btnDelete.Enabled = false;
+                canEdit = false;
+                canDelete = false;
                 btnExcel.Enabled = false;
             }
         }

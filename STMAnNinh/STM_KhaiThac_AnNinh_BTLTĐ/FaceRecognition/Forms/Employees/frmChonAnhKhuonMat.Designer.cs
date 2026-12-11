@@ -59,6 +59,7 @@
             resources.ApplyResources(this.label1, "label1");
             this.label1.ForeColor = System.Drawing.Color.Purple;
             this.label1.Name = "label1";
+            this.label1.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
             // 
             // picAnhKM2
             // 
@@ -120,13 +121,14 @@
             // 
             resources.ApplyResources(this, "$this");
             this.ClientSize = new System.Drawing.Size(432, 337);
-            this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.BackColor = System.Drawing.SystemColors.Control;
+            this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.None;
             this.Controls.Add(this.panel1);
             this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedDialog;
             this.MaximizeBox = false;
             this.MinimizeBox = false;
             this.Name = "frmChonAnhKhuonMat";
+            this.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.BackColor = System.Drawing.Color.White;
             this.ShowIcon = false;
             this.Load += new System.EventHandler(this.frmEditPlateNumber_Load);
             ((System.ComponentModel.ISupportInitialize)(this.picAnhKM1)).EndInit();

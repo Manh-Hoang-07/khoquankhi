@@ -392,7 +392,7 @@ namespace STM_AnNinh.Cameras
                                   "\nCamera: " + cam + "\nThoi gian: " + ngayGio.ToString("HH:mm:ss dd/MM/yyyy") +
                                   (string.IsNullOrWhiteSpace(donVi) ? "" : "\nDon vi can canh bao: " + donVi);
                     STM_AnNinh.Integration.Notify.NotifyQueue.EnqueueAlert(AppState.configs.db, "plate_alert", 0,
-                        STM_AnNinh.Integration.Notify.NotifyQueue.TypePlate, "plate:" + bienSo, subject, body, STM_AnNinh.Integration.Notify.NotifyQueue.ImageForQueue(anh, AppState.configs.ipMayTinh));
+                        STM_AnNinh.Integration.Notify.NotifyQueue.TypePlate, "plate:" + bienSo, subject, body, STM_AnNinh.Integration.Notify.NotifyQueue.ImageForQueue(anh));
                 }
                 catch (Exception ex)
                 {

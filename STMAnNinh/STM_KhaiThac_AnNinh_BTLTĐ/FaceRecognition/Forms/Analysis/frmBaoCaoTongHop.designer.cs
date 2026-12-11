@@ -37,7 +37,9 @@
             this.btnPrintPreview = new System.Windows.Forms.ToolStripButton();
             this.toolStripSeparator7 = new System.Windows.Forms.ToolStripSeparator();
             this.btnClose = new System.Windows.Forms.ToolStripButton();
-            this.groupBox1 = new System.Windows.Forms.GroupBox();
+            this.groupBox1 = new System.Windows.Forms.Panel();
+            this.hdr_groupBox1 = new System.Windows.Forms.Label();
+            this.line_groupBox1 = new System.Windows.Forms.Panel();
             this.panelMonth = new System.Windows.Forms.Panel();
             this.labelThang = new System.Windows.Forms.Label();
             this.cbxMonth_Year = new System.Windows.Forms.ComboBox();
@@ -84,7 +86,6 @@
             // 
             // toolStrip1
             // 
-            this.toolStrip1.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.toolStrip1.Items.AddRange(new System.Windows.Forms.ToolStripItem[] {
             this.btnRefresh,
             this.toolStripSeparator2,
@@ -95,16 +96,17 @@
             this.btnClose});
             this.toolStrip1.Location = new System.Drawing.Point(0, 0);
             this.toolStrip1.Name = "toolStrip1";
+            this.toolStrip1.Font = new System.Drawing.Font("Segoe UI", 9F);
             this.toolStrip1.Size = new System.Drawing.Size(1264, 25);
             this.toolStrip1.TabIndex = 44;
             this.toolStrip1.Text = "toolStrip1";
             // 
             // btnRefresh
             // 
-            this.btnRefresh.Font = new System.Drawing.Font("Arial", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnRefresh.Image = ((System.Drawing.Image)(resources.GetObject("btnRefresh.Image")));
             this.btnRefresh.ImageTransparentColor = System.Drawing.Color.Magenta;
             this.btnRefresh.Name = "btnRefresh";
+            this.btnRefresh.Font = new System.Drawing.Font("Segoe UI", 9F);
             this.btnRefresh.Size = new System.Drawing.Size(67, 22);
             this.btnRefresh.Text = "Nạp lại";
             this.btnRefresh.Click += new System.EventHandler(this.btnRefresh_Click);
@@ -117,10 +119,10 @@
             // btnExport
             // 
             this.btnExport.Enabled = false;
-            this.btnExport.Font = new System.Drawing.Font("Arial", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnExport.Image = ((System.Drawing.Image)(resources.GetObject("btnExport.Image")));
             this.btnExport.ImageTransparentColor = System.Drawing.Color.Magenta;
             this.btnExport.Name = "btnExport";
+            this.btnExport.Font = new System.Drawing.Font("Segoe UI", 9F);
             this.btnExport.Size = new System.Drawing.Size(120, 22);
             this.btnExport.Text = "Kết xuất Excels";
             this.btnExport.Click += new System.EventHandler(this.btnExport_Click);
@@ -133,10 +135,10 @@
             // btnPrintPreview
             // 
             this.btnPrintPreview.Enabled = false;
-            this.btnPrintPreview.Font = new System.Drawing.Font("Arial", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnPrintPreview.Image = ((System.Drawing.Image)(resources.GetObject("btnPrintPreview.Image")));
             this.btnPrintPreview.ImageTransparentColor = System.Drawing.Color.Magenta;
             this.btnPrintPreview.Name = "btnPrintPreview";
+            this.btnPrintPreview.Font = new System.Drawing.Font("Segoe UI", 9F);
             this.btnPrintPreview.Size = new System.Drawing.Size(102, 22);
             this.btnPrintPreview.Text = "Print Preview";
             this.btnPrintPreview.Click += new System.EventHandler(this.btnPrintPreview_Click);
@@ -148,10 +150,10 @@
             // 
             // btnClose
             // 
-            this.btnClose.Font = new System.Drawing.Font("Arial", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnClose.Image = ((System.Drawing.Image)(resources.GetObject("btnClose.Image")));
             this.btnClose.ImageTransparentColor = System.Drawing.Color.Magenta;
             this.btnClose.Name = "btnClose";
+            this.btnClose.Font = new System.Drawing.Font("Segoe UI", 9F);
             this.btnClose.Size = new System.Drawing.Size(57, 22);
             this.btnClose.Text = "Đóng";
             this.btnClose.Click += new System.EventHandler(this.btnClose_Click);
@@ -179,6 +181,9 @@
             this.groupBox1.Controls.Add(this.cbxThoiGian);
             this.groupBox1.Location = new System.Drawing.Point(12, 28);
             this.groupBox1.Name = "groupBox1";
+            this.groupBox1.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.groupBox1.Controls.Add(this.hdr_groupBox1);
+            this.groupBox1.Controls.Add(this.line_groupBox1);
             this.groupBox1.Size = new System.Drawing.Size(1240, 122);
             this.groupBox1.TabIndex = 45;
             this.groupBox1.TabStop = false;
@@ -199,12 +204,12 @@
             // labelThang
             // 
             this.labelThang.AutoSize = true;
-            this.labelThang.Font = new System.Drawing.Font("Arial", 10F);
             this.labelThang.ForeColor = System.Drawing.Color.Black;
             this.labelThang.ImeMode = System.Windows.Forms.ImeMode.NoControl;
             this.labelThang.Location = new System.Drawing.Point(2, 6);
             this.labelThang.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.labelThang.Name = "labelThang";
+            this.labelThang.Font = new System.Drawing.Font("Segoe UI", 9F);
             this.labelThang.Size = new System.Drawing.Size(48, 16);
             this.labelThang.TabIndex = 122;
             this.labelThang.Text = "Tháng";
@@ -212,23 +217,23 @@
             // cbxMonth_Year
             // 
             this.cbxMonth_Year.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
-            this.cbxMonth_Year.Font = new System.Drawing.Font("Arial", 10F);
             this.cbxMonth_Year.FormattingEnabled = true;
             this.cbxMonth_Year.Location = new System.Drawing.Point(52, 31);
             this.cbxMonth_Year.Margin = new System.Windows.Forms.Padding(4);
             this.cbxMonth_Year.Name = "cbxMonth_Year";
+            this.cbxMonth_Year.Font = new System.Drawing.Font("Segoe UI", 9F);
             this.cbxMonth_Year.Size = new System.Drawing.Size(106, 24);
             this.cbxMonth_Year.TabIndex = 121;
             // 
             // labelMonth_Year
             // 
             this.labelMonth_Year.AutoSize = true;
-            this.labelMonth_Year.Font = new System.Drawing.Font("Arial", 10F);
             this.labelMonth_Year.ForeColor = System.Drawing.Color.Black;
             this.labelMonth_Year.ImeMode = System.Windows.Forms.ImeMode.NoControl;
             this.labelMonth_Year.Location = new System.Drawing.Point(14, 34);
             this.labelMonth_Year.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.labelMonth_Year.Name = "labelMonth_Year";
+            this.labelMonth_Year.Font = new System.Drawing.Font("Segoe UI", 9F);
             this.labelMonth_Year.Size = new System.Drawing.Size(35, 16);
             this.labelMonth_Year.TabIndex = 120;
             this.labelMonth_Year.Text = "Năm";
@@ -236,7 +241,6 @@
             // cbxMonth
             // 
             this.cbxMonth.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
-            this.cbxMonth.Font = new System.Drawing.Font("Arial", 10F);
             this.cbxMonth.FormattingEnabled = true;
             this.cbxMonth.Items.AddRange(new object[] {
             "1",
@@ -254,60 +258,63 @@
             this.cbxMonth.Location = new System.Drawing.Point(52, 2);
             this.cbxMonth.Margin = new System.Windows.Forms.Padding(4);
             this.cbxMonth.Name = "cbxMonth";
+            this.cbxMonth.Font = new System.Drawing.Font("Segoe UI", 9F);
             this.cbxMonth.Size = new System.Drawing.Size(106, 24);
             this.cbxMonth.TabIndex = 117;
             // 
             // label23
             // 
             this.label23.AutoSize = true;
-            this.label23.Font = new System.Drawing.Font("Arial", 10F);
             this.label23.ForeColor = System.Drawing.SystemColors.ControlText;
             this.label23.Location = new System.Drawing.Point(307, 66);
             this.label23.Name = "label23";
+            this.label23.Font = new System.Drawing.Font("Segoe UI", 9F);
             this.label23.Size = new System.Drawing.Size(70, 16);
             this.label23.TabIndex = 234;
             this.label23.Text = "Nhân viên";
             // 
             // txtTenNhanVienTimKiem
             // 
-            this.txtTenNhanVienTimKiem.Font = new System.Drawing.Font("Arial", 10F);
             this.txtTenNhanVienTimKiem.Location = new System.Drawing.Point(379, 62);
             this.txtTenNhanVienTimKiem.Margin = new System.Windows.Forms.Padding(2, 3, 2, 3);
             this.txtTenNhanVienTimKiem.Name = "txtTenNhanVienTimKiem";
+            this.txtTenNhanVienTimKiem.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.txtTenNhanVienTimKiem.BorderStyle = System.Windows.Forms.BorderStyle.Fixed3D;
             this.txtTenNhanVienTimKiem.ReadOnly = true;
             this.txtTenNhanVienTimKiem.Size = new System.Drawing.Size(190, 23);
             this.txtTenNhanVienTimKiem.TabIndex = 233;
             // 
             // btnCanBo
             // 
-            this.btnCanBo.Font = new System.Drawing.Font("Arial", 10F);
             this.btnCanBo.Location = new System.Drawing.Point(573, 62);
             this.btnCanBo.Margin = new System.Windows.Forms.Padding(2, 3, 2, 3);
             this.btnCanBo.Name = "btnCanBo";
+            this.btnCanBo.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.btnCanBo.FlatStyle = System.Windows.Forms.FlatStyle.Standard;
+            this.btnCanBo.UseVisualStyleBackColor = true;
             this.btnCanBo.Size = new System.Drawing.Size(30, 23);
             this.btnCanBo.TabIndex = 235;
             this.btnCanBo.Text = "...";
-            this.btnCanBo.UseVisualStyleBackColor = true;
             this.btnCanBo.Click += new System.EventHandler(this.btnCanBo_Click);
             // 
             // cbxPhongBan
             // 
             this.cbxPhongBan.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
-            this.cbxPhongBan.Font = new System.Drawing.Font("Arial", 10F);
             this.cbxPhongBan.FormattingEnabled = true;
             this.cbxPhongBan.Items.AddRange(new object[] {
             "Tất cả"});
             this.cbxPhongBan.Location = new System.Drawing.Point(379, 30);
             this.cbxPhongBan.Name = "cbxPhongBan";
+            this.cbxPhongBan.Font = new System.Drawing.Font("Segoe UI", 9F);
             this.cbxPhongBan.Size = new System.Drawing.Size(190, 24);
             this.cbxPhongBan.TabIndex = 232;
             // 
             // label1
             // 
             this.label1.AutoSize = true;
-            this.label1.Font = new System.Drawing.Font("Arial", 10F);
             this.label1.Location = new System.Drawing.Point(301, 32);
             this.label1.Name = "label1";
+            this.label1.Font = new System.Drawing.Font("Segoe UI", 9F);
             this.label1.Size = new System.Drawing.Size(76, 16);
             this.label1.TabIndex = 231;
             this.label1.Text = "Phòng ban";
@@ -315,10 +322,10 @@
             // dtpCa1To
             // 
             this.dtpCa1To.CustomFormat = "HH:mm";
-            this.dtpCa1To.Font = new System.Drawing.Font("Arial", 10F);
             this.dtpCa1To.Format = System.Windows.Forms.DateTimePickerFormat.Custom;
             this.dtpCa1To.Location = new System.Drawing.Point(1033, 60);
             this.dtpCa1To.Name = "dtpCa1To";
+            this.dtpCa1To.Font = new System.Drawing.Font("Segoe UI", 9F);
             this.dtpCa1To.ShowUpDown = true;
             this.dtpCa1To.Size = new System.Drawing.Size(55, 23);
             this.dtpCa1To.TabIndex = 167;
@@ -327,10 +334,10 @@
             // dtpCa1From
             // 
             this.dtpCa1From.CustomFormat = "HH:mm";
-            this.dtpCa1From.Font = new System.Drawing.Font("Arial", 10F);
             this.dtpCa1From.Format = System.Windows.Forms.DateTimePickerFormat.Custom;
             this.dtpCa1From.Location = new System.Drawing.Point(910, 60);
             this.dtpCa1From.Name = "dtpCa1From";
+            this.dtpCa1From.Font = new System.Drawing.Font("Segoe UI", 9F);
             this.dtpCa1From.ShowUpDown = true;
             this.dtpCa1From.Size = new System.Drawing.Size(55, 23);
             this.dtpCa1From.TabIndex = 166;
@@ -339,11 +346,11 @@
             // label60
             // 
             this.label60.AutoSize = true;
-            this.label60.Font = new System.Drawing.Font("Arial", 10F);
             this.label60.ForeColor = System.Drawing.Color.Black;
             this.label60.ImeMode = System.Windows.Forms.ImeMode.NoControl;
             this.label60.Location = new System.Drawing.Point(971, 64);
             this.label60.Name = "label60";
+            this.label60.Font = new System.Drawing.Font("Segoe UI", 9F);
             this.label60.Size = new System.Drawing.Size(63, 16);
             this.label60.TabIndex = 165;
             this.label60.Text = "Kết thúc:";
@@ -351,11 +358,11 @@
             // label58
             // 
             this.label58.AutoSize = true;
-            this.label58.Font = new System.Drawing.Font("Arial", 10F);
             this.label58.ForeColor = System.Drawing.Color.Black;
             this.label58.ImeMode = System.Windows.Forms.ImeMode.NoControl;
             this.label58.Location = new System.Drawing.Point(847, 64);
             this.label58.Name = "label58";
+            this.label58.Font = new System.Drawing.Font("Segoe UI", 9F);
             this.label58.Size = new System.Drawing.Size(60, 16);
             this.label58.TabIndex = 163;
             this.label58.Text = "Bắt đầu:";
@@ -363,11 +370,11 @@
             // label54
             // 
             this.label54.AutoSize = true;
-            this.label54.Font = new System.Drawing.Font("Arial", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.label54.ForeColor = System.Drawing.Color.Black;
             this.label54.ImeMode = System.Windows.Forms.ImeMode.NoControl;
             this.label54.Location = new System.Drawing.Point(739, 64);
             this.label54.Name = "label54";
+            this.label54.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
             this.label54.Size = new System.Drawing.Size(105, 16);
             this.label54.TabIndex = 164;
             this.label54.Text = "Giờ hành chính";
@@ -375,11 +382,11 @@
             // label6
             // 
             this.label6.AutoSize = true;
-            this.label6.Font = new System.Drawing.Font("Arial", 10F);
             this.label6.ForeColor = System.Drawing.SystemColors.ControlText;
             this.label6.ImeMode = System.Windows.Forms.ImeMode.NoControl;
             this.label6.Location = new System.Drawing.Point(683, 33);
             this.label6.Name = "label6";
+            this.label6.Font = new System.Drawing.Font("Segoe UI", 9F);
             this.label6.Size = new System.Drawing.Size(63, 16);
             this.label6.TabIndex = 162;
             this.label6.Text = "Báo cáo:";
@@ -387,7 +394,6 @@
             // cbxBaoCao
             // 
             this.cbxBaoCao.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
-            this.cbxBaoCao.Font = new System.Drawing.Font("Arial", 10F);
             this.cbxBaoCao.FormattingEnabled = true;
             this.cbxBaoCao.Items.AddRange(new object[] {
             "----- Tất cả -----",
@@ -396,19 +402,21 @@
             "Đi muộn + Về sớm"});
             this.cbxBaoCao.Location = new System.Drawing.Point(748, 30);
             this.cbxBaoCao.Name = "cbxBaoCao";
+            this.cbxBaoCao.Font = new System.Drawing.Font("Segoe UI", 9F);
             this.cbxBaoCao.Size = new System.Drawing.Size(340, 24);
             this.cbxBaoCao.TabIndex = 161;
             // 
             // btnRunReport
             // 
-            this.btnRunReport.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnRunReport.Location = new System.Drawing.Point(1108, 62);
             this.btnRunReport.Name = "btnRunReport";
+            this.btnRunReport.Font = new System.Drawing.Font("Segoe UI", 11F, System.Drawing.FontStyle.Bold);
+            this.btnRunReport.FlatStyle = System.Windows.Forms.FlatStyle.Standard;
+            this.btnRunReport.UseVisualStyleBackColor = true;
             this.btnRunReport.Size = new System.Drawing.Size(132, 56);
             this.btnRunReport.TabIndex = 130;
             this.btnRunReport.Text = "Tìm kiếm";
             this.btnRunReport.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageBeforeText;
-            this.btnRunReport.UseVisualStyleBackColor = true;
             this.btnRunReport.Click += new System.EventHandler(this.btnRunReport_Click);
             // 
             // panelKhoangThoiGian
@@ -427,10 +435,10 @@
             // dtpTimeTo
             // 
             this.dtpTimeTo.CustomFormat = "HH:mm:ss";
-            this.dtpTimeTo.Font = new System.Drawing.Font("Arial", 10F);
             this.dtpTimeTo.Format = System.Windows.Forms.DateTimePickerFormat.Custom;
             this.dtpTimeTo.Location = new System.Drawing.Point(160, 30);
             this.dtpTimeTo.Name = "dtpTimeTo";
+            this.dtpTimeTo.Font = new System.Drawing.Font("Segoe UI", 9F);
             this.dtpTimeTo.ShowUpDown = true;
             this.dtpTimeTo.Size = new System.Drawing.Size(79, 23);
             this.dtpTimeTo.TabIndex = 74;
@@ -439,11 +447,11 @@
             // label21
             // 
             this.label21.AutoSize = true;
-            this.label21.Font = new System.Drawing.Font("Arial", 10F);
             this.label21.ForeColor = System.Drawing.Color.Black;
             this.label21.ImeMode = System.Windows.Forms.ImeMode.NoControl;
             this.label21.Location = new System.Drawing.Point(24, 7);
             this.label21.Name = "label21";
+            this.label21.Font = new System.Drawing.Font("Segoe UI", 9F);
             this.label21.Size = new System.Drawing.Size(25, 16);
             this.label21.TabIndex = 67;
             this.label21.Text = "Từ";
@@ -451,11 +459,11 @@
             // label20
             // 
             this.label20.AutoSize = true;
-            this.label20.Font = new System.Drawing.Font("Arial", 10F);
             this.label20.ForeColor = System.Drawing.Color.Black;
             this.label20.ImeMode = System.Windows.Forms.ImeMode.NoControl;
             this.label20.Location = new System.Drawing.Point(17, 33);
             this.label20.Name = "label20";
+            this.label20.Font = new System.Drawing.Font("Segoe UI", 9F);
             this.label20.Size = new System.Drawing.Size(31, 16);
             this.label20.TabIndex = 69;
             this.label20.Text = "đến";
@@ -463,30 +471,30 @@
             // dtpDateTo
             // 
             this.dtpDateTo.CustomFormat = "dd/MM/yyyy";
-            this.dtpDateTo.Font = new System.Drawing.Font("Arial", 10F);
             this.dtpDateTo.Format = System.Windows.Forms.DateTimePickerFormat.Custom;
             this.dtpDateTo.Location = new System.Drawing.Point(51, 30);
             this.dtpDateTo.Name = "dtpDateTo";
+            this.dtpDateTo.Font = new System.Drawing.Font("Segoe UI", 9F);
             this.dtpDateTo.Size = new System.Drawing.Size(106, 23);
             this.dtpDateTo.TabIndex = 70;
             // 
             // dtpDateFrom
             // 
             this.dtpDateFrom.CustomFormat = "dd/MM/yyyy";
-            this.dtpDateFrom.Font = new System.Drawing.Font("Arial", 10F);
             this.dtpDateFrom.Format = System.Windows.Forms.DateTimePickerFormat.Custom;
             this.dtpDateFrom.Location = new System.Drawing.Point(51, 3);
             this.dtpDateFrom.Name = "dtpDateFrom";
+            this.dtpDateFrom.Font = new System.Drawing.Font("Segoe UI", 9F);
             this.dtpDateFrom.Size = new System.Drawing.Size(106, 23);
             this.dtpDateFrom.TabIndex = 68;
             // 
             // dtpTimeFrom
             // 
             this.dtpTimeFrom.CustomFormat = "HH:mm:ss";
-            this.dtpTimeFrom.Font = new System.Drawing.Font("Arial", 10F);
             this.dtpTimeFrom.Format = System.Windows.Forms.DateTimePickerFormat.Custom;
             this.dtpTimeFrom.Location = new System.Drawing.Point(160, 3);
             this.dtpTimeFrom.Name = "dtpTimeFrom";
+            this.dtpTimeFrom.Font = new System.Drawing.Font("Segoe UI", 9F);
             this.dtpTimeFrom.ShowUpDown = true;
             this.dtpTimeFrom.Size = new System.Drawing.Size(79, 23);
             this.dtpTimeFrom.TabIndex = 71;
@@ -495,9 +503,9 @@
             // label5
             // 
             this.label5.AutoSize = true;
-            this.label5.Font = new System.Drawing.Font("Arial", 10F);
             this.label5.Location = new System.Drawing.Point(11, 33);
             this.label5.Name = "label5";
+            this.label5.Font = new System.Drawing.Font("Segoe UI", 9F);
             this.label5.Size = new System.Drawing.Size(67, 16);
             this.label5.TabIndex = 127;
             this.label5.Text = "Thời gian";
@@ -505,13 +513,13 @@
             // cbxThoiGian
             // 
             this.cbxThoiGian.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
-            this.cbxThoiGian.Font = new System.Drawing.Font("Arial", 10F);
             this.cbxThoiGian.FormattingEnabled = true;
             this.cbxThoiGian.Items.AddRange(new object[] {
             "Khoảng thời gian",
             "Tháng"});
             this.cbxThoiGian.Location = new System.Drawing.Point(80, 30);
             this.cbxThoiGian.Name = "cbxThoiGian";
+            this.cbxThoiGian.Font = new System.Drawing.Font("Segoe UI", 9F);
             this.cbxThoiGian.Size = new System.Drawing.Size(189, 24);
             this.cbxThoiGian.TabIndex = 126;
             this.cbxThoiGian.SelectedIndexChanged += new System.EventHandler(this.cbxThoiGian_SelectedIndexChanged);
@@ -525,7 +533,6 @@
             this.dataGridView1.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
             | System.Windows.Forms.AnchorStyles.Left) 
             | System.Windows.Forms.AnchorStyles.Right)));
-            this.dataGridView1.BackgroundColor = System.Drawing.Color.White;
             this.dataGridView1.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             this.dataGridView1.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] {
             this.ColumnStt,
@@ -539,6 +546,14 @@
             this.ColumnVeSom});
             this.dataGridView1.Location = new System.Drawing.Point(12, 156);
             this.dataGridView1.Name = "dataGridView1";
+            this.dataGridView1.BackgroundColor = System.Drawing.Color.White;
+            this.dataGridView1.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.dataGridView1.EnableHeadersVisualStyles = false;
+            this.dataGridView1.GridColor = System.Drawing.Color.FromArgb(232, 236, 242);
+            this.dataGridView1.ColumnHeadersDefaultCellStyle.BackColor = System.Drawing.Color.FromArgb(0, 79, 159);
+            this.dataGridView1.ColumnHeadersDefaultCellStyle.ForeColor = System.Drawing.Color.White;
+            this.dataGridView1.ColumnHeadersDefaultCellStyle.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Bold);
+            this.dataGridView1.ColumnHeadersHeight = 32;
             this.dataGridView1.ReadOnly = true;
             this.dataGridView1.RowHeadersVisible = false;
             this.dataGridView1.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
@@ -601,19 +616,36 @@
             this.ColumnVeSom.HeaderText = "Về sớm";
             this.ColumnVeSom.Name = "ColumnVeSom";
             this.ColumnVeSom.ReadOnly = true;
+            //
+            // hdr_groupBox1
+            //
+            this.hdr_groupBox1.AutoSize = true;
+            this.hdr_groupBox1.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
+            this.hdr_groupBox1.ForeColor = System.Drawing.Color.FromArgb(0, 79, 159);
+            this.hdr_groupBox1.Location = new System.Drawing.Point(3, 0);
+            this.hdr_groupBox1.Name = "hdr_groupBox1";
+            this.hdr_groupBox1.Text = this.groupBox1.Text;
+            //
+            // line_groupBox1
+            //
+            this.line_groupBox1.BackColor = System.Drawing.Color.FromArgb(213, 216, 222);
+            this.line_groupBox1.Location = new System.Drawing.Point(6, 17);
+            this.line_groupBox1.Name = "line_groupBox1";
+            this.line_groupBox1.Size = new System.Drawing.Size(1228, 1);
             // 
             // frmBaoCaoTongHop
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(7F, 17F);
-            this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
+            this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.None;
             this.ClientSize = new System.Drawing.Size(1264, 681);
             this.Controls.Add(this.dataGridView1);
             this.Controls.Add(this.groupBox1);
             this.Controls.Add(this.toolStrip1);
-            this.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.Icon = ((System.Drawing.Icon)(resources.GetObject("$this.Icon")));
             this.Margin = new System.Windows.Forms.Padding(3, 4, 3, 4);
             this.Name = "frmBaoCaoTongHop";
+            this.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.BackColor = System.Drawing.Color.White;
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Text = "Báo cáo tổng hợp";
             this.Load += new System.EventHandler(this.frmBaoCaoTongHop_Load);
@@ -632,6 +664,8 @@
         }
 
         #endregion
+        private System.Windows.Forms.Label hdr_groupBox1;
+        private System.Windows.Forms.Panel line_groupBox1;
 
         private System.Windows.Forms.ToolStrip toolStrip1;
         private System.Windows.Forms.ToolStripButton btnRefresh;
@@ -641,7 +675,7 @@
         private System.Windows.Forms.ToolStripButton btnPrintPreview;
         private System.Windows.Forms.ToolStripSeparator toolStripSeparator7;
         private System.Windows.Forms.ToolStripButton btnClose;
-        private System.Windows.Forms.GroupBox groupBox1;
+        private System.Windows.Forms.Panel groupBox1;
         private System.Windows.Forms.DataGridView dataGridView1;
         private System.Windows.Forms.Panel panelMonth;
         private System.Windows.Forms.Label labelThang;

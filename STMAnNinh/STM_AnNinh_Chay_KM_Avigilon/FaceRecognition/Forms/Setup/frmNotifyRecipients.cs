@@ -19,7 +19,7 @@ namespace STM_AnNinh.Forms.Setup
         public frmNotifyRecipients()
         {
             InitializeComponent();
-            canEdit = AppState.configs.currentUser.Has("system.manage");
+            canEdit = AppState.configs.Can("notify.manage");
 
             AppTheme.SetActionIcon(colEdit, IconChar.PenToSquare, AppTheme.EditIcon, "Sửa");
             AppTheme.SetActionIcon(colDelete, IconChar.TrashCan, AppTheme.DeleteIcon, "Xóa");

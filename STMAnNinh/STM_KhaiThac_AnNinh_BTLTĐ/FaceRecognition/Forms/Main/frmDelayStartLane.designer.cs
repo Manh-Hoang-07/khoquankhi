@@ -41,18 +41,23 @@
             // 
             resources.ApplyResources(this.label1, "label1");
             this.label1.Name = "label1";
+            this.label1.Font = new System.Drawing.Font("Segoe UI", 11F, System.Drawing.FontStyle.Bold);
             // 
             // lblTime
             // 
             resources.ApplyResources(this.lblTime, "lblTime");
             this.lblTime.ForeColor = System.Drawing.Color.Red;
             this.lblTime.Name = "lblTime";
+            this.lblTime.Font = new System.Drawing.Font("Segoe UI", 11F, System.Drawing.FontStyle.Bold);
             // 
             // btnOK
             // 
             resources.ApplyResources(this.btnOK, "btnOK");
             this.btnOK.DialogResult = System.Windows.Forms.DialogResult.OK;
             this.btnOK.Name = "btnOK";
+            this.btnOK.Font = new System.Drawing.Font("Segoe UI", 11F, System.Drawing.FontStyle.Bold);
+            this.btnOK.Image = null;
+            this.btnOK.FlatStyle = System.Windows.Forms.FlatStyle.Standard;
             this.btnOK.UseVisualStyleBackColor = true;
             this.btnOK.Click += new System.EventHandler(this.btnOK_Click);
             // 
@@ -67,11 +72,12 @@
             resources.ApplyResources(this.label3, "label3");
             this.label3.ForeColor = System.Drawing.Color.Red;
             this.label3.Name = "label3";
+            this.label3.Font = new System.Drawing.Font("Segoe UI", 14F, System.Drawing.FontStyle.Bold);
             // 
             // frmDelayStartLane
             // 
             resources.ApplyResources(this, "$this");
-            this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
+            this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.None;
             this.Controls.Add(this.label3);
             this.Controls.Add(this.btnOK);
             this.Controls.Add(this.lblTime);
@@ -80,6 +86,8 @@
             this.MaximizeBox = false;
             this.MinimizeBox = false;
             this.Name = "frmDelayStartLane";
+            this.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.BackColor = System.Drawing.Color.White;
             this.ShowIcon = false;
             this.TopMost = true;
             this.Load += new System.EventHandler(this.frmDelayStartLane_Load);

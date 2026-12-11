@@ -36,6 +36,12 @@ namespace STM_AnNinh.Core
         // NhomUser = Vai trò (tbl_roles). Quyền là mã thật trong tbl_permissions (vd. "employee.view");
         // quyền đi theo vai trò, không lưu riêng từng người dùng.
 
+        /// <summary>Người đang đăng nhập có quyền này không (chưa đăng nhập = không có quyền).</summary>
+        public bool Can(string code)
+        {
+            return currentUser != null && currentUser.Has(code);
+        }
+
         /// <summary>Toàn bộ quyền khai báo trong DB thuộc module của ứng dụng (dùng dựng form phân quyền).</summary>
         public List<PermissionRecord> GetAllPermissions()
         {

@@ -26,28 +26,44 @@ namespace STM_AnNinh.Forms.Reports
             InitializeComponent();
             this.images = images.Where(i => !string.IsNullOrEmpty(i.Value) && SafeExists(i.Value)).ToList();
             Text = title;
-            if (ReportText.En) { btnSave.Text = "Save image..."; btnClose.Text = "Close"; }
+            if (ReportText.En) { btnSave.Text = "Save image"; btnClose.Text = "Close"; }
 
-            // mỗi ảnh một nút chuyển ảnh, đặt trước nút Lưu ảnh
-            int at = 0;
-            foreach (var img in this.images)
+            // nút chuyển ảnh đặt sẵn trong Designer: gán tên, đường dẫn; thừa thì ẩn (sự kiện có tối đa 3 ảnh)
+            var tabs = new[] { btnImage1, btnImage2, btnImage3 };
+            for (int i = 0; i < tabs.Length; i++)
             {
-                var b = ReportUi.Button(img.Key);
-                string path = img.Value;
-                b.Click += (s, e) => ShowImage(path);
-                bar.Controls.Add(b);
-                bar.Controls.SetChildIndex(b, at++);
+                tabs[i].Visible = i < this.images.Count;
+                if (i >= this.images.Count) continue;
+                tabs[i].Text = this.images[i].Key;
+                tabs[i].Tag = this.images[i].Value;
             }
+            flowTabs.Visible = this.images.Count > 1;
 
             if (this.images.Count > 0) ShowImage(this.images[0].Value);
             else btnSave.Enabled = false;
         }
 
+        void btnImage_Click(object sender, EventArgs e) { ShowImage((string)((Button)sender).Tag); }
+
         void ImageViewerForm_KeyDown(object sender, KeyEventArgs e) { if (e.KeyCode == Keys.Escape) Close(); }
 
-        void pic_DoubleClick(object sender, EventArgs e)
+        void bar_Paint(object sender, PaintEventArgs e)
         {
-            WindowState = WindowState == FormWindowState.Maximized ? FormWindowState.Normal : FormWindowState.Maximized;
+            using (var pen = new Pen(Color.FromArgb(222, 226, 232)))
+                e.Graphics.DrawLine(pen, 0, 0, bar.Width, 0);
+        }
+
+        /// <summary>Tô thẻ của ảnh đang xem.</summary>
+        void MarkTab(string path)
+        {
+            foreach (Button b in flowTabs.Controls)
+            {
+                bool on = (string)b.Tag == path;
+                b.BackColor = on ? Color.FromArgb(230, 240, 252) : Color.White;
+                b.ForeColor = on ? Color.FromArgb(0, 79, 159) : Color.FromArgb(45, 52, 62);
+                b.FlatAppearance.BorderColor = on ? Color.FromArgb(0, 79, 159) : Color.FromArgb(200, 206, 214);
+                b.Font = on ? new Font(Font, FontStyle.Bold) : Font;
+            }
         }
 
         void btnSave_Click(object sender, EventArgs e) { SaveCurrent(); }
@@ -59,6 +75,7 @@ namespace STM_AnNinh.Forms.Reports
             pic.Image = ReportImages.Load(path);
             old?.Dispose();
             currentPath = path;
+            MarkTab(path);
         }
 
         void SaveCurrent()

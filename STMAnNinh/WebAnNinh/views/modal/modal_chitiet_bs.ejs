@@ -15,13 +15,13 @@
             <div><label id="lblBienSo_modal">Biển số: </label></div>
             <div><label id="lblThoiGian_modal"></label></div>
             <div><label id="lblViTri_modal"></label></div>
+            <div id="divGps_modal" hidden><label>Tọa độ GPS: </label> <a id="lnkGps_modal" href="#" target="_blank" rel="noopener"></a></div>
             <div id="idthongtinchitiet">
             <img id="anhKMDoiTuong_modal" src="/images/faceEmpty.jpg" class="media-object" style="width:160px">
-            <button id="idDacTinh" type="button" class="btn btn-info" data-toggle="collapse" data-target="#paneldactinhkm">Đặc tính phương tiện</button>
-            <div id="paneldactinhkm" class="collapse" style="width:100%;">
-              <div><label hidden id="lblLoaiXe_modal">Loại xe: </label></div>
+            <div id="paneldactinhkm" style="width:100%;">
+              <div><label id="lblLoaiXe_modal">Loại xe: </label></div>
               <div><label id="lblMauBien_modal">Màu biển: </label></div>
-              <!-- <div><label id="lblMauXe_modal">Màu xe: </label></div> -->
+              <div><label id="lblMauXe_modal">Màu xe: </label></div>
               <div><label id="lblKhauTrang_modal" hidden></label></div>
               <div><label id="lblRauRia_modal" hidden></label></div>
               <div><label id="lblDeoKinh_modal" hidden></label></div>
@@ -66,7 +66,7 @@
         <div class="modal-footer">
             <div class="btn-group">
                   <button id="batzoom" onclick="batZoomClick()" type="button" class="btn btn-primary">Bật zoom</button>
-                  <!-- <button onclick="xemvideoClick()" type="button" class="btn btn-primary">Video</button> -->
+                  <button id="btnVideo" onclick="xemvideoClick()" type="button" class="btn btn-success">Xem video</button>
                   <button type="submit" class="btn btn-danger" data-dismiss="modal">Đóng</button>
             </div>
         </div>
@@ -93,14 +93,6 @@
         $("#divZoomAnh").attr("hidden", true);
       }
     }
-  function xemvideoClick(){
-    // toastr.error("Ngã tư Trần Hưng Đạo - Lê Thị Hồng Gấm 09/09/2022 09:09:20<br /><br /><button type="button" class="btn clear">Yes</button>", "Đèn xanh đỏ")
-        divZoomAnh.hidden = true
-        xemAnh.hidden = true;
-        xemVideo.hidden = false;
-        // xemVideo.src = video;
-        xemVideo.play();
-        xemVideo.currentTime = $("#lblDeltaTime_modal").text();
-      }
 
   </script>
+  <script src="/js/event-media.js"></script>

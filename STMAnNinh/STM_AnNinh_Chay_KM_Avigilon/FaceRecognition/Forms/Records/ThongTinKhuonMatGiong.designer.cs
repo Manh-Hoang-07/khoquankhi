@@ -171,48 +171,56 @@
             // 
             resources.ApplyResources(this.txtPhongBan, "txtPhongBan");
             this.txtPhongBan.Name = "txtPhongBan";
+            this.txtPhongBan.BorderStyle = System.Windows.Forms.BorderStyle.Fixed3D;
             this.txtPhongBan.ReadOnly = true;
             // 
             // txtNamSinh
             // 
             resources.ApplyResources(this.txtNamSinh, "txtNamSinh");
             this.txtNamSinh.Name = "txtNamSinh";
+            this.txtNamSinh.BorderStyle = System.Windows.Forms.BorderStyle.Fixed3D;
             this.txtNamSinh.ReadOnly = true;
             // 
             // txtGhiChu
             // 
             resources.ApplyResources(this.txtGhiChu, "txtGhiChu");
             this.txtGhiChu.Name = "txtGhiChu";
+            this.txtGhiChu.BorderStyle = System.Windows.Forms.BorderStyle.Fixed3D;
             this.txtGhiChu.ReadOnly = true;
             // 
             // txtNhom
             // 
             resources.ApplyResources(this.txtNhom, "txtNhom");
             this.txtNhom.Name = "txtNhom";
+            this.txtNhom.BorderStyle = System.Windows.Forms.BorderStyle.Fixed3D;
             this.txtNhom.ReadOnly = true;
             // 
             // txtCCCD
             // 
             resources.ApplyResources(this.txtCCCD, "txtCCCD");
             this.txtCCCD.Name = "txtCCCD";
+            this.txtCCCD.BorderStyle = System.Windows.Forms.BorderStyle.Fixed3D;
             this.txtCCCD.ReadOnly = true;
             // 
             // txtEmail
             // 
             resources.ApplyResources(this.txtEmail, "txtEmail");
             this.txtEmail.Name = "txtEmail";
+            this.txtEmail.BorderStyle = System.Windows.Forms.BorderStyle.Fixed3D;
             this.txtEmail.ReadOnly = true;
             // 
             // txtDienThoai
             // 
             resources.ApplyResources(this.txtDienThoai, "txtDienThoai");
             this.txtDienThoai.Name = "txtDienThoai";
+            this.txtDienThoai.BorderStyle = System.Windows.Forms.BorderStyle.Fixed3D;
             this.txtDienThoai.ReadOnly = true;
             // 
             // txtDiaChi
             // 
             resources.ApplyResources(this.txtDiaChi, "txtDiaChi");
             this.txtDiaChi.Name = "txtDiaChi";
+            this.txtDiaChi.BorderStyle = System.Windows.Forms.BorderStyle.Fixed3D;
             this.txtDiaChi.ReadOnly = true;
             // 
             // label3
@@ -224,6 +232,7 @@
             // 
             resources.ApplyResources(this.txtChucVu, "txtChucVu");
             this.txtChucVu.Name = "txtChucVu";
+            this.txtChucVu.BorderStyle = System.Windows.Forms.BorderStyle.Fixed3D;
             this.txtChucVu.ReadOnly = true;
             // 
             // label2
@@ -235,6 +244,7 @@
             // 
             resources.ApplyResources(this.txtTenNhanVien, "txtTenNhanVien");
             this.txtTenNhanVien.Name = "txtTenNhanVien";
+            this.txtTenNhanVien.BorderStyle = System.Windows.Forms.BorderStyle.Fixed3D;
             this.txtTenNhanVien.ReadOnly = true;
             // 
             // picMatDoiTuong
@@ -253,9 +263,10 @@
             // label1
             // 
             resources.ApplyResources(this.label1, "label1");
-            this.label1.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(13)))), ((int)(((byte)(108)))), ((int)(((byte)(182)))));
+            this.label1.BackColor = System.Drawing.Color.FromArgb(0, 79, 159);
             this.label1.ForeColor = System.Drawing.Color.White;
             this.label1.Name = "label1";
+            this.label1.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Bold);
             // 
             // picKhuonMatTemp
             // 
@@ -268,18 +279,19 @@
             // lblNgayGio
             // 
             resources.ApplyResources(this.lblNgayGio, "lblNgayGio");
-            this.lblNgayGio.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(13)))), ((int)(((byte)(108)))), ((int)(((byte)(182)))));
+            this.lblNgayGio.BackColor = System.Drawing.Color.FromArgb(0, 79, 159);
             this.lblNgayGio.ForeColor = System.Drawing.Color.White;
             this.lblNgayGio.Name = "lblNgayGio";
+            this.lblNgayGio.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Bold);
             // 
             // btnCopyAnh
             // 
             resources.ApplyResources(this.btnCopyAnh, "btnCopyAnh");
-            this.btnCopyAnh.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(13)))), ((int)(((byte)(108)))), ((int)(((byte)(182)))));
-            this.btnCopyAnh.ForeColor = System.Drawing.Color.White;
             this.btnCopyAnh.Name = "btnCopyAnh";
+            this.btnCopyAnh.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.btnCopyAnh.FlatStyle = System.Windows.Forms.FlatStyle.Standard;
+            this.btnCopyAnh.UseVisualStyleBackColor = true;
             this.btnCopyAnh.Tag = "Save";
-            this.btnCopyAnh.UseVisualStyleBackColor = false;
             this.btnCopyAnh.Click += new System.EventHandler(this.btnCopyAnh_Click);
             // 
             // saveFileDialog1
@@ -289,18 +301,19 @@
             // btnDoiAnhGomNhom
             // 
             resources.ApplyResources(this.btnDoiAnhGomNhom, "btnDoiAnhGomNhom");
-            this.btnDoiAnhGomNhom.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(13)))), ((int)(((byte)(108)))), ((int)(((byte)(182)))));
-            this.btnDoiAnhGomNhom.ForeColor = System.Drawing.Color.White;
             this.btnDoiAnhGomNhom.Name = "btnDoiAnhGomNhom";
-            this.btnDoiAnhGomNhom.UseVisualStyleBackColor = false;
+            this.btnDoiAnhGomNhom.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.btnDoiAnhGomNhom.FlatStyle = System.Windows.Forms.FlatStyle.Standard;
+            this.btnDoiAnhGomNhom.UseVisualStyleBackColor = true;
             this.btnDoiAnhGomNhom.Click += new System.EventHandler(this.btnDoiAnhGomNhom_Click);
             // 
             // lblTime
             // 
             resources.ApplyResources(this.lblTime, "lblTime");
-            this.lblTime.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(13)))), ((int)(((byte)(108)))), ((int)(((byte)(182)))));
+            this.lblTime.BackColor = System.Drawing.Color.FromArgb(0, 79, 159);
             this.lblTime.ForeColor = System.Drawing.Color.White;
             this.lblTime.Name = "lblTime";
+            this.lblTime.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Bold);
             // 
             // timer1
             // 
@@ -311,6 +324,8 @@
             // 
             resources.ApplyResources(this.btnBatZoom, "btnBatZoom");
             this.btnBatZoom.Name = "btnBatZoom";
+            this.btnBatZoom.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.btnBatZoom.FlatStyle = System.Windows.Forms.FlatStyle.Standard;
             this.btnBatZoom.UseVisualStyleBackColor = true;
             this.btnBatZoom.Click += new System.EventHandler(this.btnBatZoom_Click);
             // 
@@ -331,18 +346,24 @@
             // 
             resources.ApplyResources(this.txtTenDiemGS, "txtTenDiemGS");
             this.txtTenDiemGS.Name = "txtTenDiemGS";
+            this.txtTenDiemGS.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.txtTenDiemGS.BorderStyle = System.Windows.Forms.BorderStyle.Fixed3D;
             this.txtTenDiemGS.ReadOnly = true;
             // 
             // txtViDo
             // 
             resources.ApplyResources(this.txtViDo, "txtViDo");
             this.txtViDo.Name = "txtViDo";
+            this.txtViDo.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.txtViDo.BorderStyle = System.Windows.Forms.BorderStyle.Fixed3D;
             this.txtViDo.ReadOnly = true;
             // 
             // txtKinhDo
             // 
             resources.ApplyResources(this.txtKinhDo, "txtKinhDo");
             this.txtKinhDo.Name = "txtKinhDo";
+            this.txtKinhDo.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.txtKinhDo.BorderStyle = System.Windows.Forms.BorderStyle.Fixed3D;
             this.txtKinhDo.ReadOnly = true;
             // 
             // map
@@ -391,33 +412,33 @@
             // btnXacNhanXuLy
             // 
             resources.ApplyResources(this.btnXacNhanXuLy, "btnXacNhanXuLy");
-            this.btnXacNhanXuLy.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(13)))), ((int)(((byte)(108)))), ((int)(((byte)(182)))));
-            this.btnXacNhanXuLy.ForeColor = System.Drawing.Color.White;
             this.btnXacNhanXuLy.Name = "btnXacNhanXuLy";
-            this.btnXacNhanXuLy.UseVisualStyleBackColor = false;
+            this.btnXacNhanXuLy.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.btnXacNhanXuLy.FlatStyle = System.Windows.Forms.FlatStyle.Standard;
+            this.btnXacNhanXuLy.UseVisualStyleBackColor = true;
             this.btnXacNhanXuLy.Click += new System.EventHandler(this.btnXacNhanXuLy_Click);
             // 
             // btnCopyAnhGoc
             // 
             resources.ApplyResources(this.btnCopyAnhGoc, "btnCopyAnhGoc");
-            this.btnCopyAnhGoc.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(13)))), ((int)(((byte)(108)))), ((int)(((byte)(182)))));
-            this.btnCopyAnhGoc.ForeColor = System.Drawing.Color.White;
             this.btnCopyAnhGoc.Name = "btnCopyAnhGoc";
-            this.btnCopyAnhGoc.UseVisualStyleBackColor = false;
+            this.btnCopyAnhGoc.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.btnCopyAnhGoc.FlatStyle = System.Windows.Forms.FlatStyle.Standard;
+            this.btnCopyAnhGoc.UseVisualStyleBackColor = true;
             this.btnCopyAnhGoc.Click += new System.EventHandler(this.btnCopyAnhGoc_Click);
             // 
             // lblTieuDe
             // 
             resources.ApplyResources(this.lblTieuDe, "lblTieuDe");
-            this.lblTieuDe.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(13)))), ((int)(((byte)(108)))), ((int)(((byte)(182)))));
+            this.lblTieuDe.BackColor = System.Drawing.Color.FromArgb(0, 79, 159);
             this.lblTieuDe.ForeColor = System.Drawing.Color.White;
             this.lblTieuDe.Name = "lblTieuDe";
+            this.lblTieuDe.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Bold);
             // 
             // ThongTinKhuonMatGiong
             // 
             resources.ApplyResources(this, "$this");
-            this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.BackColor = System.Drawing.SystemColors.Control;
+            this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.None;
             this.Controls.Add(this.btnDoiAnhGomNhom);
             this.Controls.Add(this.btnCopyAnh);
             this.Controls.Add(this.lblNgayGio);
@@ -426,6 +447,8 @@
             this.MaximizeBox = false;
             this.MinimizeBox = false;
             this.Name = "ThongTinKhuonMatGiong";
+            this.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.BackColor = System.Drawing.Color.White;
             this.ShowIcon = false;
             this.Load += new System.EventHandler(this.ThongTinKhuonMatGiong_Load);
             ((System.ComponentModel.ISupportInitialize)(this.picAnhDoiTuong)).EndInit();

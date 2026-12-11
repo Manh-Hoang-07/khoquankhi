@@ -51,14 +51,12 @@ namespace STM_KhaiThac_AnNinh.Forms.Main
         private int borderSize = 3;//border size
         private Size formSize; //Keep form size when it is minimized and restored.Since the form is resized because it takes into account the size of the title bar and borders.
         private IconButton currentBtn;
-        private Panel leftBoderBtn;
         private Form currentChildForm;
         #region constructor
         public MainForm()
         {
             InitializeComponent();
             Lang.Apply(this);
-            InitStatisticsMenu();
             // màn báo cáo bị ẩn khi chuyển màn: tạm dừng timer của nó cho tới khi hiện lại (trừ màn đánh dấu IKeepRunningWhenHidden)
             panelBaoCao.ControlAdded += (s, e) =>
             {
@@ -67,8 +65,8 @@ namespace STM_KhaiThac_AnNinh.Forms.Main
             };
             if (StaticPool.language == "en-US")
             {
-                icbDL_NguoiNhanCB.Text = "   Alert recipients";
-                miNguoiNhanCB.Text = "Alert recipients";
+                icbDL_NguoiNhanCB.Text = "    Alert recipients";
+                icbBCThongKe.Text = "    Statistics report";
             }
 
             // CollapseMenu lấy lại chữ trên nút menu từ Tag: gán theo chữ đang hiển thị để đúng ngôn ngữ
@@ -76,18 +74,8 @@ namespace STM_KhaiThac_AnNinh.Forms.Main
                 foreach (Button menuButton in panel.Controls.OfType<Button>())
                     menuButton.Tag = menuButton.Text.Trim();
 
-            leftBoderBtn = new Panel();
-            leftBoderBtn.Size = new Size(3, icbTrangChu.Height);
-
-            panelMenu.Controls.Add(leftBoderBtn);
-
             hideSubMenu();
 
-            this.Padding = new Padding(borderSize);//Border size
-            this.BackColor = StaticPool.SilverSeaColors.Color_MainFormBackground;//Border color
-            
-            panelTilebar.BackColor =  StaticPool.SilverSeaColors.Color_PanelTop;
-            panelMenu.BackColor = StaticPool.SilverSeaColors.Color_PanelLeft;
             Configuration.logger.Information("########################################################################################");
             Configuration.logger.Information("Start Application");
             if (AppState.configs.oemInfo != "")
@@ -95,16 +83,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Main
                 Configuration.logger.Information("OemInfo " + AppState.configs.oemInfo);
             }
 
-            if (AppState.configs.localReport)
-            {
-                Configuration.logger.Information("Runing in Local Report mode ");
-                lblRuningMode.Text = "Local Mode";
-            }
-            else
-            {
-                Configuration.logger.Information("Runing in Remote Report mode ");
-                lblRuningMode.Text = "Remote Mode";
-            }
+            Configuration.logger.Information(AppState.configs.localReport ? "Runing in Local Report mode " : "Runing in Remote Report mode ");
 
             #region load config
             AppState.configs.LayThongTinKhaiBao();
@@ -113,69 +92,14 @@ namespace STM_KhaiThac_AnNinh.Forms.Main
             AppState.configs.GetIPAddress();
             #endregion
 
-            GiaoDienOemInfor();
 
         }
         #endregion
-        private void ChuyenHetCacNutVeTrangThaiKhoa()
-        {
-            this.btnBaoCaoSuKienKhuonMat.Visible = false;
-            this.btnBaoCaoAnhKhuonMat.Visible = false;
-            this.btnBaoCaoDoiChieu.Visible = false;
-
-            this.btnBaoCaoSuKienBienSo.Visible = false;
-            this.btnBaoCaoAnhBienSo.Visible = false;
-
-            this.btnBaoCaoSuKienAnNinh.Visible = false;
-            this.btnBaoCaoAnhAnNinh.Visible = false;
-
-            this.btnLiveMonitor.Visible = false;
-            this.btnBaoCaoCapNhat.Visible = false;
-            this.btnBaoCaoLog.Visible = false;
-        }
-
-
-
-        private void SetActiveButton(object sender)
-        {
-
-
-
-
-        }
-
-        private void GiaoDienOemInfor()
-        {
-        }
-
-        private void GoiGiaoDienWelcome()
-        {
-
-
-
-                icbHome_Click(this.icbTrangChu, null);
-
-
-
-
-        }
-
         #region load main form
 
-        panelKhuonMat1Anh[] faceInfoPanel_XuLy = new panelKhuonMat1Anh[] { 
-                                                    new panelKhuonMat1Anh(), 
-                                                    new panelKhuonMat1Anh(), 
-                                                    new panelKhuonMat1Anh(), 
-                                                    new panelKhuonMat1Anh(), 
-                                                    new panelKhuonMat1Anh(), 
-                                                    new panelKhuonMat1Anh(), 
-                                                    new panelKhuonMat1Anh(),
-                                                    new panelKhuonMat1Anh() 
-                                                };
 
         private void MainForm_Load(object sender, EventArgs e)
         {
-            //lblRuningMode
             formSize = this.ClientSize;
             if (this.WindowState == FormWindowState.Normal)
             {
@@ -188,26 +112,13 @@ namespace STM_KhaiThac_AnNinh.Forms.Main
 
             this.Text = StaticPool.SystemName + " - Version " + Application.ProductVersion + StaticPool.demoCode;
 
-            // hiển thị tên công ty ở status bar
-            if (AppState.configs.companyName != "")
-            {
-                tsStatus.Text = AppState.configs.companyName;
-            }
-
-            // cập nhật trạng thái CSDL
-            tsMainDatabaseStatus.Text = "Database: " + Configuration.IPMayChu + "\\" + Configuration.databaseName;
-
-
             // start timer for update status
             timerStatus.Start();
-            // start timer for synchronize datetime
-            ServerTime.Start();
 
             AppState.configs.LoadAppSettingFile();
 
             #region login
             Login(null);
-            tsLogin.Text = StaticPool.language != "en-US" ? "Đăng nhập hệ thống" : "Please login ";
             Stopwatch st2 = new Stopwatch();
             st2.Start();
             btnMaximize_Click(this.btnMaximize, null);
@@ -338,34 +249,12 @@ namespace STM_KhaiThac_AnNinh.Forms.Main
         #region menu
         #region Hethong
         #region exit
-        private void miExit_Click(object sender, EventArgs e)
-        {
-            this.Close();
-        }
         #endregion
 
         #region option
-        private void miOption_Click(object sender, EventArgs e)
-        {
-            tblOption frm = new tblOption();
-            frm.ShowDialog();
-            if (frm.isCoThayDoi)
-            {
-                //load lại lịch mở cửa
-                AppState.configs.LoadLichMoCuas();
-
-                AppState.configs.UpdateCapNhapThongTin();
-            }
-            ////load lại lịch mở cửa
-        }
         #endregion
 
         #region operator
-        private void miOperator_Click(object sender, EventArgs e)
-        {
-            frmAccountManagement frm = new frmAccountManagement();
-            frm.ShowDialog();
-        }
         #endregion
 
         #region change password
@@ -381,18 +270,6 @@ namespace STM_KhaiThac_AnNinh.Forms.Main
         #endregion
 
         #region login click
-        private void miLogin_Click(object sender, EventArgs e)
-        {
-            AppState.configs.LoadUsers();
-            frmLogin frm = new frmLogin();
-            if (frm.ShowDialog() == DialogResult.OK)
-            {
-                Login(AppState.configs.currentUser);
-
-                Configuration.logger.Information("Login: " + AppState.configs.currentUser.Name);
-
-            }
-        }
         #endregion
 
         #region language button (title bar)
@@ -466,24 +343,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Main
         static void ShowIf(Control c, bool visible) { c.Enabled = true; c.Visible = visible; }
         static void ShowIf(ToolStripItem c, bool visible) { c.Enabled = true; c.Visible = visible; }
 
-        static readonly System.Reflection.MethodInfo getControlState = typeof(Control).GetMethod("GetState",
-            System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance, null, new[] { typeof(int) }, null);
 
-        // Control.Visible của nút con trả về false khi panel cha đang ẩn, nên đọc cờ hiển thị của riêng nút (STATE_VISIBLE = 2)
-        static bool OwnVisible(Control c)
-        {
-            try { return (bool)getControlState.Invoke(c, new object[] { 2 }); }
-            catch { return c.Visible; }
-        }
-
-        // Panel menu con có chiều cao cố định: co lại theo số mục đang hiển thị để không chừa khoảng trống
-        static void FitSubMenu(Panel panel)
-        {
-            int h = 0;
-            foreach (Control c in panel.Controls)
-                if (OwnVisible(c)) h += c.Height;
-            panel.Height = h;
-        }
         // Đổi người dùng: đóng các màn đã mở của người trước (nút xuất dữ liệu / xem video ẩn hiện theo quyền lúc mở form),
         // dừng nhận cảnh báo trực tiếp cho tới khi người mới mở lại màn cảnh báo.
         void CloseReportForms()
@@ -512,18 +372,14 @@ namespace STM_KhaiThac_AnNinh.Forms.Main
                 // Chức năng không có quyền thì ẩn hẳn (không chỉ làm mờ). Menu theo tính năng
                 // (khuôn mặt / biển số / an ninh) vẫn ẩn nếu tính năng đó đang tắt trong cấu hình.
                 bool ev = user.Has("event_report.view"), th = user.Has("thumbnail_report.view"), ma = user.Has("match_report.view");
-                bool lg = user.Has("log_report.view"), emp = user.Has("employee.view");
-                bool um = user.Has("user.manage"), sm = user.Has("system.manage");
+                bool lg = user.Has("system_log.view"), emp = user.Has("employee.view");
+                bool um = user.Has("user.manage"), so = user.Has("system.option"), nm = user.Has("notify.manage");
                 bool al = user.Has(PermissionGuard.AlertView);   // nhận cảnh báo trực tiếp
                 bool km = StaticPool.isCoKhuonMat, bs = StaticPool.isCoBienSo, an = StaticPool.isCoAnNinh;
 
                 // Bao cao (nhóm Báo cáo hiện khi có ít nhất 1 quyền xem báo cáo hoặc nhận cảnh báo)
                 ShowIf(icbBaoCao, ev || th || ma || al);
                 ShowIf(icbBCCapNhat, al);            // Báo cáo cập nhật = màn cảnh báo trực tiếp
-                // App khai thác không dùng 2 màn trạng thái thiết bị (chỉ app chạy tại điểm mới có): luôn ẩn
-                icbTrangThaiThietBi.Visible = false;
-                icbBaoCaoTrangThaiTB.Visible = false;
-                btnLiveMonitor.Visible = false;   // nút "XEM TRỰC TIẾP" đang ẩn theo yêu cầu (trước đây: ShowIf(btnLiveMonitor, th))
                 ShowIf(icbKMSuKien, ev && km);
                 ShowIf(icbBSSuKien, ev && bs);
                 ShowIf(icbANSuKien, ev && an);
@@ -533,55 +389,29 @@ namespace STM_KhaiThac_AnNinh.Forms.Main
                 ShowIf(icbKMDoiChieu, ma && km);
 
                 // He thong
-                ShowIf(icbHeThong, um || sm || lg);   // không có mục con nào thì ẩn cả nhóm
+                ShowIf(icbHeThong, um || so || lg);   // không có mục con nào thì ẩn cả nhóm
                 ShowIf(icbBCLog, lg);
                 ShowIf(icbHT_QuantriNguoiDung, um);
-                ShowIf(icbHT_TuyChon, sm);
+                ShowIf(icbHT_TuyChon, so);
 
                 // Du lieu
                 ShowIf(icbDuLieu, emp);
                 ShowIf(icbDL_DuLieuHeThong, emp);
-                ShowIf(icbDL_NguoiNhanCB, emp && sm);   // người nhận cảnh báo: chỉ người quản trị hệ thống
+                ShowIf(icbDL_NguoiNhanCB, emp && nm);
                 ShowIf(icbDL_DSDiemGS, emp);
                 ShowIf(icbDL_DSKhuonMatCB, emp && km);
                 ShowIf(icbDL_DSBienSoCB, emp && bs);
 
                 ApplyStatisticsPermission(user);
-                FitSubMenu(panelSubMenuBaoCao);
-                FitSubMenu(panelSubMenuHeThong);
-                FitSubMenu(panelSubMenuDuLieu);
 
 
                 // He thong
-                ShowIf(miOperator, um);
-                ShowIf(miOption, sm);
-                miChangePassword.Enabled = true;
-                miLogin.Enabled = false; miLogin.Visible = false;
-                miLogout.Enabled = true; miLogout.Visible = true;
                 // Du lieu
-                ShowIf(miDuLieu, emp);
-                ShowIf(miNguoiNhanCB, sm);
 
-                btnBaoCaoSuKienKhuonMat.Enabled =
-                btnBaoCaoSuKienBienSo.Enabled =
-                btnBaoCaoSuKienAnNinh.Enabled = user.Has("event_report.view");
-
-                btnLiveMonitor.Enabled =
-                btnBaoCaoCapNhat.Enabled = al;
-
-                btnBaoCaoAnhKhuonMat.Enabled =
-                btnBaoCaoAnhBienSo.Enabled =
-                btnBaoCaoAnhAnNinh.Enabled = user.Has("thumbnail_report.view");
-
-                btnBaoCaoDoiChieu.Enabled = user.Has("match_report.view");
-                btnBaoCaoLog.Enabled = user.Has("log_report.view");
-
-                tsLogin.Text = (StaticPool.language != "en-US" ? "Đăng nhập: " : "Login as: ") + AppState.configs.currentUser.Name;
-
-                GoiGiaoDienWelcome();
+                icbHome_Click(this.icbTrangChu, null);
 
                 // vai trò chỉ nhận cảnh báo: mở thẳng màn cảnh báo trực tiếp
-                if (al && !(ev || th || ma || lg || emp || um || sm))
+                if (al && !(ev || th || ma || lg || emp || um || so))
                     icbBCCapNhat_Click(icbBCCapNhat, EventArgs.Empty);
 
             }
@@ -590,8 +420,6 @@ namespace STM_KhaiThac_AnNinh.Forms.Main
                 // Bao cao
                 icbBaoCao.Enabled = false;
                 icbBCCapNhat.Enabled = false;
-                icbTrangThaiThietBi.Enabled = false;
-                icbBaoCaoTrangThaiTB.Enabled = false;
                 icbKMSuKien.Enabled = false;
                 icbKMDoiChieu.Enabled = false;
                 icbKMAnh.Enabled = false;
@@ -615,32 +443,8 @@ namespace STM_KhaiThac_AnNinh.Forms.Main
                 icbDL_DSKhuonMatCB.Enabled = false;
                 icbDL_DSBienSoCB.Enabled = false;
 
-
-
                 // He thong
-                miOperator.Enabled = false;
-                miChangePassword.Enabled = false;
-                miLogin.Enabled = true; miLogin.Visible = true;
-                miLogout.Enabled = false; miLogout.Visible = false;
-                miOption.Enabled = false;
                 // Du lieu
-                miDuLieu.Enabled = false;
-
-
-                btnBaoCaoSuKienKhuonMat.Enabled =
-                btnBaoCaoSuKienBienSo.Enabled =
-                btnBaoCaoSuKienAnNinh.Enabled = false;
-
-                btnLiveMonitor.Enabled =
-                btnBaoCaoCapNhat.Enabled =
-                btnBaoCaoAnhKhuonMat.Enabled =
-                btnBaoCaoAnhBienSo.Enabled =
-                btnBaoCaoAnhAnNinh.Enabled = false;
-
-                btnBaoCaoDoiChieu.Enabled = false;
-                btnBaoCaoLog.Enabled = false;
-
-                tsLogin.Text = "";
 
             }
 
@@ -648,44 +452,12 @@ namespace STM_KhaiThac_AnNinh.Forms.Main
         #endregion
 
         #region logout click
-        private void miLogout_Click(object sender, EventArgs e)
-        {
-            AppState.configs.LoadUsers();
-            Login(null);
-
-            Configuration.logger.Information("Logout: " + AppState.configs.currentUser.Name);
-
-            AppState.configs.currentUser = null;
-        }
         #endregion
 
         #endregion
 
         #region Help
-        private void msHelp_Click(object sender, EventArgs e)
-        {
-
-        }
-
-        private void miHelp_Click(object sender, EventArgs e)
-        {
-
-        }
-
-        private void miSupportOnline_Click(object sender, EventArgs e)
-        {
-            if (System.IO.File.Exists("TeamViewerQS_vi.exe"))
-            {
-                System.Diagnostics.Process.Start("TeamViewerQS_vi.exe");
-            }
-        }
-
         #region about
-        private void miAbout_Click(object sender, EventArgs e)
-        {
-            frmAbout frm = new frmAbout();
-            frm.ShowDialog();
-        }
         #endregion
         #endregion
         #endregion
@@ -765,13 +537,6 @@ namespace STM_KhaiThac_AnNinh.Forms.Main
 
         #endregion
 
-        #region đồng hồ trên thanh trạng thái
-        // Hiển thị giờ máy (không tự cộng giây theo timer nữa nên không bị lệch)
-        private void ServerTime_Tick(object sender, EventArgs e)
-        {
-            tsDateTime.Text = AppState.configs.ServerTimeNow.ToString("dd/MM/yyyy HH:mm:ss", System.Globalization.CultureInfo.InvariantCulture);
-        }
-        #endregion
 
         #region database reconnect worker
 
@@ -828,7 +593,6 @@ namespace STM_KhaiThac_AnNinh.Forms.Main
                         return;
                     }
 
-                    SetStatusStripMainDatabase(Color.Red);
                     // kết nối lại
                     AppState.configs.OpenMainDatabaseConnection();
                     Configuration.logger.Information("reconnect to main database");
@@ -836,7 +600,6 @@ namespace STM_KhaiThac_AnNinh.Forms.Main
                 else
                 {
                     countSoLanLoiKetNoi = 0;
-                    SetStatusStripMainDatabase(Color.Green);
                 }
             }
             catch (Exception ex)
@@ -846,28 +609,8 @@ namespace STM_KhaiThac_AnNinh.Forms.Main
         }
         #endregion
 
-        #region theardSafe for StatusStrip
-        // forecolor
-        delegate void SetStatusColorCallback(Color color);
-        private void SetStatusStripMainDatabase(Color color)
-        {
-            if (statusStrip1.InvokeRequired)
-            {
-                SetStatusColorCallback d = new SetStatusColorCallback(SetStatusStripMainDatabase);
-                this.Invoke(d, new object[] { color });
-            }
-            else
-            {
-                tsMainDatabaseStatus.ForeColor = color;
-            }
-        }
-        #endregion
 
         #endregion
-
-
-
-
 
         public static bool isHienDemThoiGian = false;
 
@@ -914,490 +657,14 @@ namespace STM_KhaiThac_AnNinh.Forms.Main
             }
         }
 
-        private void btnBaoCaoSuKienKhuonMat_Click(object sender, EventArgs e)
-        {
-            AppState.configs.isDangChayBaoCaoBieuDo = false;
-
-            SetActiveButton(sender);
-
-
-
-            bool exist = false;
-            foreach (Form frm in panelBaoCao.Controls)
-            {
-                if (frm is frmBCKhuonMat)
-                {
-                    frm.Show();
-                    exist = true;
-                }
-                else frm.Hide();
-            }
-            if (!exist)
-            {
-                frmBCKhuonMat f = new frmBCKhuonMat();
-
-                f.TopLevel = false;
-                f.FormBorderStyle = FormBorderStyle.None;
-                f.Dock = DockStyle.Fill;
-                panelBaoCao.Controls.Add(f);
-                f.Show();
-            }
-        }
-
-        private void btnBaoCaoAnhKhuonMat_Click_1(object sender, EventArgs e)
-        {
-
-        }
-
-        private void btnBaoCaoAnhKhuonMat_Click(object sender, EventArgs e)
-        {
-            AppState.configs.isDangChayBaoCaoBieuDo = false;
-            SetActiveButton(sender);
-
-            bool exist = false;
-            foreach (Form frm in panelBaoCao.Controls)
-            {
-                if (frm is frmBCKhuonMatAnh)
-                {
-                    frm.Show();
-                    exist = true;
-                }
-                else frm.Hide();
-            }
-            if (!exist)
-            {
-                frmBCKhuonMatAnh f = new frmBCKhuonMatAnh();
-                f.TopLevel = false;
-                f.FormBorderStyle = FormBorderStyle.None;
-                f.Dock = DockStyle.Fill;
-                panelBaoCao.Controls.Add(f);
-                f.Show();
-            }
-        }
-
-        private void btnBaoCaoDoiChieu_Click(object sender, EventArgs e)
-        {
-            AppState.configs.isDangChayBaoCaoBieuDo = false;
-
-            SetActiveButton(sender);
-
-            bool exist = false;
-            foreach (Form frm in panelBaoCao.Controls)
-            {
-                if (frm is frmBCKhuonMatDoiChieu)
-                {
-                    frm.Show();
-                    exist = true;
-                }
-                else frm.Hide();
-            }
-            if (!exist)
-            {
-                frmBCKhuonMatDoiChieu f = new frmBCKhuonMatDoiChieu();
-
-                f.TopLevel = false;
-                f.FormBorderStyle = FormBorderStyle.None;
-                f.Dock = DockStyle.Fill;
-                panelBaoCao.Controls.Add(f);
-                f.Show();
-            }
-        }
-
-
-        private void btnBaoCaoSuKienBienSo_Click(object sender, EventArgs e)
-        {
-            AppState.configs.isDangChayBaoCaoBieuDo = false;
-
-            SetActiveButton(sender);
-
-            bool exist = false;
-            foreach (Form frm in panelBaoCao.Controls)
-            {
-                if (frm is frmBCBienSo)
-                {
-                    frm.Show();
-                    exist = true;
-                }
-                else frm.Hide();
-            }
-            if (!exist)
-            {
-                frmBCBienSo f = new frmBCBienSo();
-                f.TopLevel = false;
-                f.FormBorderStyle = FormBorderStyle.None;
-                f.Dock = DockStyle.Fill;
-                panelBaoCao.Controls.Add(f);
-                f.Show();
-            }
-        }
-
-        private void btnBaoCaoAnhBienSo_Click(object sender, EventArgs e)
-        {
-            AppState.configs.isDangChayBaoCaoBieuDo = false;
-
-            SetActiveButton(sender);
-
-
-            bool exist = false;
-            foreach (Form frm in panelBaoCao.Controls)
-            {
-                if (frm is frmBCBienSoAnh)
-                {
-                    frm.Show();
-                    exist = true;
-                }
-                else frm.Hide();
-            }
-            if (!exist)
-            {
-                frmBCBienSoAnh f = new frmBCBienSoAnh();
-                f.TopLevel = false;
-                f.FormBorderStyle = FormBorderStyle.None;
-                f.Dock = DockStyle.Fill;
-                panelBaoCao.Controls.Add(f);
-                f.Show();
-            }
-        }
-
-
-        private void btnBaoCaoSuKienAnNinh_Click(object sender, EventArgs e)
-        {
-            AppState.configs.isDangChayBaoCaoBieuDo = false;
-
-            SetActiveButton(sender);
-
-            bool exist = false;
-            foreach (Form frm in panelBaoCao.Controls)
-            {
-                if (frm is frmBCAnNinh)
-                {
-                    frm.Show();
-                    exist = true;
-                }
-                else frm.Hide();
-            }
-            if (!exist)
-            {
-                frmBCAnNinh f = new frmBCAnNinh();
-                f.TopLevel = false;
-                f.FormBorderStyle = FormBorderStyle.None;
-                f.Dock = DockStyle.Fill;
-                panelBaoCao.Controls.Add(f);
-                f.Show();
-            }
-        }
-
-        private void btnBaoCaoAnhAnNinh_Click(object sender, EventArgs e)
-        {
-            AppState.configs.isDangChayBaoCaoBieuDo = false;
-            SetActiveButton(sender);
-
-            bool exist = false;
-            foreach (Form frm in panelBaoCao.Controls)
-            {
-                if (frm is frmBCAnNinhAnh)
-                {
-                    frm.Show();
-                    exist = true;
-                }
-                else frm.Hide();
-            }
-            if (!exist)
-            {
-                frmBCAnNinhAnh f = new frmBCAnNinhAnh();
-                f.TopLevel = false;
-                f.FormBorderStyle = FormBorderStyle.None;
-                f.Dock = DockStyle.Fill;
-                panelBaoCao.Controls.Add(f);
-                f.Show();
-            }
-        }
-
-
-        private void btnBaoCaoCapNhat_Click(object sender, EventArgs e)
-        {
-            AppState.configs.isDangChayBaoCaoBieuDo = false;
-
-            SetActiveButton(sender);
-
-            bool exist = false;
-            foreach (Form frm in panelBaoCao.Controls)
-            {
-                if (frm is frmBCCapNhat)
-                {
-                    frm.Show();
-                    exist = true;
-                }
-                else frm.Hide();
-            }
-            if (!exist)
-            {
-                frmBCCapNhat f = new frmBCCapNhat();
-                f.TopLevel = false;
-                f.FormBorderStyle = FormBorderStyle.None;
-                f.Dock = DockStyle.Fill;
-                panelBaoCao.Controls.Add(f);
-                f.Show();
-            }
-        }
-
-
-        private void btnBaoCaoLog_Click(object sender, EventArgs e)
-        {
-            AppState.configs.isDangChayBaoCaoBieuDo = false;
-
-            SetActiveButton(sender);
-
-
-            bool exist = false;
-            foreach (Form frm in panelBaoCao.Controls)
-            {
-                if (frm is frmBCLogHeThong)
-                {
-                    frm.Show();
-                    exist = true;
-                }
-                else frm.Hide();
-            }
-            if (!exist)
-            {
-                frmBCLogHeThong f = new frmBCLogHeThong();
-                f.TopLevel = false;
-                f.FormBorderStyle = FormBorderStyle.None;
-                f.Dock = DockStyle.Fill;
-                panelBaoCao.Controls.Add(f);
-                f.Show();
-            }
-        }
-
-        private void miDSNhanVien_Click(object sender, EventArgs e)
-        {
-        }
-
         #region Khong su dung
-        private void btnBaoCaoChamCong_Click(object sender, EventArgs e)
-        {
-            btnBaoCaoSuKienAnNinh.BackColor = Color.Transparent;
-            btnBaoCaoAnhKhuonMat.BackColor = Color.Transparent;
-            btnBaoCaoDoiChieu.BackColor = Color.Transparent;
-            btnBaoCaoLog.BackColor = Color.Transparent;
-            if (Screen.PrimaryScreen.Bounds.Width < 1900)
-            {
-                frmBaoCaoTongHop frm = new frmBaoCaoTongHop();
-                frm.ShowDialog();
-            }
-            else
-            {
-                bool exist = false;
-                foreach (Form frm in panelBaoCao.Controls)
-                {
-                    if (frm is frmBaoCaoTongHop)
-                    {
-                        frm.Show();
-                        exist = true;
-                    }
-                    else frm.Hide();
-                }
-                if (!exist)
-                {
-                    frmBaoCaoTongHop f = new frmBaoCaoTongHop();
-                    f.TopLevel = false;
-                    panelBaoCao.Controls.Add(f);
-                    f.Show();
-                }
-            }
-        }
-
-
-        private void btnBanDoSo_Click(object sender, EventArgs e)
-        {
-            AppState.configs.isDangChayBaoCaoBieuDo = false;
-            btnBaoCaoSuKienBienSo.BackColor = Color.Transparent;
-            btnBaoCaoSuKienKhuonMat.BackColor = Color.Transparent;
-            btnBaoCaoSuKienAnNinh.BackColor = Color.Transparent;
-            btnBaoCaoAnhKhuonMat.BackColor = Color.Transparent;
-            btnBaoCaoDoiChieu.BackColor = Color.Transparent;
-            btnBaoCaoLog.BackColor = Color.Transparent;
-
-
-
-            btnBaoCaoCapNhat.BackColor = Color.Transparent;
-
-
-            bool exist = false;
-            foreach (Form frm in panelBaoCao.Controls)
-            {
-                if (frm is frmBanDoSo)
-                {
-                    frm.Show();
-                    exist = true;
-                }
-                else frm.Hide();
-            }
-            if (!exist)
-            {
-                frmBanDoSo f = new frmBanDoSo();
-                f.TopLevel = false;
-                f.FormBorderStyle = FormBorderStyle.None;
-                f.Dock = DockStyle.Fill;
-                panelBaoCao.Controls.Add(f);
-                f.Show();
-            }
-        }
-
-        private void btnPhanTichVideo_Click(object sender, EventArgs e)
-        {
-            AppState.configs.isDangChayBaoCaoBieuDo = false;
-            btnBaoCaoSuKienAnNinh.BackColor = Color.Transparent;
-            btnBaoCaoSuKienBienSo.BackColor = Color.Transparent;
-            btnBaoCaoSuKienKhuonMat.BackColor = Color.Transparent;
-            btnBaoCaoAnhKhuonMat.BackColor = Color.Transparent;
-            btnBaoCaoDoiChieu.BackColor = Color.Transparent;
-            btnBaoCaoLog.BackColor = Color.Transparent;
-
-
-            btnBaoCaoCapNhat.BackColor = Color.Transparent;
-
-
-
-            if (Screen.PrimaryScreen.Bounds.Width < 1900)
-            {
-                frmPhanTichVideo2 frm = new frmPhanTichVideo2();
-                frm.ShowDialog();
-            }
-            else
-            {
-                bool exist = false;
-                foreach (Form frm in panelBaoCao.Controls)
-                {
-                    if (frm is frmPhanTichVideo2)
-                    {
-                        frm.Show();
-                        exist = true;
-                    }
-                    else frm.Hide();
-                }
-                if (!exist)
-                {
-                    frmPhanTichVideo2 f = new frmPhanTichVideo2();
-                    f.TopLevel = false;
-                    panelBaoCao.Controls.Add(f);
-                    f.Show();
-                }
-            }
-
-        }
-
-        private void btnTimNguoiTiepXucGan_Click(object sender, EventArgs e)
-        {
-            btnBaoCaoSuKienAnNinh.BackColor = Color.Transparent;
-            btnBaoCaoAnhKhuonMat.BackColor = Color.Transparent;
-            btnBaoCaoDoiChieu.BackColor = Color.Transparent;
-            btnBaoCaoLog.BackColor = Color.Transparent;
-
-
-
-            if (Screen.PrimaryScreen.Bounds.Width < 1900)
-            {
-                frmTimNguoiTiepXuc frm = new frmTimNguoiTiepXuc();
-                frm.ShowDialog();
-            }
-            else
-            {
-                bool exist = false;
-                foreach (Form frm in panelBaoCao.Controls)
-                {
-                    if (frm is frmTimNguoiTiepXuc)
-                    {
-                        frm.Show();
-                        exist = true;
-                    }
-                    else frm.Hide();
-                }
-                if (!exist)
-                {
-                    frmTimNguoiTiepXuc f = new frmTimNguoiTiepXuc();
-                    f.TopLevel = false;
-                    panelBaoCao.Controls.Add(f);
-                    f.Show();
-                }
-            }
-        }
         #endregion
-        private void cmiDanhSachDiemGS_Click(object sender, EventArgs e)
-        {
-            frmDanhSachDiemGS frm = new frmDanhSachDiemGS();
-
-            frm.ShowDialog(this);
-            if (frm.isCoThayDoi)
-            {
-                AppState.configs.LoadDiemGS();
-            }
-        }
-
-        private void cmiKhaiBaoKhuonMat_Click(object sender, EventArgs e)
-        {
-            frmDanhSachNguoiCB frm = new frmDanhSachNguoiCB();
-            frm.ShowDialog();
-            if (frm.isCoThayDoi)
-            {
-                AppState.configs.UpdateCapNhapThongTin();
-                //gui lenh cap nhat du lieu sang FaceVerifyBienBac
-                AppState.configs.isGuiLenhCapNhatThongTin = true;
-            }
-        }
-
-        private void cmiKhaiBaoBienSo_Click(object sender, EventArgs e)
-        {
-
-            frmDanhSachXeCB frm = new frmDanhSachXeCB();
-            frm.ShowDialog();
-            if (frm.isCoThayDoi)
-            {
-                AppState.configs.UpdateCapNhapThongTinBS();
-                //gui lenh cap nhat du lieu sang FaceVerifyBienBac
-                AppState.configs.isGuiLenhCapNhatThongTin = true;
-            }
-        }
-
-        private void miNguoiNhanCB_Click(object sender, EventArgs e)
-        {
-            using (var frm = new frmNotifyRecipients()) frm.ShowDialog(this);
-        }
-
-        private void miDuLieuHeThong_Click(object sender, EventArgs e)
-        {
-            frmDuLieuHeThong frm = new frmDuLieuHeThong();
-            frm.ShowDialog(this);
-
-            if (frm.isCoThayDoi)
-            {
-                //load lại lịch mở cửa
-                AppState.configs.LoadLichMoCuas();
-
-                AppState.configs.UpdateCapNhapThongTin();
-            }
-        }
-
         private void labelWelcome_DoubleClick(object sender, EventArgs e)
         {
             ////SendCapNhatThongTin();
 
             ////MessageBox.Show("cam an ninh");
         }
-
-        private void btnLiveMonitor_Click(object sender, EventArgs e)
-        {
-            AppState.configs.isDangChayBaoCaoBieuDo = false;
-
-            SetActiveButton(sender);
-
-            frmLiveMonitor f = new frmLiveMonitor();
-            f.FormBorderStyle = FormBorderStyle.Sizable;
-            f.Show();
-
-        }
-
 
         private void btnMinimize_Click(object sender, EventArgs e)
         {
@@ -1448,9 +715,6 @@ namespace STM_KhaiThac_AnNinh.Forms.Main
 
 
             AppState.configs.isDangChayBaoCaoBieuDo = false;
-
-
-
 
             bool exist = false;
             foreach (Form frm in panelBaoCao.Controls)
@@ -1673,8 +937,6 @@ namespace STM_KhaiThac_AnNinh.Forms.Main
             
             AppState.configs.isDangChayBaoCaoBieuDo = false;
 
-
-
             bool exist = false;
             foreach (Form frm in panelBaoCao.Controls)
             {
@@ -1761,11 +1023,11 @@ namespace STM_KhaiThac_AnNinh.Forms.Main
         #region new form
         private void CollapseMenu()
         {
-            if (panelMenu.Width == 230)
+            if (panelMenu.Width == 255)
             {
                 panelMenu.Width = 60;
-                panelBaoCao.Left = panelBaoCao.Left - 230 + 60;
-                panelBaoCao.Width = panelBaoCao.Width + 230 - 60;
+                panelBaoCao.Left = panelBaoCao.Left - 255 + 60;
+                panelBaoCao.Width = panelBaoCao.Width + 255 - 60;
                 labelWelcome.Font = new Font("Arial", 12,FontStyle.Bold);
                 foreach (Button menuButton in panelMenu.Controls.OfType<Button>())
                 {
@@ -1804,9 +1066,9 @@ namespace STM_KhaiThac_AnNinh.Forms.Main
             }
             else
             {
-                panelMenu.Width = 230;
-                panelBaoCao.Left = panelBaoCao.Left + 230 - 60;
-                panelBaoCao.Width = panelBaoCao.Width - 230 + 60;
+                panelMenu.Width = 255;
+                panelBaoCao.Left = panelBaoCao.Left + 255 - 60;
+                panelBaoCao.Width = panelBaoCao.Width - 255 + 60;
                 labelWelcome.Font = new Font("Arial", 24, FontStyle.Bold);
 
 
@@ -1820,21 +1082,21 @@ namespace STM_KhaiThac_AnNinh.Forms.Main
 
                 foreach (Button menuButton in panelSubMenuBaoCao.Controls.OfType<Button>())
                 {
-                    menuButton.Text = "   " + menuButton.Tag.ToString();
+                    menuButton.Text = "    " + menuButton.Tag.ToString();
                     menuButton.ImageAlign = ContentAlignment.MiddleLeft;
                     menuButton.Padding = new Padding(15, 0, 0, 0);
                 }
 
                 foreach (Button menuButton in panelSubMenuHeThong.Controls.OfType<Button>())
                 {
-                    menuButton.Text = "   " + menuButton.Tag.ToString();
+                    menuButton.Text = "    " + menuButton.Tag.ToString();
                     menuButton.ImageAlign = ContentAlignment.MiddleLeft;
                     menuButton.Padding = new Padding(15, 0, 0, 0);
                 }
 
                 foreach (Button menuButton in panelSubMenuDuLieu.Controls.OfType<Button>())
                 {
-                    menuButton.Text = "   " + menuButton.Tag.ToString();
+                    menuButton.Text = "    " + menuButton.Tag.ToString();
                     menuButton.ImageAlign = ContentAlignment.MiddleLeft;
                     menuButton.Padding = new Padding(15, 0, 0, 0);
 
@@ -1842,7 +1104,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Main
 
                 foreach (Button menuButton in panelSubMenuTroGiup.Controls.OfType<Button>())
                 {
-                    menuButton.Text = "   " + menuButton.Tag.ToString();
+                    menuButton.Text = "    " + menuButton.Tag.ToString();
                     menuButton.ImageAlign = ContentAlignment.MiddleLeft;
                     menuButton.Padding = new Padding(15, 0, 0, 0);
 
@@ -1971,6 +1233,8 @@ namespace STM_KhaiThac_AnNinh.Forms.Main
             panelSubMenuHeThong.Visible = false;
             panelSubMenuDuLieu.Visible = false;
             panelSubMenuTroGiup.Visible = false;
+            panelMenu.PerformLayout();   // thanh cuộn vừa mất: xếp lại menu cho đủ bề rộng
+            panelLogo.PerformLayout();   // ảnh logo không tự giãn khi form chưa hiện (lúc đang mở form đăng nhập)
         }
 
         private void AdjustForm()
@@ -2154,8 +1418,6 @@ namespace STM_KhaiThac_AnNinh.Forms.Main
 
         }
 
-
-
         private void icbDL_DSBienSoCB_Click(object sender, EventArgs e)
         {
 
@@ -2282,7 +1544,6 @@ namespace STM_KhaiThac_AnNinh.Forms.Main
 
             AppState.configs.isDangChayBaoCaoBieuDo = false;
 
-            SetActiveButton(sender);
 
             bool exist = false;
             foreach (Form frm in panelBaoCao.Controls)
@@ -2333,60 +1594,5 @@ namespace STM_KhaiThac_AnNinh.Forms.Main
             
         }
 
-        private void icbTrangThaiThietBi_Click(object sender, EventArgs e)
-        {
-            ActivateSubMenuButton(sender, StaticPool.SilverSeaColors.Color_SubMenuActive);
-
-            AppState.configs.isDangChayBaoCaoBieuDo = false;
-
-            bool exist = false;
-            foreach (Form frm in panelBaoCao.Controls)
-            {
-                if (frm is frmTrangThaiThietBi)
-                {
-                    frm.Show();
-                    exist = true;
-                }
-                else frm.Hide();
-            }
-            if (!exist)
-            {
-                frmTrangThaiThietBi f = new frmTrangThaiThietBi();
-
-                f.TopLevel = false;
-                f.FormBorderStyle = FormBorderStyle.None;
-                f.Dock = DockStyle.Fill;
-                panelBaoCao.Controls.Add(f);
-                f.Show();
-            }
-        }
-
-        private void icbBaoCaoTrangThaiTB_Click(object sender, EventArgs e)
-        {
-            ActivateSubMenuButton(sender, StaticPool.SilverSeaColors.Color_SubMenuActive);
-
-            AppState.configs.isDangChayBaoCaoBieuDo = false;
-
-            bool exist = false;
-            foreach (Form frm in panelBaoCao.Controls)
-            {
-                if (frm is frmBaoCaoCanhBao)
-                {
-                    frm.Show();
-                    exist = true;
-                }
-                else frm.Hide();
-            }
-            if (!exist)
-            {
-                frmBaoCaoCanhBao f = new frmBaoCaoCanhBao();
-
-                f.TopLevel = false;
-                f.FormBorderStyle = FormBorderStyle.None;
-                f.Dock = DockStyle.Fill;
-                panelBaoCao.Controls.Add(f);
-                f.Show();
-            }
-        }
     }
 }

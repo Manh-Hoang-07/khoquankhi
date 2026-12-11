@@ -7,6 +7,8 @@ var express     = require("express"),
 
 var router      = express.Router();
 const middleware = require("../middleware");
+const { vmsVideoLink } = require("../utils/vms");
+const { formatGps, videoOfImage, diskPath, imageLink: GetLinkAnh } = require("../utils/media");
 const { isLoggedIn, isLoggedInApi } = middleware;
 const { yeuCau, duocDung } = require("../middleware/quyen");
 const axios = require('axios').default;
@@ -19,7 +21,9 @@ var configFile = require("../config").web;
 // dịch vụ khuôn mặt ngoài (ghi đè bằng biến môi trường FACE_API_URL) và thời gian chờ tối đa
 const FACE_API_URL = (process.env.FACE_API_URL || 'http://10.82.160.131:8080').replace(/\/+$/, '');
 const FACE_TIMEOUT = 60000;
-const PLAYBACK_TIMEOUT = 10000;
+const FACE_HOST = new URL(FACE_API_URL).hostname;
+const FACE_DISK = "D:\\DuLieuAnhKM\\";
+router.use(function (req, res, next) { res.locals.faceHost = FACE_HOST; next(); });
 //quy đổi đội chính xác điểm số
 const a = (0.9*100 - 0.45*100) / (99 - 1);
 const b = 0.45 * 100 - 1 * a;
@@ -189,36 +193,6 @@ async function baocaokhuonmatTimKiem(req, res, from, to, opts, page, reqbody)
         dsdoituongs: dsdoituongs
     }));
 }
-
-function GetLinkAnh(path, ipMayXuLy, isIPNoiMang)
-{
-  try {
-    var path1 = path.substring(13);
-    var path2 = path.substring(15);
-    if (isCharNumber(path1[0]))
-        path2 = path1;
-
-    path2 = "http://" + ipMayXuLy + ":85/" + path2;
-    if (isIPNoiMang == false) {
-      if (ipMayXuLy + ":85" == configFile.ipBienSo.lan) {
-        path2 = path2.replace(configFile.ipBienSo.lan, configFile.ipBienSo.internet);
-      }
-      else if (ipMayXuLy + ":85" == configFile.ipKhuonMat.lan) {
-        path2 = path2.replace(configFile.ipKhuonMat.lan, configFile.ipKhuonMat.internet);
-      }
-      else if (ipMayXuLy + ":85" == configFile.ipAnNinh.lan) {
-        path2 = path2.replace(configFile.ipAnNinh.lan, configFile.ipAnNinh.internet);
-      }
-      else if (ipMayXuLy + ":85" == configFile.ipDenDo.lan) {
-        path2 = path2.replace(configFile.ipDenDo.lan, configFile.ipDenDo.internet);
-      }
-    }
-    return path2
-  } catch (err) {
-      console.log(err);
-      return path
-  }
-}
 function isCharNumber(c) {
   return c >= '0' && c <= '9';
 }
@@ -307,7 +281,7 @@ router.post("/veTrenAnhKhuonMat", isLoggedInApi, yeuCau("khuonMat"), timTheoAnhC
         vehicleImagePath = vehicleImagePath.replace(configFile.ipKhuonMat.internet, configFile.ipKhuonMat.lan);
       }
 
-      vehicleImagePath = vehicleImagePath.replace("http://10.82.160.131:85/", "D:\\DuLieuAnhKM\\");
+      vehicleImagePath = diskPath(vehicleImagePath, FACE_DISK);
 
       // tên bảng không còn lấy từ trình duyệt: luôn là tbl_face_events; id/tên file là tham số
       // (isDoiChieuThanhCong từ form là chuỗi 'true'/'false': chỉ 'true' mới là đối chiếu thành công)
@@ -319,7 +293,7 @@ router.post("/veTrenAnhKhuonMat", isLoggedInApi, yeuCau("khuonMat"), timTheoAnhC
         if (!isIPNoiMang) {
           fileAnhSQL = fileAnhSQL.replace(configFile.ipKhuonMat.internet, configFile.ipKhuonMat.lan);
         }
-        fileAnhSQL = fileAnhSQL.replace("http://10.82.160.131:85/", "D:\\DuLieuAnhKM\\");
+        fileAnhSQL = diskPath(fileAnhSQL, FACE_DISK);
         r = await events.faceDetail({ imageFile: fileAnhSQL }, false);
       } else {
         r = await events.faceDetail({ id: req.body.idevent }, isMatch);
@@ -329,7 +303,7 @@ router.post("/veTrenAnhKhuonMat", isLoggedInApi, yeuCau("khuonMat"), timTheoAnhC
         return;
       }
 
-      var ipMayXuLy = "10.82.160.131";
+      var ipMayXuLy = FACE_HOST;
       var chiTietJson = r.ChiTietJson;
       var datapost = {
          vehicleImagePath : vehicleImagePath,
@@ -433,16 +407,11 @@ router.post("/veTrenAnhKhuonMat", isLoggedInApi, yeuCau("khuonMat"), timTheoAnhC
          donViCanCanhBao : donViCanCanhBao,
          fileAnhTrungKhop : GetLinkAnh(fileAnhTrungKhop || "", ipMayXuLy, isIPNoiMang),
          diemDoiChieuHienThi : diemDoiChieuHienThi + "/" + diemDoiChieuGH,
-         fileRec: "",
+         // giống phần mềm khai thác: video là <ảnh toàn cảnh>.mp4
+         fileRec: await vmsVideoLink({ name: r.TenCam, ip: r.IPMayXuLy, at: db.formatTime(r.EventDateTime, "YYYY-MM-DD HH:mm:ss") })
+                  || (r.FileAnhGoc ? videoOfImage(GetLinkAnh(r.FileAnhGoc, r.IPMayXuLy, isIPNoiMang)) : ""),
+         gps: formatGps(r.ViDo, r.KinhDo),
          deltaTime : 0
-      }
-      var indexView100 = vehicleImagePath.indexOf('_View100ID_')
-      var indexBBAI = vehicleImagePath.indexOf("_BBAI");
-      var cameraID = vehicleImagePath.substring(indexView100 + 11, indexBBAI)
-      var datapostView100 = {
-         cameraID : cameraID,
-         dateStart : ngaygio,
-         dateStop: ngaygio
       }
 
       axios.post(FACE_API_URL + '/veTrenAnhKhuonMat0', datapost, { timeout: FACE_TIMEOUT })
@@ -452,42 +421,7 @@ router.post("/veTrenAnhKhuonMat", isLoggedInApi, yeuCau("khuonMat"), timTheoAnhC
         console.log('veTrenAnhKhuonMat0 lỗi: ' + error.message);
       });
 
-      axios.post('http://10.82.160.112:10243/view100/playback', datapostView100, { timeout: PLAYBACK_TIMEOUT })
-      .then(function (response) {
-        if (response.data != '') {
-
-          var dataRec = response.data.videoFiles[0];
-          var timestart = dataRec.creationTime;
-          var ipserver = dataRec.recordingServer.IPAddress;
-          var httpport = dataRec.recordingServer.HttpPort + 8;
-          var fileRec = "http://" + ipserver + ":" + httpport + "/record/" + dataRec.fileName;
-          if (!isIPNoiMang) {
-            for (var n = 1; n <= 7; n++) {
-              var vms = configFile["ipVMS" + n];
-              if (vms && fileRec.includes(vms.lan)) {
-                fileRec = fileRec.replace(vms.lan, vms.internet);
-                break;
-              }
-            }
-          }
-
-          var tg1 = moment(ngaygio).utc();
-          var tg2 = moment(timestart).utc();
-
-          var deltaTime = tg1.diff(tg2, 'seconds')
-
-          traloi.fileRec = fileRec;
-          traloi.deltaTime = deltaTime - 10
-          res.send(traloi);
-        }
-        else{
-          res.send(traloi);
-        }
-      })
-      .catch(function (error) {
-        console.log(error);
-          res.send(traloi);
-      });
+      res.send(traloi);
     }
     catch (err) {
         console.log(err);
@@ -499,12 +433,12 @@ async function doiChieuKhuonMat(req, res, listDateTimeTimKiems, reqbody)
 {
     const isIPNoiMang = CheckIpNoiMang(req.socket.remoteAddress);
     const pageSize = configFile.pageSize;
-    const ipMayXuLy = "10.82.160.131";
+    const ipMayXuLy = FACE_HOST;
 
     //trackBar1.Value phan tram chinh xac
     var nguongChinhXac = (req.body.rangenguongfacesearch * a + b)*0.01;
     var currentFileAnh_vector = req.body.fileAnhKMTimKiem.replace("KM.jpg", "DacDiemAI");
-    currentFileAnh_vector = currentFileAnh_vector.replace(isIPNoiMang ? "http://10.82.160.131:85" : "http://14.238.43.42:85", "D:/DuLieuAnhKM");
+    currentFileAnh_vector = diskPath(currentFileAnh_vector, FACE_DISK);
 
     var soThangLoi = 0;
     async function timMotThang(khoang)
@@ -719,7 +653,7 @@ router.post("/detectfacesearch", isLoggedInApi, yeuCau("doiChieu"), function(req
            key : process.env.FACE_API_KEY
         }
 
-        var ipMayXuLy = "10.82.160.131";
+        var ipMayXuLy = FACE_HOST;
         axios.post(FACE_API_URL + '/NhanDangKhuonMatAI0', datapost, { timeout: FACE_TIMEOUT })
         .then(function (response) {
           // console.log(response);

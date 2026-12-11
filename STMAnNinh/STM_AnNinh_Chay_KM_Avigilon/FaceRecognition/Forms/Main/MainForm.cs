@@ -32,6 +32,7 @@ using STM_AnNinh.Controls;
 using STM_AnNinh.Core;
 using STM_AnNinh.Forms.Records;
 using STM_AnNinh.Integration.Notify;
+using STM_AnNinh.Models.Users;
 
 #endregion
 
@@ -63,13 +64,14 @@ namespace STM_AnNinh.Forms.Main
                 Console.WriteLine(ex);
             }
             InitializeComponent();
+            InitializeHeaderActions();
             BatChongNhay();
             KhoiTaoEventForm();
 
             leftBoderBtn = new Panel();
             leftBoderBtn.Size = new System.Drawing.Size(3, icbHeThong.Height);
             panelMenu.Controls.Add(leftBoderBtn);
-            InitReportMenu();
+            UpdateReportMenuText();
             hideSubMenu();
 
             Configuration.logger.Information("########################################################################################");
@@ -98,6 +100,72 @@ namespace STM_AnNinh.Forms.Main
             this.labelWelcome.Text = "CMS-AIS";   // tiêu đề ở menu trái: cả 2 bản đều là CMS-AIS (tên đầy đủ theo bản chỉ hiện ở About)
             this.Text = StaticPool.SystemName;
         }
+
+        private void InitializeHeaderActions()
+        {
+            // Header shortcuts replace the same actions in the sidebar.
+            icbHT_DoiMatKhau.Visible = false;
+
+            Color menuIconColor = Color.FromArgb(0, 79, 159);
+            headerLoginItem.Image = FontAwesome.Sharp.FormsIconHelper.ToBitmap(
+                IconChar.RightToBracket, IconFont.Auto, 16, menuIconColor);
+            headerChangePasswordItem.Image = FontAwesome.Sharp.FormsIconHelper.ToBitmap(
+                IconChar.Key, IconFont.Auto, 16, menuIconColor);
+            headerLogoutItem.Image = FontAwesome.Sharp.FormsIconHelper.ToBitmap(
+                IconChar.RightFromBracket, IconFont.Auto, 16, menuIconColor);
+
+            chkHienThiAnh.Text = StaticPool.language == "en-US" ? "Show image" : "Hiển thị ảnh";
+            chkHienThiAnh.TextAlign = ContentAlignment.MiddleLeft;
+            panelTilebar.Resize += PanelTilebar_Resize;
+            PositionHeaderActions();
+            UpdateHeaderAccount(AppState.configs.currentUser);
+        }
+
+        private void PanelTilebar_Resize(object sender, EventArgs e) => PositionHeaderActions();
+
+        private void PositionHeaderActions()
+        {
+            int width = panelTilebar.ClientSize.Width;
+            chkHienThiAnh.Location = new Point(Math.Max(0, width - 330), 10);
+            headerAccountButton.Location = new Point(Math.Max(0, width - 212), 0);
+            headerLanguageButton.Location = new Point(Math.Max(0, width - 166), 0);
+        }
+
+        private void HeaderAccountButton_Click(object sender, EventArgs e)
+        {
+            bool english = StaticPool.language == "en-US";
+            headerLoginItem.Text = english ? "Log in" : "Đăng nhập";
+            headerChangePasswordItem.Text = english ? "Change password" : "Đổi mật khẩu";
+            headerLogoutItem.Text = english ? "Log out" : "Đăng xuất";
+            headerAccountMenu.Show(headerAccountButton,
+                new Point(headerAccountButton.Width, headerAccountButton.Height), ToolStripDropDownDirection.BelowLeft);
+        }
+
+        private void HeaderLanguageButton_Click(object sender, EventArgs e)
+        {
+            headerLanguageMenu.Show(headerLanguageButton,
+                new Point(headerLanguageButton.Width, headerLanguageButton.Height), ToolStripDropDownDirection.BelowLeft);
+        }
+
+        private void headerVietnameseItem_Click(object sender, EventArgs e) => ChangeHeaderLanguage("vi");
+        private void headerEnglishItem_Click(object sender, EventArgs e) => ChangeHeaderLanguage("en-US");
+
+        private void ChangeHeaderLanguage(string language)
+        {
+            ApplyLanguageChange(language);
+        }
+
+        private void UpdateHeaderAccount(User user)
+        {
+            if (headerAccountName == null) return;
+            bool loggedIn = user != null;
+            headerAccountName.Text = loggedIn ? (user.Name ?? "").Replace("&", "&&") : "";
+            headerAccountName.Available = loggedIn;
+            headerAccountSeparator.Available = loggedIn;
+            headerLoginItem.Available = !loggedIn;
+            headerChangePasswordItem.Available = loggedIn;
+            headerLogoutItem.Available = loggedIn;
+        }
         #endregion
 
         #region For customize form
@@ -109,19 +177,14 @@ namespace STM_AnNinh.Forms.Main
         private IconButton currentBtn;
         private Panel leftBoderBtn;
         private Form currentChildForm;
-        private const int MenuRong = 230;
-        private const int MenuHep = 60;
+        private bool menuHidden;
         private const int WM_SETREDRAW = 0x000B;
 
         [DllImport("user32.dll")]
         [return: MarshalAs(UnmanagedType.Bool)]
         private static extern bool IsWindowVisible(IntPtr hWnd);
 
-        // tạo sẵn một lần, không tạo Font mới mỗi lần ẩn/hiện menu
-        private readonly Font fontMenuHep = new Font("Arial", 9, FontStyle.Bold);
-        private readonly Font fontTieuDeRong = new Font("Arial", 24, FontStyle.Bold);
-        private readonly Font fontNguoiDungRong = new Font("Arial", 12, FontStyle.Bold);
-
+        /// <summary>Nút ☰: ẩn hẳn / hiện lại toàn bộ menu trái; vùng nội dung giãn ra theo.</summary>
         private void CollapseMenu()
         {
             // không vẽ trong lúc đang đổi để các khối chuyển cùng một lúc
@@ -129,43 +192,23 @@ namespace STM_AnNinh.Forms.Main
             bool khoaVe = this.IsHandleCreated && IsWindowVisible(this.Handle);
             if (khoaVe) SendMessage(this.Handle, WM_SETREDRAW, 0, 0);
 
-            Control[] cacKhung = { this, panelMenu, panelSubMenuHeThong, panelSubMenuDuLieu, panelSubMenuTroGiup };
-            foreach (Control khung in cacKhung) khung.SuspendLayout();
+            SuspendLayout();
             try
             {
-                bool thuGon = panelMenu.Width == MenuRong;
-                int doLech = (thuGon ? MenuHep : MenuRong) - panelMenu.Width;
-
-                panelMenu.Width += doLech;
-                // statusStrip1 neo theo form nên phải tự dời; tableLayoutPanelTong dock Fill nên tự co giãn
+                menuHidden = !menuHidden;
+                panelMenu.Visible = !menuHidden;
+                // statusStrip1 neo theo form nên phải tự dời; các khối dock Top / Fill tự co giãn
+                int doLech = menuHidden ? -panelMenu.Width : panelMenu.Width;
                 statusStrip1.SetBounds(statusStrip1.Left + doLech, statusStrip1.Top, statusStrip1.Width - doLech, statusStrip1.Height);
-
-                labelWelcome.Font = thuGon ? fontMenuHep : fontTieuDeRong;
-                lblUserName.Font = thuGon ? fontMenuHep : fontNguoiDungRong;
-
-                DatNutMenu(panelMenu, thuGon, 10);
-                DatNutMenu(panelSubMenuHeThong, thuGon, 15);
-                DatNutMenu(panelSubMenuDuLieu, thuGon, 15);
-                DatNutMenu(panelSubMenuTroGiup, thuGon, 15);
             }
             finally
             {
-                for (int i = cacKhung.Length - 1; i >= 0; i--) cacKhung[i].ResumeLayout(true);
+                ResumeLayout(true);
                 if (khoaVe)
                 {
                     SendMessage(this.Handle, WM_SETREDRAW, 1, 0);
                     this.Refresh();
                 }
-            }
-        }
-
-        private static void DatNutMenu(Panel khung, bool thuGon, int leTrai)
-        {
-            foreach (Button nut in khung.Controls.OfType<Button>())
-            {
-                nut.Text = thuGon ? "" : "   " + nut.Tag.ToString();
-                nut.ImageAlign = thuGon ? ContentAlignment.MiddleCenter : ContentAlignment.MiddleLeft;
-                nut.Padding = thuGon ? new Padding(0) : new Padding(leTrai, 0, 0, 0);
             }
         }
 
@@ -476,15 +519,6 @@ namespace STM_AnNinh.Forms.Main
                 Configuration.logger.Error("Không khởi động được NotifyService: " + ex.Message);
             }
 
-            if (StaticPool.language == "vi")
-            {
-                icbTG_NgonNgu.Tag = "English";
-            }
-            else
-            {
-                icbTG_NgonNgu.Tag = "Tiếng việt";
-            }
-
             if (StaticPool.language == "en-US")
             {
                 icbHeThong.Tag = "SYSTEM";
@@ -504,10 +538,6 @@ namespace STM_AnNinh.Forms.Main
                 icbTG_HDSD.Tag = "User manual";
                 icbTG_HoTroOnline.Tag = "Online support";
                 icbTG_GioiThieu.Tag = "About";
-                lblUserName.Tag = "Not Logged In";
-                icbDangNhap.Tag = "SIGN IN";
-                icbDangXuat.Tag = "LOG OUT";
-                icbThoat.Tag = "EXIT";
             }
             else
             {
@@ -528,13 +558,12 @@ namespace STM_AnNinh.Forms.Main
                 icbTG_HDSD.Tag = "Hướng dẫn sử dụng";
                 icbTG_HoTroOnline.Tag = "Hỗ trợ online";
                 icbTG_GioiThieu.Tag = "Giới thiệu";
-                lblUserName.Tag = "Chưa đăng nhập";
-                icbDangNhap.Tag = "Đăng nhập";
-                icbDangXuat.Tag = "Đăng xuất";
-                icbThoat.Tag = "Thoát";
             }
 
-            icbDL_NguoiNhanCB.Text = "   " + icbDL_NguoiNhanCB.Tag;
+            // chữ của các nút menu trái lấy theo Tag (đã đổi theo ngôn ngữ ở trên)
+            foreach (Panel khung in new[] { panelMenu, panelSubMenuHeThong, panelSubMenuDuLieu, panelSubMenuBaoCao, panelSubMenuTroGiup })
+                foreach (Button nut in khung.Controls.OfType<Button>().Where(b => b.Tag != null))
+                    nut.Text = "   " + nut.Tag;
 
             if (!StaticPool.showAbout)
             {
@@ -578,7 +607,6 @@ namespace STM_AnNinh.Forms.Main
             }
             #endregion
 
-            btnMenu_Click(null, null);
 
             Environment.CurrentDirectory = Application.StartupPath;
             // notify icon

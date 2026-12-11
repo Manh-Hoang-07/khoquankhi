@@ -57,7 +57,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Setup
 
 
                 // permission to save settings
-                btnSave.Enabled = AppState.configs.currentUser.Has("system.manage");
+                btnSave.Enabled = AppState.configs.currentUser.Has("system.option");
 
                 //// cho phép người sử dụng thu nhỏ chương trình xuống khay hệ thống
 
@@ -119,6 +119,14 @@ namespace STM_KhaiThac_AnNinh.Forms.Setup
 
                 #endregion
 
+                switch (AppState.configs.CheDoXoaDuLieu)
+                {
+                    case 1: radXoaTheoNgay.Checked = true; break;
+                    case 2: radXoaTran.Checked = true; break;
+                    default: radKhongXoa.Checked = true; break;
+                }
+                StaticPool.SetValue(numSoNgayXoaDuLieuTuDong, AppState.configs.soNgayTuDongXoaDuLieu);
+                StaticPool.SetValue(numDungLuongXoaTran, Math.Max(1, AppState.configs.dungLuongXoaTran));
                 chkSMS.Checked = false;   // kênh SMS đang ẩn
                 chkEmail.Checked = AppState.configs.isEmail;
                 LoadNotifyChannelFlags();
@@ -159,7 +167,20 @@ namespace STM_KhaiThac_AnNinh.Forms.Setup
             #region setting 1
             // Tự bật cùng Windows, khóa thu nhỏ, khởi động lại lúc 0 giờ: các ô này luôn ẩn ở app khai thác và không được nạp,
             // nên không ghi đè (trước đây mỗi lần Lưu đều ghi false, xóa cả khởi động cùng Windows).
-            // Xóa dữ liệu tự động và IO không dùng ở app khai thác (máy khai thác không lưu ảnh, không điều khiển IO): đã bỏ khỏi form.
+            // IO không dùng ở app khai thác (không điều khiển IO): đã bỏ khỏi form.
+
+            AppState.configs.CheDoXoaDuLieu = radXoaTheoNgay.Checked ? 1 : radXoaTran.Checked ? 2 : 0;
+            AppState.configs.soNgayTuDongXoaDuLieu = (int)numSoNgayXoaDuLieuTuDong.Value;
+            AppState.configs.dungLuongXoaTran = (int)numDungLuongXoaTran.Value;
+            if (AppState.configs.dungLuongXoaTran > 100) //100gb
+            {
+                double fullspace = 0;
+                if (AppState.configs.CheckDungLuongFullOCung("D", ref fullspace) && AppState.configs.dungLuongXoaTran > fullspace / 2)
+                {
+                    MessageBox.Show(Lang.T("Dung lượng xóa tràn lớn hơn nửa dung lượng ổ cứng !!!"));
+                    AppState.configs.dungLuongXoaTran = (int)(fullspace / 2);
+                }
+            }
 
             AppState.configs.apiFaceIP = txtAPIFaceIP.Text;
             AppState.configs.apiFacePort = (int)numAPIFacePort.Value;
@@ -292,18 +313,8 @@ namespace STM_KhaiThac_AnNinh.Forms.Setup
             }
         }
 
-        private void chkSMS_CheckedChanged(object sender, EventArgs e)
-        {
-            btnSMS.Visible = chkSMS.Checked;
-        }
-
-        private void chkEmail_CheckedChanged(object sender, EventArgs e)
-        {
-            btnEmail.Visible = chkEmail.Checked;
-        }
-
         // Ô tích bên ngoài = bật/tắt kênh (lưu trong CSDL: tbl_notify_channel_config, khóa "enabled"; CMS-AIS đọc để quyết định gửi).
-        // Nút bên cạnh mở form cấu hình riêng của kênh đó.
+        // App khai thác chỉ bật/tắt kênh, không cấu hình kênh ở đây.
         private void LoadNotifyChannelFlags()
         {
             try
@@ -334,26 +345,6 @@ namespace STM_KhaiThac_AnNinh.Forms.Setup
             {
                 MessageBox.Show(Lang.T("Không lưu được bật/tắt kênh thông báo: ") + ex.Message, Lang.T("Lỗi"), MessageBoxButtons.OK, MessageBoxIcon.Warning);
             }
-        }
-
-        private void chkZalo_CheckedChanged(object sender, EventArgs e)
-        {
-            btnZalo.Visible = chkZalo.Checked;
-        }
-
-        private void btnSMS_Click(object sender, EventArgs e)
-        {
-            using (var frm = new frmSmsSettings()) frm.ShowDialog(this);
-        }
-
-        private void btnEmail_Click(object sender, EventArgs e)
-        {
-            using (var frm = new frmEmailSettings()) frm.ShowDialog(this);
-        }
-
-        private void btnZalo_Click(object sender, EventArgs e)
-        {
-            using (var frm = new frmZaloSettings()) frm.ShowDialog(this);
         }
 
 

@@ -49,7 +49,7 @@ namespace STM_AnNinh.Controls
                 {
                     Configuration.ThayAnh(picAnhHienTai, napSanHienTai);
                 }
-                else if (File.Exists(value.PathImageAIObj))
+                else if (!string.IsNullOrEmpty(value.PathImageAIObj))
                 {
                     AppState.configs.LoadAnh(value.PathImageAIObj, picAnhHienTai);
                 }

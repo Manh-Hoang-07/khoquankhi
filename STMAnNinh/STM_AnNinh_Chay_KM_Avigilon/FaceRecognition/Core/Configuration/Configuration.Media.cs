@@ -251,33 +251,9 @@ namespace STM_AnNinh.Core
         /// </summary>
         public static Bitmap DocAnhThuNho(string path, int maxW = 320, int maxH = 240)
         {
-            try
-            {
-                if (string.IsNullOrEmpty(path) || !File.Exists(path))
-                    return null;
-                using (var luong = new FileStream(path, FileMode.Open, FileAccess.Read, FileShare.ReadWrite | FileShare.Delete))
-                using (Image goc = Image.FromStream(luong, false, false))
-                {
-                    double tyLe = Math.Min(1.0, Math.Min((double)maxW / goc.Width, (double)maxH / goc.Height));
-                    int w = Math.Max(1, (int)(goc.Width * tyLe));
-                    int h = Math.Max(1, (int)(goc.Height * tyLe));
-                    Bitmap nho = new Bitmap(w, h, PixelFormat.Format32bppPArgb);
-                    using (Graphics g = Graphics.FromImage(nho))
-                    {
-                        g.InterpolationMode = System.Drawing.Drawing2D.InterpolationMode.HighQualityBilinear;
-                        g.DrawImage(goc, 0, 0, w, h);
-                    }
-                    return nho;
-                }
-            }
-            catch (Exception ex)
-            {
-                logger.Warning("DocAnhThuNho " + path + ": " + ex.Message);
-                return null;
-            }
+            return STM_AnNinh.Core.Reports.ReportImages.LoadThumbnail(path, maxW, maxH);
         }
 
-        /// <summary>Gán ảnh mới cho PictureBox và giải phóng ảnh cũ (chỉ gọi trên luồng giao diện).</summary>
         public static void ThayAnh(PictureBox pic, Image anh)
         {
             Image cu = pic.Image;
@@ -286,73 +262,16 @@ namespace STM_AnNinh.Core
                 cu.Dispose();
         }
 
-        public void LoadAnh(string imgURL, PictureBox pic, string ipMayXuLy = "127.0.0.1")
+        /// <summary>Hiện ảnh lấy từ "IP máy chủ ảnh" (xem ReportImages.Locate).</summary>
+        public void LoadAnh(string imgURL, PictureBox pic)
         {
             try
             {
-                if (ipMayXuLy == IPMayChu)
-                {
-                    string path = imgURL;
-                    string path2 = path;
-                    if (ipMayXuLy != "" && ipMayXuLy != "127.0.0.1")
-                    {
-                        path2 = path.Substring(13);
-
-
-
-                        path2 = "http://" + ipMayXuLy + ":85/" + path2;
-                        pic.Load(path2);
-                    }
-                    else
-                        pic.Load(path2);
-                }
-                else
-                {
-                    bool useLoaddAsync = false;
-                    if (!useLoaddAsync)
-                    {
-                        pic.Load(imgURL);
-                    }
-                    else
-                    {
-                        pic.WaitOnLoad = false;
-                        pic.LoadAsync(imgURL);
-                    }
-                }
+                ThayAnh(pic, STM_AnNinh.Core.Reports.ReportImages.Load(imgURL));
             }
             catch (Exception ex)
             {
                 logger.Error(ex.ToString());
-            }
-        }
-
-
-
-
-
-
-        public Bitmap taiAnh(string path, string ipMayXuLy = "127.0.0.1")
-        {
-            try
-            {
-                Bitmap bmp = null;
-                if (path != "")
-                {
-
-
-                    string path2 = path.Substring(13);//mac dinh thu muc la DuLieuAnh
-
-
-                    path2 = "http://" + ipMayXuLy + ":85/" + path2;
-                    bmp = DownloadImage(path2, "", "");
-
-                }
-                return bmp;
-            }
-            catch (Exception ex)
-            {
-                logger.Error(ex.ToString());
-                return null;
             }
         }
 
@@ -591,15 +510,15 @@ namespace STM_AnNinh.Core
             return rect;
         }
 
-        public async Task hienAnh(string path, PictureBox pic, string ipMayXuLy = "127.0.0.1")
+        public async Task hienAnh(string path, PictureBox pic)
         {
             Action myaction = () => {
                 try
                 {
                     if (path != "" && path.Length > 15)
                     {
-                        // ảnh nằm trên máy xử lý khác: lấy qua web của máy đó (cổng 85) như phần mềm Khai Thác
-                        string path2 = STM_AnNinh.Core.Reports.ReportImages.ToLocalFile(path, ipMayXuLy);
+                        // ảnh không có ở máy này: lấy qua web của máy chủ ảnh (cổng 85) như phần mềm Khai Thác
+                        string path2 = STM_AnNinh.Core.Reports.ReportImages.ToLocalFile(path);
                         if (path2 == "") path2 = path;
 
                         pic.Load(path2);

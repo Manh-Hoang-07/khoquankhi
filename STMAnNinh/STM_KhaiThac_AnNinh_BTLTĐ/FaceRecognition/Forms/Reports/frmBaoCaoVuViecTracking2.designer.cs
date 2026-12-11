@@ -42,7 +42,6 @@
             this.ViDoColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.GhiChuColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.TrangThaiColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.btnVideo = new System.Windows.Forms.Button();
             this.textBox1 = new System.Windows.Forms.TextBox();
             this.button3 = new System.Windows.Forms.Button();
             this.panelChiTiet = new System.Windows.Forms.Panel();
@@ -58,6 +57,8 @@
             // 
             resources.ApplyResources(this.btnCopyAnh, "btnCopyAnh");
             this.btnCopyAnh.Name = "btnCopyAnh";
+            this.btnCopyAnh.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.btnCopyAnh.FlatStyle = System.Windows.Forms.FlatStyle.Standard;
             this.btnCopyAnh.UseVisualStyleBackColor = true;
             this.btnCopyAnh.Click += new System.EventHandler(this.btnCopyAnh_Click);
             // 
@@ -67,7 +68,6 @@
             this.dataGridView.AllowUserToAddRows = false;
             this.dataGridView.AllowUserToDeleteRows = false;
             this.dataGridView.AllowUserToResizeRows = false;
-            this.dataGridView.BackgroundColor = System.Drawing.Color.White;
             this.dataGridView.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             this.dataGridView.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] {
             this.STTColumn,
@@ -82,6 +82,14 @@
             this.GhiChuColumn,
             this.TrangThaiColumn});
             this.dataGridView.Name = "dataGridView";
+            this.dataGridView.BackgroundColor = System.Drawing.Color.White;
+            this.dataGridView.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.dataGridView.EnableHeadersVisualStyles = false;
+            this.dataGridView.GridColor = System.Drawing.Color.FromArgb(232, 236, 242);
+            this.dataGridView.ColumnHeadersDefaultCellStyle.BackColor = System.Drawing.Color.FromArgb(0, 79, 159);
+            this.dataGridView.ColumnHeadersDefaultCellStyle.ForeColor = System.Drawing.Color.White;
+            this.dataGridView.ColumnHeadersDefaultCellStyle.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Bold);
+            this.dataGridView.ColumnHeadersHeight = 32;
             this.dataGridView.ReadOnly = true;
             this.dataGridView.RowHeadersVisible = false;
             this.dataGridView.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
@@ -163,21 +171,18 @@
             this.TrangThaiColumn.Name = "TrangThaiColumn";
             this.TrangThaiColumn.ReadOnly = true;
             // 
-            // btnVideo
-            // 
-            resources.ApplyResources(this.btnVideo, "btnVideo");
-            this.btnVideo.Name = "btnVideo";
-            this.btnVideo.UseVisualStyleBackColor = true;
-            // 
             // textBox1
             // 
             resources.ApplyResources(this.textBox1, "textBox1");
             this.textBox1.Name = "textBox1";
+            this.textBox1.BorderStyle = System.Windows.Forms.BorderStyle.Fixed3D;
             // 
             // button3
             // 
             resources.ApplyResources(this.button3, "button3");
             this.button3.Name = "button3";
+            this.button3.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.button3.FlatStyle = System.Windows.Forms.FlatStyle.Standard;
             this.button3.UseVisualStyleBackColor = true;
             this.button3.Click += new System.EventHandler(this.button3_Click);
             // 
@@ -222,24 +227,26 @@
             // lblTieuDe
             // 
             resources.ApplyResources(this.lblTieuDe, "lblTieuDe");
-            this.lblTieuDe.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(2)))), ((int)(((byte)(68)))), ((int)(((byte)(141)))));
+            this.lblTieuDe.BackColor = System.Drawing.Color.FromArgb(0, 79, 159);
             this.lblTieuDe.ForeColor = System.Drawing.Color.White;
             this.lblTieuDe.Name = "lblTieuDe";
+            this.lblTieuDe.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Bold);
             // 
             // frmBaoCaoVuViecTracking2
             // 
             resources.ApplyResources(this, "$this");
-            this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
+            this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.None;
             this.Controls.Add(this.lblTieuDe);
             this.Controls.Add(this.panelChiTiet);
             this.Controls.Add(this.button3);
             this.Controls.Add(this.textBox1);
-            this.Controls.Add(this.btnVideo);
             this.Controls.Add(this.btnCopyAnh);
             this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedDialog;
             this.MaximizeBox = false;
             this.MinimizeBox = false;
             this.Name = "frmBaoCaoVuViecTracking2";
+            this.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.BackColor = System.Drawing.Color.White;
             this.ShowIcon = false;
             this.Load += new System.EventHandler(this.frmEventList_Load);
             ((System.ComponentModel.ISupportInitialize)(this.dataGridView)).EndInit();
@@ -253,7 +260,6 @@
         #endregion
         private System.Windows.Forms.Button btnCopyAnh;
         private System.Windows.Forms.DataGridView dataGridView;
-        private System.Windows.Forms.Button btnVideo;
         private System.Windows.Forms.TextBox textBox1;
         private System.Windows.Forms.Button button3;
         private System.Windows.Forms.Panel panelChiTiet;

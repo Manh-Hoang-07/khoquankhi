@@ -120,9 +120,6 @@
   <data name="&gt;&gt;chkDatLamAnhChinh.Name" xml:space="preserve">
     <value>chkDatLamAnhChinh</value>
   </data>
-  <data name="&gt;&gt;lblSizeAnh.Parent" xml:space="preserve">
-    <value>$this</value>
-  </data>
   <data name="chkDatLamAnhChinh.Text" xml:space="preserve">
     <value>Đặt làm ảnh chính</value>
   </data>
@@ -138,9 +135,6 @@
   </data>
   <assembly alias="mscorlib" name="mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089" />
   <data name="radChonTheoFileAnh.AutoSize" type="System.Boolean, mscorlib">
-    <value>True</value>
-  </data>
-  <data name="lblSizeAnh.AutoSize" type="System.Boolean, mscorlib">
     <value>True</value>
   </data>
   <data name="btnHuyBo.Font" type="System.Drawing.Font, System.Drawing">
@@ -186,9 +180,6 @@
   <data name="picFileAnh.Size" type="System.Drawing.Size, System.Drawing">
     <value>417, 452</value>
   </data>
-  <data name="lblSizeAnh.TabIndex" type="System.Int32, mscorlib">
-    <value>193</value>
-  </data>
   <data name="&gt;&gt;btnMoFile.Name" xml:space="preserve">
     <value>btnMoFile</value>
   </data>
@@ -206,9 +197,6 @@
   </data>
   <data name="&gt;&gt;lblTieuDe.Name" xml:space="preserve">
     <value>lblTieuDe</value>
-  </data>
-  <data name="&gt;&gt;lblSizeAnh.Name" xml:space="preserve">
-    <value>lblSizeAnh</value>
   </data>
   <data name="&gt;&gt;btnMoFile.Type" xml:space="preserve">
     <value>System.Windows.Forms.Button, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
@@ -239,9 +227,6 @@
   </data>
   <data name="&gt;&gt;lblTieuDe.Type" xml:space="preserve">
     <value>System.Windows.Forms.Label, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </data>
-  <data name="lblSizeAnh.TextAlign" type="System.Drawing.ContentAlignment, System.Drawing">
-    <value>MiddleRight</value>
   </data>
   <data name="&gt;&gt;btnDongY.Parent" xml:space="preserve">
     <value>$this</value>
@@ -276,9 +261,6 @@
   <data name="&gt;&gt;label1.Name" xml:space="preserve">
     <value>label1</value>
   </data>
-  <data name="&gt;&gt;lblSizeAnh.Type" xml:space="preserve">
-    <value>System.Windows.Forms.Label, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </data>
   <data name="btnHuyBo.Text" xml:space="preserve">
     <value>Hủy bỏ</value>
   </data>
@@ -299,9 +281,6 @@
   </data>
   <data name="btnDongY.Location" type="System.Drawing.Point, System.Drawing">
     <value>505, 502</value>
-  </data>
-  <data name="lblSizeAnh.Visible" type="System.Boolean, mscorlib">
-    <value>False</value>
   </data>
   <data name="chkDatLamAnhChinh.AutoSize" type="System.Boolean, mscorlib">
     <value>True</value>
@@ -335,12 +314,6 @@
   </data>
   <data name="picFileAnh.Location" type="System.Drawing.Point, System.Drawing">
     <value>104, 37</value>
-  </data>
-  <data name="lblSizeAnh.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
-    <value>NoControl</value>
-  </data>
-  <data name="lblSizeAnh.Size" type="System.Drawing.Size, System.Drawing">
-    <value>122, 17</value>
   </data>
   <data name="&gt;&gt;picAnhKM.Type" xml:space="preserve">
     <value>System.Windows.Forms.PictureBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
@@ -414,12 +387,6 @@
   <data name="btnHuyBo.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
     <value>NoControl</value>
   </data>
-  <data name="lblSizeAnh.Location" type="System.Drawing.Point, System.Drawing">
-    <value>528, 450</value>
-  </data>
-  <data name="&gt;&gt;lblSizeAnh.ZOrder" xml:space="preserve">
-    <value>7</value>
-  </data>
   <data name="btnDongY.FlatStyle" type="System.Windows.Forms.FlatStyle, System.Windows.Forms">
     <value>Flat</value>
   </data>
@@ -458,9 +425,6 @@
   </data>
   <data name="radChonTheoFileAnh.Font" type="System.Drawing.Font, System.Drawing">
     <value>Segoe UI, 9.75pt</value>
-  </data>
-  <data name="lblSizeAnh.Text" xml:space="preserve">
-    <value>Cỡ ảnh : 1080x1920</value>
   </data>
   <data name="&gt;&gt;label1.Type" xml:space="preserve">
     <value>System.Windows.Forms.Label, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
@@ -509,9 +473,6 @@
   </data>
   <data name="lblTieuDe.TabIndex" type="System.Int32, mscorlib">
     <value>79</value>
-  </data>
-  <data name="lblSizeAnh.Font" type="System.Drawing.Font, System.Drawing">
-    <value>Segoe UI, 9.75pt</value>
   </data>
   <data name="btnMoFile.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
     <value>NoControl</value>

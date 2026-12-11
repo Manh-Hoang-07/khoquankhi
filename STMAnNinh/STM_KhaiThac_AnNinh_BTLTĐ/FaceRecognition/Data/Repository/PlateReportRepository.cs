@@ -7,20 +7,6 @@ using STM_KhaiThac_AnNinh.Models.Results;
 
 namespace STM_KhaiThac_AnNinh.Data.Repository
 {
-    /// <summary>Thống kê một biển số trong khoảng thời gian.</summary>
-    public sealed class PlateStat
-    {
-        public string Plate;
-        public long Count;
-        public DateTime First;
-        public DateTime Last;
-        public string VehicleType = "";
-        public string PlateColor = "";
-        /// <summary>Số lượt khớp danh sách cảnh báo.</summary>
-        public long Matched;
-        public List<int> CameraIds = new List<int>();
-    }
-
     /// <summary>Số liệu thống kê chi tiết biển số theo kỳ hoặc camera.</summary>
     public sealed class PlateBreakdown
     {
@@ -183,62 +169,6 @@ namespace STM_KhaiThac_AnNinh.Data.Repository
             var r = client.Count<BienSoLuuES>(c => c.Index(Nest.Indices.Index(idx)).IgnoreUnavailable().Query(BuildQuery(f)));
             if (!r.IsValid) throw new InvalidOperationException(Lang.T("Đếm biển số trên Elasticsearch lỗi: ") + r.DebugInformation);
             return r.Count;
-        }
-
-        /// <summary>Các biển số xuất hiện nhiều nhất (tối đa top biển), kèm số biển khác nhau trong khoảng thời gian.</summary>
-        public List<PlateStat> TopPlates(ReportFilter f, int top, out long distinctPlates)
-        {
-            distinctPlates = 0;
-            var list = new List<PlateStat>();
-            string[] idx = Indices(f);
-            if (idx.Length == 0) return list;
-            top = Math.Max(1, Math.Min(top, 5000));
-
-            var r = client.Search<BienSoLuuES>(s => s
-                .Index(Nest.Indices.Index(idx)).IgnoreUnavailable().Size(0)
-                .Query(BuildQuery(f))
-                .Aggregations(a => a
-                    .Cardinality("distinct", c => c.Field(x => x.PlateNumber.Suffix("keyword")))
-                    .Terms("pl", t => t
-                        .Field(x => x.PlateNumber.Suffix("keyword"))
-                        .Size(top)
-                        .Order(o => o.CountDescending())
-                        .Aggregations(aa => aa
-                            .Min("first", m => m.Field(x => x.EventDateTime))
-                            .Max("last", m => m.Field(x => x.EventDateTime))
-                            .Terms("cams", c => c.Field(x => x.CamID).Size(20))
-                            .Terms("vt", c => c.Field(x => x.VehicleTypeByAI.Suffix("keyword")).Size(1))
-                            .Terms("pc", c => c.Field(x => x.MauBien).Size(1))
-                            .Filter("alert", fl => fl.Filter(q => q.Term(x => x.IsDoiChieuThanhCong, true)))))));
-            Check(r);
-
-            var card = r.Aggregations.Cardinality("distinct");
-            if (card != null && card.Value.HasValue) distinctPlates = (long)card.Value.Value;
-
-            foreach (var b in r.Aggregations.Terms("pl").Buckets)
-            {
-                var st = new PlateStat { Plate = b.Key, Count = b.DocCount ?? 0 };
-                var mn = b.Min("first");
-                var mx = b.Max("last");
-                if (mn != null && mn.Value.HasValue) st.First = FromEsMillis(mn.Value.Value);
-                if (mx != null && mx.Value.HasValue) st.Last = FromEsMillis(mx.Value.Value);
-                var vt = b.Terms("vt");
-                if (vt != null && vt.Buckets.Count > 0) st.VehicleType = PlateCodes.VehicleTypeName(vt.Buckets.First().Key);
-                var pc = b.Terms("pc");
-                int pcode;
-                if (pc != null && pc.Buckets.Count > 0 && int.TryParse(pc.Buckets.First().Key, out pcode)) st.PlateColor = PlateCodes.PlateColorName(pcode);
-                var al = b.Filter("alert");
-                st.Matched = al != null ? al.DocCount : 0;
-                var cams = b.Terms("cams");
-                if (cams != null)
-                    foreach (var c in cams.Buckets)
-                    {
-                        int id;
-                        if (int.TryParse(c.Key, out id)) st.CameraIds.Add(id);
-                    }
-                list.Add(st);
-            }
-            return list;
         }
 
         /// <summary>Câu truy vấn theo bộ lọc (chụp giá trị lúc gọi). Luôn bỏ các bản ghi đã xác nhận xóa.</summary>

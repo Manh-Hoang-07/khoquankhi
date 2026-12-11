@@ -6,9 +6,9 @@ using STM_AnNinh.Data.Repository;
 namespace STM_AnNinh.Core
 {
     /// <summary>
-    /// Cấu hình riêng của máy xử lý lưu trong CSDL (tbl_machine_settings, tbl_machine_layouts) thay cho configFile\setting.config.
-    /// Lần đầu máy chưa có dòng nào trong CSDL thì chép giá trị đang có (đọc từ setting.config) lên CSDL.
-    /// setting.config vẫn được ghi để giữ RememberLogin và làm bản dự phòng khi không đọc được CSDL.
+    /// Cấu hình riêng của máy xử lý lưu trong CSDL (tbl_machine_settings, tbl_machine_layouts) thay cho configFile\appsettings.json.
+    /// Lần đầu máy chưa có dòng nào trong CSDL thì chép giá trị đang có (đọc từ appsettings.json) lên CSDL.
+    /// appsettings.json vẫn được ghi để giữ RememberLogin và làm bản dự phòng khi không đọc được CSDL.
     /// </summary>
     public partial class Configuration
     {
@@ -162,7 +162,7 @@ namespace STM_AnNinh.Core
             return Math.Round((decimal)Math.Max(0, Math.Min(100, v)), 2);
         }
 
-        /// <summary>Đọc cấu hình và bố cục của máy từ CSDL (ghi đè giá trị đọc từ setting.config). Lần đầu thì chép lên CSDL.</summary>
+        /// <summary>Đọc cấu hình và bố cục của máy từ CSDL (ghi đè giá trị đọc từ appsettings.json). Lần đầu thì chép lên CSDL.</summary>
         void NapCauHinhMay()
         {
             int? id = MayXuLyDangChay;
@@ -174,7 +174,7 @@ namespace STM_AnNinh.Core
                 if (d.Count == 0)
                 {
                     Repo.MachineSettings.SaveAll(id.Value, LayCauHinhMay());
-                    logger.Information("Đã chép cấu hình máy (setting.config) lên CSDL cho máy xử lý " + id.Value);
+                    logger.Information("Đã chép cấu hình máy (appsettings.json) lên CSDL cho máy xử lý " + id.Value);
                 }
                 else
                 {
@@ -204,7 +204,7 @@ namespace STM_AnNinh.Core
             }
             catch (Exception ex)
             {
-                logger.Warning("Không đọc được cấu hình máy xử lý từ CSDL, dùng setting.config: " + ex.Message);
+                logger.Warning("Không đọc được cấu hình máy xử lý từ CSDL, dùng appsettings.json: " + ex.Message);
             }
         }
 

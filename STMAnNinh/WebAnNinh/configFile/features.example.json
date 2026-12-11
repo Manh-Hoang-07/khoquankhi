@@ -1,0 +1,12 @@
+{
+  "FaceRecognition": false,
+  "LicensePlate": true,
+  "FireSmoke": true,
+  "Crowd": false,
+  "RestrictedArea": false,
+  "Weapon": false,
+  "Fall": false,
+  "CameraTamper": false,
+  "Fight": false,
+  "PersonLeftPosition": false
+}

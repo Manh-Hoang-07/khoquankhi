@@ -1,7 +1,7 @@
 // Tài khoản đăng nhập web: dùng CHUNG login/password với phần mềm C# (tbl_users.login, tbl_users.password).
 //  - login: tên đăng nhập dạng chữ thường (vd. admin).
 //  - password: chuỗi băm PBKDF2-SHA256 "pbkdf2$sha256$<lặp>$<muối b64>$<băm b64>" (cùng định dạng PasswordHasher của phần mềm C#).
-//    Phần mềm C# là nơi tạo/đổi tài khoản; web chỉ đọc. Dữ liệu cũ (login/mật khẩu mã hóa) do phần mềm C# tự chuyển khi khởi động.
+//    Phần mềm C# là nơi tạo tài khoản; web chỉ đọc, trừ việc người dùng tự đổi mật khẩu. Dữ liệu cũ (login/mật khẩu mã hóa) do phần mềm C# tự chuyển khi khởi động.
 const crypto = require("crypto");
 const catalog = require("../db/catalog");
 
@@ -13,7 +13,7 @@ function pbkdf2(password, salt, iterations, length) {
 	});
 }
 
-// Băm mật khẩu (dùng cho test/công cụ; phần mềm C# là nơi tạo/đổi mật khẩu)
+// Băm mật khẩu (cùng định dạng phần mềm C#, nên mật khẩu đổi trên web dùng được ở phần mềm)
 async function HashPassword(password) {
 	var salt = crypto.randomBytes(16), iterations = 210000;
 	var key = await pbkdf2(password, salt, iterations, 32);

@@ -50,7 +50,7 @@ namespace STM_AnNinh.Core
         public static string databaseConfigFile = Application.StartupPath + @"\configFile\database.config";    
 
         private string configDirectory = Application.StartupPath + @"\configFile";
-        private string appSettingFile = Application.StartupPath + @"\configFile\setting.config";
+        private string appSettingsFile = Application.StartupPath + @"\configFile\" + AppSettingsFile.FileName;
         #endregion
 
         #region database connection info

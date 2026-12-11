@@ -49,30 +49,31 @@
             this.btnCancel.DialogResult = System.Windows.Forms.DialogResult.Cancel;
             resources.ApplyResources(this.btnCancel, "btnCancel");
             this.btnCancel.Name = "btnCancel";
-            this.btnCancel.Font = new System.Drawing.Font("Segoe UI", 9.5F);
+            this.btnCancel.Font = new System.Drawing.Font("Segoe UI", 9F);
             this.btnCancel.FlatStyle = System.Windows.Forms.FlatStyle.Standard;
+            this.btnCancel.UseVisualStyleBackColor = true;
             this.btnCancel.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right;
             this.btnCancel.Location = new System.Drawing.Point(197, 11);
             this.btnCancel.Size = new System.Drawing.Size(88, 27);
-            this.btnCancel.UseVisualStyleBackColor = true;
             // 
             // btnOK
             // 
             this.btnOK.DialogResult = System.Windows.Forms.DialogResult.OK;
             resources.ApplyResources(this.btnOK, "btnOK");
             this.btnOK.Name = "btnOK";
-            this.btnOK.Font = new System.Drawing.Font("Segoe UI", 9.5F);
+            this.btnOK.Font = new System.Drawing.Font("Segoe UI", 9F);
             this.btnOK.FlatStyle = System.Windows.Forms.FlatStyle.Standard;
+            this.btnOK.UseVisualStyleBackColor = true;
             this.btnOK.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right;
             this.btnOK.Location = new System.Drawing.Point(103, 11);
             this.btnOK.Size = new System.Drawing.Size(88, 27);
-            this.btnOK.UseVisualStyleBackColor = true;
             this.btnOK.Click += new System.EventHandler(this.btnOK_Click);
             // 
             // chkCam1
             // 
             resources.ApplyResources(this.chkCam1, "chkCam1");
             this.chkCam1.Name = "chkCam1";
+            this.chkCam1.FlatStyle = System.Windows.Forms.FlatStyle.Standard;
             this.chkCam1.Location = new System.Drawing.Point(12, 11);
             this.chkCam1.UseVisualStyleBackColor = true;
             // 
@@ -80,6 +81,7 @@
             // 
             resources.ApplyResources(this.chkCam2, "chkCam2");
             this.chkCam2.Name = "chkCam2";
+            this.chkCam2.FlatStyle = System.Windows.Forms.FlatStyle.Standard;
             this.chkCam2.Location = new System.Drawing.Point(12, 39);
             this.chkCam2.UseVisualStyleBackColor = true;
             // 
@@ -87,6 +89,7 @@
             // 
             resources.ApplyResources(this.chkCam3, "chkCam3");
             this.chkCam3.Name = "chkCam3";
+            this.chkCam3.FlatStyle = System.Windows.Forms.FlatStyle.Standard;
             this.chkCam3.Location = new System.Drawing.Point(12, 67);
             this.chkCam3.UseVisualStyleBackColor = true;
             // 
@@ -94,6 +97,7 @@
             // 
             resources.ApplyResources(this.chkCam4, "chkCam4");
             this.chkCam4.Name = "chkCam4";
+            this.chkCam4.FlatStyle = System.Windows.Forms.FlatStyle.Standard;
             this.chkCam4.Location = new System.Drawing.Point(12, 95);
             this.chkCam4.UseVisualStyleBackColor = true;
             // 
@@ -101,6 +105,7 @@
             // 
             resources.ApplyResources(this.chkCam5, "chkCam5");
             this.chkCam5.Name = "chkCam5";
+            this.chkCam5.FlatStyle = System.Windows.Forms.FlatStyle.Standard;
             this.chkCam5.Location = new System.Drawing.Point(164, 11);
             this.chkCam5.UseVisualStyleBackColor = true;
             // 
@@ -108,6 +113,7 @@
             // 
             resources.ApplyResources(this.chkCam6, "chkCam6");
             this.chkCam6.Name = "chkCam6";
+            this.chkCam6.FlatStyle = System.Windows.Forms.FlatStyle.Standard;
             this.chkCam6.Location = new System.Drawing.Point(164, 39);
             this.chkCam6.UseVisualStyleBackColor = true;
             // 
@@ -115,6 +121,7 @@
             // 
             resources.ApplyResources(this.chkCam7, "chkCam7");
             this.chkCam7.Name = "chkCam7";
+            this.chkCam7.FlatStyle = System.Windows.Forms.FlatStyle.Standard;
             this.chkCam7.Location = new System.Drawing.Point(164, 67);
             this.chkCam7.UseVisualStyleBackColor = true;
             // 
@@ -122,6 +129,7 @@
             // 
             resources.ApplyResources(this.chkCam8, "chkCam8");
             this.chkCam8.Name = "chkCam8";
+            this.chkCam8.FlatStyle = System.Windows.Forms.FlatStyle.Standard;
             this.chkCam8.Location = new System.Drawing.Point(164, 95);
             this.chkCam8.UseVisualStyleBackColor = true;
             // 
@@ -129,6 +137,7 @@
             // 
             resources.ApplyResources(this.chkTatCa, "chkTatCa");
             this.chkTatCa.Name = "chkTatCa";
+            this.chkTatCa.FlatStyle = System.Windows.Forms.FlatStyle.Standard;
             this.chkTatCa.Location = new System.Drawing.Point(12, 153);
             this.chkTatCa.UseVisualStyleBackColor = true;
             // 
@@ -157,7 +166,7 @@
             // 
             resources.ApplyResources(this, "$this");
             this.ClientSize = new System.Drawing.Size(301, 187);
-            this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
+            this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.None;
             this.Controls.Add(this.chkTatCa);
             this.Controls.Add(this.chkCam8);
             this.Controls.Add(this.chkCam7);
@@ -172,6 +181,8 @@
             this.MaximizeBox = false;
             this.MinimizeBox = false;
             this.Name = "frmChonCamMoCua";
+            this.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.BackColor = System.Drawing.Color.White;
             this.Load += new System.EventHandler(this.frmEditPlateNumber_Load);
             this.ResumeLayout(false);
             this.PerformLayout();

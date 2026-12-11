@@ -1,13 +1,14 @@
 using System;
 using System.IO;
 using System.Text;
+using System.Windows.Forms;
 using Newtonsoft.Json;
 
 namespace STM_AnNinh.Core
 {
     /// <summary>
     /// Bật/tắt các chức năng AI của máy này (true = hiện, false = ẩn). Lưu ở
-    /// %ProgramData%\STM\STM_AnNinh_KM\features.json, cạnh connection.json; sửa tay rồi mở lại chương trình.
+    /// configFile\features.json (cùng chỗ với appsettings.json); sửa tay rồi mở lại chương trình.
     /// Giá trị mặc định lấy từ các cờ isCo* trong <see cref="StaticPool"/>.
     /// </summary>
     public class FeatureConfig
@@ -63,8 +64,21 @@ namespace STM_AnNinh.Core
         {
             get
             {
-                return Path.Combine(Edition.ConfigDir, "features.json");
+                return Path.Combine(Application.StartupPath, "configFile", "features.json");
             }
+        }
+
+        /// <summary>Bản trước lưu ở %ProgramData% (<see cref="Edition.ConfigDir"/>): chuyển về configFile một lần rồi xóa file cũ.</summary>
+        static void MoveFromProgramData(string path)
+        {
+            string old = Path.Combine(Edition.ConfigDir, "features.json");
+            if (File.Exists(path) || !File.Exists(old)) return;
+
+            Directory.CreateDirectory(Path.GetDirectoryName(path));
+            File.Copy(old, path);
+            StaticPool.SaveToLogFile("Đã chuyển " + old + " sang " + path);
+            try { File.Delete(old); }
+            catch (Exception ex) { StaticPool.SaveToLogFile("Không xóa được " + old + ": " + ex.Message); }
         }
 
         /// <summary>
@@ -76,6 +90,7 @@ namespace STM_AnNinh.Core
             try
             {
                 string path = FilePath;
+                MoveFromProgramData(path);
                 if (!File.Exists(path))
                 {
                     Save(FeatureConfig.FromStaticPool());

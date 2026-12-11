@@ -28,6 +28,8 @@ namespace STM_KhaiThac_AnNinh.Controls.Reports
             this.btnLast3Days = new System.Windows.Forms.Button();
             this.btnThisWeek = new System.Windows.Forms.Button();
             this.btnThisMonth = new System.Windows.Forms.Button();
+            this.btnCustom = new System.Windows.Forms.Button();
+            this.flowCustom = new System.Windows.Forms.FlowLayoutPanel();
             this.flowKind = new System.Windows.Forms.FlowLayoutPanel();
             this.lblKind = new System.Windows.Forms.Label();
             this.cbxKind = new System.Windows.Forms.ComboBox();
@@ -43,6 +45,7 @@ namespace STM_KhaiThac_AnNinh.Controls.Reports
             this.flowRoot.SuspendLayout();
             this.flowQuick.SuspendLayout();
             this.flowKind.SuspendLayout();
+            this.flowCustom.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.numYear)).BeginInit();
             this.SuspendLayout();
             //
@@ -70,6 +73,7 @@ namespace STM_KhaiThac_AnNinh.Controls.Reports
             this.flowQuick.Controls.Add(this.btnLast3Days);
             this.flowQuick.Controls.Add(this.btnThisWeek);
             this.flowQuick.Controls.Add(this.btnThisMonth);
+            this.flowQuick.Controls.Add(this.btnCustom);
             this.flowQuick.Location = new System.Drawing.Point(0, 0);
             this.flowQuick.Margin = new System.Windows.Forms.Padding(0, 0, 0, 4);
             this.flowQuick.Name = "flowQuick";
@@ -90,9 +94,9 @@ namespace STM_KhaiThac_AnNinh.Controls.Reports
             // btnToday
             //
             this.btnToday.AutoSize = true;
-            this.btnToday.Margin = new System.Windows.Forms.Padding(0, 0, 4, 0);
+            this.btnToday.Margin = new System.Windows.Forms.Padding(0, 1, 4, 0);
             this.btnToday.Name = "btnToday";
-            this.btnToday.Size = new System.Drawing.Size(70, 26);
+            this.btnToday.Size = new System.Drawing.Size(70, 25);
             this.btnToday.TabIndex = 1;
             this.btnToday.Tag = STM_KhaiThac_AnNinh.Core.Reports.QuickRange.Today;
             this.btnToday.Text = "Hôm nay";
@@ -102,9 +106,9 @@ namespace STM_KhaiThac_AnNinh.Controls.Reports
             // btnYesterday
             //
             this.btnYesterday.AutoSize = true;
-            this.btnYesterday.Margin = new System.Windows.Forms.Padding(0, 0, 4, 0);
+            this.btnYesterday.Margin = new System.Windows.Forms.Padding(0, 1, 4, 0);
             this.btnYesterday.Name = "btnYesterday";
-            this.btnYesterday.Size = new System.Drawing.Size(70, 26);
+            this.btnYesterday.Size = new System.Drawing.Size(70, 25);
             this.btnYesterday.TabIndex = 2;
             this.btnYesterday.Tag = STM_KhaiThac_AnNinh.Core.Reports.QuickRange.Yesterday;
             this.btnYesterday.Text = "Hôm qua";
@@ -114,9 +118,9 @@ namespace STM_KhaiThac_AnNinh.Controls.Reports
             // btnLast3Days
             //
             this.btnLast3Days.AutoSize = true;
-            this.btnLast3Days.Margin = new System.Windows.Forms.Padding(0, 0, 4, 0);
+            this.btnLast3Days.Margin = new System.Windows.Forms.Padding(0, 1, 4, 0);
             this.btnLast3Days.Name = "btnLast3Days";
-            this.btnLast3Days.Size = new System.Drawing.Size(85, 26);
+            this.btnLast3Days.Size = new System.Drawing.Size(85, 25);
             this.btnLast3Days.TabIndex = 3;
             this.btnLast3Days.Tag = STM_KhaiThac_AnNinh.Core.Reports.QuickRange.Last3Days;
             this.btnLast3Days.Text = "3 ngày trước";
@@ -126,9 +130,9 @@ namespace STM_KhaiThac_AnNinh.Controls.Reports
             // btnThisWeek
             //
             this.btnThisWeek.AutoSize = true;
-            this.btnThisWeek.Margin = new System.Windows.Forms.Padding(0, 0, 4, 0);
+            this.btnThisWeek.Margin = new System.Windows.Forms.Padding(0, 1, 4, 0);
             this.btnThisWeek.Name = "btnThisWeek";
-            this.btnThisWeek.Size = new System.Drawing.Size(70, 26);
+            this.btnThisWeek.Size = new System.Drawing.Size(70, 25);
             this.btnThisWeek.TabIndex = 4;
             this.btnThisWeek.Tag = STM_KhaiThac_AnNinh.Core.Reports.QuickRange.ThisWeek;
             this.btnThisWeek.Text = "Tuần này";
@@ -138,14 +142,25 @@ namespace STM_KhaiThac_AnNinh.Controls.Reports
             // btnThisMonth
             //
             this.btnThisMonth.AutoSize = true;
-            this.btnThisMonth.Margin = new System.Windows.Forms.Padding(0, 0, 4, 0);
+            this.btnThisMonth.Margin = new System.Windows.Forms.Padding(0, 1, 4, 0);
             this.btnThisMonth.Name = "btnThisMonth";
-            this.btnThisMonth.Size = new System.Drawing.Size(70, 26);
+            this.btnThisMonth.Size = new System.Drawing.Size(70, 25);
             this.btnThisMonth.TabIndex = 5;
             this.btnThisMonth.Tag = STM_KhaiThac_AnNinh.Core.Reports.QuickRange.ThisMonth;
             this.btnThisMonth.Text = "Tháng này";
             this.btnThisMonth.UseVisualStyleBackColor = true;
             this.btnThisMonth.Click += new System.EventHandler(this.btnQuick_Click);
+            //
+            // btnCustom
+            //
+            this.btnCustom.AutoSize = true;
+            this.btnCustom.Margin = new System.Windows.Forms.Padding(0, 1, 4, 0);
+            this.btnCustom.Name = "btnCustom";
+            this.btnCustom.Size = new System.Drawing.Size(70, 25);
+            this.btnCustom.TabIndex = 6;
+            this.btnCustom.Text = "Tùy chọn";
+            this.btnCustom.UseVisualStyleBackColor = true;
+            this.btnCustom.Click += new System.EventHandler(this.btnCustom_Click);
             //
             // flowKind
             //
@@ -156,10 +171,7 @@ namespace STM_KhaiThac_AnNinh.Controls.Reports
             this.flowKind.Controls.Add(this.cbxMonth);
             this.flowKind.Controls.Add(this.cbxQuarter);
             this.flowKind.Controls.Add(this.numYear);
-            this.flowKind.Controls.Add(this.lblFromTo);
-            this.flowKind.Controls.Add(this.dtpFrom);
-            this.flowKind.Controls.Add(this.lblArrow);
-            this.flowKind.Controls.Add(this.dtpTo);
+            this.flowKind.Controls.Add(this.flowCustom);
             this.flowKind.Location = new System.Drawing.Point(0, 30);
             this.flowKind.Margin = new System.Windows.Forms.Padding(0, 0, 0, 4);
             this.flowKind.Name = "flowKind";
@@ -182,7 +194,8 @@ namespace STM_KhaiThac_AnNinh.Controls.Reports
             this.cbxKind.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             this.cbxKind.FormattingEnabled = true;
             this.cbxKind.Name = "cbxKind";
-            this.cbxKind.Size = new System.Drawing.Size(95, 23);
+            this.cbxKind.Font = new System.Drawing.Font("Segoe UI", 9.5F);
+            this.cbxKind.Size = new System.Drawing.Size(95, 25);
             this.cbxKind.TabIndex = 1;
             this.cbxKind.SelectedIndexChanged += new System.EventHandler(this.cbxKind_SelectedIndexChanged);
             //
@@ -191,6 +204,7 @@ namespace STM_KhaiThac_AnNinh.Controls.Reports
             this.dtpAnchor.CustomFormat = "dd/MM/yyyy";
             this.dtpAnchor.Format = System.Windows.Forms.DateTimePickerFormat.Custom;
             this.dtpAnchor.Name = "dtpAnchor";
+            this.dtpAnchor.Font = new System.Drawing.Font("Segoe UI", 9.75F);
             this.dtpAnchor.Size = new System.Drawing.Size(110, 23);
             this.dtpAnchor.TabIndex = 2;
             this.dtpAnchor.ValueChanged += new System.EventHandler(this.Input_Changed);
@@ -200,7 +214,8 @@ namespace STM_KhaiThac_AnNinh.Controls.Reports
             this.cbxMonth.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             this.cbxMonth.FormattingEnabled = true;
             this.cbxMonth.Name = "cbxMonth";
-            this.cbxMonth.Size = new System.Drawing.Size(90, 23);
+            this.cbxMonth.Font = new System.Drawing.Font("Segoe UI", 9.5F);
+            this.cbxMonth.Size = new System.Drawing.Size(90, 25);
             this.cbxMonth.TabIndex = 3;
             this.cbxMonth.SelectedIndexChanged += new System.EventHandler(this.Input_Changed);
             //
@@ -209,7 +224,8 @@ namespace STM_KhaiThac_AnNinh.Controls.Reports
             this.cbxQuarter.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             this.cbxQuarter.FormattingEnabled = true;
             this.cbxQuarter.Name = "cbxQuarter";
-            this.cbxQuarter.Size = new System.Drawing.Size(80, 23);
+            this.cbxQuarter.Font = new System.Drawing.Font("Segoe UI", 9.5F);
+            this.cbxQuarter.Size = new System.Drawing.Size(80, 25);
             this.cbxQuarter.TabIndex = 4;
             this.cbxQuarter.SelectedIndexChanged += new System.EventHandler(this.Input_Changed);
             //
@@ -218,10 +234,25 @@ namespace STM_KhaiThac_AnNinh.Controls.Reports
             this.numYear.Maximum = new decimal(new int[] { 2100, 0, 0, 0 });
             this.numYear.Minimum = new decimal(new int[] { 2000, 0, 0, 0 });
             this.numYear.Name = "numYear";
+            this.numYear.Font = new System.Drawing.Font("Segoe UI", 9.75F);
             this.numYear.Size = new System.Drawing.Size(65, 23);
             this.numYear.TabIndex = 5;
             this.numYear.Value = new decimal(new int[] { 2000, 0, 0, 0 });
             this.numYear.ValueChanged += new System.EventHandler(this.Input_Changed);
+            //
+            // flowCustom
+            //
+            this.flowCustom.AutoSize = true;
+            this.flowCustom.AutoSizeMode = System.Windows.Forms.AutoSizeMode.GrowAndShrink;
+            this.flowCustom.Controls.Add(this.lblFromTo);
+            this.flowCustom.Controls.Add(this.dtpFrom);
+            this.flowCustom.Controls.Add(this.lblArrow);
+            this.flowCustom.Controls.Add(this.dtpTo);
+            this.flowCustom.Margin = new System.Windows.Forms.Padding(0);
+            this.flowCustom.Name = "flowCustom";
+            this.flowCustom.Size = new System.Drawing.Size(360, 28);
+            this.flowCustom.TabIndex = 6;
+            this.flowCustom.WrapContents = false;
             //
             // lblFromTo
             //
@@ -237,6 +268,7 @@ namespace STM_KhaiThac_AnNinh.Controls.Reports
             this.dtpFrom.CustomFormat = "dd/MM/yyyy HH:mm:ss";
             this.dtpFrom.Format = System.Windows.Forms.DateTimePickerFormat.Custom;
             this.dtpFrom.Name = "dtpFrom";
+            this.dtpFrom.Font = new System.Drawing.Font("Segoe UI", 9.75F);
             this.dtpFrom.Size = new System.Drawing.Size(150, 23);
             this.dtpFrom.TabIndex = 7;
             this.dtpFrom.ValueChanged += new System.EventHandler(this.Input_Changed);
@@ -255,6 +287,7 @@ namespace STM_KhaiThac_AnNinh.Controls.Reports
             this.dtpTo.CustomFormat = "dd/MM/yyyy HH:mm:ss";
             this.dtpTo.Format = System.Windows.Forms.DateTimePickerFormat.Custom;
             this.dtpTo.Name = "dtpTo";
+            this.dtpTo.Font = new System.Drawing.Font("Segoe UI", 9.75F);
             this.dtpTo.Size = new System.Drawing.Size(150, 23);
             this.dtpTo.TabIndex = 9;
             this.dtpTo.ValueChanged += new System.EventHandler(this.Input_Changed);
@@ -262,7 +295,7 @@ namespace STM_KhaiThac_AnNinh.Controls.Reports
             // lblRange
             //
             this.lblRange.AutoSize = true;
-            this.lblRange.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Bold);
+            this.lblRange.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
             this.lblRange.ForeColor = System.Drawing.Color.FromArgb(0, 79, 159);
             this.lblRange.Margin = new System.Windows.Forms.Padding(0, 2, 0, 2);
             this.lblRange.Name = "lblRange";
@@ -282,6 +315,8 @@ namespace STM_KhaiThac_AnNinh.Controls.Reports
             this.flowRoot.PerformLayout();
             this.flowQuick.ResumeLayout(false);
             this.flowQuick.PerformLayout();
+            this.flowCustom.ResumeLayout(false);
+            this.flowCustom.PerformLayout();
             this.flowKind.ResumeLayout(false);
             this.flowKind.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.numYear)).EndInit();
@@ -300,6 +335,8 @@ namespace STM_KhaiThac_AnNinh.Controls.Reports
         private System.Windows.Forms.Button btnLast3Days;
         private System.Windows.Forms.Button btnThisWeek;
         private System.Windows.Forms.Button btnThisMonth;
+        private System.Windows.Forms.Button btnCustom;
+        private System.Windows.Forms.FlowLayoutPanel flowCustom;
         private System.Windows.Forms.FlowLayoutPanel flowKind;
         private System.Windows.Forms.Label lblKind;
         private System.Windows.Forms.ComboBox cbxKind;

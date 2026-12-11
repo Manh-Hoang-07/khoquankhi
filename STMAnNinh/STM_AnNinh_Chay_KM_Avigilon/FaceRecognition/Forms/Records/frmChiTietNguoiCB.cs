@@ -147,8 +147,8 @@ namespace STM_AnNinh.Forms.Records
                             //đổi ảnh chính mới
                             if (jsonAnhXeThang.fileAnh != "")
                             {
-                                AppState.configs.LoadAnh(jsonAnhXeThang.fileAnh, picAnhDoiTuongChinh, Configuration.IPMayChu);
-                                AppState.configs.LoadAnh(jsonAnhXeThang.fileAnh + "KM.jpg", picAnhKMChinh, Configuration.IPMayChu);
+                                AppState.configs.LoadAnh(jsonAnhXeThang.fileAnh, picAnhDoiTuongChinh);
+                                AppState.configs.LoadAnh(jsonAnhXeThang.fileAnh + "KM.jpg", picAnhKMChinh);
                             }
                         }
 
@@ -432,8 +432,8 @@ namespace STM_AnNinh.Forms.Records
                         //đổi ảnh chính mới
                         if (frm.JsonAnhKhuonMat.fileAnh != "")
                         {
-                            AppState.configs.LoadAnh(frm.JsonAnhKhuonMat.fileAnh, picAnhDoiTuongChinh, Configuration.IPMayChu);
-                            AppState.configs.LoadAnh(frm.JsonAnhKhuonMat.fileAnh + "KM.jpg", picAnhKMChinh, Configuration.IPMayChu);
+                            AppState.configs.LoadAnh(frm.JsonAnhKhuonMat.fileAnh, picAnhDoiTuongChinh);
+                            AppState.configs.LoadAnh(frm.JsonAnhKhuonMat.fileAnh + "KM.jpg", picAnhKMChinh);
                         }
                     }
 
@@ -441,8 +441,8 @@ namespace STM_AnNinh.Forms.Records
 
                     if (loaiAnh == "")
                     {
-                        AppState.configs.LoadAnh(frm.JsonAnhKhuonMat.fileAnh, picAnhDoiTuongPhu, Configuration.IPMayChu);
-                        AppState.configs.LoadAnh(frm.JsonAnhKhuonMat.fileAnh + "KM.jpg", picAnhKMPhu, Configuration.IPMayChu);
+                        AppState.configs.LoadAnh(frm.JsonAnhKhuonMat.fileAnh, picAnhDoiTuongPhu);
+                        AppState.configs.LoadAnh(frm.JsonAnhKhuonMat.fileAnh + "KM.jpg", picAnhKMPhu);
                     }
 
                     HienAnhThumbnail();
@@ -471,8 +471,8 @@ namespace STM_AnNinh.Forms.Records
                 if (dataGridViewKM.CurrentRow.Cells["LoaiAnhColumn"].Value.ToString() == "")
                 {
                     string fileAnh = dataGridViewKM.CurrentRow.Cells["FileAnhColumn"].Value.ToString();
-                    AppState.configs.LoadAnh(fileAnh, picAnhDoiTuongPhu, Configuration.IPMayChu);
-                    AppState.configs.LoadAnh(fileAnh + "KM.jpg", picAnhKMPhu, Configuration.IPMayChu);
+                    AppState.configs.LoadAnh(fileAnh, picAnhDoiTuongPhu);
+                    AppState.configs.LoadAnh(fileAnh + "KM.jpg", picAnhKMPhu);
                 }
 
                 if (isEdit) btnSuaAnhKM_Click(null, null);
@@ -518,8 +518,8 @@ namespace STM_AnNinh.Forms.Records
                         //đổi ảnh chính mới
                         if (frm.JsonAnhKhuonMat.fileAnh != "" && File.Exists(frm.JsonAnhKhuonMat.fileAnh))
                         {
-                            AppState.configs.LoadAnh(frm.JsonAnhKhuonMat.fileAnh, picAnhDoiTuongChinh, Configuration.IPMayChu);
-                            AppState.configs.LoadAnh(frm.JsonAnhKhuonMat.fileAnh + "KM.jpg", picAnhKMChinh, Configuration.IPMayChu);
+                            AppState.configs.LoadAnh(frm.JsonAnhKhuonMat.fileAnh, picAnhDoiTuongChinh);
+                            AppState.configs.LoadAnh(frm.JsonAnhKhuonMat.fileAnh + "KM.jpg", picAnhKMChinh);
                         }
                     }
                     byte[] dacdiemAnh = null;
@@ -534,8 +534,8 @@ namespace STM_AnNinh.Forms.Records
 
                     if (loaiAnh == "")
                     {
-                        AppState.configs.LoadAnh(frm.JsonAnhKhuonMat.fileAnh, picAnhDoiTuongPhu, Configuration.IPMayChu);
-                        AppState.configs.LoadAnh(frm.JsonAnhKhuonMat.fileAnh + "KM.jpg", picAnhKMPhu, Configuration.IPMayChu);
+                        AppState.configs.LoadAnh(frm.JsonAnhKhuonMat.fileAnh, picAnhDoiTuongPhu);
+                        AppState.configs.LoadAnh(frm.JsonAnhKhuonMat.fileAnh + "KM.jpg", picAnhKMPhu);
                     }
 
                     HienAnhThumbnail();
@@ -558,8 +558,8 @@ namespace STM_AnNinh.Forms.Records
                     dataGridViewKM.Rows.RemoveAt(dataGridViewKM.CurrentRow.Index);
                     if (dataGridViewKM.RowCount > 0)
                     {
-                        AppState.configs.LoadAnh(dataGridViewKM.Rows[dataGridViewKM.RowCount - 1].Cells["FileAnhColumn"].Value.ToString(), picAnhDoiTuongPhu, Configuration.IPMayChu);
-                        AppState.configs.LoadAnh(dataGridViewKM.Rows[dataGridViewKM.RowCount - 1].Cells["FileAnhColumn"].Value.ToString() + "KM.jpg", picAnhKMPhu, Configuration.IPMayChu);
+                        AppState.configs.LoadAnh(dataGridViewKM.Rows[dataGridViewKM.RowCount - 1].Cells["FileAnhColumn"].Value.ToString(), picAnhDoiTuongPhu);
+                        AppState.configs.LoadAnh(dataGridViewKM.Rows[dataGridViewKM.RowCount - 1].Cells["FileAnhColumn"].Value.ToString() + "KM.jpg", picAnhKMPhu);
                     }
 
                     HienAnhThumbnail();

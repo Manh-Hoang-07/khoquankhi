@@ -53,6 +53,9 @@ namespace STM_CanhBao.Controls
         /// <summary>Chỉ xem (dùng ở form Người dùng: quyền do Vai trò quyết định).</summary>
         public bool ViewOnly { get; set; }
 
+        static string RowKey(PermissionRecord p) { return p.Resource == "system" ? p.Code : p.Resource; }
+        static string ColumnAction(PermissionRecord p) { return p.Resource == "system" ? "manage" : p.Action; }
+
         static bool En { get { return StaticPool.language == "en-US"; } }
 
         // nhóm theo menu chính của ứng dụng, theo thứ tự hiển thị
@@ -81,14 +84,40 @@ namespace STM_CanhBao.Controls
                     label = En ? "User management" : "Quản lý người dùng";
                     tip = En ? "Opens: User management." : "Mở: Quản lý người dùng.";
                     break;
-                case "system":
+                case "system.option":
                     group = "system";
-                    label = En ? "System configuration" : "Cấu hình hệ thống";
-                    tip = En ? "Opens: Options." : "Mở: Tùy chọn (cấu hình hệ thống).";
+                    label = En ? "System options" : "Tùy chọn hệ thống";
+                    tip = En ? "Allows saving the system options." : "Cho phép lưu tùy chọn hệ thống.";
                     break;
-                case "log_report":
-                    label = En ? "Alert report" : "Báo cáo cảnh báo";
-                    tip = En ? "View: opens the Report menu (alert report)." : "Xem: mở menu Báo cáo (báo cáo cảnh báo).";
+                case "system.connection":
+                    group = "system";
+                    label = En ? "Database & processing machines" : "Cấu hình CSDL, máy xử lý";
+                    tip = En ? "Database settings and processing machines (CMS-AIS)." : "Cấu hình CSDL và danh mục máy xử lý (CMS-AIS).";
+                    break;
+                case "notify":
+                    group = "system";
+                    label = En ? "Notifications & recipients" : "Thông báo, người nhận";
+                    tip = En ? "Email / SMS / Zalo settings and alert recipients." : "Cài đặt Email / SMS / Zalo và người nhận cảnh báo.";
+                    break;
+                case "system_log":
+                    group = "system";
+                    label = En ? "System log report" : "Báo cáo nhật ký hệ thống";
+                    tip = En ? "View the log report (exploitation application)." : "Xem báo cáo nhật ký (phần mềm Khai Thác).";
+                    break;
+                case "checkpoint":
+                    group = "data";
+                    label = En ? "Monitoring points & system data" : "Điểm giám sát, dữ liệu hệ thống";
+                    tip = En ? "Add, edit, delete monitoring points, locations, schedules." : "Thêm, sửa, xóa điểm giám sát, địa điểm, lịch.";
+                    break;
+                case "device":
+                    group = "data";
+                    label = En ? "Device declaration" : "Khai báo thiết bị";
+                    tip = En ? "IO boxes, technical cabinets, monitored computers." : "Bộ IO, tủ kỹ thuật, máy tính cần giám sát.";
+                    break;
+                case "device_alert_report":
+                    group = "report";
+                    label = En ? "Device alert report" : "Báo cáo cảnh báo thiết bị";
+                    tip = En ? "View the device alert report." : "Xem báo cáo cảnh báo thiết bị.";
                     break;
                 case "employee":
                     group = "data";
@@ -142,10 +171,10 @@ namespace STM_CanhBao.Controls
                     foreach (string c in selected)
                         if (!all.Any(x => x.Code == c)) hiddenKept.Add(c);
 
-                var actions = all.Select(p => p.Action).Distinct()
+                var actions = all.Select(ColumnAction).Distinct()
                     .OrderBy(a => { int i = Array.IndexOf(ActionOrder, a); return i < 0 ? int.MaxValue : i; })
                     .ThenBy(a => a, StringComparer.Ordinal).ToList();
-                var resources = all.Select(p => p.Resource).Distinct().ToList(); // giữ thứ tự khai báo trong DB
+                var resources = all.Select(RowKey).Distinct().ToList(); // giữ thứ tự khai báo trong DB
 
                 var colName = new DataGridViewTextBoxColumn { Name = "colResource", HeaderText = En ? "Function" : "Chức năng", ReadOnly = true, FillWeight = 220 };
                 colName.SortMode = DataGridViewColumnSortMode.NotSortable;
@@ -188,7 +217,7 @@ namespace STM_CanhBao.Controls
                     row.Cells[0].ToolTipText = info.Tip;
                     for (int i = 0; i < actions.Count; i++)
                     {
-                        PermissionRecord p = all.FirstOrDefault(x => x.Resource == res && x.Action == actions[i]);
+                        PermissionRecord p = all.FirstOrDefault(x => RowKey(x) == res && ColumnAction(x) == actions[i]);
                         if (p == null)
                         {
                             // không có quyền này cho chức năng này: ô xám, không thao tác được

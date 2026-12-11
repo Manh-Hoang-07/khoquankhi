@@ -37,6 +37,9 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports
 {
     public partial class frmBCBienSo : Form
     {
+        // khoảng thời gian đang tìm kiếm
+        DateTime rangeFrom = DateTime.Now, rangeTo = DateTime.Now;
+        readonly PictureBox picTemp = new PictureBox();   // chỉ dùng để nạp ảnh từ đường dẫn
         string fileAnhBienSo = "";
         string fileAnhPhuongTien = "";
         string fileAnhToanCanh = "";
@@ -74,6 +77,8 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports
         public frmBCBienSo()
         {
             InitializeComponent();
+            STM_KhaiThac_AnNinh.Controls.Reports.ReportUi.FitHeight(panelFilter, flowFilter);
+            STM_KhaiThac_AnNinh.Controls.Reports.ReportUi.BindSortButton(btnSort, menuSort, cbxSapXep_BS);
             Lang.Apply(this);
             ApplyLanguage();
             FillFilterLists();
@@ -117,8 +122,8 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports
             btnFind.Text = "Search"; btnXuatExcell.Text = "Export Excel"; btnPDF.Text = "Export PDF";
             btnHienChonTracking.Text = "Select tracking"; btnLayLaiDuLieu.Text = "Restore data";
             lblTieuDe.Text = "Event image";
-            btnLui.Text = "‹ Back"; btnTien.Text = "Next ›"; btnBatZoom.Text = "Zoom"; btnVideo.Text = "View video";
-            btnCopyAnh.Text = cmiCopyAnh.Text = "Save image"; btnCopyAnhGoc.Text = "Save original";
+            btnBatZoom.Text = "Large view"; btnVideo.Text = "View video";
+            btnCopyAnh.Text = cmiCopyAnh.Text = "Save image"; btnCopyAnhGoc.Text = "Save original"; btnSaveImage.Text = "Save image"; btnDetail.Text = "Details"; btnRegPlate.Text = "Register alert plate";
             cmiXoaDuLieu.Text = "Delete"; cmiSuaBienSo.Text = "Edit plate";
             IDColumn.HeaderText = "No."; ChonColumn.HeaderText = "Select"; DateColumn.HeaderText = "Date"; TimeColumn.HeaderText = "Time";
             PlateNumberColumn.HeaderText = "Plate"; VehicleTypeByAIColumn.HeaderText = "Vehicle (AI)"; MauBienColumn.HeaderText = "Plate color";
@@ -132,7 +137,6 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports
         {
             try
             {
-                cbxTime.Text = Lang.T("Ngày");
                 pageRows = AppState.configs.soBanGhiPhanTrang;
 
                 if (AppState.configs.soBanGhiPhanTrang >= 10000000)
@@ -151,7 +155,6 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports
 
 
                 cbxCamera.SelectedIndex = 0;
-                cbxTinh.SelectedIndex = 0;
                 cbxLoaiXe.SelectedIndex = 0;
                 cbxMauBien.SelectedIndex = 0;
                 cbxMauXe.SelectedIndex = 0;
@@ -220,182 +223,11 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports
             }
         }
 
-        #region Thòi gian
-        private void cbxTime_SelectedIndexChanged(object sender, EventArgs e)
+
+        private void btnExport_Click(object sender, EventArgs e)
         {
-            // Loại bỏ tất cả các sự kiện trước đó
-            RemoveAllHandlers();
-
-            if (cbxTime.Text == Lang.T("Ngày"))
-            {
-                // Đặt khoảng thời gian mặc định là 1 tuần
-                dtpDateFrom.Value = DateTime.Now.Date;
-                dtpDateTo.Value = DateTime.Now.Date;
-
-            }
-            else if (cbxTime.Text == Lang.T("Tuần"))
-            {
-                // Đặt khoảng thời gian mặc định là 1 tuần
-                dtpDateFrom.Value = DateTime.Now.Date;
-                dtpDateTo.Value = DateTime.Now.Date.AddDays(7);
-
-                // Gán sự kiện cho Tuần
-                dtpDateFrom.ValueChanged += dtpDateFrom_ValueChanged_Week;
-                dtpDateTo.ValueChanged += dtpDateTo_ValueChanged_Week;
-            }
-            else if (cbxTime.Text == Lang.T("Tháng"))
-            {
-                // Đặt khoảng thời gian mặc định theo tháng
-                var now = DateTime.Now;
-                dtpDateFrom.Value = new DateTime(now.Year, now.Month, 1);
-                dtpDateTo.Value = new DateTime(now.Year, now.Month, DateTime.DaysInMonth(now.Year, now.Month));
-
-                // Gán sự kiện cho Tháng
-                dtpDateFrom.ValueChanged += dtpDateFrom_ValueChanged_Month;
-                dtpDateTo.ValueChanged += dtpDateTo_ValueChanged_Month;
-            }
-            else if (cbxTime.Text == Lang.T("Quý"))
-            {
-                // Xác định quý hiện tại
-                var now = DateTime.Now;
-                int quarter = (now.Month - 1) / 3 + 1;
-                dtpDateFrom.Value = new DateTime(now.Year, (quarter - 1) * 3 + 1, 1);
-                dtpDateTo.Value = new DateTime(now.Year, quarter * 3, DateTime.DaysInMonth(now.Year, quarter * 3));
-
-                // Gán sự kiện cho Quý
-                dtpDateFrom.ValueChanged += dtpDateFrom_ValueChanged_Quarter;
-                dtpDateTo.ValueChanged += dtpDateTo_ValueChanged_Quarter;
-            }
-            else if (cbxTime.Text == Lang.T("Năm"))
-            {
-                // Đặt khoảng thời gian mặc định theo năm
-                var now = DateTime.Now;
-                dtpDateFrom.Value = new DateTime(now.Year, 1, 1);
-                dtpDateTo.Value = new DateTime(now.Year, 12, 31);
-
-                // Gán sự kiện cho Năm
-                dtpDateFrom.ValueChanged += dtpDateFrom_ValueChanged_Year;
-                dtpDateTo.ValueChanged += dtpDateTo_ValueChanged_Year;
-            }
+            menuExport.Show(btnExport, 0, btnExport.Height);
         }
-
-        private void RemoveAllHandlers()
-        {
-            // Loại bỏ tất cả các sự kiện đã gán trước đó
-            dtpDateFrom.ValueChanged -= dtpDateFrom_ValueChanged_Week;
-            dtpDateTo.ValueChanged -= dtpDateTo_ValueChanged_Week;
-
-            dtpDateFrom.ValueChanged -= dtpDateFrom_ValueChanged_Month;
-            dtpDateTo.ValueChanged -= dtpDateTo_ValueChanged_Month;
-
-            dtpDateFrom.ValueChanged -= dtpDateFrom_ValueChanged_Quarter;
-            dtpDateTo.ValueChanged -= dtpDateTo_ValueChanged_Quarter;
-
-            dtpDateFrom.ValueChanged -= dtpDateFrom_ValueChanged_Year;
-            dtpDateTo.ValueChanged -= dtpDateTo_ValueChanged_Year;
-        }
-
-        // Xử lý Tuần
-        private void dtpDateFrom_ValueChanged_Week(object sender, EventArgs e)
-        {
-            if (cbxTime.Text == Lang.T("Tuần"))
-            {
-                dtpDateTo.ValueChanged -= dtpDateTo_ValueChanged_Week;
-                dtpDateTo.Value = dtpDateFrom.Value.AddDays(7);
-                dtpDateTo.ValueChanged += dtpDateTo_ValueChanged_Week;
-            }
-        }
-
-        private void dtpDateTo_ValueChanged_Week(object sender, EventArgs e)
-        {
-            if (cbxTime.Text == Lang.T("Tuần"))
-            {
-                dtpDateFrom.ValueChanged -= dtpDateFrom_ValueChanged_Week;
-                dtpDateFrom.Value = dtpDateTo.Value.AddDays(-7);
-                dtpDateFrom.ValueChanged += dtpDateFrom_ValueChanged_Week;
-            }
-        }
-
-        // Xử lý Tháng
-        private void dtpDateFrom_ValueChanged_Month(object sender, EventArgs e)
-        {
-            if (cbxTime.Text == Lang.T("Tháng"))
-            {
-                // Khi chọn một ngày trong tháng, khoảng thời gian sẽ là cả tháng
-                var dateFrom = dtpDateFrom.Value;
-                dtpDateTo.ValueChanged -= dtpDateTo_ValueChanged_Month; // Tạm thời bỏ sự kiện để tránh lặp vô hạn
-                dtpDateFrom.Value = new DateTime(dateFrom.Year, dateFrom.Month, 1); // Ngày đầu tháng
-                dtpDateTo.Value = new DateTime(dateFrom.Year, dateFrom.Month, DateTime.DaysInMonth(dateFrom.Year, dateFrom.Month)); // Ngày cuối tháng
-                dtpDateTo.ValueChanged += dtpDateTo_ValueChanged_Month; // Gắn lại sự kiện
-            }
-        }
-
-        private void dtpDateTo_ValueChanged_Month(object sender, EventArgs e)
-        {
-            if (cbxTime.Text == Lang.T("Tháng"))
-            {
-                // Khi chọn một ngày trong tháng, khoảng thời gian sẽ là cả tháng
-                var dateTo = dtpDateTo.Value;
-                dtpDateFrom.ValueChanged -= dtpDateFrom_ValueChanged_Month; // Tạm thời bỏ sự kiện để tránh lặp vô hạn
-                dtpDateTo.Value = new DateTime(dateTo.Year, dateTo.Month, DateTime.DaysInMonth(dateTo.Year, dateTo.Month)); // Ngày cuối tháng
-                dtpDateFrom.Value = new DateTime(dateTo.Year, dateTo.Month, 1); // Ngày đầu tháng
-                dtpDateFrom.ValueChanged += dtpDateFrom_ValueChanged_Month; // Gắn lại sự kiện
-            }
-        }
-
-
-        // Xử lý Quý
-        private void dtpDateFrom_ValueChanged_Quarter(object sender, EventArgs e)
-        {
-            if (cbxTime.Text == Lang.T("Quý"))
-            {
-                var dateFrom = dtpDateFrom.Value;
-                int quarter = (dateFrom.Month - 1) / 3 + 1;
-                dtpDateTo.ValueChanged -= dtpDateTo_ValueChanged_Quarter;
-                dtpDateFrom.Value = new DateTime(dateFrom.Year, (quarter - 1) * 3 + 1, 1); // Ngày đầu quý
-                dtpDateTo.Value = new DateTime(dateFrom.Year, quarter * 3, DateTime.DaysInMonth(dateFrom.Year, quarter * 3));
-                dtpDateTo.ValueChanged += dtpDateTo_ValueChanged_Quarter;
-            }
-        }
-
-        private void dtpDateTo_ValueChanged_Quarter(object sender, EventArgs e)
-        {
-            if (cbxTime.Text == Lang.T("Quý"))
-            {
-                var dateTo = dtpDateTo.Value;
-                int quarter = (dateTo.Month - 1) / 3 + 1;
-                dtpDateFrom.ValueChanged -= dtpDateFrom_ValueChanged_Quarter;
-                dtpDateTo.Value = new DateTime(dateTo.Year, quarter * 3, DateTime.DaysInMonth(dateTo.Year, dateTo.Month)); // Ngày cuối quý
-                dtpDateFrom.Value = new DateTime(dateTo.Year, (quarter - 1) * 3 + 1, 1);
-                dtpDateFrom.ValueChanged += dtpDateFrom_ValueChanged_Quarter;
-            }
-        }
-
-        // Xử lý Năm
-        private void dtpDateFrom_ValueChanged_Year(object sender, EventArgs e)
-        {
-            if (cbxTime.Text == Lang.T("Năm"))
-            {
-                var dateFrom = dtpDateFrom.Value;
-                dtpDateTo.ValueChanged -= dtpDateTo_ValueChanged_Year;
-                dtpDateFrom.Value = new DateTime(dateFrom.Year, 1, 1);
-                dtpDateTo.Value = new DateTime(dateFrom.Year, 12, 31);
-                dtpDateTo.ValueChanged += dtpDateTo_ValueChanged_Year;
-            }
-        }
-
-        private void dtpDateTo_ValueChanged_Year(object sender, EventArgs e)
-        {
-            if (cbxTime.Text == Lang.T("Năm"))
-            {
-                var dateTo = dtpDateTo.Value;
-                dtpDateFrom.ValueChanged -= dtpDateFrom_ValueChanged_Year;
-                dtpDateTo.Value = new DateTime(dateTo.Year, 12, 31);
-                dtpDateFrom.Value = new DateTime(dateTo.Year, 1, 1);
-                dtpDateFrom.ValueChanged += dtpDateFrom_ValueChanged_Year;
-            }
-        }
-        #endregion
 
         private void btnFind_Click(object sender, EventArgs e)
         {
@@ -406,11 +238,9 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports
             }
             try
             {
-                // khoảng thời gian lấy từ bộ chọn thời gian mới; phần tìm kiếm bên dưới vẫn đọc các ô ngày/giờ cũ (đang ẩn)
-                dtpDateFrom.Value = time.From.Date;
-                dtpTimeFrom.Value = time.From;
-                dtpDateTo.Value = time.To.Date;
-                dtpTimeTo.Value = time.To;
+                // khoảng thời gian lấy từ bộ chọn thời gian mới
+                rangeFrom = time.From;
+                rangeTo = time.To;
 
                 btnLayLaiDuLieu.Visible = false;
 
@@ -421,8 +251,8 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports
                     timkiemWorker.CancelAsync();
                 }
 
-                dateFrom = Convert.ToDateTime(dtpDateFrom.Value.ToString("yyyy/MM/dd") + " " + dtpTimeFrom.Value.ToString("HH:mm:ss"));
-                dateTo = Convert.ToDateTime(dtpDateTo.Value.ToString("yyyy/MM/dd") + " " + dtpTimeTo.Value.ToString("HH:mm:ss"));
+                dateFrom = rangeFrom;
+                dateTo = rangeTo;
                 
                 listDateTimeTimKiemsTheoNgays.Clear();
                 #region tinh toan so ngay giua dieu kien tim kiem
@@ -533,31 +363,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports
                     biensotimkiem_CoKyTuChu = txtBienSo.Text;
                 }
 
-                if (cbxTinh.SelectedIndex != 0)
-                {
-                    ExcelPackage.LicenseContext = OfficeOpenXml.LicenseContext.NonCommercial;
-                    biensotimkiem_Tinh = new List<string>();
-                    using (ExcelPackage excelPackage = new ExcelPackage(new FileInfo("MaTinh.xlsx")))
-                    {
-                        //create an instance of the the first sheet in the loaded file
-                        ExcelWorksheet worksheet = excelPackage.Workbook.Worksheets[0];
-                        // Duyệt qua từng hàng, bắt đầu từ hàng 2 (bỏ qua tiêu đề)
-                        int startRow = worksheet.Dimension.Start.Row + 1;
-                        int endRow = worksheet.Dimension.End.Row;
-                        for (int row = startRow; row <= endRow; row++)
-                        {
-                            // Lấy giá trị của cột thứ 3 (Cột C)
-                            string column3Value = worksheet.Cells[row, 3].Text;
-
-                            if (column3Value.IndexOf(cbxTinh.Text, StringComparison.OrdinalIgnoreCase) >= 0)
-                            {
-                                // Gán giá trị của cột thứ 2 (Cột B) vào List
-                                biensotimkiem_Tinh.Add(worksheet.Cells[row, 2].Text);
-                            }
-                        }
-                    }
-                }
-                else biensotimkiem_Tinh = new List<string>();
+                biensotimkiem_Tinh = new List<string>();
 
 
 
@@ -1164,7 +970,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports
             {
 
                 panelXemAnh.Visible = false;
-                btnBatZoom.Text = T("Phóng to", "Zoom");
+                btnBatZoom.Text = T("Xem ảnh lớn", "Large view");
 
                 string bienso = dataGridView.CurrentRow.Cells["PlateNumberColumn"].Value.ToString();
                 string fileAnhBienSoTimKiem = dataGridView.CurrentRow.Cells["PathImageToanCanhVeHinhColum"].Value.ToString();
@@ -1172,6 +978,9 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports
                 string bangEvent = dataGridView.CurrentRow.Cells["BangEventColumn"].Value.ToString();
 
                 lblChiTietBS.Text = dataGridView.CurrentRow.Cells["PlateNumberColumn"].Value.ToString();
+                string doiTuong = Convert.ToString(dataGridView.CurrentRow.Cells["HoTenDoiTuongColumn"].Value);
+                lblDoiTuongBS.Text = string.IsNullOrWhiteSpace(doiTuong) ? "—" : doiTuong;
+                lblNgayGio.Text = lblCameraBS.Text = lblChiTietLoaiXe.Text = lblChiTietMauXe.Text = lblChiTietMauBien.Text = "—";
 
                 // bản ghi đã có trong trang đang hiển thị: không phải hỏi lại ES khi bấm dòng
                 IHit<BienSoLuuES> hitDangChon = TimTrongTrang(bangEvent, idEvent);
@@ -1186,7 +995,8 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports
 
                         DateTime dtTime = item.Source.EventDateTime;
                         string bienSo = item.Source.PlateNumber;
-                        lblNgayGio.Text = bienSo + " " + dtTime.ToString("dd/MM/yyyy HH:mm:ss");
+                        lblNgayGio.Text = dtTime.ToString("dd/MM/yyyy  HH:mm:ss");
+                        lblCameraBS.Text = string.IsNullOrWhiteSpace(item.Source.ViTri) ? "—" : item.Source.ViTri;
 
 
                         //0-biển trắng 1-biển xanh 2-biển đỏ 3-biển vàng
@@ -1224,7 +1034,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports
                         if (item.Source.VehicleTypeByAI == "motor")
                         {
                             loaixe = Lang.T("Xe mô tô");
-                            lblChiTietMauXe.Text = "";
+                            lblChiTietMauXe.Text = "—";
                         }
                         else
                         {
@@ -1244,7 +1054,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports
 
                             lblChiTietLoaiXe.Text = loaixe;
 
-                            lblChiTietMauXe.Text = "";
+                            lblChiTietMauXe.Text = "—";
                             string mauxe = "";
                             if (item.Source.MauXe == "black")//Đen
                             {
@@ -1311,7 +1121,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports
                             }
 
                             lblChiTietMauXe.Visible = true;
-                            lblChiTietMauXe.Text = Lang.T("Màu xe: ") + mauxe;
+                            lblChiTietMauXe.Text = mauxe == "" ? "—" : mauxe;
                         }
                         else
                         {
@@ -1403,11 +1213,12 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports
                 btnHienChonTracking.Enabled = false;
                 dataGridView.Columns["ChonColumn"].Visible = btnTracking.Visible = false;
 
-                lblChiTietMauBien.Text = "...";
-                lblChiTietMauXe.Text = "...";
-                lblChiTietLoaiXe.Text = "...";
+                lblChiTietMauBien.Text = "—";
+                lblChiTietMauXe.Text = "—";
+                lblChiTietLoaiXe.Text = "—";
 
-                lblChiTietBS.Text = "...";
+                lblChiTietBS.Text = "—";
+                lblCameraBS.Text = lblDoiTuongBS.Text = "—";
                 progressBar1.Value = 0;
                 printTitle1 = "";
                 printTitle2 = "";
@@ -1527,7 +1338,6 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports
                                         {
                                             picTemp.Load(hienThiDTGrids[i].PathImageBienSo);
                                             _image = picTemp.Image;
-                                            picTemp.Visible = false;
                                         }
                                         using (var image = _image)
                                         {
@@ -1569,7 +1379,6 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports
                                         {
                                             picTemp.Load(hienThiDTGrids[i].PathImagePhuongTien);
                                             _image = picTemp.Image;
-                                            picTemp.Visible = false;
                                         }
                                         using (var image = _image)
                                         {
@@ -2019,23 +1828,76 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports
             }
         }
 
+        private void btnSaveImage_Click(object sender, EventArgs e)
+        {
+            menuSaveImage.Show(btnSaveImage, 0, btnSaveImage.Height);
+        }
+
+        private void DropDownButton_Paint(object sender, PaintEventArgs e)
+        {
+            STM_KhaiThac_AnNinh.Controls.Reports.ReportUi.DrawDropDownArrow(sender, e);
+        }
+
+        private void btnDetail_Click(object sender, EventArgs e) { OpenDetail(); }
+
+        private void dataGridView_CellDoubleClick(object sender, DataGridViewCellEventArgs e)
+        {
+            if (e.RowIndex >= 0) OpenDetail();
+        }
+
+        private void btnRegPlate_Click(object sender, EventArgs e)
+        {
+            DataGridViewRow row = dataGridView.CurrentRow;
+            if (row == null) return;
+            Records.ThongTinBienSo.RegisterPlate(Convert.ToString(row.Cells["PlateNumberColumn"].Value), lblChiTietLoaiXe.Text, lblChiTietMauXe.Text);
+        }
+
+        void OpenDetail()
+        {
+            DataGridViewRow row = dataGridView.CurrentRow;
+            if (row == null) return;
+            try
+            {
+                var hit = TimTrongTrang(Convert.ToString(row.Cells["BangEventColumn"].Value), Convert.ToString(row.Cells["IDEventColumn"].Value));
+                if (hit == null) return;
+                using (var frm = new Records.ThongTinBienSo())
+                {
+                    frm.ObjectBS = ToResult(hit.Source, hit.Id);
+                    frm.ShowDialog(this);
+                }
+            }
+            catch (Exception ex)
+            {
+                Configuration.logger.Error(ex.ToString());
+                MessageBox.Show(this, ex.Message);
+            }
+        }
+
+        static STM_KhaiThac_AnNinh.Models.AI.KetQuaObjectAI ToResult(BienSoLuuES s, string id)
+        {
+            Func<string, string> link = path => AppState.configs.localReport ? path : AppState.configs.ConvertPathImageToNetworkLink(path, s.IPMay);
+            var bs = new STM_KhaiThac_AnNinh.Models.AI.KetQuaObjectAI
+            {
+                IndexCam = s.CamID, TenCam = s.ViTri, KinhDo = s.KinhDo.ToString(), ViDo = s.ViDo.ToString(),
+                idElasticBienSo = id, BienSo = s.PlateNumber, EventDateTime = s.EventDateTime, MaSoDiemGS = s.MaSoDiemGS,
+                IsDoiChieuOK = s.IsDoiChieuThanhCong, IsDungDinhDangBS = s.IsDungDinhDangBS,
+                TenDoiTuong = string.IsNullOrEmpty(s.HoTenDoiTuong) ? s.PlateNumber : s.HoTenDoiTuong,
+                FileAnhTrungKhop = "", IdDoiTuong = s.IDDoiTuong, FileAnh = "",
+                PathImageAIObj = link(s.PathImageBienSo), PathImagePhuongTien = link(s.PathImagePhuongTien),
+                PathImageToanCanh = link(s.PathImageToanCanh), PathImageToanCanhVeHinh = link(s.PathImageToanCanhVeHinh),
+                MauBien = s.MauBien, MauXe = s.MauXe, LoaiXe = s.VehicleType, LoaiXeByAI = s.VehicleTypeByAI,
+                DonViTruyTim = s.DonVi, GhiChuBienSoDen = s.GhiChuDoiTuong
+            };
+            string[] rec = (s.RecPhuongTien ?? "").Split(';');
+            int x, y, w, h;
+            if (rec.Length >= 4 && int.TryParse(rec[0], out x) && int.TryParse(rec[1], out y) && int.TryParse(rec[2], out w) && int.TryParse(rec[3], out h))
+                bs.RecPhuongTien = new Rectangle(x, y, w, h);
+            return bs;
+        }
+
         private void btnBatZoom_Click(object sender, EventArgs e)
         {
-            if (panelXemAnh.Visible) // bấm lần nữa: tắt zoom
-            {
-                panelXemAnh.Visible = false;
-                btnBatZoom.Text = T("Phóng to", "Zoom");
-                return;
-            }
-            if (picAnh.Image != null)
-            {
-                btnBatZoom.Text = T("Tắt zoom", "Close zoom");
-                btnBatZoom.BringToFront();   // panel xem ảnh phủ lên nút nên đưa nút lên trên để còn bấm tắt được
-                // ảnh có thể tải nền nên lưu ảnh HIỆN TẠI ngay lúc bấm Zoom; ?t= để trình duyệt không dùng ảnh cũ trong cache
-                AppState.configs.SaveImage((Bitmap)picAnh.Image, Application.StartupPath + "/XemAnh/XemAnh.jpg");
-                panelXemAnh.Visible = true;
-                chromiumWebBrowser1.LoadUrl("file:///" + Application.StartupPath + "/XemAnh/XemAnh.html?t=" + DateTime.Now.Ticks);
-            }
+            ImageViewerForm.Show(this, btnBatZoom.Text, picAnh.Image);
         }
 
 
@@ -2294,70 +2156,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports
         }
 
 
-        private void btnLui_Click(object sender, EventArgs e)
-        {
-            try
-            {
-                int currentIndex = dataGridView.CurrentRow.Index;
-                string datetime_string = dataGridView.CurrentRow.Cells["DateColumn"].Value.ToString() + " " + dataGridView.CurrentRow.Cells["TimeColumn"].Value.ToString();
 
-                for (int i = 0; i < 100; i++)
-                {
-                    int index = currentIndex - i - 1;
-                    if (index >= 0)
-                    {
-                        string datetime_string_ = dataGridView.Rows[index].Cells["DateColumn"].Value.ToString() + " " + dataGridView.Rows[index].Cells["TimeColumn"].Value.ToString();
-
-                        if (datetime_string != datetime_string_)
-                        {
-                            dataGridView.CurrentCell = dataGridView[0, index];
-                            hienThongTin(dataGridView.Rows[index]);
-                            break;
-                        }
-                    }
-                    else
-                        break;
-                }
-               
-            }
-            catch (Exception ex)
-            {
-                Configuration.logger.Error(ex.ToString());
-            }
-        }
-
-        private void btnTien_Click(object sender, EventArgs e)
-        {
-            try
-            {
-                int currentIndex = dataGridView.CurrentRow.Index;
-                string datetime_string = dataGridView.CurrentRow.Cells["DateColumn"].Value.ToString() + " " + dataGridView.CurrentRow.Cells["TimeColumn"].Value.ToString();
-            
-                for (int i = 0; i < 100; i++)
-                {
-                    int index = currentIndex + i + 1;
-                    if (index >= 0)
-                    {
-                        string datetime_string_ = dataGridView.Rows[index].Cells["DateColumn"].Value.ToString() + " " + dataGridView.Rows[index].Cells["TimeColumn"].Value.ToString();
-            
-                        if (datetime_string != datetime_string_)
-                        {
-                            dataGridView.CurrentCell = dataGridView[0, index];
-                            hienThongTin(dataGridView.Rows[index]);
-                            break;
-                        }
-                    }
-                    else
-                        break;
-                }
-
-            }
-            catch (Exception ex)
-            {
-            
-                Configuration.logger.Error(ex.ToString());
-            }
-        }
 
         private void dataGridView_CellContentClick(object sender, DataGridViewCellEventArgs e)
         {
@@ -2457,7 +2256,6 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports
                                         {
                                             picTemp.Load(hienThiDTGrids[i].PathImageBienSo);
                                             _image = picTemp.Image;
-                                            picTemp.Visible = false;
                                         }
                                         using (var image = _image)
                                         {
@@ -2499,7 +2297,6 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports
                                         {
                                             picTemp.Load(hienThiDTGrids[i].PathImagePhuongTien);
                                             _image = picTemp.Image;
-                                            picTemp.Visible = false;
                                         }
                                         using (var image = _image)
                                         {

@@ -15,7 +15,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Setup
         {
             InitializeComponent();
             Lang.Apply(this);
-            btnSave.Enabled = AppState.configs.currentUser.Has("system.manage");
+            btnSave.Enabled = AppState.configs.currentUser.Has("notify.manage");
             Load += (s, e) => LoadSettings();
         }
 

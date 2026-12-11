@@ -51,7 +51,6 @@
             this.chromiumWebBrowser1 = new CefSharp.WinForms.ChromiumWebBrowser();
             this.btnBatZoom = new System.Windows.Forms.Button();
             this.btnCopyAnhGoc = new System.Windows.Forms.Button();
-            this.btnXemCamera = new System.Windows.Forms.Button();
             this.btnDoiAnhGomNhom = new System.Windows.Forms.Button();
             this.panel1.SuspendLayout();
             this.panelDacTinh.SuspendLayout();
@@ -88,39 +87,45 @@
             // 
             resources.ApplyResources(this.lblDeoKinh, "lblDeoKinh");
             this.lblDeoKinh.Name = "lblDeoKinh";
+            this.lblDeoKinh.Font = new System.Drawing.Font("Segoe UI", 11F);
             // 
             // lblRauRia
             // 
             resources.ApplyResources(this.lblRauRia, "lblRauRia");
             this.lblRauRia.Name = "lblRauRia";
+            this.lblRauRia.Font = new System.Drawing.Font("Segoe UI", 11F);
             // 
             // lblKhauTrang
             // 
             resources.ApplyResources(this.lblKhauTrang, "lblKhauTrang");
             this.lblKhauTrang.Name = "lblKhauTrang";
+            this.lblKhauTrang.Font = new System.Drawing.Font("Segoe UI", 11F);
             // 
             // lblBieuCam
             // 
             resources.ApplyResources(this.lblBieuCam, "lblBieuCam");
             this.lblBieuCam.Name = "lblBieuCam";
+            this.lblBieuCam.Font = new System.Drawing.Font("Segoe UI", 11F);
             // 
             // lblTuoi
             // 
             resources.ApplyResources(this.lblTuoi, "lblTuoi");
             this.lblTuoi.Name = "lblTuoi";
+            this.lblTuoi.Font = new System.Drawing.Font("Segoe UI", 11F);
             // 
             // lblGioiTinh
             // 
             resources.ApplyResources(this.lblGioiTinh, "lblGioiTinh");
             this.lblGioiTinh.Name = "lblGioiTinh";
+            this.lblGioiTinh.Font = new System.Drawing.Font("Segoe UI", 11F);
             // 
             // btnDacTinh
             // 
             resources.ApplyResources(this.btnDacTinh, "btnDacTinh");
-            this.btnDacTinh.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(79)))), ((int)(((byte)(159)))));
-            this.btnDacTinh.ForeColor = System.Drawing.Color.White;
             this.btnDacTinh.Name = "btnDacTinh";
-            this.btnDacTinh.UseVisualStyleBackColor = false;
+            this.btnDacTinh.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
+            this.btnDacTinh.FlatStyle = System.Windows.Forms.FlatStyle.Standard;
+            this.btnDacTinh.UseVisualStyleBackColor = true;
             this.btnDacTinh.Click += new System.EventHandler(this.btnDacTinh_Click);
             // 
             // picMatDoiTuong0
@@ -134,6 +139,8 @@
             // 
             resources.ApplyResources(this.btnEdit, "btnEdit");
             this.btnEdit.Name = "btnEdit";
+            this.btnEdit.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
+            this.btnEdit.FlatStyle = System.Windows.Forms.FlatStyle.Standard;
             this.btnEdit.UseVisualStyleBackColor = true;
             this.btnEdit.Click += new System.EventHandler(this.btnEdit_Click);
             // 
@@ -141,23 +148,27 @@
             // 
             resources.ApplyResources(this.btnAdd, "btnAdd");
             this.btnAdd.Name = "btnAdd";
+            this.btnAdd.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
+            this.btnAdd.FlatStyle = System.Windows.Forms.FlatStyle.Standard;
             this.btnAdd.UseVisualStyleBackColor = true;
             this.btnAdd.Click += new System.EventHandler(this.btnAdd_Click);
             // 
             // label1
             // 
             resources.ApplyResources(this.label1, "label1");
-            this.label1.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(128)))), ((int)(((byte)(0)))));
+            this.label1.BackColor = System.Drawing.Color.FromArgb(0, 79, 159);
             this.label1.ForeColor = System.Drawing.Color.White;
             this.label1.Name = "label1";
+            this.label1.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Bold);
             this.label1.DoubleClick += new System.EventHandler(this.label1_DoubleClick);
             // 
             // lblTieuDe
             // 
             resources.ApplyResources(this.lblTieuDe, "lblTieuDe");
-            this.lblTieuDe.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(2)))), ((int)(((byte)(68)))), ((int)(((byte)(141)))));
+            this.lblTieuDe.BackColor = System.Drawing.Color.FromArgb(0, 79, 159);
             this.lblTieuDe.ForeColor = System.Drawing.Color.White;
             this.lblTieuDe.Name = "lblTieuDe";
+            this.lblTieuDe.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Bold);
             // 
             // lblNgayGio
             // 
@@ -168,10 +179,10 @@
             // btnCopyAnh
             // 
             resources.ApplyResources(this.btnCopyAnh, "btnCopyAnh");
-            this.btnCopyAnh.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(79)))), ((int)(((byte)(159)))));
-            this.btnCopyAnh.ForeColor = System.Drawing.Color.White;
             this.btnCopyAnh.Name = "btnCopyAnh";
-            this.btnCopyAnh.UseVisualStyleBackColor = false;
+            this.btnCopyAnh.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.btnCopyAnh.FlatStyle = System.Windows.Forms.FlatStyle.Standard;
+            this.btnCopyAnh.UseVisualStyleBackColor = true;
             this.btnCopyAnh.Click += new System.EventHandler(this.btnCopyAnh_Click);
             // 
             // saveFileDialog1
@@ -203,42 +214,34 @@
             // 
             resources.ApplyResources(this.btnBatZoom, "btnBatZoom");
             this.btnBatZoom.Name = "btnBatZoom";
+            this.btnBatZoom.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.btnBatZoom.FlatStyle = System.Windows.Forms.FlatStyle.Standard;
             this.btnBatZoom.UseVisualStyleBackColor = true;
             this.btnBatZoom.Click += new System.EventHandler(this.btnBatZoom_Click);
             // 
             // btnCopyAnhGoc
             // 
             resources.ApplyResources(this.btnCopyAnhGoc, "btnCopyAnhGoc");
-            this.btnCopyAnhGoc.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(79)))), ((int)(((byte)(159)))));
-            this.btnCopyAnhGoc.ForeColor = System.Drawing.Color.White;
             this.btnCopyAnhGoc.Name = "btnCopyAnhGoc";
-            this.btnCopyAnhGoc.UseVisualStyleBackColor = false;
+            this.btnCopyAnhGoc.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.btnCopyAnhGoc.FlatStyle = System.Windows.Forms.FlatStyle.Standard;
+            this.btnCopyAnhGoc.UseVisualStyleBackColor = true;
             this.btnCopyAnhGoc.Click += new System.EventHandler(this.btnCopyAnhGoc_Click);
-            // 
-            // btnXemCamera
-            // 
-            resources.ApplyResources(this.btnXemCamera, "btnXemCamera");
-            this.btnXemCamera.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(79)))), ((int)(((byte)(159)))));
-            this.btnXemCamera.ForeColor = System.Drawing.Color.White;
-            this.btnXemCamera.Name = "btnXemCamera";
-            this.btnXemCamera.UseVisualStyleBackColor = false;
-            this.btnXemCamera.Click += new System.EventHandler(this.btnXemCamera_Click);
             // 
             // btnDoiAnhGomNhom
             // 
             resources.ApplyResources(this.btnDoiAnhGomNhom, "btnDoiAnhGomNhom");
-            this.btnDoiAnhGomNhom.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(79)))), ((int)(((byte)(159)))));
-            this.btnDoiAnhGomNhom.ForeColor = System.Drawing.Color.White;
             this.btnDoiAnhGomNhom.Name = "btnDoiAnhGomNhom";
-            this.btnDoiAnhGomNhom.UseVisualStyleBackColor = false;
+            this.btnDoiAnhGomNhom.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.btnDoiAnhGomNhom.FlatStyle = System.Windows.Forms.FlatStyle.Standard;
+            this.btnDoiAnhGomNhom.UseVisualStyleBackColor = true;
             this.btnDoiAnhGomNhom.Click += new System.EventHandler(this.btnDoiAnhGomNhom_Click);
             // 
             // ThongTinDoiTuongKhac
             // 
             resources.ApplyResources(this, "$this");
-            this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
+            this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.None;
             this.Controls.Add(this.btnDoiAnhGomNhom);
-            this.Controls.Add(this.btnXemCamera);
             this.Controls.Add(this.btnCopyAnhGoc);
             this.Controls.Add(this.btnBatZoom);
             this.Controls.Add(this.panelXemAnh);
@@ -251,6 +254,8 @@
             this.MaximizeBox = false;
             this.MinimizeBox = false;
             this.Name = "ThongTinDoiTuongKhac";
+            this.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.BackColor = System.Drawing.Color.White;
             this.ShowIcon = false;
             this.Load += new System.EventHandler(this.ThongTinDoiTuong_Load);
             this.panel1.ResumeLayout(false);
@@ -287,7 +292,6 @@
         private System.Windows.Forms.Label lblRauRia;
         private System.Windows.Forms.Label lblKhauTrang;
         private System.Windows.Forms.Button btnCopyAnhGoc;
-        private System.Windows.Forms.Button btnXemCamera;
         private System.Windows.Forms.Button btnDoiAnhGomNhom;
     }
 }

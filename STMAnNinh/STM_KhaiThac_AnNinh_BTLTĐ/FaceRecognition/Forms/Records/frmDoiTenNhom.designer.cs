@@ -45,26 +45,26 @@
             resources.ApplyResources(this.btnCancel, "btnCancel");
             this.btnCancel.DialogResult = System.Windows.Forms.DialogResult.Cancel;
             this.btnCancel.Name = "btnCancel";
-            this.btnCancel.Font = new System.Drawing.Font("Segoe UI", 9.5F);
+            this.btnCancel.Font = new System.Drawing.Font("Segoe UI", 9F);
             this.btnCancel.FlatStyle = System.Windows.Forms.FlatStyle.Standard;
+            this.btnCancel.UseVisualStyleBackColor = true;
             this.btnCancel.Image = null;
             this.btnCancel.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right;
             this.btnCancel.Location = new System.Drawing.Point(308, 11);
             this.btnCancel.Size = new System.Drawing.Size(88, 27);
-            this.btnCancel.UseVisualStyleBackColor = true;
             this.btnCancel.Click += new System.EventHandler(this.btnCancel_Click);
             // 
             // btnOK
             // 
             resources.ApplyResources(this.btnOK, "btnOK");
             this.btnOK.Name = "btnOK";
-            this.btnOK.Font = new System.Drawing.Font("Segoe UI", 9.5F);
+            this.btnOK.Font = new System.Drawing.Font("Segoe UI", 9F);
             this.btnOK.FlatStyle = System.Windows.Forms.FlatStyle.Standard;
+            this.btnOK.UseVisualStyleBackColor = true;
             this.btnOK.Image = null;
             this.btnOK.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right;
             this.btnOK.Location = new System.Drawing.Point(214, 11);
             this.btnOK.Size = new System.Drawing.Size(88, 27);
-            this.btnOK.UseVisualStyleBackColor = true;
             this.btnOK.Click += new System.EventHandler(this.btnOK_Click);
             // 
             // lblTenNhomHienTai
@@ -72,11 +72,13 @@
             resources.ApplyResources(this.lblTenNhomHienTai, "lblTenNhomHienTai");
             this.lblTenNhomHienTai.ForeColor = System.Drawing.Color.Black;
             this.lblTenNhomHienTai.Name = "lblTenNhomHienTai";
+            this.lblTenNhomHienTai.Font = new System.Drawing.Font("Segoe UI", 11F, System.Drawing.FontStyle.Bold);
             // 
             // label18
             // 
             resources.ApplyResources(this.label18, "label18");
             this.label18.Name = "label18";
+            this.label18.Font = new System.Drawing.Font("Segoe UI", 11F, System.Drawing.FontStyle.Bold);
             this.label18.Location = new System.Drawing.Point(9, 49);
             // 
             // cbxNhom
@@ -85,7 +87,7 @@
             this.cbxNhom.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             this.cbxNhom.FormattingEnabled = true;
             this.cbxNhom.Name = "cbxNhom";
-            this.cbxNhom.Font = new System.Drawing.Font("Segoe UI", 9.5F);
+            this.cbxNhom.Font = new System.Drawing.Font("Segoe UI", 9F);
             // 
             // panel1
             // 
@@ -123,8 +125,7 @@
             // 
             resources.ApplyResources(this, "$this");
             this.ClientSize = new System.Drawing.Size(412, 131);
-            this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.BackColor = System.Drawing.SystemColors.Control;
+            this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.None;
             this.CancelButton = this.btnCancel;
             this.Controls.Add(this.panel1);
             this.Controls.Add(this.panelFooter);
@@ -132,6 +133,8 @@
             this.MaximizeBox = false;
             this.MinimizeBox = false;
             this.Name = "frmDoiTenNhom";
+            this.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.BackColor = System.Drawing.Color.White;
             this.ShowIcon = false;
             this.FormClosing += new System.Windows.Forms.FormClosingEventHandler(this.frmTicket_FormClosing);
             this.Load += new System.EventHandler(this.frmTicket_Load);

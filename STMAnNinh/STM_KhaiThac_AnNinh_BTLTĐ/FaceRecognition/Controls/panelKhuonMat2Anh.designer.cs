@@ -31,7 +31,6 @@
             this.panel2 = new System.Windows.Forms.Panel();
             this.label2 = new System.Windows.Forms.Label();
             this.picGiaMao = new System.Windows.Forms.PictureBox();
-            this.chkChon = new System.Windows.Forms.CheckBox();
             this.pictureBoxFaceImage = new System.Windows.Forms.PictureBox();
             this.label1 = new System.Windows.Forms.Label();
             this.picDangKy = new System.Windows.Forms.PictureBox();
@@ -50,7 +49,6 @@
             this.panel2.BackColor = System.Drawing.Color.Gray;
             this.panel2.Controls.Add(this.label2);
             this.panel2.Controls.Add(this.picGiaMao);
-            this.panel2.Controls.Add(this.chkChon);
             this.panel2.Controls.Add(this.pictureBoxFaceImage);
             this.panel2.Controls.Add(this.label1);
             this.panel2.Controls.Add(this.picDangKy);
@@ -80,16 +78,6 @@
             this.picGiaMao.SizeMode = System.Windows.Forms.PictureBoxSizeMode.StretchImage;
             this.picGiaMao.TabIndex = 4;
             this.picGiaMao.TabStop = false;
-            // 
-            // chkChon
-            // 
-            this.chkChon.AutoSize = true;
-            this.chkChon.Location = new System.Drawing.Point(4, 4);
-            this.chkChon.Name = "chkChon";
-            this.chkChon.Size = new System.Drawing.Size(15, 14);
-            this.chkChon.TabIndex = 2;
-            this.chkChon.UseVisualStyleBackColor = true;
-            this.chkChon.Visible = false;
             // 
             // pictureBoxFaceImage
             // 
@@ -161,7 +149,6 @@
         private System.Windows.Forms.PictureBox pictureBoxFaceImage;
         private System.Windows.Forms.Panel panel2;
         private System.Windows.Forms.Label labelThongTin;
-        private System.Windows.Forms.CheckBox chkChon;
         private System.Windows.Forms.PictureBox picGiaMao;
         private System.Windows.Forms.PictureBox picDangKy;
         private System.Windows.Forms.Label label2;

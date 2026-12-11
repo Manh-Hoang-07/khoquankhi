@@ -46,8 +46,12 @@ namespace STM_AnNinh.Forms.Records
             }
         }
 
+        static bool CanEdit { get { return AppState.configs.Can("checkpoint.manage"); } }
+
         private void frmDanhSachDiemGS_Load(object sender, EventArgs e)
         {
+            btnAdd.Visible = CanEdit;
+            dataGridView1.Columns["colEdit"].Visible = dataGridView1.Columns["colDelete"].Visible = CanEdit;
             DisplayDiemGiamSat(true);
         }
 
@@ -136,6 +140,7 @@ namespace STM_AnNinh.Forms.Records
 
         private void EditAt(int rowIndex)
         {
+            if (!CanEdit) return;
             DiemGS diemGiamSat = DiemGSAt(rowIndex);
             if (diemGiamSat == null) return;
 

@@ -95,7 +95,7 @@ namespace STM_AnNinh.Controls
                 {
                     Configuration.ThayAnh(picAnhDK, napSanDK);
                 }
-                else if (File.Exists(value.FileAnhTrungKhop))
+                else if (!string.IsNullOrEmpty(value.FileAnhTrungKhop))
                 {
                     AppState.configs.LoadAnh(value.FileAnhTrungKhop + "KM.jpg", picAnhDK);
                 }
@@ -104,7 +104,7 @@ namespace STM_AnNinh.Controls
                 {
                     Configuration.ThayAnh(picAnhHienTai, napSanHienTai);
                 }
-                else if (File.Exists(value.PathImageAIObj))
+                else if (!string.IsNullOrEmpty(value.PathImageAIObj))
                 {
                     AppState.configs.LoadAnh(value.PathImageAIObj, picAnhHienTai);
                 }

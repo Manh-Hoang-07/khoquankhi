@@ -1,0 +1,133 @@
+<% if (mobile) { %><% include partials/headermobile %><% } else { %><% include partials/header %><% } %>
+<link rel="stylesheet" href="/css/statistics.css">
+<%
+  var num = function (n) { return n.toLocaleString('vi-VN'); };
+  // vạch trục đứng: bước tròn 1/2/5 x 10^k, khoảng 4 vạch
+  var scale = function (max) {
+    var raw = Math.max(max, 4) / 4, p = Math.pow(10, Math.floor(Math.log10(raw)));
+    var step = [1, 2, 5, 10].map(function (m) { return m * p; }).filter(function (v) { return v >= raw; })[0];
+    var top = step * Math.max(1, Math.ceil(max / step)), ticks = [];
+    for (var v = 0; v <= top; v += step) ticks.push(v);
+    return { top: top, ticks: ticks };
+  };
+%>
+<div class="container-fluid statistics">
+
+
+  <form method="get" action="/statistics" class="filterbar">
+    <div class="fb-menu">
+      <button type="button" class="btn btn-default fb-toggle"><span class="glyphicon glyphicon-calendar"></span> <span id="timeLabel">Thời gian</span> <span class="caret"></span></button>
+      <div class="fb-pop">
+        <div class="fb-ranges">
+          <button type="button" class="btn btn-default btn-xs" data-range="0">Hôm nay</button>
+          <button type="button" class="btn btn-default btn-xs" data-range="7">7 ngày</button>
+          <button type="button" class="btn btn-default btn-xs" data-range="30">30 ngày</button>
+          <button type="button" class="btn btn-default btn-xs" data-range="12m">12 tháng</button>
+        </div>
+        <label class="fb-label">Từ</label>
+        <div class="fb-datetime"><input class="form-control" type="date" id="datefrom" name="datefrom" value="<%=filter.datefrom%>"></div>
+        <label class="fb-label">Đến</label>
+        <div class="fb-datetime"><input class="form-control" type="date" id="dateto" name="dateto" value="<%=filter.dateto%>"></div>
+      </div>
+    </div>
+    <label class="fb-select"><span>Gom theo</span>
+      <select name="group">
+        <% Object.keys(groups).forEach(function (k) { %><option value="<%=k%>"<%=k === filter.group ? ' selected' : ''%>><%=groups[k].name%></option><% }) %>
+      </select>
+    </label>
+    <label class="fb-select"><span>Camera</span>
+      <select name="camera">
+        <option value="-1">Tất cả</option>
+        <% cameras.forEach(function (c) { %><option value="<%=c.MaSoDiemGS%>"<%=c.MaSoDiemGS === filter.camera ? ' selected' : ''%>><%=c.MoTaDiemGS%></option><% }) %>
+      </select>
+    </label>
+    <button type="submit" class="btn btn-primary"><span class="glyphicon glyphicon-search"></span> Xem</button>
+    <a class="btn btn-link fb-reset" href="/statistics">Đặt lại</a>
+  </form>
+  <script src="/js/filter.js"></script>
+
+  <% errors.forEach(function (e) { %><div class="alert alert-warning"><%=e%></div><% }) %>
+
+  <div class="st-tiles">
+    <% tiles.forEach(function (t) { %>
+      <div class="st-card st-tile">
+        <div class="st-tile-name"><%=t.name%></div>
+        <div class="st-tile-value"><%=num(t.value)%></div>
+        <div class="st-tile-note"><%=t.note%></div>
+      </div>
+    <% }) %>
+  </div>
+
+  <% sections.forEach(function (s) { var sc = scale(Math.max.apply(null, s.periods.map(function (p) { return Math.max.apply(null, p.values); }))); var every = Math.max(1, Math.ceil(s.periods.length / (mobile ? 5 : 12))); %>
+    <section class="st-card" id="section-<%=s.key%>">
+      <h3><%=s.title%> theo <%=groups[filter.group].name.toLowerCase()%></h3>
+      <% if (s.total === 0) { %>
+        <p class="st-empty">Không có dữ liệu trong khoảng thời gian này.</p>
+      <% } else { %>
+        <% if (s.series.length > 1 || s.key !== 'plate') { %>
+          <ul class="st-legend">
+            <% s.series.forEach(function (x) { %><li><i style="background:<%=x.color%>"></i><%=x.name%>: <b><%=num(x.total)%></b></li><% }) %>
+          </ul>
+        <% } %>
+        <div class="st-chart">
+          <div class="st-axis">
+            <% sc.ticks.forEach(function (v) { %><span style="bottom:<%=v / sc.top * 100%>%"><%=num(v)%></span><% }) %>
+          </div>
+          <div class="st-scroll">
+            <div class="st-plot" style="min-width:<%=s.periods.length * Math.max(8, s.series.length * 5)%>px">
+              <% sc.ticks.forEach(function (v) { %><div class="st-grid" style="bottom:<%=24 + v / sc.top * 220%>px"></div><% }) %>
+              <% s.periods.forEach(function (p, i) {
+                   var tip = p.label + ' — tổng ' + num(p.total) + s.series.map(function (x, j) { return p.values[j] ? '\n' + x.name + ': ' + num(p.values[j]) : ''; }).join(''); %>
+                <div class="st-column" tabindex="0" data-tip="<%=tip%>">
+                  <div class="st-bars">
+                    <% s.series.forEach(function (x, j) { %><div style="height:<%=p.values[j] / sc.top * 100%>%;<% if (p.values[j]) { %>min-height:1px;<% } %>background:<%=x.color%>"></div><% }) %>
+                  </div>
+                  <% if (i % every === 0) { %><span class="st-x"><%=p.label%></span><% } %>
+                </div>
+              <% }) %>
+            </div>
+          </div>
+        </div>
+        <details>
+          <summary>Xem bảng số liệu</summary>
+          <div class="table-responsive">
+            <table class="table table-condensed table-striped st-table">
+              <thead><tr><th><%=groups[filter.group].name%></th><% s.series.forEach(function (x) { %><th><%=x.name%></th><% }) %><th>Tổng</th></tr></thead>
+              <tbody>
+                <% s.periods.forEach(function (p) { if (!p.total) return; %>
+                  <tr><td><%=p.label%></td><% p.values.forEach(function (v) { %><td><%=num(v)%></td><% }) %><td><b><%=num(p.total)%></b></td></tr>
+                <% }) %>
+              </tbody>
+            </table>
+          </div>
+          <p class="st-hint">Chỉ liệt kê các kỳ có dữ liệu.<% if (filter.group === 'week') { %> Mỗi tuần ghi theo ngày thứ Hai.<% } %></p>
+        </details>
+      <% } %>
+    </section>
+  <% }) %>
+
+  <% if (byCamera.length) { var top = byCamera[0].total; %>
+    <section class="st-card" id="section-camera">
+      <h3>Theo camera</h3>
+      <div class="table-responsive">
+        <table class="table table-condensed st-table st-cameras">
+          <thead><tr><th>Camera</th><% sources.forEach(function (x) { %><th><%=x.name%></th><% }) %><% if (sources.length > 1) { %><th>Tổng</th><% } %><th class="st-share">Tỷ lệ so với camera nhiều nhất</th></tr></thead>
+          <tbody>
+            <% byCamera.forEach(function (c) { %>
+              <tr>
+                <td><%=c.name%></td>
+                <% sources.forEach(function (x) { %><td><%=num(c[x.key])%></td><% }) %>
+                <% if (sources.length > 1) { %><td><b><%=num(c.total)%></b></td><% } %>
+                <td class="st-share"><div style="width:<%=c.total / top * 100%>%"></div></td>
+              </tr>
+            <% }) %>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  <% } %>
+
+</div>
+<div id="st-tooltip" hidden></div>
+<script src="/js/statistics.js"></script>
+<% include partials/footer %>

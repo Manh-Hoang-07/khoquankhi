@@ -128,15 +128,9 @@
   </data>
   <assembly alias="System.Windows.Forms" name="System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089" />
   <assembly alias="mscorlib" name="mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089" />
-  <data name="label44.Visible" type="System.Boolean, mscorlib">
-    <value>False</value>
-  </data>
   <assembly alias="System.Drawing" name="System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" />
   <data name="numTGGomNhom.Font" type="System.Drawing.Font, System.Drawing">
     <value>Segoe UI, 9.75pt</value>
-  </data>
-  <data name="chkPermitMaxMinProgram.Size" type="System.Drawing.Size, System.Drawing">
-    <value>297, 21</value>
   </data>
   <data name="&gt;&gt;label41.Parent" xml:space="preserve">
     <value>groupBox1</value>
@@ -178,7 +172,7 @@
     <value>NoControl</value>
   </data>
   <data name="txtCompanyAddress.Size" type="System.Drawing.Size, System.Drawing">
-    <value>323, 25</value>
+    <value>778, 25</value>
   </data>
   <data name="openFileDialog.Title" xml:space="preserve">
     <value>File ảnh</value>
@@ -189,17 +183,11 @@
   <data name="&gt;&gt;btnSave.Name" xml:space="preserve">
     <value>btnSave</value>
   </data>
-  <data name="&gt;&gt;btnSMS.Parent" xml:space="preserve">
-    <value>groupBox2</value>
-  </data>
   <data name="chkHienMauDoiTuong.Size" type="System.Drawing.Size, System.Drawing">
     <value>202, 21</value>
   </data>
   <data name="label1.Font" type="System.Drawing.Font, System.Drawing">
     <value>Segoe UI, 9.75pt</value>
-  </data>
-  <data name="&gt;&gt;chkAutoStartWithWindows.Parent" xml:space="preserve">
-    <value>groupBox4</value>
   </data>
   <data name="panelGioiHanDiemDoiChieu.Visible" type="System.Boolean, mscorlib">
     <value>False</value>
@@ -262,7 +250,7 @@
     <value>Ngưỡng đối chiếu 2</value>
   </data>
   <data name="txtCompanyAddressReport.Size" type="System.Drawing.Size, System.Drawing">
-    <value>456, 25</value>
+    <value>778, 25</value>
   </data>
   <data name="&gt;&gt;trackBar1.ZOrder" xml:space="preserve">
     <value>2</value>
@@ -297,9 +285,6 @@
   <data name="&gt;&gt;groupBox2.Name" xml:space="preserve">
     <value>groupBox2</value>
   </data>
-  <data name="&gt;&gt;chkPermitMaxMinProgram.Type" xml:space="preserve">
-    <value>System.Windows.Forms.CheckBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </data>
   <data name="&gt;&gt;groupBoxCompany.ZOrder" xml:space="preserve">
     <value>0</value>
   </data>
@@ -314,9 +299,6 @@
   </data>
   <data name="chkTuoiGioiTinh.Font" type="System.Drawing.Font, System.Drawing">
     <value>Segoe UI, 9.75pt</value>
-  </data>
-  <data name="btnSMS.TabIndex" type="System.Int32, mscorlib">
-    <value>150</value>
   </data>
   <data name="label43.Location" type="System.Drawing.Point, System.Drawing">
     <value>9, 7</value>
@@ -338,9 +320,6 @@
   </data>
   <data name="label20.Size" type="System.Drawing.Size, System.Drawing">
     <value>43, 17</value>
-  </data>
-  <data name="chkAutoStartWithWindows.Size" type="System.Drawing.Size, System.Drawing">
-    <value>262, 21</value>
   </data>
   <data name="&gt;&gt;label2.Name" xml:space="preserve">
     <value>label2</value>
@@ -419,15 +398,6 @@
   </data>
   <data name="&gt;&gt;txtCompanyAddress.Parent" xml:space="preserve">
     <value>groupBoxCompany</value>
-  </data>
-  <data name="&gt;&gt;label44.Parent" xml:space="preserve">
-    <value>panelGioiHanDiemDoiChieu</value>
-  </data>
-  <data name="chkPermitMaxMinProgram.Text" xml:space="preserve">
-    <value>Khóa thu nhỏ phần mềm xuống khay hệ thống</value>
-  </data>
-  <data name="&gt;&gt;chkPermitMaxMinProgram.Parent" xml:space="preserve">
-    <value>groupBox4</value>
   </data>
   <data name="&gt;&gt;lblNguongChinhXac2.ZOrder" xml:space="preserve">
     <value>3</value>
@@ -543,9 +513,6 @@
   <data name="&gt;&gt;numTGGomNhom.Parent" xml:space="preserve">
     <value>groupBox3</value>
   </data>
-  <data name="&gt;&gt;chkKhoiDongLaiPMLuc0Gio.Name" xml:space="preserve">
-    <value>chkKhoiDongLaiPMLuc0Gio</value>
-  </data>
   <data name="&gt;&gt;trackBar1.Parent" xml:space="preserve">
     <value>panelGioiHan</value>
   </data>
@@ -578,9 +545,6 @@
   </data>
   <data name="chkMayNoiBoCATP.AutoSize" type="System.Boolean, mscorlib">
     <value>True</value>
-  </data>
-  <data name="&gt;&gt;label44.Name" xml:space="preserve">
-    <value>label44</value>
   </data>
   <data name="&gt;&gt;label5.Type" xml:space="preserve">
     <value>System.Windows.Forms.Label, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
@@ -626,9 +590,6 @@
   </data>
   <data name="&gt;&gt;label12.ZOrder" xml:space="preserve">
     <value>6</value>
-  </data>
-  <data name="&gt;&gt;chkAutoStartWithWindows.Type" xml:space="preserve">
-    <value>System.Windows.Forms.CheckBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="panelGioiHan.Location" type="System.Drawing.Point, System.Drawing">
     <value>18, 15</value>
@@ -678,9 +639,6 @@
   <data name="&gt;&gt;numScoreGHGomNhomNguoiLa.Name" xml:space="preserve">
     <value>numScoreGHGomNhomNguoiLa</value>
   </data>
-  <data name="&gt;&gt;btnEmail.ZOrder" xml:space="preserve">
-    <value>0</value>
-  </data>
   <data name="label18.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
     <value>NoControl</value>
   </data>
@@ -708,14 +666,8 @@
   <data name="&gt;&gt;txtCompanyName.Parent" xml:space="preserve">
     <value>groupBoxCompany</value>
   </data>
-  <data name="btnSMS.Location" type="System.Drawing.Point, System.Drawing">
-    <value>280, 58</value>
-  </data>
   <data name="&gt;&gt;label6.Parent" xml:space="preserve">
     <value>groupBox3</value>
-  </data>
-  <data name="label44.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
-    <value>NoControl</value>
   </data>
   <data name="chkLuuKMKhongCoDacTrung.Margin" type="System.Windows.Forms.Padding, System.Windows.Forms">
     <value>4, 4, 4, 4</value>
@@ -737,9 +689,6 @@
   </data>
   <data name="&gt;&gt;txtAPIFaceKey.Parent" xml:space="preserve">
     <value>groupBox1</value>
-  </data>
-  <data name="btnEmail.Location" type="System.Drawing.Point, System.Drawing">
-    <value>280, 92</value>
   </data>
   <data name="chkGomNhomDoiChieuKhac.Margin" type="System.Windows.Forms.Padding, System.Windows.Forms">
     <value>4, 4, 4, 4</value>
@@ -799,7 +748,7 @@
     <value>tabControl1</value>
   </data>
   <data name="label81.Location" type="System.Drawing.Point, System.Drawing">
-    <value>24, 64</value>
+    <value>21, 67</value>
   </data>
   <data name="&gt;&gt;panelGioiHanDiemDoiChieu.Type" xml:space="preserve">
     <value>System.Windows.Forms.Panel, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
@@ -810,9 +759,6 @@
   <data name="groupBoxCompany.Font" type="System.Drawing.Font, System.Drawing">
     <value>Segoe UI, 9.75pt, style=Bold</value>
   </data>
-  <data name="&gt;&gt;btnSMS.Name" xml:space="preserve">
-    <value>btnSMS</value>
-  </data>
   <data name="&gt;&gt;groupBox4.Parent" xml:space="preserve">
     <value>tabPageSetting1</value>
   </data>
@@ -820,13 +766,10 @@
     <value>chkHienKichThuocKM</value>
   </data>
   <data name="txtCompanyNameReport.Location" type="System.Drawing.Point, System.Drawing">
-    <value>126, 33</value>
+    <value>163, 33</value>
   </data>
   <data name="&gt;&gt;chkFaceEmotion.Name" xml:space="preserve">
     <value>chkFaceEmotion</value>
-  </data>
-  <data name="&gt;&gt;btnSMS.ZOrder" xml:space="preserve">
-    <value>1</value>
   </data>
   <data name="btnSave.Location" type="System.Drawing.Point, System.Drawing">
     <value>893, 521</value>
@@ -836,9 +779,6 @@
   </data>
   <data name="&gt;&gt;label42.Parent" xml:space="preserve">
     <value>panelGioiHanDiemDoiChieu</value>
-  </data>
-  <data name="chkPermitMaxMinProgram.AutoSize" type="System.Boolean, mscorlib">
-    <value>True</value>
   </data>
   <data name="chkMayNoiBoCATP.Text" xml:space="preserve">
     <value>Phần mềm chạy trên máy nội bộ CATP (không thông mạng sang Thủ Đức)</value>
@@ -954,9 +894,6 @@
   <data name="&gt;&gt;tabControl1.Parent" xml:space="preserve">
     <value>$this</value>
   </data>
-  <data name="&gt;&gt;chkKhoiDongLaiPMLuc0Gio.ZOrder" xml:space="preserve">
-    <value>0</value>
-  </data>
   <data name="chkHienMauDoiTuong.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
     <value>NoControl</value>
   </data>
@@ -975,9 +912,6 @@
   <data name="&gt;&gt;btnOpenLogoFile.Parent" xml:space="preserve">
     <value>groupBoxCompany</value>
   </data>
-  <data name="chkKhoiDongLaiPMLuc0Gio.AutoSize" type="System.Boolean, mscorlib">
-    <value>True</value>
-  </data>
   <data name="&gt;&gt;label45.Type" xml:space="preserve">
     <value>System.Windows.Forms.Label, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
@@ -989,9 +923,6 @@
   </data>
   <data name="$this.ImeMode" xml:space="preserve">
     <value />
-  </data>
-  <data name="&gt;&gt;btnEmail.Name" xml:space="preserve">
-    <value>btnEmail</value>
   </data>
   <data name="&gt;&gt;panelGioiHan.Type" xml:space="preserve">
     <value>System.Windows.Forms.Panel, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
@@ -1028,9 +959,6 @@
   </data>
   <data name="&gt;&gt;label34.Name" xml:space="preserve">
     <value>label34</value>
-  </data>
-  <data name="chkKhoiDongLaiPMLuc0Gio.Size" type="System.Drawing.Size, System.Drawing">
-    <value>225, 21</value>
   </data>
   <data name="numTGHienCanhBao.Size" type="System.Drawing.Size, System.Drawing">
     <value>89, 25</value>
@@ -1180,9 +1108,6 @@
   <data name="&gt;&gt;txtCompanyAddressReport.Parent" xml:space="preserve">
     <value>groupBox16</value>
   </data>
-  <data name="chkKhoiDongLaiPMLuc0Gio.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
-    <value>NoControl</value>
-  </data>
   <data name="label19.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
     <value>NoControl</value>
   </data>
@@ -1197,9 +1122,6 @@
   </data>
   <data name="&gt;&gt;numSoNgayXoaDuLieuTuDong.Type" xml:space="preserve">
     <value>System.Windows.Forms.NumericUpDown, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </data>
-  <data name="chkPermitMaxMinProgram.Font" type="System.Drawing.Font, System.Drawing">
-    <value>Segoe UI, 9.75pt</value>
   </data>
   <data name="txtCompanyNameReport.TabIndex" type="System.Int32, mscorlib">
     <value>15</value>
@@ -1233,9 +1155,6 @@
   </data>
   <data name="numSoThangLuuDuLieuFaceSearch.Font" type="System.Drawing.Font, System.Drawing">
     <value>Segoe UI, 9.75pt</value>
-  </data>
-  <data name="&gt;&gt;chkKhoiDongLaiPMLuc0Gio.Type" xml:space="preserve">
-    <value>System.Windows.Forms.CheckBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="tabPage2.Location" type="System.Drawing.Point, System.Drawing">
     <value>4, 26</value>
@@ -1330,9 +1249,6 @@
   <data name="&gt;&gt;groupBox6.ZOrder" xml:space="preserve">
     <value>2</value>
   </data>
-  <data name="chkAutoStartWithWindows.Margin" type="System.Windows.Forms.Padding, System.Windows.Forms">
-    <value>4, 4, 4, 4</value>
-  </data>
   <data name="label18.Text" xml:space="preserve">
     <value>Đơn vị sử dụng</value>
   </data>
@@ -1396,9 +1312,6 @@
   <data name="groupBox4.Text" xml:space="preserve">
     <value>Hiển thị</value>
   </data>
-  <data name="chkKhoiDongLaiPMLuc0Gio.Font" type="System.Drawing.Font, System.Drawing">
-    <value>Segoe UI, 9.75pt</value>
-  </data>
   <data name="label2.Text" xml:space="preserve">
     <value>(giây)</value>
   </data>
@@ -1423,14 +1336,8 @@
   <data name="label40.Text" xml:space="preserve">
     <value>Mức thấp</value>
   </data>
-  <data name="chkKhoiDongLaiPMLuc0Gio.Location" type="System.Drawing.Point, System.Drawing">
-    <value>15, 76</value>
-  </data>
   <data name="&gt;&gt;numSoKhuonMatPhanTrang.Name" xml:space="preserve">
     <value>numSoKhuonMatPhanTrang</value>
-  </data>
-  <data name="label44.Size" type="System.Drawing.Size, System.Drawing">
-    <value>244, 17</value>
   </data>
   <data name="&gt;&gt;label8.Name" xml:space="preserve">
     <value>label8</value>
@@ -1455,9 +1362,6 @@
   </data>
   <data name="label12.Text" xml:space="preserve">
     <value>Giới hạn số bản ghi phân trang báo cáo ảnh</value>
-  </data>
-  <data name="chkAutoStartWithWindows.AutoSize" type="System.Boolean, mscorlib">
-    <value>True</value>
   </data>
   <data name="label34.AutoSize" type="System.Boolean, mscorlib">
     <value>True</value>
@@ -1516,9 +1420,6 @@
   <data name="btnSave.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
     <value>NoControl</value>
   </data>
-  <data name="chkKhoiDongLaiPMLuc0Gio.Text" xml:space="preserve">
-    <value>Khởi động lại phần mềm lúc 0 giờ</value>
-  </data>
   <data name="chkGomNhomDoiChieuKhac.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
     <value>NoControl</value>
   </data>
@@ -1544,7 +1445,7 @@
     <value>groupBox4</value>
   </data>
   <data name="groupBox16.Size" type="System.Drawing.Size, System.Drawing">
-    <value>599, 146</value>
+    <value>1044, 100</value>
   </data>
   <data name="numTGGomNhom.Location" type="System.Drawing.Point, System.Drawing">
     <value>308, 136</value>
@@ -1690,9 +1591,6 @@
   <data name="label18.AutoSize" type="System.Boolean, mscorlib">
     <value>True</value>
   </data>
-  <data name="chkAutoStartWithWindows.TabIndex" type="System.Int32, mscorlib">
-    <value>62</value>
-  </data>
   <data name="groupBox4.Size" type="System.Drawing.Size, System.Drawing">
     <value>522, 285</value>
   </data>
@@ -1738,9 +1636,6 @@
   <data name="&gt;&gt;chkGomNhomDoiChieuKhac.ZOrder" xml:space="preserve">
     <value>5</value>
   </data>
-  <data name="label44.Text" xml:space="preserve">
-    <value>Số tháng lưu dữ liệu phục vụ FaceSearch</value>
-  </data>
   <data name="btnPlayPlateNumberSameMessage.Image" xml:space="preserve">
     <value />
   </data>
@@ -1753,9 +1648,6 @@
   <data name="&gt;&gt;numScoreGHGomNhomNguoiLa.ZOrder" xml:space="preserve">
     <value>0</value>
   </data>
-  <data name="chkPermitMaxMinProgram.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
-    <value>NoControl</value>
-  </data>
   <data name="&gt;&gt;chkHienMauDoiTuong.Type" xml:space="preserve">
     <value>System.Windows.Forms.CheckBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
@@ -1763,7 +1655,7 @@
     <value>txtCompanyName</value>
   </data>
   <data name="groupBox16.Location" type="System.Drawing.Point, System.Drawing">
-    <value>359, 151</value>
+    <value>0, 308</value>
   </data>
   <data name="label5.Location" type="System.Drawing.Point, System.Drawing">
     <value>21, 96</value>
@@ -1799,7 +1691,7 @@
     <value>306</value>
   </data>
   <data name="label80.Location" type="System.Drawing.Point, System.Drawing">
-    <value>24, 36</value>
+    <value>21, 36</value>
   </data>
   <data name="label42.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
     <value>NoControl</value>
@@ -4172,9 +4064,6 @@
   <data name="label12.Location" type="System.Drawing.Point, System.Drawing">
     <value>21, 66</value>
   </data>
-  <data name="&gt;&gt;btnEmail.Parent" xml:space="preserve">
-    <value>groupBox2</value>
-  </data>
   <data name="groupBox16.TabIndex" type="System.Int32, mscorlib">
     <value>19</value>
   </data>
@@ -4229,9 +4118,6 @@
   <data name="numDoRongKMNguong2.TabIndex" type="System.Int32, mscorlib">
     <value>308</value>
   </data>
-  <data name="label44.TabIndex" type="System.Int32, mscorlib">
-    <value>298</value>
-  </data>
   <data name="label80.TabIndex" type="System.Int32, mscorlib">
     <value>13</value>
   </data>
@@ -4256,9 +4142,6 @@
   <data name="chkMayNoiBoCATP.Margin" type="System.Windows.Forms.Padding, System.Windows.Forms">
     <value>4, 4, 4, 4</value>
   </data>
-  <data name="&gt;&gt;chkAutoStartWithWindows.ZOrder" xml:space="preserve">
-    <value>4</value>
-  </data>
   <data name="label3.TabIndex" type="System.Int32, mscorlib">
     <value>216</value>
   </data>
@@ -4282,9 +4165,6 @@
   </data>
   <data name="chkFaceKhauTrang.AutoSize" type="System.Boolean, mscorlib">
     <value>True</value>
-  </data>
-  <data name="chkAutoStartWithWindows.Location" type="System.Drawing.Point, System.Drawing">
-    <value>15, 23</value>
   </data>
   <data name="chkMayNoiBoCATP.Size" type="System.Drawing.Size, System.Drawing">
     <value>455, 21</value>
@@ -4370,12 +4250,6 @@
   <data name="&gt;&gt;groupBox16.Name" xml:space="preserve">
     <value>groupBox16</value>
   </data>
-  <data name="chkAutoStartWithWindows.Text" xml:space="preserve">
-    <value>Tự động bật phần mềm khi bật máy tính</value>
-  </data>
-  <data name="&gt;&gt;chkPermitMaxMinProgram.Name" xml:space="preserve">
-    <value>chkPermitMaxMinProgram</value>
-  </data>
   <data name="label34.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
     <value>NoControl</value>
   </data>
@@ -4436,11 +4310,8 @@
   <data name="&gt;&gt;label47.Parent" xml:space="preserve">
     <value>groupBox1</value>
   </data>
-  <data name="label44.AutoSize" type="System.Boolean, mscorlib">
-    <value>True</value>
-  </data>
   <data name="txtWebsite.Size" type="System.Drawing.Size, System.Drawing">
-    <value>323, 25</value>
+    <value>778, 25</value>
   </data>
   <data name="&gt;&gt;chkTuoiGioiTinh.ZOrder" xml:space="preserve">
     <value>5</value>
@@ -4520,9 +4391,6 @@
   <data name="label3.Location" type="System.Drawing.Point, System.Drawing">
     <value>17, 139</value>
   </data>
-  <data name="btnEmail.TabIndex" type="System.Int32, mscorlib">
-    <value>150</value>
-  </data>
   <data name="&gt;&gt;radXoaTheoNgay.Name" xml:space="preserve">
     <value>radXoaTheoNgay</value>
   </data>
@@ -4530,7 +4398,7 @@
     <value>305, 21</value>
   </data>
   <data name="txtCompanyNameReport.Size" type="System.Drawing.Size, System.Drawing">
-    <value>456, 25</value>
+    <value>778, 25</value>
   </data>
   <data name="btnPlayTicketNotRegisteredMessage.Image" xml:space="preserve">
     <value />
@@ -4673,9 +4541,6 @@
   <data name="label3.AutoSize" type="System.Boolean, mscorlib">
     <value>True</value>
   </data>
-  <data name="chkPermitMaxMinProgram.TabIndex" type="System.Int32, mscorlib">
-    <value>74</value>
-  </data>
   <data name="numSoBanGhiPhanTrang.Size" type="System.Drawing.Size, System.Drawing">
     <value>89, 25</value>
   </data>
@@ -4703,9 +4568,6 @@
   <data name="label6.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
     <value>NoControl</value>
   </data>
-  <data name="chkAutoStartWithWindows.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
-    <value>NoControl</value>
-  </data>
   <data name="chkMayNoiBoCATP.Font" type="System.Drawing.Font, System.Drawing">
     <value>Segoe UI, 9.75pt</value>
   </data>
@@ -4714,9 +4576,6 @@
   </data>
   <data name="label14.AutoSize" type="System.Boolean, mscorlib">
     <value>True</value>
-  </data>
-  <data name="chkAutoStartWithWindows.Font" type="System.Drawing.Font, System.Drawing">
-    <value>Segoe UI, 9.75pt</value>
   </data>
   <data name="groupBox16.Font" type="System.Drawing.Font, System.Drawing">
     <value>Segoe UI, 9.75pt, style=Bold</value>
@@ -4732,9 +4591,6 @@
   </data>
   <data name="lblNguongChinhXac2.TabIndex" type="System.Int32, mscorlib">
     <value>4</value>
-  </data>
-  <data name="chkKhoiDongLaiPMLuc0Gio.TabIndex" type="System.Int32, mscorlib">
-    <value>75</value>
   </data>
   <data name="&gt;&gt;numGHKetQuaTrongElasticSearch.ZOrder" xml:space="preserve">
     <value>4</value>
@@ -4772,9 +4628,6 @@
   <data name="label43.Font" type="System.Drawing.Font, System.Drawing">
     <value>Segoe UI, 9.75pt</value>
   </data>
-  <data name="&gt;&gt;label44.Type" xml:space="preserve">
-    <value>System.Windows.Forms.Label, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </data>
   <data name="&gt;&gt;numAPIFacePort.Type" xml:space="preserve">
     <value>System.Windows.Forms.NumericUpDown, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
@@ -4795,9 +4648,6 @@
   </data>
   <data name="label4.Font" type="System.Drawing.Font, System.Drawing">
     <value>Segoe UI, 9.75pt</value>
-  </data>
-  <data name="&gt;&gt;btnEmail.Type" xml:space="preserve">
-    <value>System.Windows.Forms.Button, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;numSoThangLuuDuLieuFaceSearch.Parent" xml:space="preserve">
     <value>panelGioiHanDiemDoiChieu</value>
@@ -4838,9 +4688,6 @@
   <data name="&gt;&gt;label40.ZOrder" xml:space="preserve">
     <value>9</value>
   </data>
-  <data name="label44.Location" type="System.Drawing.Point, System.Drawing">
-    <value>9, 126</value>
-  </data>
   <data name="panelGioiHan.Font" type="System.Drawing.Font, System.Drawing">
     <value>Arial, 12pt</value>
   </data>
@@ -4858,9 +4705,6 @@
   </data>
   <data name="&gt;&gt;numTGHienCanhBao.Name" xml:space="preserve">
     <value>numTGHienCanhBao</value>
-  </data>
-  <data name="&gt;&gt;btnSMS.Type" xml:space="preserve">
-    <value>System.Windows.Forms.Button, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;numScoreGHGomNhomNguoiLa.Parent" xml:space="preserve">
     <value>panelGioiHanDiemDoiChieu</value>
@@ -4909,9 +4753,6 @@
   </data>
   <data name="&gt;&gt;radXoaTheoNgay.Type" xml:space="preserve">
     <value>System.Windows.Forms.RadioButton, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </data>
-  <data name="&gt;&gt;chkKhoiDongLaiPMLuc0Gio.Parent" xml:space="preserve">
-    <value>groupBox4</value>
   </data>
   <data name="&gt;&gt;folderBrowserDialog1.Type" xml:space="preserve">
     <value>System.Windows.Forms.FolderBrowserDialog, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
@@ -5033,17 +4874,11 @@
   <data name="label39.Text" xml:space="preserve">
     <value>Mức cao</value>
   </data>
-  <data name="chkPermitMaxMinProgram.Location" type="System.Drawing.Point, System.Drawing">
-    <value>15, 49</value>
-  </data>
   <data name="&gt;&gt;label38.ZOrder" xml:space="preserve">
     <value>3</value>
   </data>
   <data name="txtCompanyAddressReport.Location" type="System.Drawing.Point, System.Drawing">
-    <value>126, 61</value>
-  </data>
-  <data name="&gt;&gt;chkPermitMaxMinProgram.ZOrder" xml:space="preserve">
-    <value>2</value>
+    <value>163, 64</value>
   </data>
   <data name="&gt;&gt;label4.ZOrder" xml:space="preserve">
     <value>5</value>
@@ -5073,16 +4908,13 @@
     <value>System.Windows.Forms.NumericUpDown, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="txtTel.Size" type="System.Drawing.Size, System.Drawing">
-    <value>323, 25</value>
+    <value>778, 25</value>
   </data>
   <data name="chkMayNoiBoCATP.TabIndex" type="System.Int32, mscorlib">
     <value>298</value>
   </data>
   <data name="trackBar2.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
     <value>NoControl</value>
-  </data>
-  <data name="label44.Font" type="System.Drawing.Font, System.Drawing">
-    <value>Segoe UI, 9.75pt</value>
   </data>
   <data name="txtCompanyName.TabIndex" type="System.Int32, mscorlib">
     <value>3</value>
@@ -5171,9 +5003,6 @@
   <data name="numTGHienCanhBao.Location" type="System.Drawing.Point, System.Drawing">
     <value>312, 93</value>
   </data>
-  <data name="&gt;&gt;chkAutoStartWithWindows.Name" xml:space="preserve">
-    <value>chkAutoStartWithWindows</value>
-  </data>
   <data name="trackBar2.TabIndex" type="System.Int32, mscorlib">
     <value>3</value>
   </data>
@@ -5225,9 +5054,6 @@
   <data name="label43.TabIndex" type="System.Int32, mscorlib">
     <value>1</value>
   </data>
-  <data name="chkKhoiDongLaiPMLuc0Gio.Margin" type="System.Windows.Forms.Padding, System.Windows.Forms">
-    <value>4, 4, 4, 4</value>
-  </data>
   <data name="&gt;&gt;label4.Parent" xml:space="preserve">
     <value>groupBox4</value>
   </data>
@@ -5239,9 +5065,6 @@
   </data>
   <data name="&gt;&gt;radKhongXoa.Parent" xml:space="preserve">
     <value>groupBox6</value>
-  </data>
-  <data name="&gt;&gt;label44.ZOrder" xml:space="preserve">
-    <value>3</value>
   </data>
   <data name="label81.Size" type="System.Drawing.Size, System.Drawing">
     <value>47, 17</value>

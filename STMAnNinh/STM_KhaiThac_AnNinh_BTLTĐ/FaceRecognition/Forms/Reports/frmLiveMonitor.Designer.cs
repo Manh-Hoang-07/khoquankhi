@@ -34,7 +34,6 @@
             this.flpKhuonMat = new System.Windows.Forms.FlowLayoutPanel();
             this.cbxLoaiHienThi = new System.Windows.Forms.ComboBox();
             this.btnHienLuaChon = new System.Windows.Forms.Button();
-            this.btnThemAnhHangLoat = new System.Windows.Forms.Button();
             this.tableLayoutPanelTong = new System.Windows.Forms.TableLayoutPanel();
             this.label8 = new System.Windows.Forms.Label();
             this.label6 = new System.Windows.Forms.Label();
@@ -115,16 +114,6 @@
             this.btnHienLuaChon.TabIndex = 133;
             this.btnHienLuaChon.Text = "Hiện lựa chọn";
             this.btnHienLuaChon.UseVisualStyleBackColor = true;
-            // 
-            // btnThemAnhHangLoat
-            // 
-            this.btnThemAnhHangLoat.Location = new System.Drawing.Point(1614, 897);
-            this.btnThemAnhHangLoat.Name = "btnThemAnhHangLoat";
-            this.btnThemAnhHangLoat.Size = new System.Drawing.Size(182, 30);
-            this.btnThemAnhHangLoat.TabIndex = 134;
-            this.btnThemAnhHangLoat.Text = "Thêm ảnh chọn vào 1 CB";
-            this.btnThemAnhHangLoat.UseVisualStyleBackColor = true;
-            this.btnThemAnhHangLoat.Visible = false;
             // 
             // tableLayoutPanelTong
             // 
@@ -318,7 +307,6 @@
             this.Controls.Add(this.pictureBox1);
             this.Controls.Add(this.cbxLoaiHienThi);
             this.Controls.Add(this.tableLayoutPanelTong);
-            this.Controls.Add(this.btnThemAnhHangLoat);
             this.Controls.Add(this.btnHienLuaChon);
             this.DoubleBuffered = true;
             this.Font = new System.Drawing.Font("Arial", 10F);
@@ -341,7 +329,6 @@
         private System.Windows.Forms.Label lblKhuonMatCB;
         private System.Windows.Forms.FlowLayoutPanel flpKhuonMat;
         private System.Windows.Forms.Button btnHienLuaChon;
-        private System.Windows.Forms.Button btnThemAnhHangLoat;
         private System.Windows.Forms.ComboBox cbxLoaiHienThi;
         private System.Windows.Forms.TableLayoutPanel tableLayoutPanelTong;
         private System.Windows.Forms.FlowLayoutPanel flpBienSo;

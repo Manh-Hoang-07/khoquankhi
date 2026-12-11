@@ -38,7 +38,6 @@ namespace STM_KhaiThac_AnNinh.Forms.Records
             {
                 objectKM = value;
 
-
             }
         }
 
@@ -48,9 +47,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Records
             Lang.Apply(this);
             PermissionGuard.ApplyTo(this);   // ẩn nút xuất dữ liệu / xem video nếu không có quyền
 
-
-            lblTieuDe.BackColor = btnCopyAnh.BackColor = lblTime.BackColor = Color.FromArgb(255, 128, 0);
-        }
+                    }
 
         Bitmap bmpAnhGoc = null;
         private void ThongTinKhuonMatGiong_Load(object sender, EventArgs e)
@@ -58,9 +55,9 @@ namespace STM_KhaiThac_AnNinh.Forms.Records
             try
             {
                 btnDoiAnhGomNhom.Visible = true;
-                btnBatZoom.Visible = true;
                 lblTieuDe.Text = StaticPool.language != "en-US" ? "KHUÔN MẶT PHÁT HIỆN " : "FACE:  " + $"-{objectKM.TenCam}";
-                lblNgayGio.Text = objectKM.TenCam + " " + objectKM.EventDateTime.ToString("dd/MM/yyyy HH:mm:ss");
+                lblCamera.Text = string.IsNullOrWhiteSpace(objectKM.TenCam) ? "—" : objectKM.TenCam;
+                lblNgayGio.Text = objectKM.EventDateTime.ToString("dd/MM/yyyy  HH:mm:ss");
             
                 DataTable table = AppState.configs.Repo.Reports.Event(EventTables.Face, objectKM.IdEvent, null, objectKM.EventDateTime);
                
@@ -92,7 +89,6 @@ namespace STM_KhaiThac_AnNinh.Forms.Records
                     objectKM.DiemDoiChieuHienThi = Convert.ToDouble(dtr["DiemDoiChieuHienThi"].ToString());
                     objectKM.NguongChonTrackbarDoiChieu = Convert.ToInt32(dtr["NguongChonTrackbarDoiChieu"].ToString());
 
-
                     //080915_674_Cam2_View100ID_94_94_1BBAI.jpg0.jpgKM.jpg
                     //080915_674_Cam2_View100ID_94_94_1BBAI.jpg1.jpgDacDiemAI
                     if (AppState.configs.localReport)
@@ -117,15 +113,11 @@ namespace STM_KhaiThac_AnNinh.Forms.Records
 
                     }
 
-
                     objectKM.FaceRecX = Convert.ToInt32(dtr["FaceRecX"].ToString());
                     objectKM.FaceRecY = Convert.ToInt32(dtr["FaceRecY"].ToString());
                     objectKM.FaceRecWidth = Convert.ToInt32(dtr["FaceRecWidth"].ToString());
                     objectKM.FaceRecHeight = Convert.ToInt32(dtr["FaceRecHeight"].ToString());
                     objectKM.ListFaceRecs = dtr["ListRec"].ToString();
-
-
-
 
                     objectKM.GioiTinh = dtr["GioiTinh"].ToString();
                     objectKM.Tuoi = Convert.ToInt32(dtr["Tuoi"].ToString());
@@ -135,7 +127,6 @@ namespace STM_KhaiThac_AnNinh.Forms.Records
                     objectKM.RauRia = dtr["RauRia"].ToString();
 
                     objectKM.IpMayXuLy = dtr["IPMayXuLy"].ToString();
-
 
                     objectKM.RecBienSo = new Rectangle(objectKM.FaceRecX, objectKM.FaceRecY, objectKM.FaceRecWidth, objectKM.FaceRecHeight);
 
@@ -149,9 +140,6 @@ namespace STM_KhaiThac_AnNinh.Forms.Records
                 AppState.configs.LoadAnh(objectKM.PathImageAIObj, picMatDoiTuong);
                 AppState.configs.LoadAnh(objectKM.FileAnhTrungKhop + "KM.jpg", picKhuonMatTemp); ;
                 AppState.configs.LoadAnh(objectKM.PathImageToanCanh, picAnhDoiTuong);
-
-
-
 
                 bmpAnhGoc = new Bitmap(picAnhDoiTuong.Image);
 
@@ -214,8 +202,6 @@ namespace STM_KhaiThac_AnNinh.Forms.Records
 
                 #endregion
 
-
-
                 txtTenNhanVien.Text = objectKM.TenDoiTuong;
                 txtChucVu.Text = objectKM.ChucVu + "";
                 txtDiaChi.Text = objectKM.DiaChi + "";
@@ -246,8 +232,8 @@ namespace STM_KhaiThac_AnNinh.Forms.Records
                                 {
                                     PictureBox pic = new PictureBox();
                                     pic.SizeMode = PictureBoxSizeMode.StretchImage;
-                                    pic.Height = picKhuonMatTemp.Height;
-                                    pic.Width = picKhuonMatTemp.Width;
+                                    pic.Height = 80;
+                                    pic.Width = 80;
 
                                     string fileAnh = json.fileAnh + "KM.jpg";
                                     if (!AppState.configs.localReport)
@@ -265,8 +251,6 @@ namespace STM_KhaiThac_AnNinh.Forms.Records
                 }
                 #endregion
 
-
-
                 btnDoiAnhGomNhom.Visible = File.Exists(objectKM.PathAIDacTinhKM);
 
                 if (countLapLai > 0)
@@ -277,93 +261,15 @@ namespace STM_KhaiThac_AnNinh.Forms.Records
                 {
                     btnDoiAnhGomNhom.Visible = false;
                 }
-                txtTenDiemGS.Text = StaticPool.language != "en-US" ? "Tên điểm GS: " : "Location: " + objectKM.TenCam;
-                txtKinhDo.Text = StaticPool.language != "en-US" ? "Kinh độ : " : "Longitude: " + objectKM.KinhDo;
-                txtViDo.Text = StaticPool.language != "en-US" ? "Vĩ độ : " : "Latitude: " + objectKM.ViDo;
-
-
-
 
                 if (picAnhDoiTuong.Image != null)
                 {
-                    btnBatZoom.Visible = true;
                     AppState.configs.SaveImage((Bitmap)picAnhDoiTuong.Image, Application.StartupPath + "/XemAnh/XemAnh.jpg");
                 }
             }
             catch (Exception ex)
             {
                 Configuration.logger.Error(ex.ToString());
-            }
-        }
-
-        #region Map
-        GMapOverlay markers = new GMapOverlay("markers");
-
-        private void khoiTaoMapControl()
-        {
-            map.MinZoom = 5;//Minimum Zoom
-            map.MaxZoom = 100;//Maximum Zoom
-            map.Zoom = 12;
-
-            GMapProviders.GoogleMap.ApiKey = @"AIzaSyBCUP74RlosyRb1fwtY3o6taoY7sUFaPs8";
-            GMaps.Instance.Mode = AccessMode.ServerAndCache;
-            map.CacheLocation = @"cache";
-            map.DragButton = MouseButtons.Left;
-            map.MapProvider = GMapProviders.GoogleMap;
-            map.ShowCenter = false;
-
-            map.SetPositionByKeywords("Hanoi, Vietnam");
-        }
-        private void hienViTriCamera()
-        {
-            try
-            {
-                map.Overlays.Clear();
-                markers.Clear();
-
-                double _vido = Convert.ToDouble(objectKM.ViDo);
-                double _kinhDo = Convert.ToDouble(objectKM.KinhDo);
-
-                PointLatLng pointCam = new PointLatLng(_vido, _kinhDo);
-                Bitmap iconCam = Properties.Resources.blue;
-
-                GMarkerGoogle marker = new GMarkerGoogle(pointCam, iconCam);
-                marker.ToolTip = new GMapToolTip(marker);
-                marker.ToolTip.Fill = new SolidBrush(Color.DarkOrange);
-                marker.ToolTip.Foreground = new SolidBrush(Color.White);
-                marker.ToolTip.Stroke = new Pen(new SolidBrush(Color.Red));
-                marker.ToolTip.Offset = new Point(30, -30);
-
-                marker.ToolTipMode = MarkerTooltipMode.Always;
-                marker.ToolTipText = $" - Tên điểm GS: {objectKM.TenCam}.\n - Vĩ độ: {pointCam.Lat}.\n - Kinh độ: {pointCam.Lng}";
-
-
-
-
-                markers.Markers.Add(marker);
-                map.Overlays.Add(markers);
-
-                map.Position = pointCam;
-
-                map.Zoom--;
-                map.Zoom++;
-
-            }
-            catch (Exception ex)
-            {
-                Configuration.logger.Error(ex.ToString());
-            }
-        }
-
-        #endregion
-
-        private void picAnhDoiTuong_DoubleClick(object sender, EventArgs e)
-        {
-            if (picAnhDoiTuong.Image != null)
-            {
-                frmViewImage frm = new frmViewImage();
-                frm.CurrentImage = picAnhDoiTuong.Image;
-                frm.ShowDialog();
             }
         }
 
@@ -400,15 +306,6 @@ namespace STM_KhaiThac_AnNinh.Forms.Records
             }
         }
 
-        private void picKhuonMatTemp_DoubleClick(object sender, EventArgs e)
-        {
-
-
-
-
-        }
-
-
         private int countDemNguoc = 0;
         public int CountDemNguoc
         {
@@ -432,27 +329,6 @@ namespace STM_KhaiThac_AnNinh.Forms.Records
             {
                 this.Close();
             }
-        }
-
-        private void btnBatZoom_Click(object sender, EventArgs e)
-        {
-            panelXemAnh.Visible = true;
-            chromiumWebBrowser1.LoadUrl("file:///" + Application.StartupPath + "/XemAnh/XemAnh.html");
-        }
-
-        private void panel1_Paint(object sender, PaintEventArgs e)
-        {
-
-        }
-
-        private void picAnhDoiTuong_Click(object sender, EventArgs e)
-        {
-
-        }
-
-        private void panelXemAnh_Paint(object sender, PaintEventArgs e)
-        {
-
         }
 
         private void btnCopyAnhGoc_Click(object sender, EventArgs e)

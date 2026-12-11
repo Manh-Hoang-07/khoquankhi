@@ -126,7 +126,7 @@
     <value>80, 32</value>
   </data>
   <data name="label1.Text" xml:space="preserve">
-    <value>Plate</value>
+    <value>s</value>
   </data>
   <data name="btnCancel.Text" xml:space="preserve">
     <value>Cancel</value>
@@ -166,6 +166,9 @@
     <value>NoControl</value>
   </data>
   <data name="$this.Text" xml:space="preserve">
-    <value>Edit Plate Number</value>
+    <value>Fall alarm settings</value>
+  </data>
+  <data name="lblSection.Text" xml:space="preserve">
+    <value>Fall alarm</value>
   </data>
 </root>

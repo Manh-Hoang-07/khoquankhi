@@ -45,28 +45,31 @@
             resources.ApplyResources(this.btnCancel, "btnCancel");
             this.btnCancel.DialogResult = System.Windows.Forms.DialogResult.Cancel;
             this.btnCancel.Name = "btnCancel";
-            this.btnCancel.Font = new System.Drawing.Font("Segoe UI", 9.5F);
+            this.btnCancel.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.btnCancel.FlatStyle = System.Windows.Forms.FlatStyle.Standard;
+            this.btnCancel.UseVisualStyleBackColor = true;
             this.btnCancel.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right;
             this.btnCancel.Location = new System.Drawing.Point(492, 11);
             this.btnCancel.Size = new System.Drawing.Size(88, 27);
-            this.btnCancel.UseVisualStyleBackColor = true;
             // 
             // btnOK
             // 
             resources.ApplyResources(this.btnOK, "btnOK");
             this.btnOK.DialogResult = System.Windows.Forms.DialogResult.OK;
             this.btnOK.Name = "btnOK";
-            this.btnOK.Font = new System.Drawing.Font("Segoe UI", 9.5F);
+            this.btnOK.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.btnOK.FlatStyle = System.Windows.Forms.FlatStyle.Standard;
+            this.btnOK.UseVisualStyleBackColor = true;
             this.btnOK.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right;
             this.btnOK.Location = new System.Drawing.Point(398, 11);
             this.btnOK.Size = new System.Drawing.Size(88, 27);
-            this.btnOK.UseVisualStyleBackColor = true;
             this.btnOK.Click += new System.EventHandler(this.btnOK_Click);
             // 
             // label9
             // 
             resources.ApplyResources(this.label9, "label9");
             this.label9.Name = "label9";
+            this.label9.Font = new System.Drawing.Font("Segoe UI", 11F);
             this.label9.Location = new System.Drawing.Point(60, 116);
             // 
             // cbxLyDoSai
@@ -81,7 +84,7 @@
             resources.GetString("cbxLyDoSai.Items3"),
             resources.GetString("cbxLyDoSai.Items4")});
             this.cbxLyDoSai.Name = "cbxLyDoSai";
-            this.cbxLyDoSai.Font = new System.Drawing.Font("Segoe UI", 9.5F);
+            this.cbxLyDoSai.Font = new System.Drawing.Font("Segoe UI", 9F);
             this.cbxLyDoSai.Location = new System.Drawing.Point(128, 114);
             // 
             // radNhanDangDung
@@ -89,6 +92,7 @@
             resources.ApplyResources(this.radNhanDangDung, "radNhanDangDung");
             this.radNhanDangDung.Checked = true;
             this.radNhanDangDung.Name = "radNhanDangDung";
+            this.radNhanDangDung.FlatStyle = System.Windows.Forms.FlatStyle.Standard;
             this.radNhanDangDung.Location = new System.Drawing.Point(50, 21);
             this.radNhanDangDung.TabStop = true;
             this.radNhanDangDung.UseVisualStyleBackColor = true;
@@ -98,6 +102,7 @@
             // 
             resources.ApplyResources(this.radNhanDangSai, "radNhanDangSai");
             this.radNhanDangSai.Name = "radNhanDangSai";
+            this.radNhanDangSai.FlatStyle = System.Windows.Forms.FlatStyle.Standard;
             this.radNhanDangSai.Location = new System.Drawing.Point(50, 49);
             this.radNhanDangSai.UseVisualStyleBackColor = true;
             // 
@@ -105,6 +110,7 @@
             // 
             resources.ApplyResources(this.radKhongNDDuoc, "radKhongNDDuoc");
             this.radKhongNDDuoc.Name = "radKhongNDDuoc";
+            this.radKhongNDDuoc.FlatStyle = System.Windows.Forms.FlatStyle.Standard;
             this.radKhongNDDuoc.Location = new System.Drawing.Point(50, 77);
             this.radKhongNDDuoc.UseVisualStyleBackColor = true;
             // 
@@ -133,7 +139,7 @@
             // 
             resources.ApplyResources(this, "$this");
             this.ClientSize = new System.Drawing.Size(596, 206);
-            this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
+            this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.None;
             this.Controls.Add(this.radKhongNDDuoc);
             this.Controls.Add(this.radNhanDangSai);
             this.Controls.Add(this.radNhanDangDung);
@@ -144,6 +150,8 @@
             this.MaximizeBox = false;
             this.MinimizeBox = false;
             this.Name = "frmKiemDuyetKhuonMat";
+            this.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.BackColor = System.Drawing.Color.White;
             this.ShowIcon = false;
             this.Load += new System.EventHandler(this.frmEditPlateNumber_Load);
             this.ResumeLayout(false);

@@ -42,28 +42,31 @@
             this.btnCancel.DialogResult = System.Windows.Forms.DialogResult.Cancel;
             resources.ApplyResources(this.btnCancel, "btnCancel");
             this.btnCancel.Name = "btnCancel";
-            this.btnCancel.Font = new System.Drawing.Font("Segoe UI", 9.5F);
+            this.btnCancel.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.btnCancel.FlatStyle = System.Windows.Forms.FlatStyle.Standard;
+            this.btnCancel.UseVisualStyleBackColor = true;
             this.btnCancel.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right;
             this.btnCancel.Location = new System.Drawing.Point(223, 11);
             this.btnCancel.Size = new System.Drawing.Size(88, 27);
-            this.btnCancel.UseVisualStyleBackColor = true;
             // 
             // btnOK
             // 
             this.btnOK.DialogResult = System.Windows.Forms.DialogResult.OK;
             resources.ApplyResources(this.btnOK, "btnOK");
             this.btnOK.Name = "btnOK";
-            this.btnOK.Font = new System.Drawing.Font("Segoe UI", 9.5F);
+            this.btnOK.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.btnOK.FlatStyle = System.Windows.Forms.FlatStyle.Standard;
+            this.btnOK.UseVisualStyleBackColor = true;
             this.btnOK.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right;
             this.btnOK.Location = new System.Drawing.Point(129, 11);
             this.btnOK.Size = new System.Drawing.Size(88, 27);
-            this.btnOK.UseVisualStyleBackColor = true;
             this.btnOK.Click += new System.EventHandler(this.btnOK_Click);
             // 
             // label9
             // 
             resources.ApplyResources(this.label9, "label9");
             this.label9.Name = "label9";
+            this.label9.Font = new System.Drawing.Font("Segoe UI", 9F);
             this.label9.Location = new System.Drawing.Point(11, 50);
             // 
             // cbxLichMoCua
@@ -74,7 +77,7 @@
             this.cbxLichMoCua.Items.AddRange(new object[] {
             resources.GetString("cbxLichMoCua.Items")});
             this.cbxLichMoCua.Name = "cbxLichMoCua";
-            this.cbxLichMoCua.Font = new System.Drawing.Font("Segoe UI", 9.5F);
+            this.cbxLichMoCua.Font = new System.Drawing.Font("Segoe UI", 9F);
             this.cbxLichMoCua.Location = new System.Drawing.Point(91, 49);
             // 
             // panelFooter
@@ -102,7 +105,7 @@
             // 
             resources.ApplyResources(this, "$this");
             this.ClientSize = new System.Drawing.Size(327, 179);
-            this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
+            this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.None;
             this.Controls.Add(this.label9);
             this.Controls.Add(this.cbxLichMoCua);
             this.Controls.Add(this.panelFooter);
@@ -110,6 +113,8 @@
             this.MaximizeBox = false;
             this.MinimizeBox = false;
             this.Name = "frmChonLichMoCua";
+            this.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.BackColor = System.Drawing.Color.White;
             this.Load += new System.EventHandler(this.frmEditPlateNumber_Load);
             this.ResumeLayout(false);
             this.PerformLayout();

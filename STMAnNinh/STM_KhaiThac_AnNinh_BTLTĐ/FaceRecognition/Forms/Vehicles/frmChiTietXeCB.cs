@@ -23,14 +23,12 @@ namespace STM_KhaiThac_AnNinh.Forms.Vehicles
             set { plateNumber = value; }
         }
 
-
         private string vehicleType = "";
         public string VehicleType
         {
             get { return vehicleType; }
             set { vehicleType = value; }
         }
-
 
         private string vehicleColor = "";
         public string VehicleColor
@@ -39,14 +37,12 @@ namespace STM_KhaiThac_AnNinh.Forms.Vehicles
             set { vehicleColor = value; }
         }
 
-
         private string vehicleBrand = "";
         public string VehicleBrand
         {
             get { return vehicleBrand; }
             set { vehicleBrand = value; }
         }
-
 
         private string vehicleModel = "";
         public string VehicleModel
@@ -61,7 +57,6 @@ namespace STM_KhaiThac_AnNinh.Forms.Vehicles
             get { return vehicleGroup; }
             set { vehicleGroup = value; }
         }
-
 
         private string vehicleDetailInfo = "";
         public string VehicleDetailInfo
@@ -98,14 +93,12 @@ namespace STM_KhaiThac_AnNinh.Forms.Vehicles
             set { ownerSex = value; }
         }
 
-
         private string ownerPhone = "";
         public string OwnerPhone
         {
             get { return ownerPhone; }
             set { ownerPhone = value; }
         }
-
 
         private string ownerAddress = "";
         public string OwnerAddress
@@ -135,7 +128,6 @@ namespace STM_KhaiThac_AnNinh.Forms.Vehicles
             set { ownerDepartment = value; }
         }
 
-
         private string ownerDetailInfo = "";
         public string OwnerDetailInfo
         {
@@ -156,14 +148,12 @@ namespace STM_KhaiThac_AnNinh.Forms.Vehicles
             set { datePhatLenhTruyTim = value; }
         }
 
-
         private string donviTruyTim = "";
         public string DonViTruyTim
         {
             get { return donviTruyTim; }
             set { donviTruyTim = value; }
         }
-
 
         private string lydoTruyTim = "";
         public string LyDoTruyTim
@@ -192,7 +182,6 @@ namespace STM_KhaiThac_AnNinh.Forms.Vehicles
             set { blackListGroupName = value; }
         }
 
-
         private int whiteList = 0;
         public int WhiteList
         {
@@ -207,14 +196,12 @@ namespace STM_KhaiThac_AnNinh.Forms.Vehicles
             set { whiteListGroupName = value; }
         }
 
-
         private int status = 0; //0 là ds xe Đen, 1 là ds xe đặc biệt
         public int Status
         {
             get { return status; }
             set { status = value; }
         }
-
 
         private string description = "";
         public string Description
@@ -272,36 +259,6 @@ namespace STM_KhaiThac_AnNinh.Forms.Vehicles
 
         private void frmChiTietXeCB_Load(object sender, EventArgs e)
         {
-            #region hiện đơn vị, chức vụ, niên khoá
-            if (AppState.configs.dsNhom.Count > 0)
-            {
-                for (int i = 0; i < AppState.configs.dsNhom.Count; i++)
-                {
-                    if (AppState.configs.dsNhom[i] != "")
-                        cbxOwnerGroup.Items.Add(AppState.configs.dsNhom[i]);
-                }
-            }
-
-            if (AppState.configs.dsPhongBan.Count > 0)
-            {
-                for (int i = 0; i < AppState.configs.dsPhongBan.Count; i++)
-                {
-                    if (AppState.configs.dsPhongBan[i] != "")
-                        cbxOwnerCompany.Items.Add(AppState.configs.dsPhongBan[i]);
-                }
-            }
-
-            if (AppState.configs.dsPhongBan.Count > 0)
-            {
-                for (int i = 0; i < AppState.configs.dsPhongBan.Count; i++)
-                {
-                    if (AppState.configs.dsPhongBan[i] != "")
-                        cbxOwnerDepartment.Items.Add(AppState.configs.dsPhongBan[i]);
-                }
-            }
-
-            #endregion
-
 
             txtPlateNumber.Text = plateNumber;
             txtVehicleType.Text = vehicleType;
@@ -310,41 +267,6 @@ namespace STM_KhaiThac_AnNinh.Forms.Vehicles
             txtVehicleModel.Text = vehicleModel;
             txtVehicleGroup.Text = vehicleGroup;
             txtVehicleDetailInfo.Text = vehicleDetailInfo;
-
-            txtOwnerCode.Text = ownerCode;
-            txtOwnerName.Text = ownerName;
-
-            if (ownerSex >= 0)
-                cbxOwnerSex.SelectedIndex = ownerSex;
-
-            dtpOwnerBirthday.Value = ownerBirthday;
-
-            txtOwnerPhone.Text = ownerPhone;
-            txtOwnerAddress.Text = ownerAddress;
-
-            dtpDate.Value = datePhatLenhTim;
-
-            if (ownerGroup != "")
-                cbxOwnerGroup.Text = ownerGroup;
-            if (ownerCompany != "")
-                cbxOwnerCompany.Text = ownerCompany;
-            if (ownerDepartment != "")
-                cbxOwnerDepartment.Text = ownerDepartment;
-
-            txtOwnerDetailInfo.Text = ownerDetailInfo;
-            txtNhom.Text = nhom;
-            dtpDate.Value = datePhatLenhTruyTim;
-            txtDonViTruyTim.Text = donviTruyTim;
-            txtLyDoTruyTim.Text = lydoTruyTim;
-            txtDonViCanCanhBao.Text = donViCanCanhBao;
-
-            txtBlackList.Text = blackList.ToString();
-            txtBlackListGroupName.Text = blackListGroupName;
-            txtWhiteList.Text = whiteList.ToString();
-            txtWhiteListGroupName.Text = whiteListGroupName;
-
-            txtStatus.Text = status.ToString();
-            txtDescription.Text = description;
 
             if (txtPlateNumber.Text == "")
             {
@@ -365,32 +287,6 @@ namespace STM_KhaiThac_AnNinh.Forms.Vehicles
                 txtVehicleGroup.ReadOnly = true;
                 txtVehicleDetailInfo.ReadOnly = true;
 
-                txtOwnerCode.ReadOnly = true;
-                txtOwnerName.ReadOnly = true;
-                cbxOwnerSex.Enabled = false;
-                dtpOwnerBirthday.Enabled = false;
-                txtOwnerPhone.ReadOnly = true;
-                txtOwnerAddress.ReadOnly = true;
-
-                cbxOwnerGroup.Enabled = false;
-                cbxOwnerCompany.Enabled = false;
-                cbxOwnerDepartment.Enabled = false;
-
-                txtOwnerDetailInfo.ReadOnly = true;
-                txtNhom.ReadOnly = true;
-                dtpDate.Enabled = false;
-                txtDonViTruyTim.ReadOnly = true;
-                txtLyDoTruyTim.ReadOnly = true;
-                txtDonViCanCanhBao.ReadOnly = true;
-
-                txtBlackList.ReadOnly = true;
-                txtBlackListGroupName.ReadOnly = true;
-                txtWhiteList.ReadOnly = true;
-                txtWhiteListGroupName.ReadOnly = true;
-
-                txtStatus.ReadOnly = true;
-                txtDescription.ReadOnly = true;
-
                 btnOK.Enabled = false;
                 btnCancel.Enabled = false;
 
@@ -401,11 +297,6 @@ namespace STM_KhaiThac_AnNinh.Forms.Vehicles
         private void btnOK_Click(object sender, EventArgs e)
         {
             plateNumber = txtPlateNumber.Text;
-            ownerName = txtOwnerName.Text;
-            ownerAddress = txtOwnerAddress.Text;
-            description = txtDescription.Text;
-            donviTruyTim = txtDonViTruyTim.Text;
-
 
             plateNumber = txtPlateNumber.Text;
             vehicleType = txtVehicleType.Text;
@@ -414,31 +305,6 @@ namespace STM_KhaiThac_AnNinh.Forms.Vehicles
             vehicleModel = txtVehicleModel.Text;
             vehicleGroup = txtVehicleGroup.Text;
             vehicleDetailInfo = txtVehicleDetailInfo.Text;
-
-            ownerCode = txtOwnerCode.Text;
-            ownerName = txtOwnerName.Text;
-            ownerSex = cbxOwnerSex.SelectedIndex;
-            ownerBirthday = dtpOwnerBirthday.Value.Date;
-            ownerPhone = txtOwnerPhone.Text;
-            ownerAddress = txtOwnerAddress.Text;
-
-            ownerGroup = cbxOwnerGroup.Text;
-            ownerCompany = cbxOwnerCompany.Text;
-            ownerDepartment = cbxOwnerDepartment.Text;
-            ownerDetailInfo = txtOwnerDetailInfo.Text;
-            nhom = txtNhom.Text;
-            datePhatLenhTruyTim = dtpDate.Value.Date;
-            donviTruyTim = txtDonViTruyTim.Text;
-            lydoTruyTim = txtLyDoTruyTim.Text;
-            DonViCanCanhBao = txtDonViCanCanhBao.Text;
-
-            blackList = Convert.ToInt16(txtBlackList.Text.Trim().ToString());
-            blackListGroupName = txtBlackListGroupName.Text;
-            whiteList = Convert.ToInt16(txtWhiteList.Text.Trim().ToString());
-            whiteListGroupName = txtWhiteListGroupName.Text;
-
-            status = Convert.ToInt16(txtStatus.Text.Trim().ToString());
-            description = txtDescription.Text;
 
             if (plateNumber == "")
             {
@@ -456,6 +322,8 @@ namespace STM_KhaiThac_AnNinh.Forms.Vehicles
             {
                 plateNumber = plateNumber.Replace(" ", "");
                 plateNumber = plateNumber.Replace(".", "");
+                datePhatLenhTruyTim = datePhatLenhTruyTim.Date;
+                ownerBirthday = ownerBirthday.Date;
                 this.DialogResult = System.Windows.Forms.DialogResult.OK;
                 this.Close();
             }
@@ -475,8 +343,6 @@ namespace STM_KhaiThac_AnNinh.Forms.Vehicles
             else btnOK.Enabled = false;
         }
 
-
-
         #region For customize form
         bool isTopPanelDragged = false;
         bool isLeftPanelDragged = false;
@@ -487,9 +353,6 @@ namespace STM_KhaiThac_AnNinh.Forms.Vehicles
         Point offset;
         Size _normalWindowSize;
         Point _normalWindowLocation = Point.Empty;
-
-
-
 
         private void TopPanel_MouseDown(object sender, MouseEventArgs e)
         {
@@ -549,7 +412,6 @@ namespace STM_KhaiThac_AnNinh.Forms.Vehicles
                 }
             }
         }
-
 
         private void _CloseButton_Click(object sender, EventArgs e)
         {

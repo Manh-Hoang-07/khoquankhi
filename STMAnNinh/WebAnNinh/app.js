@@ -21,7 +21,8 @@ var express     = require("express"),
 var indexRoutes = require("./routes/index"),
     biensoRoutes = require("./routes/bienso"),
     anninhRoutes = require("./routes/anninh"),
-    khuonmatRoutes = require("./routes/khuonmat")
+    khuonmatRoutes = require("./routes/khuonmat"),
+    statisticsRoutes = require("./routes/statistics")
 
 var configWeb = require('./config').web;
 
@@ -30,6 +31,7 @@ app.use(bodyParser.json({limit: '50mb'}));
 app.use(bodyParser.urlencoded({limit: '50mb', extended: true}));
 
 app.set("view engine", "ejs");
+app.locals.imageLink = require("./utils/media").imageLink;
 // chỉ công khai thư mục public/ và đúng các thư mục thư viện giao diện đang dùng (không công khai mã nguồn, cấu hình, chứng chỉ)
 app.use(express.static(path.join(__dirname, 'public')));
 [
@@ -95,7 +97,7 @@ passport.use('local', new LocalStrategy(
 ))
 
 // tiêu đề tab theo trang và tên đơn vị (dùng trong views)
-const TEN_TRANG = { '/': 'Trang chủ', '/index': 'Trang chủ', '/login': 'Đăng nhập', '/bienso': 'Báo cáo biển số', '/anninh': 'Báo cáo an ninh', '/khuonmat': 'Báo cáo khuôn mặt' };
+const TEN_TRANG = { '/': 'Trang chủ', '/index': 'Trang chủ', '/login': 'Đăng nhập', '/bienso': 'Báo cáo biển số', '/anninh': 'Báo cáo an ninh', '/khuonmat': 'Báo cáo khuôn mặt', '/statistics': 'Thống kê' };
 app.use(function(req, res, next){
    res.locals.tenTrang = TEN_TRANG[req.path.toLowerCase().replace(/(.)\/+$/, '$1')] || 'Báo cáo';
    res.locals.tenDonVi = configWeb.tenDonVi;
@@ -117,10 +119,14 @@ app.use( function (req, res, next) {
   next();
 });
 
+app.use(require("./routes/account"));
+app.use(require("./routes/media"));
+app.use(require("./middleware/reportQuery"));
 app.use("/", indexRoutes);
 app.use("/", biensoRoutes);
 app.use("/", anninhRoutes);
 app.use("/", khuonmatRoutes);
+app.use("/", statisticsRoutes);
 
 async function start()
 {

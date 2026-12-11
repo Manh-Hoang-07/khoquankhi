@@ -13,6 +13,14 @@ Người nằm xuống	Person lying down
 Cảnh báo đánh nhau	Fight warning
 THỐNG KÊ SỰ KIỆN CẢNH BÁO	ALERT EVENT STATISTICS
 Tất cả	All
+Chờ	Queued
+Đang gửi	Sending
+Đã gửi	Sent
+Thất bại	Failed
+Loa -	Speaker -
+bộ IO #	I/O module #
+ loại	type(s)
+(chưa có)	(not available)
 Tháng	Month
 năm	year
 Lỗi nguồn	Power failure
@@ -46,6 +54,8 @@ tím	purple
 hồng	pink
 Màu xe:	Vehicle color:
 Tên điểm GS:	Monitoring point:
+Vĩ độ:	Latitude:
+Kinh độ:	Longitude:
 Kinh độ :	Longitude:
 Vĩ độ :	Latitude:
 Bỏ qua	Skip
@@ -758,3 +768,31 @@ Thứ 4	Wednesday
 LỊCH MỞ CỬA THỨ 5	SCHEDULE FOR THURSDAY
 Áp dụng cho ngày khác	Apply to other days
 Phần mềm tích hợp, khai thác dữ liệu AI	AI data integration and exploitation software
+Kết nối cơ sở dữ liệu	Database connection
+Xóa dữ liệu tự động	Automatic data deletion
+Không xóa	Do not delete
+Xóa theo thời gian	Delete by age
+Xóa theo dung lượng trống tối thiểu	Delete when free space is below
+Dung lượng xóa tràn lớn hơn nửa dung lượng ổ cứng !!!	The overflow deletion capacity is larger than half of the hard drive capacity!!!
+Xem ảnh lớn	Large view
+Xem video	View video
+Sự kiện biển số	License plate event
+Đối tượng	Owner
+Tọa độ GPS	GPS
+Biển số nằm trong danh sách cảnh báo	Plate is on the alert list
+Biển số trong danh sách cảnh báo	Plate is on the alert list
+Thông tin sự kiện biển số / phương tiện	License plate / vehicle event
+Tùy chọn	Custom
+Xử lý cảnh báo	Process alert
+STT	No
+xanh lam	cyan
+be	beige
+cam	orange
+CẢNH BÁO KHÓI	SMOKE ALERT
+CẢNH BÁO CHÁY	FIRE ALERT
+Mới nhất	Newest
+Cũ nhất	Oldest
+Loại sự kiện	Event type
+Gom theo	Group by
+Số biển hiển thị	Show top
+Xuất file	Export

@@ -53,6 +53,13 @@
             ((System.ComponentModel.ISupportInitialize)(this.numGHSoLanCanhBaoDanhNhau)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.numTimerDanhNhau)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.numTGKhoaGiua2LanCBDanhNhau)).BeginInit();
+            this.panelBody = new System.Windows.Forms.Panel();
+            this.lblSection = new System.Windows.Forms.Label();
+            this.lineSection = new System.Windows.Forms.Panel();
+            this.panelFooter = new System.Windows.Forms.Panel();
+            this.lineFooter = new System.Windows.Forms.Panel();
+            this.panelBody.SuspendLayout();
+            this.panelFooter.SuspendLayout();
             this.SuspendLayout();
             // 
             // btnCancel
@@ -60,8 +67,11 @@
             resources.ApplyResources(this.btnCancel, "btnCancel");
             this.btnCancel.DialogResult = System.Windows.Forms.DialogResult.Cancel;
             this.btnCancel.Name = "btnCancel";
-            this.btnCancel.Size = new System.Drawing.Size(75, 25);
-            this.btnCancel.Location = new System.Drawing.Point(494, 320);
+            this.btnCancel.FlatStyle = System.Windows.Forms.FlatStyle.Standard;
+            this.btnCancel.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
+            this.btnCancel.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.btnCancel.Location = new System.Drawing.Point(516, 11);
+            this.btnCancel.Size = new System.Drawing.Size(88, 27);
             this.btnCancel.UseVisualStyleBackColor = true;
             // 
             // btnOK
@@ -69,8 +79,11 @@
             resources.ApplyResources(this.btnOK, "btnOK");
             this.btnOK.DialogResult = System.Windows.Forms.DialogResult.OK;
             this.btnOK.Name = "btnOK";
-            this.btnOK.Size = new System.Drawing.Size(75, 25);
-            this.btnOK.Location = new System.Drawing.Point(407, 320);
+            this.btnOK.FlatStyle = System.Windows.Forms.FlatStyle.Standard;
+            this.btnOK.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
+            this.btnOK.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.btnOK.Location = new System.Drawing.Point(422, 11);
+            this.btnOK.Size = new System.Drawing.Size(88, 27);
             this.btnOK.UseVisualStyleBackColor = true;
             this.btnOK.Click += new System.EventHandler(this.btnOK_Click);
             // 
@@ -83,7 +96,10 @@
             0,
             0});
             this.numHeightAnhDanhNhau.Name = "numHeightAnhDanhNhau";
-            this.numHeightAnhDanhNhau.Font = new System.Drawing.Font("Segoe UI", 9.75F);
+            this.numHeightAnhDanhNhau.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.numHeightAnhDanhNhau.Location = new System.Drawing.Point(450, 200);
+            this.numHeightAnhDanhNhau.Size = new System.Drawing.Size(80, 25);
+            this.numHeightAnhDanhNhau.BorderStyle = System.Windows.Forms.BorderStyle.Fixed3D;
             this.numHeightAnhDanhNhau.Value = new decimal(new int[] {
             960,
             0,
@@ -94,6 +110,9 @@
             // 
             resources.ApplyResources(this.label3, "label3");
             this.label3.Name = "label3";
+            this.label3.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.label3.AutoSize = true;
+            this.label3.Location = new System.Drawing.Point(360, 204);
             // 
             // numWidthAnhDanhNhau
             // 
@@ -104,7 +123,10 @@
             0,
             0});
             this.numWidthAnhDanhNhau.Name = "numWidthAnhDanhNhau";
-            this.numWidthAnhDanhNhau.Font = new System.Drawing.Font("Segoe UI", 9.75F);
+            this.numWidthAnhDanhNhau.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.numWidthAnhDanhNhau.Location = new System.Drawing.Point(270, 200);
+            this.numWidthAnhDanhNhau.Size = new System.Drawing.Size(80, 25);
+            this.numWidthAnhDanhNhau.BorderStyle = System.Windows.Forms.BorderStyle.Fixed3D;
             this.numWidthAnhDanhNhau.Value = new decimal(new int[] {
             1280,
             0,
@@ -115,13 +137,20 @@
             // 
             resources.ApplyResources(this.chkResizeAnhDanhNhau, "chkResizeAnhDanhNhau");
             this.chkResizeAnhDanhNhau.Name = "chkResizeAnhDanhNhau";
+            this.chkResizeAnhDanhNhau.FlatStyle = System.Windows.Forms.FlatStyle.Standard;
+            this.chkResizeAnhDanhNhau.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.chkResizeAnhDanhNhau.AutoSize = true;
+            this.chkResizeAnhDanhNhau.Location = new System.Drawing.Point(28, 204);
             this.chkResizeAnhDanhNhau.UseVisualStyleBackColor = true;
             // 
             // numGHSoLanCanhBaoDanhNhau
             // 
             resources.ApplyResources(this.numGHSoLanCanhBaoDanhNhau, "numGHSoLanCanhBaoDanhNhau");
             this.numGHSoLanCanhBaoDanhNhau.Name = "numGHSoLanCanhBaoDanhNhau";
-            this.numGHSoLanCanhBaoDanhNhau.Font = new System.Drawing.Font("Segoe UI", 9.75F);
+            this.numGHSoLanCanhBaoDanhNhau.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.numGHSoLanCanhBaoDanhNhau.Location = new System.Drawing.Point(450, 168);
+            this.numGHSoLanCanhBaoDanhNhau.Size = new System.Drawing.Size(80, 25);
+            this.numGHSoLanCanhBaoDanhNhau.BorderStyle = System.Windows.Forms.BorderStyle.Fixed3D;
             this.numGHSoLanCanhBaoDanhNhau.Value = new decimal(new int[] {
             2,
             0,
@@ -132,21 +161,34 @@
             // 
             resources.ApplyResources(this.label7, "label7");
             this.label7.Name = "label7";
+            this.label7.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.label7.AutoSize = true;
+            this.label7.Location = new System.Drawing.Point(28, 172);
             // 
             // txtDoTinCayDanhNhau
             // 
             resources.ApplyResources(this.txtDoTinCayDanhNhau, "txtDoTinCayDanhNhau");
             this.txtDoTinCayDanhNhau.Name = "txtDoTinCayDanhNhau";
+            this.txtDoTinCayDanhNhau.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.txtDoTinCayDanhNhau.Location = new System.Drawing.Point(450, 136);
+            this.txtDoTinCayDanhNhau.Size = new System.Drawing.Size(80, 25);
+            this.txtDoTinCayDanhNhau.BorderStyle = System.Windows.Forms.BorderStyle.Fixed3D;
             // 
             // label6
             // 
             resources.ApplyResources(this.label6, "label6");
             this.label6.Name = "label6";
+            this.label6.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.label6.AutoSize = true;
+            this.label6.Location = new System.Drawing.Point(28, 140);
             // 
             // label5
             // 
             resources.ApplyResources(this.label5, "label5");
             this.label5.Name = "label5";
+            this.label5.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.label5.AutoSize = true;
+            this.label5.Location = new System.Drawing.Point(28, 108);
             // 
             // cbxThuatToanDanhNhau
             // 
@@ -157,17 +199,25 @@
             resources.GetString("cbxThuatToanDanhNhau.Items"),
             resources.GetString("cbxThuatToanDanhNhau.Items1")});
             this.cbxThuatToanDanhNhau.Name = "cbxThuatToanDanhNhau";
-            this.cbxThuatToanDanhNhau.Font = new System.Drawing.Font("Segoe UI", 9.5F);
+            this.cbxThuatToanDanhNhau.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.cbxThuatToanDanhNhau.Location = new System.Drawing.Point(220, 104);
+            this.cbxThuatToanDanhNhau.Size = new System.Drawing.Size(372, 25);
             // 
             // label1
             // 
             resources.ApplyResources(this.label1, "label1");
             this.label1.Name = "label1";
+            this.label1.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.label1.AutoSize = true;
+            this.label1.Location = new System.Drawing.Point(538, 76);
             // 
             // label4
             // 
             resources.ApplyResources(this.label4, "label4");
             this.label4.Name = "label4";
+            this.label4.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.label4.AutoSize = true;
+            this.label4.Location = new System.Drawing.Point(538, 44);
             // 
             // numTimerDanhNhau
             // 
@@ -178,7 +228,10 @@
             0,
             0});
             this.numTimerDanhNhau.Name = "numTimerDanhNhau";
-            this.numTimerDanhNhau.Font = new System.Drawing.Font("Segoe UI", 9.75F);
+            this.numTimerDanhNhau.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.numTimerDanhNhau.Location = new System.Drawing.Point(450, 40);
+            this.numTimerDanhNhau.Size = new System.Drawing.Size(80, 25);
+            this.numTimerDanhNhau.BorderStyle = System.Windows.Forms.BorderStyle.Fixed3D;
             this.numTimerDanhNhau.Value = new decimal(new int[] {
             300,
             0,
@@ -189,6 +242,9 @@
             // 
             resources.ApplyResources(this.label33, "label33");
             this.label33.Name = "label33";
+            this.label33.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.label33.AutoSize = true;
+            this.label33.Location = new System.Drawing.Point(28, 44);
             // 
             // numTGKhoaGiua2LanCBDanhNhau
             // 
@@ -199,7 +255,10 @@
             0,
             0});
             this.numTGKhoaGiua2LanCBDanhNhau.Name = "numTGKhoaGiua2LanCBDanhNhau";
-            this.numTGKhoaGiua2LanCBDanhNhau.Font = new System.Drawing.Font("Segoe UI", 9.75F);
+            this.numTGKhoaGiua2LanCBDanhNhau.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.numTGKhoaGiua2LanCBDanhNhau.Location = new System.Drawing.Point(450, 72);
+            this.numTGKhoaGiua2LanCBDanhNhau.Size = new System.Drawing.Size(80, 25);
+            this.numTGKhoaGiua2LanCBDanhNhau.BorderStyle = System.Windows.Forms.BorderStyle.Fixed3D;
             this.numTGKhoaGiua2LanCBDanhNhau.Value = new decimal(new int[] {
             300,
             0,
@@ -210,38 +269,96 @@
             // 
             resources.ApplyResources(this.label2, "label2");
             this.label2.Name = "label2";
+            this.label2.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.label2.AutoSize = true;
+            this.label2.Location = new System.Drawing.Point(28, 76);
             // 
             // chkKiemTraPhuongTienTrongKhungCanhDN
             // 
             resources.ApplyResources(this.chkKiemTraPhuongTienTrongKhungCanhDN, "chkKiemTraPhuongTienTrongKhungCanhDN");
             this.chkKiemTraPhuongTienTrongKhungCanhDN.Name = "chkKiemTraPhuongTienTrongKhungCanhDN";
+            this.chkKiemTraPhuongTienTrongKhungCanhDN.FlatStyle = System.Windows.Forms.FlatStyle.Standard;
+            this.chkKiemTraPhuongTienTrongKhungCanhDN.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.chkKiemTraPhuongTienTrongKhungCanhDN.AutoSize = true;
+            this.chkKiemTraPhuongTienTrongKhungCanhDN.Location = new System.Drawing.Point(28, 236);
             this.chkKiemTraPhuongTienTrongKhungCanhDN.UseVisualStyleBackColor = true;
+            //
+            // panelBody
+            //
+            this.panelBody.BackColor = System.Drawing.Color.White;
+            this.panelBody.Controls.Add(this.lblSection);
+            this.panelBody.Controls.Add(this.lineSection);
+            this.panelBody.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.panelBody.Location = new System.Drawing.Point(0, 0);
+            this.panelBody.Name = "panelBody";
+            this.panelBody.Size = new System.Drawing.Size(620, 284);
+            //
+            // lblSection
+            //
+            resources.ApplyResources(this.lblSection, "lblSection");
+            this.lblSection.AutoSize = true;
+            this.lblSection.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
+            this.lblSection.ForeColor = System.Drawing.Color.FromArgb(0, 79, 159);
+            this.lblSection.Location = new System.Drawing.Point(16, 12);
+            this.lblSection.Name = "lblSection";
+            //
+            // lineSection
+            //
+            this.lineSection.BackColor = System.Drawing.Color.FromArgb(213, 216, 222);
+            this.lineSection.Location = new System.Drawing.Point(220, 20);
+            this.lineSection.Name = "lineSection";
+            this.lineSection.Size = new System.Drawing.Size(384, 1);
+            //
+            // panelFooter
+            //
+            this.panelFooter.BackColor = System.Drawing.Color.FromArgb(240, 240, 240);
+            this.panelFooter.Controls.Add(this.lineFooter);
+            this.panelFooter.Dock = System.Windows.Forms.DockStyle.Bottom;
+            this.panelFooter.Location = new System.Drawing.Point(0, 284);
+            this.panelFooter.Name = "panelFooter";
+            this.panelFooter.Size = new System.Drawing.Size(620, 48);
+            //
+            // lineFooter
+            //
+            this.lineFooter.BackColor = System.Drawing.Color.FromArgb(213, 216, 222);
+            this.lineFooter.Dock = System.Windows.Forms.DockStyle.Top;
+            this.lineFooter.Name = "lineFooter";
+            this.lineFooter.Size = new System.Drawing.Size(620, 1);
             // 
             // frmCauHinhDanhNhau
             // 
             resources.ApplyResources(this, "$this");
-            this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
+            this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.None;
+            this.AcceptButton = this.btnOK;
+            this.ClientSize = new System.Drawing.Size(620, 332);
+            this.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.ForeColor = System.Drawing.Color.FromArgb(33, 43, 60);
+            this.Controls.Add(this.panelBody);
+            this.Controls.Add(this.panelFooter);
+            this.ShowIcon = false;
+            this.ShowInTaskbar = false;
+            this.StartPosition = System.Windows.Forms.FormStartPosition.CenterParent;
             this.BackColor = System.Drawing.Color.White;
             this.CancelButton = this.btnCancel;
-            this.Controls.Add(this.label33);
-            this.Controls.Add(this.btnOK);
-            this.Controls.Add(this.btnCancel);
-            this.Controls.Add(this.label4);
-            this.Controls.Add(this.chkKiemTraPhuongTienTrongKhungCanhDN);
-            this.Controls.Add(this.label1);
-            this.Controls.Add(this.chkResizeAnhDanhNhau);
-            this.Controls.Add(this.numTimerDanhNhau);
-            this.Controls.Add(this.numGHSoLanCanhBaoDanhNhau);
-            this.Controls.Add(this.cbxThuatToanDanhNhau);
-            this.Controls.Add(this.numWidthAnhDanhNhau);
-            this.Controls.Add(this.numTGKhoaGiua2LanCBDanhNhau);
-            this.Controls.Add(this.label7);
-            this.Controls.Add(this.label5);
-            this.Controls.Add(this.label3);
-            this.Controls.Add(this.label2);
-            this.Controls.Add(this.txtDoTinCayDanhNhau);
-            this.Controls.Add(this.label6);
-            this.Controls.Add(this.numHeightAnhDanhNhau);
+            this.panelBody.Controls.Add(this.label33);
+            this.panelFooter.Controls.Add(this.btnOK);
+            this.panelFooter.Controls.Add(this.btnCancel);
+            this.panelBody.Controls.Add(this.label4);
+            this.panelBody.Controls.Add(this.chkKiemTraPhuongTienTrongKhungCanhDN);
+            this.panelBody.Controls.Add(this.label1);
+            this.panelBody.Controls.Add(this.chkResizeAnhDanhNhau);
+            this.panelBody.Controls.Add(this.numTimerDanhNhau);
+            this.panelBody.Controls.Add(this.numGHSoLanCanhBaoDanhNhau);
+            this.panelBody.Controls.Add(this.cbxThuatToanDanhNhau);
+            this.panelBody.Controls.Add(this.numWidthAnhDanhNhau);
+            this.panelBody.Controls.Add(this.numTGKhoaGiua2LanCBDanhNhau);
+            this.panelBody.Controls.Add(this.label7);
+            this.panelBody.Controls.Add(this.label5);
+            this.panelBody.Controls.Add(this.label3);
+            this.panelBody.Controls.Add(this.label2);
+            this.panelBody.Controls.Add(this.txtDoTinCayDanhNhau);
+            this.panelBody.Controls.Add(this.label6);
+            this.panelBody.Controls.Add(this.numHeightAnhDanhNhau);
             this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedDialog;
             this.MaximizeBox = false;
             this.MinimizeBox = false;
@@ -252,12 +369,17 @@
             ((System.ComponentModel.ISupportInitialize)(this.numGHSoLanCanhBaoDanhNhau)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.numTimerDanhNhau)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.numTGKhoaGiua2LanCBDanhNhau)).EndInit();
+            this.panelBody.ResumeLayout(false);
+            this.panelBody.PerformLayout();
+            this.panelFooter.ResumeLayout(false);
             this.ResumeLayout(false);
             this.PerformLayout();
 
         }
 
         #endregion
+        private System.Windows.Forms.Panel panelBody, lineSection, panelFooter, lineFooter;
+        private System.Windows.Forms.Label lblSection;
         private System.Windows.Forms.Button btnCancel;
         private System.Windows.Forms.Button btnOK;
         private System.Windows.Forms.NumericUpDown numHeightAnhDanhNhau;

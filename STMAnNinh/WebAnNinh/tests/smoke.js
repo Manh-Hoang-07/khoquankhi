@@ -22,6 +22,14 @@ Object.assign(process.env, { SESSION_SECRET: 'test-session-secret', JWT_SECRET: 
     PAGE_SIZE: '3', NAP_LAI_QUYEN_GIAY: '1', TEN_DON_VI: 'Đơn vị <thử>', IP_BIENSO_LAN: '10.0.0.1:85', IP_BIENSO_INTERNET: '1.2.3.4:85', IP_ANNINH_LAN: '10.0.0.2:85', IP_ANNINH_INTERNET: '',
     ES_URL: 'http://127.0.0.1:1',                              // không gọi Elasticsearch thật
     FACE_API_URL: 'http://127.0.0.1:' + (PORT + 1000) });     // dịch vụ khuôn mặt giả bên dưới
+// features.json thử: bật mọi chức năng trừ đám đông và vùng cấm (kiểm tra loại tắt bị ẩn / bị thay bằng loại mặc định)
+function writeFeatures(name, flags) {
+    var file = path.join(require('os').tmpdir(), DBNAME + '-' + name + '.json');
+    fs.writeFileSync(file, '﻿' + JSON.stringify(flags));   // có BOM như file do phần mềm C# ghi
+    return file;
+}
+process.env.FEATURES_FILE = writeFeatures('features', { FaceRecognition: true, LicensePlate: true, FireSmoke: true, Crowd: false, RestrictedArea: false,
+    Weapon: true, Fall: true, CameraTamper: true, Fight: true, PersonLeftPosition: false });
 const User = require('../models/user');
 
 var passed = 0, failed = 0;
@@ -395,6 +403,14 @@ function countMatches(s, re) { return (s.match(re) || []).length; }
             var r = await request('POST', '/anninh', { cookie: cookie, form: { datefrom: '2026-03-04', timefrom: '00:00:00', dateto: '2026-03-04', timeto: '23:59:59', sldiemgiamsat: '3', slloaibaocao: '5' } });
             assert.ok(r.body.includes('1 sự kiện'));
         });
+        await test('features.json: ô loại chỉ có loại đang bật, loại tắt gửi lên thì dùng loại mặc định', async function () {
+            var r = await request('GET', '/anninh', { cookie: cookie });
+            for (const v of ['1', '3', '4', '5', '6']) assert.ok(r.body.includes('<option value="' + v + '"'), 'có loại ' + v);
+            assert.ok(!r.body.includes('<option value="0"') && !r.body.includes('<option value="2"'), 'không có vùng cấm / đám đông');
+            var r2 = await request('POST', '/anninh', { cookie: cookie, form: { datefrom: '2026-03-04', timefrom: '00:00:00', dateto: '2026-03-04', timeto: '23:59:59', sldiemgiamsat: '-1', slloaibaocao: '0' } });
+            assert.ok(r2.body.includes('data-tenbangsql="khoichay"'), 'vùng cấm đang tắt: hiện khói cháy');
+            assert.ok(r2.body.includes('<option value="5" selected'), 'ô chọn khớp dữ liệu');
+        });
         await test('ô camera lấy từ tbl_cameras', async function () {
             var r = await request('GET', '/anninh', { cookie: cookie });
             assert.ok(r.body.includes('<option value="4">4 - Cổng chính</option>'), 'camera 4');
@@ -504,6 +520,25 @@ function countMatches(s, re) { return (s.match(re) || []).length; }
             var r1 = await request('POST', '/anninh', { cookie: cookie, form: { datefrom: '2026-03-04', timefrom: '00:00:00', dateto: '2026-03-04', timeto: '23:59:59', sldiemgiamsat: '-1', slloaibaocao: '2' } });
             var r2 = await request('POST', '/anninh', { cookie: cookie, form: { datefrom: '2026-03-04', timefrom: '00:00:00', dateto: '2026-03-04', timeto: '23:59:59', sldiemgiamsat: '-1', slloaibaocao: '2' } });
             assert.ok(r2.status === 200 && r2.body.includes('5 sự kiện'), 'lần sau đã nối lại: ' + r2.status);
+        });
+
+        // ---- tắt chức năng trong features.json: ẩn khỏi menu và chặn đường dẫn ----
+        await test('features.json tắt khuôn mặt và mọi cảnh báo AI: ẩn menu, chặn /khuonmat /anninh', async function () {
+            app.child.kill();
+            await new Promise(function (r) { app.child.on('exit', r); if (app.child.exitCode !== null) r(); });
+            app = await startApp({ FEATURES_FILE: writeFeatures('off', { FaceRecognition: false, LicensePlate: true, FireSmoke: false }) });
+            var c = (await login('admin', 'P@ss w0rd')).cookie;
+            var home = await request('GET', '/index', { cookie: c });
+            assert.ok(home.body.includes('href="/bienso"'), 'biển số vẫn hiện');
+            assert.ok(!home.body.includes('href="/khuonmat"') && !home.body.includes('href="/anninh"'), 'khuôn mặt / an ninh bị ẩn');
+            for (const p of ['/khuonmat', '/anninh']) {
+                var r = await request('GET', p, { cookie: c });
+                assert.strictEqual(r.status, 403, p);
+                assert.ok(r.body.includes('chưa được bật'), p + ' báo chức năng chưa bật');
+            }
+            var st = await request('GET', '/statistics', { cookie: c });
+            assert.strictEqual(st.status, 200);
+            assert.ok(!st.body.includes('section-ai') && !st.body.includes('section-face'), 'thống kê không có an ninh / khuôn mặt');
         });
     } catch (e) {
         failed++;

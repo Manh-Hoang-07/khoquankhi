@@ -82,6 +82,33 @@ namespace STM_AnNinh.Forms.Setup
             this.lblThuMucAnh = new System.Windows.Forms.Label();
             this.txtIPMayChu = new System.Windows.Forms.TextBox();
             this.lblIPMayChu = new System.Windows.Forms.Label();
+            this.tabVms = new System.Windows.Forms.TabPage();
+            this.grpVmsDb = new System.Windows.Forms.GroupBox();
+            this.lblVmsHost = new System.Windows.Forms.Label();
+            this.txtVmsHost = new System.Windows.Forms.TextBox();
+            this.lblVmsPort = new System.Windows.Forms.Label();
+            this.numVmsPort = new System.Windows.Forms.NumericUpDown();
+            this.lblVmsDbName = new System.Windows.Forms.Label();
+            this.txtVmsDbName = new System.Windows.Forms.TextBox();
+            this.lblVmsDbUser = new System.Windows.Forms.Label();
+            this.txtVmsDbUser = new System.Windows.Forms.TextBox();
+            this.lblVmsDbPass = new System.Windows.Forms.Label();
+            this.txtVmsDbPass = new System.Windows.Forms.TextBox();
+            this.btnKiemTraVms = new System.Windows.Forms.Button();
+            this.lblVmsTrangThai = new System.Windows.Forms.Label();
+            this.grpVmsTaiKhoan = new System.Windows.Forms.GroupBox();
+            this.lblVmsUser = new System.Windows.Forms.Label();
+            this.txtVmsUser = new System.Windows.Forms.TextBox();
+            this.lblVmsPass = new System.Windows.Forms.Label();
+            this.txtVmsPass = new System.Windows.Forms.TextBox();
+            this.grpVmsPhat = new System.Windows.Forms.GroupBox();
+            this.lblVlcPath = new System.Windows.Forms.Label();
+            this.txtVlcPath = new System.Windows.Forms.TextBox();
+            this.btnChonVlc = new System.Windows.Forms.Button();
+            this.lblGiayTruoc = new System.Windows.Forms.Label();
+            this.numGiayTruoc = new System.Windows.Forms.NumericUpDown();
+            this.lblGiaySau = new System.Windows.Forms.Label();
+            this.numGiaySau = new System.Windows.Forms.NumericUpDown();
             this.btnLuu = new System.Windows.Forms.Button();
             this.btnHuy = new System.Windows.Forms.Button();
             this.lblDuongDan = new System.Windows.Forms.Label();
@@ -99,6 +126,13 @@ namespace STM_AnNinh.Forms.Setup
             this.grpES.SuspendLayout();
             this.grpLuuTru.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.numTimeDemNguoc)).BeginInit();
+            this.tabVms.SuspendLayout();
+            this.grpVmsDb.SuspendLayout();
+            this.grpVmsTaiKhoan.SuspendLayout();
+            this.grpVmsPhat.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.numVmsPort)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.numGiayTruoc)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.numGiaySau)).BeginInit();
             this.panelFooter = new System.Windows.Forms.Panel();
             this.lineFooter = new System.Windows.Forms.Panel();
             this.SuspendLayout();
@@ -110,6 +144,7 @@ namespace STM_AnNinh.Forms.Setup
             | System.Windows.Forms.AnchorStyles.Right)));
             this.tabMain.Controls.Add(this.tabKetNoi);
             this.tabMain.Controls.Add(this.tabKhac);
+            this.tabMain.Controls.Add(this.tabVms);
             this.tabMain.Location = new System.Drawing.Point(12, 12);
             this.tabMain.Name = "tabMain";
             this.tabMain.SelectedIndex = 0;
@@ -720,6 +755,284 @@ namespace STM_AnNinh.Forms.Setup
             this.lblIPMayChu.TabIndex = 0;
             this.lblIPMayChu.Text = "IP máy chủ ảnh:";
             //
+            // tabVms
+            //
+            this.tabVms.BackColor = System.Drawing.Color.White;
+            this.tabVms.Controls.Add(this.grpVmsPhat);
+            this.tabVms.Controls.Add(this.grpVmsTaiKhoan);
+            this.tabVms.Controls.Add(this.grpVmsDb);
+            this.tabVms.Location = new System.Drawing.Point(4, 26);
+            this.tabVms.Name = "tabVms";
+            this.tabVms.Padding = new System.Windows.Forms.Padding(8);
+            this.tabVms.Size = new System.Drawing.Size(632, 518);
+            this.tabVms.TabIndex = 2;
+            this.tabVms.Text = "VMS (xem video)";
+            //
+            // grpVmsDb
+            //
+            this.grpVmsDb.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left)
+            | System.Windows.Forms.AnchorStyles.Right)));
+            this.grpVmsDb.Controls.Add(this.lblVmsHost);
+            this.grpVmsDb.Controls.Add(this.txtVmsHost);
+            this.grpVmsDb.Controls.Add(this.lblVmsPort);
+            this.grpVmsDb.Controls.Add(this.numVmsPort);
+            this.grpVmsDb.Controls.Add(this.lblVmsDbName);
+            this.grpVmsDb.Controls.Add(this.txtVmsDbName);
+            this.grpVmsDb.Controls.Add(this.lblVmsDbUser);
+            this.grpVmsDb.Controls.Add(this.txtVmsDbUser);
+            this.grpVmsDb.Controls.Add(this.lblVmsDbPass);
+            this.grpVmsDb.Controls.Add(this.txtVmsDbPass);
+            this.grpVmsDb.Controls.Add(this.btnKiemTraVms);
+            this.grpVmsDb.Controls.Add(this.lblVmsTrangThai);
+            this.grpVmsDb.Location = new System.Drawing.Point(11, 8);
+            this.grpVmsDb.Name = "grpVmsDb";
+            this.grpVmsDb.Size = new System.Drawing.Size(610, 196);
+            this.grpVmsDb.TabIndex = 0;
+            this.grpVmsDb.TabStop = false;
+            this.grpVmsDb.Text = "CSDL ghi hình VMS (PostgreSQL)";
+            //
+            // lblVmsHost
+            //
+            this.lblVmsHost.AutoSize = true;
+            this.lblVmsHost.Location = new System.Drawing.Point(16, 24);
+            this.lblVmsHost.Name = "lblVmsHost";
+            this.lblVmsHost.TabIndex = 0;
+            this.lblVmsHost.Text = "Máy chủ:";
+            //
+            // txtVmsHost
+            //
+            this.txtVmsHost.AutoSize = false;
+            this.txtVmsHost.Font = new System.Drawing.Font("Segoe UI", 9.5F);
+            this.txtVmsHost.Location = new System.Drawing.Point(140, 22);
+            this.txtVmsHost.Name = "txtVmsHost";
+            this.txtVmsHost.Size = new System.Drawing.Size(250, 25);
+            this.txtVmsHost.TabIndex = 1;
+            this.toolTip.SetToolTip(this.txtVmsHost, "IP máy VMS: dùng cho cả CSDL ghi hình và phát video. Để trống nếu không dùng xem video.");
+            //
+            // lblVmsPort
+            //
+            this.lblVmsPort.AutoSize = true;
+            this.lblVmsPort.Location = new System.Drawing.Point(410, 24);
+            this.lblVmsPort.Name = "lblVmsPort";
+            this.lblVmsPort.TabIndex = 2;
+            this.lblVmsPort.Text = "Cổng:";
+            //
+            // numVmsPort
+            //
+            this.numVmsPort.Font = new System.Drawing.Font("Segoe UI", 9.75F);
+            this.numVmsPort.Location = new System.Drawing.Point(526, 22);
+            this.numVmsPort.Maximum = new decimal(new int[] { 65535, 0, 0, 0 });
+            this.numVmsPort.Minimum = new decimal(new int[] { 1, 0, 0, 0 });
+            this.numVmsPort.Name = "numVmsPort";
+            this.numVmsPort.Size = new System.Drawing.Size(70, 24);
+            this.numVmsPort.TabIndex = 3;
+            this.numVmsPort.Value = new decimal(new int[] { 5432, 0, 0, 0 });
+            //
+            // lblVmsDbName
+            //
+            this.lblVmsDbName.AutoSize = true;
+            this.lblVmsDbName.Location = new System.Drawing.Point(16, 58);
+            this.lblVmsDbName.Name = "lblVmsDbName";
+            this.lblVmsDbName.TabIndex = 4;
+            this.lblVmsDbName.Text = "Tên CSDL:";
+            //
+            // txtVmsDbName
+            //
+            this.txtVmsDbName.AutoSize = false;
+            this.txtVmsDbName.Font = new System.Drawing.Font("Segoe UI", 9.5F);
+            this.txtVmsDbName.Location = new System.Drawing.Point(140, 56);
+            this.txtVmsDbName.Name = "txtVmsDbName";
+            this.txtVmsDbName.Size = new System.Drawing.Size(250, 25);
+            this.txtVmsDbName.TabIndex = 5;
+            //
+            // lblVmsDbUser
+            //
+            this.lblVmsDbUser.AutoSize = true;
+            this.lblVmsDbUser.Location = new System.Drawing.Point(16, 90);
+            this.lblVmsDbUser.Name = "lblVmsDbUser";
+            this.lblVmsDbUser.TabIndex = 6;
+            this.lblVmsDbUser.Text = "Tài khoản:";
+            //
+            // txtVmsDbUser
+            //
+            this.txtVmsDbUser.AutoSize = false;
+            this.txtVmsDbUser.Font = new System.Drawing.Font("Segoe UI", 9.5F);
+            this.txtVmsDbUser.Location = new System.Drawing.Point(140, 88);
+            this.txtVmsDbUser.Name = "txtVmsDbUser";
+            this.txtVmsDbUser.Size = new System.Drawing.Size(250, 25);
+            this.txtVmsDbUser.TabIndex = 7;
+            //
+            // lblVmsDbPass
+            //
+            this.lblVmsDbPass.AutoSize = true;
+            this.lblVmsDbPass.Location = new System.Drawing.Point(16, 123);
+            this.lblVmsDbPass.Name = "lblVmsDbPass";
+            this.lblVmsDbPass.TabIndex = 8;
+            this.lblVmsDbPass.Text = "Mật khẩu:";
+            //
+            // txtVmsDbPass
+            //
+            this.txtVmsDbPass.AutoSize = false;
+            this.txtVmsDbPass.Font = new System.Drawing.Font("Segoe UI", 9.5F);
+            this.txtVmsDbPass.Location = new System.Drawing.Point(140, 121);
+            this.txtVmsDbPass.Name = "txtVmsDbPass";
+            this.txtVmsDbPass.Size = new System.Drawing.Size(250, 25);
+            this.txtVmsDbPass.TabIndex = 9;
+            this.txtVmsDbPass.UseSystemPasswordChar = true;
+            //
+            // btnKiemTraVms
+            //
+            this.btnKiemTraVms.Location = new System.Drawing.Point(140, 157);
+            this.btnKiemTraVms.Name = "btnKiemTraVms";
+            this.btnKiemTraVms.Size = new System.Drawing.Size(160, 25);
+            this.btnKiemTraVms.TabIndex = 10;
+            this.btnKiemTraVms.Text = "Kiểm tra kết nối";
+            this.btnKiemTraVms.UseVisualStyleBackColor = true;
+            this.btnKiemTraVms.Click += new System.EventHandler(this.btnKiemTraVms_Click);
+            //
+            // lblVmsTrangThai
+            //
+            this.lblVmsTrangThai.AutoEllipsis = true;
+            this.lblVmsTrangThai.Location = new System.Drawing.Point(310, 154);
+            this.lblVmsTrangThai.Name = "lblVmsTrangThai";
+            this.lblVmsTrangThai.Size = new System.Drawing.Size(286, 36);
+            this.lblVmsTrangThai.TabIndex = 11;
+            //
+            // grpVmsTaiKhoan
+            //
+            this.grpVmsTaiKhoan.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left)
+            | System.Windows.Forms.AnchorStyles.Right)));
+            this.grpVmsTaiKhoan.Controls.Add(this.lblVmsUser);
+            this.grpVmsTaiKhoan.Controls.Add(this.txtVmsUser);
+            this.grpVmsTaiKhoan.Controls.Add(this.lblVmsPass);
+            this.grpVmsTaiKhoan.Controls.Add(this.txtVmsPass);
+            this.grpVmsTaiKhoan.Location = new System.Drawing.Point(11, 210);
+            this.grpVmsTaiKhoan.Name = "grpVmsTaiKhoan";
+            this.grpVmsTaiKhoan.Size = new System.Drawing.Size(610, 94);
+            this.grpVmsTaiKhoan.TabIndex = 1;
+            this.grpVmsTaiKhoan.TabStop = false;
+            this.grpVmsTaiKhoan.Text = "Tài khoản đăng nhập máy VMS";
+            //
+            // lblVmsUser
+            //
+            this.lblVmsUser.AutoSize = true;
+            this.lblVmsUser.Location = new System.Drawing.Point(16, 24);
+            this.lblVmsUser.Name = "lblVmsUser";
+            this.lblVmsUser.TabIndex = 0;
+            this.lblVmsUser.Text = "Tài khoản:";
+            //
+            // txtVmsUser
+            //
+            this.txtVmsUser.AutoSize = false;
+            this.txtVmsUser.Font = new System.Drawing.Font("Segoe UI", 9.5F);
+            this.txtVmsUser.Location = new System.Drawing.Point(140, 22);
+            this.txtVmsUser.Name = "txtVmsUser";
+            this.txtVmsUser.Size = new System.Drawing.Size(250, 25);
+            this.txtVmsUser.TabIndex = 1;
+            this.toolTip.SetToolTip(this.txtVmsUser, "Tài khoản lấy token phát video trên máy VMS.");
+            //
+            // lblVmsPass
+            //
+            this.lblVmsPass.AutoSize = true;
+            this.lblVmsPass.Location = new System.Drawing.Point(16, 58);
+            this.lblVmsPass.Name = "lblVmsPass";
+            this.lblVmsPass.TabIndex = 2;
+            this.lblVmsPass.Text = "Mật khẩu:";
+            //
+            // txtVmsPass
+            //
+            this.txtVmsPass.AutoSize = false;
+            this.txtVmsPass.Font = new System.Drawing.Font("Segoe UI", 9.5F);
+            this.txtVmsPass.Location = new System.Drawing.Point(140, 56);
+            this.txtVmsPass.Name = "txtVmsPass";
+            this.txtVmsPass.Size = new System.Drawing.Size(250, 25);
+            this.txtVmsPass.TabIndex = 3;
+            this.txtVmsPass.UseSystemPasswordChar = true;
+            //
+            // grpVmsPhat
+            //
+            this.grpVmsPhat.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left)
+            | System.Windows.Forms.AnchorStyles.Right)));
+            this.grpVmsPhat.Controls.Add(this.lblVlcPath);
+            this.grpVmsPhat.Controls.Add(this.txtVlcPath);
+            this.grpVmsPhat.Controls.Add(this.btnChonVlc);
+            this.grpVmsPhat.Controls.Add(this.lblGiayTruoc);
+            this.grpVmsPhat.Controls.Add(this.numGiayTruoc);
+            this.grpVmsPhat.Controls.Add(this.lblGiaySau);
+            this.grpVmsPhat.Controls.Add(this.numGiaySau);
+            this.grpVmsPhat.Location = new System.Drawing.Point(11, 310);
+            this.grpVmsPhat.Name = "grpVmsPhat";
+            this.grpVmsPhat.Size = new System.Drawing.Size(610, 96);
+            this.grpVmsPhat.TabIndex = 2;
+            this.grpVmsPhat.TabStop = false;
+            this.grpVmsPhat.Text = "Phát video";
+            //
+            // lblVlcPath
+            //
+            this.lblVlcPath.AutoSize = true;
+            this.lblVlcPath.Location = new System.Drawing.Point(16, 24);
+            this.lblVlcPath.Name = "lblVlcPath";
+            this.lblVlcPath.TabIndex = 0;
+            this.lblVlcPath.Text = "Đường dẫn VLC:";
+            //
+            // txtVlcPath
+            //
+            this.txtVlcPath.AutoSize = false;
+            this.txtVlcPath.Font = new System.Drawing.Font("Segoe UI", 9.5F);
+            this.txtVlcPath.Location = new System.Drawing.Point(140, 22);
+            this.txtVlcPath.Name = "txtVlcPath";
+            this.txtVlcPath.Size = new System.Drawing.Size(370, 25);
+            this.txtVlcPath.TabIndex = 1;
+            this.toolTip.SetToolTip(this.txtVlcPath, "Để trống thì tự tìm vlc.exe trong Program Files.");
+            //
+            // btnChonVlc
+            //
+            this.btnChonVlc.Location = new System.Drawing.Point(516, 22);
+            this.btnChonVlc.Name = "btnChonVlc";
+            this.btnChonVlc.Size = new System.Drawing.Size(80, 25);
+            this.btnChonVlc.TabIndex = 2;
+            this.btnChonVlc.Text = "Chọn...";
+            this.btnChonVlc.UseVisualStyleBackColor = true;
+            this.btnChonVlc.Click += new System.EventHandler(this.btnChonVlc_Click);
+            //
+            // lblGiayTruoc
+            //
+            this.lblGiayTruoc.AutoSize = true;
+            this.lblGiayTruoc.Location = new System.Drawing.Point(16, 60);
+            this.lblGiayTruoc.Name = "lblGiayTruoc";
+            this.lblGiayTruoc.TabIndex = 3;
+            this.lblGiayTruoc.Text = "Phát trước (giây):";
+            //
+            // numGiayTruoc
+            //
+            this.numGiayTruoc.Font = new System.Drawing.Font("Segoe UI", 9.75F);
+            this.numGiayTruoc.Location = new System.Drawing.Point(140, 58);
+            this.numGiayTruoc.Maximum = new decimal(new int[] { 600, 0, 0, 0 });
+            this.numGiayTruoc.Minimum = new decimal(new int[] { 0, 0, 0, 0 });
+            this.numGiayTruoc.Name = "numGiayTruoc";
+            this.numGiayTruoc.Size = new System.Drawing.Size(80, 24);
+            this.numGiayTruoc.TabIndex = 4;
+            this.numGiayTruoc.Value = new decimal(new int[] { 7, 0, 0, 0 });
+            //
+            // lblGiaySau
+            //
+            this.lblGiaySau.AutoSize = true;
+            this.lblGiaySau.Location = new System.Drawing.Point(250, 60);
+            this.lblGiaySau.Name = "lblGiaySau";
+            this.lblGiaySau.TabIndex = 5;
+            this.lblGiaySau.Text = "Phát sau (giây):";
+            //
+            // numGiaySau
+            //
+            this.numGiaySau.Font = new System.Drawing.Font("Segoe UI", 9.75F);
+            this.numGiaySau.Location = new System.Drawing.Point(370, 58);
+            this.numGiaySau.Maximum = new decimal(new int[] { 600, 0, 0, 0 });
+            this.numGiaySau.Minimum = new decimal(new int[] { 1, 0, 0, 0 });
+            this.numGiaySau.Name = "numGiaySau";
+            this.numGiaySau.Size = new System.Drawing.Size(80, 24);
+            this.numGiaySau.TabIndex = 6;
+            this.numGiaySau.Value = new decimal(new int[] { 10, 0, 0, 0 });
+            //
             // btnLuu
             //
             this.btnLuu.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right;
@@ -809,6 +1122,16 @@ namespace STM_AnNinh.Forms.Setup
             this.Text = "Cấu hình cơ sở dữ liệu";
             this.FormClosing += new System.Windows.Forms.FormClosingEventHandler(this.frmKetNoiCSDL_FormClosing);
             this.Load += new System.EventHandler(this.frmKetNoiCSDL_Load);
+            this.tabVms.ResumeLayout(false);
+            this.grpVmsDb.ResumeLayout(false);
+            this.grpVmsDb.PerformLayout();
+            this.grpVmsTaiKhoan.ResumeLayout(false);
+            this.grpVmsTaiKhoan.PerformLayout();
+            this.grpVmsPhat.ResumeLayout(false);
+            this.grpVmsPhat.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.numVmsPort)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.numGiayTruoc)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.numGiaySau)).EndInit();
             this.tabMain.ResumeLayout(false);
             this.tabKetNoi.ResumeLayout(false);
             this.grpMay.ResumeLayout(false);
@@ -884,6 +1207,33 @@ namespace STM_AnNinh.Forms.Setup
         private System.Windows.Forms.TextBox txtPassES;
         private System.Windows.Forms.Label lblKeyES;
         private System.Windows.Forms.TextBox txtKeyES;
+        private System.Windows.Forms.TabPage tabVms;
+        private System.Windows.Forms.GroupBox grpVmsDb;
+        private System.Windows.Forms.Label lblVmsHost;
+        private System.Windows.Forms.TextBox txtVmsHost;
+        private System.Windows.Forms.Label lblVmsPort;
+        private System.Windows.Forms.NumericUpDown numVmsPort;
+        private System.Windows.Forms.Label lblVmsDbName;
+        private System.Windows.Forms.TextBox txtVmsDbName;
+        private System.Windows.Forms.Label lblVmsDbUser;
+        private System.Windows.Forms.TextBox txtVmsDbUser;
+        private System.Windows.Forms.Label lblVmsDbPass;
+        private System.Windows.Forms.TextBox txtVmsDbPass;
+        private System.Windows.Forms.Button btnKiemTraVms;
+        private System.Windows.Forms.Label lblVmsTrangThai;
+        private System.Windows.Forms.GroupBox grpVmsTaiKhoan;
+        private System.Windows.Forms.Label lblVmsUser;
+        private System.Windows.Forms.TextBox txtVmsUser;
+        private System.Windows.Forms.Label lblVmsPass;
+        private System.Windows.Forms.TextBox txtVmsPass;
+        private System.Windows.Forms.GroupBox grpVmsPhat;
+        private System.Windows.Forms.Label lblVlcPath;
+        private System.Windows.Forms.TextBox txtVlcPath;
+        private System.Windows.Forms.Button btnChonVlc;
+        private System.Windows.Forms.Label lblGiayTruoc;
+        private System.Windows.Forms.NumericUpDown numGiayTruoc;
+        private System.Windows.Forms.Label lblGiaySau;
+        private System.Windows.Forms.NumericUpDown numGiaySau;
         private System.Windows.Forms.Button btnLuu;
         private System.Windows.Forms.Button btnHuy;
         private System.Windows.Forms.Label lblDuongDan;

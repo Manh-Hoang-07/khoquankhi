@@ -1,0 +1,40 @@
+/* Trang thống kê. Dùng biến màu của theme.css. */
+.st-card { background: var(--the); border: 1px solid var(--vien); border-radius: var(--bo); box-shadow: var(--bong); padding: 16px 18px; margin-bottom: 20px; }
+.st-card h3 { margin: 0 0 12px; font-size: 18px; font-weight: 700; color: var(--dam); }
+.st-tiles { display: flex; flex-wrap: wrap; gap: 20px; }
+.st-tile { flex: 1 1 200px; }
+.st-tile-name { color: var(--chu-phu); font-weight: 600; }
+.st-tile-value { font-size: 34px; font-weight: 700; color: var(--dam); line-height: 1.25; }
+.st-tile-note { color: var(--chu-phu); min-height: 20px; }
+.st-empty, .st-hint { color: var(--chu-phu); margin: 0; }
+
+.st-legend { list-style: none; padding: 0; margin: 0 0 14px; display: flex; flex-wrap: wrap; gap: 6px 18px; }
+.st-legend i { display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; }
+
+/* biểu đồ cột: mỗi loại một cột, các cột của một kỳ đứng cạnh nhau */
+.st-chart { display: flex; gap: 8px; padding-top: 8px; }
+.st-axis { position: relative; width: 52px; flex: none; height: 220px; }
+.st-axis span { position: absolute; right: 0; transform: translateY(50%); font-size: 12px; color: var(--chu-phu); }
+.st-scroll { flex: 1; min-width: 0; overflow-x: auto; overflow-y: hidden; padding-top: 8px; margin-top: -8px; }
+.st-plot { position: relative; display: flex; height: 244px; padding-bottom: 24px; }
+.st-grid { position: absolute; left: 0; right: 0; height: 1px; background: var(--vien); }
+.st-column { position: relative; flex: 1 1 0; min-width: 0; height: 220px; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; }
+.st-column:hover, .st-column:focus { background: rgba(31, 111, 235, .07); outline: 0; }
+.st-bars { position: relative; width: 80%; height: 100%; display: flex; justify-content: center; align-items: flex-end; gap: 1px; }
+.st-bars > div { flex: 1 1 0; min-width: 0; max-width: 40px; border-radius: 3px 3px 0 0; }
+.st-x { position: absolute; top: 100%; left: 50%; transform: translateX(-50%); margin-top: 4px; font-size: 12px; color: var(--chu-phu); white-space: nowrap; }
+.st-column:first-of-type .st-x, .st-grid + .st-column .st-x { left: 0; transform: none; }
+
+#st-tooltip { position: fixed; z-index: 2000; pointer-events: none; white-space: pre; background: var(--dam); color: #fff; padding: 8px 12px; border-radius: 8px; font-size: 13px; box-shadow: var(--bong-noi); }
+
+.statistics details { margin-top: 12px; }
+.statistics summary { cursor: pointer; color: var(--nhan); font-weight: 600; margin-bottom: 8px; }
+/* header.css ẩn cột 3, 6-9 của MỌI bảng: hiện lại cho bảng thống kê */
+.st-table th, .st-table td { display: table-cell !important; font-variant-numeric: tabular-nums; }
+.st-table th:not(:first-child), .st-table td:not(:first-child) { text-align: right; }
+.st-table .st-share { width: 30%; text-align: left !important; }
+.st-share > div { height: 10px; min-width: 2px; border-radius: 0 4px 4px 0; background: var(--nhan); }
+
+@media (max-width: 767px) {
+  .st-table .st-share { display: none !important; }
+}

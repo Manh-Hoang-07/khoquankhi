@@ -3,7 +3,7 @@
 -- Chỉ gồm dữ liệu hệ thống cần để phần mềm chạy được:
 --   * một dòng cấu hình (tbl_options, tbl_company_infos, tbl_notify_settings; giá trị theo mặc định của cột)
 --   * danh mục: loại sự kiện camera AI, mẫu bộ IO
---   * phân quyền: 17 quyền, 7 vai trò mặc định và quyền của từng vai trò
+--   * phân quyền: 22 quyền, 7 vai trò mặc định và quyền của từng vai trò
 --   * tài khoản quản trị admin / 123456 (đổi ngay sau khi cài đặt)
 -- Không có dữ liệu mẫu (camera, người, xe, thiết bị...): người dùng tự khai báo trong phần mềm.
 --
@@ -62,8 +62,13 @@ ON CONFLICT (model) DO NOTHING;
 -- 4. Quyền: đúng các mã phần mềm kiểm tra
 INSERT INTO tbl_permissions (code, resource, action, module, description) VALUES
  ('user.manage',            'user',              'manage', 'common',         'Quản trị người dùng, vai trò'),
- ('system.manage',          'system',            'manage', 'common',         'Tùy chọn hệ thống, cấu hình'),
- ('log_report.view',        'log_report',        'view',   'common',         'Báo cáo nhật ký, báo cáo cảnh báo thiết bị'),
+ ('system.option',          'system',            'option',     'common',     'Tùy chọn hệ thống'),
+ ('system.connection',      'system',            'connection', 'giamsat_server', 'Cấu hình CSDL, danh mục máy xử lý'),
+ ('notify.manage',          'notify',            'manage', 'giamsat',        'Cài đặt Email / SMS / Zalo, người nhận cảnh báo'),
+ ('system_log.view',        'system_log',        'view',   'giamsat',        'Báo cáo nhật ký hệ thống'),
+ ('checkpoint.manage',      'checkpoint',        'manage', 'giamsat',        'Điểm giám sát, dữ liệu hệ thống (địa điểm, lịch)'),
+ ('device_alert_report.view', 'device_alert_report', 'view', 'canhbao',      'Báo cáo cảnh báo thiết bị'),
+ ('device.manage',          'device',            'manage', 'canhbao',        'Khai báo bộ IO, tủ kỹ thuật, máy tính giám sát'),
  ('employee.view',          'employee',          'view',   'giamsat',        'Xem dữ liệu người / xe'),
  ('employee.create',        'employee',          'create', 'giamsat',        'Thêm người / xe'),
  ('employee.update',        'employee',          'update', 'giamsat',        'Sửa người / xe'),
@@ -77,18 +82,18 @@ INSERT INTO tbl_permissions (code, resource, action, module, description) VALUES
  ('alert.view',             'alert',             'view',   'giamsat',        'Nhận cảnh báo trực tiếp (báo cáo cập nhật, trạng thái thiết bị, âm thanh)'),
  ('report.export',          'report',            'export', 'giamsat',        'Xuất dữ liệu: Excel, PDF, in báo cáo / danh sách'),
  ('video.view',             'video',             'view',   'giamsat',        'Xem video ghi hình, camera trực tiếp'),
- ('camera.manage',          'camera',            'manage', 'giamsat_server', 'Thiết lập camera (CMS-AIS)')
+ ('camera.manage',          'camera',            'manage', 'giamsat_server', 'Thiết lập camera, bộ IO, loa (CMS-AIS)')
 ON CONFLICT (code) DO NOTHING;
 
 -- 5. Vai trò mặc định
 INSERT INTO tbl_roles (code, name, description, is_system, module) VALUES
  ('admin',       'Quản trị hệ thống', 'Toàn quyền',                                                                                     true,  'common'),
- ('khaithac',    'Khai thác',         'Khai thác giám sát: dữ liệu, báo cáo, video, tùy chọn',                                          false, 'giamsat'),
- ('caidat',      'Cài đặt',           'Cấu hình hệ thống, khai báo dữ liệu người / xe, báo cáo nhật ký',                                false, 'giamsat'),
- ('sudung',      'Sử dụng',           'Nhận và xử lý cảnh báo, xem báo cáo và video; không xuất, không xóa, không khai báo dữ liệu',   false, 'giamsat'),
- ('chixem',      'Chỉ xem',           'Xem báo cáo, dữ liệu, video và nhận cảnh báo; không sửa, xóa, xuất dữ liệu',                     false, 'giamsat'),
- ('nhancanhbao', 'Chỉ nhận cảnh báo', 'Chỉ màn hình cảnh báo trực tiếp (báo cáo cập nhật, trạng thái thiết bị)',                       false, 'giamsat'),
- ('canhbao',     'Cảnh báo',          'Vận hành cảnh báo thiết bị: tùy chọn, báo cáo cảnh báo',                                         false, 'canhbao')
+ ('khaithac',    'Quản lý khai thác', 'Quản lý dữ liệu người / xe, điểm giám sát; xử lý, xóa sự kiện; mọi báo cáo, xuất dữ liệu',        false, 'giamsat'),
+ ('caidat',      'Cài đặt',           'Cấu hình CSDL, máy xử lý, camera; tùy chọn, thông báo; khai báo người / xe, điểm giám sát',   false, 'giamsat'),
+ ('sudung',      'Trực ban',          'Nhận và xử lý cảnh báo, xem báo cáo và video; không xuất, không xóa, không khai báo dữ liệu',  false, 'giamsat'),
+ ('chixem',      'Chỉ xem',           'Xem báo cáo, dữ liệu, video và nhận cảnh báo; không sửa, xóa, xuất dữ liệu',                  false, 'giamsat'),
+ ('nhancanhbao', 'Chỉ nhận cảnh báo', 'Chỉ màn hình cảnh báo trực tiếp (báo cáo cập nhật, trạng thái thiết bị)',                     false, 'giamsat'),
+ ('canhbao',     'Giám sát thiết bị', 'Báo cáo cảnh báo thiết bị, khai báo thiết bị, tùy chọn (phần mềm Cảnh báo)',                  false, 'canhbao')
 ON CONFLICT (code) DO NOTHING;
 
 -- 6. Quyền của vai trò mặc định (admin: mọi quyền)
@@ -96,21 +101,29 @@ INSERT INTO tbl_role_permissions (role_id, permission_id)
 SELECT r.id, p.id
 FROM tbl_roles r
 JOIN tbl_permissions p ON r.code = 'admin'
-   OR (r.code = 'khaithac' AND (p.module = 'giamsat' OR p.code IN ('system.manage', 'log_report.view')))
    OR (r.code, p.code) IN (
-        ('caidat', 'system.manage'), ('caidat', 'log_report.view'), ('caidat', 'alert.view'),
+        ('khaithac', 'alert.view'), ('khaithac', 'video.view'),
+        ('khaithac', 'employee.view'), ('khaithac', 'employee.create'), ('khaithac', 'employee.update'), ('khaithac', 'employee.delete'),
+        ('khaithac', 'checkpoint.manage'),
+        ('khaithac', 'event_report.view'), ('khaithac', 'event_report.update'), ('khaithac', 'event_report.delete'),
+        ('khaithac', 'thumbnail_report.view'), ('khaithac', 'match_report.view'), ('khaithac', 'statistics_report.view'),
+        ('khaithac', 'report.export'), ('khaithac', 'system.option'), ('khaithac', 'notify.manage'), ('khaithac', 'system_log.view'),
+
+        ('caidat', 'alert.view'), ('caidat', 'video.view'),
         ('caidat', 'employee.view'), ('caidat', 'employee.create'), ('caidat', 'employee.update'), ('caidat', 'employee.delete'),
+        ('caidat', 'checkpoint.manage'), ('caidat', 'system.option'), ('caidat', 'notify.manage'), ('caidat', 'system.connection'),
+        ('caidat', 'camera.manage'), ('caidat', 'system_log.view'),
 
         ('sudung', 'alert.view'), ('sudung', 'video.view'), ('sudung', 'employee.view'),
         ('sudung', 'event_report.view'), ('sudung', 'event_report.update'),
         ('sudung', 'thumbnail_report.view'), ('sudung', 'match_report.view'), ('sudung', 'statistics_report.view'),
 
-        ('chixem', 'alert.view'), ('chixem', 'video.view'), ('chixem', 'employee.view'), ('chixem', 'log_report.view'),
+        ('chixem', 'alert.view'), ('chixem', 'video.view'), ('chixem', 'employee.view'),
         ('chixem', 'event_report.view'), ('chixem', 'thumbnail_report.view'), ('chixem', 'match_report.view'), ('chixem', 'statistics_report.view'),
 
         ('nhancanhbao', 'alert.view'),
 
-        ('canhbao', 'system.manage'), ('canhbao', 'log_report.view'))
+        ('canhbao', 'system.option'), ('canhbao', 'device_alert_report.view'), ('canhbao', 'device.manage'))
 ON CONFLICT DO NOTHING;
 
 -- 7. Tài khoản quản trị: admin / 123456 (băm PBKDF2). Đổi mật khẩu ngay sau khi cài đặt.

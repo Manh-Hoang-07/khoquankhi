@@ -298,7 +298,7 @@ namespace STM_AnNinh.Forms.Employees
                 {
                     string path = "";
                         path = dataGridView.CurrentRow.Cells["FileAnhChinhColumn"].Value.ToString();
-                    AppState.configs.LoadAnh(path, picAnhKM, Configuration.IPMayChu);
+                    AppState.configs.LoadAnh(path, picAnhKM);
                 }
                 else
                     picAnhKM.Image = null;
@@ -981,7 +981,7 @@ namespace STM_AnNinh.Forms.Employees
         {
             try
             {
-                if (AppState.configs.currentUser.Has("system.manage"))
+                if (AppState.configs.Can("report.export"))
                 {
                     frmQuestion frm = new frmQuestion();
                     frm.Message = StaticPool.language != "en-US" ? "Bạn muốn copy ảnh đăng ký sang ổ " + tenOCung + " của các đối tượng vừa chọn" : "Do you want to copy the registration image to drive " + tenOCung + " of the objects you just selected";
@@ -1054,7 +1054,7 @@ namespace STM_AnNinh.Forms.Employees
                     {
                         string folderChonLuu = fbd.SelectedPath;
 
-                        if (AppState.configs.currentUser.Has("system.manage"))
+                        if (AppState.configs.Can("report.export"))
                         {
                             frmQuestion frm = new frmQuestion();
                             frm.Message = StaticPool.language != "en-US" ? "Bạn muốn copy ảnh đăng ký của các đối tượng vừa chọn" : "Do you want to copy the registration images of the objects you just selected?";

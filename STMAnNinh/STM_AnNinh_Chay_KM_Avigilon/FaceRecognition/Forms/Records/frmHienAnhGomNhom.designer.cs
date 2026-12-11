@@ -116,72 +116,82 @@
             // label5
             // 
             resources.ApplyResources(this.label5, "label5");
-            this.label5.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(79)))), ((int)(((byte)(159)))));
+            this.label5.BackColor = System.Drawing.Color.FromArgb(0, 79, 159);
             this.label5.ForeColor = System.Drawing.Color.White;
             this.label5.Name = "label5";
+            this.label5.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Bold);
             // 
             // lblMoTa1
             // 
             resources.ApplyResources(this.lblMoTa1, "lblMoTa1");
-            this.lblMoTa1.BackColor = System.Drawing.Color.Gray;
-            this.lblMoTa1.ForeColor = System.Drawing.Color.Purple;
+            this.lblMoTa1.BackColor = System.Drawing.Color.FromArgb(236, 242, 250);
+            this.lblMoTa1.ForeColor = System.Drawing.Color.FromArgb(33, 43, 60);
             this.lblMoTa1.Name = "lblMoTa1";
+            this.lblMoTa1.Font = new System.Drawing.Font("Segoe UI", 9F);
             // 
             // lblNgay
             // 
             resources.ApplyResources(this.lblNgay, "lblNgay");
-            this.lblNgay.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(79)))), ((int)(((byte)(159)))));
+            this.lblNgay.BackColor = System.Drawing.Color.FromArgb(0, 79, 159);
             this.lblNgay.ForeColor = System.Drawing.Color.White;
             this.lblNgay.Name = "lblNgay";
+            this.lblNgay.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Bold);
             // 
             // lblMoTa2
             // 
             resources.ApplyResources(this.lblMoTa2, "lblMoTa2");
-            this.lblMoTa2.BackColor = System.Drawing.Color.Gray;
-            this.lblMoTa2.ForeColor = System.Drawing.Color.Purple;
+            this.lblMoTa2.BackColor = System.Drawing.Color.FromArgb(236, 242, 250);
+            this.lblMoTa2.ForeColor = System.Drawing.Color.FromArgb(33, 43, 60);
             this.lblMoTa2.Name = "lblMoTa2";
+            this.lblMoTa2.Font = new System.Drawing.Font("Segoe UI", 9F);
             // 
             // lblMoTa3
             // 
             resources.ApplyResources(this.lblMoTa3, "lblMoTa3");
-            this.lblMoTa3.BackColor = System.Drawing.Color.Gray;
-            this.lblMoTa3.ForeColor = System.Drawing.Color.Purple;
+            this.lblMoTa3.BackColor = System.Drawing.Color.FromArgb(236, 242, 250);
+            this.lblMoTa3.ForeColor = System.Drawing.Color.FromArgb(33, 43, 60);
             this.lblMoTa3.Name = "lblMoTa3";
+            this.lblMoTa3.Font = new System.Drawing.Font("Segoe UI", 9F);
             // 
             // lblMoTa4
             // 
             resources.ApplyResources(this.lblMoTa4, "lblMoTa4");
-            this.lblMoTa4.BackColor = System.Drawing.Color.Gray;
-            this.lblMoTa4.ForeColor = System.Drawing.Color.Purple;
+            this.lblMoTa4.BackColor = System.Drawing.Color.FromArgb(236, 242, 250);
+            this.lblMoTa4.ForeColor = System.Drawing.Color.FromArgb(33, 43, 60);
             this.lblMoTa4.Name = "lblMoTa4";
+            this.lblMoTa4.Font = new System.Drawing.Font("Segoe UI", 9F);
             // 
             // lblMoTa5
             // 
             resources.ApplyResources(this.lblMoTa5, "lblMoTa5");
-            this.lblMoTa5.BackColor = System.Drawing.Color.Gray;
-            this.lblMoTa5.ForeColor = System.Drawing.Color.Purple;
+            this.lblMoTa5.BackColor = System.Drawing.Color.FromArgb(236, 242, 250);
+            this.lblMoTa5.ForeColor = System.Drawing.Color.FromArgb(33, 43, 60);
             this.lblMoTa5.Name = "lblMoTa5";
+            this.lblMoTa5.Font = new System.Drawing.Font("Segoe UI", 9F);
             // 
             // lblMoTa6
             // 
             resources.ApplyResources(this.lblMoTa6, "lblMoTa6");
-            this.lblMoTa6.BackColor = System.Drawing.Color.Gray;
-            this.lblMoTa6.ForeColor = System.Drawing.Color.Purple;
+            this.lblMoTa6.BackColor = System.Drawing.Color.FromArgb(236, 242, 250);
+            this.lblMoTa6.ForeColor = System.Drawing.Color.FromArgb(33, 43, 60);
             this.lblMoTa6.Name = "lblMoTa6";
+            this.lblMoTa6.Font = new System.Drawing.Font("Segoe UI", 9F);
             // 
             // lblMoTa8
             // 
             resources.ApplyResources(this.lblMoTa8, "lblMoTa8");
-            this.lblMoTa8.BackColor = System.Drawing.Color.Gray;
-            this.lblMoTa8.ForeColor = System.Drawing.Color.Purple;
+            this.lblMoTa8.BackColor = System.Drawing.Color.FromArgb(236, 242, 250);
+            this.lblMoTa8.ForeColor = System.Drawing.Color.FromArgb(33, 43, 60);
             this.lblMoTa8.Name = "lblMoTa8";
+            this.lblMoTa8.Font = new System.Drawing.Font("Segoe UI", 9F);
             // 
             // lblMoTa7
             // 
             resources.ApplyResources(this.lblMoTa7, "lblMoTa7");
-            this.lblMoTa7.BackColor = System.Drawing.Color.Gray;
-            this.lblMoTa7.ForeColor = System.Drawing.Color.Purple;
+            this.lblMoTa7.BackColor = System.Drawing.Color.FromArgb(236, 242, 250);
+            this.lblMoTa7.ForeColor = System.Drawing.Color.FromArgb(33, 43, 60);
             this.lblMoTa7.Name = "lblMoTa7";
+            this.lblMoTa7.Font = new System.Drawing.Font("Segoe UI", 9F);
             // 
             // picAnhKM8
             // 
@@ -211,7 +221,7 @@
             // frmHienAnhGomNhom
             // 
             resources.ApplyResources(this, "$this");
-            this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
+            this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.None;
             this.Controls.Add(this.picAnhTongThe);
             this.Controls.Add(this.lblMoTa8);
             this.Controls.Add(this.lblMoTa7);
@@ -235,6 +245,8 @@
             this.MaximizeBox = false;
             this.MinimizeBox = false;
             this.Name = "frmHienAnhGomNhom";
+            this.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.BackColor = System.Drawing.Color.White;
             this.ShowInTaskbar = false;
             this.Load += new System.EventHandler(this.frmEditPlateNumber_Load);
             ((System.ComponentModel.ISupportInitialize)(this.picAnhKM1)).EndInit();

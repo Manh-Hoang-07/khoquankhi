@@ -67,7 +67,7 @@ namespace STM_AnNinh.Forms.Reports
             this.filter.Font = new System.Drawing.Font("Segoe UI", 9F);
             this.filter.Location = new System.Drawing.Point(0, 36);
             this.filter.Name = "filter";
-            this.filter.Padding = new System.Windows.Forms.Padding(8, 6, 8, 4);
+            this.filter.Padding = new System.Windows.Forms.Padding(12, 8, 12, 10);
             this.filter.Size = new System.Drawing.Size(1000, 203);
             this.filter.TabIndex = 2;
             this.filter.SearchClicked += new System.EventHandler(this.filter_SearchClicked);

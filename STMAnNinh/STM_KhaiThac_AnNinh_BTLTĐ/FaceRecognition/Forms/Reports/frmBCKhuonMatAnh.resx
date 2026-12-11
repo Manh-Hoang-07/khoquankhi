@@ -166,9 +166,6 @@
   <data name="toolStripButton2.ImageTransparentColor" type="System.Drawing.Color, System.Drawing">
     <value>Magenta</value>
   </data>
-  <data name="dtpTimeTo.CustomFormat" xml:space="preserve">
-    <value>HH:mm:ss</value>
-  </data>
   <data name="&gt;&gt;cbxSapXep.ZOrder" xml:space="preserve">
     <value>18</value>
   </data>
@@ -183,9 +180,6 @@
   </data>
   <data name="label4.Location" type="System.Drawing.Point, System.Drawing">
     <value>391, 99</value>
-  </data>
-  <data name="labelTo.Size" type="System.Drawing.Size, System.Drawing">
-    <value>31, 16</value>
   </data>
   <assembly alias="mscorlib" name="mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089" />
   <data name="btnFind.TabIndex" type="System.Int32, mscorlib">
@@ -215,9 +209,6 @@
   </data>
   <data name="&gt;&gt;lblDieuKienTimKiem.ZOrder" xml:space="preserve">
     <value>10</value>
-  </data>
-  <data name="labelTo.TabIndex" type="System.Int32, mscorlib">
-    <value>24</value>
   </data>
   <data name="cbxCamera.Size" type="System.Drawing.Size, System.Drawing">
     <value>225, 24</value>
@@ -273,9 +264,6 @@
   <data name="&gt;&gt;toolStripButton4.Name" xml:space="preserve">
     <value>toolStripButton4</value>
   </data>
-  <data name="&gt;&gt;dtpDateFrom.ZOrder" xml:space="preserve">
-    <value>11</value>
-  </data>
   <data name="&gt;&gt;TimeColumn.Name" xml:space="preserve">
     <value>TimeColumn</value>
   </data>
@@ -300,17 +288,11 @@
   <data name="&gt;&gt;cboKhauTrang.Parent" xml:space="preserve">
     <value>panelKM</value>
   </data>
-  <data name="&gt;&gt;dtpDateTo.Name" xml:space="preserve">
-    <value>dtpDateTo</value>
-  </data>
   <data name="btnHienLuaChon.Anchor" type="System.Windows.Forms.AnchorStyles, System.Windows.Forms">
     <value>Bottom, Right</value>
   </data>
   <data name="btnHienLuaChon.FlatStyle" type="System.Windows.Forms.FlatStyle, System.Windows.Forms">
     <value>Flat</value>
-  </data>
-  <data name="&gt;&gt;labelTo.Parent" xml:space="preserve">
-    <value>panel2</value>
   </data>
   <data name="&gt;&gt;lblTieuDe.Parent" xml:space="preserve">
     <value>$this</value>
@@ -378,9 +360,6 @@
   <data name="cbxCamera.TabIndex" type="System.Int32, mscorlib">
     <value>236</value>
   </data>
-  <data name="dtpDateTo.Location" type="System.Drawing.Point, System.Drawing">
-    <value>129, 68</value>
-  </data>
   <data name="label9.Size" type="System.Drawing.Size, System.Drawing">
     <value>58, 16</value>
   </data>
@@ -426,9 +405,6 @@
   <data name="picLoading.Visible" type="System.Boolean, mscorlib">
     <value>False</value>
   </data>
-  <data name="labelTo.Text" xml:space="preserve">
-    <value>đến</value>
-  </data>
   <data name="&gt;&gt;GioColumn.Type" xml:space="preserve">
     <value>System.Windows.Forms.DataGridViewTextBoxColumn, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
@@ -447,9 +423,6 @@
   <data name="label23.Location" type="System.Drawing.Point, System.Drawing">
     <value>14, 6</value>
   </data>
-  <data name="dtpDateFrom.TabIndex" type="System.Int32, mscorlib">
-    <value>23</value>
-  </data>
   <data name="cboKinh.Font" type="System.Drawing.Font, System.Drawing">
     <value>Arial, 10pt</value>
   </data>
@@ -461,9 +434,6 @@
   </data>
   <data name="&gt;&gt;GioColumn.Name" xml:space="preserve">
     <value>GioColumn</value>
-  </data>
-  <data name="labelFrom.Location" type="System.Drawing.Point, System.Drawing">
-    <value>101, 44</value>
   </data>
   <data name="label7.Size" type="System.Drawing.Size, System.Drawing">
     <value>57, 16</value>
@@ -504,20 +474,11 @@
   <data name="picLoading.Margin" type="System.Windows.Forms.Padding, System.Windows.Forms">
     <value>2, 3, 2, 3</value>
   </data>
-  <data name="&gt;&gt;dtpTimeFrom.Type" xml:space="preserve">
-    <value>System.Windows.Forms.DateTimePicker, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </data>
   <data name="label1.Location" type="System.Drawing.Point, System.Drawing">
     <value>391, 44</value>
   </data>
-  <data name="labelTo.Location" type="System.Drawing.Point, System.Drawing">
-    <value>94, 71</value>
-  </data>
   <data name="cboKhauTrang.Font" type="System.Drawing.Font, System.Drawing">
     <value>Arial, 10pt</value>
-  </data>
-  <data name="&gt;&gt;labelFrom.Name" xml:space="preserve">
-    <value>labelFrom</value>
   </data>
   <data name="panelKM.TabIndex" type="System.Int32, mscorlib">
     <value>265</value>
@@ -564,17 +525,11 @@
   <data name="btnBackward.ImageTransparentColor" type="System.Drawing.Color, System.Drawing">
     <value>Magenta</value>
   </data>
-  <data name="&gt;&gt;dtpTimeTo.ZOrder" xml:space="preserve">
-    <value>8</value>
-  </data>
   <data name="&gt;&gt;btnBackward.Name" xml:space="preserve">
     <value>btnBackward</value>
   </data>
   <data name="picLoading2.Margin" type="System.Windows.Forms.Padding, System.Windows.Forms">
     <value>2, 3, 2, 3</value>
-  </data>
-  <data name="dtpDateFrom.Location" type="System.Drawing.Point, System.Drawing">
-    <value>129, 41</value>
   </data>
   <data name="&gt;&gt;panel3.Type" xml:space="preserve">
     <value>System.Windows.Forms.Panel, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
@@ -633,9 +588,6 @@
   <data name="panel2.Margin" type="System.Windows.Forms.Padding, System.Windows.Forms">
     <value>2, 3, 2, 3</value>
   </data>
-  <data name="&gt;&gt;dtpTimeTo.Name" xml:space="preserve">
-    <value>dtpTimeTo</value>
-  </data>
   <data name="cbxHienThi.TabIndex" type="System.Int32, mscorlib">
     <value>234</value>
   </data>
@@ -657,9 +609,6 @@
   <data name="&gt;&gt;cboKhauTrang.ZOrder" xml:space="preserve">
     <value>3</value>
   </data>
-  <data name="dtpDateTo.Size" type="System.Drawing.Size, System.Drawing">
-    <value>124, 23</value>
-  </data>
   <data name="TongKhuonMatColumn.Width" type="System.Int32, mscorlib">
     <value>82</value>
   </data>
@@ -678,9 +627,6 @@
   <data name="&gt;&gt;picLoading.Name" xml:space="preserve">
     <value>picLoading</value>
   </data>
-  <data name="&gt;&gt;labelTo.ZOrder" xml:space="preserve">
-    <value>12</value>
-  </data>
   <data name="&gt;&gt;cboKinh.Type" xml:space="preserve">
     <value>System.Windows.Forms.ComboBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
@@ -695,9 +641,6 @@
   </data>
   <data name="&gt;&gt;label4.ZOrder" xml:space="preserve">
     <value>0</value>
-  </data>
-  <data name="&gt;&gt;dtpDateFrom.Type" xml:space="preserve">
-    <value>System.Windows.Forms.DateTimePicker, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;txtTenNhanVienTimKiem.Parent" xml:space="preserve">
     <value>panelKM</value>
@@ -729,9 +672,6 @@
   <data name="btnCanBo.TabIndex" type="System.Int32, mscorlib">
     <value>241</value>
   </data>
-  <data name="&gt;&gt;dtpTimeFrom.Parent" xml:space="preserve">
-    <value>panel2</value>
-  </data>
   <data name="$this.Margin" type="System.Windows.Forms.Padding, System.Windows.Forms">
     <value>3, 4, 3, 4</value>
   </data>
@@ -740,9 +680,6 @@
   </data>
   <data name="label1.Size" type="System.Drawing.Size, System.Drawing">
     <value>62, 15</value>
-  </data>
-  <data name="dtpTimeFrom.Size" type="System.Drawing.Size, System.Drawing">
-    <value>96, 23</value>
   </data>
   <data name="label2.Size" type="System.Drawing.Size, System.Drawing">
     <value>43, 16</value>
@@ -777,9 +714,6 @@
   <data name="cboNhom.TabIndex" type="System.Int32, mscorlib">
     <value>263</value>
   </data>
-  <data name="dtpTimeTo.Size" type="System.Drawing.Size, System.Drawing">
-    <value>96, 23</value>
-  </data>
   <data name="lblDieuKienTimKiem.Dock" type="System.Windows.Forms.DockStyle, System.Windows.Forms">
     <value>Top</value>
   </data>
@@ -788,9 +722,6 @@
   </data>
   <data name="label3.Size" type="System.Drawing.Size, System.Drawing">
     <value>25, 15</value>
-  </data>
-  <data name="&gt;&gt;dtpDateTo.ZOrder" xml:space="preserve">
-    <value>13</value>
   </data>
   <data name="label3.Location" type="System.Drawing.Point, System.Drawing">
     <value>391, 71</value>
@@ -845,20 +776,8 @@
   <data name="&gt;&gt;label6.Type" xml:space="preserve">
     <value>System.Windows.Forms.Label, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
-  <data name="&gt;&gt;dtpDateTo.Parent" xml:space="preserve">
-    <value>panel2</value>
-  </data>
-  <data name="dtpTimeTo.TabIndex" type="System.Int32, mscorlib">
-    <value>246</value>
-  </data>
-  <data name="&gt;&gt;dtpTimeTo.Parent" xml:space="preserve">
-    <value>panel2</value>
-  </data>
   <data name="&gt;&gt;cbxHienThi.ZOrder" xml:space="preserve">
     <value>6</value>
-  </data>
-  <data name="&gt;&gt;labelFrom.Type" xml:space="preserve">
-    <value>System.Windows.Forms.Label, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="cboKinh.Items" xml:space="preserve">
     <value>---Tất cả---</value>
@@ -875,12 +794,6 @@
   <data name="&gt;&gt;cbxSapXep.Name" xml:space="preserve">
     <value>cbxSapXep</value>
   </data>
-  <data name="labelFrom.TabIndex" type="System.Int32, mscorlib">
-    <value>22</value>
-  </data>
-  <data name="dtpTimeFrom.TabIndex" type="System.Int32, mscorlib">
-    <value>245</value>
-  </data>
   <data name="lblDieuKienTimKiem.Text" xml:space="preserve">
     <value>ĐIỀU KIỆN TÌM KIẾM</value>
   </data>
@@ -889,9 +802,6 @@
   </data>
   <data name="btnFind.ImageAlign" type="System.Drawing.ContentAlignment, System.Drawing">
     <value>MiddleLeft</value>
-  </data>
-  <data name="&gt;&gt;labelFrom.ZOrder" xml:space="preserve">
-    <value>14</value>
   </data>
   <data name="&gt;&gt;label23.Type" xml:space="preserve">
     <value>System.Windows.Forms.Label, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
@@ -902,9 +812,6 @@
   <data name="&gt;&gt;chkGomNhom.Name" xml:space="preserve">
     <value>chkGomNhom</value>
   </data>
-  <data name="dtpDateFrom.Size" type="System.Drawing.Size, System.Drawing">
-    <value>124, 23</value>
-  </data>
   <data name="cbxHienThi.Size" type="System.Drawing.Size, System.Drawing">
     <value>225, 24</value>
   </data>
@@ -913,9 +820,6 @@
   </data>
   <data name="&gt;&gt;btnCanBo.Parent" xml:space="preserve">
     <value>panelKM</value>
-  </data>
-  <data name="&gt;&gt;dtpDateTo.Type" xml:space="preserve">
-    <value>System.Windows.Forms.DateTimePicker, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="txtTenNhanVienTimKiem.TabIndex" type="System.Int32, mscorlib">
     <value>239</value>
@@ -958,9 +862,6 @@
   </data>
   <data name="cbxSapXep.Size" type="System.Drawing.Size, System.Drawing">
     <value>225, 24</value>
-  </data>
-  <data name="labelTo.AutoSize" type="System.Boolean, mscorlib">
-    <value>True</value>
   </data>
   <data name="label1.Font" type="System.Drawing.Font, System.Drawing">
     <value>Arial, 9pt</value>
@@ -1007,9 +908,6 @@
   <data name="&gt;&gt;panelKM.Name" xml:space="preserve">
     <value>panelKM</value>
   </data>
-  <data name="labelFrom.AutoSize" type="System.Boolean, mscorlib">
-    <value>True</value>
-  </data>
   <data name="label2.AutoSize" type="System.Boolean, mscorlib">
     <value>True</value>
   </data>
@@ -1022,9 +920,6 @@
   <data name="&gt;&gt;btnFind.ZOrder" xml:space="preserve">
     <value>9</value>
   </data>
-  <data name="dtpDateTo.Margin" type="System.Windows.Forms.Padding, System.Windows.Forms">
-    <value>3, 4, 3, 4</value>
-  </data>
   <data name="lblDieuKienTimKiem.Font" type="System.Drawing.Font, System.Drawing">
     <value>Microsoft Sans Serif, 12pt, style=Bold</value>
   </data>
@@ -1033,9 +928,6 @@
   </data>
   <data name="&gt;&gt;chkGomNhom.Type" xml:space="preserve">
     <value>System.Windows.Forms.CheckBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </data>
-  <data name="&gt;&gt;dtpTimeFrom.ZOrder" xml:space="preserve">
-    <value>7</value>
   </data>
   <data name="&gt;&gt;cboNhom.ZOrder" xml:space="preserve">
     <value>5</value>
@@ -1048,9 +940,6 @@
   </data>
   <data name="label23.Size" type="System.Drawing.Size, System.Drawing">
     <value>70, 16</value>
-  </data>
-  <data name="dtpTimeTo.Location" type="System.Drawing.Point, System.Drawing">
-    <value>258, 68</value>
   </data>
   <data name="&gt;&gt;picLoading2.Name" xml:space="preserve">
     <value>picLoading2</value>
@@ -1069,9 +958,6 @@
   </data>
   <data name="&gt;&gt;btnForward.Name" xml:space="preserve">
     <value>btnForward</value>
-  </data>
-  <data name="&gt;&gt;labelTo.Name" xml:space="preserve">
-    <value>labelTo</value>
   </data>
   <data name="label2.Text" xml:space="preserve">
     <value>Nhóm</value>
@@ -1103,17 +989,11 @@
   <data name="cboKhauTrang.TabIndex" type="System.Int32, mscorlib">
     <value>266</value>
   </data>
-  <data name="&gt;&gt;dtpTimeFrom.Name" xml:space="preserve">
-    <value>dtpTimeFrom</value>
-  </data>
   <data name="&gt;&gt;label7.ZOrder" xml:space="preserve">
     <value>19</value>
   </data>
   <data name="picLoading2.Anchor" type="System.Windows.Forms.AnchorStyles, System.Windows.Forms">
     <value>None</value>
-  </data>
-  <data name="dtpDateTo.CustomFormat" xml:space="preserve">
-    <value>dd/MM/yyyy</value>
   </data>
   <data name="&gt;&gt;label4.Parent" xml:space="preserve">
     <value>panel2</value>
@@ -1178,9 +1058,6 @@
   <data name="&gt;&gt;cboKhauTrang.Name" xml:space="preserve">
     <value>cboKhauTrang</value>
   </data>
-  <data name="dtpDateFrom.Margin" type="System.Windows.Forms.Padding, System.Windows.Forms">
-    <value>3, 4, 3, 4</value>
-  </data>
   <data name="&gt;&gt;panel1.Type" xml:space="preserve">
     <value>System.Windows.Forms.Panel, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
@@ -1238,26 +1115,17 @@
   <data name="&gt;&gt;btnThemAnhHangLoat.Name" xml:space="preserve">
     <value>btnThemAnhHangLoat</value>
   </data>
-  <data name="dtpDateFrom.CustomFormat" xml:space="preserve">
-    <value>dd/MM/yyyy</value>
-  </data>
   <data name="&gt;&gt;KhuonMatKhacColumn.Name" xml:space="preserve">
     <value>KhuonMatKhacColumn</value>
   </data>
   <data name="&gt;&gt;cboNhom.Type" xml:space="preserve">
     <value>System.Windows.Forms.ComboBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
-  <data name="dtpTimeTo.Margin" type="System.Windows.Forms.Padding, System.Windows.Forms">
-    <value>2, 4, 2, 4</value>
-  </data>
   <data name="picLoading.SizeMode" type="System.Windows.Forms.PictureBoxSizeMode, System.Windows.Forms">
     <value>StretchImage</value>
   </data>
   <data name="picLoading.Location" type="System.Drawing.Point, System.Drawing">
     <value>153, 439</value>
-  </data>
-  <data name="&gt;&gt;dtpTimeTo.Type" xml:space="preserve">
-    <value>System.Windows.Forms.DateTimePicker, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;DateColumn.Type" xml:space="preserve">
     <value>System.Windows.Forms.DataGridViewTextBoxColumn, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
@@ -1307,26 +1175,17 @@
   <data name="&gt;&gt;btnFind.Parent" xml:space="preserve">
     <value>panel2</value>
   </data>
-  <data name="labelTo.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
-    <value>NoControl</value>
-  </data>
   <data name="picLoading2.Size" type="System.Drawing.Size, System.Drawing">
     <value>134, 131</value>
   </data>
   <data name="label7.Text" xml:space="preserve">
     <value>Camera</value>
   </data>
-  <data name="dtpTimeFrom.CustomFormat" xml:space="preserve">
-    <value>HH:mm:ss</value>
-  </data>
   <data name="&gt;&gt;btnHienLuaChon.Name" xml:space="preserve">
     <value>btnHienLuaChon</value>
   </data>
   <data name="btnThemAnhHangLoat.Text" xml:space="preserve">
     <value>Thêm ảnh chọn vào 1 CB</value>
-  </data>
-  <data name="labelFrom.Size" type="System.Drawing.Size, System.Drawing">
-    <value>25, 16</value>
   </data>
   <data name="toolStripPaging.Anchor" type="System.Windows.Forms.AnchorStyles, System.Windows.Forms">
     <value>Bottom, Left</value>
@@ -1352,14 +1211,8 @@
   <data name="&gt;&gt;txtTenNhanVienTimKiem.Name" xml:space="preserve">
     <value>txtTenNhanVienTimKiem</value>
   </data>
-  <data name="labelFrom.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
-    <value>NoControl</value>
-  </data>
   <data name="label6.Text" xml:space="preserve">
     <value>Khẩu trang</value>
-  </data>
-  <data name="dtpTimeFrom.Location" type="System.Drawing.Point, System.Drawing">
-    <value>258, 41</value>
   </data>
   <data name="label4.Size" type="System.Drawing.Size, System.Drawing">
     <value>85, 15</value>
@@ -1375,9 +1228,6 @@
   </data>
   <data name="&gt;&gt;btnLast.Type" xml:space="preserve">
     <value>System.Windows.Forms.ToolStripButton, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </data>
-  <data name="dtpDateTo.TabIndex" type="System.Int32, mscorlib">
-    <value>25</value>
   </data>
   <data name="DateColumn.Width" type="System.Int32, mscorlib">
     <value>80</value>
@@ -1399,9 +1249,6 @@
   </data>
   <data name="btnBackward.Size" type="System.Drawing.Size, System.Drawing">
     <value>23, 22</value>
-  </data>
-  <data name="&gt;&gt;dtpDateFrom.Name" xml:space="preserve">
-    <value>dtpDateFrom</value>
   </data>
   <data name="GioColumn.HeaderText" xml:space="preserve">
     <value>Giờ</value>
@@ -1511,17 +1358,11 @@
   <data name="dateTimeFull.HeaderText" xml:space="preserve">
     <value>dateTimeFull</value>
   </data>
-  <data name="labelFrom.Text" xml:space="preserve">
-    <value>Từ</value>
-  </data>
   <data name="label6.Location" type="System.Drawing.Point, System.Drawing">
     <value>5, 92</value>
   </data>
   <data name="&gt;&gt;btnBackward.Type" xml:space="preserve">
     <value>System.Windows.Forms.ToolStripButton, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </data>
-  <data name="&gt;&gt;labelFrom.Parent" xml:space="preserve">
-    <value>panel2</value>
   </data>
   <data name="&gt;&gt;dataGridView1.Type" xml:space="preserve">
     <value>System.Windows.Forms.DataGridView, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
@@ -1555,9 +1396,6 @@
   </data>
   <data name="cboKinh.Items1" xml:space="preserve">
     <value>Kính trắng</value>
-  </data>
-  <data name="&gt;&gt;labelTo.Type" xml:space="preserve">
-    <value>System.Windows.Forms.Label, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;flpDoiChieu.Parent" xml:space="preserve">
     <value>$this</value>
@@ -1610,9 +1448,6 @@
   <data name="label6.Font" type="System.Drawing.Font, System.Drawing">
     <value>Arial, 10pt</value>
   </data>
-  <data name="&gt;&gt;dtpDateFrom.Parent" xml:space="preserve">
-    <value>panel2</value>
-  </data>
   <data name="TimeColumn.MinimumWidth" type="System.Int32, mscorlib">
     <value>8</value>
   </data>
@@ -1621,9 +1456,6 @@
   </data>
   <data name="label7.Font" type="System.Drawing.Font, System.Drawing">
     <value>Arial, 10pt</value>
-  </data>
-  <data name="dtpTimeFrom.Margin" type="System.Windows.Forms.Padding, System.Windows.Forms">
-    <value>2, 4, 2, 4</value>
   </data>
   <data name="cbxSapXep.Items1" xml:space="preserve">
     <value>Thời gian tăng dần</value>

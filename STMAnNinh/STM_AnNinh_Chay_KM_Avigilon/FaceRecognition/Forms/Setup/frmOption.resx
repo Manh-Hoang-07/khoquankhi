@@ -928,7 +928,7 @@
     <value>302</value>
   </data>
   <data name="groupBox11.Text" xml:space="preserve">
-    <value>Số lượng sự kiện hiển thị trong mỗi vùng trên giao diện</value>
+    <value>Số sự kiện hiển thị mỗi vùng</value>
   </data>
   <data name="&gt;&gt;groupBox11.Name" xml:space="preserve">
     <value>groupBox11</value>

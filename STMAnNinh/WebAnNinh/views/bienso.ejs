@@ -2,18 +2,12 @@
 
   <div class="container-fluid">
 
-    <div class="jumbotron text-center">
-      <h2>BÁO CÁO BIỂN SỐ</h2>
-      <% if (tenDonVi) { %><p><%=tenDonVi%></p><% } %>
+    <% include partials/panel_timkiem_bienso %>
 
-      <% include partials/panel_timkiem_bienso %>
-
-    </div>
-
-    <div class="row">
+    <div class="card-grid">
       <% if (biensos != null) { -%>
         <% biensos.forEach(function(bienso, index){ %>
-          <div class="col-lg-2 col-sm-4">
+          <div class="card-item">
             <div class="thumbnail">
               <!-- <h1> <%=bienso.index%></h1> -->
               <div class="text-center">
@@ -55,38 +49,7 @@
 
     </div>
     <!-- Pagging -->
-    <div>
-      <% if (pageCount > 1) { %>
-        <ul class="pagination pagination-lg text-center">
-          <% if (currentPage > 1) { %>
-            <li id="trangdau"><a>&laquo;</a></li>
-          <% } %>
-              <% var i = 1;
-	            if (currentPage > 5) {
-	                i = +currentPage - 4;
-	            } %>
-              <% if (i !== 1) { %>
-                <li class="disabled"><a href="#">...</a></li>
-              <% } %>
-              <% for (i; i<=pageCount; i++) { %>
-                  <% if (currentPage == i) { %>
-                    <li class="active"><span><%= i %> <span class="sr-only">(current)</span></span>
-                    </li>
-                    <% } else { %>
-                      <li>
-                        <a><%= i %></a>
-                      </li>
-                      <% } %>
-                  <% if (i == (+currentPage + 4)) { %>
-                    <li class="disabled" id="trang..."><a>...</a></li>
-                    <% break; } %>
-              <% } %>
-              <% if (currentPage != pageCount) { %>
-                    <li id="trangcuoi"><a>&raquo;</a></li>
-              <% } %>
-        </ul>
-        <% } %>
-    </div>
+    <% include partials/pagination %>
 
     <!-- Modal chi tiet -->
     <% include modal/modal_chitiet_bs %>

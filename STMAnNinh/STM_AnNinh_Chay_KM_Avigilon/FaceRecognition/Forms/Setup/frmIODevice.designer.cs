@@ -37,12 +37,16 @@
             this.cbxReaderType = new System.Windows.Forms.ComboBox();
             this.label4 = new System.Windows.Forms.Label();
             this.cbxCommType = new System.Windows.Forms.ComboBox();
-            this.grxTCPIP = new System.Windows.Forms.GroupBox();
+            this.grxTCPIP = new System.Windows.Forms.Panel();
+            this.hdr_grxTCPIP = new System.Windows.Forms.Label();
+            this.line_grxTCPIP = new System.Windows.Forms.Panel();
             this.txtPortNumber = new System.Windows.Forms.TextBox();
             this.txtIPAddress = new System.Windows.Forms.TextBox();
             this.label5 = new System.Windows.Forms.Label();
             this.label6 = new System.Windows.Forms.Label();
-            this.grxSerial = new System.Windows.Forms.GroupBox();
+            this.grxSerial = new System.Windows.Forms.Panel();
+            this.hdr_grxSerial = new System.Windows.Forms.Label();
+            this.line_grxSerial = new System.Windows.Forms.Panel();
             this.cbxBaudRate = new System.Windows.Forms.ComboBox();
             this.cbxCOM = new System.Windows.Forms.ComboBox();
             this.label7 = new System.Windows.Forms.Label();
@@ -66,23 +70,24 @@
             // 
             resources.ApplyResources(this.label1, "label1");
             this.label1.Name = "label1";
-            this.label1.Location = new System.Drawing.Point(44, 24);
+            this.label1.Location = new System.Drawing.Point(16, 20);
             // 
             // txtReaderName
             // 
             resources.ApplyResources(this.txtReaderName, "txtReaderName");
-            this.txtReaderName.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.txtReaderName.Name = "txtReaderName";
+            this.txtReaderName.Size = new System.Drawing.Size(408, 25);
+            this.txtReaderName.Location = new System.Drawing.Point(160, 18);
+            this.txtReaderName.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.txtReaderName.BorderStyle = System.Windows.Forms.BorderStyle.Fixed3D;
             this.txtReaderName.AutoSize = false;
-            this.txtReaderName.Size = new System.Drawing.Size(480, 25);
-            this.txtReaderName.Font = new System.Drawing.Font("Segoe UI", 9.5F);
-            this.txtReaderName.Location = new System.Drawing.Point(92, 22);
             this.txtReaderName.TextChanged += new System.EventHandler(this.txtReaderName_TextChanged);
             // 
             // label2
             // 
             resources.ApplyResources(this.label2, "label2");
             this.label2.Name = "label2";
+            this.label2.Location = new System.Drawing.Point(16, 52);
             // 
             // numDeviceID
             // 
@@ -93,8 +98,10 @@
             0,
             0});
             this.numDeviceID.Name = "numDeviceID";
-            this.numDeviceID.Font = new System.Drawing.Font("Segoe UI", 9.75F);
-            this.numDeviceID.Size = new System.Drawing.Size(105, 24);
+            this.numDeviceID.Size = new System.Drawing.Size(105, 23);
+            this.numDeviceID.Location = new System.Drawing.Point(160, 50);
+            this.numDeviceID.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.numDeviceID.BorderStyle = System.Windows.Forms.BorderStyle.Fixed3D;
             this.numDeviceID.Value = new decimal(new int[] {
             1,
             0,
@@ -105,7 +112,7 @@
             // 
             resources.ApplyResources(this.label3, "label3");
             this.label3.Name = "label3";
-            this.label3.Location = new System.Drawing.Point(211, 53);
+            this.label3.Location = new System.Drawing.Point(16, 84);
             // 
             // cbxReaderType
             // 
@@ -119,16 +126,16 @@
             resources.GetString("cbxReaderType.Items3"),
             resources.GetString("cbxReaderType.Items4")});
             this.cbxReaderType.Name = "cbxReaderType";
-            this.cbxReaderType.Font = new System.Drawing.Font("Segoe UI", 9.5F);
-            this.cbxReaderType.Location = new System.Drawing.Point(260, 51);
-            this.cbxReaderType.Size = new System.Drawing.Size(120, 25);
+            this.cbxReaderType.Size = new System.Drawing.Size(170, 23);
+            this.cbxReaderType.Location = new System.Drawing.Point(160, 82);
+            this.cbxReaderType.Font = new System.Drawing.Font("Segoe UI", 9F);
             this.cbxReaderType.SelectedIndexChanged += new System.EventHandler(this.cbxReaderType_SelectedIndexChanged);
             // 
             // label4
             // 
             resources.ApplyResources(this.label4, "label4");
             this.label4.Name = "label4";
-            this.label4.Location = new System.Drawing.Point(31, 79);
+            this.label4.Location = new System.Drawing.Point(16, 116);
             // 
             // cbxCommType
             // 
@@ -139,9 +146,9 @@
             resources.GetString("cbxCommType.Items"),
             resources.GetString("cbxCommType.Items1")});
             this.cbxCommType.Name = "cbxCommType";
-            this.cbxCommType.Font = new System.Drawing.Font("Segoe UI", 9.5F);
-            this.cbxCommType.Location = new System.Drawing.Point(92, 77);
-            this.cbxCommType.Size = new System.Drawing.Size(288, 25);
+            this.cbxCommType.Size = new System.Drawing.Size(408, 23);
+            this.cbxCommType.Location = new System.Drawing.Point(160, 114);
+            this.cbxCommType.Font = new System.Drawing.Font("Segoe UI", 9F);
             this.cbxCommType.SelectedIndexChanged += new System.EventHandler(this.cbxCommType_SelectedIndexChanged);
             // 
             // grxTCPIP
@@ -152,16 +159,21 @@
             this.grxTCPIP.Controls.Add(this.label5);
             this.grxTCPIP.Controls.Add(this.label6);
             this.grxTCPIP.Name = "grxTCPIP";
+            this.grxTCPIP.Size = new System.Drawing.Size(201, 80);
+            this.grxTCPIP.Location = new System.Drawing.Point(367, 148);
+            this.grxTCPIP.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.grxTCPIP.Controls.Add(this.hdr_grxTCPIP);
+            this.grxTCPIP.Controls.Add(this.line_grxTCPIP);
             this.grxTCPIP.TabStop = false;
             // 
             // txtPortNumber
             // 
             resources.ApplyResources(this.txtPortNumber, "txtPortNumber");
-            this.txtPortNumber.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.txtPortNumber.Name = "txtPortNumber";
+            this.txtPortNumber.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.txtPortNumber.BorderStyle = System.Windows.Forms.BorderStyle.Fixed3D;
             this.txtPortNumber.AutoSize = false;
             this.txtPortNumber.Size = new System.Drawing.Size(50, 25);
-            this.txtPortNumber.Font = new System.Drawing.Font("Segoe UI", 9.5F);
             this.txtPortNumber.Location = new System.Drawing.Point(49, 46);
             this.txtPortNumber.TextChanged += new System.EventHandler(this.txtReaderName_TextChanged);
             this.txtPortNumber.KeyPress += new System.Windows.Forms.KeyPressEventHandler(this.txtPortNumber_KeyPress);
@@ -169,11 +181,11 @@
             // txtIPAddress
             // 
             resources.ApplyResources(this.txtIPAddress, "txtIPAddress");
-            this.txtIPAddress.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.txtIPAddress.Name = "txtIPAddress";
+            this.txtIPAddress.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.txtIPAddress.BorderStyle = System.Windows.Forms.BorderStyle.Fixed3D;
             this.txtIPAddress.AutoSize = false;
             this.txtIPAddress.Size = new System.Drawing.Size(177, 25);
-            this.txtIPAddress.Font = new System.Drawing.Font("Segoe UI", 9.5F);
             this.txtIPAddress.Location = new System.Drawing.Point(49, 20);
             this.txtIPAddress.TextChanged += new System.EventHandler(this.txtReaderName_TextChanged);
             // 
@@ -197,6 +209,11 @@
             this.grxSerial.Controls.Add(this.label7);
             this.grxSerial.Controls.Add(this.label8);
             this.grxSerial.Name = "grxSerial";
+            this.grxSerial.Size = new System.Drawing.Size(201, 80);
+            this.grxSerial.Location = new System.Drawing.Point(160, 148);
+            this.grxSerial.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.grxSerial.Controls.Add(this.hdr_grxSerial);
+            this.grxSerial.Controls.Add(this.line_grxSerial);
             this.grxSerial.TabStop = false;
             // 
             // cbxBaudRate
@@ -213,7 +230,7 @@
             resources.GetString("cbxBaudRate.Items5"),
             resources.GetString("cbxBaudRate.Items6")});
             this.cbxBaudRate.Name = "cbxBaudRate";
-            this.cbxBaudRate.Font = new System.Drawing.Font("Segoe UI", 9.5F);
+            this.cbxBaudRate.Font = new System.Drawing.Font("Segoe UI", 9F);
             this.cbxBaudRate.Location = new System.Drawing.Point(90, 43);
             this.cbxBaudRate.Size = new System.Drawing.Size(134, 25);
             this.cbxBaudRate.SelectedIndexChanged += new System.EventHandler(this.txtReaderName_TextChanged);
@@ -324,7 +341,7 @@
             resources.GetString("cbxCOM.Items97"),
             resources.GetString("cbxCOM.Items98")});
             this.cbxCOM.Name = "cbxCOM";
-            this.cbxCOM.Font = new System.Drawing.Font("Segoe UI", 9.5F);
+            this.cbxCOM.Font = new System.Drawing.Font("Segoe UI", 9F);
             this.cbxCOM.Location = new System.Drawing.Point(90, 16);
             this.cbxCOM.Size = new System.Drawing.Size(134, 25);
             this.cbxCOM.SelectedIndexChanged += new System.EventHandler(this.txtReaderName_TextChanged);
@@ -344,25 +361,28 @@
             // txtDescription
             // 
             resources.ApplyResources(this.txtDescription, "txtDescription");
-            this.txtDescription.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.txtDescription.Name = "txtDescription";
+            this.txtDescription.Size = new System.Drawing.Size(408, 52);
+            this.txtDescription.Location = new System.Drawing.Point(160, 274);
+            this.txtDescription.BorderStyle = System.Windows.Forms.BorderStyle.Fixed3D;
             // 
             // label9
             // 
             resources.ApplyResources(this.label9, "label9");
             this.label9.Name = "label9";
+            this.label9.Location = new System.Drawing.Point(16, 276);
             // 
             // btnOK
             // 
             resources.ApplyResources(this.btnOK, "btnOK");
             this.btnOK.Name = "btnOK";
-            this.btnOK.Image = null;
-            this.btnOK.Font = new System.Drawing.Font("Segoe UI", 9.5F);
+            this.btnOK.Font = new System.Drawing.Font("Segoe UI", 9F);
             this.btnOK.FlatStyle = System.Windows.Forms.FlatStyle.Standard;
+            this.btnOK.UseVisualStyleBackColor = true;
+            this.btnOK.Image = null;
             this.btnOK.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right;
             this.btnOK.Location = new System.Drawing.Point(386, 11);
             this.btnOK.Size = new System.Drawing.Size(88, 27);
-            this.btnOK.UseVisualStyleBackColor = true;
             this.btnOK.Click += new System.EventHandler(this.btnOK_Click);
             // 
             // btnCancel
@@ -370,13 +390,13 @@
             resources.ApplyResources(this.btnCancel, "btnCancel");
             this.btnCancel.DialogResult = System.Windows.Forms.DialogResult.Cancel;
             this.btnCancel.Name = "btnCancel";
-            this.btnCancel.Image = null;
-            this.btnCancel.Font = new System.Drawing.Font("Segoe UI", 9.5F);
+            this.btnCancel.Font = new System.Drawing.Font("Segoe UI", 9F);
             this.btnCancel.FlatStyle = System.Windows.Forms.FlatStyle.Standard;
+            this.btnCancel.UseVisualStyleBackColor = true;
+            this.btnCancel.Image = null;
             this.btnCancel.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right;
             this.btnCancel.Location = new System.Drawing.Point(480, 11);
             this.btnCancel.Size = new System.Drawing.Size(88, 27);
-            this.btnCancel.UseVisualStyleBackColor = true;
             // 
             // cbxNormalState
             // 
@@ -387,15 +407,15 @@
             resources.GetString("cbxNormalState.Items"),
             resources.GetString("cbxNormalState.Items1")});
             this.cbxNormalState.Name = "cbxNormalState";
-            this.cbxNormalState.Font = new System.Drawing.Font("Segoe UI", 9.5F);
-            this.cbxNormalState.Location = new System.Drawing.Point(92, 208);
-            this.cbxNormalState.Size = new System.Drawing.Size(72, 25);
+            this.cbxNormalState.Size = new System.Drawing.Size(90, 23);
+            this.cbxNormalState.Location = new System.Drawing.Point(160, 238);
+            this.cbxNormalState.Font = new System.Drawing.Font("Segoe UI", 9F);
             // 
             // label11
             // 
             resources.ApplyResources(this.label11, "label11");
             this.label11.Name = "label11";
-            this.label11.Location = new System.Drawing.Point(5, 210);
+            this.label11.Location = new System.Drawing.Point(16, 240);
             // 
             // cbxDeviceModel
             // 
@@ -407,15 +427,15 @@
             resources.GetString("cbxDeviceModel.Items1"),
             resources.GetString("cbxDeviceModel.Items2")});
             this.cbxDeviceModel.Name = "cbxDeviceModel";
-            this.cbxDeviceModel.Font = new System.Drawing.Font("Segoe UI", 9.5F);
-            this.cbxDeviceModel.Location = new System.Drawing.Point(452, 51);
-            this.cbxDeviceModel.Size = new System.Drawing.Size(120, 25);
+            this.cbxDeviceModel.Size = new System.Drawing.Size(136, 23);
+            this.cbxDeviceModel.Location = new System.Drawing.Point(432, 82);
+            this.cbxDeviceModel.Font = new System.Drawing.Font("Segoe UI", 9F);
             // 
             // label12
             // 
             resources.ApplyResources(this.label12, "label12");
             this.label12.Name = "label12";
-            this.label12.Location = new System.Drawing.Point(391, 53);
+            this.label12.Location = new System.Drawing.Point(344, 84);
             // 
             // panelFooter
             // 
@@ -437,12 +457,43 @@
             this.lineFooter.Name = "lineFooter";
             this.lineFooter.Size = new System.Drawing.Size(584, 1);
             this.lineFooter.TabIndex = 0;
+            //
+            // hdr_grxTCPIP
+            //
+            this.hdr_grxTCPIP.AutoSize = true;
+            this.hdr_grxTCPIP.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
+            this.hdr_grxTCPIP.ForeColor = System.Drawing.Color.FromArgb(0, 79, 159);
+            this.hdr_grxTCPIP.Location = new System.Drawing.Point(3, 0);
+            this.hdr_grxTCPIP.Name = "hdr_grxTCPIP";
+            this.hdr_grxTCPIP.Text = this.grxTCPIP.Text;
+            //
+            // line_grxTCPIP
+            //
+            this.line_grxTCPIP.BackColor = System.Drawing.Color.FromArgb(213, 216, 222);
+            this.line_grxTCPIP.Location = new System.Drawing.Point(6, 17);
+            this.line_grxTCPIP.Name = "line_grxTCPIP";
+            this.line_grxTCPIP.Size = new System.Drawing.Size(189, 1);
+            //
+            // hdr_grxSerial
+            //
+            this.hdr_grxSerial.AutoSize = true;
+            this.hdr_grxSerial.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
+            this.hdr_grxSerial.ForeColor = System.Drawing.Color.FromArgb(0, 79, 159);
+            this.hdr_grxSerial.Location = new System.Drawing.Point(3, 0);
+            this.hdr_grxSerial.Name = "hdr_grxSerial";
+            this.hdr_grxSerial.Text = this.grxSerial.Text;
+            //
+            // line_grxSerial
+            //
+            this.line_grxSerial.BackColor = System.Drawing.Color.FromArgb(213, 216, 222);
+            this.line_grxSerial.Location = new System.Drawing.Point(6, 17);
+            this.line_grxSerial.Name = "line_grxSerial";
+            this.line_grxSerial.Size = new System.Drawing.Size(189, 1);
             // 
             // frmIODevice
             // 
             resources.ApplyResources(this, "$this");
-            this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.BackColor = System.Drawing.Color.White;
+            this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.None;
             this.CancelButton = this.btnCancel;
             this.Controls.Add(this.grxSerial);
             this.Controls.Add(this.label1);
@@ -465,6 +516,8 @@
             this.MaximizeBox = false;
             this.MinimizeBox = false;
             this.Name = "frmIODevice";
+            this.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.BackColor = System.Drawing.Color.White;
             this.ShowIcon = false;
             this.Load += new System.EventHandler(this.frmReader_Load);
             ((System.ComponentModel.ISupportInitialize)(this.numDeviceID)).EndInit();
@@ -478,6 +531,10 @@
         }
 
         #endregion
+        private System.Windows.Forms.Label hdr_grxSerial;
+        private System.Windows.Forms.Panel line_grxSerial;
+        private System.Windows.Forms.Label hdr_grxTCPIP;
+        private System.Windows.Forms.Panel line_grxTCPIP;
 
         private System.Windows.Forms.Label label1;
         private System.Windows.Forms.TextBox txtReaderName;
@@ -487,12 +544,12 @@
         private System.Windows.Forms.ComboBox cbxReaderType;
         private System.Windows.Forms.Label label4;
         private System.Windows.Forms.ComboBox cbxCommType;
-        private System.Windows.Forms.GroupBox grxTCPIP;
+        private System.Windows.Forms.Panel grxTCPIP;
         private System.Windows.Forms.TextBox txtPortNumber;
         private System.Windows.Forms.TextBox txtIPAddress;
         private System.Windows.Forms.Label label5;
         private System.Windows.Forms.Label label6;
-        private System.Windows.Forms.GroupBox grxSerial;
+        private System.Windows.Forms.Panel grxSerial;
         private System.Windows.Forms.ComboBox cbxBaudRate;
         private System.Windows.Forms.ComboBox cbxCOM;
         private System.Windows.Forms.Label label7;

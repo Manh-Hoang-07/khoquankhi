@@ -30,9 +30,13 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports
 {
     public partial class frmBCKhuonMat : Form
     {
+        // khoảng thời gian đang tìm kiếm
+        DateTime rangeFrom = DateTime.Now, rangeTo = DateTime.Now;
         public frmBCKhuonMat()
         {
             InitializeComponent();
+            STM_KhaiThac_AnNinh.Controls.Reports.ReportUi.FitHeight(panelFilter, flowFilter);
+            STM_KhaiThac_AnNinh.Controls.Reports.ReportUi.BindSortButton(btnSort, menuSort, cbxSapXep);
             Lang.Apply(this);
             ApplyLanguage();
             PermissionGuard.ApplyTo(this);   // ẩn nút xuất dữ liệu / xem video nếu không có quyền
@@ -50,8 +54,8 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports
             lblRegisteredFace.Text = "Registered";
             lblThongTinDoiTuong.Text = "Subject information";
             label10.Text = "Card ID"; label12.Text = "Email"; label1.Text = "Phone number";
-            btnLui.Text = "‹ Back"; btnTien.Text = "Next ›"; btnBatZoom.Text = "Zoom"; btnVideo.Text = "View video";
-            btnCopyAnh.Text = cmiCopyAnh.Text = "Save image"; btnCopyAnhGoc.Text = "Save original";
+            btnBatZoom.Text = "Large view"; btnVideo.Text = "View video";
+            btnCopyAnh.Text = cmiCopyAnh.Text = "Save image"; btnCopyAnhGoc.Text = "Save original"; btnSaveImage.Text = "Save image"; btnExport.Text = "Export file"; btnDetail.Text = "Details";
             lblTotal.Text = "Total: 0 records";
         }
 
@@ -126,10 +130,8 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports
                 MessageBox.Show(ReportText.T("Thời gian bắt đầu phải trước thời gian kết thúc.", "Start time must be before end time."), StaticPool.Information, MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
             }
-            dtpDateFrom.Value = time.From.Date;
-            dtpTimeFrom.Value = time.From;
-            dtpDateTo.Value = time.To.Date;
-            dtpTimeTo.Value = time.To;
+            rangeFrom = time.From;
+            rangeTo = time.To;
             try
             {
                 phienTimKiem++;   // trang đang tải dở của lần tìm trước (nếu có) sẽ bị bỏ
@@ -142,8 +144,8 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports
                 if (timkiemWorker.IsBusy)
                     timkiemWorker.CancelAsync();
 
-                dateFrom = Convert.ToDateTime(dtpDateFrom.Value.ToString("yyyy/MM/dd") + " " + dtpTimeFrom.Value.ToString("HH:mm:ss"));
-                dateTo = Convert.ToDateTime(dtpDateTo.Value.ToString("yyyy/MM/dd") + " " + dtpTimeTo.Value.ToString("HH:mm:ss"));
+                dateFrom = rangeFrom;
+                dateTo = rangeTo;
                 indexSapXep = cbxSapXep.SelectedIndex;
 
                 if (loaiBaoCao == 0)
@@ -521,7 +523,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports
                 AppState.configs.SetImagePictureBox(picAnh, null);
 
                 panelXemAnh.Visible = false;
-                btnBatZoom.Text = StaticPool.language != "en-US" ? "Phóng to" : "Zoom";
+                btnBatZoom.Text = StaticPool.language != "en-US" ? "Xem ảnh lớn" : "Large view";
 
                 hienThiDTGrids.Clear();
 
@@ -548,7 +550,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports
                 picKhuonMatDK.Image = null;
 
                 panelXemAnh.Visible = false;
-                btnBatZoom.Text = StaticPool.language != "en-US" ? "Phóng to" : "Zoom";
+                btnBatZoom.Text = StaticPool.language != "en-US" ? "Xem ảnh lớn" : "Large view";
 
 
 
@@ -1278,23 +1280,63 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports
         #endregion
 
         #region Chức năng zoom số ảnh toàn cảnh
+        private void btnSaveImage_Click(object sender, EventArgs e)
+        {
+            menuSaveImage.Show(btnSaveImage, 0, btnSaveImage.Height);
+        }
+
+        private void DropDownButton_Paint(object sender, PaintEventArgs e)
+        {
+            STM_KhaiThac_AnNinh.Controls.Reports.ReportUi.DrawDropDownArrow(sender, e);
+        }
+
+        private void btnDetail_Click(object sender, EventArgs e) { OpenDetail(); }
+
+        private void dataGridView_CellDoubleClick(object sender, DataGridViewCellEventArgs e)
+        {
+            if (e.RowIndex >= 0) OpenDetail();
+        }
+
+        void OpenDetail()
+        {
+            DataGridViewRow row = dataGridView.CurrentRow;
+            if (row == null) return;
+            try
+            {
+                Int64 idEvent = Convert.ToInt64(row.Cells["IDEventColumn"].Value);
+                DataTable dt = AppState.configs.Repo.Reports.Event(Convert.ToString(row.Cells["BangEventColumn"].Value), idEvent, new[] { "EventDateTime" });
+                if (dt == null || dt.Rows.Count == 0) return;
+                string hoTen = Convert.ToString(row.Cells["TenNhanVienColumn"].Value);
+                var km = new STM_KhaiThac_AnNinh.Models.AI.KetQuaObjectAI
+                {
+                    LoaiBaoCao = "khuon_mat",
+                    IdEvent = idEvent,
+                    EventDateTime = Convert.ToDateTime(dt.Rows[0]["EventDateTime"]),
+                    TenCam = Convert.ToString(row.Cells["TenCameraColumn"].Value),
+                    TenDoiTuong = hoTen,
+                    IsDoiChieuOK = hoTen != ""
+                };
+                // có tên trong danh sách thì mở form so khớp, ngược lại form khuôn mặt lạ
+                if (km.IsDoiChieuOK)
+                    using (var frm = new Records.ThongTinKhuonMatGiong { ObjectKM = km }) frm.ShowDialog(this);
+                else
+                    using (var frm = new Records.ThongTinKhuonMatKhac2 { ObjectKM = km }) frm.ShowDialog(this);
+            }
+            catch (Exception ex)
+            {
+                Configuration.logger.Error(ex.ToString());
+                MessageBox.Show(this, ex.Message);
+            }
+        }
+
+        private void btnExport_Click(object sender, EventArgs e)
+        {
+            menuExport.Show(btnExport, 0, btnExport.Height);
+        }
+
         private void btnBatZoom_Click(object sender, EventArgs e)
         {
-            if (panelXemAnh.Visible) // bấm lần nữa: tắt zoom
-            {
-                panelXemAnh.Visible = false;
-                btnBatZoom.Text = StaticPool.language != "en-US" ? "Phóng to" : "Zoom";
-                return;
-            }
-            if (picAnh.Image != null)
-            {
-                btnBatZoom.Text = StaticPool.language != "en-US" ? "Tắt zoom" : "Close zoom";
-                btnBatZoom.BringToFront();   // panel xem ảnh phủ lên nút nên đưa nút lên trên để còn bấm tắt được
-                // ảnh có thể tải nền nên lưu ảnh HIỆN TẠI ngay lúc bấm Zoom; ?t= để trình duyệt không dùng ảnh cũ trong cache
-                AppState.configs.SaveImage((Bitmap)picAnh.Image, Application.StartupPath + "/XemAnh/XemAnh.jpg");
-                panelXemAnh.Visible = true;
-                chromiumWebBrowser1.LoadUrl("file:///" + Application.StartupPath + "/XemAnh/XemAnh.html?t=" + DateTime.Now.Ticks);
-            }
+            ImageViewerForm.Show(this, btnBatZoom.Text, picAnh.Image);
         }
         #endregion
 
@@ -1483,17 +1525,6 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports
            timkiemWorker.CancelAsync();
         }
 
-        private void btnExcelTatCa_Click(object sender, EventArgs e)
-        {
-            if (!PermissionGuard.Demand(PermissionGuard.ReportExport)) return;
-
-
-
-
-
-
-        }
-
         private void btnVideo_Click(object sender, EventArgs e)
         {
             if (!PermissionGuard.Demand(PermissionGuard.VideoView)) return;
@@ -1515,69 +1546,6 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports
             }
         }
 
-        private void btnLui_Click(object sender, EventArgs e)
-        {
-            try
-            {
-                int currentIndex = dataGridView.CurrentRow.Index;
-                string datetime_string = dataGridView.CurrentRow.Cells["DateColumn"].Value.ToString() + " " + dataGridView.CurrentRow.Cells["TimeColumn"].Value.ToString();
 
-                for (int i = 0; i < 100; i++)
-                {
-                    int index = currentIndex - i - 1;
-                    if (index >= 0)
-                    {
-                        string datetime_string_ = dataGridView.Rows[index].Cells["DateColumn"].Value.ToString() + " " + dataGridView.Rows[index].Cells["TimeColumn"].Value.ToString();
-
-                        if (datetime_string != datetime_string_)
-                        {
-                            dataGridView.CurrentCell = dataGridView[0, index];
-                            hienThongTin(dataGridView.Rows[index]);
-                            break;
-                        }
-                    }
-                    else
-                        break;
-                }
-
-            }
-            catch (Exception ex)
-            {
-                Configuration.logger.Error(ex.ToString());
-            }
-        }
-
-        private void btnTien_Click(object sender, EventArgs e)
-        {
-            try
-            {
-                int currentIndex = dataGridView.CurrentRow.Index;
-                string datetime_string = dataGridView.CurrentRow.Cells["DateColumn"].Value.ToString() + " " + dataGridView.CurrentRow.Cells["TimeColumn"].Value.ToString();
-
-                for (int i = 0; i < 100; i++)
-                {
-                    int index = currentIndex + i + 1;
-                    if (index >= 0)
-                    {
-                        string datetime_string_ = dataGridView.Rows[index].Cells["DateColumn"].Value.ToString() + " " + dataGridView.Rows[index].Cells["TimeColumn"].Value.ToString();
-
-                        if (datetime_string != datetime_string_)
-                        {
-                            dataGridView.CurrentCell = dataGridView[0, index];
-                            hienThongTin(dataGridView.Rows[index]);
-                            break;
-                        }
-                    }
-                    else
-                        break;
-                }
-
-            }
-            catch (Exception ex)
-            {
-
-                Configuration.logger.Error(ex.ToString());
-            }
-        }
     }
 }

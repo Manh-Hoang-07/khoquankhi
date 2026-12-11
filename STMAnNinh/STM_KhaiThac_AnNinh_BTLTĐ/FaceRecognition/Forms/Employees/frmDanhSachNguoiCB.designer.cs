@@ -31,30 +31,17 @@
             this.txtDonViCanCanhBao = new System.Windows.Forms.TextBox();
             this.txtDiaChi = new System.Windows.Forms.TextBox();
             this.txtGhiChu = new System.Windows.Forms.TextBox();
-            this.txtMSNV = new System.Windows.Forms.TextBox();
-            this.txtDienThoai = new System.Windows.Forms.TextBox();
-            this.cbxPhongBan = new System.Windows.Forms.ComboBox();
-            this.cbxChucVu = new System.Windows.Forms.ComboBox();
             this.btnFind = new System.Windows.Forms.Button();
             this.label4 = new System.Windows.Forms.Label();
             this.picAnhKM = new System.Windows.Forms.PictureBox();
             this.panelMain = new System.Windows.Forms.Panel();
             this.panelToolbar = new System.Windows.Forms.Panel();
             this.lblChonMatThe = new System.Windows.Forms.Label();
-            this.button1 = new System.Windows.Forms.Button();
             this.btnCopyAnhDangKyE = new System.Windows.Forms.Button();
             this.btnCopyAnhDangKyC = new System.Windows.Forms.Button();
-            this.btnDongBoElastic = new System.Windows.Forms.Button();
             this.panelTacVu = new System.Windows.Forms.Panel();
-            this.btnImportFromExcels = new System.Windows.Forms.Button();
             this.btnExcel = new System.Windows.Forms.Button();
             this.btnAdd = new System.Windows.Forms.Button();
-            this.btnEdit = new System.Windows.Forms.Button();
-            this.btnDelete = new System.Windows.Forms.Button();
-            this.btnDoiTenNhom = new System.Windows.Forms.Button();
-            this.btnKhoaNhanVien = new System.Windows.Forms.Button();
-            this.btnGioiHanMoCua = new System.Windows.Forms.Button();
-            this.btnDatLichMoCua = new System.Windows.Forms.Button();
             this.panelBody = new System.Windows.Forms.Panel();
             this.dataGridView = new System.Windows.Forms.DataGridView();
             this.SttColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
@@ -216,27 +203,6 @@
             // 
             // txtMSNV (ẩn: bộ lọc không dùng nhưng code vẫn đọc giá trị)
             // 
-            this.txtMSNV.Name = "txtMSNV";
-            this.txtMSNV.Visible = false;
-            // 
-            // txtDienThoai
-            // 
-            this.txtDienThoai.Name = "txtDienThoai";
-            this.txtDienThoai.Visible = false;
-            // 
-            // cbxPhongBan
-            // 
-            this.cbxPhongBan.Name = "cbxPhongBan";
-            this.cbxPhongBan.Font = new System.Drawing.Font("Segoe UI", 9.5F);
-            this.cbxPhongBan.Visible = false;
-            this.cbxPhongBan.SelectedIndexChanged += new System.EventHandler(this.cbxPhongBan_SelectedIndexChanged);
-            // 
-            // cbxChucVu
-            // 
-            this.cbxChucVu.Name = "cbxChucVu";
-            this.cbxChucVu.Font = new System.Drawing.Font("Segoe UI", 9.5F);
-            this.cbxChucVu.Visible = false;
-            this.cbxChucVu.SelectedIndexChanged += new System.EventHandler(this.cbxChucVu_SelectedIndexChanged);
             // 
             // btnFind
             // 
@@ -284,10 +250,8 @@
             // panelToolbar
             // 
             this.panelToolbar.Controls.Add(this.lblChonMatThe);
-            this.panelToolbar.Controls.Add(this.button1);
             this.panelToolbar.Controls.Add(this.btnCopyAnhDangKyE);
             this.panelToolbar.Controls.Add(this.btnCopyAnhDangKyC);
-            this.panelToolbar.Controls.Add(this.btnDongBoElastic);
             this.panelToolbar.Controls.Add(this.panelTacVu);
             this.panelToolbar.Dock = System.Windows.Forms.DockStyle.Top;
             this.panelToolbar.Location = new System.Drawing.Point(0, 0);
@@ -306,17 +270,6 @@
             this.lblChonMatThe.TabIndex = 0;
             this.lblChonMatThe.Text = "Nhấp đúp để chọn đối tượng";
             this.lblChonMatThe.Visible = false;
-            // 
-            // button1
-            // 
-            this.button1.Location = new System.Drawing.Point(16, 16);
-            this.button1.Name = "button1";
-            this.button1.UseVisualStyleBackColor = true;
-            this.button1.Size = new System.Drawing.Size(150, 25);
-            this.button1.TabIndex = 12;
-            this.button1.Text = "Copy ảnh đăng ký";
-            this.button1.Visible = false;
-            this.button1.Click += new System.EventHandler(this.button1_Click_1);
             // 
             // btnCopyAnhDangKyE
             // 
@@ -339,17 +292,6 @@
             this.btnCopyAnhDangKyC.Text = "Copy ảnh sang ổ C";
             this.btnCopyAnhDangKyC.Visible = false;
             this.btnCopyAnhDangKyC.Click += new System.EventHandler(this.btnCopyAnhDangKy_Click);
-            // 
-            // btnDongBoElastic
-            // 
-            this.btnDongBoElastic.Location = new System.Drawing.Point(510, 16);
-            this.btnDongBoElastic.Name = "btnDongBoElastic";
-            this.btnDongBoElastic.UseVisualStyleBackColor = true;
-            this.btnDongBoElastic.Size = new System.Drawing.Size(170, 25);
-            this.btnDongBoElastic.TabIndex = 15;
-            this.btnDongBoElastic.Text = "Đồng bộ vào Elastic";
-            this.btnDongBoElastic.Visible = false;
-            this.btnDongBoElastic.Click += new System.EventHandler(this.btnDongBoElastic_Click);
             // 
             // panelTacVu
             // 
@@ -383,59 +325,24 @@
             // 
             // btnImportFromExcels (ẩn: không dùng trên giao diện, giữ lại để mã xử lý cũ vẫn chạy)
             // 
-            this.btnImportFromExcels.Name = "btnImportFromExcels";
-            this.btnImportFromExcels.UseVisualStyleBackColor = true;
-            this.btnImportFromExcels.Text = "Nhập từ Excel";
-            this.btnImportFromExcels.Visible = false;
-            this.btnImportFromExcels.Click += new System.EventHandler(this.btnImportFromExcels_Click);
             // 
             // btnEdit (ẩn: không dùng trên giao diện, giữ lại để mã xử lý cũ vẫn chạy)
             // 
-            this.btnEdit.Name = "btnEdit";
-            this.btnEdit.UseVisualStyleBackColor = true;
-            this.btnEdit.Text = "Sửa";
-            this.btnEdit.Visible = false;
-            this.btnEdit.Click += new System.EventHandler(this.btnEdit_Click);
             // 
             // btnDelete (ẩn: không dùng trên giao diện, giữ lại để mã xử lý cũ vẫn chạy)
             // 
-            this.btnDelete.Name = "btnDelete";
-            this.btnDelete.UseVisualStyleBackColor = true;
-            this.btnDelete.Text = "Xóa";
-            this.btnDelete.Visible = false;
-            this.btnDelete.Click += new System.EventHandler(this.btnDelete_Click);
             // 
             // btnDoiTenNhom (ẩn: không dùng trên giao diện, giữ lại để mã xử lý cũ vẫn chạy)
             // 
-            this.btnDoiTenNhom.Name = "btnDoiTenNhom";
-            this.btnDoiTenNhom.UseVisualStyleBackColor = true;
-            this.btnDoiTenNhom.Text = "Đổi tên nhóm";
-            this.btnDoiTenNhom.Visible = false;
-            this.btnDoiTenNhom.Click += new System.EventHandler(this.btnDoiTenNhom_Click);
             // 
             // btnKhoaNhanVien (ẩn: không dùng trên giao diện, giữ lại để mã xử lý cũ vẫn chạy)
             // 
-            this.btnKhoaNhanVien.Name = "btnKhoaNhanVien";
-            this.btnKhoaNhanVien.UseVisualStyleBackColor = true;
-            this.btnKhoaNhanVien.Text = "Khóa/Mở khóa";
-            this.btnKhoaNhanVien.Visible = false;
-            this.btnKhoaNhanVien.Click += new System.EventHandler(this.btnKhoaNhanVien_Click);
             // 
             // btnGioiHanMoCua (ẩn: không dùng trên giao diện, giữ lại để mã xử lý cũ vẫn chạy)
             // 
-            this.btnGioiHanMoCua.Name = "btnGioiHanMoCua";
-            this.btnGioiHanMoCua.UseVisualStyleBackColor = true;
-            this.btnGioiHanMoCua.Text = "Giới hạn mở cửa";
-            this.btnGioiHanMoCua.Visible = false;
-            this.btnGioiHanMoCua.Click += new System.EventHandler(this.btnGioiHanMoCua_Click);
             // 
             // btnDatLichMoCua (ẩn: không dùng trên giao diện, giữ lại để mã xử lý cũ vẫn chạy)
             // 
-            this.btnDatLichMoCua.Name = "btnDatLichMoCua";
-            this.btnDatLichMoCua.UseVisualStyleBackColor = true;
-            this.btnDatLichMoCua.Text = "Chọn lịch mở cửa";
-            this.btnDatLichMoCua.Visible = false;
-            this.btnDatLichMoCua.Click += new System.EventHandler(this.btnChonLichMoCua_Click);
             // 
             // panelBody
             // 
@@ -948,30 +855,17 @@
         private System.Windows.Forms.TextBox txtDonViCanCanhBao;
         private System.Windows.Forms.TextBox txtDiaChi;
         private System.Windows.Forms.TextBox txtGhiChu;
-        private System.Windows.Forms.TextBox txtMSNV;
-        private System.Windows.Forms.TextBox txtDienThoai;
-        private System.Windows.Forms.ComboBox cbxPhongBan;
-        private System.Windows.Forms.ComboBox cbxChucVu;
         private System.Windows.Forms.Button btnFind;
         private System.Windows.Forms.Label label4;
         private System.Windows.Forms.PictureBox picAnhKM;
         private System.Windows.Forms.Panel panelMain;
         private System.Windows.Forms.Panel panelToolbar;
         private System.Windows.Forms.Label lblChonMatThe;
-        private System.Windows.Forms.Button button1;
         private System.Windows.Forms.Button btnCopyAnhDangKyE;
         private System.Windows.Forms.Button btnCopyAnhDangKyC;
-        private System.Windows.Forms.Button btnDongBoElastic;
         private System.Windows.Forms.Panel panelTacVu;
-        private System.Windows.Forms.Button btnImportFromExcels;
         private System.Windows.Forms.Button btnExcel;
         private System.Windows.Forms.Button btnAdd;
-        private System.Windows.Forms.Button btnEdit;
-        private System.Windows.Forms.Button btnDelete;
-        private System.Windows.Forms.Button btnDoiTenNhom;
-        private System.Windows.Forms.Button btnKhoaNhanVien;
-        private System.Windows.Forms.Button btnGioiHanMoCua;
-        private System.Windows.Forms.Button btnDatLichMoCua;
         private System.Windows.Forms.Panel panelBody;
         private System.Windows.Forms.DataGridView dataGridView;
         private System.Windows.Forms.DataGridViewTextBoxColumn SttColumn;

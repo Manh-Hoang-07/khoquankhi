@@ -43,6 +43,9 @@ namespace STM_AnNinh.Core
         public string PassESProtected { get; set; }
         public string KeyES { get; set; } = "";
 
+        /// <summary>Xem lại video sự kiện từ máy ghi hình VMS (nút "Xem video" trong báo cáo); null = chưa cấu hình.</summary>
+        public VideoPlaybackConfig Video { get; set; }
+
         [JsonIgnore]
         public string Password
         {
@@ -80,16 +83,16 @@ namespace STM_AnNinh.Core
 
         #region DPAPI
         static readonly byte[] Entropy = Encoding.UTF8.GetBytes("STM_AnNinh_KM.ConnectionConfig.v1");
-        const string Prefix = "dpapi:";
+        internal const string Prefix = "dpapi:";
 
-        static string Protect(string plain)
+        internal static string Protect(string plain)
         {
             if (string.IsNullOrEmpty(plain)) return "";
             byte[] data = ProtectedData.Protect(Encoding.UTF8.GetBytes(plain), Entropy, DataProtectionScope.LocalMachine);
             return Prefix + Convert.ToBase64String(data);
         }
 
-        static string Unprotect(string stored)
+        internal static string Unprotect(string stored)
         {
             if (string.IsNullOrEmpty(stored)) return "";
             if (!stored.StartsWith(Prefix, StringComparison.Ordinal)) return stored;   // sửa tay bằng bản rõ
@@ -105,6 +108,87 @@ namespace STM_AnNinh.Core
             }
         }
         #endregion
+    }
+
+    /// <summary>
+    /// Mục "video" của connection.json: CSDL ghi hình ViewPro/VMS (tra file video theo thời điểm sự kiện), tài khoản đăng nhập máy VMS
+    /// (lấy token phát video) và trình phát VLC. Mật khẩu có thể gõ dạng rõ vào file, lần đọc đầu sẽ mã hóa DPAPI rồi ghi lại.
+    /// </summary>
+    public class VideoPlaybackConfig
+    {
+        public string VmsDbHost { get; set; } = "";
+        public int VmsDbPort { get; set; } = 5432;
+        public string VmsDbName { get; set; } = "";
+        public string VmsDbUsername { get; set; } = "postgres";
+        [JsonProperty("vmsDbPassword")]
+        public string VmsDbPasswordProtected { get; set; }
+
+        /// <summary>Tài khoản API của máy VMS (POST /vms/get_token, cổng 10243).</summary>
+        public string VmsUser { get; set; } = "admin";
+        [JsonProperty("vmsPassword")]
+        public string VmsPasswordProtected { get; set; }
+
+        /// <summary>Đường dẫn vlc.exe; để trống thì tìm ở Program Files và Program Files (x86).</summary>
+        public string VlcPath { get; set; } = "";
+        /// <summary>Số giây video phát trước / sau thời điểm sự kiện.</summary>
+        public int SecondsBefore { get; set; } = 7;
+        public int SecondsAfter { get; set; } = 10;
+
+        [JsonIgnore]
+        public string VmsDbPassword
+        {
+            get { return ConnectionConfig.Unprotect(VmsDbPasswordProtected); }
+            set { VmsDbPasswordProtected = ConnectionConfig.Protect(value); }
+        }
+
+        [JsonIgnore]
+        public string VmsPassword
+        {
+            get { return ConnectionConfig.Unprotect(VmsPasswordProtected); }
+            set { VmsPasswordProtected = ConnectionConfig.Protect(value); }
+        }
+
+        /// <summary>Có mật khẩu đang để dạng rõ trong file (người vận hành gõ tay) cần mã hóa lại.</summary>
+        [JsonIgnore]
+        public bool HasPlainSecrets
+        {
+            get { return IsPlain(VmsDbPasswordProtected) || IsPlain(VmsPasswordProtected); }
+        }
+
+        static bool IsPlain(string stored)
+        {
+            return !string.IsNullOrEmpty(stored) && !stored.StartsWith(ConnectionConfig.Prefix, StringComparison.Ordinal);
+        }
+
+        /// <summary>Mã hóa các mật khẩu đang để dạng rõ.</summary>
+        public void ProtectSecrets()
+        {
+            if (IsPlain(VmsDbPasswordProtected)) VmsDbPassword = VmsDbPasswordProtected;
+            if (IsPlain(VmsPasswordProtected)) VmsPassword = VmsPasswordProtected;
+        }
+
+        /// <summary>Đã khai báo CSDL ghi hình.</summary>
+        [JsonIgnore]
+        public bool HasVmsDatabase
+        {
+            get { return !string.IsNullOrWhiteSpace(VmsDbHost) && !string.IsNullOrWhiteSpace(VmsDbName); }
+        }
+
+        public PgOptions ToPgOptions()
+        {
+            return new PgOptions
+            {
+                Host = VmsDbHost.Trim(),
+                Port = VmsDbPort > 0 ? VmsDbPort : 5432,
+                Database = VmsDbName.Trim(),
+                Username = VmsDbUsername,
+                Password = VmsDbPassword,
+                MaxPoolSize = 5,
+                ConnectTimeoutSeconds = 10,
+                CommandTimeoutSeconds = 30,
+                ApplicationName = "STM-AnNinh-VMS",
+            };
+        }
     }
 
     /// <summary>Đọc/ghi <see cref="ConnectionConfig"/>. Ghi nguyên tử (file tạm rồi thay thế) để mất điện giữa chừng không hỏng file.</summary>

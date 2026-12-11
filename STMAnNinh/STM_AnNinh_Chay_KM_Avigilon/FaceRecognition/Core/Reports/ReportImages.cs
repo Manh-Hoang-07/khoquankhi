@@ -10,52 +10,22 @@ namespace STM_AnNinh.Core.Reports
     /// <summary>Đọc ảnh sự kiện cho báo cáo: không khóa file, thu nhỏ trước khi dùng để tiết kiệm bộ nhớ và dung lượng file xuất.</summary>
     public static class ReportImages
     {
-        /// <summary>
-        /// Đường dẫn ảnh dùng được trên máy này; null nếu không có file. Sự kiện lưu đường dẫn tuyệt đối theo máy xử lý
-        /// (ví dụ D:\DuLieuAnh\2026_Thang_12\...); nếu không có đúng đường dẫn đó thì thử ghép phần sau tên thư mục ảnh
-        /// với thư mục ảnh đang cấu hình ở máy này (khác ổ đĩa / khác thư mục gốc).
-        /// </summary>
-        public static string Resolve(string path)
-        {
-            try
-            {
-                if (string.IsNullOrWhiteSpace(path)) return null;
-                if (File.Exists(path)) return path;
-                string root = Configuration.imageFolder;
-                if (string.IsNullOrEmpty(root)) return null;
-                string leaf = Path.GetFileName(root.TrimEnd('\\', '/'));
-                if (string.IsNullOrEmpty(leaf)) return null;
-                string marker = "\\" + leaf + "\\";
-                int i = path.Replace('/', '\\').LastIndexOf(marker, StringComparison.OrdinalIgnoreCase);
-                if (i < 0) return null;
-                string alt = Path.Combine(root, path.Replace('/', '\\').Substring(i + marker.Length));
-                return File.Exists(alt) ? alt : null;
-            }
-            catch
-            {
-                return null;
-            }
-        }
-
         /// <summary>Cổng web chia sẻ thư mục ảnh trên máy xử lý (cùng cách phần mềm Khai Thác lấy ảnh).</summary>
         public const int ImageWebPort = 85;
 
         /// <summary>
-        /// Vị trí dùng để đọc ảnh: file trên máy này nếu có; không thì đường dẫn http://{máy xử lý}:85/... theo cùng quy ước
-        /// với phần mềm Khai Thác (bỏ "D:\DuLieuAnh\"). Máy xử lý lấy từ sự kiện; trống hoặc 127.0.0.1 thì dùng "IP máy chủ ảnh" trong cấu hình, rồi đến máy chủ CSDL.
+        /// Vị trí dùng để đọc ảnh: luôn là http://{máy chủ ảnh}:85/... theo cùng quy ước với phần mềm Khai Thác (bỏ "D:\DuLieuAnh\"),
+        /// kể cả khi máy đang mở có sẵn file. Máy chủ ảnh là "IP máy chủ ảnh" trong Cấu hình cơ sở dữ liệu (trống / 127.0.0.1 thì dùng
+        /// máy chủ CSDL). Giữ nguyên đường dẫn nếu ảnh không nằm trong thư mục ảnh hoặc chưa có máy chủ ảnh.
         /// Không kiểm tra mạng ở đây (gọi được ở luồng giao diện).
         /// </summary>
-        public static string Locate(string path, string processingIp)
+        public static string Locate(string path)
         {
             if (string.IsNullOrWhiteSpace(path)) return "";
             if (path.StartsWith("http", StringComparison.OrdinalIgnoreCase)) return path;
-            string local = Resolve(path);
-            if (local != null) return local;
             string rel = RelativeToImageRoot(path);
             if (rel == null) return path;
-            string host = (processingIp ?? "").Trim();
-            if (IsLoopback(host)) host = (Configuration.IPMayChu ?? "").Trim();   // "IP máy chủ ảnh" trong Cấu hình cơ sở dữ liệu
-            if (IsLoopback(host)) host = DatabaseHost();
+            string host = ImageServerHost();
             if (host == "") return path;
             return WebUrl(rel, host);
         }
@@ -65,12 +35,13 @@ namespace STM_AnNinh.Core.Reports
             return "http://" + host + ":" + ImageWebPort + "/" + string.Join("/", rel.Split(new[] { '\\', '/' }, StringSplitOptions.RemoveEmptyEntries).Select(Uri.EscapeDataString));
         }
 
-        /// <summary>Đường dẫn http://{host}:85/... của ảnh nằm trong thư mục ảnh; null nếu host trống/127.0.0.1 hoặc ảnh không nằm trong thư mục ảnh.</summary>
-        public static string ToWebUrl(string path, string host)
+        /// <summary>Đường dẫn http://{máy chủ ảnh}:85/... của ảnh nằm trong thư mục ảnh; null nếu chưa có máy chủ ảnh hoặc ảnh không nằm trong thư mục ảnh.</summary>
+        public static string ToWebUrl(string path)
         {
-            if (string.IsNullOrWhiteSpace(path) || IsLoopback(host)) return null;
+            string host = ImageServerHost();
+            if (string.IsNullOrWhiteSpace(path) || host == "") return null;
             string rel = RelativeToImageRoot(path);
-            return rel == null ? null : WebUrl(rel, host.Trim());
+            return rel == null ? null : WebUrl(rel, host);
         }
 
         /// <summary>File trong thư mục ảnh của máy này ứng với đường dẫn http://...:85/... (khi chính máy này là máy xử lý); null nếu không có.</summary>
@@ -93,6 +64,13 @@ namespace STM_AnNinh.Core.Reports
         static bool IsLoopback(string h)
         {
             return string.IsNullOrWhiteSpace(h) || h.Trim() == "127.0.0.1" || h.Trim().Equals("localhost", StringComparison.OrdinalIgnoreCase);
+        }
+
+        /// <summary>"IP máy chủ ảnh" trong cấu hình, không có thì máy chủ CSDL; chuỗi rỗng nếu cả hai đều là máy này.</summary>
+        static string ImageServerHost()
+        {
+            string host = (Configuration.IPMayChu ?? "").Trim();
+            return IsLoopback(host) ? DatabaseHost() : host;
         }
 
         static string DatabaseHost()
@@ -121,7 +99,7 @@ namespace STM_AnNinh.Core.Reports
         static readonly System.Net.Http.HttpClient Http = new System.Net.Http.HttpClient { Timeout = TimeSpan.FromSeconds(6) };
         static readonly System.Collections.Concurrent.ConcurrentDictionary<string, DateTime> HostDownUntil = new System.Collections.Concurrent.ConcurrentDictionary<string, DateTime>();
 
-        /// <summary>Tải ảnh qua web của máy xử lý; máy không trả lời thì bỏ qua các ảnh sau của máy đó trong 30 giây.</summary>
+        /// <summary>Tải ảnh qua web của máy chủ ảnh; máy không trả lời thì bỏ qua các ảnh sau của máy đó trong 30 giây.</summary>
         static byte[] Download(string url)
         {
             try
@@ -150,14 +128,14 @@ namespace STM_AnNinh.Core.Reports
         }
 
         /// <summary>
-        /// Đường dẫn file trên máy này của ảnh (cho các form cũ chỉ đọc được file): file có sẵn, hoặc ảnh tải từ máy xử lý
+        /// Đường dẫn file trên máy này của ảnh (cho các form cũ chỉ đọc được file): file có sẵn, hoặc ảnh tải từ máy chủ ảnh
         /// về thư mục tạm. Chuỗi rỗng nếu không lấy được.
         /// </summary>
-        public static string ToLocalFile(string path, string processingIp)
+        public static string ToLocalFile(string path)
         {
             try
             {
-                string where = Locate(path, processingIp);
+                string where = Locate(path);
                 if (string.IsNullOrEmpty(where)) return "";
                 if (!where.StartsWith("http", StringComparison.OrdinalIgnoreCase)) return File.Exists(where) ? where : "";
                 string dir = Path.Combine(Path.GetTempPath(), "STM_ReportImages");
@@ -195,14 +173,11 @@ namespace STM_AnNinh.Core.Reports
         {
             try
             {
+                path = Locate(path);
                 byte[] bytes;
                 if (path != null && path.StartsWith("http", StringComparison.OrdinalIgnoreCase)) bytes = Download(path);
-                else
-                {
-                    path = Resolve(path);
-                    if (path == null) return null;
-                    bytes = File.ReadAllBytes(path);
-                }
+                else if (File.Exists(path)) bytes = File.ReadAllBytes(path);
+                else return null;
                 if (bytes == null) return null;
                 using (var ms = new MemoryStream(bytes))
                 using (var img = Image.FromStream(ms))
@@ -219,6 +194,7 @@ namespace STM_AnNinh.Core.Reports
         {
             try
             {
+                path = Locate(path);
                 if (path != null && path.StartsWith("http", StringComparison.OrdinalIgnoreCase))
                 {
                     byte[] bytes = Download(path);
@@ -227,8 +203,7 @@ namespace STM_AnNinh.Core.Reports
                     using (var img = Image.FromStream(ms, false, false))
                         return Resize(img, maxW, maxH);
                 }
-                path = Resolve(path);
-                if (path == null) return null;
+                if (!File.Exists(path)) return null;
                 using (var fs = new FileStream(path, FileMode.Open, FileAccess.Read, FileShare.ReadWrite | FileShare.Delete))
                 using (var img = Image.FromStream(fs, false, false))
                     return Resize(img, maxW, maxH);

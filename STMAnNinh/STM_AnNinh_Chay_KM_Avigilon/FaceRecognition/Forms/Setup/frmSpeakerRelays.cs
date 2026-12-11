@@ -28,6 +28,7 @@ namespace STM_AnNinh.Forms.Setup
         {
             InitializeComponent();
             Load += (s, e) => LoadRows();
+            Load += (s, e) => btnSave.Enabled = STM_AnNinh.Core.AppState.configs.Can("camera.manage");
         }
 
         static string ModuleText(IoModuleSpec m)

@@ -9,11 +9,16 @@
           <label id="idTieuDe"><h4 class="modal-title">THÔNG TIN KHUÔN MẶT</h4></label>
         </div>
         <div class="modal-body">
+        <div>
+          <img id="xemAnh" style="width:100%" src="">
+          <video id="xemVideo" hidden width="100%" controls playsinline></video>
+        </div>
           <div class="media">
 
             <div><label id="lblBienSo_modal"></label></div>
             <div><label id="lblThoiGian_modal"></label></div>
             <div><label id="lblViTri_modal"></label></div>
+            <div id="divGps_modal" hidden><label>Tọa độ GPS: </label> <a id="lnkGps_modal" href="#" target="_blank" rel="noopener"></a></div>
 
             <div id="idthongtinchitiet">
             <img id="anhKMDoiTuong_modal" src="/images/faceEmpty.jpg" class="media-object" style="width:150px">
@@ -44,6 +49,7 @@
             <div class="btn-group">
                   <!-- <button id="batzoom" onclick="batZoomClick()" type="button" class="btn btn-primary">Bật zoom</button> -->
                   <!-- <button onclick="xemvideoClick()" type="button" class="btn btn-primary">Video</button> -->
+                  <button id="btnVideo" onclick="xemvideoClick()" type="button" class="btn btn-success">Xem video</button>
                   <button type="submit" class="btn btn-danger" data-dismiss="modal">Đóng</button>
             </div>
         </div>
@@ -70,13 +76,6 @@
         $("#divZoomAnh").attr("hidden", true);
       }
     }
-  function xemvideoClick(){
-        divZoomAnh.hidden = true
-        xemAnh.hidden = true;
-        xemVideo.hidden = false;
-        // xemVideo.src = video;
-        xemVideo.play();
-        xemVideo.currentTime = $("#lblDeltaTime_modal").text();
-      }
 
   </script>
+  <script src="/js/event-media.js"></script>

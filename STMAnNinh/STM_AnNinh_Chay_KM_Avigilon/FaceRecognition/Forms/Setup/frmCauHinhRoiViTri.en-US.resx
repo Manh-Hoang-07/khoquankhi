@@ -200,4 +200,7 @@
   <data name="$this.Text" xml:space="preserve">
     <value>DRAW THE WORK AREA</value>
   </data>
+  <data name="lblSection.Text" xml:space="preserve">
+    <value>Leaving work position alarm</value>
+  </data>
 </root>

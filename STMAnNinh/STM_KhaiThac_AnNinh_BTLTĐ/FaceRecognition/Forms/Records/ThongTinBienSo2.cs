@@ -351,21 +351,6 @@ namespace STM_KhaiThac_AnNinh.Forms.Records
             }
         }
 
-        private void btnDacTinh_Click(object sender, EventArgs e)
-        {
-            panelDacTinh.Visible = !panelDacTinh.Visible;
-            if (panelDacTinh.Visible)
-            {
-                panelBienSoDen.Location = new Point(3, 341);
-                panelBienSoDen.Height = 375;
-            }
-            else
-            {
-                panelBienSoDen.Location = new Point(3, 182);
-                panelBienSoDen.Height = 534;
-            }
-        }
-
         private void btnBatZoom_Click(object sender, EventArgs e)
         {
             panelXemAnh.Visible = true;
@@ -440,26 +425,5 @@ namespace STM_KhaiThac_AnNinh.Forms.Records
         bool isHienAnhTC = false;
         string currentFileAnhGoc = "";
         string currentIPMay = "";
-        private void btnDoiAnh_Click(object sender, EventArgs e)
-        {
-            if (!isHienAnhTC)
-            {
-                isHienAnhTC = true;
-                AppState.configs.LoadAnh(currentFileAnhGoc + "TC.jpg", picAnhDoiTuong);
-                if (picAnhDoiTuong.Image != null)
-                {
-                    AppState.configs.SaveImage((Bitmap)picAnhDoiTuong.Image, Application.StartupPath + "/XemAnh/XemAnh.jpg");
-                }
-            }
-            else
-            {
-                isHienAnhTC = false;
-                AppState.configs.LoadAnh(currentFileAnhGoc + ".VeHinh.jpg", picAnhDoiTuong);
-                if (picAnhDoiTuong.Image != null)
-                {
-                    AppState.configs.SaveImage((Bitmap)picAnhDoiTuong.Image, Application.StartupPath + "/XemAnh/XemAnh.jpg");
-                }
-            }
-        }
     }
 }

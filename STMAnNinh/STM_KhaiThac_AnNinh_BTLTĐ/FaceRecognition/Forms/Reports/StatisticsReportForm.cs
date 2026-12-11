@@ -38,6 +38,9 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports
             ReportUi.StyleGrid(grid);
             StatisticsChart.Style(chart);
 
+            PermissionGuard.ApplyTo(this);   // ẩn nút xuất file nếu không có quyền
+            // nút Thống kê thẳng hàng với các ô (bỏ qua chiều cao nhãn phía trên ô)
+            btnRun.Margin = new Padding(btnRun.Margin.Left, lblSource.PreferredHeight + lblSource.Margin.Vertical, 0, btnRun.Margin.Bottom);
             // chỉ thống kê một loại sự kiện mỗi lần
             foreach (var s in sources) cbxSource.Items.Add(s.Name);
             if (cbxSource.Items.Count > 0) cbxSource.SelectedIndex = 0;
@@ -61,17 +64,14 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports
         {
             if (!ReportText.En) return;
             Text = "STATISTICS REPORT";
-            lblSource.Text = "Event type:";
-            lblMode.Text = "Statistics:";
-            lblGrouping.Text = "Group by:";
-            lblPlate.Text = "Plate:";
-            lblVehicle.Text = "Vehicle:";
-            lblPlateColor.Text = "Plate color:";
-            lblTop.Text = "Show top:";
+            lblSource.Text = "Event type";
+            lblMode.Text = "Statistics";
+            lblGrouping.Text = "Group by";
+            lblVehicle.Text = "Vehicle";
+            lblPlateColor.Text = "Plate color";
             btnRun.Text = "Run";
-            btnExcel.Text = "Excel";
-            btnPdf.Text = "PDF";
-            btnCsv.Text = "CSV";
+            btnExport.Text = "Export";
+            toolTip.SetToolTip(btnExport, "Export data to a file");
         }
 
         void cbxGrouping_SelectedIndexChanged(object sender, EventArgs e)
@@ -97,16 +97,30 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports
         }
 
         void btnRun_Click(object sender, EventArgs e) { Run(); }
-        void btnExcel_Click(object sender, EventArgs e) { Export(ExportFormat.Excel); }
-        void btnPdf_Click(object sender, EventArgs e) { Export(ExportFormat.Pdf); }
-        void btnCsv_Click(object sender, EventArgs e) { Export(ExportFormat.Csv); }
+        void btnExport_Click(object sender, EventArgs e) { menuExport.Show(btnExport, 0, btnExport.Height); }
+        void miExcel_Click(object sender, EventArgs e) { Export(ExportFormat.Excel); }
+        void miPdf_Click(object sender, EventArgs e) { Export(ExportFormat.Pdf); }
+        void miCsv_Click(object sender, EventArgs e) { Export(ExportFormat.Csv); }
+        void DropDownButton_Paint(object sender, PaintEventArgs e) { ReportUi.DrawDropDownArrow(sender, e); }
+        void pnlTop_Paint(object sender, PaintEventArgs e) { ReportUi.DrawBottomLine(pnlTop, e.Graphics); }
 
-        void txtPlate_KeyDown(object sender, KeyEventArgs e)
+        /// <summary>Hàng ô lọc trải hết bề ngang (nút Xuất file sát mép phải), hẹp thì tự xuống dòng.</summary>
+        void pnlTop_SizeChanged(object sender, EventArgs e) { LayoutRow(); }
+
+        void LayoutRow()
         {
-            if (e.KeyCode != Keys.Enter) return;
-            e.SuppressKeyPress = true;
-            Run();
+            if (tblRow == null) return;
+            int w = Math.Max(400, pnlTop.ClientSize.Width - pnlTop.Padding.Horizontal);
+            int fieldsMax = Math.Max(200, w - flowTools.Width - flowTools.Margin.Horizontal);
+            flowFields.MaximumSize = new Size(fieldsMax, 0);
+            int h = Math.Max(flowFields.GetPreferredSize(new Size(fieldsMax, 0)).Height, flowTools.Height + flowTools.Margin.Vertical);
+            var size = new Size(w, h);
+            if (tblRow.Size == size) return;
+            tblRow.Size = size;
+            pnlTop.Invalidate();
+            if (IsHandleCreated) BeginInvoke(new Action(() => { flowRoot.PerformLayout(); pnlTop.PerformLayout(); PerformLayout(); }));
         }
+
 
         void StatisticsReportForm_KeyDown(object sender, KeyEventArgs e)
         {
@@ -121,7 +135,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports
             get { return cbxSource.SelectedIndex >= 0 && cbxSource.SelectedIndex < sources.Count ? sources[cbxSource.SelectedIndex] : null; }
         }
 
-        /// <summary>Cách thống kê: theo thời gian, theo camera; riêng Biển số có thêm theo từng biển số.</summary>
+        /// <summary>Cách thống kê: theo thời gian hoặc theo camera.</summary>
         void FillModes()
         {
             fillingModes = true;
@@ -129,8 +143,6 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports
             cbxMode.Items.Clear();
             cbxMode.Items.Add(ReportText.T("Theo thời gian", "By period"));
             cbxMode.Items.Add(ReportText.T("Theo camera", "By camera"));
-            var s = SelectedSource;
-            if (s != null && s.Kind == SourceKind.Plate) cbxMode.Items.Add(ReportText.T("Theo biển số", "By license plate"));
             cbxMode.SelectedIndex = Math.Min(keep, cbxMode.Items.Count - 1);
             fillingModes = false;
         }
@@ -150,16 +162,18 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports
 
         void UpdateModeUi()
         {
-            bool byPlate = Mode == StatisticsMode.ByPlate;
-            lblGrouping.Visible = cbxGrouping.Visible = Mode == StatisticsMode.ByPeriod;
-            lblTop.Visible = numTop.Visible = byPlate;
-            UpdatePlateRow();
+            fieldGrouping.Visible = Mode == StatisticsMode.ByPeriod;
+            fieldVehicle.Visible = fieldPlateColor.Visible = PlateFilters;
+            // hiện lại control chưa có handle thì WinForms đẩy nó xuống cuối danh sách: xếp lại đúng thứ tự
+            Control[] order = { fieldSource, fieldMode, fieldGrouping, fieldCamera, fieldVehicle, fieldPlateColor, btnRun };
+            for (int i = 0; i < order.Length; i++) flowFields.Controls.SetChildIndex(order[i], i);
+            LayoutRow();
         }
 
-        void UpdatePlateRow()
+        /// <summary>Loại đang chọn là biển số: có thêm ô loại xe / màu biển.</summary>
+        bool PlateFilters
         {
-            var s = SelectedSource;
-            platePanel.Visible = s != null && s.Kind == SourceKind.Plate;
+            get { var s = SelectedSource; return s != null && s.Kind == SourceKind.Plate; }
         }
 
         protected override async void OnLoad(EventArgs e)
@@ -213,9 +227,8 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports
                 CameraId = cam == null ? (int?)null : cam.Id,
                 CameraName = cam == null ? null : cam.Name,
             };
-            if (platePanel.Visible)
+            if (PlateFilters)
             {
-                f.PlateText = txtPlate.Text;
                 var vt = vehicleTypes[Math.Max(0, cbxVehicleType.SelectedIndex)];
                 f.VehicleTypes = vt.Value;
                 f.VehicleTypeName = vt.Key;
@@ -233,16 +246,14 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports
         {
             var mode = Mode;
             var grouping = Grouping;
-            int topN = (int)numTop.Value;
             Func<int, string> camName = CameraName;
-            return Task.Run(() => StatisticsBuilder.Build(f, source, mode, grouping, topN, camName));
+            return Task.Run(() => StatisticsBuilder.Build(f, source, mode, grouping, camName));
         }
 
         string ChartTitle(StatisticsResult r, ReportFilter f, ReportSource source)
         {
             switch (r.Mode)
             {
-                case StatisticsMode.ByPlate: return ReportText.T("Biển số xuất hiện nhiều nhất", "Most frequent plates");
                 case StatisticsMode.ByCamera: return source.Name + ReportText.T(" - theo camera", " - by camera");
                 default: return source.Name + ReportText.T(" - theo ", " - by ") + ReportPeriod.KindName(Grouping).ToLowerInvariant() + " (" + new DateRange(f.From, f.To) + ")";
             }
@@ -315,14 +326,12 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports
 
         void SetBusy(bool busy, string status)
         {
-            btnRun.Enabled = btnExcel.Enabled = btnPdf.Enabled = btnCsv.Enabled = !busy;
+            btnRun.Enabled = btnExport.Enabled = !busy;
             UseWaitCursor = busy;
             if (busy) lblStatus.Text = status;
             else if (result != null)
             {
-                string s = result.Mode == StatisticsMode.ByPlate
-                    ? string.Format(ReportText.T("Tổng số lượt xe: {0:#,##0}", "Total passes: {0:#,##0}"), result.GrandTotal)
-                    : string.Format(ReportText.T("Tổng số sự kiện: {0:#,##0}", "Total events: {0:#,##0}"), result.GrandTotal);
+                string s = string.Format(ReportText.T("Tổng số sự kiện: {0:#,##0}", "Total events: {0:#,##0}"), result.GrandTotal);
                 if (result.Warnings.Count > 0) s += "   —   " + ReportText.T("Thiếu số liệu: ", "Missing: ") + string.Join("; ", result.Warnings);
                 lblStatus.Text = s;
             }
@@ -342,7 +351,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports
             ReportFilter f;
             ReportSource source;
             if (!TryBuild(out f, out source)) return;
-            string baseName = ReportText.T("BaoCaoThongKe_", "Statistics_") + source.Key.Replace(':', '_') + "_" + (Mode == StatisticsMode.ByPlate ? "BienSo" : Mode == StatisticsMode.ByCamera ? "Camera" : Grouping.ToString());
+            string baseName = ReportText.T("BaoCaoThongKe_", "Statistics_") + source.Key.Replace(':', '_') + "_" + (Mode == StatisticsMode.ByCamera ? "Camera" : Grouping.ToString());
             string path = ReportExport.AskPath(this, format, baseName);
             if (path == null) return;
 

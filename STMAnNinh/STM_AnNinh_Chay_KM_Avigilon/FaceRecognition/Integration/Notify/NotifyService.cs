@@ -149,7 +149,7 @@ namespace STM_AnNinh.Integration.Notify
                                   "\nThoi gian: " + e.EventTime.ToString("HH:mm:ss dd/MM/yyyy") +
                                   (string.IsNullOrWhiteSpace(e.AlertContent) ? "" : "\nNoi dung: " + e.AlertContent) +
                                   (string.IsNullOrWhiteSpace(e.Latitude) || string.IsNullOrWhiteSpace(e.Longitude) ? "" : "\nVi tri: " + e.Latitude + "," + e.Longitude);
-                    NotifyQueue.EnqueueAlert(db, on, "event", e.Id, e.EventType.ToString(), "event:" + e.EventType + ":" + e.CameraIndex, subject, body, NotifyQueue.ImageForQueue(e.ImageFile, e.ProcessingIp));
+                    NotifyQueue.EnqueueAlert(db, on, "event", e.Id, e.EventType.ToString(), "event:" + e.EventType + ":" + e.CameraIndex, subject, body, NotifyQueue.ImageForQueue(e.ImageFile));
                 }
                 SetCursor("event", e.Id);
             }
@@ -171,7 +171,7 @@ namespace STM_AnNinh.Integration.Notify
                                   (string.IsNullOrWhiteSpace(f.Department) ? "" : "\nDon vi: " + f.Department) +
                                   (string.IsNullOrWhiteSpace(f.AlertUnit) ? "" : "\nDon vi can canh bao: " + f.AlertUnit) +
                                   (string.IsNullOrWhiteSpace(f.Note) ? "" : "\nGhi chu: " + f.Note);
-                    NotifyQueue.EnqueueAlert(db, on, "face_alert", f.Id, NotifyQueue.TypeFace, "face:" + f.EmployeeCode + ":" + f.CameraIndex, subject, body, NotifyQueue.ImageForQueue(f.ImageFile, f.ProcessingIp));
+                    NotifyQueue.EnqueueAlert(db, on, "face_alert", f.Id, NotifyQueue.TypeFace, "face:" + f.EmployeeCode + ":" + f.CameraIndex, subject, body, NotifyQueue.ImageForQueue(f.ImageFile));
                 }
                 SetCursor("face_alert", f.Id);
             }

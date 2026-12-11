@@ -4,9 +4,12 @@ using System;
 using System.Drawing;
 using System.Windows.Forms;
 using System.IO;
+using System.Collections.Generic;
 using SilverSea.Video.Tools;
 using STM_AnNinh.Core;
+using STM_AnNinh.Core.Reports;
 using STM_AnNinh.Forms.Main;
+using STM_AnNinh.Forms.Reports;
 using STM_AnNinh.Forms.Vehicles;
 using STM_AnNinh.Models.Domain;
 using STM_AnNinh.Models.Results;
@@ -26,45 +29,7 @@ namespace STM_AnNinh.Forms.Records
             set
             {
                 objectBS = value;
-                int fontSize = 30;
-                Font font = new Font("Arial", fontSize, FontStyle.Bold, GraphicsUnit.Pixel);
-                lblThongTin.Text = objectBS.BienSo + " - " + objectBS.TenCam + " - " + objectBS.EventDateTime.ToString("dd/MM/yyyy HH:mm:ss");
-                lblBienSo.Text = objectBS.BienSo;
-
-                panelBienSoDen.Visible = (objectBS.IsDoiChieuOK);
-                txtBienSoDangKy.Text = objectBS.BienSo;
-                txtDonViTruyTim.Text = objectBS.DonViTruyTim;
-                txtGhiChu.Text = objectBS.GhiChuBienSoDen;
-
-                if (objectBS.IsDoiChieuOK)
-                {
-                    lblTieuDe.Text = "THÔNG TIN CẢNH BÁO BIỂN SỐ TRONG DANH SÁCH";
-                    lblTieuDe.BackColor = lblThongTin.BackColor = btnXacNhanXuLy.BackColor = btnCopyAnh.BackColor = lblTime.BackColor = Color.FromArgb(255, 128, 0);
-                    btnAdd.Visible = false;
-                }
-
-                if (!objectBS.IsDungDinhDangBS)
-                {
-                    btnAdd.Visible = false;
-                }
-
-                if (File.Exists(objectBS.PathImageAIObj))
-                {
-                    AppState.configs.LoadAnh(objectBS.PathImageAIObj, picBienSo);
-                }
-                else
-                {
-                    picBienSo.Image = null;
-                }
-
-                if (File.Exists(objectBS.PathImageToanCanhVeHinh))
-                {
-                    picAnhToanCanh.Image = VeHinhChuNhatLenAnh(objectBS.PathImageToanCanhVeHinh);
-                }
-                else
-                {
-                    picAnhToanCanh.Image = null;
-                }
+                ShowData();
             }
         }
 
@@ -73,103 +38,159 @@ namespace STM_AnNinh.Forms.Records
         public ThongTinBienSo()
         {
             InitializeComponent();
+            ApplyLanguage();
+            Disposed += (s, e) => DisposeImages();
         }
 
-        private void ThongTinBienSo_Load(object sender, EventArgs e)
+        /// <summary>Chữ tiếng Anh khi chạy ở ngôn ngữ en-US (giao diện thiết kế dùng tiếng Việt).</summary>
+        void ApplyLanguage()
         {
+            if (!ReportText.En) return;
+            Text = "License plate / vehicle event";
+            lblTieuDe.Text = "License plate event";
+            lblBadge.Text = "Plate is on the alert list";
+            btnXacNhanXuLy.Text = "Confirm";
+            btnCopyAnh.Text = "Save image";
+            btnAdd.Text = "Add to list";
+            lblThoiGianKey.Text = "Time";
+            lblLoaiXeKey.Text = "Vehicle type";
+            lblMauBienKey.Text = "Plate color";
+            lblMauXeKey.Text = "Vehicle color";
+            label3.Text = "Searching unit";
+            lblDoiTuongKey.Text = "Owner";
+            lblGpsKey.Text = "GPS";
+            lblNoteKey.Text = "Note";
+        }
+
+        /// <summary>Đổ dữ liệu sự kiện lên form (gọi lại được khi cửa sổ cảnh báo nhận sự kiện mới).</summary>
+        void ShowData()
+        {
+            lblBienSo.Text = objectBS.BienSo;
+            lblCamera.Text = string.IsNullOrWhiteSpace(objectBS.TenCam) ? "—" : objectBS.TenCam;
+            lblThoiGian.Text = objectBS.EventDateTime.ToString("dd/MM/yyyy  HH:mm:ss");
+            lblDonViTruyTim.Text = string.IsNullOrWhiteSpace(objectBS.DonViTruyTim) ? "—" : objectBS.DonViTruyTim;
+            // các dòng luôn hiện như khung xem trước của báo cáo, chưa có dữ liệu thì ghi "—"
+            lblNote.Text = Or(objectBS.GhiChuBienSoDen);
+            lblDoiTuong.Text = objectBS.TenDoiTuong == objectBS.BienSo ? "—" : Or(objectBS.TenDoiTuong);
+            lblGps.Text = Or(EventItem.FormatGps(objectBS.ViDo, objectBS.KinhDo));
+
+            // trùng danh sách: hiện nhãn cảnh báo, viền thẻ biển số đổi màu, thêm thẻ thông tin truy tìm
+            panelBienSoDen.Visible = lblBadge.Visible = objectBS.IsDoiChieuOK;
+            cardPlate.BorderColor = objectBS.IsDoiChieuOK ? Color.FromArgb(230, 108, 0) : Color.FromArgb(228, 232, 238);
+
+            // chỉ ẩn khi biển đã có trong danh sách. Không xét IsDungDinhDangBS: cờ này cũng bằng false với biển vừa lặp lại
+            // (xe đi qua lần nữa), và biển đọc sai định dạng thì sửa được trong form đăng ký
+            bool canAdd = !objectBS.IsDoiChieuOK && !string.IsNullOrWhiteSpace(objectBS.BienSo);
+            btnAdd.Visible = canAdd;
+
+            ShowVehicle();
+
             try
             {
-                int fontSize = 30;
-                Font font = new Font("Arial", fontSize, FontStyle.Bold, GraphicsUnit.Pixel);
-                lblThongTin.Text = objectBS.BienSo + " - " + objectBS.TenCam + " - " + objectBS.EventDateTime.ToString("dd/MM/yyyy HH:mm:ss");
-                lblBienSo.Text = objectBS.BienSo;
+                AppState.configs.LoadAnh(objectBS.PathImageAIObj, picBienSo);
+                FitPlateImage();
 
-                panelBienSoDen.Visible = (objectBS.IsDoiChieuOK);
-                txtBienSoDangKy.Text = objectBS.BienSo;
-                txtDonViTruyTim.Text = objectBS.DonViTruyTim;
-                txtGhiChu.Text = objectBS.GhiChuBienSoDen;
-
-                if (objectBS.IsDoiChieuOK)
-                {
-                    lblTieuDe.Text = "THÔNG TIN CẢNH BÁO BIỂN SỐ TRONG DANH SÁCH";
-                    lblTieuDe.BackColor = lblThongTin.BackColor = btnCopyAnh.BackColor = lblTime.BackColor = Color.FromArgb(255, 128, 0);
-                    btnAdd.Visible = false;
-                }
-
-                if (!objectBS.IsDungDinhDangBS)
-                {
-                    btnAdd.Visible = false;
-                }
-
-                if (File.Exists(objectBS.PathImageAIObj))
-                {
-                    AppState.configs.LoadAnh(objectBS.PathImageAIObj, picBienSo);
-                }
-                else
-                {
-                    picBienSo.Image = null;
-                }
-
-                if (File.Exists(objectBS.PathImageToanCanhVeHinh))
-                {
-                    picAnhToanCanh.Image = VeHinhChuNhatLenAnh(objectBS.PathImageToanCanhVeHinh);
-                }
-                else
-                {
-                    picAnhToanCanh.Image = null;
-                }
-
-                if (picAnhToanCanh.Image != null)
-                {
-                    btnBatZoom.Visible = true;
-                    AppState.configs.SaveImage((Bitmap)picAnhToanCanh.Image, Application.StartupPath + "/XemAnh/XemAnh.jpg");
-                }
-
-                txtTenDiemGS.Text = "Tên điểm GS: " + objectBS.TenCam;
-                txtKinhDo.Text = "Kinh độ : " + objectBS.KinhDo;
-                txtViDo.Text = "Vĩ độ : " + objectBS.ViDo;
+                var old = picAnhToanCanh.Image;
+                picAnhToanCanh.Image = !string.IsNullOrEmpty(objectBS.PathImageToanCanhVeHinh) ? VeHinhChuNhatLenAnh(objectBS.PathImageToanCanhVeHinh) : null;
+                old?.Dispose();
             }
             catch (Exception ex)
             {
+                Configuration.logger.Error("Hiện ảnh sự kiện biển số lỗi: " + ex.Message);
             }
         }
-        private Bitmap VeHinhChuNhatLenAnh (string  pathFile)
+
+        /// <summary>Cho ảnh biển số to hết bề ngang thẻ: chiều cao hàng ảnh theo tỉ lệ ảnh (biển dài thì thấp, biển vuông thì cao).</summary>
+        void FitPlateImage()
         {
-            Bitmap image =  new Bitmap(Image.FromFile(pathFile));
+            Image img = picBienSo.Image;
+            // thẻ cảnh báo đang hiện thì ảnh thấp hơn để không đẩy các nút ra ngoài
+            int max = objectBS.IsDoiChieuOK ? 110 : 180;
+            int width = cardPlate.Width - cardPlate.Padding.Horizontal - picBienSo.Margin.Horizontal;
+            int height = img == null || img.Width == 0 ? 100 : width * img.Height / img.Width;
+            cardPlate.RowStyles[0].Height = Math.Max(80, Math.Min(max, height)) + picBienSo.Margin.Vertical;
+        }
 
-            Pen penRed = new Pen(Color.Red, 4);
+        static string Or(string value) { return string.IsNullOrWhiteSpace(value) ? "—" : value; }
 
+        void DisposeImages()
+        {
+            picAnhToanCanh.Image?.Dispose();
+            picAnhToanCanh.Image = null;
+        }
+
+        /// <summary>Loại xe, màu biển, màu xe (màu xe chỉ nhận diện cho ô tô).</summary>
+        void ShowVehicle()
+        {
+            string tenLoaiXe = "Xe mô tô";
+            if (objectBS.LoaiXeByAI == "car") tenLoaiXe = "Ôtô con";
+            else if (objectBS.LoaiXeByAI == "truck") tenLoaiXe = "Ôtô tải";
+            else if (objectBS.LoaiXeByAI == "bus") tenLoaiXe = "Khách/buýt";
+            lblLoaiXe.Text = tenLoaiXe;
+
+            switch (objectBS.MauBien)
+            {
+                case 1: SetColor(lblMauBien, swatchMauBien, "Biển xanh", Color.Blue); break;
+                case 2: SetColor(lblMauBien, swatchMauBien, "Biển đỏ", Color.Red); break;
+                case 3: SetColor(lblMauBien, swatchMauBien, "Biển vàng", Color.Yellow); break;
+                default: SetColor(lblMauBien, swatchMauBien, "Biển trắng", Color.White); break;
+            }
+
+            bool oto = tenLoaiXe.Contains("Ôtô");
+            string ten = "";
+            Color mau = Color.Empty;
+            string mauXe = objectBS.MauXe ?? "";
+            if (mauXe == "black") { ten = "Đen"; mau = Color.Black; }
+            else if (mauXe == "white") { ten = "trắng"; mau = Color.White; }
+            else if (mauXe == "gray") { ten = "xám"; mau = Color.Gray; }
+            else if (mauXe == "grey_silver") { ten = "xám bạc"; mau = Color.Silver; }
+            else if (mauXe.Contains("blue")) { ten = "xanh nước biển"; mau = Color.Blue; }
+            else if (mauXe.Contains("red")) { ten = "đỏ"; mau = Color.Red; }
+            else if (mauXe.Contains("green")) { ten = "xanh lá cây"; mau = Color.Green; }
+            else if (mauXe.Contains("cyan")) { ten = "xanh lam"; mau = Color.Cyan; }
+            else if (mauXe.Contains("brown")) { ten = "nâu"; mau = Color.Brown; }
+            else if (mauXe.Contains("beige")) { ten = "be"; mau = Color.Beige; }
+            else if (mauXe.Contains("bordeaux")) { ten = "đỏ bordeaux"; mau = Color.Maroon; }
+            else if (mauXe.Contains("yellow")) { ten = "vàng"; mau = Color.Yellow; }
+            else if (mauXe.Contains("orange")) { ten = "cam"; mau = Color.Orange; }
+            else if (mauXe.Contains("purple") || mauXe.Contains("violet")) { ten = "tím"; mau = Color.Purple; }
+            else if (mauXe.Contains("pink")) { ten = "hồng"; mau = Color.Pink; }
+            SetColor(lblMauXe, swatchMauXe, oto ? ten : "", oto ? mau : Color.Empty); // chỉ nhận diện màu cho ô tô
+        }
+
+        static void SetColor(Label label, Panel swatch, string name, Color color)
+        {
+            label.Text = name == "" ? "—" : name;
+            swatch.Visible = !color.IsEmpty;
+            if (!color.IsEmpty) swatch.BackColor = color;
+        }
+
+        private Bitmap VeHinhChuNhatLenAnh(string pathFile)
+        {
+            Bitmap image;
+            using (var source = STM_AnNinh.Core.Reports.ReportImages.Load(pathFile))
+            {
+                if (source == null) return null;
+                image = new Bitmap(source);
+            }
+            using (var pen = new Pen(Color.Red, 4))
             using (Graphics g = Graphics.FromImage(image))
-            {
-                // Create font and brush.
-                Font drawFont = new Font("Arial", 40);
-                SolidBrush drawBrush = new SolidBrush(Color.Red);
-                g.DrawRectangle(penRed, objectBS.RecPhuongTien);
-            }
+                g.DrawRectangle(pen, objectBS.RecPhuongTien);
             return image;
-        }
-
-        private void picAnhDoiTuong_DoubleClick(object sender, EventArgs e)
-        {
-            if (picAnhToanCanh.Image != null)
-            {
-                frmViewImage frm = new frmViewImage();
-                frm.CurrentImage = picAnhToanCanh.Image;
-                frm.ShowDialog();
-            }
         }
 
         private void btnCopyAnh_Click(object sender, EventArgs e)
         {
             try
             {
-                if (System.IO.File.Exists(objectBS.PathImageToanCanh))
+                string anh = STM_AnNinh.Core.Reports.ReportImages.ToLocalFile(objectBS.PathImageToanCanh);
+                if (anh != "")
                 {
                     saveFileDialog1.FileName = objectBS.PathImageToanCanh.Substring(objectBS.PathImageToanCanh.LastIndexOf("\\") + 1);
                     if (saveFileDialog1.ShowDialog() == DialogResult.OK)
                     {
                         string copyAdrress = saveFileDialog1.FileName;
-                        System.IO.File.Copy(objectBS.PathImageToanCanh, copyAdrress);
+                        System.IO.File.Copy(anh, copyAdrress);
                     }
                 }
             }
@@ -205,183 +226,15 @@ namespace STM_AnNinh.Forms.Records
         }
         #endregion
 
-        private void btnBatZoom_Click(object sender, EventArgs e)
-        {
-            if (panelXemAnh.Visible == false)
-            {
-                panelXemAnh.Visible = true;
-                StaticPool.MoXemAnh(chromiumWebBrowser1, picAnhToanCanh.Image);
-                btnBatZoom.Text = "Tắt Zoom";
-                return;
-            }
-            else
-            {
-                panelXemAnh.Visible = false;
-                chromiumWebBrowser1.LoadUrl("file:///" + Application.StartupPath + "/XemAnh/XemAnh.html");
-                btnBatZoom.Text = "Bật Zoom";
-                return;
-            }
-        }
-
-        private void btnDacTinh_Click(object sender, EventArgs e)
-        {
-            panelDacTinh.Visible = !panelDacTinh.Visible;
-            if (panelDacTinh.Visible)
-            {
-                panelBienSoDen.Top = panelDacTinh.Top + panelDacTinh.Height + 2;
-
-                panelBienSoDen.Height = (panelXemAnh.Top + panelXemAnh.Height) - panelBienSoDen.Top - 2;
-            }
-            else
-            {
-                panelBienSoDen.Top = panelDacTinh.Top;
-
-                panelBienSoDen.Height = (panelXemAnh.Top + panelXemAnh.Height) - panelDacTinh.Top - 2;
-            }
-
-            #region  Màubiển
-            int mauBien = objectBS.MauBien;
-            string tenMaubien = "Biển trắng";
-            if (mauBien == 0)
-            {
-                tenMaubien = "Biển trắng";
-                lblMauBien.BackColor = Color.White;
-            }
-            else if (mauBien == 1)
-            {
-                tenMaubien = "Biển xanh";
-                lblMauBien.BackColor = Color.Blue;
-                lblMauBien.ForeColor = Color.White;
-            }
-            else if (mauBien == 2)
-            {
-                tenMaubien = "Biển đỏ";
-                lblMauBien.BackColor = Color.Green;
-                lblMauBien.ForeColor = Color.White;
-            }
-            else if (mauBien == 3)
-            {
-                tenMaubien = "Biển vàng";
-                lblMauBien.BackColor = Color.Yellow;
-            }
-            lblMauBien.Text = "Màu biển: " + tenMaubien;
-            #endregion
-
-            #region loaixe
-            string loaiXe = objectBS.LoaiXeByAI;
-            string tenloaixe = "Xe mô tô";
-            if (loaiXe == "motor")
-                tenloaixe = "Xe mô tô";
-            else if (loaiXe == "car")
-                tenloaixe = "Ôtô con";
-            else if (loaiXe == "truck")
-                tenloaixe = "Ôtô tải";
-            else if (loaiXe == "bus")
-                tenloaixe = "Khách/buýt";
-            lblLoaiXe.Text = "Loại xe: " + tenloaixe;
-            #endregion
-
-            #region mauxe
-            string mauXe = objectBS.MauXe;
-            if (tenloaixe.Contains("Ôtô"))
-            {
-                lblMauXe.ForeColor = Color.Black;
-                string tenmauxe = "";
-                if (mauXe == "black")//Đen
-                {
-                    tenmauxe = "Đen";
-                    lblMauXe.BackColor = Color.Black;
-                    lblMauXe.ForeColor = Color.White;
-                }
-                else if (mauXe == "white")//trang
-                {
-                    tenmauxe = "trắng";
-                    lblMauXe.BackColor = Color.White;
-                }
-                else if (mauXe == "gray")//xam
-                {
-                    tenmauxe = "xám";
-                    lblMauXe.BackColor = Color.Gray;
-                }
-                else if (mauXe == "grey_silver")//xam
-                {
-                    tenmauxe = "xám bạc";
-                    lblMauXe.BackColor = Color.Gray;
-                }
-                else if (mauXe.Contains("blue"))//Xanh nước biển
-                {
-                    tenmauxe = "xanh nước biển";
-                    lblMauXe.BackColor = Color.Blue;
-                }
-                else if (mauXe.Contains("red"))//do
-                {
-                    tenmauxe = "đỏ";
-                    lblMauXe.BackColor = Color.Red;
-                }
-                else if (mauXe.Contains("green"))//Xanh lá cây
-                {
-                    tenmauxe = "xanh lá cây";
-                    lblMauXe.BackColor = Color.Green;
-                }
-                else if (mauXe.Contains("cyan"))//Xanh lam
-                {
-                    tenmauxe = "xanh lam";
-                    lblMauXe.BackColor = Color.Cyan;
-                }
-                else if (mauXe.Contains("brown"))//Nau
-                {
-                    tenmauxe = "nâu";
-                    lblMauXe.BackColor = Color.Brown;
-                }
-                else if (mauXe.Contains("beige"))//Be
-                {
-                    tenmauxe = "be";
-                    lblMauXe.BackColor = Color.Beige;
-                }
-                else if (mauXe.Contains("bordeaux"))//Đỏ booc-đô
-                {
-                    tenmauxe = "đỏ bordeaux";
-                    lblMauXe.BackColor = Color.Maroon;
-                }
-                else if (mauXe.Contains("yellow"))//vang
-                {
-                    tenmauxe = "vàng";
-                    lblMauXe.BackColor = Color.Yellow;
-                }
-                else if (mauXe.Contains("orange"))//cam
-                {
-                    tenmauxe = "cam";
-                    lblMauXe.BackColor = Color.Orange;
-                }
-                else if (mauXe.Contains("purple") || mauXe.Contains("violet"))//tim
-                {
-                    tenmauxe = "tím";
-                    lblMauXe.BackColor = Color.Purple;
-                }
-                else if (mauXe.Contains("pink"))//hong
-                {
-                    tenmauxe = "hồng";
-                    lblMauXe.BackColor = Color.Pink;
-                }
-
-                lblMauXe.Visible = true;
-                lblMauXe.Text = "Màu xe: " + tenmauxe;
-            }
-            else
-                lblMauXe.Visible = false;
-            #endregion
-        }
-
+        /// <summary>Bấm ảnh biển số: xem lớn ảnh toàn cảnh / ảnh biển (lăn chuột để phóng).</summary>
         private void picBienSo_Click(object sender, EventArgs e)
         {
-            if (System.IO.File.Exists(objectBS.PathImageToanCanh))
+            var images = new[]
             {
-                /// Hiển thị và copy ảnh gốc
-                Image img = Bitmap.FromFile(objectBS.PathImageToanCanh);
-                frmViewImage frm = new frmViewImage();
-                frm.CurrentImage = img;
-                frm.ShowDialog();
-            }
+                new KeyValuePair<string, string>(ReportText.T("Ảnh toàn cảnh", "Overview"), objectBS.PathImageToanCanh),
+                new KeyValuePair<string, string>(ReportText.T("Ảnh biển số", "Plate"), objectBS.PathImageAIObj),
+            };
+            using (var frm = new ImageViewerForm(objectBS.BienSo + " - " + objectBS.TenCam + " - " + objectBS.EventDateTime.ToString("dd/MM/yyyy HH:mm:ss"), images)) frm.ShowDialog(this);
         }
 
         private void btnXacNhanXuLy_Click(object sender, EventArgs e)
@@ -412,9 +265,6 @@ namespace STM_AnNinh.Forms.Records
             return;
         }
 
-        private void label3_Click(object sender, EventArgs e)
-        {
-        }
         private void btnAdd_Click(object sender, EventArgs e)
         {
             try
@@ -430,11 +280,10 @@ namespace STM_AnNinh.Forms.Records
                 {
                     if (AppState.configs.currentUser.Has("employee.create"))
                     {
-                        btnDacTinh_Click(sender, e);
                         frmChiTietXeCB frm = new frmChiTietXeCB();
                         frm.PlateNumber = lblBienSo.Text;
-                        frm.VehicleType = LayGiaTriSauDauHaiCham(lblLoaiXe.Text);
-                        frm.VehicleColor = LayGiaTriSauDauHaiCham(lblMauXe.Text);
+                        frm.VehicleType = lblLoaiXe.Text;
+                        frm.VehicleColor = lblMauXe.Text == "—" ? "" : lblMauXe.Text;
                         if (checkStatus == 0)
                             frm.IsXeBienSoDen = true;
                         else frm.IsXeBienSoDen = false;
@@ -511,15 +360,6 @@ namespace STM_AnNinh.Forms.Records
                 Configuration.logger.Error(ex.ToString());
                 MessageBox.Show("Không thêm được đối tượng: " + ex.Message, StaticPool.Information, MessageBoxButtons.OK, MessageBoxIcon.Warning);
             }
-        }
-
-        // Lấy phần sau dấu ':' của nhãn dạng "Loại xe: Ôtô con". Không có ':' thì trả về chuỗi rỗng
-        // (trước đây Split(':')[1] ném IndexOutOfRange và bị nuốt lỗi nên bấm nút không thấy gì).
-        private static string LayGiaTriSauDauHaiCham(string text)
-        {
-            if (string.IsNullOrEmpty(text)) return "";
-            int i = text.IndexOf(':');
-            return i < 0 ? "" : text.Substring(i + 1).Trim();
         }
     }
 }

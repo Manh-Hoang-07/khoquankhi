@@ -33,7 +33,7 @@ namespace STM_AnNinh.Forms.Records
             btnClose.Text = en ? "Close" : "Đóng";
             btnSuaDiaDiem.Text = en ? "Edit location" : "Sửa địa điểm";
             btnXoaDiaDiem.Text = en ? "Delete location" : "Xóa địa điểm";
-            listDiaDiem.DoubleClick += (s, e) => btnSuaDiaDiem_Click(s, e);
+            listDiaDiem.DoubleClick += (s, e) => { if (btnSuaDiaDiem.Enabled) btnSuaDiaDiem_Click(s, e); };
             listDiaDiem.SelectedIndexChanged += (s, e) => UpdateCount();
         }
 
@@ -47,6 +47,11 @@ namespace STM_AnNinh.Forms.Records
 
         private void frmDuLieuHeThong_Load(object sender, EventArgs e)
         {
+            // không có quyền thì chỉ xem: khóa các nút thêm / sửa / xóa / lưu (bấm đúp gọi qua nút nên cũng bị chặn)
+            if (!AppState.configs.Can("checkpoint.manage"))
+                foreach (Button b in new[] { btnThemDiaDiem, btnSuaDiaDiem, btnXoaDiaDiem, btnThemLich, btnSuaLich, btnXoaLich, btnThem, btnSua, btnXoa, btnSave, btnLuu })
+                    b.Enabled = false;
+
             for (int i = 0; i < AppState.configs.dsPhongBan.Count; i++)
             {
                 listPhongBan.Items.Add(AppState.configs.dsPhongBan[i]);
@@ -713,7 +718,7 @@ namespace STM_AnNinh.Forms.Records
 
         private void dataGridViewLichMoCua_CellDoubleClick(object sender, DataGridViewCellEventArgs e)
         {
-            btnSuaLich_Click(null, null);
+            if (btnSuaLich.Enabled) btnSuaLich_Click(null, null);
         }
 
         private void resetLichMoCua()
@@ -1327,7 +1332,7 @@ namespace STM_AnNinh.Forms.Records
 
         private void dataGridViewT2_CellDoubleClick(object sender, DataGridViewCellEventArgs e)
         {
-            btnSua_Click(null, null);
+            if (btnSua.Enabled) btnSua_Click(null, null);
         }
 
         private void label28_Click(object sender, EventArgs e)

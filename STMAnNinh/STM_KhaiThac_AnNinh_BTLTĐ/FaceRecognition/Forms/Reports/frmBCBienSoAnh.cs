@@ -23,9 +23,13 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports
 {
     public partial class frmBCBienSoAnh : Form
     {
+        // khoảng thời gian đang tìm kiếm
+        DateTime rangeFrom = DateTime.Now, rangeTo = DateTime.Now;
         public frmBCBienSoAnh()
         {
             InitializeComponent();
+            STM_KhaiThac_AnNinh.Controls.Reports.ReportUi.FitHeight(panelFilter, flowFilter);
+            STM_KhaiThac_AnNinh.Controls.Reports.ReportUi.BindSortButton(btnSort, menuSort, cbxSapXep);
             Lang.Apply(this);
             Text = ReportText.T("Báo cáo ảnh biển số", "License plate photo report");
             lblTieuDe.Text = ReportText.T("Danh sách ảnh biển số", "License plate photos");
@@ -118,10 +122,8 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports
                 MessageBox.Show(ReportText.T("Thời gian bắt đầu phải trước thời gian kết thúc.", "Start time must be before end time."), StaticPool.Information, MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
             }
-            dtpDateFrom.Value = time.From.Date;
-            dtpTimeFrom.Value = time.From;
-            dtpDateTo.Value = time.To.Date;
-            dtpTimeTo.Value = time.To;
+            rangeFrom = time.From;
+            rangeTo = time.To;
             try
             {
                 
@@ -139,8 +141,8 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports
                 indexChonSapXep = cbxSapXep.SelectedIndex;
                 phienTimKiem++;
 
-                dateFrom_BS = Convert.ToDateTime(dtpDateFrom.Value.ToString("yyyy/MM/dd") + " " + dtpTimeFrom.Value.ToString("HH:mm:ss"));
-                dateTo_BS = Convert.ToDateTime(dtpDateTo.Value.ToString("yyyy/MM/dd") + " " + dtpTimeTo.Value.ToString("HH:mm:ss"));
+                dateFrom_BS = rangeFrom;
+                dateTo_BS = rangeTo;
 
                 #region Chọn camera
                 if (cbxCamera.SelectedIndex > 0)//không phải tất cả
@@ -404,8 +406,8 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports
 
 
 
-                dateFrom_timkiem = Convert.ToDateTime(dtpDateFrom.Value.ToString("yyyy/MM/dd") + " " + dtpTimeFrom.Value.ToString("HH:mm:ss"));
-                dateTo_timkiem = Convert.ToDateTime(dtpDateTo.Value.ToString("yyyy/MM/dd") + " " + dtpTimeTo.Value.ToString("HH:mm:ss"));
+                dateFrom_timkiem = rangeFrom;
+                dateTo_timkiem = rangeTo;
 
                 #region Tinh toan so thang giua dieu kien tim kiem
 

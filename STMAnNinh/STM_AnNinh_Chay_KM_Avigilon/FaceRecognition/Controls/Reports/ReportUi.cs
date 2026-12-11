@@ -99,5 +99,25 @@ namespace STM_AnNinh.Controls.Reports
         {
             return new ComboBox { DropDownStyle = ComboBoxStyle.DropDownList, Width = width, Margin = new Padding(2, 2, 2, 0) };
         }
+
+        /// <summary>Vẽ mũi tên xổ xuống (chevron) sát mép phải của nút có menu (gọi trong sự kiện Paint của nút).</summary>
+        public static void DrawDropDownArrow(object sender, PaintEventArgs e)
+        {
+            var b = (Control)sender;
+            int cx = b.Width - 13, cy = b.Height / 2;
+            var g = e.Graphics;
+            var mode = g.SmoothingMode;
+            g.SmoothingMode = System.Drawing.Drawing2D.SmoothingMode.AntiAlias;
+            using (var pen = new Pen(b.Enabled ? Color.FromArgb(95, 104, 116) : Color.Silver, 1.6f))
+                g.DrawLines(pen, new[] { new PointF(cx - 4, cy - 2), new PointF(cx, cy + 2), new PointF(cx + 4, cy - 2) });
+            g.SmoothingMode = mode;
+        }
+
+        /// <summary>Đường kẻ mảnh ở mép dưới thanh lọc, tách khỏi bảng kết quả.</summary>
+        public static void DrawBottomLine(Control c, Graphics g)
+        {
+            using (var pen = new Pen(Color.FromArgb(222, 226, 232)))
+                g.DrawLine(pen, 0, c.Height - 1, c.Width, c.Height - 1);
+        }
     }
 }

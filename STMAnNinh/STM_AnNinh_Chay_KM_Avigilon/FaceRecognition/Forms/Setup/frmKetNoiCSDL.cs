@@ -88,6 +88,8 @@ namespace STM_AnNinh.Forms.Setup
             txtPassES.Text = c.PassES;
             txtKeyES.Text = c.KeyES;
 
+            NapCauHinhVms(c.Video ?? new VideoPlaybackConfig());
+
             lblDuongDan.Text = "Tệp cấu hình: " + ConnectionConfigStore.FilePath;
             toolTip.SetToolTip(lblDuongDan, ConnectionConfigStore.FilePath);
             if (isStartup) btnHuy.Text = "Thoát";
@@ -127,6 +129,7 @@ namespace STM_AnNinh.Forms.Setup
             c.UserES = txtUserES.Text.Trim();
             c.PassES = txtPassES.Text;
             c.KeyES = txtKeyES.Text.Trim();
+            c.Video = BuildVideoConfig();
             return c;
         }
         #endregion
@@ -145,6 +148,7 @@ namespace STM_AnNinh.Forms.Setup
             grpKetNoi.Enabled = !value;
             grpMay.Enabled = !value;
             tabKhac.Enabled = !value;
+            tabVms.Enabled = !value;
             btnHuy.Enabled = !value;
             progressBar.Visible = value;
             UseWaitCursor = value;
@@ -439,6 +443,95 @@ namespace STM_AnNinh.Forms.Setup
             txtTenMayMoi.Clear();
             NapDanhSachMay(list, moi.Id);
             HienTrangThai("Đã thêm máy xử lý số " + moi.Id + " (" + ten + ").", MauOk);
+        }
+        #endregion
+
+        #region VMS (xem video)
+        void NapCauHinhVms(VideoPlaybackConfig v)
+        {
+            txtVmsHost.Text = v.VmsDbHost;
+            numVmsPort.Value = Clamp(v.VmsDbPort, numVmsPort);
+            txtVmsDbName.Text = v.VmsDbName;
+            txtVmsDbUser.Text = v.VmsDbUsername;
+            txtVmsDbPass.Text = v.VmsDbPassword;
+            txtVmsUser.Text = v.VmsUser;
+            txtVmsPass.Text = v.VmsPassword;
+            txtVlcPath.Text = v.VlcPath;
+            numGiayTruoc.Value = Clamp(v.SecondsBefore, numGiayTruoc);
+            numGiaySau.Value = Clamp(v.SecondsAfter, numGiaySau);
+        }
+
+        /// <summary>Bản mới của mục "video" (không sửa cấu hình đang dùng); null nếu chưa từng cấu hình và vẫn để trống.</summary>
+        VideoPlaybackConfig BuildVideoConfig()
+        {
+            if (original.Video == null && txtVmsHost.Text.Trim().Length == 0 && txtVmsDbName.Text.Trim().Length == 0 &&
+                txtVmsPass.Text.Length == 0 && txtVlcPath.Text.Trim().Length == 0)
+                return null;
+
+            return new VideoPlaybackConfig
+            {
+                VmsDbHost = txtVmsHost.Text.Trim(),
+                VmsDbPort = (int)numVmsPort.Value,
+                VmsDbName = txtVmsDbName.Text.Trim(),
+                VmsDbUsername = txtVmsDbUser.Text.Trim(),
+                VmsDbPassword = txtVmsDbPass.Text,
+                VmsUser = txtVmsUser.Text.Trim(),
+                VmsPassword = txtVmsPass.Text,
+                VlcPath = txtVlcPath.Text.Trim(),
+                SecondsBefore = (int)numGiayTruoc.Value,
+                SecondsAfter = (int)numGiaySau.Value,
+            };
+        }
+
+        private async void btnKiemTraVms_Click(object sender, EventArgs e)
+        {
+            VideoPlaybackConfig v = BuildVideoConfig();
+            if (v == null || !v.HasVmsDatabase || v.VmsDbUsername.Length == 0)
+            {
+                HienTrangThaiVms("Nhập đủ máy chủ, tên CSDL và tài khoản.", MauLoi);
+                return;
+            }
+
+            SetBusy(true);
+            HienTrangThaiVms("Đang kết nối...", SystemColors.ControlText);
+            string loi = null;
+            try
+            {
+                loi = await Task.Run(() =>
+                {
+                    string err;
+                    return new Db(v.ToPgOptions()).Ping(out err) ? null : err;
+                });
+            }
+            catch (Exception ex)
+            {
+                loi = ex.Message;
+            }
+            finally
+            {
+                SetBusy(false);
+            }
+
+            if (loi != null)
+                HienTrangThaiVms("Không kết nối được: " + loi, MauLoi);
+            else
+                HienTrangThaiVms("Kết nối thành công.", MauOk);
+        }
+
+        void HienTrangThaiVms(string text, Color color)
+        {
+            lblVmsTrangThai.Text = text;
+            lblVmsTrangThai.ForeColor = color;
+            toolTip.SetToolTip(lblVmsTrangThai, text);
+        }
+
+        private void btnChonVlc_Click(object sender, EventArgs e)
+        {
+            using (var dlg = new OpenFileDialog { Filter = "vlc.exe|vlc.exe|Chương trình (*.exe)|*.exe" })
+            {
+                if (dlg.ShowDialog(this) == DialogResult.OK)
+                    txtVlcPath.Text = dlg.FileName;
+            }
         }
         #endregion
 

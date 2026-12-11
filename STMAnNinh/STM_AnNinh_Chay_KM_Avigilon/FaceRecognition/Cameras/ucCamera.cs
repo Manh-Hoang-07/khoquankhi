@@ -751,304 +751,300 @@ namespace STM_AnNinh.Cameras
         {
             try
             {
-                //chỉ chụp ảnh xử lý camera từ 0->6 camera số 8 chạy đánh nhau dùng ứng dụng ngoài
-                if (indexCamera <= 9)
+                bool isTiepTuc = true;
+
+                if (isTiepTuc && !StaticPool.prepareToRestartOrShutdown)
                 {
-                    bool isTiepTuc = true;
+                    DateTime ngayGio = DateTime.Now;
 
-                    if (isTiepTuc && !StaticPool.prepareToRestartOrShutdown)
+                    Stopwatch st = new Stopwatch();
+                    st.Start();
+
+                    if (currentCamera.FPS >= 1)
                     {
-                        DateTime ngayGio = DateTime.Now;
-
-                        Stopwatch st = new Stopwatch();
-                        st.Start();
-
-                        if (currentCamera.FPS >= 1)
+                        if (currentCamera.GPS != "" && !AppState.configs.isKichHienThongTinBS && !AppState.configs.isTamDungXuLyDoMoDSKhuonMatCanhBao)
                         {
-                            if (currentCamera.GPS != "" && !AppState.configs.isKichHienThongTinBS && !AppState.configs.isTamDungXuLyDoMoDSKhuonMatCanhBao)
+                            #region Kiểm tra xem camera đang được chọn sử dụng AI nào và check thời gian chụp gần nhất
+                            bool isCoChupAnhKM = false;
+                            bool isCoChupAnhDD = false;
+                            bool isCoChupAnhKC = false;
+                            bool isCoChupAnhBS = false;
+                            bool isCoChupAnhVungCam = false;
+                            bool isCoChupAnhDanhNhau = false;
+                            bool isCoChupAnhNga = false;
+                            bool isCoChupAnhRoiDi = false;
+
+                            if (hieuUngAIs.isNDKhuonMat)
                             {
-                                #region Kiểm tra xem camera đang được chọn sử dụng AI nào và check thời gian chụp gần nhất
-                                bool isCoChupAnhKM = false;
-                                bool isCoChupAnhDD = false;
-                                bool isCoChupAnhKC = false;
-                                bool isCoChupAnhBS = false;
-                                bool isCoChupAnhVungCam = false;
-                                bool isCoChupAnhDanhNhau = false;
-                                bool isCoChupAnhNga = false;
-                                bool isCoChupAnhRoiDi = false;
-
-                                if (hieuUngAIs.isNDKhuonMat)
+                                if (hieuUngAIs.timerKhuonMat == 0 || DateTime.UtcNow.Subtract(lastTimeXuLyKhuonMat).TotalMilliseconds >= hieuUngAIs.timerKhuonMat)
                                 {
-                                    if (hieuUngAIs.timerKhuonMat == 0 || DateTime.UtcNow.Subtract(lastTimeXuLyKhuonMat).TotalMilliseconds >= hieuUngAIs.timerKhuonMat)
-                                    {
-                                        lastTimeXuLyKhuonMat = DateTime.UtcNow;
-                                        isCoChupAnhKM = true;
-                                    }
+                                    lastTimeXuLyKhuonMat = DateTime.UtcNow;
+                                    isCoChupAnhKM = true;
                                 }
+                            }
 
-                                if (hieuUngAIs.isNDBienSo)
+                            if (hieuUngAIs.isNDBienSo)
+                            {
+                                if (hieuUngAIs.timerBienSo == 0 || DateTime.UtcNow.Subtract(lastTimeXuLyBienSo).TotalMilliseconds >= hieuUngAIs.timerBienSo)
                                 {
-                                    if (hieuUngAIs.timerBienSo == 0 || DateTime.UtcNow.Subtract(lastTimeXuLyBienSo).TotalMilliseconds >= hieuUngAIs.timerBienSo)
-                                    {
-                                        lastTimeXuLyBienSo = DateTime.UtcNow;
-                                        isCoChupAnhBS = true;
-                                    }
+                                    lastTimeXuLyBienSo = DateTime.UtcNow;
+                                    isCoChupAnhBS = true;
                                 }
+                            }
 
-                                if (hieuUngAIs.isDamDong)
+                            if (hieuUngAIs.isDamDong)
+                            {
+                                if (DateTime.UtcNow.Subtract(lastTimeXuLyDamDong).TotalMilliseconds >= hieuUngAIs.timerDamDong)
                                 {
-                                    if (DateTime.UtcNow.Subtract(lastTimeXuLyDamDong).TotalMilliseconds >= hieuUngAIs.timerDamDong)
-                                    {
-                                        lastTimeXuLyDamDong = DateTime.UtcNow;
-                                        isCoChupAnhDD = true;
-                                    }
+                                    lastTimeXuLyDamDong = DateTime.UtcNow;
+                                    isCoChupAnhDD = true;
                                 }
-                                if (hieuUngAIs.isVungCam)
+                            }
+                            if (hieuUngAIs.isVungCam)
+                            {
+                                bool isTiepTucNhanDienVC = false;
+                                if (RangeTimesVungCam.Count > 0)
                                 {
-                                    bool isTiepTucNhanDienVC = false;
-                                    if (RangeTimesVungCam.Count > 0)
+                                    TimeSpan now = DateTime.Now.TimeOfDay;
+                                    foreach (var item in RangeTimesVungCam)
                                     {
-                                        TimeSpan now = DateTime.Now.TimeOfDay;
-                                        foreach (var item in RangeTimesVungCam)
+                                        if (now >= item.From && now <= item.To)
                                         {
-                                            if (now >= item.From && now <= item.To)
-                                            {
-                                                isTiepTucNhanDienVC = true;
-                                                break;
-                                            }
-                                        }
-                                    }
-                                    else isTiepTucNhanDienVC = true;
-
-                                    if (isTiepTucNhanDienVC)
-                                    {
-                                        if (DateTime.UtcNow.Subtract(lastTimeXuLyVungCam).TotalMilliseconds >= hieuUngAIs.timerVungCam)
-                                        {
-                                            lastTimeXuLyVungCam = DateTime.UtcNow;
-                                            isCoChupAnhVungCam = true;
+                                            isTiepTucNhanDienVC = true;
+                                            break;
                                         }
                                     }
                                 }
+                                else isTiepTucNhanDienVC = true;
 
-                                if (hieuUngAIs.isDanhNhau)
+                                if (isTiepTucNhanDienVC)
                                 {
-                                    if (DateTime.UtcNow.Subtract(lastTimeXuLyDanhNhau).TotalMilliseconds >= hieuUngAIs.timerDanhNhau)
+                                    if (DateTime.UtcNow.Subtract(lastTimeXuLyVungCam).TotalMilliseconds >= hieuUngAIs.timerVungCam)
                                     {
-                                        lastTimeXuLyDanhNhau = DateTime.UtcNow;
-                                        isCoChupAnhDanhNhau = true;
-                                    }
-                                }
-                                if (hieuUngAIs.isChay)
-                                {
-                                    if (DateTime.UtcNow.Subtract(lastTimeXuLyChay).TotalMilliseconds >= hieuUngAIs.timerKhoiChay && DateTime.UtcNow.Subtract(lastTimeCoChay).TotalSeconds >= hieuUngAIs.tgKhoaGiua2CBKhoiChayLienTiep)
-                                    {
-                                        // camera đang có lượt khói cháy chờ AI thì bỏ lượt này
-                                        if (Volatile.Read(ref khoiChayDangCho) == 0)
-                                        {
-                                            lastTimeXuLyChay = DateTime.UtcNow;
-                                            isCoChupAnhKC = true;
-                                        }
-                                    }
-                                }
-                                if (hieuUngAIs.isNga)
-                                {
-                                    if (DateTime.UtcNow.Subtract(lastTimeXuLyNga).TotalMilliseconds >= hieuUngAIs.timerNga)
-                                    {
-                                        lastTimeXuLyNga = DateTime.UtcNow;
-                                        isCoChupAnhNga = true;
-                                    }
-                                }
-                                if (hieuUngAIs.isRoiDi)
-                                {
-                                    if (DateTime.UtcNow.Subtract(lastTimeXuLyRoiDi).TotalMilliseconds >= hieuUngAIs.timerRoiDi)
-                                    {
-                                        lastTimeXuLyRoiDi = DateTime.UtcNow;
-                                        isCoChupAnhRoiDi = true;
-                                    }
-                                }
-                                #endregion
-
-                                // Nếu thỏa mãn điều kiện check có sử dụng AI và thời gian chụp sẽ thực hiện chụp ảnh để đưa vào xử lý AI
-                                if (isCoChupAnhKM || isCoChupAnhDD || isCoChupAnhKC || isCoChupAnhBS || isCoChupAnhVungCam || isCoChupAnhDanhNhau || isCoChupAnhNga || isCoChupAnhRoiDi)
-                                {
-                                    // create image folder
-                                    string imageFolder = AppState.configs.CreateImageFolder("Cam" + currentCamera.ID);
-                                    string anhGoc = imageFolder + "\\" + ngayGio.ToString("HHmmss_fff") + "_Cam" + currentCamera.ID.ToString() + "_View100ID_" + currentCamera.Chanel.ToString() + "_" + hieuUngAIs.maSoDiemGS.ToString() + "_" + hieuUngAIs.maSoHuongGS.ToString() + "BBAI.jpg";
-                                    if (System.Windows.Forms.Application.ProductName.ToUpper().Contains("KM"))
-                                    {
-                                        anhGoc = imageFolder + "\\" + ngayGio.ToString("HHmmss_fff") + "_KM_Cam" + currentCamera.ID.ToString() + "_View100ID_" + currentCamera.Chanel.ToString() + "_" + hieuUngAIs.maSoDiemGS.ToString() + "_" + hieuUngAIs.maSoHuongGS.ToString() + "BBAI.jpg";
-                                    }
-
-                                    // Capture ảnh từ video để chờ nhận dạng AI
-                                    bool checkLuuAnhGoc = false;
-                                    if (currentCamera.FPS >= 1)
-                                        checkLuuAnhGoc = LuuKhungHinhCuaCamera(anhGoc);
-
-                                    if (checkLuuAnhGoc)
-                                    {
-                                        FileChoXoa fileChoXoa = new FileChoXoa();
-                                        fileChoXoa.fileanh = anhGoc;
-                                        string anhTC = "";
-                                        //Kiểm tra có camera toàn cảnh thì chụp thêm camera toàn cảnh
-                                        if (hieuUngAIs.indexCamToanCanh >= 0)
-                                        {
-                                            anhTC = anhGoc + "TC.jpg";
-                                            bool checkLuuAnhTC = LuuKhungHinh(AppState.configs.cameras[hieuUngAIs.indexCamToanCanh], anhTC);
-                                            if (checkLuuAnhTC)
-                                            {
-                                                fileChoXoa.fileanhTC = anhTC;
-                                            }
-                                            else anhTC = "";
-                                        }
-
-                                        st.Stop();
-                                        st.Restart();
-
-                                        #region ndkm
-                                        if (isCoChupAnhKM)
-                                        {
-                                            fileChoXoa.isCoNDKM = true;
-
-                                            AnhChupNhanDang anhChupYeuCauNDKM = new AnhChupNhanDang();
-                                            anhChupYeuCauNDKM.pathAnhChup = anhGoc;
-                                            anhChupYeuCauNDKM.pathAnhChupTC = anhTC;
-                                            anhChupYeuCauNDKM.ngayGio = ngayGio;
-                                            anhChupYeuCauNDKM.CamID = currentCamera.ID;
-                                            anhChupYeuCauNDKM.CameraidTruyenveView100 = currentCamera.GateID;
-
-                                            await NhanDangKhuonMat(anhChupYeuCauNDKM);
-                                        }
-                                        #endregion
-
-                                        #region ndbs
-                                        if (isCoChupAnhBS)
-                                        {
-                                            fileChoXoa.isCoNDBS = true;
-
-                                            AnhChupNhanDang anhChupYeuCauNDBS = new AnhChupNhanDang();
-                                            anhChupYeuCauNDBS.pathAnhChup = anhGoc;
-                                            anhChupYeuCauNDBS.pathAnhChupTC = anhTC;
-                                            anhChupYeuCauNDBS.ngayGio = ngayGio;
-                                            anhChupYeuCauNDBS.CamID = currentCamera.ID;
-                                            anhChupYeuCauNDBS.CameraidTruyenveView100 = currentCamera.GateID;
-                                            Rectangle recGioiHan = new Rectangle(0, 0, 0, 0);
-
-                                            if (currentCamera.GetLPRRectangles() != null)
-                                            {
-                                                if (currentCamera.GetLPRRectangles().Length > 0)
-                                                {
-                                                    recGioiHan = currentCamera.GetLPRRectangles()[0];
-                                                }
-                                            }
-
-                                            Task.Run(() => NhanDangBienSo(anhChupYeuCauNDBS, recGioiHan));
-                                        }
-                                        #endregion
-
-                                        #region ndnguoi
-                                        if (isCoChupAnhDD || isCoChupAnhVungCam || isCoChupAnhRoiDi)
-                                        {
-                                            fileChoXoa.isCoNDVungCam = isCoChupAnhVungCam;
-                                            fileChoXoa.isCoNDDamDong = isCoChupAnhDD;
-                                            Rectangle recGioiHan = new Rectangle(0, 0, 0, 0);
-                                            if (currentCamera.GetLPRRectangles() != null)
-                                            {
-                                                if (currentCamera.GetLPRRectangles().Length > 0)
-                                                {
-                                                    recGioiHan = currentCamera.GetLPRRectangles()[0];
-                                                }
-                                            }
-
-                                            Task.Run(() => NhanDangAINguoi(isCoChupAnhVungCam, isCoChupAnhDD, isCoChupAnhRoiDi, anhGoc, ngayGio, recGioiHan));
-                                        }
-                                        #endregion
-
-                                        #region khói cháy
-                                        if (isCoChupAnhKC)
-                                        {
-                                            fileChoXoa.isCoNDChay = true;
-                                            Rectangle recGioiHan = new Rectangle(0, 0, 0, 0);
-
-                                            Rectangle[] cacVung;
-                                            if (hieuUngAIs.chiaNhoKhungHinh)
-                                            {
-                                                // chỉ đọc phần đầu file lấy kích thước, không giải mã cả ảnh
-                                                using (var luong = new FileStream(anhGoc, FileMode.Open, FileAccess.Read, FileShare.ReadWrite | FileShare.Delete))
-                                                using (Image image = Image.FromStream(luong, false, false))
-                                                {
-                                                    // Lấy thông số width và height
-                                                    int width = image.Width;
-                                                    int height = image.Height;
-                                                    cacVung = new Rectangle[]
-                                                    {
-                                                        new Rectangle(0, 0, (int)(width * 0.7), (int)(height * 0.7)),
-                                                        new Rectangle((int)(width * 0.3), 0, (int)(width * 0.7), (int)(height * 0.7)),
-                                                        new Rectangle((int)(width * 0.3), (int)(height * 0.3), (int)(width * 0.7), (int)(height * 0.7)),
-                                                        new Rectangle(0, (int)(height * 0.3), (int)(width * 0.7), (int)(height * 0.7))
-                                                    };
-                                                }
-                                            }
-                                            else
-                                            {
-                                                cacVung = new Rectangle[] { recGioiHan };
-                                            }
-                                            // ảnh gốc dùng chung với AI khác thì không xóa sớm (AI kia còn đọc), để worker dọn file xử lý sau
-                                            bool chiCoKhoiChay = !(isCoChupAnhKM || isCoChupAnhBS || isCoChupAnhVungCam || isCoChupAnhDD
-                                                || isCoChupAnhRoiDi || isCoChupAnhNga || isCoChupAnhDanhNhau);
-                                            GuiNhanDangKhoiChay(anhGoc, ngayGio, cacVung, hieuUngAIs.reCheck, hieuUngAIs.gioiHan, chiCoKhoiChay);
-                                        }
-                                        #endregion
-
-                                        #region nhận dạng ngã
-                                        if (isCoChupAnhNga)
-                                        {
-                                            fileChoXoa.isCoNDNga = true;
-                                            Rectangle recGioiHan = new Rectangle(0, 0, 0, 0);
-
-                                            if (hieuUngAIs.thuatToanNga == 0)
-                                                Task.Run(() => nhanDangNga(anhGoc, ngayGio, recGioiHan));
-                                            else if (hieuUngAIs.thuatToanNga == 1)
-                                                Task.Run(() => nhanDangNga_Nguoi_Only(anhGoc, ngayGio, recGioiHan));
-                                        }
-                                        #endregion
-
-                                        // Ở chế độ bình thường, mặc định file ảnh chụp sẽ được xóa đi
-                                        // Ở chế độ test, sẽ không xóa ảnh file ảnh chụp sẽ được lưu lại
-                                        // isTestKhongXoaAnh = false  ===> nghĩa là có thêm ảnh vào hàng đợi để xóa
-                                        // isTestKhongXoaAnh =  true  ===> nghĩa là ko thêm ảnh vào để xóa
-                                        if (!AppState.configs.isTestKhongXoaAnh)
-                                        {
-                                            // danh sách quá dài (worker dọn bị chậm): dọn bớt các ảnh đã đủ tuổi thay vì bỏ rơi cả danh sách
-                                            if (listFileChoXoas.Count > 1000)
-                                            {
-                                                DonFileChoXoa(10);
-                                            }
-                                            listFileChoXoas.TryAdd(fileChoXoa, DateTime.Now);
-                                        }
-                                    }
-                                    else
-                                    {
-                                        // Lưu ảnh không thành công
-                                        st.Stop();
-                                        LogInfo_Debug("CAM: " + currentCamera.ID + "-" + currentCamera.Name + " ===> capture failed, " + st.ElapsedMilliseconds + " (ms)," + ngayGio.ToString("dd/MM/yyyy HH:mm:ss.fff"));
-                                        st.Restart();
+                                        lastTimeXuLyVungCam = DateTime.UtcNow;
+                                        isCoChupAnhVungCam = true;
                                     }
                                 }
                             }
-                        }
 
-                        st.Stop();
-                        if(AppState.configs.thoigianStartPhanMem.AddMinutes(2) < DateTime.Now && AppState.configs.gioiHanTongThoiGianNhanDang > 2000 && st.ElapsedMilliseconds > AppState.configs.gioiHanTongThoiGianNhanDang)
-                        {
-                            ////LogInfo_Debug("CAM: " + currentCamera.ID + "-" + currentCamera.Name + " ===> end processing, total time: " + st.ElapsedMilliseconds.ToString() + " ms");
-                            ////StaticPool.prepareToRestartOrShutdown = true;
-                            ////StaticPool.isRestartAppByError = true;
-                            Configuration.logger.Information("Khởi động lại camera vì lỗi tổng thời gian nhận dạng " + st.ElapsedMilliseconds.ToString() + "/" + AppState.configs.gioiHanTongThoiGianNhanDang);
-                            AppState.configs.thoigianTamHoanXuLy = DateTime.Now.AddSeconds(10);
+                            if (hieuUngAIs.isDanhNhau)
+                            {
+                                if (DateTime.UtcNow.Subtract(lastTimeXuLyDanhNhau).TotalMilliseconds >= hieuUngAIs.timerDanhNhau)
+                                {
+                                    lastTimeXuLyDanhNhau = DateTime.UtcNow;
+                                    isCoChupAnhDanhNhau = true;
+                                }
+                            }
+                            if (hieuUngAIs.isChay)
+                            {
+                                if (DateTime.UtcNow.Subtract(lastTimeXuLyChay).TotalMilliseconds >= hieuUngAIs.timerKhoiChay && DateTime.UtcNow.Subtract(lastTimeCoChay).TotalSeconds >= hieuUngAIs.tgKhoaGiua2CBKhoiChayLienTiep)
+                                {
+                                    // camera đang có lượt khói cháy chờ AI thì bỏ lượt này
+                                    if (Volatile.Read(ref khoiChayDangCho) == 0)
+                                    {
+                                        lastTimeXuLyChay = DateTime.UtcNow;
+                                        isCoChupAnhKC = true;
+                                    }
+                                }
+                            }
+                            if (hieuUngAIs.isNga)
+                            {
+                                if (DateTime.UtcNow.Subtract(lastTimeXuLyNga).TotalMilliseconds >= hieuUngAIs.timerNga)
+                                {
+                                    lastTimeXuLyNga = DateTime.UtcNow;
+                                    isCoChupAnhNga = true;
+                                }
+                            }
+                            if (hieuUngAIs.isRoiDi)
+                            {
+                                if (DateTime.UtcNow.Subtract(lastTimeXuLyRoiDi).TotalMilliseconds >= hieuUngAIs.timerRoiDi)
+                                {
+                                    lastTimeXuLyRoiDi = DateTime.UtcNow;
+                                    isCoChupAnhRoiDi = true;
+                                }
+                            }
+                            #endregion
+
+                            // Nếu thỏa mãn điều kiện check có sử dụng AI và thời gian chụp sẽ thực hiện chụp ảnh để đưa vào xử lý AI
+                            if (isCoChupAnhKM || isCoChupAnhDD || isCoChupAnhKC || isCoChupAnhBS || isCoChupAnhVungCam || isCoChupAnhDanhNhau || isCoChupAnhNga || isCoChupAnhRoiDi)
+                            {
+                                // create image folder
+                                string imageFolder = AppState.configs.CreateImageFolder("Cam" + currentCamera.ID);
+                                string anhGoc = imageFolder + "\\" + ngayGio.ToString("HHmmss_fff") + "_Cam" + currentCamera.ID.ToString() + "_View100ID_" + currentCamera.Chanel.ToString() + "_" + hieuUngAIs.maSoDiemGS.ToString() + "_" + hieuUngAIs.maSoHuongGS.ToString() + "BBAI.jpg";
+                                if (System.Windows.Forms.Application.ProductName.ToUpper().Contains("KM"))
+                                {
+                                    anhGoc = imageFolder + "\\" + ngayGio.ToString("HHmmss_fff") + "_KM_Cam" + currentCamera.ID.ToString() + "_View100ID_" + currentCamera.Chanel.ToString() + "_" + hieuUngAIs.maSoDiemGS.ToString() + "_" + hieuUngAIs.maSoHuongGS.ToString() + "BBAI.jpg";
+                                }
+
+                                // Capture ảnh từ video để chờ nhận dạng AI
+                                bool checkLuuAnhGoc = false;
+                                if (currentCamera.FPS >= 1)
+                                    checkLuuAnhGoc = LuuKhungHinhCuaCamera(anhGoc);
+
+                                if (checkLuuAnhGoc)
+                                {
+                                    FileChoXoa fileChoXoa = new FileChoXoa();
+                                    fileChoXoa.fileanh = anhGoc;
+                                    string anhTC = "";
+                                    //Kiểm tra có camera toàn cảnh thì chụp thêm camera toàn cảnh
+                                    if (hieuUngAIs.indexCamToanCanh >= 0)
+                                    {
+                                        anhTC = anhGoc + "TC.jpg";
+                                        bool checkLuuAnhTC = LuuKhungHinh(AppState.configs.cameras[hieuUngAIs.indexCamToanCanh], anhTC);
+                                        if (checkLuuAnhTC)
+                                        {
+                                            fileChoXoa.fileanhTC = anhTC;
+                                        }
+                                        else anhTC = "";
+                                    }
+
+                                    st.Stop();
+                                    st.Restart();
+
+                                    #region ndkm
+                                    if (isCoChupAnhKM)
+                                    {
+                                        fileChoXoa.isCoNDKM = true;
+
+                                        AnhChupNhanDang anhChupYeuCauNDKM = new AnhChupNhanDang();
+                                        anhChupYeuCauNDKM.pathAnhChup = anhGoc;
+                                        anhChupYeuCauNDKM.pathAnhChupTC = anhTC;
+                                        anhChupYeuCauNDKM.ngayGio = ngayGio;
+                                        anhChupYeuCauNDKM.CamID = currentCamera.ID;
+                                        anhChupYeuCauNDKM.CameraidTruyenveView100 = currentCamera.GateID;
+
+                                        await NhanDangKhuonMat(anhChupYeuCauNDKM);
+                                    }
+                                    #endregion
+
+                                    #region ndbs
+                                    if (isCoChupAnhBS)
+                                    {
+                                        fileChoXoa.isCoNDBS = true;
+
+                                        AnhChupNhanDang anhChupYeuCauNDBS = new AnhChupNhanDang();
+                                        anhChupYeuCauNDBS.pathAnhChup = anhGoc;
+                                        anhChupYeuCauNDBS.pathAnhChupTC = anhTC;
+                                        anhChupYeuCauNDBS.ngayGio = ngayGio;
+                                        anhChupYeuCauNDBS.CamID = currentCamera.ID;
+                                        anhChupYeuCauNDBS.CameraidTruyenveView100 = currentCamera.GateID;
+                                        Rectangle recGioiHan = new Rectangle(0, 0, 0, 0);
+
+                                        if (currentCamera.GetLPRRectangles() != null)
+                                        {
+                                            if (currentCamera.GetLPRRectangles().Length > 0)
+                                            {
+                                                recGioiHan = currentCamera.GetLPRRectangles()[0];
+                                            }
+                                        }
+
+                                        Task.Run(() => NhanDangBienSo(anhChupYeuCauNDBS, recGioiHan));
+                                    }
+                                    #endregion
+
+                                    #region ndnguoi
+                                    if (isCoChupAnhDD || isCoChupAnhVungCam || isCoChupAnhRoiDi)
+                                    {
+                                        fileChoXoa.isCoNDVungCam = isCoChupAnhVungCam;
+                                        fileChoXoa.isCoNDDamDong = isCoChupAnhDD;
+                                        Rectangle recGioiHan = new Rectangle(0, 0, 0, 0);
+                                        if (currentCamera.GetLPRRectangles() != null)
+                                        {
+                                            if (currentCamera.GetLPRRectangles().Length > 0)
+                                            {
+                                                recGioiHan = currentCamera.GetLPRRectangles()[0];
+                                            }
+                                        }
+
+                                        Task.Run(() => NhanDangAINguoi(isCoChupAnhVungCam, isCoChupAnhDD, isCoChupAnhRoiDi, anhGoc, ngayGio, recGioiHan));
+                                    }
+                                    #endregion
+
+                                    #region khói cháy
+                                    if (isCoChupAnhKC)
+                                    {
+                                        fileChoXoa.isCoNDChay = true;
+                                        Rectangle recGioiHan = new Rectangle(0, 0, 0, 0);
+
+                                        Rectangle[] cacVung;
+                                        if (hieuUngAIs.chiaNhoKhungHinh)
+                                        {
+                                            // chỉ đọc phần đầu file lấy kích thước, không giải mã cả ảnh
+                                            using (var luong = new FileStream(anhGoc, FileMode.Open, FileAccess.Read, FileShare.ReadWrite | FileShare.Delete))
+                                            using (Image image = Image.FromStream(luong, false, false))
+                                            {
+                                                // Lấy thông số width và height
+                                                int width = image.Width;
+                                                int height = image.Height;
+                                                cacVung = new Rectangle[]
+                                                {
+                                                    new Rectangle(0, 0, (int)(width * 0.7), (int)(height * 0.7)),
+                                                    new Rectangle((int)(width * 0.3), 0, (int)(width * 0.7), (int)(height * 0.7)),
+                                                    new Rectangle((int)(width * 0.3), (int)(height * 0.3), (int)(width * 0.7), (int)(height * 0.7)),
+                                                    new Rectangle(0, (int)(height * 0.3), (int)(width * 0.7), (int)(height * 0.7))
+                                                };
+                                            }
+                                        }
+                                        else
+                                        {
+                                            cacVung = new Rectangle[] { recGioiHan };
+                                        }
+                                        // ảnh gốc dùng chung với AI khác thì không xóa sớm (AI kia còn đọc), để worker dọn file xử lý sau
+                                        bool chiCoKhoiChay = !(isCoChupAnhKM || isCoChupAnhBS || isCoChupAnhVungCam || isCoChupAnhDD
+                                            || isCoChupAnhRoiDi || isCoChupAnhNga || isCoChupAnhDanhNhau);
+                                        GuiNhanDangKhoiChay(anhGoc, ngayGio, cacVung, hieuUngAIs.reCheck, hieuUngAIs.gioiHan, chiCoKhoiChay);
+                                    }
+                                    #endregion
+
+                                    #region nhận dạng ngã
+                                    if (isCoChupAnhNga)
+                                    {
+                                        fileChoXoa.isCoNDNga = true;
+                                        Rectangle recGioiHan = new Rectangle(0, 0, 0, 0);
+
+                                        if (hieuUngAIs.thuatToanNga == 0)
+                                            Task.Run(() => nhanDangNga(anhGoc, ngayGio, recGioiHan));
+                                        else if (hieuUngAIs.thuatToanNga == 1)
+                                            Task.Run(() => nhanDangNga_Nguoi_Only(anhGoc, ngayGio, recGioiHan));
+                                    }
+                                    #endregion
+
+                                    // Ở chế độ bình thường, mặc định file ảnh chụp sẽ được xóa đi
+                                    // Ở chế độ test, sẽ không xóa ảnh file ảnh chụp sẽ được lưu lại
+                                    // isTestKhongXoaAnh = false  ===> nghĩa là có thêm ảnh vào hàng đợi để xóa
+                                    // isTestKhongXoaAnh =  true  ===> nghĩa là ko thêm ảnh vào để xóa
+                                    if (!AppState.configs.isTestKhongXoaAnh)
+                                    {
+                                        // danh sách quá dài (worker dọn bị chậm): dọn bớt các ảnh đã đủ tuổi thay vì bỏ rơi cả danh sách
+                                        if (listFileChoXoas.Count > 1000)
+                                        {
+                                            DonFileChoXoa(10);
+                                        }
+                                        listFileChoXoas.TryAdd(fileChoXoa, DateTime.Now);
+                                    }
+                                }
+                                else
+                                {
+                                    // Lưu ảnh không thành công
+                                    st.Stop();
+                                    LogInfo_Debug("CAM: " + currentCamera.ID + "-" + currentCamera.Name + " ===> capture failed, " + st.ElapsedMilliseconds + " (ms)," + ngayGio.ToString("dd/MM/yyyy HH:mm:ss.fff"));
+                                    st.Restart();
+                                }
+                            }
                         }
-                        else
-                            LogInfo_Debug("CAM: " + currentCamera.ID + "-" + currentCamera.Name + " ===> end processing, total time: " + st.ElapsedMilliseconds.ToString() + " ms");
                     }
+
+                    st.Stop();
+                    if(AppState.configs.thoigianStartPhanMem.AddMinutes(2) < DateTime.Now && AppState.configs.gioiHanTongThoiGianNhanDang > 2000 && st.ElapsedMilliseconds > AppState.configs.gioiHanTongThoiGianNhanDang)
+                    {
+                        ////LogInfo_Debug("CAM: " + currentCamera.ID + "-" + currentCamera.Name + " ===> end processing, total time: " + st.ElapsedMilliseconds.ToString() + " ms");
+                        ////StaticPool.prepareToRestartOrShutdown = true;
+                        ////StaticPool.isRestartAppByError = true;
+                        Configuration.logger.Information("Khởi động lại camera vì lỗi tổng thời gian nhận dạng " + st.ElapsedMilliseconds.ToString() + "/" + AppState.configs.gioiHanTongThoiGianNhanDang);
+                        AppState.configs.thoigianTamHoanXuLy = DateTime.Now.AddSeconds(10);
+                    }
+                    else
+                        LogInfo_Debug("CAM: " + currentCamera.ID + "-" + currentCamera.Name + " ===> end processing, total time: " + st.ElapsedMilliseconds.ToString() + " ms");
                 }
             }
             catch (Exception ex)

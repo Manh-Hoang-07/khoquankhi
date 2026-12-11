@@ -23,9 +23,7 @@ namespace STM_AnNinh.Controls
                 objectBS = value;
                 HienChu();
 
-                string fileAnh = FileAnhHienThi(objectBS);
-                if (fileAnh != null)
-                    AppState.configs.LoadAnh(fileAnh, pictureBoxBSImage);
+                Configuration.ThayAnh(pictureBoxBSImage, NapAnhThuNho(objectBS));
             }
         }
 
@@ -42,38 +40,19 @@ namespace STM_AnNinh.Controls
         {
             try
             {
-                string fileAnh = FileAnhHienThi(ketQua);
-                if (fileAnh == null)
-                    return null;
-
-                using (var luong = new FileStream(fileAnh, FileMode.Open, FileAccess.Read, FileShare.ReadWrite | FileShare.Delete))
-                using (Image goc = Image.FromStream(luong))
+                // thử lần lượt: ảnh phương tiện, ảnh biển số, ảnh toàn cảnh
+                foreach (string fileAnh in new[] { ketQua.PathImagePhuongTien, ketQua.PathImageAIObj, ketQua.PathImageToanCanhVeHinh })
                 {
-                    Bitmap nho = new Bitmap(Math.Min(goc.Width, 320), Math.Min(goc.Height, 240), PixelFormat.Format32bppPArgb);
-                    using (Graphics g = Graphics.FromImage(nho))
-                    {
-                        g.InterpolationMode = InterpolationMode.HighQualityBilinear;
-                        g.DrawImage(goc, 0, 0, nho.Width, nho.Height);
-                    }
-                    return nho;
+                    Bitmap nho = STM_AnNinh.Core.Reports.ReportImages.LoadThumbnail(fileAnh, 320, 240);
+                    if (nho != null) return nho;
                 }
+                return null;
             }
             catch (Exception ex)
             {
                 Configuration.logger.Error(ex.ToString());
                 return null;
             }
-        }
-
-        private static string FileAnhHienThi(KetQuaObjectAI ketQua)
-        {
-            if (File.Exists(ketQua.PathImagePhuongTien))
-                return ketQua.PathImagePhuongTien;
-            if (File.Exists(ketQua.PathImageAIObj))
-                return ketQua.PathImageAIObj;
-            if (File.Exists(ketQua.PathImageToanCanhVeHinh))
-                return ketQua.PathImageToanCanhVeHinh;
-            return null;
         }
 
         private void HienChu()

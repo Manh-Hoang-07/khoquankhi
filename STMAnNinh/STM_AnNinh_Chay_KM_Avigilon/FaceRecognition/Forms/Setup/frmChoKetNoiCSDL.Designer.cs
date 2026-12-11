@@ -167,7 +167,6 @@ namespace STM_AnNinh.Forms.Setup
             this.AutoScaleDimensions = new System.Drawing.SizeF(7F, 15F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackColor = System.Drawing.SystemColors.Window;
-            this.ClientSize = new System.Drawing.Size(564, 260);
             this.ControlBox = false;
             this.Controls.Add(this.picCanhBao);
             this.Controls.Add(this.lblTieuDe);
@@ -184,6 +183,7 @@ namespace STM_AnNinh.Forms.Setup
             this.Name = "frmChoKetNoiCSDL";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Text = "CMS-AIS - Đang chờ kết nối cơ sở dữ liệu";
+            this.ClientSize = new System.Drawing.Size(564, 260);
             this.TopMost = true;
             this.FormClosing += new System.Windows.Forms.FormClosingEventHandler(this.frmChoKetNoiCSDL_FormClosing);
             this.Load += new System.EventHandler(this.frmChoKetNoiCSDL_Load);

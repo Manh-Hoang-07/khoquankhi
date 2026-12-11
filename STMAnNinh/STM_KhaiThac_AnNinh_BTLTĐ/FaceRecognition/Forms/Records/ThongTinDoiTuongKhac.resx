@@ -321,9 +321,6 @@
   <data name="&gt;&gt;btnEdit.ZOrder" xml:space="preserve">
     <value>3</value>
   </data>
-  <data name="btnXemCamera.TabIndex" type="System.Int32, mscorlib">
-    <value>265</value>
-  </data>
   <data name="picMatDoiTuong0.TabIndex" type="System.Int32, mscorlib">
     <value>29</value>
   </data>
@@ -341,9 +338,6 @@
   </data>
   <data name="&gt;&gt;picMatDoiTuong0.Parent" xml:space="preserve">
     <value>panel1</value>
-  </data>
-  <data name="&gt;&gt;btnXemCamera.Parent" xml:space="preserve">
-    <value>$this</value>
   </data>
   <data name="&gt;&gt;chromiumWebBrowser1.Type" xml:space="preserve">
     <value>CefSharp.WinForms.ChromiumWebBrowser, CefSharp.WinForms, Version=104.4.180.0, Culture=neutral, PublicKeyToken=40c4b6fc221f4138</value>
@@ -365,9 +359,6 @@
   </data>
   <data name="label1.Size" type="System.Drawing.Size, System.Drawing">
     <value>230, 31</value>
-  </data>
-  <data name="btnXemCamera.Size" type="System.Drawing.Size, System.Drawing">
-    <value>91, 31</value>
   </data>
   <data name="btnCopyAnh.TabIndex" type="System.Int32, mscorlib">
     <value>131</value>
@@ -408,9 +399,6 @@
   <data name="label1.Margin" type="System.Windows.Forms.Padding, System.Windows.Forms">
     <value>4, 0, 4, 0</value>
   </data>
-  <data name="btnXemCamera.Anchor" type="System.Windows.Forms.AnchorStyles, System.Windows.Forms">
-    <value>Top, Right</value>
-  </data>
   <data name="&gt;&gt;btnCopyAnhGoc.Name" xml:space="preserve">
     <value>btnCopyAnhGoc</value>
   </data>
@@ -437,9 +425,6 @@
   </data>
   <data name="picAnhDoiTuong.Size" type="System.Drawing.Size, System.Drawing">
     <value>1070, 751</value>
-  </data>
-  <data name="btnXemCamera.Text" xml:space="preserve">
-    <value>Mở camera</value>
   </data>
   <data name="&gt;&gt;lblBieuCam.Name" xml:space="preserve">
     <value>lblBieuCam</value>
@@ -510,9 +495,6 @@
   <data name="label1.TabIndex" type="System.Int32, mscorlib">
     <value>107</value>
   </data>
-  <data name="btnXemCamera.Font" type="System.Drawing.Font, System.Drawing">
-    <value>Microsoft Sans Serif, 9.75pt</value>
-  </data>
   <data name="&gt;&gt;btnDacTinh.ZOrder" xml:space="preserve">
     <value>1</value>
   </data>
@@ -531,14 +513,8 @@
   <data name="panelXemAnh.Size" type="System.Drawing.Size, System.Drawing">
     <value>1070, 751</value>
   </data>
-  <data name="&gt;&gt;btnXemCamera.ZOrder" xml:space="preserve">
-    <value>1</value>
-  </data>
   <data name="btnCopyAnhGoc.TabIndex" type="System.Int32, mscorlib">
     <value>264</value>
-  </data>
-  <data name="btnXemCamera.FlatStyle" type="System.Windows.Forms.FlatStyle, System.Windows.Forms">
-    <value>Flat</value>
   </data>
   <data name="btnDacTinh.Anchor" type="System.Windows.Forms.AnchorStyles, System.Windows.Forms">
     <value>Top, Right</value>
@@ -588,9 +564,6 @@
   <data name="lblGioiTinh.Text" xml:space="preserve">
     <value>Giới tính: ...</value>
   </data>
-  <data name="btnXemCamera.Visible" type="System.Boolean, mscorlib">
-    <value>False</value>
-  </data>
   <data name="&gt;&gt;lblBieuCam.Type" xml:space="preserve">
     <value>System.Windows.Forms.Label, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
@@ -602,9 +575,6 @@
   </data>
   <data name="lblTuoi.Location" type="System.Drawing.Point, System.Drawing">
     <value>4, 26</value>
-  </data>
-  <data name="&gt;&gt;btnXemCamera.Name" xml:space="preserve">
-    <value>btnXemCamera</value>
   </data>
   <data name="btnEdit.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
     <value>NoControl</value>
@@ -656,9 +626,6 @@
   </data>
   <data name="&gt;&gt;btnBatZoom.Name" xml:space="preserve">
     <value>btnBatZoom</value>
-  </data>
-  <data name="btnXemCamera.Location" type="System.Drawing.Point, System.Drawing">
-    <value>1049, 2</value>
   </data>
   <data name="&gt;&gt;lblBieuCam.ZOrder" xml:space="preserve">
     <value>3</value>
@@ -863,9 +830,6 @@
   </data>
   <data name="lblBieuCam.Font" type="System.Drawing.Font, System.Drawing">
     <value>Microsoft Sans Serif, 12pt</value>
-  </data>
-  <data name="&gt;&gt;btnXemCamera.Type" xml:space="preserve">
-    <value>System.Windows.Forms.Button, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;panel1.Type" xml:space="preserve">
     <value>System.Windows.Forms.Panel, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>

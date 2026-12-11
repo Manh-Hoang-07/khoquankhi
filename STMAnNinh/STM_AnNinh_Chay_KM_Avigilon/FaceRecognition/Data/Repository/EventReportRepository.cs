@@ -46,7 +46,7 @@ namespace STM_AnNinh.Data.Repository
     /// </summary>
     public sealed class EventReportRepository
     {
-        const string AiColumns = "id, event_time, event_type, camera_index, camera_name, alert_content, review_status, reviewer, review_note, image_file, original_image_file, processing_ip, latitude, longitude";
+        const string AiColumns = "id, event_time, event_type, camera_index, camera_name, point_code, alert_content, review_status, reviewer, review_note, image_file, original_image_file, processing_ip, latitude, longitude";
         const string FaceColumns = "id, event_time, camera_index, camera_name, employee_name, employee_code, department, is_match_success, display_match_score, note, image_file, original_image_file, processing_ip, latitude, longitude";
 
         readonly Db db;

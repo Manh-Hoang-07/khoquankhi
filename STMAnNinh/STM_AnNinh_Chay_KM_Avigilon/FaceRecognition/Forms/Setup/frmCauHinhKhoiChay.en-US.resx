@@ -118,7 +118,7 @@
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
   <data name="label1.Text" xml:space="preserve">
-    <value>Plate</value>
+    <value>s</value>
   </data>
   <data name="btnOK.Text" xml:space="preserve">
     <value>OK</value>
@@ -131,7 +131,7 @@
     <value>80, 32</value>
   </data>
   <data name="$this.Text" xml:space="preserve">
-    <value>Edit Plate Number</value>
+    <value>Smoke and fire alarm settings</value>
   </data>
   <data name="chkGioiHan.Text" xml:space="preserve">
     <value>Giới hạn khu vực phát hiện</value>
@@ -173,5 +173,8 @@
   </data>
   <data name="$this.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
     <value>NoControl</value>
+  </data>
+  <data name="lblSection.Text" xml:space="preserve">
+    <value>Smoke and fire alarm</value>
   </data>
 </root>

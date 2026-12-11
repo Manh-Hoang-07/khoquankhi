@@ -880,10 +880,7 @@
   <data name="icbTG_GioiThieu.Text" xml:space="preserve">
     <value>   About</value>
   </data>
-  <data name="icbTG_NgonNgu.Text" xml:space="preserve">
-    <value>   English</value>
-  </data>
-  <data name="icbTG_HoTroOnline.Text" xml:space="preserve">
+    <data name="icbTG_HoTroOnline.Text" xml:space="preserve">
     <value>   Online support</value>
   </data>
   <data name="icbTG_HDSD.Text" xml:space="preserve">

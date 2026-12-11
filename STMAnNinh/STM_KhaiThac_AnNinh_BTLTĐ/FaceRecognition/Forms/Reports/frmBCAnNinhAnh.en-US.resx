@@ -158,30 +158,6 @@
   <data name="toolStripPaging.Size" type="System.Drawing.Size, System.Drawing">
     <value>330, 25</value>
   </data>
-  <data name="labelFrom.Location" type="System.Drawing.Point, System.Drawing">
-    <value>93, 37</value>
-  </data>
-  <data name="labelFrom.Size" type="System.Drawing.Size, System.Drawing">
-    <value>40, 16</value>
-  </data>
-  <data name="labelFrom.Text" xml:space="preserve">
-    <value>From</value>
-  </data>
-  <data name="dtpDateTo.Location" type="System.Drawing.Point, System.Drawing">
-    <value>138, 59</value>
-  </data>
-  <data name="labelTo.Location" type="System.Drawing.Point, System.Drawing">
-    <value>111, 62</value>
-  </data>
-  <data name="labelTo.Size" type="System.Drawing.Size, System.Drawing">
-    <value>22, 16</value>
-  </data>
-  <data name="labelTo.Text" xml:space="preserve">
-    <value>To</value>
-  </data>
-  <data name="dtpDateFrom.Location" type="System.Drawing.Point, System.Drawing">
-    <value>138, 34</value>
-  </data>
   <data name="lblDieuKienTimKiem.Text" xml:space="preserve">
     <value>SEARCH CONDITIONS</value>
   </data>
@@ -205,12 +181,6 @@
   </data>
   <data name="label1.Text" xml:space="preserve">
     <value>Type</value>
-  </data>
-  <data name="dtpTimeFrom.Location" type="System.Drawing.Point, System.Drawing">
-    <value>267, 34</value>
-  </data>
-  <data name="dtpTimeTo.Location" type="System.Drawing.Point, System.Drawing">
-    <value>267, 59</value>
   </data>
   <data name="btnFind.Text" xml:space="preserve">
     <value>Search</value>

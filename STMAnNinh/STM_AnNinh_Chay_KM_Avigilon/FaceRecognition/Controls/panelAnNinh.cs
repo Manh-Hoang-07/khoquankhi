@@ -21,7 +21,7 @@ namespace STM_AnNinh.Controls
                 {
                     Configuration.ThayAnh(pictureBoxFaceImage, napSanAnh);
                 }
-                else if (File.Exists(objectAN.PathImageAIObj))
+                else if (!string.IsNullOrEmpty(objectAN.PathImageAIObj))
                 {
                     AppState.configs.LoadAnh(objectAN.PathImageAIObj, pictureBoxFaceImage);
                 }

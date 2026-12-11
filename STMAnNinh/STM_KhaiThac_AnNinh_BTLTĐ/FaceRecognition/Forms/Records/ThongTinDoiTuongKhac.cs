@@ -296,22 +296,5 @@ namespace STM_KhaiThac_AnNinh.Forms.Records
         }
         string tenCam = "";
         string rtspLink = "";
-        private void btnXemCamera_Click(object sender, EventArgs e)
-        {
-            if (!PermissionGuard.Demand(PermissionGuard.VideoView)) return;
-            try
-            {
-                ObjectCamera objectCamera = new ObjectCamera();
-                objectCamera.tenCam = tenCam;
-                objectCamera.linkRTSP = rtspLink;
-                frmViewCamera frm = new frmViewCamera();
-                frm.objectCamera = objectCamera;
-                frm.ShowDialog();
-            }
-            catch (Exception ex)
-            {
-                Configuration.logger.Error(ex.ToString());
-            }
-        }
     }
 }

@@ -117,25 +117,7 @@
   <resheader name="writer">
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
-  <data name="label16.Text" xml:space="preserve">
-    <value>LOCATIONS</value>
-  </data>
-  <data name="btnThemDiaDiem.Text" xml:space="preserve">
-    <value>Add</value>
-  </data>
-  <data name="btnSuaDiaDiem.Text" xml:space="preserve">
-    <value>Edit</value>
-  </data>
   <assembly alias="System.Drawing" name="System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" />
-  <data name="btnXoaDiaDiem.Size" type="System.Drawing.Size, System.Drawing">
-    <value>55, 28</value>
-  </data>
-  <data name="btnXoaDiaDiem.Text" xml:space="preserve">
-    <value>Delete</value>
-  </data>
-  <data name="tabPage1.Text" xml:space="preserve">
-    <value>Locations</value>
-  </data>
   <data name="label9.Text" xml:space="preserve">
     <value>GROUPS</value>
   </data>
@@ -172,67 +154,7 @@
   <data name="tabPage6.Text" xml:space="preserve">
     <value>Others</value>
   </data>
-  <data name="label36.Text" xml:space="preserve">
-    <value>DEPARTMENTS</value>
-  </data>
-  <data name="btnThemPhongBan.Text" xml:space="preserve">
-    <value>Add</value>
-  </data>
-  <data name="btnSuaPhongBan.Text" xml:space="preserve">
-    <value>Edit</value>
-  </data>
-  <data name="btnXoaPhongBan.Size" type="System.Drawing.Size, System.Drawing">
-    <value>56, 28</value>
-  </data>
-  <data name="btnXoaPhongBan.Text" xml:space="preserve">
-    <value>Delete</value>
-  </data>
-  <data name="tabPage3.Text" xml:space="preserve">
-    <value>Departments</value>
-  </data>
-  <data name="label28.Text" xml:space="preserve">
-    <value>POSITONS</value>
-  </data>
-  <data name="btnThemChucVu.Text" xml:space="preserve">
-    <value>Add</value>
-  </data>
-  <data name="btnSuaChucVu.Text" xml:space="preserve">
-    <value>Edit</value>
-  </data>
-  <data name="btnXoaChucVu.Size" type="System.Drawing.Size, System.Drawing">
-    <value>57, 28</value>
-  </data>
-  <data name="btnXoaChucVu.Text" xml:space="preserve">
-    <value>Delete</value>
-  </data>
-  <data name="tabPage4.Text" xml:space="preserve">
-    <value>Postions</value>
-  </data>
   <assembly alias="mscorlib" name="mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089" />
-  <data name="label3.Visible" type="System.Boolean, mscorlib">
-    <value>False</value>
-  </data>
-  <data name="label2.Visible" type="System.Boolean, mscorlib">
-    <value>False</value>
-  </data>
-  <data name="panelLichMoCua.Visible" type="System.Boolean, mscorlib">
-    <value>False</value>
-  </data>
-  <data name="dataGridViewLichMoCua.Visible" type="System.Boolean, mscorlib">
-    <value>False</value>
-  </data>
-  <data name="btnThemLich.Visible" type="System.Boolean, mscorlib">
-    <value>False</value>
-  </data>
-  <data name="btnSuaLich.Visible" type="System.Boolean, mscorlib">
-    <value>False</value>
-  </data>
-  <data name="btnXoaLich.Visible" type="System.Boolean, mscorlib">
-    <value>False</value>
-  </data>
-  <data name="tabPage5.Text" xml:space="preserve">
-    <value>Schedule</value>
-  </data>
   <data name="btnClose.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
     <value>
         iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAABGdBTUEAALGPC/xhBQAAACBjSFJNAAB6

@@ -47,28 +47,31 @@
             resources.ApplyResources(this.btnCancel, "btnCancel");
             this.btnCancel.DialogResult = System.Windows.Forms.DialogResult.Cancel;
             this.btnCancel.Name = "btnCancel";
-            this.btnCancel.Font = new System.Drawing.Font("Segoe UI", 9.5F);
+            this.btnCancel.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.btnCancel.FlatStyle = System.Windows.Forms.FlatStyle.Standard;
+            this.btnCancel.UseVisualStyleBackColor = true;
             this.btnCancel.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right;
             this.btnCancel.Location = new System.Drawing.Point(448, 11);
             this.btnCancel.Size = new System.Drawing.Size(88, 27);
-            this.btnCancel.UseVisualStyleBackColor = true;
             // 
             // btnOK
             // 
             resources.ApplyResources(this.btnOK, "btnOK");
             this.btnOK.DialogResult = System.Windows.Forms.DialogResult.OK;
             this.btnOK.Name = "btnOK";
-            this.btnOK.Font = new System.Drawing.Font("Segoe UI", 9.5F);
+            this.btnOK.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.btnOK.FlatStyle = System.Windows.Forms.FlatStyle.Standard;
+            this.btnOK.UseVisualStyleBackColor = true;
             this.btnOK.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right;
             this.btnOK.Location = new System.Drawing.Point(354, 11);
             this.btnOK.Size = new System.Drawing.Size(88, 27);
-            this.btnOK.UseVisualStyleBackColor = true;
             this.btnOK.Click += new System.EventHandler(this.btnOK_Click);
             // 
             // chkThu2
             // 
             resources.ApplyResources(this.chkThu2, "chkThu2");
             this.chkThu2.Name = "chkThu2";
+            this.chkThu2.FlatStyle = System.Windows.Forms.FlatStyle.Standard;
             this.chkThu2.Location = new System.Drawing.Point(12, 29);
             this.chkThu2.UseVisualStyleBackColor = true;
             // 
@@ -76,6 +79,7 @@
             // 
             resources.ApplyResources(this.chkThu3, "chkThu3");
             this.chkThu3.Name = "chkThu3";
+            this.chkThu3.FlatStyle = System.Windows.Forms.FlatStyle.Standard;
             this.chkThu3.Location = new System.Drawing.Point(86, 29);
             this.chkThu3.UseVisualStyleBackColor = true;
             // 
@@ -83,6 +87,7 @@
             // 
             resources.ApplyResources(this.chkThu4, "chkThu4");
             this.chkThu4.Name = "chkThu4";
+            this.chkThu4.FlatStyle = System.Windows.Forms.FlatStyle.Standard;
             this.chkThu4.Location = new System.Drawing.Point(160, 29);
             this.chkThu4.UseVisualStyleBackColor = true;
             // 
@@ -90,6 +95,7 @@
             // 
             resources.ApplyResources(this.chkThu5, "chkThu5");
             this.chkThu5.Name = "chkThu5";
+            this.chkThu5.FlatStyle = System.Windows.Forms.FlatStyle.Standard;
             this.chkThu5.Location = new System.Drawing.Point(234, 29);
             this.chkThu5.UseVisualStyleBackColor = true;
             // 
@@ -97,6 +103,7 @@
             // 
             resources.ApplyResources(this.chkThu6, "chkThu6");
             this.chkThu6.Name = "chkThu6";
+            this.chkThu6.FlatStyle = System.Windows.Forms.FlatStyle.Standard;
             this.chkThu6.Location = new System.Drawing.Point(308, 29);
             this.chkThu6.UseVisualStyleBackColor = true;
             // 
@@ -104,6 +111,7 @@
             // 
             resources.ApplyResources(this.chkThu7, "chkThu7");
             this.chkThu7.Name = "chkThu7";
+            this.chkThu7.FlatStyle = System.Windows.Forms.FlatStyle.Standard;
             this.chkThu7.Location = new System.Drawing.Point(382, 29);
             this.chkThu7.UseVisualStyleBackColor = true;
             // 
@@ -111,6 +119,7 @@
             // 
             resources.ApplyResources(this.chkChuNhat, "chkChuNhat");
             this.chkChuNhat.Name = "chkChuNhat";
+            this.chkChuNhat.FlatStyle = System.Windows.Forms.FlatStyle.Standard;
             this.chkChuNhat.Location = new System.Drawing.Point(456, 29);
             this.chkChuNhat.UseVisualStyleBackColor = true;
             // 
@@ -139,7 +148,7 @@
             // 
             resources.ApplyResources(this, "$this");
             this.ClientSize = new System.Drawing.Size(552, 140);
-            this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
+            this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.None;
             this.Controls.Add(this.chkChuNhat);
             this.Controls.Add(this.chkThu7);
             this.Controls.Add(this.chkThu6);
@@ -152,6 +161,8 @@
             this.MaximizeBox = false;
             this.MinimizeBox = false;
             this.Name = "frmLichMoCuaCacNgayKhac";
+            this.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.BackColor = System.Drawing.Color.White;
             this.ShowIcon = false;
             this.Load += new System.EventHandler(this.frmEditPlateNumber_Load);
             this.ResumeLayout(false);

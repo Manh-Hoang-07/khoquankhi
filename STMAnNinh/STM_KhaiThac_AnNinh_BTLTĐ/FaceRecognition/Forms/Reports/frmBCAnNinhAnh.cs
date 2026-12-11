@@ -22,11 +22,15 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports
 {
     public partial class frmBCAnNinhAnh : Form
     {
+        // khoảng thời gian đang tìm kiếm
+        DateTime rangeFrom = DateTime.Now, rangeTo = DateTime.Now;
         private LoaiCanhBaoAnNinh loaiBaoCaoAnh = LoaiCanhBaoAnNinh.DamDong;
         private Size sizePanel = new Size(125, 150);
         public frmBCAnNinhAnh()
         {
             InitializeComponent();
+            STM_KhaiThac_AnNinh.Controls.Reports.ReportUi.FitHeight(panelFilter, flowFilter);
+            STM_KhaiThac_AnNinh.Controls.Reports.ReportUi.BindSortButton(btnSort, menuSort, cbxSapXep);
             Lang.Apply(this);
             Text = ReportText.T("Báo cáo ảnh an ninh", "Security photo report");
 
@@ -138,10 +142,8 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports
                 MessageBox.Show(ReportText.T("Thời gian bắt đầu phải trước thời gian kết thúc.", "Start time must be before end time."), StaticPool.Information, MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
             }
-            dtpDateFrom.Value = time.From.Date;
-            dtpTimeFrom.Value = time.From;
-            dtpDateTo.Value = time.To.Date;
-            dtpTimeTo.Value = time.To;
+            rangeFrom = time.From;
+            rangeTo = time.To;
             try
             {
                 loaiBaoCaoAnh = (LoaiCanhBaoAnNinh)cbxLoaiBaoCao.SelectedIndex;

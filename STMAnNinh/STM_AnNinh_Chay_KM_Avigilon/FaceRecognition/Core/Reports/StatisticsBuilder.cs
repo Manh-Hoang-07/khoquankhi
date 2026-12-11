@@ -6,13 +6,13 @@ using STM_AnNinh.Data.Repository;
 
 namespace STM_AnNinh.Core.Reports
 {
-    public enum StatisticsMode { ByPeriod, ByCamera, ByPlate }
+    public enum StatisticsMode { ByPeriod, ByCamera }
 
     /// <summary>Kết quả thống kê: bảng (hiển thị và xuất) + số liệu cho biểu đồ.</summary>
     public sealed class StatisticsResult
     {
         public ReportTable Table;
-        /// <summary>Nhãn trục X (kỳ / camera / biển số).</summary>
+        /// <summary>Nhãn trục X (kỳ / camera).</summary>
         public List<string> Categories = new List<string>();
         /// <summary>Tên chuỗi số liệu (nhóm chi tiết) và giá trị theo từng nhãn.</summary>
         public List<KeyValuePair<string, long[]>> Series = new List<KeyValuePair<string, long[]>>();
@@ -36,7 +36,7 @@ namespace STM_AnNinh.Core.Reports
 
     /// <summary>
     /// Báo cáo thống kê một loại sự kiện (biển số, một loại cảnh báo AI hoặc khuôn mặt): theo kỳ (Ngày/Tuần/Tháng/Quý/Năm),
-    /// theo camera hoặc (biển số) theo từng biển số, mỗi dòng chia nhỏ theo các cột chi tiết của loại đó.
+    /// theo camera, mỗi dòng chia nhỏ theo các cột chi tiết của loại đó.
     /// Biển số đếm bằng aggregation trên Elasticsearch, cảnh báo AI / khuôn mặt bằng GROUP BY trên PostgreSQL.
     /// </summary>
     public static class StatisticsBuilder
@@ -48,14 +48,8 @@ namespace STM_AnNinh.Core.Reports
 
         /// <param name="f">Thời gian, camera, điều kiện biển số (Source bị bỏ qua).</param>
         /// <param name="source">Loại sự kiện thống kê (chỉ một loại).</param>
-        public static StatisticsResult Build(ReportFilter f, ReportSource source, StatisticsMode mode, PeriodKind grouping, int topPlates, Func<int, string> cameraName)
+        public static StatisticsResult Build(ReportFilter f, ReportSource source, StatisticsMode mode, PeriodKind grouping, Func<int, string> cameraName)
         {
-            if (mode == StatisticsMode.ByPlate)
-            {
-                if (source.Kind != SourceKind.Plate) throw new InvalidOperationException(ReportText.T("Thống kê theo biển số chỉ dùng cho loại Biển số.", "Statistics by plate only applies to plates."));
-                return BuildByPlate(f, topPlates, cameraName);
-            }
-
             if (mode == StatisticsMode.ByPeriod && ReportPeriod.Buckets(grouping, f.From, f.To).Count > MaxBuckets)
                 throw new InvalidOperationException(string.Format(ReportText.T(
                     "Khoảng thời gian quá dài để gom theo {0} (hơn {1:#,##0} dòng). Hãy chọn mức gom lớn hơn.",
@@ -236,53 +230,6 @@ namespace STM_AnNinh.Core.Reports
                 foreach (var x in chartCols)
                     result.Series.Add(new KeyValuePair<string, long[]>(x.c.Header, t.Rows.Select(r => (long)r[x.i + 3]).ToArray()));
 
-            t.Info.Add(ReportExport.ExportedBy());
-            result.Table = t;
-            return result;
-        }
-
-        static StatisticsResult BuildByPlate(ReportFilter f, int top, Func<int, string> cameraName)
-        {
-            var result = new StatisticsResult { Mode = StatisticsMode.ByPlate };
-            var pf = f.Clone();
-            pf.Source = ReportSource.Plate;
-            var repo = new PlateReportRepository(AppState.configs.clientES);
-            long distinct;
-            List<PlateStat> stats = repo.TopPlates(pf, top, out distinct);
-            long total = repo.Count(pf);
-
-            var t = new ReportTable { Title = ReportText.T("BÁO CÁO THỐNG KÊ THEO BIỂN SỐ", "STATISTICS BY LICENSE PLATE"), SheetName = ReportText.T("Theo biển số", "By plate") };
-            t.Info.Add(ReportText.T("Loại sự kiện: ", "Event type: ") + ReportSource.Plate.Name);
-            t.Info.Add(ReportText.T("Thời gian: ", "Time: ") + new DateRange(f.From, f.To));
-            t.Info.Add(ReportText.T("Camera: ", "Camera: ") + (f.CameraId.HasValue ? f.CameraName : ReportText.T("Tất cả", "All")));
-            foreach (string line in PlateConditions(f)) t.Info.Add(line);
-            t.Info.Add(string.Format(ReportText.T("Tổng số lượt: {0:#,##0} - Số biển số khác nhau: {1:#,##0} - Hiển thị {2:#,##0} biển nhiều lượt nhất",
-                                                  "Total passes: {0:#,##0} - Distinct plates: {1:#,##0} - Showing the top {2:#,##0}"), total, distinct, stats.Count));
-
-            t.Columns.Add(new ReportColumn(ReportText.T("STT", "No."), 0.5f, true));
-            t.Columns.Add(new ReportColumn(ReportText.T("Biển số", "Plate"), 1.2f));
-            t.Columns.Add(new ReportColumn(ReportText.T("Số lượt", "Passes"), 0.8f, true));
-            t.Columns.Add(new ReportColumn(ReportText.T("Loại xe", "Vehicle"), 1f));
-            t.Columns.Add(new ReportColumn(ReportText.T("Màu biển", "Plate color"), 0.8f));
-            t.Columns.Add(new ReportColumn(ReportText.T("Khớp cảnh báo", "Alert matches"), 0.9f, true));
-            t.Columns.Add(new ReportColumn(ReportText.T("Lần đầu", "First seen"), 1.4f));
-            t.Columns.Add(new ReportColumn(ReportText.T("Lần cuối", "Last seen"), 1.4f));
-            t.Columns.Add(new ReportColumn(ReportText.T("Camera", "Cameras"), 3f));
-            int i = 0;
-            foreach (var s in stats)
-            {
-                t.Rows.Add(new object[]
-                {
-                    ++i, s.Plate, s.Count, s.VehicleType, s.PlateColor, s.Matched,
-                    s.First == default(DateTime) ? (object)"" : s.First,
-                    s.Last == default(DateTime) ? (object)"" : s.Last,
-                    string.Join(", ", s.CameraIds.Select(cameraName))
-                });
-            }
-            var top20 = stats.Take(20).ToList();
-            result.Categories.AddRange(top20.Select(s => s.Plate));
-            result.Series.Add(new KeyValuePair<string, long[]>(ReportText.T("Số lượt", "Passes"), top20.Select(s => s.Count).ToArray()));
-            result.GrandTotal = total;
             t.Info.Add(ReportExport.ExportedBy());
             result.Table = t;
             return result;

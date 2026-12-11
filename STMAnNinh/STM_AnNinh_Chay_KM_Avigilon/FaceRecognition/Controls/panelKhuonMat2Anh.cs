@@ -53,12 +53,12 @@ namespace STM_AnNinh.Controls
                 AppState.configs.SetControlPropertyValue(labelThongTin, "Text", objectKM.TenDoiTuong + "\n" + objectKM.TenCam + " - " + objectKM.EventDateTime.ToString("HH:mm:ss"));
 
                 #region setAnh
-                if (File.Exists(value.FileAnhTrungKhop))
+                if (!string.IsNullOrEmpty(value.FileAnhTrungKhop))
                 {
                     AppState.configs.LoadAnh(value.FileAnhTrungKhop + "KM.jpg", picDangKy);
                 }
 
-                if (File.Exists(value.PathImageAIObj))
+                if (!string.IsNullOrEmpty(value.PathImageAIObj))
                 {
                     AppState.configs.LoadAnh(value.PathImageAIObj, pictureBoxFaceImage);
                 }

@@ -118,71 +118,71 @@
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
   <data name="icbTG_GioiThieu.Text" xml:space="preserve">
-    <value>   About</value>
+    <value>    About</value>
   </data>
   <data name="icbTG_HoTroOnline.Text" xml:space="preserve">
-    <value>   Online support</value>
+    <value>    Online support</value>
   </data>
   <data name="icbTG_HDSD.Text" xml:space="preserve">
-    <value>   User manual</value>
+    <value>    User manual</value>
   </data>
   <data name="icbTroGiup.Text" xml:space="preserve">
     <value>   SUPPORT</value>
   </data>
   <data name="icbDL_DSBienSoCB.Text" xml:space="preserve">
-    <value>   Register vehicle</value>
+    <value>    Register vehicle</value>
   </data>
   <assembly alias="mscorlib" name="mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089" />
   <data name="icbDL_DSBienSoCB.Visible" type="System.Boolean, mscorlib">
     <value>False</value>
   </data>
   <data name="icbDL_DSKhuonMatCB.Text" xml:space="preserve">
-    <value>   Register face</value>
+    <value>    Register face</value>
   </data>
   <data name="icbDL_DSDiemGS.Text" xml:space="preserve">
-    <value>   Locations</value>
+    <value>    Locations</value>
   </data>
   <data name="icbDL_DuLieuHeThong.Text" xml:space="preserve">
-    <value>   System data</value>
+    <value>    System data</value>
   </data>
   <data name="icbDuLieu.Text" xml:space="preserve">
     <value>   DATA</value>
   </data>
   <data name="icbBCLog.Text" xml:space="preserve">
-    <value>   Log report</value>
+    <value>    Log report</value>
   </data>
   <data name="icbHT_TuyChon.Text" xml:space="preserve">
-    <value>   Option</value>
+    <value>    Option</value>
   </data>
   <data name="icbHT_QuantriNguoiDung.Text" xml:space="preserve">
-    <value>   Users</value>
+    <value>    Users</value>
   </data>
   <data name="icbHeThong.Text" xml:space="preserve">
     <value>   SYSTEM</value>
   </data>
   <data name="icbANAnh.Text" xml:space="preserve">
-    <value>   Security photos</value>
+    <value>    Security photos</value>
   </data>
   <data name="icbANSuKien.Text" xml:space="preserve">
-    <value>   Security events</value>
+    <value>    Security events</value>
   </data>
   <data name="icbBSAnh.Text" xml:space="preserve">
-    <value>   Report LPR photos</value>
+    <value>    Report LPR photos</value>
   </data>
   <data name="icbBSSuKien.Text" xml:space="preserve">
-    <value>   LPR event</value>
+    <value>    LPR event</value>
   </data>
   <data name="icbKMAnh.Text" xml:space="preserve">
-    <value>   Report facial photos</value>
+    <value>    Report facial photos</value>
   </data>
   <data name="icbKMDoiChieu.Text" xml:space="preserve">
-    <value>   Face comparison</value>
+    <value>    Face comparison</value>
   </data>
   <data name="icbKMSuKien.Text" xml:space="preserve">
-    <value>   Facial event</value>
+    <value>    Facial event</value>
   </data>
   <data name="icbBCCapNhat.Text" xml:space="preserve">
-    <value>   Realtime</value>
+    <value>    Realtime</value>
   </data>
   <data name="icbBaoCao.Text" xml:space="preserve">
     <value>   REPORTS</value>
@@ -191,81 +191,6 @@
     <value>   HOME</value>
   </data>
   <assembly alias="System.Drawing" name="System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" />
-  <data name="miOperator.Size" type="System.Drawing.Size, System.Drawing">
-    <value>200, 22</value>
-  </data>
-  <data name="miOperator.Text" xml:space="preserve">
-    <value>User Management</value>
-  </data>
-  <data name="miChangePassword.Size" type="System.Drawing.Size, System.Drawing">
-    <value>200, 22</value>
-  </data>
-  <data name="miChangePassword.Text" xml:space="preserve">
-    <value>Change Password</value>
-  </data>
-  <data name="toolStripSeparator1.Size" type="System.Drawing.Size, System.Drawing">
-    <value>184, 6</value>
-  </data>
-  <data name="miLogin.Size" type="System.Drawing.Size, System.Drawing">
-    <value>200, 22</value>
-  </data>
-  <data name="miLogin.Text" xml:space="preserve">
-    <value>Login</value>
-  </data>
-  <data name="miLogout.Size" type="System.Drawing.Size, System.Drawing">
-    <value>200, 22</value>
-  </data>
-  <data name="miLogout.Text" xml:space="preserve">
-    <value>Logout</value>
-  </data>
-  <data name="toolStripSeparatorOption.Size" type="System.Drawing.Size, System.Drawing">
-    <value>184, 6</value>
-  </data>
-  <data name="miOption.Size" type="System.Drawing.Size, System.Drawing">
-    <value>200, 22</value>
-  </data>
-  <data name="miOption.Text" xml:space="preserve">
-    <value>Options</value>
-  </data>
-  <data name="toolStripSeparator4.Size" type="System.Drawing.Size, System.Drawing">
-    <value>184, 6</value>
-  </data>
-  <data name="miExit.Size" type="System.Drawing.Size, System.Drawing">
-    <value>200, 22</value>
-  </data>
-  <data name="miExit.Text" xml:space="preserve">
-    <value>Exit</value>
-  </data>
-  <data name="msSystem.Size" type="System.Drawing.Size, System.Drawing">
-    <value>77, 21</value>
-  </data>
-  <data name="msSystem.Text" xml:space="preserve">
-    <value>System</value>
-  </data>
-  <data name="miHelp.Size" type="System.Drawing.Size, System.Drawing">
-    <value>167, 24</value>
-  </data>
-  <data name="miHelp.Text" xml:space="preserve">
-    <value>User Guide</value>
-  </data>
-  <data name="miSupportOnline.Size" type="System.Drawing.Size, System.Drawing">
-    <value>167, 24</value>
-  </data>
-  <data name="miSupportOnline.Text" xml:space="preserve">
-    <value>Online Support</value>
-  </data>
-  <data name="miAbout.Size" type="System.Drawing.Size, System.Drawing">
-    <value>167, 24</value>
-  </data>
-  <data name="miAbout.Text" xml:space="preserve">
-    <value>About</value>
-  </data>
-  <data name="msHelp.Size" type="System.Drawing.Size, System.Drawing">
-    <value>63, 21</value>
-  </data>
-  <data name="msHelp.Text" xml:space="preserve">
-    <value>Help</value>
-  </data>
   <data name="labelTitleChildForm.Size" type="System.Drawing.Size, System.Drawing">
     <value>68, 19</value>
   </data>

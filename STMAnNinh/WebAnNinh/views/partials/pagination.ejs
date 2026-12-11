@@ -1,0 +1,33 @@
+<% /* Thanh phân trang giống ReportPager của phần mềm: trạng thái bên trái, « ‹ Trang [n] / tổng › » bên phải */
+if (pageCount > 0) {
+  var params = Object.keys(reqbody).filter(function (k) {
+    return ['page', 'lblThongTin', 'loaitimkiem', 'bienso1'].indexOf(k) === -1 && reqbody[k] !== undefined && reqbody[k] !== null && reqbody[k] !== '';
+  });
+  var query = params.map(function (k) { return k + '=' + encodeURIComponent(reqbody[k]); }).join('&');
+  var page = +currentPage, pages = +pageCount, total = +totalViPhams;
+  var vn = function (n) { return n.toLocaleString('vi-VN'); };
+  var buttons = {
+    first: ['«', 'Trang đầu', 1, page > 1],
+    prev:  ['‹', 'Trang trước', page - 1, page > 1],
+    next:  ['›', 'Trang sau', page + 1, page < pages],
+    last:  ['»', 'Trang cuối', pages, page < pages]
+  };
+  var button = function (b) {
+    return b[3] ? '<a class="pager-btn" title="' + b[1] + '" href="?' + query.replace(/&/g, '&amp;') + '&amp;page=' + b[2] + '">' + b[0] + '</a>'
+                : '<span class="pager-btn disabled" title="' + b[1] + '">' + b[0] + '</span>';
+  };
+%>
+  <nav class="pager-bar">
+    <div class="pager-status">Hiển thị <%=vn((page - 1) * pageSize + 1)%>–<%=vn(Math.min(page * pageSize, total))%> trong <%=vn(total)%> sự kiện</div>
+    <form class="pager-nav" method="get">
+      <% params.forEach(function (k) { %><input type="hidden" name="<%=k%>" value="<%=reqbody[k]%>"><% }); %>
+      <%- button(buttons.first) %>
+      <%- button(buttons.prev) %>
+      <label for="pageInput">Trang</label>
+      <input id="pageInput" type="number" name="page" min="1" max="<%=pages%>" value="<%=page%>" required onchange="this.form.requestSubmit()">
+      <span class="pager-total">/ <%=vn(pages)%></span>
+      <%- button(buttons.next) %>
+      <%- button(buttons.last) %>
+    </form>
+  </nav>
+<% } %>

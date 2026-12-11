@@ -46,8 +46,12 @@ namespace STM_KhaiThac_AnNinh.Forms.Records
             }
         }
 
+        static bool CanEdit { get { return PermissionGuard.Has(PermissionGuard.CheckpointManage); } }
+
         private void frmDanhSachDiemGS_Load(object sender, EventArgs e)
         {
+            btnAdd.Visible = CanEdit;
+            colEdit.Visible = colDelete.Visible = CanEdit;
             DisplayDiemGiamSat(true);
         }
 
@@ -136,6 +140,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Records
 
         private void EditAt(int rowIndex)
         {
+            if (!CanEdit) return;
             DiemGS diemGiamSat = DiemGSAt(rowIndex);
             if (diemGiamSat == null) return;
 

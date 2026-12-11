@@ -1,4 +1,5 @@
 using System;
+using System.Data;
 using System.Windows.Forms;
 using Pg;
 using STM_KhaiThac_AnNinh.Controls;
@@ -16,7 +17,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Setup
         {
             InitializeComponent();
             Lang.Apply(this);
-            canEdit = AppState.configs.currentUser.Has("system.manage");
+            canEdit = AppState.configs.currentUser.Has("notify.manage");
             AppTheme.StyleGrid(gridLog);
             txtSenderMachine.Enabled = btnUseThisMachine.Enabled = btnSaveSender.Enabled = btnRetry.Enabled = canEdit;
             Load += (s, e) => LoadData();
@@ -45,7 +46,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Setup
             // Kênh loa (speaker) không có người nhận: to_address là id bộ IO bật relay, hiện tên bộ IO thay cho người nhận.
             // tbl_io_modules do phần mềm CMS-AIS_TT_ThietBi tạo: chưa có bảng thì chỉ hiện id.
             bool coBoIO = db.Scalar<bool>("select to_regclass('tbl_io_modules') is not null");
-            gridLog.DataSource = db.GetTable(@"select q.id, q.created_at, q.source, q.channel,
+            var table = db.GetTable(@"select q.id, q.created_at, q.source, q.channel,
                                                       coalesce(r.full_name, case when q.channel = 'speaker' then 'Loa - ' || "
                                                       + (coBoIO ? "coalesce(m.name, 'bộ IO #' || q.to_address)" : "'bộ IO #' || q.to_address") + @" end) as full_name,
                                                       q.to_address, q.subject,
@@ -55,6 +56,17 @@ namespace STM_KhaiThac_AnNinh.Forms.Setup
                                                left join tbl_notify_recipients r on r.id = q.recipient_id "
                                                + (coBoIO ? "left join tbl_io_modules m on q.channel = 'speaker' and m.id::text = q.to_address " : "") + @"
                                                order by q.id desc limit 300");
+            if (StaticPool.language == "en-US")
+                foreach (DataRow row in table.Rows)
+                {
+                    row["status"] = Lang.T(Convert.ToString(row["status"]));
+                    string name = Convert.ToString(row["full_name"]);
+                    if (name.StartsWith("Loa - ", StringComparison.Ordinal))
+                        row["full_name"] = Lang.T("Loa -") + " " + name.Substring("Loa - ".Length);
+                    else if (name.StartsWith("bộ IO #", StringComparison.Ordinal))
+                        row["full_name"] = Lang.T("bộ IO #") + name.Substring("bộ IO #".Length);
+                }
+            gridLog.DataSource = table;
         }
 
         private void btnUseThisMachine_Click(object sender, EventArgs e) { txtSenderMachine.Text = Environment.MachineName; }

@@ -44,22 +44,24 @@
             resources.ApplyResources(this.btnCancel, "btnCancel");
             this.btnCancel.DialogResult = System.Windows.Forms.DialogResult.Cancel;
             this.btnCancel.Name = "btnCancel";
-            this.btnCancel.Font = new System.Drawing.Font("Segoe UI", 9.5F);
+            this.btnCancel.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.btnCancel.FlatStyle = System.Windows.Forms.FlatStyle.Standard;
+            this.btnCancel.UseVisualStyleBackColor = true;
             this.btnCancel.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right;
             this.btnCancel.Location = new System.Drawing.Point(244, 11);
             this.btnCancel.Size = new System.Drawing.Size(88, 27);
-            this.btnCancel.UseVisualStyleBackColor = true;
             // 
             // btnOK
             // 
             resources.ApplyResources(this.btnOK, "btnOK");
             this.btnOK.DialogResult = System.Windows.Forms.DialogResult.OK;
             this.btnOK.Name = "btnOK";
-            this.btnOK.Font = new System.Drawing.Font("Segoe UI", 9.5F);
+            this.btnOK.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.btnOK.FlatStyle = System.Windows.Forms.FlatStyle.Standard;
+            this.btnOK.UseVisualStyleBackColor = true;
             this.btnOK.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right;
             this.btnOK.Location = new System.Drawing.Point(150, 11);
             this.btnOK.Size = new System.Drawing.Size(88, 27);
-            this.btnOK.UseVisualStyleBackColor = true;
             this.btnOK.Click += new System.EventHandler(this.btnOK_Click);
             // 
             // dtpTimeTo
@@ -67,7 +69,7 @@
             resources.ApplyResources(this.dtpTimeTo, "dtpTimeTo");
             this.dtpTimeTo.Format = System.Windows.Forms.DateTimePickerFormat.Custom;
             this.dtpTimeTo.Name = "dtpTimeTo";
-            this.dtpTimeTo.Font = new System.Drawing.Font("Segoe UI", 9.75F);
+            this.dtpTimeTo.Font = new System.Drawing.Font("Segoe UI", 9F);
             this.dtpTimeTo.Location = new System.Drawing.Point(220, 22);
             this.dtpTimeTo.Size = new System.Drawing.Size(90, 25);
             this.dtpTimeTo.ShowUpDown = true;
@@ -78,6 +80,7 @@
             resources.ApplyResources(this.label4, "label4");
             this.label4.ForeColor = System.Drawing.SystemColors.ControlText;
             this.label4.Name = "label4";
+            this.label4.Font = new System.Drawing.Font("Segoe UI", 11F);
             this.label4.Location = new System.Drawing.Point(186, 21);
             // 
             // label15
@@ -85,6 +88,7 @@
             resources.ApplyResources(this.label15, "label15");
             this.label15.ForeColor = System.Drawing.SystemColors.ControlText;
             this.label15.Name = "label15";
+            this.label15.Font = new System.Drawing.Font("Segoe UI", 11F);
             this.label15.Location = new System.Drawing.Point(14, 21);
             // 
             // dtpTimeFrom
@@ -92,7 +96,7 @@
             resources.ApplyResources(this.dtpTimeFrom, "dtpTimeFrom");
             this.dtpTimeFrom.Format = System.Windows.Forms.DateTimePickerFormat.Custom;
             this.dtpTimeFrom.Name = "dtpTimeFrom";
-            this.dtpTimeFrom.Font = new System.Drawing.Font("Segoe UI", 9.75F);
+            this.dtpTimeFrom.Font = new System.Drawing.Font("Segoe UI", 9F);
             this.dtpTimeFrom.Location = new System.Drawing.Point(68, 22);
             this.dtpTimeFrom.Size = new System.Drawing.Size(90, 25);
             this.dtpTimeFrom.ShowUpDown = true;
@@ -123,7 +127,7 @@
             // 
             resources.ApplyResources(this, "$this");
             this.ClientSize = new System.Drawing.Size(348, 111);
-            this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
+            this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.None;
             this.Controls.Add(this.dtpTimeTo);
             this.Controls.Add(this.label4);
             this.Controls.Add(this.label15);
@@ -133,6 +137,8 @@
             this.MaximizeBox = false;
             this.MinimizeBox = false;
             this.Name = "frmLichMoCua";
+            this.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.BackColor = System.Drawing.Color.White;
             this.ShowIcon = false;
             this.Load += new System.EventHandler(this.frmEditPlateNumber_Load);
             this.ResumeLayout(false);

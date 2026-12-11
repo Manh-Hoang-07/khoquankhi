@@ -125,7 +125,7 @@
     <value>panel2</value>
   </data>
   <data name="label1.Text" xml:space="preserve">
-    <value>Ấn Enter để đồng ý, ấn Escape (Esc) đển Hủy bỏ</value>
+    <value>Ấn Enter để đồng ý, ấn Escape (Esc) để Hủy bỏ</value>
   </data>
   <assembly alias="System.Drawing" name="System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" />
   <data name="panel2.Location" type="System.Drawing.Point, System.Drawing">

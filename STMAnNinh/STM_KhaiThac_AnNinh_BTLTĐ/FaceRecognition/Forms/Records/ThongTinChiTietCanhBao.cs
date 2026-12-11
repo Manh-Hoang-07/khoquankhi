@@ -106,6 +106,13 @@ namespace STM_KhaiThac_AnNinh.Forms.Records
                     lblTieuDe.Text = Lang.T("XE QUÁ KHỔ");
                 }
 
+                // chỉ sự kiện phương tiện (tai nạn, không biển số, quá khổ) mới có dòng biển số
+                if (loaiBaoCao < 9)
+                {
+                    lblKey_lblBienSo.Visible = lblBienSo.Visible = false;
+                    cardInfo.RowStyles[2].Height = 0;
+                }
+
                 DataTable table = null;
                 try { table = AppState.configs.Repo.Reports.Event(EventTables.FromLegacy(tblTenBang), IDEvent); }
                 catch (ArgumentException) { /* không xác định được bảng sự kiện: bỏ qua */ }
@@ -123,14 +130,15 @@ namespace STM_KhaiThac_AnNinh.Forms.Records
                                 if (NoiDungCanhBao == "sung")
                                     lblTieuDe.Text += Lang.T(" SÚNG");
                                 else if (NoiDungCanhBao == "smoke")
-                                    lblTieuDe.Text += Lang.T(" KHÓI");
+                                    lblTieuDe.Text = Lang.T("CẢNH BÁO KHÓI");
                                 else if (NoiDungCanhBao == "fire")
-                                    lblTieuDe.Text += Lang.T(" CHÁY");
+                                    lblTieuDe.Text = Lang.T("CẢNH BÁO CHÁY");
                             }
 
                             DateTime dtTime = Convert.ToDateTime(dtr["EventDateTime"].ToString());
                             string vitri = dtr["ViTri"].ToString();
-                            lblNgayGio.Text = vitri + " " + dtTime.ToString("dd/MM/yyyy HH:mm:ss");
+                            lblCamera.Text = string.IsNullOrWhiteSpace(vitri) ? "—" : vitri;
+                            lblNgayGio.Text = dtTime.ToString("dd/MM/yyyy  HH:mm:ss");
 
                             if (loaiBaoCao < 9)
                             {
@@ -149,7 +157,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Records
                                 imageFile = dtr["VehicleImagePath"].ToString();
                                 string bienso = dtr["PlateNumber"].ToString();
                                 if (bienso != "")
-                                    lblNgayGio.Text = vitri + " " + dtTime.ToString("dd/MM/yyyy HH:mm:ss") + " " + bienso;
+                                    lblBienSo.Text = bienso;
                                 if (imageFile.Contains("100ID"))
                                 {
                                     //D:\DuLieuAnhBS\2022_Thang_10\01_10_2022\Cam10\110642_384_TN_Cam10_View100ID_999_2_10BBAI.jpgTN0.jpg
@@ -192,16 +200,6 @@ namespace STM_KhaiThac_AnNinh.Forms.Records
             }
         }
 
-        private void picAnhDoiTuong_DoubleClick(object sender, EventArgs e)
-        {
-            if (picAnhDoiTuong.Image != null)
-            {
-                frmViewImage frm = new frmViewImage();
-                frm.CurrentImage = picAnhDoiTuong.Image;
-                frm.ShowDialog();
-            }
-        }
-
         private void btnCopyAnh_Click(object sender, EventArgs e)
         {
             try
@@ -223,23 +221,6 @@ namespace STM_KhaiThac_AnNinh.Forms.Records
         string ipMayXuLy = "";
         string recodingPath = "";
 
-        private void btnVideo_Click(object sender, EventArgs e)
-        {
-            if (!PermissionGuard.Demand(PermissionGuard.VideoView)) return;
-            ////string recodingPath = dataGridView1.CurrentRow.Cells["RecodingPathColumn"].Value.ToString();
-            ////string ipMayXuLy = dataGridView1.CurrentRow.Cells["IPMayXuLyColumn"].Value.ToString();
-
-            ////string fileDownload = "video\\" + recodingPath.Substring(recodingPath.LastIndexOf('\\') + 1);
-
-
-        }
-
-        private void btnBatZoom_Click(object sender, EventArgs e)
-        {
-            panelXemAnh.Visible = true;
-            chromiumWebBrowser1.LoadUrl("file:///" + Application.StartupPath + "/XemAnh/XemAnh.html");
-        }
-
         private void btnXacNhanXuLy_Click(object sender, EventArgs e)
         {
             try
@@ -249,8 +230,6 @@ namespace STM_KhaiThac_AnNinh.Forms.Records
                     frmXacNhanXuLyCanhBao frm = new frmXacNhanXuLyCanhBao();
                     if (frm.ShowDialog() == DialogResult.OK)
                     {
-
-
 
                         Int64 idFaceEvent = IDEvent;
                         string bangEvent = EventTables.FromLegacy(tblTenBang);
@@ -355,9 +334,5 @@ namespace STM_KhaiThac_AnNinh.Forms.Records
             this.Close();
         }
 
-        private void btnXemCamera_Click(object sender, EventArgs e)
-        {
-            if (!PermissionGuard.Demand(PermissionGuard.VideoView)) return;
-        }
     }
 }
