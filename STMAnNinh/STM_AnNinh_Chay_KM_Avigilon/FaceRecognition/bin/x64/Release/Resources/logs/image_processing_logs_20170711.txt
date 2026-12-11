@@ -1,6 +1,0 @@
-
-Date: 11/07/2017 - Time: 23:11:55 - Message: Binary phase. Result: 29-L5-6688. Time: 98
-
-Date: 11/07/2017 - Time: 23:20:16 - Message: Binary phase. Result: . Time: 69
-
-Date: 11/07/2017 - Time: 23:23:51 - Message: Binary phase. Result: . Time: 86

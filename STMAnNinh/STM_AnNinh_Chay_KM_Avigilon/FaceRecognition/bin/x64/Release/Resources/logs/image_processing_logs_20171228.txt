@@ -1,8 +1,0 @@
-
-Date: 28/12/2017 - Time: 17:54:10 - Message: Binary phase. Result: 30-L2-1291. Time: 36
-
-Date: 28/12/2017 - Time: 18:16:38 - Message: Binary phase. Result: 44-VY9-44441. Time: 43
-
-Date: 28/12/2017 - Time: 18:59:48 - Message: Binary phase. Result: . Time: 37
-
-Date: 28/12/2017 - Time: 19:05:41 - Message: Binary phase. Result: 994-1911. Time: 55

@@ -1,3 +1,0 @@
-2026-12-05 09:55:26.052 +07:00 [INF] User logged in: Quản trị viên (Login: admin)
-2026-12-05 09:55:26.074 +07:00 [INF] Login: Quản trị viên
-2026-12-05 09:58:39.151 +07:00 [INF] Stop Application

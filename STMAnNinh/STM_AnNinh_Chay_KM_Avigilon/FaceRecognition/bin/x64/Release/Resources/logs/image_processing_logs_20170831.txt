@@ -1,8 +1,0 @@
-
-Date: 31/08/2017 - Time: 08:14:58 - Message: Binary phase. Result: 21B-10393. Time: 28
-
-Date: 31/08/2017 - Time: 08:16:47 - Message: Binary phase. Result: 30-F7-4969. Time: 32
-
-Date: 31/08/2017 - Time: 09:48:49 - Message: Binary phase. Result: . Time: 33
-
-Date: 31/08/2017 - Time: 18:35:47 - Message: Binary phase. Result: . Time: 37
