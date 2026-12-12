@@ -33,7 +33,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Setup.General
             // bảng service trên tab "Thông tin máy chủ" (giống app Avigilon): chữ tiếng Anh khi chạy giao diện tiếng Anh
             if (StaticPool.language == "en-US")
             {
-                lblServiceSection.Text = "AI services";
+                lblServiceSection.Text = "Recognition by feature";
                 lblColIP.Text = "Server IP";
                 lblColPort.Text = "Port";
                 lblColKey.Text = "Activation key";
@@ -140,14 +140,10 @@ namespace STM_KhaiThac_AnNinh.Forms.Setup.General
                 trackBar1_Scroll(null, null);
                 trackBar2_Scroll(null, null);
 
-                // Không có khuôn mặt: ẩn khung "Nhận dạng khuôn mặt", tab Nhận dạng và tab Thông tin máy chủ
-                // (app khai thác chỉ dùng service nhận dạng khuôn mặt). Giá trị vẫn được nạp và lưu như cũ.
+                // Không có khuôn mặt thì không còn chức năng nào cần cài máy chủ (app khai thác chỉ dùng service khuôn mặt).
+                // Giá trị vẫn được nạp và lưu như cũ.
                 if (!StaticPool.isCoKhuonMat)
-                {
-                    groupBox3.Visible = false;
-                    tabControl1.TabPages.Remove(tabPage2);
                     tabControl1.TabPages.Remove(tabPage3);
-                }
             }
             catch (Exception ex)
             {

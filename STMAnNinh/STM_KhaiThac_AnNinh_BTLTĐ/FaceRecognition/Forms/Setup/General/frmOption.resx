@@ -214,7 +214,7 @@
     <value>NoControl</value>
   </data>
   <data name="btnSave.Size" type="System.Drawing.Size, System.Drawing">
-    <value>90, 32</value>
+    <value>88, 27</value>
   </data>
   <data name="chkGomNhomDoiChieuGiong.Size" type="System.Drawing.Size, System.Drawing">
     <value>187, 21</value>
@@ -256,7 +256,7 @@
     <value>2</value>
   </data>
   <data name="groupBox4.Location" type="System.Drawing.Point, System.Drawing">
-    <value>540, 6</value>
+    <value>14, 12</value>
   </data>
   <data name="chkDatNguongRiengChoMatRoNet.Margin" type="System.Windows.Forms.Padding, System.Windows.Forms">
     <value>4, 4, 4, 4</value>
@@ -313,7 +313,7 @@
     <value>NoControl</value>
   </data>
   <data name="chkMayNoiBoCATP.Location" type="System.Drawing.Point, System.Drawing">
-    <value>20, 174</value>
+    <value>24, 188</value>
   </data>
   <data name="&gt;&gt;numDungLuongXoaTran.Parent" xml:space="preserve">
     <value>groupBox6</value>
@@ -360,9 +360,6 @@
   <data name="label2.Font" type="System.Drawing.Font, System.Drawing">
     <value>Segoe UI, 9.75pt</value>
   </data>
-  <data name="&gt;&gt;tabPage2.Type" xml:space="preserve">
-    <value>System.Windows.Forms.TabPage, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </data>
   <data name="label8.Text" xml:space="preserve">
     <value>Điểm giới hạn gom nhóm người lạ</value>
   </data>
@@ -370,7 +367,7 @@
     <value>label45</value>
   </data>
   <data name="label4.Location" type="System.Drawing.Point, System.Drawing">
-    <value>403, 96</value>
+    <value>438, 36</value>
   </data>
   <data name="label2.Size" type="System.Drawing.Size, System.Drawing">
     <value>40, 17</value>
@@ -409,7 +406,7 @@
     <value>True</value>
   </data>
   <data name="btnDiemMacDinh.Size" type="System.Drawing.Size, System.Drawing">
-    <value>92, 23</value>
+    <value>112, 25</value>
   </data>
   <data name="&gt;&gt;lblTieuDe.Type" xml:space="preserve">
     <value>System.Windows.Forms.Label, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
@@ -421,7 +418,7 @@
     <value>5</value>
   </data>
   <data name="chkTuoiGioiTinh.Location" type="System.Drawing.Point, System.Drawing">
-    <value>18, 226</value>
+    <value>540, 178</value>
   </data>
   <data name="&gt;&gt;label8.Parent" xml:space="preserve">
     <value>panelGioiHanDiemDoiChieu</value>
@@ -481,7 +478,7 @@
     <value>(giây)</value>
   </data>
   <data name="tabPage3.Text" xml:space="preserve">
-    <value>Thông tin máy chủ</value>
+    <value>Máy chủ &amp; nhận dạng</value>
   </data>
   <data name="&gt;&gt;numDoRongKMNguong2.Parent" xml:space="preserve">
     <value>panel2</value>
@@ -493,7 +490,7 @@
     <value>System.Windows.Forms.TextBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="groupBox3.Size" type="System.Drawing.Size, System.Drawing">
-    <value>522, 285</value>
+    <value>1018, 265</value>
   </data>
   <data name="&gt;&gt;groupBox3.ZOrder" xml:space="preserve">
     <value>1</value>
@@ -583,7 +580,7 @@
     <value>Đơn vị sử dụng</value>
   </data>
   <data name="numSoKhuonMatPhanTrang.Size" type="System.Drawing.Size, System.Drawing">
-    <value>89, 25</value>
+    <value>90, 23</value>
   </data>
   <data name="label8.Size" type="System.Drawing.Size, System.Drawing">
     <value>209, 17</value>
@@ -592,7 +589,7 @@
     <value>6</value>
   </data>
   <data name="panelGioiHan.Location" type="System.Drawing.Point, System.Drawing">
-    <value>18, 15</value>
+    <value>14, 26</value>
   </data>
   <data name="label3.Size" type="System.Drawing.Size, System.Drawing">
     <value>134, 17</value>
@@ -610,7 +607,7 @@
     <value>1, 2, 1, 2</value>
   </data>
   <data name="txtDuongDanVLC.Location" type="System.Drawing.Point, System.Drawing">
-    <value>118, 257</value>
+    <value>130, 98</value>
   </data>
   <data name="&gt;&gt;txtAPIFaceIP.Name" xml:space="preserve">
     <value>txtAPIFaceIP</value>
@@ -634,7 +631,7 @@
     <value>NoControl</value>
   </data>
   <data name="chkGomNhomDoiChieuGiong.Location" type="System.Drawing.Point, System.Drawing">
-    <value>20, 52</value>
+    <value>540, 58</value>
   </data>
   <data name="&gt;&gt;numScoreGHGomNhomNguoiLa.Name" xml:space="preserve">
     <value>numScoreGHGomNhomNguoiLa</value>
@@ -772,7 +769,7 @@
     <value>chkFaceEmotion</value>
   </data>
   <data name="btnSave.Location" type="System.Drawing.Point, System.Drawing">
-    <value>893, 521</value>
+    <value>886, 11</value>
   </data>
   <data name="label52.Text" xml:space="preserve">
     <value>Giới hạn số bản ghi phân trang</value>
@@ -796,7 +793,7 @@
     <value>txtCompanyAddress</value>
   </data>
   <data name="groupBoxCompany.Size" type="System.Drawing.Size, System.Drawing">
-    <value>975, 310</value>
+    <value>1044, 416</value>
   </data>
   <data name="&gt;&gt;chkMayNoiBoCATP.Parent" xml:space="preserve">
     <value>groupBox3</value>
@@ -898,7 +895,7 @@
     <value>NoControl</value>
   </data>
   <data name="chkSMS.Location" type="System.Drawing.Point, System.Drawing">
-    <value>24, 63</value>
+    <value>24, 27</value>
   </data>
   <data name="numNguongScoreCaoNhat.Font" type="System.Drawing.Font, System.Drawing">
     <value>Segoe UI, 9.75pt</value>
@@ -922,7 +919,7 @@
     <value>297</value>
   </data>
   <data name="$this.ImeMode" xml:space="preserve">
-    <value />
+    <value>Inherit</value>
   </data>
   <data name="&gt;&gt;panelGioiHan.Type" xml:space="preserve">
     <value>System.Windows.Forms.Panel, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
@@ -961,7 +958,7 @@
     <value>label34</value>
   </data>
   <data name="numTGHienCanhBao.Size" type="System.Drawing.Size, System.Drawing">
-    <value>89, 25</value>
+    <value>90, 23</value>
   </data>
   <data name="&gt;&gt;label10.ZOrder" xml:space="preserve">
     <value>2</value>
@@ -1130,7 +1127,7 @@
     <value>chkMayNoiBoCATP</value>
   </data>
   <data name="chkLuuKMKhongCoDacTrung.Location" type="System.Drawing.Point, System.Drawing">
-    <value>20, 25</value>
+    <value>540, 30</value>
   </data>
   <data name="txtCompanyAddressReport.Font" type="System.Drawing.Font, System.Drawing">
     <value>Segoe UI, 9.75pt</value>
@@ -1155,9 +1152,6 @@
   </data>
   <data name="numSoThangLuuDuLieuFaceSearch.Font" type="System.Drawing.Font, System.Drawing">
     <value>Segoe UI, 9.75pt</value>
-  </data>
-  <data name="tabPage2.Location" type="System.Drawing.Point, System.Drawing">
-    <value>4, 26</value>
   </data>
   <data name="chkFaceEmotion.Margin" type="System.Windows.Forms.Padding, System.Windows.Forms">
     <value>4, 4, 4, 4</value>
@@ -1253,7 +1247,7 @@
     <value>Đơn vị sử dụng</value>
   </data>
   <data name="groupBox3.Location" type="System.Drawing.Point, System.Drawing">
-    <value>8, 6</value>
+    <value>0, 92</value>
   </data>
   <data name="&gt;&gt;radXoaTran.ZOrder" xml:space="preserve">
     <value>1</value>
@@ -1292,7 +1286,7 @@
     <value>System.Windows.Forms.TextBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="label52.Location" type="System.Drawing.Point, System.Drawing">
-    <value>21, 35</value>
+    <value>14, 36</value>
   </data>
   <data name="chkGomNhomDoiChieuKhac.Size" type="System.Drawing.Size, System.Drawing">
     <value>179, 21</value>
@@ -1310,7 +1304,7 @@
     <value>System.Windows.Forms.Button, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="groupBox4.Text" xml:space="preserve">
-    <value>Hiển thị</value>
+    <value>Tùy chọn</value>
   </data>
   <data name="label2.Text" xml:space="preserve">
     <value>(giây)</value>
@@ -1384,9 +1378,6 @@
   <data name="lblNguongChinhXac.Text" xml:space="preserve">
     <value>20%</value>
   </data>
-  <data name="&gt;&gt;tabPage2.Name" xml:space="preserve">
-    <value>tabPage2</value>
-  </data>
   <data name="&gt;&gt;txtAPIFaceKey.Type" xml:space="preserve">
     <value>System.Windows.Forms.TextBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
@@ -1436,7 +1427,7 @@
     <value>Nhận dạng cảm xúc khuôn mặt (vui, buồn, ngạc nhiên, tức giận...)</value>
   </data>
   <data name="chkHienKemAnhDK.Location" type="System.Drawing.Point, System.Drawing">
-    <value>20, 109</value>
+    <value>540, 114</value>
   </data>
   <data name="chkLuuKMKhongCoDacTrung.Font" type="System.Drawing.Font, System.Drawing">
     <value>Segoe UI, 9.75pt</value>
@@ -1448,7 +1439,7 @@
     <value>1044, 100</value>
   </data>
   <data name="numTGGomNhom.Location" type="System.Drawing.Point, System.Drawing">
-    <value>308, 136</value>
+    <value>750, 143</value>
   </data>
   <data name="txtCompanyAddressReport.TabIndex" type="System.Int32, mscorlib">
     <value>16</value>
@@ -1489,9 +1480,6 @@
   <data name="trackBar1.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
     <value>NoControl</value>
   </data>
-  <data name="&gt;&gt;tabPage2.Parent" xml:space="preserve">
-    <value>tabControl1</value>
-  </data>
   <data name="label12.Font" type="System.Drawing.Font, System.Drawing">
     <value>Segoe UI, 9.75pt</value>
   </data>
@@ -1502,10 +1490,10 @@
     <value>Gom nhóm đối chiếu giống</value>
   </data>
   <data name="tabControl1.Location" type="System.Drawing.Point, System.Drawing">
-    <value>5, 39</value>
+    <value>8, 8</value>
   </data>
   <data name="tabControl1.Size" type="System.Drawing.Size, System.Drawing">
-    <value>1078, 476</value>
+    <value>1068, 497</value>
   </data>
   <data name="btnPlayMonthlyTicketExpiredMessage.Image" xml:space="preserve">
     <value />
@@ -1592,7 +1580,7 @@
     <value>True</value>
   </data>
   <data name="groupBox4.Size" type="System.Drawing.Size, System.Drawing">
-    <value>522, 285</value>
+    <value>500, 136</value>
   </data>
   <data name="label35.Text" xml:space="preserve">
     <value>Điện thoại</value>
@@ -1628,7 +1616,7 @@
     <value>163, 60</value>
   </data>
   <data name="panel2.Location" type="System.Drawing.Point, System.Drawing">
-    <value>18, 118</value>
+    <value>14, 126</value>
   </data>
   <data name="numDoRongKMNguong2.Font" type="System.Drawing.Font, System.Drawing">
     <value>Segoe UI, 9.75pt</value>
@@ -1658,7 +1646,7 @@
     <value>0, 308</value>
   </data>
   <data name="label5.Location" type="System.Drawing.Point, System.Drawing">
-    <value>21, 96</value>
+    <value>14, 36</value>
   </data>
   <data name="&gt;&gt;groupBox2.Type" xml:space="preserve">
     <value>System.Windows.Forms.GroupBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
@@ -4050,19 +4038,19 @@
     <value>True</value>
   </data>
   <data name="numTGGomNhom.Size" type="System.Drawing.Size, System.Drawing">
-    <value>89, 25</value>
+    <value>89, 23</value>
   </data>
   <data name="btnClose.Size" type="System.Drawing.Size, System.Drawing">
-    <value>90, 32</value>
+    <value>88, 27</value>
   </data>
   <data name="&gt;&gt;btnDiemMacDinh2.Type" xml:space="preserve">
     <value>System.Windows.Forms.Button, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="chkGomNhomDoiChieuKhac.Location" type="System.Drawing.Point, System.Drawing">
-    <value>20, 80</value>
+    <value>540, 86</value>
   </data>
   <data name="label12.Location" type="System.Drawing.Point, System.Drawing">
-    <value>21, 66</value>
+    <value>14, 68</value>
   </data>
   <data name="groupBox16.TabIndex" type="System.Int32, mscorlib">
     <value>19</value>
@@ -4109,9 +4097,6 @@
   <data name="label40.AutoSize" type="System.Boolean, mscorlib">
     <value>True</value>
   </data>
-  <data name="tabPage2.Text" xml:space="preserve">
-    <value>Nhận dạng</value>
-  </data>
   <data name="&gt;&gt;label42.Type" xml:space="preserve">
     <value>System.Windows.Forms.Label, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
@@ -4129,9 +4114,6 @@
   </data>
   <data name="&gt;&gt;chkLuuKMKhongCoDacTrung.Type" xml:space="preserve">
     <value>System.Windows.Forms.CheckBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </data>
-  <data name="tabPage2.TabIndex" type="System.Int32, mscorlib">
-    <value>5</value>
   </data>
   <data name="chkHienMauDoiTuong.Margin" type="System.Windows.Forms.Padding, System.Windows.Forms">
     <value>4, 4, 4, 4</value>
@@ -4158,7 +4140,7 @@
     <value>2</value>
   </data>
   <data name="txtDuongDanVLC.Size" type="System.Drawing.Size, System.Drawing">
-    <value>398, 22</value>
+    <value>355, 23</value>
   </data>
   <data name="&gt;&gt;chkDatNguongRiengChoMatRoNet.Type" xml:space="preserve">
     <value>System.Windows.Forms.CheckBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
@@ -4194,7 +4176,7 @@
     <value>1</value>
   </data>
   <data name="numSoKhuonMatPhanTrang.Location" type="System.Drawing.Point, System.Drawing">
-    <value>312, 62</value>
+    <value>340, 66</value>
   </data>
   <data name="label18.Size" type="System.Drawing.Size, System.Drawing">
     <value>97, 17</value>
@@ -4209,13 +4191,13 @@
     <value>True</value>
   </data>
   <data name="chkEmail.Location" type="System.Drawing.Point, System.Drawing">
-    <value>24, 97</value>
+    <value>17, 36</value>
   </data>
   <data name="&gt;&gt;txtCompanyName.Type" xml:space="preserve">
     <value>System.Windows.Forms.TextBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="groupBox2.Size" type="System.Drawing.Size, System.Drawing">
-    <value>522, 137</value>
+    <value>500, 136</value>
   </data>
   <data name="&gt;&gt;numSoKhuonMatPhanTrang.Type" xml:space="preserve">
     <value>System.Windows.Forms.NumericUpDown, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
@@ -4227,7 +4209,7 @@
     <value>System.Windows.Forms.Label, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="numSoBanGhiPhanTrang.Location" type="System.Drawing.Point, System.Drawing">
-    <value>312, 32</value>
+    <value>340, 34</value>
   </data>
   <data name="tabControl1.Anchor" type="System.Windows.Forms.AnchorStyles, System.Windows.Forms">
     <value>Top, Bottom, Left, Right</value>
@@ -4242,7 +4224,7 @@
     <value>chkLuuKMKhongCoDacTrung</value>
   </data>
   <data name="lblNguongChinhXac.Location" type="System.Drawing.Point, System.Drawing">
-    <value>129, 7</value>
+    <value>180, 7</value>
   </data>
   <data name="chkHienKemAnhDK.Font" type="System.Drawing.Font, System.Drawing">
     <value>Segoe UI, 9.75pt</value>
@@ -4257,7 +4239,7 @@
     <value>System.Windows.Forms.Label, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="chkDatNguongRiengChoMatRoNet.Location" type="System.Drawing.Point, System.Drawing">
-    <value>18, 95</value>
+    <value>14, 100</value>
   </data>
   <data name="&gt;&gt;groupBox6.Type" xml:space="preserve">
     <value>System.Windows.Forms.GroupBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
@@ -4332,7 +4314,7 @@
     <value>System.Windows.Forms.Label, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="chkFaceEmotion.Location" type="System.Drawing.Point, System.Drawing">
-    <value>18, 255</value>
+    <value>540, 206</value>
   </data>
   <data name="&gt;&gt;label38.Type" xml:space="preserve">
     <value>System.Windows.Forms.Label, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
@@ -4362,10 +4344,10 @@
     <value>Đơn vị sử dụng phần mềm</value>
   </data>
   <data name="chkHienMauDoiTuong.Location" type="System.Drawing.Point, System.Drawing">
-    <value>24, 121</value>
+    <value>17, 70</value>
   </data>
   <data name="groupBoxCompany.Location" type="System.Drawing.Point, System.Drawing">
-    <value>48, 17</value>
+    <value>8, 6</value>
   </data>
   <data name="btnOpenLogoFile.Font" type="System.Drawing.Font, System.Drawing">
     <value>Segoe UI, 9.75pt</value>
@@ -4389,7 +4371,7 @@
     <value>label18</value>
   </data>
   <data name="label3.Location" type="System.Drawing.Point, System.Drawing">
-    <value>17, 139</value>
+    <value>540, 146</value>
   </data>
   <data name="&gt;&gt;radXoaTheoNgay.Name" xml:space="preserve">
     <value>radXoaTheoNgay</value>
@@ -4505,9 +4487,6 @@
   <data name="numGHKetQuaTrongElasticSearch.TabIndex" type="System.Int32, mscorlib">
     <value>297</value>
   </data>
-  <data name="tabPage2.Padding" type="System.Windows.Forms.Padding, System.Windows.Forms">
-    <value>3, 3, 3, 3</value>
-  </data>
   <data name="lblNguongChinhXac2.Text" xml:space="preserve">
     <value>20%</value>
   </data>
@@ -4542,10 +4521,10 @@
     <value>True</value>
   </data>
   <data name="numSoBanGhiPhanTrang.Size" type="System.Drawing.Size, System.Drawing">
-    <value>89, 25</value>
+    <value>90, 23</value>
   </data>
   <data name="btnDiemMacDinh2.Size" type="System.Drawing.Size, System.Drawing">
-    <value>92, 23</value>
+    <value>112, 25</value>
   </data>
   <data name="label35.Size" type="System.Drawing.Size, System.Drawing">
     <value>67, 17</value>
@@ -4614,7 +4593,7 @@
     <value>7</value>
   </data>
   <data name="label6.Location" type="System.Drawing.Point, System.Drawing">
-    <value>13, 260</value>
+    <value>14, 100</value>
   </data>
   <data name="label34.Size" type="System.Drawing.Size, System.Drawing">
     <value>125, 17</value>
@@ -4731,7 +4710,7 @@
     <value>NoControl</value>
   </data>
   <data name="label2.Location" type="System.Drawing.Point, System.Drawing">
-    <value>399, 139</value>
+    <value>845, 146</value>
   </data>
   <data name="groupBox3.Text" xml:space="preserve">
     <value>Nhận dạng khuôn mặt</value>
@@ -4776,7 +4755,7 @@
     <value>numDungLuongXoaTran</value>
   </data>
   <data name="chkFaceKhauTrang.Location" type="System.Drawing.Point, System.Drawing">
-    <value>18, 284</value>
+    <value>540, 234</value>
   </data>
   <data name="lblNguongChinhXac.AutoSize" type="System.Boolean, mscorlib">
     <value>True</value>
@@ -4808,9 +4787,6 @@
   <data name="&gt;&gt;chkEmail.Name" xml:space="preserve">
     <value>chkEmail</value>
   </data>
-  <data name="tabPage2.Size" type="System.Drawing.Size, System.Drawing">
-    <value>1070, 446</value>
-  </data>
   <data name="&gt;&gt;txtTel.Name" xml:space="preserve">
     <value>txtTel</value>
   </data>
@@ -4827,9 +4803,6 @@
     <value>System.Windows.Forms.NumericUpDown, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;label14.ZOrder" xml:space="preserve">
-    <value>1</value>
-  </data>
-  <data name="&gt;&gt;tabPage2.ZOrder" xml:space="preserve">
     <value>1</value>
   </data>
   <data name="&gt;&gt;label52.ZOrder" xml:space="preserve">
@@ -4860,7 +4833,7 @@
     <value>11</value>
   </data>
   <data name="btnClose.Location" type="System.Drawing.Point, System.Drawing">
-    <value>989, 521</value>
+    <value>982, 11</value>
   </data>
   <data name="&gt;&gt;txtWebsite.Type" xml:space="preserve">
     <value>System.Windows.Forms.TextBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
@@ -4947,7 +4920,7 @@
     <value>panel2</value>
   </data>
   <data name="groupBox2.Location" type="System.Drawing.Point, System.Drawing">
-    <value>540, 299</value>
+    <value>540, 12</value>
   </data>
   <data name="$this.StartPosition" type="System.Windows.Forms.FormStartPosition, System.Windows.Forms">
     <value>CenterScreen</value>
@@ -4968,7 +4941,7 @@
     <value>4</value>
   </data>
   <data name="lblNguongChinhXac2.Location" type="System.Drawing.Point, System.Drawing">
-    <value>137, 38</value>
+    <value>187, 38</value>
   </data>
   <data name="&gt;&gt;txtCompanyNameReport.Parent" xml:space="preserve">
     <value>groupBox16</value>
@@ -5001,7 +4974,7 @@
     <value>tabPage2</value>
   </data>
   <data name="numTGHienCanhBao.Location" type="System.Drawing.Point, System.Drawing">
-    <value>312, 93</value>
+    <value>340, 34</value>
   </data>
   <data name="trackBar2.TabIndex" type="System.Int32, mscorlib">
     <value>3</value>
@@ -5098,4 +5071,288 @@
   </metadata>
   <data name="chkSMS.Text" xml:space="preserve"><value>Gửi cảnh báo qua SMS</value></data>
   <data name="chkEmail.Text" xml:space="preserve"><value>Gửi cảnh báo qua Email</value></data>
+<data name="chkEmail.AutoSize" type="System.Boolean, mscorlib">
+    <value>True</value>
+  </data><data name="chkEmail.Font" type="System.Drawing.Font, System.Drawing">
+    <value>Segoe UI, 9.75pt</value>
+  </data><data name="chkEmail.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
+    <value>NoControl</value>
+  </data><data name="chkEmail.Margin" type="System.Windows.Forms.Padding, System.Windows.Forms">
+    <value>4, 4, 4, 4</value>
+  </data><data name="chkSMS.Font" type="System.Drawing.Font, System.Drawing">
+    <value>Segoe UI, 9.75pt</value>
+  </data><data name="chkSMS.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
+    <value>NoControl</value>
+  </data><data name="chkSMS.Margin" type="System.Windows.Forms.Padding, System.Windows.Forms">
+    <value>4, 4, 4, 4</value>
+  </data>  <data name="radKhongXoa.Text" xml:space="preserve">
+    <value>Không xóa</value>
+  </data>
+  <data name="radXoaTheoNgay.Text" xml:space="preserve">
+    <value>Xóa theo thời gian</value>
+  </data>
+  <data name="lblDonViNgay.Text" xml:space="preserve">
+    <value>Ngày</value>
+  </data>
+  <data name="radXoaTran.Text" xml:space="preserve">
+    <value>Xóa theo dung lượng trống tối thiểu</value>
+  </data>
+  <data name="lblDonViGb.Text" xml:space="preserve">
+    <value>Gb</value>
+  </data>
+  <data name="hdr_groupBox6.Location" type="System.Drawing.Point, System.Drawing">
+    <value>3, 0</value>
+  </data>
+  <data name="hdr_groupBox6.Text" xml:space="preserve">
+    <value>Xóa dữ liệu tự động</value>
+  </data>
+  <data name="line_groupBox6.Location" type="System.Drawing.Point, System.Drawing">
+    <value>6, 17</value>
+  </data>
+  <data name="chkZalo.Text" xml:space="preserve">
+    <value>Gửi cảnh báo qua Zalo</value>
+  </data>
+  <data name="chkSpeaker.Text" xml:space="preserve">
+    <value>Gửi cảnh báo qua loa</value>
+  </data>
+  <data name="lblServiceSection.Location" type="System.Drawing.Point, System.Drawing">
+    <value>16, 12</value>
+  </data>
+  <data name="lblServiceSection.Size" type="System.Drawing.Size, System.Drawing">
+    <value>79, 19</value>
+  </data>
+  <data name="lblServiceSection.Text" xml:space="preserve">
+    <value>Nhận dạng theo chức năng</value>
+  </data>
+  <data name="panelSvcHeader.Size" type="System.Drawing.Size, System.Drawing">
+    <value>1020, 30</value>
+  </data>
+  <data name="lblColService.Location" type="System.Drawing.Point, System.Drawing">
+    <value>8, 6</value>
+  </data>
+  <data name="lblColService.Size" type="System.Drawing.Size, System.Drawing">
+    <value>51, 17</value>
+  </data>
+  <data name="lblColService.Text" xml:space="preserve">
+    <value>Service</value>
+  </data>
+  <data name="lblColIP.Location" type="System.Drawing.Point, System.Drawing">
+    <value>216, 6</value>
+  </data>
+  <data name="lblColIP.Size" type="System.Drawing.Size, System.Drawing">
+    <value>73, 17</value>
+  </data>
+  <data name="lblColIP.Text" xml:space="preserve">
+    <value>IP máy chủ</value>
+  </data>
+  <data name="lblColPort.Location" type="System.Drawing.Point, System.Drawing">
+    <value>384, 6</value>
+  </data>
+  <data name="lblColPort.Size" type="System.Drawing.Size, System.Drawing">
+    <value>37, 17</value>
+  </data>
+  <data name="lblColPort.Text" xml:space="preserve">
+    <value>Cổng</value>
+  </data>
+  <data name="lblColKey.Location" type="System.Drawing.Point, System.Drawing">
+    <value>486, 6</value>
+  </data>
+  <data name="lblColKey.Size" type="System.Drawing.Size, System.Drawing">
+    <value>96, 17</value>
+  </data>
+  <data name="lblColKey.Text" xml:space="preserve">
+    <value>Khóa kích hoạt</value>
+  </data>
+  <data name="rowFaceService.Size" type="System.Drawing.Size, System.Drawing">
+    <value>1020, 46</value>
+  </data>
+  <data name="lineFaceService.Location" type="System.Drawing.Point, System.Drawing">
+    <value>0, 45</value>
+  </data>
+  <data name="lineFaceService.Size" type="System.Drawing.Size, System.Drawing">
+    <value>1020, 1</value>
+  </data>
+  <data name="lblSvcFace.Location" type="System.Drawing.Point, System.Drawing">
+    <value>8, 0</value>
+  </data>
+  <data name="lblSvcFace.Size" type="System.Drawing.Size, System.Drawing">
+    <value>200, 45</value>
+  </data>
+  <data name="lblSvcFace.Text" xml:space="preserve">
+    <value>Nhận dạng khuôn mặt</value>
+  </data>
+  <data name="txtAPIFaceIP.Location" type="System.Drawing.Point, System.Drawing">
+    <value>216, 10</value>
+  </data>
+  <data name="txtAPIFaceIP.Size" type="System.Drawing.Size, System.Drawing">
+    <value>160, 25</value>
+  </data>
+  <data name="txtAPIFaceIP.Text" xml:space="preserve">
+    <value>127.0.0.1</value>
+  </data>
+  <data name="numAPIFacePort.Location" type="System.Drawing.Point, System.Drawing">
+    <value>384, 10</value>
+  </data>
+  <data name="numAPIFacePort.Size" type="System.Drawing.Size, System.Drawing">
+    <value>94, 25</value>
+  </data>
+  <data name="txtAPIFaceKey.Location" type="System.Drawing.Point, System.Drawing">
+    <value>486, 10</value>
+  </data>
+  <data name="txtAPIFaceKey.Size" type="System.Drawing.Size, System.Drawing">
+    <value>480, 25</value>
+  </data>
+  <data name="btnFaceKey.Location" type="System.Drawing.Point, System.Drawing">
+    <value>972, 9</value>
+  </data>
+  <data name="btnFaceKey.Size" type="System.Drawing.Size, System.Drawing">
+    <value>36, 27</value>
+  </data>
+  <data name="hdr_groupBoxCompany.Location" type="System.Drawing.Point, System.Drawing">
+    <value>3, 0</value>
+  </data>
+  <data name="hdr_groupBoxCompany.Text" xml:space="preserve">
+    <value>Đơn vị sử dụng phần mềm</value>
+  </data>
+  <data name="line_groupBoxCompany.Location" type="System.Drawing.Point, System.Drawing">
+    <value>6, 17</value>
+  </data>
+  <data name="line_groupBoxCompany.Size" type="System.Drawing.Size, System.Drawing">
+    <value>1032, 1</value>
+  </data>
+  <data name="hdr_groupBox16.Location" type="System.Drawing.Point, System.Drawing">
+    <value>3, 0</value>
+  </data>
+  <data name="hdr_groupBox16.Text" xml:space="preserve">
+    <value>Thông tin đơn vị sử dụng trong tiêu đề của các báo cáo</value>
+  </data>
+  <data name="line_groupBox16.Location" type="System.Drawing.Point, System.Drawing">
+    <value>6, 17</value>
+  </data>
+  <data name="line_groupBox16.Size" type="System.Drawing.Size, System.Drawing">
+    <value>1032, 1</value>
+  </data>
+  <data name="hdr_groupBox4.Location" type="System.Drawing.Point, System.Drawing">
+    <value>3, 0</value>
+  </data>
+  <data name="hdr_groupBox4.Text" xml:space="preserve">
+    <value>Tùy chọn</value>
+  </data>
+  <data name="line_groupBox4.Location" type="System.Drawing.Point, System.Drawing">
+    <value>6, 17</value>
+  </data>
+  <data name="hdr_groupBox3.Location" type="System.Drawing.Point, System.Drawing">
+    <value>3, 0</value>
+  </data>
+  <data name="hdr_groupBox3.Text" xml:space="preserve">
+    <value>Nhận dạng khuôn mặt</value>
+  </data>
+  <data name="line_groupBox3.Location" type="System.Drawing.Point, System.Drawing">
+    <value>6, 17</value>
+  </data>
+  <data name="hdr_groupBox2.Location" type="System.Drawing.Point, System.Drawing">
+    <value>3, 0</value>
+  </data>
+  <data name="hdr_groupBox2.Text" xml:space="preserve">
+    <value>Gửi cảnh báo</value>
+  </data>
+  <data name="line_groupBox2.Location" type="System.Drawing.Point, System.Drawing">
+    <value>6, 17</value>
+  </data>
+  <data name="lineFooter.Size" type="System.Drawing.Size, System.Drawing">
+    <value>1084, 1</value>
+  </data>
+  <data name="panelFooter.Size" type="System.Drawing.Size, System.Drawing">
+    <value>1084, 48</value>
+  </data>
+  <data name="tabDisplay.Text" xml:space="preserve">
+    <value>Hiển thị</value>
+  </data>
+  <data name="grpAlertDisplay.Text" xml:space="preserve">
+    <value>Cảnh báo trên màn hình</value>
+  </data>
+  <data name="grpAlertDisplay.Location" type="System.Drawing.Point, System.Drawing">
+    <value>14, 12</value>
+  </data>
+  <data name="grpAlertDisplay.Size" type="System.Drawing.Size, System.Drawing">
+    <value>500, 110</value>
+  </data>
+  <data name="hdr_grpAlertDisplay.Location" type="System.Drawing.Point, System.Drawing">
+    <value>3, 0</value>
+  </data>
+  <data name="hdr_grpAlertDisplay.Text" xml:space="preserve">
+    <value>Cảnh báo trên màn hình</value>
+  </data>
+  <data name="line_grpAlertDisplay.Location" type="System.Drawing.Point, System.Drawing">
+    <value>6, 17</value>
+  </data>
+  <data name="line_grpAlertDisplay.Size" type="System.Drawing.Size, System.Drawing">
+    <value>488, 1</value>
+  </data>
+  <data name="line_groupBox4.Size" type="System.Drawing.Size, System.Drawing">
+    <value>488, 1</value>
+  </data>
+  <data name="groupBox6.Location" type="System.Drawing.Point, System.Drawing">
+    <value>14, 164</value>
+  </data>
+  <data name="groupBox6.Size" type="System.Drawing.Size, System.Drawing">
+    <value>500, 130</value>
+  </data>
+  <data name="line_groupBox6.Size" type="System.Drawing.Size, System.Drawing">
+    <value>488, 1</value>
+  </data>
+  <data name="radKhongXoa.Location" type="System.Drawing.Point, System.Drawing">
+    <value>17, 34</value>
+  </data>
+  <data name="radXoaTheoNgay.Location" type="System.Drawing.Point, System.Drawing">
+    <value>17, 64</value>
+  </data>
+  <data name="numSoNgayXoaDuLieuTuDong.Location" type="System.Drawing.Point, System.Drawing">
+    <value>340, 64</value>
+  </data>
+  <data name="numSoNgayXoaDuLieuTuDong.Size" type="System.Drawing.Size, System.Drawing">
+    <value>90, 23</value>
+  </data>
+  <data name="lblDonViNgay.Location" type="System.Drawing.Point, System.Drawing">
+    <value>438, 66</value>
+  </data>
+  <data name="radXoaTran.Location" type="System.Drawing.Point, System.Drawing">
+    <value>17, 94</value>
+  </data>
+  <data name="numDungLuongXoaTran.Location" type="System.Drawing.Point, System.Drawing">
+    <value>340, 94</value>
+  </data>
+  <data name="numDungLuongXoaTran.Size" type="System.Drawing.Size, System.Drawing">
+    <value>90, 23</value>
+  </data>
+  <data name="lblDonViGb.Location" type="System.Drawing.Point, System.Drawing">
+    <value>438, 96</value>
+  </data>
+  <data name="line_groupBox2.Size" type="System.Drawing.Size, System.Drawing">
+    <value>488, 1</value>
+  </data>
+  <data name="chkZalo.Location" type="System.Drawing.Point, System.Drawing">
+    <value>17, 68</value>
+  </data>
+  <data name="chkSpeaker.Location" type="System.Drawing.Point, System.Drawing">
+    <value>17, 100</value>
+  </data>
+  <data name="tabFeatures.Location" type="System.Drawing.Point, System.Drawing">
+    <value>16, 40</value>
+  </data>
+  <data name="tabFeatures.Size" type="System.Drawing.Size, System.Drawing">
+    <value>1028, 423</value>
+  </data>
+  <data name="tabFace.Text" xml:space="preserve">
+    <value>Khuôn mặt</value>
+  </data>
+  <data name="panelSvcHeader.Location" type="System.Drawing.Point, System.Drawing">
+    <value>0, 0</value>
+  </data>
+  <data name="rowFaceService.Location" type="System.Drawing.Point, System.Drawing">
+    <value>0, 30</value>
+  </data>
+  <data name="line_groupBox3.Size" type="System.Drawing.Size, System.Drawing">
+    <value>1006, 1</value>
+  </data>
 </root>

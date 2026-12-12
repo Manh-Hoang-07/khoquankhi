@@ -118,84 +118,38 @@
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
   <assembly alias="System.Drawing" name="System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" />
-  <data name="btnSave.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
-    <value>
-        iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAABGdBTUEAALGPC/xhBQAAACBjSFJNAAB6
-        JgAAgIQAAPoAAACA6AAAdTAAAOpgAAA6mAAAF3CculE8AAAACXBIWXMAAA68AAAOvAGVvHJJAAAB/klE
-        QVQ4T9XQX0hTYRgG8DfRdjBdbVPLiYpkI/Ui1LSbQujKuplCCf3DHCKGyJRqMkYXKjicYXVX0B8iCzpb
-        m7adXBuKJS3SgXiu3EVtuobZMbzIQKX5eNo+CCGqy/pdfbzv88D3ffSf0VCmccjos7qtAW4fV8imfymT
-        NGbePCUuiZiT5uAUHUvKMmUV2zIq2s1O2+XQXvPwVXFy4RUC0QCCsSB6Jk1QntsxmLhWkT632TB0YsIm
-        XvpORaRjtSQt5V/zdob8ESf8YQ/Gwz50+BpRbKV5yqMDpK5LNd4PN8EeM2HkkwXVV4qvsyop8hX7u8fb
-        Ii8W7kKIPITnwxMYhFroBihEuVSQCKXV0MW24B7wn8/D/aUdfbN6SR5z6tKdpYMzTTFh0Qb3xxt4Fr6J
-        M54qlFhp9seTEuUEJamPD9P67RUFHKtH4P12AbW9qlsP3jdI3hUTBMkCPtqFs6M6HLLRW/mXVKz5U14n
-        ue6tpoCPc7DHd8G+kQPnWhkcX4/i6XI9Wl9rUd5PY5RNGayyXUY16btDWvhwDH7UYBTlcG1mgV/PxuVp
-        DSr76Lkc45LpX0utc6kW36EdUzDiDRoxET8Fy0wBDvfSY3mfloz9RmEzDTyKNmBEMsC93ALLdAkqzXRH
-        XqUkE3+QfpAqTrpos14gnH5J8You6merfxrRFu8X4oioRe6/AAAAAElFTkSuQmCC
-</value>
-  </data>
+  
   <data name="btnSave.Text" xml:space="preserve">
     <value>Save</value>
   </data>
-  <data name="btnClose.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
-    <value>
-        iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAABGdBTUEAALGPC/xhBQAAACBjSFJNAAB6
-        JgAAgIQAAPoAAACA6AAAdTAAAOpgAAA6mAAAF3CculE8AAAACXBIWXMAAA68AAAOvAGVvHJJAAADPElE
-        QVQ4T42TbUhTURzGT770IUlNKHFQUoRRmkJq5vsSRfMtAkNEzEIhynRISEUZqw+KSBKVoqURgmL4Clla
-        gqiTdJKva2O15Tad080tp9NUtD397x1EH3vggQP3Pr//c885l3FyZ8zrilAoKszMFBdmZYlF2dliUU6O
-        uDg3V1x87Rrv23l5f50RHp5DMRc+THLvfvRIJWtrg7y1FcqODnzv6sKPd++g+fABut5ezPX1Qd/fj4WB
-        ARiGhmCamEC1SPSWsnvYOU/PK6PPnuHLixeYrKnBTF0d5K9eQfn6NealUmgJoGluhq6lBXM0YL69HXoa
-        oG5qsnsy5svOMFYkKS3FWFkZJioqMF1ZCXlVFZRPn4KTTaWCtrYW8wTVNzTA8OYNFhsb8fXOHRxkLIiF
-        MCbqy8+H9N49jN+/j+knT6Clysrych6wrlDA0NMD49gY9M+fw0htl6urIUtNBTUIYmEE6M3IwOjNm5h4
-        8ACbVivsu7vQUBNOGzMzWJNI+LVtdhbL1NRSUICvrq7/ABITMZKdjaXhYdjtdszRlO/Xr/OhjfFxGEQi
-        bNAmcrLW18MkOIRv3l4OQDgHiIzE5/R07GxtwSaTQUGNVJmZWKfJP+n7jVevwnLjBuz0fHNoEMsnjkAd
-        cMwBiCHAx8BASJOT+Qnm7m4oEhKgSkqCLiUFBgKbqKHJ7zh21CrsqL7BcvYUNBGnHYA4DuDri2F/f+ys
-        rcEml0MREgJ1WBi0AQHQe3tjca8rlvyO4vf2NrYlA1g5H4y5hFAHIJED7N+PQS8vLNJRcdKVlEDp7AwN
-        Y1ggLx5wh62znX+2/rAEKxfCYUiNdBxjCgE+0UuD5DEPD2xMTfEbufL+PZYKC2G+exebshk+vNXdyU+3
-        pkXBeCnWAbjk4lLUR+Eh8ih5mtqY6SLtWix8iNOuVgPb41L6dn+sxIXAejEG5ow4ByDY2Tl5ROBjl1BY
-        Sp4kK8hqJycsCAQwCnxgoiPjdt4SetIBSI+GPFW46saYN/cz7Ss4LHg5HR3xazY2CjphFBaE0TDS2hIT
-        CSt5NV6ItQvxsKUnYvVyGqZSEszn3NxuUdaJA3DaRw4iR/yH6eqwE2RXxhj7A/91SVRXcDfWAAAAAElF
-        TkSuQmCC
-</value>
-  </data>
+  
   <data name="btnClose.Text" xml:space="preserve">
     <value>Close</value>
   </data>
-  <data name="btnTestSound.Size" type="System.Drawing.Size, System.Drawing">
-    <value>243, 28</value>
-  </data>
+  
   <data name="btnTestSound.Text" xml:space="preserve">
     <value>Check the warning sound</value>
   </data>
-  <data name="label35.Size" type="System.Drawing.Size, System.Drawing">
-    <value>93, 17</value>
-  </data>
+  
   <data name="label35.Text" xml:space="preserve">
     <value>Phone number</value>
   </data>
-  <data name="label80.Size" type="System.Drawing.Size, System.Drawing">
-    <value>102, 17</value>
-  </data>
+  
   <data name="label80.Text" xml:space="preserve">
     <value>Company Name</value>
   </data>
-  <data name="label81.Size" type="System.Drawing.Size, System.Drawing">
-    <value>56, 17</value>
-  </data>
+  
   <data name="label81.Text" xml:space="preserve">
     <value>Address</value>
   </data>
   <data name="groupBox16.Text" xml:space="preserve">
     <value>Company Info - using in header of reports</value>
   </data>
-  <data name="label18.Size" type="System.Drawing.Size, System.Drawing">
-    <value>102, 17</value>
-  </data>
+  
   <data name="label18.Text" xml:space="preserve">
     <value>Company Name</value>
   </data>
-  <data name="label19.Size" type="System.Drawing.Size, System.Drawing">
-    <value>56, 17</value>
-  </data>
+  
   <data name="label19.Text" xml:space="preserve">
     <value>Address</value>
   </data>
@@ -203,267 +157,161 @@
     <value>Browse ...</value>
   </data>
   <data name="groupBoxCompany.Text" xml:space="preserve">
-    <value>Comany Info</value>
+    <value>Company Info</value>
   </data>
   <data name="tabPageCompany.Text" xml:space="preserve">
     <value>Company info</value>
   </data>
-  <data name="label4.Size" type="System.Drawing.Size, System.Drawing">
-    <value>242, 17</value>
-  </data>
+  
   <data name="label4.Text" xml:space="preserve">
     <value>Number of faces in the recognition area</value>
   </data>
-  <data name="label5.Size" type="System.Drawing.Size, System.Drawing">
-    <value>230, 17</value>
-  </data>
+  
   <data name="label5.Text" xml:space="preserve">
     <value>Number of faces in the detection area</value>
   </data>
-  <data name="numSoKMCanhBaoHienThi.Location" type="System.Drawing.Point, System.Drawing">
-    <value>269, 62</value>
-  </data>
-  <data name="numSoKMXuLyHienThi.Location" type="System.Drawing.Point, System.Drawing">
-    <value>269, 31</value>
-  </data>
+  
+  
   <data name="groupBox11.Text" xml:space="preserve">
     <value>Other</value>
   </data>
   <assembly alias="System.Windows.Forms" name="System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089" />
-  <data name="label75.Dock" type="System.Windows.Forms.DockStyle, System.Windows.Forms">
-    <value>Left</value>
-  </data>
-  <data name="label75.Location" type="System.Drawing.Point, System.Drawing">
-    <value>0, 0</value>
-  </data>
-  <data name="label75.Size" type="System.Drawing.Size, System.Drawing">
-    <value>93, 91</value>
-  </data>
+  
+  
+  
   <data name="label75.Text" xml:space="preserve">
     <value>Secutity</value>
   </data>
-  <data name="numValDamDong.Location" type="System.Drawing.Point, System.Drawing">
-    <value>129, 34</value>
-  </data>
-  <data name="panel1.Location" type="System.Drawing.Point, System.Drawing">
-    <value>152, 180</value>
-  </data>
-  <data name="panel1.Size" type="System.Drawing.Size, System.Drawing">
-    <value>373, 93</value>
-  </data>
-  <data name="numValCamera.Location" type="System.Drawing.Point, System.Drawing">
-    <value>8, 62</value>
-  </data>
-  <data name="label55.Size" type="System.Drawing.Size, System.Drawing">
-    <value>139, 52</value>
-  </data>
-  <data name="panel6.Location" type="System.Drawing.Point, System.Drawing">
-    <value>6, 29</value>
-  </data>
-  <data name="btnMacDinh.Location" type="System.Drawing.Point, System.Drawing">
-    <value>6, 241</value>
-  </data>
+  
+  
+  
+  
+  
+  
+  
   <data name="btnMacDinh.Text" xml:space="preserve">
     <value>Default</value>
   </data>
-  <data name="numValDoiTuong.Location" type="System.Drawing.Point, System.Drawing">
-    <value>129, 8</value>
-  </data>
-  <data name="label60.Size" type="System.Drawing.Size, System.Drawing">
-    <value>92, 51</value>
-  </data>
+  
+  
   <data name="label60.Text" xml:space="preserve">
     <value>Recognition</value>
   </data>
-  <data name="panel7.Location" type="System.Drawing.Point, System.Drawing">
-    <value>152, 29</value>
-  </data>
-  <data name="numValBienSo.Location" type="System.Drawing.Point, System.Drawing">
-    <value>300, 31</value>
-  </data>
-  <data name="label62.Location" type="System.Drawing.Point, System.Drawing">
-    <value>242, -1</value>
-  </data>
-  <data name="label62.Size" type="System.Drawing.Size, System.Drawing">
-    <value>52, 89</value>
-  </data>
+  
+  
+  
+  
   <data name="label62.Text" xml:space="preserve">
     <value>Plate</value>
   </data>
-  <data name="numValKhuonMat.Location" type="System.Drawing.Point, System.Drawing">
-    <value>129, 29</value>
-  </data>
-  <data name="label61.Dock" type="System.Windows.Forms.DockStyle, System.Windows.Forms">
-    <value>Left</value>
-  </data>
-  <data name="label61.Location" type="System.Drawing.Point, System.Drawing">
-    <value>0, 0</value>
-  </data>
-  <data name="label61.Size" type="System.Drawing.Size, System.Drawing">
-    <value>93, 86</value>
-  </data>
+  
+  
+  
+  
   <data name="label61.Text" xml:space="preserve">
     <value>Other</value>
   </data>
-  <data name="panel8.Location" type="System.Drawing.Point, System.Drawing">
-    <value>152, 88</value>
-  </data>
+  
   <data name="groupBox10.Text" xml:space="preserve">
     <value>Interface ratio</value>
   </data>
-  <data name="label32.Size" type="System.Drawing.Size, System.Drawing">
-    <value>33, 17</value>
-  </data>
+  
   <data name="label32.Text" xml:space="preserve">
     <value>(ms)</value>
   </data>
-  <data name="label31.Size" type="System.Drawing.Size, System.Drawing">
-    <value>162, 17</value>
-  </data>
+  
   <data name="label31.Text" xml:space="preserve">
     <value>Maximum processing time</value>
   </data>
-  <data name="label30.Size" type="System.Drawing.Size, System.Drawing">
-    <value>188, 17</value>
-  </data>
+  
   <data name="label30.Text" xml:space="preserve">
     <value>Maximum AI processing queue</value>
   </data>
-  <data name="label28.Size" type="System.Drawing.Size, System.Drawing">
-    <value>153, 17</value>
-  </data>
+  
   <data name="label28.Text" xml:space="preserve">
     <value>Warning countdown time</value>
   </data>
-  <data name="label29.Size" type="System.Drawing.Size, System.Drawing">
-    <value>22, 17</value>
-  </data>
+  
   <data name="label29.Text" xml:space="preserve">
     <value>(s)</value>
   </data>
-  <data name="label24.Location" type="System.Drawing.Point, System.Drawing">
-    <value>261, 38</value>
-  </data>
-  <data name="label54.Size" type="System.Drawing.Size, System.Drawing">
-    <value>148, 17</value>
-  </data>
+  
+  
   <data name="label54.Text" xml:space="preserve">
     <value>Automatic capture timer</value>
   </data>
-  <data name="numNDTDKhuonMat.Location" type="System.Drawing.Point, System.Drawing">
-    <value>167, 34</value>
-  </data>
-  <data name="chkHienKemAnhDK.Size" type="System.Drawing.Size, System.Drawing">
-    <value>199, 21</value>
-  </data>
+  
+  
   <data name="chkHienKemAnhDK.Text" xml:space="preserve">
     <value>Registration photo is included</value>
   </data>
   <data name="label3.Text" xml:space="preserve">
     <value>Group gathering time</value>
   </data>
-  <data name="chkGomNhomDoiChieuKhac.Size" type="System.Drawing.Size, System.Drawing">
-    <value>413, 21</value>
-  </data>
+  
   <data name="chkGomNhomDoiChieuKhac.Text" xml:space="preserve">
     <value>Gather groups to compare the same face with the detection group</value>
   </data>
-  <data name="label52.Size" type="System.Drawing.Size, System.Drawing">
-    <value>216, 17</value>
-  </data>
+  
   <data name="label52.Text" xml:space="preserve">
     <value>Limit the number of paging records</value>
   </data>
-  <data name="numTGGomNhom.Location" type="System.Drawing.Point, System.Drawing">
-    <value>245, 180</value>
-  </data>
-  <data name="chkGomNhomDoiChieuGiong.Size" type="System.Drawing.Size, System.Drawing">
-    <value>409, 21</value>
-  </data>
+  
+  
   <data name="chkGomNhomDoiChieuGiong.Text" xml:space="preserve">
     <value>Gather a comparison group with the same face as the registration</value>
   </data>
-  <data name="label2.Location" type="System.Drawing.Point, System.Drawing">
-    <value>336, 183</value>
-  </data>
-  <data name="label2.Size" type="System.Drawing.Size, System.Drawing">
-    <value>22, 17</value>
-  </data>
+  
+  
   <data name="label2.Text" xml:space="preserve">
     <value>(s)</value>
   </data>
   <data name="groupBox13.Text" xml:space="preserve">
     <value>Interface</value>
   </data>
-  <data name="labelFreeSpace.Size" type="System.Drawing.Size, System.Drawing">
-    <value>48, 19</value>
-  </data>
+  
   <data name="labelFreeSpace.Text" xml:space="preserve">
     <value>Empty</value>
   </data>
-  <data name="label6.Size" type="System.Drawing.Size, System.Drawing">
-    <value>65, 19</value>
-  </data>
+  
   <data name="label6.Text" xml:space="preserve">
     <value>Reason 5</value>
   </data>
-  <data name="radKhongXoa.Size" type="System.Drawing.Size, System.Drawing">
-    <value>57, 21</value>
-  </data>
+  
   <data name="radKhongXoa.Text" xml:space="preserve">
     <value>None</value>
   </data>
-  <data name="radXoaTran.Size" type="System.Drawing.Size, System.Drawing">
-    <value>146, 21</value>
-  </data>
+  
   <data name="radXoaTran.Text" xml:space="preserve">
     <value>By minimum capacity</value>
   </data>
-  <data name="label10.Location" type="System.Drawing.Point, System.Drawing">
-    <value>318, 119</value>
-  </data>
-  <data name="label10.Size" type="System.Drawing.Size, System.Drawing">
-    <value>32, 17</value>
-  </data>
+  
+  
   <data name="label10.Text" xml:space="preserve">
     <value>(GB)</value>
   </data>
-  <data name="radXoaTheoNgay.Size" type="System.Drawing.Size, System.Drawing">
-    <value>109, 21</value>
-  </data>
+  
   <data name="radXoaTheoNgay.Text" xml:space="preserve">
     <value>Delete by time</value>
   </data>
-  <data name="numDungLuongXoaTran.Location" type="System.Drawing.Point, System.Drawing">
-    <value>259, 115</value>
-  </data>
-  <data name="numSoNgayXoaDuLieuTuDong.Location" type="System.Drawing.Point, System.Drawing">
-    <value>259, 86</value>
-  </data>
-  <data name="label11.Size" type="System.Drawing.Size, System.Drawing">
-    <value>37, 17</value>
-  </data>
+  
+  
+  
   <data name="label11.Text" xml:space="preserve">
     <value>(day)</value>
   </data>
   <data name="groupBox6.Text" xml:space="preserve">
     <value>Delete image data</value>
   </data>
-  <data name="chkKhoiDongLaiPMLuc0Gio.Size" type="System.Drawing.Size, System.Drawing">
-    <value>211, 21</value>
-  </data>
+  
   <data name="chkKhoiDongLaiPMLuc0Gio.Text" xml:space="preserve">
     <value>Restart the software at 0 o'clock</value>
   </data>
-  <data name="chkPermitMaxMinProgram.Size" type="System.Drawing.Size, System.Drawing">
-    <value>147, 21</value>
-  </data>
+  
   <data name="chkPermitMaxMinProgram.Text" xml:space="preserve">
     <value>Lock minimize button</value>
   </data>
-  <data name="chkAutoStartWithWindows.Size" type="System.Drawing.Size, System.Drawing">
-    <value>165, 21</value>
-  </data>
+  
   <data name="chkAutoStartWithWindows.Text" xml:space="preserve">
     <value>Auto start with Windows</value>
   </data>
@@ -473,93 +321,67 @@
   <data name="tabPageSetting1.Text" xml:space="preserve">
     <value>Common</value>
   </data>
-  <data name="chkDaySuKienLenMQTT.Size" type="System.Drawing.Size, System.Drawing">
-    <value>203, 21</value>
-  </data>
+  
   <data name="chkDaySuKienLenMQTT.Text" xml:space="preserve">
     <value>Push real-time events to MQTT</value>
   </data>
-  <data name="label46.Size" type="System.Drawing.Size, System.Drawing">
-    <value>32, 17</value>
-  </data>
+  
   <data name="label46.Text" xml:space="preserve">
     <value>Port</value>
   </data>
-  <data name="numPortServerMQ.Location" type="System.Drawing.Point, System.Drawing">
-    <value>105, 95</value>
-  </data>
-  <data name="txtIPServerMQ.Location" type="System.Drawing.Point, System.Drawing">
-    <value>105, 64</value>
-  </data>
-  <data name="label50.Size" type="System.Drawing.Size, System.Drawing">
-    <value>84, 17</value>
-  </data>
+  
+  
+  
   <data name="label50.Text" xml:space="preserve">
     <value>MQTT Server</value>
   </data>
   <data name="groupBox12.Text" xml:space="preserve">
     <value>MQTT</value>
   </data>
-  <data name="label21.Size" type="System.Drawing.Size, System.Drawing">
-    <value>34, 16</value>
-  </data>
+  
   <data name="label21.Text" xml:space="preserve">
     <value>Path</value>
   </data>
   <data name="groupBoxBienSo.Text" xml:space="preserve">
     <value>License plate Service</value>
   </data>
-  <data name="label16.Size" type="System.Drawing.Size, System.Drawing">
-    <value>34, 16</value>
-  </data>
+  
   <data name="label16.Text" xml:space="preserve">
     <value>Path</value>
   </data>
   <data name="groupBoxKhungXuong.Text" xml:space="preserve">
     <value>Pose Service</value>
   </data>
-  <data name="label12.Size" type="System.Drawing.Size, System.Drawing">
-    <value>34, 16</value>
-  </data>
+  
   <data name="label12.Text" xml:space="preserve">
     <value>Path</value>
   </data>
   <data name="groupBoxDanhNhau.Text" xml:space="preserve">
     <value>Fight Service</value>
   </data>
-  <data name="label23.Size" type="System.Drawing.Size, System.Drawing">
-    <value>34, 16</value>
-  </data>
+  
   <data name="label23.Text" xml:space="preserve">
     <value>Path</value>
   </data>
   <data name="groupBoxKhoiChayVuKhi.Text" xml:space="preserve">
     <value>Weapons, smoke, fire Service</value>
   </data>
-  <data name="label22.Location" type="System.Drawing.Point, System.Drawing">
-    <value>16, 152</value>
-  </data>
-  <data name="label22.Size" type="System.Drawing.Size, System.Drawing">
-    <value>133, 16</value>
-  </data>
+  
+  
   <data name="label22.Text" xml:space="preserve">
     <value>Length of number part</value>
   </data>
   <data name="groupBoxNguoi.Text" xml:space="preserve">
     <value>People, Head Service</value>
   </data>
-  <data name="label9.Size" type="System.Drawing.Size, System.Drawing">
-    <value>34, 16</value>
-  </data>
+  
   <data name="label9.Text" xml:space="preserve">
     <value>Path</value>
   </data>
   <data name="groupBoxRauKinh.Text" xml:space="preserve">
     <value>Beard and glasses Service</value>
   </data>
-  <data name="label7.Size" type="System.Drawing.Size, System.Drawing">
-    <value>34, 16</value>
-  </data>
+  
   <data name="label7.Text" xml:space="preserve">
     <value>Path</value>
   </data>
@@ -569,135 +391,87 @@
   <data name="tabPage3.Text" xml:space="preserve">
     <value>Servers &amp; recognition</value>
   </data>
-  <data name="lblScoreQuydoi.Location" type="System.Drawing.Point, System.Drawing">
-    <value>209, 10</value>
-  </data>
-  <data name="lblScoreQuydoi.Size" type="System.Drawing.Size, System.Drawing">
-    <value>84, 17</value>
-  </data>
+  
+  
   <data name="lblScoreQuydoi.Text" xml:space="preserve">
     <value>[Score : 0.00]</value>
   </data>
   <data name="btnDiemMacDinh.Text" xml:space="preserve">
     <value>Default</value>
   </data>
-  <data name="lblNguongChinhXac.Location" type="System.Drawing.Point, System.Drawing">
-    <value>157, 10</value>
-  </data>
-  <data name="label43.Size" type="System.Drawing.Size, System.Drawing">
-    <value>138, 17</value>
-  </data>
+  
+  
   <data name="label43.Text" xml:space="preserve">
     <value>Comparison threshold</value>
   </data>
-  <data name="label8.Size" type="System.Drawing.Size, System.Drawing">
-    <value>271, 17</value>
-  </data>
+  
   <data name="label8.Text" xml:space="preserve">
     <value>Limit point for gathering groups of strangers</value>
   </data>
-  <data name="label44.Size" type="System.Drawing.Size, System.Drawing">
-    <value>293, 17</value>
-  </data>
+  
   <data name="label44.Text" xml:space="preserve">
     <value>Number of months of data saved for FaceSearch</value>
   </data>
-  <data name="label45.Size" type="System.Drawing.Size, System.Drawing">
-    <value>289, 17</value>
-  </data>
+  
   <data name="label45.Text" xml:space="preserve">
     <value>Limit the results returned in the search database</value>
   </data>
-  <data name="label39.Size" type="System.Drawing.Size, System.Drawing">
-    <value>65, 17</value>
-  </data>
+  
   <data name="label39.Text" xml:space="preserve">
     <value>High level</value>
   </data>
-  <data name="label42.Location" type="System.Drawing.Point, System.Drawing">
-    <value>8, 25</value>
-  </data>
-  <data name="label42.Size" type="System.Drawing.Size, System.Drawing">
-    <value>150, 17</value>
-  </data>
+  
+  
   <data name="label42.Text" xml:space="preserve">
     <value>Limit comparison scores</value>
   </data>
-  <data name="label40.Size" type="System.Drawing.Size, System.Drawing">
-    <value>61, 17</value>
-  </data>
+  
   <data name="label40.Text" xml:space="preserve">
     <value>Low level</value>
   </data>
-  <data name="chkDatNguongRiengChoMatRoNet.Size" type="System.Drawing.Size, System.Drawing">
-    <value>388, 21</value>
-  </data>
+  
   <data name="chkDatNguongRiengChoMatRoNet.Text" xml:space="preserve">
     <value>Set a separate threshold for clear faces (frontal face, no mask)</value>
   </data>
-  <data name="chkTuoiGioiTinh.Size" type="System.Drawing.Size, System.Drawing">
-    <value>182, 21</value>
-  </data>
+  
   <data name="chkTuoiGioiTinh.Text" xml:space="preserve">
     <value>Recognize age and gender</value>
   </data>
-  <data name="lblScoreQuydoi2.Location" type="System.Drawing.Point, System.Drawing">
-    <value>209, 67</value>
-  </data>
-  <data name="lblScoreQuydoi2.Size" type="System.Drawing.Size, System.Drawing">
-    <value>84, 17</value>
-  </data>
+  
+  
   <data name="lblScoreQuydoi2.Text" xml:space="preserve">
     <value>[Score : 0.00]</value>
   </data>
-  <data name="label15.Location" type="System.Drawing.Point, System.Drawing">
-    <value>257, 35</value>
-  </data>
-  <data name="label15.Size" type="System.Drawing.Size, System.Drawing">
-    <value>76, 17</value>
-  </data>
+  
+  
   <data name="label15.Text" xml:space="preserve">
     <value>Port service</value>
   </data>
-  <data name="label14.Location" type="System.Drawing.Point, System.Drawing">
-    <value>157, 10</value>
-  </data>
-  <data name="label14.Size" type="System.Drawing.Size, System.Drawing">
-    <value>176, 17</value>
-  </data>
+  
+  
   <data name="label14.Text" xml:space="preserve">
     <value>Face width at threshold 2 &gt;=</value>
   </data>
   <data name="btnDiemMacDinh2.Text" xml:space="preserve">
     <value>Default</value>
   </data>
-  <data name="lblNguongChinhXac2.Location" type="System.Drawing.Point, System.Drawing">
-    <value>157, 66</value>
-  </data>
-  <data name="label34.Size" type="System.Drawing.Size, System.Drawing">
-    <value>149, 17</value>
-  </data>
+  
+  
   <data name="label34.Text" xml:space="preserve">
     <value>Comparison threshold 2</value>
   </data>
-  <data name="chkFaceEmotion.Size" type="System.Drawing.Size, System.Drawing">
-    <value>363, 21</value>
-  </data>
+  
   <data name="chkFaceEmotion.Text" xml:space="preserve">
     <value>Recognize facial emotions (happy, sad, surprised, angry...)</value>
   </data>
-  <data name="chkFaceKhauTrang.Size" type="System.Drawing.Size, System.Drawing">
-    <value>478, 21</value>
-  </data>
+  
   <data name="chkFaceKhauTrang.Text" xml:space="preserve">
     <value>Recognize facial characteristics (wearing glasses, sunglasses, mustache, mask)</value>
   </data>
   <data name="groupBox14.Text" xml:space="preserve">
     <value>Recognition</value>
   </data>
-  <data name="label53.Size" type="System.Drawing.Size, System.Drawing">
-    <value>70, 17</value>
-  </data>
+  
   <data name="label53.Text" xml:space="preserve">
     <value>IP Address</value>
   </data>
@@ -2984,5 +2758,26 @@
   </data>
   <data name="$this.Text" xml:space="preserve">
     <value>Options</value>
+  </data>
+  <data name="hdr_groupBoxCompany.Text" xml:space="preserve">
+    <value>Company Info</value>
+  </data>
+  <data name="hdr_groupBox11.Text" xml:space="preserve">
+    <value>Other</value>
+  </data>
+  <data name="hdr_groupBox16.Text" xml:space="preserve">
+    <value>Company Info - using in header of reports</value>
+  </data>
+  <data name="hdr_groupBox2.Text" xml:space="preserve">
+    <value>System</value>
+  </data>
+  <data name="hdr_groupBox14.Text" xml:space="preserve">
+    <value>Recognition</value>
+  </data>
+  <data name="hdr_groupBox13.Text" xml:space="preserve">
+    <value>Interface</value>
+  </data>
+  <data name="hdr_groupBox6.Text" xml:space="preserve">
+    <value>Delete image data</value>
   </data>
 </root>

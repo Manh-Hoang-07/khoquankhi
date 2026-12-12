@@ -875,3 +875,4 @@ Chưa cấu hình Elasticsearch (vào Hệ thống > Cấu hình CSDL).	Elastics
 \n\nCác chức năng biển số / đối chiếu khuôn mặt sẽ không dùng được cho tới khi sửa cấu hình (Hệ thống > Cấu hình CSDL).	\n\nPlate and face matching functions are unavailable until the settings are fixed (System > Database settings).
 Đã lưu cấu hình. Phần mềm cần khởi động lại để dùng CSDL mới.\n\nKhởi động lại ngay?	Settings saved. The application must restart to use the new database.\n\nRestart now?
 Hãy nhập địa chỉ máy chủ ảnh.	Please enter the image server address.
+Cảnh báo trên màn hình	On-screen alerts

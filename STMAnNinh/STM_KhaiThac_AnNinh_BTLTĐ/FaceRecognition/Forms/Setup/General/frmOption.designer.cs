@@ -93,7 +93,6 @@
             this.chkZalo = new System.Windows.Forms.CheckBox();
             this.chkSpeaker = new System.Windows.Forms.CheckBox();
             this.tabControl1 = new System.Windows.Forms.TabControl();
-            this.tabPage2 = new System.Windows.Forms.TabPage();
             this.chkFaceKhauTrang = new System.Windows.Forms.CheckBox();
             this.chkFaceEmotion = new System.Windows.Forms.CheckBox();
             this.panelGioiHanDiemDoiChieu = new System.Windows.Forms.Panel();
@@ -121,6 +120,12 @@
             this.lblNguongChinhXac = new System.Windows.Forms.Label();
             this.trackBar1 = new System.Windows.Forms.TrackBar();
             this.label43 = new System.Windows.Forms.Label();
+            this.tabDisplay = new System.Windows.Forms.TabPage();
+            this.grpAlertDisplay = new System.Windows.Forms.Panel();
+            this.hdr_grpAlertDisplay = new System.Windows.Forms.Label();
+            this.line_grpAlertDisplay = new System.Windows.Forms.Panel();
+            this.tabFeatures = new System.Windows.Forms.TabControl();
+            this.tabFace = new System.Windows.Forms.TabPage();
             this.tabPage3 = new System.Windows.Forms.TabPage();
             this.lblServiceSection = new System.Windows.Forms.Label();
             this.panelSvcHeader = new System.Windows.Forms.Panel();
@@ -148,7 +153,6 @@
             ((System.ComponentModel.ISupportInitialize)(this.numTGGomNhom)).BeginInit();
             this.groupBox2.SuspendLayout();
             this.tabControl1.SuspendLayout();
-            this.tabPage2.SuspendLayout();
             this.panelGioiHanDiemDoiChieu.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.numScoreGHGomNhomNguoiLa)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.numSoThangLuuDuLieuFaceSearch)).BeginInit();
@@ -198,8 +202,6 @@
             // nút chuẩn như form Tài khoản: nằm trong dải chân form, không icon
             this.btnSave.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
             this.btnSave.Image = null;
-            this.btnSave.Location = new System.Drawing.Point(886, 11);
-            this.btnSave.Size = new System.Drawing.Size(88, 27);
             this.btnSave.DialogResult = System.Windows.Forms.DialogResult.OK;
             this.btnSave.Name = "btnSave";
             this.btnSave.Font = new System.Drawing.Font("Segoe UI", 9F);
@@ -212,8 +214,6 @@
             resources.ApplyResources(this.btnClose, "btnClose");
             this.btnClose.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
             this.btnClose.Image = null;
-            this.btnClose.Location = new System.Drawing.Point(982, 11);
-            this.btnClose.Size = new System.Drawing.Size(88, 27);
             this.btnClose.Name = "btnClose";
             this.btnClose.Font = new System.Drawing.Font("Segoe UI", 9F);
             this.btnClose.FlatStyle = System.Windows.Forms.FlatStyle.Standard;
@@ -230,8 +230,6 @@
             // groupBoxCompany
             // 
             resources.ApplyResources(this.groupBoxCompany, "groupBoxCompany");
-            this.groupBoxCompany.Location = new System.Drawing.Point(8, 6);
-            this.groupBoxCompany.Size = new System.Drawing.Size(1044, 416);
             this.groupBoxCompany.BackColor = System.Drawing.Color.Transparent;
             this.groupBoxCompany.Controls.Add(this.label35);
             this.groupBoxCompany.Controls.Add(this.txtTel);
@@ -370,7 +368,6 @@
             resources.ApplyResources(this.tabPageSetting1, "tabPageSetting1");
             this.tabPageSetting1.BackColor = System.Drawing.Color.White;
             this.tabPageSetting1.Controls.Add(this.groupBox4);
-            this.tabPageSetting1.Controls.Add(this.groupBox3);
             this.tabPageSetting1.Controls.Add(this.groupBox2);
             this.tabPageSetting1.Controls.Add(this.groupBox6);
             this.tabPageSetting1.Name = "tabPageSetting1";
@@ -378,20 +375,13 @@
             // groupBox4
             // 
             resources.ApplyResources(this.groupBox4, "groupBox4");
-            this.groupBox4.Location = new System.Drawing.Point(8, 6);
-            this.groupBox4.Size = new System.Drawing.Size(520, 200);
             this.groupBox4.BackColor = System.Drawing.Color.White;
             this.groupBox4.Controls.Add(this.label52);
             this.groupBox4.Controls.Add(this.numSoBanGhiPhanTrang);
-            this.groupBox4.Controls.Add(this.label4);
             this.groupBox4.Controls.Add(this.label12);
-            this.groupBox4.Controls.Add(this.numTGHienCanhBao);
             this.groupBox4.Controls.Add(this.numSoKhuonMatPhanTrang);
-            this.groupBox4.Controls.Add(this.label5);
-            this.groupBox4.Controls.Add(this.chkHienMauDoiTuong);
             this.groupBox4.Controls.Add(this.label6);
             this.groupBox4.Controls.Add(this.txtDuongDanVLC);
-            this.groupBox4.Controls.Add(this.chkMayNoiBoCATP);
             this.groupBox4.Name = "groupBox4";
             this.groupBox4.Font = new System.Drawing.Font("Segoe UI", 9F);
             this.groupBox4.Controls.Add(this.hdr_groupBox4);
@@ -492,8 +482,6 @@
             // groupBox3
             // 
             resources.ApplyResources(this.groupBox3, "groupBox3");
-            this.groupBox3.Location = new System.Drawing.Point(536, 6);
-            this.groupBox3.Size = new System.Drawing.Size(516, 200);
             this.groupBox3.BackColor = System.Drawing.Color.White;
             this.groupBox3.Controls.Add(this.chkHienKemAnhDK);
             this.groupBox3.Controls.Add(this.label3);
@@ -511,7 +499,6 @@
             // chkMayNoiBoCATP
             // 
             resources.ApplyResources(this.chkMayNoiBoCATP, "chkMayNoiBoCATP");
-            this.chkMayNoiBoCATP.Location = new System.Drawing.Point(24, 188);
             this.chkMayNoiBoCATP.ForeColor = System.Drawing.Color.Black;
             this.chkMayNoiBoCATP.Name = "chkMayNoiBoCATP";
             this.chkMayNoiBoCATP.Font = new System.Drawing.Font("Segoe UI", 9F);
@@ -521,8 +508,6 @@
             // txtDuongDanVLC
             // 
             resources.ApplyResources(this.txtDuongDanVLC, "txtDuongDanVLC");
-            this.txtDuongDanVLC.Location = new System.Drawing.Point(130, 157);
-            this.txtDuongDanVLC.Size = new System.Drawing.Size(375, 25);
             this.txtDuongDanVLC.BackColor = System.Drawing.Color.White;
             this.txtDuongDanVLC.Name = "txtDuongDanVLC";
             this.txtDuongDanVLC.Font = new System.Drawing.Font("Segoe UI", 9F);
@@ -531,7 +516,6 @@
             // label6
             // 
             resources.ApplyResources(this.label6, "label6");
-            this.label6.Location = new System.Drawing.Point(21, 160);
             this.label6.ForeColor = System.Drawing.Color.Black;
             this.label6.Name = "label6";
             this.label6.Font = new System.Drawing.Font("Segoe UI", 9F);
@@ -617,102 +601,86 @@
             this.groupBox6.Controls.Add(this.line_groupBox6);
             this.groupBox6.BackColor = System.Drawing.Color.White;
             this.groupBox6.Font = new System.Drawing.Font("Segoe UI", 9F);
-            this.groupBox6.Location = new System.Drawing.Point(8, 214);
             this.groupBox6.Name = "groupBox6";
-            this.groupBox6.Size = new System.Drawing.Size(520, 128);
             this.groupBox6.TabIndex = 1;
             // 
             // radKhongXoa
             // 
             this.radKhongXoa.AutoSize = true;
             this.radKhongXoa.Checked = true;
-            this.radKhongXoa.Location = new System.Drawing.Point(24, 27);
             this.radKhongXoa.Name = "radKhongXoa";
             this.radKhongXoa.TabIndex = 0;
             this.radKhongXoa.TabStop = true;
-            this.radKhongXoa.Text = "Không xóa";
+            resources.ApplyResources(this.radKhongXoa, "radKhongXoa");
             this.radKhongXoa.UseVisualStyleBackColor = true;
             // 
             // radXoaTheoNgay
             // 
             this.radXoaTheoNgay.AutoSize = true;
-            this.radXoaTheoNgay.Location = new System.Drawing.Point(24, 61);
             this.radXoaTheoNgay.Name = "radXoaTheoNgay";
             this.radXoaTheoNgay.TabIndex = 1;
-            this.radXoaTheoNgay.Text = "Xóa theo thời gian";
+            resources.ApplyResources(this.radXoaTheoNgay, "radXoaTheoNgay");
             this.radXoaTheoNgay.UseVisualStyleBackColor = true;
             // 
             // numSoNgayXoaDuLieuTuDong
             // 
-            this.numSoNgayXoaDuLieuTuDong.Location = new System.Drawing.Point(280, 61);
             this.numSoNgayXoaDuLieuTuDong.Maximum = new decimal(new int[] { 4656, 0, 0, 0 });
             this.numSoNgayXoaDuLieuTuDong.Minimum = new decimal(new int[] { 6, 0, 0, 0 });
             this.numSoNgayXoaDuLieuTuDong.Name = "numSoNgayXoaDuLieuTuDong";
-            this.numSoNgayXoaDuLieuTuDong.Size = new System.Drawing.Size(70, 23);
             this.numSoNgayXoaDuLieuTuDong.TabIndex = 2;
             this.numSoNgayXoaDuLieuTuDong.Value = new decimal(new int[] { 10, 0, 0, 0 });
             // 
             // lblDonViNgay
             // 
             this.lblDonViNgay.AutoSize = true;
-            this.lblDonViNgay.Location = new System.Drawing.Point(358, 63);
             this.lblDonViNgay.Name = "lblDonViNgay";
             this.lblDonViNgay.TabIndex = 3;
-            this.lblDonViNgay.Text = "Ngày";
+            resources.ApplyResources(this.lblDonViNgay, "lblDonViNgay");
             // 
             // radXoaTran
             // 
             this.radXoaTran.AutoSize = true;
-            this.radXoaTran.Location = new System.Drawing.Point(24, 95);
             this.radXoaTran.Name = "radXoaTran";
             this.radXoaTran.TabIndex = 4;
-            this.radXoaTran.Text = "Xóa theo dung lượng trống tối thiểu";
+            resources.ApplyResources(this.radXoaTran, "radXoaTran");
             this.radXoaTran.UseVisualStyleBackColor = true;
             // 
             // numDungLuongXoaTran
             // 
-            this.numDungLuongXoaTran.Location = new System.Drawing.Point(280, 95);
             this.numDungLuongXoaTran.Maximum = new decimal(new int[] { 4656, 0, 0, 0 });
             this.numDungLuongXoaTran.Minimum = new decimal(new int[] { 1, 0, 0, 0 });
             this.numDungLuongXoaTran.Name = "numDungLuongXoaTran";
-            this.numDungLuongXoaTran.Size = new System.Drawing.Size(70, 23);
             this.numDungLuongXoaTran.TabIndex = 5;
             this.numDungLuongXoaTran.Value = new decimal(new int[] { 5, 0, 0, 0 });
             // 
             // lblDonViGb
             // 
             this.lblDonViGb.AutoSize = true;
-            this.lblDonViGb.Location = new System.Drawing.Point(358, 97);
             this.lblDonViGb.Name = "lblDonViGb";
             this.lblDonViGb.TabIndex = 6;
-            this.lblDonViGb.Text = "Gb";
+            resources.ApplyResources(this.lblDonViGb, "lblDonViGb");
             // 
             // hdr_groupBox6
             // 
             this.hdr_groupBox6.AutoSize = true;
             this.hdr_groupBox6.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
             this.hdr_groupBox6.ForeColor = System.Drawing.Color.FromArgb(0, 79, 159);
-            this.hdr_groupBox6.Location = new System.Drawing.Point(3, 0);
+            resources.ApplyResources(this.hdr_groupBox6, "hdr_groupBox6");
             this.hdr_groupBox6.Name = "hdr_groupBox6";
-            this.hdr_groupBox6.Text = "Xóa dữ liệu tự động";
             // 
             // line_groupBox6
             // 
             this.line_groupBox6.BackColor = System.Drawing.Color.FromArgb(213, 216, 222);
-            this.line_groupBox6.Location = new System.Drawing.Point(6, 17);
+            resources.ApplyResources(this.line_groupBox6, "line_groupBox6");
             this.line_groupBox6.Name = "line_groupBox6";
-            this.line_groupBox6.Size = new System.Drawing.Size(508, 1);
             // 
             // groupBox2
             // 
             resources.ApplyResources(this.groupBox2, "groupBox2");
-            this.groupBox2.Location = new System.Drawing.Point(536, 214);
-            this.groupBox2.Size = new System.Drawing.Size(516, 128);
             this.groupBox2.BackColor = System.Drawing.Color.White;
             this.groupBox2.Controls.Add(this.chkSpeaker);
             this.groupBox2.Controls.Add(this.chkZalo);
             this.groupBox2.Controls.Add(this.chkEmail);
-            this.groupBox2.Controls.Add(this.chkSMS);
             this.groupBox2.Name = "groupBox2";
             this.groupBox2.Font = new System.Drawing.Font("Segoe UI", 9F);
             this.groupBox2.Controls.Add(this.hdr_groupBox2);
@@ -727,7 +695,6 @@
             this.chkEmail.Font = new System.Drawing.Font("Segoe UI", 9F);
             this.chkEmail.FlatStyle = System.Windows.Forms.FlatStyle.Standard;
             this.chkEmail.AutoSize = true;
-            this.chkEmail.Location = new System.Drawing.Point(24, 27);
             this.chkEmail.UseVisualStyleBackColor = true;
             // 
             // chkSMS
@@ -738,7 +705,6 @@
             this.chkSMS.Font = new System.Drawing.Font("Segoe UI", 9F);
             this.chkSMS.FlatStyle = System.Windows.Forms.FlatStyle.Standard;
             this.chkSMS.AutoSize = true;
-            this.chkSMS.Location = new System.Drawing.Point(24, 27);
             this.chkSMS.UseVisualStyleBackColor = true;
             this.chkSMS.Visible = false;
             // 
@@ -746,49 +712,33 @@
             // 
             this.chkZalo.AutoSize = true;
             this.chkZalo.ForeColor = System.Drawing.Color.Black;
-            this.chkZalo.Location = new System.Drawing.Point(24, 61);
             this.chkZalo.Name = "chkZalo";
             this.chkZalo.Font = new System.Drawing.Font("Segoe UI", 9F);
             this.chkZalo.FlatStyle = System.Windows.Forms.FlatStyle.Standard;
-            this.chkZalo.Text = "Gửi cảnh báo qua Zalo";
+            resources.ApplyResources(this.chkZalo, "chkZalo");
             this.chkZalo.UseVisualStyleBackColor = true;
             //
             // chkSpeaker: bật/tắt cảnh báo qua loa (CMS-AIS bật relay bộ IO; relay từng loại cảnh báo gán ở CMS-AIS)
             //
             this.chkSpeaker.AutoSize = true;
             this.chkSpeaker.ForeColor = System.Drawing.Color.Black;
-            this.chkSpeaker.Location = new System.Drawing.Point(24, 95);
             this.chkSpeaker.Name = "chkSpeaker";
             this.chkSpeaker.Font = new System.Drawing.Font("Segoe UI", 9F);
             this.chkSpeaker.FlatStyle = System.Windows.Forms.FlatStyle.Standard;
-            this.chkSpeaker.Text = "Gửi cảnh báo qua loa";
+            resources.ApplyResources(this.chkSpeaker, "chkSpeaker");
             this.chkSpeaker.UseVisualStyleBackColor = true;
             // 
             // tabControl1
             // 
             resources.ApplyResources(this.tabControl1, "tabControl1");
-            this.tabControl1.Location = new System.Drawing.Point(8, 8);
             this.tabControl1.Controls.Add(this.tabPageSetting1);
+            this.tabControl1.Controls.Add(this.tabDisplay);
             this.tabControl1.Controls.Add(this.tabPage3);
-            this.tabControl1.Controls.Add(this.tabPage2);
             this.tabControl1.Controls.Add(this.tabPageCompany);
             this.tabControl1.Name = "tabControl1";
             this.tabControl1.Font = new System.Drawing.Font("Segoe UI", 9F);
             this.tabControl1.SelectedIndex = 0;
             this.tabControl1.SelectedIndexChanged += new System.EventHandler(this.tabControl1_SelectedIndexChanged);
-            // 
-            // tabPage2
-            // 
-            resources.ApplyResources(this.tabPage2, "tabPage2");
-            this.tabPage2.BackColor = System.Drawing.Color.White;
-            this.tabPage2.Controls.Add(this.chkFaceKhauTrang);
-            this.tabPage2.Controls.Add(this.chkFaceEmotion);
-            this.tabPage2.Controls.Add(this.panelGioiHanDiemDoiChieu);
-            this.tabPage2.Controls.Add(this.chkDatNguongRiengChoMatRoNet);
-            this.tabPage2.Controls.Add(this.panel2);
-            this.tabPage2.Controls.Add(this.chkTuoiGioiTinh);
-            this.tabPage2.Controls.Add(this.panelGioiHan);
-            this.tabPage2.Name = "tabPage2";
             // 
             // chkFaceKhauTrang
             // 
@@ -971,7 +921,7 @@
             // panel2
             // 
             resources.ApplyResources(this.panel2, "panel2");
-            this.panel2.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.panel2.BorderStyle = System.Windows.Forms.BorderStyle.None;
             this.panel2.Controls.Add(this.numDoRongKMNguong2);
             this.panel2.Controls.Add(this.label14);
             this.panel2.Controls.Add(this.btnDiemMacDinh2);
@@ -1010,7 +960,6 @@
             // 
             resources.ApplyResources(this.btnDiemMacDinh2, "btnDiemMacDinh2");
             this.btnDiemMacDinh2.Name = "btnDiemMacDinh2";
-            this.btnDiemMacDinh2.Size = new System.Drawing.Size(112, 25);
             this.btnDiemMacDinh2.Font = new System.Drawing.Font("Segoe UI", 9F);
             this.btnDiemMacDinh2.FlatStyle = System.Windows.Forms.FlatStyle.Standard;
             this.btnDiemMacDinh2.UseVisualStyleBackColor = true;
@@ -1050,7 +999,7 @@
             // panelGioiHan
             // 
             resources.ApplyResources(this.panelGioiHan, "panelGioiHan");
-            this.panelGioiHan.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.panelGioiHan.BorderStyle = System.Windows.Forms.BorderStyle.None;
             this.panelGioiHan.Controls.Add(this.btnDiemMacDinh);
             this.panelGioiHan.Controls.Add(this.lblNguongChinhXac);
             this.panelGioiHan.Controls.Add(this.trackBar1);
@@ -1062,7 +1011,6 @@
             // 
             resources.ApplyResources(this.btnDiemMacDinh, "btnDiemMacDinh");
             this.btnDiemMacDinh.Name = "btnDiemMacDinh";
-            this.btnDiemMacDinh.Size = new System.Drawing.Size(112, 25);
             this.btnDiemMacDinh.Font = new System.Drawing.Font("Segoe UI", 9F);
             this.btnDiemMacDinh.FlatStyle = System.Windows.Forms.FlatStyle.Standard;
             this.btnDiemMacDinh.UseVisualStyleBackColor = true;
@@ -1097,20 +1045,16 @@
             resources.ApplyResources(this.tabPage3, "tabPage3");
             this.tabPage3.BackColor = System.Drawing.Color.White;
             this.tabPage3.Controls.Add(this.lblServiceSection);
-            this.tabPage3.Controls.Add(this.panelSvcHeader);
-            this.tabPage3.Controls.Add(this.rowFaceService);
             this.tabPage3.Name = "tabPage3";
             // 
             // lblServiceSection
             // 
             this.lblServiceSection.AutoSize = true;
             this.lblServiceSection.ForeColor = System.Drawing.Color.FromArgb(0, 79, 159);
-            this.lblServiceSection.Location = new System.Drawing.Point(16, 12);
+            resources.ApplyResources(this.lblServiceSection, "lblServiceSection");
             this.lblServiceSection.Name = "lblServiceSection";
             this.lblServiceSection.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
-            this.lblServiceSection.Size = new System.Drawing.Size(79, 19);
             this.lblServiceSection.TabIndex = 0;
-            this.lblServiceSection.Text = "Service AI";
             // 
             // panelSvcHeader
             // 
@@ -1119,54 +1063,45 @@
             this.panelSvcHeader.Controls.Add(this.lblColIP);
             this.panelSvcHeader.Controls.Add(this.lblColPort);
             this.panelSvcHeader.Controls.Add(this.lblColKey);
-            this.panelSvcHeader.Location = new System.Drawing.Point(16, 42);
             this.panelSvcHeader.Name = "panelSvcHeader";
-            this.panelSvcHeader.Size = new System.Drawing.Size(1020, 30);
+            resources.ApplyResources(this.panelSvcHeader, "panelSvcHeader");
             this.panelSvcHeader.TabIndex = 1;
             // 
             // lblColService
             // 
             this.lblColService.AutoSize = true;
             this.lblColService.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(33)))), ((int)(((byte)(43)))), ((int)(((byte)(60)))));
-            this.lblColService.Location = new System.Drawing.Point(8, 6);
+            resources.ApplyResources(this.lblColService, "lblColService");
             this.lblColService.Name = "lblColService";
             this.lblColService.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
-            this.lblColService.Size = new System.Drawing.Size(51, 17);
             this.lblColService.TabIndex = 0;
-            this.lblColService.Text = "Service";
             // 
             // lblColIP
             // 
             this.lblColIP.AutoSize = true;
             this.lblColIP.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(33)))), ((int)(((byte)(43)))), ((int)(((byte)(60)))));
-            this.lblColIP.Location = new System.Drawing.Point(216, 6);
+            resources.ApplyResources(this.lblColIP, "lblColIP");
             this.lblColIP.Name = "lblColIP";
             this.lblColIP.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
-            this.lblColIP.Size = new System.Drawing.Size(73, 17);
             this.lblColIP.TabIndex = 1;
-            this.lblColIP.Text = "IP máy chủ";
             // 
             // lblColPort
             // 
             this.lblColPort.AutoSize = true;
             this.lblColPort.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(33)))), ((int)(((byte)(43)))), ((int)(((byte)(60)))));
-            this.lblColPort.Location = new System.Drawing.Point(384, 6);
+            resources.ApplyResources(this.lblColPort, "lblColPort");
             this.lblColPort.Name = "lblColPort";
             this.lblColPort.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
-            this.lblColPort.Size = new System.Drawing.Size(37, 17);
             this.lblColPort.TabIndex = 2;
-            this.lblColPort.Text = "Cổng";
             // 
             // lblColKey
             // 
             this.lblColKey.AutoSize = true;
             this.lblColKey.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(33)))), ((int)(((byte)(43)))), ((int)(((byte)(60)))));
-            this.lblColKey.Location = new System.Drawing.Point(486, 6);
+            resources.ApplyResources(this.lblColKey, "lblColKey");
             this.lblColKey.Name = "lblColKey";
             this.lblColKey.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
-            this.lblColKey.Size = new System.Drawing.Size(96, 17);
             this.lblColKey.TabIndex = 3;
-            this.lblColKey.Text = "Khóa kích hoạt";
             // 
             // rowFaceService
             // 
@@ -1177,45 +1112,39 @@
             this.rowFaceService.Controls.Add(this.txtAPIFaceKey);
             this.rowFaceService.Controls.Add(this.btnFaceKey);
             this.rowFaceService.Controls.Add(this.lineFaceService);
-            this.rowFaceService.Location = new System.Drawing.Point(16, 72);
             this.rowFaceService.Name = "rowFaceService";
-            this.rowFaceService.Size = new System.Drawing.Size(1020, 46);
+            resources.ApplyResources(this.rowFaceService, "rowFaceService");
             this.rowFaceService.TabIndex = 2;
             // 
             // lineFaceService
             // 
             this.lineFaceService.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(232)))), ((int)(((byte)(236)))), ((int)(((byte)(242)))));
             this.lineFaceService.Dock = System.Windows.Forms.DockStyle.Bottom;
-            this.lineFaceService.Location = new System.Drawing.Point(0, 45);
+            resources.ApplyResources(this.lineFaceService, "lineFaceService");
             this.lineFaceService.Name = "lineFaceService";
-            this.lineFaceService.Size = new System.Drawing.Size(1020, 1);
             this.lineFaceService.TabIndex = 5;
             // 
             // lblSvcFace
             // 
             this.lblSvcFace.AutoEllipsis = true;
             this.lblSvcFace.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(33)))), ((int)(((byte)(43)))), ((int)(((byte)(60)))));
-            this.lblSvcFace.Location = new System.Drawing.Point(8, 0);
+            resources.ApplyResources(this.lblSvcFace, "lblSvcFace");
             this.lblSvcFace.Name = "lblSvcFace";
             this.lblSvcFace.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
-            this.lblSvcFace.Size = new System.Drawing.Size(200, 45);
             this.lblSvcFace.TabIndex = 0;
-            this.lblSvcFace.Text = "Nhận dạng khuôn mặt";
             this.lblSvcFace.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             // 
             // txtAPIFaceIP
             // 
-            this.txtAPIFaceIP.Location = new System.Drawing.Point(216, 10);
+            resources.ApplyResources(this.txtAPIFaceIP, "txtAPIFaceIP");
             this.txtAPIFaceIP.Name = "txtAPIFaceIP";
             this.txtAPIFaceIP.Font = new System.Drawing.Font("Segoe UI", 9F);
             this.txtAPIFaceIP.BorderStyle = System.Windows.Forms.BorderStyle.Fixed3D;
-            this.txtAPIFaceIP.Size = new System.Drawing.Size(160, 25);
             this.txtAPIFaceIP.TabIndex = 1;
-            this.txtAPIFaceIP.Text = "127.0.0.1";
             // 
             // numAPIFacePort
             // 
-            this.numAPIFacePort.Location = new System.Drawing.Point(384, 10);
+            resources.ApplyResources(this.numAPIFacePort, "numAPIFacePort");
             this.numAPIFacePort.Maximum = new decimal(new int[] {
             65535,
             0,
@@ -1224,7 +1153,6 @@
             this.numAPIFacePort.Name = "numAPIFacePort";
             this.numAPIFacePort.Font = new System.Drawing.Font("Segoe UI", 9F);
             this.numAPIFacePort.BorderStyle = System.Windows.Forms.BorderStyle.Fixed3D;
-            this.numAPIFacePort.Size = new System.Drawing.Size(94, 25);
             this.numAPIFacePort.TabIndex = 2;
             this.numAPIFacePort.Value = new decimal(new int[] {
             50000,
@@ -1234,12 +1162,11 @@
             // 
             // txtAPIFaceKey
             // 
-            this.txtAPIFaceKey.Location = new System.Drawing.Point(486, 10);
+            resources.ApplyResources(this.txtAPIFaceKey, "txtAPIFaceKey");
             this.txtAPIFaceKey.Name = "txtAPIFaceKey";
             this.txtAPIFaceKey.Font = new System.Drawing.Font("Segoe UI", 9F);
             this.txtAPIFaceKey.BorderStyle = System.Windows.Forms.BorderStyle.Fixed3D;
             this.txtAPIFaceKey.ReadOnly = true;
-            this.txtAPIFaceKey.Size = new System.Drawing.Size(480, 25);
             this.txtAPIFaceKey.TabIndex = 3;
             // 
             // btnFaceKey
@@ -1248,9 +1175,8 @@
             this.btnFaceKey.IconColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(102)))), ((int)(((byte)(204)))));
             this.btnFaceKey.IconFont = FontAwesome.Sharp.IconFont.Auto;
             this.btnFaceKey.IconSize = 16;
-            this.btnFaceKey.Location = new System.Drawing.Point(972, 9);
+            resources.ApplyResources(this.btnFaceKey, "btnFaceKey");
             this.btnFaceKey.Name = "btnFaceKey";
-            this.btnFaceKey.Size = new System.Drawing.Size(36, 27);
             this.btnFaceKey.TabIndex = 4;
             this.toolTip1.SetToolTip(this.btnFaceKey, "Lấy khóa từ service");
             this.btnFaceKey.UseVisualStyleBackColor = true;
@@ -1261,80 +1187,70 @@
             this.hdr_groupBoxCompany.AutoSize = true;
             this.hdr_groupBoxCompany.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
             this.hdr_groupBoxCompany.ForeColor = System.Drawing.Color.FromArgb(0, 79, 159);
-            this.hdr_groupBoxCompany.Location = new System.Drawing.Point(3, 0);
+            resources.ApplyResources(this.hdr_groupBoxCompany, "hdr_groupBoxCompany");
             this.hdr_groupBoxCompany.Name = "hdr_groupBoxCompany";
-            this.hdr_groupBoxCompany.Text = this.groupBoxCompany.Text;
             //
             // line_groupBoxCompany
             //
             this.line_groupBoxCompany.BackColor = System.Drawing.Color.FromArgb(213, 216, 222);
-            this.line_groupBoxCompany.Location = new System.Drawing.Point(6, 17);
+            resources.ApplyResources(this.line_groupBoxCompany, "line_groupBoxCompany");
             this.line_groupBoxCompany.Name = "line_groupBoxCompany";
-            this.line_groupBoxCompany.Size = new System.Drawing.Size(1032, 1);
             //
             // hdr_groupBox16
             //
             this.hdr_groupBox16.AutoSize = true;
             this.hdr_groupBox16.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
             this.hdr_groupBox16.ForeColor = System.Drawing.Color.FromArgb(0, 79, 159);
-            this.hdr_groupBox16.Location = new System.Drawing.Point(3, 0);
+            resources.ApplyResources(this.hdr_groupBox16, "hdr_groupBox16");
             this.hdr_groupBox16.Name = "hdr_groupBox16";
-            this.hdr_groupBox16.Text = this.groupBox16.Text;
             //
             // line_groupBox16
             //
             this.line_groupBox16.BackColor = System.Drawing.Color.FromArgb(213, 216, 222);
-            this.line_groupBox16.Location = new System.Drawing.Point(6, 17);
+            resources.ApplyResources(this.line_groupBox16, "line_groupBox16");
             this.line_groupBox16.Name = "line_groupBox16";
-            this.line_groupBox16.Size = new System.Drawing.Size(1032, 1);
             //
             // hdr_groupBox4
             //
             this.hdr_groupBox4.AutoSize = true;
             this.hdr_groupBox4.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
             this.hdr_groupBox4.ForeColor = System.Drawing.Color.FromArgb(0, 79, 159);
-            this.hdr_groupBox4.Location = new System.Drawing.Point(3, 0);
+            resources.ApplyResources(this.hdr_groupBox4, "hdr_groupBox4");
             this.hdr_groupBox4.Name = "hdr_groupBox4";
-            this.hdr_groupBox4.Text = this.groupBox4.Text;
             //
             // line_groupBox4
             //
             this.line_groupBox4.BackColor = System.Drawing.Color.FromArgb(213, 216, 222);
-            this.line_groupBox4.Location = new System.Drawing.Point(6, 17);
+            resources.ApplyResources(this.line_groupBox4, "line_groupBox4");
             this.line_groupBox4.Name = "line_groupBox4";
-            this.line_groupBox4.Size = new System.Drawing.Size(508, 1);
             //
             // hdr_groupBox3
             //
             this.hdr_groupBox3.AutoSize = true;
             this.hdr_groupBox3.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
             this.hdr_groupBox3.ForeColor = System.Drawing.Color.FromArgb(0, 79, 159);
-            this.hdr_groupBox3.Location = new System.Drawing.Point(3, 0);
+            resources.ApplyResources(this.hdr_groupBox3, "hdr_groupBox3");
             this.hdr_groupBox3.Name = "hdr_groupBox3";
-            this.hdr_groupBox3.Text = this.groupBox3.Text;
             //
             // line_groupBox3
             //
             this.line_groupBox3.BackColor = System.Drawing.Color.FromArgb(213, 216, 222);
-            this.line_groupBox3.Location = new System.Drawing.Point(6, 17);
+            resources.ApplyResources(this.line_groupBox3, "line_groupBox3");
             this.line_groupBox3.Name = "line_groupBox3";
-            this.line_groupBox3.Size = new System.Drawing.Size(504, 1);
             //
             // hdr_groupBox2
             //
             this.hdr_groupBox2.AutoSize = true;
             this.hdr_groupBox2.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
             this.hdr_groupBox2.ForeColor = System.Drawing.Color.FromArgb(0, 79, 159);
-            this.hdr_groupBox2.Location = new System.Drawing.Point(3, 0);
+            resources.ApplyResources(this.hdr_groupBox2, "hdr_groupBox2");
             this.hdr_groupBox2.Name = "hdr_groupBox2";
-            this.hdr_groupBox2.Text = this.groupBox2.Text;
             //
             // line_groupBox2
             //
             this.line_groupBox2.BackColor = System.Drawing.Color.FromArgb(213, 216, 222);
-            this.line_groupBox2.Location = new System.Drawing.Point(6, 17);
+            resources.ApplyResources(this.line_groupBox2, "line_groupBox2");
             this.line_groupBox2.Name = "line_groupBox2";
-            this.line_groupBox2.Size = new System.Drawing.Size(504, 1);
             // 
             // tblOption
             // 
@@ -1345,17 +1261,15 @@
             this.lineFooter.BackColor = System.Drawing.Color.FromArgb(213, 216, 222);
             this.lineFooter.Dock = System.Windows.Forms.DockStyle.Top;
             this.lineFooter.Name = "lineFooter";
-            this.lineFooter.Size = new System.Drawing.Size(1084, 1);
+            resources.ApplyResources(this.lineFooter, "lineFooter");
             this.panelFooter.BackColor = System.Drawing.Color.FromArgb(240, 240, 240);
+            resources.ApplyResources(this.panelFooter, "panelFooter");
             this.panelFooter.Controls.Add(this.lineFooter);
             this.panelFooter.Controls.Add(this.btnSave);
             this.panelFooter.Controls.Add(this.btnClose);
             this.panelFooter.Dock = System.Windows.Forms.DockStyle.Bottom;
             this.panelFooter.Name = "panelFooter";
-            this.panelFooter.Size = new System.Drawing.Size(1084, 48);
             this.btnSave.Location = new System.Drawing.Point(886, 11);   // đặt sau khi dải chân đã đủ rộng (nút neo phải)
-            this.btnClose.Location = new System.Drawing.Point(982, 11);
-            this.tabControl1.Size = new System.Drawing.Size(1068, 497);
             this.Controls.Add(this.panelFooter);
             this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedSingle;
             this.MaximizeBox = false;
@@ -1384,8 +1298,6 @@
             this.groupBox2.ResumeLayout(false);
             this.groupBox2.PerformLayout();
             this.tabControl1.ResumeLayout(false);
-            this.tabPage2.ResumeLayout(false);
-            this.tabPage2.PerformLayout();
             this.panelGioiHanDiemDoiChieu.ResumeLayout(false);
             this.panelGioiHanDiemDoiChieu.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.numScoreGHGomNhomNguoiLa)).EndInit();
@@ -1400,6 +1312,49 @@
             this.panelGioiHan.ResumeLayout(false);
             this.panelGioiHan.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.trackBar1)).EndInit();
+            // ----- tab Hiển thị -----
+            this.tabDisplay.BackColor = System.Drawing.Color.White;
+            this.tabDisplay.Name = "tabDisplay";
+            resources.ApplyResources(this.tabDisplay, "tabDisplay");
+            this.tabDisplay.Controls.Add(this.grpAlertDisplay);
+            this.grpAlertDisplay.Name = "grpAlertDisplay";
+            resources.ApplyResources(this.grpAlertDisplay, "grpAlertDisplay");
+            this.grpAlertDisplay.Controls.Add(this.hdr_grpAlertDisplay);
+            this.grpAlertDisplay.Controls.Add(this.line_grpAlertDisplay);
+            this.hdr_grpAlertDisplay.AutoSize = true;
+            this.hdr_grpAlertDisplay.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
+            this.hdr_grpAlertDisplay.ForeColor = System.Drawing.Color.FromArgb(0, 79, 159);
+            resources.ApplyResources(this.hdr_grpAlertDisplay, "hdr_grpAlertDisplay");
+            this.hdr_grpAlertDisplay.Name = "hdr_grpAlertDisplay";
+            this.line_grpAlertDisplay.BackColor = System.Drawing.Color.FromArgb(213, 216, 222);
+            resources.ApplyResources(this.line_grpAlertDisplay, "line_grpAlertDisplay");
+            this.line_grpAlertDisplay.Name = "line_grpAlertDisplay";
+            this.grpAlertDisplay.Controls.Add(this.label5);
+            this.grpAlertDisplay.Controls.Add(this.numTGHienCanhBao);
+            this.grpAlertDisplay.Controls.Add(this.label4);
+            this.grpAlertDisplay.Controls.Add(this.chkHienMauDoiTuong);
+            // ----- tab Thiết lập chung -----
+            resources.ApplyResources(this.groupBox6, "groupBox6");
+            resources.ApplyResources(this.numSoNgayXoaDuLieuTuDong, "numSoNgayXoaDuLieuTuDong");
+            resources.ApplyResources(this.numDungLuongXoaTran, "numDungLuongXoaTran");
+            // ----- tab Máy chủ & nhận dạng: mỗi chức năng một tab con -----
+            this.tabFace.Controls.Add(this.panelSvcHeader);
+            this.tabFace.Controls.Add(this.rowFaceService);
+            this.tabFace.Controls.Add(this.groupBox3);
+            this.tabPage3.Controls.Add(this.tabFeatures);
+            this.tabFeatures.Controls.Add(this.tabFace);
+            resources.ApplyResources(this.tabFeatures, "tabFeatures");
+            this.tabFeatures.Name = "tabFeatures";
+            this.tabFeatures.SelectedIndex = 0;
+            this.tabFace.BackColor = System.Drawing.Color.White;
+            this.tabFace.Name = "tabFace";
+            resources.ApplyResources(this.tabFace, "tabFace");
+            this.groupBox3.Controls.Add(this.panelGioiHan);
+            this.groupBox3.Controls.Add(this.chkTuoiGioiTinh);
+            this.groupBox3.Controls.Add(this.chkFaceEmotion);
+            this.groupBox3.Controls.Add(this.chkFaceKhauTrang);
+            this.groupBox3.Controls.Add(this.chkDatNguongRiengChoMatRoNet);
+            this.groupBox3.Controls.Add(this.panel2);
             this.tabPage3.ResumeLayout(false);
             this.tabPage3.PerformLayout();
             this.panelSvcHeader.ResumeLayout(false);
@@ -1469,7 +1424,6 @@
         private System.Windows.Forms.TabControl tabControl1;
         private System.Windows.Forms.Panel panelFooter;
         private System.Windows.Forms.Panel lineFooter;
-        private System.Windows.Forms.TabPage tabPage2;
         private System.Windows.Forms.Panel panelGioiHanDiemDoiChieu;
         private System.Windows.Forms.NumericUpDown numGHKetQuaTrongElasticSearch;
         private System.Windows.Forms.Label label45;
@@ -1499,6 +1453,12 @@
         private System.Windows.Forms.NumericUpDown numDoRongKMNguong2;
         private System.Windows.Forms.Label label14;
         private System.Windows.Forms.CheckBox chkHienMauDoiTuong;
+        private System.Windows.Forms.TabPage tabDisplay;
+        private System.Windows.Forms.Panel grpAlertDisplay;
+        private System.Windows.Forms.Label hdr_grpAlertDisplay;
+        private System.Windows.Forms.Panel line_grpAlertDisplay;
+        private System.Windows.Forms.TabControl tabFeatures;
+        private System.Windows.Forms.TabPage tabFace;
         private System.Windows.Forms.TabPage tabPage3;
         private System.Windows.Forms.NumericUpDown numAPIFacePort;
         private System.Windows.Forms.TextBox txtAPIFaceKey;
