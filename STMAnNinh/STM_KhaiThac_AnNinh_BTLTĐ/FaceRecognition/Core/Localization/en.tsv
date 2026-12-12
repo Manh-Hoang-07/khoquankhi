@@ -876,3 +876,49 @@ Chưa cấu hình Elasticsearch (vào Hệ thống > Cấu hình CSDL).	Elastics
 Đã lưu cấu hình. Phần mềm cần khởi động lại để dùng CSDL mới.\n\nKhởi động lại ngay?	Settings saved. The application must restart to use the new database.\n\nRestart now?
 Hãy nhập địa chỉ máy chủ ảnh.	Please enter the image server address.
 Cảnh báo trên màn hình	On-screen alerts
+Thêm bộ IO	Add IO module
+Sửa bộ IO	Edit IO module
+Xóa bộ IO	Delete IO module
+Tìm theo tên, IP, loại bộ IO...	Search by name, IP or module type...
+Đã thêm bộ IO.	IO module added.
+Đã lưu thay đổi.	Changes saved.
+Đã xóa bộ IO.	IO module deleted.
+Bạn muốn xóa bộ IO	Delete IO module
+Tên bộ IO	Module name
+IP / Cổng COM	IP / COM port
+Loại bộ IO	Module type
+Kênh vào / ra	Inputs / outputs
+Tên	Name
+Chọn đúng model ghi trên thiết bị, phần mềm tự điền các thông số	Pick the model printed on the device; settings are filled in automatically
+Kết nối	Connection
+Qua mạng (dây LAN)	Network (LAN cable)
+Qua cổng COM (RS-485)	COM port (RS-485)
+Số kênh vào	Input channels
+DI: nối cảm biến báo động (cửa tủ, khói, nhiệt...)	DI: alarm sensors (door, smoke, heat...)
+Số kênh ra	Output channels
+DO / relay: nối loa, còi, đèn báo (DO0, DO1...)	DO / relay: speaker, siren, lamp (DO0, DO1...)
+Thông số nâng cao (chỉ cần với bộ IO không có trong danh sách)	Advanced settings (only for modules not in the list)
+Địa chỉ tính từ 1 như tài liệu ADAM (00001 = 1, 00017 = 17).	Addresses start at 1 as in the ADAM manual (00001 = 1, 00017 = 17).
+Địa chỉ thiết bị	Device address
+Unit ID; để 0 nếu không rõ (qua mạng)	Unit ID; leave 0 if unsure (network)
+Địa chỉ kênh vào đầu tiên	First input address
+Đọc kiểu	Read as
+Địa chỉ kênh ra đầu tiên	First output address
+Chọn cổng COM của bộ IO.	Select the COM port of the IO module.
+Tốc độ baud không hợp lệ.	Invalid baud rate.
+Nhập IP của bộ IO.	Enter the IO module IP.
+Cổng phải từ 1 đến 65535.	Port must be 1 to 65535.
+Địa chỉ thiết bị phải từ 0 đến 255.	Device address must be 0 to 255.
+Số kênh đầu vào phải từ 1 đến 64.	Input channels must be 1 to 64.
+Số kênh đầu ra phải từ 0 đến 64.	Output channels must be 0 to 64.
+Địa chỉ đầu vào / đầu ra tính từ 1.	Input / output addresses start at 1.
+Cổng COM và địa chỉ thiết bị này đã có trong danh sách bộ IO.	This COM port and device address is already in the list.
+IP này đã có trong danh sách bộ IO.	This IP is already in the list.
+Không tìm thấy bộ IO để sửa.	IO module not found.
+Không lưu được bộ IO:	Cannot save the IO module:
+Không xóa được:	Cannot delete:
+điểm báo động của	alarm points of
+tủ đang dùng bộ IO này. Chuyển hoặc xóa các điểm báo động đó ở form Tủ kỹ thuật trước.	cabinets use this IO module. Move or delete those alarm points in the technical cabinet form first.
+loại cảnh báo đang bật loa qua bộ IO này. Đổi ở CMS-AIS (Tùy chọn → Gửi cảnh báo qua loa → Thiết lập) trước.	alert types play through this IO module. Change that in CMS-AIS (Options → Speaker alerts → Setup) first.
+Không xóa được bộ IO:	Cannot delete the IO module:
+Thông số Modbus (xem bảng "Modbus address" trong tài liệu bộ IO)	Modbus settings (see the module manual)

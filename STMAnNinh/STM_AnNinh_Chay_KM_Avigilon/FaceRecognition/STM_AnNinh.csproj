@@ -327,6 +327,21 @@
     <Reference Include="WindowsBase" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="Forms\Setup\Devices\frmBoIO.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\Setup\Devices\frmBoIO.Designer.cs">
+      <DependentUpon>frmBoIO.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\Setup\Devices\frmBoIOEdit.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\Setup\Devices\frmBoIOEdit.Designer.cs">
+      <DependentUpon>frmBoIOEdit.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Data\Repository\IoModuleRepository.cs" />
+    <Compile Include="Models\Domain\IoModuleObject.cs" />
+    <Compile Include="Core\Configuration\Devices\Configuration.IoModules.cs" />
     <Compile Include="Forms\Employees\frmDanhSachNguoiCB.cs">
       <SubType>Form</SubType>
     </Compile>

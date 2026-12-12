@@ -651,4 +651,7 @@
   <data name="$this.Text" xml:space="preserve">
     <value>AIANNINH - CLIENT</value>
   </data>
+  <data name="icbHT_BoIO.Text" xml:space="preserve">
+    <value>    IO modules</value>
+  </data>
 </root>

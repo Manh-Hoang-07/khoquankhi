@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Drawing;
 using System.Drawing.Drawing2D;
@@ -20,6 +20,8 @@ namespace STM_AnNinh.Controls.Common
         public static readonly Color TextMuted = Color.FromArgb(110, 120, 135);
         public static readonly Color EditIcon = Color.FromArgb(0, 102, 204);
         public static readonly Color DeleteIcon = Color.FromArgb(220, 53, 69);
+        public static readonly Color Success = Color.FromArgb(25, 135, 84);
+        public static readonly Color Error = Color.FromArgb(196, 43, 28);
 
         [System.Runtime.InteropServices.DllImport("user32.dll", CharSet = System.Runtime.InteropServices.CharSet.Unicode)]
         static extern IntPtr SendMessage(IntPtr hWnd, int msg, IntPtr wParam, string lParam);
@@ -84,6 +86,13 @@ namespace STM_AnNinh.Controls.Common
             col.DefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleCenter;
         }
 
+
+        /// <summary>Thông báo nhỏ ở chân form: xanh lá khi thành công, đỏ khi lỗi.</summary>
+        public static void ShowStatus(Label lbl, string text, bool isError)
+        {
+            lbl.ForeColor = isError ? Error : Success;
+            lbl.Text = text;
+        }
 
         /// <summary>Con trỏ tay + tooltip khi rê chuột lên cột icon.</summary>
         public static void EnableActionColumns(DataGridView g)
@@ -179,6 +188,30 @@ namespace STM_AnNinh.Controls.Common
             p.AddArc(r.X, r.Bottom - d, d, d, 90, 90);
             p.CloseFigure();
             return p;
+        }
+    }
+
+    /// <summary>Lọc nhanh các dòng của lưới theo từ khóa (ẩn dòng không có ô chữ nào chứa từ khóa).</summary>
+    public static class ListFilter
+    {
+        public static void Apply(DataGridView g, string keyword)
+        {
+            string kw = (keyword ?? "").Trim().ToLowerInvariant();
+            g.CurrentCell = null;   // không ẩn được dòng đang là dòng hiện tại
+            foreach (DataGridViewRow r in g.Rows)
+            {
+                bool show = kw.Length == 0;
+                if (!show)
+                {
+                    foreach (DataGridViewCell c in r.Cells)
+                    {
+                        if (!c.OwningColumn.Visible || c.OwningColumn is DataGridViewImageColumn) continue;
+                        string s = Convert.ToString(c.Value);
+                        if (s != null && s.ToLowerInvariant().IndexOf(kw, StringComparison.Ordinal) >= 0) { show = true; break; }
+                    }
+                }
+                r.Visible = show;
+            }
         }
     }
 }

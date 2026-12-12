@@ -396,6 +396,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Main
                 ShowIf(icbBCLog, lg);
                 ShowIf(icbHT_QuantriNguoiDung, um);
                 ShowIf(icbHT_TuyChon, so);
+                // Bộ IO đang ẩn (nút đặt Visible = False); khi dùng thì bỏ chú thích: ShowIf(icbHT_BoIO, user.Has("device.manage"));
                 ShowIf(icbHT_ConnectionSettings, sc);
 
                 // Du lieu
@@ -438,6 +439,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Main
                 icbBCLog.Enabled = false;
                 icbHT_QuantriNguoiDung.Enabled = false;
                 icbHT_TuyChon.Enabled = false;
+                icbHT_BoIO.Enabled = false;
                 icbHT_ConnectionSettings.Enabled = false;
 
                 // Du lieu
@@ -1472,6 +1474,18 @@ namespace STM_KhaiThac_AnNinh.Forms.Main
                     return;
                 }
             }
+            icbHome_Click(this.icbTrangChu, null);
+        }
+
+        // Danh sách bộ IO dùng chung (tbl_io_modules), giống menu Khai báo > Bộ IO của CMS-AIS_TT_ThietBi
+        private void icbHT_BoIO_Click(object sender, EventArgs e)
+        {
+            ActivateSubMenuButton(sender, StaticPool.SilverSeaColors.Color_SubMenuActive);
+            foreach (Form f in panelBaoCao.Controls) { f.Hide(); }
+
+            using (var frm = new STM_KhaiThac_AnNinh.Forms.Setup.Devices.frmBoIO())
+                frm.ShowDialog(this);
+
             icbHome_Click(this.icbTrangChu, null);
         }
 

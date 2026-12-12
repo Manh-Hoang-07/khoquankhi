@@ -99,32 +99,40 @@ namespace STM_AnNinh.Forms.Setup.Devices
             txtReaderName.Text = ioDeviceName;
             StaticPool.SetValue(numDeviceID, deviceID);
 
+            // COM nằm dưới ô mạng trong Designer cho dễ sửa; lúc chạy hai phần dùng chung một chỗ
+            int freed = panelMore.Top - panelCom.Top;
+            panelCom.Location = panelTcp.Location;
+            panelMore.Top -= freed;
+            panelFooter.Top -= freed;
+            ClientSize = new Size(ClientSize.Width, ClientSize.Height - freed);
+
             cbxReaderType.SelectedIndex = ioDeviceType;
             cbxDeviceModel.Text = ioDeviceModel;
-            cbxCommType.SelectedIndex = (int)commType;
             cbxNormalState.SelectedIndex = ioNormalState;
+            // loại thiết bị chỉ có một kiểu kết nối thì giữ kiểu đó, không lấy theo giá trị đã lưu
+            if (rdoCom.Enabled && rdoTcp.Enabled)
+                IsSerial = commType == CommunicationType.Serial;
+            else
+                UpdateState();
 
-            if (cbxCommType.SelectedIndex == 0)
+            if (commType == CommunicationType.Serial)
             {
-                grxSerial.Enabled = true;
-                grxTCPIP.Enabled = false;
                 cbxCOM.Text = comPort;
                 cbxBaudRate.Text = baudRate.ToString();
             }
             else
             {
-                grxSerial.Enabled = false;
-                grxTCPIP.Enabled = true;
                 txtIPAddress.Text = comPort;
                 txtPortNumber.Text = baudRate.ToString();
             }
+            if (cbxBaudRate.SelectedIndex < 0) cbxBaudRate.Text = "9600";
 
             txtDescription.Text = description;
 
             UpdateState();
         }
 
-        private void cbxCommType_SelectedIndexChanged(object sender, EventArgs e)
+        private void rdoConnection_CheckedChanged(object sender, EventArgs e)
         {
             UpdateState();
         }
@@ -135,9 +143,9 @@ namespace STM_AnNinh.Forms.Setup.Devices
             deviceID = Convert.ToInt32(numDeviceID.Value);
             ioDeviceType = cbxReaderType.SelectedIndex;
             ioDeviceModel = cbxDeviceModel.Text;
-            commType = CommunicationTypes.GetType(cbxCommType.SelectedIndex);
+            commType = CommunicationTypes.GetType(IsSerial ? 0 : 1);
             ioNormalState = cbxNormalState.SelectedIndex;
-            if (cbxCommType.SelectedIndex == 0)
+            if (IsSerial)
             {
                 if (cbxCOM.Text == "")
                 {
@@ -160,28 +168,33 @@ namespace STM_AnNinh.Forms.Setup.Devices
             this.Close();
         }
 
+        /// <summary>Đang chọn kết nối qua cổng COM (ngược lại là qua mạng).</summary>
+        private bool IsSerial
+        {
+            get { return rdoCom.Checked; }
+            set
+            {
+                rdoCom.Checked = value;
+                rdoTcp.Checked = !value;
+            }
+        }
+
         private void UpdateState()
         {
-            if (cbxCommType.SelectedIndex == 0)
-            {
-                grxSerial.Enabled = true;
-                grxTCPIP.Enabled = false;
+            panelCom.Visible = IsSerial;
+            panelTcp.Visible = !IsSerial;
 
-                if (txtReaderName.Text != "" && cbxCOM.Text != "" && cbxBaudRate.Text != "")
-                    btnOK.Enabled = true;
-                else
-                    btnOK.Enabled = false;
-            }
-            else
-            {
-                grxSerial.Enabled = false;
-                grxTCPIP.Enabled = true;
+            btnOK.Enabled = txtReaderName.Text != "" && (IsSerial
+                ? cbxCOM.Text != "" && cbxBaudRate.Text != ""
+                : txtIPAddress.Text != "" && txtPortNumber.Text != "");
+        }
 
-                if (txtReaderName.Text != "" && txtIPAddress.Text != "" && txtPortNumber.Text != "")
-                    btnOK.Enabled = true;
-                else
-                    btnOK.Enabled = false;
-            }
+        /// <summary>Loại thiết bị quyết định kiểu kết nối được chọn: null = chọn được cả hai.</summary>
+        private void LockConnection(bool? serial)
+        {
+            if (serial.HasValue) IsSerial = serial.Value;
+            rdoCom.Enabled = serial != false;
+            rdoTcp.Enabled = serial != true;
         }
 
         private void txtPortNumber_KeyPress(object sender, KeyPressEventArgs e)
@@ -203,33 +216,29 @@ namespace STM_AnNinh.Forms.Setup.Devices
             if (cbxReaderType.SelectedIndex == 0) // adam60xx
             {
                 cbxDeviceModel.Items.AddRange(Adam60xxModel);
-                cbxCommType.SelectedIndex = 1;
-                cbxCommType.Enabled = false;
+                LockConnection(false);
             }
             else if (cbxReaderType.SelectedIndex == 1) // adam50xx
             {
                 cbxDeviceModel.Items.AddRange(Adam50xxModel);
-                cbxCommType.Enabled = true;
+                LockConnection(null);
             }
             else if (cbxReaderType.SelectedIndex == 2)
             {
                 cbxDeviceModel.Items.AddRange(Adam40XXModel);
-                cbxCommType.SelectedIndex = 0;
-                cbxCommType.Enabled = false;
+                LockConnection(true);
             }
             else if (cbxReaderType.SelectedIndex == 3)
             {
                 cbxDeviceModel.Items.Add("INGRESSUS");
                 cbxDeviceModel.SelectedIndex = 0;
-                cbxCommType.SelectedIndex = 1;
-                cbxCommType.Enabled = false;
+                LockConnection(false);
             }
             else if (cbxReaderType.SelectedIndex == 4)
             {
                 cbxDeviceModel.Items.Add("TSA");
                 cbxDeviceModel.SelectedIndex = 0;
-                cbxCommType.SelectedIndex = 0;
-                cbxCommType.Enabled = false;
+                LockConnection(true);
             }
 
             UpdateState();

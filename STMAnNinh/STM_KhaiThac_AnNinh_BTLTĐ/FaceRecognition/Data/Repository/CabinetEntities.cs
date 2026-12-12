@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using Pg.Crud;
 
 namespace STM_KhaiThac_AnNinh.Data.Repository
@@ -24,7 +24,34 @@ namespace STM_KhaiThac_AnNinh.Data.Repository
         public string Ip { get; set; }
         public int Port { get; set; }
         public string ModuleType { get; set; }
+        /// <summary>Số kênh đầu vào.</summary>
         public int ChannelCount { get; set; }
+        // Cột thêm ở migrate V006 (bộ IO tổng quát)
+        public string ConnectionType { get; set; }
+        public int ComPort { get; set; }
+        public int BaudRate { get; set; }
+        public int UnitId { get; set; }
+        public int DiAddress { get; set; }
+        public int DiMode { get; set; }
+        public int DoAddress { get; set; }
+        public int DoCount { get; set; }
+    }
+
+    /// <summary>Mẫu bộ IO trong danh mục (tbl_io_module_types): chọn mẫu thì điền sẵn thông số kết nối và địa chỉ.</summary>
+    public class IoModuleTypeRecord
+    {
+        public string Model { get; set; }
+        public string ConnectionType { get; set; }
+        public int Port { get; set; }
+        public int BaudRate { get; set; }
+        public int DiAddress { get; set; }
+        public int DiMode { get; set; }
+        public int DiCount { get; set; }
+        public int DoAddress { get; set; }
+        public int DoCount { get; set; }
+        public string Note { get; set; }
+
+        public override string ToString() { return Model; }
     }
 
     /// <summary>Điểm báo động của tủ: tên + kênh input trên 1 bộ IO.</summary>

@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using STM_KhaiThac_AnNinh.Models.Domain;
 using Pg;
@@ -19,7 +19,15 @@ namespace STM_KhaiThac_AnNinh.Data.Repository
                 IP = S(r.Ip),
                 Port = r.Port,
                 ModuleType = S(r.ModuleType),
-                ChannelCount = r.ChannelCount
+                ChannelCount = r.ChannelCount,
+                ConnectionType = string.IsNullOrEmpty(r.ConnectionType) ? "tcp" : r.ConnectionType,
+                ComPort = r.ComPort,
+                BaudRate = r.BaudRate > 0 ? r.BaudRate : 9600,
+                UnitId = r.UnitId,
+                DiAddress = r.DiAddress > 0 ? r.DiAddress : 1,
+                DiMode = r.DiMode == 2 ? 2 : 1,
+                DoAddress = r.DoAddress > 0 ? r.DoAddress : 17,
+                DoCount = r.DoCount
             };
         }
 
@@ -32,7 +40,15 @@ namespace STM_KhaiThac_AnNinh.Data.Repository
                 Ip = S(o.IP),
                 Port = o.Port,
                 ModuleType = S(o.ModuleType),
-                ChannelCount = o.ChannelCount
+                ChannelCount = o.ChannelCount,
+                ConnectionType = string.IsNullOrEmpty(o.ConnectionType) ? "tcp" : o.ConnectionType,
+                ComPort = o.ComPort,
+                BaudRate = o.BaudRate,
+                UnitId = o.UnitId,
+                DiAddress = o.DiAddress,
+                DiMode = o.DiMode,
+                DoAddress = o.DoAddress,
+                DoCount = o.DoCount
             };
         }
 

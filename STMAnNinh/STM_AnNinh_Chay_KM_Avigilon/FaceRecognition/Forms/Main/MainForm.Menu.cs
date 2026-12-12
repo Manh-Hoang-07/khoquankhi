@@ -282,6 +282,7 @@ namespace STM_AnNinh.Forms.Main
                 ShowIf(icbCamSetting, cam);
                 ShowIf(icbHT_TuyChon, so);
                 ShowIf(icbHT_MayXuLy, mm);
+                // Bộ IO đang ẩn (nút đặt Visible = False); khi dùng thì bỏ chú thích: ShowIf(icbHT_BoIO, user.Has("device.manage"));
                 ShowIf(icbHT_KetNoiCSDL, sc);
 
                 // Du lieu
@@ -321,6 +322,7 @@ namespace STM_AnNinh.Forms.Main
                 icbHT_DoiMatKhau.Enabled = false;
                 icbHT_TuyChon.Enabled = false;
                 icbHT_MayXuLy.Enabled = false;
+                icbHT_BoIO.Enabled = false;
                 icbHT_KetNoiCSDL.Enabled = false;
 
                 // Du lieu
@@ -527,6 +529,15 @@ namespace STM_AnNinh.Forms.Main
                 SilverSeaMessageBox.Show(StaticPool.language != "en-US" ? "Đã đổi mật khẩu thành công." : "Password changed successfully.", StaticPool.Information, MessageBoxButtons.OK, MessageBoxIcon.Information);
                 Configuration.logger.Information("Change Password");
             }
+        }
+
+        // Danh sách bộ IO dùng chung (tbl_io_modules), giống menu Khai báo > Bộ IO của CMS-AIS_TT_ThietBi
+        private void icbHT_BoIO_Click(object sender, EventArgs e)
+        {
+            ActivateSubMenuButton(sender, StaticPool.SilverSeaColors.Color_SubMenuActive);
+
+            using (var frm = new STM_AnNinh.Forms.Setup.Devices.frmBoIO())
+                frm.ShowDialog(this);
         }
 
         private void icbHT_TuyChon_Click(object sender, EventArgs e)
