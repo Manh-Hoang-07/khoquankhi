@@ -147,15 +147,10 @@ namespace STM_CanhBao.Controls.Devices
                             if (!MoTaLoiKetNoi.Contains("IPMayTinh"))
                                 MoTaLoiKetNoi += "Lỗi IPMayTinh, ";
                             //đưa giá trị info về N/A
-                            AppState.configs.SetControlPropertyValue(lblCPU, "Text", "CPU ...");
-                            AppState.configs.SetControlPropertyValue(lblRam, "Text", "RAM ...");
-                            AppState.configs.SetControlPropertyValue(lblNetworkDownload, "Text", "Download ...");
-                            AppState.configs.SetControlPropertyValue(lblNetworkUpload, "Text", "Upload ...");
+                            ShowMetrics("CPU ...", "RAM ...", "Download ...", "Upload ...");
                             ShowDisks(null, "SSD (C) ...", "DATA (D) ...");
 
-                            AppState.configs.SetControlPropertyValue(lblPhanMem1, "Text", mayTinhGSObject.tenPM1);
-                            AppState.configs.SetControlPropertyValue(lblPhanMem2, "Text", mayTinhGSObject.tenPM2);
-                            AppState.configs.SetControlPropertyValue(lblPhanMem3, "Text", mayTinhGSObject.tenPM3);
+                            ShowSoftware(mayTinhGSObject.tenPM1, mayTinhGSObject.tenPM2, mayTinhGSObject.tenPM3);
                         }
                     }                    
 
@@ -233,16 +228,16 @@ namespace STM_CanhBao.Controls.Devices
                         //    mqtt_MayTinh_Object.trangThaiIP = 0;
                       
 
-                        mqtt_MayTinh_Object.cpu = lblCPU.Text;
-                        mqtt_MayTinh_Object.ram = lblRam.Text;
-                        mqtt_MayTinh_Object.download = lblNetworkDownload.Text;
-                        mqtt_MayTinh_Object.upload = lblNetworkUpload.Text;
+                        mqtt_MayTinh_Object.cpu = cpuText;
+                        mqtt_MayTinh_Object.ram = ramText;
+                        mqtt_MayTinh_Object.download = downloadText;
+                        mqtt_MayTinh_Object.upload = uploadText;
                         mqtt_MayTinh_Object.ssd = ssdText;
                         mqtt_MayTinh_Object.data = dataText;
                         mqtt_MayTinh_Object.disks = diskLines;
-                        mqtt_MayTinh_Object.phanMem1 = lblPhanMem1.Text;
-                        mqtt_MayTinh_Object.phanMem2 = lblPhanMem2.Text;
-                        mqtt_MayTinh_Object.phanMem3 = lblPhanMem3.Text;
+                        mqtt_MayTinh_Object.phanMem1 = software1Text;
+                        mqtt_MayTinh_Object.phanMem2 = software2Text;
+                        mqtt_MayTinh_Object.phanMem3 = software3Text;
 
                         AppState.configs.mqtt_publisher_WebBaoCao.Publish(JsonConvert.SerializeObject(mqtt_MayTinh_Object, Formatting.Indented), "MayTinh" + mayTinhGSObject.MaSo);
                     }
@@ -272,6 +267,40 @@ namespace STM_CanhBao.Controls.Devices
             DiskListView.Show(pnlDisks, DiskListView.Lines(disks, ssd, data));
         }
 
+        // chuỗi gốc đang hiển thị, đẩy MQTT cho các máy khác
+        string cpuText = "CPU ...", ramText = "RAM ...", downloadText = "Download ...", uploadText = "Upload ...";
+        string software1Text = "", software2Text = "", software3Text = "";
+
+        // Chuỗi gốc dạng "CPU - 91%", "<tên> đang chạy"; thẻ tách thành cột nhãn và cột giá trị.
+        private void ShowMetrics(string cpu, string ram, string download, string upload)
+        {
+            cpuText = cpu;
+            ramText = ram;
+            downloadText = download;
+            uploadText = upload;
+            AppState.configs.SetControlPropertyValue(lblCPU, "Text", CardText.Value(cpu));
+            AppState.configs.SetControlPropertyValue(lblRam, "Text", CardText.Value(ram));
+            AppState.configs.SetControlPropertyValue(lblNetworkDownload, "Text", CardText.Value(download));
+            AppState.configs.SetControlPropertyValue(lblNetworkUpload, "Text", CardText.Value(upload));
+        }
+
+        private void ShowSoftware(string software1, string software2, string software3)
+        {
+            software1Text = software1;
+            software2Text = software2;
+            software3Text = software3;
+            ShowSoftwareRow(lblPhanMem1, lblSoftware1Status, software1);
+            ShowSoftwareRow(lblPhanMem2, lblSoftware2Status, software2);
+            ShowSoftwareRow(lblPhanMem3, lblSoftware3Status, software3);
+        }
+
+        private void ShowSoftwareRow(Label nameLabel, Label statusLabel, string line)
+        {
+            CardText.Software(line, out string name, out string status);
+            AppState.configs.SetControlPropertyValue(nameLabel, "Text", name);
+            AppState.configs.SetControlPropertyValue(statusLabel, "Text", status);
+        }
+
         private void LayThongTinTuSQLWorker_DoWork(object sender, DoWorkEventArgs e)
         {
             BackgroundWorker worker = sender as BackgroundWorker;
@@ -297,17 +326,12 @@ namespace STM_CanhBao.Controls.Devices
                             string trangThaiPM3 = (trangThai.Software3Status ?? "");
 
                             mqtt_MayTinh_Object.isCoCanhBao = false;
-                            AppState.configs.SetControlPropertyValue(lblCPU, "Text", "CPU - " + cpu);
-                            AppState.configs.SetControlPropertyValue(lblRam, "Text", "RAM - " + ram);
-                            AppState.configs.SetControlPropertyValue(lblNetworkDownload, "Text", "Download - " + download);
-                            AppState.configs.SetControlPropertyValue(lblNetworkUpload, "Text", "Upload - " + upload);
+                            ShowMetrics("CPU - " + cpu, "RAM - " + ram, "Download - " + download, "Upload - " + upload);
                             var disks = AppState.configs.Try(() => AppState.configs.Repo.Computers.GetDisks(mayTinhGSObject.MaSo), new List<ComputerDiskRecord>())
                                 .Select(d => new DiskLine { text = d.StatusText, warning = d.IsWarning }).ToList();
                             ShowDisks(disks, "SSD (C) - " + ssd, "DATA (D) - " + data);
 
-                            AppState.configs.SetControlPropertyValue(lblPhanMem1, "Text", trangThaiPM1);
-                            AppState.configs.SetControlPropertyValue(lblPhanMem2, "Text", trangThaiPM2);
-                            AppState.configs.SetControlPropertyValue(lblPhanMem3, "Text", trangThaiPM3);
+                            ShowSoftware(trangThaiPM1, trangThaiPM2, trangThaiPM3);
 
                             AppState.configs.SetControlPropertyValue(lblMaSoMay, "BackColor", Color.LightGreen);
                             AppState.configs.SetControlPropertyValue(lblMaSoMay, "ForeColor", Color.Black);
@@ -316,15 +340,10 @@ namespace STM_CanhBao.Controls.Devices
                         {
                             mqtt_MayTinh_Object.isCoCanhBao = true;
                             //phần mềm giám sát đang không bật, nên không lưu được thông tin vào SQL
-                            AppState.configs.SetControlPropertyValue(lblCPU, "Text", "CPU ...");
-                            AppState.configs.SetControlPropertyValue(lblRam, "Text", "RAM ...");
-                            AppState.configs.SetControlPropertyValue(lblNetworkDownload, "Text", "Download ...");
-                            AppState.configs.SetControlPropertyValue(lblNetworkUpload, "Text", "Upload ...");
+                            ShowMetrics("CPU ...", "RAM ...", "Download ...", "Upload ...");
                             ShowDisks(null, "SSD (C) ...", "DATA (D) ...");
 
-                            AppState.configs.SetControlPropertyValue(lblPhanMem1, "Text", mayTinhGSObject.tenPM1);
-                            AppState.configs.SetControlPropertyValue(lblPhanMem2, "Text", mayTinhGSObject.tenPM2);
-                            AppState.configs.SetControlPropertyValue(lblPhanMem3, "Text", mayTinhGSObject.tenPM3);
+                            ShowSoftware(mayTinhGSObject.tenPM1, mayTinhGSObject.tenPM2, mayTinhGSObject.tenPM3);
 
                             AppState.configs.SetControlPropertyValue(lblMaSoMay, "BackColor", Color.Red);
                             AppState.configs.SetControlPropertyValue(lblMaSoMay, "ForeColor", Color.Yellow);
@@ -333,15 +352,10 @@ namespace STM_CanhBao.Controls.Devices
                     else
                     {
                         //đưa giá trị info về N/A
-                        AppState.configs.SetControlPropertyValue(lblCPU, "Text", "CPU ...");
-                        AppState.configs.SetControlPropertyValue(lblRam, "Text", "RAM ...");
-                        AppState.configs.SetControlPropertyValue(lblNetworkDownload, "Text", "Download ...");
-                        AppState.configs.SetControlPropertyValue(lblNetworkUpload, "Text", "Upload ...");
+                        ShowMetrics("CPU ...", "RAM ...", "Download ...", "Upload ...");
                         ShowDisks(null, "SSD (C) ...", "DATA (D) ...");
 
-                        AppState.configs.SetControlPropertyValue(lblPhanMem1, "Text", mayTinhGSObject.tenPM1);
-                        AppState.configs.SetControlPropertyValue(lblPhanMem2, "Text", mayTinhGSObject.tenPM2);
-                        AppState.configs.SetControlPropertyValue(lblPhanMem3, "Text", mayTinhGSObject.tenPM3);
+                        ShowSoftware(mayTinhGSObject.tenPM1, mayTinhGSObject.tenPM2, mayTinhGSObject.tenPM3);
                     }
                 }
                 catch (Exception ex)

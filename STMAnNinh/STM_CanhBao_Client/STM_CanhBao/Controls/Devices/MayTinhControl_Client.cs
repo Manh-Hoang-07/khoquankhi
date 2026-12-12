@@ -76,6 +76,29 @@ namespace STM_CanhBao.Controls.Devices
 
         DateTime lastEventXuLy = DateTime.Now.AddMinutes(-2);
 
+        // Chuỗi gốc dạng "CPU - 91%", "<tên> đang chạy"; thẻ tách thành cột nhãn và cột giá trị.
+        private void ShowMetrics(string cpu, string ram, string download, string upload)
+        {
+            AppState.configs.SetControlPropertyValue(lblCPU, "Text", CardText.Value(cpu));
+            AppState.configs.SetControlPropertyValue(lblRam, "Text", CardText.Value(ram));
+            AppState.configs.SetControlPropertyValue(lblNetworkDownload, "Text", CardText.Value(download));
+            AppState.configs.SetControlPropertyValue(lblNetworkUpload, "Text", CardText.Value(upload));
+        }
+
+        private void ShowSoftware(string software1, string software2, string software3)
+        {
+            ShowSoftwareRow(lblPhanMem1, lblSoftware1Status, software1);
+            ShowSoftwareRow(lblPhanMem2, lblSoftware2Status, software2);
+            ShowSoftwareRow(lblPhanMem3, lblSoftware3Status, software3);
+        }
+
+        private void ShowSoftwareRow(Label nameLabel, Label statusLabel, string line)
+        {
+            CardText.Software(line, out string name, out string status);
+            AppState.configs.SetControlPropertyValue(nameLabel, "Text", name);
+            AppState.configs.SetControlPropertyValue(statusLabel, "Text", status);
+        }
+
         private void LayThongTinTuMQTTWorker_DoWork(object sender, DoWorkEventArgs e)
         {
             BackgroundWorker worker = sender as BackgroundWorker;
@@ -120,15 +143,10 @@ namespace STM_CanhBao.Controls.Devices
                             }
                         }
 
-                        AppState.configs.SetControlPropertyValue(lblCPU, "Text", mayTinh_Object.cpu);
-                        AppState.configs.SetControlPropertyValue(lblRam, "Text", mayTinh_Object.ram);
-                        AppState.configs.SetControlPropertyValue(lblNetworkDownload, "Text", mayTinh_Object.download);
-                        AppState.configs.SetControlPropertyValue(lblNetworkUpload, "Text", mayTinh_Object.upload);
+                        ShowMetrics(mayTinh_Object.cpu, mayTinh_Object.ram, mayTinh_Object.download, mayTinh_Object.upload);
                         DiskListView.Show(pnlDisks, DiskListView.Lines(mayTinh_Object.disks, mayTinh_Object.ssd, mayTinh_Object.data));
 
-                        AppState.configs.SetControlPropertyValue(lblPhanMem1, "Text", mayTinh_Object.phanMem1);
-                        AppState.configs.SetControlPropertyValue(lblPhanMem2, "Text", mayTinh_Object.phanMem2);
-                        AppState.configs.SetControlPropertyValue(lblPhanMem3, "Text", mayTinh_Object.phanMem3);
+                        ShowSoftware(mayTinh_Object.phanMem1, mayTinh_Object.phanMem2, mayTinh_Object.phanMem3);
                     }
 
                     if(lastEventXuLy.AddMinutes(1) <= DateTime.Now)
@@ -136,15 +154,10 @@ namespace STM_CanhBao.Controls.Devices
                         //đưa giá trị info về N/A
                         AppState.configs.SetControlPropertyValue(picIO, "Image", STM_CanhBao.Properties.Resources.NA);
 
-                        AppState.configs.SetControlPropertyValue(lblCPU, "Text", "CPU ...");
-                        AppState.configs.SetControlPropertyValue(lblRam, "Text", "RAM ...");
-                        AppState.configs.SetControlPropertyValue(lblNetworkDownload, "Text", "Download ...");
-                        AppState.configs.SetControlPropertyValue(lblNetworkUpload, "Text", "Upload ...");
+                        ShowMetrics("CPU ...", "RAM ...", "Download ...", "Upload ...");
                         DiskListView.Show(pnlDisks, DiskListView.Lines(null, "SSD (C) ...", "DATA (D) ..."));
 
-                        AppState.configs.SetControlPropertyValue(lblPhanMem1, "Text", mayTinhGSObject.tenPM1);
-                        AppState.configs.SetControlPropertyValue(lblPhanMem2, "Text", mayTinhGSObject.tenPM2);
-                        AppState.configs.SetControlPropertyValue(lblPhanMem3, "Text", mayTinhGSObject.tenPM3);
+                        ShowSoftware(mayTinhGSObject.tenPM1, mayTinhGSObject.tenPM2, mayTinhGSObject.tenPM3);
                     }
                 }
                 catch (Exception ex)

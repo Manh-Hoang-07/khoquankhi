@@ -349,7 +349,7 @@
             this.flpTrafficeBox.Font = new System.Drawing.Font("Microsoft Sans Serif", 8F);
             this.flpTrafficeBox.Location = new System.Drawing.Point(0, 58);
             this.flpTrafficeBox.Name = "flpTrafficeBox";
-            this.flpTrafficeBox.Size = new System.Drawing.Size(1025, 865);
+            this.flpTrafficeBox.Size = new System.Drawing.Size(1001, 865);
             this.flpTrafficeBox.TabIndex = 22;
             // 
             // timer1
@@ -560,9 +560,9 @@
             this.flpMayTinhBox.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.flpMayTinhBox.Dock = System.Windows.Forms.DockStyle.Right;
             this.flpMayTinhBox.Font = new System.Drawing.Font("Microsoft Sans Serif", 8F);
-            this.flpMayTinhBox.Location = new System.Drawing.Point(1025, 58);
+            this.flpMayTinhBox.Location = new System.Drawing.Point(1001, 58);
             this.flpMayTinhBox.Name = "flpMayTinhBox";
-            this.flpMayTinhBox.Size = new System.Drawing.Size(289, 865);
+            this.flpMayTinhBox.Size = new System.Drawing.Size(313, 865);
             this.flpMayTinhBox.TabIndex = 22;
             // 
             // MainForm

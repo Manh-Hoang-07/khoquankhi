@@ -1436,7 +1436,7 @@ namespace STM_Monitor.Forms.Main
                                         
                     if (AppState.configs.isGiamSatCPURam)
                     {
-                        int cpuUsage = (int)(Math.Ceiling(cpuCounter.NextValue() + 0.5));
+                        int cpuUsage = (int)Math.Round(cpuCounter.NextValue());
                         AppState.configs.SetControlPropertyValue(lblCPU, "Text", cpuUsage + "%");
                         cpu_sql = cpuUsage + "%";
 
@@ -1882,7 +1882,8 @@ namespace STM_Monitor.Forms.Main
             }
         }
 
-        PerformanceCounter cpuCounter = new PerformanceCounter("Processor Information", "% Processor Utility", "_Total", true);
+        // thời gian CPU bận, 0-100%. Không dùng "% Processor Utility": số đó nhân theo xung turbo nên cao hơn nhiều, có thể quá 100%
+        PerformanceCounter cpuCounter = new PerformanceCounter("Processor Information", "% Processor Time", "_Total", true);
         PerformanceCounter bytesSentCounter;
         PerformanceCounter bytesReceivedCounter;
         private void button2_Click(object sender, EventArgs e)
