@@ -7,8 +7,10 @@ using SilverSea.Untilities;
 using System.IO;
 using System.Linq;
 using STM_KhaiThac_AnNinh.Core;
-using STM_KhaiThac_AnNinh.Forms.Setup;
 using STM_KhaiThac_AnNinh.Forms.Main;
+using STM_KhaiThac_AnNinh.Core.Stores;
+using STM_KhaiThac_AnNinh.Forms.Setup.General;
+using STM_KhaiThac_AnNinh.Core.Common;
 
 namespace STM_KhaiThac_AnNinh
 {
@@ -88,14 +90,31 @@ namespace STM_KhaiThac_AnNinh
                                     ApplyLanguage();
 
                                     StaticPool.SaveToLogFile("CheckDatabaseConnection");
-                                    bool dbOk = Configuration.CheckDatabaseConnection();
+                                    bool dbOk;
+                                    // máy mới cài chưa có kết nối: mở thẳng form để nhập, bỏ qua thì không chạy tiếp
+                                    string loiFile;
+                                    var ketNoi = ConnectionStore.Load(out loiFile);
+                                    bool lanDau = loiFile == null && (ketNoi == null || ketNoi.Database == null);
+                                    if (lanDau)
+                                    {
+                                        using (var frmCauHinh = new frmCauHinhPostgreSQL())
+                                            dbOk = frmCauHinh.ShowDialog() == DialogResult.OK;
+                                        if (dbOk)
+                                        {
+                                            Configuration.LoadConnectionSettings();
+                                            dbOk = Configuration.CheckDatabaseConnection();
+                                        }
+                                    }
+                                    else
+                                        dbOk = Configuration.CheckDatabaseConnection();
                                     // không kết nối được: cho cấu hình lại kết nối PostgreSQL rồi thử lại, tới khi được hoặc người dùng bỏ
-                                    while (!dbOk)
+                                    while (!dbOk && !lanDau)
                                     {
                                         string loi = Lang.T("Không kết nối được đến Cơ sở dữ liệu PostgreSQL [") + Configuration.databaseServerName + ", Database: " + Configuration.databaseName + "]." + Lang.T("\n\nBạn có muốn cấu hình lại kết nối không?");
                                         if (MessageBox.Show(loi, Lang.T("Thông báo"), MessageBoxButtons.YesNo, MessageBoxIcon.Warning) != DialogResult.Yes) break;
                                         using (var frmCauHinh = new frmCauHinhPostgreSQL())
                                             if (frmCauHinh.ShowDialog() != DialogResult.OK) break;
+                                        Configuration.LoadConnectionSettings();
                                         dbOk = Configuration.CheckDatabaseConnection();
                                     }
 

@@ -8,9 +8,9 @@ using System.IO;
 using System.Windows.Forms;
 using SilverSea.Registration;
 using System.Runtime.InteropServices;
-using STM_KhaiThac_AnNinh.Controls;
-using STM_KhaiThac_AnNinh.Core;
 using STM_KhaiThac_AnNinh.Models.Users;
+using STM_KhaiThac_AnNinh.Controls.Dialogs;
+using STM_KhaiThac_AnNinh.Core.Common;
 
 namespace STM_KhaiThac_AnNinh.Forms.Admin
 {

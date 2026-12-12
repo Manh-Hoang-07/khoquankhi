@@ -18,7 +18,7 @@ using System.Runtime.InteropServices;
 using STM_AnNinh.Forms.Main;
 using STM_AnNinh.Models.AI;
 using STM_AnNinh.Models.Domain;
-using STM_AnNinh.Core;
+using STM_AnNinh.Core.Common;
 
 namespace STM_AnNinh.Forms.Vehicles
 {

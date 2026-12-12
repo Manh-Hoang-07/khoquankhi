@@ -8,8 +8,8 @@ using System.Linq;
 using System.Text;
 using System.Windows.Forms;
 using static System.Windows.Forms.VisualStyles.VisualStyleElement.Window;
-using STM_KhaiThac_AnNinh.Core;
 using STM_KhaiThac_AnNinh.Forms.Main;
+using STM_KhaiThac_AnNinh.Core.Common;
 
 namespace STM_KhaiThac_AnNinh.Forms.Vehicles
 {

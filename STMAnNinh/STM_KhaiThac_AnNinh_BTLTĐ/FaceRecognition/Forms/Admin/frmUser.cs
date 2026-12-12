@@ -10,6 +10,7 @@ using static System.Windows.Forms.VisualStyles.VisualStyleElement.Window;
 using STM_KhaiThac_AnNinh.Core;
 using STM_KhaiThac_AnNinh.Forms.Main;
 using STM_KhaiThac_AnNinh.Models.Users;
+using STM_KhaiThac_AnNinh.Core.Common;
 
 namespace STM_KhaiThac_AnNinh.Forms.Admin
 {
@@ -64,7 +65,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Admin
         {
             bool edit = user.ID > 0;
             Text = edit ? (En ? "Edit account" : "Sửa tài khoản") : (En ? "New account" : "Thêm tài khoản");
-            if (edit) STM_KhaiThac_AnNinh.Controls.AppTheme.SetPlaceholder(txtPassword, En ? "Leave blank to keep the current password" : "Để trống nếu giữ mật khẩu cũ");
+            if (edit) STM_KhaiThac_AnNinh.Controls.Common.AppTheme.SetPlaceholder(txtPassword, En ? "Leave blank to keep the current password" : "Để trống nếu giữ mật khẩu cũ");
             else MarkRequired(label3);   // tài khoản mới bắt buộc có mật khẩu
         }
 

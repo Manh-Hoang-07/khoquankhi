@@ -3,8 +3,10 @@ using System.Threading;
 using System.Windows.Forms;
 using SilverSea.Registration;
 using SilverSea.Untilities;
-using STM_AnNinh.Core;
 using STM_AnNinh.Forms.Main;
+using STM_AnNinh.Core.Startup;
+using STM_AnNinh.Core.Stores;
+using STM_AnNinh.Core.Common;
 
 namespace STM_AnNinh
 {

@@ -48,17 +48,29 @@ STM_Monitor/
 
 `frmLogin`, `frmChangePassword`, `frmOption` có thêm `.vi.resx`, `.en-US.resx` (bản ngôn ngữ, build thành `vi/`, `en-US/CMS-AIS_Monitor.resources.dll`).
 
+### Nhóm thư mục con
+
+Cùng tên thư mục và cách phân loại với Avigilon / Khai thác. Namespace = đường dẫn thư mục (ví dụ `Core/Common/` -> `...Core.Common`); `Core/Configuration/` giữ `...Core`. Sơ đồ cây bên trên chỉ ghi mức thư mục chính, vị trí từng file theo bảng này.
+
+| Thư mục | Chứa |
+|---|---|
+| `Core/Common/` | `AppState`, `Win32` |
+| `Core/Storage/` · `Ui/` · `Machine/` | `RecycleController` · `LogColor` · `MachineHardware` |
+| `Models/Results/` | `LPR_Info`, `BienSoLuuES_CoTimeZone` |
+| `Models/Settings/` | `LinkCGIAxis`, `NodeElastic`, `ObjectDongBoThoiGianCam` |
+| `Forms/Setup/General/` | `frmOption` |
+
 ## 3. Namespace = đường dẫn thư mục
 
 `Core/` và `Core/Configuration/` → `STM_Monitor.Core`; `Models/` → `STM_Monitor.Models`; `Forms/Admin/` → `STM_Monitor.Forms.Admin`... `Program.cs` giữ `STM_Monitor`, `Data/Pg/` giữ `Pg`.
 
-- `Win32` trùng `SilverSea.Untilities.Win32`: `Program.cs` dùng alias `using Win32 = STM_Monitor.Core.Win32;`.
+- `Win32` trùng `SilverSea.Untilities.Win32`: `Program.cs` dùng alias `using Win32 = STM_Monitor.Core.Common.Win32;`.
 - Mỗi file chỉ `using` đúng các namespace nó cần.
 
 ## 4. Lưu ý mã hóa file
 
-- `Forms/Admin/frmLogin.cs` và `Forms/Setup/frmOption.cs` là **UTF-16**; grep/sed thông thường không tìm thấy nội dung trong đó. Khi sửa hàng loạt phải xử lý riêng (hoặc chuyển sang UTF-8 khi viết lại).
-- `Core/Win32.cs` là **ANSI (Windows-1252)**, có ký tự `ñ` trong một tên biến. Đọc/ghi như UTF-8 sẽ làm hỏng file.
+- `Forms/Admin/frmLogin.cs` và `Forms/Setup/General/frmOption.cs` là **UTF-16**; grep/sed thông thường không tìm thấy nội dung trong đó. Khi sửa hàng loạt phải xử lý riêng (hoặc chuyển sang UTF-8 khi viết lại).
+- `Core/Common/Win32.cs` là **ANSI (Windows-1252)**, có ký tự `ñ` trong một tên biến. Đọc/ghi như UTF-8 sẽ làm hỏng file.
 
 ## 5. Đã dọn (2026-12-07)
 

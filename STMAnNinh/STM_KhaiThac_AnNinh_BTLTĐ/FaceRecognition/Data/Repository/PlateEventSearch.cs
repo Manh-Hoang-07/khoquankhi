@@ -45,7 +45,7 @@ namespace STM_KhaiThac_AnNinh.Data.Repository
                                 Func<QueryContainerDescriptor<BienSoLuuES>, QueryContainer> query, bool descending)
         {
             if (client == null)
-                throw new InvalidOperationException(Lang.T("Chưa kết nối được Elasticsearch (xem mục elasticsearch trong configFile\\connections.json và nhật ký)."));
+                throw new InvalidOperationException(Lang.T("Chưa kết nối được Elasticsearch (xem mục elasticsearch trong %ProgramData%\\STM\\STM_AnNinh_KhaiThac\\connections.json và nhật ký)."));
             this.client = client;
             this.query = query;
             this.descending = descending;

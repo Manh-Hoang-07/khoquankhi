@@ -2,10 +2,10 @@ using System;
 using System.Linq;
 using System.Windows.Forms;
 using FontAwesome.Sharp;
-using STM_AnNinh.Controls;
-using STM_AnNinh.Core;
 using STM_AnNinh.Forms.Main;
 using STM_AnNinh.Models.Users;
+using STM_AnNinh.Controls.Common;
+using STM_AnNinh.Core.Common;
 
 namespace STM_AnNinh.Forms.Admin
 {
@@ -35,7 +35,7 @@ namespace STM_AnNinh.Forms.Admin
 
         void frmRoleManagement_Load(object sender, EventArgs e)
         {
-            STM_AnNinh.Controls.AppTheme.SetPlaceholder(txtSearch, T("Tìm theo tên vai trò...", "Search by role name..."));
+            STM_AnNinh.Controls.Common.AppTheme.SetPlaceholder(txtSearch, T("Tìm theo tên vai trò...", "Search by role name..."));
             LoadRoles(null);
         }
 

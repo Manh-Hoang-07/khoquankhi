@@ -4,7 +4,8 @@ using System.Collections.Generic;
 using System.Drawing;
 using System.Text;
 using STM_AnNinh.Models.Results;
-using STM_AnNinh.Core;
+using STM_AnNinh.Core.Common;
+using STM_AnNinh.Models.Files;
 
 namespace STM_AnNinh.Models.AI
 {

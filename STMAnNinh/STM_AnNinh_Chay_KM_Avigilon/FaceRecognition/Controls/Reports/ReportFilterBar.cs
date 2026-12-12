@@ -9,6 +9,7 @@ using STM_AnNinh.Core;
 using STM_AnNinh.Core.Reports;
 using STM_AnNinh.Core.Reports.Export;
 using STM_AnNinh.Data.Repository;
+using STM_AnNinh.Core.Common;
 
 namespace STM_AnNinh.Controls.Reports
 {

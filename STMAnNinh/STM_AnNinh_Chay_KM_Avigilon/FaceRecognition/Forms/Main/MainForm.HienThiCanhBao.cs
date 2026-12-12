@@ -28,13 +28,13 @@ using static System.Windows.Forms.VisualStyles.VisualStyleElement.Window;
 using FontAwesome.Sharp;
 using System.Security.AccessControl;
 using System.Globalization;
-using STM_AnNinh.Controls;
 using STM_AnNinh.Core;
-using STM_AnNinh.Forms.Records;
-using STM_AnNinh.Integration;
-using STM_AnNinh.Models;
 using STM_AnNinh.Models.AI;
 using STM_AnNinh.Models.Results;
+using STM_AnNinh.Controls.Panels;
+using STM_AnNinh.Forms.Records.Details;
+using STM_AnNinh.Core.Common;
+using STM_AnNinh.Integration.Api;
 
 #endregion
 

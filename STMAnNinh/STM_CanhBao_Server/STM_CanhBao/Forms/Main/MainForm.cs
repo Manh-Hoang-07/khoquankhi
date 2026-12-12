@@ -12,12 +12,14 @@ using log4net.Core;
 using System.IO;
 using AutoUpdaterDotNET;
 using System.Security.Cryptography;
-using STM_CanhBao.Controls;
 using STM_CanhBao.Core;
 using STM_CanhBao.Forms.Admin;
-using STM_CanhBao.Forms.Reports;
-using STM_CanhBao.Forms.Setup;
 using STM_CanhBao.Models.Users;
+using STM_CanhBao.Controls.Devices;
+using STM_CanhBao.Core.Common;
+using STM_CanhBao.Forms.Reports.Security;
+using STM_CanhBao.Forms.Setup.Devices;
+using STM_CanhBao.Forms.Setup.General;
 
 namespace STM_CanhBao.Forms.Main
 {

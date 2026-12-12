@@ -2,7 +2,7 @@ using System;
 using System.Collections.Concurrent;
 using System.Collections.Generic;
 using System.Text;
-using STM_KhaiThac_AnNinh.Core;
+using STM_KhaiThac_AnNinh.Core.Live;
 
 namespace STM_KhaiThac_AnNinh.Models.Domain
 {

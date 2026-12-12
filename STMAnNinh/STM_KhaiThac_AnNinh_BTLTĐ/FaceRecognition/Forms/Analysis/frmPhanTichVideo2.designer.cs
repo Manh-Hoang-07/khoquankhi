@@ -153,6 +153,10 @@
             this.lblTieuDe.TabIndex = 128;
             this.lblTieuDe.Text = "KHUÔN MẶT";
             this.lblTieuDe.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            this.lblTieuDe.BackColor = System.Drawing.Color.FromArgb(232, 240, 251);
+            this.lblTieuDe.ForeColor = System.Drawing.Color.FromArgb(0, 79, 159);
+            this.lblTieuDe.Font = new System.Drawing.Font("Segoe UI", 11F, System.Drawing.FontStyle.Bold);
+            this.lblTieuDe.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             // 
             // picLoading
             // 
@@ -200,6 +204,14 @@
             this.btnMoVideo.TabIndex = 234;
             this.btnMoVideo.Text = "Chọn file video KM";
             this.btnMoVideo.Click += new System.EventHandler(this.btnMoVideo_Click);
+            this.btnMoVideo.BackColor = System.Drawing.Color.White;
+            this.btnMoVideo.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btnMoVideo.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(214, 220, 228);
+            this.btnMoVideo.FlatAppearance.BorderSize = 1;
+            this.btnMoVideo.FlatAppearance.MouseOverBackColor = System.Drawing.Color.FromArgb(232, 240, 251);
+            this.btnMoVideo.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnMoVideo.ForeColor = System.Drawing.Color.FromArgb(30, 36, 44);
+            this.btnMoVideo.Font = new System.Drawing.Font("Segoe UI", 10F);
             // 
             // khuonMatWorker1
             // 
@@ -300,6 +312,14 @@
             this.btnXemChiTiet.Text = "Chi tiết";
             this.btnXemChiTiet.Visible = false;
             this.btnXemChiTiet.Click += new System.EventHandler(this.btnXemChiTiet_Click);
+            this.btnXemChiTiet.BackColor = System.Drawing.Color.White;
+            this.btnXemChiTiet.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btnXemChiTiet.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(214, 220, 228);
+            this.btnXemChiTiet.FlatAppearance.BorderSize = 1;
+            this.btnXemChiTiet.FlatAppearance.MouseOverBackColor = System.Drawing.Color.FromArgb(232, 240, 251);
+            this.btnXemChiTiet.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnXemChiTiet.ForeColor = System.Drawing.Color.FromArgb(30, 36, 44);
+            this.btnXemChiTiet.Font = new System.Drawing.Font("Segoe UI", 9F);
             // 
             // label1
             // 
@@ -600,6 +620,7 @@
             this.lblNguongChinhXac.Size = new System.Drawing.Size(35, 16);
             this.lblNguongChinhXac.TabIndex = 4;
             this.lblNguongChinhXac.Text = "19%";
+            this.lblNguongChinhXac.ForeColor = System.Drawing.Color.FromArgb(0, 79, 159);
             // 
             // btnDiemMacDinh
             // 
@@ -613,6 +634,14 @@
             this.btnDiemMacDinh.TabIndex = 307;
             this.btnDiemMacDinh.Text = "Điểm mặc định";
             this.btnDiemMacDinh.Click += new System.EventHandler(this.btnDiemMacDinh_Click);
+            this.btnDiemMacDinh.BackColor = System.Drawing.Color.White;
+            this.btnDiemMacDinh.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btnDiemMacDinh.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(214, 220, 228);
+            this.btnDiemMacDinh.FlatAppearance.BorderSize = 1;
+            this.btnDiemMacDinh.FlatAppearance.MouseOverBackColor = System.Drawing.Color.FromArgb(232, 240, 251);
+            this.btnDiemMacDinh.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnDiemMacDinh.ForeColor = System.Drawing.Color.FromArgb(30, 36, 44);
+            this.btnDiemMacDinh.Font = new System.Drawing.Font("Segoe UI", 9F);
             // 
             // trackBar1
             // 
@@ -647,6 +676,14 @@
             this.btnStart.TabIndex = 699;
             this.btnStart.Text = "Chạy KM";
             this.btnStart.Click += new System.EventHandler(this.btnStart_Click);
+            this.btnStart.BackColor = System.Drawing.Color.FromArgb(0, 79, 159);
+            this.btnStart.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btnStart.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(0, 79, 159);
+            this.btnStart.FlatAppearance.BorderSize = 1;
+            this.btnStart.FlatAppearance.MouseOverBackColor = System.Drawing.Color.FromArgb(0, 98, 196);
+            this.btnStart.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnStart.ForeColor = System.Drawing.Color.White;
+            this.btnStart.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold);
             // 
             // button1
             // 
@@ -659,6 +696,14 @@
             this.button1.TabIndex = 700;
             this.button1.Text = "Dừng KM";
             this.button1.Click += new System.EventHandler(this.button1_Click);
+            this.button1.BackColor = System.Drawing.Color.White;
+            this.button1.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.button1.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(214, 220, 228);
+            this.button1.FlatAppearance.BorderSize = 1;
+            this.button1.FlatAppearance.MouseOverBackColor = System.Drawing.Color.FromArgb(232, 240, 251);
+            this.button1.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.button1.ForeColor = System.Drawing.Color.FromArgb(30, 36, 44);
+            this.button1.Font = new System.Drawing.Font("Segoe UI", 10F);
             // 
             // dataGridView1
             // 
@@ -703,6 +748,23 @@
             this.dataGridView1.Size = new System.Drawing.Size(1740, 424);
             this.dataGridView1.TabIndex = 701;
             this.dataGridView1.CellContentClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dataGridView1_CellContentClick);
+            this.dataGridView1.BackgroundColor = System.Drawing.Color.White;
+            this.dataGridView1.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.dataGridView1.CellBorderStyle = System.Windows.Forms.DataGridViewCellBorderStyle.SingleHorizontal;
+            this.dataGridView1.GridColor = System.Drawing.Color.FromArgb(232, 236, 242);
+            this.dataGridView1.EnableHeadersVisualStyles = false;
+            this.dataGridView1.ColumnHeadersBorderStyle = System.Windows.Forms.DataGridViewHeaderBorderStyle.None;
+            this.dataGridView1.ColumnHeadersDefaultCellStyle.BackColor = System.Drawing.Color.FromArgb(0, 79, 159);
+            this.dataGridView1.ColumnHeadersDefaultCellStyle.ForeColor = System.Drawing.Color.White;
+            this.dataGridView1.ColumnHeadersDefaultCellStyle.SelectionBackColor = System.Drawing.Color.FromArgb(0, 79, 159);
+            this.dataGridView1.ColumnHeadersDefaultCellStyle.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Bold);
+            this.dataGridView1.ColumnHeadersDefaultCellStyle.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
+            this.dataGridView1.AlternatingRowsDefaultCellStyle.BackColor = System.Drawing.Color.FromArgb(236, 242, 250);
+            this.dataGridView1.DefaultCellStyle.Font = new System.Drawing.Font("Segoe UI", 9.5F);
+            this.dataGridView1.DefaultCellStyle.ForeColor = System.Drawing.Color.FromArgb(33, 43, 60);
+            this.dataGridView1.DefaultCellStyle.SelectionBackColor = System.Drawing.Color.FromArgb(51, 153, 255);
+            this.dataGridView1.DefaultCellStyle.SelectionForeColor = System.Drawing.Color.White;
+            this.dataGridView1.RowTemplate.Height = 32;
             // 
             // IDColumn
             // 
@@ -871,6 +933,10 @@
             this.label24.TabIndex = 695;
             this.label24.Text = "ĐANG XỬ LÝ NHẬN DẠNG";
             this.label24.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            this.label24.BackColor = System.Drawing.Color.FromArgb(232, 240, 251);
+            this.label24.ForeColor = System.Drawing.Color.FromArgb(0, 79, 159);
+            this.label24.Font = new System.Drawing.Font("Segoe UI", 11F, System.Drawing.FontStyle.Bold);
+            this.label24.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             // 
             // label25
             // 
@@ -906,6 +972,10 @@
             this.label26.TabIndex = 720;
             this.label26.Text = "BIỂN SỐ";
             this.label26.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            this.label26.BackColor = System.Drawing.Color.FromArgb(232, 240, 251);
+            this.label26.ForeColor = System.Drawing.Color.FromArgb(0, 79, 159);
+            this.label26.Font = new System.Drawing.Font("Segoe UI", 11F, System.Drawing.FontStyle.Bold);
+            this.label26.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             // 
             // button4
             // 
@@ -917,6 +987,14 @@
             this.button4.Size = new System.Drawing.Size(153, 56);
             this.button4.TabIndex = 724;
             this.button4.Text = "Dừng BS";
+            this.button4.BackColor = System.Drawing.Color.White;
+            this.button4.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.button4.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(214, 220, 228);
+            this.button4.FlatAppearance.BorderSize = 1;
+            this.button4.FlatAppearance.MouseOverBackColor = System.Drawing.Color.FromArgb(232, 240, 251);
+            this.button4.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.button4.ForeColor = System.Drawing.Color.FromArgb(30, 36, 44);
+            this.button4.Font = new System.Drawing.Font("Segoe UI", 10F);
             // 
             // button5
             // 
@@ -928,6 +1006,14 @@
             this.button5.Size = new System.Drawing.Size(153, 56);
             this.button5.TabIndex = 723;
             this.button5.Text = "Chạy BS";
+            this.button5.BackColor = System.Drawing.Color.FromArgb(0, 79, 159);
+            this.button5.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.button5.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(0, 79, 159);
+            this.button5.FlatAppearance.BorderSize = 1;
+            this.button5.FlatAppearance.MouseOverBackColor = System.Drawing.Color.FromArgb(0, 98, 196);
+            this.button5.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.button5.ForeColor = System.Drawing.Color.White;
+            this.button5.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold);
             // 
             // button7
             // 
@@ -939,6 +1025,14 @@
             this.button7.Size = new System.Drawing.Size(153, 56);
             this.button7.TabIndex = 721;
             this.button7.Text = "Chọn file video BS";
+            this.button7.BackColor = System.Drawing.Color.White;
+            this.button7.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.button7.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(214, 220, 228);
+            this.button7.FlatAppearance.BorderSize = 1;
+            this.button7.FlatAppearance.MouseOverBackColor = System.Drawing.Color.FromArgb(232, 240, 251);
+            this.button7.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.button7.ForeColor = System.Drawing.Color.FromArgb(30, 36, 44);
+            this.button7.Font = new System.Drawing.Font("Segoe UI", 10F);
             // 
             // dataGridView2
             // 
@@ -982,6 +1076,23 @@
             this.dataGridView2.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
             this.dataGridView2.Size = new System.Drawing.Size(1740, 418);
             this.dataGridView2.TabIndex = 725;
+            this.dataGridView2.BackgroundColor = System.Drawing.Color.White;
+            this.dataGridView2.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.dataGridView2.CellBorderStyle = System.Windows.Forms.DataGridViewCellBorderStyle.SingleHorizontal;
+            this.dataGridView2.GridColor = System.Drawing.Color.FromArgb(232, 236, 242);
+            this.dataGridView2.EnableHeadersVisualStyles = false;
+            this.dataGridView2.ColumnHeadersBorderStyle = System.Windows.Forms.DataGridViewHeaderBorderStyle.None;
+            this.dataGridView2.ColumnHeadersDefaultCellStyle.BackColor = System.Drawing.Color.FromArgb(0, 79, 159);
+            this.dataGridView2.ColumnHeadersDefaultCellStyle.ForeColor = System.Drawing.Color.White;
+            this.dataGridView2.ColumnHeadersDefaultCellStyle.SelectionBackColor = System.Drawing.Color.FromArgb(0, 79, 159);
+            this.dataGridView2.ColumnHeadersDefaultCellStyle.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Bold);
+            this.dataGridView2.ColumnHeadersDefaultCellStyle.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
+            this.dataGridView2.AlternatingRowsDefaultCellStyle.BackColor = System.Drawing.Color.FromArgb(236, 242, 250);
+            this.dataGridView2.DefaultCellStyle.Font = new System.Drawing.Font("Segoe UI", 9.5F);
+            this.dataGridView2.DefaultCellStyle.ForeColor = System.Drawing.Color.FromArgb(33, 43, 60);
+            this.dataGridView2.DefaultCellStyle.SelectionBackColor = System.Drawing.Color.FromArgb(51, 153, 255);
+            this.dataGridView2.DefaultCellStyle.SelectionForeColor = System.Drawing.Color.White;
+            this.dataGridView2.RowTemplate.Height = 32;
             // 
             // dataGridViewTextBoxColumn1
             // 
@@ -1138,6 +1249,7 @@
             this.txtBienSo.BorderStyle = System.Windows.Forms.BorderStyle.Fixed3D;
             this.txtBienSo.Size = new System.Drawing.Size(150, 32);
             this.txtBienSo.TabIndex = 728;
+            this.txtBienSo.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             // 
             // tableLayoutPanel1
             // 
@@ -1157,7 +1269,7 @@
             // 
             // panel1
             // 
-            this.panel1.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(224)))), ((int)(((byte)(192)))));
+            this.panel1.BackColor = System.Drawing.Color.FromArgb(246, 247, 249);
             this.panel1.Controls.Add(this.pictureBox1);
             this.panel1.Controls.Add(this.label25);
             this.panel1.Controls.Add(this.lblTieuDe);
@@ -1177,7 +1289,7 @@
             // 
             // panel2
             // 
-            this.panel2.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(255)))), ((int)(((byte)(192)))));
+            this.panel2.BackColor = System.Drawing.Color.FromArgb(246, 247, 249);
             this.panel2.Controls.Add(this.pictureBox2);
             this.panel2.Controls.Add(this.label28);
             this.panel2.Controls.Add(this.label26);

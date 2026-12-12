@@ -54,7 +54,7 @@ namespace STM_AnNinh.Forms.Admin
             // txtSearch
             //
             this.txtSearch.Location = new System.Drawing.Point(16, 12);
-            STM_AnNinh.Controls.AppTheme.SetPlaceholder(this.txtSearch, "Tìm kiếm...");
+            STM_AnNinh.Controls.Common.AppTheme.SetPlaceholder(this.txtSearch, "Tìm kiếm...");
             this.txtSearch.Name = "txtSearch";
             this.txtSearch.AutoSize = false;
             this.txtSearch.Size = new System.Drawing.Size(320, 25);

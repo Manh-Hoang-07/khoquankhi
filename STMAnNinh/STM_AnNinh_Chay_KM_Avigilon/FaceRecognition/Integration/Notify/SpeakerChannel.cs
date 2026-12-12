@@ -4,7 +4,8 @@ using System.Linq;
 using System.Threading;
 using STM_AnNinh.Core;
 using STM_AnNinh.Integration.Io;
-using STM_AnNinh.Models;
+using STM_AnNinh.Core.Common;
+using STM_AnNinh.Models.Settings;
 
 namespace STM_AnNinh.Integration.Notify
 {

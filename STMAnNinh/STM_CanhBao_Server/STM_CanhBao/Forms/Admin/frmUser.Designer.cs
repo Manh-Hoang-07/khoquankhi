@@ -36,7 +36,7 @@
             this.lblQuyen = new System.Windows.Forms.Label();
             this.lblHint = new System.Windows.Forms.Label();
             this.lineSectionPermission = new System.Windows.Forms.Label();
-            this.dgvPermissions = new STM_CanhBao.Controls.PermissionMatrix();
+            this.dgvPermissions = new STM_CanhBao.Controls.Common.PermissionMatrix();
             this.panelFooter = new System.Windows.Forms.Panel();
             this.lineFooter = new System.Windows.Forms.Label();
             this.btnOK = new System.Windows.Forms.Button();
@@ -342,7 +342,7 @@
         private System.Windows.Forms.Label lblQuyen;
         private System.Windows.Forms.Label lblHint;
         private System.Windows.Forms.Label lineSectionPermission;
-        private STM_CanhBao.Controls.PermissionMatrix dgvPermissions;
+        private STM_CanhBao.Controls.Common.PermissionMatrix dgvPermissions;
         private System.Windows.Forms.Panel panelFooter;
         private System.Windows.Forms.Label lineFooter;
         private System.Windows.Forms.Button btnOK;

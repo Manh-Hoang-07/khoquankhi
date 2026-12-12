@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Windows.Forms;
 using STM_AnNinh.Core;
 using STM_AnNinh.Data.Repository;
+using STM_AnNinh.Core.Common;
 
 namespace STM_AnNinh.Forms.Main
 {

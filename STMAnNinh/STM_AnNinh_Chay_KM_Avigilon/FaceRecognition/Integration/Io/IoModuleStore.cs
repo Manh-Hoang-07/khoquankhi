@@ -2,7 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using Pg;
-using STM_AnNinh.Models;
+using STM_AnNinh.Models.Settings;
 
 namespace STM_AnNinh.Integration.Io
 {

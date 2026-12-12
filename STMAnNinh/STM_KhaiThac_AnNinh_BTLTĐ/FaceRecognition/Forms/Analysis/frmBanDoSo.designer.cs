@@ -91,62 +91,65 @@
             // 
             // panel1
             // 
-            this.panel1.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(2)))), ((int)(((byte)(68)))), ((int)(((byte)(141)))));
+            this.panel1.BackColor = System.Drawing.Color.FromArgb(255, 255, 255);
+            this.panel1.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.panel1.Controls.Add(this.chkHienCanhBao);
             this.panel1.Controls.Add(this.label8);
             this.panel1.Controls.Add(this.chkIsChonNhieuCam);
             this.panel1.Controls.Add(this.cbxViTriCam);
             this.panel1.Controls.Add(this.btnHienBanDo);
-            this.panel1.Font = new System.Drawing.Font("Arial", 14F);
-            this.panel1.Location = new System.Drawing.Point(-1, -1);
+            this.panel1.Controls.Add(this.cbxLoaiHienThi);
+                        this.panel1.Location = new System.Drawing.Point(8, 8);
+            this.panel1.Font = new System.Drawing.Font("Segoe UI", 10F);
             this.panel1.Name = "panel1";
-            this.panel1.Size = new System.Drawing.Size(515, 83);
+            this.panel1.Size = new System.Drawing.Size(520, 122);
             this.panel1.TabIndex = 258;
-            // 
+                        // 
             // chkHienCanhBao
             // 
             this.chkHienCanhBao.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
             | System.Windows.Forms.AnchorStyles.Left)));
             this.chkHienCanhBao.AutoSize = true;
-            this.chkHienCanhBao.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(2)))), ((int)(((byte)(68)))), ((int)(((byte)(141)))));
-            this.chkHienCanhBao.Font = new System.Drawing.Font("Arial", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.chkHienCanhBao.ForeColor = System.Drawing.Color.White;
+            this.chkHienCanhBao.BackColor = System.Drawing.Color.White;
+                        this.chkHienCanhBao.ForeColor = System.Drawing.Color.FromArgb(30, 36, 44);
             this.chkHienCanhBao.Location = new System.Drawing.Point(4, 23);
+            this.chkHienCanhBao.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Bold);
             this.chkHienCanhBao.Name = "chkHienCanhBao";
             this.chkHienCanhBao.Size = new System.Drawing.Size(138, 23);
             this.chkHienCanhBao.TabIndex = 260;
             this.chkHienCanhBao.Text = "Hiện cảnh báo";
             this.chkHienCanhBao.UseVisualStyleBackColor = false;
             this.chkHienCanhBao.CheckedChanged += new System.EventHandler(this.chkHienCanhBao_CheckedChanged);
-            // 
+                        // 
             // label8
             // 
             this.label8.AutoSize = true;
             this.label8.Font = new System.Drawing.Font("Microsoft Sans Serif", 14F);
-            this.label8.ForeColor = System.Drawing.Color.White;
+            this.label8.ForeColor = System.Drawing.Color.FromArgb(30, 36, 44);
             this.label8.Location = new System.Drawing.Point(4, 49);
             this.label8.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.label8.Name = "label8";
             this.label8.Size = new System.Drawing.Size(76, 24);
             this.label8.TabIndex = 255;
             this.label8.Text = "Camera";
+            this.label8.Font = new System.Drawing.Font("Segoe UI", 10F);
             // 
             // chkIsChonNhieuCam
             // 
             this.chkIsChonNhieuCam.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
             | System.Windows.Forms.AnchorStyles.Left)));
             this.chkIsChonNhieuCam.AutoSize = true;
-            this.chkIsChonNhieuCam.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(2)))), ((int)(((byte)(68)))), ((int)(((byte)(141)))));
-            this.chkIsChonNhieuCam.Font = new System.Drawing.Font("Arial", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.chkIsChonNhieuCam.ForeColor = System.Drawing.Color.White;
+            this.chkIsChonNhieuCam.BackColor = System.Drawing.Color.White;
+                        this.chkIsChonNhieuCam.ForeColor = System.Drawing.Color.FromArgb(30, 36, 44);
             this.chkIsChonNhieuCam.Location = new System.Drawing.Point(4, 0);
+            this.chkIsChonNhieuCam.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Bold);
             this.chkIsChonNhieuCam.Name = "chkIsChonNhieuCam";
             this.chkIsChonNhieuCam.Size = new System.Drawing.Size(512, 23);
             this.chkIsChonNhieuCam.TabIndex = 259;
             this.chkIsChonNhieuCam.Text = "Ấn phím Shift và Kích, Giữ chuột trái để chọn nhiều vị trí camera";
             this.chkIsChonNhieuCam.UseVisualStyleBackColor = false;
             this.chkIsChonNhieuCam.CheckedChanged += new System.EventHandler(this.checkBox1_CheckedChanged);
-            // 
+                        // 
             // cbxViTriCam
             // 
             this.cbxViTriCam.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
@@ -162,6 +165,7 @@
             this.cbxViTriCam.Name = "cbxViTriCam";
             this.cbxViTriCam.Size = new System.Drawing.Size(204, 32);
             this.cbxViTriCam.TabIndex = 256;
+            this.cbxViTriCam.Font = new System.Drawing.Font("Segoe UI", 14F);
             // 
             // btnHienBanDo
             // 
@@ -172,6 +176,14 @@
             this.btnHienBanDo.Text = "Hiện bản đồ";
             this.btnHienBanDo.UseVisualStyleBackColor = true;
             this.btnHienBanDo.Click += new System.EventHandler(this.btnHienBanDo_Click);
+            this.btnHienBanDo.BackColor = System.Drawing.Color.White;
+            this.btnHienBanDo.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btnHienBanDo.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(214, 220, 228);
+            this.btnHienBanDo.FlatAppearance.BorderSize = 1;
+            this.btnHienBanDo.FlatAppearance.MouseOverBackColor = System.Drawing.Color.FromArgb(232, 240, 251);
+            this.btnHienBanDo.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnHienBanDo.ForeColor = System.Drawing.Color.FromArgb(30, 36, 44);
+            this.btnHienBanDo.Font = new System.Drawing.Font("Segoe UI", 9F);
             // 
             // tableLayoutPanel1
             // 
@@ -202,8 +214,7 @@
             // 
             // panelCanhBao
             // 
-            this.panelCanhBao.Controls.Add(this.cbxLoaiHienThi);
-            this.panelCanhBao.Controls.Add(this.tableLayoutPanelCanhBao);
+                        this.panelCanhBao.Controls.Add(this.tableLayoutPanelCanhBao);
             this.panelCanhBao.Dock = System.Windows.Forms.DockStyle.Fill;
             this.panelCanhBao.Location = new System.Drawing.Point(3, 516);
             this.panelCanhBao.Name = "panelCanhBao";
@@ -213,7 +224,6 @@
             // cbxLoaiHienThi
             // 
             this.cbxLoaiHienThi.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
-            this.cbxLoaiHienThi.Font = new System.Drawing.Font("Arial", 12F);
             this.cbxLoaiHienThi.FormattingEnabled = true;
             this.cbxLoaiHienThi.Items.AddRange(new object[] {
             "Khuôn mặt + Biển số + An ninh",
@@ -223,11 +233,12 @@
             "Khuôn mặt",
             "Biển số",
             "An ninh"});
-            this.cbxLoaiHienThi.Location = new System.Drawing.Point(0, 0);
+            this.cbxLoaiHienThi.Location = new System.Drawing.Point(88, 84);
             this.cbxLoaiHienThi.Name = "cbxLoaiHienThi";
-            this.cbxLoaiHienThi.Size = new System.Drawing.Size(236, 26);
+            this.cbxLoaiHienThi.Size = new System.Drawing.Size(360, 26);
             this.cbxLoaiHienThi.TabIndex = 264;
             this.cbxLoaiHienThi.SelectedIndexChanged += new System.EventHandler(this.cbxLoaiHienThi_SelectedIndexChanged);
+            this.cbxLoaiHienThi.Font = new System.Drawing.Font("Segoe UI", 12F);
             // 
             // tableLayoutPanelCanhBao
             // 
@@ -252,11 +263,11 @@
             // 
             // label1
             // 
-            this.label1.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(128)))), ((int)(((byte)(0)))));
+            this.label1.BackColor = System.Drawing.Color.FromArgb(255, 243, 224);
             this.label1.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.label1.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Bold);
-            this.label1.ForeColor = System.Drawing.Color.White;
+            this.label1.ForeColor = System.Drawing.Color.FromArgb(230, 126, 0);
             this.label1.Location = new System.Drawing.Point(416, 0);
+            this.label1.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold);
             this.label1.Name = "label1";
             this.label1.Size = new System.Drawing.Size(407, 25);
             this.label1.TabIndex = 272;
@@ -269,7 +280,7 @@
             | System.Windows.Forms.AnchorStyles.Left) 
             | System.Windows.Forms.AnchorStyles.Right)));
             this.flpKMCanhBao.AutoScroll = true;
-            this.flpKMCanhBao.BackColor = System.Drawing.Color.Snow;
+            this.flpKMCanhBao.BackColor = System.Drawing.Color.FromArgb(246, 247, 249);
             this.flpKMCanhBao.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.flpKMCanhBao.Location = new System.Drawing.Point(3, 29);
             this.flpKMCanhBao.Margin = new System.Windows.Forms.Padding(3, 4, 3, 4);
@@ -283,7 +294,7 @@
             | System.Windows.Forms.AnchorStyles.Left) 
             | System.Windows.Forms.AnchorStyles.Right)));
             this.flpBSCanhBao.AutoScroll = true;
-            this.flpBSCanhBao.BackColor = System.Drawing.Color.Snow;
+            this.flpBSCanhBao.BackColor = System.Drawing.Color.FromArgb(246, 247, 249);
             this.flpBSCanhBao.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.flpBSCanhBao.Location = new System.Drawing.Point(416, 29);
             this.flpBSCanhBao.Margin = new System.Windows.Forms.Padding(3, 4, 3, 4);
@@ -293,11 +304,11 @@
             // 
             // label2
             // 
-            this.label2.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(128)))), ((int)(((byte)(0)))));
+            this.label2.BackColor = System.Drawing.Color.FromArgb(255, 243, 224);
             this.label2.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.label2.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Bold);
-            this.label2.ForeColor = System.Drawing.Color.White;
+            this.label2.ForeColor = System.Drawing.Color.FromArgb(230, 126, 0);
             this.label2.Location = new System.Drawing.Point(829, 0);
+            this.label2.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold);
             this.label2.Name = "label2";
             this.label2.Size = new System.Drawing.Size(422, 25);
             this.label2.TabIndex = 266;
@@ -310,7 +321,7 @@
             | System.Windows.Forms.AnchorStyles.Left) 
             | System.Windows.Forms.AnchorStyles.Right)));
             this.flpANCanhBao.AutoScroll = true;
-            this.flpANCanhBao.BackColor = System.Drawing.Color.Snow;
+            this.flpANCanhBao.BackColor = System.Drawing.Color.FromArgb(246, 247, 249);
             this.flpANCanhBao.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.flpANCanhBao.Location = new System.Drawing.Point(829, 29);
             this.flpANCanhBao.Margin = new System.Windows.Forms.Padding(3, 4, 3, 4);
@@ -320,11 +331,11 @@
             // 
             // lblKhuonMatCB
             // 
-            this.lblKhuonMatCB.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(128)))), ((int)(((byte)(0)))));
+            this.lblKhuonMatCB.BackColor = System.Drawing.Color.FromArgb(255, 243, 224);
             this.lblKhuonMatCB.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.lblKhuonMatCB.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Bold);
-            this.lblKhuonMatCB.ForeColor = System.Drawing.Color.White;
+            this.lblKhuonMatCB.ForeColor = System.Drawing.Color.FromArgb(230, 126, 0);
             this.lblKhuonMatCB.Location = new System.Drawing.Point(3, 0);
+            this.lblKhuonMatCB.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold);
             this.lblKhuonMatCB.Name = "lblKhuonMatCB";
             this.lblKhuonMatCB.Size = new System.Drawing.Size(407, 25);
             this.lblKhuonMatCB.TabIndex = 128;
@@ -360,7 +371,7 @@
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(1264, 681);
             this.Controls.Add(this.tableLayoutPanel1);
-            this.Font = new System.Drawing.Font("Arial", 12F);
+            this.Font = new System.Drawing.Font("Segoe UI", 9.5F);
             this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedDialog;
             this.Margin = new System.Windows.Forms.Padding(4);
             this.MaximizeBox = false;

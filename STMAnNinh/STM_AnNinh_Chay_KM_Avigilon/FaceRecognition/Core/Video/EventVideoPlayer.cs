@@ -11,6 +11,9 @@ using Pg;
 using RestSharp;
 using STM_AnNinh.Core.Reports;
 using STM_AnNinh.Data.Repository;
+using STM_AnNinh.Core.Startup;
+using STM_AnNinh.Core.Stores;
+using STM_AnNinh.Core.Common;
 
 namespace STM_AnNinh.Core.Video
 {
@@ -75,7 +78,7 @@ namespace STM_AnNinh.Core.Video
                 var repo = new RecordingFileRepository(AppState.configs.db, VmsDb(cfg));
                 RecordingFile file = await Task.Run(() => repo.GetLatestBefore(point, camera, at));
                 // máy VMS = máy chủ khai báo ở tab "VMS (xem video)" của Cấu hình cơ sở dữ liệu
-                string vmsIp = cfg.VmsDbHost.Trim();
+                string vmsIp = cfg.RecorderHost;
                 if (file == null)
                 {
                     Configuration.logger.Warning("[XemVideo] Không có file ghi hình cho điểm GS {Point} ({Cam}) lúc {At}", point, camera, at);
@@ -89,7 +92,7 @@ namespace STM_AnNinh.Core.Video
                         + ReportText.T("). File ghi hình 15 phút một file, hãy thử lại sau khi file đó ghi xong.", "). Recordings are split every 15 minutes, please try again later."));
                     return;
                 }
-                string token = await Task.Run(() => GetToken(vmsIp, cfg.VmsUser, cfg.VmsPassword));
+                string token = await Task.Run(() => GetToken(vmsIp, cfg.ApiPort, cfg.VmsUser, cfg.VmsPassword));
                 if (string.IsNullOrEmpty(token))
                 {
                     Info(owner, ReportText.T("Không lấy được token đăng nhập máy ghi hình ", "Could not sign in to the recorder ") + vmsIp
@@ -97,7 +100,7 @@ namespace STM_AnNinh.Core.Video
                     return;
                 }
 
-                string url = ("http://" + vmsIp + ":10248/record/" + file.Location).Replace(@"\", "/");
+                string url = ("http://" + vmsIp + ":" + cfg.RecordPort + "/record/" + file.Location).Replace(@"\", "/");
                 double second = (at - file.CreationTime).TotalSeconds;
                 int start = (int)Math.Max(0, Math.Floor(second - Math.Max(0, cfg.SecondsBefore)));
                 int stop = (int)Math.Ceiling(Math.Max(second, 0) + Math.Max(1, cfg.SecondsAfter));
@@ -222,17 +225,17 @@ namespace STM_AnNinh.Core.Video
             return null;
         }
 
-        /// <summary>Đăng nhập API VMS (POST http://host:10243/vms/get_token); null nếu không lấy được. Không ghi token / mật khẩu vào log.</summary>
-        static string GetToken(string host, string user, string password)
+        /// <summary>Đăng nhập API VMS (POST http://host:cổng/vms/get_token); null nếu không lấy được. Không ghi token / mật khẩu vào log.</summary>
+        static string GetToken(string host, int port, string user, string password)
         {
             try
             {
                 if (string.IsNullOrEmpty(password))
                 {
-                    Configuration.logger.Warning("[XemVideo] Chưa cấu hình mật khẩu VMS (vmsPassword trong mục video của connection.json).");
+                    Configuration.logger.Warning("[XemVideo] Chưa cấu hình mật khẩu VMS (vms.server.password trong connection.json).");
                     return null;
                 }
-                var client = new RestClient("http://" + host + ":10243") { Timeout = 5000 };
+                var client = new RestClient("http://" + host + ":" + port) { Timeout = 5000 };
                 var request = new RestRequest("/vms/get_token", Method.POST);
                 request.AddParameter("application/json", JsonConvert.SerializeObject(new { username = user, password }), ParameterType.RequestBody);
                 var response = client.Execute(request);

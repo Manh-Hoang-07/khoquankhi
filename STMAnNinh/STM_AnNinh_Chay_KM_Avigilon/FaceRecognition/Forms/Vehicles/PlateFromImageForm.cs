@@ -6,11 +6,11 @@ using System.Linq;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 using FontAwesome.Sharp;
-using STM_AnNinh.Controls;
 using STM_AnNinh.Controls.Reports;
 using STM_AnNinh.Core;
 using STM_AnNinh.Core.Reports;
-using STM_AnNinh.Integration;
+using STM_AnNinh.Core.Common;
+using STM_AnNinh.Integration.Api;
 
 namespace STM_AnNinh.Forms.Vehicles
 {

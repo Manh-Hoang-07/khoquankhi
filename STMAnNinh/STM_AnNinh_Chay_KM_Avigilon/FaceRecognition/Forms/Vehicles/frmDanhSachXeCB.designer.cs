@@ -111,7 +111,7 @@ namespace STM_AnNinh.Forms.Vehicles
             this.txtBienSo.Name = "txtBienSo";
             this.txtBienSo.AutoSize = false;
             this.txtBienSo.Size = new System.Drawing.Size(230, 25);
-            STM_AnNinh.Controls.AppTheme.SetPlaceholder(this.txtBienSo, "Tìm theo biển số");
+            STM_AnNinh.Controls.Common.AppTheme.SetPlaceholder(this.txtBienSo, "Tìm theo biển số");
             this.txtBienSo.TabIndex = 0;
             // 
             // txtHoTen
@@ -120,7 +120,7 @@ namespace STM_AnNinh.Forms.Vehicles
             this.txtHoTen.Name = "txtHoTen";
             this.txtHoTen.AutoSize = false;
             this.txtHoTen.Size = new System.Drawing.Size(230, 25);
-            STM_AnNinh.Controls.AppTheme.SetPlaceholder(this.txtHoTen, "Tìm theo tên chủ xe");
+            STM_AnNinh.Controls.Common.AppTheme.SetPlaceholder(this.txtHoTen, "Tìm theo tên chủ xe");
             this.txtHoTen.TabIndex = 1;
             // 
             // btnFind

@@ -18,10 +18,10 @@ using Pg;
 using SilverSea.Registration;
 using System.Web.UI.WebControls;
 using STM_CanhBao.Data.Repository;
-using STM_CanhBao.Integration;
 using STM_CanhBao.Integration.Mqtt;
 using STM_CanhBao.Models.Domain;
 using STM_CanhBao.Models.Users;
+using STM_CanhBao.Integration.Io;
 
 namespace STM_CanhBao.Core
 {

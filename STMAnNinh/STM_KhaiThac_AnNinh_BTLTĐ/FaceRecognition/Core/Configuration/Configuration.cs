@@ -33,10 +33,12 @@ using static System.Windows.Forms.VisualStyles.VisualStyleElement.TrackBar;
 using STM_KhaiThac_AnNinh.Data.Repository;
 using STM_KhaiThac_AnNinh.Forms.Main;
 using STM_KhaiThac_AnNinh.Integration.Mqtt;
-using STM_KhaiThac_AnNinh.Models;
 using STM_KhaiThac_AnNinh.Models.Domain;
 using STM_KhaiThac_AnNinh.Models.Users;
 using RestSharp;
+using STM_KhaiThac_AnNinh.Forms.Setup.General;
+using STM_KhaiThac_AnNinh.Core.Common;
+using STM_KhaiThac_AnNinh.Models.Settings;
 
 namespace STM_KhaiThac_AnNinh.Core
 {
@@ -60,12 +62,16 @@ namespace STM_KhaiThac_AnNinh.Core
         // File cấu hình (JSON) trong configFile; các file cũ (database_AnNinh.config, database_Cam.config, dbelasticsearch.json,
         // setting_BaoCao.config) được tự chuyển sang 2 file này ở lần chạy đầu (LegacyConfigMigration)
         public static readonly string configFolder = Path.Combine(Application.StartupPath, "configFile");
-        /// <summary>Kết nối: CSDL chính, CSDL VMS, Elasticsearch, IP máy chủ (Models/Settings/ConnectionSettings.cs).</summary>
-        public static readonly string connectionsFile = Path.Combine(configFolder, "connections.json");
+        /// <summary>Kết nối: CSDL chính, máy ghi hình VMS, Elasticsearch, máy chủ ảnh (Models/Settings/AppConnections.cs).</summary>
+        public static readonly string connectionsFile = Path.Combine(
+            Environment.GetFolderPath(Environment.SpecialFolder.CommonApplicationData), "STM", "STM_AnNinh_KhaiThac", "connections.json");
         /// <summary>Thiết lập của máy này (Models/Settings/AppSettings.cs).</summary>
         public static readonly string appSettingsFile = Path.Combine(configFolder, "appsettings.json");
 
         public static string ipMayXuLyKhuonMat = "127.0.0.1";
+        public static int imageServerPort = 85;
+        public static int vmsApiPort = 10243;
+        public static int vmsRecordPort = 10248;
         public static string ipMayXuLyBienSo = "127.0.0.1";
         public static string ipMayLuuElasticBienSo = "127.0.0.1";
         #endregion
@@ -85,9 +91,17 @@ namespace STM_KhaiThac_AnNinh.Core
         Repositories repo;
         public Repositories Repo { get { return repo ?? (repo = new Repositories(db, GetVmsDb)); } }
 
-        // CSDL ghi hình ViewPro/VMS (mục vmsDatabase trong connections.json): chỉ để tra file video khi bấm "Xem video". Chưa cấu hình thì null.
+        // CSDL ghi hình ViewPro/VMS (mục vms.database trong connections.json): chỉ để tra file video khi bấm "Xem video". Chưa cấu hình thì null.
         Db dbVms;
         bool vmsDaNap;
+        /// <summary>Quên kết nối VMS đang giữ: lần "Xem video" sau dùng cấu hình mới.</summary>
+        public void ResetVmsDatabase()
+        {
+            vmsDaNap = false;
+            dbVms = null;
+            repo = null;   // repository ghi hình nhớ tên bảng của CSDL cũ
+        }
+
         public Db GetVmsDb()
         {
             if (!vmsDaNap)
@@ -95,8 +109,8 @@ namespace STM_KhaiThac_AnNinh.Core
                 vmsDaNap = true;
                 try
                 {
-                    if (LoadVmsDatabase() && !string.IsNullOrWhiteSpace(databaseName_Cam) && databaseName_Cam.IndexOf('\\') < 0)
-                        dbVms = new Db(new PgOptions { Host = databaseServerName_Cam, Database = databaseName_Cam, Username = databaseUserName_Cam, Password = databasePassword_Cam, ApplicationName = "STM-KhaiThac-VMS" });
+                    PgOptions vms = LoadVmsDatabase();
+                    if (vms != null) dbVms = new Db(vms);
                 }
                 catch (Exception ex)
                 {
@@ -169,9 +183,8 @@ namespace STM_KhaiThac_AnNinh.Core
         public bool isMayNoiBoCATP = false;
 
         // Tài khoản VMS để lấy token xem lại video (POST /vms/get_token, cổng 10243). Mật khẩu lưu mã hóa DPAPI trong file cấu hình.
-        public string vmsUser = "admin";
-        public string vmsPassword = "";
-        bool vmsPasswordCanMaHoa = false;   // file cấu hình đang chứa mật khẩu chưa mã hóa: mã hóa lại ngay sau khi nạp
+        public static string vmsUser = "admin";
+        public static string vmsPassword = "";
 
         #region giá trị lưu trong tblOption
 

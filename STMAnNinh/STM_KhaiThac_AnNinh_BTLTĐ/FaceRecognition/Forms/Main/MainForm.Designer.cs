@@ -62,6 +62,7 @@
             this.panelSubMenuHeThong = new System.Windows.Forms.Panel();
             this.icbBCLog = new FontAwesome.Sharp.IconButton();
             this.icbHT_TuyChon = new FontAwesome.Sharp.IconButton();
+            this.icbHT_ConnectionSettings = new FontAwesome.Sharp.IconButton();
             this.icbHT_QuantriNguoiDung = new FontAwesome.Sharp.IconButton();
             this.icbHeThong = new FontAwesome.Sharp.IconButton();
             this.icbTrangChu = new FontAwesome.Sharp.IconButton();
@@ -489,6 +490,7 @@
             resources.ApplyResources(this.panelSubMenuHeThong, "panelSubMenuHeThong");
             this.panelSubMenuHeThong.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(51)))), ((int)(((byte)(51)))), ((int)(((byte)(51)))));
             this.panelSubMenuHeThong.Controls.Add(this.icbBCLog);
+            this.panelSubMenuHeThong.Controls.Add(this.icbHT_ConnectionSettings);
             this.panelSubMenuHeThong.Controls.Add(this.icbHT_TuyChon);
             this.panelSubMenuHeThong.Controls.Add(this.icbHT_QuantriNguoiDung);
             this.panelSubMenuHeThong.Name = "panelSubMenuHeThong";
@@ -507,6 +509,21 @@
             this.icbBCLog.Tag = "Logs";
             this.icbBCLog.UseVisualStyleBackColor = false;
             this.icbBCLog.Click += new System.EventHandler(this.icbBCLog_Click);
+            // 
+            // icbHT_ConnectionSettings
+            // 
+            this.icbHT_ConnectionSettings.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(51)))), ((int)(((byte)(51)))), ((int)(((byte)(51)))));
+            resources.ApplyResources(this.icbHT_ConnectionSettings, "icbHT_ConnectionSettings");
+            this.icbHT_ConnectionSettings.FlatAppearance.BorderSize = 0;
+            this.icbHT_ConnectionSettings.ForeColor = System.Drawing.Color.White;
+            this.icbHT_ConnectionSettings.IconChar = FontAwesome.Sharp.IconChar.Database;
+            this.icbHT_ConnectionSettings.IconColor = System.Drawing.Color.White;
+            this.icbHT_ConnectionSettings.IconFont = FontAwesome.Sharp.IconFont.Auto;
+            this.icbHT_ConnectionSettings.IconSize = 20;
+            this.icbHT_ConnectionSettings.Name = "icbHT_ConnectionSettings";
+            this.icbHT_ConnectionSettings.Tag = "Database";
+            this.icbHT_ConnectionSettings.UseVisualStyleBackColor = false;
+            this.icbHT_ConnectionSettings.Click += new System.EventHandler(this.icbHT_ConnectionSettings_Click);
             // 
             // icbHT_TuyChon
             // 
@@ -891,6 +908,7 @@
         private FontAwesome.Sharp.IconButton icbDL_DSDiemGS;
         private FontAwesome.Sharp.IconButton icbDL_DuLieuHeThong;
         private FontAwesome.Sharp.IconButton icbHT_TuyChon;
+        private FontAwesome.Sharp.IconButton icbHT_ConnectionSettings;
         private FontAwesome.Sharp.IconButton icbHT_QuantriNguoiDung;
         private System.Windows.Forms.Panel panelSubMenuTroGiup;
         private FontAwesome.Sharp.IconButton icbTG_GioiThieu;

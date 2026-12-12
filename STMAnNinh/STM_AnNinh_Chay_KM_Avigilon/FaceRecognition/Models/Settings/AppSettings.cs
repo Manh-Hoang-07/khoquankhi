@@ -2,8 +2,8 @@ namespace STM_AnNinh.Models.Settings
 {
     /// <summary>
     /// configFile\appsettings.json: thiết lập của phần mềm trên máy này.
-    /// Phần lớn giá trị cũng được lưu trong CSDL theo máy xử lý (CSDL được ưu tiên); file này giữ "ghi nhớ đăng nhập"
-    /// và làm bản dự phòng khi không đọc được CSDL. Khóa thiếu trong file thì lấy giá trị mặc định dưới đây.
+    /// File chỉ giữ những gì không có trong CSDL: "ghi nhớ đăng nhập" và mục "machine". Các thuộc tính còn lại của lớp này
+    /// lưu trong CSDL theo máy xử lý; chỉ đọc từ file cũ (setting.config hoặc appsettings.json bản trước) để chép lên CSDL.
     /// </summary>
     public class AppSettings
     {

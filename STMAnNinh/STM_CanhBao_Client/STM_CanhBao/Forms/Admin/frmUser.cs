@@ -10,6 +10,7 @@ using System.Windows.Forms;
 using STM_CanhBao.Core;
 using STM_CanhBao.Data.Repository;
 using STM_CanhBao.Models.Users;
+using STM_CanhBao.Core.Common;
 
 namespace STM_CanhBao.Forms.Admin
 {
@@ -73,7 +74,7 @@ namespace STM_CanhBao.Forms.Admin
                 txtLogin.Text = currentUser.Login;
                 // mật khẩu chỉ lưu dạng băm nên không hiển thị được; để trống khi sửa = giữ mật khẩu hiện tại
                 txtPassword.Text = "";
-                STM_CanhBao.Controls.AppTheme.SetPlaceholder(txtPassword, "Để trống nếu không đổi mật khẩu");
+                STM_CanhBao.Controls.Common.AppTheme.SetPlaceholder(txtPassword, "Để trống nếu không đổi mật khẩu");
                 this.Text = "Sửa người dùng";
                 txtDescription.Text = currentUser.Description;
                 cbxVaiTro.SelectedIndex = roles.FindIndex(r => r.Id == currentUser.IdNhomUser);   // cập nhật luôn 3 ô quyền

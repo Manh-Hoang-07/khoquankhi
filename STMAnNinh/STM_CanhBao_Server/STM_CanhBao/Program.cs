@@ -7,6 +7,7 @@ using SilverSea.Registration;
 using SilverSea.Untilities;
 using STM_CanhBao.Core;
 using STM_CanhBao.Forms.Main;
+using STM_CanhBao.Core.Common;
 
 namespace STM_CanhBao
 {

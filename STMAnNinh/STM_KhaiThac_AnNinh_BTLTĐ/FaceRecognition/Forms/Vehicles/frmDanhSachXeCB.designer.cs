@@ -107,7 +107,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Vehicles
             // 
             this.txtBienSo.Location = new System.Drawing.Point(16, 16);
             this.txtBienSo.Name = "txtBienSo";
-            STM_KhaiThac_AnNinh.Controls.AppTheme.SetPlaceholder(this.txtBienSo, "Tìm theo biển số");
+            STM_KhaiThac_AnNinh.Controls.Common.AppTheme.SetPlaceholder(this.txtBienSo, "Tìm theo biển số");
             this.txtBienSo.AutoSize = false;
             this.txtBienSo.Size = new System.Drawing.Size(230, 25);
             this.txtBienSo.TabIndex = 0;
@@ -116,7 +116,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Vehicles
             // 
             this.txtHoTen.Location = new System.Drawing.Point(258, 16);
             this.txtHoTen.Name = "txtHoTen";
-            STM_KhaiThac_AnNinh.Controls.AppTheme.SetPlaceholder(this.txtHoTen, "Tìm theo tên chủ xe");
+            STM_KhaiThac_AnNinh.Controls.Common.AppTheme.SetPlaceholder(this.txtHoTen, "Tìm theo tên chủ xe");
             this.txtHoTen.AutoSize = false;
             this.txtHoTen.Size = new System.Drawing.Size(230, 25);
             this.txtHoTen.TabIndex = 1;

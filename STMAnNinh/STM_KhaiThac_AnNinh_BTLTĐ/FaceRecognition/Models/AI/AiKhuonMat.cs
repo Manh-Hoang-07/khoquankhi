@@ -7,6 +7,7 @@ using System.Text;
 using static System.Windows.Forms.VisualStyles.VisualStyleElement.StartPanel;
 using STM_KhaiThac_AnNinh.Core;
 using STM_KhaiThac_AnNinh.Models.Results;
+using STM_KhaiThac_AnNinh.Core.Common;
 
 namespace STM_KhaiThac_AnNinh.Models.AI
 {

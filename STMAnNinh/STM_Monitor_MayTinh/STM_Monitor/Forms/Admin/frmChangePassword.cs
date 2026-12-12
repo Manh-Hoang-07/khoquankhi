@@ -6,7 +6,7 @@ using System.Drawing;
 using System.Text;
 using System.Windows.Forms;
 using SilverSea.Registration;
-using STM_Monitor.Core;
+using STM_Monitor.Core.Common;
 
 namespace STM_Monitor.Forms.Admin
 {

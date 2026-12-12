@@ -6,9 +6,9 @@ using System.Drawing;
 using System.Linq;
 using System.Text;
 using System.Windows.Forms;
-using STM_KhaiThac_AnNinh.Controls;
-using STM_KhaiThac_AnNinh.Models;
 using SilverSea.VXVideoPlayer;
+using STM_KhaiThac_AnNinh.Controls.Devices;
+using STM_KhaiThac_AnNinh.Models.Settings;
 
 namespace STM_KhaiThac_AnNinh.Forms.CameraView
 {

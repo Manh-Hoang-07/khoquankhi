@@ -162,6 +162,7 @@
       <HintPath>..\packages\System.Buffers.4.5.1\lib\net461\System.Buffers.dll</HintPath>
     </Reference>
     <Reference Include="System.Core" />
+    <Reference Include="System.Management" />
     <Reference Include="System.Diagnostics.DiagnosticSource, Version=8.0.0.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
       <HintPath>..\packages\System.Diagnostics.DiagnosticSource.8.0.0\lib\net462\System.Diagnostics.DiagnosticSource.dll</HintPath>
     </Reference>
@@ -228,10 +229,10 @@
     <Compile Include="Forms\Admin\frmAbout.designer.cs">
       <DependentUpon>frmAbout.cs</DependentUpon>
     </Compile>
-    <Compile Include="Forms\Setup\frmOption.cs">
+    <Compile Include="Forms\Setup\General\frmOption.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="Forms\Setup\frmOption.designer.cs">
+    <Compile Include="Forms\Setup\General\frmOption.designer.cs">
       <DependentUpon>frmOption.cs</DependentUpon>
     </Compile>
     <Compile Include="Forms\Admin\frmChangePassword.cs">
@@ -246,18 +247,18 @@
     <Compile Include="Forms\Admin\frmLogin.designer.cs">
       <DependentUpon>frmLogin.cs</DependentUpon>
     </Compile>
-    <Compile Include="Core\LogColor.cs" />
+    <Compile Include="Core\Ui\LogColor.cs" />
     <Compile Include="Forms\Main\MainForm.cs">
       <SubType>Form</SubType>
     </Compile>
     <Compile Include="Forms\Main\MainForm.Designer.cs">
       <DependentUpon>MainForm.cs</DependentUpon>
     </Compile>
-    <Compile Include="Models\BienSoLuuES_CoTimeZone.cs" />
-    <Compile Include="Models\LinkCGIAxis.cs" />
-    <Compile Include="Models\LPR_Info.cs" />
-    <Compile Include="Models\NodeElastic.cs" />
-    <Compile Include="Models\ObjectDongBoThoiGianCam.cs" />
+    <Compile Include="Models\Results\BienSoLuuES_CoTimeZone.cs" />
+    <Compile Include="Models\Settings\LinkCGIAxis.cs" />
+    <Compile Include="Models\Results\LPR_Info.cs" />
+    <Compile Include="Models\Settings\NodeElastic.cs" />
+    <Compile Include="Models\Settings\ObjectDongBoThoiGianCam.cs" />
     <Compile Include="Program.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="Properties\Settings.Designer.cs">
@@ -265,9 +266,10 @@
       <DesignTimeSharedInput>True</DesignTimeSharedInput>
       <DependentUpon>Settings.settings</DependentUpon>
     </Compile>
-    <Compile Include="Core\AppState.cs" />
-    <Compile Include="Core\RecycleController.cs" />
-    <Compile Include="Core\Win32.cs" />
+    <Compile Include="Core\Common\AppState.cs" />
+    <Compile Include="Core\Storage\RecycleController.cs" />
+    <Compile Include="Core\Common\Win32.cs" />
+    <Compile Include="Core\Machine\MachineHardware.cs" />
     <EmbeddedResource Include="Forms\Admin\frmAbout.resx">
       <DependentUpon>frmAbout.cs</DependentUpon>
     </EmbeddedResource>

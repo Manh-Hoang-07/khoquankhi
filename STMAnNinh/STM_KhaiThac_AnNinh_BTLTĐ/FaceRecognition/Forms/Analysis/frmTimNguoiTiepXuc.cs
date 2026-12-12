@@ -17,14 +17,16 @@ using System.Threading;
 using SilverSea.Untilities;
 using Newtonsoft.Json;
 using System.Drawing.Imaging;
-using STM_KhaiThac_AnNinh.Controls;
 using STM_KhaiThac_AnNinh.Core;
 using STM_KhaiThac_AnNinh.Data.Repository;
 using STM_KhaiThac_AnNinh.Forms.Main;
 using STM_KhaiThac_AnNinh.Forms.Employees;
-using STM_KhaiThac_AnNinh.Models;
 using STM_KhaiThac_AnNinh.Models.AI;
-using Win32 = STM_KhaiThac_AnNinh.Core.Win32;
+using Win32 = STM_KhaiThac_AnNinh.Core.Common.Win32;
+using STM_KhaiThac_AnNinh.Controls.Panels;
+using STM_KhaiThac_AnNinh.Core.Ui;
+using STM_KhaiThac_AnNinh.Core.Common;
+using STM_KhaiThac_AnNinh.Models.Settings;
 
 namespace STM_KhaiThac_AnNinh.Forms.Analysis
 {

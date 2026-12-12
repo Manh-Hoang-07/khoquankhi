@@ -6,6 +6,7 @@ using System.Threading;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 using STM_AnNinh.Core;
+using STM_AnNinh.Core.Common;
 
 namespace STM_AnNinh.Forms.Main
 {

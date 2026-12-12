@@ -10,6 +10,7 @@ using SilverSea.Registration;
 using STM_CanhBao.Core;
 using STM_CanhBao.Forms.Main;
 using STM_CanhBao.Models.Users;
+using STM_CanhBao.Core.Common;
 
 namespace STM_CanhBao.Forms.Admin
 {

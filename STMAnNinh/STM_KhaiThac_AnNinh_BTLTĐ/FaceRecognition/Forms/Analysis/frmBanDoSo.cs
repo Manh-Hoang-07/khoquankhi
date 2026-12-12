@@ -22,16 +22,19 @@ using GMap.NET.WindowsForms;
 using GMap.NET.WindowsForms.Markers;
 using Microsoft.VisualBasic;
 using Nest;
-using STM_KhaiThac_AnNinh.Controls;
 using STM_KhaiThac_AnNinh.Core;
-using STM_KhaiThac_AnNinh.Forms.Records;
 using STM_KhaiThac_AnNinh.Forms.CameraView;
-using STM_KhaiThac_AnNinh.Models;
 using STM_KhaiThac_AnNinh.Models.AI;
 using STM_KhaiThac_AnNinh.Models.Domain;
 using STM_KhaiThac_AnNinh.Models.Results;
 using STM_KhaiThac_AnNinh.Models.Mqtt;
 using frmViewCamera = STM_KhaiThac_AnNinh.Forms.CameraView.frmViewCamera;
+using STM_KhaiThac_AnNinh.Controls.Panels;
+using STM_KhaiThac_AnNinh.Core.Live;
+using STM_KhaiThac_AnNinh.Core.Ui;
+using STM_KhaiThac_AnNinh.Forms.Records.Details;
+using STM_KhaiThac_AnNinh.Core.Common;
+using STM_KhaiThac_AnNinh.Models.Settings;
 
 namespace STM_KhaiThac_AnNinh.Forms.Analysis
 {
@@ -42,11 +45,17 @@ namespace STM_KhaiThac_AnNinh.Forms.Analysis
         // vì cờ cho phép nhận bị tắt khi mở màn bản đồ. Làm xong phần hiển thị thì đổi thành Subscribe().
         readonly LiveEventSubscriber live = LiveEventHub.Subscribe(active: false);
 
+        // Cảnh báo biển số trực tiếp dùng hàng đợi riêng (phần khuôn mặt, an ninh chưa làm xong nên không bật)
+        readonly LiveEventSubscriber livePlates = LiveEventHub.Subscribe();
+
         public frmBanDoSo()
         {
             InitializeComponent();
             Lang.Apply(this);
-            Disposed += (s, e) => live.Dispose();
+            livePlates.ReceiveFaces = false;
+            livePlates.ReceiveSecurity = false;
+            livePlates.ReceiveCameraFrames = false;
+            Disposed += (s2, e) => { live.Dispose(); livePlates.Dispose(); };
         }
         private List<DoiTuongChonTracking> listDoiTuongChonTrackings = new List<DoiTuongChonTracking>();
         public List<DoiTuongChonTracking> ListDoiTuongChonTrackings
@@ -117,51 +126,21 @@ namespace STM_KhaiThac_AnNinh.Forms.Analysis
         {
             try
             {
+                List<KetQuaObjectAI> items = PlateAlertLoader.Load(dateFrom_, 20);
+                countBS_CanhBao = items.Count;
 
-
-                string tenBang = "tbleventbs_" + dateFrom_.ToString("yyyy_MM_dd");
-
-                ISearchResponse<BienSoLuuES> response = null;
-
-                response = AppState.configs.clientES.Search<BienSoLuuES>(s => s
-                .Index(tenBang) //or specify index via settings.DefaultIndex("mytweetindex");
-                .TrackTotalHits(true)
-                .From(0)
-                .Size(20)
-                .Query(q => q
-                    .Bool(b => b
-                        .Must(mu => mu
-                            .Match(m => m
-                                .Field(f => f.IsDoiChieuThanhCong)
-                                .Query("true")
-                            )
-                            )
-                        )
-                    )
-                    .Sort(srt => srt
-                        .Descending(p => p.EventDateTime)
-                    )
-                    );
-
-                if (response.IsValid && response.Total > 0)
+                flpBSCanhBao.SuspendLayout();
+                try
                 {
-                    countBS_CanhBao = response.Total;
-
-                    foreach (IHit<BienSoLuuES> item in response.Hits)
+                    // danh sách đã sắp mới nhất trước: thêm lần lượt để mới nhất nằm trên cùng
+                    foreach (KetQuaObjectAI item in items)
                     {
-                        panelKhuonMat1Anh faceInfo = new panelKhuonMat1Anh();
-                        flpBSCanhBao.Controls.Add(faceInfo);
-                        ////faceInfo.Tag = i;                   
-
-
-
-                        ////faceInfo.IDEvent = kmtd.idEvent;
-                        ////faceInfo.tblTenBang = mqtt_WebBaoCao_BS..tenBang;
-                        flpBSCanhBao.Controls.Add(faceInfo);
-
-                        flpBSCanhBao.SafeInvoke(d => d.Controls.SetChildIndex(faceInfo, 0));
+                        panelBienSo ucBienSo = new panelBienSo();
+                        ucBienSo.ObjectBS = item;
+                        flpBSCanhBao.Controls.Add(ucBienSo);
                     }
                 }
+                finally { flpBSCanhBao.ResumeLayout(true); }
             }
             catch (Exception ex)
             {
@@ -633,35 +612,32 @@ namespace STM_KhaiThac_AnNinh.Forms.Analysis
 
         private void HienThiBSWorker_DoWork(object sender, DoWorkEventArgs e)
         {
-            BackgroundWorker worker = sender as BackgroundWorker;
-            if (!worker.CancellationPending)
+            try
             {
-                this.Invoke((MethodInvoker)delegate
+                BackgroundWorker worker = sender as BackgroundWorker;
+                if (worker.CancellationPending) return;
+
+                // chỉ hiện biển số đối chiếu thành công (khung cảnh báo)
+                List<KetQuaObjectAI> items = LiveEventFeed.ReadBatch(livePlates.Plates, bs =>
                 {
-                    while (live.Plates.Count > 0)
-                    {
-                        try
-                        {
-                            string data = (string)live.Plates.Dequeue();
-
-                            KetQuaKhuonMat mqtt_WebBaoCao_BS = JsonConvert.DeserializeObject<KetQuaKhuonMat>(data);
-
-                            panelKhuonMat1Anh faceInfo = new panelKhuonMat1Anh();
-
-                          ////  faceInfo.FaceImageFile = mqtt_WebBaoCao_BS.fileAnh;
-
-
-
-
-                  
-                        }
-                        catch (Exception ex)
-                        {
-                            MessageBox.Show(ex.ToString());
-                            Configuration.logger.Error(ex.ToString());
-                        }
-                    }
+                    if (!bs.IsDoiChieuOK) return false;
+                    bs.PathImageAIObj = AppState.configs.ConvertPathImageToNetworkLink(bs.PathImageAIObj, bs.IpMayXuLy);
+                    bs.PathImagePhuongTien = AppState.configs.ConvertPathImageToNetworkLink(bs.PathImagePhuongTien, bs.IpMayXuLy);
+                    bs.PathImageToanCanh = AppState.configs.ConvertPathImageToNetworkLink(bs.PathImageToanCanh, bs.IpMayXuLy);
+                    bs.PathImageToanCanhVeHinh = AppState.configs.ConvertPathImageToNetworkLink(bs.PathImageToanCanhVeHinh, bs.IpMayXuLy);
+                    return true;
                 });
+
+                LiveEventFeed.ApplyOnUi(this, new[] { flpBSCanhBao }, items, (bs, after) =>
+                {
+                    panelBienSo ucBienSo = new panelBienSo();
+                    ucBienSo.ObjectBS = bs;
+                    LiveEventFeed.AddOnTop(flpBSCanhBao, ucBienSo, 20);
+                });
+            }
+            catch (Exception ex)
+            {
+                Configuration.logger.Error(ex.ToString());
             }
         }
 

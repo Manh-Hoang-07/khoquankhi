@@ -37,7 +37,7 @@
             this.lblQuyen = new System.Windows.Forms.Label();
             this.lblHint = new System.Windows.Forms.Label();
             this.lineSectionPermission = new System.Windows.Forms.Panel();
-            this.dgvPermissions = new STM_KhaiThac_AnNinh.Controls.PermissionMatrix();
+            this.dgvPermissions = new STM_KhaiThac_AnNinh.Controls.Common.PermissionMatrix();
             this.panelFooter.SuspendLayout();
             this.panelBody.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dgvPermissions)).BeginInit();
@@ -311,6 +311,6 @@
         private System.Windows.Forms.Label lblQuyen;
         private System.Windows.Forms.Label lblHint;
         private System.Windows.Forms.Panel lineSectionPermission;
-        private STM_KhaiThac_AnNinh.Controls.PermissionMatrix dgvPermissions;
+        private STM_KhaiThac_AnNinh.Controls.Common.PermissionMatrix dgvPermissions;
     }
 }

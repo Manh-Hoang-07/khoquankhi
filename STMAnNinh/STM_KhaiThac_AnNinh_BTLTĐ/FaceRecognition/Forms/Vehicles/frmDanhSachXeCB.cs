@@ -16,10 +16,14 @@ using static System.Windows.Forms.VisualStyles.VisualStyleElement.StartPanel;
 using static System.Windows.Forms.VisualStyles.VisualStyleElement;
 using static System.Windows.Forms.VisualStyles.VisualStyleElement.Window;
 using FontAwesome.Sharp;
-using STM_KhaiThac_AnNinh.Controls;
 using STM_KhaiThac_AnNinh.Core;
 using STM_KhaiThac_AnNinh.Forms.Employees;
 using STM_KhaiThac_AnNinh.Models.Domain;
+using STM_KhaiThac_AnNinh.Controls.Common;
+using STM_KhaiThac_AnNinh.Controls.Dialogs;
+using STM_KhaiThac_AnNinh.Core.Security;
+using STM_KhaiThac_AnNinh.Core.Ui;
+using STM_KhaiThac_AnNinh.Core.Common;
 
 
 namespace STM_KhaiThac_AnNinh.Forms.Vehicles
@@ -55,8 +59,8 @@ namespace STM_KhaiThac_AnNinh.Forms.Vehicles
             if (StaticPool.language == "en-US")
             {
                 Text = "Vehicle / license plate list";
-                STM_KhaiThac_AnNinh.Controls.AppTheme.SetPlaceholder(txtBienSo, "Search by license plate");
-                STM_KhaiThac_AnNinh.Controls.AppTheme.SetPlaceholder(txtHoTen, "Search by owner name");
+                STM_KhaiThac_AnNinh.Controls.Common.AppTheme.SetPlaceholder(txtBienSo, "Search by license plate");
+                STM_KhaiThac_AnNinh.Controls.Common.AppTheme.SetPlaceholder(txtHoTen, "Search by owner name");
                 btnFind.Text = "Search";
                 btnAdd.Text = "Add plate";
                 btnImportFromExcels.Text = "Import Excel";

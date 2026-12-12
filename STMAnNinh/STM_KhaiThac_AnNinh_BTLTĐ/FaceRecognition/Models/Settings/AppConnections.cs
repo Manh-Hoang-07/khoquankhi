@@ -1,26 +1,91 @@
+using Newtonsoft.Json;
+
 namespace STM_KhaiThac_AnNinh.Models.Settings
 {
     /// <summary>
-    /// configFile\connections.json: mọi kết nối của phần mềm. Mục nào null là chưa cấu hình.
-    /// Tài khoản/mật khẩu lưu dạng mã hóa, sửa bằng phần mềm hoặc công cụ chứ không gõ tay:
-    /// CSDL dùng CryptorEngine (form cấu hình PostgreSQL), Elasticsearch dùng AES (Tools\DatTaiKhoanElastic.ps1).
+    /// %ProgramData%\STM\STM_AnNinh_KhaiThac\connections.json: mọi kết nối hạ tầng của phần mềm. Mục nào null là chưa cấu hình.
+    /// Mật khẩu lưu dạng "dpapi:..." (mã hóa theo máy, chép file sang máy khác phải nhập lại); gõ tay dạng rõ cũng được,
+    /// lần đọc đầu phần mềm tự mã hóa rồi ghi lại (Core/ConnectionStore.cs).
     /// </summary>
     public class AppConnections
     {
+        public const int CurrentVersion = 1;
+
+        public int Version { get; set; } = CurrentVersion;
         /// <summary>CSDL chính (PostgreSQL).</summary>
-        public DatabaseConnection Database { get; set; }
-        /// <summary>CSDL ghi hình ViewPro/VMS: chỉ để tra file video khi bấm "Xem video".</summary>
-        public DatabaseConnection VmsDatabase { get; set; }
+        public DatabaseEndpoint Database { get; set; }
+        /// <summary>Máy ghi hình ViewPro/VMS: chỉ dùng khi bấm "Xem video".</summary>
+        public VmsConnection Vms { get; set; }
         /// <summary>Elasticsearch (tra cứu biển số, khuôn mặt).</summary>
         public ElasticsearchConnection Elasticsearch { get; set; }
+        /// <summary>Máy chủ ảnh (web ảnh sự kiện, ảnh khuôn mặt).</summary>
+        public ServerEndpoint ImageServer { get; set; } = new ServerEndpoint { Port = 85 };
+    }
 
-        /// <summary>IP máy chủ (tải ảnh, phân tích video...).</summary>
+    public class DatabaseEndpoint
+    {
+        public string Host { get; set; } = "localhost";
+        public int Port { get; set; } = 5432;
+        public string Name { get; set; } = "";
+        public string Username { get; set; } = "";
+        public string Password { get; set; } = "";
+
+        // để null thì dùng mặc định của thư viện kết nối (không ghi ra file)
+        [JsonProperty(NullValueHandling = NullValueHandling.Ignore)]
+        public int? PoolMax { get; set; }
+        [JsonProperty(NullValueHandling = NullValueHandling.Ignore)]
+        public int? ConnectTimeoutSeconds { get; set; }
+        [JsonProperty(NullValueHandling = NullValueHandling.Ignore)]
+        public int? CommandTimeoutSeconds { get; set; }
+    }
+
+    public class VmsConnection
+    {
+        /// <summary>CSDL ghi hình (tra file video theo thời điểm sự kiện); null = đọc bảng ghi hình trong CSDL chính.</summary>
+        public DatabaseEndpoint Database { get; set; }
+        public VmsServer Server { get; set; } = new VmsServer();
+    }
+
+    public class VmsServer
+    {
+        /// <summary>Máy VMS dùng khi điểm giám sát không khai IP máy VMS.</summary>
+        public string Host { get; set; } = "";
+        /// <summary>Cổng API đăng nhập lấy token.</summary>
+        public int ApiPort { get; set; } = 10243;
+        /// <summary>Cổng tải file ghi hình.</summary>
+        public int RecordPort { get; set; } = 10248;
+        public string Username { get; set; } = "admin";
+        public string Password { get; set; } = "";
+    }
+
+    public class ElasticsearchConnection
+    {
+        /// <summary>Ví dụ http://192.168.1.10:9200</summary>
+        public string Uri { get; set; } = "http://127.0.0.1:9200";
+        public string Username { get; set; } = "";
+        public string Password { get; set; } = "";
+        /// <summary>Vân tay chứng chỉ khi dùng https; http thì để trống.</summary>
+        public string CertificateFingerprint { get; set; } = "";
+    }
+
+    public class ServerEndpoint
+    {
+        public string Host { get; set; } = "127.0.0.1";
+        public int Port { get; set; }
+    }
+
+    #region cấu trúc cũ (chưa có "version"), chỉ dùng để chuyển sang cấu trúc mới
+
+    public class LegacyConnections
+    {
+        public LegacyDatabase Database { get; set; }
+        public LegacyDatabase VmsDatabase { get; set; }
+        public LegacyElasticsearch Elasticsearch { get; set; }
         public string MainServerIp { get; set; } = "127.0.0.1";
-        /// <summary>IP máy xử lý khuôn mặt.</summary>
         public string FaceServerIp { get; set; } = "127.0.0.1";
     }
 
-    public class DatabaseConnection
+    public class LegacyDatabase
     {
         /// <summary>"host" hoặc "host:port".</summary>
         public string Server { get; set; } = "localhost";
@@ -29,13 +94,13 @@ namespace STM_KhaiThac_AnNinh.Models.Settings
         public string PasswordEncrypted { get; set; } = "";
     }
 
-    public class ElasticsearchConnection
+    public class LegacyElasticsearch
     {
-        /// <summary>Ví dụ http://192.168.1.10:9200</summary>
         public string Uri { get; set; } = "http://127.0.0.1:9200";
         public string UserEncrypted { get; set; } = "";
         public string PasswordEncrypted { get; set; } = "";
-        /// <summary>Vân tay chứng chỉ khi dùng https (mã hóa như tài khoản); http thì để trống.</summary>
         public string CertificateFingerprintEncrypted { get; set; } = "";
     }
+
+    #endregion
 }

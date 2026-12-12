@@ -28,15 +28,10 @@
         /// </summary>
         private void InitializeComponent()
         {
-            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(frmBaoCaoTongHop));
-            this.toolStrip1 = new System.Windows.Forms.ToolStrip();
-            this.btnRefresh = new System.Windows.Forms.ToolStripButton();
-            this.toolStripSeparator2 = new System.Windows.Forms.ToolStripSeparator();
-            this.btnExport = new System.Windows.Forms.ToolStripButton();
-            this.toolStripSeparator4 = new System.Windows.Forms.ToolStripSeparator();
-            this.btnPrintPreview = new System.Windows.Forms.ToolStripButton();
-            this.toolStripSeparator7 = new System.Windows.Forms.ToolStripSeparator();
-            this.btnClose = new System.Windows.Forms.ToolStripButton();
+            this.toolStrip1 = new System.Windows.Forms.Panel();
+            this.btnRefresh = new STM_KhaiThac_AnNinh.Controls.Common.RoundButton();
+            this.btnExport = new STM_KhaiThac_AnNinh.Controls.Common.RoundButton();
+            this.btnPrintPreview = new STM_KhaiThac_AnNinh.Controls.Common.RoundButton();
             this.groupBox1 = new System.Windows.Forms.Panel();
             this.hdr_groupBox1 = new System.Windows.Forms.Label();
             this.line_groupBox1 = new System.Windows.Forms.Panel();
@@ -86,77 +81,88 @@
             // 
             // toolStrip1
             // 
-            this.toolStrip1.Items.AddRange(new System.Windows.Forms.ToolStripItem[] {
-            this.btnRefresh,
-            this.toolStripSeparator2,
-            this.btnExport,
-            this.toolStripSeparator4,
-            this.btnPrintPreview,
-            this.toolStripSeparator7,
-            this.btnClose});
-            this.toolStrip1.Location = new System.Drawing.Point(0, 0);
+            this.toolStrip1.BackColor = System.Drawing.Color.White;
+            this.toolStrip1.Controls.Add(this.btnRefresh);
+            this.toolStrip1.Controls.Add(this.btnExport);
+            this.toolStrip1.Controls.Add(this.btnPrintPreview);
+            this.toolStrip1.Dock = System.Windows.Forms.DockStyle.Top;
             this.toolStrip1.Name = "toolStrip1";
-            this.toolStrip1.Font = new System.Drawing.Font("Segoe UI", 9F);
-            this.toolStrip1.Size = new System.Drawing.Size(1264, 25);
+            this.toolStrip1.Size = new System.Drawing.Size(1264, 44);
             this.toolStrip1.TabIndex = 44;
-            this.toolStrip1.Text = "toolStrip1";
             // 
             // btnRefresh
             // 
-            this.btnRefresh.Image = ((System.Drawing.Image)(resources.GetObject("btnRefresh.Image")));
-            this.btnRefresh.ImageTransparentColor = System.Drawing.Color.Magenta;
-            this.btnRefresh.Name = "btnRefresh";
+            this.btnRefresh.BackColor = System.Drawing.Color.White;
+            this.btnRefresh.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btnRefresh.FlatAppearance.BorderSize = 0;
+            this.btnRefresh.FlatAppearance.MouseOverBackColor = System.Drawing.Color.FromArgb(232, 240, 251);
+            this.btnRefresh.IconChar = FontAwesome.Sharp.IconChar.ArrowsRotate;
+            this.btnRefresh.IconColor = System.Drawing.Color.FromArgb(0, 79, 159);
+            this.btnRefresh.IconFont = FontAwesome.Sharp.IconFont.Auto;
+            this.btnRefresh.IconSize = 16;
+            this.btnRefresh.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.btnRefresh.Padding = new System.Windows.Forms.Padding(8, 0, 6, 0);
+            this.btnRefresh.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageBeforeText;
+            this.btnRefresh.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnRefresh.Font = new System.Drawing.Font("Segoe UI", 9F);
-            this.btnRefresh.Size = new System.Drawing.Size(67, 22);
+            this.btnRefresh.ForeColor = System.Drawing.Color.FromArgb(30, 36, 44);
+            this.btnRefresh.Location = new System.Drawing.Point(12, 7);
+            this.btnRefresh.Name = "btnRefresh";
+            this.btnRefresh.Size = new System.Drawing.Size(120, 30);
+            this.btnRefresh.TabIndex = 1;
             this.btnRefresh.Text = "Nạp lại";
+            this.btnRefresh.UseVisualStyleBackColor = false;
             this.btnRefresh.Click += new System.EventHandler(this.btnRefresh_Click);
-            // 
-            // toolStripSeparator2
-            // 
-            this.toolStripSeparator2.Name = "toolStripSeparator2";
-            this.toolStripSeparator2.Size = new System.Drawing.Size(6, 25);
             // 
             // btnExport
             // 
+            this.btnExport.BackColor = System.Drawing.Color.White;
+            this.btnExport.Cursor = System.Windows.Forms.Cursors.Hand;
             this.btnExport.Enabled = false;
-            this.btnExport.Image = ((System.Drawing.Image)(resources.GetObject("btnExport.Image")));
-            this.btnExport.ImageTransparentColor = System.Drawing.Color.Magenta;
-            this.btnExport.Name = "btnExport";
+            this.btnExport.FlatAppearance.BorderSize = 0;
+            this.btnExport.FlatAppearance.MouseOverBackColor = System.Drawing.Color.FromArgb(232, 240, 251);
+            this.btnExport.IconChar = FontAwesome.Sharp.IconChar.FileExcel;
+            this.btnExport.IconColor = System.Drawing.Color.FromArgb(0, 79, 159);
+            this.btnExport.IconFont = FontAwesome.Sharp.IconFont.Auto;
+            this.btnExport.IconSize = 16;
+            this.btnExport.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.btnExport.Padding = new System.Windows.Forms.Padding(8, 0, 6, 0);
+            this.btnExport.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageBeforeText;
+            this.btnExport.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnExport.Font = new System.Drawing.Font("Segoe UI", 9F);
-            this.btnExport.Size = new System.Drawing.Size(120, 22);
-            this.btnExport.Text = "Kết xuất Excels";
+            this.btnExport.ForeColor = System.Drawing.Color.FromArgb(30, 36, 44);
+            this.btnExport.Location = new System.Drawing.Point(142, 7);
+            this.btnExport.Name = "btnExport";
+            this.btnExport.Size = new System.Drawing.Size(120, 30);
+            this.btnExport.TabIndex = 12;
+            this.btnExport.Text = "Xuất Excel";
+            this.btnExport.UseVisualStyleBackColor = false;
             this.btnExport.Click += new System.EventHandler(this.btnExport_Click);
-            // 
-            // toolStripSeparator4
-            // 
-            this.toolStripSeparator4.Name = "toolStripSeparator4";
-            this.toolStripSeparator4.Size = new System.Drawing.Size(6, 25);
             // 
             // btnPrintPreview
             // 
+            this.btnPrintPreview.BackColor = System.Drawing.Color.White;
+            this.btnPrintPreview.Cursor = System.Windows.Forms.Cursors.Hand;
             this.btnPrintPreview.Enabled = false;
-            this.btnPrintPreview.Image = ((System.Drawing.Image)(resources.GetObject("btnPrintPreview.Image")));
-            this.btnPrintPreview.ImageTransparentColor = System.Drawing.Color.Magenta;
-            this.btnPrintPreview.Name = "btnPrintPreview";
+            this.btnPrintPreview.FlatAppearance.BorderSize = 0;
+            this.btnPrintPreview.FlatAppearance.MouseOverBackColor = System.Drawing.Color.FromArgb(232, 240, 251);
+            this.btnPrintPreview.IconChar = FontAwesome.Sharp.IconChar.Print;
+            this.btnPrintPreview.IconColor = System.Drawing.Color.FromArgb(0, 79, 159);
+            this.btnPrintPreview.IconFont = FontAwesome.Sharp.IconFont.Auto;
+            this.btnPrintPreview.IconSize = 16;
+            this.btnPrintPreview.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.btnPrintPreview.Padding = new System.Windows.Forms.Padding(8, 0, 6, 0);
+            this.btnPrintPreview.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageBeforeText;
+            this.btnPrintPreview.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnPrintPreview.Font = new System.Drawing.Font("Segoe UI", 9F);
-            this.btnPrintPreview.Size = new System.Drawing.Size(102, 22);
-            this.btnPrintPreview.Text = "Print Preview";
+            this.btnPrintPreview.ForeColor = System.Drawing.Color.FromArgb(30, 36, 44);
+            this.btnPrintPreview.Location = new System.Drawing.Point(272, 7);
+            this.btnPrintPreview.Name = "btnPrintPreview";
+            this.btnPrintPreview.Size = new System.Drawing.Size(130, 30);
+            this.btnPrintPreview.TabIndex = 24;
+            this.btnPrintPreview.Text = "In danh sách";
+            this.btnPrintPreview.UseVisualStyleBackColor = false;
             this.btnPrintPreview.Click += new System.EventHandler(this.btnPrintPreview_Click);
-            // 
-            // toolStripSeparator7
-            // 
-            this.toolStripSeparator7.Name = "toolStripSeparator7";
-            this.toolStripSeparator7.Size = new System.Drawing.Size(6, 25);
-            // 
-            // btnClose
-            // 
-            this.btnClose.Image = ((System.Drawing.Image)(resources.GetObject("btnClose.Image")));
-            this.btnClose.ImageTransparentColor = System.Drawing.Color.Magenta;
-            this.btnClose.Name = "btnClose";
-            this.btnClose.Font = new System.Drawing.Font("Segoe UI", 9F);
-            this.btnClose.Size = new System.Drawing.Size(57, 22);
-            this.btnClose.Text = "Đóng";
-            this.btnClose.Click += new System.EventHandler(this.btnClose_Click);
             // 
             // groupBox1
             // 
@@ -179,7 +185,7 @@
             this.groupBox1.Controls.Add(this.panelKhoangThoiGian);
             this.groupBox1.Controls.Add(this.label5);
             this.groupBox1.Controls.Add(this.cbxThoiGian);
-            this.groupBox1.Location = new System.Drawing.Point(12, 28);
+            this.groupBox1.Location = new System.Drawing.Point(12, 52);
             this.groupBox1.Name = "groupBox1";
             this.groupBox1.Font = new System.Drawing.Font("Segoe UI", 9F);
             this.groupBox1.Controls.Add(this.hdr_groupBox1);
@@ -283,6 +289,7 @@
             this.txtTenNhanVienTimKiem.ReadOnly = true;
             this.txtTenNhanVienTimKiem.Size = new System.Drawing.Size(190, 23);
             this.txtTenNhanVienTimKiem.TabIndex = 233;
+            this.txtTenNhanVienTimKiem.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             // 
             // btnCanBo
             // 
@@ -296,6 +303,14 @@
             this.btnCanBo.TabIndex = 235;
             this.btnCanBo.Text = "...";
             this.btnCanBo.Click += new System.EventHandler(this.btnCanBo_Click);
+            this.btnCanBo.BackColor = System.Drawing.Color.White;
+            this.btnCanBo.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btnCanBo.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(214, 220, 228);
+            this.btnCanBo.FlatAppearance.BorderSize = 1;
+            this.btnCanBo.FlatAppearance.MouseOverBackColor = System.Drawing.Color.FromArgb(232, 240, 251);
+            this.btnCanBo.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnCanBo.ForeColor = System.Drawing.Color.FromArgb(30, 36, 44);
+            this.btnCanBo.Font = new System.Drawing.Font("Segoe UI", 9F);
             // 
             // cbxPhongBan
             // 
@@ -418,6 +433,14 @@
             this.btnRunReport.Text = "Tìm kiếm";
             this.btnRunReport.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageBeforeText;
             this.btnRunReport.Click += new System.EventHandler(this.btnRunReport_Click);
+            this.btnRunReport.BackColor = System.Drawing.Color.FromArgb(0, 79, 159);
+            this.btnRunReport.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btnRunReport.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(0, 79, 159);
+            this.btnRunReport.FlatAppearance.BorderSize = 1;
+            this.btnRunReport.FlatAppearance.MouseOverBackColor = System.Drawing.Color.FromArgb(0, 98, 196);
+            this.btnRunReport.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnRunReport.ForeColor = System.Drawing.Color.White;
+            this.btnRunReport.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold);
             // 
             // panelKhoangThoiGian
             // 
@@ -544,7 +567,7 @@
             this.ColumnTongThoiGian,
             this.ColumnDiMuon,
             this.ColumnVeSom});
-            this.dataGridView1.Location = new System.Drawing.Point(12, 156);
+            this.dataGridView1.Location = new System.Drawing.Point(12, 180);
             this.dataGridView1.Name = "dataGridView1";
             this.dataGridView1.BackgroundColor = System.Drawing.Color.White;
             this.dataGridView1.BorderStyle = System.Windows.Forms.BorderStyle.None;
@@ -557,8 +580,25 @@
             this.dataGridView1.ReadOnly = true;
             this.dataGridView1.RowHeadersVisible = false;
             this.dataGridView1.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
-            this.dataGridView1.Size = new System.Drawing.Size(1240, 513);
+            this.dataGridView1.Size = new System.Drawing.Size(1240, 489);
             this.dataGridView1.TabIndex = 46;
+            this.dataGridView1.BackgroundColor = System.Drawing.Color.White;
+            this.dataGridView1.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.dataGridView1.CellBorderStyle = System.Windows.Forms.DataGridViewCellBorderStyle.SingleHorizontal;
+            this.dataGridView1.GridColor = System.Drawing.Color.FromArgb(232, 236, 242);
+            this.dataGridView1.EnableHeadersVisualStyles = false;
+            this.dataGridView1.ColumnHeadersBorderStyle = System.Windows.Forms.DataGridViewHeaderBorderStyle.None;
+            this.dataGridView1.ColumnHeadersDefaultCellStyle.BackColor = System.Drawing.Color.FromArgb(0, 79, 159);
+            this.dataGridView1.ColumnHeadersDefaultCellStyle.ForeColor = System.Drawing.Color.White;
+            this.dataGridView1.ColumnHeadersDefaultCellStyle.SelectionBackColor = System.Drawing.Color.FromArgb(0, 79, 159);
+            this.dataGridView1.ColumnHeadersDefaultCellStyle.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Bold);
+            this.dataGridView1.ColumnHeadersDefaultCellStyle.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
+            this.dataGridView1.AlternatingRowsDefaultCellStyle.BackColor = System.Drawing.Color.FromArgb(236, 242, 250);
+            this.dataGridView1.DefaultCellStyle.Font = new System.Drawing.Font("Segoe UI", 9.5F);
+            this.dataGridView1.DefaultCellStyle.ForeColor = System.Drawing.Color.FromArgb(33, 43, 60);
+            this.dataGridView1.DefaultCellStyle.SelectionBackColor = System.Drawing.Color.FromArgb(51, 153, 255);
+            this.dataGridView1.DefaultCellStyle.SelectionForeColor = System.Drawing.Color.White;
+            this.dataGridView1.RowTemplate.Height = 32;
             // 
             // ColumnStt
             // 
@@ -641,7 +681,6 @@
             this.Controls.Add(this.dataGridView1);
             this.Controls.Add(this.groupBox1);
             this.Controls.Add(this.toolStrip1);
-            this.Icon = ((System.Drawing.Icon)(resources.GetObject("$this.Icon")));
             this.Margin = new System.Windows.Forms.Padding(3, 4, 3, 4);
             this.Name = "frmBaoCaoTongHop";
             this.Font = new System.Drawing.Font("Segoe UI", 9F);
@@ -650,7 +689,6 @@
             this.Text = "Báo cáo tổng hợp";
             this.Load += new System.EventHandler(this.frmBaoCaoTongHop_Load);
             this.toolStrip1.ResumeLayout(false);
-            this.toolStrip1.PerformLayout();
             this.groupBox1.ResumeLayout(false);
             this.groupBox1.PerformLayout();
             this.panelMonth.ResumeLayout(false);
@@ -667,14 +705,10 @@
         private System.Windows.Forms.Label hdr_groupBox1;
         private System.Windows.Forms.Panel line_groupBox1;
 
-        private System.Windows.Forms.ToolStrip toolStrip1;
-        private System.Windows.Forms.ToolStripButton btnRefresh;
-        private System.Windows.Forms.ToolStripSeparator toolStripSeparator2;
-        private System.Windows.Forms.ToolStripButton btnExport;
-        private System.Windows.Forms.ToolStripSeparator toolStripSeparator4;
-        private System.Windows.Forms.ToolStripButton btnPrintPreview;
-        private System.Windows.Forms.ToolStripSeparator toolStripSeparator7;
-        private System.Windows.Forms.ToolStripButton btnClose;
+        private System.Windows.Forms.Panel toolStrip1;
+        private STM_KhaiThac_AnNinh.Controls.Common.RoundButton btnRefresh;
+        private STM_KhaiThac_AnNinh.Controls.Common.RoundButton btnExport;
+        private STM_KhaiThac_AnNinh.Controls.Common.RoundButton btnPrintPreview;
         private System.Windows.Forms.Panel groupBox1;
         private System.Windows.Forms.DataGridView dataGridView1;
         private System.Windows.Forms.Panel panelMonth;

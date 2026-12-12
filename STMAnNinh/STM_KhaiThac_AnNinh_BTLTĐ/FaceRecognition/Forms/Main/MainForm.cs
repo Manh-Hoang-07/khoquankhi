@@ -22,17 +22,24 @@ using Newtonsoft.Json;
 using Nest;
 using FontAwesome.Sharp;
 using System.Threading;
-using STM_KhaiThac_AnNinh.Controls;
 using STM_KhaiThac_AnNinh.Core;
-using STM_KhaiThac_AnNinh.Forms.Reports;
-using STM_KhaiThac_AnNinh.Forms.Setup;
-using STM_KhaiThac_AnNinh.Forms.Records;
+using STM_KhaiThac_AnNinh.Models.Settings;
 using STM_KhaiThac_AnNinh.Forms.Admin;
 using STM_KhaiThac_AnNinh.Forms.Analysis;
 using STM_KhaiThac_AnNinh.Forms.Employees;
 using STM_KhaiThac_AnNinh.Forms.Vehicles;
-using STM_KhaiThac_AnNinh.Models;
 using STM_KhaiThac_AnNinh.Models.Users;
+using STM_KhaiThac_AnNinh.Controls.Dialogs;
+using STM_KhaiThac_AnNinh.Core.Security;
+using STM_KhaiThac_AnNinh.Core.Ui;
+using STM_KhaiThac_AnNinh.Forms.Records.Sites;
+using STM_KhaiThac_AnNinh.Forms.Reports.Face;
+using STM_KhaiThac_AnNinh.Forms.Reports.Operations;
+using STM_KhaiThac_AnNinh.Forms.Reports.Plate;
+using STM_KhaiThac_AnNinh.Forms.Reports.Security;
+using STM_KhaiThac_AnNinh.Forms.Setup.General;
+using STM_KhaiThac_AnNinh.Forms.Setup.Notifications;
+using STM_KhaiThac_AnNinh.Core.Common;
 
 #endregion
 
@@ -68,11 +75,6 @@ namespace STM_KhaiThac_AnNinh.Forms.Main
                 icbDL_NguoiNhanCB.Text = "    Alert recipients";
                 icbBCThongKe.Text = "    Statistics report";
             }
-
-            // CollapseMenu lấy lại chữ trên nút menu từ Tag: gán theo chữ đang hiển thị để đúng ngôn ngữ
-            foreach (Panel panel in new[] { panelMenu, panelSubMenuBaoCao, panelSubMenuHeThong, panelSubMenuDuLieu, panelSubMenuTroGiup })
-                foreach (Button menuButton in panel.Controls.OfType<Button>())
-                    menuButton.Tag = menuButton.Text.Trim();
 
             hideSubMenu();
 
@@ -137,7 +139,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Main
             string loiES;
             if (!AppState.configs.ConnectElasticsearch(out loiES) && (StaticPool.isCoBienSo || StaticPool.isCoKhuonMat))
             {
-                MessageBox.Show(loiES + Lang.T("\n\nCác chức năng biển số / đối chiếu khuôn mặt sẽ không dùng được cho tới khi sửa cấu hình (Tools\\DatTaiKhoanElastic.ps1)."),
+                MessageBox.Show(loiES + Lang.T("\n\nCác chức năng biển số / đối chiếu khuôn mặt sẽ không dùng được cho tới khi sửa cấu hình (Hệ thống > Cấu hình CSDL)."),
                     Lang.T("Thông báo"), MessageBoxButtons.OK, MessageBoxIcon.Warning);
             }
             #endregion
@@ -374,6 +376,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Main
                 bool ev = user.Has("event_report.view"), th = user.Has("thumbnail_report.view"), ma = user.Has("match_report.view");
                 bool lg = user.Has("system_log.view"), emp = user.Has("employee.view");
                 bool um = user.Has("user.manage"), so = user.Has("system.option"), nm = user.Has("notify.manage");
+                bool sc = user.Has(PermissionGuard.SystemConnection);
                 bool al = user.Has(PermissionGuard.AlertView);   // nhận cảnh báo trực tiếp
                 bool km = StaticPool.isCoKhuonMat, bs = StaticPool.isCoBienSo, an = StaticPool.isCoAnNinh;
 
@@ -389,10 +392,11 @@ namespace STM_KhaiThac_AnNinh.Forms.Main
                 ShowIf(icbKMDoiChieu, ma && km);
 
                 // He thong
-                ShowIf(icbHeThong, um || so || lg);   // không có mục con nào thì ẩn cả nhóm
+                ShowIf(icbHeThong, um || so || lg || sc);   // không có mục con nào thì ẩn cả nhóm
                 ShowIf(icbBCLog, lg);
                 ShowIf(icbHT_QuantriNguoiDung, um);
                 ShowIf(icbHT_TuyChon, so);
+                ShowIf(icbHT_ConnectionSettings, sc);
 
                 // Du lieu
                 ShowIf(icbDuLieu, emp);
@@ -411,7 +415,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Main
                 icbHome_Click(this.icbTrangChu, null);
 
                 // vai trò chỉ nhận cảnh báo: mở thẳng màn cảnh báo trực tiếp
-                if (al && !(ev || th || ma || lg || emp || um || so))
+                if (al && !(ev || th || ma || lg || emp || um || so || sc))
                     icbBCCapNhat_Click(icbBCCapNhat, EventArgs.Empty);
 
             }
@@ -434,6 +438,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Main
                 icbBCLog.Enabled = false;
                 icbHT_QuantriNguoiDung.Enabled = false;
                 icbHT_TuyChon.Enabled = false;
+                icbHT_ConnectionSettings.Enabled = false;
 
                 // Du lieu
                 icbDuLieu.Enabled = false;
@@ -703,9 +708,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Main
 
         private void btnMenu_Click(object sender, EventArgs e)
         {
-            Reset();
-
-            CollapseMenu();
+            ToggleMenu();
         }
 
 
@@ -1021,95 +1024,14 @@ namespace STM_KhaiThac_AnNinh.Forms.Main
 
 
         #region new form
-        private void CollapseMenu()
+        // ẩn/hiện toàn bộ menu trái; panelBaoCao neo 4 cạnh nên phải tự dời theo
+        private void ToggleMenu()
         {
-            if (panelMenu.Width == 255)
-            {
-                panelMenu.Width = 60;
-                panelBaoCao.Left = panelBaoCao.Left - 255 + 60;
-                panelBaoCao.Width = panelBaoCao.Width + 255 - 60;
-                labelWelcome.Font = new Font("Arial", 12,FontStyle.Bold);
-                foreach (Button menuButton in panelMenu.Controls.OfType<Button>())
-                {
-                    menuButton.Text = "";
-                    menuButton.ImageAlign = ContentAlignment.MiddleCenter;
-                    menuButton.Padding = new Padding(0);
-                }
+            bool show = !panelMenu.Visible;
+            int offset = show ? panelMenu.Width : -panelMenu.Width;
 
-                foreach (Button menuButton in panelSubMenuBaoCao.Controls.OfType<Button>())
-                {
-                    menuButton.Text = "";
-                    menuButton.ImageAlign = ContentAlignment.MiddleCenter;
-                    menuButton.Padding = new Padding(0);
-                }
-
-                foreach (Button menuButton in panelSubMenuHeThong.Controls.OfType<Button>())
-                {
-                    menuButton.Text = "";
-                    menuButton.ImageAlign = ContentAlignment.MiddleCenter;
-                    menuButton.Padding = new Padding(0);
-                }
-
-                foreach (Button menuButton in panelSubMenuDuLieu.Controls.OfType<Button>())
-                {
-                    menuButton.Text = "";
-                    menuButton.ImageAlign = ContentAlignment.MiddleCenter;
-                    menuButton.Padding = new Padding(0);
-                }
-
-                foreach (Button menuButton in panelSubMenuTroGiup.Controls.OfType<Button>())
-                {
-                    menuButton.Text = "";
-                    menuButton.ImageAlign = ContentAlignment.MiddleCenter;
-                    menuButton.Padding = new Padding(0);
-                }
-            }
-            else
-            {
-                panelMenu.Width = 255;
-                panelBaoCao.Left = panelBaoCao.Left + 255 - 60;
-                panelBaoCao.Width = panelBaoCao.Width - 255 + 60;
-                labelWelcome.Font = new Font("Arial", 24, FontStyle.Bold);
-
-
-                foreach (Button menuButton in panelMenu.Controls.OfType<Button>())
-                {
-                    menuButton.Text = "   " + menuButton.Tag.ToString();
-                    menuButton.ImageAlign = ContentAlignment.MiddleLeft;
-                    menuButton.Padding = new Padding(10, 0, 0, 0);
-                }
-
-
-                foreach (Button menuButton in panelSubMenuBaoCao.Controls.OfType<Button>())
-                {
-                    menuButton.Text = "    " + menuButton.Tag.ToString();
-                    menuButton.ImageAlign = ContentAlignment.MiddleLeft;
-                    menuButton.Padding = new Padding(15, 0, 0, 0);
-                }
-
-                foreach (Button menuButton in panelSubMenuHeThong.Controls.OfType<Button>())
-                {
-                    menuButton.Text = "    " + menuButton.Tag.ToString();
-                    menuButton.ImageAlign = ContentAlignment.MiddleLeft;
-                    menuButton.Padding = new Padding(15, 0, 0, 0);
-                }
-
-                foreach (Button menuButton in panelSubMenuDuLieu.Controls.OfType<Button>())
-                {
-                    menuButton.Text = "    " + menuButton.Tag.ToString();
-                    menuButton.ImageAlign = ContentAlignment.MiddleLeft;
-                    menuButton.Padding = new Padding(15, 0, 0, 0);
-
-                }
-
-                foreach (Button menuButton in panelSubMenuTroGiup.Controls.OfType<Button>())
-                {
-                    menuButton.Text = "    " + menuButton.Tag.ToString();
-                    menuButton.ImageAlign = ContentAlignment.MiddleLeft;
-                    menuButton.Padding = new Padding(15, 0, 0, 0);
-
-                }
-            }
+            panelMenu.Visible = show;
+            panelBaoCao.SetBounds(panelBaoCao.Left + offset, panelBaoCao.Top, panelBaoCao.Width - offset, panelBaoCao.Height);
         }
 
         private void OpenChildForm(Form childForm)
@@ -1514,6 +1436,45 @@ namespace STM_KhaiThac_AnNinh.Forms.Main
 
 
         }
+        // Đổi CSDL chính thì phải khởi động lại; VMS, Elasticsearch, máy chủ ảnh áp dụng ngay.
+        private void icbHT_ConnectionSettings_Click(object sender, EventArgs e)
+        {
+            if (!PermissionGuard.Demand(PermissionGuard.SystemConnection)) return;
+            ActivateSubMenuButton(sender, StaticPool.SilverSeaColors.Color_SubMenuActive);
+            foreach (Form f in panelBaoCao.Controls) { f.Hide(); }
+
+            AppConnections saved = null;
+            bool databaseChanged = false;
+            using (var frm = new frmCauHinhPostgreSQL(true))
+            {
+                if (frm.ShowDialog(this) == DialogResult.OK)
+                {
+                    saved = frm.Saved;
+                    databaseChanged = frm.DatabaseChanged;
+                }
+            }
+
+            if (saved != null)
+            {
+                Configuration.ApplyServiceConnections(saved);
+                AppState.configs.ResetVmsDatabase();
+                string error;
+                if (saved.Elasticsearch == null) AppState.configs.clientES = null;
+                else if (!AppState.configs.ConnectElasticsearch(out error))
+                    MessageBox.Show(error, Lang.T("Thông báo"), MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                Configuration.logger.Information("Đã lưu cấu hình kết nối" + (databaseChanged ? " (đổi CSDL chính)" : ""));
+
+                if (databaseChanged && MessageBox.Show(Lang.T("Đã lưu cấu hình. Phần mềm cần khởi động lại để dùng CSDL mới.\n\nKhởi động lại ngay?"),
+                        Lang.T("Thông báo"), MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.Yes)
+                {
+                    StaticPool.restartForLanguage = true;   // dùng chung đường khởi động lại của đổi ngôn ngữ
+                    this.Close();
+                    return;
+                }
+            }
+            icbHome_Click(this.icbTrangChu, null);
+        }
+
         private void icbHT_TuyChon_Click(object sender, EventArgs e)
         {
             ActivateSubMenuButton(sender, StaticPool.SilverSeaColors.Color_SubMenuActive);

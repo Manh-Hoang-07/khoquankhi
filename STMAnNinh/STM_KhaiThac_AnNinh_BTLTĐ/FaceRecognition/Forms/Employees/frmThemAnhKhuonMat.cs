@@ -20,10 +20,12 @@ using Newtonsoft.Json;
 using System.Net;
 using System.Text.RegularExpressions;
 using STM_KhaiThac_AnNinh.Core;
-using STM_KhaiThac_AnNinh.Forms.Records;
 using STM_KhaiThac_AnNinh.Forms.Main;
-using STM_KhaiThac_AnNinh.Models;
 using STM_KhaiThac_AnNinh.Models.AI;
+using STM_KhaiThac_AnNinh.Core.Ui;
+using STM_KhaiThac_AnNinh.Forms.Records.Alerts;
+using STM_KhaiThac_AnNinh.Core.Common;
+using STM_KhaiThac_AnNinh.Models.Settings;
 
 namespace STM_KhaiThac_AnNinh.Forms.Employees
 {

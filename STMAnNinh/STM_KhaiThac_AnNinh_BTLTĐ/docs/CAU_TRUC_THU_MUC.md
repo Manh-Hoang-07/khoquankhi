@@ -30,14 +30,14 @@ FaceRecognition/
 │
 ├─ Core/                  lõi dùng chung
 │  ├─ Configuration/      class Configuration (partial), mỗi nhóm việc một file
-│  ├─ AppState.cs         kho cấu hình dùng chung: AppState.configs
-│  └─ Enums · StaticPool (+ ComboLoc) · Win32 · PrintDGV_Direct_ThongKe
+│  ├─ Stores/ · Startup/ · Reports/ ...  (xem bảng nhóm thư mục con)
+│  └─ Common/             AppState (AppState.configs), Enums, StaticPool (+ ComboLoc), Win32
 ├─ Data/
 │  ├─ Pg/                 thư viện kết nối PostgreSQL (giống các app khác) + Migrator
 │  ├─ Repository/         toàn bộ SQL: Entities, RepoMap, các repository đọc/ghi bảng
 │  └─ Migrations/         script Vnnn__ten.sql nhúng vào exe
 ├─ Models/                đối tượng dữ liệu (không có logic giao diện)
-│  ├─ CauHinhJson.cs      DTO cấu hình, kết quả, lựa chọn (nhiều class nhỏ)
+│  ├─ JsonCauHinh.cs      DTO cấu hình, kết quả, lựa chọn (nhiều class nhỏ)
 │  ├─ AI/                 AiKhuonMat, AiCanhBao: dữ liệu nhận/gửi máy chủ AI
 │  ├─ Results/            BienSo: bản ghi biển số lưu ElasticSearch
 │  ├─ Domain/             NhanVien, Vehicle, DiemGS, DiemGiamSat, LichMoCua, TuKyThuat (+ Collection)
@@ -46,7 +46,7 @@ FaceRecognition/
 ├─ Integration/
 │  └─ Mqtt/               MqttServer, MqttClient_Subscriber/Publisher: cảnh báo thời gian thực
 ├─ Controls/              control dùng lại được: panel*, CameraControl, MayTinhControl_Client,
-│                         TuKyThuatControl_Client, CustomControl (ButtonZ, MinMaxButton...), PermissionMatrix, hộp thoại SilverSea*
+│                         TuKyThuatControl_Client, CustomizeControls (ButtonZ, MinMaxButton...), PermissionMatrix, hộp thoại SilverSea*
 └─ Forms/                 các cửa sổ, mỗi nhóm một thư mục
    ├─ Main/               MainForm, frmHome và hộp thoại chung (frmMessage, frmQuestion, frmThongBao, frmCheckbox, frmDelayStartLane)
    ├─ Admin/              đăng nhập, người dùng, vai trò, đổi mật khẩu, About
@@ -60,6 +60,34 @@ FaceRecognition/
 ```
 
 Mỗi form gồm `.cs` + `.Designer.cs` + `.resx` (có thể thêm `.vi.resx`, `.en-US.resx`), cùng thư mục.
+
+### Nhóm thư mục con (dùng chung cho Avigilon và Khai thác)
+
+Cùng tên thư mục, cùng cách phân loại ở cả hai app. App không có file thuộc nhóm nào thì không tạo thư mục rỗng.
+
+| Thư mục | Chứa |
+|---|---|
+| `Core/Common/` | `AppState`, `Enums`, `StaticPool`, `Win32`, `Edition` (không để file lẻ ở gốc `Core/`) |
+| `Core/Storage/` | dọn thư mục lưu trữ: `RecycleController` |
+| `Cameras/` | `ucCamera.cs` + Designer; `Analytics/` các partial AI (giữ namespace `...Cameras`); `Support/` khởi động, relay RTSP, vẽ nhanh |
+| `Integration/` | `Api/` · `Servers/` (chạy tiến trình ngoài) · `Io/` · `Mqtt/` · `Notify/` |
+| `Models/` | `AI/` · `Domain/` · `Users/` · `Mqtt/` · `Results/` · `Settings/` (DTO cấu hình) · `Files/` |
+| `Core/Configuration/` | `Configuration.cs` (partial, chỉ chứa các mảnh của class `Configuration`) |
+| `Core/Configuration/General/` | `Database`, `Crypto`, `Settings`, `MachineSettings`, `Options`, `Ui`, `Rbac` |
+| `Core/Configuration/Devices/` | `CameraConfig`, `Media`, `Motion`, `LuuTru` |
+| `Core/Configuration/Business/` | `NhanVien`, `Xe`, `DiemGS`, `LichMoCua`, `KiemTraBienSo` |
+| `Core/Configuration/Services/` | `ElasticSearch`, `Services` |
+| `Core/Stores/` | đọc ghi file cấu hình: kết nối, tính năng, appsettings |
+| `Core/Startup/` | việc chạy lúc khởi động: nâng cấp CSDL, chuyển cấu hình cũ |
+| `Core/Live/` · `Core/Ui/` · `Core/Security/` | cảnh báo trực tiếp · tiện ích giao diện · kiểm tra quyền |
+| `Core/Reports/` · `Core/Video/` · `Core/Localization/` | báo cáo, xuất file · phát video · dịch giao diện |
+| `Controls/Common/` | control cơ bản, theme, bảng quyền |
+| `Controls/Panels/` · `Dialogs/` · `Devices/` · `Reports/` | thẻ hiển thị · hộp thoại · control thiết bị · control báo cáo |
+| `Forms/Records/Details/` · `Sites/` · `Schedules/` · `Alerts/` | hộp thoại chi tiết · điểm giám sát · lịch mở cửa · xử lý cảnh báo |
+| `Forms/Setup/AI/` · `Notifications/` · `Devices/` · `General/` | cấu hình AI · thông báo · thiết bị · hệ thống, CSDL |
+| `Forms/Reports/Common/` · `Face/` · `Plate/` · `Security/` · `Operations/` | màn dùng chung · khuôn mặt · biển số · an ninh · nhật ký, trạng thái, giám sát trực tiếp |
+
+Namespace của các thư mục con = đường dẫn (ví dụ `Forms/Records/Details` -> `...Forms.Records.Details`). Riêng mọi thư mục dưới `Core/Configuration/` giữ namespace `...Core` vì đều là mảnh của một class. `Core/Localization/Lang.cs` giữ namespace gốc để mọi nơi gọi được.
 
 ## 3. Namespace = đường dẫn thư mục
 
@@ -76,7 +104,7 @@ Ngoại lệ có chủ đích:
 - `Data/Pg/` giữ namespace `Pg`, `Pg.Crud` (thư viện giống hệt ở các app).
 - File partial cùng một class phải cùng namespace (`Configuration.*.cs` theo `Configuration.cs`).
 - Mỗi file chỉ `using` đúng các namespace nó cần (C# 7.3 không có `global using`).
-- `Win32` và `frmViewCamera` trùng tên kiểu trong thư viện SilverSea (`SilverSea.Untilities`, `SilverSea.Video.Tools`). File nào `using` cả hai thì thêm alias: `using Win32 = STM_KhaiThac_AnNinh.Core.Win32;`, `using frmViewCamera = STM_KhaiThac_AnNinh.Forms.CameraView.frmViewCamera;`.
+- `Win32` và `frmViewCamera` trùng tên kiểu trong thư viện SilverSea (`SilverSea.Untilities`, `SilverSea.Video.Tools`). File nào `using` cả hai thì thêm alias: `using Win32 = STM_KhaiThac_AnNinh.Core.Common.Win32;`, `using frmViewCamera = STM_KhaiThac_AnNinh.Forms.CameraView.frmViewCamera;`.
 
 Tên resource nhúng của form là `Namespace.TenLop[.vanhoa].resources`, nên đổi namespace thì tên resource đổi theo (tự động khi build). Riêng migration dùng `LogicalName` cố định `Migrations.Vnnn__ten.sql`, không phụ thuộc thư mục.
 
@@ -84,14 +112,14 @@ Tên resource nhúng của form là `Namespace.TenLop[.vanhoa].resources`, nên 
 
 - Thư mục (mọi cấp): tiếng Anh, theo vai trò.
 - **Phần mới (thư mục, file, class, hàm, biến): đặt tên tiếng Anh** (ví dụ `AppState`, không dùng `DungChung`).
-- Tên file/class tiếng Việt không dấu đang có (`frmBCBienSo`, `NhanVien`, `Configuration.DoiTuong`...) giữ nguyên, không đổi hàng loạt; chỉ đổi khi viết lại phần đó.
+- Tên file/class tiếng Việt không dấu đang có (`frmBCBienSo`, `NhanVien`, `Configuration.NhanVien`...) giữ nguyên, không đổi hàng loạt; chỉ đổi khi viết lại phần đó.
 - Tiền tố: `frm` = Form, `panel` / `uc` = UserControl. Collection đặt `XxxCollection`.
-- Class lớn chia bằng partial `Lop.ChucNang.cs`, cùng thư mục với file chính, khai báo `<DependentUpon>` trong csproj.
+- Class lớn chia bằng partial `Lop.ChucNang.cs`, cùng thư mục với file chính và khai báo `<DependentUpon>`; riêng `Configuration` và `ucCamera` chia vào thư mục con nên không khai báo.
 - **Không đặt thư mục trùng tên kiểu** (thư mục là namespace): dùng `CameraView` chứ không `Camera` (kiểu của SilverSea), `Setup` chứ không `Settings` (che `Properties.Settings`), `Admin` chứ không `System` (che namespace `System`).
 - Một file nên dưới khoảng 500-700 dòng; quá thì tách theo chức năng. Hiện còn vượt (không tính Designer):
   `frmBCBienSo` (~2800), `MainForm` (~2350), `frmBCKhuonMat` (~1700), `frmDuLieuHeThong` (~1500), `frmTimNguoiTiepXuc` (~1400),
-  `frmBCKhuonMatDoiChieu` (~1300), `frmDanhSachNguoiCB` (~1250), `CustomControl` (~1200, nhiều control: nên mỗi control một file),
-  `frmBCBienSoAnh` (~1150), `frmBCAnNinh` (~1100), `Configuration.DoiTuong` (~1100), `Configuration.Media` (~950).
+  `frmBCKhuonMatDoiChieu` (~1300), `frmDanhSachNguoiCB` (~1250), `CustomizeControls` (~1200, nhiều control: nên mỗi control một file),
+  `frmBCBienSoAnh` (~1150), `frmBCAnNinh` (~1100), `Configuration.Media` (~950).
 
 ## 5. File mới nên đặt ở đâu
 
@@ -111,7 +139,7 @@ csproj kiểu cũ (không tự quét file): thêm file mới phải thêm `<Comp
 
 Mong muốn: `Forms → Controls / Integration → Core → Data → Models`. Tầng dưới không `using` tầng trên.
 
-Kho cấu hình dùng chung là `AppState.configs` (`Core/AppState.cs`), không nằm trong `MainForm`. Vì vậy `Data`, `Models`, `Integration` không `using` lên `Forms`.
+Kho cấu hình dùng chung là `AppState.configs` (`Core/Common/AppState.cs`), không nằm trong `MainForm`. Vì vậy `Data`, `Models`, `Integration` không `using` lên `Forms`.
 
 Còn 7 file mở thẳng một cửa sổ nên cần `using` lên `Forms` (chủ ý): `Configuration.cs` hiện `frmMessage`; `panelAnNinh`, `panelBienSo`, `panelKhuonMat1Anh`, `panelKhuonMat2Anh`, `FaceInfoPanel_AnNinh` mở hộp thoại `ThongTin*` (`Forms.Records`); `CameraControl` mở `frmViewCamera`. Muốn bỏ hẳn thì để các lớp này phát sự kiện, `Forms` đăng ký mở cửa sổ.
 
@@ -121,15 +149,15 @@ Còn 7 file mở thẳng một cửa sổ nên cần `using` lên `Forms` (chủ
 Forms --> AppState.configs (Configuration: bộ đệm + nghiệp vụ) --> Data/Repository (SQL tham số hóa) --> Pg.Db --> PostgreSQL
                                    \--> Integration/Mqtt (cảnh báo thời gian thực)
                                    \--> Elasticsearch/NEST (biển số, đối chiếu khuôn mặt)
-                                   \--> CSDL ghi hình ViewPro/VMS (mục vmsDatabase trong connections.json): chỉ tra file video khi bấm "Xem video"
+                                   \--> CSDL ghi hình ViewPro/VMS (mục vms.database trong connections.json): chỉ tra file video khi bấm "Xem video"
 ```
 - File cấu hình trong `configFile` (JSON, lớp tương ứng ở `Models/Settings`):
-  - `connections.json`: mọi kết nối: `database` (PostgreSQL chính), `vmsDatabase` (ViewPro/VMS, có thể null), `elasticsearch`, `mainServerIp`, `faceServerIp`. Tài khoản/mật khẩu lưu mã hóa: CSDL ghi bằng form cấu hình PostgreSQL (`Configuration.SaveDatabaseConnection`), Elasticsearch ghi bằng `Tools\DatTaiKhoanElastic.ps1`.
+  - `%ProgramData%\STM\STM_AnNinh_KhaiThac\connections.json` (không nằm trong `configFile`): mọi kết nối hạ tầng: `database` (PostgreSQL chính), `vms` (`database` ghi hình và `server` máy VMS), `elasticsearch`, `imageServer`; có `version`. Mật khẩu lưu dạng `dpapi:...` theo máy (gõ tay dạng rõ thì lần đọc đầu tự mã hóa). Sửa ở menu Hệ thống > Cấu hình CSDL (`Core/Stores/ConnectionStore.cs`). File cấu trúc cũ tự chuyển, bản cũ giữ ở `connections.json.bak`.
   - `appsettings.json`: thiết lập của máy (mức log, đếm ngược khởi động, thư mục ảnh, camera/IO, xóa dữ liệu, VLC, tài khoản VMS, ghi nhớ đăng nhập). Chưa có thì phần mềm tự tạo với giá trị mặc định.
   - `features.json`: bật/tắt nhóm báo cáo; chưa có thì phần mềm tự tạo (bật hết).
-  - File cũ (`database_AnNinh.config`, `database_Cam.config`, `dbelasticsearch.json`, `setting_BaoCao.config`) được tự chuyển sang hai file trên ở lần chạy đầu (`Core/LegacyConfigMigration.cs`) rồi đổi đuôi thành `.bak`.
+  - File cũ (`database_AnNinh.config`, `database_Cam.config`, `dbelasticsearch.json`, `setting_BaoCao.config`) được tự chuyển sang hai file trên ở lần chạy đầu (`Core/Startup/LegacyConfigMigration.cs`) rồi đổi đuôi thành `.bak`.
 - Quyền: theo vai trò (`tbl_roles` -> `tbl_role_permissions`), mã quyền dạng `employee.update`; module của app: `common`, `giamsat`.
-  Mã quyền dùng trong code khai báo ở `Core/PermissionGuard.cs`: `Demand(code)` kiểm tra khi bấm nút, `ApplyTo(form)` ẩn nút xuất dữ liệu / xem video theo tên control.
+  Mã quyền dùng trong code khai báo ở `Core/Security/PermissionGuard.cs`: `Demand(code)` kiểm tra khi bấm nút, `ApplyTo(form)` ẩn nút xuất dữ liệu / xem video theo tên control.
   Ngoài quyền xem/sửa/xóa còn: `alert.view` (nhận cảnh báo trực tiếp: Báo cáo cập nhật, Trạng thái thiết bị), `report.export` (xuất Excel/PDF/in), `video.view` (xem video, camera).
   Vai trò mẫu (V004): `admin`, `khaithac` (Khai thác), `caidat` (Cài đặt), `sudung` (Sử dụng), `chixem` (Chỉ xem), `nhancanhbao` (Chỉ nhận cảnh báo); chỉnh quyền từng vai trò ở Hệ thống > Quản trị người dùng.
   Đổi người dùng (đăng nhập/đăng xuất) thì các màn báo cáo đang mở được đóng lại để nút hiện đúng theo quyền người mới.
@@ -145,7 +173,7 @@ Npgsql + Dapper (DB), MQTTnet, NEST/Elasticsearch.Net, CefSharp, GMap.NET, LiveC
 
 1. Form lớn (mục 4) trộn giao diện và nghiệp vụ; tách partial theo chức năng khi có việc sửa.
 2. `Configuration` vẫn là một lớp giữ bộ đệm + nghiệp vụ; tách thành service riêng làm dần.
-3. `ComboLoc` (control) đang nằm trong `Core/StaticPool.cs`; nên chuyển sang `Controls/` (phải sửa tên đầy đủ trong 3 file Designer).
+3. `ComboLoc` (control) đang nằm trong `Core/Common/StaticPool.cs`; nên chuyển sang `Controls/` (phải sửa tên đầy đủ trong 3 file Designer).
 4. Gói NuGet `EntityFramework`, `System.Data.SqlClient`, `System.Data.SQLite*` không còn được mã nguồn dùng nhưng chưa gỡ (DLL SilverSea.* có thể phụ thuộc).
 5. `MayTinhControl_Client`, `TuKyThuatControl_Client` copy từ CanhBao Client, dễ lệch nhau.
 6. Collection kiểu `CollectionBase`; nên chuyển `List<T>` khi sửa từng nơi.

@@ -1,3 +1,5 @@
+using STM_KhaiThac_AnNinh.Models.Users;
+
 namespace STM_KhaiThac_AnNinh.Models.Settings
 {
     /// <summary>
@@ -41,7 +43,9 @@ namespace STM_KhaiThac_AnNinh.Models.Settings
         /// <summary>Máy nội bộ CATP (tải ảnh qua máy Thủ Đức).</summary>
         public bool IsCatpInternalMachine { get; set; }
 
-        public VmsAccountSettings Vms { get; set; } = new VmsAccountSettings();
+        /// <summary>Chỉ để đọc file cũ: tài khoản máy VMS nay nằm ở connections.json (vms.server).</summary>
+        [Newtonsoft.Json.JsonProperty(NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        public VmsAccountSettings Vms { get; set; }
         public RememberLoginSettings RememberLogin { get; set; } = new RememberLoginSettings();
     }
 

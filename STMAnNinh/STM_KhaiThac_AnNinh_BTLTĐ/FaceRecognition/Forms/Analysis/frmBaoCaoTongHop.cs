@@ -7,8 +7,9 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
-using STM_KhaiThac_AnNinh.Core;
 using STM_KhaiThac_AnNinh.Forms.Employees;
+using STM_KhaiThac_AnNinh.Core.Security;
+using STM_KhaiThac_AnNinh.Core.Common;
 
 namespace STM_KhaiThac_AnNinh.Forms.Analysis
 {

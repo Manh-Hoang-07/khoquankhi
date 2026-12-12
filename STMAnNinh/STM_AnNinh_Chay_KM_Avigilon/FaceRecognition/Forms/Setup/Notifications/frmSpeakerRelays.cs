@@ -1,0 +1,210 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Windows.Forms;
+using STM_AnNinh.Core;
+using STM_AnNinh.Core.Reports;
+using STM_AnNinh.Integration.Io;
+using STM_AnNinh.Integration.Notify;
+using STM_AnNinh.Core.Common;
+using STM_AnNinh.Models.Settings;
+
+namespace STM_AnNinh.Forms.Setup.Notifications
+{
+    /// <summary>
+    /// Gán loa / còi cho từng loại cảnh báo (tbl_speaker_relays, dùng chung toàn hệ thống): bộ IO (tbl_io_modules),
+    /// kênh ra (relay) và số giây kêu. Nhiều loại có thể dùng chung một relay. Việc bật loa do máy gửi thông báo làm
+    /// (NotifyService / SpeakerChannel); nút "Thử loa" bật ngay từ máy này.
+    /// </summary>
+    public partial class frmSpeakerRelays : Form
+    {
+        const string NoDevice = "(không bật loa)";
+        const int TestSeconds = 3;
+
+        List<IoModuleSpec> modules = new List<IoModuleSpec>();
+        readonly Dictionary<string, IoModuleSpec> moduleByText = new Dictionary<string, IoModuleSpec>();
+        bool loading;
+
+        public frmSpeakerRelays()
+        {
+            InitializeComponent();
+            Load += (s, e) => LoadRows();
+            Load += (s, e) => btnSave.Enabled = STM_AnNinh.Core.Common.AppState.configs.Can("camera.manage");
+        }
+
+        static string ModuleText(IoModuleSpec m)
+        {
+            return "#" + m.Id + " " + SpeakerRelayDriver.Ten(m);
+        }
+
+        static string OutputText(int ch) { return "DO" + ch; }
+
+        /// <summary>Relay của các loại cảnh báo đang tắt (không hiện trên lưới): giữ nguyên khi lưu, bật lại tính năng thì còn cấu hình cũ.</summary>
+        List<SpeakerRelay> hiddenRelays = new List<SpeakerRelay>();
+
+        /// <summary>Các loại cảnh báo đang bật (như báo cáo): mã dùng trong hàng đợi thông báo + tên hiển thị.</summary>
+        static IEnumerable<KeyValuePair<string, string>> AlertTypes()
+        {
+            if (ReportSource.Face.Enabled)
+                yield return new KeyValuePair<string, string>(NotifyQueue.TypeFace, ReportSource.Face.Name);
+            if (ReportSource.Plate.Enabled)
+                yield return new KeyValuePair<string, string>(NotifyQueue.TypePlate, ReportSource.Plate.Name);
+            foreach (ReportSource s in ReportSource.EnabledAiTypes())
+                yield return new KeyValuePair<string, string>(s.AiType.ToString(), s.Name);
+        }
+
+        void LoadRows()
+        {
+            loading = true;
+            try
+            {
+                var db = AppState.configs.db;
+                modules = IoModuleStore.LoadModules(db);
+                Dictionary<string, SpeakerRelay> map = IoModuleStore.LoadRelays(db);
+
+                moduleByText.Clear();
+                colDevice.Items.Clear();
+                colDevice.Items.Add(NoDevice);
+                foreach (IoModuleSpec m in modules)
+                {
+                    string t = ModuleText(m);
+                    moduleByText[t] = m;
+                    colDevice.Items.Add(t);
+                }
+
+                gridRelays.Rows.Clear();
+                List<KeyValuePair<string, string>> types = AlertTypes().ToList();
+                hiddenRelays = map.Values.Where(r => !types.Any(t => string.Equals(t.Key, r.AlertType, StringComparison.OrdinalIgnoreCase))).ToList();
+                foreach (KeyValuePair<string, string> t in types)
+                {
+                    SpeakerRelay r;
+                    IoModuleSpec m = map.TryGetValue(t.Key, out r) ? modules.FirstOrDefault(x => x.Id == r.IoModuleId) : null;
+                    int idx = gridRelays.Rows.Add(t.Key, t.Value, m != null ? ModuleText(m) : NoDevice, null, (m != null ? r.SecondsClamped : 10).ToString());
+                    DataGridViewRow row = gridRelays.Rows[idx];
+                    row.Tag = t.Key;
+                    FillOutputs(row, m, m != null ? r.OutputChannel : 0);
+                }
+
+                if (modules.Count == 0)
+                    lblHint.Text = "Chưa có bộ IO nào. Khai báo bộ IO ở phần mềm CMS-AIS_TT_ThietBi (Khai báo → Bộ IO) rồi mở lại form này.";
+            }
+            catch (Exception ex)
+            {
+                Configuration.logger.Error("Không đọc được cấu hình loa: " + ex);
+                MessageBox.Show(this, "Không đọc được cấu hình loa: " + ex.Message, "Loa cảnh báo", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+            finally
+            {
+                loading = false;
+            }
+        }
+
+        /// <summary>Danh sách kênh ra của bộ IO đang chọn ở dòng (theo số kênh ra khai báo của bộ IO đó).</summary>
+        void FillOutputs(DataGridViewRow row, IoModuleSpec m, int selected)
+        {
+            var cell = (DataGridViewComboBoxCell)row.Cells[colOutput.Index];
+            cell.Items.Clear();
+            int n = m != null ? m.DoCount : 0;
+            for (int i = 0; i < n; i++) cell.Items.Add(OutputText(i));
+            cell.Value = n > 0 ? OutputText(Math.Max(0, Math.Min(n - 1, selected))) : null;
+        }
+
+        IoModuleSpec RowModule(DataGridViewRow row)
+        {
+            IoModuleSpec m;
+            return moduleByText.TryGetValue(Convert.ToString(row.Cells[colDevice.Index].Value) ?? "", out m) ? m : null;
+        }
+
+        private void gridRelays_CurrentCellDirtyStateChanged(object sender, EventArgs e)
+        {
+            // combo: áp dụng ngay khi chọn để cập nhật danh sách kênh ra
+            if (gridRelays.IsCurrentCellDirty && gridRelays.CurrentCell is DataGridViewComboBoxCell)
+                gridRelays.CommitEdit(DataGridViewDataErrorContexts.Commit);
+        }
+
+        private void gridRelays_CellValueChanged(object sender, DataGridViewCellEventArgs e)
+        {
+            if (loading || e.RowIndex < 0 || e.ColumnIndex != colDevice.Index) return;
+            DataGridViewRow row = gridRelays.Rows[e.RowIndex];
+            FillOutputs(row, RowModule(row), 0);
+        }
+
+        /// <summary>Đọc một dòng; null nếu loại đó không bật loa. Ném FormatException nếu dữ liệu sai.</summary>
+        SpeakerRelay ReadRow(DataGridViewRow row)
+        {
+            IoModuleSpec m = RowModule(row);
+            if (m == null) return null;
+            string name = Convert.ToString(row.Cells[colTypeName.Index].Value);
+
+            if (m.DoCount < 1)
+                throw new FormatException("Bộ IO " + SpeakerRelayDriver.Ten(m) + " không có kênh ra (khai báo số kênh ra ở CMS-AIS_TT_ThietBi).");
+            string o = Convert.ToString(row.Cells[colOutput.Index].Value) ?? "";
+            int output;
+            if (!o.StartsWith("DO") || !int.TryParse(o.Substring(2), out output) || output < 0 || output >= m.DoCount)
+                throw new FormatException("Chọn kênh ra cho \"" + name + "\".");
+
+            int seconds;
+            if (!int.TryParse(Convert.ToString(row.Cells[colSeconds.Index].Value), out seconds) || seconds < 1 || seconds > 600)
+                throw new FormatException("Thời gian kêu của \"" + name + "\" phải từ 1 đến 600 giây.");
+
+            return new SpeakerRelay { AlertType = (string)row.Tag, IoModuleId = m.Id, OutputChannel = output, Seconds = seconds };
+        }
+
+        private void gridRelays_CellContentClick(object sender, DataGridViewCellEventArgs e)
+        {
+            if (e.RowIndex < 0 || e.ColumnIndex != colTest.Index) return;
+            gridRelays.EndEdit();
+            try
+            {
+                SpeakerRelay r = ReadRow(gridRelays.Rows[e.RowIndex]);
+                if (r == null)
+                {
+                    MessageBox.Show(this, "Hãy chọn bộ IO cho loại cảnh báo này trước.", "Thử loa", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                    return;
+                }
+                IoModuleSpec m = modules.First(x => x.Id == r.IoModuleId);
+                Cursor = Cursors.WaitCursor;
+                try { SpeakerRelayDriver.Trigger(m, r.OutputChannel, TestSeconds); }
+                finally { Cursor = Cursors.Default; }
+                MessageBox.Show(this, "Đã bật kênh ra DO" + r.OutputChannel + " của " + SpeakerRelayDriver.Ten(m) + " trong " + TestSeconds + " giây.",
+                    "Thử loa", MessageBoxButtons.OK, MessageBoxIcon.Information);
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(this, ex.Message, "Thử loa", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+            }
+        }
+
+        private void btnSave_Click(object sender, EventArgs e)
+        {
+            gridRelays.EndEdit();
+            try
+            {
+                var list = new List<SpeakerRelay>(hiddenRelays);
+                foreach (DataGridViewRow row in gridRelays.Rows)
+                {
+                    SpeakerRelay r = ReadRow(row);
+                    if (r != null) list.Add(r);
+                }
+                IoModuleStore.SaveRelays(AppState.configs.db, list);
+                DialogResult = DialogResult.OK;
+                Close();
+            }
+            catch (FormatException ex)
+            {
+                MessageBox.Show(this, ex.Message, "Loa cảnh báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+            }
+            catch (Exception ex)
+            {
+                Configuration.logger.Error("Không lưu được cấu hình loa: " + ex);
+                MessageBox.Show(this, "Không lưu được: " + ex.Message, "Loa cảnh báo", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+        }
+
+        private void gridRelays_DataError(object sender, DataGridViewDataErrorEventArgs e)
+        {
+            // giá trị cũ không còn trong danh sách chọn: bỏ qua, người dùng chọn lại
+            e.ThrowException = false;
+        }
+    }
+}

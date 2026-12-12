@@ -157,6 +157,13 @@ namespace STM_CanhBao.Data.Repository
                 new { code, name, ip, at = updatedAt, id }) > 0;
         }
 
+        /// <summary>Các ổ đĩa của máy theo mã số; rỗng nếu CSDL chưa có bảng tbl_computer_disks (CSDL cũ).</summary>
+        public List<ComputerDiskRecord> GetDisks(int computerCode)
+        {
+            if (!Db.Scalar<bool>("select to_regclass('tbl_computer_disks') is not null")) return new List<ComputerDiskRecord>();
+            return Db.Query<ComputerDiskRecord>("select status_text, is_warning from tbl_computer_disks where computer_code = @code order by sort_order", new { code = computerCode });
+        }
+
         /// <summary>Trạng thái của 1 máy nếu được cập nhật trong vòng <paramref name="seconds"/> giây gần đây, ngược lại null.</summary>
         public MonitoredComputerRecord GetRecentStatus(long id, int seconds)
         {

@@ -6,8 +6,9 @@ using System.Windows.Forms;
 using FontAwesome.Sharp;
 using STM_AnNinh.Core;
 using STM_AnNinh.Core.Reports;
-using STM_AnNinh.Forms.Reports;
 using STM_AnNinh.Models.Users;
+using STM_AnNinh.Forms.Reports.Common;
+using STM_AnNinh.Core.Common;
 
 namespace STM_AnNinh.Forms.Main
 {

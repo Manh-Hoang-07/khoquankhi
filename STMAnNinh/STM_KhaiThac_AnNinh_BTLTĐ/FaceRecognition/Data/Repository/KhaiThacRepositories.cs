@@ -41,7 +41,7 @@ namespace STM_KhaiThac_AnNinh.Data.Repository
     }
 
     /// <summary>
-    /// Bản ghi file ghi hình. Ưu tiên đọc từ CSDL ViewPro/VMS khai báo trong configFile\connections.json, mục vmsDatabase (bảng tblRecordingFile hoặc tbl_recording_files,
+    /// Bản ghi file ghi hình. Ưu tiên đọc từ CSDL ViewPro/VMS khai báo trong %ProgramData%\STM\STM_AnNinh_KhaiThac\connections.json, mục vms.database (bảng tblRecordingFile hoặc tbl_recording_files,
     /// tự nhận cột theo tên); không có file cấu hình đó thì đọc tbl_recording_files trong CSDL chính.
     /// </summary>
     public class RecordingFileRepository
@@ -64,7 +64,7 @@ namespace STM_KhaiThac_AnNinh.Data.Repository
                 "select table_schema as Schema, table_name as TableName, column_name as ColumnName from information_schema.columns " +
                 "where lower(table_name) in ('tblrecordingfile', 'tbl_recording_files') order by table_schema, table_name, ordinal_position");
             if (rows.Count == 0)
-                throw new InvalidOperationException(Lang.T("Không tìm thấy bảng tblRecordingFile hoặc tbl_recording_files trong CSDL ghi hình (mục vmsDatabase trong connections.json)."));
+                throw new InvalidOperationException(Lang.T("Không tìm thấy bảng tblRecordingFile hoặc tbl_recording_files trong CSDL ghi hình (mục vms.database trong connections.json)."));
             string schema = rows[0].Schema, table = rows[0].TableName;
             var cols = new Dictionary<string, string>();
             foreach (ColumnInfo c in rows)

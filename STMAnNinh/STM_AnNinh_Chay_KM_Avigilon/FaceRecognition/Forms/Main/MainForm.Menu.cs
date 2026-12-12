@@ -28,14 +28,18 @@ using static System.Windows.Forms.VisualStyles.VisualStyleElement.Window;
 using FontAwesome.Sharp;
 using System.Security.AccessControl;
 using System.Globalization;
-using STM_AnNinh.Controls;
 using STM_AnNinh.Core;
-using STM_AnNinh.Forms.Setup;
-using STM_AnNinh.Forms.Records;
 using STM_AnNinh.Forms.Admin;
 using STM_AnNinh.Forms.Employees;
 using STM_AnNinh.Forms.Vehicles;
 using STM_AnNinh.Models.Users;
+using STM_AnNinh.Controls.Dialogs;
+using STM_AnNinh.Core.Startup;
+using STM_AnNinh.Core.Stores;
+using STM_AnNinh.Forms.Records.Sites;
+using STM_AnNinh.Forms.Setup.General;
+using STM_AnNinh.Forms.Setup.Devices;
+using STM_AnNinh.Core.Common;
 
 #endregion
 
@@ -600,12 +604,12 @@ namespace STM_AnNinh.Forms.Main
         private void icbDL_NguoiNhanCB_Click(object sender, EventArgs e)
         {
             ActivateSubMenuButton(sender, StaticPool.SilverSeaColors.Color_SubMenuActive);
-            using (var frm = new STM_AnNinh.Forms.Setup.frmNotifyRecipients()) frm.ShowDialog(this);
+            using (var frm = new STM_AnNinh.Forms.Setup.Notifications.frmNotifyRecipients()) frm.ShowDialog(this);
         }
 
         private void miNguoiNhanCB_Click(object sender, EventArgs e)
         {
-            using (var frm = new STM_AnNinh.Forms.Setup.frmNotifyRecipients()) frm.ShowDialog(this);
+            using (var frm = new STM_AnNinh.Forms.Setup.Notifications.frmNotifyRecipients()) frm.ShowDialog(this);
         }
 
         private void icbDL_DSBienSoCB_Click(object sender, EventArgs e)        {

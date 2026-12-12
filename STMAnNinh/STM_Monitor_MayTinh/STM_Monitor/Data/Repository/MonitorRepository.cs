@@ -1,5 +1,7 @@
 using System;
+using System.Collections.Generic;
 using Pg;
+using STM_Monitor.Core.Machine;
 
 namespace STM_Monitor.Data.Repository
 {
@@ -42,7 +44,44 @@ namespace STM_Monitor.Data.Repository
                 "insert into tbl_computer_alerts (alert_time, computer_ip, computer_code, computer_name, direction_description, " +
                 "is_hardware_alert, hardware_alert_reason, is_software_alert, software_alert_reason, is_ip_alert, ip_alert_reason) " +
                 "values (localtimestamp, @ip, @code, @name, '', @hw, @hwr, @sw, @swr, false, '')",
-                new { ip = computerIp, code = computerCode, name = computerName, hw = isHardwareAlert, hwr = hardwareReason ?? "", sw = isSoftwareAlert, swr = softwareReason ?? "" });
+                new { ip = computerIp, code = computerCode, name = computerName, hw = isHardwareAlert, hwr = Cut(hardwareReason), sw = isSoftwareAlert, swr = Cut(softwareReason) });
+        }
+
+        // cột lý do cảnh báo là varchar(255)
+        static string Cut(string s)
+        {
+            s = s ?? "";
+            return s.Length <= 255 ? s : s.Substring(0, 252) + "...";
+        }
+
+        bool hasDiskTable;
+
+        /// <summary>Ghi đè danh sách ổ đĩa của máy. Bỏ qua nếu CSDL chưa có bảng tbl_computer_disks (CSDL cũ).</summary>
+        public void SaveDisks(int computerCode, List<DiskStatus> disks)
+        {
+            if (computerCode <= 0) return;
+            if (!hasDiskTable)
+            {
+                hasDiskTable = db.Scalar<bool>("select to_regclass('tbl_computer_disks') is not null");
+                if (!hasDiskTable) return;
+            }
+
+            db.InTransaction(tx =>
+            {
+                tx.Execute("delete from tbl_computer_disks where computer_code = @code", new { code = computerCode });
+                for (int i = 0; i < disks.Count; i++)
+                {
+                    DiskStatus d = disks[i];
+                    tx.Execute(
+                        "insert into tbl_computer_disks (computer_code, sort_order, disk_kind, disk_name, total_gb, free_gb, health, status_text, is_warning, updated_at) " +
+                        "values (@code, @order, @kind, @name, @total, @free, @health, @text, @warning, localtimestamp)",
+                        new
+                        {
+                            code = computerCode, order = i, kind = d.Kind, name = d.Name ?? "",
+                            total = (decimal?)d.TotalGb, free = (decimal?)d.FreeGb, health = d.Health ?? "", text = d.Text ?? "", warning = d.Warning
+                        });
+                }
+            });
         }
     }
 }

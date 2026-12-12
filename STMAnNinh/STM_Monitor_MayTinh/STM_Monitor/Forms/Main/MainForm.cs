@@ -31,8 +31,11 @@ using SilverSea.Registration;
 using STM_Monitor.Core;
 using STM_Monitor.Data.Repository;
 using STM_Monitor.Forms.Admin;
-using STM_Monitor.Forms.Setup;
-using STM_Monitor.Models;
+using STM_Monitor.Core.Common;
+using STM_Monitor.Core.Machine;
+using STM_Monitor.Forms.Setup.General;
+using STM_Monitor.Models.Results;
+using STM_Monitor.Models.Settings;
 
 //using PowershellShowcase;
 
@@ -1367,6 +1370,53 @@ namespace STM_Monitor.Forms.Main
         }
         string Last_GiaiThichCBPhanCung = "";
         DateTime lastEventLuuSQL = DateTime.Now.AddMinutes(-1);
+        // "đã dùng/tổng" của một ổ theo định dạng cũ; rỗng nếu máy không có ổ đó
+        private static string MoTaOCu(string tenO, double donVi, string kyHieu)
+        {
+            try
+            {
+                DriveInfo di = new DriveInfo(tenO);
+                if (!di.IsReady) return "";
+                return ((di.TotalSize - di.TotalFreeSpace) / donVi).ToString("N2") + "/" + (di.TotalSize / donVi).ToString("N2") + "(" + kyHieu + ")";
+            }
+            catch (Exception ex)
+            {
+                Configuration.logger.Error(ex.ToString());
+                return "";
+            }
+        }
+
+        string noiDungODia = null;   // chỉ vẽ lại danh sách ổ khi nội dung đổi
+
+        private void HienThiODia(List<DiskStatus> disks)
+        {
+            if (pnlDisks.InvokeRequired)
+            {
+                pnlDisks.Invoke(new Action<List<DiskStatus>>(HienThiODia), disks);
+                return;
+            }
+            string noiDung = string.Join("\n", disks.Select(d => d.Text + d.Warning));
+            if (noiDung == noiDungODia) return;
+            noiDungODia = noiDung;
+
+            pnlDisks.SuspendLayout();
+            foreach (Control c in pnlDisks.Controls.Cast<Control>().ToList())
+                c.Dispose();
+            foreach (DiskStatus d in disks)
+            {
+                pnlDisks.Controls.Add(new Label
+                {
+                    AutoSize = false,
+                    AutoEllipsis = true,   // dòng dài: rê chuột để xem đủ
+                    Size = new Size(pnlDisks.Width - SystemInformation.VerticalScrollBarWidth - 2, pnlDisks.Font.Height + 1),
+                    Margin = new Padding(0, 0, 0, 2),
+                    ForeColor = d.Warning ? Color.Red : Color.FromArgb(30, 41, 59),
+                    Text = d.Text
+                });
+            }
+            pnlDisks.ResumeLayout(true);
+        }
+
         public async Task DocDungLuongOCungCPURAM(string GiaiThichCBPhanMem)
         {
 
@@ -1375,8 +1425,6 @@ namespace STM_Monitor.Forms.Main
                 {
                     bool isCanhBaoCpu = false;
                     bool isCanhBaoRam = false;
-                    bool isCanhBaoSSD = false;
-                    bool isCanhBaoDATA = false;
                     string GiaiThichCBPhanCung = "";
 
                     string cpu_sql = "";
@@ -1389,11 +1437,14 @@ namespace STM_Monitor.Forms.Main
                     if (AppState.configs.isGiamSatCPURam)
                     {
                         int cpuUsage = (int)(Math.Ceiling(cpuCounter.NextValue() + 0.5));
-                        int ramUsage = (int)(Math.Ceiling(ramCounter.NextValue() + 0.5));
                         AppState.configs.SetControlPropertyValue(lblCPU, "Text", cpuUsage + "%");
-                        AppState.configs.SetControlPropertyValue(lblRam, "Text", ramUsage + "%");
                         cpu_sql = cpuUsage + "%";
-                        ram_sql = ramUsage + "%";
+
+                        // RAM vật lý đã sử dụng / tổng
+                        double ramTrong, ramTong;
+                        bool docDuocRam = MachineHardware.TryGetMemory(out ramTrong, out ramTong);
+                        ram_sql = docDuocRam ? (ramTong - ramTrong).ToString("N1") + "/" + ramTong.ToString("N1") + " GB" : "Không rõ";
+                        AppState.configs.SetControlPropertyValue(lblRam, "Text", ram_sql);
                         if (cpuUsage > 90)
                         {
                             isCanhBaoCpu = true;
@@ -1402,7 +1453,7 @@ namespace STM_Monitor.Forms.Main
                             else
                                 GiaiThichCBPhanCung += "; Cảnh báo CPU " + cpu_sql;
                         }
-                        if (ramUsage > 90)
+                        if (docDuocRam && ramTrong < 0.1 * ramTong)
                         {
                             isCanhBaoRam = true;
                             if (GiaiThichCBPhanCung == "")
@@ -1442,65 +1493,25 @@ namespace STM_Monitor.Forms.Main
                         upload_sql = bytesSent_Kbps.ToString("N1") + " Kbps";
                     }
 
+                    // hai cột cũ (ổ C, ổ D) vẫn ghi để phần mềm xem bản cũ còn hiển thị được
                     if (AppState.configs.isGiamSatDiskSSD)
-                    {
-                        //DriveInfo di = new DriveInfo("D");
-                        DriveInfo di = new DriveInfo("C");
-
-                        if (di.IsReady)
-                        {
-                            double freespace = di.TotalFreeSpace / 1024.00 / 1024.00 / 1024.00; //don vi Gb
-                            double totalSize = di.TotalSize / 1024.00 / 1024.00 / 1024.00; //don vi Gb
-                            AppState.configs.SetControlPropertyValue(lblDiskSSD, "Text", (totalSize - freespace).ToString("N2") + "/" + totalSize.ToString("N2") + " GB");
-                            ssd_sql = (totalSize - freespace).ToString("N2") + "/" + totalSize.ToString("N2") + "(GB)";
-                            if (freespace < 0.099 * totalSize)
-                            {
-                                isCanhBaoSSD = true;
-                                if (GiaiThichCBPhanCung == "")
-                                    GiaiThichCBPhanCung = "Cảnh báo SSD " + ssd_sql;
-                                else
-                                    GiaiThichCBPhanCung += "; Cảnh báo SSD " + ssd_sql;
-                            }
-                        }
-                        else
-                        {
-                            isCanhBaoSSD = true;
-                            if (GiaiThichCBPhanCung == "")
-                                GiaiThichCBPhanCung = "Cảnh báo ổ SSD";
-                            else
-                                GiaiThichCBPhanCung += "; Cảnh báo ổ SSD";
-                            //lblDiskSSD.Text = "C " + (totalSize - freespace) + "/" + totalSize.ToString() + "(Gb)";
-                        }
-                    }
+                        ssd_sql = MoTaOCu("C", 1024d * 1024 * 1024, "GB");
                     if (AppState.configs.isGiamSatDiskData)
-                    {
-                        DriveInfo di = new DriveInfo("D");
+                        data_sql = MoTaOCu("D", 1024d * 1024 * 1024 * 1024, "TB");
 
-                        if (di.IsReady)
-                        {
-                            double freespace = di.TotalFreeSpace / 1024.00 / 1024.00 / 1024.00 / 1024.00; //don vi Tb
-                            double totalSize = di.TotalSize / 1024.00 / 1024.00 / 1024.00 / 1024.00; //don vi Tb
-                                                                                                     //lblDiskData.Text = "D " + (totalSize - freespace) + "/" + totalSize.ToString() + "(Tb)";
-                            AppState.configs.SetControlPropertyValue(lblDiskData, "Text", (totalSize - freespace).ToString("N2") + "/" + totalSize.ToString("N2") + " TB");
-                            data_sql = (totalSize - freespace).ToString("N2") + "/" + totalSize.ToString("N2") + "(TB)";
-                            if (freespace < 0.099 * totalSize)
-                            {
-                                isCanhBaoDATA = true;
-                                if (GiaiThichCBPhanCung == "")
-                                    GiaiThichCBPhanCung = "Cảnh báo DATA " + data_sql;
-                                else
-                                    GiaiThichCBPhanCung += "; Cảnh báo DATA " + data_sql;
-                            }
-                        }
-                        else
-                        {
-                            isCanhBaoDATA = true;
-                            if (GiaiThichCBPhanCung == "")
-                                GiaiThichCBPhanCung = "Cảnh báo ổ DATA";
-                            else
-                                GiaiThichCBPhanCung += "; Cảnh báo ổ DATA";
-                            //lblDiskSSD.Text = "C " + (totalSize - freespace) + "/" + totalSize.ToString() + "(Gb)";
-                        }
+                    // mọi ổ đĩa và sức khỏe ổ cứng
+                    List<DiskStatus> disks = MachineHardware.GetVolumes(AppState.configs.isGiamSatDiskSSD, AppState.configs.isGiamSatDiskData);
+                    if (AppState.configs.isGiamSatDiskSSD || AppState.configs.isGiamSatDiskData)
+                        disks.AddRange(MachineHardware.GetPhysicalDisks());
+                    HienThiODia(disks);
+
+                    foreach (DiskStatus disk in disks.Where(d => d.Warning))
+                    {
+                        // phần trăm làm tròn để nội dung cảnh báo không đổi liên tục (đổi là ghi thêm dòng)
+                        string loi = disk.Kind == DiskStatus.Physical ? "Cảnh báo ổ cứng: " + disk.Text
+                            : disk.TotalGb > 0 ? "Cảnh báo ổ " + disk.Name + " đã dùng " + Math.Ceiling(100 - disk.FreeGb.Value * 100 / disk.TotalGb.Value) + "%"
+                            : "Cảnh báo ổ " + disk.Text;
+                        GiaiThichCBPhanCung += (GiaiThichCBPhanCung == "" ? "" : "; ") + loi;
                     }
 
                     if(GiaiThichCBPhanCung != "" || GiaiThichCBPhanMem != "")
@@ -1560,6 +1571,7 @@ namespace STM_Monitor.Forms.Main
                         Software2Name = AppState.configs.tenPhanMemLuuSQL2, Software2Status = TrangThaiPM2,
                         Software3Name = AppState.configs.tenPhanMemLuuSQL3, Software3Status = TrangThaiPM3
                     };
+                    AppState.configs.Try(() => { AppState.configs.Monitor.SaveDisks(AppState.configs.masoMayTinh, disks); return true; }, false);
                     int soDong = AppState.configs.Try(() => AppState.configs.Monitor.UpdateStatus(AppState.configs.masoMayTinh, trangThai), -1);
                     if (soDong == 0)
                         Configuration.logger.Warning("Máy mã số " + AppState.configs.masoMayTinh + " chưa được khai báo trong tbl_monitored_computers (khai báo ở STM_CanhBao_Server/Client).");
@@ -1871,7 +1883,6 @@ namespace STM_Monitor.Forms.Main
         }
 
         PerformanceCounter cpuCounter = new PerformanceCounter("Processor Information", "% Processor Utility", "_Total", true);
-        PerformanceCounter ramCounter = new PerformanceCounter("Memory", "% Committed Bytes In Use");
         PerformanceCounter bytesSentCounter;
         PerformanceCounter bytesReceivedCounter;
         private void button2_Click(object sender, EventArgs e)

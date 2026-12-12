@@ -1,8 +1,8 @@
 using System;
 using System.Windows.Forms;
-using STM_KhaiThac_AnNinh.Core;
 using STM_KhaiThac_AnNinh.Core.Reports;
-using STM_KhaiThac_AnNinh.Forms.Reports;
+using STM_KhaiThac_AnNinh.Forms.Reports.Common;
+using STM_KhaiThac_AnNinh.Core.Common;
 
 namespace STM_KhaiThac_AnNinh.Forms.Main
 {

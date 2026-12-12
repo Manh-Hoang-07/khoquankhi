@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Globalization;
+using STM_AnNinh.Core.Common;
 
 namespace STM_AnNinh.Core.Reports
 {

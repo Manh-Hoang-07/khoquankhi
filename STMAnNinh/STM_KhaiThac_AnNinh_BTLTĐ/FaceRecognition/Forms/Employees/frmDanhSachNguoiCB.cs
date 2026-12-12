@@ -15,13 +15,15 @@ using System.IO;
 using System.Threading.Tasks;
 using System.Runtime.InteropServices;
 using FontAwesome.Sharp;
-using STM_KhaiThac_AnNinh.Controls;
 using STM_KhaiThac_AnNinh.Core;
 using STM_KhaiThac_AnNinh.Data.Repository;
-using STM_KhaiThac_AnNinh.Forms.Records;
 using STM_KhaiThac_AnNinh.Forms.Main;
-using STM_KhaiThac_AnNinh.Models;
 using STM_KhaiThac_AnNinh.Models.Domain;
+using STM_KhaiThac_AnNinh.Controls.Common;
+using STM_KhaiThac_AnNinh.Core.Security;
+using STM_KhaiThac_AnNinh.Core.Ui;
+using STM_KhaiThac_AnNinh.Core.Common;
+using STM_KhaiThac_AnNinh.Models.Settings;
 
 namespace STM_KhaiThac_AnNinh.Forms.Employees
 {
@@ -48,13 +50,13 @@ namespace STM_KhaiThac_AnNinh.Forms.Employees
             {
                 Text = "Watchlist faces";
                 lblTieuDe.Text = "Search filters";
-                STM_KhaiThac_AnNinh.Controls.AppTheme.SetPlaceholder(txtHoTen, "Full name");
-                STM_KhaiThac_AnNinh.Controls.AppTheme.SetPlaceholder(txtNamSinh, "Year of birth");
-                STM_KhaiThac_AnNinh.Controls.AppTheme.SetPlaceholder(txtBietDanh, "Alias");
-                STM_KhaiThac_AnNinh.Controls.AppTheme.SetPlaceholder(txtVuViec, "Case");
-                STM_KhaiThac_AnNinh.Controls.AppTheme.SetPlaceholder(txtDonViCanCanhBao, "Alert unit");
-                STM_KhaiThac_AnNinh.Controls.AppTheme.SetPlaceholder(txtDiaChi, "Address");
-                STM_KhaiThac_AnNinh.Controls.AppTheme.SetPlaceholder(txtGhiChu, "Note");
+                STM_KhaiThac_AnNinh.Controls.Common.AppTheme.SetPlaceholder(txtHoTen, "Full name");
+                STM_KhaiThac_AnNinh.Controls.Common.AppTheme.SetPlaceholder(txtNamSinh, "Year of birth");
+                STM_KhaiThac_AnNinh.Controls.Common.AppTheme.SetPlaceholder(txtBietDanh, "Alias");
+                STM_KhaiThac_AnNinh.Controls.Common.AppTheme.SetPlaceholder(txtVuViec, "Case");
+                STM_KhaiThac_AnNinh.Controls.Common.AppTheme.SetPlaceholder(txtDonViCanCanhBao, "Alert unit");
+                STM_KhaiThac_AnNinh.Controls.Common.AppTheme.SetPlaceholder(txtDiaChi, "Address");
+                STM_KhaiThac_AnNinh.Controls.Common.AppTheme.SetPlaceholder(txtGhiChu, "Note");
                 btnFind.Text = "Search";
                 label4.Text = "Face image";
                 btnAdd.Text = "Add face";

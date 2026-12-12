@@ -19,10 +19,12 @@ using System.Threading;
 using System.Collections;
 using Renci.SshNet;
 using STM_KhaiThac_AnNinh.Core;
-using STM_KhaiThac_AnNinh.Forms.Reports;
 using STM_KhaiThac_AnNinh.Forms.Main;
 using STM_KhaiThac_AnNinh.Models.AI;
-using Win32 = STM_KhaiThac_AnNinh.Core.Win32;
+using Win32 = STM_KhaiThac_AnNinh.Core.Common.Win32;
+using STM_KhaiThac_AnNinh.Core.Ui;
+using STM_KhaiThac_AnNinh.Forms.Reports.Face;
+using STM_KhaiThac_AnNinh.Core.Common;
 
 namespace STM_KhaiThac_AnNinh.Forms.Analysis
 {

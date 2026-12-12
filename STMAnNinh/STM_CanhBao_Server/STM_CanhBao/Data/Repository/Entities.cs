@@ -100,6 +100,13 @@ namespace STM_CanhBao.Data.Repository
         public string Software3Status { get; set; }
     }
 
+    /// <summary>Dòng trạng thái ổ đĩa của máy tính giám sát (bảng tbl_computer_disks, phần mềm giám sát ghi).</summary>
+    public class ComputerDiskRecord
+    {
+        public string StatusText { get; set; }
+        public bool IsWarning { get; set; }
+    }
+
     /// <summary>Cảnh báo tủ kỹ thuật (trigger trong DB giữ 50 000 dòng cuối).</summary>
     [Table("tbl_cabinet_alerts")]
     public class CabinetAlertRecord

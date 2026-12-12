@@ -5,6 +5,7 @@ using System.Linq;
 using Newtonsoft.Json.Linq;
 using Pg;
 using STM_AnNinh.Core;
+using STM_AnNinh.Properties;
 
 namespace STM_AnNinh.Integration.Notify
 {

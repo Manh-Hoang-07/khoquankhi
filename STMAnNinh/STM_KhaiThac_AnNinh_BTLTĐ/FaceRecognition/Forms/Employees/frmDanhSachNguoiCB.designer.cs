@@ -134,7 +134,7 @@
             // 
             this.txtHoTen.Location = new System.Drawing.Point(16, 48);
             this.txtHoTen.Name = "txtHoTen";
-            STM_KhaiThac_AnNinh.Controls.AppTheme.SetPlaceholder(this.txtHoTen, "Họ tên");
+            STM_KhaiThac_AnNinh.Controls.Common.AppTheme.SetPlaceholder(this.txtHoTen, "Họ tên");
             this.txtHoTen.AutoSize = false;
             this.txtHoTen.Size = new System.Drawing.Size(280, 25);
             this.txtHoTen.TabIndex = 1;
@@ -151,7 +151,7 @@
             // 
             this.txtNamSinh.Location = new System.Drawing.Point(16, 128);
             this.txtNamSinh.Name = "txtNamSinh";
-            STM_KhaiThac_AnNinh.Controls.AppTheme.SetPlaceholder(this.txtNamSinh, "Năm sinh");
+            STM_KhaiThac_AnNinh.Controls.Common.AppTheme.SetPlaceholder(this.txtNamSinh, "Năm sinh");
             this.txtNamSinh.AutoSize = false;
             this.txtNamSinh.Size = new System.Drawing.Size(280, 25);
             this.txtNamSinh.TabIndex = 3;
@@ -160,7 +160,7 @@
             // 
             this.txtBietDanh.Location = new System.Drawing.Point(16, 168);
             this.txtBietDanh.Name = "txtBietDanh";
-            STM_KhaiThac_AnNinh.Controls.AppTheme.SetPlaceholder(this.txtBietDanh, "Biệt danh");
+            STM_KhaiThac_AnNinh.Controls.Common.AppTheme.SetPlaceholder(this.txtBietDanh, "Biệt danh");
             this.txtBietDanh.AutoSize = false;
             this.txtBietDanh.Size = new System.Drawing.Size(280, 25);
             this.txtBietDanh.TabIndex = 4;
@@ -169,7 +169,7 @@
             // 
             this.txtVuViec.Location = new System.Drawing.Point(16, 208);
             this.txtVuViec.Name = "txtVuViec";
-            STM_KhaiThac_AnNinh.Controls.AppTheme.SetPlaceholder(this.txtVuViec, "Vụ việc");
+            STM_KhaiThac_AnNinh.Controls.Common.AppTheme.SetPlaceholder(this.txtVuViec, "Vụ việc");
             this.txtVuViec.AutoSize = false;
             this.txtVuViec.Size = new System.Drawing.Size(280, 25);
             this.txtVuViec.TabIndex = 5;
@@ -178,7 +178,7 @@
             // 
             this.txtDonViCanCanhBao.Location = new System.Drawing.Point(16, 248);
             this.txtDonViCanCanhBao.Name = "txtDonViCanCanhBao";
-            STM_KhaiThac_AnNinh.Controls.AppTheme.SetPlaceholder(this.txtDonViCanCanhBao, "Đơn vị cần cảnh báo");
+            STM_KhaiThac_AnNinh.Controls.Common.AppTheme.SetPlaceholder(this.txtDonViCanCanhBao, "Đơn vị cần cảnh báo");
             this.txtDonViCanCanhBao.AutoSize = false;
             this.txtDonViCanCanhBao.Size = new System.Drawing.Size(280, 25);
             this.txtDonViCanCanhBao.TabIndex = 6;
@@ -187,7 +187,7 @@
             // 
             this.txtDiaChi.Location = new System.Drawing.Point(16, 288);
             this.txtDiaChi.Name = "txtDiaChi";
-            STM_KhaiThac_AnNinh.Controls.AppTheme.SetPlaceholder(this.txtDiaChi, "Địa chỉ");
+            STM_KhaiThac_AnNinh.Controls.Common.AppTheme.SetPlaceholder(this.txtDiaChi, "Địa chỉ");
             this.txtDiaChi.AutoSize = false;
             this.txtDiaChi.Size = new System.Drawing.Size(280, 25);
             this.txtDiaChi.TabIndex = 7;
@@ -196,7 +196,7 @@
             // 
             this.txtGhiChu.Location = new System.Drawing.Point(16, 328);
             this.txtGhiChu.Name = "txtGhiChu";
-            STM_KhaiThac_AnNinh.Controls.AppTheme.SetPlaceholder(this.txtGhiChu, "Ghi chú");
+            STM_KhaiThac_AnNinh.Controls.Common.AppTheme.SetPlaceholder(this.txtGhiChu, "Ghi chú");
             this.txtGhiChu.AutoSize = false;
             this.txtGhiChu.Size = new System.Drawing.Size(280, 25);
             this.txtGhiChu.TabIndex = 8;

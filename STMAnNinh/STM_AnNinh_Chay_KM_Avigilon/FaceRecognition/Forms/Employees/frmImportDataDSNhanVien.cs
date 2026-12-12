@@ -15,11 +15,11 @@ using SilverSea.Video.Tools;
 using System.Drawing.Imaging;
 using Newtonsoft.Json;
 using System.Runtime.InteropServices;
-using STM_AnNinh.Core;
 using STM_AnNinh.Forms.Main;
-using STM_AnNinh.Models;
 using STM_AnNinh.Models.AI;
 using STM_AnNinh.Models.Domain;
+using STM_AnNinh.Core.Common;
+using STM_AnNinh.Models.Settings;
 
 namespace STM_AnNinh.Forms.Employees
 {

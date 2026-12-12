@@ -1,6 +1,6 @@
 ﻿using System;
 using System.Windows.Forms;
-using STM_AnNinh.Core;
+using STM_AnNinh.Core.Common;
 
 namespace STM_AnNinh.Forms.Admin
 {

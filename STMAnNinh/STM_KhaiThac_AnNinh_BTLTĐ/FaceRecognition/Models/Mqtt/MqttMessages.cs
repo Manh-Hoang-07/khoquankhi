@@ -186,6 +186,13 @@ namespace STM_KhaiThac_AnNinh.Models.Mqtt
         public int trangThaiCam6 { get; set; }
     }
 
+    /// <summary>Một dòng trạng thái ổ đĩa của máy tính giám sát.</summary>
+    public class DiskLine
+    {
+        public string text { get; set; }
+        public bool warning { get; set; }
+    }
+
     public class MQTT_MayTinh_Object
     {
         // Constructor
@@ -213,6 +220,7 @@ namespace STM_KhaiThac_AnNinh.Models.Mqtt
         public string upload { get; set; }
         public string ssd { get; set; }
         public string data { get; set; }
+        public List<DiskLine> disks { get; set; }   // mọi ổ đĩa; null nếu máy dùng phần mềm giám sát bản cũ
         public string phanMem1 { get; set; }
         public string phanMem2 { get; set; }
         public string phanMem3 { get; set; }

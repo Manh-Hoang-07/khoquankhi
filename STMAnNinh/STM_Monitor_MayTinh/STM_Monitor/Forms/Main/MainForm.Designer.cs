@@ -79,15 +79,13 @@
             this.lblNameNetworkDownload = new System.Windows.Forms.Label();
             this.lblNameNetworkUpload = new System.Windows.Forms.Label();
             this.lblNameDiskSSD = new System.Windows.Forms.Label();
-            this.lblNameDiskData = new System.Windows.Forms.Label();
             this.lblTenMayTinh = new System.Windows.Forms.Label();
             this.lblNetworkDownload = new System.Windows.Forms.Label();
             this.lblNetworkUpload = new System.Windows.Forms.Label();
             this.lblIPMay = new System.Windows.Forms.Label();
             this.lblCPU = new System.Windows.Forms.Label();
-            this.lblDiskData = new System.Windows.Forms.Label();
             this.lblRam = new System.Windows.Forms.Label();
-            this.lblDiskSSD = new System.Windows.Forms.Label();
+            this.pnlDisks = new System.Windows.Forms.FlowLayoutPanel();
             this.databaseWorker = new System.ComponentModel.BackgroundWorker();
             this.statusStrip1.SuspendLayout();
             this.menuStrip1.SuspendLayout();
@@ -518,15 +516,13 @@
             this.panel4.Controls.Add(this.lblNameNetworkDownload);
             this.panel4.Controls.Add(this.lblNameNetworkUpload);
             this.panel4.Controls.Add(this.lblNameDiskSSD);
-            this.panel4.Controls.Add(this.lblNameDiskData);
             this.panel4.Controls.Add(this.lblTenMayTinh);
             this.panel4.Controls.Add(this.lblNetworkDownload);
             this.panel4.Controls.Add(this.lblNetworkUpload);
             this.panel4.Controls.Add(this.lblIPMay);
             this.panel4.Controls.Add(this.lblCPU);
-            this.panel4.Controls.Add(this.lblDiskData);
             this.panel4.Controls.Add(this.lblRam);
-            this.panel4.Controls.Add(this.lblDiskSSD);
+            this.panel4.Controls.Add(this.pnlDisks);
             this.panel4.Location = new System.Drawing.Point(16, 96);
             this.panel4.Name = "panel4";
             this.panel4.Size = new System.Drawing.Size(324, 369);
@@ -537,7 +533,7 @@
             this.lblNameCPU.AutoSize = true;
             this.lblNameCPU.Font = new System.Drawing.Font("Segoe UI", 10.5F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblNameCPU.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(100)))), ((int)(((byte)(116)))), ((int)(((byte)(139)))));
-            this.lblNameCPU.Location = new System.Drawing.Point(18, 100);
+            this.lblNameCPU.Location = new System.Drawing.Point(18, 92);
             this.lblNameCPU.Name = "lblNameCPU";
             this.lblNameCPU.Size = new System.Drawing.Size(36, 19);
             this.lblNameCPU.TabIndex = 304;
@@ -548,7 +544,7 @@
             this.lblNameRam.AutoSize = true;
             this.lblNameRam.Font = new System.Drawing.Font("Segoe UI", 10.5F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblNameRam.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(100)))), ((int)(((byte)(116)))), ((int)(((byte)(139)))));
-            this.lblNameRam.Location = new System.Drawing.Point(18, 138);
+            this.lblNameRam.Location = new System.Drawing.Point(18, 120);
             this.lblNameRam.Name = "lblNameRam";
             this.lblNameRam.Size = new System.Drawing.Size(39, 19);
             this.lblNameRam.TabIndex = 305;
@@ -559,7 +555,7 @@
             this.lblNameNetworkDownload.AutoSize = true;
             this.lblNameNetworkDownload.Font = new System.Drawing.Font("Segoe UI", 10.5F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblNameNetworkDownload.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(100)))), ((int)(((byte)(116)))), ((int)(((byte)(139)))));
-            this.lblNameNetworkDownload.Location = new System.Drawing.Point(18, 176);
+            this.lblNameNetworkDownload.Location = new System.Drawing.Point(18, 148);
             this.lblNameNetworkDownload.Name = "lblNameNetworkDownload";
             this.lblNameNetworkDownload.Size = new System.Drawing.Size(71, 19);
             this.lblNameNetworkDownload.TabIndex = 306;
@@ -570,7 +566,7 @@
             this.lblNameNetworkUpload.AutoSize = true;
             this.lblNameNetworkUpload.Font = new System.Drawing.Font("Segoe UI", 10.5F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblNameNetworkUpload.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(100)))), ((int)(((byte)(116)))), ((int)(((byte)(139)))));
-            this.lblNameNetworkUpload.Location = new System.Drawing.Point(18, 214);
+            this.lblNameNetworkUpload.Location = new System.Drawing.Point(18, 176);
             this.lblNameNetworkUpload.Name = "lblNameNetworkUpload";
             this.lblNameNetworkUpload.Size = new System.Drawing.Size(53, 19);
             this.lblNameNetworkUpload.TabIndex = 307;
@@ -581,22 +577,11 @@
             this.lblNameDiskSSD.AutoSize = true;
             this.lblNameDiskSSD.Font = new System.Drawing.Font("Segoe UI", 10.5F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblNameDiskSSD.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(100)))), ((int)(((byte)(116)))), ((int)(((byte)(139)))));
-            this.lblNameDiskSSD.Location = new System.Drawing.Point(18, 252);
+            this.lblNameDiskSSD.Location = new System.Drawing.Point(18, 206);
             this.lblNameDiskSSD.Name = "lblNameDiskSSD";
             this.lblNameDiskSSD.Size = new System.Drawing.Size(112, 19);
             this.lblNameDiskSSD.TabIndex = 308;
-            this.lblNameDiskSSD.Text = "Ổ CỨNG SSD (C)";
-            // 
-            // lblNameDiskData
-            // 
-            this.lblNameDiskData.AutoSize = true;
-            this.lblNameDiskData.Font = new System.Drawing.Font("Segoe UI", 10.5F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblNameDiskData.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(100)))), ((int)(((byte)(116)))), ((int)(((byte)(139)))));
-            this.lblNameDiskData.Location = new System.Drawing.Point(18, 290);
-            this.lblNameDiskData.Name = "lblNameDiskData";
-            this.lblNameDiskData.Size = new System.Drawing.Size(122, 19);
-            this.lblNameDiskData.TabIndex = 309;
-            this.lblNameDiskData.Text = "Ổ CỨNG DATA (D)";
+            this.lblNameDiskSSD.Text = "Ổ CỨNG";
             // 
             // lblTenMayTinh
             // 
@@ -613,7 +598,7 @@
             // 
             this.lblNetworkDownload.Font = new System.Drawing.Font("Segoe UI", 11.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblNetworkDownload.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(30)))), ((int)(((byte)(41)))), ((int)(((byte)(59)))));
-            this.lblNetworkDownload.Location = new System.Drawing.Point(148, 174);
+            this.lblNetworkDownload.Location = new System.Drawing.Point(148, 146);
             this.lblNetworkDownload.Name = "lblNetworkDownload";
             this.lblNetworkDownload.Size = new System.Drawing.Size(160, 24);
             this.lblNetworkDownload.TabIndex = 301;
@@ -624,7 +609,7 @@
             // 
             this.lblNetworkUpload.Font = new System.Drawing.Font("Segoe UI", 11.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblNetworkUpload.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(30)))), ((int)(((byte)(41)))), ((int)(((byte)(59)))));
-            this.lblNetworkUpload.Location = new System.Drawing.Point(148, 212);
+            this.lblNetworkUpload.Location = new System.Drawing.Point(148, 174);
             this.lblNetworkUpload.Name = "lblNetworkUpload";
             this.lblNetworkUpload.Size = new System.Drawing.Size(160, 24);
             this.lblNetworkUpload.TabIndex = 302;
@@ -648,45 +633,34 @@
             // 
             this.lblCPU.Font = new System.Drawing.Font("Segoe UI", 11.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblCPU.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(30)))), ((int)(((byte)(41)))), ((int)(((byte)(59)))));
-            this.lblCPU.Location = new System.Drawing.Point(148, 98);
+            this.lblCPU.Location = new System.Drawing.Point(148, 90);
             this.lblCPU.Name = "lblCPU";
             this.lblCPU.Size = new System.Drawing.Size(160, 24);
             this.lblCPU.TabIndex = 296;
             this.lblCPU.Text = "-";
             this.lblCPU.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
             // 
-            // lblDiskData
-            // 
-            this.lblDiskData.Font = new System.Drawing.Font("Segoe UI", 11.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblDiskData.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(30)))), ((int)(((byte)(41)))), ((int)(((byte)(59)))));
-            this.lblDiskData.Location = new System.Drawing.Point(148, 288);
-            this.lblDiskData.Name = "lblDiskData";
-            this.lblDiskData.Size = new System.Drawing.Size(160, 24);
-            this.lblDiskData.TabIndex = 299;
-            this.lblDiskData.Text = "-";
-            this.lblDiskData.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
-            // 
             // lblRam
             // 
             this.lblRam.Font = new System.Drawing.Font("Segoe UI", 11.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblRam.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(30)))), ((int)(((byte)(41)))), ((int)(((byte)(59)))));
-            this.lblRam.Location = new System.Drawing.Point(148, 136);
+            this.lblRam.Location = new System.Drawing.Point(148, 118);
             this.lblRam.Name = "lblRam";
             this.lblRam.Size = new System.Drawing.Size(160, 24);
             this.lblRam.TabIndex = 297;
             this.lblRam.Text = "-";
             this.lblRam.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
             // 
-            // lblDiskSSD
+            // pnlDisks
             // 
-            this.lblDiskSSD.Font = new System.Drawing.Font("Segoe UI", 11.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblDiskSSD.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(30)))), ((int)(((byte)(41)))), ((int)(((byte)(59)))));
-            this.lblDiskSSD.Location = new System.Drawing.Point(148, 250);
-            this.lblDiskSSD.Name = "lblDiskSSD";
-            this.lblDiskSSD.Size = new System.Drawing.Size(160, 24);
-            this.lblDiskSSD.TabIndex = 298;
-            this.lblDiskSSD.Text = "-";
-            this.lblDiskSSD.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
+            this.pnlDisks.AutoScroll = true;
+            this.pnlDisks.FlowDirection = System.Windows.Forms.FlowDirection.TopDown;
+            this.pnlDisks.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.pnlDisks.Location = new System.Drawing.Point(18, 230);
+            this.pnlDisks.Name = "pnlDisks";
+            this.pnlDisks.Size = new System.Drawing.Size(292, 134);
+            this.pnlDisks.TabIndex = 298;
+            this.pnlDisks.WrapContents = false;
             // 
             // databaseWorker
             // 
@@ -784,16 +758,14 @@
         public System.Windows.Forms.Label lblNetworkUpload;
         public System.Windows.Forms.Label lblIPMay;
         public System.Windows.Forms.Label lblCPU;
-        public System.Windows.Forms.Label lblDiskData;
         public System.Windows.Forms.Label lblRam;
-        public System.Windows.Forms.Label lblDiskSSD;
+        private System.Windows.Forms.FlowLayoutPanel pnlDisks;
         public System.Windows.Forms.Label lblTenMayTinh;
         private System.Windows.Forms.Label lblNameCPU;
         private System.Windows.Forms.Label lblNameRam;
         private System.Windows.Forms.Label lblNameNetworkDownload;
         private System.Windows.Forms.Label lblNameNetworkUpload;
         private System.Windows.Forms.Label lblNameDiskSSD;
-        private System.Windows.Forms.Label lblNameDiskData;
         private System.Windows.Forms.ToolStripStatusLabel tsMainDatabaseStatus;
         private System.ComponentModel.BackgroundWorker databaseWorker;
         private System.Windows.Forms.ToolStripMenuItem tssGioiThieu;

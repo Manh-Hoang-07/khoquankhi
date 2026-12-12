@@ -6,6 +6,7 @@ using System.Reflection;
 using System.Threading;
 using Pg;
 using STM_AnNinh.Core;
+using STM_AnNinh.Core.Common;
 
 namespace STM_AnNinh.Integration.Notify
 {

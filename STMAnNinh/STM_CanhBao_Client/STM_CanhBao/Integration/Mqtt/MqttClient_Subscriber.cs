@@ -12,6 +12,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using STM_CanhBao.Core;
+using STM_CanhBao.Core.Common;
 
 namespace STM_CanhBao.Integration.Mqtt
 {

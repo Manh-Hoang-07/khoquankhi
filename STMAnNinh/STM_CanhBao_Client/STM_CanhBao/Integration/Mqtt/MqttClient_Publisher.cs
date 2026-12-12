@@ -11,6 +11,7 @@ using MQTTnet.Extensions.ManagedClient;
 using MQTTnet.Formatter;
 using MQTTnet.Protocol;
 using STM_CanhBao.Core;
+using STM_CanhBao.Core.Common;
 
 namespace STM_CanhBao.Integration.Mqtt
 {

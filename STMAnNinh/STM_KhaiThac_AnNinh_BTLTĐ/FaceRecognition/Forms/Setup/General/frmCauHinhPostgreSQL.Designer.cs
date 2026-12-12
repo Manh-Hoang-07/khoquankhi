@@ -1,0 +1,717 @@
+﻿namespace STM_KhaiThac_AnNinh.Forms.Setup.General
+{
+    partial class frmCauHinhPostgreSQL
+    {
+        private System.ComponentModel.IContainer components = null;
+
+        protected override void Dispose(bool disposing)
+        {
+            if (disposing && (components != null))
+            {
+                components.Dispose();
+            }
+            base.Dispose(disposing);
+        }
+
+        #region Windows Form Designer generated code
+
+        private void InitializeComponent()
+        {
+            this.tabs = new System.Windows.Forms.TabControl();
+            this.tabDatabase = new System.Windows.Forms.TabPage();
+            this.lblServer = new System.Windows.Forms.Label();
+            this.txtServer = new System.Windows.Forms.TextBox();
+            this.numPort = new System.Windows.Forms.NumericUpDown();
+            this.lblDatabase = new System.Windows.Forms.Label();
+            this.txtDatabase = new System.Windows.Forms.TextBox();
+            this.lblUser = new System.Windows.Forms.Label();
+            this.txtUser = new System.Windows.Forms.TextBox();
+            this.lblPassword = new System.Windows.Forms.Label();
+            this.txtPassword = new System.Windows.Forms.TextBox();
+            this.tabVms = new System.Windows.Forms.TabPage();
+            this.grpVmsDatabase = new System.Windows.Forms.GroupBox();
+            this.lblVmsDbHost = new System.Windows.Forms.Label();
+            this.txtVmsDbHost = new System.Windows.Forms.TextBox();
+            this.numVmsDbPort = new System.Windows.Forms.NumericUpDown();
+            this.lblVmsDbName = new System.Windows.Forms.Label();
+            this.txtVmsDbName = new System.Windows.Forms.TextBox();
+            this.lblVmsDbUser = new System.Windows.Forms.Label();
+            this.txtVmsDbUser = new System.Windows.Forms.TextBox();
+            this.lblVmsDbPassword = new System.Windows.Forms.Label();
+            this.txtVmsDbPassword = new System.Windows.Forms.TextBox();
+            this.grpVmsServer = new System.Windows.Forms.GroupBox();
+            this.lblVmsHost = new System.Windows.Forms.Label();
+            this.txtVmsHost = new System.Windows.Forms.TextBox();
+            this.lblVmsPorts = new System.Windows.Forms.Label();
+            this.numVmsApiPort = new System.Windows.Forms.NumericUpDown();
+            this.numVmsRecordPort = new System.Windows.Forms.NumericUpDown();
+            this.lblVmsUser = new System.Windows.Forms.Label();
+            this.txtVmsUser = new System.Windows.Forms.TextBox();
+            this.lblVmsPassword = new System.Windows.Forms.Label();
+            this.txtVmsPassword = new System.Windows.Forms.TextBox();
+            this.tabServers = new System.Windows.Forms.TabPage();
+            this.grpElastic = new System.Windows.Forms.GroupBox();
+            this.lblElasticUri = new System.Windows.Forms.Label();
+            this.txtElasticUri = new System.Windows.Forms.TextBox();
+            this.lblElasticUser = new System.Windows.Forms.Label();
+            this.txtElasticUser = new System.Windows.Forms.TextBox();
+            this.lblElasticPassword = new System.Windows.Forms.Label();
+            this.txtElasticPassword = new System.Windows.Forms.TextBox();
+            this.lblElasticFingerprint = new System.Windows.Forms.Label();
+            this.txtElasticFingerprint = new System.Windows.Forms.TextBox();
+            this.grpImage = new System.Windows.Forms.GroupBox();
+            this.lblImageHost = new System.Windows.Forms.Label();
+            this.txtImageHost = new System.Windows.Forms.TextBox();
+            this.numImagePort = new System.Windows.Forms.NumericUpDown();
+            this.lblKetQua = new System.Windows.Forms.Label();
+            this.pnlFooter = new System.Windows.Forms.Panel();
+            this.btnTest = new System.Windows.Forms.Button();
+            this.btnSave = new System.Windows.Forms.Button();
+            this.btnCancel = new System.Windows.Forms.Button();
+            this.tabs.SuspendLayout();
+            this.tabDatabase.SuspendLayout();
+            this.tabVms.SuspendLayout();
+            this.grpVmsDatabase.SuspendLayout();
+            this.grpVmsServer.SuspendLayout();
+            this.tabServers.SuspendLayout();
+            this.grpElastic.SuspendLayout();
+            this.grpImage.SuspendLayout();
+            this.pnlFooter.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.numPort)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.numVmsDbPort)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.numVmsApiPort)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.numVmsRecordPort)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.numImagePort)).BeginInit();
+            this.SuspendLayout();
+            // 
+            // tabs
+            // 
+            this.tabs.Controls.Add(this.tabDatabase);
+            this.tabs.Controls.Add(this.tabVms);
+            this.tabs.Controls.Add(this.tabServers);
+            this.tabs.Location = new System.Drawing.Point(10, 10);
+            this.tabs.Name = "tabs";
+            this.tabs.SelectedIndex = 0;
+            this.tabs.Size = new System.Drawing.Size(540, 360);
+            this.tabs.TabIndex = 0;
+            // 
+            // tabDatabase
+            // 
+            this.tabDatabase.Controls.Add(this.lblServer);
+            this.tabDatabase.Controls.Add(this.txtServer);
+            this.tabDatabase.Controls.Add(this.numPort);
+            this.tabDatabase.Controls.Add(this.lblDatabase);
+            this.tabDatabase.Controls.Add(this.txtDatabase);
+            this.tabDatabase.Controls.Add(this.lblUser);
+            this.tabDatabase.Controls.Add(this.txtUser);
+            this.tabDatabase.Controls.Add(this.lblPassword);
+            this.tabDatabase.Controls.Add(this.txtPassword);
+            this.tabDatabase.BackColor = System.Drawing.Color.White;
+            this.tabDatabase.Location = new System.Drawing.Point(4, 24);
+            this.tabDatabase.Name = "tabDatabase";
+            this.tabDatabase.Padding = new System.Windows.Forms.Padding(3);
+            this.tabDatabase.Size = new System.Drawing.Size(532, 332);
+            this.tabDatabase.TabIndex = 1;
+            this.tabDatabase.Text = "Kết nối CSDL";
+            // 
+            // lblServer
+            // 
+            this.lblServer.AutoSize = true;
+            this.lblServer.Location = new System.Drawing.Point(14, 24);
+            this.lblServer.Name = "lblServer";
+            this.lblServer.TabIndex = 2;
+            this.lblServer.Text = "Máy chủ PostgreSQL";
+            // 
+            // txtServer
+            // 
+            this.txtServer.Location = new System.Drawing.Point(170, 20);
+            this.txtServer.Name = "txtServer";
+            this.txtServer.Size = new System.Drawing.Size(240, 23);
+            this.txtServer.TabIndex = 3;
+            // 
+            // numPort
+            // 
+            this.numPort.Location = new System.Drawing.Point(420, 20);
+            this.numPort.Maximum = new decimal(new int[] {
+            65535,
+            0,
+            0,
+            0});
+            this.numPort.Minimum = new decimal(new int[] {
+            1,
+            0,
+            0,
+            0});
+            this.numPort.Name = "numPort";
+            this.numPort.Size = new System.Drawing.Size(80, 23);
+            this.numPort.TabIndex = 4;
+            this.numPort.Value = new decimal(new int[] {
+            5432,
+            0,
+            0,
+            0});
+            // 
+            // lblDatabase
+            // 
+            this.lblDatabase.AutoSize = true;
+            this.lblDatabase.Location = new System.Drawing.Point(14, 58);
+            this.lblDatabase.Name = "lblDatabase";
+            this.lblDatabase.TabIndex = 5;
+            this.lblDatabase.Text = "Tên CSDL";
+            // 
+            // txtDatabase
+            // 
+            this.txtDatabase.Location = new System.Drawing.Point(170, 54);
+            this.txtDatabase.Name = "txtDatabase";
+            this.txtDatabase.Size = new System.Drawing.Size(330, 23);
+            this.txtDatabase.TabIndex = 6;
+            // 
+            // lblUser
+            // 
+            this.lblUser.AutoSize = true;
+            this.lblUser.Location = new System.Drawing.Point(14, 92);
+            this.lblUser.Name = "lblUser";
+            this.lblUser.TabIndex = 7;
+            this.lblUser.Text = "Tài khoản";
+            // 
+            // txtUser
+            // 
+            this.txtUser.Location = new System.Drawing.Point(170, 88);
+            this.txtUser.Name = "txtUser";
+            this.txtUser.Size = new System.Drawing.Size(330, 23);
+            this.txtUser.TabIndex = 8;
+            // 
+            // lblPassword
+            // 
+            this.lblPassword.AutoSize = true;
+            this.lblPassword.Location = new System.Drawing.Point(14, 126);
+            this.lblPassword.Name = "lblPassword";
+            this.lblPassword.TabIndex = 9;
+            this.lblPassword.Text = "Mật khẩu";
+            // 
+            // txtPassword
+            // 
+            this.txtPassword.Location = new System.Drawing.Point(170, 122);
+            this.txtPassword.Name = "txtPassword";
+            this.txtPassword.Size = new System.Drawing.Size(330, 23);
+            this.txtPassword.TabIndex = 10;
+            this.txtPassword.UseSystemPasswordChar = true;
+            // 
+            // tabVms
+            // 
+            this.tabVms.Controls.Add(this.grpVmsDatabase);
+            this.tabVms.Controls.Add(this.grpVmsServer);
+            this.tabVms.BackColor = System.Drawing.Color.White;
+            this.tabVms.Location = new System.Drawing.Point(4, 24);
+            this.tabVms.Name = "tabVms";
+            this.tabVms.Padding = new System.Windows.Forms.Padding(3);
+            this.tabVms.Size = new System.Drawing.Size(532, 332);
+            this.tabVms.TabIndex = 11;
+            this.tabVms.Text = "VMS (xem video)";
+            // 
+            // grpVmsDatabase
+            // 
+            this.grpVmsDatabase.Controls.Add(this.lblVmsDbHost);
+            this.grpVmsDatabase.Controls.Add(this.txtVmsDbHost);
+            this.grpVmsDatabase.Controls.Add(this.numVmsDbPort);
+            this.grpVmsDatabase.Controls.Add(this.lblVmsDbName);
+            this.grpVmsDatabase.Controls.Add(this.txtVmsDbName);
+            this.grpVmsDatabase.Controls.Add(this.lblVmsDbUser);
+            this.grpVmsDatabase.Controls.Add(this.txtVmsDbUser);
+            this.grpVmsDatabase.Controls.Add(this.lblVmsDbPassword);
+            this.grpVmsDatabase.Controls.Add(this.txtVmsDbPassword);
+            this.grpVmsDatabase.Location = new System.Drawing.Point(8, 8);
+            this.grpVmsDatabase.Name = "grpVmsDatabase";
+            this.grpVmsDatabase.Size = new System.Drawing.Size(516, 154);
+            this.grpVmsDatabase.TabIndex = 12;
+            this.grpVmsDatabase.TabStop = false;
+            this.grpVmsDatabase.Text = "CSDL ghi hình";
+            // 
+            // lblVmsDbHost
+            // 
+            this.lblVmsDbHost.AutoSize = true;
+            this.lblVmsDbHost.Location = new System.Drawing.Point(14, 24);
+            this.lblVmsDbHost.Name = "lblVmsDbHost";
+            this.lblVmsDbHost.TabIndex = 13;
+            this.lblVmsDbHost.Text = "Máy chủ, cổng";
+            // 
+            // txtVmsDbHost
+            // 
+            this.txtVmsDbHost.Location = new System.Drawing.Point(170, 20);
+            this.txtVmsDbHost.Name = "txtVmsDbHost";
+            this.txtVmsDbHost.Size = new System.Drawing.Size(236, 23);
+            this.txtVmsDbHost.TabIndex = 14;
+            // 
+            // numVmsDbPort
+            // 
+            this.numVmsDbPort.Location = new System.Drawing.Point(416, 20);
+            this.numVmsDbPort.Maximum = new decimal(new int[] {
+            65535,
+            0,
+            0,
+            0});
+            this.numVmsDbPort.Minimum = new decimal(new int[] {
+            1,
+            0,
+            0,
+            0});
+            this.numVmsDbPort.Name = "numVmsDbPort";
+            this.numVmsDbPort.Size = new System.Drawing.Size(80, 23);
+            this.numVmsDbPort.TabIndex = 15;
+            this.numVmsDbPort.Value = new decimal(new int[] {
+            5432,
+            0,
+            0,
+            0});
+            // 
+            // lblVmsDbName
+            // 
+            this.lblVmsDbName.AutoSize = true;
+            this.lblVmsDbName.Location = new System.Drawing.Point(14, 56);
+            this.lblVmsDbName.Name = "lblVmsDbName";
+            this.lblVmsDbName.TabIndex = 16;
+            this.lblVmsDbName.Text = "Tên CSDL";
+            // 
+            // txtVmsDbName
+            // 
+            this.txtVmsDbName.Location = new System.Drawing.Point(170, 52);
+            this.txtVmsDbName.Name = "txtVmsDbName";
+            this.txtVmsDbName.Size = new System.Drawing.Size(326, 23);
+            this.txtVmsDbName.TabIndex = 17;
+            // 
+            // lblVmsDbUser
+            // 
+            this.lblVmsDbUser.AutoSize = true;
+            this.lblVmsDbUser.Location = new System.Drawing.Point(14, 88);
+            this.lblVmsDbUser.Name = "lblVmsDbUser";
+            this.lblVmsDbUser.TabIndex = 18;
+            this.lblVmsDbUser.Text = "Tài khoản";
+            // 
+            // txtVmsDbUser
+            // 
+            this.txtVmsDbUser.Location = new System.Drawing.Point(170, 84);
+            this.txtVmsDbUser.Name = "txtVmsDbUser";
+            this.txtVmsDbUser.Size = new System.Drawing.Size(326, 23);
+            this.txtVmsDbUser.TabIndex = 19;
+            // 
+            // lblVmsDbPassword
+            // 
+            this.lblVmsDbPassword.AutoSize = true;
+            this.lblVmsDbPassword.Location = new System.Drawing.Point(14, 120);
+            this.lblVmsDbPassword.Name = "lblVmsDbPassword";
+            this.lblVmsDbPassword.TabIndex = 20;
+            this.lblVmsDbPassword.Text = "Mật khẩu";
+            // 
+            // txtVmsDbPassword
+            // 
+            this.txtVmsDbPassword.Location = new System.Drawing.Point(170, 116);
+            this.txtVmsDbPassword.Name = "txtVmsDbPassword";
+            this.txtVmsDbPassword.Size = new System.Drawing.Size(326, 23);
+            this.txtVmsDbPassword.TabIndex = 21;
+            this.txtVmsDbPassword.UseSystemPasswordChar = true;
+            // 
+            // grpVmsServer
+            // 
+            this.grpVmsServer.Controls.Add(this.lblVmsHost);
+            this.grpVmsServer.Controls.Add(this.txtVmsHost);
+            this.grpVmsServer.Controls.Add(this.lblVmsPorts);
+            this.grpVmsServer.Controls.Add(this.numVmsApiPort);
+            this.grpVmsServer.Controls.Add(this.numVmsRecordPort);
+            this.grpVmsServer.Controls.Add(this.lblVmsUser);
+            this.grpVmsServer.Controls.Add(this.txtVmsUser);
+            this.grpVmsServer.Controls.Add(this.lblVmsPassword);
+            this.grpVmsServer.Controls.Add(this.txtVmsPassword);
+            this.grpVmsServer.Location = new System.Drawing.Point(8, 170);
+            this.grpVmsServer.Name = "grpVmsServer";
+            this.grpVmsServer.Size = new System.Drawing.Size(516, 154);
+            this.grpVmsServer.TabIndex = 22;
+            this.grpVmsServer.TabStop = false;
+            this.grpVmsServer.Text = "Máy ghi hình VMS";
+            // 
+            // lblVmsHost
+            // 
+            this.lblVmsHost.AutoSize = true;
+            this.lblVmsHost.Location = new System.Drawing.Point(14, 24);
+            this.lblVmsHost.Name = "lblVmsHost";
+            this.lblVmsHost.TabIndex = 23;
+            this.lblVmsHost.Text = "Địa chỉ mặc định";
+            // 
+            // txtVmsHost
+            // 
+            this.txtVmsHost.Location = new System.Drawing.Point(170, 20);
+            this.txtVmsHost.Name = "txtVmsHost";
+            this.txtVmsHost.Size = new System.Drawing.Size(326, 23);
+            this.txtVmsHost.TabIndex = 24;
+            // 
+            // lblVmsPorts
+            // 
+            this.lblVmsPorts.AutoSize = true;
+            this.lblVmsPorts.Location = new System.Drawing.Point(14, 56);
+            this.lblVmsPorts.Name = "lblVmsPorts";
+            this.lblVmsPorts.TabIndex = 25;
+            this.lblVmsPorts.Text = "Cổng API, cổng file";
+            // 
+            // numVmsApiPort
+            // 
+            this.numVmsApiPort.Location = new System.Drawing.Point(170, 52);
+            this.numVmsApiPort.Maximum = new decimal(new int[] {
+            65535,
+            0,
+            0,
+            0});
+            this.numVmsApiPort.Minimum = new decimal(new int[] {
+            1,
+            0,
+            0,
+            0});
+            this.numVmsApiPort.Name = "numVmsApiPort";
+            this.numVmsApiPort.Size = new System.Drawing.Size(80, 23);
+            this.numVmsApiPort.TabIndex = 26;
+            this.numVmsApiPort.Value = new decimal(new int[] {
+            10243,
+            0,
+            0,
+            0});
+            // 
+            // numVmsRecordPort
+            // 
+            this.numVmsRecordPort.Location = new System.Drawing.Point(260, 52);
+            this.numVmsRecordPort.Maximum = new decimal(new int[] {
+            65535,
+            0,
+            0,
+            0});
+            this.numVmsRecordPort.Minimum = new decimal(new int[] {
+            1,
+            0,
+            0,
+            0});
+            this.numVmsRecordPort.Name = "numVmsRecordPort";
+            this.numVmsRecordPort.Size = new System.Drawing.Size(80, 23);
+            this.numVmsRecordPort.TabIndex = 27;
+            this.numVmsRecordPort.Value = new decimal(new int[] {
+            10248,
+            0,
+            0,
+            0});
+            // 
+            // lblVmsUser
+            // 
+            this.lblVmsUser.AutoSize = true;
+            this.lblVmsUser.Location = new System.Drawing.Point(14, 88);
+            this.lblVmsUser.Name = "lblVmsUser";
+            this.lblVmsUser.TabIndex = 28;
+            this.lblVmsUser.Text = "Tài khoản";
+            // 
+            // txtVmsUser
+            // 
+            this.txtVmsUser.Location = new System.Drawing.Point(170, 84);
+            this.txtVmsUser.Name = "txtVmsUser";
+            this.txtVmsUser.Size = new System.Drawing.Size(326, 23);
+            this.txtVmsUser.TabIndex = 29;
+            // 
+            // lblVmsPassword
+            // 
+            this.lblVmsPassword.AutoSize = true;
+            this.lblVmsPassword.Location = new System.Drawing.Point(14, 120);
+            this.lblVmsPassword.Name = "lblVmsPassword";
+            this.lblVmsPassword.TabIndex = 30;
+            this.lblVmsPassword.Text = "Mật khẩu";
+            // 
+            // txtVmsPassword
+            // 
+            this.txtVmsPassword.Location = new System.Drawing.Point(170, 116);
+            this.txtVmsPassword.Name = "txtVmsPassword";
+            this.txtVmsPassword.Size = new System.Drawing.Size(326, 23);
+            this.txtVmsPassword.TabIndex = 31;
+            this.txtVmsPassword.UseSystemPasswordChar = true;
+            // 
+            // tabServers
+            // 
+            this.tabServers.Controls.Add(this.grpElastic);
+            this.tabServers.Controls.Add(this.grpImage);
+            this.tabServers.BackColor = System.Drawing.Color.White;
+            this.tabServers.Location = new System.Drawing.Point(4, 24);
+            this.tabServers.Name = "tabServers";
+            this.tabServers.Padding = new System.Windows.Forms.Padding(3);
+            this.tabServers.Size = new System.Drawing.Size(532, 332);
+            this.tabServers.TabIndex = 32;
+            this.tabServers.Text = "ElasticSearch và máy chủ ảnh";
+            // 
+            // grpElastic
+            // 
+            this.grpElastic.Controls.Add(this.lblElasticUri);
+            this.grpElastic.Controls.Add(this.txtElasticUri);
+            this.grpElastic.Controls.Add(this.lblElasticUser);
+            this.grpElastic.Controls.Add(this.txtElasticUser);
+            this.grpElastic.Controls.Add(this.lblElasticPassword);
+            this.grpElastic.Controls.Add(this.txtElasticPassword);
+            this.grpElastic.Controls.Add(this.lblElasticFingerprint);
+            this.grpElastic.Controls.Add(this.txtElasticFingerprint);
+            this.grpElastic.Location = new System.Drawing.Point(8, 8);
+            this.grpElastic.Name = "grpElastic";
+            this.grpElastic.Size = new System.Drawing.Size(516, 154);
+            this.grpElastic.TabIndex = 33;
+            this.grpElastic.TabStop = false;
+            this.grpElastic.Text = "ElasticSearch";
+            // 
+            // lblElasticUri
+            // 
+            this.lblElasticUri.AutoSize = true;
+            this.lblElasticUri.Location = new System.Drawing.Point(14, 24);
+            this.lblElasticUri.Name = "lblElasticUri";
+            this.lblElasticUri.TabIndex = 34;
+            this.lblElasticUri.Text = "Địa chỉ (http://máy:cổng)";
+            // 
+            // txtElasticUri
+            // 
+            this.txtElasticUri.Location = new System.Drawing.Point(170, 20);
+            this.txtElasticUri.Name = "txtElasticUri";
+            this.txtElasticUri.Size = new System.Drawing.Size(326, 23);
+            this.txtElasticUri.TabIndex = 35;
+            // 
+            // lblElasticUser
+            // 
+            this.lblElasticUser.AutoSize = true;
+            this.lblElasticUser.Location = new System.Drawing.Point(14, 56);
+            this.lblElasticUser.Name = "lblElasticUser";
+            this.lblElasticUser.TabIndex = 36;
+            this.lblElasticUser.Text = "Tài khoản";
+            // 
+            // txtElasticUser
+            // 
+            this.txtElasticUser.Location = new System.Drawing.Point(170, 52);
+            this.txtElasticUser.Name = "txtElasticUser";
+            this.txtElasticUser.Size = new System.Drawing.Size(326, 23);
+            this.txtElasticUser.TabIndex = 37;
+            // 
+            // lblElasticPassword
+            // 
+            this.lblElasticPassword.AutoSize = true;
+            this.lblElasticPassword.Location = new System.Drawing.Point(14, 88);
+            this.lblElasticPassword.Name = "lblElasticPassword";
+            this.lblElasticPassword.TabIndex = 38;
+            this.lblElasticPassword.Text = "Mật khẩu";
+            // 
+            // txtElasticPassword
+            // 
+            this.txtElasticPassword.Location = new System.Drawing.Point(170, 84);
+            this.txtElasticPassword.Name = "txtElasticPassword";
+            this.txtElasticPassword.Size = new System.Drawing.Size(326, 23);
+            this.txtElasticPassword.TabIndex = 39;
+            this.txtElasticPassword.UseSystemPasswordChar = true;
+            // 
+            // lblElasticFingerprint
+            // 
+            this.lblElasticFingerprint.AutoSize = true;
+            this.lblElasticFingerprint.Location = new System.Drawing.Point(14, 120);
+            this.lblElasticFingerprint.Name = "lblElasticFingerprint";
+            this.lblElasticFingerprint.TabIndex = 40;
+            this.lblElasticFingerprint.Text = "Vân tay chứng chỉ (https)";
+            // 
+            // txtElasticFingerprint
+            // 
+            this.txtElasticFingerprint.Location = new System.Drawing.Point(170, 116);
+            this.txtElasticFingerprint.Name = "txtElasticFingerprint";
+            this.txtElasticFingerprint.Size = new System.Drawing.Size(326, 23);
+            this.txtElasticFingerprint.TabIndex = 41;
+            // 
+            // grpImage
+            // 
+            this.grpImage.Controls.Add(this.lblImageHost);
+            this.grpImage.Controls.Add(this.txtImageHost);
+            this.grpImage.Controls.Add(this.numImagePort);
+            this.grpImage.Location = new System.Drawing.Point(8, 170);
+            this.grpImage.Name = "grpImage";
+            this.grpImage.Size = new System.Drawing.Size(516, 58);
+            this.grpImage.TabIndex = 42;
+            this.grpImage.TabStop = false;
+            this.grpImage.Text = "Máy chủ ảnh";
+            // 
+            // lblImageHost
+            // 
+            this.lblImageHost.AutoSize = true;
+            this.lblImageHost.Location = new System.Drawing.Point(14, 24);
+            this.lblImageHost.Name = "lblImageHost";
+            this.lblImageHost.TabIndex = 43;
+            this.lblImageHost.Text = "Địa chỉ, cổng";
+            // 
+            // txtImageHost
+            // 
+            this.txtImageHost.Location = new System.Drawing.Point(170, 20);
+            this.txtImageHost.Name = "txtImageHost";
+            this.txtImageHost.Size = new System.Drawing.Size(236, 23);
+            this.txtImageHost.TabIndex = 44;
+            // 
+            // numImagePort
+            // 
+            this.numImagePort.Location = new System.Drawing.Point(416, 20);
+            this.numImagePort.Maximum = new decimal(new int[] {
+            65535,
+            0,
+            0,
+            0});
+            this.numImagePort.Minimum = new decimal(new int[] {
+            1,
+            0,
+            0,
+            0});
+            this.numImagePort.Name = "numImagePort";
+            this.numImagePort.Size = new System.Drawing.Size(80, 23);
+            this.numImagePort.TabIndex = 45;
+            this.numImagePort.Value = new decimal(new int[] {
+            85,
+            0,
+            0,
+            0});
+            // 
+            // lblKetQua
+            // 
+            this.lblKetQua.AutoEllipsis = true;
+            this.lblKetQua.Location = new System.Drawing.Point(14, 376);
+            this.lblKetQua.Name = "lblKetQua";
+            this.lblKetQua.Size = new System.Drawing.Size(532, 48);
+            this.lblKetQua.TabIndex = 46;
+            // 
+            // pnlFooter
+            // 
+            this.pnlFooter.Controls.Add(this.btnTest);
+            this.pnlFooter.Controls.Add(this.btnSave);
+            this.pnlFooter.Controls.Add(this.btnCancel);
+            this.pnlFooter.BackColor = System.Drawing.Color.FromArgb(240, 240, 240);
+            this.pnlFooter.Dock = System.Windows.Forms.DockStyle.Bottom;
+            this.pnlFooter.Location = new System.Drawing.Point(0, 430);
+            this.pnlFooter.Name = "pnlFooter";
+            this.pnlFooter.Size = new System.Drawing.Size(560, 48);
+            this.pnlFooter.TabIndex = 47;
+            // 
+            // btnTest
+            // 
+            this.btnTest.Location = new System.Drawing.Point(14, 10);
+            this.btnTest.Name = "btnTest";
+            this.btnTest.Size = new System.Drawing.Size(130, 27);
+            this.btnTest.TabIndex = 48;
+            this.btnTest.Text = "Kiểm tra kết nối";
+            this.btnTest.UseVisualStyleBackColor = true;
+            this.btnTest.Click += new System.EventHandler(this.btnTest_Click);
+            // 
+            // btnSave
+            // 
+            this.btnSave.Location = new System.Drawing.Point(360, 10);
+            this.btnSave.Name = "btnSave";
+            this.btnSave.Size = new System.Drawing.Size(88, 27);
+            this.btnSave.TabIndex = 49;
+            this.btnSave.Text = "Lưu";
+            this.btnSave.UseVisualStyleBackColor = true;
+            this.btnSave.Click += new System.EventHandler(this.btnSave_Click);
+            // 
+            // btnCancel
+            // 
+            this.btnCancel.Location = new System.Drawing.Point(456, 10);
+            this.btnCancel.Name = "btnCancel";
+            this.btnCancel.Size = new System.Drawing.Size(88, 27);
+            this.btnCancel.TabIndex = 50;
+            this.btnCancel.Text = "Hủy";
+            this.btnCancel.UseVisualStyleBackColor = true;
+            this.btnCancel.DialogResult = System.Windows.Forms.DialogResult.Cancel;
+            // 
+            // frmCauHinhPostgreSQL
+            // 
+            this.AcceptButton = this.btnSave;
+            this.AutoScaleDimensions = new System.Drawing.SizeF(96F, 96F);
+            this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Dpi;
+            this.BackColor = System.Drawing.Color.White;
+            this.CancelButton = this.btnCancel;
+            this.ClientSize = new System.Drawing.Size(560, 478);
+            this.Controls.Add(this.tabs);
+            this.Controls.Add(this.lblKetQua);
+            this.Controls.Add(this.pnlFooter);
+            this.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.ForeColor = System.Drawing.Color.FromArgb(33, 43, 60);
+            this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedDialog;
+            this.MaximizeBox = false;
+            this.MinimizeBox = false;
+            this.Name = "frmCauHinhPostgreSQL";
+            this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
+            this.Text = "Cấu hình cơ sở dữ liệu";
+            this.Load += new System.EventHandler(this.frmCauHinhPostgreSQL_Load);
+            this.tabs.ResumeLayout(false);
+            this.tabDatabase.ResumeLayout(false);
+            this.tabDatabase.PerformLayout();
+            this.tabVms.ResumeLayout(false);
+            this.tabVms.PerformLayout();
+            this.grpVmsDatabase.ResumeLayout(false);
+            this.grpVmsDatabase.PerformLayout();
+            this.grpVmsServer.ResumeLayout(false);
+            this.grpVmsServer.PerformLayout();
+            this.tabServers.ResumeLayout(false);
+            this.tabServers.PerformLayout();
+            this.grpElastic.ResumeLayout(false);
+            this.grpElastic.PerformLayout();
+            this.grpImage.ResumeLayout(false);
+            this.grpImage.PerformLayout();
+            this.pnlFooter.ResumeLayout(false);
+            ((System.ComponentModel.ISupportInitialize)(this.numPort)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.numVmsDbPort)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.numVmsApiPort)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.numVmsRecordPort)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.numImagePort)).EndInit();
+            this.ResumeLayout(false);
+
+        }
+
+        #endregion
+
+        private System.Windows.Forms.TabControl tabs;
+        private System.Windows.Forms.TabPage tabDatabase;
+        private System.Windows.Forms.Label lblServer;
+        private System.Windows.Forms.TextBox txtServer;
+        private System.Windows.Forms.NumericUpDown numPort;
+        private System.Windows.Forms.Label lblDatabase;
+        private System.Windows.Forms.TextBox txtDatabase;
+        private System.Windows.Forms.Label lblUser;
+        private System.Windows.Forms.TextBox txtUser;
+        private System.Windows.Forms.Label lblPassword;
+        private System.Windows.Forms.TextBox txtPassword;
+        private System.Windows.Forms.TabPage tabVms;
+        private System.Windows.Forms.GroupBox grpVmsDatabase;
+        private System.Windows.Forms.Label lblVmsDbHost;
+        private System.Windows.Forms.TextBox txtVmsDbHost;
+        private System.Windows.Forms.NumericUpDown numVmsDbPort;
+        private System.Windows.Forms.Label lblVmsDbName;
+        private System.Windows.Forms.TextBox txtVmsDbName;
+        private System.Windows.Forms.Label lblVmsDbUser;
+        private System.Windows.Forms.TextBox txtVmsDbUser;
+        private System.Windows.Forms.Label lblVmsDbPassword;
+        private System.Windows.Forms.TextBox txtVmsDbPassword;
+        private System.Windows.Forms.GroupBox grpVmsServer;
+        private System.Windows.Forms.Label lblVmsHost;
+        private System.Windows.Forms.TextBox txtVmsHost;
+        private System.Windows.Forms.Label lblVmsPorts;
+        private System.Windows.Forms.NumericUpDown numVmsApiPort;
+        private System.Windows.Forms.NumericUpDown numVmsRecordPort;
+        private System.Windows.Forms.Label lblVmsUser;
+        private System.Windows.Forms.TextBox txtVmsUser;
+        private System.Windows.Forms.Label lblVmsPassword;
+        private System.Windows.Forms.TextBox txtVmsPassword;
+        private System.Windows.Forms.TabPage tabServers;
+        private System.Windows.Forms.GroupBox grpElastic;
+        private System.Windows.Forms.Label lblElasticUri;
+        private System.Windows.Forms.TextBox txtElasticUri;
+        private System.Windows.Forms.Label lblElasticUser;
+        private System.Windows.Forms.TextBox txtElasticUser;
+        private System.Windows.Forms.Label lblElasticPassword;
+        private System.Windows.Forms.TextBox txtElasticPassword;
+        private System.Windows.Forms.Label lblElasticFingerprint;
+        private System.Windows.Forms.TextBox txtElasticFingerprint;
+        private System.Windows.Forms.GroupBox grpImage;
+        private System.Windows.Forms.Label lblImageHost;
+        private System.Windows.Forms.TextBox txtImageHost;
+        private System.Windows.Forms.NumericUpDown numImagePort;
+        private System.Windows.Forms.Label lblKetQua;
+        private System.Windows.Forms.Panel pnlFooter;
+        private System.Windows.Forms.Button btnTest;
+        private System.Windows.Forms.Button btnSave;
+        private System.Windows.Forms.Button btnCancel;
+    }
+}

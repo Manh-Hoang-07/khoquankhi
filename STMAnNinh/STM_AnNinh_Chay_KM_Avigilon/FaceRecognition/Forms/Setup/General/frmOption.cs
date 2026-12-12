@@ -1,0 +1,853 @@
+﻿using System;
+using System.Collections.Generic;
+using System.ComponentModel;
+using System.Data;
+using System.Drawing;
+using System.Text;
+using System.Windows.Forms;
+using SilverSea.Untilities;
+
+using System.Linq;
+using Newtonsoft.Json;
+using System.Globalization;
+using System.IO;
+using System.Threading;
+using System.Runtime.InteropServices;
+using STM_AnNinh.Core;
+using STM_AnNinh.Forms.Main;
+using STM_AnNinh.Forms.Setup.Notifications;
+using STM_AnNinh.Core.Common;
+
+namespace STM_AnNinh.Forms.Setup.General
+{
+    public partial class tblOption : Form
+    {
+        #region constructor
+        public tblOption()
+        {
+            InitializeComponent();
+
+            bool en = StaticPool.language == "en-US";
+            lblMqSection.Text = en ? "Event server (MQ)" : "Máy chủ sự kiện (MQ)";
+            lblServiceSection.Text = en ? "AI services" : "Service AI";
+            lblColService.Text = "Service";
+            lblColIP.Text = en ? "Server IP" : "IP máy chủ";
+            lblColPort.Text = en ? "Port" : "Cổng";
+            lblColKey.Text = en ? "Activation key" : "Khóa kích hoạt";
+            lblColPath.Text = en ? "Program path" : "Đường dẫn chương trình";
+            label50.Text = en ? "Server IP" : "IP máy chủ";
+            label46.Text = en ? "Port" : "Cổng";
+            lblSvcKM.Text = en ? "Face recognition (local)" : "Nhận dạng khuôn mặt (máy local)";
+            lblSvcEMO.Text = en ? "Beard & glasses" : "Nhận dạng râu, kính";
+            lblSvcHEAD.Text = en ? "Person, head" : "Người, đầu người";
+            lblSvcWEAPON.Text = en ? "Weapon, smoke, fire" : "Vũ khí, khói, cháy";
+            lblSvcFIGHT.Text = en ? "Fighting" : "Đánh nhau";
+            lblSvcPOSE.Text = en ? "Skeleton (pose)" : "Khung xương";
+            lblSvcPLATE.Text = en ? "License plate" : "Biển số";
+            var tip = new ToolTip();
+            foreach (var b in new[] { btnFaceKey, btnFaceEmotionKey, btnHeadKey, btnVuKhiKey, btnDanhNhauKey, btnPoseKey, btnBienSoKey })
+                tip.SetToolTip(b, en ? "Get key from the service" : "Lấy khóa từ service");
+            foreach (var b in new[] { btnBrowseFacePath, btnBrowseEmotionPath, btnBrowseHeadPath, btnBrowseVuKhiPath, btnBrowsDanhNhauPath, btnBrowsePosePath, btnBrowseBienSoPath })
+                tip.SetToolTip(b, en ? "Browse..." : "Chọn đường dẫn...");
+            foreach (var row in new Control[] { groupBoxKM, groupBoxRauKinh, groupBoxNguoi, groupBoxKhoiChayVuKhi, groupBoxDanhNhau, groupBoxKhungXuong, groupBoxBienSo, groupBox12 })
+                row.Paint += (s2, e2) =>
+                {
+                    var c = (Control)s2;
+                    using (var p = new Pen(Color.FromArgb(232, 236, 242)))
+                        e2.Graphics.DrawLine(p, 0, c.Height - 1, c.Width, c.Height - 1);
+                };
+
+            if (StaticPool.isCoKhuonMat)
+            {
+                groupBoxKM.Visible = true;
+                groupBoxRauKinh.Visible = true;
+            }
+            else
+            {
+                // không có khuôn mặt -> ẩn tab "Nhận dạng" (chỉ chứa cài đặt khuôn mặt)
+                tabElasticSearch.TabPages.Remove(tabPage2);
+            }
+            if (StaticPool.isCoBienSo)
+            {
+                groupBoxBienSo.Visible = true;
+            }
+
+            // "Kích cỡ các vùng hiển thị": ẩn ô Khuôn mặt / Biển số nếu không dùng
+            label61.Visible = numValKhuonMat.Visible = StaticPool.isCoKhuonMat;
+            label62.Visible = numValBienSo.Visible = StaticPool.isCoBienSo;
+            panel8.Visible = StaticPool.isCoKhuonMat || StaticPool.isCoBienSo;
+            if (!StaticPool.isCoKhuonMat && StaticPool.isCoBienSo)
+            {
+                // dồn ô Biển số sang vị trí của ô Khuôn mặt (bên trái)
+                label62.Location = label61.Location;
+                numValBienSo.Location = numValKhuonMat.Location;
+            }
+            // "An ninh" trong Kích cỡ các vùng hiển thị: ẩn khi tắt hết chức năng an ninh
+            panel1.Visible = StaticPool.isCoAnNinh;
+            if (StaticPool.isCoVungCam || StaticPool.isCoDamDong || StaticPool.isCoDanhNhau || StaticPool.isCoNguoiRoiViTri || StaticPool.isCoNga)
+            {
+                groupBoxNguoi.Visible = true;
+                if (StaticPool.isCoDanhNhau)
+                {
+                    groupBoxDanhNhau.Visible = true;
+                }
+            }
+            if (StaticPool.isCoVuKhi || StaticPool.isCoKhoiChay || StaticPool.isCoCamChe)
+            {
+                groupBoxKhoiChayVuKhi.Visible = true;
+            }
+        }
+        #endregion
+
+        #region close
+        private void btnClose_Click(object sender, EventArgs e)
+        {
+            this.Close();
+        }
+        #endregion
+
+        #region form load
+        private void frmOption_Load(object sender, EventArgs e)
+        {
+            try
+            {
+                tabElasticSearch.TabPages.Remove(tabPageElasticSearch);
+                StaticPool.SetValue(numTGDemNguocCanhBao, AppState.configs.thoiGianHienCanhBaoPopup);
+                chkHienThiPopup.Checked = AppState.configs.hienThiPopup;
+                chkPhatAmThanh.Checked = AppState.configs.phatAmThanh;
+                txtIPMayTinh.Text = AppState.configs.ipMayTinh;
+                // permission to save settings
+                btnSave.Enabled = AppState.configs.Can("system.option");
+
+                // khởi động cùng với windows
+                chkAutoStartWithWindows.Checked = SystemUntils.IsProgramStartWithWindows(STM_AnNinh.Core.Common.Edition.InstanceName);
+                // cho phép người sử dụng thu nhỏ chương trình xuống khay hệ thống
+                chkPermitMaxMinProgram.Checked = AppState.configs.isLockMaxMinProgram;
+                chkKhoiDongLaiPMLuc0Gio.Checked = AppState.configs.isKhoiDongLaiPMLuc0Gio;
+                LoadNotifyChannelFlags();
+
+                StaticPool.SetValue(numNDTDKhuonMat, AppState.configs.timerNDKM);
+
+                #region company info
+                groupBoxCompany.Enabled = StaticPool.isMaster;
+                txtCompanyName.ReadOnly = txtCompanyAddress.ReadOnly = StaticPool.isDemo;
+                btnOpenLogoFile.Enabled = !StaticPool.isDemo;
+                // hiển thị đúng giá trị đã lưu (kể cả rỗng), không tự điền lại giá trị mặc định
+                txtCompanyName.Text = AppState.configs.companyName;
+                txtCompanyAddress.Text = AppState.configs.companyAddress;
+                txtWebsite.Text = AppState.configs.companyWebsite;
+                txtTel.Text = AppState.configs.companyTel;
+
+                txtCompanyAddressReport.Text = AppState.configs.companyAddressReport;
+                txtCompanyNameReport.Text = AppState.configs.companyNameReport;
+
+                if (AppState.configs.logoCompanyImage != null)
+                {
+                    picCompanyLogo.Image = AppState.configs.logoCompanyImage;
+                }
+                else
+                {
+                    picCompanyLogo.Image = Properties.Resources.oemlogo;
+                }
+
+                #endregion
+
+                #region thông tin Option
+                // thông tin về thời gian hiện thị ảnh sau khi quẹt thẻ
+
+                StaticPool.SetValue(numSoBanGhiPhanTrang, AppState.configs.soBanGhiPhanTrang);
+
+                StaticPool.SetValue(numTGGomNhom, AppState.configs.tgGomNhom);
+        
+                StaticPool.SetValue(numNguongScoreThapNhat, (decimal)AppState.configs.nguongScoreThapNhat);
+                StaticPool.SetValue(numNguongScoreCaoNhat, (decimal)AppState.configs.nguongScoreCaoNhat);
+                StaticPool.SetValue(trackBar1, AppState.configs.nguongChonTrackbarDoiChieu);
+                if(AppState.configs.nguongChonTrackbarDoiChieu2 > 0)
+                {
+                    StaticPool.SetValue(trackBar2, AppState.configs.nguongChonTrackbarDoiChieu2);
+                }
+
+                StaticPool.SetValue(numDoRongKMNguong2, AppState.configs.doRongKMNguong2);
+
+                StaticPool.SetValue(numGHKetQuaTrongElasticSearch, AppState.configs.ghKetQuaTrongElasticSearch);
+                StaticPool.SetValue(numSoThangLuuDuLieuFaceSearch, AppState.configs.soThangLuuDuLieuFaceSearch);
+                chkGomNhomDoiChieuGiong.Checked = AppState.configs.isGomNhomDoiChieuGiong;
+                chkGomNhomDoiChieuKhac.Checked = AppState.configs.isGomNhomDoiChieuKhac;
+                chkCanhBaoFormat.Checked = AppState.configs.isCanhBaoFormat;
+                StaticPool.SetValue(numScoreGHGomNhomNguoiLa, (decimal)AppState.configs.diemGHGomNhomDoiChieuKhac);
+                chkTuoiGioiTinh.Checked = AppState.configs.isTuoiGioiTinh;
+                chkHienKemAnhDK.Checked = AppState.configs.isHienKemAnhDangKy;
+                chkDatNguongRiengChoMatRoNet.Checked = AppState.configs.isDatNguongRiengChoMatRoNet;
+                panel2.Enabled = chkDatNguongRiengChoMatRoNet.Checked;
+                chkFaceEmotion.Checked = AppState.configs.isFaceEmotion;
+                chkFaceKhauTrang.Checked = AppState.configs.isFaceKhauTrangKinhRau;
+           
+                chkDaySuKienLenMQTT.Checked = AppState.configs.thongTinMQTTServer.isSuDungMQTT;
+                txtIPServerMQ.Text = AppState.configs.thongTinMQTTServer.serverIP;
+                StaticPool.SetValue(numPortServerMQ, AppState.configs.thongTinMQTTServer.serverPort);
+
+                StaticPool.SetValue(numGHSoHangDoiGuiDenAi, AppState.configs.gioiHanSoHangDoiGuiDenAi);
+                StaticPool.SetValue(numGioiHanTongThoiGianAi, AppState.configs.gioiHanTongThoiGianNhanDang);
+                #endregion
+
+                #region xoa du lieu cu
+                switch (AppState.configs.CheDoXoaDuLieu)
+                {
+                    case 0:
+                        radKhongXoa.Checked = true;
+                        break;
+                    case 1:
+                        radXoaTheoNgay.Checked = true;
+                        break;
+                    case 2:
+                        radXoaTran.Checked = true;
+                        break;
+                }
+
+                StaticPool.SetValue(numSoNgayXoaDuLieuTuDong, AppState.configs.soNgayTuDongXoaDuLieu);
+                if (AppState.configs.dungLuongXoaTran <= 0)
+                    AppState.configs.dungLuongXoaTran = 1;
+
+                StaticPool.SetValue(numDungLuongXoaTran, AppState.configs.dungLuongXoaTran);
+                #endregion
+
+                StaticPool.SetValue(numSoKMCanhBaoHienThi, AppState.configs.soKMCanhBaoHienThi);
+                StaticPool.SetValue(numSoKMXuLyHienThi, AppState.configs.soKMXuLyHienThi);
+
+                #region ai server
+                StaticPool.SetValue(numCongServiceKhauTrang, AppState.configs.congServiceKhauTrang);
+
+                txtAPIFaceIP.Text = AppState.configs.apiFaceIP;
+                StaticPool.SetValue(numAPIFacePort, AppState.configs.apiFacePort);
+                txtAPIFaceKey.Text = AppState.configs.apiFaceKey;
+                if (!string.IsNullOrEmpty(AppState.configs.apiFacePath))
+                    txtFacePath.Text = AppState.configs.apiFacePath;
+
+                txtAPIFaceEmotionIP.Text = AppState.configs.apiFaceEmotionIP;
+                StaticPool.SetValue(numAPIFaceEmotionPort, AppState.configs.apiFaceEmotionPort);
+                txtAPIFaceEmotionKey.Text = AppState.configs.apiFaceEmotionKey;
+                if (!string.IsNullOrEmpty(AppState.configs.apiFaceEmotionPath))
+                    txtFaceEmotionPath.Text = AppState.configs.apiFaceEmotionPath;
+
+                txtAPIHeadIP.Text = AppState.configs.apiHeadIP;
+                StaticPool.SetValue(numAPIHeadPort, AppState.configs.apiHeadPort);
+                txtAPIHeadKey.Text = AppState.configs.apiHeadKey;
+                if (!string.IsNullOrEmpty(AppState.configs.apiHeadPath))
+                    txtHeadPath.Text = AppState.configs.apiHeadPath;
+
+                txtAPIVuKhiIP.Text = AppState.configs.apiVuKhiIP;
+                StaticPool.SetValue(numAPIVuKhiPort, AppState.configs.apiVuKhiPort);
+                txtAPIVuKhiKey.Text = AppState.configs.apiVuKhiKey;
+                if (!string.IsNullOrEmpty(AppState.configs.apiVuKhiPath))
+                    txtVuKhiPath.Text = AppState.configs.apiVuKhiPath;
+
+                txtAPIDanhNhauIP.Text = AppState.configs.apiDanhNhauIP;
+                StaticPool.SetValue(numAPIDanhNhauPort, AppState.configs.apiDanhNhauPort);
+                txtAPIDanhNhauKey.Text = AppState.configs.apiDanhNhauKey;
+                if (!string.IsNullOrEmpty(AppState.configs.apiDanhNhauPath))
+                    txtDanhNhauPath.Text = AppState.configs.apiDanhNhauPath;
+
+                txtAPIPoseIP.Text = AppState.configs.apiPoseIP;
+                StaticPool.SetValue(numAPIPosePort, AppState.configs.apiPosePort);
+                txtAPIPoseKey.Text = AppState.configs.apiPoseKey;
+                if (!string.IsNullOrEmpty(AppState.configs.apiPosePath))
+                    txtPosePath.Text = AppState.configs.apiPosePath;
+
+                txtAPIBienSoIP.Text = AppState.configs.apiBienSoIP;
+                StaticPool.SetValue(numAPIBienSoPort, AppState.configs.apiBienSoPort);
+                txtAPIBienSoKey.Text = AppState.configs.apiBienSoKey;
+                if (!string.IsNullOrEmpty(AppState.configs.apiBienSoPath))
+                    txtBienSoPath.Text = AppState.configs.apiBienSoPath;
+                #endregion
+
+                StaticPool.SetValue(numValCamera, Convert.ToDecimal(AppState.configs.rongPanelCamera));
+   
+                StaticPool.SetValue(numValDoiTuong, Convert.ToDecimal(AppState.configs.caoPanelDoiTuong));
+                StaticPool.SetValue(numValKhuonMat, Convert.ToDecimal(AppState.configs.rongPanelKhuonMat));
+                StaticPool.SetValue(numValBienSo, Convert.ToDecimal(AppState.configs.rongPanelBienSo));
+
+                StaticPool.SetValue(numValDamDong, 100 - Convert.ToDecimal(AppState.configs.rongPanelBienSo) - Convert.ToDecimal(AppState.configs.rongPanelKhuonMat));
+
+                // lưới video của máy xử lý này (tbl_machine_layouts)
+                StaticPool.SetValue(numSoHangLuoi, AppState.configs.soHangLuoiCamera);
+                StaticPool.SetValue(numSoCotLuoi, AppState.configs.soCotLuoiCamera);
+                CapNhatGoiYLuoi();
+
+                labelImageFolder.Text = Configuration.imageFolder;
+
+                DriveInfo dri = new DriveInfo(Configuration.imageFolder);
+                double freeSpaceInGB = (double)dri.AvailableFreeSpace / 1024.0 / 1024.0 / 1024.0;
+                labelFreeSpace.Text = "Trống: " + freeSpaceInGB.ToString("F2") + " (GB)";
+
+                trackBar1_Scroll(null, null);
+                trackBar2_Scroll(null, null);
+                panel1.Visible = StaticPool.isCoAnNinh;
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.ToString());
+            }
+        }
+        #endregion
+
+        #region thông báo Email / Zalo / SMS
+        // Ô tích = bật/tắt kênh (lưu trong CSDL: tbl_notify_channel_config, khóa "enabled"; máy gửi đọc để quyết định gửi).
+        // Nút "Thiết lập" bên cạnh mở form cấu hình riêng của kênh đó; người nhận khai báo ở Dữ liệu → Người nhận cảnh báo.
+        private void LoadNotifyChannelFlags()
+        {
+            try
+            {
+                var db = AppState.configs.db;
+                chkSMS.Checked = false;   // kênh SMS đang ẩn: lưu lại thì tắt SMS
+                chkEmail.Checked = NotifyConfigStore.IsEnabled(db, NotifyConfigStore.Email);
+                chkZalo.Checked = NotifyConfigStore.IsEnabled(db, NotifyConfigStore.Zalo);
+                chkSpeaker.Checked = NotifyConfigStore.IsEnabled(db, NotifyConfigStore.Speaker);
+            }
+            catch (Exception)
+            {
+                // Chưa kết nối được CSDL: không chặn mở form Tùy chọn.
+            }
+        }
+
+        private void SaveNotifyChannelFlags()
+        {
+            try
+            {
+                var db = AppState.configs.db;
+                NotifyConfigStore.SetEnabled(db, NotifyConfigStore.Sms, chkSMS.Checked);
+                NotifyConfigStore.SetEnabled(db, NotifyConfigStore.Email, chkEmail.Checked);
+                NotifyConfigStore.SetEnabled(db, NotifyConfigStore.Zalo, chkZalo.Checked);
+                NotifyConfigStore.SetEnabled(db, NotifyConfigStore.Speaker, chkSpeaker.Checked);
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Không lưu được bật/tắt kênh thông báo: " + ex.Message, "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+            }
+        }
+
+        private void chkSMS_CheckedChanged(object sender, EventArgs e) { btnSMS.Visible = chkSMS.Checked; }
+        private void chkEmail_CheckedChanged(object sender, EventArgs e) { btnEmail.Visible = chkEmail.Checked; }
+        private void chkZalo_CheckedChanged(object sender, EventArgs e) { btnZalo.Visible = chkZalo.Checked; }
+        private void chkSpeaker_CheckedChanged(object sender, EventArgs e) { btnSpeaker.Visible = chkSpeaker.Checked; }
+
+        private void btnSpeaker_Click(object sender, EventArgs e)
+        {
+            using (var frm = new frmSpeakerRelays()) frm.ShowDialog(this);
+        }
+
+        private void btnSMS_Click(object sender, EventArgs e)
+        {
+            using (var frm = new frmSmsSettings()) frm.ShowDialog(this);
+        }
+
+        private void btnEmail_Click(object sender, EventArgs e)
+        {
+            using (var frm = new frmEmailSettings()) frm.ShowDialog(this);
+        }
+
+        private void btnZalo_Click(object sender, EventArgs e)
+        {
+            using (var frm = new frmZaloSettings()) frm.ShowDialog(this);
+        }
+        #endregion
+
+        #region form closing
+        private void frmOption_FormClosing(object sender, FormClosingEventArgs e)
+        {
+        }
+        #endregion
+
+        #region save setting
+        private void btnSave_Click(object sender, EventArgs e)
+        {            
+            #region setting 1
+            // khởi động cùng với windows
+            SystemUntils.SetProgramStartWithWindows(STM_AnNinh.Core.Common.Edition.InstanceName, chkAutoStartWithWindows.Checked);
+            // fullscreen
+            AppState.configs.isLockMaxMinProgram = chkPermitMaxMinProgram.Checked;
+            AppState.configs.isKhoiDongLaiPMLuc0Gio = chkKhoiDongLaiPMLuc0Gio.Checked;
+            SaveNotifyChannelFlags();
+
+            AppState.configs.timerNDKM = (int)numNDTDKhuonMat.Value;
+
+            if (radKhongXoa.Checked)
+                AppState.configs.CheDoXoaDuLieu = 0;
+            else if (radXoaTheoNgay.Checked)
+                AppState.configs.CheDoXoaDuLieu = 1;
+            else if (radXoaTran.Checked)
+                AppState.configs.CheDoXoaDuLieu = 2;
+
+            AppState.configs.soNgayTuDongXoaDuLieu = (int)numSoNgayXoaDuLieuTuDong.Value;
+            AppState.configs.dungLuongXoaTran = (int)numDungLuongXoaTran.Value;
+            if (AppState.configs.dungLuongXoaTran > 100) //100gb
+            {
+                string tenOCung = "D";
+                double fullspace = 0;
+                if (AppState.configs.CheckDungLuongFullOCung(tenOCung, ref fullspace))
+                {
+                    double half_FullSpace = fullspace / 2;
+                    if (AppState.configs.dungLuongXoaTran > half_FullSpace)
+                    {
+                        MessageBox.Show(StaticPool.language != "en-US" ? "Dung lượng xóa tràn lớn hơn nửa dung lượng ổ cứng !!!" : "The overflow deletion capacity is larger than half of the hard drive capacity!!!");
+                        AppState.configs.dungLuongXoaTran = (int)half_FullSpace;
+                    }
+                }
+            }
+
+            AppState.configs.soKMCanhBaoHienThi = (int)numSoKMCanhBaoHienThi.Value;
+            AppState.configs.soKMXuLyHienThi = (int)numSoKMXuLyHienThi.Value;
+            AppState.configs.congServiceKhauTrang = (int)numCongServiceKhauTrang.Value;
+
+            AppState.configs.apiFaceIP = txtAPIFaceIP.Text;
+            AppState.configs.apiFacePort = (int)numAPIFacePort.Value;
+            AppState.configs.apiFaceKey = txtAPIFaceKey.Text;
+            AppState.configs.apiFacePath = txtFacePath.Text;
+
+            AppState.configs.apiFaceEmotionIP = txtAPIFaceEmotionIP.Text;
+            AppState.configs.apiFaceEmotionPort = (int)numAPIFaceEmotionPort.Value;
+            AppState.configs.apiFaceEmotionKey = txtAPIFaceEmotionKey.Text;
+            AppState.configs.apiFaceEmotionPath = txtFaceEmotionPath.Text;
+
+            AppState.configs.apiHeadIP = txtAPIHeadIP.Text;
+            AppState.configs.apiHeadPort = (int)numAPIHeadPort.Value;
+            AppState.configs.apiHeadKey = txtAPIHeadKey.Text;
+            AppState.configs.apiHeadPath = txtHeadPath.Text;
+
+            AppState.configs.apiVuKhiIP = txtAPIVuKhiIP.Text;
+            AppState.configs.apiVuKhiPort = (int)numAPIVuKhiPort.Value;
+            AppState.configs.apiVuKhiKey = txtAPIVuKhiKey.Text;
+            AppState.configs.apiVuKhiPath = txtVuKhiPath.Text;
+
+            AppState.configs.apiDanhNhauIP = txtAPIDanhNhauIP.Text;
+            AppState.configs.apiDanhNhauPort = (int)numAPIDanhNhauPort.Value;
+            AppState.configs.apiDanhNhauKey = txtAPIDanhNhauKey.Text;
+            AppState.configs.apiDanhNhauPath = txtDanhNhauPath.Text;
+
+            AppState.configs.apiPoseIP = txtAPIPoseIP.Text;
+            AppState.configs.apiPosePort = (int)numAPIPosePort.Value;
+            AppState.configs.apiPoseKey = txtAPIPoseKey.Text;
+            AppState.configs.apiPosePath = txtPosePath.Text;
+
+            AppState.configs.apiBienSoIP = txtAPIBienSoIP.Text;
+            AppState.configs.apiBienSoPort = (int)numAPIBienSoPort.Value;
+            AppState.configs.apiBienSoKey = txtAPIBienSoKey.Text;
+            AppState.configs.apiBienSoPath = txtBienSoPath.Text;
+
+            AppState.configs.ipMayTinh = txtIPMayTinh.Text;
+            AppState.configs.rongPanelCamera = (double)numValCamera.Value;
+            AppState.configs.rongPanelBienSo = (double)numValBienSo.Value;            
+            AppState.configs.caoPanelDoiTuong = (double)numValDoiTuong.Value;
+            AppState.configs.rongPanelKhuonMat = (double)numValKhuonMat.Value;
+            AppState.configs.soHangLuoiCamera = (int)numSoHangLuoi.Value;
+            AppState.configs.soCotLuoiCamera = (int)numSoCotLuoi.Value;
+            #endregion
+
+            #region các giá trị trong Option
+
+            AppState.configs.soBanGhiPhanTrang = (int)numSoBanGhiPhanTrang.Value;
+            AppState.configs.thoiGianHienCanhBaoPopup = (int)numTGDemNguocCanhBao.Value;
+            AppState.configs.hienThiPopup = chkHienThiPopup.Checked;
+            AppState.configs.phatAmThanh = chkPhatAmThanh.Checked;
+
+            AppState.configs.tgGomNhom = (int)numTGGomNhom.Value;
+            AppState.configs.gioiHanSoHangDoiGuiDenAi = (int)numGHSoHangDoiGuiDenAi.Value;
+            AppState.configs.gioiHanTongThoiGianNhanDang = (int)numGioiHanTongThoiGianAi.Value;
+
+            AppState.configs.nguongScoreThapNhat = (double)numNguongScoreThapNhat.Value;
+            AppState.configs.nguongScoreCaoNhat = (double)numNguongScoreCaoNhat.Value;
+            AppState.configs.nguongChonTrackbarDoiChieu = (int)trackBar1.Value;
+            AppState.configs.nguongChonTrackbarDoiChieu2 = (int)trackBar2.Value;
+            AppState.configs.isDatNguongRiengChoMatRoNet = chkDatNguongRiengChoMatRoNet.Checked;
+            AppState.configs.doRongKMNguong2 = (int)numDoRongKMNguong2.Value;
+
+            AppState.configs.ghKetQuaTrongElasticSearch = (int)numGHKetQuaTrongElasticSearch.Value;
+            AppState.configs.soThangLuuDuLieuFaceSearch = (int)numSoThangLuuDuLieuFaceSearch.Value;
+            AppState.configs.isGomNhomDoiChieuGiong = chkGomNhomDoiChieuGiong.Checked;
+            AppState.configs.isGomNhomDoiChieuKhac = chkGomNhomDoiChieuKhac.Checked;
+            AppState.configs.isCanhBaoFormat = chkCanhBaoFormat.Checked;
+            AppState.configs.diemGHGomNhomDoiChieuKhac = (double)numScoreGHGomNhomNguoiLa.Value;
+            AppState.configs.isTuoiGioiTinh = chkTuoiGioiTinh.Checked;
+            AppState.configs.isHienKemAnhDangKy = chkHienKemAnhDK.Checked;
+            AppState.configs.isFaceEmotion = chkFaceEmotion.Checked;
+            AppState.configs.isFaceKhauTrangKinhRau = chkFaceKhauTrang.Checked;
+   
+            AppState.configs.thongTinMQTTServer.isSuDungMQTT = chkDaySuKienLenMQTT.Checked;
+            AppState.configs.thongTinMQTTServer.serverIP = txtIPServerMQ.Text;
+            AppState.configs.thongTinMQTTServer.serverPort = (int)numPortServerMQ.Value;
+            #endregion
+
+            // update database
+            AppState.configs.SaveAppSettingFile();            
+            AppState.configs.UpdateOption();
+
+            AppState.configs.logoCompanyImage = AppState.configs.resizeImage((Bitmap)picCompanyLogo.Image, 320, 240);
+            AppState.configs.UpdateCompanyInfo(txtCompanyName.Text, txtCompanyAddress.Text, txtTel.Text, txtWebsite.Text, picCompanyLogo.Image, txtCompanyNameReport.Text, txtCompanyAddressReport.Text);
+
+            AppState.configs.UpdateCapNhapThongTin();   
+        }        
+        #endregion
+
+        #region company info
+        private void btnOpenLogoFile_Click(object sender, EventArgs e)
+        {
+            if (openFileDialog.ShowDialog() == System.Windows.Forms.DialogResult.OK)
+            {
+                picCompanyLogo.Image = Image.FromFile(openFileDialog.FileName);
+            }
+        }
+        #endregion
+
+        private void tabControl1_SelectedIndexChanged(object sender, EventArgs e)
+        {
+        }
+
+        private void label37_DoubleClick(object sender, EventArgs e)
+        {
+            panelGioiHanDiemDoiChieu.Visible = !panelGioiHanDiemDoiChieu.Visible;
+        }
+
+        private void trackBar1_MouseUp(object sender, MouseEventArgs e)
+        {
+        }
+
+        private void trackBar1_Scroll(object sender, EventArgs e)
+        {
+            lblNguongChinhXac.Text = trackBar1.Value.ToString() + "%";
+            double tempNguongChinhXac= (trackBar1.Value * AppState.configs.ptdt_a + AppState.configs.ptdt_b) * 0.01;
+            lblScoreQuydoi.Text = "[Score: " + tempNguongChinhXac.ToString() + " ] ";
+        }
+
+        private void btnDiemMacDinh_Click(object sender, EventArgs e)
+        {
+            StaticPool.SetValue(trackBar1, 53);
+            lblNguongChinhXac.Text = trackBar1.Value.ToString() + "%";
+            double tempNguongChinhXac = (trackBar1.Value * AppState.configs.ptdt_a + AppState.configs.ptdt_b) * 0.01;
+            lblScoreQuydoi.Text = "[Score: " + tempNguongChinhXac.ToString() + " ] ";
+        }
+
+        private void btnDiemMacDinh2_Click(object sender, EventArgs e)
+        {
+            StaticPool.SetValue(trackBar2, 57);
+            lblNguongChinhXac2.Text = trackBar2.Value.ToString() + "%";
+            double tempNguongChinhXac = (trackBar2.Value * AppState.configs.ptdt_a + AppState.configs.ptdt_b) * 0.01;
+            lblScoreQuydoi2.Text = "[Score: " + tempNguongChinhXac.ToString() + " ] ";
+        }
+
+        private void chkDatNguongRiengChoMatRoNet_CheckedChanged(object sender, EventArgs e)
+        {
+            panel2.Enabled = chkDatNguongRiengChoMatRoNet.Checked;
+        }
+
+        private void trackBar2_Scroll(object sender, EventArgs e)
+        {
+            lblNguongChinhXac2.Text = trackBar2.Value.ToString() + "%";
+            double tempNguongChinhXac = (trackBar2.Value * AppState.configs.ptdt_a + AppState.configs.ptdt_b) * 0.01;
+            lblScoreQuydoi2.Text = "[Score: " + tempNguongChinhXac.ToString() + " ] "; 
+        }
+
+        private void btnFaceKey_Click(object sender, EventArgs e)
+        {
+            try
+            {
+                string server_path = "http://" + txtAPIFaceIP.Text + ":" + numAPIFacePort.Value.ToString() + "/getMacActive";
+                // Goi len server va tra ve ket qua                
+                string retStr = AppState.configs.sendGet(server_path).Trim('"');
+                if (retStr != "")
+                {
+                    string key = "ToiYeuBienBac=" + retStr.ToUpper();
+                    AppState.configs.apiFaceKey = Configuration.Encrypt(key);
+                    txtAPIFaceKey.Text = AppState.configs.apiFaceKey;
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.ToString());
+            }
+        }
+
+        private void numLuoiVideo_ValueChanged(object sender, EventArgs e)
+        {
+            CapNhatGoiYLuoi();
+        }
+
+        // số ô của lưới và cảnh báo khi số camera đang bật nhiều hơn số ô
+        private void CapNhatGoiYLuoi()
+        {
+            int soO = (int)(numSoHangLuoi.Value * numSoCotLuoi.Value);
+            int dangBat = 0;
+            for (int i = 0; i < AppState.configs.cameras.Count; i++)
+                if (AppState.configs.cameras[i].Enable)
+                    dangBat++;
+            // vượt số ô: camera thừa không chạy
+            lblSoOLuoi.Text = "Tối đa" + Environment.NewLine + soO + " camera" +
+                              (dangBat > soO ? Environment.NewLine + "(đang bật " + dangBat + ")" : "");
+            lblSoOLuoi.ForeColor = dangBat > soO ? Color.Firebrick : SystemColors.GrayText;
+        }
+
+        private void btnMacDinh_Click(object sender, EventArgs e)
+        {
+            StaticPool.SetValue(numValCamera, (decimal)18);
+            StaticPool.SetValue(numValDoiTuong, (decimal)20);
+            StaticPool.SetValue(numValKhuonMat, 30);
+            StaticPool.SetValue(numValBienSo, 30);
+            StaticPool.SetValue(numValDamDong, 30);
+        }
+
+        private void btnFaceEmotionKey_Click(object sender, EventArgs e)
+        {
+            try
+            {
+                string server_path = "http://" + txtAPIFaceEmotionIP.Text + ":" + numAPIFaceEmotionPort.Value.ToString() + "/getMacActive";
+                // Goi len server va tra ve ket qua                
+                string retStr = AppState.configs.sendGet(server_path);
+                if (retStr != "")
+                {
+                    string key = "ToiYeuBienBac=" + retStr.ToUpper();
+                    AppState.configs.apiFaceEmotionKey = Configuration.Encrypt(key);
+                    txtAPIFaceEmotionKey.Text = AppState.configs.apiFaceEmotionKey;
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.ToString());
+            }
+        }
+
+        private void btnHeadKey_Click(object sender, EventArgs e)
+        {
+            try
+            {
+                string server_path = "http://" + txtAPIHeadIP.Text + ":" + numAPIHeadPort.Value.ToString() + "/getMacActive";
+                // Goi len server va tra ve ket qua                
+                string retStr = AppState.configs.sendGet(server_path).Trim('"');
+                if (retStr != "")
+                {
+                    string key = "ToiYeuBB_AINX=" + retStr.ToUpper();
+                    AppState.configs.apiHeadKey = Configuration.Encrypt(key);
+                    txtAPIHeadKey.Text = AppState.configs.apiHeadKey;
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.ToString());
+            }
+        }
+
+        private void btnVuKhiKey_Click(object sender, EventArgs e)
+        {
+            try
+            {
+                string server_path = "http://" + txtAPIVuKhiIP.Text + ":" + numAPIVuKhiPort.Value.ToString() + "/getMacActive";
+
+                // Goi len server va tra ve ket qua                
+                string retStr = AppState.configs.sendGet(server_path);
+                if (retStr != "")
+                {
+                    retStr = retStr.Replace("\"", "");
+                    string key = "ToiYeuBB_AIKC=" + retStr.ToUpper();
+                    AppState.configs.apiVuKhiKey = Configuration.Encrypt(key);
+                    txtAPIVuKhiKey.Text = AppState.configs.apiVuKhiKey;
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.ToString());
+            }
+        }
+
+        private void btnDanhNhauKey_Click(object sender, EventArgs e)
+        {
+            try
+            {
+                string server_path = "http://" + txtAPIDanhNhauIP.Text + ":" + numAPIDanhNhauPort.Value.ToString() + "/getMacActive";
+                // Goi len server va tra ve ket qua                
+                string retStr = AppState.configs.sendGet(server_path);
+                if (retStr != "")
+                {
+                    string key = "ToiYeuBienBac=" + retStr.ToUpper();
+                    AppState.configs.apiDanhNhauKey = Configuration.Encrypt(key);
+                    txtAPIDanhNhauKey.Text = AppState.configs.apiDanhNhauKey;
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.ToString());
+            }
+        }
+
+        private void btnPoseKey_Click(object sender, EventArgs e)
+        {
+            try
+            {
+                string server_path = "http://" + txtAPIPoseIP.Text + ":" + numAPIPosePort.Value.ToString() + "/getMacActive";
+                // Goi len server va tra ve ket qua                
+                string retStr = AppState.configs.sendGet(server_path);
+                if (retStr != "")
+                {
+                    string key = "ToiYeuBienBac=" + retStr.ToUpper();
+                    AppState.configs.apiPoseKey = Configuration.Encrypt(key);
+                    txtAPIPoseKey.Text = AppState.configs.apiPoseKey;
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.ToString());
+            }
+        }
+
+        private void btnBienSoKey_Click(object sender, EventArgs e)
+        {
+            try
+            {
+                string server_path = "http://" + txtAPIBienSoIP.Text + ":" + numAPIBienSoPort.Value.ToString() + "/getMacActive";
+                // Goi len server va tra ve ket qua                
+                string retStr = AppState.configs.sendGet(server_path);
+                if (retStr != "")
+                {
+                    string key = "ToiYeuBienBac=" + retStr.ToUpper();
+                    AppState.configs.apiBienSoKey = Configuration.Encrypt(key);
+                    txtAPIBienSoKey.Text = AppState.configs.apiBienSoKey;
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.ToString());
+            }
+        }
+
+        private void label37_Click(object sender, EventArgs e)
+        {
+        }
+
+        private void numValCamera_ValueChanged(object sender, EventArgs e)
+        {
+        }
+
+        private void btnBrowseFacePath_Click(object sender, EventArgs e)
+        {
+            OpenFileDialog ofd = new OpenFileDialog();
+            ofd.Filter = "EXE file|*.exe";
+            if (ofd.ShowDialog() == DialogResult.OK)
+            {
+                txtFacePath.Text = ofd.FileName;
+            }
+        }
+
+        private void btnBrowseEmotionPath_Click(object sender, EventArgs e)
+        {
+            OpenFileDialog ofd = new OpenFileDialog();
+            ofd.Filter = "EXE file|*.exe";
+            if (ofd.ShowDialog() == DialogResult.OK)
+            {
+                txtFaceEmotionPath.Text = ofd.FileName;
+            }
+        }
+
+        private void btnBrowsDanhNhauPath_Click(object sender, EventArgs e)
+        {
+            OpenFileDialog ofd = new OpenFileDialog();
+            ofd.Filter = "EXE file|*.exe";
+            if (ofd.ShowDialog() == DialogResult.OK)
+            {
+                txtDanhNhauPath.Text = ofd.FileName;
+            }
+        }
+
+        private void btnBrowsePosePath_Click(object sender, EventArgs e)
+        {
+            OpenFileDialog ofd = new OpenFileDialog();
+            ofd.Filter = "EXE file|*.exe";
+            if (ofd.ShowDialog() == DialogResult.OK)
+            {
+                txtPosePath.Text = ofd.FileName;
+            }
+        }
+
+        private void btnBrowseBienSoPath_Click(object sender, EventArgs e)
+        {
+            OpenFileDialog ofd = new OpenFileDialog();
+            ofd.Filter = "EXE file|*.exe";
+            if (ofd.ShowDialog() == DialogResult.OK)
+            {
+                txtBienSoPath.Text = ofd.FileName;
+            }
+        }
+
+        private void btnBrowseHeadPath_Click(object sender, EventArgs e)
+        {
+            OpenFileDialog ofd = new OpenFileDialog();
+            ofd.Filter = "EXE file|*.exe";
+            if (ofd.ShowDialog() == DialogResult.OK)
+            {
+                txtHeadPath.Text = ofd.FileName;
+            }
+        }
+
+        private void btnBrowseVuKhiPath_Click(object sender, EventArgs e)
+        {
+            OpenFileDialog ofd = new OpenFileDialog();
+            ofd.Filter = "EXE file|*.exe";
+            if (ofd.ShowDialog() == DialogResult.OK)
+            {
+                txtVuKhiPath.Text = ofd.FileName;
+            }
+        }
+
+        private void btnTestSound_Click(object sender, EventArgs e)
+        {
+            AppState.configs.PlaySoundFile(Application.StartupPath + "\\sound\\redalert.wav");
+        }
+        private void btnESserviceIsIntalled_Click(object sender, EventArgs e)
+        {
+            txtES_IsIntalled.Text = DateTime.Now.ToString("dd/mm/yyyy HH:mm:ss") + " --- " + ((AppState.configs.IsIntalled_Elasticsearch_service())?"Đã cài đặt" : "Chưa cài đặt");
+        }
+
+        private void btnESserviceGetStatus_Click(object sender, EventArgs e)
+        {
+            txtES_Status.Text = DateTime.Now.ToString("dd/mm/yyyy HH:mm:ss") + " --- " + AppState.configs.GetStatus_Elasticsearch_service();
+        }
+
+        private void btnESserviceStart_Click(object sender, EventArgs e)
+        {
+            AppState.configs.Start_Elasticsearch_service();
+            
+            txtES_Status.Text = DateTime.Now.ToString("dd/mm/yyyy HH:mm:ss") + " --- " + AppState.configs.GetStatus_Elasticsearch_service();
+        }
+
+        private void btnESserviceRestart_Click(object sender, EventArgs e)
+        {
+            AppState.configs.Restart_Elasticsearch_service();
+
+            txtES_Status.Text = DateTime.Now.ToString("dd/mm/yyyy HH:mm:ss") + " --- " + AppState.configs.GetStatus_Elasticsearch_service();
+        }
+
+        private void btnESserviceStop_Click(object sender, EventArgs e)
+        {
+            AppState.configs.Stop_Elasticsearch_service();
+            txtES_Status.Text = DateTime.Now.ToString("dd/mm/yyyy HH:mm:ss") + " --- " + AppState.configs.GetStatus_Elasticsearch_service();
+        }
+
+        private void button3_Click(object sender, EventArgs e)
+        {
+            string diaChiAPI = "http://BienBac:BienBac@12345@127.0.0.1:9200";
+            var client = new RestSharp.RestClient(diaChiAPI);
+            client.Timeout = 1000;
+            var request = new RestSharp.RestRequest
+            {
+                Resource = "",
+                Method = RestSharp.Method.GET
+            };
+
+            // Gửi Request tới server nhận dạng Biển số
+            var response = client.Execute(request);
+
+            if (response.StatusCode == System.Net.HttpStatusCode.OK)
+            {
+                if (response.Content != "" && response.Content.Length > 3)
+                {
+                    textBox1.Text = response.Content;
+                }
+            }
+        }
+    }
+}

@@ -61,11 +61,26 @@ STM_CanhBao/
 
 Mỗi form gồm `.cs` + `.Designer.cs` + `.resx` (nếu có), cùng thư mục.
 
+### Nhóm thư mục con
+
+Cùng tên thư mục và cách phân loại với Avigilon / Khai thác. Namespace = đường dẫn thư mục (ví dụ `Core/Common/` -> `...Core.Common`); `Core/Configuration/` giữ `...Core`. Sơ đồ cây bên trên chỉ ghi mức thư mục chính, vị trí từng file theo bảng này.
+
+| Thư mục | Chứa |
+|---|---|
+| `Core/Common/` | `AppState`, `Enums`, `StaticPool`, `Win32` |
+| `Core/Ui/` | `ExtensionMethod`, `RowIcons` |
+| `Core/Reports/` | `PrintDGV_Direct`, `PrintDGV_Direct_ThongKe`, `PrintInfo` |
+| `Controls/Common/` | `AnalogClockNew`, `AppTheme`, `PermissionMatrix` |
+| `Controls/Devices/` | `DiskListView`, `MayTinhControl`, `TuKyThuatControl` |
+| `Forms/Setup/Devices/` · `General/` | bộ IO, máy tính giám sát, tủ kỹ thuật · `frmOption` |
+| `Forms/Reports/Security/` | `frmBaoCaoCanhBao` |
+| `Integration/Io/` · `Mqtt/` | `IoModuleClient`, `IoModuleHub` · MQTT |
+
 ## 3. Namespace = đường dẫn thư mục
 
 | File nằm ở | Namespace |
 |---|---|
-| `Forms/Setup/` | `STM_CanhBao.Forms.Setup` |
+| `Forms/Admin/` | `STM_CanhBao.Forms.Admin` |
 | `Models/Domain/` | `STM_CanhBao.Models.Domain` |
 | `Data/Repository/` | `STM_CanhBao.Data.Repository` |
 | `Core/` và `Core/Configuration/` | `STM_CanhBao.Core` (thư mục `Configuration` không tạo namespace) |
@@ -78,7 +93,7 @@ Ngoại lệ có chủ đích:
 - Mỗi file chỉ `using` đúng các namespace nó cần (C# 7.3 không có `global using`).
 - Trùng tên kiểu với thư viện ngoài, file nào `using` cả hai thì thêm alias:
   - `Configuration` trùng `Advantech.Adam.Configuration`: `using Configuration = STM_CanhBao.Core.Configuration;` (MayTinhControl, IoModuleHub).
-  - `Win32` trùng `SilverSea.Untilities.Win32`: `using Win32 = STM_CanhBao.Core.Win32;` (frmBaoCaoCanhBao).
+  - `Win32` trùng `SilverSea.Untilities.Win32`: `using Win32 = STM_CanhBao.Core.Common.Win32;` (frmBaoCaoCanhBao).
 
 ## 4. File mới nên đặt ở đâu
 
@@ -103,7 +118,7 @@ Kho cấu hình dùng chung là `AppState.configs` (Core), không còn `MainForm
 Còn lại (chủ ý, sẽ xử lý dần):
 - `Core/Configuration` `using` `Integration` và `Integration.Mqtt` (giữ client MQTT, IoModuleHub).
 - `Forms/Admin/frmLogin`, `Forms/Setup/frmBoIO`, `frmMayTinhGiamSats`, `frmTuKyThuats` dùng `frmMessage`/`frmQuestion` ở `Forms.Main` (cùng tầng Forms, hợp lệ).
-- `Models/Domain` (DiemGiamSat) `using` `Core` vì enum `TenLoaiGiamSat` nằm trong `Core/Enums.cs`.
+- `Models/Domain` (DiemGiamSat) `using` `Core` vì enum `TenLoaiGiamSat` nằm trong `Core/Common/Enums.cs`.
 - `Enums.cs` còn chứa các DTO MQTT (`MQTT_TuKyThuat_Object`...). Giai đoạn sau tách ra `Models/Mqtt/` (DTO) và để enum ở `Models`, khi đó `Models` không còn phụ thuộc `Core`.
 
 ## 6. Kiểm tra sau khi đổi cấu trúc

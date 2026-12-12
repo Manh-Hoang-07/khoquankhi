@@ -6,9 +6,9 @@ using System.Drawing;
 using System.Runtime.InteropServices;
 using System.Text;
 using System.Windows.Forms;
-using STM_AnNinh.Core;
 using STM_AnNinh.Forms.Main;
 using STM_AnNinh.Models.Users;
+using STM_AnNinh.Core.Common;
 
 namespace STM_AnNinh.Forms.Admin
 {

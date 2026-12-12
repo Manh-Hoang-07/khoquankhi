@@ -1,0 +1,367 @@
+﻿
+
+using System;
+using System.Drawing;
+using System.Windows.Forms;
+using System.IO;
+using System.Collections.Generic;
+using SilverSea.Video.Tools;
+using STM_AnNinh.Core;
+using STM_AnNinh.Core.Reports;
+using STM_AnNinh.Forms.Main;
+using STM_AnNinh.Forms.Vehicles;
+using STM_AnNinh.Models.Domain;
+using STM_AnNinh.Models.Results;
+using STM_AnNinh.Forms.Records.Alerts;
+using STM_AnNinh.Forms.Reports.Common;
+using STM_AnNinh.Core.Common;
+
+namespace STM_AnNinh.Forms.Records.Details
+{
+    public partial class ThongTinBienSo : Form
+    {
+        public string MaUID = Ulid.NewUlid().ToString();
+        public bool isDaLuuUIDLanDau = false;
+        public Int64 countLapLai = 0;
+
+        private KetQuaObjectAI objectBS = null;
+        public KetQuaObjectAI ObjectBS
+        {
+            get { return objectBS; }
+            set
+            {
+                objectBS = value;
+                ShowData();
+            }
+        }
+
+        private int checkStatus = 0; //0 la blacklist, 1 là speciallist
+
+        public ThongTinBienSo()
+        {
+            InitializeComponent();
+            ApplyLanguage();
+            Disposed += (s, e) => DisposeImages();
+        }
+
+        /// <summary>Chữ tiếng Anh khi chạy ở ngôn ngữ en-US (giao diện thiết kế dùng tiếng Việt).</summary>
+        void ApplyLanguage()
+        {
+            if (!ReportText.En) return;
+            Text = "License plate / vehicle event";
+            lblTieuDe.Text = "License plate event";
+            lblBadge.Text = "Plate is on the alert list";
+            btnXacNhanXuLy.Text = "Confirm";
+            btnCopyAnh.Text = "Save image";
+            btnAdd.Text = "Add to list";
+            lblThoiGianKey.Text = "Time";
+            lblLoaiXeKey.Text = "Vehicle type";
+            lblMauBienKey.Text = "Plate color";
+            lblMauXeKey.Text = "Vehicle color";
+            label3.Text = "Searching unit";
+            lblDoiTuongKey.Text = "Owner";
+            lblGpsKey.Text = "GPS";
+            lblNoteKey.Text = "Note";
+        }
+
+        /// <summary>Đổ dữ liệu sự kiện lên form (gọi lại được khi cửa sổ cảnh báo nhận sự kiện mới).</summary>
+        void ShowData()
+        {
+            lblBienSo.Text = objectBS.BienSo;
+            lblCamera.Text = string.IsNullOrWhiteSpace(objectBS.TenCam) ? "—" : objectBS.TenCam;
+            lblThoiGian.Text = objectBS.EventDateTime.ToString("dd/MM/yyyy  HH:mm:ss");
+            lblDonViTruyTim.Text = string.IsNullOrWhiteSpace(objectBS.DonViTruyTim) ? "—" : objectBS.DonViTruyTim;
+            // các dòng luôn hiện như khung xem trước của báo cáo, chưa có dữ liệu thì ghi "—"
+            lblNote.Text = Or(objectBS.GhiChuBienSoDen);
+            lblDoiTuong.Text = objectBS.TenDoiTuong == objectBS.BienSo ? "—" : Or(objectBS.TenDoiTuong);
+            lblGps.Text = Or(EventItem.FormatGps(objectBS.ViDo, objectBS.KinhDo));
+
+            // trùng danh sách: hiện nhãn cảnh báo, viền thẻ biển số đổi màu, thêm thẻ thông tin truy tìm
+            panelBienSoDen.Visible = lblBadge.Visible = objectBS.IsDoiChieuOK;
+            cardPlate.BorderColor = objectBS.IsDoiChieuOK ? Color.FromArgb(230, 108, 0) : Color.FromArgb(228, 232, 238);
+
+            // chỉ ẩn khi biển đã có trong danh sách. Không xét IsDungDinhDangBS: cờ này cũng bằng false với biển vừa lặp lại
+            // (xe đi qua lần nữa), và biển đọc sai định dạng thì sửa được trong form đăng ký
+            bool canAdd = !objectBS.IsDoiChieuOK && !string.IsNullOrWhiteSpace(objectBS.BienSo);
+            btnAdd.Visible = canAdd;
+
+            ShowVehicle();
+
+            try
+            {
+                AppState.configs.LoadAnh(objectBS.PathImageAIObj, picBienSo);
+                FitPlateImage();
+
+                var old = picAnhToanCanh.Image;
+                picAnhToanCanh.Image = !string.IsNullOrEmpty(objectBS.PathImageToanCanhVeHinh) ? VeHinhChuNhatLenAnh(objectBS.PathImageToanCanhVeHinh) : null;
+                old?.Dispose();
+            }
+            catch (Exception ex)
+            {
+                Configuration.logger.Error("Hiện ảnh sự kiện biển số lỗi: " + ex.Message);
+            }
+        }
+
+        /// <summary>Cho ảnh biển số to hết bề ngang thẻ: chiều cao hàng ảnh theo tỉ lệ ảnh (biển dài thì thấp, biển vuông thì cao).</summary>
+        void FitPlateImage()
+        {
+            Image img = picBienSo.Image;
+            // thẻ cảnh báo đang hiện thì ảnh thấp hơn để không đẩy các nút ra ngoài
+            int max = objectBS.IsDoiChieuOK ? 110 : 180;
+            int width = cardPlate.Width - cardPlate.Padding.Horizontal - picBienSo.Margin.Horizontal;
+            int height = img == null || img.Width == 0 ? 100 : width * img.Height / img.Width;
+            cardPlate.RowStyles[0].Height = Math.Max(80, Math.Min(max, height)) + picBienSo.Margin.Vertical;
+        }
+
+        static string Or(string value) { return string.IsNullOrWhiteSpace(value) ? "—" : value; }
+
+        void DisposeImages()
+        {
+            picAnhToanCanh.Image?.Dispose();
+            picAnhToanCanh.Image = null;
+        }
+
+        /// <summary>Loại xe, màu biển, màu xe (màu xe chỉ nhận diện cho ô tô).</summary>
+        void ShowVehicle()
+        {
+            string tenLoaiXe = "Xe mô tô";
+            if (objectBS.LoaiXeByAI == "car") tenLoaiXe = "Ôtô con";
+            else if (objectBS.LoaiXeByAI == "truck") tenLoaiXe = "Ôtô tải";
+            else if (objectBS.LoaiXeByAI == "bus") tenLoaiXe = "Khách/buýt";
+            lblLoaiXe.Text = tenLoaiXe;
+
+            switch (objectBS.MauBien)
+            {
+                case 1: SetColor(lblMauBien, swatchMauBien, "Biển xanh", Color.Blue); break;
+                case 2: SetColor(lblMauBien, swatchMauBien, "Biển đỏ", Color.Red); break;
+                case 3: SetColor(lblMauBien, swatchMauBien, "Biển vàng", Color.Yellow); break;
+                default: SetColor(lblMauBien, swatchMauBien, "Biển trắng", Color.White); break;
+            }
+
+            bool oto = tenLoaiXe.Contains("Ôtô");
+            string ten = "";
+            Color mau = Color.Empty;
+            string mauXe = objectBS.MauXe ?? "";
+            if (mauXe == "black") { ten = "Đen"; mau = Color.Black; }
+            else if (mauXe == "white") { ten = "trắng"; mau = Color.White; }
+            else if (mauXe == "gray") { ten = "xám"; mau = Color.Gray; }
+            else if (mauXe == "grey_silver") { ten = "xám bạc"; mau = Color.Silver; }
+            else if (mauXe.Contains("blue")) { ten = "xanh nước biển"; mau = Color.Blue; }
+            else if (mauXe.Contains("red")) { ten = "đỏ"; mau = Color.Red; }
+            else if (mauXe.Contains("green")) { ten = "xanh lá cây"; mau = Color.Green; }
+            else if (mauXe.Contains("cyan")) { ten = "xanh lam"; mau = Color.Cyan; }
+            else if (mauXe.Contains("brown")) { ten = "nâu"; mau = Color.Brown; }
+            else if (mauXe.Contains("beige")) { ten = "be"; mau = Color.Beige; }
+            else if (mauXe.Contains("bordeaux")) { ten = "đỏ bordeaux"; mau = Color.Maroon; }
+            else if (mauXe.Contains("yellow")) { ten = "vàng"; mau = Color.Yellow; }
+            else if (mauXe.Contains("orange")) { ten = "cam"; mau = Color.Orange; }
+            else if (mauXe.Contains("purple") || mauXe.Contains("violet")) { ten = "tím"; mau = Color.Purple; }
+            else if (mauXe.Contains("pink")) { ten = "hồng"; mau = Color.Pink; }
+            SetColor(lblMauXe, swatchMauXe, oto ? ten : "", oto ? mau : Color.Empty); // chỉ nhận diện màu cho ô tô
+        }
+
+        static void SetColor(Label label, Panel swatch, string name, Color color)
+        {
+            label.Text = name == "" ? "—" : name;
+            swatch.Visible = !color.IsEmpty;
+            if (!color.IsEmpty) swatch.BackColor = color;
+        }
+
+        private Bitmap VeHinhChuNhatLenAnh(string pathFile)
+        {
+            Bitmap image;
+            using (var source = STM_AnNinh.Core.Reports.ReportImages.Load(pathFile))
+            {
+                if (source == null) return null;
+                image = new Bitmap(source);
+            }
+            using (var pen = new Pen(Color.Red, 4))
+            using (Graphics g = Graphics.FromImage(image))
+                g.DrawRectangle(pen, objectBS.RecPhuongTien);
+            return image;
+        }
+
+        private void btnCopyAnh_Click(object sender, EventArgs e)
+        {
+            try
+            {
+                string anh = STM_AnNinh.Core.Reports.ReportImages.ToLocalFile(objectBS.PathImageToanCanh);
+                if (anh != "")
+                {
+                    saveFileDialog1.FileName = objectBS.PathImageToanCanh.Substring(objectBS.PathImageToanCanh.LastIndexOf("\\") + 1);
+                    if (saveFileDialog1.ShowDialog() == DialogResult.OK)
+                    {
+                        string copyAdrress = saveFileDialog1.FileName;
+                        System.IO.File.Copy(anh, copyAdrress);
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+            }
+        }
+        #region Dem nguoc Popup
+        private int countDemNguoc = 0;
+        public int CountDemNguoc
+        {
+            get { return countDemNguoc; }
+            set
+            {
+                countDemNguoc = value;
+                timerAutoClose.Start();
+                lblTime.Visible = true;
+                lblTime.Text = countDemNguoc.ToString();
+            }
+        }
+
+        private void timerAutoClose_Tick(object sender, EventArgs e)
+        {
+            if (countDemNguoc > 0)
+            {
+                lblTime.Text = countDemNguoc.ToString();
+                countDemNguoc--;
+            }
+            else
+            {
+                this.Close();
+            }
+        }
+        #endregion
+
+        /// <summary>Bấm ảnh biển số: xem lớn ảnh toàn cảnh / ảnh biển (lăn chuột để phóng).</summary>
+        private void picBienSo_Click(object sender, EventArgs e)
+        {
+            var images = new[]
+            {
+                new KeyValuePair<string, string>(ReportText.T("Ảnh toàn cảnh", "Overview"), objectBS.PathImageToanCanh),
+                new KeyValuePair<string, string>(ReportText.T("Ảnh biển số", "Plate"), objectBS.PathImageAIObj),
+            };
+            using (var frm = new ImageViewerForm(objectBS.BienSo + " - " + objectBS.TenCam + " - " + objectBS.EventDateTime.ToString("dd/MM/yyyy HH:mm:ss"), images)) frm.ShowDialog(this);
+        }
+
+        private void btnXacNhanXuLy_Click(object sender, EventArgs e)
+        {
+            try
+            {
+                if (AppState.configs.currentUser == null)
+                {
+                    frmMessage frmMsg = new frmMessage();
+                    frmMsg.Message = StaticPool.language != "en-US" ? "Chưa đăng nhập" : "Not Logged In";
+                    frmMsg.ShowDialog();
+                    return;
+                }
+
+                frmXacNhanXuLyCanhBao frm = new frmXacNhanXuLyCanhBao();
+                if (frm.ShowDialog() == DialogResult.OK)
+                {
+                    // Sự kiện biển số lưu ở Elasticsearch (không có cột review như khuôn mặt) nên ghi nhận vào log
+                    Configuration.logger.Information("Xac nhan xu ly bien so " + (objectBS != null ? objectBS.BienSo : "") +
+                        ", nguoi xu ly: " + AppState.configs.currentUser.Name + ", ly do: " + frm.LyDo);
+                    this.Close();
+                }
+            }
+            catch (Exception ex)
+            {
+                Configuration.logger.Error(ex.ToString());
+            }
+            return;
+        }
+
+        private void btnAdd_Click(object sender, EventArgs e)
+        {
+            try
+            {
+                if (AppState.configs.currentUser == null)
+                {
+                    frmMessage frm = new frmMessage();
+                    frm.Message = StaticPool.language != "en-US" ? "Bạn chưa đăng nhập" : "You are not logged in yet";
+                    frm.ShowDialog();
+                    return;
+                }
+                else
+                {
+                    if (AppState.configs.currentUser.Has("employee.create"))
+                    {
+                        frmChiTietXeCB frm = new frmChiTietXeCB();
+                        frm.PlateNumber = lblBienSo.Text;
+                        frm.VehicleType = lblLoaiXe.Text;
+                        frm.VehicleColor = lblMauXe.Text == "—" ? "" : lblMauXe.Text;
+                        if (checkStatus == 0)
+                            frm.IsXeBienSoDen = true;
+                        else frm.IsXeBienSoDen = false;
+                        Loop:
+                        if (frm.ShowDialog() == DialogResult.OK)
+                        {
+                            Vehicle vehicleBlackList = AppState.configs.vehicles.GetVehicleByPlateNumber(frm.PlateNumber);
+
+                            if (vehicleBlackList != null)
+                            {
+                                if (vehicleBlackList.Status == 0)
+                                {
+                                    MessageBox.Show(StaticPool.language != "en-US" ? "Đã tồn tại biển số này trong danh sách xe đen.\nHãy nhập biển số khác." : "This license plate already exists on the black vehicle list.\nPlease enter another license plate.", StaticPool.Information, MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                                }
+                                else if (vehicleBlackList.Status == 1)
+                                {
+                                    MessageBox.Show(StaticPool.language != "en-US" ? "Đã tồn tại biển số này trong danh sách xe đặc biệt.\nHãy nhập biển số khác." : "This license plate already exists in the special vehicle list.\nPlease enter another license plate.", StaticPool.Information, MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                                }
+                                goto Loop;
+                            }
+
+                            if (AppState.configs.AddVehicle(frm.PlateNumber,
+                                                            frm.VehicleType,
+                                                            frm.VehicleColor,
+                                                            frm.VehicleBrand,
+                                                            frm.VehicleModel,
+                                                            frm.VehicleGroup,
+                                                            frm.VehicleDetailInfo,
+
+                                                            frm.OwnerCode,
+                                                            frm.OwnerName,
+                                                            frm.OwnerBirthday,
+                                                            frm.OwnerSex,
+                                                            frm.OwnerPhone,
+                                                            frm.OwnerAddress,
+                                                            frm.OwnerGroup,
+                                                            frm.OwnerCompany,
+                                                            frm.OwnerDepartment,
+                                                            frm.OwnerDetailInfo,
+
+                                                            frm.Nhom,
+                                                            frm.DatePhatLenhTim,
+                                                            frm.DonViTruyTim,
+                                                            frm.LyDoTruyTim,
+                                                            frm.DonViCanCanhBao,
+
+                                                            frm.BlackList,
+                                                            frm.BlackListGroupName,
+                                                            frm.WhiteList,
+                                                            frm.WhiteListGroupName,
+
+                                                            frm.Status,
+                                                            frm.Description))
+                            {
+                                AppState.configs.LoadVehicle();
+                                if (checkStatus == 0)
+                                {
+                                    Configuration.logger.Information("Them bien so den: " + frm.PlateNumber);
+                                }
+                                else Configuration.logger.Information("Them bien so dac biet: " + frm.PlateNumber);
+                            }
+                        }
+                    }
+                    else
+                    {
+                        frmMessage frm = new frmMessage();
+                        frm.Message = StaticPool.language != "en-US" ? "Tài khoản của bạn không được quyền thao tác này" : "Your account is not authorized to do this";
+                        frm.ShowDialog();
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                Configuration.logger.Error(ex.ToString());
+                MessageBox.Show("Không thêm được đối tượng: " + ex.Message, StaticPool.Information, MessageBoxButtons.OK, MessageBoxIcon.Warning);
+            }
+        }
+    }
+}

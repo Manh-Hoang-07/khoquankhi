@@ -353,6 +353,7 @@
             this.panel5.Controls.Add(this.label25);
             this.panel5.Controls.Add(this.label24);
             this.panel5.Name = "panel5";
+            this.panel5.Size = new System.Drawing.Size(0, 0);
             // 
             // cbxWhiteListGroupName
             // 
@@ -427,6 +428,7 @@
             this.panel4.Controls.Add(this.label11);
             this.panel4.Controls.Add(this.txtDonViTruyTim);
             this.panel4.Name = "panel4";
+            this.panel4.Size = new System.Drawing.Size(0, 0);
             // 
             // label31
             // 
@@ -514,6 +516,7 @@
             this.panel3.Controls.Add(this.label18);
             this.panel3.Controls.Add(this.txtOwnerPhone);
             this.panel3.Name = "panel3";
+            this.panel3.Size = new System.Drawing.Size(0, 0);
             // 
             // label30
             // 
@@ -643,6 +646,7 @@
             this.panel7.Controls.Add(this.lblGhiChu);
             this.panel7.Controls.Add(this.txtDescription);
             this.panel7.Name = "panel7";
+            this.panel7.Size = new System.Drawing.Size(0, 0);
             // 
             // txtStatus
             // 
@@ -675,6 +679,7 @@
             this.lblTieuDe.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(79)))), ((int)(((byte)(159)))));
             this.lblTieuDe.ForeColor = System.Drawing.Color.White;
             this.lblTieuDe.Name = "lblTieuDe";
+            this.lblTieuDe.Size = new System.Drawing.Size(0, 0);
             this.panel5.Visible = false;
             this.panel4.Visible = false;
             this.panel3.Visible = false;

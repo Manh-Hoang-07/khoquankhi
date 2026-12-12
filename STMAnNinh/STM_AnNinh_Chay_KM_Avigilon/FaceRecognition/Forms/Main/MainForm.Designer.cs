@@ -1,4 +1,5 @@
-﻿using STM_AnNinh.Controls;
+﻿using STM_AnNinh.Controls.Common;
+
 
 namespace STM_AnNinh.Forms.Main
 {
@@ -126,9 +127,9 @@ namespace STM_AnNinh.Forms.Main
             this.miSupportOnline = new System.Windows.Forms.ToolStripMenuItem();
             this.miAbout = new System.Windows.Forms.ToolStripMenuItem();
             this.panelTilebar = new System.Windows.Forms.Panel();
-            this._MinButton = new STM_AnNinh.Controls.ButtonZ();
-            this._MaxButton = new STM_AnNinh.Controls.MinMaxButton();
-            this._CloseButton = new STM_AnNinh.Controls.ButtonZ();
+            this._MinButton = new STM_AnNinh.Controls.Common.ButtonZ();
+            this._MaxButton = new STM_AnNinh.Controls.Common.MinMaxButton();
+            this._CloseButton = new STM_AnNinh.Controls.Common.ButtonZ();
             this.panel3 = new System.Windows.Forms.Panel();
             this.labelCamera = new System.Windows.Forms.Label();
             this.tableLayoutPanelTong = new System.Windows.Forms.TableLayoutPanel();
@@ -1109,7 +1110,7 @@ namespace STM_AnNinh.Forms.Main
             // 
             resources.ApplyResources(this._MaxButton, "_MaxButton");
             this._MaxButton.BZBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(25)))), ((int)(((byte)(31)))), ((int)(((byte)(65)))));
-            this._MaxButton.CFormState = STM_AnNinh.Controls.MinMaxButton.CustomFormState.Normal;
+            this._MaxButton.CFormState = STM_AnNinh.Controls.Common.MinMaxButton.CustomFormState.Normal;
             this._MaxButton.DisplayText = "_";
             this._MaxButton.FlatAppearance.MouseDownBackColor = System.Drawing.Color.Yellow;
             this._MaxButton.FlatAppearance.MouseOverBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(255)))), ((int)(((byte)(192)))));

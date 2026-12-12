@@ -12,6 +12,7 @@ using MQTTnet.Formatter;
 using MQTTnet.Protocol;
 using STM_AnNinh;
 using STM_AnNinh.Core;
+using STM_AnNinh.Core.Common;
 
 namespace STM_AnNinh.Integration.Mqtt
 {

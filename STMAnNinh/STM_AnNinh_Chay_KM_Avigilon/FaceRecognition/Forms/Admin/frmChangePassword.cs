@@ -5,8 +5,8 @@ using System.Data;
 using System.Drawing;
 using System.Text;
 using System.Windows.Forms;
-using STM_AnNinh.Core;
 using STM_AnNinh.Forms.Main;
+using STM_AnNinh.Core.Common;
 
 namespace STM_AnNinh.Forms.Admin
 {

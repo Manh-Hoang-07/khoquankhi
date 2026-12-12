@@ -169,32 +169,32 @@
     </Reference>
   </ItemGroup>
   <ItemGroup>
-    <Compile Include="Controls\AnalogClockNew.cs">
+    <Compile Include="Controls\Common\AnalogClockNew.cs">
       <SubType>UserControl</SubType>
     </Compile>
-    <Compile Include="Controls\AnalogClockNew.designer.cs">
+    <Compile Include="Controls\Common\AnalogClockNew.designer.cs">
       <DependentUpon>AnalogClockNew.cs</DependentUpon>
     </Compile>
     <Compile Include="Core\Configuration\Configuration.cs" />
-    <Compile Include="Forms\Setup\frmBoIO.cs">
+    <Compile Include="Forms\Setup\Devices\frmBoIO.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="Forms\Setup\frmBoIO.designer.cs">
+    <Compile Include="Forms\Setup\Devices\frmBoIO.designer.cs">
       <DependentUpon>frmBoIO.cs</DependentUpon>
     </Compile>
-    <Compile Include="Forms\Setup\frmBoIOEdit.cs">
+    <Compile Include="Forms\Setup\Devices\frmBoIOEdit.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="Forms\Setup\frmBoIOEdit.designer.cs">
+    <Compile Include="Forms\Setup\Devices\frmBoIOEdit.designer.cs">
       <DependentUpon>frmBoIOEdit.cs</DependentUpon>
     </Compile>
-    <Compile Include="Core\RowIcons.cs" />
-    <Compile Include="Controls\AppTheme.cs" />
+    <Compile Include="Core\Ui\RowIcons.cs" />
+    <Compile Include="Controls\Common\AppTheme.cs" />
     <Compile Include="Data\Pg\Db.cs" />
     <Compile Include="Data\Pg\PgOptions.cs" />
     <Compile Include="Data\Pg\PgSetup.cs" />
-    <Compile Include="Integration\IoModuleHub.cs" />
-    <Compile Include="Integration\IoModuleClient.cs" />
+    <Compile Include="Integration\Io\IoModuleHub.cs" />
+    <Compile Include="Integration\Io\IoModuleClient.cs" />
     <Compile Include="Data\Pg\Crud\EntityMap.cs" />
     <Compile Include="Data\Pg\Crud\EntityRepository.cs" />
     <Compile Include="Data\Repository\Entities.cs" />
@@ -202,11 +202,11 @@
     <Compile Include="Data\Repository\RepoMap.cs" />
     <Compile Include="Data\Repository\RbacRepository.cs" />
     <Compile Include="Data\Repository\PasswordHasher.cs" />
-    <Compile Include="Core\ExtensionMethod.cs" />
-    <Compile Include="Forms\Reports\frmBaoCaoCanhBao.cs">
+    <Compile Include="Core\Ui\ExtensionMethod.cs" />
+    <Compile Include="Forms\Reports\Security\frmBaoCaoCanhBao.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="Forms\Reports\frmBaoCaoCanhBao.designer.cs">
+    <Compile Include="Forms\Reports\Security\frmBaoCaoCanhBao.designer.cs">
       <DependentUpon>frmBaoCaoCanhBao.cs</DependentUpon>
     </Compile>
     <Compile Include="Forms\Main\frmDelayStartLane.cs">
@@ -227,19 +227,19 @@
     <Compile Include="Forms\Main\frmMessage.designer.cs">
       <DependentUpon>frmMessage.cs</DependentUpon>
     </Compile>
-    <Compile Include="Forms\Setup\frmMayTinhGiamSat.cs">
+    <Compile Include="Forms\Setup\Devices\frmMayTinhGiamSat.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="Forms\Setup\frmMayTinhGiamSat.designer.cs">
+    <Compile Include="Forms\Setup\Devices\frmMayTinhGiamSat.designer.cs">
       <DependentUpon>frmMayTinhGiamSat.cs</DependentUpon>
     </Compile>
-    <Compile Include="Forms\Setup\frmMayTinhGiamSats.cs">
+    <Compile Include="Forms\Setup\Devices\frmMayTinhGiamSats.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="Forms\Setup\frmMayTinhGiamSats.designer.cs">
+    <Compile Include="Forms\Setup\Devices\frmMayTinhGiamSats.designer.cs">
       <DependentUpon>frmMayTinhGiamSats.cs</DependentUpon>
     </Compile>
-    <Compile Include="Controls\PermissionMatrix.cs">
+    <Compile Include="Controls\Common\PermissionMatrix.cs">
       <SubType>Component</SubType>
     </Compile>
     <Compile Include="Forms\Admin\frmUser.cs">
@@ -259,18 +259,18 @@
     <Compile Include="Integration\Mqtt\MqttServer.cs" />
     <Compile Include="Models\Domain\TuKyThuatCollection.cs" />
     <Compile Include="Models\Domain\TuKyThuatObject.cs" />
-    <Compile Include="Core\AppState.cs" />
-    <Compile Include="Core\Enums.cs" />
-    <Compile Include="Forms\Setup\frmTuKyThuats.cs">
+    <Compile Include="Core\Common\AppState.cs" />
+    <Compile Include="Core\Common\Enums.cs" />
+    <Compile Include="Forms\Setup\Devices\frmTuKyThuats.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="Forms\Setup\frmTuKyThuats.designer.cs">
+    <Compile Include="Forms\Setup\Devices\frmTuKyThuats.designer.cs">
       <DependentUpon>frmTuKyThuats.cs</DependentUpon>
     </Compile>
-    <Compile Include="Forms\Setup\frmTuKyThuat.cs">
+    <Compile Include="Forms\Setup\Devices\frmTuKyThuat.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="Forms\Setup\frmTuKyThuat.designer.cs">
+    <Compile Include="Forms\Setup\Devices\frmTuKyThuat.designer.cs">
       <DependentUpon>frmTuKyThuat.cs</DependentUpon>
     </Compile>
     <Compile Include="Models\Domain\DiemGiamSatCollection.cs" />
@@ -289,19 +289,19 @@
     </Compile>
     <Compile Include="Models\Users\User.cs" />
     <Compile Include="Models\Users\UserCollection.cs" />
-    <Compile Include="Core\PrintDGV_Direct.cs" />
-    <Compile Include="Core\PrintDGV_Direct_ThongKe.cs" />
-    <Compile Include="Core\PrintInfo.cs" />
+    <Compile Include="Core\Reports\PrintDGV_Direct.cs" />
+    <Compile Include="Core\Reports\PrintDGV_Direct_ThongKe.cs" />
+    <Compile Include="Core\Reports\PrintInfo.cs" />
     <Compile Include="Forms\Main\frmQuestion.cs">
       <SubType>Form</SubType>
     </Compile>
     <Compile Include="Forms\Main\frmQuestion.designer.cs">
       <DependentUpon>frmQuestion.cs</DependentUpon>
     </Compile>
-    <Compile Include="Forms\Setup\frmOption.cs">
+    <Compile Include="Forms\Setup\General\frmOption.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="Forms\Setup\frmOption.Designer.cs">
+    <Compile Include="Forms\Setup\General\frmOption.Designer.cs">
       <DependentUpon>frmOption.cs</DependentUpon>
     </Compile>
     <Compile Include="Forms\Main\MainForm.cs">
@@ -317,24 +317,25 @@
       <DesignTime>True</DesignTime>
       <DependentUpon>Resources.resx</DependentUpon>
     </Compile>
-    <Compile Include="Core\StaticPool.cs" />
-    <Compile Include="Controls\MayTinhControl.cs">
+    <Compile Include="Core\Common\StaticPool.cs" />
+    <Compile Include="Controls\Devices\DiskListView.cs" />
+    <Compile Include="Controls\Devices\MayTinhControl.cs">
       <SubType>UserControl</SubType>
     </Compile>
-    <Compile Include="Controls\MayTinhControl.Designer.cs">
+    <Compile Include="Controls\Devices\MayTinhControl.Designer.cs">
       <DependentUpon>MayTinhControl.cs</DependentUpon>
     </Compile>
-    <Compile Include="Controls\TuKyThuatControl.cs">
+    <Compile Include="Controls\Devices\TuKyThuatControl.cs">
       <SubType>UserControl</SubType>
     </Compile>
-    <Compile Include="Controls\TuKyThuatControl.Designer.cs">
+    <Compile Include="Controls\Devices\TuKyThuatControl.Designer.cs">
       <DependentUpon>TuKyThuatControl.cs</DependentUpon>
     </Compile>
-    <Compile Include="Core\Win32.cs" />
-    <EmbeddedResource Include="Controls\AnalogClockNew.resx">
+    <Compile Include="Core\Common\Win32.cs" />
+    <EmbeddedResource Include="Controls\Common\AnalogClockNew.resx">
       <DependentUpon>AnalogClockNew.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="Forms\Reports\frmBaoCaoCanhBao.resx">
+    <EmbeddedResource Include="Forms\Reports\Security\frmBaoCaoCanhBao.resx">
       <DependentUpon>frmBaoCaoCanhBao.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Forms\Main\frmDelayStartLane.resx">
@@ -346,16 +347,16 @@
     <EmbeddedResource Include="Forms\Main\frmMessage.resx">
       <DependentUpon>frmMessage.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="Forms\Setup\frmMayTinhGiamSat.resx">
+    <EmbeddedResource Include="Forms\Setup\Devices\frmMayTinhGiamSat.resx">
       <DependentUpon>frmMayTinhGiamSat.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="Forms\Setup\frmMayTinhGiamSats.resx">
+    <EmbeddedResource Include="Forms\Setup\Devices\frmMayTinhGiamSats.resx">
       <DependentUpon>frmMayTinhGiamSats.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="Forms\Setup\frmTuKyThuats.resx">
+    <EmbeddedResource Include="Forms\Setup\Devices\frmTuKyThuats.resx">
       <DependentUpon>frmTuKyThuats.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="Forms\Setup\frmTuKyThuat.resx">
+    <EmbeddedResource Include="Forms\Setup\Devices\frmTuKyThuat.resx">
       <DependentUpon>frmTuKyThuat.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Forms\Admin\frmAbout.resx">
@@ -367,7 +368,7 @@
     <EmbeddedResource Include="Forms\Main\frmQuestion.resx">
       <DependentUpon>frmQuestion.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="Forms\Setup\frmOption.resx">
+    <EmbeddedResource Include="Forms\Setup\General\frmOption.resx">
       <DependentUpon>frmOption.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Forms\Admin\frmUser.resx">
@@ -384,10 +385,10 @@
       <SubType>Designer</SubType>
       <LastGenOutput>Resources.Designer.cs</LastGenOutput>
     </EmbeddedResource>
-    <EmbeddedResource Include="Controls\MayTinhControl.resx">
+    <EmbeddedResource Include="Controls\Devices\MayTinhControl.resx">
       <DependentUpon>MayTinhControl.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="Controls\TuKyThuatControl.resx">
+    <EmbeddedResource Include="Controls\Devices\TuKyThuatControl.resx">
       <DependentUpon>TuKyThuatControl.cs</DependentUpon>
     </EmbeddedResource>
     <None Include="App.config" />

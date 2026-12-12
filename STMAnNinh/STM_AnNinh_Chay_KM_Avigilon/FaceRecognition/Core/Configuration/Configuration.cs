@@ -26,13 +26,16 @@ using SilverSea.Registration;
 using SilverSea.Untilities;
 using SilverSea.Video.Tools;
 using STM_AnNinh.Data.Repository;
-using STM_AnNinh.Models;
 using STM_AnNinh.Models.AI;
 using STM_AnNinh.Models.Domain;
 using STM_AnNinh.Models.Results;
 using STM_AnNinh.Models.Mqtt;
 using STM_AnNinh.Models.Users;
 using STM_AnNinh.Forms.Main;
+using STM_AnNinh.Core.Startup;
+using STM_AnNinh.Core.Stores;
+using STM_AnNinh.Forms.Setup.General;
+using STM_AnNinh.Models.Settings;
 
 namespace STM_AnNinh.Core
 {
@@ -80,6 +83,8 @@ namespace STM_AnNinh.Core
         public static bool databaseEnableMARS = false;
         //hien thi bang dem nguoc khi khoi dong phan mem
         public static int timeDemNguoc = 20;
+        /// <summary>Cổng web chia sẻ ảnh trên máy chủ ảnh (imageServer.port trong connection.json).</summary>
+        public static int imageServerPort = 85;
         public static string uriES = "http://127.0.0.1:9200";
         public static string keyES = "";
         public static string userES = "";
@@ -318,8 +323,30 @@ namespace STM_AnNinh.Core
         #endregion
 
         #region Constructor
+        // Designer của Visual Studio cũng chạy hàm khởi tạo này (ngay trong tiến trình của Visual Studio)
+        private static bool IsDesignTime
+        {
+            get
+            {
+                if (System.ComponentModel.LicenseManager.UsageMode == System.ComponentModel.LicenseUsageMode.Designtime) return true;
+                using (Process process = Process.GetCurrentProcess())
+                {
+                    string name = process.ProcessName;
+                    return name.Equals("devenv", StringComparison.OrdinalIgnoreCase)
+                        || name.StartsWith("DesignToolsServer", StringComparison.OrdinalIgnoreCase);
+                }
+            }
+        }
+
         public Configuration()
         {
+            if (IsDesignTime)
+            {
+                // chỉ tạo đối tượng để form dựng được: không đọc/ghi file cấu hình, không kết nối, không thoát ứng dụng
+                db = new Db(new PgOptions { Host = databaseServerName, Database = databaseName, Username = databaseUserName, Password = databasePassword });
+                return;
+            }
+
             LoadAppSettingFile();
 
             // create database connection (cấu hình đã được DatabaseBootstrap kiểm tra trong Program.Main)
@@ -340,6 +367,8 @@ namespace STM_AnNinh.Core
 
                 Application.Exit();
             }
+            else
+                NapCauHinhMay();   // trước mọi lần lưu (vd màn đăng nhập), vì file không còn giữ các giá trị này
 
             LoadOEMinfo();
 

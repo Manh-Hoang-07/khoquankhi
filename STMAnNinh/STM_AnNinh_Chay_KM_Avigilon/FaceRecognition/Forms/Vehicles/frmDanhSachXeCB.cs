@@ -16,10 +16,11 @@ using static System.Windows.Forms.VisualStyles.VisualStyleElement.Window;
 using Nest;
 using SilverSea.Untilities;
 using FontAwesome.Sharp;
-using STM_AnNinh.Controls;
 using STM_AnNinh.Core;
 using STM_AnNinh.Forms.Main;
 using STM_AnNinh.Models.Domain;
+using STM_AnNinh.Controls.Common;
+using STM_AnNinh.Core.Common;
 namespace STM_AnNinh.Forms.Vehicles
 {
     public partial class frmDanhSachXeCB : Form
@@ -48,8 +49,8 @@ namespace STM_AnNinh.Forms.Vehicles
             if (StaticPool.language == "en-US")
             {
                 Text = "Vehicle / license plate list";
-                STM_AnNinh.Controls.AppTheme.SetPlaceholder(txtBienSo, "Search by license plate");
-                STM_AnNinh.Controls.AppTheme.SetPlaceholder(txtHoTen, "Search by owner name");
+                STM_AnNinh.Controls.Common.AppTheme.SetPlaceholder(txtBienSo, "Search by license plate");
+                STM_AnNinh.Controls.Common.AppTheme.SetPlaceholder(txtHoTen, "Search by owner name");
                 btnFind.Text = "Search";
                 btnAdd.Text = "Add plate";
                 btnImportFromExcels.Text = "Import Excel";

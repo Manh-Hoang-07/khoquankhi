@@ -29,11 +29,13 @@ using SilverSea.Video.Tools;
 using static System.Windows.Forms.VisualStyles.VisualStyleElement.StartPanel;
 using Rectangle = System.Drawing.Rectangle;
 using STM_AnNinh.Core;
-using STM_AnNinh.Models;
 using STM_AnNinh.Models.AI;
 using STM_AnNinh.Models.Domain;
 using STM_AnNinh.Models.Results;
-using STM_AnNinh.Forms.Setup;
+using STM_AnNinh.Forms.Setup.Devices;
+using STM_AnNinh.Cameras.Support;
+using STM_AnNinh.Core.Common;
+using STM_AnNinh.Models.Files;
 
 namespace STM_AnNinh.Cameras
 {

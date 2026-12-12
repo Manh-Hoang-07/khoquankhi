@@ -26,7 +26,7 @@
             this.label2 = new System.Windows.Forms.Label();
             this.lblHint = new System.Windows.Forms.Label();
             this.lineSectionPermission = new System.Windows.Forms.Panel();
-            this.dgvPermissions = new STM_KhaiThac_AnNinh.Controls.PermissionMatrix();
+            this.dgvPermissions = new STM_KhaiThac_AnNinh.Controls.Common.PermissionMatrix();
             this.panelFooter = new System.Windows.Forms.Panel();
             this.label1Star = new System.Windows.Forms.Label();
             this.lineFooter = new System.Windows.Forms.Panel();
@@ -242,7 +242,7 @@
         private System.Windows.Forms.Label label2;
         private System.Windows.Forms.Label lblHint;
         private System.Windows.Forms.Panel lineSectionPermission;
-        private STM_KhaiThac_AnNinh.Controls.PermissionMatrix dgvPermissions;
+        private STM_KhaiThac_AnNinh.Controls.Common.PermissionMatrix dgvPermissions;
         private System.Windows.Forms.Panel panelFooter;
         private System.Windows.Forms.Label label1Star;
         private System.Windows.Forms.Panel lineFooter;

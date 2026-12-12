@@ -32,6 +32,20 @@ STM_CanhBao_Client/
 
 Các file khác cùng đường dẫn với Server; nội dung một số file còn lệch (MainForm, Configuration, Enums, StaticPool, frmUsers, frmOption, Program...). Gộp phần dùng chung là việc của giai đoạn 5 trong kế hoạch.
 
+### Nhóm thư mục con
+
+Cùng tên thư mục và cách phân loại với Avigilon / Khai thác. Namespace = đường dẫn thư mục (ví dụ `Core/Common/` -> `...Core.Common`); `Core/Configuration/` giữ `...Core`. Sơ đồ cây bên trên chỉ ghi mức thư mục chính, vị trí từng file theo bảng này.
+
+| Thư mục | Chứa |
+|---|---|
+| `Core/Common/` | `AppState`, `Enums`, `StaticPool`, `Win32` |
+| `Core/Ui/` | `ExtensionMethod`, `RowIcons` |
+| `Core/Reports/` | `PrintDGV_Direct`, `PrintDGV_Direct_ThongKe`, `PrintInfo` |
+| `Controls/Common/` | `AnalogClockNew`, `AppTheme`, `PermissionMatrix` |
+| `Controls/Devices/` | `DiskListView`, `MayTinhControl_Client`, `TuKyThuatControl_Client` |
+| `Forms/Setup/Devices/` · `General/` | bộ IO, máy tính giám sát, tủ kỹ thuật · `frmOption` |
+| `Forms/Reports/Security/` | `frmBaoCaoCanhBao` |
+
 ## 3. Đã dọn (2026-12-07)
 
 - Dời file vào `Core / Data / Models / Integration / Controls / Forms`, namespace theo thư mục, `RootNamespace` `STM_CanhBao1` → `STM_CanhBao`, thêm `Core/AppState.cs` (thay `MainForm.configs`).

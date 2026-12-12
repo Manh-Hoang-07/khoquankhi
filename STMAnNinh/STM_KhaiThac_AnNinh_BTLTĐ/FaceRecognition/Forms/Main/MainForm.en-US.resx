@@ -151,6 +151,9 @@
   <data name="icbBCLog.Text" xml:space="preserve">
     <value>    Log report</value>
   </data>
+  <data name="icbHT_ConnectionSettings.Text" xml:space="preserve">
+    <value>    Database settings</value>
+  </data>
   <data name="icbHT_TuyChon.Text" xml:space="preserve">
     <value>    Option</value>
   </data>

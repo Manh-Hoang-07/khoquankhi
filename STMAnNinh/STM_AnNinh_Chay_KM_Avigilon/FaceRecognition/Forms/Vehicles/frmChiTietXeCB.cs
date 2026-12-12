@@ -9,7 +9,7 @@ using System.Runtime.InteropServices;
 using System.Text;
 using System.Windows.Forms;
 using STM_AnNinh.Forms.Main;
-using STM_AnNinh.Core;
+using STM_AnNinh.Core.Common;
 
 namespace STM_AnNinh.Forms.Vehicles
 {
@@ -241,12 +241,12 @@ namespace STM_AnNinh.Forms.Vehicles
                 label12.Text = "Vehicle type"; label5.Text = "Color"; label13.Text = "Brand"; label14.Text = "Model";
                 label15.Text = "Vehicle group"; label16.Text = "Other details";
                 btnFromImage.Text = "From image..."; btnOK.Text = "Save"; btnCancel.Text = "Cancel";
-                STM_AnNinh.Controls.AppTheme.SetPlaceholder(txtPlateNumber, "e.g. 30A-12345"); STM_AnNinh.Controls.AppTheme.SetPlaceholder(txtOwnerName, "Owner name");
+                STM_AnNinh.Controls.Common.AppTheme.SetPlaceholder(txtPlateNumber, "e.g. 30A-12345"); STM_AnNinh.Controls.Common.AppTheme.SetPlaceholder(txtOwnerName, "Owner name");
             }
             else
             {
                 btnOK.Text = "Lưu"; btnCancel.Text = "Hủy";
-                STM_AnNinh.Controls.AppTheme.SetPlaceholder(txtPlateNumber, "Ví dụ: 30A-12345"); STM_AnNinh.Controls.AppTheme.SetPlaceholder(txtOwnerName, "Tên chủ xe");
+                STM_AnNinh.Controls.Common.AppTheme.SetPlaceholder(txtPlateNumber, "Ví dụ: 30A-12345"); STM_AnNinh.Controls.Common.AppTheme.SetPlaceholder(txtOwnerName, "Tên chủ xe");
             }
         }
 

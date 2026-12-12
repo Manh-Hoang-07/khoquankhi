@@ -4,9 +4,9 @@ using System.ComponentModel;
 using System.Linq;
 using System.Windows.Forms;
 using FontAwesome.Sharp;
-using STM_KhaiThac_AnNinh.Controls;
-using STM_KhaiThac_AnNinh.Core;
 using STM_KhaiThac_AnNinh.Models.Users;
+using STM_KhaiThac_AnNinh.Controls.Common;
+using STM_KhaiThac_AnNinh.Core.Common;
 
 namespace STM_KhaiThac_AnNinh.Forms.Admin
 {
@@ -40,7 +40,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Admin
 
         void frmAccountManagement_Load(object sender, EventArgs e)
         {
-            STM_KhaiThac_AnNinh.Controls.AppTheme.SetPlaceholder(txtSearch, T("Tìm theo tên đăng nhập, tên tài khoản...", "Search by username or name..."));
+            STM_KhaiThac_AnNinh.Controls.Common.AppTheme.SetPlaceholder(txtSearch, T("Tìm theo tên đăng nhập, tên tài khoản...", "Search by username or name..."));
             LoadRoleFilter();
             LoadAccounts(null);
         }

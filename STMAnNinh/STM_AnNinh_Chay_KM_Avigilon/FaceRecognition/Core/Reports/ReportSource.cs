@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using STM_AnNinh.Data.Repository;
+using STM_AnNinh.Core.Common;
 
 namespace STM_AnNinh.Core.Reports
 {

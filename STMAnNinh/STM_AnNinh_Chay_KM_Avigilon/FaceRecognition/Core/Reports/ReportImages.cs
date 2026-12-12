@@ -11,7 +11,7 @@ namespace STM_AnNinh.Core.Reports
     public static class ReportImages
     {
         /// <summary>Cổng web chia sẻ thư mục ảnh trên máy xử lý (cùng cách phần mềm Khai Thác lấy ảnh).</summary>
-        public const int ImageWebPort = 85;
+        public static int ImageWebPort { get { return Configuration.imageServerPort; } }
 
         /// <summary>
         /// Vị trí dùng để đọc ảnh: luôn là http://{máy chủ ảnh}:85/... theo cùng quy ước với phần mềm Khai Thác (bỏ "D:\DuLieuAnh\"),

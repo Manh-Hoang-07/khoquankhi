@@ -2,10 +2,11 @@
 using System.Collections.Generic;
 using System.Linq;
 using System.Windows.Forms;
-using STM_CanhBao.Controls;
 using STM_CanhBao.Core;
 using STM_CanhBao.Data.Repository;
 using STM_CanhBao.Models.Users;
+using STM_CanhBao.Controls.Common;
+using STM_CanhBao.Core.Common;
 
 namespace STM_CanhBao.Forms.Admin
 {

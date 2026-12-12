@@ -220,7 +220,7 @@ Chọn ít nhất một loại cảnh báo, hoặc tích \"Tất cả các loạ
 (chưa có)	(none)
 Đã lưu máy gửi.	Sending machine saved.
 (tắt)	(disabled)
-Không tìm thấy bảng tblRecordingFile hoặc tbl_recording_files trong CSDL ghi hình (mục vmsDatabase trong connections.json).	Table tblRecordingFile or tbl_recording_files not found in the recording database (vmsDatabase section in connections.json).
+Không tìm thấy bảng tblRecordingFile hoặc tbl_recording_files trong CSDL ghi hình (mục vms.database trong connections.json).	Table tblRecordingFile or tbl_recording_files not found in the recording database (vms.database section in connections.json).
 Bảng	Table
 không có cột	has no column
 không có cột CameraID/camera_id.	has no CameraID/camera_id column.
@@ -230,7 +230,7 @@ trong CSDL chính.	in the main database.
 Không tìm thấy camera trong CSDL ghi hình (vms.tbl_cameras) ứng với điểm giám sát số	No camera found in the recording database (vms.tbl_cameras) for monitoring point number
 ', tên '	', name '
 '). Cần khai báo camera này trong VMS với đúng IP hoặc tên.	'). This camera must be declared in the VMS with the correct IP or name.
-Chưa kết nối được Elasticsearch (xem mục elasticsearch trong configFile\\connections.json và nhật ký).	Not connected to Elasticsearch (see the elasticsearch section in configFile\\connections.json and the log).
+Chưa kết nối được Elasticsearch (xem mục elasticsearch trong %ProgramData%\\STM\\STM_AnNinh_KhaiThac\\connections.json và nhật ký).	Not connected to Elasticsearch (see the elasticsearch section in %ProgramData%\\STM\\STM_AnNinh_KhaiThac\\connections.json and the log).
 Không đọc được danh sách index biển số:	Cannot read the license plate index list:
 Tìm biển số trên Elasticsearch lỗi:	Elasticsearch plate search error:
 Đếm biển số trên Elasticsearch lỗi:	Elasticsearch plate count error:
@@ -796,3 +796,82 @@ Loại sự kiện	Event type
 Gom theo	Group by
 Số biển hiển thị	Show top
 Xuất file	Export
+Camera	Camera
+Tắt Zoom	Close zoom
+Video	Video
+Loại cảnh báo	Alert type
+Thông tin sự kiện an ninh	Security event information
+Thông tin khuôn mặt	Face information
+Tuổi	Age
+Biểu cảm	Emotion
+Khẩu trang	Mask
+Râu ria	Beard
+Đeo kính	Glasses
+Đặc tính khuôn mặt	Facial features
+Hiện ảnh gom nhóm	Show grouped images
+Biển số phát hiện	Detected plate
+Thông tin biển số	Plate information
+Biển số đăng ký	Registered plate
+Thời gian, vị trí	Time, location
+Camera, thời gian	Camera, time
+Tracking đối tượng	Object tracking
+BÁO CÁO DẠNG DANH SÁCH	LIST REPORT
+Stt	No
+Nguồn dữ liệu	Data source
+Cảnh báo	Warning
+Báo cáo cập nhật	Live update
+Khuôn mặt cảnh báo	Face alerts
+Cảnh báo an ninh	Security alerts
+Khuôn mặt cập nhật	Face updates
+Biển số cập nhật	Plate updates
+An ninh	Security
+&Tìm kiếm	&Search
+7 ngày qua	Last 7 days
+BÁO CÁO CẢNH BÁO	ALERT REPORT
+Chi tiết cảnh báo IP	IP alert details
+Chi tiết cảnh báo bộ báo động	Alarm unit alert details
+Chi tiết cảnh báo phần cứng	Hardware alert details
+Chi tiết cảnh báo phần mềm	Software alert details
+Cảnh báo IP	IP alert
+Cảnh báo bộ báo động	Alarm unit alert
+Cảnh báo máy tính giám sát	Monitoring computer alerts
+Cảnh báo tủ kỹ thuật	Technical cabinet alerts
+Excel	Excel
+In danh sách	Print list
+Loại báo cáo:	Report type:
+Máy tính:	Computer:
+Sắp xếp:	Sort:
+Số bản ghi / trang:	Records / page:
+Trang	Page
+Tên máy tính (IP máy)	Computer name (IP)
+Tủ kỹ thuật:	Cabinet:
+Từ ngày:	From:
+năm:	year:
+đến:	to:
+Đang tải...	Loading...
+Nhóm hiện tại	Current group
+Nhóm mới	New group
+Tên nhóm hiện tại	Current group name
+Kết nối CSDL	Database
+Máy chủ PostgreSQL	PostgreSQL server
+VMS (xem video)	VMS (video playback)
+CSDL ghi hình	Recording database
+Máy chủ, cổng	Server, port
+Máy ghi hình VMS	VMS recorder
+Địa chỉ mặc định	Default address
+Cổng API, cổng file	API port, file port
+ElasticSearch và máy chủ ảnh	ElasticSearch and image server
+ElasticSearch	ElasticSearch
+Địa chỉ (http://máy:cổng)	Address (http://host:port)
+Vân tay chứng chỉ (https)	Certificate fingerprint (https)
+Máy chủ ảnh	Image server
+Địa chỉ, cổng	Address, port
+Cấu hình cơ sở dữ liệu	Database settings
+Chưa nhập thông tin để kiểm tra.	Nothing to test yet.
+Máy VMS	VMS server
+Địa chỉ không hợp lệ.	Invalid address.
+Đang kiểm tra...	Testing...
+Chưa cấu hình Elasticsearch (vào Hệ thống > Cấu hình CSDL).	Elasticsearch is not configured (System > Database settings).
+\n\nCác chức năng biển số / đối chiếu khuôn mặt sẽ không dùng được cho tới khi sửa cấu hình (Hệ thống > Cấu hình CSDL).	\n\nPlate and face matching functions are unavailable until the settings are fixed (System > Database settings).
+Đã lưu cấu hình. Phần mềm cần khởi động lại để dùng CSDL mới.\n\nKhởi động lại ngay?	Settings saved. The application must restart to use the new database.\n\nRestart now?
+Hãy nhập địa chỉ máy chủ ảnh.	Please enter the image server address.

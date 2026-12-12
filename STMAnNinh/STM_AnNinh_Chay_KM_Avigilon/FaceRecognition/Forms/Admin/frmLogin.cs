@@ -10,9 +10,9 @@ using SilverSea.Registration;
 using CefSharp;
 using static System.Windows.Forms.VisualStyles.VisualStyleElement.Window;
 using System.Runtime.InteropServices;
-using STM_AnNinh.Core;
 using STM_AnNinh.Forms.Main;
 using STM_AnNinh.Models.Users;
+using STM_AnNinh.Core.Common;
 
 namespace STM_AnNinh.Forms.Admin
 {
