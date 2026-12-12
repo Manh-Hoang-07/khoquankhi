@@ -81,8 +81,18 @@ namespace STM_CanhBao.Controls.Common
             {
                 case "user":
                     group = "system";
-                    label = En ? "User management" : "Quản lý người dùng";
-                    tip = En ? "Opens: User management." : "Mở: Quản lý người dùng.";
+                    label = En ? "Accounts" : "Tài khoản";
+                    tip = En ? "Add, edit, delete accounts." : "Thêm, sửa, xóa tài khoản người dùng.";
+                    break;
+                case "role":
+                    group = "system";
+                    label = En ? "Roles" : "Vai trò";
+                    tip = En ? "Add, edit, delete roles and their permissions." : "Thêm, sửa, xóa vai trò và quyền của vai trò.";
+                    break;
+                case "machine":
+                    group = "system";
+                    label = En ? "Processing machines" : "Máy xử lý";
+                    tip = En ? "Processing machine list (CMS-AIS)." : "Danh mục máy xử lý (CMS-AIS).";
                     break;
                 case "system.option":
                     group = "system";
@@ -91,8 +101,8 @@ namespace STM_CanhBao.Controls.Common
                     break;
                 case "system.connection":
                     group = "system";
-                    label = En ? "Database & processing machines" : "Cấu hình CSDL, máy xử lý";
-                    tip = En ? "Database settings and processing machines (CMS-AIS)." : "Cấu hình CSDL và danh mục máy xử lý (CMS-AIS).";
+                    label = En ? "Database settings" : "Cấu hình CSDL";
+                    tip = En ? "Database connection settings." : "Cấu hình kết nối cơ sở dữ liệu.";
                     break;
                 case "notify":
                     group = "system";

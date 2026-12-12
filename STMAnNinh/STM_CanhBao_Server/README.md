@@ -1,8 +1,16 @@
-# Cấu trúc thư mục và quy ước đặt tên (STM_CanhBao_Server)
+# STM_CanhBao_Server
 
 Phần mềm **quản lý trạng thái thiết bị** (tủ kỹ thuật, bộ IO, máy tính giám sát), bản Server. WinForms .NET Framework 4.8, x86, assembly `CMS-AIS_TT_ThietBi.exe`, namespace gốc `STM_CanhBao`. Dùng chung CSDL PostgreSQL với Avigilon, KhaiThac, CanhBao Client và WebAnNinh.
 
-Chuẩn thư mục giống Avigilon (`STM_AnNinh_Chay_KM_Avigilon/docs/CAU_TRUC_THU_MUC.md`), chuẩn hóa ngày 2026-12-07 (giai đoạn 1: chỉ dời file, đổi namespace, không đổi logic).
+Chuẩn thư mục giống Avigilon (`STM_AnNinh_Chay_KM_Avigilon/README.md`), chuẩn hóa ngày 2026-12-07 (giai đoạn 1: chỉ dời file, đổi namespace, không đổi logic).
+
+## Cài đặt và chạy
+
+- **Cần trước:** CSDL đã được CMS-AIS tạo.
+- **Build:** `STM_CanhBao.sln`, Release|x86, restore NuGet trước; DLL ngoài ở `References/`.
+- **Kết nối:** `configFile\database.config` cạnh file `.exe` (mật khẩu đã mã hóa), sửa trong phần mềm.
+- **Đóng gói:** `Installer\CaiDat.iss` (Inno Setup 6).
+- **Hướng dẫn cho người dùng:** [file Word](../../docs/user-guides).
 
 ## 1. Thư mục gốc
 
@@ -19,7 +27,6 @@ STM_CanhBao_Server/
 ├─ Tools/
 │  └─ CanhBaoSim/           giả lập thiết bị khi không có phần cứng: bộ IO Modbus TCP (kiểu ADAM, cổng 502)
 │                           và MQTT broker (cổng 1883) để test Server/Client
-├─ docs/                    tài liệu
 ├─ SPM2016_Reactor.nrproj   cấu hình bộ làm rối mã (trỏ vào STM_CanhBao\bin\x86\Release)
 └─ ITS_KeyCung*.UKEnv       chưa rõ công dụng, giữ lại chờ xác nhận
 ```
@@ -41,9 +48,8 @@ STM_CanhBao/
 │  ├─ AppState.cs         kho cấu hình dùng chung: AppState.configs
 │  └─ Enums (+ DTO MQTT) · StaticPool · Win32 · ExtensionMethod · RowIcons · PrintDGV_Direct* · PrintInfo
 ├─ Data/
-│  ├─ Pg/                 thư viện kết nối PostgreSQL (giống các app khác) + Migrator
+│  ├─ Pg/                 thư viện kết nối PostgreSQL (giống các app khác)
 │  ├─ Repository/         toàn bộ SQL: Entities, RepoMap, Repositories, RbacRepository, PasswordHasher
-│  └─ Migrations/         script Vnnn__ten.sql nhúng vào exe
 ├─ Models/                đối tượng dữ liệu (không có logic giao diện)
 │  ├─ Domain/             TuKyThuatObject (IoModuleObject, AlarmPointObject, CabinetCameraObject, MayTinhObject),
 │  │                      DiemGiamSat và các Collection
@@ -89,7 +95,6 @@ Cùng tên thư mục và cách phân loại với Avigilon / Khai thác. Namesp
 Ngoại lệ có chủ đích:
 - `Program.cs` giữ `STM_CanhBao`, `Properties/` là `STM_CanhBao.Properties` (trước đây `STM_CanhBao1.Properties`; `RootNamespace` của csproj cũng đã đổi thành `STM_CanhBao`).
 - `Data/Pg/` giữ namespace `Pg`, `Pg.Crud` (thư viện giống hệt ở các app).
-- Script migration nhúng với `LogicalName` cố định `Migrations.Vnnn__ten.sql`, không phụ thuộc thư mục. Đừng xóa `LogicalName` khi thêm script mới.
 - Mỗi file chỉ `using` đúng các namespace nó cần (C# 7.3 không có `global using`).
 - Trùng tên kiểu với thư viện ngoài, file nào `using` cả hai thì thêm alias:
   - `Configuration` trùng `Advantech.Adam.Configuration`: `using Configuration = STM_CanhBao.Core.Configuration;` (MayTinhControl, IoModuleHub).
@@ -103,7 +108,6 @@ Ngoại lệ có chủ đích:
 | Control dùng lại | `Controls/` |
 | Class chỉ chứa dữ liệu | `Models/<nhóm>/` |
 | Câu lệnh SQL / đọc ghi bảng | `Data/Repository/` |
-| Script nâng cấp CSDL | `Data/Migrations/Vnnn__ten.sql` + `<EmbeddedResource>` có `LogicalName` |
 | Gọi hệ thống ngoài (MQTT, bộ IO, HTTP) | `Integration/` |
 | Tiện ích, cấu hình, trạng thái chung | `Core/` |
 
@@ -126,3 +130,12 @@ Còn lại (chủ ý, sẽ xử lý dần):
 1. Build Release|x86 không lỗi.
 2. So `GetManifestResourceNames()` trước/sau: chỉ được đổi tiền tố namespace, và mỗi `X.resources` phải ứng với một kiểu `X` trong assembly.
 3. CSDL do CMS-AIS tạo (`STM_AnNinh_Chay_KM_Avigilon\Database\Vxxx__*.sql`: cấu trúc ở V001, dữ liệu khởi tạo ở V002); phần mềm này không tự tạo / sửa bảng.
+
+## Công cụ giả lập
+
+`Tools\CanhBaoSim` (chỉ trên máy phát triển) giả lập bộ IO Modbus và MQTT broker để thử khi không có phần cứng.
+
+## Việc còn tồn
+
+- `ITS_KeyCung*.UKEnv`: chưa rõ công dụng, giữ lại chờ xác nhận.
+- File hướng dẫn sử dụng còn ghi mật khẩu mặc định và màn hình của bản cũ.

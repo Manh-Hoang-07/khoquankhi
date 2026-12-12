@@ -1,8 +1,16 @@
-# Cấu trúc thư mục và quy ước đặt tên (STM_Monitor_MayTinh)
+# STM_Monitor_MayTinh
 
 Phần mềm **giám sát máy tính** (CPU/RAM/ổ đĩa, giám sát phần mềm, dọn file/video theo dung lượng, backup ElasticSearch, đồng bộ giờ camera, bật/tắt hồng ngoại, khởi động lại theo lịch). WinForms .NET Framework 4.8, build Release|x86, assembly `CMS-AIS_Monitor.exe`, namespace gốc `STM_Monitor`.
 
-Chuẩn thư mục giống Avigilon (`STM_AnNinh_Chay_KM_Avigilon/docs/CAU_TRUC_THU_MUC.md`), chuẩn hóa ngày 2026-12-07 (giai đoạn 3a: dời file, đổi namespace, tách class model; không đổi logic).
+Chuẩn thư mục giống Avigilon (`STM_AnNinh_Chay_KM_Avigilon/README.md`), chuẩn hóa ngày 2026-12-07 (giai đoạn 3a: dời file, đổi namespace, tách class model; không đổi logic).
+
+## Cài đặt và chạy
+
+- **Cần trước:** CSDL đã được CMS-AIS tạo. Mỗi máy được giám sát có một mã số, khai trùng ở Cảnh báo Server.
+- **Build:** `STM_Monitor.sln`, Release|x86, restore NuGet trước; DLL ngoài ở `References/`.
+- **Kết nối:** `configFile\database.config` cạnh file `.exe` (mật khẩu đã mã hóa), sửa trong phần mềm.
+- **Đóng gói:** `Installer\CaiDat.iss` (Inno Setup 6).
+- **Hướng dẫn cho người dùng:** [file Word](../../docs/user-guides).
 
 ## 1. Thư mục gốc
 
@@ -15,7 +23,6 @@ STM_Monitor_MayTinh/
 │                           Interop/AxInterop (Axis, LiveX, IPROPS), LibVlcWrapper, Declarations, Implementation, NLog
 ├─ packages/                gói NuGet đã restore (không đưa vào git)
 ├─ Installer/               CaiDat.iss (Inno Setup, đóng gói bin\x86\Release, icon ..\monitor.ico) + mau/
-├─ docs/                    tài liệu
 ├─ SPM2016_Reactor.nrproj   cấu hình bộ làm rối mã
 ├─ Restart.lnk              shortcut khởi động lại máy; MainForm chạy "Restart.lnk" ở thư mục chạy,
 │                           chép tay vào bin trên máy cài (bộ cài loại trừ file này)
@@ -81,3 +88,8 @@ Cùng tên thư mục và cách phân loại với Avigilon / Khai thác. Namesp
 ## 6. Hướng phụ thuộc
 
 Mong muốn: `Forms → Core → Data → Models`. Hiện `Core/Configuration` dùng `Data.Repository` và `Models` (hợp lệ). Phần logic dọn file, backup ES, đồng bộ giờ camera đang nằm trong `MainForm`; giai đoạn 4 tách sang `Core/` và `Integration/`.
+
+## Việc còn tồn
+
+- Chưa có ghi nhận đã thử trên máy giám sát thật.
+- File hướng dẫn sử dụng còn ghi mật khẩu mặc định và màn hình của bản cũ.

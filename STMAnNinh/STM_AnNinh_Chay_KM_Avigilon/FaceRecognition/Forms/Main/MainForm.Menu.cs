@@ -271,17 +271,17 @@ namespace STM_AnNinh.Forms.Main
                 // Chức năng không có quyền thì ẩn hẳn (không chỉ làm mờ). Menu theo tính năng
                 // (khuôn mặt / biển số) vẫn ẩn nếu tính năng đó đang tắt trong cấu hình.
                 bool so = user.Has("system.option"), sc = user.Has("system.connection"), nm = user.Has("notify.manage");
-                bool um = user.Has("user.manage"), cam = user.Has("camera.manage"), emp = user.Has("employee.view");
+                bool um = user.Has("user.manage"), rm = user.Has("role.manage"), mm = user.Has("machine.manage"), cam = user.Has("camera.manage"), emp = user.Has("employee.view");
                 bool km = StaticPool.isCoKhuonMat, bs = StaticPool.isCoBienSo;
 
                 // He thong
                 icbHeThong.Enabled = true;
                 ShowIf(icbHT_QuantriNguoiDung, um);
-                ShowIf(icbHT_Roles, false); // ẩn menu Vai trò (vẫn giữ form frmRoleManagement)
+                ShowIf(icbHT_Roles, rm);
                 icbHT_DoiMatKhau.Enabled = true;
                 ShowIf(icbCamSetting, cam);
                 ShowIf(icbHT_TuyChon, so);
-                ShowIf(icbHT_MayXuLy, sc);
+                ShowIf(icbHT_MayXuLy, mm);
                 ShowIf(icbHT_KetNoiCSDL, sc);
 
                 // Du lieu
@@ -299,7 +299,7 @@ namespace STM_AnNinh.Forms.Main
                 ShowIf(miOperator, um);
                 ShowIf(miConfiguration, cam);
                 ShowIf(miOption, so);
-                ShowIf(miMayXuLy, sc);
+                ShowIf(miMayXuLy, mm);
                 ShowIf(miKetNoiCSDL, sc);
                 miChangePassword.Enabled = true;
                 miLogin.Enabled = false;

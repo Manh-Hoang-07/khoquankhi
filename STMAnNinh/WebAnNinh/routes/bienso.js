@@ -3,8 +3,7 @@ var express     = require("express"),
     fs          = require('fs'),
     moment      = require('moment'),
     diemGS      = require("../models/diemgs"),
-    User        = require("../models/user"),
-    cmd         = require('node-cmd')
+    User        = require("../models/user");
 
 var router      = express.Router();
 const middleware = require("../middleware");
@@ -33,7 +32,6 @@ const client = new Client({
     password: process.env.ES_PASSWORD
   }
 })
-const axios = require('axios').default;
 
 // thông số vận hành (xem config.js)
 var configFile = require("../config").web;

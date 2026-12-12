@@ -1,0 +1,30 @@
+# WebAnNinh
+
+Web xem báo cáo an ninh (Node.js, Express, EJS), dùng chung CSDL PostgreSQL với các phần mềm Windows. Web chỉ đọc dữ liệu, trừ việc đổi mật khẩu của tài khoản đang đăng nhập.
+
+## Chạy
+
+1. Tạo tài khoản CSDL chỉ đọc bằng [db/tao_role_web.sql](db/tao_role_web.sql) (đổi mật khẩu trong file trước khi chạy).
+2. Sao chép `.env.example` thành `.env`, điền kết nối, `SESSION_SECRET`, `JWT_SECRET`, `FACE_API_KEY`. Ý nghĩa từng biến ghi trong file đó và trong [config.js](config.js).
+3. Cài gói và chạy:
+
+```powershell
+npm install
+```
+
+```powershell
+node app.js
+```
+
+Mặc định chạy HTTPS cổng 5100 (`PORTWEB`). Thiếu biến bắt buộc thì web dừng ngay và báo tên biến.
+
+## Cấu trúc
+
+| Thư mục | Chứa |
+|---|---|
+| `routes/`, `views/`, `public/` | Đường dẫn, giao diện, file tĩnh |
+| `db/` | Mọi câu SQL |
+| `models/`, `middleware/`, `utils/` | Đăng nhập, phân quyền, tiện ích |
+| `configFile/` | `features.json` bật/tắt chức năng AI |
+| `ssl/` | Chứng chỉ HTTPS |
+| `startup/` | `start-web-hidden.vbs`: chạy web ẩn, không hiện cửa sổ |

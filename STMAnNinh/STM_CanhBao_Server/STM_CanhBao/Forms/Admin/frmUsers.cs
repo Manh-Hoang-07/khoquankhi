@@ -29,7 +29,7 @@ namespace STM_CanhBao.Forms.Admin
             cbxVaiTro.SelectedIndexChanged -= Filter_Changed;   // tránh nạp lại nhiều lần khi đổ danh sách
             cbxVaiTro.Items.Clear();
             cbxVaiTro.Items.Add("Tất cả vai trò");
-            try { roles = AppState.configs.VisibleRoles().OrderBy(r => r.Name, StringComparer.CurrentCulture).ToList(); }
+            try { roles = AppState.configs.ManageableRoles().OrderBy(r => r.Name, StringComparer.CurrentCulture).ToList(); }
             catch (Exception ex) { Configuration.logger.Error(ex.ToString()); roles = new List<RoleRecord>(); }
             foreach (RoleRecord r in roles) cbxVaiTro.Items.Add(r.Name);
             cbxVaiTro.SelectedIndex = 0;
@@ -64,6 +64,7 @@ namespace STM_CanhBao.Forms.Admin
                 int stt = 0, selectRow = -1;
                 foreach (User user in AppState.configs.users)
                 {
+                    if (!roles.Any(r => r.Id == user.IdNhomUser)) continue;   // tài khoản chủ sở hữu chỉ chủ sở hữu thấy
                     if (roleFilter != 0 && user.IdNhomUser != roleFilter) continue;
                     if (kw.Length > 0 && !Contains(user.Login, kw) && !Contains(user.Name, kw) && !Contains(user.Description, kw)) continue;
 

@@ -1,6 +1,35 @@
-# Cấu trúc thư mục và quy ước đặt tên (STM_AnNinh)
+# STM_AnNinh_Chay_KM_Avigilon
+
+Phần mềm xử lý camera và AI (`CMS-AIS.exe`, x64), đồng thời tạo và nâng cấp CSDL chung. CSDL: [docs/database.md](../../docs/database.md).
 
 Chuẩn này áp dụng cho `FaceRecognition/`. Các project khác (KhaiThac, CanhBao Server/Client) làm theo cùng quy ước.
+
+## Cài đặt và chạy
+
+- **CSDL** (làm trước mọi phần mềm, vì chỉ CMS-AIS tạo và nâng cấp schema): trong phần mềm chọn **Hệ thống > Cấu hình CSDL > Tạo / nâng cấp CSDL**, hoặc dựng tay:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File Database\tao_db.ps1 -Server localhost -Port 5432 -User postgres -Database dbstmanninh
+```
+
+- Khi mới tạo, mỗi vai trò có một tài khoản trùng tên vai trò. Mật khẩu mặc định ghi ở đầu [V002__initial_data.sql](Database/V002__initial_data.sql), **đổi ngay sau khi cài**.
+- **Build:** `STM_ANNINH_DEV.sln`, Release|x64, restore NuGet trước; DLL ngoài ở `References/`.
+- **Kết nối:** `%ProgramData%\STM\STM_AnNinh_KM\connection.json` (bản tách theo chức năng: `%ProgramData%\Silver Sea Software\CMS_AIS_AnNinh_<Bản>`), sửa ở Hệ thống > Cấu hình CSDL, chọn luôn máy xử lý.
+- **Chức năng AI:** bật/tắt trong `configFile\features.json`.
+- **Đóng gói:** `Installer\CMS-AIS.iss` (Inno Setup 6); build cả bản tách:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File Installer\build_all.ps1
+```
+
+## Công cụ (chỉ có trên máy phát triển, không đưa vào git)
+
+| Công cụ | Việc |
+|---|---|
+| `Tests\chay_test.ps1` | Test repository trên PostgreSQL thật (database tạm) |
+| `Tools\DbMigrator` | Chuyển dữ liệu từ SQL Server cũ sang PostgreSQL |
+| `Tools\MaHoaMatKhauDB.ps1` | Mã hóa mật khẩu ghi vào `database.config` của các app |
+| `Tools\ServeAnh.ps1` | Mở thư mục ảnh cảnh báo qua HTTP (cổng 85) |
 
 ## 1. Cây thư mục
 
@@ -123,3 +152,41 @@ Công tắc tính năng đặt bằng hằng số trong code (ví dụ `VeNhanhO
 3. Kiểm tra tên thư mục không trùng tên kiểu (mục 3).
 4. Form có `.resx`: resource nhúng tên theo `Namespace.Class`. Sau khi build, so danh sách `GetManifestResourceNames()` trước và sau, chỉ được đổi tiền tố namespace.
 5. Project test link file nguồn của app (`Tests/STM.Data.Tests`): sửa đường dẫn link và `GlobalUsings.cs`.
+
+## Thư viện `Pg` (FaceRecognition/Data/Pg)
+
+Mỗi project độc lập: muốn dùng thì **copy** thư mục `Pg` này vào project đó (Add Existing Item). Phụ thuộc NuGet: `Npgsql` 8.0.8, `Dapper` 2.1.35. Không chứa tên bảng hay câu SQL nào.
+Số phiên bản ở đầu `Db.cs` (`Db.Version`) chỉ để biết bản nào đang dùng; mỗi project tự sửa bản của mình.
+
+```csharp
+var db = new Db(new PgOptions { Host = "localhost:5432", Database = "dbstmanninh", Username = "...", Password = "..." });
+db.Error += (sql, ex) => log.Error(ex.Message + " | " + sql);   // ghi log tập trung, lỗi vẫn được ném
+string err; if (!db.Ping(out err)) { ... }
+
+List<T> rows = db.Query<T>("select * from tbl_x where id > @id", new { id = 5 });
+T one        = db.QueryFirstOrDefault<T>("select * from tbl_x where id = @id", new { id });
+DataTable t  = db.GetTable("select ...", new { ... });                  // cho lưới/báo cáo
+long newId   = db.Scalar<long>("insert into tbl_x (a) values (@a) returning id", new { a = 1 });
+int n        = db.Execute("update tbl_x set a = @a where id = @id", new { a = 2, id = 1 });
+db.InTransaction(tx => { tx.Execute("..."); tx.Execute("..."); });      // lỗi thì rollback
+var rows2 = await db.QueryAsync<T>("...", new { });                     // async: Query/Scalar/Execute/GetTable
+```
+
+- Mỗi lệnh mượn kết nối từ pool rồi trả ngay; một `Db` dùng chung nhiều luồng.
+- Lỗi luôn được ném lên (Npgsql exception); app tự `catch` ở nơi cần chạy tiếp.
+- Tham số: object ẩn danh, `DynamicParameters` hoặc `IDictionary<string, object>`. Luôn dùng `@ten`, không ghép giá trị vào chuỗi SQL.
+- Cột `snake_case` ↔ thuộc tính `PascalCase`. `DateTime` ↔ `timestamp` (bỏ Kind, Utc đổi sang giờ máy).
+- `Crud\` (tùy chọn): `EntityRepository<T>` + `[Table("...")]`/`[Column("...")]` cho bảng phẳng (insert/update/get/delete/count).
+- Chưa có (viết khi cần): bulk copy, tự quote tên bảng/cột.
+
+## Việc còn tồn
+
+Ghi nhận ngày 2026-12-12 từ đọc mã và ghi chép cũ, không chạy phần mềm.
+
+- `Configuration.DoiMayXuLy` thoát im lặng khi không đổi được, form vẫn báo đã đổi máy xử lý.
+- `frmSystemConfiguration.NapDanhSachMay` là `async void`, phần sau `await` không được bọc hết.
+- `frmSystemConfiguration`: mỗi lần dựng dòng camera tạo `ToolTip` mới, không giải phóng; ô hiển thị nằm ngoài lưới bị ghi trống khi Lưu (ghi nhận 08/12, chưa kiểm lại).
+- SMS chưa cài đặt (`SmsChannel`). Chưa thấy mã hóa mật khẩu SMTP và token Zalo trong `tbl_notify_channel_config`.
+- Giới hạn bản quyền `camera_license_limit` được đọc nhưng không áp dụng.
+- Làm mới giao diện tiếp: hộp thoại tài khoản, nhóm Hệ thống, nhóm Dữ liệu, form báo cáo; chuẩn hóa chữ (`STT`, không viết hoa mỗi từ).
+- Chưa có ghi nhận đã thử: Email/Zalo với tài khoản thật; kết nối CSDL lần đầu, form chờ khi mất CSDL, danh mục máy xử lý, lưới video động, chuyển cấu hình cũ; chạy trên 10 camera (cần kiểm tra số kênh API máy chủ AI).

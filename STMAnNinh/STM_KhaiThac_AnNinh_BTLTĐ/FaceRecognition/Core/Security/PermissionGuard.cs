@@ -89,7 +89,7 @@ namespace STM_KhaiThac_AnNinh.Core.Security
                 case NotifyManage: return En ? "Notifications & recipients" : "Thông báo, người nhận";
                 case SystemLogView: return En ? "System log report" : "Báo cáo nhật ký hệ thống";
                 case CheckpointManage: return En ? "Monitoring points & system data" : "Điểm giám sát, dữ liệu hệ thống";
-                case UserManage: return En ? "User management" : "Quản trị người dùng";
+                case UserManage: return En ? "Account management" : "Quản trị tài khoản";
                 default: return code;
             }
         }

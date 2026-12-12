@@ -193,6 +193,7 @@
             this.dgvPermissions.Size = new System.Drawing.Size(576, 278);
             this.dgvPermissions.TabIndex = 5;
             this.dgvPermissions.Name = "dgvPermissions";
+            this.dgvPermissions.ViewOnly = true;
             // 
             // panelFooter
             // 

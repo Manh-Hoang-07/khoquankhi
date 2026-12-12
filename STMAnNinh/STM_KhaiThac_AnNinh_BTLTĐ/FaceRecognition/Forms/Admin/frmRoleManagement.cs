@@ -48,7 +48,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Admin
             dgvRoles.SuspendLayout();
             dgvRoles.Rows.Clear();
             int i = 0, selectRow = -1;
-            foreach (var r in AppState.configs.VisibleRoles().OrderBy(x => x.Name, StringComparer.CurrentCulture))
+            foreach (var r in AppState.configs.ManageableRoles().OrderBy(x => x.Name, StringComparer.CurrentCulture))
             {
                 if (kw.Length > 0 &&
                     (r.Name ?? "").ToLowerInvariant().IndexOf(kw, StringComparison.Ordinal) < 0 &&
@@ -88,6 +88,12 @@ namespace STM_KhaiThac_AnNinh.Forms.Admin
         {
             Role role = FindRole(rowIndex);
             if (role == null) return;
+            if (AppState.configs.IsOwnerRole(role.ID))
+            {
+                MessageBox.Show(this, T("Vai trò Chủ sở hữu luôn có mọi quyền nên không sửa được.", "The Owner role always has every permission and cannot be edited."),
+                    T("Thông báo", "Message"), MessageBoxButtons.OK, MessageBoxIcon.Information);
+                return;
+            }
             using (frmRole frm = new frmRole())
             {
                 frm.Role = role;
@@ -100,6 +106,12 @@ namespace STM_KhaiThac_AnNinh.Forms.Admin
         {
             Role role = FindRole(rowIndex);
             if (role == null) return;
+            if (role.IsSystem)
+            {
+                MessageBox.Show(this, T("Vai trò hệ thống không xóa được.", "System roles cannot be deleted."),
+                    T("Thông báo", "Message"), MessageBoxButtons.OK, MessageBoxIcon.Information);
+                return;
+            }
 
             if (role.ID == AppState.configs.currentUser.RoleId)
             {

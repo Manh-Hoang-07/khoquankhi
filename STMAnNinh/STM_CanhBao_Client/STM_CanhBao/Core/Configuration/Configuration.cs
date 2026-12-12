@@ -859,6 +859,24 @@ namespace STM_CanhBao.Core
             var ids = new HashSet<int>(VisibleRoles().Select(r => r.Id));
             return Repo.Rbac.GetUsers().Where(u => ids.Contains(u.RoleId)).ToList();
         }
+
+        /// <summary>Người đang đăng nhập có vai trò Chủ sở hữu.</summary>
+        public bool IsOwner
+        {
+            get
+            {
+                if (currentUser == null) return false;
+                var r = Repo.Rbac.GetRole(currentUser.IdNhomUser);
+                return r != null && r.Code == RbacRepository.OwnerRoleCode;
+            }
+        }
+
+        /// <summary>Vai trò được xem / gán ở màn quản trị: vai trò Chủ sở hữu chỉ chủ sở hữu thấy.</summary>
+        public List<RoleRecord> ManageableRoles()
+        {
+            bool owner = IsOwner;
+            return VisibleRoles().Where(r => owner || r.Code != RbacRepository.OwnerRoleCode).ToList();
+        }
         // Load Users (đăng nhập và mật khẩu lưu mã hóa bằng CryptorEngine; quyền lấy từ vai trò)
         public void LoadUser()
         {

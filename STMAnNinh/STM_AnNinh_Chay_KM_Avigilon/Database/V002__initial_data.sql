@@ -3,8 +3,8 @@
 -- Chỉ gồm dữ liệu hệ thống cần để phần mềm chạy được:
 --   * một dòng cấu hình (tbl_options, tbl_company_infos, tbl_notify_settings; giá trị theo mặc định của cột)
 --   * danh mục: loại sự kiện camera AI, mẫu bộ IO
---   * phân quyền: 22 quyền, 7 vai trò mặc định và quyền của từng vai trò
---   * tài khoản quản trị admin / 123456 (đổi ngay sau khi cài đặt)
+--   * phân quyền: 24 quyền, 8 vai trò mặc định và quyền của từng vai trò
+--   * mỗi vai trò một tài khoản, tên đăng nhập = mã vai trò, mật khẩu 123456 (đổi ngay sau khi cài đặt)
 -- Không có dữ liệu mẫu (camera, người, xe, thiết bị...): người dùng tự khai báo trong phần mềm.
 --
 -- Chạy lại an toàn: chỉ thêm khi chưa có, không ghi đè cấu hình / phân quyền đã chỉnh.
@@ -61,9 +61,11 @@ ON CONFLICT (model) DO NOTHING;
 
 -- 4. Quyền: đúng các mã phần mềm kiểm tra
 INSERT INTO tbl_permissions (code, resource, action, module, description) VALUES
- ('user.manage',            'user',              'manage', 'common',         'Quản trị người dùng, vai trò'),
+ ('user.manage',            'user',              'manage', 'common',         'Quản trị tài khoản'),
+ ('role.manage',            'role',              'manage', 'common',         'Quản trị vai trò và quyền'),
  ('system.option',          'system',            'option',     'common',     'Tùy chọn hệ thống'),
- ('system.connection',      'system',            'connection', 'giamsat_server', 'Cấu hình CSDL, danh mục máy xử lý'),
+ ('system.connection',      'system',            'connection', 'giamsat_server', 'Cấu hình CSDL'),
+ ('machine.manage',         'machine',           'manage', 'giamsat_server', 'Danh mục máy xử lý'),
  ('notify.manage',          'notify',            'manage', 'giamsat',        'Cài đặt Email / SMS / Zalo, người nhận cảnh báo'),
  ('system_log.view',        'system_log',        'view',   'giamsat',        'Báo cáo nhật ký hệ thống'),
  ('checkpoint.manage',      'checkpoint',        'manage', 'giamsat',        'Điểm giám sát, dữ liệu hệ thống (địa điểm, lịch)'),
@@ -87,7 +89,8 @@ ON CONFLICT (code) DO NOTHING;
 
 -- 5. Vai trò mặc định
 INSERT INTO tbl_roles (code, name, description, is_system, module) VALUES
- ('admin',       'Quản trị hệ thống', 'Toàn quyền',                                                                                     true,  'common'),
+ ('admin',       'Quản trị hệ thống', 'Mọi quyền trừ vai trò và cấu hình CSDL',                                                         true,  'common'),
+ ('owner',       'Chủ sở hữu',        'Tất cả quyền, gồm vai trò và cấu hình CSDL',                                                     true,  'common'),
  ('khaithac',    'Quản lý khai thác', 'Quản lý dữ liệu người / xe, điểm giám sát; xử lý, xóa sự kiện; mọi báo cáo, xuất dữ liệu',        false, 'giamsat'),
  ('caidat',      'Cài đặt',           'Cấu hình CSDL, máy xử lý, camera; tùy chọn, thông báo; khai báo người / xe, điểm giám sát',   false, 'giamsat'),
  ('sudung',      'Trực ban',          'Nhận và xử lý cảnh báo, xem báo cáo và video; không xuất, không xóa, không khai báo dữ liệu',  false, 'giamsat'),
@@ -96,11 +99,13 @@ INSERT INTO tbl_roles (code, name, description, is_system, module) VALUES
  ('canhbao',     'Giám sát thiết bị', 'Báo cáo cảnh báo thiết bị, khai báo thiết bị, tùy chọn (phần mềm Cảnh báo)',                  false, 'canhbao')
 ON CONFLICT (code) DO NOTHING;
 
--- 6. Quyền của vai trò mặc định (admin: mọi quyền)
+-- 6. Quyền của vai trò mặc định (owner: mọi quyền; admin: mọi quyền trừ vai trò và cấu hình CSDL).
+--    Quyền thêm sau này phải gán cho owner trong chính script thêm quyền đó.
 INSERT INTO tbl_role_permissions (role_id, permission_id)
 SELECT r.id, p.id
 FROM tbl_roles r
-JOIN tbl_permissions p ON r.code = 'admin'
+JOIN tbl_permissions p ON r.code = 'owner'
+   OR (r.code = 'admin' AND p.code NOT IN ('role.manage', 'system.connection'))
    OR (r.code, p.code) IN (
         ('khaithac', 'alert.view'), ('khaithac', 'video.view'),
         ('khaithac', 'employee.view'), ('khaithac', 'employee.create'), ('khaithac', 'employee.update'), ('khaithac', 'employee.delete'),
@@ -111,7 +116,7 @@ JOIN tbl_permissions p ON r.code = 'admin'
 
         ('caidat', 'alert.view'), ('caidat', 'video.view'),
         ('caidat', 'employee.view'), ('caidat', 'employee.create'), ('caidat', 'employee.update'), ('caidat', 'employee.delete'),
-        ('caidat', 'checkpoint.manage'), ('caidat', 'system.option'), ('caidat', 'notify.manage'), ('caidat', 'system.connection'),
+        ('caidat', 'checkpoint.manage'), ('caidat', 'system.option'), ('caidat', 'notify.manage'), ('caidat', 'system.connection'), ('caidat', 'machine.manage'),
         ('caidat', 'camera.manage'), ('caidat', 'system_log.view'),
 
         ('sudung', 'alert.view'), ('sudung', 'video.view'), ('sudung', 'employee.view'),
@@ -126,12 +131,19 @@ JOIN tbl_permissions p ON r.code = 'admin'
         ('canhbao', 'system.option'), ('canhbao', 'device_alert_report.view'), ('canhbao', 'device.manage'))
 ON CONFLICT DO NOTHING;
 
--- 7. Tài khoản quản trị: admin / 123456 (băm PBKDF2). Đổi mật khẩu ngay sau khi cài đặt.
+-- 7. Tài khoản: mỗi vai trò một tài khoản (login = mã vai trò), mật khẩu 123456 (băm PBKDF2). Đổi mật khẩu ngay sau khi cài đặt.
 INSERT INTO tbl_users (name, login, password, description) VALUES
- ('Quản trị viên', 'admin', 'pbkdf2$sha256$210000$SZ+dQwqnTNLEyDz3PMNqWw==$7AhVDMGvDQPjlwBNR+LjiPfVIyB5wDtgZ6p2Xxwx7Tw=', 'Tài khoản quản trị hệ thống')
+ ('Quản trị viên', 'admin', 'pbkdf2$sha256$210000$SZ+dQwqnTNLEyDz3PMNqWw==$7AhVDMGvDQPjlwBNR+LjiPfVIyB5wDtgZ6p2Xxwx7Tw=', 'Tài khoản quản trị hệ thống'),
+ ('Chủ sở hữu', 'owner', 'pbkdf2$sha256$210000$SZ+dQwqnTNLEyDz3PMNqWw==$7AhVDMGvDQPjlwBNR+LjiPfVIyB5wDtgZ6p2Xxwx7Tw=', 'Tài khoản chủ sở hữu'),
+ ('Quản lý khai thác', 'khaithac', 'pbkdf2$sha256$210000$SZ+dQwqnTNLEyDz3PMNqWw==$7AhVDMGvDQPjlwBNR+LjiPfVIyB5wDtgZ6p2Xxwx7Tw=', 'Tài khoản vai trò Quản lý khai thác'),
+ ('Cài đặt', 'caidat', 'pbkdf2$sha256$210000$SZ+dQwqnTNLEyDz3PMNqWw==$7AhVDMGvDQPjlwBNR+LjiPfVIyB5wDtgZ6p2Xxwx7Tw=', 'Tài khoản vai trò Cài đặt'),
+ ('Trực ban', 'sudung', 'pbkdf2$sha256$210000$SZ+dQwqnTNLEyDz3PMNqWw==$7AhVDMGvDQPjlwBNR+LjiPfVIyB5wDtgZ6p2Xxwx7Tw=', 'Tài khoản vai trò Trực ban'),
+ ('Chỉ xem', 'chixem', 'pbkdf2$sha256$210000$SZ+dQwqnTNLEyDz3PMNqWw==$7AhVDMGvDQPjlwBNR+LjiPfVIyB5wDtgZ6p2Xxwx7Tw=', 'Tài khoản vai trò Chỉ xem'),
+ ('Chỉ nhận cảnh báo', 'nhancanhbao', 'pbkdf2$sha256$210000$SZ+dQwqnTNLEyDz3PMNqWw==$7AhVDMGvDQPjlwBNR+LjiPfVIyB5wDtgZ6p2Xxwx7Tw=', 'Tài khoản vai trò Chỉ nhận cảnh báo'),
+ ('Giám sát thiết bị', 'canhbao', 'pbkdf2$sha256$210000$SZ+dQwqnTNLEyDz3PMNqWw==$7AhVDMGvDQPjlwBNR+LjiPfVIyB5wDtgZ6p2Xxwx7Tw=', 'Tài khoản vai trò Giám sát thiết bị')
 ON CONFLICT (login) DO NOTHING;
 
 INSERT INTO tbl_user_roles (user_id, role_id)
-SELECT u.id, r.id FROM tbl_users u JOIN tbl_roles r ON r.code = 'admin'
-WHERE u.login = 'admin'
+SELECT u.id, r.id FROM tbl_users u JOIN tbl_roles r ON r.code = u.login
+WHERE u.login IN ('admin', 'owner', 'khaithac', 'caidat', 'sudung', 'chixem', 'nhancanhbao', 'canhbao')
   AND NOT EXISTS (SELECT 1 FROM tbl_user_roles x WHERE x.user_id = u.id);

@@ -1,8 +1,15 @@
-# Cấu trúc thư mục và quy ước đặt tên (STM_KhaiThac_AnNinh_BTLTĐ)
+# STM_KhaiThac_AnNinh_BTLTĐ
 
 Phần mềm **khai thác / báo cáo an ninh** (client giám sát), WinForms .NET Framework 4.8, x64, assembly `CMS-AIS_Client.exe`, namespace gốc `STM_KhaiThac_AnNinh`. Dùng chung CSDL PostgreSQL với Avigilon (nhận dạng), CanhBao Server/Client và WebAnNinh.
 
-Chuẩn thư mục giống Avigilon (`STM_AnNinh_Chay_KM_Avigilon/docs/CAU_TRUC_THU_MUC.md`), chuẩn hóa ngày 2026-12-07.
+Chuẩn thư mục giống Avigilon (`STM_AnNinh_Chay_KM_Avigilon/README.md`), chuẩn hóa ngày 2026-12-07.
+
+## Cài đặt và chạy
+
+- **Cần trước:** CSDL đã được CMS-AIS tạo.
+- **Build:** `STM_ANNINH_BaoCaoDEV.sln`, Release|x64, restore NuGet trước; DLL ngoài ở `References/`.
+- **Kết nối:** `%ProgramData%\STM\STM_AnNinh_KhaiThac\connections.json`, sửa ở Hệ thống > Cấu hình CSDL (chi tiết ở mục 7).
+- **Đóng gói:** `Installer\CMS-AIS_Client.iss` (Inno Setup 6).
 
 ## 1. Thư mục gốc
 
@@ -14,7 +21,6 @@ STM_KhaiThac_AnNinh_BTLTĐ/
 ├─ packages/                     gói NuGet đã restore (không đưa vào git)
 ├─ Installer/                    CMS-AIS_Client.iss (Inno Setup, dùng ..\icon.ico)
 ├─ SampleFile/                   BaoCaoBienSo/BaoCaoKhuonMat.xlsx (mẫu xuất Excel, chép ra cạnh exe), FileMau_*.xlsx (gửi khách)
-├─ docs/                         tài liệu
 ├─ *.nrproj, NCR3/               cấu hình bộ làm rối mã
 └─ AI_icon_KT.*, icon.*          icon
 ```
@@ -33,9 +39,8 @@ FaceRecognition/
 │  ├─ Stores/ · Startup/ · Reports/ ...  (xem bảng nhóm thư mục con)
 │  └─ Common/             AppState (AppState.configs), Enums, StaticPool (+ ComboLoc), Win32
 ├─ Data/
-│  ├─ Pg/                 thư viện kết nối PostgreSQL (giống các app khác) + Migrator
+│  ├─ Pg/                 thư viện kết nối PostgreSQL (giống các app khác)
 │  ├─ Repository/         toàn bộ SQL: Entities, RepoMap, các repository đọc/ghi bảng
-│  └─ Migrations/         script Vnnn__ten.sql nhúng vào exe
 ├─ Models/                đối tượng dữ liệu (không có logic giao diện)
 │  ├─ JsonCauHinh.cs      DTO cấu hình, kết quả, lựa chọn (nhiều class nhỏ)
 │  ├─ AI/                 AiKhuonMat, AiCanhBao: dữ liệu nhận/gửi máy chủ AI
@@ -106,7 +111,7 @@ Ngoại lệ có chủ đích:
 - Mỗi file chỉ `using` đúng các namespace nó cần (C# 7.3 không có `global using`).
 - `Win32` và `frmViewCamera` trùng tên kiểu trong thư viện SilverSea (`SilverSea.Untilities`, `SilverSea.Video.Tools`). File nào `using` cả hai thì thêm alias: `using Win32 = STM_KhaiThac_AnNinh.Core.Common.Win32;`, `using frmViewCamera = STM_KhaiThac_AnNinh.Forms.CameraView.frmViewCamera;`.
 
-Tên resource nhúng của form là `Namespace.TenLop[.vanhoa].resources`, nên đổi namespace thì tên resource đổi theo (tự động khi build). Riêng migration dùng `LogicalName` cố định `Migrations.Vnnn__ten.sql`, không phụ thuộc thư mục.
+Tên resource nhúng của form là `Namespace.TenLop[.vanhoa].resources`, nên đổi namespace thì tên resource đổi theo (tự động khi build).
 
 ## 4. Đặt tên
 
@@ -129,7 +134,6 @@ Tên resource nhúng của form là `Namespace.TenLop[.vanhoa].resources`, nên 
 | Control tự vẽ, panel hiển thị dùng lại | `Controls/` |
 | Class chỉ chứa dữ liệu | `Models/<nhóm>/` |
 | Câu lệnh SQL / đọc ghi bảng | `Data/Repository/` (tên cột lấy từ `LegacyColumns`, giá trị luôn là tham số) |
-| Thêm bảng/cột | `Data/Migrations/Vnnn__ten.sql`, nhúng vào csproj với `LogicalName` `Migrations.Vnnn__ten.sql`, chạy `CMS-AIS_Client.exe --migrate`; không sửa script đã áp dụng |
 | Gọi hệ thống ngoài (MQTT, HTTP...) | `Integration/` |
 | Hàm tiện ích, cấu hình, trạng thái chung | `Core/` |
 
@@ -159,17 +163,15 @@ Forms --> AppState.configs (Configuration: bộ đệm + nghiệp vụ) --> Data
 - Quyền: theo vai trò (`tbl_roles` -> `tbl_role_permissions`), mã quyền dạng `employee.update`; module của app: `common`, `giamsat`.
   Mã quyền dùng trong code khai báo ở `Core/Security/PermissionGuard.cs`: `Demand(code)` kiểm tra khi bấm nút, `ApplyTo(form)` ẩn nút xuất dữ liệu / xem video theo tên control.
   Ngoài quyền xem/sửa/xóa còn: `alert.view` (nhận cảnh báo trực tiếp: Báo cáo cập nhật, Trạng thái thiết bị), `report.export` (xuất Excel/PDF/in), `video.view` (xem video, camera).
-  Vai trò mẫu (V004): `admin`, `khaithac` (Khai thác), `caidat` (Cài đặt), `sudung` (Sử dụng), `chixem` (Chỉ xem), `nhancanhbao` (Chỉ nhận cảnh báo); chỉnh quyền từng vai trò ở Hệ thống > Quản trị người dùng.
+  Vai trò mẫu: `admin`, `khaithac` (Khai thác), `caidat` (Cài đặt), `sudung` (Sử dụng), `chixem` (Chỉ xem), `nhancanhbao` (Chỉ nhận cảnh báo); chỉnh quyền từng vai trò ở Hệ thống > Quản trị người dùng.
   Đổi người dùng (đăng nhập/đăng xuất) thì các màn báo cáo đang mở được đóng lại để nút hiện đúng theo quyền người mới.
 - Sự kiện: khuôn mặt ở `tbl_face_events`, cảnh báo AI chung `tbl_events` phân biệt bằng `event_type`; cả hai partition theo tháng (`event_time`), truy vấn theo khoảng thời gian.
-- Migrate theo version, module riêng `khaithac`, không giẫm lên Avigilon/CanhBao dùng chung DB.
-- Thông báo email/Zalo: form chỉ cấu hình và xếp hàng (`tbl_notify_*`); việc gửi do CMS-AIS (Avigilon) đảm nhận.
 
 ## 8. Phụ thuộc chính (NuGet)
 
 Npgsql + Dapper (DB), MQTTnet, NEST/Elasticsearch.Net, CefSharp, GMap.NET, LiveCharts, EPPlus, iTextSharp, Serilog, SSH.NET, RestSharp, Newtonsoft.Json, FontAwesome.Sharp, RJControls. Thư viện nội bộ SilverSea.* (giấy phép, video, IO, CryptorEngine) ở `References/`.
 
-## 9. Còn lại, chưa làm
+## 9. Việc còn tồn
 
 1. Form lớn (mục 4) trộn giao diện và nghiệp vụ; tách partial theo chức năng khi có việc sửa.
 2. `Configuration` vẫn là một lớp giữ bộ đệm + nghiệp vụ; tách thành service riêng làm dần.

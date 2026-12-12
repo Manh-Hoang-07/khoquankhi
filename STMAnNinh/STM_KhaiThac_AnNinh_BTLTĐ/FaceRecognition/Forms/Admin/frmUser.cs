@@ -88,6 +88,8 @@ namespace STM_KhaiThac_AnNinh.Forms.Admin
                 {
                     cbxRole.Text = role.RoleName;
                 }
+                // chủ sở hữu không tự đổi vai trò của mình (tránh mất quyền quản trị cao nhất)
+                cbxRole.Enabled = !(AppState.configs.IsOwner && user.ID == AppState.configs.currentUser.ID);
                 txtName.Text = user.Name;
                 txtLogin.Text = user.Login;
                 // mật khẩu chỉ lưu dạng băm nên không hiển thị được; để trống khi sửa = giữ mật khẩu hiện tại

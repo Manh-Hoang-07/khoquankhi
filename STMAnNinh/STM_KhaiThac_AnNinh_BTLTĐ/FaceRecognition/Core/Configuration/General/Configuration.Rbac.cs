@@ -67,6 +67,31 @@ namespace STM_KhaiThac_AnNinh.Core
             return Repo.Rbac.GetUsers().Where(u => ids.Contains(u.RoleId)).ToList();
         }
 
+        /// <summary>Người đang đăng nhập có vai trò Chủ sở hữu.</summary>
+        public bool IsOwner
+        {
+            get { return currentUser != null && IsOwnerRole(currentUser.RoleId); }
+        }
+
+        public bool IsOwnerRole(int roleId)
+        {
+            return Try(() => { var r = Repo.Rbac.GetRole(roleId); return r != null && r.Code == RbacRepository.OwnerRoleCode; });
+        }
+
+        /// <summary>Vai trò được xem / gán ở màn quản trị: vai trò Chủ sở hữu chỉ chủ sở hữu thấy.</summary>
+        public List<RoleRecord> ManageableRoles()
+        {
+            bool owner = IsOwner;
+            return VisibleRoles().Where(r => owner || r.Code != RbacRepository.OwnerRoleCode).ToList();
+        }
+
+        /// <summary>Tài khoản được xem / sửa / xóa ở màn quản trị.</summary>
+        public List<UserRecord> ManageableUsers()
+        {
+            var ids = new HashSet<int>(ManageableRoles().Select(r => r.Id));
+            return VisibleUsers().Where(u => ids.Contains(u.RoleId)).ToList();
+        }
+
         #endregion
 
         #region nhom user load từ DB_AnNinh
@@ -105,7 +130,7 @@ namespace STM_KhaiThac_AnNinh.Core
                 dataGridView.Rows.Clear();
                 int i = 1;
                 dataGridView.Rows.Add(i.ToString(), StaticPool.language != "en-US" ? "TẤT CẢ" : "ALL", "");
-                foreach (RoleRecord r in VisibleRoles().OrderBy(x => x.Name, StringComparer.CurrentCulture))
+                foreach (RoleRecord r in ManageableRoles().OrderBy(x => x.Name, StringComparer.CurrentCulture))
                 {
                     i++;
                     dataGridView.Rows.Add(i.ToString(), r.Name, r.Description ?? "");
@@ -125,7 +150,7 @@ namespace STM_KhaiThac_AnNinh.Core
             try
             {
                 cbxRole.Items.Clear();
-                foreach (RoleRecord r in VisibleRoles().OrderBy(x => x.Name, StringComparer.CurrentCulture))
+                foreach (RoleRecord r in ManageableRoles().OrderBy(x => x.Name, StringComparer.CurrentCulture))
                     cbxRole.Items.Add(r.Name);
             }
             catch (Exception ex)
@@ -262,7 +287,7 @@ namespace STM_KhaiThac_AnNinh.Core
             {
                 dataGridView.Rows.Clear();
                 int i = 0;
-                foreach (UserRecord r in VisibleUsers().OrderBy(x => x.Name, StringComparer.CurrentCulture))
+                foreach (UserRecord r in ManageableUsers().OrderBy(x => x.Name, StringComparer.CurrentCulture))
                 {
                     i++;
                     Role nhom = roles.GetRoleById(r.RoleId);

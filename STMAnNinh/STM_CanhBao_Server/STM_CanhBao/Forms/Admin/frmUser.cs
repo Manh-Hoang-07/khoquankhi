@@ -31,7 +31,7 @@ namespace STM_CanhBao.Forms.Admin
         {
             try
             {
-                roles = AppState.configs.VisibleRoles();
+                roles = AppState.configs.ManageableRoles();
             }
             catch (Exception ex)
             {
@@ -78,6 +78,8 @@ namespace STM_CanhBao.Forms.Admin
                 this.Text = "Sửa người dùng";
                 txtDescription.Text = currentUser.Description;
                 cbxVaiTro.SelectedIndex = roles.FindIndex(r => r.Id == currentUser.IdNhomUser);   // cập nhật luôn 3 ô quyền
+                // chủ sở hữu không tự đổi vai trò của mình (tránh mất quyền quản trị cao nhất)
+                cbxVaiTro.Enabled = !(AppState.configs.IsOwner && currentUser.ID == AppState.configs.currentUser.ID);
                 
                 // Disable login edit when editing
                 txtLogin.Enabled = false;

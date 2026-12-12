@@ -1,8 +1,16 @@
-# Cấu trúc thư mục và quy ước đặt tên (STM_CanhBao_Client)
+# STM_CanhBao_Client
 
 Phần mềm **quản lý trạng thái thiết bị**, bản Client (xem trạng thái tủ kỹ thuật, máy tính giám sát; nhận cảnh báo qua MQTT). WinForms .NET Framework 4.8, x86, assembly `CMS-AIS_TT_ThietBi_Client.exe`, namespace gốc `STM_CanhBao`.
 
-**Cây thư mục giống hệt `STM_CanhBao_Server`** (xem `STM_CanhBao_Server/docs/CAU_TRUC_THU_MUC.md` cho quy ước đầy đủ). Mục tiêu: file dùng chung nằm cùng đường dẫn ở hai project, `diff -r` giữa hai bên chỉ ra phần khác thật. Chuẩn hóa ngày 2026-12-07.
+**Cây thư mục giống hệt `STM_CanhBao_Server`** (xem `STM_CanhBao_Server/README.md` cho quy ước đầy đủ). Mục tiêu: file dùng chung nằm cùng đường dẫn ở hai project, `diff -r` giữa hai bên chỉ ra phần khác thật. Chuẩn hóa ngày 2026-12-07.
+
+## Cài đặt và chạy
+
+- **Cần trước:** CSDL đã được CMS-AIS tạo. Chạy cùng Cảnh báo Server để nhận trạng thái qua MQTT.
+- **Build:** `STM_CanhBao.sln`, Release|x86, restore NuGet trước; DLL ngoài ở `References/`.
+- **Kết nối:** `configFile\database.config` cạnh file `.exe` (mật khẩu đã mã hóa), sửa trong phần mềm.
+- **Đóng gói:** `Installer\CaiDat.iss` (Inno Setup 6).
+- **Hướng dẫn cho người dùng:** [file Word](../../docs/user-guides).
 
 ## 1. Thư mục gốc
 
@@ -16,7 +24,6 @@ STM_CanhBao_Client/
 │                           log4netsetting.config (build tự chép ra cạnh exe)
 ├─ packages/                gói NuGet đã restore (không đưa vào git)
 ├─ Installer/               CaiDat.iss (Inno Setup, đóng gói bin\x86\Release) + mau/
-├─ docs/                    tài liệu
 ├─ Reactor.nrproj           cấu hình bộ làm rối mã
 └─ ITS_KeyCung*.UKEnv       chưa rõ công dụng, giữ lại chờ xác nhận
 ```
@@ -27,10 +34,9 @@ STM_CanhBao_Client/
 |---|---|---|
 | `Controls/` | `MayTinhControl`, `TuKyThuatControl` | `MayTinhControl_Client`, `TuKyThuatControl_Client` |
 | `Integration/IoModuleHub.cs` | có (đọc bộ IO Advantech) | không |
-| `Data/Pg/Migrator.cs`, `Data/Migrations/` | có (`--migrate`) | không (Client không nâng cấp CSDL) |
 | Alias trùng tên | `Configuration` ở MayTinhControl, IoModuleHub; `Win32` ở frmBaoCaoCanhBao | `Configuration` ở MayTinhControl_Client; `Win32` ở frmBaoCaoCanhBao |
 
-Các file khác cùng đường dẫn với Server; nội dung một số file còn lệch (MainForm, Configuration, Enums, StaticPool, frmUsers, frmOption, Program...). Gộp phần dùng chung là việc của giai đoạn 5 trong kế hoạch.
+Các file khác cùng đường dẫn với Server; nội dung một số file còn lệch (MainForm, Configuration, Enums, StaticPool, frmUsers, frmOption, Program...). Phần dùng chung chưa gộp.
 
 ### Nhóm thư mục con
 
@@ -53,3 +59,9 @@ Cùng tên thư mục và cách phân loại với Avigilon / Khai thác. Namesp
 - Bỏ tham chiếu `SilverSea.Video.Tools` trỏ ra ngoài repo (`..\..\..\SilverSea.Lib_2013\...`, không tồn tại, code không dùng).
 - `Reference/` → `References/`: bỏ 203 file không được build dùng. Ở gốc bỏ `.cr/`, `*.smm`, ảnh/icon trùng `STM_CanhBao/Resources/`. Trong project bỏ `CrystalReport*.rpt`, `Settings.ico` thừa và các mục csproj trỏ vào file không tồn tại.
 - Build sau khi dọn cho ra đúng các file như trước (DLL giống từng byte), thêm `log4netsetting.config`.
+
+## Việc còn tồn
+
+- Nhiều file cùng đường dẫn với Server còn lệch nội dung, chưa gộp phần dùng chung.
+- `ITS_KeyCung*.UKEnv`: chưa rõ công dụng, giữ lại chờ xác nhận.
+- File hướng dẫn sử dụng còn ghi mật khẩu mặc định và màn hình của bản cũ.

@@ -52,7 +52,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Admin
             cbxRole.Items.Clear();
             cbxRole.Items.Add(T("Tất cả vai trò", "All roles"));
             roleIds.Clear();
-            foreach (var r in AppState.configs.VisibleRoles().OrderBy(x => x.Name, StringComparer.CurrentCulture))
+            foreach (var r in AppState.configs.ManageableRoles().OrderBy(x => x.Name, StringComparer.CurrentCulture))
             {
                 cbxRole.Items.Add(r.Name);
                 roleIds.Add(r.Id);
@@ -73,7 +73,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Admin
             dgvAccounts.SuspendLayout();
             dgvAccounts.Rows.Clear();
             int i = 0, selectRow = -1;
-            foreach (var u in AppState.configs.VisibleUsers().OrderBy(x => x.Name, StringComparer.CurrentCulture))
+            foreach (var u in AppState.configs.ManageableUsers().OrderBy(x => x.Name, StringComparer.CurrentCulture))
             {
                 if (roleFilter != 0 && u.RoleId != roleFilter) continue;
                 if (kw.Length > 0 &&

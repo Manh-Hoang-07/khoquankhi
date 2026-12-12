@@ -51,6 +51,9 @@ namespace STM_KhaiThac_AnNinh.Data.Repository
     /// </summary>
     public class RbacRepository
     {
+        /// <summary>Mã vai trò Chủ sở hữu (tbl_roles.code): chỉ chủ sở hữu mới thấy và gán được.</summary>
+        public const string OwnerRoleCode = "owner";
+
         readonly Db db;
 
         public RbacRepository(Db db)
