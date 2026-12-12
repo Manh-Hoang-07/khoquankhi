@@ -29,12 +29,7 @@ namespace STM_AnNinh.Forms.Setup.General
 
             bool en = StaticPool.language == "en-US";
             lblMqSection.Text = en ? "Event server (MQ)" : "Máy chủ sự kiện (MQ)";
-            lblServiceSection.Text = en ? "AI services" : "Service AI";
-            lblColService.Text = "Service";
-            lblColIP.Text = en ? "Server IP" : "IP máy chủ";
-            lblColPort.Text = en ? "Port" : "Cổng";
-            lblColKey.Text = en ? "Activation key" : "Khóa kích hoạt";
-            lblColPath.Text = en ? "Program path" : "Đường dẫn chương trình";
+            lblServiceSection.Text = en ? "Recognition by feature" : "Nhận dạng theo chức năng";
             label50.Text = en ? "Server IP" : "IP máy chủ";
             label46.Text = en ? "Port" : "Cổng";
             lblSvcKM.Text = en ? "Face recognition (local)" : "Nhận dạng khuôn mặt (máy local)";
@@ -45,11 +40,14 @@ namespace STM_AnNinh.Forms.Setup.General
             lblSvcPOSE.Text = en ? "Skeleton (pose)" : "Khung xương";
             lblSvcPLATE.Text = en ? "License plate" : "Biển số";
             var tip = new ToolTip();
-            foreach (var b in new[] { btnFaceKey, btnFaceEmotionKey, btnHeadKey, btnVuKhiKey, btnDanhNhauKey, btnPoseKey, btnBienSoKey })
+            foreach (var b in new[] { btnFaceKey, btnFaceEmotionKey, btnHeadKey, btnVuKhiKey, btnDanhNhauKey, btnPoseKey, btnBienSoKey,
+                btnPersonKeyRestrictedArea, btnPersonKeyFall, btnPersonKeyLeftPosition, btnWeaponKey })
                 tip.SetToolTip(b, en ? "Get key from the service" : "Lấy khóa từ service");
-            foreach (var b in new[] { btnBrowseFacePath, btnBrowseEmotionPath, btnBrowseHeadPath, btnBrowseVuKhiPath, btnBrowsDanhNhauPath, btnBrowsePosePath, btnBrowseBienSoPath })
+            foreach (var b in new[] { btnBrowseFacePath, btnBrowseEmotionPath, btnBrowseHeadPath, btnBrowseVuKhiPath, btnBrowsDanhNhauPath, btnBrowsePosePath, btnBrowseBienSoPath,
+                btnPersonBrowseRestrictedArea, btnPersonBrowseFall, btnPersonBrowseLeftPosition, btnWeaponBrowse })
                 tip.SetToolTip(b, en ? "Browse..." : "Chọn đường dẫn...");
-            foreach (var row in new Control[] { groupBoxKM, groupBoxRauKinh, groupBoxNguoi, groupBoxKhoiChayVuKhi, groupBoxDanhNhau, groupBoxKhungXuong, groupBoxBienSo, groupBox12 })
+            foreach (var row in new Control[] { groupBoxKM, groupBoxRauKinh, groupBoxNguoi, groupBoxKhoiChayVuKhi, groupBoxDanhNhau, groupBoxKhungXuong, groupBoxBienSo, groupBox12,
+                rowPersonRestrictedArea, rowPersonFall, rowPersonLeftPosition, rowWeapon })
                 row.Paint += (s2, e2) =>
                 {
                     var c = (Control)s2;
@@ -57,45 +55,142 @@ namespace STM_AnNinh.Forms.Setup.General
                         e2.Graphics.DrawLine(p, 0, c.Height - 1, c.Width, c.Height - 1);
                 };
 
-            if (StaticPool.isCoKhuonMat)
+            ArrangeScreenMap();
+
+            // thời gian gom nhóm và số bản ghi phân trang chỉ dùng cho khuôn mặt / biển số
+            bool coDoiTuong = StaticPool.isCoKhuonMat || StaticPool.isCoBienSo;   // không đọc lại Control.Visible: form chưa hiện thì luôn là false
+            label3.Visible = numTGGomNhom.Visible = label2.Visible = coDoiTuong;
+            label52.Visible = numSoBanGhiPhanTrang.Visible = coDoiTuong;
+
+            if (en)
             {
-                groupBoxKM.Visible = true;
-                groupBoxRauKinh.Visible = true;
+                chkHienThiPopup.Text = "Show popup";
+                chkPhatAmThanh.Text = "Play alert sound";
+                groupBox11.Text = hdr_groupBox11.Text = "Events shown per area";
+                label4.Text = "Recognition area";
+                label5.Text = "Alert area";
+                groupBoxLuoiVideo.Text = hdr_groupBoxLuoiVideo.Text = "Video grid";
+                lblSoHangLuoi.Text = "Rows";
+                lblSoCotLuoi.Text = "Columns";
+                label60.Text = "ALERTS";
+                label61.Text = "Face";
+                label75.Text = "Security";
+                groupBox13.Text = hdr_groupBox13.Text = "Processing";
+                label6.Text = "Image folder";
+                grpNotify.Text = hdr_grpNotify.Text = "Alert delivery";
+                chkEmail.Text = "Send alerts by email";
+                chkZalo.Text = "Send alerts by Zalo";
+                chkSpeaker.Text = "Send alerts to speaker";
+                btnEmail.Text = btnZalo.Text = btnSpeaker.Text = "Settings";
+                tabDisplay.Text = "Display";
+                grpAlertDisplay.Text = hdr_grpAlertDisplay.Text = "On-screen alerts";
+                grpPlateOptions.Text = hdr_grpPlateOptions.Text = "License plate alerts";
+                tabFace.Text = "Face";
+                tabPlate.Text = "License plate";
+                tabFireSmoke.Text = "Fire / smoke";
+                tabCrowd.Text = "Crowd";
+                tabRestrictedArea.Text = "Restricted area";
+                tabFall.Text = "Fall";
+                tabLeftPosition.Text = "Left position";
+                tabWeapon.Text = "Weapon";
+                tabFight.Text = "Fight";
+                tabCameraTamper.Text = "Camera tamper";
+                lblWeaponService.Text = "Weapon, smoke, fire";
+                lblNoteFight.Text = lblNoteCameraTamper.Text =
+                    "Detection for this feature is not implemented yet, so its report has no data.";
+                lblNoteFireSmoke.Text = lblNoteWeapon.Text = lblNoteCrowd.Text = lblNoteRestrictedArea.Text = lblNoteFall.Text = lblNoteLeftPosition.Text =
+                    "Alert settings (zones, intervals...) are set per camera in Camera setup.";
+                lblPersonRestrictedArea.Text = lblPersonFall.Text = lblPersonLeftPosition.Text = "Person, head";
             }
-            else
+            LinkSharedServiceRows();
+            ShowEnabledFeatureTabs();
+        }
+
+        /// <summary>Sơ đồ màn hình chính: chỉ vẽ các vùng đang dùng, giống DatLaiLayoutGiaoDien của MainForm.</summary>
+        void ArrangeScreenMap()
+        {
+            var columns = new[]
             {
-                // không có khuôn mặt -> ẩn tab "Nhận dạng" (chỉ chứa cài đặt khuôn mặt)
-                tabElasticSearch.TabPages.Remove(tabPage2);
-            }
-            if (StaticPool.isCoBienSo)
+                (panel: panel8, title: label61, value: numValKhuonMat, used: StaticPool.isCoKhuonMat),
+                (panel: panelMapPlate, title: label62, value: numValBienSo, used: StaticPool.isCoBienSo),
+                (panel: panel1, title: label75, value: numValDamDong, used: StaticPool.isCoAnNinh),
+            };
+            // không có khuôn mặt / biển số thì màn hình chính không có hàng CẢNH BÁO
+            panel7.Visible = StaticPool.isCoKhuonMat || StaticPool.isCoBienSo;
+            int top = StaticPool.isCoKhuonMat || StaticPool.isCoBienSo ? panel8.Top : panel7.Top;
+            int height = panel8.Bottom - top;
+            int count = 0;
+            foreach (var c in columns) if (c.used) count++;
+            int x = panel7.Left, gap = 4, width = count == 0 ? 0 : (panel7.Width - gap * (count - 1)) / count;
+            foreach (var c in columns)
             {
-                groupBoxBienSo.Visible = true;
+                c.panel.Visible = c.used;
+                if (!c.used) continue;
+                c.panel.SetBounds(x, top, width, height);
+                c.title.Width = width - 2;
+                c.value.Left = (width - c.value.Width) / 2;
+                x += width + gap;
             }
 
-            // "Kích cỡ các vùng hiển thị": ẩn ô Khuôn mặt / Biển số nếu không dùng
-            label61.Visible = numValKhuonMat.Visible = StaticPool.isCoKhuonMat;
-            label62.Visible = numValBienSo.Visible = StaticPool.isCoBienSo;
-            panel8.Visible = StaticPool.isCoKhuonMat || StaticPool.isCoBienSo;
-            if (!StaticPool.isCoKhuonMat && StaticPool.isCoBienSo)
+            EventHandler rest = (s, e) => numValDamDong.Value = Math.Max(numValDamDong.Minimum,
+                Math.Min(numValDamDong.Maximum, 100 - numValKhuonMat.Value - numValBienSo.Value));
+            numValKhuonMat.ValueChanged += rest;
+            numValBienSo.ValueChanged += rest;
+        }
+
+        /// <summary>Mỗi chức năng đang bật có một tab con; chức năng tắt thì bỏ tab.</summary>
+        void ShowEnabledFeatureTabs()
+        {
+            var features = new[]
             {
-                // dồn ô Biển số sang vị trí của ô Khuôn mặt (bên trái)
-                label62.Location = label61.Location;
-                numValBienSo.Location = numValKhuonMat.Location;
-            }
-            // "An ninh" trong Kích cỡ các vùng hiển thị: ẩn khi tắt hết chức năng an ninh
-            panel1.Visible = StaticPool.isCoAnNinh;
-            if (StaticPool.isCoVungCam || StaticPool.isCoDamDong || StaticPool.isCoDanhNhau || StaticPool.isCoNguoiRoiViTri || StaticPool.isCoNga)
-            {
-                groupBoxNguoi.Visible = true;
-                if (StaticPool.isCoDanhNhau)
+                (page: tabFace, enabled: StaticPool.isCoKhuonMat),
+                (page: tabPlate, enabled: StaticPool.isCoBienSo),
+                (page: tabFireSmoke, enabled: StaticPool.isCoKhoiChay),
+                (page: tabWeapon, enabled: StaticPool.isCoVuKhi),
+                (page: tabCrowd, enabled: StaticPool.isCoDamDong),
+                (page: tabRestrictedArea, enabled: StaticPool.isCoVungCam),
+                (page: tabFall, enabled: StaticPool.isCoNga),
+                (page: tabLeftPosition, enabled: StaticPool.isCoNguoiRoiViTri),
+                (page: tabFight, enabled: StaticPool.isCoDanhNhau),
+                (page: tabCameraTamper, enabled: StaticPool.isCoCamChe),
+            };
+            foreach (var f in features)
+                if (!f.enabled) tabFeatures.TabPages.Remove(f.page);
+
+            lblServiceSection.Visible = tabFeatures.Visible = tabFeatures.TabPages.Count > 0;
+        }
+
+        /// <summary>Service dùng chung (người, vũ khí/khói cháy) có một dòng ở mỗi tab dùng nó: sửa ở dòng nào thì các dòng kia đổi theo.</summary>
+        void LinkSharedServiceRows()
+        {
+            LinkText(txtAPIHeadIP, txtPersonIPRestrictedArea, txtPersonIPFall, txtPersonIPLeftPosition);
+            LinkText(txtAPIHeadKey, txtPersonKeyRestrictedArea, txtPersonKeyFall, txtPersonKeyLeftPosition);
+            LinkText(txtHeadPath, txtPersonPathRestrictedArea, txtPersonPathFall, txtPersonPathLeftPosition);
+            LinkValue(numAPIHeadPort, numPersonPortRestrictedArea, numPersonPortFall, numPersonPortLeftPosition);
+            LinkText(txtAPIVuKhiIP, txtWeaponIP);
+            LinkText(txtAPIVuKhiKey, txtWeaponKey);
+            LinkText(txtVuKhiPath, txtWeaponPath);
+            LinkValue(numAPIVuKhiPort, numWeaponPort);
+        }
+
+        static void LinkText(params TextBox[] boxes)
+        {
+            foreach (TextBox source in boxes)
+                source.TextChanged += (s, e) =>
                 {
-                    groupBoxDanhNhau.Visible = true;
-                }
-            }
-            if (StaticPool.isCoVuKhi || StaticPool.isCoKhoiChay || StaticPool.isCoCamChe)
-            {
-                groupBoxKhoiChayVuKhi.Visible = true;
-            }
+                    foreach (TextBox box in boxes)
+                        if (box.Text != source.Text) box.Text = source.Text;
+                };
+        }
+
+        static void LinkValue(params NumericUpDown[] boxes)
+        {
+            foreach (NumericUpDown source in boxes)
+                source.ValueChanged += (s, e) =>
+                {
+                    foreach (NumericUpDown box in boxes)
+                        if (box.Value != source.Value) box.Value = source.Value;
+                };
         }
         #endregion
 
@@ -111,7 +206,6 @@ namespace STM_AnNinh.Forms.Setup.General
         {
             try
             {
-                tabElasticSearch.TabPages.Remove(tabPageElasticSearch);
                 StaticPool.SetValue(numTGDemNguocCanhBao, AppState.configs.thoiGianHienCanhBaoPopup);
                 chkHienThiPopup.Checked = AppState.configs.hienThiPopup;
                 chkPhatAmThanh.Checked = AppState.configs.phatAmThanh;
@@ -579,8 +673,9 @@ namespace STM_AnNinh.Forms.Setup.General
                 if (AppState.configs.cameras[i].Enable)
                     dangBat++;
             // vượt số ô: camera thừa không chạy
-            lblSoOLuoi.Text = "Tối đa" + Environment.NewLine + soO + " camera" +
-                              (dangBat > soO ? Environment.NewLine + "(đang bật " + dangBat + ")" : "");
+            bool tiengAnh = StaticPool.language == "en-US";
+            lblSoOLuoi.Text = (tiengAnh ? "Max" : "Tối đa") + Environment.NewLine + soO + " camera" +
+                              (dangBat > soO ? Environment.NewLine + (tiengAnh ? "(" + dangBat + " on)" : "(đang bật " + dangBat + ")") : "");
             lblSoOLuoi.ForeColor = dangBat > soO ? Color.Firebrick : SystemColors.GrayText;
         }
 
@@ -796,58 +891,6 @@ namespace STM_AnNinh.Forms.Setup.General
         private void btnTestSound_Click(object sender, EventArgs e)
         {
             AppState.configs.PlaySoundFile(Application.StartupPath + "\\sound\\redalert.wav");
-        }
-        private void btnESserviceIsIntalled_Click(object sender, EventArgs e)
-        {
-            txtES_IsIntalled.Text = DateTime.Now.ToString("dd/mm/yyyy HH:mm:ss") + " --- " + ((AppState.configs.IsIntalled_Elasticsearch_service())?"Đã cài đặt" : "Chưa cài đặt");
-        }
-
-        private void btnESserviceGetStatus_Click(object sender, EventArgs e)
-        {
-            txtES_Status.Text = DateTime.Now.ToString("dd/mm/yyyy HH:mm:ss") + " --- " + AppState.configs.GetStatus_Elasticsearch_service();
-        }
-
-        private void btnESserviceStart_Click(object sender, EventArgs e)
-        {
-            AppState.configs.Start_Elasticsearch_service();
-            
-            txtES_Status.Text = DateTime.Now.ToString("dd/mm/yyyy HH:mm:ss") + " --- " + AppState.configs.GetStatus_Elasticsearch_service();
-        }
-
-        private void btnESserviceRestart_Click(object sender, EventArgs e)
-        {
-            AppState.configs.Restart_Elasticsearch_service();
-
-            txtES_Status.Text = DateTime.Now.ToString("dd/mm/yyyy HH:mm:ss") + " --- " + AppState.configs.GetStatus_Elasticsearch_service();
-        }
-
-        private void btnESserviceStop_Click(object sender, EventArgs e)
-        {
-            AppState.configs.Stop_Elasticsearch_service();
-            txtES_Status.Text = DateTime.Now.ToString("dd/mm/yyyy HH:mm:ss") + " --- " + AppState.configs.GetStatus_Elasticsearch_service();
-        }
-
-        private void button3_Click(object sender, EventArgs e)
-        {
-            string diaChiAPI = "http://BienBac:BienBac@12345@127.0.0.1:9200";
-            var client = new RestSharp.RestClient(diaChiAPI);
-            client.Timeout = 1000;
-            var request = new RestSharp.RestRequest
-            {
-                Resource = "",
-                Method = RestSharp.Method.GET
-            };
-
-            // Gửi Request tới server nhận dạng Biển số
-            var response = client.Execute(request);
-
-            if (response.StatusCode == System.Net.HttpStatusCode.OK)
-            {
-                if (response.Content != "" && response.Content.Length > 3)
-                {
-                    textBox1.Text = response.Content;
-                }
-            }
         }
     }
 }

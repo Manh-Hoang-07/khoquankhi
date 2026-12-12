@@ -40,6 +40,12 @@ namespace STM_AnNinh.Controls.Panels
                     AppState.configs.SetControlPropertyValue(labelThongTin, "ForeColor", Color.White);
                     AppState.configs.SetControlPropertyValue(labelThongTin, "Text", (StaticPool.language != "en-US" ? "ĐÁM ĐÔNG \n" : "CROWD \n") + objectAN.TenCam + " - " + objectAN.EventDateTime.ToString("HH:mm:ss"));
                 }
+                else if (objectAN.LoaiBaoCao == "vu_khi")
+                {
+                    AppState.configs.SetControlPropertyValue(labelThongTin, "BackColor", Color.Crimson);
+                    AppState.configs.SetControlPropertyValue(labelThongTin, "ForeColor", Color.White);
+                    AppState.configs.SetControlPropertyValue(labelThongTin, "Text", (StaticPool.language != "en-US" ? "VŨ KHÍ\n" : "WEAPON\n") + objectAN.TenCam + " - " + objectAN.EventDateTime.ToString("HH:mm:ss"));
+                }
                 else if (objectAN.LoaiBaoCao == "khoi_chay")
                 {
                     AppState.configs.SetControlPropertyValue(labelThongTin, "BackColor", Color.DarkRed);

@@ -117,6 +117,8 @@ namespace STM_AnNinh.Forms.Records.Details
                                 string NoiDungCanhBao = dtr["alert_content"].ToString();
                                 if (NoiDungCanhBao == "sung")
                                     lblTieuDe.Text += StaticPool.language != "en-US" ? " SÚNG" : "";
+                                else if (NoiDungCanhBao == "dao")
+                                    lblTieuDe.Text += StaticPool.language != "en-US" ? " DAO" : "";
                                 else if (NoiDungCanhBao == "smoke")
                                     lblTieuDe.Text += StaticPool.language != "en-US" ? " KHÓI" : "";
                                 else if (NoiDungCanhBao == "fire")

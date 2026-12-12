@@ -567,7 +567,7 @@
     <value>Facial Recognition Service at Local machine</value>
   </data>
   <data name="tabPage3.Text" xml:space="preserve">
-    <value>AI Service</value>
+    <value>Servers &amp; recognition</value>
   </data>
   <data name="lblScoreQuydoi.Location" type="System.Drawing.Point, System.Drawing">
     <value>209, 10</value>
@@ -694,48 +694,6 @@
   </data>
   <data name="groupBox14.Text" xml:space="preserve">
     <value>Recognition</value>
-  </data>
-  <data name="tabPage2.Text" xml:space="preserve">
-    <value>Face recognition</value>
-  </data>
-  <data name="button3.Text" xml:space="preserve">
-    <value>Check ES Service</value>
-  </data>
-  <data name="label27.Size" type="System.Drawing.Size, System.Drawing">
-    <value>22, 17</value>
-  </data>
-  <data name="label27.Text" xml:space="preserve">
-    <value>ES</value>
-  </data>
-  <data name="groupBox17.Text" xml:space="preserve">
-    <value>Elastic Service on local machine</value>
-  </data>
-  <data name="btnESserviceStart.Text" xml:space="preserve">
-    <value>Run ES Service</value>
-  </data>
-  <data name="btnESserviceRestart.Text" xml:space="preserve">
-    <value>Restart  ES Service</value>
-  </data>
-  <data name="btnESserviceGetStatus.Text" xml:space="preserve">
-    <value>ES Service status</value>
-  </data>
-  <data name="label26.Size" type="System.Drawing.Size, System.Drawing">
-    <value>37, 17</value>
-  </data>
-  <data name="label26.Text" xml:space="preserve">
-    <value>State</value>
-  </data>
-  <data name="btnESserviceIsIntalled.Text" xml:space="preserve">
-    <value>Check ES Service</value>
-  </data>
-  <data name="label25.Size" type="System.Drawing.Size, System.Drawing">
-    <value>22, 17</value>
-  </data>
-  <data name="label25.Text" xml:space="preserve">
-    <value>ES</value>
-  </data>
-  <data name="groupBox15.Text" xml:space="preserve">
-    <value>Elastic search</value>
   </data>
   <data name="label53.Size" type="System.Drawing.Size, System.Drawing">
     <value>70, 17</value>

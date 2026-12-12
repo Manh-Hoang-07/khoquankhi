@@ -125,7 +125,7 @@ namespace STM_AnNinh.Forms.Main
         {
             if (!StaticPool.prepareToRestartOrShutdown)
             {
-                QueueRealtimeUi("HienThiCanhBaoLenGiaoDien", () => HienThiCanhBaoLenGiaoDien(kqDamDong, "khoichay.wav"));
+                QueueRealtimeUi("HienThiCanhBaoLenGiaoDien", () => HienThiCanhBaoLenGiaoDien(kqDamDong, kqDamDong.LoaiBaoCao == "vu_khi" ? "redalert.wav" : "khoichay.wav"));
             }
         }
 

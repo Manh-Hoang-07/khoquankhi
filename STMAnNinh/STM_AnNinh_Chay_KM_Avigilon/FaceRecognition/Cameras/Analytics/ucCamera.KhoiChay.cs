@@ -37,13 +37,14 @@ namespace STM_AnNinh.Cameras
 {
     public partial class ucCamera
     {
-        #region Task nhan dang AI khói cháy
+        #region Task nhan dang AI khói cháy, vũ khí
         private int numOfFireSmokeTask = 0;
 
         // Mỗi camera chỉ có một lượt khói cháy đang chờ AI. AI trả lời chậm hơn tốc độ chụp thì lệnh dồn lại,
         // phần lớn hết 5s chờ mà không có kết quả, lại giữ luồng của thread pool mà việc khác đang cần.
         // Một lượt gồm 1 vùng (cả khung hình) hoặc 4 vùng chia nhỏ gửi cùng lúc trên cùng một ảnh.
-        private void GuiNhanDangKhoiChay(string anh, DateTime ngayGio, Rectangle[] cacVung, bool reCheck, bool gioiHan, bool duocXoaAnh)
+        // Khói cháy và vũ khí dùng chung một service: một lượt phục vụ cả hai, timChay / timVuKhi cho biết lượt này lấy nhãn nào.
+        private void GuiNhanDangKhoiChay(string anh, DateTime ngayGio, Rectangle[] cacVung, bool reCheck, bool gioiHan, bool duocXoaAnh, bool timChay, bool timVuKhi)
         {
             if (Interlocked.CompareExchange(ref khoiChayDangCho, 1, 0) != 0)
                 return;
@@ -51,8 +52,8 @@ namespace STM_AnNinh.Cameras
             {
                 try
                 {
-                    bool[] duocXoa = await Task.WhenAll(cacVung.Select(vung => Task.Run(() => NhanDangAIKhoiChay(anh, ngayGio, vung, reCheck, gioiHan))));
-                    // các vùng dùng chung một ảnh: chỉ xóa khi tất cả đã xong và không vùng nào thấy khói cháy
+                    bool[] duocXoa = await Task.WhenAll(cacVung.Select(vung => Task.Run(() => NhanDangAIKhoiChay(anh, ngayGio, vung, reCheck, gioiHan, timChay, timVuKhi))));
+                    // các vùng dùng chung một ảnh: chỉ xóa khi tất cả đã xong và không vùng nào phát hiện gì
                     if (duocXoaAnh && duocXoa.All(x => x))
                         XoaFileAnToan(anh);
                 }
@@ -67,10 +68,10 @@ namespace STM_AnNinh.Cameras
             });
         }
 
-        private bool NhanDangAIKhoiChay(string anhChupYeuCauNDKhoiChay, DateTime ngayGio, Rectangle recGioiHan, bool reCheck, bool gioiHan)
+        private bool NhanDangAIKhoiChay(string anhChupYeuCauNDKhoiChay, DateTime ngayGio, Rectangle recGioiHan, bool reCheck, bool gioiHan, bool timChay, bool timVuKhi)
         {
             bool khongCoGi = false;     // AI không trả về gì cần giữ ảnh
-            bool coKhoiChay = false;
+            bool coPhatHien = false;
             try
             {
                 Stopwatch stopwatch = new Stopwatch();
@@ -128,45 +129,18 @@ namespace STM_AnNinh.Cameras
                             List<VuKhiChayAI> listKhoiChays = traLoiFull_AI_AnNinh.ketquaNDKhoiChay;
                             if (listKhoiChays != null && listKhoiChays.Count > 0)
                             {
-                                //xoa file trong danh sach cach day 60 giay
+                                List<VuKhiChayAI> chays = listKhoiChays.Where(o => timChay && (o.tennhan == "fire" || o.tennhan == "smoke")).ToList();
+                                List<VuKhiChayAI> vuKhis = listKhoiChays.Where(o => timVuKhi && (o.tennhan == "sung" || o.tennhan == "dao")).ToList();
+                                coPhatHien = chays.Count > 0 || vuKhis.Count > 0;
+                                khongCoGi = !coPhatHien;
+                                if (chays.Count > 0)
+                                    lastTimeCoChay = DateTime.UtcNow;
+                                if (vuKhis.Count > 0)
+                                    lastTimeCoVuKhi = DateTime.UtcNow;
 
-                                List<Rectangle> listRecKhoiChays = new List<Rectangle>();
-
-                                for (int i = 0; i < listKhoiChays.Count; i++)
-                                {
-                                    if (listKhoiChays[i].tennhan == "fire" || listKhoiChays[i].tennhan == "smoke")
-                                    {
-                                        coKhoiChay = true;
-                                        lastTimeCoChay = DateTime.UtcNow;
-                                        listRecKhoiChays.Add(new Rectangle(listKhoiChays[i].rec_x, listKhoiChays[i].rec_y, listKhoiChays[i].rec_w, listKhoiChays[i].rec_h));
-                                    }
-                                }
-
-                                int countViPham = 0;
-                                for (int i = 0; i < listKhoiChays.Count; i++)
-                                {
-                                    if (listKhoiChays[i].tennhan == "fire" || listKhoiChays[i].tennhan == "smoke")
-                                    {
-                                        countViPham++;
-                                        Rectangle recKhoiChay = new Rectangle(listKhoiChays[i].rec_x, listKhoiChays[i].rec_y, listKhoiChays[i].rec_w, listKhoiChays[i].rec_h);
-                                        if (gioiHan)
-                                        {
-                                            if (check2Polygon(hieuUngAIs.polyVungChay, recKhoiChay))
-                                            {
-                                                XuLyKhoiChay(countViPham, ngayGio, recKhoiChay, recGioiHan, listRecKhoiChays, traLoiFull_AI_AnNinh, anhChupYeuCauNDKhoiChay, listKhoiChays[i]);
-                                            }
-                                        }
-                                        else
-                                        {
-                                            XuLyKhoiChay(countViPham, ngayGio, recKhoiChay, recGioiHan, listRecKhoiChays, traLoiFull_AI_AnNinh, anhChupYeuCauNDKhoiChay, listKhoiChays[i]);
-                                        }
-                                        //luu tam vao du lieu
-                                    }
-                                    else
-                                    {
-                                        khongCoGi = true;
-                                    }
-                                }
+                                // vùng giới hạn chỉ cài cho khói cháy; vũ khí xét cả khung hình
+                                XuLyPhatHien(EventTypes.FireSmoke, chays, gioiHan, ngayGio, recGioiHan, traLoiFull_AI_AnNinh, anhChupYeuCauNDKhoiChay);
+                                XuLyPhatHien(EventTypes.Weapon, vuKhis, false, ngayGio, recGioiHan, traLoiFull_AI_AnNinh, anhChupYeuCauNDKhoiChay);
                             }
                             else
                             {
@@ -195,11 +169,22 @@ namespace STM_AnNinh.Cameras
             {
                 Interlocked.Decrement(ref numOfFireSmokeTask);
             }
-            // lỗi giữa chừng hoặc có khói cháy: không xóa, để worker dọn file xử lý sau
-            return khongCoGi && !coKhoiChay;
+            // lỗi giữa chừng hoặc có phát hiện: không xóa, để worker dọn file xử lý sau
+            return khongCoGi && !coPhatHien;
         }
 
-        private void XuLyKhoiChay(int countViPham, DateTime eventDateTime, Rectangle recCanhBao, Rectangle recGioiHan, List<Rectangle> listRecTaiNans, TraLoiFull_AI_KhoiChay traLoiFull_AI_AnNinh, string fileAnhGoc, VuKhiChayAI vuKhiChayAI)
+        /// <summary>Mỗi đối tượng AI trả về thành một sự kiện loại loaiSuKien.</summary>
+        private void XuLyPhatHien(int loaiSuKien, List<VuKhiChayAI> doiTuongs, bool gioiHan, DateTime ngayGio, Rectangle recGioiHan, TraLoiFull_AI_KhoiChay traLoi, string anhGoc)
+        {
+            List<Rectangle> recs = doiTuongs.Select(o => new Rectangle(o.rec_x, o.rec_y, o.rec_w, o.rec_h)).ToList();
+            for (int i = 0; i < doiTuongs.Count; i++)
+            {
+                if (!gioiHan || check2Polygon(hieuUngAIs.polyVungChay, recs[i]))
+                    XuLyKhoiChay(loaiSuKien, i + 1, ngayGio, recs[i], recGioiHan, recs, traLoi, anhGoc, doiTuongs[i]);
+            }
+        }
+
+        private void XuLyKhoiChay(int loaiSuKien, int countViPham,DateTime eventDateTime, Rectangle recCanhBao, Rectangle recGioiHan, List<Rectangle> listRecTaiNans, TraLoiFull_AI_KhoiChay traLoiFull_AI_AnNinh, string fileAnhGoc, VuKhiChayAI vuKhiChayAI)
         {
             try
             {
@@ -228,7 +213,8 @@ namespace STM_AnNinh.Cameras
                     //them mới vào danh sách
                 }
 
-                string fileAnhViPham = fileAnhGoc + "KhoiChay" + countViPham.ToString() + ".jpg";
+                bool laVuKhi = loaiSuKien == EventTypes.Weapon;
+                string fileAnhViPham = fileAnhGoc + (laVuKhi ? "VuKhi" : "KhoiChay") + countViPham.ToString() + ".jpg";
 
                 Bitmap bmpNew = AppState.configs.NapAnhBanSao(fileAnhGoc);
                 Bitmap bmpCropBienSo = AppState.configs.CropImage(bmpNew, recCanhBao);
@@ -291,7 +277,9 @@ namespace STM_AnNinh.Cameras
                     "longitude", hieuUngAIs.kinhDo },
                     { "latitude", hieuUngAIs.viDo },
                 };
-                object ob = AppState.configs.Try(() => (object)AppState.configs.Repo.Events.InsertEvent(EventTypes.FireSmoke, cols_commandString), (object)null);
+                if (laVuKhi)
+                    cols_commandString["weapon_algorithm"] = hieuUngAIs.thuatToanVuKhi;
+                object ob = AppState.configs.Try(() => (object)AppState.configs.Repo.Events.InsertEvent(loaiSuKien, cols_commandString), (object)null);
 
                 Int64 idEvent = 0;
                 if (ob != null)
@@ -323,7 +311,7 @@ namespace STM_AnNinh.Cameras
                         { "latitude", hieuUngAIs.viDo },
                     };
 
-                    AppState.configs.Try(() => { AppState.configs.Repo.Events.InsertTemp(EventTypes.FireSmoke, cols_commandTemp); return true; });
+                    AppState.configs.Try(() => { AppState.configs.Repo.Events.InsertTemp(loaiSuKien, cols_commandTemp); return true; });
 
                     //ghi hình
                     Task.Run(() => AppState.configs.ghiHinhFileMp4(hieuUngAIs.linkGhiHinh, viPham.FileAnh + ".mp4", hieuUngAIs.recordSeconds));
@@ -343,7 +331,7 @@ namespace STM_AnNinh.Cameras
                         kqKhoiChay.IpMayXuLy = AppState.configs.ipMayTinh;
                         kqKhoiChay.EventDateTime = eventDateTime;
                         kqKhoiChay.IsDoiChieuOK = false;
-                        kqKhoiChay.LoaiBaoCao = "khoi_chay";
+                        kqKhoiChay.LoaiBaoCao = laVuKhi ? "vu_khi" : "khoi_chay";
                         kqKhoiChay.TenDoiTuong = "";
                         kqKhoiChay.FileAnhTrungKhop = "";
                         kqKhoiChay.FileAnh = fileAnhViPham;

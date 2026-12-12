@@ -833,6 +833,12 @@
     <Compile Include="Data\Repository\MachineRepository.cs" />
     <Compile Include="Data\Repository\MachineLayoutRepository.cs" />
     <Compile Include="Core\Stores\ConnectionConfig.cs" />
+    <Compile Include="Controls\Panels\ucServiceHeader.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Controls\Panels\ucServiceHeader.Designer.cs">
+      <DependentUpon>ucServiceHeader.cs</DependentUpon>
+    </Compile>
     <Compile Include="Core\Stores\FeatureConfig.cs" />
     <Compile Include="Core\Common\Edition.cs" />
     <Compile Include="Core\Startup\DatabaseBootstrap.cs" />

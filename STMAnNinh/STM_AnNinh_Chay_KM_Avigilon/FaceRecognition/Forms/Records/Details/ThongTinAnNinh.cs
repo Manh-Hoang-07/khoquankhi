@@ -42,6 +42,13 @@ namespace STM_AnNinh.Forms.Records.Details
                     lblBienSo.Text = StaticPool.language != "en-US" ? "VÙNG CẤM" : "PROHIBITED ZONE";
                     picKM.Visible = true;
                 }
+                else if (objectAN.LoaiBaoCao == "vu_khi")
+                {
+                    lblTieuDe.Text = StaticPool.language != "en-US" ? "THÔNG TIN CẢNH BÁO VŨ KHÍ" : "WEAPON WARNING INFORMATION";
+                    lblTieuDe.BackColor = lblThongTin.BackColor = btnCopyAnh.BackColor = Color.Crimson;
+                    lblTieuDe.ForeColor = lblThongTin.ForeColor = btnCopyAnh.ForeColor = Color.White;
+                    lblBienSo.Text = StaticPool.language != "en-US" ? "VŨ KHÍ" : "WEAPON";
+                }
                 else if (objectAN.LoaiBaoCao == "khoi_chay")
                 {
                     lblTieuDe.Text = StaticPool.language != "en-US" ? "THÔNG TIN CẢNH BÁO KHÓI CHÁY" : "FIRE SMOKE WARNING INFORMATION";
@@ -125,6 +132,13 @@ namespace STM_AnNinh.Forms.Records.Details
                     lblTieuDe.ForeColor = lblThongTin.ForeColor = btnCopyAnh.ForeColor = Color.White;
                     lblBienSo.Text = StaticPool.language != "en-US" ? "VÙNG CẤM" : "PROHIBITED ZONE";
                     picKM.Visible = true;
+                }
+                else if (objectAN.LoaiBaoCao == "vu_khi")
+                {
+                    lblTieuDe.Text = StaticPool.language != "en-US" ? "THÔNG TIN CẢNH BÁO VŨ KHÍ" : "WEAPON WARNING INFORMATION";
+                    lblTieuDe.BackColor = lblThongTin.BackColor = btnCopyAnh.BackColor = Color.Crimson;
+                    lblTieuDe.ForeColor = lblThongTin.ForeColor = btnCopyAnh.ForeColor = Color.White;
+                    lblBienSo.Text = StaticPool.language != "en-US" ? "VŨ KHÍ" : "WEAPON";
                 }
                 else if (objectAN.LoaiBaoCao == "khoi_chay")
                 {

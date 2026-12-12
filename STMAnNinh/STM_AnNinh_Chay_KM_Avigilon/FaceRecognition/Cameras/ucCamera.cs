@@ -272,6 +272,8 @@ namespace STM_AnNinh.Cameras
                     selected_ai += "BS(" + numOfANPRTask + "),";
                 if (hieuUngAIs.isNDKhuonMat)
                     selected_ai += "KM(" + numOfFaceTask + "),";
+                if (hieuUngAIs.isVuKhi && StaticPool.isCoVuKhi)
+                    selected_ai += "VK,";
 
                 //    //System.Windows.Forms.Application.Exit();
 
@@ -722,6 +724,8 @@ namespace STM_AnNinh.Cameras
         private DateTime lastTimeXuLyChay = DateTime.UtcNow;
         private int khoiChayDangCho;    // 1 = camera đang có một lượt khói cháy chờ AI trả lời
         private DateTime lastTimeCoChay = DateTime.UtcNow.AddDays(-1);
+        private DateTime lastTimeXuLyVuKhi = DateTime.UtcNow;
+        private DateTime lastTimeCoVuKhi = DateTime.UtcNow.AddDays(-1);
         private DateTime lastTimeCanhBaoKhauTrangKinhRam = DateTime.UtcNow.AddDays(-1);
         private DateTime lastTimeXuLyNga = DateTime.UtcNow;
         private DateTime lastTimeXuLyRoiDi = DateTime.UtcNow;
@@ -770,6 +774,7 @@ namespace STM_AnNinh.Cameras
                             bool isCoChupAnhKM = false;
                             bool isCoChupAnhDD = false;
                             bool isCoChupAnhKC = false;
+                            bool isCoChupAnhVK = false;
                             bool isCoChupAnhBS = false;
                             bool isCoChupAnhVungCam = false;
                             bool isCoChupAnhDanhNhau = false;
@@ -849,6 +854,18 @@ namespace STM_AnNinh.Cameras
                                     }
                                 }
                             }
+                            if (hieuUngAIs.isVuKhi && StaticPool.isCoVuKhi)
+                            {
+                                if (DateTime.UtcNow.Subtract(lastTimeXuLyVuKhi).TotalMilliseconds >= hieuUngAIs.timerVuKhi && DateTime.UtcNow.Subtract(lastTimeCoVuKhi).TotalSeconds >= hieuUngAIs.tgKhoaGiua2CBVuKhiLienTiep)
+                                {
+                                    // dùng chung service với khói cháy: đang có lượt chờ AI thì để lượt sau
+                                    if (Volatile.Read(ref khoiChayDangCho) == 0)
+                                    {
+                                        lastTimeXuLyVuKhi = DateTime.UtcNow;
+                                        isCoChupAnhVK = true;
+                                    }
+                                }
+                            }
                             if (hieuUngAIs.isNga)
                             {
                                 if (DateTime.UtcNow.Subtract(lastTimeXuLyNga).TotalMilliseconds >= hieuUngAIs.timerNga)
@@ -868,7 +885,7 @@ namespace STM_AnNinh.Cameras
                             #endregion
 
                             // Nếu thỏa mãn điều kiện check có sử dụng AI và thời gian chụp sẽ thực hiện chụp ảnh để đưa vào xử lý AI
-                            if (isCoChupAnhKM || isCoChupAnhDD || isCoChupAnhKC || isCoChupAnhBS || isCoChupAnhVungCam || isCoChupAnhDanhNhau || isCoChupAnhNga || isCoChupAnhRoiDi)
+                            if (isCoChupAnhKM || isCoChupAnhDD || isCoChupAnhKC || isCoChupAnhBS || isCoChupAnhVungCam || isCoChupAnhDanhNhau || isCoChupAnhNga || isCoChupAnhRoiDi || isCoChupAnhVK)
                             {
                                 // create image folder
                                 string imageFolder = AppState.configs.CreateImageFolder("Cam" + currentCamera.ID);
@@ -962,14 +979,14 @@ namespace STM_AnNinh.Cameras
                                     }
                                     #endregion
 
-                                    #region khói cháy
-                                    if (isCoChupAnhKC)
+                                    #region khói cháy, vũ khí
+                                    if (isCoChupAnhKC || isCoChupAnhVK)
                                     {
                                         fileChoXoa.isCoNDChay = true;
                                         Rectangle recGioiHan = new Rectangle(0, 0, 0, 0);
 
                                         Rectangle[] cacVung;
-                                        if (hieuUngAIs.chiaNhoKhungHinh)
+                                        if (isCoChupAnhKC && hieuUngAIs.chiaNhoKhungHinh)
                                         {
                                             // chỉ đọc phần đầu file lấy kích thước, không giải mã cả ảnh
                                             using (var luong = new FileStream(anhGoc, FileMode.Open, FileAccess.Read, FileShare.ReadWrite | FileShare.Delete))
@@ -994,7 +1011,7 @@ namespace STM_AnNinh.Cameras
                                         // ảnh gốc dùng chung với AI khác thì không xóa sớm (AI kia còn đọc), để worker dọn file xử lý sau
                                         bool chiCoKhoiChay = !(isCoChupAnhKM || isCoChupAnhBS || isCoChupAnhVungCam || isCoChupAnhDD
                                             || isCoChupAnhRoiDi || isCoChupAnhNga || isCoChupAnhDanhNhau);
-                                        GuiNhanDangKhoiChay(anhGoc, ngayGio, cacVung, hieuUngAIs.reCheck, hieuUngAIs.gioiHan, chiCoKhoiChay);
+                                        GuiNhanDangKhoiChay(anhGoc, ngayGio, cacVung, isCoChupAnhKC && hieuUngAIs.reCheck, hieuUngAIs.gioiHan, chiCoKhoiChay, isCoChupAnhKC, isCoChupAnhVK);
                                     }
                                     #endregion
 
