@@ -19,7 +19,6 @@ using STM_AnNinh.Forms.Main;
 using STM_AnNinh.Models.AI;
 using STM_AnNinh.Models.Domain;
 using STM_AnNinh.Forms.Records.Sites;
-using STM_AnNinh.Forms.Setup.AI;
 using STM_AnNinh.Cameras.Support;
 using STM_AnNinh.Core.Common;
 
@@ -231,23 +230,21 @@ namespace STM_AnNinh.Forms.Setup.Devices
 
                         StaticPool.SetValue(numIndexCamToanCanh, hieuUngAI_current.indexCamToanCanh);
 
-                        StaticPool.SetValue(numMinNguoiRong, hieuUngAI_current.minNguoiRong);
-                        StaticPool.SetValue(numMaxNguoiRong, hieuUngAI_current.maxNguoiRong);
 
                         StaticPool.SetValue(numIDDiemXuLy, currentCamera.Chanel);
                         StaticPool.SetValue(numHuongGiamSat, 1);
 
                         chkHienLogo.Checked = hieuUngAI_current.isHienLogo;
 
-                        chkVungCam.Checked = btnCauHinhVungCam.Visible = hieuUngAI_current.isVungCam;
-                        chkDamDong.Checked = btnCauHinhDamDong.Visible = hieuUngAI_current.isDamDong;
+                        chkVungCam.Checked = panelAreaConfig.Visible = hieuUngAI_current.isVungCam;
+                        chkDamDong.Checked = panelCrowdConfig.Visible = hieuUngAI_current.isDamDong;
                         StaticPool.SetValue(numTGKM, hieuUngAI_current.timerKhuonMat);
-                        chkVuKhi.Checked = btnCauHinhVuKhi.Visible = hieuUngAI_current.isVuKhi;
-                        chkDanhNhau.Checked = btnCauHinhDanhNhau.Visible = hieuUngAI_current.isDanhNhau;
-                        chkRoiViTri.Checked = btnCauHinhRoiViTri.Visible = hieuUngAI_current.isRoiDi;
-                        chkNga.Checked = btnCauHinhNga.Visible = hieuUngAI_current.isNga;
-                        chkChay.Checked = btnCauHinhKhoiChay.Visible = hieuUngAI_current.isChay;
-                        chkCameraBiChe.Checked = btnCauHinhCamChe.Visible = hieuUngAI_current.isCameraBiChe;
+                        chkVuKhi.Checked = panelWeaponConfig.Visible = hieuUngAI_current.isVuKhi;
+                        chkDanhNhau.Checked = panelFightConfig.Visible = hieuUngAI_current.isDanhNhau;
+                        chkRoiViTri.Checked = panelLeaveConfig.Visible = hieuUngAI_current.isRoiDi;
+                        chkNga.Checked = panelFallConfig.Visible = hieuUngAI_current.isNga;
+                        chkChay.Checked = panelFireConfig.Visible = hieuUngAI_current.isChay;
+                        chkCameraBiChe.Checked = panelCoveredConfig.Visible = hieuUngAI_current.isCameraBiChe;
 
                         txtLinkGhiHinh.Text = hieuUngAI_current.linkGhiHinh;
                         numRecordSeconds.Value = Math.Max(numRecordSeconds.Minimum, Math.Min(numRecordSeconds.Maximum, hieuUngAI_current.recordSeconds));
@@ -267,6 +264,8 @@ namespace STM_AnNinh.Forms.Setup.Devices
                         double tempNguongChinhXac = (trackBar1.Value * AppState.configs.ptdt_a + AppState.configs.ptdt_b) * 0.01;
                         lblScoreQuydoi.Text = StaticPool.language != "en-US" ? "[Score quy đổi: " : "[Score: "+ tempNguongChinhXac.ToString() + "] ";
                     }
+
+                    LoadAlertSettings(hieuUngAI_current);
 
                     // start camera; camera lỗi thì form vẫn phải nạp đủ để sửa cấu hình
                     try
@@ -288,89 +287,16 @@ namespace STM_AnNinh.Forms.Setup.Devices
                     }
                 }
 
-                // khung "Nhận dạng" (nhóm cảnh báo, điểm đối chiếu) chỉ dùng cho nhận dạng khuôn mặt
-                groupBox5.Visible = StaticPool.isCoKhuonMat;
-
-                if (StaticPool.isCoKhuonMat)
-                {
-                    panelFace.Visible = true;
-                }
-                else
-                {
-                    chkNDKhuonMat.Checked = false;
-                }
-                if (StaticPool.isCoBienSo)
-                {
-                    panelBS.Visible = true;
-                }
-                else
-                {
-                    chkNDBienSo.Checked = false;
-                }
-                if (StaticPool.isCoDamDong)
-                {
-                    panelDD.Visible = true;
-                }
-                else
-                {
-                    chkDamDong.Checked = false;
-                }
-                if (StaticPool.isCoVungCam)
-                {
-                    panelVC.Visible = true;
-                }
-                else
-                {
-                    chkVungCam.Checked = false;
-                }
-                if (StaticPool.isCoVuKhi)
-                {
-                    panelVK.Visible = true;
-                }
-                else
-                {
-                    chkVuKhi.Checked = false;
-                }
-                if (StaticPool.isCoNga)
-                {
-                    panelNga.Visible = true;
-                }
-                else
-                {
-                    chkNga.Checked = false;
-                }
-                if (StaticPool.isCoKhoiChay)
-                {
-                    panelKhoiChay.Visible = true;
-                }
-                else
-                {
-                    chkChay.Checked = false;
-                }
-                if (StaticPool.isCoCamChe)
-                {
-                    panelCamChe.Visible = true;
-                }
-                else
-                {
-                    chkCameraBiChe.Checked = false;
-                }
-                if (StaticPool.isCoDanhNhau)
-                {
-                    panelDanhNhau.Visible = true;
-                }
-                else
-                {
-                    chkDanhNhau.Checked = false;
-                }
-                if (StaticPool.isCoNguoiRoiViTri)
-                {
-                    panelNguoiRoiVT.Visible = true;
-                }
-                else
-                {
-                    chkRoiViTri.Checked = false;
-                }
+                if (!StaticPool.isCoKhuonMat) chkNDKhuonMat.Checked = false;
+                if (!StaticPool.isCoBienSo) chkNDBienSo.Checked = false;
+                if (!StaticPool.isCoDamDong) chkDamDong.Checked = false;
+                if (!StaticPool.isCoVungCam) chkVungCam.Checked = false;
+                if (!StaticPool.isCoVuKhi) chkVuKhi.Checked = false;
+                if (!StaticPool.isCoNga) chkNga.Checked = false;
+                if (!StaticPool.isCoKhoiChay) chkChay.Checked = false;
+                if (!StaticPool.isCoCamChe) chkCameraBiChe.Checked = false;
+                if (!StaticPool.isCoDanhNhau) chkDanhNhau.Checked = false;
+                if (!StaticPool.isCoNguoiRoiViTri) chkRoiViTri.Checked = false;
 
                 if (StaticPool.allowCamToanCanh)
                 {
@@ -382,7 +308,7 @@ namespace STM_AnNinh.Forms.Setup.Devices
                     StaticPool.SetValue(numIndexCamToanCanh, -1);
                 }
 
-                DonCacPanelChucNangAI();
+                LayoutFeatureList();
             }
             catch (Exception ex)
             {
@@ -395,43 +321,79 @@ namespace STM_AnNinh.Forms.Setup.Devices
                     MessageBoxButtons.OK, MessageBoxIcon.Warning)));
         }
 
-        /// <summary>
-        /// Dồn các panel chức năng AI đang hiển thị lên sát nhau (bỏ khoảng trống của panel bị ẩn).
-        /// </summary>
-        private void DonCacPanelChucNangAI()
+        /// <summary>Mỗi chức năng AI: ô bật/tắt, dòng chọn bên trái, tab bên phải, khung cài đặt (chỉ hiện khi đã tích), cờ của phần mềm.</summary>
+        private (CheckBox chk, Button row, TabPage detail, Control config, bool available)[] FeatureItems() => new (CheckBox, Button, TabPage, Control, bool)[]
         {
-            // Không dùng p.Visible để kiểm tra vì khi form chưa hiển thị (Load) nó luôn trả về false.
-            var panels = new (Panel panel, bool hienThi)[]
-            {
-                (panelFace, StaticPool.isCoKhuonMat),
-                (panelBS, StaticPool.isCoBienSo),
-                (panelDD, StaticPool.isCoDamDong),
-                (panelVC, StaticPool.isCoVungCam),
-                (panelVK, StaticPool.isCoVuKhi),
-                (panelNga, StaticPool.isCoNga),
-                (panelKhoiChay, StaticPool.isCoKhoiChay),
-                (panelCamChe, StaticPool.isCoCamChe),
-                (panelDanhNhau, StaticPool.isCoDanhNhau),
-                (panelNguoiRoiVT, StaticPool.isCoNguoiRoiViTri),
-                (panelCAMTC, StaticPool.allowCamToanCanh),
-            };
+            (chkNDKhuonMat, btnSelectFace, tabFace, panelFaceConfig, StaticPool.isCoKhuonMat),
+            (chkNDBienSo, btnSelectPlate, tabPlate, panelPlateConfig, StaticPool.isCoBienSo),
+            (chkDamDong, btnSelectCrowd, tabCrowd, panelCrowdConfig, StaticPool.isCoDamDong),
+            (chkVungCam, btnSelectArea, tabArea, panelAreaConfig, StaticPool.isCoVungCam),
+            (chkVuKhi, btnSelectWeapon, tabWeapon, panelWeaponConfig, StaticPool.isCoVuKhi),
+            (chkNga, btnSelectFall, tabFall, panelFallConfig, StaticPool.isCoNga),
+            (chkChay, btnSelectFire, tabFire, panelFireConfig, StaticPool.isCoKhoiChay),
+            (chkCameraBiChe, btnSelectCovered, tabCovered, panelCoveredConfig, StaticPool.isCoCamChe),
+            (chkDanhNhau, btnSelectFight, tabFight, panelFightConfig, StaticPool.isCoDanhNhau),
+            (chkRoiViTri, btnSelectLeave, tabLeave, panelLeaveConfig, StaticPool.isCoNguoiRoiViTri),
+        };
 
-            // Căn thẳng hàng: tất cả ô nhập số cùng một cột, nhãn "Index Cam Toàn Cảnh" thẳng với text checkbox
-            const int cotInput = 280; // toạ độ X (trong panel) của các ô nhập số
-            numTGKM.Left = cotInput;
-            numTGBS.Left = cotInput;
-            numIndexCamToanCanh.Left = cotInput;
-            label38.Left = 22;
-            numCamID.Left = panelBS.Left + cotInput;
-            label5.Left = numCamID.Left - 3 - label5.Width; // nhãn Camera ID canh phải sát ô nhập
+        /// <summary>Ẩn chức năng phần mềm không bật, dồn danh sách lên sát nhau rồi chọn sẵn một chức năng.</summary>
+        private void LayoutFeatureList()
+        {
+            // trong Designer mỗi chức năng là một tab để dễ sửa; lúc chạy chọn bằng danh sách bên trái nên ẩn hàng tab
+            tabDetail.Multiline = false;
+            tabDetail.Appearance = TabAppearance.FlatButtons;
+            tabDetail.SizeMode = TabSizeMode.Fixed;
+            tabDetail.ItemSize = new Size(0, 1);
+            tabDetail.Region = new Region(tabDetail.DisplayRectangle);   // cắt viền xám quanh trang tab
 
-            int y = panelFace.Top; // vị trí bắt đầu theo thiết kế
-            foreach (var item in panels)
+            var items = FeatureItems();
+            int step = items[1].row.Top - items[0].row.Top;
+            int rowTop = items[0].row.Top;
+            int checkOffset = items[0].chk.Top - items[0].row.Top;
+            foreach (var item in items)
             {
-                if (!item.hienThi) continue;
-                item.panel.Top = y;
-                y += item.panel.Height - 1; // giữ khoảng cách như thiết kế gốc
+                item.chk.Visible = item.row.Visible = item.available;
+                if (!item.available) continue;
+                item.row.Top = rowTop;
+                item.chk.Top = rowTop + checkOffset;
+                rowTop += step;
             }
+            panelCAMTC.Visible = StaticPool.allowCamToanCanh;
+
+            // ưu tiên chức năng camera đang bật, không có thì chức năng đầu tiên
+            var selected = items.FirstOrDefault(i => i.available && i.chk.Checked);
+            if (selected.row == null) selected = items.FirstOrDefault(i => i.available);
+            panelDetail.Visible = selected.row != null;
+            if (selected.row != null) SelectFeature(selected.row);
+        }
+
+        private void SelectFeature(Button row)
+        {
+            foreach (var item in FeatureItems())
+            {
+                bool selected = item.row == row;
+                item.row.BackColor = selected ? Color.FromArgb(220, 235, 252) : Color.White;
+                if (!selected) continue;
+
+                tabDetail.SelectedTab = item.detail;
+                lblDetailTitle.Text = item.row.Text;
+                // hai dòng ghi chú hiện ở đầu tab đang xem, khi chưa có khung cấu hình
+                lblDetailHint.Parent = lblDetailLocked.Parent = item.detail;
+                lblDetailHint.Location = lblDetailLocked.Location = new Point(6, 8);
+                item.config.Visible = item.chk.Checked;
+                lblDetailHint.Visible = !item.chk.Checked && item.chk.Enabled;
+                lblDetailLocked.Visible = !item.chk.Enabled;
+                if (lblDetailLocked.Visible) lblDetailLocked.BringToFront();
+                else if (lblDetailHint.Visible) lblDetailHint.BringToFront();
+            }
+        }
+
+        private void btnSelectFeature_Click(object sender, EventArgs e) => SelectFeature((Button)sender);
+
+        private void chkFeature_Click(object sender, EventArgs e)
+        {
+            foreach (var item in FeatureItems())
+                if (item.chk == sender) SelectFeature(item.row);
         }
 
         private void btnClose_Click(object sender, EventArgs e)
@@ -498,6 +460,7 @@ namespace STM_AnNinh.Forms.Setup.Devices
                     currentCamera.MaxFaceWidth = (int)numMaxKMRong.Value;
 
                     HieuUngAI hieuUngAI = hieuUngAI_current;
+                    SaveAlertSettings(hieuUngAI);
 
                     hieuUngAI.tenNhom = cbxNhom.Text;
 
@@ -511,8 +474,6 @@ namespace STM_AnNinh.Forms.Setup.Devices
                     hieuUngAI.isNDKhuonMat = chkNDKhuonMat.Checked;
                     hieuUngAI.isNDBienSo = chkNDBienSo.Checked;
                    
-                    hieuUngAI.minNguoiRong = (int)numMinNguoiRong.Value;
-                    hieuUngAI.maxNguoiRong = (int)numMaxNguoiRong.Value;
                     hieuUngAI.indexCamToanCanh = (int)numIndexCamToanCanh.Value;
                     hieuUngAI.timerKhuonMat = (int)numTGKM.Value;
                     hieuUngAI.timerBienSo = (int)numTGBS.Value;
@@ -769,159 +730,206 @@ namespace STM_AnNinh.Forms.Setup.Devices
             btnSaveImageSetting.Enabled = true;
         }
 
-        private void btnCauHinhVungCam_Click(object sender, EventArgs e)
+        /// <summary>Đưa cấu hình cảnh báo đã lưu của camera lên các ô trên từng tab.</summary>
+        private void LoadAlertSettings(HieuUngAI ai)
         {
-            frmCauHinhVungCam frm = new frmCauHinhVungCam();
-            frm.CurrentCamera = currentCamera;
-            frm.PolyVungCam = hieuUngAI_current.polyVungCam;
-            frm.ThuatToanVungCam = hieuUngAI_current.thuatToanVungCam;
-            frm.TimerVungCam = hieuUngAI_current.timerVungCam;
-            frm.From = hieuUngAI_current.BatDauVungCam;
-            frm.To = hieuUngAI_current.KetThucVungCam;
-            frm.TGKhoaGiua2CBVungCamLienTiep = hieuUngAI_current.tgKhoaGiua2CBVungCamLienTiep;
-            if (frm.ShowDialog() == DialogResult.OK)
-            {
-                hieuUngAI_current.polyVungCam = frm.PolyVungCam;
-                hieuUngAI_current.thuatToanVungCam = frm.ThuatToanVungCam;
-                hieuUngAI_current.timerVungCam = frm.TimerVungCam;
-                hieuUngAI_current.tgKhoaGiua2CBVungCamLienTiep = frm.TGKhoaGiua2CBVungCamLienTiep;
-                hieuUngAI_current.BatDauVungCam = frm.From;
-                hieuUngAI_current.KetThucVungCam = frm.To;
-            }    
+            StaticPool.SetValue(numCrowdMinPeople, ai.soNguoiDamDong);
+            StaticPool.SetValue(numCrowdInterval, ai.timerDamDong);
+            StaticPool.SetValue(numCrowdLock, ai.tgKhoaGiua2CBDamDongLienTiep);
+            SelectOption(cbxCrowdAlgorithm, ai.thuatToanDamDong);
+
+            StaticPool.SetValue(numAreaInterval, ai.timerVungCam);
+            StaticPool.SetValue(numAreaLock, ai.tgKhoaGiua2CBVungCamLienTiep);
+            SelectOption(cbxAreaAlgorithm, ai.thuatToanVungCam);
+            dtpAreaFrom.Value = DateTime.Today.Add(ai.BatDauVungCam);
+            dtpAreaTo.Value = DateTime.Today.Add(ai.KetThucVungCam);
+
+            StaticPool.SetValue(numWeaponInterval, ai.timerVuKhi);
+            StaticPool.SetValue(numWeaponLock, ai.tgKhoaGiua2CBVuKhiLienTiep);
+            SelectOption(cbxWeaponAlgorithm, ai.thuatToanVuKhi);
+
+            StaticPool.SetValue(numFallInterval, ai.timerNga);
+            StaticPool.SetValue(numFallLock, ai.tgKhoaGiua2CBNgaLienTiep);
+            SelectOption(cbxFallAlgorithm, ai.thuatToanNga);
+
+            StaticPool.SetValue(numFireInterval, ai.timerKhoiChay);
+            StaticPool.SetValue(numFireLock, ai.tgKhoaGiua2CBKhoiChayLienTiep);
+            chkFireSplitFrame.Checked = ai.chiaNhoKhungHinh;
+            chkFireRecheck.Checked = ai.reCheck;
+            chkFireLimitRegion.Checked = btnFireDraw.Visible = ai.gioiHan;
+
+            StaticPool.SetValue(numCoveredInterval, ai.timerCameraBiChe);
+            StaticPool.SetValue(numCoveredLock, ai.tgKhoaGiua2CBCamCheLienTiep);
+            SetTime(dtpCoveredFrom, ai.dtpCamCheTimeFrom);
+            SetTime(dtpCoveredTo, ai.dtpCamCheTimeTo);
+            StaticPool.SetValue(numCoveredSameColor, ai.nguongCamCheDongMau);
+            StaticPool.SetValue(numCoveredRed, ai.nguongCamCheRed);
+            chkCoveredLimitRegion.Checked = btnCoveredRegion.Visible = ai.isVungKiemTraCamChe;
+            SelectOption(cbxCoveredFramesYes, ai.soFrameHinhLienTiepXacNhanBiChe);
+            SelectOption(cbxCoveredFramesNo, ai.soFrameHinhLienTiepXacNhanKoChe);
+
+            StaticPool.SetValue(numFightInterval, ai.timerDanhNhau);
+            StaticPool.SetValue(numFightLock, ai.tgKhoaGiua2CBDanhNhauLienTiep);
+            SelectOption(cbxFightAlgorithm, ai.thuatToanDanhNhau);
+            txtFightConfidence.Text = ai.confidenceDanhNhau.ToString();
+            StaticPool.SetValue(numFightMinCount, ai.ghSoLanCanhBaoDanhNhau);
+            chkFightResize.Checked = ai.isResizeAnhDanhNhau;
+            StaticPool.SetValue(numFightWidth, ai.widthAnhDanhNhauResize);
+            StaticPool.SetValue(numFightHeight, ai.heightAnhDanhNhauResize);
+            chkFightCheckVehicle.Checked = ai.isKiemTraPhuongTienTrongKhungCanhDanhNhau;
+
+            StaticPool.SetValue(numLeaveInterval, ai.timerRoiDi);
+            StaticPool.SetValue(numLeaveLock, ai.tgKhoaGiua2CBRoiDiLienTiep);
+
+            // hai ô "hiện vùng trên camera" dùng chung một thuộc tính của camera
+            chkAreaShowRegion.Checked = chkLeaveShowRegion.Checked = currentCamera != null && currentCamera.DisplayMotionPolygon;
         }
 
-        private void btnCauHinhDamDong_Click(object sender, EventArgs e)
+        /// <summary>Ghi các ô trên tab vào cấu hình camera. Vùng vẽ đã được ghi ngay khi vẽ xong.</summary>
+        private void SaveAlertSettings(HieuUngAI ai)
         {
-            frmCauHinhDamDong frm = new frmCauHinhDamDong();
+            ai.soNguoiDamDong = (int)numCrowdMinPeople.Value;
+            ai.timerDamDong = (int)numCrowdInterval.Value;
+            ai.tgKhoaGiua2CBDamDongLienTiep = (int)numCrowdLock.Value;
+            ai.thuatToanDamDong = OptionOr(cbxCrowdAlgorithm, ai.thuatToanDamDong);
 
-            frm.SoNguoiDamDong = hieuUngAI_current.soNguoiDamDong;
-            frm.ThuatToanDamDong = hieuUngAI_current.thuatToanDamDong;
-            frm.TimerDamDong = hieuUngAI_current.timerDamDong;
-            frm.TGKhoaGiua2CBDamDongLienTiep = hieuUngAI_current.tgKhoaGiua2CBDamDongLienTiep;
-            if (frm.ShowDialog() == DialogResult.OK)
-            {
-                hieuUngAI_current.soNguoiDamDong = frm.SoNguoiDamDong;
-                hieuUngAI_current.thuatToanDamDong = frm.ThuatToanDamDong;
-                hieuUngAI_current.timerDamDong = frm.TimerDamDong;
-                hieuUngAI_current.tgKhoaGiua2CBDamDongLienTiep = frm.TGKhoaGiua2CBDamDongLienTiep;
-            }
+            ai.timerVungCam = (int)numAreaInterval.Value;
+            ai.tgKhoaGiua2CBVungCamLienTiep = (int)numAreaLock.Value;
+            ai.thuatToanVungCam = OptionOr(cbxAreaAlgorithm, ai.thuatToanVungCam);
+            ai.BatDauVungCam = dtpAreaFrom.Value.TimeOfDay;
+            ai.KetThucVungCam = dtpAreaTo.Value.TimeOfDay;
+
+            ai.timerVuKhi = (int)numWeaponInterval.Value;
+            ai.tgKhoaGiua2CBVuKhiLienTiep = (int)numWeaponLock.Value;
+            ai.thuatToanVuKhi = OptionOr(cbxWeaponAlgorithm, ai.thuatToanVuKhi);
+
+            ai.timerNga = (int)numFallInterval.Value;
+            ai.tgKhoaGiua2CBNgaLienTiep = (int)numFallLock.Value;
+            ai.thuatToanNga = OptionOr(cbxFallAlgorithm, ai.thuatToanNga);
+
+            ai.timerKhoiChay = (int)numFireInterval.Value;
+            ai.tgKhoaGiua2CBKhoiChayLienTiep = (int)numFireLock.Value;
+            ai.chiaNhoKhungHinh = chkFireSplitFrame.Checked;
+            ai.reCheck = chkFireRecheck.Checked;
+            ai.gioiHan = chkFireLimitRegion.Checked;
+
+            ai.timerCameraBiChe = (int)numCoveredInterval.Value;
+            ai.tgKhoaGiua2CBCamCheLienTiep = (int)numCoveredLock.Value;
+            ai.dtpCamCheTimeFrom = dtpCoveredFrom.Value;
+            ai.dtpCamCheTimeTo = dtpCoveredTo.Value;
+            ai.nguongCamCheDongMau = (int)numCoveredSameColor.Value;
+            ai.nguongCamCheRed = (int)numCoveredRed.Value;
+            ai.isVungKiemTraCamChe = chkCoveredLimitRegion.Checked;
+            ai.soFrameHinhLienTiepXacNhanBiChe = OptionOr(cbxCoveredFramesYes, ai.soFrameHinhLienTiepXacNhanBiChe);
+            ai.soFrameHinhLienTiepXacNhanKoChe = OptionOr(cbxCoveredFramesNo, ai.soFrameHinhLienTiepXacNhanKoChe);
+
+            ai.timerDanhNhau = (int)numFightInterval.Value;
+            ai.tgKhoaGiua2CBDanhNhauLienTiep = (int)numFightLock.Value;
+            ai.thuatToanDanhNhau = OptionOr(cbxFightAlgorithm, ai.thuatToanDanhNhau);
+            // gõ sai hoặc để trống thì giữ độ tin cậy cũ
+            if (float.TryParse(txtFightConfidence.Text, out float confidence))
+                ai.confidenceDanhNhau = confidence;
+            ai.ghSoLanCanhBaoDanhNhau = (int)numFightMinCount.Value;
+            ai.isResizeAnhDanhNhau = chkFightResize.Checked;
+            ai.widthAnhDanhNhauResize = (int)numFightWidth.Value;
+            ai.heightAnhDanhNhauResize = (int)numFightHeight.Value;
+            ai.isKiemTraPhuongTienTrongKhungCanhDanhNhau = chkFightCheckVehicle.Checked;
+
+            ai.timerRoiDi = (int)numLeaveInterval.Value;
+            ai.tgKhoaGiua2CBRoiDiLienTiep = (int)numLeaveLock.Value;
         }
 
-        private void btnCauHinhVuKhi_Click(object sender, EventArgs e)
+        private static void SelectOption(ComboBox box, int index)
         {
-            frmCauHinhVuKhi frm = new frmCauHinhVuKhi();
-                        
-            frm.ThuatToanVuKhi = hieuUngAI_current.thuatToanVuKhi;
-            frm.TimerVuKhi = hieuUngAI_current.timerVuKhi;
-            frm.TGKhoaGiua2CBVuKhiLienTiep = hieuUngAI_current.tgKhoaGiua2CBVuKhiLienTiep;
-            if (frm.ShowDialog() == DialogResult.OK)
-            {
-                hieuUngAI_current.thuatToanVuKhi = frm.ThuatToanVuKhi;
-                hieuUngAI_current.timerVuKhi = frm.TimerVuKhi;
-                hieuUngAI_current.tgKhoaGiua2CBVuKhiLienTiep = frm.TGKhoaGiua2CBVuKhiLienTiep;
-            }
+            box.SelectedIndex = index >= 0 && index < box.Items.Count ? index : -1;
         }
 
-        private void btnCauHinhNga_Click(object sender, EventArgs e)
+        private static int OptionOr(ComboBox box, int current) => box.SelectedIndex >= 0 ? box.SelectedIndex : current;
+
+        private static void SetTime(DateTimePicker picker, DateTime value)
         {
-            frmCauHinhNga frm = new frmCauHinhNga();
-                        
-            frm.TimerNga = hieuUngAI_current.timerNga;
-            frm.ThuatToanNga = hieuUngAI_current.thuatToanNga;
-            frm.TGKhoaGiua2CBNgaLienTiep = hieuUngAI_current.tgKhoaGiua2CBNgaLienTiep;
-            if (frm.ShowDialog() == DialogResult.OK)
-            {                
-                hieuUngAI_current.timerNga = frm.TimerNga;
-                hieuUngAI_current.thuatToanNga = frm.ThuatToanNga;
-                hieuUngAI_current.tgKhoaGiua2CBNgaLienTiep = frm.TGKhoaGiua2CBNgaLienTiep;
-            }
+            if (value >= picker.MinDate && value <= picker.MaxDate) picker.Value = value;
         }
 
-        private void btnCauHinhKhoiChay_Click(object sender, EventArgs e)
+        private void chkShowRegion_Click(object sender, EventArgs e)
         {
-            frmCauHinhKhoiChay frm = new frmCauHinhKhoiChay();
-
-            frm.TimerKhoiChay = hieuUngAI_current.timerKhoiChay;
-            frm.TGKhoaGiua2CBKhoiChayLienTiep = hieuUngAI_current.tgKhoaGiua2CBKhoiChayLienTiep;
-            frm.ChiaNhoKhungHinh = hieuUngAI_current.chiaNhoKhungHinh;
-            frm.ReCheck = hieuUngAI_current.reCheck;
-            frm.GioiHan = hieuUngAI_current.gioiHan;
-            frm.CurrentCamera = currentCamera;
-            frm.PolyVungChay = hieuUngAI_current.polyVungChay;
-            if (frm.ShowDialog() == DialogResult.OK)
-            {
-                hieuUngAI_current.timerKhoiChay = frm.TimerKhoiChay;
-                hieuUngAI_current.tgKhoaGiua2CBKhoiChayLienTiep = frm.TGKhoaGiua2CBKhoiChayLienTiep;
-                hieuUngAI_current.chiaNhoKhungHinh = frm.ChiaNhoKhungHinh;
-                hieuUngAI_current.reCheck = frm.ReCheck;
-                hieuUngAI_current.reCheck = frm.ReCheck;
-                hieuUngAI_current.gioiHan = frm.GioiHan;
-                hieuUngAI_current.polyVungChay = frm.PolyVungChay;
-            }
+            bool show = ((CheckBox)sender).Checked;
+            chkAreaShowRegion.Checked = chkLeaveShowRegion.Checked = show;
+            if (currentCamera != null)
+                currentCamera.DisplayMotionPolygon = show;
         }
 
-        private void btnCauHinhCamChe_Click(object sender, EventArgs e)
+        private void chkFireLimitRegion_CheckedChanged(object sender, EventArgs e)
         {
-            frmCauHinhCamChe frm = new frmCauHinhCamChe();
-            frm.CurrentCamera = currentCamera;
-
-            frm.TimerCamChe = hieuUngAI_current.timerCameraBiChe;
-            frm.dtpTimeFromCamChe = hieuUngAI_current.dtpCamCheTimeFrom;
-            frm.dtpTimeToCamChe = hieuUngAI_current.dtpCamCheTimeTo;
-            frm.PhanTramDongMauCamChe = hieuUngAI_current.nguongCamCheDongMau;
-            frm.NguongRedCamChe = hieuUngAI_current.nguongCamCheRed;
-            frm.RecVungKiemTraCamChe = hieuUngAI_current.recVungKiemTraCamChe;            
-            frm.IsVungKiemTraCamChe = hieuUngAI_current.isVungKiemTraCamChe;
-            frm.TGKhoaGiua2CBCamCheLienTiep = hieuUngAI_current.tgKhoaGiua2CBCamCheLienTiep;
-            frm.SoFrameHinhLienTiepXacNhanBiChe = hieuUngAI_current.soFrameHinhLienTiepXacNhanBiChe;
-            frm.SoFrameHinhLienTiepXacNhanKoChe = hieuUngAI_current.soFrameHinhLienTiepXacNhanKoChe;
-
-            if (frm.ShowDialog() == DialogResult.OK)
-            {
-                hieuUngAI_current.timerCameraBiChe = frm.TimerCamChe;
-                hieuUngAI_current.dtpCamCheTimeFrom = frm.dtpTimeFromCamChe;
-                hieuUngAI_current.dtpCamCheTimeTo = frm.dtpTimeToCamChe;
-                hieuUngAI_current.nguongCamCheDongMau = frm.PhanTramDongMauCamChe;
-                hieuUngAI_current.nguongCamCheRed = frm.NguongRedCamChe;
-                hieuUngAI_current.recVungKiemTraCamChe = frm.RecVungKiemTraCamChe;
-                hieuUngAI_current.isVungKiemTraCamChe = frm.IsVungKiemTraCamChe;
-                hieuUngAI_current.tgKhoaGiua2CBCamCheLienTiep = frm.TGKhoaGiua2CBCamCheLienTiep;
-                hieuUngAI_current.soFrameHinhLienTiepXacNhanBiChe = frm.SoFrameHinhLienTiepXacNhanBiChe;
-                hieuUngAI_current.soFrameHinhLienTiepXacNhanKoChe = frm.SoFrameHinhLienTiepXacNhanKoChe;
-            }
+            btnFireDraw.Visible = chkFireLimitRegion.Checked;
         }
 
-        private void btnCanhBaoDanhNhau_Click(object sender, EventArgs e)
+        // chỉ khi người dùng bấm mới đổi việc hiện vùng trên camera, không đổi lúc nạp form
+        private void chkFireLimitRegion_Click(object sender, EventArgs e)
+        {
+            if (currentCamera != null)
+                currentCamera.DisplayMotionPolygon = chkFireLimitRegion.Checked;
+            chkAreaShowRegion.Checked = chkLeaveShowRegion.Checked = chkFireLimitRegion.Checked;
+        }
+
+        private void chkCoveredLimitRegion_CheckedChanged(object sender, EventArgs e)
+        {
+            btnCoveredRegion.Visible = chkCoveredLimitRegion.Checked;
+        }
+
+        private void btnAreaDraw_Click(object sender, EventArgs e) =>
+            DrawRegion(hieuUngAI_current.polyVungCam, poly => hieuUngAI_current.polyVungCam = poly);
+
+        private void btnFireDraw_Click(object sender, EventArgs e) =>
+            DrawRegion(hieuUngAI_current.polyVungChay, poly => hieuUngAI_current.polyVungChay = poly);
+
+        private void btnLeaveDraw_Click(object sender, EventArgs e) =>
+            DrawRegion(hieuUngAI_current.polyRoiDi, poly => hieuUngAI_current.polyRoiDi = poly);
+
+        /// <summary>Mở cửa sổ vẽ vùng trên hình camera; bấm Đồng ý thì nhận vùng mới.</summary>
+        private void DrawRegion(List<Point> current, Action<List<Point>> apply)
         {
             try
             {
-                frmCauHinhDanhNhau frm = new frmCauHinhDanhNhau();
-
-                frm.TimerDanhNhau = hieuUngAI_current.timerDanhNhau;
-                frm.TGKhoaGiua2CBDanhNhauLienTiep = hieuUngAI_current.tgKhoaGiua2CBDanhNhauLienTiep;
-                frm.ThuatToanDanhNhau = hieuUngAI_current.thuatToanDanhNhau;
-                frm.WidthAnhDanhNhauResize = hieuUngAI_current.widthAnhDanhNhauResize;
-                frm.HeightAnhDanhNhauResize = hieuUngAI_current.heightAnhDanhNhauResize;
-                frm.IsResizeAnhDanhNhau = hieuUngAI_current.isResizeAnhDanhNhau;
-                frm.IsKiemTraPhuongTienTrongKhungCanhDanhNhau = hieuUngAI_current.isKiemTraPhuongTienTrongKhungCanhDanhNhau;
-                frm.DoTinCayDanhNhau = hieuUngAI_current.confidenceDanhNhau.ToString();
-                frm.GHSoLanCanhBaoDanhNhau = hieuUngAI_current.ghSoLanCanhBaoDanhNhau;
-                if (frm.ShowDialog() == DialogResult.OK)
+                if (currentCamera == null) return;
+                using (var form = new frmVungHienThiGiamSat())
                 {
-                    hieuUngAI_current.timerDanhNhau = frm.TimerDanhNhau;
-                    hieuUngAI_current.thuatToanDanhNhau = frm.ThuatToanDanhNhau;
-                    hieuUngAI_current.tgKhoaGiua2CBDanhNhauLienTiep = frm.TGKhoaGiua2CBDanhNhauLienTiep;
-                    hieuUngAI_current.widthAnhDanhNhauResize = frm.WidthAnhDanhNhauResize;
-                    hieuUngAI_current.heightAnhDanhNhauResize = frm.HeightAnhDanhNhauResize;
-                    hieuUngAI_current.isResizeAnhDanhNhau = frm.IsResizeAnhDanhNhau;
-                    hieuUngAI_current.isKiemTraPhuongTienTrongKhungCanhDanhNhau = frm.IsKiemTraPhuongTienTrongKhungCanhDanhNhau;
-                    hieuUngAI_current.ghSoLanCanhBaoDanhNhau = frm.GHSoLanCanhBaoDanhNhau;
-                    if(frm.DoTinCayDanhNhau != "")
-                    {
-                        float doTinCayDN = hieuUngAI_current.confidenceDanhNhau;
-                        float.TryParse(frm.DoTinCayDanhNhau, out doTinCayDN);
-                        hieuUngAI_current.confidenceDanhNhau = doTinCayDN;
-                    }
+                    form.CurrentCamera = currentCamera;
+                    form.polyGioiHan = current;
+                    if (form.ShowDialog(this) == DialogResult.OK)
+                        apply(form.polyGioiHan);
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.ToString());
+            }
+        }
+
+        private void btnCoveredRegion_Click(object sender, EventArgs e)
+        {
+            try
+            {
+                if (currentCamera == null) return;
+
+                Bitmap frame = currentCamera.GetCurrentVideoFrame();
+                if (currentCamera.Description != "" && currentCamera.Description.Contains("http"))
+                    frame = AppState.configs.DownloadImage(currentCamera.Description, currentCamera.Login, currentCamera.Password);
+                if (frame == null) return;
+
+                using (var form = new MotionRegionsForm())
+                {
+                    form.VideoFrame = frame;
+                    Rectangle current = hieuUngAI_current.recVungKiemTraCamChe;
+                    if (current != Rectangle.Empty)
+                        form.MotionRectangles = new[] { current };
+                    if (form.ShowDialog(this) != DialogResult.OK) return;
+
+                    Rectangle[] rects = form.MotionRectangles;
+                    hieuUngAI_current.recVungKiemTraCamChe = rects.Length == 0 ? Rectangle.Empty : rects[0];
+                    if (rects.Length > 1)
+                        MessageBox.Show(this, StaticPool.language != "en-US" ? "Chỉ lấy 1 vùng giới hạn" : "Only one area is used",
+                            StaticPool.Information, MessageBoxButtons.OK, MessageBoxIcon.Information);
                 }
             }
             catch (Exception ex)
@@ -932,43 +940,43 @@ namespace STM_AnNinh.Forms.Setup.Devices
 
         private void chkDanhNhau_CheckedChanged(object sender, EventArgs e)
         {
-            btnCauHinhDanhNhau.Visible = chkDanhNhau.Checked;
+            panelFightConfig.Visible = chkDanhNhau.Checked;
             btnSaveImageSetting.Enabled = true;
         }
 
         private void chkVungCam_CheckedChanged(object sender, EventArgs e)
         {
-            btnCauHinhVungCam.Visible = chkVungCam.Checked;
+            panelAreaConfig.Visible = chkVungCam.Checked;
             btnSaveImageSetting.Enabled = true;
         }
 
         private void chkDamDong_CheckedChanged(object sender, EventArgs e)
         {
-            btnCauHinhDamDong.Visible = chkDamDong.Checked;
+            panelCrowdConfig.Visible = chkDamDong.Checked;
             btnSaveImageSetting.Enabled = true;
         }
 
         private void chkVuKhi_CheckedChanged(object sender, EventArgs e)
         {
-            btnCauHinhVuKhi.Visible = chkVuKhi.Checked;
+            panelWeaponConfig.Visible = chkVuKhi.Checked;
             btnSaveImageSetting.Enabled = true;
         }
 
         private void chkNga_CheckedChanged(object sender, EventArgs e)
         {
-            btnCauHinhNga.Visible = chkNga.Checked;
+            panelFallConfig.Visible = chkNga.Checked;
             btnSaveImageSetting.Enabled = true;
         }
 
         private void chkChay_CheckedChanged(object sender, EventArgs e)
         {
-            btnCauHinhKhoiChay.Visible = chkChay.Checked;
+            panelFireConfig.Visible = chkChay.Checked;
             btnSaveImageSetting.Enabled = true;
         }
 
         private void chkCameraBiChe_CheckedChanged(object sender, EventArgs e)
         {
-            btnCauHinhCamChe.Visible = chkCameraBiChe.Checked;
+            panelCoveredConfig.Visible = chkCameraBiChe.Checked;
             btnSaveImageSetting.Enabled = true;
         }
 
@@ -981,11 +989,13 @@ namespace STM_AnNinh.Forms.Setup.Devices
 
         private void chkNDKhuonMat_CheckedChanged(object sender, EventArgs e)
         {
+            panelFaceConfig.Visible = chkNDKhuonMat.Checked;
             btnSaveImageSetting.Enabled = true;
         }
 
         private void chkNDBienSo_CheckedChanged(object sender, EventArgs e)
         {
+            panelPlateConfig.Visible = chkNDBienSo.Checked;
             btnSaveImageSetting.Enabled = true;
         }
 
@@ -1051,23 +1061,9 @@ namespace STM_AnNinh.Forms.Setup.Devices
 
         private void checkBox1_CheckedChanged(object sender, EventArgs e)
         {
-            btnCauHinhRoiViTri.Visible = chkRoiViTri.Checked;
+            panelLeaveConfig.Visible = chkRoiViTri.Checked;
             btnSaveImageSetting.Enabled = true;
         }
 
-        private void btnCauHinhRoiViTri_Click(object sender, EventArgs e)
-        {
-            frmCauHinhRoiViTri frm = new frmCauHinhRoiViTri();
-            frm.CurrentCamera = currentCamera;
-            frm.PolyVungCam = hieuUngAI_current.polyRoiDi;
-            frm.TimerVungCam = hieuUngAI_current.timerRoiDi;
-            frm.TGKhoaGiua2CBLienTiep = hieuUngAI_current.tgKhoaGiua2CBRoiDiLienTiep;
-            if (frm.ShowDialog() == DialogResult.OK)
-            {
-                hieuUngAI_current.polyRoiDi = frm.PolyVungCam;
-                hieuUngAI_current.timerRoiDi = frm.TimerVungCam;
-                hieuUngAI_current.tgKhoaGiua2CBRoiDiLienTiep = frm.TGKhoaGiua2CBLienTiep;
-            }
-        }
     }
 }
