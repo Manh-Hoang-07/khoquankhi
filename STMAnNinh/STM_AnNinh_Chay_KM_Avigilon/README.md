@@ -78,10 +78,14 @@ Cùng tên thư mục, cùng cách phân loại ở cả hai app. App không có
 | `Integration/` | `Api/` · `Servers/` (chạy tiến trình ngoài) · `Io/` · `Mqtt/` · `Notify/` |
 | `Models/` | `AI/` · `Domain/` · `Users/` · `Mqtt/` · `Results/` · `Settings/` (DTO cấu hình) · `Files/` |
 | `Core/Configuration/` | `Configuration.cs` (partial, chỉ chứa các mảnh của class `Configuration`) |
-| `Core/Configuration/General/` | `Database`, `Crypto`, `Settings`, `MachineSettings`, `Options`, `Ui`, `Rbac` |
-| `Core/Configuration/Devices/` | `CameraConfig`, `Media`, `Motion`, `LuuTru` |
-| `Core/Configuration/Business/` | `NhanVien`, `Xe`, `DiemGS`, `LichMoCua`, `KiemTraBienSo` |
-| `Core/Configuration/Services/` | `ElasticSearch`, `Services` |
+| `Core/Configuration/General/` | `DatabaseConfigFile`, `Settings`, `MachineSettings`, `Options` |
+| `Core/Configuration/Devices/` | `CameraConfig`, `IoModules`, `Media`, `LuuTru` |
+| `Core/Configuration/Services/` | `ElasticSearch` |
+| `Core/Services/` | nghiệp vụ và danh sách đang dùng: `EmployeeService`, `VehicleService`, `MonitorPointService`, `DoorScheduleService` |
+| `Core/Security/` | `AccessManager` (người dùng, vai trò, quyền, đăng nhập), `TextCrypto` |
+| `Core/Logging/` | `AppLog` (log kỹ thuật), `ActivityLog` (nhật ký thao tác) |
+| `Data/Connection/` (`AppDatabase`) · `Data/Maintenance/` (dọn bảng, partition) | kết nối CSDL |
+| `Core/Plates/` (định dạng biển số) · `Core/Video/` (phát video, phát hiện chuyển động) | tách từ `Configuration` |
 | `Core/Stores/` | đọc ghi file cấu hình: kết nối, tính năng, appsettings |
 | `Core/Startup/` | việc chạy lúc khởi động: nâng cấp CSDL, chuyển cấu hình cũ |
 | `Core/Live/` · `Core/Ui/` · `Core/Security/` | cảnh báo trực tiếp · tiện ích giao diện · kiểm tra quyền |
@@ -116,7 +120,7 @@ Ngoại lệ có chủ đích:
 - **Phần mới (thư mục, file, class, hàm, biến): đặt tên tiếng Anh** (ví dụ `AppState`, không dùng `DungChung`).
 - Tên file/class tiếng Việt không dấu đang có (`ucCamera.BienSo`, `NhanVien`, `frmDanhSachNguoiCB`...) giữ nguyên, không đổi hàng loạt; chỉ đổi khi viết lại phần đó.
 - Tiền tố loại: `frm` = Form, `uc` / `panel` = UserControl. Collection đặt `XxxCollection`.
-- Class lớn chia bằng partial: `Lop.ChucNang.cs` (ví dụ `ucCamera.BienSo.cs`, `Configuration.Rbac.cs`), cùng thư mục với file chính và khai báo `<DependentUpon>`; riêng `Configuration` và `ucCamera` chia vào thư mục con nên không khai báo.
+- Class lớn chia bằng partial: `Lop.ChucNang.cs` (ví dụ `ucCamera.BienSo.cs`, `Configuration.Options.cs`), cùng thư mục với file chính và khai báo `<DependentUpon>`; riêng `Configuration` và `ucCamera` chia vào thư mục con nên không khai báo.
 - Một file nên dưới khoảng 500-700 dòng; quá thì tách theo chức năng, không theo số dòng.
   Hiện còn vượt: `frmDuLieuHeThong` (~1300), `CustomizeControls` (~1200, gồm nhiều control, nên mỗi control một file), `frmDanhSachNguoiCB` (~1170), `ucCamera.cs` (~1130), `frmImageSetting` (~1060), `RESTServer` (~980).
 - Thư mục là namespace nên **không đặt trùng tên kiểu**: trong namespace `STM_AnNinh.*`, tên thư mục `Camera` che mất kiểu `Camera` của SilverSea, `Process` che `System.Diagnostics.Process`, `NhanVien` che class `NhanVien`. Vì vậy dùng `Cameras`, `Models/Domain` (không đặt thư mục `NhanVien`), và đặt `AIServer` / `NodeJSServer` trong `Integration/Servers/`. Tương tự: `Forms/Setup` chứ không `Forms/Settings` (che `Properties.Settings`), `Forms/Admin` chứ không `Forms/System` (che namespace `System`).
