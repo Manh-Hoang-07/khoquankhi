@@ -24,6 +24,7 @@ using STM_CanhBao.Models.Users;
 using STM_CanhBao.Integration.Io;
 using STM_CanhBao.Core.Logging;
 using STM_CanhBao.Data.Connection;
+using STM_CanhBao.Core.Stores;
 
 namespace STM_CanhBao.Core
 {
@@ -31,7 +32,6 @@ namespace STM_CanhBao.Core
     {
         // config file
         private string appSettingFile = Application.StartupPath + @"\configFile\setting.config";
-        private static string databaseConfigFile = Application.StartupPath + @"\configFile\database.config";
 
         // information about Login
         public bool rememberLogin = true;
@@ -53,16 +53,6 @@ namespace STM_CanhBao.Core
         public int thoiGianCapNhatDuLieu = 3; //giay
         public int soBanGhiCapNhat = 20;
         public int baoCaoChayMacDinh = 0; //0 là không hiện báo cáo nào
-        // database config
-        // PostgreSQL: databaseType/databaseAuthentication/databaseEnableMARS chỉ còn để đọc/ghi file database.config cũ, không dùng khi kết nối
-        public int databaseType = 0;
-        public string databaseServerName = "localhost"; // host hoặc host:port
-        public string databaseName = "dbstmanninh";
-        public int databaseAuthentication = 0;
-        public string databaseUserName = "";
-        public string databasePassword = "";
-        public bool databaseEnableMARS = false;
-
         public string ipMayChu = "192.168.1.100";
         public int LengthCutString = 3;
         public int soThangCapNhatBienSo = 6;
@@ -81,11 +71,19 @@ namespace STM_CanhBao.Core
         public bool isBaoCaoCapNhatTTP = false;
 
         AppDatabase database;
-        /// <summary>Kết nối CSDL chính, tạo ở lần dùng đầu từ cấu hình đã nạp (databaseServerName là host hoặc host:port).</summary>
+        /// <summary>Kết nối CSDL chính, tạo ở lần dùng đầu từ connections.json.</summary>
         public AppDatabase Database
         {
-            get { return database ?? (database = new AppDatabase(new Db(new PgOptions { Host = databaseServerName, Database = databaseName, Username = databaseUserName, Password = databasePassword }))); }
+            get { return database ?? (database = new AppDatabase(new Db(LoadDatabaseEndpoint().ToPgOptions()))); }
         }
+
+        static DatabaseEndpoint LoadDatabaseEndpoint()
+        {
+            string error;
+            AppConnections connections = ConnectionStore.Load(out error);
+            return connections != null && connections.Database != null ? connections.Database : new DatabaseEndpoint();
+        }
+
         public Db db { get { return Database.Connection; } }
         // constructor
         public Configuration()
@@ -94,217 +92,6 @@ namespace STM_CanhBao.Core
             //BasicConfigurator.Configure();
             //XmlConfigurator.Configure();
         }
-
-        #region database config
-        // load database config file
-        public void LoadDatabaseConfigFile()
-        {
-            // check file existance
-            if (File.Exists(databaseConfigFile))
-            {
-                FileStream fs = null;
-                XmlTextReader xmlIn = null;
-
-                try
-                {
-                    // open file
-                    fs = new FileStream(databaseConfigFile, FileMode.Open);
-                    // create XML reader
-                    xmlIn = new XmlTextReader(fs);
-
-                    xmlIn.WhitespaceHandling = WhitespaceHandling.None;
-                    xmlIn.MoveToContent();
-
-                    // check for main node
-                    if (xmlIn.Name != "configuration")
-                        throw new ApplicationException("database configuration not found!");
-
-                    // move to next node
-                    xmlIn.Read();
-                    if (xmlIn.NodeType == XmlNodeType.EndElement)
-                        xmlIn.Read();
-
-                    // check for Database Type node
-                    if (xmlIn.Name != "DatabaseType")
-                        throw new ApplicationException("database type node not found!");
-
-                    // read server name
-                    databaseType = Convert.ToInt32(xmlIn.GetAttribute("databaseType"));
-
-                    // move to next node
-                    xmlIn.Read();
-                    if (xmlIn.NodeType == XmlNodeType.EndElement)
-                        xmlIn.Read();
-
-                    // check for Server node
-                    if (xmlIn.Name != "Server")
-                        throw new ApplicationException("server node not found!");
-
-                    // read server name
-                    databaseServerName = xmlIn.GetAttribute("server");
-
-                    // move to next node
-                    xmlIn.Read();
-                    if (xmlIn.NodeType == XmlNodeType.EndElement)
-                        xmlIn.Read();
-
-                    // check for Database node
-                    if (xmlIn.Name != "Database")
-                        throw new ApplicationException("database node notfound!");
-
-                    databaseName = xmlIn.GetAttribute("database");
-
-                    // move to next node
-                    xmlIn.Read();
-                    if (xmlIn.NodeType == XmlNodeType.EndElement)
-                        xmlIn.Read();
-
-                    // check for Authentication node
-                    if (xmlIn.Name != "Authentication")
-                        throw new ApplicationException("authentication node notfound!");
-
-                    databaseAuthentication = Convert.ToInt32(xmlIn.GetAttribute("authentication"));
-
-                    // move to next node
-                    xmlIn.Read();
-                    if (xmlIn.NodeType == XmlNodeType.EndElement)
-                        xmlIn.Read();
-
-                    // check for user name node
-                    if (xmlIn.Name != "UserName")
-                        throw new ApplicationException("user name node not found!");
-
-                    databaseUserName = xmlIn.GetAttribute("username");
-
-                    // move to next node
-                    xmlIn.Read();
-                    if (xmlIn.NodeType == XmlNodeType.EndElement)
-                        xmlIn.Read();
-
-                    // check for password node
-                    if (xmlIn.Name != "Password")
-                        throw new ApplicationException("password node not found!");
-
-                    databasePassword = xmlIn.GetAttribute("password");
-
-                    // move to next node
-                    xmlIn.Read();
-                    if (xmlIn.NodeType == XmlNodeType.EndElement)
-                        xmlIn.Read();
-
-                    // check for enable MARS node
-                    if (xmlIn.Name != "EnableMARS")
-                        throw new ApplicationException("mars node not found!");
-
-                    databaseEnableMARS = Convert.ToBoolean(xmlIn.GetAttribute("enableMARS"));
-
-                    // move to next node
-                    xmlIn.Read();
-                    if (xmlIn.NodeType == XmlNodeType.EndElement)
-                        xmlIn.Read();
-
-                    // check for enable MARS node
-                    if (xmlIn.Name != "TimeDemNguoc")
-                        throw new ApplicationException("timeDemNguoc node not found!");
-
-                    timeDemNguoc = Convert.ToInt16(xmlIn.GetAttribute("timeDemNguoc"));
-
-                    // move to next node
-                    xmlIn.Read();
-                    if (xmlIn.NodeType == XmlNodeType.EndElement)
-                        xmlIn.Read();
-
-                    //giai ma username va password cua Database           
-                    //Configuration.logger.Info(CryptorEngine.Encrypt("BienBac", true));
-                    //Configuration.logger.Info(CryptorEngine.Encrypt("BienBac@12345", true));
-
-                    if (databaseUserName!= "")
-                        databaseUserName = CryptorEngine.Decrypt(databaseUserName, true);
-                    if(databasePassword != "")
-                        databasePassword = CryptorEngine.Decrypt(databasePassword, true);
-                }
-                // catch any exceptions
-                catch (Exception ex)
-                {
-                    MessageBox.Show("Error while reading database config file: " + ex.ToString());
-                    AppLog.Add(LogType.Error, LogModule.App, "Lỗi trong LoadDatabaseConfigFile", ex);
-                }
-                finally
-                {
-                    if (xmlIn != null)
-                        xmlIn.Close();
-                }
-            }
-            else
-            {
-                MessageBox.Show("Không tìm thấy file cấu hình hệ thống.", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-            }
-        }
-
-        // save database config file
-        public void SaveDatabaseConfigFile()
-        {
-            // open file
-            FileStream fs = new FileStream(databaseConfigFile, FileMode.Create);
-            // create XML writer
-            XmlTextWriter xmlOut = new XmlTextWriter(fs, Encoding.UTF8);
-
-            // use indenting for readability
-            xmlOut.Formatting = Formatting.Indented;
-
-            // start document
-            xmlOut.WriteStartDocument();
-
-            // main node
-            xmlOut.WriteStartElement("configuration");
-
-            // Database Type node
-            xmlOut.WriteStartElement("DatabaseType");
-            xmlOut.WriteAttributeString("databaseType", databaseType.ToString());
-            xmlOut.WriteEndElement();
-
-            // Server node
-            xmlOut.WriteStartElement("Server");
-            xmlOut.WriteAttributeString("server", databaseServerName);
-            xmlOut.WriteEndElement();
-
-            // Database node
-            xmlOut.WriteStartElement("Database");
-            xmlOut.WriteAttributeString("database", databaseName);
-            xmlOut.WriteEndElement();
-
-            // Authentication node
-            xmlOut.WriteStartElement("Authentication");
-            xmlOut.WriteAttributeString("authentication", databaseAuthentication.ToString());
-            xmlOut.WriteEndElement();
-
-            // User Name node
-            xmlOut.WriteStartElement("UserName");
-            xmlOut.WriteAttributeString("username", databaseUserName);
-            xmlOut.WriteEndElement();
-
-            // Password node
-            xmlOut.WriteStartElement("Password");
-            xmlOut.WriteAttributeString("password", databasePassword);
-            xmlOut.WriteEndElement();
-
-            // Enable MARS node
-            xmlOut.WriteStartElement("EnableMARS");
-            xmlOut.WriteAttributeString("enableMARS", databaseEnableMARS.ToString());
-            xmlOut.WriteEndElement();
-
-            // time dem nguoc
-            xmlOut.WriteStartElement("TimeDemNguoc");
-            xmlOut.WriteAttributeString("timeDemNguoc", timeDemNguoc.ToString());
-            xmlOut.WriteEndElement();
-
-            xmlOut.WriteEndElement();
-
-            // close file
-            xmlOut.Close();
-        }
-
-        #endregion
 
         #region Database
         Repositories repo;

@@ -23,6 +23,7 @@ using STM_CanhBao.Forms.Setup.General;
 using STM_CanhBao.Core.Logging;
 using STM_CanhBao.Core.Security;
 using STM_CanhBao.Core.Services;
+using STM_CanhBao.Core.Startup;
 
 namespace STM_CanhBao.Forms.Main
 {
@@ -43,11 +44,6 @@ namespace STM_CanhBao.Forms.Main
         {        
             
             AppState.configs.LoadAppSettingFile();
-            AppState.configs.LoadDatabaseConfigFile();
-
-            // kết nối PostgreSQL (không kiểm tra version CSDL)
-            AppState.Database.CheckConnection();
-                     
             if (AppState.configs.isPhanMemServer)
             {
                 this.WindowState = FormWindowState.Minimized;
@@ -282,12 +278,15 @@ namespace STM_CanhBao.Forms.Main
                 BackgroundWorker worker = sender as BackgroundWorker;
                 if (!worker.CancellationPending)
                 {
-                    if (!AppState.Database.IsConnected())
+                    bool connected = AppState.Database.IsConnected();
+                    if (!connected)
                     {
                         countKetNoiLaiDatabase++;
-                        // kết nối lại (kết nối lấy từ pool theo từng lệnh nên chỉ cần kiểm tra lại)
+                        // ghi log lý do; kết nối lấy từ pool theo từng lệnh nên không phải mở lại
                         AppState.Database.CheckConnection();
                     }
+                    if (IsHandleCreated && !isDongPhanMem)
+                        BeginInvoke((Action)(() => DatabaseStartup.ReportConnection(connected)));
                 }
             }
             catch (Exception ex)
