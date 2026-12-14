@@ -27,6 +27,7 @@ using STM_AnNinh.Core.Common;
 using STM_AnNinh.Models.Settings;
 using STM_AnNinh.Core.Logging;
 using STM_AnNinh.Core.Imaging;
+using STM_AnNinh.Integration.Api;
 
 namespace STM_AnNinh.Forms.Employees
 {
@@ -102,127 +103,52 @@ namespace STM_AnNinh.Forms.Employees
         {
             try
             {
-                if (radChonTheoFileAnh.Checked)
+                if (!radChonTheoFileAnh.Checked || openFileDialog.ShowDialog() != System.Windows.Forms.DialogResult.OK)
+                    return;
+                string file = openFileDialog.FileName;
+                picAnhKM.Image = null;
+                picFileAnh.Image = null;
+                if (!File.Exists(file))
+                    return;
+
+                using (Image img = Image.FromFile(file))
+                    picFileAnh.Image = new Bitmap(img);
+
+                btnMoFile.Enabled = false;
+                List<ExtractedFace> faces = await Task.Run(() => FaceExtractionClient.Extract(file, tienTo));
+                if (IsDisposed)
+                    return;
+
+                if (faces.Count == 0)
                 {
-                    DialogResult dr = openFileDialog.ShowDialog();
-                    if (dr == System.Windows.Forms.DialogResult.OK)
-                    {
-                        // Create a PictureBox.
-
-                        string file = openFileDialog.FileName;
-
-                        picAnhKM.Image = null;
-                        picFileAnh.Image = null;
-
-                        if (File.Exists(file))
-                        {
-                            Bitmap bmp = new Bitmap(Image.FromFile(file));
-                            picFileAnh.Image = new Bitmap(bmp);
-
-                            string fileAnh = "";
-              
-                            DateTime ngayGio = DateTime.Now;
-                            //// create image folder
-                            //// get vehicle & owner image
-                            fileAnh = ImageService.CreateImageFolder_DKXeThang() + "\\" + tienTo + ngayGio.ToString("HH_mm_ss_tttt") + "_KhuonMat.jpg";
-
-                            bmp.Save(fileAnh, ImageFormat.Jpeg);
-                            string base64String = Convert.ToBase64String(SilverSea.Untilities.ByteUntils.GetByteArray(bmp));
-                            #region su dung Post
-                            string diaChi = "http://" + AppState.configs.apiFaceIP + ":" + AppState.configs.apiFacePort.ToString();                         
-
-                            var client = new RestSharp.RestClient(diaChi);
-
-                            client.Timeout = 60000;
-                            var request = new RestSharp.RestRequest
-                            {
-                                Resource = "/NhanDangKhuonMatAI0",
-                                Method = RestSharp.Method.POST
-                            };
-
-                            ObjectRequestAIFace ttRequet = new ObjectRequestAIFace();
-                            ttRequet.input_img_path = base64String;
-                            ttRequet.output_img_path = fileAnh;
-                            ttRequet.faceAI_mode = 0;
-                            ttRequet.save_database = 0;
-                            request.AddJsonBody(ttRequet);
-
-                            var response = client.Execute(request);
-
-                            if (response.StatusCode == System.Net.HttpStatusCode.OK)
-                            {
-                                List<Bitmap> listAnhDoiTuongCrops = new List<Bitmap>();
-                                List<string> listFileVectors = new List<string>();
-                                List<string> listFileAnh = new List<string>();
-
-                                List<ObjectResponseAIFace> ob = JsonConvert.DeserializeObject<List<ObjectResponseAIFace>>(response.Content);
-                                if (ob.Count > 0)
-                                {
-                                    for (int i = 0; i < ob.Count; i++)
-                                    {
-                                        string fileanhxuly = ob[i].face_img_path;
-                                        //tai file anh + dacdiem
-                                        var taiAnhVaLuu_ = ImageService.DownloadFileAsync(fileanhxuly, Configuration.IPMayChu);
-                                        var taiAnhVaLuu_km = ImageService.DownloadFileAsync(fileanhxuly + "KM.jpg", Configuration.IPMayChu);
-                                        var taiAnhVaLuu_dacdiem = ImageService.DownloadFileAsync(fileanhxuly + "DacDiemAI", Configuration.IPMayChu);
-                                        await taiAnhVaLuu_;
-                                        await taiAnhVaLuu_km;
-                                        await taiAnhVaLuu_dacdiem;
-
-                                        {
-                                            Bitmap bmpCrop1 = (Bitmap)Image.FromFile(fileanhxuly + "KM.jpg");
-                                            listFileVectors.Add(fileanhxuly + "DacDiemAI");
-                                            listFileAnh.Add(fileanhxuly);
-                                            listAnhDoiTuongCrops.Add(bmpCrop1);
-                                        }
-                                    }
-
-                                    if (listAnhDoiTuongCrops.Count > 1)
-                                    {
-                                        frmChonAnhKhuonMat frm = new frmChonAnhKhuonMat();
-                                        frm.ListAnhKM = listAnhDoiTuongCrops;
-                                        if (frm.ShowDialog() == DialogResult.OK)
-                                        {
-                                            picAnhKM.Image = listAnhDoiTuongCrops[frm.IndexAnhKM];
-                                            dacDiemKM = File.ReadAllBytes(listFileVectors[frm.IndexAnhKM]);
-                                            currentFileAnhDangKy = listFileAnh[frm.IndexAnhKM];
-                                        }
-                                    }
-                                    else if (listAnhDoiTuongCrops.Count > 0)
-                                    {
-                                        picAnhKM.Image = listAnhDoiTuongCrops[0];
-                                        dacDiemKM = File.ReadAllBytes(listFileVectors[0]);
-                                        currentFileAnhDangKy = listFileAnh[0];
-                                    }
-                                    else
-                                    {
-                                        frmMessage frm = new frmMessage();
-                                        frm.Message = StaticPool.language != "en-US" ? "Ảnh không đủ điều kiện để đăng ký" : "Image are not eligible for registration";
-                                        frm.ShowDialog();
-                                    }
-                                }
-                                else
-                                {
-                                    frmMessage frm = new frmMessage();
-                                    frm.Message = StaticPool.language != "en-US" ? "Ảnh không đủ điều kiện để đăng ký" : "Image are not eligible for registration";
-                                    frm.ShowDialog();
-                                }
-                            }
-                            else
-                            {
-                                frmMessage frm = new frmMessage();
-                                frm.Message = StaticPool.language != "en-US" ? "Lỗi service nhận dạng khuôn mặt" : "Face recognition service error";
-                                frm.ShowDialog();
-                            }
-                            #endregion
-                        }
-                    }                
+                    frmMessage frm = new frmMessage();
+                    frm.Message = StaticPool.language != "en-US" ? "Ảnh không đủ điều kiện để đăng ký" : "Image are not eligible for registration";
+                    frm.ShowDialog();
+                    return;
                 }
+                int index = 0;
+                if (faces.Count > 1)
+                {
+                    frmChonAnhKhuonMat frm = new frmChonAnhKhuonMat();
+                    frm.ListAnhKM = faces.Select(f => (Bitmap)Image.FromFile(f.CropFile)).ToList();
+                    if (frm.ShowDialog() != DialogResult.OK)
+                        return;
+                    index = frm.IndexAnhKM;
+                }
+
+                picAnhKM.Image = Image.FromFile(faces[index].CropFile);
+                dacDiemKM = File.ReadAllBytes(faces[index].FeatureFile);
+                currentFileAnhDangKy = faces[index].File;
             }
             catch (Exception ex)
             {
-                MessageBox.Show(ex.ToString());
                 AppLog.Add(LogType.Error, LogModule.UI, "Lỗi trong btnMoFile_Click", ex);
+                MessageBox.Show((StaticPool.language != "en-US" ? "Lỗi service nhận dạng khuôn mặt:\n" : "Face recognition service error:\n") + ex.Message);
+            }
+            finally
+            {
+                if (!IsDisposed)
+                    btnMoFile.Enabled = true;
             }
         }
 

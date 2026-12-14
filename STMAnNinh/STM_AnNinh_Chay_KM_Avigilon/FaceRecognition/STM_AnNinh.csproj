@@ -817,6 +817,7 @@
     <Compile Include="Forms\Vehicles\PlateFromImageForm.cs">
       <SubType>Form</SubType>
     </Compile>
+    <Compile Include="Integration\Api\FaceExtractionClient.cs" />
     <Compile Include="Integration\Api\PlateRecognitionClient.cs" />
     <Compile Include="Core\Reports\ReportPeriod.cs" />
     <Compile Include="Core\Reports\ReportSource.cs" />
