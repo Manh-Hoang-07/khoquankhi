@@ -4,6 +4,20 @@ using STM_CanhBao.Forms.Main;
 using STM_CanhBao.Models.Domain;
 using STM_CanhBao.Controls.Common;
 using STM_CanhBao.Core.Common;
+using STM_CanhBao;
+using STM_CanhBao.Core;
+using STM_CanhBao.Core.Logging;
+using STM_CanhBao.Core.Reports;
+using STM_CanhBao.Core.Ui;
+using STM_CanhBao.Data.Connection;
+using STM_CanhBao.Data.Repository;
+using STM_CanhBao.Integration.Io;
+using STM_CanhBao.Integration.Mqtt;
+using STM_CanhBao.Models.Users;
+using STM_CanhBao.Core.Services;
+using System.Collections.Generic;
+using System.Drawing;
+using System.Linq;
 
 namespace STM_CanhBao.Forms.Setup.Devices
 {
@@ -23,13 +37,13 @@ namespace STM_CanhBao.Forms.Setup.Devices
 
         private void frmCustomers_Load(object sender, EventArgs e)
         {
-            AppState.configs.LoadMayTinhGiamSat();
+            ComputerService.LoadMayTinhGiamSat();
             HienThi();
         }
 
         private void HienThi()
         {
-            AppState.configs.DisplayMayTinhGiamSat(dataGridView);
+            DisplayMayTinhGiamSat(dataGridView);
             ListFilter.Apply(dataGridView, txtSearch.Text);
             dataGridView.ClearSelection();
             AppTheme.ShowCount(lblCount, dataGridView, "máy tính");
@@ -45,17 +59,17 @@ namespace STM_CanhBao.Forms.Setup.Devices
         {
             if (rowIndex < 0 || rowIndex >= dataGridView.RowCount) return null;
             int id = Convert.ToInt32(dataGridView.Rows[rowIndex].Cells["ID"].Value);
-            return AppState.configs.mayTinhs.GetMayTinhByID(id);
+            return ComputerService.mayTinhs.GetMayTinhByID(id);
         }
 
         private void btnAdd_Click(object sender, EventArgs e)
         {
             frmMayTinhGiamSat frm = new frmMayTinhGiamSat();
             if (frm.ShowDialog(this) != DialogResult.OK) return;
-            if (AppState.configs.AddMayTinhGiamSat(frm.MayTinhGS))
+            if (ComputerService.AddMayTinhGiamSat(frm.MayTinhGS))
             {
                 isCoThayDoi = true;
-                AppState.configs.LoadMayTinhGiamSat();
+                ComputerService.LoadMayTinhGiamSat();
                 HienThi();
             }
             else
@@ -68,7 +82,7 @@ namespace STM_CanhBao.Forms.Setup.Devices
             if (mayTinh == null) return;
             frmMayTinhGiamSat frm = new frmMayTinhGiamSat();
             frm.MayTinhGS = mayTinh;
-            if (frm.ShowDialog(this) == DialogResult.OK && AppState.configs.EditMayTinhGiamSat(mayTinh, frm.MayTinhGS))
+            if (frm.ShowDialog(this) == DialogResult.OK && ComputerService.EditMayTinhGiamSat(mayTinh, frm.MayTinhGS))
             {
                 isCoThayDoi = true;
                 HienThi();
@@ -82,10 +96,10 @@ namespace STM_CanhBao.Forms.Setup.Devices
             frmQuestion frm = new frmQuestion();
             frm.Message = "Bạn muốn xóa máy tính này?";
             if (frm.ShowDialog() != DialogResult.OK) return;
-            if (AppState.configs.DeleteMayTinhGiamSat(mayTinh))
+            if (ComputerService.DeleteMayTinhGiamSat(mayTinh))
             {
                 isCoThayDoi = true;
-                AppState.configs.LoadMayTinhGiamSat();
+                ComputerService.LoadMayTinhGiamSat();
                 HienThi();
             }
         }
@@ -117,6 +131,36 @@ namespace STM_CanhBao.Forms.Setup.Devices
                 return true;
             }
             return base.ProcessCmdKey(ref msg, keyData);
+        }
+
+        // display máy tính giám sát
+        private void DisplayMayTinhGiamSat(DataGridView dataGridView)
+        {
+            try
+            {
+                dataGridView.Rows.Clear();
+                List<MonitoredComputerRecord> list = AppState.configs.Repo.Computers.GetAllByCode();
+                Color backColor = Color.White;
+                for (int i = 0; i < list.Count; i++)
+                {
+                    MonitoredComputerRecord m = list[i];
+                    int num = i + 1;
+                    string masoString = "MÁY TÍNH " + m.ComputerCode;
+
+                    dataGridView.Rows.Add(num.ToString(), m.Id.ToString(), masoString, m.ComputerName, m.ComputerIp);
+
+                    if (i % 2 == 0)
+                        backColor = Color.Beige;
+                    else
+                        backColor = Color.White;
+
+                    dataGridView.Rows[i].DefaultCellStyle.BackColor = backColor;
+                }
+            }
+            catch (Exception ex)
+            {
+                AppLog.Add(LogType.Error, LogModule.App, "Error while loading and diplay table MayTinhGiamSat", ex);
+            }
         }
     }
 }

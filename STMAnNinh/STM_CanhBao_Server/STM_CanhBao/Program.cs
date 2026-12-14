@@ -20,6 +20,7 @@ namespace STM_CanhBao
         [STAThread]
         static void Main(string[] args)
         {
+            ErrorReporter.Show = message => MessageBox.Show(message, "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
             AppLog.Init();
             AppLog.Add(LogType.Info, LogModule.App, "Khởi động chương trình", data: new { version = Application.ProductVersion, machine = Environment.MachineName });
             // ngôn ngữ giao diện cho mọi luồng (form tạo ở luồng nền không lấy ngôn ngữ Windows)

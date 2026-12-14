@@ -12,6 +12,7 @@ using STM_CanhBao.Forms.Main;
 using STM_CanhBao.Models.Users;
 using STM_CanhBao.Core.Common;
 using STM_CanhBao.Core.Logging;
+using STM_CanhBao.Core.Security;
 
 namespace STM_CanhBao.Forms.Admin
 {
@@ -20,7 +21,7 @@ namespace STM_CanhBao.Forms.Admin
         public frmLogin()
         {
             AppState.configs.LoadAppSettingFile();
-            AppState.configs.LoadUser();
+            AccessManager.LoadUser();
             InitializeComponent();
         }
 
@@ -45,8 +46,8 @@ namespace STM_CanhBao.Forms.Admin
             try
             {
                 // Đảm bảo load user từ database
-                if (AppState.configs.users.Count == 0)
-                    AppState.configs.LoadUser();
+                if (AccessManager.users.Count == 0)
+                    AccessManager.LoadUser();
 
                 // Kiểm tra input
                 if (string.IsNullOrWhiteSpace(txtLogin.Text))
@@ -68,12 +69,12 @@ namespace STM_CanhBao.Forms.Admin
                 }
 
                 // Kiểm tra đăng nhập từ database
-                User user = AppState.configs.Authenticate(txtLogin.Text, txtPassword.Text);
+                User user = AccessManager.Authenticate(txtLogin.Text, txtPassword.Text);
 
                 if (user == null)
                 {
                     // Thông báo lỗi đăng nhập
-                    if (AppState.configs.users.Count > 0)
+                    if (AccessManager.users.Count > 0)
                     {
                         frmMessage frm = new frmMessage();
                         frm.Message = "Tên đăng nhập và mật khẩu không đúng. Hãy nhập lại.";
@@ -99,7 +100,7 @@ namespace STM_CanhBao.Forms.Admin
                     AppState.configs.SaveAppSettingFile();
                     
                     // Set current user
-                    AppState.configs.currentUser = user;
+                    AccessManager.currentUser = user;
                     
                     AppLog.Add(LogType.Info, LogModule.UI, "Người dùng đăng nhập", data: new { userName = user.Name, login = user.Login });
 

@@ -16,6 +16,7 @@ using STM_CanhBao.Core.Common;
 using STM_CanhBao.Core.Ui;
 using STM_CanhBao.Integration.Io;
 using STM_CanhBao.Core.Logging;
+using STM_CanhBao.Core.Services;
 
 namespace STM_CanhBao.Controls.Devices
 {
@@ -85,7 +86,7 @@ namespace STM_CanhBao.Controls.Devices
             var usedModules = new List<IoModuleObject>();
             foreach (AlarmPointObject a in tuKyThuatObject.AlarmPoints)
             {
-                IoModuleObject m = AppState.configs.GetIoModule(a.IoModuleID);
+                IoModuleObject m = IoModuleService.GetIoModule(a.IoModuleID);
                 if (m != null && !usedModules.Contains(m)) usedModules.Add(m);
             }
             foreach (IoModuleObject m in usedModules)
@@ -100,7 +101,7 @@ namespace STM_CanhBao.Controls.Devices
             // các điểm báo động
             foreach (AlarmPointObject a in tuKyThuatObject.AlarmPoints)
             {
-                var row = new AlarmRow { Point = a, Module = AppState.configs.GetIoModule(a.IoModuleID) };
+                var row = new AlarmRow { Point = a, Module = IoModuleService.GetIoModule(a.IoModuleID) };
                 AddRow(row, a.Name, ref y);
                 row.Mq = new MQTT_TrangThaiThietBi { ten = a.Name, ip = row.Module != null ? row.Module.IP : "", trangThai = 0 };
                 mqtt_TuKyThuat_Object.baoDong.Add(row.Mq);
@@ -159,14 +160,14 @@ namespace STM_CanhBao.Controls.Devices
                 if (isLoiKetNoiIP || isLoiBaoDong)
                 {
                     mqtt_TuKyThuat_Object.isCoCanhBao = true;
-                    AppState.configs.SetControlPropertyValue(lblTenTu, "BackColor", Color.Red);
-                    AppState.configs.SetControlPropertyValue(lblTenTu, "ForeColor", Color.Yellow);
+                    UiHelper.SetControlPropertyValue(lblTenTu, "BackColor", Color.Red);
+                    UiHelper.SetControlPropertyValue(lblTenTu, "ForeColor", Color.Yellow);
                 }
                 else
                 {
                     mqtt_TuKyThuat_Object.isCoCanhBao = false;
-                    AppState.configs.SetControlPropertyValue(lblTenTu, "BackColor", Color.LightGreen);
-                    AppState.configs.SetControlPropertyValue(lblTenTu, "ForeColor", Color.Black);
+                    UiHelper.SetControlPropertyValue(lblTenTu, "BackColor", Color.LightGreen);
+                    UiHelper.SetControlPropertyValue(lblTenTu, "ForeColor", Color.Black);
                 }
             }
             catch (Exception ex)
@@ -189,7 +190,7 @@ namespace STM_CanhBao.Controls.Devices
                     continue;
                 }
 
-                IoModuleState st = AppState.configs.ioHub.GetState(r.Module);
+                IoModuleState st = IoModuleService.ioHub.GetState(r.Module);
                 if (!st.Checked) continue;   // chưa biết (mới khởi động): không coi là lỗi
 
                 if (!st.Connected || st.Inputs == null || r.Point.Channel < 0 || r.Point.Channel >= st.Inputs.Length)
@@ -260,12 +261,12 @@ namespace STM_CanhBao.Controls.Devices
                 // bộ IO: lấy từ luồng đọc nền, không ping lại ở đây
                 foreach (ModuleRow r in moduleRows)
                 {
-                    IoModuleState st = AppState.configs.ioHub.GetState(r.Module);
+                    IoModuleState st = IoModuleService.ioHub.GetState(r.Module);
                     if (!st.Checked) { r.Mq.trangThai = 0; continue; }
                     if (st.Connected)
                     {
                         r.Mq.trangThai = 2;
-                        AppState.configs.SetControlPropertyValue(r.Pic, "Image", STM_CanhBao.Properties.Resources.OK);
+                        UiHelper.SetControlPropertyValue(r.Pic, "Image", STM_CanhBao.Properties.Resources.OK);
                         if (tongHopBoIO == 0) tongHopBoIO = 2;
                     }
                     else
@@ -273,7 +274,7 @@ namespace STM_CanhBao.Controls.Devices
                         r.Mq.trangThai = 1;
                         isCoLoiIP = true;
                         tongHopBoIO = 1;
-                        AppState.configs.SetControlPropertyValue(r.Pic, "Image", STM_CanhBao.Properties.Resources.NG);
+                        UiHelper.SetControlPropertyValue(r.Pic, "Image", STM_CanhBao.Properties.Resources.NG);
                         moTa.Append("Lỗi bộ IO " + r.Module.ToString() + ", ");
                     }
                 }
@@ -288,17 +289,17 @@ namespace STM_CanhBao.Controls.Devices
                     if (pings[i].Result)
                     {
                         c.Mq.trangThai = 2;
-                        AppState.configs.SetControlPropertyValue(c.Pic, "Image", STM_CanhBao.Properties.Resources.OK);
-                        AppState.configs.SetControlPropertyValue(c.Lbl, "Text", c.Cam.Name);
-                        AppState.configs.SetControlPropertyValue(c.Lbl, "ForeColor", Color.Black);
+                        UiHelper.SetControlPropertyValue(c.Pic, "Image", STM_CanhBao.Properties.Resources.OK);
+                        UiHelper.SetControlPropertyValue(c.Lbl, "Text", c.Cam.Name);
+                        UiHelper.SetControlPropertyValue(c.Lbl, "ForeColor", Color.Black);
                     }
                     else
                     {
                         c.Mq.trangThai = 1;
                         isCoLoiIP = true;
-                        AppState.configs.SetControlPropertyValue(c.Pic, "Image", STM_CanhBao.Properties.Resources.NG);
-                        AppState.configs.SetControlPropertyValue(c.Lbl, "Text", c.Cam.Name + " - Lỗi");
-                        AppState.configs.SetControlPropertyValue(c.Lbl, "ForeColor", Color.Red);
+                        UiHelper.SetControlPropertyValue(c.Pic, "Image", STM_CanhBao.Properties.Resources.NG);
+                        UiHelper.SetControlPropertyValue(c.Lbl, "Text", c.Cam.Name + " - Lỗi");
+                        UiHelper.SetControlPropertyValue(c.Lbl, "ForeColor", Color.Red);
                         moTa.Append("Lỗi IP Cam " + c.Cam.Name + ", ");
                     }
                 }
@@ -348,7 +349,7 @@ namespace STM_CanhBao.Controls.Devices
                         Last_MoTaLoiKetNoi = MoTaLoiKetNoi;
 
                         // ghi cảnh báo tủ kỹ thuật (lỗi báo động hoặc mất kết nối bộ IO/camera)
-                        AppState.configs.Try(() => AppState.configs.Repo.CabinetAlerts.Insert(new CabinetAlertRecord { AlertTime = DateTime.Now, TechnicalCabinetId = tuKyThuatObject.ID, CabinetCode = tuKyThuatObject.MaTu, Location = tuKyThuatObject.ViTri, DirectionDescription = "", IsAlarmUnitAlert = isLoiBaoDong, AlarmUnitAlertReason = MoTaLoiBaoDong, IsIpAlert = isLoiKetNoiIP, IpAlertReason = MoTaLoiKetNoi }) > 0);
+                        AppState.Database.Try(() => AppState.configs.Repo.CabinetAlerts.Insert(new CabinetAlertRecord { AlertTime = DateTime.Now, TechnicalCabinetId = tuKyThuatObject.ID, CabinetCode = tuKyThuatObject.MaTu, Location = tuKyThuatObject.ViTri, DirectionDescription = "", IsAlarmUnitAlert = isLoiBaoDong, AlarmUnitAlertReason = MoTaLoiBaoDong, IsIpAlert = isLoiKetNoiIP, IpAlertReason = MoTaLoiKetNoi }) > 0);
                     }
                 }
 
@@ -359,7 +360,7 @@ namespace STM_CanhBao.Controls.Devices
                     {
                         mqtt_TuKyThuat_Object.DongBoTruongCu();
                         mqtt_TuKyThuat_Object.thoiGian = DateTime.Now;
-                        AppState.configs.mqtt_publisher_WebBaoCao.Publish(JsonConvert.SerializeObject(mqtt_TuKyThuat_Object, Formatting.Indented), "TuKyThuat" + tuKyThuatObject.MaTu);
+                        AppState.mqtt_publisher_WebBaoCao.Publish(JsonConvert.SerializeObject(mqtt_TuKyThuat_Object, Formatting.Indented), "TuKyThuat" + tuKyThuatObject.MaTu);
                     }
                     catch (Exception ex)
                     {

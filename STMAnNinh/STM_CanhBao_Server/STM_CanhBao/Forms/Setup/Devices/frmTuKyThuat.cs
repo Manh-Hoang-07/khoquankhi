@@ -9,6 +9,7 @@ using System.Windows.Forms;
 using STM_CanhBao.Models.Domain;
 using STM_CanhBao.Controls.Common;
 using STM_CanhBao.Core.Common;
+using STM_CanhBao.Core.Services;
 
 namespace STM_CanhBao.Forms.Setup.Devices
 {
@@ -55,7 +56,7 @@ namespace STM_CanhBao.Forms.Setup.Devices
             txtViTri.Text = tukyThuat.ViTri;
 
             // danh sách bộ IO để chọn (phải gán trước khi thêm dòng)
-            colBoIO.DataSource = new List<IoModuleObject>(AppState.configs.ioModules);
+            colBoIO.DataSource = new List<IoModuleObject>(IoModuleService.ioModules);
             colBoIO.DisplayMember = "DisplayName";
             colBoIO.ValueMember = "ID";
 
@@ -76,7 +77,7 @@ namespace STM_CanhBao.Forms.Setup.Devices
             int idx = dgvBaoDong.Rows.Add();
             DataGridViewRow row = dgvBaoDong.Rows[idx];
             row.Cells[colXoaBaoDong.Index].Value = iconXoa;
-            IoModuleObject m = AppState.configs.GetIoModule(moduleId);
+            IoModuleObject m = IoModuleService.GetIoModule(moduleId);
             if (m != null)
                 row.Cells[colBoIO.Index].Value = m.ID;   // bộ IO đã bị xóa thì để trống, người dùng chọn lại
             row.Cells[colTenBaoDong.Index].Value = name;
@@ -107,7 +108,7 @@ namespace STM_CanhBao.Forms.Setup.Devices
             if (e.RowIndex < 0 || e.ColumnIndex != colBoIO.Index) return;
             DataGridViewRow row = dgvBaoDong.Rows[e.RowIndex];
             object v = row.Cells[colBoIO.Index].Value;
-            IoModuleObject m = v == null ? null : AppState.configs.GetIoModule(Convert.ToInt32(v));
+            IoModuleObject m = v == null ? null : IoModuleService.GetIoModule(Convert.ToInt32(v));
             object old = row.Cells[colKenh.Index].Value;
             SetChannelItems(row, m, old == null ? 0 : Convert.ToInt32(old));
         }
@@ -119,12 +120,12 @@ namespace STM_CanhBao.Forms.Setup.Devices
 
         private void btnThemBaoDong_Click(object sender, EventArgs e)
         {
-            if (AppState.configs.ioModules.Count == 0)
+            if (IoModuleService.ioModules.Count == 0)
             {
                 MessageBox.Show("Chưa có bộ IO nào. Khai báo bộ IO ở menu Khai báo > Bộ IO trước.", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
                 return;
             }
-            AddAlarmRow(AppState.configs.ioModules[0].ID, 0, "");
+            AddAlarmRow(IoModuleService.ioModules[0].ID, 0, "");
             dgvBaoDong.CurrentCell = dgvBaoDong[colTenBaoDong.Index, dgvBaoDong.Rows.Count - 1];
             dgvBaoDong.BeginEdit(true);
         }
@@ -196,7 +197,7 @@ namespace STM_CanhBao.Forms.Setup.Devices
                 int modId = Convert.ToInt32(mod), chan = Convert.ToInt32(ch);
                 if (!seen.Add(modId + ":" + chan))
                 {
-                    IoModuleObject m = AppState.configs.GetIoModule(modId);
+                    IoModuleObject m = IoModuleService.GetIoModule(modId);
                     MessageBox.Show("Dòng báo động " + (i + 1) + ": kênh " + chan + " của bộ IO " + (m != null ? m.ToString() : "") + " đã được dùng ở dòng khác.", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                     return;
                 }

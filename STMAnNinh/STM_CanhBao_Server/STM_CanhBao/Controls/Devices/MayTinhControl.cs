@@ -17,6 +17,7 @@ using STM_CanhBao.Data.Repository;
 using STM_CanhBao.Models.Domain;
 using STM_CanhBao.Core.Common;
 using STM_CanhBao.Core.Logging;
+using STM_CanhBao.Core.Ui;
 
 namespace STM_CanhBao.Controls.Devices
 {
@@ -116,7 +117,7 @@ namespace STM_CanhBao.Controls.Devices
                         //if (tuKyThuatObject.IPAdam != "" && CheckInternetConnectivity.CheckConnection(tuKyThuatObject.IPAdam))
                         if (isCheckPingOK)
                         {
-                            AppState.configs.SetControlPropertyValue(picIO, "Image", STM_CanhBao.Properties.Resources.OK);
+                            UiHelper.SetControlPropertyValue(picIO, "Image", STM_CanhBao.Properties.Resources.OK);
                             isKetNoiMayTinh = true;
                             ////đọc thông tin info từ SQL
                             //string command = "select top(1) * from tblMayTinhGiamSat where ID = " + mayTinhGSObject.ID + " and ThoiGianUpdate >= '" + DateTime.Now.AddSeconds(-10) + "' order by id desc";
@@ -135,33 +136,33 @@ namespace STM_CanhBao.Controls.Devices
                             //    string trangThaiPM2 = dtr["TrangThaiPM2"].ToString();
                             //    string trangThaiPM3 = dtr["TrangThaiPM3"].ToString();
 
-                            //    AppState.configs.SetControlPropertyValue(lblCPU, "Text", "CPU - " + cpu);
-                            //    AppState.configs.SetControlPropertyValue(lblRam, "Text", "RAM - " + ram);
-                            //    AppState.configs.SetControlPropertyValue(lblNetworkDownload, "Text", "Download - " + download);
-                            //    AppState.configs.SetControlPropertyValue(lblNetworkUpload, "Text", "Upload - " + upload);
+                            //    UiHelper.SetControlPropertyValue(lblCPU, "Text", "CPU - " + cpu);
+                            //    UiHelper.SetControlPropertyValue(lblRam, "Text", "RAM - " + ram);
+                            //    UiHelper.SetControlPropertyValue(lblNetworkDownload, "Text", "Download - " + download);
+                            //    UiHelper.SetControlPropertyValue(lblNetworkUpload, "Text", "Upload - " + upload);
 
-                            //    AppState.configs.SetControlPropertyValue(lblPhanMem1, "Text", trangThaiPM1);
-                            //    AppState.configs.SetControlPropertyValue(lblPhanMem2, "Text", trangThaiPM2);
-                            //    AppState.configs.SetControlPropertyValue(lblPhanMem3, "Text", trangThaiPM3);
+                            //    UiHelper.SetControlPropertyValue(lblPhanMem1, "Text", trangThaiPM1);
+                            //    UiHelper.SetControlPropertyValue(lblPhanMem2, "Text", trangThaiPM2);
+                            //    UiHelper.SetControlPropertyValue(lblPhanMem3, "Text", trangThaiPM3);
                             //}
                             //else
                             //{
                             //    //phần mềm giám sát đang không bật, nên không lưu được thông tin vào SQL
-                            //    AppState.configs.SetControlPropertyValue(lblCPU, "Text", "CPU ...");
-                            //    AppState.configs.SetControlPropertyValue(lblRam, "Text", "RAM ...");
-                            //    AppState.configs.SetControlPropertyValue(lblNetworkDownload, "Text", "Download ...");
-                            //    AppState.configs.SetControlPropertyValue(lblNetworkUpload, "Text", "Upload ...");
+                            //    UiHelper.SetControlPropertyValue(lblCPU, "Text", "CPU ...");
+                            //    UiHelper.SetControlPropertyValue(lblRam, "Text", "RAM ...");
+                            //    UiHelper.SetControlPropertyValue(lblNetworkDownload, "Text", "Download ...");
+                            //    UiHelper.SetControlPropertyValue(lblNetworkUpload, "Text", "Upload ...");
 
-                            //    AppState.configs.SetControlPropertyValue(lblPhanMem1, "Text", mayTinhGSObject.tenPM1);
-                            //    AppState.configs.SetControlPropertyValue(lblPhanMem2, "Text", mayTinhGSObject.tenPM2);
-                            //    AppState.configs.SetControlPropertyValue(lblPhanMem3, "Text", mayTinhGSObject.tenPM3);
+                            //    UiHelper.SetControlPropertyValue(lblPhanMem1, "Text", mayTinhGSObject.tenPM1);
+                            //    UiHelper.SetControlPropertyValue(lblPhanMem2, "Text", mayTinhGSObject.tenPM2);
+                            //    UiHelper.SetControlPropertyValue(lblPhanMem3, "Text", mayTinhGSObject.tenPM3);
 
                             //}
                         }
                         else
                         {
                             isCoLoiIP = true;
-                            AppState.configs.SetControlPropertyValue(picIO, "Image", STM_CanhBao.Properties.Resources.NG);
+                            UiHelper.SetControlPropertyValue(picIO, "Image", STM_CanhBao.Properties.Resources.NG);
                             isKetNoiMayTinh = false;
                             if (!MoTaLoiKetNoi.Contains("IPMayTinh"))
                                 MoTaLoiKetNoi += "Lỗi IPMayTinh, ";
@@ -216,7 +217,7 @@ namespace STM_CanhBao.Controls.Devices
                         Last_MoTaLoiKetNoi = MoTaLoiKetNoi;
 
                         // ghi cảnh báo mất kết nối IP của máy tính giám sát
-                        AppState.configs.Try(() => AppState.configs.Repo.ComputerAlerts.Insert(new ComputerAlertRecord { AlertTime = DateTime.Now, ComputerIp = mayTinhGSObject.IPMayTinh, ComputerCode = mayTinhGSObject.MaSo, ComputerName = mayTinhGSObject.TenMayTinh, DirectionDescription = "", IsIpAlert = isLoiKetNoiIP, IpAlertReason = MoTaLoiKetNoi }) > 0);
+                        AppState.Database.Try(() => AppState.configs.Repo.ComputerAlerts.Insert(new ComputerAlertRecord { AlertTime = DateTime.Now, ComputerIp = mayTinhGSObject.IPMayTinh, ComputerCode = mayTinhGSObject.MaSo, ComputerName = mayTinhGSObject.TenMayTinh, DirectionDescription = "", IsIpAlert = isLoiKetNoiIP, IpAlertReason = MoTaLoiKetNoi }) > 0);
                     }    
                 }
 
@@ -239,8 +240,8 @@ namespace STM_CanhBao.Controls.Devices
                         else
                         {
                             mqtt_MayTinh_Object.trangThaiIP = 1;
-                            AppState.configs.SetControlPropertyValue(lblMaSoMay, "BackColor", Color.Red);
-                            AppState.configs.SetControlPropertyValue(lblMaSoMay, "ForeColor", Color.Yellow);
+                            UiHelper.SetControlPropertyValue(lblMaSoMay, "BackColor", Color.Red);
+                            UiHelper.SetControlPropertyValue(lblMaSoMay, "ForeColor", Color.Yellow);
                         }
                             
                         //if (picIO.Image == STM_CanhBao.Properties.Resources.NA)
@@ -258,7 +259,7 @@ namespace STM_CanhBao.Controls.Devices
                         mqtt_MayTinh_Object.phanMem2 = software2Text;
                         mqtt_MayTinh_Object.phanMem3 = software3Text;
 
-                        AppState.configs.mqtt_publisher_WebBaoCao.Publish(JsonConvert.SerializeObject(mqtt_MayTinh_Object, Formatting.Indented), "MayTinh" + mayTinhGSObject.MaSo);
+                        AppState.mqtt_publisher_WebBaoCao.Publish(JsonConvert.SerializeObject(mqtt_MayTinh_Object, Formatting.Indented), "MayTinh" + mayTinhGSObject.MaSo);
                     }
                     catch (Exception ex)
                     {
@@ -297,10 +298,10 @@ namespace STM_CanhBao.Controls.Devices
             ramText = ram;
             downloadText = download;
             uploadText = upload;
-            AppState.configs.SetControlPropertyValue(lblCPU, "Text", CardText.Value(cpu));
-            AppState.configs.SetControlPropertyValue(lblRam, "Text", CardText.Value(ram));
-            AppState.configs.SetControlPropertyValue(lblNetworkDownload, "Text", CardText.Value(download));
-            AppState.configs.SetControlPropertyValue(lblNetworkUpload, "Text", CardText.Value(upload));
+            UiHelper.SetControlPropertyValue(lblCPU, "Text", CardText.Value(cpu));
+            UiHelper.SetControlPropertyValue(lblRam, "Text", CardText.Value(ram));
+            UiHelper.SetControlPropertyValue(lblNetworkDownload, "Text", CardText.Value(download));
+            UiHelper.SetControlPropertyValue(lblNetworkUpload, "Text", CardText.Value(upload));
         }
 
         private void ShowSoftware(string software1, string software2, string software3)
@@ -316,8 +317,8 @@ namespace STM_CanhBao.Controls.Devices
         private void ShowSoftwareRow(Label nameLabel, Label statusLabel, string line)
         {
             CardText.Software(line, out string name, out string status);
-            AppState.configs.SetControlPropertyValue(nameLabel, "Text", name);
-            AppState.configs.SetControlPropertyValue(statusLabel, "Text", status);
+            UiHelper.SetControlPropertyValue(nameLabel, "Text", name);
+            UiHelper.SetControlPropertyValue(statusLabel, "Text", status);
         }
 
         private void LayThongTinTuSQLWorker_DoWork(object sender, DoWorkEventArgs e)
@@ -330,7 +331,7 @@ namespace STM_CanhBao.Controls.Devices
                     if (!isLoiKetNoiIP)
                     {
                         //đọc thông tin info từ SQL
-                        MonitoredComputerRecord trangThai = AppState.configs.Try(() => AppState.configs.Repo.Computers.GetRecentStatus(mayTinhGSObject.ID, 10), (MonitoredComputerRecord)null);
+                        MonitoredComputerRecord trangThai = AppState.Database.Try(() => AppState.configs.Repo.Computers.GetRecentStatus(mayTinhGSObject.ID, 10), (MonitoredComputerRecord)null);
                         if (trangThai != null)
                         {
                             string cpu = (trangThai.CpuStatus ?? "");
@@ -346,14 +347,14 @@ namespace STM_CanhBao.Controls.Devices
 
                             mqtt_MayTinh_Object.isCoCanhBao = false;
                             ShowMetrics("CPU - " + cpu, "RAM - " + ram, "Download - " + download, "Upload - " + upload);
-                            var disks = AppState.configs.Try(() => AppState.configs.Repo.Computers.GetDisks(mayTinhGSObject.MaSo), new List<ComputerDiskRecord>())
+                            var disks = AppState.Database.Try(() => AppState.configs.Repo.Computers.GetDisks(mayTinhGSObject.MaSo), new List<ComputerDiskRecord>())
                                 .Select(d => new DiskLine { text = d.StatusText, warning = d.IsWarning }).ToList();
                             ShowDisks(disks, "SSD (C) - " + ssd, "DATA (D) - " + data);
 
                             ShowSoftware(trangThaiPM1, trangThaiPM2, trangThaiPM3);
 
-                            AppState.configs.SetControlPropertyValue(lblMaSoMay, "BackColor", Color.LightGreen);
-                            AppState.configs.SetControlPropertyValue(lblMaSoMay, "ForeColor", Color.Black);
+                            UiHelper.SetControlPropertyValue(lblMaSoMay, "BackColor", Color.LightGreen);
+                            UiHelper.SetControlPropertyValue(lblMaSoMay, "ForeColor", Color.Black);
                         }
                         else
                         {
@@ -364,8 +365,8 @@ namespace STM_CanhBao.Controls.Devices
 
                             ShowSoftware(mayTinhGSObject.tenPM1, mayTinhGSObject.tenPM2, mayTinhGSObject.tenPM3);
 
-                            AppState.configs.SetControlPropertyValue(lblMaSoMay, "BackColor", Color.Red);
-                            AppState.configs.SetControlPropertyValue(lblMaSoMay, "ForeColor", Color.Yellow);
+                            UiHelper.SetControlPropertyValue(lblMaSoMay, "BackColor", Color.Red);
+                            UiHelper.SetControlPropertyValue(lblMaSoMay, "ForeColor", Color.Yellow);
                         }
                     }
                     else

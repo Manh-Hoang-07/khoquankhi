@@ -20,6 +20,7 @@ using STM_CanhBao.Models.Domain;
 using STM_CanhBao.Core.Common;
 using STM_CanhBao.Core.Reports;
 using STM_CanhBao.Core.Logging;
+using STM_CanhBao.Core.Services;
 
 
 namespace STM_CanhBao.Forms.Reports.Security
@@ -235,20 +236,20 @@ namespace STM_CanhBao.Forms.Reports.Security
             cbxOrderTuKyThuat.SelectedIndex = 0;
             cbxOrderMayTinhGiamSat.SelectedIndex = 0;
 
-            AppState.configs.LoadTuKyThuat();
-            AppState.configs.LoadMayTinhGiamSat();
+            CabinetService.LoadTuKyThuat();
+            ComputerService.LoadMayTinhGiamSat();
 
             cbxTuKyThuat.Items.Add("Tất cả");
-            for (int i = 0; i < AppState.configs.tuKyThuats.Count; i++)
+            for (int i = 0; i < CabinetService.tuKyThuats.Count; i++)
             {
-                cbxTuKyThuat.Items.Add(AppState.configs.tuKyThuats[i].ViTri);
+                cbxTuKyThuat.Items.Add(CabinetService.tuKyThuats[i].ViTri);
             }
             cbxTuKyThuat.SelectedIndex = 0;
 
             cbxMayTinhGiamSat.Items.Add("Tất cả");
-            for (int i = 0; i < AppState.configs.mayTinhs.Count; i++)
+            for (int i = 0; i < ComputerService.mayTinhs.Count; i++)
             {
-                cbxMayTinhGiamSat.Items.Add(AppState.configs.mayTinhs[i].TenMayTinh);
+                cbxMayTinhGiamSat.Items.Add(ComputerService.mayTinhs[i].TenMayTinh);
             }
             cbxMayTinhGiamSat.SelectedIndex = 0;
 
@@ -458,7 +459,7 @@ namespace STM_CanhBao.Forms.Reports.Security
                     long? cabinetId = null;
                     if (selectedTuKyThuatIndex > 0)
                     {
-                        TuKyThuatObject tuKyThuat = AppState.configs.tuKyThuats.GetTuKyThuatByViTri(selectedTuKyThuatText);
+                        TuKyThuatObject tuKyThuat = CabinetService.tuKyThuats.GetTuKyThuatByViTri(selectedTuKyThuatText);
                         if (tuKyThuat != null)
                             cabinetId = tuKyThuat.ID;
                     }
@@ -632,7 +633,7 @@ namespace STM_CanhBao.Forms.Reports.Security
                     int? computerCode = null;
                     if (selectedMayTinhIndex > 0)
                     {
-                        MayTinhObject mayTinhGiamSat = AppState.configs.mayTinhs.GetMayTinhByTenMayTinh(selectedMayTinhText);
+                        MayTinhObject mayTinhGiamSat = ComputerService.mayTinhs.GetMayTinhByTenMayTinh(selectedMayTinhText);
                         if (mayTinhGiamSat != null)
                             computerCode = mayTinhGiamSat.MaSo;
                     }
