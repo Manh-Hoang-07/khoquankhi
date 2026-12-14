@@ -63,7 +63,7 @@ namespace STM_Monitor.Core.Stores
     public static class ConnectionStore
     {
         const string AppFolder = "STM_Monitor";
-        const string SecretPrefix = "dpapi:";
+        public const string SecretPrefix = "dpapi:";
         // cùng entropy với app Avigilon và khai thác
         static readonly byte[] entropy = Encoding.UTF8.GetBytes("STM_AnNinh_KM.ConnectionConfig.v1");
 
@@ -125,7 +125,7 @@ namespace STM_Monitor.Core.Stores
             }
             catch (Exception ex)
             {
-                AppLog.Add(LogType.Error, LogModule.App, "Không giải mã được mật khẩu trong connections.json (file chép từ máy khác?)", ex);
+                AppLog.Add(LogType.Error, LogModule.App, "Không giải mã được mật khẩu trong file cấu hình (file chép từ máy khác?)", ex);
                 return "";
             }
         }

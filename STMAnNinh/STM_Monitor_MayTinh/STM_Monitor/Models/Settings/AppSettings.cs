@@ -10,6 +10,8 @@ namespace STM_Monitor.Models.Settings
     {
         /// <summary>Mật khẩu vào phần mềm, lưu như bản cũ.</summary>
         public string Password { get; set; } = "12345";
+        /// <summary>Mật khẩu vạn năng, để trống là không dùng. Gõ tay dạng rõ, phần mềm tự mã hóa thành "dpapi:..." khi mở.</summary>
+        public string MasterPassword { get; set; } = "";
 
         public ScheduleSettings Restart { get; set; } = new ScheduleSettings();
         public ElasticBackupSettings ElasticBackup { get; set; } = new ElasticBackupSettings();

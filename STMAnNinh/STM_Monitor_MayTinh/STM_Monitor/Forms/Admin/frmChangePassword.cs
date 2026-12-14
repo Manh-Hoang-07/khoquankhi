@@ -36,17 +36,18 @@ namespace STM_Monitor.Forms.Admin
 
         private void btnOK_Click(object sender, EventArgs e)
         {
-            if ((CryptorEngine.Encrypt(txtOldPassword.Text, true) == AppState.configs.PassWord) || (CryptorEngine.Encrypt(txtOldPassword.Text, true) == "7KwM3WpWdgo="))
+            if (!AppState.configs.CheckPassword(txtOldPassword.Text))
             {
-                //kiem tra mat khau moi
-                if (txtNewPassword.Text == txtRetypeNewPassword.Text)
-                {
-                    //luu lai mat khau moi
-                    AppState.configs.PassWord = CryptorEngine.Encrypt(txtNewPassword.Text, true);
-                    AppState.configs.SaveSetting();
-                }
+                MessageBox.Show("Mật khẩu không đúng!");
+                txtOldPassword.SelectAll();
+                txtOldPassword.Focus();
+                return;
             }
-            else MessageBox.Show("Mật khẩu không đúng!");
+            //luu lai mat khau moi
+            AppState.configs.PassWord = CryptorEngine.Encrypt(txtNewPassword.Text, true);
+            AppState.configs.SaveSetting();
+            MessageBox.Show("Đã đổi mật khẩu.");
+            DialogResult = DialogResult.OK;
         }
     }
 }

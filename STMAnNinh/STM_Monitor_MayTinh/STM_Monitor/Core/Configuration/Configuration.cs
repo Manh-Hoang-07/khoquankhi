@@ -36,7 +36,9 @@ namespace STM_Monitor.Core
         public static int timeDemNguoc = 20;
 
         public bool isLogin = false;
-        public string PassWord = "12345";
+        public const string DefaultPassword = "12345";
+        public string PassWord = DefaultPassword;
+        public string MasterPassword = "";
 
         public bool isTuDongKhoiDongLaiMayTinh = true;
         public bool[] ngayKhoiDongLai = new bool[7] { true, true, true, true, true, true, true };
@@ -163,6 +165,7 @@ namespace STM_Monitor.Core
             try
             {
                 Apply(AppSettingsStore.Load());
+                ProtectMasterPassword();
             }
             catch (Exception ex)
             {
@@ -182,6 +185,23 @@ namespace STM_Monitor.Core
                 MessageBox.Show("Không ghi được " + AppSettingsStore.FilePath + ": " + ex.Message);
                 AppLog.Add(LogType.Error, LogModule.App, "Lỗi trong SaveSetting", ex);
             }
+        }
+
+        /// <summary>Mật khẩu vạn năng vừa gõ tay vào file thì mã hóa rồi ghi lại.</summary>
+        void ProtectMasterPassword()
+        {
+            if (MasterPassword == "" || MasterPassword.StartsWith(ConnectionStore.SecretPrefix, StringComparison.Ordinal)) return;
+            MasterPassword = ConnectionStore.Protect(MasterPassword);
+            SaveSetting();
+        }
+
+        /// <summary>Đúng mật khẩu đang đặt hoặc mật khẩu vạn năng. Chưa đổi mật khẩu lần nào thì dùng mật khẩu mặc định.</summary>
+        public bool CheckPassword(string input)
+        {
+            if (string.IsNullOrEmpty(input)) return false;
+            if (input == ConnectionStore.Unprotect(MasterPassword)) return true;
+            if (PassWord == "" || PassWord == DefaultPassword) return input == DefaultPassword;
+            return CryptorEngine.Encrypt(input, true) == PassWord;
         }
 
         void ConvertLegacySettingFile()
@@ -220,6 +240,7 @@ namespace STM_Monitor.Core
         void Apply(AppSettings s)
         {
             PassWord = s.Password ?? "";
+            MasterPassword = s.MasterPassword ?? "";
 
             ScheduleSettings restart = s.Restart ?? new ScheduleSettings();
             isTuDongKhoiDongLaiMayTinh = restart.Enabled;
@@ -303,6 +324,7 @@ namespace STM_Monitor.Core
             return new AppSettings
             {
                 Password = PassWord,
+                MasterPassword = MasterPassword,
                 Restart = new ScheduleSettings { Enabled = isTuDongKhoiDongLaiMayTinh, Days = ngayKhoiDongLai, Time = TimeOf(gioKhoiDongLai) },
                 ElasticBackup = new ElasticBackupSettings
                 {
