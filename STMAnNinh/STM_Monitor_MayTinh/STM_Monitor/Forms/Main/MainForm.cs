@@ -44,6 +44,8 @@ using STM_Monitor.Integration.Camera;
 
 //using PowershellShowcase;
 
+using STM_Monitor.Core.Startup;
+using STM_Monitor.Core.Stores;
 namespace STM_Monitor.Forms.Main
 {
     public partial class MainForm : Form
@@ -68,11 +70,10 @@ namespace STM_Monitor.Forms.Main
                 lblXoaFileVideo.Text = "...";
                 Environment.CurrentDirectory = Application.StartupPath;
 
-                AppState.configs.LoadDatabaseConfigFile();
                 AppState.configs.LoadSetting();
 
                 // cập nhật trạng thái CSDL
-                tsMainDatabaseStatus.Text = "CSDL: " + AppState.configs.databaseServerName + "\\" + AppState.configs.databaseName;
+                tsMainDatabaseStatus.Text = "CSDL: " + AppState.configs.DatabaseEndpoint.Host + "\\" + AppState.configs.DatabaseEndpoint.Name;
                 Task.Run(() => KetNoiSQL());
 
                 if (AppState.configs.isSetDoPhanGiai && File.Exists("\\SetDoPhanGiai\\SetDoPhanGiai.bat"))
@@ -243,6 +244,7 @@ namespace STM_Monitor.Forms.Main
                     isKetNoiSQL_OK = false;
                     SetStatusStripMainDatabase(Color.Red);
                 }    
+                ReportDatabaseConnection(isKetNoiSQL_OK);
             }
             catch (Exception ex)
             {
@@ -1782,45 +1784,20 @@ namespace STM_Monitor.Forms.Main
                 if (AppState.configs.isXoaTranIndexES)
                 {   
                     #region ket noi Elasticsearch Bien So
-                    string dbelasticsearch = Application.StartupPath + @"\configFile\dbelasticsearch.json";
-                    if (File.Exists(dbelasticsearch))
+                    string loadError;
+                    AppConnections connections = ConnectionStore.Load(out loadError);
+                    ElasticsearchConnection es = connections != null ? connections.Elasticsearch : null;
+                    if (es == null || string.IsNullOrWhiteSpace(es.Uri))
                     {
-                        //string text = File.ReadAllText(Application.StartupPath + "/configFile/dbelasticsearch.json");
-                        string text = File.ReadAllText(dbelasticsearch);
-                        List<NodeElastic> listNodeElastics = JsonConvert.DeserializeObject<List<NodeElastic>>(text);
-                        if (listNodeElastics.Count > 0)
-                        {
-                            if (listNodeElastics[0].keyES != "")
-                                listNodeElastics[0].keyES = CryptorEngine.Decrypt(listNodeElastics[0].keyES, true);
-                            if(listNodeElastics[0].userES != "")
-                                listNodeElastics[0].userES = CryptorEngine.Decrypt(listNodeElastics[0].userES, true);
-                            if(listNodeElastics[0].passES != "")
-                                listNodeElastics[0].passES = CryptorEngine.Decrypt(listNodeElastics[0].passES, true);
-
-                            //MessageBox.Show(listNodeElastics[0].userES + "  " + listNodeElastics[0].passES);
-                            if (listNodeElastics[0].uriES.Contains("https"))
-                            {
-                                var settings = new ConnectionSettings(new Uri(listNodeElastics[0].uriES))
-                                    .CertificateFingerprint(listNodeElastics[0].keyES)
-                                    .BasicAuthentication(listNodeElastics[0].userES, listNodeElastics[0].passES);
-
-                                clientES = new ElasticClient(settings);
-                                
-                            }
-                            else
-                            {
-                                //var node = new Uri("http://127.0.0.1:9200");
-                                //var node = new Uri("http://192.168.100.23:9200");
-                                //var node = new Uri(uriES);
-                                //var settings = new ConnectionSettings(node);
-                                var settings = new ConnectionSettings(new Uri(listNodeElastics[0].uriES))
-                                    .BasicAuthentication(listNodeElastics[0].userES, listNodeElastics[0].passES);
-
-                                clientES = new ElasticClient(settings);
-                            }
-                            XoaTranES();
-                        }
+                        AppLog.Add(LogType.Warning, LogModule.UI, "Bật xóa tràn index nhưng chưa khai địa chỉ ElasticSearch");
+                        return;
                     }
+                    var settings = new ConnectionSettings(new Uri(es.Uri.Trim()))
+                        .BasicAuthentication(es.Username ?? "", ConnectionStore.Unprotect(es.Password));
+                    if (es.Uri.Trim().StartsWith("https", StringComparison.OrdinalIgnoreCase) && !string.IsNullOrWhiteSpace(es.CertificateFingerprint))
+                        settings = settings.CertificateFingerprint(es.CertificateFingerprint.Trim());
+                    clientES = new ElasticClient(settings);
+                    XoaTranES();
                     #endregion
                 }
             }
@@ -1990,12 +1967,20 @@ namespace STM_Monitor.Forms.Main
                         countSoLanLoiKetNoi = 0;
                         SetStatusStripMainDatabase(Color.Green);
                     }    
+                    ReportDatabaseConnection(isKetNoiSQL_OK);
                 }
             }
             catch (Exception ex)
             {
                 AppLog.Add(LogType.Error, LogModule.UI, "Lỗi Reconnect Database", ex);
             }
+        }
+
+        /// <summary>Gọi từ luồng nền; chờ form chính tạo xong rồi mới hiện form trên luồng giao diện.</summary>
+        private void ReportDatabaseConnection(bool connected)
+        {
+            if (IsHandleCreated && !IsDisposed)
+                BeginInvoke((Action)(() => DatabaseStartup.ReportConnection(connected)));
         }
 
         private void tssGioiThieu_Click(object sender, EventArgs e)

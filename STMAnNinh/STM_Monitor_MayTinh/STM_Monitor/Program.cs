@@ -10,6 +10,7 @@ using Win32 = STM_Monitor.Core.Common.Win32;
 using STM_Monitor.Forms.Main;
 using STM_Monitor.Core.Common;
 
+using STM_Monitor.Core.Startup;
 namespace STM_Monitor
 {
     static class Program
@@ -46,6 +47,12 @@ namespace STM_Monitor
             bool ownmutex;
             using (Mutex mutex = new Mutex(true, Application.ProductName, out ownmutex))
             {
+                // tự mở lại sau khi đổi cấu hình: chờ bản cũ thoát hẳn
+                if (!ownmutex && Array.IndexOf(Environment.GetCommandLineArgs(), DatabaseStartup.RestartArgument) >= 0)
+                {
+                    try { ownmutex = mutex.WaitOne(TimeSpan.FromSeconds(30)); }
+                    catch (AbandonedMutexException) { ownmutex = true; }
+                }
                 if (ownmutex)
                 {
                     //// get current system setting as: dateSeparator, shortDateFormat, timeSeparator, ....

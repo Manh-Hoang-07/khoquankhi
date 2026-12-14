@@ -158,6 +158,7 @@
       <HintPath>..\References\SilverSea.Video.Tools.dll</HintPath>
     </Reference>
     <Reference Include="System" />
+    <Reference Include="System.Security" />
     <Reference Include="System.Buffers, Version=4.0.3.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
       <HintPath>..\packages\System.Buffers.4.5.1\lib\net461\System.Buffers.dll</HintPath>
     </Reference>
@@ -264,7 +265,6 @@
     <Compile Include="Models\Results\BienSoLuuES_CoTimeZone.cs" />
     <Compile Include="Models\Settings\LinkCGIAxis.cs" />
     <Compile Include="Models\Results\LPR_Info.cs" />
-    <Compile Include="Models\Settings\NodeElastic.cs" />
     <Compile Include="Models\Settings\ObjectDongBoThoiGianCam.cs" />
     <Compile Include="Program.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
@@ -274,6 +274,20 @@
       <DependentUpon>Settings.settings</DependentUpon>
     </Compile>
     <Compile Include="Core\Common\AppState.cs" />
+    <Compile Include="Core\Stores\ConnectionStore.cs" />
+    <Compile Include="Core\Startup\DatabaseStartup.cs" />
+    <Compile Include="Forms\Setup\General\frmDatabaseSettings.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\Setup\General\frmDatabaseSettings.Designer.cs">
+      <DependentUpon>frmDatabaseSettings.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\Setup\General\frmDatabaseWaiting.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\Setup\General\frmDatabaseWaiting.Designer.cs">
+      <DependentUpon>frmDatabaseWaiting.cs</DependentUpon>
+    </Compile>
     <Compile Include="Core\Storage\RecycleController.cs" />
     <Compile Include="Core\Common\Win32.cs" />
     <Compile Include="Core\Machine\NetworkCard.cs" />
