@@ -344,7 +344,7 @@ namespace STM_AnNinh.Cameras
                         Method = RestSharp.Method.POST
                     };
                     ThongTinRequestBS ttRequet = new ThongTinRequestBS();
-                    ttRequet.fileanh = pathAnhLoaiXe;
+                    ttRequet.fileanh = STM_AnNinh.Integration.Api.AiImage.ForServer(AppState.configs.apiBienSoIP, pathAnhLoaiXe);
 
                     ttRequet.modexuly = 4;
 

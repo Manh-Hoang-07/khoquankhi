@@ -38,7 +38,7 @@ namespace STM_AnNinh.Integration.Api
 
             string target = ImageService.CreateImageFolder_DKXeThang() + "\\" + filePrefix + DateTime.Now.ToString("HH_mm_ss_tttt") + "_KhuonMat.jpg";
             string base64;
-            using (var img = ReportImages.LoadPreferLocal(imagePath))
+            using (var img = ReportImages.Load(imagePath))
             {
                 if (img == null) throw new InvalidOperationException(ReportText.T("Không đọc được ảnh.", "The image could not be read."));
                 using (var bmp = new Bitmap(img))
