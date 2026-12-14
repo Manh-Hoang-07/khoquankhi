@@ -21,6 +21,8 @@ using STM_CanhBao.Forms.Reports.Security;
 using STM_CanhBao.Forms.Setup.Devices;
 using STM_CanhBao.Forms.Setup.General;
 using STM_CanhBao.Core.Logging;
+using STM_CanhBao.Core.Security;
+using STM_CanhBao.Core.Services;
 
 namespace STM_CanhBao.Forms.Main
 {
@@ -44,8 +46,8 @@ namespace STM_CanhBao.Forms.Main
             AppState.configs.LoadDatabaseConfigFile();
 
             // kiểm tra kết nối PostgreSQL (không kiểm tra version CSDL)
-            if (!AppState.configs.OpenDatabase())
-                MessageBox.Show("Không kết nối được CSDL PostgreSQL:" + Environment.NewLine + AppState.configs.lastDbError, "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+            if (!AppState.Database.CheckConnection())
+                MessageBox.Show("Không kết nối được CSDL PostgreSQL:" + Environment.NewLine + AppState.Database.LastError, "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                      
             if (AppState.configs.isPhanMemServer)
             {
@@ -56,26 +58,26 @@ namespace STM_CanhBao.Forms.Main
                 //this.Hide();
             }
 
-            AppState.configs.LoadUser();
-            AppState.configs.LoadTuKyThuat();
-            AppState.configs.LoadMayTinhGiamSat();
-            //if (AppState.configs.tuKyThuats.Count > 0)
+            AccessManager.LoadUser();
+            CabinetService.LoadTuKyThuat();
+            ComputerService.LoadMayTinhGiamSat();
+            //if (CabinetService.tuKyThuats.Count > 0)
             //{
             //    if (AppState.configs.isPhanMemServer)
             //    {
-            //        //for (int i = 0; i < AppState.configs.tuKyThuats.Count; i++)
+            //        //for (int i = 0; i < CabinetService.tuKyThuats.Count; i++)
 
-            for (int i = 0; i < AppState.configs.tuKyThuats.Count; i++)
+            for (int i = 0; i < CabinetService.tuKyThuats.Count; i++)
             {
                 TuKyThuatControl_Client tukythuat = new TuKyThuatControl_Client();
-                tukythuat.TuKyThuatObject = AppState.configs.tuKyThuats[i];
+                tukythuat.TuKyThuatObject = CabinetService.tuKyThuats[i];
                 flpTrafficeBox.Controls.Add(tukythuat);
               
             }
-            for (int i = 0; i < AppState.configs.mayTinhs.Count; i++)
+            for (int i = 0; i < ComputerService.mayTinhs.Count; i++)
             {
                 MayTinhControl_Client maytinhGS = new MayTinhControl_Client();
-                maytinhGS.MayTinhGSObject = AppState.configs.mayTinhs[i];
+                maytinhGS.MayTinhGSObject = ComputerService.mayTinhs[i];
                 flpMayTinhBox.Controls.Add(maytinhGS);
 
             }
@@ -86,17 +88,17 @@ namespace STM_CanhBao.Forms.Main
             if (AppState.configs.isDaySuKienLenMQTT)
             {
                 // mqtt pulisher
-                AppState.configs.mqtt_Subscriber.ServerIP = AppState.configs.ipMQTTServer;
-                AppState.configs.mqtt_Subscriber.serverPort = AppState.configs.portMQTTServer;
-                AppState.configs.mqtt_Subscriber.NewAIEvent += Mqtt_Subscriber_NewAIEvent;            
-                AppState.configs.mqtt_Subscriber.Start();
-                for (int i = 0; i < AppState.configs.tuKyThuats.Count; i++)
+                AppState.mqtt_Subscriber.ServerIP = AppState.configs.ipMQTTServer;
+                AppState.mqtt_Subscriber.serverPort = AppState.configs.portMQTTServer;
+                AppState.mqtt_Subscriber.NewAIEvent += Mqtt_Subscriber_NewAIEvent;            
+                AppState.mqtt_Subscriber.Start();
+                for (int i = 0; i < CabinetService.tuKyThuats.Count; i++)
                 {
-                    AppState.configs.mqtt_Subscriber.Subscribe("TuKyThuat" + AppState.configs.tuKyThuats[i].MaTu);
+                    AppState.mqtt_Subscriber.Subscribe("TuKyThuat" + CabinetService.tuKyThuats[i].MaTu);
                 }
-                for (int i = 0; i < AppState.configs.mayTinhs.Count; i++)
+                for (int i = 0; i < ComputerService.mayTinhs.Count; i++)
                 {
-                    AppState.configs.mqtt_Subscriber.Subscribe("MayTinh" + AppState.configs.mayTinhs[i].MaSo);
+                    AppState.mqtt_Subscriber.Subscribe("MayTinh" + ComputerService.mayTinhs[i].MaSo);
                 }
             }
             ApplyUserPermissions();
@@ -107,24 +109,24 @@ namespace STM_CanhBao.Forms.Main
             {
                 if (topic.Contains("TuKyThuat"))
                 {
-                    for (int i = 0; i < AppState.configs.tuKyThuats.Count; i++)
+                    for (int i = 0; i < CabinetService.tuKyThuats.Count; i++)
                     {
-                        if (topic == "TuKyThuat" + AppState.configs.tuKyThuats[i].MaTu)
+                        if (topic == "TuKyThuat" + CabinetService.tuKyThuats[i].MaTu)
                         {
-                            AppState.configs.tuKyThuats[i].listDataMQTT.Enqueue(data);
+                            CabinetService.tuKyThuats[i].listDataMQTT.Enqueue(data);
                         }
-                        AppState.configs.mqtt_Subscriber.Subscribe("TuKyThuat" + AppState.configs.tuKyThuats[i].MaTu);
+                        AppState.mqtt_Subscriber.Subscribe("TuKyThuat" + CabinetService.tuKyThuats[i].MaTu);
                     }
                 }
                 else if (topic.Contains("MayTinh"))
                 {
-                    for (int i = 0; i < AppState.configs.mayTinhs.Count; i++)
+                    for (int i = 0; i < ComputerService.mayTinhs.Count; i++)
                     {
-                        if (topic == "MayTinh" + AppState.configs.mayTinhs[i].MaSo)
+                        if (topic == "MayTinh" + ComputerService.mayTinhs[i].MaSo)
                         {
-                            AppState.configs.mayTinhs[i].listDataMQTT.Enqueue(data);
+                            ComputerService.mayTinhs[i].listDataMQTT.Enqueue(data);
                         }
-                        AppState.configs.mqtt_Subscriber.Subscribe("MayTinh" + AppState.configs.mayTinhs[i].MaSo);
+                        AppState.mqtt_Subscriber.Subscribe("MayTinh" + ComputerService.mayTinhs[i].MaSo);
                     }
                 }
             }
@@ -158,11 +160,11 @@ namespace STM_CanhBao.Forms.Main
             frmLogin frm = new frmLogin();
             if (frm.ShowDialog() == DialogResult.OK)
             {
-                AppLog.Add(LogType.Info, LogModule.UI, "Login", data: new { currentUserName = AppState.configs.currentUser.Name });
+                AppLog.Add(LogType.Info, LogModule.UI, "Login", data: new { currentUserName = AccessManager.currentUser.Name });
                 ApplyUserPermissions();
             }
 
-            if (AppState.configs.currentUser != null)
+            if (AccessManager.currentUser != null)
             {
                 btndangNhap.Enabled = false;
                 btndangXuat.Enabled = true;
@@ -184,7 +186,7 @@ namespace STM_CanhBao.Forms.Main
 
             //panelBaoCao.Controls.Clear();
             tsUserName.Text = "Chưa đăng nhập";
-            AppState.configs.currentUser = null;
+            AccessManager.currentUser = null;
             //frmLogin frm = new frmLogin();
             //frm.ShowDialog();
         }
@@ -206,9 +208,9 @@ namespace STM_CanhBao.Forms.Main
                 Application.Restart();
             }
 
-            if (AppState.configs.currentUser != null)
+            if (AccessManager.currentUser != null)
             {
-                tsUserName.Text = "Xin chào: " + AppState.configs.currentUser.Name;
+                tsUserName.Text = "Xin chào: " + AccessManager.currentUser.Name;
 
             }
             else
@@ -221,13 +223,13 @@ namespace STM_CanhBao.Forms.Main
             //{
             //    countTG = 0;
             //    countAddTuKyThuat++;
-            //    if (5 * countAddTuKyThuat <= AppState.configs.tuKyThuats.Count)
+            //    if (5 * countAddTuKyThuat <= CabinetService.tuKyThuats.Count)
             //    {
-            //        //for (int i = 0; i < AppState.configs.tuKyThuats.Count; i++)
+            //        //for (int i = 0; i < CabinetService.tuKyThuats.Count; i++)
             //        for (int i = 5 * countAddTuKyThuat - 5; i < 5 * countAddTuKyThuat; i++)
             //        {
             //            TuKyThuatControl tukythuat = new TuKyThuatControl();
-            //            tukythuat.TuKyThuatObject = AppState.configs.tuKyThuats[i];
+            //            tukythuat.TuKyThuatObject = CabinetService.tuKyThuats[i];
             //            flpTrafficeBox.Controls.Add(tukythuat);
             //        }
             //    }
@@ -285,11 +287,11 @@ namespace STM_CanhBao.Forms.Main
                 BackgroundWorker worker = sender as BackgroundWorker;
                 if (!worker.CancellationPending)
                 {
-                    if (!AppState.configs.IsDatabaseConnected())
+                    if (!AppState.Database.IsConnected())
                     {
                         countKetNoiLaiDatabase++;
                         // kết nối lại
-                        AppState.configs.OpenDatabase();
+                        AppState.Database.CheckConnection();
                     }
                 }
             }
@@ -317,7 +319,7 @@ namespace STM_CanhBao.Forms.Main
 
         private void msReport_Click(object sender, EventArgs e)
         {
-            if (AppState.configs.currentUser == null || !AppState.configs.currentUser.Has("device_alert_report.view"))
+            if (AccessManager.currentUser == null || !AccessManager.currentUser.Has("device_alert_report.view"))
             {
                 MessageBox.Show("Bạn không có quyền truy cập chức năng này!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
@@ -385,14 +387,14 @@ namespace STM_CanhBao.Forms.Main
             foreach (Control c in flpTrafficeBox.Controls.Cast<Control>().ToList())
                 c.Dispose();
             flpTrafficeBox.Controls.Clear();
-            AppState.configs.LoadTuKyThuat();
-            for (int i = 0; i < AppState.configs.tuKyThuats.Count; i++)
+            CabinetService.LoadTuKyThuat();
+            for (int i = 0; i < CabinetService.tuKyThuats.Count; i++)
             {
                 TuKyThuatControl_Client tukythuat = new TuKyThuatControl_Client();
-                tukythuat.TuKyThuatObject = AppState.configs.tuKyThuats[i];
+                tukythuat.TuKyThuatObject = CabinetService.tuKyThuats[i];
                 flpTrafficeBox.Controls.Add(tukythuat);
                 if (AppState.configs.isDaySuKienLenMQTT)
-                    AppState.configs.mqtt_Subscriber.Subscribe("TuKyThuat" + AppState.configs.tuKyThuats[i].MaTu);
+                    AppState.mqtt_Subscriber.Subscribe("TuKyThuat" + CabinetService.tuKyThuats[i].MaTu);
             }
         }
 
@@ -403,11 +405,11 @@ namespace STM_CanhBao.Forms.Main
             if (frm.isCoThayDoi)
             {
                 flpMayTinhBox.Controls.Clear();
-                AppState.configs.LoadMayTinhGiamSat();
-                for (int i = 0; i < AppState.configs.mayTinhs.Count; i++)
+                ComputerService.LoadMayTinhGiamSat();
+                for (int i = 0; i < ComputerService.mayTinhs.Count; i++)
                 {
                     MayTinhControl_Client tukythuat = new MayTinhControl_Client();
-                    tukythuat.MayTinhGSObject = AppState.configs.mayTinhs[i];
+                    tukythuat.MayTinhGSObject = ComputerService.mayTinhs[i];
                     flpMayTinhBox.Controls.Add(tukythuat);
                 }
             }
@@ -424,7 +426,7 @@ namespace STM_CanhBao.Forms.Main
                 databaseWorker.CancelAsync();
 
                 if (AppState.configs.isDaySuKienLenMQTT)
-                    AppState.configs.mqtt_Subscriber.Stop();
+                    AppState.mqtt_Subscriber.Stop();
 
 
                 AppLog.Add(LogType.Info, LogModule.UI, "Stop Application");
@@ -445,7 +447,7 @@ namespace STM_CanhBao.Forms.Main
         private void miOption_Click(object sender, EventArgs e)
         {
             // Kiểm tra quyền trước khi mở form
-            if (AppState.configs.currentUser == null || !AppState.configs.currentUser.Has("system.option"))
+            if (AccessManager.currentUser == null || !AccessManager.currentUser.Has("system.option"))
             {
                 MessageBox.Show("Bạn không có quyền truy cập chức năng này!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
@@ -460,18 +462,18 @@ namespace STM_CanhBao.Forms.Main
             try
             {
                 // Kiểm tra quyền trước khi mở form
-                if (AppState.configs.currentUser == null || !AppState.configs.currentUser.Has("user.manage"))
+                if (AccessManager.currentUser == null || !AccessManager.currentUser.Has("user.manage"))
                 {
                     MessageBox.Show("Bạn không có quyền truy cập chức năng này!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                     return;
                 }
 
                 // Kiểm tra kết nối database trước khi mở form
-                if (!AppState.configs.IsDatabaseConnected())
+                if (!AppState.Database.IsConnected())
                 {
                     try
                     {
-                        AppState.configs.OpenDatabase();
+                        AppState.Database.CheckConnection();
                     }
                     catch (Exception dbEx)
                     {
@@ -486,16 +488,16 @@ namespace STM_CanhBao.Forms.Main
                 frm.ShowDialog();
 
                 // Reload user list sau khi đóng form (có thể có thay đổi)
-                if (AppState.configs.currentUser != null)
+                if (AccessManager.currentUser != null)
                 {
                     try
                     {
-                        AppState.configs.LoadUser();
+                        AccessManager.LoadUser();
                         // Cập nhật lại currentUser sau khi reload
-                        User updatedUser = AppState.configs.users.GetUserByID(AppState.configs.currentUser.ID);
+                        User updatedUser = AccessManager.users.GetUserByID(AccessManager.currentUser.ID);
                         if (updatedUser != null)
                         {
-                            AppState.configs.currentUser = updatedUser;
+                            AccessManager.currentUser = updatedUser;
                             ApplyUserPermissions();
                         }
                     }
@@ -516,7 +518,7 @@ namespace STM_CanhBao.Forms.Main
         }
         private void ApplyUserPermissions()
         {
-            if (AppState.configs.currentUser == null)
+            if (AccessManager.currentUser == null)
             {
                 // Không có user đăng nhập - disable tất cả
                 btndangNhap.Enabled = true;
@@ -529,7 +531,7 @@ namespace STM_CanhBao.Forms.Main
                 return;
             }
 
-            User user = AppState.configs.currentUser;
+            User user = AccessManager.currentUser;
 
             // Đăng nhập/Đăng xuất luôn enable khi đã đăng nhập
             btndangNhap.Enabled = false;
@@ -548,7 +550,7 @@ namespace STM_CanhBao.Forms.Main
         private void miDoiMatKhau_Click(object sender, EventArgs e)
         {
             // Kiểm tra currentUser
-            if (AppState.configs.currentUser == null)
+            if (AccessManager.currentUser == null)
             {
                 MessageBox.Show("Bạn chưa đăng nhập!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
@@ -558,11 +560,11 @@ namespace STM_CanhBao.Forms.Main
             if (frm.ShowDialog() == DialogResult.OK)
             {
                 // Reload user để đồng bộ dữ liệu
-                AppState.configs.LoadUser();
-                User updatedUser = AppState.configs.users.GetUserByID(AppState.configs.currentUser.ID);
+                AccessManager.LoadUser();
+                User updatedUser = AccessManager.users.GetUserByID(AccessManager.currentUser.ID);
                 if (updatedUser != null)
                 {
-                    AppState.configs.currentUser = updatedUser;
+                    AccessManager.currentUser = updatedUser;
                 }
             }
         }

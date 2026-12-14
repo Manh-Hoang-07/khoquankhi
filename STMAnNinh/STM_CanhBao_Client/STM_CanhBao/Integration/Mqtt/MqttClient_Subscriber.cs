@@ -14,6 +14,7 @@ using System.Threading.Tasks;
 using STM_CanhBao.Core;
 using STM_CanhBao.Core.Common;
 using STM_CanhBao.Core.Logging;
+using STM_CanhBao.Integration.Mqtt;
 
 namespace STM_CanhBao.Integration.Mqtt
 {
@@ -96,7 +97,7 @@ namespace STM_CanhBao.Integration.Mqtt
             {
                 if (string.IsNullOrEmpty(clientID))
                 {
-                    clientID = "ClientSubscriber_" + AppState.configs.GetSyncID();
+                    clientID = "ClientSubscriber_" + MqttClientId.GetSyncID();
                 }
 
                 var mqttFactory = new MqttFactory();
@@ -227,26 +228,26 @@ namespace STM_CanhBao.Integration.Mqtt
             if (NewAIEvent != null)
                 NewAIEvent(this, topic, item);
 
-            //AppState.configs.mqtt_Subscriber.Subscribe("BienSo");
-            //AppState.configs.mqtt_Subscriber.Subscribe("BienSoCanhBao");
-            //AppState.configs.mqtt_Subscriber.Subscribe("KhuonMat");
-            //AppState.configs.mqtt_Subscriber.Subscribe("KhuonMatCanhBao");
-            //AppState.configs.mqtt_Subscriber.Subscribe("DanhNhau");
-            //AppState.configs.mqtt_Subscriber.Subscribe("DamDong");
-            //AppState.configs.mqtt_Subscriber.Subscribe("VuKhi");
-            //AppState.configs.mqtt_Subscriber.Subscribe("Nga");
-            //AppState.configs.mqtt_Subscriber.Subscribe("KhoiChay");
-            //AppState.configs.mqtt_Subscriber.Subscribe("CamChe");
-            //AppState.configs.mqtt_Subscriber.Subscribe("TaiNan");
+            //AppState.mqtt_Subscriber.Subscribe("BienSo");
+            //AppState.mqtt_Subscriber.Subscribe("BienSoCanhBao");
+            //AppState.mqtt_Subscriber.Subscribe("KhuonMat");
+            //AppState.mqtt_Subscriber.Subscribe("KhuonMatCanhBao");
+            //AppState.mqtt_Subscriber.Subscribe("DanhNhau");
+            //AppState.mqtt_Subscriber.Subscribe("DamDong");
+            //AppState.mqtt_Subscriber.Subscribe("VuKhi");
+            //AppState.mqtt_Subscriber.Subscribe("Nga");
+            //AppState.mqtt_Subscriber.Subscribe("KhoiChay");
+            //AppState.mqtt_Subscriber.Subscribe("CamChe");
+            //AppState.mqtt_Subscriber.Subscribe("TaiNan");
 
-            ////AppState.configs.mqtt_Subscriber.Subscribe("DenXanhDo");
-            ////AppState.configs.mqtt_Subscriber.Subscribe("DuongCam");
-            ////AppState.configs.mqtt_Subscriber.Subscribe("SaiLan");
-            ////AppState.configs.mqtt_Subscriber.Subscribe("NguocChieu");
-            ////AppState.configs.mqtt_Subscriber.Subscribe("DungDo");
-            ////AppState.configs.mqtt_Subscriber.Subscribe("MuBaoHiem");
-            ////AppState.configs.mqtt_Subscriber.Subscribe("QuaSoNguoi");
-            ////AppState.configs.mqtt_Subscriber.Subscribe("DeVach");
+            ////AppState.mqtt_Subscriber.Subscribe("DenXanhDo");
+            ////AppState.mqtt_Subscriber.Subscribe("DuongCam");
+            ////AppState.mqtt_Subscriber.Subscribe("SaiLan");
+            ////AppState.mqtt_Subscriber.Subscribe("NguocChieu");
+            ////AppState.mqtt_Subscriber.Subscribe("DungDo");
+            ////AppState.mqtt_Subscriber.Subscribe("MuBaoHiem");
+            ////AppState.mqtt_Subscriber.Subscribe("QuaSoNguoi");
+            ////AppState.mqtt_Subscriber.Subscribe("DeVach");
 
         }
     }

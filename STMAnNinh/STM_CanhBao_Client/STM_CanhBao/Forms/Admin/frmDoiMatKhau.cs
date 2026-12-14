@@ -11,6 +11,7 @@ using STM_CanhBao.Core;
 using STM_CanhBao.Models.Users;
 using STM_CanhBao.Core.Common;
 using STM_CanhBao.Core.Logging;
+using STM_CanhBao.Core.Security;
 
 namespace STM_CanhBao.Forms.Admin
 {
@@ -26,7 +27,7 @@ namespace STM_CanhBao.Forms.Admin
             try
             {
                 // Kiểm tra currentUser
-                if (AppState.configs.currentUser == null)
+                if (AccessManager.currentUser == null)
                 {
                     MessageBox.Show("Bạn chưa đăng nhập!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                     return;
@@ -55,7 +56,7 @@ namespace STM_CanhBao.Forms.Admin
                 }
 
                 // Kiểm tra mật khẩu cũ
-                if (!AppState.configs.CheckPassword(AppState.configs.currentUser, txtMatKhauCu.Text))
+                if (!AccessManager.CheckPassword(AccessManager.currentUser, txtMatKhauCu.Text))
                 {
                     MessageBox.Show("Mật khẩu cũ không đúng!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                     txtMatKhauCu.Focus();
@@ -82,7 +83,7 @@ namespace STM_CanhBao.Forms.Admin
                 }
 
                 // Đổi mật khẩu
-                User currentUser = AppState.configs.currentUser;
+                User currentUser = AccessManager.currentUser;
                 User updatedUser = new User();
                 updatedUser.ID = currentUser.ID;
                 updatedUser.Name = currentUser.Name;
@@ -91,17 +92,17 @@ namespace STM_CanhBao.Forms.Admin
                 updatedUser.Description = currentUser.Description;
                 updatedUser.Permissions = new HashSet<string>(currentUser.Permissions);
 
-                bool result = AppState.configs.ChangePassword(currentUser, updatedUser);
+                bool result = AccessManager.ChangePassword(currentUser, updatedUser);
                 if (result)
                 {
                     MessageBox.Show("Đổi mật khẩu thành công!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
 
                     // Reload user list để đồng bộ
-                    AppState.configs.LoadUser();
-                    User reloadedUser = AppState.configs.users.GetUserByID(currentUser.ID);
+                    AccessManager.LoadUser();
+                    User reloadedUser = AccessManager.users.GetUserByID(currentUser.ID);
                     if (reloadedUser != null)
                     {
-                        AppState.configs.currentUser = reloadedUser;
+                        AccessManager.currentUser = reloadedUser;
                     }
 
                     this.DialogResult = DialogResult.OK;

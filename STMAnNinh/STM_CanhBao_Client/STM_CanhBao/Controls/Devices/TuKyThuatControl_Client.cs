@@ -12,6 +12,7 @@ using STM_CanhBao.Models.Domain;
 using STM_CanhBao.Core.Common;
 using STM_CanhBao.Core.Ui;
 using STM_CanhBao.Core.Logging;
+using STM_CanhBao.Core.Services;
 
 namespace STM_CanhBao.Controls.Devices
 {
@@ -79,7 +80,7 @@ namespace STM_CanhBao.Controls.Devices
             var usedModules = new List<IoModuleObject>();
             foreach (AlarmPointObject a in tuKyThuatObject.AlarmPoints)
             {
-                IoModuleObject m = AppState.configs.GetIoModule(a.IoModuleID);
+                IoModuleObject m = IoModuleService.GetIoModule(a.IoModuleID);
                 if (m != null && !usedModules.Contains(m)) usedModules.Add(m);
             }
             foreach (IoModuleObject m in usedModules)
@@ -93,7 +94,7 @@ namespace STM_CanhBao.Controls.Devices
             // các điểm báo động
             foreach (AlarmPointObject a in tuKyThuatObject.AlarmPoints)
             {
-                IoModuleObject m = AppState.configs.GetIoModule(a.IoModuleID);
+                IoModuleObject m = IoModuleService.GetIoModule(a.IoModuleID);
                 var row = new ItemRow { Name = a.Name, Ip = m != null ? m.IP : "" };
                 AddRow(row, row.Name, ref y);
                 SetRow(row, STM_CanhBao.Properties.Resources.NA, row.Name, Color.Black);
@@ -141,9 +142,9 @@ namespace STM_CanhBao.Controls.Devices
         // an toàn đa luồng (BackgroundWorker): đi qua SetControlPropertyValue như các điều khiển khác
         private void SetRow(ItemRow r, Image image, string text, Color color)
         {
-            AppState.configs.SetControlPropertyValue(r.Pic, "Image", image);
-            AppState.configs.SetControlPropertyValue(r.Lbl, "Text", text);
-            AppState.configs.SetControlPropertyValue(r.Lbl, "ForeColor", color);
+            UiHelper.SetControlPropertyValue(r.Pic, "Image", image);
+            UiHelper.SetControlPropertyValue(r.Lbl, "Text", text);
+            UiHelper.SetControlPropertyValue(r.Lbl, "ForeColor", color);
         }
         #endregion
 
@@ -250,13 +251,13 @@ namespace STM_CanhBao.Controls.Devices
 
                         if (m.isCoCanhBao)
                         {
-                            AppState.configs.SetControlPropertyValue(lblTenTu, "BackColor", Color.Red);
-                            AppState.configs.SetControlPropertyValue(lblTenTu, "ForeColor", Color.Yellow);
+                            UiHelper.SetControlPropertyValue(lblTenTu, "BackColor", Color.Red);
+                            UiHelper.SetControlPropertyValue(lblTenTu, "ForeColor", Color.Yellow);
                         }
                         else
                         {
-                            AppState.configs.SetControlPropertyValue(lblTenTu, "BackColor", Color.LightGreen);
-                            AppState.configs.SetControlPropertyValue(lblTenTu, "ForeColor", Color.Black);
+                            UiHelper.SetControlPropertyValue(lblTenTu, "BackColor", Color.LightGreen);
+                            UiHelper.SetControlPropertyValue(lblTenTu, "ForeColor", Color.Black);
                         }
                     }
 

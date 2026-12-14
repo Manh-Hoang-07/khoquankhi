@@ -166,6 +166,14 @@
     </Reference>
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="Data\Connection\AppDatabase.cs" />
+    <Compile Include="Core\Common\ErrorReporter.cs" />
+    <Compile Include="Core\Security\AccessManager.cs" />
+    <Compile Include="Core\Services\IoModuleService.cs" />
+    <Compile Include="Core\Services\CabinetService.cs" />
+    <Compile Include="Core\Services\ComputerService.cs" />
+    <Compile Include="Core\Ui\UiHelper.cs" />
+    <Compile Include="Integration\Mqtt\MqttClientId.cs" />
     <Compile Include="Core\Logging\AppLog.cs" />
     <Compile Include="Controls\Common\AnalogClockNew.cs">
       <SubType>UserControl</SubType>

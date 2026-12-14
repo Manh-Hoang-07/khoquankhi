@@ -8,6 +8,7 @@ using STM_CanhBao.Models.Users;
 using STM_CanhBao.Controls.Common;
 using STM_CanhBao.Core.Common;
 using STM_CanhBao.Core.Logging;
+using STM_CanhBao.Core.Security;
 
 namespace STM_CanhBao.Forms.Admin
 {
@@ -30,7 +31,7 @@ namespace STM_CanhBao.Forms.Admin
             cbxVaiTro.SelectedIndexChanged -= Filter_Changed;   // tránh nạp lại nhiều lần khi đổ danh sách
             cbxVaiTro.Items.Clear();
             cbxVaiTro.Items.Add("Tất cả vai trò");
-            try { roles = AppState.configs.ManageableRoles().OrderBy(r => r.Name, StringComparer.CurrentCulture).ToList(); }
+            try { roles = AccessManager.ManageableRoles().OrderBy(r => r.Name, StringComparer.CurrentCulture).ToList(); }
             catch (Exception ex) { AppLog.Add(LogType.Error, LogModule.UI, "Lỗi trong frmUsers_Load", ex); roles = new List<RoleRecord>(); }
             foreach (RoleRecord r in roles) cbxVaiTro.Items.Add(r.Name);
             cbxVaiTro.SelectedIndex = 0;
@@ -57,16 +58,16 @@ namespace STM_CanhBao.Forms.Admin
             try
             {
                 // Kiểm tra kết nối database trước khi load
-                if (!AppState.configs.IsDatabaseConnected()) AppState.configs.OpenDatabase();
+                if (!AppState.Database.IsConnected()) AppState.Database.CheckConnection();
 
-                if (reload) AppState.configs.LoadUser();
+                if (reload) AccessManager.LoadUser();
                 string kw = (txtSearch.Text ?? "").Trim().ToLowerInvariant();
                 int roleFilter = SelectedRoleId;
 
                 dataGridViewUser.SuspendLayout();
                 dataGridViewUser.Rows.Clear();
                 int stt = 0, selectRow = -1;
-                foreach (User user in AppState.configs.users)
+                foreach (User user in AccessManager.users)
                 {
                     if (!roles.Any(r => r.Id == user.IdNhomUser)) continue;   // tài khoản chủ sở hữu chỉ chủ sở hữu thấy
                     if (roleFilter != 0 && user.IdNhomUser != roleFilter) continue;
@@ -97,7 +98,7 @@ namespace STM_CanhBao.Forms.Admin
         {
             if (rowIndex < 0 || rowIndex >= dataGridViewUser.RowCount) return null;
             int id = Convert.ToInt32(dataGridViewUser.Rows[rowIndex].Cells[colId.Index].Value);
-            return AppState.configs.users.GetUserByID(id);
+            return AccessManager.users.GetUserByID(id);
         }
 
         private void btnThemUser_Click(object sender, EventArgs e)
@@ -155,7 +156,7 @@ namespace STM_CanhBao.Forms.Admin
                     "Xác nhận xóa", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
                 if (result != DialogResult.Yes) return;
 
-                if (AppState.configs.DeleteUser(selectedUser))
+                if (AccessManager.DeleteUser(selectedUser))
                     LoadUsers(true, -1);
                 else
                     MessageBox.Show("Xóa người dùng thất bại! Có thể đây là tài khoản admin.", "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);

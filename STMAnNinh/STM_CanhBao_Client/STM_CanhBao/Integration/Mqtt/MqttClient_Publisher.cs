@@ -13,6 +13,7 @@ using MQTTnet.Protocol;
 using STM_CanhBao.Core;
 using STM_CanhBao.Core.Common;
 using STM_CanhBao.Core.Logging;
+using STM_CanhBao.Integration.Mqtt;
 
 namespace STM_CanhBao.Integration.Mqtt
 {
@@ -88,7 +89,7 @@ namespace STM_CanhBao.Integration.Mqtt
         {
             if (string.IsNullOrEmpty(clientID))
             {
-                clientID = "ClientPublisher_" + AppState.configs.GetSyncID();
+                clientID = "ClientPublisher_" + MqttClientId.GetSyncID();
             }
 
             try

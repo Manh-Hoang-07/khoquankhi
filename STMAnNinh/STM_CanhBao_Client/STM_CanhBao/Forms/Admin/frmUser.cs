@@ -12,6 +12,7 @@ using STM_CanhBao.Data.Repository;
 using STM_CanhBao.Models.Users;
 using STM_CanhBao.Core.Common;
 using STM_CanhBao.Core.Logging;
+using STM_CanhBao.Core.Security;
 
 namespace STM_CanhBao.Forms.Admin
 {
@@ -32,7 +33,7 @@ namespace STM_CanhBao.Forms.Admin
         {
             try
             {
-                roles = AppState.configs.ManageableRoles();
+                roles = AccessManager.ManageableRoles();
             }
             catch (Exception ex)
             {
@@ -44,7 +45,7 @@ namespace STM_CanhBao.Forms.Admin
                 cbxVaiTro.Items.Add(r.Name);
 
             // bảng quyền dựng từ tbl_permissions, chỉ xem (quyền do Vai trò quyết định)
-            try { dgvPermissions.Bind(AppState.configs.Repo.Rbac.GetPermissions().Where(p => Configuration.AppModules.Contains(p.Module)).ToList(), null); }
+            try { dgvPermissions.Bind(AppState.configs.Repo.Rbac.GetPermissions().Where(p => AccessManager.AppModules.Contains(p.Module)).ToList(), null); }
             catch (Exception ex) { AppLog.Add(LogType.Error, LogModule.UI, "Lỗi trong LoadRoles", ex); }
         }
 
@@ -80,7 +81,7 @@ namespace STM_CanhBao.Forms.Admin
                 txtDescription.Text = currentUser.Description;
                 cbxVaiTro.SelectedIndex = roles.FindIndex(r => r.Id == currentUser.IdNhomUser);   // cập nhật luôn 3 ô quyền
                 // chủ sở hữu không tự đổi vai trò của mình (tránh mất quyền quản trị cao nhất)
-                cbxVaiTro.Enabled = !(AppState.configs.IsOwner && currentUser.ID == AppState.configs.currentUser.ID);
+                cbxVaiTro.Enabled = !(AccessManager.IsOwner && currentUser.ID == AccessManager.currentUser.ID);
                 
                 // Disable login edit when editing
                 txtLogin.Enabled = false;
@@ -148,7 +149,7 @@ namespace STM_CanhBao.Forms.Admin
                 // Check duplicate login when adding new user
                 if (!isEditMode)
                 {
-                    User existingUser = AppState.configs.users.GetUserByLogin(txtLogin.Text);
+                    User existingUser = AccessManager.users.GetUserByLogin(txtLogin.Text);
                     if (existingUser != null)
                     {
                         MessageBox.Show("Tên đăng nhập đã tồn tại! Vui lòng chọn tên khác.", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
@@ -174,11 +175,11 @@ namespace STM_CanhBao.Forms.Admin
                 bool result = false;
                 if (isEditMode)
                 {
-                    result = AppState.configs.EditUser(currentUser, user);
+                    result = AccessManager.EditUser(currentUser, user);
                     if (result)
                     {
                         MessageBox.Show("Cập nhật người dùng thành công!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
-                        AppState.configs.LoadUser();
+                        AccessManager.LoadUser();
                         this.DialogResult = DialogResult.OK;
                         this.Close();
                     }
@@ -189,11 +190,11 @@ namespace STM_CanhBao.Forms.Admin
                 }
                 else
                 {
-                    result = AppState.configs.AddUser(user);
+                    result = AccessManager.AddUser(user);
                     if (result)
                     {
                         MessageBox.Show("Thêm người dùng thành công!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
-                        AppState.configs.LoadUser();
+                        AccessManager.LoadUser();
                         this.DialogResult = DialogResult.OK;
                         this.Close();
                     }

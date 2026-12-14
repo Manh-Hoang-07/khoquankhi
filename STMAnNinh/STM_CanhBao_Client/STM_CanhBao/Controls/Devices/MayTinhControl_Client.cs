@@ -19,6 +19,7 @@ using Configuration = STM_CanhBao.Core.Configuration;
 using STM_CanhBao.Models.Domain;
 using STM_CanhBao.Core.Common;
 using STM_CanhBao.Core.Logging;
+using STM_CanhBao.Core.Ui;
 
 namespace STM_CanhBao.Controls.Devices
 {
@@ -98,10 +99,10 @@ namespace STM_CanhBao.Controls.Devices
         // Chuỗi gốc dạng "CPU - 91%", "<tên> đang chạy"; thẻ tách thành cột nhãn và cột giá trị.
         private void ShowMetrics(string cpu, string ram, string download, string upload)
         {
-            AppState.configs.SetControlPropertyValue(lblCPU, "Text", CardText.Value(cpu));
-            AppState.configs.SetControlPropertyValue(lblRam, "Text", CardText.Value(ram));
-            AppState.configs.SetControlPropertyValue(lblNetworkDownload, "Text", CardText.Value(download));
-            AppState.configs.SetControlPropertyValue(lblNetworkUpload, "Text", CardText.Value(upload));
+            UiHelper.SetControlPropertyValue(lblCPU, "Text", CardText.Value(cpu));
+            UiHelper.SetControlPropertyValue(lblRam, "Text", CardText.Value(ram));
+            UiHelper.SetControlPropertyValue(lblNetworkDownload, "Text", CardText.Value(download));
+            UiHelper.SetControlPropertyValue(lblNetworkUpload, "Text", CardText.Value(upload));
         }
 
         private void ShowSoftware(string software1, string software2, string software3)
@@ -114,8 +115,8 @@ namespace STM_CanhBao.Controls.Devices
         private void ShowSoftwareRow(Label nameLabel, Label statusLabel, string line)
         {
             CardText.Software(line, out string name, out string status);
-            AppState.configs.SetControlPropertyValue(nameLabel, "Text", name);
-            AppState.configs.SetControlPropertyValue(statusLabel, "Text", status);
+            UiHelper.SetControlPropertyValue(nameLabel, "Text", name);
+            UiHelper.SetControlPropertyValue(statusLabel, "Text", status);
         }
 
         private void LayThongTinTuMQTTWorker_DoWork(object sender, DoWorkEventArgs e)
@@ -135,29 +136,29 @@ namespace STM_CanhBao.Controls.Devices
                         {
                             if (mayTinh_Object.trangThaiIP == 2)//ok
                             {
-                                AppState.configs.SetControlPropertyValue(picIO, "Image", STM_CanhBao.Properties.Resources.OK);
+                                UiHelper.SetControlPropertyValue(picIO, "Image", STM_CanhBao.Properties.Resources.OK);
                                 if (mayTinh_Object.isCoCanhBao)
                                 {
-                                    AppState.configs.SetControlPropertyValue(lblMaSoMay, "BackColor", Color.Red);
-                                    AppState.configs.SetControlPropertyValue(lblMaSoMay, "ForeColor", Color.Yellow);
+                                    UiHelper.SetControlPropertyValue(lblMaSoMay, "BackColor", Color.Red);
+                                    UiHelper.SetControlPropertyValue(lblMaSoMay, "ForeColor", Color.Yellow);
                                 }
                                 else
                                 {
-                                    AppState.configs.SetControlPropertyValue(lblMaSoMay, "BackColor", Color.LightGreen);
-                                    AppState.configs.SetControlPropertyValue(lblMaSoMay, "ForeColor", Color.Black);
+                                    UiHelper.SetControlPropertyValue(lblMaSoMay, "BackColor", Color.LightGreen);
+                                    UiHelper.SetControlPropertyValue(lblMaSoMay, "ForeColor", Color.Black);
                                 }
                                 
                             }
                             else if (mayTinh_Object.trangThaiIP == 1 || mayTinh_Object.isCoCanhBao)//loi
                             {
-                                AppState.configs.SetControlPropertyValue(picIO, "Image", STM_CanhBao.Properties.Resources.NG);
-                                AppState.configs.SetControlPropertyValue(lblMaSoMay, "BackColor", Color.Red);
-                                AppState.configs.SetControlPropertyValue(lblMaSoMay, "ForeColor", Color.Yellow);
+                                UiHelper.SetControlPropertyValue(picIO, "Image", STM_CanhBao.Properties.Resources.NG);
+                                UiHelper.SetControlPropertyValue(lblMaSoMay, "BackColor", Color.Red);
+                                UiHelper.SetControlPropertyValue(lblMaSoMay, "ForeColor", Color.Yellow);
 
                             }
                             else if (mayTinh_Object.trangThaiIP == 0)//chua lam gi
                             {
-                                AppState.configs.SetControlPropertyValue(picIO, "Image", STM_CanhBao.Properties.Resources.NA);
+                                UiHelper.SetControlPropertyValue(picIO, "Image", STM_CanhBao.Properties.Resources.NA);
 
                             }
                         }
@@ -171,7 +172,7 @@ namespace STM_CanhBao.Controls.Devices
                     if(lastEventXuLy.AddMinutes(1) <= DateTime.Now)
                     {
                         //đưa giá trị info về N/A
-                        AppState.configs.SetControlPropertyValue(picIO, "Image", STM_CanhBao.Properties.Resources.NA);
+                        UiHelper.SetControlPropertyValue(picIO, "Image", STM_CanhBao.Properties.Resources.NA);
 
                         ShowMetrics("CPU ...", "RAM ...", "Download ...", "Upload ...");
                         DiskListView.Show(pnlDisks, DiskListView.Lines(null, "SSD (C) ...", "DATA (D) ..."));
