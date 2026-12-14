@@ -270,6 +270,8 @@
     <Compile Include="Models\Domain\TuKyThuatObject.cs" />
     <Compile Include="Core\Common\AppState.cs" />
     <Compile Include="Core\Stores\ConnectionStore.cs" />
+    <Compile Include="Core\Stores\AppSettingsStore.cs" />
+    <Compile Include="Models\Settings\AppSettings.cs" />
     <Compile Include="Core\Startup\DatabaseStartup.cs" />
     <Compile Include="Forms\Setup\General\frmDatabaseSettings.cs">
       <SubType>Form</SubType>

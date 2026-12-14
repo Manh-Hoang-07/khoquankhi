@@ -25,23 +25,19 @@ using STM_CanhBao.Integration.Io;
 using STM_CanhBao.Core.Logging;
 using STM_CanhBao.Data.Connection;
 using STM_CanhBao.Core.Stores;
+using STM_CanhBao.Models.Settings;
 
 namespace STM_CanhBao.Core
 {
     public class Configuration
     {
-        // config file
-        private string appSettingFile = Application.StartupPath + @"\configFile\setting.config";
+        // setting.config của bản trước: chỉ đọc một lần để chuyển sang appsettings.json
+        private string legacySettingFile = Application.StartupPath + @"\configFile\setting.config";
 
         // information about Login
         public bool rememberLogin = true;
         public string login = "";
         public string password = "";   // mật khẩu ghi nhớ: dạng rõ chỉ trong bộ nhớ, trong file được mã hóa DPAPI (LocalSecret)
-
-        //tu dong đăng nhập
-        public bool isTuDongDangNhap = false;
-        public string tenDangNhap = "admin";
-        public string matKhau = "12345";
 
         public bool isPhanMemServer = false;
         public bool isDaySuKienLenMQTT = false;
@@ -107,160 +103,187 @@ namespace STM_CanhBao.Core
         #endregion
 
         #region app setting
-        // Load app setting file
+        /// <summary>Đọc appsettings.json. Chưa có file: chuyển từ setting.config cũ nếu có, không thì tạo mặc định.</summary>
         public void LoadAppSettingFile()
         {
-            // check file existance
-            if (File.Exists(appSettingFile))
+            if (!File.Exists(AppSettingsStore.FilePath))
             {
-                FileStream fs = null;
-                XmlTextReader xmlIn = null;
-
-                try
-                {
-                    // open file
-                    fs = new FileStream(appSettingFile, FileMode.Open);
-                    // create XML reader
-                    xmlIn = new XmlTextReader(fs);
-
-                    xmlIn.WhitespaceHandling = WhitespaceHandling.None;
-                    xmlIn.MoveToContent();
-
-                    // check for main node
-                    if (xmlIn.Name != "configuration")
-                    {
-                        AppLog.Add(LogType.Error, LogModule.App, "Can not find configuration node");
-                        throw new ApplicationException("");
-                    }
-
-                    // move to next node
-                    xmlIn.Read();
-                    if (xmlIn.NodeType == XmlNodeType.EndElement)
-                        xmlIn.Read();
-
-                    // check for remember login node
-                    if (xmlIn.Name != "RememberLogin")
-                        throw new ApplicationException("");
-
-                    // read setting
-                    rememberLogin = Convert.ToBoolean(xmlIn.GetAttribute("rememberLogin"));
-                    login = xmlIn.GetAttribute("login");
-                    password = LocalSecret.Unprotect(xmlIn.GetAttribute("passwordProtected"));
-
-                    // move to next node
-                    xmlIn.Read();
-                    if (xmlIn.NodeType == XmlNodeType.EndElement)
-                        xmlIn.Read();
-
-                    // check for remember login node
-                    if (xmlIn.Name != "Option")
-                        throw new ApplicationException("");
-
-                    // read setting
-                    isTuDongDangNhap = Convert.ToBoolean(xmlIn.GetAttribute("isTuDongDangNhap"));
-                    tenDangNhap = xmlIn.GetAttribute("tenDangNhap");
-                    matKhau = xmlIn.GetAttribute("matKhau");
-                    thoiGianCapNhatDuLieu = Convert.ToInt16(xmlIn.GetAttribute("thoiGianCapNhatDuLieu"));
-                    soBanGhiCapNhat = Convert.ToInt16(xmlIn.GetAttribute("soBanGhiCapNhat"));
-                    baoCaoChayMacDinh = Convert.ToInt16(xmlIn.GetAttribute("baoCaoChayMacDinh"));
-                    gioiHanSoLuotViPham = Convert.ToInt16(xmlIn.GetAttribute("gioiHanSoLuotViPham"));
-                    linkFolderDuLieuBienSo = xmlIn.GetAttribute("linkFolderDuLieuBienSo");
-                    isTuDongLinkAnhToiMayXuLy = Convert.ToBoolean(xmlIn.GetAttribute("isTuDongLinkAnhToiMayXuLy"));
-                    thoiGianChiaNhoTimKiem = Convert.ToInt16(xmlIn.GetAttribute("thoiGianChiaNhoTimKiem"));
-                    if (thoiGianChiaNhoTimKiem == 0)
-                        thoiGianChiaNhoTimKiem = 1;
-                    soBanGhiTrong1Trang = Convert.ToInt16(xmlIn.GetAttribute("soBanGhiTrong1Trang"));
-                    if (soBanGhiTrong1Trang < 6)
-                        soBanGhiTrong1Trang = 6;
-                    diaPhuong = xmlIn.GetAttribute("DiaPhuong");
-                    isPhanMemServer = Convert.ToBoolean(xmlIn.GetAttribute("isPhanMemServer"));
-                    isDaySuKienLenMQTT = Convert.ToBoolean(xmlIn.GetAttribute("isDaySuKienLenMQTT"));
-                    isKhoiDongLai = Convert.ToBoolean(xmlIn.GetAttribute("isKhoiDongLai"));
-                    ipMQTTServer = xmlIn.GetAttribute("ipMQTTServer");
-                    portMQTTServer = Convert.ToInt32(xmlIn.GetAttribute("portMQTTServer"));
-                    // move to next node
-                    xmlIn.Read();
-                    if (xmlIn.NodeType == XmlNodeType.EndElement)
-                        xmlIn.Read();
-
-                }
-                // catch any exceptions
-                catch (Exception ex)
-                {
-                    MessageBox.Show("Error while reading config file: " + ex.ToString());
-                    AppLog.Add(LogType.Error, LogModule.App, "Lỗi trong LoadAppSettingFile", ex);
-                }
-                finally
-                {
-                    if (xmlIn != null)
-                        xmlIn.Close();
-                }
+                ConvertLegacySettingFile();
+                return;
             }
-            else
+            try
             {
-                MessageBox.Show("Không tìm thấy file cấu hình hệ thống.", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                AppLog.Add(LogType.Error, LogModule.App, "The config file can not found.");
-                SaveAppSettingFile();
+                Apply(AppSettingsStore.Load());
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Không đọc được " + AppSettingsStore.FilePath + ": " + ex.Message, "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                AppLog.Add(LogType.Error, LogModule.App, "Lỗi trong LoadAppSettingFile", ex);
             }
         }
 
-        // save app setting file
         public void SaveAppSettingFile()
         {
             try
             {
-                // open file
-                FileStream fs = new FileStream(appSettingFile, FileMode.Create);
-                // create XML writer
-                XmlTextWriter xmlOut = new XmlTextWriter(fs, Encoding.UTF8);
-
-                // use indenting for readability
-                xmlOut.Formatting = Formatting.Indented;
-
-                // start document
-                xmlOut.WriteStartDocument();
-
-                // main node
-                xmlOut.WriteStartElement("configuration");
-
-                // remember login node
-                xmlOut.WriteStartElement("RememberLogin");
-                xmlOut.WriteAttributeString("rememberLogin", rememberLogin.ToString());
-                xmlOut.WriteAttributeString("login", login);
-                xmlOut.WriteAttributeString("passwordProtected", rememberLogin ? LocalSecret.Protect(password) : "");
-                xmlOut.WriteEndElement();
-
-                // option node
-                xmlOut.WriteStartElement("Option");
-                xmlOut.WriteAttributeString("isTuDongDangNhap", isTuDongDangNhap.ToString());
-                xmlOut.WriteAttributeString("tenDangNhap", tenDangNhap.ToString());
-                xmlOut.WriteAttributeString("matKhau", matKhau.ToString());
-                xmlOut.WriteAttributeString("thoiGianCapNhatDuLieu", thoiGianCapNhatDuLieu.ToString());
-                xmlOut.WriteAttributeString("soBanGhiCapNhat", soBanGhiCapNhat.ToString());
-                xmlOut.WriteAttributeString("baoCaoChayMacDinh", baoCaoChayMacDinh.ToString());
-                xmlOut.WriteAttributeString("gioiHanSoLuotViPham", gioiHanSoLuotViPham.ToString());
-                xmlOut.WriteAttributeString("linkFolderDuLieuBienSo", linkFolderDuLieuBienSo);
-                xmlOut.WriteAttributeString("isTuDongLinkAnhToiMayXuLy", isTuDongLinkAnhToiMayXuLy.ToString());
-                xmlOut.WriteAttributeString("thoiGianChiaNhoTimKiem", thoiGianChiaNhoTimKiem.ToString());
-                xmlOut.WriteAttributeString("soBanGhiTrong1Trang", soBanGhiTrong1Trang.ToString());
-                xmlOut.WriteAttributeString("DiaPhuong", diaPhuong);
-                xmlOut.WriteAttributeString("isPhanMemServer", isPhanMemServer.ToString());
-                xmlOut.WriteAttributeString("isDaySuKienLenMQTT", isDaySuKienLenMQTT.ToString());
-                xmlOut.WriteAttributeString("isKhoiDongLai", isKhoiDongLai.ToString());
-                xmlOut.WriteAttributeString("ipMQTTServer", ipMQTTServer);
-                xmlOut.WriteAttributeString("portMQTTServer", portMQTTServer.ToString());
-
-                xmlOut.WriteEndElement();
-
-                xmlOut.WriteEndElement();
-
-                // close file
-                xmlOut.Close();
+                AppSettingsStore.Save(ToSettings());
             }
             catch (Exception ex)
             {
-                MessageBox.Show(ex.ToString());
+                MessageBox.Show("Không ghi được " + AppSettingsStore.FilePath + ": " + ex.Message, "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 AppLog.Add(LogType.Error, LogModule.App, "Lỗi trong SaveAppSettingFile", ex);
+            }
+        }
+
+        void ConvertLegacySettingFile()
+        {
+            bool legacy = File.Exists(legacySettingFile);
+            if (legacy && !ReadLegacySettingFile()) return;
+            SaveAppSettingFile();
+            if (!legacy || !File.Exists(AppSettingsStore.FilePath)) return;
+            try
+            {
+                File.Delete(legacySettingFile + ".bak");
+                File.Move(legacySettingFile, legacySettingFile + ".bak");   // đổi tên để không ai sửa nhầm
+                AppLog.Add(LogType.Info, LogModule.App, "Đã chuyển setting.config sang appsettings.json");
+            }
+            catch (Exception ex)
+            {
+                AppLog.Add(LogType.Error, LogModule.App, "Không đổi tên được setting.config", ex);
+            }
+        }
+
+        void Apply(AppSettings s)
+        {
+            RememberLoginSettings remember = s.RememberLogin ?? new RememberLoginSettings();
+            MqttSettings mqtt = s.Mqtt ?? new MqttSettings();
+            rememberLogin = remember.Enabled;
+            login = remember.Login;
+            password = LocalSecret.Unprotect(remember.PasswordProtected);
+            thoiGianCapNhatDuLieu = s.RefreshSeconds;
+            soBanGhiCapNhat = s.RefreshRecordCount;
+            baoCaoChayMacDinh = s.DefaultReport;
+            gioiHanSoLuotViPham = s.ViolationLimit;
+            linkFolderDuLieuBienSo = s.PlateDataFolder;
+            isTuDongLinkAnhToiMayXuLy = s.AutoLinkImageToProcessingMachine;
+            thoiGianChiaNhoTimKiem = s.SearchSplitTime == 0 ? 1 : s.SearchSplitTime;
+            soBanGhiTrong1Trang = Math.Max(6, s.RecordsPerPage);
+            diaPhuong = s.Locality;
+            isPhanMemServer = s.ServerMode;
+            isKhoiDongLai = s.AutoRestart;
+            isDaySuKienLenMQTT = s.PublishEventsToMqtt;
+            ipMQTTServer = mqtt.Host;
+            portMQTTServer = mqtt.Port;
+        }
+
+        AppSettings ToSettings()
+        {
+            return new AppSettings
+            {
+                RefreshSeconds = thoiGianCapNhatDuLieu,
+                RefreshRecordCount = soBanGhiCapNhat,
+                DefaultReport = baoCaoChayMacDinh,
+                ViolationLimit = gioiHanSoLuotViPham,
+                PlateDataFolder = linkFolderDuLieuBienSo,
+                AutoLinkImageToProcessingMachine = isTuDongLinkAnhToiMayXuLy,
+                SearchSplitTime = thoiGianChiaNhoTimKiem,
+                RecordsPerPage = soBanGhiTrong1Trang,
+                Locality = diaPhuong,
+                ServerMode = isPhanMemServer,
+                AutoRestart = isKhoiDongLai,
+                PublishEventsToMqtt = isDaySuKienLenMQTT,
+                Mqtt = new MqttSettings { Host = ipMQTTServer, Port = portMQTTServer },
+                RememberLogin = new RememberLoginSettings
+                {
+                    Enabled = rememberLogin,
+                    Login = login,
+                    PasswordProtected = rememberLogin ? LocalSecret.Protect(password) : "",
+                },
+            };
+        }
+
+        bool ReadLegacySettingFile()
+        {
+            FileStream fs = null;
+            XmlTextReader xmlIn = null;
+
+            try
+            {
+                // open file
+                fs = new FileStream(legacySettingFile, FileMode.Open, FileAccess.Read);
+                // create XML reader
+                xmlIn = new XmlTextReader(fs);
+
+                xmlIn.WhitespaceHandling = WhitespaceHandling.None;
+                xmlIn.MoveToContent();
+
+                // check for main node
+                if (xmlIn.Name != "configuration")
+                {
+                    AppLog.Add(LogType.Error, LogModule.App, "Can not find configuration node");
+                    throw new ApplicationException("");
+                }
+
+                // move to next node
+                xmlIn.Read();
+                if (xmlIn.NodeType == XmlNodeType.EndElement)
+                    xmlIn.Read();
+
+                // check for remember login node
+                if (xmlIn.Name != "RememberLogin")
+                    throw new ApplicationException("");
+
+                // read setting
+                rememberLogin = Convert.ToBoolean(xmlIn.GetAttribute("rememberLogin"));
+                login = xmlIn.GetAttribute("login");
+                password = LocalSecret.Unprotect(xmlIn.GetAttribute("passwordProtected"));
+
+                // move to next node
+                xmlIn.Read();
+                if (xmlIn.NodeType == XmlNodeType.EndElement)
+                    xmlIn.Read();
+
+                // check for remember login node
+                if (xmlIn.Name != "Option")
+                    throw new ApplicationException("");
+
+                // read setting
+                thoiGianCapNhatDuLieu = Convert.ToInt16(xmlIn.GetAttribute("thoiGianCapNhatDuLieu"));
+                soBanGhiCapNhat = Convert.ToInt16(xmlIn.GetAttribute("soBanGhiCapNhat"));
+                baoCaoChayMacDinh = Convert.ToInt16(xmlIn.GetAttribute("baoCaoChayMacDinh"));
+                gioiHanSoLuotViPham = Convert.ToInt16(xmlIn.GetAttribute("gioiHanSoLuotViPham"));
+                linkFolderDuLieuBienSo = xmlIn.GetAttribute("linkFolderDuLieuBienSo");
+                isTuDongLinkAnhToiMayXuLy = Convert.ToBoolean(xmlIn.GetAttribute("isTuDongLinkAnhToiMayXuLy"));
+                thoiGianChiaNhoTimKiem = Convert.ToInt16(xmlIn.GetAttribute("thoiGianChiaNhoTimKiem"));
+                if (thoiGianChiaNhoTimKiem == 0)
+                    thoiGianChiaNhoTimKiem = 1;
+                soBanGhiTrong1Trang = Convert.ToInt16(xmlIn.GetAttribute("soBanGhiTrong1Trang"));
+                if (soBanGhiTrong1Trang < 6)
+                    soBanGhiTrong1Trang = 6;
+                diaPhuong = xmlIn.GetAttribute("DiaPhuong");
+                isPhanMemServer = Convert.ToBoolean(xmlIn.GetAttribute("isPhanMemServer"));
+                isDaySuKienLenMQTT = Convert.ToBoolean(xmlIn.GetAttribute("isDaySuKienLenMQTT"));
+                isKhoiDongLai = Convert.ToBoolean(xmlIn.GetAttribute("isKhoiDongLai"));
+                ipMQTTServer = xmlIn.GetAttribute("ipMQTTServer");
+                portMQTTServer = Convert.ToInt32(xmlIn.GetAttribute("portMQTTServer"));
+                // move to next node
+                xmlIn.Read();
+                if (xmlIn.NodeType == XmlNodeType.EndElement)
+                    xmlIn.Read();
+
+                return true;
+            }
+            // catch any exceptions
+            catch (Exception ex)
+            {
+                MessageBox.Show("Error while reading config file: " + ex.ToString());
+                AppLog.Add(LogType.Error, LogModule.App, "Lỗi đọc setting.config", ex);
+                return false;
+            }
+            finally
+            {
+                if (xmlIn != null)
+                    xmlIn.Close();
             }
         }
         #endregion
