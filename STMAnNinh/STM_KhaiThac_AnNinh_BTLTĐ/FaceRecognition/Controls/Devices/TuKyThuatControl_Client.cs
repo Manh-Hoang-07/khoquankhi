@@ -14,6 +14,7 @@ using STM_KhaiThac_AnNinh.Models.Mqtt;
 using STM_KhaiThac_AnNinh.Core.Common;
 using STM_KhaiThac_AnNinh.Core.Logging;
 using STM_KhaiThac_AnNinh.Core.Ui;
+using STM_KhaiThac_AnNinh.Core.Services;
 
 namespace STM_KhaiThac_AnNinh.Controls.Devices
 {
@@ -82,7 +83,7 @@ namespace STM_KhaiThac_AnNinh.Controls.Devices
             var usedModules = new List<IoModuleObject>();
             foreach (AlarmPointObject a in tuKyThuatObject.AlarmPoints)
             {
-                IoModuleObject m = AppState.configs.GetIoModule(a.IoModuleID);
+                IoModuleObject m = IoModuleService.GetIoModule(a.IoModuleID);
                 if (m != null && !usedModules.Contains(m)) usedModules.Add(m);
             }
             foreach (IoModuleObject m in usedModules)
@@ -96,7 +97,7 @@ namespace STM_KhaiThac_AnNinh.Controls.Devices
             // các điểm báo động
             foreach (AlarmPointObject a in tuKyThuatObject.AlarmPoints)
             {
-                IoModuleObject m = AppState.configs.GetIoModule(a.IoModuleID);
+                IoModuleObject m = IoModuleService.GetIoModule(a.IoModuleID);
                 var row = new ItemRow { Name = a.Name, Ip = m != null ? m.IP : "" };
                 AddRow(row, row.Name, ref y);
                 SetRow(row, Properties.Resources.NA, row.Name, Color.Black);

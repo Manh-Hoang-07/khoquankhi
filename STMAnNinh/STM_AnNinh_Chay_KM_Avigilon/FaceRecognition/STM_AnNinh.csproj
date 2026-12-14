@@ -341,7 +341,7 @@
     </Compile>
     <Compile Include="Data\Repository\IoModuleRepository.cs" />
     <Compile Include="Models\Domain\IoModuleObject.cs" />
-    <Compile Include="Core\Configuration\Devices\IoModules.cs" />
+    <Compile Include="Core\Services\IoModuleService.cs" />
     <Compile Include="Forms\Employees\frmDanhSachNguoiCB.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -714,7 +714,7 @@
     <Compile Include="Models\Domain\NhanVien.cs" />
     <Compile Include="Models\Domain\NhanVienCollection.cs" />
     <Compile Include="Core\Configuration\Configuration.cs" />
-    <Compile Include="Core\Configuration\Devices\CameraConfig.cs" />
+    <Compile Include="Core\Services\CameraSetupService.cs" />
     <Compile Include="Core\Security\TextCrypto.cs" />
     <Compile Include="Core\Services\EmployeeService.cs" />
     <Compile Include="Core\Services\MonitorPointService.cs" />

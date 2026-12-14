@@ -93,7 +93,7 @@ namespace STM_AnNinh.Forms.Main
                 {
                     AppState.configs.LayThongTinKhaiBao();
                     AppState.configs.LoadAppSettingFile();
-                    AppState.configs.LoadCameraConfigFile();
+                    CameraSetupService.LoadCameraConfigFile();
 
                     AppState.configs.ptdt_a = (double)(AppState.configs.nguongScoreCaoNhat * 100 - AppState.configs.nguongScoreThapNhat * 100) / (100 - 50);
                     AppState.configs.ptdt_b = (double)(AppState.configs.nguongScoreThapNhat * 100 - AppState.configs.ptdt_a * 50);

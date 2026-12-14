@@ -20,6 +20,7 @@ using STM_AnNinh.Forms.Setup.Devices;
 using STM_AnNinh.Core.Common;
 using STM_AnNinh.Core.Logging;
 using STM_AnNinh.Core.Security;
+using STM_AnNinh.Core.Services;
 
 namespace STM_AnNinh.Forms.Setup.General
 {
@@ -374,7 +375,7 @@ namespace STM_AnNinh.Forms.Setup.General
             DungCameraTruocKhiSua();
             int n = AppState.configs.cameras.Count + 1;
             AppState.configs.cameras.Add(TaoCameraTrong(n - 1));
-            AppState.configs.SaveCameraConfigFile();
+            CameraSetupService.SaveCameraConfigFile();
 
             HienThiDanhSachCamera();
 
@@ -414,7 +415,7 @@ namespace STM_AnNinh.Forms.Setup.General
                 return;
 
             AppState.configs.cameras.RemoveAt(index);
-            AppState.configs.SaveCameraConfigFile();
+            CameraSetupService.SaveCameraConfigFile();
             AppLog.Add(LogType.Info, LogModule.UI, "Đã xóa khỏi cấu hình", data: new { ten = ten });
 
             HienThiDanhSachCamera();
@@ -495,7 +496,7 @@ namespace STM_AnNinh.Forms.Setup.General
                 AppLog.Add(LogType.Error, LogModule.UI, "Xóa camera - cập nhật chỉ số tham chiếu lỗi", ex);
                 MessageBox.Show("Không cập nhật được dữ liệu tham chiếu camera (quyền mở cửa / cam toàn cảnh), đã hủy xóa camera.\n" + ex.Message,
                     "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
-                AppState.configs.LoadCameraConfigFile(); // hoàn lại các chỉnh sửa GPS trong bộ nhớ
+                CameraSetupService.LoadCameraConfigFile(); // hoàn lại các chỉnh sửa GPS trong bộ nhớ
                 return false;
             }
         }
@@ -538,7 +539,7 @@ namespace STM_AnNinh.Forms.Setup.General
                     return;
 
                 // lưu xuống DB trước khi ngắt camera: nếu thư viện video kẹt lúc ngắt thì cấu hình vừa nhập không mất
-                if (!AppState.configs.LuuCameraThayThe(index, banSao))
+                if (!CameraSetupService.LuuCameraThayThe(index, banSao))
                     return;
                 AppLog.Add(LogType.Info, LogModule.UI, "Đã lưu cấu hình Camera", data: new { cameraNo = (index + 1) });
 
@@ -546,7 +547,7 @@ namespace STM_AnNinh.Forms.Setup.General
                 {
                     CameraRepository.ChepCauHinh(banSao, AppState.configs.cameras[index]);
                     // nạp lại từ DB để bộ nhớ khớp với dữ liệu đã lưu
-                    AppState.configs.LoadCameraConfigFile();
+                    CameraSetupService.LoadCameraConfigFile();
                 };
 
                 string loiCamera = null;
@@ -708,7 +709,7 @@ namespace STM_AnNinh.Forms.Setup.General
                 AppState.configs.cameras[i].Enable = cameraRows[i].Check.Checked;
 
             // save (camera lưu cho máy đang chạy; đổi máy chỉ ghi connection.json, áp dụng sau khi khởi động lại)
-            AppState.configs.SaveCameraConfigFile();
+            CameraSetupService.SaveCameraConfigFile();
             AppState.configs.SaveAppSettingFile();
 
             // ô hiển thị: ghi sau khi lưu camera (camera mới đã có ID)
@@ -716,7 +717,7 @@ namespace STM_AnNinh.Forms.Setup.General
             for (int i = 0; i < cameraRows.Count && i < AppState.configs.cameras.Count; i++)
                 if (AppState.configs.cameras[i].ID > 0)
                     oHienThi[AppState.configs.cameras[i].ID] = cameraRows[i].O.SelectedIndex > 0 ? cameraRows[i].O.SelectedIndex - 1 : (int?)null;
-            if (!AppState.configs.LuuOHienThiCamera(oHienThi))
+            if (!CameraSetupService.LuuOHienThiCamera(oHienThi))
                 MessageBox.Show(this, "Không lưu được ô hiển thị của camera.", "Ô hiển thị", MessageBoxButtons.OK, MessageBoxIcon.Warning);
 
             AppState.configs.UpdateCapNhapThongTin();
@@ -725,7 +726,7 @@ namespace STM_AnNinh.Forms.Setup.General
             {
                 try
                 {
-                    AppState.configs.DoiMayXuLy(mayChon.Id);
+                    CameraSetupService.DoiMayXuLy(mayChon.Id);
                     MayXuLyMoi = mayChon.Id;
                     this.Close();
                 }
@@ -810,7 +811,7 @@ namespace STM_AnNinh.Forms.Setup.General
                     AppState.configs.ioDevices[index].NormalState = frm.IONormalState;
                     AppState.configs.ioDevices[index].Description = frm.Description;
 
-                    AppState.configs.SaveCameraConfigFile();
+                    CameraSetupService.SaveCameraConfigFile();
 
                     switch (index)
                     {

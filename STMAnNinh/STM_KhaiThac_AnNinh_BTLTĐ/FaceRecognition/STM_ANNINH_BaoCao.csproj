@@ -365,7 +365,7 @@
     <Compile Include="Forms\Setup\Devices\frmBoIOEdit.Designer.cs">
       <DependentUpon>frmBoIOEdit.cs</DependentUpon>
     </Compile>
-    <Compile Include="Core\Configuration\Devices\IoModules.cs" />
+    <Compile Include="Core\Services\IoModuleService.cs" />
     <Compile Include="Core\Localization\Lang.cs" />
     <EmbeddedResource Include="Core\Localization\en.tsv" />
     <Compile Include="Forms\Reports\Security\frmBaoCaoVuViecTracking2.cs">

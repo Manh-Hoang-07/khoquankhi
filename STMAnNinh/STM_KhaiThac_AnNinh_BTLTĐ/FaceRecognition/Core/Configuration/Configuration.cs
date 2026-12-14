@@ -41,6 +41,7 @@ using STM_KhaiThac_AnNinh.Core.Common;
 using STM_KhaiThac_AnNinh.Models.Settings;
 using STM_KhaiThac_AnNinh.Core.Logging;
 using STM_KhaiThac_AnNinh.Data.Connection;
+using STM_KhaiThac_AnNinh.Core.Services;
 
 namespace STM_KhaiThac_AnNinh.Core
 {
@@ -341,35 +342,12 @@ namespace STM_KhaiThac_AnNinh.Core
         #endregion
 
         #region Bộ IO, tủ kỹ thuật, máy tính giám sát (trạng thái thiết bị: dữ liệu cấu hình từ PostgreSQL, trạng thái nhận qua MQTT)
-        /// <summary>Danh sách bộ IO (khai báo ở STM_CanhBao_Server / STM_CanhBao_Client); tủ kỹ thuật chỉ tham chiếu.</summary>
-        public List<IoModuleObject> ioModules = new List<IoModuleObject>();
-
-        public IoModuleObject GetIoModule(int id)
-        {
-            return ioModules.FirstOrDefault(m => m.ID == id);
-        }
-
-        public void LoadIoModules()
-        {
-            try
-            {
-                var list = new List<IoModuleObject>();
-                foreach (IoModuleRecord r in Repo.IoModules.GetAll())
-                    list.Add(CabinetMap.ToObject(r));
-                ioModules = list;
-            }
-            catch (Exception ex)
-            {
-                AppLog.Add(LogType.Error, LogModule.App, "Error while loading table IoModules", ex);
-            }
-        }
-
         // load tủ kỹ thuật (kèm điểm báo động và camera); nạp bộ IO trước để tham chiếu
         public void LoadTuKyThuat()
         {
             try
             {
-                LoadIoModules();
+                IoModuleService.LoadIoModules();
                 var loaded = new TuKyThuatCollection();   // tải vào danh sách mới, xong mới thay: giao diện đang duyệt danh sách cũ không bị lỗi
                 foreach (CabinetDetail d in Repo.Cabinets.GetAllWithDevices())
                     loaded.Add(CabinetMap.ToObject(d));

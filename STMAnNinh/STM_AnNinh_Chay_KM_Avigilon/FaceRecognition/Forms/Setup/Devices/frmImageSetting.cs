@@ -524,8 +524,8 @@ namespace STM_AnNinh.Forms.Setup.Devices
                     currentCamera.RecognitionRegionColor = Color.Orange;
                     currentCamera.MotionPolygonColor = Color.Orange;        // sử dụng cho vùng cấm
 
-                    AppState.configs.SaveCameraConfigFile();
-                    AppState.configs.LoadCameraConfigFile();
+                    CameraSetupService.SaveCameraConfigFile();
+                    CameraSetupService.LoadCameraConfigFile();
 
                     btnSaveImageSetting.Enabled = false;
 
@@ -611,7 +611,7 @@ namespace STM_AnNinh.Forms.Setup.Devices
 
                         currentCamera.LPRRegions = currentCamera.GetLPRRegions(rects);
 
-                        AppState.configs.SaveCameraConfigFile();
+                        CameraSetupService.SaveCameraConfigFile();
                     }
                 }
             }
@@ -1036,8 +1036,8 @@ namespace STM_AnNinh.Forms.Setup.Devices
                         rects = null;
                     currentCamera.MotionRegions = currentCamera.GetMotionRegions(rects);
 
-                    AppState.configs.SaveCameraConfigFile();
-                    AppState.configs.LoadCameraConfigFile();
+                    CameraSetupService.SaveCameraConfigFile();
+                    CameraSetupService.LoadCameraConfigFile();
                 }
             }
         }

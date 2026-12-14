@@ -7,6 +7,7 @@ using STM_KhaiThac_AnNinh;
 using STM_KhaiThac_AnNinh.Data.Repository;
 using STM_KhaiThac_AnNinh.Models.Domain;
 using STM_KhaiThac_AnNinh.Core.Common;
+using STM_KhaiThac_AnNinh.Core.Services;
 
 namespace STM_KhaiThac_AnNinh.Forms.Setup.Devices
 {
@@ -28,7 +29,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Setup.Devices
             Lang.Apply(this);
             module = m;
 
-            mau = AppState.configs.GetIoModuleTypes();
+            mau = IoModuleService.GetIoModuleTypes();
             cboMau.Items.AddRange(mau.Cast<object>().ToArray());
             NapCongCom(m != null && m.IsSerial ? m.ComPort : 0);
 
@@ -197,7 +198,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Setup.Devices
             };
             if (m.Name == "") m.Name = Lang.T("Bộ IO ") + m.Endpoint;
 
-            string loi = AppState.configs.SaveIoModule(m);
+            string loi = IoModuleService.SaveIoModule(m);
             if (loi != null)
             {
                 lblLoi.Text = loi;

@@ -6,6 +6,14 @@ using STM_AnNinh.Forms.Main;
 using STM_AnNinh.Models.Domain;
 using STM_AnNinh.Controls.Common;
 using STM_AnNinh.Core.Common;
+using STM_AnNinh.Core;
+using STM_AnNinh.Core.Logging;
+using STM_AnNinh.Core.Security;
+using STM_AnNinh.Core.Services;
+using STM_AnNinh.Data.Connection;
+using STM_AnNinh.Data.Repository;
+using STM_AnNinh.Models.Users;
+using STM_AnNinh.Models.Settings;
 
 namespace STM_AnNinh.Forms.Setup.Devices
 {
@@ -29,13 +37,13 @@ namespace STM_AnNinh.Forms.Setup.Devices
 
         private void frmBoIO_Load(object sender, EventArgs e)
         {
-            AppState.configs.LoadIoModules();
+            IoModuleService.LoadIoModules();
             HienThi();
         }
 
         private void HienThi()
         {
-            AppState.configs.DisplayIoModules(dgv);
+            DisplayIoModules(dgv);
             ListFilter.Apply(dgv, txtSearch.Text);
             dgv.ClearSelection();
         }
@@ -54,7 +62,7 @@ namespace STM_AnNinh.Forms.Setup.Devices
         {
             if (rowIndex < 0) return null;
             int id = Convert.ToInt32(dgv.Rows[rowIndex].Cells[colId.Index].Value);
-            return AppState.configs.GetIoModule(id);
+            return IoModuleService.GetIoModule(id);
         }
 
         private void btnThemMoi_Click(object sender, EventArgs e)
@@ -64,7 +72,7 @@ namespace STM_AnNinh.Forms.Setup.Devices
                 if (frm.ShowDialog(this) == DialogResult.OK)
                 {
                     isCoThayDoi = true;
-                    AppState.configs.LoadIoModules();
+                    IoModuleService.LoadIoModules();
                     HienThi();
                     ThongBao("Đã thêm bộ IO.", false);
                 }
@@ -80,7 +88,7 @@ namespace STM_AnNinh.Forms.Setup.Devices
                 if (frm.ShowDialog(this) == DialogResult.OK)
                 {
                     isCoThayDoi = true;
-                    AppState.configs.LoadIoModules();
+                    IoModuleService.LoadIoModules();
                     HienThi();
                     ThongBao("Đã lưu thay đổi.", false);
                 }
@@ -95,11 +103,11 @@ namespace STM_AnNinh.Forms.Setup.Devices
             frm.Message = "Bạn muốn xóa bộ IO \"" + m.ToString() + "\"?";
             if (frm.ShowDialog() != DialogResult.OK) return;
 
-            string loi = AppState.configs.DeleteIoModule(m);
+            string loi = IoModuleService.DeleteIoModule(m);
             if (loi == null)
             {
                 isCoThayDoi = true;
-                AppState.configs.LoadIoModules();
+                IoModuleService.LoadIoModules();
                 HienThi();
                 ThongBao("Đã xóa bộ IO.", false);
             }
@@ -125,6 +133,26 @@ namespace STM_AnNinh.Forms.Setup.Devices
         private void btnDong_Click(object sender, EventArgs e)
         {
             this.Close();
+        }
+
+        private void DisplayIoModules(DataGridView dataGridView)
+        {
+            try
+            {
+                dataGridView.Rows.Clear();
+                Color backColor = Color.White;
+                for (int i = 0; i < IoModuleService.ioModules.Count; i++)
+                {
+                    IoModuleObject m = IoModuleService.ioModules[i];
+                    dataGridView.Rows.Add((i + 1).ToString(), m.ID.ToString(), m.Name, m.Endpoint, m.ModuleType, m.ChannelCount + " / " + m.DoCount);
+                    backColor = i % 2 == 0 ? Color.Beige : Color.White;
+                    dataGridView.Rows[i].DefaultCellStyle.BackColor = backColor;
+                }
+            }
+            catch (Exception ex)
+            {
+                AppLog.Add(LogType.Error, LogModule.Io, "Error while display IoModules", ex);
+            }
         }
     }
 }

@@ -6,6 +6,7 @@ using System.Windows.Forms;
 using STM_AnNinh.Data.Repository;
 using STM_AnNinh.Models.Domain;
 using STM_AnNinh.Core.Common;
+using STM_AnNinh.Core.Services;
 
 namespace STM_AnNinh.Forms.Setup.Devices
 {
@@ -26,7 +27,7 @@ namespace STM_AnNinh.Forms.Setup.Devices
             InitializeComponent();
             module = m;
 
-            mau = AppState.configs.GetIoModuleTypes();
+            mau = IoModuleService.GetIoModuleTypes();
             cboMau.Items.AddRange(mau.Cast<object>().ToArray());
             NapCongCom(m != null && m.IsSerial ? m.ComPort : 0);
 
@@ -195,7 +196,7 @@ namespace STM_AnNinh.Forms.Setup.Devices
             };
             if (m.Name == "") m.Name = "Bộ IO " + m.Endpoint;
 
-            string loi = AppState.configs.SaveIoModule(m);
+            string loi = IoModuleService.SaveIoModule(m);
             if (loi != null)
             {
                 lblLoi.Text = loi;

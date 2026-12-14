@@ -316,7 +316,7 @@ namespace STM_AnNinh.Core
         {
             try
             {
-                LoadCameraConfigFile();
+                CameraSetupService.LoadCameraConfigFile();
                 MonitorPointService.LoadDiemGS();
 
                 LoadAppSettingFile();

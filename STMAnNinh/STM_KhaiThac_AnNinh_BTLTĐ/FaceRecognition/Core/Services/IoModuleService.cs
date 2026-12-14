@@ -7,13 +7,43 @@ using STM_KhaiThac_AnNinh.Data.Repository;
 using STM_KhaiThac_AnNinh.Models.Domain;
 using STM_KhaiThac_AnNinh;
 using STM_KhaiThac_AnNinh.Core.Logging;
+using STM_KhaiThac_AnNinh.Core;
+using STM_KhaiThac_AnNinh.Core.Common;
+using STM_KhaiThac_AnNinh.Core.Security;
+using STM_KhaiThac_AnNinh.Core.Services;
+using STM_KhaiThac_AnNinh.Data.Connection;
+using STM_KhaiThac_AnNinh.Models.Users;
+using STM_KhaiThac_AnNinh.Models.Settings;
 
-namespace STM_KhaiThac_AnNinh.Core
+namespace STM_KhaiThac_AnNinh.Core.Services
 {
-    public partial class Configuration
+    public static class IoModuleService
     {
+        /// <summary>Danh sách bộ IO (khai báo ở STM_CanhBao_Server / STM_CanhBao_Client); tủ kỹ thuật chỉ tham chiếu.</summary>
+        public static List<IoModuleObject> ioModules = new List<IoModuleObject>();
+
+        public static IoModuleObject GetIoModule(int id)
+        {
+            return ioModules.FirstOrDefault(m => m.ID == id);
+        }
+
+        public static void LoadIoModules()
+        {
+            try
+            {
+                var list = new List<IoModuleObject>();
+                foreach (IoModuleRecord r in AppState.configs.Repo.IoModules.GetAll())
+                    list.Add(CabinetMap.ToObject(r));
+                ioModules = list;
+            }
+            catch (Exception ex)
+            {
+                AppLog.Add(LogType.Error, LogModule.App, "Error while loading table IoModules", ex);
+            }
+        }
+
         /// <summary>Thêm (ID &lt;= 0) hoặc sửa bộ IO. Trả null nếu thành công, ngược lại là thông báo lỗi cho người dùng.</summary>
-        public string SaveIoModule(IoModuleObject m)
+        public static string SaveIoModule(IoModuleObject m)
         {
             if (m.IsSerial)
             {
@@ -32,18 +62,18 @@ namespace STM_KhaiThac_AnNinh.Core
             if (m.DiAddress < 1 || m.DoAddress < 1) return Lang.T("Địa chỉ đầu vào / đầu ra tính từ 1.");
             try
             {
-                if (m.IsSerial ? Repo.IoModules.ComExists(m.ComPort, m.UnitId, m.ID > 0 ? m.ID : 0)
-                               : Repo.IoModules.IpExists(m.IP, m.Port, m.ID > 0 ? m.ID : 0))
+                if (m.IsSerial ? AppState.configs.Repo.IoModules.ComExists(m.ComPort, m.UnitId, m.ID > 0 ? m.ID : 0)
+                               : AppState.configs.Repo.IoModules.IpExists(m.IP, m.Port, m.ID > 0 ? m.ID : 0))
                     return m.IsSerial ? Lang.T("Cổng COM và địa chỉ thiết bị này đã có trong danh sách bộ IO.") : Lang.T("IP này đã có trong danh sách bộ IO.");
 
                 IoModuleRecord rec = CabinetMap.ToRecord(m);
                 if (m.ID > 0)
                 {
-                    if (!Repo.IoModules.Update(rec)) return Lang.T("Không tìm thấy bộ IO để sửa.");
+                    if (!AppState.configs.Repo.IoModules.Update(rec)) return Lang.T("Không tìm thấy bộ IO để sửa.");
                 }
                 else
                 {
-                    m.ID = (int)Repo.IoModules.Insert(rec);
+                    m.ID = (int)AppState.configs.Repo.IoModules.Insert(rec);
                 }
                 return null;
             }
@@ -55,17 +85,17 @@ namespace STM_KhaiThac_AnNinh.Core
         }
 
         /// <summary>Xóa bộ IO. Trả null nếu thành công; không cho xóa khi còn điểm báo động đang dùng.</summary>
-        public string DeleteIoModule(IoModuleObject m)
+        public static string DeleteIoModule(IoModuleObject m)
         {
             try
             {
-                int alarms = Repo.IoModules.CountAlarmPoints(m.ID);
+                int alarms = AppState.configs.Repo.IoModules.CountAlarmPoints(m.ID);
                 if (alarms > 0)
-                    return Lang.T("Không xóa được: ") + alarms + Lang.T(" điểm báo động của ") + Repo.IoModules.CountCabinets(m.ID) + Lang.T(" tủ đang dùng bộ IO này. Chuyển hoặc xóa các điểm báo động đó ở form Tủ kỹ thuật trước.");
-                int loa = Repo.IoModules.CountSpeakerRelays(m.ID);
+                    return Lang.T("Không xóa được: ") + alarms + Lang.T(" điểm báo động của ") + AppState.configs.Repo.IoModules.CountCabinets(m.ID) + Lang.T(" tủ đang dùng bộ IO này. Chuyển hoặc xóa các điểm báo động đó ở form Tủ kỹ thuật trước.");
+                int loa = AppState.configs.Repo.IoModules.CountSpeakerRelays(m.ID);
                 if (loa > 0)
                     return Lang.T("Không xóa được: ") + loa + Lang.T(" loại cảnh báo đang bật loa qua bộ IO này. Đổi ở CMS-AIS (Tùy chọn → Gửi cảnh báo qua loa → Thiết lập) trước.");
-                Repo.IoModules.Delete(m.ID);
+                AppState.configs.Repo.IoModules.Delete(m.ID);
                 return null;
             }
             catch (Exception ex)
@@ -76,9 +106,9 @@ namespace STM_KhaiThac_AnNinh.Core
         }
 
         /// <summary>Danh mục mẫu bộ IO (tbl_io_module_types) để điền sẵn thông số; rỗng nếu chưa có hoặc lỗi.</summary>
-        public List<IoModuleTypeRecord> GetIoModuleTypes()
+        public static List<IoModuleTypeRecord> GetIoModuleTypes()
         {
-            try { return Repo.IoModules.GetTypes(); }
+            try { return AppState.configs.Repo.IoModules.GetTypes(); }
             catch (Exception ex)
             {
                 AppLog.Add(LogType.Error, LogModule.Io, "Error while loading IoModuleTypes", ex);
@@ -86,24 +116,5 @@ namespace STM_KhaiThac_AnNinh.Core
             }
         }
 
-        public void DisplayIoModules(DataGridView dataGridView)
-        {
-            try
-            {
-                dataGridView.Rows.Clear();
-                Color backColor = Color.White;
-                for (int i = 0; i < ioModules.Count; i++)
-                {
-                    IoModuleObject m = ioModules[i];
-                    dataGridView.Rows.Add((i + 1).ToString(), m.ID.ToString(), m.Name, m.Endpoint, m.ModuleType, m.ChannelCount + " / " + m.DoCount);
-                    backColor = i % 2 == 0 ? Color.Beige : Color.White;
-                    dataGridView.Rows[i].DefaultCellStyle.BackColor = backColor;
-                }
-            }
-            catch (Exception ex)
-            {
-                AppLog.Add(LogType.Error, LogModule.Io, "Error while display IoModules", ex);
-            }
-        }
     }
 }

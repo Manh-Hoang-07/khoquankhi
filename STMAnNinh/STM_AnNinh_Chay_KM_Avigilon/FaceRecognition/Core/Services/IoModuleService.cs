@@ -6,22 +6,29 @@ using System.Windows.Forms;
 using STM_AnNinh.Data.Repository;
 using STM_AnNinh.Models.Domain;
 using STM_AnNinh.Core.Logging;
+using STM_AnNinh.Core;
+using STM_AnNinh.Core.Common;
+using STM_AnNinh.Core.Security;
+using STM_AnNinh.Core.Services;
+using STM_AnNinh.Data.Connection;
+using STM_AnNinh.Models.Users;
+using STM_AnNinh.Models.Settings;
 
-namespace STM_AnNinh.Core
+namespace STM_AnNinh.Core.Services
 {
-    public partial class Configuration
+    public static class IoModuleService
     {
-        IoModuleRepository IoModuleRepo { get { return new IoModuleRepository(db); } }
+        static IoModuleRepository IoModuleRepo { get { return new IoModuleRepository(AppState.configs.db); } }
 
         /// <summary>Danh sách bộ IO dùng chung cả hệ thống (tbl_io_modules), giống màn Bộ IO của CMS-AIS_TT_ThietBi.</summary>
-        public List<IoModuleObject> ioModules = new List<IoModuleObject>();
+        public static List<IoModuleObject> ioModules = new List<IoModuleObject>();
 
-        public IoModuleObject GetIoModule(int id)
+        public static IoModuleObject GetIoModule(int id)
         {
             return ioModules.FirstOrDefault(m => m.ID == id);
         }
 
-        public void LoadIoModules()
+        public static void LoadIoModules()
         {
             try
             {
@@ -36,7 +43,7 @@ namespace STM_AnNinh.Core
             }
         }
         /// <summary>Thêm (ID &lt;= 0) hoặc sửa bộ IO. Trả null nếu thành công, ngược lại là thông báo lỗi cho người dùng.</summary>
-        public string SaveIoModule(IoModuleObject m)
+        public static string SaveIoModule(IoModuleObject m)
         {
             if (m.IsSerial)
             {
@@ -78,7 +85,7 @@ namespace STM_AnNinh.Core
         }
 
         /// <summary>Xóa bộ IO. Trả null nếu thành công; không cho xóa khi còn điểm báo động đang dùng.</summary>
-        public string DeleteIoModule(IoModuleObject m)
+        public static string DeleteIoModule(IoModuleObject m)
         {
             try
             {
@@ -99,7 +106,7 @@ namespace STM_AnNinh.Core
         }
 
         /// <summary>Danh mục mẫu bộ IO (tbl_io_module_types) để điền sẵn thông số; rỗng nếu chưa có hoặc lỗi.</summary>
-        public List<IoModuleTypeRecord> GetIoModuleTypes()
+        public static List<IoModuleTypeRecord> GetIoModuleTypes()
         {
             try { return IoModuleRepo.GetTypes(); }
             catch (Exception ex)
@@ -109,24 +116,5 @@ namespace STM_AnNinh.Core
             }
         }
 
-        public void DisplayIoModules(DataGridView dataGridView)
-        {
-            try
-            {
-                dataGridView.Rows.Clear();
-                Color backColor = Color.White;
-                for (int i = 0; i < ioModules.Count; i++)
-                {
-                    IoModuleObject m = ioModules[i];
-                    dataGridView.Rows.Add((i + 1).ToString(), m.ID.ToString(), m.Name, m.Endpoint, m.ModuleType, m.ChannelCount + " / " + m.DoCount);
-                    backColor = i % 2 == 0 ? Color.Beige : Color.White;
-                    dataGridView.Rows[i].DefaultCellStyle.BackColor = backColor;
-                }
-            }
-            catch (Exception ex)
-            {
-                AppLog.Add(LogType.Error, LogModule.Io, "Error while display IoModules", ex);
-            }
-        }
     }
 }
