@@ -45,6 +45,11 @@ Cùng tên thư mục và cách phân loại với Avigilon / Khai thác. Namesp
 | Thư mục | Chứa |
 |---|---|
 | `Core/Common/` | `AppState`, `Enums`, `StaticPool`, `Win32` |
+| `Core/Common/` (thêm) | `ErrorReporter`: tầng xử lý báo lỗi qua đây |
+| `Core/Security/` | `AccessManager`: người dùng, vai trò, mật khẩu |
+| `Core/Services/` | `IoModuleService`, `CabinetService`, `ComputerService` |
+| `Core/Ui/` (thêm) · `Integration/Mqtt/` (thêm) | `UiHelper` · `MqttClientId` |
+| `Data/Connection/` | `AppDatabase`: kết nối chính, dùng qua `AppState.Database` |
 | `Core/Ui/` | `ExtensionMethod`, `RowIcons` |
 | `Core/Reports/` | `PrintDGV_Direct`, `PrintDGV_Direct_ThongKe`, `PrintInfo` |
 | `Controls/Common/` | `AnalogClockNew`, `AppTheme`, `PermissionMatrix` |

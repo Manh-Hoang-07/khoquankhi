@@ -39,7 +39,7 @@ STM_Monitor/
 ├─ Resources/             ảnh nhúng (LOGO_BB_1, ASE201E, ASM200E)
 │
 ├─ Core/
-│  ├─ Configuration/      class Configuration (sẽ chia partial ở giai đoạn 4)
+│  ├─ Configuration/      class Configuration: chỉ cấu hình (đọc / ghi file, giá trị đang dùng)
 │  ├─ AppState.cs         kho cấu hình dùng chung: AppState.configs
 │  └─ Win32 · RecycleController · LogColor
 ├─ Data/
@@ -62,6 +62,11 @@ Cùng tên thư mục và cách phân loại với Avigilon / Khai thác. Namesp
 | Thư mục | Chứa |
 |---|---|
 | `Core/Common/` | `AppState`, `Win32` |
+| `Core/Common/` (thêm) | `ErrorReporter`: tầng xử lý báo lỗi qua đây |
+| `Core/Monitoring/` | `ProcessMonitor`: kiểm tra phần mềm đang chạy / bị treo |
+| `Core/Storage/` · `Ui/` (thêm) | `DiskHelper` · `UiHelper` |
+| `Integration/Camera/` | `InfraredControl`: bật / tắt đèn hồng ngoại |
+| `Data/Connection/` | `AppDatabase`: kết nối chính, dùng qua `AppState.Database` |
 | `Core/Storage/` · `Ui/` · `Machine/` | `RecycleController` · `LogColor` · `MachineHardware` |
 | `Models/Results/` | `LPR_Info`, `BienSoLuuES_CoTimeZone` |
 | `Models/Settings/` | `LinkCGIAxis`, `NodeElastic`, `ObjectDongBoThoiGianCam` |
@@ -87,7 +92,7 @@ Cùng tên thư mục và cách phân loại với Avigilon / Khai thác. Namesp
 
 ## 6. Hướng phụ thuộc
 
-Mong muốn: `Forms → Core → Data → Models`. Hiện `Core/Configuration` dùng `Data.Repository` và `Models` (hợp lệ). Phần logic dọn file, backup ES, đồng bộ giờ camera đang nằm trong `MainForm`; giai đoạn 4 tách sang `Core/` và `Integration/`.
+Mong muốn: `Forms → Core → Data → Models`. Phần logic dọn file, backup ES, đồng bộ giờ camera đang nằm trong `MainForm`; giai đoạn 4 tách sang `Core/` và `Integration/`.
 
 ## Việc còn tồn
 

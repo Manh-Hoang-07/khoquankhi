@@ -44,7 +44,7 @@ STM_CanhBao/
 ├─ Resources/             ảnh, icon nhúng vào app
 │
 ├─ Core/                  lõi dùng chung
-│  ├─ Configuration/      class Configuration (sẽ chia partial ở giai đoạn 4)
+│  ├─ Configuration/      class Configuration: chỉ cấu hình (đọc / ghi file, giá trị đang dùng)
 │  ├─ AppState.cs         kho cấu hình dùng chung: AppState.configs
 │  └─ Enums (+ DTO MQTT) · StaticPool · Win32 · ExtensionMethod · RowIcons · PrintDGV_Direct* · PrintInfo
 ├─ Data/
@@ -74,6 +74,11 @@ Cùng tên thư mục và cách phân loại với Avigilon / Khai thác. Namesp
 | Thư mục | Chứa |
 |---|---|
 | `Core/Common/` | `AppState`, `Enums`, `StaticPool`, `Win32` |
+| `Core/Common/` (thêm) | `ErrorReporter`: tầng xử lý báo lỗi qua đây |
+| `Core/Security/` | `AccessManager`: người dùng, vai trò, mật khẩu |
+| `Core/Services/` | `IoModuleService`, `CabinetService`, `ComputerService` |
+| `Core/Ui/` (thêm) · `Integration/Mqtt/` (thêm) | `UiHelper` · `MqttClientId` |
+| `Data/Connection/` | `AppDatabase`: kết nối chính, dùng qua `AppState.Database` |
 | `Core/Ui/` | `ExtensionMethod`, `RowIcons` |
 | `Core/Reports/` | `PrintDGV_Direct`, `PrintDGV_Direct_ThongKe`, `PrintInfo` |
 | `Controls/Common/` | `AnalogClockNew`, `AppTheme`, `PermissionMatrix` |
@@ -120,7 +125,6 @@ Mong muốn: `Forms → Controls / Integration → Core → Data → Models`.
 Kho cấu hình dùng chung là `AppState.configs` (Core), không còn `MainForm.configs`, nên `Controls`, `Integration`, `Models` không phải `using` lên `Forms`.
 
 Còn lại (chủ ý, sẽ xử lý dần):
-- `Core/Configuration` `using` `Integration` và `Integration.Mqtt` (giữ client MQTT, IoModuleHub).
 - `Forms/Admin/frmLogin`, `Forms/Setup/frmBoIO`, `frmMayTinhGiamSats`, `frmTuKyThuats` dùng `frmMessage`/`frmQuestion` ở `Forms.Main` (cùng tầng Forms, hợp lệ).
 - `Models/Domain` (DiemGiamSat) `using` `Core` vì enum `TenLoaiGiamSat` nằm trong `Core/Common/Enums.cs`.
 - `Enums.cs` còn chứa các DTO MQTT (`MQTT_TuKyThuat_Object`...). Giai đoạn sau tách ra `Models/Mqtt/` (DTO) và để enum ở `Models`, khi đó `Models` không còn phụ thuộc `Core`.
