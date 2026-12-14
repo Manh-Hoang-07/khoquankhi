@@ -264,6 +264,22 @@
     <Compile Include="Models\Domain\TuKyThuatCollection.cs" />
     <Compile Include="Models\Domain\TuKyThuatObject.cs" />
     <Compile Include="Core\Common\AppState.cs" />
+    <Compile Include="Core\Stores\ConnectionStore.cs" />
+    <Compile Include="Core\Stores\AppSettingsStore.cs" />
+    <Compile Include="Models\Settings\AppSettings.cs" />
+    <Compile Include="Core\Startup\DatabaseStartup.cs" />
+    <Compile Include="Forms\Setup\General\frmDatabaseSettings.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\Setup\General\frmDatabaseSettings.Designer.cs">
+      <DependentUpon>frmDatabaseSettings.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\Setup\General\frmDatabaseWaiting.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\Setup\General\frmDatabaseWaiting.Designer.cs">
+      <DependentUpon>frmDatabaseWaiting.cs</DependentUpon>
+    </Compile>
     <Compile Include="Core\Common\Enums.cs" />
     <Compile Include="Forms\Setup\Devices\frmTuKyThuats.cs">
       <SubType>Form</SubType>

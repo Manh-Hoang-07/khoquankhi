@@ -9,6 +9,7 @@ using SilverSea.Untilities;
 using STM_CanhBao.Core;
 using STM_CanhBao.Forms.Main;
 using STM_CanhBao.Core.Common;
+using STM_CanhBao.Core.Startup;
 
 namespace STM_CanhBao
 {
@@ -38,6 +39,13 @@ namespace STM_CanhBao
             bool ownmutex;
             using (Mutex mutex = new Mutex(true, Application.ProductName, out ownmutex))
             {
+                // tự mở lại sau khi đổi cấu hình: chờ bản cũ thoát hẳn
+                bool restarting = Array.IndexOf(Environment.GetCommandLineArgs(), DatabaseStartup.RestartArgument) >= 0;
+                if (!ownmutex && restarting)
+                {
+                    try { ownmutex = mutex.WaitOne(TimeSpan.FromSeconds(30)); }
+                    catch (AbandonedMutexException) { ownmutex = true; }
+                }
                 if (ownmutex)
                 {
                     // get current system setting as: dateSeparator, shortDateFormat, timeSeparator, ....
@@ -52,9 +60,15 @@ namespace STM_CanhBao
                     //RunType rt = register.ShowDialog();
                     //if (rt != RunType.Expired)
                     {       
-                        frmDelayStartLane frm = new frmDelayStartLane();
-                        frm.TimeDelay = Configuration.timeDemNguoc; //giay
-                        if (frm.ShowDialog() == DialogResult.OK)
+                        bool start = restarting;   // tự mở lại thì không đếm ngược
+                        if (!start)
+                        {
+                            frmDelayStartLane frm = new frmDelayStartLane();
+                            frm.TimeDelay = Configuration.timeDemNguoc; //giay
+                            start = frm.ShowDialog() == DialogResult.OK;
+                        }
+                        // chưa có kết nối CSDL thì mở form nhập, chưa kết nối được thì chờ
+                        if (start && DatabaseStartup.Run())
                         {
                             // run app
                             Application.Run(new MainForm());
