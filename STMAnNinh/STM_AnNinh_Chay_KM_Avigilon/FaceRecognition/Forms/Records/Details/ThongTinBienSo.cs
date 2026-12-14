@@ -16,6 +16,7 @@ using STM_AnNinh.Forms.Records.Alerts;
 using STM_AnNinh.Forms.Reports.Common;
 using STM_AnNinh.Core.Common;
 using STM_AnNinh.Core.Logging;
+using STM_AnNinh.Core.Security;
 
 namespace STM_AnNinh.Forms.Records.Details
 {
@@ -244,7 +245,7 @@ namespace STM_AnNinh.Forms.Records.Details
         {
             try
             {
-                if (AppState.configs.currentUser == null)
+                if (AccessManager.currentUser == null)
                 {
                     frmMessage frmMsg = new frmMessage();
                     frmMsg.Message = StaticPool.language != "en-US" ? "Chưa đăng nhập" : "Not Logged In";
@@ -256,7 +257,7 @@ namespace STM_AnNinh.Forms.Records.Details
                 if (frm.ShowDialog() == DialogResult.OK)
                 {
                     // Sự kiện biển số lưu ở Elasticsearch (không có cột review như khuôn mặt) nên ghi nhận vào log
-                    AppLog.Add(LogType.Info, LogModule.UI, "Xac nhan xu ly bien so, nguoi xu ly: ly do", data: new { bienSo = (objectBS != null ? objectBS.BienSo : ""), currentUserName = AppState.configs.currentUser.Name, lyDo = frm.LyDo });
+                    AppLog.Add(LogType.Info, LogModule.UI, "Xac nhan xu ly bien so, nguoi xu ly: ly do", data: new { bienSo = (objectBS != null ? objectBS.BienSo : ""), currentUserName = AccessManager.currentUser.Name, lyDo = frm.LyDo });
                     this.Close();
                 }
             }
@@ -271,7 +272,7 @@ namespace STM_AnNinh.Forms.Records.Details
         {
             try
             {
-                if (AppState.configs.currentUser == null)
+                if (AccessManager.currentUser == null)
                 {
                     frmMessage frm = new frmMessage();
                     frm.Message = StaticPool.language != "en-US" ? "Bạn chưa đăng nhập" : "You are not logged in yet";
@@ -280,7 +281,7 @@ namespace STM_AnNinh.Forms.Records.Details
                 }
                 else
                 {
-                    if (AppState.configs.currentUser.Has("employee.create"))
+                    if (AccessManager.currentUser.Has("employee.create"))
                     {
                         frmChiTietXeCB frm = new frmChiTietXeCB();
                         frm.PlateNumber = lblBienSo.Text;

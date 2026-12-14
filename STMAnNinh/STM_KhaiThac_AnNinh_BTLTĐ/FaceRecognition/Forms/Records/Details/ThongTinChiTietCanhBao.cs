@@ -229,7 +229,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Records.Details
         {
             try
             {
-                if (AppState.configs.currentUser.Has("event_report.update"))
+                if (AccessManager.currentUser.Has("event_report.update"))
                 {
                     frmXacNhanXuLyCanhBao frm = new frmXacNhanXuLyCanhBao();
                     if (frm.ShowDialog() == DialogResult.OK)
@@ -239,7 +239,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Records.Details
                         string bangEvent = EventTables.FromLegacy(tblTenBang);
                         if (frm.LyDo == Lang.T("Bỏ qua"))
                         {
-                            var sets = new Dictionary<string, object> { { "TrangThaiKiemDuyet", 2 }, { "NguoiKiemDuyet", AppState.configs.currentUser.Name } };
+                            var sets = new Dictionary<string, object> { { "TrangThaiKiemDuyet", 2 }, { "NguoiKiemDuyet", AccessManager.currentUser.Name } };
                             if (loaiBaoCao == 9 || loaiBaoCao == 10 || loaiBaoCao == 11)//tai nan, giao thong
                             {
                                 if (AppState.Database.Try(() => AppState.configs.Repo.Reports.UpdateEvent(bangEvent, idFaceEvent, sets)))
@@ -257,7 +257,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Records.Details
                         }
                         else
                         {
-                            var sets = new Dictionary<string, object> { { "TrangThaiKiemDuyet", 1 }, { "NguoiKiemDuyet", AppState.configs.currentUser.Name }, { "GhiChuKiemDuyet", frm.LyDo } };
+                            var sets = new Dictionary<string, object> { { "TrangThaiKiemDuyet", 1 }, { "NguoiKiemDuyet", AccessManager.currentUser.Name }, { "GhiChuKiemDuyet", frm.LyDo } };
                             if (loaiBaoCao == 9)//tai nan, giao thong
                             {
                                 if (AppState.Database.Try(() => AppState.configs.Repo.Reports.UpdateEvent(bangEvent, idFaceEvent, sets)))

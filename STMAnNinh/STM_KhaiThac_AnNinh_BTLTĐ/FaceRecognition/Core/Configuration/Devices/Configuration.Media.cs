@@ -36,6 +36,7 @@ using RestSharp;
 using STM_KhaiThac_AnNinh.Core.Ui;
 using STM_KhaiThac_AnNinh.Core.Common;
 using STM_KhaiThac_AnNinh.Core.Logging;
+using STM_KhaiThac_AnNinh.Core.Security;
 
 namespace STM_KhaiThac_AnNinh.Core
 {
@@ -609,7 +610,7 @@ namespace STM_KhaiThac_AnNinh.Core
             {
                 LoadAppSettingFile();
                 LoadOptions();
-                LoadUsers();
+                AccessManager.LoadUsers();
                 LoadNhanviens();
                 LoadCompanyInfo();
                 LoadLichMoCuas();

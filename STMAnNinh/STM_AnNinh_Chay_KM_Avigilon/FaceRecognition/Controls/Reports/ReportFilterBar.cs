@@ -11,6 +11,7 @@ using STM_AnNinh.Core.Reports.Export;
 using STM_AnNinh.Data.Repository;
 using STM_AnNinh.Core.Common;
 using STM_AnNinh.Core.Logging;
+using STM_AnNinh.Core.Security;
 
 namespace STM_AnNinh.Controls.Reports
 {
@@ -72,7 +73,7 @@ namespace STM_AnNinh.Controls.Reports
         {
             base.OnLoad(e);
             // không có quyền xuất dữ liệu thì ẩn hẳn (configs null = đang mở trong Designer)
-            if (AppState.configs != null && !AppState.configs.Can("report.export"))
+            if (AppState.configs != null && !AccessManager.Can("report.export"))
                 btnExport.Visible = false;
         }
 

@@ -1389,17 +1389,17 @@ namespace STM_KhaiThac_AnNinh.Forms.Main
 
         private void ShowLoginDialog()
         {
-            AppState.configs.LoadUsers();
+            AccessManager.LoadUsers();
             frmLogin frm = new frmLogin();
             if (frm.ShowDialog() == DialogResult.OK)
             {
-                Login(AppState.configs.currentUser);
+                Login(AccessManager.currentUser);
 
-                AppLog.Add(LogType.Info, LogModule.UI, "Login", data: new { currentUserName = AppState.configs.currentUser.Name });
+                AppLog.Add(LogType.Info, LogModule.UI, "Login", data: new { currentUserName = AccessManager.currentUser.Name });
 
                 iconCurrentChildForm.IconChar = IconChar.UserLarge;
                 iconCurrentChildForm.IconColor = Color.White;
-                labelTitleChildForm.Text = "Login:" + AppState.configs.currentUser.Name;
+                labelTitleChildForm.Text = "Login:" + AccessManager.currentUser.Name;
             }
         }
 
@@ -1409,11 +1409,11 @@ namespace STM_KhaiThac_AnNinh.Forms.Main
             hideSubMenu();
 
             icbHome_Click(this.icbTrangChu, null);
-            AppState.configs.LoadUsers();
+            AccessManager.LoadUsers();
             Login(null);
 
-            AppLog.Add(LogType.Info, LogModule.UI, "Logout", data: new { currentUserName = AppState.configs.currentUser.Name });
-            AppState.configs.currentUser = null;
+            AppLog.Add(LogType.Info, LogModule.UI, "Logout", data: new { currentUserName = AccessManager.currentUser.Name });
+            AccessManager.currentUser = null;
 
             iconCurrentChildForm.IconChar = IconChar.UserLarge;
             iconCurrentChildForm.IconColor = Color.Red;

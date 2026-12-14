@@ -38,6 +38,7 @@ using STM_AnNinh.Core.Common;
 using STM_AnNinh.Models.Files;
 using STM_AnNinh.Core.Logging;
 using STM_AnNinh.Core.Video;
+using STM_AnNinh.Core.Security;
 
 namespace STM_AnNinh.Cameras
 {
@@ -1076,7 +1077,7 @@ namespace STM_AnNinh.Cameras
 
         private void btnImageSetting_Click(object sender, EventArgs e)
         {
-            if (AppState.configs.currentUser != null)
+            if (AccessManager.currentUser != null)
             {
                 if (currentCamera != null)
                 {

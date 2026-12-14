@@ -26,6 +26,7 @@ using STM_AnNinh.Core.Common;
 using STM_AnNinh.Models.Settings;
 using STM_AnNinh.Core.Logging;
 using STM_AnNinh.Core.Ui;
+using STM_AnNinh.Core.Security;
 
 namespace STM_AnNinh.Forms.Employees
 {
@@ -88,9 +89,9 @@ namespace STM_AnNinh.Forms.Employees
         public bool isChonNhanVien = false;
         private void frmRegisterMonthlyTickets_Load(object sender, EventArgs e)
         {
-            btnAdd.Enabled = btnImportFromExcels.Enabled = AppState.configs.currentUser.Has("employee.create");
-            btnEdit.Enabled = btnDoiTenNhom.Enabled = AppState.configs.currentUser.Has("employee.update");
-            btnDelete.Enabled = AppState.configs.currentUser.Has("employee.delete");
+            btnAdd.Enabled = btnImportFromExcels.Enabled = AccessManager.currentUser.Has("employee.create");
+            btnEdit.Enabled = btnDoiTenNhom.Enabled = AccessManager.currentUser.Has("employee.update");
+            btnDelete.Enabled = AccessManager.currentUser.Has("employee.delete");
 
             panelTacVu.Enabled = true;
 
@@ -155,7 +156,7 @@ namespace STM_AnNinh.Forms.Employees
         #region add
         private void btnAdd_Click(object sender, EventArgs e)
         {
-            if (AppState.configs.currentUser.Has("employee.create"))
+            if (AccessManager.currentUser.Has("employee.create"))
             {
                 frmChiTietNguoiCB frm = new frmChiTietNguoiCB();
 
@@ -176,7 +177,7 @@ namespace STM_AnNinh.Forms.Employees
         {
             try
             {
-                if (AppState.configs.currentUser.Has("employee.update"))
+                if (AccessManager.currentUser.Has("employee.update"))
                 {
                     if (dataGridView.RowCount > 0)
                     {
@@ -212,7 +213,7 @@ namespace STM_AnNinh.Forms.Employees
         #region delete
         private void btnDelete_Click(object sender, EventArgs e)
         {
-            if (AppState.configs.currentUser.Has("employee.delete"))
+            if (AccessManager.currentUser.Has("employee.delete"))
             {
                 if (dataGridView.RowCount > 0)
                 {
@@ -291,13 +292,13 @@ namespace STM_AnNinh.Forms.Employees
         #region update status
         private void UpdateStatus()
         {
-            btnAdd.Enabled = AppState.configs.currentUser.Has("employee.create");
-            btnImportFromExcels.Enabled = AppState.configs.currentUser.Has("employee.create");
+            btnAdd.Enabled = AccessManager.currentUser.Has("employee.create");
+            btnImportFromExcels.Enabled = AccessManager.currentUser.Has("employee.create");
 
             if (dataGridView.RowCount > 0)
             {
-                btnEdit.Enabled = btnDoiTenNhom.Enabled = AppState.configs.currentUser.Has("employee.update");
-                btnDelete.Enabled = AppState.configs.currentUser.Has("employee.delete");
+                btnEdit.Enabled = btnDoiTenNhom.Enabled = AccessManager.currentUser.Has("employee.update");
+                btnDelete.Enabled = AccessManager.currentUser.Has("employee.delete");
                 btnExcel.Enabled = true;
                 if (dataGridView.CurrentRow != null)
                 {
@@ -794,7 +795,7 @@ namespace STM_AnNinh.Forms.Employees
         {
             try
             {
-                if (AppState.configs.currentUser.Has("employee.update"))
+                if (AccessManager.currentUser.Has("employee.update"))
                 {
                     string tieuDe = (StaticPool.language != "en-US" ? "MỞ/KHOÁ THÔNG TIN " : "LOCK/UNLOCK ") + dataGridView.CurrentRow.Cells["HoTenColumn"].Value.ToString();
                     if (dataGridView.SelectedRows.Count > 1)
@@ -848,7 +849,7 @@ namespace STM_AnNinh.Forms.Employees
         {
             try
             {
-                if (AppState.configs.currentUser.Has("employee.update"))
+                if (AccessManager.currentUser.Has("employee.update"))
                 {
                     string tieuDe = StaticPool.language != "en-US" ? "GIỚI HẠN MỞ CỬA ĐỐI TƯỢNG " : "Opening Limit of " + dataGridView.CurrentRow.Cells["HoTenColumn"].Value.ToString();
                     if (dataGridView.SelectedRows.Count > 1)
@@ -906,7 +907,7 @@ namespace STM_AnNinh.Forms.Employees
         {
             try
             {
-                if (AppState.configs.currentUser.Has("employee.update"))
+                if (AccessManager.currentUser.Has("employee.update"))
                 {
                     frmChonLichMoCua frm = new frmChonLichMoCua();
 
@@ -986,7 +987,7 @@ namespace STM_AnNinh.Forms.Employees
         {
             try
             {
-                if (AppState.configs.Can("report.export"))
+                if (AccessManager.Can("report.export"))
                 {
                     frmQuestion frm = new frmQuestion();
                     frm.Message = StaticPool.language != "en-US" ? "Bạn muốn copy ảnh đăng ký sang ổ " + tenOCung + " của các đối tượng vừa chọn" : "Do you want to copy the registration image to drive " + tenOCung + " of the objects you just selected";
@@ -1059,7 +1060,7 @@ namespace STM_AnNinh.Forms.Employees
                     {
                         string folderChonLuu = fbd.SelectedPath;
 
-                        if (AppState.configs.Can("report.export"))
+                        if (AccessManager.Can("report.export"))
                         {
                             frmQuestion frm = new frmQuestion();
                             frm.Message = StaticPool.language != "en-US" ? "Bạn muốn copy ảnh đăng ký của các đối tượng vừa chọn" : "Do you want to copy the registration images of the objects you just selected?";
@@ -1178,7 +1179,7 @@ namespace STM_AnNinh.Forms.Employees
         {
             try
             {
-                if (!AppState.configs.currentUser.Has("employee.update")) return;
+                if (!AccessManager.currentUser.Has("employee.update")) return;
                 bool en = StaticPool.language == "en-US";
                 var rows = dataGridView.SelectedRows.Cast<DataGridViewRow>().ToList();
                 if (rows.Count == 0)

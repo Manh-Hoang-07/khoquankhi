@@ -15,6 +15,7 @@ using STM_AnNinh.Core.Startup;
 using STM_AnNinh.Core.Stores;
 using STM_AnNinh.Core.Common;
 using STM_AnNinh.Core.Logging;
+using STM_AnNinh.Core.Security;
 
 namespace STM_AnNinh.Core.Video
 {
@@ -52,7 +53,7 @@ namespace STM_AnNinh.Core.Video
         public static async Task PlayAsync(IWin32Window owner, EventItem e)
         {
             if (e == null) return;
-            if (AppState.configs != null && !AppState.configs.Can("video.view"))
+            if (AppState.configs != null && !AccessManager.Can("video.view"))
             {
                 Info(owner, ReportText.T("Bạn không có quyền xem video.", "You are not allowed to view video."));
                 return;

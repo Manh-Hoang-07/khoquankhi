@@ -41,6 +41,7 @@ using STM_AnNinh.Forms.Setup.General;
 using STM_AnNinh.Forms.Setup.Devices;
 using STM_AnNinh.Core.Common;
 using STM_AnNinh.Core.Logging;
+using STM_AnNinh.Core.Security;
 
 #endregion
 
@@ -230,13 +231,13 @@ namespace STM_AnNinh.Forms.Main
         #region login click
         private void miLogin_Click(object sender, EventArgs e)
         {
-            AppState.configs.LoadUsers();
+            AccessManager.LoadUsers();
             frmLogin frm = new frmLogin();
             if (frm.ShowDialog() == DialogResult.OK)
             {
-                Login(AppState.configs.currentUser);
+                Login(AccessManager.currentUser);
 
-                AppLog.Add(LogType.Info, LogModule.UI, "Login", data: new { currentUserName = AppState.configs.currentUser.Name });
+                AppLog.Add(LogType.Info, LogModule.UI, "Login", data: new { currentUserName = AccessManager.currentUser.Name });
             }
         }
         #endregion
@@ -353,12 +354,12 @@ namespace STM_AnNinh.Forms.Main
         #region logout click
         private void miLogout_Click(object sender, EventArgs e)
         {
-            AppState.configs.LoadUsers();
+            AccessManager.LoadUsers();
             Login(null);
 
-            AppLog.Add(LogType.Info, LogModule.UI, "Logout", data: new { currentUserName = AppState.configs.currentUser.Name });
+            AppLog.Add(LogType.Info, LogModule.UI, "Logout", data: new { currentUserName = AccessManager.currentUser.Name });
 
-            AppState.configs.currentUser = null;
+            AccessManager.currentUser = null;
             miLogin_Click(null, null);
         }
         #endregion

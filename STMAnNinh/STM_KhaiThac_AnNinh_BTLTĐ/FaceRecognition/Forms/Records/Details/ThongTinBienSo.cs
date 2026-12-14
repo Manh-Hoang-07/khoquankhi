@@ -242,7 +242,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Records.Details
         {
             try
             {
-                if (AppState.configs.currentUser != null)
+                if (AccessManager.currentUser != null)
                 {
                     frmXacNhanXuLyCanhBao frm = new frmXacNhanXuLyCanhBao();
                     if (frm.ShowDialog() == DialogResult.OK)
@@ -260,7 +260,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Records.Details
                             {
                                 TocDoXe = 2,
                                 LyDoBoBienSo = frm.LyDo,
-                                ChucVu = AppState.configs.currentUser.Name
+                                ChucVu = AccessManager.currentUser.Name
                             }));
                             if (response.Result == Nest.Result.Updated)
                             {
@@ -275,7 +275,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Records.Details
                             {
                                 TocDoXe = 1,
                                 LyDoBoBienSo = frm.LyDo,
-                                ChucVu = AppState.configs.currentUser.Name
+                                ChucVu = AccessManager.currentUser.Name
                             }));
                             if (response.Result == Nest.Result.Updated)
                             {
@@ -320,7 +320,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Records.Details
             int checkStatus = 0; // 0: xe cảnh báo (biển đen)
             try
             {
-                if (AppState.configs.currentUser == null)
+                if (AccessManager.currentUser == null)
                 {
                     frmMessage frm = new frmMessage();
                     frm.Message = StaticPool.language != "en-US" ? "Bạn chưa đăng nhập" : "You are not logged in yet";
@@ -329,7 +329,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Records.Details
                 }
                 else
                 {
-                    if (AppState.configs.currentUser.Has("employee.create"))
+                    if (AccessManager.currentUser.Has("employee.create"))
                     {
                         frmChiTietXeCB frm = new frmChiTietXeCB();
                         frm.PlateNumber = plate;

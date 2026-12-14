@@ -9,8 +9,6 @@ using SilverSea.IODevice;
 using System;
 using System.Collections.Generic;
 using System.Data;
-using System.Drawing;
-using System.Drawing.Imaging;
 using System.Globalization;
 using System.IO;
 using System.Linq;
@@ -18,10 +16,8 @@ using System.Net;
 using System.Reflection;
 using System.Text;
 using System.Threading.Tasks;
-using System.Windows.Forms;
 using System.Xml;
 using SilverSea.AccessControl;
-using System.Drawing.Drawing2D;
 using System.Security.Cryptography;
 using Serilog;
 using Nest;
@@ -29,18 +25,29 @@ using System.Collections;
 using Renci.SshNet;
 using System.Security.Policy;
 using System.Diagnostics;
-using static System.Windows.Forms.VisualStyles.VisualStyleElement.TrackBar;
 using STM_KhaiThac_AnNinh.Data.Repository;
 using STM_KhaiThac_AnNinh.Models.Users;
 using RestSharp;
 using STM_KhaiThac_AnNinh.Core.Common;
 using STM_KhaiThac_AnNinh.Core.Logging;
+using STM_KhaiThac_AnNinh.Data.Connection;
 
-namespace STM_KhaiThac_AnNinh.Core
+namespace STM_KhaiThac_AnNinh.Core.Security
 {
     /// <summary>Người dùng, vai trò, quyền, mật khẩu.</summary>
-    public partial class Configuration
+    public static class AccessManager
     {
+        /// <summary>Nơi hiện lỗi cho người dùng (gán trong Program.Main); chưa gán thì chỉ ghi log.</summary>
+        public static Action<string> ReportError;
+
+        public static UserCollection users = new UserCollection();
+        public static RoleCollection roles = new RoleCollection();
+        /// <summary>Người đang đăng nhập (null = chưa đăng nhập).</summary>
+        public static User currentUser = null;
+
+        static Repositories Repo { get { return AppState.configs.Repo; } }
+        static AppDatabase Database { get { return AppState.Database; } }
+
         #region RBAC (tbl_users, tbl_roles, tbl_permissions, tbl_role_permissions, tbl_user_roles)
         // Quyền là mã thật trong tbl_permissions (vd. "employee.view"); quyền đi theo vai trò, không lưu riêng từng người dùng.
 
@@ -49,50 +56,50 @@ namespace STM_KhaiThac_AnNinh.Core
         // module gán cho vai trò tạo mới trong ứng dụng này
         const string OwnModule = "giamsat";
 
-        void ShowTryError(string action)
+        static void ShowTryError(string action)
         {
-            MessageBox.Show(action + ": " + Database.DescribeLastError(), Lang.T("Thông báo"), MessageBoxButtons.OK, MessageBoxIcon.Warning);
+            ReportError?.Invoke(action + ": " + Database.DescribeLastError());
         }
 
         /// <summary>Toàn bộ quyền khai báo trong DB thuộc module của ứng dụng (dùng dựng form phân quyền).</summary>
-        public List<PermissionRecord> GetAllPermissions()
+        public static List<PermissionRecord> GetAllPermissions()
         {
             return Database.Try(() => Repo.Rbac.GetPermissions().Where(p => AppModules.Contains(p.Module)).ToList(), new List<PermissionRecord>());
         }
 
         /// <summary>Vai trò thuộc module của ứng dụng (vai trò của module khác không hiển thị).</summary>
-        public List<RoleRecord> VisibleRoles()
+        public static List<RoleRecord> VisibleRoles()
         {
             return Repo.Rbac.GetRoles().Where(r => AppModules.Contains(r.Module)).ToList();
         }
 
         /// <summary>Người dùng có vai trò hiển thị trong ứng dụng này (người dùng của module khác không hiển thị, không đăng nhập được).</summary>
-        public List<UserRecord> VisibleUsers()
+        public static List<UserRecord> VisibleUsers()
         {
             var ids = new HashSet<int>(VisibleRoles().Select(r => r.Id));
             return Repo.Rbac.GetUsers().Where(u => ids.Contains(u.RoleId)).ToList();
         }
 
         /// <summary>Người đang đăng nhập có vai trò Chủ sở hữu.</summary>
-        public bool IsOwner
+        public static bool IsOwner
         {
             get { return currentUser != null && IsOwnerRole(currentUser.RoleId); }
         }
 
-        public bool IsOwnerRole(int roleId)
+        public static bool IsOwnerRole(int roleId)
         {
             return Database.Try(() => { var r = Repo.Rbac.GetRole(roleId); return r != null && r.Code == RbacRepository.OwnerRoleCode; });
         }
 
         /// <summary>Vai trò được xem / gán ở màn quản trị: vai trò Chủ sở hữu chỉ chủ sở hữu thấy.</summary>
-        public List<RoleRecord> ManageableRoles()
+        public static List<RoleRecord> ManageableRoles()
         {
             bool owner = IsOwner;
             return VisibleRoles().Where(r => owner || r.Code != RbacRepository.OwnerRoleCode).ToList();
         }
 
         /// <summary>Tài khoản được xem / sửa / xóa ở màn quản trị.</summary>
-        public List<UserRecord> ManageableUsers()
+        public static List<UserRecord> ManageableUsers()
         {
             var ids = new HashSet<int>(ManageableRoles().Select(r => r.Id));
             return VisibleUsers().Where(u => ids.Contains(u.RoleId)).ToList();
@@ -102,8 +109,7 @@ namespace STM_KhaiThac_AnNinh.Core
 
         #region nhom user load từ DB_AnNinh
 
-        public int nextRoleId = 0;
-        public void LoadRoles()
+        public static void LoadRoles()
         {
             var loaded = new RoleCollection();   // tải vào danh sách mới, xong mới thay: giao diện đang duyệt danh sách cũ không bị lỗi
             try
@@ -118,55 +124,17 @@ namespace STM_KhaiThac_AnNinh.Core
                     role.Permissions = new HashSet<string>(r.Permissions);
 
                     loaded.Add(role);
-                    nextRoleId = role.ID + 1;
                 }
                 roles = loaded;
             }
             catch (Exception ex)
             {
-                if (IsUiThread()) MessageBox.Show("Error while loading table Role: " + ex.Message, "Message", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                if (Configuration.IsUiThread()) ReportError?.Invoke("Error while loading table Role: " + ex.Message);
                 AppLog.Add(LogType.Error, LogModule.App, "Lỗi trong LoadRoles", ex);
             }
         }
 
-        public void DisplayRoles(DataGridView dataGridView, string currentRoleName)
-        {
-            try
-            {
-                dataGridView.Rows.Clear();
-                int i = 1;
-                dataGridView.Rows.Add(i.ToString(), StaticPool.language != "en-US" ? "TẤT CẢ" : "ALL", "");
-                foreach (RoleRecord r in ManageableRoles().OrderBy(x => x.Name, StringComparer.CurrentCulture))
-                {
-                    i++;
-                    dataGridView.Rows.Add(i.ToString(), r.Name, r.Description ?? "");
-
-                    if (r.Name == currentRoleName)
-                        dataGridView.CurrentCell = dataGridView[0, i - 1];
-                }
-            }
-            catch (Exception ex)
-            {
-                MessageBox.Show("Error while loading and diplay table Role: " + ex.Message, "Message", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                AppLog.Add(LogType.Error, LogModule.App, "Lỗi trong DisplayRoles", ex);
-            }
-        }
-        public void DisplayRoles(ComboBox cbxRole)
-        {
-            try
-            {
-                cbxRole.Items.Clear();
-                foreach (RoleRecord r in ManageableRoles().OrderBy(x => x.Name, StringComparer.CurrentCulture))
-                    cbxRole.Items.Add(r.Name);
-            }
-            catch (Exception ex)
-            {
-                MessageBox.Show("Error while loading and diplay table Role: " + ex.Message, "Message", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                AppLog.Add(LogType.Error, LogModule.App, "Lỗi trong DisplayRoles", ex);
-            }
-        }
-
-        public bool AddRole(Role role)
+        public static bool AddRole(Role role)
         {
             try
             {
@@ -175,7 +143,6 @@ namespace STM_KhaiThac_AnNinh.Core
                 {
                     role.ID = newId;
                     roles.Add(role);
-                    nextRoleId = role.ID + 1;
 
                     string mota = "Thêm vai trò mới " + role.RoleName;
                     ActivityLog.Write(mota);
@@ -185,13 +152,13 @@ namespace STM_KhaiThac_AnNinh.Core
             }
             catch (Exception ex)
             {
-                MessageBox.Show(ex.ToString());
+                ReportError?.Invoke(ex.ToString());
                 AppLog.Add(LogType.Error, LogModule.App, "Lỗi trong AddRole", ex);
             }
             return false;
         }
 
-        public bool EditRole(Role role, Role roleNew)
+        public static bool EditRole(Role role, Role roleNew)
         {
             // tên/ghi chú lấy từ roleNew, quyền lấy từ role (giữ đúng ngữ nghĩa cũ)
             if (Database.Try(() => { Repo.Rbac.UpdateRole(role.ID, roleNew.RoleName, roleNew.GhiChu, roleNew.Permissions); return true; }))
@@ -211,37 +178,13 @@ namespace STM_KhaiThac_AnNinh.Core
             return false;
         }
 
-        public bool DeleteRole(Role role)
-        {
-            if (role == roles.GetRoleById(currentUser.RoleId))
-            {
-                MessageBox.Show(Lang.T("Không thể xóa Vai trò đang đăng nhập."), Lang.T("Thông báo"), MessageBoxButtons.OK, MessageBoxIcon.Warning);
-            }
-            else
-            {
-                if (MessageBox.Show(Lang.T("Bạn có thực sự muốn xóa Vai trò này?"), Lang.T("Thông báo"), MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.Yes)
-                {
-                    if (Database.Try(() => Repo.Rbac.DeleteRole(role.ID)))
-                    {
-                        roles.Remove(role);
-                        string mota = "Xóa vai trò " + role.RoleName;
-                        ActivityLog.Write(mota);
-
-                        return true;
-                    }
-
-                }
-            }
-            return false;
-        }
-
-        public bool DeleteUsersOfRole(int roleId)
+        public static bool DeleteUsersOfRole(int roleId)
         {
             return Database.Try(() => { Repo.Rbac.DeleteUsersOfRole(roleId); return true; });
         }
 
         // chuyển toàn bộ người dùng của vai trò cũ sang vai trò mới (dùng khi xóa vai trò)
-        public bool MoveUsersToRole(int oldRoleId, int newRoleId)
+        public static bool MoveUsersToRole(int oldRoleId, int newRoleId)
         {
             return Database.Try(() => { Repo.Rbac.MoveUsers(oldRoleId, newRoleId); return true; });
         }
@@ -249,12 +192,8 @@ namespace STM_KhaiThac_AnNinh.Core
         #endregion
 
         #region user load từ DB_AnNinh
-        // Current User
-        public User currentUser = null;
-
         // Load Users
-        public int nextUserID = 0;
-        public void LoadUsers()
+        public static void LoadUsers()
         {
             LoadRoles();
 
@@ -275,73 +214,26 @@ namespace STM_KhaiThac_AnNinh.Core
                     user.Permissions = new HashSet<string>(r.Permissions);
 
                     loaded.Add(user);
-                    nextUserID = user.ID + 1;
                 }
                 users = loaded;
             }
             catch (Exception ex)
             {
-                if (IsUiThread()) MessageBox.Show("Error while loading table User: " + ex.Message, "Message", MessageBoxButtons.OK, MessageBoxIcon.Warning);   // luồng nền (tải lại cấu hình): chỉ ghi log
+                if (Configuration.IsUiThread()) ReportError?.Invoke("Error while loading table User: " + ex.Message);   // luồng nền (tải lại cấu hình): chỉ ghi log
                 AppLog.Add(LogType.Error, LogModule.App, "Lỗi trong LoadUsers", ex);
-            }
-        }
-
-        // Display User
-        public void DisplayUsers(DataGridView dataGridView, string currentLogin)
-        {
-            try
-            {
-                dataGridView.Rows.Clear();
-                int i = 0;
-                foreach (UserRecord r in ManageableUsers().OrderBy(x => x.Name, StringComparer.CurrentCulture))
-                {
-                    i++;
-                    Role nhom = roles.GetRoleById(r.RoleId);
-                    string login = r.Login;
-                    dataGridView.Rows.Add(i.ToString(), r.Name, login, nhom != null ? nhom.RoleName : "", r.Description ?? "");
-
-                    if (login == currentLogin)
-                        dataGridView.CurrentCell = dataGridView[0, i - 1];
-                }
-            }
-            catch (Exception ex)
-            {
-                AppLog.Add(LogType.Error, LogModule.App, "Lỗi trong DisplayUsers", ex);
-            }
-        }
-
-        public void DisplayUsers(DataGridView dataGridView, string currentLogin, int roleId)
-        {
-            try
-            {
-                dataGridView.Rows.Clear();
-                int i = 0;
-                foreach (UserRecord r in Repo.Rbac.GetUsersOfRole(roleId))
-                {
-                    i++;
-                    string login = r.Login;
-                    dataGridView.Rows.Add(i.ToString(), r.Name, login, roles.GetRoleById(roleId).RoleName, r.Description ?? "");
-
-                    if (login == currentLogin)
-                        dataGridView.CurrentCell = dataGridView[0, i - 1];
-                }
-            }
-            catch (Exception ex)
-            {
-                AppLog.Add(LogType.Error, LogModule.App, "Lỗi trong DisplayUsers", ex);
             }
         }
 
         // Add User
         // gắn vai trò cho người dùng (1 người dùng = 1 vai trò; quyền lấy theo vai trò, không lưu riêng)
         // đồng bộ quyền đang giữ trong bộ nhớ theo vai trò của người dùng
-        void SyncUserPermissions(User user)
+        static void SyncUserPermissions(User user)
         {
             Role nhom = roles.GetRoleById(user.RoleId);
             user.Permissions = nhom != null ? new HashSet<string>(nhom.Permissions) : new HashSet<string>();
         }
 
-        UserRecord ToUserRecord(User u)
+        static UserRecord ToUserRecord(User u)
         {
             return new UserRecord
             {
@@ -356,7 +248,7 @@ namespace STM_KhaiThac_AnNinh.Core
 
         // Add User
 
-        public bool AddUser(User user)
+        public static bool AddUser(User user)
         {
             if (string.IsNullOrEmpty(user.Password)) return false;   // tài khoản mới bắt buộc có mật khẩu
             int newId = Database.Try(() => Repo.Rbac.AddUser(ToUserRecord(user), user.RoleId), -1);
@@ -365,7 +257,6 @@ namespace STM_KhaiThac_AnNinh.Core
                 user.ID = newId;
                 SyncUserPermissions(user);
                 users.Add(user);
-                nextUserID = user.ID + 1;
 
                 string mota = "Thêm tài khoản mới " + user.Name;
                 ActivityLog.Write(mota);
@@ -378,7 +269,7 @@ namespace STM_KhaiThac_AnNinh.Core
         }
 
         // Edit User
-        public bool EditUser(User user, User userNew)
+        public static bool EditUser(User user, User userNew)
         {
             UserRecord rec = ToUserRecord(userNew);
             rec.Id = user.ID;
@@ -400,36 +291,22 @@ namespace STM_KhaiThac_AnNinh.Core
             return false;
         }
 
-        // Delete User
-        public bool DeleteUser(User user)
+        public static bool DeleteUser(User user)
         {
-            if (user == currentUser)
+            if (user == currentUser) return false;   // không xóa tài khoản đang đăng nhập
+            if (!Database.Try(() => { Repo.Rbac.DeleteUser(user.ID); return true; }))
             {
-                MessageBox.Show(Lang.T("Không thể xóa Người sử dụng đang đăng nhập."), Lang.T("Thông báo"), MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                ShowTryError(Lang.T("Không xóa được người dùng"));
+                return false;
             }
-            else
-            {
-                if (MessageBox.Show(Lang.T("Bạn có thực sự muốn xóa Người sử dụng này?"), Lang.T("Thông báo"), MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.Yes)
-                {
-                    if (Database.Try(() => { Repo.Rbac.DeleteUser(user.ID); return true; }))
-                    {
-                        users.Remove(user);
-                        string mota = "Xóa tài khoản mới " + user.Name;
-                        ActivityLog.Write(mota);
-
-                        return true;
-                    }
-
-                    ShowTryError(Lang.T("Không xóa được người dùng"));
-
-                }
-            }
-            return false;
+            users.Remove(user);
+            ActivityLog.Write("Xóa tài khoản mới " + user.Name);
+            return true;
         }
 
         #region Mật khẩu (băm PBKDF2)
         /// <summary>Chuyển login/mật khẩu cũ (mã hóa hai chiều của CryptorEngine) sang login chữ thường + mật khẩu PBKDF2; chạy khi nạp người dùng. Lỗi chỉ ghi log.</summary>
-        void UpgradeLegacyCredentials()
+        static void UpgradeLegacyCredentials()
         {
             try
             {
@@ -446,7 +323,7 @@ namespace STM_KhaiThac_AnNinh.Core
         /// Kiểm tra mật khẩu của người dùng đã nạp. Mật khẩu được so với chuỗi băm PBKDF2; mật khẩu cũ chưa được nâng cấp
         /// (ví dụ DB vừa chuyển sang) vẫn so được và được băm lại ngay khi đúng.
         /// </summary>
-        public bool CheckPassword(User user, string password)
+        public static bool CheckPassword(User user, string password)
         {
             if (user == null || password == null) return false;
             if (PasswordHasher.IsHash(user.PasswordHash)) return PasswordHasher.Verify(password, user.PasswordHash);
@@ -467,7 +344,7 @@ namespace STM_KhaiThac_AnNinh.Core
         }
 
         /// <summary>Đăng nhập: trả người dùng nếu đúng tên đăng nhập và mật khẩu, ngược lại null.</summary>
-        public User Authenticate(string login, string password)
+        public static User Authenticate(string login, string password)
         {
             User u = users.GetUserByLogin(login);
             return CheckPassword(u, password) ? u : null;
@@ -475,7 +352,7 @@ namespace STM_KhaiThac_AnNinh.Core
         #endregion
 
         // ChangePassword
-        public bool ChangePassword(string newPassword)
+        public static bool ChangePassword(string newPassword)
         {
             string hash = PasswordHasher.Hash(newPassword);
             if (Database.Try(() => { Repo.Rbac.ChangePassword(currentUser.ID, hash); return true; }))

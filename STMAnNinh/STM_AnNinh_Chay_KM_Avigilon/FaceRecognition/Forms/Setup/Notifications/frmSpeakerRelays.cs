@@ -9,6 +9,7 @@ using STM_AnNinh.Integration.Notify;
 using STM_AnNinh.Core.Common;
 using STM_AnNinh.Models.Settings;
 using STM_AnNinh.Core.Logging;
+using STM_AnNinh.Core.Security;
 
 namespace STM_AnNinh.Forms.Setup.Notifications
 {
@@ -30,7 +31,7 @@ namespace STM_AnNinh.Forms.Setup.Notifications
         {
             InitializeComponent();
             Load += (s, e) => LoadRows();
-            Load += (s, e) => btnSave.Enabled = STM_AnNinh.Core.Common.AppState.configs.Can("camera.manage");
+            Load += (s, e) => btnSave.Enabled = AccessManager.Can("camera.manage");
         }
 
         static string ModuleText(IoModuleSpec m)

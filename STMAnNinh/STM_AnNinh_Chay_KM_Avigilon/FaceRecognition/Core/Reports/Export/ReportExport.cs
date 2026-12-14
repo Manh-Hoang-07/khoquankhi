@@ -6,6 +6,7 @@ using System.Linq;
 using System.Text;
 using System.Windows.Forms;
 using STM_AnNinh.Core.Common;
+using STM_AnNinh.Core.Security;
 
 namespace STM_AnNinh.Core.Reports.Export
 {
@@ -84,7 +85,7 @@ namespace STM_AnNinh.Core.Reports.Export
         /// <summary>Dòng "Người xuất, thời điểm xuất" để in đầu báo cáo.</summary>
         public static string ExportedBy()
         {
-            string user = AppState.configs.currentUser != null ? AppState.configs.currentUser.Name : "";
+            string user = AccessManager.currentUser != null ? AccessManager.currentUser.Name : "";
             return ReportText.T("Xuất lúc ", "Exported at ") + DateTime.Now.ToString("dd/MM/yyyy HH:mm:ss")
                  + (user != "" ? ReportText.T(" bởi ", " by ") + user : "");
         }

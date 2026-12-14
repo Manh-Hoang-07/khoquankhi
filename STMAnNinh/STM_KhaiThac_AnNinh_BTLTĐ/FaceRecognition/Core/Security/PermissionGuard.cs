@@ -2,12 +2,13 @@ using System.Collections.Generic;
 using System.Windows.Forms;
 using STM_KhaiThac_AnNinh.Core.Reports.Export;
 using STM_KhaiThac_AnNinh.Core.Common;
+using STM_KhaiThac_AnNinh.Core.Security;
 
 namespace STM_KhaiThac_AnNinh.Core.Security
 {
     /// <summary>
     /// Mã quyền (tbl_permissions.code) dùng trong ứng dụng và kiểm tra quyền ở giao diện.
-    /// Quyền đi theo vai trò của người dùng đang đăng nhập (AppState.configs.currentUser).
+    /// Quyền đi theo vai trò của người dùng đang đăng nhập (AccessManager.currentUser).
     /// </summary>
     public static class PermissionGuard
     {
@@ -49,7 +50,7 @@ namespace STM_KhaiThac_AnNinh.Core.Security
         /// <summary>Người dùng đang đăng nhập có quyền này không.</summary>
         public static bool Has(string code)
         {
-            var user = AppState.configs != null ? AppState.configs.currentUser : null;
+            var user = AppState.configs != null ? AccessManager.currentUser : null;
             return user != null && user.Has(code);
         }
 

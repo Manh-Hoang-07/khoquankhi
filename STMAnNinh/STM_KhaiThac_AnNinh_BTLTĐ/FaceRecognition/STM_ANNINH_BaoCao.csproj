@@ -348,6 +348,7 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="Core\Security\TextCrypto.cs" />
+    <Compile Include="Forms\Admin\AdminUi.cs" />
     <Compile Include="Core\Logging\AppLog.cs" />
     <Compile Include="Core\Logging\ActivityLog.cs" />
     <Compile Include="Data\Connection\AppDatabase.cs" />
@@ -871,7 +872,7 @@
     <Compile Include="Core\Configuration\Devices\Configuration.Media.cs" />
     <Compile Include="Core\Configuration\General\Configuration.Settings.cs" />
     <Compile Include="Core\Configuration\General\Configuration.Options.cs" />
-    <Compile Include="Core\Configuration\General\Configuration.Rbac.cs" />
+    <Compile Include="Core\Security\AccessManager.cs" />
     <Compile Include="Core\Configuration\Business\Configuration.NhanVien.cs" />
     <Compile Include="Core\Configuration\Business\Configuration.DiemGS.cs" />
     <Compile Include="Core\Configuration\Business\Configuration.LichMoCua.cs" />

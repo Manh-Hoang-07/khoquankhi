@@ -213,7 +213,7 @@ namespace STM_AnNinh.Forms.Setup.General
                 chkPhatAmThanh.Checked = AppState.configs.phatAmThanh;
                 txtIPMayTinh.Text = AppState.configs.ipMayTinh;
                 // permission to save settings
-                btnSave.Enabled = AppState.configs.Can("system.option");
+                btnSave.Enabled = AccessManager.Can("system.option");
 
                 // khởi động cùng với windows
                 chkAutoStartWithWindows.Checked = SystemUntils.IsProgramStartWithWindows(STM_AnNinh.Core.Common.Edition.InstanceName);

@@ -377,7 +377,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Records.Details
         {
             try
             {
-                if (AppState.configs.currentUser != null)
+                if (AccessManager.currentUser != null)
                 {
                     frmXacNhanXuLyCanhBao frm = new frmXacNhanXuLyCanhBao();
                     if (frm.ShowDialog() == DialogResult.OK)
@@ -387,7 +387,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Records.Details
                         string lido = StaticPool.language != "en-US" ? "Bỏ qua" : "Skip";
                         if (frm.LyDo == lido)
                         {
-                            var sets = new Dictionary<string, object> { { "TrangThaiKiemDuyet", 2 }, { "NguoiKiemDuyet", AppState.configs.currentUser.Name } };
+                            var sets = new Dictionary<string, object> { { "TrangThaiKiemDuyet", 2 }, { "NguoiKiemDuyet", AccessManager.currentUser.Name } };
                             if (AppState.Database.Try(() => AppState.configs.Repo.Reports.UpdateEvent(bangEvent, idFaceEvent, sets)))
                             {
 
@@ -395,7 +395,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Records.Details
                         }
                         else
                         {
-                            var sets = new Dictionary<string, object> { { "TrangThaiKiemDuyet", 1 }, { "NguoiKiemDuyet", AppState.configs.currentUser.Name }, { "GhiChuKiemDuyet", frm.LyDo } };
+                            var sets = new Dictionary<string, object> { { "TrangThaiKiemDuyet", 1 }, { "NguoiKiemDuyet", AccessManager.currentUser.Name }, { "GhiChuKiemDuyet", frm.LyDo } };
                             if (AppState.Database.Try(() => AppState.configs.Repo.Reports.UpdateEvent(bangEvent, idFaceEvent, sets)))
                             {
                             }

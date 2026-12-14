@@ -12,6 +12,7 @@ using STM_AnNinh.Core.Reports.Export;
 using STM_AnNinh.Data.Repository;
 using STM_AnNinh.Core.Common;
 using STM_AnNinh.Core.Logging;
+using STM_AnNinh.Core.Security;
 
 namespace STM_AnNinh.Forms.Reports.Common
 {
@@ -36,7 +37,7 @@ namespace STM_AnNinh.Forms.Reports.Common
         {
             InitializeComponent();
             ApplyLanguage();
-            if (AppState.configs != null && !AppState.configs.Can("report.export"))   // null = đang mở trong Designer
+            if (AppState.configs != null && !AccessManager.Can("report.export"))   // null = đang mở trong Designer
                 btnExport.Visible = false;
             ReportUi.StyleGrid(grid);
             StatisticsChart.Style(chart);

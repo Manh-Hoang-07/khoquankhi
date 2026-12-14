@@ -8,6 +8,7 @@ using STM_AnNinh.Core.Common;
 using STM_AnNinh.Forms.Main;
 using STM_AnNinh.Forms.Records.Details;
 using STM_AnNinh.Core.Logging;
+using STM_AnNinh.Core.Security;
 
 namespace STM_AnNinh.Forms.Setup.General
 {
@@ -54,7 +55,7 @@ namespace STM_AnNinh.Forms.Setup.General
             tabControl1.SelectedIndexChanged += (s, e) => UpdateCount();
         }
 
-        static bool CanEdit { get { return AppState.configs.Can("checkpoint.manage"); } }
+        static bool CanEdit { get { return AccessManager.Can("checkpoint.manage"); } }
 
         private void frmDuLieuHeThong_Load(object sender, EventArgs e)
         {

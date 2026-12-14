@@ -268,8 +268,6 @@ namespace STM_KhaiThac_AnNinh.Core
         #endregion
 
         // information about ticket
-        public UserCollection users = new UserCollection();
-        public RoleCollection roles = new RoleCollection();
         public NhanVienCollection nhanViens = new NhanVienCollection();
         public VehicleCollection vehicles = new VehicleCollection();
         public DiemGSCollection diemGSs = new DiemGSCollection();

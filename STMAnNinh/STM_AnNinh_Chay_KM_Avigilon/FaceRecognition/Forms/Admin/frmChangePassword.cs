@@ -7,6 +7,7 @@ using System.Text;
 using System.Windows.Forms;
 using STM_AnNinh.Forms.Main;
 using STM_AnNinh.Core.Common;
+using STM_AnNinh.Core.Security;
 
 namespace STM_AnNinh.Forms.Admin
 {
@@ -29,12 +30,12 @@ namespace STM_AnNinh.Forms.Admin
 
         private void frmChangePassword_Load(object sender, EventArgs e)
         {
-            btnOK.Enabled = AppState.configs.currentUser != null;
+            btnOK.Enabled = AccessManager.currentUser != null;
         }
 
         private void btnOK_Click(object sender, EventArgs e)
         {
-            if (!AppState.configs.CheckPassword(AppState.configs.currentUser, txtOldPassword.Text))
+            if (!AccessManager.CheckPassword(AccessManager.currentUser, txtOldPassword.Text))
             {
                 MessageBox.Show(StaticPool.language != "en-US" ? "Mật khẩu cũ không đúng." : "The old password is incorrect", StaticPool.Information, MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
@@ -46,7 +47,7 @@ namespace STM_AnNinh.Forms.Admin
                 return;
             }
 
-            if (AppState.configs.ChangePassword(txtNewPassword.Text))
+            if (AccessManager.ChangePassword(txtNewPassword.Text))
             {
                 this.DialogResult = DialogResult.OK;
                 this.Close();

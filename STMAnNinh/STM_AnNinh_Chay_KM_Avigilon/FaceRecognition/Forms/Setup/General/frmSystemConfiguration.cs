@@ -19,6 +19,7 @@ using STM_AnNinh.Controls.Common;
 using STM_AnNinh.Forms.Setup.Devices;
 using STM_AnNinh.Core.Common;
 using STM_AnNinh.Core.Logging;
+using STM_AnNinh.Core.Security;
 
 namespace STM_AnNinh.Forms.Setup.General
 {
@@ -135,7 +136,7 @@ namespace STM_AnNinh.Forms.Setup.General
             cboMayXuLy.EndUpdate();
             ChonMay(idHienTai);
             dangNapMay = false;
-            cboMayXuLy.Enabled = ds != null && AppState.configs.currentUser.Has("camera.manage");
+            cboMayXuLy.Enabled = ds != null && AccessManager.currentUser.Has("camera.manage");
             CapNhatGoiYMay();
         }
 
@@ -284,7 +285,7 @@ namespace STM_AnNinh.Forms.Setup.General
             row.ThietLap.Left = row.Play.Left - gap - wThietLap;
             int oLeft = row.ThietLap.Left - gap - wO;
             row.Info.Width = oLeft - gap - row.Info.Left;
-            row.Xoa.Enabled = AppState.configs.currentUser.Has("camera.manage");
+            row.Xoa.Enabled = AccessManager.currentUser.Has("camera.manage");
             row.Xoa.Click += delegate { XoaCamera(cameraRows.IndexOf(row)); };
             new ToolTip().SetToolTip(row.Xoa, "Xóa camera này");
 
@@ -298,7 +299,7 @@ namespace STM_AnNinh.Forms.Setup.General
                 row.O.Items.Add("Ô " + (o + 1));
             int oDaDat;
             row.O.SelectedIndex = camera.ID > 0 && AppState.configs.oHienThiCamera.TryGetValue(camera.ID, out oDaDat) && oDaDat < soO ? oDaDat + 1 : 0;
-            row.O.Enabled = AppState.configs.currentUser.Has("camera.manage");
+            row.O.Enabled = AccessManager.currentUser.Has("camera.manage");
             new ToolTip().SetToolTip(row.O, "Vị trí trên lưới video (đánh số theo cột). \"Tự động\": xếp vào ô trống đầu tiên.");
 
             row.Panel.Controls.Add(row.Info);
@@ -587,8 +588,8 @@ namespace STM_AnNinh.Forms.Setup.General
             {
                 tabControl1.TabPages.RemoveAt(1);
                 // enable/disable [Save] button
-                btnSaveLane.Enabled = AppState.configs.currentUser.Has("camera.manage");
-                btnAddCamera.Enabled = AppState.configs.currentUser.Has("camera.manage");
+                btnSaveLane.Enabled = AccessManager.currentUser.Has("camera.manage");
+                btnAddCamera.Enabled = AccessManager.currentUser.Has("camera.manage");
                 NapDanhSachMay();
 
                 HienThiDanhSachCamera();

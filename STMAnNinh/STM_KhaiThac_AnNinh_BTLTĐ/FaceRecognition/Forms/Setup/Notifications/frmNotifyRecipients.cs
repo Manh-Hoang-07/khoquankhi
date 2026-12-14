@@ -5,6 +5,7 @@ using FontAwesome.Sharp;
 using Pg;
 using STM_KhaiThac_AnNinh.Controls.Common;
 using STM_KhaiThac_AnNinh.Core.Common;
+using STM_KhaiThac_AnNinh.Core.Security;
 
 namespace STM_KhaiThac_AnNinh.Forms.Setup.Notifications
 {
@@ -21,7 +22,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Setup.Notifications
         {
             InitializeComponent();
             Lang.Apply(this);
-            canEdit = AppState.configs.currentUser.Has("notify.manage");
+            canEdit = AccessManager.currentUser.Has("notify.manage");
 
             AppTheme.SetActionIcon(colEdit, IconChar.PenToSquare, AppTheme.EditIcon, Lang.T("Sửa"));
             AppTheme.SetActionIcon(colDelete, IconChar.TrashCan, AppTheme.DeleteIcon, Lang.T("Xóa"));

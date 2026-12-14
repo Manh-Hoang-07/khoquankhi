@@ -8,6 +8,7 @@ using STM_AnNinh.Core.Startup;
 using STM_AnNinh.Core.Stores;
 using STM_AnNinh.Core.Common;
 using STM_AnNinh.Core.Logging;
+using STM_AnNinh.Core.Security;
 
 namespace STM_AnNinh
 {
@@ -47,6 +48,7 @@ namespace STM_AnNinh
         static void Main()
         {
             AppLog.Init();
+            AccessManager.ReportError = message => MessageBox.Show(message, "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
             AppLog.Add(LogType.Info, LogModule.App, "Khởi động chương trình", data: new { version = Application.ProductVersion, machine = Environment.MachineName });
 
             // Ngôn ngữ giao diện: nạp ngôn ngữ đã lưu NGAY ĐẦU chương trình và đặt cho mọi luồng.

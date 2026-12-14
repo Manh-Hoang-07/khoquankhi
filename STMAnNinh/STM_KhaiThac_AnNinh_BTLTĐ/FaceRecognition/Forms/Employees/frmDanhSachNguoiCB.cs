@@ -93,9 +93,9 @@ namespace STM_KhaiThac_AnNinh.Forms.Employees
         public bool isChonNhanVien = false;
         private void frmRegisterMonthlyTickets_Load(object sender, EventArgs e)
         {
-            btnAdd.Enabled = AppState.configs.currentUser.Has("employee.create");
-            canEdit = AppState.configs.currentUser.Has("employee.update");
-            canDelete = AppState.configs.currentUser.Has("employee.delete");
+            btnAdd.Enabled = AccessManager.currentUser.Has("employee.create");
+            canEdit = AccessManager.currentUser.Has("employee.update");
+            canDelete = AccessManager.currentUser.Has("employee.delete");
             btnDoiTenNhom.Enabled = canEdit;
 
             panelTacVu.Enabled = true;
@@ -142,7 +142,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Employees
         #region add
         private void btnAdd_Click(object sender, EventArgs e)
         {
-            if (AppState.configs.currentUser.Has("employee.create"))
+            if (AccessManager.currentUser.Has("employee.create"))
             {
                 frmChiTietNguoiCB frm = new frmChiTietNguoiCB();
 
@@ -163,7 +163,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Employees
         {
             try
             {
-                if (AppState.configs.currentUser.Has("employee.update"))
+                if (AccessManager.currentUser.Has("employee.update"))
                 {
                     if (dataGridView.RowCount > 0)
                     {
@@ -199,7 +199,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Employees
         #region delete
         private void DeleteSelected()
         {
-            if (AppState.configs.currentUser.Has("employee.delete"))
+            if (AccessManager.currentUser.Has("employee.delete"))
             {
                 if (dataGridView.RowCount > 0)
                 {
@@ -280,12 +280,12 @@ namespace STM_KhaiThac_AnNinh.Forms.Employees
         #region update status
         private void UpdateStatus()
         {
-            btnAdd.Enabled = AppState.configs.currentUser.Has("employee.create");
+            btnAdd.Enabled = AccessManager.currentUser.Has("employee.create");
 
             if (dataGridView.RowCount > 0)
             {
-                canEdit = AppState.configs.currentUser.Has("employee.update");
-                canDelete = AppState.configs.currentUser.Has("employee.delete");
+                canEdit = AccessManager.currentUser.Has("employee.update");
+                canDelete = AccessManager.currentUser.Has("employee.delete");
                 btnExcel.Enabled = true;
                 btnDoiTenNhom.Enabled = canEdit;
                 if (dataGridView.CurrentRow != null)
@@ -837,7 +837,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Employees
         {
             try
             {
-                if (AppState.configs.currentUser.Has("report.export"))
+                if (AccessManager.currentUser.Has("report.export"))
                 {
                     frmQuestion frm = new frmQuestion();
                     frm.Message = StaticPool.language != "en-US" ? "Bạn muốn copy ảnh đăng ký sang ổ " + tenOCung + " của các đối tượng vừa chọn" : "Do you want to copy the registration image to drive " + tenOCung + " of the objects you just selected";
@@ -942,7 +942,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Employees
         {
             try
             {
-                if (!AppState.configs.currentUser.Has("employee.update")) return;
+                if (!AccessManager.currentUser.Has("employee.update")) return;
                 bool en = StaticPool.language == "en-US";
                 var rows = dataGridView.SelectedRows.Cast<DataGridViewRow>().ToList();
                 if (rows.Count == 0)

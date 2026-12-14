@@ -8,6 +8,7 @@ using STM_AnNinh.Forms.Main;
 using STM_AnNinh.Forms.Records.Alerts;
 using STM_AnNinh.Core.Common;
 using STM_AnNinh.Core.Logging;
+using STM_AnNinh.Core.Security;
 
 namespace STM_AnNinh.Forms.Records.Details
 {
@@ -159,7 +160,7 @@ namespace STM_AnNinh.Forms.Records.Details
                             fileAnhGoc = imageFile;
                             recodingPath = imageFile + ".mp4";
                             // chỉ cảnh báo AI (2..8: đánh nhau, vùng cấm, đám đông, vũ khí, ngã, khói cháy, che camera); khuôn mặt (0), biển số (1, 9..11) không có nút
-                            btnVideo.Visible = !string.IsNullOrEmpty(imageFile) && loaiBaoCao >= 2 && loaiBaoCao <= 8 && AppState.configs.Can("video.view");
+                            btnVideo.Visible = !string.IsNullOrEmpty(imageFile) && loaiBaoCao >= 2 && loaiBaoCao <= 8 && AccessManager.Can("video.view");
                             await AppState.configs.hienAnh(imageFile, picAnhDoiTuong);
 
                             if (loaiBaoCao == 7 || loaiBaoCao == 1)
@@ -278,7 +279,7 @@ namespace STM_AnNinh.Forms.Records.Details
         {
             try
             {
-                if (AppState.configs.currentUser.Has("event_report.update"))
+                if (AccessManager.currentUser.Has("event_report.update"))
                 {
                     frmXacNhanXuLyCanhBao frm = new frmXacNhanXuLyCanhBao();
                     if (frm.ShowDialog() == DialogResult.OK)
@@ -286,7 +287,7 @@ namespace STM_AnNinh.Forms.Records.Details
                         Int64 idFaceEvent = IDEvent;
                         string bangEvent = tblTenBang;
                         string lido = StaticPool.language != "en-US" ? "Bỏ qua" : "Skip";
-                        string reviewer = AppState.configs.currentUser.Name;
+                        string reviewer = AccessManager.currentUser.Name;
                         bool isSkip = frm.LyDo == lido;
                         string reviewNote = frm.LyDo;
                         AppState.Database.Try(() => { AppState.configs.Repo.Events.SetReview(bangEvent, idFaceEvent, isSkip ? 2 : 1, reviewer, isSkip ? null : reviewNote); return true; });

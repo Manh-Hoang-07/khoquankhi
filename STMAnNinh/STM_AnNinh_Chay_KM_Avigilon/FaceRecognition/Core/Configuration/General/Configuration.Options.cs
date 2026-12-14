@@ -29,6 +29,7 @@ using STM_AnNinh.Models.AI;
 using STM_AnNinh.Models.Mqtt;
 using STM_AnNinh.Core.Common;
 using STM_AnNinh.Core.Logging;
+using STM_AnNinh.Core.Security;
 
 namespace STM_AnNinh.Core
 {
@@ -320,7 +321,7 @@ namespace STM_AnNinh.Core
                 LoadAppSettingFile();
                 LoadOptions();
 
-                LoadUsers();
+                AccessManager.LoadUsers();
                 LoadNhanviens();
                 LoadVehicle();
                 LoadCompanyInfo();

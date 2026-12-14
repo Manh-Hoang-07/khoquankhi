@@ -3,6 +3,7 @@ using System.Windows.Forms;
 using Newtonsoft.Json.Linq;
 using Pg;
 using STM_KhaiThac_AnNinh.Core.Common;
+using STM_KhaiThac_AnNinh.Core.Security;
 
 namespace STM_KhaiThac_AnNinh.Forms.Setup.Notifications
 {
@@ -15,7 +16,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Setup.Notifications
         {
             InitializeComponent();
             Lang.Apply(this);
-            btnSave.Enabled = AppState.configs.currentUser.Has("notify.manage");
+            btnSave.Enabled = AccessManager.currentUser.Has("notify.manage");
             Load += (s, e) => LoadSettings();
         }
 

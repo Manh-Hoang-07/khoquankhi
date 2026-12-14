@@ -37,6 +37,7 @@ using STM_AnNinh.Forms.Records.Sites;
 using STM_AnNinh.Core.Common;
 using STM_AnNinh.Core.Logging;
 using STM_AnNinh.Data.Maintenance;
+using STM_AnNinh.Core.Security;
 
 #endregion
 
@@ -122,7 +123,7 @@ namespace STM_AnNinh.Forms.Main
             chkHienThiAnh.TextAlign = ContentAlignment.MiddleLeft;
             panelTilebar.Resize += PanelTilebar_Resize;
             PositionHeaderActions();
-            UpdateHeaderAccount(AppState.configs.currentUser);
+            UpdateHeaderAccount(AccessManager.currentUser);
         }
 
         private void PanelTilebar_Resize(object sender, EventArgs e) => PositionHeaderActions();

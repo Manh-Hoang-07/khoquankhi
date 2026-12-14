@@ -50,7 +50,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Operations
             cbxUser.Items.Add(T("Tất cả tài khoản", "All accounts"));
             try
             {
-                foreach (var u in AppState.configs.VisibleUsers().OrderBy(x => x.Name, StringComparer.CurrentCulture))
+                foreach (var u in AccessManager.VisibleUsers().OrderBy(x => x.Name, StringComparer.CurrentCulture))
                 {
                     cbxUser.Items.Add(string.IsNullOrEmpty(u.Name) ? u.Login : u.Name + " (" + u.Login + ")");
                     userLogins.Add(u.Login);

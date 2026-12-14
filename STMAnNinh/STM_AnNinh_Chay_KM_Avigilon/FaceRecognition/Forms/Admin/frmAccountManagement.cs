@@ -7,6 +7,7 @@ using FontAwesome.Sharp;
 using STM_AnNinh.Models.Users;
 using STM_AnNinh.Controls.Common;
 using STM_AnNinh.Core.Common;
+using STM_AnNinh.Core.Security;
 
 namespace STM_AnNinh.Forms.Admin
 {
@@ -45,7 +46,7 @@ namespace STM_AnNinh.Forms.Admin
             cbxRole.Items.Clear();
             cbxRole.Items.Add(T("Tất cả vai trò", "All roles"));
             roleIds.Clear();
-            foreach (var r in AppState.configs.ManageableRoles().OrderBy(x => x.Name, StringComparer.CurrentCulture))
+            foreach (var r in AccessManager.ManageableRoles().OrderBy(x => x.Name, StringComparer.CurrentCulture))
             {
                 cbxRole.Items.Add(r.Name);
                 roleIds.Add(r.Id);
@@ -67,7 +68,7 @@ namespace STM_AnNinh.Forms.Admin
             dgvAccounts.SuspendLayout();
             dgvAccounts.Rows.Clear();
             int i = 0, selectRow = -1;
-            foreach (var u in AppState.configs.ManageableUsers().OrderBy(x => x.Name, StringComparer.CurrentCulture))
+            foreach (var u in AccessManager.ManageableUsers().OrderBy(x => x.Name, StringComparer.CurrentCulture))
             {
                 if (roleFilter != 0 && u.RoleId != roleFilter) continue;
                 if (kw.Length > 0 &&
@@ -75,7 +76,7 @@ namespace STM_AnNinh.Forms.Admin
                     (u.Name ?? "").ToLowerInvariant().IndexOf(kw, StringComparison.Ordinal) < 0 &&
                     (u.Description ?? "").ToLowerInvariant().IndexOf(kw, StringComparison.Ordinal) < 0) continue;
 
-                NhomUser role = AppState.configs.nhomUsers.GetNhomUserByID(u.RoleId);
+                NhomUser role = AccessManager.nhomUsers.GetNhomUserByID(u.RoleId);
                 int idx = dgvAccounts.Rows.Add((++i).ToString(), u.Login, u.Name, role != null ? role.TenNhom : "", u.Description ?? "");
                 if (selectLogin != null && u.Login == selectLogin) selectRow = idx;
             }
@@ -93,13 +94,13 @@ namespace STM_AnNinh.Forms.Admin
         {
             if (rowIndex < 0 || rowIndex >= dgvAccounts.RowCount) return null;
             string login = Convert.ToString(dgvAccounts.Rows[rowIndex].Cells["colLogin"].Value);
-            return AppState.configs.users.GetUserByLogin(login);
+            return AccessManager.users.GetUserByLogin(login);
         }
 
         void btnAdd_Click(object sender, EventArgs e)
         {
-            NhomUser role = SelectedRoleId != 0 ? AppState.configs.nhomUsers.GetNhomUserByID(SelectedRoleId) : null;
-            if (role == null && AppState.configs.nhomUsers.Count > 0) role = AppState.configs.nhomUsers[0];
+            NhomUser role = SelectedRoleId != 0 ? AccessManager.nhomUsers.GetNhomUserByID(SelectedRoleId) : null;
+            if (role == null && AccessManager.nhomUsers.Count > 0) role = AccessManager.nhomUsers[0];
 
             User userNew = new User();
             if (role != null)
@@ -111,7 +112,7 @@ namespace STM_AnNinh.Forms.Admin
             using (frmUser frm = new frmUser())
             {
                 frm.User = userNew;
-                if (frm.ShowDialog(this) == DialogResult.OK && AppState.configs.AddUser(frm.User))
+                if (frm.ShowDialog(this) == DialogResult.OK && AccessManager.AddUser(frm.User))
                     LoadAccounts(frm.User.Login);
             }
         }
@@ -123,7 +124,7 @@ namespace STM_AnNinh.Forms.Admin
             using (frmUser frm = new frmUser())
             {
                 frm.User = user;
-                if (frm.ShowDialog(this) == DialogResult.OK && AppState.configs.EditUser(user, frm.User))
+                if (frm.ShowDialog(this) == DialogResult.OK && AccessManager.EditUser(user, frm.User))
                     LoadAccounts(frm.User.Login);
             }
         }
@@ -133,7 +134,7 @@ namespace STM_AnNinh.Forms.Admin
             User user = FindUser(rowIndex);
             if (user == null) return;
             // DeleteUser tự báo khi xóa tài khoản đang đăng nhập và tự hỏi xác nhận
-            if (AppState.configs.DeleteUser(user))
+            if (AdminUi.DeleteUser(user))
                 LoadAccounts(null);
         }
 

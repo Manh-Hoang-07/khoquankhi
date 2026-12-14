@@ -618,7 +618,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Security
         {
             try
             {
-                if (AppState.configs.currentUser.Has("event_report.delete"))
+                if (AccessManager.currentUser.Has("event_report.delete"))
                 {
                     frmQuestion frm = new frmQuestion();
                     frm.Message = StaticPool.language != "en-US" ? "Bạn có chắc muốn xóa thông tin này ?" : "Are you sure you want to delete this information?";
@@ -658,7 +658,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Security
         {
             try
             {
-                if (AppState.configs.currentUser.Has("event_report.update"))
+                if (AccessManager.currentUser.Has("event_report.update"))
                 {
                     frmXacNhanXuLyCanhBao frm = new frmXacNhanXuLyCanhBao();
                     if (frm.ShowDialog() == DialogResult.OK)
@@ -669,20 +669,20 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Security
                             string bangEvent = row.Cells["BangEventColumn"].Value.ToString();
                             if (frm.LyDo == Lang.T("Bỏ qua"))
                             {
-                                var sets = new Dictionary<string, object> { { "TrangThaiKiemDuyet", 2 }, { "NguoiKiemDuyet", AppState.configs.currentUser.Name } };
+                                var sets = new Dictionary<string, object> { { "TrangThaiKiemDuyet", 2 }, { "NguoiKiemDuyet", AccessManager.currentUser.Name } };
                                 if (AppState.Database.Try(() => AppState.configs.Repo.Reports.UpdateEvent(bangEvent, idFaceEvent, sets)))
                                 {
-                                    row.Cells["NguoiXuLyColumn"].Value = AppState.configs.currentUser.Name;
+                                    row.Cells["NguoiXuLyColumn"].Value = AccessManager.currentUser.Name;
                                     row.Cells["TrangThaiColumn"].Value = "Bỏ qua";
                                     row.Cells["GhiChuXuLyColumn"].Value = "";
                                 }
                             }
                             else
                             {
-                                var sets = new Dictionary<string, object> { { "TrangThaiKiemDuyet", 1 }, { "NguoiKiemDuyet", AppState.configs.currentUser.Name }, { "GhiChuKiemDuyet", frm.LyDo } };
+                                var sets = new Dictionary<string, object> { { "TrangThaiKiemDuyet", 1 }, { "NguoiKiemDuyet", AccessManager.currentUser.Name }, { "GhiChuKiemDuyet", frm.LyDo } };
                                 if (AppState.Database.Try(() => AppState.configs.Repo.Reports.UpdateEvent(bangEvent, idFaceEvent, sets)))
                                 {
-                                    row.Cells["NguoiXuLyColumn"].Value = AppState.configs.currentUser.Name;
+                                    row.Cells["NguoiXuLyColumn"].Value = AccessManager.currentUser.Name;
                                     row.Cells["TrangThaiColumn"].Value = Lang.T("Đã xử lý");
                                     row.Cells["GhiChuXuLyColumn"].Value = frm.LyDo;
                                 }
@@ -707,7 +707,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Security
         {
             try
             {
-                if (AppState.configs.currentUser.Has("event_report.update"))
+                if (AccessManager.currentUser.Has("event_report.update"))
                 {
                     frmQuestion frm = new frmQuestion();
                     frm.Message = StaticPool.language != "en-US" ? "Bạn có chắc muốn xác nhận BỎ QUA thông tin này ?" : "Are you sure you want to confirm SKIP this information?";
@@ -717,10 +717,10 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Security
                         {
                             Int64 idFaceEvent = Convert.ToInt64(row.Cells["IDEventColumn"].Value.ToString());
                             string bangEvent = row.Cells["BangEventColumn"].Value.ToString();
-                            var sets = new Dictionary<string, object> { { "TrangThaiKiemDuyet", 2 }, { "NguoiKiemDuyet", AppState.configs.currentUser.Name } };
+                            var sets = new Dictionary<string, object> { { "TrangThaiKiemDuyet", 2 }, { "NguoiKiemDuyet", AccessManager.currentUser.Name } };
                             if (AppState.Database.Try(() => AppState.configs.Repo.Reports.UpdateEvent(bangEvent, idFaceEvent, sets)))
                             {
-                                row.Cells["NguoiXuLyColumn"].Value = AppState.configs.currentUser.Name;
+                                row.Cells["NguoiXuLyColumn"].Value = AccessManager.currentUser.Name;
                                 row.Cells["TrangThaiColumn"].Value = StaticPool.language != "en-US" ? "Bỏ qua" : "Ignored";
                                 row.Cells["GhiChuXuLyColumn"].Value = "";
                             }
@@ -744,7 +744,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Security
         {
             try
             {
-                if (AppState.configs.currentUser.Has("employee.create"))
+                if (AccessManager.currentUser.Has("employee.create"))
                 {
                     if (dataGridView.SelectedRows.Count == 1)
                     {

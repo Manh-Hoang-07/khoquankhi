@@ -12,6 +12,7 @@ using STM_KhaiThac_AnNinh.Forms.Main;
 using STM_KhaiThac_AnNinh.Models.Users;
 using STM_KhaiThac_AnNinh.Core.Common;
 using STM_KhaiThac_AnNinh.Core.Logging;
+using STM_KhaiThac_AnNinh.Core.Security;
 
 namespace STM_KhaiThac_AnNinh.Forms.Admin
 {
@@ -41,7 +42,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Admin
         private void frmQuestion_Load(object sender, EventArgs e)
         {
             labelMessage.Text = (StaticPool.language != "en-US" ? "Xóa vai trò: " : "Delete role: ") + role.RoleName;
-            AppState.configs.DisplayRoles(cbxTargetRole);
+            AdminUi.DisplayRoles(cbxTargetRole);
             if (cbxTargetRole.Items.Count > 0)
                 cbxTargetRole.SelectedIndex = 0;
         }
@@ -53,7 +54,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Admin
                 if (radXoa.Checked)
                 {
                     //xoa tài khoản user
-                    AppState.configs.DeleteUsersOfRole(role.ID);
+                    AccessManager.DeleteUsersOfRole(role.ID);
                     //xoa tài khoản nhóm user
                     AppState.Database.Try(() => AppState.configs.Repo.Rbac.DeleteRole(role.ID));
                     string mota = StaticPool.language != "en-US" ? "Xóa toàn bộ tài khoản liên quan vai trò " : "Delete all accounts related to the role" + role.RoleName;
@@ -62,8 +63,8 @@ namespace STM_KhaiThac_AnNinh.Forms.Admin
                 else if (radChuyen.Checked)
                 {
                     //chuyen IDuser sang nhóm ID khac
-                    Role roleTarget = AppState.configs.roles.GetRoleByName(cbxTargetRole.Text);
-                    AppState.configs.MoveUsersToRole(role.ID, roleTarget.ID);
+                    Role roleTarget = AccessManager.roles.GetRoleByName(cbxTargetRole.Text);
+                    AccessManager.MoveUsersToRole(role.ID, roleTarget.ID);
                     //xoa tài khoản nhóm user
                     AppState.Database.Try(() => AppState.configs.Repo.Rbac.DeleteRole(role.ID));
                     string mota = StaticPool.language != "en-US" ? "Chuyển toàn bộ tài khoản liên quan vai trò " : "Transfer all related accounts to role " + role.RoleName + StaticPool.language != "en-US" ? "; sang vai trò " : "; to group: " + roleTarget.RoleName ;

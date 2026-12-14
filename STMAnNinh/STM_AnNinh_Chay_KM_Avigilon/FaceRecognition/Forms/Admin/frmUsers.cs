@@ -9,6 +9,7 @@ using System.Windows.Forms;
 using STM_AnNinh.Forms.Main;
 using STM_AnNinh.Models.Users;
 using STM_AnNinh.Core.Common;
+using STM_AnNinh.Core.Security;
 
 namespace STM_AnNinh.Forms.Admin
 {
@@ -21,10 +22,10 @@ namespace STM_AnNinh.Forms.Admin
 
         private void frmUsers_Load(object sender, EventArgs e)
         {
-            AppState.configs.DisplayNhomUsers(dataGridViewNhomUser, "");
+            AdminUi.DisplayNhomUsers(dataGridViewNhomUser, "");
             btnSuaNhomUser.Enabled = btnXoaNhomUser.Enabled = dataGridViewNhomUser.RowCount > 0;
 
-            AppState.configs.DisplayUsers(dataGridViewUser, "");
+            AdminUi.DisplayUsers(dataGridViewUser, "");
             btnSuaUser.Enabled = btnXoaUser.Enabled = dataGridViewUser.RowCount > 0;
         }
 
@@ -32,10 +33,10 @@ namespace STM_AnNinh.Forms.Admin
         {
             frmUser frm = new frmUser();
             User userNew = new User();
-            NhomUser nhomUser = AppState.configs.nhomUsers[0];
+            NhomUser nhomUser = AccessManager.nhomUsers[0];
             if (dataGridViewNhomUser.CurrentRow.Index > 0)
             {
-                nhomUser = AppState.configs.nhomUsers.GetNhomUserByName(dataGridViewNhomUser.CurrentRow.Cells["TenNhomUser"].Value.ToString());                
+                nhomUser = AccessManager.nhomUsers.GetNhomUserByName(dataGridViewNhomUser.CurrentRow.Cells["TenNhomUser"].Value.ToString());                
             }
             if (nhomUser != null)
             {
@@ -46,15 +47,15 @@ namespace STM_AnNinh.Forms.Admin
             frm.User = userNew;
             if (frm.ShowDialog() == DialogResult.OK)
             {
-                if (AppState.configs.AddUser(frm.User))
+                if (AccessManager.AddUser(frm.User))
                 {
                     if (dataGridViewNhomUser.CurrentRow.Index == 0)
-                        AppState.configs.DisplayUsers(dataGridViewUser, frm.User.Login);
+                        AdminUi.DisplayUsers(dataGridViewUser, frm.User.Login);
                     else
                     {
                         if (nhomUser != null)
                         {
-                            AppState.configs.DisplayUsers(dataGridViewUser, frm.User.Login, nhomUser.ID);
+                            AdminUi.DisplayUsers(dataGridViewUser, frm.User.Login, nhomUser.ID);
                         }
                     }
                     btnSuaUser.Enabled = btnXoaUser.Enabled = dataGridViewUser.RowCount > 0;
@@ -68,7 +69,7 @@ namespace STM_AnNinh.Forms.Admin
             {
                 DataGridViewRow row = dataGridViewUser.CurrentRow;
 
-                User user = AppState.configs.users.GetUserByLogin(row.Cells["Logins"].Value.ToString());
+                User user = AccessManager.users.GetUserByLogin(row.Cells["Logins"].Value.ToString());
                 if (user != null)
                 {
                     frmUser frm = new frmUser();
@@ -76,16 +77,16 @@ namespace STM_AnNinh.Forms.Admin
 
                     if (frm.ShowDialog() == DialogResult.OK)
                     {
-                        if (AppState.configs.EditUser(user, frm.User))
+                        if (AccessManager.EditUser(user, frm.User))
                         {
                             if (dataGridViewNhomUser.CurrentRow.Index == 0)
-                                AppState.configs.DisplayUsers(dataGridViewUser, frm.User.Login);
+                                AdminUi.DisplayUsers(dataGridViewUser, frm.User.Login);
                             else
                             {
-                                NhomUser nhomUser = AppState.configs.nhomUsers.GetNhomUserByName(dataGridViewNhomUser.CurrentRow.Cells["TenNhomUser"].Value.ToString());
+                                NhomUser nhomUser = AccessManager.nhomUsers.GetNhomUserByName(dataGridViewNhomUser.CurrentRow.Cells["TenNhomUser"].Value.ToString());
                                 if (nhomUser != null)
                                 {
-                                    AppState.configs.DisplayUsers(dataGridViewUser, frm.User.Login, nhomUser.ID);
+                                    AdminUi.DisplayUsers(dataGridViewUser, frm.User.Login, nhomUser.ID);
                                 }
                             }
                             btnSuaUser.Enabled = btnXoaUser.Enabled = dataGridViewUser.RowCount > 0;
@@ -101,19 +102,19 @@ namespace STM_AnNinh.Forms.Admin
             {
                 DataGridViewRow row = dataGridViewUser.CurrentRow;
 
-                User user = AppState.configs.users.GetUserByLogin(row.Cells["Logins"].Value.ToString());
-                if (user != null && user != AppState.configs.currentUser)
+                User user = AccessManager.users.GetUserByLogin(row.Cells["Logins"].Value.ToString());
+                if (user != null && user != AccessManager.currentUser)
                 {
-                    if (AppState.configs.DeleteUser(user))
+                    if (AdminUi.DeleteUser(user))
                     {
                         if (dataGridViewNhomUser.CurrentRow.Index == 0)
-                            AppState.configs.DisplayUsers(dataGridViewUser, "");
+                            AdminUi.DisplayUsers(dataGridViewUser, "");
                         else
                         {
-                            NhomUser nhomUser = AppState.configs.nhomUsers.GetNhomUserByName(dataGridViewNhomUser.CurrentRow.Cells["TenNhomUser"].Value.ToString());
+                            NhomUser nhomUser = AccessManager.nhomUsers.GetNhomUserByName(dataGridViewNhomUser.CurrentRow.Cells["TenNhomUser"].Value.ToString());
                             if (nhomUser != null)
                             {
-                                AppState.configs.DisplayUsers(dataGridViewUser, "", nhomUser.ID);
+                                AdminUi.DisplayUsers(dataGridViewUser, "", nhomUser.ID);
                             }
                         }
                         btnSuaUser.Enabled = btnXoaUser.Enabled = dataGridViewUser.RowCount > 0;
@@ -127,9 +128,9 @@ namespace STM_AnNinh.Forms.Admin
             frmNhomUser frm = new frmNhomUser();
             if (frm.ShowDialog() == DialogResult.OK)
             {
-                if (AppState.configs.AddNhomUser(frm.NhomUser))
+                if (AccessManager.AddNhomUser(frm.NhomUser))
                 {
-                    AppState.configs.DisplayNhomUsers(dataGridViewNhomUser, frm.NhomUser.TenNhom);
+                    AdminUi.DisplayNhomUsers(dataGridViewNhomUser, frm.NhomUser.TenNhom);
                     btnSuaNhomUser.Enabled = btnXoaNhomUser.Enabled = dataGridViewNhomUser.RowCount > 0;
                 }
             }
@@ -141,7 +142,7 @@ namespace STM_AnNinh.Forms.Admin
             {
                 DataGridViewRow row = dataGridViewNhomUser.CurrentRow;
 
-                NhomUser nhomUser = AppState.configs.nhomUsers.GetNhomUserByName(row.Cells["TenNhomUser"].Value.ToString());
+                NhomUser nhomUser = AccessManager.nhomUsers.GetNhomUserByName(row.Cells["TenNhomUser"].Value.ToString());
                 if (nhomUser != null)
                 {
                     frmNhomUser frm = new frmNhomUser();
@@ -149,9 +150,9 @@ namespace STM_AnNinh.Forms.Admin
 
                     if (frm.ShowDialog() == DialogResult.OK)
                     {
-                        if (AppState.configs.EditNhomUser(nhomUser, frm.NhomUser))
+                        if (AccessManager.EditNhomUser(nhomUser, frm.NhomUser))
                         {
-                            AppState.configs.DisplayNhomUsers(dataGridViewNhomUser, frm.NhomUser.TenNhom);
+                            AdminUi.DisplayNhomUsers(dataGridViewNhomUser, frm.NhomUser.TenNhom);
                             btnSuaNhomUser.Enabled = btnXoaNhomUser.Enabled = dataGridViewNhomUser.RowCount > 0;
                         }
                     }
@@ -165,16 +166,16 @@ namespace STM_AnNinh.Forms.Admin
             {
                 DataGridViewRow row = dataGridViewNhomUser.CurrentRow;
 
-                NhomUser nhomUser = AppState.configs.nhomUsers.GetNhomUserByName(row.Cells["TenNhomUser"].Value.ToString());
+                NhomUser nhomUser = AccessManager.nhomUsers.GetNhomUserByName(row.Cells["TenNhomUser"].Value.ToString());
                 if (nhomUser != null)
                 {
-                    if (nhomUser.ID != AppState.configs.currentUser.IdNhomUser)
+                    if (nhomUser.ID != AccessManager.currentUser.IdNhomUser)
                     {
                         frmXoaNhomNguoiDung frm = new frmXoaNhomNguoiDung();
                         frm.NhomUser = nhomUser;
                         if (frm.ShowDialog() == DialogResult.OK)
                         {
-                            AppState.configs.DisplayNhomUsers(dataGridViewNhomUser, "");
+                            AdminUi.DisplayNhomUsers(dataGridViewNhomUser, "");
                             btnSuaNhomUser.Enabled = btnXoaNhomUser.Enabled = dataGridViewNhomUser.RowCount > 0;
                         }
                     }
@@ -215,16 +216,16 @@ namespace STM_AnNinh.Forms.Admin
             {
                 if (dataGridViewNhomUser.CurrentRow.Index > 0)
                 {
-                    NhomUser nhomUser = AppState.configs.nhomUsers.GetNhomUserByName(dataGridViewNhomUser.CurrentRow.Cells["TenNhomUser"].Value.ToString());
+                    NhomUser nhomUser = AccessManager.nhomUsers.GetNhomUserByName(dataGridViewNhomUser.CurrentRow.Cells["TenNhomUser"].Value.ToString());
                     if (nhomUser != null)
                     {
-                        AppState.configs.DisplayUsers(dataGridViewUser, "", nhomUser.ID);
+                        AdminUi.DisplayUsers(dataGridViewUser, "", nhomUser.ID);
                         btnSuaUser.Enabled = btnXoaUser.Enabled = dataGridViewUser.RowCount > 0;
                     }
                 }
                 else if (dataGridViewNhomUser.CurrentRow.Index == 0)//hien tat ca
                 {
-                    AppState.configs.DisplayUsers(dataGridViewUser, "");
+                    AdminUi.DisplayUsers(dataGridViewUser, "");
                     btnSuaUser.Enabled = btnXoaUser.Enabled = dataGridViewUser.RowCount > 0;
                 }
             }

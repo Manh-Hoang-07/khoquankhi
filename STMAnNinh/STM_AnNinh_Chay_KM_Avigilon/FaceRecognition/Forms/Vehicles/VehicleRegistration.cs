@@ -5,6 +5,7 @@ using STM_AnNinh.Forms.Main;
 using STM_AnNinh.Models.Domain;
 using STM_AnNinh.Core.Common;
 using STM_AnNinh.Core.Logging;
+using STM_AnNinh.Core.Security;
 
 namespace STM_AnNinh.Forms.Vehicles
 {
@@ -18,12 +19,12 @@ namespace STM_AnNinh.Forms.Vehicles
         public static bool Register(IWin32Window owner, string plate, string vehicleType, string vehicleColor, bool blackList)
         {
             bool en = StaticPool.language == "en-US";
-            if (AppState.configs.currentUser == null)
+            if (AccessManager.currentUser == null)
             {
                 new frmMessage { Message = en ? "You are not logged in yet" : "Bạn chưa đăng nhập" }.ShowDialog(owner);
                 return false;
             }
-            if (!AppState.configs.currentUser.Has("employee.create"))
+            if (!AccessManager.currentUser.Has("employee.create"))
             {
                 new frmMessage { Message = en ? "Your account is not authorized to do this" : "Tài khoản của bạn không được quyền thao tác này" }.ShowDialog(owner);
                 return false;

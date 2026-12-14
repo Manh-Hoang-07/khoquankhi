@@ -14,6 +14,7 @@ using STM_AnNinh.Forms.Records.Alerts;
 using STM_AnNinh.Core.Common;
 using STM_AnNinh.Models.Settings;
 using STM_AnNinh.Core.Logging;
+using STM_AnNinh.Core.Security;
 
 namespace STM_AnNinh.Forms.Records.Details
 {
@@ -296,7 +297,7 @@ namespace STM_AnNinh.Forms.Records.Details
         {
             try
             {
-                if(AppState.configs.currentUser != null)
+                if(AccessManager.currentUser != null)
                 {
                     frmXacNhanXuLyCanhBao frm = new frmXacNhanXuLyCanhBao();
                     if (frm.ShowDialog() == DialogResult.OK)
@@ -304,7 +305,7 @@ namespace STM_AnNinh.Forms.Records.Details
                         string bangEvent = "tbl_face_events";
                         Int64 idFaceEvent = objectKM.IdEvent;
                         string lido = StaticPool.language != "en-US" ? "Bỏ qua" : "Skip";
-                        string reviewer = AppState.configs.currentUser.Name;
+                        string reviewer = AccessManager.currentUser.Name;
                         bool isSkip = frm.LyDo == lido;
                         string reviewNote = frm.LyDo;
                         Int64 reviewId = idFaceEvent;

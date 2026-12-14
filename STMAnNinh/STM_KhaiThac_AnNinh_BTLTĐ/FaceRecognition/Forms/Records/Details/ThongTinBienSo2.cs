@@ -19,6 +19,7 @@ using STM_KhaiThac_AnNinh.Models.Results;
 using STM_KhaiThac_AnNinh.Forms.Records.Alerts;
 using STM_KhaiThac_AnNinh.Core.Common;
 using STM_KhaiThac_AnNinh.Core.Logging;
+using STM_KhaiThac_AnNinh.Core.Security;
 
 namespace STM_KhaiThac_AnNinh.Forms.Records.Details
 {
@@ -325,7 +326,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Records.Details
         {
             try
             {
-                if (AppState.configs.currentUser.Has("event_report.update"))
+                if (AccessManager.currentUser.Has("event_report.update"))
                 {
                     frmXacNhanXuLyCanhBao frm = new frmXacNhanXuLyCanhBao();
                     if (frm.ShowDialog() == DialogResult.OK)
@@ -341,7 +342,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Records.Details
                             {
                                 TocDoXe = 2,
                                 LyDoBoBienSo = frm.LyDo,
-                                ChucVu = AppState.configs.currentUser.Name
+                                ChucVu = AccessManager.currentUser.Name
                             }));
                             if (response.Result == Result.Updated)
                             {
@@ -356,7 +357,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Records.Details
                             {
                                 TocDoXe = 1,
                                 LyDoBoBienSo = frm.LyDo,
-                                ChucVu = AppState.configs.currentUser.Name
+                                ChucVu = AccessManager.currentUser.Name
                             }));
                             if (response.Result == Result.Updated)
                             {

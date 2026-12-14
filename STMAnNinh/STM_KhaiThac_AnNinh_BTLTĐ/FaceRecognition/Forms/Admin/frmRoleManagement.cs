@@ -6,6 +6,7 @@ using STM_KhaiThac_AnNinh.Forms.Main;
 using STM_KhaiThac_AnNinh.Models.Users;
 using STM_KhaiThac_AnNinh.Controls.Common;
 using STM_KhaiThac_AnNinh.Core.Common;
+using STM_KhaiThac_AnNinh.Core.Security;
 
 namespace STM_KhaiThac_AnNinh.Forms.Admin
 {
@@ -43,12 +44,12 @@ namespace STM_KhaiThac_AnNinh.Forms.Admin
         void LoadRoles(string selectName)
         {
             string kw = (txtSearch.Text ?? "").Trim().ToLowerInvariant();
-            var userCount = AppState.configs.VisibleUsers().GroupBy(u => u.RoleId).ToDictionary(g => g.Key, g => g.Count());
+            var userCount = AccessManager.VisibleUsers().GroupBy(u => u.RoleId).ToDictionary(g => g.Key, g => g.Count());
 
             dgvRoles.SuspendLayout();
             dgvRoles.Rows.Clear();
             int i = 0, selectRow = -1;
-            foreach (var r in AppState.configs.ManageableRoles().OrderBy(x => x.Name, StringComparer.CurrentCulture))
+            foreach (var r in AccessManager.ManageableRoles().OrderBy(x => x.Name, StringComparer.CurrentCulture))
             {
                 if (kw.Length > 0 &&
                     (r.Name ?? "").ToLowerInvariant().IndexOf(kw, StringComparison.Ordinal) < 0 &&
@@ -72,14 +73,14 @@ namespace STM_KhaiThac_AnNinh.Forms.Admin
         Role FindRole(int rowIndex)
         {
             if (rowIndex < 0 || rowIndex >= dgvRoles.RowCount) return null;
-            return AppState.configs.roles.GetRoleByName(Convert.ToString(dgvRoles.Rows[rowIndex].Cells["colRoleName"].Value));
+            return AccessManager.roles.GetRoleByName(Convert.ToString(dgvRoles.Rows[rowIndex].Cells["colRoleName"].Value));
         }
 
         void btnAdd_Click(object sender, EventArgs e)
         {
             using (frmRole frm = new frmRole())
             {
-                if (frm.ShowDialog(this) == DialogResult.OK && AppState.configs.AddRole(frm.Role))
+                if (frm.ShowDialog(this) == DialogResult.OK && AccessManager.AddRole(frm.Role))
                     LoadRoles(frm.Role.RoleName);
             }
         }
@@ -88,7 +89,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Admin
         {
             Role role = FindRole(rowIndex);
             if (role == null) return;
-            if (AppState.configs.IsOwnerRole(role.ID))
+            if (AccessManager.IsOwnerRole(role.ID))
             {
                 MessageBox.Show(this, T("Vai trò Chủ sở hữu luôn có mọi quyền nên không sửa được.", "The Owner role always has every permission and cannot be edited."),
                     T("Thông báo", "Message"), MessageBoxButtons.OK, MessageBoxIcon.Information);
@@ -97,7 +98,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Admin
             using (frmRole frm = new frmRole())
             {
                 frm.Role = role;
-                if (frm.ShowDialog(this) == DialogResult.OK && AppState.configs.EditRole(role, frm.Role))
+                if (frm.ShowDialog(this) == DialogResult.OK && AccessManager.EditRole(role, frm.Role))
                     LoadRoles(frm.Role.RoleName);
             }
         }
@@ -113,7 +114,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Admin
                 return;
             }
 
-            if (role.ID == AppState.configs.currentUser.RoleId)
+            if (role.ID == AccessManager.currentUser.RoleId)
             {
                 using (frmMessage msg = new frmMessage())
                 {

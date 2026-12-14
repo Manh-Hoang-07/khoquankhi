@@ -7,6 +7,7 @@ using STM_AnNinh.Models.Domain;
 using STM_AnNinh.Controls.Common;
 using STM_AnNinh.Core.Common;
 using STM_AnNinh.Core.Logging;
+using STM_AnNinh.Core.Security;
 
 namespace STM_AnNinh.Forms.Records.Sites
 {
@@ -48,7 +49,7 @@ namespace STM_AnNinh.Forms.Records.Sites
             }
         }
 
-        static bool CanEdit { get { return AppState.configs.Can("checkpoint.manage"); } }
+        static bool CanEdit { get { return AccessManager.Can("checkpoint.manage"); } }
 
         private void frmDanhSachDiemGS_Load(object sender, EventArgs e)
         {

@@ -6,6 +6,7 @@ using STM_AnNinh.Forms.Main;
 using STM_AnNinh.Models.Users;
 using STM_AnNinh.Core.Common;
 using STM_AnNinh.Core.Logging;
+using STM_AnNinh.Core.Security;
 
 namespace STM_AnNinh.Forms.Admin
 {
@@ -42,7 +43,7 @@ namespace STM_AnNinh.Forms.Admin
             btnOK.Enabled = txtTenNhom.Text.Trim() != "";
             try
             {
-                dgvPermissions.Bind(AppState.configs.GetAllPermissions(), nhomUser.Permissions);
+                dgvPermissions.Bind(AccessManager.GetAllPermissions(), nhomUser.Permissions);
             }
             catch (Exception ex)
             {
@@ -56,7 +57,7 @@ namespace STM_AnNinh.Forms.Admin
             string name = txtTenNhom.Text.Trim();
             if (name != nhomUser.TenNhom)
             {
-                if (AppState.configs.nhomUsers.GetNhomUserByName(name) != null)
+                if (AccessManager.nhomUsers.GetNhomUserByName(name) != null)
                 {
                     MessageBox.Show(StaticPool.language != "en-US" ? "Đã tồn tại Vai trò này. Hãy nhập tên khác." : "This Role already exists. Please enter another name.", StaticPool.Information, MessageBoxButtons.OK, MessageBoxIcon.Warning);
                     return;

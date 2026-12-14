@@ -6,6 +6,7 @@ using STM_AnNinh.Forms.Main;
 using STM_AnNinh.Models.Users;
 using STM_AnNinh.Controls.Common;
 using STM_AnNinh.Core.Common;
+using STM_AnNinh.Core.Security;
 
 namespace STM_AnNinh.Forms.Admin
 {
@@ -42,12 +43,12 @@ namespace STM_AnNinh.Forms.Admin
         void LoadRoles(string selectName)
         {
             string kw = (txtSearch.Text ?? "").Trim().ToLowerInvariant();
-            var userCount = AppState.configs.VisibleUsers().GroupBy(u => u.RoleId).ToDictionary(g => g.Key, g => g.Count());
+            var userCount = AccessManager.VisibleUsers().GroupBy(u => u.RoleId).ToDictionary(g => g.Key, g => g.Count());
 
             dgvRoles.SuspendLayout();
             dgvRoles.Rows.Clear();
             int i = 0, selectRow = -1;
-            foreach (var r in AppState.configs.ManageableRoles().OrderBy(x => x.Name, StringComparer.CurrentCulture))
+            foreach (var r in AccessManager.ManageableRoles().OrderBy(x => x.Name, StringComparer.CurrentCulture))
             {
                 if (kw.Length > 0 &&
                     (r.Name ?? "").ToLowerInvariant().IndexOf(kw, StringComparison.Ordinal) < 0 &&
@@ -71,14 +72,14 @@ namespace STM_AnNinh.Forms.Admin
         NhomUser FindRole(int rowIndex)
         {
             if (rowIndex < 0 || rowIndex >= dgvRoles.RowCount) return null;
-            return AppState.configs.nhomUsers.GetNhomUserByName(Convert.ToString(dgvRoles.Rows[rowIndex].Cells["colRoleName"].Value));
+            return AccessManager.nhomUsers.GetNhomUserByName(Convert.ToString(dgvRoles.Rows[rowIndex].Cells["colRoleName"].Value));
         }
 
         void btnAdd_Click(object sender, EventArgs e)
         {
             using (frmNhomUser frm = new frmNhomUser())
             {
-                if (frm.ShowDialog(this) == DialogResult.OK && AppState.configs.AddNhomUser(frm.NhomUser))
+                if (frm.ShowDialog(this) == DialogResult.OK && AccessManager.AddNhomUser(frm.NhomUser))
                     LoadRoles(frm.NhomUser.TenNhom);
             }
         }
@@ -87,7 +88,7 @@ namespace STM_AnNinh.Forms.Admin
         {
             NhomUser role = FindRole(rowIndex);
             if (role == null) return;
-            if (AppState.configs.IsOwnerRole(role.ID))
+            if (AccessManager.IsOwnerRole(role.ID))
             {
                 MessageBox.Show(this, T("Vai trò Chủ sở hữu luôn có mọi quyền nên không sửa được.", "The Owner role always has every permission and cannot be edited."),
                     T("Thông báo", "Message"), MessageBoxButtons.OK, MessageBoxIcon.Information);
@@ -96,7 +97,7 @@ namespace STM_AnNinh.Forms.Admin
             using (frmNhomUser frm = new frmNhomUser())
             {
                 frm.NhomUser = role;
-                if (frm.ShowDialog(this) == DialogResult.OK && AppState.configs.EditNhomUser(role, frm.NhomUser))
+                if (frm.ShowDialog(this) == DialogResult.OK && AccessManager.EditNhomUser(role, frm.NhomUser))
                     LoadRoles(frm.NhomUser.TenNhom);
             }
         }
@@ -112,7 +113,7 @@ namespace STM_AnNinh.Forms.Admin
                 return;
             }
 
-            if (role.ID == AppState.configs.currentUser.IdNhomUser)
+            if (role.ID == AccessManager.currentUser.IdNhomUser)
             {
                 using (frmMessage msg = new frmMessage())
                 {

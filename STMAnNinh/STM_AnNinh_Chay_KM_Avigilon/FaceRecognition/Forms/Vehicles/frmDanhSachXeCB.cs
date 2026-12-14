@@ -23,6 +23,7 @@ using STM_AnNinh.Controls.Common;
 using STM_AnNinh.Core.Common;
 using STM_AnNinh.Core.Logging;
 using STM_AnNinh.Core.Ui;
+using STM_AnNinh.Core.Security;
 namespace STM_AnNinh.Forms.Vehicles
 {
     public partial class frmDanhSachXeCB : Form
@@ -152,9 +153,9 @@ namespace STM_AnNinh.Forms.Vehicles
         public bool isChonXe = false;
         private void frmDanhSachXeCB_Load(object sender, EventArgs e)
         {            
-             btnAdd.Enabled = btnImportFromExcels.Enabled = AppState.configs.currentUser.Has("employee.create");
-            btnEdit.Enabled = btnDoiTenNhom.Enabled = AppState.configs.currentUser.Has("employee.update");
-            btnDelete.Enabled = AppState.configs.currentUser.Has("employee.delete");
+             btnAdd.Enabled = btnImportFromExcels.Enabled = AccessManager.currentUser.Has("employee.create");
+            btnEdit.Enabled = btnDoiTenNhom.Enabled = AccessManager.currentUser.Has("employee.update");
+            btnDelete.Enabled = AccessManager.currentUser.Has("employee.delete");
 
             panelTacVu.Enabled = true;
 
@@ -595,13 +596,13 @@ namespace STM_AnNinh.Forms.Vehicles
         #region update status
         private void UpdateStatus()
         {
-            btnAdd.Enabled = AppState.configs.currentUser.Has("employee.create");
-            btnImportFromExcels.Enabled = AppState.configs.currentUser.Has("employee.create");
+            btnAdd.Enabled = AccessManager.currentUser.Has("employee.create");
+            btnImportFromExcels.Enabled = AccessManager.currentUser.Has("employee.create");
 
             if (dataGridView1.RowCount > 0)
             {
-                btnEdit.Enabled = btnDoiTenNhom.Enabled = AppState.configs.currentUser.Has("employee.update");
-                btnDelete.Enabled = AppState.configs.currentUser.Has("employee.delete");
+                btnEdit.Enabled = btnDoiTenNhom.Enabled = AccessManager.currentUser.Has("employee.update");
+                btnDelete.Enabled = AccessManager.currentUser.Has("employee.delete");
                 btnExcel.Enabled = true;
             }
             else

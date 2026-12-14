@@ -23,6 +23,7 @@ using STM_KhaiThac_AnNinh.Core.Ui;
 using STM_KhaiThac_AnNinh.Core.Common;
 using STM_KhaiThac_AnNinh.Models.Settings;
 using STM_KhaiThac_AnNinh.Core.Logging;
+using STM_KhaiThac_AnNinh.Core.Security;
 
 namespace STM_KhaiThac_AnNinh.Forms.Reports.Face
 {
@@ -854,7 +855,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Face
         {
             try
             {
-                if (AppState.configs.currentUser == null)
+                if (AccessManager.currentUser == null)
                 {
                     frmMessage frm = new frmMessage();
                     frm.Message = StaticPool.language != "en-US" ? "Bạn chưa đăng nhập" : "Not Logged In";
@@ -863,7 +864,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Face
                 }
                 else
                 {
-                    if (AppState.configs.currentUser.Has("employee.update"))
+                    if (AccessManager.currentUser.Has("employee.update"))
                     {
                         string tienTo = "NV_";
                         DateTime now = DateTime.Now;

@@ -4,6 +4,7 @@ using System.Windows.Forms;
 using Pg;
 using STM_KhaiThac_AnNinh.Controls.Common;
 using STM_KhaiThac_AnNinh.Core.Common;
+using STM_KhaiThac_AnNinh.Core.Security;
 
 namespace STM_KhaiThac_AnNinh.Forms.Setup.Notifications
 {
@@ -17,7 +18,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Setup.Notifications
         {
             InitializeComponent();
             Lang.Apply(this);
-            canEdit = AppState.configs.currentUser.Has("notify.manage");
+            canEdit = AccessManager.currentUser.Has("notify.manage");
             AppTheme.StyleGrid(gridLog);
             txtSenderMachine.Enabled = btnUseThisMachine.Enabled = btnSaveSender.Enabled = btnRetry.Enabled = canEdit;
             Load += (s, e) => LoadData();

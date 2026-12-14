@@ -12,6 +12,7 @@ using STM_KhaiThac_AnNinh.Forms.Main;
 using STM_KhaiThac_AnNinh.Core.Stores;
 using STM_KhaiThac_AnNinh.Forms.Setup.General;
 using STM_KhaiThac_AnNinh.Core.Common;
+using STM_KhaiThac_AnNinh.Core.Security;
 
 namespace STM_KhaiThac_AnNinh
 {
@@ -24,6 +25,7 @@ namespace STM_KhaiThac_AnNinh
         static void Main(string[] args)
         {
             AppLog.Init();
+            AccessManager.ReportError = message => MessageBox.Show(message, Lang.T("Thông báo"), MessageBoxButtons.OK, MessageBoxIcon.Warning);
             AppLog.Add(LogType.Info, LogModule.App, "Khởi động chương trình", data: new { version = Application.ProductVersion, machine = Environment.MachineName });
             // Add the event handler for handling UI thread exceptions to the event.
             Application.ThreadException += new System.Threading.ThreadExceptionEventHandler(Application_ThreadException);

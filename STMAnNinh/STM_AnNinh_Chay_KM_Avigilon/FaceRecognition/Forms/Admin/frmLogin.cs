@@ -13,6 +13,7 @@ using System.Runtime.InteropServices;
 using STM_AnNinh.Forms.Main;
 using STM_AnNinh.Models.Users;
 using STM_AnNinh.Core.Common;
+using STM_AnNinh.Core.Security;
 
 namespace STM_AnNinh.Forms.Admin
 {
@@ -45,7 +46,7 @@ namespace STM_AnNinh.Forms.Admin
         private void btnOK_Click(object sender, EventArgs e)
         {
             User user = null;
-                user = AppState.configs.Authenticate(txtLogin.Text, txtPassword.Text);
+                user = AccessManager.Authenticate(txtLogin.Text, txtPassword.Text);
 
             if (user == null)
             {
@@ -61,7 +62,7 @@ namespace STM_AnNinh.Forms.Admin
                 AppState.configs.SaveAppSettingFile();
             }
 
-            AppState.configs.currentUser = user;
+            AccessManager.currentUser = user;
 
             this.DialogResult = DialogResult.OK;
             this.Close();

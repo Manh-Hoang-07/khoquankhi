@@ -60,7 +60,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Setup.General
 
 
                 // permission to save settings
-                btnSave.Enabled = AppState.configs.currentUser.Has("system.option");
+                btnSave.Enabled = AccessManager.currentUser.Has("system.option");
 
                 //// cho phép người sử dụng thu nhỏ chương trình xuống khay hệ thống
 

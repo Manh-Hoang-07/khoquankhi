@@ -4,6 +4,7 @@ using FontAwesome.Sharp;
 using Pg;
 using STM_AnNinh.Controls.Common;
 using STM_AnNinh.Core.Common;
+using STM_AnNinh.Core.Security;
 
 namespace STM_AnNinh.Forms.Setup.Notifications
 {
@@ -19,7 +20,7 @@ namespace STM_AnNinh.Forms.Setup.Notifications
         public frmNotifyRecipients()
         {
             InitializeComponent();
-            canEdit = AppState.configs.Can("notify.manage");
+            canEdit = AccessManager.Can("notify.manage");
 
             AppTheme.SetActionIcon(colEdit, IconChar.PenToSquare, AppTheme.EditIcon, "Sửa");
             AppTheme.SetActionIcon(colDelete, IconChar.TrashCan, AppTheme.DeleteIcon, "Xóa");

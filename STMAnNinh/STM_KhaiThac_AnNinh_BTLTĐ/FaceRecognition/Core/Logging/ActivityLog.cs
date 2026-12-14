@@ -1,6 +1,7 @@
 ﻿using System;
 using STM_KhaiThac_AnNinh.Core.Common;
 using STM_KhaiThac_AnNinh.Models.Users;
+using STM_KhaiThac_AnNinh.Core.Security;
 
 namespace STM_KhaiThac_AnNinh.Core.Logging
 {
@@ -11,7 +12,7 @@ namespace STM_KhaiThac_AnNinh.Core.Logging
         public static bool Write(string description)
         {
             Configuration configs = AppState.configs;
-            User user = configs.currentUser;
+            User user = AccessManager.currentUser;
             return AppState.Database.Try(() => configs.Repo.Logs.Write(configs.thisComputerIP, DateTime.Now, user != null ? user.Login : "", user != null ? user.Name : "", description));
         }
     }

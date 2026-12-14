@@ -181,9 +181,9 @@ namespace STM_KhaiThac_AnNinh.Forms.Vehicles
         private void frmDanhSachXeCB_Load(object sender, EventArgs e)
         {
 
-            btnAdd.Enabled = btnImportFromExcels.Enabled = AppState.configs.currentUser.Has("employee.create");
-            canEdit = AppState.configs.currentUser.Has("employee.update");
-            canDelete = AppState.configs.currentUser.Has("employee.delete");
+            btnAdd.Enabled = btnImportFromExcels.Enabled = AccessManager.currentUser.Has("employee.create");
+            canEdit = AccessManager.currentUser.Has("employee.update");
+            canDelete = AccessManager.currentUser.Has("employee.delete");
 
             panelTacVu.Enabled = true;
 
@@ -650,13 +650,13 @@ namespace STM_KhaiThac_AnNinh.Forms.Vehicles
         #region update status
         private void UpdateStatus()
         {
-            btnAdd.Enabled = AppState.configs.currentUser.Has("employee.create");
-            btnImportFromExcels.Enabled = AppState.configs.currentUser.Has("employee.create");
+            btnAdd.Enabled = AccessManager.currentUser.Has("employee.create");
+            btnImportFromExcels.Enabled = AccessManager.currentUser.Has("employee.create");
 
             if (dataGridView1.RowCount > 0)
             {
-                canEdit = AppState.configs.currentUser.Has("employee.update");
-                canDelete = AppState.configs.currentUser.Has("employee.delete");
+                canEdit = AccessManager.currentUser.Has("employee.update");
+                canDelete = AccessManager.currentUser.Has("employee.delete");
                 btnExcel.Enabled = true;
 
             }

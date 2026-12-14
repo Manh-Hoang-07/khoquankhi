@@ -11,6 +11,7 @@ using System.Runtime.InteropServices;
 using STM_KhaiThac_AnNinh.Models.Users;
 using STM_KhaiThac_AnNinh.Controls.Dialogs;
 using STM_KhaiThac_AnNinh.Core.Common;
+using STM_KhaiThac_AnNinh.Core.Security;
 
 namespace STM_KhaiThac_AnNinh.Forms.Admin
 {
@@ -53,7 +54,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Admin
         private void btnLogin_Click(object sender, EventArgs e)
         {
             User user = null;
-            user = AppState.configs.Authenticate(txtLogin.Text, txtPassword.Text);
+            user = AccessManager.Authenticate(txtLogin.Text, txtPassword.Text);
 
             if (user == null)
             {
@@ -71,7 +72,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Admin
             }
 
 
-            AppState.configs.currentUser = user;
+            AccessManager.currentUser = user;
 
             this.DialogResult = DialogResult.OK;
             this.Close();

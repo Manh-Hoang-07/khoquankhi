@@ -12,6 +12,7 @@ using STM_KhaiThac_AnNinh.Forms.Main;
 using STM_KhaiThac_AnNinh.Models.Users;
 using STM_KhaiThac_AnNinh.Core.Common;
 using STM_KhaiThac_AnNinh.Core.Logging;
+using STM_KhaiThac_AnNinh.Core.Security;
 
 namespace STM_KhaiThac_AnNinh.Forms.Admin
 {
@@ -82,15 +83,15 @@ namespace STM_KhaiThac_AnNinh.Forms.Admin
             ApplyMode();
             try
             {
-                AppState.configs.DisplayRoles(cbxRole);
+                AdminUi.DisplayRoles(cbxRole);
 
-                Role role = AppState.configs.roles.GetRoleById(user.RoleId);
+                Role role = AccessManager.roles.GetRoleById(user.RoleId);
                 if (role != null)
                 {
                     cbxRole.Text = role.RoleName;
                 }
                 // chủ sở hữu không tự đổi vai trò của mình (tránh mất quyền quản trị cao nhất)
-                cbxRole.Enabled = !(AppState.configs.IsOwner && user.ID == AppState.configs.currentUser.ID);
+                cbxRole.Enabled = !(AccessManager.IsOwner && user.ID == AccessManager.currentUser.ID);
                 txtName.Text = user.Name;
                 txtLogin.Text = user.Login;
                 // mật khẩu chỉ lưu dạng băm nên không hiển thị được; để trống khi sửa = giữ mật khẩu hiện tại
@@ -98,7 +99,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Admin
                 txtDescription.Text = user.Description;
 
                 // dựng bảng quyền từ DB rồi hiện quyền của vai trò đang chọn
-                dgvPermissions.Bind(AppState.configs.GetAllPermissions(), role != null ? role.Permissions : null);
+                dgvPermissions.Bind(AccessManager.GetAllPermissions(), role != null ? role.Permissions : null);
                 dgvPermissions.ClearSelection();
                 btnOK.Enabled = txtName.Text != "" && txtLogin.Text != "" && cbxRole.SelectedIndex >= 0;
             }
@@ -112,7 +113,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Admin
         {
             if (txtName.Text != user.Name)
             {
-                if (AppState.configs.users.GetUserByName(txtName.Text) != null)
+                if (AccessManager.users.GetUserByName(txtName.Text) != null)
                 {
                     MessageBox.Show(Lang.T("Đã tồn tại Người sử dụng này. Hãy nhập tên khác."), Lang.T("Thông báo"), MessageBoxButtons.OK, MessageBoxIcon.Warning);
                     return;
@@ -121,7 +122,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Admin
 
             if (txtLogin.Text != user.Login)
             {
-                if (AppState.configs.users.GetUserByLogin(txtLogin.Text) != null)
+                if (AccessManager.users.GetUserByLogin(txtLogin.Text) != null)
                 {
                     MessageBox.Show(Lang.T("Đã tồn tại Người sử dụng với tên truy cập này. Hãy nhập tên truy cập khác."), Lang.T("Thông báo"), MessageBoxButtons.OK, MessageBoxIcon.Warning);
                     return;
@@ -137,7 +138,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Admin
             user.Name = txtName.Text;
             user.Login = txtLogin.Text;
             user.Password = txtPassword.Text;
-            Role selected = AppState.configs.roles.GetRoleByName(cbxRole.Text);
+            Role selected = AccessManager.roles.GetRoleByName(cbxRole.Text);
             if (selected == null)
             {
                 MessageBox.Show(StaticPool.language != "en-US" ? "Hãy chọn Vai trò cho người dùng." : "Please select a Role for the user.", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
@@ -161,7 +162,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Admin
 
         private void cbxRole_SelectedIndexChanged(object sender, EventArgs e)
         {
-            Role role = AppState.configs.roles.GetRoleByName(cbxRole.Text);
+            Role role = AccessManager.roles.GetRoleByName(cbxRole.Text);
             dgvPermissions.SetSelected(role != null ? role.Permissions : null);
             txtName_TextChanged(null, null);
         }

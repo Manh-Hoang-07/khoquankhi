@@ -16,6 +16,7 @@ using STM_AnNinh.Models.Results;
 using STM_AnNinh.Forms.Records.Details;
 using STM_AnNinh.Core.Common;
 using STM_AnNinh.Core.Logging;
+using STM_AnNinh.Core.Security;
 
 namespace STM_AnNinh.Forms.Reports.Common
 {
@@ -355,7 +356,7 @@ namespace STM_AnNinh.Forms.Reports.Common
             bool plate = e != null ? e.Kind == SourceKind.Plate : (filter.Source != null && filter.Source.Kind == SourceKind.Plate);
             picPlate.Visible = plate;
             btnVideo.Enabled = e != null;
-            btnVideo.Visible = AppState.configs == null || AppState.configs.Can("video.view");
+            btnVideo.Visible = AppState.configs == null || AccessManager.Can("video.view");
             btnSave.Enabled = btnView.Enabled = btnDetail.Enabled = e != null;
             btnRegBlack.Visible = plate;
             btnRegBlack.Enabled = e != null;

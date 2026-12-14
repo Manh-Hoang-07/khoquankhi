@@ -3,6 +3,7 @@ using System.Windows.Forms;
 using Newtonsoft.Json.Linq;
 using Pg;
 using STM_AnNinh.Core.Common;
+using STM_AnNinh.Core.Security;
 
 namespace STM_AnNinh.Forms.Setup.Notifications
 {
@@ -14,7 +15,7 @@ namespace STM_AnNinh.Forms.Setup.Notifications
         public frmZaloSettings()
         {
             InitializeComponent();
-            btnSave.Enabled = AppState.configs.Can("notify.manage");
+            btnSave.Enabled = AccessManager.Can("notify.manage");
             Load += (s, e) => LoadSettings();
         }
 

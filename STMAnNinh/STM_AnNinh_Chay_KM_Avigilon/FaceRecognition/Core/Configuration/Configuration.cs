@@ -266,8 +266,6 @@ namespace STM_AnNinh.Core
         #endregion
 
         // information about ticket
-        public UserCollection users = new UserCollection();
-        public NhomUserCollection nhomUsers = new NhomUserCollection();
         public NhanVienCollection nhanViens = new NhanVienCollection();
         public VehicleCollection vehicles = new VehicleCollection();
         public DiemGSCollection diemGSs = new DiemGSCollection();
@@ -292,16 +290,6 @@ namespace STM_AnNinh.Core
         public bool isCoBS = false;
         public bool isCoDD = false;
 
-        // Server giám sát: quyền, vai trò, người dùng dùng chung + giám sát + chỉ có ở server (thiết lập camera)
-        public static readonly string[] AppModules = { "common", "giamsat", "giamsat_server" };
-        // module gán cho vai trò tạo mới trong ứng dụng này
-        const string OwnModule = "giamsat";
-
-        // nhóm người dùng / người dùng
-        public int nextNhomUserID = 0;
-        public int nextUserID = 0;
-        // Current User
-        public User currentUser = null;
 
         #endregion
 
