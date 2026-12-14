@@ -9,6 +9,7 @@ using STM_AnNinh.Core.Reports;
 using STM_AnNinh.Models.AI;
 using STM_AnNinh.Core.Common;
 using STM_AnNinh.Core.Imaging;
+using STM_AnNinh.Core.Logging;
 
 namespace STM_AnNinh.Integration.Api
 {
@@ -30,12 +31,24 @@ namespace STM_AnNinh.Integration.Api
     }
 
     /// <summary>
+    /// Thông số gửi server ANPR giống lúc camera tự nhận dạng (vùng, cỡ biển, cổng / luồng AI của camera đó).
+    /// Ảnh không đến từ camera thì không truyền: nhận dạng trên cả ảnh.
+    /// </summary>
+    public sealed class PlateRequestOptions
+    {
+        public int PortOffset;
+        public int ApiIndex;
+        public Rectangle Region;
+        public int MinPlateWidth, MaxPlateWidth, MinPlateHeight, MaxPlateHeight;
+    }
+
+    /// <summary>
     /// Nhận dạng biển số từ một file ảnh bất kỳ bằng server ANPR đang dùng cho camera (POST /NhanDangBienSoAI).
     /// Server đọc ảnh theo đường dẫn, nên ảnh được chép (dạng JPEG) vào thư mục ảnh đăng ký của hệ thống trước khi gửi.
     /// </summary>
     public static class PlateRecognitionClient
     {
-        public static List<RecognizedPlate> Recognize(string imagePath)
+        public static List<RecognizedPlate> Recognize(string imagePath, PlateRequestOptions options = null)
         {
             if (string.IsNullOrEmpty(AppState.configs.apiBienSoIP))
                 throw new InvalidOperationException(ReportText.T("Chưa cấu hình địa chỉ server nhận dạng biển số.", "The plate recognition server is not configured."));
@@ -48,26 +61,39 @@ namespace STM_AnNinh.Integration.Api
                 size = img.Size;
             }
 
-            var client = new RestSharp.RestClient("http://" + AppState.configs.apiBienSoIP + ":" + AppState.configs.apiBienSoPort);
+            string url = "http://" + AppState.configs.apiBienSoIP + ":" + (AppState.configs.apiBienSoPort + (options == null ? 0 : options.PortOffset));
+            string resource = "/NhanDangBienSoAI" + (options == null ? 0 : options.ApiIndex);
+            var client = new RestSharp.RestClient(url);
             client.Timeout = 60000;
-            var request = new RestSharp.RestRequest { Resource = "/NhanDangBienSoAI0", Method = RestSharp.Method.POST };
+            var request = new RestSharp.RestRequest { Resource = resource, Method = RestSharp.Method.POST };
             var body = new ThongTinRequestBS
             {
                 fileanh = sent,
-                // cả ảnh là vùng nhận dạng; biển số từ rất nhỏ đến cỡ ảnh
-                rec_gh_x = 0,
-                rec_gh_y = 0,
-                rec_gh_w = size.Width,
-                rec_gh_h = size.Height,
-                plate_w_min = 10,
-                plate_w_max = size.Width,
-                plate_h_min = 5,
-                plate_h_max = size.Height,
+                // không có thông số camera: cả ảnh là vùng nhận dạng, biển số từ rất nhỏ đến cỡ ảnh
+                rec_gh_x = options == null ? 0 : options.Region.X,
+                rec_gh_y = options == null ? 0 : options.Region.Y,
+                rec_gh_w = options == null ? size.Width : options.Region.Width,
+                rec_gh_h = options == null ? size.Height : options.Region.Height,
+                plate_w_min = options == null ? 10 : options.MinPlateWidth,
+                plate_w_max = options == null ? size.Width : options.MaxPlateWidth,
+                plate_h_min = options == null ? 5 : options.MinPlateHeight,
+                plate_h_max = options == null ? size.Height : options.MaxPlateHeight,
                 modexuly = 0,
                 key = AppState.configs.apiBienSoKey,
             };
             request.AddJsonBody(body);
             var response = client.Execute(request);
+            string content = response.Content ?? "";
+            AppLog.Add(LogType.Info, LogModule.AI, "Nhận dạng biển số từ ảnh: server trả lời", data: new
+            {
+                url = url + resource,
+                file = sent,
+                imageSize = size.Width + "x" + size.Height,
+                region = new[] { body.rec_gh_x, body.rec_gh_y, body.rec_gh_w, body.rec_gh_h },
+                plateSize = new[] { body.plate_w_min, body.plate_w_max, body.plate_h_min, body.plate_h_max },
+                status = (int)response.StatusCode,
+                response = content.Length > 800 ? content.Substring(0, 800) : content,
+            });
             if (response.ErrorException != null)
                 throw new InvalidOperationException(ReportText.T("Không kết nối được server nhận dạng biển số: ", "Could not reach the plate recognition server: ") + response.ErrorException.Message, response.ErrorException);
             if (response.StatusCode != System.Net.HttpStatusCode.OK)

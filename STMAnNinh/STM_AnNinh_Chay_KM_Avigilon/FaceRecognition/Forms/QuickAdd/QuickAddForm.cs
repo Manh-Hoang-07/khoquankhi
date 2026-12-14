@@ -23,18 +23,20 @@ namespace STM_AnNinh.Forms.QuickAdd
         private readonly Func<string, bool> captureFrame;
         private readonly bool usePlates;
         private readonly bool useFaces;
+        private readonly PlateRequestOptions plateOptions;
         private readonly List<string> captureFiles = new List<string>();
         private List<RecognizedPlate> plates = new List<RecognizedPlate>();
         private List<ExtractedFace> faces = new List<ExtractedFace>();
         private int session;
 
         /// <param name="captureFrame">Lưu khung hình hiện tại của camera vào đường dẫn cho trước; false nếu không chụp được.</param>
-        public QuickAddForm(string cameraName, Func<string, bool> captureFrame, bool usePlates, bool useFaces)
+        public QuickAddForm(string cameraName, Func<string, bool> captureFrame, bool usePlates, bool useFaces, PlateRequestOptions plateOptions = null)
         {
             InitializeComponent();
             this.captureFrame = captureFrame;
             this.usePlates = usePlates;
             this.useFaces = useFaces;
+            this.plateOptions = plateOptions;
 
             btnRecapture.Text = ReportText.T("Chụp lại", "Capture again");
             btnClose.Text = ReportText.T("Đóng", "Close");
@@ -100,7 +102,7 @@ namespace STM_AnNinh.Forms.QuickAdd
             lblPlateStatus.Text = ReportText.T("Đang nhận dạng...", "Recognizing...");
             try
             {
-                List<RecognizedPlate> found = await Task.Run(() => PlateRecognitionClient.Recognize(path));
+                List<RecognizedPlate> found = await Task.Run(() => PlateRecognitionClient.Recognize(path, plateOptions));
                 if (current != session || IsDisposed) return;
                 plates = found;
                 for (int i = 0; i < plates.Count; i++)

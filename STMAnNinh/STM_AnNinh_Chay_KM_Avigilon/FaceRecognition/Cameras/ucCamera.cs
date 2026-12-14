@@ -42,6 +42,7 @@ using STM_AnNinh.Core.Security;
 using STM_AnNinh.Core.Services;
 using STM_AnNinh.Core.Imaging;
 using STM_AnNinh.Forms.QuickAdd;
+using STM_AnNinh.Integration.Api;
 
 namespace STM_AnNinh.Cameras
 {
@@ -1167,6 +1168,22 @@ namespace STM_AnNinh.Cameras
             tipInfo.SetToolTip(btnQuickAdd, StaticPool.language != "en-US" ? "Thêm nhanh từ camera" : "Quick add from camera");
         }
 
+        // cùng thông số với NhanDangBienSo (lúc camera tự nhận dạng) để kết quả giống nhau
+        private PlateRequestOptions ThongSoNhanDangBienSo()
+        {
+            Rectangle[] vung = currentCamera.GetLPRRectangles();
+            return new PlateRequestOptions
+            {
+                PortOffset = hieuUngAIs.isChayAiBS2 ? 1 : 0,
+                ApiIndex = apiIndex,
+                Region = vung != null && vung.Length > 0 ? vung[0] : Rectangle.Empty,
+                MinPlateWidth = currentCamera.MinPlateWidth,
+                MaxPlateWidth = currentCamera.MaxPlateWidth,
+                MinPlateHeight = currentCamera.MinPlateHeight,
+                MaxPlateHeight = currentCamera.MaxPlateHeight,
+            };
+        }
+
         private void btnQuickAdd_Click(object sender, EventArgs e)
         {
             try
@@ -1184,7 +1201,7 @@ namespace STM_AnNinh.Cameras
                 // cấu hình có thể được nạp lại (camera dựng lại) khi cửa sổ đang mở: lúc đó chụp trả false
                 Func<string, bool> chup = duongDan => !IsDisposed && !prepareToStop && currentCamera.videoSourcePlayer != null
                     && LuuKhungHinh(currentCamera, duongDan);
-                using (var frm = new QuickAddForm("CAM" + (indexCamera + 1), chup, CoThemNhanhBienSo, CoThemNhanhKhuonMat))
+                using (var frm = new QuickAddForm("CAM" + (indexCamera + 1), chup, CoThemNhanhBienSo, CoThemNhanhKhuonMat, ThongSoNhanDangBienSo()))
                     frm.ShowDialog(FindForm());
             }
             catch (Exception ex)
