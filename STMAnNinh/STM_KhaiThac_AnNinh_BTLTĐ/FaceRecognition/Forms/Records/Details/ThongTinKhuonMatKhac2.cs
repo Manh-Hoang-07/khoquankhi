@@ -28,6 +28,7 @@ using STM_KhaiThac_AnNinh.Core.Security;
 using STM_KhaiThac_AnNinh.Forms.Records.Alerts;
 using STM_KhaiThac_AnNinh.Core.Common;
 using STM_KhaiThac_AnNinh.Core.Logging;
+using STM_KhaiThac_AnNinh.Core.Services;
 
 namespace STM_KhaiThac_AnNinh.Forms.Records.Details
 {
@@ -344,10 +345,10 @@ namespace STM_KhaiThac_AnNinh.Forms.Records.Details
 
                             if (frm.ShowDialog() == DialogResult.OK)
                             {
-                                if (AppState.configs.AddNhanVien(frm.ThongTinNhanVien))
+                                if (EmployeeService.AddNhanVien(frm.ThongTinNhanVien))
                                 {
-                                    AppState.configs.LoadNhanviens();
-                                    if (AppState.configs.nhanViens.Count >= 10000)
+                                    EmployeeService.LoadNhanviens();
+                                    if (EmployeeService.nhanViens.Count >= 10000)
                                     {
                                         frmQuestion frmNew = new frmQuestion();
                                         frmNew.Message = StaticPool.language != "en-US" ? "Bạn có muốn đồng bộ dữ liệu không?" : "Do you want to synchronize data?";

@@ -40,6 +40,7 @@ using STM_KhaiThac_AnNinh.Core.Security;
 using STM_KhaiThac_AnNinh.Core.Stores;
 using STM_KhaiThac_AnNinh.Core.Common;
 using STM_KhaiThac_AnNinh.Core.Logging;
+using STM_KhaiThac_AnNinh.Core.Services;
 
 namespace STM_KhaiThac_AnNinh.Core
 {
@@ -160,8 +161,8 @@ namespace STM_KhaiThac_AnNinh.Core
             {
                 string ipView100 = View100Server_Cam;
                 // máy VMS của điểm giám sát: theo mã điểm; sự kiện không lưu mã (0/-1) thì theo tên camera của sự kiện
-                STM_KhaiThac_AnNinh.Models.Domain.DiemGS diemGs = idGiamSat > 0 ? diemGSs.GetDiemGiamSatByMaSoDiemGS(idGiamSat) : null;
-                if (diemGs == null && !string.IsNullOrWhiteSpace(tenCamera)) diemGs = diemGSs.GetDiemGiamSatByTenDiemGS(tenCamera);
+                STM_KhaiThac_AnNinh.Models.Domain.DiemGS diemGs = idGiamSat > 0 ? MonitorPointService.diemGSs.GetDiemGiamSatByMaSoDiemGS(idGiamSat) : null;
+                if (diemGs == null && !string.IsNullOrWhiteSpace(tenCamera)) diemGs = MonitorPointService.diemGSs.GetDiemGiamSatByTenDiemGS(tenCamera);
                 if (diemGs != null && !string.IsNullOrWhiteSpace(diemGs.IPMayVMS)) ipView100 = diemGs.IPMayVMS.Trim();
                 else AppLog.Add(LogType.Warning, LogModule.App, "[XemVideo] Không xác định được máy VMS của điểm giám sát, dùng mặc định", data: new { siteId = idGiamSat, camera = tenCamera, ip = ipView100 });
 

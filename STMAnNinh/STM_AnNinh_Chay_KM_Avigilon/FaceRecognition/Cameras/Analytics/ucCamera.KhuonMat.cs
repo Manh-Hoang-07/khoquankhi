@@ -34,6 +34,7 @@ using STM_AnNinh.Models.Results;
 using STM_AnNinh.Forms.Main;
 using STM_AnNinh.Core.Common;
 using STM_AnNinh.Core.Logging;
+using STM_AnNinh.Core.Services;
 
 namespace STM_AnNinh.Cameras
 {
@@ -220,7 +221,7 @@ namespace STM_AnNinh.Cameras
 
                                                     if (idNhanVien > -1)
                                                     {
-                                                        NhanVien nhanVien = AppState.configs.nhanViens.GetNhanVienByID(idNhanVien);
+                                                        NhanVien nhanVien = EmployeeService.nhanViens.GetNhanVienByID(idNhanVien);
                                                         // Trường hợp khuôn mặt có trong danh sách đối tượng
                                                         if (nhanVien != null)
                                                         {

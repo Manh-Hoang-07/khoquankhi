@@ -6,6 +6,7 @@ using STM_AnNinh.Models.Domain;
 using STM_AnNinh.Core.Common;
 using STM_AnNinh.Core.Logging;
 using STM_AnNinh.Core.Security;
+using STM_AnNinh.Core.Services;
 
 namespace STM_AnNinh.Forms.Vehicles
 {
@@ -41,7 +42,7 @@ namespace STM_AnNinh.Forms.Vehicles
                 };
                 while (frm.ShowDialog(owner) == DialogResult.OK)
                 {
-                    Vehicle existing = AppState.configs.vehicles.GetVehicleByPlateNumber(frm.PlateNumber);
+                    Vehicle existing = VehicleService.vehicles.GetVehicleByPlateNumber(frm.PlateNumber);
                     if (existing != null)
                     {
                         string msg = existing.Status == 0
@@ -51,7 +52,7 @@ namespace STM_AnNinh.Forms.Vehicles
                         continue;
                     }
 
-                    if (!AppState.configs.AddVehicle(frm.PlateNumber, frm.VehicleType, frm.VehicleColor, frm.VehicleBrand, frm.VehicleModel,
+                    if (!VehicleService.AddVehicle(frm.PlateNumber, frm.VehicleType, frm.VehicleColor, frm.VehicleBrand, frm.VehicleModel,
                                                      frm.VehicleGroup, frm.VehicleDetailInfo,
                                                      frm.OwnerCode, frm.OwnerName, frm.OwnerBirthday, frm.OwnerSex, frm.OwnerPhone,
                                                      frm.OwnerAddress, frm.OwnerGroup, frm.OwnerCompany, frm.OwnerDepartment, frm.OwnerDetailInfo,
@@ -63,7 +64,7 @@ namespace STM_AnNinh.Forms.Vehicles
                         return false;
                     }
 
-                    AppState.configs.LoadVehicle();
+                    VehicleService.LoadVehicle();
                     AppLog.Add(LogType.Info, LogModule.UI, "Them bien so canh bao: (tu bao cao)", data: new { plateNumber = frm.PlateNumber });
                     MessageBox.Show(owner, (en ? "Registered plate " : "Đã đăng ký biển số ") + frm.PlateNumber, StaticPool.Information, MessageBoxButtons.OK, MessageBoxIcon.Information);
                     return true;

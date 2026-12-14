@@ -19,6 +19,7 @@ using STM_AnNinh.Forms.Main;
 using STM_AnNinh.Models.AI;
 using STM_AnNinh.Models.Domain;
 using STM_AnNinh.Core.Common;
+using STM_AnNinh.Core.Services;
 
 namespace STM_AnNinh.Forms.Vehicles
 {
@@ -316,14 +317,14 @@ namespace STM_AnNinh.Forms.Vehicles
                                     else
                                     {
                                         Vehicle checkXeDaTonTai = new Vehicle();
-                                        checkXeDaTonTai = AppState.configs.vehicles.GetVehicleByPlateNumber(bienso);
+                                        checkXeDaTonTai = VehicleService.vehicles.GetVehicleByPlateNumber(bienso);
 
                                         if (checkXeDaTonTai != null)
                                         {
                                             // Nếu tồn tại xe thì cập nhật
                                             rowCompleteCount++;
 
-                                            AppState.configs.EditVehicle(checkXeDaTonTai, 
+                                            VehicleService.EditVehicle(checkXeDaTonTai, 
                                                                             bienso,
                                                                             loaixe, 
                                                                             mauxe, 
@@ -396,7 +397,7 @@ namespace STM_AnNinh.Forms.Vehicles
                                             xeBienSoDen.Status = status;
                                             xeBienSoDen.Description = description;
 
-                                            AppState.configs.AddVehicle(xeBienSoDen);
+                                            VehicleService.AddVehicle(xeBienSoDen);
 
                                             System.Threading.Thread.Sleep(1);
                                             UISync.Execute(() => row.DefaultCellStyle.BackColor = Color.Green);
@@ -488,7 +489,7 @@ namespace STM_AnNinh.Forms.Vehicles
 
         private void backgroundWorker1_RunWorkerCompleted(object sender, RunWorkerCompletedEventArgs e)
         {
-            AppState.configs.LoadNhanviens();
+            EmployeeService.LoadNhanviens();
 
             labelImportStatus.SafeInvoke(d => d.Text = "ĐÃ NHẬP XONG " + rowCompleteCount + " ĐỐI TƯỢNG");
             MessageBox.Show("ĐÃ NHẬP XONG " + rowCompleteCount + " ĐỐI TƯỢNG", "THÔNG BÁO");

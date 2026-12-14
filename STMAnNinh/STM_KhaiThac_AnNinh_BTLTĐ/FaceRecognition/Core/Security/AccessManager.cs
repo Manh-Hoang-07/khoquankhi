@@ -37,9 +37,6 @@ namespace STM_KhaiThac_AnNinh.Core.Security
     /// <summary>Người dùng, vai trò, quyền, mật khẩu.</summary>
     public static class AccessManager
     {
-        /// <summary>Nơi hiện lỗi cho người dùng (gán trong Program.Main); chưa gán thì chỉ ghi log.</summary>
-        public static Action<string> ReportError;
-
         public static UserCollection users = new UserCollection();
         public static RoleCollection roles = new RoleCollection();
         /// <summary>Người đang đăng nhập (null = chưa đăng nhập).</summary>
@@ -58,7 +55,7 @@ namespace STM_KhaiThac_AnNinh.Core.Security
 
         static void ShowTryError(string action)
         {
-            ReportError?.Invoke(action + ": " + Database.DescribeLastError());
+            ErrorReporter.Report(action + ": " + Database.DescribeLastError());
         }
 
         /// <summary>Toàn bộ quyền khai báo trong DB thuộc module của ứng dụng (dùng dựng form phân quyền).</summary>
@@ -129,7 +126,7 @@ namespace STM_KhaiThac_AnNinh.Core.Security
             }
             catch (Exception ex)
             {
-                if (Configuration.IsUiThread()) ReportError?.Invoke("Error while loading table Role: " + ex.Message);
+                if (Configuration.IsUiThread()) ErrorReporter.Report("Error while loading table Role: " + ex.Message);
                 AppLog.Add(LogType.Error, LogModule.App, "Lỗi trong LoadRoles", ex);
             }
         }
@@ -152,7 +149,7 @@ namespace STM_KhaiThac_AnNinh.Core.Security
             }
             catch (Exception ex)
             {
-                ReportError?.Invoke(ex.ToString());
+                ErrorReporter.Report(ex.ToString());
                 AppLog.Add(LogType.Error, LogModule.App, "Lỗi trong AddRole", ex);
             }
             return false;
@@ -219,7 +216,7 @@ namespace STM_KhaiThac_AnNinh.Core.Security
             }
             catch (Exception ex)
             {
-                if (Configuration.IsUiThread()) ReportError?.Invoke("Error while loading table User: " + ex.Message);   // luồng nền (tải lại cấu hình): chỉ ghi log
+                if (Configuration.IsUiThread()) ErrorReporter.Report("Error while loading table User: " + ex.Message);   // luồng nền (tải lại cấu hình): chỉ ghi log
                 AppLog.Add(LogType.Error, LogModule.App, "Lỗi trong LoadUsers", ex);
             }
         }

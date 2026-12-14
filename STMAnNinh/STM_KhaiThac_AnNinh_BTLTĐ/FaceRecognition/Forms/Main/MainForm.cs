@@ -41,6 +41,7 @@ using STM_KhaiThac_AnNinh.Forms.Setup.General;
 using STM_KhaiThac_AnNinh.Forms.Setup.Notifications;
 using STM_KhaiThac_AnNinh.Core.Common;
 using STM_KhaiThac_AnNinh.Core.Logging;
+using STM_KhaiThac_AnNinh.Core.Services;
 
 #endregion
 
@@ -1298,7 +1299,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Main
             if (frm.isCoThayDoi)
             {
                 //load lại lịch mở cửa
-                AppState.configs.LoadLichMoCuas();
+                DoorScheduleService.LoadLichMoCuas();
                 AppState.configs.UpdateCapNhapThongTin();
 
             }
@@ -1316,7 +1317,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Main
             frm.ShowDialog(this);
             if (frm.isCoThayDoi)
             {
-                AppState.configs.LoadDiemGS();
+                MonitorPointService.LoadDiemGS();
             }
 
             icbHome_Click(this.icbTrangChu, null);
@@ -1494,7 +1495,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Main
             if (frm.isCoThayDoi)
             {
                 //load lại lịch mở cửa
-                AppState.configs.LoadLichMoCuas();
+                DoorScheduleService.LoadLichMoCuas();
 
                 AppState.configs.UpdateCapNhapThongTin();
             }

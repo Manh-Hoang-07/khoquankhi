@@ -1,50 +1,51 @@
-﻿
-using Newtonsoft.Json;
-using Pg;
-using System.ServiceProcess;
-using SilverSea.Registration;
-using SilverSea.Untilities;
-using SilverSea.Video.Tools;
-using SilverSea.IODevice;
-using System;
+﻿using System;
+using System.Threading;
 using System.Collections.Generic;
 using System.Data;
+using System.Diagnostics;
 using System.Drawing;
 using System.Drawing.Imaging;
-using System.Globalization;
 using System.IO;
 using System.Linq;
 using System.Net;
 using System.Reflection;
+using System.Security.Cryptography;
+using System.ServiceProcess;
 using System.Text;
+using System.Text.RegularExpressions;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 using System.Xml;
-using SilverSea.AccessControl;
-using System.Drawing.Drawing2D;
-using System.Security.Cryptography;
-using Serilog;
+using AForge.Vision.Motion;
 using Nest;
-using System.Collections;
-using Renci.SshNet;
-using System.Security.Policy;
-using System.Diagnostics;
-using static System.Windows.Forms.VisualStyles.VisualStyleElement.TrackBar;
-using STM_KhaiThac_AnNinh.Data.Repository;
-using STM_KhaiThac_AnNinh.Models.AI;
-using STM_KhaiThac_AnNinh.Models.Domain;
-using RestSharp;
-using STM_KhaiThac_AnNinh.Core.Common;
-using STM_KhaiThac_AnNinh.Core.Logging;
+using Newtonsoft.Json;
+using Pg;
+using Serilog;
+using SilverSea.IODevice;
+using SilverSea.Registration;
+using SilverSea.Untilities;
+using SilverSea.Video.Tools;
+using STM_AnNinh.Data.Repository;
+using STM_AnNinh.Models.Domain;
+using STM_AnNinh.Core.Common;
+using STM_AnNinh.Core.Logging;
+using STM_AnNinh.Data.Connection;
+using STM_AnNinh.Models.Users;
+using STM_AnNinh.Models.Settings;
+using STM_AnNinh.Core.Security;
 
-namespace STM_KhaiThac_AnNinh.Core
+namespace STM_AnNinh.Core.Services
 {
-    /// <summary>Nhân viên/đối tượng, điểm giám sát, lịch mở cửa, xe.</summary>
-    public partial class Configuration
+    public static class VehicleService
     {
+        public static VehicleCollection vehicles = new VehicleCollection();
+
+        static Repositories Repo { get { return AppState.configs.Repo; } }
+        static AppDatabase Database { get { return AppState.Database; } }
+
         #region vehicle
         // load vehicle, danh sách đen, đặc biệt
-        public void LoadVehicle()
+        public static void LoadVehicle()
         {
             try
             {
@@ -122,7 +123,7 @@ namespace STM_KhaiThac_AnNinh.Core
                         }
                         catch (Exception ex)
                         {
-                            MessageBox.Show(Lang.T("Lỗi truy cập CSDL/LoadVehicle(): ") + ex.Message);
+                            ErrorReporter.Report("Lỗi truy cập CSDL/LoadVehicle(): " + ex.Message);
                             AppLog.Add(LogType.Error, LogModule.App, "Lỗi trong LoadVehicle", ex);
                         }
                     }
@@ -135,7 +136,7 @@ namespace STM_KhaiThac_AnNinh.Core
         }
 
         // add vehicle
-        public bool AddVehicle(string plateNumber, string vehicleType, string vehicleColor, string vehicleBrand, string vehicleModel, string vehicleGroup, string vehicleDetailInfo, 
+        public static bool AddVehicle(string plateNumber, string vehicleType, string vehicleColor, string vehicleBrand, string vehicleModel, string vehicleGroup, string vehicleDetailInfo, 
             string ownerCode, string ownerName, DateTime ownerBirthday, int ownerSex, string ownerPhone, string ownerAddress, string ownerGroup, string ownerCompany, string ownerDepartment, string ownerDetailInfo,
             string nhom, DateTime ngayPhatLenhTruyTim, string donViTruyTim, string lyDoTruyTim, string donViCanCanhBao, int blackList, string blackListGroupName, int whiteList, string whiteListGroupName, int status, string description)
         {
@@ -166,7 +167,7 @@ namespace STM_KhaiThac_AnNinh.Core
                 return false;
             }
         }
-        public bool AddVehicle(Vehicle vehicle)
+        public static bool AddVehicle(Vehicle vehicle)
         {
             try
             {
@@ -228,9 +229,9 @@ namespace STM_KhaiThac_AnNinh.Core
                 return false;
             }
         }
-
+        
         // edit vehicle
-        public bool EditVehicle(Vehicle currentVehicle,
+        public static bool EditVehicle(Vehicle currentVehicle,
                                 string plateNumber, string vehicleType, string vehicleColor, string vehicleBrand, string vehicleModel, string vehicleGroup, string vehicleDetailInfo,
                                 string ownerCode, string ownerName,DateTime ownerBirthday, int ownerSex, string ownerPhone, string ownerAddress, string ownerGroup, string ownerCompany, string ownerDepartment, string ownerDetailInfo,
                                 string nhom, DateTime ngayPhatLenhTruyTim, string donViTruyTim, string lyDoTruyTim, string donViCanCanhBao, int blackList, string blackListGroupName, int whiteList, string whiteListGroupName, int status, string description
@@ -300,7 +301,7 @@ namespace STM_KhaiThac_AnNinh.Core
         }
 
         // delete vehicle
-        public bool DeleteVehicle(Vehicle vehicle)
+        public static bool DeleteVehicle(Vehicle vehicle)
         {
             try
             {
@@ -334,11 +335,6 @@ namespace STM_KhaiThac_AnNinh.Core
         }
 
 
-        #endregion
-
-
-        #region delete check in event
-        // xóa sự kiện vào
         #endregion
     }
 }

@@ -9,6 +9,7 @@ using STM_AnNinh.Forms.Main;
 using STM_AnNinh.Forms.Records.Details;
 using STM_AnNinh.Core.Logging;
 using STM_AnNinh.Core.Security;
+using STM_AnNinh.Core.Services;
 
 namespace STM_AnNinh.Forms.Setup.General
 {
@@ -102,7 +103,7 @@ namespace STM_AnNinh.Forms.Setup.General
             // nhận dạng đang chạy đọc nhóm từ danh sách người đã nạp: nạp lại và báo các máy khác
             if (changed)
             {
-                AppState.configs.LoadNhanviens();
+                EmployeeService.LoadNhanviens();
                 AppState.configs.UpdateCapNhapThongTin();
             }
         }

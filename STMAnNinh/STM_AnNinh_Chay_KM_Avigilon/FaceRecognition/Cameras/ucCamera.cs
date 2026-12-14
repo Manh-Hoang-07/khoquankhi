@@ -39,6 +39,7 @@ using STM_AnNinh.Models.Files;
 using STM_AnNinh.Core.Logging;
 using STM_AnNinh.Core.Video;
 using STM_AnNinh.Core.Security;
+using STM_AnNinh.Core.Services;
 
 namespace STM_AnNinh.Cameras
 {
@@ -225,7 +226,7 @@ namespace STM_AnNinh.Cameras
 
                     // lay cac thong tin ve diem giam sat
                     // camera chưa gán điểm giám sát -> GetDiemGiamSatByTenDiemGS trả null, các chỗ dùng currentDiemGS.* sẽ lỗi và bị nuốt (không hiện cảnh báo)
-                    currentDiemGS = AppState.configs.diemGSs.GetDiemGiamSatByTenDiemGS(tenCameras) ?? new DiemGS();
+                    currentDiemGS = MonitorPointService.diemGSs.GetDiemGiamSatByTenDiemGS(tenCameras) ?? new DiemGS();
                     DongBoMaDiemGS();
 
                     {

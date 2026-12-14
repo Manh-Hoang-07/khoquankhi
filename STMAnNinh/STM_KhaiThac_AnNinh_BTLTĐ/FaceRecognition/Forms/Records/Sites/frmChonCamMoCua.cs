@@ -7,6 +7,7 @@ using System.Linq;
 using System.Text;
 using System.Windows.Forms;
 using STM_KhaiThac_AnNinh.Core.Common;
+using STM_KhaiThac_AnNinh.Core.Services;
 
 namespace STM_KhaiThac_AnNinh.Forms.Records.Sites
 {
@@ -33,7 +34,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Records.Sites
         }
         private void frmEditPlateNumber_Load(object sender, EventArgs e)
         {
-            string[] tenCamera = AppState.configs.LoadTenCameraMoCua();
+            string[] tenCamera = MonitorPointService.LoadTenCameraMoCua();
             chkCam1.Text = tenCamera[0];
             chkCam2.Text = tenCamera[1];
             chkCam3.Text = tenCamera[2];

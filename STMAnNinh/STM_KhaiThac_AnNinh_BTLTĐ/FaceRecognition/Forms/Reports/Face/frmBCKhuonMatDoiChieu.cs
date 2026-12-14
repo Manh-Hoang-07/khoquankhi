@@ -31,6 +31,7 @@ using STM_KhaiThac_AnNinh.Forms.Reports.Security;
 using STM_KhaiThac_AnNinh.Core.Common;
 using STM_KhaiThac_AnNinh.Models.Settings;
 using STM_KhaiThac_AnNinh.Core.Logging;
+using STM_KhaiThac_AnNinh.Core.Services;
 
 namespace STM_KhaiThac_AnNinh.Forms.Reports.Face
 {
@@ -97,7 +98,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Face
 
             AppState.configs.id_FaceInfo_DK_BaoCao = -1;
 
-            cameraItems = AppState.configs.LoadCameraItems();
+            cameraItems = MonitorPointService.LoadCameraItems();
             foreach (CameraItem cam in cameraItems)
 
             trackBarScoreDoiChieu_MouseUp(null, null);

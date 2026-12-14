@@ -8,6 +8,7 @@ using System.Text;
 using STM_KhaiThac_AnNinh.Models.Domain;
 using System.Windows.Forms;
 using STM_KhaiThac_AnNinh.Core.Common;
+using STM_KhaiThac_AnNinh.Core.Services;
 
 namespace STM_KhaiThac_AnNinh.Forms.Records.Schedules
 {
@@ -27,9 +28,9 @@ namespace STM_KhaiThac_AnNinh.Forms.Records.Schedules
         }
         private void frmEditPlateNumber_Load(object sender, EventArgs e)
         {
-            for (int i = 0; i < AppState.configs.lichMoCuas.Count; i++)
+            for (int i = 0; i < DoorScheduleService.lichMoCuas.Count; i++)
             {
-                cbxLichMoCua.Items.Add(AppState.configs.lichMoCuas[i].TenLich);
+                cbxLichMoCua.Items.Add(DoorScheduleService.lichMoCuas[i].TenLich);
             }
             
             if (idLichMoCua == -1)
@@ -38,7 +39,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Records.Schedules
             }
             else
             {
-                LichMoCua lichMoCua = AppState.configs.lichMoCuas.GetLichMoCuaByID(idLichMoCua);
+                LichMoCua lichMoCua = DoorScheduleService.lichMoCuas.GetLichMoCuaByID(idLichMoCua);
                 if (lichMoCua != null)
                 {
                     cbxLichMoCua.Text = lichMoCua.TenLich;
@@ -52,7 +53,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Records.Schedules
                 idLichMoCua = -1;
             else
             {
-                LichMoCua lichMoCua = AppState.configs.lichMoCuas.GetLichMoCuaByTenLich(cbxLichMoCua.Text);
+                LichMoCua lichMoCua = DoorScheduleService.lichMoCuas.GetLichMoCuaByTenLich(cbxLichMoCua.Text);
                 if (lichMoCua != null)
                 {
                     idLichMoCua = lichMoCua.ID;

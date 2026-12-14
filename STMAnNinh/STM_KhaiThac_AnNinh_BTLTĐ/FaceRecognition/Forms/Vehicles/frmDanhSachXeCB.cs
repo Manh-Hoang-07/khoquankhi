@@ -25,6 +25,7 @@ using STM_KhaiThac_AnNinh.Core.Security;
 using STM_KhaiThac_AnNinh.Core.Ui;
 using STM_KhaiThac_AnNinh.Core.Common;
 using STM_KhaiThac_AnNinh.Core.Logging;
+using STM_KhaiThac_AnNinh.Core.Services;
 
 
 namespace STM_KhaiThac_AnNinh.Forms.Vehicles
@@ -107,7 +108,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Vehicles
             Loop:
             if (frm.ShowDialog() == DialogResult.OK)
             { 
-                Vehicle vehicleBlackList = AppState.configs.vehicles.GetVehicleByPlateNumber(frm.PlateNumber);
+                Vehicle vehicleBlackList = VehicleService.vehicles.GetVehicleByPlateNumber(frm.PlateNumber);
        
                 if (vehicleBlackList != null)
                 {
@@ -122,7 +123,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Vehicles
                     goto Loop;
                 }
 
-                if (AppState.configs.AddVehicle(frm.PlateNumber,
+                if (VehicleService.AddVehicle(frm.PlateNumber,
                                                 frm.VehicleType,
                                                 frm.VehicleColor,
                                                 frm.VehicleBrand,
@@ -213,7 +214,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Vehicles
             if (dataGridView1.RowCount > 0)
             {
                 string plateNumber = dataGridView1.CurrentRow.Cells["PlateNumber"].Value.ToString();
-                Vehicle vehicle = AppState.configs.vehicles.GetVehicleByPlateNumber(plateNumber);
+                Vehicle vehicle = VehicleService.vehicles.GetVehicleByPlateNumber(plateNumber);
                 if (vehicle != null)
                 {
                     frmChiTietXeCB frm = new frmChiTietXeCB();
@@ -258,7 +259,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Vehicles
                     {
                         if (frm.PlateNumber != vehicle.PlateNumber)
                         {
-                            Vehicle vehicleBlackList = AppState.configs.vehicles.GetVehicleByPlateNumber(frm.PlateNumber);
+                            Vehicle vehicleBlackList = VehicleService.vehicles.GetVehicleByPlateNumber(frm.PlateNumber);
                             if (vehicleBlackList != null)
                             {
                                 if (vehicleBlackList.Status == 0)
@@ -273,7 +274,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Vehicles
                             }
                         }
 
-                        if (AppState.configs.EditVehicle(vehicle, frm.PlateNumber,
+                        if (VehicleService.EditVehicle(vehicle, frm.PlateNumber,
                                                                  frm.VehicleType,
                                                                  frm.VehicleColor,
                                                                  frm.VehicleBrand,
@@ -325,13 +326,13 @@ namespace STM_KhaiThac_AnNinh.Forms.Vehicles
             {
                 string plateNumber = dataGridView1.CurrentRow.Cells["PlateNumber"].Value.ToString();
 
-                Vehicle vehicle = AppState.configs.vehicles.GetVehicleByPlateNumber(plateNumber);
+                Vehicle vehicle = VehicleService.vehicles.GetVehicleByPlateNumber(plateNumber);
                 if (vehicle != null)
                 {
 
                     if (MessageBox.Show(Lang.T("Bạn có thực sự muốn xóa không?"), Lang.T("Thông báo"), MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.Yes)
                     {
-                        if (AppState.configs.DeleteVehicle(vehicle))
+                        if (VehicleService.DeleteVehicle(vehicle))
                         {
                             isCoThayDoi = true;
                             btnFind_Click(null, null);
@@ -357,10 +358,10 @@ namespace STM_KhaiThac_AnNinh.Forms.Vehicles
                     {
 
                         string plateNumber = row.Cells["PlateNumber"].Value.ToString();
-                        Vehicle vehicle = AppState.configs.vehicles.GetVehicleByPlateNumber(plateNumber);
+                        Vehicle vehicle = VehicleService.vehicles.GetVehicleByPlateNumber(plateNumber);
                         if (vehicle != null)
                         {
-                            if (AppState.configs.DeleteVehicle(vehicle))
+                            if (VehicleService.DeleteVehicle(vehicle))
                             {
 
                             }
@@ -444,10 +445,10 @@ namespace STM_KhaiThac_AnNinh.Forms.Vehicles
         // Display
         private void DisplayBlackLists1()
         {
-            AppState.configs.LoadVehicle();
+            VehicleService.LoadVehicle();
             dataGridView1.Rows.Clear();
             int i = 0;
-            foreach (Vehicle vehicle in AppState.configs.vehicles)
+            foreach (Vehicle vehicle in VehicleService.vehicles)
             {
                 if (checkStatus == vehicle.Status)
                 {
@@ -517,7 +518,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Vehicles
             {
                 if (isHienBaoCaoKhiMoLen)
                 {
-                    AppState.configs.LoadVehicle();
+                    VehicleService.LoadVehicle();
                     dataGridView1.Rows.Clear();
                     currentDataTable.Clear();
                     string bienSoLoc = txtBienSo.Text, chuXeLoc = txtHoTen.Text;

@@ -23,6 +23,7 @@ using STM_KhaiThac_AnNinh.Forms.Records.Alerts;
 using STM_KhaiThac_AnNinh.Forms.Reports.Common;
 using STM_KhaiThac_AnNinh.Core.Common;
 using STM_KhaiThac_AnNinh.Core.Logging;
+using STM_KhaiThac_AnNinh.Core.Services;
 
 namespace STM_KhaiThac_AnNinh.Forms.Records.Details
 {
@@ -341,7 +342,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Records.Details
                         Loop:
                         if (frm.ShowDialog() == DialogResult.OK)
                         {
-                            Vehicle vehicleBlackList = AppState.configs.vehicles.GetVehicleByPlateNumber(frm.PlateNumber);
+                            Vehicle vehicleBlackList = VehicleService.vehicles.GetVehicleByPlateNumber(frm.PlateNumber);
 
                             if (vehicleBlackList != null)
                             {
@@ -356,7 +357,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Records.Details
                                 goto Loop;
                             }
 
-                            if (AppState.configs.AddVehicle(frm.PlateNumber,
+                            if (VehicleService.AddVehicle(frm.PlateNumber,
                                                             frm.VehicleType,
                                                             frm.VehicleColor,
                                                             frm.VehicleBrand,
@@ -389,7 +390,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Records.Details
                                                             frm.Status,
                                                             frm.Description))
                             {
-                                AppState.configs.LoadVehicle();
+                                VehicleService.LoadVehicle();
                                 if (checkStatus == 0)
                                 {
                                     AppLog.Add(LogType.Info, LogModule.UI, "Them bien so den", data: new { plateNumber = frm.PlateNumber });

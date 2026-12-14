@@ -1,140 +1,54 @@
-﻿
-using Newtonsoft.Json;
-using Pg;
-using System.ServiceProcess;
-using SilverSea.Registration;
-using SilverSea.Untilities;
-using SilverSea.Video.Tools;
-using SilverSea.IODevice;
-using System;
+﻿using System;
+using System.Threading;
 using System.Collections.Generic;
 using System.Data;
+using System.Diagnostics;
 using System.Drawing;
 using System.Drawing.Imaging;
-using System.Globalization;
 using System.IO;
 using System.Linq;
 using System.Net;
 using System.Reflection;
+using System.Security.Cryptography;
+using System.ServiceProcess;
 using System.Text;
+using System.Text.RegularExpressions;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 using System.Xml;
-using SilverSea.AccessControl;
-using System.Drawing.Drawing2D;
-using System.Security.Cryptography;
-using Serilog;
+using AForge.Vision.Motion;
 using Nest;
-using System.Collections;
-using Renci.SshNet;
-using System.Security.Policy;
-using System.Diagnostics;
-using static System.Windows.Forms.VisualStyles.VisualStyleElement.TrackBar;
-using STM_KhaiThac_AnNinh.Data.Repository;
-using STM_KhaiThac_AnNinh.Models.AI;
-using STM_KhaiThac_AnNinh.Models.Domain;
-using RestSharp;
-using STM_KhaiThac_AnNinh.Core.Common;
-using STM_KhaiThac_AnNinh.Core.Logging;
+using Newtonsoft.Json;
+using Pg;
+using Serilog;
+using SilverSea.IODevice;
+using SilverSea.Registration;
+using SilverSea.Untilities;
+using SilverSea.Video.Tools;
+using STM_AnNinh.Data.Repository;
+using STM_AnNinh.Models.Domain;
+using STM_AnNinh.Core.Common;
+using STM_AnNinh.Core.Logging;
+using STM_AnNinh.Data.Connection;
+using STM_AnNinh.Models.Users;
+using STM_AnNinh.Models.Settings;
+using STM_AnNinh.Core.Security;
 
-namespace STM_KhaiThac_AnNinh.Core
+namespace STM_AnNinh.Core.Services
 {
-    /// <summary>Nhân viên/đối tượng, điểm giám sát, lịch mở cửa, xe.</summary>
-    public partial class Configuration
+    public static class MonitorPointService
     {
-        // Điểm giám sát (cũ tblDiemGiamSat, nay gộp vào tbl_monitoring_points). Các thuộc tính chỉ có ở bảng cũ (LoaiGiamSat, LoiGiamSat, ThanhPhoTinh, TenMayBatViPham) để mặc định.
-        private void NapDiemGiamSat(DiemGiamSatCollection diemGiamSats)
-        {
-            try
-            {
-                diemGiamSats.Clear();
-                foreach (MonitoringPointRecord p in Repo.Points.GetAll().OrderBy(x => x.Id))
-                {
-                    DiemGiamSat d = new DiemGiamSat();
-                    d.ID = (int)p.Id;
-                    d.MaSoDiemGS = p.PointCode;
-                    d.MoTaDiemGS = p.Description ?? "";
-                    d.MaSoHuongGS = p.DirectionCode;
-                    d.MoTaHuongGS = p.DirectionDescription ?? "";
-                    d.DonViQuanLy = p.ManagingUnit ?? "";
-                    d.KinhDo = p.Longitude ?? "";
-                    d.ViDo = p.Latitude ?? "";
-                    d.IPMayVMS = p.VmsIp ?? "";
-                    d.GhiChu = p.Note ?? "";
-                    d.IPDiemGiamSat = p.PointIp ?? "";
-                    d.ThuMucLuuAnh = p.ImageFolder ?? "";
-                    d.ToaDoGPS = p.GpsCoordinates ?? "";
-                    d.CoChuGPS = p.HasGpsText;
-                    d.IPMayXuLy = p.ProcessingIp ?? "";
-                    int donViKhaiThac;
-                    int.TryParse(p.OperatingUnit, out donViKhaiThac);
-                    d.DonViKhaiThac = donViKhaiThac;
-                    diemGiamSats.Add(d);
-                }
-            }
-            catch (Exception ex)
-            {
-                AppLog.Add(LogType.Error, LogModule.App, "Error while loading and diplay table DiemGiamSat", ex);
-            }
-        }
+        public static DiemGSCollection diemGSs = new DiemGSCollection();
 
-        public void LoadDiemGiamSat_GiaoThong(ref DiemGiamSatCollection diemGiamSats_GiaoThong)
-        {
-            NapDiemGiamSat(diemGiamSats_GiaoThong);
-        }
-
-        public void LoadDiemGiamSat_AnNinh(ref DiemGiamSatCollection diemGiamSats_GiaoThong)
-        {
-            NapDiemGiamSat(diemGiamSats_GiaoThong);
-        }
-
-
+        static Repositories Repo { get { return AppState.configs.Repo; } }
+        static AppDatabase Database { get { return AppState.Database; } }
 
         #region diemGS
-        public List<string> LoadCamera()
+        public static void LoadDiemGS()
         {
-            List<string> strings = new List<string>();
             try
             {
                 diemGSs.Clear();
-                strings = Repo.Cameras.GetNames();
-            }
-            catch (Exception ex)
-            {
-                AppLog.Add(LogType.Error, LogModule.App, "Error while loading camera names", ex);
-            }
-            return strings;
-        }
-        /// <summary>Camera khai báo ở phần mềm Avigilon (tbl_cameras) cho ô lọc camera của báo cáo an ninh / khuôn mặt; lọc theo camera_index.</summary>
-        public List<CameraItem> LoadCameraItems()
-        {
-            try { return Repo.Cameras.GetItems(); }
-            catch (Exception ex)
-            {
-                AppLog.Add(LogType.Error, LogModule.App, "Error while loading cameras", ex);
-                return new List<CameraItem>();
-            }
-        }
-        /// <summary>Tên camera theo vị trí 0..7 lưu trong ListIndexCameraMoCua (vị trí i = camera số i+1 trong tbl_cameras).</summary>
-        public string[] LoadTenCameraMoCua()
-        {
-            List<CameraItem> items = new List<CameraItem>();
-            try { items = Repo.Cameras.GetByPosition(); }
-            catch (Exception ex) { AppLog.Add(LogType.Error, LogModule.App, "Error while loading cameras", ex); }
-            string[] names = new string[8];
-            for (int i = 0; i < names.Length; i++)
-            {
-                CameraItem cam = items.Find(c => c.No == i + 1);
-                names[i] = cam == null || string.IsNullOrWhiteSpace(cam.Name) ? "Camera " + (i + 1) : cam.Name;
-            }
-            return names;
-        }
-
-        public void LoadDiemGS()
-        {
-            try
-            {
-                var loaded = new DiemGSCollection();   // tải vào danh sách mới, xong mới thay: giao diện đang duyệt danh sách cũ không bị lỗi
                 DataTable table = Repo.Points.GetAllTable();
                 if (table != null)
                 {
@@ -168,7 +82,7 @@ namespace STM_KhaiThac_AnNinh.Core
 
                                 if (dtr["map_image"] != DBNull.Value)
                                 {
-                                    diemGiamSat.AnhBanDo = byteArrayToImage((byte[])dtr["map_image"]);
+                                    diemGiamSat.AnhBanDo = AppState.configs.byteArrayToImage((byte[])dtr["map_image"]);
                                 }
                                 else
                                     diemGiamSat.AnhBanDo = null;
@@ -182,17 +96,15 @@ namespace STM_KhaiThac_AnNinh.Core
                                 diemGiamSat.ThuMucLuuAnh =  dtr["image_folder"].ToString();
                                 diemGiamSat.TrangThaiSuDung = Convert.ToInt32(dtr["status"].ToString());
 
-                                loaded.Add(diemGiamSat);
+                                diemGSs.Add(diemGiamSat);
                             }
                         }
                         catch (Exception ex)
                         {
-                            // không MessageBox: hàm này chạy cả ở luồng nền (tải lại cấu hình); lỗi thì giữ danh sách cũ
-                            AppLog.Add(LogType.Error, LogModule.App, "Lỗi truy cập CSDL/LoadDiemGiamSats()", ex);
-                            return;
+                            ErrorReporter.Report("Lỗi truy cập CSDL/LoadDiemGiamSats(): " + ex.Message);
+                            AppLog.Add(LogType.Error, LogModule.App, "Lỗi trong LoadDiemGS", ex);
                         }
                     }
-                    diemGSs = loaded;
                 }
 
             }
@@ -201,7 +113,7 @@ namespace STM_KhaiThac_AnNinh.Core
                 AppLog.Add(LogType.Error, LogModule.App, "Error while loading and diplay table tbl_monitoring_points", ex);
             }
         }
-        public bool AddDiemGS(DiemGS diemGiamSat)
+        public static bool AddDiemGS(DiemGS diemGiamSat)
         {
             try
             {
@@ -229,7 +141,7 @@ namespace STM_KhaiThac_AnNinh.Core
                 string donViKhaiThac = diemGiamSat.DonViKhaiThac;
                 string ipDiemGiamSat = diemGiamSat.IPDiemGiamSat;
                 string ipMayVMS = diemGiamSat.IPMayVMS;
-                string ipMayXuLy = diemGiamSat.IPMayXuLy;
+                string ipMayXuLy = AppState.configs.ipMayTinh;
                 string thuMucLuuAnh = diemGiamSat.ThuMucLuuAnh;
                 int trangThaiSuDung = diemGiamSat.TrangThaiSuDung;
 
@@ -249,14 +161,14 @@ namespace STM_KhaiThac_AnNinh.Core
             }
             catch (Exception ex)
             {
-                MessageBox.Show(ex.ToString());
+                ErrorReporter.Report(ex.ToString());
                 AppLog.Add(LogType.Error, LogModule.App, "Lỗi trong AddDiemGS", ex);
                 return false;
             }
         }
 
         // edit vehicle
-        public bool EditDiemGS(DiemGS diemGiamSat, DiemGS diemGiamSatNew)
+        public static bool EditDiemGS(DiemGS diemGiamSat, DiemGS diemGiamSatNew)
         {
             try {
 
@@ -284,7 +196,7 @@ namespace STM_KhaiThac_AnNinh.Core
                 string donViKhaiThac = diemGiamSatNew.DonViKhaiThac;
                 string ipDiemGiamSat = diemGiamSatNew.IPDiemGiamSat;
                 string ipMayVMS = diemGiamSatNew.IPMayVMS;
-                string ipMayXuLy = diemGiamSat.IPMayXuLy;
+                string ipMayXuLy = AppState.configs.ipMayTinh;
                 string thuMucLuuAnh = diemGiamSatNew.ThuMucLuuAnh;
                 int trangThaiSuDung = diemGiamSatNew.TrangThaiSuDung;
 
@@ -307,7 +219,7 @@ namespace STM_KhaiThac_AnNinh.Core
         }
 
         // delete vehicle
-        public bool DeleteDiemGS(DiemGS diemGiamSat)
+        public static bool DeleteDiemGS(DiemGS diemGiamSat)
         {
             try
             {

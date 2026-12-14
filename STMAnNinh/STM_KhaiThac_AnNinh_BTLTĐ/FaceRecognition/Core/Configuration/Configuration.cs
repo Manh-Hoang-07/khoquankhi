@@ -268,11 +268,7 @@ namespace STM_KhaiThac_AnNinh.Core
         #endregion
 
         // information about ticket
-        public NhanVienCollection nhanViens = new NhanVienCollection();
-        public VehicleCollection vehicles = new VehicleCollection();
-        public DiemGSCollection diemGSs = new DiemGSCollection();
 
-        public LichMoCuaCollection lichMoCuas = new LichMoCuaCollection();
 
         public ThongTinObjectKhongHienThi thongTinObjectKhongHienThi = new ThongTinObjectKhongHienThi();
         public int bienDoID_GomNhom = 100;//Biên độ ID gom nhóm

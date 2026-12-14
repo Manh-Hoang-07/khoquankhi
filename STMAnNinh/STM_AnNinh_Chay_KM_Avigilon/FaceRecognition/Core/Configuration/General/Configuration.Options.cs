@@ -30,6 +30,7 @@ using STM_AnNinh.Models.Mqtt;
 using STM_AnNinh.Core.Common;
 using STM_AnNinh.Core.Logging;
 using STM_AnNinh.Core.Security;
+using STM_AnNinh.Core.Services;
 
 namespace STM_AnNinh.Core
 {
@@ -316,16 +317,16 @@ namespace STM_AnNinh.Core
             try
             {
                 LoadCameraConfigFile();
-                LoadDiemGS();
+                MonitorPointService.LoadDiemGS();
 
                 LoadAppSettingFile();
                 LoadOptions();
 
                 AccessManager.LoadUsers();
-                LoadNhanviens();
-                LoadVehicle();
+                EmployeeService.LoadNhanviens();
+                VehicleService.LoadVehicle();
                 LoadCompanyInfo();
-                LoadLichMoCuas();
+                DoorScheduleService.LoadLichMoCuas();
 
 
             }

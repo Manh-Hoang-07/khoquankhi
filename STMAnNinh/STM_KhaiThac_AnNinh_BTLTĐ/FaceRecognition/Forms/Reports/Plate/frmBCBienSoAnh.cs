@@ -21,6 +21,7 @@ using STM_KhaiThac_AnNinh.Core.Ui;
 using STM_KhaiThac_AnNinh.Core.Common;
 using STM_KhaiThac_AnNinh.Models.Settings;
 using STM_KhaiThac_AnNinh.Core.Logging;
+using STM_KhaiThac_AnNinh.Core.Services;
 
 namespace STM_KhaiThac_AnNinh.Forms.Reports.Plate
 {
@@ -54,7 +55,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Plate
 
             cbxCamera.Items.Clear();
             cbxCamera.Items.Add(StaticPool.language != "en-US" ? "Tất cả" : "All");
-            var collectionDiemGS = AppState.configs.LoadCamera();
+            var collectionDiemGS = MonitorPointService.LoadCamera();
 
             for (int i = 0; i < collectionDiemGS.Count; i++)
             {
@@ -84,7 +85,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Plate
             cbxCamera.Items.Clear();
             cbxCamera.Items.Add(StaticPool.language != "en-US" ? "Tất cả" : "All");
             DiemGiamSatCollection diemGS_GiaoThong = new DiemGiamSatCollection();
-            AppState.configs.LoadDiemGiamSat_GiaoThong(ref diemGS_GiaoThong);
+            MonitorPointService.LoadDiemGiamSat_GiaoThong(ref diemGS_GiaoThong);
             for (int i = 0; i < diemGS_GiaoThong.Count; i++)
             {
                 cbxCamera.Items.Add(diemGS_GiaoThong[i].MoTaDiemGS);

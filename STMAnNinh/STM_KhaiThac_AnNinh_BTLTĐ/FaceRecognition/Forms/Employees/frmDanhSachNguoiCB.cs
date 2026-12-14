@@ -26,6 +26,7 @@ using STM_KhaiThac_AnNinh.Core.Ui;
 using STM_KhaiThac_AnNinh.Core.Common;
 using STM_KhaiThac_AnNinh.Models.Settings;
 using STM_KhaiThac_AnNinh.Core.Logging;
+using STM_KhaiThac_AnNinh.Core.Services;
 
 namespace STM_KhaiThac_AnNinh.Forms.Employees
 {
@@ -148,7 +149,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Employees
 
                 if (frm.ShowDialog() == DialogResult.OK)
                 {
-                    if (AppState.configs.AddNhanVien(frm.ThongTinNhanVien))
+                    if (EmployeeService.AddNhanVien(frm.ThongTinNhanVien))
                     {
                         hienNhanVienMoiThem(frm.ThongTinNhanVien);
                         isCoThayDoi = true;
@@ -167,7 +168,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Employees
                 {
                     if (dataGridView.RowCount > 0)
                     {
-                        NhanVien nhanVien = AppState.configs.nhanViens.GetNhanVienByID(Convert.ToInt32(dataGridView.CurrentRow.Cells["IDColumn"].Value.ToString()));
+                        NhanVien nhanVien = EmployeeService.nhanViens.GetNhanVienByID(Convert.ToInt32(dataGridView.CurrentRow.Cells["IDColumn"].Value.ToString()));
                         if (nhanVien != null)
                         {
                             frmChiTietNguoiCB frm = new frmChiTietNguoiCB();
@@ -177,7 +178,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Employees
 
                             if (frm.ShowDialog() == DialogResult.OK)
                             {
-                                if (AppState.configs.EditNhanVien(frm.ThongTinNhanVien))
+                                if (EmployeeService.EditNhanVien(frm.ThongTinNhanVien))
                                 {
                                     hienNhanVienSua(frm.ThongTinNhanVien, dataGridView.CurrentRow);
                                     isCoThayDoi = true;
@@ -212,11 +213,11 @@ namespace STM_KhaiThac_AnNinh.Forms.Employees
                     {
                         foreach (DataGridViewRow row in dataGridView.SelectedRows)
                         {
-                            NhanVien nhanVien = AppState.configs.nhanViens.GetNhanVienByID(Convert.ToInt32(row.Cells["IDColumn"].Value.ToString()));
+                            NhanVien nhanVien = EmployeeService.nhanViens.GetNhanVienByID(Convert.ToInt32(row.Cells["IDColumn"].Value.ToString()));
 
                             if (nhanVien != null)
                             {
-                                if (AppState.configs.DeleteNhanVien(nhanVien))
+                                if (EmployeeService.DeleteNhanVien(nhanVien))
                                 {
                                     dataGridView.Rows.RemoveAt(row.Index);
                                     picAnhKM.Image = null;
@@ -248,7 +249,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Employees
                 if (isChonNhanVien)
                 {
                     int idTheVip = Convert.ToInt32(dataGridView.CurrentRow.Cells["IDColumn"].Value.ToString());
-                    nhanVien = AppState.configs.nhanViens.GetNhanVienByID(idTheVip);
+                    nhanVien = EmployeeService.nhanViens.GetNhanVienByID(idTheVip);
                     if (nhanVien != null)
                         this.DialogResult = DialogResult.OK;
                 }
@@ -505,7 +506,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Employees
                     lichMoCuaString = StaticPool.language != "en-US" ? "Lịch chung" : "Common";
                 else
                 {
-                    LichMoCua lichMoCua = AppState.configs.lichMoCuas.GetLichMoCuaByID(nhanVien.IDLichMoCua);
+                    LichMoCua lichMoCua = DoorScheduleService.lichMoCuas.GetLichMoCuaByID(nhanVien.IDLichMoCua);
                     if (lichMoCua != null)
                     {
                         lichMoCuaString = lichMoCua.TenLich;
@@ -577,7 +578,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Employees
                     row.Cells["LichMoCuaColumn"].Value = StaticPool.language != "en-US" ? "Lịch chung" : "Common";
                 else
                 {
-                    LichMoCua lichMoCua = AppState.configs.lichMoCuas.GetLichMoCuaByID(nhanVien.IDLichMoCua);
+                    LichMoCua lichMoCua = DoorScheduleService.lichMoCuas.GetLichMoCuaByID(nhanVien.IDLichMoCua);
                     if (lichMoCua != null)
                     {
                         row.Cells["LichMoCuaColumn"].Value = lichMoCua.TenLich;
@@ -629,7 +630,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Employees
                     string lichMoCuaString = StaticPool.language != "en-US" ? "Lịch chung" : "Common";
                     if (dtr["IDLichMoCua"].ToString() != "-1")
                     {
-                        LichMoCua lichMoCua = AppState.configs.lichMoCuas.GetLichMoCuaByID(Convert.ToInt32(dtr["IDLichMoCua"].ToString()));
+                        LichMoCua lichMoCua = DoorScheduleService.lichMoCuas.GetLichMoCuaByID(Convert.ToInt32(dtr["IDLichMoCua"].ToString()));
                         if (lichMoCua != null)
                             lichMoCuaString = lichMoCua.TenLich;
                     }
@@ -846,7 +847,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Employees
                         foreach (DataGridViewRow dtr in dataGridView.SelectedRows)
                         {
                             Int64 idNhanVien = Convert.ToInt64(dtr.Cells["IDColumn"].Value.ToString());
-                            NhanVien nhanVien = AppState.configs.nhanViens.GetNhanVienByID(idNhanVien);
+                            NhanVien nhanVien = EmployeeService.nhanViens.GetNhanVienByID(idNhanVien);
                             if (nhanVien != null)
                             {
                                 for (int j = 0; j < nhanVien.ThongTinKhuonMat.Count; j++)
@@ -922,7 +923,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Employees
                                 if (fileanh != "" && File.Exists(fileanh + "DacDiemAI"))
                                 {
                                     countFileAnh++;
-                                    AppState.configs.ThemDuLieuDoiTuongVaoElastic(fileanh, iddoituong, tendoituong);
+                                    EmployeeService.ThemDuLieuDoiTuongVaoElastic(fileanh, iddoituong, tendoituong);
                                 }
                             }
                         }
@@ -965,10 +966,10 @@ namespace STM_KhaiThac_AnNinh.Forms.Employees
                 foreach (DataGridViewRow row in rows)
                 {
                     int id = Convert.ToInt32(row.Cells["IDColumn"].Value);
-                    NhanVien nhanVien = AppState.configs.nhanViens.GetNhanVienByID(id)
+                    NhanVien nhanVien = EmployeeService.nhanViens.GetNhanVienByID(id)
                         ?? new NhanVien { ID = id, HoTen = Convert.ToString(row.Cells["HoTenColumn"].Value) };
                     nhanVien.Nhom = frm.TenNhomMoi;
-                    if (!AppState.configs.EditNhomNhanVien(nhanVien)) continue;
+                    if (!EmployeeService.EditNhomNhanVien(nhanVien)) continue;
                     row.Cells["NhomColumn"].Value = frm.TenNhomMoi;
                     done++;
                 }

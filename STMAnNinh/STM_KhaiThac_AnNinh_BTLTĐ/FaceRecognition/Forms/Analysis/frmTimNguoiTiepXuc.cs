@@ -28,6 +28,7 @@ using STM_KhaiThac_AnNinh.Core.Ui;
 using STM_KhaiThac_AnNinh.Core.Common;
 using STM_KhaiThac_AnNinh.Models.Settings;
 using STM_KhaiThac_AnNinh.Core.Logging;
+using STM_KhaiThac_AnNinh.Core.Services;
 
 namespace STM_KhaiThac_AnNinh.Forms.Analysis
 {
@@ -66,7 +67,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Analysis
 
             AppState.configs.id_FaceInfo_DK_BaoCao = -1;
 
-            cameraItems = AppState.configs.LoadCameraItems();
+            cameraItems = MonitorPointService.LoadCameraItems();
             foreach (CameraItem cam in cameraItems)
                 cbxCamera.Items.Add(cam);
             cbxCamera.SelectedIndex = 0;

@@ -35,6 +35,7 @@ using STM_AnNinh.Models.Results;
 using STM_AnNinh.Core.Common;
 using STM_AnNinh.Core.Logging;
 using STM_AnNinh.Core.Plates;
+using STM_AnNinh.Core.Services;
 
 namespace STM_AnNinh.Cameras
 {
@@ -140,9 +141,9 @@ namespace STM_AnNinh.Cameras
                     #endregion
 
                     #region Kiểm tra biển số đen, biển số đặc biệt
-                    if (bsLuuES.PlateNumber != "" && AppState.configs.vehicles.Count > 0)
+                    if (bsLuuES.PlateNumber != "" && VehicleService.vehicles.Count > 0)
                     {
-                        foreach (Vehicle vehicleCheck in AppState.configs.vehicles)
+                        foreach (Vehicle vehicleCheck in VehicleService.vehicles)
                         {
                             if ((vehicleCheck.Status == 0) && (vehicleCheck.PlateNumber == bsLuuES.PlateNumber))
                             {

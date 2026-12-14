@@ -22,6 +22,7 @@ using STM_AnNinh.Forms.Records.Sites;
 using STM_AnNinh.Cameras.Support;
 using STM_AnNinh.Core.Common;
 using STM_AnNinh.Core.Logging;
+using STM_AnNinh.Core.Services;
 
 namespace STM_AnNinh.Forms.Setup.Devices
 {
@@ -114,12 +115,12 @@ namespace STM_AnNinh.Forms.Setup.Devices
                     cbxNhom.SelectedIndex = 0;
 
                     cbxDiaDiem.Items.Add(StaticPool.language != "en-US" ? "Chưa xác định" : "Unknown");
-                    if (AppState.configs.diemGSs.Count > 0)
+                    if (MonitorPointService.diemGSs.Count > 0)
                     {
-                        for (int i = 0; i < AppState.configs.diemGSs.Count; i++)
+                        for (int i = 0; i < MonitorPointService.diemGSs.Count; i++)
                         {
-                            if (AppState.configs.diemGSs[i].TenDiemGS != "")
-                                cbxDiaDiem.Items.Add(AppState.configs.diemGSs[i].TenDiemGS);
+                            if (MonitorPointService.diemGSs[i].TenDiemGS != "")
+                                cbxDiaDiem.Items.Add(MonitorPointService.diemGSs[i].TenDiemGS);
                         }
                     }
                     cbxDiaDiem.SelectedIndex = 0;
@@ -131,7 +132,7 @@ namespace STM_AnNinh.Forms.Setup.Devices
 
                     txtViTriCamera.Text = cbxDiaDiem.Text;
 
-                    diemGS_current = AppState.configs.diemGSs.GetDiemGiamSatByTenDiemGS(currentCamera.LaneLocation);
+                    diemGS_current = MonitorPointService.diemGSs.GetDiemGiamSatByTenDiemGS(currentCamera.LaneLocation);
 
                     if (diemGS_current != null)
                     {
@@ -541,7 +542,7 @@ namespace STM_AnNinh.Forms.Setup.Devices
         {
             txtViTriCamera.Text = cbxDiaDiem.Text;
 
-            diemGS_current = AppState.configs.diemGSs.GetDiemGiamSatByTenDiemGS(cbxDiaDiem.Text);
+            diemGS_current = MonitorPointService.diemGSs.GetDiemGiamSatByTenDiemGS(cbxDiaDiem.Text);
 
             if (diemGS_current != null)
             {

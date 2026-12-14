@@ -48,7 +48,7 @@ namespace STM_AnNinh
         static void Main()
         {
             AppLog.Init();
-            AccessManager.ReportError = message => MessageBox.Show(message, "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+            ErrorReporter.Show = message => MessageBox.Show(message, "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
             AppLog.Add(LogType.Info, LogModule.App, "Khởi động chương trình", data: new { version = Application.ProductVersion, machine = Environment.MachineName });
 
             // Ngôn ngữ giao diện: nạp ngôn ngữ đã lưu NGAY ĐẦU chương trình và đặt cho mọi luồng.

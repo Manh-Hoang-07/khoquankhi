@@ -7,6 +7,7 @@ using STM_KhaiThac_AnNinh.Controls.Common;
 using STM_KhaiThac_AnNinh.Core.Security;
 using STM_KhaiThac_AnNinh.Core.Common;
 using STM_KhaiThac_AnNinh.Core.Logging;
+using STM_KhaiThac_AnNinh.Core.Services;
 
 namespace STM_KhaiThac_AnNinh.Forms.Records.Sites
 {
@@ -61,13 +62,13 @@ namespace STM_KhaiThac_AnNinh.Forms.Records.Sites
         // Display (reload = nạp lại từ DB; ngược lại chỉ lọc lại danh sách đang có)
         private void DisplayDiemGiamSat(bool reload)
         {
-            if (reload) AppState.configs.LoadDiemGS();
+            if (reload) MonitorPointService.LoadDiemGS();
             string kw = (txtSearch.Text ?? "").Trim().ToLowerInvariant();
 
             dataGridView1.SuspendLayout();
             dataGridView1.Rows.Clear();
             int i = 0;
-            foreach (DiemGS d in AppState.configs.diemGSs)
+            foreach (DiemGS d in MonitorPointService.diemGSs)
             {
                 if (kw.Length > 0 &&
                     d.MaSoDiemGS.ToString().ToLowerInvariant().IndexOf(kw, StringComparison.Ordinal) < 0 &&
@@ -110,20 +111,20 @@ namespace STM_KhaiThac_AnNinh.Forms.Records.Sites
             {
                 while (frm.ShowDialog(this) == DialogResult.OK)
                 {
-                    if (AppState.configs.diemGSs.GetDiemGiamSatByMaSoDiemGS(frm.DiemGiamSat.MaSoDiemGS) != null)
+                    if (MonitorPointService.diemGSs.GetDiemGiamSatByMaSoDiemGS(frm.DiemGiamSat.MaSoDiemGS) != null)
                     {
                         Warn(Lang.T("Đã tồn tại mã điểm giám sát này trong danh sách điểm giám sát.\nHãy nhập mã điểm giám sát khác."),
                              "This location code already exists in the location list.\nPlease enter another location code.");
                         continue;
                     }
-                    if (AppState.configs.diemGSs.GetDiemGiamSatByTenDiemGS(frm.DiemGiamSat.TenDiemGS) != null)
+                    if (MonitorPointService.diemGSs.GetDiemGiamSatByTenDiemGS(frm.DiemGiamSat.TenDiemGS) != null)
                     {
                         Warn(Lang.T("Đã tồn tại tên điểm giám sát này trong danh sách điểm giám sát.\nHãy nhập tên điểm giám sát khác."),
                              "This location already exists in the location list.\nPlease enter another location name.");
                         continue;
                     }
 
-                    if (AppState.configs.AddDiemGS(frm.DiemGiamSat))
+                    if (MonitorPointService.AddDiemGS(frm.DiemGiamSat))
                     {
                         isCoThayDoi = true;
                         DisplayDiemGiamSat(true);
@@ -138,7 +139,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Records.Sites
         {
             if (rowIndex < 0 || rowIndex >= dataGridView1.RowCount) return null;
             int id = Convert.ToInt32(dataGridView1.Rows[rowIndex].Cells["ID"].Value);
-            return AppState.configs.diemGSs.GetDiemGiamSatByID(id);
+            return MonitorPointService.diemGSs.GetDiemGiamSatByID(id);
         }
 
         private void EditAt(int rowIndex)
@@ -153,21 +154,21 @@ namespace STM_KhaiThac_AnNinh.Forms.Records.Sites
                 while (frm.ShowDialog(this) == DialogResult.OK)
                 {
                     if (diemGiamSat.MaSoDiemGS != frm.DiemGiamSat.MaSoDiemGS &&
-                        AppState.configs.diemGSs.GetDiemGiamSatByMaSoDiemGS(frm.DiemGiamSat.MaSoDiemGS) != null)
+                        MonitorPointService.diemGSs.GetDiemGiamSatByMaSoDiemGS(frm.DiemGiamSat.MaSoDiemGS) != null)
                     {
                         Warn(Lang.T("Đã tồn tại mã điểm giám sát này trong danh sách điểm giám sát.\nHãy nhập mã điểm giám sát khác."),
                              "This location code already exists in the location list.\nPlease enter another location code.");
                         continue;
                     }
                     if (diemGiamSat.TenDiemGS != frm.DiemGiamSat.TenDiemGS &&
-                        AppState.configs.diemGSs.GetDiemGiamSatByTenDiemGS(frm.DiemGiamSat.TenDiemGS) != null)
+                        MonitorPointService.diemGSs.GetDiemGiamSatByTenDiemGS(frm.DiemGiamSat.TenDiemGS) != null)
                     {
                         Warn(Lang.T("Đã tồn tại tên điểm giám sát này trong danh sách điểm giám sát.\nHãy nhập tên điểm giám sát khác."),
                              "This location already exists in the location list.\nPlease enter another location name.");
                         continue;
                     }
 
-                    if (AppState.configs.EditDiemGS(diemGiamSat, frm.DiemGiamSat))
+                    if (MonitorPointService.EditDiemGS(diemGiamSat, frm.DiemGiamSat))
                     {
                         isCoThayDoi = true;
                         DisplayDiemGiamSat(true);
@@ -183,7 +184,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Records.Sites
             if (diemGS == null) return;
 
             if (MessageBox.Show(StaticPool.language != "en-US" ? "Bạn có thực sự muốn xóa không?" : "Do you really want to delete?", StaticPool.Information, MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.Yes
-                && AppState.configs.DeleteDiemGS(diemGS))
+                && MonitorPointService.DeleteDiemGS(diemGS))
             {
                 isCoThayDoi = true;
                 DisplayDiemGiamSat(true);

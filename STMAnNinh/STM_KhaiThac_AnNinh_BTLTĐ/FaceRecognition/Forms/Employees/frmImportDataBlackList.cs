@@ -18,6 +18,7 @@ using static System.Windows.Forms.VisualStyles.VisualStyleElement.StartPanel;
 using STM_KhaiThac_AnNinh.Models.AI;
 using STM_KhaiThac_AnNinh.Models.Domain;
 using STM_KhaiThac_AnNinh.Core.Common;
+using STM_KhaiThac_AnNinh.Core.Services;
 
 namespace STM_KhaiThac_AnNinh.Forms.Employees
 {
@@ -307,14 +308,14 @@ namespace STM_KhaiThac_AnNinh.Forms.Employees
                                     else
                                     {
                                         Vehicle checkXeDaTonTai = new Vehicle();
-                                        checkXeDaTonTai = AppState.configs.vehicles.GetVehicleByPlateNumber(plateNumber);
+                                        checkXeDaTonTai = VehicleService.vehicles.GetVehicleByPlateNumber(plateNumber);
 
                                         if (checkXeDaTonTai != null)
                                         {
                                             // Nếu tồn tại xe thì cập nhật
                                             rowCompleteCount++;
 
-                                            AppState.configs.EditVehicle(checkXeDaTonTai,
+                                            VehicleService.EditVehicle(checkXeDaTonTai,
                                                                             plateNumber,
                                                                             vehicleType,
                                                                             vehicleColor,
@@ -388,7 +389,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Employees
                                             xeBienSoDen.Status = status;
                                             xeBienSoDen.Description = description;
 
-                                            AppState.configs.AddVehicle(xeBienSoDen);
+                                            VehicleService.AddVehicle(xeBienSoDen);
 
                                             System.Threading.Thread.Sleep(1);
                                             UISync.Execute(() => row.DefaultCellStyle.BackColor = Color.Green);
@@ -479,7 +480,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Employees
 
         private void backgroundWorker1_RunWorkerCompleted(object sender, RunWorkerCompletedEventArgs e)
         {
-            AppState.configs.LoadNhanviens();
+            EmployeeService.LoadNhanviens();
 
             labelImportStatus.SafeInvoke(d => d.Text = Lang.T("ĐÃ NHẬP XONG ") + rowCompleteCount + Lang.T(" ĐỐI TƯỢNG"));
             MessageBox.Show(Lang.T("ĐÃ NHẬP XONG ") + rowCompleteCount + Lang.T(" ĐỐI TƯỢNG"), Lang.T("THÔNG BÁO"));

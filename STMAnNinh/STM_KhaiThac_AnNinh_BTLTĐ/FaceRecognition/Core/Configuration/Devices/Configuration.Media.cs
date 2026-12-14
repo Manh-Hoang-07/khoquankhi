@@ -37,6 +37,7 @@ using STM_KhaiThac_AnNinh.Core.Ui;
 using STM_KhaiThac_AnNinh.Core.Common;
 using STM_KhaiThac_AnNinh.Core.Logging;
 using STM_KhaiThac_AnNinh.Core.Security;
+using STM_KhaiThac_AnNinh.Core.Services;
 
 namespace STM_KhaiThac_AnNinh.Core
 {
@@ -611,10 +612,10 @@ namespace STM_KhaiThac_AnNinh.Core
                 LoadAppSettingFile();
                 LoadOptions();
                 AccessManager.LoadUsers();
-                LoadNhanviens();
+                EmployeeService.LoadNhanviens();
                 LoadCompanyInfo();
-                LoadLichMoCuas();
-                LoadDiemGS();
+                DoorScheduleService.LoadLichMoCuas();
+                MonitorPointService.LoadDiemGS();
                 LoadTuKyThuat();
                 LoadMayTinhGiamSat();
             }

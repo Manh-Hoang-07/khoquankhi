@@ -1,52 +1,53 @@
-﻿
-using Newtonsoft.Json;
-using Pg;
-using System.ServiceProcess;
-using SilverSea.Registration;
-using SilverSea.Untilities;
-using SilverSea.Video.Tools;
-using SilverSea.IODevice;
-using System;
+﻿using System;
+using System.Threading;
 using System.Collections.Generic;
 using System.Data;
+using System.Diagnostics;
 using System.Drawing;
 using System.Drawing.Imaging;
-using System.Globalization;
 using System.IO;
 using System.Linq;
 using System.Net;
 using System.Reflection;
+using System.Security.Cryptography;
+using System.ServiceProcess;
 using System.Text;
+using System.Text.RegularExpressions;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 using System.Xml;
-using SilverSea.AccessControl;
-using System.Drawing.Drawing2D;
-using System.Security.Cryptography;
-using Serilog;
+using AForge.Vision.Motion;
 using Nest;
-using System.Collections;
-using Renci.SshNet;
-using System.Security.Policy;
-using System.Diagnostics;
-using static System.Windows.Forms.VisualStyles.VisualStyleElement.TrackBar;
-using STM_KhaiThac_AnNinh.Data.Repository;
-using STM_KhaiThac_AnNinh.Models.AI;
-using STM_KhaiThac_AnNinh.Models.Domain;
-using RestSharp;
-using STM_KhaiThac_AnNinh.Models.Settings;
-using STM_KhaiThac_AnNinh.Core.Logging;
+using Newtonsoft.Json;
+using Pg;
+using Serilog;
+using SilverSea.IODevice;
+using SilverSea.Registration;
+using SilverSea.Untilities;
+using SilverSea.Video.Tools;
+using STM_AnNinh.Models.Domain;
+using STM_AnNinh.Models.Settings;
+using STM_AnNinh.Core.Logging;
+using STM_AnNinh.Data.Connection;
+using STM_AnNinh.Data.Repository;
+using STM_AnNinh.Models.Users;
+using STM_AnNinh.Core.Common;
+using STM_AnNinh.Core.Security;
 
-namespace STM_KhaiThac_AnNinh.Core
+namespace STM_AnNinh.Core.Services
 {
-    /// <summary>Nhân viên/đối tượng, điểm giám sát, lịch mở cửa, xe.</summary>
-    public partial class Configuration
+    public static class DoorScheduleService
     {
+        public static LichMoCuaCollection lichMoCuas = new LichMoCuaCollection();
+
+        static Repositories Repo { get { return AppState.configs.Repo; } }
+        static AppDatabase Database { get { return AppState.Database; } }
+
         #region Lịch mở cửa
 
-        public void LoadLichMoCuas()
+        public static void LoadLichMoCuas()
         {
-            var loaded = new LichMoCuaCollection();   // tải vào danh sách mới, xong mới thay: giao diện đang duyệt danh sách cũ không bị lỗi
+            lichMoCuas.Clear();
 
             try
             {
@@ -113,7 +114,7 @@ namespace STM_KhaiThac_AnNinh.Core
                         }
                         #endregion
 
-                        loaded.Add(lichMoCua);
+                        lichMoCuas.Add(lichMoCua);
 
                         if (lichMoCua.IsActive)
                         {
@@ -121,43 +122,43 @@ namespace STM_KhaiThac_AnNinh.Core
                             #region lịch thứ 2
                             if (thu2SQL != "" && thu2SQL.Contains("[") && thu2SQL.Contains("]"))
                             {
-                                listLichThu2 = JsonConvert.DeserializeObject<List<JsonLichMoCua>>(thu2SQL);
+                                AppState.configs.listLichThu2 = JsonConvert.DeserializeObject<List<JsonLichMoCua>>(thu2SQL);
                             }
                             #endregion
                             #region lịch thứ 3
                             if (thu3SQL != "" && thu3SQL.Contains("[") && thu3SQL.Contains("]"))
                             {
-                                listLichThu3 = JsonConvert.DeserializeObject<List<JsonLichMoCua>>(thu3SQL);
+                                AppState.configs.listLichThu3 = JsonConvert.DeserializeObject<List<JsonLichMoCua>>(thu3SQL);
                             }
                             #endregion
                             #region lịch thứ 4
                             if (thu4SQL != "" && thu4SQL.Contains("[") && thu4SQL.Contains("]"))
                             {
-                                listLichThu4 = JsonConvert.DeserializeObject<List<JsonLichMoCua>>(thu4SQL);
+                                AppState.configs.listLichThu4 = JsonConvert.DeserializeObject<List<JsonLichMoCua>>(thu4SQL);
                             }
                             #endregion
                             #region lịch thứ 5
                             if (thu5SQL != "" && thu5SQL.Contains("[") && thu5SQL.Contains("]"))
                             {
-                                listLichThu5 = JsonConvert.DeserializeObject<List<JsonLichMoCua>>(thu5SQL);
+                                AppState.configs.listLichThu5 = JsonConvert.DeserializeObject<List<JsonLichMoCua>>(thu5SQL);
                             }
                             #endregion
                             #region lịch thứ 6
                             if (thu6SQL != "" && thu6SQL.Contains("[") && thu6SQL.Contains("]"))
                             {
-                                listLichThu6 = JsonConvert.DeserializeObject<List<JsonLichMoCua>>(thu6SQL);
+                                AppState.configs.listLichThu6 = JsonConvert.DeserializeObject<List<JsonLichMoCua>>(thu6SQL);
                             }
                             #endregion
                             #region lịch thứ 7
                             if (thu7SQL != "" && thu7SQL.Contains("[") && thu7SQL.Contains("]"))
                             {
-                                listLichThu7 = JsonConvert.DeserializeObject<List<JsonLichMoCua>>(thu7SQL);
+                                AppState.configs.listLichThu7 = JsonConvert.DeserializeObject<List<JsonLichMoCua>>(thu7SQL);
                             }
                             #endregion
                             #region lịch chủ nhật
                             if (chuNhatSQL != "" && chuNhatSQL.Contains("[") && chuNhatSQL.Contains("]"))
                             {
-                                listLichCN = JsonConvert.DeserializeObject<List<JsonLichMoCua>>(chuNhatSQL);
+                                AppState.configs.listLichCN = JsonConvert.DeserializeObject<List<JsonLichMoCua>>(chuNhatSQL);
                             }
                             #endregion
                             #endregion
@@ -166,7 +167,6 @@ namespace STM_KhaiThac_AnNinh.Core
 
                     dt.Dispose();
                 }
-                lichMoCuas = loaded;
             }
             catch (Exception ex)
             {

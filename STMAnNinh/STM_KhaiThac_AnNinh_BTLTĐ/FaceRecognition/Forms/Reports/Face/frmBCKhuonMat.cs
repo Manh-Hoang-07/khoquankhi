@@ -31,6 +31,7 @@ using STM_KhaiThac_AnNinh.Forms.Reports.Security;
 using STM_KhaiThac_AnNinh.Core.Common;
 using STM_KhaiThac_AnNinh.Models.Settings;
 using STM_KhaiThac_AnNinh.Core.Logging;
+using STM_KhaiThac_AnNinh.Core.Services;
 
 namespace STM_KhaiThac_AnNinh.Forms.Reports.Face
 {
@@ -84,7 +85,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Face
                 if (AppState.configs.soBanGhiPhanTrang >= 10000000)
                     pager.Visible = false;
 
-                foreach (CameraItem cam in AppState.configs.LoadCameraItems())
+                foreach (CameraItem cam in MonitorPointService.LoadCameraItems())
                     cbxCamera.Items.Add(cam);
 
 
@@ -958,9 +959,9 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Face
 
                         if (frm.ShowDialog() == DialogResult.OK)
                         {
-                            if (AppState.configs.AddNhanVien(frm.ThongTinNhanVien))
+                            if (EmployeeService.AddNhanVien(frm.ThongTinNhanVien))
                             {
-                                AppState.configs.LoadNhanviens();
+                                EmployeeService.LoadNhanviens();
 
                                     AppState.configs.UpdateCapNhapThongTin();
                                     //gui lenh cap nhat du lieu sang FaceVerifyBienBac

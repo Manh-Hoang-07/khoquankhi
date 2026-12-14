@@ -37,9 +37,6 @@ namespace STM_AnNinh.Core.Security
         // module gán cho vai trò tạo mới trong ứng dụng này
         const string OwnModule = "giamsat";
 
-        /// <summary>Nơi hiện lỗi cho người dùng (gán trong Program.Main); chưa gán thì chỉ ghi log.</summary>
-        public static Action<string> ReportError;
-
         public static UserCollection users = new UserCollection();
         public static NhomUserCollection nhomUsers = new NhomUserCollection();
         /// <summary>Người đang đăng nhập (null = chưa đăng nhập).</summary>
@@ -125,7 +122,7 @@ namespace STM_AnNinh.Core.Security
             }
             catch (Exception ex)
             {
-                ReportError?.Invoke("Error while loading table NhomUser: " + ex.Message);
+                ErrorReporter.Report("Error while loading table NhomUser: " + ex.Message);
                 AppLog.Add(LogType.Error, LogModule.App, "Lỗi trong LoadNhomUsers", ex);
             }
         }
@@ -148,7 +145,7 @@ namespace STM_AnNinh.Core.Security
             }
             catch (Exception ex)
             {
-                ReportError?.Invoke(ex.ToString());
+                ErrorReporter.Report(ex.ToString());
                 AppLog.Add(LogType.Error, LogModule.App, "Lỗi trong AddNhomUser", ex);
             }
             return false;
@@ -215,7 +212,7 @@ namespace STM_AnNinh.Core.Security
             }
             catch (Exception ex)
             {
-                ReportError?.Invoke("Error while loading table User: " + ex.Message);
+                ErrorReporter.Report("Error while loading table User: " + ex.Message);
                 AppLog.Add(LogType.Error, LogModule.App, "Lỗi trong LoadUsers", ex);
             }
         }

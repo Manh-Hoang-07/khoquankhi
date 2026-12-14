@@ -18,6 +18,7 @@ using STM_KhaiThac_AnNinh.Forms.Records.Sites;
 using STM_KhaiThac_AnNinh.Core.Common;
 using STM_KhaiThac_AnNinh.Models.Settings;
 using STM_KhaiThac_AnNinh.Core.Logging;
+using STM_KhaiThac_AnNinh.Core.Services;
 
 namespace STM_KhaiThac_AnNinh.Forms.Employees
 {
@@ -186,7 +187,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Employees
                         try
                         {
                             string[] indexCameraMoCua = nhanVien.ListIndexCameraMoCua.Split('=');
-                            string[] tenCamera = AppState.configs.LoadTenCameraMoCua();
+                            string[] tenCamera = MonitorPointService.LoadTenCameraMoCua();
                             for (int i = 0; i < indexCameraMoCua.Length; i++)
                             {
                                 txtDSCuaDuocMo.Text += tenCamera[Convert.ToInt16(indexCameraMoCua[i])] + "; ";
@@ -206,15 +207,15 @@ namespace STM_KhaiThac_AnNinh.Forms.Employees
                 }
 
                 //load thông tin lịch mở cửa
-                for (int i = 0; i < AppState.configs.lichMoCuas.Count; i++)
+                for (int i = 0; i < DoorScheduleService.lichMoCuas.Count; i++)
                 {
-                    cbxLichMoCua.Items.Add(AppState.configs.lichMoCuas[i].TenLich);
+                    cbxLichMoCua.Items.Add(DoorScheduleService.lichMoCuas[i].TenLich);
                 }
                 if (nhanVien.IDLichMoCua == -1)
                     cbxLichMoCua.SelectedIndex = 0;
                 else
                 {
-                    LichMoCua lichMoCua = AppState.configs.lichMoCuas.GetLichMoCuaByID(nhanVien.IDLichMoCua);
+                    LichMoCua lichMoCua = DoorScheduleService.lichMoCuas.GetLichMoCuaByID(nhanVien.IDLichMoCua);
                     if (lichMoCua != null)
                         cbxLichMoCua.Text = lichMoCua.TenLich;
                 }
@@ -333,7 +334,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Employees
                     nhanVien.IDLichMoCua = -1;
                 else
                 {
-                    LichMoCua lichMoCua = AppState.configs.lichMoCuas.GetLichMoCuaByTenLich(cbxLichMoCua.Text);
+                    LichMoCua lichMoCua = DoorScheduleService.lichMoCuas.GetLichMoCuaByTenLich(cbxLichMoCua.Text);
                     if (lichMoCua != null)
                     {
                         nhanVien.IDLichMoCua = lichMoCua.ID;
@@ -602,7 +603,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Employees
                     try
                     {
                         string[] indexCameraMoCua = nhanVien.ListIndexCameraMoCua.Split('=');
-                        string[] tenCamera = AppState.configs.LoadTenCameraMoCua();
+                        string[] tenCamera = MonitorPointService.LoadTenCameraMoCua();
                         for (int i = 0; i < indexCameraMoCua.Length; i++)
                         {
                             txtDSCuaDuocMo.Text += tenCamera[Convert.ToInt16(indexCameraMoCua[i])] + "; ";

@@ -15,6 +15,7 @@ using STM_AnNinh.Forms.Records.Sites;
 using STM_AnNinh.Core.Common;
 using STM_AnNinh.Models.Settings;
 using STM_AnNinh.Core.Logging;
+using STM_AnNinh.Core.Services;
 
 namespace STM_AnNinh.Forms.Employees
 {
@@ -207,15 +208,15 @@ namespace STM_AnNinh.Forms.Employees
                 }
 
                 //load thông tin lịch mở cửa
-                for (int i = 0; i < AppState.configs.lichMoCuas.Count; i++)
+                for (int i = 0; i < DoorScheduleService.lichMoCuas.Count; i++)
                 {
-                    cbxLichMoCua.Items.Add(AppState.configs.lichMoCuas[i].TenLich);
+                    cbxLichMoCua.Items.Add(DoorScheduleService.lichMoCuas[i].TenLich);
                 }
                 if (nhanVien.IDLichMoCua == -1)
                     cbxLichMoCua.SelectedIndex = 0;
                 else
                 {
-                    LichMoCua lichMoCua = AppState.configs.lichMoCuas.GetLichMoCuaByID(nhanVien.IDLichMoCua);
+                    LichMoCua lichMoCua = DoorScheduleService.lichMoCuas.GetLichMoCuaByID(nhanVien.IDLichMoCua);
                     if (lichMoCua != null)
                         cbxLichMoCua.Text = lichMoCua.TenLich;
                 }
@@ -331,7 +332,7 @@ namespace STM_AnNinh.Forms.Employees
                     nhanVien.IDLichMoCua = -1;
                 else
                 {
-                    LichMoCua lichMoCua = AppState.configs.lichMoCuas.GetLichMoCuaByTenLich(cbxLichMoCua.Text);
+                    LichMoCua lichMoCua = DoorScheduleService.lichMoCuas.GetLichMoCuaByTenLich(cbxLichMoCua.Text);
                     if (lichMoCua != null)
                     {
                         nhanVien.IDLichMoCua = lichMoCua.ID;

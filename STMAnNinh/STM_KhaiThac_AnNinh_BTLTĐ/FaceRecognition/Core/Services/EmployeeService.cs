@@ -1,48 +1,63 @@
-﻿using System;
-using System.Threading;
+﻿
+using Newtonsoft.Json;
+using Pg;
+using System.ServiceProcess;
+using SilverSea.Registration;
+using SilverSea.Untilities;
+using SilverSea.Video.Tools;
+using SilverSea.IODevice;
+using System;
 using System.Collections.Generic;
 using System.Data;
-using System.Diagnostics;
 using System.Drawing;
 using System.Drawing.Imaging;
+using System.Globalization;
 using System.IO;
 using System.Linq;
 using System.Net;
 using System.Reflection;
-using System.Security.Cryptography;
-using System.ServiceProcess;
 using System.Text;
-using System.Text.RegularExpressions;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 using System.Xml;
-using AForge.Vision.Motion;
-using Nest;
-using Newtonsoft.Json;
-using Pg;
+using SilverSea.AccessControl;
+using System.Drawing.Drawing2D;
+using System.Security.Cryptography;
 using Serilog;
-using SilverSea.IODevice;
-using SilverSea.Registration;
-using SilverSea.Untilities;
-using SilverSea.Video.Tools;
-using STM_AnNinh.Data.Repository;
-using STM_AnNinh.Models.AI;
-using STM_AnNinh.Models.Domain;
-using STM_AnNinh.Core.Common;
-using STM_AnNinh.Models.Settings;
-using STM_AnNinh.Core.Logging;
+using Nest;
+using System.Collections;
+using Renci.SshNet;
+using System.Security.Policy;
+using System.Diagnostics;
+using static System.Windows.Forms.VisualStyles.VisualStyleElement.TrackBar;
+using STM_KhaiThac_AnNinh.Data.Repository;
+using STM_KhaiThac_AnNinh.Models.AI;
+using STM_KhaiThac_AnNinh.Models.Domain;
+using RestSharp;
+using STM_KhaiThac_AnNinh.Core.Common;
+using STM_KhaiThac_AnNinh.Models.Settings;
+using STM_KhaiThac_AnNinh.Core.Logging;
+using STM_KhaiThac_AnNinh.Data.Connection;
+using STM_KhaiThac_AnNinh.Models.Users;
+using STM_KhaiThac_AnNinh.Core.Security;
 
-namespace STM_AnNinh.Core
+namespace STM_KhaiThac_AnNinh.Core.Services
 {
-    public partial class Configuration
+    /// <summary>Nhân viên/đối tượng, điểm giám sát, lịch mở cửa, xe.</summary>
+    public static class EmployeeService
     {
+        public static NhanVienCollection nhanViens = new NhanVienCollection();
+
+        static Repositories Repo { get { return AppState.configs.Repo; } }
+        static AppDatabase Database { get { return AppState.Database; } }
+
         #region Nhan vien
-        public void LoadNhanviens()
+        public static void LoadNhanviens()
         {
-            nhanViens.Clear();
+            var loaded = new NhanVienCollection();   // tải vào danh sách mới, xong mới thay: giao diện đang duyệt danh sách cũ không bị lỗi
             try
             {
-                DataTable dt = Repo.Employees.GetAllTable();
+                DataTable dt = AppState.configs.Repo.Employees.GetAllTable();
                 if (dt != null && dt.Rows.Count > 0)
                 {
                     foreach (DataRow dtr in dt.Rows)
@@ -121,24 +136,25 @@ namespace STM_AnNinh.Core
                         nhanVien.Description = dtr["description"].ToString();
 
 
-                        nhanViens.Add(nhanVien);                  
+                        loaded.Add(nhanVien);                  
                     }
 
                     dt.Dispose();
                 }
+                nhanViens = loaded;
             }
             catch (Exception ex)
             {
-                MessageBox.Show(ex.ToString());
+                AppLog.Add(LogType.Error, LogModule.App, "Lỗi trong LoadNhanviens", ex);   // không MessageBox: hàm này chạy cả ở luồng nền
             }
         }
 
-        public bool AddNhanVien(NhanVien nhanVien)
+        public static bool AddNhanVien(NhanVien nhanVien)
         {
             try
             {
 
-                Int64 idTable = Repo.Employees.Insert(RepoMap.ToRecord(nhanVien));
+                Int64 idTable = AppState.configs.Repo.Employees.Insert(RepoMap.ToRecord(nhanVien));
                 if (idTable > 0)
                 {
                     nhanVien.ID = (Int32)idTable;
@@ -170,18 +186,16 @@ namespace STM_AnNinh.Core
             }
             catch (Exception ex)
             {
-                MessageBox.Show(ex.ToString());
+                ErrorReporter.Report(ex.ToString());
             }
             return false;
         }
 
-        public bool ThemDuLieuDoiTuongVaoElastic(string fileanh, string iddoituong, string tendoituong)
+        public static bool ThemDuLieuDoiTuongVaoElastic(string fileanh, string iddoituong, string tendoituong)
         {
             try
             {
-                Stopwatch st = new Stopwatch();
-                st.Start();
-                string diaChi = "http://" + apiFaceIP + ":" + apiFacePort.ToString();
+                string diaChi = "http://" + AppState.configs.apiFaceIP + ":" + AppState.configs.apiFacePort.ToString();
                 var client = new RestSharp.RestClient(diaChi);
 
                 client.Timeout = 60000;
@@ -200,19 +214,15 @@ namespace STM_AnNinh.Core
 
                 var response = client.Execute(request);
 
-                if (response.StatusCode == System.Net.HttpStatusCode.OK && response.Content.Trim('"') == "ok")
+                if (response.StatusCode == System.Net.HttpStatusCode.OK && response.Content == "ok")
                 {
-                    st.Stop();
-                    AppLog.Add(LogType.Info, LogModule.App, "Đã thêm đối tượng vào Elastic", data: new { elapsedMs = st.ElapsedMilliseconds });
                     return true;
                 }
                 else
                 {
-                    st.Stop();
-                    AppLog.Add(LogType.Error, LogModule.App, "Lỗi thêm đối tượng vào Elastic", data: new { elapsedMs = st.ElapsedMilliseconds });
-                    MessageBox.Show("có lỗi kết nối service AI");
+                    ErrorReporter.Report(Lang.T("có lỗi kết nối service AI"));
                     return false;
-                }               
+                }
             }
             catch (Exception ex)
             {
@@ -221,11 +231,12 @@ namespace STM_AnNinh.Core
             }
         }
 
-        public bool XoaFaceDangKyElastic(string iddoituong)
+        public static bool XoaFaceDangKyElastic(string iddoituong)
         {
             try
             {
-                string diaChi = "http://" + apiFaceIP + ":" + apiFacePort.ToString();         
+                string diaChi = "http://" + AppState.configs.apiFaceIP + ":" + AppState.configs.apiFacePort.ToString();
+
                 var client = new RestSharp.RestClient(diaChi);
 
                 client.Timeout = 60000;
@@ -244,13 +255,13 @@ namespace STM_AnNinh.Core
 
                 var response = client.Execute(request);
 
-                if (response.StatusCode == System.Net.HttpStatusCode.OK && response.Content.Trim('"') == "ok")
+                if (response.StatusCode == System.Net.HttpStatusCode.OK && response.Content == "ok")
                 {
                     return true;
                 }
                 else
                 {
-                    MessageBox.Show("có lỗi kết nối service AI");
+                    ErrorReporter.Report(Lang.T("có lỗi kết nối service AI"));
                     return false;
                 }
             }
@@ -262,11 +273,11 @@ namespace STM_AnNinh.Core
             }
         }
 
-        public bool XoaAllFaceDangKyElastic()
+        public static bool XoaAllFaceDangKyElastic()
         {
             try
             {
-                string diaChi = "http://" + apiFaceIP + ":" + apiFacePort.ToString();
+                string diaChi = "http://" + AppState.configs.apiFaceIP + ":" + AppState.configs.apiFacePort.ToString();
                 var client = new RestSharp.RestClient(diaChi);
 
                 client.Timeout = 60000;
@@ -283,13 +294,13 @@ namespace STM_AnNinh.Core
 
                 var response = client.Execute(request);
 
-                if (response.StatusCode == System.Net.HttpStatusCode.OK && response.Content.Trim('"') == "ok")
+                if (response.StatusCode == System.Net.HttpStatusCode.OK && response.Content == "ok")
                 {
                     return true;
                 }
                 else
                 {
-                    MessageBox.Show("có lỗi kết nối service AI");
+                    ErrorReporter.Report(Lang.T("có lỗi kết nối service AI"));
                     return false;
                 }
             }
@@ -301,7 +312,7 @@ namespace STM_AnNinh.Core
             }
         }
 
-        public bool EditNhomNhanVien(NhanVien nhanVien_Moi)
+        public static bool EditNhomNhanVien(NhanVien nhanVien_Moi)
         {
             try
             {
@@ -317,13 +328,13 @@ namespace STM_AnNinh.Core
             }
             catch (Exception ex)
             {
-                MessageBox.Show(ex.ToString());
+                ErrorReporter.Report(ex.ToString());
 
                 return false;
             }
         }
 
-        public bool EditNhanVien(NhanVien nhanVien_Moi)
+        public static bool EditNhanVien(NhanVien nhanVien_Moi)
         {
             try
             {
@@ -355,13 +366,13 @@ namespace STM_AnNinh.Core
             }
             catch (Exception ex)
             {
-                MessageBox.Show(ex.ToString());
+                ErrorReporter.Report(ex.ToString());
 
                 return false;
             }
         }
 
-        public bool DeleteNhanVien(NhanVien nhanVien)
+        public static bool DeleteNhanVien(NhanVien nhanVien)
         {
             if (Database.Try(() => Repo.Employees.Delete(nhanVien.ID)))
             {
@@ -380,7 +391,5 @@ namespace STM_AnNinh.Core
         }
 
         #endregion
-
-
     }
 }

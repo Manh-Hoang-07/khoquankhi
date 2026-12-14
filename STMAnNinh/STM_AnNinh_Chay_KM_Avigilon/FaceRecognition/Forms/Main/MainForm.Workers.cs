@@ -34,6 +34,7 @@ using STM_AnNinh.Controls.Panels;
 using STM_AnNinh.Core.Common;
 using STM_AnNinh.Core.Logging;
 using STM_AnNinh.Data.Maintenance;
+using STM_AnNinh.Core.Services;
 
 #endregion
 
@@ -169,8 +170,8 @@ namespace STM_AnNinh.Forms.Main
                     if (databaseReconnectIndex >= 6)
                     {
                         tsCountFileChoXoa.Text = "Delete: " + AppState.recycleController.FileToDeleteCount + "/" + AppState.recycleController.FolderToDeleteCount + "; " +
-                            "Faces: " + AppState.configs.nhanViens.Count.ToString() + ", " +
-                            "License plates: " + AppState.configs.vehicles.Count.ToString();
+                            "Faces: " + EmployeeService.nhanViens.Count.ToString() + ", " +
+                            "License plates: " + VehicleService.vehicles.Count.ToString();
 
                         databaseReconnectIndex = 0;
                         // start CaptureWorker

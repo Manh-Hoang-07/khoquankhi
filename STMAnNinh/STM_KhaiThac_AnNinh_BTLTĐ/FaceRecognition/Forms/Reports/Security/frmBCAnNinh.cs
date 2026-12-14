@@ -28,6 +28,7 @@ using STM_KhaiThac_AnNinh.Forms.Reports.Common;
 using STM_KhaiThac_AnNinh.Core.Common;
 using STM_KhaiThac_AnNinh.Models.Settings;
 using STM_KhaiThac_AnNinh.Core.Logging;
+using STM_KhaiThac_AnNinh.Core.Services;
 
 namespace STM_KhaiThac_AnNinh.Forms.Reports.Security
 {
@@ -129,7 +130,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Security
 
                 cbxCamera.Items.Clear();
                 cbxCamera.Items.Add(StaticPool.language != "en-US" ? "Tất cả" : "All");
-                foreach (CameraItem cam in AppState.configs.LoadCameraItems())
+                foreach (CameraItem cam in MonitorPointService.LoadCameraItems())
                     cbxCamera.Items.Add(cam);
 
                 cbxCamera.SelectedIndex = 0;

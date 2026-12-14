@@ -25,6 +25,7 @@ using STM_KhaiThac_AnNinh.Forms.Records.Alerts;
 using STM_KhaiThac_AnNinh.Core.Common;
 using STM_KhaiThac_AnNinh.Models.Settings;
 using STM_KhaiThac_AnNinh.Core.Logging;
+using STM_KhaiThac_AnNinh.Core.Services;
 
 namespace STM_KhaiThac_AnNinh.Forms.Records.Details
 {
@@ -225,7 +226,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Records.Details
                 Int64 idNhanVien = objectKM.IdDoiTuong;
                 if (idNhanVien > -1)
                 {
-                    NhanVien nhanVien = AppState.configs.nhanViens.GetNhanVienByID(idNhanVien);
+                    NhanVien nhanVien = EmployeeService.nhanViens.GetNhanVienByID(idNhanVien);
                     if (nhanVien != null)
                     {
                         if (nhanVien.ThongTinKhuonMat.Count > 0)

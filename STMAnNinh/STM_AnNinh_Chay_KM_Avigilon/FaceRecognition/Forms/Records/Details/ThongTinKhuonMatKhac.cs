@@ -14,6 +14,7 @@ using STM_AnNinh.Forms.Records.Alerts;
 using STM_AnNinh.Core.Common;
 using STM_AnNinh.Core.Logging;
 using STM_AnNinh.Core.Security;
+using STM_AnNinh.Core.Services;
 
 namespace STM_AnNinh.Forms.Records.Details
 {
@@ -260,10 +261,10 @@ namespace STM_AnNinh.Forms.Records.Details
 
                             if (frm.ShowDialog() == DialogResult.OK)
                             {
-                                if (AppState.configs.AddNhanVien(frm.ThongTinNhanVien))
+                                if (EmployeeService.AddNhanVien(frm.ThongTinNhanVien))
                                 {
-                                    AppState.configs.LoadNhanviens();
-                                    if (AppState.configs.nhanViens.Count >= 10000)
+                                    EmployeeService.LoadNhanviens();
+                                    if (EmployeeService.nhanViens.Count >= 10000)
                                     {
                                         frmQuestion frmNew = new frmQuestion();
                                         frmNew.Message = StaticPool.language != "en-US" ? "Do you want to synchronize face data??" : "";

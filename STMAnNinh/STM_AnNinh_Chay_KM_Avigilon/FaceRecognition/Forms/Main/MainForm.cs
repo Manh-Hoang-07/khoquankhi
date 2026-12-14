@@ -38,6 +38,7 @@ using STM_AnNinh.Core.Common;
 using STM_AnNinh.Core.Logging;
 using STM_AnNinh.Data.Maintenance;
 using STM_AnNinh.Core.Security;
+using STM_AnNinh.Core.Services;
 
 #endregion
 
@@ -886,7 +887,7 @@ namespace STM_AnNinh.Forms.Main
             frm.ShowDialog(this);
             if (frm.isCoThayDoi)
             {
-                AppState.configs.LoadDiemGS();
+                MonitorPointService.LoadDiemGS();
             }
         }
 

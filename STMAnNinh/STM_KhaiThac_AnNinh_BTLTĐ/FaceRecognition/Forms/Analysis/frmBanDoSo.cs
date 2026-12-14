@@ -36,6 +36,7 @@ using STM_KhaiThac_AnNinh.Forms.Records.Details;
 using STM_KhaiThac_AnNinh.Core.Common;
 using STM_KhaiThac_AnNinh.Models.Settings;
 using STM_KhaiThac_AnNinh.Core.Logging;
+using STM_KhaiThac_AnNinh.Core.Services;
 
 namespace STM_KhaiThac_AnNinh.Forms.Analysis
 {
@@ -96,8 +97,8 @@ namespace STM_KhaiThac_AnNinh.Forms.Analysis
             
             map.SetPositionByKeywords("Bacgiang, Vietnam");
 
-            AppState.configs.LoadDiemGiamSat_AnNinh(ref diemGiamSats_AN);
-            AppState.configs.LoadDiemGiamSat_GiaoThong(ref diemGiamSats_GT);
+            MonitorPointService.LoadDiemGiamSat_AnNinh(ref diemGiamSats_AN);
+            MonitorPointService.LoadDiemGiamSat_GiaoThong(ref diemGiamSats_GT);
 
             cbxViTriCam.Visible = true;
             cbxViTriCam.SelectedIndex = 0;

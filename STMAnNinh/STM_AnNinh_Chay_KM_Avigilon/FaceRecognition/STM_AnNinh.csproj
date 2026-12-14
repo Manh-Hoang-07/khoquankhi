@@ -716,10 +716,10 @@
     <Compile Include="Core\Configuration\Configuration.cs" />
     <Compile Include="Core\Configuration\Devices\Configuration.CameraConfig.cs" />
     <Compile Include="Core\Security\TextCrypto.cs" />
-    <Compile Include="Core\Configuration\Business\Configuration.NhanVien.cs" />
-    <Compile Include="Core\Configuration\Business\Configuration.DiemGS.cs" />
-    <Compile Include="Core\Configuration\Business\Configuration.Xe.cs" />
-    <Compile Include="Core\Configuration\Business\Configuration.LichMoCua.cs" />
+    <Compile Include="Core\Services\EmployeeService.cs" />
+    <Compile Include="Core\Services\MonitorPointService.cs" />
+    <Compile Include="Core\Services\VehicleService.cs" />
+    <Compile Include="Core\Services\DoorScheduleService.cs" />
     <Compile Include="Core\Configuration\General\Configuration.DatabaseConfigFile.cs" />
     <Compile Include="Core\Configuration\Services\Configuration.ElasticSearch.cs" />
     <Compile Include="Core\Plates\PlateFormat.cs" />
@@ -1463,6 +1463,7 @@
     </Compile>
     <Compile Include="Core\Common\AppState.cs" />
     <Compile Include="Forms\Admin\AdminUi.cs" />
+    <Compile Include="Core\Common\ErrorReporter.cs" />
     <Compile Include="Core\Logging\AppLog.cs" />
     <Compile Include="Core\Logging\ActivityLog.cs" />
     <Compile Include="Data\Connection\AppDatabase.cs" />

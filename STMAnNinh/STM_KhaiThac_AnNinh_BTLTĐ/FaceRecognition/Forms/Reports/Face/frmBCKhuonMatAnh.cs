@@ -24,6 +24,7 @@ using STM_KhaiThac_AnNinh.Core.Common;
 using STM_KhaiThac_AnNinh.Models.Settings;
 using STM_KhaiThac_AnNinh.Core.Logging;
 using STM_KhaiThac_AnNinh.Core.Security;
+using STM_KhaiThac_AnNinh.Core.Services;
 
 namespace STM_KhaiThac_AnNinh.Forms.Reports.Face
 {
@@ -102,7 +103,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Face
             dataGridView1.EnableDoubleBuffer();   // bớt nháy khi cuộn và nạp trang
 
 
-            foreach (CameraItem cam in AppState.configs.LoadCameraItems())
+            foreach (CameraItem cam in MonitorPointService.LoadCameraItems())
                 cbxCamera.Items.Add(cam);
 
             cbxHienThi.SelectedIndex = 0;

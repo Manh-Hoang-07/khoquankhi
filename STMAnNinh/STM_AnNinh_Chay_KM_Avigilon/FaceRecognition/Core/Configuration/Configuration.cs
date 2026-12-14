@@ -266,10 +266,6 @@ namespace STM_AnNinh.Core
         #endregion
 
         // information about ticket
-        public NhanVienCollection nhanViens = new NhanVienCollection();
-        public VehicleCollection vehicles = new VehicleCollection();
-        public DiemGSCollection diemGSs = new DiemGSCollection();
-        public LichMoCuaCollection lichMoCuas = new LichMoCuaCollection();
 
         public string MaDuyNhat_DongCanhBao = "";
         public Int64 IDEvent_DongCanhBao = -1;

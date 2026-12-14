@@ -20,6 +20,7 @@ using STM_AnNinh.Models.AI;
 using STM_AnNinh.Models.Domain;
 using STM_AnNinh.Core.Common;
 using STM_AnNinh.Models.Settings;
+using STM_AnNinh.Core.Services;
 
 namespace STM_AnNinh.Forms.Employees
 {
@@ -464,7 +465,7 @@ namespace STM_AnNinh.Forms.Employees
                                         {
                                             rowCompleteCount++;
 
-                                            AppState.configs.AddNhanVien(nhanVien);
+                                            EmployeeService.AddNhanVien(nhanVien);
                                             System.Threading.Thread.Sleep(1);
                                             UISync.Execute(() => row.DefaultCellStyle.BackColor = Color.Green);
                                         }
@@ -559,7 +560,7 @@ namespace STM_AnNinh.Forms.Employees
 
         private void backgroundWorker1_RunWorkerCompleted(object sender, RunWorkerCompletedEventArgs e)
         {
-            AppState.configs.LoadNhanviens();
+            EmployeeService.LoadNhanviens();
 
             labelImportStatus.SafeInvoke(d => d.Text = StaticPool.language != "en-US" ? "ĐÃ NHẬP XONG " + rowCompleteCount + " ĐỐI TƯỢNG" : rowCompleteCount + " SUBJECTS HAVE IMPORTED");
             MessageBox.Show(StaticPool.language != "en-US" ? "ĐÃ NHẬP XONG " + rowCompleteCount + " ĐỐI TƯỢNG" : rowCompleteCount + " SUBJECTS HAVE IMPORTED", StaticPool.Information);
