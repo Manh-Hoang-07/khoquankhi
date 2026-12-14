@@ -198,7 +198,8 @@ namespace STM_AnNinh.Forms.QuickAdd
             if (i >= plates.Count) return;
             picFrame.Invalidate();
             RecognizedPlate p = plates[i];
-            VehicleRegistration.Register(this, p.Plate, p.VehicleTypeName, p.VehicleColorName, true);
+            using (Bitmap crop = Crop(p.PlateRect))
+                VehicleRegistration.Register(this, p.Plate, p.VehicleTypeName, p.VehicleColorName, true, crop);
         }
 
         private void btnManualPlate_Click(object sender, EventArgs e)

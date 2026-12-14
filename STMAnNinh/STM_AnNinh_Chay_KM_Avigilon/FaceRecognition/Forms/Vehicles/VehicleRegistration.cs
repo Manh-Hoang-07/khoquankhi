@@ -17,7 +17,7 @@ namespace STM_AnNinh.Forms.Vehicles
     public static class VehicleRegistration
     {
         /// <summary>true nếu đã thêm được xe.</summary>
-        public static bool Register(IWin32Window owner, string plate, string vehicleType, string vehicleColor, bool blackList)
+        public static bool Register(IWin32Window owner, string plate, string vehicleType, string vehicleColor, bool blackList, System.Drawing.Image plateImage = null)
         {
             bool en = StaticPool.language == "en-US";
             if (AccessManager.currentUser == null)
@@ -38,7 +38,8 @@ namespace STM_AnNinh.Forms.Vehicles
                     PlateNumber = plate ?? "",
                     VehicleType = vehicleType ?? "",
                     VehicleColor = vehicleColor ?? "",
-                    IsXeBienSoDen = blackList
+                    IsXeBienSoDen = blackList,
+                    PlateImage = plateImage
                 };
                 while (frm.ShowDialog(owner) == DialogResult.OK)
                 {
@@ -65,7 +66,7 @@ namespace STM_AnNinh.Forms.Vehicles
                     }
 
                     VehicleService.LoadVehicle();
-                    AppLog.Add(LogType.Info, LogModule.UI, "Them bien so canh bao: (tu bao cao)", data: new { plateNumber = frm.PlateNumber });
+                    AppLog.Add(LogType.Info, LogModule.UI, "Them bien so canh bao: (tu bao cao / camera)", data: new { plateNumber = frm.PlateNumber });
                     MessageBox.Show(owner, (en ? "Registered plate " : "Đã đăng ký biển số ") + frm.PlateNumber, StaticPool.Information, MessageBoxButtons.OK, MessageBoxIcon.Information);
                     return true;
                 }

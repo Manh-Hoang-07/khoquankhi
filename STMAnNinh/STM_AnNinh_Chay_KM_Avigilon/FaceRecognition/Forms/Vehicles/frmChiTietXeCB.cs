@@ -226,6 +226,18 @@ namespace STM_AnNinh.Forms.Vehicles
             set { isXeBienSoDen = value; }
         }
 
+        /// <summary>Ảnh cắt biển số để đối chiếu khi sửa (mở từ camera); không gán thì form như cũ. Bên gán tự hủy ảnh.</summary>
+        public Image PlateImage
+        {
+            set
+            {
+                if (value == null || picPlateImage.Image != null) return;
+                picPlateImage.Image = value;
+                pnlPlateImage.Visible = true;
+                ClientSize = new Size(ClientSize.Width, ClientSize.Height + pnlPlateImage.Height);
+            }
+        }
+
         public frmChiTietXeCB()
         {
             InitializeComponent();

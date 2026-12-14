@@ -17,6 +17,8 @@
 
         private void InitializeComponent()
         {
+            this.pnlPlateImage = new System.Windows.Forms.Panel();
+            this.picPlateImage = new System.Windows.Forms.PictureBox();
             this.lblSectionPlate = new System.Windows.Forms.Label();
             this.lineSectionPlate = new System.Windows.Forms.Panel();
             this.label1 = new System.Windows.Forms.Label();
@@ -779,6 +781,29 @@
             this.label1Star.TabIndex = 91;
             this.label1Star.Text = "*";
             //
+            // pnlPlateImage
+            // 
+            this.pnlPlateImage.BackColor = System.Drawing.Color.White;
+            this.pnlPlateImage.Controls.Add(this.picPlateImage);
+            this.pnlPlateImage.Dock = System.Windows.Forms.DockStyle.Top;
+            this.pnlPlateImage.Location = new System.Drawing.Point(0, 0);
+            this.pnlPlateImage.Name = "pnlPlateImage";
+            this.pnlPlateImage.Padding = new System.Windows.Forms.Padding(16, 8, 16, 0);
+            this.pnlPlateImage.Size = new System.Drawing.Size(600, 88);
+            this.pnlPlateImage.TabIndex = 2;
+            this.pnlPlateImage.Visible = false;
+            // 
+            // picPlateImage
+            // 
+            this.picPlateImage.BackColor = System.Drawing.Color.FromArgb(40, 40, 40);
+            this.picPlateImage.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.picPlateImage.Location = new System.Drawing.Point(16, 8);
+            this.picPlateImage.Name = "picPlateImage";
+            this.picPlateImage.Size = new System.Drawing.Size(568, 80);
+            this.picPlateImage.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
+            this.picPlateImage.TabIndex = 0;
+            this.picPlateImage.TabStop = false;
+            // 
             // frmChiTietXeCB
             //
             this.AcceptButton = this.btnOK;
@@ -788,6 +813,7 @@
             this.ClientSize = new System.Drawing.Size(600, 556);
             this.Controls.Add(this.panelBody);
             this.Controls.Add(this.panelFooter);
+            this.Controls.Add(this.pnlPlateImage);
 
             this.Font = new System.Drawing.Font("Segoe UI", 9F);
             this.ForeColor = System.Drawing.Color.FromArgb(33, 43, 60);
@@ -812,6 +838,8 @@
         #endregion
 
         private System.Windows.Forms.Label lblSectionPlate;
+        private System.Windows.Forms.Panel pnlPlateImage;
+        private System.Windows.Forms.PictureBox picPlateImage;
         private System.Windows.Forms.Panel lineSectionPlate;
         private System.Windows.Forms.Label label1;
         private System.Windows.Forms.TextBox txtPlateNumber;
