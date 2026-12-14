@@ -137,6 +137,8 @@ namespace STM_AnNinh.Cameras
         public ucCamera()
         {
             InitializeComponent();
+            // camera chạy lại sau khi đã đăng nhập, hoặc không mở được, vẫn phải hiện đúng nút
+            UpdateTileButtons(AccessManager.currentUser != null);
 
             // saveESTimer timer
             saveESTimer.AutoReset = true;
