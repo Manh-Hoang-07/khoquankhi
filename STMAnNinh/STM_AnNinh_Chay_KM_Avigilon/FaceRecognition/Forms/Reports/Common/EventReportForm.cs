@@ -409,38 +409,39 @@ namespace STM_AnNinh.Forms.Reports.Common
                 f.ShowDialog(this);
         }
 
-        /// <summary>Cảnh báo AI / khuôn mặt: mở form chi tiết có sẵn (xem, xử lý cảnh báo); biển số: xem ảnh lớn.</summary>
         void OpenDetail(EventItem e)
+        {
+            try { ShowDetail(this, e); }
+            catch (Exception ex) { ShowError(ex); }
+        }
+
+        /// <summary>
+        /// Form chi tiết của một sự kiện, dùng chung cho Báo cáo sự kiện và Báo cáo ảnh:
+        /// biển số mở ThongTinBienSo, cảnh báo AI / khuôn mặt mở ThongTinChiTietCanhBao (xem, xử lý cảnh báo).
+        /// </summary>
+        internal static void ShowDetail(IWin32Window owner, EventItem e)
         {
             if (e == null) return;
             if (e.Kind == SourceKind.Plate)
             {
-                try { OpenPlateDetail(this, e); }
-                catch (Exception ex) { ShowError(ex); }
+                OpenPlateDetail(owner, e);
                 return;
             }
-            try
+            using (var f = new ThongTinChiTietCanhBao
             {
-                using (var f = new ThongTinChiTietCanhBao
-                {
-                    IDEvent = e.Id,
-                    tblTenBang = e.Kind == SourceKind.Face ? EventTables.Face : EventTables.Events,
-                    loaiBaoCao = DetailFormType(e),
-                    dtEvent = e.Time,
-                    fileAnhAI = e.ImagePath
-                })
-                {
-                    f.ShowDialog(this);
-                }
-            }
-            catch (Exception ex)
+                IDEvent = e.Id,
+                tblTenBang = e.Kind == SourceKind.Face ? EventTables.Face : EventTables.Events,
+                loaiBaoCao = DetailFormType(e),
+                dtEvent = e.Time,
+                fileAnhAI = e.ImagePath
+            })
             {
-                ShowError(ex);
+                f.ShowDialog(owner);
             }
         }
 
         /// <summary>Mở form chi tiết biển số có sẵn (ThongTinBienSo) cho một sự kiện biển số của báo cáo.</summary>
-        internal static void OpenPlateDetail(IWin32Window owner, EventItem e)
+        static void OpenPlateDetail(IWin32Window owner, EventItem e)
         {
             var d = e.PlateDoc;
             if (d == null) return;

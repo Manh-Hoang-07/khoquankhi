@@ -14,8 +14,8 @@ using STM_AnNinh.Core.Logging;
 namespace STM_AnNinh.Forms.Reports.Common
 {
     /// <summary>
-    /// Báo cáo ảnh: kết quả tìm theo bộ lọc hiển thị dạng lưới ảnh nhỏ, có phân trang; bấm đúp để xem ảnh lớn;
-    /// chuột phải ô biển số để đăng ký biển số; xuất Excel / PDF có ảnh (giới hạn số ảnh) hoặc CSV.
+    /// Báo cáo ảnh: kết quả tìm theo bộ lọc hiển thị dạng lưới ảnh nhỏ, có phân trang; bấm đúp để xem chi tiết
+    /// (cùng form với Báo cáo sự kiện); chuột phải để xem ảnh lớn, đăng ký biển số; xuất Excel / PDF có ảnh (giới hạn số ảnh) hoặc CSV.
     /// </summary>
     public partial class ImageReportForm : Form
     {
@@ -36,13 +36,13 @@ namespace STM_AnNinh.Forms.Reports.Common
             if (ReportText.En) Text = "IMAGE REPORT";
             filter.SetSources(ReportSource.ForEventReports());
             if (initial != null) filter.SelectSource(initial);
-            pager.Status = ReportText.T("Chọn điều kiện rồi bấm Tìm kiếm. Bấm đúp vào ảnh để xem ảnh lớn.", "Choose the conditions and press Search. Double-click an image to enlarge it.");
+            pager.Status = ReportText.T("Chọn điều kiện rồi bấm Tìm kiếm. Bấm đúp vào ảnh để xem chi tiết.", "Choose the conditions and press Search. Double-click an image for details.");
         }
 
         void filter_SearchClicked(object sender, EventArgs e) { Search(); }
         void filter_ExportClicked(object sender, ExportFormat f) { Export(f); }
         void pager_PageRequested(object sender, int p) { LoadPage(p); }
-        void tiles_ItemActivated(object sender, EventItem e) { ViewImages(e); }
+        void tiles_ItemActivated(object sender, EventItem e) { OpenDetail(e); }
         void menu_Opening(object sender, System.ComponentModel.CancelEventArgs e) { BuildMenu(e); }
 
         void ImageReportForm_KeyDown(object sender, KeyEventArgs e)
@@ -147,13 +147,9 @@ namespace STM_AnNinh.Forms.Reports.Common
             var e = tiles.Selected;
             if (e == null) { args.Cancel = true; return; }
             menu.Items.Add(ReportText.T("Xem ảnh lớn", "View image"), null, (s, a) => ViewImages(e));
+            menu.Items.Add(ReportText.T("Xem chi tiết", "Details"), null, (s, a) => OpenDetail(e));
             if (e.Kind == SourceKind.Plate)
             {
-                menu.Items.Add(ReportText.T("Xem chi tiết", "Details"), null, (s, a) =>
-                {
-                    try { EventReportForm.OpenPlateDetail(this, e); }
-                    catch (Exception ex) { MessageBox.Show(this, ex.Message, StaticPool.Information, MessageBoxButtons.OK, MessageBoxIcon.Warning); }
-                });
                 menu.Items.Add(new ToolStripSeparator());
                 menu.Items.Add(ReportText.T("Đăng ký biển số cảnh báo...", "Register alert plate..."), null,
                     (s, a) => VehicleRegistration.Register(this, e.Plate, e.VehicleType, e.VehicleColor, true));
@@ -166,6 +162,12 @@ namespace STM_AnNinh.Forms.Reports.Common
             if (e == null) return;
             using (var f = new ImageViewerForm(e.TypeName + " - " + e.Time.ToString("dd/MM/yyyy HH:mm:ss") + " - " + e.CameraName, ImageViewerForm.ImagesOf(e)))
                 f.ShowDialog(this);
+        }
+
+        void OpenDetail(EventItem e)
+        {
+            try { EventReportForm.ShowDetail(this, e); }
+            catch (Exception ex) { ShowError(ex); }
         }
 
         async void Export(ExportFormat format)
