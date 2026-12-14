@@ -80,10 +80,18 @@ namespace STM_KhaiThac_AnNinh.Controls.Panels
 
         }
 
+        /// <summary>Nếu được gán thì bấm vào thẻ mở form này thay cho ThongTinAnNinh (Báo cáo ảnh an ninh).</summary>
+        public Action<KetQuaObjectAI> DetailOpener;
+
         private void hienThiChiTiet(object sender, EventArgs e)
         {
             if (pictureBoxFaceImage.Image != null)
             {
+                if (DetailOpener != null)
+                {
+                    DetailOpener(this.objectAN);
+                    return;
+                }
                 ThongTinAnNinh frm = new ThongTinAnNinh();
                 frm.countLapLai = this.countLapLai;
                 frm.ObjectAN = this.objectAN;

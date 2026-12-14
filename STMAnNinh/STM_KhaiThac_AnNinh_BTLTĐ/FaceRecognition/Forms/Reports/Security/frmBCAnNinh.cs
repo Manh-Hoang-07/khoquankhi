@@ -930,22 +930,30 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Security
             if (row == null) return;
             try
             {
-                // mã loại cảnh báo mà form chi tiết dùng cho tiêu đề
-                int loai = loaiBaoCaoAnNinh == LoaiCanhBaoAnNinh.DamDong ? 4
-                         : loaiBaoCaoAnNinh == LoaiCanhBaoAnNinh.KhoiChay ? 7
-                         : loaiBaoCaoAnNinh == LoaiCanhBaoAnNinh.DanhNhau ? 2 : 3;
-                using (var frm = new Records.Details.ThongTinChiTietCanhBao())
-                {
-                    frm.IDEvent = Convert.ToInt64(row.Cells["IDEventColumn"].Value);
-                    frm.tblTenBang = Convert.ToString(row.Cells["BangEventColumn"].Value);
-                    frm.loaiBaoCao = loai;
-                    frm.ShowDialog(this);
-                }
+                ShowDetail(this, loaiBaoCaoAnNinh,
+                    Convert.ToInt64(row.Cells["IDEventColumn"].Value),
+                    Convert.ToString(row.Cells["BangEventColumn"].Value));
             }
             catch (Exception ex)
             {
                 AppLog.Add(LogType.Error, LogModule.UI, "Lỗi trong OpenDetail", ex);
                 MessageBox.Show(this, ex.Message);
+            }
+        }
+
+        /// <summary>Form chi tiết cảnh báo an ninh, dùng chung cho Báo cáo an ninh và Báo cáo ảnh an ninh.</summary>
+        internal static void ShowDetail(IWin32Window owner, LoaiCanhBaoAnNinh type, long eventId, string table)
+        {
+            // mã loại cảnh báo mà form chi tiết dùng cho tiêu đề
+            int detailType = type == LoaiCanhBaoAnNinh.DamDong ? 4
+                           : type == LoaiCanhBaoAnNinh.KhoiChay ? 7
+                           : type == LoaiCanhBaoAnNinh.DanhNhau ? 2 : 3;
+            using (var frm = new Records.Details.ThongTinChiTietCanhBao())
+            {
+                frm.IDEvent = eventId;
+                frm.tblTenBang = table;
+                frm.loaiBaoCao = detailType;
+                frm.ShowDialog(owner);
             }
         }
 

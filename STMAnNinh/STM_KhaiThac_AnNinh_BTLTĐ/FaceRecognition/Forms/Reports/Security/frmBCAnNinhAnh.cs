@@ -272,6 +272,8 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Security
                                 
                         panelAnNinh ucCanhBaoAnNinh = new panelAnNinh();
                         ucCanhBaoAnNinh.Size = sizePanel;
+                        LoaiCanhBaoAnNinh type = loaiBaoCaoAnh;
+                        ucCanhBaoAnNinh.DetailOpener = item => OpenDetail(type, item.IdEvent, bang);
                         ucCanhBaoAnNinh.ObjectAN = chiTietCBAnNinh;
                         flpDoiChieu.Controls.Add(ucCanhBaoAnNinh);
                     }
@@ -286,6 +288,19 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Security
                 picLoadingAnh.Visible = false;
                 AppLog.Add(LogType.Error, LogModule.UI, "Lỗi trong TaiTrangAnh", ex);
                 MessageBox.Show(ex.ToString());
+            }
+        }
+
+        void OpenDetail(LoaiCanhBaoAnNinh type, long eventId, string table)
+        {
+            try
+            {
+                frmBCAnNinh.ShowDetail(this, type, eventId, table);
+            }
+            catch (Exception ex)
+            {
+                AppLog.Add(LogType.Error, LogModule.UI, "Lỗi trong OpenDetail", ex);
+                MessageBox.Show(this, ex.Message);
             }
         }
 
