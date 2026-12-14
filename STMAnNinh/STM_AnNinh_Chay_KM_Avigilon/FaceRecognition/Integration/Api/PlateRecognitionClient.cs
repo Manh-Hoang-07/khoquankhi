@@ -42,7 +42,7 @@ namespace STM_AnNinh.Integration.Api
 
             string sent = PrepareImage(imagePath);
             Size size;
-            using (var img = ReportImages.Load(sent))
+            using (var img = ReportImages.LoadPreferLocal(sent))
             {
                 if (img == null) throw new InvalidOperationException(ReportText.T("Không đọc được ảnh.", "The image could not be read."));
                 size = img.Size;
@@ -119,7 +119,7 @@ namespace STM_AnNinh.Integration.Api
             if (string.IsNullOrEmpty(folder)) folder = Path.Combine(Path.GetTempPath(), "CMS-AIS");
             Directory.CreateDirectory(folder);
             string target = Path.Combine(folder, DateTime.Now.ToString("HHmmss_fff") + "_DangKyBienSo.jpg");
-            using (var img = ReportImages.Load(imagePath))
+            using (var img = ReportImages.LoadPreferLocal(imagePath))
             {
                 if (img == null) throw new InvalidOperationException(ReportText.T("Không đọc được ảnh: ", "The image could not be read: ") + imagePath);
                 using (var bmp = new Bitmap(img.Width, img.Height, PixelFormat.Format24bppRgb))

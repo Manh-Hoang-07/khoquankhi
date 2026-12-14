@@ -189,6 +189,25 @@ namespace STM_AnNinh.Core.Reports
             }
         }
 
+        /// <summary>
+        /// Như Load nhưng file có sẵn trên máy này thì đọc thẳng, không qua web máy chủ ảnh:
+        /// dùng cho ảnh vừa ghi ra máy này (chưa chắc máy chủ ảnh đã có).
+        /// </summary>
+        public static Image LoadPreferLocal(string path)
+        {
+            try
+            {
+                if (!File.Exists(path)) return Load(path);
+                using (var ms = new MemoryStream(File.ReadAllBytes(path)))
+                using (var img = Image.FromStream(ms))
+                    return new Bitmap(img);
+            }
+            catch
+            {
+                return null;
+            }
+        }
+
         /// <summary>Ảnh thu nhỏ vừa khung maxW x maxH (giữ tỉ lệ); null nếu không đọc được.</summary>
         public static Bitmap LoadThumbnail(string path, int maxW, int maxH)
         {
