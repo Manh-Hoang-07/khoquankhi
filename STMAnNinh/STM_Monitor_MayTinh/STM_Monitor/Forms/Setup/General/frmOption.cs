@@ -10,6 +10,7 @@ using System.Text;
 using System.Windows.Forms;
 using STM_Monitor.Core;
 using STM_Monitor.Core.Common;
+using STM_Monitor.Core.Stores;
 using STM_Monitor.Integration.Camera;
 
 namespace STM_Monitor.Forms.Setup.General
@@ -23,6 +24,7 @@ namespace STM_Monitor.Forms.Setup.General
 
         private void frmOption_Load(object sender, EventArgs e)
         {
+            LoadElasticsearch();
             try
             {
                 chkTuDongKhoiDongLaiMT.Checked = AppState.configs.isTuDongKhoiDongLaiMayTinh;
@@ -228,6 +230,54 @@ namespace STM_Monitor.Forms.Setup.General
             AppState.configs.isGiamSatBangThongMang = chkGiamSatBangThongMang.Checked;
             AppState.configs.tenCardMang = cbxTenCardMang.Text;
             AppState.configs.SaveSetting();
+            SaveElasticsearch();
+        }
+
+        // mục elasticsearch của connections.json
+        ElasticsearchConnection savedElasticsearch;
+
+        private void LoadElasticsearch()
+        {
+            string error;
+            AppConnections connections = ConnectionStore.Load(out error);
+            savedElasticsearch = connections != null && connections.Elasticsearch != null ? connections.Elasticsearch : new ElasticsearchConnection();
+            txtElasticUri.Text = savedElasticsearch.Uri;
+            txtElasticUser.Text = savedElasticsearch.Username;
+            txtElasticFingerprint.Text = savedElasticsearch.CertificateFingerprint;
+        }
+
+        private void SaveElasticsearch()
+        {
+            var input = new ElasticsearchConnection
+            {
+                Uri = txtElasticUri.Text.Trim(),
+                Username = txtElasticUser.Text.Trim(),
+                Password = ConnectionStore.Protect(txtElasticPassword.Text),
+                CertificateFingerprint = txtElasticFingerprint.Text.Trim(),
+            };
+            // để trống = giữ mật khẩu cũ, chỉ khi địa chỉ và tài khoản không đổi
+            if (txtElasticPassword.Text == "" && input.Uri == savedElasticsearch.Uri && input.Username == savedElasticsearch.Username)
+                input.Password = savedElasticsearch.Password;
+            if (input.Uri == savedElasticsearch.Uri && input.Username == savedElasticsearch.Username
+                && input.Password == savedElasticsearch.Password && input.CertificateFingerprint == savedElasticsearch.CertificateFingerprint)
+                return;   // không đổi thì không ghi file kết nối
+
+            try
+            {
+                string error;
+                AppConnections connections = ConnectionStore.Load(out error);
+                // file hỏng thì không ghi đè, tránh mất kết nối CSDL đang khai
+                if (error != null) throw new InvalidOperationException(error);
+                connections = connections ?? new AppConnections();
+                connections.Elasticsearch = input;
+                ConnectionStore.Save(connections);
+                savedElasticsearch = input;
+            }
+            catch (Exception ex)
+            {
+                AppLog.Add(LogType.Error, LogModule.UI, "Không lưu được cấu hình ElasticSearch", ex);
+                MessageBox.Show("Không lưu được cấu hình ElasticSearch: " + ex.Message);
+            }
         }
 
         private void btnBrowse1_Click(object sender, EventArgs e)

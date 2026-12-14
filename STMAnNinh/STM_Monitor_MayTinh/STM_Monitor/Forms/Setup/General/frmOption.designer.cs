@@ -145,6 +145,15 @@
             this.label14 = new System.Windows.Forms.Label();
             this.txtFolderXoaAnh3 = new System.Windows.Forms.TextBox();
             this.lblSecIndex = new System.Windows.Forms.Label();
+            this.lblElasticUri = new System.Windows.Forms.Label();
+            this.txtElasticUri = new System.Windows.Forms.TextBox();
+            this.lblElasticUser = new System.Windows.Forms.Label();
+            this.txtElasticUser = new System.Windows.Forms.TextBox();
+            this.lblElasticPassword = new System.Windows.Forms.Label();
+            this.txtElasticPassword = new System.Windows.Forms.TextBox();
+            this.lblElasticFingerprint = new System.Windows.Forms.Label();
+            this.txtElasticFingerprint = new System.Windows.Forms.TextBox();
+            this.lblElasticHint = new System.Windows.Forms.Label();
             this.lineSecIndex = new System.Windows.Forms.Panel();
             this.chkXoaTranIndexES = new System.Windows.Forms.CheckBox();
             this.tabBackup = new System.Windows.Forms.TabPage();
@@ -1126,6 +1135,15 @@
             this.tabDonDuLieu.Controls.Add(this.lblSecIndex);
             this.tabDonDuLieu.Controls.Add(this.lineSecIndex);
             this.tabDonDuLieu.Controls.Add(this.chkXoaTranIndexES);
+            this.tabDonDuLieu.Controls.Add(this.lblElasticUri);
+            this.tabDonDuLieu.Controls.Add(this.txtElasticUri);
+            this.tabDonDuLieu.Controls.Add(this.lblElasticUser);
+            this.tabDonDuLieu.Controls.Add(this.txtElasticUser);
+            this.tabDonDuLieu.Controls.Add(this.lblElasticPassword);
+            this.tabDonDuLieu.Controls.Add(this.txtElasticPassword);
+            this.tabDonDuLieu.Controls.Add(this.lblElasticFingerprint);
+            this.tabDonDuLieu.Controls.Add(this.txtElasticFingerprint);
+            this.tabDonDuLieu.Controls.Add(this.lblElasticHint);
             this.tabDonDuLieu.BackColor = System.Drawing.Color.White;
             this.tabDonDuLieu.Location = new System.Drawing.Point(4, 26);
             this.tabDonDuLieu.Size = new System.Drawing.Size(608, 554);
@@ -1326,6 +1344,76 @@
             this.chkXoaTranIndexES.Text = "Xóa tràn index ElasticSearch";
             this.chkXoaTranIndexES.UseVisualStyleBackColor = true;
             this.chkXoaTranIndexES.Name = "chkXoaTranIndexES";
+            //
+            // lblElasticUri
+            //
+            this.lblElasticUri.AutoSize = true;
+            this.lblElasticUri.Location = new System.Drawing.Point(16, 447);
+            this.lblElasticUri.Name = "lblElasticUri";
+            this.lblElasticUri.TabIndex = 23;
+            this.lblElasticUri.Text = "Địa chỉ (http://máy:cổng)";
+            //
+            // txtElasticUri
+            //
+            this.txtElasticUri.Location = new System.Drawing.Point(186, 444);
+            this.txtElasticUri.Name = "txtElasticUri";
+            this.txtElasticUri.Size = new System.Drawing.Size(406, 23);
+            this.txtElasticUri.TabIndex = 24;
+            //
+            // lblElasticUser
+            //
+            this.lblElasticUser.AutoSize = true;
+            this.lblElasticUser.Location = new System.Drawing.Point(16, 478);
+            this.lblElasticUser.Name = "lblElasticUser";
+            this.lblElasticUser.TabIndex = 25;
+            this.lblElasticUser.Text = "Tài khoản";
+            //
+            // txtElasticUser
+            //
+            this.txtElasticUser.Location = new System.Drawing.Point(186, 475);
+            this.txtElasticUser.Name = "txtElasticUser";
+            this.txtElasticUser.Size = new System.Drawing.Size(160, 23);
+            this.txtElasticUser.TabIndex = 26;
+            //
+            // lblElasticPassword
+            //
+            this.lblElasticPassword.AutoSize = true;
+            this.lblElasticPassword.Location = new System.Drawing.Point(362, 478);
+            this.lblElasticPassword.Name = "lblElasticPassword";
+            this.lblElasticPassword.TabIndex = 27;
+            this.lblElasticPassword.Text = "Mật khẩu";
+            //
+            // txtElasticPassword
+            //
+            this.txtElasticPassword.Location = new System.Drawing.Point(432, 475);
+            this.txtElasticPassword.Name = "txtElasticPassword";
+            this.txtElasticPassword.Size = new System.Drawing.Size(160, 23);
+            this.txtElasticPassword.TabIndex = 28;
+            this.txtElasticPassword.UseSystemPasswordChar = true;
+            //
+            // lblElasticFingerprint
+            //
+            this.lblElasticFingerprint.AutoSize = true;
+            this.lblElasticFingerprint.Location = new System.Drawing.Point(16, 509);
+            this.lblElasticFingerprint.Name = "lblElasticFingerprint";
+            this.lblElasticFingerprint.TabIndex = 29;
+            this.lblElasticFingerprint.Text = "Vân tay chứng chỉ (https)";
+            //
+            // txtElasticFingerprint
+            //
+            this.txtElasticFingerprint.Location = new System.Drawing.Point(186, 506);
+            this.txtElasticFingerprint.Name = "txtElasticFingerprint";
+            this.txtElasticFingerprint.Size = new System.Drawing.Size(406, 23);
+            this.txtElasticFingerprint.TabIndex = 30;
+            //
+            // lblElasticHint
+            //
+            this.lblElasticHint.AutoSize = true;
+            this.lblElasticHint.Location = new System.Drawing.Point(183, 532);
+            this.lblElasticHint.Name = "lblElasticHint";
+            this.lblElasticHint.TabIndex = 31;
+            this.lblElasticHint.Text = "Để trống mật khẩu để giữ mật khẩu đã lưu";
+            this.lblElasticHint.ForeColor = System.Drawing.SystemColors.GrayText;
             // 
             // tabBackup
             // 
@@ -1782,6 +1870,15 @@
         private System.Windows.Forms.Label label14;
         private System.Windows.Forms.TextBox txtFolderXoaAnh3;
         private System.Windows.Forms.Label lblSecIndex;
+        private System.Windows.Forms.Label lblElasticUri;
+        private System.Windows.Forms.TextBox txtElasticUri;
+        private System.Windows.Forms.Label lblElasticUser;
+        private System.Windows.Forms.TextBox txtElasticUser;
+        private System.Windows.Forms.Label lblElasticPassword;
+        private System.Windows.Forms.TextBox txtElasticPassword;
+        private System.Windows.Forms.Label lblElasticFingerprint;
+        private System.Windows.Forms.TextBox txtElasticFingerprint;
+        private System.Windows.Forms.Label lblElasticHint;
         private System.Windows.Forms.Panel lineSecIndex;
         private System.Windows.Forms.CheckBox chkXoaTranIndexES;
         private System.Windows.Forms.TabPage tabBackup;
