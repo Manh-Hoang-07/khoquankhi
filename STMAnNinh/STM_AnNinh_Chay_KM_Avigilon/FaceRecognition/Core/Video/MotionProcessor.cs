@@ -27,12 +27,12 @@ using SilverSea.Untilities;
 using SilverSea.Video.Tools;
 using STM_AnNinh.Core.Logging;
 
-namespace STM_AnNinh.Core
+namespace STM_AnNinh.Core.Video
 {
-    public partial class Configuration
+    public static class MotionProcessor
     {
         #region motion detection
-        public bool ProcessMotionDetection(
+        public static bool ProcessMotionDetection(
             Camera camera,
             ref MotionDetector detector,
             ref bool isSettingMotionZone,
@@ -118,13 +118,13 @@ namespace STM_AnNinh.Core
             }
             finally
             {
-                DonBoNho();
+                Configuration.DonBoNho();
             }
 
             return ret;
         }
 
-        public Rectangle GetResizeMotionRectangle(Rectangle motionRectangle, int originWidth, int originHeight)
+        public static Rectangle GetResizeMotionRectangle(Rectangle motionRectangle, int originWidth, int originHeight)
         {
             Rectangle rc = new Rectangle();
             rc.X = motionRectangle.X * 320 / originWidth;

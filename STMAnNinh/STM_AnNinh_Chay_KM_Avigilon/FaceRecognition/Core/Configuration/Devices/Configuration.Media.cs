@@ -165,7 +165,7 @@ namespace STM_AnNinh.Core
         // GC.Collect() dừng mọi luồng của phần mềm (6-20ms mỗi lần). Trước đây gọi sau MỖI lần cắt ảnh, hơn 10 lần/giây.
         // Vẫn giữ vì còn chỗ nạp ảnh lớn mà không giải phóng, nhưng chỉ chạy tối đa 2 giây một lần
         private static long lanDonBoNhoCuoi;
-        private static void DonBoNho()
+        internal static void DonBoNho()
         {
             long bayGio = DateTime.UtcNow.Ticks;
             long lanCuoi = Interlocked.Read(ref lanDonBoNhoCuoi);

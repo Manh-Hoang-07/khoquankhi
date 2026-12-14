@@ -34,6 +34,7 @@ using STM_AnNinh.Models.Domain;
 using STM_AnNinh.Models.Results;
 using STM_AnNinh.Core.Common;
 using STM_AnNinh.Core.Logging;
+using STM_AnNinh.Core.Plates;
 
 namespace STM_AnNinh.Cameras
 {
@@ -215,7 +216,7 @@ namespace STM_AnNinh.Cameras
                     }
                     else
                     {
-                        string vehicleCheckByFormatLicensePlate = AppState.configs.IsLicensePlateNumberWithVehicleTyoe(bsLuuES.PlateNumber);
+                        string vehicleCheckByFormatLicensePlate = PlateFormat.GetVehicleType(bsLuuES.PlateNumber);
                         bool isDungFormat_BienSo = false;
 
                         if ((DanhSachBienSoOkGanNhat.Count > 0) && (DanhSachBienSoOkGanNhat.ContainsKey(bsLuuES.PlateNumber)))

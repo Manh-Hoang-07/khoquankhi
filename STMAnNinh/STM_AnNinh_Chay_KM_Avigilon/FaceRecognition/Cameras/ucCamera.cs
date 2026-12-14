@@ -37,6 +37,7 @@ using STM_AnNinh.Cameras.Support;
 using STM_AnNinh.Core.Common;
 using STM_AnNinh.Models.Files;
 using STM_AnNinh.Core.Logging;
+using STM_AnNinh.Core.Video;
 
 namespace STM_AnNinh.Cameras
 {
@@ -653,7 +654,7 @@ namespace STM_AnNinh.Cameras
                     {
                         long detectionTime = 0;
                         string motionLevelString = "";
-                        if (AppState.configs.ProcessMotionDetection(
+                        if (MotionProcessor.ProcessMotionDetection(
                             currentCamera,
                             ref detector1,
                             ref isSettingMotionZone1,
