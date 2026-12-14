@@ -108,3 +108,6 @@ database.config
 # Avigilon: test va cong cu noi bo, khong dua len kho
 /STMAnNinh/STM_AnNinh_Chay_KM_Avigilon/Tests/
 /STMAnNinh/STM_AnNinh_Chay_KM_Avigilon/Tools/
+
+# Bo cai do build-all-apps.ps1 gom ve
+/Dist/
