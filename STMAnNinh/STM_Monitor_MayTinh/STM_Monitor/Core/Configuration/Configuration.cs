@@ -21,6 +21,7 @@ using STM_Monitor.Data.Repository;
 using STM_Monitor.Core.Storage;
 using STM_Monitor.Models.Settings;
 using STM_Monitor.Core.Logging;
+using STM_Monitor.Data.Connection;
 
 namespace STM_Monitor.Core
 {
@@ -40,8 +41,6 @@ namespace STM_Monitor.Core
         public bool databaseEnableMARS = false;
         //hien thi bang dem nguoc khi khoi dong phan mem
         public static int timeDemNguoc = 20;
-
-
 
         public bool isLogin = false;
         public string PassWord = "12345";
@@ -117,7 +116,6 @@ namespace STM_Monitor.Core
         public DateTime timeStartIR = DateTime.Now;
         public DateTime timeStopIR = DateTime.Now;
 
-        public static RecycleController recycleController = new RecycleController();
         public Configuration()
         {
 
@@ -268,73 +266,23 @@ namespace STM_Monitor.Core
         #endregion
 
         #region Database
-        // Kết nối PostgreSQL dùng chung (Pg\Db): lấy từ pool theo từng lệnh, lỗi được ném lên; lỗi cuối ở lastDbError
-        public Db db = null;
-        public string lastDbError = "";
+        AppDatabase database;
+        /// <summary>Kết nối CSDL chính, tạo ở lần dùng đầu từ cấu hình đã nạp (databaseServerName là host hoặc host:port).</summary>
+        public AppDatabase Database
+        {
+            get { return database ?? (database = new AppDatabase(new Db(new PgOptions { Host = databaseServerName, Database = databaseName, Username = databaseUserName, Password = databasePassword, MaxPoolSize = 2, ConnectTimeoutSeconds = 5, CommandTimeoutSeconds = 10, ApplicationName = "STM_Monitor" }))); }
+        }
+        public Db db { get { return Database.Connection; } }
         MonitorRepository monitorRepo;
 
         public MonitorRepository Monitor
         {
             get
             {
-                EnsureDb();
                 return monitorRepo ?? (monitorRepo = new MonitorRepository(db));
             }
         }
 
-        /// <summary>Tạo kết nối nếu chưa có, từ cấu hình đã nạp (databaseServerName là host hoặc host:port). Timeout ngắn để vòng giám sát không bị treo khi mạng/DB chết.</summary>
-        void EnsureDb()
-        {
-            if (db != null) return;
-            db = new Db(new PgOptions
-            {
-                Host = databaseServerName,
-                Database = databaseName,
-                Username = databaseUserName,
-                Password = databasePassword,
-                MaxPoolSize = 2,
-                ConnectTimeoutSeconds = 5,
-                CommandTimeoutSeconds = 10,
-                ApplicationName = "STM_Monitor"
-            });
-            db.Error += db_Error;
-            monitorRepo = null;
-        }
-
-        /// <summary>Kiểm tra kết nối được CSDL hay không; lý do lỗi ở lastDbError.</summary>
-        public bool OpenDatabase()
-        {
-            EnsureDb();
-            string err;
-            bool ok = db.Ping(out err);
-            if (!ok)
-            {
-                lastDbError = err;
-                AppLog.Add(LogType.Error, LogModule.Db, "Không kết nối được CSDL PostgreSQL", data: new { err = err });
-            }
-            return ok;
-        }
-
-        public bool IsDatabaseConnected()
-        {
-            if (db == null) return false;
-            string err;
-            return db.Ping(out err);
-        }
-
-        // Db bắn sự kiện trước khi ném lỗi: ghi log + nhớ lỗi cuối
-        void db_Error(string sql, Exception ex)
-        {
-            lastDbError = ex.Message;
-            AppLog.Add(LogType.Error, LogModule.Db, "SQL lỗi", ex, new { sql = sql });
-        }
-
-        /// <summary>Chạy thao tác DB, lỗi thì trả giá trị mặc định (lỗi đã ghi log qua db_Error): vòng giám sát cần chạy tiếp khi DB lỗi.</summary>
-        public T Try<T>(Func<T> action, T onError)
-        {
-            try { return action(); }
-            catch { return onError; }
-        }
         #endregion
 
         public void LoadSetting()
@@ -461,7 +409,6 @@ namespace STM_Monitor.Core
                     if (xmlIn.NodeType == XmlNodeType.EndElement)
                         xmlIn.Read();
 
-
                 }
                 // catch any exceptions
                 catch (Exception ex)
@@ -497,7 +444,6 @@ namespace STM_Monitor.Core
                 // main node
                 xmlOut.WriteStartElement("configuration");
 
-
                 xmlOut.WriteStartElement("Option");
                 xmlOut.WriteAttributeString("PassWord", PassWord);
 
@@ -529,7 +475,6 @@ namespace STM_Monitor.Core
                 xmlOut.WriteAttributeString("isBatPMKhiKhongChay1", isBatPMKhiKhongChay1.ToString());
                 xmlOut.WriteAttributeString("duongDanPM1", duongDanPM1);       
                 xmlOut.WriteAttributeString("tenPhanMemLuuSQL1", tenPhanMemLuuSQL1);
-
 
                 xmlOut.WriteAttributeString("isGiamSatPMKhiBiTreo2", isGiamSatPMKhiBiTreo2.ToString());
                 xmlOut.WriteAttributeString("tenPhanMem2", tenPhanMem2);
@@ -597,237 +542,6 @@ namespace STM_Monitor.Core
             catch (Exception ex)
             {
                 MessageBox.Show("Error while save setting file: " + ex.ToString());
-            }
-        }
-
-        #region set control value (using in thread safe)
-        delegate void SetControlValueCallback(Control control, string propertyName, object propertyValue);
-        public void SetControlPropertyValue(Control control, string propertyName, object propertyValue)
-        {
-            if (control.InvokeRequired)
-            {
-                SetControlValueCallback d = new SetControlValueCallback(SetControlPropertyValue);
-                control.Invoke(d, new object[] { control, propertyName, propertyValue });
-            }
-            else
-            {
-                Type t = control.GetType();
-                PropertyInfo[] props = t.GetProperties();
-                foreach (PropertyInfo p in props)
-                {
-                    if (p.Name.ToUpper() == propertyName.ToUpper())
-                    {
-                        p.SetValue(control, propertyValue, null);
-                    }
-                }
-            }
-        }
-        #endregion
-
-        public bool checkRunning(string processName)
-        {
-            foreach (Process p in Process.GetProcesses("."))
-            {
-                try
-                {
-                    string processNameDangChay = p.ProcessName.ToString().ToUpper();
-                    string processNameUpper = processName.ToUpper();
-                    if (string.Equals(processNameUpper, processNameDangChay))
-                    {
-
-                        if (p.Responding)
-                        {
-                            //MessageBox.Show(" is reponding.");
-                        }
-                        else
-                        {
-                            try
-                            {
-                                if(isDongPMKhiNotResponding)
-                                    //kill ứng dung
-                                    p.Kill();
-                            }
-                            catch { }
-                            
-                            //MessageBox.Show(" IS NOT RESPONDING.");
-                        }
-                        
-                        return true;
-                    }
-                }
-                catch (Exception ex)
-                {
-                    //MessageBox.Show(ex.ToString());
-                }
-            }
-
-            return false;
-        }
-
-        private Task<bool> CheckRunning_Asyn(string processName)
-        {
-            Func<bool> myfunc = () => {
-                try
-                {
-                    foreach (Process p in Process.GetProcesses("."))
-                    {
-                        try
-                        {
-                            string processNameDangChay = p.ProcessName.ToString().ToUpper();
-                            string processNameUpper = processName.ToUpper();
-                            if (processNameDangChay.Contains(processNameUpper))
-                            {
-
-                                if (p.Responding)
-                                {
-                                    //MessageBox.Show(" is reponding.");
-                                }
-                                else
-                                {
-                                    try
-                                    {
-                                        if (isDongPMKhiNotResponding)
-                                            //kill ứng dung
-                                            p.Kill();
-                                    }
-                                    catch { }
-
-                                    //MessageBox.Show(" IS NOT RESPONDING.");
-                                }
-
-                                return true;
-                            }
-                        }
-                        catch (Exception ex)
-                        {
-                            //MessageBox.Show(ex.ToString());
-                        }
-                    }
-
-                }
-                catch (Exception ex)
-                {
-                    AppLog.Add(LogType.Error, LogModule.App, "Lỗi trong CheckRunning_Asyn", ex);
-                }
-                return false;
-            };
-
-            Task<bool> task = new Task<bool>(myfunc);
-            task.Start(); // chạy thread
-
-            //// Làm gì đó sau khi chạy Task ở đây
-            //Console.WriteLine("Async1: Làm gì đó sau khi task chạy");
-            return task;
-        }
-
-        public bool CreateDirectory(string path)
-        {
-            try
-            {
-                if (!Directory.Exists(path))
-                {
-                    Directory.CreateDirectory(path);
-                }
-                return true;
-            }
-            catch (Exception ex)
-            {
-                MessageBox.Show("Error while create data directory: " + ex.Message);
-                AppLog.Add(LogType.Error, LogModule.App, "Lỗi trong CreateDirectory", ex);
-            }
-            return false;
-        }
-
-        public bool CheckDungLuongFreeOCung(string tenOCung, ref double freespace)
-        {
-            try
-            {
-                //DriveInfo di = new DriveInfo("D");
-                DriveInfo di = new DriveInfo(tenOCung);
-
-                if (di.IsReady)
-                {
-                    freespace = di.TotalFreeSpace / 1024.00 / 1024.00 / 1024.00; //don vi Gb
-                    //lblTotalFreeSize.Text = freespace.ToString();
-                    return true;
-                }
-                else
-                {
-                    return false;
-                }
-            }
-            catch { return false; }
-        }
-        public bool CheckDungLuongFullOCung(string tenOCung, ref double fullspace)
-        {
-            try
-            {
-                //DriveInfo di = new DriveInfo("D");
-                DriveInfo di = new DriveInfo(tenOCung);
-
-                if (di.IsReady)
-                {
-                    fullspace = di.TotalSize / 1024.00 / 1024.00 / 1024.00; //don vi Gb
-                    //lblTotalFreeSize.Text = freespace.ToString();
-                    return true;
-                }
-                else
-                {
-                    return false;
-                }
-            }
-            catch { return false; }
-        }
-
-        public void batHongNgoai()
-        {
-            try
-            {
-                if (linkCGIAxis.linkDem != "")
-                {
-                    WebRequest req = WebRequest.Create(linkCGIAxis.linkDem);
-                    req.Credentials = new System.Net.NetworkCredential("BienBac", "SocTrang12345");
-                    req.GetResponse();
-                    System.Threading.Thread.Sleep(3000);
-                }
-                if (linkCGIAxis.linkWDRON != "")
-                {
-                    WebRequest req = WebRequest.Create(linkCGIAxis.linkWDRON);
-                    req.Credentials = new System.Net.NetworkCredential("BienBac", "SocTrang12345");
-                    req.GetResponse();
-                    System.Threading.Thread.Sleep(3000);
-                }
-                AppLog.Add(LogType.Info, LogModule.App, "BatHongNgoai");
-            }
-            catch (Exception ex)
-            {
-                AppLog.Add(LogType.Error, LogModule.App, "Lỗi trong batHongNgoai", ex);
-            }
-        }
-        public LinkCGIAxis linkCGIAxis = new LinkCGIAxis();
-        public void tatHongNgoai()
-        {
-            try
-            {
-                if (linkCGIAxis.linkNgay != "")
-                {
-                    WebRequest req = WebRequest.Create(linkCGIAxis.linkNgay);
-                    req.Credentials = new System.Net.NetworkCredential("BienBac", "SocTrang12345");
-                    req.GetResponse();
-                    System.Threading.Thread.Sleep(3000);
-                }
-                if (linkCGIAxis.linkWDROFF != "")
-                {
-                    WebRequest req = WebRequest.Create(linkCGIAxis.linkWDROFF);
-                    req.Credentials = new System.Net.NetworkCredential("BienBac", "SocTrang12345");
-                    req.GetResponse();
-                    System.Threading.Thread.Sleep(3000);
-                }
-                AppLog.Add(LogType.Info, LogModule.App, "TatHongNgoai");
-            }
-            catch (Exception ex)
-            {
-                AppLog.Add(LogType.Error, LogModule.App, "Lỗi trong tatHongNgoai", ex);
             }
         }
 

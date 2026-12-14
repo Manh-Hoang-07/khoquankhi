@@ -20,6 +20,7 @@ namespace STM_Monitor
         [STAThread]
         static void Main()
         {
+            ErrorReporter.Show = message => MessageBox.Show(message, "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
             AppLog.Init();
             AppLog.Add(LogType.Info, LogModule.App, "Khởi động chương trình", data: new { version = Application.ProductVersion, machine = Environment.MachineName });
             // ghi lại lỗi làm chương trình sập

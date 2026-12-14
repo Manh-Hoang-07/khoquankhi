@@ -37,6 +37,10 @@ using STM_Monitor.Forms.Setup.General;
 using STM_Monitor.Models.Results;
 using STM_Monitor.Models.Settings;
 using STM_Monitor.Core.Logging;
+using STM_Monitor.Core.Ui;
+using STM_Monitor.Core.Monitoring;
+using STM_Monitor.Core.Storage;
+using STM_Monitor.Integration.Camera;
 
 //using PowershellShowcase;
 
@@ -202,7 +206,7 @@ namespace STM_Monitor.Forms.Main
                 string linkCGIAxis = Application.StartupPath + @"\configFile\LinkCGIAxis.json";
                 if (File.Exists(linkCGIAxis))
                 {
-                    AppState.configs.linkCGIAxis = JsonConvert.DeserializeObject<LinkCGIAxis>(File.ReadAllText(linkCGIAxis));
+                    InfraredControl.linkCGIAxis = JsonConvert.DeserializeObject<LinkCGIAxis>(File.ReadAllText(linkCGIAxis));
                 }
                 AppLog.Add(LogType.Info, LogModule.UI, "start chuong trinh", data: new { now = DateTime.Now.ToString("dd/MM/yyyy HH:mm:ss") });
 
@@ -229,7 +233,7 @@ namespace STM_Monitor.Forms.Main
         {
             try
             {
-                if (AppState.configs.OpenDatabase())
+                if (AppState.Database.CheckConnection())
                 {
                     isKetNoiSQL_OK = true;
                     SetStatusStripMainDatabase(Color.Green);
@@ -478,23 +482,23 @@ namespace STM_Monitor.Forms.Main
                         {
                             DateTime datetimeDel = DateTime.Now.AddDays(-AppState.configs.soNgayLuuTruBackup);
                             string imageFolder = AppState.configs.outputES + @"\" + datetimeDel.ToString("yyyy_MM_dd");
-                            Configuration.recycleController.AddFolder(imageFolder);
+                            AppState.recycleController.AddFolder(imageFolder);
                             AppLog.Add(LogType.Info, LogModule.UI, "Xoa du lieu tu dong theo thoi gian", data: new { imageFolder = imageFolder });
                             datetimeDel = datetimeDel.AddDays(-1);
                             imageFolder = AppState.configs.outputES + @"\" + datetimeDel.ToString("yyyy_MM_dd");
-                            Configuration.recycleController.AddFolder(imageFolder);
+                            AppState.recycleController.AddFolder(imageFolder);
                             AppLog.Add(LogType.Info, LogModule.UI, "Xoa du lieu tu dong theo thoi gian", data: new { imageFolder = imageFolder });
                             datetimeDel = datetimeDel.AddDays(-1);
                             imageFolder = AppState.configs.outputES + @"\" + datetimeDel.ToString("yyyy_MM_dd");
-                            Configuration.recycleController.AddFolder(imageFolder);
+                            AppState.recycleController.AddFolder(imageFolder);
                             AppLog.Add(LogType.Info, LogModule.UI, "Xoa du lieu tu dong theo thoi gian", data: new { imageFolder = imageFolder });
                             datetimeDel = datetimeDel.AddDays(-1);
                             imageFolder = AppState.configs.outputES + @"\" + datetimeDel.ToString("yyyy_MM_dd");
-                            Configuration.recycleController.AddFolder(imageFolder);
+                            AppState.recycleController.AddFolder(imageFolder);
                             AppLog.Add(LogType.Info, LogModule.UI, "Xoa du lieu tu dong theo thoi gian", data: new { imageFolder = imageFolder });
                             datetimeDel = datetimeDel.AddDays(-1);
                             imageFolder = AppState.configs.outputES + @"\" + datetimeDel.ToString("yyyy_MM_dd");
-                            Configuration.recycleController.AddFolder(imageFolder);
+                            AppState.recycleController.AddFolder(imageFolder);
                             AppLog.Add(LogType.Info, LogModule.UI, "Xoa du lieu tu dong theo thoi gian", data: new { imageFolder = imageFolder });
 
 
@@ -629,7 +633,7 @@ namespace STM_Monitor.Forms.Main
                                 string tenOCung = AppState.configs.tenFolderAnh.Substring(0, 1).ToUpper();
                                 double freespace = 0;
 
-                                if (AppState.configs.CheckDungLuongFreeOCung(tenOCung, ref freespace))
+                                if (DiskHelper.CheckDungLuongFreeOCung(tenOCung, ref freespace))
                                 {
                                     if (freespace <= AppState.configs.dungLuongXoaTran)
                                     {
@@ -649,7 +653,7 @@ namespace STM_Monitor.Forms.Main
                                 string tenOCung = AppState.configs.tenFolderAnh2.Substring(0, 1).ToUpper();
                                 double freespace = 0;
 
-                                if (AppState.configs.CheckDungLuongFreeOCung(tenOCung, ref freespace))
+                                if (DiskHelper.CheckDungLuongFreeOCung(tenOCung, ref freespace))
                                 {
                                     if (freespace <= AppState.configs.dungLuongXoaTran2)
                                     {
@@ -669,7 +673,7 @@ namespace STM_Monitor.Forms.Main
                                 string tenOCung = AppState.configs.tenFolderAnh3.Substring(0, 1).ToUpper();
                                 double freespace = 0;
 
-                                if (AppState.configs.CheckDungLuongFreeOCung(tenOCung, ref freespace))
+                                if (DiskHelper.CheckDungLuongFreeOCung(tenOCung, ref freespace))
                                 {
                                     if (freespace <= AppState.configs.dungLuongXoaTran3)
                                     {
@@ -827,14 +831,14 @@ namespace STM_Monitor.Forms.Main
                                     {
                                         //if (!listFolderCanXoas.Contains(folderXoas[i]))
                                         //    listFolderCanXoas.Add(folderXoas[i]);
-                                        //Configuration.recycleController.AddFolder(folderXoas[i]);
+                                        //AppState.recycleController.AddFolder(folderXoas[i]);
                                         //Configuration.logger.Warning("Xoa du lieu tu dong theo dung luong1: " + folderXoas[i]);
                                         MessageBox.Show("Xoa du lieu tu dong theo dung luong1: " + folderXoas[i]);
                                     }
                                 }
                                 else //xoa ca thu muc thang
                                 {
-                                    ////Configuration.recycleController.AddFolder(folderCuNhat);
+                                    ////AppState.recycleController.AddFolder(folderCuNhat);
                                     //if (!listFolderCanXoas.Contains(folderCuNhat))
                                     //    listFolderCanXoas.Add(folderCuNhat);
                                     //Configuration.logger.Warning("Xoa du lieu tu dong theo dung luong2: " + folderCuNhat);
@@ -843,7 +847,7 @@ namespace STM_Monitor.Forms.Main
                             }
                             else //xoa thu muc thang
                             {
-                                ////Configuration.recycleController.AddFolder(folderCuNhat);
+                                ////AppState.recycleController.AddFolder(folderCuNhat);
                                 //if (!listFolderCanXoas.Contains(folderCuNhat))
                                 //    listFolderCanXoas.Add(folderCuNhat);
                                 //Configuration.logger.Warning("1_Xoa du lieu tu dong theo dung luong3: " + folderCuNhat);
@@ -865,13 +869,13 @@ namespace STM_Monitor.Forms.Main
                                     {
                                         if (!listFolderCanXoas.Contains(folderXoas[i]))
                                             listFolderCanXoas.Add(folderXoas[i]);
-                                        //Configuration.recycleController.AddFolder(folderXoas[i]);
+                                        //AppState.recycleController.AddFolder(folderXoas[i]);
                                         AppLog.Add(LogType.Warning, LogModule.UI, "Xoa du lieu tu dong theo dung luong1", data: new { folderXoas = folderXoas[i] });
                                     }
                                 }
                                 else //xoa ca thu muc thang
                                 {
-                                    //Configuration.recycleController.AddFolder(folderCuNhat);
+                                    //AppState.recycleController.AddFolder(folderCuNhat);
                                     if (!listFolderCanXoas.Contains(folderCuNhat))
                                         listFolderCanXoas.Add(folderCuNhat);
                                     AppLog.Add(LogType.Warning, LogModule.UI, "Xoa du lieu tu dong theo dung luong2", data: new { folderCuNhat = folderCuNhat });
@@ -879,7 +883,7 @@ namespace STM_Monitor.Forms.Main
                             }
                             else //xoa thu muc thang
                             {
-                                //Configuration.recycleController.AddFolder(folderCuNhat);
+                                //AppState.recycleController.AddFolder(folderCuNhat);
                                 if (!listFolderCanXoas.Contains(folderCuNhat))
                                     listFolderCanXoas.Add(folderCuNhat);
                                 AppLog.Add(LogType.Warning, LogModule.UI, "1_Xoa du lieu tu dong theo dung luong3", data: new { folderCuNhat = folderCuNhat });
@@ -899,7 +903,7 @@ namespace STM_Monitor.Forms.Main
             {
                 if (isTuDongXoaFolderVideo)
                 {
-                    AppState.configs.SetControlPropertyValue(lblXoaFileVideo, "Text", "Xóa file video đang chạy lúc " + DateTime.Now.ToString("dd/MM/yyyy HH:mm:ss"));
+                    UiHelper.SetControlPropertyValue(lblXoaFileVideo, "Text", "Xóa file video đang chạy lúc " + DateTime.Now.ToString("dd/MM/yyyy HH:mm:ss"));
                     Queue imagePathDel = new Queue();
 
                     //string imageFolderOriginal = AppState.configs.tenFolderVideo;
@@ -1031,11 +1035,11 @@ namespace STM_Monitor.Forms.Main
                         // Delete the folder and all of its content
                         if (Directory.Exists(imagePathDelString))
                             //DeleteDirectory(imagePathDelString, true);
-                            Configuration.recycleController.AddFolder(imagePathDelString);
+                            AppState.recycleController.AddFolder(imagePathDelString);
 
                         System.Threading.Thread.Sleep(1000);
                     }
-                    AppState.configs.SetControlPropertyValue(lblXoaFileVideo, "Text", "Xóa file video đã xong lúc " + DateTime.Now.ToString("dd/MM/yyyy HH:mm:ss"));
+                    UiHelper.SetControlPropertyValue(lblXoaFileVideo, "Text", "Xóa file video đã xong lúc " + DateTime.Now.ToString("dd/MM/yyyy HH:mm:ss"));
                 }
             }
             catch (Exception ex)
@@ -1123,9 +1127,9 @@ namespace STM_Monitor.Forms.Main
                 string tenFolderBackup = AppState.configs.inputES.Substring(AppState.configs.inputES.LastIndexOf("\\") + 1);
                 string output = AppState.configs.outputES + "\\" + DateTime.Now.ToString("yyyy_MM_dd");
                 //tao folder
-                AppState.configs.CreateDirectory(output);
+                DiskHelper.CreateDirectory(output);
                 output = output + "\\" + tenFolderBackup;
-                AppState.configs.CreateDirectory(output);
+                DiskHelper.CreateDirectory(output);
 
                 string command = "xcopy " + AppState.configs.inputES + " " + output + " /c /s";
        
@@ -1188,26 +1192,26 @@ namespace STM_Monitor.Forms.Main
                 {
                     try
                     {
-                        bool isPMDangChay = AppState.configs.checkRunning(AppState.configs.tenPhanMem1);
+                        bool isPMDangChay = ProcessMonitor.checkRunning(AppState.configs.tenPhanMem1);
 
                         if (isPMDangChay)
                         {
                             countBienDemPMTat[0] = 0;
-                            AppState.configs.SetControlPropertyValue(lblBatPhanMem1, "Text", "Phần mềm: " + AppState.configs.tenPhanMem1 + " đang chạy");
+                            UiHelper.SetControlPropertyValue(lblBatPhanMem1, "Text", "Phần mềm: " + AppState.configs.tenPhanMem1 + " đang chạy");
                             TrangThaiPM1 = AppState.configs.tenPhanMemLuuSQL1 + " đang chạy";
                             if (AppState.configs.isGiamSatPMKhiBiTreo1)
                             {
                                 //kiem tra su ton tai cua file 
                                 if (File.Exists(AppState.configs.duongDanPM1 + ".txt"))
                                 {
-                                    AppState.configs.SetControlPropertyValue(lblGiamSat1, "Text", "Giám sát PM: " + AppState.configs.tenPhanMem1 + " _ ...");
+                                    UiHelper.SetControlPropertyValue(lblGiamSat1, "Text", "Giám sát PM: " + AppState.configs.tenPhanMem1 + " _ ...");
                                     countBienDemPMTreo[0] = 0;
                                     File.Delete(AppState.configs.duongDanPM1 + ".txt");
                                 }
                                 else
                                 {
                                     countBienDemPMTreo[0]++;
-                                    AppState.configs.SetControlPropertyValue(lblGiamSat1, "Text", "Giám sát PM: " + AppState.configs.tenPhanMem1 + " _ ???");
+                                    UiHelper.SetControlPropertyValue(lblGiamSat1, "Text", "Giám sát PM: " + AppState.configs.tenPhanMem1 + " _ ???");
                                 }
                             }
                         }
@@ -1218,7 +1222,7 @@ namespace STM_Monitor.Forms.Main
                             if (AppState.configs.isBatPMKhiKhongChay1 && lastOpenPM[0].AddSeconds(10) < DateTime.Now)
                                 countBienDemPMTat[0]++;
                             TrangThaiPM1 = AppState.configs.tenPhanMemLuuSQL1 + " đang dừng";
-                            AppState.configs.SetControlPropertyValue(lblBatPhanMem1, "Text", "Phần mềm: " + AppState.configs.tenPhanMem1 + " đang tắt");
+                            UiHelper.SetControlPropertyValue(lblBatPhanMem1, "Text", "Phần mềm: " + AppState.configs.tenPhanMem1 + " đang tắt");
                             if (GiaiThichCBPhanMem == "")
                                 GiaiThichCBPhanMem = TrangThaiPM1;
                             else
@@ -1233,8 +1237,8 @@ namespace STM_Monitor.Forms.Main
                 }
                 else
                 {
-                    AppState.configs.SetControlPropertyValue(lblBatPhanMem1, "Text", "GS Bật tắt:");
-                    AppState.configs.SetControlPropertyValue(lblGiamSat1, "Text", "GS hoạt động:");
+                    UiHelper.SetControlPropertyValue(lblBatPhanMem1, "Text", "GS Bật tắt:");
+                    UiHelper.SetControlPropertyValue(lblGiamSat1, "Text", "GS hoạt động:");
                     TrangThaiPM1 = "";
                 }
 
@@ -1242,19 +1246,19 @@ namespace STM_Monitor.Forms.Main
                 {
                     try
                     {
-                        bool isPMDangChay = AppState.configs.checkRunning(AppState.configs.tenPhanMem2);
+                        bool isPMDangChay = ProcessMonitor.checkRunning(AppState.configs.tenPhanMem2);
 
                         if (isPMDangChay)
                         {
                             countBienDemPMTat[1] = 0;
-                            AppState.configs.SetControlPropertyValue(lblBatPhanMem2, "Text", "Phần mềm: " + AppState.configs.tenPhanMem2 + " đang chạy");
+                            UiHelper.SetControlPropertyValue(lblBatPhanMem2, "Text", "Phần mềm: " + AppState.configs.tenPhanMem2 + " đang chạy");
                             TrangThaiPM2 = AppState.configs.tenPhanMemLuuSQL2 + " đang chạy";
                             if (AppState.configs.isGiamSatPMKhiBiTreo2)
                             {
                                 //kiem tra su ton tai cua file 
                                 if (File.Exists(AppState.configs.duongDanPM2 + ".txt"))
                                 {
-                                    AppState.configs.SetControlPropertyValue(lblGiamSat2, "Text", "Giám sát PM: " + AppState.configs.tenPhanMem2 + " _ ...");
+                                    UiHelper.SetControlPropertyValue(lblGiamSat2, "Text", "Giám sát PM: " + AppState.configs.tenPhanMem2 + " _ ...");
                                     countBienDemPMTreo[1] = 0;
                                     File.Delete(AppState.configs.duongDanPM2 + ".txt");
                                 }
@@ -1262,7 +1266,7 @@ namespace STM_Monitor.Forms.Main
                                 {
 
                                     countBienDemPMTreo[1]++;
-                                    AppState.configs.SetControlPropertyValue(lblGiamSat2, "Text", "Giám sát PM: " + AppState.configs.tenPhanMem2 + " _ ???");
+                                    UiHelper.SetControlPropertyValue(lblGiamSat2, "Text", "Giám sát PM: " + AppState.configs.tenPhanMem2 + " _ ???");
                                 }
                             }
                         }
@@ -1273,7 +1277,7 @@ namespace STM_Monitor.Forms.Main
                             if (AppState.configs.isBatPMKhiKhongChay2 && lastOpenPM[1].AddSeconds(10) < DateTime.Now)
                                 countBienDemPMTat[1]++;
                             TrangThaiPM2 = AppState.configs.tenPhanMemLuuSQL2 + " đang dừng";
-                            AppState.configs.SetControlPropertyValue(lblBatPhanMem2, "Text", "Phần mềm: " + AppState.configs.tenPhanMem2 + " đang tắt");
+                            UiHelper.SetControlPropertyValue(lblBatPhanMem2, "Text", "Phần mềm: " + AppState.configs.tenPhanMem2 + " đang tắt");
                             if (GiaiThichCBPhanMem == "")
                                 GiaiThichCBPhanMem = TrangThaiPM2;
                             else
@@ -1287,8 +1291,8 @@ namespace STM_Monitor.Forms.Main
                 }
                 else
                 {
-                    AppState.configs.SetControlPropertyValue(lblBatPhanMem2, "Text", "GS Bật tắt:");
-                    AppState.configs.SetControlPropertyValue(lblGiamSat2, "Text", "GS hoạt động:");
+                    UiHelper.SetControlPropertyValue(lblBatPhanMem2, "Text", "GS Bật tắt:");
+                    UiHelper.SetControlPropertyValue(lblGiamSat2, "Text", "GS hoạt động:");
                     TrangThaiPM2 = "";
                 }
 
@@ -1296,19 +1300,19 @@ namespace STM_Monitor.Forms.Main
                 {
                     try
                     {
-                        bool isPMDangChay = AppState.configs.checkRunning(AppState.configs.tenPhanMem3);
+                        bool isPMDangChay = ProcessMonitor.checkRunning(AppState.configs.tenPhanMem3);
 
                         if (isPMDangChay)
                         {
                             countBienDemPMTat[2] = 0;
-                            AppState.configs.SetControlPropertyValue(lblBatPhanMem3, "Text", "Phần mềm: " + AppState.configs.tenPhanMem3 + " đang chạy");
+                            UiHelper.SetControlPropertyValue(lblBatPhanMem3, "Text", "Phần mềm: " + AppState.configs.tenPhanMem3 + " đang chạy");
                             TrangThaiPM3 = AppState.configs.tenPhanMemLuuSQL3 + " đang chạy";
                             if (AppState.configs.isGiamSatPMKhiBiTreo3)
                             {
                                 //kiem tra su ton tai cua file 
                                 if (File.Exists(AppState.configs.duongDanPM3 + ".txt"))
                                 {
-                                    AppState.configs.SetControlPropertyValue(lblGiamSat3, "Text", "Giám sát PM: " + AppState.configs.tenPhanMem3 + " _ ...");
+                                    UiHelper.SetControlPropertyValue(lblGiamSat3, "Text", "Giám sát PM: " + AppState.configs.tenPhanMem3 + " _ ...");
                                     countBienDemPMTreo[2] = 0;
                                     File.Delete(AppState.configs.duongDanPM3 + ".txt");
                                 }
@@ -1316,7 +1320,7 @@ namespace STM_Monitor.Forms.Main
                                 {
 
                                     countBienDemPMTreo[2]++;
-                                    AppState.configs.SetControlPropertyValue(lblGiamSat3, "Text", "Giám sát PM: " + AppState.configs.tenPhanMem3 + " _ ???");
+                                    UiHelper.SetControlPropertyValue(lblGiamSat3, "Text", "Giám sát PM: " + AppState.configs.tenPhanMem3 + " _ ???");
                                 }
                             }
                         }
@@ -1327,7 +1331,7 @@ namespace STM_Monitor.Forms.Main
                             if (AppState.configs.isBatPMKhiKhongChay3 && lastOpenPM[2].AddSeconds(10) < DateTime.Now)
                                 countBienDemPMTat[2]++;
                             TrangThaiPM3 = AppState.configs.tenPhanMemLuuSQL3 + " đang dừng";
-                            AppState.configs.SetControlPropertyValue(lblBatPhanMem3, "Text", "Phần mềm: " + AppState.configs.tenPhanMem3 + " đang tắt");
+                            UiHelper.SetControlPropertyValue(lblBatPhanMem3, "Text", "Phần mềm: " + AppState.configs.tenPhanMem3 + " đang tắt");
                             if (GiaiThichCBPhanMem == "")
                                 GiaiThichCBPhanMem = TrangThaiPM3;
                             else
@@ -1341,8 +1345,8 @@ namespace STM_Monitor.Forms.Main
                 }
                 else
                 {
-                    AppState.configs.SetControlPropertyValue(lblBatPhanMem3, "Text", "GS Bật tắt:");
-                    AppState.configs.SetControlPropertyValue(lblGiamSat3, "Text", "GS hoạt động:");
+                    UiHelper.SetControlPropertyValue(lblBatPhanMem3, "Text", "GS Bật tắt:");
+                    UiHelper.SetControlPropertyValue(lblGiamSat3, "Text", "GS hoạt động:");
                     TrangThaiPM3 = "";
                 }
 
@@ -1436,14 +1440,14 @@ namespace STM_Monitor.Forms.Main
                     if (AppState.configs.isGiamSatCPURam)
                     {
                         int cpuUsage = (int)Math.Round(cpuCounter.NextValue());
-                        AppState.configs.SetControlPropertyValue(lblCPU, "Text", cpuUsage + "%");
+                        UiHelper.SetControlPropertyValue(lblCPU, "Text", cpuUsage + "%");
                         cpu_sql = cpuUsage + "%";
 
                         // RAM vật lý đã sử dụng / tổng
                         double ramTrong, ramTong;
                         bool docDuocRam = MachineHardware.TryGetMemory(out ramTrong, out ramTong);
                         ram_sql = docDuocRam ? (ramTong - ramTrong).ToString("N1") + "/" + ramTong.ToString("N1") + " GB" : "Không rõ";
-                        AppState.configs.SetControlPropertyValue(lblRam, "Text", ram_sql);
+                        UiHelper.SetControlPropertyValue(lblRam, "Text", ram_sql);
                         if (cpuUsage > 90)
                         {
                             isCanhBaoCpu = true;
@@ -1472,24 +1476,24 @@ namespace STM_Monitor.Forms.Main
                     float bytesSent_Mbps = (bytesSent / 1024 / 1024) * 8;
                     if (bytesReceived_Mbps >= 0.1)
                     {
-                        AppState.configs.SetControlPropertyValue(lblNetworkDownload, "Text", bytesReceived_Mbps.ToString("N1") + " Mbps");
+                        UiHelper.SetControlPropertyValue(lblNetworkDownload, "Text", bytesReceived_Mbps.ToString("N1") + " Mbps");
                         download_sql = bytesReceived_Mbps.ToString("N1") + " Mbps";
                         
                     }
                     else
                     {
-                        AppState.configs.SetControlPropertyValue(lblNetworkDownload, "Text", bytesReceived_Kbps.ToString("N1") + " Kbps");
+                        UiHelper.SetControlPropertyValue(lblNetworkDownload, "Text", bytesReceived_Kbps.ToString("N1") + " Kbps");
                         download_sql = bytesReceived_Kbps.ToString("N1") + " Kbps";
                     }
 
                     if (bytesSent_Mbps >= 0.1)
                     {
-                        AppState.configs.SetControlPropertyValue(lblNetworkUpload, "Text", bytesSent_Mbps.ToString("N1") + " Mbps");
+                        UiHelper.SetControlPropertyValue(lblNetworkUpload, "Text", bytesSent_Mbps.ToString("N1") + " Mbps");
                         upload_sql = bytesSent_Mbps.ToString("N1") + " Mbps";
                     }
                     else
                     {
-                        AppState.configs.SetControlPropertyValue(lblNetworkUpload, "Text", bytesSent_Kbps.ToString("N1") + " Kbps");
+                        UiHelper.SetControlPropertyValue(lblNetworkUpload, "Text", bytesSent_Kbps.ToString("N1") + " Kbps");
                         upload_sql = bytesSent_Kbps.ToString("N1") + " Kbps";
                     }
 
@@ -1560,7 +1564,7 @@ namespace STM_Monitor.Forms.Main
                             lastEventLuuSQL = DateTime.Now;                           
 
                             // ghi cảnh báo (lỗi DB đã được ghi log, vòng giám sát vẫn chạy tiếp)
-                            AppState.configs.Try(() => { AppState.configs.Monitor.InsertAlert(AppState.configs.IPMayTinh, AppState.configs.masoMayTinh, AppState.configs.TenMayTinh, isLuuCanhBaoPhanCung, GiaiThichCBPhanCung, isLuuCanhBaoPhanMem, GiaiThichCBPhanMem); return true; }, false);
+                            AppState.Database.Try(() => { AppState.configs.Monitor.InsertAlert(AppState.configs.IPMayTinh, AppState.configs.masoMayTinh, AppState.configs.TenMayTinh, isLuuCanhBaoPhanCung, GiaiThichCBPhanCung, isLuuCanhBaoPhanMem, GiaiThichCBPhanMem); return true; }, false);
                         }
                     }
                     //cập nhật trạng thái máy vào CSDL (giờ cập nhật lấy theo đồng hồ máy chủ PostgreSQL)
@@ -1571,8 +1575,8 @@ namespace STM_Monitor.Forms.Main
                         Software2Name = AppState.configs.tenPhanMemLuuSQL2, Software2Status = TrangThaiPM2,
                         Software3Name = AppState.configs.tenPhanMemLuuSQL3, Software3Status = TrangThaiPM3
                     };
-                    AppState.configs.Try(() => { AppState.configs.Monitor.SaveDisks(AppState.configs.masoMayTinh, disks); return true; }, false);
-                    int soDong = AppState.configs.Try(() => AppState.configs.Monitor.UpdateStatus(AppState.configs.masoMayTinh, trangThai), -1);
+                    AppState.Database.Try(() => { AppState.configs.Monitor.SaveDisks(AppState.configs.masoMayTinh, disks); return true; }, false);
+                    int soDong = AppState.Database.Try(() => AppState.configs.Monitor.UpdateStatus(AppState.configs.masoMayTinh, trangThai), -1);
                     if (soDong == 0)
                         AppLog.Add(LogType.Warning, LogModule.UI, "Máy mã số chưa được khai báo trong tbl_monitored_computers (khai báo ở STM_CanhBao_Server/Client).", data: new { masoMayTinh = AppState.configs.masoMayTinh });
                 }
@@ -1756,11 +1760,11 @@ namespace STM_Monitor.Forms.Main
                     if (totalMinuteNow >= totalMinuteStart || totalMinuteNow <= totalMinuteStop)
                     {           
                         //isONIR = true;
-                        AppState.configs.batHongNgoai();       
+                        InfraredControl.batHongNgoai();       
                     }
                     else
                     {               
-                        AppState.configs.tatHongNgoai();
+                        InfraredControl.tatHongNgoai();
                     }
                 }
             }
@@ -1916,8 +1920,8 @@ namespace STM_Monitor.Forms.Main
                 {
                     float bytesSent = bytesSentCounter.NextValue();
                     float bytesReceived = bytesReceivedCounter.NextValue();
-                    AppState.configs.SetControlPropertyValue(lblNetworkDownload, "Text", bytesReceived / 1024 + " KM/s");
-                    AppState.configs.SetControlPropertyValue(lblNetworkUpload, "Text", bytesSent / 1024 + " KM/s");
+                    UiHelper.SetControlPropertyValue(lblNetworkDownload, "Text", bytesReceived / 1024 + " KM/s");
+                    UiHelper.SetControlPropertyValue(lblNetworkUpload, "Text", bytesSent / 1024 + " KM/s");
 
                     Thread.Sleep(1000); // Chờ 1 giây trước khi lấy dữ liệu tiếp theo
                 }
@@ -1971,7 +1975,7 @@ namespace STM_Monitor.Forms.Main
                 BackgroundWorker worker = sender as BackgroundWorker;
                 if (!worker.CancellationPending)
                 {
-                    if (!AppState.configs.OpenDatabase())
+                    if (!AppState.Database.CheckConnection())
                     {
                         //countSoLanLoiKetNoi++;
                         //if (countSoLanLoiKetNoi >= 5)

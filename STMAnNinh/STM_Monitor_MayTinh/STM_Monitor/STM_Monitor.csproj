@@ -218,6 +218,12 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="Data\Connection\AppDatabase.cs" />
+    <Compile Include="Core\Common\ErrorReporter.cs" />
+    <Compile Include="Core\Ui\UiHelper.cs" />
+    <Compile Include="Core\Monitoring\ProcessMonitor.cs" />
+    <Compile Include="Core\Storage\DiskHelper.cs" />
+    <Compile Include="Integration\Camera\InfraredControl.cs" />
     <Compile Include="Core\Logging\AppLog.cs" />
     <Compile Include="Core\Configuration\Configuration.cs" />
     <Compile Include="Data\Pg\Db.cs" />
