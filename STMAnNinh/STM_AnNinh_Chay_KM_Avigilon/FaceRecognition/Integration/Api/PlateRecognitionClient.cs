@@ -44,7 +44,7 @@ namespace STM_AnNinh.Integration.Api
 
     /// <summary>
     /// Nhận dạng biển số từ một file ảnh bất kỳ bằng server ANPR đang dùng cho camera (POST /NhanDangBienSoAI).
-    /// Server đọc ảnh theo đường dẫn, nên ảnh được chép (dạng JPEG) vào thư mục ảnh đăng ký của hệ thống trước khi gửi.
+    /// Ảnh được chép (dạng JPEG) vào thư mục ảnh đăng ký rồi gửi đường dẫn; không ra biển thì gửi lại nội dung ảnh (server ở máy khác).
     /// </summary>
     public static class PlateRecognitionClient
     {
@@ -61,11 +61,6 @@ namespace STM_AnNinh.Integration.Api
                 size = img.Size;
             }
 
-            string url = "http://" + AppState.configs.apiBienSoIP + ":" + (AppState.configs.apiBienSoPort + (options == null ? 0 : options.PortOffset));
-            string resource = "/NhanDangBienSoAI" + (options == null ? 0 : options.ApiIndex);
-            var client = new RestSharp.RestClient(url);
-            client.Timeout = 60000;
-            var request = new RestSharp.RestRequest { Resource = resource, Method = RestSharp.Method.POST };
             var body = new ThongTinRequestBS
             {
                 fileanh = sent,
@@ -81,13 +76,31 @@ namespace STM_AnNinh.Integration.Api
                 modexuly = 0,
                 key = AppState.configs.apiBienSoKey,
             };
+
+            List<RecognizedPlate> found = Send(options, body, sent, size);
+            if (found.Count > 0) return found;
+
+            // server nhận dạng ở máy khác thì không đọc được đường dẫn: gửi lại bằng nội dung ảnh
+            body.fileanh = Convert.ToBase64String(File.ReadAllBytes(sent));
+            return Send(options, body, sent, size);
+        }
+
+        /// <summary>Một lượt gọi server; body.fileanh là đường dẫn ảnh hoặc nội dung ảnh (base64).</summary>
+        static List<RecognizedPlate> Send(PlateRequestOptions options, ThongTinRequestBS body, string file, Size size)
+        {
+            string url = "http://" + AppState.configs.apiBienSoIP + ":" + (AppState.configs.apiBienSoPort + (options == null ? 0 : options.PortOffset));
+            string resource = "/NhanDangBienSoAI" + (options == null ? 0 : options.ApiIndex);
+            var client = new RestSharp.RestClient(url);
+            client.Timeout = 60000;
+            var request = new RestSharp.RestRequest { Resource = resource, Method = RestSharp.Method.POST };
             request.AddJsonBody(body);
             var response = client.Execute(request);
             string content = response.Content ?? "";
             AppLog.Add(LogType.Info, LogModule.AI, "Nhận dạng biển số từ ảnh: server trả lời", data: new
             {
                 url = url + resource,
-                file = sent,
+                file = file,
+                sentAs = body.fileanh == file ? "path" : "content",
                 imageSize = size.Width + "x" + size.Height,
                 region = new[] { body.rec_gh_x, body.rec_gh_y, body.rec_gh_w, body.rec_gh_h },
                 plateSize = new[] { body.plate_w_min, body.plate_w_max, body.plate_h_min, body.plate_h_max },
