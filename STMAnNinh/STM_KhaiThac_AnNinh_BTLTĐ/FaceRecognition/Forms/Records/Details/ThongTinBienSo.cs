@@ -25,6 +25,7 @@ using STM_KhaiThac_AnNinh.Core.Common;
 using STM_KhaiThac_AnNinh.Core.Logging;
 using STM_KhaiThac_AnNinh.Core.Services;
 using STM_KhaiThac_AnNinh.Core.Imaging;
+using STM_KhaiThac_AnNinh.Core.Video;
 
 namespace STM_KhaiThac_AnNinh.Forms.Records.Details
 {
@@ -237,7 +238,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Records.Details
         private async void btnVideo_Click(object sender, EventArgs e)
         {
             if (!PermissionGuard.Demand(PermissionGuard.VideoView)) return;
-            await AppState.configs.XemVideoSuKien(Convert.ToInt32(objectBS.MaSoDiemGS), objectBS.TenCam, Convert.ToDateTime(objectBS.EventDateTime));
+            await VideoPlayback.XemVideoSuKien(Convert.ToInt32(objectBS.MaSoDiemGS), objectBS.TenCam, Convert.ToDateTime(objectBS.EventDateTime));
         }
 
         private void btnXacNhanXuLy_Click(object sender, EventArgs e)

@@ -30,6 +30,7 @@ using STM_KhaiThac_AnNinh.Models.Settings;
 using STM_KhaiThac_AnNinh.Core.Logging;
 using STM_KhaiThac_AnNinh.Core.Services;
 using STM_KhaiThac_AnNinh.Core.Imaging;
+using STM_KhaiThac_AnNinh.Core.Video;
 
 namespace STM_KhaiThac_AnNinh.Forms.Reports.Security
 {
@@ -1052,7 +1053,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Security
         private async void btnXemVideo_Click(object sender, EventArgs e)
         {
             if (!PermissionGuard.Demand(PermissionGuard.VideoView)) return;
-            await AppState.configs.XemVideoSuKien(MaSoDiemGS_current, TenCam_current, EventDateTime_current);
+            await VideoPlayback.XemVideoSuKien(MaSoDiemGS_current, TenCam_current, EventDateTime_current);
         }
     }
 }

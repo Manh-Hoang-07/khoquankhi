@@ -14,6 +14,7 @@ using System.Threading.Tasks;
 using STM_KhaiThac_AnNinh.Core;
 using STM_KhaiThac_AnNinh.Core.Common;
 using STM_KhaiThac_AnNinh.Core.Logging;
+using STM_KhaiThac_AnNinh.Integration.Mqtt;
 
 namespace STM_KhaiThac_AnNinh.Integration.Mqtt
 {
@@ -113,7 +114,7 @@ namespace STM_KhaiThac_AnNinh.Integration.Mqtt
                     // ClientId tự sinh thì đổi mỗi lần Start: client cũ đang dừng dở không đá client mới
                     if (string.IsNullOrEmpty(clientID) || clientIdTuSinh)
                     {
-                        clientID = "ClientSubscriber_" + AppState.configs.GetSyncID();
+                        clientID = "ClientSubscriber_" + EventSubscription.GetSyncID();
                         clientIdTuSinh = true;
                     }
 

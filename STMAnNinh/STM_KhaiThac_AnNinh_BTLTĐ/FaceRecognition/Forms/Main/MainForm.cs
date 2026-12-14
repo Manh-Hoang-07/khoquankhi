@@ -43,6 +43,8 @@ using STM_KhaiThac_AnNinh.Core.Common;
 using STM_KhaiThac_AnNinh.Core.Logging;
 using STM_KhaiThac_AnNinh.Core.Services;
 using STM_KhaiThac_AnNinh.Core.Imaging;
+using STM_KhaiThac_AnNinh.Integration.Elastic;
+using STM_KhaiThac_AnNinh.Integration.Mqtt;
 
 #endregion
 
@@ -140,7 +142,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Main
             #region ket noi Elasticsearch Bien So
             // thiếu/sai file cấu hình: không dừng chương trình, chỉ báo (các màn biển số sẽ báo chưa kết nối khi tìm kiếm)
             string loiES;
-            if (!AppState.configs.ConnectElasticsearch(out loiES) && (StaticPool.isCoBienSo || StaticPool.isCoKhuonMat))
+            if (!ElasticConnection.ConnectElasticsearch(out loiES) && (StaticPool.isCoBienSo || StaticPool.isCoKhuonMat))
             {
                 MessageBox.Show(loiES + Lang.T("\n\nCác chức năng biển số / đối chiếu khuôn mặt sẽ không dùng được cho tới khi sửa cấu hình (Hệ thống > Cấu hình CSDL)."),
                     Lang.T("Thông báo"), MessageBoxButtons.OK, MessageBoxIcon.Warning);
@@ -148,7 +150,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Main
             #endregion
             st.Stop();
             AppLog.Add(LogType.Info, LogModule.UI, "ES", data: new { elapsedMs = st.ElapsedMilliseconds });
-            AppState.configs.StartMQTT_Subcriber();
+            EventSubscription.StartMQTT_Subcriber();
 
             if (StaticPool.isCoKhuonMat)
             {
@@ -206,7 +208,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Main
                     timerStatus.Stop();
                     backgroundWorkerReloadDatabase.CancelAsync();
 
-                    AppState.configs.StopMQTT_Subcriber();
+                    EventSubscription.StopMQTT_Subcriber();
                     // set current system setting 
                     SilverSea.Untilities.SystemUntils.SetCurrentSystemSetting();
                     AppLog.Add(LogType.Info, LogModule.UI, "Stop Application");
@@ -219,7 +221,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Main
                 // stop update status
                 timerStatus.Stop();
                 backgroundWorkerReloadDatabase.CancelAsync();
-                AppState.configs.StopMQTT_Subcriber();
+                EventSubscription.StopMQTT_Subcriber();
                 // set current system setting 
                 SilverSea.Untilities.SystemUntils.SetCurrentSystemSetting();
                 AppLog.Add(LogType.Info, LogModule.UI, "Stop Application");
@@ -1459,7 +1461,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Main
                 AppState.configs.ResetVmsDatabase();
                 string error;
                 if (saved.Elasticsearch == null) AppState.configs.clientES = null;
-                else if (!AppState.configs.ConnectElasticsearch(out error))
+                else if (!ElasticConnection.ConnectElasticsearch(out error))
                     MessageBox.Show(error, Lang.T("Thông báo"), MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 AppLog.Add(LogType.Info, LogModule.UI, "Đã lưu cấu hình kết nối", data: new { databaseChanged = (databaseChanged ? " (đổi CSDL chính)" : "") });
 

@@ -11,6 +11,7 @@ using STM_KhaiThac_AnNinh.Core;
 using STM_KhaiThac_AnNinh.Models.Settings;
 using STM_KhaiThac_AnNinh.Core.Stores;
 using STM_KhaiThac_AnNinh.Core.Logging;
+using STM_KhaiThac_AnNinh.Integration.Elastic;
 
 namespace STM_KhaiThac_AnNinh.Forms.Setup.General
 {
@@ -265,7 +266,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Setup.General
             {
                 Uri uri;
                 if (!Uri.TryCreate(es.Uri, UriKind.Absolute, out uri)) return Result("ElasticSearch", Lang.T("Địa chỉ không hợp lệ."));
-                var response = Configuration.CreateElasticClient(es, uri).Ping(p => p.RequestConfiguration(r => r.RequestTimeout(TimeSpan.FromSeconds(5))));
+                var response = ElasticConnection.CreateElasticClient(es, uri).Ping(p => p.RequestConfiguration(r => r.RequestTimeout(TimeSpan.FromSeconds(5))));
                 string error = null;
                 if (!response.IsValid)
                     error = response.OriginalException != null ? response.OriginalException.Message : "HTTP " + response.ApiCall.HttpStatusCode;

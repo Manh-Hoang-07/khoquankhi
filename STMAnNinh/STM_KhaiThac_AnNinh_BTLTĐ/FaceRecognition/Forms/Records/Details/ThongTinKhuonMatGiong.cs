@@ -27,6 +27,7 @@ using STM_KhaiThac_AnNinh.Models.Settings;
 using STM_KhaiThac_AnNinh.Core.Logging;
 using STM_KhaiThac_AnNinh.Core.Services;
 using STM_KhaiThac_AnNinh.Core.Imaging;
+using STM_KhaiThac_AnNinh.Core.Video;
 
 namespace STM_KhaiThac_AnNinh.Forms.Records.Details
 {
@@ -366,7 +367,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Records.Details
                     string fileGhiHinh = dtr["Location"].ToString();
                     DateTime CreationTime = Convert.ToDateTime(dtr["CreationTime"].ToString());
                     double deltatime = (objectKM.EventDateTime - CreationTime).TotalSeconds;
-                    AppState.configs.MoVideoTuView100(deltatime, fileGhiHinh);
+                    VideoPlayback.MoVideoTuView100(deltatime, fileGhiHinh);
                 }
             }
             catch (Exception ex)

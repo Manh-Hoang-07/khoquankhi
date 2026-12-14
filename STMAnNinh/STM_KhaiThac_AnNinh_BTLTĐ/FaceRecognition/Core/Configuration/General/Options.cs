@@ -35,6 +35,7 @@ using RestSharp;
 using STM_KhaiThac_AnNinh.Core.Stores;
 using STM_KhaiThac_AnNinh.Core.Common;
 using STM_KhaiThac_AnNinh.Core.Logging;
+using STM_KhaiThac_AnNinh.Core.Video;
 
 namespace STM_KhaiThac_AnNinh.Core
 {
@@ -308,7 +309,7 @@ namespace STM_KhaiThac_AnNinh.Core
             imageServerPort = image.Port > 0 ? image.Port : 85;
 
             VmsServer vms = s.Vms != null && s.Vms.Server != null ? s.Vms.Server : new VmsServer();
-            View100Server_Cam = (vms.Host ?? "").Trim();
+            VideoPlayback.View100Server_Cam = (vms.Host ?? "").Trim();
             vmsApiPort = vms.ApiPort > 0 ? vms.ApiPort : 10243;
             vmsRecordPort = vms.RecordPort > 0 ? vms.RecordPort : 10248;
             vmsUser = string.IsNullOrEmpty(vms.Username) ? "admin" : vms.Username;
@@ -323,19 +324,6 @@ namespace STM_KhaiThac_AnNinh.Core
             DatabaseEndpoint d = s != null && s.Vms != null ? s.Vms.Database : null;
             if (d == null || string.IsNullOrWhiteSpace(d.Host) || string.IsNullOrWhiteSpace(d.Name)) return null;
             return ConnectionStore.ToPgOptions(d, "STM-KhaiThac-VMS");
-        }
-
-        /// <summary>Mục elasticsearch trong connections.json; chưa cấu hình hoặc lỗi thì null, error = lý do.</summary>
-        static ElasticsearchConnection LoadElasticsearchConnection(out string error)
-        {
-            AppConnections s = ConnectionStore.Load(out error);
-            if (error != null) return null;
-            if (s == null || s.Elasticsearch == null)
-            {
-                error = Lang.T("Chưa cấu hình Elasticsearch (vào Hệ thống > Cấu hình CSDL).");
-                return null;
-            }
-            return s.Elasticsearch;
         }
 
         public static bool CheckDatabaseConnection()

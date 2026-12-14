@@ -40,6 +40,7 @@ using STM_AnNinh.Data.Maintenance;
 using STM_AnNinh.Core.Security;
 using STM_AnNinh.Core.Services;
 using STM_AnNinh.Core.Imaging;
+using STM_AnNinh.Integration.Elastic;
 
 #endregion
 
@@ -679,7 +680,7 @@ namespace STM_AnNinh.Forms.Main
 
             // ES ở máy khác phải chờ mạng: hỏi ở luồng nền để không đứng giao diện
             tsTrangThaiES.Text = "ES " + trangthaiES_Server;
-            Task.Run(() => AppState.configs.GetElasticsearchStatus()).ContinueWith(task =>
+            Task.Run(() => ElasticWindowsService.GetElasticsearchStatus()).ContinueWith(task =>
             {
                 if (IsDisposed || task.IsFaulted) return;
                 trangthaiES_Server = task.Result;

@@ -41,66 +41,26 @@ using STM_KhaiThac_AnNinh.Core.Stores;
 using STM_KhaiThac_AnNinh.Core.Common;
 using STM_KhaiThac_AnNinh.Core.Logging;
 using STM_KhaiThac_AnNinh.Core.Services;
+using STM_KhaiThac_AnNinh.Core;
+using STM_KhaiThac_AnNinh.Data.Connection;
+using STM_KhaiThac_AnNinh.Models.Domain;
+using STM_KhaiThac_AnNinh.Models.Users;
 
-namespace STM_KhaiThac_AnNinh.Core
+namespace STM_KhaiThac_AnNinh.Core.Video
 {
     /// <summary>Mã hóa khóa API/Elasticsearch, video View100, MQTT.</summary>
-    public partial class Configuration
+    public static class VideoPlayback
     {
         #region kết nối Elasticsearch (biển số, đối chiếu khuôn mặt)
-        /// <summary>
-        /// Tạo clientES từ mục elasticsearch trong %ProgramData%\STM\STM_AnNinh_KhaiThac\connections.json. Không ném lỗi: chưa cấu hình, file sai, thiếu địa chỉ
-        /// thì clientES = null, trả false và lý do trong error (đã ghi log). Tạo client không mở kết nối mạng nên không làm chậm khởi động.
-        /// </summary>
-        public bool ConnectElasticsearch(out string error)
-        {
-            clientES = null;
-            try
-            {
-                var es = LoadElasticsearchConnection(out error);
-                Uri uri;
-                if (es == null) { }
-                else if (string.IsNullOrWhiteSpace(es.Uri) || !Uri.TryCreate(es.Uri.Trim(), UriKind.Absolute, out uri))
-                    error = Lang.T("Địa chỉ Elasticsearch (elasticsearch.uri) trống hoặc không hợp lệ: '") + es.Uri + "'";
-                else
-                {
-                    clientES = CreateElasticClient(es, uri);
-                }
-            }
-            catch (Exception ex)
-            {
-                error = Lang.T("Không tạo được kết nối Elasticsearch: ") + ex.Message;
-            }
-
-            if (error != null) AppLog.Add(LogType.Error, LogModule.App, "Lỗi kết nối Elasticsearch", data: new { error = error });
-            return clientES != null;
-        }
         #endregion
 
-        public static ElasticClient CreateElasticClient(ElasticsearchConnection es, Uri uri)
-        {
-            var settings = new ConnectionSettings(uri).BasicAuthentication(es.Username ?? "", ConnectionSecret.Unprotect(es.Password));
-            if (uri.Scheme == Uri.UriSchemeHttps)
-                settings = settings.CertificateFingerprint(es.CertificateFingerprint ?? "");
-            return new ElasticClient(settings);
-        }
 
-
-        public string GetSyncID()
-        {
-            string syncID = System.Guid.NewGuid().ToString();
-            if (string.IsNullOrEmpty(syncID))
-                syncID = DateTime.Now.Ticks.ToString();
-
-            return syncID;
-        }
-
-        public List<string> LoadTenCamAnNinh()
+        public static List<string> LoadTenCamAnNinh()
         {
             List<string> listTen = new List<string>();
             try
             {
-                foreach (MonitoringPointRecord p in Repo.Points.GetAll().OrderBy(x => x.Id))
+                foreach (MonitoringPointRecord p in AppState.configs.Repo.Points.GetAll().OrderBy(x => x.Id))
                     listTen.Add(p.Description ?? "");
             }
             catch (Exception ex)
@@ -111,7 +71,7 @@ namespace STM_KhaiThac_AnNinh.Core
         }
 
         /// <summary>Giữ cho chỗ gọi cũ: chuyển sang bản có URL + token (bản cũ mở VLC với đường dẫn file trần nên VLC không phát được gì).</summary>
-        public void MoVideoTuView100(double deltatime, string fileVideo, string tenCamera)
+        public static void MoVideoTuView100(double deltatime, string fileVideo, string tenCamera)
         {
             MoVideoTuView100(deltatime, fileVideo, -1, tenCamera);
         }
@@ -120,16 +80,16 @@ namespace STM_KhaiThac_AnNinh.Core
         /// (file chứa sự kiện đang ghi dở nên chưa có trong CSDL) thì báo chưa có video, KHÔNG ép VMS cắt file (mỗi file cố định 15 phút). Không phát
         /// nhầm cuối file cũ (trước đây vẫn phát file cũ ở giây vượt quá độ dài file nên xem không thấy gì).
         /// </summary>
-        public async Task XemVideoSuKien(int maSoDiemGS, string tenCamera, DateTime thoiDiemSuKien)
+        public static async Task XemVideoSuKien(int maSoDiemGS, string tenCamera, DateTime thoiDiemSuKien)
         {
             try
             {
-                DataTable dt = await Task.Run(() => Repo.RecordingFiles.GetLatestBefore(maSoDiemGS, thoiDiemSuKien, tenCamera));
+                DataTable dt = await Task.Run(() => AppState.configs.Repo.RecordingFiles.GetLatestBefore(maSoDiemGS, thoiDiemSuKien, tenCamera));
                 DataRow dtr = (dt != null && dt.Rows.Count > 0) ? dt.Rows[0] : null;
                 if (dtr == null)
                 {
                     AppLog.Add(LogType.Warning, LogModule.App, "[XemVideo] Không có file ghi hình cho điểm giám sát", data: new { siteCode = maSoDiemGS, camera = tenCamera, at = thoiDiemSuKien });
-                    MessageBox.Show(Lang.T("Không có file ghi hình của camera này tại thời điểm ") + thoiDiemSuKien.ToString("dd/MM/yyyy HH:mm:ss") + ".", "Xem video", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                    ErrorReporter.Report(Lang.T("Không có file ghi hình của camera này tại thời điểm ") + thoiDiemSuKien.ToString("dd/MM/yyyy HH:mm:ss") + ".");
                     return;
                 }
                 DateTime batDauFile = Convert.ToDateTime(dtr["CreationTime"].ToString());
@@ -138,7 +98,7 @@ namespace STM_KhaiThac_AnNinh.Core
                 AppLog.Add(LogType.Info, LogModule.App, "[XemVideo] Tìm thấy file ghi hình", data: new { file = dtr["Location"].ToString(), start = batDauFile, end = ketThucFile, eventAt = thoiDiemSuKien, second = delta });
                 if (thoiDiemSuKien > ketThucFile.AddSeconds(3))
                 {
-                    MessageBox.Show(Lang.T("Đoạn ghi hình chứa sự kiện lúc ") + thoiDiemSuKien.ToString("HH:mm:ss") + Lang.T(" chưa được lưu (file gần nhất chỉ ghi tới ") + ketThucFile.ToString("HH:mm:ss") + Lang.T("). File ghi hình 15 phút một file, hãy thử lại sau khi file đó ghi xong."), "Xem video", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                    ErrorReporter.Report(Lang.T("Đoạn ghi hình chứa sự kiện lúc ") + thoiDiemSuKien.ToString("HH:mm:ss") + Lang.T(" chưa được lưu (file gần nhất chỉ ghi tới ") + ketThucFile.ToString("HH:mm:ss") + Lang.T("). File ghi hình 15 phút một file, hãy thử lại sau khi file đó ghi xong."));
                     return;
                 }
                 MoVideoTuView100(delta, dtr["Location"].ToString(), maSoDiemGS, tenCamera);
@@ -146,7 +106,7 @@ namespace STM_KhaiThac_AnNinh.Core
             catch (Exception ex)
             {
                 AppLog.Add(LogType.Error, LogModule.App, "[XemVideo] Lỗi khi xem video", ex);
-                MessageBox.Show(ex.Message, "Xem video", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                ErrorReporter.Report(ex.Message);
             }
         }
 
@@ -154,7 +114,7 @@ namespace STM_KhaiThac_AnNinh.Core
         /// <summary>Số giây video phát trước / sau thời điểm xảy ra sự kiện khi bấm "Xem video".</summary>
         public const int VideoTruocSuKienGiay = 7;
         public const int VideoSauSuKienGiay = 10;
-        public async void MoVideoTuView100(double deltatime, string fileVideo, int idGiamSat = -1, string tenCamera = null)
+        public static async void MoVideoTuView100(double deltatime, string fileVideo, int idGiamSat = -1, string tenCamera = null)
         {
             if (!PermissionGuard.Has(PermissionGuard.VideoView)) return;
             try
@@ -166,7 +126,7 @@ namespace STM_KhaiThac_AnNinh.Core
                 if (diemGs != null && !string.IsNullOrWhiteSpace(diemGs.IPMayVMS)) ipView100 = diemGs.IPMayVMS.Trim();
                 else AppLog.Add(LogType.Warning, LogModule.App, "[XemVideo] Không xác định được máy VMS của điểm giám sát, dùng mặc định", data: new { siteId = idGiamSat, camera = tenCamera, ip = ipView100 });
 
-                fileVideo = "http://" + ipView100 + ":" + vmsRecordPort + "/record/" + fileVideo;
+                fileVideo = "http://" + ipView100 + ":" + Configuration.vmsRecordPort + "/record/" + fileVideo;
 
                 fileVideo = fileVideo.Replace(@"\", "/");
 
@@ -178,12 +138,12 @@ namespace STM_KhaiThac_AnNinh.Core
                     fileVideo += "?token=" + Uri.EscapeDataString(token);
                 else
                 {
-                    MessageBox.Show(Lang.T("Không lấy được token đăng nhập máy ghi hình ") + ipView100 + Lang.T(" nên không phát được video (xem chi tiết trong thư mục logs)."), "Xem video", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    ErrorReporter.Report(Lang.T("Không lấy được token đăng nhập máy ghi hình ") + ipView100 + Lang.T(" nên không phát được video (xem chi tiết trong thư mục logs)."));
                     return;
                 }
-                if (!File.Exists(vlcLink))
+                if (!File.Exists(AppState.configs.vlcLink))
                 {
-                    MessageBox.Show(Lang.T("Không tìm thấy trình phát VLC tại: ") + vlcLink, "Xem video", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    ErrorReporter.Report(Lang.T("Không tìm thấy trình phát VLC tại: ") + AppState.configs.vlcLink);
                     return;
                 }
 
@@ -202,11 +162,11 @@ namespace STM_KhaiThac_AnNinh.Core
                 string thamSo = doanCat != null
                     ? "--play-and-exit \"" + doanCat + "\""
                     : tuyChonThoiGian + " \"" + fileVideo + "\"";
-                AppLog.Add(LogType.Info, LogModule.App, "[XemVideo] Mở trình phát VLC", data: new { vlc = vlcLink, exists = File.Exists(vlcLink), ip = ipView100, hasToken = !string.IsNullOrEmpty(token) });
+                AppLog.Add(LogType.Info, LogModule.App, "[XemVideo] Mở trình phát VLC", data: new { vlc = AppState.configs.vlcLink, exists = File.Exists(AppState.configs.vlcLink), ip = ipView100, hasToken = !string.IsNullOrEmpty(token) });
                 Process process = new Process();
                 ProcessStartInfo startInfo = new ProcessStartInfo();
                 startInfo.WindowStyle = ProcessWindowStyle.Hidden;
-                startInfo.WorkingDirectory = Path.GetDirectoryName(vlcLink);
+                startInfo.WorkingDirectory = Path.GetDirectoryName(AppState.configs.vlcLink);
                 startInfo.FileName = "cmd.exe";
                 startInfo.Arguments = "/c vlc.exe " + thamSo;
 
@@ -268,19 +228,19 @@ namespace STM_KhaiThac_AnNinh.Core
         }
 
         /// <summary>Đăng nhập API VMS (POST http://host:10243/vms/get_token) bằng tài khoản trong file cấu hình, trả về token hoặc null nếu không lấy được. Không ghi token/mật khẩu vào log.</summary>
-        string LayTokenVms(string host)
+        static string LayTokenVms(string host)
         {
             try
             {
-                if (string.IsNullOrEmpty(vmsPassword))
+                if (string.IsNullOrEmpty(Configuration.vmsPassword))
                 {
                     AppLog.Add(LogType.Warning, LogModule.App, "[XemVideo] Chưa cấu hình mật khẩu VMS (Hệ thống > Cấu hình CSDL, tab VMS), không lấy được token.");
                     return null;
                 }
 
-                var client = new RestClient("http://" + host + ":" + vmsApiPort) { Timeout = 5000 };
+                var client = new RestClient("http://" + host + ":" + Configuration.vmsApiPort) { Timeout = 5000 };
                 var request = new RestRequest("/vms/get_token", Method.POST);
-                request.AddParameter("application/json", JsonConvert.SerializeObject(new { username = vmsUser, password = vmsPassword }), ParameterType.RequestBody);
+                request.AddParameter("application/json", JsonConvert.SerializeObject(new { username = Configuration.vmsUser, password = Configuration.vmsPassword }), ParameterType.RequestBody);
                 var response = client.Execute(request);
                 if (response.StatusCode != HttpStatusCode.OK || string.IsNullOrEmpty(response.Content))
                 {
@@ -302,102 +262,7 @@ namespace STM_KhaiThac_AnNinh.Core
             }
         }
 
-        public async Task<bool> CheckFileExistsAsync(string url)
-        {
-            var client = new RestClient(url);
-            var request = new RestRequest(Method.HEAD);
-
-            try
-            {
-                var response = await client.ExecuteAsync(request);
-                return response.IsSuccessful && response.StatusCode == System.Net.HttpStatusCode.OK;
-            }
-            catch (Exception)
-            {
-                // Handle exception (e.g., network error)
-                return false;
-            }
-        }
-        public bool SendCutFileRequest(int IDCamera, string view100Server)
-        {
-            bool ret = false;
-            try
-            {
-                var client = new RestSharp.RestClient("http://" + view100Server + ":" + 10243 + "/view100/") { Timeout = 3000 };   // chạy trên luồng giao diện: không để treo khi máy chủ không phản hồi
-                var request = new RestSharp.RestRequest
-                {
-                    Resource = "/cutfile",
-                    Method = RestSharp.Method.POST
-                };
-                string sData = IDCamera.ToString();
-
-                request.AddParameter("text/xml", sData, ParameterType.RequestBody); ;
-                var response = client.Execute(request);
-                if (response.StatusCode == System.Net.HttpStatusCode.OK)
-                {
-                    ret = true;
-                }
-            }
-            catch (Exception ex)
-            {
-                AppLog.Add(LogType.Error, LogModule.App, "Send cut file request error", ex);
-            }
-
-            return ret;
-        }
-
         #region MQTT_Subcriber
-        public void StartMQTT_Subcriber()
-        {
-            try
-            {
-                StopMQTT_Subcriber();
-                AppLog.Add(LogType.Info, LogModule.App, "start MQTT", data: new { serverIP = AppState.configs.thongTinMQTTServer.serverIP.ToString() });
-                AppState.configs.mqtt_Subscriber.ServerIP = AppState.configs.thongTinMQTTServer.serverIP;
-
-                AppState.configs.mqtt_Subscriber.serverPort = AppState.configs.thongTinMQTTServer.serverPort;//1883;
-                AppState.configs.mqtt_Subscriber.NewAIEvent += Mqtt_Subscriber_NewAIEvent;
-                AppState.configs.mqtt_Subscriber.Start();
-
-                AppState.configs.mqtt_Subscriber.Subscribe(LiveEventHub.TopicPlate);
-                AppState.configs.mqtt_Subscriber.Subscribe(LiveEventHub.TopicSecurity);
-                AppState.configs.mqtt_Subscriber.Subscribe(LiveEventHub.TopicFace);
-                AppState.configs.mqtt_Subscriber.Subscribe(LiveEventHub.TopicCamera);
-
-                // kênh trạng thái thiết bị: màn Trạng thái thiết bị tự Start khi mở; đang chạy thì chạy lại theo máy chủ mới
-                MqttClient_Subscriber device = AppState.configs.mqtt_Subscriber_Device;
-                bool deviceDangChay = device.IsStarted;
-                if (deviceDangChay) device.Stop();
-                device.ServerIP = AppState.configs.thongTinMQTTServer.serverIP;
-                device.serverPort = AppState.configs.thongTinMQTTServer.serverPort;//1883;
-                if (deviceDangChay) device.Start();
-            }
-            catch (Exception ex)
-            {
-                AppLog.Add(LogType.Error, LogModule.App, "Lỗi trong StartMQTT_Subcriber", ex);
-            }
-
-        }
-        public void StopMQTT_Subcriber()
-        {
-            AppState.configs.mqtt_Subscriber.NewAIEvent -= Mqtt_Subscriber_NewAIEvent;
-            AppState.configs.mqtt_Subscriber.Stop();
-        }
-
-        public Int64 CountBienSoTucThoi = 0;
-        public List<ObjectResponseLuuLuongSearch> listLuuLuongTucThois = new List<ObjectResponseLuuLuongSearch>();
-        private void Mqtt_Subscriber_NewAIEvent(object sender, string topic, string data)
-        {
-            try
-            {
-                // mỗi màn cảnh báo trực tiếp có hàng đợi và bộ lọc riêng (LiveEventHub)
-                LiveEventHub.Publish(topic, data);
-            }
-            catch (Exception ex)
-            {
-                AppLog.Add(LogType.Error, LogModule.App, "Lỗi trong Mqtt_Subscriber_NewAIEvent", ex);
-            }
-        }
         #endregion
     }
 }

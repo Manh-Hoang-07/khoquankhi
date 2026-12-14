@@ -13,6 +13,7 @@ using MQTTnet.Protocol;
 using STM_KhaiThac_AnNinh.Core;
 using STM_KhaiThac_AnNinh.Core.Common;
 using STM_KhaiThac_AnNinh.Core.Logging;
+using STM_KhaiThac_AnNinh.Integration.Mqtt;
 
 namespace STM_KhaiThac_AnNinh.Integration.Mqtt
 {
@@ -88,7 +89,7 @@ namespace STM_KhaiThac_AnNinh.Integration.Mqtt
         {
             if (string.IsNullOrEmpty(clientID))
             {
-                clientID = "ClientPublisher_" + AppState.configs.GetSyncID();
+                clientID = "ClientPublisher_" + EventSubscription.GetSyncID();
             }
 
             try

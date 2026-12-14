@@ -37,6 +37,7 @@ using STM_AnNinh.Data.Maintenance;
 using STM_AnNinh.Core.Services;
 using STM_AnNinh.Core.Storage;
 using STM_AnNinh.Core.Imaging;
+using STM_AnNinh.Integration.Elastic;
 
 #endregion
 
@@ -452,7 +453,7 @@ namespace STM_AnNinh.Forms.Main
                         }
                     }
 
-                    trangthaiES_Server = AppState.configs.EnsureElasticsearchRunning();
+                    trangthaiES_Server = ElasticWindowsService.EnsureElasticsearchRunning();
                 }
                 catch (Exception ex)
                 {

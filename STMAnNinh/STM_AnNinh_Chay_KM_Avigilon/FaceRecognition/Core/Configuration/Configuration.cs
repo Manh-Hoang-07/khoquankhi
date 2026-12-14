@@ -277,10 +277,6 @@ namespace STM_AnNinh.Core
         public double ptdt_a = 0;
         public double ptdt_b = 0;
 
-        // ElasticSearch service
-        private readonly string Elasticsearch_serviceName = "elasticsearch-service-x64";
-        private readonly int Elasticsearch_serviceTimeOut = 5000;
-
         // các AI được bật theo cấu hình camera
         public bool isCoKM = false;
         public bool isCoBS = false;
