@@ -65,7 +65,7 @@ namespace STM_AnNinh.Cameras
                 };
 
                 ThongTinRequestPose ttRequet = new ThongTinRequestPose();
-                ttRequet.fileanh = fileAnh;
+                ttRequet.fileanh = STM_AnNinh.Integration.Api.AiImage.ForServer(AppState.configs.apiPoseIP, fileAnh);
                 ttRequet.fileanhluu = fileAnh;
                 //modexuly : 0 - pose dung cho vung cam, 1 - phat hien nguoi nga/nam (trên ảnh lớn), 2- phát hiện ngã/nằm sử dụng ảnh người only đã crop
                 ttRequet.modexuly = 1;
@@ -154,7 +154,7 @@ namespace STM_AnNinh.Cameras
                 };
 
                 ThongTinRequestVuKhiChay ttRequet = new ThongTinRequestVuKhiChay();
-                ttRequet.fileanh = fileAnh;
+                ttRequet.fileanh = STM_AnNinh.Integration.Api.AiImage.ForServer(AppState.configs.apiHeadIP, fileAnh);
 
                 ttRequet.rec_gh_x = recGioiHan.X;
                 ttRequet.rec_gh_y = recGioiHan.Y;

@@ -96,7 +96,7 @@ namespace STM_AnNinh.Cameras
 
                 ThongTinRequestKhoiChay ttRequet = new ThongTinRequestKhoiChay();
 
-                ttRequet.fileanh = anhChupYeuCauNDKhoiChay;
+                ttRequet.fileanh = STM_AnNinh.Integration.Api.AiImage.ForServer(AppState.configs.apiVuKhiIP, anhChupYeuCauNDKhoiChay);
 
                 ttRequet.rec_gh_x = recGioiHan.X;
                 ttRequet.rec_gh_y = recGioiHan.Y;

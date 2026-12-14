@@ -533,7 +533,7 @@ namespace STM_AnNinh.Cameras
                     };
 
                     ThongTinRequestFaceEmotion ttRequet = new ThongTinRequestFaceEmotion();
-                    ttRequet.fileanh = fileAnhKM;
+                    ttRequet.fileanh = STM_AnNinh.Integration.Api.AiImage.ForServer(AppState.configs.apiFaceEmotionIP, fileAnhKM);
                     ttRequet.modexuly = modeXuLy;
                     request.AddJsonBody(ttRequet);
 
