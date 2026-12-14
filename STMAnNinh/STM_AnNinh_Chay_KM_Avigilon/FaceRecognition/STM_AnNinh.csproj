@@ -341,7 +341,7 @@
     </Compile>
     <Compile Include="Data\Repository\IoModuleRepository.cs" />
     <Compile Include="Models\Domain\IoModuleObject.cs" />
-    <Compile Include="Core\Configuration\Devices\Configuration.IoModules.cs" />
+    <Compile Include="Core\Configuration\Devices\IoModules.cs" />
     <Compile Include="Forms\Employees\frmDanhSachNguoiCB.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -714,23 +714,23 @@
     <Compile Include="Models\Domain\NhanVien.cs" />
     <Compile Include="Models\Domain\NhanVienCollection.cs" />
     <Compile Include="Core\Configuration\Configuration.cs" />
-    <Compile Include="Core\Configuration\Devices\Configuration.CameraConfig.cs" />
+    <Compile Include="Core\Configuration\Devices\CameraConfig.cs" />
     <Compile Include="Core\Security\TextCrypto.cs" />
     <Compile Include="Core\Services\EmployeeService.cs" />
     <Compile Include="Core\Services\MonitorPointService.cs" />
     <Compile Include="Core\Services\VehicleService.cs" />
     <Compile Include="Core\Services\DoorScheduleService.cs" />
-    <Compile Include="Core\Configuration\General\Configuration.DatabaseConfigFile.cs" />
-    <Compile Include="Core\Configuration\Services\Configuration.ElasticSearch.cs" />
+    <Compile Include="Core\Configuration\General\DatabaseConfigFile.cs" />
+    <Compile Include="Core\Configuration\Services\ElasticSearch.cs" />
     <Compile Include="Core\Plates\PlateFormat.cs" />
-    <Compile Include="Core\Configuration\Devices\Configuration.LuuTru.cs" />
-    <Compile Include="Core\Configuration\Devices\Configuration.Media.cs" />
+    <Compile Include="Core\Configuration\Devices\StorageCleanup.cs" />
+    <Compile Include="Core\Configuration\Devices\Media.cs" />
     <Compile Include="Core\Video\MotionProcessor.cs" />
-    <Compile Include="Core\Configuration\General\Configuration.Options.cs" />
+    <Compile Include="Core\Configuration\General\Options.cs" />
     <Compile Include="Core\Security\AccessManager.cs" />
     <Compile Include="Core\Stores\AppSettingsFile.cs" />
-    <Compile Include="Core\Configuration\General\Configuration.Settings.cs" />
-    <Compile Include="Core\Configuration\General\Configuration.MachineSettings.cs" />
+    <Compile Include="Core\Configuration\General\Settings.cs" />
+    <Compile Include="Core\Configuration\General\MachineSettings.cs" />
     <Compile Include="Core\Ui\UiHelper.cs" />
     <Compile Include="Integration\Notify\NotifyChannels.cs" />
     <Compile Include="Integration\Notify\NotifyQueue.cs" />

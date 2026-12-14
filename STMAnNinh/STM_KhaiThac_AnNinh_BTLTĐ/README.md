@@ -80,7 +80,7 @@ Cùng tên thư mục, cùng cách phân loại ở cả hai app. App không có
 | `Core/Configuration/` | `Configuration.cs` (partial, chỉ chứa các mảnh của class `Configuration`) |
 | `Core/Configuration/General/` | `Settings`, `Options` |
 | `Core/Configuration/Devices/` | `IoModules`, `Media` |
-| `Core/Configuration/Services/` | `Services` |
+| `Core/Configuration/Services/` | `ExternalServices` |
 | `Core/Services/` | nghiệp vụ và danh sách đang dùng: `EmployeeService`, `VehicleService`, `MonitorPointService`, `DoorScheduleService` |
 | `Core/Security/` | `AccessManager` (người dùng, vai trò, quyền, đăng nhập), `TextCrypto` |
 | `Core/Logging/` | `AppLog` (log kỹ thuật), `ActivityLog` (nhật ký thao tác) |
@@ -110,7 +110,7 @@ Namespace của các thư mục con = đường dẫn (ví dụ `Forms/Records/D
 Ngoại lệ có chủ đích:
 - `Program.cs` giữ `STM_KhaiThac_AnNinh`, `Properties/` giữ `STM_KhaiThac_AnNinh.Properties`.
 - `Data/Pg/` giữ namespace `Pg`, `Pg.Crud` (thư viện giống hệt ở các app).
-- File partial cùng một class phải cùng namespace (`Configuration.*.cs` theo `Configuration.cs`).
+- File partial cùng một class phải cùng namespace (các file trong `Core/Configuration/` theo `Configuration.cs`).
 - Mỗi file chỉ `using` đúng các namespace nó cần (C# 7.3 không có `global using`).
 - `Win32` và `frmViewCamera` trùng tên kiểu trong thư viện SilverSea (`SilverSea.Untilities`, `SilverSea.Video.Tools`). File nào `using` cả hai thì thêm alias: `using Win32 = STM_KhaiThac_AnNinh.Core.Common.Win32;`, `using frmViewCamera = STM_KhaiThac_AnNinh.Forms.CameraView.frmViewCamera;`.
 
@@ -120,9 +120,9 @@ Tên resource nhúng của form là `Namespace.TenLop[.vanhoa].resources`, nên 
 
 - Thư mục (mọi cấp): tiếng Anh, theo vai trò.
 - **Phần mới (thư mục, file, class, hàm, biến): đặt tên tiếng Anh** (ví dụ `AppState`, không dùng `DungChung`).
-- Tên file/class tiếng Việt không dấu đang có (`frmBCBienSo`, `NhanVien`, `Configuration.NhanVien`...) giữ nguyên, không đổi hàng loạt; chỉ đổi khi viết lại phần đó.
+- Tên file/class tiếng Việt không dấu đang có (`frmBCBienSo`, `NhanVien`...) giữ nguyên, không đổi hàng loạt; chỉ đổi khi viết lại phần đó.
 - Tiền tố: `frm` = Form, `panel` / `uc` = UserControl. Collection đặt `XxxCollection`.
-- Class lớn chia bằng partial `Lop.ChucNang.cs`, cùng thư mục với file chính và khai báo `<DependentUpon>`; riêng `Configuration` và `ucCamera` chia vào thư mục con nên không khai báo.
+- Class lớn chia bằng partial `Lop.ChucNang.cs`, cùng thư mục với file chính và khai báo `<DependentUpon>`; `ucCamera` chia vào thư mục con nên không khai báo. Riêng `Configuration`: các file trong thư mục con của `Core/Configuration/` chỉ đặt tên theo chức năng (`Options.cs`), không lặp tên class.
 - **Không đặt thư mục trùng tên kiểu** (thư mục là namespace): dùng `CameraView` chứ không `Camera` (kiểu của SilverSea), `Setup` chứ không `Settings` (che `Properties.Settings`), `Admin` chứ không `System` (che namespace `System`).
 - Một file nên dưới khoảng 500-700 dòng; quá thì tách theo chức năng. Hiện còn vượt (không tính Designer):
   `frmBCBienSo` (~2800), `MainForm` (~2350), `frmBCKhuonMat` (~1700), `frmDuLieuHeThong` (~1500), `frmTimNguoiTiepXuc` (~1400),

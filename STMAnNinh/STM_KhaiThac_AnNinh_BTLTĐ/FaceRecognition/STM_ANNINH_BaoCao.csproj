@@ -365,7 +365,7 @@
     <Compile Include="Forms\Setup\Devices\frmBoIOEdit.Designer.cs">
       <DependentUpon>frmBoIOEdit.cs</DependentUpon>
     </Compile>
-    <Compile Include="Core\Configuration\Devices\Configuration.IoModules.cs" />
+    <Compile Include="Core\Configuration\Devices\IoModules.cs" />
     <Compile Include="Core\Localization\Lang.cs" />
     <EmbeddedResource Include="Core\Localization\en.tsv" />
     <Compile Include="Forms\Reports\Security\frmBaoCaoVuViecTracking2.cs">
@@ -870,16 +870,16 @@
     <Compile Include="Models\Domain\NhanVien.cs" />
     <Compile Include="Models\Domain\NhanVienCollection.cs" />
     <Compile Include="Core\Configuration\Configuration.cs" />
-    <Compile Include="Core\Configuration\Devices\Configuration.Media.cs" />
-    <Compile Include="Core\Configuration\General\Configuration.Settings.cs" />
-    <Compile Include="Core\Configuration\General\Configuration.Options.cs" />
+    <Compile Include="Core\Configuration\Devices\Media.cs" />
+    <Compile Include="Core\Configuration\General\Settings.cs" />
+    <Compile Include="Core\Configuration\General\Options.cs" />
     <Compile Include="Core\Security\AccessManager.cs" />
     <Compile Include="Core\Services\EmployeeService.cs" />
     <Compile Include="Core\Services\MonitorPointService.cs" />
     <Compile Include="Core\Services\DoorScheduleService.cs" />
     <Compile Include="Core\Services\VehicleService.cs" />
     <Compile Include="Core\Ui\UiHelper.cs" />
-    <Compile Include="Core\Configuration\Services\Configuration.Services.cs" />
+    <Compile Include="Core\Configuration\Services\ExternalServices.cs" />
     <Compile Include="Forms\Setup\General\frmCauHinhPostgreSQL.cs">
       <SubType>Form</SubType>
     </Compile>

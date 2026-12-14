@@ -79,7 +79,7 @@ Cùng tên thư mục, cùng cách phân loại ở cả hai app. App không có
 | `Models/` | `AI/` · `Domain/` · `Users/` · `Mqtt/` · `Results/` · `Settings/` (DTO cấu hình) · `Files/` |
 | `Core/Configuration/` | `Configuration.cs` (partial, chỉ chứa các mảnh của class `Configuration`) |
 | `Core/Configuration/General/` | `DatabaseConfigFile`, `Settings`, `MachineSettings`, `Options` |
-| `Core/Configuration/Devices/` | `CameraConfig`, `IoModules`, `Media`, `LuuTru` |
+| `Core/Configuration/Devices/` | `CameraConfig`, `IoModules`, `Media`, `StorageCleanup` |
 | `Core/Configuration/Services/` | `ElasticSearch` |
 | `Core/Services/` | nghiệp vụ và danh sách đang dùng: `EmployeeService`, `VehicleService`, `MonitorPointService`, `DoorScheduleService` |
 | `Core/Security/` | `AccessManager` (người dùng, vai trò, quyền, đăng nhập), `TextCrypto` |
@@ -111,7 +111,7 @@ Namespace của các thư mục con = đường dẫn (ví dụ `Forms/Records/D
 Ngoại lệ có chủ đích:
 - `Program.cs` giữ `STM_AnNinh`, `Properties/` giữ `STM_AnNinh.Properties`.
 - `Data/Pg/` giữ nguyên namespace `Pg`, `Pg.Crud`: thư viện này giống hệt ở các app và project test link thẳng vào nó.
-- Các file partial cùng một class phải cùng namespace. `MainForm.*.cs`, `ucCamera.*.cs`, `Configuration.*.cs` theo file chính.
+- Các file partial cùng một class phải cùng namespace. `MainForm.*.cs`, `ucCamera.*.cs`, các file trong `Core/Configuration/` theo `Configuration.cs`.
 - Mỗi file chỉ `using` đúng các namespace nó cần. Từ C# 7.3 (.NET Framework 4.8) không có `global using`.
 
 ## 3. Đặt tên
@@ -120,7 +120,7 @@ Ngoại lệ có chủ đích:
 - **Phần mới (thư mục, file, class, hàm, biến): đặt tên tiếng Anh** (ví dụ `AppState`, không dùng `DungChung`).
 - Tên file/class tiếng Việt không dấu đang có (`ucCamera.BienSo`, `NhanVien`, `frmDanhSachNguoiCB`...) giữ nguyên, không đổi hàng loạt; chỉ đổi khi viết lại phần đó.
 - Tiền tố loại: `frm` = Form, `uc` / `panel` = UserControl. Collection đặt `XxxCollection`.
-- Class lớn chia bằng partial: `Lop.ChucNang.cs` (ví dụ `ucCamera.BienSo.cs`, `Configuration.Options.cs`), cùng thư mục với file chính và khai báo `<DependentUpon>`; riêng `Configuration` và `ucCamera` chia vào thư mục con nên không khai báo.
+- Class lớn chia bằng partial: `Lop.ChucNang.cs` (ví dụ `ucCamera.BienSo.cs`), cùng thư mục với file chính và khai báo `<DependentUpon>`; `ucCamera` chia vào thư mục con nên không khai báo. Riêng `Configuration`: các file trong thư mục con của `Core/Configuration/` chỉ đặt tên theo chức năng (`Options.cs`), không lặp tên class.
 - Một file nên dưới khoảng 500-700 dòng; quá thì tách theo chức năng, không theo số dòng.
   Hiện còn vượt: `frmDuLieuHeThong` (~1300), `CustomizeControls` (~1200, gồm nhiều control, nên mỗi control một file), `frmDanhSachNguoiCB` (~1170), `ucCamera.cs` (~1130), `frmImageSetting` (~1060), `RESTServer` (~980).
 - Thư mục là namespace nên **không đặt trùng tên kiểu**: trong namespace `STM_AnNinh.*`, tên thư mục `Camera` che mất kiểu `Camera` của SilverSea, `Process` che `System.Diagnostics.Process`, `NhanVien` che class `NhanVien`. Vì vậy dùng `Cameras`, `Models/Domain` (không đặt thư mục `NhanVien`), và đặt `AIServer` / `NodeJSServer` trong `Integration/Servers/`. Tương tự: `Forms/Setup` chứ không `Forms/Settings` (che `Properties.Settings`), `Forms/Admin` chứ không `Forms/System` (che namespace `System`).
