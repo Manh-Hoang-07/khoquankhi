@@ -192,6 +192,12 @@ namespace STM_AnNinh.Data.Repository
         {
             p = new Dictionary<string, object> { { "from", f.From }, { "to", f.To } };
             string w = "event_time >= @from and event_time <= @to";
+            // nhóm của người khớp được ghi vào door_not_open_code lúc nhận dạng (cùng cột Khai Thác đang lọc)
+            if (f.Source.Kind == SourceKind.Face && !string.IsNullOrEmpty(f.GroupName))
+            {
+                w += " and door_not_open_code = @group";
+                p["group"] = f.GroupName;
+            }
             if (f.Source.Kind == SourceKind.Ai)
             {
                 w += " and coalesce(is_confirmed_delete, false) = false";

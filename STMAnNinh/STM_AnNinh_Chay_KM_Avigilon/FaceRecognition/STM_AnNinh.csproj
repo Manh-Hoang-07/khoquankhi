@@ -543,31 +543,24 @@
     </Compile>
     <Compile Include="Forms\Main\MainForm.StartStop.cs">
       <DependentUpon>MainForm.cs</DependentUpon>
-      <SubType>Form</SubType>
     </Compile>
     <Compile Include="Forms\Main\MainForm.LuoiCamera.cs">
       <DependentUpon>MainForm.cs</DependentUpon>
-      <SubType>Form</SubType>
     </Compile>
     <Compile Include="Forms\Main\MainForm.HienThiCanhBao.cs">
       <DependentUpon>MainForm.cs</DependentUpon>
-      <SubType>Form</SubType>
     </Compile>
     <Compile Include="Forms\Main\MainForm.HangDoiGiaoDien.cs">
       <DependentUpon>MainForm.cs</DependentUpon>
-      <SubType>Form</SubType>
     </Compile>
     <Compile Include="Forms\Main\MainForm.Mqtt.cs">
       <DependentUpon>MainForm.cs</DependentUpon>
-      <SubType>Form</SubType>
     </Compile>
     <Compile Include="Forms\Main\MainForm.IODevice.cs">
       <DependentUpon>MainForm.cs</DependentUpon>
-      <SubType>Form</SubType>
     </Compile>
     <Compile Include="Forms\Main\MainForm.Reports.cs">
       <DependentUpon>MainForm.cs</DependentUpon>
-      <SubType>Form</SubType>
     </Compile>
     <Compile Include="Forms\Main\MainForm.Menu.cs">
       <DependentUpon>MainForm.cs</DependentUpon>
@@ -575,7 +568,6 @@
     </Compile>
     <Compile Include="Forms\Main\MainForm.Workers.cs">
       <DependentUpon>MainForm.cs</DependentUpon>
-      <SubType>Form</SubType>
     </Compile>
     <Compile Include="Controls\Common\PermissionMatrix.cs">
       <SubType>Component</SubType>
@@ -1093,12 +1085,6 @@
     <EmbeddedResource Include="Forms\Records\Sites\frmDoiTenNhom.vi.resx">
       <DependentUpon>frmDoiTenNhom.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="Forms\Setup\General\frmDuLieuHeThong.en-US.resx">
-      <DependentUpon>frmDuLieuHeThong.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="Forms\Setup\General\frmDuLieuHeThong.vi.resx">
-      <DependentUpon>frmDuLieuHeThong.cs</DependentUpon>
-    </EmbeddedResource>
     <EmbeddedResource Include="Forms\Records\Alerts\frmHienAnhGomNhom.vi.resx">
       <DependentUpon>frmHienAnhGomNhom.cs</DependentUpon>
     </EmbeddedResource>
@@ -1396,9 +1382,6 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Forms\Main\frmQuestion.resx">
       <DependentUpon>frmQuestion.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="Forms\Setup\General\frmDuLieuHeThong.resx">
-      <DependentUpon>frmDuLieuHeThong.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Controls\Panels\FaceInfoPanel_AnNinh.resx">
       <DependentUpon>FaceInfoPanel_AnNinh.cs</DependentUpon>

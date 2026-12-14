@@ -117,635 +117,671 @@
   <resheader name="writer">
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
-  <assembly alias="mscorlib" name="mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089" />
-  <assembly alias="System.Drawing" name="System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" />
+  <data name="&gt;&gt;dataGridViewTextBoxColumn3.Type" xml:space="preserve">
+    <value>System.Windows.Forms.DataGridViewTextBoxColumn, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
   <assembly alias="System.Windows.Forms" name="System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089" />
-  <data name="btnXoaNhom.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
-    <value>NoControl</value>
-  </data>
-  <data name="&gt;&gt;dataGridViewTextBoxColumn2.Name" xml:space="preserve">
-    <value>dataGridViewTextBoxColumn2</value>
-  </data>
-  <data name="btnSuaNhom.Margin" type="System.Windows.Forms.Padding, System.Windows.Forms">
+  <data name="btnThemGhiChu.Margin" type="System.Windows.Forms.Padding, System.Windows.Forms">
     <value>5, 5, 5, 5</value>
   </data>
-  <data name="lblTieuDe.Dock" type="System.Windows.Forms.DockStyle, System.Windows.Forms">
-    <value>Top</value>
+  <data name="&gt;&gt;dateTimeToThu6Column.Type" xml:space="preserve">
+    <value>System.Windows.Forms.DataGridViewTextBoxColumn, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
-  <data name="btnXoaGhiChu.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
+  <assembly alias="mscorlib" name="mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089" />
+  <data name="dataGridViewTextBoxColumn6.MinimumWidth" type="System.Int32, mscorlib">
+    <value>8</value>
+  </data>
+  <assembly alias="System.Drawing" name="System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" />
+  <data name="label9.Location" type="System.Drawing.Point, System.Drawing">
+    <value>0, 0</value>
+  </data>
+  <data name="btnThemGhiChu.Size" type="System.Drawing.Size, System.Drawing">
+    <value>48, 28</value>
+  </data>
+  <data name="dataGridViewTextBoxColumn2.Width" type="System.Int32, mscorlib">
+    <value>60</value>
+  </data>
+  <data name="&gt;&gt;btnThemNhom.Parent" xml:space="preserve">
+    <value>panel1</value>
+  </data>
+  <data name="&gt;&gt;label9.Name" xml:space="preserve">
+    <value>label9</value>
+  </data>
+  <data name="&gt;&gt;TenLichColumn.Name" xml:space="preserve">
+    <value>TenLichColumn</value>
+  </data>
+  <data name="btnThemGhiChu.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
     <value>NoControl</value>
   </data>
-  <data name="&gt;&gt;label13.ZOrder" xml:space="preserve">
+  <data name="&gt;&gt;btnThemGhiChu.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Button, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="listNhom.Size" type="System.Drawing.Size, System.Drawing">
+    <value>758, 344</value>
+  </data>
+  <data name="dataGridViewTextBoxColumn3.MinimumWidth" type="System.Int32, mscorlib">
+    <value>8</value>
+  </data>
+  <data name="dateTimeToThu2Column.MinimumWidth" type="System.Int32, mscorlib">
+    <value>8</value>
+  </data>
+  <data name="&gt;&gt;dateTimeToCNColumn.Type" xml:space="preserve">
+    <value>System.Windows.Forms.DataGridViewTextBoxColumn, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;dateTimeFromThu4Column.Type" xml:space="preserve">
+    <value>System.Windows.Forms.DataGridViewTextBoxColumn, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;tabControl1.ZOrder" xml:space="preserve">
     <value>0</value>
   </data>
-  <data name="dateTimeFromThu7Column.Width" type="System.Int32, mscorlib">
+  <data name="dataGridViewTextBoxColumn10.HeaderText" xml:space="preserve">
+    <value>Stt</value>
+  </data>
+  <data name="dateTimeToThu5Column.Visible" type="System.Boolean, mscorlib">
+    <value>False</value>
+  </data>
+  <data name="btnClose.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+    <value>
+        iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAABGdBTUEAALGPC/xhBQAAACBjSFJNAAB6
+        JgAAgIQAAPoAAACA6AAAdTAAAOpgAAA6mAAAF3CculE8AAAACXBIWXMAAA68AAAOvAGVvHJJAAADUUlE
+        QVQ4T43Tf0jUdxzH8ff8sT8SywmbdLDJxig2XYNlmb9vklyp3QguJMR+UBDl7EsMqSiH7Q8jJIkrw3YV
+        ERQNs4Ss3A5EPVkq0/zRHdY57/x1eurN08t5orvnuO+Xjf25D7z/+PzxerzffD68RURkvUj8Ab1eKSsq
+        qizbv79SKS6uVEpKKk8dPFh56vBhtb47cuTfMqWllYhIVDir5psuXHAOPnyIvb6eoUePeNPYyO9PnuB6
+        9ozR5mbGrFYmWlqYbG3F097OTG8vtYryk4i8Izvi4g50ms38du0aL69fZ+DGDewWC0O3bzPe1YW7uRnX
+        /fuMPnjAWH094w0NTDQ2MnzvXihOJFG+Ejlpq6igu6qK3kuX6K+uxl5Tw9CVK4RPwOnEXVfHuMXCxK1b
+        eO7cYeruXV6dPs37Il9KiohiPXqUrrNn6Tl3jv7Ll3FbrQxdvKgCbx0OPM+f4+3uZuLqVbxmM7O1tQwW
+        FhIXBlJFlGaTic4TJ+g9f55lv5/Q2hqu6moVWBoYYNFm06YZGWG2qgpfaSmvoqP/AxgMvCguZrqjg1Ao
+        xJjZzJtjxzSgpwePorDU0qLe/TdvMqP7gNcJ8RqQFgYyMvjVaGQ1GCQwOIjDZMJZVMRbm40/6urwHjqE
+        7/hxQsEgy+1tzG7+iOHkTzQgW0T5ecsWuvLz1Q5zTU048vJw7trFaEEBHqORGYOBmU2fsjrsZNX5Gt/2
+        z3Glf6EBuWEgMZGOpCRWFxcJ2O04UlIYTk3FnZzMREICU+9GM73pY/5aWWHF1sr811sZy9umAYYwEBtL
+        W3w8UxaLOsVoeTlDkZG4RJgUYeq99QQeN2i/8n0587vT8BRmaN9YIKL8IkKbCN0bNrDU16c+5PzTp0yX
+        lTF35gzLgwNqONj0WO3u35OJd2+OBuyNijppFaFdhE4R+mNjmaupYc3nU0Phs+Z2EfihAt/2JOZzU/B/
+        k82cKVcDtkZG5r/QbQzZROgS4aUIDhGGIyKY1Onw6jYykxCvvrxv22caYMzCXqhfiBFJCC/TutIPdT/2
+        Z6X/OZKTyag+k0l9Ft6cTHzZGfizM1jYqWdx904CRgML+/bQV5A3tyMm5lsRifhnI9dJeByR9P9RaSKy
+        WUSiw8G/Af91SVTLz0EkAAAAAElFTkSuQmCC
+</value>
+  </data>
+  <data name="&gt;&gt;listGhiChu.ZOrder" xml:space="preserve">
+    <value>2</value>
+  </data>
+  <data name="tabPage6.Location" type="System.Drawing.Point, System.Drawing">
+    <value>4, 26</value>
+  </data>
+  <data name="btnXoaGhiChu.ImageAlign" type="System.Drawing.ContentAlignment, System.Drawing">
+    <value>MiddleLeft</value>
+  </data>
+  <data name="tabControl1.TabIndex" type="System.Int32, mscorlib">
+    <value>0</value>
+  </data>
+  <data name="btnClose.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
+    <value>NoControl</value>
+  </data>
+  <data name="dateTimeToThu5Column.MinimumWidth" type="System.Int32, mscorlib">
+    <value>8</value>
+  </data>
+  <data name="btnSuaNhom.Font" type="System.Drawing.Font, System.Drawing">
+    <value>Segoe UI, 9.75pt</value>
+  </data>
+  <data name="lineFooter.TabIndex" type="System.Int32, mscorlib">
+    <value>99</value>
+  </data>
+  <data name="tabPage2.Location" type="System.Drawing.Point, System.Drawing">
+    <value>4, 26</value>
+  </data>
+  <data name="&gt;&gt;dgvNhom.Parent" xml:space="preserve">
+    <value>panel1</value>
+  </data>
+  <data name="btnXoaNhom.Text" xml:space="preserve">
+    <value>Xóa</value>
+  </data>
+  <data name="listNhom.Location" type="System.Drawing.Point, System.Drawing">
+    <value>3, 26</value>
+  </data>
+  <data name="btnSave.TextImageRelation" type="System.Windows.Forms.TextImageRelation, System.Windows.Forms">
+    <value>ImageBeforeText</value>
+  </data>
+  <data name="label9.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
+    <value>NoControl</value>
+  </data>
+  <data name="btnThemNhom.Size" type="System.Drawing.Size, System.Drawing">
+    <value>48, 28</value>
+  </data>
+  <data name="lblTieuDe.Text" xml:space="preserve">
+    <value>DỮ LIỆU HỆ THỐNG</value>
+  </data>
+  <data name="label13.Dock" type="System.Windows.Forms.DockStyle, System.Windows.Forms">
+    <value>Top</value>
+  </data>
+  <data name="&gt;&gt;dgvNhomEdit.Name" xml:space="preserve">
+    <value>dgvNhomEdit</value>
+  </data>
+  <data name="&gt;&gt;panelFooter.ZOrder" xml:space="preserve">
+    <value>1</value>
+  </data>
+  <data name="dataGridViewTextBoxColumn1.HeaderText" xml:space="preserve">
+    <value>Stt</value>
+  </data>
+  <data name="dateTimeFromThu2Column.Width" type="System.Int32, mscorlib">
+    <value>150</value>
+  </data>
+  <data name="label13.Size" type="System.Drawing.Size, System.Drawing">
+    <value>764, 23</value>
+  </data>
+  <data name="dateTimeFromThu6Column.Visible" type="System.Boolean, mscorlib">
+    <value>False</value>
+  </data>
+  <data name="LichCNColumn.HeaderText" xml:space="preserve">
+    <value>Lịch mở cửa</value>
+  </data>
+  <data name="&gt;&gt;btnClose.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Button, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;dateTimeFromThu5Column.Type" xml:space="preserve">
+    <value>System.Windows.Forms.DataGridViewTextBoxColumn, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="btnXoaGhiChu.Font" type="System.Drawing.Font, System.Drawing">
+    <value>Segoe UI, 9.75pt</value>
+  </data>
+  <data name="&gt;&gt;LichThu6Column.Type" xml:space="preserve">
+    <value>System.Windows.Forms.DataGridViewTextBoxColumn, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="LichThu3Column.HeaderText" xml:space="preserve">
+    <value>Lịch mở cửa</value>
+  </data>
+  <data name="dataGridViewTextBoxColumn8.HeaderText" xml:space="preserve">
+    <value>Stt</value>
+  </data>
+  <data name="tabPage6.Text" xml:space="preserve">
+    <value>Danh sách ghi chú xử lý CB</value>
+  </data>
+  <data name="listGhiChu.Location" type="System.Drawing.Point, System.Drawing">
+    <value>3, 26</value>
+  </data>
+  <data name="tabPage6.Size" type="System.Drawing.Size, System.Drawing">
+    <value>778, 419</value>
+  </data>
+  <data name="btnSave.Size" type="System.Drawing.Size, System.Drawing">
+    <value>90, 32</value>
+  </data>
+  <data name="btnSuaGhiChu.Size" type="System.Drawing.Size, System.Drawing">
+    <value>48, 28</value>
+  </data>
+  <data name="&gt;&gt;dateTimeFromThu5Column.Name" xml:space="preserve">
+    <value>dateTimeFromThu5Column</value>
+  </data>
+  <data name="tabPage2.Padding" type="System.Windows.Forms.Padding, System.Windows.Forms">
+    <value>3, 3, 3, 3</value>
+  </data>
+  <data name="&gt;&gt;dateTimeFromThu3Column.Name" xml:space="preserve">
+    <value>dateTimeFromThu3Column</value>
+  </data>
+  <data name="&gt;&gt;LichThu3Column.Type" xml:space="preserve">
+    <value>System.Windows.Forms.DataGridViewTextBoxColumn, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;dgvGhiChuStt.Name" xml:space="preserve">
+    <value>dgvGhiChuStt</value>
+  </data>
+  <data name="btnXoaNhom.TabIndex" type="System.Int32, mscorlib">
+    <value>180</value>
+  </data>
+  <data name="&gt;&gt;btnXoaNhom.ZOrder" xml:space="preserve">
+    <value>4</value>
+  </data>
+  <data name="listGhiChu.ItemHeight" type="System.Int32, mscorlib">
+    <value>17</value>
+  </data>
+  <data name="btnXoaGhiChu.TabIndex" type="System.Int32, mscorlib">
+    <value>180</value>
+  </data>
+  <data name="&gt;&gt;listNhom.Name" xml:space="preserve">
+    <value>listNhom</value>
+  </data>
+  <data name="dateTimeToThu6Column.Width" type="System.Int32, mscorlib">
     <value>150</value>
   </data>
   <data name="&gt;&gt;btnSave.Name" xml:space="preserve">
     <value>btnSave</value>
   </data>
-  <data name="dateTimeFromThu4Column.HeaderText" xml:space="preserve">
-    <value>dateTimeFromThu4Column</value>
-  </data>
-  <data name="&gt;&gt;LichThu6Column.Type" xml:space="preserve">
-    <value>System.Windows.Forms.DataGridViewTextBoxColumn, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </data>
-  <data name="btnSuaGhiChu.ImageAlign" type="System.Drawing.ContentAlignment, System.Drawing">
-    <value>MiddleLeft</value>
-  </data>
-  <data name="$this.Margin" type="System.Windows.Forms.Padding, System.Windows.Forms">
-    <value>4, 4, 4, 4</value>
-  </data>
-  <data name="tabPage6.Size" type="System.Drawing.Size, System.Drawing">
-    <value>778, 419</value>
-  </data>
-  <data name="&gt;&gt;tabPage6.Parent" xml:space="preserve">
-    <value>tabControl1</value>
-  </data>
-  <data name="&gt;&gt;listNhom.Type" xml:space="preserve">
-    <value>System.Windows.Forms.ListBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </data>
-  <data name="tabPage6.Padding" type="System.Windows.Forms.Padding, System.Windows.Forms">
-    <value>3, 3, 3, 3</value>
-  </data>
-  <data name="btnSuaGhiChu.Size" type="System.Drawing.Size, System.Drawing">
-    <value>48, 28</value>
-  </data>
-  <data name="&gt;&gt;dateTimeToThu3Column.Name" xml:space="preserve">
-    <value>dateTimeToThu3Column</value>
-  </data>
-  <data name="dateTimeFromThu2Column.Visible" type="System.Boolean, mscorlib">
-    <value>False</value>
-  </data>
-  <data name="btnXoaGhiChu.Font" type="System.Drawing.Font, System.Drawing">
-    <value>Segoe UI, 9.75pt</value>
-  </data>
   <data name="LichThu6Column.HeaderText" xml:space="preserve">
     <value>Lịch mở cửa</value>
-  </data>
-  <data name="dateTimeToThu7Column.Visible" type="System.Boolean, mscorlib">
-    <value>False</value>
-  </data>
-  <data name="dateTimeFromThu3Column.HeaderText" xml:space="preserve">
-    <value>dateTimeFromThu3Column</value>
-  </data>
-  <data name="&gt;&gt;btnSuaNhom.ZOrder" xml:space="preserve">
-    <value>3</value>
-  </data>
-  <data name="&gt;&gt;dataGridViewTextBoxColumn3.Type" xml:space="preserve">
-    <value>System.Windows.Forms.DataGridViewTextBoxColumn, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </data>
-  <data name="btnXoaGhiChu.TabIndex" type="System.Int32, mscorlib">
-    <value>180</value>
-  </data>
-  <data name="dateTimeToThu7Column.HeaderText" xml:space="preserve">
-    <value>dateTimeToThu7Column</value>
-  </data>
-  <data name="label9.Dock" type="System.Windows.Forms.DockStyle, System.Windows.Forms">
-    <value>Top</value>
-  </data>
-  <data name="&gt;&gt;TenLichColumn.Name" xml:space="preserve">
-    <value>TenLichColumn</value>
-  </data>
-  <data name="dataGridViewTextBoxColumn12.MinimumWidth" type="System.Int32, mscorlib">
-    <value>8</value>
-  </data>
-  <data name="lblTieuDe.Font" type="System.Drawing.Font, System.Drawing">
-    <value>Segoe UI, 9.75pt, style=Bold</value>
-  </data>
-  <data name="&gt;&gt;LichThu7Column.Type" xml:space="preserve">
-    <value>System.Windows.Forms.DataGridViewTextBoxColumn, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </data>
-  <data name="dataGridViewTextBoxColumn8.HeaderText" xml:space="preserve">
-    <value>Stt</value>
-  </data>
-  <data name="&gt;&gt;btnSuaNhom.Type" xml:space="preserve">
-    <value>System.Windows.Forms.Button, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </data>
-  <data name="$this.Font" type="System.Drawing.Font, System.Drawing">
-    <value>Segoe UI, 9.75pt</value>
-  </data>
-  <data name="dateTimeToThu4Column.Width" type="System.Int32, mscorlib">
-    <value>150</value>
-  </data>
-  <data name="LichThu4Column.MinimumWidth" type="System.Int32, mscorlib">
-    <value>8</value>
-  </data>
-  <data name="btnClose.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
-    <value>
-        iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAABGdBTUEAALGPC/xhBQAAACBjSFJNAAB6
-        JgAAgIQAAPoAAACA6AAAdTAAAOpgAAA6mAAAF3CculE8AAAACXBIWXMAAA68AAAOvAGVvHJJAAADPElE
-        QVQ4T42TbUhTURzGT770IUlNKHFQUoRRmkJq5vsSRfMtAkNEzEIhynRISEUZqw+KSBKVoqURgmL4Clla
-        gqiTdJKva2O15Tad080tp9NUtD397x1EH3vggQP3Pr//c885l3FyZ8zrilAoKszMFBdmZYlF2dliUU6O
-        uDg3V1x87Rrv23l5f50RHp5DMRc+THLvfvRIJWtrg7y1FcqODnzv6sKPd++g+fABut5ezPX1Qd/fj4WB
-        ARiGhmCamEC1SPSWsnvYOU/PK6PPnuHLixeYrKnBTF0d5K9eQfn6NealUmgJoGluhq6lBXM0YL69HXoa
-        oG5qsnsy5svOMFYkKS3FWFkZJioqMF1ZCXlVFZRPn4KTTaWCtrYW8wTVNzTA8OYNFhsb8fXOHRxkLIiF
-        MCbqy8+H9N49jN+/j+knT6Clysrych6wrlDA0NMD49gY9M+fw0htl6urIUtNBTUIYmEE6M3IwOjNm5h4
-        8ACbVivsu7vQUBNOGzMzWJNI+LVtdhbL1NRSUICvrq7/ABITMZKdjaXhYdjtdszRlO/Xr/OhjfFxGEQi
-        bNAmcrLW18MkOIRv3l4OQDgHiIzE5/R07GxtwSaTQUGNVJmZWKfJP+n7jVevwnLjBuz0fHNoEMsnjkAd
-        cMwBiCHAx8BASJOT+Qnm7m4oEhKgSkqCLiUFBgKbqKHJ7zh21CrsqL7BcvYUNBGnHYA4DuDri2F/f+ys
-        rcEml0MREgJ1WBi0AQHQe3tjca8rlvyO4vf2NrYlA1g5H4y5hFAHIJED7N+PQS8vLNJRcdKVlEDp7AwN
-        Y1ggLx5wh62znX+2/rAEKxfCYUiNdBxjCgE+0UuD5DEPD2xMTfEbufL+PZYKC2G+exebshk+vNXdyU+3
-        pkXBeCnWAbjk4lLUR+Eh8ih5mtqY6SLtWix8iNOuVgPb41L6dn+sxIXAejEG5ow4ByDY2Tl5ROBjl1BY
-        Sp4kK8hqJycsCAQwCnxgoiPjdt4SetIBSI+GPFW46saYN/cz7Ss4LHg5HR3xazY2CjphFBaE0TDS2hIT
-        CSt5NV6ItQvxsKUnYvVyGqZSEszn3NxuUdaJA3DaRw4iR/yH6eqwE2RXxhj7A/91SVRXcDfWAAAAAElF
-        TkSuQmCC
-</value>
-  </data>
-  <data name="dateTimeToThu2Column.Visible" type="System.Boolean, mscorlib">
-    <value>False</value>
-  </data>
-  <data name="&gt;&gt;btnXoaGhiChu.Parent" xml:space="preserve">
-    <value>panel2</value>
-  </data>
-  <data name="&gt;&gt;lblTieuDe.Type" xml:space="preserve">
-    <value>System.Windows.Forms.Label, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </data>
-  <data name="TrangThaiColumn.MinimumWidth" type="System.Int32, mscorlib">
-    <value>8</value>
-  </data>
-  <data name="&gt;&gt;tabPage2.ZOrder" xml:space="preserve">
-    <value>1</value>
-  </data>
-  <data name="&gt;&gt;dataGridViewTextBoxColumn3.Name" xml:space="preserve">
-    <value>dataGridViewTextBoxColumn3</value>
-  </data>
-  <data name="dateTimeToCNColumn.Visible" type="System.Boolean, mscorlib">
-    <value>False</value>
-  </data>
-  <data name="&gt;&gt;btnSave.Parent" xml:space="preserve">
-    <value>$this</value>
-  </data>
-  <data name="&gt;&gt;LichThu5Column.Name" xml:space="preserve">
-    <value>LichThu5Column</value>
-  </data>
-  <data name="dateTimeFromThu2Column.Width" type="System.Int32, mscorlib">
-    <value>150</value>
-  </data>
-  <data name="dateTimeFromThu5Column.MinimumWidth" type="System.Int32, mscorlib">
-    <value>8</value>
-  </data>
-  <data name="&gt;&gt;LichThu2Column.Type" xml:space="preserve">
-    <value>System.Windows.Forms.DataGridViewTextBoxColumn, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </data>
-  <data name="&gt;&gt;dateTimeFromThu4Column.Name" xml:space="preserve">
-    <value>dateTimeFromThu4Column</value>
-  </data>
-  <data name="&gt;&gt;dateTimeToThu2Column.Type" xml:space="preserve">
-    <value>System.Windows.Forms.DataGridViewTextBoxColumn, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </data>
-  <data name="&gt;&gt;listGhiChu.Parent" xml:space="preserve">
-    <value>panel2</value>
-  </data>
-  <data name="&gt;&gt;dataGridViewTextBoxColumn1.Name" xml:space="preserve">
-    <value>dataGridViewTextBoxColumn1</value>
-  </data>
-  <data name="&gt;&gt;dateTimeToThu3Column.Type" xml:space="preserve">
-    <value>System.Windows.Forms.DataGridViewTextBoxColumn, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </data>
-  <data name="dataGridViewTextBoxColumn3.HeaderText" xml:space="preserve">
-    <value>Stt</value>
-  </data>
-  <data name="&gt;&gt;$this.Name" xml:space="preserve">
-    <value>frmDuLieuHeThong</value>
-  </data>
-  <data name="btnSuaGhiChu.Font" type="System.Drawing.Font, System.Drawing">
-    <value>Segoe UI, 9.75pt</value>
-  </data>
-  <data name="btnXoaNhom.Size" type="System.Drawing.Size, System.Drawing">
-    <value>48, 28</value>
-  </data>
-  <data name="dateTimeFromThu4Column.MinimumWidth" type="System.Int32, mscorlib">
-    <value>8</value>
-  </data>
-  <data name="btnXoaNhom.TabIndex" type="System.Int32, mscorlib">
-    <value>180</value>
-  </data>
-  <data name="btnSave.Text" xml:space="preserve">
-    <value>Lưu</value>
-  </data>
-  <data name="&gt;&gt;LichCNColumn.Type" xml:space="preserve">
-    <value>System.Windows.Forms.DataGridViewTextBoxColumn, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </data>
-  <data name="dataGridViewTextBoxColumn10.HeaderText" xml:space="preserve">
-    <value>Stt</value>
-  </data>
-  <data name="&gt;&gt;dateTimeFromThu2Column.Type" xml:space="preserve">
-    <value>System.Windows.Forms.DataGridViewTextBoxColumn, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </data>
-  <data name="TenLichColumn.HeaderText" xml:space="preserve">
-    <value>Tên lịch</value>
-  </data>
-  <data name="dateTimeToThu4Column.HeaderText" xml:space="preserve">
-    <value>dateTimeToThu4Column</value>
-  </data>
-  <data name="btnThemGhiChu.ImageAlign" type="System.Drawing.ContentAlignment, System.Drawing">
-    <value>MiddleLeft</value>
-  </data>
-  <data name="btnSuaNhom.Size" type="System.Drawing.Size, System.Drawing">
-    <value>48, 28</value>
-  </data>
-  <data name="LichThu4Column.HeaderText" xml:space="preserve">
-    <value>Lịch mở cửa</value>
-  </data>
-  <data name="label9.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
-    <value>NoControl</value>
-  </data>
-  <data name="btnThemNhom.ImageAlign" type="System.Drawing.ContentAlignment, System.Drawing">
-    <value>MiddleLeft</value>
-  </data>
-  <data name="dataGridViewTextBoxColumn6.HeaderText" xml:space="preserve">
-    <value>Stt</value>
-  </data>
-  <data name="listGhiChu.ItemHeight" type="System.Int32, mscorlib">
-    <value>17</value>
-  </data>
-  <data name="&gt;&gt;tabPage2.Type" xml:space="preserve">
-    <value>System.Windows.Forms.TabPage, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </data>
-  <data name="dateTimeFromThu5Column.HeaderText" xml:space="preserve">
-    <value>dateTimeFromThu5Column</value>
-  </data>
-  <data name="listGhiChu.TabIndex" type="System.Int32, mscorlib">
-    <value>176</value>
-  </data>
-  <data name="&gt;&gt;listGhiChu.Type" xml:space="preserve">
-    <value>System.Windows.Forms.ListBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </data>
-  <data name="&gt;&gt;btnThemNhom.Parent" xml:space="preserve">
-    <value>panel1</value>
-  </data>
-  <data name="label13.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
-    <value>NoControl</value>
-  </data>
-  <data name="&gt;&gt;dataGridViewTextBoxColumn10.Name" xml:space="preserve">
-    <value>dataGridViewTextBoxColumn10</value>
-  </data>
-  <data name="listNhom.TabIndex" type="System.Int32, mscorlib">
-    <value>176</value>
-  </data>
-  <data name="btnSave.Location" type="System.Drawing.Point, System.Drawing">
-    <value>612, 491</value>
-  </data>
-  <data name="&gt;&gt;dateTimeFromThu5Column.Type" xml:space="preserve">
-    <value>System.Windows.Forms.DataGridViewTextBoxColumn, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </data>
-  <data name="label9.Location" type="System.Drawing.Point, System.Drawing">
-    <value>0, 0</value>
-  </data>
-  <data name="btnSuaNhom.Text" xml:space="preserve">
-    <value>Sửa</value>
-  </data>
-  <data name="&gt;&gt;dateTimeToThu6Column.Name" xml:space="preserve">
-    <value>dateTimeToThu6Column</value>
-  </data>
-  <data name="dataGridViewTextBoxColumn3.Width" type="System.Int32, mscorlib">
-    <value>60</value>
-  </data>
-  <data name="LichCNColumn.HeaderText" xml:space="preserve">
-    <value>Lịch mở cửa</value>
-  </data>
-  <data name="lblTieuDe.TextAlign" type="System.Drawing.ContentAlignment, System.Drawing">
-    <value>MiddleCenter</value>
-  </data>
-  <data name="&gt;&gt;btnThemGhiChu.Type" xml:space="preserve">
-    <value>System.Windows.Forms.Button, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </data>
-  <data name="btnXoaGhiChu.Size" type="System.Drawing.Size, System.Drawing">
-    <value>48, 28</value>
-  </data>
-  <data name="&gt;&gt;tabPage6.Type" xml:space="preserve">
-    <value>System.Windows.Forms.TabPage, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </data>
-  <data name="&gt;&gt;TenLichColumn.Type" xml:space="preserve">
-    <value>System.Windows.Forms.DataGridViewTextBoxColumn, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </data>
-  <data name="btnThemNhom.Font" type="System.Drawing.Font, System.Drawing">
-    <value>Segoe UI, 9.75pt</value>
-  </data>
-  <data name="dateTimeFromThu3Column.Visible" type="System.Boolean, mscorlib">
-    <value>False</value>
-  </data>
-  <data name="btnXoaNhom.ImageAlign" type="System.Drawing.ContentAlignment, System.Drawing">
-    <value>MiddleLeft</value>
-  </data>
-  <data name="&gt;&gt;dataGridViewTextBoxColumn6.Name" xml:space="preserve">
-    <value>dataGridViewTextBoxColumn6</value>
-  </data>
-  <data name="&gt;&gt;dateTimeToThu7Column.Type" xml:space="preserve">
-    <value>System.Windows.Forms.DataGridViewTextBoxColumn, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </data>
-  <data name="dataGridViewTextBoxColumn3.MinimumWidth" type="System.Int32, mscorlib">
-    <value>8</value>
-  </data>
-  <data name="LichThu5Column.HeaderText" xml:space="preserve">
-    <value>Lịch mở cửa</value>
-  </data>
-  <data name="$this.AutoScaleDimensions" type="System.Drawing.SizeF, System.Drawing">
-    <value>7, 17</value>
-  </data>
-  <data name="dateTimeToCNColumn.Width" type="System.Int32, mscorlib">
-    <value>150</value>
-  </data>
-  <data name="lblTieuDe.Size" type="System.Drawing.Size, System.Drawing">
-    <value>808, 33</value>
-  </data>
-  <data name="btnThemGhiChu.TabIndex" type="System.Int32, mscorlib">
-    <value>178</value>
-  </data>
-  <data name="&gt;&gt;btnXoaNhom.ZOrder" xml:space="preserve">
-    <value>4</value>
-  </data>
-  <data name="&gt;&gt;panel2.Parent" xml:space="preserve">
-    <value>tabPage6</value>
-  </data>
-  <data name="&gt;&gt;panel2.ZOrder" xml:space="preserve">
-    <value>0</value>
-  </data>
-  <data name="label9.Font" type="System.Drawing.Font, System.Drawing">
-    <value>Segoe UI, 9.75pt, style=Bold</value>
-  </data>
-  <data name="dateTimeToThu3Column.MinimumWidth" type="System.Int32, mscorlib">
-    <value>8</value>
-  </data>
-  <data name="&gt;&gt;dateTimeFromThu6Column.Type" xml:space="preserve">
-    <value>System.Windows.Forms.DataGridViewTextBoxColumn, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </data>
-  <data name="btnClose.Text" xml:space="preserve">
-    <value>Đóng</value>
-  </data>
-  <data name="&gt;&gt;btnSuaGhiChu.Parent" xml:space="preserve">
-    <value>panel2</value>
-  </data>
-  <data name="dataGridViewTextBoxColumn14.Width" type="System.Int32, mscorlib">
-    <value>60</value>
-  </data>
-  <data name="dateTimeToThu3Column.Visible" type="System.Boolean, mscorlib">
-    <value>False</value>
-  </data>
-  <data name="label9.TabIndex" type="System.Int32, mscorlib">
-    <value>126</value>
-  </data>
-  <data name="btnSave.Size" type="System.Drawing.Size, System.Drawing">
-    <value>90, 32</value>
-  </data>
-  <data name="dateTimeToThu4Column.MinimumWidth" type="System.Int32, mscorlib">
-    <value>8</value>
-  </data>
-  <data name="&gt;&gt;btnXoaNhom.Type" xml:space="preserve">
-    <value>System.Windows.Forms.Button, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </data>
-  <data name="TenLichColumn.Width" type="System.Int32, mscorlib">
-    <value>150</value>
-  </data>
-  <data name="IDColumn.Visible" type="System.Boolean, mscorlib">
-    <value>False</value>
   </data>
   <data name="panel1.Anchor" type="System.Windows.Forms.AnchorStyles, System.Windows.Forms">
     <value>Top, Left, Right</value>
   </data>
-  <data name="btnSuaNhom.ImageAlign" type="System.Drawing.ContentAlignment, System.Drawing">
-    <value>MiddleLeft</value>
+  <data name="dateTimeFromThu3Column.Visible" type="System.Boolean, mscorlib">
+    <value>False</value>
   </data>
-  <data name="btnThemGhiChu.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
-    <value>NoControl</value>
+  <data name="&gt;&gt;LichThu7Column.Type" xml:space="preserve">
+    <value>System.Windows.Forms.DataGridViewTextBoxColumn, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="dateTimeToCNColumn.Width" type="System.Int32, mscorlib">
+    <value>150</value>
+  </data>
+  <data name="btnSuaNhom.TabIndex" type="System.Int32, mscorlib">
+    <value>179</value>
+  </data>
+  <data name="LichThu2Column.MinimumWidth" type="System.Int32, mscorlib">
+    <value>8</value>
+  </data>
+  <data name="&gt;&gt;dgvNhomStt.Name" xml:space="preserve">
+    <value>dgvNhomStt</value>
+  </data>
+  <data name="&gt;&gt;btnClose.Name" xml:space="preserve">
+    <value>btnClose</value>
+  </data>
+  <data name="&gt;&gt;lblCount.Parent" xml:space="preserve">
+    <value>panelFooter</value>
+  </data>
+  <data name="&gt;&gt;dgvGhiChuEdit.Name" xml:space="preserve">
+    <value>dgvGhiChuEdit</value>
+  </data>
+  <data name="btnThemGhiChu.Location" type="System.Drawing.Point, System.Drawing">
+    <value>3, 374</value>
+  </data>
+  <data name="&gt;&gt;IDColumn.Type" xml:space="preserve">
+    <value>System.Windows.Forms.DataGridViewTextBoxColumn, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;dgvNhomName.Name" xml:space="preserve">
+    <value>dgvNhomName</value>
+  </data>
+  <data name="&gt;&gt;lblTieuDe.Name" xml:space="preserve">
+    <value>lblTieuDe</value>
+  </data>
+  <data name="dateTimeToThu7Column.Width" type="System.Int32, mscorlib">
+    <value>150</value>
+  </data>
+  <data name="tabControl1.Size" type="System.Drawing.Size, System.Drawing">
+    <value>786, 449</value>
   </data>
   <data name="TrangThaiColumn.HeaderText" xml:space="preserve">
     <value>Trạng thái</value>
   </data>
-  <data name="&gt;&gt;dateTimeFromCNColumn.Type" xml:space="preserve">
+  <data name="&gt;&gt;dateTimeFromThu7Column.Type" xml:space="preserve">
     <value>System.Windows.Forms.DataGridViewTextBoxColumn, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
-  <data name="btnClose.TabIndex" type="System.Int32, mscorlib">
-    <value>3</value>
+  <data name="&gt;&gt;dgvNhomEdit.Type" xml:space="preserve">
+    <value>System.Windows.Forms.DataGridViewImageColumn, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
-  <data name="panel1.TabIndex" type="System.Int32, mscorlib">
-    <value>297</value>
-  </data>
-  <data name="label13.TextAlign" type="System.Drawing.ContentAlignment, System.Drawing">
-    <value>MiddleCenter</value>
-  </data>
-  <data name="&gt;&gt;panel1.ZOrder" xml:space="preserve">
-    <value>0</value>
-  </data>
-  <data name="btnSuaGhiChu.Location" type="System.Drawing.Point, System.Drawing">
-    <value>51, 374</value>
-  </data>
-  <data name="dateTimeToThu2Column.Width" type="System.Int32, mscorlib">
+  <data name="dateTimeToThu4Column.Width" type="System.Int32, mscorlib">
     <value>150</value>
   </data>
-  <data name="dateTimeToThu4Column.Visible" type="System.Boolean, mscorlib">
-    <value>False</value>
+  <data name="&gt;&gt;lineFooter.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Panel, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
-  <data name="label9.TextAlign" type="System.Drawing.ContentAlignment, System.Drawing">
-    <value>MiddleCenter</value>
-  </data>
-  <data name="TenLichColumn.MinimumWidth" type="System.Int32, mscorlib">
-    <value>8</value>
-  </data>
-  <data name="&gt;&gt;dateTimeToThu2Column.Name" xml:space="preserve">
-    <value>dateTimeToThu2Column</value>
-  </data>
-  <data name="btnThemNhom.Location" type="System.Drawing.Point, System.Drawing">
-    <value>3, 374</value>
-  </data>
-  <data name="dataGridViewTextBoxColumn10.Width" type="System.Int32, mscorlib">
-    <value>60</value>
-  </data>
-  <data name="&gt;&gt;TrangThaiColumn.Type" xml:space="preserve">
+  <data name="&gt;&gt;dataGridViewTextBoxColumn14.Type" xml:space="preserve">
     <value>System.Windows.Forms.DataGridViewTextBoxColumn, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
-  <data name="&gt;&gt;label13.Type" xml:space="preserve">
-    <value>System.Windows.Forms.Label, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  <data name="&gt;&gt;tabControl1.Type" xml:space="preserve">
+    <value>System.Windows.Forms.TabControl, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
-  <data name="tabPage6.Text" xml:space="preserve">
-    <value>Danh sách ghi chú xử lý CB</value>
-  </data>
-  <data name="listGhiChu.Size" type="System.Drawing.Size, System.Drawing">
-    <value>758, 344</value>
-  </data>
-  <data name="panel1.Size" type="System.Drawing.Size, System.Drawing">
-    <value>766, 407</value>
-  </data>
-  <data name="dateTimeToThu5Column.MinimumWidth" type="System.Int32, mscorlib">
-    <value>8</value>
-  </data>
-  <data name="dataGridViewTextBoxColumn2.Width" type="System.Int32, mscorlib">
-    <value>60</value>
-  </data>
-  <data name="&gt;&gt;LichCNColumn.Name" xml:space="preserve">
-    <value>LichCNColumn</value>
-  </data>
-  <data name="dateTimeFromCNColumn.Width" type="System.Int32, mscorlib">
-    <value>150</value>
-  </data>
-  <data name="dateTimeFromThu7Column.HeaderText" xml:space="preserve">
-    <value>dateTimeFromThu7Column</value>
-  </data>
-  <data name="btnSuaGhiChu.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
-    <value>NoControl</value>
-  </data>
-  <data name="$this.StartPosition" type="System.Windows.Forms.FormStartPosition, System.Windows.Forms">
-    <value>CenterScreen</value>
-  </data>
-  <data name="dataGridViewTextBoxColumn6.Width" type="System.Int32, mscorlib">
-    <value>60</value>
-  </data>
-  <data name="$this.ClientSize" type="System.Drawing.Size, System.Drawing">
-    <value>808, 531</value>
-  </data>
-  <data name="&gt;&gt;dateTimeFromCNColumn.Name" xml:space="preserve">
+  <data name="dateTimeFromCNColumn.HeaderText" xml:space="preserve">
     <value>dateTimeFromCNColumn</value>
   </data>
-  <data name="btnThemNhom.Text" xml:space="preserve">
-    <value>Thêm</value>
+  <data name="dateTimeToThu7Column.Visible" type="System.Boolean, mscorlib">
+    <value>False</value>
   </data>
-  <data name="label13.TabIndex" type="System.Int32, mscorlib">
-    <value>126</value>
+  <data name="IDColumn.HeaderText" xml:space="preserve">
+    <value>IDColumn</value>
+  </data>
+  <data name="&gt;&gt;dateTimeToThu7Column.Type" xml:space="preserve">
+    <value>System.Windows.Forms.DataGridViewTextBoxColumn, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;tabPage2.Name" xml:space="preserve">
     <value>tabPage2</value>
   </data>
+  <data name="dataGridViewTextBoxColumn14.HeaderText" xml:space="preserve">
+    <value>Stt</value>
+  </data>
+  <data name="dateTimeFromThu2Column.MinimumWidth" type="System.Int32, mscorlib">
+    <value>8</value>
+  </data>
+  <data name="label9.Size" type="System.Drawing.Size, System.Drawing">
+    <value>764, 23</value>
+  </data>
+  <data name="&gt;&gt;label13.ZOrder" xml:space="preserve">
+    <value>2</value>
+  </data>
+  <data name="dataGridViewTextBoxColumn6.HeaderText" xml:space="preserve">
+    <value>Stt</value>
+  </data>
+  <data name="dateTimeFromThu3Column.MinimumWidth" type="System.Int32, mscorlib">
+    <value>8</value>
+  </data>
+  <data name="TenLichColumn.Width" type="System.Int32, mscorlib">
+    <value>150</value>
+  </data>
+  <data name="&gt;&gt;btnXoaNhom.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Button, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="dateTimeToThu5Column.HeaderText" xml:space="preserve">
+    <value>dateTimeToThu5Column</value>
+  </data>
+  <data name="&gt;&gt;dataGridViewTextBoxColumn3.Name" xml:space="preserve">
+    <value>dataGridViewTextBoxColumn3</value>
+  </data>
+  <data name="&gt;&gt;listGhiChu.Parent" xml:space="preserve">
+    <value>panel2</value>
+  </data>
+  <data name="label13.Location" type="System.Drawing.Point, System.Drawing">
+    <value>0, 0</value>
+  </data>
+  <data name="$this.ClientSize" type="System.Drawing.Size, System.Drawing">
+    <value>808, 531</value>
+  </data>
+  <data name="lblCount.Location" type="System.Drawing.Point, System.Drawing">
+    <value>16, 15</value>
+  </data>
+  <data name="&gt;&gt;label9.ZOrder" xml:space="preserve">
+    <value>2</value>
+  </data>
+  <data name="label9.Text" xml:space="preserve">
+    <value>DANH SÁCH NHÓM</value>
+  </data>
+  <data name="&gt;&gt;LichThu2Column.Name" xml:space="preserve">
+    <value>LichThu2Column</value>
+  </data>
+  <data name="IDColumn.MinimumWidth" type="System.Int32, mscorlib">
+    <value>8</value>
+  </data>
+  <data name="btnThemNhom.TabIndex" type="System.Int32, mscorlib">
+    <value>178</value>
+  </data>
+  <data name="btnSuaNhom.Margin" type="System.Windows.Forms.Padding, System.Windows.Forms">
+    <value>5, 5, 5, 5</value>
+  </data>
+  <data name="dataGridViewTextBoxColumn3.Width" type="System.Int32, mscorlib">
+    <value>60</value>
+  </data>
+  <data name="&gt;&gt;listNhom.ZOrder" xml:space="preserve">
+    <value>2</value>
+  </data>
+  <data name="&gt;&gt;tabPage6.Type" xml:space="preserve">
+    <value>System.Windows.Forms.TabPage, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;tabPage2.Parent" xml:space="preserve">
+    <value>tabControl1</value>
+  </data>
+  <data name="dateTimeToThu5Column.Width" type="System.Int32, mscorlib">
+    <value>150</value>
+  </data>
+  <data name="&gt;&gt;dgvGhiChu.Type" xml:space="preserve">
+    <value>System.Windows.Forms.DataGridView, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;dgvGhiChu.Name" xml:space="preserve">
+    <value>dgvGhiChu</value>
+  </data>
+  <data name="TrangThaiColumn.MinimumWidth" type="System.Int32, mscorlib">
+    <value>8</value>
+  </data>
+  <data name="dgvNhom.TabIndex" type="System.Int32, mscorlib">
+    <value>2</value>
+  </data>
+  <data name="&gt;&gt;btnClose.Parent" xml:space="preserve">
+    <value>panelFooter</value>
+  </data>
+  <data name="&gt;&gt;dateTimeToThu5Column.Type" xml:space="preserve">
+    <value>System.Windows.Forms.DataGridViewTextBoxColumn, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="panel1.TabIndex" type="System.Int32, mscorlib">
+    <value>297</value>
+  </data>
+  <data name="&gt;&gt;listNhom.Type" xml:space="preserve">
+    <value>System.Windows.Forms.ListBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;btnSave.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Button, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="dateTimeFromThu6Column.HeaderText" xml:space="preserve">
+    <value>dateTimeFromThu6Column</value>
+  </data>
+  <data name="&gt;&gt;panel2.Name" xml:space="preserve">
+    <value>panel2</value>
+  </data>
+  <data name="label13.TabIndex" type="System.Int32, mscorlib">
+    <value>126</value>
+  </data>
+  <data name="listGhiChu.Size" type="System.Drawing.Size, System.Drawing">
+    <value>758, 344</value>
+  </data>
+  <data name="btnClose.Font" type="System.Drawing.Font, System.Drawing">
+    <value>Segoe UI, 12pt, style=Bold</value>
+  </data>
+  <data name="btnThemNhom.Margin" type="System.Windows.Forms.Padding, System.Windows.Forms">
+    <value>5, 5, 5, 5</value>
+  </data>
+  <data name="&gt;&gt;btnXoaGhiChu.Name" xml:space="preserve">
+    <value>btnXoaGhiChu</value>
+  </data>
+  <data name="dateTimeToThu3Column.MinimumWidth" type="System.Int32, mscorlib">
+    <value>8</value>
+  </data>
+  <data name="dgvGhiChuDelete.HeaderText" xml:space="preserve">
+    <value />
+  </data>
+  <data name="tabPage6.TabIndex" type="System.Int32, mscorlib">
+    <value>5</value>
+  </data>
+  <data name="btnXoaNhom.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
+    <value>NoControl</value>
+  </data>
+  <data name="&gt;&gt;tabControl1.Name" xml:space="preserve">
+    <value>tabControl1</value>
+  </data>
+  <data name="&gt;&gt;btnThemNhom.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Button, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="btnSuaGhiChu.ImageAlign" type="System.Drawing.ContentAlignment, System.Drawing">
+    <value>MiddleLeft</value>
+  </data>
+  <data name="LichThu5Column.MinimumWidth" type="System.Int32, mscorlib">
+    <value>8</value>
+  </data>
+  <data name="dateTimeToThu4Column.Visible" type="System.Boolean, mscorlib">
+    <value>False</value>
+  </data>
+  <data name="panelFooter.Location" type="System.Drawing.Point, System.Drawing">
+    <value>16, 512</value>
+  </data>
+  <data name="&gt;&gt;dateTimeToThu2Column.Type" xml:space="preserve">
+    <value>System.Windows.Forms.DataGridViewTextBoxColumn, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="btnSuaNhom.ImageAlign" type="System.Drawing.ContentAlignment, System.Drawing">
+    <value>MiddleLeft</value>
+  </data>
+  <data name="tabPage2.TabIndex" type="System.Int32, mscorlib">
+    <value>1</value>
+  </data>
   <data name="btnSave.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
     <value>NoControl</value>
   </data>
-  <data name="&gt;&gt;dataGridViewTextBoxColumn8.Type" xml:space="preserve">
+  <data name="dateTimeFromThu7Column.HeaderText" xml:space="preserve">
+    <value>dateTimeFromThu7Column</value>
+  </data>
+  <data name="btnClose.TabIndex" type="System.Int32, mscorlib">
+    <value>3</value>
+  </data>
+  <data name="dataGridViewTextBoxColumn10.MinimumWidth" type="System.Int32, mscorlib">
+    <value>8</value>
+  </data>
+  <data name="&gt;&gt;LichThu7Column.Name" xml:space="preserve">
+    <value>LichThu7Column</value>
+  </data>
+  <data name="&gt;&gt;dataGridViewTextBoxColumn10.Name" xml:space="preserve">
+    <value>dataGridViewTextBoxColumn10</value>
+  </data>
+  <data name="&gt;&gt;dataGridViewTextBoxColumn1.Type" xml:space="preserve">
+    <value>System.Windows.Forms.DataGridViewTextBoxColumn, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;dateTimeFromCNColumn.Type" xml:space="preserve">
+    <value>System.Windows.Forms.DataGridViewTextBoxColumn, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;dgvGhiChuName.Name" xml:space="preserve">
+    <value>dgvGhiChuName</value>
+  </data>
+  <data name="dgvNhomStt.Width" type="System.Int32, mscorlib">
+    <value>60</value>
+  </data>
+  <data name="btnSave.Font" type="System.Drawing.Font, System.Drawing">
+    <value>Segoe UI, 12pt, style=Bold</value>
+  </data>
+  <data name="dateTimeFromThu2Column.HeaderText" xml:space="preserve">
+    <value>dateTimeFromThu2Column</value>
+  </data>
+  <data name="btnXoaGhiChu.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
+    <value>NoControl</value>
+  </data>
+  <data name="btnXoaGhiChu.Text" xml:space="preserve">
+    <value>Xóa</value>
+  </data>
+  <data name="btnThemNhom.ImageAlign" type="System.Drawing.ContentAlignment, System.Drawing">
+    <value>MiddleLeft</value>
+  </data>
+  <data name="dataGridViewTextBoxColumn3.HeaderText" xml:space="preserve">
+    <value>Stt</value>
+  </data>
+  <data name="dgvNhom.ColumnHeadersHeight" type="System.Int32, mscorlib">
+    <value>32</value>
+  </data>
+  <data name="label9.Font" type="System.Drawing.Font, System.Drawing">
+    <value>Segoe UI, 9.75pt, style=Bold</value>
+  </data>
+  <data name="&gt;&gt;dgvNhom.ZOrder" xml:space="preserve">
+    <value>0</value>
+  </data>
+  <data name="dgvNhomStt.HeaderText" xml:space="preserve">
+    <value>STT</value>
+  </data>
+  <data name="dgvGhiChu.Location" type="System.Drawing.Point, System.Drawing">
+    <value>0, 48</value>
+  </data>
+  <data name="dateTimeToCNColumn.HeaderText" xml:space="preserve">
+    <value>dateTimeToCNColumn</value>
+  </data>
+  <data name="&gt;&gt;btnThemGhiChu.Parent" xml:space="preserve">
+    <value>panel2</value>
+  </data>
+  <data name="dgvNhomName.HeaderText" xml:space="preserve">
+    <value>Tên nhóm</value>
+  </data>
+  <data name="dateTimeFromThu6Column.MinimumWidth" type="System.Int32, mscorlib">
+    <value>8</value>
+  </data>
+  <data name="&gt;&gt;LichThu3Column.Name" xml:space="preserve">
+    <value>LichThu3Column</value>
+  </data>
+  <data name="panel2.TabIndex" type="System.Int32, mscorlib">
+    <value>303</value>
+  </data>
+  <data name="&gt;&gt;LichThu4Column.Name" xml:space="preserve">
+    <value>LichThu4Column</value>
+  </data>
+  <data name="&gt;&gt;label9.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Label, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;TrangThaiColumn.Type" xml:space="preserve">
+    <value>System.Windows.Forms.DataGridViewTextBoxColumn, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="btnSuaNhom.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
+    <value>NoControl</value>
+  </data>
+  <data name="btnXoaGhiChu.Margin" type="System.Windows.Forms.Padding, System.Windows.Forms">
+    <value>5, 5, 5, 5</value>
+  </data>
+  <data name="&gt;&gt;panel1.Name" xml:space="preserve">
+    <value>panel1</value>
+  </data>
+  <data name="&gt;&gt;LichCNColumn.Name" xml:space="preserve">
+    <value>LichCNColumn</value>
+  </data>
+  <data name="&gt;&gt;tabPage2.Type" xml:space="preserve">
+    <value>System.Windows.Forms.TabPage, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="$this.Margin" type="System.Windows.Forms.Padding, System.Windows.Forms">
+    <value>4, 4, 4, 4</value>
+  </data>
+  <data name="btnXoaNhom.Size" type="System.Drawing.Size, System.Drawing">
+    <value>48, 28</value>
+  </data>
+  <data name="dateTimeFromThu3Column.HeaderText" xml:space="preserve">
+    <value>dateTimeFromThu3Column</value>
+  </data>
+  <data name="&gt;&gt;lineFooter.Name" xml:space="preserve">
+    <value>lineFooter</value>
+  </data>
+  <data name="$this.Font" type="System.Drawing.Font, System.Drawing">
+    <value>Segoe UI, 9.75pt</value>
+  </data>
+  <data name="&gt;&gt;dgvNhomStt.Type" xml:space="preserve">
+    <value>System.Windows.Forms.DataGridViewTextBoxColumn, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="LichThu4Column.MinimumWidth" type="System.Int32, mscorlib">
+    <value>8</value>
+  </data>
+  <data name="&gt;&gt;dataGridViewTextBoxColumn1.Name" xml:space="preserve">
+    <value>dataGridViewTextBoxColumn1</value>
+  </data>
+  <data name="dataGridViewTextBoxColumn1.Width" type="System.Int32, mscorlib">
+    <value>35</value>
+  </data>
+  <data name="btnSuaGhiChu.Location" type="System.Drawing.Point, System.Drawing">
+    <value>51, 374</value>
+  </data>
+  <data name="btnSave.FlatStyle" type="System.Windows.Forms.FlatStyle, System.Windows.Forms">
+    <value>Flat</value>
+  </data>
+  <data name="dateTimeFromThu7Column.Visible" type="System.Boolean, mscorlib">
+    <value>False</value>
+  </data>
+  <data name="btnThemGhiChu.Text" xml:space="preserve">
+    <value>Thêm</value>
+  </data>
+  <data name="&gt;&gt;panelFooter.Parent" xml:space="preserve">
+    <value>$this</value>
+  </data>
+  <data name="&gt;&gt;dateTimeFromThu6Column.Type" xml:space="preserve">
+    <value>System.Windows.Forms.DataGridViewTextBoxColumn, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;panel2.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Panel, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="dgvNhomDelete.Width" type="System.Int32, mscorlib">
+    <value>40</value>
+  </data>
+  <data name="dateTimeToThu2Column.Width" type="System.Int32, mscorlib">
+    <value>150</value>
+  </data>
+  <data name="btnXoaNhom.Margin" type="System.Windows.Forms.Padding, System.Windows.Forms">
+    <value>5, 5, 5, 5</value>
+  </data>
+  <data name="&gt;&gt;IDColumn.Name" xml:space="preserve">
+    <value>IDColumn</value>
+  </data>
+  <data name="dgvNhomDelete.HeaderText" xml:space="preserve">
+    <value />
+  </data>
+  <data name="&gt;&gt;dataGridViewTextBoxColumn14.Name" xml:space="preserve">
+    <value>dataGridViewTextBoxColumn14</value>
+  </data>
+  <data name="IDColumn.Visible" type="System.Boolean, mscorlib">
+    <value>False</value>
+  </data>
+  <data name="&gt;&gt;dataGridViewTextBoxColumn6.Type" xml:space="preserve">
     <value>System.Windows.Forms.DataGridViewTextBoxColumn, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="btnXoaNhom.Font" type="System.Drawing.Font, System.Drawing">
     <value>Segoe UI, 9.75pt</value>
   </data>
-  <data name="&gt;&gt;dateTimeFromThu5Column.Name" xml:space="preserve">
-    <value>dateTimeFromThu5Column</value>
-  </data>
-  <data name="btnXoaGhiChu.Margin" type="System.Windows.Forms.Padding, System.Windows.Forms">
-    <value>5, 5, 5, 5</value>
-  </data>
-  <data name="&gt;&gt;listGhiChu.ZOrder" xml:space="preserve">
-    <value>2</value>
-  </data>
-  <data name="&gt;&gt;btnSuaGhiChu.ZOrder" xml:space="preserve">
-    <value>3</value>
-  </data>
-  <data name="btnThemNhom.TabIndex" type="System.Int32, mscorlib">
-    <value>178</value>
-  </data>
-  <data name="btnSuaNhom.Font" type="System.Drawing.Font, System.Drawing">
-    <value>Segoe UI, 9.75pt</value>
-  </data>
-  <data name="&gt;&gt;tabPage2.Parent" xml:space="preserve">
-    <value>tabControl1</value>
-  </data>
-  <data name="&gt;&gt;dataGridViewTextBoxColumn12.Type" xml:space="preserve">
-    <value>System.Windows.Forms.DataGridViewTextBoxColumn, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </data>
-  <data name="tabControl1.Location" type="System.Drawing.Point, System.Drawing">
-    <value>12, 36</value>
-  </data>
-  <data name="tabControl1.Size" type="System.Drawing.Size, System.Drawing">
-    <value>786, 449</value>
-  </data>
-  <data name="listNhom.Size" type="System.Drawing.Size, System.Drawing">
-    <value>758, 344</value>
-  </data>
-  <data name="&gt;&gt;tabPage6.ZOrder" xml:space="preserve">
-    <value>2</value>
-  </data>
-  <data name="&gt;&gt;dateTimeToThu7Column.Name" xml:space="preserve">
-    <value>dateTimeToThu7Column</value>
-  </data>
-  <data name="&gt;&gt;panel2.Name" xml:space="preserve">
-    <value>panel2</value>
-  </data>
-  <data name="btnSuaGhiChu.TabIndex" type="System.Int32, mscorlib">
-    <value>179</value>
-  </data>
-  <data name="&gt;&gt;panel1.Type" xml:space="preserve">
-    <value>System.Windows.Forms.Panel, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </data>
-  <data name="&gt;&gt;LichThu4Column.Name" xml:space="preserve">
-    <value>LichThu4Column</value>
-  </data>
-  <data name="&gt;&gt;btnThemNhom.Type" xml:space="preserve">
-    <value>System.Windows.Forms.Button, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </data>
-  <data name="dataGridViewTextBoxColumn10.MinimumWidth" type="System.Int32, mscorlib">
-    <value>8</value>
-  </data>
-  <data name="dateTimeFromThu6Column.Width" type="System.Int32, mscorlib">
+  <data name="dateTimeFromThu3Column.Width" type="System.Int32, mscorlib">
     <value>150</value>
-  </data>
-  <data name="lblTieuDe.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
-    <value>NoControl</value>
-  </data>
-  <data name="&gt;&gt;dataGridViewTextBoxColumn2.Type" xml:space="preserve">
-    <value>System.Windows.Forms.DataGridViewTextBoxColumn, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </data>
-  <data name="lblTieuDe.Location" type="System.Drawing.Point, System.Drawing">
-    <value>0, 0</value>
-  </data>
-  <data name="dateTimeToThu7Column.MinimumWidth" type="System.Int32, mscorlib">
-    <value>8</value>
-  </data>
-  <data name="dataGridViewTextBoxColumn1.HeaderText" xml:space="preserve">
-    <value>Stt</value>
-  </data>
-  <data name="panel2.TabIndex" type="System.Int32, mscorlib">
-    <value>303</value>
-  </data>
-  <data name="&gt;&gt;dateTimeFromThu7Column.Name" xml:space="preserve">
-    <value>dateTimeFromThu7Column</value>
-  </data>
-  <data name="&gt;&gt;LichThu5Column.Type" xml:space="preserve">
-    <value>System.Windows.Forms.DataGridViewTextBoxColumn, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </data>
-  <data name="panel2.Location" type="System.Drawing.Point, System.Drawing">
-    <value>6, 6</value>
-  </data>
-  <data name="label9.Text" xml:space="preserve">
-    <value>DANH SÁCH NHÓM</value>
-  </data>
-  <data name="dateTimeToThu6Column.MinimumWidth" type="System.Int32, mscorlib">
-    <value>8</value>
-  </data>
-  <data name="dateTimeToThu2Column.HeaderText" xml:space="preserve">
-    <value>dateTimeToThu2Column</value>
-  </data>
-  <data name="&gt;&gt;dataGridViewTextBoxColumn12.Name" xml:space="preserve">
-    <value>dataGridViewTextBoxColumn12</value>
   </data>
   <data name="&gt;&gt;btnSuaGhiChu.Type" xml:space="preserve">
     <value>System.Windows.Forms.Button, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
-  <data name="&gt;&gt;btnClose.Type" xml:space="preserve">
-    <value>System.Windows.Forms.Button, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  <data name="&gt;&gt;LichThu4Column.Type" xml:space="preserve">
+    <value>System.Windows.Forms.DataGridViewTextBoxColumn, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
-  <data name="&gt;&gt;btnXoaNhom.Name" xml:space="preserve">
-    <value>btnXoaNhom</value>
-  </data>
-  <data name="&gt;&gt;$this.Type" xml:space="preserve">
-    <value>System.Windows.Forms.Form, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </data>
-  <data name="&gt;&gt;btnThemNhom.Name" xml:space="preserve">
-    <value>btnThemNhom</value>
-  </data>
-  <data name="&gt;&gt;btnSuaNhom.Parent" xml:space="preserve">
-    <value>panel1</value>
-  </data>
-  <data name="&gt;&gt;panel2.Type" xml:space="preserve">
-    <value>System.Windows.Forms.Panel, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </data>
-  <data name="&gt;&gt;lblTieuDe.ZOrder" xml:space="preserve">
-    <value>0</value>
-  </data>
-  <data name="&gt;&gt;dateTimeFromThu6Column.Name" xml:space="preserve">
-    <value>dateTimeFromThu6Column</value>
-  </data>
-  <data name="tabPage6.TabIndex" type="System.Int32, mscorlib">
-    <value>5</value>
-  </data>
-  <data name="label9.Size" type="System.Drawing.Size, System.Drawing">
-    <value>764, 23</value>
+  <data name="dateTimeToThu2Column.Visible" type="System.Boolean, mscorlib">
+    <value>False</value>
   </data>
   <data name="$this.Icon" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
     <value>
@@ -1473,275 +1509,35 @@
         AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=
 </value>
   </data>
-  <data name="&gt;&gt;dataGridViewTextBoxColumn14.Name" xml:space="preserve">
-    <value>dataGridViewTextBoxColumn14</value>
-  </data>
-  <data name="dateTimeToCNColumn.HeaderText" xml:space="preserve">
-    <value>dateTimeToCNColumn</value>
-  </data>
-  <data name="btnSuaGhiChu.Text" xml:space="preserve">
-    <value>Sửa</value>
-  </data>
-  <data name="&gt;&gt;tabControl1.ZOrder" xml:space="preserve">
-    <value>3</value>
-  </data>
-  <data name="dataGridViewTextBoxColumn8.MinimumWidth" type="System.Int32, mscorlib">
-    <value>8</value>
-  </data>
-  <data name="&gt;&gt;btnXoaGhiChu.Type" xml:space="preserve">
-    <value>System.Windows.Forms.Button, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </data>
-  <data name="dateTimeFromThu3Column.MinimumWidth" type="System.Int32, mscorlib">
-    <value>8</value>
-  </data>
-  <data name="btnClose.Size" type="System.Drawing.Size, System.Drawing">
-    <value>90, 32</value>
-  </data>
-  <data name="&gt;&gt;panel1.Name" xml:space="preserve">
-    <value>panel1</value>
-  </data>
-  <data name="dateTimeFromThu6Column.Visible" type="System.Boolean, mscorlib">
-    <value>False</value>
-  </data>
-  <data name="dateTimeFromCNColumn.MinimumWidth" type="System.Int32, mscorlib">
-    <value>8</value>
-  </data>
-  <data name="&gt;&gt;LichThu3Column.Name" xml:space="preserve">
-    <value>LichThu3Column</value>
-  </data>
-  <data name="LichThu3Column.HeaderText" xml:space="preserve">
-    <value>Lịch mở cửa</value>
-  </data>
-  <data name="&gt;&gt;label9.Name" xml:space="preserve">
-    <value>label9</value>
-  </data>
-  <data name="listNhom.Location" type="System.Drawing.Point, System.Drawing">
-    <value>3, 26</value>
-  </data>
-  <data name="&gt;&gt;btnXoaNhom.Parent" xml:space="preserve">
-    <value>panel1</value>
-  </data>
-  <data name="tabPage2.Text" xml:space="preserve">
-    <value>Danh sách Nhóm</value>
-  </data>
-  <data name="label13.Font" type="System.Drawing.Font, System.Drawing">
-    <value>Segoe UI, 9.75pt, style=Bold</value>
-  </data>
-  <data name="LichThu7Column.HeaderText" xml:space="preserve">
-    <value>Lịch mở cửa</value>
-  </data>
-  <data name="&gt;&gt;label13.Name" xml:space="preserve">
-    <value>label13</value>
-  </data>
-  <data name="&gt;&gt;dateTimeToThu5Column.Type" xml:space="preserve">
-    <value>System.Windows.Forms.DataGridViewTextBoxColumn, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </data>
-  <data name="tabPage2.TabIndex" type="System.Int32, mscorlib">
-    <value>1</value>
-  </data>
-  <data name="dataGridViewTextBoxColumn12.Width" type="System.Int32, mscorlib">
+  <data name="dataGridViewTextBoxColumn14.Width" type="System.Int32, mscorlib">
     <value>60</value>
   </data>
-  <data name="panel2.Anchor" type="System.Windows.Forms.AnchorStyles, System.Windows.Forms">
-    <value>Top, Left, Right</value>
-  </data>
-  <data name="&gt;&gt;dateTimeToCNColumn.Name" xml:space="preserve">
-    <value>dateTimeToCNColumn</value>
-  </data>
-  <data name="&gt;&gt;panel1.Parent" xml:space="preserve">
-    <value>tabPage2</value>
-  </data>
-  <data name="panel2.Size" type="System.Drawing.Size, System.Drawing">
-    <value>766, 407</value>
-  </data>
-  <data name="LichThu6Column.MinimumWidth" type="System.Int32, mscorlib">
-    <value>8</value>
-  </data>
-  <data name="&gt;&gt;btnSuaGhiChu.Name" xml:space="preserve">
-    <value>btnSuaGhiChu</value>
-  </data>
-  <data name="&gt;&gt;label13.Parent" xml:space="preserve">
-    <value>panel2</value>
-  </data>
-  <data name="btnThemGhiChu.Font" type="System.Drawing.Font, System.Drawing">
-    <value>Segoe UI, 9.75pt</value>
-  </data>
-  <data name="btnThemGhiChu.Margin" type="System.Windows.Forms.Padding, System.Windows.Forms">
-    <value>5, 5, 5, 5</value>
+  <data name="&gt;&gt;lblCount.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Label, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;dateTimeFromThu3Column.Type" xml:space="preserve">
     <value>System.Windows.Forms.DataGridViewTextBoxColumn, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
-  <data name="btnSave.TabIndex" type="System.Int32, mscorlib">
-    <value>4</value>
+  <data name="&gt;&gt;label13.Parent" xml:space="preserve">
+    <value>panel2</value>
+  </data>
+  <data name="dateTimeToThu3Column.Width" type="System.Int32, mscorlib">
+    <value>150</value>
+  </data>
+  <data name="dateTimeFromThu4Column.MinimumWidth" type="System.Int32, mscorlib">
+    <value>8</value>
+  </data>
+  <data name="&gt;&gt;dateTimeToThu3Column.Type" xml:space="preserve">
+    <value>System.Windows.Forms.DataGridViewTextBoxColumn, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="dataGridViewTextBoxColumn8.Width" type="System.Int32, mscorlib">
     <value>60</value>
   </data>
-  <data name="btnThemNhom.Margin" type="System.Windows.Forms.Padding, System.Windows.Forms">
-    <value>5, 5, 5, 5</value>
-  </data>
-  <data name="&gt;&gt;label9.Parent" xml:space="preserve">
-    <value>panel1</value>
-  </data>
-  <data name="btnThemNhom.Size" type="System.Drawing.Size, System.Drawing">
-    <value>48, 28</value>
-  </data>
-  <data name="btnClose.FlatStyle" type="System.Windows.Forms.FlatStyle, System.Windows.Forms">
-    <value>Flat</value>
-  </data>
-  <data name="dateTimeToThu3Column.HeaderText" xml:space="preserve">
-    <value>dateTimeToThu3Column</value>
-  </data>
-  <data name="IDColumn.HeaderText" xml:space="preserve">
-    <value>IDColumn</value>
-  </data>
-  <data name="dataGridViewTextBoxColumn2.HeaderText" xml:space="preserve">
-    <value>Stt</value>
-  </data>
-  <data name="&gt;&gt;LichThu2Column.Name" xml:space="preserve">
-    <value>LichThu2Column</value>
-  </data>
-  <data name="LichThu5Column.MinimumWidth" type="System.Int32, mscorlib">
+  <data name="dateTimeToThu6Column.MinimumWidth" type="System.Int32, mscorlib">
     <value>8</value>
   </data>
-  <data name="&gt;&gt;dateTimeFromThu3Column.Name" xml:space="preserve">
-    <value>dateTimeFromThu3Column</value>
-  </data>
-  <data name="&gt;&gt;lblTieuDe.Name" xml:space="preserve">
-    <value>lblTieuDe</value>
-  </data>
-  <data name="dateTimeFromThu3Column.Width" type="System.Int32, mscorlib">
-    <value>150</value>
-  </data>
-  <data name="dataGridViewTextBoxColumn1.Width" type="System.Int32, mscorlib">
-    <value>35</value>
-  </data>
-  <data name="dateTimeFromThu6Column.HeaderText" xml:space="preserve">
-    <value>dateTimeFromThu6Column</value>
-  </data>
-  <data name="dateTimeFromThu5Column.Width" type="System.Int32, mscorlib">
-    <value>150</value>
-  </data>
-  <data name="&gt;&gt;btnClose.Parent" xml:space="preserve">
-    <value>$this</value>
-  </data>
-  <data name="panel1.Location" type="System.Drawing.Point, System.Drawing">
-    <value>6, 6</value>
-  </data>
-  <data name="tabPage2.Location" type="System.Drawing.Point, System.Drawing">
-    <value>4, 26</value>
-  </data>
-  <data name="dateTimeToCNColumn.MinimumWidth" type="System.Int32, mscorlib">
-    <value>8</value>
-  </data>
-  <data name="&gt;&gt;IDColumn.Type" xml:space="preserve">
-    <value>System.Windows.Forms.DataGridViewTextBoxColumn, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </data>
-  <data name="&gt;&gt;IDColumn.Name" xml:space="preserve">
-    <value>IDColumn</value>
-  </data>
-  <data name="&gt;&gt;dateTimeFromThu2Column.Name" xml:space="preserve">
-    <value>dateTimeFromThu2Column</value>
-  </data>
-  <data name="btnThemGhiChu.Size" type="System.Drawing.Size, System.Drawing">
-    <value>48, 28</value>
-  </data>
-  <data name="btnSuaNhom.TabIndex" type="System.Int32, mscorlib">
-    <value>179</value>
-  </data>
-  <data name="dateTimeToThu7Column.Width" type="System.Int32, mscorlib">
-    <value>150</value>
-  </data>
-  <data name="btnSave.Font" type="System.Drawing.Font, System.Drawing">
-    <value>Segoe UI, 12pt, style=Bold</value>
-  </data>
-  <data name="&gt;&gt;listGhiChu.Name" xml:space="preserve">
-    <value>listGhiChu</value>
-  </data>
-  <data name="&gt;&gt;btnSave.ZOrder" xml:space="preserve">
-    <value>1</value>
-  </data>
-  <data name="btnSave.TextImageRelation" type="System.Windows.Forms.TextImageRelation, System.Windows.Forms">
-    <value>ImageBeforeText</value>
-  </data>
-  <data name="listNhom.ItemHeight" type="System.Int32, mscorlib">
-    <value>17</value>
-  </data>
-  <data name="&gt;&gt;dataGridViewTextBoxColumn6.Type" xml:space="preserve">
-    <value>System.Windows.Forms.DataGridViewTextBoxColumn, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </data>
-  <data name="tabPage6.Location" type="System.Drawing.Point, System.Drawing">
-    <value>4, 26</value>
-  </data>
-  <data name="&gt;&gt;btnXoaGhiChu.Name" xml:space="preserve">
-    <value>btnXoaGhiChu</value>
-  </data>
-  <data name="tabPage2.Size" type="System.Drawing.Size, System.Drawing">
-    <value>778, 419</value>
-  </data>
-  <data name="dateTimeFromThu2Column.MinimumWidth" type="System.Int32, mscorlib">
-    <value>8</value>
-  </data>
-  <data name="&gt;&gt;tabControl1.Name" xml:space="preserve">
-    <value>tabControl1</value>
-  </data>
-  <data name="&gt;&gt;LichThu7Column.Name" xml:space="preserve">
-    <value>LichThu7Column</value>
-  </data>
-  <data name="dataGridViewTextBoxColumn14.MinimumWidth" type="System.Int32, mscorlib">
-    <value>8</value>
-  </data>
-  <data name="&gt;&gt;dateTimeToThu5Column.Name" xml:space="preserve">
-    <value>dateTimeToThu5Column</value>
-  </data>
-  <data name="dateTimeFromCNColumn.Visible" type="System.Boolean, mscorlib">
-    <value>False</value>
-  </data>
-  <data name="dateTimeToThu5Column.Width" type="System.Int32, mscorlib">
-    <value>150</value>
-  </data>
-  <data name="dateTimeFromCNColumn.HeaderText" xml:space="preserve">
-    <value>dateTimeFromCNColumn</value>
-  </data>
-  <data name="btnClose.TextImageRelation" type="System.Windows.Forms.TextImageRelation, System.Windows.Forms">
-    <value>ImageBeforeText</value>
-  </data>
-  <data name="btnClose.Location" type="System.Drawing.Point, System.Drawing">
-    <value>708, 491</value>
-  </data>
-  <data name="dateTimeFromThu4Column.Visible" type="System.Boolean, mscorlib">
-    <value>False</value>
-  </data>
-  <data name="dataGridViewTextBoxColumn14.HeaderText" xml:space="preserve">
-    <value>Stt</value>
-  </data>
-  <data name="tabPage2.Padding" type="System.Windows.Forms.Padding, System.Windows.Forms">
-    <value>3, 3, 3, 3</value>
-  </data>
-  <data name="&gt;&gt;dateTimeToThu6Column.Type" xml:space="preserve">
-    <value>System.Windows.Forms.DataGridViewTextBoxColumn, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </data>
-  <data name="label13.Size" type="System.Drawing.Size, System.Drawing">
-    <value>764, 23</value>
-  </data>
-  <data name="&gt;&gt;tabControl1.Parent" xml:space="preserve">
-    <value>$this</value>
-  </data>
-  <data name="btnXoaNhom.Margin" type="System.Windows.Forms.Padding, System.Windows.Forms">
-    <value>5, 5, 5, 5</value>
-  </data>
-  <data name="&gt;&gt;listNhom.ZOrder" xml:space="preserve">
-    <value>2</value>
-  </data>
-  <data name="&gt;&gt;dateTimeFromThu7Column.Type" xml:space="preserve">
-    <value>System.Windows.Forms.DataGridViewTextBoxColumn, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </data>
-  <data name="&gt;&gt;dateTimeToThu4Column.Type" xml:space="preserve">
-    <value>System.Windows.Forms.DataGridViewTextBoxColumn, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </data>
-  <data name="dateTimeToThu6Column.Visible" type="System.Boolean, mscorlib">
-    <value>False</value>
+  <data name="&gt;&gt;btnSuaNhom.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Button, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;btnThemGhiChu.Name" xml:space="preserve">
     <value>btnThemGhiChu</value>
@@ -1749,230 +1545,620 @@
   <data name="btnSuaNhom.Location" type="System.Drawing.Point, System.Drawing">
     <value>51, 374</value>
   </data>
-  <data name="label13.Dock" type="System.Windows.Forms.DockStyle, System.Windows.Forms">
-    <value>Top</value>
+  <data name="btnClose.Location" type="System.Drawing.Point, System.Drawing">
+    <value>708, 491</value>
   </data>
-  <data name="lblTieuDe.Text" xml:space="preserve">
-    <value>DỮ LIỆU HỆ THỐNG</value>
-  </data>
-  <data name="$this.Text" xml:space="preserve">
-    <value>Dữ liệu hệ thống</value>
-  </data>
-  <data name="LichThu3Column.MinimumWidth" type="System.Int32, mscorlib">
-    <value>8</value>
-  </data>
-  <data name="&gt;&gt;btnThemGhiChu.Parent" xml:space="preserve">
-    <value>panel2</value>
-  </data>
-  <data name="dateTimeFromThu2Column.HeaderText" xml:space="preserve">
-    <value>dateTimeFromThu2Column</value>
-  </data>
-  <data name="dateTimeToThu6Column.Width" type="System.Int32, mscorlib">
-    <value>150</value>
-  </data>
-  <data name="&gt;&gt;btnXoaGhiChu.ZOrder" xml:space="preserve">
-    <value>4</value>
-  </data>
-  <data name="&gt;&gt;LichThu3Column.Type" xml:space="preserve">
-    <value>System.Windows.Forms.DataGridViewTextBoxColumn, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </data>
-  <data name="&gt;&gt;LichThu6Column.Name" xml:space="preserve">
-    <value>LichThu6Column</value>
-  </data>
-  <data name="&gt;&gt;LichThu4Column.Type" xml:space="preserve">
-    <value>System.Windows.Forms.DataGridViewTextBoxColumn, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </data>
-  <data name="LichThu2Column.HeaderText" xml:space="preserve">
-    <value>Lịch mở cửa</value>
-  </data>
-  <data name="dateTimeFromThu4Column.Width" type="System.Int32, mscorlib">
-    <value>150</value>
-  </data>
-  <data name="dataGridViewTextBoxColumn2.MinimumWidth" type="System.Int32, mscorlib">
-    <value>8</value>
-  </data>
-  <data name="dateTimeToThu2Column.MinimumWidth" type="System.Int32, mscorlib">
-    <value>8</value>
-  </data>
-  <data name="btnClose.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
-    <value>NoControl</value>
-  </data>
-  <data name="btnThemNhom.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
-    <value>NoControl</value>
-  </data>
-  <data name="&gt;&gt;dataGridViewTextBoxColumn1.Type" xml:space="preserve">
-    <value>System.Windows.Forms.DataGridViewTextBoxColumn, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </data>
-  <data name="&gt;&gt;label9.Type" xml:space="preserve">
-    <value>System.Windows.Forms.Label, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </data>
-  <data name="btnSuaGhiChu.Margin" type="System.Windows.Forms.Padding, System.Windows.Forms">
-    <value>5, 5, 5, 5</value>
-  </data>
-  <data name="lblTieuDe.TabIndex" type="System.Int32, mscorlib">
-    <value>128</value>
-  </data>
-  <data name="btnXoaNhom.Location" type="System.Drawing.Point, System.Drawing">
-    <value>99, 374</value>
-  </data>
-  <data name="LichThu7Column.MinimumWidth" type="System.Int32, mscorlib">
-    <value>8</value>
-  </data>
-  <data name="dateTimeFromThu7Column.Visible" type="System.Boolean, mscorlib">
-    <value>False</value>
-  </data>
-  <data name="&gt;&gt;lblTieuDe.Parent" xml:space="preserve">
-    <value>$this</value>
-  </data>
-  <data name="dateTimeToThu5Column.HeaderText" xml:space="preserve">
-    <value>dateTimeToThu5Column</value>
-  </data>
-  <data name="&gt;&gt;dataGridViewTextBoxColumn10.Type" xml:space="preserve">
-    <value>System.Windows.Forms.DataGridViewTextBoxColumn, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </data>
-  <data name="&gt;&gt;dateTimeToCNColumn.Type" xml:space="preserve">
-    <value>System.Windows.Forms.DataGridViewTextBoxColumn, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </data>
-  <data name="btnThemGhiChu.Location" type="System.Drawing.Point, System.Drawing">
-    <value>3, 374</value>
-  </data>
-  <data name="&gt;&gt;dateTimeToThu4Column.Name" xml:space="preserve">
-    <value>dateTimeToThu4Column</value>
-  </data>
-  <data name="&gt;&gt;btnClose.Name" xml:space="preserve">
-    <value>btnClose</value>
-  </data>
-  <data name="tabControl1.TabIndex" type="System.Int32, mscorlib">
-    <value>0</value>
-  </data>
-  <data name="&gt;&gt;listNhom.Name" xml:space="preserve">
-    <value>listNhom</value>
-  </data>
-  <data name="LichThu2Column.MinimumWidth" type="System.Int32, mscorlib">
-    <value>8</value>
-  </data>
-  <data name="&gt;&gt;btnThemGhiChu.ZOrder" xml:space="preserve">
-    <value>1</value>
-  </data>
-  <data name="&gt;&gt;btnSuaNhom.Name" xml:space="preserve">
-    <value>btnSuaNhom</value>
+  <data name="&gt;&gt;btnXoaNhom.Parent" xml:space="preserve">
+    <value>panel1</value>
   </data>
   <data name="&gt;&gt;btnThemNhom.ZOrder" xml:space="preserve">
     <value>1</value>
   </data>
-  <data name="btnSuaNhom.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
+  <data name="&gt;&gt;dgvNhomDelete.Type" xml:space="preserve">
+    <value>System.Windows.Forms.DataGridViewImageColumn, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;btnThemGhiChu.ZOrder" xml:space="preserve">
+    <value>1</value>
+  </data>
+  <data name="panel1.Size" type="System.Drawing.Size, System.Drawing">
+    <value>766, 407</value>
+  </data>
+  <data name="dgvGhiChuStt.Width" type="System.Int32, mscorlib">
+    <value>60</value>
+  </data>
+  <data name="panel2.Size" type="System.Drawing.Size, System.Drawing">
+    <value>766, 407</value>
+  </data>
+  <data name="&gt;&gt;dataGridViewTextBoxColumn12.Name" xml:space="preserve">
+    <value>dataGridViewTextBoxColumn12</value>
+  </data>
+  <data name="label13.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
     <value>NoControl</value>
   </data>
-  <data name="btnXoaGhiChu.Location" type="System.Drawing.Point, System.Drawing">
-    <value>99, 374</value>
-  </data>
-  <data name="&gt;&gt;label9.ZOrder" xml:space="preserve">
-    <value>0</value>
-  </data>
-  <data name="&gt;&gt;btnSave.Type" xml:space="preserve">
+  <data name="&gt;&gt;btnXoaGhiChu.Type" xml:space="preserve">
     <value>System.Windows.Forms.Button, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
-  <data name="btnXoaNhom.Text" xml:space="preserve">
-    <value>Xóa</value>
+  <data name="tabPage2.Text" xml:space="preserve">
+    <value>Danh sách Nhóm</value>
   </data>
-  <data name="&gt;&gt;dateTimeFromThu4Column.Type" xml:space="preserve">
+  <data name="&gt;&gt;dateTimeToThu3Column.Name" xml:space="preserve">
+    <value>dateTimeToThu3Column</value>
+  </data>
+  <data name="lblTieuDe.TextAlign" type="System.Drawing.ContentAlignment, System.Drawing">
+    <value>MiddleCenter</value>
+  </data>
+  <data name="&gt;&gt;label13.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Label, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="btnThemNhom.Font" type="System.Drawing.Font, System.Drawing">
+    <value>Segoe UI, 9.75pt</value>
+  </data>
+  <data name="panelFooter.TabIndex" type="System.Int32, mscorlib">
+    <value>1</value>
+  </data>
+  <data name="dateTimeToThu4Column.HeaderText" xml:space="preserve">
+    <value>dateTimeToThu4Column</value>
+  </data>
+  <data name="btnSuaGhiChu.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
+    <value>NoControl</value>
+  </data>
+  <data name="btnThemGhiChu.ImageAlign" type="System.Drawing.ContentAlignment, System.Drawing">
+    <value>MiddleLeft</value>
+  </data>
+  <data name="dataGridViewTextBoxColumn2.MinimumWidth" type="System.Int32, mscorlib">
+    <value>8</value>
+  </data>
+  <data name="btnSuaNhom.Size" type="System.Drawing.Size, System.Drawing">
+    <value>48, 28</value>
+  </data>
+  <data name="&gt;&gt;btnSuaGhiChu.ZOrder" xml:space="preserve">
+    <value>3</value>
+  </data>
+  <data name="panel1.Location" type="System.Drawing.Point, System.Drawing">
+    <value>6, 6</value>
+  </data>
+  <data name="&gt;&gt;tabPage6.ZOrder" xml:space="preserve">
+    <value>1</value>
+  </data>
+  <data name="dgvGhiChu.TabIndex" type="System.Int32, mscorlib">
+    <value>2</value>
+  </data>
+  <data name="&gt;&gt;dgvGhiChuDelete.Type" xml:space="preserve">
+    <value>System.Windows.Forms.DataGridViewImageColumn, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="btnClose.TextImageRelation" type="System.Windows.Forms.TextImageRelation, System.Windows.Forms">
+    <value>ImageBeforeText</value>
+  </data>
+  <data name="&gt;&gt;panel1.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Panel, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;LichThu2Column.Type" xml:space="preserve">
     <value>System.Windows.Forms.DataGridViewTextBoxColumn, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
-  <data name="dateTimeFromThu5Column.Visible" type="System.Boolean, mscorlib">
+  <data name="label13.Text" xml:space="preserve">
+    <value>DANH SÁCH GHI CHÚ XỬ LÝ CB</value>
+  </data>
+  <data name="&gt;&gt;btnXoaGhiChu.Parent" xml:space="preserve">
+    <value>panel2</value>
+  </data>
+  <data name="&gt;&gt;btnClose.ZOrder" xml:space="preserve">
+    <value>3</value>
+  </data>
+  <data name="dateTimeFromCNColumn.Visible" type="System.Boolean, mscorlib">
     <value>False</value>
   </data>
   <data name="dataGridViewTextBoxColumn1.MinimumWidth" type="System.Int32, mscorlib">
     <value>8</value>
   </data>
-  <data name="btnXoaGhiChu.Text" xml:space="preserve">
-    <value>Xóa</value>
+  <data name="&gt;&gt;label13.Name" xml:space="preserve">
+    <value>label13</value>
   </data>
-  <data name="dataGridViewTextBoxColumn12.HeaderText" xml:space="preserve">
+  <data name="dataGridViewTextBoxColumn2.HeaderText" xml:space="preserve">
     <value>Stt</value>
   </data>
-  <data name="&gt;&gt;tabPage6.Name" xml:space="preserve">
-    <value>tabPage6</value>
+  <data name="btnSuaGhiChu.Text" xml:space="preserve">
+    <value>Sửa</value>
   </data>
-  <data name="btnThemGhiChu.Text" xml:space="preserve">
-    <value>Thêm</value>
+  <data name="&gt;&gt;panelFooter.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Panel, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
-  <data name="&gt;&gt;btnClose.ZOrder" xml:space="preserve">
-    <value>2</value>
+  <data name="&gt;&gt;panelFooter.Name" xml:space="preserve">
+    <value>panelFooter</value>
   </data>
-  <data name="btnXoaGhiChu.ImageAlign" type="System.Drawing.ContentAlignment, System.Drawing">
-    <value>MiddleLeft</value>
+  <data name="label9.Dock" type="System.Windows.Forms.DockStyle, System.Windows.Forms">
+    <value>Top</value>
   </data>
-  <data name="&gt;&gt;dataGridViewTextBoxColumn14.Type" xml:space="preserve">
+  <data name="dateTimeToThu4Column.MinimumWidth" type="System.Int32, mscorlib">
+    <value>8</value>
+  </data>
+  <data name="label9.TextAlign" type="System.Drawing.ContentAlignment, System.Drawing">
+    <value>MiddleCenter</value>
+  </data>
+  <data name="&gt;&gt;dgvNhom.Type" xml:space="preserve">
+    <value>System.Windows.Forms.DataGridView, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="tabPage2.Size" type="System.Drawing.Size, System.Drawing">
+    <value>778, 419</value>
+  </data>
+  <data name="&gt;&gt;dgvNhomName.Type" xml:space="preserve">
     <value>System.Windows.Forms.DataGridViewTextBoxColumn, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
-  <data name="dateTimeFromThu7Column.MinimumWidth" type="System.Int32, mscorlib">
+  <data name="&gt;&gt;dateTimeToThu6Column.Name" xml:space="preserve">
+    <value>dateTimeToThu6Column</value>
+  </data>
+  <data name="&gt;&gt;$this.Name" xml:space="preserve">
+    <value>frmDuLieuHeThong</value>
+  </data>
+  <data name="&gt;&gt;btnSuaNhom.Name" xml:space="preserve">
+    <value>btnSuaNhom</value>
+  </data>
+  <data name="label13.Font" type="System.Drawing.Font, System.Drawing">
+    <value>Segoe UI, 9.75pt, style=Bold</value>
+  </data>
+  <data name="&gt;&gt;lineFooter.Parent" xml:space="preserve">
+    <value>panelFooter</value>
+  </data>
+  <data name="dataGridViewTextBoxColumn10.Width" type="System.Int32, mscorlib">
+    <value>60</value>
+  </data>
+  <data name="&gt;&gt;dataGridViewTextBoxColumn2.Type" xml:space="preserve">
+    <value>System.Windows.Forms.DataGridViewTextBoxColumn, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;lblTieuDe.Parent" xml:space="preserve">
+    <value>$this</value>
+  </data>
+  <data name="listGhiChu.TabIndex" type="System.Int32, mscorlib">
+    <value>176</value>
+  </data>
+  <data name="btnXoaNhom.ImageAlign" type="System.Drawing.ContentAlignment, System.Drawing">
+    <value>MiddleLeft</value>
+  </data>
+  <data name="dgvGhiChuName.HeaderText" xml:space="preserve">
+    <value>Ghi chú xử lý cảnh báo</value>
+  </data>
+  <data name="lineFooter.Location" type="System.Drawing.Point, System.Drawing">
+    <value>0, 0</value>
+  </data>
+  <data name="&gt;&gt;dateTimeToThu5Column.Name" xml:space="preserve">
+    <value>dateTimeToThu5Column</value>
+  </data>
+  <data name="&gt;&gt;btnSuaGhiChu.Parent" xml:space="preserve">
+    <value>panel2</value>
+  </data>
+  <data name="dataGridViewTextBoxColumn12.MinimumWidth" type="System.Int32, mscorlib">
     <value>8</value>
+  </data>
+  <data name="&gt;&gt;dgvGhiChuDelete.Name" xml:space="preserve">
+    <value>dgvGhiChuDelete</value>
+  </data>
+  <data name="listNhom.TabIndex" type="System.Int32, mscorlib">
+    <value>176</value>
+  </data>
+  <data name="lblTieuDe.Size" type="System.Drawing.Size, System.Drawing">
+    <value>808, 33</value>
   </data>
   <data name="dateTimeToThu6Column.HeaderText" xml:space="preserve">
     <value>dateTimeToThu6Column</value>
   </data>
-  <data name="label13.Location" type="System.Drawing.Point, System.Drawing">
-    <value>0, 0</value>
+  <data name="&gt;&gt;dateTimeFromThu7Column.Name" xml:space="preserve">
+    <value>dateTimeFromThu7Column</value>
   </data>
-  <data name="label13.Text" xml:space="preserve">
-    <value>DANH SÁCH GHI CHÚ XỬ LÝ CB</value>
+  <data name="&gt;&gt;dgvGhiChuName.Type" xml:space="preserve">
+    <value>System.Windows.Forms.DataGridViewTextBoxColumn, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
-  <data name="&gt;&gt;listNhom.Parent" xml:space="preserve">
-    <value>panel1</value>
+  <data name="&gt;&gt;dgvGhiChuEdit.Type" xml:space="preserve">
+    <value>System.Windows.Forms.DataGridViewImageColumn, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
-  <data name="dateTimeFromThu6Column.MinimumWidth" type="System.Int32, mscorlib">
+  <data name="&gt;&gt;panel2.ZOrder" xml:space="preserve">
+    <value>0</value>
+  </data>
+  <data name="&gt;&gt;btnSuaGhiChu.Name" xml:space="preserve">
+    <value>btnSuaGhiChu</value>
+  </data>
+  <data name="dateTimeFromThu4Column.Visible" type="System.Boolean, mscorlib">
+    <value>False</value>
+  </data>
+  <data name="btnXoaGhiChu.Location" type="System.Drawing.Point, System.Drawing">
+    <value>99, 374</value>
+  </data>
+  <data name="dateTimeFromThu7Column.MinimumWidth" type="System.Int32, mscorlib">
     <value>8</value>
   </data>
-  <data name="IDColumn.Width" type="System.Int32, mscorlib">
+  <data name="&gt;&gt;panel1.Parent" xml:space="preserve">
+    <value>tabPage2</value>
+  </data>
+  <data name="btnClose.Size" type="System.Drawing.Size, System.Drawing">
+    <value>90, 32</value>
+  </data>
+  <data name="btnSave.Location" type="System.Drawing.Point, System.Drawing">
+    <value>612, 491</value>
+  </data>
+  <data name="LichThu7Column.HeaderText" xml:space="preserve">
+    <value>Lịch mở cửa</value>
+  </data>
+  <data name="btnSuaGhiChu.Margin" type="System.Windows.Forms.Padding, System.Windows.Forms">
+    <value>5, 5, 5, 5</value>
+  </data>
+  <data name="&gt;&gt;btnThemNhom.Name" xml:space="preserve">
+    <value>btnThemNhom</value>
+  </data>
+  <data name="btnThemGhiChu.TabIndex" type="System.Int32, mscorlib">
+    <value>178</value>
+  </data>
+  <data name="&gt;&gt;tabPage6.Parent" xml:space="preserve">
+    <value>tabControl1</value>
+  </data>
+  <data name="&gt;&gt;dataGridViewTextBoxColumn10.Type" xml:space="preserve">
+    <value>System.Windows.Forms.DataGridViewTextBoxColumn, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;LichThu5Column.Type" xml:space="preserve">
+    <value>System.Windows.Forms.DataGridViewTextBoxColumn, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;dateTimeToThu2Column.Name" xml:space="preserve">
+    <value>dateTimeToThu2Column</value>
+  </data>
+  <data name="dateTimeFromThu6Column.Width" type="System.Int32, mscorlib">
     <value>150</value>
-  </data>
-  <data name="IDColumn.MinimumWidth" type="System.Int32, mscorlib">
-    <value>8</value>
-  </data>
-  <data name="dateTimeToThu3Column.Width" type="System.Int32, mscorlib">
-    <value>150</value>
-  </data>
-  <data name="&gt;&gt;tabControl1.Type" xml:space="preserve">
-    <value>System.Windows.Forms.TabControl, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;TrangThaiColumn.Name" xml:space="preserve">
     <value>TrangThaiColumn</value>
   </data>
-  <data name="btnSave.FlatStyle" type="System.Windows.Forms.FlatStyle, System.Windows.Forms">
-    <value>Flat</value>
+  <data name="dataGridViewTextBoxColumn14.MinimumWidth" type="System.Int32, mscorlib">
+    <value>8</value>
   </data>
-  <data name="&gt;&gt;dataGridViewTextBoxColumn8.Name" xml:space="preserve">
-    <value>dataGridViewTextBoxColumn8</value>
+  <data name="dateTimeToThu7Column.HeaderText" xml:space="preserve">
+    <value>dateTimeToThu7Column</value>
   </data>
-  <data name="listGhiChu.Location" type="System.Drawing.Point, System.Drawing">
-    <value>3, 26</value>
+  <data name="&gt;&gt;dateTimeToThu4Column.Type" xml:space="preserve">
+    <value>System.Windows.Forms.DataGridViewTextBoxColumn, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
-  <data name="btnClose.Font" type="System.Drawing.Font, System.Drawing">
-    <value>Segoe UI, 12pt, style=Bold</value>
+  <data name="LichThu2Column.HeaderText" xml:space="preserve">
+    <value>Lịch mở cửa</value>
   </data>
-  <data name="dateTimeToThu5Column.Visible" type="System.Boolean, mscorlib">
+  <data name="btnThemGhiChu.Font" type="System.Drawing.Font, System.Drawing">
+    <value>Segoe UI, 9.75pt</value>
+  </data>
+  <data name="btnXoaNhom.Location" type="System.Drawing.Point, System.Drawing">
+    <value>99, 374</value>
+  </data>
+  <data name="dgvGhiChuEdit.Width" type="System.Int32, mscorlib">
+    <value>40</value>
+  </data>
+  <data name="&gt;&gt;dateTimeFromThu6Column.Name" xml:space="preserve">
+    <value>dateTimeFromThu6Column</value>
+  </data>
+  <data name="LichCNColumn.MinimumWidth" type="System.Int32, mscorlib">
+    <value>8</value>
+  </data>
+  <data name="btnSuaNhom.Text" xml:space="preserve">
+    <value>Sửa</value>
+  </data>
+  <data name="dateTimeToCNColumn.Visible" type="System.Boolean, mscorlib">
     <value>False</value>
   </data>
   <data name="btnSave.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
     <value>
         iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAABGdBTUEAALGPC/xhBQAAACBjSFJNAAB6
-        JgAAgIQAAPoAAACA6AAAdTAAAOpgAAA6mAAAF3CculE8AAAACXBIWXMAAA68AAAOvAGVvHJJAAAB/klE
-        QVQ4T9XQX0hTYRgG8DfRdjBdbVPLiYpkI/Ui1LSbQujKuplCCf3DHCKGyJRqMkYXKjicYXVX0B8iCzpb
-        m7adXBuKJS3SgXiu3EVtuobZMbzIQKX5eNo+CCGqy/pdfbzv88D3ffSf0VCmccjos7qtAW4fV8imfymT
-        NGbePCUuiZiT5uAUHUvKMmUV2zIq2s1O2+XQXvPwVXFy4RUC0QCCsSB6Jk1QntsxmLhWkT632TB0YsIm
-        XvpORaRjtSQt5V/zdob8ESf8YQ/Gwz50+BpRbKV5yqMDpK5LNd4PN8EeM2HkkwXVV4qvsyop8hX7u8fb
-        Ii8W7kKIPITnwxMYhFroBihEuVSQCKXV0MW24B7wn8/D/aUdfbN6SR5z6tKdpYMzTTFh0Qb3xxt4Fr6J
-        M54qlFhp9seTEuUEJamPD9P67RUFHKtH4P12AbW9qlsP3jdI3hUTBMkCPtqFs6M6HLLRW/mXVKz5U14n
-        ue6tpoCPc7DHd8G+kQPnWhkcX4/i6XI9Wl9rUd5PY5RNGayyXUY16btDWvhwDH7UYBTlcG1mgV/PxuVp
-        DSr76Lkc45LpX0utc6kW36EdUzDiDRoxET8Fy0wBDvfSY3mfloz9RmEzDTyKNmBEMsC93ALLdAkqzXRH
-        XqUkE3+QfpAqTrpos14gnH5J8You6merfxrRFu8X4oioRe6/AAAAAElFTkSuQmCC
+        JgAAgIQAAPoAAACA6AAAdTAAAOpgAAA6mAAAF3CculE8AAAACXBIWXMAAA68AAAOvAGVvHJJAAAB9UlE
+        QVQ4T9WQT0iTARjGn8TaKJ1tS8uJimQj9RBq2qUQOlmXKZTQP8whUogsqSZjdDDB4QyrW0F/iCzo29q0
+        7cu1kVjSQh2IO7lDbbmG2QwPGWQ0n9gwbF/RuX7H931+8Lwv8H+hRrZh0OC1uCx++Q55sXT9d7KhNgmm
+        yeBCkLPxWTqC9gVFhaImPaRETvpgjTxsNw1dDI7PvaA/6mcgFuDlcSMVJzYMpGqV6PJb9YOHxqzBs99R
+        Am2arEHhJU9nyBdx0Bd2czTs5TlvM0steIcC7IKqIdNwJ9xCW8zI4Q9m1l4ovfLTlRXKdnaPtkeezt2i
+        GLlH99uH1Iv11PYjhHwUpUIb63C6PbCVwseTdH3qYO+MLg5ArirfVD4w3RIT5610vb/Kx+FrPOauYZkF
+        M8mT1isqoDo4hJUbSzLal/fR8+UU63uU1+++aYp7lowU42YK0S4eH9FyjxWvkQPlurxGQSect5czKCTk
+        tCW20PYtj46vFbR/3s9Hi40881LDyj48Ry6ypG6KrFroukMaenmAPtZxhJV0rm6jsJLL81NqVvfiSfIs
+        qfcrmQ1O5fwEOzhJA1+xmWOJIzRPF3FvDx4kXyUVfqO4Ff33o00cjuvpWmyjeaqM1SbcBJAhzf6RzbtR
+        ddiJ1UYRPPoMiaou9Ekz/yY/AO8X4oi3p+ZPAAAAAElFTkSuQmCC
 </value>
   </data>
-  <data name="dataGridViewTextBoxColumn6.MinimumWidth" type="System.Int32, mscorlib">
+  <data name="LichThu4Column.HeaderText" xml:space="preserve">
+    <value>Lịch mở cửa</value>
+  </data>
+  <data name="&gt;&gt;dataGridViewTextBoxColumn12.Type" xml:space="preserve">
+    <value>System.Windows.Forms.DataGridViewTextBoxColumn, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="btnSave.Text" xml:space="preserve">
+    <value>Lưu</value>
+  </data>
+  <data name="dateTimeToThu2Column.HeaderText" xml:space="preserve">
+    <value>dateTimeToThu2Column</value>
+  </data>
+  <data name="&gt;&gt;dgvNhomDelete.Name" xml:space="preserve">
+    <value>dgvNhomDelete</value>
+  </data>
+  <data name="&gt;&gt;tabPage6.Name" xml:space="preserve">
+    <value>tabPage6</value>
+  </data>
+  <data name="dateTimeFromThu7Column.Width" type="System.Int32, mscorlib">
+    <value>150</value>
+  </data>
+  <data name="dateTimeFromThu2Column.Visible" type="System.Boolean, mscorlib">
+    <value>False</value>
+  </data>
+  <data name="TenLichColumn.MinimumWidth" type="System.Int32, mscorlib">
     <value>8</value>
   </data>
-  <data name="LichCNColumn.MinimumWidth" type="System.Int32, mscorlib">
+  <data name="&gt;&gt;listNhom.Parent" xml:space="preserve">
+    <value>panel1</value>
+  </data>
+  <data name="dateTimeFromThu4Column.Width" type="System.Int32, mscorlib">
+    <value>150</value>
+  </data>
+  <data name="LichThu3Column.MinimumWidth" type="System.Int32, mscorlib">
     <value>8</value>
+  </data>
+  <data name="btnSave.TabIndex" type="System.Int32, mscorlib">
+    <value>4</value>
+  </data>
+  <data name="&gt;&gt;listGhiChu.Name" xml:space="preserve">
+    <value>listGhiChu</value>
+  </data>
+  <data name="&gt;&gt;dgvGhiChuStt.Type" xml:space="preserve">
+    <value>System.Windows.Forms.DataGridViewTextBoxColumn, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="dataGridViewTextBoxColumn8.MinimumWidth" type="System.Int32, mscorlib">
+    <value>8</value>
+  </data>
+  <data name="&gt;&gt;btnSave.ZOrder" xml:space="preserve">
+    <value>2</value>
+  </data>
+  <data name="&gt;&gt;panel1.ZOrder" xml:space="preserve">
+    <value>0</value>
+  </data>
+  <data name="lblTieuDe.Font" type="System.Drawing.Font, System.Drawing">
+    <value>Segoe UI, 9.75pt, style=Bold</value>
+  </data>
+  <data name="dgvGhiChuEdit.HeaderText" xml:space="preserve">
+    <value />
+  </data>
+  <data name="&gt;&gt;btnXoaGhiChu.ZOrder" xml:space="preserve">
+    <value>4</value>
+  </data>
+  <data name="&gt;&gt;btnSave.Parent" xml:space="preserve">
+    <value>panelFooter</value>
+  </data>
+  <data name="&gt;&gt;dateTimeFromThu2Column.Type" xml:space="preserve">
+    <value>System.Windows.Forms.DataGridViewTextBoxColumn, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="$this.Text" xml:space="preserve">
+    <value>Dữ liệu hệ thống</value>
+  </data>
+  <data name="LichThu6Column.MinimumWidth" type="System.Int32, mscorlib">
+    <value>8</value>
+  </data>
+  <data name="&gt;&gt;dateTimeFromCNColumn.Name" xml:space="preserve">
+    <value>dateTimeFromCNColumn</value>
+  </data>
+  <data name="&gt;&gt;tabControl1.Parent" xml:space="preserve">
+    <value>$this</value>
+  </data>
+  <data name="&gt;&gt;dateTimeFromThu4Column.Name" xml:space="preserve">
+    <value>dateTimeFromThu4Column</value>
+  </data>
+  <data name="&gt;&gt;btnSuaNhom.Parent" xml:space="preserve">
+    <value>panel1</value>
+  </data>
+  <data name="&gt;&gt;LichThu5Column.Name" xml:space="preserve">
+    <value>LichThu5Column</value>
+  </data>
+  <data name="&gt;&gt;tabPage2.ZOrder" xml:space="preserve">
+    <value>0</value>
+  </data>
+  <data name="dateTimeToThu6Column.Visible" type="System.Boolean, mscorlib">
+    <value>False</value>
+  </data>
+  <data name="&gt;&gt;label9.Parent" xml:space="preserve">
+    <value>panel1</value>
+  </data>
+  <data name="dateTimeToThu3Column.HeaderText" xml:space="preserve">
+    <value>dateTimeToThu3Column</value>
+  </data>
+  <data name="dateTimeToThu7Column.MinimumWidth" type="System.Int32, mscorlib">
+    <value>8</value>
+  </data>
+  <data name="lblCount.TabIndex" type="System.Int32, mscorlib">
+    <value>2</value>
+  </data>
+  <data name="&gt;&gt;dateTimeFromThu2Column.Name" xml:space="preserve">
+    <value>dateTimeFromThu2Column</value>
+  </data>
+  <data name="TenLichColumn.HeaderText" xml:space="preserve">
+    <value>Tên lịch</value>
+  </data>
+  <data name="dgvGhiChuStt.HeaderText" xml:space="preserve">
+    <value>STT</value>
+  </data>
+  <data name="&gt;&gt;dateTimeToCNColumn.Name" xml:space="preserve">
+    <value>dateTimeToCNColumn</value>
+  </data>
+  <data name="&gt;&gt;dgvNhom.Name" xml:space="preserve">
+    <value>dgvNhom</value>
+  </data>
+  <data name="dataGridViewTextBoxColumn6.Width" type="System.Int32, mscorlib">
+    <value>60</value>
+  </data>
+  <data name="dateTimeToCNColumn.MinimumWidth" type="System.Int32, mscorlib">
+    <value>8</value>
+  </data>
+  <data name="dateTimeFromCNColumn.MinimumWidth" type="System.Int32, mscorlib">
+    <value>8</value>
+  </data>
+  <data name="&gt;&gt;btnSuaNhom.ZOrder" xml:space="preserve">
+    <value>3</value>
+  </data>
+  <data name="dgvNhomEdit.HeaderText" xml:space="preserve">
+    <value />
+  </data>
+  <data name="panel2.Anchor" type="System.Windows.Forms.AnchorStyles, System.Windows.Forms">
+    <value>Top, Left, Right</value>
+  </data>
+  <data name="&gt;&gt;dataGridViewTextBoxColumn2.Name" xml:space="preserve">
+    <value>dataGridViewTextBoxColumn2</value>
+  </data>
+  <data name="$this.StartPosition" type="System.Windows.Forms.FormStartPosition, System.Windows.Forms">
+    <value>CenterScreen</value>
+  </data>
+  <data name="dgvGhiChuDelete.Width" type="System.Int32, mscorlib">
+    <value>40</value>
+  </data>
+  <data name="btnXoaGhiChu.Size" type="System.Drawing.Size, System.Drawing">
+    <value>48, 28</value>
+  </data>
+  <data name="&gt;&gt;TenLichColumn.Type" xml:space="preserve">
+    <value>System.Windows.Forms.DataGridViewTextBoxColumn, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="dgvNhom.Location" type="System.Drawing.Point, System.Drawing">
+    <value>0, 48</value>
+  </data>
+  <data name="&gt;&gt;LichThu6Column.Name" xml:space="preserve">
+    <value>LichThu6Column</value>
+  </data>
+  <data name="&gt;&gt;lblTieuDe.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Label, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="lblTieuDe.Location" type="System.Drawing.Point, System.Drawing">
+    <value>0, 0</value>
+  </data>
+  <data name="dateTimeFromThu5Column.Width" type="System.Int32, mscorlib">
+    <value>150</value>
+  </data>
+  <data name="dateTimeFromThu5Column.HeaderText" xml:space="preserve">
+    <value>dateTimeFromThu5Column</value>
+  </data>
+  <data name="dateTimeToThu3Column.Visible" type="System.Boolean, mscorlib">
+    <value>False</value>
+  </data>
+  <data name="&gt;&gt;lblCount.Name" xml:space="preserve">
+    <value>lblCount</value>
+  </data>
+  <data name="lblTieuDe.Dock" type="System.Windows.Forms.DockStyle, System.Windows.Forms">
+    <value>Top</value>
+  </data>
+  <data name="panel2.Location" type="System.Drawing.Point, System.Drawing">
+    <value>6, 6</value>
+  </data>
+  <data name="listNhom.ItemHeight" type="System.Int32, mscorlib">
+    <value>17</value>
+  </data>
+  <data name="&gt;&gt;lblCount.ZOrder" xml:space="preserve">
+    <value>1</value>
+  </data>
+  <data name="&gt;&gt;dgvGhiChu.ZOrder" xml:space="preserve">
+    <value>0</value>
+  </data>
+  <data name="&gt;&gt;dataGridViewTextBoxColumn8.Type" xml:space="preserve">
+    <value>System.Windows.Forms.DataGridViewTextBoxColumn, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="IDColumn.Width" type="System.Int32, mscorlib">
+    <value>150</value>
+  </data>
+  <data name="$this.AutoScaleDimensions" type="System.Drawing.SizeF, System.Drawing">
+    <value>7, 17</value>
+  </data>
+  <data name="&gt;&gt;dateTimeToThu4Column.Name" xml:space="preserve">
+    <value>dateTimeToThu4Column</value>
+  </data>
+  <data name="btnSuaGhiChu.TabIndex" type="System.Int32, mscorlib">
+    <value>179</value>
+  </data>
+  <data name="&gt;&gt;lblTieuDe.ZOrder" xml:space="preserve">
+    <value>0</value>
+  </data>
+  <data name="&gt;&gt;listGhiChu.Type" xml:space="preserve">
+    <value>System.Windows.Forms.ListBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="label9.TabIndex" type="System.Int32, mscorlib">
+    <value>126</value>
+  </data>
+  <data name="btnThemNhom.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
+    <value>NoControl</value>
+  </data>
+  <data name="LichThu5Column.HeaderText" xml:space="preserve">
+    <value>Lịch mở cửa</value>
+  </data>
+  <data name="lblTieuDe.TabIndex" type="System.Int32, mscorlib">
+    <value>128</value>
+  </data>
+  <data name="&gt;&gt;dgvGhiChu.Parent" xml:space="preserve">
+    <value>panel2</value>
+  </data>
+  <data name="&gt;&gt;$this.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Form, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;LichCNColumn.Type" xml:space="preserve">
+    <value>System.Windows.Forms.DataGridViewTextBoxColumn, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="dateTimeFromCNColumn.Width" type="System.Int32, mscorlib">
+    <value>150</value>
+  </data>
+  <data name="&gt;&gt;dateTimeToThu7Column.Name" xml:space="preserve">
+    <value>dateTimeToThu7Column</value>
+  </data>
+  <data name="btnThemNhom.Text" xml:space="preserve">
+    <value>Thêm</value>
+  </data>
+  <data name="btnClose.FlatStyle" type="System.Windows.Forms.FlatStyle, System.Windows.Forms">
+    <value>Flat</value>
+  </data>
+  <data name="dateTimeFromThu5Column.MinimumWidth" type="System.Int32, mscorlib">
+    <value>8</value>
+  </data>
+  <data name="dateTimeFromThu5Column.Visible" type="System.Boolean, mscorlib">
+    <value>False</value>
+  </data>
+  <data name="btnThemNhom.Location" type="System.Drawing.Point, System.Drawing">
+    <value>3, 374</value>
+  </data>
+  <data name="dateTimeFromThu4Column.HeaderText" xml:space="preserve">
+    <value>dateTimeFromThu4Column</value>
+  </data>
+  <data name="btnClose.Text" xml:space="preserve">
+    <value>Đóng</value>
+  </data>
+  <data name="&gt;&gt;dataGridViewTextBoxColumn6.Name" xml:space="preserve">
+    <value>dataGridViewTextBoxColumn6</value>
+  </data>
+  <data name="dataGridViewTextBoxColumn12.Width" type="System.Int32, mscorlib">
+    <value>60</value>
+  </data>
+  <data name="&gt;&gt;lineFooter.ZOrder" xml:space="preserve">
+    <value>0</value>
+  </data>
+  <data name="dgvGhiChu.ColumnHeadersHeight" type="System.Int32, mscorlib">
+    <value>32</value>
+  </data>
+  <data name="&gt;&gt;dataGridViewTextBoxColumn8.Name" xml:space="preserve">
+    <value>dataGridViewTextBoxColumn8</value>
+  </data>
+  <data name="btnSuaGhiChu.Font" type="System.Drawing.Font, System.Drawing">
+    <value>Segoe UI, 9.75pt</value>
+  </data>
+  <data name="LichThu7Column.MinimumWidth" type="System.Int32, mscorlib">
+    <value>8</value>
+  </data>
+  <data name="tabControl1.Location" type="System.Drawing.Point, System.Drawing">
+    <value>12, 36</value>
+  </data>
+  <data name="tabPage6.Padding" type="System.Windows.Forms.Padding, System.Windows.Forms">
+    <value>3, 3, 3, 3</value>
+  </data>
+  <data name="dataGridViewTextBoxColumn12.HeaderText" xml:space="preserve">
+    <value>Stt</value>
+  </data>
+  <data name="dgvNhomEdit.Width" type="System.Int32, mscorlib">
+    <value>40</value>
+  </data>
+  <data name="label13.TextAlign" type="System.Drawing.ContentAlignment, System.Drawing">
+    <value>MiddleCenter</value>
+  </data>
+  <data name="&gt;&gt;panel2.Parent" xml:space="preserve">
+    <value>tabPage6</value>
+  </data>
+  <data name="lblTieuDe.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
+    <value>NoControl</value>
+  </data>
+  <data name="&gt;&gt;btnXoaNhom.Name" xml:space="preserve">
+    <value>btnXoaNhom</value>
   </data>
   <metadata name="dateTimeFromThu2Column.UserAddedColumn" type="System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
     <value>True</value>

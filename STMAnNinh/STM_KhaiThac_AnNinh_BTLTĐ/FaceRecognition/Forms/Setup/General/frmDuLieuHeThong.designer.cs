@@ -29,27 +29,29 @@
         private void InitializeComponent()
         {
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(frmDuLieuHeThong));
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle1 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle2 = new System.Windows.Forms.DataGridViewCellStyle();
             this.tabControl1 = new System.Windows.Forms.TabControl();
             this.tabPage2 = new System.Windows.Forms.TabPage();
             this.panel1 = new System.Windows.Forms.Panel();
-            this.label9 = new System.Windows.Forms.Label();
-            this.btnThemNhom = new System.Windows.Forms.Button();
             this.dgvNhom = new System.Windows.Forms.DataGridView();
             this.dgvNhomStt = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.dgvNhomName = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.dgvNhomEdit = new System.Windows.Forms.DataGridViewImageColumn();
             this.dgvNhomDelete = new System.Windows.Forms.DataGridViewImageColumn();
-            this.btnSuaNhom = new System.Windows.Forms.Button();
-            this.btnXoaNhom = new System.Windows.Forms.Button();
+            this.btnThemNhom = new System.Windows.Forms.Button();
+            this.label9 = new System.Windows.Forms.Label();
             this.tabPage6 = new System.Windows.Forms.TabPage();
             this.panel2 = new System.Windows.Forms.Panel();
-            this.label13 = new System.Windows.Forms.Label();
-            this.btnThemGhiChu = new System.Windows.Forms.Button();
             this.dgvGhiChu = new System.Windows.Forms.DataGridView();
             this.dgvGhiChuStt = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.dgvGhiChuName = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.dgvGhiChuEdit = new System.Windows.Forms.DataGridViewImageColumn();
             this.dgvGhiChuDelete = new System.Windows.Forms.DataGridViewImageColumn();
+            this.btnThemGhiChu = new System.Windows.Forms.Button();
+            this.label13 = new System.Windows.Forms.Label();
+            this.btnSuaNhom = new System.Windows.Forms.Button();
+            this.btnXoaNhom = new System.Windows.Forms.Button();
             this.btnSuaGhiChu = new System.Windows.Forms.Button();
             this.btnXoaGhiChu = new System.Windows.Forms.Button();
             this.dataGridViewTextBoxColumn2 = new System.Windows.Forms.DataGridViewTextBoxColumn();
@@ -89,330 +91,259 @@
             this.panelFooter = new System.Windows.Forms.Panel();
             this.lineFooter = new System.Windows.Forms.Panel();
             this.lblCount = new System.Windows.Forms.Label();
-            this.panelFooter.SuspendLayout();
             this.tabControl1.SuspendLayout();
             this.tabPage2.SuspendLayout();
             this.panel1.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.dgvNhom)).BeginInit();
             this.tabPage6.SuspendLayout();
             this.panel2.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.dgvGhiChu)).BeginInit();
+            this.panelFooter.SuspendLayout();
             this.SuspendLayout();
             // 
             // tabControl1
             // 
-            this.tabControl1.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.tabControl1.Location = new System.Drawing.Point(16, 12);
-            this.tabControl1.Size = new System.Drawing.Size(728, 484);
-            this.tabControl1.TabIndex = 0;
+            resources.ApplyResources(this.tabControl1, "tabControl1");
             this.tabControl1.Controls.Add(this.tabPage2);
             this.tabControl1.Controls.Add(this.tabPage6);
             this.tabControl1.Name = "tabControl1";
-            this.tabControl1.Font = new System.Drawing.Font("Segoe UI", 9F);
             this.tabControl1.SelectedIndex = 0;
-            this.tabControl1.Font = new System.Drawing.Font("Segoe UI", 9.5F);
             // 
             // tabPage2
             // 
+            resources.ApplyResources(this.tabPage2, "tabPage2");
             this.tabPage2.BackColor = System.Drawing.Color.White;
             this.tabPage2.Controls.Add(this.panel1);
-            this.tabPage2.Location = new System.Drawing.Point(4, 42);
             this.tabPage2.Name = "tabPage2";
-            this.tabPage2.Padding = new System.Windows.Forms.Padding(8);
-            this.tabPage2.Size = new System.Drawing.Size(720, 438);
-            this.tabPage2.TabIndex = 1;
-            this.tabPage2.Text = "Danh sách nhóm";
-            //
+            // 
             // panel1
-            //
+            // 
+            resources.ApplyResources(this.panel1, "panel1");
             this.panel1.BackColor = System.Drawing.Color.White;
             this.panel1.Controls.Add(this.dgvNhom);
             this.panel1.Controls.Add(this.btnThemNhom);
             this.panel1.Controls.Add(this.label9);
-            this.panel1.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.panel1.Location = new System.Drawing.Point(8, 8);
             this.panel1.Name = "panel1";
-            this.panel1.Size = new System.Drawing.Size(704, 422);
-            this.panel1.TabIndex = 0;
-            //
-            // label9
-            //
-            this.label9.AutoSize = true;
-            this.label9.ForeColor = System.Drawing.Color.FromArgb(110, 120, 135);
-            this.label9.Location = new System.Drawing.Point(0, 12);
-            this.label9.Name = "label9";
-            this.label9.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
-            this.label9.Size = new System.Drawing.Size(300, 17);
-            this.label9.TabIndex = 0;
-            this.label9.Text = "Nhóm đối tượng dùng khi khai báo khuôn mặt cảnh báo";
-            //
-            // btnThemNhom
-            //
-            this.btnThemNhom.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
-            this.btnThemNhom.Location = new System.Drawing.Point(564, 8);
-            this.btnThemNhom.Name = "btnThemNhom";
-            this.btnThemNhom.Font = new System.Drawing.Font("Segoe UI", 9F);
-            this.btnThemNhom.FlatStyle = System.Windows.Forms.FlatStyle.Standard;
-            this.btnThemNhom.UseVisualStyleBackColor = true;
-            this.btnThemNhom.Size = new System.Drawing.Size(140, 25);
-            this.btnThemNhom.TabIndex = 1;
-            this.btnThemNhom.Text = "Thêm nhóm";
-            this.btnThemNhom.Click += new System.EventHandler(this.btnThemNhom_Click);
             // 
-            // dgvNhom (lưới cùng kiểu các form danh sách: STT, tên, icon Sửa / Xóa trên từng dòng)
+            // dgvNhom
             // 
+            resources.ApplyResources(this.dgvNhom, "dgvNhom");
             this.dgvNhom.AllowUserToAddRows = false;
             this.dgvNhom.AllowUserToDeleteRows = false;
             this.dgvNhom.AllowUserToResizeRows = false;
-            this.dgvNhom.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom)
-            | System.Windows.Forms.AnchorStyles.Left)
-            | System.Windows.Forms.AnchorStyles.Right)));
+            this.dgvNhom.BackgroundColor = System.Drawing.Color.White;
+            this.dgvNhom.BorderStyle = System.Windows.Forms.BorderStyle.None;
             this.dgvNhom.CellBorderStyle = System.Windows.Forms.DataGridViewCellBorderStyle.SingleHorizontal;
             this.dgvNhom.ColumnHeadersBorderStyle = System.Windows.Forms.DataGridViewHeaderBorderStyle.None;
+            dataGridViewCellStyle1.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle1.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(79)))), ((int)(((byte)(159)))));
+            dataGridViewCellStyle1.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Bold);
+            dataGridViewCellStyle1.ForeColor = System.Drawing.Color.White;
+            dataGridViewCellStyle1.SelectionBackColor = System.Drawing.SystemColors.Highlight;
+            dataGridViewCellStyle1.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
+            dataGridViewCellStyle1.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
+            this.dgvNhom.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle1;
             this.dgvNhom.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.DisableResizing;
             this.dgvNhom.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] {
             this.dgvNhomStt,
             this.dgvNhomName,
             this.dgvNhomEdit,
             this.dgvNhomDelete});
-            this.dgvNhom.Location = new System.Drawing.Point(0, 48);
+            this.dgvNhom.EnableHeadersVisualStyles = false;
+            this.dgvNhom.GridColor = System.Drawing.Color.FromArgb(((int)(((byte)(232)))), ((int)(((byte)(236)))), ((int)(((byte)(242)))));
             this.dgvNhom.MultiSelect = false;
             this.dgvNhom.Name = "dgvNhom";
-            this.dgvNhom.BackgroundColor = System.Drawing.Color.White;
-            this.dgvNhom.BorderStyle = System.Windows.Forms.BorderStyle.None;
-            this.dgvNhom.EnableHeadersVisualStyles = false;
-            this.dgvNhom.GridColor = System.Drawing.Color.FromArgb(232, 236, 242);
-            this.dgvNhom.ColumnHeadersDefaultCellStyle.BackColor = System.Drawing.Color.FromArgb(0, 79, 159);
-            this.dgvNhom.ColumnHeadersDefaultCellStyle.ForeColor = System.Drawing.Color.White;
-            this.dgvNhom.ColumnHeadersDefaultCellStyle.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Bold);
-            this.dgvNhom.ColumnHeadersHeight = 32;
             this.dgvNhom.ReadOnly = true;
             this.dgvNhom.RowHeadersVisible = false;
             this.dgvNhom.RowTemplate.Height = 36;
             this.dgvNhom.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
-            this.dgvNhom.Size = new System.Drawing.Size(704, 374);
-            this.dgvNhom.TabIndex = 2;
             this.dgvNhom.CellClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dgvNhom_CellClick);
             this.dgvNhom.CellDoubleClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dgvNhom_CellDoubleClick);
             this.dgvNhom.CellMouseDown += new System.Windows.Forms.DataGridViewCellMouseEventHandler(this.ListGrid_CellMouseDown);
             // 
             // dgvNhomStt
             // 
-            this.dgvNhomStt.HeaderText = "STT";
+            resources.ApplyResources(this.dgvNhomStt, "dgvNhomStt");
             this.dgvNhomStt.Name = "dgvNhomStt";
             this.dgvNhomStt.ReadOnly = true;
             this.dgvNhomStt.SortMode = System.Windows.Forms.DataGridViewColumnSortMode.NotSortable;
-            this.dgvNhomStt.Width = 60;
             // 
             // dgvNhomName
             // 
             this.dgvNhomName.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.Fill;
-            this.dgvNhomName.HeaderText = "Tên nhóm";
+            resources.ApplyResources(this.dgvNhomName, "dgvNhomName");
             this.dgvNhomName.Name = "dgvNhomName";
             this.dgvNhomName.ReadOnly = true;
             this.dgvNhomName.SortMode = System.Windows.Forms.DataGridViewColumnSortMode.NotSortable;
             // 
             // dgvNhomEdit
             // 
-            this.dgvNhomEdit.HeaderText = "";
+            resources.ApplyResources(this.dgvNhomEdit, "dgvNhomEdit");
             this.dgvNhomEdit.Name = "dgvNhomEdit";
             this.dgvNhomEdit.ReadOnly = true;
             this.dgvNhomEdit.Resizable = System.Windows.Forms.DataGridViewTriState.False;
-            this.dgvNhomEdit.ToolTipText = "Sửa nhóm";
-            this.dgvNhomEdit.Width = 40;
             // 
             // dgvNhomDelete
             // 
-            this.dgvNhomDelete.HeaderText = "";
+            resources.ApplyResources(this.dgvNhomDelete, "dgvNhomDelete");
             this.dgvNhomDelete.Name = "dgvNhomDelete";
             this.dgvNhomDelete.ReadOnly = true;
             this.dgvNhomDelete.Resizable = System.Windows.Forms.DataGridViewTriState.False;
-            this.dgvNhomDelete.ToolTipText = "Xóa nhóm";
-            this.dgvNhomDelete.Width = 40;
             // 
-            // btnSuaNhom
+            // btnThemNhom
             // 
-            resources.ApplyResources(this.btnSuaNhom, "btnSuaNhom");
-            this.btnSuaNhom.Name = "btnSuaNhom";
-            this.btnSuaNhom.Font = new System.Drawing.Font("Segoe UI", 9F);
-            this.btnSuaNhom.FlatStyle = System.Windows.Forms.FlatStyle.Standard;
-            this.btnSuaNhom.UseVisualStyleBackColor = true;
-            this.btnSuaNhom.Click += new System.EventHandler(this.btnSuaNhom_Click);
-            this.btnSuaNhom.BackColor = System.Drawing.Color.White;
-            this.btnSuaNhom.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.btnSuaNhom.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(214, 220, 228);
-            this.btnSuaNhom.FlatAppearance.BorderSize = 1;
-            this.btnSuaNhom.FlatAppearance.MouseOverBackColor = System.Drawing.Color.FromArgb(232, 240, 251);
-            this.btnSuaNhom.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnSuaNhom.ForeColor = System.Drawing.Color.FromArgb(30, 36, 44);
-            this.btnSuaNhom.Font = new System.Drawing.Font("Segoe UI", 9.75F);
+            resources.ApplyResources(this.btnThemNhom, "btnThemNhom");
+            this.btnThemNhom.Name = "btnThemNhom";
+            this.btnThemNhom.UseVisualStyleBackColor = true;
+            this.btnThemNhom.Click += new System.EventHandler(this.btnThemNhom_Click);
             // 
-            // btnXoaNhom
+            // label9
             // 
-            resources.ApplyResources(this.btnXoaNhom, "btnXoaNhom");
-            this.btnXoaNhom.Name = "btnXoaNhom";
-            this.btnXoaNhom.Font = new System.Drawing.Font("Segoe UI", 9F);
-            this.btnXoaNhom.FlatStyle = System.Windows.Forms.FlatStyle.Standard;
-            this.btnXoaNhom.UseVisualStyleBackColor = true;
-            this.btnXoaNhom.Click += new System.EventHandler(this.btnXoaNhom_Click);
-            this.btnXoaNhom.BackColor = System.Drawing.Color.White;
-            this.btnXoaNhom.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.btnXoaNhom.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(214, 220, 228);
-            this.btnXoaNhom.FlatAppearance.BorderSize = 1;
-            this.btnXoaNhom.FlatAppearance.MouseOverBackColor = System.Drawing.Color.FromArgb(232, 240, 251);
-            this.btnXoaNhom.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnXoaNhom.ForeColor = System.Drawing.Color.FromArgb(30, 36, 44);
-            this.btnXoaNhom.Font = new System.Drawing.Font("Segoe UI", 9.75F);
+            resources.ApplyResources(this.label9, "label9");
+            this.label9.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(110)))), ((int)(((byte)(120)))), ((int)(((byte)(135)))));
+            this.label9.Name = "label9";
             // 
             // tabPage6
             // 
+            resources.ApplyResources(this.tabPage6, "tabPage6");
             this.tabPage6.BackColor = System.Drawing.Color.White;
             this.tabPage6.Controls.Add(this.panel2);
-            this.tabPage6.Location = new System.Drawing.Point(4, 42);
             this.tabPage6.Name = "tabPage6";
-            this.tabPage6.Padding = new System.Windows.Forms.Padding(8);
-            this.tabPage6.Size = new System.Drawing.Size(720, 438);
-            this.tabPage6.TabIndex = 2;
-            this.tabPage6.Text = "Ghi chú xử lý cảnh báo";
-            //
+            // 
             // panel2
-            //
+            // 
+            resources.ApplyResources(this.panel2, "panel2");
             this.panel2.BackColor = System.Drawing.Color.White;
             this.panel2.Controls.Add(this.dgvGhiChu);
             this.panel2.Controls.Add(this.btnThemGhiChu);
             this.panel2.Controls.Add(this.label13);
-            this.panel2.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.panel2.Location = new System.Drawing.Point(8, 8);
             this.panel2.Name = "panel2";
-            this.panel2.Size = new System.Drawing.Size(704, 422);
-            this.panel2.TabIndex = 0;
-            //
-            // label13
-            //
-            this.label13.AutoSize = true;
-            this.label13.ForeColor = System.Drawing.Color.FromArgb(110, 120, 135);
-            this.label13.Location = new System.Drawing.Point(0, 12);
-            this.label13.Name = "label13";
-            this.label13.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
-            this.label13.Size = new System.Drawing.Size(300, 17);
-            this.label13.TabIndex = 0;
-            this.label13.Text = "Các ghi chú chọn nhanh khi xử lý cảnh báo";
-            //
-            // btnThemGhiChu
-            //
-            this.btnThemGhiChu.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
-            this.btnThemGhiChu.Location = new System.Drawing.Point(564, 8);
-            this.btnThemGhiChu.Name = "btnThemGhiChu";
-            this.btnThemGhiChu.Font = new System.Drawing.Font("Segoe UI", 9F);
-            this.btnThemGhiChu.FlatStyle = System.Windows.Forms.FlatStyle.Standard;
-            this.btnThemGhiChu.UseVisualStyleBackColor = true;
-            this.btnThemGhiChu.Size = new System.Drawing.Size(140, 25);
-            this.btnThemGhiChu.TabIndex = 1;
-            this.btnThemGhiChu.Text = "Thêm ghi chú";
-            this.btnThemGhiChu.Click += new System.EventHandler(this.btnThemGhiChu_Click);
             // 
-            // dgvGhiChu (lưới cùng kiểu các form danh sách: STT, tên, icon Sửa / Xóa trên từng dòng)
+            // dgvGhiChu
             // 
+            resources.ApplyResources(this.dgvGhiChu, "dgvGhiChu");
             this.dgvGhiChu.AllowUserToAddRows = false;
             this.dgvGhiChu.AllowUserToDeleteRows = false;
             this.dgvGhiChu.AllowUserToResizeRows = false;
-            this.dgvGhiChu.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom)
-            | System.Windows.Forms.AnchorStyles.Left)
-            | System.Windows.Forms.AnchorStyles.Right)));
+            this.dgvGhiChu.BackgroundColor = System.Drawing.Color.White;
+            this.dgvGhiChu.BorderStyle = System.Windows.Forms.BorderStyle.None;
             this.dgvGhiChu.CellBorderStyle = System.Windows.Forms.DataGridViewCellBorderStyle.SingleHorizontal;
             this.dgvGhiChu.ColumnHeadersBorderStyle = System.Windows.Forms.DataGridViewHeaderBorderStyle.None;
+            dataGridViewCellStyle2.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle2.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(79)))), ((int)(((byte)(159)))));
+            dataGridViewCellStyle2.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Bold);
+            dataGridViewCellStyle2.ForeColor = System.Drawing.Color.White;
+            dataGridViewCellStyle2.SelectionBackColor = System.Drawing.SystemColors.Highlight;
+            dataGridViewCellStyle2.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
+            dataGridViewCellStyle2.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
+            this.dgvGhiChu.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle2;
             this.dgvGhiChu.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.DisableResizing;
             this.dgvGhiChu.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] {
             this.dgvGhiChuStt,
             this.dgvGhiChuName,
             this.dgvGhiChuEdit,
             this.dgvGhiChuDelete});
-            this.dgvGhiChu.Location = new System.Drawing.Point(0, 48);
+            this.dgvGhiChu.EnableHeadersVisualStyles = false;
+            this.dgvGhiChu.GridColor = System.Drawing.Color.FromArgb(((int)(((byte)(232)))), ((int)(((byte)(236)))), ((int)(((byte)(242)))));
             this.dgvGhiChu.MultiSelect = false;
             this.dgvGhiChu.Name = "dgvGhiChu";
-            this.dgvGhiChu.BackgroundColor = System.Drawing.Color.White;
-            this.dgvGhiChu.BorderStyle = System.Windows.Forms.BorderStyle.None;
-            this.dgvGhiChu.EnableHeadersVisualStyles = false;
-            this.dgvGhiChu.GridColor = System.Drawing.Color.FromArgb(232, 236, 242);
-            this.dgvGhiChu.ColumnHeadersDefaultCellStyle.BackColor = System.Drawing.Color.FromArgb(0, 79, 159);
-            this.dgvGhiChu.ColumnHeadersDefaultCellStyle.ForeColor = System.Drawing.Color.White;
-            this.dgvGhiChu.ColumnHeadersDefaultCellStyle.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Bold);
-            this.dgvGhiChu.ColumnHeadersHeight = 32;
             this.dgvGhiChu.ReadOnly = true;
             this.dgvGhiChu.RowHeadersVisible = false;
             this.dgvGhiChu.RowTemplate.Height = 36;
             this.dgvGhiChu.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
-            this.dgvGhiChu.Size = new System.Drawing.Size(704, 374);
-            this.dgvGhiChu.TabIndex = 2;
             this.dgvGhiChu.CellClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dgvGhiChu_CellClick);
             this.dgvGhiChu.CellDoubleClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dgvGhiChu_CellDoubleClick);
             this.dgvGhiChu.CellMouseDown += new System.Windows.Forms.DataGridViewCellMouseEventHandler(this.ListGrid_CellMouseDown);
             // 
             // dgvGhiChuStt
             // 
-            this.dgvGhiChuStt.HeaderText = "STT";
+            resources.ApplyResources(this.dgvGhiChuStt, "dgvGhiChuStt");
             this.dgvGhiChuStt.Name = "dgvGhiChuStt";
             this.dgvGhiChuStt.ReadOnly = true;
             this.dgvGhiChuStt.SortMode = System.Windows.Forms.DataGridViewColumnSortMode.NotSortable;
-            this.dgvGhiChuStt.Width = 60;
             // 
             // dgvGhiChuName
             // 
             this.dgvGhiChuName.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.Fill;
-            this.dgvGhiChuName.HeaderText = "Ghi chú xử lý cảnh báo";
+            resources.ApplyResources(this.dgvGhiChuName, "dgvGhiChuName");
             this.dgvGhiChuName.Name = "dgvGhiChuName";
             this.dgvGhiChuName.ReadOnly = true;
             this.dgvGhiChuName.SortMode = System.Windows.Forms.DataGridViewColumnSortMode.NotSortable;
             // 
             // dgvGhiChuEdit
             // 
-            this.dgvGhiChuEdit.HeaderText = "";
+            resources.ApplyResources(this.dgvGhiChuEdit, "dgvGhiChuEdit");
             this.dgvGhiChuEdit.Name = "dgvGhiChuEdit";
             this.dgvGhiChuEdit.ReadOnly = true;
             this.dgvGhiChuEdit.Resizable = System.Windows.Forms.DataGridViewTriState.False;
-            this.dgvGhiChuEdit.ToolTipText = "Sửa ghi chú";
-            this.dgvGhiChuEdit.Width = 40;
             // 
             // dgvGhiChuDelete
             // 
-            this.dgvGhiChuDelete.HeaderText = "";
+            resources.ApplyResources(this.dgvGhiChuDelete, "dgvGhiChuDelete");
             this.dgvGhiChuDelete.Name = "dgvGhiChuDelete";
             this.dgvGhiChuDelete.ReadOnly = true;
             this.dgvGhiChuDelete.Resizable = System.Windows.Forms.DataGridViewTriState.False;
-            this.dgvGhiChuDelete.ToolTipText = "Xóa ghi chú";
-            this.dgvGhiChuDelete.Width = 40;
+            // 
+            // btnThemGhiChu
+            // 
+            resources.ApplyResources(this.btnThemGhiChu, "btnThemGhiChu");
+            this.btnThemGhiChu.Name = "btnThemGhiChu";
+            this.btnThemGhiChu.UseVisualStyleBackColor = true;
+            this.btnThemGhiChu.Click += new System.EventHandler(this.btnThemGhiChu_Click);
+            // 
+            // label13
+            // 
+            resources.ApplyResources(this.label13, "label13");
+            this.label13.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(110)))), ((int)(((byte)(120)))), ((int)(((byte)(135)))));
+            this.label13.Name = "label13";
+            // 
+            // btnSuaNhom
+            // 
+            resources.ApplyResources(this.btnSuaNhom, "btnSuaNhom");
+            this.btnSuaNhom.BackColor = System.Drawing.Color.White;
+            this.btnSuaNhom.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btnSuaNhom.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(214)))), ((int)(((byte)(220)))), ((int)(((byte)(228)))));
+            this.btnSuaNhom.FlatAppearance.MouseOverBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(232)))), ((int)(((byte)(240)))), ((int)(((byte)(251)))));
+            this.btnSuaNhom.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(30)))), ((int)(((byte)(36)))), ((int)(((byte)(44)))));
+            this.btnSuaNhom.Name = "btnSuaNhom";
+            this.btnSuaNhom.UseVisualStyleBackColor = false;
+            this.btnSuaNhom.Click += new System.EventHandler(this.btnSuaNhom_Click);
+            // 
+            // btnXoaNhom
+            // 
+            resources.ApplyResources(this.btnXoaNhom, "btnXoaNhom");
+            this.btnXoaNhom.BackColor = System.Drawing.Color.White;
+            this.btnXoaNhom.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btnXoaNhom.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(214)))), ((int)(((byte)(220)))), ((int)(((byte)(228)))));
+            this.btnXoaNhom.FlatAppearance.MouseOverBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(232)))), ((int)(((byte)(240)))), ((int)(((byte)(251)))));
+            this.btnXoaNhom.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(30)))), ((int)(((byte)(36)))), ((int)(((byte)(44)))));
+            this.btnXoaNhom.Name = "btnXoaNhom";
+            this.btnXoaNhom.UseVisualStyleBackColor = false;
+            this.btnXoaNhom.Click += new System.EventHandler(this.btnXoaNhom_Click);
             // 
             // btnSuaGhiChu
             // 
             resources.ApplyResources(this.btnSuaGhiChu, "btnSuaGhiChu");
-            this.btnSuaGhiChu.Name = "btnSuaGhiChu";
-            this.btnSuaGhiChu.Font = new System.Drawing.Font("Segoe UI", 9F);
-            this.btnSuaGhiChu.FlatStyle = System.Windows.Forms.FlatStyle.Standard;
-            this.btnSuaGhiChu.UseVisualStyleBackColor = true;
-            this.btnSuaGhiChu.Click += new System.EventHandler(this.btnSuaGhiChu_Click);
             this.btnSuaGhiChu.BackColor = System.Drawing.Color.White;
             this.btnSuaGhiChu.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.btnSuaGhiChu.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(214, 220, 228);
-            this.btnSuaGhiChu.FlatAppearance.BorderSize = 1;
-            this.btnSuaGhiChu.FlatAppearance.MouseOverBackColor = System.Drawing.Color.FromArgb(232, 240, 251);
-            this.btnSuaGhiChu.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnSuaGhiChu.ForeColor = System.Drawing.Color.FromArgb(30, 36, 44);
-            this.btnSuaGhiChu.Font = new System.Drawing.Font("Segoe UI", 9.75F);
+            this.btnSuaGhiChu.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(214)))), ((int)(((byte)(220)))), ((int)(((byte)(228)))));
+            this.btnSuaGhiChu.FlatAppearance.MouseOverBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(232)))), ((int)(((byte)(240)))), ((int)(((byte)(251)))));
+            this.btnSuaGhiChu.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(30)))), ((int)(((byte)(36)))), ((int)(((byte)(44)))));
+            this.btnSuaGhiChu.Name = "btnSuaGhiChu";
+            this.btnSuaGhiChu.UseVisualStyleBackColor = false;
+            this.btnSuaGhiChu.Click += new System.EventHandler(this.btnSuaGhiChu_Click);
             // 
             // btnXoaGhiChu
             // 
             resources.ApplyResources(this.btnXoaGhiChu, "btnXoaGhiChu");
-            this.btnXoaGhiChu.Name = "btnXoaGhiChu";
-            this.btnXoaGhiChu.Font = new System.Drawing.Font("Segoe UI", 9F);
-            this.btnXoaGhiChu.FlatStyle = System.Windows.Forms.FlatStyle.Standard;
-            this.btnXoaGhiChu.UseVisualStyleBackColor = true;
-            this.btnXoaGhiChu.Click += new System.EventHandler(this.btnXoaGhiChu_Click);
             this.btnXoaGhiChu.BackColor = System.Drawing.Color.White;
             this.btnXoaGhiChu.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.btnXoaGhiChu.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(214, 220, 228);
-            this.btnXoaGhiChu.FlatAppearance.BorderSize = 1;
-            this.btnXoaGhiChu.FlatAppearance.MouseOverBackColor = System.Drawing.Color.FromArgb(232, 240, 251);
-            this.btnXoaGhiChu.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnXoaGhiChu.ForeColor = System.Drawing.Color.FromArgb(30, 36, 44);
-            this.btnXoaGhiChu.Font = new System.Drawing.Font("Segoe UI", 9.75F);
+            this.btnXoaGhiChu.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(214)))), ((int)(((byte)(220)))), ((int)(((byte)(228)))));
+            this.btnXoaGhiChu.FlatAppearance.MouseOverBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(232)))), ((int)(((byte)(240)))), ((int)(((byte)(251)))));
+            this.btnXoaGhiChu.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(30)))), ((int)(((byte)(36)))), ((int)(((byte)(44)))));
+            this.btnXoaGhiChu.Name = "btnXoaGhiChu";
+            this.btnXoaGhiChu.UseVisualStyleBackColor = false;
+            this.btnXoaGhiChu.Click += new System.EventHandler(this.btnXoaGhiChu_Click);
             // 
             // dataGridViewTextBoxColumn2
             // 
@@ -633,98 +564,75 @@
             // 
             // btnClose
             // 
-            this.btnClose.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
-            this.btnClose.DialogResult = System.Windows.Forms.DialogResult.Cancel;
-            this.btnClose.Location = new System.Drawing.Point(628, 11);
-            this.btnClose.Name = "btnClose";
-            this.btnClose.Font = new System.Drawing.Font("Segoe UI", 11F, System.Drawing.FontStyle.Bold);
-            this.btnClose.FlatStyle = System.Windows.Forms.FlatStyle.Standard;
-            this.btnClose.UseVisualStyleBackColor = true;
-            this.btnClose.Size = new System.Drawing.Size(100, 27);
-            this.btnClose.TabIndex = 1;
-            this.btnClose.Text = "Đóng";
-            this.btnClose.Click += new System.EventHandler(this.btnClose_Click);
-            //
-            // btnSave
-            //
-            this.btnSave.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
-            this.btnSave.DialogResult = System.Windows.Forms.DialogResult.OK;
-            this.btnSave.Location = new System.Drawing.Point(520, 11);
-            this.btnSave.Name = "btnSave";
-            this.btnSave.Font = new System.Drawing.Font("Segoe UI", 11F, System.Drawing.FontStyle.Bold);
-            this.btnSave.FlatStyle = System.Windows.Forms.FlatStyle.Standard;
-            this.btnSave.UseVisualStyleBackColor = true;
-            this.btnSave.Size = new System.Drawing.Size(100, 27);
-            this.btnSave.TabIndex = 0;
-            this.btnSave.Text = "Lưu";
-            this.btnSave.Click += new System.EventHandler(this.btnSave_Click);
-            //
-            // lblCount
-            // 
-            this.lblCount.AutoSize = true;
-            this.lblCount.ForeColor = System.Drawing.Color.FromArgb(110, 120, 135);
-            this.lblCount.Location = new System.Drawing.Point(16, 15);
-            this.lblCount.Name = "lblCount";
-            this.lblCount.Size = new System.Drawing.Size(0, 17);
-            this.lblCount.TabIndex = 2;
+            resources.ApplyResources(this.btnClose, "btnClose");
             this.btnClose.BackColor = System.Drawing.Color.White;
             this.btnClose.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.btnClose.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(214, 220, 228);
-            this.btnClose.FlatAppearance.BorderSize = 1;
-            this.btnClose.FlatAppearance.MouseOverBackColor = System.Drawing.Color.FromArgb(232, 240, 251);
-            this.btnClose.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnClose.ForeColor = System.Drawing.Color.FromArgb(30, 36, 44);
-            this.btnClose.Font = new System.Drawing.Font("Segoe UI", 10F);
+            this.btnClose.DialogResult = System.Windows.Forms.DialogResult.Cancel;
+            this.btnClose.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(214)))), ((int)(((byte)(220)))), ((int)(((byte)(228)))));
+            this.btnClose.FlatAppearance.MouseOverBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(232)))), ((int)(((byte)(240)))), ((int)(((byte)(251)))));
+            this.btnClose.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(30)))), ((int)(((byte)(36)))), ((int)(((byte)(44)))));
+            this.btnClose.Name = "btnClose";
+            this.btnClose.UseVisualStyleBackColor = false;
+            this.btnClose.Click += new System.EventHandler(this.btnClose_Click);
             // 
-            // lineFooter
+            // btnSave
             // 
-            this.lineFooter.BackColor = System.Drawing.Color.FromArgb(213, 216, 222);
-            this.lineFooter.Dock = System.Windows.Forms.DockStyle.Top;
-            this.lineFooter.Location = new System.Drawing.Point(0, 0);
-            this.lineFooter.Name = "lineFooter";
-            this.lineFooter.Size = new System.Drawing.Size(100, 1);
-            this.lineFooter.TabIndex = 99;
+            resources.ApplyResources(this.btnSave, "btnSave");
+            this.btnSave.DialogResult = System.Windows.Forms.DialogResult.OK;
+            this.btnSave.Name = "btnSave";
+            this.btnSave.UseVisualStyleBackColor = true;
+            this.btnSave.Click += new System.EventHandler(this.btnSave_Click);
             // 
             // panelFooter
-            //
-            this.panelFooter.BackColor = System.Drawing.Color.FromArgb(240, 240, 240);
+            // 
+            resources.ApplyResources(this.panelFooter, "panelFooter");
+            this.panelFooter.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(240)))), ((int)(((byte)(240)))), ((int)(((byte)(240)))));
             this.panelFooter.Controls.Add(this.lineFooter);
             this.panelFooter.Controls.Add(this.lblCount);
             this.panelFooter.Controls.Add(this.btnSave);
             this.panelFooter.Controls.Add(this.btnClose);
-            this.panelFooter.Dock = System.Windows.Forms.DockStyle.Bottom;
-            this.panelFooter.Location = new System.Drawing.Point(16, 496);
             this.panelFooter.Name = "panelFooter";
-            this.panelFooter.Size = new System.Drawing.Size(728, 48);
-            this.panelFooter.TabIndex = 1;
-            //
+            // 
+            // lineFooter
+            // 
+            resources.ApplyResources(this.lineFooter, "lineFooter");
+            this.lineFooter.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(246)))), ((int)(((byte)(247)))), ((int)(((byte)(249)))));
+            this.lineFooter.Name = "lineFooter";
+            // 
+            // lblCount
+            // 
+            resources.ApplyResources(this.lblCount, "lblCount");
+            this.lblCount.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(110)))), ((int)(((byte)(120)))), ((int)(((byte)(135)))));
+            this.lblCount.Name = "lblCount";
+            // 
             // frmDuLieuHeThong
-            //
+            // 
+            resources.ApplyResources(this, "$this");
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.None;
+            this.BackColor = System.Drawing.Color.White;
             this.CancelButton = this.btnClose;
-            this.ClientSize = new System.Drawing.Size(760, 560);
             this.Controls.Add(this.tabControl1);
             this.Controls.Add(this.panelFooter);
             this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedDialog;
             this.MaximizeBox = false;
             this.MinimizeBox = false;
             this.Name = "frmDuLieuHeThong";
-            this.Font = new System.Drawing.Font("Segoe UI", 9F);
-            this.BackColor = System.Drawing.Color.White;
-            this.Padding = new System.Windows.Forms.Padding(16, 12, 16, 0);
             this.ShowIcon = false;
             this.ShowInTaskbar = false;
-            this.StartPosition = System.Windows.Forms.FormStartPosition.CenterParent;
-            this.Text = "Dữ liệu hệ thống";
             this.Load += new System.EventHandler(this.frmDuLieuHeThong_Load);
-            this.panelFooter.ResumeLayout(false);
             this.tabControl1.ResumeLayout(false);
             this.tabPage2.ResumeLayout(false);
             this.panel1.ResumeLayout(false);
+            this.panel1.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.dgvNhom)).EndInit();
             this.tabPage6.ResumeLayout(false);
             this.panel2.ResumeLayout(false);
+            this.panel2.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.dgvGhiChu)).EndInit();
+            this.panelFooter.ResumeLayout(false);
+            this.panelFooter.PerformLayout();
             this.ResumeLayout(false);
-            this.lineFooter.BackColor = System.Drawing.Color.FromArgb(246, 247, 249);
+
         }
 
         #endregion

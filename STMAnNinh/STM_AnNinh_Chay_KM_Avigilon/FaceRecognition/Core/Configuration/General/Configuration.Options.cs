@@ -154,6 +154,7 @@ namespace STM_AnNinh.Core
                 string luuDSChucVu = JsonConvert.SerializeObject(dsChucVu, Newtonsoft.Json.Formatting.Indented);
                 string luuDSNhom = JsonConvert.SerializeObject(dsNhom, Newtonsoft.Json.Formatting.Indented);
                 string luuDSDiaDiem = JsonConvert.SerializeObject(dsDiaDiem, Newtonsoft.Json.Formatting.Indented);
+                string luuDSGhiChuXuLyCanhBao = JsonConvert.SerializeObject(dsGhiChuXuLyCanhBao, Newtonsoft.Json.Formatting.Indented);
                 string ttMQTTServer = JsonConvert.SerializeObject(thongTinMQTTServer, Newtonsoft.Json.Formatting.Indented);
 
                 var cols = new Dictionary<string, object>
@@ -164,6 +165,7 @@ namespace STM_AnNinh.Core
                     { "positions_json", luuDSChucVu },
                     { "groups_json", luuDSNhom },
                     { "locations_json", luuDSDiaDiem },
+                    { "alert_handling_notes_json", luuDSGhiChuXuLyCanhBao },
                     { "min_face_detect_width", minChieuRongKMPhatHien },
                     { "max_face_detect_width", maxChieuRongKMPhatHien },
                     { "group_merge_seconds", tgGomNhom },

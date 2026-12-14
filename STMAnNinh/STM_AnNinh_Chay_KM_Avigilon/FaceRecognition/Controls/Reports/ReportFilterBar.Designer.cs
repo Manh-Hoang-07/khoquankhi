@@ -38,8 +38,11 @@ namespace STM_AnNinh.Controls.Reports
             this.lblVehicle = new System.Windows.Forms.Label();
             this.cbxVehicleType = new System.Windows.Forms.ComboBox();
             this.fieldPlateColor = new System.Windows.Forms.FlowLayoutPanel();
+            this.fieldGroup = new System.Windows.Forms.FlowLayoutPanel();
             this.lblPlateColor = new System.Windows.Forms.Label();
+            this.lblGroup = new System.Windows.Forms.Label();
             this.cbxPlateColor = new System.Windows.Forms.ComboBox();
+            this.cbxGroup = new System.Windows.Forms.ComboBox();
             this.btnSearch = new FontAwesome.Sharp.IconButton();
             this.flowTools = new System.Windows.Forms.FlowLayoutPanel();
             this.btnSort = new FontAwesome.Sharp.IconButton();
@@ -60,6 +63,7 @@ namespace STM_AnNinh.Controls.Reports
             this.fieldCamera.SuspendLayout();
             this.fieldVehicle.SuspendLayout();
             this.fieldPlateColor.SuspendLayout();
+            this.fieldGroup.SuspendLayout();
             this.flowTools.SuspendLayout();
             this.menuSort.SuspendLayout();
             this.menuExport.SuspendLayout();
@@ -112,6 +116,7 @@ namespace STM_AnNinh.Controls.Reports
             this.flowFields.Controls.Add(this.fieldCamera);
             this.flowFields.Controls.Add(this.fieldVehicle);
             this.flowFields.Controls.Add(this.fieldPlateColor);
+            this.flowFields.Controls.Add(this.fieldGroup);
             this.flowFields.Controls.Add(this.btnSearch);
             this.flowFields.Margin = new System.Windows.Forms.Padding(0, 0, 0, 0);
             this.flowFields.Name = "flowFields";
@@ -290,6 +295,40 @@ namespace STM_AnNinh.Controls.Reports
             this.cbxPlateColor.Size = new System.Drawing.Size(100, 25);
             this.cbxPlateColor.TabIndex = 1;
             // 
+            // fieldGroup
+            // 
+            this.fieldGroup.AutoSize = true;
+            this.fieldGroup.AutoSizeMode = System.Windows.Forms.AutoSizeMode.GrowAndShrink;
+            this.fieldGroup.Controls.Add(this.lblGroup);
+            this.fieldGroup.Controls.Add(this.cbxGroup);
+            this.fieldGroup.FlowDirection = System.Windows.Forms.FlowDirection.TopDown;
+            this.fieldGroup.Margin = new System.Windows.Forms.Padding(0, 0, 12, 4);
+            this.fieldGroup.Name = "fieldGroup";
+            this.fieldGroup.Size = new System.Drawing.Size(160, 44);
+            this.fieldGroup.TabIndex = 5;
+            this.fieldGroup.WrapContents = false;
+            // 
+            // lblGroup
+            // 
+            this.lblGroup.AutoSize = true;
+            this.lblGroup.Font = new System.Drawing.Font("Segoe UI", 8.75F);
+            this.lblGroup.ForeColor = System.Drawing.Color.FromArgb(95, 104, 116);
+            this.lblGroup.Margin = new System.Windows.Forms.Padding(1, 0, 0, 3);
+            this.lblGroup.Name = "lblGroup";
+            this.lblGroup.Size = new System.Drawing.Size(60, 15);
+            this.lblGroup.TabIndex = 0;
+            this.lblGroup.Text = "Nhóm";
+            // 
+            // cbxGroup
+            // 
+            this.cbxGroup.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+            this.cbxGroup.Font = new System.Drawing.Font("Segoe UI", 9.5F);
+            this.cbxGroup.FormattingEnabled = true;
+            this.cbxGroup.Margin = new System.Windows.Forms.Padding(0, 0, 0, 0);
+            this.cbxGroup.Name = "cbxGroup";
+            this.cbxGroup.Size = new System.Drawing.Size(160, 25);
+            this.cbxGroup.TabIndex = 1;
+            // 
             // btnSearch
             // 
             this.btnSearch.BackColor = System.Drawing.Color.FromArgb(0, 79, 159);
@@ -308,7 +347,7 @@ namespace STM_AnNinh.Controls.Reports
             this.btnSearch.Name = "btnSearch";
             this.btnSearch.Padding = new System.Windows.Forms.Padding(6, 0, 4, 0);
             this.btnSearch.Size = new System.Drawing.Size(104, 25);
-            this.btnSearch.TabIndex = 5;
+            this.btnSearch.TabIndex = 6;
             this.btnSearch.Text = "Tìm kiếm";
             this.btnSearch.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageBeforeText;
             this.btnSearch.UseVisualStyleBackColor = false;
@@ -449,6 +488,8 @@ namespace STM_AnNinh.Controls.Reports
             this.flowTools.PerformLayout();
             this.fieldPlateColor.ResumeLayout(false);
             this.fieldPlateColor.PerformLayout();
+            this.fieldGroup.ResumeLayout(false);
+            this.fieldGroup.PerformLayout();
             this.fieldVehicle.ResumeLayout(false);
             this.fieldVehicle.PerformLayout();
             this.fieldCamera.ResumeLayout(false);
@@ -487,8 +528,11 @@ namespace STM_AnNinh.Controls.Reports
         private System.Windows.Forms.Label lblVehicle;
         private System.Windows.Forms.ComboBox cbxVehicleType;
         private System.Windows.Forms.FlowLayoutPanel fieldPlateColor;
+        private System.Windows.Forms.FlowLayoutPanel fieldGroup;
         private System.Windows.Forms.Label lblPlateColor;
+        private System.Windows.Forms.Label lblGroup;
         private System.Windows.Forms.ComboBox cbxPlateColor;
+        private System.Windows.Forms.ComboBox cbxGroup;
         private FontAwesome.Sharp.IconButton btnSearch;
         private System.Windows.Forms.FlowLayoutPanel flowTools;
         private FontAwesome.Sharp.IconButton btnSort;

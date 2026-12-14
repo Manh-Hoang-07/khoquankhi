@@ -1,4 +1,5 @@
-﻿using System;
+﻿using STM_KhaiThac_AnNinh.Forms.Records.Sites;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
@@ -60,6 +61,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Employees
                 btnFind.Text = "Search";
                 label4.Text = "Face image";
                 btnAdd.Text = "Add face";
+                btnDoiTenNhom.Text = "Change group";
                 btnExcel.Text = "Export Excel";
                 btnClose.Text = "Close";
                 label6.Text = "Records:";
@@ -93,6 +95,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Employees
             btnAdd.Enabled = AppState.configs.currentUser.Has("employee.create");
             canEdit = AppState.configs.currentUser.Has("employee.update");
             canDelete = AppState.configs.currentUser.Has("employee.delete");
+            btnDoiTenNhom.Enabled = canEdit;
 
             panelTacVu.Enabled = true;
 
@@ -283,6 +286,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Employees
                 canEdit = AppState.configs.currentUser.Has("employee.update");
                 canDelete = AppState.configs.currentUser.Has("employee.delete");
                 btnExcel.Enabled = true;
+                btnDoiTenNhom.Enabled = canEdit;
                 if (dataGridView.CurrentRow != null)
                 {
                     string path = "";
@@ -297,6 +301,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Employees
                 canEdit = false;
                 canDelete = false;
                 btnExcel.Enabled = false;
+                btnDoiTenNhom.Enabled = false;
                 picAnhKM.Image = null;
             }
         }
@@ -931,5 +936,56 @@ namespace STM_KhaiThac_AnNinh.Forms.Employees
             }
         }
 
+
+        private void btnDoiTenNhom_Click(object sender, EventArgs e)
+        {
+            try
+            {
+                if (!AppState.configs.currentUser.Has("employee.update")) return;
+                bool en = StaticPool.language == "en-US";
+                var rows = dataGridView.SelectedRows.Cast<DataGridViewRow>().ToList();
+                if (rows.Count == 0)
+                {
+                    frmMessage frmChon = new frmMessage();
+                    frmChon.Message = en ? "Select the rows first (hold Ctrl or Shift to select several)" : "Chọn đối tượng trước (giữ Ctrl hoặc Shift để chọn nhiều)";
+                    frmChon.ShowDialog();
+                    return;
+                }
+
+                bool many = rows.Count > 1;
+                frmDoiTenNhom frm = new frmDoiTenNhom();
+                frm.DatTieuDe = many
+                    ? (en ? "CHANGE GROUP OF " + rows.Count + " PEOPLE" : "ĐỔI NHÓM CỦA " + rows.Count + " ĐỐI TƯỢNG")
+                    : (en ? "CHANGE GROUP: " : "ĐỔI NHÓM CỦA ") + rows[0].Cells["HoTenColumn"].Value;
+                frm.TenNhomCu = many ? "" : Convert.ToString(rows[0].Cells["NhomColumn"].Value);
+                if (frm.ShowDialog() != DialogResult.OK || frm.TenNhomMoi == "") return;
+
+                int done = 0;
+                foreach (DataGridViewRow row in rows)
+                {
+                    int id = Convert.ToInt32(row.Cells["IDColumn"].Value);
+                    NhanVien nhanVien = AppState.configs.nhanViens.GetNhanVienByID(id)
+                        ?? new NhanVien { ID = id, HoTen = Convert.ToString(row.Cells["HoTenColumn"].Value) };
+                    nhanVien.Nhom = frm.TenNhomMoi;
+                    if (!AppState.configs.EditNhomNhanVien(nhanVien)) continue;
+                    row.Cells["NhomColumn"].Value = frm.TenNhomMoi;
+                    done++;
+                }
+                if (done > 0)
+                {
+                    AppState.configs.UpdateCapNhapThongTin();
+                    AppState.configs.isGuiLenhCapNhatThongTin = true;
+                }
+
+                frmMessage frmM = new frmMessage();
+                frmM.Message = done == rows.Count ? (en ? "Done" : "Đã xong")
+                    : (en ? "Updated " + done + "/" + rows.Count : "Chỉ cập nhật được " + done + "/" + rows.Count);
+                frmM.ShowDialog();
+            }
+            catch (Exception ex)
+            {
+                Configuration.logger.Error(ex.ToString());
+            }
+        }
     }
 }

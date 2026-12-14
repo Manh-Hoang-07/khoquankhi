@@ -42,6 +42,7 @@
             this.panelTacVu = new System.Windows.Forms.Panel();
             this.btnExcel = new System.Windows.Forms.Button();
             this.btnAdd = new System.Windows.Forms.Button();
+            this.btnDoiTenNhom = new System.Windows.Forms.Button();
             this.panelBody = new System.Windows.Forms.Panel();
             this.dataGridView = new System.Windows.Forms.DataGridView();
             this.SttColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
@@ -295,17 +296,18 @@
             // 
             // panelTacVu
             // 
+            this.panelTacVu.Controls.Add(this.btnDoiTenNhom);
             this.panelTacVu.Controls.Add(this.btnExcel);
             this.panelTacVu.Controls.Add(this.btnAdd);
             this.panelTacVu.Dock = System.Windows.Forms.DockStyle.Right;
-            this.panelTacVu.Location = new System.Drawing.Point(666, 0);
+            this.panelTacVu.Location = new System.Drawing.Point(530, 0);
             this.panelTacVu.Name = "panelTacVu";
-            this.panelTacVu.Size = new System.Drawing.Size(302, 56);
+            this.panelTacVu.Size = new System.Drawing.Size(438, 56);
             this.panelTacVu.TabIndex = 5;
             // 
             // btnExcel
             // 
-            this.btnExcel.Location = new System.Drawing.Point(8, 16);
+            this.btnExcel.Location = new System.Drawing.Point(144, 16);
             this.btnExcel.Name = "btnExcel";
             this.btnExcel.UseVisualStyleBackColor = true;
             this.btnExcel.Size = new System.Drawing.Size(120, 25);
@@ -315,7 +317,7 @@
             // 
             // btnAdd
             // 
-            this.btnAdd.Location = new System.Drawing.Point(136, 16);
+            this.btnAdd.Location = new System.Drawing.Point(272, 16);
             this.btnAdd.Name = "btnAdd";
             this.btnAdd.UseVisualStyleBackColor = true;
             this.btnAdd.Size = new System.Drawing.Size(150, 25);
@@ -332,8 +334,15 @@
             // btnDelete (ẩn: không dùng trên giao diện, giữ lại để mã xử lý cũ vẫn chạy)
             // 
             // 
-            // btnDoiTenNhom (ẩn: không dùng trên giao diện, giữ lại để mã xử lý cũ vẫn chạy)
+            // btnDoiTenNhom (đổi nhóm cho các đối tượng đang chọn)
             // 
+            this.btnDoiTenNhom.Location = new System.Drawing.Point(8, 16);
+            this.btnDoiTenNhom.Name = "btnDoiTenNhom";
+            this.btnDoiTenNhom.Size = new System.Drawing.Size(128, 25);
+            this.btnDoiTenNhom.TabIndex = 15;
+            this.btnDoiTenNhom.Text = "Đổi nhóm";
+            this.btnDoiTenNhom.UseVisualStyleBackColor = true;
+            this.btnDoiTenNhom.Click += new System.EventHandler(this.btnDoiTenNhom_Click);
             // 
             // btnKhoaNhanVien (ẩn: không dùng trên giao diện, giữ lại để mã xử lý cũ vẫn chạy)
             // 
@@ -384,7 +393,7 @@
             this.dataGridView.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.DisableResizing;
             this.dataGridView.EnableHeadersVisualStyles = false;
             this.dataGridView.GridColor = System.Drawing.Color.FromArgb(225, 225, 225);
-            this.dataGridView.MultiSelect = false;
+            this.dataGridView.MultiSelect = true;
             this.dataGridView.ReadOnly = true;
             this.dataGridView.RowHeadersVisible = false;
             this.dataGridView.RowTemplate.Height = 36;
@@ -611,7 +620,6 @@
             this.NhomColumn.Name = "NhomColumn";
             this.NhomColumn.ReadOnly = true;
             this.NhomColumn.SortMode = System.Windows.Forms.DataGridViewColumnSortMode.NotSortable;
-            this.NhomColumn.Visible = false;
             this.NhomColumn.Width = 150;
             // 
             // colEdit
@@ -888,6 +896,7 @@
         private System.Windows.Forms.DataGridViewTextBoxColumn GhiChuColumn;
         private System.Windows.Forms.DataGridViewTextBoxColumn FileAnhChinhColumn;
         private System.Windows.Forms.DataGridViewTextBoxColumn NhomColumn;
+        private System.Windows.Forms.Button btnDoiTenNhom;
         private System.Windows.Forms.DataGridViewImageColumn colEdit;
         private System.Windows.Forms.DataGridViewImageColumn colDelete;
         private System.Windows.Forms.PictureBox picLoading;

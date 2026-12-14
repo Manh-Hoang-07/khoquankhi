@@ -287,7 +287,7 @@ namespace STM_AnNinh.Forms.Main
 
                 // Du lieu
                 ShowIf(icbDuLieu, emp);
-                ShowIf(icbDL_DuLieuHeThong, false); // ẩn: chỉ chứa danh sách Địa điểm
+                // "Dữ liệu hệ thống" đang ẩn (nút và mục menu đặt Visible = False)
                 ShowIf(icbDL_DSDiemGS, emp);
                 ShowIf(icbDL_DSKhuonMatCB, emp && km);
                 ShowIf(icbDL_DSBienSoCB, emp && bs);

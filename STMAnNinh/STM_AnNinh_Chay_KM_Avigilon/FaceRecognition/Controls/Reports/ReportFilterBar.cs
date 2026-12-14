@@ -15,7 +15,7 @@ namespace STM_AnNinh.Controls.Reports
 {
     /// <summary>
     /// Thanh lọc chung của báo cáo sự kiện và báo cáo ảnh: thời gian, loại sự kiện, camera,
-    /// riêng biển số có thêm biển số / loại xe / màu biển; nút Tìm kiếm và Xuất Excel / PDF / CSV.
+    /// riêng biển số có thêm biển số / loại xe / màu biển, khuôn mặt có thêm nhóm; nút Tìm kiếm và Xuất Excel / PDF / CSV.
     /// </summary>
     public partial class ReportFilterBar : UserControl
     {
@@ -40,6 +40,11 @@ namespace STM_AnNinh.Controls.Reports
             cbxPlateColor.Items.Add(ReportText.T("Tất cả", "All"));
             for (int c = 0; c <= 3; c++) cbxPlateColor.Items.Add(PlateCodes.PlateColorName(c));
             cbxPlateColor.SelectedIndex = 0;
+            cbxGroup.Items.Add(ReportText.T("Tất cả", "All"));
+            if (AppState.configs != null)   // null = đang mở trong Designer
+                foreach (string g in AppState.configs.dsNhom)
+                    if (!string.IsNullOrEmpty(g)) cbxGroup.Items.Add(g);
+            cbxGroup.SelectedIndex = 0;
             cbxCamera.Items.Add(ReportText.T("Tất cả camera", "All cameras"));
             cbxCamera.SelectedIndex = 0;
             SetSort(true);
@@ -109,17 +114,19 @@ namespace STM_AnNinh.Controls.Reports
             lblPlate.Text = "Plate";
             lblVehicle.Text = "Vehicle";
             lblPlateColor.Text = "Plate color";
+            lblGroup.Text = "Group";
             btnSearch.Text = "Search";
             toolTip.SetToolTip(btnExport, "Export data to a file");
             btnExport.Text = "Export";
         }
 
-        /// <summary>Các ô lọc chỉ dùng cho sự kiện biển số.</summary>
+        /// <summary>Ẩn / hiện các ô lọc riêng theo loại sự kiện (biển số, khuôn mặt).</summary>
         void ShowPlateFilters(bool show)
         {
             fieldPlate.Visible = fieldVehicle.Visible = fieldPlateColor.Visible = show;
+            fieldGroup.Visible = Source != null && Source.Kind == SourceKind.Face;
             // hiện lại control chưa có handle thì WinForms đẩy nó xuống cuối danh sách: xếp lại đúng thứ tự
-            Control[] order = { fieldSource, fieldPlate, fieldCamera, fieldVehicle, fieldPlateColor, btnSearch };
+            Control[] order = { fieldSource, fieldPlate, fieldCamera, fieldVehicle, fieldPlateColor, fieldGroup, btnSearch };
             for (int i = 0; i < order.Length; i++) flowFields.Controls.SetChildIndex(order[i], i);
             LayoutRow();
         }
@@ -230,6 +237,8 @@ namespace STM_AnNinh.Controls.Reports
                 CameraName = cam == null ? null : cam.Name,
                 NewestFirst = newestFirst,
             };
+            if (Source.Kind == SourceKind.Face && cbxGroup.SelectedIndex > 0)
+                f.GroupName = cbxGroup.Text;
             if (Source.Kind == SourceKind.Plate)
             {
                 f.PlateText = txtPlate.Text;

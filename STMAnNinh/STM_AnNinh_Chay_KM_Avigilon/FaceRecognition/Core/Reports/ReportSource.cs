@@ -121,6 +121,9 @@ namespace STM_AnNinh.Core.Reports
         /// <summary>Màu biển: 0 trắng, 1 xanh, 2 đỏ, 3 vàng; null = tất cả.</summary>
         public int? PlateColor;
 
+        // chỉ dùng cho khuôn mặt: tên nhóm đối tượng; rỗng = tất cả
+        public string GroupName;
+
         public bool NewestFirst = true;
 
         public ReportFilter Clone() { return (ReportFilter)MemberwiseClone(); }
@@ -132,6 +135,8 @@ namespace STM_AnNinh.Core.Reports
             lines.Add(ReportText.T("Thời gian: ", "Time: ") + new DateRange(From, To));
             if (Source != null) lines.Add(ReportText.T("Loại sự kiện: ", "Event type: ") + Source.Name);
             lines.Add(ReportText.T("Camera: ", "Camera: ") + (CameraId.HasValue ? CameraName : ReportText.T("Tất cả", "All")));
+            if (Source != null && Source.Kind == SourceKind.Face && !string.IsNullOrEmpty(GroupName))
+                lines.Add(ReportText.T("Nhóm: ", "Group: ") + GroupName);
             if (Source != null && Source.Kind == SourceKind.Plate)
             {
                 if (!string.IsNullOrWhiteSpace(PlateText)) lines.Add(ReportText.T("Biển số chứa: ", "Plate contains: ") + PlateText.Trim());

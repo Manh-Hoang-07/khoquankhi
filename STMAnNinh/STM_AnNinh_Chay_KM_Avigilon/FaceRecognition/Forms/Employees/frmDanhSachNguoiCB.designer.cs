@@ -355,17 +355,18 @@
             // 
             // panelTacVu
             // 
+            this.panelTacVu.Controls.Add(this.btnDoiTenNhom);
             this.panelTacVu.Controls.Add(this.btnExcel);
             this.panelTacVu.Controls.Add(this.btnAdd);
             this.panelTacVu.Dock = System.Windows.Forms.DockStyle.Right;
-            this.panelTacVu.Location = new System.Drawing.Point(666, 0);
+            this.panelTacVu.Location = new System.Drawing.Point(530, 0);
             this.panelTacVu.Name = "panelTacVu";
-            this.panelTacVu.Size = new System.Drawing.Size(302, 56);
+            this.panelTacVu.Size = new System.Drawing.Size(438, 56);
             this.panelTacVu.TabIndex = 5;
             // 
             // btnExcel
             // 
-            this.btnExcel.Location = new System.Drawing.Point(8, 15);
+            this.btnExcel.Location = new System.Drawing.Point(144, 15);
             this.btnExcel.Name = "btnExcel";
             this.btnExcel.Size = new System.Drawing.Size(120, 25);
             this.btnExcel.TabIndex = 16;
@@ -375,7 +376,7 @@
             // 
             // btnAdd
             // 
-            this.btnAdd.Location = new System.Drawing.Point(136, 15);
+            this.btnAdd.Location = new System.Drawing.Point(272, 15);
             this.btnAdd.Name = "btnAdd";
             this.btnAdd.Size = new System.Drawing.Size(150, 25);
             this.btnAdd.TabIndex = 17;
@@ -407,12 +408,14 @@
             this.btnDelete.Visible = false;
             this.btnDelete.Click += new System.EventHandler(this.btnDelete_Click);
             // 
-            // btnDoiTenNhom (ẩn: không dùng trên giao diện, giữ lại để mã xử lý cũ vẫn chạy)
+            // btnDoiTenNhom (đổi nhóm cho các đối tượng đang chọn)
             // 
+            this.btnDoiTenNhom.Location = new System.Drawing.Point(8, 15);
             this.btnDoiTenNhom.Name = "btnDoiTenNhom";
-            this.btnDoiTenNhom.Text = "Đổi tên nhóm";
+            this.btnDoiTenNhom.Size = new System.Drawing.Size(128, 25);
+            this.btnDoiTenNhom.TabIndex = 15;
+            this.btnDoiTenNhom.Text = "Đổi nhóm";
             this.btnDoiTenNhom.UseVisualStyleBackColor = true;
-            this.btnDoiTenNhom.Visible = false;
             this.btnDoiTenNhom.Click += new System.EventHandler(this.btnDoiTenNhom_Click);
             // 
             // btnKhoaNhanVien (ẩn: không dùng trên giao diện, giữ lại để mã xử lý cũ vẫn chạy)
@@ -479,7 +482,7 @@
             this.dataGridView.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.DisableResizing;
             this.dataGridView.EnableHeadersVisualStyles = false;
             this.dataGridView.GridColor = System.Drawing.Color.FromArgb(225, 225, 225);
-            this.dataGridView.MultiSelect = false;
+            this.dataGridView.MultiSelect = true;
             this.dataGridView.ReadOnly = true;
             this.dataGridView.RowHeadersVisible = false;
             this.dataGridView.RowTemplate.Height = 36;
@@ -706,7 +709,6 @@
             this.NhomColumn.Name = "NhomColumn";
             this.NhomColumn.ReadOnly = true;
             this.NhomColumn.SortMode = System.Windows.Forms.DataGridViewColumnSortMode.NotSortable;
-            this.NhomColumn.Visible = false;
             this.NhomColumn.Width = 150;
             // 
             // colEdit

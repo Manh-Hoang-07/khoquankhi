@@ -585,9 +585,6 @@ namespace STM_AnNinh.Forms.Main
 
             // panel menu "Dữ liệu" có chiều cao cố định trong designer, co lại theo số nút đang hiển thị
             // (không đọc Control.Visible vì panel cha đang ẩn thì mọi nút con đều trả về false)
-            // "Dữ liệu hệ thống" (chỉ còn danh sách Địa điểm, không nơi nào dùng) bị ẩn khỏi menu
-            icbDL_DuLieuHeThong.Visible = false;
-            miDuLieuHeThong.Visible = false;
             int chieuCaoMenuDuLieu = icbDL_DSDiemGS.Height;
             if (StaticPool.isCoKhuonMat) chieuCaoMenuDuLieu += icbDL_DSKhuonMatCB.Height;
             if (StaticPool.isCoBienSo) chieuCaoMenuDuLieu += icbDL_DSBienSoCB.Height;

@@ -401,7 +401,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Main
 
                 // Du lieu
                 ShowIf(icbDuLieu, emp);
-                ShowIf(icbDL_DuLieuHeThong, emp);
+                // "Dữ liệu hệ thống" đang ẩn (nút đặt Visible = False)
                 ShowIf(icbDL_NguoiNhanCB, emp && nm);
                 ShowIf(icbDL_DSDiemGS, emp);
                 ShowIf(icbDL_DSKhuonMatCB, emp && km);

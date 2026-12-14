@@ -57,6 +57,7 @@ namespace STM_AnNinh.Forms.Employees
                 btnFind.Text = "Search";
                 label4.Text = "Face image";
                 btnAdd.Text = "Add face";
+                btnDoiTenNhom.Text = "Change group";
                 btnExcel.Text = "Export Excel";
                 btnClose.Text = "Close";
                 label6.Text = "Records:";
@@ -1175,38 +1176,43 @@ namespace STM_AnNinh.Forms.Employees
         {
             try
             {
-                if (AppState.configs.currentUser.Has("employee.update"))
+                if (!AppState.configs.currentUser.Has("employee.update")) return;
+                bool en = StaticPool.language == "en-US";
+                var rows = dataGridView.SelectedRows.Cast<DataGridViewRow>().ToList();
+                if (rows.Count == 0)
                 {
-                    string tieuDe = StaticPool.language != "en-US" ? "ĐỔI TÊN NHÓM CỦA " : "CHANGE GROUP NAME: " + dataGridView.CurrentRow.Cells["HoTenColumn"].Value.ToString();
-                    string tenNhomCu = dataGridView.CurrentRow.Cells["NhomColumn"].Value.ToString();
-                    if (dataGridView.SelectedRows.Count > 1)
-                    {
-                        tieuDe = StaticPool.language != "en-US" ? "ĐỔI TÊN NHÓM HÀNG LOẠT" : "CHANGE ALL GROUP NAMES";
-                        tenNhomCu = "";
-                    }
-
-                    frmDoiTenNhom frm = new frmDoiTenNhom();
-                    frm.DatTieuDe = tieuDe;
-                    frm.TenNhomCu = tenNhomCu;
-                    if (frm.ShowDialog() == DialogResult.OK)
-                    {
-                        foreach (DataGridViewRow dtr in dataGridView.SelectedRows)
-                        {
-                            NhanVien nhanVien = AppState.configs.nhanViens.GetNhanVienByID(Convert.ToInt32(dtr.Cells["IDColumn"].Value.ToString()));
-
-                            if (nhanVien != null)
-                            {
-                                nhanVien.Nhom = frm.TenNhomMoi;
-                                AppState.configs.EditNhanVien(nhanVien);
-                                dtr.Cells["NhomColumn"].Value = frm.TenNhomMoi;
-                            }
-                        }
-
-                        frmMessage frmM = new frmMessage();
-                        frmM.Message = StaticPool.language != "en-US" ? "Đã xong" : "Done";
-                        frmM.ShowDialog();
-                    }
+                    frmMessage frmChon = new frmMessage();
+                    frmChon.Message = en ? "Select the rows first (hold Ctrl or Shift to select several)" : "Chọn đối tượng trước (giữ Ctrl hoặc Shift để chọn nhiều)";
+                    frmChon.ShowDialog();
+                    return;
                 }
+
+                bool many = rows.Count > 1;
+                frmDoiTenNhom frm = new frmDoiTenNhom();
+                frm.DatTieuDe = many
+                    ? (en ? "CHANGE GROUP OF " + rows.Count + " PEOPLE" : "ĐỔI NHÓM CỦA " + rows.Count + " ĐỐI TƯỢNG")
+                    : (en ? "CHANGE GROUP: " : "ĐỔI NHÓM CỦA ") + rows[0].Cells["HoTenColumn"].Value;
+                frm.TenNhomCu = many ? "" : Convert.ToString(rows[0].Cells["NhomColumn"].Value);
+                if (frm.ShowDialog() != DialogResult.OK || frm.TenNhomMoi == "") return;
+
+                int done = 0;
+                foreach (DataGridViewRow row in rows)
+                {
+                    int id = Convert.ToInt32(row.Cells["IDColumn"].Value);
+                    NhanVien nhanVien = AppState.configs.nhanViens.GetNhanVienByID(id)
+                        ?? new NhanVien { ID = id, HoTen = Convert.ToString(row.Cells["HoTenColumn"].Value) };
+                    nhanVien.Nhom = frm.TenNhomMoi;
+                    if (!AppState.configs.EditNhomNhanVien(nhanVien)) continue;
+                    row.Cells["NhomColumn"].Value = frm.TenNhomMoi;
+                    done++;
+                }
+                if (done > 0)
+                    AppState.configs.UpdateCapNhapThongTin();
+
+                frmMessage frmM = new frmMessage();
+                frmM.Message = done == rows.Count ? (en ? "Done" : "Đã xong")
+                    : (en ? "Updated " + done + "/" + rows.Count : "Chỉ cập nhật được " + done + "/" + rows.Count);
+                frmM.ShowDialog();
             }
             catch (Exception ex)
             {
