@@ -793,7 +793,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Face
                             Int64 idFaceEvent = Convert.ToInt64(row.Cells["IDEventColumn"].Value.ToString());
                             string bangEvent = dataGridView.CurrentRow.Cells["BangEventColumn"].Value.ToString();
                             var sets = new Dictionary<string, object> { { "isXoaTam", true } };
-                            if (AppState.configs.Try(() => AppState.configs.Repo.Reports.UpdateEvent(bangEvent, idFaceEvent, sets)))
+                            if (AppState.Database.Try(() => AppState.configs.Repo.Reports.UpdateEvent(bangEvent, idFaceEvent, sets)))
                             {
                                 dataGridView.Rows.RemoveAt(row.Index);
                             }
@@ -831,7 +831,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Face
                             if (frm.LyDo == Lang.T("Bỏ qua"))
                             {
                                 var sets = new Dictionary<string, object> { { "TrangThaiKiemDuyet", 2 }, { "NguoiKiemDuyet", AppState.configs.currentUser.Name } };
-                                if (AppState.configs.Try(() => AppState.configs.Repo.Reports.UpdateEvent(bangEvent, idFaceEvent, sets)))
+                                if (AppState.Database.Try(() => AppState.configs.Repo.Reports.UpdateEvent(bangEvent, idFaceEvent, sets)))
                                 {
                                     row.Cells["NguoiXuLyColumn"].Value = AppState.configs.currentUser.Name;
                                     row.Cells["TrangThaiColumn"].Value = StaticPool.language != "en-US" ? "Bỏ qua" : "Ignored";
@@ -842,7 +842,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Face
                             else
                             {
                                 var sets = new Dictionary<string, object> { { "TrangThaiKiemDuyet", 1 }, { "NguoiKiemDuyet", AppState.configs.currentUser.Name }, { "GhiChuKiemDuyet", frm.LyDo } };
-                                if (AppState.configs.Try(() => AppState.configs.Repo.Reports.UpdateEvent(bangEvent, idFaceEvent, sets)))
+                                if (AppState.Database.Try(() => AppState.configs.Repo.Reports.UpdateEvent(bangEvent, idFaceEvent, sets)))
                                 {
                                     row.Cells["NguoiXuLyColumn"].Value = AppState.configs.currentUser.Name;
                                     row.Cells["TrangThaiColumn"].Value = StaticPool.language != "en-US" ? "Đã xử lý" : "Processed";
@@ -880,7 +880,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Face
                             Int64 idFaceEvent = Convert.ToInt64(row.Cells["IDEventColumn"].Value.ToString());
                             string bangEvent = row.Cells["BangEventColumn"].Value.ToString();
                             var sets = new Dictionary<string, object> { { "TrangThaiKiemDuyet", 2 }, { "NguoiKiemDuyet", AppState.configs.currentUser.Name } };
-                            if (AppState.configs.Try(() => AppState.configs.Repo.Reports.UpdateEvent(bangEvent, idFaceEvent, sets)))
+                            if (AppState.Database.Try(() => AppState.configs.Repo.Reports.UpdateEvent(bangEvent, idFaceEvent, sets)))
                             {
                                 row.Cells["NguoiXuLyColumn"].Value = AppState.configs.currentUser.Name;
                                 row.Cells["TrangThaiColumn"].Value = StaticPool.language != "en-US" ? "Bỏ qua" : "Ignored";
@@ -943,7 +943,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Face
                     string imageFile = currentFileAnhKM;
                     string fileDacDiem = currentFileAnhKM.Replace("KM.jpg", "DacDiemAI");
 
-                    DateTime now = AppState.configs.GetDateTimeFromServer();
+                    DateTime now = DateTime.Now;
                     string pathFileAnh = "";
                     pathFileAnh = AppState.configs.CreateImageFolder_DKXeThang() + "\\" + "NV_" + now.ToString("HH_mm_ss_tttt") + "_KhuonMat.jpg";
 
@@ -1003,7 +1003,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Face
                     string imageFile = currentFileAnhKM;
                     string fileDacDiem = currentFileAnhKM.Replace("KM.jpg", "DacDiemAI");
 
-                    DateTime now = AppState.configs.GetDateTimeFromServer();
+                    DateTime now = DateTime.Now;
                     string pathFileAnh = "";
                     pathFileAnh = AppState.configs.CreateImageFolder_DKXeThang() + "\\" + "NV_" + now.ToString("HH_mm_ss_tttt") + "_KhuonMat.jpg";
                     
@@ -1076,7 +1076,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Face
                             if (frm.ShowDialog() == DialogResult.OK)
                             {
                                 var sets = new Dictionary<string, object> { { "KiemDuyetKM", frm.KiemDuyetKM }, { "GhiChuKiemDuyet", frm.LyDoKiemDuyet } };
-                                if (!AppState.configs.Try(() => AppState.configs.Repo.Reports.UpdateEvent(tenBang, idEvent, sets)))
+                                if (!AppState.Database.Try(() => AppState.configs.Repo.Reports.UpdateEvent(tenBang, idEvent, sets)))
                                 {
                                     frmMessage frmM = new frmMessage();
                                     frmM.Message = StaticPool.language != "en-US" ? "Lỗi lưu dữ liệu SQL" : "Error saving data";
@@ -1100,7 +1100,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Face
                                     string tenBang = row.Cells["BangEventColumn"].Value.ToString();
 
                                     var sets = new Dictionary<string, object> { { "KiemDuyetKM", frm.KiemDuyetKM }, { "GhiChuKiemDuyet", frm.LyDoKiemDuyet } };
-                                    if (!AppState.configs.Try(() => AppState.configs.Repo.Reports.UpdateEvent(tenBang, idEvent, sets)))
+                                    if (!AppState.Database.Try(() => AppState.configs.Repo.Reports.UpdateEvent(tenBang, idEvent, sets)))
                                     {
                                         frmMessage frmM = new frmMessage();
                                         frmM.Message = StaticPool.language != "en-US" ? "Lỗi lưu dữ liệu SQL" : "Error saving data";

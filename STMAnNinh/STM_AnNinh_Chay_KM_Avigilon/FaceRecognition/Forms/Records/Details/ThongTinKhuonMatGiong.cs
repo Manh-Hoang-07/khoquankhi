@@ -71,7 +71,7 @@ namespace STM_AnNinh.Forms.Records.Details
 
                     if (listRecs.Count > 1)
                     {
-                        DataTable dt2 = AppState.configs.Try(() => AppState.configs.Repo.Events.GetFacesInSameFrame(objectKM.IdEvent, AppState.configs.isTuoiGioiTinh, listRecString), (DataTable)null);
+                        DataTable dt2 = AppState.Database.Try(() => AppState.configs.Repo.Events.GetFacesInSameFrame(objectKM.IdEvent, AppState.configs.isTuoiGioiTinh, listRecString), (DataTable)null);
                         if (dt2 != null && dt2.Rows.Count > 0)
                         {
                             for (int i = 0; i < dt2.Rows.Count; i++)
@@ -309,7 +309,7 @@ namespace STM_AnNinh.Forms.Records.Details
                         string reviewNote = frm.LyDo;
                         Int64 reviewId = idFaceEvent;
                         string reviewTable = bangEvent;
-                        AppState.configs.Try(() => { AppState.configs.Repo.Events.SetReview(reviewTable, reviewId, isSkip ? 2 : 1, reviewer, isSkip ? null : reviewNote); return true; });
+                        AppState.Database.Try(() => { AppState.configs.Repo.Events.SetReview(reviewTable, reviewId, isSkip ? 2 : 1, reviewer, isSkip ? null : reviewNote); return true; });
 
                         AppState.configs.thongTinObjectKhongHienThi.idEvent = objectKM.IdEvent;
                         AppState.configs.thongTinObjectKhongHienThi.bangEvent = bangEvent;

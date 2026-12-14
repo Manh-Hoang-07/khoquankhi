@@ -235,12 +235,12 @@ namespace STM_KhaiThac_AnNinh.Core
 
 
                 string mota = "Thêm điểm giám sát " + diemGiamSat.MaSoDiemGS.ToString() + "--" + diemGiamSat.TenDiemGS;
-                AppState.configs.GhiLog(mota);
+                ActivityLog.Write(mota);
 
 
 
                 var pRec = RepoMap.Point(0, maSoDiemGS, tenDiemGS, moTaDiemGS, maSoHuongGS, moTaHuongGS, donViQuanLy, ghiChu, tenTinhThanh, tenQuanHuyen, tenPhuongXa, tenTuyenDuong, anhBanDo, coChuGPS, diaChiGPSGoogle, toaDoGPS, kinhDo, viDo, donViKhaiThac, ipDiemGiamSat, ipMayVMS, ipMayXuLy, thuMucLuuAnh, trangThaiSuDung);
-                if (Try(() => Repo.Points.Insert(pRec) > 0))
+                if (Database.Try(() => Repo.Points.Insert(pRec) > 0))
                 {
                     return true;
                 }
@@ -289,11 +289,11 @@ namespace STM_KhaiThac_AnNinh.Core
                 int trangThaiSuDung = diemGiamSatNew.TrangThaiSuDung;
 
                 var pRec = RepoMap.Point(diemGiamSat.ID, maSoDiemGS, tenDiemGS, moTaDiemGS, maSoHuongGS, moTaHuongGS, donViQuanLy, ghiChu, tenTinhThanh, tenQuanHuyen, tenPhuongXa, tenTuyenDuong, anhBanDo, coChuGPS, diaChiGPSGoogle, toaDoGPS, kinhDo, viDo, donViKhaiThac, ipDiemGiamSat, ipMayVMS, ipMayXuLy, thuMucLuuAnh, trangThaiSuDung);
-                if (Try(() => Repo.Points.Update(pRec)))
+                if (Database.Try(() => Repo.Points.Update(pRec)))
                 {
                     diemGiamSat = diemGiamSatNew;
                     string mota = "Sửa điểm giám sát " + diemGiamSat.TenDiemGS;
-                    AppState.configs.GhiLog(mota);
+                    ActivityLog.Write(mota);
                     return true;
                 }
                 return false;
@@ -312,9 +312,9 @@ namespace STM_KhaiThac_AnNinh.Core
             try
             {
                 string mota = "xóa điểm giám sát " + diemGiamSat.MaSoDiemGS.ToString() +"--" + diemGiamSat.TenDiemGS;
-                AppState.configs.GhiLog(mota);
+                ActivityLog.Write(mota);
 
-                if (Try(() => Repo.Points.Delete(diemGiamSat.ID)))
+                if (Database.Try(() => Repo.Points.Delete(diemGiamSat.ID)))
                 {
                     diemGSs.Remove(diemGiamSat);
                     return true;

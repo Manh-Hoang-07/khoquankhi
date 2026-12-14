@@ -40,6 +40,7 @@ using STM_KhaiThac_AnNinh.Forms.Setup.General;
 using STM_KhaiThac_AnNinh.Core.Common;
 using STM_KhaiThac_AnNinh.Models.Settings;
 using STM_KhaiThac_AnNinh.Core.Logging;
+using STM_KhaiThac_AnNinh.Data.Connection;
 
 namespace STM_KhaiThac_AnNinh.Core
 {
@@ -86,9 +87,9 @@ namespace STM_KhaiThac_AnNinh.Core
         public ElasticClient clientES = null;
         #region database connection info
         // database connection
-        /// <summary>Kết nối PostgreSQL dùng chung (Pg.Db): lệnh nào lỗi thì ném exception; lỗi cuối cùng nằm ở lastDbError.</summary>
-        public Db db = null;
-        public string lastDbError = "";
+        /// <summary>Kết nối CSDL chính và các thao tác trên nó.</summary>
+        public AppDatabase Database;
+        public Db db { get { return Database != null ? Database.Connection : null; } }
         Repositories repo;
         public Repositories Repo { get { return repo ?? (repo = new Repositories(db, GetVmsDb)); } }
 
@@ -153,7 +154,7 @@ namespace STM_KhaiThac_AnNinh.Core
         // Thoi gian dong bo voi may chu
         /// <summary>
         /// Giờ hiện tại dùng cho giao diện và dữ liệu ghi xuống (vd. ngày tạo lịch mở cửa). Trước đây là biến tự cộng 1 giây
-        /// theo timer nên lệch dần; thực chất vẫn là giờ máy này (GetDateTimeFromServer trả DateTime.Now), nay lấy thẳng.
+        /// theo timer nên lệch dần; thực chất vẫn là giờ máy này, nay lấy thẳng.
         /// </summary>
         public DateTime ServerTimeNow { get { return DateTime.Now; } }
 
@@ -312,14 +313,11 @@ namespace STM_KhaiThac_AnNinh.Core
 
             // create database connection
             // PostgreSQL: databaseServerName có thể là "host" hoặc "host:port"
-            db = new Db(new PgOptions { Host = databaseServerName, Database = databaseName, Username = databaseUserName, Password = databasePassword });
-            db.Error += db_Error;
+            Database = new AppDatabase(new Db(new PgOptions { Host = databaseServerName, Database = databaseName, Username = databaseUserName, Password = databasePassword }));
 
-            string dbError;
-            if (!db.Ping(out dbError))
+            if (!Database.CheckConnection())
             {
-                lastDbError = dbError;
-                AppLog.Add(LogType.Error, LogModule.Db, "Không kết nối được CSDL PostgreSQL", data: new { dbError = dbError });
+                AppLog.Add(LogType.Error, LogModule.Db, "Không kết nối được CSDL PostgreSQL", data: new { dbError = Database.LastError });
                 frmMessage frm = new frmMessage();
                 frm.Message = Lang.T("Lỗi kết nối tới CSDL PostgreSQL");
                 frm.ShowDialog();
@@ -346,92 +344,6 @@ namespace STM_KhaiThac_AnNinh.Core
             if (allIPs.Count > 0) thisComputerIP = allIPs[0];
 
         }
-        #endregion
-
-        #region Database
-        /// <summary>Ghi nhật ký thao tác của người dùng hiện tại vào tbl_logs (dùng tham số, an toàn với dấu ').</summary>
-        public bool GhiLog(string mota)
-        {
-            User u = AppState.configs.currentUser;
-            return Try(() => Repo.Logs.Write(thisComputerIP, GetDateTimeFromServer(), u != null ? u.Login : "", u != null ? u.Name : "", mota));
-        }
-
-        /// <summary>Chạy thao tác DB, lỗi thì trả false (lỗi đã được ghi log qua db_Error). Dùng cho luồng giao diện cần chạy tiếp khi DB lỗi.</summary>
-        public bool Try(Func<bool> action)
-        {
-            return Try(action, false);
-        }
-
-        /// <summary>Lỗi của lần Try gần nhất (null nếu thành công), để giao diện báo lý do cho người dùng.</summary>
-        public Exception lastTryError;
-
-        // Exception vừa được db_Error ghi log (theo luồng), để Try không ghi trùng
-        [ThreadStatic] static Exception lastLoggedException;
-
-        public T Try<T>(Func<T> action, T onError)
-        {
-            lastTryError = null;
-            try { return action(); }
-            catch (Exception ex)
-            {
-                lastTryError = ex;
-                lastDbError = ex.Message;
-                // lỗi đi qua lớp Db đã được ghi log ở db_Error; lỗi khác (NullReference, định dạng...) ghi ở đây để không bị nuốt im lặng
-                if (!ReferenceEquals(ex, lastLoggedException))
-                {
-                    try { AppLog.Add(LogType.Error, LogModule.App, "Lỗi trong thao tác dữ liệu", ex); } catch { }
-                }
-                return onError;
-            }
-        }
-
-        /// <summary>Mô tả ngắn lỗi của lần Try gần nhất, bằng tiếng Việt cho người dùng.</summary>
-        public string DescribeLastError()
-        {
-            Exception ex = lastTryError;
-            var pg = ex as Npgsql.PostgresException;
-            if (pg != null && pg.SqlState == "23505") return Lang.T("dữ liệu bị trùng (ví dụ tên đăng nhập đã tồn tại).");
-            if (pg != null && pg.SqlState == "23503") return Lang.T("dữ liệu đang được sử dụng ở nơi khác.");
-            return ex != null ? ex.Message : Lang.T("lỗi không xác định (xem nhật ký).");
-        }
-
-        void ShowTryError(string action)
-        {
-            MessageBox.Show(action + ": " + DescribeLastError(), Lang.T("Thông báo"), MessageBoxButtons.OK, MessageBoxIcon.Warning);
-        }
-
-        public bool IsMainDatabaseConnected()
-        {
-            string err;
-            return db != null && db.Ping(out err);
-        }
-
-        // Kết nối lấy từ pool theo từng lệnh nên không còn "mở/đóng": chỉ kiểm tra lại được hay chưa
-        public void OpenMainDatabaseConnection()
-        {
-            string err;
-            if (db != null && !db.Ping(out err))
-                lastDbError = err;
-        }
-
-        public void CloseDatabaseConnection()
-        {
-        }
-
-        // Db bắn sự kiện trước khi ném lỗi: ghi log + nhớ lỗi cuối
-        void db_Error(string sql, Exception ex)
-        {
-            lastDbError = ex.Message;
-            lastLoggedException = ex;
-            AppLog.Add(LogType.Error, LogModule.Db, "SQL lỗi", ex, new { sql = sql });
-        }
-
-        // Lưu ý: tên cũ, thực chất trả giờ máy này (không hỏi máy chủ). Giữ tên vì còn nhiều chỗ gọi.
-        public DateTime GetDateTimeFromServer()
-        {
-            return DateTime.Now;
-        }
-
         #endregion
 
         #region Bộ IO, tủ kỹ thuật, máy tính giám sát (trạng thái thiết bị: dữ liệu cấu hình từ PostgreSQL, trạng thái nhận qua MQTT)

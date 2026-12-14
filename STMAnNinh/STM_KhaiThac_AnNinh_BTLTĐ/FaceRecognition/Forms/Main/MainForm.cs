@@ -205,9 +205,6 @@ namespace STM_KhaiThac_AnNinh.Forms.Main
                     backgroundWorkerReloadDatabase.CancelAsync();
 
                     AppState.configs.StopMQTT_Subcriber();
-                    // Ngắt kết nối đến CSDL
-                    AppState.configs.CloseDatabaseConnection();
-
                     // set current system setting 
                     SilverSea.Untilities.SystemUntils.SetCurrentSystemSetting();
                     AppLog.Add(LogType.Info, LogModule.UI, "Stop Application");
@@ -221,9 +218,6 @@ namespace STM_KhaiThac_AnNinh.Forms.Main
                 timerStatus.Stop();
                 backgroundWorkerReloadDatabase.CancelAsync();
                 AppState.configs.StopMQTT_Subcriber();
-                // Ngắt kết nối đến CSDL
-                AppState.configs.CloseDatabaseConnection();
-
                 // set current system setting 
                 SilverSea.Untilities.SystemUntils.SetCurrentSystemSetting();
                 AppLog.Add(LogType.Info, LogModule.UI, "Stop Application");
@@ -513,20 +507,20 @@ namespace STM_KhaiThac_AnNinh.Forms.Main
         }
 
         #region background worker reload database
-        DateTime thoiGianAutoUpdate = AppState.configs.GetDateTimeFromServer();
+        DateTime thoiGianAutoUpdate = DateTime.Now;
         private void backgroundWorkerReloadDatabase_DoWork(object sender, DoWorkEventArgs e)
         {
             if (!backgroundWorkerReloadDatabase.CancellationPending)
             {
                 try
                 {
-                    object ob = AppState.configs.Try(() => (object)AppState.configs.Repo.Options.GetUpdatedAt(), null);
+                    object ob = AppState.Database.Try(() => (object)AppState.configs.Repo.Options.GetUpdatedAt(), null);
                     if (ob != null)
                     {
                         DateTime thoiGianUpdate = Convert.ToDateTime(ob.ToString());
                         if (thoiGianAutoUpdate != thoiGianUpdate)
                         {
-                            if (thoiGianUpdate >= AppState.configs.GetDateTimeFromServer().AddMinutes(-1))
+                            if (thoiGianUpdate >= DateTime.Now.AddMinutes(-1))
                             {
                                 //update
                                 AppState.configs.LayThongTinKhaiBao();
@@ -592,7 +586,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Main
         {
             try
             {
-                if (!AppState.configs.IsMainDatabaseConnected())
+                if (!AppState.Database.IsConnected())
                 {
                     countSoLanLoiKetNoi++;
                     if (countSoLanLoiKetNoi >= 5)
@@ -602,7 +596,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Main
                     }
 
                     // kết nối lại
-                    AppState.configs.OpenMainDatabaseConnection();
+                    AppState.Database.CheckConnection();
                     AppLog.Add(LogType.Info, LogModule.UI, "reconnect to main database");
                 }
                 else

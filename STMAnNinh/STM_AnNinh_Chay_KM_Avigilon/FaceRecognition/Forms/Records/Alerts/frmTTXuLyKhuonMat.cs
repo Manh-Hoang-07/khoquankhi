@@ -42,7 +42,7 @@ namespace STM_AnNinh.Forms.Records.Alerts
         {
             try
             {
-                DataTable table = AppState.configs.Try(() => AppState.configs.Repo.Events.GetLatestFaceWithDetail(indexCamera), (DataTable)null);
+                DataTable table = AppState.Database.Try(() => AppState.configs.Repo.Events.GetLatestFaceWithDetail(indexCamera), (DataTable)null);
 
                 if (table != null)
                 {

@@ -411,7 +411,7 @@ namespace STM_AnNinh.Forms.Employees
                     toolStripPaging.Enabled = false;
                     currentDataTable = new DataTable();
 
-                    tongsoBanGhi = AppState.configs.Try(() => AppState.configs.Repo.Employees.Count(currentFilter), 0);
+                    tongsoBanGhi = AppState.Database.Try(() => AppState.configs.Repo.Employees.Count(currentFilter), 0);
 
                     if (tongsoBanGhi > 0)
                     {
@@ -419,7 +419,7 @@ namespace STM_AnNinh.Forms.Employees
                         pagesCount = Convert.ToInt32(Math.Ceiling(tongsoBanGhi * 1.0 / pageRows));
                         isStopTaiDuLieu = false;
 
-                        currentDataTable = AppState.configs.Try(() => AppState.configs.Repo.Employees.Search(currentFilter), (DataTable)null);
+                        currentDataTable = AppState.Database.Try(() => AppState.configs.Repo.Employees.Search(currentFilter), (DataTable)null);
                         if (currentDataTable == null)
                             currentDataTable = new DataTable();
 
@@ -727,7 +727,7 @@ namespace STM_AnNinh.Forms.Employees
                 {
                     if (currentFilter != null)
                     {
-                        currentDataTable = AppState.configs.Try(() => AppState.configs.Repo.Employees.Search(currentFilter), (DataTable)null);
+                        currentDataTable = AppState.Database.Try(() => AppState.configs.Repo.Employees.Search(currentFilter), (DataTable)null);
                         if (currentDataTable == null)
                             currentDataTable = new DataTable();
 
@@ -1031,7 +1031,7 @@ namespace STM_AnNinh.Forms.Employees
                                     fileAnhKMChinhMoi = fileAnhKMChinhMoi.Substring(0, indexThang - 4) + "AnhDangKy" + fileAnhKMChinhMoi.Substring(indexThang - 5);
                                 }
                                 string stringUpdate = JsonConvert.SerializeObject(nhanVien.ThongTinKhuonMat, Formatting.Indented);
-                                AppState.configs.Try(() => AppState.configs.Repo.Employees.SetFaceInfo(nhanVien.ID, stringUpdate, fileAnhKMChinhMoi));
+                                AppState.Database.Try(() => AppState.configs.Repo.Employees.SetFaceInfo(nhanVien.ID, stringUpdate, fileAnhKMChinhMoi));
                             }
                         }
                         frmMessage frmM = new frmMessage();
@@ -1139,7 +1139,7 @@ namespace STM_AnNinh.Forms.Employees
             {
                 int countNhanVien = 0;
                 int countFileAnh = 0;
-                DataTable dt = AppState.configs.Try(() => AppState.configs.Repo.Employees.GetFaceInfoForSync(), (DataTable)null);
+                DataTable dt = AppState.Database.Try(() => AppState.configs.Repo.Employees.GetFaceInfoForSync(), (DataTable)null);
                 if(dt != null && dt.Rows.Count > 0)
                 {
                     countNhanVien = dt.Rows.Count;

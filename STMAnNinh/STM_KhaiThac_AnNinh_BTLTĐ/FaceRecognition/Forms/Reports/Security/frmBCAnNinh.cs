@@ -630,7 +630,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Security
                             string bangEvent = dataGridView.CurrentRow.Cells["BangEventColumn"].Value.ToString();
                             var sets = new Dictionary<string, object> { { "XacNhanXoa", true } };
 
-                            if (AppState.configs.Try(() => AppState.configs.Repo.Reports.UpdateEvent(bangEvent, idFaceEvent, sets)))
+                            if (AppState.Database.Try(() => AppState.configs.Repo.Reports.UpdateEvent(bangEvent, idFaceEvent, sets)))
                             {
                                 dataGridView.Rows.RemoveAt(row.Index);
                             }
@@ -670,7 +670,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Security
                             if (frm.LyDo == Lang.T("Bỏ qua"))
                             {
                                 var sets = new Dictionary<string, object> { { "TrangThaiKiemDuyet", 2 }, { "NguoiKiemDuyet", AppState.configs.currentUser.Name } };
-                                if (AppState.configs.Try(() => AppState.configs.Repo.Reports.UpdateEvent(bangEvent, idFaceEvent, sets)))
+                                if (AppState.Database.Try(() => AppState.configs.Repo.Reports.UpdateEvent(bangEvent, idFaceEvent, sets)))
                                 {
                                     row.Cells["NguoiXuLyColumn"].Value = AppState.configs.currentUser.Name;
                                     row.Cells["TrangThaiColumn"].Value = "Bỏ qua";
@@ -680,7 +680,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Security
                             else
                             {
                                 var sets = new Dictionary<string, object> { { "TrangThaiKiemDuyet", 1 }, { "NguoiKiemDuyet", AppState.configs.currentUser.Name }, { "GhiChuKiemDuyet", frm.LyDo } };
-                                if (AppState.configs.Try(() => AppState.configs.Repo.Reports.UpdateEvent(bangEvent, idFaceEvent, sets)))
+                                if (AppState.Database.Try(() => AppState.configs.Repo.Reports.UpdateEvent(bangEvent, idFaceEvent, sets)))
                                 {
                                     row.Cells["NguoiXuLyColumn"].Value = AppState.configs.currentUser.Name;
                                     row.Cells["TrangThaiColumn"].Value = Lang.T("Đã xử lý");
@@ -718,7 +718,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Security
                             Int64 idFaceEvent = Convert.ToInt64(row.Cells["IDEventColumn"].Value.ToString());
                             string bangEvent = row.Cells["BangEventColumn"].Value.ToString();
                             var sets = new Dictionary<string, object> { { "TrangThaiKiemDuyet", 2 }, { "NguoiKiemDuyet", AppState.configs.currentUser.Name } };
-                            if (AppState.configs.Try(() => AppState.configs.Repo.Reports.UpdateEvent(bangEvent, idFaceEvent, sets)))
+                            if (AppState.Database.Try(() => AppState.configs.Repo.Reports.UpdateEvent(bangEvent, idFaceEvent, sets)))
                             {
                                 row.Cells["NguoiXuLyColumn"].Value = AppState.configs.currentUser.Name;
                                 row.Cells["TrangThaiColumn"].Value = StaticPool.language != "en-US" ? "Bỏ qua" : "Ignored";
@@ -762,7 +762,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Security
                             if (frm.ShowDialog() == DialogResult.OK)
                             {
                                 var sets = new Dictionary<string, object> { { "KiemDuyetKM", frm.KiemDuyetKM }, { "GhiChuKiemDuyet", frm.LyDoKiemDuyet } };
-                                if (!AppState.configs.Try(() => AppState.configs.Repo.Reports.UpdateEvent(tenBang, idEvent, sets)))
+                                if (!AppState.Database.Try(() => AppState.configs.Repo.Reports.UpdateEvent(tenBang, idEvent, sets)))
                                 {
                                     frmMessage frmM = new frmMessage();
                                     frmM.Message = StaticPool.language != "en-US" ? "Lỗi lưu dữ liệu SQL" : "Error saving data";
@@ -786,7 +786,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Security
                                     string tenBang = row.Cells["BangEventColumn"].Value.ToString();
 
                                     var sets = new Dictionary<string, object> { { "KiemDuyetKM", frm.KiemDuyetKM }, { "GhiChuKiemDuyet", frm.LyDoKiemDuyet } };
-                                    if (!AppState.configs.Try(() => AppState.configs.Repo.Reports.UpdateEvent(tenBang, idEvent, sets)))
+                                    if (!AppState.Database.Try(() => AppState.configs.Repo.Reports.UpdateEvent(tenBang, idEvent, sets)))
                                     {
                                         frmMessage frmM = new frmMessage();
                                         frmM.Message = StaticPool.language != "en-US" ? "Lỗi lưu dữ liệu SQL" : "Error saving data";

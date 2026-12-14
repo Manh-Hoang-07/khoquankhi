@@ -11,6 +11,7 @@ using STM_AnNinh.Data.Repository;
 using STM_AnNinh.Core.Startup;
 using STM_AnNinh.Core.Stores;
 using STM_AnNinh.Core.Logging;
+using STM_AnNinh.Data.Connection;
 
 namespace STM_AnNinh.Forms.Setup.General
 {
@@ -223,7 +224,7 @@ namespace STM_AnNinh.Forms.Setup.General
         static KetQuaKiemTra DocThongTin(ConnectionConfig cfg)
         {
             var kq = new KetQuaKiemTra();
-            Configuration.StartLocalPostgresServiceIfNeeded(cfg.Host);
+            AppDatabase.StartLocalPostgresServiceIfNeeded(cfg.Host);
             kq.Test = DbBootstrapper.Test(cfg.ToPgOptions(DatabaseBootstrap.AppName("setup")));
             if (!kq.Test.ServerReachable || !kq.Test.DatabaseExists || kq.Test.Error != null)
                 return kq;

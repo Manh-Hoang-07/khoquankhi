@@ -37,6 +37,7 @@ using STM_AnNinh.Core.Stores;
 using STM_AnNinh.Forms.Setup.General;
 using STM_AnNinh.Models.Settings;
 using STM_AnNinh.Core.Logging;
+using STM_AnNinh.Data.Connection;
 
 namespace STM_AnNinh.Core
 {
@@ -60,9 +61,9 @@ namespace STM_AnNinh.Core
         #region database connection info
         // database connection
         public ElasticClient clientES = null;
-        /// <summary>Kết nối PostgreSQL dùng chung (Pg\Db): lệnh nào lỗi thì ném exception; lỗi cuối cùng nằm ở <see cref="lastDbError"/>.</summary>
-        public Db db = null;
-        public string lastDbError = "";
+        /// <summary>Kết nối CSDL chính và các thao tác trên nó.</summary>
+        public AppDatabase Database;
+        public Db db { get { return Database != null ? Database.Connection : null; } }
         Repositories repo;
         /// <summary>CÃ¡c repository (nhÃ¢n viÃªn, xe, Ä‘iá»ƒm giÃ¡m sÃ¡t, nháº­t kÃ½, ngÆ°á»i dÃ¹ng/vai trÃ²) dÃ¹ng chung káº¿t ná»‘i chÃ­nh.</summary>
         public Repositories Repo { get { return repo ?? (repo = new Repositories(db)); } }
@@ -325,7 +326,7 @@ namespace STM_AnNinh.Core
             if (IsDesignTime)
             {
                 // chỉ tạo đối tượng để form dựng được: không đọc/ghi file cấu hình, không kết nối, không thoát ứng dụng
-                db = new Db(new PgOptions { Host = databaseServerName, Database = databaseName, Username = databaseUserName, Password = databasePassword });
+                Database = new AppDatabase(new Db(new PgOptions { Host = databaseServerName, Database = databaseName, Username = databaseUserName, Password = databasePassword }));
                 return;
             }
 
@@ -333,16 +334,13 @@ namespace STM_AnNinh.Core
 
             // create database connection (cấu hình đã được DatabaseBootstrap kiểm tra trong Program.Main)
             ConnectionConfig cc = DatabaseBootstrap.Current;
-            db = cc != null
+            Database = new AppDatabase(cc != null
                 ? new Db(cc.ToPgOptions(DatabaseBootstrap.AppName(null)))
-                : new Db(new PgOptions { Host = databaseServerName, Database = databaseName, Username = databaseUserName, Password = databasePassword });
-            db.Error += db_Error;
+                : new Db(new PgOptions { Host = databaseServerName, Database = databaseName, Username = databaseUserName, Password = databasePassword }));
 
-            string dbError;
-            if (!db.Ping(out dbError))
+            if (!Database.CheckConnection())
             {
-                lastDbError = dbError;
-                AppLog.Add(LogType.Error, LogModule.App, "Không kết nối được CSDL PostgreSQL", data: new { dbError = dbError });
+                AppLog.Add(LogType.Error, LogModule.App, "Không kết nối được CSDL PostgreSQL", data: new { dbError = Database.LastError });
                 frmMessage frm = new frmMessage();
                 frm.Message = "Lỗi kết nối tới CSDL PostgreSQL";
                 frm.ShowDialog();

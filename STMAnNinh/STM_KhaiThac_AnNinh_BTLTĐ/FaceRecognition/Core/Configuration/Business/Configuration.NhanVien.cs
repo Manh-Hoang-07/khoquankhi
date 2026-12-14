@@ -153,7 +153,7 @@ namespace STM_KhaiThac_AnNinh.Core
                     nhanViens.Add(nhanVien);      
 
                     string mota = "Thêm mới thông tin nhân viên, họ tên " + nhanVien.HoTen + ", điện thoại: " + nhanVien.DienThoai + ", phòng ban: " + nhanVien.PhongBan;
-                    AppState.configs.GhiLog(mota);
+                    ActivityLog.Write(mota);
 
                     //luu vao ElasticSearch
                     if (nhanVien.ThongTinKhuonMat != null && nhanVien.ThongTinKhuonMat.Count > 0)
@@ -308,11 +308,11 @@ namespace STM_KhaiThac_AnNinh.Core
         {
             try
             {
-                if (Try(() => Repo.Employees.SetGroup(nhanVien_Moi.ID, nhanVien_Moi.Nhom)))
+                if (Database.Try(() => Repo.Employees.SetGroup(nhanVien_Moi.ID, nhanVien_Moi.Nhom)))
                 {
                     //Log
                     string mota = "Sửa thông tin nhóm, họ tên " + nhanVien_Moi.HoTen;
-                    AppState.configs.GhiLog(mota);
+                    ActivityLog.Write(mota);
                     return true;
                 }
 
@@ -331,11 +331,11 @@ namespace STM_KhaiThac_AnNinh.Core
             try
             {
                 string thongTinKhuonMat = JsonConvert.SerializeObject(nhanVien_Moi.ThongTinKhuonMat, Newtonsoft.Json.Formatting.Indented);
-                if (Try(() => Repo.Employees.Update(RepoMap.ToRecord(nhanVien_Moi))))
+                if (Database.Try(() => Repo.Employees.Update(RepoMap.ToRecord(nhanVien_Moi))))
                 {
                     //Log
                     string mota = "Sửa thông tin nhân viên, họ tên " + nhanVien_Moi.HoTen;
-                    AppState.configs.GhiLog(mota);
+                    ActivityLog.Write(mota);
                     //luu vao ElasticSearch
                     if (nhanVien_Moi.ThongTinKhuonMat != null && nhanVien_Moi.ThongTinKhuonMat.Count > 0)
                     {
@@ -366,13 +366,13 @@ namespace STM_KhaiThac_AnNinh.Core
 
         public bool DeleteNhanVien(NhanVien nhanVien)
         {
-            if (Try(() => Repo.Employees.Delete(nhanVien.ID)))
+            if (Database.Try(() => Repo.Employees.Delete(nhanVien.ID)))
             {
 
                 nhanViens.Remove(nhanVien);
 
                 string mota = "Xoá thông tin nhân viên, họ tên " + nhanVien.HoTen;
-                AppState.configs.GhiLog(mota);
+                ActivityLog.Write(mota);
 
                 XoaFaceDangKyElastic(nhanVien.ID.ToString());
 

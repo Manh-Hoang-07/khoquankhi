@@ -866,7 +866,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Face
                     if (AppState.configs.currentUser.Has("employee.update"))
                     {
                         string tienTo = "NV_";
-                        DateTime now = AppState.configs.GetDateTimeFromServer();
+                        DateTime now = DateTime.Now;
                         List<string> listFileAnhBSNhanh = new List<string>();
                         for (int i = 0; i < flpDoiChieu.Controls.Count; i++)
                         {

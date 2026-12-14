@@ -33,6 +33,7 @@ using STM_AnNinh.Models.Results;
 using STM_AnNinh.Controls.Panels;
 using STM_AnNinh.Core.Common;
 using STM_AnNinh.Core.Logging;
+using STM_AnNinh.Data.Maintenance;
 
 #endregion
 
@@ -231,13 +232,13 @@ namespace STM_AnNinh.Forms.Main
                     }
 
                     {
-                        DateTime dt = AppState.configs.GetDateTimeFromServer();
+                        DateTime dt = DateTime.Now;
                         if (dt.Hour == 0 && dt.Minute == 0 && dt.Second <= 3)
                         {
                         }
                         else if (dt.Hour == 12 && dt.Minute == 0 && dt.Second <= 3)
                         {
-                            Task.Run(() => AppState.configs.taoBangLuuDuLieu());
+                            Task.Run(() => DataMaintenance.Run());
                         }
                     }
                     #endregion
@@ -406,8 +407,8 @@ namespace STM_AnNinh.Forms.Main
         #endregion
 
         #region background worker reload database
-        DateTime thoiGianAutoUpdate = AppState.configs.GetDateTimeFromServer();
-        DateTime thoiGianAutoUpdateCamera = AppState.configs.GetDateTimeFromServer();
+        DateTime thoiGianAutoUpdate = DateTime.Now;
+        DateTime thoiGianAutoUpdateCamera = DateTime.Now;
         bool isResetThongTin = false;
         bool isResetThongTinCamera = false;
         string trangthaiES_Server = "...";
@@ -418,7 +419,7 @@ namespace STM_AnNinh.Forms.Main
                 try
                 {
                     //kiểm tra biến update
-                    DataTable dt = AppState.configs.Try(() => AppState.configs.Repo.Options.GetUpdateTimes(), (DataTable)null);
+                    DataTable dt = AppState.Database.Try(() => AppState.configs.Repo.Options.GetUpdateTimes(), (DataTable)null);
                     if (dt != null && dt.Rows.Count > 0)
                     {
                         DataRow dtr = dt.Rows[0];
@@ -427,7 +428,7 @@ namespace STM_AnNinh.Forms.Main
 
                         if (thoiGianAutoUpdate != thoiGianUpdate)
                         {
-                            if (thoiGianUpdate >= AppState.configs.GetDateTimeFromServer().AddMinutes(-1))
+                            if (thoiGianUpdate >= DateTime.Now.AddMinutes(-1))
                             {
                                 AppLog.Add(LogType.Info, LogModule.UI, "Cap nhat thong tin", data: new { productName = Application.ProductName, now = DateTime.Now.ToString("dd/MM/yyyy HH:mm:ss") });
                                 ////update
@@ -438,7 +439,7 @@ namespace STM_AnNinh.Forms.Main
 
                         if (thoiGianAutoUpdateCamera != thoiGianUpdateCamera)
                         {
-                            if (thoiGianUpdateCamera >= AppState.configs.GetDateTimeFromServer().AddMinutes(-1))
+                            if (thoiGianUpdateCamera >= DateTime.Now.AddMinutes(-1))
                             {
                                 AppLog.Add(LogType.Info, LogModule.UI, "Cap nhat thong tin CAM", data: new { productName = Application.ProductName, now = DateTime.Now.ToString("dd/MM/yyyy HH:mm:ss") });
                                 ////update
@@ -478,7 +479,7 @@ namespace STM_AnNinh.Forms.Main
             {
                 int minute = Convert.ToInt32(now.ToString("mm"));
                 if (minute % 30 == 0)
-                    AppState.configs.ServerTimeNow = AppState.configs.GetDateTimeFromServer();
+                    AppState.configs.ServerTimeNow = DateTime.Now;
             }
 
             #region kiểm tra loại bỏ các object Cảnh báo đã xử lý
@@ -561,7 +562,7 @@ namespace STM_AnNinh.Forms.Main
         {
             try
             {
-                if (!AppState.configs.IsMainDatabaseConnected())
+                if (!AppState.Database.IsConnected())
                 {
                     countSoLanLoiKetNoi++;
                     if (countSoLanLoiKetNoi >= 5)
@@ -569,7 +570,7 @@ namespace STM_AnNinh.Forms.Main
 
                     SetStatusStripMainDatabase(Color.Red);
                     // kết nối lại
-                    AppState.configs.OpenMainDatabaseConnection();
+                    AppState.Database.CheckConnection();
                     AppLog.Add(LogType.Info, LogModule.UI, "reconnect to main database");
                 }
                 else

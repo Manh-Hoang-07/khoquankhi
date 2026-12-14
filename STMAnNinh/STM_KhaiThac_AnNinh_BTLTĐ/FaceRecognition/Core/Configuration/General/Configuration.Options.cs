@@ -150,7 +150,7 @@ namespace STM_KhaiThac_AnNinh.Core
                     { "is_mask_glasses_beard", isFaceKhauTrangKinhRau },
                     { "alert_countdown_seconds", thoiGianHienCanhBaoPopup },
                 };
-                if (!Try(() => { Repo.Options.Update(cols); return true; }))
+                if (!Database.Try(() => { Repo.Options.Update(cols); return true; }))
                 {
                     MessageBox.Show(Lang.T("Có lỗi lưu dữ liệu"));
                 }
@@ -164,7 +164,7 @@ namespace STM_KhaiThac_AnNinh.Core
         {
             try
             {
-                if (!Try(() => { Repo.Options.Touch(GetDateTimeFromServer(), true); return true; }))
+                if (!Database.Try(() => { Repo.Options.Touch(DateTime.Now, true); return true; }))
                 {
                     MessageBox.Show(Lang.T("Có lỗi lưu dữ liệu"));
                 }
@@ -178,7 +178,7 @@ namespace STM_KhaiThac_AnNinh.Core
         {
             try
             {
-                Try(() => { Repo.Options.Touch(GetDateTimeFromServer(), true); return true; });
+                Database.Try(() => { Repo.Options.Touch(DateTime.Now, true); return true; });
             }
             catch (Exception ex)
             {
@@ -248,7 +248,7 @@ namespace STM_KhaiThac_AnNinh.Core
             byte[] logoCompanyByte = SilverSea.Untilities.ByteUntils.GetByteArray(logoImage);
             #endregion
 
-            if (Try(() => { Repo.Company.Update(companyName1, companyAddress1, tel, website1, logoCompanyByte, companyNameReport1, companyAddressReport1); return true; }))
+            if (Database.Try(() => { Repo.Company.Update(companyName1, companyAddress1, tel, website1, logoCompanyByte, companyNameReport1, companyAddressReport1); return true; }))
             {
                 this.companyName = companyName;
                 this.companyAddress = companyAddress;

@@ -448,7 +448,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Face
                 long count = 0;
                 for (int i = 0; i < listCommands.Count; i++)
                 {
-                    long ob = AppState.configs.Try(() => AppState.configs.Repo.Reports.CountEvents(EventTables.Face, listCommands[i][0], listCommands[i][1]), 0L);
+                    long ob = AppState.Database.Try(() => AppState.configs.Repo.Reports.CountEvents(EventTables.Face, listCommands[i][0], listCommands[i][1]), 0L);
                     count += ob;
                 }
                 AppState.configs.SetControlPropertyValue(lblKhuonMatDaDoiChieu, "Text", count.ToString("n0"));

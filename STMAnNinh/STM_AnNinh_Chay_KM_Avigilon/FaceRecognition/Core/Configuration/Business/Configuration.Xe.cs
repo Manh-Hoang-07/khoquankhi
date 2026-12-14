@@ -138,15 +138,15 @@ namespace STM_AnNinh.Core
                 if (status == 0)
                 {
                     string mota = "thêm biển số đen " + plateNumber;
-                    AppState.configs.GhiLog(mota);
+                    ActivityLog.Write(mota);
                 }
                 else
                 {
                     string mota = "thêm biển số đặc biệt " + plateNumber;
-                    AppState.configs.GhiLog(mota);
+                    ActivityLog.Write(mota);
                 }
                 var vRec = RepoMap.Vehicle(0, plateNumber, vehicleType, vehicleColor, vehicleBrand, vehicleModel, vehicleGroup, vehicleDetailInfo, ownerCode, ownerName, ownerBirthday, ownerSex, ownerPhone, ownerAddress, ownerGroup, ownerCompany, ownerDepartment, ownerDetailInfo, nhom, ngayPhatLenhTruyTim, donViTruyTim, lyDoTruyTim, donViCanCanhBao, blackList, blackListGroupName, whiteList, whiteListGroupName, status, description);
-                if (Try(() => Repo.Vehicles.Insert(vRec) > 0))
+                if (Database.Try(() => Repo.Vehicles.Insert(vRec) > 0))
                 {
                     return true;
                 }
@@ -196,17 +196,17 @@ namespace STM_AnNinh.Core
                 if (status == 0)
                 {
                     string mota = "thêm biển số đen " + plateNumber;
-                    AppState.configs.GhiLog(mota);
+                    ActivityLog.Write(mota);
 
                 }
                 else
                 {
                     string mota = "thêm biển số đặc biệt " + plateNumber;
-                    AppState.configs.GhiLog(mota);
+                    ActivityLog.Write(mota);
 
                 }
                 var vRec = RepoMap.Vehicle(0, plateNumber, vehicleType, vehicleColor, vehicleBrand, vehicleModel, vehicleGroup, vehicleDetailInfo, ownerCode, ownerName, ownerBirthday, ownerSex, ownerPhone, ownerAddress, ownerGroup, ownerCompany, ownerDepartment, ownerDetailInfo, nhom, ngayPhatLenhTruyTim, donViTruyTim, lyDoTruyTim, donViCanCanhBao, blackList, blackListGroupName, whiteList, whiteListGroupName, status, description);
-                if (Try(() => Repo.Vehicles.Insert(vRec) > 0))
+                if (Database.Try(() => Repo.Vehicles.Insert(vRec) > 0))
                 {
 
                     return true;
@@ -233,18 +233,18 @@ namespace STM_AnNinh.Core
                 if (status == 0)
                 {
                     string mota = "sửa biển số đen " + plateNumber;
-                    AppState.configs.GhiLog(mota);
+                    ActivityLog.Write(mota);
 
                 }
                 else
                 {
                     string mota = "sửa biển số đặc biệt " + plateNumber;
-                    AppState.configs.GhiLog(mota);
+                    ActivityLog.Write(mota);
 
                 }
 
                 var vRec = RepoMap.Vehicle(currentVehicle.ID, plateNumber, vehicleType, vehicleColor, vehicleBrand, vehicleModel, vehicleGroup, vehicleDetailInfo, ownerCode, ownerName, ownerBirthday, ownerSex, ownerPhone, ownerAddress, ownerGroup, ownerCompany, ownerDepartment, ownerDetailInfo, nhom, ngayPhatLenhTruyTim, donViTruyTim, lyDoTruyTim, donViCanCanhBao, blackList, blackListGroupName, whiteList, whiteListGroupName, status, description);
-                if (Try(() => Repo.Vehicles.Update(vRec)))
+                if (Database.Try(() => Repo.Vehicles.Update(vRec)))
                 {
                     currentVehicle.PlateNumber = plateNumber ;
 
@@ -299,18 +299,18 @@ namespace STM_AnNinh.Core
                 if (vehicle.Status == 0)
                 {
                     string mota = "xóa biển số đen " + vehicle.PlateNumber;
-                    AppState.configs.GhiLog(mota);
+                    ActivityLog.Write(mota);
 
                 }
                 else
                 {
                     string mota = "xóa biển số đặc biệt " + vehicle.PlateNumber;
-                    AppState.configs.GhiLog(mota);
+                    ActivityLog.Write(mota);
 
                 }
 
 
-                if (Try(() => Repo.Vehicles.Delete(vehicle.ID)))
+                if (Database.Try(() => Repo.Vehicles.Delete(vehicle.ID)))
                 {
                     vehicles.Remove(vehicle);
 

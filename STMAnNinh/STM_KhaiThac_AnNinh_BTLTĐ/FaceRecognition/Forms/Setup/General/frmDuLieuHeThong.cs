@@ -174,7 +174,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Setup.General
                     frm.Message = StaticPool.language != "en-US" ? "Bạn có muốn chuyển dữ liệu Nhóm đã lưu với tên " : "Do you want to change saved Group data with name" + listSuaNhom[i].tenCu + StaticPool.language != "en-US" ? " sang tên mới " : " to the new name " + listSuaNhom[i].tenMoi;
                     if (frm.ShowDialog() == DialogResult.OK)
                     {
-                        AppState.configs.Try(() => AppState.configs.Repo.Employees.RenameValue("group_name", listSuaNhom[i].tenCu, listSuaNhom[i].tenMoi));
+                        AppState.Database.Try(() => AppState.configs.Repo.Employees.RenameValue("group_name", listSuaNhom[i].tenCu, listSuaNhom[i].tenMoi));
                     }
                 }
             }

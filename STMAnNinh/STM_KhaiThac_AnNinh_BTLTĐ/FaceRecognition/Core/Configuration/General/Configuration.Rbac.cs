@@ -49,10 +49,15 @@ namespace STM_KhaiThac_AnNinh.Core
         // module gán cho vai trò tạo mới trong ứng dụng này
         const string OwnModule = "giamsat";
 
+        void ShowTryError(string action)
+        {
+            MessageBox.Show(action + ": " + Database.DescribeLastError(), Lang.T("Thông báo"), MessageBoxButtons.OK, MessageBoxIcon.Warning);
+        }
+
         /// <summary>Toàn bộ quyền khai báo trong DB thuộc module của ứng dụng (dùng dựng form phân quyền).</summary>
         public List<PermissionRecord> GetAllPermissions()
         {
-            return Try(() => Repo.Rbac.GetPermissions().Where(p => AppModules.Contains(p.Module)).ToList(), new List<PermissionRecord>());
+            return Database.Try(() => Repo.Rbac.GetPermissions().Where(p => AppModules.Contains(p.Module)).ToList(), new List<PermissionRecord>());
         }
 
         /// <summary>Vai trò thuộc module của ứng dụng (vai trò của module khác không hiển thị).</summary>
@@ -76,7 +81,7 @@ namespace STM_KhaiThac_AnNinh.Core
 
         public bool IsOwnerRole(int roleId)
         {
-            return Try(() => { var r = Repo.Rbac.GetRole(roleId); return r != null && r.Code == RbacRepository.OwnerRoleCode; });
+            return Database.Try(() => { var r = Repo.Rbac.GetRole(roleId); return r != null && r.Code == RbacRepository.OwnerRoleCode; });
         }
 
         /// <summary>Vai trò được xem / gán ở màn quản trị: vai trò Chủ sở hữu chỉ chủ sở hữu thấy.</summary>
@@ -173,7 +178,7 @@ namespace STM_KhaiThac_AnNinh.Core
                     nextRoleId = role.ID + 1;
 
                     string mota = "Thêm vai trò mới " + role.RoleName;
-                    AppState.configs.GhiLog(mota);
+                    ActivityLog.Write(mota);
 
                     return true;
                 }
@@ -189,7 +194,7 @@ namespace STM_KhaiThac_AnNinh.Core
         public bool EditRole(Role role, Role roleNew)
         {
             // tên/ghi chú lấy từ roleNew, quyền lấy từ role (giữ đúng ngữ nghĩa cũ)
-            if (Try(() => { Repo.Rbac.UpdateRole(role.ID, roleNew.RoleName, roleNew.GhiChu, roleNew.Permissions); return true; }))
+            if (Database.Try(() => { Repo.Rbac.UpdateRole(role.ID, roleNew.RoleName, roleNew.GhiChu, roleNew.Permissions); return true; }))
             {
                 role = roleNew;
                 // quyền đi theo vai trò: cập nhật quyền đang giữ trong bộ nhớ của mọi người dùng thuộc vai trò này
@@ -198,7 +203,7 @@ namespace STM_KhaiThac_AnNinh.Core
                 if (currentUser != null && currentUser.RoleId == role.ID)
                     currentUser.Permissions = new HashSet<string>(role.Permissions);
                 string mota = "Sửa vai trò " + role.RoleName;
-                AppState.configs.GhiLog(mota);
+                ActivityLog.Write(mota);
 
                 return true;
             }
@@ -216,11 +221,11 @@ namespace STM_KhaiThac_AnNinh.Core
             {
                 if (MessageBox.Show(Lang.T("Bạn có thực sự muốn xóa Vai trò này?"), Lang.T("Thông báo"), MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.Yes)
                 {
-                    if (Try(() => Repo.Rbac.DeleteRole(role.ID)))
+                    if (Database.Try(() => Repo.Rbac.DeleteRole(role.ID)))
                     {
                         roles.Remove(role);
                         string mota = "Xóa vai trò " + role.RoleName;
-                        AppState.configs.GhiLog(mota);
+                        ActivityLog.Write(mota);
 
                         return true;
                     }
@@ -232,13 +237,13 @@ namespace STM_KhaiThac_AnNinh.Core
 
         public bool DeleteUsersOfRole(int roleId)
         {
-            return Try(() => { Repo.Rbac.DeleteUsersOfRole(roleId); return true; });
+            return Database.Try(() => { Repo.Rbac.DeleteUsersOfRole(roleId); return true; });
         }
 
         // chuyển toàn bộ người dùng của vai trò cũ sang vai trò mới (dùng khi xóa vai trò)
         public bool MoveUsersToRole(int oldRoleId, int newRoleId)
         {
-            return Try(() => { Repo.Rbac.MoveUsers(oldRoleId, newRoleId); return true; });
+            return Database.Try(() => { Repo.Rbac.MoveUsers(oldRoleId, newRoleId); return true; });
         }
 
         #endregion
@@ -354,7 +359,7 @@ namespace STM_KhaiThac_AnNinh.Core
         public bool AddUser(User user)
         {
             if (string.IsNullOrEmpty(user.Password)) return false;   // tài khoản mới bắt buộc có mật khẩu
-            int newId = Try(() => Repo.Rbac.AddUser(ToUserRecord(user), user.RoleId), -1);
+            int newId = Database.Try(() => Repo.Rbac.AddUser(ToUserRecord(user), user.RoleId), -1);
             if (newId > 0)
             {
                 user.ID = newId;
@@ -363,7 +368,7 @@ namespace STM_KhaiThac_AnNinh.Core
                 nextUserID = user.ID + 1;
 
                 string mota = "Thêm tài khoản mới " + user.Name;
-                AppState.configs.GhiLog(mota);
+                ActivityLog.Write(mota);
 
                 return true;
             }
@@ -377,7 +382,7 @@ namespace STM_KhaiThac_AnNinh.Core
         {
             UserRecord rec = ToUserRecord(userNew);
             rec.Id = user.ID;
-            if (Try(() => { Repo.Rbac.UpdateUser(rec, userNew.RoleId); return true; }))
+            if (Database.Try(() => { Repo.Rbac.UpdateUser(rec, userNew.RoleId); return true; }))
             {
                 if (!string.IsNullOrEmpty(rec.PasswordHash)) user.PasswordHash = rec.PasswordHash;
                 user.Password = "";
@@ -386,7 +391,7 @@ namespace STM_KhaiThac_AnNinh.Core
                 SyncUserPermissions(user);
                 user = userNew;
                 string mota = "Sửa tài khoản " + user.Name;
-                AppState.configs.GhiLog(mota);
+                ActivityLog.Write(mota);
 
                 return true;
             }
@@ -406,11 +411,11 @@ namespace STM_KhaiThac_AnNinh.Core
             {
                 if (MessageBox.Show(Lang.T("Bạn có thực sự muốn xóa Người sử dụng này?"), Lang.T("Thông báo"), MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.Yes)
                 {
-                    if (Try(() => { Repo.Rbac.DeleteUser(user.ID); return true; }))
+                    if (Database.Try(() => { Repo.Rbac.DeleteUser(user.ID); return true; }))
                     {
                         users.Remove(user);
                         string mota = "Xóa tài khoản mới " + user.Name;
-                        AppState.configs.GhiLog(mota);
+                        ActivityLog.Write(mota);
 
                         return true;
                     }
@@ -473,12 +478,12 @@ namespace STM_KhaiThac_AnNinh.Core
         public bool ChangePassword(string newPassword)
         {
             string hash = PasswordHasher.Hash(newPassword);
-            if (Try(() => { Repo.Rbac.ChangePassword(currentUser.ID, hash); return true; }))
+            if (Database.Try(() => { Repo.Rbac.ChangePassword(currentUser.ID, hash); return true; }))
             {
                 currentUser.PasswordHash = hash;
                 currentUser.Password = "";
                 string mota = "Đổi mật khẩu " + currentUser.Name;
-                AppState.configs.GhiLog(mota);
+                ActivityLog.Write(mota);
 
                 return true;
             }

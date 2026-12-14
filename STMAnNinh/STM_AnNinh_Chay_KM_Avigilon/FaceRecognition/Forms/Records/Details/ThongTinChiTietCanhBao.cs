@@ -103,7 +103,7 @@ namespace STM_AnNinh.Forms.Records.Details
                 //lay du lieu ảnh hiện tại
                 DataTable table = new DataTable();
                 if (loaiBaoCao <= 11)
-                    table = AppState.configs.Try(() => AppState.configs.Repo.Events.GetTableById(tblTenBang, IDEvent), (DataTable)null);
+                    table = AppState.Database.Try(() => AppState.configs.Repo.Events.GetTableById(tblTenBang, IDEvent), (DataTable)null);
 
                 if (table != null)
                 {
@@ -289,7 +289,7 @@ namespace STM_AnNinh.Forms.Records.Details
                         string reviewer = AppState.configs.currentUser.Name;
                         bool isSkip = frm.LyDo == lido;
                         string reviewNote = frm.LyDo;
-                        AppState.configs.Try(() => { AppState.configs.Repo.Events.SetReview(bangEvent, idFaceEvent, isSkip ? 2 : 1, reviewer, isSkip ? null : reviewNote); return true; });
+                        AppState.Database.Try(() => { AppState.configs.Repo.Events.SetReview(bangEvent, idFaceEvent, isSkip ? 2 : 1, reviewer, isSkip ? null : reviewNote); return true; });
 
                         AppState.configs.thongTinObjectKhongHienThi.idEvent = IDEvent;
                         AppState.configs.thongTinObjectKhongHienThi.bangEvent = bangEvent;

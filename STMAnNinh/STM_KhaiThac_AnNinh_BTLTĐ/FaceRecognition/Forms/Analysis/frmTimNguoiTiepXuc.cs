@@ -893,7 +893,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Analysis
                 long count = 0;
                 for (int i = 0; i < listCommands.Count; i++)
                 {
-                    long ob = AppState.configs.Try(() => AppState.configs.Repo.Reports.CountEvents(EventTables.Face, listCommands[i][0], listCommands[i][1]), 0L);
+                    long ob = AppState.Database.Try(() => AppState.configs.Repo.Reports.CountEvents(EventTables.Face, listCommands[i][0], listCommands[i][1]), 0L);
                     count += ob;
                 }
 
@@ -963,7 +963,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Analysis
                                 if (listKQSoSanhs2[i].cam_name != "themanh" && evDateTime >= dateFrom && evDateTime <= dateTo)
                                 {
                                     string fileAnh = listKQSoSanhs2[i].face_img_path;
-                                    object ob = AppState.configs.Try(() => (object)AppState.configs.Repo.Reports.FaceDetailJsonByImage(fileAnh), null);
+                                    object ob = AppState.Database.Try(() => (object)AppState.configs.Repo.Reports.FaceDetailJsonByImage(fileAnh), null);
                                     if (ob != null)
                                     {
                                         string ChiTietJson = ob.ToString();

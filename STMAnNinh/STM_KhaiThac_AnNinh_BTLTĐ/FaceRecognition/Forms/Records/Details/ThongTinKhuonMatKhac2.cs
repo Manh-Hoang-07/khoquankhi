@@ -330,7 +330,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Records.Details
                     {
 
                         string tienTo = "NV_";
-                        DateTime now = AppState.configs.GetDateTimeFromServer();
+                        DateTime now = DateTime.Now;
                         string pathFileAnh = "";
                         pathFileAnh = AppState.configs.CreateImageFolder_DKXeThang() + "\\" + tienTo + now.ToString("HH_mm_ss_tttt") + "_KhuonMat.jpg";
                         if (File.Exists(objectKM.PathAIDacTinhKM))
@@ -399,7 +399,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Records.Details
                     if (AppState.configs.currentUser.Has("employee.update"))
                     {
                         string tienTo = "NV_";
-                        DateTime now = AppState.configs.GetDateTimeFromServer();
+                        DateTime now = DateTime.Now;
                         string pathFileAnh = "";
                         pathFileAnh = AppState.configs.CreateImageFolder_DKXeThang() + "\\" + tienTo + now.ToString("HH_mm_ss_tttt") + "_KhuonMat.jpg";
                         if (File.Exists(objectKM.PathAIDacTinhKM))
@@ -510,7 +510,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Records.Details
                         if (frm.LyDo == lido)
                         {
                             var sets = new Dictionary<string, object> { { "TrangThaiKiemDuyet", 2 }, { "NguoiKiemDuyet", AppState.configs.currentUser.Name } };
-                            if (AppState.configs.Try(() => AppState.configs.Repo.Reports.UpdateEvent(bangEvent, idFaceEvent, sets)))
+                            if (AppState.Database.Try(() => AppState.configs.Repo.Reports.UpdateEvent(bangEvent, idFaceEvent, sets)))
                             {
 
                             }
@@ -518,7 +518,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Records.Details
                         else
                         {
                             var sets = new Dictionary<string, object> { { "TrangThaiKiemDuyet", 1 }, { "NguoiKiemDuyet", AppState.configs.currentUser.Name }, { "GhiChuKiemDuyet", frm.LyDo } };
-                            if (AppState.configs.Try(() => AppState.configs.Repo.Reports.UpdateEvent(bangEvent, idFaceEvent, sets)))
+                            if (AppState.Database.Try(() => AppState.configs.Repo.Reports.UpdateEvent(bangEvent, idFaceEvent, sets)))
                             {
                             }
                         }

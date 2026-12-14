@@ -482,7 +482,7 @@ namespace STM_AnNinh.Forms.Vehicles
                     toolStripPaging.Enabled = false;
                     currentDataTable = new DataTable();
 
-                    tongsoBanGhi = AppState.configs.Try(() => AppState.configs.Repo.Vehicles.Count(currentPlate, currentOwner), 0);
+                    tongsoBanGhi = AppState.Database.Try(() => AppState.configs.Repo.Vehicles.Count(currentPlate, currentOwner), 0);
 
                     if (tongsoBanGhi > 0)
                     {
@@ -552,7 +552,7 @@ namespace STM_AnNinh.Forms.Vehicles
                 {
                     if (hasFilter)
                     {
-                        currentDataTable = AppState.configs.Try(() => AppState.configs.Repo.Vehicles.Search(currentPlate, currentOwner), (DataTable)null);
+                        currentDataTable = AppState.Database.Try(() => AppState.configs.Repo.Vehicles.Search(currentPlate, currentOwner), (DataTable)null);
 
                         if (currentDataTable == null)
                             currentDataTable = new DataTable();

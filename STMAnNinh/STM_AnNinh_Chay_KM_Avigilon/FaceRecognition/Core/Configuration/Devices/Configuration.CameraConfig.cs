@@ -46,11 +46,11 @@ namespace STM_AnNinh.Core
 
                 var oHienThi = new Dictionary<int, int>();
                 if (!CameraRepository.LoadCameras(db, idMayTinh, cameras, oHienThi))
-                    AppLog.Add(LogType.Error, LogModule.Camera, "Không đọc được cấu hình camera từ DB", data: new { lastDbError = lastDbError });
+                    AppLog.Add(LogType.Error, LogModule.Camera, "Không đọc được cấu hình camera từ DB", data: new { lastDbError = Database.LastError });
                 else
                     oHienThiCamera = oHienThi;
                 if (!CameraRepository.LoadIODevices(db, idMayTinh, ioDevices))
-                    AppLog.Add(LogType.Error, LogModule.Camera, "Không đọc được cấu hình thiết bị IO từ DB", data: new { lastDbError = lastDbError });
+                    AppLog.Add(LogType.Error, LogModule.Camera, "Không đọc được cấu hình thiết bị IO từ DB", data: new { lastDbError = Database.LastError });
 
                 // Description chỉ dùng cho URL snapshot (chứa "http"). Dữ liệu cũ có thể còn sót
                 // chuỗi mô tả nguồn video (vd "D:\...\TEST.mp4 - [ VideoFile ]") -> xóa rỗng và ghi lại DB cho gọn
@@ -93,7 +93,7 @@ namespace STM_AnNinh.Core
                 if (CameraRepository.SaveAll(db, idMayTinh, ds, ioDevices))
                     return true;
 
-                AppLog.Add(LogType.Error, LogModule.Camera, "Không lưu được cấu hình camera vào DB", data: new { lastDbError = lastDbError });
+                AppLog.Add(LogType.Error, LogModule.Camera, "Không lưu được cấu hình camera vào DB", data: new { lastDbError = Database.LastError });
                 MessageBox.Show("Không lưu được cấu hình camera vào CSDL.", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
             }
             catch (Exception ex)
@@ -110,7 +110,7 @@ namespace STM_AnNinh.Core
             {
                 if (!CameraRepository.SaveAll(db, idMayTinh, cameras, ioDevices))
                 {
-                    AppLog.Add(LogType.Error, LogModule.Camera, "Không lưu được cấu hình camera vào DB", data: new { lastDbError = lastDbError });
+                    AppLog.Add(LogType.Error, LogModule.Camera, "Không lưu được cấu hình camera vào DB", data: new { lastDbError = Database.LastError });
                     MessageBox.Show("Không lưu được cấu hình camera vào CSDL.", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 }
             }

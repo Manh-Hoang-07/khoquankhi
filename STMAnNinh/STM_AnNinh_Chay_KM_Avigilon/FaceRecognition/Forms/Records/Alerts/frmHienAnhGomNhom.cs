@@ -45,7 +45,7 @@ namespace STM_AnNinh.Forms.Records.Alerts
                 lblNgay.Text = StaticPool.language != "en-US" ? "Ngày " : "Date: " + evDateTime.ToString("dd/MM/yyyy");
                 DateTime dtFrom = new DateTime(evDateTime.Year, evDateTime.Month, evDateTime.Day, 0, 0, 0);
                 DateTime dtTo = new DateTime(evDateTime.Year, evDateTime.Month, evDateTime.Day, 23, 59, 59);
-                DataTable dt = AppState.configs.Try(() => AppState.configs.Repo.Events.GetFaceGroup(idEventMin, AppState.configs.bienDoID_GomNhom, maUID), (DataTable)null);
+                DataTable dt = AppState.Database.Try(() => AppState.configs.Repo.Events.GetFaceGroup(idEventMin, AppState.configs.bienDoID_GomNhom, maUID), (DataTable)null);
 
                 if (dt != null && dt.Rows.Count > 0)
                 {

@@ -1,4 +1,5 @@
 using STM_AnNinh.Core.Storage;
+using STM_AnNinh.Data.Connection;
 
 namespace STM_AnNinh.Core.Common
 {
@@ -9,6 +10,9 @@ namespace STM_AnNinh.Core.Common
     public static class AppState
     {
         public static Configuration configs = new Configuration();
+
+        /// <summary>CSDL chính (kết nối do Configuration tạo lúc khởi động).</summary>
+        public static AppDatabase Database { get { return configs.Database; } }
 
         public static RecycleController recycleController = new RecycleController();
     }

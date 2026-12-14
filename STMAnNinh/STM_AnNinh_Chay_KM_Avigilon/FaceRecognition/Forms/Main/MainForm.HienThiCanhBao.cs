@@ -384,7 +384,7 @@ namespace STM_AnNinh.Forms.Main
         /// <summary>Tạo việc ghi mã UID gom nhóm vào DB với giá trị chụp tại thời điểm gọi (chạy ngoài luồng giao diện).</summary>
         private static Action GhiUid(string tenBang, long idEvent, string maUID, long countLapLai)
         {
-            return () => AppState.configs.Try(() => { AppState.configs.Repo.Events.SetUid(tenBang, idEvent, maUID, countLapLai); return true; });
+            return () => AppState.Database.Try(() => { AppState.configs.Repo.Events.SetUid(tenBang, idEvent, maUID, countLapLai); return true; });
         }
         private bool DoiChieuVector(string fileDacDiemAI1, string fileDacDiemAI2)
         {

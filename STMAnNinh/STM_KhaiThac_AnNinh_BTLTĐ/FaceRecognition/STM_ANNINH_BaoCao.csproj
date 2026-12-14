@@ -348,6 +348,8 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="Core\Logging\AppLog.cs" />
+    <Compile Include="Core\Logging\ActivityLog.cs" />
+    <Compile Include="Data\Connection\AppDatabase.cs" />
     <Compile Include="Forms\Setup\Devices\frmBoIO.cs">
       <SubType>Form</SubType>
     </Compile>

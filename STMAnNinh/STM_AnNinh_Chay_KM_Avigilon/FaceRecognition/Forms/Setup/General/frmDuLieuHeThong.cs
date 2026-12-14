@@ -95,7 +95,7 @@ namespace STM_AnNinh.Forms.Setup.General
                     ? "Do you want to change saved group data from \"" + r.Key + "\" to \"" + r.Value + "\"?"
                     : "Bạn có muốn chuyển dữ liệu Nhóm đã lưu với tên \"" + r.Key + "\" sang tên mới \"" + r.Value + "\"?";
                 if (frm.ShowDialog() == DialogResult.OK)
-                    changed |= AppState.configs.Try(() => { AppState.configs.Repo.Employees.RenameValue("group_name", r.Key, r.Value); return true; });
+                    changed |= AppState.Database.Try(() => { AppState.configs.Repo.Employees.RenameValue("group_name", r.Key, r.Value); return true; });
             }
             renamedGroups.Clear();
             // nhận dạng đang chạy đọc nhóm từ danh sách người đã nạp: nạp lại và báo các máy khác

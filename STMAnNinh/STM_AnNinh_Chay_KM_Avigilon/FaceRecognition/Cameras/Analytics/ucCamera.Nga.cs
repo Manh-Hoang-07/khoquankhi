@@ -425,7 +425,7 @@ namespace STM_AnNinh.Cameras
                     { "longitude", hieuUngAIs.kinhDo },
                     { "latitude", hieuUngAIs.viDo },
                 };
-                object ob = AppState.configs.Try(() => (object)AppState.configs.Repo.Events.InsertEvent(EventTypes.Fall, cols_commandString), (object)null);
+                object ob = AppState.Database.Try(() => (object)AppState.configs.Repo.Events.InsertEvent(EventTypes.Fall, cols_commandString), (object)null);
 
                 Int64 idEvent = 0;
                 if (ob != null)
@@ -460,7 +460,7 @@ namespace STM_AnNinh.Cameras
                         { "latitude", hieuUngAIs.viDo },
                     };
 
-                    AppState.configs.Try(() => { AppState.configs.Repo.Events.InsertTemp(EventTypes.Fall, cols_commandTemp); return true; });
+                    AppState.Database.Try(() => { AppState.configs.Repo.Events.InsertTemp(EventTypes.Fall, cols_commandTemp); return true; });
 
                     //ghi hình
                     Task.Run(() => AppState.configs.ghiHinhFileMp4(hieuUngAIs.linkGhiHinh, viPham.FileAnh + ".mp4", hieuUngAIs.recordSeconds));

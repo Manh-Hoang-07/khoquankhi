@@ -82,7 +82,7 @@ namespace STM_KhaiThac_AnNinh.Core
 
                 if (Directory.Exists(imageFolder_save))
                 {
-                    DateTime now = GetDateTimeFromServer();
+                    DateTime now = DateTime.Now;
                     // create source directory
                     imageFolder_save += @"\" + DateTime.Now.ToString("yyyy") + "_Thang_" + DateTime.Now.ToString("MM") + @"\" + DateTime.Now.ToString("dd_MM_yyyy");
 
@@ -122,7 +122,7 @@ namespace STM_KhaiThac_AnNinh.Core
 
                 if (Directory.Exists(imageFolder_save))
                 {
-                    DateTime now = GetDateTimeFromServer();
+                    DateTime now = DateTime.Now;
                     // create source directory
                     imageFolder_save += @"\" + DateTime.Now.ToString("yyyy") + "_Thang_" + DateTime.Now.ToString("MM") + @"\" + DateTime.Now.ToString("dd_MM_yyyy");
 
@@ -149,7 +149,7 @@ namespace STM_KhaiThac_AnNinh.Core
 
                 if (Directory.Exists(imageFolder_save))
                 {
-                    DateTime now = GetDateTimeFromServer();
+                    DateTime now = DateTime.Now;
                     // create source directory
                     imageFolder_save += @"\AnhDangKy\" + now.ToString("yyyy") + "_Thang_" + now.ToString("MM") + @"\" + now.ToString("dd_MM_yyyy");
                     if (CreateDirectory(imageFolder_save))
@@ -169,7 +169,7 @@ namespace STM_KhaiThac_AnNinh.Core
         {
             try
             {
-                DateTime now = GetDateTimeFromServer();
+                DateTime now = DateTime.Now;
                 string imageFolder_save = imageFolder + @"\AnhDangKy\" + now.ToString("yyyy") + "_Thang_" + now.ToString("MM") + @"\" + now.ToString("dd_MM_yyyy");
 
                 return imageFolder_save;

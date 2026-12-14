@@ -53,9 +53,9 @@ namespace STM_AnNinh.Forms.Admin
                     //xoa tài khoản user
                     AppState.configs.DeleteUsersOfGroup(nhomUser.ID);
                     //xoa tài khoản nhóm user
-                    AppState.configs.Try(() => AppState.configs.Repo.Rbac.DeleteRole(nhomUser.ID));
+                    AppState.Database.Try(() => AppState.configs.Repo.Rbac.DeleteRole(nhomUser.ID));
                     string mota = StaticPool.language != "en-US" ? "Xóa toàn bộ tài khoản liên quan vai trò " : "Delete all accounts related to the role" + nhomUser.TenNhom;
-                    AppState.configs.GhiLog(mota);
+                    ActivityLog.Write(mota);
                 }
                 else if (radChuyen.Checked)
                 {
@@ -63,9 +63,9 @@ namespace STM_AnNinh.Forms.Admin
                     NhomUser nhomUserChuyen = AppState.configs.nhomUsers.GetNhomUserByName(cbxTenNhomUser.Text);
                     AppState.configs.MoveUsersToGroup(nhomUser.ID, nhomUserChuyen.ID);
                     //xoa tài khoản nhóm user
-                    AppState.configs.Try(() => AppState.configs.Repo.Rbac.DeleteRole(nhomUser.ID));
+                    AppState.Database.Try(() => AppState.configs.Repo.Rbac.DeleteRole(nhomUser.ID));
                     string mota = StaticPool.language != "en-US" ? "Chuyển toàn bộ tài khoản liên quan vai trò " : "Transfer all related accounts to role " + nhomUser.TenNhom + StaticPool.language != "en-US" ? "; sang vai trò " : "; to group: " + nhomUserChuyen.TenNhom ;
-                    AppState.configs.GhiLog(mota);
+                    ActivityLog.Write(mota);
                 }
             }
             catch (Exception ex)

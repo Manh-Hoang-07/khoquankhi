@@ -342,7 +342,7 @@ namespace STM_AnNinh.Cameras
                                                     { "latitude", viDo },
                                                 };
 
-                                                object ob = AppState.configs.Try(() => (object)AppState.configs.Repo.Events.Insert(tableInsert_commandString, cols_commandString), (object)null);
+                                                object ob = AppState.Database.Try(() => (object)AppState.configs.Repo.Events.Insert(tableInsert_commandString, cols_commandString), (object)null);
                                                 if (ob != null)
                                                 {
                                                     Int64 idEvent = Int64.Parse(ob.ToString());
@@ -590,7 +590,7 @@ namespace STM_AnNinh.Cameras
                 if (ketqua != "")
                 {
                     var colsUpdate = new Dictionary<string, object> { { "emotion_text", CamXuc }, { "mask", KhauTrang }, { "glasses", DeoKinh }, { "beard", RauRia } };
-                    AppState.configs.Try(() => { AppState.configs.Repo.Events.Update(tenBang, idEvent, colsUpdate); return true; });
+                    AppState.Database.Try(() => { AppState.configs.Repo.Events.Update(tenBang, idEvent, colsUpdate); return true; });
                     AppLog.Add(LogType.Debug, LogModule.AI, "update", data: new { tenBang = tenBang, idEvent = idEvent, ketqua = ketqua });
                 }
             }

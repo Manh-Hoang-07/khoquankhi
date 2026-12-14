@@ -36,6 +36,7 @@ using STM_AnNinh.Forms.Employees;
 using STM_AnNinh.Forms.Records.Sites;
 using STM_AnNinh.Core.Common;
 using STM_AnNinh.Core.Logging;
+using STM_AnNinh.Data.Maintenance;
 
 #endregion
 
@@ -86,7 +87,7 @@ namespace STM_AnNinh.Forms.Main
             AppState.configs.GetIPAddress();
 
             // lay thoi gian may chu
-            AppState.configs.ServerTimeNow = AppState.configs.GetDateTimeFromServer();
+            AppState.configs.ServerTimeNow = DateTime.Now;
             #endregion
 
             if (AppState.configs.oemInfo == "PMH")
@@ -665,7 +666,7 @@ namespace STM_AnNinh.Forms.Main
 
             Task.Run(() => AppState.configs.DeleteSnapshotTempFiles());
             DatLaiLayoutGiaoDien();
-            Task.Run(() => AppState.configs.taoBangLuuDuLieu());
+            Task.Run(() => DataMaintenance.Run());
 
             if (!TuDongXoaDuLieuWorker.IsBusy)
             {
@@ -805,9 +806,6 @@ namespace STM_AnNinh.Forms.Main
                         // stop all lane
                         StopCamera();
 
-                        // Ngắt kết nối đến CSDL
-                        AppState.configs.CloseDatabaseConnection();
-
                         TuDongXoaDuLieuWorker.CancelAsync();
                         AppState.recycleController.Stop();
 
@@ -824,9 +822,6 @@ namespace STM_AnNinh.Forms.Main
                     backgroundWorkerReloadDatabase.CancelAsync();
                     // stop all lane
                     StopCamera();
-
-                    // Ngắt kết nối đến CSDL
-                    AppState.configs.CloseDatabaseConnection();
 
                     // set current system setting 
                     SilverSea.Untilities.SystemUntils.SetCurrentSystemSetting();

@@ -530,7 +530,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Vehicles
                     toolStripPaging.Visible = false;
                     currentDataTable = new DataTable();
 
-                    long ob = AppState.configs.Try(() => (long)AppState.configs.Repo.Reports.VehicleCount(currentFilter[0], currentFilter[1]), 0L);
+                    long ob = AppState.Database.Try(() => (long)AppState.configs.Repo.Reports.VehicleCount(currentFilter[0], currentFilter[1]), 0L);
                     if (ob > 0)
                     {
                         tongsoBanGhi = Convert.ToInt32(ob);
@@ -606,7 +606,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Vehicles
                 {
                     if (currentFilter != null)
                     {
-                        currentDataTable = AppState.configs.Try(() => AppState.configs.Repo.Reports.Vehicles(currentFilter[0], currentFilter[1]), (DataTable)null);
+                        currentDataTable = AppState.Database.Try(() => AppState.configs.Repo.Reports.Vehicles(currentFilter[0], currentFilter[1]), (DataTable)null);
 
                         if (currentDataTable == null)
                             currentDataTable = new DataTable();

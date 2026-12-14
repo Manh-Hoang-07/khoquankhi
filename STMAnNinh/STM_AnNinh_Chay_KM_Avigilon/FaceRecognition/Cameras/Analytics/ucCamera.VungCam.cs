@@ -533,7 +533,7 @@ namespace STM_AnNinh.Cameras
                     { "longitude", currentDiemGS.KinhDo.ToString() },
                     { "latitude", currentDiemGS.ViDo.ToString() },
                 };
-                object ob = AppState.configs.Try(() => (object)AppState.configs.Repo.Events.InsertEvent(EventTypes.RestrictedArea, cols_commandString), (object)null);
+                object ob = AppState.Database.Try(() => (object)AppState.configs.Repo.Events.InsertEvent(EventTypes.RestrictedArea, cols_commandString), (object)null);
 
                 Int64 idEvent = 0;
                 if (ob != null)
@@ -566,7 +566,7 @@ namespace STM_AnNinh.Cameras
                         { "latitude", currentDiemGS.ViDo.ToString() },
                     };
 
-                    AppState.configs.Try(() => { AppState.configs.Repo.Events.InsertTemp(EventTypes.RestrictedArea, cols_commandTemp); return true; });
+                    AppState.Database.Try(() => { AppState.configs.Repo.Events.InsertTemp(EventTypes.RestrictedArea, cols_commandTemp); return true; });
 
                     if (idEvent > 0 && !isXoaTam)
                     {

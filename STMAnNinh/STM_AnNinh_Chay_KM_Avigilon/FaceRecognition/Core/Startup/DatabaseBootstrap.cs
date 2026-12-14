@@ -12,6 +12,7 @@ using STM_AnNinh.Data.Repository;
 using STM_AnNinh.Core.Stores;
 using STM_AnNinh.Forms.Setup.General;
 using STM_AnNinh.Core.Logging;
+using STM_AnNinh.Data.Connection;
 
 namespace STM_AnNinh.Core.Startup
 {
@@ -156,7 +157,7 @@ namespace STM_AnNinh.Core.Startup
         /// </summary>
         public static KetQuaKhoiDong KiemTraKhoiDong(ConnectionConfig cfg)
         {
-            Configuration.StartLocalPostgresServiceIfNeeded(cfg.Host);
+            AppDatabase.StartLocalPostgresServiceIfNeeded(cfg.Host);
 
             DbTestResult t = DbBootstrapper.Test(cfg.ToPgOptions(AppName("test")));
             if (!t.ServerReachable)
