@@ -128,15 +128,6 @@ namespace STM_AnNinh.Core.Reports
         }
 
         /// <summary>
-        /// Nơi đọc ảnh: file có sẵn trên máy này thì đọc thẳng (ảnh máy này vừa ghi, máy chủ ảnh có thể không có),
-        /// không thì như Locate.
-        /// </summary>
-        public static string Source(string path)
-        {
-            return File.Exists(path) ? path : Locate(path);
-        }
-
-        /// <summary>
         /// Đường dẫn file trên máy này của ảnh (cho các form cũ chỉ đọc được file): file có sẵn, hoặc ảnh tải từ máy chủ ảnh
         /// về thư mục tạm. Chuỗi rỗng nếu không lấy được.
         /// </summary>
@@ -144,7 +135,7 @@ namespace STM_AnNinh.Core.Reports
         {
             try
             {
-                string where = Source(path);
+                string where = Locate(path);
                 if (string.IsNullOrEmpty(where)) return "";
                 if (!where.StartsWith("http", StringComparison.OrdinalIgnoreCase)) return File.Exists(where) ? where : "";
                 string dir = Path.Combine(Path.GetTempPath(), "STM_ReportImages");
@@ -182,7 +173,7 @@ namespace STM_AnNinh.Core.Reports
         {
             try
             {
-                path = Source(path);
+                path = Locate(path);
                 byte[] bytes;
                 if (path != null && path.StartsWith("http", StringComparison.OrdinalIgnoreCase)) bytes = Download(path);
                 else if (File.Exists(path)) bytes = File.ReadAllBytes(path);
@@ -198,12 +189,31 @@ namespace STM_AnNinh.Core.Reports
             }
         }
 
+        /// <summary>
+        /// Như Load nhưng file có sẵn trên máy này thì đọc thẳng, không qua web máy chủ ảnh:
+        /// dùng cho ảnh vừa ghi ra máy này (chưa chắc máy chủ ảnh đã có).
+        /// </summary>
+        public static Image LoadPreferLocal(string path)
+        {
+            try
+            {
+                if (!File.Exists(path)) return Load(path);
+                using (var ms = new MemoryStream(File.ReadAllBytes(path)))
+                using (var img = Image.FromStream(ms))
+                    return new Bitmap(img);
+            }
+            catch
+            {
+                return null;
+            }
+        }
+
         /// <summary>Ảnh thu nhỏ vừa khung maxW x maxH (giữ tỉ lệ); null nếu không đọc được.</summary>
         public static Bitmap LoadThumbnail(string path, int maxW, int maxH)
         {
             try
             {
-                path = Source(path);
+                path = Locate(path);
                 if (path != null && path.StartsWith("http", StringComparison.OrdinalIgnoreCase))
                 {
                     byte[] bytes = Download(path);

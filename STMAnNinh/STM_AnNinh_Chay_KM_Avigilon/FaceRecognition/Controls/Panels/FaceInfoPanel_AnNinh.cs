@@ -107,7 +107,7 @@ namespace STM_AnNinh.Controls.Panels
         public string MaDuyNhat = "";
         public string FaceImageFile
         {
-            set { pictureBoxFaceImage.LoadAsync(STM_AnNinh.Core.Reports.ReportImages.Source(value)); }
+            set { pictureBoxFaceImage.LoadAsync(STM_AnNinh.Core.Reports.ReportImages.Locate(value)); }
         }
 
         //public Bitmap FaceImage
