@@ -8,7 +8,9 @@ Chuẩn thư mục giống Avigilon (`STM_AnNinh_Chay_KM_Avigilon/README.md`), c
 
 - **Cần trước:** CSDL đã được CMS-AIS tạo. Mỗi máy được giám sát có một mã số, khai trùng ở Cảnh báo Server.
 - **Build:** `STM_Monitor.sln`, Release|x86, restore NuGet trước; DLL ngoài ở `References/`.
-- **Kết nối:** `configFile\database.config` cạnh file `.exe` (mật khẩu đã mã hóa), sửa trong phần mềm.
+- **Kết nối:** `%ProgramData%\STM\STM_Monitor\connections.json` (mật khẩu mã hóa DPAPI theo máy, chép sang máy khác phải nhập lại). Chưa có file thì phần mềm mở form nhập; không kết nối được thì hiện màn hình chờ tự kết nối lại, có nút **Cấu hình CSDL**. Không có mục menu: muốn đổi máy chủ khi máy cũ còn chạy thì xóa hoặc sửa file rồi mở lại.
+- **Thiết lập:** `configFile\appsettings.json` cạnh file `.exe`. Máy còn `setting.config` của bản trước thì lần chạy đầu tự chuyển sang rồi đổi tên thành `setting.config.bak`.
+- **Cập nhật máy đã cài:** kết nối CSDL và ElasticSearch phải nhập lại một lần (`database.config`, `dbelasticsearch.json` cũ không được đọc nữa).
 - **Đóng gói:** `Installer\CaiDat.iss` (Inno Setup 6).
 - **Hướng dẫn cho người dùng:** [file Word](../../docs/user-guides).
 
@@ -45,7 +47,7 @@ STM_Monitor/
 ├─ Data/
 │  ├─ Pg/                 thư viện kết nối PostgreSQL (namespace Pg, giống các app khác)
 │  └─ Repository/         MonitorRepository
-├─ Models/                LPR_Info, LinkCGIAxis, NodeElastic, BienSoLuuES_CoTimeZone, ObjectDongBoThoiGianCam
+├─ Models/                LPR_Info, LinkCGIAxis, AppSettings, BienSoLuuES_CoTimeZone, ObjectDongBoThoiGianCam
 │                         (4 class sau trước đây nằm cuối MainForm.cs / Configuration.cs)
 └─ Forms/
    ├─ Main/               MainForm (~1990 dòng, sẽ chia partial ở giai đoạn 3b)
@@ -69,7 +71,7 @@ Cùng tên thư mục và cách phân loại với Avigilon / Khai thác. Namesp
 | `Data/Connection/` | `AppDatabase`: kết nối chính, dùng qua `AppState.Database` |
 | `Core/Storage/` · `Ui/` · `Machine/` | `RecycleController` · `LogColor` · `MachineHardware` |
 | `Models/Results/` | `LPR_Info`, `BienSoLuuES_CoTimeZone` |
-| `Models/Settings/` | `LinkCGIAxis`, `NodeElastic`, `ObjectDongBoThoiGianCam` |
+| `Models/Settings/` | `LinkCGIAxis`, `AppSettings`, `ObjectDongBoThoiGianCam` |
 | `Forms/Setup/General/` | `frmOption` |
 
 ## 3. Namespace = đường dẫn thư mục

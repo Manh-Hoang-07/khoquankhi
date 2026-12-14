@@ -120,7 +120,6 @@ namespace STM_CanhBao.Forms.Setup.General
             this.AcceptButton = this.btnRetry;
             this.AutoScaleDimensions = new System.Drawing.SizeF(7F, 15F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(564, 214);
             this.ControlBox = false;
             this.Controls.Add(this.picWarning);
             this.Controls.Add(this.lblTitle);
@@ -138,6 +137,8 @@ namespace STM_CanhBao.Forms.Setup.General
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Text = "Đang chờ kết nối cơ sở dữ liệu";
             this.TopMost = true;
+            // đặt sau Text: ControlBox = false, chưa có Text thì chưa có thanh tiêu đề nên tính sai chiều cao
+            this.ClientSize = new System.Drawing.Size(564, 214);
             this.FormClosing += new System.Windows.Forms.FormClosingEventHandler(this.frmDatabaseWaiting_FormClosing);
             this.Load += new System.EventHandler(this.frmDatabaseWaiting_Load);
             ((System.ComponentModel.ISupportInitialize)(this.picWarning)).EndInit();
