@@ -19,6 +19,7 @@ using STM_KhaiThac_AnNinh.Forms.Records.Alerts;
 using STM_KhaiThac_AnNinh.Core.Common;
 using STM_KhaiThac_AnNinh.Core.Logging;
 using STM_KhaiThac_AnNinh.Core.Imaging;
+using STM_KhaiThac_AnNinh.Core.Video;
 
 namespace STM_KhaiThac_AnNinh.Forms.Records.Details
 {
@@ -59,6 +60,15 @@ namespace STM_KhaiThac_AnNinh.Forms.Records.Details
         string CameraID = "";
         string rtspLink = "";
         string tenCam = "";
+        int siteCode;          // điểm giám sát và thời điểm của sự kiện, để tìm file ghi hình
+        DateTime eventTime;
+
+        private async void btnVideo_Click(object sender, EventArgs e)
+        {
+            if (!PermissionGuard.Demand(PermissionGuard.VideoView)) return;
+            await VideoPlayback.XemVideoSuKien(siteCode, tenCam, eventTime);
+        }
+
         private async void ThongTinDoiTuong_Load(object sender, EventArgs e)
         {
             try
@@ -144,6 +154,12 @@ namespace STM_KhaiThac_AnNinh.Forms.Records.Details
                             string vitri = dtr["ViTri"].ToString();
                             lblCamera.Text = string.IsNullOrWhiteSpace(vitri) ? "—" : vitri;
                             lblNgayGio.Text = dtTime.ToString("dd/MM/yyyy  HH:mm:ss");
+                            if (table.Columns.Contains("MaSoDiemGS") && int.TryParse(dtr["MaSoDiemGS"].ToString(), out siteCode))
+                            {
+                                tenCam = vitri;
+                                eventTime = dtTime;
+                                btnVideo.Enabled = true;
+                            }
 
                             if (loaiBaoCao < 9)
                             {

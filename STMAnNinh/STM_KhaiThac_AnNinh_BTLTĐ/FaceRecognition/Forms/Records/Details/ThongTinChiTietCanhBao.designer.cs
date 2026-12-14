@@ -24,6 +24,7 @@
             this.lblTieuDe = new System.Windows.Forms.Label();
             this.btnXacNhanXuLy = new STM_KhaiThac_AnNinh.Controls.Common.RoundButton();
             this.btnCopyAnh = new STM_KhaiThac_AnNinh.Controls.Common.RoundButton();
+            this.btnVideo = new STM_KhaiThac_AnNinh.Controls.Common.RoundButton();
             this.panelTop = new System.Windows.Forms.TableLayoutPanel();
             this.picMatDoiTuong0 = new System.Windows.Forms.PictureBox();
             this.cardImages = new STM_KhaiThac_AnNinh.Controls.Common.CardTable();
@@ -94,17 +95,42 @@
             this.btnCopyAnh.UseVisualStyleBackColor = false;
             this.btnCopyAnh.Click += new System.EventHandler(this.btnCopyAnh_Click);
             this.btnCopyAnh.Name = "btnCopyAnh";
-            // 
+            //
+            // btnVideo
+            //
+            this.btnVideo.Margin = new System.Windows.Forms.Padding(8, 0, 0, 0);
+            this.btnVideo.BackColor = System.Drawing.Color.White;
+            this.btnVideo.BorderColor = System.Drawing.Color.FromArgb(214, 220, 228);
+            this.btnVideo.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btnVideo.Enabled = false;
+            this.btnVideo.FlatAppearance.BorderSize = 0;
+            this.btnVideo.FlatAppearance.MouseOverBackColor = System.Drawing.Color.FromArgb(232, 240, 251);
+            this.btnVideo.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnVideo.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
+            this.btnVideo.ForeColor = System.Drawing.Color.FromArgb(30, 36, 44);
+            this.btnVideo.IconChar = FontAwesome.Sharp.IconChar.Play;
+            this.btnVideo.IconColor = System.Drawing.Color.FromArgb(0, 79, 159);
+            this.btnVideo.IconFont = FontAwesome.Sharp.IconFont.Auto;
+            this.btnVideo.IconSize = 18;
+            this.btnVideo.Size = new System.Drawing.Size(100, 38);
+            this.btnVideo.Text = "Video";
+            this.btnVideo.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageBeforeText;
+            this.btnVideo.UseVisualStyleBackColor = false;
+            this.btnVideo.Click += new System.EventHandler(this.btnVideo_Click);
+            this.btnVideo.Name = "btnVideo";
+            //
             // panelTop
-            // 
+            //
             this.panelTop.BackColor = System.Drawing.Color.White;
-            this.panelTop.ColumnCount = 3;
+            this.panelTop.ColumnCount = 4;
             this.panelTop.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 100F));
+            this.panelTop.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle());
             this.panelTop.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle());
             this.panelTop.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle());
             this.panelTop.Controls.Add(this.lblTieuDe, 0, 0);
             this.panelTop.Controls.Add(this.btnXacNhanXuLy, 1, 0);
-            this.panelTop.Controls.Add(this.btnCopyAnh, 2, 0);
+            this.panelTop.Controls.Add(this.btnVideo, 2, 0);
+            this.panelTop.Controls.Add(this.btnCopyAnh, 3, 0);
             this.panelTop.Dock = System.Windows.Forms.DockStyle.Top;
             this.panelTop.Padding = new System.Windows.Forms.Padding(14, 9, 14, 9);
             this.panelTop.RowCount = 1;
@@ -290,6 +316,7 @@
         private System.Windows.Forms.Label lblTieuDe;
         private STM_KhaiThac_AnNinh.Controls.Common.RoundButton btnXacNhanXuLy;
         private STM_KhaiThac_AnNinh.Controls.Common.RoundButton btnCopyAnh;
+        private STM_KhaiThac_AnNinh.Controls.Common.RoundButton btnVideo;
         private System.Windows.Forms.TableLayoutPanel panelTop;
         private System.Windows.Forms.PictureBox picMatDoiTuong0;
         private STM_KhaiThac_AnNinh.Controls.Common.CardTable cardImages;
