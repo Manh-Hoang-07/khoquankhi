@@ -100,6 +100,7 @@
             this.btnImageSetting.Size = new System.Drawing.Size(16, 16);
             this.btnImageSetting.TabIndex = 1;
             this.btnImageSetting.UseVisualStyleBackColor = true;
+            this.btnImageSetting.Visible = false;
             this.btnImageSetting.Click += new System.EventHandler(this.btnImageSetting_Click);
             // 
             // btnQuickAdd

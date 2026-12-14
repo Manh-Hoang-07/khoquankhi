@@ -190,7 +190,7 @@ namespace STM_AnNinh.Cameras
 
                     // lấy các setting AI của camera
                     hieuUngAIs = DocHieuUngAI(currentCamera.GPS);
-                    CapNhatNutThemNhanh();
+                    UpdateTileButtons(AccessManager.currentUser != null);
 
                     selected_ai = get_selected_ai_description(hieuUngAIs);
                     labelCameraName.Text = "CAM" + (indexCamera + 1) + " [" + selected_ai + "]";
@@ -1098,7 +1098,7 @@ namespace STM_AnNinh.Cameras
 
                         // lấy các setting AI của camera
                         hieuUngAIs = DocHieuUngAI(currentCamera.GPS);
-                        CapNhatNutThemNhanh();
+                        UpdateTileButtons(AccessManager.currentUser != null);
                         DongBoMaDiemGS();
                         selected_ai = get_selected_ai_description(hieuUngAIs);
                         labelCameraName.Text = "CAM" + (indexCamera + 1) + " [" + selected_ai + "]";
@@ -1161,10 +1161,11 @@ namespace STM_AnNinh.Cameras
         private bool CoThemNhanhBienSo { get { return Edition.HasPlate && currentCamera != null && !string.IsNullOrEmpty(currentCamera.GPS) && hieuUngAIs.isNDBienSo; } }
         private bool CoThemNhanhKhuonMat { get { return currentCamera != null && !string.IsNullOrEmpty(currentCamera.GPS) && hieuUngAIs.isNDKhuonMat; } }
 
-        /// <summary>Chỉ hiện nút khi camera bật ít nhất một chức năng thêm được.</summary>
-        private void CapNhatNutThemNhanh()
+        /// <summary>Hai nút ở chân ô camera chỉ hiện khi đã đăng nhập; nút thêm nhanh còn cần camera bật chức năng thêm được.</summary>
+        public void UpdateTileButtons(bool loggedIn)
         {
-            btnQuickAdd.Visible = pnlButtonGap.Visible = CoThemNhanhBienSo || CoThemNhanhKhuonMat;
+            btnImageSetting.Visible = loggedIn;
+            btnQuickAdd.Visible = pnlButtonGap.Visible = loggedIn && (CoThemNhanhBienSo || CoThemNhanhKhuonMat);
             tipInfo.SetToolTip(btnQuickAdd, StaticPool.language != "en-US" ? "Thêm nhanh từ camera" : "Quick add from camera");
         }
 

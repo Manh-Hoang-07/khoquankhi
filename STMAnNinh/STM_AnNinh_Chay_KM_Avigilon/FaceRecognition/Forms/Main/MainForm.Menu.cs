@@ -269,6 +269,8 @@ namespace STM_AnNinh.Forms.Main
         private void Login(User user)
         {
             UpdateHeaderAccount(user);
+            foreach (var cam in ucCameras)
+                cam?.UpdateTileButtons(user != null);
             if (user != null)
             {
                 // Chức năng không có quyền thì ẩn hẳn (không chỉ làm mờ). Menu theo tính năng
