@@ -79,12 +79,14 @@ Cùng tên thư mục, cùng cách phân loại ở cả hai app. App không có
 | `Models/` | `AI/` · `Domain/` · `Users/` · `Mqtt/` · `Results/` · `Settings/` (DTO cấu hình) · `Files/` |
 | `Core/Configuration/` | `Configuration.cs` (partial, chỉ chứa các mảnh của class `Configuration`) |
 | `Core/Configuration/General/` | `Settings`, `Options` |
-| `Core/Configuration/Devices/` | `IoModules`, `Media` |
-| `Core/Configuration/Services/` | `ExternalServices` |
 | `Core/Services/` | nghiệp vụ và danh sách đang dùng: `EmployeeService`, `VehicleService`, `MonitorPointService`, `DoorScheduleService` |
 | `Core/Security/` | `AccessManager` (người dùng, vai trò, quyền, đăng nhập), `TextCrypto` |
 | `Core/Logging/` | `AppLog` (log kỹ thuật), `ActivityLog` (nhật ký thao tác) |
 | `Data/Connection/` (`AppDatabase`) | kết nối CSDL |
+| `Core/Storage/` (thêm) | `DiskCleanup`: kiểm tra dung lượng, dọn ổ đĩa |
+| `Core/Imaging/` | `ImageService`: lưu, tải, cắt ảnh |
+| `Core/Services/` (thêm) | `IoModuleService` |
+| `Integration/Elastic/` · `Integration/Mqtt/` · `Core/Video/` | `ElasticConnection` · `EventSubscription` · `VideoPlayback` |
 | `Core/Stores/` | đọc ghi file cấu hình: kết nối, tính năng, appsettings |
 | `Core/Startup/` | việc chạy lúc khởi động: nâng cấp CSDL, chuyển cấu hình cũ |
 | `Core/Live/` · `Core/Ui/` · `Core/Security/` | cảnh báo trực tiếp · tiện ích giao diện · kiểm tra quyền |

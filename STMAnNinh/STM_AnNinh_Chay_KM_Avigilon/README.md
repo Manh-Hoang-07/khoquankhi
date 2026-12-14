@@ -79,13 +79,15 @@ Cùng tên thư mục, cùng cách phân loại ở cả hai app. App không có
 | `Models/` | `AI/` · `Domain/` · `Users/` · `Mqtt/` · `Results/` · `Settings/` (DTO cấu hình) · `Files/` |
 | `Core/Configuration/` | `Configuration.cs` (partial, chỉ chứa các mảnh của class `Configuration`) |
 | `Core/Configuration/General/` | `DatabaseConfigFile`, `Settings`, `MachineSettings`, `Options` |
-| `Core/Configuration/Devices/` | `CameraConfig`, `IoModules`, `Media`, `StorageCleanup` |
-| `Core/Configuration/Services/` | `ElasticSearch` |
 | `Core/Services/` | nghiệp vụ và danh sách đang dùng: `EmployeeService`, `VehicleService`, `MonitorPointService`, `DoorScheduleService` |
 | `Core/Security/` | `AccessManager` (người dùng, vai trò, quyền, đăng nhập), `TextCrypto` |
 | `Core/Logging/` | `AppLog` (log kỹ thuật), `ActivityLog` (nhật ký thao tác) |
 | `Data/Connection/` (`AppDatabase`) · `Data/Maintenance/` (dọn bảng, partition) | kết nối CSDL |
 | `Core/Plates/` (định dạng biển số) · `Core/Video/` (phát video, phát hiện chuyển động) | tách từ `Configuration` |
+| `Core/Storage/` (thêm) | `DiskCleanup`: kiểm tra dung lượng, dọn ổ đĩa |
+| `Core/Imaging/` | `ImageService`: lưu, tải, cắt ảnh |
+| `Core/Services/` (thêm) | `CameraSetupService`, `IoModuleService` |
+| `Integration/Elastic/` | `ElasticWindowsService`: dịch vụ Windows của Elasticsearch |
 | `Core/Stores/` | đọc ghi file cấu hình: kết nối, tính năng, appsettings |
 | `Core/Startup/` | việc chạy lúc khởi động: nâng cấp CSDL, chuyển cấu hình cũ |
 | `Core/Live/` · `Core/Ui/` · `Core/Security/` | cảnh báo trực tiếp · tiện ích giao diện · kiểm tra quyền |
