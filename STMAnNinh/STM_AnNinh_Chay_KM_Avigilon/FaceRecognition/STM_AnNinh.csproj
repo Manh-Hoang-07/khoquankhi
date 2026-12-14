@@ -715,7 +715,7 @@
     <Compile Include="Models\Domain\NhanVienCollection.cs" />
     <Compile Include="Core\Configuration\Configuration.cs" />
     <Compile Include="Core\Configuration\Devices\Configuration.CameraConfig.cs" />
-    <Compile Include="Core\Configuration\General\Configuration.Crypto.cs" />
+    <Compile Include="Core\Security\TextCrypto.cs" />
     <Compile Include="Core\Configuration\Business\Configuration.NhanVien.cs" />
     <Compile Include="Core\Configuration\Business\Configuration.DiemGS.cs" />
     <Compile Include="Core\Configuration\Business\Configuration.Xe.cs" />

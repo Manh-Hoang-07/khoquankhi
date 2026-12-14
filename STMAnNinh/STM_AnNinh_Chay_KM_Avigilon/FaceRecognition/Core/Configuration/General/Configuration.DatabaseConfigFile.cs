@@ -28,6 +28,7 @@ using SilverSea.Video.Tools;
 using STM_AnNinh.Models.Users;
 using STM_AnNinh.Core.Common;
 using STM_AnNinh.Core.Logging;
+using STM_AnNinh.Core.Security;
 
 namespace STM_AnNinh.Core
 {
@@ -205,11 +206,11 @@ namespace STM_AnNinh.Core
 
                     uriES = xmlIn.GetAttribute("uriES");
                     userES = xmlIn.GetAttribute("userES");
-                    userES = Decrypt(userES);
+                    userES = TextCrypto.Decrypt(userES);
                     passES = xmlIn.GetAttribute("passES");
-                    passES = Decrypt(passES);
+                    passES = TextCrypto.Decrypt(passES);
                     keyES = xmlIn.GetAttribute("keyES");
-                    keyES = Decrypt(keyES);
+                    keyES = TextCrypto.Decrypt(keyES);
 
                     // move to next node
                     xmlIn.Read();

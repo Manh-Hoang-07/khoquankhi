@@ -17,6 +17,7 @@ using System.Windows.Controls.Primitives;
 using STM_KhaiThac_AnNinh.Core.Ui;
 using STM_KhaiThac_AnNinh.Forms.Setup.Notifications;
 using STM_KhaiThac_AnNinh.Core.Common;
+using STM_KhaiThac_AnNinh.Core.Security;
 
 namespace STM_KhaiThac_AnNinh.Forms.Setup.General
 {
@@ -299,7 +300,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Setup.General
                 if (retStr != "")
                 {
                     string key = "ToiYeuBienBac=" + retStr.ToUpper();
-                    AppState.configs.apiFaceKey = AppState.configs.Encrypt(key);
+                    AppState.configs.apiFaceKey = TextCrypto.Encrypt(key);
                     txtAPIFaceKey.Text = AppState.configs.apiFaceKey;
 
 

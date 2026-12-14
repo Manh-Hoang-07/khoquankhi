@@ -9,6 +9,7 @@ using STM_KhaiThac_AnNinh.Data.Repository;
 using STM_KhaiThac_AnNinh.Models.Settings;
 using STM_KhaiThac_AnNinh.Core.Startup;
 using STM_KhaiThac_AnNinh.Core.Logging;
+using STM_KhaiThac_AnNinh.Core.Security;
 
 namespace STM_KhaiThac_AnNinh.Core.Stores
 {
@@ -174,9 +175,9 @@ namespace STM_KhaiThac_AnNinh.Core.Stores
                 c.Elasticsearch = new ElasticsearchConnection
                 {
                     Uri = old.Elasticsearch.Uri ?? "",
-                    Username = Configuration.DecryptShared(old.Elasticsearch.UserEncrypted),
-                    Password = ConnectionSecret.Protect(Configuration.DecryptShared(old.Elasticsearch.PasswordEncrypted)),
-                    CertificateFingerprint = Configuration.DecryptShared(old.Elasticsearch.CertificateFingerprintEncrypted),
+                    Username = TextCrypto.Decrypt(old.Elasticsearch.UserEncrypted),
+                    Password = ConnectionSecret.Protect(TextCrypto.Decrypt(old.Elasticsearch.PasswordEncrypted)),
+                    CertificateFingerprint = TextCrypto.Decrypt(old.Elasticsearch.CertificateFingerprintEncrypted),
                 };
             }
 

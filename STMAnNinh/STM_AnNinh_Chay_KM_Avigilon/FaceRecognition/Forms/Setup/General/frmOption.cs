@@ -18,6 +18,7 @@ using STM_AnNinh.Forms.Main;
 using STM_AnNinh.Forms.Setup.Notifications;
 using STM_AnNinh.Core.Common;
 using STM_AnNinh.Core.Ui;
+using STM_AnNinh.Core.Security;
 
 namespace STM_AnNinh.Forms.Setup.General
 {
@@ -650,7 +651,7 @@ namespace STM_AnNinh.Forms.Setup.General
                 if (retStr != "")
                 {
                     string key = "ToiYeuBienBac=" + retStr.ToUpper();
-                    AppState.configs.apiFaceKey = Configuration.Encrypt(key);
+                    AppState.configs.apiFaceKey = TextCrypto.Encrypt(key);
                     txtAPIFaceKey.Text = AppState.configs.apiFaceKey;
                 }
             }
@@ -699,7 +700,7 @@ namespace STM_AnNinh.Forms.Setup.General
                 if (retStr != "")
                 {
                     string key = "ToiYeuBienBac=" + retStr.ToUpper();
-                    AppState.configs.apiFaceEmotionKey = Configuration.Encrypt(key);
+                    AppState.configs.apiFaceEmotionKey = TextCrypto.Encrypt(key);
                     txtAPIFaceEmotionKey.Text = AppState.configs.apiFaceEmotionKey;
                 }
             }
@@ -719,7 +720,7 @@ namespace STM_AnNinh.Forms.Setup.General
                 if (retStr != "")
                 {
                     string key = "ToiYeuBB_AINX=" + retStr.ToUpper();
-                    AppState.configs.apiHeadKey = Configuration.Encrypt(key);
+                    AppState.configs.apiHeadKey = TextCrypto.Encrypt(key);
                     txtAPIHeadKey.Text = AppState.configs.apiHeadKey;
                 }
             }
@@ -741,7 +742,7 @@ namespace STM_AnNinh.Forms.Setup.General
                 {
                     retStr = retStr.Replace("\"", "");
                     string key = "ToiYeuBB_AIKC=" + retStr.ToUpper();
-                    AppState.configs.apiVuKhiKey = Configuration.Encrypt(key);
+                    AppState.configs.apiVuKhiKey = TextCrypto.Encrypt(key);
                     txtAPIVuKhiKey.Text = AppState.configs.apiVuKhiKey;
                 }
             }
@@ -761,7 +762,7 @@ namespace STM_AnNinh.Forms.Setup.General
                 if (retStr != "")
                 {
                     string key = "ToiYeuBienBac=" + retStr.ToUpper();
-                    AppState.configs.apiDanhNhauKey = Configuration.Encrypt(key);
+                    AppState.configs.apiDanhNhauKey = TextCrypto.Encrypt(key);
                     txtAPIDanhNhauKey.Text = AppState.configs.apiDanhNhauKey;
                 }
             }
@@ -781,7 +782,7 @@ namespace STM_AnNinh.Forms.Setup.General
                 if (retStr != "")
                 {
                     string key = "ToiYeuBienBac=" + retStr.ToUpper();
-                    AppState.configs.apiPoseKey = Configuration.Encrypt(key);
+                    AppState.configs.apiPoseKey = TextCrypto.Encrypt(key);
                     txtAPIPoseKey.Text = AppState.configs.apiPoseKey;
                 }
             }
@@ -801,7 +802,7 @@ namespace STM_AnNinh.Forms.Setup.General
                 if (retStr != "")
                 {
                     string key = "ToiYeuBienBac=" + retStr.ToUpper();
-                    AppState.configs.apiBienSoKey = Configuration.Encrypt(key);
+                    AppState.configs.apiBienSoKey = TextCrypto.Encrypt(key);
                     txtAPIBienSoKey.Text = AppState.configs.apiBienSoKey;
                 }
             }
