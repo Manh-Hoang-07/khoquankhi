@@ -98,9 +98,6 @@
       <SpecificVersion>False</SpecificVersion>
       <HintPath>..\References\SilverSea.Untilities.dll</HintPath>
     </Reference>
-    <Reference Include="SilverSea.Video.Tools">
-      <HintPath>..\..\..\SilverSea.Lib_2013\x86\Release\SilverSea.Video.Tools.dll</HintPath>
-    </Reference>
     <Reference Include="System" />
     <Reference Include="System.Security" />
     <Reference Include="System.Buffers, Version=4.0.3.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
