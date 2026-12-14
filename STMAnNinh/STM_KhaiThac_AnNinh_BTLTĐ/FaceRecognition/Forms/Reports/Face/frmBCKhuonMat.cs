@@ -519,14 +519,14 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Face
                 pager.NavigationEnabled = false;
                 pagesCount = 1;
 
-                AppState.configs.SetControlPropertyValue(txtTenNhanVien, "Text", "");
-                AppState.configs.SetControlPropertyValue(txtVuViec, "Text", "");
-                AppState.configs.SetControlPropertyValue(txtBietDanh, "Text", "");
-                AppState.configs.SetControlPropertyValue(txtDonViCanCanhBao, "Text", "");
+                UiHelper.SetControlPropertyValue(txtTenNhanVien, "Text", "");
+                UiHelper.SetControlPropertyValue(txtVuViec, "Text", "");
+                UiHelper.SetControlPropertyValue(txtBietDanh, "Text", "");
+                UiHelper.SetControlPropertyValue(txtDonViCanCanhBao, "Text", "");
 
-                AppState.configs.SetImagePictureBox(picKhuonMatDK, null);
-                AppState.configs.SetImagePictureBox(picKhuonMat, null);
-                AppState.configs.SetImagePictureBox(picAnh, null);
+                UiHelper.SetImagePictureBox(picKhuonMatDK, null);
+                UiHelper.SetImagePictureBox(picKhuonMat, null);
+                UiHelper.SetImagePictureBox(picAnh, null);
 
                 panelXemAnh.Visible = false;
                 btnBatZoom.Text = StaticPool.language != "en-US" ? "Xem ảnh lớn" : "Large view";
@@ -566,10 +566,10 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Face
                 string bangEvent = dataGridView.CurrentRow.Cells["BangEventColumn"].Value.ToString();
                 string tenNhanVien = dataGridView.CurrentRow.Cells["TenNhanVienColumn"].Value.ToString();
 
-                AppState.configs.SetControlPropertyValue(txtTenNhanVien, "Text", tenNhanVien);
-                AppState.configs.SetControlPropertyValue(txtVuViec, "Text", dataGridView.CurrentRow.Cells["VuViecColumn"].Value.ToString());
-                AppState.configs.SetControlPropertyValue(txtDonViCanCanhBao, "Text", dataGridView.CurrentRow.Cells["DonViCanCanhBaoColumn"].Value.ToString());
-                AppState.configs.SetControlPropertyValue(txtBietDanh, "Text", dataGridView.CurrentRow.Cells["BietDanhColumn"].Value.ToString());
+                UiHelper.SetControlPropertyValue(txtTenNhanVien, "Text", tenNhanVien);
+                UiHelper.SetControlPropertyValue(txtVuViec, "Text", dataGridView.CurrentRow.Cells["VuViecColumn"].Value.ToString());
+                UiHelper.SetControlPropertyValue(txtDonViCanCanhBao, "Text", dataGridView.CurrentRow.Cells["DonViCanCanhBaoColumn"].Value.ToString());
+                UiHelper.SetControlPropertyValue(txtBietDanh, "Text", dataGridView.CurrentRow.Cells["BietDanhColumn"].Value.ToString());
 
                 DataTable dt = AppState.configs.Repo.Reports.Event(bangEvent, idEvent);
                 if (dt != null && dt.Rows.Count > 0)

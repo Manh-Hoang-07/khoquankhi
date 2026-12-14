@@ -612,12 +612,12 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Plate
                 timKiemMoi = search;
                 worker.ReportProgress(100);
 
-                AppState.configs.SetControlPropertyValue(lblTongSo, "Text", Lang.T("Tổng ") + search.Total.ToString("n0") + " / " + search.TotalInIndices.ToString("n0") + Lang.T(" sự kiện"));
+                UiHelper.SetControlPropertyValue(lblTongSo, "Text", Lang.T("Tổng ") + search.Total.ToString("n0") + " / " + search.TotalInIndices.ToString("n0") + Lang.T(" sự kiện"));
             }
             catch (Exception ex)
             {
                 AppLog.Add(LogType.Error, LogModule.UI, "Lỗi trong timkiemWorker_DoWork", ex);
-                AppState.configs.SetControlPropertyValue(lblTongSo, "Text", Lang.T("Lỗi tìm kiếm Elasticsearch, xem log"));
+                UiHelper.SetControlPropertyValue(lblTongSo, "Text", Lang.T("Lỗi tìm kiếm Elasticsearch, xem log"));
             }
         }
 
@@ -1237,8 +1237,8 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Plate
                 pager.Enabled = false;
                 pagesCount = 1;
 
-                AppState.configs.SetImagePictureBox(picBienSo, null);
-                AppState.configs.SetImagePictureBox(picAnh, null);
+                UiHelper.SetImagePictureBox(picBienSo, null);
+                UiHelper.SetImagePictureBox(picAnh, null);
 
                 fileAnhBienSo = "";
                 fileAnhToanCanh = "";
@@ -1260,9 +1260,9 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Plate
                 frm.Message = Lang.T("Bạn muốn xuất dữ liệu excel cho ") + tongsoBanGhi.ToString("n0") + Lang.T(" bản ghi?");
                 if (frm.ShowDialog() == DialogResult.OK)
                 {
-                    AppState.configs.SetControlPropertyValue(picLoading, "Visible", true);
+                    UiHelper.SetControlPropertyValue(picLoading, "Visible", true);
                     await ChayLoadTatCaThongTin();
-                    AppState.configs.SetControlPropertyValue(picLoading, "Visible", false);
+                    UiHelper.SetControlPropertyValue(picLoading, "Visible", false);
                     frmCheckbox frm2 = new frmCheckbox();
                     if (frm2.ShowDialog() == DialogResult.OK)
                     {
@@ -2178,9 +2178,9 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Plate
                 frm.Message = Lang.T("Bạn muốn xuất dữ liệu PDF cho ") + tongsoBanGhi.ToString("n0") + Lang.T(" bản ghi?");
                 if (frm.ShowDialog() == DialogResult.OK)
                 {
-                    AppState.configs.SetControlPropertyValue(picLoading, "Visible", true);
+                    UiHelper.SetControlPropertyValue(picLoading, "Visible", true);
                     await ChayLoadTatCaThongTin();
-                    AppState.configs.SetControlPropertyValue(picLoading, "Visible", false);
+                    UiHelper.SetControlPropertyValue(picLoading, "Visible", false);
                     frmCheckbox frm2 = new frmCheckbox();
                     if (frm2.ShowDialog() == DialogResult.OK) 
                     {

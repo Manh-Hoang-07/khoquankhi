@@ -13,6 +13,7 @@ using STM_AnNinh.Core;
 using STM_AnNinh.Controls.Common;
 using STM_AnNinh.Forms.Records.Details;
 using STM_AnNinh.Core.Common;
+using STM_AnNinh.Core.Ui;
 
 namespace STM_AnNinh.Controls.Panels
 {
@@ -44,7 +45,7 @@ namespace STM_AnNinh.Controls.Panels
             {
                 objectKM = value;
 
-                AppState.configs.SetControlPropertyValue(lblDatetime, "Text",  objectKM.EventDateTime.ToString("HH:mm:ss dd/MM/yyyy"));
+                UiHelper.SetControlPropertyValue(lblDatetime, "Text",  objectKM.EventDateTime.ToString("HH:mm:ss dd/MM/yyyy"));
 
                 #region setAnh
                 if (napSanHienTai != null)

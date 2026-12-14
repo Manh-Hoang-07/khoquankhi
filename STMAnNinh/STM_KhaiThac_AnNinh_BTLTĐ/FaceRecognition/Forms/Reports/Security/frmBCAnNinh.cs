@@ -570,8 +570,8 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Security
                 pager.NavigationEnabled = false;
                 pagesCount = 1;
 
-                AppState.configs.SetImagePictureBox(picObject, null);
-                AppState.configs.SetImagePictureBox(picAnh, null);
+                UiHelper.SetImagePictureBox(picObject, null);
+                UiHelper.SetImagePictureBox(picAnh, null);
                 fileAnhDoiTuong = "";
                 fileAnhToanCanh = "";
                 fileAnhToanCanhVeHinh = "";
@@ -1042,8 +1042,8 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Security
         private void cbxLoaiBaoCao_SelectedIndexChanged(object sender, EventArgs e)
         {
             dataGridView.Rows.Clear();
-            AppState.configs.SetImagePictureBox(picObject, null);
-            AppState.configs.SetImagePictureBox(picAnh, null);
+            UiHelper.SetImagePictureBox(picObject, null);
+            UiHelper.SetImagePictureBox(picAnh, null);
         }
 
         int numberCut = 0;

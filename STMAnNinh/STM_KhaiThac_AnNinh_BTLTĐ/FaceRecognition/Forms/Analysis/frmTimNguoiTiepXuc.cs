@@ -850,7 +850,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Analysis
                             {
                                 int percentage = (j + 1) * 100 / listDateTimeTimKiems.Count;
                                 worker.ReportProgress(percentage);
-                                AppState.configs.SetControlPropertyValue(progressBar1, "Value", (j + 1) * 100 / listDateTimeTimKiems.Count);
+                                UiHelper.SetControlPropertyValue(progressBar1, "Value", (j + 1) * 100 / listDateTimeTimKiems.Count);
                             }
                         }
                         Task.Run(() => LoadCountEventTimKiem(listComands));
@@ -897,7 +897,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Analysis
                     count += ob;
                 }
 
-                AppState.configs.SetControlPropertyValue(lblKhuonMatDaDoiChieu, "Text", count.ToString("n0"));
+                UiHelper.SetControlPropertyValue(lblKhuonMatDaDoiChieu, "Text", count.ToString("n0"));
             }
             catch (Exception ex)
             {
@@ -1101,7 +1101,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Analysis
         {
             try
             {
-                AppState.configs.SetControlPropertyValue(picLoading2, "Visible", true);
+                UiHelper.SetControlPropertyValue(picLoading2, "Visible", true);
                 for (int i = 0; i < listKQSoSanhs.Count; i++)
                 {
                     ThongTinResponse2 thongTinResponse2 = listKQSoSanhs[i];
@@ -1209,12 +1209,12 @@ namespace STM_KhaiThac_AnNinh.Forms.Analysis
                     }    
                 }
                 isHienThiKetQuaTiepXucGan = true;
-                AppState.configs.SetControlPropertyValue(picLoading2, "Visible", false);
+                UiHelper.SetControlPropertyValue(picLoading2, "Visible", false);
 
             }
             catch (Exception ex)
             {
-                AppState.configs.SetControlPropertyValue(picLoading2, "Visible", false);
+                UiHelper.SetControlPropertyValue(picLoading2, "Visible", false);
                 AppLog.Add(LogType.Error, LogModule.UI, "Lỗi trong TimTatCaTiepXucGan", ex);
             }
         }

@@ -41,18 +41,18 @@ namespace STM_KhaiThac_AnNinh.Controls.Panels
 
                 if (objectKM.Nhom.ToUpper().Contains("NHÂN VIÊN") || objectKM.Nhom.ToUpper().Contains("EMPLOYEE"))
                 {
-                    AppState.configs.SetControlPropertyValue(labelThongTin, "BackColor", Color.Black);
+                    UiHelper.SetControlPropertyValue(labelThongTin, "BackColor", Color.Black);
                 }
                 else if (objectKM.Nhom == "VIP")
                 {
-                    AppState.configs.SetControlPropertyValue(labelThongTin, "BackColor", Color.FromArgb(230, 26, 35));
+                    UiHelper.SetControlPropertyValue(labelThongTin, "BackColor", Color.FromArgb(230, 26, 35));
                 }
                 else
                 {
-                    AppState.configs.SetControlPropertyValue(labelThongTin, "BackColor", Color.FromArgb(170, 128, 0));
+                    UiHelper.SetControlPropertyValue(labelThongTin, "BackColor", Color.FromArgb(170, 128, 0));
                 }
-                AppState.configs.SetControlPropertyValue(labelThongTin, "ForeColor", Color.White);
-                AppState.configs.SetControlPropertyValue(labelThongTin, "Text", objectKM.TenDoiTuong + "\n" + objectKM.TenCam + " - " + objectKM.EventDateTime.ToString("HH:mm:ss"));
+                UiHelper.SetControlPropertyValue(labelThongTin, "ForeColor", Color.White);
+                UiHelper.SetControlPropertyValue(labelThongTin, "Text", objectKM.TenDoiTuong + "\n" + objectKM.TenCam + " - " + objectKM.EventDateTime.ToString("HH:mm:ss"));
 
 
 
@@ -62,7 +62,7 @@ namespace STM_KhaiThac_AnNinh.Controls.Panels
 
                 if (value.IsGiaMao)
                 {
-                    AppState.configs.SetControlPropertyValue(picGiaMao, "Image", Properties.Resources.giamao);
+                    UiHelper.SetControlPropertyValue(picGiaMao, "Image", Properties.Resources.giamao);
 
                 }
             }

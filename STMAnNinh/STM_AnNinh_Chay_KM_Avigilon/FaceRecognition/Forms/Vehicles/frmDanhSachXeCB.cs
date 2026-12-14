@@ -22,6 +22,7 @@ using STM_AnNinh.Models.Domain;
 using STM_AnNinh.Controls.Common;
 using STM_AnNinh.Core.Common;
 using STM_AnNinh.Core.Logging;
+using STM_AnNinh.Core.Ui;
 namespace STM_AnNinh.Forms.Vehicles
 {
     public partial class frmDanhSachXeCB : Form
@@ -562,7 +563,7 @@ namespace STM_AnNinh.Forms.Vehicles
                         {
                             PagesCount = Convert.ToInt32(Math.Ceiling(tongsoBanGhi * 1.0 / pageRows));
                         }
-                        AppState.configs.SetControlPropertyValue(lblNumberRecord, "Text", tongsoBanGhi.ToString("n0"));
+                        UiHelper.SetControlPropertyValue(lblNumberRecord, "Text", tongsoBanGhi.ToString("n0"));
                     }
                 }
             }

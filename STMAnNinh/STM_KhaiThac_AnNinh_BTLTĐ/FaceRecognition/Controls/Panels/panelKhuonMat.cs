@@ -10,6 +10,7 @@ using System.Windows.Forms;
 using System.Threading;
 using STM_KhaiThac_AnNinh.Core;
 using STM_KhaiThac_AnNinh.Core.Common;
+using STM_KhaiThac_AnNinh.Core.Ui;
 
 namespace STM_KhaiThac_AnNinh.Controls.Panels
 {
@@ -25,7 +26,7 @@ namespace STM_KhaiThac_AnNinh.Controls.Panels
         {
             set
             {
-                AppState.configs.SetControlPropertyValue(pictureBoxFaceImage, "Image", value);
+                UiHelper.SetControlPropertyValue(pictureBoxFaceImage, "Image", value);
             }
         }
         public string ipMayXuLy = "";

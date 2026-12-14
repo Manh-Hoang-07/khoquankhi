@@ -17,6 +17,7 @@ using STM_AnNinh.Core;
 using STM_AnNinh.Forms.Main;
 using STM_AnNinh.Forms.Setup.Notifications;
 using STM_AnNinh.Core.Common;
+using STM_AnNinh.Core.Ui;
 
 namespace STM_AnNinh.Forms.Setup.General
 {
@@ -890,7 +891,7 @@ namespace STM_AnNinh.Forms.Setup.General
 
         private void btnTestSound_Click(object sender, EventArgs e)
         {
-            AppState.configs.PlaySoundFile(Application.StartupPath + "\\sound\\redalert.wav");
+            UiHelper.PlaySoundFile(Application.StartupPath + "\\sound\\redalert.wav");
         }
     }
 }

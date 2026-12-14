@@ -13,6 +13,7 @@ using STM_KhaiThac_AnNinh.Models.Domain;
 using STM_KhaiThac_AnNinh.Models.Mqtt;
 using STM_KhaiThac_AnNinh.Core.Common;
 using STM_KhaiThac_AnNinh.Core.Logging;
+using STM_KhaiThac_AnNinh.Core.Ui;
 
 namespace STM_KhaiThac_AnNinh.Controls.Devices
 {
@@ -143,9 +144,9 @@ namespace STM_KhaiThac_AnNinh.Controls.Devices
         // an toàn đa luồng (BackgroundWorker): đi qua SetControlPropertyValue như các điều khiển khác
         private void SetRow(ItemRow r, Image image, string text, Color color)
         {
-            AppState.configs.SetControlPropertyValue(r.Pic, "Image", image);
-            AppState.configs.SetControlPropertyValue(r.Lbl, "Text", text);
-            AppState.configs.SetControlPropertyValue(r.Lbl, "ForeColor", color);
+            UiHelper.SetControlPropertyValue(r.Pic, "Image", image);
+            UiHelper.SetControlPropertyValue(r.Lbl, "Text", text);
+            UiHelper.SetControlPropertyValue(r.Lbl, "ForeColor", color);
         }
         #endregion
 
@@ -252,13 +253,13 @@ namespace STM_KhaiThac_AnNinh.Controls.Devices
 
                         if (m.isCoCanhBao)
                         {
-                            AppState.configs.SetControlPropertyValue(lblTenTu, "BackColor", Color.Red);
-                            AppState.configs.SetControlPropertyValue(lblTenTu, "ForeColor", Color.Yellow);
+                            UiHelper.SetControlPropertyValue(lblTenTu, "BackColor", Color.Red);
+                            UiHelper.SetControlPropertyValue(lblTenTu, "ForeColor", Color.Yellow);
                         }
                         else
                         {
-                            AppState.configs.SetControlPropertyValue(lblTenTu, "BackColor", Color.LightGreen);
-                            AppState.configs.SetControlPropertyValue(lblTenTu, "ForeColor", Color.Black);
+                            UiHelper.SetControlPropertyValue(lblTenTu, "BackColor", Color.LightGreen);
+                            UiHelper.SetControlPropertyValue(lblTenTu, "ForeColor", Color.Black);
                         }
                     }
 

@@ -23,10 +23,10 @@ namespace STM_KhaiThac_AnNinh.Controls.Panels
                 #region setText&Color
                 if (objectBS.IsDoiChieuOK)
                 {
-                    AppState.configs.SetControlPropertyValue(labelThongTin, "BackColor", Color.Red);
-                    AppState.configs.SetControlPropertyValue(labelThongTin, "ForeColor", Color.White);
+                    UiHelper.SetControlPropertyValue(labelThongTin, "BackColor", Color.Red);
+                    UiHelper.SetControlPropertyValue(labelThongTin, "ForeColor", Color.White);
                 }
-                AppState.configs.SetControlPropertyValue(labelThongTin, "Text", objectBS.BienSo + " \n" + objectBS.TenCam + " " + objectBS.EventDateTime.ToString("HH:mm:ss"));
+                UiHelper.SetControlPropertyValue(labelThongTin, "Text", objectBS.BienSo + " \n" + objectBS.TenCam + " " + objectBS.EventDateTime.ToString("HH:mm:ss"));
                 #endregion
 
                 #region setAnh
@@ -69,7 +69,7 @@ namespace STM_KhaiThac_AnNinh.Controls.Panels
 
         public Bitmap FaceImage
         {
-            set { AppState.configs.SetControlPropertyValue(pictureBoxFaceImage, "Image", value); }
+            set { UiHelper.SetControlPropertyValue(pictureBoxFaceImage, "Image", value); }
         }
 
         private void hienThiChiTiet(object sender, EventArgs e)

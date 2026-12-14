@@ -616,7 +616,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Vehicles
                         {
                             pagesCount = Convert.ToInt32(Math.Ceiling(tongsoBanGhi * 1.0 / pageRows));
                         }
-                        AppState.configs.SetControlPropertyValue(lblNumberRecord, "Text", CountText(tongsoBanGhi));
+                        UiHelper.SetControlPropertyValue(lblNumberRecord, "Text", CountText(tongsoBanGhi));
 
                     }
                 }

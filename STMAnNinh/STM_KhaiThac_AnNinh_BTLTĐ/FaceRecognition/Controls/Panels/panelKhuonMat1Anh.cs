@@ -29,13 +29,13 @@ namespace STM_KhaiThac_AnNinh.Controls.Panels
                 objectKM = value;
                 if (objectKM.IsDoiChieuOK)
                 {
-                    AppState.configs.SetControlPropertyValue(labelThongTin, "Text", objectKM.TenDoiTuong + "\n" + objectKM.TenCam + " - " + objectKM.EventDateTime.ToString("HH:mm:ss"));
-                    AppState.configs.SetControlPropertyValue(labelThongTin, "BackColor", Color.Red);
-                    AppState.configs.SetControlPropertyValue(labelThongTin, "ForeColor", Color.White);
+                    UiHelper.SetControlPropertyValue(labelThongTin, "Text", objectKM.TenDoiTuong + "\n" + objectKM.TenCam + " - " + objectKM.EventDateTime.ToString("HH:mm:ss"));
+                    UiHelper.SetControlPropertyValue(labelThongTin, "BackColor", Color.Red);
+                    UiHelper.SetControlPropertyValue(labelThongTin, "ForeColor", Color.White);
                 }
                 else
                 {
-                    AppState.configs.SetControlPropertyValue(labelThongTin, "Text", objectKM.TenCam + " - " + objectKM.EventDateTime.ToString("HH:mm:ss"));
+                    UiHelper.SetControlPropertyValue(labelThongTin, "Text", objectKM.TenCam + " - " + objectKM.EventDateTime.ToString("HH:mm:ss"));
                 }
 
                 AppLog.Add(LogType.Info, LogModule.UI, "km", data: new { pathImageAIObj = objectKM.PathImageAIObj });
@@ -55,7 +55,7 @@ namespace STM_KhaiThac_AnNinh.Controls.Panels
             set
             {
                 if (value)
-                    AppState.configs.SetControlPropertyValue(picGiaMao, "Image", Properties.Resources.giamao);
+                    UiHelper.SetControlPropertyValue(picGiaMao, "Image", Properties.Resources.giamao);
             }
         }
         public bool HienLuaChon
@@ -66,7 +66,7 @@ namespace STM_KhaiThac_AnNinh.Controls.Panels
         {
             set
             {
-                AppState.configs.SetControlPropertyValue(pictureBoxFaceImage, "Image", value);
+                UiHelper.SetControlPropertyValue(pictureBoxFaceImage, "Image", value);
             }
         }
         public void setColor(Color color)

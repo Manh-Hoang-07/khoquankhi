@@ -452,7 +452,7 @@ namespace STM_KhaiThac_AnNinh.Core
                         pic.Load(path2);                  
                     }
                     else
-                        SetImagePictureBox(pic, null);
+                        UiHelper.SetImagePictureBox(pic, null);
                 }
                 catch (Exception ex)
                 {
@@ -474,7 +474,7 @@ namespace STM_KhaiThac_AnNinh.Core
                 Stream stream = client.OpenRead(imgURL);
                 Image img = Image.FromStream(stream);
 
-                SetImagePictureBox(pic, img);
+                UiHelper.SetImagePictureBox(pic, img);
 
                 stream.Flush();
                 stream.Close();
@@ -505,7 +505,7 @@ namespace STM_KhaiThac_AnNinh.Core
                     ////pic.Load(path2);
                     ////MessageBox.Show(path2);
 
-                    ////SetImagePictureBox(pic, bmp);
+                    ////UiHelper.SetImagePictureBox(pic, bmp);
 
                     bmp = DownloadImage(path, "", "");
                 }
@@ -937,7 +937,7 @@ namespace STM_KhaiThac_AnNinh.Core
                         }
                     }
                     else
-                        SetImagePictureBox(pic, null);
+                        UiHelper.SetImagePictureBox(pic, null);
                 }
                 catch (Exception ex)
                 {

@@ -13,6 +13,7 @@ using STM_KhaiThac_AnNinh.Models.Domain;
 using STM_KhaiThac_AnNinh.Models.Mqtt;
 using STM_KhaiThac_AnNinh.Core.Common;
 using STM_KhaiThac_AnNinh.Core.Logging;
+using STM_KhaiThac_AnNinh.Core.Ui;
 
 namespace STM_KhaiThac_AnNinh.Controls.Devices
 {
@@ -87,10 +88,10 @@ namespace STM_KhaiThac_AnNinh.Controls.Devices
         // Chuỗi gốc dạng "CPU - 91%", "<tên> đang chạy"; thẻ tách thành cột nhãn và cột giá trị.
         private void ShowMetrics(string cpu, string ram, string download, string upload)
         {
-            AppState.configs.SetControlPropertyValue(lblCPU, "Text", CardText.Value(cpu));
-            AppState.configs.SetControlPropertyValue(lblRam, "Text", CardText.Value(ram));
-            AppState.configs.SetControlPropertyValue(lblNetworkDownload, "Text", CardText.Value(download));
-            AppState.configs.SetControlPropertyValue(lblNetworkUpload, "Text", CardText.Value(upload));
+            UiHelper.SetControlPropertyValue(lblCPU, "Text", CardText.Value(cpu));
+            UiHelper.SetControlPropertyValue(lblRam, "Text", CardText.Value(ram));
+            UiHelper.SetControlPropertyValue(lblNetworkDownload, "Text", CardText.Value(download));
+            UiHelper.SetControlPropertyValue(lblNetworkUpload, "Text", CardText.Value(upload));
         }
 
         private void ShowSoftware(string software1, string software2, string software3)
@@ -103,8 +104,8 @@ namespace STM_KhaiThac_AnNinh.Controls.Devices
         private void ShowSoftwareRow(Label nameLabel, Label statusLabel, string line)
         {
             CardText.Software(line, out string name, out string status);
-            AppState.configs.SetControlPropertyValue(nameLabel, "Text", name);
-            AppState.configs.SetControlPropertyValue(statusLabel, "Text", status);
+            UiHelper.SetControlPropertyValue(nameLabel, "Text", name);
+            UiHelper.SetControlPropertyValue(statusLabel, "Text", status);
         }
 
         private void LayThongTinTuMQTTWorker_DoWork(object sender, DoWorkEventArgs e)
@@ -123,17 +124,17 @@ namespace STM_KhaiThac_AnNinh.Controls.Devices
                         {
                             if (mayTinh_Object.trangThaiIP == 2)//ok
                             {
-                                AppState.configs.SetControlPropertyValue(picIO, "Image", Properties.Resources.OK);
+                                UiHelper.SetControlPropertyValue(picIO, "Image", Properties.Resources.OK);
 
                             }
                             else if (mayTinh_Object.trangThaiIP == 1)//loi
                             {
-                                AppState.configs.SetControlPropertyValue(picIO, "Image", Properties.Resources.NG);
+                                UiHelper.SetControlPropertyValue(picIO, "Image", Properties.Resources.NG);
 
                             }
                             else if (mayTinh_Object.trangThaiIP == 0)//chua lam gi
                             {
-                                AppState.configs.SetControlPropertyValue(picIO, "Image", Properties.Resources.NA);
+                                UiHelper.SetControlPropertyValue(picIO, "Image", Properties.Resources.NA);
 
                             }
                         }
@@ -147,7 +148,7 @@ namespace STM_KhaiThac_AnNinh.Controls.Devices
                     if (lastEventXuLy.AddMinutes(1) <= DateTime.Now)
                     {
                         //đưa giá trị info về N/A
-                        AppState.configs.SetControlPropertyValue(picIO, "Image", Properties.Resources.NA);
+                        UiHelper.SetControlPropertyValue(picIO, "Image", Properties.Resources.NA);
 
                         ShowMetrics("CPU ...", "RAM ...", "Download ...", "Upload ...");
                         DiskListView.Show(pnlDisks, DiskListView.Lines(null, "SSD (C) ...", "DATA (D) ..."));

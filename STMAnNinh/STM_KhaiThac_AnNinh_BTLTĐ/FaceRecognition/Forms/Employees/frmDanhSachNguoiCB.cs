@@ -454,7 +454,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Employees
                         {
                             pagesCount = Convert.ToInt32(Math.Ceiling(tongsoBanGhi * 1.0 / pageRows));
                         }
-                        AppState.configs.SetControlPropertyValue(lblNumberRecord, "Text", CountText(tongsoBanGhi));
+                        UiHelper.SetControlPropertyValue(lblNumberRecord, "Text", CountText(tongsoBanGhi));
 
                         tongsoBanGhi = currentDataTable.Rows.Count;
                         if (dataGridView.RowCount == 0)
@@ -763,7 +763,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Employees
                         {
                             pagesCount = Convert.ToInt32(Math.Ceiling(tongsoBanGhi * 1.0 / pageRows));
                         }
-                        AppState.configs.SetControlPropertyValue(lblNumberRecord, "Text", CountText(tongsoBanGhi));
+                        UiHelper.SetControlPropertyValue(lblNumberRecord, "Text", CountText(tongsoBanGhi));
                         
                     }
                 }
@@ -928,8 +928,8 @@ namespace STM_KhaiThac_AnNinh.Forms.Employees
                         }
                     }         
                 }
-                AppState.configs.SetControlPropertyValue(picLoading, "Visible", false);
-                AppState.configs.SetControlPropertyValue(lblTieuDe, "Text", StaticPool.language != "en-US" ? "Quản lý danh sách đối tượng (đồng bộ " : "Done: " + countNhanVien.ToString() + StaticPool.language != "en-US" ? " đối tượng và " : "objects and " + countFileAnh.ToString() + StaticPool.language != "en-US" ? " file ảnh)" : " face images)");
+                UiHelper.SetControlPropertyValue(picLoading, "Visible", false);
+                UiHelper.SetControlPropertyValue(lblTieuDe, "Text", StaticPool.language != "en-US" ? "Quản lý danh sách đối tượng (đồng bộ " : "Done: " + countNhanVien.ToString() + StaticPool.language != "en-US" ? " đối tượng và " : "objects and " + countFileAnh.ToString() + StaticPool.language != "en-US" ? " file ảnh)" : " face images)");
             }
             catch (Exception ex)
             {

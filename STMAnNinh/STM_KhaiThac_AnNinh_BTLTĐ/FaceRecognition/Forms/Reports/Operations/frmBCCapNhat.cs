@@ -472,7 +472,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Operations
             {
                 this.Show();
             }
-            Task.Run(() => AppState.configs.PlaySoundFile(Application.StartupPath + "\\sound\\redalert.wav"));
+            Task.Run(() => UiHelper.PlaySoundFile(Application.StartupPath + "\\sound\\redalert.wav"));
         }
 
         private void HienThiBSWorker_DoWork(object sender, DoWorkEventArgs e)

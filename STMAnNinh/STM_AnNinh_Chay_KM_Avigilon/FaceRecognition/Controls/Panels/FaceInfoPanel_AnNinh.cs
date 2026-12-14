@@ -14,6 +14,7 @@ using STM_AnNinh.Controls.Common;
 using STM_AnNinh.Forms.Records.Details;
 using STM_AnNinh.Core.Common;
 using STM_AnNinh.Core.Logging;
+using STM_AnNinh.Core.Ui;
 
 namespace STM_AnNinh.Controls.Panels
 {
@@ -73,7 +74,7 @@ namespace STM_AnNinh.Controls.Panels
             set
             {
                 if (value)
-                    AppState.configs.SetControlPropertyValue(picGiaMao, "Image", Properties.Resources.giamao);
+                    UiHelper.SetControlPropertyValue(picGiaMao, "Image", Properties.Resources.giamao);
             }
         }
         public bool HienLuaChon
@@ -98,7 +99,7 @@ namespace STM_AnNinh.Controls.Panels
         {
             set
             {
-                AppState.configs.SetControlPropertyValue(labelThongTin, "Text", value);
+                UiHelper.SetControlPropertyValue(labelThongTin, "Text", value);
             }
         }
         public string fileAnh = "";
@@ -130,7 +131,7 @@ namespace STM_AnNinh.Controls.Panels
         public void StopFlash()
         {
             if (isDoiChieuOK)
-                AppState.configs.SetControlPropertyValue(labelThongTin, "BackColor", Color.Red);
+                UiHelper.SetControlPropertyValue(labelThongTin, "BackColor", Color.Red);
         }
 
         private int count = 0;

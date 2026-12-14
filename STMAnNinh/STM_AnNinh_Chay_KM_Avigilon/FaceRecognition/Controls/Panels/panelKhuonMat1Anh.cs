@@ -6,6 +6,7 @@ using STM_AnNinh.Models.Results;
 using STM_AnNinh.Controls.Common;
 using STM_AnNinh.Forms.Records.Details;
 using STM_AnNinh.Core.Common;
+using STM_AnNinh.Core.Ui;
 
 
 namespace STM_AnNinh.Controls.Panels
@@ -20,13 +21,13 @@ namespace STM_AnNinh.Controls.Panels
                 objectKM = value;
                 if (objectKM.IsDoiChieuOK )
                 {
-                    AppState.configs.SetControlPropertyValue(labelThongTin, "Text", objectKM.TenDoiTuong + "\n" + objectKM.TenCam + " - " + objectKM.EventDateTime.ToString("HH:mm:ss"));
-                    AppState.configs.SetControlPropertyValue(labelThongTin, "BackColor", Color.Red);
-                    AppState.configs.SetControlPropertyValue(labelThongTin, "ForeColor", Color.White);
+                    UiHelper.SetControlPropertyValue(labelThongTin, "Text", objectKM.TenDoiTuong + "\n" + objectKM.TenCam + " - " + objectKM.EventDateTime.ToString("HH:mm:ss"));
+                    UiHelper.SetControlPropertyValue(labelThongTin, "BackColor", Color.Red);
+                    UiHelper.SetControlPropertyValue(labelThongTin, "ForeColor", Color.White);
                 }
                 else
                 {
-                    AppState.configs.SetControlPropertyValue(labelThongTin, "Text", objectKM.TenCam + " - " + objectKM.EventDateTime.ToString("HH:mm:ss"));
+                    UiHelper.SetControlPropertyValue(labelThongTin, "Text", objectKM.TenCam + " - " + objectKM.EventDateTime.ToString("HH:mm:ss"));
                 }
 
                 if (!string.IsNullOrEmpty(objectKM.PathImageAIObj))
@@ -43,7 +44,7 @@ namespace STM_AnNinh.Controls.Panels
         {
             set
             {
-                AppState.configs.SetControlPropertyValue(pictureBoxFaceImage, "Image", value);
+                UiHelper.SetControlPropertyValue(pictureBoxFaceImage, "Image", value);
             }
         }
 

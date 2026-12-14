@@ -731,7 +731,7 @@
     <Compile Include="Core\Stores\AppSettingsFile.cs" />
     <Compile Include="Core\Configuration\General\Configuration.Settings.cs" />
     <Compile Include="Core\Configuration\General\Configuration.MachineSettings.cs" />
-    <Compile Include="Core\Configuration\General\Configuration.Ui.cs" />
+    <Compile Include="Core\Ui\UiHelper.cs" />
     <Compile Include="Integration\Notify\NotifyChannels.cs" />
     <Compile Include="Integration\Notify\NotifyQueue.cs" />
     <Compile Include="Integration\Notify\SpeakerChannel.cs" />

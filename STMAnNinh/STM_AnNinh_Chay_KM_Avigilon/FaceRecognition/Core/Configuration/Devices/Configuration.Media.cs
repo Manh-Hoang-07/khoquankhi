@@ -28,6 +28,7 @@ using SilverSea.Video.Tools;
 using STM_AnNinh.Models.Results;
 using STM_AnNinh.Core.Common;
 using STM_AnNinh.Core.Logging;
+using STM_AnNinh.Core.Ui;
 
 namespace STM_AnNinh.Core
 {
@@ -529,7 +530,7 @@ namespace STM_AnNinh.Core
 
                     }
                     else
-                        SetImagePictureBox(pic, null);
+                        UiHelper.SetImagePictureBox(pic, null);
                 }
                 catch (Exception ex)
                 {

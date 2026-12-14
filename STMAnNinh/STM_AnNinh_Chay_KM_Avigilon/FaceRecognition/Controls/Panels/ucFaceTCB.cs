@@ -13,6 +13,7 @@ using STM_AnNinh.Core;
 using STM_AnNinh.Controls.Common;
 using STM_AnNinh.Forms.Records.Details;
 using STM_AnNinh.Core.Common;
+using STM_AnNinh.Core.Ui;
 
 namespace STM_AnNinh.Controls.Panels
 {
@@ -46,51 +47,51 @@ namespace STM_AnNinh.Controls.Panels
             {
                 objectKM = value;
 
-                AppState.configs.SetControlPropertyValue(lblHoTen, "Text", objectKM.TenDoiTuong);
+                UiHelper.SetControlPropertyValue(lblHoTen, "Text", objectKM.TenDoiTuong);
                 string chucVu = objectKM.ChucVu;
                 if (string.IsNullOrEmpty(chucVu))
                 {
                     chucVu = "---------";
                 }
-                AppState.configs.SetControlPropertyValue(lblChucVu, "Text", chucVu);
+                UiHelper.SetControlPropertyValue(lblChucVu, "Text", chucVu);
                 string phongBan = objectKM.PhongBan + "";
                 if (string.IsNullOrEmpty(phongBan))
                 {
                     phongBan = "---------";
                 }
-                AppState.configs.SetControlPropertyValue(lblPhongBan, "Text", phongBan);
+                UiHelper.SetControlPropertyValue(lblPhongBan, "Text", phongBan);
                 string namSinh = objectKM.NamSinh + "";
                 if (string.IsNullOrEmpty(namSinh))
                 {
                     namSinh = "---------";
                 }
-                AppState.configs.SetControlPropertyValue(lblNamSinh, "Text", namSinh);
-                AppState.configs.SetControlPropertyValue(lblNhom, "Text", objectKM.Nhom + "");
+                UiHelper.SetControlPropertyValue(lblNamSinh, "Text", namSinh);
+                UiHelper.SetControlPropertyValue(lblNhom, "Text", objectKM.Nhom + "");
                 string diaChi = objectKM.DiaChi + "";
                 if (string.IsNullOrEmpty(diaChi))
                 {
                     diaChi = "---------";
                 }
-                AppState.configs.SetControlPropertyValue(lblDiaChi, "Text", diaChi);
+                UiHelper.SetControlPropertyValue(lblDiaChi, "Text", diaChi);
                 string ghiChu = objectKM.GhiChu + "";
                 if (string.IsNullOrEmpty(ghiChu))
                 {
                     ghiChu = "---------";
                 }
-                AppState.configs.SetControlPropertyValue(lblGhiChu, "Text", ghiChu);
-                AppState.configs.SetControlPropertyValue(lblDatetime, "Text",  objectKM.EventDateTime.ToString("HH:mm:ss dd/MM/yyyy"));
+                UiHelper.SetControlPropertyValue(lblGhiChu, "Text", ghiChu);
+                UiHelper.SetControlPropertyValue(lblDatetime, "Text",  objectKM.EventDateTime.ToString("HH:mm:ss dd/MM/yyyy"));
 
                 if (objectKM.Nhom.ToUpper().Contains("NHÂN VIÊN") || objectKM.Nhom.ToUpper().Contains("EMPLOYEE"))
                 {
-                    AppState.configs.SetControlPropertyValue(lblNhom, "BackColor", Color.Black);
+                    UiHelper.SetControlPropertyValue(lblNhom, "BackColor", Color.Black);
                 }
                 else if (objectKM.Nhom.ToUpper().Contains("VIP"))
                 {
-                    AppState.configs.SetControlPropertyValue(lblNhom, "BackColor", Color.FromArgb(230, 26, 35));
+                    UiHelper.SetControlPropertyValue(lblNhom, "BackColor", Color.FromArgb(230, 26, 35));
                 }
                 else
                 {
-                    AppState.configs.SetControlPropertyValue(lblNhom, "BackColor", Color.FromArgb(170, 128, 0));
+                    UiHelper.SetControlPropertyValue(lblNhom, "BackColor", Color.FromArgb(170, 128, 0));
                 }
                 #region setAnh
                 if (napSanDK != null)

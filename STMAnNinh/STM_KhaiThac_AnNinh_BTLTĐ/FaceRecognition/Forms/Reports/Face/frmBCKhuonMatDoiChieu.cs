@@ -334,7 +334,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Face
                             {
                                 int percentage = (j + 1) * 100 / listDateTimeTimKiems.Count;
                                 worker.ReportProgress(percentage);
-                                AppState.configs.SetControlPropertyValue(progressBar, "Value", (j + 1) * 100 / listDateTimeTimKiems.Count);
+                                UiHelper.SetControlPropertyValue(progressBar, "Value", (j + 1) * 100 / listDateTimeTimKiems.Count);
                             }
                         }
 
@@ -451,7 +451,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Face
                     long ob = AppState.Database.Try(() => AppState.configs.Repo.Reports.CountEvents(EventTables.Face, listCommands[i][0], listCommands[i][1]), 0L);
                     count += ob;
                 }
-                AppState.configs.SetControlPropertyValue(lblKhuonMatDaDoiChieu, "Text", count.ToString("n0"));
+                UiHelper.SetControlPropertyValue(lblKhuonMatDaDoiChieu, "Text", count.ToString("n0"));
             }
             catch (Exception ex)
             {

@@ -33,14 +33,14 @@ using static System.Windows.Forms.VisualStyles.VisualStyleElement.TrackBar;
 using RestSharp;
 using STM_KhaiThac_AnNinh.Core.Logging;
 
-namespace STM_KhaiThac_AnNinh.Core
+namespace STM_KhaiThac_AnNinh.Core.Ui
 {
     /// <summary>Hỗ trợ giao diện: âm thanh, đặt giá trị control an toàn luồng.</summary>
-    public partial class Configuration
+    public static class UiHelper
     {
 
         #region play sound file
-        public void PlaySoundFile(string alarmFileName)
+        public static void PlaySoundFile(string alarmFileName)
         {
             try
             {
@@ -63,7 +63,7 @@ namespace STM_KhaiThac_AnNinh.Core
 
         #region Set Control Value (Using in Thread Safe)
         delegate void SetControlValueCallback(Control control, string propertyName, object propertyValue);
-        public void SetControlPropertyValue(Control control, string propertyName, object propertyValue)
+        public static void SetControlPropertyValue(Control control, string propertyName, object propertyValue)
         {
             try
             {
@@ -88,26 +88,8 @@ namespace STM_KhaiThac_AnNinh.Core
             catch { };
         }
 
-        delegate void SetTextBoxSelectedAllCallback(TextBox control);
-        public void SetTextBoxSelectedAll(TextBox control)
-        {
-            try
-            {
-                if (control.InvokeRequired)
-                {
-                    SetTextBoxSelectedAllCallback d = new SetTextBoxSelectedAllCallback(SetTextBoxSelectedAll);
-                    control.Invoke(d, new object[] { control });
-                }
-                else
-                {
-                    control.SelectAll();
-                }
-            }
-            catch { };
-        }
-
         delegate void SetImagePictureBoxCallback(PictureBox picBox, Image img);
-        public void SetImagePictureBox(PictureBox picBox, Image img)
+        public static void SetImagePictureBox(PictureBox picBox, Image img)
         {
             try
             {
@@ -122,42 +104,6 @@ namespace STM_KhaiThac_AnNinh.Core
                     picBox.Image = img;
                 }
 
-            }
-            catch { };
-        }
-
-        delegate void SetControlBringToFrontCallBack(Control control);
-        public void SetControlBringToFront(Control control)
-        {
-            try
-            {
-                if (control.InvokeRequired)
-                {
-                    SetControlBringToFrontCallBack d = new SetControlBringToFrontCallBack(SetControlBringToFront);
-                    control.Invoke(d, new object[] { control });
-                }
-                else
-                {
-                    control.BringToFront();
-                }
-            }
-            catch { };
-        }
-
-        delegate void SetControlSendToBackCallBack(Control control);
-        public void SetControlSendToBack(Control control)
-        {
-            try
-            {
-                if (control.InvokeRequired)
-                {
-                    SetControlSendToBackCallBack d = new SetControlSendToBackCallBack(SetControlSendToBack);
-                    control.Invoke(d, new object[] { control });
-                }
-                else
-                {
-                    control.SendToBack();
-                }
             }
             catch { };
         }

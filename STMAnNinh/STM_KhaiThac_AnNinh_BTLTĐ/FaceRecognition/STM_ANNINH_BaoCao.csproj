@@ -875,7 +875,7 @@
     <Compile Include="Core\Configuration\Business\Configuration.DiemGS.cs" />
     <Compile Include="Core\Configuration\Business\Configuration.LichMoCua.cs" />
     <Compile Include="Core\Configuration\Business\Configuration.Xe.cs" />
-    <Compile Include="Core\Configuration\General\Configuration.Ui.cs" />
+    <Compile Include="Core\Ui\UiHelper.cs" />
     <Compile Include="Core\Configuration\Services\Configuration.Services.cs" />
     <Compile Include="Forms\Setup\General\frmCauHinhPostgreSQL.cs">
       <SubType>Form</SubType>
