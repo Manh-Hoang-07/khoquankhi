@@ -35,6 +35,7 @@ using STM_AnNinh.Controls.Panels;
 using STM_AnNinh.Forms.Records.Details;
 using STM_AnNinh.Core.Common;
 using STM_AnNinh.Integration.Api;
+using STM_AnNinh.Core.Logging;
 
 #endregion
 
@@ -376,7 +377,7 @@ namespace STM_AnNinh.Forms.Main
             }
             catch (Exception ex)
             {
-                Configuration.logger.Error("NhanDangKhuonMatComplete: " + ex.ToString());
+                AppLog.Add(LogType.Error, LogModule.UI, "Lỗi NhanDangKhuonMatComplete", ex);
             }
         }
 
@@ -422,7 +423,7 @@ namespace STM_AnNinh.Forms.Main
             }
             catch (Exception ex)
             {
-                Configuration.logger.Error("DoiChieuVector error: " + ex.ToString());
+                AppLog.Add(LogType.Error, LogModule.UI, "Lỗi DoiChieuVector", ex);
             }
             return false;
         }
@@ -470,7 +471,7 @@ namespace STM_AnNinh.Forms.Main
             }
             catch (Exception ex)
             {
-                Configuration.logger.Error("HienThiCanhBaoLenGiaoDien error: " + ex.ToString());
+                AppLog.Add(LogType.Error, LogModule.UI, "Lỗi HienThiCanhBaoLenGiaoDien", ex);
             }
             finally
             {
@@ -609,7 +610,7 @@ namespace STM_AnNinh.Forms.Main
             }
             catch (Exception ex)
             {
-                Configuration.logger.Error("HienThiBSLenGiaoDien error: " + ex.ToString());
+                AppLog.Add(LogType.Error, LogModule.UI, "Lỗi HienThiBSLenGiaoDien", ex);
             }
         }
 
@@ -636,7 +637,7 @@ namespace STM_AnNinh.Forms.Main
             }
             catch (Exception ex)
             {
-                Configuration.logger.Error(ex.ToString());
+                AppLog.Add(LogType.Error, LogModule.UI, "Lỗi trong ConvertPathImageToNetworkLink", ex);
                 return path;
             }
         }
@@ -690,14 +691,14 @@ namespace STM_AnNinh.Forms.Main
 
                 if (response.ResponseStatus != RestSharp.ResponseStatus.Completed)
                 {
-                    Configuration.logger.Warning("Không gửi được biển số sang " + reportServerIP + ":" + reportServerPort + ": " + response.ErrorMessage);
+                    AppLog.Add(LogType.Warning, LogModule.UI, "Không gửi được biển số sang", data: new { reportServerIP = reportServerIP, reportServerPort = reportServerPort, errorMessage = response.ErrorMessage });
                     return false;
                 }
                 return true;
             }
             catch (Exception ex)
             {
-                AppState.configs.LogError(ex);
+                AppLog.Add(LogType.Error, LogModule.UI, "Lỗi trong SendANPREventToViewPro", ex);
                 return false;
             }
         }

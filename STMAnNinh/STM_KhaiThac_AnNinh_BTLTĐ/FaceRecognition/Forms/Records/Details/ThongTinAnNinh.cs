@@ -15,6 +15,7 @@ using STM_KhaiThac_AnNinh.Models.AI;
 using STM_KhaiThac_AnNinh.Core.Security;
 using STM_KhaiThac_AnNinh.Core.Ui;
 using STM_KhaiThac_AnNinh.Core.Common;
+using STM_KhaiThac_AnNinh.Core.Logging;
 
 
 namespace STM_KhaiThac_AnNinh.Forms.Records.Details
@@ -112,7 +113,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Records.Details
             }
             catch (Exception ex)
             {
-                StaticPool.SaveToLogFile(ex.ToString());
+                AppLog.Add(LogType.Error, LogModule.UI, "Lỗi trong ThongTinAnNinh_Load", ex);
             }
         }
 
@@ -166,7 +167,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Records.Details
             }
             catch (Exception ex)
             {
-                Configuration.logger.Error(ex.ToString());
+                AppLog.Add(LogType.Error, LogModule.UI, "Lỗi trong btnCopyAnh_Click", ex);
             }
 
         }

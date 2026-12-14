@@ -16,6 +16,7 @@ using System.Collections;
 using System.Threading;
 using System.Runtime.InteropServices;
 using STM_AnNinh.Core;
+using STM_AnNinh.Core.Logging;
 
 namespace STM_AnNinh.Forms.Employees
 {
@@ -59,7 +60,7 @@ namespace STM_AnNinh.Forms.Employees
             }
             catch(Exception ex)
             {
-                Configuration.logger.Error(ex.ToString());
+                AppLog.Add(LogType.Error, LogModule.UI, "Lỗi trong frmEditPlateNumber_Load", ex);
             }
         }
 

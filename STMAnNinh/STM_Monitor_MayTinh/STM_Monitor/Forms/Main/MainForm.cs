@@ -36,6 +36,7 @@ using STM_Monitor.Core.Machine;
 using STM_Monitor.Forms.Setup.General;
 using STM_Monitor.Models.Results;
 using STM_Monitor.Models.Settings;
+using STM_Monitor.Core.Logging;
 
 //using PowershellShowcase;
 
@@ -203,10 +204,9 @@ namespace STM_Monitor.Forms.Main
                 {
                     AppState.configs.linkCGIAxis = JsonConvert.DeserializeObject<LinkCGIAxis>(File.ReadAllText(linkCGIAxis));
                 }
-                Configuration.logger.Information("start chuong trinh: " + DateTime.Now.ToString("dd/MM/yyyy HH:mm:ss"));
+                AppLog.Add(LogType.Info, LogModule.UI, "start chuong trinh", data: new { now = DateTime.Now.ToString("dd/MM/yyyy HH:mm:ss") });
 
-                bytesSentCounter = new PerformanceCounter("Network Interface", "Bytes Sent/sec", AppState.configs.tenCardMang);
-                bytesReceivedCounter = new PerformanceCounter("Network Interface", "Bytes Received/sec", AppState.configs.tenCardMang);
+                UpdateNetworkCounters();
 
                 btnXoaTranIndexES_Click(null, null);
 
@@ -222,7 +222,7 @@ namespace STM_Monitor.Forms.Main
             }
             catch (Exception ex)
             {
-                Configuration.logger.Error(ex.ToString());
+                AppLog.Add(LogType.Error, LogModule.UI, "Lỗi trong MainForm_Load", ex);
             }
         }
         private void KetNoiSQL()
@@ -242,7 +242,7 @@ namespace STM_Monitor.Forms.Main
             }
             catch (Exception ex)
             {
-                Configuration.logger.Error(ex.ToString());
+                AppLog.Add(LogType.Error, LogModule.UI, "Lỗi trong KetNoiSQL", ex);
                 
             }
         }
@@ -479,23 +479,23 @@ namespace STM_Monitor.Forms.Main
                             DateTime datetimeDel = DateTime.Now.AddDays(-AppState.configs.soNgayLuuTruBackup);
                             string imageFolder = AppState.configs.outputES + @"\" + datetimeDel.ToString("yyyy_MM_dd");
                             Configuration.recycleController.AddFolder(imageFolder);
-                            Configuration.logger.Information("Xoa du lieu tu dong theo thoi gian: " + imageFolder);
+                            AppLog.Add(LogType.Info, LogModule.UI, "Xoa du lieu tu dong theo thoi gian", data: new { imageFolder = imageFolder });
                             datetimeDel = datetimeDel.AddDays(-1);
                             imageFolder = AppState.configs.outputES + @"\" + datetimeDel.ToString("yyyy_MM_dd");
                             Configuration.recycleController.AddFolder(imageFolder);
-                            Configuration.logger.Information("Xoa du lieu tu dong theo thoi gian: " + imageFolder);
+                            AppLog.Add(LogType.Info, LogModule.UI, "Xoa du lieu tu dong theo thoi gian", data: new { imageFolder = imageFolder });
                             datetimeDel = datetimeDel.AddDays(-1);
                             imageFolder = AppState.configs.outputES + @"\" + datetimeDel.ToString("yyyy_MM_dd");
                             Configuration.recycleController.AddFolder(imageFolder);
-                            Configuration.logger.Information("Xoa du lieu tu dong theo thoi gian: " + imageFolder);
+                            AppLog.Add(LogType.Info, LogModule.UI, "Xoa du lieu tu dong theo thoi gian", data: new { imageFolder = imageFolder });
                             datetimeDel = datetimeDel.AddDays(-1);
                             imageFolder = AppState.configs.outputES + @"\" + datetimeDel.ToString("yyyy_MM_dd");
                             Configuration.recycleController.AddFolder(imageFolder);
-                            Configuration.logger.Information("Xoa du lieu tu dong theo thoi gian: " + imageFolder);
+                            AppLog.Add(LogType.Info, LogModule.UI, "Xoa du lieu tu dong theo thoi gian", data: new { imageFolder = imageFolder });
                             datetimeDel = datetimeDel.AddDays(-1);
                             imageFolder = AppState.configs.outputES + @"\" + datetimeDel.ToString("yyyy_MM_dd");
                             Configuration.recycleController.AddFolder(imageFolder);
-                            Configuration.logger.Information("Xoa du lieu tu dong theo thoi gian: " + imageFolder);
+                            AppLog.Add(LogType.Info, LogModule.UI, "Xoa du lieu tu dong theo thoi gian", data: new { imageFolder = imageFolder });
 
 
                             isRuningDelData = true;
@@ -617,7 +617,7 @@ namespace STM_Monitor.Forms.Main
                 //if ((dtTime.Hour == 1) || (dtTime.Hour == 4))
                 if (((dtTime.Hour == 1 && dtTime.Minute < 3) || isTestXoaFile) && !isXoaTheoDungLuong)
                 {
-                    Configuration.logger.Information("Kiem tra xoa file: " + dtTime.Hour.ToString() + " / isTestXoaFile = " + isTestXoaFile.ToString());
+                    AppLog.Add(LogType.Info, LogModule.UI, "Kiểm tra xóa file", data: new { hour = dtTime.Hour, isTestXoaFile = isTestXoaFile });
                     isTestXoaFile = false;
                     isXoaTheoDungLuong = true;
                     //if (dtTime.Minute <= 1)
@@ -639,7 +639,7 @@ namespace STM_Monitor.Forms.Main
                             }
                             catch (Exception ex)
                             {
-                                Configuration.logger.Error(ex.ToString());
+                                AppLog.Add(LogType.Error, LogModule.UI, "Lỗi trong timer1_Tick", ex);
                             }
                         }
                         if (AppState.configs.isTuDongXoaFolderAnh2)
@@ -659,7 +659,7 @@ namespace STM_Monitor.Forms.Main
                             }
                             catch (Exception ex)
                             {
-                                Configuration.logger.Error(ex.ToString());
+                                AppLog.Add(LogType.Error, LogModule.UI, "Lỗi trong timer1_Tick", ex);
                             }
                         }
                         if (AppState.configs.isTuDongXoaFolderAnh3)
@@ -679,7 +679,7 @@ namespace STM_Monitor.Forms.Main
                             }
                             catch (Exception ex)
                             {
-                                Configuration.logger.Error(ex.ToString());
+                                AppLog.Add(LogType.Error, LogModule.UI, "Lỗi trong timer1_Tick", ex);
                             }
                         }
                     }
@@ -706,7 +706,7 @@ namespace STM_Monitor.Forms.Main
             }
             catch (Exception ex)
             {
-                Configuration.logger.Error("timer1:" + ex.ToString());
+                AppLog.Add(LogType.Error, LogModule.UI, "Lỗi timer1", ex);
             }    
         }
         public async Task XoaFileTheoDanhSachFolder()
@@ -736,7 +736,7 @@ namespace STM_Monitor.Forms.Main
                 }
                 catch (Exception ex)
                 {
-                    Configuration.logger.Error(ex.ToString());
+                    AppLog.Add(LogType.Error, LogModule.UI, "Lỗi trong XoaFileTheoDanhSachFolder", ex);
                 }
             };
             Task task = new Task(myaction);
@@ -866,7 +866,7 @@ namespace STM_Monitor.Forms.Main
                                         if (!listFolderCanXoas.Contains(folderXoas[i]))
                                             listFolderCanXoas.Add(folderXoas[i]);
                                         //Configuration.recycleController.AddFolder(folderXoas[i]);
-                                        Configuration.logger.Warning("Xoa du lieu tu dong theo dung luong1: " + folderXoas[i]);
+                                        AppLog.Add(LogType.Warning, LogModule.UI, "Xoa du lieu tu dong theo dung luong1", data: new { folderXoas = folderXoas[i] });
                                     }
                                 }
                                 else //xoa ca thu muc thang
@@ -874,7 +874,7 @@ namespace STM_Monitor.Forms.Main
                                     //Configuration.recycleController.AddFolder(folderCuNhat);
                                     if (!listFolderCanXoas.Contains(folderCuNhat))
                                         listFolderCanXoas.Add(folderCuNhat);
-                                    Configuration.logger.Warning("Xoa du lieu tu dong theo dung luong2: " + folderCuNhat);
+                                    AppLog.Add(LogType.Warning, LogModule.UI, "Xoa du lieu tu dong theo dung luong2", data: new { folderCuNhat = folderCuNhat });
                                 }
                             }
                             else //xoa thu muc thang
@@ -882,7 +882,7 @@ namespace STM_Monitor.Forms.Main
                                 //Configuration.recycleController.AddFolder(folderCuNhat);
                                 if (!listFolderCanXoas.Contains(folderCuNhat))
                                     listFolderCanXoas.Add(folderCuNhat);
-                                Configuration.logger.Warning("1_Xoa du lieu tu dong theo dung luong3: " + folderCuNhat);
+                                AppLog.Add(LogType.Warning, LogModule.UI, "1_Xoa du lieu tu dong theo dung luong3", data: new { folderCuNhat = folderCuNhat });
                             }
                         }
                     }
@@ -890,7 +890,7 @@ namespace STM_Monitor.Forms.Main
             }
             catch (Exception ex)
             {
-                Configuration.logger.Error(ex.ToString());
+                AppLog.Add(LogType.Error, LogModule.UI, "Lỗi trong xoaFileTheoDungLuong", ex);
             }
         }
         private void XoaFileVideo(bool isTuDongXoaFolderVideo, string tenFolderVideo)
@@ -1040,7 +1040,7 @@ namespace STM_Monitor.Forms.Main
             }
             catch (Exception ex)
             {
-                Configuration.logger.Error("Xoa file Video:" + ex.ToString());
+                AppLog.Add(LogType.Error, LogModule.UI, "Xoa file Video", ex);
             }
         }
 
@@ -1083,7 +1083,7 @@ namespace STM_Monitor.Forms.Main
             }
             catch (Exception ex)
             {
-                Configuration.logger.Error(ex.ToString());
+                AppLog.Add(LogType.Error, LogModule.UI, "Lỗi trong DeleteDirectory", ex);
             }
         }
 
@@ -1101,13 +1101,13 @@ namespace STM_Monitor.Forms.Main
             }
             catch (Exception ex)
             {
-                Configuration.logger.Error("RestartAPP:" + ex.ToString());
+                AppLog.Add(LogType.Error, LogModule.UI, "Lỗi RestartAPP", ex);
             }
         }
 
         private void restartComputer(string lidoKhoiDongLai)
         {
-            Configuration.logger.Information(lidoKhoiDongLai);
+            AppLog.Add(LogType.Info, LogModule.UI, "Khởi động lại máy tính", data: new { reason = lidoKhoiDongLai });
             System.Diagnostics.Process proc = new System.Diagnostics.Process();
             proc.StartInfo.FileName = "Restart.lnk";
             proc.Start();
@@ -1139,13 +1139,13 @@ namespace STM_Monitor.Forms.Main
                 };
                 Process.Start(startInfo);
 
-                Configuration.logger.Information("Tao backup tai " + output);
+                AppLog.Add(LogType.Info, LogModule.UI, "Tao backup tai", data: new { output = output });
 
 
             }
             catch (Exception ex)
             {        
-                Configuration.logger.Error(ex.ToString());
+                AppLog.Add(LogType.Error, LogModule.UI, "Lỗi trong BackupCSDLES", ex);
             }
         }
 
@@ -1159,12 +1159,11 @@ namespace STM_Monitor.Forms.Main
 
             try
             {
-                bytesSentCounter = new PerformanceCounter("Network Interface", "Bytes Sent/sec", AppState.configs.tenCardMang);
-                bytesReceivedCounter = new PerformanceCounter("Network Interface", "Bytes Received/sec", AppState.configs.tenCardMang);
+                UpdateNetworkCounters();
             }
             catch (Exception ex)
             {
-                Configuration.logger.Error(ex.ToString());
+                AppLog.Add(LogType.Error, LogModule.UI, "Lỗi trong miCaiDat_Click", ex);
             }
             
         }
@@ -1229,7 +1228,7 @@ namespace STM_Monitor.Forms.Main
                     }
                     catch (Exception ex)
                     {
-                        Configuration.logger.Error(ex.ToString());
+                        AppLog.Add(LogType.Error, LogModule.UI, "Lỗi trong timerGiamSat_Tick", ex);
                     }
                 }
                 else
@@ -1283,7 +1282,7 @@ namespace STM_Monitor.Forms.Main
                     }
                     catch (Exception ex)
                     {
-                        Configuration.logger.Error(ex.ToString());
+                        AppLog.Add(LogType.Error, LogModule.UI, "Lỗi trong timerGiamSat_Tick", ex);
                     }
                 }
                 else
@@ -1337,7 +1336,7 @@ namespace STM_Monitor.Forms.Main
                     }
                     catch (Exception ex)
                     {
-                        Configuration.logger.Error(ex.ToString());
+                        AppLog.Add(LogType.Error, LogModule.UI, "Lỗi trong timerGiamSat_Tick", ex);
                     }
                 }
                 else
@@ -1363,7 +1362,7 @@ namespace STM_Monitor.Forms.Main
             }
             catch (Exception ex)
             {
-                Configuration.logger.Error(ex.ToString());
+                AppLog.Add(LogType.Error, LogModule.UI, "Lỗi trong timerGiamSat_Tick", ex);
             }
             
 
@@ -1381,7 +1380,7 @@ namespace STM_Monitor.Forms.Main
             }
             catch (Exception ex)
             {
-                Configuration.logger.Error(ex.ToString());
+                AppLog.Add(LogType.Error, LogModule.UI, "Lỗi trong MoTaOCu", ex);
                 return "";
             }
         }
@@ -1463,6 +1462,7 @@ namespace STM_Monitor.Forms.Main
                         }
                     }
 
+                    UpdateNetworkCounters();
                     float bytesSent = bytesSentCounter.NextValue();
                     float bytesReceived = bytesReceivedCounter.NextValue();
                     //hiện thị theo Kbps
@@ -1574,11 +1574,11 @@ namespace STM_Monitor.Forms.Main
                     AppState.configs.Try(() => { AppState.configs.Monitor.SaveDisks(AppState.configs.masoMayTinh, disks); return true; }, false);
                     int soDong = AppState.configs.Try(() => AppState.configs.Monitor.UpdateStatus(AppState.configs.masoMayTinh, trangThai), -1);
                     if (soDong == 0)
-                        Configuration.logger.Warning("Máy mã số " + AppState.configs.masoMayTinh + " chưa được khai báo trong tbl_monitored_computers (khai báo ở STM_CanhBao_Server/Client).");
+                        AppLog.Add(LogType.Warning, LogModule.UI, "Máy mã số chưa được khai báo trong tbl_monitored_computers (khai báo ở STM_CanhBao_Server/Client).", data: new { masoMayTinh = AppState.configs.masoMayTinh });
                 }
                 catch (Exception ex)
                 {
-                    Configuration.logger.Error(ex.ToString());
+                    AppLog.Add(LogType.Error, LogModule.UI, "Lỗi trong DocDungLuongOCungCPURAM", ex);
                 }
             };
             Task task = new Task(myaction);
@@ -1653,7 +1653,7 @@ namespace STM_Monitor.Forms.Main
             }
             catch (Exception ex)
             {
-                Configuration.logger.Error(ex.ToString());
+                AppLog.Add(LogType.Error, LogModule.UI, "Lỗi trong DongBoThoiGianCamera", ex);
             }
         }
 
@@ -1661,19 +1661,19 @@ namespace STM_Monitor.Forms.Main
         {
             try
             {
-                Configuration.logger.Information(url);
+                AppLog.Add(LogType.Info, LogModule.UI, "Gửi lệnh HTTP", data: new { url = url });
                 WebRequest req = WebRequest.Create(url);
                 req.Credentials = new System.Net.NetworkCredential(dangNhap, matKhau);
                 HttpWebResponse response = (HttpWebResponse)req.GetResponse();
                 //MessageBox.Show(response.ToString());
-                Configuration.logger.Information(response.StatusCode.ToString());
+                AppLog.Add(LogType.Info, LogModule.UI, "Kết quả lệnh HTTP", data: new { status = response.StatusCode.ToString() });
                 //Stream stream = response.GetResponseStream();
                 //return new Bitmap(stream);
             }
             catch (Exception ex)
             {
                 //MessageBox.Show(ex.ToString());
-                Configuration.logger.Error(ex.ToString());
+                AppLog.Add(LogType.Error, LogModule.UI, "Lỗi trong SendHTTPCommand", ex);
             }
             //return null;
         }
@@ -1698,7 +1698,7 @@ namespace STM_Monitor.Forms.Main
                 request.AddHeader("Accept", "application/xml");
                 request.AddParameter("application/xml", sData, ParameterType.RequestBody);
                 var response = client.Execute(request);
-                Configuration.logger.Information(response.Content.ToString());
+                AppLog.Add(LogType.Info, LogModule.UI, "Kết quả lệnh HIK", data: new { response = response.Content.ToString() });
                 //MessageBox.Show(response.Content);
                 //if (response.StatusCode == System.Net.HttpStatusCode.OK)
                 //{
@@ -1708,7 +1708,7 @@ namespace STM_Monitor.Forms.Main
             catch (Exception ex)
             {
                 //MessageBox.Show(ex.ToString());
-                Configuration.logger.Error(ex.ToString());
+                AppLog.Add(LogType.Error, LogModule.UI, "Lỗi trong SendHIKCommand", ex);
             }
             //return null;
         }
@@ -1766,7 +1766,7 @@ namespace STM_Monitor.Forms.Main
             }
             catch (Exception ex)
             {
-                Configuration.logger.Error(ex.ToString());
+                AppLog.Add(LogType.Error, LogModule.UI, "Lỗi trong timerIRControl_Tick", ex);
             }
         }
 
@@ -1822,7 +1822,7 @@ namespace STM_Monitor.Forms.Main
             }
             catch (Exception ex)
             {
-                Configuration.logger.Information(ex.ToString());
+                AppLog.Add(LogType.Info, LogModule.UI, "Lỗi trong btnXoaTranIndexES_Click", ex);
             }
         }
 
@@ -1838,7 +1838,7 @@ namespace STM_Monitor.Forms.Main
                         string tenBangHangNgay_Xoa = "tbleventbs_" + DateTime.Now.AddYears(-1).AddDays(-i).ToString("yyyy_MM_dd");
                         if (clientES.Indices.Exists(tenBangHangNgay_Xoa).Exists)
                         {
-                            Configuration.logger.Information("delete index ngày BS " + tenBangHangNgay_Xoa);
+                            AppLog.Add(LogType.Info, LogModule.UI, "delete index ngày BS", data: new { tenBangHangNgay_Xoa = tenBangHangNgay_Xoa });
                             await clientES.Indices.DeleteAsync(tenBangHangNgay_Xoa);
                         }
                     }
@@ -1848,7 +1848,7 @@ namespace STM_Monitor.Forms.Main
                         string tenBangHangThang_Xoa = "tblevent_" + DateTime.Now.AddYears(-1).AddMonths(-i).ToString("yyyy_MM");
                         if (clientES.Indices.Exists(tenBangHangThang_Xoa).Exists)
                         {
-                            Configuration.logger.Information("delete index tháng KM " + tenBangHangThang_Xoa);
+                            AppLog.Add(LogType.Info, LogModule.UI, "delete index tháng KM", data: new { tenBangHangThang_Xoa = tenBangHangThang_Xoa });
                             await clientES.Indices.DeleteAsync(tenBangHangThang_Xoa);
                         }
                         //xóa dữ liệu bảng biển số theo tháng cách đây 3 năm
@@ -1856,7 +1856,7 @@ namespace STM_Monitor.Forms.Main
 
                         if (clientES.Indices.Exists(tenBangHangThang_Xoa_BS).Exists)
                         {
-                            Configuration.logger.Information("delete index tháng BS " + tenBangHangThang_Xoa_BS);
+                            AppLog.Add(LogType.Info, LogModule.UI, "delete index tháng BS", data: new { tenBangHangThang_Xoa_BS = tenBangHangThang_Xoa_BS });
                             await clientES.Indices.DeleteAsync(tenBangHangThang_Xoa_BS);
                         }
                     }
@@ -1869,7 +1869,7 @@ namespace STM_Monitor.Forms.Main
                         if (!clientES.Indices.Exists(tenBangHangNgay).Exists)
                         {
 
-                            Configuration.logger.Information("tạo bảng index BS theo ngày " + tenBangHangNgay);
+                            AppLog.Add(LogType.Info, LogModule.UI, "tạo bảng index BS theo ngày", data: new { tenBangHangNgay = tenBangHangNgay });
                             //clientES.Indices.Create(tenBangHangNgay, c => c.Settings(s => s.Setting(UpdatableIndexSettings.MaxResultWindow, 200000)));
                             await clientES.Indices.CreateAsync(tenBangHangNgay, c => c.Map<BienSoLuuES_CoTimeZone>(m => m.AutoMap()));
                         }
@@ -1878,12 +1878,25 @@ namespace STM_Monitor.Forms.Main
             }
             catch (Exception ex)
             {
-                Configuration.logger.Error("Lỗi ES: " + ex.ToString());
+                AppLog.Add(LogType.Error, LogModule.UI, "Lỗi ES", ex);
             }
         }
 
         // thời gian CPU bận, 0-100%. Không dùng "% Processor Utility": số đó nhân theo xung turbo nên cao hơn nhiều, có thể quá 100%
         PerformanceCounter cpuCounter = new PerformanceCounter("Processor Information", "% Processor Time", "_Total", true);
+        string measuredCard;
+
+        // đo card đã chọn trong Cài đặt; card đó không kết nối thì đo card đang dùng
+        void UpdateNetworkCounters()
+        {
+            string card = NetworkCard.Resolve(AppState.configs.tenCardMang);
+            if (card == measuredCard && bytesSentCounter != null) return;
+            bytesSentCounter = new PerformanceCounter("Network Interface", "Bytes Sent/sec", card);
+            bytesReceivedCounter = new PerformanceCounter("Network Interface", "Bytes Received/sec", card);
+            measuredCard = card;
+            AppLog.Add(LogType.Info, LogModule.App, "Đo băng thông mạng", data: new { card = card, selected = AppState.configs.tenCardMang });
+        }
+
         PerformanceCounter bytesSentCounter;
         PerformanceCounter bytesReceivedCounter;
         private void button2_Click(object sender, EventArgs e)
@@ -1943,7 +1956,7 @@ namespace STM_Monitor.Forms.Main
             }
             catch (Exception ex)
             {
-                Configuration.logger.Error(ex.ToString());
+                AppLog.Add(LogType.Error, LogModule.UI, "Lỗi trong SetStatusStripMainDatabase", ex);
             }
             
         }
@@ -1977,7 +1990,7 @@ namespace STM_Monitor.Forms.Main
             }
             catch (Exception ex)
             {
-                Configuration.logger.Error("Reconnect Database: " + ex.ToString());
+                AppLog.Add(LogType.Error, LogModule.UI, "Lỗi Reconnect Database", ex);
             }
         }
 

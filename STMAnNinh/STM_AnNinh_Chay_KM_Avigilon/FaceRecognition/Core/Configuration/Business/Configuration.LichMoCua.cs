@@ -27,6 +27,7 @@ using SilverSea.Untilities;
 using SilverSea.Video.Tools;
 using STM_AnNinh.Models.Domain;
 using STM_AnNinh.Models.Settings;
+using STM_AnNinh.Core.Logging;
 
 namespace STM_AnNinh.Core
 {
@@ -159,7 +160,7 @@ namespace STM_AnNinh.Core
             }
             catch (Exception ex)
             {
-                logger.Error(ex.ToString());
+                AppLog.Add(LogType.Error, LogModule.App, "Lỗi trong LoadLichMoCuas", ex);
             }
         }
         #endregion

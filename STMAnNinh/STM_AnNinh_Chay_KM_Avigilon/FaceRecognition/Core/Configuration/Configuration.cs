@@ -36,6 +36,7 @@ using STM_AnNinh.Core.Startup;
 using STM_AnNinh.Core.Stores;
 using STM_AnNinh.Forms.Setup.General;
 using STM_AnNinh.Models.Settings;
+using STM_AnNinh.Core.Logging;
 
 namespace STM_AnNinh.Core
 {
@@ -301,25 +302,6 @@ namespace STM_AnNinh.Core
         // Current User
         public User currentUser = null;
 
-        // logger
-        public static ILogger logger = new LoggerConfiguration()
-             .MinimumLevel.Information()
-             // ghi đệm, xả xuống đĩa mỗi giây thay vì mỗi dòng log
-             .WriteTo.File("logs\\" + Application.ProductName + ".txt", retainedFileCountLimit: 30, rollingInterval: RollingInterval.Day,
-                 buffered: true, flushToDiskInterval: TimeSpan.FromSeconds(1))
-             .CreateLogger();
-
-        // khi thoát tiến trình, xả nốt phần log còn trong bộ đệm
-        private static readonly bool daDangKyXaLog = DangKyXaLogKhiThoat();
-        private static bool DangKyXaLogKhiThoat()
-        {
-            AppDomain.CurrentDomain.ProcessExit += (s, e) =>
-            {
-                var dong = logger as IDisposable;
-                if (dong != null) dong.Dispose();
-            };
-            return true;
-        }
         #endregion
 
         #region Constructor
@@ -360,7 +342,7 @@ namespace STM_AnNinh.Core
             if (!db.Ping(out dbError))
             {
                 lastDbError = dbError;
-                logger.Error("Không kết nối được CSDL PostgreSQL: " + dbError);
+                AppLog.Add(LogType.Error, LogModule.App, "Không kết nối được CSDL PostgreSQL", data: new { dbError = dbError });
                 frmMessage frm = new frmMessage();
                 frm.Message = "Lỗi kết nối tới CSDL PostgreSQL";
                 frm.ShowDialog();
@@ -415,24 +397,5 @@ namespace STM_AnNinh.Core
         }
         #endregion
 
-        public void LogError(string errorString)
-        {
-            logger.Error(errorString);
-        }
-
-        public void LogError(Exception ex)
-        {
-            logger.Error(ex.ToString());
-        }
-
-        public void LogWarning(string warningString)
-        {
-            logger.Warning(warningString);
-        }
-
-        public void LogInfo(string infoString)
-        {
-            logger.Information(infoString);
-        }
     }
 }

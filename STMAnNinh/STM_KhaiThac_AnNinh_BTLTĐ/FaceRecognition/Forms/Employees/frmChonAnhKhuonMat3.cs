@@ -17,6 +17,7 @@ using System.Threading;
 
 using static System.Windows.Forms.VisualStyles.VisualStyleElement.Window;
 using STM_KhaiThac_AnNinh.Core;
+using STM_KhaiThac_AnNinh.Core.Logging;
 
 namespace STM_KhaiThac_AnNinh.Forms.Employees
 {
@@ -152,7 +153,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Employees
             }
             catch(Exception ex)
             {
-                Configuration.logger.Error(ex.ToString());
+                AppLog.Add(LogType.Error, LogModule.UI, "Lỗi trong frmEditPlateNumber_Load", ex);
             }
         }
 

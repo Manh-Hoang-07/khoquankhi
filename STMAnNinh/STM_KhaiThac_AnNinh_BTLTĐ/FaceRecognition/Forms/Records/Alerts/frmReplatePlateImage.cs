@@ -8,6 +8,7 @@ using System.Text;
 using STM_KhaiThac_AnNinh.Core;
 using System.Windows.Forms;
 using STM_KhaiThac_AnNinh.Core.Common;
+using STM_KhaiThac_AnNinh.Core.Logging;
 
 namespace STM_KhaiThac_AnNinh.Forms.Records.Alerts
 {
@@ -78,7 +79,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Records.Alerts
             catch (Exception ex)
             {
                 MessageBox.Show(ex.ToString());
-                Configuration.logger.Error(ex.ToString());
+                AppLog.Add(LogType.Error, LogModule.UI, "Lỗi trong button1_Click", ex);
             }
         }
 

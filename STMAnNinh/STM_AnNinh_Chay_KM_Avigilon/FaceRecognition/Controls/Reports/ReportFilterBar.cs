@@ -10,6 +10,7 @@ using STM_AnNinh.Core.Reports;
 using STM_AnNinh.Core.Reports.Export;
 using STM_AnNinh.Data.Repository;
 using STM_AnNinh.Core.Common;
+using STM_AnNinh.Core.Logging;
 
 namespace STM_AnNinh.Controls.Reports
 {
@@ -207,7 +208,7 @@ namespace STM_AnNinh.Controls.Reports
             }
             catch (Exception ex)
             {
-                Configuration.logger.Error("Báo cáo: không đọc được danh sách camera: " + ex);
+                AppLog.Add(LogType.Error, LogModule.UI, "Báo cáo: không đọc được danh sách camera", ex);
             }
         }
 

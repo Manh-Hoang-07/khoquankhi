@@ -30,6 +30,7 @@ using STM_AnNinh.Models.AI;
 using STM_AnNinh.Models.Domain;
 using STM_AnNinh.Core.Common;
 using STM_AnNinh.Models.Settings;
+using STM_AnNinh.Core.Logging;
 
 namespace STM_AnNinh.Core
 {
@@ -202,20 +203,20 @@ namespace STM_AnNinh.Core
                 if (response.StatusCode == System.Net.HttpStatusCode.OK && response.Content.Trim('"') == "ok")
                 {
                     st.Stop();
-                    logger.Information("ThemDuLieuDoiTuongVaoElastic " + st.ElapsedMilliseconds.ToString());
+                    AppLog.Add(LogType.Info, LogModule.App, "Đã thêm đối tượng vào Elastic", data: new { elapsedMs = st.ElapsedMilliseconds });
                     return true;
                 }
                 else
                 {
                     st.Stop();
-                    logger.Information("Loi ThemDuLieuDoiTuongVaoElastic  " + st.ElapsedMilliseconds.ToString());
+                    AppLog.Add(LogType.Error, LogModule.App, "Lỗi thêm đối tượng vào Elastic", data: new { elapsedMs = st.ElapsedMilliseconds });
                     MessageBox.Show("có lỗi kết nối service AI");
                     return false;
                 }               
             }
             catch (Exception ex)
             {
-                Configuration.logger.Error(ex.ToString());
+                AppLog.Add(LogType.Error, LogModule.App, "Lỗi trong ThemDuLieuDoiTuongVaoElastic", ex);
                 return false;
             }
         }
@@ -255,7 +256,7 @@ namespace STM_AnNinh.Core
             }
             catch (Exception ex)
             {
-                Configuration.logger.Error(ex.ToString());
+                AppLog.Add(LogType.Error, LogModule.App, "Lỗi trong XoaFaceDangKyElastic", ex);
 
                 return false;
             }
@@ -294,7 +295,7 @@ namespace STM_AnNinh.Core
             }
             catch (Exception ex)
             {
-                Configuration.logger.Error(ex.ToString());
+                AppLog.Add(LogType.Error, LogModule.App, "Lỗi trong XoaAllFaceDangKyElastic", ex);
 
                 return false;
             }

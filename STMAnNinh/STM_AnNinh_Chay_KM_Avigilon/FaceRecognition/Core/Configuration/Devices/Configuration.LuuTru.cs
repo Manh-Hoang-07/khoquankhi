@@ -26,6 +26,7 @@ using SilverSea.Registration;
 using SilverSea.Untilities;
 using SilverSea.Video.Tools;
 using STM_AnNinh.Core.Common;
+using STM_AnNinh.Core.Logging;
 
 namespace STM_AnNinh.Core
 {
@@ -148,19 +149,19 @@ namespace STM_AnNinh.Core
                                     for (int i = 0; i < count; i++)
                                     {
                                         AppState.recycleController.AddFolder(folderXoas[i]);
-                                        logger.Information("Xoa du lieu tu dong theo dung luong1: " + folderXoas[i]);
+                                        AppLog.Add(LogType.Info, LogModule.Storage, "Xoa du lieu tu dong theo dung luong1", data: new { folderXoas = folderXoas[i] });
                                     }
                                 }
                                 else //xoa ca thu muc thang
                                 {
                                     AppState.recycleController.AddFolder(folderCuNhat);
-                                    logger.Information("Xoa du lieu tu dong theo dung luong2: " + folderCuNhat);
+                                    AppLog.Add(LogType.Info, LogModule.Storage, "Xoa du lieu tu dong theo dung luong2", data: new { folderCuNhat = folderCuNhat });
                                 }
                             }
                             else //xoa thu muc thang
                             {
                                 AppState.recycleController.AddFolder(folderCuNhat);
-                                logger.Information("1_Xoa du lieu tu dong theo dung luong3: " + folderCuNhat);
+                                AppLog.Add(LogType.Info, LogModule.Storage, "1_Xoa du lieu tu dong theo dung luong3", data: new { folderCuNhat = folderCuNhat });
                             }
                         }
                     }
@@ -168,7 +169,7 @@ namespace STM_AnNinh.Core
             }
             catch (Exception ex)
             {
-                logger.Error(ex.ToString());
+                AppLog.Add(LogType.Error, LogModule.Storage, "Lỗi trong xoaFileTheoDungLuong", ex);
             }
         }
     }

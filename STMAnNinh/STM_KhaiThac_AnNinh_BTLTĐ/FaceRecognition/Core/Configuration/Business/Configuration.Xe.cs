@@ -35,6 +35,7 @@ using STM_KhaiThac_AnNinh.Models.AI;
 using STM_KhaiThac_AnNinh.Models.Domain;
 using RestSharp;
 using STM_KhaiThac_AnNinh.Core.Common;
+using STM_KhaiThac_AnNinh.Core.Logging;
 
 namespace STM_KhaiThac_AnNinh.Core
 {
@@ -122,14 +123,14 @@ namespace STM_KhaiThac_AnNinh.Core
                         catch (Exception ex)
                         {
                             MessageBox.Show(Lang.T("Lỗi truy cập CSDL/LoadVehicle(): ") + ex.Message);
-                            logger.Error(ex.ToString());
+                            AppLog.Add(LogType.Error, LogModule.App, "Lỗi trong LoadVehicle", ex);
                         }
                     }
                 }
             }
             catch (Exception ex)
             {
-                logger.Error("Error while loading and diplay table User: " + ex.Message);
+                AppLog.Add(LogType.Error, LogModule.App, "Error while loading and diplay table User", ex);
             }
         }
 
@@ -161,7 +162,7 @@ namespace STM_KhaiThac_AnNinh.Core
             }
             catch (Exception ex)
             {
-                logger.Error(ex.ToString());
+                AppLog.Add(LogType.Error, LogModule.App, "Lỗi trong AddVehicle", ex);
                 return false;
             }
         }
@@ -223,7 +224,7 @@ namespace STM_KhaiThac_AnNinh.Core
             }
             catch (Exception ex)
             {
-                logger.Error(ex.ToString());
+                AppLog.Add(LogType.Error, LogModule.App, "Lỗi trong AddVehicle", ex);
                 return false;
             }
         }
@@ -293,7 +294,7 @@ namespace STM_KhaiThac_AnNinh.Core
             }
             catch (Exception ex)
             {
-                logger.Error(ex.ToString());
+                AppLog.Add(LogType.Error, LogModule.App, "Lỗi trong EditVehicle", ex);
                 return false;
             }
         }
@@ -327,7 +328,7 @@ namespace STM_KhaiThac_AnNinh.Core
             }
             catch (Exception ex)
             {
-                logger.Error("Error while loading and diplay table User: " + ex.Message);
+                AppLog.Add(LogType.Error, LogModule.App, "Error while loading and diplay table User", ex);
                 return false;
             }
         }

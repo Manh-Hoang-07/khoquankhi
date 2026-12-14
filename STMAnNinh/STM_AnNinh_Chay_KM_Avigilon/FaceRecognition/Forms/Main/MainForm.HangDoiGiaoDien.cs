@@ -7,6 +7,7 @@ using System.Threading.Tasks;
 using System.Windows.Forms;
 using STM_AnNinh.Core;
 using STM_AnNinh.Core.Common;
+using STM_AnNinh.Core.Logging;
 
 namespace STM_AnNinh.Forms.Main
 {
@@ -54,7 +55,7 @@ namespace STM_AnNinh.Forms.Main
                         catch (InvalidOperationException) when (IsDisposed || Disposing) { }
                         catch (Exception ex)
                         {
-                            Configuration.logger.Error("Hiển thị sự kiện (" + tacVuGiaoDienGanNhat + ") lỗi: " + ex);
+                            AppLog.Add(LogType.Error, LogModule.UI, "Hiển thị sự kiện lỗi", ex, new { tacVuGiaoDienGanNhat = tacVuGiaoDienGanNhat });
                         }
                     }
                 }
@@ -81,7 +82,7 @@ namespace STM_AnNinh.Forms.Main
             realtimeUiQueue.TryAdd(viec);
             long n = Interlocked.Increment(ref realtimeUiDropped);
             if (n == 1 || n % 100 == 0)
-                Configuration.logger.Warning("Hàng đợi hiển thị đầy (" + GioiHanHangDoiGiaoDien + "): đã bỏ " + n + " tác vụ hiển thị cũ nhất");
+                AppLog.Add(LogType.Warning, LogModule.UI, "Hàng đợi hiển thị đầy: đã bỏ tác vụ hiển thị cũ nhất", data: new { gioiHanHangDoiGiaoDien = GioiHanHangDoiGiaoDien, n = n });
         }
 
         private void StopRealtimeUiQueue()
@@ -126,7 +127,7 @@ namespace STM_AnNinh.Forms.Main
             if (chayMs >= NguongCanhBaoInvokeMs)
             {
                 double choMs = (choDen - batDau) * 1000.0 / Stopwatch.Frequency;
-                Configuration.logger.Warning("Giao diện: " + ten + " chạy " + chayMs.ToString("0") + " ms trên luồng giao diện (chờ " + choMs.ToString("0") + " ms)");
+                AppLog.Add(LogType.Warning, LogModule.UI, "Tác vụ hiển thị chạy lâu trên luồng giao diện", data: new { task = ten, runMs = (long)chayMs, waitMs = (long)choMs });
             }
             return true;
         }
@@ -175,7 +176,7 @@ namespace STM_AnNinh.Forms.Main
                     }
                     catch (Exception ex)
                     {
-                        Configuration.logger.Error("Popup cảnh báo lỗi: " + ex);
+                        AppLog.Add(LogType.Error, LogModule.UI, "Popup cảnh báo lỗi", ex);
                     }
                 }
             }
@@ -211,9 +212,7 @@ namespace STM_AnNinh.Forms.Main
                         if (treMs > 150 && (DateTime.UtcNow - lanGhiTreCuoi).TotalSeconds >= 5)
                         {
                             lanGhiTreCuoi = DateTime.UtcNow;
-                            Configuration.logger.Warning("Giao diện bị đứng " + treMs.ToString("0") + " ms; tác vụ hiển thị gần nhất: " + tacVuGiaoDienGanNhat +
-                                "; hàng đợi: " + realtimeUiQueue.Count + "; GC0/1/2: " + GC.CollectionCount(0) + "/" + GC.CollectionCount(1) + "/" + GC.CollectionCount(2) +
-                                "; RAM quản lý: " + (GC.GetTotalMemory(false) / (1024 * 1024)) + " MB");
+                            AppLog.Add(LogType.Warning, LogModule.UI, "Giao diện bị đứng", data: new { stalledMs = (long)treMs, lastTask = tacVuGiaoDienGanNhat, queue = realtimeUiQueue.Count, gc0 = GC.CollectionCount(0), gc1 = GC.CollectionCount(1), gc2 = GC.CollectionCount(2), managedRamMb = GC.GetTotalMemory(false) / (1024 * 1024) });
                         }
                     });
                 }

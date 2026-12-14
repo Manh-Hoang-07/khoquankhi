@@ -35,6 +35,7 @@ using STM_KhaiThac_AnNinh.Core.Ui;
 using STM_KhaiThac_AnNinh.Forms.Records.Details;
 using STM_KhaiThac_AnNinh.Core.Common;
 using STM_KhaiThac_AnNinh.Models.Settings;
+using STM_KhaiThac_AnNinh.Core.Logging;
 
 namespace STM_KhaiThac_AnNinh.Forms.Analysis
 {
@@ -144,7 +145,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Analysis
             }
             catch (Exception ex)
             {
-                Configuration.logger.Error(ex.ToString());
+                AppLog.Add(LogType.Error, LogModule.UI, "Lỗi trong LoadCanhBaoBienSo", ex);
             }
         }
 
@@ -226,7 +227,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Analysis
             }
             catch (Exception ex)
             {
-                Configuration.logger.Error(ex.ToString());
+                AppLog.Add(LogType.Error, LogModule.UI, "Lỗi trong hienViTri", ex);
             }
         }
 
@@ -491,7 +492,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Analysis
             }
             catch (Exception ex)
             {
-                Configuration.logger.Error(ex.ToString());
+                AppLog.Add(LogType.Error, LogModule.UI, "Lỗi trong DatLaiLayoutGiaoDienCanhBao", ex);
             }
 
         }
@@ -526,7 +527,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Analysis
             }
             catch (Exception ex)
             {
-                Configuration.logger.Error(ex.ToString());
+                AppLog.Add(LogType.Error, LogModule.UI, "Lỗi trong DatLaiLayoutGiaoDien", ex);
             }
 
         }
@@ -603,7 +604,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Analysis
                         }
                         catch (Exception ex)
                         {
-                            Configuration.logger.Error(ex.ToString());
+                            AppLog.Add(LogType.Error, LogModule.UI, "Lỗi trong HienThiKMWorker_DoWork", ex);
                         }
                     }
                 });
@@ -637,7 +638,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Analysis
             }
             catch (Exception ex)
             {
-                Configuration.logger.Error(ex.ToString());
+                AppLog.Add(LogType.Error, LogModule.UI, "Lỗi trong HienThiBSWorker_DoWork", ex);
             }
         }
 
@@ -676,7 +677,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Analysis
                         catch (Exception ex)
                         {
                             MessageBox.Show(ex.ToString());
-                            Configuration.logger.Error(ex.ToString());
+                            AppLog.Add(LogType.Error, LogModule.UI, "Lỗi trong HienThiBSWorker_DoWork_old", ex);
                         }
                     }
                 });

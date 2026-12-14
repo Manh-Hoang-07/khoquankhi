@@ -40,6 +40,7 @@ using STM_KhaiThac_AnNinh.Forms.Reports.Security;
 using STM_KhaiThac_AnNinh.Forms.Setup.General;
 using STM_KhaiThac_AnNinh.Forms.Setup.Notifications;
 using STM_KhaiThac_AnNinh.Core.Common;
+using STM_KhaiThac_AnNinh.Core.Logging;
 
 #endregion
 
@@ -78,14 +79,14 @@ namespace STM_KhaiThac_AnNinh.Forms.Main
 
             hideSubMenu();
 
-            Configuration.logger.Information("########################################################################################");
-            Configuration.logger.Information("Start Application");
+            AppLog.Add(LogType.Info, LogModule.UI, "########################################################################################");
+            AppLog.Add(LogType.Info, LogModule.UI, "Start Application");
             if (AppState.configs.oemInfo != "")
             {
-                Configuration.logger.Information("OemInfo " + AppState.configs.oemInfo);
+                AppLog.Add(LogType.Info, LogModule.UI, "OemInfo", data: new { oemInfo = AppState.configs.oemInfo });
             }
 
-            Configuration.logger.Information(AppState.configs.localReport ? "Runing in Local Report mode " : "Runing in Remote Report mode ");
+            AppLog.Add(LogType.Info, LogModule.UI, "Chế độ báo cáo", data: new { local = AppState.configs.localReport });
 
             #region load config
             AppState.configs.LayThongTinKhaiBao();
@@ -128,7 +129,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Main
 
             ShowLoginDialog();
             st2.Stop();
-            Configuration.logger.Information("aa " + st2.ElapsedMilliseconds.ToString());
+            AppLog.Add(LogType.Info, LogModule.UI, "aa", data: new { elapsedMs = st2.ElapsedMilliseconds });
 
             #endregion
 
@@ -144,7 +145,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Main
             }
             #endregion
             st.Stop();
-            Configuration.logger.Information("ES " + st.ElapsedMilliseconds.ToString());
+            AppLog.Add(LogType.Info, LogModule.UI, "ES", data: new { elapsedMs = st.ElapsedMilliseconds });
             AppState.configs.StartMQTT_Subcriber();
 
             if (StaticPool.isCoKhuonMat)
@@ -209,7 +210,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Main
 
                     // set current system setting 
                     SilverSea.Untilities.SystemUntils.SetCurrentSystemSetting();
-                    Configuration.logger.Information("Stop Application");
+                    AppLog.Add(LogType.Info, LogModule.UI, "Stop Application");
                 }
                 else e.Cancel = true;
 
@@ -225,7 +226,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Main
 
                 // set current system setting 
                 SilverSea.Untilities.SystemUntils.SetCurrentSystemSetting();
-                Configuration.logger.Information("Stop Application");
+                AppLog.Add(LogType.Info, LogModule.UI, "Stop Application");
             }
         }
         #endregion
@@ -266,7 +267,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Main
             if (frm.ShowDialog() == DialogResult.OK)
             {
                 MessageBox.Show(StaticPool.language != "en-US" ? "Đã đổi mật khẩu thành công." : "Password changed successfully.", StaticPool.Information, MessageBoxButtons.OK, MessageBoxIcon.Information);
-                Configuration.logger.Information("Change Password");
+                AppLog.Add(LogType.Info, LogModule.UI, "Change Password");
             }
         }
         #endregion
@@ -307,7 +308,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Main
 
             StaticPool.language = language;
             AppState.configs.SaveAppSettingFile();
-            Configuration.logger.Information("Change language: " + language);
+            AppLog.Add(LogType.Info, LogModule.UI, "Change language", data: new { language = language });
             StaticPool.restartForLanguage = true;
             this.Close();
         }
@@ -355,13 +356,13 @@ namespace STM_KhaiThac_AnNinh.Forms.Main
             {
                 if (frm is frmHome) continue;
                 try { frm.Close(); }
-                catch (Exception ex) { Configuration.logger.Error(ex.ToString()); }
+                catch (Exception ex) { AppLog.Add(LogType.Error, LogModule.UI, "Lỗi trong CloseReportForms", ex); }
             }
             // cửa sổ giám sát trực tiếp mở riêng: đóng luôn, người mới có thể không có quyền xem cảnh báo
             foreach (Form frm in Application.OpenForms.OfType<frmLiveMonitor>().ToList())
             {
                 try { frm.Close(); }
-                catch (Exception ex) { Configuration.logger.Error(ex.ToString()); }
+                catch (Exception ex) { AppLog.Add(LogType.Error, LogModule.UI, "Lỗi trong CloseReportForms", ex); }
             }
         }
 
@@ -506,7 +507,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Main
             }
             catch (Exception ex)
             {
-                Configuration.logger.Error(ex.ToString());
+                AppLog.Add(LogType.Error, LogModule.UI, "Lỗi trong timerStatus_Tick", ex);
             }
 
         }
@@ -536,7 +537,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Main
                 }
                 catch (Exception ex)
                 {
-                    Configuration.logger.Error(ex.ToString());
+                    AppLog.Add(LogType.Error, LogModule.UI, "Lỗi trong backgroundWorkerReloadDatabase_DoWork", ex);
                 }
             }
         }
@@ -562,7 +563,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Main
             }
             catch (Exception ex)
             {
-                Configuration.logger.Error(ex.ToString());
+                AppLog.Add(LogType.Error, LogModule.UI, "Lỗi trong databaseWorker_DoWork", ex);
             }
         }
         #endregion
@@ -574,7 +575,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Main
         void RestartOnUiThread(string reason)
         {
             if (System.Threading.Interlocked.Exchange(ref restartRequested, 1) == 1) return;
-            Configuration.logger.Warning("Khởi động lại phần mềm: " + reason);
+            AppLog.Add(LogType.Warning, LogModule.UI, "Khởi động lại phần mềm", data: new { reason = reason });
             try
             {
                 if (IsDisposed || !IsHandleCreated) return;
@@ -582,7 +583,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Main
             }
             catch (Exception ex)
             {
-                Configuration.logger.Error("Không khởi động lại được: " + ex);
+                AppLog.Add(LogType.Error, LogModule.UI, "Không khởi động lại được", ex);
             }
         }
 
@@ -602,7 +603,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Main
 
                     // kết nối lại
                     AppState.configs.OpenMainDatabaseConnection();
-                    Configuration.logger.Information("reconnect to main database");
+                    AppLog.Add(LogType.Info, LogModule.UI, "reconnect to main database");
                 }
                 else
                 {
@@ -611,7 +612,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Main
             }
             catch (Exception ex)
             {
-                Configuration.logger.Error(ex.ToString());
+                AppLog.Add(LogType.Error, LogModule.UI, "Lỗi trong CheckConnectionToMainDatabase", ex);
             }
         }
         #endregion
@@ -660,7 +661,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Main
             }
             catch (Exception ex)
             {
-                Configuration.logger.Error(ex.ToString());
+                AppLog.Add(LogType.Error, LogModule.UI, "Lỗi trong DeleteDirectory", ex);
             }
         }
 
@@ -1400,7 +1401,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Main
             {
                 Login(AppState.configs.currentUser);
 
-                Configuration.logger.Information("Login: " + AppState.configs.currentUser.Name);
+                AppLog.Add(LogType.Info, LogModule.UI, "Login", data: new { currentUserName = AppState.configs.currentUser.Name });
 
                 iconCurrentChildForm.IconChar = IconChar.UserLarge;
                 iconCurrentChildForm.IconColor = Color.White;
@@ -1417,7 +1418,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Main
             AppState.configs.LoadUsers();
             Login(null);
 
-            Configuration.logger.Information("Logout: " + AppState.configs.currentUser.Name);
+            AppLog.Add(LogType.Info, LogModule.UI, "Logout", data: new { currentUserName = AppState.configs.currentUser.Name });
             AppState.configs.currentUser = null;
 
             iconCurrentChildForm.IconChar = IconChar.UserLarge;
@@ -1464,7 +1465,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Main
                 if (saved.Elasticsearch == null) AppState.configs.clientES = null;
                 else if (!AppState.configs.ConnectElasticsearch(out error))
                     MessageBox.Show(error, Lang.T("Thông báo"), MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                Configuration.logger.Information("Đã lưu cấu hình kết nối" + (databaseChanged ? " (đổi CSDL chính)" : ""));
+                AppLog.Add(LogType.Info, LogModule.UI, "Đã lưu cấu hình kết nối", data: new { databaseChanged = (databaseChanged ? " (đổi CSDL chính)" : "") });
 
                 if (databaseChanged && MessageBox.Show(Lang.T("Đã lưu cấu hình. Phần mềm cần khởi động lại để dùng CSDL mới.\n\nKhởi động lại ngay?"),
                         Lang.T("Thông báo"), MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.Yes)

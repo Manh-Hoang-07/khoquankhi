@@ -12,6 +12,7 @@ using STM_KhaiThac_AnNinh.Controls.Devices;
 using STM_KhaiThac_AnNinh.Core.Live;
 using STM_KhaiThac_AnNinh.Core.Ui;
 using STM_KhaiThac_AnNinh.Core.Common;
+using STM_KhaiThac_AnNinh.Core.Logging;
 
 namespace STM_KhaiThac_AnNinh.Forms.Reports.Operations
 {
@@ -58,7 +59,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Operations
             }
             catch (Exception ex)
             {
-                Configuration.logger.Error(ex.ToString());
+                AppLog.Add(LogType.Error, LogModule.UI, "Lỗi trong frmTrangThaiThietBi_Load", ex);
             }
         }
 
@@ -79,7 +80,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Operations
             }
             catch (Exception ex)
             {
-                Configuration.logger.Error(ex.ToString());
+                AppLog.Add(LogType.Error, LogModule.UI, "Lỗi trong frmTrangThaiThietBi_FormClosing", ex);
             }
         }
     }

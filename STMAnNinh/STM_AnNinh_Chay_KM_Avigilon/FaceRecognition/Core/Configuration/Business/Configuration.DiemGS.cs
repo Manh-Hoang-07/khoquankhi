@@ -28,6 +28,7 @@ using SilverSea.Video.Tools;
 using STM_AnNinh.Data.Repository;
 using STM_AnNinh.Models.Domain;
 using STM_AnNinh.Core.Common;
+using STM_AnNinh.Core.Logging;
 
 namespace STM_AnNinh.Core
 {
@@ -92,7 +93,7 @@ namespace STM_AnNinh.Core
                         catch (Exception ex)
                         {
                             MessageBox.Show("Lỗi truy cập CSDL/LoadDiemGiamSats(): " + ex.Message);
-                            logger.Error(ex.ToString());
+                            AppLog.Add(LogType.Error, LogModule.App, "Lỗi trong LoadDiemGS", ex);
                         }
                     }
                 }
@@ -100,7 +101,7 @@ namespace STM_AnNinh.Core
             }
             catch (Exception ex)
             {
-                logger.Error("Error while loading and diplay table tbl_monitoring_points: " + ex.Message);
+                AppLog.Add(LogType.Error, LogModule.App, "Error while loading and diplay table tbl_monitoring_points", ex);
             }
         }
         public bool AddDiemGS(DiemGS diemGiamSat)
@@ -152,7 +153,7 @@ namespace STM_AnNinh.Core
             catch (Exception ex)
             {
                 MessageBox.Show(ex.ToString());
-                logger.Error(ex.ToString());
+                AppLog.Add(LogType.Error, LogModule.App, "Lỗi trong AddDiemGS", ex);
                 return false;
             }
         }
@@ -202,7 +203,7 @@ namespace STM_AnNinh.Core
             }
             catch (Exception ex)
             {
-                logger.Error(ex.ToString());
+                AppLog.Add(LogType.Error, LogModule.App, "Lỗi trong EditDiemGS", ex);
                 return false;
             }
 
@@ -225,7 +226,7 @@ namespace STM_AnNinh.Core
             }
             catch (Exception ex)
             {
-                logger.Error("Error while loading and diplay tbl_monitoring_points: " + ex.Message);
+                AppLog.Add(LogType.Error, LogModule.App, "Error while loading and diplay tbl_monitoring_points", ex);
                 return false;
             }
         }

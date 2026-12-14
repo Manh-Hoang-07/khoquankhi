@@ -20,6 +20,7 @@ using STM_KhaiThac_AnNinh.Core.Security;
 using STM_KhaiThac_AnNinh.Forms.Records.Details;
 using STM_KhaiThac_AnNinh.Core.Common;
 using STM_KhaiThac_AnNinh.Models.Settings;
+using STM_KhaiThac_AnNinh.Core.Logging;
 
 namespace STM_KhaiThac_AnNinh.Forms.Setup.General
 {
@@ -208,7 +209,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Setup.General
             }
             catch (Exception ex)
             {
-                Configuration.logger.Error(ex.ToString());
+                AppLog.Add(LogType.Error, LogModule.UI, "Lỗi trong btnThemNhom_Click", ex);
             }
         }
 
@@ -247,7 +248,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Setup.General
             }
             catch (Exception ex)
             {
-                Configuration.logger.Error(ex.ToString());
+                AppLog.Add(LogType.Error, LogModule.UI, "Lỗi trong btnSuaNhom_Click", ex);
             }
         }
 
@@ -268,7 +269,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Setup.General
             }
             catch (Exception ex)
             {
-                Configuration.logger.Error(ex.ToString());
+                AppLog.Add(LogType.Error, LogModule.UI, "Lỗi trong btnXoaNhom_Click", ex);
             }
         }
 
@@ -296,7 +297,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Setup.General
             }
             catch (Exception ex)
             {
-                Configuration.logger.Error(ex.ToString());
+                AppLog.Add(LogType.Error, LogModule.UI, "Lỗi trong btnThemGhiChu_Click", ex);
             }
         }
 
@@ -330,7 +331,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Setup.General
             }
             catch (Exception ex)
             {
-                Configuration.logger.Error(ex.ToString());
+                AppLog.Add(LogType.Error, LogModule.UI, "Lỗi trong btnSuaGhiChu_Click", ex);
             }
         }
 
@@ -351,7 +352,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Setup.General
             }
             catch (Exception ex)
             {
-                Configuration.logger.Error(ex.ToString());
+                AppLog.Add(LogType.Error, LogModule.UI, "Lỗi trong btnXoaGhiChu_Click", ex);
             }
         }
 

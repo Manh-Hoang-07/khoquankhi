@@ -543,24 +543,31 @@
     </Compile>
     <Compile Include="Forms\Main\MainForm.StartStop.cs">
       <DependentUpon>MainForm.cs</DependentUpon>
+      <SubType>Form</SubType>
     </Compile>
     <Compile Include="Forms\Main\MainForm.LuoiCamera.cs">
       <DependentUpon>MainForm.cs</DependentUpon>
+      <SubType>Form</SubType>
     </Compile>
     <Compile Include="Forms\Main\MainForm.HienThiCanhBao.cs">
       <DependentUpon>MainForm.cs</DependentUpon>
+      <SubType>Form</SubType>
     </Compile>
     <Compile Include="Forms\Main\MainForm.HangDoiGiaoDien.cs">
       <DependentUpon>MainForm.cs</DependentUpon>
+      <SubType>Form</SubType>
     </Compile>
     <Compile Include="Forms\Main\MainForm.Mqtt.cs">
       <DependentUpon>MainForm.cs</DependentUpon>
+      <SubType>Form</SubType>
     </Compile>
     <Compile Include="Forms\Main\MainForm.IODevice.cs">
       <DependentUpon>MainForm.cs</DependentUpon>
+      <SubType>Form</SubType>
     </Compile>
     <Compile Include="Forms\Main\MainForm.Reports.cs">
       <DependentUpon>MainForm.cs</DependentUpon>
+      <SubType>Form</SubType>
     </Compile>
     <Compile Include="Forms\Main\MainForm.Menu.cs">
       <DependentUpon>MainForm.cs</DependentUpon>
@@ -568,6 +575,7 @@
     </Compile>
     <Compile Include="Forms\Main\MainForm.Workers.cs">
       <DependentUpon>MainForm.cs</DependentUpon>
+      <SubType>Form</SubType>
     </Compile>
     <Compile Include="Controls\Common\PermissionMatrix.cs">
       <SubType>Component</SubType>
@@ -1454,6 +1462,7 @@
       <DesignTimeSharedInput>True</DesignTimeSharedInput>
     </Compile>
     <Compile Include="Core\Common\AppState.cs" />
+    <Compile Include="Core\Logging\AppLog.cs" />
     <Compile Include="Core\Common\StaticPool.cs" />
   </ItemGroup>
   <ItemGroup>

@@ -16,6 +16,7 @@ using Configuration = STM_CanhBao.Core.Configuration;
 using STM_CanhBao.Data.Repository;
 using STM_CanhBao.Models.Domain;
 using STM_CanhBao.Core.Common;
+using STM_CanhBao.Core.Logging;
 
 namespace STM_CanhBao.Controls.Devices
 {
@@ -39,6 +40,24 @@ namespace STM_CanhBao.Controls.Devices
             }
         }
 
+        // Thẻ rộng đúng bằng cột chứa nó (FlowLayoutPanel không tự kéo giãn control con)
+        Control fittedParent;
+
+        protected override void OnParentChanged(EventArgs e)
+        {
+            base.OnParentChanged(e);
+            if (fittedParent != null) fittedParent.ClientSizeChanged -= FitWidth;
+            fittedParent = Parent;
+            if (fittedParent == null) return;
+            fittedParent.ClientSizeChanged += FitWidth;
+            FitWidth(fittedParent, e);
+        }
+
+        void FitWidth(object sender, EventArgs e)
+        {
+            int width = fittedParent.ClientSize.Width - Margin.Horizontal;
+            if (width > 0 && width != Width) Width = width;
+        }
         public MayTinhControl()
         {
             InitializeComponent();
@@ -68,7 +87,7 @@ namespace STM_CanhBao.Controls.Devices
             }
             catch (Exception ex)
             {
-                Configuration.logger.Error(ex.ToString());
+                AppLog.Add(LogType.Error, LogModule.UI, "Lỗi trong timer1_Tick", ex);
             }
         }
 
@@ -160,7 +179,7 @@ namespace STM_CanhBao.Controls.Devices
                 }
                 catch (Exception ex)
                 {
-                    Configuration.logger.Error(ex.ToString());
+                    AppLog.Add(LogType.Error, LogModule.UI, "Lỗi trong checkIPWorker_DoWork", ex);
                 }
             }
         }
@@ -243,14 +262,14 @@ namespace STM_CanhBao.Controls.Devices
                     }
                     catch (Exception ex)
                     {
-                        Configuration.logger.Error("SendMQTT_fileGhiHinh " + ex.ToString());
+                        AppLog.Add(LogType.Error, LogModule.UI, "Lỗi SendMQTT_fileGhiHinh", ex);
                     }
                 }
                 #endregion
             }
             catch (Exception ex)
             {
-                Configuration.logger.Error(ex.ToString());
+                AppLog.Add(LogType.Error, LogModule.UI, "Lỗi trong timerCheckIP_Tick", ex);
             }
         }
         DateTime lastEventLuuSQL = DateTime.Now.AddMinutes(-2);
@@ -360,7 +379,7 @@ namespace STM_CanhBao.Controls.Devices
                 }
                 catch (Exception ex)
                 {
-                    Configuration.logger.Error(ex.ToString());
+                    AppLog.Add(LogType.Error, LogModule.UI, "Lỗi trong LayThongTinTuSQLWorker_DoWork", ex);
                 }
             }
         }

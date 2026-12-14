@@ -31,6 +31,7 @@ using System.Globalization;
 using STM_AnNinh.Core;
 using STM_AnNinh.Models.Results;
 using STM_AnNinh.Core.Common;
+using STM_AnNinh.Core.Logging;
 
 #endregion
 
@@ -50,7 +51,7 @@ namespace STM_AnNinh.Forms.Main
                 }
                 catch (Exception ex)
                 {
-                    Configuration.logger.Error(ex.ToString());
+                    AppLog.Add(LogType.Error, LogModule.Mqtt, "Lỗi trong GuiMQTTEventBS", ex);
                 }
             }
             #endregion
@@ -78,7 +79,7 @@ namespace STM_AnNinh.Forms.Main
                 }
                 catch (Exception ex)
                 {
-                    Configuration.logger.Error(ex.ToString());
+                    AppLog.Add(LogType.Error, LogModule.Mqtt, "Lỗi trong GuiMQTTImage", ex);
                 }
             }
             #endregion
@@ -96,7 +97,7 @@ namespace STM_AnNinh.Forms.Main
                 }
                 catch (Exception ex)
                 {
-                    Configuration.logger.Error(ex.ToString());
+                    AppLog.Add(LogType.Error, LogModule.Mqtt, "Lỗi trong GuiMQTTEventKM", ex);
                 }
             }
             #endregion
@@ -114,7 +115,7 @@ namespace STM_AnNinh.Forms.Main
                 }
                 catch (Exception ex)
                 {
-                    Configuration.logger.Error(ex.ToString());
+                    AppLog.Add(LogType.Error, LogModule.Mqtt, "Lỗi trong GuiMQTTEventAN", ex);
                 }
             }
             #endregion

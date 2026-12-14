@@ -7,6 +7,7 @@ using System.Diagnostics;
 using System.Threading;
 using System.ComponentModel;
 using System.IO;
+using STM_Monitor.Core.Logging;
 
 namespace STM_Monitor.Core.Storage
 {
@@ -470,7 +471,7 @@ namespace STM_Monitor.Core.Storage
                 }
                 catch (Exception ex)
                 {
-                    Configuration.logger.Error(ex.ToString());
+                    AppLog.Add(LogType.Error, LogModule.Storage, "Lỗi trong deleteWorker1_DoWork", ex);
                 }
             }
         }
@@ -492,7 +493,7 @@ namespace STM_Monitor.Core.Storage
                 }
                 catch (Exception ex)
                 {
-                    Configuration.logger.Error(ex.ToString());
+                    AppLog.Add(LogType.Error, LogModule.Storage, "Lỗi trong deleteWorker2_DoWork", ex);
                 }
             }
         }
@@ -514,7 +515,7 @@ namespace STM_Monitor.Core.Storage
                 }
                 catch (Exception ex)
                 {
-                    Configuration.logger.Error(ex.ToString());
+                    AppLog.Add(LogType.Error, LogModule.Storage, "Lỗi trong deleteWorker3_DoWork", ex);
                 }
             }
         }
@@ -536,7 +537,7 @@ namespace STM_Monitor.Core.Storage
                 }
                 catch (Exception ex)
                 {
-                    Configuration.logger.Error(ex.ToString());
+                    AppLog.Add(LogType.Error, LogModule.Storage, "Lỗi trong deleteWorker4_DoWork", ex);
                 }
             }
         }
@@ -558,7 +559,7 @@ namespace STM_Monitor.Core.Storage
                 }
                 catch (Exception ex)
                 {
-                    Configuration.logger.Error(ex.ToString());
+                    AppLog.Add(LogType.Error, LogModule.Storage, "Lỗi trong deleteWorker5_DoWork", ex);
                 }
             }
         }
@@ -580,7 +581,7 @@ namespace STM_Monitor.Core.Storage
                 }
                 catch (Exception ex)
                 {
-                    Configuration.logger.Error(ex.ToString());
+                    AppLog.Add(LogType.Error, LogModule.Storage, "Lỗi trong deleteWorker6_DoWork", ex);
                 }
             }
         }
@@ -602,7 +603,7 @@ namespace STM_Monitor.Core.Storage
                 }
                 catch (Exception ex)
                 {
-                    Configuration.logger.Error(ex.ToString());
+                    AppLog.Add(LogType.Error, LogModule.Storage, "Lỗi trong deleteWorker7_DoWork", ex);
                 }
             }
         }
@@ -624,7 +625,7 @@ namespace STM_Monitor.Core.Storage
                 }
                 catch (Exception ex)
                 {
-                    Configuration.logger.Error(ex.ToString());
+                    AppLog.Add(LogType.Error, LogModule.Storage, "Lỗi trong deleteWorker8_DoWork", ex);
                 }
             }
         }
@@ -646,7 +647,7 @@ namespace STM_Monitor.Core.Storage
                 }
                 catch (Exception ex)
                 {
-                    Configuration.logger.Error(ex.ToString());
+                    AppLog.Add(LogType.Error, LogModule.Storage, "Lỗi trong deleteWorker9_DoWork", ex);
                 }
             }
         }
@@ -668,7 +669,7 @@ namespace STM_Monitor.Core.Storage
                 }
                 catch (Exception ex)
                 {
-                    Configuration.logger.Error(ex.ToString());
+                    AppLog.Add(LogType.Error, LogModule.Storage, "Lỗi trong deleteWorker10_DoWork", ex);
                 }
             }
         }
@@ -690,7 +691,7 @@ namespace STM_Monitor.Core.Storage
                 }
                 catch (Exception ex)
                 {
-                    Configuration.logger.Error(ex.ToString());
+                    AppLog.Add(LogType.Error, LogModule.Storage, "Lỗi trong deleteWorker11_DoWork", ex);
                 }
             }
         }
@@ -712,7 +713,7 @@ namespace STM_Monitor.Core.Storage
                 }
                 catch (Exception ex)
                 {
-                    Configuration.logger.Error(ex.ToString());
+                    AppLog.Add(LogType.Error, LogModule.Storage, "Lỗi trong deleteWorker12_DoWork", ex);
                 }
             }
         }
@@ -734,7 +735,7 @@ namespace STM_Monitor.Core.Storage
                 }
                 catch (Exception ex)
                 {
-                    Configuration.logger.Error(ex.ToString());
+                    AppLog.Add(LogType.Error, LogModule.Storage, "Lỗi trong deleteWorker13_DoWork", ex);
                 }
             }
         }
@@ -756,7 +757,7 @@ namespace STM_Monitor.Core.Storage
                 }
                 catch (Exception ex)
                 {
-                    Configuration.logger.Error(ex.ToString());
+                    AppLog.Add(LogType.Error, LogModule.Storage, "Lỗi trong deleteWorker14_DoWork", ex);
                 }
             }
         }
@@ -832,7 +833,7 @@ namespace STM_Monitor.Core.Storage
             }
             catch (Exception ex)
             {
-                Configuration.logger.Error(ex.ToString());
+                AppLog.Add(LogType.Error, LogModule.Storage, "Lỗi trong DeleteDirectory", ex);
             }
         }
 

@@ -9,6 +9,7 @@ using STM_KhaiThac_AnNinh.Core.Reports;
 using STM_KhaiThac_AnNinh.Core.Security;
 using STM_KhaiThac_AnNinh.Core.Ui;
 using STM_KhaiThac_AnNinh.Core.Common;
+using STM_KhaiThac_AnNinh.Core.Logging;
 
 namespace STM_KhaiThac_AnNinh.Forms.Reports.Operations
 {
@@ -57,7 +58,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Operations
             }
             catch (Exception ex)
             {
-                Configuration.logger.Error(ex.ToString());
+                AppLog.Add(LogType.Error, LogModule.UI, "Lỗi trong frmBaoCaoLog_Load", ex);
             }
             cbxUser.SelectedIndex = 0;
             UpdateCount(0);
@@ -93,7 +94,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Operations
             }
             catch (Exception ex)
             {
-                Configuration.logger.Error(ex.ToString());
+                AppLog.Add(LogType.Error, LogModule.UI, "Lỗi trong btnFind_Click", ex);
             }
             finally
             {
@@ -128,7 +129,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Operations
             }
             catch (Exception ex)
             {
-                Configuration.logger.Error(ex.ToString());
+                AppLog.Add(LogType.Error, LogModule.UI, "Lỗi trong baoCaoLogCore", ex);
             }
         }
 

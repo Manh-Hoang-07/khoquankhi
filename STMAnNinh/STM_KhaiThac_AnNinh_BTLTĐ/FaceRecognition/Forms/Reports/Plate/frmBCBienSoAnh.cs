@@ -20,6 +20,7 @@ using STM_KhaiThac_AnNinh.Controls.Panels;
 using STM_KhaiThac_AnNinh.Core.Ui;
 using STM_KhaiThac_AnNinh.Core.Common;
 using STM_KhaiThac_AnNinh.Models.Settings;
+using STM_KhaiThac_AnNinh.Core.Logging;
 
 namespace STM_KhaiThac_AnNinh.Forms.Reports.Plate
 {
@@ -494,7 +495,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Plate
             }
             catch (Exception ex)
             {
-                Configuration.logger.Error(ex.ToString());
+                AppLog.Add(LogType.Error, LogModule.UI, "Lỗi trong btnRunReport_Click", ex);
             }
         }
 
@@ -651,7 +652,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Plate
             catch (Exception ex)
             {
                 picLoadingAnh.Visible = false;
-                Configuration.logger.Error(ex.ToString());
+                AppLog.Add(LogType.Error, LogModule.UI, "Lỗi trong rebindGridForPageChange", ex);
                 MessageBox.Show(Lang.T("Không tải được ảnh biển số từ Elasticsearch: ") + ex.Message);
             }
         }

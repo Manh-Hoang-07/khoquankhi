@@ -15,6 +15,7 @@ using STM_AnNinh.Models.Results;
 using STM_AnNinh.Forms.Records.Alerts;
 using STM_AnNinh.Forms.Reports.Common;
 using STM_AnNinh.Core.Common;
+using STM_AnNinh.Core.Logging;
 
 namespace STM_AnNinh.Forms.Records.Details
 {
@@ -98,7 +99,7 @@ namespace STM_AnNinh.Forms.Records.Details
             }
             catch (Exception ex)
             {
-                Configuration.logger.Error("Hiện ảnh sự kiện biển số lỗi: " + ex.Message);
+                AppLog.Add(LogType.Error, LogModule.UI, "Hiện ảnh sự kiện biển số lỗi", ex);
             }
         }
 
@@ -255,14 +256,13 @@ namespace STM_AnNinh.Forms.Records.Details
                 if (frm.ShowDialog() == DialogResult.OK)
                 {
                     // Sự kiện biển số lưu ở Elasticsearch (không có cột review như khuôn mặt) nên ghi nhận vào log
-                    Configuration.logger.Information("Xac nhan xu ly bien so " + (objectBS != null ? objectBS.BienSo : "") +
-                        ", nguoi xu ly: " + AppState.configs.currentUser.Name + ", ly do: " + frm.LyDo);
+                    AppLog.Add(LogType.Info, LogModule.UI, "Xac nhan xu ly bien so, nguoi xu ly: ly do", data: new { bienSo = (objectBS != null ? objectBS.BienSo : ""), currentUserName = AppState.configs.currentUser.Name, lyDo = frm.LyDo });
                     this.Close();
                 }
             }
             catch (Exception ex)
             {
-                Configuration.logger.Error(ex.ToString());
+                AppLog.Add(LogType.Error, LogModule.UI, "Lỗi trong btnXacNhanXuLy_Click", ex);
             }
             return;
         }
@@ -343,9 +343,9 @@ namespace STM_AnNinh.Forms.Records.Details
                                 AppState.configs.LoadVehicle();
                                 if (checkStatus == 0)
                                 {
-                                    Configuration.logger.Information("Them bien so den: " + frm.PlateNumber);
+                                    AppLog.Add(LogType.Info, LogModule.UI, "Them bien so den", data: new { plateNumber = frm.PlateNumber });
                                 }
-                                else Configuration.logger.Information("Them bien so dac biet: " + frm.PlateNumber);
+                                else AppLog.Add(LogType.Info, LogModule.UI, "Them bien so dac biet", data: new { plateNumber = frm.PlateNumber });
                             }
                         }
                     }
@@ -359,7 +359,7 @@ namespace STM_AnNinh.Forms.Records.Details
             }
             catch (Exception ex)
             {
-                Configuration.logger.Error(ex.ToString());
+                AppLog.Add(LogType.Error, LogModule.UI, "Lỗi trong btnAdd_Click", ex);
                 MessageBox.Show("Không thêm được đối tượng: " + ex.Message, StaticPool.Information, MessageBoxButtons.OK, MessageBoxIcon.Warning);
             }
         }

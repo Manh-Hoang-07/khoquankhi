@@ -25,6 +25,7 @@ using STM_KhaiThac_AnNinh.Core.Security;
 using STM_KhaiThac_AnNinh.Core.Ui;
 using STM_KhaiThac_AnNinh.Core.Common;
 using STM_KhaiThac_AnNinh.Models.Settings;
+using STM_KhaiThac_AnNinh.Core.Logging;
 
 namespace STM_KhaiThac_AnNinh.Forms.Employees
 {
@@ -472,7 +473,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Employees
             catch (Exception ex)
             {
                 MessageBox.Show(ex.ToString());
-                Configuration.logger.Error(ex.ToString());
+                AppLog.Add(LogType.Error, LogModule.UI, "Lỗi trong btnFind_Click", ex);
             }
         }
 
@@ -520,7 +521,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Employees
             }
             catch (Exception ex)
             {
-                Configuration.logger.Error(ex.ToString());
+                AppLog.Add(LogType.Error, LogModule.UI, "Lỗi trong hienNhanVienMoiThem", ex);
             }
         }
 
@@ -585,7 +586,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Employees
             }
             catch (Exception ex)
             {
-                Configuration.logger.Error(ex.ToString());
+                AppLog.Add(LogType.Error, LogModule.UI, "Lỗi trong hienNhanVienSua", ex);
             }
         }
 
@@ -648,7 +649,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Employees
             catch (Exception ex)
             {
                 MessageBox.Show(ex.ToString());
-                Configuration.logger.Error(ex.ToString());
+                AppLog.Add(LogType.Error, LogModule.UI, "Lỗi trong rebindGridForPageChangeCore", ex);
             }
         }
 
@@ -789,7 +790,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Employees
             }
             catch (Exception ex)
             {
-                Configuration.logger.Error(ex.ToString());
+                AppLog.Add(LogType.Error, LogModule.UI, "Lỗi trong taiDuLieuTuSQL_Worker_RunWorkerCompleted", ex);
             }
         }
 
@@ -932,7 +933,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Employees
             }
             catch (Exception ex)
             {
-                Configuration.logger.Error(ex.ToString());
+                AppLog.Add(LogType.Error, LogModule.UI, "Lỗi trong DongBoDuLieuDoiTuongVaoElastic", ex);
             }
         }
 
@@ -984,7 +985,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Employees
             }
             catch (Exception ex)
             {
-                Configuration.logger.Error(ex.ToString());
+                AppLog.Add(LogType.Error, LogModule.UI, "Lỗi trong btnDoiTenNhom_Click", ex);
             }
         }
     }

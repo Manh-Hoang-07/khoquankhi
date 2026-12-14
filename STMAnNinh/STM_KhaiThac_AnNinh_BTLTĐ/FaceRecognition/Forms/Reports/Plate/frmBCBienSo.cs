@@ -35,6 +35,7 @@ using STM_KhaiThac_AnNinh.Forms.Reports.Common;
 using STM_KhaiThac_AnNinh.Forms.Reports.Security;
 using STM_KhaiThac_AnNinh.Core.Common;
 using STM_KhaiThac_AnNinh.Models.Settings;
+using STM_KhaiThac_AnNinh.Core.Logging;
 
 
 namespace STM_KhaiThac_AnNinh.Forms.Reports.Plate
@@ -185,7 +186,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Plate
             }
             catch (Exception ex)
             {
-                Configuration.logger.Error(ex.ToString());
+                AppLog.Add(LogType.Error, LogModule.UI, "Lỗi trong dataGridView1_CellClick", ex);
             }
         }
 
@@ -208,7 +209,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Plate
             }
             catch (Exception ex)
             {
-                Configuration.logger.Error(ex.ToString());
+                AppLog.Add(LogType.Error, LogModule.UI, "Lỗi trong dataGridView1_KeyUp", ex);
             }
         }
 
@@ -223,7 +224,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Plate
             }
             catch (Exception ex)
             {
-                Configuration.logger.Error(ex.ToString());
+                AppLog.Add(LogType.Error, LogModule.UI, "Lỗi trong dataGridView1_KeyDown", ex);
             }
         }
 
@@ -550,7 +551,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Plate
             }
             catch (Exception ex)
             {
-                Configuration.logger.Error(ex.ToString());
+                AppLog.Add(LogType.Error, LogModule.UI, "Lỗi trong btnFind_Click", ex);
             }
         }
 
@@ -615,7 +616,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Plate
             }
             catch (Exception ex)
             {
-                Configuration.logger.Error(ex.ToString());
+                AppLog.Add(LogType.Error, LogModule.UI, "Lỗi trong timkiemWorker_DoWork", ex);
                 AppState.configs.SetControlPropertyValue(lblTongSo, "Text", Lang.T("Lỗi tìm kiếm Elasticsearch, xem log"));
             }
         }
@@ -682,7 +683,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Plate
             }
             catch (Exception ex)
             {
-                Configuration.logger.Error(ex.ToString());
+                AppLog.Add(LogType.Error, LogModule.UI, "Lỗi trong TaiTrangHienTai", ex);
                 MessageBox.Show(Lang.T("Không tải được trang từ Elasticsearch: ") + ex.Message);
             }
             finally
@@ -941,7 +942,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Plate
             catch (Exception ex)
             {
                 Console.WriteLine(ex);
-                Configuration.logger.Error(ex.ToString());
+                AppLog.Add(LogType.Error, LogModule.UI, "Lỗi trong rebindGridForPageChangeCore", ex);
             }
         }
 
@@ -955,7 +956,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Plate
             }
             catch (Exception ex)
             {
-                Configuration.logger.Error(ex.ToString());
+                AppLog.Add(LogType.Error, LogModule.UI, "Lỗi trong pager_PageRequested", ex);
             }
         }
 
@@ -1206,7 +1207,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Plate
             catch (Exception ex)
             {
                 MessageBox.Show(ex.ToString());
-                Configuration.logger.Error(ex.ToString());
+                AppLog.Add(LogType.Error, LogModule.UI, "Lỗi trong hienThongTin", ex);
             }
         }
 
@@ -1245,7 +1246,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Plate
             }
             catch (Exception ex)
             {
-                Configuration.logger.Error(ex.ToString());
+                AppLog.Add(LogType.Error, LogModule.UI, "Lỗi trong resetThongTin", ex);
             }
         }
 
@@ -1444,7 +1445,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Plate
             catch (Exception ex)
             {
                 MessageBox.Show(ex.ToString());
-                Configuration.logger.Error(ex.ToString());
+                AppLog.Add(LogType.Error, LogModule.UI, "Lỗi trong btnXuatExcell_Click", ex);
             }
         }
 
@@ -1644,7 +1645,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Plate
                 }
                 catch (Exception ex)
                 {
-                    Configuration.logger.Error(ex.ToString());
+                    AppLog.Add(LogType.Error, LogModule.UI, "Lỗi trong ChayLoadTatCaThongTin", ex);
                 }
             };
             Task task = new Task(myaction);
@@ -1717,7 +1718,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Plate
             catch (Exception ex)
             {
                 MessageBox.Show(ex.ToString());
-                Configuration.logger.Error(ex.ToString());
+                AppLog.Add(LogType.Error, LogModule.UI, "Lỗi trong cmiSuaBienSo_Click", ex);
             }
         }
 
@@ -1777,7 +1778,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Plate
             }
             catch (Exception ex)
             {
-                Configuration.logger.Error(ex.ToString());
+                AppLog.Add(LogType.Error, LogModule.UI, "Lỗi trong cmiXoaDuLieu_Click", ex);
             }
         }
 
@@ -1828,7 +1829,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Plate
             }
             catch (Exception ex)
             {
-                Configuration.logger.Error(ex.ToString());
+                AppLog.Add(LogType.Error, LogModule.UI, "Lỗi trong btnLayLaiDuLieu_Click", ex);
             }
         }
 
@@ -1872,7 +1873,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Plate
             }
             catch (Exception ex)
             {
-                Configuration.logger.Error(ex.ToString());
+                AppLog.Add(LogType.Error, LogModule.UI, "Lỗi trong OpenDetail", ex);
                 MessageBox.Show(this, ex.Message);
             }
         }
@@ -2018,7 +2019,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Plate
             }
             catch (Exception ex)
             {
-                Configuration.logger.Error(ex.ToString());
+                AppLog.Add(LogType.Error, LogModule.UI, "Lỗi trong picBienSo_Click", ex);
             }
         }
 
@@ -2043,7 +2044,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Plate
             }
             catch (Exception ex)
             {
-                Configuration.logger.Error(ex.ToString());
+                AppLog.Add(LogType.Error, LogModule.UI, "Lỗi trong btnCopyAnh_Click", ex);
             }
         }
 
@@ -2068,7 +2069,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Plate
             }
             catch (Exception ex)
             {
-                Configuration.logger.Error(ex.ToString());
+                AppLog.Add(LogType.Error, LogModule.UI, "Lỗi trong btnCopyAnhGoc_Click", ex);
             }
         }
 
@@ -2393,7 +2394,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Plate
             catch (Exception ex)
             {
                 MessageBox.Show(ex.ToString());
-                Configuration.logger.Error(ex.ToString());
+                AppLog.Add(LogType.Error, LogModule.UI, "Lỗi trong btnPDF_Click", ex);
             }
         }
 

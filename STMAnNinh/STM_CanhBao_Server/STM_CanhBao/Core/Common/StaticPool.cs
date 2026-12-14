@@ -14,25 +14,5 @@ namespace STM_CanhBao.Core.Common
         public static string activationKey = "";
         public static string productKey = "";
         public static bool isDemo = false;
-        public static void SaveToLogFile_AppUnhandle(string logEvent)
-        {
-            try
-            {
-                string pathFile = Path.GetDirectoryName(Application.ExecutablePath);
-                pathFile += @"\logs\AppUnhandle_" + DateTime.Now.ToString("yyyyMMdd") + ".txt";
-
-                using (StreamWriter writer = new StreamWriter(pathFile, true))
-                { //false means: textfile is overwritten
-                    writer.WriteLine();
-                    writer.Write("Date: " + DateTime.Now.ToString("dd/MM/yyyy") + " - " + "Time: " + DateTime.Now.ToString("HH:mm:ss") + " - " + "Message: " + logEvent);
-                    writer.WriteLine();
-                }
-            }
-            catch
-            {
-
-            }
-        }
-
     }
 }

@@ -5,6 +5,7 @@ using Nest;
 using STM_AnNinh.Core;
 using STM_AnNinh.Core.Reports;
 using STM_AnNinh.Models.Results;
+using STM_AnNinh.Core.Logging;
 
 namespace STM_AnNinh.Data.Repository
 {
@@ -70,7 +71,7 @@ namespace STM_AnNinh.Data.Repository
             if (!cat.IsValid)
             {
                 // chi tiết đầy đủ chỉ ghi log; người dùng chỉ cần biết nguyên nhân và chỗ sửa
-                Configuration.logger.Error("Không đọc được danh sách index biển số: " + cat.DebugInformation);
+                AppLog.Add(LogType.Error, LogModule.Db, "Không đọc được danh sách index biển số", data: new { debugInformation = cat.DebugInformation });
                 string reason = cat.OriginalException != null ? cat.OriginalException.GetBaseException().Message : (cat.ServerError != null ? cat.ServerError.ToString() : "");
                 throw new InvalidOperationException(string.Format(ReportText.T(
                     "Không kết nối được Elasticsearch ({0}).\nKiểm tra Elasticsearch đã chạy chưa, và địa chỉ trong Hệ thống > Kết nối CSDL.\n\nChi tiết: {1}",

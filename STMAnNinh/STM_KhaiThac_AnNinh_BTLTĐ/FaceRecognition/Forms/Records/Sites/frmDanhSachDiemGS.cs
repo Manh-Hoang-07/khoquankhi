@@ -6,6 +6,7 @@ using STM_KhaiThac_AnNinh.Models.Domain;
 using STM_KhaiThac_AnNinh.Controls.Common;
 using STM_KhaiThac_AnNinh.Core.Security;
 using STM_KhaiThac_AnNinh.Core.Common;
+using STM_KhaiThac_AnNinh.Core.Logging;
 
 namespace STM_KhaiThac_AnNinh.Forms.Records.Sites
 {
@@ -126,7 +127,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Records.Sites
                     {
                         isCoThayDoi = true;
                         DisplayDiemGiamSat(true);
-                        Configuration.logger.Information("Them diem giam sat: " + frm.DiemGiamSat.TenDiemGS);
+                        AppLog.Add(LogType.Info, LogModule.UI, "Them diem giam sat", data: new { tenDiemGS = frm.DiemGiamSat.TenDiemGS });
                     }
                     break;
                 }

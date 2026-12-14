@@ -22,6 +22,7 @@ using STM_KhaiThac_AnNinh.Core.Ui;
 using STM_KhaiThac_AnNinh.Forms.Records.Alerts;
 using STM_KhaiThac_AnNinh.Forms.Reports.Common;
 using STM_KhaiThac_AnNinh.Core.Common;
+using STM_KhaiThac_AnNinh.Core.Logging;
 
 namespace STM_KhaiThac_AnNinh.Forms.Records.Details
 {
@@ -85,7 +86,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Records.Details
             }
             catch (Exception ex)
             {
-                Configuration.logger.Error("Hiện ảnh sự kiện biển số lỗi: " + ex.Message);
+                AppLog.Add(LogType.Error, LogModule.UI, "Hiện ảnh sự kiện biển số lỗi", ex);
             }
         }
 
@@ -190,7 +191,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Records.Details
             }
             catch (Exception ex)
             {
-                Configuration.logger.Error(ex.ToString());
+                AppLog.Add(LogType.Error, LogModule.UI, "Lỗi trong btnCopyAnh_Click", ex);
             }
         }
 
@@ -304,7 +305,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Records.Details
             catch (Exception ex)
             {
                 MessageBox.Show(ex.ToString());
-                Configuration.logger.Error(ex.ToString());
+                AppLog.Add(LogType.Error, LogModule.UI, "Lỗi trong btnXacNhanXuLy_Click", ex);
             }
             this.Close();
         }
@@ -391,9 +392,9 @@ namespace STM_KhaiThac_AnNinh.Forms.Records.Details
                                 AppState.configs.LoadVehicle();
                                 if (checkStatus == 0)
                                 {
-                                    Configuration.logger.Information("Them bien so den: " + frm.PlateNumber);
+                                    AppLog.Add(LogType.Info, LogModule.UI, "Them bien so den", data: new { plateNumber = frm.PlateNumber });
                                 }
-                                else Configuration.logger.Information("Them bien so dac biet: " + frm.PlateNumber);
+                                else AppLog.Add(LogType.Info, LogModule.UI, "Them bien so dac biet", data: new { plateNumber = frm.PlateNumber });
                             }
                         }
                     }
@@ -407,7 +408,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Records.Details
             }
             catch (Exception ex)
             {
-                Configuration.logger.Error(ex.ToString());
+                AppLog.Add(LogType.Error, LogModule.UI, "Lỗi trong RegisterPlate", ex);
             }
         }
     }

@@ -13,6 +13,7 @@ using STM_AnNinh.Models.AI;
 using STM_AnNinh.Controls.Common;
 using STM_AnNinh.Forms.Records.Details;
 using STM_AnNinh.Core.Common;
+using STM_AnNinh.Core.Logging;
 
 namespace STM_AnNinh.Controls.Panels
 {
@@ -150,7 +151,7 @@ namespace STM_AnNinh.Controls.Panels
             }
             catch (Exception ex)
             {
-                Configuration.logger.Error(ex.ToString());
+                AppLog.Add(LogType.Error, LogModule.UI, "Lỗi trong pictureBoxFaceImage_Click", ex);
             }
         }
     }

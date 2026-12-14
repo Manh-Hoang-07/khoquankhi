@@ -2,6 +2,7 @@ using System;
 using System.Runtime.InteropServices;
 using SilverSea.Video.Tools;
 using STM_AnNinh.Core;
+using STM_AnNinh.Core.Logging;
 
 namespace STM_AnNinh.Cameras.Support
 {
@@ -47,7 +48,7 @@ namespace STM_AnNinh.Cameras.Support
                     // H264 với bộ giải mã mặc định dùng ActiveX; máy chưa cài thì chuyển sang FFmpeg
                     if (ex.ErrorCode != unchecked((int)0x80040154) || camera.UsingPlugins == GiaiMaFFmpeg)
                         throw;
-                    Configuration.logger.Information("CAM " + camera.ID + ": máy chưa cài trình phát ActiveX, dùng FFmpeg");
+                    AppLog.Add(LogType.Info, LogModule.Camera, "máy chưa cài trình phát ActiveX, dùng FFmpeg", data: new { cameraId = camera.ID });
                     camera.UsingPlugins = GiaiMaFFmpeg;
                     camera.Start();
                 }
@@ -68,7 +69,7 @@ namespace STM_AnNinh.Cameras.Support
             }
             catch (Exception ex)
             {
-                Configuration.logger.Error("CAM " + camera.ID + ": đóng kết nối chuyển tiếp lỗi: " + ex.ToString());
+                AppLog.Add(LogType.Error, LogModule.Camera, "đóng kết nối chuyển tiếp lỗi", ex, new { cameraId = camera.ID });
             }
         }
 

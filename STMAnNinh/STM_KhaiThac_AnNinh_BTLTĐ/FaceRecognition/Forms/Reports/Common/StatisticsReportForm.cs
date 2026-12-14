@@ -12,6 +12,7 @@ using STM_KhaiThac_AnNinh.Core.Reports.Export;
 using STM_KhaiThac_AnNinh.Data.Repository;
 using STM_KhaiThac_AnNinh.Core.Security;
 using STM_KhaiThac_AnNinh.Core.Common;
+using STM_KhaiThac_AnNinh.Core.Logging;
 
 namespace STM_KhaiThac_AnNinh.Forms.Reports.Common
 {
@@ -195,7 +196,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Common
             }
             catch (Exception ex)
             {
-                Configuration.logger.Error("Báo cáo thống kê: không đọc được danh sách camera: " + ex);
+                AppLog.Add(LogType.Error, LogModule.UI, "Báo cáo thống kê: không đọc được danh sách camera", ex);
             }
         }
 
@@ -341,7 +342,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Common
 
         void ShowError(Exception ex)
         {
-            Configuration.logger.Error("Báo cáo thống kê: " + ex);
+            AppLog.Add(LogType.Error, LogModule.UI, "Báo cáo thống kê", ex);
             lblStatus.Text = ReportText.T("Lỗi: ", "Error: ") + ex.Message;
             MessageBox.Show(this, ReportText.T("Không lấy được số liệu thống kê:\n", "Could not compute the statistics:\n") + ex.Message,
                 StaticPool.Information, MessageBoxButtons.OK, MessageBoxIcon.Warning);

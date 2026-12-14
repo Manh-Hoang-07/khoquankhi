@@ -40,6 +40,7 @@ using STM_AnNinh.Forms.Records.Sites;
 using STM_AnNinh.Forms.Setup.General;
 using STM_AnNinh.Forms.Setup.Devices;
 using STM_AnNinh.Core.Common;
+using STM_AnNinh.Core.Logging;
 
 #endregion
 
@@ -92,7 +93,7 @@ namespace STM_AnNinh.Forms.Main
             catch (Exception ex)
             {
                 // lỗi khi mở form cấu hình: ghi log và báo để không bị "bấm không thấy gì"
-                Configuration.logger.Error("Mở form cấu hình hệ thống lỗi: " + ex.ToString());
+                AppLog.Add(LogType.Error, LogModule.UI, "Mở form cấu hình hệ thống lỗi", ex);
                 MessageBox.Show("Không mở được form cấu hình hệ thống:\r\n" + ex.ToString(), "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
             finally
@@ -160,13 +161,13 @@ namespace STM_AnNinh.Forms.Main
             if (!doiKetNoi)
             {
                 DatabaseBootstrap.UpdateCurrent(moi);
-                Configuration.logger.Information("Đã lưu cấu hình CSDL (không đổi kết nối)");
+                AppLog.Add(LogType.Info, LogModule.UI, "Đã lưu cấu hình CSDL (không đổi kết nối)");
                 MessageBox.Show(this, "Đã lưu cấu hình.\nThông số nhận dạng và ElasticSearch áp dụng đầy đủ sau khi khởi động lại phần mềm.",
                     "Cấu hình CSDL", MessageBoxButtons.OK, MessageBoxIcon.Information);
                 return;
             }
 
-            Configuration.logger.Information("Đã đổi kết nối CSDL / máy xử lý: " + moi.Host + ":" + moi.Port + "/" + moi.Database + ", máy " + moi.MachineId);
+            AppLog.Add(LogType.Info, LogModule.UI, "Đã đổi kết nối CSDL / máy xử lý", data: new { host = moi.Host, port = moi.Port, database = moi.Database, machineId = moi.MachineId });
             if (MessageBox.Show(this, "Đã lưu cấu hình kết nối mới.\nPhần mềm cần khởi động lại để dùng CSDL / máy xử lý mới.\n\nKhởi động lại ngay?",
                     "Cấu hình CSDL", MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.Yes)
             {
@@ -183,7 +184,7 @@ namespace STM_AnNinh.Forms.Main
             }
             catch (Exception ex)
             {
-                Configuration.logger.Error("Mở danh mục máy xử lý lỗi: " + ex);
+                AppLog.Add(LogType.Error, LogModule.UI, "Mở danh mục máy xử lý lỗi", ex);
                 MessageBox.Show(this, "Không mở được danh mục máy xử lý:\r\n" + ex.Message, "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
@@ -221,7 +222,7 @@ namespace STM_AnNinh.Forms.Main
             if (frm.ShowDialog() == DialogResult.OK)
             {
                 MessageBox.Show(StaticPool.language != "en-US" ? "Đã đổi mật khẩu thành công." : "Password changed successfully.", StaticPool.Information, MessageBoxButtons.OK, MessageBoxIcon.Information);
-                Configuration.logger.Information("Change Password");
+                AppLog.Add(LogType.Info, LogModule.UI, "Change Password");
             }
         }
         #endregion
@@ -235,7 +236,7 @@ namespace STM_AnNinh.Forms.Main
             {
                 Login(AppState.configs.currentUser);
 
-                Configuration.logger.Information("Login: " + AppState.configs.currentUser.Name);
+                AppLog.Add(LogType.Info, LogModule.UI, "Login", data: new { currentUserName = AppState.configs.currentUser.Name });
             }
         }
         #endregion
@@ -355,7 +356,7 @@ namespace STM_AnNinh.Forms.Main
             AppState.configs.LoadUsers();
             Login(null);
 
-            Configuration.logger.Information("Logout: " + AppState.configs.currentUser.Name);
+            AppLog.Add(LogType.Info, LogModule.UI, "Logout", data: new { currentUserName = AppState.configs.currentUser.Name });
 
             AppState.configs.currentUser = null;
             miLogin_Click(null, null);
@@ -527,7 +528,7 @@ namespace STM_AnNinh.Forms.Main
             if (frm.ShowDialog() == DialogResult.OK)
             {
                 SilverSeaMessageBox.Show(StaticPool.language != "en-US" ? "Đã đổi mật khẩu thành công." : "Password changed successfully.", StaticPool.Information, MessageBoxButtons.OK, MessageBoxIcon.Information);
-                Configuration.logger.Information("Change Password");
+                AppLog.Add(LogType.Info, LogModule.UI, "Change Password");
             }
         }
 

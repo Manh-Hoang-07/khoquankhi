@@ -1,4 +1,5 @@
 ﻿using System;
+using STM_CanhBao.Core.Logging;
 using System.Collections.Generic;
 using System.Linq;
 using System.Windows.Forms;
@@ -19,6 +20,8 @@ namespace STM_CanhBao
         [STAThread]
         static void Main()
         {
+            AppLog.Init();
+            AppLog.Add(LogType.Info, LogModule.App, "Khởi động chương trình", data: new { version = Application.ProductVersion, machine = Environment.MachineName });
             // ngôn ngữ giao diện cho mọi luồng (form tạo ở luồng nền không lấy ngôn ngữ Windows)
             System.Globalization.CultureInfo.DefaultThreadCurrentUICulture = new System.Globalization.CultureInfo(StaticPool.language);
             System.Threading.Thread.CurrentThread.CurrentUICulture = new System.Globalization.CultureInfo(StaticPool.language);
@@ -74,7 +77,7 @@ namespace STM_CanhBao
             {
                 Exception ex = (Exception)e.ExceptionObject;
                 Console.WriteLine(ex);
-                StaticPool.SaveToLogFile_AppUnhandle(ex.Message + "\n" + ex.StackTrace);
+                AppLog.Add(LogType.Fatal, LogModule.App, "Lỗi không được bắt, chương trình sập", ex);
             }
             finally
             {
@@ -85,7 +88,7 @@ namespace STM_CanhBao
             try
             {
                 Console.WriteLine(e);
-                StaticPool.SaveToLogFile_AppUnhandle(e.Exception.Message + "\n" + e.Exception.StackTrace);
+                AppLog.Add(LogType.Error, LogModule.UI, "Lỗi không được bắt trên luồng giao diện", e.Exception);
             }
             finally
             {

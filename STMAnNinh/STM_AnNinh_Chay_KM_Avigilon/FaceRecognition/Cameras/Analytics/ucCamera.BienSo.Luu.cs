@@ -33,6 +33,7 @@ using STM_AnNinh.Models.AI;
 using STM_AnNinh.Models.Domain;
 using STM_AnNinh.Models.Results;
 using STM_AnNinh.Core.Common;
+using STM_AnNinh.Core.Logging;
 
 namespace STM_AnNinh.Cameras
 {
@@ -58,7 +59,7 @@ namespace STM_AnNinh.Cameras
                 }
                 catch (Exception ex)
                 {
-                    LogError("CAM: " + currentCamera.ID + "-" + currentCamera.Name + ", SaveBSDatabaseWorker: " + ex.ToString());
+                    AppLog.Add(LogType.Error, LogModule.AI, "Lỗi SaveBSDatabaseWorker", ex, new { cameraId = currentCamera.ID, cameraName = currentCamera.Name });
                 }
             }
         }
@@ -315,12 +316,12 @@ namespace STM_AnNinh.Cameras
                 }
                 else
                 {
-                    LogError("CAM: " + currentCamera.ID + "-" + currentCamera.Name + ", LuuThongTinBS error: " + "objectLuuSQL is NULL");
+                    AppLog.Add(LogType.Error, LogModule.AI, "LuuThongTinBS error: objectLuuSQL is NULL", data: new { cameraId = currentCamera.ID, cameraName = currentCamera.Name });
                 }
             }
             catch (Exception ex)
             {
-                LogError("CAM: " + currentCamera.ID + "-" + currentCamera.Name + ", LuuThongTinBS error: " + ex.ToString());
+                AppLog.Add(LogType.Error, LogModule.AI, "Lỗi LuuThongTinBS", ex, new { cameraId = currentCamera.ID, cameraName = currentCamera.Name });
             }
         }
         private void NhanDangMauXe_DauDuoi(string pathAnhLoaiXe, ref string MauXe, ref string DauXeDuoiXe)
@@ -373,7 +374,7 @@ namespace STM_AnNinh.Cameras
             }
             catch (Exception ex)
             {
-                Configuration.logger.Error(ex.ToString());
+                AppLog.Add(LogType.Error, LogModule.AI, "Lỗi trong NhanDangMauXe_DauDuoi", ex);
             }
         }
         /// <summary>Biển số đối chiếu thành công với danh sách biển số cảnh báo: xếp vào hàng đợi gửi thông báo (Email / Zalo / SMS). Không làm chậm luồng lưu biển số.</summary>
@@ -397,7 +398,7 @@ namespace STM_AnNinh.Cameras
                 }
                 catch (Exception ex)
                 {
-                    Configuration.logger.Error("Xếp thông báo biển số: " + ex.Message);
+                    AppLog.Add(LogType.Error, LogModule.AI, "Xếp thông báo biển số", ex);
                 }
             });
         }
@@ -488,7 +489,7 @@ namespace STM_AnNinh.Cameras
             }
             catch (Exception ex)
             {
-                LogError("CAM: " + currentCamera.ID + "-" + currentCamera.Name + ", LuuBienSoLienTuc error: " + ex.ToString());
+                AppLog.Add(LogType.Error, LogModule.AI, "Lỗi LuuBienSoLienTuc", ex, new { cameraId = currentCamera.ID, cameraName = currentCamera.Name });
             }
         }
 
@@ -532,7 +533,7 @@ namespace STM_AnNinh.Cameras
             }
             catch (Exception ex)
             {
-                LogError("CAM: " + currentCamera.ID + "-" + currentCamera.Name + ", LuuBienSoLienTuc error: " + ex.ToString());
+                AppLog.Add(LogType.Error, LogModule.AI, "Lỗi LuuBienSoLienTuc", ex, new { cameraId = currentCamera.ID, cameraName = currentCamera.Name });
             }
         }
 

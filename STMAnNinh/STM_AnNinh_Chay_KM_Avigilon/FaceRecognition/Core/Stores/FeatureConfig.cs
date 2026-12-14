@@ -4,6 +4,7 @@ using System.Text;
 using System.Windows.Forms;
 using Newtonsoft.Json;
 using STM_AnNinh.Core.Common;
+using STM_AnNinh.Core.Logging;
 
 namespace STM_AnNinh.Core.Stores
 {
@@ -77,9 +78,9 @@ namespace STM_AnNinh.Core.Stores
 
             Directory.CreateDirectory(Path.GetDirectoryName(path));
             File.Copy(old, path);
-            StaticPool.SaveToLogFile("Đã chuyển " + old + " sang " + path);
+            AppLog.Add(LogType.Info, LogModule.App, "Đã chuyển file chức năng sang vị trí mới", data: new { from = old, to = path });
             try { File.Delete(old); }
-            catch (Exception ex) { StaticPool.SaveToLogFile("Không xóa được " + old + ": " + ex.Message); }
+            catch (Exception ex) { AppLog.Add(LogType.Warning, LogModule.App, "Không xóa được file cũ", ex, new { file = old }); }
         }
 
         /// <summary>
@@ -95,7 +96,7 @@ namespace STM_AnNinh.Core.Stores
                 if (!File.Exists(path))
                 {
                     Save(FeatureConfig.FromStaticPool());
-                    StaticPool.SaveToLogFile("Đã tạo " + path + " từ giá trị mặc định");
+                    AppLog.Add(LogType.Info, LogModule.App, "Đã tạo từ giá trị mặc định", data: new { path = path });
                     return;
                 }
 
@@ -103,11 +104,11 @@ namespace STM_AnNinh.Core.Stores
                 var cfg = FeatureConfig.FromStaticPool();
                 JsonConvert.PopulateObject(File.ReadAllText(path, Encoding.UTF8), cfg);
                 cfg.ApplyToStaticPool();
-                StaticPool.SaveToLogFile("Chức năng AI theo " + path);
+                AppLog.Add(LogType.Info, LogModule.App, "Chức năng AI theo", data: new { path = path });
             }
             catch (Exception ex)
             {
-                StaticPool.SaveToLogFile("Đọc features.json lỗi, dùng mặc định: " + ex.Message);
+                AppLog.Add(LogType.Warning, LogModule.App, "Đọc features.json lỗi, dùng mặc định", ex);
             }
         }
 

@@ -11,6 +11,7 @@ using STM_AnNinh.Core;
 using STM_AnNinh.Forms.Main;
 using STM_AnNinh.Models.Users;
 using STM_AnNinh.Core.Common;
+using STM_AnNinh.Core.Logging;
 
 namespace STM_AnNinh.Forms.Admin
 {
@@ -31,7 +32,7 @@ namespace STM_AnNinh.Forms.Admin
                 label4.Text = "Role";
                 label5.Text = "Description";
                 lblQuyen.Text = "Permissions of the role";
-                lblHint.Text = "view only, change them in Role management";
+                lblHint.Text = "view only";
                 btnOK.Text = "Save";
                 btnCancel.Text = "Cancel";
             }
@@ -71,7 +72,7 @@ namespace STM_AnNinh.Forms.Admin
             }
             catch (Exception ex)
             {
-                Configuration.logger.Error(ex.ToString());
+                AppLog.Add(LogType.Error, LogModule.UI, "Lỗi trong frmUser_Load", ex);
             }
         }
 

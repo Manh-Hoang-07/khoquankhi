@@ -12,6 +12,7 @@ using STM_KhaiThac_AnNinh.Core;
 using STM_KhaiThac_AnNinh.Models.Domain;
 using STM_KhaiThac_AnNinh.Models.Mqtt;
 using STM_KhaiThac_AnNinh.Core.Common;
+using STM_KhaiThac_AnNinh.Core.Logging;
 
 namespace STM_KhaiThac_AnNinh.Controls.Devices
 {
@@ -33,6 +34,24 @@ namespace STM_KhaiThac_AnNinh.Controls.Devices
             }
         }
 
+        // Thẻ rộng đúng bằng cột chứa nó (FlowLayoutPanel không tự kéo giãn control con)
+        Control fittedParent;
+
+        protected override void OnParentChanged(EventArgs e)
+        {
+            base.OnParentChanged(e);
+            if (fittedParent != null) fittedParent.ClientSizeChanged -= FitWidth;
+            fittedParent = Parent;
+            if (fittedParent == null) return;
+            fittedParent.ClientSizeChanged += FitWidth;
+            FitWidth(fittedParent, e);
+        }
+
+        void FitWidth(object sender, EventArgs e)
+        {
+            int width = fittedParent.ClientSize.Width - Margin.Horizontal;
+            if (width > 0 && width != Width) Width = width;
+        }
         public MayTinhControl_Client()
         {
             InitializeComponent();
@@ -59,7 +78,7 @@ namespace STM_KhaiThac_AnNinh.Controls.Devices
             }
             catch (Exception ex)
             {
-                Configuration.logger.Error(ex.ToString());
+                AppLog.Add(LogType.Error, LogModule.UI, "Lỗi trong timer1_Tick", ex);
             }
         }
 
@@ -138,7 +157,7 @@ namespace STM_KhaiThac_AnNinh.Controls.Devices
                 }
                 catch (Exception ex)
                 {
-                    Configuration.logger.Error(ex.ToString());
+                    AppLog.Add(LogType.Error, LogModule.UI, "Lỗi trong LayThongTinTuMQTTWorker_DoWork", ex);
                 }
             }
         }

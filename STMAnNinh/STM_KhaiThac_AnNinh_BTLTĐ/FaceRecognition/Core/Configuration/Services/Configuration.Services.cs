@@ -39,6 +39,7 @@ using STM_KhaiThac_AnNinh.Core.Live;
 using STM_KhaiThac_AnNinh.Core.Security;
 using STM_KhaiThac_AnNinh.Core.Stores;
 using STM_KhaiThac_AnNinh.Core.Common;
+using STM_KhaiThac_AnNinh.Core.Logging;
 
 namespace STM_KhaiThac_AnNinh.Core
 {
@@ -70,7 +71,7 @@ namespace STM_KhaiThac_AnNinh.Core
                 error = Lang.T("Không tạo được kết nối Elasticsearch: ") + ex.Message;
             }
 
-            if (error != null) logger.Error(error);
+            if (error != null) AppLog.Add(LogType.Error, LogModule.App, "Lỗi kết nối Elasticsearch", data: new { error = error });
             return clientES != null;
         }
         #endregion
@@ -176,7 +177,7 @@ namespace STM_KhaiThac_AnNinh.Core
             }
             catch (Exception ex)
             {
-                logger.Information(ex.ToString());
+                AppLog.Add(LogType.Info, LogModule.App, "Lỗi trong LoadTenCamAnNinh", ex);
             }
             return listTen;
         }
@@ -199,14 +200,14 @@ namespace STM_KhaiThac_AnNinh.Core
                 DataRow dtr = (dt != null && dt.Rows.Count > 0) ? dt.Rows[0] : null;
                 if (dtr == null)
                 {
-                    logger.Warning("[XemVideo] Không có file ghi hình cho điểm GS {Cam} ({Ten}) lúc {At}", maSoDiemGS, tenCamera, thoiDiemSuKien);
+                    AppLog.Add(LogType.Warning, LogModule.App, "[XemVideo] Không có file ghi hình cho điểm giám sát", data: new { siteCode = maSoDiemGS, camera = tenCamera, at = thoiDiemSuKien });
                     MessageBox.Show(Lang.T("Không có file ghi hình của camera này tại thời điểm ") + thoiDiemSuKien.ToString("dd/MM/yyyy HH:mm:ss") + ".", "Xem video", MessageBoxButtons.OK, MessageBoxIcon.Information);
                     return;
                 }
                 DateTime batDauFile = Convert.ToDateTime(dtr["CreationTime"].ToString());
                 DateTime ketThucFile = Convert.ToDateTime(dtr["LastWriteTime"].ToString());
                 double delta = (thoiDiemSuKien - batDauFile).TotalSeconds;
-                logger.Information("[XemVideo] file={File}, bắt đầu {C:HH:mm:ss}, ghi xong {L:HH:mm:ss}, sự kiện {E:HH:mm:ss} (giây {D:0})", dtr["Location"], batDauFile, ketThucFile, thoiDiemSuKien, delta);
+                AppLog.Add(LogType.Info, LogModule.App, "[XemVideo] Tìm thấy file ghi hình", data: new { file = dtr["Location"].ToString(), start = batDauFile, end = ketThucFile, eventAt = thoiDiemSuKien, second = delta });
                 if (thoiDiemSuKien > ketThucFile.AddSeconds(3))
                 {
                     MessageBox.Show(Lang.T("Đoạn ghi hình chứa sự kiện lúc ") + thoiDiemSuKien.ToString("HH:mm:ss") + Lang.T(" chưa được lưu (file gần nhất chỉ ghi tới ") + ketThucFile.ToString("HH:mm:ss") + Lang.T("). File ghi hình 15 phút một file, hãy thử lại sau khi file đó ghi xong."), "Xem video", MessageBoxButtons.OK, MessageBoxIcon.Information);
@@ -216,7 +217,7 @@ namespace STM_KhaiThac_AnNinh.Core
             }
             catch (Exception ex)
             {
-                logger.Error(ex, "[XemVideo] Lỗi khi xem video");
+                AppLog.Add(LogType.Error, LogModule.App, "[XemVideo] Lỗi khi xem video", ex);
                 MessageBox.Show(ex.Message, "Xem video", MessageBoxButtons.OK, MessageBoxIcon.Warning);
             }
         }
@@ -235,7 +236,7 @@ namespace STM_KhaiThac_AnNinh.Core
                 STM_KhaiThac_AnNinh.Models.Domain.DiemGS diemGs = idGiamSat > 0 ? diemGSs.GetDiemGiamSatByMaSoDiemGS(idGiamSat) : null;
                 if (diemGs == null && !string.IsNullOrWhiteSpace(tenCamera)) diemGs = diemGSs.GetDiemGiamSatByTenDiemGS(tenCamera);
                 if (diemGs != null && !string.IsNullOrWhiteSpace(diemGs.IPMayVMS)) ipView100 = diemGs.IPMayVMS.Trim();
-                else logger.Warning("[XemVideo] Không xác định được máy VMS của điểm giám sát (mã {Id}, camera {Cam}), dùng mặc định {Ip}", idGiamSat, tenCamera, ipView100);
+                else AppLog.Add(LogType.Warning, LogModule.App, "[XemVideo] Không xác định được máy VMS của điểm giám sát, dùng mặc định", data: new { siteId = idGiamSat, camera = tenCamera, ip = ipView100 });
 
                 fileVideo = "http://" + ipView100 + ":" + vmsRecordPort + "/record/" + fileVideo;
 
@@ -265,7 +266,7 @@ namespace STM_KhaiThac_AnNinh.Core
                 string tuyChonThoiGian = "--start-time=" + batDau.ToString(CultureInfo.InvariantCulture) +
                                          " --stop-time=" + ketThuc.ToString(CultureInfo.InvariantCulture) + " --play-and-exit";
 
-                logger.Information("[XemVideo] sự kiện tại giây {Event}, phát từ {Start} đến {Stop}: {Url}", suKien, batDau, ketThuc, urlLog);
+                AppLog.Add(LogType.Info, LogModule.App, "[XemVideo] Phát video sự kiện", data: new { eventSecond = suKien, start = batDau, stop = ketThuc, url = urlLog });
 
                 // cắt riêng đoạn quanh sự kiện để VLC chỉ hiện đúng đoạn đó (không phải cả file 15 phút); cắt không được thì phát thẳng từ máy VMS
                 string nguon = fileVideo;
@@ -273,7 +274,7 @@ namespace STM_KhaiThac_AnNinh.Core
                 string thamSo = doanCat != null
                     ? "--play-and-exit \"" + doanCat + "\""
                     : tuyChonThoiGian + " \"" + fileVideo + "\"";
-                logger.Information("[XemVideo] vlcLink={Vlc}, tồn tại={Exists}, ipView100={Ip}, coToken={HasToken}", vlcLink, File.Exists(vlcLink), ipView100, !string.IsNullOrEmpty(token));
+                AppLog.Add(LogType.Info, LogModule.App, "[XemVideo] Mở trình phát VLC", data: new { vlc = vlcLink, exists = File.Exists(vlcLink), ip = ipView100, hasToken = !string.IsNullOrEmpty(token) });
                 Process process = new Process();
                 ProcessStartInfo startInfo = new ProcessStartInfo();
                 startInfo.WindowStyle = ProcessWindowStyle.Hidden;
@@ -283,11 +284,11 @@ namespace STM_KhaiThac_AnNinh.Core
 
                 process.StartInfo = startInfo;
                 process.Start();
-                logger.Information("[XemVideo] Đã chạy cmd, pid={Pid}", process.Id);
+                AppLog.Add(LogType.Info, LogModule.App, "[XemVideo] Đã chạy cmd", data: new { pid = process.Id });
             }
             catch (Exception ex)
             {
-                Configuration.logger.Error(ex, "[XemVideo] MoVideoTuView100 lỗi");
+                AppLog.Add(LogType.Error, LogModule.App, "[XemVideo] MoVideoTuView100 lỗi", ex);
             }
         }
         /// <summary>
@@ -323,17 +324,17 @@ namespace STM_KhaiThac_AnNinh.Core
                     if (!p.WaitForExit(30000))
                     {
                         p.Kill();
-                        logger.Warning("[XemVideo] ffmpeg cắt đoạn quá 30 giây, phát thẳng từ máy VMS");
+                        AppLog.Add(LogType.Warning, LogModule.App, "[XemVideo] ffmpeg cắt đoạn quá 30 giây, phát thẳng từ máy VMS");
                         return null;
                     }
                     if (p.ExitCode == 0 && File.Exists(ketQua) && new FileInfo(ketQua).Length > 0) return ketQua;
-                    logger.Warning("[XemVideo] ffmpeg không cắt được (mã {Code}): {Error}", p.ExitCode, loi.Result.Replace(nguon, nguon.Split('?')[0]).Trim());
+                    AppLog.Add(LogType.Warning, LogModule.App, "[XemVideo] ffmpeg không cắt được", data: new { exitCode = p.ExitCode, error = loi.Result.Replace(nguon, nguon.Split('?')[0]).Trim() });
                     return null;
                 }
             }
             catch (Exception ex)
             {
-                logger.Warning("[XemVideo] Lỗi cắt đoạn video: {Error}", ex.Message);
+                AppLog.Add(LogType.Warning, LogModule.App, "[XemVideo] Lỗi cắt đoạn video", ex);
                 return null;
             }
         }
@@ -345,7 +346,7 @@ namespace STM_KhaiThac_AnNinh.Core
             {
                 if (string.IsNullOrEmpty(vmsPassword))
                 {
-                    logger.Warning("[XemVideo] Chưa cấu hình mật khẩu VMS (Hệ thống > Cấu hình CSDL, tab VMS), không lấy được token.");
+                    AppLog.Add(LogType.Warning, LogModule.App, "[XemVideo] Chưa cấu hình mật khẩu VMS (Hệ thống > Cấu hình CSDL, tab VMS), không lấy được token.");
                     return null;
                 }
 
@@ -355,7 +356,7 @@ namespace STM_KhaiThac_AnNinh.Core
                 var response = client.Execute(request);
                 if (response.StatusCode != HttpStatusCode.OK || string.IsNullOrEmpty(response.Content))
                 {
-                    logger.Warning("[XemVideo] get_token thất bại: HTTP {Status} {Error}", (int)response.StatusCode, response.ErrorMessage);
+                    AppLog.Add(LogType.Warning, LogModule.App, "[XemVideo] get_token thất bại", data: new { status = (int)response.StatusCode, error = response.ErrorMessage });
                     return null;
                 }
 
@@ -363,12 +364,12 @@ namespace STM_KhaiThac_AnNinh.Core
                 var data = json["data"];
                 string token = data == null ? null : (string)data["token"];
                 if (string.IsNullOrEmpty(token))
-                    logger.Warning("[XemVideo] get_token không trả token: code={Code}, msg={Msg}", (string)json["code"], (string)json["msg"]);
+                    AppLog.Add(LogType.Warning, LogModule.App, "[XemVideo] get_token không trả token", data: new { code = (string)json["code"], msg = (string)json["msg"] });
                 return token;
             }
             catch (Exception ex)
             {
-                logger.Error(ex, "[XemVideo] Lỗi lấy token VMS");
+                AppLog.Add(LogType.Error, LogModule.App, "[XemVideo] Lỗi lấy token VMS", ex);
                 return null;
             }
         }
@@ -411,7 +412,7 @@ namespace STM_KhaiThac_AnNinh.Core
             }
             catch (Exception ex)
             {
-                StaticPool.SaveToLogFile("Send cut file request error:" + ex.ToString());
+                AppLog.Add(LogType.Error, LogModule.App, "Send cut file request error", ex);
             }
 
             return ret;
@@ -423,7 +424,7 @@ namespace STM_KhaiThac_AnNinh.Core
             try
             {
                 StopMQTT_Subcriber();
-                Configuration.logger.Information("start MQTT " + AppState.configs.thongTinMQTTServer.serverIP.ToString());
+                AppLog.Add(LogType.Info, LogModule.App, "start MQTT", data: new { serverIP = AppState.configs.thongTinMQTTServer.serverIP.ToString() });
                 AppState.configs.mqtt_Subscriber.ServerIP = AppState.configs.thongTinMQTTServer.serverIP;
 
                 AppState.configs.mqtt_Subscriber.serverPort = AppState.configs.thongTinMQTTServer.serverPort;//1883;
@@ -445,7 +446,7 @@ namespace STM_KhaiThac_AnNinh.Core
             }
             catch (Exception ex)
             {
-                Configuration.logger.Error(ex.ToString());
+                AppLog.Add(LogType.Error, LogModule.App, "Lỗi trong StartMQTT_Subcriber", ex);
             }
 
         }
@@ -466,7 +467,7 @@ namespace STM_KhaiThac_AnNinh.Core
             }
             catch (Exception ex)
             {
-                Configuration.logger.Error(ex.ToString());
+                AppLog.Add(LogType.Error, LogModule.App, "Lỗi trong Mqtt_Subscriber_NewAIEvent", ex);
             }
         }
         #endregion

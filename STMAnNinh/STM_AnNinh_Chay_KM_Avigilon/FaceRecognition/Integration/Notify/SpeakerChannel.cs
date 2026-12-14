@@ -6,6 +6,7 @@ using STM_AnNinh.Core;
 using STM_AnNinh.Integration.Io;
 using STM_AnNinh.Core.Common;
 using STM_AnNinh.Models.Settings;
+using STM_AnNinh.Core.Logging;
 
 namespace STM_AnNinh.Integration.Notify
 {
@@ -120,7 +121,7 @@ namespace STM_AnNinh.Integration.Notify
         {
             string err;
             if (!Write(r.Module, r.Channel, false, out err))
-                Configuration.logger.Error("Không tắt được kênh ra " + r.Channel + " của " + Ten(r.Module) + ": " + err);
+                AppLog.Add(LogType.Error, LogModule.Notify, "Không tắt được kênh ra của bộ IO", data: new { channel = r.Channel, module = Ten(r.Module), error = err });
         }
 
         /// <summary>Ghi một kênh ra; lỗi thì kết nối lại và thử thêm một lần. Gọi trong lock.</summary>

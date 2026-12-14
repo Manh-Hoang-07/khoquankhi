@@ -35,6 +35,7 @@ using STM_KhaiThac_AnNinh.Models.Mqtt;
 using RestSharp;
 using STM_KhaiThac_AnNinh.Core.Ui;
 using STM_KhaiThac_AnNinh.Core.Common;
+using STM_KhaiThac_AnNinh.Core.Logging;
 
 namespace STM_KhaiThac_AnNinh.Core
 {
@@ -66,7 +67,7 @@ namespace STM_KhaiThac_AnNinh.Core
             }
             catch (Exception ex)
             {
-                logger.Error(ex.ToString());
+                AppLog.Add(LogType.Error, LogModule.Camera, "Lỗi trong SaveImage", ex);
             }
             return false;
         }
@@ -93,7 +94,7 @@ namespace STM_KhaiThac_AnNinh.Core
             }
             catch (Exception ex)
             {
-                logger.Error(ex.ToString());
+                AppLog.Add(LogType.Error, LogModule.Camera, "Lỗi trong CreateImageFolder", ex);
             }
 
             return "";
@@ -108,7 +109,7 @@ namespace STM_KhaiThac_AnNinh.Core
             }
             catch (Exception ex)
             {
-                logger.Error(ex.ToString());
+                AppLog.Add(LogType.Error, LogModule.Camera, "Lỗi trong GetFolder", ex);
             }
 
             return "";
@@ -134,7 +135,7 @@ namespace STM_KhaiThac_AnNinh.Core
             }
             catch (Exception ex)
             {
-                logger.Error(ex.ToString());
+                AppLog.Add(LogType.Error, LogModule.Camera, "Lỗi trong CreateImageFolderC", ex);
             }
 
             return "";
@@ -159,7 +160,7 @@ namespace STM_KhaiThac_AnNinh.Core
             }
             catch (Exception ex)
             {
-                logger.Error(ex.ToString());
+                AppLog.Add(LogType.Error, LogModule.Camera, "Lỗi trong CreateImageFolder_DKXeThang", ex);
             }
 
             return "";
@@ -175,7 +176,7 @@ namespace STM_KhaiThac_AnNinh.Core
             }
             catch (Exception ex)
             {
-                logger.Error(ex.ToString());
+                AppLog.Add(LogType.Error, LogModule.Camera, "Lỗi trong GetImageFolder_DKXeThang", ex);
             }
 
             return "";
@@ -196,7 +197,7 @@ namespace STM_KhaiThac_AnNinh.Core
             catch (Exception ex)
             {
                 MessageBox.Show("Error while create data directory: " + ex.Message);
-                logger.Error(ex.ToString());
+                AppLog.Add(LogType.Error, LogModule.Camera, "Lỗi trong CreateDirectory", ex);
             }
             return false;
         }
@@ -229,7 +230,7 @@ namespace STM_KhaiThac_AnNinh.Core
             }
             catch (Exception ex)
             {
-                Configuration.logger.Error(ex.ToString());
+                AppLog.Add(LogType.Error, LogModule.Camera, "Lỗi trong CropImage", ex);
                 return img;
             }
         }
@@ -250,7 +251,7 @@ namespace STM_KhaiThac_AnNinh.Core
             }
             catch (Exception ex)
             {
-                logger.Error(ex.ToString());
+                AppLog.Add(LogType.Error, LogModule.Camera, "Lỗi trong layLinkAnh", ex);
                 return path;
             }
 
@@ -272,7 +273,7 @@ namespace STM_KhaiThac_AnNinh.Core
             }
             catch (Exception ex)
             {
-                logger.Error(ex.ToString());
+                AppLog.Add(LogType.Error, LogModule.Camera, "Lỗi trong ConvertPathImageToNetworkLink", ex);
                 return path;
             }
 
@@ -356,7 +357,7 @@ namespace STM_KhaiThac_AnNinh.Core
             }
             catch (Exception ex)
             {
-                logger.Error(ex.ToString());
+                AppLog.Add(LogType.Error, LogModule.Camera, "Lỗi trong LoadAnhTuanTu", ex);
             }
         }
 
@@ -372,7 +373,7 @@ namespace STM_KhaiThac_AnNinh.Core
                 pic.LoadCompleted += (s, e) =>
                 {
                     if (e.Error != null)
-                        logger.Error("Tải ảnh lỗi: " + e.Error.Message + " | " + (s as PictureBox)?.ImageLocation);
+                        AppLog.Add(LogType.Error, LogModule.Camera, "Tải ảnh lỗi", e.Error, new { url = (s as PictureBox)?.ImageLocation });
                 };
             }
             pic.WaitOnLoad = false;
@@ -392,7 +393,7 @@ namespace STM_KhaiThac_AnNinh.Core
             }
             catch (Exception ex)
             {
-                logger.Error(ex.ToString());
+                AppLog.Add(LogType.Error, LogModule.Camera, "Lỗi trong LoadAnh", ex);
             }
         }
         public void LoadAnh(string imgURL, PictureBox pic, string ipMayXuLy = "127.0.0.1")
@@ -427,7 +428,7 @@ namespace STM_KhaiThac_AnNinh.Core
             }
             catch (Exception ex)
             {
-                logger.Error(ex.ToString());
+                AppLog.Add(LogType.Error, LogModule.Camera, "Lỗi trong LoadAnh", ex);
             }
         }
         public async Task hienAnhMangLan(string path, PictureBox pic, string ipMayXuLy = "127.0.0.1")
@@ -447,7 +448,7 @@ namespace STM_KhaiThac_AnNinh.Core
 
                         path2 = "http://" + ipMayXuLy + ":" + Configuration.imageServerPort + "/" + path2;
 
-                        Configuration.logger.Information(path2);
+                        AppLog.Add(LogType.Info, LogModule.Camera, "Lỗi trong hienAnhMangLan", data: new { path2 = path2 });
                         pic.Load(path2);                  
                     }
                     else
@@ -455,7 +456,7 @@ namespace STM_KhaiThac_AnNinh.Core
                 }
                 catch (Exception ex)
                 {
-                    logger.Error("hienAnh " + ex.ToString());
+                    AppLog.Add(LogType.Error, LogModule.Camera, "Lỗi hienAnh", ex);
                 }
             };
             Task task = new Task(myaction);
@@ -480,7 +481,7 @@ namespace STM_KhaiThac_AnNinh.Core
             }
             catch (Exception ex)
             {
-                logger.Error(ex.ToString());
+                AppLog.Add(LogType.Error, LogModule.Camera, "Lỗi trong LoadAnhByWebClient", ex);
             }
         }
 
@@ -512,7 +513,7 @@ namespace STM_KhaiThac_AnNinh.Core
             }
             catch (Exception ex)
             {
-                logger.Error(ex.ToString());
+                AppLog.Add(LogType.Error, LogModule.Camera, "Lỗi trong taiAnh", ex);
                 return null;
             }
         }
@@ -529,7 +530,7 @@ namespace STM_KhaiThac_AnNinh.Core
             }
             catch (Exception ex)
             {
-                logger.Error(ex.ToString());
+                AppLog.Add(LogType.Error, LogModule.Camera, "Lỗi trong DownloadVideo", ex);
             }
         }
         public async Task DownloadFileAsync(string path, string ipMayXuLy)
@@ -559,7 +560,7 @@ namespace STM_KhaiThac_AnNinh.Core
                 }
                 catch (Exception ex)
                 {
-                    Configuration.logger.Error(ex.ToString());
+                    AppLog.Add(LogType.Error, LogModule.Camera, "Lỗi trong DownloadFileAsync", ex);
                 }
             };
             Task task = new Task(myaction);
@@ -580,7 +581,7 @@ namespace STM_KhaiThac_AnNinh.Core
             }
             catch (Exception ex)
             {
-                logger.Error(ex.ToString());
+                AppLog.Add(LogType.Error, LogModule.Camera, "Lỗi trong layDacDiem", ex);
             }
         }
 
@@ -618,7 +619,7 @@ namespace STM_KhaiThac_AnNinh.Core
             }
             catch (Exception ex)
             {
-                logger.Error(ex.ToString());
+                AppLog.Add(LogType.Error, LogModule.Camera, "Lỗi trong LayThongTinKhaiBao", ex);
             }
         }
 
@@ -634,7 +635,7 @@ namespace STM_KhaiThac_AnNinh.Core
             }
             catch (Exception ex)
             {
-                logger.Error(ex.ToString());
+                AppLog.Add(LogType.Error, LogModule.Camera, "Lỗi trong DownloadImage", ex);
             }
             return null;
         }
@@ -764,7 +765,7 @@ namespace STM_KhaiThac_AnNinh.Core
             }
             catch (Exception ex)
             {
-                logger.Error(ex.ToString());
+                AppLog.Add(LogType.Error, LogModule.Camera, "Lỗi trong DisplaySummary", ex);
             }
         }
 
@@ -829,7 +830,7 @@ namespace STM_KhaiThac_AnNinh.Core
             }
             catch (Exception ex)
             {
-                logger.Error("sendGet:" + ex.ToString());
+                AppLog.Add(LogType.Error, LogModule.Camera, "Lỗi sendGet", ex);
                 return "";
             }
         }
@@ -926,7 +927,7 @@ namespace STM_KhaiThac_AnNinh.Core
 
 
                                 path2 = "http://" + ipMayXuLy + ":" + Configuration.imageServerPort + "/" + path2;
-                                Configuration.logger.Information(path2);
+                                AppLog.Add(LogType.Info, LogModule.Camera, "Lỗi trong hienAnh", data: new { path2 = path2 });
                                 pic.Load(path2);
                             }
                             else
@@ -940,7 +941,7 @@ namespace STM_KhaiThac_AnNinh.Core
                 }
                 catch (Exception ex)
                 {
-                    logger.Error("hienAnh " + ex.ToString());
+                    AppLog.Add(LogType.Error, LogModule.Camera, "Lỗi hienAnh", ex);
                 }
             };
             Task task = new Task(myaction);

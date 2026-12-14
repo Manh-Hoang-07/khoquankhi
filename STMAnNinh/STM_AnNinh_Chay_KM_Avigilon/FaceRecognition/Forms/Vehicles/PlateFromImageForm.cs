@@ -11,6 +11,7 @@ using STM_AnNinh.Core;
 using STM_AnNinh.Core.Reports;
 using STM_AnNinh.Core.Common;
 using STM_AnNinh.Integration.Api;
+using STM_AnNinh.Core.Logging;
 
 namespace STM_AnNinh.Forms.Vehicles
 {
@@ -238,7 +239,7 @@ namespace STM_AnNinh.Forms.Vehicles
             catch (Exception ex)
             {
                 if (my != session || IsDisposed) return;
-                Configuration.logger.Error("Nhận dạng biển số từ ảnh: " + ex);
+                AppLog.Add(LogType.Error, LogModule.UI, "Nhận dạng biển số từ ảnh", ex);
                 lblStatus.Text = ReportText.T("Lỗi: ", "Error: ") + ex.Message + ReportText.T(" — có thể nhập biển số bằng tay.", " — you can type the plate manually.");
             }
             finally

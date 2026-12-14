@@ -35,6 +35,7 @@ using STM_AnNinh.Controls.Common;
 using STM_AnNinh.Forms.Employees;
 using STM_AnNinh.Forms.Records.Sites;
 using STM_AnNinh.Core.Common;
+using STM_AnNinh.Core.Logging;
 
 #endregion
 
@@ -76,8 +77,8 @@ namespace STM_AnNinh.Forms.Main
             UpdateReportMenuText();
             hideSubMenu();
 
-            Configuration.logger.Information("########################################################################################");
-            Configuration.logger.Information("Start Application");
+            AppLog.Add(LogType.Info, LogModule.UI, "########################################################################################");
+            AppLog.Add(LogType.Info, LogModule.UI, "Start Application");
 
             #region load config
             AppState.configs.LayThongTinKhaiBao();
@@ -518,7 +519,7 @@ namespace STM_AnNinh.Forms.Main
             }
             catch (Exception ex)
             {
-                Configuration.logger.Error("Không khởi động được NotifyService: " + ex.Message);
+                AppLog.Add(LogType.Error, LogModule.UI, "Không khởi động được NotifyService", ex);
             }
 
             if (StaticPool.language == "en-US")
@@ -766,7 +767,7 @@ namespace STM_AnNinh.Forms.Main
             }
             catch (Exception ex)
             {
-                Configuration.logger.Error(ex.ToString());
+                AppLog.Add(LogType.Error, LogModule.UI, "Lỗi trong DatLaiLayoutGiaoDien", ex);
             }
         }
         #endregion
@@ -812,7 +813,7 @@ namespace STM_AnNinh.Forms.Main
 
                         // set current system setting 
                         SilverSea.Untilities.SystemUntils.SetCurrentSystemSetting();
-                        Configuration.logger.Information("Stop Application");
+                        AppLog.Add(LogType.Info, LogModule.UI, "Stop Application");
                     }
                 }
                 else
@@ -829,7 +830,7 @@ namespace STM_AnNinh.Forms.Main
 
                     // set current system setting 
                     SilverSea.Untilities.SystemUntils.SetCurrentSystemSetting();
-                    Configuration.logger.Information("Stop Application");
+                    AppLog.Add(LogType.Info, LogModule.UI, "Stop Application");
                 }
             }
             catch (Exception ex)
@@ -881,13 +882,6 @@ namespace STM_AnNinh.Forms.Main
             AppState.configs.isGomNhomDoiChieuKhac = chkGomNhomKhac.Checked;
         }
 
-        private void LogInfo_Debug(string infoString)
-        {
-            if (StaticPool.enableDebug)
-            {
-                AppState.configs.LogInfo(infoString);
-            }
-        }
 
         private void danhSáchĐiểmGSToolStripMenuItem_Click(object sender, EventArgs e)
         {

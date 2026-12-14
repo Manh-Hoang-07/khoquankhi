@@ -7,6 +7,7 @@ using System.Xml.Linq;
 using Newtonsoft.Json;
 using STM_KhaiThac_AnNinh.Models.Settings;
 using STM_KhaiThac_AnNinh.Core.Stores;
+using STM_KhaiThac_AnNinh.Core.Logging;
 
 namespace STM_KhaiThac_AnNinh.Core.Startup
 {
@@ -39,7 +40,7 @@ namespace STM_KhaiThac_AnNinh.Core.Startup
                 }
                 catch (Exception ex)
                 {
-                    Configuration.logger.Error("Lỗi chuyển file cấu hình cũ sang JSON: " + ex);
+                    AppLog.Add(LogType.Error, LogModule.Db, "Lỗi chuyển file cấu hình cũ sang JSON", ex);
                 }
             }
         }
@@ -55,7 +56,7 @@ namespace STM_KhaiThac_AnNinh.Core.Startup
             string moved = old + ".moved";
             if (File.Exists(moved)) File.Delete(moved);
             File.Move(old, moved);
-            Configuration.logger.Information("Đã chuyển " + old + " sang " + connectionsPath);
+            AppLog.Add(LogType.Info, LogModule.Db, "Đã chuyển file cấu hình sang vị trí mới", data: new { from = old, to = connectionsPath });
         }
 
         static void Migrate(string dir, string connectionsPath, string appSettingsPath)
@@ -138,8 +139,7 @@ namespace STM_KhaiThac_AnNinh.Core.Startup
                 if (File.Exists(bak)) File.Delete(bak);
                 File.Move(f, bak);
             }
-            Configuration.logger.Information("Đã chuyển cấu hình cũ (" + string.Join(", ", converted.Select(Path.GetFileName)) + ") sang "
-                + Path.GetFileName(connectionsPath) + " / " + Path.GetFileName(appSettingsPath) + "; file cũ đổi đuôi .bak.");
+            AppLog.Add(LogType.Info, LogModule.Db, "Đã chuyển cấu hình cũ sang JSON, file cũ đổi đuôi .bak", data: new { files = string.Join(", ", converted.Select(Path.GetFileName)) });
         }
 
         /// <summary>Đọc setting_BaoCao.config cũ. Thiếu thuộc tính thì giữ mặc định của AppSettings.</summary>

@@ -11,6 +11,7 @@ using STM_CanhBao.Core;
 using STM_CanhBao.Models.Domain;
 using STM_CanhBao.Core.Common;
 using STM_CanhBao.Core.Ui;
+using STM_CanhBao.Core.Logging;
 
 namespace STM_CanhBao.Controls.Devices
 {
@@ -177,7 +178,7 @@ namespace STM_CanhBao.Controls.Devices
         {
             if (daBaoLechCauHinh) return;
             daBaoLechCauHinh = true;
-            Configuration.logger.Warning("Tủ " + tuKyThuatObject.MaTu + ": cấu hình tủ ở Server và Client lệch nhau (" + noiDung + "). Mở lại Client sau khi Server cập nhật cấu hình.");
+            AppLog.Add(LogType.Warning, LogModule.UI, "Tủ: cấu hình ở Server và Client lệch nhau, mở lại Client sau khi Server cập nhật cấu hình", data: new { maTu = tuKyThuatObject.MaTu, noiDung = noiDung });
         }
 
         // bản tin đời cũ: chỉ có trangThaiAdam, trangThaiBaoDong1..5, trangThaiCam1..6
@@ -212,7 +213,7 @@ namespace STM_CanhBao.Controls.Devices
             }
             catch (Exception ex)
             {
-                Configuration.logger.Error(ex.ToString());
+                AppLog.Add(LogType.Error, LogModule.UI, "Lỗi trong timer1_Tick", ex);
             }
         }
 
@@ -268,7 +269,7 @@ namespace STM_CanhBao.Controls.Devices
                 }
                 catch (Exception ex)
                 {
-                    Configuration.logger.Error(ex.ToString());
+                    AppLog.Add(LogType.Error, LogModule.UI, "Lỗi trong LayThongTinTuMQTTWorker_DoWork", ex);
                 }
             }
         }

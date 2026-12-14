@@ -28,6 +28,7 @@ using SilverSea.Video.Tools;
 using STM_AnNinh.Data.Repository;
 using STM_AnNinh.Models.Users;
 using STM_AnNinh.Core.Common;
+using STM_AnNinh.Core.Logging;
 
 namespace STM_AnNinh.Core
 {
@@ -112,7 +113,7 @@ namespace STM_AnNinh.Core
             catch (Exception ex)
             {
                 MessageBox.Show("Error while loading table NhomUser: " + ex.Message, "Message", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                logger.Error(ex.ToString());
+                AppLog.Add(LogType.Error, LogModule.App, "Lỗi trong LoadNhomUsers", ex);
             }
         }
 
@@ -135,7 +136,7 @@ namespace STM_AnNinh.Core
             catch (Exception ex)
             {
                 MessageBox.Show("Error while loading and diplay table NhomUser: " + ex.Message, "Message", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                logger.Error(ex.ToString());
+                AppLog.Add(LogType.Error, LogModule.App, "Lỗi trong DisplayNhomUsers", ex);
             }
         }
         public void DisplayNhomUsers(ComboBox cbxTenNhom)
@@ -149,7 +150,7 @@ namespace STM_AnNinh.Core
             catch (Exception ex)
             {
                 MessageBox.Show("Error while loading and diplay table NhomUser: " + ex.Message, "Message", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                logger.Error(ex.ToString());
+                AppLog.Add(LogType.Error, LogModule.App, "Lỗi trong DisplayNhomUsers", ex);
             }
         }
 
@@ -173,7 +174,7 @@ namespace STM_AnNinh.Core
             catch (Exception ex)
             {
                 MessageBox.Show(ex.ToString());
-                logger.Error(ex.ToString());
+                AppLog.Add(LogType.Error, LogModule.App, "Lỗi trong AddNhomUser", ex);
             }
             return false;
         }
@@ -265,7 +266,7 @@ namespace STM_AnNinh.Core
             catch (Exception ex)
             {
                 MessageBox.Show("Error while loading table User: " + ex.Message, "Message", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                logger.Error(ex.ToString());
+                AppLog.Add(LogType.Error, LogModule.App, "Lỗi trong LoadUsers", ex);
             }
         }
 
@@ -289,7 +290,7 @@ namespace STM_AnNinh.Core
             }
             catch (Exception ex)
             {
-                logger.Error(ex.ToString());
+                AppLog.Add(LogType.Error, LogModule.App, "Lỗi trong DisplayUsers", ex);
             }
         }
 
@@ -311,7 +312,7 @@ namespace STM_AnNinh.Core
             }
             catch (Exception ex)
             {
-                logger.Error(ex.ToString());
+                AppLog.Add(LogType.Error, LogModule.App, "Lỗi trong DisplayUsers", ex);
             }
         }
 
@@ -411,11 +412,11 @@ namespace STM_AnNinh.Core
             try
             {
                 int n = Repo.Rbac.UpgradeLegacyCredentials(s => CryptorEngine.Decrypt(s, true));
-                if (n > 0) logger.Information("Đã chuyển " + n + " tài khoản sang định dạng mới (login chữ thường, mật khẩu PBKDF2).");
+                if (n > 0) AppLog.Add(LogType.Info, LogModule.App, "Đã chuyển tài khoản sang định dạng mới (login chữ thường, mật khẩu PBKDF2).", data: new { n = n });
             }
             catch (Exception ex)
             {
-                logger.Error("Không nâng cấp được mật khẩu người dùng: " + ex.Message);
+                AppLog.Add(LogType.Error, LogModule.App, "Không nâng cấp được mật khẩu người dùng", ex);
             }
         }
 
@@ -438,7 +439,7 @@ namespace STM_AnNinh.Core
             }
             catch (Exception ex)
             {
-                logger.Error("Không băm lại được mật khẩu người dùng " + user.ID + ": " + ex.Message);
+                AppLog.Add(LogType.Error, LogModule.App, "Không băm lại được mật khẩu người dùng", ex, new { userID = user.ID });
             }
             return true;
         }
@@ -482,7 +483,7 @@ namespace STM_AnNinh.Core
             catch (Exception ex)
             {
                 MessageBox.Show("Error while loading and diplay table User: " + ex.Message, "Message", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                logger.Error(ex.ToString());
+                AppLog.Add(LogType.Error, LogModule.App, "Lỗi trong DisplayUsers", ex);
             }
         }
         #endregion

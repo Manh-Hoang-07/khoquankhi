@@ -31,6 +31,7 @@ using System.Security.Policy;
 using System.Diagnostics;
 using static System.Windows.Forms.VisualStyles.VisualStyleElement.TrackBar;
 using RestSharp;
+using STM_KhaiThac_AnNinh.Core.Logging;
 
 namespace STM_KhaiThac_AnNinh.Core
 {
@@ -55,7 +56,7 @@ namespace STM_KhaiThac_AnNinh.Core
             }
             catch (Exception ex)
             {
-                logger.Error("Error while play sound file: " + ex.Message);
+                AppLog.Add(LogType.Error, LogModule.App, "Error while play sound file", ex);
             }
         }
         #endregion

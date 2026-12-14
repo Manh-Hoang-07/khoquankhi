@@ -13,6 +13,7 @@ using System.Text;
 using System.Threading.Tasks;
 using STM_KhaiThac_AnNinh.Core;
 using STM_KhaiThac_AnNinh.Core.Common;
+using STM_KhaiThac_AnNinh.Core.Logging;
 
 namespace STM_KhaiThac_AnNinh.Integration.Mqtt
 {
@@ -160,7 +161,7 @@ namespace STM_KhaiThac_AnNinh.Integration.Mqtt
             }
             catch (Exception ex)
             {
-                Configuration.logger.Error(ex.ToString());
+                AppLog.Add(LogType.Error, LogModule.Mqtt, "Lỗi trong Start", ex);
             }
         }
 
@@ -220,7 +221,7 @@ namespace STM_KhaiThac_AnNinh.Integration.Mqtt
         void RunInBackground(string viec, Func<Task> tacVu)
         {
             Task.Run(tacVu).ContinueWith(t =>
-                Configuration.logger.Error("MQTT " + viec + " " + serverIP + ":" + serverPort + " lỗi: " + t.Exception.GetBaseException()),
+                AppLog.Add(LogType.Error, LogModule.Mqtt, "MQTT lỗi", t.Exception.GetBaseException(), new { task = viec, server = serverIP, port = serverPort }),
                 TaskContinuationOptions.OnlyOnFaulted);
         }
 
@@ -230,7 +231,7 @@ namespace STM_KhaiThac_AnNinh.Integration.Mqtt
         /// <param name="x">The MQTT client connected event args.</param>
         private void OnSubscriberConnected(MqttClientConnectedEventArgs x)
         {
-            Configuration.logger.Information("MQTT subscriber đã kết nối " + serverIP + ":" + serverPort);
+            AppLog.Add(LogType.Info, LogModule.Mqtt, "MQTT subscriber đã kết nối", data: new { serverIP = serverIP, serverPort = serverPort });
         }
 
         /// <summary>
@@ -239,7 +240,7 @@ namespace STM_KhaiThac_AnNinh.Integration.Mqtt
         /// <param name="x">The MQTT client disconnected event args.</param>
         private void OnSubscriberDisconnected(MqttClientDisconnectedEventArgs x)
         {
-            Configuration.logger.Warning("MQTT subscriber mất kết nối " + serverIP + ":" + serverPort + (x != null && x.Exception != null ? ": " + x.Exception.Message : ""));
+            AppLog.Add(LogType.Warning, LogModule.Mqtt, "MQTT subscriber mất kết nối", data: new { server = serverIP, port = serverPort, error = x != null && x.Exception != null ? x.Exception.Message : "" });
         }
 
         /// <summary>
@@ -249,7 +250,7 @@ namespace STM_KhaiThac_AnNinh.Integration.Mqtt
         {
             try
             {
-                Configuration.logger.Debug("MQTT nhận topic " + x.ApplicationMessage.Topic);
+                AppLog.Add(LogType.Debug, LogModule.Mqtt, "MQTT nhận topic", data: new { topic = x.ApplicationMessage.Topic });
                 string item = x.ApplicationMessage.ConvertPayloadToString();
                 string topic = x.ApplicationMessage.Topic;
 
@@ -259,12 +260,12 @@ namespace STM_KhaiThac_AnNinh.Integration.Mqtt
                 foreach (NewAIEventHandler h in handlers.GetInvocationList())
                 {
                     try { h(this, topic, item); }
-                    catch (Exception ex) { Configuration.logger.Error("Lỗi xử lý bản tin MQTT " + topic + ": " + ex); }
+                    catch (Exception ex) { AppLog.Add(LogType.Error, LogModule.Mqtt, "Lỗi xử lý bản tin MQTT", ex, new { topic = topic }); }
                 }
             }
             catch (Exception ex)
             {
-                Configuration.logger.Error(ex.ToString());
+                AppLog.Add(LogType.Error, LogModule.Mqtt, "Lỗi trong OnSubscriberMessageReceived", ex);
             }
         }
     }

@@ -7,6 +7,7 @@ using STM_AnNinh.Core;
 using STM_AnNinh.Core.Common;
 using STM_AnNinh.Forms.Main;
 using STM_AnNinh.Forms.Records.Details;
+using STM_AnNinh.Core.Logging;
 
 namespace STM_AnNinh.Forms.Setup.General
 {
@@ -209,7 +210,7 @@ namespace STM_AnNinh.Forms.Setup.General
             }
             catch (Exception ex)
             {
-                Configuration.logger.Error(ex.ToString());
+                AppLog.Add(LogType.Error, LogModule.UI, "Lỗi trong AddItem", ex);
             }
         }
 
@@ -229,7 +230,7 @@ namespace STM_AnNinh.Forms.Setup.General
             }
             catch (Exception ex)
             {
-                Configuration.logger.Error(ex.ToString());
+                AppLog.Add(LogType.Error, LogModule.UI, "Lỗi trong EditItem", ex);
             }
         }
 
@@ -247,7 +248,7 @@ namespace STM_AnNinh.Forms.Setup.General
             }
             catch (Exception ex)
             {
-                Configuration.logger.Error(ex.ToString());
+                AppLog.Add(LogType.Error, LogModule.UI, "Lỗi trong DeleteItem", ex);
             }
         }
 

@@ -36,6 +36,7 @@ using STM_KhaiThac_AnNinh.Models.Domain;
 using RestSharp;
 using STM_KhaiThac_AnNinh.Core.Common;
 using STM_KhaiThac_AnNinh.Models.Settings;
+using STM_KhaiThac_AnNinh.Core.Logging;
 
 namespace STM_KhaiThac_AnNinh.Core
 {
@@ -136,7 +137,7 @@ namespace STM_KhaiThac_AnNinh.Core
             }
             catch (Exception ex)
             {
-                logger.Error(ex.ToString());   // không MessageBox: hàm này chạy cả ở luồng nền
+                AppLog.Add(LogType.Error, LogModule.App, "Lỗi trong LoadNhanviens", ex);   // không MessageBox: hàm này chạy cả ở luồng nền
             }
         }
 
@@ -217,7 +218,7 @@ namespace STM_KhaiThac_AnNinh.Core
             }
             catch (Exception ex)
             {
-                Configuration.logger.Error(ex.ToString());
+                AppLog.Add(LogType.Error, LogModule.App, "Lỗi trong ThemDuLieuDoiTuongVaoElastic", ex);
                 return false;
             }
         }
@@ -258,7 +259,7 @@ namespace STM_KhaiThac_AnNinh.Core
             }
             catch (Exception ex)
             {
-                Configuration.logger.Error(ex.ToString());
+                AppLog.Add(LogType.Error, LogModule.App, "Lỗi trong XoaFaceDangKyElastic", ex);
 
                 return false;
             }
@@ -297,7 +298,7 @@ namespace STM_KhaiThac_AnNinh.Core
             }
             catch (Exception ex)
             {
-                Configuration.logger.Error(ex.ToString());
+                AppLog.Add(LogType.Error, LogModule.App, "Lỗi trong XoaAllFaceDangKyElastic", ex);
 
                 return false;
             }

@@ -1,5 +1,6 @@
 ﻿using SilverSea.Untilities;
 using System;
+using STM_Monitor.Core.Logging;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading;
@@ -19,6 +20,12 @@ namespace STM_Monitor
         [STAThread]
         static void Main()
         {
+            AppLog.Init();
+            AppLog.Add(LogType.Info, LogModule.App, "Khởi động chương trình", data: new { version = Application.ProductVersion, machine = Environment.MachineName });
+            // ghi lại lỗi làm chương trình sập
+            AppDomain.CurrentDomain.UnhandledException += (s, e) =>
+                AppLog.Add(LogType.Fatal, LogModule.App, "Lỗi không được bắt, chương trình sập", e.ExceptionObject as Exception);
+
             Application.EnableVisualStyles();
             Application.SetCompatibleTextRenderingDefault(false);
             //bool ownmutex;

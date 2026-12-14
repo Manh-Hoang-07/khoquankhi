@@ -30,6 +30,7 @@ using System.Security.AccessControl;
 using System.Globalization;
 using STM_AnNinh.Core;
 using STM_AnNinh.Core.Common;
+using STM_AnNinh.Core.Logging;
 
 #endregion
 
@@ -54,7 +55,7 @@ namespace STM_AnNinh.Forms.Main
             }
             catch (Exception ex)
             {
-                Configuration.logger.Error(ex.ToString());
+                AppLog.Add(LogType.Error, LogModule.Io, "Lỗi trong StartIODevice", ex);
             }
         }
 
@@ -70,18 +71,18 @@ namespace STM_AnNinh.Forms.Main
                     {
                         if (e.DOState[0])
                         {
-                            Configuration.logger.Information(curentIO.Description + ": mo cua A");
+                            AppLog.Add(LogType.Info, LogModule.Io, "mo cua A", data: new { curentIODescription = curentIO.Description });
                         }
                         if (e.DOState[1])
                         {
-                            Configuration.logger.Information(curentIO.Description + ": mo cua B");
+                            AppLog.Add(LogType.Info, LogModule.Io, "mo cua B", data: new { curentIODescription = curentIO.Description });
                         }
                     }
                 }
             }
             catch (Exception ex)
             {
-                Configuration.logger.Error(ex.ToString());
+                AppLog.Add(LogType.Error, LogModule.Io, "Lỗi trong ioDevice_NewStateEvent", ex);
             }
         }
 
@@ -101,7 +102,7 @@ namespace STM_AnNinh.Forms.Main
             }
             catch (Exception ex)
             {
-                Configuration.logger.Error(ex.ToString());
+                AppLog.Add(LogType.Error, LogModule.Io, "Lỗi trong timerAdam_Tick", ex);
             }
         }
 
@@ -119,7 +120,7 @@ namespace STM_AnNinh.Forms.Main
             }
             catch (Exception ex)
             {
-                Configuration.logger.Error(ex.ToString());
+                AppLog.Add(LogType.Error, LogModule.Io, "Lỗi trong StopIODevice", ex);
             }
         }
         #endregion

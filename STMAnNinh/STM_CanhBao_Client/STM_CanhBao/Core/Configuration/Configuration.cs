@@ -21,6 +21,7 @@ using STM_CanhBao.Data.Repository;
 using STM_CanhBao.Integration.Mqtt;
 using STM_CanhBao.Models.Domain;
 using STM_CanhBao.Models.Users;
+using STM_CanhBao.Core.Logging;
 
 namespace STM_CanhBao.Core
 {
@@ -87,11 +88,6 @@ namespace STM_CanhBao.Core
         public MayTinhCollection mayTinhs = new MayTinhCollection();
                 
         public MqttClient_Subscriber mqtt_Subscriber = new MqttClient_Subscriber();
-        // logger
-        public static ILogger logger = new LoggerConfiguration()
-             .MinimumLevel.Debug()
-             .WriteTo.File("logs\\" + Application.ProductName + ".txt", retainedFileCountLimit: 10, rollingInterval: RollingInterval.Day)
-             .CreateLogger();
 
         // constructor
         public Configuration()
@@ -234,7 +230,7 @@ namespace STM_CanhBao.Core
                 catch (Exception ex)
                 {
                     MessageBox.Show("Error while reading database config file: " + ex.ToString());
-                    logger.Error(ex.ToString());
+                    AppLog.Add(LogType.Error, LogModule.App, "Lỗi trong LoadDatabaseConfigFile", ex);
                 }
                 finally
                 {
@@ -343,7 +339,7 @@ namespace STM_CanhBao.Core
             if (!ok)
             {
                 lastDbError = err;
-                logger.Error("Không kết nối được CSDL PostgreSQL: " + err);
+                AppLog.Add(LogType.Error, LogModule.Db, "Không kết nối được CSDL PostgreSQL", data: new { err = err });
             }
             return ok;
         }
@@ -359,7 +355,7 @@ namespace STM_CanhBao.Core
         void db_Error(string sql, Exception ex)
         {
             lastDbError = ex.Message;
-            logger.Error("SQL lỗi: " + ex.Message + " | " + sql);
+            AppLog.Add(LogType.Error, LogModule.App, "Lỗi SQL lỗi", ex, new { sql = sql });
         }
 
         /// <summary>Chạy thao tác DB, lỗi thì trả false (lỗi đã được ghi log qua db_Error). Dùng cho luồng giao diện cần chạy tiếp khi DB lỗi.</summary>
@@ -398,7 +394,7 @@ namespace STM_CanhBao.Core
                     // check for main node
                     if (xmlIn.Name != "configuration")
                     {
-                        logger.Error("Can not find configuration node");
+                        AppLog.Add(LogType.Error, LogModule.App, "Can not find configuration node");
                         throw new ApplicationException("");
                     }
 
@@ -457,7 +453,7 @@ namespace STM_CanhBao.Core
                 catch (Exception ex)
                 {
                     MessageBox.Show("Error while reading config file: " + ex.ToString());
-                    logger.Error(ex.ToString());
+                    AppLog.Add(LogType.Error, LogModule.App, "Lỗi trong LoadAppSettingFile", ex);
                 }
                 finally
                 {
@@ -468,7 +464,7 @@ namespace STM_CanhBao.Core
             else
             {
                 MessageBox.Show("Không tìm thấy file cấu hình hệ thống.", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                logger.Error("The config file can not found.");
+                AppLog.Add(LogType.Error, LogModule.App, "The config file can not found.");
                 SaveAppSettingFile();
             }
         }
@@ -529,7 +525,7 @@ namespace STM_CanhBao.Core
             catch (Exception ex)
             {
                 MessageBox.Show(ex.ToString());
-                logger.Error(ex.ToString());
+                AppLog.Add(LogType.Error, LogModule.App, "Lỗi trong SaveAppSettingFile", ex);
             }
         }
         #endregion
@@ -557,7 +553,7 @@ namespace STM_CanhBao.Core
             }
             catch (Exception ex)
             {
-                logger.Error("Error while loading table IoModules: " + ex.Message);
+                AppLog.Add(LogType.Error, LogModule.App, "Error while loading table IoModules", ex);
             }
         }
 
@@ -598,7 +594,7 @@ namespace STM_CanhBao.Core
             }
             catch (Exception ex)
             {
-                logger.Error("Error while save IoModule: " + ex.Message);
+                AppLog.Add(LogType.Error, LogModule.App, "Error while save IoModule", ex);
                 return "Không lưu được bộ IO: " + ex.Message;
             }
         }
@@ -619,7 +615,7 @@ namespace STM_CanhBao.Core
             }
             catch (Exception ex)
             {
-                logger.Error("Error while delete IoModule: " + ex.Message);
+                AppLog.Add(LogType.Error, LogModule.App, "Error while delete IoModule", ex);
                 return "Không xóa được bộ IO: " + ex.Message;
             }
         }
@@ -630,7 +626,7 @@ namespace STM_CanhBao.Core
             try { return Repo.IoModules.GetTypes(); }
             catch (Exception ex)
             {
-                logger.Error("Error while loading IoModuleTypes: " + ex.Message);
+                AppLog.Add(LogType.Error, LogModule.App, "Error while loading IoModuleTypes", ex);
                 return new List<IoModuleTypeRecord>();
             }
         }
@@ -651,7 +647,7 @@ namespace STM_CanhBao.Core
             }
             catch (Exception ex)
             {
-                logger.Error("Error while display IoModules: " + ex.Message);
+                AppLog.Add(LogType.Error, LogModule.App, "Error while display IoModules", ex);
             }
         }
         #endregion
@@ -669,7 +665,7 @@ namespace STM_CanhBao.Core
             }
             catch (Exception ex)
             {
-                logger.Error("Error while loading table TuKyThuat: " + ex.Message);
+                AppLog.Add(LogType.Error, LogModule.App, "Error while loading table TuKyThuat", ex);
             }
         }
 
@@ -728,7 +724,7 @@ namespace STM_CanhBao.Core
             }
             catch (Exception ex)
             {
-                logger.Error("Error while loading and diplay table TuKyThuat: " + ex.Message);
+                AppLog.Add(LogType.Error, LogModule.App, "Error while loading and diplay table TuKyThuat", ex);
             }
         }
 
@@ -746,7 +742,7 @@ namespace STM_CanhBao.Core
             }
             catch (Exception ex)
             {
-                logger.Error("Error while loading table MayTinhGiamSat: " + ex.Message);
+                AppLog.Add(LogType.Error, LogModule.App, "Error while loading table MayTinhGiamSat", ex);
             }
         }
 
@@ -797,7 +793,7 @@ namespace STM_CanhBao.Core
             }
             catch (Exception ex)
             {
-                logger.Error("Error while loading and diplay table MayTinhGiamSat: " + ex.Message);
+                AppLog.Add(LogType.Error, LogModule.App, "Error while loading and diplay table MayTinhGiamSat", ex);
             }
         }
 
@@ -830,7 +826,7 @@ namespace STM_CanhBao.Core
             catch (Exception ex)
             {
                 //MessageBox.Show(ex.Message);
-                logger.Error(ex.ToString());
+                AppLog.Add(LogType.Error, LogModule.App, "Lỗi trong SetControlPropertyValue", ex);
             }
         }
         #endregion
@@ -907,7 +903,7 @@ namespace STM_CanhBao.Core
             catch (Exception ex)
             {
                 MessageBox.Show("Error while loading table User: " + ex.Message, "Message", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                logger.Error(ex.ToString());
+                AppLog.Add(LogType.Error, LogModule.App, "Lỗi trong LoadUser", ex);
             }
         }
 
@@ -934,7 +930,7 @@ namespace STM_CanhBao.Core
             }
             catch (Exception ex)
             {
-                logger.Error("Error while add table User: " + ex.Message);
+                AppLog.Add(LogType.Error, LogModule.App, "Error while add table User", ex);
                 return false;
             }
         }
@@ -957,7 +953,7 @@ namespace STM_CanhBao.Core
             }
             catch (Exception ex)
             {
-                logger.Error("Error while update table User: " + ex.Message);
+                AppLog.Add(LogType.Error, LogModule.App, "Error while update table User", ex);
                 return false;
             }
         }
@@ -969,11 +965,11 @@ namespace STM_CanhBao.Core
             try
             {
                 int n = Repo.Rbac.UpgradeLegacyCredentials(s => CryptorEngine.Decrypt(s, true));
-                if (n > 0) logger.Information("Đã chuyển " + n + " tài khoản sang định dạng mới (login chữ thường, mật khẩu PBKDF2).");
+                if (n > 0) AppLog.Add(LogType.Info, LogModule.App, "Đã chuyển tài khoản sang định dạng mới (login chữ thường, mật khẩu PBKDF2).", data: new { n = n });
             }
             catch (Exception ex)
             {
-                logger.Error("Không nâng cấp được mật khẩu người dùng: " + ex.Message);
+                AppLog.Add(LogType.Error, LogModule.App, "Không nâng cấp được mật khẩu người dùng", ex);
             }
         }
 
@@ -996,7 +992,7 @@ namespace STM_CanhBao.Core
             }
             catch (Exception ex)
             {
-                logger.Error("Không băm lại được mật khẩu người dùng " + user.ID + ": " + ex.Message);
+                AppLog.Add(LogType.Error, LogModule.App, "Không băm lại được mật khẩu người dùng", ex, new { userID = user.ID });
             }
             return true;
         }
@@ -1024,7 +1020,7 @@ namespace STM_CanhBao.Core
             }
             catch (Exception ex)
             {
-                logger.Error("Error while delete table User: " + ex.Message);
+                AppLog.Add(LogType.Error, LogModule.App, "Error while delete table User", ex);
                 return false;
             }
         }
@@ -1042,7 +1038,7 @@ namespace STM_CanhBao.Core
             }
             catch (Exception ex)
             {
-                logger.Error("Error while change password: " + ex.Message);
+                AppLog.Add(LogType.Error, LogModule.App, "Error while change password", ex);
                 return false;
             }
         }

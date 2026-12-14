@@ -39,6 +39,7 @@ using RestSharp;
 using STM_KhaiThac_AnNinh.Forms.Setup.General;
 using STM_KhaiThac_AnNinh.Core.Common;
 using STM_KhaiThac_AnNinh.Models.Settings;
+using STM_KhaiThac_AnNinh.Core.Logging;
 
 namespace STM_KhaiThac_AnNinh.Core
 {
@@ -114,7 +115,7 @@ namespace STM_KhaiThac_AnNinh.Core
                 }
                 catch (Exception ex)
                 {
-                    logger.Error("Không tạo được kết nối CSDL VMS: " + ex.ToString());
+                    AppLog.Add(LogType.Error, LogModule.App, "Không tạo được kết nối CSDL VMS", ex);
                 }
             }
             return dbVms;
@@ -284,35 +285,6 @@ namespace STM_KhaiThac_AnNinh.Core
         /// </summary>
         public static readonly Serilog.Core.LoggingLevelSwitch logLevelSwitch = new Serilog.Core.LoggingLevelSwitch(Serilog.Events.LogEventLevel.Information);
 
-        public static ILogger logger = CreateLogger();
-
-        // Đường dẫn tuyệt đối theo thư mục exe: đường dẫn tương đối "logs\log.txt" bị tính theo thư mục làm việc hiện tại,
-        // nên khi tự khởi động cùng Windows log rơi vào System32, còn Designer của Visual Studio thì tạo thư mục logs trong mã nguồn.
-        static ILogger CreateLogger()
-        {
-            if (IsDesignerProcess()) return Serilog.Core.Logger.None;
-            try
-            {
-                return new LoggerConfiguration()
-                     .MinimumLevel.ControlledBy(logLevelSwitch)
-                     .WriteTo.File(Path.Combine(Application.StartupPath, "logs", "log.txt"), retainedFileCountLimit: 30, rollingInterval: RollingInterval.Day)
-                     .CreateLogger();
-            }
-            catch (Exception ex)
-            {
-                // không tạo được thư mục/file log (thiếu quyền ghi): chạy tiếp không ghi log, thay vì lỗi khởi tạo cả lớp Configuration
-                StaticPool.SaveToLogFile_AppUnhandle("Không tạo được log Serilog: " + ex.Message);
-                return Serilog.Core.Logger.None;
-            }
-        }
-
-        // Designer của Visual Studio (.NET Framework) chạy form ngay trong devenv.exe: không ghi log khi đó
-        static bool IsDesignerProcess()
-        {
-            try { return string.Equals(Process.GetCurrentProcess().ProcessName, "devenv", StringComparison.OrdinalIgnoreCase); }
-            catch { return false; }
-        }
-
         /// <summary>Đặt mức log theo tên (không phân biệt hoa thường). Tên không hợp lệ thì giữ mức hiện tại.</summary>
         /// <summary>Đang chạy trên luồng giao diện (STA) hay không: thông báo MessageBox chỉ hiện ở luồng giao diện, luồng nền thì chỉ ghi log.</summary>
         public static bool IsUiThread()
@@ -324,9 +296,12 @@ namespace STM_KhaiThac_AnNinh.Core
         {
             Serilog.Events.LogEventLevel lv;
             if (!string.IsNullOrWhiteSpace(level) && Enum.TryParse(level.Trim(), true, out lv) && Enum.IsDefined(typeof(Serilog.Events.LogEventLevel), lv))
+            {
                 logLevelSwitch.MinimumLevel = lv;
+                AppLog.MinimumLevel = lv <= Serilog.Events.LogEventLevel.Debug ? LogType.Debug : (LogType)((int)lv - 1);
+            }
             else if (!string.IsNullOrWhiteSpace(level))
-                logger.Warning("Mức log không hợp lệ trong appsettings.json: '" + level + "', giữ " + logLevelSwitch.MinimumLevel);
+                AppLog.Add(LogType.Warning, LogModule.App, "Mức log không hợp lệ trong appsettings.json", data: new { level = level, current = logLevelSwitch.MinimumLevel.ToString() });
         }
         #endregion
 
@@ -344,7 +319,7 @@ namespace STM_KhaiThac_AnNinh.Core
             if (!db.Ping(out dbError))
             {
                 lastDbError = dbError;
-                logger.Error("Không kết nối được CSDL PostgreSQL: " + dbError);
+                AppLog.Add(LogType.Error, LogModule.Db, "Không kết nối được CSDL PostgreSQL", data: new { dbError = dbError });
                 frmMessage frm = new frmMessage();
                 frm.Message = Lang.T("Lỗi kết nối tới CSDL PostgreSQL");
                 frm.ShowDialog();
@@ -404,7 +379,7 @@ namespace STM_KhaiThac_AnNinh.Core
                 // lỗi đi qua lớp Db đã được ghi log ở db_Error; lỗi khác (NullReference, định dạng...) ghi ở đây để không bị nuốt im lặng
                 if (!ReferenceEquals(ex, lastLoggedException))
                 {
-                    try { logger.Error("Lỗi trong thao tác dữ liệu: " + ex); } catch { }
+                    try { AppLog.Add(LogType.Error, LogModule.App, "Lỗi trong thao tác dữ liệu", ex); } catch { }
                 }
                 return onError;
             }
@@ -448,7 +423,7 @@ namespace STM_KhaiThac_AnNinh.Core
         {
             lastDbError = ex.Message;
             lastLoggedException = ex;
-            logger.Error("SQL lỗi: " + ex.Message + " | " + sql);
+            AppLog.Add(LogType.Error, LogModule.Db, "SQL lỗi", ex, new { sql = sql });
         }
 
         // Lưu ý: tên cũ, thực chất trả giờ máy này (không hỏi máy chủ). Giữ tên vì còn nhiều chỗ gọi.
@@ -479,7 +454,7 @@ namespace STM_KhaiThac_AnNinh.Core
             }
             catch (Exception ex)
             {
-                logger.Error("Error while loading table IoModules: " + ex.Message);
+                AppLog.Add(LogType.Error, LogModule.App, "Error while loading table IoModules", ex);
             }
         }
 
@@ -496,7 +471,7 @@ namespace STM_KhaiThac_AnNinh.Core
             }
             catch (Exception ex)
             {
-                logger.Error("Error while loading table TuKyThuat: " + ex.Message);
+                AppLog.Add(LogType.Error, LogModule.App, "Error while loading table TuKyThuat", ex);
             }
         }
 
@@ -512,7 +487,7 @@ namespace STM_KhaiThac_AnNinh.Core
             }
             catch (Exception ex)
             {
-                logger.Error("Error while loading table MayTinhGiamSat: " + ex.Message);
+                AppLog.Add(LogType.Error, LogModule.App, "Error while loading table MayTinhGiamSat", ex);
             }
         }
         #endregion

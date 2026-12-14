@@ -19,6 +19,7 @@ using STM_KhaiThac_AnNinh.Controls.Panels;
 using STM_KhaiThac_AnNinh.Core.Ui;
 using STM_KhaiThac_AnNinh.Core.Common;
 using STM_KhaiThac_AnNinh.Models.Settings;
+using STM_KhaiThac_AnNinh.Core.Logging;
 
 namespace STM_KhaiThac_AnNinh.Forms.Reports.Security
 {
@@ -177,7 +178,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Security
             catch (Exception ex)
             {
                 picLoadingAnh.Visible = false;
-                Configuration.logger.Error(ex.ToString());
+                AppLog.Add(LogType.Error, LogModule.UI, "Lỗi trong btnRunReport_Click", ex);
             }
         }
 
@@ -281,7 +282,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Security
             catch (Exception ex)
             {
                 picLoadingAnh.Visible = false;
-                Configuration.logger.Error(ex.ToString());
+                AppLog.Add(LogType.Error, LogModule.UI, "Lỗi trong TaiTrangAnh", ex);
                 MessageBox.Show(ex.ToString());
             }
         }

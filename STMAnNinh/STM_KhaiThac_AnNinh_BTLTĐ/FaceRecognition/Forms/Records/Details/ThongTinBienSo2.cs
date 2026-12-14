@@ -18,6 +18,7 @@ using STM_KhaiThac_AnNinh.Forms.Main;
 using STM_KhaiThac_AnNinh.Models.Results;
 using STM_KhaiThac_AnNinh.Forms.Records.Alerts;
 using STM_KhaiThac_AnNinh.Core.Common;
+using STM_KhaiThac_AnNinh.Core.Logging;
 
 namespace STM_KhaiThac_AnNinh.Forms.Records.Details
 {
@@ -53,12 +54,12 @@ namespace STM_KhaiThac_AnNinh.Forms.Records.Details
                 string idEvent = idElasticBienSo;
                 string bangEvent = tenBang;
          
-                Configuration.logger.Information("hien bien so " + vehicleImagePath);
+                AppLog.Add(LogType.Info, LogModule.UI, "hien bien so", data: new { vehicleImagePath = vehicleImagePath });
                 if (!vehicleImagePath.Contains("DuLieuAnh"))
                 {             
                     vehicleImagePath = @"E:\DuLieuAnh\" + vehicleImagePath.Substring(25, vehicleImagePath.Length - 4 - 25);
                 }
-                Configuration.logger.Information("hien bien so 2 " + vehicleImagePath);
+                AppLog.Add(LogType.Info, LogModule.UI, "hien bien so 2", data: new { vehicleImagePath = vehicleImagePath });
 
                 ISearchResponse<BienSoLuuES> response = AppState.configs.clientES.Search<BienSoLuuES>(s => s
                        .Index(bangEvent) //or specify index via settings.DefaultIndex("mytweetindex");
@@ -381,7 +382,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Records.Details
             }
             catch (Exception ex)
             {
-                Configuration.logger.Error(ex.ToString());
+                AppLog.Add(LogType.Error, LogModule.UI, "Lỗi trong btnXacNhanXuLy_Click", ex);
             }
         }
 

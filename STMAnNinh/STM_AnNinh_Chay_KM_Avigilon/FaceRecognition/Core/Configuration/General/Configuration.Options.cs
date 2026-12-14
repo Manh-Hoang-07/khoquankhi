@@ -28,6 +28,7 @@ using SilverSea.Video.Tools;
 using STM_AnNinh.Models.AI;
 using STM_AnNinh.Models.Mqtt;
 using STM_AnNinh.Core.Common;
+using STM_AnNinh.Core.Logging;
 
 namespace STM_AnNinh.Core
 {
@@ -126,7 +127,7 @@ namespace STM_AnNinh.Core
             catch (Exception ex)
             {
                 MessageBox.Show("Error while get information from tbl_options: " + ex.ToString(), "Message", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                logger.Error(ex.ToString());
+                AppLog.Add(LogType.Error, LogModule.App, "Lỗi trong LoadOptions", ex);
             }
         }
         public void DeleteImage(string path)
@@ -141,7 +142,7 @@ namespace STM_AnNinh.Core
             }
             catch (Exception ex)
             {
-                logger.Error(ex.ToString());
+                AppLog.Add(LogType.Error, LogModule.App, "Lỗi trong DeleteImage", ex);
             }
         }
 
@@ -198,7 +199,7 @@ namespace STM_AnNinh.Core
             }
             catch (Exception ex)
             {
-                logger.Error(ex.ToString());
+                AppLog.Add(LogType.Error, LogModule.App, "Lỗi trong UpdateOption", ex);
             }
         }
 
@@ -213,7 +214,7 @@ namespace STM_AnNinh.Core
             }
             catch (Exception ex)
             {
-                logger.Error(ex.ToString());
+                AppLog.Add(LogType.Error, LogModule.App, "Lỗi trong UpdateCapNhapThongTin", ex);
             }
         }
 
@@ -228,7 +229,7 @@ namespace STM_AnNinh.Core
             }
             catch (Exception ex)
             {
-                logger.Error(ex.ToString());
+                AppLog.Add(LogType.Error, LogModule.App, "Lỗi trong UpdateCapNhapThongTinCamera", ex);
             }
         }
         #endregion
@@ -262,7 +263,7 @@ namespace STM_AnNinh.Core
             catch (Exception ex)
             {
                 MessageBox.Show("Error while get information from tbl_company_infos: " + ex.ToString(), "Message", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                logger.Error(ex.ToString());
+                AppLog.Add(LogType.Error, LogModule.App, "Lỗi trong LoadCompanyInfo", ex);
             }
         }
         public byte[] imageToByteArray(System.Drawing.Image imageIn)
@@ -329,7 +330,7 @@ namespace STM_AnNinh.Core
             }
             catch (Exception ex)
             {
-                logger.Error(ex.ToString());
+                AppLog.Add(LogType.Error, LogModule.App, "Lỗi trong LayThongTinKhaiBao", ex);
             }
         }
     }

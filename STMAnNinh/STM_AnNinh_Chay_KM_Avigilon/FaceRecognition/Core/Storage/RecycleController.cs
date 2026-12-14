@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using System.IO;
 using System.Threading;
 using STM_AnNinh.Core.Common;
+using STM_AnNinh.Core.Logging;
 
 namespace STM_AnNinh.Core.Storage
 {
@@ -219,7 +220,7 @@ namespace STM_AnNinh.Core.Storage
 
             try
             {
-                AppState.configs.LogWarning("RecycleController 1 phút: xóa " + daXoa + " file, lỗi " + loi + ", bỏ qua do hàng đợi đầy " + boQua + ", còn chờ " + fileToDeletes.Count);
+                AppLog.Add(LogType.Warning, LogModule.Storage, "RecycleController 1 phút: xóa file, lỗi, bỏ qua do hàng đợi đầy, còn chờ", data: new { daXoa = daXoa, loi = loi, boQua = boQua, fileToDeletesCount = fileToDeletes.Count });
             }
             catch (Exception)
             {
@@ -230,7 +231,7 @@ namespace STM_AnNinh.Core.Storage
         {
             try
             {
-                AppState.configs.LogError(ex);
+                AppLog.Add(LogType.Error, LogModule.Storage, "Lỗi trong RecycleController", ex);
             }
             catch (Exception)
             {

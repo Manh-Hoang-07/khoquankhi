@@ -4,6 +4,7 @@ using System.Drawing;
 using System.IO;
 using System.Text;
 using System.Windows.Forms;
+using STM_AnNinh.Core.Logging;
 
 namespace STM_AnNinh.Core.Common
 {
@@ -117,7 +118,7 @@ namespace STM_AnNinh.Core.Common
             }
             catch (Exception ex)
             {
-                try { Configuration.logger.Error("MoXemAnh error: " + ex.ToString()); } catch { }
+                try { AppLog.Add(LogType.Error, LogModule.App, "Lỗi MoXemAnh", ex); } catch { }
             }
         }
 
@@ -140,43 +141,8 @@ namespace STM_AnNinh.Core.Common
             }
             catch (Exception ex)
             {
-                SaveToLogFile(ex.ToString());
+                AppLog.Add(LogType.Error, LogModule.App, "Lỗi trong KillProcess", ex);
             }
-        }
-
-        #endregion
-
-        #region Log file
-
-        // Ghi log ra file logs\<tiền tố>_yyyyMMdd.txt cạnh file chạy; lỗi khi ghi log bị bỏ qua
-        private static void GhiLog(string tienToFile, string logEvent)
-        {
-            try
-            {
-                string pathFile = Path.GetDirectoryName(Application.ExecutablePath);
-                pathFile += @"\logs\" + tienToFile + "_" + DateTime.Now.ToString("yyyyMMdd") + ".txt";
-
-                // append (true): không ghi đè nội dung cũ trong file
-                using (StreamWriter writer = new StreamWriter(pathFile, true))
-                {
-                    writer.WriteLine();
-                    writer.Write("Date: " + DateTime.Now.ToString("dd/MM/yyyy") + " - " + "Time: " + DateTime.Now.ToString("HH:mm:ss") + " - " + "Message: " + logEvent);
-                    writer.WriteLine();
-                }
-            }
-            catch
-            {
-            }
-        }
-
-        public static void SaveToLogFile(string logEvent)
-        {
-            GhiLog("LogFile", logEvent);
-        }
-
-        public static void SaveToLogFile_AppUnhandle(string logEvent)
-        {
-            GhiLog("AppUnhandle", logEvent);
         }
 
         #endregion

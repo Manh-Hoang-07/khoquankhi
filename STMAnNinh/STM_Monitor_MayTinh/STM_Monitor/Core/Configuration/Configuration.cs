@@ -20,6 +20,7 @@ using SilverSea.Registration;
 using STM_Monitor.Data.Repository;
 using STM_Monitor.Core.Storage;
 using STM_Monitor.Models.Settings;
+using STM_Monitor.Core.Logging;
 
 namespace STM_Monitor.Core
 {
@@ -117,11 +118,6 @@ namespace STM_Monitor.Core
         public DateTime timeStopIR = DateTime.Now;
 
         public static RecycleController recycleController = new RecycleController();
-        // logger
-        public static ILogger logger = new LoggerConfiguration()
-             .MinimumLevel.Debug()
-             .WriteTo.File("logs\\" + Application.ProductName + ".txt", retainedFileCountLimit: 10, rollingInterval: RollingInterval.Day)
-             .CreateLogger();
         public Configuration()
         {
 
@@ -255,7 +251,7 @@ namespace STM_Monitor.Core
                 catch (Exception ex)
                 {
                     MessageBox.Show("Error while reading database config file: " + ex.ToString());
-                    logger.Error(ex.ToString());
+                    AppLog.Add(LogType.Error, LogModule.App, "Lỗi trong LoadDatabaseConfigFile", ex);
                 }
                 finally
                 {
@@ -314,7 +310,7 @@ namespace STM_Monitor.Core
             if (!ok)
             {
                 lastDbError = err;
-                logger.Error("Không kết nối được CSDL PostgreSQL: " + err);
+                AppLog.Add(LogType.Error, LogModule.Db, "Không kết nối được CSDL PostgreSQL", data: new { err = err });
             }
             return ok;
         }
@@ -330,7 +326,7 @@ namespace STM_Monitor.Core
         void db_Error(string sql, Exception ex)
         {
             lastDbError = ex.Message;
-            logger.Error("SQL lỗi: " + ex.Message + " | " + sql);
+            AppLog.Add(LogType.Error, LogModule.Db, "SQL lỗi", ex, new { sql = sql });
         }
 
         /// <summary>Chạy thao tác DB, lỗi thì trả giá trị mặc định (lỗi đã ghi log qua db_Error): vòng giám sát cần chạy tiếp khi DB lỗi.</summary>
@@ -711,7 +707,7 @@ namespace STM_Monitor.Core
                 }
                 catch (Exception ex)
                 {
-                    Configuration.logger.Error(ex.ToString());
+                    AppLog.Add(LogType.Error, LogModule.App, "Lỗi trong CheckRunning_Asyn", ex);
                 }
                 return false;
             };
@@ -737,7 +733,7 @@ namespace STM_Monitor.Core
             catch (Exception ex)
             {
                 MessageBox.Show("Error while create data directory: " + ex.Message);
-                logger.Error(ex.ToString());
+                AppLog.Add(LogType.Error, LogModule.App, "Lỗi trong CreateDirectory", ex);
             }
             return false;
         }
@@ -801,11 +797,11 @@ namespace STM_Monitor.Core
                     req.GetResponse();
                     System.Threading.Thread.Sleep(3000);
                 }
-                Configuration.logger.Information("BatHongNgoai");
+                AppLog.Add(LogType.Info, LogModule.App, "BatHongNgoai");
             }
             catch (Exception ex)
             {
-                logger.Error(ex.ToString());
+                AppLog.Add(LogType.Error, LogModule.App, "Lỗi trong batHongNgoai", ex);
             }
         }
         public LinkCGIAxis linkCGIAxis = new LinkCGIAxis();
@@ -827,11 +823,11 @@ namespace STM_Monitor.Core
                     req.GetResponse();
                     System.Threading.Thread.Sleep(3000);
                 }
-                Configuration.logger.Information("TatHongNgoai");
+                AppLog.Add(LogType.Info, LogModule.App, "TatHongNgoai");
             }
             catch (Exception ex)
             {
-                logger.Error(ex.ToString());
+                AppLog.Add(LogType.Error, LogModule.App, "Lỗi trong tatHongNgoai", ex);
             }
         }
 

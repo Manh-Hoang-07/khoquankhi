@@ -347,6 +347,7 @@
     </Reference>
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="Core\Logging\AppLog.cs" />
     <Compile Include="Forms\Setup\Devices\frmBoIO.cs">
       <SubType>Form</SubType>
     </Compile>

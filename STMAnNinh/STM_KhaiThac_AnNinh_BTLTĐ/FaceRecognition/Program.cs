@@ -1,4 +1,5 @@
 ﻿using System;
+using STM_KhaiThac_AnNinh.Core.Logging;
 using System.Collections.Generic;
 using System.Windows.Forms;
 using System.Threading;
@@ -22,6 +23,8 @@ namespace STM_KhaiThac_AnNinh
         [STAThread]
         static void Main(string[] args)
         {
+            AppLog.Init();
+            AppLog.Add(LogType.Info, LogModule.App, "Khởi động chương trình", data: new { version = Application.ProductVersion, machine = Environment.MachineName });
             // Add the event handler for handling UI thread exceptions to the event.
             Application.ThreadException += new System.Threading.ThreadExceptionEventHandler(Application_ThreadException);
             // Set the unhandled exception mode to force all Windows Forms errors to go through our handler.
@@ -84,12 +87,12 @@ namespace STM_KhaiThac_AnNinh
                                 {
                                     CryptorEngine.SetKey("STM - 2011 - 1");
 
-                                    StaticPool.SaveToLogFile("LoadConnectionSettings");
+                                    AppLog.Add(LogType.Info, LogModule.Db, "Nạp cấu hình kết nối");
                                     Configuration.LoadConnectionSettings();
                                     Configuration.LoadStartupSettings();
                                     ApplyLanguage();
 
-                                    StaticPool.SaveToLogFile("CheckDatabaseConnection");
+                                    AppLog.Add(LogType.Info, LogModule.Db, "Kiểm tra kết nối CSDL");
                                     bool dbOk;
                                     // máy mới cài chưa có kết nối: mở thẳng form để nhập, bỏ qua thì không chạy tiếp
                                     string loiFile;
@@ -165,6 +168,7 @@ namespace STM_KhaiThac_AnNinh
             }
             catch (Exception ex)
             {
+                AppLog.Add(LogType.Fatal, LogModule.App, "Lỗi chương trình, thoát", ex);
                 MessageBox.Show("Error: " + ex.Message);
             }
         }
@@ -186,7 +190,7 @@ namespace STM_KhaiThac_AnNinh
             try
             {
                 Exception ex = (Exception)e.ExceptionObject;
-                StaticPool.SaveToLogFile_AppUnhandle(ex.Message + "\n" + ex.StackTrace);
+                AppLog.Add(LogType.Fatal, LogModule.App, "Lỗi không được bắt, chương trình sập", ex);
             }
             finally
             {
@@ -199,7 +203,7 @@ namespace STM_KhaiThac_AnNinh
         {
             try
             {
-                StaticPool.SaveToLogFile_AppUnhandle(e.Exception.Message + "\n" + e.Exception.StackTrace);
+                AppLog.Add(LogType.Error, LogModule.UI, "Lỗi không được bắt trên luồng giao diện", e.Exception);
             }
             finally
             {

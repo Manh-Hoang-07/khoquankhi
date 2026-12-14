@@ -8,6 +8,7 @@ using SilverSea.Registration;
 using STM_KhaiThac_AnNinh.Data.Repository;
 using STM_KhaiThac_AnNinh.Models.Settings;
 using STM_KhaiThac_AnNinh.Core.Startup;
+using STM_KhaiThac_AnNinh.Core.Logging;
 
 namespace STM_KhaiThac_AnNinh.Core.Stores
 {
@@ -36,7 +37,7 @@ namespace STM_KhaiThac_AnNinh.Core.Stores
             }
             catch (Exception ex)
             {
-                Configuration.logger.Error("Không giải mã được mật khẩu trong connections.json (file chép từ máy khác?): " + ex.Message);
+                AppLog.Add(LogType.Error, LogModule.App, "Không giải mã được mật khẩu trong connections.json (file chép từ máy khác?)", ex);
                 return "";
             }
         }
@@ -73,7 +74,7 @@ namespace STM_KhaiThac_AnNinh.Core.Stores
                 catch (Exception ex)
                 {
                     error = Lang.T("Không đọc được file cấu hình ") + FilePath + ": " + ex.Message;
-                    Configuration.logger.Error(error);
+                    AppLog.Add(LogType.Error, LogModule.App, "Lỗi đọc file kết nối", data: new { error = error });
                     return null;
                 }
 
@@ -81,7 +82,7 @@ namespace STM_KhaiThac_AnNinh.Core.Stores
                 if (c != null && ProtectPlainSecrets(c))
                 {
                     try { Save(c); }
-                    catch (Exception ex) { Configuration.logger.Error("Không ghi lại được mật khẩu đã mã hóa: " + ex.Message); }
+                    catch (Exception ex) { AppLog.Add(LogType.Error, LogModule.App, "Không ghi lại được mật khẩu đã mã hóa", ex); }
                 }
                 return c;
             }
@@ -153,7 +154,7 @@ namespace STM_KhaiThac_AnNinh.Core.Stores
             c.ImageServer.Host = imageHost;
             string faceHost = (old.FaceServerIp ?? "").Trim();
             if (faceHost != "" && faceHost != imageHost)
-                Configuration.logger.Warning("faceServerIp (" + faceHost + ") khác mainServerIp (" + imageHost + "); cấu trúc mới chỉ còn một máy chủ ảnh, dùng " + imageHost + ".");
+                AppLog.Add(LogType.Warning, LogModule.App, "faceServerIp khác mainServerIp, cấu trúc mới chỉ dùng một máy chủ ảnh", data: new { faceHost = faceHost, imageHost = imageHost });
 
             if (old.VmsDatabase != null || account != null)
             {
@@ -181,7 +182,7 @@ namespace STM_KhaiThac_AnNinh.Core.Stores
 
             File.Copy(FilePath, FilePath + ".bak", true);
             Save(c);
-            Configuration.logger.Information("Đã chuyển connections.json sang cấu trúc mới, bản cũ ở " + FilePath + ".bak");
+            AppLog.Add(LogType.Info, LogModule.App, "Đã chuyển connections.json sang cấu trúc mới, bản cũ đổi đuôi .bak", data: new { file = FilePath });
 
             // đã chuyển tài khoản VMS sang connections.json thì bỏ khỏi appsettings.json (giữ bản sao)
             if (account != null)
@@ -203,7 +204,7 @@ namespace STM_KhaiThac_AnNinh.Core.Stores
             }
             catch (Exception ex)
             {
-                Configuration.logger.Error("Không giải mã được tài khoản CSDL " + d.Name + " trong file cũ, cần nhập lại: " + ex.Message);
+                AppLog.Add(LogType.Error, LogModule.App, "Không giải mã được tài khoản CSDL trong file cũ, cần nhập lại", ex, new { dName = d.Name });
             }
             if (main)
             {

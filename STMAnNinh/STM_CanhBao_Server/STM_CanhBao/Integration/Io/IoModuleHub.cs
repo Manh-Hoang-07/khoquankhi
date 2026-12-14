@@ -7,6 +7,7 @@ using System.Threading.Tasks;
 using STM_CanhBao.Core;
 using Configuration = STM_CanhBao.Core.Configuration;
 using STM_CanhBao.Models.Domain;
+using STM_CanhBao.Core.Logging;
 
 namespace STM_CanhBao.Integration.Io
 {
@@ -145,7 +146,7 @@ namespace STM_CanhBao.Integration.Io
                         {
                             Close(ref client);
                             w.State = new IoModuleState { Checked = true, Connected = false, Error = err };
-                            Configuration.logger.Error("Bộ IO " + spec.Name + " (" + spec.Endpoint + "): " + err);
+                            AppLog.Add(LogType.Error, LogModule.Io, "Lỗi bộ IO", data: new { name = spec.Name, endpoint = spec.Endpoint, error = err });
                             Sleep(w, RetryIntervalMs);
                             continue;
                         }
@@ -166,7 +167,7 @@ namespace STM_CanhBao.Integration.Io
                 }
                 catch (Exception ex)
                 {
-                    Configuration.logger.Error("Bộ IO " + spec.Name + ": " + ex);
+                    AppLog.Add(LogType.Error, LogModule.Io, "Lỗi bộ IO", ex, new { name = spec.Name });
                     Close(ref client);
                     w.State = new IoModuleState { Checked = true, Connected = false, Error = ex.Message };
                     Sleep(w, RetryIntervalMs);

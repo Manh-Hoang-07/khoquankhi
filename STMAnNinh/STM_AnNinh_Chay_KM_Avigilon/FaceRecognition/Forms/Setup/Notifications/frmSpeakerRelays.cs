@@ -8,6 +8,7 @@ using STM_AnNinh.Integration.Io;
 using STM_AnNinh.Integration.Notify;
 using STM_AnNinh.Core.Common;
 using STM_AnNinh.Models.Settings;
+using STM_AnNinh.Core.Logging;
 
 namespace STM_AnNinh.Forms.Setup.Notifications
 {
@@ -90,7 +91,7 @@ namespace STM_AnNinh.Forms.Setup.Notifications
             }
             catch (Exception ex)
             {
-                Configuration.logger.Error("Không đọc được cấu hình loa: " + ex);
+                AppLog.Add(LogType.Error, LogModule.UI, "Không đọc được cấu hình loa", ex);
                 MessageBox.Show(this, "Không đọc được cấu hình loa: " + ex.Message, "Loa cảnh báo", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
             finally
@@ -196,7 +197,7 @@ namespace STM_AnNinh.Forms.Setup.Notifications
             }
             catch (Exception ex)
             {
-                Configuration.logger.Error("Không lưu được cấu hình loa: " + ex);
+                AppLog.Add(LogType.Error, LogModule.UI, "Không lưu được cấu hình loa", ex);
                 MessageBox.Show(this, "Không lưu được: " + ex.Message, "Loa cảnh báo", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }

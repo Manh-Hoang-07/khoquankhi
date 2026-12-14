@@ -10,6 +10,7 @@ using System.Windows.Forms;
 using SilverSea.Video.Tools;
 using Rectangle = System.Drawing.Rectangle;
 using STM_AnNinh.Core;
+using STM_AnNinh.Core.Logging;
 
 namespace STM_AnNinh.Cameras.Support
 {
@@ -67,7 +68,7 @@ namespace STM_AnNinh.Cameras.Support
                     return;
                 if (truongThongBao == null || truongDangDung == null || truongFps == null || truongDangGhi == null || hamVeGoc == null)
                 {
-                    Configuration.logger.Error("Vẽ nhanh ô camera: thư viện video khác bản dự kiến, dùng cách vẽ gốc");
+                    AppLog.Add(LogType.Error, LogModule.Camera, "Vẽ nhanh ô camera: thư viện video khác bản dự kiến, dùng cách vẽ gốc");
                     return;
                 }
                 lock (daGan)
@@ -80,7 +81,7 @@ namespace STM_AnNinh.Cameras.Support
             }
             catch (Exception ex)
             {
-                Configuration.logger.Error("Vẽ nhanh ô camera: " + ex.ToString());
+                AppLog.Add(LogType.Error, LogModule.Camera, "Vẽ nhanh ô camera", ex);
             }
         }
 
@@ -138,7 +139,7 @@ namespace STM_AnNinh.Cameras.Support
             catch (Exception ex)
             {
                 BoAnhNho();     // quay về cách vẽ gốc
-                Configuration.logger.Error("Vẽ nhanh ô camera, thu nhỏ khung hình lỗi: " + ex.Message);
+                AppLog.Add(LogType.Error, LogModule.Camera, "Vẽ nhanh ô camera, thu nhỏ khung hình lỗi", ex);
                 rongO = 0;
             }
         }
@@ -247,7 +248,7 @@ namespace STM_AnNinh.Cameras.Support
             }
             catch (Exception ex)
             {
-                Configuration.logger.Error("Vẽ nhanh ô camera, vẽ lỗi: " + ex.Message);
+                AppLog.Add(LogType.Error, LogModule.Camera, "Vẽ nhanh ô camera, vẽ lỗi", ex);
             }
         }
 

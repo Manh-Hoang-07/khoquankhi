@@ -12,6 +12,7 @@ using MQTTnet.Formatter;
 using MQTTnet.Protocol;
 using STM_CanhBao.Core;
 using STM_CanhBao.Core.Common;
+using STM_CanhBao.Core.Logging;
 
 namespace STM_CanhBao.Integration.Mqtt
 {
@@ -141,7 +142,7 @@ namespace STM_CanhBao.Integration.Mqtt
             catch (Exception ex)
             {
                 //AppState.configs.ErrorLog(ex.ToString());
-                Configuration.logger.Error(ex.ToString());
+                AppLog.Add(LogType.Error, LogModule.Mqtt, "Lỗi trong Start", ex);
             }
         }
 
@@ -160,7 +161,7 @@ namespace STM_CanhBao.Integration.Mqtt
             catch (Exception ex)
             {
                 //AppState.configs.ErrorLog(ex.ToString());
-                Configuration.logger.Error(ex.ToString());
+                AppLog.Add(LogType.Error, LogModule.Mqtt, "Lỗi trong Stop", ex);
             }
         }
 
@@ -200,7 +201,7 @@ namespace STM_CanhBao.Integration.Mqtt
             catch (Exception ex)
             {
                 //AppState.configs.ErrorLog(ex.ToString());
-                Configuration.logger.Error(ex.ToString());
+                AppLog.Add(LogType.Error, LogModule.Mqtt, "Lỗi trong Publish", ex);
             }
         }
         public async void Publish(string data, string topic)
@@ -239,7 +240,7 @@ namespace STM_CanhBao.Integration.Mqtt
             catch (Exception ex)
             {
                 //AppState.configs.ErrorLog(ex.ToString());
-                Configuration.logger.Error(ex.ToString());
+                AppLog.Add(LogType.Error, LogModule.Mqtt, "Lỗi trong Publish", ex);
             }
         }
 

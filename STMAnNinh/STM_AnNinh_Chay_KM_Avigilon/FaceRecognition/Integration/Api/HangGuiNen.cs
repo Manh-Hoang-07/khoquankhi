@@ -2,6 +2,7 @@
 using System.Collections.Concurrent;
 using System.Threading;
 using STM_AnNinh.Core;
+using STM_AnNinh.Core.Logging;
 
 namespace STM_AnNinh.Integration.Api
 {
@@ -40,7 +41,7 @@ namespace STM_AnNinh.Integration.Api
                 }
                 catch (Exception ex)
                 {
-                    Configuration.logger.Error("HangGuiNen: " + ex.ToString());
+                    AppLog.Add(LogType.Error, LogModule.Api, "Lỗi HangGuiNen", ex);
                     lienLacDuoc = false;
                 }
                 if (!lienLacDuoc)

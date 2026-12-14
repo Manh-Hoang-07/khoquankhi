@@ -20,6 +20,7 @@ using STM_CanhBao.Core.Common;
 using STM_CanhBao.Forms.Reports.Security;
 using STM_CanhBao.Forms.Setup.Devices;
 using STM_CanhBao.Forms.Setup.General;
+using STM_CanhBao.Core.Logging;
 
 namespace STM_CanhBao.Forms.Main
 {
@@ -129,7 +130,7 @@ namespace STM_CanhBao.Forms.Main
             }
             catch (Exception ex)
             {
-                Configuration.logger.Error(ex.ToString());
+                AppLog.Add(LogType.Error, LogModule.UI, "Lỗi trong Mqtt_Subscriber_NewAIEvent", ex);
             }
         }
         // create directory
@@ -146,7 +147,7 @@ namespace STM_CanhBao.Forms.Main
             catch (Exception ex)
             {
                 //MessageBox.Show(ex.ToString());
-                Configuration.logger.Error(ex.ToString());
+                AppLog.Add(LogType.Error, LogModule.UI, "Lỗi trong CreateDirectory", ex);
             }
             return false;
         }
@@ -157,7 +158,7 @@ namespace STM_CanhBao.Forms.Main
             frmLogin frm = new frmLogin();
             if (frm.ShowDialog() == DialogResult.OK)
             {
-                Configuration.logger.Information("Login: " + AppState.configs.currentUser.Name);
+                AppLog.Add(LogType.Info, LogModule.UI, "Login", data: new { currentUserName = AppState.configs.currentUser.Name });
                 ApplyUserPermissions();
             }
 
@@ -271,7 +272,7 @@ namespace STM_CanhBao.Forms.Main
             }
             catch (Exception ex)
             {
-                Configuration.logger.Error(ex.ToString());
+                AppLog.Add(LogType.Error, LogModule.UI, "Lỗi trong restartApp", ex);
             }
         }
 
@@ -294,7 +295,7 @@ namespace STM_CanhBao.Forms.Main
             }
             catch (Exception ex)
             {
-                Configuration.logger.Error("Reconnect Database: " + ex.ToString());
+                AppLog.Add(LogType.Error, LogModule.UI, "Lỗi Reconnect Database", ex);
             }
         }
 
@@ -426,11 +427,11 @@ namespace STM_CanhBao.Forms.Main
                     AppState.configs.mqtt_Subscriber.Stop();
 
 
-                Configuration.logger.Information("Stop Application");
+                AppLog.Add(LogType.Info, LogModule.UI, "Stop Application");
             }
             catch (Exception ex)
             {
-                Configuration.logger.Error(ex.ToString());
+                AppLog.Add(LogType.Error, LogModule.UI, "Lỗi trong MainForm_FormClosing", ex);
             }
             
         }
@@ -476,7 +477,7 @@ namespace STM_CanhBao.Forms.Main
                     {
                         MessageBox.Show("Không thể kết nối đến cơ sở dữ liệu!\n\nChi tiết: " + dbEx.Message, 
                             "Lỗi kết nối", MessageBoxButtons.OK, MessageBoxIcon.Error);
-                        Configuration.logger.Error("Database connection error in miQuanLyNguoiDung_Click: " + dbEx.ToString());
+                        AppLog.Add(LogType.Error, LogModule.UI, "Database connection error in miQuanLyNguoiDung_Click", data: new { dbEx = dbEx.ToString() });
                         return;
                     }
                 }
@@ -500,7 +501,7 @@ namespace STM_CanhBao.Forms.Main
                     }
                     catch (Exception reloadEx)
                     {
-                        Configuration.logger.Error("Error reloading user after closing frmUsers: " + reloadEx.ToString());
+                        AppLog.Add(LogType.Error, LogModule.UI, "Error reloading user after closing frmUsers", data: new { reloadEx = reloadEx.ToString() });
                         MessageBox.Show("Có lỗi xảy ra khi tải lại thông tin người dùng.\n\nChi tiết: " + reloadEx.Message, 
                             "Cảnh báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                     }
@@ -508,7 +509,7 @@ namespace STM_CanhBao.Forms.Main
             }
             catch (Exception ex)
             {
-                Configuration.logger.Error("Error in miQuanLyNguoiDung_Click: " + ex.ToString());
+                AppLog.Add(LogType.Error, LogModule.UI, "Error in miQuanLyNguoiDung_Click", ex);
                 MessageBox.Show("Đã xảy ra lỗi khi mở form quản lý người dùng!\n\nChi tiết: " + ex.Message, 
                     "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }

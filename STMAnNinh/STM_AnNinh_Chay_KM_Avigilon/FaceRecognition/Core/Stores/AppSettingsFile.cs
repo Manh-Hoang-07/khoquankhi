@@ -7,6 +7,7 @@ using Newtonsoft.Json;
 using Newtonsoft.Json.Linq;
 using Newtonsoft.Json.Serialization;
 using STM_AnNinh.Models.Settings;
+using STM_AnNinh.Core.Logging;
 
 namespace STM_AnNinh.Core.Stores
 {
@@ -100,12 +101,12 @@ namespace STM_AnNinh.Core.Stores
                 string bak = legacy + ".bak";
                 if (File.Exists(bak)) File.Delete(bak);
                 File.Move(legacy, bak);
-                Configuration.logger.Information("Đã chuyển " + LegacyFileName + " sang " + FileName + "; file cũ đổi đuôi .bak.");
+                AppLog.Add(LogType.Info, LogModule.App, "Đã chuyển file cài đặt cũ sang bản mới, file cũ đổi đuôi .bak", data: new { from = LegacyFileName, to = FileName });
                 return true;
             }
             catch (Exception ex)
             {
-                Configuration.logger.Error("Chuyển " + legacy + " sang " + FileName + " lỗi: " + ex);
+                AppLog.Add(LogType.Error, LogModule.App, "Chuyển file cài đặt cũ lỗi", ex, new { from = legacy, to = FileName });
                 return false;
             }
         }

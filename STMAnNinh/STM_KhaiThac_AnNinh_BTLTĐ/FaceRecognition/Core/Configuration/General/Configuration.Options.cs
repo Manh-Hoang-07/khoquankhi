@@ -34,6 +34,7 @@ using STM_KhaiThac_AnNinh.Models.Settings;
 using RestSharp;
 using STM_KhaiThac_AnNinh.Core.Stores;
 using STM_KhaiThac_AnNinh.Core.Common;
+using STM_KhaiThac_AnNinh.Core.Logging;
 
 namespace STM_KhaiThac_AnNinh.Core
 {
@@ -103,7 +104,7 @@ namespace STM_KhaiThac_AnNinh.Core
             catch (Exception ex)
             {
                 MessageBox.Show("Error while get information from tbl_options: " + ex.ToString(), "Message", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                logger.Error(ex.ToString());
+                AppLog.Add(LogType.Error, LogModule.App, "Lỗi trong LoadOptions", ex);
             }
         }
 
@@ -156,7 +157,7 @@ namespace STM_KhaiThac_AnNinh.Core
             }
             catch (Exception ex)
             {
-                logger.Error(ex.ToString());
+                AppLog.Add(LogType.Error, LogModule.App, "Lỗi trong UpdateOption", ex);
             }
         }
         public void UpdateCapNhapThongTin()
@@ -170,7 +171,7 @@ namespace STM_KhaiThac_AnNinh.Core
             }
             catch (Exception ex)
             {
-                logger.Error(ex.ToString());
+                AppLog.Add(LogType.Error, LogModule.App, "Lỗi trong UpdateCapNhapThongTin", ex);
             }
         }
         public void UpdateCapNhapThongTinBS()
@@ -181,7 +182,7 @@ namespace STM_KhaiThac_AnNinh.Core
             }
             catch (Exception ex)
             {
-                logger.Error(ex.ToString());
+                AppLog.Add(LogType.Error, LogModule.App, "Lỗi trong UpdateCapNhapThongTinBS", ex);
             }
         }
 
@@ -217,7 +218,7 @@ namespace STM_KhaiThac_AnNinh.Core
             catch (Exception ex)
             {
                 MessageBox.Show("Error while get information from tbl_company_infos: " + ex.ToString(), "Message", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                logger.Error(ex.ToString());
+                AppLog.Add(LogType.Error, LogModule.App, "Lỗi trong LoadCompanyInfo", ex);
             }
         }
         public byte[] imageToByteArray(System.Drawing.Image imageIn)
@@ -278,7 +279,7 @@ namespace STM_KhaiThac_AnNinh.Core
             AppConnections s = ConnectionStore.Load(out error);
             if (error != null)
             {
-                StaticPool.SaveToLogFile(error);
+                AppLog.Add(LogType.Error, LogModule.App, "Lỗi đọc cấu hình kết nối", data: new { error = error });
                 MessageBox.Show(error, Lang.T("Thông báo"), MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return false;
             }
@@ -286,7 +287,7 @@ namespace STM_KhaiThac_AnNinh.Core
             if (s == null || s.Database == null)
             {
                 // máy mới cài chưa có kết nối là bình thường, không cần báo thêm
-                logger.Warning("Chưa cấu hình kết nối CSDL (mục database trong " + connectionsFile + ").");
+                AppLog.Add(LogType.Warning, LogModule.App, "Chưa cấu hình kết nối CSDL (thiếu mục database)", data: new { file = connectionsFile });
                 return false;
             }
 
@@ -358,7 +359,7 @@ namespace STM_KhaiThac_AnNinh.Core
                 }
                 catch (Exception ex)
                 {
-                    logger.Error(ex.ToString());
+                    AppLog.Add(LogType.Error, LogModule.App, "Lỗi trong CheckDatabaseConnection", ex);
                 }
             }
 
@@ -367,7 +368,7 @@ namespace STM_KhaiThac_AnNinh.Core
             string checkError;
             ret = checkDb.Ping(out checkError);
             if (!ret)
-                StaticPool.SaveToLogFile("CheckDatabaseConnection lỗi: " + checkError); // ghi nguyên nhân thật vào log
+                AppLog.Add(LogType.Error, LogModule.App, "CheckDatabaseConnection lỗi", data: new { error = checkError }); // ghi nguyên nhân thật vào log
 
             return ret;
         }

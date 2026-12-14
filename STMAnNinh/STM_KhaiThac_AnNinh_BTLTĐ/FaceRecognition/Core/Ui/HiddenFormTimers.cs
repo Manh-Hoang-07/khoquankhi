@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Reflection;
 using System.Windows.Forms;
+using STM_KhaiThac_AnNinh.Core.Logging;
 
 namespace STM_KhaiThac_AnNinh.Core.Ui
 {
@@ -50,7 +51,7 @@ namespace STM_KhaiThac_AnNinh.Core.Ui
                 }
                 catch (Exception ex)
                 {
-                    Configuration.logger.Error("Không tạm dừng / chạy lại được timer của " + form.GetType().Name + ": " + ex);
+                    AppLog.Add(LogType.Error, LogModule.App, "Không tạm dừng / chạy lại được timer của", ex, new { getTypeName = form.GetType().Name });
                 }
             };
             form.Disposed += (s, e) => paused.Clear();

@@ -21,6 +21,7 @@ using STM_AnNinh.Models.Domain;
 using STM_AnNinh.Forms.Records.Sites;
 using STM_AnNinh.Cameras.Support;
 using STM_AnNinh.Core.Common;
+using STM_AnNinh.Core.Logging;
 
 namespace STM_AnNinh.Forms.Setup.Devices
 {
@@ -282,7 +283,7 @@ namespace STM_AnNinh.Forms.Setup.Devices
                     }
                     catch (Exception ex)
                     {
-                        Configuration.logger.Error("Cài đặt ảnh - mở camera lỗi: " + ex.ToString());
+                        AppLog.Add(LogType.Error, LogModule.UI, "Cài đặt ảnh - mở camera lỗi", ex);
                         loiCamera = ucCamera.MoTaLoiCamera(ex);
                     }
                 }
@@ -421,7 +422,7 @@ namespace STM_AnNinh.Forms.Setup.Devices
                 catch (Exception ex)
                 {
                     // ngắt camera lỗi không được chặn việc đóng form
-                    Configuration.logger.Error("Cài đặt ảnh - ngắt camera lỗi: " + ex.ToString());
+                    AppLog.Add(LogType.Error, LogModule.UI, "Cài đặt ảnh - ngắt camera lỗi", ex);
                 }
             }
         }

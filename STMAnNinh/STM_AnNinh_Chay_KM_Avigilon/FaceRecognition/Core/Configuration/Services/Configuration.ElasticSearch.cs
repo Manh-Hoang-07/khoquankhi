@@ -25,6 +25,7 @@ using SilverSea.IODevice;
 using SilverSea.Registration;
 using SilverSea.Untilities;
 using SilverSea.Video.Tools;
+using STM_AnNinh.Core.Logging;
 
 namespace STM_AnNinh.Core
 {
@@ -78,7 +79,7 @@ namespace STM_AnNinh.Core
                 }
                 catch (Exception ex)
                 {
-                    logger.Error("Error while start service [" + serviceName + "]" + ex.ToString());
+                    AppLog.Add(LogType.Error, LogModule.App, "Lỗi khởi động service", ex, new { service = serviceName });
                 }
             };
             Task task = new Task(myaction);
@@ -106,7 +107,7 @@ namespace STM_AnNinh.Core
             }
             catch (Exception ex)
             {
-                logger.Error("Error while start service [" + serviceName + "]" + ex.ToString());
+                AppLog.Add(LogType.Error, LogModule.App, "Lỗi khởi động service", ex, new { service = serviceName });
             }
         }
         
@@ -127,7 +128,7 @@ namespace STM_AnNinh.Core
             catch (Exception ex)
             {
                 MessageBox.Show("Error while stop service [" + serviceName + "]" + ex.ToString(), "Message", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                logger.Error("Error while stop service [" + serviceName + "]" + ex.ToString());
+                AppLog.Add(LogType.Error, LogModule.App, "Lỗi dừng service", ex, new { service = serviceName });
             }
         }
         
@@ -157,7 +158,7 @@ namespace STM_AnNinh.Core
             catch (Exception ex)
             {
                 MessageBox.Show("Error while restart service [" + serviceName + "]" + ex.ToString(), "Message", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                logger.Error("Error while restart service [" + serviceName + "]" + ex.ToString()); 
+                AppLog.Add(LogType.Error, LogModule.App, "Lỗi khởi động lại service", ex, new { service = serviceName }); 
             }
         }
         
@@ -195,7 +196,7 @@ namespace STM_AnNinh.Core
             }
             catch (Exception ex)
             {
-                logger.Error("Error while get status service [" + serviceName + "]" + ex.ToString());
+                AppLog.Add(LogType.Error, LogModule.App, "Lỗi lấy trạng thái service", ex, new { service = serviceName });
             }
 
             return "Get Status Fail";

@@ -9,6 +9,7 @@ using STM_AnNinh.Core.Reports;
 using STM_AnNinh.Core.Reports.Export;
 using STM_AnNinh.Forms.Vehicles;
 using STM_AnNinh.Core.Common;
+using STM_AnNinh.Core.Logging;
 
 namespace STM_AnNinh.Forms.Reports.Common
 {
@@ -123,7 +124,7 @@ namespace STM_AnNinh.Forms.Reports.Common
 
         void ShowError(Exception ex)
         {
-            Configuration.logger.Error("Báo cáo ảnh: " + ex);
+            AppLog.Add(LogType.Error, LogModule.UI, "Báo cáo ảnh", ex);
             pager.Status = ReportText.T("Lỗi: ", "Error: ") + ex.Message;
             MessageBox.Show(this, ReportText.T("Không lấy được dữ liệu báo cáo:\n", "Could not load the report data:\n") + ex.Message,
                 StaticPool.Information, MessageBoxButtons.OK, MessageBoxIcon.Warning);

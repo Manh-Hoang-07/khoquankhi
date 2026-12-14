@@ -25,6 +25,7 @@ using SilverSea.IODevice;
 using SilverSea.Registration;
 using SilverSea.Untilities;
 using SilverSea.Video.Tools;
+using STM_AnNinh.Core.Logging;
 
 namespace STM_AnNinh.Core
 {
@@ -47,7 +48,7 @@ namespace STM_AnNinh.Core
             }
             catch (Exception ex)
             {
-                logger.Error("Error while play sound file: " + ex.Message);
+                AppLog.Add(LogType.Error, LogModule.App, "Error while play sound file", ex);
             }
         }
         #endregion

@@ -5,6 +5,7 @@ using Nest;
 using STM_KhaiThac_AnNinh.Models.AI;
 using STM_KhaiThac_AnNinh.Models.Results;
 using STM_KhaiThac_AnNinh.Core.Common;
+using STM_KhaiThac_AnNinh.Core.Logging;
 
 namespace STM_KhaiThac_AnNinh.Core.Live
 {
@@ -37,14 +38,14 @@ namespace STM_KhaiThac_AnNinh.Core.Live
             if (!response.IsValid)
             {
                 // đầu tháng chưa có xe nào thì index chưa tồn tại, dòng cảnh báo này là bình thường
-                Configuration.logger.Warning("Không đọc được cảnh báo biển số từ " + tenBang + ": " + response.DebugInformation);
+                AppLog.Add(LogType.Warning, LogModule.App, "Không đọc được cảnh báo biển số từ", data: new { tenBang = tenBang, debugInformation = response.DebugInformation });
                 return result;
             }
 
             foreach (IHit<BienSoLuuES> item in response.Hits)
             {
                 try { result.Add(ToResult(item.Source)); }
-                catch (Exception ex) { Configuration.logger.Error(ex.ToString()); }
+                catch (Exception ex) { AppLog.Add(LogType.Error, LogModule.App, "Lỗi trong Load", ex); }
             }
             return result;
         }

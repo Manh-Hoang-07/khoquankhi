@@ -6,6 +6,7 @@ using System.Windows.Forms;
 using STM_AnNinh.Core;
 using STM_AnNinh.Forms.Main;
 using STM_AnNinh.Core.Common;
+using STM_AnNinh.Core.Logging;
 
 namespace STM_AnNinh.Forms.Records.Alerts
 {
@@ -129,7 +130,7 @@ namespace STM_AnNinh.Forms.Records.Alerts
             }
             catch(Exception ex)
             {
-                Configuration.logger.Error(ex.ToString());
+                AppLog.Add(LogType.Error, LogModule.UI, "Lỗi trong frmEditPlateNumber_Load", ex);
             }
         }
         private void picAnhKM1_DoubleClick(object sender, EventArgs e)

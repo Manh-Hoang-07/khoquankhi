@@ -15,6 +15,7 @@ using STM_CanhBao.Models.Domain;
 using STM_CanhBao.Core.Common;
 using STM_CanhBao.Core.Ui;
 using STM_CanhBao.Integration.Io;
+using STM_CanhBao.Core.Logging;
 
 namespace STM_CanhBao.Controls.Devices
 {
@@ -170,7 +171,7 @@ namespace STM_CanhBao.Controls.Devices
             }
             catch (Exception ex)
             {
-                Configuration.logger.Error(ex.ToString());
+                AppLog.Add(LogType.Error, LogModule.UI, "Lỗi trong timer1_Tick", ex);
             }
         }
 
@@ -307,7 +308,7 @@ namespace STM_CanhBao.Controls.Devices
             }
             catch (Exception ex)
             {
-                Configuration.logger.Error(ex.ToString());
+                AppLog.Add(LogType.Error, LogModule.UI, "Lỗi trong checkIPWorker_DoWork", ex);
             }
         }
         #endregion
@@ -362,14 +363,14 @@ namespace STM_CanhBao.Controls.Devices
                     }
                     catch (Exception ex)
                     {
-                        Configuration.logger.Error("SendMQTT_TuKyThuat " + ex.ToString());
+                        AppLog.Add(LogType.Error, LogModule.UI, "Lỗi SendMQTT_TuKyThuat", ex);
                     }
                 }
                 #endregion
             }
             catch (Exception ex)
             {
-                Configuration.logger.Error(ex.ToString());
+                AppLog.Add(LogType.Error, LogModule.UI, "Lỗi trong timerCheckIP_Tick", ex);
             }
         }
         #endregion

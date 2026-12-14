@@ -30,6 +30,7 @@ using static System.Windows.Forms.VisualStyles.VisualStyleElement.StartPanel;
 using Rectangle = System.Drawing.Rectangle;
 using STM_AnNinh.Models.AI;
 using STM_AnNinh.Core.Common;
+using STM_AnNinh.Core.Logging;
 
 namespace STM_AnNinh.Cameras
 {
@@ -46,7 +47,7 @@ namespace STM_AnNinh.Cameras
 
                 Interlocked.Increment(ref numOfHeadTask);
 
-                LogInfo_Debug("CAM " + currentCamera.ID + "-" + currentCamera.Name + " start NDNGUOI, " + ngayGio.ToString("dd/MM/yyyy HH:mm:ss.fff"));
+                AppLog.Add(LogType.Debug, LogModule.AI, "start NDNGUOI", data: new { cameraId = currentCamera.ID, cameraName = currentCamera.Name, ngayGio = ngayGio.ToString("dd/MM/yyyy HH:mm:ss.fff") });
 
                 #region send request to AI SERVER
                 string diaChiAPI = "http://" + AppState.configs.apiHeadIP + ":" + AppState.configs.apiHeadPort.ToString();
@@ -139,11 +140,11 @@ namespace STM_AnNinh.Cameras
                     XoaFileAnToan(anhChupYeuCauNDNguoi);
                 }
 
-                LogInfo_Debug("CAM " + currentCamera.ID + "-" + currentCamera.Name + " end NDNGUOI, " + ngayGio.ToString("dd/MM/yyyy HH:mm:ss.fff"));
+                AppLog.Add(LogType.Debug, LogModule.AI, "end NDNGUOI", data: new { cameraId = currentCamera.ID, cameraName = currentCamera.Name, ngayGio = ngayGio.ToString("dd/MM/yyyy HH:mm:ss.fff") });
             }
             catch (Exception ex)
             {
-                LogError("CAM: " + currentCamera.ID + "-" + currentCamera.Name + ", nhanDangAINguoi error: " + ex.ToString());
+                AppLog.Add(LogType.Error, LogModule.AI, "Lỗi nhanDangAINguoi", ex, new { cameraId = currentCamera.ID, cameraName = currentCamera.Name });
             }
             finally
             {

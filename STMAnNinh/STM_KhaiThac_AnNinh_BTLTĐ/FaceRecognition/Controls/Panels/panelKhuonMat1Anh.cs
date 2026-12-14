@@ -13,6 +13,7 @@ using STM_KhaiThac_AnNinh.Models.AI;
 using STM_KhaiThac_AnNinh.Core.Ui;
 using STM_KhaiThac_AnNinh.Forms.Records.Details;
 using STM_KhaiThac_AnNinh.Core.Common;
+using STM_KhaiThac_AnNinh.Core.Logging;
 
 namespace STM_KhaiThac_AnNinh.Controls.Panels
 {
@@ -37,7 +38,7 @@ namespace STM_KhaiThac_AnNinh.Controls.Panels
                     AppState.configs.SetControlPropertyValue(labelThongTin, "Text", objectKM.TenCam + " - " + objectKM.EventDateTime.ToString("HH:mm:ss"));
                 }
 
-                Configuration.logger.Information("km " + objectKM.PathImageAIObj);
+                AppLog.Add(LogType.Info, LogModule.UI, "km", data: new { pathImageAIObj = objectKM.PathImageAIObj });
                 ThumbnailLoader.Load(pictureBoxFaceImage, objectKM.PathImageAIObj);
             }
         }

@@ -67,6 +67,7 @@
             this.lblMaSoMay.BackColor = System.Drawing.Color.LightGreen;
             this.lblMaSoMay.Font = new System.Drawing.Font("Times New Roman", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblMaSoMay.ForeColor = System.Drawing.Color.Black;
+            this.lblMaSoMay.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) | System.Windows.Forms.AnchorStyles.Right)));
             this.lblMaSoMay.Location = new System.Drawing.Point(-1, 0);
             this.lblMaSoMay.Name = "lblMaSoMay";
             this.lblMaSoMay.Size = new System.Drawing.Size(265, 39);
@@ -89,6 +90,7 @@
             // 
             this.lblUpdateTime.Font = new System.Drawing.Font("Times New Roman", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblUpdateTime.ForeColor = System.Drawing.Color.Black;
+            this.lblUpdateTime.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
             this.lblUpdateTime.Location = new System.Drawing.Point(162, 378);
             this.lblUpdateTime.Name = "lblUpdateTime";
             this.lblUpdateTime.Size = new System.Drawing.Size(99, 20);
@@ -100,9 +102,10 @@
             // 
             this.lblTenMayTinh.Font = new System.Drawing.Font("Times New Roman", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblTenMayTinh.ForeColor = System.Drawing.Color.Black;
+            this.lblTenMayTinh.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) | System.Windows.Forms.AnchorStyles.Right)));
             this.lblTenMayTinh.Location = new System.Drawing.Point(-1, 39);
             this.lblTenMayTinh.Name = "lblTenMayTinh";
-            this.lblTenMayTinh.Size = new System.Drawing.Size(242, 20);
+            this.lblTenMayTinh.Size = new System.Drawing.Size(262, 20);
             this.lblTenMayTinh.TabIndex = 284;
             this.lblTenMayTinh.Text = "...";
             this.lblTenMayTinh.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
@@ -112,6 +115,7 @@
             this.lblPhanMem1.AutoEllipsis = true;
             this.lblPhanMem1.Font = new System.Drawing.Font("Times New Roman", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblPhanMem1.ForeColor = System.Drawing.Color.Black;
+            this.lblPhanMem1.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) | System.Windows.Forms.AnchorStyles.Right)));
             this.lblPhanMem1.Location = new System.Drawing.Point(7, 292);
             this.lblPhanMem1.Name = "lblPhanMem1";
             this.lblPhanMem1.Size = new System.Drawing.Size(172, 20);
@@ -135,6 +139,7 @@
             this.lblPhanMem2.AutoEllipsis = true;
             this.lblPhanMem2.Font = new System.Drawing.Font("Times New Roman", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblPhanMem2.ForeColor = System.Drawing.Color.Black;
+            this.lblPhanMem2.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) | System.Windows.Forms.AnchorStyles.Right)));
             this.lblPhanMem2.Location = new System.Drawing.Point(7, 316);
             this.lblPhanMem2.Name = "lblPhanMem2";
             this.lblPhanMem2.Size = new System.Drawing.Size(172, 20);
@@ -146,6 +151,7 @@
             this.lblCPU.AutoEllipsis = true;
             this.lblCPU.Font = new System.Drawing.Font("Times New Roman", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblCPU.ForeColor = System.Drawing.Color.Black;
+            this.lblCPU.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) | System.Windows.Forms.AnchorStyles.Right)));
             this.lblCPU.Location = new System.Drawing.Point(101, 102);
             this.lblCPU.Name = "lblCPU";
             this.lblCPU.Size = new System.Drawing.Size(158, 20);
@@ -157,6 +163,7 @@
             this.lblRam.AutoEllipsis = true;
             this.lblRam.Font = new System.Drawing.Font("Times New Roman", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblRam.ForeColor = System.Drawing.Color.Black;
+            this.lblRam.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) | System.Windows.Forms.AnchorStyles.Right)));
             this.lblRam.Location = new System.Drawing.Point(101, 124);
             this.lblRam.Name = "lblRam";
             this.lblRam.Size = new System.Drawing.Size(158, 20);
@@ -168,6 +175,7 @@
             this.lblPhanMem3.AutoEllipsis = true;
             this.lblPhanMem3.Font = new System.Drawing.Font("Times New Roman", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblPhanMem3.ForeColor = System.Drawing.Color.Black;
+            this.lblPhanMem3.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) | System.Windows.Forms.AnchorStyles.Right)));
             this.lblPhanMem3.Location = new System.Drawing.Point(7, 340);
             this.lblPhanMem3.Name = "lblPhanMem3";
             this.lblPhanMem3.Size = new System.Drawing.Size(172, 20);
@@ -178,6 +186,7 @@
             // 
             this.pnlDisks.FlowDirection = System.Windows.Forms.FlowDirection.TopDown;
             this.pnlDisks.Font = new System.Drawing.Font("Times New Roman", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.pnlDisks.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) | System.Windows.Forms.AnchorStyles.Right)));
             this.pnlDisks.Location = new System.Drawing.Point(7, 192);
             this.pnlDisks.MinimumSize = new System.Drawing.Size(252, 96);
             this.pnlDisks.Name = "pnlDisks";
@@ -200,6 +209,7 @@
             this.lblNetworkUpload.AutoEllipsis = true;
             this.lblNetworkUpload.Font = new System.Drawing.Font("Times New Roman", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblNetworkUpload.ForeColor = System.Drawing.Color.Black;
+            this.lblNetworkUpload.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) | System.Windows.Forms.AnchorStyles.Right)));
             this.lblNetworkUpload.Location = new System.Drawing.Point(101, 168);
             this.lblNetworkUpload.Name = "lblNetworkUpload";
             this.lblNetworkUpload.Size = new System.Drawing.Size(158, 20);
@@ -211,6 +221,7 @@
             this.lblNetworkDownload.AutoEllipsis = true;
             this.lblNetworkDownload.Font = new System.Drawing.Font("Times New Roman", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblNetworkDownload.ForeColor = System.Drawing.Color.Black;
+            this.lblNetworkDownload.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) | System.Windows.Forms.AnchorStyles.Right)));
             this.lblNetworkDownload.Location = new System.Drawing.Point(101, 146);
             this.lblNetworkDownload.Name = "lblNetworkDownload";
             this.lblNetworkDownload.Size = new System.Drawing.Size(158, 20);
@@ -262,6 +273,7 @@
             this.lblSoftware1Status.AutoEllipsis = true;
             this.lblSoftware1Status.Font = new System.Drawing.Font("Times New Roman", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblSoftware1Status.ForeColor = System.Drawing.Color.Black;
+            this.lblSoftware1Status.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
             this.lblSoftware1Status.Location = new System.Drawing.Point(179, 292);
             this.lblSoftware1Status.Name = "lblSoftware1Status";
             this.lblSoftware1Status.Size = new System.Drawing.Size(82, 20);
@@ -273,6 +285,7 @@
             this.lblSoftware2Status.AutoEllipsis = true;
             this.lblSoftware2Status.Font = new System.Drawing.Font("Times New Roman", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblSoftware2Status.ForeColor = System.Drawing.Color.Black;
+            this.lblSoftware2Status.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
             this.lblSoftware2Status.Location = new System.Drawing.Point(179, 316);
             this.lblSoftware2Status.Name = "lblSoftware2Status";
             this.lblSoftware2Status.Size = new System.Drawing.Size(82, 20);
@@ -284,6 +297,7 @@
             this.lblSoftware3Status.AutoEllipsis = true;
             this.lblSoftware3Status.Font = new System.Drawing.Font("Times New Roman", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblSoftware3Status.ForeColor = System.Drawing.Color.Black;
+            this.lblSoftware3Status.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
             this.lblSoftware3Status.Location = new System.Drawing.Point(179, 340);
             this.lblSoftware3Status.Name = "lblSoftware3Status";
             this.lblSoftware3Status.Size = new System.Drawing.Size(82, 20);

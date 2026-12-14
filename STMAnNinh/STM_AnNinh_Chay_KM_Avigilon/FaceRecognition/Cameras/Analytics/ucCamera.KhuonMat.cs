@@ -33,6 +33,7 @@ using STM_AnNinh.Models.Domain;
 using STM_AnNinh.Models.Results;
 using STM_AnNinh.Forms.Main;
 using STM_AnNinh.Core.Common;
+using STM_AnNinh.Core.Logging;
 
 namespace STM_AnNinh.Cameras
 {
@@ -462,7 +463,7 @@ namespace STM_AnNinh.Cameras
             catch (Exception ex)
             {
                 Console.WriteLine(ex.ToString());
-                LogError("CAM: " + currentCamera.ID + "-" + currentCamera.Name + ", NDKM error: " + ex.ToString());
+                AppLog.Add(LogType.Error, LogModule.AI, "Lỗi NDKM", ex, new { cameraId = currentCamera.ID, cameraName = currentCamera.Name });
             }
         }
 
@@ -504,7 +505,7 @@ namespace STM_AnNinh.Cameras
             }
             catch (Exception ex)
             {
-                LogError("CAM: " + currentCamera.ID + "-" + currentCamera.Name + ", VeKhuonMatLenAnh" + ex.ToString());
+                AppLog.Add(LogType.Error, LogModule.AI, "Lỗi VeKhuonMatLenAnh", ex, new { cameraId = currentCamera.ID, cameraName = currentCamera.Name });
             }
         }
 
@@ -590,12 +591,12 @@ namespace STM_AnNinh.Cameras
                 {
                     var colsUpdate = new Dictionary<string, object> { { "emotion_text", CamXuc }, { "mask", KhauTrang }, { "glasses", DeoKinh }, { "beard", RauRia } };
                     AppState.configs.Try(() => { AppState.configs.Repo.Events.Update(tenBang, idEvent, colsUpdate); return true; });
-                    LogInfo_Debug("update " + tenBang + " id=" + idEvent + " " + ketqua);
+                    AppLog.Add(LogType.Debug, LogModule.AI, "update", data: new { tenBang = tenBang, idEvent = idEvent, ketqua = ketqua });
                 }
             }
             catch (Exception ex)
             {
-                LogError("CAM :" + currentCamera.ID + "-" + currentCamera.Name + ", NhanDangEmotionKT_Kinh error: " + ex.ToString());
+                AppLog.Add(LogType.Error, LogModule.AI, "Lỗi NhanDangEmotionKT_Kinh", ex, new { cameraId = currentCamera.ID, cameraName = currentCamera.Name });
             }
         }
         #endregion

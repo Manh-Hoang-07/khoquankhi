@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Globalization;
 using STM_AnNinh.Data.Repository;
 using STM_AnNinh.Core.Startup;
+using STM_AnNinh.Core.Logging;
 
 namespace STM_AnNinh.Core
 {
@@ -177,7 +178,7 @@ namespace STM_AnNinh.Core
                 if (d.Count == 0)
                 {
                     Repo.MachineSettings.SaveAll(id.Value, LayCauHinhMay());
-                    logger.Information("Đã chép cấu hình máy (appsettings.json) lên CSDL cho máy xử lý " + id.Value);
+                    AppLog.Add(LogType.Info, LogModule.App, "Đã chép cấu hình máy (appsettings.json) lên CSDL cho máy xử lý", data: new { value = id.Value });
                 }
                 else
                 {
@@ -196,7 +197,7 @@ namespace STM_AnNinh.Core
                 if (l == null)
                 {
                     Repo.Layouts.Save(LayBoCuc(id.Value));
-                    logger.Information("Đã chép bố cục hiển thị lên CSDL cho máy xử lý " + id.Value);
+                    AppLog.Add(LogType.Info, LogModule.App, "Đã chép bố cục hiển thị lên CSDL cho máy xử lý", data: new { value = id.Value });
                 }
                 else
                 {
@@ -213,7 +214,7 @@ namespace STM_AnNinh.Core
             }
             catch (Exception ex)
             {
-                logger.Warning("Không đọc được cấu hình máy xử lý từ CSDL, dùng tạm giá trị đang có: " + ex.Message);
+                AppLog.Add(LogType.Warning, LogModule.App, "Không đọc được cấu hình máy xử lý từ CSDL, dùng tạm giá trị đang có", ex);
             }
         }
 
@@ -224,7 +225,7 @@ namespace STM_AnNinh.Core
             if (!id.HasValue) return true;
             if (!daNapCauHinhMay)
             {
-                logger.Warning("Chưa đọc được cấu hình máy từ CSDL nên không ghi cấu hình máy lên.");
+                AppLog.Add(LogType.Warning, LogModule.App, "Chưa đọc được cấu hình máy từ CSDL nên không ghi cấu hình máy lên.");
                 return false;
             }
 
@@ -236,7 +237,7 @@ namespace STM_AnNinh.Core
             }
             catch (Exception ex)
             {
-                logger.Error("Không lưu được cấu hình máy xử lý lên CSDL: " + ex.Message);
+                AppLog.Add(LogType.Error, LogModule.App, "Không lưu được cấu hình máy xử lý lên CSDL", ex);
                 return false;
             }
         }

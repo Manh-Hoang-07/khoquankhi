@@ -11,6 +11,7 @@ using Pg;
 using STM_AnNinh.Data.Repository;
 using STM_AnNinh.Core.Stores;
 using STM_AnNinh.Forms.Setup.General;
+using STM_AnNinh.Core.Logging;
 
 namespace STM_AnNinh.Core.Startup
 {
@@ -65,7 +66,7 @@ namespace STM_AnNinh.Core.Startup
                 if (cfg != null)
                 {
                     ConnectionConfigStore.Save(cfg);
-                    Configuration.logger.Information("Đã chuyển cấu hình CSDL từ configFile\\database.config sang " + ConnectionConfigStore.FilePath);
+                    AppLog.Add(LogType.Info, LogModule.Db, "Đã chuyển cấu hình CSDL từ configFile\\database.config sang", data: new { filePath = ConnectionConfigStore.FilePath });
                 }
             }
 
@@ -88,7 +89,7 @@ namespace STM_AnNinh.Core.Startup
                     // lỗi tạm thời (máy chủ chưa lên, mạng chưa sẵn sàng): form chờ tự kết nối lại, không cần người vận hành
                     if (kq.Error != null && kq.Transient)
                     {
-                        Configuration.logger.Warning("Khởi động CSDL: " + kq.Error + " → chờ kết nối lại");
+                        AppLog.Add(LogType.Warning, LogModule.Db, "Khởi động CSDL: → chờ kết nối lại", data: new { error = kq.Error });
                         using (var cho = new frmChoKetNoiCSDL(cfg, kq.Error))
                         {
                             cho.ShowDialog();
@@ -111,7 +112,7 @@ namespace STM_AnNinh.Core.Startup
                         StartHeartbeat(cfg);
                         return true;
                     }
-                    Configuration.logger.Error("Khởi động CSDL lỗi: " + error);
+                    AppLog.Add(LogType.Error, LogModule.Db, "Khởi động CSDL lỗi", data: new { error = error });
                 }
 
                 using (var frm = new frmKetNoiCSDL(cfg ?? ConnectionConfig.Blank(), error, true))
@@ -207,7 +208,7 @@ namespace STM_AnNinh.Core.Startup
             o.CommandTimeoutSeconds = 0;
             o.MaxPoolSize = 2;
             var db = new Db(o);
-            db.Error += (sql, ex) => Configuration.logger.Error("Setup SQL lỗi: " + ex.Message + " | " + (sql.Length > 300 ? sql.Substring(0, 300) : sql));
+            db.Error += (sql, ex) => AppLog.Add(LogType.Error, LogModule.Db, "Setup SQL lỗi", ex, new { sql = (sql.Length > 300 ? sql.Substring(0, 300) : sql) });
             return db;
         }
 
@@ -221,7 +222,7 @@ namespace STM_AnNinh.Core.Startup
 
             report("Kiểm tra / tạo CSDL \"" + cfg.Database + "\"...");
             if (DbBootstrapper.CreateDatabaseIfMissing(cfg.ToPgOptions(AppName("setup"))))
-                Configuration.logger.Information("Đã tạo CSDL mới " + cfg.Database);
+                AppLog.Add(LogType.Info, LogModule.Db, "Đã tạo CSDL mới", data: new { database = cfg.Database });
 
             Db db = OpenSetupDb(cfg);
             int cur = Migrator.GetCurrentVersion(db, Module);
@@ -233,7 +234,7 @@ namespace STM_AnNinh.Core.Startup
                 : "Cấu trúc CSDL đã mới nhất (phiên bản " + cur + "), kiểm tra lại...");
             MigrationResult r = Migrator.Run(db, Module, Scripts);
             if (r.Applied.Count > 0)
-                Configuration.logger.Information("Migrate CSDL " + cfg.Database + ": đã áp dụng " + string.Join(", ", r.Applied.Select(v => "V" + v.ToString("000"))));
+                AppLog.Add(LogType.Info, LogModule.Db, "Migrate CSDL: đã áp dụng", data: new { database = cfg.Database, v = string.Join(", ", r.Applied.Select(v => "V" + v.ToString("000"))) });
 
             report("Tạo partition bảng sự kiện...");
             db.Execute("select fn_create_all_event_partitions(12)");
@@ -284,7 +285,7 @@ namespace STM_AnNinh.Core.Startup
             heartbeatTimer = new System.Threading.Timer(_ =>
             {
                 try { new MachineRepository(heartbeatDb).Heartbeat(id); }
-                catch (Exception ex) { Configuration.logger.Warning("Heartbeat máy xử lý lỗi: " + ex.Message); }
+                catch (Exception ex) { AppLog.Add(LogType.Warning, LogModule.Db, "Heartbeat máy xử lý lỗi", ex); }
             }, null, TimeSpan.FromSeconds(30), TimeSpan.FromSeconds(30));
         }
 

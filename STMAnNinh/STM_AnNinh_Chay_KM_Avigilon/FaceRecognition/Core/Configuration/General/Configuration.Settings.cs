@@ -28,6 +28,7 @@ using SilverSea.Video.Tools;
 using STM_AnNinh.Data.Repository;
 using STM_AnNinh.Models.Settings;
 using STM_AnNinh.Core.Stores;
+using STM_AnNinh.Core.Logging;
 
 namespace STM_AnNinh.Core
 {
@@ -59,14 +60,14 @@ namespace STM_AnNinh.Core
                     ApplyAppSettings(s);
                 else
                 {
-                    logger.Warning("Không có " + appSettingsFile + ", tạo mới (cấu hình máy lấy từ CSDL).");
+                    AppLog.Add(LogType.Warning, LogModule.App, "Không có file cài đặt, tạo mới (cấu hình máy lấy từ CSDL)", data: new { file = appSettingsFile });
                     GhiFileCauHinh();
                 }
             }
             catch (Exception ex)
             {
                 // giữ nguyên file để còn sửa tay được; cấu hình máy lấy từ CSDL
-                logger.Error("Đọc " + appSettingsFile + " lỗi: " + ex.Message);
+                AppLog.Add(LogType.Error, LogModule.App, "Đọc file cài đặt lỗi", ex, new { file = appSettingsFile });
             }
         }
 
@@ -176,7 +177,7 @@ namespace STM_AnNinh.Core
             catch (Exception ex)
             {
                 MessageBox.Show(ex.ToString());
-                logger.Error(ex.ToString());
+                AppLog.Add(LogType.Error, LogModule.App, "Lỗi trong GhiFileCauHinh", ex);
             }
         }
         #endregion

@@ -35,6 +35,7 @@ using STM_KhaiThac_AnNinh.Models.AI;
 using STM_KhaiThac_AnNinh.Models.Domain;
 using RestSharp;
 using STM_KhaiThac_AnNinh.Core.Common;
+using STM_KhaiThac_AnNinh.Core.Logging;
 
 namespace STM_KhaiThac_AnNinh.Core
 {
@@ -73,7 +74,7 @@ namespace STM_KhaiThac_AnNinh.Core
             }
             catch (Exception ex)
             {
-                logger.Error("Error while loading and diplay table DiemGiamSat: " + ex.Message);
+                AppLog.Add(LogType.Error, LogModule.App, "Error while loading and diplay table DiemGiamSat", ex);
             }
         }
 
@@ -100,7 +101,7 @@ namespace STM_KhaiThac_AnNinh.Core
             }
             catch (Exception ex)
             {
-                logger.Error("Error while loading camera names: " + ex.Message);
+                AppLog.Add(LogType.Error, LogModule.App, "Error while loading camera names", ex);
             }
             return strings;
         }
@@ -110,7 +111,7 @@ namespace STM_KhaiThac_AnNinh.Core
             try { return Repo.Cameras.GetItems(); }
             catch (Exception ex)
             {
-                logger.Error("Error while loading cameras: " + ex.Message);
+                AppLog.Add(LogType.Error, LogModule.App, "Error while loading cameras", ex);
                 return new List<CameraItem>();
             }
         }
@@ -119,7 +120,7 @@ namespace STM_KhaiThac_AnNinh.Core
         {
             List<CameraItem> items = new List<CameraItem>();
             try { items = Repo.Cameras.GetByPosition(); }
-            catch (Exception ex) { logger.Error("Error while loading cameras: " + ex.Message); }
+            catch (Exception ex) { AppLog.Add(LogType.Error, LogModule.App, "Error while loading cameras", ex); }
             string[] names = new string[8];
             for (int i = 0; i < names.Length; i++)
             {
@@ -187,7 +188,7 @@ namespace STM_KhaiThac_AnNinh.Core
                         catch (Exception ex)
                         {
                             // không MessageBox: hàm này chạy cả ở luồng nền (tải lại cấu hình); lỗi thì giữ danh sách cũ
-                            logger.Error("Lỗi truy cập CSDL/LoadDiemGiamSats(): " + ex);
+                            AppLog.Add(LogType.Error, LogModule.App, "Lỗi truy cập CSDL/LoadDiemGiamSats()", ex);
                             return;
                         }
                     }
@@ -197,7 +198,7 @@ namespace STM_KhaiThac_AnNinh.Core
             }
             catch (Exception ex)
             {
-                logger.Error("Error while loading and diplay table tbl_monitoring_points: " + ex.Message);
+                AppLog.Add(LogType.Error, LogModule.App, "Error while loading and diplay table tbl_monitoring_points", ex);
             }
         }
         public bool AddDiemGS(DiemGS diemGiamSat)
@@ -249,7 +250,7 @@ namespace STM_KhaiThac_AnNinh.Core
             catch (Exception ex)
             {
                 MessageBox.Show(ex.ToString());
-                logger.Error(ex.ToString());
+                AppLog.Add(LogType.Error, LogModule.App, "Lỗi trong AddDiemGS", ex);
                 return false;
             }
         }
@@ -299,7 +300,7 @@ namespace STM_KhaiThac_AnNinh.Core
             }
             catch (Exception ex)
             {
-                logger.Error(ex.ToString());
+                AppLog.Add(LogType.Error, LogModule.App, "Lỗi trong EditDiemGS", ex);
                 return false;
             }
 
@@ -322,7 +323,7 @@ namespace STM_KhaiThac_AnNinh.Core
             }
             catch (Exception ex)
             {
-                logger.Error("Error while loading and diplay tbl_monitoring_points: " + ex.Message);
+                AppLog.Add(LogType.Error, LogModule.App, "Error while loading and diplay tbl_monitoring_points", ex);
                 return false;
             }
         }

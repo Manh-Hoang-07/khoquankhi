@@ -5,6 +5,7 @@ using STM_AnNinh.Core;
 using STM_AnNinh.Forms.Main;
 using STM_AnNinh.Models.Users;
 using STM_AnNinh.Core.Common;
+using STM_AnNinh.Core.Logging;
 
 namespace STM_AnNinh.Forms.Admin
 {
@@ -45,7 +46,7 @@ namespace STM_AnNinh.Forms.Admin
             }
             catch (Exception ex)
             {
-                Configuration.logger.Error(ex.ToString());
+                AppLog.Add(LogType.Error, LogModule.UI, "Lỗi trong frmNhomUser_Load", ex);
                 MessageBox.Show("Không dựng được bảng quyền: " + ex.Message, StaticPool.Information, MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }

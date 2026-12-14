@@ -27,6 +27,7 @@ using SilverSea.Untilities;
 using SilverSea.Video.Tools;
 using STM_AnNinh.Models.Results;
 using STM_AnNinh.Core.Common;
+using STM_AnNinh.Core.Logging;
 
 namespace STM_AnNinh.Core
 {
@@ -49,7 +50,7 @@ namespace STM_AnNinh.Core
             }
             catch (Exception ex)
             {
-                logger.Error(ex.ToString());
+                AppLog.Add(LogType.Error, LogModule.Camera, "Lỗi trong SaveImage", ex);
             }
             return false;
         }
@@ -81,7 +82,7 @@ namespace STM_AnNinh.Core
             }
             catch (Exception ex)
             {
-                logger.Error(ex.ToString());
+                AppLog.Add(LogType.Error, LogModule.Camera, "Lỗi trong CreateImageFolder", ex);
             }
 
             return "";
@@ -109,7 +110,7 @@ namespace STM_AnNinh.Core
             }
             catch (Exception ex)
             {
-                logger.Error(ex.ToString());
+                AppLog.Add(LogType.Error, LogModule.Camera, "Lỗi trong CreateImageFolder_DKXeThang", ex);
             }
 
             return "";
@@ -131,7 +132,7 @@ namespace STM_AnNinh.Core
             }
             catch (Exception ex)
             {
-                logger.Error("sendGet:" + ex.ToString());
+                AppLog.Add(LogType.Error, LogModule.Camera, "Lỗi sendGet", ex);
                 return "";
             }
         }
@@ -153,7 +154,7 @@ namespace STM_AnNinh.Core
             catch (Exception ex)
             {
                 MessageBox.Show("Error while create data directory: " + ex.Message);
-                logger.Error(ex.ToString());
+                AppLog.Add(LogType.Error, LogModule.Camera, "Lỗi trong CreateDirectory", ex);
             }
             return false;
         }
@@ -240,7 +241,7 @@ namespace STM_AnNinh.Core
             }
             catch (Exception ex)
             {
-                Configuration.logger.Error(ex.ToString());
+                AppLog.Add(LogType.Error, LogModule.Camera, "Lỗi trong CropImage", ex);
                 return img;
             }
         }
@@ -272,7 +273,7 @@ namespace STM_AnNinh.Core
             }
             catch (Exception ex)
             {
-                logger.Error(ex.ToString());
+                AppLog.Add(LogType.Error, LogModule.Camera, "Lỗi trong LoadAnh", ex);
             }
         }
 
@@ -302,7 +303,7 @@ namespace STM_AnNinh.Core
                 }
                 catch (Exception ex)
                 {
-                    Configuration.logger.Error(ex.ToString());
+                    AppLog.Add(LogType.Error, LogModule.Camera, "Lỗi trong DownloadFileAsync", ex);
                 }
             };
             Task task = new Task(myaction);
@@ -323,7 +324,7 @@ namespace STM_AnNinh.Core
             }
             catch (Exception ex)
             {
-                logger.Error(ex.ToString());
+                AppLog.Add(LogType.Error, LogModule.Camera, "Lỗi trong layDacDiem", ex);
             }
         }   
 
@@ -357,7 +358,7 @@ namespace STM_AnNinh.Core
             }
             catch (Exception ex)
             {
-                logger.Error(ex.ToString());
+                AppLog.Add(LogType.Error, LogModule.Camera, "Lỗi trong DownloadImage", ex);
             }
             return null;
         }
@@ -374,7 +375,7 @@ namespace STM_AnNinh.Core
             }
             catch (Exception ex)
             {
-                logger.Error(ex.ToString());
+                AppLog.Add(LogType.Error, LogModule.Camera, "Lỗi trong DownloadImageRotate", ex);
             }
             return null;
         }
@@ -454,14 +455,14 @@ namespace STM_AnNinh.Core
             {
                 if (string.IsNullOrWhiteSpace(input))
                 {
-                    logger.Warning("Không ghi video: camera chưa nhập 'Link ghi hình' (" + output + ")");
+                    AppLog.Add(LogType.Warning, LogModule.Camera, "Không ghi video: camera chưa nhập 'Link ghi hình'", data: new { output = output });
                     return;
                 }
                 if (File.Exists(output)) return;
                 string ffmpeg = Path.Combine(Application.StartupPath, "ffmpeg.exe");
                 if (!File.Exists(ffmpeg))
                 {
-                    logger.Error("Không ghi video: thiếu " + ffmpeg);
+                    AppLog.Add(LogType.Error, LogModule.Camera, "Không ghi video: thiếu ffmpeg", data: new { path = ffmpeg });
                     return;
                 }
                 if (seconds <= 0) seconds = 25;
@@ -489,13 +490,13 @@ namespace STM_AnNinh.Core
                     if (p.HasExited && p.ExitCode != 0)
                     {
                         if (err.Length > 600) err = err.Substring(err.Length - 600);
-                        logger.Error("ffmpeg ghi video lỗi (mã " + p.ExitCode + ") " + output + ": " + err.Trim());
+                        AppLog.Add(LogType.Error, LogModule.Camera, "ffmpeg ghi video lỗi", data: new { exitCode = p.ExitCode, output = output, error = err.Trim() });
                     }
                 }
             }
             catch (Exception ex)
             {
-                logger.Error(ex.ToString());
+                AppLog.Add(LogType.Error, LogModule.Camera, "Lỗi trong ghiHinhFileMp4", ex);
             }
         }
 
@@ -532,7 +533,7 @@ namespace STM_AnNinh.Core
                 }
                 catch (Exception ex)
                 {
-                    logger.Error("hienAnh " + ex.ToString());
+                    AppLog.Add(LogType.Error, LogModule.Camera, "Lỗi hienAnh", ex);
                 }
             };
             Task task = new Task(myaction);

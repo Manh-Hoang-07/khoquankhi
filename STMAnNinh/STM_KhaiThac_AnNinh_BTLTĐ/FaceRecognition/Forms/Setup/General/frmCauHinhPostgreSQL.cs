@@ -10,6 +10,7 @@ using RestSharp;
 using STM_KhaiThac_AnNinh.Core;
 using STM_KhaiThac_AnNinh.Models.Settings;
 using STM_KhaiThac_AnNinh.Core.Stores;
+using STM_KhaiThac_AnNinh.Core.Logging;
 
 namespace STM_KhaiThac_AnNinh.Forms.Setup.General
 {
@@ -358,7 +359,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Setup.General
             }
             catch (Exception ex)
             {
-                Configuration.logger.Error("Không ghi được cấu hình CSDL: " + ex);
+                AppLog.Add(LogType.Error, LogModule.UI, "Không ghi được cấu hình CSDL", ex);
                 Show(Lang.T("Không ghi được file cấu hình: ") + ex.Message, false);
                 return;
             }

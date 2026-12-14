@@ -5,6 +5,7 @@ using System.Linq;
 using System.Windows.Forms;
 using STM_AnNinh.Data.Repository;
 using STM_AnNinh.Models.Domain;
+using STM_AnNinh.Core.Logging;
 
 namespace STM_AnNinh.Core
 {
@@ -31,7 +32,7 @@ namespace STM_AnNinh.Core
             }
             catch (Exception ex)
             {
-                logger.Error("Error while loading table IoModules: " + ex.Message);
+                AppLog.Add(LogType.Error, LogModule.Io, "Error while loading table IoModules", ex);
             }
         }
         /// <summary>Thêm (ID &lt;= 0) hoặc sửa bộ IO. Trả null nếu thành công, ngược lại là thông báo lỗi cho người dùng.</summary>
@@ -71,7 +72,7 @@ namespace STM_AnNinh.Core
             }
             catch (Exception ex)
             {
-                logger.Error("Error while save IoModule: " + ex.Message);
+                AppLog.Add(LogType.Error, LogModule.Io, "Error while save IoModule", ex);
                 return "Không lưu được bộ IO: " + ex.Message;
             }
         }
@@ -92,7 +93,7 @@ namespace STM_AnNinh.Core
             }
             catch (Exception ex)
             {
-                logger.Error("Error while delete IoModule: " + ex.Message);
+                AppLog.Add(LogType.Error, LogModule.Io, "Error while delete IoModule", ex);
                 return "Không xóa được bộ IO: " + ex.Message;
             }
         }
@@ -103,7 +104,7 @@ namespace STM_AnNinh.Core
             try { return IoModuleRepo.GetTypes(); }
             catch (Exception ex)
             {
-                logger.Error("Error while loading IoModuleTypes: " + ex.Message);
+                AppLog.Add(LogType.Error, LogModule.Io, "Error while loading IoModuleTypes", ex);
                 return new List<IoModuleTypeRecord>();
             }
         }
@@ -124,7 +125,7 @@ namespace STM_AnNinh.Core
             }
             catch (Exception ex)
             {
-                logger.Error("Error while display IoModules: " + ex.Message);
+                AppLog.Add(LogType.Error, LogModule.Io, "Error while display IoModules", ex);
             }
         }
     }

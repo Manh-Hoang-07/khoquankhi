@@ -36,6 +36,7 @@ using STM_AnNinh.Forms.Setup.Devices;
 using STM_AnNinh.Cameras.Support;
 using STM_AnNinh.Core.Common;
 using STM_AnNinh.Models.Files;
+using STM_AnNinh.Core.Logging;
 
 namespace STM_AnNinh.Cameras
 {
@@ -257,7 +258,7 @@ namespace STM_AnNinh.Cameras
             }
             catch (Exception ex)
             {
-                LogError("CAM: " + currentCamera.ID + "-" + currentCamera.Name + " start error: " + ex.ToString());
+                AppLog.Add(LogType.Error, LogModule.Camera, "Lỗi khởi động camera", ex, new { cameraId = currentCamera.ID, cameraName = currentCamera.Name });
                 LoiKhoiDong = MoTaLoiCamera(ex);
                 HienThiLoiKhoiDong();
             }
@@ -319,7 +320,7 @@ namespace STM_AnNinh.Cameras
             }
             catch (Exception ex)
             {
-                Configuration.logger.Error(ex.ToString());
+                AppLog.Add(LogType.Error, LogModule.Camera, "Lỗi trong get_selected_ai_description", ex);
             }
             return selected_ai;
         }
@@ -338,7 +339,7 @@ namespace STM_AnNinh.Cameras
             catch (Exception ex)
             {
                 // camera lỗi không được làm đứt chuỗi ngắt / lưu / chạy lại của bên gọi
-                LogError("CAM: " + currentCamera.ID + "-" + currentCamera.Name + " signal to stop error: " + ex.ToString());
+                AppLog.Add(LogType.Error, LogModule.Camera, "Lỗi gửi tín hiệu dừng camera", ex, new { cameraId = currentCamera.ID, cameraName = currentCamera.Name });
             }
         }
 
@@ -367,7 +368,7 @@ namespace STM_AnNinh.Cameras
             }
             catch (Exception ex)
             {
-                LogError("CAM: " + currentCamera.ID + "-" + currentCamera.Name + " stop error: " + ex.ToString());
+                AppLog.Add(LogType.Error, LogModule.Camera, "Lỗi dừng camera", ex, new { cameraId = currentCamera.ID, cameraName = currentCamera.Name });
             }
         }
         #endregion
@@ -465,7 +466,7 @@ namespace STM_AnNinh.Cameras
         #region camera event
         private void camera_CameraError(object sender, string errorString)
         {
-            LogError("CAM: " + currentCamera.ID + "-" + currentCamera.Name + " error: " + errorString);
+            AppLog.Add(LogType.Error, LogModule.Camera, "Lỗi camera", data: new { cameraId = currentCamera.ID, cameraName = currentCamera.Name, error = errorString });
         }
 
         private void videoSourcePlayer_DoubleClick(object sender, EventArgs e)
@@ -515,7 +516,7 @@ namespace STM_AnNinh.Cameras
                 laneAnalyzeTimer1.Tick += new EventHandler(laneAnalyzeTimer1_Tick);
                 laneAnalyzeTimer1.Start();
                 GC.KeepAlive(laneAnalyzeTimer1);
-                AppState.configs.LogInfo("Start Lane Analyze - " + currentCamera.Name);
+                AppLog.Add(LogType.Info, LogModule.Camera, "Start Lane Analyze", data: new { cameraName = currentCamera.Name });
             }
             else if(currentCamera.CaptureMode == 2)
             {
@@ -589,12 +590,12 @@ namespace STM_AnNinh.Cameras
                     }
 
                     isSettingMotionZone1 = false;
-                    AppState.configs.LogInfo("Stop Lane Analyze - " + currentCamera.Name);
+                    AppLog.Add(LogType.Info, LogModule.Camera, "Stop Lane Analyze", data: new { cameraName = currentCamera.Name });
                 }
             }
             catch (Exception ex)
             {
-                LogError("Error while stop: " + ex.ToString());
+                AppLog.Add(LogType.Error, LogModule.Camera, "Error while stop", ex);
             }
         }
 
@@ -691,7 +692,7 @@ namespace STM_AnNinh.Cameras
                 }
                 catch (Exception ex)
                 {
-                    AppState.configs.LogError(ex);
+                    AppLog.Add(LogType.Error, LogModule.Camera, "Lỗi trong backgroundWorkerMotion1_DoWork", ex);
                 }
                 finally
                 {
@@ -743,7 +744,7 @@ namespace STM_AnNinh.Cameras
                 Interlocked.Decrement(ref soLuotChupDangChay);
                 long n = Interlocked.Increment(ref soLuotChupBoQua);
                 if (n == 1 || n % 200 == 0)
-                    LogInfo_Debug("CAM: " + currentCamera.ID + " bỏ " + n + " lượt chụp vì " + SoLuotChupToiDa + " lượt trước chưa xử lý xong");
+                    AppLog.Add(LogType.Debug, LogModule.Camera, "Bỏ lượt chụp vì các lượt trước chưa xử lý xong", data: new { cameraId = currentCamera.ID, skipped = n, limit = SoLuotChupToiDa });
                 return;
             }
             Task.Run(async () =>
@@ -1046,7 +1047,7 @@ namespace STM_AnNinh.Cameras
                                 {
                                     // Lưu ảnh không thành công
                                     st.Stop();
-                                    LogInfo_Debug("CAM: " + currentCamera.ID + "-" + currentCamera.Name + " ===> capture failed, " + st.ElapsedMilliseconds + " (ms)," + ngayGio.ToString("dd/MM/yyyy HH:mm:ss.fff"));
+                                    AppLog.Add(LogType.Debug, LogModule.Camera, "Chụp ảnh thất bại", data: new { cameraId = currentCamera.ID, cameraName = currentCamera.Name, elapsedMs = st.ElapsedMilliseconds, capturedAt = ngayGio.ToString("dd/MM/yyyy HH:mm:ss.fff") });
                                     st.Restart();
                                 }
                             }
@@ -1056,19 +1057,18 @@ namespace STM_AnNinh.Cameras
                     st.Stop();
                     if(AppState.configs.thoigianStartPhanMem.AddMinutes(2) < DateTime.Now && AppState.configs.gioiHanTongThoiGianNhanDang > 2000 && st.ElapsedMilliseconds > AppState.configs.gioiHanTongThoiGianNhanDang)
                     {
-                        ////LogInfo_Debug("CAM: " + currentCamera.ID + "-" + currentCamera.Name + " ===> end processing, total time: " + st.ElapsedMilliseconds.ToString() + " ms");
                         ////StaticPool.prepareToRestartOrShutdown = true;
                         ////StaticPool.isRestartAppByError = true;
-                        Configuration.logger.Information("Khởi động lại camera vì lỗi tổng thời gian nhận dạng " + st.ElapsedMilliseconds.ToString() + "/" + AppState.configs.gioiHanTongThoiGianNhanDang);
+                        AppLog.Add(LogType.Info, LogModule.Camera, "Khởi động lại camera vì tổng thời gian nhận dạng vượt giới hạn", data: new { cameraId = currentCamera.ID, cameraName = currentCamera.Name, elapsedMs = st.ElapsedMilliseconds, limit = AppState.configs.gioiHanTongThoiGianNhanDang });
                         AppState.configs.thoigianTamHoanXuLy = DateTime.Now.AddSeconds(10);
                     }
                     else
-                        LogInfo_Debug("CAM: " + currentCamera.ID + "-" + currentCamera.Name + " ===> end processing, total time: " + st.ElapsedMilliseconds.ToString() + " ms");
+                        AppLog.Add(LogType.Debug, LogModule.Camera, "Xử lý xong lượt chụp", data: new { cameraId = currentCamera.ID, cameraName = currentCamera.Name, elapsedMs = st.ElapsedMilliseconds });
                 }
             }
             catch (Exception ex)
             {
-                LogError("CAM: " + currentCamera.ID + "-" + currentCamera.Name + ", ChupAnh error: " + ex.ToString());
+                AppLog.Add(LogType.Error, LogModule.Camera, "Lỗi ChupAnh", ex, new { cameraId = currentCamera.ID, cameraName = currentCamera.Name });
             }
         }
         #endregion
@@ -1147,29 +1147,6 @@ namespace STM_AnNinh.Cameras
                 }
             }
         }
-
-        #region log
-        private void LogInfo_Debug(string infoString)
-        {
-            if (StaticPool.enableDebug)
-                Configuration.logger.Information(infoString);
-        }
-
-        private void LogInfo(string infoString)
-        {
-            Configuration.logger.Information(infoString);
-        }
-
-        private void LogError(Exception ex)
-        {
-            Configuration.logger.Error(ex.ToString());
-        }
-
-        private void LogError(string errorString)
-        {
-            Configuration.logger.Error(errorString);
-        }
-        #endregion
 
         private void ucCamera_Load(object sender, EventArgs e)
         {

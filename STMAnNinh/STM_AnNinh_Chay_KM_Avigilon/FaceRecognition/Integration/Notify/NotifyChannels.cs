@@ -12,6 +12,7 @@ using Newtonsoft.Json;
 using Newtonsoft.Json.Linq;
 using Pg;
 using STM_AnNinh.Core;
+using STM_AnNinh.Core.Logging;
 
 namespace STM_AnNinh.Integration.Notify
 {
@@ -141,7 +142,7 @@ namespace STM_AnNinh.Integration.Notify
             if (!string.IsNullOrEmpty(item.ImagePath) && File.Exists(item.ImagePath))
             {
                 try { SendImage(item, token); }
-                catch (Exception ex) { Configuration.logger.Warning("Zalo: gửi ảnh thất bại (tin chữ đã gửi): " + ex.Message); }
+                catch (Exception ex) { AppLog.Add(LogType.Warning, LogModule.Notify, "Zalo: gửi ảnh thất bại (tin chữ đã gửi)", ex); }
             }
         }
 

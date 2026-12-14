@@ -4,6 +4,7 @@ using System.IO;
 using System.Linq;
 using System.Management;
 using System.Runtime.InteropServices;
+using STM_Monitor.Core.Logging;
 
 namespace STM_Monitor.Core.Machine
 {
@@ -116,7 +117,7 @@ namespace STM_Monitor.Core.Machine
                 }
                 catch (Exception ex)
                 {
-                    Configuration.logger.Error("Không đọc được trạng thái ổ cứng: " + ex.Message);
+                    AppLog.Add(LogType.Error, LogModule.App, "Không đọc được trạng thái ổ cứng", ex);
                     physicalCache = new List<DiskStatus>
                     {
                         new DiskStatus { Kind = DiskStatus.Physical, Name = "", Health = "unknown", Text = "Ổ cứng: Không rõ (không đọc được)" }
@@ -178,7 +179,7 @@ namespace STM_Monitor.Core.Machine
             }
             catch (Exception ex)
             {
-                Configuration.logger.Warning("Không đọc được phân vùng ổ cứng: " + ex.Message);
+                AppLog.Add(LogType.Warning, LogModule.App, "Không đọc được phân vùng ổ cứng", ex);
             }
             return map;
         }
@@ -204,7 +205,7 @@ namespace STM_Monitor.Core.Machine
             }
             catch (Exception ex)
             {
-                Configuration.logger.Debug("Không đọc được cờ SMART: " + ex.Message);
+                AppLog.Add(LogType.Debug, LogModule.App, "Không đọc được cờ SMART", ex);
             }
             return result;
         }

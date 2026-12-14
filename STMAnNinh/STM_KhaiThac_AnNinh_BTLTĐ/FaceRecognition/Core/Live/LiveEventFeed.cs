@@ -4,6 +4,7 @@ using System.Windows.Forms;
 using Newtonsoft.Json;
 using STM_KhaiThac_AnNinh.Models.AI;
 using STM_KhaiThac_AnNinh.Core.Ui;
+using STM_KhaiThac_AnNinh.Core.Logging;
 
 namespace STM_KhaiThac_AnNinh.Core.Live
 {
@@ -34,7 +35,7 @@ namespace STM_KhaiThac_AnNinh.Core.Live
                 }
                 catch (Exception ex)
                 {
-                    Configuration.logger.Error(ex.ToString());
+                    AppLog.Add(LogType.Error, LogModule.App, "Lỗi trong ReadBatch", ex);
                 }
             }
             return items;
@@ -59,7 +60,7 @@ namespace STM_KhaiThac_AnNinh.Core.Live
                         foreach (KetQuaObjectAI item in items)
                         {
                             try { apply(item, after); }
-                            catch (Exception ex) { Configuration.logger.Error(ex.ToString()); }
+                            catch (Exception ex) { AppLog.Add(LogType.Error, LogModule.App, "Lỗi trong ApplyOnUi", ex); }
                         }
                     }
                     finally
@@ -70,7 +71,7 @@ namespace STM_KhaiThac_AnNinh.Core.Live
                     {
                         if (owner.IsDisposed) break;
                         try { a(); }
-                        catch (Exception ex) { Configuration.logger.Error(ex.ToString()); }
+                        catch (Exception ex) { AppLog.Add(LogType.Error, LogModule.App, "Lỗi trong ApplyOnUi", ex); }
                     }
                 }));
             }

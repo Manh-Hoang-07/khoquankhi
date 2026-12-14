@@ -169,6 +169,7 @@
     </Reference>
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="Core\Logging\AppLog.cs" />
     <Compile Include="Controls\Common\AnalogClockNew.cs">
       <SubType>UserControl</SubType>
     </Compile>

@@ -11,6 +11,7 @@ using STM_CanhBao.Core;
 using STM_CanhBao.Forms.Main;
 using STM_CanhBao.Models.Users;
 using STM_CanhBao.Core.Common;
+using STM_CanhBao.Core.Logging;
 
 namespace STM_CanhBao.Forms.Admin
 {
@@ -100,7 +101,7 @@ namespace STM_CanhBao.Forms.Admin
                     // Set current user
                     AppState.configs.currentUser = user;
                     
-                    Configuration.logger.Information("User logged in: " + user.Name + " (Login: " + user.Login + ")");
+                    AppLog.Add(LogType.Info, LogModule.UI, "Người dùng đăng nhập", data: new { userName = user.Name, login = user.Login });
 
                     this.DialogResult = DialogResult.OK;
                     this.Close();
@@ -108,7 +109,7 @@ namespace STM_CanhBao.Forms.Admin
             }
             catch (Exception ex)
             {
-                Configuration.logger.Error("Error during login: " + ex.ToString());
+                AppLog.Add(LogType.Error, LogModule.UI, "Error during login", ex);
                 frmMessage frm = new frmMessage();
                 frm.Message = "Lỗi khi đăng nhập: " + ex.Message;
                 frm.ShowDialog();

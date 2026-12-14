@@ -7,6 +7,7 @@ using STM_KhaiThac_AnNinh.Models.AI;
 using STM_KhaiThac_AnNinh.Core.Ui;
 using STM_KhaiThac_AnNinh.Forms.Records.Details;
 using STM_KhaiThac_AnNinh.Core.Common;
+using STM_KhaiThac_AnNinh.Core.Logging;
 
 namespace STM_KhaiThac_AnNinh.Controls.Panels
 {
@@ -62,7 +63,7 @@ namespace STM_KhaiThac_AnNinh.Controls.Panels
                     AppState.configs.SetControlPropertyValue(labelThongTin, "Text", StaticPool.language != "en-US" ? "VÙNG CẤM (KM) \n" : "FALL \n" + objectAN.TenCam + " - " + objectAN.EventDateTime.ToString("HH:mm:ss"));
                     ThumbnailLoader.Load(pictureBoxFaceImage, objectAN.PathImageAIObj.Substring(0, objectAN.PathImageAIObj.Length - 4) + "KM.jpg");
                 }
-                Configuration.logger.Information(objectAN.PathImageAIObj);
+                AppLog.Add(LogType.Info, LogModule.UI, "Ảnh đối tượng AI", data: new { path = objectAN.PathImageAIObj });
 
             }
         }

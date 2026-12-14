@@ -12,6 +12,7 @@ using STM_KhaiThac_AnNinh.Core;
 using STM_KhaiThac_AnNinh.Models.AI;
 using STM_KhaiThac_AnNinh.Forms.Records.Details;
 using STM_KhaiThac_AnNinh.Core.Common;
+using STM_KhaiThac_AnNinh.Core.Logging;
 
 namespace STM_KhaiThac_AnNinh.Controls.Panels
 {
@@ -123,7 +124,7 @@ namespace STM_KhaiThac_AnNinh.Controls.Panels
                 }
                 else
                 {
-                    Configuration.logger.Information(value);
+                    AppLog.Add(LogType.Info, LogModule.UI, "Thông tin đối tượng", data: new { value = value });
                     pictureBoxFaceImage.LoadAsync(value);
                 }
             }
@@ -173,7 +174,7 @@ namespace STM_KhaiThac_AnNinh.Controls.Panels
             }
             catch (Exception ex)
             {
-                Configuration.logger.Error(ex.ToString());
+                AppLog.Add(LogType.Error, LogModule.UI, "Lỗi trong pictureBoxFaceImage_Click", ex);
             }
         }
     }

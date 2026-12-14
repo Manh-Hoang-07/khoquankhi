@@ -16,6 +16,7 @@ using SilverSea.AccessControl;
 using SilverSea.IODevice;
 using SilverSea.Video.Tools;
 using STM_AnNinh.Core;
+using STM_AnNinh.Core.Logging;
 
 namespace STM_AnNinh.Data.Repository
 {
@@ -158,7 +159,7 @@ namespace STM_AnNinh.Data.Repository
             }
             catch (Exception ex)
             {
-                Configuration.logger.Error(ex.ToString());
+                AppLog.Add(LogType.Error, LogModule.Db, "Lỗi trong LoadMachineId", ex);
             }
             return 0;
         }
@@ -236,7 +237,7 @@ namespace STM_AnNinh.Data.Repository
             }
             catch (Exception ex)
             {
-                Configuration.logger.Error("CameraRepository.SaveDisplaySlots: " + ex.Message);
+                AppLog.Add(LogType.Error, LogModule.Db, "CameraRepository.SaveDisplaySlots", ex);
                 return false;
             }
         }
@@ -271,7 +272,7 @@ namespace STM_AnNinh.Data.Repository
             List<int> giu = list.Where(c => c.ID > 0).Select(c => c.ID).ToList();
             if (giu.Count != giu.Distinct().Count())
             {
-                Configuration.logger.Error("CameraRepository.SaveAll: có nhiều camera cùng ID, không lưu");
+                AppLog.Add(LogType.Error, LogModule.Db, "CameraRepository.SaveAll: có nhiều camera cùng ID, không lưu");
                 return false;
             }
             var idMoi = new int[list.Count];
@@ -335,7 +336,7 @@ namespace STM_AnNinh.Data.Repository
             }
             catch (Exception ex)
             {
-                Configuration.logger.Error("CameraRepository.SaveAll: " + ex.Message);
+                AppLog.Add(LogType.Error, LogModule.Db, "CameraRepository.SaveAll", ex);
                 return false;
             }
 
@@ -380,7 +381,7 @@ namespace STM_AnNinh.Data.Repository
                 }
                 catch (Exception ex)
                 {
-                    Configuration.logger.Error("Đọc thuộc tính " + m[1] + ": " + ex.Message);
+                    AppLog.Add(LogType.Error, LogModule.Db, "Đọc thuộc tính camera lỗi", ex, new { property = m[1] });
                 }
             }
             return d;
@@ -405,7 +406,7 @@ namespace STM_AnNinh.Data.Repository
                 }
                 catch (Exception ex)
                 {
-                    Configuration.logger.Error("Gán thuộc tính " + m[1] + " = '" + s + "': " + ex.Message);
+                    AppLog.Add(LogType.Error, LogModule.Db, "Gán thuộc tính camera lỗi", ex, new { property = m[1], value = s });
                 }
             }
         }

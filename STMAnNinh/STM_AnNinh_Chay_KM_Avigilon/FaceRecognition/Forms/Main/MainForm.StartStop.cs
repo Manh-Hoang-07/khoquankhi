@@ -33,6 +33,7 @@ using STM_AnNinh.Core;
 using STM_AnNinh.Integration.Mqtt;
 using STM_AnNinh.Models.Results;
 using STM_AnNinh.Core.Common;
+using STM_AnNinh.Core.Logging;
 
 #endregion
 
@@ -74,9 +75,9 @@ namespace STM_AnNinh.Forms.Main
                 }
 
                 if (khongHienThi.Count > 0)
-                    Configuration.logger.Warning("Lưới video chỉ có " + khungCameras.Count + " ô, không chạy camera: " + string.Join(", ", khongHienThi));
+                    AppLog.Add(LogType.Warning, LogModule.UI, "Lưới video không đủ ô, một số camera không chạy", data: new { cells = khungCameras.Count, skipped = string.Join(", ", khongHienThi) });
                 if (kenhApi > 10)
-                    Configuration.logger.Warning("Đang chạy " + kenhApi + " camera: máy chủ AI cần đủ kênh NhanDang...AI0.." + (kenhApi - 1));
+                    AppLog.Add(LogType.Warning, LogModule.UI, "Máy chủ AI cần đủ kênh NhanDang cho số camera đang chạy", data: new { cameraCount = kenhApi });
 
                 // start io device
                 for (int i = 0; i < AppState.configs.ioDevices.Length; i++)
@@ -84,7 +85,7 @@ namespace STM_AnNinh.Forms.Main
             }
             catch (Exception ex)
             {
-                Configuration.logger.Error(ex.ToString());
+                AppLog.Add(LogType.Error, LogModule.UI, "Lỗi trong StartCamera", ex);
             }
         }
 
@@ -196,7 +197,7 @@ namespace STM_AnNinh.Forms.Main
             cu.SignalToStop();
             cu.Stop();
             khung.Controls.Remove(cu);
-            Configuration.logger.Information("Ngắt camera " + (i + 1) + ": " + dongHo.ElapsedMilliseconds + " ms");
+            AppLog.Add(LogType.Info, LogModule.UI, "Ngắt camera", data: new { cameraNo = (i + 1), elapsedMs = dongHo.ElapsedMilliseconds });
 
             try
             {
@@ -207,7 +208,7 @@ namespace STM_AnNinh.Forms.Main
                 dongHo.Restart();
                 ucCameras[i] = new ucCamera();
                 ChayCameraTaiKhung(i, viTri, khung);
-                Configuration.logger.Information("Chạy lại camera " + (i + 1) + ": " + dongHo.ElapsedMilliseconds + " ms");
+                AppLog.Add(LogType.Info, LogModule.UI, "Chạy lại camera", data: new { cameraNo = (i + 1), elapsedMs = dongHo.ElapsedMilliseconds });
             }
             return ucCameras[i].LoiKhoiDong;
         }
@@ -248,14 +249,14 @@ namespace STM_AnNinh.Forms.Main
                 {
                     var dongHo = System.Diagnostics.Stopwatch.StartNew();
                     ucCameras[i].SignalToStop();
-                    Configuration.logger.Information("Gửi tín hiệu dừng camera " + (i + 1) + ": " + dongHo.ElapsedMilliseconds + " ms");
+                    AppLog.Add(LogType.Info, LogModule.UI, "Gửi tín hiệu dừng camera", data: new { cameraNo = (i + 1), elapsedMs = dongHo.ElapsedMilliseconds });
                 }
 
                 foreach (int i in dangChay)
                 {
                     var dongHo = System.Diagnostics.Stopwatch.StartNew();
                     ucCameras[i].Stop();
-                    Configuration.logger.Information("Ngắt camera " + (i + 1) + ": " + dongHo.ElapsedMilliseconds + " ms");
+                    AppLog.Add(LogType.Info, LogModule.UI, "Ngắt camera", data: new { cameraNo = (i + 1), elapsedMs = dongHo.ElapsedMilliseconds });
                 }
 
                 foreach (Panel khung in khungCameras)
@@ -263,7 +264,7 @@ namespace STM_AnNinh.Forms.Main
             }
             catch (Exception ex)
             {
-                Configuration.logger.Error(ex.ToString());
+                AppLog.Add(LogType.Error, LogModule.UI, "Lỗi trong StopCamera", ex);
             }
         }
 
@@ -285,7 +286,7 @@ namespace STM_AnNinh.Forms.Main
             }
             catch (Exception ex)
             {
-                Configuration.logger.Error(ex.ToString());
+                AppLog.Add(LogType.Error, LogModule.UI, "Lỗi trong StartMqttClient", ex);
             }
         }
 
@@ -301,7 +302,7 @@ namespace STM_AnNinh.Forms.Main
             }
             catch (Exception ex)
             {
-                Configuration.logger.Error(ex.ToString());
+                AppLog.Add(LogType.Error, LogModule.UI, "Lỗi trong StopMqttClient", ex);
             }
         }
         #endregion

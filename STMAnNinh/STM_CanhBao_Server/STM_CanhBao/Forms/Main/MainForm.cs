@@ -20,6 +20,7 @@ using STM_CanhBao.Core.Common;
 using STM_CanhBao.Forms.Reports.Security;
 using STM_CanhBao.Forms.Setup.Devices;
 using STM_CanhBao.Forms.Setup.General;
+using STM_CanhBao.Core.Logging;
 
 namespace STM_CanhBao.Forms.Main
 {
@@ -108,7 +109,7 @@ namespace STM_CanhBao.Forms.Main
             catch (Exception ex)
             {
                 //MessageBox.Show(ex.ToString());
-                Configuration.logger.Error(ex.ToString());
+                AppLog.Add(LogType.Error, LogModule.UI, "Lỗi trong CreateDirectory", ex);
             }
             return false;
         }
@@ -119,7 +120,7 @@ namespace STM_CanhBao.Forms.Main
             frmLogin frm = new frmLogin();
             if (frm.ShowDialog() == DialogResult.OK)
             {
-                Configuration.logger.Information("Login: " + AppState.configs.currentUser.Name);
+                AppLog.Add(LogType.Info, LogModule.UI, "Login", data: new { currentUserName = AppState.configs.currentUser.Name });
                 ApplyUserPermissions();
             }
 
@@ -266,7 +267,7 @@ namespace STM_CanhBao.Forms.Main
             }
             catch (Exception ex)
             {
-                Configuration.logger.Error(ex.ToString());
+                AppLog.Add(LogType.Error, LogModule.UI, "Lỗi trong restartApp", ex);
             }
         }
 
@@ -289,7 +290,7 @@ namespace STM_CanhBao.Forms.Main
             }
             catch (Exception ex)
             {
-                Configuration.logger.Error("Reconnect Database: " + ex.ToString());
+                AppLog.Add(LogType.Error, LogModule.UI, "Lỗi Reconnect Database", ex);
             }
         }
 
@@ -421,11 +422,11 @@ namespace STM_CanhBao.Forms.Main
 
                 AppState.configs.ioHub.Stop();   // dừng các luồng đọc bộ IO
 
-                Configuration.logger.Information("Stop Application");
+                AppLog.Add(LogType.Info, LogModule.UI, "Stop Application");
             }
             catch (Exception ex)
             {
-                Configuration.logger.Error(ex.ToString());
+                AppLog.Add(LogType.Error, LogModule.UI, "Lỗi trong MainForm_FormClosing", ex);
             }
             
         }

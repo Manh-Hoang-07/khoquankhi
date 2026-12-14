@@ -7,6 +7,7 @@ using STM_CanhBao.Data.Repository;
 using STM_CanhBao.Models.Users;
 using STM_CanhBao.Controls.Common;
 using STM_CanhBao.Core.Common;
+using STM_CanhBao.Core.Logging;
 
 namespace STM_CanhBao.Forms.Admin
 {
@@ -30,7 +31,7 @@ namespace STM_CanhBao.Forms.Admin
             cbxVaiTro.Items.Clear();
             cbxVaiTro.Items.Add("Tất cả vai trò");
             try { roles = AppState.configs.ManageableRoles().OrderBy(r => r.Name, StringComparer.CurrentCulture).ToList(); }
-            catch (Exception ex) { Configuration.logger.Error(ex.ToString()); roles = new List<RoleRecord>(); }
+            catch (Exception ex) { AppLog.Add(LogType.Error, LogModule.UI, "Lỗi trong frmUsers_Load", ex); roles = new List<RoleRecord>(); }
             foreach (RoleRecord r in roles) cbxVaiTro.Items.Add(r.Name);
             cbxVaiTro.SelectedIndex = 0;
             cbxVaiTro.SelectedIndexChanged += Filter_Changed;
@@ -80,7 +81,7 @@ namespace STM_CanhBao.Forms.Admin
             catch (Exception ex)
             {
                 MessageBox.Show("Lỗi khi tải danh sách người dùng: " + ex.Message, "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
-                Configuration.logger.Error(ex.ToString());
+                AppLog.Add(LogType.Error, LogModule.UI, "Lỗi trong LoadUsers", ex);
             }
         }
 
@@ -109,7 +110,7 @@ namespace STM_CanhBao.Forms.Admin
             catch (Exception ex)
             {
                 MessageBox.Show("Lỗi: " + ex.Message, "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
-                Configuration.logger.Error(ex.ToString());
+                AppLog.Add(LogType.Error, LogModule.UI, "Lỗi trong btnThemUser_Click", ex);
             }
         }
 
@@ -128,7 +129,7 @@ namespace STM_CanhBao.Forms.Admin
             catch (Exception ex)
             {
                 MessageBox.Show("Lỗi: " + ex.Message, "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
-                Configuration.logger.Error(ex.ToString());
+                AppLog.Add(LogType.Error, LogModule.UI, "Lỗi trong EditUser", ex);
             }
         }
 
@@ -159,7 +160,7 @@ namespace STM_CanhBao.Forms.Admin
             catch (Exception ex)
             {
                 MessageBox.Show("Lỗi: " + ex.Message, "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
-                Configuration.logger.Error(ex.ToString());
+                AppLog.Add(LogType.Error, LogModule.UI, "Lỗi trong DeleteUser", ex);
             }
         }
 

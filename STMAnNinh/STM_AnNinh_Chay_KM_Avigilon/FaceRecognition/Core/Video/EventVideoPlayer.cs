@@ -14,6 +14,7 @@ using STM_AnNinh.Data.Repository;
 using STM_AnNinh.Core.Startup;
 using STM_AnNinh.Core.Stores;
 using STM_AnNinh.Core.Common;
+using STM_AnNinh.Core.Logging;
 
 namespace STM_AnNinh.Core.Video
 {
@@ -81,7 +82,7 @@ namespace STM_AnNinh.Core.Video
                 string vmsIp = cfg.RecorderHost;
                 if (file == null)
                 {
-                    Configuration.logger.Warning("[XemVideo] Không có file ghi hình cho điểm GS {Point} ({Cam}) lúc {At}", point, camera, at);
+                    AppLog.Add(LogType.Warning, LogModule.App, "[XemVideo] Không có file ghi hình cho điểm giám sát", data: new { point = point, camera = camera, at = at });
                     Info(owner, ReportText.T("Không có file ghi hình của camera này tại thời điểm ", "There is no recording of this camera at ") + at.ToString("dd/MM/yyyy HH:mm:ss") + ".");
                     return;
                 }
@@ -104,7 +105,7 @@ namespace STM_AnNinh.Core.Video
                 double second = (at - file.CreationTime).TotalSeconds;
                 int start = (int)Math.Max(0, Math.Floor(second - Math.Max(0, cfg.SecondsBefore)));
                 int stop = (int)Math.Ceiling(Math.Max(second, 0) + Math.Max(1, cfg.SecondsAfter));
-                Configuration.logger.Information("[XemVideo] sự kiện tại giây {Event} của {Url}, phát từ {Start} đến {Stop}", second, url, start, stop);
+                AppLog.Add(LogType.Info, LogModule.App, "[XemVideo] Phát video sự kiện", data: new { eventSecond = second, url = url, start = start, stop = stop });
 
                 // cắt riêng đoạn quanh sự kiện để VLC chỉ hiện đúng đoạn đó (không phải cả file 15 phút); cắt không được thì phát thẳng từ máy VMS
                 string source = url + "?token=" + Uri.EscapeDataString(token);
@@ -123,7 +124,7 @@ namespace STM_AnNinh.Core.Video
             }
             catch (Exception ex)
             {
-                Configuration.logger.Error(ex, "[XemVideo] Lỗi khi xem video");
+                AppLog.Add(LogType.Error, LogModule.App, "[XemVideo] Lỗi khi xem video", ex);
                 MessageBox.Show(owner, ex.Message, Title, MessageBoxButtons.OK, MessageBoxIcon.Warning);
             }
         }
@@ -161,18 +162,18 @@ namespace STM_AnNinh.Core.Video
                     if (!p.WaitForExit(30000))
                     {
                         p.Kill();
-                        Configuration.logger.Warning("[XemVideo] ffmpeg cắt đoạn quá 30 giây, phát thẳng từ máy VMS");
+                        AppLog.Add(LogType.Warning, LogModule.App, "[XemVideo] ffmpeg cắt đoạn quá 30 giây, phát thẳng từ máy VMS");
                         return null;
                     }
                     if (p.ExitCode == 0 && File.Exists(output) && new FileInfo(output).Length > 0) return output;
                     string detail = error.Result.Replace(source, source.Split('?')[0]);
-                    Configuration.logger.Warning("[XemVideo] ffmpeg không cắt được (mã {Code}): {Error}", p.ExitCode, detail.Trim());
+                    AppLog.Add(LogType.Warning, LogModule.App, "[XemVideo] ffmpeg không cắt được", data: new { exitCode = p.ExitCode, error = detail.Trim() });
                     return null;
                 }
             }
             catch (Exception ex)
             {
-                Configuration.logger.Warning("[XemVideo] Lỗi cắt đoạn video: {Error}", ex.Message);
+                AppLog.Add(LogType.Warning, LogModule.App, "[XemVideo] Lỗi cắt đoạn video", ex);
                 return null;
             }
         }
@@ -210,7 +211,7 @@ namespace STM_AnNinh.Core.Video
             }
             catch (Exception ex)
             {
-                Configuration.logger.Error("[XemVideo] Không mã hóa lại được mật khẩu trong connection.json: " + ex.Message);
+                AppLog.Add(LogType.Error, LogModule.App, "[XemVideo] Không mã hóa lại được mật khẩu trong connection.json", ex);
             }
         }
 
@@ -232,7 +233,7 @@ namespace STM_AnNinh.Core.Video
             {
                 if (string.IsNullOrEmpty(password))
                 {
-                    Configuration.logger.Warning("[XemVideo] Chưa cấu hình mật khẩu VMS (vms.server.password trong connection.json).");
+                    AppLog.Add(LogType.Warning, LogModule.App, "[XemVideo] Chưa cấu hình mật khẩu VMS (vms.server.password trong connection.json).");
                     return null;
                 }
                 var client = new RestClient("http://" + host + ":" + port) { Timeout = 5000 };
@@ -241,19 +242,19 @@ namespace STM_AnNinh.Core.Video
                 var response = client.Execute(request);
                 if (response.StatusCode != HttpStatusCode.OK || string.IsNullOrEmpty(response.Content))
                 {
-                    Configuration.logger.Warning("[XemVideo] get_token thất bại: HTTP {Status} {Error}", (int)response.StatusCode, response.ErrorMessage);
+                    AppLog.Add(LogType.Warning, LogModule.App, "[XemVideo] get_token thất bại", data: new { status = (int)response.StatusCode, error = response.ErrorMessage });
                     return null;
                 }
                 var json = JObject.Parse(response.Content);
                 var data = json["data"];
                 string token = data == null ? null : (string)data["token"];
                 if (string.IsNullOrEmpty(token))
-                    Configuration.logger.Warning("[XemVideo] get_token không trả token: code={Code}, msg={Msg}", (string)json["code"], (string)json["msg"]);
+                    AppLog.Add(LogType.Warning, LogModule.App, "[XemVideo] get_token không trả token", data: new { code = (string)json["code"], msg = (string)json["msg"] });
                 return token;
             }
             catch (Exception ex)
             {
-                Configuration.logger.Error(ex, "[XemVideo] Lỗi lấy token VMS");
+                AppLog.Add(LogType.Error, LogModule.App, "[XemVideo] Lỗi lấy token VMS", ex);
                 return null;
             }
         }

@@ -32,6 +32,7 @@ using STM_AnNinh.Core;
 using STM_AnNinh.Models.Results;
 using STM_AnNinh.Controls.Panels;
 using STM_AnNinh.Core.Common;
+using STM_AnNinh.Core.Logging;
 
 #endregion
 
@@ -69,7 +70,7 @@ namespace STM_AnNinh.Forms.Main
             }
             catch (Exception ex)
             {
-                Configuration.logger.Error("Tạm hoãn xử lý: " + ex);
+                AppLog.Add(LogType.Error, LogModule.UI, "Tạm hoãn xử lý", ex);
             }
             finally
             {
@@ -111,14 +112,14 @@ namespace STM_AnNinh.Forms.Main
                 // camera của máy này đổi (chuyển máy, bật/tắt, đổi nguồn, đổi ô) hoặc lưới đổi: chạy lại camera
                 if (!dangTamHoanXuLy && !dangMoThietLapCamera && (ChuKyCamera() != chuKyTruoc || LuoiCameraDaDoi()))
                 {
-                    Configuration.logger.Information("Danh sách camera / lưới video của máy đã đổi trên CSDL: chạy lại camera");
+                    AppLog.Add(LogType.Info, LogModule.UI, "Danh sách camera / lưới video của máy đã đổi trên CSDL: chạy lại camera");
                     StopCamera();
                     StartCamera();
                 }
             }
             catch (Exception ex)
             {
-                Configuration.logger.Error("Nạp lại cấu hình: " + ex);
+                AppLog.Add(LogType.Error, LogModule.UI, "Nạp lại cấu hình", ex);
             }
             finally
             {
@@ -225,7 +226,7 @@ namespace STM_AnNinh.Forms.Main
                         }
                         catch (Exception ex)
                         {
-                            Configuration.logger.Error(ex.ToString());
+                            AppLog.Add(LogType.Error, LogModule.UI, "Lỗi trong timerStatus_Tick", ex);
                         }
                     }
 
@@ -284,7 +285,7 @@ namespace STM_AnNinh.Forms.Main
             }
             catch (Exception ex)
             {
-                Configuration.logger.Error(ex.ToString());
+                AppLog.Add(LogType.Error, LogModule.UI, "Lỗi trong timerStatus_Tick", ex);
             }
         }
 
@@ -344,7 +345,7 @@ namespace STM_AnNinh.Forms.Main
             {
                 // Log the exception
 
-                AppState.configs.LogError("StartWebClient error: " + objException.ToString());
+                AppLog.Add(LogType.Error, LogModule.UI, "Lỗi StartWebClient", objException);
             }
         }
 
@@ -370,7 +371,7 @@ namespace STM_AnNinh.Forms.Main
                             if (System.IO.Directory.Exists(imageFolder))
                             {
                                 AppState.recycleController.AddFolder(imageFolder);
-                                Configuration.logger.Information("Xoa du lieu tu dong theo thoi gian: " + imageFolder);
+                                AppLog.Add(LogType.Info, LogModule.UI, "Xoa du lieu tu dong theo thoi gian", data: new { imageFolder = imageFolder });
                             }
                         }
                     }
@@ -392,14 +393,14 @@ namespace STM_AnNinh.Forms.Main
                         }
                         catch (Exception ex)
                         {
-                            Configuration.logger.Error(ex.ToString());
+                            AppLog.Add(LogType.Error, LogModule.UI, "Lỗi trong TuDongXoaDuLieuWorker_DoWork", ex);
                         }
                     }
                 }
             }
             catch (Exception ex)
             {
-                Configuration.logger.Error("TuDongXoaDuLieu:" + ex.ToString());
+                AppLog.Add(LogType.Error, LogModule.UI, "Lỗi TuDongXoaDuLieu", ex);
             }
         }
         #endregion
@@ -428,7 +429,7 @@ namespace STM_AnNinh.Forms.Main
                         {
                             if (thoiGianUpdate >= AppState.configs.GetDateTimeFromServer().AddMinutes(-1))
                             {
-                                Configuration.logger.Information("Cap nhat thong tin " + Application.ProductName + " " + DateTime.Now.ToString("dd/MM/yyyy HH:mm:ss"));
+                                AppLog.Add(LogType.Info, LogModule.UI, "Cap nhat thong tin", data: new { productName = Application.ProductName, now = DateTime.Now.ToString("dd/MM/yyyy HH:mm:ss") });
                                 ////update
                                 thoiGianAutoUpdate = thoiGianUpdate;
                                 isResetThongTin = true;
@@ -439,7 +440,7 @@ namespace STM_AnNinh.Forms.Main
                         {
                             if (thoiGianUpdateCamera >= AppState.configs.GetDateTimeFromServer().AddMinutes(-1))
                             {
-                                Configuration.logger.Information("Cap nhat thong tin CAM " + Application.ProductName + " " + DateTime.Now.ToString("dd/MM/yyyy HH:mm:ss"));
+                                AppLog.Add(LogType.Info, LogModule.UI, "Cap nhat thong tin CAM", data: new { productName = Application.ProductName, now = DateTime.Now.ToString("dd/MM/yyyy HH:mm:ss") });
                                 ////update
                                 thoiGianAutoUpdateCamera = thoiGianUpdateCamera;
                                 isResetThongTinCamera = true;
@@ -456,7 +457,7 @@ namespace STM_AnNinh.Forms.Main
                 }
                 catch (Exception ex)
                 {
-                    Configuration.logger.Error(ex.ToString());
+                    AppLog.Add(LogType.Error, LogModule.UI, "Lỗi trong backgroundWorkerReloadDatabase_DoWork", ex);
                 }
             }
         }
@@ -549,7 +550,7 @@ namespace STM_AnNinh.Forms.Main
             }
             catch (Exception ex)
             {
-                Configuration.logger.Error(ex.ToString());
+                AppLog.Add(LogType.Error, LogModule.UI, "Lỗi trong databaseWorker_DoWork", ex);
             }
         }
         #endregion
@@ -569,7 +570,7 @@ namespace STM_AnNinh.Forms.Main
                     SetStatusStripMainDatabase(Color.Red);
                     // kết nối lại
                     AppState.configs.OpenMainDatabaseConnection();
-                    Configuration.logger.Information("reconnect to main database");
+                    AppLog.Add(LogType.Info, LogModule.UI, "reconnect to main database");
                 }
                 else
                 {
@@ -579,7 +580,7 @@ namespace STM_AnNinh.Forms.Main
             }
             catch (Exception ex)
             {
-                Configuration.logger.Error(ex.ToString());
+                AppLog.Add(LogType.Error, LogModule.UI, "Lỗi trong CheckConnectionToMainDatabase", ex);
             }
         }
         #endregion

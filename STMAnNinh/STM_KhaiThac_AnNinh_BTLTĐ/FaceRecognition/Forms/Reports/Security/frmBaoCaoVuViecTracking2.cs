@@ -24,6 +24,7 @@ using STM_KhaiThac_AnNinh.Core;
 using STM_KhaiThac_AnNinh.Models.AI;
 using STM_KhaiThac_AnNinh.Forms.Records.Details;
 using STM_KhaiThac_AnNinh.Models.Settings;
+using STM_KhaiThac_AnNinh.Core.Logging;
 
 namespace STM_KhaiThac_AnNinh.Forms.Reports.Security
 {
@@ -129,7 +130,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Security
             catch (Exception ex)
             {
                 MessageBox.Show(ex.ToString());
-                Configuration.logger.Error(ex.ToString());
+                AppLog.Add(LogType.Error, LogModule.UI, "Lỗi trong dataGridView1_CellClick", ex);
             }
         }
 
@@ -234,7 +235,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Security
             }
             catch (Exception ex)
             {
-                Configuration.logger.Information(ex.ToString());
+                AppLog.Add(LogType.Info, LogModule.UI, "Lỗi trong HienThongTinTheoCurrentVuViec", ex);
             }
         }
 
@@ -711,7 +712,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Security
             }
             catch (Exception ex)
             {
-                Configuration.logger.Error(ex.ToString());
+                AppLog.Add(LogType.Error, LogModule.UI, "Lỗi trong Tracking", ex);
             }
         }
 
@@ -840,7 +841,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Security
             }
             catch (Exception ex)
             {
-                Configuration.logger.Error(ex.ToString());
+                AppLog.Add(LogType.Error, LogModule.UI, "Lỗi trong Tracking2", ex);
             }
         }
 

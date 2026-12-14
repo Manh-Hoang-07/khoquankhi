@@ -5,6 +5,7 @@ using System.Windows.Forms;
 using STM_AnNinh.Core;
 using STM_AnNinh.Core.Startup;
 using STM_AnNinh.Core.Stores;
+using STM_AnNinh.Core.Logging;
 
 namespace STM_AnNinh.Forms.Setup.General
 {
@@ -136,7 +137,7 @@ namespace STM_AnNinh.Forms.Setup.General
 
             if (kq.Error == null)
             {
-                Configuration.logger.Information("Đã kết nối CSDL sau " + soLanThu + " lần thử (" + ThoiGianCho() + ")");
+                AppLog.Add(LogType.Info, LogModule.Db, "Đã kết nối CSDL sau lần thử", data: new { soLanThu = soLanThu, thoiGianCho = ThoiGianCho() });
                 Dong(KetQuaCho.DaKetNoi);
                 return;
             }
@@ -144,7 +145,7 @@ namespace STM_AnNinh.Forms.Setup.General
             if (!kq.Transient)
             {
                 // máy chủ đã trả lời nhưng cấu hình sai / thiếu: chờ nữa cũng không được, chuyển sang trang cấu hình
-                Configuration.logger.Error("Khởi động CSDL lỗi (cần sửa cấu hình): " + kq.Error);
+                AppLog.Add(LogType.Error, LogModule.Db, "Khởi động CSDL lỗi (cần sửa cấu hình)", data: new { error = kq.Error });
                 Dong(KetQuaCho.MoCauHinh);
                 return;
             }
@@ -152,7 +153,7 @@ namespace STM_AnNinh.Forms.Setup.General
             // chỉ ghi log khi lý do lỗi thay đổi, tránh đầy log khi chờ lâu
             if (kq.Error != loiDaGhiLog)
             {
-                Configuration.logger.Warning("Chờ kết nối CSDL: " + kq.Error);
+                AppLog.Add(LogType.Warning, LogModule.Db, "Chờ kết nối CSDL", data: new { error = kq.Error });
                 loiDaGhiLog = kq.Error;
             }
             HienLoi(kq.Error);

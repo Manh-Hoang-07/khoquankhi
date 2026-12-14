@@ -33,6 +33,7 @@ using STM_AnNinh.Data.Repository;
 using STM_AnNinh.Models.AI;
 using STM_AnNinh.Models.Results;
 using STM_AnNinh.Core.Common;
+using STM_AnNinh.Core.Logging;
 
 namespace STM_AnNinh.Cameras
 {
@@ -127,7 +128,7 @@ namespace STM_AnNinh.Cameras
             }
             catch (Exception ex)
             {
-                Configuration.logger.Error(ex.ToString());
+                AppLog.Add(LogType.Error, LogModule.AI, "Lỗi trong nhanDangNga", ex);
             }
         }
         private async Task nhanDangNga_Nguoi_Only(string anhChupYeuCauNDNga, DateTime ngayGio, Rectangle recGioiHan)
@@ -275,7 +276,7 @@ namespace STM_AnNinh.Cameras
             }
             catch (Exception ex)
             {
-                Configuration.logger.Error(ex.ToString());
+                AppLog.Add(LogType.Error, LogModule.AI, "Lỗi trong nhanDangNga_Nguoi_Only", ex);
             }
         }
 

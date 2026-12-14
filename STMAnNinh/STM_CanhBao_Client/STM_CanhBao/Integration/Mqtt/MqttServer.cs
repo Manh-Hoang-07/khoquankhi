@@ -10,6 +10,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using STM_CanhBao.Core;
+using STM_CanhBao.Core.Logging;
 
 namespace STM_CanhBao.Integration.Mqtt
 {
@@ -136,7 +137,7 @@ namespace STM_CanhBao.Integration.Mqtt
             catch (Exception ex)
             {
                 //MessageBox.Show(ex.Message, "Error Occurs", MessageBoxButtons.OK, MessageBoxIcon.Error);
-                Configuration.logger.Error(ex.ToString());
+                AppLog.Add(LogType.Error, LogModule.Mqtt, "Lỗi trong Start", ex);
                 await this.mqttServer.StopAsync();
                 this.mqttServer = null;
             }
@@ -156,7 +157,7 @@ namespace STM_CanhBao.Integration.Mqtt
             }
             catch (Exception ex)
             {
-                Configuration.logger.Error(ex.ToString());
+                AppLog.Add(LogType.Error, LogModule.Mqtt, "Lỗi trong Stop", ex);
             }
         }
 

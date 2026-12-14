@@ -18,7 +18,7 @@ namespace STM_KhaiThac_AnNinh.Controls.Devices
                 panel.BeginInvoke(new Action(() => Show(panel, lines)));
                 return;
             }
-            string key = string.Join("\n", lines.Select(l => l.text + l.warning));
+            string key = panel.Width + "\n" + string.Join("\n", lines.Select(l => l.text + l.warning));
             if (key == panel.Tag as string) return;   // không đổi thì không vẽ lại
             panel.Tag = key;
 
@@ -26,7 +26,7 @@ namespace STM_KhaiThac_AnNinh.Controls.Devices
             foreach (Control c in panel.Controls.Cast<Control>().ToList())
                 c.Dispose();
             int rowHeight = panel.Font.Height + 1;
-            int nameWidth = panel.Width * 94 / 252;   // cùng cột với các nhãn đặt trong Designer
+            int nameWidth = panel.MinimumSize.Width * 94 / 252;   // cùng cột với các nhãn đặt trong Designer
             foreach (DiskLine line in lines)
             {
                 CardText.Disk(line.text, out string name, out string value);

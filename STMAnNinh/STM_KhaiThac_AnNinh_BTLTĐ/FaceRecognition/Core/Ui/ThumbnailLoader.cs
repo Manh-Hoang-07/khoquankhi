@@ -9,6 +9,7 @@ using System.Runtime.CompilerServices;
 using System.Threading;
 using System.Threading.Tasks;
 using System.Windows.Forms;
+using STM_KhaiThac_AnNinh.Core.Logging;
 
 namespace STM_KhaiThac_AnNinh.Core.Ui
 {
@@ -61,7 +62,7 @@ namespace STM_KhaiThac_AnNinh.Core.Ui
                 }
                 catch (Exception ex)
                 {
-                    Configuration.logger.Error("Tải ảnh lỗi: " + ex.Message + " | " + url);
+                    AppLog.Add(LogType.Error, LogModule.App, "Tải ảnh lỗi", ex, new { url = url });
                     return;
                 }
                 finally

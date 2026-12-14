@@ -5,6 +5,7 @@ using STM_KhaiThac_AnNinh.Core;
 using STM_KhaiThac_AnNinh.Forms.Main;
 using STM_KhaiThac_AnNinh.Models.Users;
 using STM_KhaiThac_AnNinh.Core.Common;
+using STM_KhaiThac_AnNinh.Core.Logging;
 
 namespace STM_KhaiThac_AnNinh.Forms.Admin
 {
@@ -47,7 +48,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Admin
             }
             catch (Exception ex)
             {
-                Configuration.logger.Error(ex.ToString());
+                AppLog.Add(LogType.Error, LogModule.UI, "Lỗi trong frmRole_Load", ex);
                 MessageBox.Show(Lang.T("Không dựng được bảng quyền: ") + ex.Message, StaticPool.Information, MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }

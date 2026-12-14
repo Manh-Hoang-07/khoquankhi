@@ -7,6 +7,7 @@ using System.Threading;
 using Pg;
 using STM_AnNinh.Core;
 using STM_AnNinh.Core.Common;
+using STM_AnNinh.Core.Logging;
 
 namespace STM_AnNinh.Integration.Notify
 {
@@ -63,7 +64,7 @@ namespace STM_AnNinh.Integration.Notify
                 }
                 catch (Exception ex)
                 {
-                    Configuration.logger.Error("NotifyService: " + ex.Message);
+                    AppLog.Add(LogType.Error, LogModule.Notify, "Lỗi NotifyService", ex);
                 }
                 for (int i = 0; i < TickMs / 250 && !stop; i++) Thread.Sleep(250);
             }
@@ -242,7 +243,7 @@ namespace STM_AnNinh.Integration.Notify
                     string full = ErrorText(ex);
                     string err = full.Length > 480 ? full.Substring(0, 480) : full;
                     bool final = ex is NotifyPermanentException || item.Attempts >= maxAttempts;
-                    Configuration.logger.Warning("NotifyService: gửi thất bại #" + item.Id + " (" + item.Channel + ", lần " + item.Attempts + "): " + full);
+                    AppLog.Add(LogType.Warning, LogModule.Notify, "NotifyService: gửi thất bại", data: new { id = item.Id, channel = item.Channel, attempts = item.Attempts, error = full });
                     if (final)
                         db.Execute("update tbl_notify_queue set status = 3, last_error = @err where id = @id", new { id = item.Id, err });
                     else

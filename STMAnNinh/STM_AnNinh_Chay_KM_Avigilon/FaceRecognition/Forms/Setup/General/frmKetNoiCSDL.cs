@@ -10,6 +10,7 @@ using STM_AnNinh.Core;
 using STM_AnNinh.Data.Repository;
 using STM_AnNinh.Core.Startup;
 using STM_AnNinh.Core.Stores;
+using STM_AnNinh.Core.Logging;
 
 namespace STM_AnNinh.Forms.Setup.General
 {
@@ -338,7 +339,7 @@ namespace STM_AnNinh.Forms.Setup.General
             catch (Exception ex)
             {
                 loi = ex.Message;
-                Configuration.logger.Error("Tạo / nâng cấp CSDL lỗi: " + ex);
+                AppLog.Add(LogType.Error, LogModule.Db, "Tạo / nâng cấp CSDL lỗi", ex);
             }
             finally
             {

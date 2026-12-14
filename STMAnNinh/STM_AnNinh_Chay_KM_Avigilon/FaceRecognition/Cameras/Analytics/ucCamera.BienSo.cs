@@ -32,6 +32,7 @@ using STM_AnNinh.Core;
 using STM_AnNinh.Models.AI;
 using STM_AnNinh.Models.Results;
 using STM_AnNinh.Core.Common;
+using STM_AnNinh.Core.Logging;
 
 namespace STM_AnNinh.Cameras
 {
@@ -51,7 +52,7 @@ namespace STM_AnNinh.Cameras
                 {
                     Stopwatch stopwatch = new Stopwatch();
                     stopwatch.Start();
-                    LogInfo_Debug("CAM: " + currentCamera.ID + "-" + currentCamera.Name + " start NDBS, " + anhChupYeuCauNDBS.ngayGio.ToString("dd/MM/yyyy HH:mm:ss.fff"));
+                    AppLog.Add(LogType.Debug, LogModule.AI, "start NDBS", data: new { cameraId = currentCamera.ID, cameraName = currentCamera.Name, ngayGio = anhChupYeuCauNDBS.ngayGio.ToString("dd/MM/yyyy HH:mm:ss.fff") });
 
                     Interlocked.Increment(ref numOfANPRTask);
 
@@ -61,7 +62,7 @@ namespace STM_AnNinh.Cameras
 
                     if (!File.Exists(anhChupYeuCauNDBS.pathAnhChup))
                     {
-                        LogInfo_Debug("CAM: " + currentCamera.ID + "-" + currentCamera.Name + " NDBS bỏ qua, ảnh đã bị xóa: " + anhChupYeuCauNDBS.pathAnhChup);
+                        AppLog.Add(LogType.Debug, LogModule.AI, "NDBS bỏ qua, ảnh đã bị xóa", data: new { cameraId = currentCamera.ID, cameraName = currentCamera.Name, pathAnhChup = anhChupYeuCauNDBS.pathAnhChup });
                         return;
                     }
 
@@ -201,7 +202,7 @@ namespace STM_AnNinh.Cameras
                                 string pathAnhVeHinh = pathAnhGoc + string.Format(".VeHinhBS.jpg");
                                 if (!File.Exists(pathAnhGoc))
                                 {
-                                    LogInfo_Debug("CAM: " + currentCamera.ID + "-" + currentCamera.Name + " NDBS bỏ qua, ảnh gốc đã bị xóa trước khi xử lý kết quả: " + pathAnhGoc);
+                                    AppLog.Add(LogType.Debug, LogModule.AI, "NDBS bỏ qua, ảnh gốc đã bị xóa trước khi xử lý kết quả", data: new { cameraId = currentCamera.ID, cameraName = currentCamera.Name, pathAnhGoc = pathAnhGoc });
                                     return;
                                 }
                                 Bitmap bmpAnhGoc = AppState.configs.NapAnhBanSao(pathAnhGoc);
@@ -339,7 +340,7 @@ namespace STM_AnNinh.Cameras
                     }
                     #endregion
 
-                    LogInfo_Debug("CAM: " + currentCamera.ID + "-" + currentCamera.Name + " end NDBS, " + anhChupYeuCauNDBS.ngayGio.ToString("dd/MM/yyyy HH:mm:ss.fff"));
+                    AppLog.Add(LogType.Debug, LogModule.AI, "end NDBS", data: new { cameraId = currentCamera.ID, cameraName = currentCamera.Name, ngayGio = anhChupYeuCauNDBS.ngayGio.ToString("dd/MM/yyyy HH:mm:ss.fff") });
                 };
                 Task task = new Task(myaction);
                 task.Start();
@@ -352,7 +353,7 @@ namespace STM_AnNinh.Cameras
             }
             catch (Exception ex)
             {
-                LogError("CAM: " + currentCamera.ID + "-" + currentCamera.Name + ", NDBS error: " + ex.ToString());
+                AppLog.Add(LogType.Error, LogModule.AI, "Lỗi NDBS", ex, new { cameraId = currentCamera.ID, cameraName = currentCamera.Name });
             }
             finally
             {
@@ -393,7 +394,7 @@ namespace STM_AnNinh.Cameras
             }
             catch (Exception ex)
             {
-                LogError("CAM: " + currentCamera.ID + "-" + currentCamera.Name + ", LuuAnhCropBienSo: " + ex.ToString());
+                AppLog.Add(LogType.Error, LogModule.AI, "Lỗi LuuAnhCropBienSo", ex, new { cameraId = currentCamera.ID, cameraName = currentCamera.Name });
             }
         }
         private void TimLoaiXeTrungKhop(Rectangle recBS, List<RecAI> XeMayRecs, List<RecAI> XeConRecs, List<RecAI> XeTaiRecs, List<RecAI> XeKhachRecs, ref Rectangle recLoaiXe, ref string LoaiXeOto)
@@ -487,7 +488,7 @@ namespace STM_AnNinh.Cameras
             }
             catch (Exception ex)
             {
-                Configuration.logger.Error("TimLoaiXeTrungKhop " + ex.ToString());
+                AppLog.Add(LogType.Error, LogModule.AI, "Lỗi TimLoaiXeTrungKhop", ex);
             }
         }
         private void LuuAnhTCVeHinhBS(Bitmap bmpAnhGoc, string pathAnhVeHinh, List<BienSoAI> listBienSos)
@@ -533,7 +534,7 @@ namespace STM_AnNinh.Cameras
             }
             catch (Exception ex)
             {
-                LogError("CAM: " + currentCamera.ID + "-" + currentCamera.Name + ", VeBienSoLenAnh" + ex.ToString());
+                AppLog.Add(LogType.Error, LogModule.AI, "Lỗi VeBienSoLenAnh", ex, new { cameraId = currentCamera.ID, cameraName = currentCamera.Name });
             }
         }
 

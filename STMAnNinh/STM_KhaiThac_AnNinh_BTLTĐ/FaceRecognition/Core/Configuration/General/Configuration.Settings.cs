@@ -36,6 +36,7 @@ using RestSharp;
 using STM_KhaiThac_AnNinh.Core.Startup;
 using STM_KhaiThac_AnNinh.Core.Stores;
 using STM_KhaiThac_AnNinh.Core.Common;
+using STM_KhaiThac_AnNinh.Core.Logging;
 
 namespace STM_KhaiThac_AnNinh.Core
 {
@@ -82,7 +83,7 @@ namespace STM_KhaiThac_AnNinh.Core
                 }
                 else
                 {
-                    logger.Warning("Chưa có file thiết lập " + appSettingsFile + ", tạo file với giá trị mặc định.");
+                    AppLog.Add(LogType.Warning, LogModule.App, "Chưa có file thiết lập, tạo file với giá trị mặc định.", data: new { appSettingsFile = appSettingsFile });
                     SaveAppSettingFile();
                 }
                 return;
@@ -169,7 +170,7 @@ namespace STM_KhaiThac_AnNinh.Core
             catch (Exception ex)
             {
                 MessageBox.Show(Lang.T("Không ghi được file cấu hình ") + appSettingsFile + ": " + ex.Message, Lang.T("Thông báo"), MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                logger.Error(ex.ToString());
+                AppLog.Add(LogType.Error, LogModule.App, "Lỗi trong SaveAppSettingFile", ex);
             }
         }
         #endregion

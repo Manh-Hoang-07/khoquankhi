@@ -34,6 +34,7 @@ using STM_KhaiThac_AnNinh.Data.Repository;
 using STM_KhaiThac_AnNinh.Models.Users;
 using RestSharp;
 using STM_KhaiThac_AnNinh.Core.Common;
+using STM_KhaiThac_AnNinh.Core.Logging;
 
 namespace STM_KhaiThac_AnNinh.Core
 {
@@ -119,7 +120,7 @@ namespace STM_KhaiThac_AnNinh.Core
             catch (Exception ex)
             {
                 if (IsUiThread()) MessageBox.Show("Error while loading table Role: " + ex.Message, "Message", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                logger.Error(ex.ToString());
+                AppLog.Add(LogType.Error, LogModule.App, "Lỗi trong LoadRoles", ex);
             }
         }
 
@@ -142,7 +143,7 @@ namespace STM_KhaiThac_AnNinh.Core
             catch (Exception ex)
             {
                 MessageBox.Show("Error while loading and diplay table Role: " + ex.Message, "Message", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                logger.Error(ex.ToString());
+                AppLog.Add(LogType.Error, LogModule.App, "Lỗi trong DisplayRoles", ex);
             }
         }
         public void DisplayRoles(ComboBox cbxRole)
@@ -156,7 +157,7 @@ namespace STM_KhaiThac_AnNinh.Core
             catch (Exception ex)
             {
                 MessageBox.Show("Error while loading and diplay table Role: " + ex.Message, "Message", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                logger.Error(ex.ToString());
+                AppLog.Add(LogType.Error, LogModule.App, "Lỗi trong DisplayRoles", ex);
             }
         }
 
@@ -180,7 +181,7 @@ namespace STM_KhaiThac_AnNinh.Core
             catch (Exception ex)
             {
                 MessageBox.Show(ex.ToString());
-                logger.Error(ex.ToString());
+                AppLog.Add(LogType.Error, LogModule.App, "Lỗi trong AddRole", ex);
             }
             return false;
         }
@@ -276,7 +277,7 @@ namespace STM_KhaiThac_AnNinh.Core
             catch (Exception ex)
             {
                 if (IsUiThread()) MessageBox.Show("Error while loading table User: " + ex.Message, "Message", MessageBoxButtons.OK, MessageBoxIcon.Warning);   // luồng nền (tải lại cấu hình): chỉ ghi log
-                logger.Error(ex.ToString());
+                AppLog.Add(LogType.Error, LogModule.App, "Lỗi trong LoadUsers", ex);
             }
         }
 
@@ -300,7 +301,7 @@ namespace STM_KhaiThac_AnNinh.Core
             }
             catch (Exception ex)
             {
-                logger.Error(ex.ToString());
+                AppLog.Add(LogType.Error, LogModule.App, "Lỗi trong DisplayUsers", ex);
             }
         }
 
@@ -322,7 +323,7 @@ namespace STM_KhaiThac_AnNinh.Core
             }
             catch (Exception ex)
             {
-                logger.Error(ex.ToString());
+                AppLog.Add(LogType.Error, LogModule.App, "Lỗi trong DisplayUsers", ex);
             }
         }
 
@@ -428,11 +429,11 @@ namespace STM_KhaiThac_AnNinh.Core
             try
             {
                 int n = Repo.Rbac.UpgradeLegacyCredentials(s => CryptorEngine.Decrypt(s, true));
-                if (n > 0) logger.Information("Đã chuyển " + n + " tài khoản sang định dạng mới (login chữ thường, mật khẩu PBKDF2).");
+                if (n > 0) AppLog.Add(LogType.Info, LogModule.App, "Đã chuyển tài khoản sang định dạng mới (login chữ thường, mật khẩu PBKDF2).", data: new { n = n });
             }
             catch (Exception ex)
             {
-                logger.Error("Không nâng cấp được mật khẩu người dùng: " + ex.Message);
+                AppLog.Add(LogType.Error, LogModule.App, "Không nâng cấp được mật khẩu người dùng", ex);
             }
         }
 
@@ -455,7 +456,7 @@ namespace STM_KhaiThac_AnNinh.Core
             }
             catch (Exception ex)
             {
-                logger.Error("Không băm lại được mật khẩu người dùng " + user.ID + ": " + ex.Message);
+                AppLog.Add(LogType.Error, LogModule.App, "Không băm lại được mật khẩu người dùng", ex, new { userID = user.ID });
             }
             return true;
         }

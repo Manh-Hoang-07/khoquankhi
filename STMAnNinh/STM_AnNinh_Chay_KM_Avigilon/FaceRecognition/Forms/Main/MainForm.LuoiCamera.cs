@@ -4,6 +4,7 @@ using System.Windows.Forms;
 using STM_AnNinh.Core;
 using STM_AnNinh.Data.Repository;
 using STM_AnNinh.Core.Common;
+using STM_AnNinh.Core.Logging;
 
 namespace STM_AnNinh.Forms.Main
 {
@@ -68,7 +69,7 @@ namespace STM_AnNinh.Forms.Main
             {
                 tableLLayoutPanelCam.ResumeLayout(true);
             }
-            Configuration.logger.Information("Dựng lưới video " + soHang + " hàng x " + soCot + " cột");
+            AppLog.Add(LogType.Info, LogModule.UI, "Dựng lưới video hàng x cột", data: new { soHang = soHang, soCot = soCot });
         }
 
         /// <summary>

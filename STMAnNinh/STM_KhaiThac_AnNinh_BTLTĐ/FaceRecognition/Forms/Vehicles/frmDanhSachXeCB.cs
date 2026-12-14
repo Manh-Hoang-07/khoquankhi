@@ -24,6 +24,7 @@ using STM_KhaiThac_AnNinh.Controls.Dialogs;
 using STM_KhaiThac_AnNinh.Core.Security;
 using STM_KhaiThac_AnNinh.Core.Ui;
 using STM_KhaiThac_AnNinh.Core.Common;
+using STM_KhaiThac_AnNinh.Core.Logging;
 
 
 namespace STM_KhaiThac_AnNinh.Forms.Vehicles
@@ -162,9 +163,9 @@ namespace STM_KhaiThac_AnNinh.Forms.Vehicles
 
                     if (checkStatus == 0)
                     {
-                        Configuration.logger.Information("Them bien so den: " + frm.PlateNumber);
+                        AppLog.Add(LogType.Info, LogModule.UI, "Them bien so den", data: new { plateNumber = frm.PlateNumber });
                     }
-                    else Configuration.logger.Information("Them bien so dac biet: " + frm.PlateNumber);
+                    else AppLog.Add(LogType.Info, LogModule.UI, "Them bien so dac biet", data: new { plateNumber = frm.PlateNumber });
                 }            
             }
         }
@@ -309,9 +310,9 @@ namespace STM_KhaiThac_AnNinh.Forms.Vehicles
                             btnFind_Click(null, null);
                             if (checkStatus == 0)
                             {
-                                Configuration.logger.Information("Sua bien so den: " + frm.PlateNumber);
+                                AppLog.Add(LogType.Info, LogModule.UI, "Sua bien so den", data: new { plateNumber = frm.PlateNumber });
                             }
-                            else Configuration.logger.Information("Sua bien so dac biet: " + frm.PlateNumber);
+                            else AppLog.Add(LogType.Info, LogModule.UI, "Sua bien so dac biet", data: new { plateNumber = frm.PlateNumber });
                         }
                     }
                 }
@@ -336,9 +337,9 @@ namespace STM_KhaiThac_AnNinh.Forms.Vehicles
                             btnFind_Click(null, null);
                             if (checkStatus == 0)
                             {
-                                Configuration.logger.Information("Xoa bien so den: " + vehicle.PlateNumber);
+                                AppLog.Add(LogType.Info, LogModule.UI, "Xoa bien so den", data: new { plateNumber = vehicle.PlateNumber });
                             }
-                            else Configuration.logger.Information("Xoa bien so dac biet: " + vehicle.PlateNumber);
+                            else AppLog.Add(LogType.Info, LogModule.UI, "Xoa bien so dac biet", data: new { plateNumber = vehicle.PlateNumber });
                         }
                     }
                 }
@@ -552,7 +553,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Vehicles
             catch (Exception ex)
             {
                 MessageBox.Show(ex.ToString());
-                Configuration.logger.Error(ex.ToString());
+                AppLog.Add(LogType.Error, LogModule.UI, "Lỗi trong btnFind_Click", ex);
             }
 
         }
@@ -592,7 +593,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Vehicles
             }
             catch (Exception ex)
             {
-                Configuration.logger.Error(ex.ToString());
+                AppLog.Add(LogType.Error, LogModule.UI, "Lỗi trong timerTaiDuLieu_Tick", ex);
             }
         }
 
@@ -642,7 +643,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Vehicles
             }
             catch (Exception ex)
             {
-                Configuration.logger.Error(ex.ToString());
+                AppLog.Add(LogType.Error, LogModule.UI, "Lỗi trong taiDuLieuTuSQL_Worker_RunWorkerCompleted", ex);
             }
         }
 
@@ -768,7 +769,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Vehicles
             catch (Exception ex)
             {
                 MessageBox.Show(ex.ToString());
-                Configuration.logger.Error(ex.ToString());
+                AppLog.Add(LogType.Error, LogModule.UI, "Lỗi trong rebindGridForPageChangeCore", ex);
             }
         }
 

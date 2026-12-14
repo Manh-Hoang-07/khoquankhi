@@ -9,6 +9,7 @@ using STM_AnNinh.Core.Reports;
 using STM_AnNinh.Models.Users;
 using STM_AnNinh.Forms.Reports.Common;
 using STM_AnNinh.Core.Common;
+using STM_AnNinh.Core.Logging;
 
 namespace STM_AnNinh.Forms.Main
 {
@@ -82,7 +83,7 @@ namespace STM_AnNinh.Forms.Main
             }
             catch (Exception ex)
             {
-                Configuration.logger.Error("Mở báo cáo: " + ex);
+                AppLog.Add(LogType.Error, LogModule.UI, "Mở báo cáo", ex);
                 MessageBox.Show(this, ex.Message, StaticPool.Information, MessageBoxButtons.OK, MessageBoxIcon.Warning);
             }
         }

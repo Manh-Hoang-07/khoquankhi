@@ -8,6 +8,7 @@ using System.Net.Sockets;
 using System.Text;
 using System.Threading;
 using STM_AnNinh.Core;
+using STM_AnNinh.Core.Logging;
 
 namespace STM_AnNinh.Cameras.Support
 {
@@ -77,7 +78,7 @@ namespace STM_AnNinh.Cameras.Support
                 lock (relay.dsPhien) phien = relay.dsPhien.ToArray();
                 if (phien.Length == 0) continue;
                 foreach (List<TcpClient> p in phien) Dong(p);
-                Configuration.logger.Information("RTSP qua HTTP " + relay.host + ":" + relay.port + ": đóng " + phien.Length + " phiên để ngắt camera");
+                AppLog.Add(LogType.Info, LogModule.Camera, "RTSP qua HTTP: đóng phiên để ngắt camera", data: new { host = relay.host, port = relay.port, phienLength = phien.Length });
             }
         }
 
@@ -104,7 +105,7 @@ namespace STM_AnNinh.Cameras.Support
                 }
                 catch (Exception ex)
                 {
-                    Configuration.logger.Error("RTSP qua HTTP " + host + ":" + port + " ngừng nhận kết nối: " + ex.Message);
+                    AppLog.Add(LogType.Error, LogModule.Camera, "RTSP qua HTTP ngừng nhận kết nối", ex, new { host = host, port = port });
                     return;
                 }
             }
@@ -130,7 +131,7 @@ namespace STM_AnNinh.Cameras.Support
             catch (Exception ex)
             {
                 // một trong hai đầu đóng kết nối cũng rơi vào đây
-                Configuration.logger.Information("RTSP qua HTTP " + host + ":" + port + " đóng kết nối: " + ex.Message);
+                AppLog.Add(LogType.Info, LogModule.Camera, "RTSP qua HTTP đóng kết nối", data: new { host = host, port = port, error = ex.Message });
             }
             finally
             {
@@ -176,7 +177,7 @@ namespace STM_AnNinh.Cameras.Support
                 }
                 catch (IOException) { } // không trả lời / ngắt ngang: không phải cổng RTSP
                 kieu = Encoding.ASCII.GetString(buf, 0, n) == "RTSP/" ? 1 : 2;
-                Configuration.logger.Information("Camera " + host + ":" + port + (kieu == 1 ? " nhận RTSP trực tiếp" : " dùng RTSP qua HTTP"));
+                AppLog.Add(LogType.Info, LogModule.Camera, "Chọn cách nhận RTSP", data: new { host = host, port = port, mode = kieu == 1 ? "trực tiếp" : "qua HTTP" });
                 return kieu;
             }
             finally
@@ -274,7 +275,7 @@ namespace STM_AnNinh.Cameras.Support
                 }
                 catch (Exception ex)
                 {
-                    Configuration.logger.Information("RTSP " + host + ":" + port + " ngừng nhận từ camera: " + ex.Message);
+                    AppLog.Add(LogType.Info, LogModule.Camera, "RTSP ngừng nhận từ camera", data: new { host = host, port = port, error = ex.Message });
                 }
                 finally { hangDoi.CompleteAdding(); }
             });

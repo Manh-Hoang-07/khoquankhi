@@ -7,6 +7,7 @@ using STM_AnNinh.Forms.Main;
 using STM_AnNinh.Core.Startup;
 using STM_AnNinh.Core.Stores;
 using STM_AnNinh.Core.Common;
+using STM_AnNinh.Core.Logging;
 
 namespace STM_AnNinh
 {
@@ -45,7 +46,8 @@ namespace STM_AnNinh
         [STAThread]
         static void Main()
         {
-            StaticPool.SaveToLogFile("**************** START ****************");
+            AppLog.Init();
+            AppLog.Add(LogType.Info, LogModule.App, "Khởi động chương trình", data: new { version = Application.ProductVersion, machine = Environment.MachineName });
 
             // Ngôn ngữ giao diện: nạp ngôn ngữ đã lưu NGAY ĐẦU chương trình và đặt cho mọi luồng.
             // Trước đây chỉ nạp khi mở MainForm, nên các cửa sổ hiện trước (đăng ký bản quyền, cấu hình CSDL, đếm ngược)
@@ -61,7 +63,7 @@ namespace STM_AnNinh
             }
             catch (Exception ex)
             {
-                StaticPool.SaveToLogFile("Không nạp được ngôn ngữ: " + ex.Message);
+                AppLog.Add(LogType.Warning, LogModule.App, "Không nạp được ngôn ngữ", ex);
             }
 
             // Add the event handler for handling UI thread exceptions to the event.
@@ -127,7 +129,7 @@ namespace STM_AnNinh
 
                                 // Đọc connection.json (lần đầu chuyển từ configFile\database.config), kiểm tra kết nối,
                                 // tự tạo / nâng cấp CSDL theo version, đăng ký máy xử lý. Thiếu/lỗi thì mở form cấu hình CSDL.
-                                StaticPool.SaveToLogFile("DatabaseBootstrap");
+                                AppLog.Add(LogType.Info, LogModule.Db, "Kiểm tra, nâng cấp CSDL (DatabaseBootstrap)");
                                 if (DatabaseBootstrap.Run())
                                 {
                                     StaticPool.LoadLicense();
@@ -136,7 +138,7 @@ namespace STM_AnNinh
                                 }
                                 else
                                 {
-                                    StaticPool.SaveToLogFile("DatabaseBootstrap: người dùng hủy hoặc CSDL không dùng được, thoát");
+                                    AppLog.Add(LogType.Warning, LogModule.Db, "Người dùng hủy hoặc CSDL không dùng được, thoát");
                                     Application.Exit();
                                 }
                             }
@@ -155,21 +157,22 @@ namespace STM_AnNinh
                     }
                 }
             }
-            catch (Exception)
+            catch (Exception ex)
             {
-                // lỗi khởi động không được báo ra ngoài, chương trình chỉ thoát
+                // lỗi khởi động không báo ra màn hình, chương trình chỉ thoát
+                AppLog.Add(LogType.Fatal, LogModule.App, "Khởi động lỗi, chương trình thoát", ex);
             }
         }
 
         static void CurrentDomain_UnhandledException(object sender, UnhandledExceptionEventArgs e)
         {
             Exception ex = (Exception)e.ExceptionObject;
-            StaticPool.SaveToLogFile_AppUnhandle(ex.Message + "\n" + ex.StackTrace);
+            AppLog.Add(LogType.Fatal, LogModule.App, "Lỗi không được bắt, chương trình sập", ex);
         }
 
         public static void Application_ThreadException(object sender, ThreadExceptionEventArgs e)
         {
-            StaticPool.SaveToLogFile_AppUnhandle(e.Exception.Message + "\n" + e.Exception.StackTrace);
+            AppLog.Add(LogType.Error, LogModule.UI, "Lỗi không được bắt trên luồng giao diện", e.Exception);
         }
     }
 }

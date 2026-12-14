@@ -19,6 +19,7 @@ using System.Threading.Tasks;
 using System.Windows.Forms;
 using STM_AnNinh.Core;
 using STM_AnNinh.Core.Common;
+using STM_AnNinh.Core.Logging;
 
 namespace STM_AnNinh.Integration.Api
 {
@@ -41,7 +42,7 @@ namespace STM_AnNinh.Integration.Api
             }
             catch (Exception ex)
             {
-                Configuration.logger.Error(ex.ToString());
+                AppLog.Add(LogType.Error, LogModule.Api, "Lỗi trong Video0", ex);
                 context.Response.SendResponse("co loi");
                 return (context);
             }
@@ -61,7 +62,7 @@ namespace STM_AnNinh.Integration.Api
             }
             catch (Exception ex)
             {
-                Configuration.logger.Error(ex.ToString());
+                AppLog.Add(LogType.Error, LogModule.Api, "Lỗi trong Video1", ex);
                 context.Response.SendResponse("co loi");
                 return (context);
             }
@@ -82,7 +83,7 @@ namespace STM_AnNinh.Integration.Api
             }
             catch (Exception ex)
             {
-                Configuration.logger.Error(ex.ToString());
+                AppLog.Add(LogType.Error, LogModule.Api, "Lỗi trong Video2", ex);
                 context.Response.SendResponse("co loi");
                 return (context);
             }
@@ -103,7 +104,7 @@ namespace STM_AnNinh.Integration.Api
             }
             catch (Exception ex)
             {
-                Configuration.logger.Error(ex.ToString());
+                AppLog.Add(LogType.Error, LogModule.Api, "Lỗi trong Video3", ex);
                 context.Response.SendResponse("co loi");
                 return (context);
             }
@@ -124,7 +125,7 @@ namespace STM_AnNinh.Integration.Api
             }
             catch (Exception ex)
             {
-                Configuration.logger.Error(ex.ToString());
+                AppLog.Add(LogType.Error, LogModule.Api, "Lỗi trong Video4", ex);
                 context.Response.SendResponse("co loi");
                 return (context);
             }
@@ -145,7 +146,7 @@ namespace STM_AnNinh.Integration.Api
             }
             catch (Exception ex)
             {
-                Configuration.logger.Error(ex.ToString());
+                AppLog.Add(LogType.Error, LogModule.Api, "Lỗi trong Video5", ex);
                 context.Response.SendResponse("co loi");
                 return (context);
             }
@@ -166,7 +167,7 @@ namespace STM_AnNinh.Integration.Api
             }
             catch (Exception ex)
             {
-                Configuration.logger.Error(ex.ToString());
+                AppLog.Add(LogType.Error, LogModule.Api, "Lỗi trong Video6", ex);
                 context.Response.SendResponse("co loi");
                 return (context);
             }
@@ -187,7 +188,7 @@ namespace STM_AnNinh.Integration.Api
             }
             catch (Exception ex)
             {
-                Configuration.logger.Error(ex.ToString());
+                AppLog.Add(LogType.Error, LogModule.Api, "Lỗi trong Video7", ex);
                 context.Response.SendResponse("co loi");
                 return (context);
             }
@@ -208,7 +209,7 @@ namespace STM_AnNinh.Integration.Api
             }
             catch (Exception ex)
             {
-                Configuration.logger.Error(ex.ToString());
+                AppLog.Add(LogType.Error, LogModule.Api, "Lỗi trong Video8", ex);
                 context.Response.SendResponse("co loi");
                 return (context);
             }
@@ -229,7 +230,7 @@ namespace STM_AnNinh.Integration.Api
             }
             catch (Exception ex)
             {
-                Configuration.logger.Error(ex.ToString());
+                AppLog.Add(LogType.Error, LogModule.Api, "Lỗi trong Video9", ex);
                 context.Response.SendResponse("co loi");
                 return (context);
             }
@@ -250,7 +251,7 @@ namespace STM_AnNinh.Integration.Api
             }
             catch (Exception ex)
             {
-                Configuration.logger.Error(ex.ToString());
+                AppLog.Add(LogType.Error, LogModule.Api, "Lỗi trong Video10", ex);
                 context.Response.SendResponse("co loi");
                 return (context);
             }
@@ -271,7 +272,7 @@ namespace STM_AnNinh.Integration.Api
             }
             catch (Exception ex)
             {
-                Configuration.logger.Error(ex.ToString());
+                AppLog.Add(LogType.Error, LogModule.Api, "Lỗi trong Video11", ex);
                 context.Response.SendResponse("co loi");
                 return (context);
             }
@@ -292,7 +293,7 @@ namespace STM_AnNinh.Integration.Api
             }
             catch (Exception ex)
             {
-                Configuration.logger.Error(ex.ToString());
+                AppLog.Add(LogType.Error, LogModule.Api, "Lỗi trong Video12", ex);
                 context.Response.SendResponse("co loi");
                 return (context);
             }
@@ -312,7 +313,7 @@ namespace STM_AnNinh.Integration.Api
             }
             catch (Exception ex)
             {
-                Configuration.logger.Error(ex.ToString());
+                AppLog.Add(LogType.Error, LogModule.Api, "Lỗi trong Video13", ex);
                 context.Response.SendResponse("co loi");
                 return (context);
             }
@@ -332,7 +333,7 @@ namespace STM_AnNinh.Integration.Api
             }
             catch (Exception ex)
             {
-                Configuration.logger.Error(ex.ToString());
+                AppLog.Add(LogType.Error, LogModule.Api, "Lỗi trong Video14", ex);
                 context.Response.SendResponse("co loi");
                 return (context);
             }
@@ -352,7 +353,7 @@ namespace STM_AnNinh.Integration.Api
             }
             catch (Exception ex)
             {
-                Configuration.logger.Error(ex.ToString());
+                AppLog.Add(LogType.Error, LogModule.Api, "Lỗi trong Video15", ex);
                 context.Response.SendResponse("co loi");
                 return (context);
             }
@@ -372,7 +373,7 @@ namespace STM_AnNinh.Integration.Api
             }
             catch (Exception ex)
             {
-                Configuration.logger.Error(ex.ToString());
+                AppLog.Add(LogType.Error, LogModule.Api, "Lỗi trong Video16", ex);
                 context.Response.SendResponse("co loi");
                 return (context);
             }
@@ -392,7 +393,7 @@ namespace STM_AnNinh.Integration.Api
             }
             catch (Exception ex)
             {
-                Configuration.logger.Error(ex.ToString());
+                AppLog.Add(LogType.Error, LogModule.Api, "Lỗi trong Video17", ex);
                 context.Response.SendResponse("co loi");
                 return (context);
             }
@@ -412,7 +413,7 @@ namespace STM_AnNinh.Integration.Api
             }
             catch (Exception ex)
             {
-                Configuration.logger.Error(ex.ToString());
+                AppLog.Add(LogType.Error, LogModule.Api, "Lỗi trong Video18", ex);
                 context.Response.SendResponse("co loi");
                 return (context);
             }
@@ -432,7 +433,7 @@ namespace STM_AnNinh.Integration.Api
             }
             catch (Exception ex)
             {
-                Configuration.logger.Error(ex.ToString());
+                AppLog.Add(LogType.Error, LogModule.Api, "Lỗi trong Video19", ex);
                 context.Response.SendResponse("co loi");
                 return (context);
             }
@@ -452,7 +453,7 @@ namespace STM_AnNinh.Integration.Api
             }
             catch (Exception ex)
             {
-                Configuration.logger.Error(ex.ToString());
+                AppLog.Add(LogType.Error, LogModule.Api, "Lỗi trong Video20", ex);
                 context.Response.SendResponse("co loi");
                 return (context);
             }
@@ -477,7 +478,7 @@ namespace STM_AnNinh.Integration.Api
             }
             catch (Exception ex)
             {
-                Configuration.logger.Error(ex.ToString());
+                AppLog.Add(LogType.Error, LogModule.Api, "Lỗi trong XuLyFileAnhGuiVe", ex);
             }
         }
         private void XuLyVideoGuiVe(DayDuLieuVeTrungTam request)
@@ -493,7 +494,7 @@ namespace STM_AnNinh.Integration.Api
             }
             catch (Exception ex)
             {
-                Configuration.logger.Error(ex.ToString());
+                AppLog.Add(LogType.Error, LogModule.Api, "Lỗi trong XuLyVideoGuiVe", ex);
             }
         }
 
@@ -521,7 +522,7 @@ namespace STM_AnNinh.Integration.Api
             }
             catch (Exception ex)
             {
-                Configuration.logger.Error(ex.ToString());
+                AppLog.Add(LogType.Error, LogModule.Api, "Lỗi trong CapNhatDuLieuGuiVe", ex);
             }
         }
 
@@ -541,7 +542,7 @@ namespace STM_AnNinh.Integration.Api
             }
             catch (Exception ex)
             {
-                Configuration.logger.Error(ex.ToString());
+                AppLog.Add(LogType.Error, LogModule.Api, "Lỗi trong BienSo1", ex);
                 context.Response.SendResponse("co loi");
                 return (context);
             }
@@ -561,7 +562,7 @@ namespace STM_AnNinh.Integration.Api
             }
             catch (Exception ex)
             {
-                Configuration.logger.Error(ex.ToString());
+                AppLog.Add(LogType.Error, LogModule.Api, "Lỗi trong BienSo2", ex);
                 context.Response.SendResponse("co loi");
                 return (context);
             }
@@ -581,7 +582,7 @@ namespace STM_AnNinh.Integration.Api
             }
             catch (Exception ex)
             {
-                Configuration.logger.Error(ex.ToString());
+                AppLog.Add(LogType.Error, LogModule.Api, "Lỗi trong BienSo3", ex);
                 context.Response.SendResponse("co loi");
                 return (context);
             }
@@ -601,7 +602,7 @@ namespace STM_AnNinh.Integration.Api
             }
             catch (Exception ex)
             {
-                Configuration.logger.Error(ex.ToString());
+                AppLog.Add(LogType.Error, LogModule.Api, "Lỗi trong BienSo4", ex);
                 context.Response.SendResponse("co loi");
                 return (context);
             }
@@ -621,7 +622,7 @@ namespace STM_AnNinh.Integration.Api
             }
             catch (Exception ex)
             {
-                Configuration.logger.Error(ex.ToString());
+                AppLog.Add(LogType.Error, LogModule.Api, "Lỗi trong BienSo5", ex);
                 context.Response.SendResponse("co loi");
                 return (context);
             }
@@ -641,7 +642,7 @@ namespace STM_AnNinh.Integration.Api
             }
             catch (Exception ex)
             {
-                Configuration.logger.Error(ex.ToString());
+                AppLog.Add(LogType.Error, LogModule.Api, "Lỗi trong BienSo6", ex);
                 context.Response.SendResponse("co loi");
                 return (context);
             }
@@ -661,7 +662,7 @@ namespace STM_AnNinh.Integration.Api
             }
             catch (Exception ex)
             {
-                Configuration.logger.Error(ex.ToString());
+                AppLog.Add(LogType.Error, LogModule.Api, "Lỗi trong BienSo7", ex);
                 context.Response.SendResponse("co loi");
                 return (context);
             }
@@ -681,7 +682,7 @@ namespace STM_AnNinh.Integration.Api
             }
             catch (Exception ex)
             {
-                Configuration.logger.Error(ex.ToString());
+                AppLog.Add(LogType.Error, LogModule.Api, "Lỗi trong BienSo8", ex);
                 context.Response.SendResponse("co loi");
                 return (context);
             }
@@ -701,7 +702,7 @@ namespace STM_AnNinh.Integration.Api
             }
             catch (Exception ex)
             {
-                Configuration.logger.Error(ex.ToString());
+                AppLog.Add(LogType.Error, LogModule.Api, "Lỗi trong BienSo9", ex);
                 context.Response.SendResponse("co loi");
                 return (context);
             }
@@ -721,7 +722,7 @@ namespace STM_AnNinh.Integration.Api
             }
             catch (Exception ex)
             {
-                Configuration.logger.Error(ex.ToString());
+                AppLog.Add(LogType.Error, LogModule.Api, "Lỗi trong BienSo10", ex);
                 context.Response.SendResponse("co loi");
                 return (context);
             }
@@ -742,7 +743,7 @@ namespace STM_AnNinh.Integration.Api
             }
             catch (Exception ex)
             {
-                Configuration.logger.Error(ex.ToString());
+                AppLog.Add(LogType.Error, LogModule.Api, "Lỗi trong BienSo11", ex);
                 context.Response.SendResponse("co loi");
                 return (context);
             }
@@ -762,7 +763,7 @@ namespace STM_AnNinh.Integration.Api
             }
             catch (Exception ex)
             {
-                Configuration.logger.Error(ex.ToString());
+                AppLog.Add(LogType.Error, LogModule.Api, "Lỗi trong BienSo12", ex);
                 context.Response.SendResponse("co loi");
                 return (context);
             }
@@ -782,7 +783,7 @@ namespace STM_AnNinh.Integration.Api
             }
             catch (Exception ex)
             {
-                Configuration.logger.Error(ex.ToString());
+                AppLog.Add(LogType.Error, LogModule.Api, "Lỗi trong BienSo13", ex);
                 context.Response.SendResponse("co loi");
                 return (context);
             }
@@ -802,7 +803,7 @@ namespace STM_AnNinh.Integration.Api
             }
             catch (Exception ex)
             {
-                Configuration.logger.Error(ex.ToString());
+                AppLog.Add(LogType.Error, LogModule.Api, "Lỗi trong BienSo14", ex);
                 context.Response.SendResponse("co loi");
                 return (context);
             }
@@ -822,7 +823,7 @@ namespace STM_AnNinh.Integration.Api
             }
             catch (Exception ex)
             {
-                Configuration.logger.Error(ex.ToString());
+                AppLog.Add(LogType.Error, LogModule.Api, "Lỗi trong BienSo15", ex);
                 context.Response.SendResponse("co loi");
                 return (context);
             }
@@ -842,7 +843,7 @@ namespace STM_AnNinh.Integration.Api
             }
             catch (Exception ex)
             {
-                Configuration.logger.Error(ex.ToString());
+                AppLog.Add(LogType.Error, LogModule.Api, "Lỗi trong BienSo16", ex);
                 context.Response.SendResponse("co loi");
                 return (context);
             }
@@ -899,7 +900,7 @@ namespace STM_AnNinh.Integration.Api
             }
             catch (Exception ex)
             {
-                Configuration.logger.Error(ex.ToString());
+                AppLog.Add(LogType.Error, LogModule.Api, "Lỗi trong XuLyDuLieuBienSoGuiVe", ex);
             }
         }
 
@@ -922,7 +923,7 @@ namespace STM_AnNinh.Integration.Api
             }
             catch (Exception ex)
             {
-                Configuration.logger.Error(ex.ToString());
+                AppLog.Add(LogType.Error, LogModule.Api, "Lỗi trong KTThoiGianUpdate", ex);
                 context.Response.SendResponse("co loi");
                 return (context);
             }

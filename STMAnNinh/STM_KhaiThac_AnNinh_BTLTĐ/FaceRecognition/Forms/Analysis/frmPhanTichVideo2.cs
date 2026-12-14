@@ -25,6 +25,7 @@ using Win32 = STM_KhaiThac_AnNinh.Core.Common.Win32;
 using STM_KhaiThac_AnNinh.Core.Ui;
 using STM_KhaiThac_AnNinh.Forms.Reports.Face;
 using STM_KhaiThac_AnNinh.Core.Common;
+using STM_KhaiThac_AnNinh.Core.Logging;
 
 namespace STM_KhaiThac_AnNinh.Forms.Analysis
 {
@@ -91,7 +92,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Analysis
             }
             catch (Exception ex)
             {
-                Configuration.logger.Error(ex.ToString());
+                AppLog.Add(LogType.Error, LogModule.UI, "Lỗi trong connectSFTP_Server", ex);
             }
         }
 
@@ -184,7 +185,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Analysis
             }
             catch (Exception ex)
             {
-                Configuration.logger.Error(ex.ToString());
+                AppLog.Add(LogType.Error, LogModule.UI, "Lỗi trong btnMoVideo_Click", ex);
             }
         }
 
@@ -236,7 +237,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Analysis
                 }
                 catch (Exception ex)
                 {
-                    Configuration.logger.Error(ex.ToString());
+                    AppLog.Add(LogType.Error, LogModule.UI, "Lỗi trong khuonMatWorker1_DoWork", ex);
                 }
             }
         }
@@ -337,7 +338,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Analysis
                         }
                         catch (Exception ex)
                         {
-                            Configuration.logger.Error(ex.ToString());
+                            AppLog.Add(LogType.Error, LogModule.UI, "Lỗi trong timerKM1_Tick", ex);
                         }
 
                     }
@@ -386,7 +387,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Analysis
                 }
                 catch (Exception ex)
                 {
-                    Configuration.logger.Error(ex.ToString());
+                    AppLog.Add(LogType.Error, LogModule.UI, "Lỗi trong khuonMatWorker2_DoWork", ex);
                 }
             }
         }
@@ -410,7 +411,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Analysis
                 }
                 catch (Exception ex)
                 {
-                    Configuration.logger.Error(ex.ToString());
+                    AppLog.Add(LogType.Error, LogModule.UI, "Lỗi trong khuonMatWorker3_DoWork", ex);
                 }
             }
         }
@@ -434,7 +435,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Analysis
                 }
                 catch (Exception ex)
                 {
-                    Configuration.logger.Error(ex.ToString());
+                    AppLog.Add(LogType.Error, LogModule.UI, "Lỗi trong khuonMatWorker4_DoWork", ex);
                 }
             }
         }
@@ -458,7 +459,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Analysis
                 }
                 catch (Exception ex)
                 {
-                    Configuration.logger.Error(ex.ToString());
+                    AppLog.Add(LogType.Error, LogModule.UI, "Lỗi trong khuonMatWorker5_DoWork", ex);
                 }
             }
         }
@@ -482,7 +483,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Analysis
                 }
                 catch (Exception ex)
                 {
-                    Configuration.logger.Error(ex.ToString());
+                    AppLog.Add(LogType.Error, LogModule.UI, "Lỗi trong khuonMatWorker6_DoWork", ex);
                 }
             }
         }
@@ -506,7 +507,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Analysis
                 }
                 catch (Exception ex)
                 {
-                    Configuration.logger.Error(ex.ToString());
+                    AppLog.Add(LogType.Error, LogModule.UI, "Lỗi trong khuonMatWorker7_DoWork", ex);
                 }
             }
         }
@@ -530,7 +531,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Analysis
                 }
                 catch (Exception ex)
                 {
-                    Configuration.logger.Error(ex.ToString());
+                    AppLog.Add(LogType.Error, LogModule.UI, "Lỗi trong khuonMatWorker8_DoWork", ex);
                 }
             }
         }
@@ -554,7 +555,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Analysis
                 }
                 catch (Exception ex)
                 {
-                    Configuration.logger.Error(ex.ToString());
+                    AppLog.Add(LogType.Error, LogModule.UI, "Lỗi trong khuonMatWorker9_DoWork", ex);
                 }
             }
         }
@@ -578,7 +579,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Analysis
                 }
                 catch (Exception ex)
                 {
-                    Configuration.logger.Error(ex.ToString());
+                    AppLog.Add(LogType.Error, LogModule.UI, "Lỗi trong khuonMatWorker10_DoWork", ex);
                 }
             }
         }
@@ -676,7 +677,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Analysis
             }
             catch (Exception ex)
             {
-                Configuration.logger.Error(ex.ToString());
+                AppLog.Add(LogType.Error, LogModule.UI, "Lỗi trong SendVectorCanDoiChieuElastic", ex);
 
             }
         }
@@ -851,7 +852,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Analysis
             }
             catch (Exception ex)
             {
-                Configuration.logger.Error(ex.ToString());
+                AppLog.Add(LogType.Error, LogModule.UI, "Lỗi trong timerStart_Tick", ex);
             }
         }
 

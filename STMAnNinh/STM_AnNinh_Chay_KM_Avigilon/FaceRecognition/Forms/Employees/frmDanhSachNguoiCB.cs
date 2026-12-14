@@ -24,6 +24,7 @@ using STM_AnNinh.Forms.Records.Schedules;
 using STM_AnNinh.Forms.Records.Sites;
 using STM_AnNinh.Core.Common;
 using STM_AnNinh.Models.Settings;
+using STM_AnNinh.Core.Logging;
 
 namespace STM_AnNinh.Forms.Employees
 {
@@ -445,7 +446,7 @@ namespace STM_AnNinh.Forms.Employees
             catch (Exception ex)
             {
                 MessageBox.Show(ex.ToString());
-                Configuration.logger.Error(ex.ToString());
+                AppLog.Add(LogType.Error, LogModule.UI, "Lỗi trong btnFind_Click", ex);
             }
         }
 
@@ -492,7 +493,7 @@ namespace STM_AnNinh.Forms.Employees
             }
             catch (Exception ex)
             {
-                Configuration.logger.Error(ex.ToString());
+                AppLog.Add(LogType.Error, LogModule.UI, "Lỗi trong hienNhanVienMoiThem", ex);
             }
         }
 
@@ -556,7 +557,7 @@ namespace STM_AnNinh.Forms.Employees
             }
             catch (Exception ex)
             {
-                Configuration.logger.Error(ex.ToString());
+                AppLog.Add(LogType.Error, LogModule.UI, "Lỗi trong hienNhanVienSua", ex);
             }
         }
 
@@ -624,7 +625,7 @@ namespace STM_AnNinh.Forms.Employees
             catch (Exception ex)
             {
                 MessageBox.Show(ex.ToString());
-                Configuration.logger.Error(ex.ToString());
+                AppLog.Add(LogType.Error, LogModule.UI, "Lỗi trong rebindGridForPageChange", ex);
             }
         }
 
@@ -760,7 +761,7 @@ namespace STM_AnNinh.Forms.Employees
             }
             catch (Exception ex)
             {
-                Configuration.logger.Error(ex.ToString());
+                AppLog.Add(LogType.Error, LogModule.UI, "Lỗi trong taiDuLieuTuSQL_Worker_RunWorkerCompleted", ex);
             }
         }
 
@@ -838,7 +839,7 @@ namespace STM_AnNinh.Forms.Employees
             }
             catch (Exception ex)
             {
-                Configuration.logger.Error(ex.ToString());
+                AppLog.Add(LogType.Error, LogModule.UI, "Lỗi trong btnKhoaNhanVien_Click", ex);
             }
         }
 
@@ -896,7 +897,7 @@ namespace STM_AnNinh.Forms.Employees
             }
             catch (Exception ex)
             {
-                Configuration.logger.Error(ex.ToString());
+                AppLog.Add(LogType.Error, LogModule.UI, "Lỗi trong btnGioiHanMoCua_Click", ex);
             }
         }
 
@@ -960,7 +961,7 @@ namespace STM_AnNinh.Forms.Employees
             }
             catch (Exception ex)
             {
-                Configuration.logger.Error(ex.ToString());
+                AppLog.Add(LogType.Error, LogModule.UI, "Lỗi trong btnChonLichMoCua_Click", ex);
             }
         }
 
@@ -1128,7 +1129,7 @@ namespace STM_AnNinh.Forms.Employees
             }
             catch (Exception ex)
             {
-                Configuration.logger.Error(ex.ToString());
+                AppLog.Add(LogType.Error, LogModule.UI, "Lỗi trong btnDongBoElastic_Click", ex);
             }
         }
 
@@ -1155,7 +1156,7 @@ namespace STM_AnNinh.Forms.Employees
                                 string fileanh = listTTKMs[i].fileAnh;
                                 if (fileanh != "" && File.Exists(fileanh + "DacDiemAI"))
                                 {
-                                    Configuration.logger.Information("Dongbo ES: " + fileanh + "DacDiemAI");
+                                    AppLog.Add(LogType.Info, LogModule.UI, "Dongbo ES: DacDiemAI", data: new { fileanh = fileanh });
                                     countFileAnh++;
                                     AppState.configs.ThemDuLieuDoiTuongVaoElastic(fileanh, iddoituong, tendoituong);
                                 }
@@ -1168,7 +1169,7 @@ namespace STM_AnNinh.Forms.Employees
             }
             catch (Exception ex)
             {
-                Configuration.logger.Error(ex.ToString());
+                AppLog.Add(LogType.Error, LogModule.UI, "Lỗi trong DongBoDuLieuDoiTuongVaoElastic", ex);
             }
         }
 
@@ -1216,7 +1217,7 @@ namespace STM_AnNinh.Forms.Employees
             }
             catch (Exception ex)
             {
-                Configuration.logger.Error(ex.ToString());
+                AppLog.Add(LogType.Error, LogModule.UI, "Lỗi trong btnDoiTenNhom_Click", ex);
             }
         }
     }

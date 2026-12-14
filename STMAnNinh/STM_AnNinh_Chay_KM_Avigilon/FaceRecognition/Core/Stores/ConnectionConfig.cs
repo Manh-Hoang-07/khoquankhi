@@ -7,6 +7,7 @@ using Newtonsoft.Json.Linq;
 using Pg;
 using STM_AnNinh.Data.Repository;
 using STM_AnNinh.Core.Common;
+using STM_AnNinh.Core.Logging;
 
 namespace STM_AnNinh.Core.Stores
 {
@@ -114,7 +115,7 @@ namespace STM_AnNinh.Core.Stores
             }
             catch (Exception ex)
             {
-                Configuration.logger.Error("Không giải mã được mật khẩu trong connection.json (file chép từ máy khác?): " + ex.Message);
+                AppLog.Add(LogType.Error, LogModule.Db, "Không giải mã được mật khẩu trong connection.json (file chép từ máy khác?)", ex);
                 return "";
             }
         }
@@ -234,11 +235,11 @@ namespace STM_AnNinh.Core.Stores
                 if (!File.Exists(old)) return;
                 Directory.CreateDirectory(Path.GetDirectoryName(FilePath));
                 File.Copy(old, FilePath);
-                Configuration.logger.Information("Đã chép cấu hình kết nối từ " + old + " sang " + FilePath);
+                AppLog.Add(LogType.Info, LogModule.Db, "Đã chép cấu hình kết nối", data: new { from = old, to = FilePath });
             }
             catch (Exception ex)
             {
-                Configuration.logger.Error("Chép cấu hình cũ lỗi: " + ex.Message);
+                AppLog.Add(LogType.Error, LogModule.Db, "Chép cấu hình cũ lỗi", ex);
             }
         }
 
@@ -275,11 +276,11 @@ namespace STM_AnNinh.Core.Stores
                     {
                         File.Copy(FilePath, FilePath + ".bak", true);
                         Save(old);
-                        Configuration.logger.Information("Đã chuyển connection.json sang cấu trúc mới, bản cũ ở " + FilePath + ".bak");
+                        AppLog.Add(LogType.Info, LogModule.Db, "Đã chuyển connection.json sang cấu trúc mới, bản cũ đổi đuôi .bak", data: new { file = FilePath });
                     }
                     catch (Exception ex)
                     {
-                        Configuration.logger.Error("Chưa chuyển được connection.json sang cấu trúc mới: " + ex.Message);
+                        AppLog.Add(LogType.Error, LogModule.Db, "Chưa chuyển được connection.json sang cấu trúc mới", ex);
                     }
                     return old;
                 }
@@ -289,13 +290,13 @@ namespace STM_AnNinh.Core.Stores
                 if (ProtectPlainSecrets(cfg))
                 {
                     try { Save(cfg); }
-                    catch (Exception ex) { Configuration.logger.Error("Không ghi lại được mật khẩu đã mã hóa: " + ex.Message); }
+                    catch (Exception ex) { AppLog.Add(LogType.Error, LogModule.Db, "Không ghi lại được mật khẩu đã mã hóa", ex); }
                 }
                 return cfg;
             }
             catch (Exception ex)
             {
-                Configuration.logger.Error("Đọc " + FilePath + " lỗi: " + ex.Message);
+                AppLog.Add(LogType.Error, LogModule.Db, "Đọc file kết nối lỗi", ex, new { file = FilePath });
                 return null;
             }
         }
@@ -479,7 +480,7 @@ namespace STM_AnNinh.Core.Stores
             }
             catch (Exception ex)
             {
-                Configuration.logger.Error("Đọc mục machine trong " + AppSettingsPath + " lỗi: " + ex.Message);
+                AppLog.Add(LogType.Error, LogModule.Db, "Đọc mục machine trong lỗi", ex, new { appSettingsPath = AppSettingsPath });
             }
         }
 
@@ -519,7 +520,7 @@ namespace STM_AnNinh.Core.Stores
             string error;
             if (!Configuration.TryLoadDatabaseConfigFile(dbFile, out error))
             {
-                Configuration.logger.Error("Không đọc được " + dbFile + ": " + error);
+                AppLog.Add(LogType.Error, LogModule.Db, "Không đọc được", data: new { dbFile = dbFile, error = error });
                 return null;
             }
 

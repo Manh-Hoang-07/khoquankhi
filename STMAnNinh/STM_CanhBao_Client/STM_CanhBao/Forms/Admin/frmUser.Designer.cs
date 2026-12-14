@@ -233,14 +233,14 @@
             this.lblHint.Name = "lblHint";
             this.lblHint.Size = new System.Drawing.Size(244, 17);
             this.lblHint.TabIndex = 16;
-            this.lblHint.Text = "(chỉ xem, quyền do vai trò quyết định)";
+            this.lblHint.Text = "chỉ xem";
             //
             // lineSectionPermission
             //
             this.lineSectionPermission.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(213)))), ((int)(((byte)(216)))), ((int)(((byte)(222)))));
-            this.lineSectionPermission.Location = new System.Drawing.Point(400, 251);
+            this.lineSectionPermission.Location = new System.Drawing.Point(212, 251);
             this.lineSectionPermission.Name = "lineSectionPermission";
-            this.lineSectionPermission.Size = new System.Drawing.Size(204, 1);
+            this.lineSectionPermission.Size = new System.Drawing.Size(392, 1);
             this.lineSectionPermission.TabIndex = 17;
             //
             // dgvPermissions

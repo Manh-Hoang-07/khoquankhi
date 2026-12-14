@@ -13,6 +13,7 @@ using System.Text;
 using System.Threading.Tasks;
 using STM_CanhBao.Core;
 using STM_CanhBao.Core.Common;
+using STM_CanhBao.Core.Logging;
 
 namespace STM_CanhBao.Integration.Mqtt
 {
@@ -148,7 +149,7 @@ namespace STM_CanhBao.Integration.Mqtt
             catch (Exception ex)
             {
                 //AppState.configs.ErrorLog(ex.ToString());
-                Configuration.logger.Error(ex.ToString());
+                AppLog.Add(LogType.Error, LogModule.Mqtt, "Lỗi trong Start", ex);
             }
         }
 
@@ -167,7 +168,7 @@ namespace STM_CanhBao.Integration.Mqtt
             catch (Exception ex)
             {
                 //   AppState.configs.ErrorLog(ex.ToString());
-                Configuration.logger.Error(ex.ToString());
+                AppLog.Add(LogType.Error, LogModule.Mqtt, "Lỗi trong Stop", ex);
             }
         }
 

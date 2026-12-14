@@ -13,6 +13,7 @@ using MQTTnet.Protocol;
 using STM_AnNinh;
 using STM_AnNinh.Core;
 using STM_AnNinh.Core.Common;
+using STM_AnNinh.Core.Logging;
 
 namespace STM_AnNinh.Integration.Mqtt
 {
@@ -140,7 +141,7 @@ namespace STM_AnNinh.Integration.Mqtt
             }
             catch (Exception ex)
             {
-                Configuration.logger.Error(ex.ToString());
+                AppLog.Add(LogType.Error, LogModule.Mqtt, "Lỗi trong Start", ex);
             }
         }
 
@@ -158,7 +159,7 @@ namespace STM_AnNinh.Integration.Mqtt
             }
             catch (Exception ex)
             {
-                Configuration.logger.Error(ex.ToString());
+                AppLog.Add(LogType.Error, LogModule.Mqtt, "Lỗi trong Stop", ex);
             }
         }
 
@@ -202,7 +203,7 @@ namespace STM_AnNinh.Integration.Mqtt
             }
             catch (Exception ex)
             {
-                Configuration.logger.Error(ex.ToString());
+                AppLog.Add(LogType.Error, LogModule.Mqtt, "Lỗi trong Publish", ex);
             }
         }
 
@@ -212,7 +213,7 @@ namespace STM_AnNinh.Integration.Mqtt
         /// <param name="x">The MQTT client connected event args.</param>
         private void OnPublisherConnected(MqttClientConnectedEventArgs x)
         {
-            Configuration.logger.Information("MQTT publisher đã kết nối " + serverIP + ":" + serverPort);
+            AppLog.Add(LogType.Info, LogModule.Mqtt, "MQTT publisher đã kết nối", data: new { serverIP = serverIP, serverPort = serverPort });
         }
 
         /// <summary>
@@ -221,7 +222,7 @@ namespace STM_AnNinh.Integration.Mqtt
         /// <param name="x">The MQTT client disconnected event args.</param>
         private void OnPublisherDisconnected(MqttClientDisconnectedEventArgs x)
         {
-            Configuration.logger.Warning("MQTT publisher mất kết nối " + serverIP + ":" + serverPort + (x != null && x.Exception != null ? ": " + x.Exception.Message : ""));
+            AppLog.Add(LogType.Warning, LogModule.Mqtt, "MQTT publisher mất kết nối", data: new { server = serverIP, port = serverPort, error = x != null && x.Exception != null ? x.Exception.Message : "" });
         }
 
         /// <summary>

@@ -14,6 +14,7 @@ using STM_AnNinh.Controls.Panels;
 using STM_AnNinh.Forms.Records.Sites;
 using STM_AnNinh.Core.Common;
 using STM_AnNinh.Models.Settings;
+using STM_AnNinh.Core.Logging;
 
 namespace STM_AnNinh.Forms.Employees
 {
@@ -194,7 +195,7 @@ namespace STM_AnNinh.Forms.Employees
                         }
                         catch (Exception ex)
                         {
-                            Configuration.logger.Error(ex.ToString());
+                            AppLog.Add(LogType.Error, LogModule.UI, "Lỗi trong frmRegisterMonthlyTicket_Load", ex);
                         }
                     }
                 }
@@ -244,7 +245,7 @@ namespace STM_AnNinh.Forms.Employees
             catch (Exception ex)
             {
                 MessageBox.Show(ex.ToString());
-                Configuration.logger.Error(ex.ToString());
+                AppLog.Add(LogType.Error, LogModule.UI, "Lỗi trong frmRegisterMonthlyTicket_Load", ex);
             }
         }
         #endregion
@@ -271,7 +272,7 @@ namespace STM_AnNinh.Forms.Employees
             }
             catch (Exception ex)
             {
-                Configuration.logger.Error(ex.ToString());
+                AppLog.Add(LogType.Error, LogModule.UI, "Lỗi trong HienAnhThumbnail", ex);
             }
         }
 
@@ -452,7 +453,7 @@ namespace STM_AnNinh.Forms.Employees
             }
             catch (Exception ex)
             {
-                Configuration.logger.Error(ex.ToString());
+                AppLog.Add(LogType.Error, LogModule.UI, "Lỗi trong btnThemAnhKM_Click", ex);
             }
         }
 
@@ -482,7 +483,7 @@ namespace STM_AnNinh.Forms.Employees
             }
             catch (Exception ex)
             {
-                Configuration.logger.Error(ex.ToString());
+                AppLog.Add(LogType.Error, LogModule.UI, "Lỗi trong dataGridViewKM_CellClick", ex);
             }
         }
 
@@ -545,7 +546,7 @@ namespace STM_AnNinh.Forms.Employees
             }
             catch (Exception ex)
             {
-                Configuration.logger.Error(ex.ToString());
+                AppLog.Add(LogType.Error, LogModule.UI, "Lỗi trong btnSuaAnhKM_Click", ex);
             }
         }
 
@@ -569,7 +570,7 @@ namespace STM_AnNinh.Forms.Employees
             }
             catch (Exception ex)
             {
-                Configuration.logger.Error(ex.ToString());
+                AppLog.Add(LogType.Error, LogModule.UI, "Lỗi trong btnXoaAnhKM_Click", ex);
             }
         }
 
@@ -583,7 +584,7 @@ namespace STM_AnNinh.Forms.Employees
             }
             catch (Exception ex)
             {
-                Configuration.logger.Error(ex.ToString());
+                AppLog.Add(LogType.Error, LogModule.UI, "Lỗi trong hienAnhDangKyNhanh", ex);
             }
         }
 
@@ -607,7 +608,7 @@ namespace STM_AnNinh.Forms.Employees
                     }
                     catch (Exception ex)
                     {
-                        Configuration.logger.Error(ex.ToString());
+                        AppLog.Add(LogType.Error, LogModule.UI, "Lỗi trong btnChonCuaMo_Click", ex);
                     }
                 }
             }

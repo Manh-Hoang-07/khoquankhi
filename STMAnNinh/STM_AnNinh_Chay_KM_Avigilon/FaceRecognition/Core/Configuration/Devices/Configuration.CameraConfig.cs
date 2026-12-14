@@ -28,6 +28,7 @@ using SilverSea.Video.Tools;
 using STM_AnNinh.Data.Repository;
 using STM_AnNinh.Core.Startup;
 using STM_AnNinh.Core.Stores;
+using STM_AnNinh.Core.Logging;
 
 namespace STM_AnNinh.Core
 {
@@ -45,11 +46,11 @@ namespace STM_AnNinh.Core
 
                 var oHienThi = new Dictionary<int, int>();
                 if (!CameraRepository.LoadCameras(db, idMayTinh, cameras, oHienThi))
-                    logger.Error("Không đọc được cấu hình camera từ DB: " + lastDbError);
+                    AppLog.Add(LogType.Error, LogModule.Camera, "Không đọc được cấu hình camera từ DB", data: new { lastDbError = lastDbError });
                 else
                     oHienThiCamera = oHienThi;
                 if (!CameraRepository.LoadIODevices(db, idMayTinh, ioDevices))
-                    logger.Error("Không đọc được cấu hình thiết bị IO từ DB: " + lastDbError);
+                    AppLog.Add(LogType.Error, LogModule.Camera, "Không đọc được cấu hình thiết bị IO từ DB", data: new { lastDbError = lastDbError });
 
                 // Description chỉ dùng cho URL snapshot (chứa "http"). Dữ liệu cũ có thể còn sót
                 // chuỗi mô tả nguồn video (vd "D:\...\TEST.mp4 - [ VideoFile ]") -> xóa rỗng và ghi lại DB cho gọn
@@ -65,17 +66,17 @@ namespace STM_AnNinh.Core
                 }
                 if (daDonDescription)
                 {
-                    logger.Information("Đã xóa Description không phải URL của camera và ghi lại DB");
+                    AppLog.Add(LogType.Info, LogModule.Camera, "Đã xóa Description không phải URL của camera và ghi lại DB");
                     SaveCameraConfigFile();
                 }
 
                 // ghi log nguồn của từng camera để dễ kiểm tra khi camera không chạy (không ghi mật khẩu)
                 for (int i = 0; i < cameras.Count; i++)
-                    logger.Information("Camera " + (i + 1) + ": enable=" + cameras[i].Enable + ", type=" + cameras[i].CameraType + ", source=" + cameras[i].VideoSource);
+                    AppLog.Add(LogType.Info, LogModule.Camera, "Cấu hình camera", data: new { cameraNo = (i + 1), enable = cameras[i].Enable, type = cameras[i].CameraType.ToString(), source = cameras[i].VideoSource });
             }
             catch (Exception ex)
             {
-                logger.Error(ex.ToString());
+                AppLog.Add(LogType.Error, LogModule.Camera, "Lỗi trong LoadCameraConfigFile", ex);
             }
         }
 
@@ -92,12 +93,12 @@ namespace STM_AnNinh.Core
                 if (CameraRepository.SaveAll(db, idMayTinh, ds, ioDevices))
                     return true;
 
-                logger.Error("Không lưu được cấu hình camera vào DB: " + lastDbError);
+                AppLog.Add(LogType.Error, LogModule.Camera, "Không lưu được cấu hình camera vào DB", data: new { lastDbError = lastDbError });
                 MessageBox.Show("Không lưu được cấu hình camera vào CSDL.", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
             }
             catch (Exception ex)
             {
-                logger.Error(ex.ToString());
+                AppLog.Add(LogType.Error, LogModule.Camera, "Lỗi trong LuuCameraThayThe", ex);
                 MessageBox.Show(ex.ToString());
             }
             return false;
@@ -109,13 +110,13 @@ namespace STM_AnNinh.Core
             {
                 if (!CameraRepository.SaveAll(db, idMayTinh, cameras, ioDevices))
                 {
-                    logger.Error("Không lưu được cấu hình camera vào DB: " + lastDbError);
+                    AppLog.Add(LogType.Error, LogModule.Camera, "Không lưu được cấu hình camera vào DB", data: new { lastDbError = lastDbError });
                     MessageBox.Show("Không lưu được cấu hình camera vào CSDL.", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 }
             }
             catch (Exception ex)
             {
-                logger.Error(ex.ToString());
+                AppLog.Add(LogType.Error, LogModule.Camera, "Lỗi trong SaveCameraConfigFile", ex);
                 MessageBox.Show(ex.ToString());
             }
         }
@@ -150,7 +151,7 @@ namespace STM_AnNinh.Core
             moi.MachineId = machineId;
             // không đổi DatabaseBootstrap.Current: phiên đang chạy vẫn là máy cũ (nạp lại camera giữa chừng không lẫn máy)
             ConnectionConfigStore.Save(moi);
-            logger.Information("Đổi máy xử lý của máy tính này từ " + idMayTinh + " sang " + machineId + " (áp dụng sau khi khởi động lại)");
+            AppLog.Add(LogType.Info, LogModule.Camera, "Đổi máy xử lý của máy tính này (áp dụng sau khi khởi động lại)", data: new { from = idMayTinh, to = machineId });
         }
         #endregion
     }

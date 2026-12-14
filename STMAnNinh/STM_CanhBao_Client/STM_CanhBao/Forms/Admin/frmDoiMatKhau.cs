@@ -10,6 +10,7 @@ using System.Windows.Forms;
 using STM_CanhBao.Core;
 using STM_CanhBao.Models.Users;
 using STM_CanhBao.Core.Common;
+using STM_CanhBao.Core.Logging;
 
 namespace STM_CanhBao.Forms.Admin
 {
@@ -114,7 +115,7 @@ namespace STM_CanhBao.Forms.Admin
             catch (Exception ex)
             {
                 MessageBox.Show("Lỗi: " + ex.Message, "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
-                Configuration.logger.Error(ex.ToString());
+                AppLog.Add(LogType.Error, LogModule.UI, "Lỗi trong btnOK_Click", ex);
             }
         }
 

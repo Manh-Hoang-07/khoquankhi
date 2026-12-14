@@ -27,6 +27,7 @@ using SilverSea.Untilities;
 using SilverSea.Video.Tools;
 using STM_AnNinh.Models.Users;
 using STM_AnNinh.Core.Common;
+using STM_AnNinh.Core.Logging;
 
 namespace STM_AnNinh.Core
 {
@@ -52,7 +53,7 @@ namespace STM_AnNinh.Core
             catch (Exception ex)
             {
                 // Trước đây nuốt lỗi im lặng → lỗi DB (ví dụ insert sự kiện) không ai biết. Giờ ghi log.
-                try { logger.Error("DB/Try error: " + ex.ToString()); } catch { }
+                try { AppLog.Add(LogType.Error, LogModule.Db, "DB/Try error", ex); } catch { }
                 return onError;
             }
         }
@@ -79,7 +80,7 @@ namespace STM_AnNinh.Core
         void db_Error(string sql, Exception ex)
         {
             lastDbError = ex.Message;
-            logger.Error("SQL lỗi: " + ex.Message + " | " + sql);
+            AppLog.Add(LogType.Error, LogModule.Db, "SQL lỗi", ex, new { sql = sql });
         }
 
 
@@ -105,11 +106,11 @@ namespace STM_AnNinh.Core
 
                 int daXoa = Repo.Events.DropExpiredPartitions();
                 if (daXoa > 0)
-                    logger.Information("Đã xóa " + daXoa + " partition sự kiện quá hạn lưu (tbl_options.event_retention_months)");
+                    AppLog.Add(LogType.Info, LogModule.Db, "Đã xóa partition sự kiện quá hạn lưu (tbl_options.event_retention_months)", data: new { daXoa = daXoa });
             }
             catch (Exception ex)
             {
-                Configuration.logger.Error(ex.ToString());
+                AppLog.Add(LogType.Error, LogModule.Db, "Lỗi trong taoBangLuuDuLieu", ex);
             }
         }
         #endregion
@@ -302,7 +303,7 @@ namespace STM_AnNinh.Core
                 // catch any exceptions
                 catch (Exception ex)
                 {
-                    logger.Error(ex.ToString());
+                    AppLog.Add(LogType.Error, LogModule.Db, "Lỗi trong TryLoadDatabaseConfigFile", ex);
                     error = ex.Message;
                     return false;
                 }
@@ -339,7 +340,7 @@ namespace STM_AnNinh.Core
             }
             catch (Exception ex)
             {
-                logger.Error(ex.ToString());
+                AppLog.Add(LogType.Error, LogModule.Db, "Lỗi trong StartLocalPostgresServiceIfNeeded", ex);
             }
         }
 
@@ -372,7 +373,7 @@ namespace STM_AnNinh.Core
             catch (Exception objException)
             {
                 // Log the exception
-                StaticPool.SaveToLogFile("ExecuteCommandSync error: " + objException.ToString());
+                AppLog.Add(LogType.Error, LogModule.Db, "Lỗi ExecuteCommandSync", objException);
             }
         }
         #endregion

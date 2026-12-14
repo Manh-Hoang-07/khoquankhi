@@ -32,6 +32,7 @@ using STM_AnNinh.Data.Repository;
 using STM_AnNinh.Models.AI;
 using STM_AnNinh.Models.Results;
 using STM_AnNinh.Core.Common;
+using STM_AnNinh.Core.Logging;
 
 namespace STM_AnNinh.Cameras
 {
@@ -59,7 +60,7 @@ namespace STM_AnNinh.Cameras
                 }
                 catch (Exception ex)
                 {
-                    LogError("CAM: " + currentCamera.ID + ", GuiNhanDangKhoiChay error: " + ex.ToString());
+                    AppLog.Add(LogType.Error, LogModule.AI, "Lỗi GuiNhanDangKhoiChay", ex, new { cameraId = currentCamera.ID });
                 }
                 finally
                 {
@@ -79,7 +80,7 @@ namespace STM_AnNinh.Cameras
 
                 Interlocked.Increment(ref numOfFireSmokeTask);
 
-                LogInfo_Debug("CAM " + currentCamera.ID + "-" + currentCamera.Name + " start NDKhoiChay, " + ngayGio.ToString("dd/MM/yyyy HH:mm:ss.fff"));
+                AppLog.Add(LogType.Debug, LogModule.AI, "start NDKhoiChay", data: new { cameraId = currentCamera.ID, cameraName = currentCamera.Name, ngayGio = ngayGio.ToString("dd/MM/yyyy HH:mm:ss.fff") });
 
                 #region send request to AI SERVER
                 string diaChiAPI = "http://" + AppState.configs.apiVuKhiIP + ":" + AppState.configs.apiVuKhiPort.ToString();
@@ -121,7 +122,7 @@ namespace STM_AnNinh.Cameras
                         TraLoiFull_AI_KhoiChay traLoiFull_AI_AnNinh = JsonConvert.DeserializeObject<TraLoiFull_AI_KhoiChay>(retStr);
                         if (traLoiFull_AI_AnNinh == null || traLoiFull_AI_AnNinh.message != "ok")
                         {
-                            LogError("CAM: " + currentCamera.ID + " AI khói cháy (" + diaChiAPI + ") trả message không phải ok: " + retStr);
+                            AppLog.Add(LogType.Error, LogModule.AI, "AI khói cháy trả message không phải ok", data: new { cameraId = currentCamera.ID, api = diaChiAPI, response = retStr });
                             khongCoGi = true;
                         }
                         else
@@ -155,15 +156,15 @@ namespace STM_AnNinh.Cameras
                 }
                 else
                 {
-                    LogError("CAM: " + currentCamera.ID + " gọi AI khói cháy " + diaChiAPI + "/NhanDangKhoiChayAI thất bại, status=" + response.StatusCode + ", lỗi=" + response.ErrorMessage);
+                    AppLog.Add(LogType.Error, LogModule.AI, "Gọi AI khói cháy thất bại", data: new { cameraId = currentCamera.ID, api = diaChiAPI + "/NhanDangKhoiChayAI", status = response.StatusCode.ToString(), error = response.ErrorMessage });
                     khongCoGi = true;
                 }
 
-                LogInfo_Debug("CAM " + currentCamera.ID + "-" + currentCamera.Name + " end NDNGUOI, " + ngayGio.ToString("dd/MM/yyyy HH:mm:ss.fff"));
+                AppLog.Add(LogType.Debug, LogModule.AI, "end NDNGUOI", data: new { cameraId = currentCamera.ID, cameraName = currentCamera.Name, ngayGio = ngayGio.ToString("dd/MM/yyyy HH:mm:ss.fff") });
             }
             catch (Exception ex)
             {
-                LogError("CAM: " + currentCamera.ID + "-" + currentCamera.Name + ", nhanDangAINguoi error: " + ex.ToString());
+                AppLog.Add(LogType.Error, LogModule.AI, "Lỗi nhanDangAINguoi", ex, new { cameraId = currentCamera.ID, cameraName = currentCamera.Name });
             }
             finally
             {
@@ -355,7 +356,7 @@ namespace STM_AnNinh.Cameras
             catch (Exception ex)
             {
                 // trước đây nuốt lỗi im lặng -> AI báo có cháy nhưng không hiện lên giao diện mà không biết lý do
-                LogError("CAM: " + currentCamera.ID + "-" + currentCamera.Name + ", XuLyKhoiChay error: " + ex.ToString());
+                AppLog.Add(LogType.Error, LogModule.AI, "Lỗi XuLyKhoiChay", ex, new { cameraId = currentCamera.ID, cameraName = currentCamera.Name });
             }
         }
         #endregion

@@ -32,6 +32,7 @@ using STM_AnNinh.Data.Repository;
 using STM_AnNinh.Models.AI;
 using STM_AnNinh.Models.Results;
 using STM_AnNinh.Core.Common;
+using STM_AnNinh.Core.Logging;
 
 namespace STM_AnNinh.Cameras
 {
@@ -124,7 +125,7 @@ namespace STM_AnNinh.Cameras
             }
             catch (Exception ex)
             {
-                LogError("CAM: " + currentCamera.ID + "-" + currentCamera.Name + ", nhanDangVungCam: " + ex.ToString());
+                AppLog.Add(LogType.Error, LogModule.AI, "Lỗi nhanDangVungCam", ex, new { cameraId = currentCamera.ID, cameraName = currentCamera.Name });
             }
         }
 
@@ -193,7 +194,7 @@ namespace STM_AnNinh.Cameras
             }
             catch (Exception ex)
             {
-                LogError("CAM: " + currentCamera.ID + "-" + currentCamera.Name + ", nhanDangRoiDi: " + ex.ToString());
+                AppLog.Add(LogType.Error, LogModule.AI, "Lỗi nhanDangRoiDi", ex, new { cameraId = currentCamera.ID, cameraName = currentCamera.Name });
             }
         }
         private void XuLyRoiDi2(string fileAnhViPham, DateTime eventDateTime, Rectangle recGioiHan, TraLoiFull_AI_NguoiXe traLoiFull_AI_AnNinh, string fileAnhGoc)
@@ -236,7 +237,7 @@ namespace STM_AnNinh.Cameras
                 }
                 catch (Exception ex)
                 {
-                    StaticPool.SaveToLogFile(ex.ToString());
+                    AppLog.Add(LogType.Error, LogModule.AI, "Lỗi trong XuLyRoiDi2", ex);
                 }
 
                 ViPhamAnNinh viPham = new ViPhamAnNinh();
@@ -305,7 +306,7 @@ namespace STM_AnNinh.Cameras
             }
             catch (Exception ex)
             {
-                LogError("CAM: " + currentCamera.ID + "-" + currentCamera.Name + ", XuLyRoiDi error: " + ex.ToString());
+                AppLog.Add(LogType.Error, LogModule.AI, "Lỗi XuLyRoiDi", ex, new { cameraId = currentCamera.ID, cameraName = currentCamera.Name });
             }
         }
 
@@ -611,7 +612,7 @@ namespace STM_AnNinh.Cameras
             }
             catch (Exception ex)
             {
-                LogError("CAM: " + currentCamera.ID + "-" + currentCamera.Name + ", XuLyVungCam error: " + ex.ToString());
+                AppLog.Add(LogType.Error, LogModule.AI, "Lỗi XuLyVungCam", ex, new { cameraId = currentCamera.ID, cameraName = currentCamera.Name });
             }
         }
 

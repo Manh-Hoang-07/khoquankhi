@@ -19,6 +19,7 @@ using Win32 = STM_CanhBao.Core.Common.Win32;
 using STM_CanhBao.Models.Domain;
 using STM_CanhBao.Core.Common;
 using STM_CanhBao.Core.Reports;
+using STM_CanhBao.Core.Logging;
 
 
 namespace STM_CanhBao.Forms.Reports.Security
@@ -103,7 +104,7 @@ namespace STM_CanhBao.Forms.Reports.Security
             catch (Exception ex)
             {
                 MessageBox.Show("Lỗi khi xuất Excel: " + ex.Message, "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
-                Configuration.logger.Error(ex.ToString());
+                AppLog.Add(LogType.Error, LogModule.UI, "Lỗi trong btnExportExcel_Click", ex);
             }
         }
 
@@ -124,7 +125,7 @@ namespace STM_CanhBao.Forms.Reports.Security
             catch (Exception ex)
             {
                 MessageBox.Show("Lỗi khi xuất PDF: " + ex.Message, "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
-                Configuration.logger.Error(ex.ToString());
+                AppLog.Add(LogType.Error, LogModule.UI, "Lỗi trong btnExportPDF_Click", ex);
             }
         }
 
@@ -291,7 +292,7 @@ namespace STM_CanhBao.Forms.Reports.Security
             }
             catch (Exception ex)
             {
-                Configuration.logger.Error("Error adjusting layout: " + ex.ToString());
+                AppLog.Add(LogType.Error, LogModule.UI, "Error adjusting layout", ex);
             }
         }
 
@@ -417,7 +418,7 @@ namespace STM_CanhBao.Forms.Reports.Security
             catch (Exception ex)
             {
                 MessageBox.Show("Lỗi khi tải dữ liệu: " + ex.Message, "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
-                Configuration.logger.Error(ex.ToString());
+                AppLog.Add(LogType.Error, LogModule.UI, "Lỗi trong btnRunReport_Click", ex);
             }
             finally
             {
@@ -482,7 +483,7 @@ namespace STM_CanhBao.Forms.Reports.Security
                 }
                 catch (Exception ex)
                 {
-                    Configuration.logger.Error(ex.ToString());
+                    AppLog.Add(LogType.Error, LogModule.UI, "Lỗi trong LoadTuKyThuatDataAsync", ex);
                     throw;
                 }
             });
@@ -656,7 +657,7 @@ namespace STM_CanhBao.Forms.Reports.Security
                 }
                 catch (Exception ex)
                 {
-                    Configuration.logger.Error(ex.ToString());
+                    AppLog.Add(LogType.Error, LogModule.UI, "Lỗi trong LoadMayTinhDataAsync", ex);
                     throw;
                 }
             });

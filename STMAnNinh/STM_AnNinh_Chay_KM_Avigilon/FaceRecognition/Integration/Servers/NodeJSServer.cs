@@ -7,6 +7,7 @@ using System.Runtime.InteropServices;
 using System.Text;
 using System.Threading.Tasks;
 using STM_AnNinh.Core.Common;
+using STM_AnNinh.Core.Logging;
 
 namespace STM_AnNinh.Integration.Servers
 {
@@ -62,7 +63,7 @@ namespace STM_AnNinh.Integration.Servers
             }
             catch (Exception objException)
             {
-                AppState.configs.LogError(objException);
+                AppLog.Add(LogType.Error, LogModule.AI, "Lỗi trong Start", objException);
             }
         }
 
@@ -89,7 +90,7 @@ namespace STM_AnNinh.Integration.Servers
             }
             catch (Exception objException)
             {
-                AppState.configs.LogError(objException);
+                AppLog.Add(LogType.Error, LogModule.AI, "Lỗi trong Stop", objException);
             }
 
             // kill process
@@ -121,7 +122,7 @@ namespace STM_AnNinh.Integration.Servers
             }
             catch (Exception ex)
             {
-                AppState.configs.LogError(ex);
+                AppLog.Add(LogType.Error, LogModule.AI, "Lỗi trong IsRunning", ex);
             }
 
             return ret;
@@ -144,7 +145,7 @@ namespace STM_AnNinh.Integration.Servers
             }
             catch (Exception ex)
             {
-                AppState.configs.LogError(ex);
+                AppLog.Add(LogType.Error, LogModule.AI, "Lỗi trong KillAIServerProcess", ex);
             }
         }
         #endregion

@@ -18,6 +18,7 @@ using STM_AnNinh.Forms.Main;
 using STM_AnNinh.Controls.Common;
 using STM_AnNinh.Forms.Setup.Devices;
 using STM_AnNinh.Core.Common;
+using STM_AnNinh.Core.Logging;
 
 namespace STM_AnNinh.Forms.Setup.General
 {
@@ -118,7 +119,7 @@ namespace STM_AnNinh.Forms.Setup.General
             }
             catch (Exception ex)
             {
-                Configuration.logger.Error("Đọc danh mục máy xử lý lỗi: " + ex.Message);
+                AppLog.Add(LogType.Error, LogModule.UI, "Đọc danh mục máy xử lý lỗi", ex);
             }
             if (IsDisposed) return;
 
@@ -356,7 +357,7 @@ namespace STM_AnNinh.Forms.Setup.General
             }
             catch (Exception ex)
             {
-                Configuration.logger.Error("Đọc số camera tối đa của máy xử lý lỗi: " + ex.Message);
+                AppLog.Add(LogType.Error, LogModule.UI, "Đọc số camera tối đa của máy xử lý lỗi", ex);
                 MessageBox.Show("Không đọc được số camera tối đa của máy xử lý.\n" + ex.Message, "Thông báo",
                     MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
@@ -413,7 +414,7 @@ namespace STM_AnNinh.Forms.Setup.General
 
             AppState.configs.cameras.RemoveAt(index);
             AppState.configs.SaveCameraConfigFile();
-            Configuration.logger.Information("Đã xóa " + ten + " khỏi cấu hình");
+            AppLog.Add(LogType.Info, LogModule.UI, "Đã xóa khỏi cấu hình", data: new { ten = ten });
 
             HienThiDanhSachCamera();
         }
@@ -461,7 +462,7 @@ namespace STM_AnNinh.Forms.Setup.General
                         foreach (var kv in capNhat)
                             tx.Execute("update tbl_employees set door_camera_indexes = @d where id = @id", new { d = kv.Value, id = kv.Key });
                     });
-                    Configuration.logger.Information("Xóa camera: đã cập nhật quyền mở cửa của " + capNhat.Count + " người");
+                    AppLog.Add(LogType.Info, LogModule.UI, "Xóa camera: đã cập nhật quyền mở cửa của người", data: new { capNhatCount = capNhat.Count });
                 }
 
                 // 2) Index Cam Toàn Cảnh của các camera khác (nằm trong JSON ở trường GPS)
@@ -490,7 +491,7 @@ namespace STM_AnNinh.Forms.Setup.General
             }
             catch (Exception ex)
             {
-                Configuration.logger.Error("Xóa camera - cập nhật chỉ số tham chiếu lỗi: " + ex.ToString());
+                AppLog.Add(LogType.Error, LogModule.UI, "Xóa camera - cập nhật chỉ số tham chiếu lỗi", ex);
                 MessageBox.Show("Không cập nhật được dữ liệu tham chiếu camera (quyền mở cửa / cam toàn cảnh), đã hủy xóa camera.\n" + ex.Message,
                     "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 AppState.configs.LoadCameraConfigFile(); // hoàn lại các chỉnh sửa GPS trong bộ nhớ
@@ -517,12 +518,12 @@ namespace STM_AnNinh.Forms.Setup.General
         {
             if (index < 0 || index >= AppState.configs.cameras.Count)
             {
-                Configuration.logger.Error("Thiết lập camera: chỉ số không hợp lệ " + index + " (số camera: " + AppState.configs.cameras.Count + ")");
+                AppLog.Add(LogType.Error, LogModule.UI, "Thiết lập camera: chỉ số không hợp lệ", data: new { index = index, cameraCount = AppState.configs.cameras.Count });
                 return;
             }
             try
             {
-                Configuration.logger.Information("Mở thiết lập Camera " + (index + 1));
+                AppLog.Add(LogType.Info, LogModule.UI, "Mở thiết lập Camera", data: new { cameraNo = (index + 1) });
                 // sửa trên bản sao: camera đang chạy không bị ngắt khi mở cửa sổ, và Cancel không ảnh hưởng gì
                 Camera banSao = CameraRepository.TaoBanSao(AppState.configs.cameras[index]);
                 CameraForm form = new CameraForm();
@@ -538,7 +539,7 @@ namespace STM_AnNinh.Forms.Setup.General
                 // lưu xuống DB trước khi ngắt camera: nếu thư viện video kẹt lúc ngắt thì cấu hình vừa nhập không mất
                 if (!AppState.configs.LuuCameraThayThe(index, banSao))
                     return;
-                Configuration.logger.Information("Đã lưu cấu hình Camera " + (index + 1));
+                AppLog.Add(LogType.Info, LogModule.UI, "Đã lưu cấu hình Camera", data: new { cameraNo = (index + 1) });
 
                 Action apDung = delegate
                 {
@@ -560,7 +561,7 @@ namespace STM_AnNinh.Forms.Setup.General
             }
             catch (Exception ex)
             {
-                Configuration.logger.Error("Thiết lập Camera " + (index + 1) + " lỗi: " + ex.ToString());
+                AppLog.Add(LogType.Error, LogModule.UI, "Thiết lập Camera lỗi", ex, new { cameraNo = (index + 1) });
                 MessageBox.Show(ex.ToString());
             }
         }
@@ -729,7 +730,7 @@ namespace STM_AnNinh.Forms.Setup.General
                 }
                 catch (Exception ex)
                 {
-                    Configuration.logger.Error("Đổi máy xử lý lỗi: " + ex);
+                    AppLog.Add(LogType.Error, LogModule.UI, "Đổi máy xử lý lỗi", ex);
                     MessageBox.Show(this, "Không ghi được máy xử lý mới: " + ex.Message, "Đổi máy xử lý", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 }
             }
@@ -847,7 +848,7 @@ namespace STM_AnNinh.Forms.Setup.General
             }
             catch (Exception ex)
             {
-                Configuration.logger.Error(ex.ToString());
+                AppLog.Add(LogType.Error, LogModule.UI, "Lỗi trong thietLapIODevice", ex);
             }
         }
 
@@ -933,7 +934,7 @@ namespace STM_AnNinh.Forms.Setup.General
             }
             catch (Exception ex)
             {
-                Configuration.logger.Error(ex.ToString());
+                AppLog.Add(LogType.Error, LogModule.UI, "Lỗi trong ioDevice_Setting", ex);
             }
         }
 

@@ -28,6 +28,7 @@ using SilverSea.Video.Tools;
 using STM_AnNinh.Data.Repository;
 using STM_AnNinh.Models.Domain;
 using STM_AnNinh.Core.Common;
+using STM_AnNinh.Core.Logging;
 
 namespace STM_AnNinh.Core
 {
@@ -114,14 +115,14 @@ namespace STM_AnNinh.Core
                         catch (Exception ex)
                         {
                             MessageBox.Show("Lỗi truy cập CSDL/LoadVehicle(): " + ex.Message);
-                            logger.Error(ex.ToString());
+                            AppLog.Add(LogType.Error, LogModule.App, "Lỗi trong LoadVehicle", ex);
                         }
                     }
                 }
             }
             catch (Exception ex)
             {
-                logger.Error("Error while loading and diplay table User: " + ex.Message);
+                AppLog.Add(LogType.Error, LogModule.App, "Error while loading and diplay table User", ex);
             }
         }
 
@@ -153,7 +154,7 @@ namespace STM_AnNinh.Core
             }
             catch (Exception ex)
             {
-                logger.Error(ex.ToString());
+                AppLog.Add(LogType.Error, LogModule.App, "Lỗi trong AddVehicle", ex);
                 return false;
             }
         }
@@ -215,7 +216,7 @@ namespace STM_AnNinh.Core
             }
             catch (Exception ex)
             {
-                logger.Error(ex.ToString());
+                AppLog.Add(LogType.Error, LogModule.App, "Lỗi trong AddVehicle", ex);
                 return false;
             }
         }
@@ -285,7 +286,7 @@ namespace STM_AnNinh.Core
             }
             catch (Exception ex)
             {
-                logger.Error(ex.ToString());
+                AppLog.Add(LogType.Error, LogModule.App, "Lỗi trong EditVehicle", ex);
                 return false;
             }
         }
@@ -319,7 +320,7 @@ namespace STM_AnNinh.Core
             }
             catch (Exception ex)
             {
-                logger.Error("Error while loading and diplay table User: " + ex.Message);
+                AppLog.Add(LogType.Error, LogModule.App, "Error while loading and diplay table User", ex);
                 return false;
             }
         }

@@ -218,6 +218,7 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="Core\Logging\AppLog.cs" />
     <Compile Include="Core\Configuration\Configuration.cs" />
     <Compile Include="Data\Pg\Db.cs" />
     <Compile Include="Data\Pg\PgOptions.cs" />
@@ -269,6 +270,7 @@
     <Compile Include="Core\Common\AppState.cs" />
     <Compile Include="Core\Storage\RecycleController.cs" />
     <Compile Include="Core\Common\Win32.cs" />
+    <Compile Include="Core\Machine\NetworkCard.cs" />
     <Compile Include="Core\Machine\MachineHardware.cs" />
     <EmbeddedResource Include="Forms\Admin\frmAbout.resx">
       <DependentUpon>frmAbout.cs</DependentUpon>

@@ -4,6 +4,7 @@ using STM_AnNinh.Core;
 using STM_AnNinh.Forms.Main;
 using STM_AnNinh.Models.Domain;
 using STM_AnNinh.Core.Common;
+using STM_AnNinh.Core.Logging;
 
 namespace STM_AnNinh.Forms.Vehicles
 {
@@ -62,14 +63,14 @@ namespace STM_AnNinh.Forms.Vehicles
                     }
 
                     AppState.configs.LoadVehicle();
-                    Configuration.logger.Information("Them bien so canh bao: " + frm.PlateNumber + " (tu bao cao)");
+                    AppLog.Add(LogType.Info, LogModule.UI, "Them bien so canh bao: (tu bao cao)", data: new { plateNumber = frm.PlateNumber });
                     MessageBox.Show(owner, (en ? "Registered plate " : "Đã đăng ký biển số ") + frm.PlateNumber, StaticPool.Information, MessageBoxButtons.OK, MessageBoxIcon.Information);
                     return true;
                 }
             }
             catch (Exception ex)
             {
-                Configuration.logger.Error(ex.ToString());
+                AppLog.Add(LogType.Error, LogModule.UI, "Lỗi trong Register", ex);
                 MessageBox.Show(owner, (en ? "Could not add the vehicle: " : "Không thêm được xe: ") + ex.Message, StaticPool.Information, MessageBoxButtons.OK, MessageBoxIcon.Warning);
             }
             return false;

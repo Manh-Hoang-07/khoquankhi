@@ -9,6 +9,7 @@ using STM_AnNinh.Core;
 using STM_AnNinh.Data.Repository;
 using STM_AnNinh.Core.Startup;
 using STM_AnNinh.Core.Common;
+using STM_AnNinh.Core.Logging;
 
 namespace STM_AnNinh.Forms.Setup.Devices
 {
@@ -88,7 +89,7 @@ namespace STM_AnNinh.Forms.Setup.Devices
             catch (Exception ex)
             {
                 loi = ex.Message;
-                Configuration.logger.Error("Đọc danh sách máy xử lý lỗi: " + ex);
+                AppLog.Add(LogType.Error, LogModule.UI, "Đọc danh sách máy xử lý lỗi", ex);
             }
             finally
             {
@@ -153,7 +154,7 @@ namespace STM_AnNinh.Forms.Setup.Devices
             catch (Exception ex)
             {
                 loi = ex.Message;
-                Configuration.logger.Error("Đọc camera của máy xử lý lỗi: " + ex);
+                AppLog.Add(LogType.Error, LogModule.UI, "Đọc camera của máy xử lý lỗi", ex);
             }
             if (IsDisposed || luot != luotNapCamera) return;
 
@@ -318,7 +319,7 @@ namespace STM_AnNinh.Forms.Setup.Devices
             catch (Exception ex)
             {
                 loi = ex.Message;
-                Configuration.logger.Error("Thêm máy xử lý lỗi: " + ex);
+                AppLog.Add(LogType.Error, LogModule.UI, "Thêm máy xử lý lỗi", ex);
             }
             finally
             {
@@ -331,7 +332,7 @@ namespace STM_AnNinh.Forms.Setup.Devices
                 HienTrangThai("Thêm máy lỗi: " + loi, MauLoi);
                 return;
             }
-            Configuration.logger.Information("Thêm máy xử lý " + idMoi);
+            AppLog.Add(LogType.Info, LogModule.UI, "Thêm máy xử lý", data: new { idMoi = idMoi });
             await NapMayAsync(idMoi);
             HienTrangThai("Đã thêm máy xử lý số " + idMoi + ". Đặt tên rồi bấm \"Lưu\".", MauOk);
             txtTen.Focus();
@@ -374,7 +375,7 @@ namespace STM_AnNinh.Forms.Setup.Devices
 
             if (await ChayAsync("Đang lưu máy " + may.Id + "...", () => repo.Update(sua)))
             {
-                Configuration.logger.Information("Sửa máy xử lý " + may.Id + ": " + ten);
+                AppLog.Add(LogType.Info, LogModule.UI, "Sửa máy xử lý", data: new { mayId = may.Id, ten = ten });
                 await NapMayAsync(may.Id);
                 HienTrangThai("Đã lưu máy xử lý số " + may.Id + ".", MauOk);
             }
@@ -392,7 +393,7 @@ namespace STM_AnNinh.Forms.Setup.Devices
             int id = may.Id;
             if (await ChayAsync("Đang xóa máy " + id + "...", () => repo.Delete(id)))
             {
-                Configuration.logger.Information("Xóa máy xử lý " + id);
+                AppLog.Add(LogType.Info, LogModule.UI, "Xóa máy xử lý", data: new { id = id });
                 await NapMayAsync(MayHienTai);
                 HienTrangThai("Đã xóa máy xử lý số " + id + ".", MauOk);
             }
@@ -411,7 +412,7 @@ namespace STM_AnNinh.Forms.Setup.Devices
             catch (Exception ex)
             {
                 loi = ex.Message;
-                Configuration.logger.Error(dangLam + " lỗi: " + ex);
+                AppLog.Add(LogType.Error, LogModule.UI, "Thao tác máy xử lý lỗi", ex, new { action = dangLam });
             }
             finally
             {
@@ -465,7 +466,7 @@ namespace STM_AnNinh.Forms.Setup.Devices
                     repo.MoveCamera(id, idDich);
             }))
             {
-                Configuration.logger.Information("Chuyển camera " + string.Join(",", ids) + " từ máy " + nguon.Id + " sang máy " + idDich);
+                AppLog.Add(LogType.Info, LogModule.UI, "Chuyển camera từ máy sang máy", data: new { ids = string.Join(",", ids), nguonId = nguon.Id, idDich = idDich });
                 await NapMayAsync(nguon.Id);
                 HienTrangThai("Đã chuyển " + ids.Count + " camera sang máy " + mayDich.DisplayText + ".", MauOk);
             }

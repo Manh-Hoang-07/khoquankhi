@@ -4,6 +4,7 @@ using System.Windows.Forms;
 using STM_AnNinh.Core;
 using STM_AnNinh.Forms.Main;
 using STM_AnNinh.Core.Common;
+using STM_AnNinh.Core.Logging;
 
 namespace STM_AnNinh.Forms.Records.Alerts
 {
@@ -76,7 +77,7 @@ namespace STM_AnNinh.Forms.Records.Alerts
             catch (Exception ex)
             {
                 MessageBox.Show(ex.ToString());
-                Configuration.logger.Error(ex.ToString());
+                AppLog.Add(LogType.Error, LogModule.UI, "Lỗi trong btnOK_Click", ex);
             }
         }
     }

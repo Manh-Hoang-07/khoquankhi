@@ -26,6 +26,7 @@ using STM_KhaiThac_AnNinh.Core.Ui;
 using STM_KhaiThac_AnNinh.Forms.Records.Alerts;
 using STM_KhaiThac_AnNinh.Core.Common;
 using STM_KhaiThac_AnNinh.Models.Settings;
+using STM_KhaiThac_AnNinh.Core.Logging;
 
 namespace STM_KhaiThac_AnNinh.Forms.Employees
 {
@@ -76,7 +77,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Employees
             }
             catch(Exception ex)
             {
-                Configuration.logger.Error(ex.ToString());
+                AppLog.Add(LogType.Error, LogModule.UI, "Lỗi trong frmEditPlateNumber_Load", ex);
             }
         }
 
@@ -97,7 +98,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Employees
             catch (Exception ex)
             {
                 MessageBox.Show(ex.ToString());
-                Configuration.logger.Error(ex.ToString());
+                AppLog.Add(LogType.Error, LogModule.UI, "Lỗi trong btnOK_Click", ex);
             }
         }
 
@@ -235,7 +236,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Employees
             catch (Exception ex)
             {
                 MessageBox.Show(ex.ToString());
-                Configuration.logger.Error(ex.ToString());
+                AppLog.Add(LogType.Error, LogModule.UI, "Lỗi trong btnMoFile_Click", ex);
             }
         }
 
@@ -256,7 +257,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Employees
             }
             catch (Exception ex)
             {
-                Configuration.logger.Error("sendGet:" + ex.ToString());
+                AppLog.Add(LogType.Error, LogModule.UI, "Lỗi sendGet", ex);
                 return "";
             }
         }
@@ -302,7 +303,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Employees
             }
             catch (Exception ex)
             {
-                Configuration.logger.Error(ex.ToString());
+                AppLog.Add(LogType.Error, LogModule.UI, "Lỗi trong picAnhKM_DoubleClick", ex);
             }
         }
 

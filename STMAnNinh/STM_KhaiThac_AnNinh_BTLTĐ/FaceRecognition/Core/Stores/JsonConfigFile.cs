@@ -3,6 +3,7 @@ using System.IO;
 using System.Text;
 using Newtonsoft.Json;
 using Newtonsoft.Json.Serialization;
+using STM_KhaiThac_AnNinh.Core.Logging;
 
 namespace STM_KhaiThac_AnNinh.Core.Stores
 {
@@ -36,7 +37,7 @@ namespace STM_KhaiThac_AnNinh.Core.Stores
             catch (Exception ex)
             {
                 error = Lang.T("Không đọc được file cấu hình ") + path + ": " + ex.Message;
-                Configuration.logger.Error(error);
+                AppLog.Add(LogType.Error, LogModule.App, "Lỗi đọc file cấu hình JSON", data: new { error = error });
                 return null;
             }
         }

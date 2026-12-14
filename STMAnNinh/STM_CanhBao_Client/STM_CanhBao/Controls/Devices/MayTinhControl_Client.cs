@@ -18,6 +18,7 @@ using STM_CanhBao.Core;
 using Configuration = STM_CanhBao.Core.Configuration;
 using STM_CanhBao.Models.Domain;
 using STM_CanhBao.Core.Common;
+using STM_CanhBao.Core.Logging;
 
 namespace STM_CanhBao.Controls.Devices
 {
@@ -41,6 +42,24 @@ namespace STM_CanhBao.Controls.Devices
             }
         }
 
+        // Thẻ rộng đúng bằng cột chứa nó (FlowLayoutPanel không tự kéo giãn control con)
+        Control fittedParent;
+
+        protected override void OnParentChanged(EventArgs e)
+        {
+            base.OnParentChanged(e);
+            if (fittedParent != null) fittedParent.ClientSizeChanged -= FitWidth;
+            fittedParent = Parent;
+            if (fittedParent == null) return;
+            fittedParent.ClientSizeChanged += FitWidth;
+            FitWidth(fittedParent, e);
+        }
+
+        void FitWidth(object sender, EventArgs e)
+        {
+            int width = fittedParent.ClientSize.Width - Margin.Horizontal;
+            if (width > 0 && width != Width) Width = width;
+        }
         public MayTinhControl_Client()
         {
             InitializeComponent();
@@ -70,7 +89,7 @@ namespace STM_CanhBao.Controls.Devices
             }
             catch (Exception ex)
             {
-                Configuration.logger.Error(ex.ToString());
+                AppLog.Add(LogType.Error, LogModule.UI, "Lỗi trong timer1_Tick", ex);
             }
         }
 
@@ -162,7 +181,7 @@ namespace STM_CanhBao.Controls.Devices
                 }
                 catch (Exception ex)
                 {
-                    Configuration.logger.Error(ex.ToString());
+                    AppLog.Add(LogType.Error, LogModule.UI, "Lỗi trong LayThongTinTuMQTTWorker_DoWork", ex);
                 }
             }
         }

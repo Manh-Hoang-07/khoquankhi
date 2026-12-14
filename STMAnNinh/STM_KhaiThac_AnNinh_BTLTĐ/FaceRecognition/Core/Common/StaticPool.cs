@@ -8,6 +8,7 @@ using System.Windows.Forms;
 using System.Drawing;
 using STM_KhaiThac_AnNinh.Data.Repository;
 using STM_KhaiThac_AnNinh.Core.Stores;
+using STM_KhaiThac_AnNinh.Core.Logging;
 
 namespace STM_KhaiThac_AnNinh.Core.Common
 {
@@ -143,7 +144,7 @@ namespace STM_KhaiThac_AnNinh.Core.Common
                         {
                             LoaiCanhBaoAnNinh loai;
                             if (TryLayLoai((string)t, out loai)) { if (!ds.Contains(loai)) ds.Add(loai); }
-                            else SaveToLogFile("LoadBaoCaoConfig: bỏ qua loại an ninh không nhận ra '" + (string)t + "'");
+                            else AppLog.Add(LogType.Info, LogModule.App, "LoadBaoCaoConfig: bỏ qua loại an ninh không nhận ra", data: new { type = (string)t });
                         }
                         loaiAnNinhHienThi = ds.ToArray();
                         isCoAnNinh = ds.Count > 0;
@@ -175,7 +176,7 @@ namespace STM_KhaiThac_AnNinh.Core.Common
             }
             catch (Exception ex)
             {
-                SaveToLogFile("LoadBaoCaoConfig: " + ex.Message);
+                AppLog.Add(LogType.Error, LogModule.App, "Lỗi LoadBaoCaoConfig", ex);
             }
         }
         /// <summary>Loại cảnh báo an ninh có đang được bật hiển thị không (null = bật tất cả).</summary>
@@ -223,48 +224,6 @@ namespace STM_KhaiThac_AnNinh.Core.Common
             for (int i = 0; i < tinhNangCuaItem.Length && i < cbx.Items.Count; i++)
                 if ((tinhNangCuaItem[i] & ~bat) != 0) an.Add(i);
             cbx.AnItem(an.ToArray());
-        }
-
-        //Save event
-        public static void SaveToLogFile(string logEvent)
-        {
-            try
-            {
-                string pathFile = Path.GetDirectoryName(Application.ExecutablePath);
-                pathFile += @"\logs\LogFile_" + DateTime.Now.ToString("yyyyMMdd") + ".txt";
-
-                using (StreamWriter writer = new StreamWriter(pathFile, true))
-                { //false means: textfile is overwritten
-                    writer.WriteLine();
-                    writer.Write("Date: " + DateTime.Now.ToString("dd/MM/yyyy") + " - " + "Time: " + DateTime.Now.ToString("HH:mm:ss") + " - " + "Message: " + logEvent);
-                    writer.WriteLine();
-                }
-            }
-            catch
-            {
-
-            }
-        }
-
-        //Save event
-        public static void SaveToLogFile_AppUnhandle(string logEvent)
-        {
-            try
-            {
-                string pathFile = Path.GetDirectoryName(Application.ExecutablePath);
-                pathFile += @"\logs\AppUnhandle_" + DateTime.Now.ToString("yyyyMMdd") + ".txt";
-
-                using (StreamWriter writer = new StreamWriter(pathFile, true))
-                { //false means: textfile is overwritten
-                    writer.WriteLine();
-                    writer.Write("Date: " + DateTime.Now.ToString("dd/MM/yyyy") + " - " + "Time: " + DateTime.Now.ToString("HH:mm:ss") + " - " + "Message: " + logEvent);
-                    writer.WriteLine();
-                }
-            }
-            catch
-            {
-
-            }
         }
 
         public static void LoadLicense()

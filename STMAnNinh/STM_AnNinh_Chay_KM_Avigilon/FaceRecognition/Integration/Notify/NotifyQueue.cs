@@ -6,6 +6,7 @@ using Newtonsoft.Json.Linq;
 using Pg;
 using STM_AnNinh.Core;
 using STM_AnNinh.Properties;
+using STM_AnNinh.Core.Logging;
 
 namespace STM_AnNinh.Integration.Notify
 {
@@ -138,7 +139,7 @@ namespace STM_AnNinh.Integration.Notify
             }
             catch (Exception ex)
             {
-                Configuration.logger.Error("NotifyQueue: không xếp được cảnh báo loa: " + ex.Message);
+                AppLog.Add(LogType.Error, LogModule.Notify, "NotifyQueue: không xếp được cảnh báo loa", ex);
             }
         }
 

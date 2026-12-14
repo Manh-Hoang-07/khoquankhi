@@ -6,6 +6,7 @@ using System.Windows.Forms;
 using STM_KhaiThac_AnNinh.Data.Repository;
 using STM_KhaiThac_AnNinh.Models.Domain;
 using STM_KhaiThac_AnNinh;
+using STM_KhaiThac_AnNinh.Core.Logging;
 
 namespace STM_KhaiThac_AnNinh.Core
 {
@@ -48,7 +49,7 @@ namespace STM_KhaiThac_AnNinh.Core
             }
             catch (Exception ex)
             {
-                logger.Error("Error while save IoModule: " + ex.Message);
+                AppLog.Add(LogType.Error, LogModule.Io, "Error while save IoModule", ex);
                 return Lang.T("Không lưu được bộ IO: ") + ex.Message;
             }
         }
@@ -69,7 +70,7 @@ namespace STM_KhaiThac_AnNinh.Core
             }
             catch (Exception ex)
             {
-                logger.Error("Error while delete IoModule: " + ex.Message);
+                AppLog.Add(LogType.Error, LogModule.Io, "Error while delete IoModule", ex);
                 return Lang.T("Không xóa được bộ IO: ") + ex.Message;
             }
         }
@@ -80,7 +81,7 @@ namespace STM_KhaiThac_AnNinh.Core
             try { return Repo.IoModules.GetTypes(); }
             catch (Exception ex)
             {
-                logger.Error("Error while loading IoModuleTypes: " + ex.Message);
+                AppLog.Add(LogType.Error, LogModule.Io, "Error while loading IoModuleTypes", ex);
                 return new List<IoModuleTypeRecord>();
             }
         }
@@ -101,7 +102,7 @@ namespace STM_KhaiThac_AnNinh.Core
             }
             catch (Exception ex)
             {
-                logger.Error("Error while display IoModules: " + ex.Message);
+                AppLog.Add(LogType.Error, LogModule.Io, "Error while display IoModules", ex);
             }
         }
     }

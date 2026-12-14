@@ -32,6 +32,7 @@ using STM_AnNinh.Data.Repository;
 using STM_AnNinh.Models.AI;
 using STM_AnNinh.Models.Results;
 using STM_AnNinh.Core.Common;
+using STM_AnNinh.Core.Logging;
 
 namespace STM_AnNinh.Cameras
 {
@@ -296,7 +297,7 @@ namespace STM_AnNinh.Cameras
             }
             catch (Exception ex)
             {
-                LogError("CAM: " + currentCamera.ID + "-" + currentCamera.Name + ", XuLyDamDong error: " + ex.ToString());
+                AppLog.Add(LogType.Error, LogModule.AI, "Lỗi XuLyDamDong", ex, new { cameraId = currentCamera.ID, cameraName = currentCamera.Name });
             }
         }
         
@@ -359,7 +360,7 @@ namespace STM_AnNinh.Cameras
             }
             catch (Exception ex)
             {
-                LogError("CAM: " + currentCamera.ID + "-" + currentCamera.Name + ", KiemTraGiaoNhau error: " + ex.ToString());
+                AppLog.Add(LogType.Error, LogModule.AI, "Lỗi KiemTraGiaoNhau", ex, new { cameraId = currentCamera.ID, cameraName = currentCamera.Name });
             }
         }
         
@@ -386,7 +387,7 @@ namespace STM_AnNinh.Cameras
             }
             catch (Exception ex)
             {
-                LogError("CAM: " + currentCamera.ID + "-" + currentCamera.Name + ", xuLyGiaoNhau error: " + ex.ToString());
+                AppLog.Add(LogType.Error, LogModule.AI, "Lỗi xuLyGiaoNhau", ex, new { cameraId = currentCamera.ID, cameraName = currentCamera.Name });
             }
         }
         
@@ -427,7 +428,7 @@ namespace STM_AnNinh.Cameras
             }
             catch (Exception ex)
             {
-                LogError("CAM: " + currentCamera.ID + "-" + currentCamera.Name + ", check2Polygon error: " + ex.ToString());
+                AppLog.Add(LogType.Error, LogModule.AI, "Lỗi check2Polygon", ex, new { cameraId = currentCamera.ID, cameraName = currentCamera.Name });
             }
         }
 
@@ -463,7 +464,7 @@ namespace STM_AnNinh.Cameras
             }
             catch (Exception ex)
             {
-                LogError("CAM: " + currentCamera.ID + "-" + currentCamera.Name + ", layListUnion error: " + ex.ToString());
+                AppLog.Add(LogType.Error, LogModule.AI, "Lỗi layListUnion", ex, new { cameraId = currentCamera.ID, cameraName = currentCamera.Name });
             }
         }
 
@@ -486,7 +487,7 @@ namespace STM_AnNinh.Cameras
             }
             catch (Exception ex)
             {
-                LogError("CAM: " + currentCamera.ID + "-" + currentCamera.Name + ", VeHinh error: " + ex.ToString());
+                AppLog.Add(LogType.Error, LogModule.AI, "Lỗi VeHinh", ex, new { cameraId = currentCamera.ID, cameraName = currentCamera.Name });
             }
         }
        
@@ -509,7 +510,7 @@ namespace STM_AnNinh.Cameras
             }
             catch (Exception ex)
             {
-                LogError("CAM: " + currentCamera.ID + "-" + currentCamera.Name + ", VeHinh2 error: " + ex.ToString());
+                AppLog.Add(LogType.Error, LogModule.AI, "Lỗi VeHinh2", ex, new { cameraId = currentCamera.ID, cameraName = currentCamera.Name });
             }
         }
 

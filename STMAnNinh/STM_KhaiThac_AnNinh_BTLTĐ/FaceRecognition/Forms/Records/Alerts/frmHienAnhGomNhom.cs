@@ -17,6 +17,7 @@ using System.Threading;
 using STM_KhaiThac_AnNinh.Core;
 using STM_KhaiThac_AnNinh.Core.Ui;
 using STM_KhaiThac_AnNinh.Core.Common;
+using STM_KhaiThac_AnNinh.Core.Logging;
 
 namespace STM_KhaiThac_AnNinh.Forms.Records.Alerts
 {
@@ -140,7 +141,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Records.Alerts
             }
             catch(Exception ex)
             {
-                Configuration.logger.Error(ex.ToString());
+                AppLog.Add(LogType.Error, LogModule.UI, "Lỗi trong frmEditPlateNumber_Load", ex);
             }
         }
         int indexAnhKM = 0;
