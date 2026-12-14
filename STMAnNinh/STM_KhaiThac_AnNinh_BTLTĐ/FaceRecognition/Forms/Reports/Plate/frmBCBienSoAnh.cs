@@ -547,8 +547,12 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Plate
                 int phien = ++phienTaiAnh;
                 DateTime dtFrom = dateFrom_timkiem, dtTo = dateTo_timkiem;
 
-                int size = AppState.configs.soKhuonMatPhanTrang;
-                int offset = (currentPage - 1) * pageRows;
+                // số ảnh mỗi trang theo Tùy chọn, dùng chung cho vị trí bắt đầu và số trang;
+                // tối đa 10.000 vì Elasticsearch không lấy quá số đó một lần (index.max_result_window)
+                int cauHinh = AppState.configs.soKhuonMatPhanTrang;
+                pageRows = cauHinh > 0 ? Math.Min(cauHinh, 10000) : 30;
+                int size = pageRows;
+                int offset = (currentPage - 1) * size;
                 bool giamDan = indexChonSapXep == 0;
                 string khoa = phienTimKiem + "|" + dtFrom.ToString("o") + "|" + dtTo.ToString("o") + "|" + giamDan;
                 var truyVan = TaoTruyVan(dtFrom, dtTo);

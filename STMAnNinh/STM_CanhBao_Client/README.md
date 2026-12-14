@@ -11,7 +11,7 @@ Phần mềm **quản lý trạng thái thiết bị**, bản Client (xem trạn
 - **Kết nối:** `%ProgramData%\STM\STM_CanhBao_Client\connections.json` (mật khẩu mã hóa DPAPI theo máy, chép sang máy khác phải nhập lại). Chưa có file thì phần mềm mở form nhập; không kết nối được thì hiện màn hình chờ tự kết nối lại, có nút **Cấu hình CSDL**. Không có mục menu: muốn đổi máy chủ khi máy cũ còn chạy thì xóa hoặc sửa file rồi mở lại.
 - **Thiết lập:** `configFile\appsettings.json` cạnh file `.exe`. Máy còn `setting.config` của bản trước thì lần chạy đầu tự chuyển sang rồi đổi tên thành `setting.config.bak`.
 - **Cập nhật máy đã cài:** kết nối CSDL phải nhập lại một lần (`database.config` cũ không được đọc nữa).
-- **Đóng gói:** `Installer\CaiDat.iss` (Inno Setup 6).
+- **Đóng gói:** `Installer\Setup.iss` (Inno Setup 6).
 - **Hướng dẫn cho người dùng:** [file Word](../../docs/user-guides).
 
 ## 1. Thư mục gốc
@@ -25,7 +25,7 @@ STM_CanhBao_Client/
 │                           SilverSea.Registration/Untilities (+ en-US/, vi/), vnConvert,
 │                           log4netsetting.config (build tự chép ra cạnh exe)
 ├─ packages/                gói NuGet đã restore (không đưa vào git)
-├─ Installer/               CaiDat.iss (Inno Setup, đóng gói bin\x86\Release) + mau/
+├─ Installer/               Setup.iss (Inno Setup, đóng gói bin\x86\Release) + defaults/
 ├─ Reactor.nrproj           cấu hình bộ làm rối mã
 └─ ITS_KeyCung*.UKEnv       chưa rõ công dụng, giữ lại chờ xác nhận
 ```

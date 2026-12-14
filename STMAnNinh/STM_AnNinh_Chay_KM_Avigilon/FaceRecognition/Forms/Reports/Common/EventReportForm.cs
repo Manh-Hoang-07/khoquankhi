@@ -26,10 +26,12 @@ namespace STM_AnNinh.Forms.Reports.Common
     /// </summary>
     public partial class EventReportForm : Form
     {
-        const int PageSize = 100;
+        const int DefaultPageSize = 100;
+        const int MaxPageSize = 10000;   // Elasticsearch không lấy quá 10.000 dòng một lần (index.max_result_window)
         const int ExcelMaxRows = 1000000;
 
         EventQuery query;
+        int pageSize = DefaultPageSize;   // số bản ghi mỗi trang của lần tìm đang hiển thị
         List<EventItem> current = new List<EventItem>();
         SourceKind? gridKind;
         List<EventColumn> gridColumns;
@@ -44,7 +46,6 @@ namespace STM_AnNinh.Forms.Reports.Common
         {
             InitializeComponent();
             ApplyLanguage();
-            pager.PageSize = PageSize;
             filter.SetSources(ReportSource.ForEventReports());
             if (initial != null) filter.SelectSource(initial);
             ReportUi.StyleGrid(grid);
@@ -115,15 +116,17 @@ namespace STM_AnNinh.Forms.Reports.Common
             if (f == null) return;
             int my = ++session;
             SetBusy(true, ReportText.T("Đang tìm...", "Searching..."));
+            int size = ConfiguredPageSize();
             try
             {
                 var result = await Task.Run(() =>
                 {
                     var q = EventQuery.Create(f, filter.CameraName);
-                    return Tuple.Create(q, q.Open(PageSize));
+                    return Tuple.Create(q, q.Open(size));
                 });
                 if (my != session) return;
                 query = result.Item1;
+                pageSize = size;
                 ShowItems(result.Item2, 1);
             }
             catch (Exception ex)
@@ -141,10 +144,11 @@ namespace STM_AnNinh.Forms.Reports.Common
             if (query == null) return;
             int my = ++session;
             var q = query;
+            int size = pageSize;
             SetBusy(true, ReportText.T("Đang tải trang ", "Loading page ") + page + "...");
             try
             {
-                var items = await Task.Run(() => q.GetPage((long)(page - 1) * PageSize, PageSize));
+                var items = await Task.Run(() => q.GetPage((long)(page - 1) * size, size));
                 if (my != session) return;
                 ShowItems(items, page);
             }
@@ -164,7 +168,7 @@ namespace STM_AnNinh.Forms.Reports.Common
             EnsureColumns(query.Filter.Source.Kind);
             grid.SuspendLayout();
             grid.Rows.Clear();
-            int stt = (page - 1) * PageSize;
+            int stt = (page - 1) * pageSize;
             foreach (var e in items)
             {
                 var values = new object[gridColumns.Count + 1];
@@ -178,8 +182,16 @@ namespace STM_AnNinh.Forms.Reports.Common
                 grid.Rows[i].Tag = e;
             }
             grid.ResumeLayout();
+            pager.PageSize = pageSize;
             pager.Set(query.Total, page);
             if (items.Count == 0) ShowPreview(null);
+        }
+
+        /// <summary>"Giới hạn số bản ghi phân trang" trong Tùy chọn; giá trị không hợp lệ thì dùng mặc định.</summary>
+        static int ConfiguredPageSize()
+        {
+            int size = AppState.configs.soBanGhiPhanTrang;
+            return size <= 0 ? DefaultPageSize : Math.Min(size, MaxPageSize);
         }
 
         void EnsureColumns(SourceKind kind)

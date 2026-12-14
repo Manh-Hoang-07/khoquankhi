@@ -19,9 +19,10 @@ namespace STM_AnNinh.Forms.Reports.Common
     /// </summary>
     public partial class ImageReportForm : Form
     {
-        const int PageSize = 48;
+        const int DefaultPageSize = 48;
+        const int MaxPageSize = 200;   // mỗi ảnh là một control riêng: trang quá lớn sẽ treo giao diện và hết handle của Windows
 
-
+        int pageSize = DefaultPageSize;   // số ảnh mỗi trang của lần tìm đang hiển thị
         EventQuery query;
         int session;
 
@@ -33,7 +34,6 @@ namespace STM_AnNinh.Forms.Reports.Common
         {
             InitializeComponent();
             if (ReportText.En) Text = "IMAGE REPORT";
-            pager.PageSize = PageSize;
             filter.SetSources(ReportSource.ForEventReports());
             if (initial != null) filter.SelectSource(initial);
             pager.Status = ReportText.T("Chọn điều kiện rồi bấm Tìm kiếm. Bấm đúp vào ảnh để xem ảnh lớn.", "Choose the conditions and press Search. Double-click an image to enlarge it.");
@@ -62,15 +62,17 @@ namespace STM_AnNinh.Forms.Reports.Common
             if (f == null) return;
             int my = ++session;
             SetBusy(true, ReportText.T("Đang tìm...", "Searching..."));
+            int size = ConfiguredPageSize();
             try
             {
                 var result = await Task.Run(() =>
                 {
                     var q = EventQuery.Create(f, filter.CameraName);
-                    return Tuple.Create(q, q.Open(PageSize));
+                    return Tuple.Create(q, q.Open(size));
                 });
                 if (my != session) return;
                 query = result.Item1;
+                pageSize = size;
                 ShowItems(result.Item2, 1);
             }
             catch (Exception ex)
@@ -88,10 +90,11 @@ namespace STM_AnNinh.Forms.Reports.Common
             if (query == null) return;
             int my = ++session;
             var q = query;
+            int size = pageSize;
             SetBusy(true, ReportText.T("Đang tải trang ", "Loading page ") + page + "...");
             try
             {
-                var items = await Task.Run(() => q.GetPage((long)(page - 1) * PageSize, PageSize));
+                var items = await Task.Run(() => q.GetPage((long)(page - 1) * size, size));
                 if (my != session) return;
                 ShowItems(items, page);
             }
@@ -108,7 +111,15 @@ namespace STM_AnNinh.Forms.Reports.Common
         void ShowItems(List<EventItem> items, int page)
         {
             tiles.SetItems(items);
+            pager.PageSize = pageSize;
             pager.Set(query.Total, page);
+        }
+
+        /// <summary>"Giới hạn số bản ghi phân trang" trong Tùy chọn (dùng chung với Báo cáo sự kiện), tối đa MaxPageSize ảnh.</summary>
+        static int ConfiguredPageSize()
+        {
+            int size = AppState.configs.soBanGhiPhanTrang;
+            return size <= 0 ? DefaultPageSize : Math.Min(size, MaxPageSize);
         }
 
         void SetBusy(bool busy, string status)

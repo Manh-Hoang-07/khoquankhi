@@ -11,7 +11,7 @@ Chuẩn thư mục giống Avigilon (`STM_AnNinh_Chay_KM_Avigilon/README.md`), c
 - **Kết nối:** `%ProgramData%\STM\STM_CanhBao_Server\connections.json` (mật khẩu mã hóa DPAPI theo máy, chép sang máy khác phải nhập lại). Chưa có file thì phần mềm mở form nhập; không kết nối được thì hiện màn hình chờ tự kết nối lại, có nút **Cấu hình CSDL**. Không có mục menu: muốn đổi máy chủ khi máy cũ còn chạy thì xóa hoặc sửa file rồi mở lại.
 - **Thiết lập:** `configFile\appsettings.json` cạnh file `.exe`. Máy còn `setting.config` của bản trước thì lần chạy đầu tự chuyển sang rồi đổi tên thành `setting.config.bak`.
 - **Cập nhật máy đã cài:** kết nối CSDL phải nhập lại một lần (`database.config` cũ không được đọc nữa).
-- **Đóng gói:** `Installer\CaiDat.iss` (Inno Setup 6).
+- **Đóng gói:** `Installer\Setup.iss` (Inno Setup 6).
 - **Hướng dẫn cho người dùng:** [file Word](../../docs/user-guides).
 
 ## 1. Thư mục gốc
@@ -25,7 +25,7 @@ STM_CanhBao_Server/
 │                           SilverSea.Registration/Untilities (+ en-US/, vi/ bản ngôn ngữ), vnConvert,
 │                           log4netsetting.config (build tự chép ra cạnh exe)
 ├─ packages/                gói NuGet đã restore (không đưa vào git)
-├─ Installer/               CaiDat.iss (Inno Setup, đóng gói bin\x86\Release) + mau/ (file cấu hình mẫu)
+├─ Installer/               Setup.iss (Inno Setup, đóng gói bin\x86\Release) + defaults/ (file cấu hình mẫu)
 ├─ Tools/
 │  └─ CanhBaoSim/           giả lập thiết bị khi không có phần cứng: bộ IO Modbus TCP (kiểu ADAM, cổng 502)
 │                           và MQTT broker (cổng 1883) để test Server/Client
