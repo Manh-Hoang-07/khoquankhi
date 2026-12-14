@@ -230,12 +230,13 @@ namespace STM_AnNinh.Forms.QuickAdd
         }
 
         /// <summary>Khung biển số (xanh lá) và khuôn mặt (xanh dương) trên ảnh; mục đang chọn màu vàng.</summary>
-        private void picFrame_Paint(object sender, PaintEventArgs e)
+        private void picFrame_ImagePainted(object sender, PaintEventArgs e)
         {
             if (picFrame.Image == null) return;
-            float scale = Math.Min((float)picFrame.ClientSize.Width / picFrame.Image.Width, (float)picFrame.ClientSize.Height / picFrame.Image.Height);
-            float ox = (picFrame.ClientSize.Width - picFrame.Image.Width * scale) / 2;
-            float oy = (picFrame.ClientSize.Height - picFrame.Image.Height * scale) / 2;
+            RectangleF bounds = picFrame.ImageBounds;
+            float scale = bounds.Width / picFrame.Image.Width;
+            float ox = bounds.X;
+            float oy = bounds.Y;
 
             Action<Rectangle, Color> draw = (r, color) =>
             {
@@ -244,9 +245,15 @@ namespace STM_AnNinh.Forms.QuickAdd
                     e.Graphics.DrawRectangle(pen, ox + r.X * scale, oy + r.Y * scale, r.Width * scale, r.Height * scale);
             };
             for (int i = 0; i < plates.Count; i++)
-                draw(plates[i].PlateRect, lvPlates.SelectedIndices.Contains(i) ? Color.Yellow : Color.Lime);
+                draw(plates[i].PlateRect, IsSelected(lvPlates, i) ? Color.Yellow : Color.Lime);
             for (int i = 0; i < faces.Count; i++)
-                draw(faces[i].FaceRect, lvFaces.SelectedIndices.Contains(i) ? Color.Yellow : Color.DeepSkyBlue);
+                draw(faces[i].FaceRect, IsSelected(lvFaces, i) ? Color.Yellow : Color.DeepSkyBlue);
+        }
+
+        // SelectedIndices.Contains ném lỗi khi danh sách chưa có mục đó; lỗi trong lúc vẽ làm hỏng cả khung ảnh
+        private static bool IsSelected(ListView list, int i)
+        {
+            return i < list.Items.Count && list.Items[i].Selected;
         }
 
         protected override void OnFormClosed(FormClosedEventArgs e)

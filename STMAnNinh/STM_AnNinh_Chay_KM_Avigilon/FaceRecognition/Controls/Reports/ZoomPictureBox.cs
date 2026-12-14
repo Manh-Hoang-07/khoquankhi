@@ -73,6 +73,21 @@ namespace STM_AnNinh.Controls.Reports
             }
         }
 
+        /// <summary>Chạy ngay sau khi vẽ ảnh (Paint của control chạy trước, bị ảnh đè): để vẽ thêm lên ảnh theo ImageBounds.</summary>
+        public event PaintEventHandler ImagePainted;
+
+        /// <summary>Vị trí ảnh đang được vẽ trên khung (đã tính mức phóng); rỗng nếu chưa có ảnh.</summary>
+        [Browsable(false)]
+        public RectangleF ImageBounds
+        {
+            get
+            {
+                if (image == null) return RectangleF.Empty;
+                SizeF s = Scales;
+                return new RectangleF(origin.X, origin.Y, image.Width * s.Width, image.Height * s.Height);
+            }
+        }
+
         /// <summary>Về vừa khung, căn giữa.</summary>
         public void Fit()
         {
@@ -193,6 +208,7 @@ namespace STM_AnNinh.Controls.Reports
             g.InterpolationMode = s.Width >= 3 ? InterpolationMode.NearestNeighbor : InterpolationMode.HighQualityBicubic;
             g.PixelOffsetMode = PixelOffsetMode.Half;
             g.DrawImage(image, new RectangleF(origin.X, origin.Y, image.Width * s.Width, image.Height * s.Height));
+            ImagePainted?.Invoke(this, e);
 
             if (!hover && fitted) return;
             // gợi ý cách dùng / mức phóng hiện tại ở góc dưới

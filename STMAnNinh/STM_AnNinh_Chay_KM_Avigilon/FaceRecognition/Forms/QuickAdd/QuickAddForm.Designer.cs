@@ -18,7 +18,7 @@ namespace STM_AnNinh.Forms.QuickAdd
         private void InitializeComponent()
         {
             this.components = new System.ComponentModel.Container();
-            this.picFrame = new System.Windows.Forms.PictureBox();
+            this.picFrame = new STM_AnNinh.Controls.Reports.ZoomPictureBox();
             this.pnlSide = new System.Windows.Forms.Panel();
             this.pnlFaces = new System.Windows.Forms.Panel();
             this.lvFaces = new System.Windows.Forms.ListView();
@@ -35,7 +35,6 @@ namespace STM_AnNinh.Forms.QuickAdd
             this.pnlBottom = new System.Windows.Forms.Panel();
             this.btnRecapture = new System.Windows.Forms.Button();
             this.btnClose = new System.Windows.Forms.Button();
-            ((System.ComponentModel.ISupportInitialize)(this.picFrame)).BeginInit();
             this.pnlSide.SuspendLayout();
             this.pnlFaces.SuspendLayout();
             this.pnlPlates.SuspendLayout();
@@ -50,10 +49,9 @@ namespace STM_AnNinh.Forms.QuickAdd
             this.picFrame.Location = new System.Drawing.Point(0, 0);
             this.picFrame.Name = "picFrame";
             this.picFrame.Size = new System.Drawing.Size(720, 588);
-            this.picFrame.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
             this.picFrame.TabIndex = 0;
             this.picFrame.TabStop = false;
-            this.picFrame.Paint += new System.Windows.Forms.PaintEventHandler(this.picFrame_Paint);
+            this.picFrame.ImagePainted += new System.Windows.Forms.PaintEventHandler(this.picFrame_ImagePainted);
             //
             // pnlSide
             //
@@ -248,7 +246,6 @@ namespace STM_AnNinh.Forms.QuickAdd
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterParent;
             this.Text = "Thêm nhanh từ camera";
             this.Shown += new System.EventHandler(this.QuickAddForm_Shown);
-            ((System.ComponentModel.ISupportInitialize)(this.picFrame)).EndInit();
             this.pnlSide.ResumeLayout(false);
             this.pnlFaces.ResumeLayout(false);
             this.pnlPlates.ResumeLayout(false);
@@ -260,7 +257,7 @@ namespace STM_AnNinh.Forms.QuickAdd
 
         #endregion
 
-        private System.Windows.Forms.PictureBox picFrame;
+        private STM_AnNinh.Controls.Reports.ZoomPictureBox picFrame;
         private System.Windows.Forms.Panel pnlSide;
         private System.Windows.Forms.Panel pnlFaces;
         private System.Windows.Forms.ListView lvFaces;
