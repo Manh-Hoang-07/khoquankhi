@@ -41,6 +41,7 @@ using STM_AnNinh.Core.Video;
 using STM_AnNinh.Core.Security;
 using STM_AnNinh.Core.Services;
 using STM_AnNinh.Core.Imaging;
+using STM_AnNinh.Forms.QuickAdd;
 
 namespace STM_AnNinh.Cameras
 {
@@ -188,6 +189,7 @@ namespace STM_AnNinh.Cameras
 
                     // lấy các setting AI của camera
                     hieuUngAIs = DocHieuUngAI(currentCamera.GPS);
+                    CapNhatNutThemNhanh();
 
                     selected_ai = get_selected_ai_description(hieuUngAIs);
                     labelCameraName.Text = "CAM" + (indexCamera + 1) + " [" + selected_ai + "]";
@@ -1095,6 +1097,7 @@ namespace STM_AnNinh.Cameras
 
                         // lấy các setting AI của camera
                         hieuUngAIs = DocHieuUngAI(currentCamera.GPS);
+                        CapNhatNutThemNhanh();
                         DongBoMaDiemGS();
                         selected_ai = get_selected_ai_description(hieuUngAIs);
                         labelCameraName.Text = "CAM" + (indexCamera + 1) + " [" + selected_ai + "]";
@@ -1151,6 +1154,45 @@ namespace STM_AnNinh.Cameras
                 }
             }
         }
+
+        #region thêm nhanh biển số / khuôn mặt
+        // camera chưa thiết lập AI (GPS trống) thì không xử lý gì, dù giá trị mặc định của HieuUngAI là bật
+        private bool CoThemNhanhBienSo { get { return Edition.HasPlate && currentCamera != null && !string.IsNullOrEmpty(currentCamera.GPS) && hieuUngAIs.isNDBienSo; } }
+        private bool CoThemNhanhKhuonMat { get { return currentCamera != null && !string.IsNullOrEmpty(currentCamera.GPS) && hieuUngAIs.isNDKhuonMat; } }
+
+        /// <summary>Chỉ hiện nút khi camera bật ít nhất một chức năng thêm được.</summary>
+        private void CapNhatNutThemNhanh()
+        {
+            btnQuickAdd.Visible = pnlButtonGap.Visible = CoThemNhanhBienSo || CoThemNhanhKhuonMat;
+            tipInfo.SetToolTip(btnQuickAdd, StaticPool.language != "en-US" ? "Thêm nhanh từ camera" : "Quick add from camera");
+        }
+
+        private void btnQuickAdd_Click(object sender, EventArgs e)
+        {
+            try
+            {
+                if (AccessManager.currentUser == null || !AccessManager.currentUser.Has("employee.create"))
+                {
+                    bool en = StaticPool.language == "en-US";
+                    MessageBox.Show(AccessManager.currentUser == null
+                        ? (en ? "You are not logged in yet" : "Bạn chưa đăng nhập")
+                        : (en ? "Your account is not authorized to do this" : "Tài khoản của bạn không được quyền thao tác này"),
+                        StaticPool.Information, MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    return;
+                }
+
+                // cấu hình có thể được nạp lại (camera dựng lại) khi cửa sổ đang mở: lúc đó chụp trả false
+                Func<string, bool> chup = duongDan => !IsDisposed && !prepareToStop && currentCamera.videoSourcePlayer != null
+                    && LuuKhungHinh(currentCamera, duongDan);
+                using (var frm = new QuickAddForm("CAM" + (indexCamera + 1), chup, CoThemNhanhBienSo, CoThemNhanhKhuonMat))
+                    frm.ShowDialog(FindForm());
+            }
+            catch (Exception ex)
+            {
+                AppLog.Add(LogType.Error, LogModule.UI, "Lỗi thêm nhanh từ camera", ex, new { cameraId = currentCamera.ID });
+            }
+        }
+        #endregion
 
         private void ucCamera_Load(object sender, EventArgs e)
         {
