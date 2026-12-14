@@ -22,6 +22,7 @@ using STM_KhaiThac_AnNinh.Core.Common;
 using STM_KhaiThac_AnNinh.Models.Settings;
 using STM_KhaiThac_AnNinh.Core.Logging;
 using STM_KhaiThac_AnNinh.Core.Services;
+using STM_KhaiThac_AnNinh.Core.Imaging;
 
 namespace STM_KhaiThac_AnNinh.Forms.Reports.Plate
 {
@@ -611,10 +612,10 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Plate
                         }
                         else
                         {
-                            chiTietBienSo.PathImageAIObj = AppState.configs.ConvertPathImageToNetworkLink(item.Source.PathImageBienSo, item.Source.IPMay);
-                            chiTietBienSo.PathImagePhuongTien = AppState.configs.ConvertPathImageToNetworkLink(item.Source.PathImagePhuongTien, item.Source.IPMay);
-                            chiTietBienSo.PathImageToanCanh = AppState.configs.ConvertPathImageToNetworkLink(item.Source.PathImageToanCanh, item.Source.IPMay);
-                            chiTietBienSo.PathImageToanCanhVeHinh = AppState.configs.ConvertPathImageToNetworkLink(item.Source.PathImageToanCanhVeHinh, item.Source.IPMay);
+                            chiTietBienSo.PathImageAIObj = ImageService.ConvertPathImageToNetworkLink(item.Source.PathImageBienSo, item.Source.IPMay);
+                            chiTietBienSo.PathImagePhuongTien = ImageService.ConvertPathImageToNetworkLink(item.Source.PathImagePhuongTien, item.Source.IPMay);
+                            chiTietBienSo.PathImageToanCanh = ImageService.ConvertPathImageToNetworkLink(item.Source.PathImageToanCanh, item.Source.IPMay);
+                            chiTietBienSo.PathImageToanCanhVeHinh = ImageService.ConvertPathImageToNetworkLink(item.Source.PathImageToanCanhVeHinh, item.Source.IPMay);
                         }
 
                         

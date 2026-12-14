@@ -15,6 +15,7 @@ using STM_AnNinh.Core.Common;
 using STM_AnNinh.Core.Logging;
 using STM_AnNinh.Core.Security;
 using STM_AnNinh.Core.Services;
+using STM_AnNinh.Core.Imaging;
 
 namespace STM_AnNinh.Forms.Records.Details
 {
@@ -49,8 +50,8 @@ namespace STM_AnNinh.Forms.Records.Details
                 btnEdit.Enabled = true;
                 lblNgayGio.Text = objectKM.TenCam + " " + objectKM.EventDateTime.ToString("dd/MM/yyyy HH:mm:ss");
 
-                AppState.configs.LoadAnh(objectKM.PathImageAIObj, picMatDoiTuong0);
-                AppState.configs.LoadAnh(objectKM.PathImageToanCanh, picAnhDoiTuong);
+                ImageService.LoadAnh(objectKM.PathImageAIObj, picMatDoiTuong0);
+                ImageService.LoadAnh(objectKM.PathImageToanCanh, picAnhDoiTuong);
                 #region Ve Hinh KM len Anh
                 bmpGoc = new Bitmap(picAnhDoiTuong.Image);
                 Image image = picAnhDoiTuong.Image;
@@ -196,7 +197,7 @@ namespace STM_AnNinh.Forms.Records.Details
                 if (picAnhDoiTuong.Image != null)
                 {
                     btnBatZoom.Visible = true;
-                    AppState.configs.SaveImage((Bitmap)picAnhDoiTuong.Image, Application.StartupPath + "/XemAnh/XemAnh.jpg");
+                    ImageService.SaveImage((Bitmap)picAnhDoiTuong.Image, Application.StartupPath + "/XemAnh/XemAnh.jpg");
                 }
 
                 AppState.configs.isKichHienThongTinBS = false;
@@ -223,7 +224,7 @@ namespace STM_AnNinh.Forms.Records.Details
                 if (saveFileDialog1.ShowDialog() == DialogResult.OK)
                 {
                     string copyAdrress = saveFileDialog1.FileName;
-                    AppState.configs.SaveImage((Bitmap)picAnhDoiTuong.Image, copyAdrress);
+                    ImageService.SaveImage((Bitmap)picAnhDoiTuong.Image, copyAdrress);
                 }
             }
             catch (Exception ex)
@@ -249,7 +250,7 @@ namespace STM_AnNinh.Forms.Records.Details
                         string tienTo = "NV_";
                         DateTime now = DateTime.Now;
                         string pathFileAnh = "";
-                        pathFileAnh = AppState.configs.CreateImageFolder_DKXeThang() + "\\" + tienTo + now.ToString("HH_mm_ss_tttt") + "_KhuonMat.jpg";
+                        pathFileAnh = ImageService.CreateImageFolder_DKXeThang() + "\\" + tienTo + now.ToString("HH_mm_ss_tttt") + "_KhuonMat.jpg";
                         if (File.Exists(objectKM.PathAIDacTinhKM))
                         {
                             File.Copy(objectKM.PathImageToanCanh, pathFileAnh, true);
@@ -318,7 +319,7 @@ namespace STM_AnNinh.Forms.Records.Details
                         string tienTo = "NV_";
                         DateTime now = DateTime.Now;
                         string pathFileAnh = "";
-                        pathFileAnh = AppState.configs.CreateImageFolder_DKXeThang() + "\\" + tienTo + now.ToString("HH_mm_ss_tttt") + "_KhuonMat.jpg";
+                        pathFileAnh = ImageService.CreateImageFolder_DKXeThang() + "\\" + tienTo + now.ToString("HH_mm_ss_tttt") + "_KhuonMat.jpg";
                         if (File.Exists(objectKM.PathAIDacTinhKM))
                         {
                             File.Copy(objectKM.PathImageToanCanh, pathFileAnh, true);
@@ -404,7 +405,7 @@ namespace STM_AnNinh.Forms.Records.Details
                 if (saveFileDialog1.ShowDialog() == DialogResult.OK)
                 {
                     string copyAdrress = saveFileDialog1.FileName;
-                    AppState.configs.SaveImage(bmpGoc, copyAdrress);
+                    ImageService.SaveImage(bmpGoc, copyAdrress);
                 }
             }
             catch (Exception ex)

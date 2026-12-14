@@ -33,6 +33,7 @@ using STM_AnNinh.Models.AI;
 using STM_AnNinh.Models.Results;
 using STM_AnNinh.Core.Common;
 using STM_AnNinh.Core.Logging;
+using STM_AnNinh.Core.Imaging;
 
 namespace STM_AnNinh.Cameras
 {
@@ -217,10 +218,10 @@ namespace STM_AnNinh.Cameras
                 bool laVuKhi = loaiSuKien == EventTypes.Weapon;
                 string fileAnhViPham = fileAnhGoc + (laVuKhi ? "VuKhi" : "KhoiChay") + countViPham.ToString() + ".jpg";
 
-                Bitmap bmpNew = AppState.configs.NapAnhBanSao(fileAnhGoc);
-                Bitmap bmpCropBienSo = AppState.configs.CropImage(bmpNew, recCanhBao);
+                Bitmap bmpNew = ImageService.NapAnhBanSao(fileAnhGoc);
+                Bitmap bmpCropBienSo = ImageService.CropImage(bmpNew, recCanhBao);
                 if (bmpCropBienSo != null)
-                    AppState.configs.SaveImage(bmpCropBienSo, fileAnhViPham + ".jpg");
+                    ImageService.SaveImage(bmpCropBienSo, fileAnhViPham + ".jpg");
 
                 //luu ảnh
                 using (var canvas = Graphics.FromImage(bmpNew))
@@ -231,7 +232,7 @@ namespace STM_AnNinh.Cameras
                 }
 
                 //save file
-                AppState.configs.SaveImage(bmpNew, fileAnhViPham);
+                ImageService.SaveImage(bmpNew, fileAnhViPham);
 
                 ViPhamAnNinh viPham = new ViPhamAnNinh();
                 viPham.EventDateTime = eventDateTime;
@@ -315,7 +316,7 @@ namespace STM_AnNinh.Cameras
                     AppState.Database.Try(() => { AppState.configs.Repo.Events.InsertTemp(loaiSuKien, cols_commandTemp); return true; });
 
                     //ghi hình
-                    Task.Run(() => AppState.configs.ghiHinhFileMp4(hieuUngAIs.linkGhiHinh, viPham.FileAnh + ".mp4", hieuUngAIs.recordSeconds));
+                    Task.Run(() => ImageService.ghiHinhFileMp4(hieuUngAIs.linkGhiHinh, viPham.FileAnh + ".mp4", hieuUngAIs.recordSeconds));
 
                     if (idEvent > 0)
                     {

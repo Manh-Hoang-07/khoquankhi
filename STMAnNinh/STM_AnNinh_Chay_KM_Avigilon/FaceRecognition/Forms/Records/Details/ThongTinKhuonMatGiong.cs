@@ -16,6 +16,7 @@ using STM_AnNinh.Models.Settings;
 using STM_AnNinh.Core.Logging;
 using STM_AnNinh.Core.Security;
 using STM_AnNinh.Core.Services;
+using STM_AnNinh.Core.Imaging;
 
 namespace STM_AnNinh.Forms.Records.Details
 {
@@ -52,9 +53,9 @@ namespace STM_AnNinh.Forms.Records.Details
                 lblTieuDe.Text = StaticPool.language != "en-US" ? "KHUÔN MẶT PHÁT HIỆN " : "FACE:  " + $"-{objectKM.TenCam}";
                 lblNgayGio.Text = objectKM.TenCam + " " + objectKM.EventDateTime.ToString("dd/MM/yyyy HH:mm:ss");
 
-                AppState.configs.LoadAnh(objectKM.PathImageAIObj, picMatDoiTuong);
-                AppState.configs.LoadAnh(objectKM.FileAnhTrungKhop + "KM.jpg", picKhuonMatTemp); ;
-                AppState.configs.LoadAnh(objectKM.PathImageToanCanh, picAnhDoiTuong);
+                ImageService.LoadAnh(objectKM.PathImageAIObj, picMatDoiTuong);
+                ImageService.LoadAnh(objectKM.FileAnhTrungKhop + "KM.jpg", picKhuonMatTemp); ;
+                ImageService.LoadAnh(objectKM.PathImageToanCanh, picAnhDoiTuong);
                 bmpAnhGoc = new Bitmap(picAnhDoiTuong.Image);
 
                 #region Ve Hinh KM len Anh
@@ -143,7 +144,7 @@ namespace STM_AnNinh.Forms.Records.Details
                                     pic.SizeMode = PictureBoxSizeMode.StretchImage;
                                     pic.Height = picKhuonMatTemp.Height;
                                     pic.Width = picKhuonMatTemp.Width;
-                                    AppState.configs.LoadAnh(json.fileAnh + "KM.jpg", pic);
+                                    ImageService.LoadAnh(json.fileAnh + "KM.jpg", pic);
                                     flowLayoutPanel1.Controls.Add(pic);
                                 }
                             }
@@ -175,7 +176,7 @@ namespace STM_AnNinh.Forms.Records.Details
                 if (picAnhDoiTuong.Image != null)
                 {
                     btnBatZoom.Visible = true;
-                    AppState.configs.SaveImage((Bitmap)picAnhDoiTuong.Image, Application.StartupPath + "/XemAnh/XemAnh.jpg");
+                    ImageService.SaveImage((Bitmap)picAnhDoiTuong.Image, Application.StartupPath + "/XemAnh/XemAnh.jpg");
                 }
 
                 AppState.configs.isKichHienThongTinBS = false;
@@ -204,7 +205,7 @@ namespace STM_AnNinh.Forms.Records.Details
                 if (saveFileDialog1.ShowDialog() == DialogResult.OK)
                 {
                     string copyAdrress = saveFileDialog1.FileName;
-                    AppState.configs.SaveImage((Bitmap)picAnhDoiTuong.Image, copyAdrress);
+                    ImageService.SaveImage((Bitmap)picAnhDoiTuong.Image, copyAdrress);
                 }
             }
             catch (Exception ex)
@@ -286,7 +287,7 @@ namespace STM_AnNinh.Forms.Records.Details
                 if (saveFileDialog1.ShowDialog() == DialogResult.OK)
                 {
                     string copyAdrress = saveFileDialog1.FileName;
-                    AppState.configs.SaveImage(bmpAnhGoc, copyAdrress);
+                    ImageService.SaveImage(bmpAnhGoc, copyAdrress);
                 }
             }
             catch (Exception ex)

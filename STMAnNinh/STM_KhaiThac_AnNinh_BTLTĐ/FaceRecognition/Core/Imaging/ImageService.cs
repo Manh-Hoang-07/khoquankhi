@@ -38,15 +38,21 @@ using STM_KhaiThac_AnNinh.Core.Common;
 using STM_KhaiThac_AnNinh.Core.Logging;
 using STM_KhaiThac_AnNinh.Core.Security;
 using STM_KhaiThac_AnNinh.Core.Services;
+using STM_KhaiThac_AnNinh.Core;
+using STM_KhaiThac_AnNinh.Data.Connection;
+using STM_KhaiThac_AnNinh.Data.Repository;
+using STM_KhaiThac_AnNinh.Models.Domain;
+using STM_KhaiThac_AnNinh.Models.Users;
+using STM_KhaiThac_AnNinh.Models.Settings;
 
-namespace STM_KhaiThac_AnNinh.Core
+namespace STM_KhaiThac_AnNinh.Core.Imaging
 {
     /// <summary>Ảnh, video, thư mục lưu ảnh, ổ đĩa.</summary>
-    public partial class Configuration
+    public static class ImageService
     {
         #region create image folder & save image
         #region save image
-        public bool SaveImage(Bitmap bmp, string path)
+        public static bool SaveImage(Bitmap bmp, string path)
         {
             try
             {
@@ -76,11 +82,11 @@ namespace STM_KhaiThac_AnNinh.Core
         #endregion
 
         #region tạo thư mục lưu trữ ảnh theo các làn
-        public string CreateImageFolder()
+        public static string CreateImageFolder()
         {
             try
             {
-                string imageFolder_save = imageFolder;
+                string imageFolder_save = Configuration.imageFolder;
 
                 if (Directory.Exists(imageFolder_save))
                 {
@@ -101,11 +107,11 @@ namespace STM_KhaiThac_AnNinh.Core
 
             return "";
         }
-        public string GetFolder(string tenFolder)
+        public static string GetFolder(string tenFolder)
         {
             try
             {
-                string imageFolder_save = imageFolder + @"\" + tenFolder;
+                string imageFolder_save = Configuration.imageFolder + @"\" + tenFolder;
 
                 return imageFolder_save;
             }
@@ -116,11 +122,11 @@ namespace STM_KhaiThac_AnNinh.Core
 
             return "";
         }
-        public string CreateImageFolderC(string tenFolder)
+        public static string CreateImageFolderC(string tenFolder)
         {
             try
             {
-                string imageFolder_save = imageFolder;
+                string imageFolder_save = Configuration.imageFolder;
 
                 if (Directory.Exists(imageFolder_save))
                 {
@@ -143,11 +149,11 @@ namespace STM_KhaiThac_AnNinh.Core
             return "";
         }
 
-        public string CreateImageFolder_DKXeThang()
+        public static string CreateImageFolder_DKXeThang()
         {
             try
             {
-                string imageFolder_save = imageFolder;
+                string imageFolder_save = Configuration.imageFolder;
 
                 if (Directory.Exists(imageFolder_save))
                 {
@@ -167,12 +173,12 @@ namespace STM_KhaiThac_AnNinh.Core
 
             return "";
         }
-        public string GetImageFolder_DKXeThang()
+        public static string GetImageFolder_DKXeThang()
         {
             try
             {
                 DateTime now = DateTime.Now;
-                string imageFolder_save = imageFolder + @"\AnhDangKy\" + now.ToString("yyyy") + "_Thang_" + now.ToString("MM") + @"\" + now.ToString("dd_MM_yyyy");
+                string imageFolder_save = Configuration.imageFolder + @"\AnhDangKy\" + now.ToString("yyyy") + "_Thang_" + now.ToString("MM") + @"\" + now.ToString("dd_MM_yyyy");
 
                 return imageFolder_save;
             }
@@ -186,7 +192,7 @@ namespace STM_KhaiThac_AnNinh.Core
         #endregion
 
         #region create directory
-        public bool CreateDirectory(string path)
+        public static bool CreateDirectory(string path)
         {
             try
             {
@@ -198,7 +204,7 @@ namespace STM_KhaiThac_AnNinh.Core
             }
             catch (Exception ex)
             {
-                MessageBox.Show("Error while create data directory: " + ex.Message);
+                ErrorReporter.Report("Error while create data directory: " + ex.Message);
                 AppLog.Add(LogType.Error, LogModule.Camera, "Lỗi trong CreateDirectory", ex);
             }
             return false;
@@ -207,7 +213,7 @@ namespace STM_KhaiThac_AnNinh.Core
         #endregion
 
 
-        public Bitmap CropImage(Bitmap img, Rectangle cropArea)
+        public static Bitmap CropImage(Bitmap img, Rectangle cropArea)
         {
             try
             {
@@ -236,7 +242,7 @@ namespace STM_KhaiThac_AnNinh.Core
                 return img;
             }
         }
-        public string layLinkAnh(string path, string ipMayXuLy = "127.0.0.1")
+        public static string layLinkAnh(string path, string ipMayXuLy = "127.0.0.1")
         {
             try
             {
@@ -259,7 +265,7 @@ namespace STM_KhaiThac_AnNinh.Core
 
         }
 
-        public string ConvertPathImageToNetworkLink(string path, string ipMayXuLy = "127.0.0.1")
+        public static string ConvertPathImageToNetworkLink(string path, string ipMayXuLy = "127.0.0.1")
         {
             try
             {
@@ -280,15 +286,7 @@ namespace STM_KhaiThac_AnNinh.Core
             }
 
         }
-        public bool DoesImageExistRemotely(string uriToImage)
-        {
-            return true;
-
-
-
-        }
-
-        public void LoadAnhTuanTu(string imgURL, PictureBox pic)
+        public static void LoadAnhTuanTu(string imgURL, PictureBox pic)
         {
             try
             {
@@ -296,7 +294,7 @@ namespace STM_KhaiThac_AnNinh.Core
                 bool useLoaddAsync = false;
                 if (imgURL.Length > 10)
                 {
-                    if (isMayNoiBoCATP && imgURL.Contains(ipMayThuDuc))
+                    if (AppState.configs.isMayNoiBoCATP && imgURL.Contains(ipMayThuDuc))
                     {
                         string path = @"D:\DuLieuAnh\" + imgURL.Substring(11 + ipMayThuDuc.Length);
                         string ipMayXuLy = ipMayThuDuc;
@@ -310,7 +308,7 @@ namespace STM_KhaiThac_AnNinh.Core
                             path2 = "http://" + ipMayXuLy + ":" + Configuration.imageServerPort + "/" + path2;
                         }
 
-                        string diaChi = "http://" + AppState.configs.ipMayCATP + ":5500";
+                        string diaChi = "http://" + ipMayCATP + ":5500";
 
 
                         var client = new RestSharp.RestClient(diaChi);
@@ -382,7 +380,7 @@ namespace STM_KhaiThac_AnNinh.Core
             pic.LoadAsync(url);
         }
 
-        public void LoadAnh(string imgURL, PictureBox pic)
+        public static void LoadAnh(string imgURL, PictureBox pic)
         {
             try
             {
@@ -398,11 +396,11 @@ namespace STM_KhaiThac_AnNinh.Core
                 AppLog.Add(LogType.Error, LogModule.Camera, "Lỗi trong LoadAnh", ex);
             }
         }
-        public void LoadAnh(string imgURL, PictureBox pic, string ipMayXuLy = "127.0.0.1")
+        public static void LoadAnh(string imgURL, PictureBox pic, string ipMayXuLy = "127.0.0.1")
         {
             try
             {
-                if (ipMayXuLy == IPMayChu)
+                if (ipMayXuLy == Configuration.IPMayChu)
                 {
                     string path = imgURL;
                     string path2 = path;
@@ -433,7 +431,7 @@ namespace STM_KhaiThac_AnNinh.Core
                 AppLog.Add(LogType.Error, LogModule.Camera, "Lỗi trong LoadAnh", ex);
             }
         }
-        public async Task hienAnhMangLan(string path, PictureBox pic, string ipMayXuLy = "127.0.0.1")
+        public static async Task hienAnhMangLan(string path, PictureBox pic, string ipMayXuLy = "127.0.0.1")
         {
             Action myaction = () => {
                 try
@@ -468,7 +466,7 @@ namespace STM_KhaiThac_AnNinh.Core
 
         }
 
-        public void LoadAnhByWebClient(string imgURL, PictureBox pic, string ipMayXuLy = "127.0.0.1")
+        public static void LoadAnhByWebClient(string imgURL, PictureBox pic, string ipMayXuLy = "127.0.0.1")
         {
             try
             {
@@ -487,7 +485,7 @@ namespace STM_KhaiThac_AnNinh.Core
             }
         }
 
-        public Bitmap taiAnh(string path, string ipMayXuLy = "127.0.0.1")
+        public static Bitmap taiAnh(string path, string ipMayXuLy = "127.0.0.1")
         {
             try
             {
@@ -519,7 +517,7 @@ namespace STM_KhaiThac_AnNinh.Core
                 return null;
             }
         }
-        public void DownloadVideo(string url, string path, string ipMayXuLy)
+        public static void DownloadVideo(string url, string path, string ipMayXuLy)
         {
             try
             {
@@ -535,7 +533,7 @@ namespace STM_KhaiThac_AnNinh.Core
                 AppLog.Add(LogType.Error, LogModule.Camera, "Lỗi trong DownloadVideo", ex);
             }
         }
-        public async Task DownloadFileAsync(string path, string ipMayXuLy)
+        public static async Task DownloadFileAsync(string path, string ipMayXuLy)
         {
             Action myaction = () => {
                 try
@@ -570,7 +568,7 @@ namespace STM_KhaiThac_AnNinh.Core
 
             await task;
         }
-        public void layDacDiem(string path, ref byte[] dacDiemKM)
+        public static void layDacDiem(string path, ref byte[] dacDiemKM)
         {
             try
             {
@@ -587,7 +585,7 @@ namespace STM_KhaiThac_AnNinh.Core
             }
         }
 
-        public Bitmap resizeImage(Bitmap img, int width, int height)
+        public static Bitmap resizeImage(Bitmap img, int width, int height)
         {
             try
             {
@@ -605,19 +603,19 @@ namespace STM_KhaiThac_AnNinh.Core
             }
         }
 
-        public void LayThongTinKhaiBao()
+        public static void LayThongTinKhaiBao()
         {
             try
             {
-                LoadAppSettingFile();
-                LoadOptions();
+                AppState.configs.LoadAppSettingFile();
+                AppState.configs.LoadOptions();
                 AccessManager.LoadUsers();
                 EmployeeService.LoadNhanviens();
-                LoadCompanyInfo();
+                AppState.configs.LoadCompanyInfo();
                 DoorScheduleService.LoadLichMoCuas();
                 MonitorPointService.LoadDiemGS();
-                LoadTuKyThuat();
-                LoadMayTinhGiamSat();
+                AppState.configs.LoadTuKyThuat();
+                AppState.configs.LoadMayTinhGiamSat();
             }
             catch (Exception ex)
             {
@@ -625,7 +623,7 @@ namespace STM_KhaiThac_AnNinh.Core
             }
         }
 
-        public Bitmap DownloadImage(string url, string dangNhap, string matKhau)
+        public static Bitmap DownloadImage(string url, string dangNhap, string matKhau)
         {
             try
             {
@@ -642,181 +640,9 @@ namespace STM_KhaiThac_AnNinh.Core
             return null;
         }
 
-        public bool CheckDungLuongFreeOCung(string tenOCung, ref double freespace)
-        {
-            try
-            {
-                DriveInfo di = new DriveInfo(tenOCung);
-
-                if (di.IsReady)
-                {
-                    freespace = di.TotalFreeSpace / 1024.00 / 1024.00 / 1024.00; //don vi Gb
-                    return true;
-                }
-                else
-                {
-                    return false;
-                }
-            }
-            catch { return false; }
-        }
-        public bool CheckDungLuongFullOCung(string tenOCung, ref double fullspace)
-        {
-            try
-            {
-                DriveInfo di = new DriveInfo(tenOCung);
-
-                if (di.IsReady)
-                {
-                    fullspace = di.TotalSize / 1024.00 / 1024.00 / 1024.00; //don vi Gb
-                    return true;
-                }
-                else
-                {
-                    return false;
-                }
-            }
-            catch { return false; }
-        }
-
-
-        public void DisplaySummary(DataGridView dataGridView, DataTable dt, string gioBatDau, string gioKetThuc)
-        {
-            try
-            {
-                dataGridView.SafeInvoke(d => d.DataSource = null);
-
-                if (dt != null)
-                {
-                    int n = dt.Rows.Count;
-                    if (n > 0)
-                    {
-                        DataColumn column_Stt = new DataColumn();
-                        column_Stt.ColumnName = "SrNo";
-                        column_Stt.AutoIncrement = true;
-                        column_Stt.AutoIncrementSeed = 1;
-                        column_Stt.AutoIncrementStep = 1;
-                        dt.Columns.Add(column_Stt);
-
-                        DataColumn column_Date = new DataColumn();
-                        column_Date.ColumnName = "Ngay1";
-                        dt.Columns.Add(column_Date);
-
-                        DataColumn column_GioDen = new DataColumn();
-                        column_GioDen.ColumnName = "GioDen1";
-                        dt.Columns.Add(column_GioDen);
-
-                        DataColumn column_GioVe = new DataColumn();
-                        column_GioVe.ColumnName = "GioVe1";
-                        dt.Columns.Add(column_GioVe);
-
-                        DataColumn column_TongThoiGian = new DataColumn();
-                        column_TongThoiGian.ColumnName = "TongThoiGian";
-                        dt.Columns.Add(column_TongThoiGian);
-
-                        DataColumn column_DiMuon = new DataColumn();
-                        column_DiMuon.ColumnName = "DiMuon";
-                        dt.Columns.Add(column_DiMuon);
-
-                        DataColumn column_VeSom = new DataColumn();
-                        column_VeSom.ColumnName = "VeSom";
-                        dt.Columns.Add(column_VeSom);
-
-                        for (int i = 0; i < n; i++)
-                        {
-                            dt.Rows[i]["SrNo"] = i + 1;
-
-                            DateTime ngay = Convert.ToDateTime(dt.Rows[i]["Ngay"].ToString());
-                            dt.Rows[i]["Ngay1"] = ngay.ToString("dd/MM/yyyy");
-
-                            DateTime startTime = Convert.ToDateTime(ngay.ToString("yyyy/MM/dd") + " " + gioBatDau + ":01");
-                            DateTime endTime = Convert.ToDateTime(ngay.ToString("yyyy/MM/dd") + " " + gioKetThuc + ":01");
-
-                            DateTime gioDen = Convert.ToDateTime(dt.Rows[i]["GioDen"].ToString());
-                            dt.Rows[i]["GioDen1"] = gioDen.ToString("HH:mm:ss");
-                            if (gioDen > startTime)
-                                dt.Rows[i]["DiMuon"] = gioDen.Subtract(startTime).ToString(@"hh\:mm\:ss");// String.Format("{0}:{1}", t.Hours, t.Minutes);
-                            else
-                                dt.Rows[i]["DiMuon"] = "";
-
-                            DateTime gioVe = Convert.ToDateTime(dt.Rows[i]["GioVe"].ToString());
-                            dt.Rows[i]["GioVe1"] = gioVe.ToString("HH:mm:ss");
-                            if (gioVe < endTime)
-                                dt.Rows[i]["VeSom"] = endTime.Subtract(gioVe).ToString(@"hh\:mm\:ss"); //String.Format("{0}:{1}", t.Hours, t.Minutes);
-                            else
-                                dt.Rows[i]["VeSom"] = "";
-
-                            dt.Rows[i]["TongThoiGian"] = gioVe.Subtract(gioDen).ToString(@"hh\:mm\:ss"); //String.Format("{0}:{1}", t.Hours, t.Minutes);
-                        }
-
-                        dataGridView.SafeInvoke(d => d.AutoGenerateColumns = false);
-                        dataGridView.SafeInvoke(d => d.DataSource = dt);
-                        dataGridView.SafeInvoke(d => d.Columns[0].DataPropertyName = "SrNo");
-                        dataGridView.SafeInvoke(d => d.Columns[1].DataPropertyName = "TenNhanVien");
-                        dataGridView.SafeInvoke(d => d.Columns[2].DataPropertyName = "PhongBan");
-                        dataGridView.SafeInvoke(d => d.Columns[3].DataPropertyName = "Ngay1");
-                        dataGridView.SafeInvoke(d => d.Columns[4].DataPropertyName = "GioDen1");
-                        dataGridView.SafeInvoke(d => d.Columns[5].DataPropertyName = "Giove1");
-                        dataGridView.SafeInvoke(d => d.Columns[6].DataPropertyName = "TongThoiGian");
-                        dataGridView.SafeInvoke(d => d.Columns[7].DataPropertyName = "DiMuon");
-                        dataGridView.SafeInvoke(d => d.Columns[8].DataPropertyName = "VeSom");
-                    }
-
-                    dt.Dispose();
-                }
-            }
-            catch (Exception ex)
-            {
-                AppLog.Add(LogType.Error, LogModule.Camera, "Lỗi trong DisplaySummary", ex);
-            }
-        }
-
-        public void cropAnhRestService(Bitmap bmp, List<KetQuaChonAnh> listKQChonAnh, ref List<Bitmap> listBimaps)
-        {
-            try
-            {
-                for (int i = 0; i < listKQChonAnh.Count; i++)
-                {
-                    int recX = listKQChonAnh[i].recKM.X;
-                    int recY = listKQChonAnh[i].recKM.Y;
-                    int recWidth = listKQChonAnh[i].recKM.Width;
-                    int recHeight = listKQChonAnh[i].recKM.Height;
-
-                    #region mở rộng vùng cắt gương mặt
-                    int newRecX = recX - recWidth / 2;
-                    int newRecY = recY - recHeight / 2;
-                    int newRecWidth = 2 * recWidth;
-                    int newRecHeight = 2 * recHeight;
-                    if (newRecX < 0)
-                        newRecX = 0;
-                    if (newRecY < 0)
-                        newRecY = 0;
-                    if (newRecX + newRecWidth > bmp.Width)
-                        newRecWidth = bmp.Width - newRecX;
-                    if (newRecY + newRecHeight > bmp.Height)
-                        newRecHeight = bmp.Height - newRecY;
-                    #endregion
-
-                    Bitmap bmpNew = AppState.configs.CropImage(bmp, new Rectangle(newRecX, newRecY, newRecWidth, newRecHeight));
-                    if (bmpNew != null)
-                        listBimaps.Add(bmpNew);
-                }
-
-            }
-            catch (Exception ex)
-            {
-                MessageBox.Show(ex.ToString());
-            }
-        }
-
-        public int MatchingThresholdFromString(string value)
-        {
-            double p = Math.Log10(Math.Max(double.Epsilon, Math.Min(1, double.Parse(value.Replace(CultureInfo.CurrentCulture.NumberFormat.PercentSymbol, "")) / 100)));
-            return Math.Max(0, (int)Math.Round(-12 * p));
-        }
 
         // Ham goi HTTP Get len server
-        public string sendGet(string uri)
+        public static string sendGet(string uri)
         {
             try
             {
@@ -837,48 +663,19 @@ namespace STM_KhaiThac_AnNinh.Core
             }
         }
 
-        public Image RotateImage(Image img, float rotationAngle)
-        {
-            //create an empty Bitmap image
-            Bitmap bmp = new Bitmap(img.Width, img.Height);
-
-            //turn the Bitmap into a Graphics object
-            Graphics gfx = Graphics.FromImage(bmp);
-
-            //now we set the rotation point to the center of our image
-            gfx.TranslateTransform((float)bmp.Width / 2, (float)bmp.Height / 2);
-
-            //now rotate the image
-            gfx.RotateTransform(rotationAngle);
-
-            gfx.TranslateTransform(-(float)bmp.Width / 2, -(float)bmp.Height / 2);
-
-            //set the InterpolationMode to HighQualityBicubic so to ensure a high
-            //quality image once it is transformed to the specified size
-            gfx.InterpolationMode = InterpolationMode.HighQualityBicubic;
-
-            //now draw our new image onto the graphics object
-            gfx.DrawImage(img, new Point(0, 0));
-
-            //dispose of our Graphics object
-            gfx.Dispose();
-
-            return bmp;
-        }
-
 
 
         ////public string ipMayCATP = "192.168.0.19";
-        public string ipMayCATP = "127.0.0.1";
-        public string ipMayThuDuc = "127.0.0.1";
-        public async Task hienAnh(string path, PictureBox pic, string ipMayXuLy = "127.0.0.1")
+        public static string ipMayCATP = "127.0.0.1";
+        public static string ipMayThuDuc = "127.0.0.1";
+        public static async Task hienAnh(string path, PictureBox pic, string ipMayXuLy = "127.0.0.1")
         {
             Action myaction = () => {
                 try
                 {
                     if (path != "" && path.Length > 15)
                     {
-                        if (isMayNoiBoCATP && ipMayXuLy != ipMayThuDuc)
+                        if (AppState.configs.isMayNoiBoCATP && ipMayXuLy != ipMayThuDuc)
                         {
                             string path2 = path;
                             if (ipMayXuLy != "" && ipMayXuLy != "127.0.0.1")
@@ -890,7 +687,7 @@ namespace STM_KhaiThac_AnNinh.Core
                                 path2 = "http://" + ipMayXuLy + ":" + Configuration.imageServerPort + "/" + path2;
                             }
 
-                            string diaChi = "http://" + AppState.configs.ipMayCATP + ":5500";
+                            string diaChi = "http://" + ipMayCATP + ":5500";
                             var client = new RestSharp.RestClient(diaChi);
                          
                             client.Timeout = 6000;

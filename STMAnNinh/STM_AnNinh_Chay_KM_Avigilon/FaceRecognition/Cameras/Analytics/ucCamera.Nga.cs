@@ -34,6 +34,7 @@ using STM_AnNinh.Models.AI;
 using STM_AnNinh.Models.Results;
 using STM_AnNinh.Core.Common;
 using STM_AnNinh.Core.Logging;
+using STM_AnNinh.Core.Imaging;
 
 namespace STM_AnNinh.Cameras
 {
@@ -176,7 +177,7 @@ namespace STM_AnNinh.Cameras
                         List<VuKhiChayAI> listNguois = traLoiFull_AI_AnNinh.listNguois;
                         if (listNguois != null && listNguois.Count > 0)
                         {
-                            Bitmap anhGoc = AppState.configs.NapAnhBanSao(fileAnh);
+                            Bitmap anhGoc = ImageService.NapAnhBanSao(fileAnh);
                             int countanhluu = 1;
                             //loai bỏ các trường hợp người đứng tỷ lệ height > 2*width
                             for (int j = 0; j < listNguois.Count; j++)
@@ -194,11 +195,11 @@ namespace STM_AnNinh.Cameras
                                     if (rec.X > 0 && rec.Y > 0 && (rec.X + rec.Width < anhGoc.Width) && (rec.Y + rec.Height < anhGoc.Height))
                                     {
                                         //đưa vào nhận dạng ngã
-                                        Bitmap anhNguoiOnly = AppState.configs.CropImage(anhGoc, rec);
+                                        Bitmap anhNguoiOnly = ImageService.CropImage(anhGoc, rec);
 
                                         if (anhNguoiOnly != null)
                                         {
-                                            AppState.configs.SaveImage(anhNguoiOnly, fileAnh + "_Nga" + countanhluu.ToString() + ".jpg.jpg");
+                                            ImageService.SaveImage(anhNguoiOnly, fileAnh + "_Nga" + countanhluu.ToString() + ".jpg.jpg");
                                             //kiem tra nguoi giao nhau
                                             string diaChiAPI_KT = "http://" + AppState.configs.apiPoseIP + ":" + AppState.configs.apiPosePort.ToString();
 
@@ -365,7 +366,7 @@ namespace STM_AnNinh.Cameras
 
                 string fileAnhViPham = fileAnhGoc + "Nga" + countViPham.ToString() + ".jpg";
 
-                Bitmap bmpNew = AppState.configs.NapAnhBanSao(fileAnhGoc);
+                Bitmap bmpNew = ImageService.NapAnhBanSao(fileAnhGoc);
 
                 //luu ảnh
                 using (var canvas = Graphics.FromImage(bmpNew))
@@ -376,7 +377,7 @@ namespace STM_AnNinh.Cameras
                 }
 
                 //save file
-                AppState.configs.SaveImage(bmpNew, fileAnhViPham);
+                ImageService.SaveImage(bmpNew, fileAnhViPham);
 
                 ViPhamAnNinh viPham = new ViPhamAnNinh();
                 viPham.EventDateTime = eventDateTime;
@@ -463,7 +464,7 @@ namespace STM_AnNinh.Cameras
                     AppState.Database.Try(() => { AppState.configs.Repo.Events.InsertTemp(EventTypes.Fall, cols_commandTemp); return true; });
 
                     //ghi hình
-                    Task.Run(() => AppState.configs.ghiHinhFileMp4(hieuUngAIs.linkGhiHinh, viPham.FileAnh + ".mp4", hieuUngAIs.recordSeconds));
+                    Task.Run(() => ImageService.ghiHinhFileMp4(hieuUngAIs.linkGhiHinh, viPham.FileAnh + ".mp4", hieuUngAIs.recordSeconds));
 
                     if (idEvent > 0 && !isXoaTam)
                     {

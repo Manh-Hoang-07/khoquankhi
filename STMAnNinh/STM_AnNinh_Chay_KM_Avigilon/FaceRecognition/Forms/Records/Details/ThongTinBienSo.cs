@@ -18,6 +18,7 @@ using STM_AnNinh.Core.Common;
 using STM_AnNinh.Core.Logging;
 using STM_AnNinh.Core.Security;
 using STM_AnNinh.Core.Services;
+using STM_AnNinh.Core.Imaging;
 
 namespace STM_AnNinh.Forms.Records.Details
 {
@@ -92,7 +93,7 @@ namespace STM_AnNinh.Forms.Records.Details
 
             try
             {
-                AppState.configs.LoadAnh(objectBS.PathImageAIObj, picBienSo);
+                ImageService.LoadAnh(objectBS.PathImageAIObj, picBienSo);
                 FitPlateImage();
 
                 var old = picAnhToanCanh.Image;

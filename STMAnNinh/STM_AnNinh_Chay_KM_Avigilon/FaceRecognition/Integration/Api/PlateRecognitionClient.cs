@@ -8,6 +8,7 @@ using Newtonsoft.Json;
 using STM_AnNinh.Core.Reports;
 using STM_AnNinh.Models.AI;
 using STM_AnNinh.Core.Common;
+using STM_AnNinh.Core.Imaging;
 
 namespace STM_AnNinh.Integration.Api
 {
@@ -114,7 +115,7 @@ namespace STM_AnNinh.Integration.Api
         /// <summary>Chép ảnh (đổi sang JPEG) vào thư mục ảnh đăng ký của hệ thống để server ANPR đọc được.</summary>
         static string PrepareImage(string imagePath)
         {
-            string folder = AppState.configs.CreateImageFolder_DKXeThang();
+            string folder = ImageService.CreateImageFolder_DKXeThang();
             if (string.IsNullOrEmpty(folder)) folder = Path.Combine(Path.GetTempPath(), "CMS-AIS");
             Directory.CreateDirectory(folder);
             string target = Path.Combine(folder, DateTime.Now.ToString("HHmmss_fff") + "_DangKyBienSo.jpg");

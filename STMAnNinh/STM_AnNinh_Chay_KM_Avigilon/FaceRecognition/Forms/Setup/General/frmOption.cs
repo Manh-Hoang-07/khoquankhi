@@ -19,6 +19,8 @@ using STM_AnNinh.Forms.Setup.Notifications;
 using STM_AnNinh.Core.Common;
 using STM_AnNinh.Core.Ui;
 using STM_AnNinh.Core.Security;
+using STM_AnNinh.Core.Storage;
+using STM_AnNinh.Core.Imaging;
 
 namespace STM_AnNinh.Forms.Setup.General
 {
@@ -479,7 +481,7 @@ namespace STM_AnNinh.Forms.Setup.General
             {
                 string tenOCung = "D";
                 double fullspace = 0;
-                if (AppState.configs.CheckDungLuongFullOCung(tenOCung, ref fullspace))
+                if (DiskCleanup.CheckDungLuongFullOCung(tenOCung, ref fullspace))
                 {
                     double half_FullSpace = fullspace / 2;
                     if (AppState.configs.dungLuongXoaTran > half_FullSpace)
@@ -576,7 +578,7 @@ namespace STM_AnNinh.Forms.Setup.General
             AppState.configs.SaveAppSettingFile();            
             AppState.configs.UpdateOption();
 
-            AppState.configs.logoCompanyImage = AppState.configs.resizeImage((Bitmap)picCompanyLogo.Image, 320, 240);
+            AppState.configs.logoCompanyImage = ImageService.resizeImage((Bitmap)picCompanyLogo.Image, 320, 240);
             AppState.configs.UpdateCompanyInfo(txtCompanyName.Text, txtCompanyAddress.Text, txtTel.Text, txtWebsite.Text, picCompanyLogo.Image, txtCompanyNameReport.Text, txtCompanyAddressReport.Text);
 
             AppState.configs.UpdateCapNhapThongTin();   
@@ -647,7 +649,7 @@ namespace STM_AnNinh.Forms.Setup.General
             {
                 string server_path = "http://" + txtAPIFaceIP.Text + ":" + numAPIFacePort.Value.ToString() + "/getMacActive";
                 // Goi len server va tra ve ket qua                
-                string retStr = AppState.configs.sendGet(server_path).Trim('"');
+                string retStr = ImageService.sendGet(server_path).Trim('"');
                 if (retStr != "")
                 {
                     string key = "ToiYeuBienBac=" + retStr.ToUpper();
@@ -696,7 +698,7 @@ namespace STM_AnNinh.Forms.Setup.General
             {
                 string server_path = "http://" + txtAPIFaceEmotionIP.Text + ":" + numAPIFaceEmotionPort.Value.ToString() + "/getMacActive";
                 // Goi len server va tra ve ket qua                
-                string retStr = AppState.configs.sendGet(server_path);
+                string retStr = ImageService.sendGet(server_path);
                 if (retStr != "")
                 {
                     string key = "ToiYeuBienBac=" + retStr.ToUpper();
@@ -716,7 +718,7 @@ namespace STM_AnNinh.Forms.Setup.General
             {
                 string server_path = "http://" + txtAPIHeadIP.Text + ":" + numAPIHeadPort.Value.ToString() + "/getMacActive";
                 // Goi len server va tra ve ket qua                
-                string retStr = AppState.configs.sendGet(server_path).Trim('"');
+                string retStr = ImageService.sendGet(server_path).Trim('"');
                 if (retStr != "")
                 {
                     string key = "ToiYeuBB_AINX=" + retStr.ToUpper();
@@ -737,7 +739,7 @@ namespace STM_AnNinh.Forms.Setup.General
                 string server_path = "http://" + txtAPIVuKhiIP.Text + ":" + numAPIVuKhiPort.Value.ToString() + "/getMacActive";
 
                 // Goi len server va tra ve ket qua                
-                string retStr = AppState.configs.sendGet(server_path);
+                string retStr = ImageService.sendGet(server_path);
                 if (retStr != "")
                 {
                     retStr = retStr.Replace("\"", "");
@@ -758,7 +760,7 @@ namespace STM_AnNinh.Forms.Setup.General
             {
                 string server_path = "http://" + txtAPIDanhNhauIP.Text + ":" + numAPIDanhNhauPort.Value.ToString() + "/getMacActive";
                 // Goi len server va tra ve ket qua                
-                string retStr = AppState.configs.sendGet(server_path);
+                string retStr = ImageService.sendGet(server_path);
                 if (retStr != "")
                 {
                     string key = "ToiYeuBienBac=" + retStr.ToUpper();
@@ -778,7 +780,7 @@ namespace STM_AnNinh.Forms.Setup.General
             {
                 string server_path = "http://" + txtAPIPoseIP.Text + ":" + numAPIPosePort.Value.ToString() + "/getMacActive";
                 // Goi len server va tra ve ket qua                
-                string retStr = AppState.configs.sendGet(server_path);
+                string retStr = ImageService.sendGet(server_path);
                 if (retStr != "")
                 {
                     string key = "ToiYeuBienBac=" + retStr.ToUpper();
@@ -798,7 +800,7 @@ namespace STM_AnNinh.Forms.Setup.General
             {
                 string server_path = "http://" + txtAPIBienSoIP.Text + ":" + numAPIBienSoPort.Value.ToString() + "/getMacActive";
                 // Goi len server va tra ve ket qua                
-                string retStr = AppState.configs.sendGet(server_path);
+                string retStr = ImageService.sendGet(server_path);
                 if (retStr != "")
                 {
                     string key = "ToiYeuBienBac=" + retStr.ToUpper();

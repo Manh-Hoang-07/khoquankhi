@@ -6,6 +6,7 @@ using STM_KhaiThac_AnNinh.Models.AI;
 using STM_KhaiThac_AnNinh.Models.Results;
 using STM_KhaiThac_AnNinh.Core.Common;
 using STM_KhaiThac_AnNinh.Core.Logging;
+using STM_KhaiThac_AnNinh.Core.Imaging;
 
 namespace STM_KhaiThac_AnNinh.Core.Live
 {
@@ -68,10 +69,10 @@ namespace STM_KhaiThac_AnNinh.Core.Live
             kq.IdDoiTuong = bs.IDDoiTuong;
             kq.FileAnh = "";
 
-            kq.PathImageAIObj = AppState.configs.ConvertPathImageToNetworkLink(bs.PathImageBienSo, bs.IPMay);
-            kq.PathImagePhuongTien = AppState.configs.ConvertPathImageToNetworkLink(bs.PathImagePhuongTien, bs.IPMay);
-            kq.PathImageToanCanh = AppState.configs.ConvertPathImageToNetworkLink(bs.PathImageToanCanh, bs.IPMay);
-            kq.PathImageToanCanhVeHinh = AppState.configs.ConvertPathImageToNetworkLink(bs.PathImageToanCanhVeHinh, bs.IPMay);
+            kq.PathImageAIObj = ImageService.ConvertPathImageToNetworkLink(bs.PathImageBienSo, bs.IPMay);
+            kq.PathImagePhuongTien = ImageService.ConvertPathImageToNetworkLink(bs.PathImagePhuongTien, bs.IPMay);
+            kq.PathImageToanCanh = ImageService.ConvertPathImageToNetworkLink(bs.PathImageToanCanh, bs.IPMay);
+            kq.PathImageToanCanhVeHinh = ImageService.ConvertPathImageToNetworkLink(bs.PathImageToanCanhVeHinh, bs.IPMay);
 
             kq.MauBien = bs.MauBien;
             kq.MauXe = bs.MauXe;

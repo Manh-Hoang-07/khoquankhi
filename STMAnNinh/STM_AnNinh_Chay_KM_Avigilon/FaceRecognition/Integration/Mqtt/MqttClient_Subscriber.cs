@@ -15,6 +15,7 @@ using System.Threading.Tasks;
 using STM_AnNinh.Core;
 using STM_AnNinh.Core.Common;
 using STM_AnNinh.Core.Logging;
+using STM_AnNinh.Core.Imaging;
 
 namespace STM_AnNinh.Integration.Mqtt
 {
@@ -95,7 +96,7 @@ namespace STM_AnNinh.Integration.Mqtt
             {
                 if (string.IsNullOrEmpty(clientID))
                 {
-                    clientID = "ClientSubscriber_" + AppState.configs.GetSyncID();
+                    clientID = "ClientSubscriber_" + ImageService.GetSyncID();
                 }
 
                 var mqttFactory = new MqttFactory();

@@ -8,6 +8,7 @@ using System.Text;
 using System.Windows.Forms;
 using SilverSea.Video.Tools;
 using STM_KhaiThac_AnNinh.Core.Common;
+using STM_KhaiThac_AnNinh.Core.Imaging;
 
 namespace STM_KhaiThac_AnNinh.Forms.Setup.Devices
 {
@@ -339,7 +340,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Setup.Devices
             {
                 Bitmap currentVideoFrame = currentCamera.GetCurrentVideoFrame();
                 if (currentCamera.Description != "" && currentCamera.Description.Contains("http"))
-                    currentVideoFrame = AppState.configs.DownloadImage(currentCamera.Description, currentCamera.Login, currentCamera.Password);
+                    currentVideoFrame = ImageService.DownloadImage(currentCamera.Description, currentCamera.Login, currentCamera.Password);
                 
                 if (currentVideoFrame != null)
                 {

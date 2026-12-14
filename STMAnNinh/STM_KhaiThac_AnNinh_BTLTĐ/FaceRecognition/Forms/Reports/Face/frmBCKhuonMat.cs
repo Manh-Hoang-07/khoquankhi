@@ -32,6 +32,7 @@ using STM_KhaiThac_AnNinh.Core.Common;
 using STM_KhaiThac_AnNinh.Models.Settings;
 using STM_KhaiThac_AnNinh.Core.Logging;
 using STM_KhaiThac_AnNinh.Core.Services;
+using STM_KhaiThac_AnNinh.Core.Imaging;
 
 namespace STM_KhaiThac_AnNinh.Forms.Reports.Face
 {
@@ -592,21 +593,21 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Face
                     if (! AppState.configs.localReport)
                     {
             
-                        fileAnhTrungKhop = AppState.configs.ConvertPathImageToNetworkLink(dtr["FileAnhTrungKhop"].ToString() + "KM.jpg", dtr["IPMayXuLy"].ToString());
-                        fileAnhKM = AppState.configs.ConvertPathImageToNetworkLink(dtr["FileAnh"].ToString(), dtr["IPMayXuLy"].ToString());
+                        fileAnhTrungKhop = ImageService.ConvertPathImageToNetworkLink(dtr["FileAnhTrungKhop"].ToString() + "KM.jpg", dtr["IPMayXuLy"].ToString());
+                        fileAnhKM = ImageService.ConvertPathImageToNetworkLink(dtr["FileAnh"].ToString(), dtr["IPMayXuLy"].ToString());
 
-                        fileAnhGoc = AppState.configs.ConvertPathImageToNetworkLink(dtr["FileAnhGoc"].ToString(), dtr["IPMayXuLy"].ToString());
-                        fileAnhVeHinh = AppState.configs.ConvertPathImageToNetworkLink(dtr["FileAnhGoc"].ToString() + ".VeHinhKM.jpg", dtr["IPMayXuLy"].ToString());
+                        fileAnhGoc = ImageService.ConvertPathImageToNetworkLink(dtr["FileAnhGoc"].ToString(), dtr["IPMayXuLy"].ToString());
+                        fileAnhVeHinh = ImageService.ConvertPathImageToNetworkLink(dtr["FileAnhGoc"].ToString() + ".VeHinhKM.jpg", dtr["IPMayXuLy"].ToString());
 
-                            AppState.configs.LoadAnh(fileAnhTrungKhop, picKhuonMatDK);
-                            AppState.configs.LoadAnh(fileAnhVeHinh, picAnh);
-                            AppState.configs.LoadAnh(fileAnhKM, picKhuonMat);
+                            ImageService.LoadAnh(fileAnhTrungKhop, picKhuonMatDK);
+                            ImageService.LoadAnh(fileAnhVeHinh, picAnh);
+                            ImageService.LoadAnh(fileAnhKM, picKhuonMat);
                     }
                     else
                     {
-                        AppState.configs.LoadAnh(fileAnhTrungKhop, picKhuonMatDK);
-                        AppState.configs.LoadAnh(fileAnhVeHinh, picAnh);
-                        AppState.configs.LoadAnh(fileAnhKM, picKhuonMat);
+                        ImageService.LoadAnh(fileAnhTrungKhop, picKhuonMatDK);
+                        ImageService.LoadAnh(fileAnhVeHinh, picAnh);
+                        ImageService.LoadAnh(fileAnhKM, picKhuonMat);
                     }
                   
 
@@ -671,7 +672,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Face
 
                 if (picAnh.Image != null)
                 {
-                    AppState.configs.SaveImage((Bitmap)picAnh.Image, Application.StartupPath + "/XemAnh/XemAnh.jpg");
+                    ImageService.SaveImage((Bitmap)picAnh.Image, Application.StartupPath + "/XemAnh/XemAnh.jpg");
                 }
             }
             catch (Exception ex)
@@ -946,7 +947,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Face
 
                     DateTime now = DateTime.Now;
                     string pathFileAnh = "";
-                    pathFileAnh = AppState.configs.CreateImageFolder_DKXeThang() + "\\" + "NV_" + now.ToString("HH_mm_ss_tttt") + "_KhuonMat.jpg";
+                    pathFileAnh = ImageService.CreateImageFolder_DKXeThang() + "\\" + "NV_" + now.ToString("HH_mm_ss_tttt") + "_KhuonMat.jpg";
 
                     if (File.Exists(fileDacDiem))
                     {
@@ -1006,7 +1007,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Face
 
                     DateTime now = DateTime.Now;
                     string pathFileAnh = "";
-                    pathFileAnh = AppState.configs.CreateImageFolder_DKXeThang() + "\\" + "NV_" + now.ToString("HH_mm_ss_tttt") + "_KhuonMat.jpg";
+                    pathFileAnh = ImageService.CreateImageFolder_DKXeThang() + "\\" + "NV_" + now.ToString("HH_mm_ss_tttt") + "_KhuonMat.jpg";
                     
                     if (File.Exists(fileDacDiem))
                     {
@@ -1206,7 +1207,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Face
                         if (currentPicAnh != null)
                         {
                             string copyAdrress = saveFileDialog1.FileName;
-                            AppState.configs.SaveImage(currentPicAnh, copyAdrress);
+                            ImageService.SaveImage(currentPicAnh, copyAdrress);
                         }
                     }
                 }
@@ -1229,11 +1230,11 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Face
                         if (saveFileDialog1.ShowDialog() == DialogResult.OK)
                         {
 
-                            Bitmap currentPicAnh = AppState.configs.DownloadImage(currentFileAnhGoc, "", "");
+                            Bitmap currentPicAnh = ImageService.DownloadImage(currentFileAnhGoc, "", "");
                             if (currentPicAnh != null)
                             {
                                 string copyAdrress = saveFileDialog1.FileName;
-                                AppState.configs.SaveImage(currentPicAnh, copyAdrress);
+                                ImageService.SaveImage(currentPicAnh, copyAdrress);
                             }
                         }
                     }
@@ -1401,7 +1402,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Face
                                             }
                                             else
                                             {
-                                                doiTuongChonTracking.fileAnhTrungKhop = AppState.configs.layLinkAnh(fileAnhTrungKhop, ipMayXuLy);
+                                                doiTuongChonTracking.fileAnhTrungKhop = ImageService.layLinkAnh(fileAnhTrungKhop, ipMayXuLy);
 
                                             }
 
@@ -1412,7 +1413,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Face
                                             }
                                             else
                                             {
-                                                doiTuongChonTracking.fileAnhGoc = AppState.configs.layLinkAnh(fileAnhGoc, ipMayXuLy);
+                                                doiTuongChonTracking.fileAnhGoc = ImageService.layLinkAnh(fileAnhGoc, ipMayXuLy);
 
                                             }
                                             string fileAnh = dtr["FileAnh"].ToString();
@@ -1423,7 +1424,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Face
                                             }
                                             else
                                             {
-                                                doiTuongChonTracking.fileAnhKM = AppState.configs.layLinkAnh(fileAnh + "KM.jpg", ipMayXuLy);
+                                                doiTuongChonTracking.fileAnhKM = ImageService.layLinkAnh(fileAnh + "KM.jpg", ipMayXuLy);
 
                                             }
 

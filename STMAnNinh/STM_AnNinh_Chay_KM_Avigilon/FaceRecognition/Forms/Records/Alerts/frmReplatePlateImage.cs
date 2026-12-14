@@ -5,6 +5,7 @@ using STM_AnNinh.Core;
 using STM_AnNinh.Forms.Main;
 using STM_AnNinh.Core.Common;
 using STM_AnNinh.Core.Logging;
+using STM_AnNinh.Core.Imaging;
 
 namespace STM_AnNinh.Forms.Records.Alerts
 {
@@ -72,7 +73,7 @@ namespace STM_AnNinh.Forms.Records.Alerts
         {
             try
             {
-                imageOut = AppState.configs.CropImage(vehicleImage, rect);
+                imageOut = ImageService.CropImage(vehicleImage, rect);
             }
             catch (Exception ex)
             {

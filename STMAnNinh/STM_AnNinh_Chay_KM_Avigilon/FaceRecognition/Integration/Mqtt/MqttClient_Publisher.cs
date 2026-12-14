@@ -14,6 +14,7 @@ using STM_AnNinh;
 using STM_AnNinh.Core;
 using STM_AnNinh.Core.Common;
 using STM_AnNinh.Core.Logging;
+using STM_AnNinh.Core.Imaging;
 
 namespace STM_AnNinh.Integration.Mqtt
 {
@@ -88,7 +89,7 @@ namespace STM_AnNinh.Integration.Mqtt
         {
             if (string.IsNullOrEmpty(clientID))
             {
-                clientID = "ClientPublisher_" + AppState.configs.GetSyncID();
+                clientID = "ClientPublisher_" + ImageService.GetSyncID();
             }
 
             try

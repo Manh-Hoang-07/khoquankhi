@@ -37,6 +37,7 @@ using STM_KhaiThac_AnNinh.Core.Common;
 using STM_KhaiThac_AnNinh.Models.Settings;
 using STM_KhaiThac_AnNinh.Core.Logging;
 using STM_KhaiThac_AnNinh.Core.Services;
+using STM_KhaiThac_AnNinh.Core.Imaging;
 
 
 namespace STM_KhaiThac_AnNinh.Forms.Reports.Plate
@@ -857,10 +858,10 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Plate
 
                     if (!AppState.configs.localReport)
                     {
-                        pathImageBienSo = AppState.configs.ConvertPathImageToNetworkLink(source.PathImageBienSo,source.IPMay);
-                        pathImagePhuongTien = AppState.configs.ConvertPathImageToNetworkLink(source.PathImagePhuongTien, source.IPMay);
-                        pathImageToanCanh = AppState.configs.ConvertPathImageToNetworkLink(source.PathImageToanCanh, source.IPMay);
-                        pathImageToanCanhVeHinh = AppState.configs.ConvertPathImageToNetworkLink(source.PathImageToanCanhVeHinh, source.IPMay);
+                        pathImageBienSo = ImageService.ConvertPathImageToNetworkLink(source.PathImageBienSo,source.IPMay);
+                        pathImagePhuongTien = ImageService.ConvertPathImageToNetworkLink(source.PathImagePhuongTien, source.IPMay);
+                        pathImageToanCanh = ImageService.ConvertPathImageToNetworkLink(source.PathImageToanCanh, source.IPMay);
+                        pathImageToanCanhVeHinh = ImageService.ConvertPathImageToNetworkLink(source.PathImageToanCanhVeHinh, source.IPMay);
                     }
 
 
@@ -1141,19 +1142,19 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Plate
                             fileAnhPhuongTien = item.Source.PathImagePhuongTien;
                             fileAnhToanCanhVeHinh = item.Source.PathImageToanCanhVeHinh;
 
-                            AppState.configs.LoadAnh(fileAnhBienSo, picBienSo);
-                            AppState.configs.LoadAnh(fileAnhToanCanhVeHinh, picAnh);
+                            ImageService.LoadAnh(fileAnhBienSo, picBienSo);
+                            ImageService.LoadAnh(fileAnhToanCanhVeHinh, picAnh);
                         }
                         else
                         {
-                            fileAnhBienSo = AppState.configs.ConvertPathImageToNetworkLink(item.Source.PathImageBienSo, item.Source.IPMay);
-                            fileAnhPhuongTien = AppState.configs.ConvertPathImageToNetworkLink(item.Source.PathImagePhuongTien, item.Source.IPMay);
-                            fileAnhToanCanh = AppState.configs.ConvertPathImageToNetworkLink(item.Source.PathImageToanCanh, item.Source.IPMay);
-                            fileAnhToanCanhVeHinh = AppState.configs.ConvertPathImageToNetworkLink(item.Source.PathImageToanCanhVeHinh, item.Source.IPMay);
+                            fileAnhBienSo = ImageService.ConvertPathImageToNetworkLink(item.Source.PathImageBienSo, item.Source.IPMay);
+                            fileAnhPhuongTien = ImageService.ConvertPathImageToNetworkLink(item.Source.PathImagePhuongTien, item.Source.IPMay);
+                            fileAnhToanCanh = ImageService.ConvertPathImageToNetworkLink(item.Source.PathImageToanCanh, item.Source.IPMay);
+                            fileAnhToanCanhVeHinh = ImageService.ConvertPathImageToNetworkLink(item.Source.PathImageToanCanhVeHinh, item.Source.IPMay);
                             textBox1.Text = fileAnhToanCanhVeHinh;
 
-                            AppState.configs.LoadAnh(fileAnhBienSo, picBienSo);
-                            AppState.configs.LoadAnh(fileAnhToanCanhVeHinh, picAnh);
+                            ImageService.LoadAnh(fileAnhBienSo, picBienSo);
+                            ImageService.LoadAnh(fileAnhToanCanhVeHinh, picAnh);
                         }
 
 
@@ -1202,7 +1203,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Plate
 
                 if (picAnh.Image != null)
                 {
-                    AppState.configs.SaveImage((Bitmap)picAnh.Image, Application.StartupPath + "/XemAnh/XemAnh.jpg");
+                    ImageService.SaveImage((Bitmap)picAnh.Image, Application.StartupPath + "/XemAnh/XemAnh.jpg");
                 }
             }
             catch (Exception ex)
@@ -1598,10 +1599,10 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Plate
 
                         if (!AppState.configs.localReport)
                         {
-                            pathImageBienSo = AppState.configs.ConvertPathImageToNetworkLink(source.PathImageBienSo, source.IPMay);
-                            pathImagePhuongTien = AppState.configs.ConvertPathImageToNetworkLink(source.PathImagePhuongTien, source.IPMay);
-                            pathImageToanCanh = AppState.configs.ConvertPathImageToNetworkLink(source.PathImageToanCanh, source.IPMay);
-                            pathImageToanCanhVeHinh = AppState.configs.ConvertPathImageToNetworkLink(source.PathImageToanCanhVeHinh, source.IPMay);
+                            pathImageBienSo = ImageService.ConvertPathImageToNetworkLink(source.PathImageBienSo, source.IPMay);
+                            pathImagePhuongTien = ImageService.ConvertPathImageToNetworkLink(source.PathImagePhuongTien, source.IPMay);
+                            pathImageToanCanh = ImageService.ConvertPathImageToNetworkLink(source.PathImageToanCanh, source.IPMay);
+                            pathImageToanCanhVeHinh = ImageService.ConvertPathImageToNetworkLink(source.PathImageToanCanhVeHinh, source.IPMay);
                         }
 
 
@@ -1881,7 +1882,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Plate
 
         static STM_KhaiThac_AnNinh.Models.AI.KetQuaObjectAI ToResult(BienSoLuuES s, string id)
         {
-            Func<string, string> link = path => AppState.configs.localReport ? path : AppState.configs.ConvertPathImageToNetworkLink(path, s.IPMay);
+            Func<string, string> link = path => AppState.configs.localReport ? path : ImageService.ConvertPathImageToNetworkLink(path, s.IPMay);
             var bs = new STM_KhaiThac_AnNinh.Models.AI.KetQuaObjectAI
             {
                 IndexCam = s.CamID, TenCam = s.ViTri, KinhDo = s.KinhDo.ToString(), ViDo = s.ViDo.ToString(),
@@ -2012,7 +2013,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Plate
         {
             try
             {
-                Bitmap img = AppState.configs.DownloadImage(fileAnhToanCanh, "", "");
+                Bitmap img = ImageService.DownloadImage(fileAnhToanCanh, "", "");
                 frmViewImage frm = new frmViewImage();
                 frm.CurrentImage = img;
                 frm.ShowDialog();
@@ -2038,7 +2039,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Plate
                         if (currentPicAnh != null)
                         {
                             string copyAdrress = saveFileDialog1.FileName;                      
-                            AppState.configs.SaveImage(currentPicAnh, copyAdrress);
+                            ImageService.SaveImage(currentPicAnh, copyAdrress);
                         }
                     }
                 }
@@ -2059,11 +2060,11 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Plate
                     if (saveFileDialog1.ShowDialog() == DialogResult.OK)
                     {
 
-                        Bitmap currentPicAnh = AppState.configs.DownloadImage(fileAnhToanCanh,"","");
+                        Bitmap currentPicAnh = ImageService.DownloadImage(fileAnhToanCanh,"","");
                         if (currentPicAnh != null)
                         {
                             string copyAdrress = saveFileDialog1.FileName;
-                            AppState.configs.SaveImage(currentPicAnh, copyAdrress);
+                            ImageService.SaveImage(currentPicAnh, copyAdrress);
                         }
                     }
                 }
@@ -2091,10 +2092,10 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Plate
                     string fileAnh = fileAnhGoc;
                     string tenFile = Path.GetFileName(fileAnh);
                     string output = "C:\\anhCopy\\BienSo\\" + tenFile;
-                    Bitmap bmp = AppState.configs.taiAnh(fileAnh, Configuration.ipMayXuLyBienSo);
+                    Bitmap bmp = ImageService.taiAnh(fileAnh, Configuration.ipMayXuLyBienSo);
                     if (bmp != null && !File.Exists(output))
                     {
-                        AppState.configs.SaveImage(bmp, output);
+                        ImageService.SaveImage(bmp, output);
                     }
                 }
                 MessageBox.Show("daxong");

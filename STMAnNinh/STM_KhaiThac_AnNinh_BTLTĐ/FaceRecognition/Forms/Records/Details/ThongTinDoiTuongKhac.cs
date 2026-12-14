@@ -19,6 +19,7 @@ using STM_KhaiThac_AnNinh.Core.Security;
 using STM_KhaiThac_AnNinh.Forms.Records.Alerts;
 using STM_KhaiThac_AnNinh.Core.Common;
 using STM_KhaiThac_AnNinh.Core.Logging;
+using STM_KhaiThac_AnNinh.Core.Imaging;
 
 namespace STM_KhaiThac_AnNinh.Forms.Records.Details
 {
@@ -88,11 +89,11 @@ namespace STM_KhaiThac_AnNinh.Forms.Records.Details
                         imageFileToanCanh = dtr["FileAnhGoc"].ToString();
                         fileAnhGoc = dtr["FileAnhGoc"].ToString();
 
-                        imageFileToanCanh_link = AppState.configs.ConvertPathImageToNetworkLink(imageFileToanCanh, ipMayXuLy);
+                        imageFileToanCanh_link = ImageService.ConvertPathImageToNetworkLink(imageFileToanCanh, ipMayXuLy);
 
-                        await AppState.configs.hienAnh(imageFile, picMatDoiTuong0, ipMayXuLy);
+                        await ImageService.hienAnh(imageFile, picMatDoiTuong0, ipMayXuLy);
 
-                        await AppState.configs.hienAnh(imageFileToanCanh + ".VeHinhKM.jpg", picAnhDoiTuong, ipMayXuLy);
+                        await ImageService.hienAnh(imageFileToanCanh + ".VeHinhKM.jpg", picAnhDoiTuong, ipMayXuLy);
 
 
 
@@ -197,7 +198,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Records.Details
                 {
                     // create video source
                     string copyAdrress = saveFileDialog1.FileName;
-                    AppState.configs.SaveImage(bmp, copyAdrress);
+                    ImageService.SaveImage(bmp, copyAdrress);
                 }
             }
             catch (Exception ex)
@@ -233,11 +234,11 @@ namespace STM_KhaiThac_AnNinh.Forms.Records.Details
                     if (saveFileDialog1.ShowDialog() == DialogResult.OK)
                     {
 
-                        Bitmap currentPicAnh = AppState.configs.DownloadImage(imageFileToanCanh_link, "", "");
+                        Bitmap currentPicAnh = ImageService.DownloadImage(imageFileToanCanh_link, "", "");
                         if (currentPicAnh != null)
                         {
                             string copyAdrress = saveFileDialog1.FileName;
-                            AppState.configs.SaveImage(currentPicAnh, copyAdrress);
+                            ImageService.SaveImage(currentPicAnh, copyAdrress);
                         }
                     }
                 }

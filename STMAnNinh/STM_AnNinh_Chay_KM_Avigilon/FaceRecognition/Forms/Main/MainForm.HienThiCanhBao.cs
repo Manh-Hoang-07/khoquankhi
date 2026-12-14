@@ -37,6 +37,7 @@ using STM_AnNinh.Core.Common;
 using STM_AnNinh.Integration.Api;
 using STM_AnNinh.Core.Logging;
 using STM_AnNinh.Core.Ui;
+using STM_AnNinh.Core.Imaging;
 
 #endregion
 
@@ -160,9 +161,9 @@ namespace STM_AnNinh.Forms.Main
                             # region Gom nhom cac khuon mat doi chieu thanh cong
                             if (ketQuaKhuonMat.IsDoiChieuOK)
                             {
-                                anhHienTai = Configuration.DocAnhThuNho(ketQuaKhuonMat.PathImageAIObj);
+                                anhHienTai = ImageService.DocAnhThuNho(ketQuaKhuonMat.PathImageAIObj);
                                 if (AppState.configs.isHienKemAnhDangKy && !string.IsNullOrEmpty(ketQuaKhuonMat.FileAnhTrungKhop))
-                                    anhDangKy = Configuration.DocAnhThuNho(ketQuaKhuonMat.FileAnhTrungKhop + "KM.jpg");
+                                    anhDangKy = ImageService.DocAnhThuNho(ketQuaKhuonMat.FileAnhTrungKhop + "KM.jpg");
                             }
 
                             if (ketQuaKhuonMat.IsDoiChieuOK && AppState.configs.isGomNhomDoiChieuGiong)
@@ -321,7 +322,7 @@ namespace STM_AnNinh.Forms.Main
                                     lastTimeThemMoiNguoiLa = DateTime.UtcNow;
                                     if (isHienThiAnh)
                                     {
-                                        anhHienTai = Configuration.DocAnhThuNho(ketQuaKhuonMat.PathImageAIObj);
+                                        anhHienTai = ImageService.DocAnhThuNho(ketQuaKhuonMat.PathImageAIObj);
                                         ChayTrenGiaoDien("KM#LienTuc", delegate
                                         {
                                             ucFaceTCB_CXD ucKhuonMatLienTuc = new ucFaceTCB_CXD();
@@ -448,7 +449,7 @@ namespace STM_AnNinh.Forms.Main
             {
                 if (isHienThiAnh && !AppState.configs.isKichHienThongTinBS)
                 {
-                    anh = Configuration.DocAnhThuNho(ketQuaDamDongVungCam.PathImageAIObj);
+                    anh = ImageService.DocAnhThuNho(ketQuaDamDongVungCam.PathImageAIObj);
                     ChayTrenGiaoDien("AnNinh#" + ketQuaDamDongVungCam.LoaiBaoCao, delegate
                     {
                         panelAnNinh ucCanhBaoAnNinh = new panelAnNinh();

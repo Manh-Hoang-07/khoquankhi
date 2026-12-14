@@ -33,9 +33,77 @@ namespace STM_AnNinh.Core
     {
         #region ElasticSearch
 
-        public async Task Start_Elasticsearch_service_asynAsync()
+        private bool isRemoteElasticsearchDown = false;
+
+        /// <summary>
+        /// Trạng thái Elasticsearch đang cấu hình: ES trên máy này thì xem Windows service,
+        /// ES ở máy khác thì gọi thử địa chỉ. Gọi ở luồng nền vì có thể chờ mạng vài giây.
+        /// </summary>
+        public string GetElasticsearchStatus()
         {
-            await StartServiceAsyn(Elasticsearch_serviceName, Elasticsearch_serviceTimeOut);
+            return IsLocalElasticsearch()
+                ? GetStatus_Elasticsearch_service()
+                : PingElasticsearch();
+        }
+
+        /// <summary>Như GetElasticsearchStatus, nhưng ES trên máy này chưa chạy thì khởi động service.</summary>
+        public string EnsureElasticsearchRunning()
+        {
+            string status = GetElasticsearchStatus();
+            if (status != "Running" && IsLocalElasticsearch())
+            {
+                Start_Elasticsearch_service();
+                status = GetStatus_Elasticsearch_service();
+            }
+            return status;
+        }
+
+        private bool IsLocalElasticsearch()
+        {
+            try
+            {
+                Uri uri = new Uri(uriES);
+                if (uri.IsLoopback || string.Equals(uri.Host, Environment.MachineName, StringComparison.OrdinalIgnoreCase))
+                    return true;
+
+                IPAddress[] localAddresses = Dns.GetHostAddresses(Dns.GetHostName());
+                return Dns.GetHostAddresses(uri.DnsSafeHost).Any(address => localAddresses.Contains(address));
+            }
+            catch (Exception)
+            {
+                // địa chỉ sai hoặc không phân giải được tên máy: không đụng tới service trên máy này
+                return false;
+            }
+        }
+
+        private string PingElasticsearch()
+        {
+            string status;
+            string error = null;
+            try
+            {
+                var response = clientES.Ping(p => p.RequestConfiguration(r => r.RequestTimeout(TimeSpan.FromSeconds(3))));
+                if (response.IsValid)
+                    status = "Running";
+                else
+                {
+                    int? httpCode = response.ApiCall?.HttpStatusCode;
+                    status = httpCode == 401 || httpCode == 403 ? "Unauthorized" : "Unreachable";
+                    error = response.OriginalException?.Message;
+                }
+            }
+            catch (Exception ex)
+            {
+                status = "Unreachable";
+                error = ex.Message;
+            }
+
+            // chỉ ghi log lúc mới mất kết nối, không lặp lại ở mỗi lần kiểm tra
+            bool isDown = status != "Running";
+            if (isDown && !isRemoteElasticsearchDown)
+                AppLog.Add(LogType.Error, LogModule.App, "Không kết nối được Elasticsearch", data: new { uri = uriES, status, error });
+            isRemoteElasticsearchDown = isDown;
+            return status;
         }
 
         public void Start_Elasticsearch_service()
@@ -63,35 +131,6 @@ namespace STM_AnNinh.Core
            return GetServiceStatus(Elasticsearch_serviceName);
         }
 
-        private async Task StartServiceAsyn(string serviceName, int timeoutMilliseconds)
-        {
-
-            Action myaction = () => {
-                try
-                {
-                    ServiceController service = new ServiceController(serviceName);
-                    if (service.Status == ServiceControllerStatus.Stopped)
-                    {
-                        TimeSpan timeout = TimeSpan.FromMilliseconds(timeoutMilliseconds);
-                        service.Start();
-                        service.WaitForStatus(ServiceControllerStatus.Running, timeout);
-                    }
-                }
-                catch (Exception ex)
-                {
-                    AppLog.Add(LogType.Error, LogModule.App, "Lỗi khởi động service", ex, new { service = serviceName });
-                }
-            };
-            Task task = new Task(myaction);
-            task.Start();
-
-            await task;
-
-            // Làm gì đó sau khi chạy Task ở đây
-            Console.WriteLine("Async2: Làm gì đó sau khi task kết thúc");
-
-            // Không cần trả về vì gốc đồng bộ trả về void, đồng bộ sẽ trả về Task
-        }
         //start service
         private void StartService(string serviceName, int timeoutMilliseconds)
         {

@@ -723,8 +723,8 @@
     <Compile Include="Core\Configuration\General\DatabaseConfigFile.cs" />
     <Compile Include="Core\Configuration\Services\ElasticSearch.cs" />
     <Compile Include="Core\Plates\PlateFormat.cs" />
-    <Compile Include="Core\Configuration\Devices\StorageCleanup.cs" />
-    <Compile Include="Core\Configuration\Devices\Media.cs" />
+    <Compile Include="Core\Storage\DiskCleanup.cs" />
+    <Compile Include="Core\Imaging\ImageService.cs" />
     <Compile Include="Core\Video\MotionProcessor.cs" />
     <Compile Include="Core\Configuration\General\Options.cs" />
     <Compile Include="Core\Security\AccessManager.cs" />

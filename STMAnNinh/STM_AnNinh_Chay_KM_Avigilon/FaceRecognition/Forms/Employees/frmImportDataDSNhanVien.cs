@@ -21,6 +21,7 @@ using STM_AnNinh.Models.Domain;
 using STM_AnNinh.Core.Common;
 using STM_AnNinh.Models.Settings;
 using STM_AnNinh.Core.Services;
+using STM_AnNinh.Core.Imaging;
 
 namespace STM_AnNinh.Forms.Employees
 {
@@ -415,8 +416,8 @@ namespace STM_AnNinh.Forms.Employees
                                             AnhThe_phu = Properties.Resources.oemlogo;
 
                                         #region lưu đường dẫn và file ảnh về máy chủ
-                                        string pathFileAnh = AppState.configs.CreateImageFolder_DKXeThang() + "\\DKHL_" + stt.ToString() + "_" + AppState.configs.ServerTimeNow.ToString("HH_mm_ss_tttt") + "_KhuonMat.jpg";
-                                        string pathFileAnh_phu = AppState.configs.CreateImageFolder_DKXeThang() + "\\DKHL_" + stt.ToString() + "_" + AppState.configs.ServerTimeNow.ToString("HH_mm_ss_tttt") + "_phu_KhuonMat.jpg";
+                                        string pathFileAnh = ImageService.CreateImageFolder_DKXeThang() + "\\DKHL_" + stt.ToString() + "_" + AppState.configs.ServerTimeNow.ToString("HH_mm_ss_tttt") + "_KhuonMat.jpg";
+                                        string pathFileAnh_phu = ImageService.CreateImageFolder_DKXeThang() + "\\DKHL_" + stt.ToString() + "_" + AppState.configs.ServerTimeNow.ToString("HH_mm_ss_tttt") + "_phu_KhuonMat.jpg";
 
                                         string fileAnhMoi = "";
 

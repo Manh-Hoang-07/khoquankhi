@@ -33,6 +33,7 @@ using STM_AnNinh.Models.AI;
 using STM_AnNinh.Models.Results;
 using STM_AnNinh.Core.Common;
 using STM_AnNinh.Core.Logging;
+using STM_AnNinh.Core.Imaging;
 
 namespace STM_AnNinh.Cameras
 {
@@ -205,7 +206,7 @@ namespace STM_AnNinh.Cameras
                                     AppLog.Add(LogType.Debug, LogModule.AI, "NDBS bỏ qua, ảnh gốc đã bị xóa trước khi xử lý kết quả", data: new { cameraId = currentCamera.ID, cameraName = currentCamera.Name, pathAnhGoc = pathAnhGoc });
                                     return;
                                 }
-                                Bitmap bmpAnhGoc = AppState.configs.NapAnhBanSao(pathAnhGoc);
+                                Bitmap bmpAnhGoc = ImageService.NapAnhBanSao(pathAnhGoc);
                                 int max_width = bmpAnhGoc.Width;
                                 int max_height = bmpAnhGoc.Height;
 
@@ -382,10 +383,10 @@ namespace STM_AnNinh.Cameras
             {
                 if (rectBienSo != null && rectBienSo != Rectangle.Empty)
                 {
-                    Bitmap bmpBienSo = AppState.configs.CropImage(bmpAnhGoc, rectBienSo);
+                    Bitmap bmpBienSo = ImageService.CropImage(bmpAnhGoc, rectBienSo);
                     if (bmpBienSo != null)
                     {
-                        AppState.configs.SaveImage(bmpBienSo, pathAnhCropBienSo);
+                        ImageService.SaveImage(bmpBienSo, pathAnhCropBienSo);
                         // CropImage gặp lỗi thì trả lại chính ảnh gốc, ảnh đó còn dùng tiếp
                         if (bmpBienSo != bmpAnhGoc)
                             bmpBienSo.Dispose();
@@ -503,7 +504,7 @@ namespace STM_AnNinh.Cameras
 
                 if (listBienSos.Count > 0)
                 {
-                    using (Bitmap _bmp = Configuration.SaoChepVung(bmpAnhGoc, new Rectangle(0, 0, bmpAnhGoc.Width, bmpAnhGoc.Height)))
+                    using (Bitmap _bmp = ImageService.SaoChepVung(bmpAnhGoc, new Rectangle(0, 0, bmpAnhGoc.Width, bmpAnhGoc.Height)))
                     {
                         using (Graphics g = Graphics.FromImage(_bmp))
                         {
@@ -527,7 +528,7 @@ namespace STM_AnNinh.Cameras
                             g.Dispose();
                         }
 
-                        AppState.configs.SaveImage(_bmp, pathAnhVeHinh);
+                        ImageService.SaveImage(_bmp, pathAnhVeHinh);
                         _bmp.Dispose();
                     }
                 }

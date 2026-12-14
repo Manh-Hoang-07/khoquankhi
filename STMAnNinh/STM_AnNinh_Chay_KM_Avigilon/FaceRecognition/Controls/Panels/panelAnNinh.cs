@@ -8,6 +8,7 @@ using STM_AnNinh.Controls.Common;
 using STM_AnNinh.Forms.Records.Details;
 using STM_AnNinh.Core.Common;
 using STM_AnNinh.Core.Ui;
+using STM_AnNinh.Core.Imaging;
 
 namespace STM_AnNinh.Controls.Panels
 {
@@ -22,11 +23,11 @@ namespace STM_AnNinh.Controls.Panels
                 objectAN = value;
                 if (napSanAnh != null)
                 {
-                    Configuration.ThayAnh(pictureBoxFaceImage, napSanAnh);
+                    ImageService.ThayAnh(pictureBoxFaceImage, napSanAnh);
                 }
                 else if (!string.IsNullOrEmpty(objectAN.PathImageAIObj))
                 {
-                    AppState.configs.LoadAnh(objectAN.PathImageAIObj, pictureBoxFaceImage);
+                    ImageService.LoadAnh(objectAN.PathImageAIObj, pictureBoxFaceImage);
                 }
 
                 if (objectAN.LoaiBaoCao == "vung_cam")
@@ -77,7 +78,7 @@ namespace STM_AnNinh.Controls.Panels
 
         Bitmap napSanAnh;
 
-        /// <summary>Gán dữ liệu với ảnh đã đọc sẵn trên luồng nền (Configuration.DocAnhThuNho). Chỉ gọi trên luồng giao diện.</summary>
+        /// <summary>Gán dữ liệu với ảnh đã đọc sẵn trên luồng nền (ImageService.DocAnhThuNho). Chỉ gọi trên luồng giao diện.</summary>
         public void GanDuLieu(KetQuaObjectAI ketQua, Bitmap anh)
         {
             napSanAnh = anh;

@@ -10,6 +10,16 @@ using System.Windows.Forms;
 using STM_KhaiThac_AnNinh.Forms.Employees;
 using STM_KhaiThac_AnNinh.Core.Security;
 using STM_KhaiThac_AnNinh.Core.Common;
+using STM_KhaiThac_AnNinh.Core;
+using STM_KhaiThac_AnNinh.Core.Logging;
+using STM_KhaiThac_AnNinh.Core.Services;
+using STM_KhaiThac_AnNinh.Data.Connection;
+using STM_KhaiThac_AnNinh.Data.Repository;
+using STM_KhaiThac_AnNinh.Models.Domain;
+using STM_KhaiThac_AnNinh.Models.Users;
+using STM_KhaiThac_AnNinh.Models.Settings;
+using SilverSea.Video.Tools;
+using Win32 = STM_KhaiThac_AnNinh.Core.Common.Win32;
 
 namespace STM_KhaiThac_AnNinh.Forms.Analysis
 {
@@ -120,7 +130,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Analysis
 
             DataTable dtTongHop = AppState.configs.Repo.Reports.AttendanceSummary(dateFrom, dateTo, txtTenNhanVienTimKiem.Text,
                 cbxPhongBan.SelectedIndex > 0 ? cbxPhongBan.Text : "", cbxBaoCao.SelectedIndex, dtpCa1From.Value.TimeOfDay, dtpCa1To.Value.TimeOfDay);
-            AppState.configs.DisplaySummary(dataGridView1, dtTongHop, dtpCa1From.Text, dtpCa1To.Text);
+            DisplaySummary(dataGridView1, dtTongHop, dtpCa1From.Text, dtpCa1To.Text);
 
             btnExport.Enabled = btnPrintPreview.Enabled = dataGridView1.RowCount > 0;
         }
@@ -211,6 +221,97 @@ namespace STM_KhaiThac_AnNinh.Forms.Analysis
                 //theo ngay
                 panelKhoangThoiGian.Visible = false;
                 panelMonth.Visible = true;
+            }
+        }
+
+        private void DisplaySummary(DataGridView dataGridView, DataTable dt, string gioBatDau, string gioKetThuc)
+        {
+            try
+            {
+                dataGridView.SafeInvoke(d => d.DataSource = null);
+
+                if (dt != null)
+                {
+                    int n = dt.Rows.Count;
+                    if (n > 0)
+                    {
+                        DataColumn column_Stt = new DataColumn();
+                        column_Stt.ColumnName = "SrNo";
+                        column_Stt.AutoIncrement = true;
+                        column_Stt.AutoIncrementSeed = 1;
+                        column_Stt.AutoIncrementStep = 1;
+                        dt.Columns.Add(column_Stt);
+
+                        DataColumn column_Date = new DataColumn();
+                        column_Date.ColumnName = "Ngay1";
+                        dt.Columns.Add(column_Date);
+
+                        DataColumn column_GioDen = new DataColumn();
+                        column_GioDen.ColumnName = "GioDen1";
+                        dt.Columns.Add(column_GioDen);
+
+                        DataColumn column_GioVe = new DataColumn();
+                        column_GioVe.ColumnName = "GioVe1";
+                        dt.Columns.Add(column_GioVe);
+
+                        DataColumn column_TongThoiGian = new DataColumn();
+                        column_TongThoiGian.ColumnName = "TongThoiGian";
+                        dt.Columns.Add(column_TongThoiGian);
+
+                        DataColumn column_DiMuon = new DataColumn();
+                        column_DiMuon.ColumnName = "DiMuon";
+                        dt.Columns.Add(column_DiMuon);
+
+                        DataColumn column_VeSom = new DataColumn();
+                        column_VeSom.ColumnName = "VeSom";
+                        dt.Columns.Add(column_VeSom);
+
+                        for (int i = 0; i < n; i++)
+                        {
+                            dt.Rows[i]["SrNo"] = i + 1;
+
+                            DateTime ngay = Convert.ToDateTime(dt.Rows[i]["Ngay"].ToString());
+                            dt.Rows[i]["Ngay1"] = ngay.ToString("dd/MM/yyyy");
+
+                            DateTime startTime = Convert.ToDateTime(ngay.ToString("yyyy/MM/dd") + " " + gioBatDau + ":01");
+                            DateTime endTime = Convert.ToDateTime(ngay.ToString("yyyy/MM/dd") + " " + gioKetThuc + ":01");
+
+                            DateTime gioDen = Convert.ToDateTime(dt.Rows[i]["GioDen"].ToString());
+                            dt.Rows[i]["GioDen1"] = gioDen.ToString("HH:mm:ss");
+                            if (gioDen > startTime)
+                                dt.Rows[i]["DiMuon"] = gioDen.Subtract(startTime).ToString(@"hh\:mm\:ss");// String.Format("{0}:{1}", t.Hours, t.Minutes);
+                            else
+                                dt.Rows[i]["DiMuon"] = "";
+
+                            DateTime gioVe = Convert.ToDateTime(dt.Rows[i]["GioVe"].ToString());
+                            dt.Rows[i]["GioVe1"] = gioVe.ToString("HH:mm:ss");
+                            if (gioVe < endTime)
+                                dt.Rows[i]["VeSom"] = endTime.Subtract(gioVe).ToString(@"hh\:mm\:ss"); //String.Format("{0}:{1}", t.Hours, t.Minutes);
+                            else
+                                dt.Rows[i]["VeSom"] = "";
+
+                            dt.Rows[i]["TongThoiGian"] = gioVe.Subtract(gioDen).ToString(@"hh\:mm\:ss"); //String.Format("{0}:{1}", t.Hours, t.Minutes);
+                        }
+
+                        dataGridView.SafeInvoke(d => d.AutoGenerateColumns = false);
+                        dataGridView.SafeInvoke(d => d.DataSource = dt);
+                        dataGridView.SafeInvoke(d => d.Columns[0].DataPropertyName = "SrNo");
+                        dataGridView.SafeInvoke(d => d.Columns[1].DataPropertyName = "TenNhanVien");
+                        dataGridView.SafeInvoke(d => d.Columns[2].DataPropertyName = "PhongBan");
+                        dataGridView.SafeInvoke(d => d.Columns[3].DataPropertyName = "Ngay1");
+                        dataGridView.SafeInvoke(d => d.Columns[4].DataPropertyName = "GioDen1");
+                        dataGridView.SafeInvoke(d => d.Columns[5].DataPropertyName = "Giove1");
+                        dataGridView.SafeInvoke(d => d.Columns[6].DataPropertyName = "TongThoiGian");
+                        dataGridView.SafeInvoke(d => d.Columns[7].DataPropertyName = "DiMuon");
+                        dataGridView.SafeInvoke(d => d.Columns[8].DataPropertyName = "VeSom");
+                    }
+
+                    dt.Dispose();
+                }
+            }
+            catch (Exception ex)
+            {
+                AppLog.Add(LogType.Error, LogModule.Camera, "Lỗi trong DisplaySummary", ex);
             }
         }
     }

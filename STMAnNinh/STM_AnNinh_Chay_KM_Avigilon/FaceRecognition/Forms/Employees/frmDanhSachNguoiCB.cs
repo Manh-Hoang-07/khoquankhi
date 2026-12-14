@@ -28,6 +28,7 @@ using STM_AnNinh.Core.Logging;
 using STM_AnNinh.Core.Ui;
 using STM_AnNinh.Core.Security;
 using STM_AnNinh.Core.Services;
+using STM_AnNinh.Core.Imaging;
 
 namespace STM_AnNinh.Forms.Employees
 {
@@ -305,7 +306,7 @@ namespace STM_AnNinh.Forms.Employees
                 {
                     string path = "";
                         path = dataGridView.CurrentRow.Cells["FileAnhChinhColumn"].Value.ToString();
-                    AppState.configs.LoadAnh(path, picAnhKM);
+                    ImageService.LoadAnh(path, picAnhKM);
                 }
                 else
                     picAnhKM.Image = null;

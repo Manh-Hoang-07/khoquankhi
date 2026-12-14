@@ -33,6 +33,7 @@ using STM_AnNinh.Models.AI;
 using STM_AnNinh.Models.Results;
 using STM_AnNinh.Core.Common;
 using STM_AnNinh.Core.Logging;
+using STM_AnNinh.Core.Imaging;
 
 namespace STM_AnNinh.Cameras
 {
@@ -216,12 +217,12 @@ namespace STM_AnNinh.Cameras
                     // Lấy vùng hình chữ nhật bao quanh các điểm
                     Rectangle recCanhBao = GetBoundingRectangle(hieuUngAIs.polyRoiDi);
 
-                    Bitmap bmpNew = AppState.configs.NapAnhBanSao(fileAnhGoc);
+                    Bitmap bmpNew = ImageService.NapAnhBanSao(fileAnhGoc);
                     if (!File.Exists(fileAnhViPham + ".jpg"))
                     {
-                        Bitmap bmpCropBienSo = AppState.configs.CropImage(bmpNew, recCanhBao);
+                        Bitmap bmpCropBienSo = ImageService.CropImage(bmpNew, recCanhBao);
                         if (bmpCropBienSo != null)
-                            AppState.configs.SaveImage(bmpCropBienSo, fileAnhViPham + ".jpg");
+                            ImageService.SaveImage(bmpCropBienSo, fileAnhViPham + ".jpg");
                     }
 
                     //luu ảnh
@@ -233,7 +234,7 @@ namespace STM_AnNinh.Cameras
                     }
 
                     //save file
-                    AppState.configs.SaveImage(bmpNew, fileAnhViPham);
+                    ImageService.SaveImage(bmpNew, fileAnhViPham);
                 }
                 catch (Exception ex)
                 {
@@ -469,15 +470,15 @@ namespace STM_AnNinh.Cameras
                     listDSCanhBaoVungCams.Add(tainanKoBienSo);
                 }
 
-                Bitmap bmpNew = AppState.configs.NapAnhBanSao(fileAnhGoc);
+                Bitmap bmpNew = ImageService.NapAnhBanSao(fileAnhGoc);
                 if (!File.Exists(fileAnhViPham + ".jpg"))
                 {
-                    Bitmap bmpCropBienSo = AppState.configs.CropImage(bmpNew, recCanhBao);
+                    Bitmap bmpCropBienSo = ImageService.CropImage(bmpNew, recCanhBao);
                     Rectangle recKM = new Rectangle(recCanhBao.X,  recCanhBao.Y, recCanhBao.Width, (int)(recCanhBao.Height * 0.2));
-                    Bitmap bmpCropKM = AppState.configs.CropImage(bmpNew, recKM);
+                    Bitmap bmpCropKM = ImageService.CropImage(bmpNew, recKM);
                     if (bmpCropBienSo != null)
-                        AppState.configs.SaveImage(bmpCropBienSo, fileAnhViPham + ".jpg");
-                        AppState.configs.SaveImage(bmpCropKM, fileAnhViPham + "KM.jpg");
+                        ImageService.SaveImage(bmpCropBienSo, fileAnhViPham + ".jpg");
+                        ImageService.SaveImage(bmpCropKM, fileAnhViPham + "KM.jpg");
                 }
 
                 //luu ảnh
@@ -489,7 +490,7 @@ namespace STM_AnNinh.Cameras
                 }
 
                 //save file
-                AppState.configs.SaveImage(bmpNew, fileAnhViPham);
+                ImageService.SaveImage(bmpNew, fileAnhViPham);
 
                 ViPhamAnNinh viPham = new ViPhamAnNinh();
                 viPham.EventDateTime = eventDateTime;

@@ -20,6 +20,7 @@ using STM_KhaiThac_AnNinh.Core.Ui;
 using STM_KhaiThac_AnNinh.Core.Common;
 using STM_KhaiThac_AnNinh.Models.Settings;
 using STM_KhaiThac_AnNinh.Core.Logging;
+using STM_KhaiThac_AnNinh.Core.Imaging;
 
 namespace STM_KhaiThac_AnNinh.Forms.Reports.Operations
 
@@ -116,13 +117,13 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Operations
 
 
 
-                        chiTietKhuonMat.FileAnhTrungKhop = AppState.configs.ConvertPathImageToNetworkLink(dtr["FileAnhTrungKhop"].ToString(), AppState.configs.ipMayCATP);
+                        chiTietKhuonMat.FileAnhTrungKhop = ImageService.ConvertPathImageToNetworkLink(dtr["FileAnhTrungKhop"].ToString(), ImageService.ipMayCATP);
 
-                        chiTietKhuonMat.FileAnh = AppState.configs.ConvertPathImageToNetworkLink(dtr["FileAnh"].ToString(), dtr["IPMayXuLy"].ToString());
-                        chiTietKhuonMat.PathImageAIObj = AppState.configs.ConvertPathImageToNetworkLink(dtr["FileAnh"].ToString(), dtr["IPMayXuLy"].ToString());
-                        chiTietKhuonMat.PathImageToanCanh = AppState.configs.ConvertPathImageToNetworkLink(dtr["FileAnhGoc"].ToString(), dtr["IPMayXuLy"].ToString());
-                        chiTietKhuonMat.PathImageToanCanhVeHinh = AppState.configs.ConvertPathImageToNetworkLink(dtr["FileAnh"].ToString() + ".VeHinhKM.jpg", dtr["IPMayXuLy"].ToString());
-                        chiTietKhuonMat.PathAIDacTinhKM = AppState.configs.ConvertPathImageToNetworkLink(dtr["FileAnh"].ToString().Replace("KM.jpg", "DacDiemAI"), dtr["IPMayXuLy"].ToString());
+                        chiTietKhuonMat.FileAnh = ImageService.ConvertPathImageToNetworkLink(dtr["FileAnh"].ToString(), dtr["IPMayXuLy"].ToString());
+                        chiTietKhuonMat.PathImageAIObj = ImageService.ConvertPathImageToNetworkLink(dtr["FileAnh"].ToString(), dtr["IPMayXuLy"].ToString());
+                        chiTietKhuonMat.PathImageToanCanh = ImageService.ConvertPathImageToNetworkLink(dtr["FileAnhGoc"].ToString(), dtr["IPMayXuLy"].ToString());
+                        chiTietKhuonMat.PathImageToanCanhVeHinh = ImageService.ConvertPathImageToNetworkLink(dtr["FileAnh"].ToString() + ".VeHinhKM.jpg", dtr["IPMayXuLy"].ToString());
+                        chiTietKhuonMat.PathAIDacTinhKM = ImageService.ConvertPathImageToNetworkLink(dtr["FileAnh"].ToString().Replace("KM.jpg", "DacDiemAI"), dtr["IPMayXuLy"].ToString());
 
 
 
@@ -299,12 +300,12 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Operations
 
                 List<KetQuaObjectAI> items = LiveEventFeed.ReadBatch(live.Faces, km =>
                 {
-                    km.FileAnh = AppState.configs.ConvertPathImageToNetworkLink(km.FileAnh, km.IpMayXuLy);
-                    km.FileAnhTrungKhop = AppState.configs.ConvertPathImageToNetworkLink(km.FileAnhTrungKhop, AppState.configs.ipMayCATP);
-                    km.PathImageAIObj = AppState.configs.ConvertPathImageToNetworkLink(km.PathImageAIObj, km.IpMayXuLy);
-                    km.PathImageToanCanh = AppState.configs.ConvertPathImageToNetworkLink(km.PathImageToanCanh, km.IpMayXuLy);
-                    km.PathImageToanCanhVeHinh = AppState.configs.ConvertPathImageToNetworkLink(km.PathImageToanCanhVeHinh, km.IpMayXuLy);
-                    km.PathAIDacTinhKM = AppState.configs.ConvertPathImageToNetworkLink(km.PathAIDacTinhKM, km.IpMayXuLy);
+                    km.FileAnh = ImageService.ConvertPathImageToNetworkLink(km.FileAnh, km.IpMayXuLy);
+                    km.FileAnhTrungKhop = ImageService.ConvertPathImageToNetworkLink(km.FileAnhTrungKhop, ImageService.ipMayCATP);
+                    km.PathImageAIObj = ImageService.ConvertPathImageToNetworkLink(km.PathImageAIObj, km.IpMayXuLy);
+                    km.PathImageToanCanh = ImageService.ConvertPathImageToNetworkLink(km.PathImageToanCanh, km.IpMayXuLy);
+                    km.PathImageToanCanhVeHinh = ImageService.ConvertPathImageToNetworkLink(km.PathImageToanCanhVeHinh, km.IpMayXuLy);
+                    km.PathAIDacTinhKM = ImageService.ConvertPathImageToNetworkLink(km.PathAIDacTinhKM, km.IpMayXuLy);
                     return true;
                 });
 
@@ -374,10 +375,10 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Operations
 
                 List<KetQuaObjectAI> items = LiveEventFeed.ReadBatch(live.Plates, bs =>
                 {
-                    bs.PathImageAIObj = AppState.configs.ConvertPathImageToNetworkLink(bs.PathImageAIObj, bs.IpMayXuLy);
-                    bs.PathImagePhuongTien = AppState.configs.ConvertPathImageToNetworkLink(bs.PathImagePhuongTien, bs.IpMayXuLy);
-                    bs.PathImageToanCanh = AppState.configs.ConvertPathImageToNetworkLink(bs.PathImageToanCanh, bs.IpMayXuLy);
-                    bs.PathImageToanCanhVeHinh = AppState.configs.ConvertPathImageToNetworkLink(bs.PathImageToanCanhVeHinh, bs.IpMayXuLy);
+                    bs.PathImageAIObj = ImageService.ConvertPathImageToNetworkLink(bs.PathImageAIObj, bs.IpMayXuLy);
+                    bs.PathImagePhuongTien = ImageService.ConvertPathImageToNetworkLink(bs.PathImagePhuongTien, bs.IpMayXuLy);
+                    bs.PathImageToanCanh = ImageService.ConvertPathImageToNetworkLink(bs.PathImageToanCanh, bs.IpMayXuLy);
+                    bs.PathImageToanCanhVeHinh = ImageService.ConvertPathImageToNetworkLink(bs.PathImageToanCanhVeHinh, bs.IpMayXuLy);
                     return true;
                 });
 
@@ -406,9 +407,9 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Operations
 
                 List<KetQuaObjectAI> items = LiveEventFeed.ReadBatch(live.Security, an =>
                 {
-                    an.PathImageAIObj = AppState.configs.ConvertPathImageToNetworkLink(an.PathImageAIObj, an.IpMayXuLy);
-                    an.PathImageToanCanh = AppState.configs.ConvertPathImageToNetworkLink(an.PathImageToanCanh, an.IpMayXuLy);
-                    an.PathImageToanCanhVeHinh = AppState.configs.ConvertPathImageToNetworkLink(an.PathImageToanCanhVeHinh, an.IpMayXuLy);
+                    an.PathImageAIObj = ImageService.ConvertPathImageToNetworkLink(an.PathImageAIObj, an.IpMayXuLy);
+                    an.PathImageToanCanh = ImageService.ConvertPathImageToNetworkLink(an.PathImageToanCanh, an.IpMayXuLy);
+                    an.PathImageToanCanhVeHinh = ImageService.ConvertPathImageToNetworkLink(an.PathImageToanCanhVeHinh, an.IpMayXuLy);
                     return true;
                 });
 

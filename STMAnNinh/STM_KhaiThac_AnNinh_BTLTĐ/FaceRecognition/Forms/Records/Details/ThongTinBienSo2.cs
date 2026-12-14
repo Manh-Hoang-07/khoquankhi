@@ -20,6 +20,7 @@ using STM_KhaiThac_AnNinh.Forms.Records.Alerts;
 using STM_KhaiThac_AnNinh.Core.Common;
 using STM_KhaiThac_AnNinh.Core.Logging;
 using STM_KhaiThac_AnNinh.Core.Security;
+using STM_KhaiThac_AnNinh.Core.Imaging;
 
 namespace STM_KhaiThac_AnNinh.Forms.Records.Details
 {
@@ -111,14 +112,14 @@ namespace STM_KhaiThac_AnNinh.Forms.Records.Details
 
                         if (!AppState.configs.localReport)
                         {
-                            pathImageBienSo = AppState.configs.ConvertPathImageToNetworkLink(item.Source.PathImageBienSo, item.Source.IPMay);
-                            pathImagePhuongTien = AppState.configs.ConvertPathImageToNetworkLink(item.Source.PathImagePhuongTien, item.Source.IPMay);
-                            pathImageToanCanh = AppState.configs.ConvertPathImageToNetworkLink(item.Source.PathImageToanCanh, item.Source.IPMay);
-                            pathImageToanCanhVeHinh = AppState.configs.ConvertPathImageToNetworkLink(item.Source.PathImageToanCanhVeHinh, item.Source.IPMay);
+                            pathImageBienSo = ImageService.ConvertPathImageToNetworkLink(item.Source.PathImageBienSo, item.Source.IPMay);
+                            pathImagePhuongTien = ImageService.ConvertPathImageToNetworkLink(item.Source.PathImagePhuongTien, item.Source.IPMay);
+                            pathImageToanCanh = ImageService.ConvertPathImageToNetworkLink(item.Source.PathImageToanCanh, item.Source.IPMay);
+                            pathImageToanCanhVeHinh = ImageService.ConvertPathImageToNetworkLink(item.Source.PathImageToanCanhVeHinh, item.Source.IPMay);
                         }
 
-                        AppState.configs.LoadAnh(pathImageBienSo, picMatDoiTuong0);
-                        AppState.configs.LoadAnh(pathImageToanCanhVeHinh, picAnhDoiTuong);
+                        ImageService.LoadAnh(pathImageBienSo, picMatDoiTuong0);
+                        ImageService.LoadAnh(pathImageToanCanhVeHinh, picAnhDoiTuong);
 
                         //0-biển trắng 1-biển xanh 2-biển đỏ 3-biển vàng
                         string maubien = Lang.T("Biển trắng");

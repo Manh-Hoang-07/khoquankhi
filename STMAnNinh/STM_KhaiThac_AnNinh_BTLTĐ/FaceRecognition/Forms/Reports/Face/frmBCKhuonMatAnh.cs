@@ -25,6 +25,7 @@ using STM_KhaiThac_AnNinh.Models.Settings;
 using STM_KhaiThac_AnNinh.Core.Logging;
 using STM_KhaiThac_AnNinh.Core.Security;
 using STM_KhaiThac_AnNinh.Core.Services;
+using STM_KhaiThac_AnNinh.Core.Imaging;
 
 namespace STM_KhaiThac_AnNinh.Forms.Reports.Face
 {
@@ -676,11 +677,11 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Face
                                     }
                                     else
                                     {
-                                        chiTietKhuonMat.FileAnhTrungKhop = AppState.configs.ConvertPathImageToNetworkLink(dtr["FileAnhTrungKhop"].ToString(), AppState.configs.ipMayCATP);
+                                        chiTietKhuonMat.FileAnhTrungKhop = ImageService.ConvertPathImageToNetworkLink(dtr["FileAnhTrungKhop"].ToString(), ImageService.ipMayCATP);
 
-                                        chiTietKhuonMat.FileAnh = AppState.configs.ConvertPathImageToNetworkLink(dtr["FileAnh"].ToString(), dtr["IPMayXuLy"].ToString());
+                                        chiTietKhuonMat.FileAnh = ImageService.ConvertPathImageToNetworkLink(dtr["FileAnh"].ToString(), dtr["IPMayXuLy"].ToString());
 
-                                        chiTietKhuonMat.PathImageAIObj = AppState.configs.ConvertPathImageToNetworkLink(dtr["FileAnh"].ToString(), dtr["IPMayXuLy"].ToString());
+                                        chiTietKhuonMat.PathImageAIObj = ImageService.ConvertPathImageToNetworkLink(dtr["FileAnh"].ToString(), dtr["IPMayXuLy"].ToString());
 
                                     }
 
@@ -894,7 +895,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Face
                             }
 
                             string pathFileAnh = "";
-                            pathFileAnh = AppState.configs.CreateImageFolder_DKXeThang() + "\\" + tienTo + i.ToString() + "_" + now.ToString("HH_mm_ss_tttt") + "_KhuonMat.jpg";
+                            pathFileAnh = ImageService.CreateImageFolder_DKXeThang() + "\\" + tienTo + i.ToString() + "_" + now.ToString("HH_mm_ss_tttt") + "_KhuonMat.jpg";
                             if (File.Exists(fileDactinh))
                             {
                                 File.Copy(imageFileAnhGoc, pathFileAnh, true);

@@ -29,6 +29,7 @@ using STM_KhaiThac_AnNinh.Core.Common;
 using STM_KhaiThac_AnNinh.Models.Settings;
 using STM_KhaiThac_AnNinh.Core.Logging;
 using STM_KhaiThac_AnNinh.Core.Services;
+using STM_KhaiThac_AnNinh.Core.Imaging;
 
 namespace STM_KhaiThac_AnNinh.Forms.Analysis
 {
@@ -452,7 +453,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Analysis
 
                     DateTime ngayGio = DateTime.Now;
                     // create image folder
-                    string imageFolder = AppState.configs.CreateImageFolder();
+                    string imageFolder = ImageService.CreateImageFolder();
                     // get vehicle & owner image
                     string currentFileAnh_AI = imageFolder + "\\" + ngayGio.ToString("HHmmss") + "_" + ngayGio.Millisecond + "_BCDoiChieu.jpg";
                     bmp.Save(currentFileAnh_AI, ImageFormat.Jpeg);

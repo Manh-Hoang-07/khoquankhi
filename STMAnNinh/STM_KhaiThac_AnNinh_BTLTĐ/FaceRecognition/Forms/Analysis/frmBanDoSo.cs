@@ -37,6 +37,7 @@ using STM_KhaiThac_AnNinh.Core.Common;
 using STM_KhaiThac_AnNinh.Models.Settings;
 using STM_KhaiThac_AnNinh.Core.Logging;
 using STM_KhaiThac_AnNinh.Core.Services;
+using STM_KhaiThac_AnNinh.Core.Imaging;
 
 namespace STM_KhaiThac_AnNinh.Forms.Analysis
 {
@@ -623,10 +624,10 @@ namespace STM_KhaiThac_AnNinh.Forms.Analysis
                 List<KetQuaObjectAI> items = LiveEventFeed.ReadBatch(livePlates.Plates, bs =>
                 {
                     if (!bs.IsDoiChieuOK) return false;
-                    bs.PathImageAIObj = AppState.configs.ConvertPathImageToNetworkLink(bs.PathImageAIObj, bs.IpMayXuLy);
-                    bs.PathImagePhuongTien = AppState.configs.ConvertPathImageToNetworkLink(bs.PathImagePhuongTien, bs.IpMayXuLy);
-                    bs.PathImageToanCanh = AppState.configs.ConvertPathImageToNetworkLink(bs.PathImageToanCanh, bs.IpMayXuLy);
-                    bs.PathImageToanCanhVeHinh = AppState.configs.ConvertPathImageToNetworkLink(bs.PathImageToanCanhVeHinh, bs.IpMayXuLy);
+                    bs.PathImageAIObj = ImageService.ConvertPathImageToNetworkLink(bs.PathImageAIObj, bs.IpMayXuLy);
+                    bs.PathImagePhuongTien = ImageService.ConvertPathImageToNetworkLink(bs.PathImagePhuongTien, bs.IpMayXuLy);
+                    bs.PathImageToanCanh = ImageService.ConvertPathImageToNetworkLink(bs.PathImageToanCanh, bs.IpMayXuLy);
+                    bs.PathImageToanCanhVeHinh = ImageService.ConvertPathImageToNetworkLink(bs.PathImageToanCanhVeHinh, bs.IpMayXuLy);
                     return true;
                 });
 

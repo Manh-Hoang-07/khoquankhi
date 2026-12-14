@@ -2,6 +2,7 @@
 using System.Drawing;
 using System.Windows.Forms;
 using STM_AnNinh.Core.Common;
+using STM_AnNinh.Core.Imaging;
 
 namespace STM_AnNinh.Controls.Panels
 {
@@ -14,7 +15,7 @@ namespace STM_AnNinh.Controls.Panels
 
         public string FileAnhKM
         {
-            set { AppState.configs.LoadAnh(value, pictureBoxFaceImage); }
+            set { ImageService.LoadAnh(value, pictureBoxFaceImage); }
         }
     }
 }

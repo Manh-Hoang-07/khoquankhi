@@ -18,6 +18,8 @@ using STM_KhaiThac_AnNinh.Core.Ui;
 using STM_KhaiThac_AnNinh.Forms.Setup.Notifications;
 using STM_KhaiThac_AnNinh.Core.Common;
 using STM_KhaiThac_AnNinh.Core.Security;
+using STM_KhaiThac_AnNinh.Core.Storage;
+using STM_KhaiThac_AnNinh.Core.Imaging;
 
 namespace STM_KhaiThac_AnNinh.Forms.Setup.General
 {
@@ -174,7 +176,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Setup.General
             if (AppState.configs.dungLuongXoaTran > 100) //100gb
             {
                 double fullspace = 0;
-                if (AppState.configs.CheckDungLuongFullOCung("D", ref fullspace) && AppState.configs.dungLuongXoaTran > fullspace / 2)
+                if (DiskCleanup.CheckDungLuongFullOCung("D", ref fullspace) && AppState.configs.dungLuongXoaTran > fullspace / 2)
                 {
                     MessageBox.Show(Lang.T("Dung lượng xóa tràn lớn hơn nửa dung lượng ổ cứng !!!"));
                     AppState.configs.dungLuongXoaTran = (int)(fullspace / 2);
@@ -227,7 +229,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Setup.General
             AppState.configs.SaveAppSettingFile();            
             AppState.configs.UpdateOption();
 
-            AppState.configs.logoCompanyImage = AppState.configs.resizeImage((Bitmap)picCompanyLogo.Image, 320, 240);
+            AppState.configs.logoCompanyImage = ImageService.resizeImage((Bitmap)picCompanyLogo.Image, 320, 240);
             AppState.configs.UpdateCompanyInfo(txtCompanyName.Text, txtCompanyAddress.Text, txtTel.Text, txtWebsite.Text, picCompanyLogo.Image, txtCompanyNameReport.Text, txtCompanyAddressReport.Text);
 
             AppState.configs.UpdateCapNhapThongTin();   
@@ -295,7 +297,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Setup.General
             {
                 string server_path = "http://" + txtAPIFaceIP.Text + ":" + numAPIFacePort.Value.ToString() + "/getMacActive";
                 // Goi len server va tra ve ket qua                
-                string retStr = AppState.configs.sendGet(server_path);
+                string retStr = ImageService.sendGet(server_path);
 
                 if (retStr != "")
                 {

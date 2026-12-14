@@ -23,6 +23,7 @@ using STM_AnNinh.Cameras.Support;
 using STM_AnNinh.Core.Common;
 using STM_AnNinh.Core.Logging;
 using STM_AnNinh.Core.Services;
+using STM_AnNinh.Core.Imaging;
 
 namespace STM_AnNinh.Forms.Setup.Devices
 {
@@ -593,7 +594,7 @@ namespace STM_AnNinh.Forms.Setup.Devices
             {
                 Bitmap currentVideoFrame = currentCamera.GetCurrentVideoFrame();
                 if (currentCamera.Description != "" && currentCamera.Description.Contains("http"))
-                    currentVideoFrame = AppState.configs.DownloadImage(currentCamera.Description, currentCamera.Login, currentCamera.Password);
+                    currentVideoFrame = ImageService.DownloadImage(currentCamera.Description, currentCamera.Login, currentCamera.Password);
 
                 if (currentVideoFrame != null)
                 {
@@ -644,10 +645,10 @@ namespace STM_AnNinh.Forms.Setup.Devices
                     {
                         if (currentCamera.CameraType == CameraType.AvigilonH264)
                         {
-                            bmp = AppState.configs.DownloadImageRotate(currentCamera.Description, currentCamera.Login, currentCamera.Password);
+                            bmp = ImageService.DownloadImageRotate(currentCamera.Description, currentCamera.Login, currentCamera.Password);
                         }
                         else
-                            bmp = AppState.configs.DownloadImage(currentCamera.Description, currentCamera.Login, currentCamera.Password);
+                            bmp = ImageService.DownloadImage(currentCamera.Description, currentCamera.Login, currentCamera.Password);
                     }
 
                     sw.Stop();
@@ -916,7 +917,7 @@ namespace STM_AnNinh.Forms.Setup.Devices
 
                 Bitmap frame = currentCamera.GetCurrentVideoFrame();
                 if (currentCamera.Description != "" && currentCamera.Description.Contains("http"))
-                    frame = AppState.configs.DownloadImage(currentCamera.Description, currentCamera.Login, currentCamera.Password);
+                    frame = ImageService.DownloadImage(currentCamera.Description, currentCamera.Login, currentCamera.Password);
                 if (frame == null) return;
 
                 using (var form = new MotionRegionsForm())

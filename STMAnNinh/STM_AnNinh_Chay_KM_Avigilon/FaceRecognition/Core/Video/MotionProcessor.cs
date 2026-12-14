@@ -26,6 +26,7 @@ using SilverSea.Registration;
 using SilverSea.Untilities;
 using SilverSea.Video.Tools;
 using STM_AnNinh.Core.Logging;
+using STM_AnNinh.Core.Imaging;
 
 namespace STM_AnNinh.Core.Video
 {
@@ -118,7 +119,7 @@ namespace STM_AnNinh.Core.Video
             }
             finally
             {
-                Configuration.DonBoNho();
+                ImageService.DonBoNho();
             }
 
             return ret;

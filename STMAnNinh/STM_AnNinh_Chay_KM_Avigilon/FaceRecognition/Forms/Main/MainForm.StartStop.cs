@@ -34,6 +34,7 @@ using STM_AnNinh.Integration.Mqtt;
 using STM_AnNinh.Models.Results;
 using STM_AnNinh.Core.Common;
 using STM_AnNinh.Core.Logging;
+using STM_AnNinh.Core.Imaging;
 
 #endregion
 
@@ -274,7 +275,7 @@ namespace STM_AnNinh.Forms.Main
         {
             try
             {
-                AppState.configs.DeleteSnapshotTempFiles();
+                ImageService.DeleteSnapshotTempFiles();
 
                 if (AppState.configs.thongTinMQTTServer.isSuDungMQTT)
                 {

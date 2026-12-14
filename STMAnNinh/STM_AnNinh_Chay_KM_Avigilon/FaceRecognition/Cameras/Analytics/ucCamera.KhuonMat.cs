@@ -35,6 +35,7 @@ using STM_AnNinh.Forms.Main;
 using STM_AnNinh.Core.Common;
 using STM_AnNinh.Core.Logging;
 using STM_AnNinh.Core.Services;
+using STM_AnNinh.Core.Imaging;
 
 namespace STM_AnNinh.Cameras
 {
@@ -273,7 +274,7 @@ namespace STM_AnNinh.Cameras
                                                 {
                                                     isMoCua = true;
                                                     //ghi hình
-                                                    Task.Run(() => AppState.configs.ghiHinhFileMp4(hieuUngAIs.linkGhiHinh, anhChupYeuCauNDKM.pathAnhChup + ".mp4", hieuUngAIs.recordSeconds));
+                                                    Task.Run(() => ImageService.ghiHinhFileMp4(hieuUngAIs.linkGhiHinh, anhChupYeuCauNDKM.pathAnhChup + ".mp4", hieuUngAIs.recordSeconds));
 
                                                     //kiểm tra đối tượng không có trong danh sách cảnh báo theo nhóm
                                                     if (hieuUngAIs.tenNhom != "" && hieuUngAIs.tenNhom != "TẤT CẢ")
@@ -434,7 +435,7 @@ namespace STM_AnNinh.Cameras
                                             #endregion
 
                                             /**/
-                                            Bitmap bmp = AppState.configs.NapAnhBanSao(pathAnhGoc);
+                                            Bitmap bmp = ImageService.NapAnhBanSao(pathAnhGoc);
                                             LuuAnhTCVeHinhKM(bmp, pathAnhVeHinh, listKQKhuonMats);
                                         }
                                     }
@@ -501,7 +502,7 @@ namespace STM_AnNinh.Cameras
                             }
                         }
                     }
-                    AppState.configs.SaveImage(bmp, pathAnhVeHinh);
+                    ImageService.SaveImage(bmp, pathAnhVeHinh);
                 }
             }
             catch (Exception ex)

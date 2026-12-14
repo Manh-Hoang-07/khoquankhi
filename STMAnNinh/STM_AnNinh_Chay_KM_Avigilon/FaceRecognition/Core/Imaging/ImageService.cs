@@ -29,14 +29,22 @@ using STM_AnNinh.Models.Results;
 using STM_AnNinh.Core.Common;
 using STM_AnNinh.Core.Logging;
 using STM_AnNinh.Core.Ui;
+using STM_AnNinh.Core;
+using STM_AnNinh.Core.Security;
+using STM_AnNinh.Core.Services;
+using STM_AnNinh.Data.Connection;
+using STM_AnNinh.Data.Repository;
+using STM_AnNinh.Models.Domain;
+using STM_AnNinh.Models.Users;
+using STM_AnNinh.Models.Settings;
 
-namespace STM_AnNinh.Core
+namespace STM_AnNinh.Core.Imaging
 {
-    public partial class Configuration
+    public static class ImageService
     {
         #region create image folder & save image
         #region save image
-        public bool SaveImage(Bitmap bmp, string path)
+        public static bool SaveImage(Bitmap bmp, string path)
         {
             try
             {
@@ -58,11 +66,11 @@ namespace STM_AnNinh.Core
         #endregion
 
         #region tạo thư mục lưu trữ ảnh theo các làn
-        public string CreateImageFolder(string tenCam)
+        public static string CreateImageFolder(string tenCam)
         {
             try
             {
-                string imageFolder_save = imageFolder;
+                string imageFolder_save = Configuration.imageFolder;
 
                 // thư mục gốc chưa có thì tự tạo (CreateDirectory tạo cả các cấp cha); nếu không, hàm trả "" và
                 // tên file ảnh bị ghép thành "\xxx.jpg" tức là ghi thẳng vào gốc ổ đĩa -> UnauthorizedAccessException
@@ -88,11 +96,11 @@ namespace STM_AnNinh.Core
 
             return "";
         }
-        public string CreateImageFolder_DKXeThang()
+        public static string CreateImageFolder_DKXeThang()
         {
             try
             {
-                string imageFolder_save = imageFolder;
+                string imageFolder_save = Configuration.imageFolder;
 
 
                 if (Directory.Exists(imageFolder_save))
@@ -100,7 +108,7 @@ namespace STM_AnNinh.Core
                     DateTime now = DateTime.Now;
                     // create source directory
                     imageFolder_save += @"\AnhDangKy\" + now.ToString("yyyy") + "_Thang_" + now.ToString("MM") + @"\" + now.ToString("dd_MM_yyyy");
-                    string imageFolder_save2 = imageFolder + "\\AnhFaceSearch";
+                    string imageFolder_save2 = Configuration.imageFolder + "\\AnhFaceSearch";
 
                     if (CreateDirectory(imageFolder_save))
                     {
@@ -117,7 +125,7 @@ namespace STM_AnNinh.Core
             return "";
         }
 
-        public string sendGet(string server_path)
+        public static string sendGet(string server_path)
         {
             try
             {
@@ -142,7 +150,7 @@ namespace STM_AnNinh.Core
         #endregion
 
         #region create directory
-        private bool CreateDirectory(string path)
+        private static bool CreateDirectory(string path)
         {
             try
             {
@@ -154,7 +162,7 @@ namespace STM_AnNinh.Core
             }
             catch (Exception ex)
             {
-                MessageBox.Show("Error while create data directory: " + ex.Message);
+                ErrorReporter.Report("Error while create data directory: " + ex.Message);
                 AppLog.Add(LogType.Error, LogModule.Camera, "Lỗi trong CreateDirectory", ex);
             }
             return false;
@@ -176,7 +184,7 @@ namespace STM_AnNinh.Core
         }
 
         // new Bitmap(Image.FromFile(file)) để lại ảnh đọc từ file chưa giải phóng (tốn bộ nhớ, giữ khóa file)
-        public Bitmap NapAnhBanSao(string file)
+        public static Bitmap NapAnhBanSao(string file)
         {
             using (Bitmap anh = new Bitmap(file))
                 return SaoChepVung(anh, new Rectangle(0, 0, anh.Width, anh.Height));
@@ -226,7 +234,7 @@ namespace STM_AnNinh.Core
         [System.Runtime.InteropServices.DllImport("kernel32.dll", EntryPoint = "RtlMoveMemory")]
         private static extern void ChepBoNho(IntPtr dich, IntPtr nguon, UIntPtr soByte);
 
-        public Bitmap CropImage(Bitmap img, Rectangle cropArea)
+        public static Bitmap CropImage(Bitmap img, Rectangle cropArea)
         {
             try
             {
@@ -266,7 +274,7 @@ namespace STM_AnNinh.Core
         }
 
         /// <summary>Hiện ảnh lấy từ "IP máy chủ ảnh" (xem ReportImages.Locate).</summary>
-        public void LoadAnh(string imgURL, PictureBox pic)
+        public static void LoadAnh(string imgURL, PictureBox pic)
         {
             try
             {
@@ -278,7 +286,7 @@ namespace STM_AnNinh.Core
             }
         }
 
-        public async Task DownloadFileAsync(string path, string ipMayXuLy)
+        public static async Task DownloadFileAsync(string path, string ipMayXuLy)
         {
             Action myaction = () => {
                 try
@@ -313,7 +321,7 @@ namespace STM_AnNinh.Core
             await task;
         }
 
-        public void layDacDiem(string path, ref byte[] dacDiemKM)
+        public static void layDacDiem(string path, ref byte[] dacDiemKM)
         {
             try
             {
@@ -329,7 +337,7 @@ namespace STM_AnNinh.Core
             }
         }   
 
-        public Bitmap resizeImage(Bitmap img, int width, int height)
+        public static Bitmap resizeImage(Bitmap img, int width, int height)
         {
             try
             {
@@ -347,7 +355,7 @@ namespace STM_AnNinh.Core
             }
         }
 
-        public Bitmap DownloadImage(string url, string dangNhap, string matKhau)
+        public static Bitmap DownloadImage(string url, string dangNhap, string matKhau)
         {
             try
             {
@@ -363,7 +371,7 @@ namespace STM_AnNinh.Core
             }
             return null;
         }
-        public Bitmap DownloadImageRotate(string url, string dangNhap, string matKhau)
+        public static Bitmap DownloadImageRotate(string url, string dangNhap, string matKhau)
         {
             try
             {
@@ -382,7 +390,7 @@ namespace STM_AnNinh.Core
         }
 
         #region delete snapshot file
-        public void DeleteSnapshotTempFiles()
+        public static void DeleteSnapshotTempFiles()
         {
             try
             {
@@ -399,45 +407,7 @@ namespace STM_AnNinh.Core
         }
         #endregion
 
-        public void cropAnhRestService(Bitmap bmp, List<KetQuaChonAnh> listKQChonAnh, ref List<Bitmap> listBimaps)
-        {
-            try
-            {
-                for (int i = 0; i < listKQChonAnh.Count; i++)
-                {
-                    int recX = listKQChonAnh[i].recKM.X;
-                    int recY = listKQChonAnh[i].recKM.Y;
-                    int recWidth = listKQChonAnh[i].recKM.Width;
-                    int recHeight = listKQChonAnh[i].recKM.Height;
-
-                    #region mở rộng vùng cắt gương mặt
-                    int newRecX = recX - recWidth / 2;
-                    int newRecY = recY - recHeight / 2;
-                    int newRecWidth = 2 * recWidth;
-                    int newRecHeight = 2 * recHeight;
-                    if (newRecX < 0)
-                        newRecX = 0;
-                    if (newRecY < 0)
-                        newRecY = 0;
-                    if (newRecX + newRecWidth > bmp.Width)
-                        newRecWidth = bmp.Width - newRecX;
-                    if (newRecY + newRecHeight > bmp.Height)
-                        newRecHeight = bmp.Height - newRecY;
-                    #endregion
-
-                    Bitmap bmpNew = AppState.configs.CropImage(bmp, new Rectangle(newRecX, newRecY, newRecWidth, newRecHeight));
-                    if (bmpNew != null)
-                        listBimaps.Add(bmpNew);
-                }
-
-            }
-            catch (Exception ex)
-            {
-                MessageBox.Show(ex.ToString());
-            }
-        }
-
-        public string GetSyncID()
+        public static string GetSyncID()
         {
             string syncID = System.Guid.NewGuid().ToString();
             if (string.IsNullOrEmpty(syncID))
@@ -450,7 +420,7 @@ namespace STM_AnNinh.Core
         /// Ghi một đoạn video từ luồng camera (link ghi hình, thường rtsp://...) ra file mp4, dài <paramref name="seconds"/> giây (5..120, mặc định 25).
         /// Chạy ffmpeg.exe cạnh phần mềm; không ghi được (chưa có link, thiếu ffmpeg, ffmpeg lỗi) thì ghi log để biết lý do.
         /// </summary>
-        public void ghiHinhFileMp4(string input, string output, int seconds = 25)
+        public static void ghiHinhFileMp4(string input, string output, int seconds = 25)
         {
             try
             {
@@ -501,19 +471,7 @@ namespace STM_AnNinh.Core
             }
         }
 
-        public Rectangle GetRectangle(Point p1, Point p2)
-        {
-            int top = Math.Min(p1.Y, p2.Y);
-            int bottom = Math.Max(p1.Y, p2.Y);
-            int left = Math.Min(p1.X, p2.X);
-            int right = Math.Max(p1.X, p2.X);
-
-            Rectangle rect = Rectangle.FromLTRB(left, top, right, bottom);
-
-            return rect;
-        }
-
-        public async Task hienAnh(string path, PictureBox pic)
+        public static async Task hienAnh(string path, PictureBox pic)
         {
             Action myaction = () => {
                 try

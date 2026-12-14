@@ -14,6 +14,7 @@ using STM_AnNinh.Controls.Common;
 using STM_AnNinh.Forms.Records.Details;
 using STM_AnNinh.Core.Common;
 using STM_AnNinh.Core.Ui;
+using STM_AnNinh.Core.Imaging;
 
 namespace STM_AnNinh.Controls.Panels
 {
@@ -28,7 +29,7 @@ namespace STM_AnNinh.Controls.Panels
 
         Bitmap napSanHienTai, napSanDK;
 
-        /// <summary>Gán dữ liệu với ảnh đã đọc sẵn trên luồng nền (Configuration.DocAnhThuNho): luồng giao diện không đọc file.
+        /// <summary>Gán dữ liệu với ảnh đã đọc sẵn trên luồng nền (ImageService.DocAnhThuNho): luồng giao diện không đọc file.
         /// Thẻ giữ ảnh (tự giải phóng khi thay ảnh / gỡ thẻ). Chỉ gọi trên luồng giao diện.</summary>
         public void GanDuLieu(KetQuaObjectAI ketQua, Bitmap anhHienTai, Bitmap anhDangKy)
         {
@@ -96,20 +97,20 @@ namespace STM_AnNinh.Controls.Panels
                 #region setAnh
                 if (napSanDK != null)
                 {
-                    Configuration.ThayAnh(picAnhDK, napSanDK);
+                    ImageService.ThayAnh(picAnhDK, napSanDK);
                 }
                 else if (!string.IsNullOrEmpty(value.FileAnhTrungKhop))
                 {
-                    AppState.configs.LoadAnh(value.FileAnhTrungKhop + "KM.jpg", picAnhDK);
+                    ImageService.LoadAnh(value.FileAnhTrungKhop + "KM.jpg", picAnhDK);
                 }
 
                 if (napSanHienTai != null)
                 {
-                    Configuration.ThayAnh(picAnhHienTai, napSanHienTai);
+                    ImageService.ThayAnh(picAnhHienTai, napSanHienTai);
                 }
                 else if (!string.IsNullOrEmpty(value.PathImageAIObj))
                 {
-                    AppState.configs.LoadAnh(value.PathImageAIObj, picAnhHienTai);
+                    ImageService.LoadAnh(value.PathImageAIObj, picAnhHienTai);
                 }
                 #endregion
             }

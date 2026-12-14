@@ -7,6 +7,7 @@ using SilverSea.Video.Tools;
 using STM_AnNinh.Forms.Main;
 using STM_AnNinh.Models.Results;
 using STM_AnNinh.Core.Common;
+using STM_AnNinh.Core.Imaging;
 
 namespace STM_AnNinh.Forms.Records.Details
 {
@@ -184,7 +185,7 @@ namespace STM_AnNinh.Forms.Records.Details
                 if (picAnhToanCanh.Image != null)
                 {
                     btnBatZoom.Visible = true;
-                    AppState.configs.SaveImage((Bitmap)picAnhToanCanh.Image, Application.StartupPath + "/XemAnh/XemAnh.jpg");
+                    ImageService.SaveImage((Bitmap)picAnhToanCanh.Image, Application.StartupPath + "/XemAnh/XemAnh.jpg");
                 }
                 txtTenDiemGS.Text = StaticPool.language != "en-US" ? "Tên điểm GS: " : "Location: " + objectAN.TenCam;
                 txtKinhDo.Text = StaticPool.language != "en-US" ? "Kinh độ : " : "Longitude: " + objectAN.KinhDo;

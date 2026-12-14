@@ -10,6 +10,7 @@ using System.Text;
 using System.Windows.Forms;
 using STM_AnNinh.Forms.Main;
 using STM_AnNinh.Core.Common;
+using STM_AnNinh.Core.Imaging;
 
 namespace STM_AnNinh.Forms.Setup.AI
 {
@@ -99,7 +100,7 @@ namespace STM_AnNinh.Forms.Setup.AI
             {
                 Bitmap currentVideoFrame = currentCamera.GetCurrentVideoFrame();
                 if (currentCamera.Description != "" && currentCamera.Description.Contains("http"))
-                    currentVideoFrame = AppState.configs.DownloadImage(currentCamera.Description, currentCamera.Login, currentCamera.Password);
+                    currentVideoFrame = ImageService.DownloadImage(currentCamera.Description, currentCamera.Login, currentCamera.Password);
 
                 if (currentVideoFrame != null)
                 {

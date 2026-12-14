@@ -32,6 +32,7 @@ using STM_KhaiThac_AnNinh.Core.Common;
 using STM_KhaiThac_AnNinh.Models.Settings;
 using STM_KhaiThac_AnNinh.Core.Logging;
 using STM_KhaiThac_AnNinh.Core.Services;
+using STM_KhaiThac_AnNinh.Core.Imaging;
 
 namespace STM_KhaiThac_AnNinh.Forms.Reports.Face
 {
@@ -656,7 +657,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Face
 
                     ObjectRequestAIFace ttRequet = new ObjectRequestAIFace();
                     ttRequet.input_img_path = Convert.ToBase64String(ByteUntils.GetByteArray(bmp));
-                    ttRequet.output_img_path = AppState.configs.GetFolder("AnhFaceSearch") + "\\" + ngayGio.ToString("HHmmss") + "_" + ngayGio.Millisecond + "_BCDoiChieu.jpg";
+                    ttRequet.output_img_path = ImageService.GetFolder("AnhFaceSearch") + "\\" + ngayGio.ToString("HHmmss") + "_" + ngayGio.Millisecond + "_BCDoiChieu.jpg";
                     ttRequet.faceAI_mode = 0;
                     ttRequet.save_database = 0;
                     ttRequet.key = AppState.configs.apiFaceKey;
@@ -673,7 +674,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Face
                                 for (int i = 0; i < ob.Count; i++)
                                 {
                                     string fileanhxuly = ob[i].face_img_path;
-                                    Bitmap bmpCrop1 = AppState.configs.CropImage(bmp, new Rectangle(ob[i].x, ob[i].y, ob[i].w, ob[i].h));
+                                    Bitmap bmpCrop1 = ImageService.CropImage(bmp, new Rectangle(ob[i].x, ob[i].y, ob[i].w, ob[i].h));
                                     listFileVectors.Add(fileanhxuly + "DacDiemAI");
                                     listAnhDoiTuongCrops.Add(bmpCrop1);
                                 }
@@ -781,7 +782,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Face
             try
             {
                 // Hiển ảnh nhân viên lựa chọn lên
-                AppState.configs.LoadAnh(currentFilePath, picFileAnh);
+                ImageService.LoadAnh(currentFilePath, picFileAnh);
 
                 if (picFileAnh.Image != null)
                 {
@@ -809,7 +810,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Face
 
                     ObjectRequestAIFace ttRequet = new ObjectRequestAIFace();
                     ttRequet.input_img_path = Convert.ToBase64String(ByteUntils.GetByteArray(bmp));
-                    ttRequet.output_img_path = AppState.configs.GetFolder("AnhFaceSearch") + "\\" + ngayGio.ToString("HHmmss") + "_" + ngayGio.Millisecond + "_BCDoiChieu.jpg";
+                    ttRequet.output_img_path = ImageService.GetFolder("AnhFaceSearch") + "\\" + ngayGio.ToString("HHmmss") + "_" + ngayGio.Millisecond + "_BCDoiChieu.jpg";
 
                     ttRequet.faceAI_mode = 0;
                     ttRequet.save_database = 0;
@@ -827,7 +828,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Face
                                 for (int i = 0; i < ob.Count; i++)
                                 {
                                     string fileanhxuly = ob[i].face_img_path;
-                                    Bitmap bmpCrop1 = AppState.configs.CropImage(bmp, new Rectangle(ob[i].x, ob[i].y, ob[i].w, ob[i].h));
+                                    Bitmap bmpCrop1 = ImageService.CropImage(bmp, new Rectangle(ob[i].x, ob[i].y, ob[i].w, ob[i].h));
                                     listFileVectors.Add(fileanhxuly + "DacDiemAI");
                                     listAnhDoiTuongCrops.Add(bmpCrop1);
                                 }
@@ -980,14 +981,14 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Face
                             }
                             else
                             {
-                                chiTietKhuonMat.FileAnhTrungKhop = AppState.configs.ConvertPathImageToNetworkLink(dtr["FileAnhTrungKhop"].ToString(), AppState.configs.ipMayCATP);
+                                chiTietKhuonMat.FileAnhTrungKhop = ImageService.ConvertPathImageToNetworkLink(dtr["FileAnhTrungKhop"].ToString(), ImageService.ipMayCATP);
 
-                                chiTietKhuonMat.FileAnh = AppState.configs.ConvertPathImageToNetworkLink(dtr["FileAnh"].ToString(), dtr["IPMayXuLy"].ToString());
+                                chiTietKhuonMat.FileAnh = ImageService.ConvertPathImageToNetworkLink(dtr["FileAnh"].ToString(), dtr["IPMayXuLy"].ToString());
 
-                                chiTietKhuonMat.PathImageAIObj = AppState.configs.ConvertPathImageToNetworkLink(dtr["FileAnh"].ToString(), dtr["IPMayXuLy"].ToString());
-                                chiTietKhuonMat.PathImageToanCanh = AppState.configs.ConvertPathImageToNetworkLink(dtr["FileAnhGoc"].ToString(), dtr["IPMayXuLy"].ToString());
-                                chiTietKhuonMat.PathImageToanCanhVeHinh = AppState.configs.ConvertPathImageToNetworkLink(dtr["FileAnh"].ToString() + ".VeHinhKM.jpg", dtr["IPMayXuLy"].ToString());
-                                chiTietKhuonMat.PathAIDacTinhKM = AppState.configs.ConvertPathImageToNetworkLink(dtr["FileAnh"].ToString().Replace("KM.jpg", "DacDiemAI"), dtr["IPMayXuLy"].ToString());
+                                chiTietKhuonMat.PathImageAIObj = ImageService.ConvertPathImageToNetworkLink(dtr["FileAnh"].ToString(), dtr["IPMayXuLy"].ToString());
+                                chiTietKhuonMat.PathImageToanCanh = ImageService.ConvertPathImageToNetworkLink(dtr["FileAnhGoc"].ToString(), dtr["IPMayXuLy"].ToString());
+                                chiTietKhuonMat.PathImageToanCanhVeHinh = ImageService.ConvertPathImageToNetworkLink(dtr["FileAnh"].ToString() + ".VeHinhKM.jpg", dtr["IPMayXuLy"].ToString());
+                                chiTietKhuonMat.PathAIDacTinhKM = ImageService.ConvertPathImageToNetworkLink(dtr["FileAnh"].ToString().Replace("KM.jpg", "DacDiemAI"), dtr["IPMayXuLy"].ToString());
 
                             }
 
@@ -1118,7 +1119,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Face
                                             }
                                             else
                                             {
-                                                doiTuongChonTracking.fileAnhTrungKhop = AppState.configs.layLinkAnh(fileAnhTrungKhop, ipMayXuLy);
+                                                doiTuongChonTracking.fileAnhTrungKhop = ImageService.layLinkAnh(fileAnhTrungKhop, ipMayXuLy);
 
                                             }
 
@@ -1129,7 +1130,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Face
                                             }
                                             else
                                             {
-                                                doiTuongChonTracking.fileAnhGoc = AppState.configs.layLinkAnh(fileAnhGoc, ipMayXuLy);
+                                                doiTuongChonTracking.fileAnhGoc = ImageService.layLinkAnh(fileAnhGoc, ipMayXuLy);
                                             }
                                             if (AppState.configs.localReport)
                                             {
@@ -1137,7 +1138,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Face
                                             }
                                             else
                                             {
-                                                doiTuongChonTracking.fileAnhKM = AppState.configs.layLinkAnh(fileAnh + "KM.jpg", ipMayXuLy);
+                                                doiTuongChonTracking.fileAnhKM = ImageService.layLinkAnh(fileAnh + "KM.jpg", ipMayXuLy);
                                             }
 
                                             string kinhDoString = dtr["KinhDo"].ToString();

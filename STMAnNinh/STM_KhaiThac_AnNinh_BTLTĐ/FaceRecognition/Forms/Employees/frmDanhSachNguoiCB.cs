@@ -27,6 +27,7 @@ using STM_KhaiThac_AnNinh.Core.Common;
 using STM_KhaiThac_AnNinh.Models.Settings;
 using STM_KhaiThac_AnNinh.Core.Logging;
 using STM_KhaiThac_AnNinh.Core.Services;
+using STM_KhaiThac_AnNinh.Core.Imaging;
 
 namespace STM_KhaiThac_AnNinh.Forms.Employees
 {
@@ -293,7 +294,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Employees
                 {
                     string path = "";
                         path = dataGridView.CurrentRow.Cells["FileAnhChinhColumn"].Value.ToString();
-                    AppState.configs.LoadAnh(path, picAnhKM, Configuration.IPMayChu);
+                    ImageService.LoadAnh(path, picAnhKM, Configuration.IPMayChu);
                 }
                 else
                     picAnhKM.Image = null;

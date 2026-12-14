@@ -9,6 +9,7 @@ using STM_KhaiThac_AnNinh.Core;
 using System.Windows.Forms;
 using STM_KhaiThac_AnNinh.Core.Common;
 using STM_KhaiThac_AnNinh.Core.Logging;
+using STM_KhaiThac_AnNinh.Core.Imaging;
 
 namespace STM_KhaiThac_AnNinh.Forms.Records.Alerts
 {
@@ -74,7 +75,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Records.Alerts
         {
             try
             {
-                imageOut = AppState.configs.CropImage(vehicleImage, rect);
+                imageOut = ImageService.CropImage(vehicleImage, rect);
             }
             catch (Exception ex)
             {

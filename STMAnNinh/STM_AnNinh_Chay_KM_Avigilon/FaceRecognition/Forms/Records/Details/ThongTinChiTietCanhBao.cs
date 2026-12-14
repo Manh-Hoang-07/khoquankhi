@@ -9,6 +9,7 @@ using STM_AnNinh.Forms.Records.Alerts;
 using STM_AnNinh.Core.Common;
 using STM_AnNinh.Core.Logging;
 using STM_AnNinh.Core.Security;
+using STM_AnNinh.Core.Imaging;
 
 namespace STM_AnNinh.Forms.Records.Details
 {
@@ -161,14 +162,14 @@ namespace STM_AnNinh.Forms.Records.Details
                             recodingPath = imageFile + ".mp4";
                             // chỉ cảnh báo AI (2..8: đánh nhau, vùng cấm, đám đông, vũ khí, ngã, khói cháy, che camera); khuôn mặt (0), biển số (1, 9..11) không có nút
                             btnVideo.Visible = !string.IsNullOrEmpty(imageFile) && loaiBaoCao >= 2 && loaiBaoCao <= 8 && AccessManager.Can("video.view");
-                            await AppState.configs.hienAnh(imageFile, picAnhDoiTuong);
+                            await ImageService.hienAnh(imageFile, picAnhDoiTuong);
 
                             if (loaiBaoCao == 7 || loaiBaoCao == 1)
                             {
                                 picMatDoiTuong0.Image = null;
                             }
                             else
-                                await AppState.configs.hienAnh(imageFile + ".jpg", picMatDoiTuong0);
+                                await ImageService.hienAnh(imageFile + ".jpg", picMatDoiTuong0);
                         }
                         catch (Exception ex)
                         {
@@ -178,7 +179,7 @@ namespace STM_AnNinh.Forms.Records.Details
 
                 if (picAnhDoiTuong.Image != null)
                 {
-                    AppState.configs.SaveImage((Bitmap)picAnhDoiTuong.Image, Application.StartupPath + "/XemAnh/XemAnh.jpg");
+                    ImageService.SaveImage((Bitmap)picAnhDoiTuong.Image, Application.StartupPath + "/XemAnh/XemAnh.jpg");
                 }
             }
             catch (Exception ex)
@@ -207,7 +208,7 @@ namespace STM_AnNinh.Forms.Records.Details
                 {
                     // create video source
                     string copyAdrress = saveFileDialog1.FileName;
-                    AppState.configs.SaveImage(bmp, copyAdrress);
+                    ImageService.SaveImage(bmp, copyAdrress);
                 }
             }
             catch (Exception ex)

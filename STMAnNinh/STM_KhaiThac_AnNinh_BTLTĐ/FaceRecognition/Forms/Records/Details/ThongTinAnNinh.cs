@@ -16,6 +16,7 @@ using STM_KhaiThac_AnNinh.Core.Security;
 using STM_KhaiThac_AnNinh.Core.Ui;
 using STM_KhaiThac_AnNinh.Core.Common;
 using STM_KhaiThac_AnNinh.Core.Logging;
+using STM_KhaiThac_AnNinh.Core.Imaging;
 
 
 namespace STM_KhaiThac_AnNinh.Forms.Records.Details
@@ -106,9 +107,9 @@ namespace STM_KhaiThac_AnNinh.Forms.Records.Details
                     lblBienSo.Text = StaticPool.language != "en-US" ? "NGƯỜI NẰM XUỐNG NỀN" : "PERSON LIES ON THE GROUND";
                 }
 
-                AppState.configs.LoadAnh(objectAN.PathImageAIObj, picObject);
-                AppState.configs.LoadAnh(objectAN.PathImageToanCanhVeHinh, picAnhToanCanh);
-                AppState.configs.LoadAnh(objectAN.PathImageToanCanhVeHinh + "KM.jpg", picKM);
+                ImageService.LoadAnh(objectAN.PathImageAIObj, picObject);
+                ImageService.LoadAnh(objectAN.PathImageToanCanhVeHinh, picAnhToanCanh);
+                ImageService.LoadAnh(objectAN.PathImageToanCanhVeHinh + "KM.jpg", picKM);
 
             }
             catch (Exception ex)
@@ -160,7 +161,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Records.Details
                         if (currentPicAnh != null)
                         {
                             string copyAdrress = saveFileDialog1.FileName;
-                            AppState.configs.SaveImage(currentPicAnh, copyAdrress);
+                            ImageService.SaveImage(currentPicAnh, copyAdrress);
                         }
                     }
                 }

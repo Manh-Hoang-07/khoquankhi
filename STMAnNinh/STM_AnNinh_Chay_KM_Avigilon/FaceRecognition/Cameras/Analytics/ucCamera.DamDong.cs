@@ -33,6 +33,7 @@ using STM_AnNinh.Models.AI;
 using STM_AnNinh.Models.Results;
 using STM_AnNinh.Core.Common;
 using STM_AnNinh.Core.Logging;
+using STM_AnNinh.Core.Imaging;
 
 namespace STM_AnNinh.Cameras
 {
@@ -256,7 +257,7 @@ namespace STM_AnNinh.Cameras
                         AppState.Database.Try(() => { AppState.configs.Repo.Events.InsertTemp(EventTypes.Crowd, cols_commandTemp); return true; });
 
                         //ghi hình
-                        Task.Run(() => AppState.configs.ghiHinhFileMp4(hieuUngAIs.linkGhiHinh, viPham.FileAnh + ".mp4", hieuUngAIs.recordSeconds));
+                        Task.Run(() => ImageService.ghiHinhFileMp4(hieuUngAIs.linkGhiHinh, viPham.FileAnh + ".mp4", hieuUngAIs.recordSeconds));
 
                         if (idEvent > 0)
                         {
@@ -483,7 +484,7 @@ namespace STM_AnNinh.Cameras
                     canvas.Flush();
                 }
 
-                AppState.configs.SaveImage(image, fileAnh);
+                ImageService.SaveImage(image, fileAnh);
             }
             catch (Exception ex)
             {
@@ -506,7 +507,7 @@ namespace STM_AnNinh.Cameras
                     canvas.Flush();
                 }
 
-                AppState.configs.SaveImage(image, fileAnh);
+                ImageService.SaveImage(image, fileAnh);
             }
             catch (Exception ex)
             {

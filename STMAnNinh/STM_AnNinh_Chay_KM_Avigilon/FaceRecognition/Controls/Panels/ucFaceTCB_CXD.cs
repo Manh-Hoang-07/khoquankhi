@@ -14,6 +14,7 @@ using STM_AnNinh.Controls.Common;
 using STM_AnNinh.Forms.Records.Details;
 using STM_AnNinh.Core.Common;
 using STM_AnNinh.Core.Ui;
+using STM_AnNinh.Core.Imaging;
 
 namespace STM_AnNinh.Controls.Panels
 {
@@ -28,7 +29,7 @@ namespace STM_AnNinh.Controls.Panels
 
         Bitmap napSanHienTai;
 
-        /// <summary>Gán dữ liệu với ảnh đã đọc sẵn trên luồng nền (Configuration.DocAnhThuNho). Chỉ gọi trên luồng giao diện.</summary>
+        /// <summary>Gán dữ liệu với ảnh đã đọc sẵn trên luồng nền (ImageService.DocAnhThuNho). Chỉ gọi trên luồng giao diện.</summary>
         public void GanDuLieu(KetQuaObjectAI ketQua, Bitmap anhHienTai)
         {
             napSanHienTai = anhHienTai;
@@ -50,11 +51,11 @@ namespace STM_AnNinh.Controls.Panels
                 #region setAnh
                 if (napSanHienTai != null)
                 {
-                    Configuration.ThayAnh(picAnhHienTai, napSanHienTai);
+                    ImageService.ThayAnh(picAnhHienTai, napSanHienTai);
                 }
                 else if (!string.IsNullOrEmpty(value.PathImageAIObj))
                 {
-                    AppState.configs.LoadAnh(value.PathImageAIObj, picAnhHienTai);
+                    ImageService.LoadAnh(value.PathImageAIObj, picAnhHienTai);
                 }
                 #endregion
             }

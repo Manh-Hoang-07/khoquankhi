@@ -7,6 +7,7 @@ using STM_AnNinh.Controls.Common;
 using STM_AnNinh.Forms.Records.Details;
 using STM_AnNinh.Core.Common;
 using STM_AnNinh.Core.Ui;
+using STM_AnNinh.Core.Imaging;
 
 
 namespace STM_AnNinh.Controls.Panels
@@ -32,7 +33,7 @@ namespace STM_AnNinh.Controls.Panels
 
                 if (!string.IsNullOrEmpty(objectKM.PathImageAIObj))
                 {
-                    AppState.configs.LoadAnh(objectKM.PathImageAIObj, pictureBoxFaceImage);
+                    ImageService.LoadAnh(objectKM.PathImageAIObj, pictureBoxFaceImage);
                 }
             }
         }

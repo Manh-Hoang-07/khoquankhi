@@ -42,6 +42,7 @@ using STM_KhaiThac_AnNinh.Forms.Setup.Notifications;
 using STM_KhaiThac_AnNinh.Core.Common;
 using STM_KhaiThac_AnNinh.Core.Logging;
 using STM_KhaiThac_AnNinh.Core.Services;
+using STM_KhaiThac_AnNinh.Core.Imaging;
 
 #endregion
 
@@ -90,7 +91,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Main
             AppLog.Add(LogType.Info, LogModule.UI, "Chế độ báo cáo", data: new { local = AppState.configs.localReport });
 
             #region load config
-            AppState.configs.LayThongTinKhaiBao();
+            ImageService.LayThongTinKhaiBao();
 
             // lấy địa chỉ IP máy này
             AppState.configs.GetIPAddress();
@@ -524,7 +525,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Main
                             if (thoiGianUpdate >= DateTime.Now.AddMinutes(-1))
                             {
                                 //update
-                                AppState.configs.LayThongTinKhaiBao();
+                                ImageService.LayThongTinKhaiBao();
                                 thoiGianAutoUpdate = thoiGianUpdate;
                             }
                         }

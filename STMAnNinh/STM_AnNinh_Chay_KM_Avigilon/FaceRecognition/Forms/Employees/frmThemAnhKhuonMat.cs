@@ -26,6 +26,7 @@ using STM_AnNinh.Forms.Records.Alerts;
 using STM_AnNinh.Core.Common;
 using STM_AnNinh.Models.Settings;
 using STM_AnNinh.Core.Logging;
+using STM_AnNinh.Core.Imaging;
 
 namespace STM_AnNinh.Forms.Employees
 {
@@ -64,9 +65,9 @@ namespace STM_AnNinh.Forms.Employees
                 {
                     if (jsonAnhKhuonMat.fileAnh != "")
                     {
-                        AppState.configs.LoadAnh(jsonAnhKhuonMat.fileAnh, picFileAnh);
-                        AppState.configs.LoadAnh(jsonAnhKhuonMat.fileAnh + "KM.jpg", picAnhKM);
-                        AppState.configs.layDacDiem(jsonAnhKhuonMat.fileAnh + "DacDiemAI", ref dacDiemKM);
+                        ImageService.LoadAnh(jsonAnhKhuonMat.fileAnh, picFileAnh);
+                        ImageService.LoadAnh(jsonAnhKhuonMat.fileAnh + "KM.jpg", picAnhKM);
+                        ImageService.layDacDiem(jsonAnhKhuonMat.fileAnh + "DacDiemAI", ref dacDiemKM);
                     }
                     chkDatLamAnhChinh.Checked = jsonAnhKhuonMat.anhChinh;
                 }
@@ -123,7 +124,7 @@ namespace STM_AnNinh.Forms.Employees
                             DateTime ngayGio = DateTime.Now;
                             //// create image folder
                             //// get vehicle & owner image
-                            fileAnh = AppState.configs.CreateImageFolder_DKXeThang() + "\\" + tienTo + ngayGio.ToString("HH_mm_ss_tttt") + "_KhuonMat.jpg";
+                            fileAnh = ImageService.CreateImageFolder_DKXeThang() + "\\" + tienTo + ngayGio.ToString("HH_mm_ss_tttt") + "_KhuonMat.jpg";
 
                             bmp.Save(fileAnh, ImageFormat.Jpeg);
                             string base64String = Convert.ToBase64String(SilverSea.Untilities.ByteUntils.GetByteArray(bmp));
@@ -161,9 +162,9 @@ namespace STM_AnNinh.Forms.Employees
                                     {
                                         string fileanhxuly = ob[i].face_img_path;
                                         //tai file anh + dacdiem
-                                        var taiAnhVaLuu_ = AppState.configs.DownloadFileAsync(fileanhxuly, Configuration.IPMayChu);
-                                        var taiAnhVaLuu_km = AppState.configs.DownloadFileAsync(fileanhxuly + "KM.jpg", Configuration.IPMayChu);
-                                        var taiAnhVaLuu_dacdiem = AppState.configs.DownloadFileAsync(fileanhxuly + "DacDiemAI", Configuration.IPMayChu);
+                                        var taiAnhVaLuu_ = ImageService.DownloadFileAsync(fileanhxuly, Configuration.IPMayChu);
+                                        var taiAnhVaLuu_km = ImageService.DownloadFileAsync(fileanhxuly + "KM.jpg", Configuration.IPMayChu);
+                                        var taiAnhVaLuu_dacdiem = ImageService.DownloadFileAsync(fileanhxuly + "DacDiemAI", Configuration.IPMayChu);
                                         await taiAnhVaLuu_;
                                         await taiAnhVaLuu_km;
                                         await taiAnhVaLuu_dacdiem;
@@ -271,7 +272,7 @@ namespace STM_AnNinh.Forms.Employees
                     if (picFileAnh.Image != null)
                     {
                         Bitmap currentImage = (Bitmap)picFileAnh.Image;
-                        currentImage = AppState.configs.resizeImage(currentImage, 1000, 660);
+                        currentImage = ImageService.resizeImage(currentImage, 1000, 660);
                         if (currentImage != null)
                         {
                             frmReplatePlateImage form = new frmReplatePlateImage();

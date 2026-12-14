@@ -35,6 +35,8 @@ using STM_AnNinh.Core.Common;
 using STM_AnNinh.Core.Logging;
 using STM_AnNinh.Data.Maintenance;
 using STM_AnNinh.Core.Services;
+using STM_AnNinh.Core.Storage;
+using STM_AnNinh.Core.Imaging;
 
 #endregion
 
@@ -101,7 +103,7 @@ namespace STM_AnNinh.Forms.Main
                     if (AppState.configs.nguongChonTrackbarDoiChieu2 > 0)
                         AppState.configs.diemDoiChieuGH2 = (AppState.configs.nguongChonTrackbarDoiChieu2 * AppState.configs.ptdt_a + AppState.configs.ptdt_b) * 0.01;
 
-                    AppState.configs.DeleteSnapshotTempFiles();
+                    ImageService.DeleteSnapshotTempFiles();
                 });
 
                 if (IsDisposed || StaticPool.prepareToRestartOrShutdown)
@@ -160,7 +162,7 @@ namespace STM_AnNinh.Forms.Main
                     #region tao thu muc anh đăng ký để các phần mềm client đăng ký được ảnh khuôn mặt
                     if (lastTimeCheckStatus.Date != DateTime.Now.Date)
                     {
-                        AppState.configs.CreateImageFolder_DKXeThang();
+                        ImageService.CreateImageFolder_DKXeThang();
                         lastTimeCheckStatus = DateTime.Now;
                     }
                     #endregion
@@ -385,11 +387,11 @@ namespace STM_AnNinh.Forms.Main
                             string tenOCung = imageFolderOriginal.Substring(0, 1).ToUpper();
 
                             double freespace = 0;
-                            if (AppState.configs.CheckDungLuongFreeOCung(tenOCung, ref freespace))
+                            if (DiskCleanup.CheckDungLuongFreeOCung(tenOCung, ref freespace))
                             {
                                 if (freespace <= AppState.configs.dungLuongXoaTran)
                                 {
-                                    AppState.configs.xoaFileTheoDungLuong(false);
+                                    DiskCleanup.xoaFileTheoDungLuong(false);
                                 }
                             }
                         }
@@ -413,7 +415,7 @@ namespace STM_AnNinh.Forms.Main
         bool isResetThongTin = false;
         bool isResetThongTinCamera = false;
         string trangthaiES_Server = "...";
-        private async void backgroundWorkerReloadDatabase_DoWork(object sender, DoWorkEventArgs e)
+        private void backgroundWorkerReloadDatabase_DoWork(object sender, DoWorkEventArgs e)
         {
             if (!backgroundWorkerReloadDatabase.CancellationPending)
             {
@@ -450,12 +452,7 @@ namespace STM_AnNinh.Forms.Main
                         }
                     }
 
-                    trangthaiES_Server = AppState.configs.GetStatus_Elasticsearch_service();
-                    if (trangthaiES_Server != "Running")
-                    {
-                        await AppState.configs.Start_Elasticsearch_service_asynAsync();
-                        trangthaiES_Server = AppState.configs.GetStatus_Elasticsearch_service();
-                    }
+                    trangthaiES_Server = AppState.configs.EnsureElasticsearchRunning();
                 }
                 catch (Exception ex)
                 {

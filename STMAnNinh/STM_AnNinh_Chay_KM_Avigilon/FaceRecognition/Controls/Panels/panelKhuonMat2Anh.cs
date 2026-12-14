@@ -14,6 +14,7 @@ using STM_AnNinh.Controls.Common;
 using STM_AnNinh.Forms.Records.Details;
 using STM_AnNinh.Core.Common;
 using STM_AnNinh.Core.Ui;
+using STM_AnNinh.Core.Imaging;
 
 namespace STM_AnNinh.Controls.Panels
 {
@@ -57,12 +58,12 @@ namespace STM_AnNinh.Controls.Panels
                 #region setAnh
                 if (!string.IsNullOrEmpty(value.FileAnhTrungKhop))
                 {
-                    AppState.configs.LoadAnh(value.FileAnhTrungKhop + "KM.jpg", picDangKy);
+                    ImageService.LoadAnh(value.FileAnhTrungKhop + "KM.jpg", picDangKy);
                 }
 
                 if (!string.IsNullOrEmpty(value.PathImageAIObj))
                 {
-                    AppState.configs.LoadAnh(value.PathImageAIObj, pictureBoxFaceImage);
+                    ImageService.LoadAnh(value.PathImageAIObj, pictureBoxFaceImage);
                 }
 
                 if (value.IsGiaMao)

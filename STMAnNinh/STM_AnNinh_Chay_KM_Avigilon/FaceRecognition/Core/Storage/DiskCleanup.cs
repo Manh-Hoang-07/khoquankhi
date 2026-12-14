@@ -27,12 +27,20 @@ using SilverSea.Untilities;
 using SilverSea.Video.Tools;
 using STM_AnNinh.Core.Common;
 using STM_AnNinh.Core.Logging;
+using STM_AnNinh.Core;
+using STM_AnNinh.Core.Security;
+using STM_AnNinh.Core.Services;
+using STM_AnNinh.Data.Connection;
+using STM_AnNinh.Data.Repository;
+using STM_AnNinh.Models.Domain;
+using STM_AnNinh.Models.Users;
+using STM_AnNinh.Models.Settings;
 
-namespace STM_AnNinh.Core
+namespace STM_AnNinh.Core.Storage
 {
-    public partial class Configuration
+    public static class DiskCleanup
     {
-        public bool CheckDungLuongFreeOCung(string tenOCung, ref double freespace)
+        public static bool CheckDungLuongFreeOCung(string tenOCung, ref double freespace)
         {
             try
             {
@@ -50,7 +58,7 @@ namespace STM_AnNinh.Core
             }
             catch { return false; }
         }
-        public bool CheckDungLuongFullOCung(string tenOCung, ref double fullspace)
+        public static bool CheckDungLuongFullOCung(string tenOCung, ref double fullspace)
         {
             try
             {
@@ -69,7 +77,7 @@ namespace STM_AnNinh.Core
             catch { return false; }
         }
 
-        public void xoaFileTheoDungLuong(bool isHienMessageBox)
+        public static void xoaFileTheoDungLuong(bool isHienMessageBox)
         {
             try
             {
@@ -135,7 +143,7 @@ namespace STM_AnNinh.Core
 
                         if (isHienMessageBox)
                         {
-                            MessageBox.Show(folderCuNhat);
+                            ErrorReporter.Report(folderCuNhat);
                         }
                         else
                         {

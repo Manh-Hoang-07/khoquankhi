@@ -18,6 +18,7 @@ using STM_KhaiThac_AnNinh.Core.Security;
 using STM_KhaiThac_AnNinh.Forms.Records.Alerts;
 using STM_KhaiThac_AnNinh.Core.Common;
 using STM_KhaiThac_AnNinh.Core.Logging;
+using STM_KhaiThac_AnNinh.Core.Imaging;
 
 namespace STM_KhaiThac_AnNinh.Forms.Records.Details
 {
@@ -177,14 +178,14 @@ namespace STM_KhaiThac_AnNinh.Forms.Records.Details
                             fileAnhGoc = imageFile;
                             ipMayXuLy = dtr["IPMayXuLy"].ToString();
                             recodingPath = imageFile + ".mp4";
-                            AppState.configs.hienAnh(imageFile, picAnhDoiTuong, ipMayXuLy);
+                            ImageService.hienAnh(imageFile, picAnhDoiTuong, ipMayXuLy);
 
                             if (loaiBaoCao == 7 || loaiBaoCao == 1)
                             {
                                 picMatDoiTuong0.Image = null;
                             }
                             else
-                                await AppState.configs.hienAnh(imageFile + ".jpg", picMatDoiTuong0, ipMayXuLy);
+                                await ImageService.hienAnh(imageFile + ".jpg", picMatDoiTuong0, ipMayXuLy);
 
                         }
                         catch (Exception ex)
@@ -195,7 +196,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Records.Details
 
                 if (picAnhDoiTuong.Image != null)
                 {
-                    AppState.configs.SaveImage((Bitmap)picAnhDoiTuong.Image, Application.StartupPath + "/XemAnh/XemAnh.jpg");
+                    ImageService.SaveImage((Bitmap)picAnhDoiTuong.Image, Application.StartupPath + "/XemAnh/XemAnh.jpg");
                 }
             }
             catch (Exception ex)
@@ -214,7 +215,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Records.Details
                 {
                     // create video source
                     string copyAdrress = saveFileDialog1.FileName;
-                    AppState.configs.SaveImage(bmp, copyAdrress);
+                    ImageService.SaveImage(bmp, copyAdrress);
                 }        
             }
             catch (Exception ex)
