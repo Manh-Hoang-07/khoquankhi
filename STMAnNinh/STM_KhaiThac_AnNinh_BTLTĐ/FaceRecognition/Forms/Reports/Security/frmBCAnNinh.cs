@@ -269,7 +269,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Security
         List<HienThiDTGrid> hienThiDTGrids = new List<HienThiDTGrid>();
 
         // Phân trang phía server: lúc tìm chỉ đếm tổng số và tải trang đầu; lật trang thì tải đúng trang đó.
-        static readonly string[] cotBaoCaoAnNinh = { "ID", "EventDateTime", "ViTri", "TrangThaiKiemDuyet", "NguoiKiemDuyet", "GhiChuKiemDuyet", "Confidence", "NoiDungCanhBao", "KinhDo", "ViDo" };
+        static readonly string[] cotBaoCaoAnNinh = { "ID", "EventDateTime", "ViTri", "TrangThaiKiemDuyet", "NguoiKiemDuyet", "GhiChuKiemDuyet", "Confidence", "NoiDungCanhBao", "KinhDo", "ViDo", "FileAnh", "IPMayXuLy" };
         List<EventCond> dieuKienTimKiem = null;   // null = chưa tìm hoặc khoảng thời gian không hợp lệ
         string bangTimKiem = "";
         string tenCanhBaoTimKiem = "";
