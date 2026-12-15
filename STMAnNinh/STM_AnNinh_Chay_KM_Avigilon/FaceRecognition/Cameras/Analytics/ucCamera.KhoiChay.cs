@@ -131,7 +131,8 @@ namespace STM_AnNinh.Cameras
                             List<VuKhiChayAI> listKhoiChays = traLoiFull_AI_AnNinh.ketquaNDKhoiChay;
                             if (listKhoiChays != null && listKhoiChays.Count > 0)
                             {
-                                List<VuKhiChayAI> chays = listKhoiChays.Where(o => timChay && (o.tennhan == "fire" || o.tennhan == "smoke")).ToList();
+                                // lọc ngưỡng trước khi ghi lastTimeCoChay: kết quả bị loại không được khóa cảnh báo tiếp theo
+                                List<VuKhiChayAI> chays = listKhoiChays.Where(o => timChay && (o.tennhan == "fire" || o.tennhan == "smoke") && PassesMinConfidence(o)).ToList();
                                 List<VuKhiChayAI> vuKhis = listKhoiChays.Where(o => timVuKhi && (o.tennhan == "sung" || o.tennhan == "dao")).ToList();
                                 coPhatHien = chays.Count > 0 || vuKhis.Count > 0;
                                 khongCoGi = !coPhatHien;
@@ -173,6 +174,20 @@ namespace STM_AnNinh.Cameras
             }
             // lỗi giữa chừng hoặc có phát hiện: không xóa, để worker dọn file xử lý sau
             return khongCoGi && !coPhatHien;
+        }
+
+        /// <summary>Lửa / khói có đạt độ tin cậy tối thiểu cấu hình cho camera không.</summary>
+        private bool PassesMinConfidence(VuKhiChayAI detection)
+        {
+            int minPercent = detection.tennhan == "fire" ? hieuUngAIs.fireMinConfidence : hieuUngAIs.smokeMinConfidence;
+            if (minPercent <= 0)
+                return true;
+            // AI có thể trả thang 0-1 hoặc 0-100
+            double percent = Math.Round(detection.confident <= 1 ? detection.confident * 100.0 : detection.confident, 2);
+            if (percent >= minPercent)
+                return true;
+            AppLog.Add(LogType.Debug, LogModule.AI, "Bỏ qua khói cháy dưới ngưỡng", data: new { cameraId = currentCamera.ID, label = detection.tennhan, confident = detection.confident, minPercent });
+            return false;
         }
 
         /// <summary>Mỗi đối tượng AI trả về thành một sự kiện loại loaiSuKien.</summary>

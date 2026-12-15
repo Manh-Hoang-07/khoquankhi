@@ -169,6 +169,10 @@ namespace STM_AnNinh.Models.AI
         public bool reCheck { get; set; }
         public bool gioiHan { get; set; }
         public List<Point> polyVungChay { get; set; }
+        /// <summary>Độ tin cậy tối thiểu (%) để cảnh báo lửa; 0 = không lọc.</summary>
+        public int fireMinConfidence { get; set; }
+        /// <summary>Độ tin cậy tối thiểu (%) để cảnh báo khói; 0 = không lọc.</summary>
+        public int smokeMinConfidence { get; set; }
 
         public bool isCameraBiChe { get; set; }
         public int timerCameraBiChe { get; set; }
