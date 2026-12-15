@@ -343,7 +343,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Face
                 hienThiDTGrid.trangThaiKiemDuyet = dtr["TrangThaiKiemDuyet"] == DBNull.Value ? 0 : Convert.ToInt32(dtr["TrangThaiKiemDuyet"]);
                 hienThiDTGrid.ghiChuKiemDuyet = dtr["GhiChuKiemDuyet"].ToString();
                 hienThiDTGrid.nguoiKiemDuyet = dtr["NguoiKiemDuyet"].ToString();
-                hienThiDTGrid.fileAnhKhuonMat = dtr["FileAnh"].ToString() + ".VeHinhKM.jpg";
+                hienThiDTGrid.fileAnhKhuonMat = dtr["FileAnh"].ToString();
                 hienThiDTGrid.fileAnhToanCanh = dtr["FileAnhGoc"].ToString() + ".VeHinhKM.jpg";
                 hienThiDTGrid.ipMayXuLy = dtr["IPMayXuLy"].ToString();
 
@@ -1155,6 +1155,11 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Face
             }
         }
 
+        static string ImagePath(string file, string ip)
+        {
+            return AppState.configs.localReport ? file : ImageService.ConvertPathImageToNetworkLink(file, ip);
+        }
+
         ReportTable BuildExportTable(List<HienThiDTGrid> rows, ExportFormat format)
         {
             string type = ReportText.T("Khuôn mặt", "Face");
@@ -1165,7 +1170,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Face
                 {
                     [ReportField.Time] = r.eventDateTime, [ReportField.Camera] = r.tenCam, [ReportField.Name] = r.tenNhanVien,
                     [ReportField.Alias] = r.bietDanh, [ReportField.Group] = r.maKhongMoCua, [ReportField.Case] = r.vuViec,
-                    [ReportField.ProcessingPc] = r.ipMayXuLy, [ReportField.Image] = r.fileAnhKhuonMat, [ReportField.PanoramaImage] = r.fileAnhToanCanh,
+                    [ReportField.ProcessingPc] = r.ipMayXuLy, [ReportField.Image] = ImagePath(r.fileAnhKhuonMat, r.ipMayXuLy), [ReportField.PanoramaImage] = ImagePath(r.fileAnhToanCanh, r.ipMayXuLy),
                 }), format, false);
         }
         #endregion

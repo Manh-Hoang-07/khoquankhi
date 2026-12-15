@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Concurrent;
 using System.Drawing;
 using System.Drawing.Drawing2D;
 using System.Drawing.Imaging;
@@ -30,17 +31,32 @@ namespace STM_KhaiThac_AnNinh.Core.Reports
             }
         }
 
-        // chờ tối đa 5 giây mỗi ảnh để máy chủ ảnh không phản hồi không làm treo việc xuất file
+        // máy chủ ảnh không trả lời thì bỏ qua các ảnh sau của máy đó trong 30 giây, để việc xuất file không bị treo
+        static readonly ConcurrentDictionary<string, DateTime> HostDownUntil = new ConcurrentDictionary<string, DateTime>();
+
+        // chờ tối đa 5 giây mỗi ảnh
         static byte[] Download(string url)
         {
-            var request = WebRequest.Create(url);
+            var uri = new Uri(url);
+            DateTime until;
+            if (HostDownUntil.TryGetValue(uri.Authority, out until) && until > DateTime.Now) return null;
+            var request = WebRequest.Create(uri);
             request.Timeout = 5000;
-            using (var response = request.GetResponse())
-            using (var stream = response.GetResponseStream())
-            using (var ms = new MemoryStream())
+            try
             {
-                stream.CopyTo(ms);
-                return ms.ToArray();
+                using (var response = request.GetResponse())
+                using (var stream = response.GetResponseStream())
+                using (var ms = new MemoryStream())
+                {
+                    stream.CopyTo(ms);
+                    return ms.ToArray();
+                }
+            }
+            catch (WebException ex)
+            {
+                // có phản hồi (ví dụ 404) nghĩa là máy vẫn chạy, chỉ thiếu ảnh này
+                if (ex.Response == null) HostDownUntil[uri.Authority] = DateTime.Now.AddSeconds(30);
+                return null;
             }
         }
 

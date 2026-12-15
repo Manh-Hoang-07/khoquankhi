@@ -35,6 +35,7 @@ namespace STM_Shared.Reports
             ws.Cells.Style.Font.Size = 10;
 
             bool images = t.RowImages != null;
+            bool imageColumns = t.Columns.Any(c => c.IsImage);   // cột ảnh nằm trong bảng (báo cáo sự kiện)
             int firstDataCol = images ? 2 : 1;
             int colCount = t.Columns.Count + (images ? 1 : 0);
             int row = 1;
@@ -76,8 +77,21 @@ namespace STM_Shared.Reports
             for (int i = 0; i < t.Rows.Count; i++, row++)
             {
                 object[] values = t.Rows[i];
+                // nhúng ảnh cho tối đa MaxImages dòng đầu (file quá nặng thì không mở nổi); các dòng sau ghi đường dẫn
+                bool embed = imageColumns && i < ReportExport.MaxImages;
                 for (int c = 0; c < t.Columns.Count && c < values.Length; c++)
-                    SetCell(ws.Cells[row, firstDataCol + c], values[c], t.Columns[c]);
+                {
+                    var cell = ws.Cells[row, firstDataCol + c];
+                    if (embed && t.Columns[c].IsImage)
+                        AddImage(ws, cell, "img" + i + "_" + c, values[c] as string);
+                    else
+                        SetCell(cell, values[c], t.Columns[c]);
+                }
+                if (embed)
+                {
+                    ws.Row(row).Height = ImageRowHeightPx * 0.75;
+                    ws.Cells[row, 1, row, colCount].Style.VerticalAlignment = ExcelVerticalAlignment.Center;
+                }
 
                 if (images)
                 {
@@ -118,6 +132,7 @@ namespace STM_Shared.Reports
             for (int c = 0; c < t.Columns.Count; c++)
             {
                 int col = firstDataCol + c;
+                if (t.Columns[c].IsImage) { ws.Column(col).Width = ImageWidthPx / 7.0; continue; }
                 int maxLen = t.Columns[c].Header.Length;
                 for (int i = 0; i < t.Rows.Count && i < 2000; i++)
                     if (c < t.Rows[i].Length) maxLen = Math.Max(maxLen, ReportTable.FormatCell(t.Rows[i][c]).Length);
@@ -129,6 +144,15 @@ namespace STM_Shared.Reports
             {
                 row++;
                 ws.Cells[row, 1].Value = t.Footer;
+                ws.Cells[row, 1].Style.Font.Italic = true;
+                row++;
+            }
+
+            if (imageColumns && t.Rows.Count > ReportExport.MaxImages)
+            {
+                row++;
+                ws.Cells[row, 1].Value = string.Format(ReportHost.T("Chỉ hiện ảnh cho {0:#,##0} dòng đầu; các dòng sau ghi đường dẫn ảnh.",
+                    "Pictures are shown for the first {0:#,##0} rows only; later rows contain the image paths."), ReportExport.MaxImages);
                 ws.Cells[row, 1].Style.Font.Italic = true;
                 row++;
             }
@@ -146,6 +170,22 @@ namespace STM_Shared.Reports
             ws.PrinterSettings.FitToWidth = 1;
             ws.PrinterSettings.FitToHeight = 0;
             ws.PrinterSettings.RepeatRows = new ExcelAddress(headerRow + ":" + headerRow);
+        }
+
+        static void AddImage(ExcelWorksheet ws, ExcelRange cell, string name, string path)
+        {
+            if (string.IsNullOrEmpty(path)) return;
+            using (Bitmap thumb = ReportHost.LoadThumbnail(path, ImageWidthPx - 6, ImageRowHeightPx - 6))
+            {
+                if (thumb == null)
+                {
+                    cell.Value = ReportHost.T("(không có ảnh)", "(no image)");
+                    return;
+                }
+                var pic = ws.Drawings.AddPicture(name, thumb);
+                pic.SetPosition(cell.Start.Row - 1, 3, cell.Start.Column - 1, 3);
+                pic.SetSize(thumb.Width, thumb.Height);
+            }
         }
 
         static void SetCell(ExcelRange cell, object v, ReportColumn col)

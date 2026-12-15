@@ -328,7 +328,10 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Security
                 hienThiDTGrid.eventDateTime = Convert.ToDateTime(dtr["EventDateTime"]);
                 hienThiDTGrid.tenNhanVien = tenCanhBaoTimKiem;
                 hienThiDTGrid.ipMayXuLy = dtr["IPMayXuLy"].ToString();
-                hienThiDTGrid.fileAnh = dtr["FileAnh"].ToString() + ".jpg";
+                string anh = dtr["FileAnh"].ToString();
+                if (loaiBaoCaoAnNinh == LoaiCanhBaoAnNinh.VungCam) anh += "KM.jpg";
+                else if (!AppState.configs.localReport || loaiBaoCaoAnNinh != LoaiCanhBaoAnNinh.DanhNhau) anh += ".jpg";
+                hienThiDTGrid.fileAnh = AppState.configs.localReport ? anh : ImageService.ConvertPathImageToNetworkLink(anh, hienThiDTGrid.ipMayXuLy);
                 hienThiDTGrid.idEvent = Convert.ToInt64(dtr["ID"]);
                 hienThiDTGrid.bangEvent = bangTimKiem;
 

@@ -12,6 +12,8 @@ namespace STM_Shared.Reports
         /// <summary>Độ rộng tương đối (PDF chia theo tỉ lệ; Excel dùng làm số ký tự gợi ý).</summary>
         public float Width = 1;
         public bool AlignRight;
+        /// <summary>Ô là đường dẫn ảnh: Excel nhúng ảnh vào ô, CSV ghi nguyên đường dẫn.</summary>
+        public bool IsImage;
 
         public ReportColumn(string header, float width = 1, bool alignRight = false)
         {

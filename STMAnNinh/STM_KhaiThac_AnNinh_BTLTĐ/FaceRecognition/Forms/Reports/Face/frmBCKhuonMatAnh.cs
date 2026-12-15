@@ -1025,7 +1025,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Face
                             [ReportField.Time] = Convert.ToDateTime(dtr["EventDateTime"]), [ReportField.Camera] = dtr["TenCam"].ToString(),
                             [ReportField.Name] = dtr["TenNhanVien"].ToString(), [ReportField.Alias] = dtr["BietDanh"].ToString(),
                             [ReportField.Group] = dtr["MaKhongMoCua"].ToString(), [ReportField.Case] = dtr["VuViec"].ToString(),
-                            [ReportField.ProcessingPc] = ip, [ReportField.Image] = image, [ReportField.PanoramaImage] = link(dtr["FileAnhGoc"].ToString()),
+                            [ReportField.ProcessingPc] = ip, [ReportField.Image] = image, [ReportField.PanoramaImage] = link(dtr["FileAnhGoc"].ToString() + ".VeHinhKM.jpg"),
                             Picture = image,
                         });
                     }

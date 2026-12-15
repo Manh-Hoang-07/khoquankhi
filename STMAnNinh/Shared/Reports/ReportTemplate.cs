@@ -52,7 +52,7 @@ namespace STM_Shared.Reports
 
         /// <summary>
         /// Dựng bảng theo mẫu chung. pictures = báo cáo ảnh: Excel / PDF nhúng ảnh, CSV ghi đường dẫn.
-        /// Báo cáo sự kiện: Excel / CSV ghi đường dẫn ảnh, PDF bỏ (khổ giấy không đủ).
+        /// Báo cáo sự kiện: Excel hiện ảnh ở các cột ảnh, CSV ghi đường dẫn, PDF bỏ các cột này (khổ giấy không đủ).
         /// </summary>
         public static ReportTable Build(string title, string sheetName, IEnumerable<string> conditions,
             IEnumerable<ReportField> fields, IEnumerable<ReportRow> rows, ExportFormat format, bool pictures)
@@ -63,7 +63,12 @@ namespace STM_Shared.Reports
 
             var t = new ReportTable { Title = title, SheetName = sheetName };
             t.Columns.Add(new ReportColumn(ReportHost.T("STT", "No."), 0.5f, true));
-            foreach (var f in cols) t.Columns.Add(Column(f));
+            foreach (var f in cols)
+            {
+                var column = Column(f);
+                column.IsImage = format == ExportFormat.Excel && f >= ReportField.Image;
+                t.Columns.Add(column);
+            }
             if (embed) t.RowImages = new List<string>();
 
             foreach (var r in rows)
@@ -111,9 +116,9 @@ namespace STM_Shared.Reports
                 case ReportField.Note: return Col("Ghi chú", "Note", 1.8f);
                 case ReportField.Handler: return Col("Người xử lý", "Handled by", 1.1f);
                 case ReportField.ProcessingPc: return Col("Máy xử lý", "Processing PC", 1.1f);
-                case ReportField.Image: return Col("Ảnh", "Image file", 3f);
-                case ReportField.PlateImage: return Col("Ảnh biển số", "Plate image file", 3f);
-                case ReportField.PanoramaImage: return Col("Ảnh toàn cảnh", "Panorama image file", 3f);
+                case ReportField.Image: return Col("Ảnh", "Image", 3f);
+                case ReportField.PlateImage: return Col("Ảnh biển số", "Plate image", 3f);
+                case ReportField.PanoramaImage: return Col("Ảnh toàn cảnh", "Panorama image", 3f);
                 default: throw new ArgumentOutOfRangeException("f");
             }
         }
