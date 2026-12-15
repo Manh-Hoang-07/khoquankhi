@@ -3,6 +3,8 @@ using GMap.NET.WindowsForms.Markers;
 using GMap.NET.WindowsForms;
 using GMap.NET;
 using System;
+using STM_KhaiThac_AnNinh.Core.Logging;
+using STM_KhaiThac_AnNinh.Core.Maps;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
@@ -39,9 +41,40 @@ namespace STM_KhaiThac_AnNinh.Forms.Records.Sites
 
         GMapOverlay markers = new GMapOverlay("markers");
 
+        bool pickedOnWebMap;
+
+        // Đã cấu hình máy chủ bản đồ: dùng trang bản đồ của máy chủ thay cho Google Maps (cần internet).
+        void ShowWebMap()
+        {
+            txtViDo.Text = viDo.ToString();
+            txtKinhDo.Text = kinhDo.ToString();
+            bool hasPoint = kinhDo != 0.0 && viDo != 0.0;
+            // chưa có tọa độ thì mở ở Hà Nội
+            var center = hasPoint ? new PointLatLng(viDo, kinhDo) : new PointLatLng(21.0285, 105.8542);
+
+            map.Visible = false;
+            mapView.Visible = true;
+            mapView.Pickable = !onlyDisplayInform;
+            mapView.PointPicked += point =>
+            {
+                viDo = point.Lat;
+                kinhDo = point.Lng;
+                txtViDo.Text = viDo.ToString();
+                txtKinhDo.Text = kinhDo.ToString();
+                pickedOnWebMap = true;
+            };
+            mapView.CloseRequested += Close;
+            mapView.ShowPoint(center, hasPoint ? MapView.EventZoom : 12, hasPoint);
+        }
+
         private void frmChiTietDIemGS_Gmap_Load(object sender, EventArgs e)
         {
 
+            if (MapView.IsConfigured)
+            {
+                ShowWebMap();
+                return;
+            }
             map.MinZoom = 5;//Minimum Zoom
             map.MaxZoom = 150;//Maximum Zoom
             map.Zoom = 12;
@@ -99,8 +132,21 @@ namespace STM_KhaiThac_AnNinh.Forms.Records.Sites
 
         }
 
-        private void btnOK_Click(object sender, EventArgs e)
+        private async void btnOK_Click(object sender, EventArgs e)
         {
+            // ảnh bản đồ kèm ghim của điểm vừa chọn, lưu làm ảnh bản đồ của điểm giám sát
+            if (pickedOnWebMap)
+            {
+                btnOK.Enabled = false;
+                try
+                {
+                    imageGmap = await mapView.CaptureAsync();
+                }
+                catch (Exception ex)
+                {
+                    AppLog.Add(LogType.Error, LogModule.UI, "Không chụp được ảnh bản đồ", ex);
+                }
+            }
             this.DialogResult = DialogResult.OK;
             this.Close();
         }

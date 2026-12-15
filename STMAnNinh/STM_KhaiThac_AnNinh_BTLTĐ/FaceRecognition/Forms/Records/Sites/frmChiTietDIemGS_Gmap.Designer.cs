@@ -29,6 +29,7 @@
         private void InitializeComponent()
         {
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(frmChiTietDIemGS_Gmap));
+            this.mapView = new STM_KhaiThac_AnNinh.Controls.Maps.WebMapView();
             this.map = new GMap.NET.WindowsForms.GMapControl();
             this.btnCancel = new System.Windows.Forms.Button();
             this.btnOK = new System.Windows.Forms.Button();
@@ -70,6 +71,14 @@
             this.map.ShowTileGridLines = false;
             this.map.Zoom = 0D;
             this.map.MouseDown += new System.Windows.Forms.MouseEventHandler(this.map_MouseDown);
+            // 
+            // mapView
+            // 
+            this.mapView.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) | System.Windows.Forms.AnchorStyles.Left) | System.Windows.Forms.AnchorStyles.Right)));
+            this.mapView.Location = new System.Drawing.Point(10, 6);
+            this.mapView.Name = "mapView";
+            this.mapView.Size = new System.Drawing.Size(778, 345);
+            this.mapView.Visible = false;
             // 
             // btnCancel
             // 
@@ -138,6 +147,7 @@
             resources.ApplyResources(this.panel1, "panel1");
             this.panel1.BackColor = System.Drawing.Color.White;
             this.panel1.Controls.Add(this.map);
+            this.panel1.Controls.Add(this.mapView);
             this.panel1.Controls.Add(this.label13);
             this.panel1.Controls.Add(this.txtViDo);
             this.panel1.Controls.Add(this.label9);
@@ -198,6 +208,7 @@
         private System.Windows.Forms.TextBox txtKinhDo;
         private System.Windows.Forms.Label label9;
         private System.Windows.Forms.Panel panel1;
+        private STM_KhaiThac_AnNinh.Controls.Maps.WebMapView mapView;
         private System.Windows.Forms.Panel panelFooter;
         private System.Windows.Forms.Panel lineFooter;
     }
