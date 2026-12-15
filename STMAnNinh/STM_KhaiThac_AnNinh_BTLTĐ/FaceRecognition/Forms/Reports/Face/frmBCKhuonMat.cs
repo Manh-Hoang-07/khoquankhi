@@ -35,6 +35,8 @@ using STM_KhaiThac_AnNinh.Core.Services;
 using STM_KhaiThac_AnNinh.Core.Imaging;
 using STM_KhaiThac_AnNinh.Core.Video;
 
+using STM_KhaiThac_AnNinh.Core.Reports.Export;
+
 namespace STM_KhaiThac_AnNinh.Forms.Reports.Face
 {
     public partial class frmBCKhuonMat : Form
@@ -56,7 +58,6 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Face
         {
             if (!ReportText.En) return;
             Text = "Face event report";
-            btnXuatExcell.Text = "Export Excel";
             btnHienChonTracking.Text = "Select tracking";
             lblTieuDe.Text = "Event image";
             lblDetectedFace.Text = "Detected";
@@ -1147,7 +1148,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Face
                         {
                             //create an instance of the the first sheet in the loaded file
                             ExcelWorksheet worksheet = excelPackage.Workbook.Worksheets[0];
-                            worksheet.Cells[1, 1].Value = StaticPool.language != "en-US" ? "Báo cáo số liệu nhận dạng khuôn mặt từ " : "Report facial recognition metrics from " + dateFrom.ToString("dd/MM/yyyy HH:mm:ss") + StaticPool.language != "en-US" ? " đến ": " to " + dateTo.ToString("dd/MM/yyyy HH:mm:ss");
+                            worksheet.Cells[1, 1].Value = ReportText.T("Báo cáo số liệu nhận dạng khuôn mặt từ ", "Report facial recognition metrics from ") + dateFrom.ToString("dd/MM/yyyy HH:mm:ss") + ReportText.T(" đến ", " to ") + dateTo.ToString("dd/MM/yyyy HH:mm:ss");
                             for (int i = 0; i < tatCa.Count; i++)
                             {
                                 worksheet.Cells[3 + i, 1].Value = (i + 1).ToString();
@@ -1189,6 +1190,61 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Face
                     AppLog.Add(LogType.Error, LogModule.UI, "Lỗi trong btnXuatExcell_Click", ex);
                 }
             }
+        }
+
+        private void miExportPdf_Click(object sender, EventArgs e) { ExportList(ExportFormat.Pdf); }
+        private void miExportCsv_Click(object sender, EventArgs e) { ExportList(ExportFormat.Csv); }
+
+        /// <summary>Xuất toàn bộ kết quả tìm kiếm ra PDF / CSV.</summary>
+        async void ExportList(ExportFormat format)
+        {
+            if (!PermissionGuard.Demand(PermissionGuard.ReportExport)) return;
+            try
+            {
+                btnExport.Enabled = false;
+                picLoading.Visible = true;
+                await ReportExport.SaveEventList(this, format, ReportText.T("BaoCaoKM", "FaceReport"), tongsoBanGhi,
+                    limit => BuildExportTable(TaiDuLieu(0, limit), format == ExportFormat.Csv));
+            }
+            catch (Exception ex)
+            {
+                AppLog.Add(LogType.Error, LogModule.UI, "Lỗi trong ExportList", ex);
+                MessageBox.Show(this, ex.Message);
+            }
+            finally
+            {
+                picLoading.Visible = false;
+                btnExport.Enabled = true;
+            }
+        }
+
+        /// <summary>Cùng các cột với file Excel; đường dẫn ảnh quá dài nên chỉ đưa vào CSV.</summary>
+        ReportTable BuildExportTable(List<HienThiDTGrid> rows, bool withImagePaths)
+        {
+            var t = new ReportTable { Title = ReportText.T("BÁO CÁO SỰ KIỆN KHUÔN MẶT", "FACE EVENT REPORT") };
+            t.Info.Add(ReportText.T("Từ ", "From ") + tuNgayTimKiem.ToString("dd/MM/yyyy HH:mm:ss") + ReportText.T(" đến ", " to ") + denNgayTimKiem.ToString("dd/MM/yyyy HH:mm:ss"));
+            t.Info.Add(ReportExport.ExportedBy());
+            t.Columns.Add(new ReportColumn(ReportText.T("STT", "No."), 0.6f, true));
+            t.Columns.Add(new ReportColumn(ReportText.T("Ngày", "Date"), 1.1f));
+            t.Columns.Add(new ReportColumn(ReportText.T("Giờ", "Time"), 0.9f));
+            t.Columns.Add(new ReportColumn("Camera", 1.6f));
+            t.Columns.Add(new ReportColumn(ReportText.T("Họ tên", "Name"), 1.8f));
+            t.Columns.Add(new ReportColumn(ReportText.T("Biệt danh", "Alias"), 1.2f));
+            t.Columns.Add(new ReportColumn(ReportText.T("Vụ việc", "Case"), 2));
+            t.Columns.Add(new ReportColumn(ReportText.T("Máy xử lý", "Processing PC"), 1.2f));
+            if (withImagePaths)
+            {
+                t.Columns.Add(new ReportColumn(ReportText.T("Ảnh khuôn mặt", "Face image"), 3));
+                t.Columns.Add(new ReportColumn(ReportText.T("Ảnh toàn cảnh", "Panorama image"), 3));
+            }
+            for (int i = 0; i < rows.Count; i++)
+            {
+                HienThiDTGrid r = rows[i];
+                var cells = new List<object> { i + 1, r.eventDateTime.ToString("dd/MM/yyyy"), r.eventDateTime.ToString("HH:mm:ss"), r.tenCam, r.tenNhanVien, r.bietDanh, r.vuViec, r.ipMayXuLy };
+                if (withImagePaths) { cells.Add(r.fileAnhKhuonMat); cells.Add(r.fileAnhToanCanh); }
+                t.Rows.Add(cells.ToArray());
+            }
+            return t;
         }
         #endregion
 
