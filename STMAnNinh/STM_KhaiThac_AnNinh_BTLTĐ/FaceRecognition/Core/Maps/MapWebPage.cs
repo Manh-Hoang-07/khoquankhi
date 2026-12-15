@@ -79,8 +79,8 @@ return new Promise(function (resolve) {
             window.appPin(showPin ? [lng, lat] : null);
             return new Promise(function (done) {
                 var n = 0, wait = setInterval(function () {
-                    if (m.loaded() || ++n > 50) { clearInterval(wait); done(true); }
-                }, 100);
+                    if (m.loaded() || ++n > 100) { clearInterval(wait); done(true); }
+                }, 50);
             });
         };
         // ảnh bản đồ đang hiện (PNG base64) kèm ghim; chụp ngay trong lần vẽ để không phụ thuộc cấu hình của trang
@@ -197,8 +197,8 @@ return new Promise(function (resolve) {
 
             return new Promise(function (done) {
                 var n = 0, wait = setInterval(function () {
-                    if (m.loaded() || ++n > 50) { clearInterval(wait); done(true); }
-                }, 100);
+                    if (m.loaded() || ++n > 100) { clearInterval(wait); done(true); }
+                }, 50);
             });
         };
         document.addEventListener('keydown', function (e) { if (e.key === 'Escape') CefSharp.PostMessage('$close'); });
@@ -207,22 +207,28 @@ return new Promise(function (resolve) {
             CefSharp.PostMessage('$pick' + e.lngLat.lat.toFixed(6) + ',' + e.lngLat.lng.toFixed(6));
         });
     }
+    // Chỉ cần kiểu bản đồ đã nạp là đưa tới điểm cần xem ngay, không chờ vẽ xong vị trí mặc định của trang.
     var timer = setInterval(function () {
         var m = typeof map !== 'undefined' && map && map.jumpTo ? map : null;
-        if (m && m.loaded()) {
+        var styled = false;
+        try { styled = !!(m && m.getStyle()); } catch (e) { }
+        if (styled) {
             clearInterval(timer);
             prepare(m);
-            setTimeout(function () {
+            // camera minh họa có thể được trang thêm sau: gỡ ngay khi xuất hiện
+            function removeDemo() {
                 document.querySelectorAll('.maplibregl-marker').forEach(function (e) {
                     if (e.textContent.indexOf('📹') >= 0) e.remove();
                 });
-                resolve(true);
-            }, 400);
-        } else if (++tries > 75) {
+            }
+            removeDemo();
+            new MutationObserver(removeDemo).observe(m.getContainer(), { childList: true, subtree: true });
+            resolve(true);
+        } else if (++tries > 300) {
             clearInterval(timer);
             resolve(false);
         }
-    }, 200);
+    }, 50);
 });";
     }
 }
