@@ -58,7 +58,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Admin
                     //xoa tài khoản nhóm user
                     AppState.Database.Try(() => AppState.configs.Repo.Rbac.DeleteRole(role.ID));
                     string mota = StaticPool.language != "en-US" ? "Xóa toàn bộ tài khoản liên quan vai trò " : "Delete all accounts related to the role" + role.RoleName;
-                    ActivityLog.Write(mota);
+                    ActivityLog.Record("role", "role.delete", mota, target: role.RoleName, detail: new { users = "deleted" });
                 }
                 else if (radChuyen.Checked)
                 {
@@ -68,7 +68,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Admin
                     //xoa tài khoản nhóm user
                     AppState.Database.Try(() => AppState.configs.Repo.Rbac.DeleteRole(role.ID));
                     string mota = StaticPool.language != "en-US" ? "Chuyển toàn bộ tài khoản liên quan vai trò " : "Transfer all related accounts to role " + role.RoleName + StaticPool.language != "en-US" ? "; sang vai trò " : "; to group: " + roleTarget.RoleName ;
-                    ActivityLog.Write(mota);
+                    ActivityLog.Record("role", "role.delete", mota, target: role.RoleName, detail: new { users = "moved" });
                 }
             }
             catch (Exception ex)

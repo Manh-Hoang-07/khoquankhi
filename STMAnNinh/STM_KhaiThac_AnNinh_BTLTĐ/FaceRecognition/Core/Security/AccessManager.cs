@@ -142,7 +142,7 @@ namespace STM_KhaiThac_AnNinh.Core.Security
                     roles.Add(role);
 
                     string mota = "Thêm vai trò mới " + role.RoleName;
-                    ActivityLog.Write(mota);
+                    ActivityLog.Record("role", "role.create", mota, target: role.RoleName);
 
                     return true;
                 }
@@ -158,6 +158,7 @@ namespace STM_KhaiThac_AnNinh.Core.Security
         public static bool EditRole(Role role, Role roleNew)
         {
             // tên/ghi chú lấy từ roleNew, quyền lấy từ role (giữ đúng ngữ nghĩa cũ)
+            var oldPerms = role.Permissions != null ? new HashSet<string>(role.Permissions) : new HashSet<string>();
             if (Database.Try(() => { Repo.Rbac.UpdateRole(role.ID, roleNew.RoleName, roleNew.GhiChu, roleNew.Permissions); return true; }))
             {
                 role = roleNew;
@@ -167,7 +168,8 @@ namespace STM_KhaiThac_AnNinh.Core.Security
                 if (currentUser != null && currentUser.RoleId == role.ID)
                     currentUser.Permissions = new HashSet<string>(role.Permissions);
                 string mota = "Sửa vai trò " + role.RoleName;
-                ActivityLog.Write(mota);
+                ActivityLog.Record("role", "role.update", mota, target: role.RoleName,
+                    detail: new { added = role.Permissions.Except(oldPerms).ToArray(), removed = oldPerms.Except(role.Permissions).ToArray() });
 
                 return true;
             }
@@ -256,7 +258,7 @@ namespace STM_KhaiThac_AnNinh.Core.Security
                 users.Add(user);
 
                 string mota = "Thêm tài khoản mới " + user.Name;
-                ActivityLog.Write(mota);
+                ActivityLog.Record("user", "user.create", mota, target: user.Name);
 
                 return true;
             }
@@ -279,7 +281,7 @@ namespace STM_KhaiThac_AnNinh.Core.Security
                 SyncUserPermissions(user);
                 user = userNew;
                 string mota = "Sửa tài khoản " + user.Name;
-                ActivityLog.Write(mota);
+                ActivityLog.Record("user", "user.update", mota, target: user.Name);
 
                 return true;
             }
@@ -297,7 +299,7 @@ namespace STM_KhaiThac_AnNinh.Core.Security
                 return false;
             }
             users.Remove(user);
-            ActivityLog.Write("Xóa tài khoản mới " + user.Name);
+            ActivityLog.Record("user", "user.delete", "Xóa tài khoản " + user.Name, target: user.Name);
             return true;
         }
 
@@ -357,7 +359,7 @@ namespace STM_KhaiThac_AnNinh.Core.Security
                 currentUser.PasswordHash = hash;
                 currentUser.Password = "";
                 string mota = "Đổi mật khẩu " + currentUser.Name;
-                ActivityLog.Write(mota);
+                ActivityLog.Record("auth", "auth.change_password", mota, target: currentUser.Name);
 
                 return true;
             }

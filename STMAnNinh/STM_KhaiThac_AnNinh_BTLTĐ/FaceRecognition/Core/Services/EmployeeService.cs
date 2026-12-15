@@ -161,7 +161,7 @@ namespace STM_KhaiThac_AnNinh.Core.Services
                     nhanViens.Add(nhanVien);      
 
                     string mota = "Thêm mới thông tin nhân viên, họ tên " + nhanVien.HoTen + ", điện thoại: " + nhanVien.DienThoai + ", phòng ban: " + nhanVien.PhongBan;
-                    ActivityLog.Write(mota);
+                    ActivityLog.Record("employee", "employee.create", mota, target: nhanVien.HoTen);
 
                     //luu vao ElasticSearch
                     if (nhanVien.ThongTinKhuonMat != null && nhanVien.ThongTinKhuonMat.Count > 0)
@@ -320,7 +320,7 @@ namespace STM_KhaiThac_AnNinh.Core.Services
                 {
                     //Log
                     string mota = "Sửa thông tin nhóm, họ tên " + nhanVien_Moi.HoTen;
-                    ActivityLog.Write(mota);
+                    ActivityLog.Record("employee", "employee.update", mota, target: nhanVien_Moi.HoTen, detail: new { change = "group" });
                     return true;
                 }
 
@@ -343,7 +343,7 @@ namespace STM_KhaiThac_AnNinh.Core.Services
                 {
                     //Log
                     string mota = "Sửa thông tin nhân viên, họ tên " + nhanVien_Moi.HoTen;
-                    ActivityLog.Write(mota);
+                    ActivityLog.Record("employee", "employee.update", mota, target: nhanVien_Moi.HoTen);
                     //luu vao ElasticSearch
                     if (nhanVien_Moi.ThongTinKhuonMat != null && nhanVien_Moi.ThongTinKhuonMat.Count > 0)
                     {
@@ -380,7 +380,7 @@ namespace STM_KhaiThac_AnNinh.Core.Services
                 nhanViens.Remove(nhanVien);
 
                 string mota = "Xoá thông tin nhân viên, họ tên " + nhanVien.HoTen;
-                ActivityLog.Write(mota);
+                ActivityLog.Record("employee", "employee.delete", mota, target: nhanVien.HoTen);
 
                 XoaFaceDangKyElastic(nhanVien.ID.ToString());
 

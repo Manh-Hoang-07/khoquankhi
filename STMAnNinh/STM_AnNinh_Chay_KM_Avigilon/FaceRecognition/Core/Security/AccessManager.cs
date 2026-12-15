@@ -138,7 +138,7 @@ namespace STM_AnNinh.Core.Security
                     nhomUsers.Add(nhomUser);
 
                     string mota = "Thêm vai trò mới " + nhomUser.TenNhom;
-                    ActivityLog.Write(mota);
+                    ActivityLog.Record("role", "role.create", mota, target: nhomUser.TenNhom);
 
                     return true;
                 }
@@ -154,6 +154,7 @@ namespace STM_AnNinh.Core.Security
         public static bool EditNhomUser(NhomUser nhomUser, NhomUser nhomUserNew)
         {
             // tên/ghi chú lấy từ nhomUserNew, quyền lấy từ nhomUser (giữ đúng ngữ nghĩa cũ)
+            var oldPerms = nhomUser.Permissions != null ? new HashSet<string>(nhomUser.Permissions) : new HashSet<string>();
             if (Database.Try(() => { Repo.Rbac.UpdateRole(nhomUser.ID, nhomUserNew.TenNhom, nhomUserNew.GhiChu, nhomUserNew.Permissions); return true; }))
             {
                 nhomUser = nhomUserNew;
@@ -163,7 +164,8 @@ namespace STM_AnNinh.Core.Security
                 if (currentUser != null && currentUser.IdNhomUser == nhomUser.ID)
                     currentUser.Permissions = new HashSet<string>(nhomUser.Permissions);
                 string mota = "Sửa vai trò " + nhomUser.TenNhom;
-                ActivityLog.Write(mota);
+                ActivityLog.Record("role", "role.update", mota, target: nhomUser.TenNhom,
+                    detail: new { added = nhomUser.Permissions.Except(oldPerms).ToArray(), removed = oldPerms.Except(nhomUser.Permissions).ToArray() });
 
                 return true;
             }
@@ -250,7 +252,7 @@ namespace STM_AnNinh.Core.Security
                 users.Add(user);
 
                 string mota = "Thêm tài khoản mới " + user.Name;
-                ActivityLog.Write(mota);
+                ActivityLog.Record("user", "user.create", mota, target: user.Name);
 
                 return true;
             }
@@ -272,7 +274,7 @@ namespace STM_AnNinh.Core.Security
                 SyncUserPermissions(user);
                 user = userNew;
                 string mota = "Sửa tài khoản " + user.Name;
-                ActivityLog.Write(mota);
+                ActivityLog.Record("user", "user.update", mota, target: user.Name);
 
                 return true;
             }
@@ -288,7 +290,7 @@ namespace STM_AnNinh.Core.Security
                 return false;
             }
             users.Remove(user);
-            ActivityLog.Write("Xóa tài khoản mới " + user.Name);
+            ActivityLog.Record("user", "user.delete", "Xóa tài khoản " + user.Name, target: user.Name);
             return true;
         }
 
@@ -348,7 +350,7 @@ namespace STM_AnNinh.Core.Security
                 currentUser.PasswordHash = hash;
                 currentUser.Password = "";
                 string mota = "Đổi mật khẩu " + currentUser.Name;
-                ActivityLog.Write(mota);
+                ActivityLog.Record("auth", "auth.change_password", mota, target: currentUser.Name);
 
                 return true;
             }

@@ -147,12 +147,12 @@ namespace STM_AnNinh.Core.Services
                 if (status == 0)
                 {
                     string mota = "thêm biển số đen " + plateNumber;
-                    ActivityLog.Write(mota);
+                    ActivityLog.Record("vehicle", "vehicle.create", mota, target: plateNumber, detail: new { list = "black" });
                 }
                 else
                 {
                     string mota = "thêm biển số đặc biệt " + plateNumber;
-                    ActivityLog.Write(mota);
+                    ActivityLog.Record("vehicle", "vehicle.create", mota, target: plateNumber, detail: new { list = "special" });
                 }
                 var vRec = RepoMap.Vehicle(0, plateNumber, vehicleType, vehicleColor, vehicleBrand, vehicleModel, vehicleGroup, vehicleDetailInfo, ownerCode, ownerName, ownerBirthday, ownerSex, ownerPhone, ownerAddress, ownerGroup, ownerCompany, ownerDepartment, ownerDetailInfo, nhom, ngayPhatLenhTruyTim, donViTruyTim, lyDoTruyTim, donViCanCanhBao, blackList, blackListGroupName, whiteList, whiteListGroupName, status, description);
                 if (Database.Try(() => Repo.Vehicles.Insert(vRec) > 0))
@@ -205,13 +205,13 @@ namespace STM_AnNinh.Core.Services
                 if (status == 0)
                 {
                     string mota = "thêm biển số đen " + plateNumber;
-                    ActivityLog.Write(mota);
+                    ActivityLog.Record("vehicle", "vehicle.create", mota, target: plateNumber, detail: new { list = "black" });
 
                 }
                 else
                 {
                     string mota = "thêm biển số đặc biệt " + plateNumber;
-                    ActivityLog.Write(mota);
+                    ActivityLog.Record("vehicle", "vehicle.create", mota, target: plateNumber, detail: new { list = "special" });
 
                 }
                 var vRec = RepoMap.Vehicle(0, plateNumber, vehicleType, vehicleColor, vehicleBrand, vehicleModel, vehicleGroup, vehicleDetailInfo, ownerCode, ownerName, ownerBirthday, ownerSex, ownerPhone, ownerAddress, ownerGroup, ownerCompany, ownerDepartment, ownerDetailInfo, nhom, ngayPhatLenhTruyTim, donViTruyTim, lyDoTruyTim, donViCanCanhBao, blackList, blackListGroupName, whiteList, whiteListGroupName, status, description);
@@ -242,13 +242,13 @@ namespace STM_AnNinh.Core.Services
                 if (status == 0)
                 {
                     string mota = "sửa biển số đen " + plateNumber;
-                    ActivityLog.Write(mota);
+                    ActivityLog.Record("vehicle", "vehicle.update", mota, target: plateNumber, detail: new { list = "black" });
 
                 }
                 else
                 {
                     string mota = "sửa biển số đặc biệt " + plateNumber;
-                    ActivityLog.Write(mota);
+                    ActivityLog.Record("vehicle", "vehicle.update", mota, target: plateNumber, detail: new { list = "special" });
 
                 }
 
@@ -308,13 +308,13 @@ namespace STM_AnNinh.Core.Services
                 if (vehicle.Status == 0)
                 {
                     string mota = "xóa biển số đen " + vehicle.PlateNumber;
-                    ActivityLog.Write(mota);
+                    ActivityLog.Record("vehicle", "vehicle.delete", mota, target: vehicle.PlateNumber, detail: new { list = "black" });
 
                 }
                 else
                 {
                     string mota = "xóa biển số đặc biệt " + vehicle.PlateNumber;
-                    ActivityLog.Write(mota);
+                    ActivityLog.Record("vehicle", "vehicle.delete", mota, target: vehicle.PlateNumber, detail: new { list = "special" });
 
                 }
 

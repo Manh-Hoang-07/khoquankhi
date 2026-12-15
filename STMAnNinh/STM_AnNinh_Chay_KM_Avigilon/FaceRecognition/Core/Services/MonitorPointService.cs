@@ -147,7 +147,7 @@ namespace STM_AnNinh.Core.Services
 
 
                 string mota = "Thêm điểm giám sát " + diemGiamSat.MaSoDiemGS.ToString() + "--" + diemGiamSat.TenDiemGS;
-                ActivityLog.Write(mota);
+                ActivityLog.Record("point", "point.create", mota, target: diemGiamSat.TenDiemGS);
 
 
 
@@ -205,7 +205,7 @@ namespace STM_AnNinh.Core.Services
                 {
                     diemGiamSat = diemGiamSatNew;
                     string mota = "Sửa điểm giám sát " + diemGiamSat.TenDiemGS;
-                    ActivityLog.Write(mota);
+                    ActivityLog.Record("point", "point.update", mota, target: diemGiamSat.TenDiemGS);
                     return true;
                 }
                 return false;
@@ -224,7 +224,7 @@ namespace STM_AnNinh.Core.Services
             try
             {
                 string mota = "xóa điểm giám sát " + diemGiamSat.MaSoDiemGS.ToString() +"--" + diemGiamSat.TenDiemGS;
-                ActivityLog.Write(mota);
+                ActivityLog.Record("point", "point.delete", mota, target: diemGiamSat.TenDiemGS);
 
                 if (Database.Try(() => Repo.Points.Delete(diemGiamSat.ID)))
                 {
