@@ -67,19 +67,19 @@ namespace STM_Shared.Reports
             }
             sec.AddParagraph().Format.SpaceAfter = Unit.FromPoint(4);
 
-            bool images = t.RowImages != null;
-            double imageColCm = images ? 3.2 : 0;
-            float totalWeight = Math.Max(0.1f, t.Columns.Sum(c => c.Width));
-            double dataWidth = pageWidthCm - imageColCm;
+            // cột ảnh rộng cố định (tối đa 3,2 cm), phần còn lại chia cho các cột chữ theo tỉ lệ
+            int imageCount = t.Columns.Count(c => c.IsImage);
+            double imageColCm = imageCount == 0 ? 0 : Math.Min(3.2, 8.0 / imageCount);
+            float totalWeight = Math.Max(0.1f, t.Columns.Where(c => !c.IsImage).Sum(c => c.Width));
+            double dataWidth = pageWidthCm - imageColCm * imageCount;
 
             Table table = sec.AddTable();
             table.Borders.Width = 0.5;
             table.Borders.Color = new Color(170, 170, 170);
             table.Format.Font.Size = 8;
-            if (images) table.AddColumn(Unit.FromCentimeter(imageColCm));
             foreach (var c in t.Columns)
             {
-                Column col = table.AddColumn(Unit.FromCentimeter(dataWidth * c.Width / totalWeight));
+                Column col = table.AddColumn(Unit.FromCentimeter(c.IsImage ? imageColCm : dataWidth * c.Width / totalWeight));
                 col.Format.Alignment = c.AlignRight ? ParagraphAlignment.Right : ParagraphAlignment.Left;
             }
 
@@ -90,34 +90,20 @@ namespace STM_Shared.Reports
             header.Format.Font.Color = Colors.White;
             header.Format.Alignment = ParagraphAlignment.Center;
             header.VerticalAlignment = VerticalAlignment.Center;
-            int offset = images ? 1 : 0;
-            if (images) header.Cells[0].AddParagraph(ReportHost.T("Ảnh", "Image"));
-            for (int c = 0; c < t.Columns.Count; c++) header.Cells[c + offset].AddParagraph(t.Columns[c].Header);
+            for (int c = 0; c < t.Columns.Count; c++) header.Cells[c].AddParagraph(t.Columns[c].Header);
 
             for (int i = 0; i < t.Rows.Count; i++)
             {
                 Row r = table.AddRow();
                 r.VerticalAlignment = VerticalAlignment.Center;
-                if (images)
-                {
-                    using (Bitmap thumb = ReportHost.LoadThumbnail(t.RowImages[i], 240, 180))
-                    {
-                        if (thumb != null)
-                        {
-                            var img = r.Cells[0].AddImage("base64:" + Convert.ToBase64String(ReportHost.Jpeg(thumb, 75)));
-                            img.LockAspectRatio = true;
-                            if (thumb.Width >= thumb.Height * 4 / 3) img.Width = Unit.FromCentimeter(imageColCm - 0.2);
-                            else img.Height = Unit.FromCentimeter((imageColCm - 0.2) * 0.75);
-                        }
-                        else
-                        {
-                            r.Cells[0].AddParagraph(ReportHost.T("(không có ảnh)", "(no image)"));
-                        }
-                    }
-                }
                 object[] values = t.Rows[i];
                 for (int c = 0; c < t.Columns.Count && c < values.Length; c++)
-                    r.Cells[c + offset].AddParagraph(ReportTable.FormatCell(values[c]));
+                {
+                    if (!t.Columns[c].IsImage) r.Cells[c].AddParagraph(ReportTable.FormatCell(values[c]));
+                    else if (string.IsNullOrEmpty(values[c] as string)) continue;
+                    else if (i < ReportExport.MaxImages) AddImage(r.Cells[c], (string)values[c], imageColCm);
+                    else r.Cells[c].AddParagraph(ReportTable.PictureSkipped);
+                }
                 if (progress != null && i % 200 == 0) progress(i, t.Rows.Count);
             }
 
@@ -127,12 +113,19 @@ namespace STM_Shared.Reports
                 r.Format.Font.Bold = true;
                 r.Shading.Color = TotalColor;
                 for (int c = 0; c < t.Columns.Count && c < t.TotalRow.Length; c++)
-                    r.Cells[c + offset].AddParagraph(ReportTable.FormatCell(t.TotalRow[c]));
+                    r.Cells[c].AddParagraph(ReportTable.FormatCell(t.TotalRow[c]));
             }
 
             if (!string.IsNullOrEmpty(t.Footer))
             {
                 Paragraph p = sec.AddParagraph(t.Footer);
+                p.Format.SpaceBefore = Unit.FromPoint(6);
+                p.Format.Font.Italic = true;
+            }
+
+            if (t.PictureNote != null)
+            {
+                Paragraph p = sec.AddParagraph(t.PictureNote);
                 p.Format.SpaceBefore = Unit.FromPoint(6);
                 p.Format.Font.Italic = true;
             }
@@ -145,6 +138,22 @@ namespace STM_Shared.Reports
                 var img = p.AddImage("base64:" + Convert.ToBase64String(ReportHost.Png(t.Chart)));
                 img.LockAspectRatio = true;
                 img.Width = Unit.FromCentimeter(Math.Min(pageWidthCm, t.Chart.Width / 37.8));
+            }
+        }
+
+        static void AddImage(Cell cell, string path, double columnCm)
+        {
+            using (Bitmap thumb = ReportHost.LoadThumbnail(path, 240, 180))
+            {
+                if (thumb == null)
+                {
+                    cell.AddParagraph(ReportHost.T("(không có ảnh)", "(no image)"));
+                    return;
+                }
+                var img = cell.AddImage("base64:" + Convert.ToBase64String(ReportHost.Jpeg(thumb, 75)));
+                img.LockAspectRatio = true;
+                if (thumb.Width >= thumb.Height * 4 / 3) img.Width = Unit.FromCentimeter(columnCm - 0.2);
+                else img.Height = Unit.FromCentimeter((columnCm - 0.2) * 0.75);
             }
         }
     }

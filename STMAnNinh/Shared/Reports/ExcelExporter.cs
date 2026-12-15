@@ -34,10 +34,8 @@ namespace STM_Shared.Reports
             ws.Cells.Style.Font.Name = "Arial";
             ws.Cells.Style.Font.Size = 10;
 
-            bool images = t.RowImages != null;
-            bool imageColumns = t.Columns.Any(c => c.IsImage);   // cột ảnh nằm trong bảng (báo cáo sự kiện)
-            int firstDataCol = images ? 2 : 1;
-            int colCount = t.Columns.Count + (images ? 1 : 0);
+            bool images = t.HasImages;
+            int colCount = t.Columns.Count;
             int row = 1;
 
             // tiêu đề + điều kiện
@@ -58,8 +56,7 @@ namespace STM_Shared.Reports
 
             // header
             int headerRow = row;
-            if (images) ws.Cells[row, 1].Value = ReportHost.T("Ảnh", "Image");
-            for (int c = 0; c < t.Columns.Count; c++) ws.Cells[row, firstDataCol + c].Value = t.Columns[c].Header;
+            for (int c = 0; c < t.Columns.Count; c++) ws.Cells[row, 1 + c].Value = t.Columns[c].Header;
             using (var r = ws.Cells[row, 1, row, colCount])
             {
                 r.Style.Font.Bold = true;
@@ -77,34 +74,17 @@ namespace STM_Shared.Reports
             for (int i = 0; i < t.Rows.Count; i++, row++)
             {
                 object[] values = t.Rows[i];
-                // nhúng ảnh cho tối đa MaxImages dòng đầu (file quá nặng thì không mở nổi); các dòng sau ghi đường dẫn
-                bool embed = imageColumns && i < ReportExport.MaxImages;
+                bool embed = images && i < ReportExport.MaxImages;
                 for (int c = 0; c < t.Columns.Count && c < values.Length; c++)
                 {
-                    var cell = ws.Cells[row, firstDataCol + c];
-                    if (embed && t.Columns[c].IsImage)
-                        AddImage(ws, cell, "img" + i + "_" + c, values[c] as string);
-                    else
-                        SetCell(cell, values[c], t.Columns[c]);
+                    var cell = ws.Cells[row, 1 + c];
+                    if (!t.Columns[c].IsImage) SetCell(cell, values[c], t.Columns[c]);
+                    else if (embed) AddImage(ws, cell, "img" + i + "_" + c, values[c] as string);
+                    else if (!string.IsNullOrEmpty(values[c] as string)) cell.Value = ReportTable.PictureSkipped;
                 }
                 if (embed)
                 {
-                    ws.Row(row).Height = ImageRowHeightPx * 0.75;
-                    ws.Cells[row, 1, row, colCount].Style.VerticalAlignment = ExcelVerticalAlignment.Center;
-                }
-
-                if (images)
-                {
                     ws.Row(row).Height = ImageRowHeightPx * 0.75;   // điểm = px * 0.75
-                    using (Bitmap thumb = ReportHost.LoadThumbnail(t.RowImages[i], ImageWidthPx - 6, ImageRowHeightPx - 6))
-                    {
-                        if (thumb != null)
-                        {
-                            var pic = ws.Drawings.AddPicture("img" + i, thumb);
-                            pic.SetPosition(row - 1, 3, 0, 3);
-                            pic.SetSize(thumb.Width, thumb.Height);
-                        }
-                    }
                     ws.Cells[row, 1, row, colCount].Style.VerticalAlignment = ExcelVerticalAlignment.Center;
                 }
                 if (progress != null && i % 200 == 0) progress(i, t.Rows.Count);
@@ -113,7 +93,7 @@ namespace STM_Shared.Reports
             if (t.TotalRow != null)
             {
                 for (int c = 0; c < t.Columns.Count && c < t.TotalRow.Length; c++)
-                    SetCell(ws.Cells[row, firstDataCol + c], t.TotalRow[c], t.Columns[c]);
+                    SetCell(ws.Cells[row, 1 + c], t.TotalRow[c], t.Columns[c]);
                 ws.Cells[row, 1, row, colCount].Style.Font.Bold = true;
                 ws.Cells[row, 1, row, colCount].Style.Fill.PatternType = ExcelFillStyle.Solid;
                 ws.Cells[row, 1, row, colCount].Style.Fill.BackgroundColor.SetColor(Color.FromArgb(230, 238, 248));
@@ -128,10 +108,9 @@ namespace STM_Shared.Reports
             }
 
             // độ rộng cột
-            if (images) ws.Column(1).Width = ImageWidthPx / 7.0;
             for (int c = 0; c < t.Columns.Count; c++)
             {
-                int col = firstDataCol + c;
+                int col = 1 + c;
                 if (t.Columns[c].IsImage) { ws.Column(col).Width = ImageWidthPx / 7.0; continue; }
                 int maxLen = t.Columns[c].Header.Length;
                 for (int i = 0; i < t.Rows.Count && i < 2000; i++)
@@ -148,11 +127,10 @@ namespace STM_Shared.Reports
                 row++;
             }
 
-            if (imageColumns && t.Rows.Count > ReportExport.MaxImages)
+            if (t.PictureNote != null)
             {
                 row++;
-                ws.Cells[row, 1].Value = string.Format(ReportHost.T("Chỉ hiện ảnh cho {0:#,##0} dòng đầu; các dòng sau ghi đường dẫn ảnh.",
-                    "Pictures are shown for the first {0:#,##0} rows only; later rows contain the image paths."), ReportExport.MaxImages);
+                ws.Cells[row, 1].Value = t.PictureNote;
                 ws.Cells[row, 1].Style.Font.Italic = true;
                 row++;
             }

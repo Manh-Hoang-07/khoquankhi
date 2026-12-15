@@ -187,13 +187,12 @@ namespace STM_AnNinh.Forms.Reports.Common
                     MessageBox.Show(this, ReportText.T("Không có dữ liệu để xuất.", "There is no data to export."), StaticPool.Information, MessageBoxButtons.OK, MessageBoxIcon.Information);
                     return;
                 }
-                bool withImages = format != ExportFormat.Csv;
-                int limit = withImages ? ReportExport.MaxImages : 1000000;
+                int limit = format == ExportFormat.Pdf ? ReportExport.PdfMaxRows : 1000000;   // như báo cáo sự kiện
                 string footer = null;
                 if (q.Total > limit)
                 {
-                    string msg = string.Format(ReportText.T("Có {0:#,##0} sự kiện, file chỉ xuất {1:#,##0} ảnh đầu.\nTiếp tục?",
-                                                            "There are {0:#,##0} events; the file will contain only the first {1:#,##0} images.\nContinue?"), q.Total, limit);
+                    string msg = string.Format(ReportText.T("Có {0:#,##0} sự kiện, file PDF chỉ xuất {1:#,##0} sự kiện đầu.\nTiếp tục?",
+                                                            "There are {0:#,##0} events; the PDF file will contain only the first {1:#,##0}.\nContinue?"), q.Total, limit);
                     if (MessageBox.Show(this, msg, StaticPool.Information, MessageBoxButtons.YesNo, MessageBoxIcon.Question) != DialogResult.Yes) return;
                     footer = string.Format(ReportText.T("Chỉ gồm {0:#,##0} / {1:#,##0} sự kiện đầu tiên.", "Only the first {0:#,##0} of {1:#,##0} events."), limit, q.Total);
                 }
@@ -208,7 +207,7 @@ namespace STM_AnNinh.Forms.Reports.Common
                         report.Report(ReportText.T("Đang đọc dữ liệu: ", "Reading: ") + items.Count.ToString("#,##0"));
                         if (items.Count >= limit) break;
                     }
-                    var table = EventColumn.ToTable(f, items, true, format, footer);
+                    var table = EventColumn.ToTable(f, items, true, footer);
                     ReportExport.Save(new[] { table }, format, path,
                         (i, n) => report.Report(ReportText.T("Đang ghi file (kèm ảnh): ", "Writing (with images): ") + i.ToString("#,##0") + " / " + n.ToString("#,##0")));
                 });

@@ -832,7 +832,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Security
                 btnExport.Enabled = false;
                 picLoading.Visible = true;
                 await ReportExport.SaveEventList(this, format, ReportTemplate.FileName(false, "AnNinh"), tongsoBanGhi,
-                    limit => BuildExportTable(TaiDuLieu(0, limit), format));
+                    limit => BuildExportTable(TaiDuLieu(0, limit)));
             }
             catch (Exception ex)
             {
@@ -851,7 +851,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Security
             return status == 1 ? ReportText.T("Đã xử lý", "Processed") : status == 2 ? ReportText.T("Bỏ qua", "Ignored") : ReportText.T("Chưa xử lý", "Not confirmed yet");
         }
 
-        ReportTable BuildExportTable(List<HienThiDTGrid> rows, ExportFormat format)
+        ReportTable BuildExportTable(List<HienThiDTGrid> rows)
         {
             return ReportTemplate.Build(ReportTemplate.Title(false, tenCanhBaoTimKiem), ReportText.T("An ninh", "Security"),
                 ReportTemplate.Conditions(tuNgayTimKiem, denNgayTimKiem, tenCanhBaoTimKiem, cameraFilter),
@@ -862,7 +862,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Security
                     [ReportField.AlertType] = r.tenNhanVien, [ReportField.Content] = r.bietDanh, [ReportField.Confidence] = r.confidence.ToString("0.##"),
                     [ReportField.Status] = ReviewStatusName(r.trangThaiKiemDuyet), [ReportField.Note] = r.trangThaiKiemDuyet == 1 ? r.ghiChuKiemDuyet : "",
                     [ReportField.Handler] = r.nguoiKiemDuyet, [ReportField.ProcessingPc] = r.ipMayXuLy, [ReportField.Image] = r.fileAnh,
-                }), format, false);
+                }));
         }
 
         private void picObject_Click(object sender, EventArgs e)

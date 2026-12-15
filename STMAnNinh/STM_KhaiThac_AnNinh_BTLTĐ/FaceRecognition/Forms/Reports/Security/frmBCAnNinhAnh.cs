@@ -376,7 +376,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Security
                 long total = table == "" || from > to ? 0
                     : await Task.Run(() => AppState.configs.Repo.Reports.CountEventsMatching(table, from, to, source));
                 await ReportExport.SaveEventList(this, format, ReportTemplate.FileName(true, "AnNinh"), total,
-                    limit => BuildExportTable(source, limit, format), true);
+                    limit => BuildExportTable(source, limit));
             }
             catch (Exception ex)
             {
@@ -390,7 +390,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Security
             }
         }
 
-        ReportTable BuildExportTable(List<EventCond> conds, int? limit, ExportFormat format)
+        ReportTable BuildExportTable(List<EventCond> conds, int? limit)
         {
             DataTable data = AppState.configs.Repo.Reports.Events(bangTimKiem, dateFrom_timkiem, dateTo_timkiem, conds, null, indexChonSapXep == 0, limit);
             string alert = TenLoaiTrongCombo(loaiBaoCaoAnh);
@@ -410,12 +410,11 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Security
                             [ReportField.Confidence] = confidence.ToString("0.##"), [ReportField.Status] = frmBCAnNinh.ReviewStatusName(status),
                             [ReportField.Note] = status == 1 ? dtr["GhiChuKiemDuyet"].ToString() : "", [ReportField.Handler] = dtr["NguoiKiemDuyet"].ToString(),
                             [ReportField.ProcessingPc] = dtr["IPMayXuLy"].ToString(), [ReportField.Image] = image,
-                            Picture = image,
                         });
                     }
             return ReportTemplate.Build(ReportTemplate.Title(true, alert), ReportText.T("An ninh", "Security"),
                 ReportTemplate.Conditions(dateFrom_timkiem, dateTo_timkiem, alert, cameraFilter),
-                new[] { ReportField.Time, ReportField.Camera, ReportField.Gps, ReportField.AlertType, ReportField.Content, ReportField.Confidence, ReportField.Status, ReportField.Note, ReportField.Handler, ReportField.ProcessingPc, ReportField.Image }, rows, format, true);
+                new[] { ReportField.Time, ReportField.Camera, ReportField.Gps, ReportField.AlertType, ReportField.Content, ReportField.Confidence, ReportField.Status, ReportField.Note, ReportField.Handler, ReportField.ProcessingPc, ReportField.Image }, rows);
         }
 
         /// <summary>Ảnh giống ô ảnh trên màn hình (xem TaiTrangAnh và panelAnNinh).</summary>

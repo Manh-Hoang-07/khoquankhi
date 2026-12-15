@@ -14,7 +14,7 @@ namespace STM_Shared.Reports
     {
         /// <summary>Giới hạn số dòng xuất PDF (PDF quá lớn thì không mở nổi); Excel/CSV không giới hạn.</summary>
         public const int PdfMaxRows = 20000;
-        /// <summary>Giới hạn số ảnh nhúng vào file của báo cáo ảnh.</summary>
+        /// <summary>Số dòng tối đa hiện ảnh trong Excel / PDF (nhiều hơn thì file quá nặng).</summary>
         public const int MaxImages = 2000;
 
         public static string Extension(ExportFormat f)
@@ -46,23 +46,22 @@ namespace STM_Shared.Reports
         }
 
         /// <summary>
-        /// Dùng cho các báo cáo sự kiện dạng lưới: PDF quá giới hạn dòng thì hỏi trước, hỏi nơi lưu,
+        /// Dùng cho các báo cáo sự kiện: PDF quá giới hạn dòng thì hỏi trước, hỏi nơi lưu,
         /// dựng bảng và ghi file ở luồng nền rồi hỏi mở file. build nhận số dòng tối đa (null = tất cả).
-        /// images = báo cáo ảnh: Excel/PDF nhúng ảnh nên giới hạn MaxImages dòng.
         /// </summary>
-        public static async Task SaveEventList(IWin32Window owner, ExportFormat f, string baseName, long total, Func<int?, ReportTable> build, bool images = false)
+        public static async Task SaveEventList(IWin32Window owner, ExportFormat f, string baseName, long total, Func<int?, ReportTable> build)
         {
             if (total <= 0)
             {
                 MessageBox.Show(owner, ReportHost.T("Không có dữ liệu để xuất.", "There is no data to export."), ReportHost.DialogTitle, MessageBoxButtons.OK, MessageBoxIcon.Information);
                 return;
             }
-            int max = images ? (f == ExportFormat.Csv ? int.MaxValue : MaxImages) : (f == ExportFormat.Pdf ? PdfMaxRows : int.MaxValue);
+            int max = f == ExportFormat.Pdf ? PdfMaxRows : int.MaxValue;
             int? limit = total > max ? max : (int?)null;
             if (limit != null)
             {
-                string msg = string.Format(ReportHost.T("Có {0:#,##0} sự kiện, file {2} chỉ xuất {1:#,##0} sự kiện đầu.\nTiếp tục?",
-                                                        "There are {0:#,##0} events; the {2} file will contain only the first {1:#,##0}.\nContinue?"), total, max, f == ExportFormat.Pdf ? "PDF" : "Excel");
+                string msg = string.Format(ReportHost.T("Có {0:#,##0} sự kiện, file PDF chỉ xuất {1:#,##0} sự kiện đầu.\nTiếp tục?",
+                                                        "There are {0:#,##0} events; the PDF file will contain only the first {1:#,##0}.\nContinue?"), total, max);
                 if (MessageBox.Show(owner, msg, ReportHost.DialogTitle, MessageBoxButtons.YesNo, MessageBoxIcon.Question) != DialogResult.Yes) return;
             }
             string path = AskPath(owner, f, baseName);
@@ -89,6 +88,7 @@ namespace STM_Shared.Reports
                 sb.AppendLine(string.Join(",", t.Columns.Select(c => Csv(c.Header))));
                 foreach (object[] r in t.Rows) sb.AppendLine(string.Join(",", r.Select(v => Csv(ReportTable.FormatCellPlain(v)))));
                 if (t.TotalRow != null) sb.AppendLine(string.Join(",", t.TotalRow.Select(v => Csv(ReportTable.FormatCellPlain(v)))));
+                if (!string.IsNullOrEmpty(t.Footer)) sb.AppendLine(Csv(t.Footer));
             }
             File.WriteAllText(path, sb.ToString(), new UTF8Encoding(true));
         }

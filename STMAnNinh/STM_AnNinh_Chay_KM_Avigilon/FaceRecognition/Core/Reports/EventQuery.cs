@@ -136,7 +136,7 @@ namespace STM_AnNinh.Core.Reports
             return cols;
         }
 
-        public static ReportTable ToTable(ReportFilter f, IList<EventItem> items, bool pictures, ExportFormat format, string footer)
+        public static ReportTable ToTable(ReportFilter f, IList<EventItem> items, bool pictures, string footer)
         {
             var cols = For(f.Source.Kind);
             var fields = cols.Select(c => c.Field).Concat(new[] { ReportField.Image, ReportField.PanoramaImage }).ToList();
@@ -149,10 +149,9 @@ namespace STM_AnNinh.Core.Reports
                 row[ReportField.Image] = e.Locate(e.ImagePath);
                 row[ReportField.PanoramaImage] = e.Locate(e.FullImagePath);
                 row[ReportField.PlateImage] = e.Locate(e.PlateImagePath);
-                if (pictures) row.Picture = e.BestImage();
                 return row;
             });
-            var t = ReportTemplate.Build(ReportTemplate.Title(pictures, f.Source.Name), f.Source.Name, f.Describe(), fields, rows, format, pictures);
+            var t = ReportTemplate.Build(ReportTemplate.Title(pictures, f.Source.Name), f.Source.Name, f.Describe(), fields, rows);
             t.Footer = footer;
             return t;
         }

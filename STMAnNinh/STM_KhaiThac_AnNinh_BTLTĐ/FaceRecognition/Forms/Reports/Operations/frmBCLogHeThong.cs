@@ -165,7 +165,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Operations
                 await ReportExport.SaveEventList(this, format, T("NhatKyHeThong", "SystemLog"), rows.Count,
                     limit => ReportTemplate.Build(T("BÁO CÁO LOG HỆ THỐNG", "SYSTEM LOG REPORT"), T("Nhật ký", "Log"), conditions,
                         new[] { ReportField.Time, ReportField.UserName, ReportField.AccountName, ReportField.Action },
-                        rows.Take(limit ?? int.MaxValue), format, false));
+                        rows.Take(limit ?? int.MaxValue)));
             }
             catch (Exception ex)
             {

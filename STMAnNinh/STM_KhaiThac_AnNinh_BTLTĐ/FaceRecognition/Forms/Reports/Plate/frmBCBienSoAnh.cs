@@ -764,7 +764,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Plate
                         total = source.Total;
                     });
                 await ReportExport.SaveEventList(this, format, ReportTemplate.FileName(true, "BienSo"), total,
-                    limit => BuildExportTable(source, limit, format), true);
+                    limit => BuildExportTable(source, limit));
             }
             catch (Exception ex)
             {
@@ -778,7 +778,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Plate
             }
         }
 
-        ReportTable BuildExportTable(PlateEventSearch search, int? limit, ExportFormat format)
+        ReportTable BuildExportTable(PlateEventSearch search, int? limit)
         {
             var rows = new List<ReportRow>();
             int max = limit ?? int.MaxValue;
@@ -798,8 +798,6 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Plate
                         [ReportField.VehicleColor] = PlateCodes.VehicleColorName(s.MauXe), [ReportField.Name] = s.HoTenDoiTuong,
                         [ReportField.Case] = s.VuViec, [ReportField.ProcessingPc] = s.IPMay,
                         [ReportField.Image] = vehicleImage, [ReportField.PlateImage] = plateImage,
-                        // ảnh giống ô ảnh trên màn hình: ảnh phương tiện, máy lưu ảnh không có thì dùng ảnh biển số
-                        Picture = local && !File.Exists(vehicleImage) ? plateImage : vehicleImage,
                     });
                 }
                 if (rows.Count >= max) break;
@@ -807,7 +805,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Plate
             string type = ReportText.T("Biển số", "License plate");
             return ReportTemplate.Build(ReportTemplate.Title(true, type), type,
                 ReportTemplate.Conditions(dateFrom_timkiem, dateTo_timkiem, type, cameraFilter),
-                new[] { ReportField.Time, ReportField.Camera, ReportField.Plate, ReportField.VehicleType, ReportField.PlateColor, ReportField.VehicleColor, ReportField.Name, ReportField.Case, ReportField.ProcessingPc, ReportField.Image, ReportField.PlateImage }, rows, format, true);
+                new[] { ReportField.Time, ReportField.Camera, ReportField.Plate, ReportField.VehicleType, ReportField.PlateColor, ReportField.VehicleColor, ReportField.Name, ReportField.Case, ReportField.ProcessingPc, ReportField.Image, ReportField.PlateImage }, rows);
         }
         #endregion
 

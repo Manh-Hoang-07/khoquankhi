@@ -994,7 +994,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Face
                 long total = !hasSearched || from > to ? 0
                     : await Task.Run(() => AppState.configs.Repo.Reports.CountEventsMatching(EventTables.Face, from, to, source));
                 await ReportExport.SaveEventList(this, format, ReportTemplate.FileName(true, "KhuonMat"), total,
-                    limit => BuildExportTable(source, limit, format), true);
+                    limit => BuildExportTable(source, limit));
             }
             catch (Exception ex)
             {
@@ -1008,7 +1008,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Face
             }
         }
 
-        ReportTable BuildExportTable(List<EventCond> conds, int? limit, ExportFormat format)
+        ReportTable BuildExportTable(List<EventCond> conds, int? limit)
         {
             DataTable data = AppState.configs.Repo.Reports.Events(EventTables.Face, dateFrom_timkiem, dateTo_timkiem, conds,
                 new[] { "ID", "IPMayXuLy", "EventDateTime", "TenNhanVien", "FileAnh", "FileAnhGoc", "TenCam", "MaKhongMoCua", "BietDanh", "VuViec" }, indexChonSapXep == 0, limit);
@@ -1026,13 +1026,12 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Face
                             [ReportField.Name] = dtr["TenNhanVien"].ToString(), [ReportField.Alias] = dtr["BietDanh"].ToString(),
                             [ReportField.Group] = dtr["MaKhongMoCua"].ToString(), [ReportField.Case] = dtr["VuViec"].ToString(),
                             [ReportField.ProcessingPc] = ip, [ReportField.Image] = image, [ReportField.PanoramaImage] = link(dtr["FileAnhGoc"].ToString() + ".VeHinhKM.jpg"),
-                            Picture = image,
                         });
                     }
             string type = ReportText.T("Khuôn mặt", "Face");
             return ReportTemplate.Build(ReportTemplate.Title(true, type), type,
                 ReportTemplate.Conditions(dateFrom_timkiem, dateTo_timkiem, type, cameraFilter),
-                new[] { ReportField.Time, ReportField.Camera, ReportField.Name, ReportField.Alias, ReportField.Group, ReportField.Case, ReportField.ProcessingPc, ReportField.Image, ReportField.PanoramaImage }, rows, format, true);
+                new[] { ReportField.Time, ReportField.Camera, ReportField.Name, ReportField.Alias, ReportField.Group, ReportField.Case, ReportField.ProcessingPc, ReportField.Image, ReportField.PanoramaImage }, rows);
         }
         #endregion
 

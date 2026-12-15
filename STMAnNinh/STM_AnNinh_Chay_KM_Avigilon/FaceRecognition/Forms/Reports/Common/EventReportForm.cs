@@ -599,7 +599,7 @@ namespace STM_AnNinh.Forms.Reports.Common
                         report.Report(ReportText.T("Đang đọc dữ liệu: ", "Reading: ") + items.Count.ToString("#,##0") + " / " + Math.Min(q.Total, limit).ToString("#,##0"));
                         if (items.Count >= limit) break;
                     }
-                    var table = EventColumn.ToTable(f, items, false, format, footer);
+                    var table = EventColumn.ToTable(f, items, false, footer);
                     report.Report(ReportText.T("Đang ghi file...", "Writing file..."));
                     ReportExport.Save(new[] { table }, format, path,
                         (i, n) => report.Report(ReportText.T("Đang ghi file: ", "Writing: ") + i.ToString("#,##0") + " / " + n.ToString("#,##0")));

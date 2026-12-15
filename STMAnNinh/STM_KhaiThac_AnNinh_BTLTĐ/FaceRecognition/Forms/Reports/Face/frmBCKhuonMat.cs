@@ -1141,7 +1141,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Face
                 btnExport.Enabled = false;
                 picLoading.Visible = true;
                 await ReportExport.SaveEventList(this, format, ReportTemplate.FileName(false, "KhuonMat"), tongsoBanGhi,
-                    limit => BuildExportTable(TaiDuLieu(0, limit), format));
+                    limit => BuildExportTable(TaiDuLieu(0, limit)));
             }
             catch (Exception ex)
             {
@@ -1160,7 +1160,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Face
             return AppState.configs.localReport ? file : ImageService.ConvertPathImageToNetworkLink(file, ip);
         }
 
-        ReportTable BuildExportTable(List<HienThiDTGrid> rows, ExportFormat format)
+        ReportTable BuildExportTable(List<HienThiDTGrid> rows)
         {
             string type = ReportText.T("Khuôn mặt", "Face");
             return ReportTemplate.Build(ReportTemplate.Title(false, type), type,
@@ -1171,7 +1171,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Face
                     [ReportField.Time] = r.eventDateTime, [ReportField.Camera] = r.tenCam, [ReportField.Name] = r.tenNhanVien,
                     [ReportField.Alias] = r.bietDanh, [ReportField.Group] = r.maKhongMoCua, [ReportField.Case] = r.vuViec,
                     [ReportField.ProcessingPc] = r.ipMayXuLy, [ReportField.Image] = ImagePath(r.fileAnhKhuonMat, r.ipMayXuLy), [ReportField.PanoramaImage] = ImagePath(r.fileAnhToanCanh, r.ipMayXuLy),
-                }), format, false);
+                }));
         }
         #endregion
 

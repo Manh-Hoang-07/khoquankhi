@@ -2021,7 +2021,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Plate
                     UiHelper.SetControlPropertyValue(picLoading, "Visible", false);
                 }
                 await ReportExport.SaveEventList(this, format, ReportTemplate.FileName(false, "BienSo"), tongsoBanGhi,
-                    limit => BuildExportTable(columns, format, limit));
+                    limit => BuildExportTable(columns, limit));
             }
             catch (Exception ex)
             {
@@ -2035,7 +2035,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Plate
             }
         }
 
-        ReportTable BuildExportTable(frmCheckbox chon, ExportFormat format, int? limit)
+        ReportTable BuildExportTable(frmCheckbox chon, int? limit)
         {
             var fields = new List<ReportField> { ReportField.Time };
             Action<bool, ReportField> add = (on, field) => { if (on) fields.Add(field); };
@@ -2060,7 +2060,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Plate
             });
             string type = ReportText.T("Biển số", "License plate");
             return ReportTemplate.Build(ReportTemplate.Title(false, type), type,
-                ReportTemplate.Conditions(dateFrom, dateTo, type, cameraFilter), fields, rows, format, false);
+                ReportTemplate.Conditions(dateFrom, dateTo, type, cameraFilter), fields, rows);
         }
 
         private void cbxCamera_SelectedIndexChanged(object sender, EventArgs e)

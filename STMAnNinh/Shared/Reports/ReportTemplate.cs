@@ -20,11 +20,8 @@ namespace STM_Shared.Reports
         Image, PlateImage, PanoramaImage
     }
 
-    /// <summary>Một dòng báo cáo: giá trị theo cột; Picture là ảnh nhúng vào file Excel / PDF của báo cáo ảnh.</summary>
-    public sealed class ReportRow : Dictionary<ReportField, object>
-    {
-        public string Picture = "";
-    }
+    /// <summary>Một dòng báo cáo: giá trị theo cột.</summary>
+    public sealed class ReportRow : Dictionary<ReportField, object> { }
 
     /// <summary>Mẫu chung: tiêu đề, điều kiện lọc, tổng số, người xuất, cột STT rồi các cột theo thứ tự chuẩn.</summary>
     public static class ReportTemplate
@@ -50,26 +47,20 @@ namespace STM_Shared.Reports
             return lines;
         }
 
-        /// <summary>
-        /// Dựng bảng theo mẫu chung. pictures = báo cáo ảnh: Excel / PDF nhúng ảnh, CSV ghi đường dẫn.
-        /// Báo cáo sự kiện: Excel hiện ảnh ở các cột ảnh, CSV ghi đường dẫn, PDF bỏ các cột này (khổ giấy không đủ).
-        /// </summary>
+        /// <summary>Dựng bảng theo mẫu chung; dùng nguyên bảng này cho cả Excel, PDF và CSV.</summary>
         public static ReportTable Build(string title, string sheetName, IEnumerable<string> conditions,
-            IEnumerable<ReportField> fields, IEnumerable<ReportRow> rows, ExportFormat format, bool pictures)
+            IEnumerable<ReportField> fields, IEnumerable<ReportRow> rows)
         {
-            bool embed = pictures && format != ExportFormat.Csv;
-            bool paths = !embed && (pictures || format != ExportFormat.Pdf);
-            var cols = fields.Distinct().Where(f => paths || f < ReportField.Image).OrderBy(f => f).ToList();
+            var cols = fields.Distinct().OrderBy(f => f).ToList();
 
             var t = new ReportTable { Title = title, SheetName = sheetName };
             t.Columns.Add(new ReportColumn(ReportHost.T("STT", "No."), 0.5f, true));
             foreach (var f in cols)
             {
                 var column = Column(f);
-                column.IsImage = format == ExportFormat.Excel && f >= ReportField.Image;
+                column.IsImage = f >= ReportField.Image;
                 t.Columns.Add(column);
             }
-            if (embed) t.RowImages = new List<string>();
 
             foreach (var r in rows)
             {
@@ -81,7 +72,6 @@ namespace STM_Shared.Reports
                     cells[c + 1] = r.TryGetValue(cols[c], out v) ? v : "";
                 }
                 t.Rows.Add(cells);
-                if (embed) t.RowImages.Add(r.Picture);
             }
 
             t.Info.AddRange(conditions);
