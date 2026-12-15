@@ -4,25 +4,43 @@ using System.Drawing.Drawing2D;
 using System.Drawing.Imaging;
 using System.IO;
 using System.Linq;
+using System.Net;
 
 namespace STM_KhaiThac_AnNinh.Core.Reports
 {
     /// <summary>Ảnh cho file xuất báo cáo: đọc không khóa file, thu nhỏ, mã hóa PNG/JPEG (biểu đồ thống kê dùng PNG).</summary>
     public static class ReportImages
     {
-        /// <summary>Ảnh thu nhỏ vừa khung maxW x maxH (giữ tỉ lệ); null nếu không đọc được.</summary>
+        /// <summary>Ảnh thu nhỏ vừa khung maxW x maxH (giữ tỉ lệ); path là file hoặc link máy chủ ảnh; null nếu không đọc được.</summary>
         public static Bitmap LoadThumbnail(string path, int maxW, int maxH)
         {
             try
             {
-                if (string.IsNullOrEmpty(path) || !File.Exists(path)) return null;
-                using (var fs = new FileStream(path, FileMode.Open, FileAccess.Read, FileShare.ReadWrite | FileShare.Delete))
+                if (string.IsNullOrEmpty(path)) return null;
+                bool web = path.StartsWith("http://", StringComparison.OrdinalIgnoreCase) || path.StartsWith("https://", StringComparison.OrdinalIgnoreCase);
+                if (!web && !File.Exists(path)) return null;
+                using (var fs = web ? (Stream)new MemoryStream(Download(path))
+                                    : new FileStream(path, FileMode.Open, FileAccess.Read, FileShare.ReadWrite | FileShare.Delete))
                 using (var img = Image.FromStream(fs, false, false))
                     return Resize(img, maxW, maxH);
             }
             catch
             {
                 return null;
+            }
+        }
+
+        // chờ tối đa 5 giây mỗi ảnh để máy chủ ảnh không phản hồi không làm treo việc xuất file
+        static byte[] Download(string url)
+        {
+            var request = WebRequest.Create(url);
+            request.Timeout = 5000;
+            using (var response = request.GetResponse())
+            using (var stream = response.GetResponseStream())
+            using (var ms = new MemoryStream())
+            {
+                stream.CopyTo(ms);
+                return ms.ToArray();
             }
         }
 

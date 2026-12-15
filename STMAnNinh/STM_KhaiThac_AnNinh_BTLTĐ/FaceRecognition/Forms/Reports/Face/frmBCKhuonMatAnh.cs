@@ -27,6 +27,8 @@ using STM_KhaiThac_AnNinh.Core.Security;
 using STM_KhaiThac_AnNinh.Core.Services;
 using STM_KhaiThac_AnNinh.Core.Imaging;
 
+using STM_KhaiThac_AnNinh.Core.Reports.Export;
+
 namespace STM_KhaiThac_AnNinh.Forms.Reports.Face
 {
     public partial class frmBCKhuonMatAnh : Form
@@ -39,6 +41,8 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Face
             STM_KhaiThac_AnNinh.Controls.Reports.ReportUi.FitHeight(panelFilter, flowFilter);
             STM_KhaiThac_AnNinh.Controls.Reports.ReportUi.BindSortButton(btnSort, menuSort, cbxSapXep);
             Lang.Apply(this);
+            if (ReportText.En) btnExport.Text = "Export file";
+            PermissionGuard.ApplyTo(this);   // ẩn nút xuất dữ liệu nếu không có quyền
             ApplyLanguage();
         }
 
@@ -155,6 +159,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Face
         }
         #endregion
 
+        bool hasSearched = false;   // đã bấm Tìm ít nhất một lần
         string printTitle1 = "";
         string printTitle2 = ""; 
         List<EventCond> commandStringDK = new List<EventCond>();
@@ -225,6 +230,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Face
 
                 dsChiTietKhuonMat.Clear();
                 flpDoiChieu.Controls.ClearAndDispose();
+                hasSearched = true;
 
                 if (timkiemWorker.IsBusy)
                     timkiemWorker.CancelAsync();
@@ -962,6 +968,75 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Face
             timkiemWorker.CancelAsync();
             loadKhuonMatWorker.CancelAsync();
         }
+
+        #region Xuất file
+        private void btnExport_Click(object sender, EventArgs e) { menuExport.Show(btnExport, 0, btnExport.Height); }
+        private void DropDownButton_Paint(object sender, PaintEventArgs e) { STM_KhaiThac_AnNinh.Controls.Reports.ReportUi.DrawDropDownArrow(sender, e); }
+        private void miExportExcel_Click(object sender, EventArgs e) { ExportImages(ExportFormat.Excel); }
+        private void miExportPdf_Click(object sender, EventArgs e) { ExportImages(ExportFormat.Pdf); }
+        private void miExportCsv_Click(object sender, EventArgs e) { ExportImages(ExportFormat.Csv); }
+
+        /// <summary>Xuất toàn bộ kết quả của lần tìm: Excel / PDF kèm ảnh, CSV ghi đường dẫn ảnh.</summary>
+        async void ExportImages(ExportFormat format)
+        {
+            if (!PermissionGuard.Demand(PermissionGuard.ReportExport)) return;
+            try
+            {
+                btnExport.Enabled = false;
+                picLoading.Visible = true;
+                // điều kiện của lần tìm gần nhất (chưa tìm thì không có gì để xuất)
+                var source = new List<EventCond>(commandStringDK);
+                source.Add(new EventCond("isXoaTam", "=", false));
+                if (isCoGomNhom) source.Add(new EventCond("CountLapLai", "<", 1));
+                DateTime from = dateFrom_timkiem, to = dateTo_timkiem;
+                long total = !hasSearched || from > to ? 0
+                    : await Task.Run(() => AppState.configs.Repo.Reports.CountEventsMatching(EventTables.Face, from, to, source));
+                await ReportExport.SaveEventList(this, format, ReportText.T("BaoCaoAnhKM", "FacePhotoReport"), total,
+                    limit => BuildExportTable(source, limit, format != ExportFormat.Csv), true);
+            }
+            catch (Exception ex)
+            {
+                AppLog.Add(LogType.Error, LogModule.UI, "Lỗi trong ExportImages", ex);
+                MessageBox.Show(this, ex.Message);
+            }
+            finally
+            {
+                picLoading.Visible = false;
+                btnExport.Enabled = true;
+            }
+        }
+
+        ReportTable BuildExportTable(List<EventCond> conds, int? limit, bool withImages)
+        {
+            DataTable data = AppState.configs.Repo.Reports.Events(EventTables.Face, dateFrom_timkiem, dateTo_timkiem, conds,
+                new[] { "ID", "IPMayXuLy", "EventDateTime", "TenNhanVien", "FileAnh", "TenCam", "MaKhongMoCua" }, indexChonSapXep == 0, limit);
+            var t = new ReportTable { Title = ReportText.T("BÁO CÁO ẢNH KHUÔN MẶT", "FACE PHOTO REPORT") };
+            t.Info.Add(ReportText.T("Từ ", "From ") + dateFrom_timkiem.ToString("dd/MM/yyyy HH:mm:ss") + ReportText.T(" đến ", " to ") + dateTo_timkiem.ToString("dd/MM/yyyy HH:mm:ss"));
+            t.Info.Add(ReportExport.ExportedBy());
+            t.Columns.Add(new ReportColumn(ReportText.T("STT", "No."), 0.6f, true));
+            t.Columns.Add(new ReportColumn(ReportText.T("Ngày", "Date"), 1.1f));
+            t.Columns.Add(new ReportColumn(ReportText.T("Giờ", "Time"), 0.9f));
+            t.Columns.Add(new ReportColumn("Camera", 1.6f));
+            t.Columns.Add(new ReportColumn(ReportText.T("Họ tên", "Name"), 1.8f));
+            t.Columns.Add(new ReportColumn(ReportText.T("Nhóm", "Group"), 1.2f));
+            if (withImages) t.RowImages = new List<string>();
+            else t.Columns.Add(new ReportColumn(ReportText.T("Ảnh khuôn mặt", "Face image"), 3));
+            if (data == null) return t;
+            using (data)
+                foreach (DataRow dtr in data.Rows)
+                {
+                    DateTime time = Convert.ToDateTime(dtr["EventDateTime"]);
+                    string image = AppState.configs.localReport ? dtr["FileAnh"].ToString()
+                        : ImageService.ConvertPathImageToNetworkLink(dtr["FileAnh"].ToString(), dtr["IPMayXuLy"].ToString());
+                    var cells = new List<object> { t.Rows.Count + 1, time.ToString("dd/MM/yyyy"), time.ToString("HH:mm:ss"),
+                        dtr["TenCam"].ToString(), dtr["TenNhanVien"].ToString(), dtr["MaKhongMoCua"].ToString() };
+                    if (withImages) t.RowImages.Add(image);
+                    else cells.Add(image);
+                    t.Rows.Add(cells.ToArray());
+                }
+            return t;
+        }
+        #endregion
 
     }
 

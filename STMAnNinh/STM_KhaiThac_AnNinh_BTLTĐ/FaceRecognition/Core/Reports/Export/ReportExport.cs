@@ -50,19 +50,21 @@ namespace STM_KhaiThac_AnNinh.Core.Reports.Export
         /// <summary>
         /// Dùng cho các báo cáo sự kiện dạng lưới: PDF quá giới hạn dòng thì hỏi trước, hỏi nơi lưu,
         /// dựng bảng và ghi file ở luồng nền rồi hỏi mở file. build nhận số dòng tối đa (null = tất cả).
+        /// images = báo cáo ảnh: Excel/PDF nhúng ảnh nên giới hạn MaxImages dòng.
         /// </summary>
-        public static async Task SaveEventList(IWin32Window owner, ExportFormat f, string baseName, long total, Func<int?, ReportTable> build)
+        public static async Task SaveEventList(IWin32Window owner, ExportFormat f, string baseName, long total, Func<int?, ReportTable> build, bool images = false)
         {
             if (total <= 0)
             {
                 MessageBox.Show(owner, ReportText.T("Không có dữ liệu để xuất.", "There is no data to export."), StaticPool.Information, MessageBoxButtons.OK, MessageBoxIcon.Information);
                 return;
             }
-            int? limit = f == ExportFormat.Pdf && total > PdfMaxRows ? PdfMaxRows : (int?)null;
+            int max = images ? (f == ExportFormat.Csv ? int.MaxValue : MaxImages) : (f == ExportFormat.Pdf ? PdfMaxRows : int.MaxValue);
+            int? limit = total > max ? max : (int?)null;
             if (limit != null)
             {
-                string msg = string.Format(ReportText.T("Có {0:#,##0} sự kiện, file PDF chỉ xuất {1:#,##0} sự kiện đầu.\nTiếp tục?",
-                                                        "There are {0:#,##0} events; the PDF file will contain only the first {1:#,##0}.\nContinue?"), total, PdfMaxRows);
+                string msg = string.Format(ReportText.T("Có {0:#,##0} sự kiện, file {2} chỉ xuất {1:#,##0} sự kiện đầu.\nTiếp tục?",
+                                                        "There are {0:#,##0} events; the {2} file will contain only the first {1:#,##0}.\nContinue?"), total, max, f == ExportFormat.Pdf ? "PDF" : "Excel");
                 if (MessageBox.Show(owner, msg, StaticPool.Information, MessageBoxButtons.YesNo, MessageBoxIcon.Question) != DialogResult.Yes) return;
             }
             string path = AskPath(owner, f, baseName);

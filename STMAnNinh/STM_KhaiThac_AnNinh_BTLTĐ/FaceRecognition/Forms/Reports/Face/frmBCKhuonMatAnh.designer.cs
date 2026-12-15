@@ -97,6 +97,11 @@
             this.components = new System.ComponentModel.Container();
             this.btnSort = new FontAwesome.Sharp.IconButton();
             this.menuSort = new System.Windows.Forms.ContextMenuStrip(this.components);
+            this.btnExport = new FontAwesome.Sharp.IconButton();
+            this.menuExport = new System.Windows.Forms.ContextMenuStrip(this.components);
+            this.miExportExcel = new System.Windows.Forms.ToolStripMenuItem();
+            this.miExportPdf = new System.Windows.Forms.ToolStripMenuItem();
+            this.miExportCsv = new System.Windows.Forms.ToolStripMenuItem();
             ((System.ComponentModel.ISupportInitialize)(this.dataGridView1)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.picLoading)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.picLoading2)).BeginInit();
@@ -691,6 +696,7 @@
             this.flowFilter.Controls.Add(this.btnFind);
             this.flowFilter.Controls.Add(this.btnSort);
             this.flowFilter.Controls.Add(this.cellSapXep);
+            this.flowFilter.Controls.Add(this.btnExport);
             this.flowFilter.Controls.Add(this.btnHienLuaChon);
             this.flowFilter.Controls.Add(this.btnThemAnhHangLoat);
             this.flowFilter.AutoSize = true;
@@ -879,6 +885,57 @@
             // 
             this.menuSort.Name = "menuSort";
             // 
+            // btnExport
+            // 
+            this.btnExport.BackColor = System.Drawing.Color.White;
+            this.btnExport.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btnExport.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(200, 206, 214);
+            this.btnExport.FlatAppearance.MouseOverBackColor = System.Drawing.Color.FromArgb(240, 245, 251);
+            this.btnExport.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnExport.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.btnExport.ForeColor = System.Drawing.Color.FromArgb(45, 52, 62);
+            this.btnExport.IconChar = FontAwesome.Sharp.IconChar.FileArrowDown;
+            this.btnExport.IconColor = System.Drawing.Color.FromArgb(95, 104, 116);
+            this.btnExport.IconFont = FontAwesome.Sharp.IconFont.Auto;
+            this.btnExport.IconSize = 15;
+            this.btnExport.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.btnExport.Margin = new System.Windows.Forms.Padding(6, 20, 8, 4);
+            this.btnExport.Name = "btnExport";
+            this.btnExport.Padding = new System.Windows.Forms.Padding(8, 0, 22, 0);
+            this.btnExport.Size = new System.Drawing.Size(124, 27);
+            this.btnExport.Text = "Xuất file";
+            this.btnExport.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageBeforeText;
+            this.btnExport.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.btnExport.UseVisualStyleBackColor = false;
+            this.btnExport.Click += new System.EventHandler(this.btnExport_Click);
+            this.btnExport.Paint += new System.Windows.Forms.PaintEventHandler(this.DropDownButton_Paint);
+            // 
+            // miExportExcel
+            // 
+            this.miExportExcel.Name = "miExportExcel";
+            this.miExportExcel.Size = new System.Drawing.Size(170, 24);
+            this.miExportExcel.Text = "Excel (.xlsx)";
+            this.miExportExcel.Click += new System.EventHandler(this.miExportExcel_Click);
+            // 
+            // miExportPdf
+            // 
+            this.miExportPdf.Name = "miExportPdf";
+            this.miExportPdf.Size = new System.Drawing.Size(170, 24);
+            this.miExportPdf.Text = "PDF (.pdf)";
+            this.miExportPdf.Click += new System.EventHandler(this.miExportPdf_Click);
+            // 
+            // miExportCsv
+            // 
+            this.miExportCsv.Name = "miExportCsv";
+            this.miExportCsv.Size = new System.Drawing.Size(170, 24);
+            this.miExportCsv.Text = "CSV (.csv)";
+            this.miExportCsv.Click += new System.EventHandler(this.miExportCsv_Click);
+            // 
+            // menuExport
+            // 
+            this.menuExport.Items.AddRange(new System.Windows.Forms.ToolStripItem[] { this.miExportExcel, this.miExportPdf, this.miExportCsv });
+            this.menuExport.Name = "menuExport";
+            // 
             // cellSapXep
             // 
             this.cellSapXep.AutoSize = true;
@@ -998,6 +1055,11 @@
         private System.Windows.Forms.TableLayoutPanel cellSapXep;
         private FontAwesome.Sharp.IconButton btnSort;
         private System.Windows.Forms.ContextMenuStrip menuSort;
+        private FontAwesome.Sharp.IconButton btnExport;
+        private System.Windows.Forms.ContextMenuStrip menuExport;
+        private System.Windows.Forms.ToolStripMenuItem miExportExcel;
+        private System.Windows.Forms.ToolStripMenuItem miExportPdf;
+        private System.Windows.Forms.ToolStripMenuItem miExportCsv;
     }
 
 }
