@@ -32,6 +32,8 @@ using STM_KhaiThac_AnNinh.Core.Services;
 using STM_KhaiThac_AnNinh.Core.Imaging;
 using STM_KhaiThac_AnNinh.Core.Video;
 
+using STM_KhaiThac_AnNinh.Core.Reports.Export;
+
 namespace STM_KhaiThac_AnNinh.Forms.Reports.Security
 {
     public partial class frmBCAnNinh : Form
@@ -77,7 +79,6 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Security
             // thứ tự cột hiển thị
             { string[] thuTu = { "IDColumn", "DateColumn", "TimeColumn", "TenCameraColumn", "ConfidenceColumn", "BietDanhColumn", "VuViecColumn", "TenNhanVienColumn", "TrangThaiColumn", "GhiChuXuLyColumn", "NguoiXuLyColumn" }; for (int i = 0; i < thuTu.Length; i++) dataGridView.Columns[thuTu[i]].DisplayIndex = i; }
             Text = ReportText.T("Báo cáo sự kiện an ninh", "Security event report");
-            btnXuatExcell.Text = ReportText.T("Xuất Excel", "Export Excel");
             lblTieuDe.Text = ReportText.T("Hình ảnh sự kiện", "Event image");
             PermissionGuard.ApplyTo(this);   // ẩn nút xuất dữ liệu / xem video nếu không có quyền
 
@@ -809,25 +810,59 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Security
            
         }
 
-        private void btnXuatExcell_Click(object sender, EventArgs e)
+        private void btnXuatExcell_Click(object sender, EventArgs e) { ExportList(ExportFormat.Excel); }
+        private void miExportPdf_Click(object sender, EventArgs e) { ExportList(ExportFormat.Pdf); }
+        private void miExportCsv_Click(object sender, EventArgs e) { ExportList(ExportFormat.Csv); }
+
+        /// <summary>Xuất toàn bộ kết quả tìm kiếm ra Excel / PDF / CSV.</summary>
+        async void ExportList(ExportFormat format)
         {
             if (!PermissionGuard.Demand(PermissionGuard.ReportExport)) return;
-            if (dataGridView.Rows.Count > 0)
+            try
             {
-                ExportDGV.PrintTitle = StaticPool.language != "en-US" ? "Báo cáo sự kiện cảnh báo" : "Alarm event reporting";
-                ExportDGV.PrintTitleDetail1 = printTitle1;
-                ExportDGV.PrintTitleDetail2 = printTitle2;
-                ExportDGV.CompanyName = AppState.configs.companyName;
-                ExportDGV.CompanyAddress = AppState.configs.companyAddress;
-                ExportDGV.IsLanscape = true;
-                ExportDGV.FastExport = false;
-                ExportDGV.HeaderHeight = 30;
-                ExportDGV.DisplayPrintOption = true;
-                ExportDGV.PrintDateTime = false;
-                ExportDGV.PrintNotice = false;
-                ExportDGV.FitToPageWidth = false;
-                ExportDGV.Export(dataGridView);
+                btnExport.Enabled = false;
+                picLoading.Visible = true;
+                await ReportExport.SaveEventList(this, format, ReportText.T("BaoCaoAnNinh", "SecurityReport"), tongsoBanGhi,
+                    limit => BuildExportTable(TaiDuLieu(0, limit)));
             }
+            catch (Exception ex)
+            {
+                AppLog.Add(LogType.Error, LogModule.UI, "Lỗi trong ExportList", ex);
+                MessageBox.Show(this, ex.Message);
+            }
+            finally
+            {
+                picLoading.Visible = false;
+                btnExport.Enabled = true;
+            }
+        }
+
+        ReportTable BuildExportTable(List<HienThiDTGrid> rows)
+        {
+            var t = new ReportTable { Title = ReportText.T("BÁO CÁO SỰ KIỆN AN NINH", "SECURITY EVENT REPORT") };
+            t.Info.Add(ReportText.T("Từ ", "From ") + tuNgayTimKiem.ToString("dd/MM/yyyy HH:mm:ss") + ReportText.T(" đến ", " to ") + denNgayTimKiem.ToString("dd/MM/yyyy HH:mm:ss"));
+            t.Info.Add(ReportExport.ExportedBy());
+            t.Columns.Add(new ReportColumn(ReportText.T("STT", "No."), 0.6f, true));
+            t.Columns.Add(new ReportColumn(ReportText.T("Ngày", "Date"), 1.1f));
+            t.Columns.Add(new ReportColumn(ReportText.T("Giờ", "Time"), 0.9f));
+            t.Columns.Add(new ReportColumn("Camera", 1.6f));
+            t.Columns.Add(new ReportColumn(ReportText.T("Cảnh báo", "Alert"), 1.4f));
+            t.Columns.Add(new ReportColumn(ReportText.T("Độ tin cậy", "Confidence"), 0.8f, true));
+            t.Columns.Add(new ReportColumn(ReportText.T("Nội dung", "Content"), 2));
+            t.Columns.Add(new ReportColumn(ReportText.T("Tọa độ", "Coordinates"), 1.4f));
+            t.Columns.Add(new ReportColumn(ReportText.T("Trạng thái xử lý", "Status"), 1.2f));
+            t.Columns.Add(new ReportColumn(ReportText.T("Ghi chú xử lý", "Note"), 1.6f));
+            t.Columns.Add(new ReportColumn(ReportText.T("Người xử lý", "Handled by"), 1.2f));
+            for (int i = 0; i < rows.Count; i++)
+            {
+                HienThiDTGrid r = rows[i];
+                string status = r.trangThaiKiemDuyet == 1 ? ReportText.T("Đã xử lý", "Processed")
+                              : r.trangThaiKiemDuyet == 2 ? ReportText.T("Bỏ qua", "Ignored")
+                              : ReportText.T("Chưa xử lý", "Not confirmed yet");
+                t.Rows.Add(new object[] { i + 1, r.eventDateTime.ToString("dd/MM/yyyy"), r.eventDateTime.ToString("HH:mm:ss"), r.tenCam, r.tenNhanVien,
+                    r.confidence.ToString("0.##"), r.bietDanh, r.vuViec, status, r.trangThaiKiemDuyet == 1 ? r.ghiChuKiemDuyet : "", r.nguoiKiemDuyet });
+            }
+            return t;
         }
 
         private void picObject_Click(object sender, EventArgs e)
