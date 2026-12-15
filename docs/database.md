@@ -8,7 +8,7 @@ Một CSDL dùng chung cho mọi phần mềm. Định nghĩa bảng, cột, ind
 |---|---|
 | `V001__initial_schema.sql` | Cấu trúc |
 | `V002__initial_data.sql` | Quyền, vai trò, tài khoản, danh mục, cấu hình |
-| `V003__split_permissions_owner_role.sql` | Tách quyền, thêm vai trò Chủ sở hữu |
+| `V003__activity_log.sql` | Nhật ký hoạt động: thêm cột có cấu trúc cho `tbl_logs`, `tbl_options.log_retention_months` |
 
 - CMS-AIS nhúng các file này và tự chạy; `tao_db.ps1` chạy cùng file khi dựng tay. Lịch sử ở `tbl_schema_versions` (module `anninh_xuly`).
 - **Không sửa file đã phát hành** (kiểm tra checksum). Thay đổi mới đặt ở file `Vxxx__*.sql` tiếp theo và khai `<EmbeddedResource>` trong `STM_AnNinh.csproj`.
@@ -24,7 +24,8 @@ Một CSDL dùng chung cho mọi phần mềm. Định nghĩa bảng, cột, ind
 | Nhóm | Bảng |
 |---|---|
 | Tài khoản, phân quyền | `tbl_users`, `tbl_roles`, `tbl_permissions`, `tbl_role_permissions`, `tbl_user_roles` |
-| Cấu hình chung | `tbl_options`, `tbl_company_infos`, `tbl_logs` |
+| Cấu hình chung | `tbl_options`, `tbl_company_infos` |
+| Nhật ký hoạt động | `tbl_logs` (xem mục cuối) |
 | Đối tượng | `tbl_employees`, `tbl_vehicles`, `tbl_door_schedules`, `tbl_monitoring_points` |
 | Máy xử lý, camera, IO | `tbl_processing_machines`, `tbl_cameras`, `tbl_io_devices`, `tbl_speaker_relays`, `tbl_machine_layouts`, `tbl_machine_settings` |
 | Sự kiện | `tbl_event_types`, `tbl_events`, `tbl_face_events`, `tbl_temp_events`, `tbl_temp_snapshot_events` |
@@ -56,3 +57,21 @@ Một CSDL dùng chung cho mọi phần mềm. Định nghĩa bảng, cột, ind
 Tài khoản → vai trò → quyền. Mã quyền dạng `<đối tượng>.<hành động>` (ví dụ `employee.update`). Vai trò `owner` có mọi quyền; `admin` có mọi quyền trừ `role.manage` và `system.connection`. Quyền thêm ở phiên bản sau phải gán cho `owner` trong chính script thêm quyền.
 
 Mật khẩu lưu dạng băm PBKDF2-SHA256, mọi phần mềm và web dùng chung. Chưa có khóa tài khoản khi nhập sai nhiều lần, chưa bắt đổi mật khẩu mặc định.
+
+## Nhật ký hoạt động (`tbl_logs`)
+
+CMS-AIS và Khai thác cùng ghi vào bảng này; mỗi dòng là một thao tác của người dùng.
+
+| Cột | Ý nghĩa |
+|---|---|
+| `module` | phần mềm ghi: `anninh_xuly` (CMS-AIS), `anninh_khaithac` (Khai thác) |
+| `role_code`, `role_name` | vai trò của người thao tác tại thời điểm ghi (không đổi dù sau đó đổi vai trò) |
+| `category` | nhóm thao tác (`auth`, `app`, `user`, `employee`, `report`...) |
+| `action` | mã `<resource>.<action>` cùng quy ước `tbl_permissions.code` (`auth.login`, `report.export`...) |
+| `permission` | mã quyền đã kiểm tra; NULL nếu thao tác không qua kiểm tra quyền |
+| `target` | đối tượng tác động (camera, báo cáo, tài khoản...) |
+| `result` | `ok`, `fail`, `denied` |
+| `detail` | JSON lưu dạng text: bộ lọc, giá trị trước và sau, phiên bản phần mềm |
+| `description` | câu mô tả tiếng Việt cho người đọc (có từ trước, dòng cũ chỉ có cột này) |
+
+Số tháng giữ log ở `tbl_options.log_retention_months` (mặc định 12; NULL hoặc <= 0 là giữ mãi).
