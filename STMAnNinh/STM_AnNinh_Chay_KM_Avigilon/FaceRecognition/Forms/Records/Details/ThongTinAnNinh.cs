@@ -1,13 +1,11 @@
-﻿
-using System;
-using System.Windows.Forms;
+﻿using System;
 using System.Drawing;
-using System.IO;
+using System.Windows.Forms;
 using SilverSea.Video.Tools;
-using STM_AnNinh.Forms.Main;
-using STM_AnNinh.Models.Results;
 using STM_AnNinh.Core.Common;
-using STM_AnNinh.Core.Imaging;
+using STM_AnNinh.Core.Logging;
+using STM_AnNinh.Core.Reports;
+using STM_AnNinh.Models.Results;
 
 namespace STM_AnNinh.Forms.Records.Details
 {
@@ -18,78 +16,14 @@ namespace STM_AnNinh.Forms.Records.Details
         public Int64 countLapLai = 0;
 
         private KetQuaObjectAI objectAN = null;
+        /// <summary>Gán lại được khi cửa sổ cảnh báo đang mở nhận sự kiện mới.</summary>
         public KetQuaObjectAI ObjectAN
         {
             get { return objectAN; }
             set
             {
                 objectAN = value;
-                int fontSize = 30;
-                Font font = new Font("Arial", fontSize, FontStyle.Bold, GraphicsUnit.Pixel);
-                lblThongTin.Text = objectAN.TenCam + " - " + objectAN.EventDateTime.ToString("HH:mm:ss"); ;
-
-                if (objectAN.LoaiBaoCao == "dam_dong")
-                {
-                    lblTieuDe.Text = StaticPool.language != "en-US" ? "THÔNG TIN CẢNH BÁO ĐÁM ĐÔNG" : "CROWD WARNING INFORMATION";
-                    lblTieuDe.BackColor = lblThongTin.BackColor = btnCopyAnh.BackColor = Color.Purple;
-                    lblTieuDe.ForeColor = lblThongTin.ForeColor = btnCopyAnh.ForeColor = Color.White;
-                    lblBienSo.Text = StaticPool.language != "en-US" ? "ĐÁM ĐÔNG" : "CROWD";
-                }
-                else if (objectAN.LoaiBaoCao == "vung_cam")
-                {
-                    lblTieuDe.Text = StaticPool.language != "en-US" ? "THÔNG TIN CẢNH BÁO VÙNG CẤM" : "WARNING INFORMATION FOR PROHIBITED AREA";
-                    lblTieuDe.BackColor = lblThongTin.BackColor = btnCopyAnh.BackColor = Color.DarkViolet;
-                    lblTieuDe.ForeColor = lblThongTin.ForeColor = btnCopyAnh.ForeColor = Color.White;
-                    lblBienSo.Text = StaticPool.language != "en-US" ? "VÙNG CẤM" : "PROHIBITED ZONE";
-                    picKM.Visible = true;
-                }
-                else if (objectAN.LoaiBaoCao == "vu_khi")
-                {
-                    lblTieuDe.Text = StaticPool.language != "en-US" ? "THÔNG TIN CẢNH BÁO VŨ KHÍ" : "WEAPON WARNING INFORMATION";
-                    lblTieuDe.BackColor = lblThongTin.BackColor = btnCopyAnh.BackColor = Color.Crimson;
-                    lblTieuDe.ForeColor = lblThongTin.ForeColor = btnCopyAnh.ForeColor = Color.White;
-                    lblBienSo.Text = StaticPool.language != "en-US" ? "VŨ KHÍ" : "WEAPON";
-                }
-                else if (objectAN.LoaiBaoCao == "khoi_chay")
-                {
-                    lblTieuDe.Text = StaticPool.language != "en-US" ? "THÔNG TIN CẢNH BÁO KHÓI CHÁY" : "FIRE SMOKE WARNING INFORMATION";
-                    lblTieuDe.BackColor = lblThongTin.BackColor = btnCopyAnh.BackColor = Color.DarkRed;
-                    lblTieuDe.ForeColor = lblThongTin.ForeColor = btnCopyAnh.ForeColor = Color.White;
-                    lblBienSo.Text = StaticPool.language != "en-US" ? "KHÓI CHÁY" : "FIRE SMOKE";
-                }
-                else if (objectAN.LoaiBaoCao == "khautrang_kinhram")
-                {
-                    lblTieuDe.Text = StaticPool.language != "en-US" ? "THÔNG TIN CẢNH BÁO ĐỐI TƯỢNG ĐEO KHẨU TRANG VÀ KÍNH RÂM" : "WARNING INFORMATION SUBJECT WEARING MASK AND SUNGLASSES";
-                    lblTieuDe.BackColor = lblThongTin.BackColor = btnCopyAnh.BackColor = Color.Purple;
-                    lblTieuDe.ForeColor = lblThongTin.ForeColor = btnCopyAnh.ForeColor = Color.White;
-                    lblBienSo.Text = StaticPool.language != "en-US" ? "KHẨU TRANG VÀ KÍNH RÂM" : "MASKS AND SUNGLASSES";
-                }
-                else if (objectAN.LoaiBaoCao == "nga")
-                {
-                    lblTieuDe.Text = StaticPool.language != "en-US" ? "THÔNG TIN CẢNH BÁO NGƯỜI NẰM XUỐNG NỀN" : "WARNING INFORMATION FOR PEOPLE TO GET TO THE GROUND";
-                    lblTieuDe.BackColor = lblThongTin.BackColor = btnCopyAnh.BackColor = Color.Purple;
-                    lblTieuDe.ForeColor = lblThongTin.ForeColor = btnCopyAnh.ForeColor = Color.White;
-                    lblBienSo.Text = StaticPool.language != "en-US" ? "NGƯỜI NẰM XUỐNG NỀN" : "PERSON LIES ON THE GROUND";
-                }
-                else if (objectAN.LoaiBaoCao == "roi_di")
-                {
-                    lblTieuDe.Text = StaticPool.language != "en-US" ? "THÔNG TIN CẢNH BÁO NGƯỜI RỜI VỊ TRÍ" : "WARNING INFORMATION FOR PEOPLE LEAVE POSITION";
-                    lblTieuDe.BackColor = lblThongTin.BackColor = btnCopyAnh.BackColor = Color.Purple;
-                    lblTieuDe.ForeColor = lblThongTin.ForeColor = btnCopyAnh.ForeColor = Color.White;
-                    lblBienSo.Text = StaticPool.language != "en-US" ? "NGƯỜI RỜI VỊ TRÍ" : "LEAVE POSITION";
-                }
-                picBienSo.Image = STM_AnNinh.Core.Reports.ReportImages.Load(objectAN.PathImageAIObj);
-
-                picKM.Image = STM_AnNinh.Core.Reports.ReportImages.Load(objectAN.PathImageToanCanh2);
-
-                if (!string.IsNullOrEmpty(objectAN.PathImageToanCanhVeHinh))
-                {
-                    picAnhToanCanh.Image = VeHinhChuNhatLenAnh(objectAN.PathImageToanCanhVeHinh);
-                }
-                else
-                {
-                    picAnhToanCanh.Image = STM_AnNinh.Core.Reports.ReportImages.Load(objectAN.PathImageToanCanh);
-                }
+                ShowData();
             }
         }
 
@@ -109,94 +43,93 @@ namespace STM_AnNinh.Forms.Records.Details
         public ThongTinAnNinh()
         {
             InitializeComponent();
+            ApplyLanguage();
+        }
+
+        /// <summary>Chữ tiếng Anh khi chạy ở ngôn ngữ en-US (giao diện thiết kế dùng tiếng Việt).</summary>
+        void ApplyLanguage()
+        {
+            if (!ReportText.En) return;
+            Text = "Security event information";
+            btnCopyAnh.Text = "Save image";
+            lblKey_lblBienSo.Text = "Alert type";
+            lblKey_lblNgayGio.Text = "Time";
         }
 
         private void ThongTinAnNinh_Load(object sender, EventArgs e)
         {
+            AppState.configs.isKichHienThongTinBS = false;
+        }
+
+        void ShowData()
+        {
             try
             {
-                int fontSize = 30;
-                Font font = new Font("Arial", fontSize, FontStyle.Bold, GraphicsUnit.Pixel);
-                lblThongTin.Text = objectAN.TenCam + " - " + objectAN.EventDateTime.ToString("HH:mm:ss"); ;
+                lblThongTin.Text = string.IsNullOrWhiteSpace(objectAN.TenCam) ? "—" : objectAN.TenCam;
+                lblNgayGio.Text = objectAN.EventDateTime.ToString("dd/MM/yyyy  HH:mm:ss");
+                ShowType(objectAN.LoaiBaoCao);
+                mapCard.ShowLocation(objectAN.ViDo, objectAN.KinhDo);
 
-                if (objectAN.LoaiBaoCao == "dam_dong")
-                {
-                    lblTieuDe.Text = StaticPool.language != "en-US" ? "THÔNG TIN CẢNH BÁO ĐÁM ĐÔNG" : "CROWD WARNING INFORMATION";
-                    lblTieuDe.BackColor = lblThongTin.BackColor = btnCopyAnh.BackColor = Color.Purple;
-                    lblTieuDe.ForeColor = lblThongTin.ForeColor = btnCopyAnh.ForeColor = Color.White;
-                    lblBienSo.Text = StaticPool.language != "en-US" ? "ĐÁM ĐÔNG" : "CROWD";
-                }
-                else if (objectAN.LoaiBaoCao == "vung_cam")
-                {
-                    lblTieuDe.Text = StaticPool.language != "en-US" ? "THÔNG TIN CẢNH BÁO VÙNG CẤM" : "WARNING INFORMATION FOR PROHIBITED AREA";
-                    lblTieuDe.BackColor = lblThongTin.BackColor = btnCopyAnh.BackColor = Color.DarkViolet;
-                    lblTieuDe.ForeColor = lblThongTin.ForeColor = btnCopyAnh.ForeColor = Color.White;
-                    lblBienSo.Text = StaticPool.language != "en-US" ? "VÙNG CẤM" : "PROHIBITED ZONE";
-                    picKM.Visible = true;
-                }
-                else if (objectAN.LoaiBaoCao == "vu_khi")
-                {
-                    lblTieuDe.Text = StaticPool.language != "en-US" ? "THÔNG TIN CẢNH BÁO VŨ KHÍ" : "WEAPON WARNING INFORMATION";
-                    lblTieuDe.BackColor = lblThongTin.BackColor = btnCopyAnh.BackColor = Color.Crimson;
-                    lblTieuDe.ForeColor = lblThongTin.ForeColor = btnCopyAnh.ForeColor = Color.White;
-                    lblBienSo.Text = StaticPool.language != "en-US" ? "VŨ KHÍ" : "WEAPON";
-                }
-                else if (objectAN.LoaiBaoCao == "khoi_chay")
-                {
-                    lblTieuDe.Text = StaticPool.language != "en-US" ? "THÔNG TIN CẢNH BÁO KHÓI CHÁY" : "FIRE SMOKE WARNING INFORMATION";
-                    lblTieuDe.BackColor = lblThongTin.BackColor = btnCopyAnh.BackColor = Color.DarkRed;
-                    lblTieuDe.ForeColor = lblThongTin.ForeColor = btnCopyAnh.ForeColor = Color.White;
-                    lblBienSo.Text = StaticPool.language != "en-US" ? "KHÓI CHÁY" : "FIRE SMOKE";
-                }
-                else if (objectAN.LoaiBaoCao == "khautrang_kinhram")
-                {
-                    lblTieuDe.Text = StaticPool.language != "en-US" ? "THÔNG TIN CẢNH BÁO ĐỐI TƯỢNG ĐEO KHẨU TRANG VÀ KÍNH RÂM" : "WARNING INFORMATION SUBJECT WEARING MASK AND SUNGLASSES";
-                    lblTieuDe.BackColor = lblThongTin.BackColor = btnCopyAnh.BackColor = Color.Purple;
-                    lblTieuDe.ForeColor = lblThongTin.ForeColor = btnCopyAnh.ForeColor = Color.White;
-                    lblBienSo.Text = StaticPool.language != "en-US" ? "KHẨU TRANG VÀ KÍNH RÂM" : "MASKS AND SUNGLASSES";
-                }
-                else if (objectAN.LoaiBaoCao == "nga")
-                {
-                    lblTieuDe.Text = StaticPool.language != "en-US" ? "THÔNG TIN CẢNH BÁO NGƯỜI NẰM XUỐNG NỀN" : "WARNING INFORMATION FOR PEOPLE TO GET TO THE GROUND";
-                    lblTieuDe.BackColor = lblThongTin.BackColor = btnCopyAnh.BackColor = Color.Purple;
-                    lblTieuDe.ForeColor = lblThongTin.ForeColor = btnCopyAnh.ForeColor = Color.White;
-                    lblBienSo.Text = StaticPool.language != "en-US" ? "NGƯỜI NẰM XUỐNG NỀN" : "PERSON LIES ON THE GROUND";
-                }
-                else if (objectAN.LoaiBaoCao == "roi_di")
-                {
-                    lblTieuDe.Text = StaticPool.language != "en-US" ? "THÔNG TIN CẢNH BÁO NGƯỜI RỜI VỊ TRÍ" : "WARNING INFORMATION FOR PEOPLE LEAVE POSITION";
-                    lblTieuDe.BackColor = lblThongTin.BackColor = btnCopyAnh.BackColor = Color.Purple;
-                    lblTieuDe.ForeColor = lblThongTin.ForeColor = btnCopyAnh.ForeColor = Color.White;
-                    lblBienSo.Text = StaticPool.language != "en-US" ? "NGƯỜI RỜI VỊ TRÍ" : "LEAVE POSITION";
-                }
-
-                picBienSo.Image = STM_AnNinh.Core.Reports.ReportImages.Load(objectAN.PathImageAIObj);
-
-                picKM.Image = STM_AnNinh.Core.Reports.ReportImages.Load(objectAN.PathImageToanCanh2);
-
-                if (!string.IsNullOrEmpty(objectAN.PathImageToanCanhVeHinh))
-                {
-                    picAnhToanCanh.Image = VeHinhChuNhatLenAnh(objectAN.PathImageToanCanhVeHinh);
-                }
-                else
-                {
-                    picAnhToanCanh.Image = STM_AnNinh.Core.Reports.ReportImages.Load(objectAN.PathImageToanCanh);
-                }
-                if (picAnhToanCanh.Image != null)
-                {
-                    btnBatZoom.Visible = true;
-                    ImageService.SaveImage((Bitmap)picAnhToanCanh.Image, Application.StartupPath + "/XemAnh/XemAnh.jpg");
-                }
-                txtTenDiemGS.Text = StaticPool.language != "en-US" ? "Tên điểm GS: " : "Location: " + objectAN.TenCam;
-                txtKinhDo.Text = StaticPool.language != "en-US" ? "Kinh độ : " : "Longitude: " + objectAN.KinhDo;
-                txtViDo.Text = StaticPool.language != "en-US" ? "Vĩ độ : " : "Latitude: " + objectAN.ViDo;
-
-                AppState.configs.isKichHienThongTinBS = false;
+                picObject.Image = ReportImages.Load(objectAN.PathImageAIObj);
+                picKM.Image = ReportImages.Load(objectAN.PathImageToanCanh2);
+                picAnhToanCanh.Image = !string.IsNullOrEmpty(objectAN.PathImageToanCanhVeHinh)
+                    ? VeHinhChuNhatLenAnh(objectAN.PathImageToanCanhVeHinh)
+                    : ReportImages.Load(objectAN.PathImageToanCanh);
             }
             catch (Exception ex)
             {
+                AppLog.Add(LogType.Error, LogModule.UI, "Lỗi hiện thông tin cảnh báo an ninh", ex);
             }
         }
+
+        void ShowType(string type)
+        {
+            string title, name;
+            Color color = Color.Purple;
+            switch (type)
+            {
+                case "dam_dong":
+                    title = ReportText.T("Cảnh báo đám đông", "Crowd warning");
+                    name = ReportText.T("Đám đông", "Crowd");
+                    break;
+                case "vung_cam":
+                    title = ReportText.T("Cảnh báo vùng cấm", "Prohibited area warning");
+                    name = ReportText.T("Vùng cấm", "Prohibited zone");
+                    color = Color.DarkViolet;
+                    break;
+                case "vu_khi":
+                    title = ReportText.T("Cảnh báo vũ khí", "Weapon warning");
+                    name = ReportText.T("Vũ khí", "Weapon");
+                    color = Color.Crimson;
+                    break;
+                case "khoi_chay":
+                    title = ReportText.T("Cảnh báo khói cháy", "Fire smoke warning");
+                    name = ReportText.T("Khói cháy", "Fire smoke");
+                    color = Color.DarkRed;
+                    break;
+                case "khautrang_kinhram":
+                    title = ReportText.T("Cảnh báo đối tượng đeo khẩu trang và kính râm", "Mask and sunglasses warning");
+                    name = ReportText.T("Khẩu trang và kính râm", "Mask and sunglasses");
+                    break;
+                case "nga":
+                    title = ReportText.T("Cảnh báo người nằm xuống nền", "Person on the ground warning");
+                    name = ReportText.T("Người nằm xuống nền", "Person on the ground");
+                    break;
+                case "roi_di":
+                    title = ReportText.T("Cảnh báo người rời vị trí", "Person left position warning");
+                    name = ReportText.T("Người rời vị trí", "Left position");
+                    break;
+                default:
+                    title = ReportText.T("Cảnh báo", "Alert");
+                    name = "—";
+                    break;
+            }
+            lblTieuDe.Text = title;
+            lblTieuDe.ForeColor = color;
+            lblBienSo.Text = name;
+            picKM.Visible = type == "vung_cam";
+        }
+
         private Bitmap VeHinhChuNhatLenAnh(string pathFile)
         {
             Bitmap image;
@@ -218,33 +151,20 @@ namespace STM_AnNinh.Forms.Records.Details
             return image;
         }
 
-        private void picAnhToanCanh_DoubleClick(object sender, EventArgs e)
-        {
-            if (picAnhToanCanh.Image != null)
-            {
-                frmViewImage frm = new frmViewImage();
-                frm.CurrentImage = picAnhToanCanh.Image;
-                frm.ShowDialog();
-            }
-        }
-
         private void btnCopyAnh_Click(object sender, EventArgs e)
         {
             try
             {
-                string anh = STM_AnNinh.Core.Reports.ReportImages.ToLocalFile(objectAN.PathImageToanCanh);
-                if (anh != "")
-                {
-                    saveFileDialog1.FileName = objectAN.PathImageToanCanh.Substring(objectAN.PathImageToanCanh.LastIndexOf("\\") + 1);
-                    if (saveFileDialog1.ShowDialog() == DialogResult.OK)
-                    {
-                        string copyAdrress = saveFileDialog1.FileName;
-                        System.IO.File.Copy(anh, copyAdrress);
-                    }
-                }
+                string anh = ReportImages.ToLocalFile(objectAN.PathImageToanCanh);
+                if (anh == "") return;
+                saveFileDialog1.FileName = objectAN.PathImageToanCanh.Substring(objectAN.PathImageToanCanh.LastIndexOf("\\") + 1);
+                if (saveFileDialog1.ShowDialog() == DialogResult.OK)
+                    System.IO.File.Copy(anh, saveFileDialog1.FileName, true);
             }
             catch (Exception ex)
             {
+                AppLog.Add(LogType.Error, LogModule.UI, "Không lưu được ảnh cảnh báo", ex);
+                MessageBox.Show(this, ex.Message);
             }
         }
 
@@ -261,22 +181,5 @@ namespace STM_AnNinh.Forms.Records.Details
             }
         }
 
-        private void btnBatZoom_Click(object sender, EventArgs e)
-        {
-            if (panelXemAnh.Visible == false)
-            {
-                panelXemAnh.Visible = true;
-                StaticPool.MoXemAnh(chromiumWebBrowser1, picAnhToanCanh.Image);
-                btnBatZoom.Text = StaticPool.language != "en-US" ? "Tắt Zoom" : "Off Zoom";
-                return;
-            }
-            else
-            {
-                panelXemAnh.Visible = false;
-                chromiumWebBrowser1.LoadUrl("file:///" + Application.StartupPath + "/XemAnh/XemAnh.html");
-                btnBatZoom.Text = "Zoom";
-                return;
-            }
-        }
     }
 }

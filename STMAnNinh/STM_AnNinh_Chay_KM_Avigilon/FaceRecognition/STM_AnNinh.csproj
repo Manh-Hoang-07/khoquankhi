@@ -1152,15 +1152,6 @@
     <EmbeddedResource Include="Forms\Records\Alerts\frmTTXuLyKhuonMat.vi.resx">
       <DependentUpon>frmTTXuLyKhuonMat.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="Forms\Records\Details\ThongTinAnNinh.en-US.resx">
-      <DependentUpon>ThongTinAnNinh.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="Forms\Records\Details\ThongTinAnNinh.resx">
-      <DependentUpon>ThongTinAnNinh.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="Forms\Records\Details\ThongTinAnNinh.vi.resx">
-      <DependentUpon>ThongTinAnNinh.cs</DependentUpon>
-    </EmbeddedResource>
     <EmbeddedResource Include="Forms\Main\frmDelayStartLane.en-US.resx">
       <DependentUpon>frmDelayStartLane.cs</DependentUpon>
     </EmbeddedResource>
