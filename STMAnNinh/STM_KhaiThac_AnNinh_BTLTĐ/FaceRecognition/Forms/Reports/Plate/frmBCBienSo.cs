@@ -42,6 +42,8 @@ using STM_KhaiThac_AnNinh.Core.Imaging;
 using STM_KhaiThac_AnNinh.Core.Video;
 
 
+using STM_KhaiThac_AnNinh.Core.Reports.Export;
+
 namespace STM_KhaiThac_AnNinh.Forms.Reports.Plate
 {
     public partial class frmBCBienSo : Form
@@ -129,7 +131,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Plate
             label7.Text = "Camera"; label6.Text = "Plate"; label10.Text = "Vehicle"; label1.Text = "Plate color"; label2.Text = "Vehicle color";
             label11.Text = "Show"; lblPlateFormat.Text = "Plate format"; label4.Text = "Sort";
             STM_KhaiThac_AnNinh.Controls.Common.AppTheme.SetPlaceholder(txtBienSo, "e.g. 29A*123");
-            btnFind.Text = "Search"; btnXuatExcell.Text = "Export Excel"; btnPDF.Text = "Export PDF";
+            btnFind.Text = "Search";
             btnHienChonTracking.Text = "Select tracking"; btnLayLaiDuLieu.Text = "Restore data";
             lblTieuDe.Text = "Event image";
             btnBatZoom.Text = "Large view"; btnVideo.Text = "View video";
@@ -2419,6 +2421,73 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Plate
                 MessageBox.Show(ex.ToString());
                 AppLog.Add(LogType.Error, LogModule.UI, "Lỗi trong btnPDF_Click", ex);
             }
+        }
+
+        private async void miExportCsv_Click(object sender, EventArgs e)
+        {
+            if (!PermissionGuard.Demand(PermissionGuard.ReportExport)) return;
+            try
+            {
+                btnExport.Enabled = false;
+                // chọn cột giống khi xuất Excel / PDF
+                frmCheckbox columns = new frmCheckbox();
+                if (tongsoBanGhi > 0 && columns.ShowDialog() != DialogResult.OK) return;
+
+                if (tongsoBanGhi > 0)
+                {
+                    UiHelper.SetControlPropertyValue(picLoading, "Visible", true);
+                    await ChayLoadTatCaThongTin();
+                    UiHelper.SetControlPropertyValue(picLoading, "Visible", false);
+                }
+                await ReportExport.SaveEventList(this, ExportFormat.Csv, ReportText.T("BaoCaoBS", "PlateReport"), tongsoBanGhi,
+                    limit => BuildExportTable(columns));
+            }
+            catch (Exception ex)
+            {
+                AppLog.Add(LogType.Error, LogModule.UI, "Lỗi trong miExportCsv_Click", ex);
+                MessageBox.Show(this, ex.Message);
+            }
+            finally
+            {
+                UiHelper.SetControlPropertyValue(picLoading, "Visible", false);
+                btnExport.Enabled = true;
+            }
+        }
+
+        /// <summary>Bảng các cột đã chọn; cột ảnh ghi đường dẫn.</summary>
+        ReportTable BuildExportTable(frmCheckbox chon)
+        {
+            var t = new ReportTable { Title = ReportText.T("BÁO CÁO SỰ KIỆN BIỂN SỐ", "PLATE EVENT REPORT") };
+            t.Info.Add(ReportText.T("Từ ", "From ") + dateFrom.ToString("dd/MM/yyyy HH:mm:ss") + ReportText.T(" đến ", " to ") + dateTo.ToString("dd/MM/yyyy HH:mm:ss"));
+            t.Info.Add(ReportExport.ExportedBy());
+
+            var cot = new List<KeyValuePair<string, Func<HienThiDTGrid_BS, object>>>();
+            Action<bool, string, Func<HienThiDTGrid_BS, object>> them = (co, ten, lay) =>
+            {
+                if (co) cot.Add(new KeyValuePair<string, Func<HienThiDTGrid_BS, object>>(ten, lay));
+            };
+            them(true, ReportText.T("Ngày", "Date"), r => r.EventDateTime.ToString("dd/MM/yyyy"));
+            them(true, ReportText.T("Giờ", "Time"), r => r.EventDateTime.ToString("HH:mm:ss"));
+            them(chon.BienSo, ReportText.T("Biển số", "Plate"), r => r.PlateNumber);
+            them(chon.MauBien, ReportText.T("Màu biển", "Plate color"), r => r.MauBienString);
+            them(chon.LoaiXe, ReportText.T("Loại xe", "Vehicle type"), r => r.VehicleTypeByAI);
+            them(chon.MauXe, ReportText.T("Màu xe", "Vehicle color"), r => r.MauXe);
+            them(chon.ViTri, ReportText.T("Vị trí", "Location"), r => r.ViTri);
+            them(chon.HoTen, ReportText.T("Họ tên", "Name"), r => r.HoTenDoiTuong);
+            them(chon.VuViec, ReportText.T("Vụ việc", "Case"), r => r.VuViec);
+            them(chon.IPMay, ReportText.T("Máy xử lý", "Processing PC"), r => r.IPMay);
+            them(chon.PathBS, ReportText.T("Ảnh biển số", "Plate image"), r => r.PathImageBienSo);
+            them(chon.PathTC, ReportText.T("Ảnh phương tiện", "Vehicle image"), r => r.PathImagePhuongTien);
+
+            t.Columns.Add(new ReportColumn(ReportText.T("STT", "No."), 0.6f, true));
+            foreach (var c in cot) t.Columns.Add(new ReportColumn(c.Key));
+            for (int i = 0; i < hienThiDTGrids.Count; i++)
+            {
+                var cells = new List<object> { i + 1 };
+                foreach (var c in cot) cells.Add(c.Value(hienThiDTGrids[i]));
+                t.Rows.Add(cells.ToArray());
+            }
+            return t;
         }
 
         private void cbxCamera_SelectedIndexChanged(object sender, EventArgs e)

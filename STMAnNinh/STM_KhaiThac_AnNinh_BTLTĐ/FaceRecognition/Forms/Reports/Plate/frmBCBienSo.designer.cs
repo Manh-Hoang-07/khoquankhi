@@ -151,6 +151,7 @@
             this.lblPlateFormat = new System.Windows.Forms.Label();
             this.cbxPlateFormat = new System.Windows.Forms.ComboBox();
             this.cellSapXep_BS = new System.Windows.Forms.TableLayoutPanel();
+            this.miExportCsv = new System.Windows.Forms.ToolStripMenuItem();
             this.menuExport = new System.Windows.Forms.ContextMenuStrip(this.components);
             this.btnExport = new FontAwesome.Sharp.IconButton();
             this.lblCameraBS = new System.Windows.Forms.Label();
@@ -410,14 +411,14 @@
             // 
             this.btnXuatExcell.Name = "btnXuatExcell";
             this.btnXuatExcell.Size = new System.Drawing.Size(150, 24);
-            this.btnXuatExcell.Text = "Xuất Excel";
+            this.btnXuatExcell.Text = "Excel (.xlsx)";
             this.btnXuatExcell.Click += new System.EventHandler(this.btnXuatExcell_Click);
             // 
             // btnPDF
             // 
             this.btnPDF.Name = "btnPDF";
             this.btnPDF.Size = new System.Drawing.Size(150, 24);
-            this.btnPDF.Text = "Xuất PDF";
+            this.btnPDF.Text = "PDF (.pdf)";
             this.btnPDF.Click += new System.EventHandler(this.btnPDF_Click);
             // 
             // btnHienChonTracking
@@ -1567,9 +1568,16 @@
             this.cellSapXep_BS.RowStyles.Add(new System.Windows.Forms.RowStyle());
             this.cellSapXep_BS.RowStyles.Add(new System.Windows.Forms.RowStyle());
             // 
+            // miExportCsv
+            // 
+            this.miExportCsv.Name = "miExportCsv";
+            this.miExportCsv.Size = new System.Drawing.Size(150, 24);
+            this.miExportCsv.Text = "CSV (.csv)";
+            this.miExportCsv.Click += new System.EventHandler(this.miExportCsv_Click);
+            // 
             // menuExport
             // 
-            this.menuExport.Items.AddRange(new System.Windows.Forms.ToolStripItem[] { this.btnXuatExcell, this.btnPDF });
+            this.menuExport.Items.AddRange(new System.Windows.Forms.ToolStripItem[] { this.btnXuatExcell, this.btnPDF, this.miExportCsv });
             this.menuExport.Name = "menuExport";
             // 
             // btnExport
@@ -1771,6 +1779,7 @@
         private FontAwesome.Sharp.IconButton btnFind;
         private System.Windows.Forms.ToolStripMenuItem btnXuatExcell;
         private System.Windows.Forms.ToolStripMenuItem btnPDF;
+        private System.Windows.Forms.ToolStripMenuItem miExportCsv;
         private System.Windows.Forms.ContextMenuStrip menuExport;
         private FontAwesome.Sharp.IconButton btnExport;
         private System.Windows.Forms.Button btnHienChonTracking;
