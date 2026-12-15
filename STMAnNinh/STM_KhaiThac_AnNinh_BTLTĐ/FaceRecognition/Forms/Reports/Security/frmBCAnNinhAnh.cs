@@ -23,6 +23,10 @@ using STM_KhaiThac_AnNinh.Core.Logging;
 using STM_KhaiThac_AnNinh.Core.Services;
 using STM_KhaiThac_AnNinh.Core.Imaging;
 
+using STM_KhaiThac_AnNinh.Core.Reports.Export;
+
+using STM_KhaiThac_AnNinh.Core.Security;
+
 namespace STM_KhaiThac_AnNinh.Forms.Reports.Security
 {
     public partial class frmBCAnNinhAnh : Form
@@ -37,6 +41,8 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Security
             STM_KhaiThac_AnNinh.Controls.Reports.ReportUi.FitHeight(panelFilter, flowFilter);
             STM_KhaiThac_AnNinh.Controls.Reports.ReportUi.BindSortButton(btnSort, menuSort, cbxSapXep);
             Lang.Apply(this);
+            if (ReportText.En) btnExport.Text = "Export file";
+            PermissionGuard.ApplyTo(this);   // ẩn nút xuất dữ liệu nếu không có quyền
             Text = ReportText.T("Báo cáo ảnh an ninh", "Security photo report");
 
         }
@@ -346,6 +352,85 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Security
         private void frmBCAnNinhAnh_FormClosing(object sender, FormClosingEventArgs e)
         {
         }
+        #region Xuất file
+        private void btnExport_Click(object sender, EventArgs e) { menuExport.Show(btnExport, 0, btnExport.Height); }
+        private void DropDownButton_Paint(object sender, PaintEventArgs e) { STM_KhaiThac_AnNinh.Controls.Reports.ReportUi.DrawDropDownArrow(sender, e); }
+        private void miExportExcel_Click(object sender, EventArgs e) { ExportImages(ExportFormat.Excel); }
+        private void miExportPdf_Click(object sender, EventArgs e) { ExportImages(ExportFormat.Pdf); }
+        private void miExportCsv_Click(object sender, EventArgs e) { ExportImages(ExportFormat.Csv); }
+
+        /// <summary>Xuất toàn bộ kết quả của lần tìm: Excel / PDF kèm ảnh, CSV ghi đường dẫn ảnh.</summary>
+        async void ExportImages(ExportFormat format)
+        {
+            if (!PermissionGuard.Demand(PermissionGuard.ReportExport)) return;
+            try
+            {
+                btnExport.Enabled = false;
+                picLoadingAnh.Visible = true;
+                // điều kiện của lần tìm gần nhất (chưa tìm thì không có gì để xuất)
+                var source = new List<EventCond>(commandStringDK);
+                source.Add(new EventCond("XacNhanXoa", "=", xacNhanXoa));
+                string table = bangTimKiem; DateTime from = dateFrom_timkiem, to = dateTo_timkiem;
+                long total = table == "" || from > to ? 0
+                    : await Task.Run(() => AppState.configs.Repo.Reports.CountEventsMatching(table, from, to, source));
+                await ReportExport.SaveEventList(this, format, ReportText.T("BaoCaoAnhAnNinh", "SecurityPhotoReport"), total,
+                    limit => BuildExportTable(source, limit, format != ExportFormat.Csv), true);
+            }
+            catch (Exception ex)
+            {
+                AppLog.Add(LogType.Error, LogModule.UI, "Lỗi trong ExportImages", ex);
+                MessageBox.Show(this, ex.Message);
+            }
+            finally
+            {
+                picLoadingAnh.Visible = false;
+                btnExport.Enabled = true;
+            }
+        }
+
+        ReportTable BuildExportTable(List<EventCond> conds, int? limit, bool withImages)
+        {
+            DataTable data = AppState.configs.Repo.Reports.Events(bangTimKiem, dateFrom_timkiem, dateTo_timkiem, conds, null, indexChonSapXep == 0, limit);
+            var t = new ReportTable { Title = ReportText.T("BÁO CÁO ẢNH AN NINH", "SECURITY PHOTO REPORT") };
+            t.Info.Add(ReportText.T("Loại cảnh báo: ", "Alert type: ") + TenLoaiTrongCombo(loaiBaoCaoAnh));
+            t.Info.Add(ReportText.T("Từ ", "From ") + dateFrom_timkiem.ToString("dd/MM/yyyy HH:mm:ss") + ReportText.T(" đến ", " to ") + dateTo_timkiem.ToString("dd/MM/yyyy HH:mm:ss"));
+            t.Info.Add(ReportExport.ExportedBy());
+            t.Columns.Add(new ReportColumn(ReportText.T("STT", "No."), 0.6f, true));
+            t.Columns.Add(new ReportColumn(ReportText.T("Ngày", "Date"), 1.1f));
+            t.Columns.Add(new ReportColumn(ReportText.T("Giờ", "Time"), 0.9f));
+            t.Columns.Add(new ReportColumn("Camera", 2));
+            t.Columns.Add(new ReportColumn(ReportText.T("Tọa độ", "Coordinates"), 1.6f));
+            if (withImages) t.RowImages = new List<string>();
+            else t.Columns.Add(new ReportColumn(ReportText.T("Ảnh", "Image"), 3));
+            if (data == null) return t;
+            using (data)
+                foreach (DataRow dtr in data.Rows)
+                {
+                    DateTime time = Convert.ToDateTime(dtr["EventDateTime"]);
+                    string lat = dtr["ViDo"].ToString(), lng = dtr["KinhDo"].ToString();
+                    var cells = new List<object> { t.Rows.Count + 1, time.ToString("dd/MM/yyyy"), time.ToString("HH:mm:ss"),
+                        dtr["ViTri"].ToString(), lat == "" && lng == "" ? "" : lat + ", " + lng };
+                    string image = ExportImagePath(dtr);
+                    if (withImages) t.RowImages.Add(image);
+                    else cells.Add(image);
+                    t.Rows.Add(cells.ToArray());
+                }
+            return t;
+        }
+
+        /// <summary>Ảnh giống ô ảnh trên màn hình (xem TaiTrangAnh và panelAnNinh).</summary>
+        string ExportImagePath(DataRow dtr)
+        {
+            string file = dtr["FileAnh"].ToString();
+            bool local = AppState.configs.localReport;
+            if (!local || loaiBaoCaoAnh != LoaiCanhBaoAnNinh.DanhNhau) file += ".jpg";
+            if (!local) file = ImageService.ConvertPathImageToNetworkLink(file, dtr["IPMayXuLy"].ToString());
+            if (StaticPool.KhoaCuaLoai(loaiBaoCaoAnh) == "vung_cam_km" && file.Length > 4)
+                file = file.Substring(0, file.Length - 4) + "KM.jpg";
+            return file;
+        }
+        #endregion
+
     }
 
 }
