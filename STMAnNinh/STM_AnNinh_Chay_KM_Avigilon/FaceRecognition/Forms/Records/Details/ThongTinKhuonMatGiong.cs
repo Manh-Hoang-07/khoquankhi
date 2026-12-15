@@ -4,21 +4,21 @@ using System;
 using System.Collections.Generic;
 using System.Data;
 using System.Drawing;
-using System.IO;
 using System.Windows.Forms;
 using STM_AnNinh.Core;
-using STM_AnNinh.Forms.Main;
-using STM_AnNinh.Models.Domain;
-using STM_AnNinh.Models.Results;
-using STM_AnNinh.Forms.Records.Alerts;
 using STM_AnNinh.Core.Common;
-using STM_AnNinh.Models.Settings;
+using STM_AnNinh.Core.Imaging;
 using STM_AnNinh.Core.Logging;
-using STM_AnNinh.Core.Tracing;
-using STM_AnNinh.Forms.Tracing;
+using STM_AnNinh.Core.Reports;
 using STM_AnNinh.Core.Security;
 using STM_AnNinh.Core.Services;
-using STM_AnNinh.Core.Imaging;
+using STM_AnNinh.Core.Tracing;
+using STM_AnNinh.Forms.Main;
+using STM_AnNinh.Forms.Records.Alerts;
+using STM_AnNinh.Forms.Tracing;
+using STM_AnNinh.Models.Domain;
+using STM_AnNinh.Models.Results;
+using STM_AnNinh.Models.Settings;
 
 namespace STM_AnNinh.Forms.Records.Details
 {
@@ -44,79 +44,41 @@ namespace STM_AnNinh.Forms.Records.Details
         public ThongTinKhuonMatGiong()
         {
             InitializeComponent();
+            ApplyLanguage();
             btnTrace.Visible = AccessManager.Can("event_report.view");
+        }
+
+        /// <summary>Chữ tiếng Anh khi chạy ở ngôn ngữ en-US (giao diện thiết kế dùng tiếng Việt).</summary>
+        void ApplyLanguage()
+        {
+            if (!ReportText.En) return;
+            Text = "Face information";
+            btnTrace.Text = "Trace";
+            btnXacNhanXuLy.Text = "Confirm";
+            btnCopyAnh.Text = "Save image";
+            btnCopyAnhGoc.Text = "Save original";
+            btnDoiAnhGomNhom.Text = "Show grouped images";
+            lblCap_picMatDoiTuong.Text = "Detected";
+            lblCap_picKhuonMatTemp.Text = "Registered";
+            lblKey_txtTenNhanVien.Text = "Full name";
+            lblKey_txtChucVu.Text = "Position";
+            lblKey_txtPhongBan.Text = "Department";
+            lblKey_txtNhom.Text = "Group";
+            lblKey_txtNamSinh.Text = "Year of birth";
+            lblKey_txtDiaChi.Text = "Address";
+            lblKey_txtGhiChu.Text = "Note";
+            lblKey_lblNgayGio.Text = "Time";
         }
 
         private void ThongTinKhuonMatGiong_Load(object sender, EventArgs e)
         {
             try
             {
-                btnDoiAnhGomNhom.Visible = true;
-                btnBatZoom.Visible = true;
-                lblTieuDe.Text = StaticPool.language != "en-US" ? "KHUÔN MẶT PHÁT HIỆN " : "FACE:  " + $"-{objectKM.TenCam}";
-                lblNgayGio.Text = objectKM.TenCam + " " + objectKM.EventDateTime.ToString("dd/MM/yyyy HH:mm:ss");
-
-                ImageService.LoadAnh(objectKM.PathImageAIObj, picMatDoiTuong);
-                ImageService.LoadAnh(objectKM.FileAnhTrungKhop + "KM.jpg", picKhuonMatTemp); ;
-                ImageService.LoadAnh(objectKM.PathImageToanCanh, picAnhDoiTuong);
-                bmpAnhGoc = new Bitmap(picAnhDoiTuong.Image);
-
-                #region Ve Hinh KM len Anh
-                Image image = picAnhDoiTuong.Image;
-
-                int fontSize = 30;
-                Font font = new Font("Arial", fontSize, FontStyle.Bold, GraphicsUnit.Pixel);
-                Pen pen = new Pen(Color.Yellow, 2);
-
-                using (Graphics g = Graphics.FromImage(image))
-                {
-                    string listRecString = objectKM.ListFaceRecs;
-                    List<Rectangle> listRecs = JsonConvert.DeserializeObject<List<Rectangle>>(listRecString);
-                    Rectangle[] recs = listRecs.ToArray();
-                    g.DrawRectangles(pen, recs);
-
-                    if (listRecs.Count > 1)
-                    {
-                        DataTable dt2 = AppState.Database.Try(() => AppState.configs.Repo.Events.GetFacesInSameFrame(objectKM.IdEvent, AppState.configs.isTuoiGioiTinh, listRecString), (DataTable)null);
-                        if (dt2 != null && dt2.Rows.Count > 0)
-                        {
-                            for (int i = 0; i < dt2.Rows.Count; i++)
-                            {
-                                DataRow dtr2 = dt2.Rows[i];
-                                string hoTen = dtr2["employee_name"].ToString();
-                                if (hoTen != "")
-                                {
-                                    int recx = Convert.ToInt32(dtr2["face_rec_x"].ToString());
-                                    int recy = Convert.ToInt32(dtr2["face_rec_y"].ToString());
-                                    g.DrawString(hoTen, font, Brushes.Yellow, recx, recy - fontSize);
-                                }
-                            }
-                        }
-                    }
-                }
-
-                #endregion
-
-                #region Ve Hinh KM len Anh
-                Image image2 = picAnhDoiTuong.Image;
-                int fontSize2 = 30;
-                Font font2 = new Font("Arial", fontSize2, FontStyle.Bold, GraphicsUnit.Pixel);
-                Pen pen2 = new Pen(Color.Red, 5);
-
-                using (Graphics g2= Graphics.FromImage(image2))
-                {
-                    Rectangle recCurrentFace = new Rectangle(objectKM.FaceRecX, objectKM.FaceRecY, objectKM.FaceRecWidth, objectKM.FaceRecHeight);
-                    g2.DrawRectangle(pen2, recCurrentFace);
-                    string hoTen = objectKM.TenDoiTuong.ToString();
-                    if (hoTen != "")
-                    {
-                        int recx = objectKM.FaceRecX;
-                        int recy = objectKM.FaceRecY;
-                        g2.DrawString(hoTen, font2, Brushes.Red, recx, recy - fontSize);
-                    }
-                }
-
-                #endregion
+                lblTieuDe.Text = ReportText.T("Khuôn mặt phát hiện", "Face detected");
+                if ((objectKM.MaKhongMoCua ?? "").Contains("999"))
+                    lblTieuDe.Text += ReportText.T(" - nghi ngờ giả mạo", " - spoofing");
+                lblCamera.Text = string.IsNullOrWhiteSpace(objectKM.TenCam) ? "—" : objectKM.TenCam;
+                lblNgayGio.Text = objectKM.EventDateTime.ToString("dd/MM/yyyy  HH:mm:ss");
 
                 txtTenNhanVien.Text = objectKM.TenDoiTuong;
                 txtChucVu.Text = objectKM.ChucVu + "";
@@ -130,57 +92,13 @@ namespace STM_AnNinh.Forms.Records.Details
                 double diemsoGH = Convert.ToDouble(objectKM.NguongChonTrackbarDoiChieu);
                 lblNguong.Text = diemso.ToString("n2") + " / " + diemsoGH.ToString();
 
-                #region Hiện ảnh các ảnh đã đăng ký của đối tượng lên
-                Int64 idNhanVien = objectKM.IdDoiTuong;
-                if (idNhanVien > -1)
-                {
-                    NhanVien nhanVien = EmployeeService.nhanViens.GetNhanVienByID(idNhanVien);
-                    if (nhanVien != null)
-                    {
-                        if (nhanVien.ThongTinKhuonMat.Count > 0)
-                        {
-                            for (int i = 0; i < nhanVien.ThongTinKhuonMat.Count; i++)
-                            {
-                                JsonAnhKhuonMat json = nhanVien.ThongTinKhuonMat[i];
-                                {
-                                    PictureBox pic = new PictureBox();
-                                    pic.SizeMode = PictureBoxSizeMode.StretchImage;
-                                    pic.Height = picKhuonMatTemp.Height;
-                                    pic.Width = picKhuonMatTemp.Width;
-                                    ImageService.LoadAnh(json.fileAnh + "KM.jpg", pic);
-                                    flowLayoutPanel1.Controls.Add(pic);
-                                }
-                            }
-                        }
-                    }
-                }
-                #endregion
+                btnDoiAnhGomNhom.Visible = countLapLai > 0;
+                if (mapCard.ShowLocation(objectKM.ViDo, objectKM.KinhDo)) GrowForMap();
 
-                string maKhongMoCua = objectKM.MaKhongMoCua;
-                if (maKhongMoCua.Contains("999"))
-                {
-                    lblTieuDe.Text += StaticPool.language != "en-US" ? " - NGHI NGỜ GIẢ MẠO" : " - SPOOFING";
-                }
-
-                btnDoiAnhGomNhom.Visible = File.Exists(objectKM.PathAIDacTinhKM);
-
-                if (countLapLai > 0)
-                {
-                    btnDoiAnhGomNhom.Visible = true;
-                }
-                else
-                {
-                    btnDoiAnhGomNhom.Visible = false;
-                }
-                txtTenDiemGS.Text = StaticPool.language != "en-US" ? "Tên điểm GS: " : "Location: " + objectKM.TenCam;
-                txtKinhDo.Text = StaticPool.language != "en-US" ? "Kinh độ : " : "Longitude: " + objectKM.KinhDo;
-                txtViDo.Text = StaticPool.language != "en-US" ? "Vĩ độ : " : "Latitude: " + objectKM.ViDo;
-
-                if (picAnhDoiTuong.Image != null)
-                {
-                    btnBatZoom.Visible = true;
-                    ImageService.SaveImage((Bitmap)picAnhDoiTuong.Image, Application.StartupPath + "/XemAnh/XemAnh.jpg");
-                }
+                ImageService.LoadAnh(objectKM.PathImageAIObj, picMatDoiTuong);
+                ImageService.LoadAnh(objectKM.FileAnhTrungKhop + "KM.jpg", picKhuonMatTemp);
+                HienAnhDangKy();
+                HienAnhToanCanh();
 
                 AppState.configs.isKichHienThongTinBS = false;
             }
@@ -190,14 +108,74 @@ namespace STM_AnNinh.Forms.Records.Details
             }
         }
 
-        private void picAnhDoiTuong_DoubleClick(object sender, EventArgs e)
+        /// <summary>Có bản đồ thì cửa sổ cao thêm để cột bên trái không bị che (không vượt quá màn hình).</summary>
+        void GrowForMap()
         {
-            if (picAnhDoiTuong.Image != null)
+            const int heightWithMap = 930;
+            int height = Math.Min(heightWithMap, Screen.FromControl(this).WorkingArea.Height);
+            if (WindowState != FormWindowState.Normal || Height >= height) return;
+            Height = height;
+            if (Visible) CenterToScreen();
+        }
+
+        /// <summary>Ảnh toàn cảnh, khoanh các khuôn mặt trong khung hình (mặt đang xem màu đỏ).</summary>
+        void HienAnhToanCanh()
+        {
+            Image image = ReportImages.Load(objectKM.PathImageToanCanh);
+            if (image == null) return;
+            bmpAnhGoc = new Bitmap(image);
+
+            const int fontSize = 30;
+            using (Graphics g = Graphics.FromImage(image))
+            using (Font font = new Font("Arial", fontSize, FontStyle.Bold, GraphicsUnit.Pixel))
+            using (Pen pen = new Pen(Color.Yellow, 2))
+            using (Pen penCurrent = new Pen(Color.Red, 5))
             {
-                frmViewImage frm = new frmViewImage();
-                frm.CurrentImage = picAnhDoiTuong.Image;
-                frm.ShowDialog();
+                string listRecString = objectKM.ListFaceRecs;
+                List<Rectangle> listRecs = JsonConvert.DeserializeObject<List<Rectangle>>(listRecString ?? "");
+                if (listRecs != null && listRecs.Count > 0)
+                {
+                    g.DrawRectangles(pen, listRecs.ToArray());
+                    if (listRecs.Count > 1)
+                        VeTenCacKhuonMatKhac(g, font, listRecString, fontSize);
+                }
+
+                g.DrawRectangle(penCurrent, new Rectangle(objectKM.FaceRecX, objectKM.FaceRecY, objectKM.FaceRecWidth, objectKM.FaceRecHeight));
+                if (!string.IsNullOrEmpty(objectKM.TenDoiTuong))
+                    g.DrawString(objectKM.TenDoiTuong, font, Brushes.Red, objectKM.FaceRecX, objectKM.FaceRecY - fontSize);
             }
+            picAnhDoiTuong.Image = image;
+        }
+
+        void VeTenCacKhuonMatKhac(Graphics g, Font font, string listRecString, int fontSize)
+        {
+            DataTable table = AppState.Database.Try(() => AppState.configs.Repo.Events.GetFacesInSameFrame(objectKM.IdEvent, AppState.configs.isTuoiGioiTinh, listRecString), (DataTable)null);
+            if (table == null) return;
+            foreach (DataRow row in table.Rows)
+            {
+                string hoTen = row["employee_name"].ToString();
+                if (hoTen != "")
+                    g.DrawString(hoTen, font, Brushes.Yellow, Convert.ToInt32(row["face_rec_x"].ToString()), Convert.ToInt32(row["face_rec_y"].ToString()) - fontSize);
+            }
+        }
+
+        /// <summary>Các ảnh đã đăng ký của đối tượng; không có ảnh nào thì ẩn dải ảnh.</summary>
+        void HienAnhDangKy()
+        {
+            Int64 idNhanVien = objectKM.IdDoiTuong;
+            NhanVien nhanVien = idNhanVien > -1 ? EmployeeService.nhanViens.GetNhanVienByID(idNhanVien) : null;
+            if (nhanVien != null)
+            {
+                foreach (JsonAnhKhuonMat json in nhanVien.ThongTinKhuonMat)
+                {
+                    PictureBox pic = new PictureBox();
+                    pic.SizeMode = PictureBoxSizeMode.StretchImage;
+                    pic.Size = new Size(80, 80);
+                    ImageService.LoadAnh(json.fileAnh + "KM.jpg", pic);
+                    flowLayoutPanel1.Controls.Add(pic);
+                }
+            }
+            flowLayoutPanel1.Visible = flowLayoutPanel1.Controls.Count > 0;
         }
 
         private async void btnTrace_Click(object sender, EventArgs e)
@@ -209,20 +187,31 @@ namespace STM_AnNinh.Forms.Records.Details
             await frmTraceRange.OpenTrace(this, btnTrace, objectKM.EventDateTime, objectKM.TenDoiTuong, (from, to) => TraceService.FindPerson(eventId, from, to));
         }
 
-        private void btnCopyAnh_Click(object sender, EventArgs e)
+        /// <summary>Lưu ảnh toàn cảnh: image là bản có khoanh khuôn mặt hoặc ảnh gốc.</summary>
+        void LuuAnh(Image image)
         {
+            if (image == null) return;
             try
             {
                 saveFileDialog1.FileName = objectKM.PathImageToanCanh.Substring(objectKM.PathImageToanCanh.LastIndexOf("\\") + 1);
                 if (saveFileDialog1.ShowDialog() == DialogResult.OK)
-                {
-                    string copyAdrress = saveFileDialog1.FileName;
-                    ImageService.SaveImage((Bitmap)picAnhDoiTuong.Image, copyAdrress);
-                }
+                    ImageService.SaveImage((Bitmap)image, saveFileDialog1.FileName);
             }
             catch (Exception ex)
             {
+                AppLog.Add(LogType.Error, LogModule.UI, "Không lưu được ảnh khuôn mặt", ex);
+                MessageBox.Show(this, ex.Message);
             }
+        }
+
+        private void btnCopyAnh_Click(object sender, EventArgs e)
+        {
+            LuuAnh(picAnhDoiTuong.Image);
+        }
+
+        private void btnCopyAnhGoc_Click(object sender, EventArgs e)
+        {
+            LuuAnh(bmpAnhGoc);
         }
 
         private void btnDoiAnhGomNhom_Click(object sender, EventArgs e)
@@ -241,10 +230,6 @@ namespace STM_AnNinh.Forms.Records.Details
             }
         }
 
-        private void picKhuonMatTemp_DoubleClick(object sender, EventArgs e)
-        {
-        }
-
         public int CountDemNguoc
         {
             get { return countDemNguoc; }
@@ -256,6 +241,7 @@ namespace STM_AnNinh.Forms.Records.Details
                 lblTime.Text = countDemNguoc.ToString();
             }
         }
+
         private void timer1_Tick(object sender, EventArgs e)
         {
             if (countDemNguoc > 0)
@@ -266,44 +252,6 @@ namespace STM_AnNinh.Forms.Records.Details
             else
             {
                 this.Close();
-            }
-        }
-
-        private void btnBatZoom_Click(object sender, EventArgs e)
-        {
-            if (panelXemAnh.Visible == false)
-            {
-                panelXemAnh.Visible = true;
-                StaticPool.MoXemAnh(chromiumWebBrowser1, picAnhDoiTuong.Image);
-                btnBatZoom.Text = "Off Zoom";
-                return;
-            }
-            else
-            {
-                panelXemAnh.Visible = false;
-                chromiumWebBrowser1.LoadUrl("file:///" + Application.StartupPath + "/XemAnh/XemAnh.html");
-                btnBatZoom.Text = "Zoom";
-                return;
-            }
-        }
-
-        private void panel1_Paint(object sender, PaintEventArgs e)
-        {
-        }
-
-        private void btnCopyAnhGoc_Click(object sender, EventArgs e)
-        {
-            try
-            {
-                saveFileDialog1.FileName = objectKM.PathImageToanCanh.Substring(objectKM.PathImageToanCanh.LastIndexOf("\\") + 1);
-                if (saveFileDialog1.ShowDialog() == DialogResult.OK)
-                {
-                    string copyAdrress = saveFileDialog1.FileName;
-                    ImageService.SaveImage(bmpAnhGoc, copyAdrress);
-                }
-            }
-            catch (Exception ex)
-            {
             }
         }
 
