@@ -42,6 +42,15 @@ namespace STM_AnNinh.Forms.Reports.Common
         {
         }
 
+        // đo thời gian để tìm nguyên nhân báo cáo hiện chậm (tạm thời)
+        readonly System.Diagnostics.Stopwatch openWatch = System.Diagnostics.Stopwatch.StartNew();
+        int searchCount;
+
+        static void LogTiming(string step, object data)
+        {
+            AppLog.Add(LogType.Info, LogModule.UI, "Đo báo cáo: " + step, data: data);
+        }
+
         public EventReportForm(ReportSource initial)
         {
             InitializeComponent();
@@ -52,6 +61,7 @@ namespace STM_AnNinh.Forms.Reports.Common
 
             UpdatePreviewButtons(null);
             pager.Status = ReportText.T("Chọn điều kiện rồi bấm Tìm kiếm.", "Choose the conditions and press Search.");
+            LogTiming("dựng màn hình", new { ms = openWatch.ElapsedMilliseconds });
         }
 
         /// <summary>Chữ tiếng Anh khi chạy ở ngôn ngữ en-US (giao diện thiết kế dùng tiếng Việt).</summary>
@@ -100,7 +110,10 @@ namespace STM_AnNinh.Forms.Reports.Common
         {
             base.OnLoad(e);
             split.SplitterDistance = Math.Max(300, split.Width - 440);
+            LogTiming("màn hình bắt đầu nạp", new { msSinceOpen = openWatch.ElapsedMilliseconds });
+            var watch = System.Diagnostics.Stopwatch.StartNew();
             await filter.LoadCamerasAsync();
+            LogTiming("nạp danh sách camera", new { ms = watch.ElapsedMilliseconds, msSinceOpen = openWatch.ElapsedMilliseconds });
         }
 
         EventItem Selected
@@ -117,17 +130,30 @@ namespace STM_AnNinh.Forms.Reports.Common
             int my = ++session;
             SetBusy(true, ReportText.T("Đang tìm...", "Searching..."));
             int size = ConfiguredPageSize();
+            int attempt = ++searchCount;
+            var total = System.Diagnostics.Stopwatch.StartNew();
+            LogTiming("bấm Tìm kiếm", new { attempt, source = f.Source.Key, from = f.From, to = f.To, pageSize = size, pageSizeInOptions = AppState.configs.soBanGhiPhanTrang });
             try
             {
+                long createMs = 0, openMs = 0, taskStartMs = 0;
                 var result = await Task.Run(() =>
                 {
+                    taskStartMs = total.ElapsedMilliseconds;
                     var q = EventQuery.Create(f, filter.CameraName);
-                    return Tuple.Create(q, q.Open(size));
+                    createMs = total.ElapsedMilliseconds - taskStartMs;
+                    var items = q.Open(size);
+                    openMs = total.ElapsedMilliseconds - taskStartMs - createMs;
+                    return Tuple.Create(q, items);
                 });
+                long dataReadyMs = total.ElapsedMilliseconds;
                 if (my != session) return;
                 query = result.Item1;
                 pageSize = size;
                 ShowItems(result.Item2, 1);
+                long gridMs = total.ElapsedMilliseconds - dataReadyMs;
+                // uiWaitMs: dữ liệu đã lấy xong nhưng luồng giao diện còn bận việc khác nên chưa nhận được
+                LogTiming("đã có dữ liệu trên lưới", new { attempt, rows = result.Item2.Count, total = query.Total, taskStartMs, createQueryMs = createMs, openQueryMs = openMs, uiWaitMs = dataReadyMs - taskStartMs - createMs - openMs, gridMs, totalMs = total.ElapsedMilliseconds });
+                BeginInvoke(new Action(() => LogTiming("vẽ xong màn hình", new { attempt, totalMs = total.ElapsedMilliseconds })));
             }
             catch (Exception ex)
             {
@@ -240,7 +266,9 @@ namespace STM_AnNinh.Forms.Reports.Common
             if (e == null) return;
             string main = e.BestImage(), plate = e.Kind == SourceKind.Plate ? e.Locate(e.PlateImagePath) : null;
             // ảnh đầy đủ (không thu nhỏ) để phóng to xem chi tiết
+            var watch = System.Diagnostics.Stopwatch.StartNew();
             var images = await Task.Run(() => Tuple.Create(ReportImages.Load(main), plate == null ? null : ReportImages.LoadThumbnail(plate, 400, 120)));
+            LogTiming("tải ảnh xem trước", new { ms = watch.ElapsedMilliseconds, mainFound = images.Item1 != null, plateFound = images.Item2 != null, url = ReportImages.Locate(main) });
             if (my != previewSession || IsDisposed)
             {
                 images.Item1?.Dispose();

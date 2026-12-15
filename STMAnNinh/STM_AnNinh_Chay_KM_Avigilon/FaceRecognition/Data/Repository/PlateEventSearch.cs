@@ -67,7 +67,9 @@ namespace STM_AnNinh.Data.Repository
         {
             var wanted = MonthIndices(from, to);
             if (wanted.Count == 0) return new string[0];
+            var watch = System.Diagnostics.Stopwatch.StartNew();
             var cat = client.Cat.Indices(c => c.Index(IndexPrefix + "*"));
+            AppLog.Add(LogType.Info, LogModule.Db, "Đo báo cáo: đọc danh sách index", data: new { ms = watch.ElapsedMilliseconds, indexCount = cat.IsValid ? cat.Records.Count : -1, months = wanted.Count });
             if (!cat.IsValid)
             {
                 // chi tiết đầy đủ chỉ ghi log; người dùng chỉ cần biết nguyên nhân và chỗ sửa
@@ -212,12 +214,16 @@ namespace STM_AnNinh.Data.Repository
         ISearchResponse<BienSoLuuES> Run(Func<SearchDescriptor<BienSoLuuES>, SearchDescriptor<BienSoLuuES>> shape, bool reverse = false)
         {
             SortOrder order = (descending ^ reverse) ? SortOrder.Descending : SortOrder.Ascending;
+            var watch = System.Diagnostics.Stopwatch.StartNew();
             var r = client.Search<BienSoLuuES>(s => shape(s
                 .Index(Nest.Indices.Index(indices))
                 .IgnoreUnavailable()
                 .TrackTotalHits(true)
                 .Query(query)
                 .Sort(so => so.Field(f => f.EventDateTime, order).Field(TieBreaker, order))));
+
+            // roundtripMs - esTookMs = đường truyền + đóng gói / giải mã ở hai đầu
+            AppLog.Add(LogType.Info, LogModule.Db, "Đo báo cáo: truy vấn Elasticsearch", data: new { roundtripMs = watch.ElapsedMilliseconds, esTookMs = r.IsValid ? r.Took : -1, hits = r.IsValid ? r.Hits.Count : -1, total = r.IsValid ? r.Total : -1, indexCount = indices.Length });
 
             if (!r.IsValid)
                 throw new InvalidOperationException("Tìm biển số trên Elasticsearch lỗi: " + r.DebugInformation);
