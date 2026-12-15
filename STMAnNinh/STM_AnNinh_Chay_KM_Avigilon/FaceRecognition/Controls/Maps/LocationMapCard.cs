@@ -25,16 +25,18 @@ namespace STM_AnNinh.Controls.Maps
 
         /// <summary>
         /// Hiện bản đồ tại tọa độ. Ẩn cả ô nếu sự kiện không có tọa độ hoặc chưa cấu hình máy chủ bản đồ.
+        /// Trả về true nếu có hiện bản đồ.
         /// </summary>
-        public void ShowLocation(string latitude, string longitude)
+        public bool ShowLocation(string latitude, string longitude)
         {
             bool show = MapView.TryParsePoint(latitude, longitude, out point) && MapView.IsConfigured;
             Visible = show;
-            if (!show) return;
+            if (!show) return false;
 
             lblCoordinates.Text = MapView.Format(point);
             MapView.Show(map, point, MapView.EventZoom);
             CheckServer();
+            return true;
         }
 
         async void CheckServer()

@@ -40,6 +40,7 @@
             this.chromiumWebBrowser1 = new CefSharp.WinForms.ChromiumWebBrowser();
             this.btnBatZoom = new System.Windows.Forms.Button();
             this.btnXacNhanXuLy = new System.Windows.Forms.Button();
+            this.mapCard = new STM_AnNinh.Controls.Maps.LocationMapCard();
             ((System.ComponentModel.ISupportInitialize)(this.picMatDoiTuong0)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.picAnhDoiTuong)).BeginInit();
             this.panelXemAnh.SuspendLayout();
@@ -135,6 +136,12 @@
             this.btnXacNhanXuLy.Location = new System.Drawing.Point(1065, 6);
             this.btnXacNhanXuLy.Click += new System.EventHandler(this.btnXacNhanXuLy_Click);
             // 
+            // mapCard
+            // 
+            resources.ApplyResources(this.mapCard, "mapCard");
+            this.mapCard.Name = "mapCard";
+            this.mapCard.Visible = false;
+            // 
             // ThongTinChiTietCanhBao
             // 
             resources.ApplyResources(this, "$this");
@@ -142,6 +149,7 @@
             this.Controls.Add(this.btnXacNhanXuLy);
             this.Controls.Add(this.btnBatZoom);
             this.Controls.Add(this.panelXemAnh);
+            this.Controls.Add(this.mapCard);
             this.Controls.Add(this.btnVideo);
             this.Controls.Add(this.btnCopyAnh);
             this.Controls.Add(this.lblNgayGio);
@@ -176,5 +184,6 @@
         private CefSharp.WinForms.ChromiumWebBrowser chromiumWebBrowser1;
         private System.Windows.Forms.Button btnBatZoom;
         private System.Windows.Forms.Button btnXacNhanXuLy;
+        private STM_AnNinh.Controls.Maps.LocationMapCard mapCard;
     }
 }

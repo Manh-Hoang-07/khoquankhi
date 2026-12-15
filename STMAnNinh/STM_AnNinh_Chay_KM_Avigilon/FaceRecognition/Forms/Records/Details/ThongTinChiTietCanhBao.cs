@@ -102,6 +102,8 @@ namespace STM_AnNinh.Forms.Records.Details
                     lblTieuDe.Text = StaticPool.language != "en-US" ? "XE QUÁ KHỔ" : "OVER-SIZED CAR";
                 }
 
+                FitImageToMap(false);   // chưa biết sự kiện có tọa độ không: ảnh chiếm hết chiều ngang
+
                 //lay du lieu ảnh hiện tại
                 DataTable table = new DataTable();
                 if (loaiBaoCao <= 11)
@@ -130,6 +132,8 @@ namespace STM_AnNinh.Forms.Records.Details
 
                             DateTime dtTime = Convert.ToDateTime(dtr["event_time"].ToString());
                             string vitri = dtr["camera_name"].ToString();
+                            if (table.Columns.Contains("latitude") && table.Columns.Contains("longitude"))
+                                FitImageToMap(mapCard.ShowLocation(Convert.ToString(dtr["latitude"]), Convert.ToString(dtr["longitude"])));
                             lblNgayGio.Text = vitri + " " + dtTime.ToString("dd/MM/yyyy HH:mm:ss");
 
                             if (loaiBaoCao < 9)
@@ -186,6 +190,12 @@ namespace STM_AnNinh.Forms.Records.Details
             {
                 AppLog.Add(LogType.Error, LogModule.UI, "Lỗi trong ThongTinDoiTuong_Load", ex);
             }
+        }
+
+        /// <summary>Chừa cột phải cho ô bản đồ; không có bản đồ thì ảnh rộng ra hết cột đó.</summary>
+        void FitImageToMap(bool hasMap)
+        {
+            picAnhDoiTuong.Width = (hasMap ? mapCard.Left - 6 : mapCard.Right) - picAnhDoiTuong.Left;
         }
 
         private void picAnhDoiTuong_DoubleClick(object sender, EventArgs e)

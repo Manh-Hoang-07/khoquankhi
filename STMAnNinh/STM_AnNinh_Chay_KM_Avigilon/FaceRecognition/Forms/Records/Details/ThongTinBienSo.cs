@@ -68,6 +68,16 @@ namespace STM_AnNinh.Forms.Records.Details
             lblNoteKey.Text = "Note";
         }
 
+        /// <summary>Có bản đồ thì cửa sổ cao thêm để cột bên trái không bị che (không vượt quá màn hình).</summary>
+        void GrowForMap()
+        {
+            const int heightWithMap = 930;
+            int height = Math.Min(heightWithMap, Screen.FromControl(this).WorkingArea.Height);
+            if (WindowState != FormWindowState.Normal || Height >= height) return;
+            Height = height;
+            if (Visible) CenterToScreen();
+        }
+
         /// <summary>Đổ dữ liệu sự kiện lên form (gọi lại được khi cửa sổ cảnh báo nhận sự kiện mới).</summary>
         void ShowData()
         {
@@ -79,6 +89,7 @@ namespace STM_AnNinh.Forms.Records.Details
             lblNote.Text = Or(objectBS.GhiChuBienSoDen);
             lblDoiTuong.Text = objectBS.TenDoiTuong == objectBS.BienSo ? "—" : Or(objectBS.TenDoiTuong);
             lblGps.Text = Or(EventItem.FormatGps(objectBS.ViDo, objectBS.KinhDo));
+            if (mapCard.ShowLocation(objectBS.ViDo, objectBS.KinhDo)) GrowForMap();
 
             // trùng danh sách: hiện nhãn cảnh báo, viền thẻ biển số đổi màu, thêm thẻ thông tin truy tìm
             panelBienSoDen.Visible = lblBadge.Visible = objectBS.IsDoiChieuOK;
