@@ -4,6 +4,7 @@ using System;
 using System.Windows.Forms;
 using GMap.NET.WindowsForms.Markers;
 using GMap.NET.WindowsForms;
+using STM_AnNinh.Core.Logging;
 using STM_AnNinh.Core.Maps;
 
 namespace STM_AnNinh.Forms.Records.Sites
@@ -39,78 +40,78 @@ namespace STM_AnNinh.Forms.Records.Sites
 
         private void frmChiTietDIemGS_Gmap_Load(object sender, EventArgs e)
         {
-
-            map.MinZoom = 5;//Minimum Zoom
-            map.MaxZoom = MapView.IsConfigured ? MapView.MaxZoom : 150;//Maximum Zoom
-            map.Zoom = 12;
-
-            map.DragButton = MouseButtons.Left;
-            map.ShowCenter = false;
-            if (MapView.IsConfigured)
-                MapView.UseServer(map);
-            else
-            {
-                // chưa cấu hình máy chủ bản đồ: dùng Google Maps (cần internet)
-                GMapProviders.GoogleMap.ApiKey = @"AIzaSyBCUP74RlosyRb1fwtY3o6taoY7sUFaPs8";
-                GMaps.Instance.Mode = AccessMode.ServerAndCache;
-                map.CacheLocation = @"cache";
-                map.MapProvider = GMapProviders.GoogleMap;
-            }
-            map.Position = new PointLatLng(21.0285, 105.8542);   // Hà Nội, khi chưa có tọa độ
-            markers.Markers.Clear();
-            map.Overlays.Add(markers);
-
             txtViDo.Text = viDo.ToString();
             txtKinhDo.Text = kinhDo.ToString();
+            bool hasPoint = kinhDo != 0.0 && viDo != 0.0;
+            // chưa có tọa độ thì mở ở Hà Nội
+            var center = hasPoint ? new PointLatLng(viDo, kinhDo) : new PointLatLng(21.0285, 105.8542);
+            int zoom = hasPoint ? MapView.EventZoom : 12;
 
-            if (kinhDo != 0.0 && viDo != 0.0)
+            map.Visible = !MapView.IsConfigured;
+            mapView.Visible = MapView.IsConfigured;
+            if (MapView.IsConfigured)
             {
-                double lat = viDo ;
-                double lng = kinhDo;
-                map.Position = new PointLatLng(lat, lng);
-                GMapMarker marker = new GMarkerGoogle(new PointLatLng(lat, lng), GMarkerGoogleType.red_dot);
-                markers.Markers.Clear();
-                markers.Markers.Add(marker);
-                map.Overlays.Add(markers);
+                mapView.Pickable = !onlyDisplayInform;
+                mapView.PointPicked += SetPoint;
+                mapView.CloseRequested += Close;
+                mapView.ShowPoint(center, zoom, hasPoint);
+                return;
             }
 
-            if (onlyDisplayInform)
-            {
-               
-            }
+            // chưa cấu hình máy chủ bản đồ: dùng Google Maps (cần internet)
+            GMapProviders.GoogleMap.ApiKey = @"AIzaSyBCUP74RlosyRb1fwtY3o6taoY7sUFaPs8";
+            GMaps.Instance.Mode = AccessMode.ServerAndCache;
+            map.CacheLocation = @"cache";
+            map.MapProvider = GMapProviders.GoogleMap;
+            map.MinZoom = 5;
+            map.MaxZoom = 150;
+            map.DragButton = MouseButtons.Left;
+            map.ShowCenter = false;
+            map.Position = center;
+            map.Zoom = zoom;
+            map.Overlays.Add(markers);
+            if (hasPoint) ShowMarker(center);
+        }
+
+        void ShowMarker(PointLatLng point)
+        {
+            markers.Markers.Clear();
+            markers.Markers.Add(new GMarkerGoogle(point, GMarkerGoogleType.red_dot));
+        }
+
+        void SetPoint(PointLatLng point)
+        {
+            viDo = point.Lat;
+            kinhDo = point.Lng;
+            txtViDo.Text = viDo.ToString();
+            txtKinhDo.Text = kinhDo.ToString();
         }
 
         private void map_MouseDown(object sender, MouseEventArgs e)
         {
-
-            if (! onlyDisplayInform)
+            if (!onlyDisplayInform && e.Button == MouseButtons.Right)
             {
-                if (e.Button == MouseButtons.Right)
-                {
-                    imageGmap = null;
-                    var point = map.FromLocalToLatLng(e.X, e.Y);
-                    double lat = viDo = point.Lat;
-                    double lng = kinhDo = point.Lng;
-                    txtViDo.Text = lat.ToString();
-                    txtKinhDo.Text = lng.ToString();
-                    GMapMarker marker = new GMarkerGoogle(new PointLatLng(lat, lng), GMarkerGoogleType.red_dot);
-                    markers.Markers.Clear();
-                    markers.Markers.Add(marker);
-                    map.Overlays.Add(markers);
-                    imageGmap = map.ToImage();
-
-                }
+                var point = map.FromLocalToLatLng(e.X, e.Y);
+                SetPoint(point);
+                ShowMarker(point);
             }
-
         }
 
-        private void btnOK_Click(object sender, EventArgs e)
-        { 
-            this.DialogResult = DialogResult.OK;
-            this.Close();
+        // ảnh bản đồ kèm ghim được lưu làm ảnh bản đồ của điểm giám sát
+        private async void btnOK_Click(object sender, EventArgs e)
+        {
+            btnOK.Enabled = false;
+            try
+            {
+                if (kinhDo != 0.0 && viDo != 0.0)
+                    imageGmap = MapView.IsConfigured ? await mapView.CaptureAsync() : map.ToImage();
+            }
+            catch (Exception ex)
+            {
+                AppLog.Add(LogType.Error, LogModule.UI, "Không chụp được ảnh bản đồ", ex);
+            }
+            DialogResult = DialogResult.OK;
+            Close();
         }
-
-
-        
     }
 }

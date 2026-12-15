@@ -19,7 +19,6 @@ namespace STM_AnNinh.Controls.Maps
             if (StaticPool.language == "en-US")
             {
                 btnEnlarge.Text = "Enlarge";
-                lblMessage.Text = "Cannot reach the map server.";
             }
         }
 
@@ -34,15 +33,8 @@ namespace STM_AnNinh.Controls.Maps
             if (!show) return false;
 
             lblCoordinates.Text = MapView.Format(point);
-            MapView.Show(map, point, MapView.EventZoom);
-            CheckServer();
+            mapView.ShowPoint(point, MapView.EventZoom, true);
             return true;
-        }
-
-        async void CheckServer()
-        {
-            string error = await MapServer.CheckAsync(AppState.configs.mapServerUrl);
-            if (!IsDisposed) lblMessage.Visible = error != null;
         }
 
         void btnEnlarge_Click(object sender, EventArgs e)

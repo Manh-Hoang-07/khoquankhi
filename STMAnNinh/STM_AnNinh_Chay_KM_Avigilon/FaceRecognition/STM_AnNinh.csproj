@@ -722,9 +722,14 @@
     <Compile Include="Core\Stores\AppSettingsFile.cs" />
     <Compile Include="Core\Configuration\General\Settings.cs" />
     <Compile Include="Core\Maps\MapServer.cs" />
-    <Compile Include="Core\Maps\LanMapProvider.cs" />
     <Compile Include="Core\Maps\MapView.cs" />
     <Compile Include="Core\Maps\MapWebPage.cs" />
+    <Compile Include="Controls\Maps\WebMapView.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Controls\Maps\WebMapView.Designer.cs">
+      <DependentUpon>WebMapView.cs</DependentUpon>
+    </Compile>
     <Compile Include="Controls\Maps\LocationMapCard.cs">
       <SubType>UserControl</SubType>
     </Compile>

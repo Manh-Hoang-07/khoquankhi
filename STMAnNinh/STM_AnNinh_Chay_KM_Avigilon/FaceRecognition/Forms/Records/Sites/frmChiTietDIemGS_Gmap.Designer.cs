@@ -18,6 +18,7 @@
         private void InitializeComponent()
         {
             this.map = new GMap.NET.WindowsForms.GMapControl();
+            this.mapView = new STM_AnNinh.Controls.Maps.WebMapView();
             this.label9 = new System.Windows.Forms.Label();
             this.txtKinhDo = new System.Windows.Forms.TextBox();
             this.label13 = new System.Windows.Forms.Label();
@@ -58,6 +59,14 @@
             this.map.ShowTileGridLines = false;
             this.map.Zoom = 0D;
             this.map.MouseDown += new System.Windows.Forms.MouseEventHandler(this.map_MouseDown);
+            // 
+            // mapView
+            // 
+            this.mapView.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) | System.Windows.Forms.AnchorStyles.Left) | System.Windows.Forms.AnchorStyles.Right)));
+            this.mapView.Location = new System.Drawing.Point(16, 16);
+            this.mapView.Name = "mapView";
+            this.mapView.Size = new System.Drawing.Size(768, 420);
+            this.mapView.TabIndex = 0;
             // 
             // label9
             // 
@@ -157,6 +166,7 @@
             this.BackColor = System.Drawing.Color.White;
             this.CancelButton = this.btnCancel;
             this.ClientSize = new System.Drawing.Size(800, 560);
+            this.Controls.Add(this.mapView);
             this.Controls.Add(this.map);
             this.Controls.Add(this.label9);
             this.Controls.Add(this.txtKinhDo);
@@ -183,6 +193,7 @@
         #endregion
 
         private GMap.NET.WindowsForms.GMapControl map;
+        private STM_AnNinh.Controls.Maps.WebMapView mapView;
         private System.Windows.Forms.Label label9;
         private System.Windows.Forms.TextBox txtKinhDo;
         private System.Windows.Forms.Label label13;

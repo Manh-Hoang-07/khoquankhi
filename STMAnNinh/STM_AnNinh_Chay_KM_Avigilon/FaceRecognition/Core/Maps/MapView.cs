@@ -1,17 +1,13 @@
 using System;
 using System.Globalization;
 using GMap.NET;
-using GMap.NET.WindowsForms;
-using GMap.NET.WindowsForms.Markers;
 using STM_AnNinh.Core.Common;
 
 namespace STM_AnNinh.Core.Maps
 {
-    /// <summary>Thiết lập chung cho các bản đồ của app (GMapControl) khi dùng máy chủ bản đồ trong mạng LAN.</summary>
+    /// <summary>Thiết lập chung cho các bản đồ của app khi dùng máy chủ bản đồ trong mạng LAN.</summary>
     public static class MapView
     {
-        /// <summary>Từ mức 20 trở đi ô bản đồ hầu như không còn gì để xem.</summary>
-        public const int MaxZoom = 19;
         public const int EventZoom = 16;
 
         /// <summary>Đã cấu hình máy chủ bản đồ trong Tùy chọn hay chưa.</summary>
@@ -39,28 +35,6 @@ namespace STM_AnNinh.Core.Maps
         public static string Format(PointLatLng p)
         {
             return p.Lat.ToString("0.000000", CultureInfo.InvariantCulture) + ", " + p.Lng.ToString("0.000000", CultureInfo.InvariantCulture);
-        }
-
-        /// <summary>Cho bản đồ lấy ô từ máy chủ trong mạng LAN.</summary>
-        public static void UseServer(GMapControl map)
-        {
-            LanMapProvider.Instance.Template = Template;
-            GMaps.Instance.Mode = AccessMode.ServerAndCache;
-            map.MapProvider = LanMapProvider.Instance;
-            map.MaxZoom = MaxZoom;
-        }
-
-        /// <summary>Đưa bản đồ về điểm cần xem và đặt một ghim đỏ tại đó.</summary>
-        public static void Show(GMapControl map, PointLatLng point, int zoom)
-        {
-            UseServer(map);
-            map.Position = point;
-            map.Zoom = zoom;
-
-            map.Overlays.Clear();
-            var overlay = new GMapOverlay("markers");
-            overlay.Markers.Add(new GMarkerGoogle(point, GMarkerGoogleType.red_dot));
-            map.Overlays.Add(overlay);
         }
     }
 }

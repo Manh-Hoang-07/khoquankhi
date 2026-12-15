@@ -21,13 +21,11 @@ namespace STM_AnNinh.Controls.Maps
         private void InitializeComponent()
         {
             this.card = new STM_AnNinh.Controls.Common.CardTable();
-            this.map = new GMap.NET.WindowsForms.GMapControl();
-            this.lblMessage = new System.Windows.Forms.Label();
+            this.mapView = new STM_AnNinh.Controls.Maps.WebMapView();
             this.lblCoordinates = new System.Windows.Forms.Label();
             this.btnEnlarge = new STM_AnNinh.Controls.Common.RoundButton();
             this.lblAttribution = new System.Windows.Forms.Label();
             this.card.SuspendLayout();
-            this.map.SuspendLayout();
             this.SuspendLayout();
             //
             // card
@@ -36,7 +34,7 @@ namespace STM_AnNinh.Controls.Maps
             this.card.ColumnCount = 2;
             this.card.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 100F));
             this.card.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle());
-            this.card.Controls.Add(this.map, 0, 0);
+            this.card.Controls.Add(this.mapView, 0, 0);
             this.card.Controls.Add(this.lblCoordinates, 0, 1);
             this.card.Controls.Add(this.btnEnlarge, 1, 1);
             this.card.Controls.Add(this.lblAttribution, 0, 2);
@@ -47,48 +45,17 @@ namespace STM_AnNinh.Controls.Maps
             this.card.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 100F));
             this.card.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 36F));
             this.card.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 14F));
-            this.card.SetColumnSpan(this.map, 2);
+            this.card.SetColumnSpan(this.mapView, 2);
             this.card.SetColumnSpan(this.lblAttribution, 2);
             this.card.TabIndex = 0;
             //
-            // map
+            // mapView
             //
-            this.map.Bearing = 0F;
-            this.map.CanDragMap = true;
-            this.map.Controls.Add(this.lblMessage);
-            this.map.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.map.DragButton = System.Windows.Forms.MouseButtons.Left;
-            this.map.EmptyTileColor = System.Drawing.Color.FromArgb(242, 244, 248);
-            this.map.GrayScaleMode = false;
-            this.map.HelperLineOption = GMap.NET.WindowsForms.HelperLineOptions.DontShow;
-            this.map.LevelsKeepInMemory = 5;
-            this.map.Margin = new System.Windows.Forms.Padding(0);
-            this.map.MarkersEnabled = true;
-            this.map.MaxZoom = 19;
-            this.map.MinZoom = 5;
-            this.map.MouseWheelZoomEnabled = true;
-            this.map.MouseWheelZoomType = GMap.NET.MouseWheelZoomType.MousePositionAndCenter;
-            this.map.Name = "map";
-            this.map.NegativeMode = false;
-            this.map.PolygonsEnabled = true;
-            this.map.RetryLoadTile = 0;
-            this.map.RoutesEnabled = true;
-            this.map.ScaleMode = GMap.NET.WindowsForms.ScaleModes.Integer;
-            this.map.ShowCenter = false;
-            this.map.ShowTileGridLines = false;
-            this.map.TabIndex = 0;
-            this.map.Zoom = 16D;
-            //
-            // lblMessage
-            //
-            this.lblMessage.BackColor = System.Drawing.Color.FromArgb(255, 244, 229);
-            this.lblMessage.Dock = System.Windows.Forms.DockStyle.Top;
-            this.lblMessage.ForeColor = System.Drawing.Color.Firebrick;
-            this.lblMessage.Name = "lblMessage";
-            this.lblMessage.Size = new System.Drawing.Size(256, 24);
-            this.lblMessage.Text = "Không kết nối được máy chủ bản đồ.";
-            this.lblMessage.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
-            this.lblMessage.Visible = false;
+            this.mapView.Compact = true;
+            this.mapView.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.mapView.Margin = new System.Windows.Forms.Padding(0);
+            this.mapView.Name = "mapView";
+            this.mapView.TabIndex = 0;
             //
             // lblCoordinates
             //
@@ -140,7 +107,6 @@ namespace STM_AnNinh.Controls.Maps
             this.Name = "LocationMapCard";
             this.Size = new System.Drawing.Size(276, 270);
             this.card.ResumeLayout(false);
-            this.map.ResumeLayout(false);
             this.ResumeLayout(false);
 
         }
@@ -148,8 +114,7 @@ namespace STM_AnNinh.Controls.Maps
         #endregion
 
         private STM_AnNinh.Controls.Common.CardTable card;
-        private GMap.NET.WindowsForms.GMapControl map;
-        private System.Windows.Forms.Label lblMessage;
+        private STM_AnNinh.Controls.Maps.WebMapView mapView;
         private System.Windows.Forms.Label lblCoordinates;
         private STM_AnNinh.Controls.Common.RoundButton btnEnlarge;
         private System.Windows.Forms.Label lblAttribution;
