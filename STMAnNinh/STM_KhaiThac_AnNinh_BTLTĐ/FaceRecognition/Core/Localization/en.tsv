@@ -922,3 +922,21 @@ tủ đang dùng bộ IO này. Chuyển hoặc xóa các điểm báo động đ
 loại cảnh báo đang bật loa qua bộ IO này. Đổi ở CMS-AIS (Tùy chọn → Gửi cảnh báo qua loa → Thiết lập) trước.	alert types play through this IO module. Change that in CMS-AIS (Options → Speaker alerts → Setup) first.
 Không xóa được bộ IO:	Cannot delete the IO module:
 Thông số Modbus (xem bảng "Modbus address" trong tài liệu bộ IO)	Modbus settings (see the module manual)
+Sự kiện an ninh	Security event
+Sự kiện phương tiện	Vehicle event
+Sự kiện khuôn mặt	Face event
+Đánh nhau	Fight
+Xâm nhập vùng cấm	Restricted area
+Đám đông	Crowd
+Vũ khí	Weapon
+Ngã	Fall
+Khói cháy	Fire / smoke
+Khói	Smoke
+Cháy	Fire
+Súng	Gun
+Camera bị che	Covered camera
+Tai nạn	Accident
+Xe không biển số	Vehicle without plate
+Xe quá khổ	Over-sized vehicle
+Người lạ	Unknown
+Chưa xử lý	Pending
