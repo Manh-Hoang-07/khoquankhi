@@ -952,6 +952,26 @@
     <Compile Include="Data\Repository\ReportRepository.cs" />
     <Compile Include="Data\Repository\LegacyColumns.cs" />
     <Compile Include="Core\Maps\MapServer.cs" />
+    <Compile Include="Core\Maps\MapView.cs" />
+    <Compile Include="Core\Maps\MapWebPage.cs" />
+    <Compile Include="Controls\Maps\WebMapView.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Controls\Maps\WebMapView.Designer.cs">
+      <DependentUpon>WebMapView.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Controls\Maps\LocationMapCard.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Controls\Maps\LocationMapCard.Designer.cs">
+      <DependentUpon>LocationMapCard.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\Maps\LocationMapForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\Maps\LocationMapForm.Designer.cs">
+      <DependentUpon>LocationMapForm.cs</DependentUpon>
+    </Compile>
     <Compile Include="Core\Common\AppState.cs" />
     <Compile Include="Core\Common\Enums.cs" />
     <Compile Include="Models\Settings\JsonCauHinh.cs" />

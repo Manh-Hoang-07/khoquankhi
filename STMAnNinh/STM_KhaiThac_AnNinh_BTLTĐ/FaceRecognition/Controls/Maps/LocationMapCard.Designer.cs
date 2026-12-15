@@ -1,0 +1,122 @@
+namespace STM_KhaiThac_AnNinh.Controls.Maps
+{
+    partial class LocationMapCard
+    {
+        /// <summary>Required designer variable.</summary>
+        private System.ComponentModel.IContainer components = null;
+
+        /// <summary>Clean up any resources being used.</summary>
+        protected override void Dispose(bool disposing)
+        {
+            if (disposing && (components != null))
+            {
+                components.Dispose();
+            }
+            base.Dispose(disposing);
+        }
+
+        #region Component Designer generated code
+
+        /// <summary>Required method for Designer support - do not modify the contents of this method with the code editor.</summary>
+        private void InitializeComponent()
+        {
+            this.card = new STM_KhaiThac_AnNinh.Controls.Common.CardTable();
+            this.mapView = new STM_KhaiThac_AnNinh.Controls.Maps.WebMapView();
+            this.lblCoordinates = new System.Windows.Forms.Label();
+            this.btnEnlarge = new STM_KhaiThac_AnNinh.Controls.Common.RoundButton();
+            this.lblAttribution = new System.Windows.Forms.Label();
+            this.card.SuspendLayout();
+            this.SuspendLayout();
+            //
+            // card
+            //
+            this.card.BackColor = System.Drawing.Color.White;
+            this.card.ColumnCount = 2;
+            this.card.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 100F));
+            this.card.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle());
+            this.card.Controls.Add(this.mapView, 0, 0);
+            this.card.Controls.Add(this.lblCoordinates, 0, 1);
+            this.card.Controls.Add(this.btnEnlarge, 1, 1);
+            this.card.Controls.Add(this.lblAttribution, 0, 2);
+            this.card.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.card.Name = "card";
+            this.card.Padding = new System.Windows.Forms.Padding(10);
+            this.card.RowCount = 3;
+            this.card.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 100F));
+            this.card.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 36F));
+            this.card.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 14F));
+            this.card.SetColumnSpan(this.mapView, 2);
+            this.card.SetColumnSpan(this.lblAttribution, 2);
+            this.card.TabIndex = 0;
+            //
+            // mapView
+            //
+            this.mapView.Compact = true;
+            this.mapView.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.mapView.Margin = new System.Windows.Forms.Padding(0);
+            this.mapView.Name = "mapView";
+            this.mapView.TabIndex = 0;
+            //
+            // lblCoordinates
+            //
+            this.lblCoordinates.AutoEllipsis = true;
+            this.lblCoordinates.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.lblCoordinates.ForeColor = System.Drawing.Color.FromArgb(30, 36, 44);
+            this.lblCoordinates.Margin = new System.Windows.Forms.Padding(0);
+            this.lblCoordinates.Name = "lblCoordinates";
+            this.lblCoordinates.Text = "—";
+            this.lblCoordinates.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            //
+            // btnEnlarge
+            //
+            this.btnEnlarge.BackColor = System.Drawing.Color.White;
+            this.btnEnlarge.BorderColor = System.Drawing.Color.FromArgb(214, 220, 228);
+            this.btnEnlarge.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btnEnlarge.FlatAppearance.BorderSize = 0;
+            this.btnEnlarge.FlatAppearance.MouseOverBackColor = System.Drawing.Color.FromArgb(232, 240, 251);
+            this.btnEnlarge.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnEnlarge.ForeColor = System.Drawing.Color.FromArgb(30, 36, 44);
+            this.btnEnlarge.IconChar = FontAwesome.Sharp.IconChar.Expand;
+            this.btnEnlarge.IconColor = System.Drawing.Color.FromArgb(0, 79, 159);
+            this.btnEnlarge.IconFont = FontAwesome.Sharp.IconFont.Auto;
+            this.btnEnlarge.IconSize = 14;
+            this.btnEnlarge.Margin = new System.Windows.Forms.Padding(6, 5, 0, 1);
+            this.btnEnlarge.Name = "btnEnlarge";
+            this.btnEnlarge.Size = new System.Drawing.Size(96, 30);
+            this.btnEnlarge.TabIndex = 1;
+            this.btnEnlarge.Text = "Phóng to";
+            this.btnEnlarge.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageBeforeText;
+            this.btnEnlarge.UseVisualStyleBackColor = false;
+            this.btnEnlarge.Click += new System.EventHandler(this.btnEnlarge_Click);
+            //
+            // lblAttribution
+            //
+            this.lblAttribution.AutoEllipsis = true;
+            this.lblAttribution.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.lblAttribution.Font = new System.Drawing.Font("Segoe UI", 7F);
+            this.lblAttribution.ForeColor = System.Drawing.Color.FromArgb(118, 128, 142);
+            this.lblAttribution.Margin = new System.Windows.Forms.Padding(0);
+            this.lblAttribution.Name = "lblAttribution";
+            this.lblAttribution.Text = "© OpenStreetMap contributors, Silver Sea Software";
+            //
+            // LocationMapCard
+            //
+            this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.None;
+            this.Controls.Add(this.card);
+            this.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.Name = "LocationMapCard";
+            this.Size = new System.Drawing.Size(276, 270);
+            this.card.ResumeLayout(false);
+            this.ResumeLayout(false);
+
+        }
+
+        #endregion
+
+        private STM_KhaiThac_AnNinh.Controls.Common.CardTable card;
+        private STM_KhaiThac_AnNinh.Controls.Maps.WebMapView mapView;
+        private System.Windows.Forms.Label lblCoordinates;
+        private STM_KhaiThac_AnNinh.Controls.Common.RoundButton btnEnlarge;
+        private System.Windows.Forms.Label lblAttribution;
+    }
+}

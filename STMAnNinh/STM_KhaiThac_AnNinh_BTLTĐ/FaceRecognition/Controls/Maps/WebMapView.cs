@@ -1,0 +1,154 @@
+using System;
+using System.ComponentModel;
+using System.Drawing;
+using System.IO;
+using System.Threading.Tasks;
+using System.Windows.Forms;
+using CefSharp;
+using GMap.NET;
+using STM_KhaiThac_AnNinh.Core.Common;
+using STM_KhaiThac_AnNinh.Core.Logging;
+using STM_KhaiThac_AnNinh.Core.Maps;
+
+namespace STM_KhaiThac_AnNinh.Controls.Maps
+{
+    /// <summary>
+    /// Khung bản đồ dùng chung: hiện trang bản đồ của máy chủ trong mạng LAN (cùng giao diện ở mọi chỗ).
+    /// Che bằng dòng "Đang tải bản đồ" cho đến khi bản đồ vẽ xong tại điểm cần xem.
+    /// </summary>
+    public partial class WebMapView : UserControl
+    {
+        PointLatLng point;
+        int zoom;
+        bool pin, hasTarget, loading, ready;
+
+        /// <summary>Ô nhỏ: ẩn các nút trên bản đồ.</summary>
+        [DefaultValue(false)]
+        public bool Compact { get; set; }
+
+        /// <summary>Cho bấm chuột phải lên bản đồ để chọn điểm.</summary>
+        [DefaultValue(false)]
+        public bool Pickable { get; set; }
+
+        /// <summary>Đã chọn điểm bằng chuột phải.</summary>
+        public event Action<PointLatLng> PointPicked;
+
+        /// <summary>Bấm Esc khi đang thao tác trên bản đồ.</summary>
+        public event Action CloseRequested;
+
+        public WebMapView()
+        {
+            InitializeComponent();
+            browser.JavascriptMessageReceived += Browser_JavascriptMessageReceived;
+        }
+
+        /// <summary>Đưa bản đồ tới điểm cần xem (gọi được cả khi cửa sổ chưa hiện).</summary>
+        public void ShowPoint(PointLatLng target, int zoomLevel, bool showPin)
+        {
+            point = target;
+            zoom = zoomLevel;
+            pin = showPin;
+            hasTarget = true;
+            if (ready) Move();
+            else LoadPage();
+        }
+
+        /// <summary>Ảnh phần bản đồ đang hiện, kèm ghim; null nếu bản đồ chưa vẽ được.</summary>
+        public async Task<Bitmap> CaptureAsync()
+        {
+            if (!ready) return null;
+            var result = await browser.EvaluateScriptAsPromiseAsync(MapWebPage.SnapshotScript, TimeSpan.FromSeconds(10));
+            var data = result.Success ? result.Result as string : null;
+            if (data == null) return null;
+            byte[] png = Convert.FromBase64String(data);
+            using (var stream = new MemoryStream(png))
+            using (var image = Image.FromStream(stream))
+                return new Bitmap(image);
+        }
+
+        protected override void OnHandleCreated(EventArgs e)
+        {
+            base.OnHandleCreated(e);
+            BeginInvoke((Action)LoadPage);
+        }
+
+        async void LoadPage()
+        {
+            if (!hasTarget || loading || ready || !IsHandleCreated) return;
+            string url = MapWebPage.Url(AppState.configs.mapServerUrl);
+            if (url == "") return;
+
+            loading = true;
+            ShowStatus(StaticPool.language == "en-US" ? "Loading map..." : "Đang tải bản đồ...");
+            try
+            {
+                var load = await browser.LoadUrlAsync(url);
+                if (IsDisposed) return;
+                if (load.Success)
+                {
+                    var result = await browser.EvaluateScriptAsPromiseAsync(MapWebPage.PrepareScript(Compact, Pickable));
+                    if (IsDisposed) return;
+                    ready = result.Success && Equals(result.Result, true);
+                }
+                if (ready) Move();
+                else ShowFailed();
+            }
+            catch (Exception ex)
+            {
+                AppLog.Add(LogType.Error, LogModule.UI, "Không mở được trang bản đồ", ex);
+                if (!IsDisposed) ShowFailed();
+            }
+            finally
+            {
+                loading = false;
+            }
+        }
+
+        async void Move()
+        {
+            try
+            {
+                await browser.EvaluateScriptAsPromiseAsync(MapWebPage.MoveScript(point, zoom, pin));
+                if (!IsDisposed) lblStatus.SendToBack();
+            }
+            catch (Exception ex)
+            {
+                AppLog.Add(LogType.Error, LogModule.UI, "Không đưa được bản đồ tới tọa độ", ex);
+                if (!IsDisposed) ShowFailed();
+            }
+        }
+
+        void ShowStatus(string text)
+        {
+            lblStatus.Text = text;
+            lblStatus.BringToFront();
+        }
+
+        void ShowFailed()
+        {
+            ShowStatus(StaticPool.language == "en-US" ? "Cannot load the map." : "Không tải được bản đồ.");
+        }
+
+        void Browser_JavascriptMessageReceived(object sender, JavascriptMessageReceivedEventArgs e)
+        {
+            var message = e.Message as string;
+            if (message == null || IsDisposed || !IsHandleCreated) return;
+            BeginInvoke((Action)(() => HandleMessage(message)));
+        }
+
+        void HandleMessage(string message)
+        {
+            if (message == MapWebPage.CloseMessage)
+            {
+                if (CloseRequested != null) CloseRequested();
+                return;
+            }
+            if (!message.StartsWith(MapWebPage.PickPrefix, StringComparison.Ordinal)) return;
+
+            var parts = message.Substring(MapWebPage.PickPrefix.Length).Split(',');
+            PointLatLng picked;
+            if (parts.Length == 2 && MapView.TryParsePoint(parts[0], parts[1], out picked) && PointPicked != null)
+                PointPicked(picked);
+        }
+    }
+}
