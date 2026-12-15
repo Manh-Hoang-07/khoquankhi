@@ -216,6 +216,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Face
                 }
                 rangeFrom = time.From;
                 rangeTo = time.To;
+                STM_KhaiThac_AnNinh.Core.Logging.ActivityLog.RecordReportView(this, rangeFrom, rangeTo);
             }
             try
             {

@@ -3,6 +3,7 @@ using System.Windows.Forms;
 using STM_Shared.Reports;
 using STM_KhaiThac_AnNinh.Core.Common;
 using STM_KhaiThac_AnNinh.Core.Security;
+using STM_KhaiThac_AnNinh.Core.Logging;
 
 namespace STM_KhaiThac_AnNinh.Core.Security
 {
@@ -59,6 +60,7 @@ namespace STM_KhaiThac_AnNinh.Core.Security
         public static bool Demand(string code)
         {
             if (Has(code)) return true;
+            ActivityLog.Record("auth", "permission.denied", "Không có quyền: " + Label(code), target: Label(code), permission: code, result: ActivityLog.Denied);
             MessageBox.Show(
                 (En ? "Your account does not have permission: " : "Tài khoản không có quyền: ") + Label(code),
                 En ? "Message" : "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);

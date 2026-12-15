@@ -167,6 +167,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Security
             }
             rangeFrom = time.From;
             rangeTo = time.To;
+            STM_KhaiThac_AnNinh.Core.Logging.ActivityLog.RecordReportView(this, rangeFrom, rangeTo);
             try
             {
                 loaiBaoCaoAnNinh = (LoaiCanhBaoAnNinh)cbxLoaiBaoCao.SelectedIndex;

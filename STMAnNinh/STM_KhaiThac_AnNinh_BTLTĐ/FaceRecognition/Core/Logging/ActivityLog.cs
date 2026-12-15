@@ -54,6 +54,40 @@ namespace STM_KhaiThac_AnNinh.Core.Logging
             }
         }
 
+        // Mở màn hình: bấm liên tiếp cùng một mục trong 2 giây chỉ ghi một dòng
+        static string lastScreen = "";
+        static DateTime lastScreenAt = DateTime.MinValue;
+
+        /// <summary>Ghi mở một màn hình chức năng (menu); permission = quyền cần có để vào (nếu biết).</summary>
+        public static void RecordScreen(string name, string permission = null)
+        {
+            if (string.IsNullOrWhiteSpace(name)) return;
+            name = name.Trim();
+            lock (startLock)
+            {
+                if (name == lastScreen && DateTime.Now - lastScreenAt < TimeSpan.FromSeconds(2)) return;
+                lastScreen = name;
+                lastScreenAt = DateTime.Now;
+            }
+            Record("screen", "screen.open", "Mở màn hình: " + name, target: name, permission: permission);
+        }
+
+        /// <summary>Ghi lần tìm / xem báo cáo trong form báo cáo (khoảng thời gian và bộ lọc đã chọn).</summary>
+        public static void RecordReportView(Form form, DateTime from, DateTime to, string permission = null, object filters = null)
+        {
+            string name = form != null && !string.IsNullOrWhiteSpace(form.Text) ? form.Text.Trim() : (form != null ? form.GetType().Name : "");
+            Record("report", "report.view",
+                "Xem báo cáo: " + name + " (" + from.ToString("dd/MM/yyyy HH:mm") + " - " + to.ToString("dd/MM/yyyy HH:mm") + ")",
+                target: name, permission: permission, detail: new { from = from, to = to, filters = filters });
+        }
+
+        /// <summary>Ghi xuất báo cáo ra file (gọi từ bộ xuất báo cáo dùng chung).</summary>
+        public static void RecordExport(string title, string format, int rows, string path)
+        {
+            Record("report", "report.export", "Xuất báo cáo: " + title + " (" + format + ", " + rows + " dòng)",
+                target: title, permission: "report.export", detail: new { format = format, rows = rows, file = path });
+        }
+
         // File cờ: có mặt = chương trình đang chạy. Lần khởi động sau còn thấy cờ nghĩa là lần trước không thoát bình thường
         // (tắt bằng Task Manager, mất điện, treo máy).
         static string RunningFlag

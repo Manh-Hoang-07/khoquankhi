@@ -254,6 +254,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Plate
                 // khoảng thời gian lấy từ bộ chọn thời gian mới
                 rangeFrom = time.From;
                 rangeTo = time.To;
+                STM_KhaiThac_AnNinh.Core.Logging.ActivityLog.RecordReportView(this, rangeFrom, rangeTo);
 
                 btnLayLaiDuLieu.Visible = false;
 

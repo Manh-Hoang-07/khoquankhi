@@ -91,6 +91,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Operations
 
                 searchFrom = dateFrom; searchTo = dateTo;
                 string keyword = (txtSearch.Text ?? "").Trim();
+                ActivityLog.RecordReportView(this, dateFrom, dateTo, PermissionGuard.SystemLogView, new { account = login, keyword = keyword });
                 exportConditions.Clear();
                 if (cbxUser.SelectedIndex > 0) exportConditions.Add(T("Tài khoản: ", "Account: ") + cbxUser.Text);
                 if (keyword != "") exportConditions.Add(T("Nội dung chứa: ", "Action contains: ") + keyword);

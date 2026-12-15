@@ -1119,6 +1119,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Main
                 
 
                 labelTitleChildForm.Text = currentBtn.Text.ToString();
+                ActivityLog.RecordScreen(currentBtn.Text);
             }
         }
 

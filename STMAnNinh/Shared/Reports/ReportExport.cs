@@ -43,6 +43,7 @@ namespace STM_Shared.Reports
                 case ExportFormat.Pdf: PdfExporter.Save(tables, path, progress); break;
                 default: SaveCsv(tables, path); break;
             }
+            try { ReportHost.Exported(tables.Count > 0 ? tables[0].Title : "", f, tables.Sum(t => t.Rows.Count), path); } catch { }
         }
 
         /// <summary>

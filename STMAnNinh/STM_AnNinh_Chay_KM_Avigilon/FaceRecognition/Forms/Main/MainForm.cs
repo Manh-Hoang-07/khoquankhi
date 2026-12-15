@@ -296,6 +296,7 @@ namespace STM_AnNinh.Forms.Main
                 iconCurrentChildForm.IconColor = color;
 
                 labelTitleChildForm.Text = currentBtn.Tag.ToString();
+                ActivityLog.RecordScreen(currentBtn.Tag.ToString());
             }
         }
 
