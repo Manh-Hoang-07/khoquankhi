@@ -40,6 +40,26 @@ namespace STM_AnNinh.Data.Repository
                 "values (@ComputerIp, @At, @LoginName, @FullName, @Description, '', @Module, @RoleCode, @RoleName, @Category, @Action, @Permission, @Target, @Result, @Detail)", e) > 0;
         }
 
+        /// <summary>Tìm nhật ký trong khoảng thời gian cho báo cáo; cột trả về đặt tên như báo cáo Khai thác (NgayGio, TenDangNhap, TenDayDu, MoTa, Module, RoleCode, RoleName, Category, Action, Permission, Target, Result, Detail). Điều kiện rỗng = bỏ qua.</summary>
+        public DataTable Search(System.DateTime from, System.DateTime to, string loginName, string keyword, bool desc, string roleCode = null, string category = null, string result = null)
+        {
+            var p = new Dictionary<string, object> { { "from", from }, { "to", to } };
+            string where = "";
+            bool cols = HasStructuredColumns();
+            if (!string.IsNullOrEmpty(loginName)) { where += " and login_name = @login"; p["login"] = loginName; }
+            if (!string.IsNullOrEmpty(keyword)) { where += " and (description ilike @kw" + (cols ? " or target ilike @kw or action ilike @kw" : "") + ")"; p["kw"] = "%" + keyword + "%"; }
+            if (cols)
+            {
+                if (!string.IsNullOrEmpty(roleCode)) { where += " and role_code = @role"; p["role"] = roleCode; }
+                if (!string.IsNullOrEmpty(category)) { where += " and category = @cat"; p["cat"] = category; }
+                if (!string.IsNullOrEmpty(result)) { where += " and result = @res"; p["res"] = result; }
+            }
+            string extra = cols
+                ? ", module as \"Module\", role_code as \"RoleCode\", role_name as \"RoleName\", category as \"Category\", action as \"Action\", permission as \"Permission\", target as \"Target\", result as \"Result\", detail as \"Detail\""
+                : ", null::text as \"Module\", null::text as \"RoleCode\", null::text as \"RoleName\", null::text as \"Category\", null::text as \"Action\", null::text as \"Permission\", null::text as \"Target\", null::text as \"Result\", null::text as \"Detail\"";
+            return Db.GetTable("select logged_at as \"NgayGio\", login_name as \"TenDangNhap\", full_name as \"TenDayDu\", description as \"MoTa\"" + extra + " from tbl_logs where logged_at >= @from and logged_at <= @to" + where + " order by logged_at " + (desc ? "desc" : "asc"), p);
+        }
+
         /// <summary>Xóa nhật ký cũ hơn số tháng giữ (NULL / &lt;= 0 = giữ mãi). Trả số dòng đã xóa.</summary>
         public int DeleteOlderThanMonths(int? months)
         {

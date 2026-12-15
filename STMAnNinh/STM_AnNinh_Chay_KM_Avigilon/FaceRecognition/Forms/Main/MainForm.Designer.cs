@@ -65,6 +65,7 @@ namespace STM_AnNinh.Forms.Main
             this.icbBaoCao = new FontAwesome.Sharp.IconButton();
             this.panelSubMenuBaoCao = new System.Windows.Forms.Panel();
             this.icbBC_ThongKe = new FontAwesome.Sharp.IconButton();
+            this.icbBC_NhatKy = new FontAwesome.Sharp.IconButton();
             this.icbBC_Anh = new FontAwesome.Sharp.IconButton();
             this.icbBC_SuKien = new FontAwesome.Sharp.IconButton();
             this.panelSubMenuDuLieu = new System.Windows.Forms.Panel();
@@ -123,6 +124,7 @@ namespace STM_AnNinh.Forms.Main
             this.miBC_SuKien = new System.Windows.Forms.ToolStripMenuItem();
             this.miBC_Anh = new System.Windows.Forms.ToolStripMenuItem();
             this.miBC_ThongKe = new System.Windows.Forms.ToolStripMenuItem();
+            this.miBC_NhatKy = new System.Windows.Forms.ToolStripMenuItem();
             this.msHelp = new System.Windows.Forms.ToolStripMenuItem();
             this.miHelp = new System.Windows.Forms.ToolStripMenuItem();
             this.miSupportOnline = new System.Windows.Forms.ToolStripMenuItem();
@@ -496,11 +498,36 @@ namespace STM_AnNinh.Forms.Main
             // panelSubMenuBaoCao
             // 
             this.panelSubMenuBaoCao.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(51)))), ((int)(((byte)(51)))), ((int)(((byte)(51)))));
+            this.panelSubMenuBaoCao.Controls.Add(this.icbBC_NhatKy);
             this.panelSubMenuBaoCao.Controls.Add(this.icbBC_ThongKe);
             this.panelSubMenuBaoCao.Controls.Add(this.icbBC_Anh);
             this.panelSubMenuBaoCao.Controls.Add(this.icbBC_SuKien);
             resources.ApplyResources(this.panelSubMenuBaoCao, "panelSubMenuBaoCao");
             this.panelSubMenuBaoCao.Name = "panelSubMenuBaoCao";
+            // 
+            // icbBC_NhatKy
+            // 
+            this.icbBC_NhatKy.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(51)))), ((int)(((byte)(51)))), ((int)(((byte)(51)))));
+            this.icbBC_NhatKy.Dock = System.Windows.Forms.DockStyle.Top;
+            this.icbBC_NhatKy.FlatAppearance.BorderSize = 0;
+            this.icbBC_NhatKy.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.icbBC_NhatKy.Font = new System.Drawing.Font("Arial", 10F, System.Drawing.FontStyle.Bold);
+            this.icbBC_NhatKy.ForeColor = System.Drawing.Color.White;
+            this.icbBC_NhatKy.IconChar = FontAwesome.Sharp.IconChar.ClockRotateLeft;
+            this.icbBC_NhatKy.IconColor = System.Drawing.Color.White;
+            this.icbBC_NhatKy.IconFont = FontAwesome.Sharp.IconFont.Auto;
+            this.icbBC_NhatKy.IconSize = 20;
+            this.icbBC_NhatKy.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.icbBC_NhatKy.Location = new System.Drawing.Point(0, 120);
+            this.icbBC_NhatKy.Name = "icbBC_NhatKy";
+            this.icbBC_NhatKy.Padding = new System.Windows.Forms.Padding(15, 0, 0, 0);
+            this.icbBC_NhatKy.Size = new System.Drawing.Size(230, 40);
+            this.icbBC_NhatKy.Tag = "Nhật ký hoạt động";
+            this.icbBC_NhatKy.Text = "   Nhật ký hoạt động";
+            this.icbBC_NhatKy.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.icbBC_NhatKy.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageBeforeText;
+            this.icbBC_NhatKy.UseVisualStyleBackColor = false;
+            this.icbBC_NhatKy.Click += new System.EventHandler(this.icbBC_NhatKy_Click);
             // 
             // icbBC_ThongKe
             // 
@@ -1041,7 +1068,8 @@ namespace STM_AnNinh.Forms.Main
             this.msReport.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] {
             this.miBC_SuKien,
             this.miBC_Anh,
-            this.miBC_ThongKe});
+            this.miBC_ThongKe,
+            this.miBC_NhatKy});
             this.msReport.Name = "msReport";
             resources.ApplyResources(this.msReport, "msReport");
             // 
@@ -1062,6 +1090,13 @@ namespace STM_AnNinh.Forms.Main
             this.miBC_ThongKe.Name = "miBC_ThongKe";
             resources.ApplyResources(this.miBC_ThongKe, "miBC_ThongKe");
             this.miBC_ThongKe.Click += new System.EventHandler(this.miBC_ThongKe_Click);
+            // 
+            // miBC_NhatKy
+            // 
+            this.miBC_NhatKy.Name = "miBC_NhatKy";
+            this.miBC_NhatKy.Size = new System.Drawing.Size(180, 22);
+            this.miBC_NhatKy.Text = "Nhật ký hoạt động";
+            this.miBC_NhatKy.Click += new System.EventHandler(this.miBC_NhatKy_Click);
             // 
             // msHelp
             // 
@@ -1447,6 +1482,7 @@ namespace STM_AnNinh.Forms.Main
         private System.Windows.Forms.ToolStripMenuItem miBC_SuKien;
         private System.Windows.Forms.ToolStripMenuItem miBC_Anh;
         private System.Windows.Forms.ToolStripMenuItem miBC_ThongKe;
+        private System.Windows.Forms.ToolStripMenuItem miBC_NhatKy;
         private System.Windows.Forms.ToolStripMenuItem msHelp;
         private System.Windows.Forms.ToolStripMenuItem miHelp;
         private System.Windows.Forms.ToolStripMenuItem miSupportOnline;
@@ -1480,6 +1516,7 @@ namespace STM_AnNinh.Forms.Main
         private System.Windows.Forms.Panel panelReportHost;
         private System.Windows.Forms.Panel panelSubMenuBaoCao;
         private FontAwesome.Sharp.IconButton icbBC_ThongKe;
+        private FontAwesome.Sharp.IconButton icbBC_NhatKy;
         private FontAwesome.Sharp.IconButton icbBC_Anh;
         private FontAwesome.Sharp.IconButton icbBC_SuKien;
         private System.Windows.Forms.Panel panel7;

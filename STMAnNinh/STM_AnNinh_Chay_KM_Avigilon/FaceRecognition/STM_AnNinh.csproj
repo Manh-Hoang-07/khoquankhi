@@ -809,6 +809,12 @@
     </Compile>
     <Compile Include="Core\Video\EventVideoPlayer.cs" />
     <Compile Include="Data\Repository\RecordingFileRepository.cs" />
+    <Compile Include="Forms\Reports\Common\ActivityLogReportForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\Reports\Common\ActivityLogReportForm.Designer.cs">
+      <DependentUpon>ActivityLogReportForm.cs</DependentUpon>
+    </Compile>
     <Compile Include="Forms\Reports\Common\StatisticsReportForm.cs">
       <SubType>Form</SubType>
     </Compile>
