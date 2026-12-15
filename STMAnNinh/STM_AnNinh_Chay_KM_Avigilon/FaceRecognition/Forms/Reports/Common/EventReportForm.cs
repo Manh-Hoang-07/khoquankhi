@@ -458,12 +458,12 @@ namespace STM_AnNinh.Forms.Reports.Common
         /// Form chi tiết của một sự kiện, dùng chung cho Báo cáo sự kiện và Báo cáo ảnh:
         /// biển số mở ThongTinBienSo, cảnh báo AI / khuôn mặt mở ThongTinChiTietCanhBao (xem, xử lý cảnh báo).
         /// </summary>
-        internal static void ShowDetail(IWin32Window owner, EventItem e)
+        internal static void ShowDetail(IWin32Window owner, EventItem e, bool allowTrace = true)
         {
             if (e == null) return;
             if (e.Kind == SourceKind.Plate)
             {
-                OpenPlateDetail(owner, e);
+                OpenPlateDetail(owner, e, allowTrace);
                 return;
             }
             using (var f = new ThongTinChiTietCanhBao
@@ -472,7 +472,8 @@ namespace STM_AnNinh.Forms.Reports.Common
                 tblTenBang = e.Kind == SourceKind.Face ? EventTables.Face : EventTables.Events,
                 loaiBaoCao = DetailFormType(e),
                 dtEvent = e.Time,
-                fileAnhAI = e.ImagePath
+                fileAnhAI = e.ImagePath,
+                AllowTrace = allowTrace
             })
             {
                 f.ShowDialog(owner);
@@ -480,7 +481,7 @@ namespace STM_AnNinh.Forms.Reports.Common
         }
 
         /// <summary>Mở form chi tiết biển số có sẵn (ThongTinBienSo) cho một sự kiện biển số của báo cáo.</summary>
-        static void OpenPlateDetail(IWin32Window owner, EventItem e)
+        static void OpenPlateDetail(IWin32Window owner, EventItem e, bool allowTrace)
         {
             var d = e.PlateDoc;
             if (d == null) return;
@@ -515,7 +516,7 @@ namespace STM_AnNinh.Forms.Reports.Common
                 RecPhuongTien = ParseRect(d.RecPhuongTien),
                 RecBienSo = ParseRect(d.RecBienSo),
             };
-            using (var f = new ThongTinBienSo())
+            using (var f = new ThongTinBienSo { AllowTrace = allowTrace })
             {
                 f.ObjectBS = kq;
                 f.ShowDialog(owner);

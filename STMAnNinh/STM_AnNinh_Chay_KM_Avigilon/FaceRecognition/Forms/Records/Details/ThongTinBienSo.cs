@@ -16,6 +16,8 @@ using STM_AnNinh.Forms.Records.Alerts;
 using STM_AnNinh.Forms.Reports.Common;
 using STM_AnNinh.Core.Common;
 using STM_AnNinh.Core.Logging;
+using STM_AnNinh.Core.Tracing;
+using STM_AnNinh.Forms.Tracing;
 using STM_AnNinh.Core.Security;
 using STM_AnNinh.Core.Services;
 using STM_AnNinh.Core.Imaging;
@@ -27,6 +29,10 @@ namespace STM_AnNinh.Forms.Records.Details
         public string MaUID = Ulid.NewUlid().ToString();
         public bool isDaLuuUIDLanDau = false;
         public Int64 countLapLai = 0;
+
+        /// <summary>false khi mở từ màn hình hành trình: không truy vết lồng nhau.</summary>
+        public bool AllowTrace = true;
+        bool tracing; // đang truy vết: cửa sổ cảnh báo không tự đóng
 
         private KetQuaObjectAI objectBS = null;
         public KetQuaObjectAI ObjectBS
@@ -58,6 +64,7 @@ namespace STM_AnNinh.Forms.Records.Details
             btnXacNhanXuLy.Text = "Confirm";
             btnCopyAnh.Text = "Save image";
             btnAdd.Text = "Add to list";
+            btnTrace.Text = "Trace";
             lblThoiGianKey.Text = "Time";
             lblLoaiXeKey.Text = "Vehicle type";
             lblMauBienKey.Text = "Plate color";
@@ -99,6 +106,7 @@ namespace STM_AnNinh.Forms.Records.Details
             // (xe đi qua lần nữa), và biển đọc sai định dạng thì sửa được trong form đăng ký
             bool canAdd = !objectBS.IsDoiChieuOK && !string.IsNullOrWhiteSpace(objectBS.BienSo);
             btnAdd.Visible = canAdd;
+            btnTrace.Visible = AllowTrace && !string.IsNullOrWhiteSpace(objectBS.BienSo) && AccessManager.Can("event_report.view");
 
             ShowVehicle();
 
@@ -229,7 +237,30 @@ namespace STM_AnNinh.Forms.Records.Details
             }
         }
 
+        private async void btnTrace_Click(object sender, EventArgs e)
+        {
+            // người dùng đang thao tác: thôi đếm ngược tự đóng
+            timerAutoClose.Stop();
+            lblTime.Visible = false;
+            string plate = objectBS.BienSo; // cửa sổ cảnh báo có thể đổi sang sự kiện khác trong lúc đang tìm
+            tracing = true;
+            try
+            {
+                await frmTraceRange.OpenTrace(this, btnTrace, objectBS.EventDateTime, plate, (from, to) => TraceService.FindPlate(plate, from, to));
+            }
+            finally
+            {
+                tracing = false;
+            }
+        }
+
         private void timerAutoClose_Tick(object sender, EventArgs e)
+        {
+            if (tracing) return;
+            TickAutoClose();
+        }
+
+        void TickAutoClose()
         {
             if (countDemNguoc > 0)
             {

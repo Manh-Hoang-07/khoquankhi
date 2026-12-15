@@ -14,6 +14,8 @@ using STM_AnNinh.Forms.Records.Alerts;
 using STM_AnNinh.Core.Common;
 using STM_AnNinh.Models.Settings;
 using STM_AnNinh.Core.Logging;
+using STM_AnNinh.Core.Tracing;
+using STM_AnNinh.Forms.Tracing;
 using STM_AnNinh.Core.Security;
 using STM_AnNinh.Core.Services;
 using STM_AnNinh.Core.Imaging;
@@ -42,6 +44,7 @@ namespace STM_AnNinh.Forms.Records.Details
         public ThongTinKhuonMatGiong()
         {
             InitializeComponent();
+            btnTrace.Visible = AccessManager.Can("event_report.view");
         }
 
         private void ThongTinKhuonMatGiong_Load(object sender, EventArgs e)
@@ -195,6 +198,15 @@ namespace STM_AnNinh.Forms.Records.Details
                 frm.CurrentImage = picAnhDoiTuong.Image;
                 frm.ShowDialog();
             }
+        }
+
+        private async void btnTrace_Click(object sender, EventArgs e)
+        {
+            // người dùng đang thao tác: thôi đếm ngược tự đóng
+            timer1.Stop();
+            lblTime.Visible = false;
+            long eventId = objectKM.IdEvent;
+            await frmTraceRange.OpenTrace(this, btnTrace, objectKM.EventDateTime, objectKM.TenDoiTuong, (from, to) => TraceService.FindPerson(eventId, from, to));
         }
 
         private void btnCopyAnh_Click(object sender, EventArgs e)

@@ -12,6 +12,8 @@ using STM_AnNinh.Forms.Main;
 using STM_AnNinh.Forms.Records.Alerts;
 using STM_AnNinh.Core.Common;
 using STM_AnNinh.Core.Logging;
+using STM_AnNinh.Core.Tracing;
+using STM_AnNinh.Forms.Tracing;
 using STM_AnNinh.Core.Security;
 using STM_AnNinh.Core.Imaging;
 
@@ -37,6 +39,9 @@ namespace STM_AnNinh.Forms.Records.Details
         string tenCam = "";
         string recodingPath = "";
 
+        /// <summary>false khi mở từ màn hình hành trình: không truy vết lồng nhau.</summary>
+        public bool AllowTrace = true;
+
         public ThongTinChiTietCanhBao()
         {
             InitializeComponent();
@@ -50,6 +55,7 @@ namespace STM_AnNinh.Forms.Records.Details
             if (!ReportText.En) return;
             Text = "Security event";
             btnVideo.Text = "Video";
+            btnTrace.Text = "Trace";
             btnXacNhanXuLy.Text = "Confirm";
             btnCopyAnh.Text = "Save image";
             lblThoiGianKey.Text = "Time";
@@ -58,6 +64,12 @@ namespace STM_AnNinh.Forms.Records.Details
             lblGpsKey.Text = "GPS";
             lblTrangThaiKey.Text = "Status";
             lblNoteKey.Text = "Note";
+        }
+
+        private async void btnTrace_Click(object sender, EventArgs e)
+        {
+            long eventId = IDEvent;
+            await frmTraceRange.OpenTrace(this, btnTrace, dtEvent, lblTen.Text, (from, to) => TraceService.FindPerson(eventId, from, to));
         }
 
         private async void ThongTinDoiTuong_Load(object sender, EventArgs e)
@@ -136,6 +148,7 @@ namespace STM_AnNinh.Forms.Records.Details
                 lblTen.Text = matched && name != "" ? name : ReportText.T("Người lạ", "Unknown");
                 lblMaDoiTuong.Text = Or(matched ? Text_(row, "employee_code") : "");
                 lblDonVi.Text = Or(matched ? Text_(row, "department") : "");
+                btnTrace.Visible = AllowTrace && matched && AccessManager.Can("event_report.view");
             }
             else if (loaiBaoCao == 5 || loaiBaoCao == 7)
             {

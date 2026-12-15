@@ -59,6 +59,7 @@
             this.picKhuonMatTemp = new System.Windows.Forms.PictureBox();
             this.lblNgayGio = new System.Windows.Forms.Label();
             this.btnCopyAnh = new System.Windows.Forms.Button();
+            this.btnTrace = new System.Windows.Forms.Button();
             this.saveFileDialog1 = new System.Windows.Forms.SaveFileDialog();
             this.btnDoiAnhGomNhom = new System.Windows.Forms.Button();
             this.lblTime = new System.Windows.Forms.Label();
@@ -294,6 +295,15 @@
             this.btnCopyAnh.Tag = "Save";
             this.btnCopyAnh.Click += new System.EventHandler(this.btnCopyAnh_Click);
             // 
+            // btnTrace
+            // 
+            resources.ApplyResources(this.btnTrace, "btnTrace");
+            this.btnTrace.Name = "btnTrace";
+            this.btnTrace.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.btnTrace.FlatStyle = System.Windows.Forms.FlatStyle.Standard;
+            this.btnTrace.UseVisualStyleBackColor = true;
+            this.btnTrace.Click += new System.EventHandler(this.btnTrace_Click);
+            // 
             // saveFileDialog1
             // 
             resources.ApplyResources(this.saveFileDialog1, "saveFileDialog1");
@@ -439,6 +449,7 @@
             // 
             resources.ApplyResources(this, "$this");
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.None;
+            this.Controls.Add(this.btnTrace);
             this.Controls.Add(this.btnDoiAnhGomNhom);
             this.Controls.Add(this.btnCopyAnh);
             this.Controls.Add(this.lblNgayGio);
@@ -471,6 +482,7 @@
         private System.Windows.Forms.PictureBox picKhuonMatTemp;
         private System.Windows.Forms.Label lblNgayGio;
         private System.Windows.Forms.Button btnCopyAnh;
+        private System.Windows.Forms.Button btnTrace;
         private System.Windows.Forms.SaveFileDialog saveFileDialog1;
         private System.Windows.Forms.FlowLayoutPanel flowLayoutPanel1;
         private System.Windows.Forms.Button btnDoiAnhGomNhom;

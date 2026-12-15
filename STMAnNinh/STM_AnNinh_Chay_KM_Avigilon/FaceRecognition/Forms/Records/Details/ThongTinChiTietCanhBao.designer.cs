@@ -52,6 +52,7 @@
             this.btnVideo = new STM_AnNinh.Controls.Common.RoundButton();
             this.btnXacNhanXuLy = new STM_AnNinh.Controls.Common.RoundButton();
             this.btnCopyAnh = new STM_AnNinh.Controls.Common.RoundButton();
+            this.btnTrace = new STM_AnNinh.Controls.Common.RoundButton();
             this.picAnhToanCanh = new STM_AnNinh.Controls.Reports.ZoomPictureBox();
             this.panelImage = new System.Windows.Forms.Panel();
             this.saveFileDialog1 = new System.Windows.Forms.SaveFileDialog();
@@ -102,15 +103,17 @@
             // panelTop
             // 
             this.panelTop.BackColor = System.Drawing.Color.White;
-            this.panelTop.ColumnCount = 4;
+            this.panelTop.ColumnCount = 5;
             this.panelTop.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 100F));
             this.panelTop.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle());
             this.panelTop.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle());
             this.panelTop.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle());
+            this.panelTop.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle());
             this.panelTop.Controls.Add(this.lblTieuDe, 0, 0);
-            this.panelTop.Controls.Add(this.btnVideo, 1, 0);
-            this.panelTop.Controls.Add(this.btnXacNhanXuLy, 2, 0);
-            this.panelTop.Controls.Add(this.btnCopyAnh, 3, 0);
+            this.panelTop.Controls.Add(this.btnTrace, 1, 0);
+            this.panelTop.Controls.Add(this.btnVideo, 2, 0);
+            this.panelTop.Controls.Add(this.btnXacNhanXuLy, 3, 0);
+            this.panelTop.Controls.Add(this.btnCopyAnh, 4, 0);
             this.panelTop.Dock = System.Windows.Forms.DockStyle.Top;
             this.panelTop.Padding = new System.Windows.Forms.Padding(14, 9, 14, 9);
             this.panelTop.RowCount = 1;
@@ -525,6 +528,30 @@
             this.btnCopyAnh.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageBeforeText;
             this.btnCopyAnh.UseVisualStyleBackColor = false;
             this.btnCopyAnh.Click += new System.EventHandler(this.btnCopyAnh_Click);
+            //
+            // btnTrace
+            //
+            this.btnTrace.BackColor = System.Drawing.Color.White;
+            this.btnTrace.BorderColor = System.Drawing.Color.FromArgb(214, 220, 228);
+            this.btnTrace.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btnTrace.FlatAppearance.BorderSize = 0;
+            this.btnTrace.FlatAppearance.MouseOverBackColor = System.Drawing.Color.FromArgb(232, 240, 251);
+            this.btnTrace.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnTrace.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
+            this.btnTrace.ForeColor = System.Drawing.Color.FromArgb(30, 36, 44);
+            this.btnTrace.IconChar = FontAwesome.Sharp.IconChar.Route;
+            this.btnTrace.IconColor = System.Drawing.Color.FromArgb(0, 79, 159);
+            this.btnTrace.IconFont = FontAwesome.Sharp.IconFont.Auto;
+            this.btnTrace.IconSize = 18;
+            this.btnTrace.Margin = new System.Windows.Forms.Padding(8, 0, 0, 0);
+            this.btnTrace.Name = "btnTrace";
+            this.btnTrace.Size = new System.Drawing.Size(116, 38);
+            this.btnTrace.TabIndex = 6;
+            this.btnTrace.Text = "Truy vết";
+            this.btnTrace.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageBeforeText;
+            this.btnTrace.UseVisualStyleBackColor = false;
+            this.btnTrace.Visible = false;
+            this.btnTrace.Click += new System.EventHandler(this.btnTrace_Click);
             this.btnCopyAnh.Name = "btnCopyAnh";
             // 
             // picAnhToanCanh
@@ -620,6 +647,7 @@
         private STM_AnNinh.Controls.Common.RoundButton btnVideo;
         private STM_AnNinh.Controls.Common.RoundButton btnXacNhanXuLy;
         private STM_AnNinh.Controls.Common.RoundButton btnCopyAnh;
+        private STM_AnNinh.Controls.Common.RoundButton btnTrace;
         private STM_AnNinh.Controls.Reports.ZoomPictureBox picAnhToanCanh;
         private System.Windows.Forms.Panel panelImage;
         private System.Windows.Forms.SaveFileDialog saveFileDialog1;

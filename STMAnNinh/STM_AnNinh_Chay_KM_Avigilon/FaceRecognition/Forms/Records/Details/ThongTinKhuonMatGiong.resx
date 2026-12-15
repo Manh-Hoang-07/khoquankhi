@@ -1341,4 +1341,28 @@
   <metadata name="saveFileDialog1.TrayLocation" type="System.Drawing.Point, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a">
     <value>17, 17</value>
   </metadata>
+  <data name="btnTrace.Location" type="System.Drawing.Point, System.Drawing">
+    <value>640, 1</value>
+  </data>
+  <data name="btnTrace.Size" type="System.Drawing.Size, System.Drawing">
+    <value>80, 29</value>
+  </data>
+  <data name="btnTrace.TabIndex" type="System.Int32, mscorlib">
+    <value>271</value>
+  </data>
+  <data name="btnTrace.Text" xml:space="preserve">
+    <value>Truy vết</value>
+  </data>
+  <data name="&gt;&gt;btnTrace.Name" xml:space="preserve">
+    <value>btnTrace</value>
+  </data>
+  <data name="&gt;&gt;btnTrace.Type" xml:space="preserve">
+    <value>System.Windows.Forms.Button, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="&gt;&gt;btnTrace.Parent" xml:space="preserve">
+    <value>$this</value>
+  </data>
+  <data name="&gt;&gt;btnTrace.ZOrder" xml:space="preserve">
+    <value>0</value>
+  </data>
 </root>

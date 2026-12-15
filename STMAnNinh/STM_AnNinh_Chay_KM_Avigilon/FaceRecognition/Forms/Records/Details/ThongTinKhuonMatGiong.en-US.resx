@@ -295,4 +295,10 @@
   <data name="$this.Text" xml:space="preserve">
     <value>Face information matches</value>
   </data>
+  <data name="btnTrace.Location" type="System.Drawing.Point, System.Drawing">
+    <value>604, 1</value>
+  </data>
+  <data name="btnTrace.Text" xml:space="preserve">
+    <value>Trace</value>
+  </data>
 </root>

@@ -110,7 +110,7 @@ namespace STM_AnNinh.Forms.Tracing
         {
             try
             {
-                if (index >= 0 && index < items.Count) EventReportForm.ShowDetail(this, items[index]);
+                if (index >= 0 && index < items.Count) EventReportForm.ShowDetail(this, items[index], false);
             }
             catch (Exception ex)
             {
