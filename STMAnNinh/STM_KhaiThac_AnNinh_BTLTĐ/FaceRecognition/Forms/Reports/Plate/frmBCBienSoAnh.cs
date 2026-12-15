@@ -33,9 +33,15 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Plate
         public frmBCBienSoAnh()
         {
             InitializeComponent();
+            // 0 tất cả, 1 cảnh báo, 2 không cảnh báo, 3 đã xóa
+            cbxHienThi_BS.Items.AddRange(new object[] {
+                ReportText.T("Tất cả biển số", "All plates"), ReportText.T("Cảnh báo", "Alerts"),
+                ReportText.T("Không cảnh báo", "No alert"), ReportText.T("Biển số đã xóa", "Deleted plates") });
+            FillPlateFormats();
             STM_KhaiThac_AnNinh.Controls.Reports.ReportUi.FitHeight(panelFilter, flowFilter);
             STM_KhaiThac_AnNinh.Controls.Reports.ReportUi.BindSortButton(btnSort, menuSort, cbxSapXep);
             Lang.Apply(this);
+            lblPlateFormat.Text = ReportText.T("Định dạng biển", "Plate format");
             Text = ReportText.T("Báo cáo ảnh biển số", "License plate photo report");
             lblTieuDe.Text = ReportText.T("Danh sách ảnh biển số", "License plate photos");
 
@@ -157,64 +163,26 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Plate
                 #endregion
 
                 #region Chọn Hiển thị 
-                if (cbxHienThi_BS.SelectedIndex == 0)//tat ca
-                {
-                    xacNhanXoa = "false";
-                    chonIsDoiChieuThanhCong_BS = "";
-                }
-                else if (cbxHienThi_BS.SelectedIndex == 1)//canh bao
-                {
-                    xacNhanXoa = "false";
-                    chonIsDoiChieuThanhCong_BS = "true";
-                }
-                else if (cbxHienThi_BS.SelectedIndex == 2)//khong canh bao
-                {
-                    xacNhanXoa = "false";
-                    chonIsDoiChieuThanhCong_BS = "false";
-                }
-                else if (cbxHienThi_BS.SelectedIndex == 3)//khong canh bao
-                {
-                    xacNhanXoa = "true";
-                    chonIsDoiChieuThanhCong_BS = "";
-                }
-                else if (cbxHienThi_BS.SelectedIndex == 4)//khong canh bao
-                {
-                    xacNhanXoa = "";
-                    chonIsDoiChieuThanhCong_BS = "";
-                }
                 switch (cbxHienThi_BS.SelectedIndex)
                 {
                     case 0:
                         xacNhanXoa = "false";
                         chonIsDoiChieuThanhCong_BS = "";
-                        chonIsDungDinhDang_BS = "true";
                         break;
                     case 1:
                         xacNhanXoa = "false";
                         chonIsDoiChieuThanhCong_BS = "true";
-                        chonIsDungDinhDang_BS = "true";
                         break;
                     case 2:
                         xacNhanXoa = "false";
                         chonIsDoiChieuThanhCong_BS = "false";
-                        chonIsDungDinhDang_BS = "true";
                         break;
-                    case 3:
-                        xacNhanXoa = "false";
-                        chonIsDoiChieuThanhCong_BS = "";
-                        chonIsDungDinhDang_BS = "false";
-                        break;
-                    case 4:
+                    case DeletedViewIndex:
                         xacNhanXoa = "true";
                         chonIsDoiChieuThanhCong_BS = "";
-                        chonIsDungDinhDang_BS = "";
-                        break;
-                    case 5:
-                        xacNhanXoa = "false";
-                        chonIsDoiChieuThanhCong_BS = "";
-                        chonIsDungDinhDang_BS = "";
                         break;
                 }
+                chonIsDungDinhDang_BS = PlateFormatQuery;
 
 
                 #endregion
@@ -498,6 +466,34 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Plate
             catch (Exception ex)
             {
                 AppLog.Add(LogType.Error, LogModule.UI, "Lỗi trong btnRunReport_Click", ex);
+            }
+        }
+
+        const int DeletedViewIndex = 3;     // vị trí mục "Biển số đã xóa" trong ô Hiển thị
+        bool deletedView;   // đang xem "Biển số đã xóa"
+
+        /// <summary>Xe lặp lại (tự xóa) không được đánh dấu đúng định dạng, nên xem biển đã xóa thì mặc định lấy mọi định dạng.</summary>
+        private void cbxHienThi_BS_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            bool deleted = cbxHienThi_BS.SelectedIndex == DeletedViewIndex;
+            if (deleted == deletedView || cbxPlateFormat.Items.Count == 0) return;
+            deletedView = deleted;
+            cbxPlateFormat.SelectedIndex = Array.IndexOf(PlateCodes.PlateFormatChoices, deleted ? (bool?)null : true);
+        }
+
+        void FillPlateFormats()
+        {
+            foreach (var v in PlateCodes.PlateFormatChoices) cbxPlateFormat.Items.Add(PlateCodes.PlateFormatName(v));
+            cbxPlateFormat.SelectedIndex = 0;
+        }
+
+        /// <summary>Giá trị lọc theo trường isDungDinhDangBS; rỗng = tất cả.</summary>
+        string PlateFormatQuery
+        {
+            get
+            {
+                bool? valid = PlateCodes.PlateFormatChoices[Math.Max(0, cbxPlateFormat.SelectedIndex)];
+                return valid == null ? "" : valid.Value ? "true" : "false";
             }
         }
 

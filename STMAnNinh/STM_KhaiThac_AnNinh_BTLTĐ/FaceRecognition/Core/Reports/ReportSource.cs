@@ -123,6 +123,8 @@ namespace STM_KhaiThac_AnNinh.Core.Reports
         public string VehicleTypeName;
         /// <summary>Màu biển: 0 trắng, 1 xanh, 2 đỏ, 3 vàng; null = tất cả.</summary>
         public int? PlateColor;
+        /// <summary>Định dạng biển số (cờ IsDungDinhDangBS lúc ghi): true = đúng (mặc định), false = sai; null = tất cả.</summary>
+        public bool? PlateFormatValid = true;
 
         public bool NewestFirst = true;
 
@@ -140,6 +142,7 @@ namespace STM_KhaiThac_AnNinh.Core.Reports
                 if (!string.IsNullOrWhiteSpace(PlateText)) lines.Add(ReportText.T("Biển số chứa: ", "Plate contains: ") + PlateText.Trim());
                 if (VehicleTypes != null && VehicleTypes.Length > 0) lines.Add(ReportText.T("Loại xe: ", "Vehicle type: ") + VehicleTypeName);
                 if (PlateColor.HasValue) lines.Add(ReportText.T("Màu biển: ", "Plate color: ") + PlateCodes.PlateColorName(PlateColor.Value));
+                lines.Add(ReportText.T("Định dạng biển số: ", "Plate format: ") + PlateCodes.PlateFormatName(PlateFormatValid));
             }
             return lines;
         }
@@ -148,6 +151,15 @@ namespace STM_KhaiThac_AnNinh.Core.Reports
     /// <summary>Tên hiển thị cho các mã lưu trong sự kiện biển số.</summary>
     public static class PlateCodes
     {
+        /// <summary>Các lựa chọn của ô "Định dạng biển" theo thứ tự hiển thị; mục đầu là mặc định.</summary>
+        public static readonly bool?[] PlateFormatChoices = { true, false, null };
+
+        public static string PlateFormatName(bool? valid)
+        {
+            if (valid == null) return ReportText.T("Tất cả", "All");
+            return valid.Value ? ReportText.T("Đúng định dạng", "Valid") : ReportText.T("Sai định dạng", "Invalid");
+        }
+
         public static string PlateColorName(int code)
         {
             switch (code)

@@ -236,9 +236,6 @@
   <data name="&gt;&gt;TimeColumn.Name" xml:space="preserve">
     <value>TimeColumn</value>
   </data>
-  <data name="cbxHienThi_BS.Items5" xml:space="preserve">
-    <value>Biển số toàn bộ</value>
-  </data>
   <data name="btnLast.ImageTransparentColor" type="System.Drawing.Color, System.Drawing">
     <value>Magenta</value>
   </data>
@@ -366,9 +363,6 @@
   <data name="&gt;&gt;GioColumn.Type" xml:space="preserve">
     <value>System.Windows.Forms.DataGridViewTextBoxColumn, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
-  <data name="cbxHienThi_BS.Items1" xml:space="preserve">
-    <value>Có cảnh báo</value>
-  </data>
   <data name="&gt;&gt;label9.ZOrder" xml:space="preserve">
     <value>8</value>
   </data>
@@ -434,9 +428,6 @@
   </data>
   <data name="dateTimeFull.Visible" type="System.Boolean, mscorlib">
     <value>False</value>
-  </data>
-  <data name="cbxHienThi_BS.Items3" xml:space="preserve">
-    <value>Biến số lưu tạm</value>
   </data>
   <data name="&gt;&gt;$this.Name" xml:space="preserve">
     <value>frmBCBienSoAnh</value>
@@ -735,9 +726,6 @@
   <data name="toolStripButton1.Text" xml:space="preserve">
     <value>1</value>
   </data>
-  <data name="cbxHienThi_BS.Items" xml:space="preserve">
-    <value>Tất cả biển số</value>
-  </data>
   <data name="cbxMauXe.Items3" xml:space="preserve">
     <value>Xám</value>
   </data>
@@ -896,9 +884,6 @@
   </data>
   <data name="btnFind.Text" xml:space="preserve">
     <value>Tìm kiếm</value>
-  </data>
-  <data name="cbxHienThi_BS.Items4" xml:space="preserve">
-    <value>Biển số toàn bộ</value>
   </data>
   <data name="$this.Font" type="System.Drawing.Font, System.Drawing">
     <value>Arial, 10pt</value>
@@ -1076,9 +1061,6 @@
   </data>
   <data name="toolStripButton4.Size" type="System.Drawing.Size, System.Drawing">
     <value>23, 22</value>
-  </data>
-  <data name="cbxHienThi_BS.Items2" xml:space="preserve">
-    <value>Không cảnh báo</value>
   </data>
   <data name="&gt;&gt;TimeColumn.Type" xml:space="preserve">
     <value>System.Windows.Forms.DataGridViewTextBoxColumn, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>

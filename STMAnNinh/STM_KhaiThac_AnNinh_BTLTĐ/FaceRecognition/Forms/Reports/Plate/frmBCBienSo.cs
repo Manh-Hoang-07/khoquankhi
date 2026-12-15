@@ -112,10 +112,11 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Plate
                                          T("Xanh lá", "Green"), T("Xanh lơ", "Cyan"), T("Nâu", "Brown"), T("Nâu nhạt", "Beige"), T("Đỏ rượu vang", "Bordeaux"),
                                          T("Vàng", "Yellow"), T("Cam", "Orange"), T("Tím", "Purple"), T("Hồng", "Pink") })
                 cbxMauXe.Items.Add(s);
-            // 0 tất cả, 1 cảnh báo, 2 không cảnh báo, 3 lưu tạm (sai định dạng), 4 đã xóa, 5 toàn bộ kể cả lưu tạm
-            foreach (string s in new[] { T("Tất cả biển số", "All plates"), T("Cảnh báo", "Alerts"), T("Không cảnh báo", "No alert"), T("Biển số lưu tạm", "Temporary plates"),
-                                         T("Biển số đã xóa", "Deleted plates"), T("Biển số toàn bộ", "Everything") })
+            // 0 tất cả, 1 cảnh báo, 2 không cảnh báo, 3 đã xóa (đúng / sai định dạng chọn ở ô "Định dạng biển")
+            foreach (string s in new[] { T("Tất cả biển số", "All plates"), T("Cảnh báo", "Alerts"), T("Không cảnh báo", "No alert"),
+                                         T("Biển số đã xóa", "Deleted plates") })
                 cbxHienThi_BS.Items.Add(s);
+            FillPlateFormats();
             foreach (string s in new[] { T("Mới nhất trước", "Newest first"), T("Cũ nhất trước", "Oldest first") })
                 cbxSapXep_BS.Items.Add(s);
         }
@@ -125,7 +126,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Plate
             if (!En) return;
             Text = "License plate event report";
             label7.Text = "Camera"; label6.Text = "Plate"; label10.Text = "Vehicle"; label1.Text = "Plate color"; label2.Text = "Vehicle color";
-            label11.Text = "Show"; label4.Text = "Sort";
+            label11.Text = "Show"; lblPlateFormat.Text = "Plate format"; label4.Text = "Sort";
             STM_KhaiThac_AnNinh.Controls.Common.AppTheme.SetPlaceholder(txtBienSo, "e.g. 29A*123");
             btnFind.Text = "Search"; btnXuatExcell.Text = "Export Excel"; btnPDF.Text = "Export PDF";
             btnHienChonTracking.Text = "Select tracking"; btnLayLaiDuLieu.Text = "Restore data";
@@ -378,43 +379,28 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Plate
                 #endregion
 
                 #region Chọn hiển thị
-                // Lọc biển số theo các điều kiện
-                // 0-Tất cả biển số; 1-Cảnh báo; 2-Không cảnh báo; 3-Biến số lưu tạm
+                // 0-Tất cả biển số; 1-Cảnh báo; 2-Không cảnh báo; 3-Đã xóa
                 switch (cbxHienThi_BS.SelectedIndex)
                 {
                     case 0:
                         xacNhanXoa = "false";
                         isDoiChieuThanhCong = "";
-                        isDungDinhDangBS = "true";
                         break;
                     case 1:
                         xacNhanXoa = "false";
                         isDoiChieuThanhCong = "true";
-                        isDungDinhDangBS = "true";
                         break;
                     case 2:
                         xacNhanXoa = "false";
                         isDoiChieuThanhCong = "false";
-                        isDungDinhDangBS = "true";
                         break;
-                    case 3:
-                        xacNhanXoa = "false";
-                        isDoiChieuThanhCong = "";
-                        isDungDinhDangBS = "false";
-                        break;
-                    case 4:
+                    case DeletedViewIndex:
                         xacNhanXoa = "true";
                         isDoiChieuThanhCong = "";
-                        isDungDinhDangBS = "";
-                        btnLayLaiDuLieu.Visible = true;
-                        break;
-                    case 5:
-                        xacNhanXoa = "false";
-                        isDoiChieuThanhCong = "";
-                        isDungDinhDangBS = "";
                         btnLayLaiDuLieu.Visible = true;
                         break;
                 }
+                isDungDinhDangBS = PlateFormatQuery;
 
                 #endregion
 
@@ -567,6 +553,34 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Plate
         List<IHit<BienSoLuuES>> trangHienTai = new List<IHit<BienSoLuuES>>();
         int viTriDauTrang = 0;                                 // số thứ tự (từ 0) của dòng đầu trang đang hiển thị
         int phienTimKiem = 0;                                  // tăng mỗi lần tìm: bỏ kết quả lật trang của lần tìm cũ
+
+        const int DeletedViewIndex = 3;     // vị trí mục "Biển số đã xóa" trong ô Hiển thị
+        bool deletedView;   // đang xem "Biển số đã xóa"
+
+        /// <summary>Xe lặp lại (tự xóa) không được đánh dấu đúng định dạng, nên xem biển đã xóa thì mặc định lấy mọi định dạng.</summary>
+        private void cbxHienThi_BS_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            bool deleted = cbxHienThi_BS.SelectedIndex == DeletedViewIndex;
+            if (deleted == deletedView || cbxPlateFormat.Items.Count == 0) return;
+            deletedView = deleted;
+            cbxPlateFormat.SelectedIndex = Array.IndexOf(PlateCodes.PlateFormatChoices, deleted ? (bool?)null : true);
+        }
+
+        void FillPlateFormats()
+        {
+            foreach (var v in PlateCodes.PlateFormatChoices) cbxPlateFormat.Items.Add(PlateCodes.PlateFormatName(v));
+            cbxPlateFormat.SelectedIndex = 0;
+        }
+
+        /// <summary>Giá trị lọc theo trường isDungDinhDangBS; rỗng = tất cả.</summary>
+        string PlateFormatQuery
+        {
+            get
+            {
+                bool? valid = PlateCodes.PlateFormatChoices[Math.Max(0, cbxPlateFormat.SelectedIndex)];
+                return valid == null ? "" : valid.Value ? "true" : "false";
+            }
+        }
 
         /// <summary>Câu truy vấn theo điều kiện đang chọn (chụp giá trị lúc gọi, dùng lại cho mọi trang và xuất Excel).</summary>
         private Func<QueryContainerDescriptor<BienSoLuuES>, QueryContainer> TaoTruyVan()

@@ -56,6 +56,8 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Common
             cbxPlateColor.Items.Add(ReportText.T("Tất cả", "All"));
             for (int c = 0; c <= 3; c++) cbxPlateColor.Items.Add(PlateCodes.PlateColorName(c));
             cbxPlateColor.SelectedIndex = 0;
+            foreach (var v in PlateCodes.PlateFormatChoices) cbxPlateFormat.Items.Add(PlateCodes.PlateFormatName(v));
+            cbxPlateFormat.SelectedIndex = 0;
 
             SetGrouping(ReportPeriod.SuggestGrouping(time.From, time.To));
             UpdateModeUi();
@@ -72,6 +74,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Common
             lblGrouping.Text = "Group by";
             lblVehicle.Text = "Vehicle";
             lblPlateColor.Text = "Plate color";
+            lblPlateFormat.Text = "Plate format";
             btnRun.Text = "Run";
             btnExport.Text = "Export";
             toolTip.SetToolTip(btnExport, "Export data to a file");
@@ -166,14 +169,14 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Common
         void UpdateModeUi()
         {
             fieldGrouping.Visible = Mode == StatisticsMode.ByPeriod;
-            fieldVehicle.Visible = fieldPlateColor.Visible = PlateFilters;
+            fieldVehicle.Visible = fieldPlateColor.Visible = fieldPlateFormat.Visible = PlateFilters;
             // hiện lại control chưa có handle thì WinForms đẩy nó xuống cuối danh sách: xếp lại đúng thứ tự
-            Control[] order = { fieldSource, fieldMode, fieldGrouping, fieldCamera, fieldVehicle, fieldPlateColor, btnRun };
+            Control[] order = { fieldSource, fieldMode, fieldGrouping, fieldCamera, fieldVehicle, fieldPlateColor, fieldPlateFormat, btnRun };
             for (int i = 0; i < order.Length; i++) flowFields.Controls.SetChildIndex(order[i], i);
             LayoutRow();
         }
 
-        /// <summary>Loại đang chọn là biển số: có thêm ô loại xe / màu biển.</summary>
+        /// <summary>Loại đang chọn là biển số: có thêm ô loại xe / màu biển / định dạng biển.</summary>
         bool PlateFilters
         {
             get { var s = SelectedSource; return s != null && s.Kind == SourceKind.Plate; }
@@ -236,6 +239,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Common
                 f.VehicleTypes = vt.Value;
                 f.VehicleTypeName = vt.Key;
                 f.PlateColor = cbxPlateColor.SelectedIndex > 0 ? cbxPlateColor.SelectedIndex - 1 : (int?)null;
+                f.PlateFormatValid = PlateCodes.PlateFormatChoices[Math.Max(0, cbxPlateFormat.SelectedIndex)];
             }
             return true;
         }

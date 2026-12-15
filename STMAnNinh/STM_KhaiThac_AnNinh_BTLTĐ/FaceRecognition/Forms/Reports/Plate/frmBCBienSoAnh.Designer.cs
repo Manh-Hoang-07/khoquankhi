@@ -55,6 +55,9 @@
             this.cellMauBien = new System.Windows.Forms.TableLayoutPanel();
             this.cellMauXe = new System.Windows.Forms.TableLayoutPanel();
             this.cellHienThi_BS = new System.Windows.Forms.TableLayoutPanel();
+            this.cellPlateFormat = new System.Windows.Forms.TableLayoutPanel();
+            this.lblPlateFormat = new System.Windows.Forms.Label();
+            this.cbxPlateFormat = new System.Windows.Forms.ComboBox();
             this.cellSapXep = new System.Windows.Forms.TableLayoutPanel();
             this.components = new System.ComponentModel.Container();
             this.btnSort = new FontAwesome.Sharp.IconButton();
@@ -291,14 +294,8 @@
             resources.ApplyResources(this.cbxHienThi_BS, "cbxHienThi_BS");
             this.cbxHienThi_BS.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             this.cbxHienThi_BS.FormattingEnabled = true;
-            this.cbxHienThi_BS.Items.AddRange(new object[] {
-            resources.GetString("cbxHienThi_BS.Items"),
-            resources.GetString("cbxHienThi_BS.Items1"),
-            resources.GetString("cbxHienThi_BS.Items2"),
-            resources.GetString("cbxHienThi_BS.Items3"),
-            resources.GetString("cbxHienThi_BS.Items4"),
-            resources.GetString("cbxHienThi_BS.Items5")});
             this.cbxHienThi_BS.Name = "cbxHienThi_BS";
+            this.cbxHienThi_BS.SelectedIndexChanged += new System.EventHandler(this.cbxHienThi_BS_SelectedIndexChanged);
             this.cbxHienThi_BS.Font = new System.Drawing.Font("Segoe UI", 9.5F);
             this.cbxHienThi_BS.Margin = new System.Windows.Forms.Padding(0, 0, 0, 0);
             this.cbxHienThi_BS.Size = new System.Drawing.Size(160, 25);
@@ -360,6 +357,7 @@
             this.flowFilter.Controls.Add(this.cellMauBien);
             this.flowFilter.Controls.Add(this.cellMauXe);
             this.flowFilter.Controls.Add(this.cellHienThi_BS);
+            this.flowFilter.Controls.Add(this.cellPlateFormat);
             this.flowFilter.Controls.Add(this.btnFind);
             this.flowFilter.Controls.Add(this.btnSort);
             this.flowFilter.Controls.Add(this.cellSapXep);
@@ -495,6 +493,37 @@
             this.cellHienThi_BS.RowStyles.Add(new System.Windows.Forms.RowStyle());
             this.cellHienThi_BS.RowStyles.Add(new System.Windows.Forms.RowStyle());
             // 
+            // lblPlateFormat
+            // 
+            this.lblPlateFormat.AutoSize = true;
+            this.lblPlateFormat.ForeColor = System.Drawing.Color.FromArgb(118, 128, 142);
+            this.lblPlateFormat.Margin = new System.Windows.Forms.Padding(0, 0, 0, 3);
+            this.lblPlateFormat.Name = "lblPlateFormat";
+            this.lblPlateFormat.Text = "Định dạng biển";
+            // 
+            // cbxPlateFormat
+            // 
+            this.cbxPlateFormat.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+            this.cbxPlateFormat.Font = new System.Drawing.Font("Segoe UI", 9.5F);
+            this.cbxPlateFormat.FormattingEnabled = true;
+            this.cbxPlateFormat.Margin = new System.Windows.Forms.Padding(0, 0, 0, 0);
+            this.cbxPlateFormat.Name = "cbxPlateFormat";
+            this.cbxPlateFormat.Size = new System.Drawing.Size(160, 25);
+            // 
+            // cellPlateFormat
+            // 
+            this.cellPlateFormat.AutoSize = true;
+            this.cellPlateFormat.AutoSizeMode = System.Windows.Forms.AutoSizeMode.GrowAndShrink;
+            this.cellPlateFormat.ColumnCount = 1;
+            this.cellPlateFormat.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle());
+            this.cellPlateFormat.Controls.Add(this.lblPlateFormat, 0, 0);
+            this.cellPlateFormat.Controls.Add(this.cbxPlateFormat, 0, 1);
+            this.cellPlateFormat.Margin = new System.Windows.Forms.Padding(0, 0, 14, 6);
+            this.cellPlateFormat.Name = "cellPlateFormat";
+            this.cellPlateFormat.RowCount = 2;
+            this.cellPlateFormat.RowStyles.Add(new System.Windows.Forms.RowStyle());
+            this.cellPlateFormat.RowStyles.Add(new System.Windows.Forms.RowStyle());
+            // 
             // btnSort
             // 
             this.btnSort.BackColor = System.Drawing.Color.White;
@@ -597,6 +626,9 @@
         private System.Windows.Forms.TableLayoutPanel cellMauBien;
         private System.Windows.Forms.TableLayoutPanel cellMauXe;
         private System.Windows.Forms.TableLayoutPanel cellHienThi_BS;
+        private System.Windows.Forms.TableLayoutPanel cellPlateFormat;
+        private System.Windows.Forms.Label lblPlateFormat;
+        private System.Windows.Forms.ComboBox cbxPlateFormat;
         private System.Windows.Forms.TableLayoutPanel cellSapXep;
         private FontAwesome.Sharp.IconButton btnSort;
         private System.Windows.Forms.ContextMenuStrip menuSort;
