@@ -1,6 +1,7 @@
 ﻿using Microsoft.Win32;
 using Nest;
 using System;
+using System.IO;
 using STM_KhaiThac_AnNinh.Core.Reports;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -24,6 +25,10 @@ using STM_KhaiThac_AnNinh.Core.Logging;
 using STM_KhaiThac_AnNinh.Core.Services;
 using STM_KhaiThac_AnNinh.Core.Imaging;
 
+using STM_KhaiThac_AnNinh.Core.Reports.Export;
+
+using STM_KhaiThac_AnNinh.Core.Security;
+
 namespace STM_KhaiThac_AnNinh.Forms.Reports.Plate
 {
     public partial class frmBCBienSoAnh : Form
@@ -41,6 +46,8 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Plate
             STM_KhaiThac_AnNinh.Controls.Reports.ReportUi.FitHeight(panelFilter, flowFilter);
             STM_KhaiThac_AnNinh.Controls.Reports.ReportUi.BindSortButton(btnSort, menuSort, cbxSapXep);
             Lang.Apply(this);
+            if (ReportText.En) btnExport.Text = "Export file";
+            PermissionGuard.ApplyTo(this);   // ẩn nút xuất dữ liệu nếu không có quyền
             lblPlateFormat.Text = ReportText.T("Định dạng biển", "Plate format");
             Text = ReportText.T("Báo cáo ảnh biển số", "License plate photo report");
             lblTieuDe.Text = ReportText.T("Danh sách ảnh biển số", "License plate photos");
@@ -726,6 +733,97 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Plate
         private void frmBCBienSoAnh_FormClosing(object sender, FormClosingEventArgs e)
         {
         }
+        #region Xuất file
+        private void btnExport_Click(object sender, EventArgs e) { menuExport.Show(btnExport, 0, btnExport.Height); }
+        private void DropDownButton_Paint(object sender, PaintEventArgs e) { STM_KhaiThac_AnNinh.Controls.Reports.ReportUi.DrawDropDownArrow(sender, e); }
+        private void miExportExcel_Click(object sender, EventArgs e) { ExportImages(ExportFormat.Excel); }
+        private void miExportPdf_Click(object sender, EventArgs e) { ExportImages(ExportFormat.Pdf); }
+        private void miExportCsv_Click(object sender, EventArgs e) { ExportImages(ExportFormat.Csv); }
+
+        /// <summary>Xuất toàn bộ kết quả của lần tìm: Excel / PDF kèm ảnh, CSV ghi đường dẫn ảnh.</summary>
+        async void ExportImages(ExportFormat format)
+        {
+            if (!PermissionGuard.Demand(PermissionGuard.ReportExport)) return;
+            try
+            {
+                btnExport.Enabled = false;
+                picLoadingAnh.Visible = true;
+                // điều kiện của lần tìm gần nhất (chưa tìm thì không có gì để xuất)
+                DateTime from = dateFrom_timkiem, to = dateTo_timkiem;
+                bool newestFirst = indexChonSapXep == 0;
+                var query = TaoTruyVan(from, to);
+                PlateEventSearch source = null;
+                long total = 0;
+                if (phienTimKiem > 0 && from <= to)
+                    await Task.Run(() =>
+                    {
+                        source = new PlateEventSearch(AppState.configs.clientES, from, to, query, newestFirst);
+                        source.GetPage(0, 1);   // để lấy tổng số khớp
+                        total = source.Total;
+                    });
+                await ReportExport.SaveEventList(this, format, ReportText.T("BaoCaoAnhBS", "PlatePhotoReport"), total,
+                    limit => BuildExportTable(source, limit, format != ExportFormat.Csv), true);
+            }
+            catch (Exception ex)
+            {
+                AppLog.Add(LogType.Error, LogModule.UI, "Lỗi trong ExportImages", ex);
+                MessageBox.Show(this, ex.Message);
+            }
+            finally
+            {
+                picLoadingAnh.Visible = false;
+                btnExport.Enabled = true;
+            }
+        }
+
+        ReportTable BuildExportTable(PlateEventSearch search, int? limit, bool withImages)
+        {
+            var t = new ReportTable { Title = ReportText.T("BÁO CÁO ẢNH BIỂN SỐ", "LICENSE PLATE PHOTO REPORT") };
+            t.Info.Add(ReportText.T("Từ ", "From ") + dateFrom_timkiem.ToString("dd/MM/yyyy HH:mm:ss") + ReportText.T(" đến ", " to ") + dateTo_timkiem.ToString("dd/MM/yyyy HH:mm:ss"));
+            t.Info.Add(ReportExport.ExportedBy());
+            t.Columns.Add(new ReportColumn(ReportText.T("STT", "No."), 0.6f, true));
+            t.Columns.Add(new ReportColumn(ReportText.T("Ngày", "Date"), 1.1f));
+            t.Columns.Add(new ReportColumn(ReportText.T("Giờ", "Time"), 0.9f));
+            t.Columns.Add(new ReportColumn(ReportText.T("Biển số", "Plate"), 1.2f));
+            t.Columns.Add(new ReportColumn(ReportText.T("Vị trí", "Location"), 1.6f));
+            t.Columns.Add(new ReportColumn(ReportText.T("Họ tên", "Name"), 1.6f));
+            t.Columns.Add(new ReportColumn(ReportText.T("Loại xe", "Vehicle type"), 0.9f));
+            t.Columns.Add(new ReportColumn(ReportText.T("Màu biển", "Plate color"), 0.9f));
+            t.Columns.Add(new ReportColumn(ReportText.T("Màu xe", "Vehicle color"), 0.9f));
+            if (withImages) t.RowImages = new List<string>();
+            else
+            {
+                t.Columns.Add(new ReportColumn(ReportText.T("Ảnh biển số", "Plate image"), 3));
+                t.Columns.Add(new ReportColumn(ReportText.T("Ảnh phương tiện", "Vehicle image"), 3));
+            }
+
+            int max = limit ?? int.MaxValue;
+            foreach (var batch in search.ReadAll(1000))
+            {
+                foreach (IHit<BienSoLuuES> hit in batch)
+                {
+                    if (t.Rows.Count >= max) return t;
+                    BienSoLuuES s = hit.Source;
+                    bool local = AppState.configs.localReport;
+                    string plateImage = local ? s.PathImageBienSo : ImageService.ConvertPathImageToNetworkLink(s.PathImageBienSo, s.IPMay);
+                    string vehicleImage = local ? s.PathImagePhuongTien : ImageService.ConvertPathImageToNetworkLink(s.PathImagePhuongTien, s.IPMay);
+                    var cells = new List<object> { t.Rows.Count + 1, s.EventDateTime.ToString("dd/MM/yyyy"), s.EventDateTime.ToString("HH:mm:ss"),
+                        s.PlateNumber, s.ViTri, s.HoTenDoiTuong, PlateCodes.VehicleTypeName(s.VehicleTypeByAI), PlateCodes.PlateColorName(s.MauBien), PlateCodes.VehicleColorName(s.MauXe) };
+                    // ảnh giống ô ảnh trên màn hình: ảnh phương tiện, máy lưu ảnh không có thì dùng ảnh biển số
+                    if (withImages) t.RowImages.Add(local && !File.Exists(vehicleImage) ? plateImage : vehicleImage);
+                    else
+                    {
+                        cells.Add(plateImage);
+                        cells.Add(vehicleImage);
+                    }
+                    t.Rows.Add(cells.ToArray());
+                }
+                if (t.Rows.Count >= max) break;
+            }
+            return t;
+        }
+        #endregion
+
     }
 
 }
