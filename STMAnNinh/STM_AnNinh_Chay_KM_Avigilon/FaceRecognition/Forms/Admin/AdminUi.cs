@@ -25,28 +25,6 @@ namespace STM_AnNinh.Forms.Admin
             return AccessManager.DeleteUser(user);
         }
 
-        public static void DisplayNhomUsers(DataGridView dataGridView, string currentTenNhom)
-        {
-            try
-            {
-                dataGridView.Rows.Clear();
-                int i = 1;
-                dataGridView.Rows.Add(i.ToString(), StaticPool.language != "en-US" ? "TẤT CẢ" : "ALL", "");
-                foreach (RoleRecord r in AccessManager.ManageableRoles().OrderBy(x => x.Name, StringComparer.CurrentCulture))
-                {
-                    i++;
-                    dataGridView.Rows.Add(i.ToString(), r.Name, r.Description ?? "");
-
-                    if (r.Name == currentTenNhom)
-                        dataGridView.CurrentCell = dataGridView[0, i - 1];
-                }
-            }
-            catch (Exception ex)
-            {
-                MessageBox.Show("Error while loading and diplay table NhomUser: " + ex.Message, "Message", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                AppLog.Add(LogType.Error, LogModule.App, "Lỗi trong DisplayNhomUsers", ex);
-            }
-        }
         public static void DisplayNhomUsers(ComboBox cbxTenNhom)
         {
             try
@@ -59,52 +37,6 @@ namespace STM_AnNinh.Forms.Admin
             {
                 MessageBox.Show("Error while loading and diplay table NhomUser: " + ex.Message, "Message", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 AppLog.Add(LogType.Error, LogModule.App, "Lỗi trong DisplayNhomUsers", ex);
-            }
-        }
-
-        // Display User
-        public static void DisplayUsers(DataGridView dataGridView, string currentLogin)
-        {
-            try
-            {
-                dataGridView.Rows.Clear();
-                int i = 0;
-                foreach (UserRecord r in AccessManager.ManageableUsers().OrderBy(x => x.Name, StringComparer.CurrentCulture))
-                {
-                    i++;
-                    NhomUser nhom = AccessManager.nhomUsers.GetNhomUserByID(r.RoleId);
-                    string login = r.Login;
-                    dataGridView.Rows.Add(i.ToString(), r.Name, login, nhom != null ? nhom.TenNhom : "", r.Description ?? "");
-
-                    if (login == currentLogin)
-                        dataGridView.CurrentCell = dataGridView[0, i - 1];
-                }
-            }
-            catch (Exception ex)
-            {
-                AppLog.Add(LogType.Error, LogModule.App, "Lỗi trong DisplayUsers", ex);
-            }
-        }
-
-        public static void DisplayUsers(DataGridView dataGridView, string currentLogin, int idNhomUser)
-        {
-            try
-            {
-                dataGridView.Rows.Clear();
-                int i = 0;
-                foreach (UserRecord r in AppState.configs.Repo.Rbac.GetUsersOfRole(idNhomUser))
-                {
-                    i++;
-                    string login = r.Login;
-                    dataGridView.Rows.Add(i.ToString(), r.Name, login, AccessManager.nhomUsers.GetNhomUserByID(idNhomUser).TenNhom, r.Description ?? "");
-
-                    if (login == currentLogin)
-                        dataGridView.CurrentCell = dataGridView[0, i - 1];
-                }
-            }
-            catch (Exception ex)
-            {
-                AppLog.Add(LogType.Error, LogModule.App, "Lỗi trong DisplayUsers", ex);
             }
         }
     }

@@ -589,12 +589,6 @@
     <Compile Include="Forms\Admin\frmUser.designer.cs">
       <DependentUpon>frmUser.cs</DependentUpon>
     </Compile>
-    <Compile Include="Forms\Admin\frmUsers.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="Forms\Admin\frmUsers.designer.cs">
-      <DependentUpon>frmUsers.cs</DependentUpon>
-    </Compile>
     <Compile Include="Forms\Admin\frmAccountManagement.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -1351,15 +1345,6 @@
     <EmbeddedResource Include="Forms\Setup\General\frmSystemConfiguration.resx">
       <DependentUpon>frmSystemConfiguration.cs</DependentUpon>
       <SubType>Designer</SubType>
-    </EmbeddedResource>
-    <EmbeddedResource Include="Forms\Admin\frmUsers.en-US.resx">
-      <DependentUpon>frmUsers.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="Forms\Admin\frmUsers.resx">
-      <DependentUpon>frmUsers.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="Forms\Admin\frmUsers.vi.resx">
-      <DependentUpon>frmUsers.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Forms\Setup\Devices\frmVungHienThiGiamSat.resx">
       <DependentUpon>frmVungHienThiGiamSat.cs</DependentUpon>

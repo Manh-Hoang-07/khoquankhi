@@ -16,7 +16,7 @@ powershell -ExecutionPolicy Bypass -File Database\tao_db.ps1 -Server localhost -
 - **Build:** `STM_ANNINH_DEV.sln`, Release|x64, restore NuGet trước; DLL ngoài ở `References/`.
 - **Kết nối:** `%ProgramData%\STM\STM_AnNinh_KM\connection.json` (bản tách theo chức năng: `%ProgramData%\Silver Sea Software\CMS_AIS_AnNinh_<Bản>`), sửa ở Hệ thống > Cấu hình CSDL, chọn luôn máy xử lý.
 - **Chức năng AI:** bật/tắt trong `configFile\features.json`.
-- **Đóng gói:** `Installer\CMS-AIS.iss` (Inno Setup 6); build cả bản tách:
+- **Đóng gói:** `Installer\CMS-AIS.iss` (Inno Setup 6), file chạy được bảo vệ bằng .NET Reactor (cần license); build cả bản tách:
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File Installer\build_all.ps1
