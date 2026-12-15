@@ -1,0 +1,123 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+
+namespace STM_Shared.Reports
+{
+    /// <summary>
+    /// Mọi cột có thể có trên báo cáo của cả hai phần mềm. Thứ tự khai báo ở đây là thứ tự cột trên mọi báo cáo
+    /// (lưới, ảnh; Excel, PDF, CSV). Báo cáo nào không có dữ liệu cho cột nào thì bỏ cột đó, thứ tự còn lại giữ nguyên.
+    /// </summary>
+    public enum ReportField
+    {
+        Time, Camera, Gps,
+        UserName, AccountName, Action,
+        AlertType, Plate, VehicleType, PlateColor, VehicleColor,
+        Name, Alias, Group,
+        Content, Confidence, Case,
+        Status, Note, Handler, ProcessingPc,
+        // đường dẫn ảnh luôn ở cuối
+        Image, PlateImage, PanoramaImage
+    }
+
+    /// <summary>Một dòng báo cáo: giá trị theo cột; Picture là ảnh nhúng vào file Excel / PDF của báo cáo ảnh.</summary>
+    public sealed class ReportRow : Dictionary<ReportField, object>
+    {
+        public string Picture = "";
+    }
+
+    /// <summary>Mẫu chung: tiêu đề, điều kiện lọc, tổng số, người xuất, cột STT rồi các cột theo thứ tự chuẩn.</summary>
+    public static class ReportTemplate
+    {
+        /// <summary>"BÁO CÁO SỰ KIỆN ..." hoặc "BÁO CÁO ẢNH ..."; typeName là tên loại sự kiện đã dịch.</summary>
+        public static string Title(bool pictures, string typeName)
+        {
+            string head = pictures ? ReportHost.T("BÁO CÁO ẢNH", "PHOTO REPORT") : ReportHost.T("BÁO CÁO SỰ KIỆN", "EVENT REPORT");
+            return head + (ReportHost.T(" ", " - ")) + (typeName ?? "").ToUpper(ReportHost.Vi);
+        }
+
+        public static string FileName(bool pictures, string typeKey)
+        {
+            return (pictures ? ReportHost.T("BaoCaoAnh_", "PhotoReport_") : ReportHost.T("BaoCaoSuKien_", "EventReport_")) + typeKey;
+        }
+
+        /// <summary>Các dòng điều kiện lọc; camera trống = tất cả.</summary>
+        public static List<string> Conditions(DateTime from, DateTime to, string eventType, string camera)
+        {
+            var lines = new List<string> { ReportHost.T("Thời gian: ", "Time: ") + ReportHost.Period(from, to) };
+            if (!string.IsNullOrEmpty(eventType)) lines.Add(ReportHost.T("Loại sự kiện: ", "Event type: ") + eventType);
+            lines.Add(ReportHost.T("Camera: ", "Camera: ") + (string.IsNullOrEmpty(camera) ? ReportHost.T("Tất cả", "All") : camera));
+            return lines;
+        }
+
+        /// <summary>
+        /// Dựng bảng theo mẫu chung. pictures = báo cáo ảnh: Excel / PDF nhúng ảnh, CSV ghi đường dẫn.
+        /// Báo cáo sự kiện: Excel / CSV ghi đường dẫn ảnh, PDF bỏ (khổ giấy không đủ).
+        /// </summary>
+        public static ReportTable Build(string title, string sheetName, IEnumerable<string> conditions,
+            IEnumerable<ReportField> fields, IEnumerable<ReportRow> rows, ExportFormat format, bool pictures)
+        {
+            bool embed = pictures && format != ExportFormat.Csv;
+            bool paths = !embed && (pictures || format != ExportFormat.Pdf);
+            var cols = fields.Distinct().Where(f => paths || f < ReportField.Image).OrderBy(f => f).ToList();
+
+            var t = new ReportTable { Title = title, SheetName = sheetName };
+            t.Columns.Add(new ReportColumn(ReportHost.T("STT", "No."), 0.5f, true));
+            foreach (var f in cols) t.Columns.Add(Column(f));
+            if (embed) t.RowImages = new List<string>();
+
+            foreach (var r in rows)
+            {
+                var cells = new object[cols.Count + 1];
+                cells[0] = t.Rows.Count + 1;
+                for (int c = 0; c < cols.Count; c++)
+                {
+                    object v;
+                    cells[c + 1] = r.TryGetValue(cols[c], out v) ? v : "";
+                }
+                t.Rows.Add(cells);
+                if (embed) t.RowImages.Add(r.Picture);
+            }
+
+            t.Info.AddRange(conditions);
+            t.Info.Add(ReportHost.T("Tổng số: ", "Total: ") + t.Rows.Count.ToString("#,##0", ReportHost.Vi) + " - " + ReportExport.ExportedBy());
+            return t;
+        }
+
+        public static string Header(ReportField f) { return Column(f).Header; }
+
+        static ReportColumn Column(ReportField f)
+        {
+            switch (f)
+            {
+                case ReportField.Time: return Col("Thời gian", "Time", 1.5f);
+                case ReportField.Camera: return Col("Camera", "Camera", 1.6f);
+                case ReportField.Gps: return Col("Tọa độ GPS", "GPS", 1.3f);
+                case ReportField.UserName: return Col("Tên đăng nhập", "Username", 1.3f);
+                case ReportField.AccountName: return Col("Tên tài khoản", "Account name", 1.6f);
+                case ReportField.Action: return Col("Nội dung thao tác", "Action", 4f);
+                case ReportField.AlertType: return Col("Loại cảnh báo", "Alert type", 1.3f);
+                case ReportField.Plate: return Col("Biển số", "Plate", 1.1f);
+                case ReportField.VehicleType: return Col("Loại xe", "Vehicle type", 0.9f);
+                case ReportField.PlateColor: return Col("Màu biển", "Plate color", 0.8f);
+                case ReportField.VehicleColor: return Col("Màu xe", "Vehicle color", 0.8f);
+                case ReportField.Name: return Col("Họ tên", "Name", 1.6f);
+                case ReportField.Alias: return Col("Biệt danh", "Alias", 1.1f);
+                case ReportField.Group: return Col("Nhóm", "Group", 1.1f);
+                case ReportField.Content: return Col("Nội dung", "Content", 1.4f);
+                case ReportField.Confidence: return new ReportColumn(ReportHost.T("Độ tin cậy", "Confidence"), 0.8f, true);
+                case ReportField.Case: return Col("Vụ việc", "Case", 1.5f);
+                case ReportField.Status: return Col("Trạng thái", "Status", 1.2f);
+                case ReportField.Note: return Col("Ghi chú", "Note", 1.8f);
+                case ReportField.Handler: return Col("Người xử lý", "Handled by", 1.1f);
+                case ReportField.ProcessingPc: return Col("Máy xử lý", "Processing PC", 1.1f);
+                case ReportField.Image: return Col("Ảnh", "Image file", 3f);
+                case ReportField.PlateImage: return Col("Ảnh biển số", "Plate image file", 3f);
+                case ReportField.PanoramaImage: return Col("Ảnh toàn cảnh", "Panorama image file", 3f);
+                default: throw new ArgumentOutOfRangeException("f");
+            }
+        }
+
+        static ReportColumn Col(string vi, string en, float width) { return new ReportColumn(ReportHost.T(vi, en), width); }
+    }
+}

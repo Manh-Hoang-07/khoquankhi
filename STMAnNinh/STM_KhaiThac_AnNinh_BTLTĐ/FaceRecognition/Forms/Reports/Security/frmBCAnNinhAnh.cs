@@ -23,7 +23,7 @@ using STM_KhaiThac_AnNinh.Core.Logging;
 using STM_KhaiThac_AnNinh.Core.Services;
 using STM_KhaiThac_AnNinh.Core.Imaging;
 
-using STM_KhaiThac_AnNinh.Core.Reports.Export;
+using STM_Shared.Reports;
 
 using STM_KhaiThac_AnNinh.Core.Security;
 
@@ -31,6 +31,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Security
 {
     public partial class frmBCAnNinhAnh : Form
     {
+        string cameraFilter = "";   // tên camera của lần tìm, in ở đầu file xuất
         // khoảng thời gian đang tìm kiếm
         DateTime rangeFrom = DateTime.Now, rangeTo = DateTime.Now;
         private LoaiCanhBaoAnNinh loaiBaoCaoAnh = LoaiCanhBaoAnNinh.DamDong;
@@ -163,6 +164,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Security
                 indexChonSapXep = cbxSapXep.SelectedIndex;
 
                 commandStringDK = new List<EventCond>();
+                cameraFilter = cbxCamera.SelectedIndex > 0 ? cbxCamera.Text : "";
                 if (cbxCamera.SelectedIndex > 0)//không phải tất cả
                     commandStringDK.Add(new EventCond("indexCamera", "=", ((CameraItem)cbxCamera.SelectedItem).No));
 
@@ -373,8 +375,8 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Security
                 string table = bangTimKiem; DateTime from = dateFrom_timkiem, to = dateTo_timkiem;
                 long total = table == "" || from > to ? 0
                     : await Task.Run(() => AppState.configs.Repo.Reports.CountEventsMatching(table, from, to, source));
-                await ReportExport.SaveEventList(this, format, ReportText.T("BaoCaoAnhAnNinh", "SecurityPhotoReport"), total,
-                    limit => BuildExportTable(source, limit, format != ExportFormat.Csv), true);
+                await ReportExport.SaveEventList(this, format, ReportTemplate.FileName(true, "AnNinh"), total,
+                    limit => BuildExportTable(source, limit, format), true);
             }
             catch (Exception ex)
             {
@@ -388,34 +390,32 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Security
             }
         }
 
-        ReportTable BuildExportTable(List<EventCond> conds, int? limit, bool withImages)
+        ReportTable BuildExportTable(List<EventCond> conds, int? limit, ExportFormat format)
         {
             DataTable data = AppState.configs.Repo.Reports.Events(bangTimKiem, dateFrom_timkiem, dateTo_timkiem, conds, null, indexChonSapXep == 0, limit);
-            var t = new ReportTable { Title = ReportText.T("BÁO CÁO ẢNH AN NINH", "SECURITY PHOTO REPORT") };
-            t.Info.Add(ReportText.T("Loại cảnh báo: ", "Alert type: ") + TenLoaiTrongCombo(loaiBaoCaoAnh));
-            t.Info.Add(ReportText.T("Từ ", "From ") + dateFrom_timkiem.ToString("dd/MM/yyyy HH:mm:ss") + ReportText.T(" đến ", " to ") + dateTo_timkiem.ToString("dd/MM/yyyy HH:mm:ss"));
-            t.Info.Add(ReportExport.ExportedBy());
-            t.Columns.Add(new ReportColumn(ReportText.T("STT", "No."), 0.6f, true));
-            t.Columns.Add(new ReportColumn(ReportText.T("Ngày", "Date"), 1.1f));
-            t.Columns.Add(new ReportColumn(ReportText.T("Giờ", "Time"), 0.9f));
-            t.Columns.Add(new ReportColumn("Camera", 2));
-            t.Columns.Add(new ReportColumn(ReportText.T("Tọa độ", "Coordinates"), 1.6f));
-            if (withImages) t.RowImages = new List<string>();
-            else t.Columns.Add(new ReportColumn(ReportText.T("Ảnh", "Image"), 3));
-            if (data == null) return t;
-            using (data)
-                foreach (DataRow dtr in data.Rows)
-                {
-                    DateTime time = Convert.ToDateTime(dtr["EventDateTime"]);
-                    string lat = dtr["ViDo"].ToString(), lng = dtr["KinhDo"].ToString();
-                    var cells = new List<object> { t.Rows.Count + 1, time.ToString("dd/MM/yyyy"), time.ToString("HH:mm:ss"),
-                        dtr["ViTri"].ToString(), lat == "" && lng == "" ? "" : lat + ", " + lng };
-                    string image = ExportImagePath(dtr);
-                    if (withImages) t.RowImages.Add(image);
-                    else cells.Add(image);
-                    t.Rows.Add(cells.ToArray());
-                }
-            return t;
+            string alert = TenLoaiTrongCombo(loaiBaoCaoAnh);
+            var rows = new List<ReportRow>();
+            if (data != null)
+                using (data)
+                    foreach (DataRow dtr in data.Rows)
+                    {
+                        string lat = dtr["ViDo"].ToString(), lng = dtr["KinhDo"].ToString(), image = ExportImagePath(dtr);
+                        int status = dtr["TrangThaiKiemDuyet"] == DBNull.Value ? 0 : Convert.ToInt32(dtr["TrangThaiKiemDuyet"]);
+                        double confidence; double.TryParse(dtr["Confidence"].ToString(), out confidence);
+                        rows.Add(new ReportRow
+                        {
+                            [ReportField.Time] = Convert.ToDateTime(dtr["EventDateTime"]), [ReportField.Camera] = dtr["ViTri"].ToString(),
+                            [ReportField.Gps] = lat == "" && lng == "" ? "" : lat + ", " + lng,
+                            [ReportField.AlertType] = alert, [ReportField.Content] = dtr["NoiDungCanhBao"].ToString(),
+                            [ReportField.Confidence] = confidence.ToString("0.##"), [ReportField.Status] = frmBCAnNinh.ReviewStatusName(status),
+                            [ReportField.Note] = status == 1 ? dtr["GhiChuKiemDuyet"].ToString() : "", [ReportField.Handler] = dtr["NguoiKiemDuyet"].ToString(),
+                            [ReportField.ProcessingPc] = dtr["IPMayXuLy"].ToString(), [ReportField.Image] = image,
+                            Picture = image,
+                        });
+                    }
+            return ReportTemplate.Build(ReportTemplate.Title(true, alert), ReportText.T("An ninh", "Security"),
+                ReportTemplate.Conditions(dateFrom_timkiem, dateTo_timkiem, alert, cameraFilter),
+                new[] { ReportField.Time, ReportField.Camera, ReportField.Gps, ReportField.AlertType, ReportField.Content, ReportField.Confidence, ReportField.Status, ReportField.Note, ReportField.Handler, ReportField.ProcessingPc, ReportField.Image }, rows, format, true);
         }
 
         /// <summary>Ảnh giống ô ảnh trên màn hình (xem TaiTrangAnh và panelAnNinh).</summary>

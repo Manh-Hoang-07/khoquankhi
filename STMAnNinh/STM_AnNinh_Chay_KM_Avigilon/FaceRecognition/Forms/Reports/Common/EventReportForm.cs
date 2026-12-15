@@ -8,7 +8,7 @@ using System.Windows.Forms;
 using STM_AnNinh.Controls.Reports;
 using STM_AnNinh.Core;
 using STM_AnNinh.Core.Reports;
-using STM_AnNinh.Core.Reports.Export;
+using STM_Shared.Reports;
 using STM_AnNinh.Core.Video;
 using STM_AnNinh.Data.Repository;
 using STM_AnNinh.Forms.Vehicles;
@@ -564,7 +564,7 @@ namespace STM_AnNinh.Forms.Reports.Common
         {
             ReportFilter f = filter.BuildFilter();
             if (f == null) return;
-            string path = ReportExport.AskPath(this, format, ReportText.T("BaoCaoSuKien_", "EventReport_") + f.Source.Key);
+            string path = ReportExport.AskPath(this, format, ReportTemplate.FileName(false, f.Source.Key));
             if (path == null) return;
 
             int my = ++session;
@@ -599,7 +599,7 @@ namespace STM_AnNinh.Forms.Reports.Common
                         report.Report(ReportText.T("Đang đọc dữ liệu: ", "Reading: ") + items.Count.ToString("#,##0") + " / " + Math.Min(q.Total, limit).ToString("#,##0"));
                         if (items.Count >= limit) break;
                     }
-                    var table = EventColumn.ToTable(ReportText.T("BÁO CÁO SỰ KIỆN", "EVENT REPORT"), f, items, false, footer);
+                    var table = EventColumn.ToTable(f, items, false, format, footer);
                     report.Report(ReportText.T("Đang ghi file...", "Writing file..."));
                     ReportExport.Save(new[] { table }, format, path,
                         (i, n) => report.Report(ReportText.T("Đang ghi file: ", "Writing: ") + i.ToString("#,##0") + " / " + n.ToString("#,##0")));

@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.IO;
@@ -6,10 +6,8 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
-using STM_KhaiThac_AnNinh.Core.Common;
-using STM_KhaiThac_AnNinh.Core.Security;
 
-namespace STM_KhaiThac_AnNinh.Core.Reports.Export
+namespace STM_Shared.Reports
 {
     /// <summary>Chọn nơi lưu, ghi file theo định dạng và mở file sau khi xuất.</summary>
     public static class ReportExport
@@ -56,16 +54,16 @@ namespace STM_KhaiThac_AnNinh.Core.Reports.Export
         {
             if (total <= 0)
             {
-                MessageBox.Show(owner, ReportText.T("Không có dữ liệu để xuất.", "There is no data to export."), StaticPool.Information, MessageBoxButtons.OK, MessageBoxIcon.Information);
+                MessageBox.Show(owner, ReportHost.T("Không có dữ liệu để xuất.", "There is no data to export."), ReportHost.DialogTitle, MessageBoxButtons.OK, MessageBoxIcon.Information);
                 return;
             }
             int max = images ? (f == ExportFormat.Csv ? int.MaxValue : MaxImages) : (f == ExportFormat.Pdf ? PdfMaxRows : int.MaxValue);
             int? limit = total > max ? max : (int?)null;
             if (limit != null)
             {
-                string msg = string.Format(ReportText.T("Có {0:#,##0} sự kiện, file {2} chỉ xuất {1:#,##0} sự kiện đầu.\nTiếp tục?",
+                string msg = string.Format(ReportHost.T("Có {0:#,##0} sự kiện, file {2} chỉ xuất {1:#,##0} sự kiện đầu.\nTiếp tục?",
                                                         "There are {0:#,##0} events; the {2} file will contain only the first {1:#,##0}.\nContinue?"), total, max, f == ExportFormat.Pdf ? "PDF" : "Excel");
-                if (MessageBox.Show(owner, msg, StaticPool.Information, MessageBoxButtons.YesNo, MessageBoxIcon.Question) != DialogResult.Yes) return;
+                if (MessageBox.Show(owner, msg, ReportHost.DialogTitle, MessageBoxButtons.YesNo, MessageBoxIcon.Question) != DialogResult.Yes) return;
             }
             string path = AskPath(owner, f, baseName);
             if (path == null) return;
@@ -73,7 +71,7 @@ namespace STM_KhaiThac_AnNinh.Core.Reports.Export
             {
                 ReportTable table = build(limit);
                 if (limit != null)
-                    table.Footer = string.Format(ReportText.T("Chỉ gồm {0:#,##0} / {1:#,##0} sự kiện đầu tiên.", "Only the first {0:#,##0} of {1:#,##0} events."), limit, total);
+                    table.Footer = string.Format(ReportHost.T("Chỉ gồm {0:#,##0} / {1:#,##0} sự kiện đầu tiên.", "Only the first {0:#,##0} of {1:#,##0} events."), limit, total);
                 Save(new[] { table }, f, path);
             });
             AskOpen(owner, path);
@@ -105,22 +103,22 @@ namespace STM_KhaiThac_AnNinh.Core.Reports.Export
         /// <summary>Báo xong và hỏi mở file.</summary>
         public static void AskOpen(IWin32Window owner, string path)
         {
-            if (MessageBox.Show(owner, ReportText.T("Đã xuất file:\n", "Exported:\n") + path + ReportText.T("\n\nMở file ngay?", "\n\nOpen it now?"),
-                    StaticPool.Information, MessageBoxButtons.YesNo, MessageBoxIcon.Information) != DialogResult.Yes)
+            if (MessageBox.Show(owner, ReportHost.T("Đã xuất file:\n", "Exported:\n") + path + ReportHost.T("\n\nMở file ngay?", "\n\nOpen it now?"),
+                    ReportHost.DialogTitle, MessageBoxButtons.YesNo, MessageBoxIcon.Information) != DialogResult.Yes)
                 return;
             try { Process.Start(new ProcessStartInfo(path) { UseShellExecute = true }); }
             catch (Exception ex)
             {
-                MessageBox.Show(owner, ex.Message, StaticPool.Information, MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                MessageBox.Show(owner, ex.Message, ReportHost.DialogTitle, MessageBoxButtons.OK, MessageBoxIcon.Warning);
             }
         }
 
         /// <summary>Dòng "Người xuất, thời điểm xuất" để in đầu báo cáo.</summary>
         public static string ExportedBy()
         {
-            string user = AccessManager.currentUser != null ? AccessManager.currentUser.Name : "";
-            return ReportText.T("Xuất lúc ", "Exported at ") + DateTime.Now.ToString("dd/MM/yyyy HH:mm:ss")
-                 + (user != "" ? ReportText.T(" bởi ", " by ") + user : "");
+            string user = ReportHost.UserName;
+            return ReportHost.T("Xuất lúc ", "Exported at ") + DateTime.Now.ToString("dd/MM/yyyy HH:mm:ss")
+                 + (user != "" ? ReportHost.T(" bởi ", " by ") + user : "");
         }
     }
 }

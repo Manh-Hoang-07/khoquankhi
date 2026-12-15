@@ -8,7 +8,7 @@ using System.Windows.Forms.DataVisualization.Charting;
 using STM_KhaiThac_AnNinh.Controls.Reports;
 using STM_KhaiThac_AnNinh.Core;
 using STM_KhaiThac_AnNinh.Core.Reports;
-using STM_KhaiThac_AnNinh.Core.Reports.Export;
+using STM_Shared.Reports;
 using STM_KhaiThac_AnNinh.Data.Repository;
 using STM_KhaiThac_AnNinh.Core.Security;
 using STM_KhaiThac_AnNinh.Core.Common;

@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Drawing;
 using System.IO;
@@ -6,7 +6,7 @@ using System.Linq;
 using OfficeOpenXml;
 using OfficeOpenXml.Style;
 
-namespace STM_KhaiThac_AnNinh.Core.Reports.Export
+namespace STM_Shared.Reports
 {
     /// <summary>Xuất báo cáo ra .xlsx bằng EPPlus (không cần cài Office). Mỗi bảng một sheet.</summary>
     public static class ExcelExporter
@@ -57,7 +57,7 @@ namespace STM_KhaiThac_AnNinh.Core.Reports.Export
 
             // header
             int headerRow = row;
-            if (images) ws.Cells[row, 1].Value = ReportText.T("Ảnh", "Image");
+            if (images) ws.Cells[row, 1].Value = ReportHost.T("Ảnh", "Image");
             for (int c = 0; c < t.Columns.Count; c++) ws.Cells[row, firstDataCol + c].Value = t.Columns[c].Header;
             using (var r = ws.Cells[row, 1, row, colCount])
             {
@@ -82,7 +82,7 @@ namespace STM_KhaiThac_AnNinh.Core.Reports.Export
                 if (images)
                 {
                     ws.Row(row).Height = ImageRowHeightPx * 0.75;   // điểm = px * 0.75
-                    using (Bitmap thumb = ReportImages.LoadThumbnail(t.RowImages[i], ImageWidthPx - 6, ImageRowHeightPx - 6))
+                    using (Bitmap thumb = ReportHost.LoadThumbnail(t.RowImages[i], ImageWidthPx - 6, ImageRowHeightPx - 6))
                     {
                         if (thumb != null)
                         {

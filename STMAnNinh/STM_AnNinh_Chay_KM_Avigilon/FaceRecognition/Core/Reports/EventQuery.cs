@@ -1,7 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
-using STM_AnNinh.Core.Reports.Export;
+using STM_Shared.Reports;
 using STM_AnNinh.Data.Repository;
 using STM_AnNinh.Core.Common;
 
@@ -96,63 +96,63 @@ namespace STM_AnNinh.Core.Reports
     /// <summary>Cột hiển thị / xuất file của báo cáo sự kiện theo loại dữ liệu.</summary>
     public sealed class EventColumn
     {
+        public ReportField Field;
         public string Header;
         public float Width;
         public Func<EventItem, object> Value;
 
-        public EventColumn(string header, float width, Func<EventItem, object> value) { Header = header; Width = width; Value = value; }
+        public EventColumn(ReportField field, float width, Func<EventItem, object> value) { Field = field; Header = ReportTemplate.Header(field); Width = width; Value = value; }
 
         public static List<EventColumn> For(SourceKind kind)
         {
             var cols = new List<EventColumn>
             {
-                new EventColumn(ReportText.T("Thời gian", "Time"), 1.5f, e => e.Time),
-                new EventColumn(ReportText.T("Camera", "Camera"), 1.6f, e => e.CameraName),
-                new EventColumn(ReportText.T("Tọa độ GPS", "GPS"), 1.2f, e => e.Gps),
+                new EventColumn(ReportField.Time, 1.5f, e => e.Time),
+                new EventColumn(ReportField.Camera, 1.6f, e => e.CameraName),
+                new EventColumn(ReportField.Gps, 1.2f, e => e.Gps),
             };
             switch (kind)
             {
                 case SourceKind.Plate:
-                    cols.Add(new EventColumn(ReportText.T("Biển số", "Plate"), 1.1f, e => e.Plate));
-                    cols.Add(new EventColumn(ReportText.T("Loại xe", "Vehicle"), 1f, e => e.VehicleType));
-                    cols.Add(new EventColumn(ReportText.T("Màu biển", "Plate color"), 0.8f, e => e.PlateColor));
-                    cols.Add(new EventColumn(ReportText.T("Màu xe", "Color"), 0.8f, e => e.VehicleColor));
-                    cols.Add(new EventColumn(ReportText.T("Đối tượng / chủ xe", "Owner"), 1.4f, e => e.Content));
-                    cols.Add(new EventColumn(ReportText.T("Trạng thái", "Status"), 1f, e => e.Status));
+                    cols.Add(new EventColumn(ReportField.Plate, 1.1f, e => e.Plate));
+                    cols.Add(new EventColumn(ReportField.VehicleType, 1f, e => e.VehicleType));
+                    cols.Add(new EventColumn(ReportField.PlateColor, 0.8f, e => e.PlateColor));
+                    cols.Add(new EventColumn(ReportField.VehicleColor, 0.8f, e => e.VehicleColor));
+                    cols.Add(new EventColumn(ReportField.Name, 1.4f, e => e.Content));
+                    cols.Add(new EventColumn(ReportField.Status, 1f, e => e.Status));
                     break;
                 case SourceKind.Face:
-                    cols.Add(new EventColumn(ReportText.T("Họ tên", "Name"), 1.6f, e => e.Content));
-                    cols.Add(new EventColumn(ReportText.T("Trạng thái", "Status"), 1f, e => e.Status));
-                    cols.Add(new EventColumn(ReportText.T("Ghi chú", "Note"), 2f, e => e.Note));
+                    cols.Add(new EventColumn(ReportField.Name, 1.6f, e => e.Content));
+                    cols.Add(new EventColumn(ReportField.Status, 1f, e => e.Status));
+                    cols.Add(new EventColumn(ReportField.Note, 2f, e => e.Note));
                     break;
                 default:
-                    cols.Add(new EventColumn(ReportText.T("Loại cảnh báo", "Alert type"), 1.3f, e => e.TypeName));
-                    cols.Add(new EventColumn(ReportText.T("Nội dung", "Content"), 1f, e => e.Content));
-                    cols.Add(new EventColumn(ReportText.T("Trạng thái", "Status"), 1.3f, e => e.Status));
-                    cols.Add(new EventColumn(ReportText.T("Ghi chú xử lý", "Review note"), 2f, e => e.Note));
+                    cols.Add(new EventColumn(ReportField.AlertType, 1.3f, e => e.TypeName));
+                    cols.Add(new EventColumn(ReportField.Content, 1f, e => e.Content));
+                    cols.Add(new EventColumn(ReportField.Status, 1.3f, e => e.Status));
+                    cols.Add(new EventColumn(ReportField.Note, 2f, e => e.Note));
                     break;
             }
             return cols;
         }
 
-        /// <summary>Bảng xuất file từ danh sách sự kiện (có cột STT).</summary>
-        public static ReportTable ToTable(string title, ReportFilter f, IList<EventItem> items, bool withImages, string footer)
+        public static ReportTable ToTable(ReportFilter f, IList<EventItem> items, bool pictures, ExportFormat format, string footer)
         {
             var cols = For(f.Source.Kind);
-            var t = new ReportTable { Title = title, SheetName = f.Source.Name };
-            t.Info.AddRange(f.Describe());
-            t.Info.Add(ReportText.T("Tổng số: ", "Total: ") + items.Count.ToString("#,##0", ReportText.Vi) + " - " + ReportExport.ExportedBy());
-            t.Columns.Add(new ReportColumn(ReportText.T("STT", "No."), 0.5f, true));
-            t.Columns.AddRange(cols.Select(c => new ReportColumn(c.Header, c.Width)));
-            int i = 0;
-            foreach (var e in items)
+            var fields = cols.Select(c => c.Field).Concat(new[] { ReportField.Image, ReportField.PanoramaImage }).ToList();
+            if (f.Source.Kind == SourceKind.Plate) fields.Add(ReportField.PlateImage);
+
+            var rows = items.Select(e =>
             {
-                var row = new object[cols.Count + 1];
-                row[0] = ++i;
-                for (int c = 0; c < cols.Count; c++) row[c + 1] = cols[c].Value(e);
-                t.Rows.Add(row);
-            }
-            if (withImages) t.RowImages = items.Select(e => e.BestImage()).ToList();
+                var row = new ReportRow();
+                foreach (var c in cols) row[c.Field] = c.Value(e);
+                row[ReportField.Image] = e.Locate(e.ImagePath);
+                row[ReportField.PanoramaImage] = e.Locate(e.FullImagePath);
+                row[ReportField.PlateImage] = e.Locate(e.PlateImagePath);
+                if (pictures) row.Picture = e.BestImage();
+                return row;
+            });
+            var t = ReportTemplate.Build(ReportTemplate.Title(pictures, f.Source.Name), f.Source.Name, f.Describe(), fields, rows, format, pictures);
             t.Footer = footer;
             return t;
         }

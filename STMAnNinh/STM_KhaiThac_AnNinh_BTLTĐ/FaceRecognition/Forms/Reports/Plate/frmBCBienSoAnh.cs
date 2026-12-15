@@ -25,7 +25,7 @@ using STM_KhaiThac_AnNinh.Core.Logging;
 using STM_KhaiThac_AnNinh.Core.Services;
 using STM_KhaiThac_AnNinh.Core.Imaging;
 
-using STM_KhaiThac_AnNinh.Core.Reports.Export;
+using STM_Shared.Reports;
 
 using STM_KhaiThac_AnNinh.Core.Security;
 
@@ -33,6 +33,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Plate
 {
     public partial class frmBCBienSoAnh : Form
     {
+        string cameraFilter = "";   // tên camera của lần tìm, in ở đầu file xuất
         // khoảng thời gian đang tìm kiếm
         DateTime rangeFrom = DateTime.Now, rangeTo = DateTime.Now;
         public frmBCBienSoAnh()
@@ -163,6 +164,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Plate
                 dateTo_BS = rangeTo;
 
                 #region Chọn camera
+                cameraFilter = cbxCamera.SelectedIndex > 0 ? cbxCamera.Text : "";
                 if (cbxCamera.SelectedIndex > 0)//không phải tất cả
                     tencamtimkiem = cbxCamera.Text;
                 else
@@ -761,8 +763,8 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Plate
                         source.GetPage(0, 1);   // để lấy tổng số khớp
                         total = source.Total;
                     });
-                await ReportExport.SaveEventList(this, format, ReportText.T("BaoCaoAnhBS", "PlatePhotoReport"), total,
-                    limit => BuildExportTable(source, limit, format != ExportFormat.Csv), true);
+                await ReportExport.SaveEventList(this, format, ReportTemplate.FileName(true, "BienSo"), total,
+                    limit => BuildExportTable(source, limit, format), true);
             }
             catch (Exception ex)
             {
@@ -776,51 +778,36 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Plate
             }
         }
 
-        ReportTable BuildExportTable(PlateEventSearch search, int? limit, bool withImages)
+        ReportTable BuildExportTable(PlateEventSearch search, int? limit, ExportFormat format)
         {
-            var t = new ReportTable { Title = ReportText.T("BÁO CÁO ẢNH BIỂN SỐ", "LICENSE PLATE PHOTO REPORT") };
-            t.Info.Add(ReportText.T("Từ ", "From ") + dateFrom_timkiem.ToString("dd/MM/yyyy HH:mm:ss") + ReportText.T(" đến ", " to ") + dateTo_timkiem.ToString("dd/MM/yyyy HH:mm:ss"));
-            t.Info.Add(ReportExport.ExportedBy());
-            t.Columns.Add(new ReportColumn(ReportText.T("STT", "No."), 0.6f, true));
-            t.Columns.Add(new ReportColumn(ReportText.T("Ngày", "Date"), 1.1f));
-            t.Columns.Add(new ReportColumn(ReportText.T("Giờ", "Time"), 0.9f));
-            t.Columns.Add(new ReportColumn(ReportText.T("Biển số", "Plate"), 1.2f));
-            t.Columns.Add(new ReportColumn(ReportText.T("Vị trí", "Location"), 1.6f));
-            t.Columns.Add(new ReportColumn(ReportText.T("Họ tên", "Name"), 1.6f));
-            t.Columns.Add(new ReportColumn(ReportText.T("Loại xe", "Vehicle type"), 0.9f));
-            t.Columns.Add(new ReportColumn(ReportText.T("Màu biển", "Plate color"), 0.9f));
-            t.Columns.Add(new ReportColumn(ReportText.T("Màu xe", "Vehicle color"), 0.9f));
-            if (withImages) t.RowImages = new List<string>();
-            else
-            {
-                t.Columns.Add(new ReportColumn(ReportText.T("Ảnh biển số", "Plate image"), 3));
-                t.Columns.Add(new ReportColumn(ReportText.T("Ảnh phương tiện", "Vehicle image"), 3));
-            }
-
+            var rows = new List<ReportRow>();
             int max = limit ?? int.MaxValue;
             foreach (var batch in search.ReadAll(1000))
             {
                 foreach (IHit<BienSoLuuES> hit in batch)
                 {
-                    if (t.Rows.Count >= max) return t;
+                    if (rows.Count >= max) break;
                     BienSoLuuES s = hit.Source;
                     bool local = AppState.configs.localReport;
                     string plateImage = local ? s.PathImageBienSo : ImageService.ConvertPathImageToNetworkLink(s.PathImageBienSo, s.IPMay);
                     string vehicleImage = local ? s.PathImagePhuongTien : ImageService.ConvertPathImageToNetworkLink(s.PathImagePhuongTien, s.IPMay);
-                    var cells = new List<object> { t.Rows.Count + 1, s.EventDateTime.ToString("dd/MM/yyyy"), s.EventDateTime.ToString("HH:mm:ss"),
-                        s.PlateNumber, s.ViTri, s.HoTenDoiTuong, PlateCodes.VehicleTypeName(s.VehicleTypeByAI), PlateCodes.PlateColorName(s.MauBien), PlateCodes.VehicleColorName(s.MauXe) };
-                    // ảnh giống ô ảnh trên màn hình: ảnh phương tiện, máy lưu ảnh không có thì dùng ảnh biển số
-                    if (withImages) t.RowImages.Add(local && !File.Exists(vehicleImage) ? plateImage : vehicleImage);
-                    else
+                    rows.Add(new ReportRow
                     {
-                        cells.Add(plateImage);
-                        cells.Add(vehicleImage);
-                    }
-                    t.Rows.Add(cells.ToArray());
+                        [ReportField.Time] = s.EventDateTime, [ReportField.Camera] = s.ViTri, [ReportField.Plate] = s.PlateNumber,
+                        [ReportField.VehicleType] = PlateCodes.VehicleTypeName(s.VehicleTypeByAI), [ReportField.PlateColor] = PlateCodes.PlateColorName(s.MauBien),
+                        [ReportField.VehicleColor] = PlateCodes.VehicleColorName(s.MauXe), [ReportField.Name] = s.HoTenDoiTuong,
+                        [ReportField.Case] = s.VuViec, [ReportField.ProcessingPc] = s.IPMay,
+                        [ReportField.Image] = vehicleImage, [ReportField.PlateImage] = plateImage,
+                        // ảnh giống ô ảnh trên màn hình: ảnh phương tiện, máy lưu ảnh không có thì dùng ảnh biển số
+                        Picture = local && !File.Exists(vehicleImage) ? plateImage : vehicleImage,
+                    });
                 }
-                if (t.Rows.Count >= max) break;
+                if (rows.Count >= max) break;
             }
-            return t;
+            string type = ReportText.T("Biển số", "License plate");
+            return ReportTemplate.Build(ReportTemplate.Title(true, type), type,
+                ReportTemplate.Conditions(dateFrom_timkiem, dateTo_timkiem, type, cameraFilter),
+                new[] { ReportField.Time, ReportField.Camera, ReportField.Plate, ReportField.VehicleType, ReportField.PlateColor, ReportField.VehicleColor, ReportField.Name, ReportField.Case, ReportField.ProcessingPc, ReportField.Image, ReportField.PlateImage }, rows, format, true);
         }
         #endregion
 

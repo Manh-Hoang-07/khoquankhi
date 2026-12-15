@@ -1,8 +1,8 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Drawing;
 
-namespace STM_KhaiThac_AnNinh.Core.Reports.Export
+namespace STM_Shared.Reports
 {
     public enum ExportFormat { Excel, Pdf, Csv }
 
@@ -46,8 +46,8 @@ namespace STM_KhaiThac_AnNinh.Core.Reports.Export
         {
             if (v == null || v == DBNull.Value) return "";
             if (v is DateTime) return ((DateTime)v).ToString("dd/MM/yyyy HH:mm:ss");
-            if (v is double || v is float || v is decimal) return Convert.ToDouble(v).ToString("#,##0.##", ReportText.Vi);
-            if (v is long || v is int) return Convert.ToInt64(v).ToString("#,##0", ReportText.Vi);
+            if (v is double || v is float || v is decimal) return Convert.ToDouble(v).ToString("#,##0.##", ReportHost.Vi);
+            if (v is long || v is int) return Convert.ToInt64(v).ToString("#,##0", ReportHost.Vi);
             return v.ToString();
         }
 

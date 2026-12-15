@@ -1,7 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
-using STM_AnNinh.Core.Reports.Export;
+using STM_Shared.Reports;
 using STM_AnNinh.Data.Repository;
 using STM_AnNinh.Core.Common;
 
@@ -183,12 +183,10 @@ namespace STM_AnNinh.Core.Reports
                 Title = ReportText.T("BÁO CÁO THỐNG KÊ ", "STATISTICS REPORT - ") + source.Name.ToUpperInvariant(),
                 SheetName = mode == StatisticsMode.ByPeriod ? ReportText.T("Theo ", "By ") + ReportPeriod.KindName(grouping).ToLowerInvariant() : ReportText.T("Theo camera", "By camera"),
             };
-            t.Info.Add(ReportText.T("Loại sự kiện: ", "Event type: ") + source.Name);
-            t.Info.Add(ReportText.T("Thời gian: ", "Time: ") + new DateRange(f.From, f.To));
+            t.Info.AddRange(ReportTemplate.Conditions(f.From, f.To, source.Name, f.CameraId.HasValue ? f.CameraName : null));
             t.Info.Add(mode == StatisticsMode.ByPeriod
                 ? ReportText.T("Thống kê theo: ", "Grouped by: ") + ReportPeriod.KindName(grouping)
                 : ReportText.T("Thống kê theo: camera", "Grouped by: camera"));
-            t.Info.Add(ReportText.T("Camera: ", "Camera: ") + (f.CameraId.HasValue ? f.CameraName : ReportText.T("Tất cả", "All")));
             if (source.Kind == SourceKind.Plate)
                 foreach (string line in PlateConditions(f)) t.Info.Add(line);
 

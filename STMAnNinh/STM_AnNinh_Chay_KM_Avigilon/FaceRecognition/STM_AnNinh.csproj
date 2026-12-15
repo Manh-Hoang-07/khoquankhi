@@ -762,10 +762,22 @@
     <Compile Include="Core\Reports\EventItem.cs" />
     <Compile Include="Core\Reports\EventQuery.cs" />
     <Compile Include="Core\Reports\ReportImages.cs" />
-    <Compile Include="Core\Reports\Export\ExcelExporter.cs" />
-    <Compile Include="Core\Reports\Export\PdfExporter.cs" />
-    <Compile Include="Core\Reports\Export\ReportExport.cs" />
-    <Compile Include="Core\Reports\Export\ReportTable.cs" />
+    <Compile Include="Core\Reports\ReportHost.cs" />
+    <Compile Include="..\..\Shared\Reports\ReportTable.cs">
+      <Link>Core\Reports\Shared\ReportTable.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Shared\Reports\ReportExport.cs">
+      <Link>Core\Reports\Shared\ReportExport.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Shared\Reports\ReportTemplate.cs">
+      <Link>Core\Reports\Shared\ReportTemplate.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Shared\Reports\ExcelExporter.cs">
+      <Link>Core\Reports\Shared\ExcelExporter.cs</Link>
+    </Compile>
+    <Compile Include="..\..\Shared\Reports\PdfExporter.cs">
+      <Link>Core\Reports\Shared\PdfExporter.cs</Link>
+    </Compile>
     <Compile Include="Core\Reports\StatisticsBuilder.cs" />
     <Compile Include="Controls\Reports\StatisticsChart.cs" />
     <Compile Include="Controls\Common\CardTable.cs">

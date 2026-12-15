@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Drawing;
 using System.Linq;
@@ -7,7 +7,7 @@ using MigraDoc.DocumentObjectModel.Tables;
 using MigraDoc.Rendering;
 using Color = MigraDoc.DocumentObjectModel.Color;
 
-namespace STM_AnNinh.Core.Reports.Export
+namespace STM_Shared.Reports
 {
     /// <summary>
     /// Xuất báo cáo ra PDF bằng PDFsharp-MigraDoc (tạo PDF trực tiếp, không cần Office như cách cũ của Khai Thác).
@@ -49,7 +49,7 @@ namespace STM_AnNinh.Core.Reports.Export
             Paragraph footer = sec.Footers.Primary.AddParagraph();
             footer.Format.Alignment = ParagraphAlignment.Right;
             footer.Format.Font.Size = 7.5;
-            footer.AddText(ReportText.T("Trang ", "Page "));
+            footer.AddText(ReportHost.T("Trang ", "Page "));
             footer.AddPageField();
             footer.AddText("/");
             footer.AddNumPagesField();
@@ -91,7 +91,7 @@ namespace STM_AnNinh.Core.Reports.Export
             header.Format.Alignment = ParagraphAlignment.Center;
             header.VerticalAlignment = VerticalAlignment.Center;
             int offset = images ? 1 : 0;
-            if (images) header.Cells[0].AddParagraph(ReportText.T("Ảnh", "Image"));
+            if (images) header.Cells[0].AddParagraph(ReportHost.T("Ảnh", "Image"));
             for (int c = 0; c < t.Columns.Count; c++) header.Cells[c + offset].AddParagraph(t.Columns[c].Header);
 
             for (int i = 0; i < t.Rows.Count; i++)
@@ -100,18 +100,18 @@ namespace STM_AnNinh.Core.Reports.Export
                 r.VerticalAlignment = VerticalAlignment.Center;
                 if (images)
                 {
-                    using (Bitmap thumb = ReportImages.LoadThumbnail(t.RowImages[i], 240, 180))
+                    using (Bitmap thumb = ReportHost.LoadThumbnail(t.RowImages[i], 240, 180))
                     {
                         if (thumb != null)
                         {
-                            var img = r.Cells[0].AddImage("base64:" + Convert.ToBase64String(ReportImages.Jpeg(thumb, 75)));
+                            var img = r.Cells[0].AddImage("base64:" + Convert.ToBase64String(ReportHost.Jpeg(thumb, 75)));
                             img.LockAspectRatio = true;
                             if (thumb.Width >= thumb.Height * 4 / 3) img.Width = Unit.FromCentimeter(imageColCm - 0.2);
                             else img.Height = Unit.FromCentimeter((imageColCm - 0.2) * 0.75);
                         }
                         else
                         {
-                            r.Cells[0].AddParagraph(ReportText.T("(không có ảnh)", "(no image)"));
+                            r.Cells[0].AddParagraph(ReportHost.T("(không có ảnh)", "(no image)"));
                         }
                     }
                 }
@@ -142,7 +142,7 @@ namespace STM_AnNinh.Core.Reports.Export
                 Paragraph p = sec.AddParagraph();
                 p.Format.SpaceBefore = Unit.FromPoint(10);
                 p.Format.Alignment = ParagraphAlignment.Center;
-                var img = p.AddImage("base64:" + Convert.ToBase64String(ReportImages.Png(t.Chart)));
+                var img = p.AddImage("base64:" + Convert.ToBase64String(ReportHost.Png(t.Chart)));
                 img.LockAspectRatio = true;
                 img.Width = Unit.FromCentimeter(Math.Min(pageWidthCm, t.Chart.Width / 37.8));
             }

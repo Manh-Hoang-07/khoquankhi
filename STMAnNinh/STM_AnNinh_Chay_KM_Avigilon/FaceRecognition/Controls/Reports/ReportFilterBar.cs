@@ -7,7 +7,7 @@ using System.Windows.Forms;
 using FontAwesome.Sharp;
 using STM_AnNinh.Core;
 using STM_AnNinh.Core.Reports;
-using STM_AnNinh.Core.Reports.Export;
+using STM_Shared.Reports;
 using STM_AnNinh.Data.Repository;
 using STM_AnNinh.Core.Common;
 using STM_AnNinh.Core.Logging;

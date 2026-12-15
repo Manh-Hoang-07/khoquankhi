@@ -61,6 +61,11 @@ namespace STM_KhaiThac_AnNinh.Models.Results
 
     public class HienThiDTGrid_BS
     {
+        // giá trị gốc, để file xuất dịch màu / loại xe giống nhau ở mọi báo cáo (PlateCodes)
+        public int MauBienCode { get; set; }
+        public string VehicleTypeRaw { get; set; }
+        public string VehicleColorRaw { get; set; }
+
         // constructor
         public HienThiDTGrid_BS()
         {

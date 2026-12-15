@@ -609,7 +609,7 @@ namespace STM_AnNinh.Forms.Reports.Common
             this.filter.Size = new System.Drawing.Size(1000, 203);
             this.filter.TabIndex = 2;
             this.filter.SearchClicked += new System.EventHandler(this.filter_SearchClicked);
-            this.filter.ExportClicked += new System.EventHandler<STM_AnNinh.Core.Reports.Export.ExportFormat>(this.filter_ExportClicked);
+            this.filter.ExportClicked += new System.EventHandler<STM_Shared.Reports.ExportFormat>(this.filter_ExportClicked);
             this.filter.SourceChanged += new System.EventHandler(this.filter_SourceChanged);
             // 
             // EventReportForm

@@ -27,12 +27,13 @@ using STM_KhaiThac_AnNinh.Core.Security;
 using STM_KhaiThac_AnNinh.Core.Services;
 using STM_KhaiThac_AnNinh.Core.Imaging;
 
-using STM_KhaiThac_AnNinh.Core.Reports.Export;
+using STM_Shared.Reports;
 
 namespace STM_KhaiThac_AnNinh.Forms.Reports.Face
 {
     public partial class frmBCKhuonMatAnh : Form
     {
+        string cameraFilter = "";   // tên camera của lần tìm, in ở đầu file xuất
         // khoảng thời gian đang tìm kiếm
         DateTime rangeFrom = DateTime.Now, rangeTo = DateTime.Now;
         public frmBCKhuonMatAnh()
@@ -241,6 +242,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Face
                 if (txtTenNhanVienTimKiem.Text != "")
                     commandStringDK.Add(new EventCond("IDNhanVien", "=", (long)idNhanVien));
 
+                cameraFilter = cbxCamera.SelectedIndex > 0 ? cbxCamera.Text : "";
                 if (cbxCamera.SelectedIndex > 0)//không phải tất cả
                     commandStringDK.Add(new EventCond("indexCamera", "=", ((CameraItem)cbxCamera.SelectedItem).No));
 
@@ -991,8 +993,8 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Face
                 DateTime from = dateFrom_timkiem, to = dateTo_timkiem;
                 long total = !hasSearched || from > to ? 0
                     : await Task.Run(() => AppState.configs.Repo.Reports.CountEventsMatching(EventTables.Face, from, to, source));
-                await ReportExport.SaveEventList(this, format, ReportText.T("BaoCaoAnhKM", "FacePhotoReport"), total,
-                    limit => BuildExportTable(source, limit, format != ExportFormat.Csv), true);
+                await ReportExport.SaveEventList(this, format, ReportTemplate.FileName(true, "KhuonMat"), total,
+                    limit => BuildExportTable(source, limit, format), true);
             }
             catch (Exception ex)
             {
@@ -1006,35 +1008,31 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Face
             }
         }
 
-        ReportTable BuildExportTable(List<EventCond> conds, int? limit, bool withImages)
+        ReportTable BuildExportTable(List<EventCond> conds, int? limit, ExportFormat format)
         {
             DataTable data = AppState.configs.Repo.Reports.Events(EventTables.Face, dateFrom_timkiem, dateTo_timkiem, conds,
-                new[] { "ID", "IPMayXuLy", "EventDateTime", "TenNhanVien", "FileAnh", "TenCam", "MaKhongMoCua" }, indexChonSapXep == 0, limit);
-            var t = new ReportTable { Title = ReportText.T("BÁO CÁO ẢNH KHUÔN MẶT", "FACE PHOTO REPORT") };
-            t.Info.Add(ReportText.T("Từ ", "From ") + dateFrom_timkiem.ToString("dd/MM/yyyy HH:mm:ss") + ReportText.T(" đến ", " to ") + dateTo_timkiem.ToString("dd/MM/yyyy HH:mm:ss"));
-            t.Info.Add(ReportExport.ExportedBy());
-            t.Columns.Add(new ReportColumn(ReportText.T("STT", "No."), 0.6f, true));
-            t.Columns.Add(new ReportColumn(ReportText.T("Ngày", "Date"), 1.1f));
-            t.Columns.Add(new ReportColumn(ReportText.T("Giờ", "Time"), 0.9f));
-            t.Columns.Add(new ReportColumn("Camera", 1.6f));
-            t.Columns.Add(new ReportColumn(ReportText.T("Họ tên", "Name"), 1.8f));
-            t.Columns.Add(new ReportColumn(ReportText.T("Nhóm", "Group"), 1.2f));
-            if (withImages) t.RowImages = new List<string>();
-            else t.Columns.Add(new ReportColumn(ReportText.T("Ảnh khuôn mặt", "Face image"), 3));
-            if (data == null) return t;
-            using (data)
-                foreach (DataRow dtr in data.Rows)
-                {
-                    DateTime time = Convert.ToDateTime(dtr["EventDateTime"]);
-                    string image = AppState.configs.localReport ? dtr["FileAnh"].ToString()
-                        : ImageService.ConvertPathImageToNetworkLink(dtr["FileAnh"].ToString(), dtr["IPMayXuLy"].ToString());
-                    var cells = new List<object> { t.Rows.Count + 1, time.ToString("dd/MM/yyyy"), time.ToString("HH:mm:ss"),
-                        dtr["TenCam"].ToString(), dtr["TenNhanVien"].ToString(), dtr["MaKhongMoCua"].ToString() };
-                    if (withImages) t.RowImages.Add(image);
-                    else cells.Add(image);
-                    t.Rows.Add(cells.ToArray());
-                }
-            return t;
+                new[] { "ID", "IPMayXuLy", "EventDateTime", "TenNhanVien", "FileAnh", "FileAnhGoc", "TenCam", "MaKhongMoCua", "BietDanh", "VuViec" }, indexChonSapXep == 0, limit);
+            var rows = new List<ReportRow>();
+            if (data != null)
+                using (data)
+                    foreach (DataRow dtr in data.Rows)
+                    {
+                        string ip = dtr["IPMayXuLy"].ToString();
+                        Func<string, string> link = p => AppState.configs.localReport || p == "" ? p : ImageService.ConvertPathImageToNetworkLink(p, ip);
+                        string image = link(dtr["FileAnh"].ToString());
+                        rows.Add(new ReportRow
+                        {
+                            [ReportField.Time] = Convert.ToDateTime(dtr["EventDateTime"]), [ReportField.Camera] = dtr["TenCam"].ToString(),
+                            [ReportField.Name] = dtr["TenNhanVien"].ToString(), [ReportField.Alias] = dtr["BietDanh"].ToString(),
+                            [ReportField.Group] = dtr["MaKhongMoCua"].ToString(), [ReportField.Case] = dtr["VuViec"].ToString(),
+                            [ReportField.ProcessingPc] = ip, [ReportField.Image] = image, [ReportField.PanoramaImage] = link(dtr["FileAnhGoc"].ToString()),
+                            Picture = image,
+                        });
+                    }
+            string type = ReportText.T("Khuôn mặt", "Face");
+            return ReportTemplate.Build(ReportTemplate.Title(true, type), type,
+                ReportTemplate.Conditions(dateFrom_timkiem, dateTo_timkiem, type, cameraFilter),
+                new[] { ReportField.Time, ReportField.Camera, ReportField.Name, ReportField.Alias, ReportField.Group, ReportField.Case, ReportField.ProcessingPc, ReportField.Image, ReportField.PanoramaImage }, rows, format, true);
         }
         #endregion
 

@@ -32,12 +32,13 @@ using STM_KhaiThac_AnNinh.Core.Services;
 using STM_KhaiThac_AnNinh.Core.Imaging;
 using STM_KhaiThac_AnNinh.Core.Video;
 
-using STM_KhaiThac_AnNinh.Core.Reports.Export;
+using STM_Shared.Reports;
 
 namespace STM_KhaiThac_AnNinh.Forms.Reports.Security
 {
     public partial class frmBCAnNinh : Form
     {
+        string cameraFilter = "";   // tên camera của lần tìm, in ở đầu file xuất
         // khoảng thời gian đang tìm kiếm
         DateTime rangeFrom = DateTime.Now, rangeTo = DateTime.Now;
 
@@ -180,6 +181,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Security
                 dateFrom = rangeFrom;
                 dateTo = rangeTo;
 
+                cameraFilter = cbxCamera.SelectedIndex > 0 ? cbxCamera.Text : "";
                 if (cbxCamera.SelectedIndex > 0)//không phải tất cả
                 {
                     commandDK.Add(new EventCond("indexCamera", "=", ((CameraItem)cbxCamera.SelectedItem).No));
@@ -223,6 +225,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Security
             {
                 eventDateTime = DateTime.Now;
                 tenNhanVien = "";
+                ipMayXuLy = fileAnh = "";
                 idEvent = -1;
                 bangEvent = "";
                 phongBan = "";
@@ -243,6 +246,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Security
 
             public DateTime eventDateTime { get; set; }
             public string tenNhanVien { get; set; }
+            public string ipMayXuLy, fileAnh;
             public Int64 idEvent { get; set; }
             public string bangEvent { get; set; }
             public string phongBan { get; set; }
@@ -323,6 +327,8 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Security
 
                 hienThiDTGrid.eventDateTime = Convert.ToDateTime(dtr["EventDateTime"]);
                 hienThiDTGrid.tenNhanVien = tenCanhBaoTimKiem;
+                hienThiDTGrid.ipMayXuLy = dtr["IPMayXuLy"].ToString();
+                hienThiDTGrid.fileAnh = dtr["FileAnh"].ToString() + ".jpg";
                 hienThiDTGrid.idEvent = Convert.ToInt64(dtr["ID"]);
                 hienThiDTGrid.bangEvent = bangTimKiem;
 
@@ -822,8 +828,8 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Security
             {
                 btnExport.Enabled = false;
                 picLoading.Visible = true;
-                await ReportExport.SaveEventList(this, format, ReportText.T("BaoCaoAnNinh", "SecurityReport"), tongsoBanGhi,
-                    limit => BuildExportTable(TaiDuLieu(0, limit)));
+                await ReportExport.SaveEventList(this, format, ReportTemplate.FileName(false, "AnNinh"), tongsoBanGhi,
+                    limit => BuildExportTable(TaiDuLieu(0, limit), format));
             }
             catch (Exception ex)
             {
@@ -837,32 +843,23 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Security
             }
         }
 
-        ReportTable BuildExportTable(List<HienThiDTGrid> rows)
+        internal static string ReviewStatusName(int status)
         {
-            var t = new ReportTable { Title = ReportText.T("BÁO CÁO SỰ KIỆN AN NINH", "SECURITY EVENT REPORT") };
-            t.Info.Add(ReportText.T("Từ ", "From ") + tuNgayTimKiem.ToString("dd/MM/yyyy HH:mm:ss") + ReportText.T(" đến ", " to ") + denNgayTimKiem.ToString("dd/MM/yyyy HH:mm:ss"));
-            t.Info.Add(ReportExport.ExportedBy());
-            t.Columns.Add(new ReportColumn(ReportText.T("STT", "No."), 0.6f, true));
-            t.Columns.Add(new ReportColumn(ReportText.T("Ngày", "Date"), 1.1f));
-            t.Columns.Add(new ReportColumn(ReportText.T("Giờ", "Time"), 0.9f));
-            t.Columns.Add(new ReportColumn("Camera", 1.6f));
-            t.Columns.Add(new ReportColumn(ReportText.T("Cảnh báo", "Alert"), 1.4f));
-            t.Columns.Add(new ReportColumn(ReportText.T("Độ tin cậy", "Confidence"), 0.8f, true));
-            t.Columns.Add(new ReportColumn(ReportText.T("Nội dung", "Content"), 2));
-            t.Columns.Add(new ReportColumn(ReportText.T("Tọa độ", "Coordinates"), 1.4f));
-            t.Columns.Add(new ReportColumn(ReportText.T("Trạng thái xử lý", "Status"), 1.2f));
-            t.Columns.Add(new ReportColumn(ReportText.T("Ghi chú xử lý", "Note"), 1.6f));
-            t.Columns.Add(new ReportColumn(ReportText.T("Người xử lý", "Handled by"), 1.2f));
-            for (int i = 0; i < rows.Count; i++)
-            {
-                HienThiDTGrid r = rows[i];
-                string status = r.trangThaiKiemDuyet == 1 ? ReportText.T("Đã xử lý", "Processed")
-                              : r.trangThaiKiemDuyet == 2 ? ReportText.T("Bỏ qua", "Ignored")
-                              : ReportText.T("Chưa xử lý", "Not confirmed yet");
-                t.Rows.Add(new object[] { i + 1, r.eventDateTime.ToString("dd/MM/yyyy"), r.eventDateTime.ToString("HH:mm:ss"), r.tenCam, r.tenNhanVien,
-                    r.confidence.ToString("0.##"), r.bietDanh, r.vuViec, status, r.trangThaiKiemDuyet == 1 ? r.ghiChuKiemDuyet : "", r.nguoiKiemDuyet });
-            }
-            return t;
+            return status == 1 ? ReportText.T("Đã xử lý", "Processed") : status == 2 ? ReportText.T("Bỏ qua", "Ignored") : ReportText.T("Chưa xử lý", "Not confirmed yet");
+        }
+
+        ReportTable BuildExportTable(List<HienThiDTGrid> rows, ExportFormat format)
+        {
+            return ReportTemplate.Build(ReportTemplate.Title(false, tenCanhBaoTimKiem), ReportText.T("An ninh", "Security"),
+                ReportTemplate.Conditions(tuNgayTimKiem, denNgayTimKiem, tenCanhBaoTimKiem, cameraFilter),
+                new[] { ReportField.Time, ReportField.Camera, ReportField.Gps, ReportField.AlertType, ReportField.Content, ReportField.Confidence, ReportField.Status, ReportField.Note, ReportField.Handler, ReportField.ProcessingPc, ReportField.Image },
+                rows.Select(r => new ReportRow
+                {
+                    [ReportField.Time] = r.eventDateTime, [ReportField.Camera] = r.tenCam, [ReportField.Gps] = r.vuViec,
+                    [ReportField.AlertType] = r.tenNhanVien, [ReportField.Content] = r.bietDanh, [ReportField.Confidence] = r.confidence.ToString("0.##"),
+                    [ReportField.Status] = ReviewStatusName(r.trangThaiKiemDuyet), [ReportField.Note] = r.trangThaiKiemDuyet == 1 ? r.ghiChuKiemDuyet : "",
+                    [ReportField.Handler] = r.nguoiKiemDuyet, [ReportField.ProcessingPc] = r.ipMayXuLy, [ReportField.Image] = r.fileAnh,
+                }), format, false);
         }
 
         private void picObject_Click(object sender, EventArgs e)

@@ -42,12 +42,13 @@ using STM_KhaiThac_AnNinh.Core.Imaging;
 using STM_KhaiThac_AnNinh.Core.Video;
 
 
-using STM_KhaiThac_AnNinh.Core.Reports.Export;
+using STM_Shared.Reports;
 
 namespace STM_KhaiThac_AnNinh.Forms.Reports.Plate
 {
     public partial class frmBCBienSo : Form
     {
+        string cameraFilter = "";   // tên camera của lần tìm, in ở đầu file xuất
         // khoảng thời gian đang tìm kiếm
         DateTime rangeFrom = DateTime.Now, rangeTo = DateTime.Now;
         readonly PictureBox picTemp = new PictureBox();   // chỉ dùng để nạp ảnh từ đường dẫn
@@ -336,6 +337,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Plate
                 printTitle1 = T("Từ ", "From ") + dateFrom.ToString("dd/MM/yyyy HH:mm:ss") + T(" đến ", " to ") + dateTo.ToString("dd/MM/yyyy HH:mm:ss");
 
                 #region Chọn theo tên cam / điểm giám sát
+                cameraFilter = cbxCamera.SelectedIndex > 0 ? cbxCamera.Text : "";
                 if (cbxCamera.SelectedIndex > 0)
                 {
                     tencamtimkiem = cbxCamera.Text;
@@ -1270,204 +1272,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Plate
             }
         }
 
-        private async void btnXuatExcell_Click(object sender, EventArgs e)
-        {
-            if (!PermissionGuard.Demand(PermissionGuard.ReportExport)) return;
-
-            try
-            {
-                frmQuestion frm = new frmQuestion();
-                frm.Message = Lang.T("Bạn muốn xuất dữ liệu excel cho ") + tongsoBanGhi.ToString("n0") + Lang.T(" bản ghi?");
-                if (frm.ShowDialog() == DialogResult.OK)
-                {
-                    UiHelper.SetControlPropertyValue(picLoading, "Visible", true);
-                    await ChayLoadTatCaThongTin();
-                    UiHelper.SetControlPropertyValue(picLoading, "Visible", false);
-                    frmCheckbox frm2 = new frmCheckbox();
-                    if (frm2.ShowDialog() == DialogResult.OK)
-                    {
-                        if (hienThiDTGrids.Count > 0)
-                        {
-                            ExcelPackage.LicenseContext = OfficeOpenXml.LicenseContext.NonCommercial;
-
-                            using (ExcelPackage excelPackage = new ExcelPackage(new FileInfo(System.IO.Path.Combine(System.Windows.Forms.Application.StartupPath, "SampleFile", "BaoCaoBienSo.xlsx"))))
-                            {
-                                //create an instance of the the first sheet in the loaded file
-                                ExcelWorksheet worksheet = excelPackage.Workbook.Worksheets[0];
-                                worksheet.Cells[1, 1].Value = Lang.T("Báo cáo số liệu nhận dạng biển số từ ") + dateFrom.ToString("dd/MM/yyyy HH:mm:ss") + Lang.T(" đến ") + dateTo.ToString("dd/MM/yyyy HH:mm:ss");
-                                int k = 4;
-                                if (!frm2.BienSo) worksheet.DeleteColumn(k); else k++;
-                                if (!frm2.MauBien) worksheet.DeleteColumn(k); else k++;
-                                if (!frm2.LoaiXe) worksheet.DeleteColumn(k); else k++;
-                                if (!frm2.MauXe) worksheet.DeleteColumn(k); else k++;
-                                if (!frm2.ViTri) worksheet.DeleteColumn(k); else k++;
-                                if (!frm2.HoTen) worksheet.DeleteColumn(k); else k++;
-                                if (!frm2.VuViec) worksheet.DeleteColumn(k); else k++;
-                                if (!frm2.IPMay) worksheet.DeleteColumn(k); else k++;
-                                if (!frm2.PathBS) worksheet.DeleteColumn(k); else k++;
-                                if (!frm2.PathTC) worksheet.DeleteColumn(k); else k++;
-                                for (int i = 0; i < hienThiDTGrids.Count; i++)
-                                {
-                                    worksheet.Cells[3 + i, 1].Value = (i + 1).ToString();
-                                    worksheet.Cells[3 + i, 2].Value = hienThiDTGrids[i].EventDateTime.ToString("dd/MM/yyyy");
-                                    worksheet.Cells[3 + i, 3].Value = hienThiDTGrids[i].EventDateTime.ToString("HH:mm:ss");
-                                    int j = 4;
-                                    if (frm2.BienSo)
-                                    {
-                                        worksheet.Cells[3 + i, j].Value = hienThiDTGrids[i].PlateNumber;
-                                        j++;
-                                    }
-                                    if (frm2.MauBien)
-                                    {
-                                        worksheet.Cells[3 + i, j].Value = hienThiDTGrids[i].MauBienString;
-                                        j++;
-                                    }
-                                    if (frm2.LoaiXe)
-                                    {
-                                        worksheet.Cells[3 + i, j].Value = hienThiDTGrids[i].VehicleTypeByAI;
-                                        j++;
-                                    }
-                                    if (frm2.MauXe)
-                                    {
-                                        worksheet.Cells[3 + i, j].Value = hienThiDTGrids[i].MauXe;
-                                        j++;
-                                    }
-                                    if (frm2.ViTri)
-                                    {
-                                        worksheet.Cells[3 + i, j].Value = hienThiDTGrids[i].ViTri;
-                                        j++;
-                                    }
-                                    if (frm2.HoTen)
-                                    {
-                                        worksheet.Cells[3 + i, j].Value = hienThiDTGrids[i].HoTenDoiTuong;
-                                        j++;
-                                    }
-                                    if (frm2.VuViec)
-                                    {
-                                        worksheet.Cells[3 + i, j].Value = hienThiDTGrids[i].VuViec;
-                                        j++;
-                                    }
-                                    if (frm2.IPMay)
-                                    {
-                                        worksheet.Cells[3 + i, j].Value = hienThiDTGrids[i].IPMay;
-                                        j++;
-                                    }
-                                    if (frm2.PathBS)
-                                    {
-                                        Image _image = null;
-                                        if (AppState.configs.localReport)
-                                        {
-                                            _image = ImageHelper.LoadNoLock(hienThiDTGrids[i].PathImageBienSo);
-                                        }
-                                        else
-                                        {
-                                            picTemp.Load(hienThiDTGrids[i].PathImageBienSo);
-                                            _image = picTemp.Image;
-                                        }
-                                        using (var image = _image)
-                                        {
-                                            // Calculate aspect ratio
-                                            double aspectRatio = (double)image.Width / image.Height;
-
-                                            // Add the image to the worksheet
-                                            var picture = worksheet.Drawings.AddPicture($"Image_{i}_{j}", image);
-
-                                            // Target cell
-                                            var cell = worksheet.Cells[3 + i, j];
-
-                                            // Desired column width in pixels
-                                            const double targetColumnWidthInPixels = 150;
-
-                                            // Calculate dimensions
-                                            double targetRowHeightInPixels = targetColumnWidthInPixels / aspectRatio;
-                                            double targetColumnWidth = targetColumnWidthInPixels / 7;
-                                            double targetRowHeight = targetRowHeightInPixels / 1.3;
-
-                                            // Adjust column width and row height
-                                            worksheet.Column(cell.Start.Column).Width = targetColumnWidth;
-                                            worksheet.Row(cell.Start.Row).Height = targetRowHeight;
-
-                                            // Position and resize the picture to fit the cell
-                                            picture.SetPosition(cell.Start.Row - 1, 0, cell.Start.Column - 1, 0);
-                                            picture.SetSize((int)targetColumnWidthInPixels, (int)targetRowHeightInPixels);
-                                        };
-                                        j++;
-                                    }
-                                    if (frm2.PathTC)
-                                    {
-                                        Image _image = null;
-                                        if (AppState.configs.localReport)
-                                        {
-                                            _image = ImageHelper.LoadNoLock(hienThiDTGrids[i].PathImagePhuongTien);
-                                        }
-                                        else
-                                        {
-                                            picTemp.Load(hienThiDTGrids[i].PathImagePhuongTien);
-                                            _image = picTemp.Image;
-                                        }
-                                        using (var image = _image)
-                                        {
-                                            // Calculate aspect ratio
-                                            double aspectRatio = (double)image.Width / image.Height;
-
-                                            // Add the image to the worksheet
-                                            var picture = worksheet.Drawings.AddPicture($"Image_{i}_{j}", image);
-
-                                            // Target cell
-                                            var cell = worksheet.Cells[3 + i, j];
-
-                                            // Desired column width in pixels
-                                            const double targetColumnWidthInPixels = 150;
-
-                                            // Calculate dimensions
-                                            double targetRowHeightInPixels = targetColumnWidthInPixels / aspectRatio;
-                                            double targetColumnWidth = targetColumnWidthInPixels / 7;
-                                            double targetRowHeight = targetRowHeightInPixels / 1.3;
-
-                                            // Adjust column width and row height
-                                            worksheet.Column(cell.Start.Column).Width = targetColumnWidth;
-                                            worksheet.Row(cell.Start.Row).Height = targetRowHeight;
-
-                                            // Position and resize the picture to fit the cell
-                                            picture.SetPosition(cell.Start.Row - 1, 0, cell.Start.Column - 1, 0);
-                                            picture.SetSize((int)targetColumnWidthInPixels, (int)targetRowHeightInPixels);
-                                        };
-                                        j++;
-                                    }
-
-                                }
-                                saveFileDialog2.FileName = "BaoCaoBS_" + DateTime.Now.ToString("dd_MM_yyyy_HH_mm_ss");
-                                if (saveFileDialog2.ShowDialog() == DialogResult.OK)
-                                {
-                                    string filePath = saveFileDialog2.FileName;
-
-
-                                    //save the changes
-                                    excelPackage.SaveAs(filePath);
-                                    if (filePath != "" && File.Exists(filePath))
-                                    {
-                                        Process process = new Process();
-                                        ProcessStartInfo startInfo = new ProcessStartInfo();
-                                        startInfo.WindowStyle = ProcessWindowStyle.Hidden;
-                                        startInfo.FileName = "cmd.exe";
-
-                                        startInfo.Arguments = "/c " + filePath;
-                                        //ffmpeg.exe -i 
-                                        process.StartInfo = startInfo;
-                                        process.Start();
-                                    }
-                                }
-                            }
-                        }
-                    }
-                }
-            }
-            catch (Exception ex)
-            {
-                MessageBox.Show(ex.ToString());
-                AppLog.Add(LogType.Error, LogModule.UI, "Lỗi trong btnXuatExcell_Click", ex);
-            }
-        }
+        private void btnXuatExcell_Click(object sender, EventArgs e) { ExportList(ExportFormat.Excel); }
 
 
         private async Task ChayLoadTatCaThongTin()
@@ -1660,6 +1465,9 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Plate
                         dtr.IPMay = ipMay;
                         dtr.PathImageBienSo = pathImageBienSo;
                         dtr.PathImagePhuongTien = pathImagePhuongTien;
+                        dtr.MauBienCode = source.MauBien;
+                        dtr.VehicleTypeRaw = source.VehicleTypeByAI;
+                        dtr.VehicleColorRaw = source.MauXe;
                         dtr.PathImageToanCanhVeHinh = pathImageToanCanhVeHinh;
                     }                
                 }
@@ -2193,244 +2001,17 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Plate
 
         }
 
-        private async void btnPDF_Click(object sender, EventArgs e)
-        {
-            if (!PermissionGuard.Demand(PermissionGuard.ReportExport)) return;
-            try
-            {
-                string filePath = System.Windows.Forms.Application.StartupPath + "/Excel/BaoCaoBS_" + DateTime.Now.ToString("dd_MM_yyyy_HH_mm_ss") + ".xlsx";
-                frmQuestion frm = new frmQuestion();
-                frm.Message = Lang.T("Bạn muốn xuất dữ liệu PDF cho ") + tongsoBanGhi.ToString("n0") + Lang.T(" bản ghi?");
-                if (frm.ShowDialog() == DialogResult.OK)
-                {
-                    UiHelper.SetControlPropertyValue(picLoading, "Visible", true);
-                    await ChayLoadTatCaThongTin();
-                    UiHelper.SetControlPropertyValue(picLoading, "Visible", false);
-                    frmCheckbox frm2 = new frmCheckbox();
-                    if (frm2.ShowDialog() == DialogResult.OK) 
-                    {
-                        if (hienThiDTGrids.Count > 0)
-                        {
-                            ExcelPackage.LicenseContext = OfficeOpenXml.LicenseContext.NonCommercial;
+        private void btnPDF_Click(object sender, EventArgs e) { ExportList(ExportFormat.Pdf); }
 
-                            using (ExcelPackage excelPackage = new ExcelPackage(new FileInfo(System.IO.Path.Combine(System.Windows.Forms.Application.StartupPath, "SampleFile", "BaoCaoBienSo.xlsx"))))
-                            {
-                                //create an instance of the the first sheet in the loaded file
-                                ExcelWorksheet worksheet = excelPackage.Workbook.Worksheets[0];
-                                worksheet.Cells[1, 1].Value = Lang.T("Báo cáo số liệu nhận dạng biển số từ ") + dateFrom.ToString("dd/MM/yyyy HH:mm:ss") + Lang.T(" đến ") + dateTo.ToString("dd/MM/yyyy HH:mm:ss");
-                                int k = 4;
-                                if (!frm2.BienSo) worksheet.DeleteColumn(k); else k++;
-                                if (!frm2.MauBien) worksheet.DeleteColumn(k); else k++;
-                                if (!frm2.LoaiXe) worksheet.DeleteColumn(k); else k++;  
-                                if (!frm2.MauXe) worksheet.DeleteColumn(k); else k++;
-                                if (!frm2.ViTri) worksheet.DeleteColumn(k); else k++;
-                                if (!frm2.HoTen) worksheet.DeleteColumn(k); else k++;
-                                if (!frm2.VuViec) worksheet.DeleteColumn(k); else k++;
-                                if (!frm2.IPMay) worksheet.DeleteColumn(k); else k++;
-                                if (!frm2.PathBS) worksheet.DeleteColumn(k); else k++;
-                                if (!frm2.PathTC) worksheet.DeleteColumn(k); else k++;
-                                for (int i = 0; i < hienThiDTGrids.Count; i++)
-                                {
-                                    worksheet.Cells[3 + i, 1].Value = (i + 1).ToString();
-                                    worksheet.Cells[3 + i, 2].Value = hienThiDTGrids[i].EventDateTime.ToString("dd/MM/yyyy");
-                                    worksheet.Cells[3 + i, 3].Value = hienThiDTGrids[i].EventDateTime.ToString("HH:mm:ss");
-                                    int j = 4;
-                                    if (frm2.BienSo)
-                                    {
-                                        worksheet.Cells[3 + i, j].Value = hienThiDTGrids[i].PlateNumber;
-                                        j++;
-                                    }
-                                    if (frm2.MauBien)
-                                    {
-                                        worksheet.Cells[3 + i, j].Value = hienThiDTGrids[i].MauBienString;
-                                        j++;
-                                    }
-                                    if (frm2.LoaiXe)
-                                    {
-                                        worksheet.Cells[3 + i, j].Value = hienThiDTGrids[i].VehicleTypeByAI;
-                                        j++;
-                                    }
-                                    if (frm2.MauXe)
-                                    {
-                                        worksheet.Cells[3 + i, j].Value = hienThiDTGrids[i].MauXe;
-                                        j++;
-                                    }
-                                    if (frm2.ViTri)
-                                    {
-                                        worksheet.Cells[3 + i, j].Value = hienThiDTGrids[i].ViTri;
-                                        j++;
-                                    }
-                                    if (frm2.HoTen)
-                                    {
-                                        worksheet.Cells[3 + i, j].Value = hienThiDTGrids[i].HoTenDoiTuong;
-                                        j++;
-                                    }
-                                    if (frm2.VuViec)
-                                    {
-                                        worksheet.Cells[3 + i, j].Value = hienThiDTGrids[i].VuViec;
-                                        j++;
-                                    }
-                                    if (frm2.IPMay)
-                                    {
-                                        worksheet.Cells[3 + i, j].Value = hienThiDTGrids[i].IPMay;
-                                        j++;
-                                    }
-                                    if (frm2.PathBS)
-                                    {
-                                        Image _image = null;
-                                        if (AppState.configs.localReport)
-                                        {
-                                            _image = ImageHelper.LoadNoLock(hienThiDTGrids[i].PathImageBienSo);
-                                        }
-                                        else
-                                        {
-                                            picTemp.Load(hienThiDTGrids[i].PathImageBienSo);
-                                            _image = picTemp.Image;
-                                        }
-                                        using (var image = _image)
-                                        {
-                                            // Calculate aspect ratio
-                                            double aspectRatio = (double)image.Width / image.Height;
+        private void miExportCsv_Click(object sender, EventArgs e) { ExportList(ExportFormat.Csv); }
 
-                                            // Add the image to the worksheet
-                                            var picture = worksheet.Drawings.AddPicture($"Image_{i}_{j}", image);
-
-                                            // Target cell
-                                            var cell = worksheet.Cells[3 + i, j];
-
-                                            // Desired column width in pixels
-                                            const double targetColumnWidthInPixels = 150;
-
-                                            // Calculate dimensions
-                                            double targetRowHeightInPixels = targetColumnWidthInPixels / aspectRatio;
-                                            double targetColumnWidth = targetColumnWidthInPixels / 7;
-                                            double targetRowHeight = targetRowHeightInPixels / 1.3;
-
-                                            // Adjust column width and row height
-                                            worksheet.Column(cell.Start.Column).Width = targetColumnWidth;
-                                            worksheet.Row(cell.Start.Row).Height = targetRowHeight;
-
-                                            // Position and resize the picture to fit the cell
-                                            picture.SetPosition(cell.Start.Row - 1, 0, cell.Start.Column - 1, 0);
-                                            picture.SetSize((int)targetColumnWidthInPixels, (int)targetRowHeightInPixels);
-                                        };
-                                        j++;
-                                    }
-                                    if (frm2.PathTC)
-                                    {
-                                        Image _image = null;
-                                        if (AppState.configs.localReport)
-                                        {
-                                            _image = ImageHelper.LoadNoLock(hienThiDTGrids[i].PathImagePhuongTien);
-                                        }
-                                        else
-                                        {
-                                            picTemp.Load(hienThiDTGrids[i].PathImagePhuongTien);
-                                            _image = picTemp.Image;
-                                        }
-                                        using (var image = _image)
-                                        {
-                                            // Calculate aspect ratio
-                                            double aspectRatio = (double)image.Width / image.Height;
-
-                                            // Add the image to the worksheet
-                                            var picture = worksheet.Drawings.AddPicture($"Image_{i}_{j}", image);
-
-                                            // Target cell
-                                            var cell = worksheet.Cells[3 + i, j];
-
-                                            // Desired column width in pixels
-                                            const double targetColumnWidthInPixels = 150;
-
-                                            // Calculate dimensions
-                                            double targetRowHeightInPixels = targetColumnWidthInPixels / aspectRatio;
-                                            double targetColumnWidth = targetColumnWidthInPixels / 7;
-                                            double targetRowHeight = targetRowHeightInPixels / 1.3;
-
-                                            // Adjust column width and row height
-                                            worksheet.Column(cell.Start.Column).Width = targetColumnWidth;
-                                            worksheet.Row(cell.Start.Row).Height = targetRowHeight;
-
-                                            // Position and resize the picture to fit the cell
-                                            picture.SetPosition(cell.Start.Row - 1, 0, cell.Start.Column - 1, 0);
-                                            picture.SetSize((int)targetColumnWidthInPixels, (int)targetRowHeightInPixels);
-                                        };
-                                        j++;
-                                    }
-
-                                }
-
-
-
-
-                                //save the changes
-                                excelPackage.SaveAs(filePath);
-                                
-                                saveFileDialog3.FileName = Path.GetFileNameWithoutExtension(filePath);
-                                if (saveFileDialog3.ShowDialog() == DialogResult.OK)
-                                {
-                                    string pdfFilePath = saveFileDialog3.FileName;
-
-                                    // Khởi tạo đối tượng Excel Application
-                                    var excelApp = new Excel.Application();
-                                    excelApp.Visible = false;  // Không hiển thị cửa sổ Excel
-
-                                    try
-                                    {
-                                        // Mở tệp Excel
-                                        Excel.Workbook workbook = excelApp.Workbooks.Open(filePath);
-                                        Excel.Worksheet _worksheet = workbook.Sheets[1];
-                                        _worksheet.PageSetup.Zoom = false;
-                                        _worksheet.PageSetup.FitToPagesWide = 1;
-                                        _worksheet.PageSetup.FitToPagesTall = false;
-                                        // Chuyển đổi sang PDF
-                                        workbook.ExportAsFixedFormat(Excel.XlFixedFormatType.xlTypePDF, pdfFilePath);
-                                    }
-                                    catch (Exception ex)
-                                    {
-                                        Console.WriteLine("Đã xảy ra lỗi: " + ex.Message);
-                                    }
-                                    finally
-                                    {
-                                        // Đóng Excel
-                                        excelApp.Quit();
-                                        Marshal.ReleaseComObject(excelApp);
-                                        File.Delete(filePath);
-                                    }
-                                    if (pdfFilePath != "" && File.Exists(pdfFilePath))
-                                    {
-                                        Process process = new Process();
-                                        ProcessStartInfo startInfo = new ProcessStartInfo();
-                                        startInfo.WindowStyle = ProcessWindowStyle.Hidden;
-                                        startInfo.FileName = "cmd.exe";
-
-                                        startInfo.Arguments = "/c " + pdfFilePath;
-                                        //ffmpeg.exe -i 
-                                        process.StartInfo = startInfo;
-                                        process.Start();
-                                    }
-                                }
-                            }
-                        }
-                    }
-                    
-                }
-            }
-            catch (Exception ex)
-            {
-                MessageBox.Show(ex.ToString());
-                AppLog.Add(LogType.Error, LogModule.UI, "Lỗi trong btnPDF_Click", ex);
-            }
-        }
-
-        private async void miExportCsv_Click(object sender, EventArgs e)
+        async void ExportList(ExportFormat format)
         {
             if (!PermissionGuard.Demand(PermissionGuard.ReportExport)) return;
             try
             {
                 btnExport.Enabled = false;
-                // chọn cột giống khi xuất Excel / PDF
-                frmCheckbox columns = new frmCheckbox();
+                frmCheckbox columns = new frmCheckbox();   // người dùng chọn cột cần xuất
                 if (tongsoBanGhi > 0 && columns.ShowDialog() != DialogResult.OK) return;
 
                 if (tongsoBanGhi > 0)
@@ -2439,12 +2020,12 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Plate
                     await ChayLoadTatCaThongTin();
                     UiHelper.SetControlPropertyValue(picLoading, "Visible", false);
                 }
-                await ReportExport.SaveEventList(this, ExportFormat.Csv, ReportText.T("BaoCaoBS", "PlateReport"), tongsoBanGhi,
-                    limit => BuildExportTable(columns));
+                await ReportExport.SaveEventList(this, format, ReportTemplate.FileName(false, "BienSo"), tongsoBanGhi,
+                    limit => BuildExportTable(columns, format, limit));
             }
             catch (Exception ex)
             {
-                AppLog.Add(LogType.Error, LogModule.UI, "Lỗi trong miExportCsv_Click", ex);
+                AppLog.Add(LogType.Error, LogModule.UI, "Lỗi trong ExportList", ex);
                 MessageBox.Show(this, ex.Message);
             }
             finally
@@ -2454,40 +2035,32 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Plate
             }
         }
 
-        /// <summary>Bảng các cột đã chọn; cột ảnh ghi đường dẫn.</summary>
-        ReportTable BuildExportTable(frmCheckbox chon)
+        ReportTable BuildExportTable(frmCheckbox chon, ExportFormat format, int? limit)
         {
-            var t = new ReportTable { Title = ReportText.T("BÁO CÁO SỰ KIỆN BIỂN SỐ", "PLATE EVENT REPORT") };
-            t.Info.Add(ReportText.T("Từ ", "From ") + dateFrom.ToString("dd/MM/yyyy HH:mm:ss") + ReportText.T(" đến ", " to ") + dateTo.ToString("dd/MM/yyyy HH:mm:ss"));
-            t.Info.Add(ReportExport.ExportedBy());
+            var fields = new List<ReportField> { ReportField.Time };
+            Action<bool, ReportField> add = (on, field) => { if (on) fields.Add(field); };
+            add(chon.ViTri, ReportField.Camera);
+            add(chon.BienSo, ReportField.Plate);
+            add(chon.LoaiXe, ReportField.VehicleType);
+            add(chon.MauBien, ReportField.PlateColor);
+            add(chon.MauXe, ReportField.VehicleColor);
+            add(chon.HoTen, ReportField.Name);
+            add(chon.VuViec, ReportField.Case);
+            add(chon.IPMay, ReportField.ProcessingPc);
+            add(chon.PathTC, ReportField.Image);
+            add(chon.PathBS, ReportField.PlateImage);
 
-            var cot = new List<KeyValuePair<string, Func<HienThiDTGrid_BS, object>>>();
-            Action<bool, string, Func<HienThiDTGrid_BS, object>> them = (co, ten, lay) =>
+            var rows = hienThiDTGrids.Take(limit ?? int.MaxValue).Select(r => new ReportRow
             {
-                if (co) cot.Add(new KeyValuePair<string, Func<HienThiDTGrid_BS, object>>(ten, lay));
-            };
-            them(true, ReportText.T("Ngày", "Date"), r => r.EventDateTime.ToString("dd/MM/yyyy"));
-            them(true, ReportText.T("Giờ", "Time"), r => r.EventDateTime.ToString("HH:mm:ss"));
-            them(chon.BienSo, ReportText.T("Biển số", "Plate"), r => r.PlateNumber);
-            them(chon.MauBien, ReportText.T("Màu biển", "Plate color"), r => r.MauBienString);
-            them(chon.LoaiXe, ReportText.T("Loại xe", "Vehicle type"), r => r.VehicleTypeByAI);
-            them(chon.MauXe, ReportText.T("Màu xe", "Vehicle color"), r => r.MauXe);
-            them(chon.ViTri, ReportText.T("Vị trí", "Location"), r => r.ViTri);
-            them(chon.HoTen, ReportText.T("Họ tên", "Name"), r => r.HoTenDoiTuong);
-            them(chon.VuViec, ReportText.T("Vụ việc", "Case"), r => r.VuViec);
-            them(chon.IPMay, ReportText.T("Máy xử lý", "Processing PC"), r => r.IPMay);
-            them(chon.PathBS, ReportText.T("Ảnh biển số", "Plate image"), r => r.PathImageBienSo);
-            them(chon.PathTC, ReportText.T("Ảnh phương tiện", "Vehicle image"), r => r.PathImagePhuongTien);
-
-            t.Columns.Add(new ReportColumn(ReportText.T("STT", "No."), 0.6f, true));
-            foreach (var c in cot) t.Columns.Add(new ReportColumn(c.Key));
-            for (int i = 0; i < hienThiDTGrids.Count; i++)
-            {
-                var cells = new List<object> { i + 1 };
-                foreach (var c in cot) cells.Add(c.Value(hienThiDTGrids[i]));
-                t.Rows.Add(cells.ToArray());
-            }
-            return t;
+                [ReportField.Time] = r.EventDateTime, [ReportField.Camera] = r.ViTri, [ReportField.Plate] = r.PlateNumber,
+                [ReportField.VehicleType] = PlateCodes.VehicleTypeName(r.VehicleTypeRaw), [ReportField.PlateColor] = PlateCodes.PlateColorName(r.MauBienCode),
+                [ReportField.VehicleColor] = PlateCodes.VehicleColorName(r.VehicleColorRaw), [ReportField.Name] = r.HoTenDoiTuong,
+                [ReportField.Case] = r.VuViec, [ReportField.ProcessingPc] = r.IPMay,
+                [ReportField.Image] = r.PathImagePhuongTien, [ReportField.PlateImage] = r.PathImageBienSo,
+            });
+            string type = ReportText.T("Biển số", "License plate");
+            return ReportTemplate.Build(ReportTemplate.Title(false, type), type,
+                ReportTemplate.Conditions(dateFrom, dateTo, type, cameraFilter), fields, rows, format, false);
         }
 
         private void cbxCamera_SelectedIndexChanged(object sender, EventArgs e)
