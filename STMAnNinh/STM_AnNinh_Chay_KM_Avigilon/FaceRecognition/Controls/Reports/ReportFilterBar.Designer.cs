@@ -42,6 +42,9 @@ namespace STM_AnNinh.Controls.Reports
             this.lblPlateColor = new System.Windows.Forms.Label();
             this.lblGroup = new System.Windows.Forms.Label();
             this.cbxPlateColor = new System.Windows.Forms.ComboBox();
+            this.fieldPlateFormat = new System.Windows.Forms.FlowLayoutPanel();
+            this.lblPlateFormat = new System.Windows.Forms.Label();
+            this.cbxPlateFormat = new System.Windows.Forms.ComboBox();
             this.cbxGroup = new System.Windows.Forms.ComboBox();
             this.btnSearch = new FontAwesome.Sharp.IconButton();
             this.flowTools = new System.Windows.Forms.FlowLayoutPanel();
@@ -63,6 +66,7 @@ namespace STM_AnNinh.Controls.Reports
             this.fieldCamera.SuspendLayout();
             this.fieldVehicle.SuspendLayout();
             this.fieldPlateColor.SuspendLayout();
+            this.fieldPlateFormat.SuspendLayout();
             this.fieldGroup.SuspendLayout();
             this.flowTools.SuspendLayout();
             this.menuSort.SuspendLayout();
@@ -116,6 +120,7 @@ namespace STM_AnNinh.Controls.Reports
             this.flowFields.Controls.Add(this.fieldCamera);
             this.flowFields.Controls.Add(this.fieldVehicle);
             this.flowFields.Controls.Add(this.fieldPlateColor);
+            this.flowFields.Controls.Add(this.fieldPlateFormat);
             this.flowFields.Controls.Add(this.fieldGroup);
             this.flowFields.Controls.Add(this.btnSearch);
             this.flowFields.Margin = new System.Windows.Forms.Padding(0, 0, 0, 0);
@@ -329,6 +334,40 @@ namespace STM_AnNinh.Controls.Reports
             this.cbxGroup.Size = new System.Drawing.Size(160, 25);
             this.cbxGroup.TabIndex = 1;
             // 
+            // fieldPlateFormat
+            // 
+            this.fieldPlateFormat.AutoSize = true;
+            this.fieldPlateFormat.AutoSizeMode = System.Windows.Forms.AutoSizeMode.GrowAndShrink;
+            this.fieldPlateFormat.Controls.Add(this.lblPlateFormat);
+            this.fieldPlateFormat.Controls.Add(this.cbxPlateFormat);
+            this.fieldPlateFormat.FlowDirection = System.Windows.Forms.FlowDirection.TopDown;
+            this.fieldPlateFormat.Margin = new System.Windows.Forms.Padding(0, 0, 12, 4);
+            this.fieldPlateFormat.Name = "fieldPlateFormat";
+            this.fieldPlateFormat.Size = new System.Drawing.Size(140, 44);
+            this.fieldPlateFormat.TabIndex = 4;
+            this.fieldPlateFormat.WrapContents = false;
+            // 
+            // lblPlateFormat
+            // 
+            this.lblPlateFormat.AutoSize = true;
+            this.lblPlateFormat.Font = new System.Drawing.Font("Segoe UI", 8.75F);
+            this.lblPlateFormat.ForeColor = System.Drawing.Color.FromArgb(95, 104, 116);
+            this.lblPlateFormat.Margin = new System.Windows.Forms.Padding(1, 0, 0, 3);
+            this.lblPlateFormat.Name = "lblPlateFormat";
+            this.lblPlateFormat.Size = new System.Drawing.Size(90, 15);
+            this.lblPlateFormat.TabIndex = 0;
+            this.lblPlateFormat.Text = "Định dạng biển";
+            // 
+            // cbxPlateFormat
+            // 
+            this.cbxPlateFormat.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+            this.cbxPlateFormat.Font = new System.Drawing.Font("Segoe UI", 9.5F);
+            this.cbxPlateFormat.FormattingEnabled = true;
+            this.cbxPlateFormat.Margin = new System.Windows.Forms.Padding(0, 0, 0, 0);
+            this.cbxPlateFormat.Name = "cbxPlateFormat";
+            this.cbxPlateFormat.Size = new System.Drawing.Size(140, 25);
+            this.cbxPlateFormat.TabIndex = 1;
+            // 
             // btnSearch
             // 
             this.btnSearch.BackColor = System.Drawing.Color.FromArgb(0, 79, 159);
@@ -488,6 +527,8 @@ namespace STM_AnNinh.Controls.Reports
             this.flowTools.PerformLayout();
             this.fieldPlateColor.ResumeLayout(false);
             this.fieldPlateColor.PerformLayout();
+            this.fieldPlateFormat.ResumeLayout(false);
+            this.fieldPlateFormat.PerformLayout();
             this.fieldGroup.ResumeLayout(false);
             this.fieldGroup.PerformLayout();
             this.fieldVehicle.ResumeLayout(false);
@@ -532,6 +573,9 @@ namespace STM_AnNinh.Controls.Reports
         private System.Windows.Forms.Label lblPlateColor;
         private System.Windows.Forms.Label lblGroup;
         private System.Windows.Forms.ComboBox cbxPlateColor;
+        private System.Windows.Forms.FlowLayoutPanel fieldPlateFormat;
+        private System.Windows.Forms.Label lblPlateFormat;
+        private System.Windows.Forms.ComboBox cbxPlateFormat;
         private System.Windows.Forms.ComboBox cbxGroup;
         private FontAwesome.Sharp.IconButton btnSearch;
         private System.Windows.Forms.FlowLayoutPanel flowTools;

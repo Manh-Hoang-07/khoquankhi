@@ -241,6 +241,7 @@ namespace STM_AnNinh.Core.Reports
             if (!string.IsNullOrWhiteSpace(f.PlateText)) yield return ReportText.T("Biển số chứa: ", "Plate contains: ") + f.PlateText.Trim();
             if (f.VehicleTypes != null && f.VehicleTypes.Length > 0) yield return ReportText.T("Loại xe: ", "Vehicle type: ") + f.VehicleTypeName;
             if (f.PlateColor.HasValue) yield return ReportText.T("Màu biển: ", "Plate color: ") + PlateCodes.PlateColorName(f.PlateColor.Value);
+            yield return ReportText.T("Định dạng biển số: ", "Plate format: ") + PlateCodes.PlateFormatName(f.PlateFormatValid);
         }
 
         static void Label(Dictionary<int, string> labels, int id, string name)

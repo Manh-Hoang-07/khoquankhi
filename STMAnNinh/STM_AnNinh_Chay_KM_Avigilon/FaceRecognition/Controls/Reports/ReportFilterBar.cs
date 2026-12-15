@@ -17,7 +17,7 @@ namespace STM_AnNinh.Controls.Reports
 {
     /// <summary>
     /// Thanh lọc chung của báo cáo sự kiện và báo cáo ảnh: thời gian, loại sự kiện, camera,
-    /// riêng biển số có thêm biển số / loại xe / màu biển, khuôn mặt có thêm nhóm; nút Tìm kiếm và Xuất Excel / PDF / CSV.
+    /// riêng biển số có thêm biển số / loại xe / màu biển / định dạng biển, khuôn mặt có thêm nhóm; nút Tìm kiếm và Xuất Excel / PDF / CSV.
     /// </summary>
     public partial class ReportFilterBar : UserControl
     {
@@ -42,6 +42,8 @@ namespace STM_AnNinh.Controls.Reports
             cbxPlateColor.Items.Add(ReportText.T("Tất cả", "All"));
             for (int c = 0; c <= 3; c++) cbxPlateColor.Items.Add(PlateCodes.PlateColorName(c));
             cbxPlateColor.SelectedIndex = 0;
+            foreach (var v in PlateCodes.PlateFormatChoices) cbxPlateFormat.Items.Add(PlateCodes.PlateFormatName(v));
+            cbxPlateFormat.SelectedIndex = 0;
             cbxGroup.Items.Add(ReportText.T("Tất cả", "All"));
             if (AppState.configs != null)   // null = đang mở trong Designer
                 foreach (string g in AppState.configs.dsNhom)
@@ -116,6 +118,7 @@ namespace STM_AnNinh.Controls.Reports
             lblPlate.Text = "Plate";
             lblVehicle.Text = "Vehicle";
             lblPlateColor.Text = "Plate color";
+            lblPlateFormat.Text = "Plate format";
             lblGroup.Text = "Group";
             btnSearch.Text = "Search";
             toolTip.SetToolTip(btnExport, "Export data to a file");
@@ -125,10 +128,10 @@ namespace STM_AnNinh.Controls.Reports
         /// <summary>Ẩn / hiện các ô lọc riêng theo loại sự kiện (biển số, khuôn mặt).</summary>
         void ShowPlateFilters(bool show)
         {
-            fieldPlate.Visible = fieldVehicle.Visible = fieldPlateColor.Visible = show;
+            fieldPlate.Visible = fieldVehicle.Visible = fieldPlateColor.Visible = fieldPlateFormat.Visible = show;
             fieldGroup.Visible = Source != null && Source.Kind == SourceKind.Face;
             // hiện lại control chưa có handle thì WinForms đẩy nó xuống cuối danh sách: xếp lại đúng thứ tự
-            Control[] order = { fieldSource, fieldPlate, fieldCamera, fieldVehicle, fieldPlateColor, fieldGroup, btnSearch };
+            Control[] order = { fieldSource, fieldPlate, fieldCamera, fieldVehicle, fieldPlateColor, fieldPlateFormat, fieldGroup, btnSearch };
             for (int i = 0; i < order.Length; i++) flowFields.Controls.SetChildIndex(order[i], i);
             LayoutRow();
         }
@@ -248,6 +251,7 @@ namespace STM_AnNinh.Controls.Reports
                 f.VehicleTypes = vt.Value;
                 f.VehicleTypeName = vt.Key;
                 f.PlateColor = cbxPlateColor.SelectedIndex > 0 ? cbxPlateColor.SelectedIndex - 1 : (int?)null;
+                f.PlateFormatValid = PlateCodes.PlateFormatChoices[Math.Max(0, cbxPlateFormat.SelectedIndex)];
             }
             return f;
         }

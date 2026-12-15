@@ -197,6 +197,9 @@ namespace STM_AnNinh.Data.Repository
             if (f.PlateColor.HasValue)
                 filters.Add(new TermQuery { Field = Infer.Field<BienSoLuuES>(x => x.MauBien), Value = f.PlateColor.Value });
 
+            if (f.PlateFormatValid.HasValue)
+                filters.Add(new TermQuery { Field = Infer.Field<BienSoLuuES>(x => x.IsDungDinhDangBS), Value = f.PlateFormatValid.Value });
+
             QueryContainer query = new BoolQuery
             {
                 Filter = filters,
