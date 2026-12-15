@@ -360,6 +360,7 @@ namespace STM_AnNinh.Forms.Main
             AccessManager.LoadUsers();
             Login(null);
 
+            ActivityLog.Record("auth", "auth.logout", "Đăng xuất");
             AppLog.Add(LogType.Info, LogModule.UI, "Logout", data: new { currentUserName = AccessManager.currentUser.Name });
 
             AccessManager.currentUser = null;

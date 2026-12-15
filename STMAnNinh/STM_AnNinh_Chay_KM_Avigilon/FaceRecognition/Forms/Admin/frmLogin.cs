@@ -14,6 +14,7 @@ using STM_AnNinh.Forms.Main;
 using STM_AnNinh.Models.Users;
 using STM_AnNinh.Core.Common;
 using STM_AnNinh.Core.Security;
+using STM_AnNinh.Core.Logging;
 
 namespace STM_AnNinh.Forms.Admin
 {
@@ -50,6 +51,7 @@ namespace STM_AnNinh.Forms.Admin
 
             if (user == null)
             {
+                ActivityLog.Record("auth", "auth.login", "Đăng nhập thất bại: " + txtLogin.Text.Trim(), target: txtLogin.Text.Trim(), result: ActivityLog.Fail, asLogin: txtLogin.Text.Trim());
                 MessageBox.Show(StaticPool.language != "en-US" ? "Tên đăng nhập và mật khẩu không đúng. Hãy nhập lại." : "Username and password are incorrect. Please re-enter.", StaticPool.Information, MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
             }
@@ -63,6 +65,7 @@ namespace STM_AnNinh.Forms.Admin
             }
 
             AccessManager.currentUser = user;
+            ActivityLog.Record("auth", "auth.login", "Đăng nhập");
 
             this.DialogResult = DialogResult.OK;
             this.Close();

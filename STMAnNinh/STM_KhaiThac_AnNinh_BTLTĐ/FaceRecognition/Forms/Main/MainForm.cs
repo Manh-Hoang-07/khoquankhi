@@ -126,6 +126,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Main
 
             #region login
             Login(null);
+            ActivityLog.RecordStart();
             Stopwatch st2 = new Stopwatch();
             st2.Start();
             btnMaximize_Click(this.btnMaximize, null);
@@ -211,6 +212,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Main
                     EventSubscription.StopMQTT_Subcriber();
                     // set current system setting 
                     SilverSea.Untilities.SystemUntils.SetCurrentSystemSetting();
+                    ActivityLog.RecordStop(StaticPool.restartForLanguage);
                     AppLog.Add(LogType.Info, LogModule.UI, "Stop Application");
                 }
                 else e.Cancel = true;
@@ -224,6 +226,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Main
                 EventSubscription.StopMQTT_Subcriber();
                 // set current system setting 
                 SilverSea.Untilities.SystemUntils.SetCurrentSystemSetting();
+                ActivityLog.RecordStop(true);
                 AppLog.Add(LogType.Info, LogModule.UI, "Stop Application");
             }
         }
@@ -1416,6 +1419,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Main
             AccessManager.LoadUsers();
             Login(null);
 
+            ActivityLog.Record("auth", "auth.logout", "Đăng xuất");
             AppLog.Add(LogType.Info, LogModule.UI, "Logout", data: new { currentUserName = AccessManager.currentUser.Name });
             AccessManager.currentUser = null;
 

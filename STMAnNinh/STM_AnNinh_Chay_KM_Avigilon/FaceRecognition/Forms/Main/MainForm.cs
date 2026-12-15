@@ -641,6 +641,7 @@ namespace STM_AnNinh.Forms.Main
 
             #region login
             Login(null);
+            ActivityLog.RecordStart();
             #endregion
 
             if (!AppState.configs.isLockMaxMinProgram)
@@ -798,6 +799,7 @@ namespace STM_AnNinh.Forms.Main
                 {
                     Program.BaoDangThoat();
                     this.Hide();
+                    ActivityLog.RecordStop(StaticPool.isRestartAppByError);
                 }
 
                 if (!StaticPool.isRestartAppByError)

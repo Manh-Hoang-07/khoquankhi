@@ -54,6 +54,37 @@ namespace STM_AnNinh.Core.Logging
             }
         }
 
+        // File cờ: có mặt = chương trình đang chạy. Lần khởi động sau còn thấy cờ nghĩa là lần trước không thoát bình thường
+        // (tắt bằng Task Manager, mất điện, treo máy).
+        static string RunningFlag
+        {
+            get { return Path.Combine(Application.StartupPath, "logs", "activity_running.flag"); }
+        }
+
+        /// <summary>Ghi khởi động chương trình (gọi một lần khi giao diện chính đã lên).</summary>
+        public static void RecordStart()
+        {
+            try
+            {
+                string flag = RunningFlag;
+                bool abnormal = File.Exists(flag);
+                Directory.CreateDirectory(Path.GetDirectoryName(flag));
+                File.WriteAllText(flag, DateTime.Now.ToString("o"));
+                if (abnormal)
+                    Record("app", "app.abnormal_exit", "Lần chạy trước kết thúc bất thường (không thoát bình thường)", result: Fail);
+            }
+            catch { }
+            Record("app", "app.start", "Khởi động chương trình", detail: new { machine = Environment.MachineName });
+        }
+
+        /// <summary>Ghi thoát chương trình và chờ ghi xong; restart = thoát để khởi động lại (đổi ngôn ngữ, tự phục hồi lỗi).</summary>
+        public static void RecordStop(bool restart)
+        {
+            Record("app", "app.stop", restart ? "Đóng chương trình để khởi động lại" : "Thoát chương trình", detail: new { restart });
+            Flush(3000);
+            try { File.Delete(RunningFlag); } catch { }
+        }
+
         /// <summary>Chờ ghi hết hàng đợi (tối đa timeoutMs), gọi khi thoát chương trình hoặc đăng xuất.</summary>
         public static void Flush(int timeoutMs)
         {
