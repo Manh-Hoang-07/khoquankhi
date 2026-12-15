@@ -115,6 +115,8 @@ namespace STM_AnNinh.Core.Reports
 
         // chỉ dùng cho biển số
         public string PlateText;
+        /// <summary>Đúng nguyên biển số này (truy vết), khác PlateText là khớp một phần.</summary>
+        public string PlateExact;
         /// <summary>Giá trị VehicleTypeByAI cần lọc (motor, car, bus, truck); rỗng = tất cả.</summary>
         public string[] VehicleTypes = new string[0];
         public string VehicleTypeName;

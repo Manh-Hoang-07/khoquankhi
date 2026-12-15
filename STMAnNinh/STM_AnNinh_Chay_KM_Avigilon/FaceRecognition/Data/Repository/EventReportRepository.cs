@@ -118,6 +118,30 @@ namespace STM_AnNinh.Data.Repository
             }
         }
 
+        /// <summary>
+        /// Các lần khớp của người trong sự kiện khuôn mặt eventId (theo mã nhân viên, không có mã thì theo ID), mới nhất trước,
+        /// tối đa limit dòng; total = tổng số khớp. Sự kiện gốc không khớp người nào thì trả về rỗng.
+        /// </summary>
+        public List<EventItem> SamePersonFaces(long eventId, DateTime from, DateTime to, int limit, out long total)
+        {
+            total = 0;
+            DataTable source = db.GetTable("select employee_code, employee_id from tbl_face_events where id = @id order by event_time desc limit 1", new { id = eventId });
+            if (source.Rows.Count == 0) return new List<EventItem>();
+            string code = Convert.ToString(source.Rows[0]["employee_code"]);
+            long employeeId = source.Rows[0]["employee_id"] == DBNull.Value ? 0 : Convert.ToInt64(source.Rows[0]["employee_id"]);
+
+            var p = new Dictionary<string, object> { { "from", from }, { "to", to } };
+            string where = "event_time >= @from and event_time <= @to and is_match_success = true and coalesce(is_temp_deleted, false) = false";
+            if (code != "") { where += " and employee_code = @code"; p["code"] = code; }
+            else if (employeeId > 0) { where += " and employee_id = @employee"; p["employee"] = employeeId; }
+            else return new List<EventItem>();
+
+            var rows = new Dictionary<string, object>(p) { { "lim", limit } };
+            List<EventItem> items = Map(ReportSource.Face, db.GetTable("select " + FaceColumns + " from tbl_face_events where " + where + " order by event_time desc, id desc limit @lim", rows));
+            total = items.Count < limit ? items.Count : db.Scalar<long>("select count(*) from tbl_face_events where " + where, p);
+            return items;
+        }
+
         /// <summary>Số sự kiện theo kỳ (và theo loại với cảnh báo AI). Bucket = đầu kỳ.</summary>
         public List<EventCount> CountByPeriod(ReportFilter f, PeriodKind kind)
         {

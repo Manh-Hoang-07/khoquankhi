@@ -191,6 +191,9 @@ namespace STM_AnNinh.Data.Repository
             if (plate != "")
                 filters.Add(new WildcardQuery { Field = Infer.Field<BienSoLuuES>(x => x.PlateNumber.Suffix("keyword")), Value = "*" + plate + "*" });
 
+            if (!string.IsNullOrEmpty(f.PlateExact))
+                filters.Add(new TermQuery { Field = Infer.Field<BienSoLuuES>(x => x.PlateNumber.Suffix("keyword")), Value = f.PlateExact });
+
             if (f.VehicleTypes != null && f.VehicleTypes.Length > 0)
                 filters.Add(new TermsQuery { Field = Infer.Field<BienSoLuuES>(x => x.VehicleTypeByAI.Suffix("keyword")), Terms = f.VehicleTypes.Cast<object>().ToArray() });
 
