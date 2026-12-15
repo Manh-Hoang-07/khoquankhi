@@ -1161,12 +1161,6 @@
     <EmbeddedResource Include="Forms\Records\Details\ThongTinAnNinh.vi.resx">
       <DependentUpon>ThongTinAnNinh.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="Forms\Records\Details\ThongTinKhuonMatKhac.en-US.resx">
-      <DependentUpon>ThongTinKhuonMatKhac.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="Forms\Records\Details\ThongTinKhuonMatKhac.vi.resx">
-      <DependentUpon>ThongTinKhuonMatKhac.cs</DependentUpon>
-    </EmbeddedResource>
     <EmbeddedResource Include="Forms\Main\frmDelayStartLane.en-US.resx">
       <DependentUpon>frmDelayStartLane.cs</DependentUpon>
     </EmbeddedResource>
@@ -1443,9 +1437,6 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Forms\Setup\Devices\frmIODevice.resx">
       <DependentUpon>frmIODevice.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="Forms\Records\Details\ThongTinKhuonMatKhac.resx">
-      <DependentUpon>ThongTinKhuonMatKhac.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Controls\Dialogs\SilverSeaFormMessageBox.resx">
       <DependentUpon>SilverSeaFormMessageBox.cs</DependentUpon>
