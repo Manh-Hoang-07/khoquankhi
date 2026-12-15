@@ -34,6 +34,8 @@ namespace STM_KhaiThac_AnNinh.Controls.Reports
             BackColor = Color.FromArgb(40, 40, 40);
             ForeColor = Color.White;
             TabStop = false;
+            // tải ảnh lỗi (máy chủ không có file) thì để trống, không hiện biểu tượng chữ X mặc định
+            ErrorImage = InitialImage = null;
         }
 
         void Sync()

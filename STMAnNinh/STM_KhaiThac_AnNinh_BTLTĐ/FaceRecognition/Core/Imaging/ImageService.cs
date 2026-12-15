@@ -350,6 +350,7 @@ namespace STM_KhaiThac_AnNinh.Core.Imaging
                         else
                         {
                             pic.WaitOnLoad = false;
+                            pic.ErrorImage = pic.InitialImage = null;
                             pic.LoadAsync(imgURL);
                         }
                     }
@@ -376,6 +377,7 @@ namespace STM_KhaiThac_AnNinh.Core.Imaging
                         AppLog.Add(LogType.Error, LogModule.Camera, "Tải ảnh lỗi", e.Error, new { url = (s as PictureBox)?.ImageLocation });
                 };
             }
+            pic.ErrorImage = pic.InitialImage = null;   // không có ảnh thì để trống, không hiện biểu tượng chữ X
             pic.WaitOnLoad = false;
             pic.LoadAsync(url);
         }

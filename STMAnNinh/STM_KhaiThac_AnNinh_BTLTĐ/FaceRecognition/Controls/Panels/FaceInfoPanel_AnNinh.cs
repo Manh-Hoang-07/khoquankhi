@@ -121,6 +121,7 @@ namespace STM_KhaiThac_AnNinh.Controls.Panels
 
                     
                     path2 = "http://" + ipMayXuLy + ":" + Configuration.imageServerPort + "/" + path2;              
+                    pictureBoxFaceImage.ErrorImage = pictureBoxFaceImage.InitialImage = null;
                     pictureBoxFaceImage.LoadAsync(path2);
                 }
                 else
