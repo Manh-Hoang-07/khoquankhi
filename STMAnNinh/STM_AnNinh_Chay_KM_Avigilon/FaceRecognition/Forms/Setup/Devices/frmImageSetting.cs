@@ -760,8 +760,8 @@ namespace STM_AnNinh.Forms.Setup.Devices
             chkFireSplitFrame.Checked = ai.chiaNhoKhungHinh;
             chkFireRecheck.Checked = ai.reCheck;
             chkFireLimitRegion.Checked = btnFireDraw.Visible = ai.gioiHan;
-            StaticPool.SetValue(numFireMinConfidence, ai.fireMinConfidence);
-            StaticPool.SetValue(numSmokeMinConfidence, ai.smokeMinConfidence);
+            StaticPool.SetValue(trkFireMinConfidence, ai.fireMinConfidence);
+            StaticPool.SetValue(trkSmokeMinConfidence, ai.smokeMinConfidence);
 
             StaticPool.SetValue(numCoveredInterval, ai.timerCameraBiChe);
             StaticPool.SetValue(numCoveredLock, ai.tgKhoaGiua2CBCamCheLienTiep);
@@ -817,8 +817,8 @@ namespace STM_AnNinh.Forms.Setup.Devices
             ai.chiaNhoKhungHinh = chkFireSplitFrame.Checked;
             ai.reCheck = chkFireRecheck.Checked;
             ai.gioiHan = chkFireLimitRegion.Checked;
-            ai.fireMinConfidence = (int)numFireMinConfidence.Value;
-            ai.smokeMinConfidence = (int)numSmokeMinConfidence.Value;
+            ai.fireMinConfidence = trkFireMinConfidence.Value;
+            ai.smokeMinConfidence = trkSmokeMinConfidence.Value;
 
             ai.timerCameraBiChe = (int)numCoveredInterval.Value;
             ai.tgKhoaGiua2CBCamCheLienTiep = (int)numCoveredLock.Value;
@@ -844,6 +844,13 @@ namespace STM_AnNinh.Forms.Setup.Devices
 
             ai.timerRoiDi = (int)numLeaveInterval.Value;
             ai.tgKhoaGiua2CBRoiDiLienTiep = (int)numLeaveLock.Value;
+        }
+
+        private void trkMinConfidence_ValueChanged(object sender, EventArgs e)
+        {
+            lblFireMinConfidenceValue.Text = trkFireMinConfidence.Value + "%";
+            lblSmokeMinConfidenceValue.Text = trkSmokeMinConfidence.Value + "%";
+            btnSaveImageSetting.Enabled = true;
         }
 
         private static void SelectOption(ComboBox box, int index)
