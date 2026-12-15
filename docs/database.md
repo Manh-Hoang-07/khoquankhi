@@ -74,4 +74,4 @@ CMS-AIS và Khai thác cùng ghi vào bảng này; mỗi dòng là một thao t�
 | `detail` | JSON lưu dạng text: bộ lọc, giá trị trước và sau, phiên bản phần mềm |
 | `description` | câu mô tả tiếng Việt cho người đọc (có từ trước, dòng cũ chỉ có cột này) |
 
-Số tháng giữ log ở `tbl_options.log_retention_months` (mặc định 12; NULL hoặc <= 0 là giữ mãi).
+Số tháng giữ log ở `tbl_options.log_retention_months` (mặc định 12; NULL hoặc <= 0 là giữ mãi). CMS-AIS tự xóa log quá hạn trong lượt bảo trì dữ liệu (`DataMaintenance`); chưa có ô chỉnh trên giao diện, đổi thẳng trong CSDL.

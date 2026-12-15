@@ -20,6 +20,13 @@ namespace STM_AnNinh.Data.Maintenance
                 int deleted = events.DropExpiredPartitions();
                 if (deleted > 0)
                     AppLog.Add(LogType.Info, LogModule.Db, "Đã xóa partition sự kiện quá hạn lưu (tbl_options.event_retention_months)", data: new { daXoa = deleted });
+
+                int purged = AppState.configs.Repo.Logs.PurgeExpired();
+                if (purged > 0)
+                {
+                    AppLog.Add(LogType.Info, LogModule.Db, "Đã xóa nhật ký hoạt động quá hạn lưu (tbl_options.log_retention_months)", data: new { daXoa = purged });
+                    ActivityLog.Record("data", "log.purge", "Xóa nhật ký hoạt động quá hạn lưu: " + purged + " dòng", detail: new { rows = purged });
+                }
             }
             catch (Exception ex)
             {
