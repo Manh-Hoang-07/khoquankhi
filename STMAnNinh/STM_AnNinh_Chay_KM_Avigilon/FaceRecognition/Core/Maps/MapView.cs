@@ -53,7 +53,7 @@ namespace STM_AnNinh.Core.Maps
         /// <summary>Đưa bản đồ về điểm cần xem và đặt một ghim đỏ tại đó.</summary>
         public static void Show(GMapControl map, PointLatLng point, int zoom)
         {
-            LanMapProvider.Instance.Template = Template;
+            UseServer(map);
             map.Position = point;
             map.Zoom = zoom;
 
