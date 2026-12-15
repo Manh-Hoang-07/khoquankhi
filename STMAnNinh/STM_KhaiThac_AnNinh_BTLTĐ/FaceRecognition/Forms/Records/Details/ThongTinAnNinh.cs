@@ -68,6 +68,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Records.Details
                 int fontSize = 30;
                 Font font = new Font("Arial", fontSize, FontStyle.Bold, GraphicsUnit.Pixel);
                 lblThongTin.Text = objectAN.TenCam + " - " + objectAN.EventDateTime.ToString("HH:mm:ss"); ;
+                mapCard.ShowLocation(objectAN.ViDo, objectAN.KinhDo);
 
                 if (objectAN.LoaiBaoCao == "dam_dong")
                 {

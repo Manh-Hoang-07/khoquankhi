@@ -43,6 +43,7 @@
             this.btnAdd = new STM_KhaiThac_AnNinh.Controls.Common.RoundButton();
             this.btnEdit = new STM_KhaiThac_AnNinh.Controls.Common.RoundButton();
             this.tblSide = new System.Windows.Forms.TableLayoutPanel();
+            this.mapCard = new STM_KhaiThac_AnNinh.Controls.Maps.LocationMapCard();
             this.picAnhDoiTuong = new STM_KhaiThac_AnNinh.Controls.Reports.ZoomPictureBox();
             this.panelImage = new System.Windows.Forms.Panel();
             this.saveFileDialog1 = new System.Windows.Forms.SaveFileDialog();
@@ -393,6 +394,14 @@
             this.btnEdit.Click += new System.EventHandler(this.btnEdit_Click);
             this.btnEdit.Name = "btnEdit";
             // 
+            // mapCard
+            // 
+            this.mapCard.Dock = System.Windows.Forms.DockStyle.Top;
+            this.mapCard.Margin = new System.Windows.Forms.Padding(0, 0, 0, 10);
+            this.mapCard.Name = "mapCard";
+            this.mapCard.Size = new System.Drawing.Size(290, 240);
+            this.mapCard.Visible = false;
+            // 
             // tblSide
             // 
             this.tblSide.AutoScroll = true;
@@ -404,9 +413,11 @@
             this.tblSide.Controls.Add(this.btnDoiAnhGomNhom, 0, 2);
             this.tblSide.Controls.Add(this.btnAdd, 0, 3);
             this.tblSide.Controls.Add(this.btnEdit, 0, 4);
+            this.tblSide.Controls.Add(this.mapCard, 0, 5);
             this.tblSide.Dock = System.Windows.Forms.DockStyle.Left;
             this.tblSide.Padding = new System.Windows.Forms.Padding(14, 14, 0, 14);
-            this.tblSide.RowCount = 6;
+            this.tblSide.RowCount = 7;
+            this.tblSide.RowStyles.Add(new System.Windows.Forms.RowStyle());
             this.tblSide.RowStyles.Add(new System.Windows.Forms.RowStyle());
             this.tblSide.RowStyles.Add(new System.Windows.Forms.RowStyle());
             this.tblSide.RowStyles.Add(new System.Windows.Forms.RowStyle());
@@ -480,6 +491,7 @@
         private STM_KhaiThac_AnNinh.Controls.Common.RoundButton btnAdd;
         private STM_KhaiThac_AnNinh.Controls.Common.RoundButton btnEdit;
         private System.Windows.Forms.TableLayoutPanel tblSide;
+        private STM_KhaiThac_AnNinh.Controls.Maps.LocationMapCard mapCard;
         private STM_KhaiThac_AnNinh.Controls.Reports.ZoomPictureBox picAnhDoiTuong;
         private System.Windows.Forms.Panel panelImage;
         private System.Windows.Forms.SaveFileDialog saveFileDialog1;

@@ -22,6 +22,7 @@
         {
             this.components = new System.ComponentModel.Container();
             this.tblSide = new System.Windows.Forms.TableLayoutPanel();
+            this.mapCard = new STM_KhaiThac_AnNinh.Controls.Maps.LocationMapCard();
             this.panelTop = new System.Windows.Forms.TableLayoutPanel();
             this.lblTieuDe = new System.Windows.Forms.Label();
             this.lblTime = new System.Windows.Forms.Label();
@@ -81,6 +82,14 @@
             ((System.ComponentModel.ISupportInitialize)(this.icoMauXe)).BeginInit();
             this.SuspendLayout();
             // 
+            // mapCard
+            // 
+            this.mapCard.Dock = System.Windows.Forms.DockStyle.Top;
+            this.mapCard.Margin = new System.Windows.Forms.Padding(0, 0, 0, 10);
+            this.mapCard.Name = "mapCard";
+            this.mapCard.Size = new System.Drawing.Size(290, 240);
+            this.mapCard.Visible = false;
+            // 
             // tblSide
             // 
             this.tblSide.AutoScroll = true;
@@ -89,7 +98,9 @@
             this.tblSide.Controls.Add(this.cardPlate, 0, 0);
             this.tblSide.Controls.Add(this.cardInfo, 0, 1);
             this.tblSide.Controls.Add(this.panelBienSoDen, 0, 2);
-            this.tblSide.RowCount = 4;
+            this.tblSide.Controls.Add(this.mapCard, 0, 3);
+            this.tblSide.RowCount = 5;
+            this.tblSide.RowStyles.Add(new System.Windows.Forms.RowStyle());
             this.tblSide.RowStyles.Add(new System.Windows.Forms.RowStyle());
             this.tblSide.RowStyles.Add(new System.Windows.Forms.RowStyle());
             this.tblSide.RowStyles.Add(new System.Windows.Forms.RowStyle());
@@ -749,6 +760,7 @@
         #endregion
 
         private System.Windows.Forms.TableLayoutPanel tblSide;
+        private STM_KhaiThac_AnNinh.Controls.Maps.LocationMapCard mapCard;
         private FontAwesome.Sharp.IconPictureBox icoDoiTuong;
         private System.Windows.Forms.Label lblDoiTuongKey;
         private System.Windows.Forms.Label lblDoiTuong;

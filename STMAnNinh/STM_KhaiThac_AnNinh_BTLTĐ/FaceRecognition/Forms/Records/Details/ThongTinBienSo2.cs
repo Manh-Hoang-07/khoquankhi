@@ -101,6 +101,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Records.Details
                         }
 
                         idElasticBienSo_LoadDatabase = item.Id;
+                        mapCard.ShowLocation(Convert.ToString(item.Source.ViDo), Convert.ToString(item.Source.KinhDo));
 
 
 

@@ -65,6 +65,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Records.Details
             lblNote.Text = Or(objectBS.GhiChuBienSoDen);
             lblDoiTuong.Text = objectBS.TenDoiTuong == objectBS.BienSo ? "—" : Or(objectBS.TenDoiTuong);
             lblGps.Text = string.IsNullOrWhiteSpace(objectBS.ViDo) || string.IsNullOrWhiteSpace(objectBS.KinhDo) ? "—" : objectBS.ViDo.Trim() + ", " + objectBS.KinhDo.Trim();
+            mapCard.ShowLocation(objectBS.ViDo, objectBS.KinhDo);
 
             // trùng danh sách: hiện nhãn cảnh báo, viền thẻ biển số đổi màu, thêm thẻ thông tin truy tìm
             panelBienSoDen.Visible = lblBadge.Visible = objectBS.IsDoiChieuOK;

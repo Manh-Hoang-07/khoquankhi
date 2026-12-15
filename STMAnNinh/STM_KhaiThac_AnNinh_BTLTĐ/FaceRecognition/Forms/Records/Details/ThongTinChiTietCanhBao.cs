@@ -154,6 +154,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Records.Details
                             string vitri = dtr["ViTri"].ToString();
                             lblCamera.Text = string.IsNullOrWhiteSpace(vitri) ? "—" : vitri;
                             lblNgayGio.Text = dtTime.ToString("dd/MM/yyyy  HH:mm:ss");
+                            if (table.Columns.Contains("ViDo")) mapCard.ShowLocation(dtr["ViDo"].ToString(), dtr["KinhDo"].ToString());
                             if (table.Columns.Contains("MaSoDiemGS") && int.TryParse(dtr["MaSoDiemGS"].ToString(), out siteCode))
                             {
                                 tenCam = vitri;

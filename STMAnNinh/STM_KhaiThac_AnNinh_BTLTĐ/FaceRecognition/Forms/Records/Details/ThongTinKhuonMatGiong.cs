@@ -144,6 +144,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Records.Details
                 }
                 table.Dispose();
 
+                mapCard.ShowLocation(objectKM.ViDo, objectKM.KinhDo);
                 ImageService.LoadAnh(objectKM.PathImageAIObj, picMatDoiTuong);
                 ImageService.LoadAnh(objectKM.FileAnhTrungKhop + "KM.jpg", picKhuonMatTemp); ;
                 ImageService.LoadAnh(objectKM.PathImageToanCanh, picAnhDoiTuong);

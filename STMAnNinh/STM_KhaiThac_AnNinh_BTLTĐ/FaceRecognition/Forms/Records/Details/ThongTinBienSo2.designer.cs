@@ -48,6 +48,7 @@
             this.lblGhiChu = new System.Windows.Forms.Label();
             this.panelBienSoDen = new STM_KhaiThac_AnNinh.Controls.Common.CardTable();
             this.tblSide = new System.Windows.Forms.TableLayoutPanel();
+            this.mapCard = new STM_KhaiThac_AnNinh.Controls.Maps.LocationMapCard();
             this.picAnhDoiTuong = new STM_KhaiThac_AnNinh.Controls.Reports.ZoomPictureBox();
             this.panelImage = new System.Windows.Forms.Panel();
             this.timer1 = new System.Windows.Forms.Timer(this.components);
@@ -418,6 +419,14 @@
             this.panelBienSoDen.RowStyles.Add(new System.Windows.Forms.RowStyle());
             this.panelBienSoDen.RowStyles.Add(new System.Windows.Forms.RowStyle());
             // 
+            // mapCard
+            // 
+            this.mapCard.Dock = System.Windows.Forms.DockStyle.Top;
+            this.mapCard.Margin = new System.Windows.Forms.Padding(0, 0, 0, 10);
+            this.mapCard.Name = "mapCard";
+            this.mapCard.Size = new System.Drawing.Size(290, 240);
+            this.mapCard.Visible = false;
+            // 
             // tblSide
             // 
             this.tblSide.ColumnCount = 1;
@@ -425,13 +434,15 @@
             this.tblSide.Controls.Add(this.cardImages, 0, 0);
             this.tblSide.Controls.Add(this.cardInfo, 0, 1);
             this.tblSide.Controls.Add(this.panelBienSoDen, 0, 2);
+            this.tblSide.Controls.Add(this.mapCard, 0, 3);
             this.tblSide.AutoScroll = true;
             this.tblSide.BackColor = System.Drawing.Color.FromArgb(242, 244, 248);
             this.tblSide.Dock = System.Windows.Forms.DockStyle.Left;
             this.tblSide.Padding = new System.Windows.Forms.Padding(14, 14, 0, 14);
             this.tblSide.Size = new System.Drawing.Size(304, 664);
             this.tblSide.Name = "tblSide";
-            this.tblSide.RowCount = 4;
+            this.tblSide.RowCount = 5;
+            this.tblSide.RowStyles.Add(new System.Windows.Forms.RowStyle());
             this.tblSide.RowStyles.Add(new System.Windows.Forms.RowStyle());
             this.tblSide.RowStyles.Add(new System.Windows.Forms.RowStyle());
             this.tblSide.RowStyles.Add(new System.Windows.Forms.RowStyle());
@@ -518,6 +529,7 @@
         private System.Windows.Forms.Label lblGhiChu;
         private STM_KhaiThac_AnNinh.Controls.Common.CardTable panelBienSoDen;
         private System.Windows.Forms.TableLayoutPanel tblSide;
+        private STM_KhaiThac_AnNinh.Controls.Maps.LocationMapCard mapCard;
         private STM_KhaiThac_AnNinh.Controls.Reports.ZoomPictureBox picAnhDoiTuong;
         private System.Windows.Forms.Panel panelImage;
         private System.Windows.Forms.Timer timer1;
