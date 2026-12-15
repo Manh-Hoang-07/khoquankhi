@@ -51,6 +51,7 @@ namespace STM_AnNinh.Forms.Setup.Notifications
                     ["from"] = txtFrom.Text.Trim(),
                     ["from_name"] = txtFromName.Text.Trim()
                 });
+                STM_AnNinh.Core.Logging.ActivityLog.Record("config", "notify.email.update", "Cập nhật cấu hình Email thông báo", permission: "notify.manage");
                 DialogResult = DialogResult.OK;
             }
             catch (Exception ex) { MessageBox.Show(ex.Message, "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error); }

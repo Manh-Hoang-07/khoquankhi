@@ -366,6 +366,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Setup.General
             }
             Saved = c;
             DatabaseChanged = changed;
+            STM_KhaiThac_AnNinh.Core.Logging.ActivityLog.Record("config", "system.connection.update", "Lưu cấu hình kết nối CSDL", permission: "system.connection", detail: new { databaseChanged = changed });
             DialogResult = DialogResult.OK;
             Close();
         }

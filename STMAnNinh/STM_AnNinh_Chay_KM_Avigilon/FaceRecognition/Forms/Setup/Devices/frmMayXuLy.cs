@@ -376,6 +376,7 @@ namespace STM_AnNinh.Forms.Setup.Devices
             if (await ChayAsync("Đang lưu máy " + may.Id + "...", () => repo.Update(sua)))
             {
                 AppLog.Add(LogType.Info, LogModule.UI, "Sửa máy xử lý", data: new { mayId = may.Id, ten = ten });
+                ActivityLog.Record("camera", "machine.update", "Sửa máy xử lý " + may.Id + " (" + ten + ")", target: ten, permission: "camera.manage", detail: new { id = may.Id, name = ten, maxCameras = toiDa, active = chkHoatDong.Checked });
                 await NapMayAsync(may.Id);
                 HienTrangThai("Đã lưu máy xử lý số " + may.Id + ".", MauOk);
             }
@@ -394,6 +395,7 @@ namespace STM_AnNinh.Forms.Setup.Devices
             if (await ChayAsync("Đang xóa máy " + id + "...", () => repo.Delete(id)))
             {
                 AppLog.Add(LogType.Info, LogModule.UI, "Xóa máy xử lý", data: new { id = id });
+                ActivityLog.Record("camera", "machine.delete", "Xóa máy xử lý " + id, target: id.ToString(), permission: "camera.manage");
                 await NapMayAsync(MayHienTai);
                 HienTrangThai("Đã xóa máy xử lý số " + id + ".", MauOk);
             }

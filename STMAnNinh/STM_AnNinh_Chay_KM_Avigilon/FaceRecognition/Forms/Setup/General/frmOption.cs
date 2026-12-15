@@ -18,6 +18,7 @@ using STM_AnNinh.Core;
 using STM_AnNinh.Forms.Main;
 using STM_AnNinh.Forms.Setup.Notifications;
 using STM_AnNinh.Core.Common;
+using STM_AnNinh.Core.Logging;
 using STM_AnNinh.Core.Ui;
 using STM_AnNinh.Core.Security;
 using STM_AnNinh.Core.Storage;
@@ -464,6 +465,7 @@ namespace STM_AnNinh.Forms.Setup.General
         #region save setting
         private void btnSave_Click(object sender, EventArgs e)
         {            
+            var settingsBefore = AppState.configs.SnapshotSettings();
             #region setting 1
             // khởi động cùng với windows
             SystemUntils.SetProgramStartWithWindows(STM_AnNinh.Core.Common.Edition.InstanceName, chkAutoStartWithWindows.Checked);
@@ -588,7 +590,8 @@ namespace STM_AnNinh.Forms.Setup.General
             AppState.configs.logoCompanyImage = ImageService.resizeImage((Bitmap)picCompanyLogo.Image, 320, 240);
             AppState.configs.UpdateCompanyInfo(txtCompanyName.Text, txtCompanyAddress.Text, txtTel.Text, txtWebsite.Text, picCompanyLogo.Image, txtCompanyNameReport.Text, txtCompanyAddressReport.Text);
 
-            AppState.configs.UpdateCapNhapThongTin();   
+            AppState.configs.UpdateCapNhapThongTin();
+            ActivityLog.Record("config", "system.option.update", "Cập nhật tùy chọn hệ thống", permission: "system.option", detail: new { changes = ActivityLog.Diff(settingsBefore, AppState.configs.SnapshotSettings()) });
         }        
         #endregion
 

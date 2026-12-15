@@ -118,6 +118,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Setup.Notifications
                 else
                     db.Execute(@"update tbl_notify_recipients set full_name=@name, unit=@unit, phone=@phone, zalo_user_id=@zalo, email=@email,
                                  note=@note, is_active=@active, alert_types=@types, channels=@channels where id=@id", p);
+                STM_KhaiThac_AnNinh.Core.Logging.ActivityLog.Record("config", "notify.recipient.save", "Lưu người nhận thông báo", permission: "notify.manage");
                 DialogResult = DialogResult.OK;
             }
             catch (Exception ex) { MessageBox.Show(ex.Message, Lang.T("Lỗi"), MessageBoxButtons.OK, MessageBoxIcon.Error); }

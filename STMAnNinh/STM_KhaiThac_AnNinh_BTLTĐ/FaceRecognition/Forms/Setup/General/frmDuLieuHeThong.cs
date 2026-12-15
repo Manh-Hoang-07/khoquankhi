@@ -165,6 +165,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Setup.General
             AppState.configs.dsGhiChuXuLyCanhBao = GridItems(dgvGhiChu);
 
             AppState.configs.UpdateOption();
+            STM_KhaiThac_AnNinh.Core.Logging.ActivityLog.Record("data", "lists.update", "Cập nhật danh mục nhóm, ghi chú xử lý cảnh báo", permission: "system.option");
 
             if (listSuaNhom.Count > 0)
             {

@@ -185,6 +185,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Setup.General
         #region save setting
         private void btnSave_Click(object sender, EventArgs e)
         {            
+            var settingsBefore = AppState.configs.SnapshotSettings();
             #region setting 1
             // Tự bật cùng Windows, khóa thu nhỏ, khởi động lại lúc 0 giờ: các ô này luôn ẩn ở app khai thác và không được nạp,
             // nên không ghi đè (trước đây mỗi lần Lưu đều ghi false, xóa cả khởi động cùng Windows).
@@ -254,7 +255,8 @@ namespace STM_KhaiThac_AnNinh.Forms.Setup.General
             AppState.configs.logoCompanyImage = ImageService.resizeImage((Bitmap)picCompanyLogo.Image, 320, 240);
             AppState.configs.UpdateCompanyInfo(txtCompanyName.Text, txtCompanyAddress.Text, txtTel.Text, txtWebsite.Text, picCompanyLogo.Image, txtCompanyNameReport.Text, txtCompanyAddressReport.Text);
 
-            AppState.configs.UpdateCapNhapThongTin();   
+            AppState.configs.UpdateCapNhapThongTin();
+            STM_KhaiThac_AnNinh.Core.Logging.ActivityLog.Record("config", "system.option.update", "Cập nhật tùy chọn hệ thống", permission: "system.option", detail: new { changes = STM_KhaiThac_AnNinh.Core.Logging.ActivityLog.Diff(settingsBefore, AppState.configs.SnapshotSettings()) });   
         }        
         #endregion
 

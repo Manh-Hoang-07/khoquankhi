@@ -164,6 +164,7 @@ namespace STM_AnNinh.Forms.Setup.Devices
 
             description = txtDescription.Text;
 
+            STM_AnNinh.Core.Logging.ActivityLog.Record("device", "device.io.save", "Lưu thiết bị IO", permission: "device.manage");
             this.DialogResult = DialogResult.OK;
             this.Close();
         }

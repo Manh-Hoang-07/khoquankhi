@@ -128,6 +128,9 @@ namespace STM_KhaiThac_AnNinh.Core
             password = LocalSecret.Unprotect(remember.PasswordProtected);
         }
 
+        /// <summary>Bản chụp thiết lập hiện tại (để so sánh trước và sau khi sửa, ghi nhật ký).</summary>
+        public AppSettings SnapshotSettings() { return ToAppSettings(); }
+
         AppSettings ToAppSettings()
         {
             return new AppSettings

@@ -158,18 +158,21 @@ namespace STM_AnNinh.Core.Storage
                                     {
                                         AppState.recycleController.AddFolder(folderXoas[i]);
                                         AppLog.Add(LogType.Info, LogModule.Storage, "Xoa du lieu tu dong theo dung luong1", data: new { folderXoas = folderXoas[i] });
+                                        ActivityLog.Record("data", "data.auto_delete", "Xóa dữ liệu tự động theo dung lượng: " + folderXoas[i], target: folderXoas[i], detail: new { mode = "by_space", limitGb = AppState.configs.dungLuongXoaTran });
                                     }
                                 }
                                 else //xoa ca thu muc thang
                                 {
                                     AppState.recycleController.AddFolder(folderCuNhat);
                                     AppLog.Add(LogType.Info, LogModule.Storage, "Xoa du lieu tu dong theo dung luong2", data: new { folderCuNhat = folderCuNhat });
+                                    ActivityLog.Record("data", "data.auto_delete", "Xóa dữ liệu tự động theo dung lượng: " + folderCuNhat, target: folderCuNhat, detail: new { mode = "by_space", limitGb = AppState.configs.dungLuongXoaTran });
                                 }
                             }
                             else //xoa thu muc thang
                             {
                                 AppState.recycleController.AddFolder(folderCuNhat);
                                 AppLog.Add(LogType.Info, LogModule.Storage, "1_Xoa du lieu tu dong theo dung luong3", data: new { folderCuNhat = folderCuNhat });
+                                ActivityLog.Record("data", "data.auto_delete", "Xóa dữ liệu tự động theo dung lượng: " + folderCuNhat, target: folderCuNhat, detail: new { mode = "by_space", limitGb = AppState.configs.dungLuongXoaTran });
                             }
                         }
                     }

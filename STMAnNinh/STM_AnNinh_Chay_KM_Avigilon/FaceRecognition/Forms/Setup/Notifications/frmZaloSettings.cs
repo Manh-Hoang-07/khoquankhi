@@ -48,6 +48,7 @@ namespace STM_AnNinh.Forms.Setup.Notifications
                 if ((string)old["access_token"] != (string)values["access_token"])
                     values["expires_at"] = DateTime.UtcNow.AddHours(24).ToString("o");
                 NotifyConfigStore.Save(db, NotifyConfigStore.Zalo, values);
+                STM_AnNinh.Core.Logging.ActivityLog.Record("config", "notify.zalo.update", "Cập nhật cấu hình Zalo thông báo", permission: "notify.manage");
                 DialogResult = DialogResult.OK;
             }
             catch (Exception ex) { MessageBox.Show(ex.Message, "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error); }

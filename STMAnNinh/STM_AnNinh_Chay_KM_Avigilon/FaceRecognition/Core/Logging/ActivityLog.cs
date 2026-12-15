@@ -88,6 +88,45 @@ namespace STM_AnNinh.Core.Logging
                 target: title, permission: "report.export", detail: new { format = format, rows = rows, file = path });
         }
 
+        /// <summary>So sánh hai đối tượng cùng kiểu, trả các thuộc tính (kiểu đơn giản) khác nhau dạng tên -> { old, new }. Mật khẩu, khóa, token được che.</summary>
+        public static Dictionary<string, object> Diff(object before, object after)
+        {
+            var changes = new Dictionary<string, object>();
+            if (before == null || after == null) return changes;
+            try
+            {
+                foreach (var p in after.GetType().GetProperties())
+                {
+                    if (!p.CanRead || p.GetIndexParameters().Length > 0 || !IsSimple(p.PropertyType)) continue;
+                    object a = p.GetValue(before, null), b = p.GetValue(after, null);
+                    if (Equals(a, b)) continue;
+                    bool secret = IsSecretName(p.Name);
+                    changes[p.Name] = new { before = secret ? "***" : Show(a), after = secret ? "***" : Show(b) };
+                    if (changes.Count >= 60) break;
+                }
+            }
+            catch { }
+            return changes;
+        }
+
+        static bool IsSimple(Type t)
+        {
+            t = Nullable.GetUnderlyingType(t) ?? t;
+            return t.IsPrimitive || t.IsEnum || t == typeof(string) || t == typeof(decimal) || t == typeof(DateTime);
+        }
+
+        static bool IsSecretName(string name)
+        {
+            string n = name.ToLowerInvariant();
+            return n.Contains("pass") || n.Contains("secret") || n.Contains("token") || n.EndsWith("key") || n.Contains("matkhau");
+        }
+
+        static string Show(object v)
+        {
+            string s = v == null ? "" : Convert.ToString(v);
+            return s.Length > 200 ? s.Substring(0, 200) : s;
+        }
+
         // File cờ: có mặt = chương trình đang chạy. Lần khởi động sau còn thấy cờ nghĩa là lần trước không thoát bình thường
         // (tắt bằng Task Manager, mất điện, treo máy).
         static string RunningFlag

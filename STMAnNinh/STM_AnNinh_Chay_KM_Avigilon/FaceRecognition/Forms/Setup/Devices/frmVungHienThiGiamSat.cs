@@ -172,6 +172,7 @@ namespace STM_AnNinh.Forms.Setup.Devices
                 polyGioiHan = m_aPolygon_anhLon.ToList();
             }
 
+            STM_AnNinh.Core.Logging.ActivityLog.Record("camera", "camera.layout", "Lưu vùng hiển thị giám sát", permission: "camera.manage");
             this.DialogResult = DialogResult.OK;
         }
     }

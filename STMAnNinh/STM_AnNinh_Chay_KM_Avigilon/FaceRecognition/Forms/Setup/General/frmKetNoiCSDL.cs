@@ -579,6 +579,7 @@ namespace STM_AnNinh.Forms.Setup.General
                 return;
             }
 
+            ActivityLog.Record("config", "system.connection.update", "Lưu cấu hình kết nối CSDL", permission: "system.connection", detail: new { changes = ActivityLog.Diff(original, cfg) });
             ConnectionChanged = cfg.Host != original.Host || cfg.Port != original.Port || cfg.Database != original.Database ||
                                 cfg.Username != original.Username || cfg.Password != original.Password ||
                                 cfg.MachineId != original.MachineId;

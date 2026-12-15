@@ -120,6 +120,9 @@ namespace STM_AnNinh.Core
             return new ApiEndpointSettings { Ip = ip ?? "", Port = port, Key = key ?? "", Path = path ?? "" };
         }
 
+        /// <summary>Bản chụp thiết lập hiện tại (để so sánh trước và sau khi sửa, ghi nhật ký).</summary>
+        public AppSettings SnapshotSettings() { return ToAppSettings(); }
+
         AppSettings ToAppSettings()
         {
             return new AppSettings

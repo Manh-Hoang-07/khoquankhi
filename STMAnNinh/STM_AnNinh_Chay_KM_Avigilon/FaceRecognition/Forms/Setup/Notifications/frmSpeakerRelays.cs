@@ -189,6 +189,7 @@ namespace STM_AnNinh.Forms.Setup.Notifications
                     if (r != null) list.Add(r);
                 }
                 IoModuleStore.SaveRelays(AppState.configs.db, list);
+                STM_AnNinh.Core.Logging.ActivityLog.Record("config", "notify.speaker.update", "Cập nhật cấu hình loa, relay cảnh báo", permission: "notify.manage");
                 DialogResult = DialogResult.OK;
                 Close();
             }

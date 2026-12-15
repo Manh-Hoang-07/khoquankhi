@@ -82,6 +82,7 @@ namespace STM_AnNinh.Forms.Setup.General
             AppState.configs.dsNhom = GridItems(dgvNhom);
             AppState.configs.dsGhiChuXuLyCanhBao = GridItems(dgvGhiChu);
             AppState.configs.UpdateOption();
+            ActivityLog.Record("data", "lists.update", "Cập nhật danh mục nhóm, ghi chú xử lý cảnh báo", permission: "system.option", detail: new { groups = AppState.configs.dsNhom.Count, notes = AppState.configs.dsGhiChuXuLyCanhBao.Count });
             ApplyGroupRenames();
         }
 

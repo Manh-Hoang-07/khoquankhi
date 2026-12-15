@@ -45,6 +45,11 @@ namespace STM_AnNinh.Core.Services
         #region Camera config
         // Cấu hình camera / thiết bị IO lưu trong PostgreSQL (tbl_cameras, tbl_io_devices) theo từng máy xử lý (idMayTinh).
         // idMayTinh = máy xử lý chọn trong form Cấu hình CSDL (connection.json), bảng do migration tạo.
+        static string CamName(Camera c)
+        {
+            try { var p = c.GetType().GetProperty("Name"); return (p != null ? Convert.ToString(p.GetValue(c, null)) : "") ?? ""; } catch { return ""; }
+        }
+
         public static void LoadCameraConfigFile()
         {
             try
@@ -99,7 +104,11 @@ namespace STM_AnNinh.Core.Services
                     ds.Add(i == index ? cauHinhMoi : AppState.configs.cameras[i]);
 
                 if (CameraRepository.SaveAll(AppState.configs.db, AppState.configs.idMayTinh, ds, AppState.configs.ioDevices))
+                {
+                    object old = index >= 0 && index < AppState.configs.cameras.Count ? (object)AppState.configs.cameras[index] : null;
+                    ActivityLog.Record("camera", "camera.update", "Sửa cấu hình camera " + CamName(cauHinhMoi), target: CamName(cauHinhMoi), permission: "camera.manage", detail: new { changes = ActivityLog.Diff(old, cauHinhMoi) });
                     return true;
+                }
 
                 AppLog.Add(LogType.Error, LogModule.Camera, "Không lưu được cấu hình camera vào DB", data: new { lastDbError = AppState.Database.LastError });
                 ErrorReporter.Report("Không lưu được cấu hình camera vào CSDL.");
@@ -121,6 +130,7 @@ namespace STM_AnNinh.Core.Services
                     AppLog.Add(LogType.Error, LogModule.Camera, "Không lưu được cấu hình camera vào DB", data: new { lastDbError = AppState.Database.LastError });
                     ErrorReporter.Report("Không lưu được cấu hình camera vào CSDL.");
                 }
+                else ActivityLog.Record("camera", "camera.save", "Lưu cấu hình " + AppState.configs.cameras.Count + " camera", permission: "camera.manage", detail: new { cameras = AppState.configs.cameras.Count });
             }
             catch (Exception ex)
             {
@@ -140,6 +150,7 @@ namespace STM_AnNinh.Core.Services
                 else moi.Remove(kv.Key);
             }
             AppState.configs.oHienThiCamera = moi;
+            ActivityLog.Record("camera", "camera.layout", "Đổi ô hiển thị camera", permission: "camera.manage", detail: new { slots = slots.Count });
             return true;
         }
 
@@ -159,6 +170,7 @@ namespace STM_AnNinh.Core.Services
             moi.MachineId = machineId;
             // không đổi DatabaseBootstrap.Current: phiên đang chạy vẫn là máy cũ (nạp lại camera giữa chừng không lẫn máy)
             ConnectionConfigStore.Save(moi);
+            ActivityLog.Record("config", "machine.change", "Đổi máy xử lý của máy tính này từ " + AppState.configs.idMayTinh + " sang " + machineId, permission: "system.connection", detail: new { from = AppState.configs.idMayTinh, to = machineId });
             AppLog.Add(LogType.Info, LogModule.Camera, "Đổi máy xử lý của máy tính này (áp dụng sau khi khởi động lại)", data: new { from = AppState.configs.idMayTinh, to = machineId });
         }
         #endregion

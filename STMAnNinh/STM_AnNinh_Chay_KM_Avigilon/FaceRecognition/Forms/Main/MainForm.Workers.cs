@@ -377,6 +377,7 @@ namespace STM_AnNinh.Forms.Main
                             {
                                 AppState.recycleController.AddFolder(imageFolder);
                                 AppLog.Add(LogType.Info, LogModule.UI, "Xoa du lieu tu dong theo thoi gian", data: new { imageFolder = imageFolder });
+                                ActivityLog.Record("data", "data.auto_delete", "Xóa dữ liệu tự động theo thời gian: " + imageFolder, target: imageFolder, detail: new { mode = "by_days", days = AppState.configs.soNgayTuDongXoaDuLieu });
                             }
                         }
                     }

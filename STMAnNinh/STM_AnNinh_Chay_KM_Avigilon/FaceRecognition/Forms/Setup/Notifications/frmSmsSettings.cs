@@ -56,6 +56,7 @@ namespace STM_AnNinh.Forms.Setup.Notifications
                     ["baud"] = (string)cmbBaud.SelectedItem ?? "115200",
                     ["default_number"] = txtDefaultNumber.Text.Trim()
                 });
+                STM_AnNinh.Core.Logging.ActivityLog.Record("config", "notify.sms.update", "Cập nhật cấu hình SMS thông báo", permission: "notify.manage");
                 DialogResult = DialogResult.OK;
             }
             catch (Exception ex) { MessageBox.Show(ex.Message, "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error); }
