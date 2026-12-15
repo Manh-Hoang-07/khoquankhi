@@ -4,6 +4,7 @@ using System;
 using System.Windows.Forms;
 using GMap.NET.WindowsForms.Markers;
 using GMap.NET.WindowsForms;
+using STM_AnNinh.Core.Maps;
 
 namespace STM_AnNinh.Forms.Records.Sites
 {
@@ -40,16 +41,22 @@ namespace STM_AnNinh.Forms.Records.Sites
         {
 
             map.MinZoom = 5;//Minimum Zoom
-            map.MaxZoom = 150;//Maximum Zoom
+            map.MaxZoom = MapView.IsConfigured ? MapView.MaxZoom : 150;//Maximum Zoom
             map.Zoom = 12;
 
-            GMapProviders.GoogleMap.ApiKey = @"AIzaSyBCUP74RlosyRb1fwtY3o6taoY7sUFaPs8";
-            GMaps.Instance.Mode = AccessMode.ServerAndCache;
-            map.CacheLocation = @"cache";
             map.DragButton = MouseButtons.Left;
-            map.MapProvider = GMapProviders.GoogleMap;
             map.ShowCenter = false;
-            map.SetPositionByKeywords("Hanoi, Vietnam");
+            if (MapView.IsConfigured)
+                MapView.UseServer(map);
+            else
+            {
+                // chưa cấu hình máy chủ bản đồ: dùng Google Maps (cần internet)
+                GMapProviders.GoogleMap.ApiKey = @"AIzaSyBCUP74RlosyRb1fwtY3o6taoY7sUFaPs8";
+                GMaps.Instance.Mode = AccessMode.ServerAndCache;
+                map.CacheLocation = @"cache";
+                map.MapProvider = GMapProviders.GoogleMap;
+            }
+            map.Position = new PointLatLng(21.0285, 105.8542);   // Hà Nội, khi chưa có tọa độ
             markers.Markers.Clear();
             map.Overlays.Add(markers);
 

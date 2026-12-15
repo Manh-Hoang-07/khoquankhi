@@ -17,6 +17,9 @@ using STM_AnNinh.Forms.Records.Details;
 using STM_AnNinh.Core.Common;
 using STM_AnNinh.Core.Logging;
 using STM_AnNinh.Core.Security;
+using STM_AnNinh.Core.Maps;
+using STM_AnNinh.Forms.Maps;
+using GMap.NET;
 
 namespace STM_AnNinh.Forms.Reports.Common
 {
@@ -423,10 +426,18 @@ namespace STM_AnNinh.Forms.Reports.Common
             }
         }
 
-        /// <summary>Mở tọa độ "vĩ độ, kinh độ" trên Google Maps bằng trình duyệt mặc định.</summary>
+        /// <summary>Mở tọa độ "vĩ độ, kinh độ": bản đồ của máy chủ trong mạng LAN; chưa cấu hình thì mở Google Maps trên trình duyệt.</summary>
         void OpenMap(string gps)
         {
-            try { System.Diagnostics.Process.Start("https://www.google.com/maps?q=" + Uri.EscapeDataString(gps.Replace(" ", ""))); }
+            try
+            {
+                PointLatLng point;
+                var parts = gps.Split(',');
+                if (MapView.IsConfigured && parts.Length == 2 && MapView.TryParsePoint(parts[0], parts[1], out point))
+                    using (var f = new LocationMapForm(point)) f.ShowDialog(this);
+                else
+                    System.Diagnostics.Process.Start("https://www.google.com/maps?q=" + Uri.EscapeDataString(gps.Replace(" ", "")));
+            }
             catch (Exception ex) { ShowError(ex); }
         }
 

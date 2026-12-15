@@ -41,13 +41,19 @@ namespace STM_AnNinh.Core.Maps
             return p.Lat.ToString("0.000000", CultureInfo.InvariantCulture) + ", " + p.Lng.ToString("0.000000", CultureInfo.InvariantCulture);
         }
 
-        /// <summary>Đưa bản đồ về điểm cần xem và đặt một ghim đỏ tại đó.</summary>
-        public static void Show(GMapControl map, PointLatLng point, int zoom)
+        /// <summary>Cho bản đồ lấy ô từ máy chủ trong mạng LAN.</summary>
+        public static void UseServer(GMapControl map)
         {
             LanMapProvider.Instance.Template = Template;
             GMaps.Instance.Mode = AccessMode.ServerAndCache;
             map.MapProvider = LanMapProvider.Instance;
             map.MaxZoom = MaxZoom;
+        }
+
+        /// <summary>Đưa bản đồ về điểm cần xem và đặt một ghim đỏ tại đó.</summary>
+        public static void Show(GMapControl map, PointLatLng point, int zoom)
+        {
+            LanMapProvider.Instance.Template = Template;
             map.Position = point;
             map.Zoom = zoom;
 
