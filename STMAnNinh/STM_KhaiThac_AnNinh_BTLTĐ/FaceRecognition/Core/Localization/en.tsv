@@ -940,3 +940,9 @@ Xe không biển số	Vehicle without plate
 Xe quá khổ	Over-sized vehicle
 Người lạ	Unknown
 Chưa xử lý	Pending
+Truy vết	Trace
+Đến ngày:	To:
+Thời gian bắt đầu phải trước thời gian kết thúc.	The start time must be before the end time.
+Không tìm thấy lần xuất hiện nào trong khoảng thời gian đã chọn.	No appearances found in the selected time range.
+Chỉ hiển thị {0} lần gần nhất trên tổng số {1}.	Showing only the {0} most recent of {1} appearances.
+Không truy vết được:	Trace failed:

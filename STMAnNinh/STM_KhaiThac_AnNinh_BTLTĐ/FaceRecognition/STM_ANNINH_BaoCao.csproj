@@ -959,6 +959,12 @@
     <Compile Include="Core\Maps\MapWebPage.cs" />
     <Compile Include="Core\Maps\TrackPoint.cs" />
     <Compile Include="Core\Tracing\TraceService.cs" />
+    <Compile Include="Forms\Tracing\frmTraceRange.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\Tracing\frmTraceRange.Designer.cs">
+      <DependentUpon>frmTraceRange.cs</DependentUpon>
+    </Compile>
     <Compile Include="Controls\Maps\WebMapView.cs">
       <SubType>UserControl</SubType>
     </Compile>
