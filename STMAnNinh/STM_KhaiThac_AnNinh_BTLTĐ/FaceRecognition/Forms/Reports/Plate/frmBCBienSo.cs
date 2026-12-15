@@ -1711,7 +1711,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Plate
             }
         }
 
-        static STM_KhaiThac_AnNinh.Models.AI.KetQuaObjectAI ToResult(BienSoLuuES s, string id)
+        internal static STM_KhaiThac_AnNinh.Models.AI.KetQuaObjectAI ToResult(BienSoLuuES s, string id)
         {
             Func<string, string> link = path => AppState.configs.localReport ? path : ImageService.ConvertPathImageToNetworkLink(path, s.IPMay);
             var bs = new STM_KhaiThac_AnNinh.Models.AI.KetQuaObjectAI

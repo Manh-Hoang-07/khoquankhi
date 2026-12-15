@@ -258,6 +258,8 @@ namespace STM_KhaiThac_AnNinh.Models.AI
             fileAnhGoc = "";
             fileAnhKM = "";
         }
+        /// <summary>Dữ liệu để mở form chi tiết mới (biển số / người đã nhận dạng); null thì mở form cũ theo loaiBaoCao.</summary>
+        public KetQuaObjectAI ketQua { get; set; }
         public string stt { get; set; }
         public DateTime ngaygio { get; set; }
         public int loaiBaoCao { get; set; }
