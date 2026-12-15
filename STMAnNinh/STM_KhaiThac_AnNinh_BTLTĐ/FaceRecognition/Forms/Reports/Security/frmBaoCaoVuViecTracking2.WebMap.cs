@@ -62,7 +62,16 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Security
 
         void OpenEvent(DoiTuongChonTracking item)
         {
-            if (item.loaiBaoCao == 0)
+            // điểm do truy vết tìm ra: mở đúng form chi tiết đã bấm truy vết, không kèm nút truy vết
+            if (item.ketQua != null && item.loaiBaoCao == 1)
+            {
+                using (var frm = new ThongTinBienSo { AllowTrace = false, ObjectBS = item.ketQua }) frm.ShowDialog(this);
+            }
+            else if (item.ketQua != null)
+            {
+                using (var frm = new ThongTinKhuonMatGiong { AllowTrace = false, ObjectKM = item.ketQua }) frm.ShowDialog(this);
+            }
+            else if (item.loaiBaoCao == 0)
             {
                 using (var frm = new ThongTinDoiTuongKhac())
                 {

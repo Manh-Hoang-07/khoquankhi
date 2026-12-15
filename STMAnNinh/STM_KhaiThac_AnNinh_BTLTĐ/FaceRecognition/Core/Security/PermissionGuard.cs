@@ -31,7 +31,7 @@ namespace STM_KhaiThac_AnNinh.Core.Security
         /// <summary>Xem video ghi hình và camera trực tiếp.</summary>
         public const string VideoView = "video.view";
 
-        // nút xuất dữ liệu / xem video theo tên control (giống nhau ở các form); ẩn khi người dùng không có quyền
+        // nút xuất dữ liệu / xem video / truy vết theo tên control (giống nhau ở các form); ẩn khi người dùng không có quyền
         static readonly Dictionary<string, string> ButtonPermissions = new Dictionary<string, string>
         {
             { "btnXuatExcell", ReportExport },
@@ -43,6 +43,7 @@ namespace STM_KhaiThac_AnNinh.Core.Security
             { "btnVideo", VideoView },
             { "btnXemVideo", VideoView },
             { "btnXemCamera", VideoView },
+            { "btnTrace", EventReportView },
         };
 
         static bool En { get { return StaticPool.language == "en-US"; } }

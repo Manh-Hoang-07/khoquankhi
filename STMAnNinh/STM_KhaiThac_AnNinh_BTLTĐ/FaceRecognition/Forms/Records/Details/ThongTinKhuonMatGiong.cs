@@ -28,6 +28,8 @@ using STM_KhaiThac_AnNinh.Core.Logging;
 using STM_KhaiThac_AnNinh.Core.Services;
 using STM_KhaiThac_AnNinh.Core.Imaging;
 using STM_KhaiThac_AnNinh.Core.Video;
+using STM_KhaiThac_AnNinh.Core.Tracing;
+using STM_KhaiThac_AnNinh.Forms.Tracing;
 
 namespace STM_KhaiThac_AnNinh.Forms.Records.Details
 {
@@ -36,6 +38,9 @@ namespace STM_KhaiThac_AnNinh.Forms.Records.Details
         public string MaUID = "";
         public bool isDaLuuUIDLanDau = false;
         public Int64 countLapLai = 0;
+
+        /// <summary>false khi mở từ màn hình hành trình: không truy vết lồng nhau.</summary>
+        public bool AllowTrace = true;
 
         private KetQuaObjectAI objectKM = null;
         public KetQuaObjectAI ObjectKM
@@ -62,6 +67,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Records.Details
             try
             {
                 btnDoiAnhGomNhom.Visible = true;
+                if (!AllowTrace) btnTrace.Visible = false;
                 lblTieuDe.Text = StaticPool.language != "en-US" ? "KHUÔN MẶT PHÁT HIỆN " : "FACE:  " + $"-{objectKM.TenCam}";
                 lblCamera.Text = string.IsNullOrWhiteSpace(objectKM.TenCam) ? "—" : objectKM.TenCam;
                 lblNgayGio.Text = objectKM.EventDateTime.ToString("dd/MM/yyyy  HH:mm:ss");
@@ -354,6 +360,14 @@ namespace STM_KhaiThac_AnNinh.Forms.Records.Details
             catch (Exception ex)
             {
             }
+        }
+
+        private async void btnTrace_Click(object sender, EventArgs e)
+        {
+            if (!PermissionGuard.Demand(PermissionGuard.EventReportView)) return;
+            long eventId = objectKM.IdEvent; // cửa sổ cảnh báo có thể đổi sang sự kiện khác trong lúc đang tìm
+            DateTime eventTime = objectKM.EventDateTime;
+            await frmTraceRange.OpenTrace(this, btnTrace, eventTime, false, (from, to) => TraceService.FindPerson(eventId, eventTime, from, to));
         }
 
         private void btnVideo_Click(object sender, EventArgs e)

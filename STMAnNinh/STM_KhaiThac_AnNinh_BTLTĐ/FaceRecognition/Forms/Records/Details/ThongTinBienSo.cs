@@ -26,6 +26,8 @@ using STM_KhaiThac_AnNinh.Core.Logging;
 using STM_KhaiThac_AnNinh.Core.Services;
 using STM_KhaiThac_AnNinh.Core.Imaging;
 using STM_KhaiThac_AnNinh.Core.Video;
+using STM_KhaiThac_AnNinh.Core.Tracing;
+using STM_KhaiThac_AnNinh.Forms.Tracing;
 
 namespace STM_KhaiThac_AnNinh.Forms.Records.Details
 {
@@ -34,6 +36,9 @@ namespace STM_KhaiThac_AnNinh.Forms.Records.Details
 
         public bool isDaLuuUIDLanDau = false;
         public Int64 countLapLai = 0;
+
+        /// <summary>false khi mở từ màn hình hành trình: không truy vết lồng nhau.</summary>
+        public bool AllowTrace = true;
 
         private KetQuaObjectAI objectBS = null;
         public KetQuaObjectAI ObjectBS
@@ -75,6 +80,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Records.Details
             // (xe đi qua lần nữa), và biển đọc sai định dạng thì sửa được trong form đăng ký
             bool canAdd = !objectBS.IsDoiChieuOK && !string.IsNullOrWhiteSpace(objectBS.BienSo);
             btnAdd.Visible = canAdd;
+            btnTrace.Visible = AllowTrace && !string.IsNullOrWhiteSpace(objectBS.BienSo);
             PermissionGuard.ApplyTo(this);   // ẩn nút xuất dữ liệu / xem video nếu không có quyền
 
             ShowVehicle();
@@ -234,6 +240,13 @@ namespace STM_KhaiThac_AnNinh.Forms.Records.Details
             if (!File.Exists(objectBS.PathImageToanCanh)) return;
             using (var img = ImageHelper.LoadNoLock(objectBS.PathImageToanCanh))
                 ImageViewerForm.Show(this, objectBS.BienSo + " - " + objectBS.TenCam + " - " + objectBS.EventDateTime.ToString("dd/MM/yyyy HH:mm:ss"), img);
+        }
+
+        private async void btnTrace_Click(object sender, EventArgs e)
+        {
+            if (!PermissionGuard.Demand(PermissionGuard.EventReportView)) return;
+            string plate = objectBS.BienSo; // cửa sổ cảnh báo có thể đổi sang sự kiện khác trong lúc đang tìm
+            await frmTraceRange.OpenTrace(this, btnTrace, objectBS.EventDateTime, true, (from, to) => TraceService.FindPlate(plate, from, to));
         }
 
         private async void btnVideo_Click(object sender, EventArgs e)
