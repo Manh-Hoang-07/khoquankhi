@@ -725,6 +725,12 @@
     <Compile Include="Core\Maps\MapView.cs" />
     <Compile Include="Core\Maps\MapWebPage.cs" />
     <Compile Include="Core\Maps\TrackPoint.cs" />
+    <Compile Include="Forms\Tracing\frmJourney.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\Tracing\frmJourney.Designer.cs">
+      <DependentUpon>frmJourney.cs</DependentUpon>
+    </Compile>
     <Compile Include="Controls\Maps\WebMapView.cs">
       <SubType>UserControl</SubType>
     </Compile>
