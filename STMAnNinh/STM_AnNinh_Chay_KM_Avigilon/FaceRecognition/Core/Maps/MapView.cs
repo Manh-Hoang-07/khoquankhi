@@ -10,7 +10,7 @@ namespace STM_AnNinh.Core.Maps
     /// <summary>Thiết lập chung cho các bản đồ của app (GMapControl) khi dùng máy chủ bản đồ trong mạng LAN.</summary>
     public static class MapView
     {
-        /// <summary>Máy chủ chỉ có dữ liệu đến mức 14: phóng quá mức này bản đồ gần như trắng.</summary>
+        /// <summary>Từ mức 20 trở đi ô bản đồ hầu như không còn gì để xem.</summary>
         public const int MaxZoom = 19;
         public const int EventZoom = 16;
 
