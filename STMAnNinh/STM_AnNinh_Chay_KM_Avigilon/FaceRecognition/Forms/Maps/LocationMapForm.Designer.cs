@@ -38,7 +38,7 @@ namespace STM_AnNinh.Forms.Maps
             this.map.HelperLineOption = GMap.NET.WindowsForms.HelperLineOptions.DontShow;
             this.map.LevelsKeepInMemory = 5;
             this.map.MarkersEnabled = true;
-            this.map.MaxZoom = 17;
+            this.map.MaxZoom = 19;
             this.map.MinZoom = 5;
             this.map.MouseWheelZoomEnabled = true;
             this.map.MouseWheelZoomType = GMap.NET.MouseWheelZoomType.MousePositionAndCenter;

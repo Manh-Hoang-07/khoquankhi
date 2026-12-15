@@ -11,7 +11,7 @@ namespace STM_AnNinh.Core.Maps
     public static class MapView
     {
         /// <summary>Máy chủ chỉ có dữ liệu đến mức 14: phóng quá mức này bản đồ gần như trắng.</summary>
-        public const int MaxZoom = 17;
+        public const int MaxZoom = 19;
         public const int EventZoom = 16;
 
         /// <summary>Đã cấu hình máy chủ bản đồ trong Tùy chọn hay chưa.</summary>
