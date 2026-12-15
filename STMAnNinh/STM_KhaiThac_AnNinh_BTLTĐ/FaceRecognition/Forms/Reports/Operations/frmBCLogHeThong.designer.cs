@@ -25,7 +25,12 @@
             this.cbxUser = new System.Windows.Forms.ComboBox();
             this.txtSearch = new System.Windows.Forms.TextBox();
             this.btnFind = new System.Windows.Forms.Button();
+            this.components = new System.ComponentModel.Container();
             this.btnXuatExcell = new System.Windows.Forms.Button();
+            this.menuExport = new System.Windows.Forms.ContextMenuStrip(this.components);
+            this.miExportExcel = new System.Windows.Forms.ToolStripMenuItem();
+            this.miExportPdf = new System.Windows.Forms.ToolStripMenuItem();
+            this.miExportCsv = new System.Windows.Forms.ToolStripMenuItem();
             this.panelBody = new System.Windows.Forms.Panel();
             this.dataGridView = new System.Windows.Forms.DataGridView();
             this.STT = new System.Windows.Forms.DataGridViewTextBoxColumn();
@@ -105,8 +110,34 @@
             this.btnXuatExcell.UseVisualStyleBackColor = true;
             this.btnXuatExcell.Size = new System.Drawing.Size(130, 25);
             this.btnXuatExcell.TabIndex = 5;
-            this.btnXuatExcell.Text = "Xuất Excel";
+            this.btnXuatExcell.Text = "Xuất file ▾";
             this.btnXuatExcell.Click += new System.EventHandler(this.btnXuatExcell_Click);
+            //
+            // miExportExcel
+            //
+            this.miExportExcel.Name = "miExportExcel";
+            this.miExportExcel.Size = new System.Drawing.Size(150, 24);
+            this.miExportExcel.Text = "Excel (.xlsx)";
+            this.miExportExcel.Click += new System.EventHandler(this.miExportExcel_Click);
+            //
+            // miExportPdf
+            //
+            this.miExportPdf.Name = "miExportPdf";
+            this.miExportPdf.Size = new System.Drawing.Size(150, 24);
+            this.miExportPdf.Text = "PDF (.pdf)";
+            this.miExportPdf.Click += new System.EventHandler(this.miExportPdf_Click);
+            //
+            // miExportCsv
+            //
+            this.miExportCsv.Name = "miExportCsv";
+            this.miExportCsv.Size = new System.Drawing.Size(150, 24);
+            this.miExportCsv.Text = "CSV (.csv)";
+            this.miExportCsv.Click += new System.EventHandler(this.miExportCsv_Click);
+            //
+            // menuExport
+            //
+            this.menuExport.Items.AddRange(new System.Windows.Forms.ToolStripItem[] { this.miExportExcel, this.miExportPdf, this.miExportCsv });
+            this.menuExport.Name = "menuExport";
             //
             // panelBody
             //
@@ -255,6 +286,10 @@
         private System.Windows.Forms.TextBox txtSearch;
         private System.Windows.Forms.Button btnFind;
         private System.Windows.Forms.Button btnXuatExcell;
+        private System.Windows.Forms.ContextMenuStrip menuExport;
+        private System.Windows.Forms.ToolStripMenuItem miExportExcel;
+        private System.Windows.Forms.ToolStripMenuItem miExportPdf;
+        private System.Windows.Forms.ToolStripMenuItem miExportCsv;
         private System.Windows.Forms.Panel panelBody;
         private System.Windows.Forms.DataGridView dataGridView;
         private System.Windows.Forms.DataGridViewTextBoxColumn STT;

@@ -4,6 +4,7 @@ using System.Data;
 using System.Linq;
 using System.Windows.Forms;
 using SilverSea.Untilities;
+using STM_Shared.Reports;
 using STM_KhaiThac_AnNinh.Core;
 using STM_KhaiThac_AnNinh.Core.Reports;
 using STM_KhaiThac_AnNinh.Core.Security;
@@ -20,8 +21,10 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Operations
         static string T(string vi, string en) { return En ? en : vi; }
 
         readonly List<string> userLogins = new List<string>();   // userLogins[i] = tên đăng nhập của mục i+1 trong cbxUser (mục 0 = tất cả)
-        private string printTitle1 = "";
-        private string printTitle2 = "";
+        // kết quả và điều kiện của lần tìm gần nhất, dùng khi xuất file
+        readonly List<ReportRow> exportRows = new List<ReportRow>();
+        readonly List<string> exportConditions = new List<string>();
+        DateTime searchFrom, searchTo;
 
         public frmBCLogHeThong()
         {
@@ -34,7 +37,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Operations
                 Text = "System log report";
                 STM_KhaiThac_AnNinh.Controls.Common.AppTheme.SetPlaceholder(txtSearch, "Search by action content...");
                 btnFind.Text = "Search";
-                btnXuatExcell.Text = "Export Excel";
+                btnXuatExcell.Text = "Export file ▾";
                 STT.HeaderText = "No.";
                 NgayGio.HeaderText = "Time";
                 TenDangNhap.HeaderText = "Username";
@@ -86,8 +89,11 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Operations
                 DateTime dateFrom = time.From, dateTo = time.To;
                 string login = cbxUser.SelectedIndex > 0 ? userLogins[cbxUser.SelectedIndex - 1] : "";
 
-                printTitle1 = T("Từ ", "From ") + dateFrom.ToString("dd/MM/yyyy HH:mm:ss") + T(" đến ", " to ") + dateTo.ToString("dd/MM/yyyy HH:mm:ss");
-                printTitle2 = cbxUser.SelectedIndex > 0 ? T("Tài khoản: ", "Account: ") + cbxUser.Text : "";
+                searchFrom = dateFrom; searchTo = dateTo;
+                string keyword = (txtSearch.Text ?? "").Trim();
+                exportConditions.Clear();
+                if (cbxUser.SelectedIndex > 0) exportConditions.Add(T("Tài khoản: ", "Account: ") + cbxUser.Text);
+                if (keyword != "") exportConditions.Add(T("Nội dung chứa: ", "Action contains: ") + keyword);
 
                 DataTable dtLog = AppState.configs.Repo.Reports.Logs(dateFrom, dateTo, login, (txtSearch.Text ?? "").Trim(), true);
                 baoCaoLog(dataGridView, dtLog);
@@ -115,13 +121,17 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Operations
             try
             {
                 dataGridView.Rows.Clear();
+                exportRows.Clear();
 
                 if (dt != null && dt.Rows.Count > 0)
                 {
                     for (int i = 0; i < dt.Rows.Count; i++)
                     {
                         DataRow dtr = dt.Rows[i];
-                        dataGridView.Rows.Add((i + 1).ToString(), Convert.ToDateTime(dtr["ngayGio"].ToString()).ToString("dd/MM/yyyy HH:mm:ss"), dtr["tenDangNhap"].ToString(), dtr["tenDayDu"].ToString(), dtr["moTa"].ToString());
+                        DateTime at = Convert.ToDateTime(dtr["ngayGio"].ToString());
+                        string login = dtr["tenDangNhap"].ToString(), name = dtr["tenDayDu"].ToString(), action = dtr["moTa"].ToString();
+                        dataGridView.Rows.Add((i + 1).ToString(), at.ToString("dd/MM/yyyy HH:mm:ss"), login, name, action);
+                        exportRows.Add(new ReportRow { [ReportField.Time] = at, [ReportField.UserName] = login, [ReportField.AccountName] = name, [ReportField.Action] = action });
                     }
 
                     dt.Dispose();
@@ -138,26 +148,34 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Operations
             lblCount.Text = En ? "Total: " + n + " record(s)" : "Tổng số: " + n + " bản ghi";
         }
 
-        private void btnXuatExcell_Click(object sender, EventArgs e)
+        private void btnXuatExcell_Click(object sender, EventArgs e) { menuExport.Show(btnXuatExcell, 0, btnXuatExcell.Height); }
+        private void miExportExcel_Click(object sender, EventArgs e) { ExportList(ExportFormat.Excel); }
+        private void miExportPdf_Click(object sender, EventArgs e) { ExportList(ExportFormat.Pdf); }
+        private void miExportCsv_Click(object sender, EventArgs e) { ExportList(ExportFormat.Csv); }
+
+        async void ExportList(ExportFormat format)
         {
             if (!PermissionGuard.Demand(PermissionGuard.ReportExport)) return;
-            if (dataGridView.RowCount == 0)
+            try
             {
-                MessageBox.Show(T("Không có dữ liệu để xuất. Hãy bấm Tìm kiếm trước.", "No data to export. Please view the report first."), StaticPool.Information, MessageBoxButtons.OK, MessageBoxIcon.Information);
-                return;
+                btnXuatExcell.Enabled = false;
+                var rows = exportRows.ToList();   // giữ nguyên nếu người dùng tìm lại trong lúc đang xuất
+                var conditions = new List<string> { T("Thời gian: ", "Time: ") + new DateRange(searchFrom, searchTo) };
+                conditions.AddRange(exportConditions);
+                await ReportExport.SaveEventList(this, format, T("NhatKyHeThong", "SystemLog"), rows.Count,
+                    limit => ReportTemplate.Build(T("BÁO CÁO LOG HỆ THỐNG", "SYSTEM LOG REPORT"), T("Nhật ký", "Log"), conditions,
+                        new[] { ReportField.Time, ReportField.UserName, ReportField.AccountName, ReportField.Action },
+                        rows.Take(limit ?? int.MaxValue), format, false));
             }
-            ExportDGV.PrintTitle = T("BÁO CÁO LOG HỆ THỐNG", "SYSTEM LOG REPORT");
-            ExportDGV.PrintTitleDetail1 = printTitle1;
-            ExportDGV.PrintTitleDetail2 = printTitle2;
-            ExportDGV.IsLanscape = true;
-            ExportDGV.HeaderHeight = 30;
-            ExportDGV.DisplayPrintOption = true;
-            ExportDGV.PrintDateTime = true;
-            ExportDGV.PrintNotice = false;
-            ExportDGV.FitToPageWidth = false;
-            ExportDGV.CompanyName = AppState.configs.companyName;
-            ExportDGV.CompanyAddress = AppState.configs.companyAddress;
-            ExportDGV.Export(dataGridView);
+            catch (Exception ex)
+            {
+                AppLog.Add(LogType.Error, LogModule.UI, "Lỗi trong ExportList", ex);
+                MessageBox.Show(this, ex.Message);
+            }
+            finally
+            {
+                btnXuatExcell.Enabled = true;
+            }
         }
     }
 }
