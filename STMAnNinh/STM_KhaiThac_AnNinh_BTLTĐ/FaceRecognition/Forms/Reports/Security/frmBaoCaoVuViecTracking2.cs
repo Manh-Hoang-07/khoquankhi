@@ -81,7 +81,9 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Security
                     string ghichu = "";
                     string trangthai = "";
 
-                    dataGridView.Rows.Add(stt.ToString(), true, idEvent, ngay, gio, bienso, vitri, kinhdo, vido, ghichu, trangthai);
+                    int rowIndex = dataGridView.Rows.Add(stt.ToString(), true, idEvent, ngay, gio, bienso, vitri, kinhdo, vido, ghichu, trangthai);
+                    // giữ nguyên đối tượng gốc theo dòng: các ô của bảng không đủ để dựng lại (loại, ID, bảng, ảnh)
+                    dataGridView.Rows[rowIndex].Tag = listDoiTuongChonTrackings[i];
                 }
 
                 Tracking();
@@ -177,28 +179,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Security
                     bool isChonIn = Convert.ToBoolean(dataGridView.Rows[i].Cells["ChonColumn"].Value.ToString());
                     if (isChonIn)
                     {
-                        DoiTuongChonTracking doiTuongChonTracking = new DoiTuongChonTracking();
-                        doiTuongChonTracking.stt = dataGridView.Rows[i].Cells["STTColumn"].Value.ToString();
-                        doiTuongChonTracking.loaiBaoCao = 1;
-
-                        string ngayString = dataGridView.Rows[i].Cells["DateColumn"].Value.ToString();
-                        string gioString = dataGridView.Rows[i].Cells["TimeColumn"].Value.ToString();
-
-                        doiTuongChonTracking.ngaygio = DateTime.ParseExact(ngayString + " " + gioString, "dd/MM/yyyy HH:mm:ss", CultureInfo.InvariantCulture);
-
-                        doiTuongChonTracking.tenbang = "tblEventVuViecTracking";
-                        doiTuongChonTracking.idElasticBienSo = dataGridView.Rows[i].Cells["IDEventColumn"].Value.ToString();
-                        doiTuongChonTracking.bienSo = dataGridView.Rows[i].Cells["BienSoColumn"].Value.ToString();
-                        doiTuongChonTracking.vitri = dataGridView.Rows[i].Cells["ViTriColumn"].Value.ToString();
-
-                        double kinhDoDouble = 0;
-                        double.TryParse(dataGridView.Rows[i].Cells["KinhDoColumn"].Value.ToString(), out kinhDoDouble);
-                        doiTuongChonTracking.kinhdo = kinhDoDouble;
-                        double viDoDouble = 0;
-                        double.TryParse(dataGridView.Rows[i].Cells["ViDoColumn"].Value.ToString(), out viDoDouble);
-                        doiTuongChonTracking.vido = viDoDouble;
-
-                        listDoiTuongChonTrackings.Add(doiTuongChonTracking);
+                        listDoiTuongChonTrackings.Add((DoiTuongChonTracking)dataGridView.Rows[i].Tag);
                     }
                 }
 
@@ -564,6 +545,12 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Security
             }
         }
 
+        /// <summary>Điểm vẽ được lên bản đồ GMap: sự kiện không có tọa độ sẽ bị vẽ về (0, 0) nên bỏ qua.</summary>
+        List<DoiTuongChonTracking> PointsWithLocation()
+        {
+            return listDoiTuongChonTrackings.Where(x => x.vido != 0 || x.kinhdo != 0).ToList();
+        }
+
         private void Tracking()
         {
             if (useWebMap) { ShowWebTrack(""); return; }
@@ -571,20 +558,21 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Security
             {
                 map.Overlays.Clear();
                 markers.Clear();
-                if (listDoiTuongChonTrackings.Count > 0)
+                var diem = PointsWithLocation();
+                if (diem.Count > 0)
                 {
-                    List<PointLatLng>[] _points = new List<PointLatLng>[listDoiTuongChonTrackings.Count - 1];
-                    PointLatLng[] _points_Tam = new PointLatLng[listDoiTuongChonTrackings.Count - 1];
+                    List<PointLatLng>[] _points = new List<PointLatLng>[diem.Count - 1];
+                    PointLatLng[] _points_Tam = new PointLatLng[diem.Count - 1];
 
-                    for (int i = 0; i < listDoiTuongChonTrackings.Count; i++)
+                    for (int i = 0; i < diem.Count; i++)
                     {
-                        PointLatLng point_ = new PointLatLng(Convert.ToDouble(listDoiTuongChonTrackings[i].vido), Convert.ToDouble(listDoiTuongChonTrackings[i].kinhdo));
+                        PointLatLng point_ = new PointLatLng(Convert.ToDouble(diem[i].vido), Convert.ToDouble(diem[i].kinhdo));
 
-                        AddMarker2(point_, listDoiTuongChonTrackings[i].stt, listDoiTuongChonTrackings[i].ngaygio.ToString("dd/MM/yyyy HH:mm:ss"), listDoiTuongChonTrackings[i].vitri, i + 1);
+                        AddMarker2(point_, diem[i].stt, diem[i].ngaygio.ToString("dd/MM/yyyy HH:mm:ss"), diem[i].vitri, i + 1);
                         if (i > 0)
                         {
-                            PointLatLng point1_ = new PointLatLng(Convert.ToDouble(listDoiTuongChonTrackings[i - 1].vido), Convert.ToDouble(listDoiTuongChonTrackings[i - 1].kinhdo));
-                            PointLatLng point2_ = new PointLatLng(Convert.ToDouble(listDoiTuongChonTrackings[i].vido), Convert.ToDouble(listDoiTuongChonTrackings[i].kinhdo));
+                            PointLatLng point1_ = new PointLatLng(Convert.ToDouble(diem[i - 1].vido), Convert.ToDouble(diem[i - 1].kinhdo));
+                            PointLatLng point2_ = new PointLatLng(Convert.ToDouble(diem[i].vido), Convert.ToDouble(diem[i].kinhdo));
 
                             _points_Tam[i - 1] = new PointLatLng((point1_.Lat + point2_.Lat) / 2, (point1_.Lng + point2_.Lng) / 2);
                         }
@@ -642,8 +630,8 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Security
                     for (int i = 0; i < _points_Tam.Length; i++)
                     {
                         List<PointLatLng> _points2 = new List<PointLatLng>();
-                        PointLatLng point1_ = new PointLatLng(Convert.ToDouble(listDoiTuongChonTrackings[i].vido), Convert.ToDouble(listDoiTuongChonTrackings[i].kinhdo));
-                        PointLatLng point2_ = new PointLatLng(Convert.ToDouble(listDoiTuongChonTrackings[i + 1].vido), Convert.ToDouble(listDoiTuongChonTrackings[i + 1].kinhdo));
+                        PointLatLng point1_ = new PointLatLng(Convert.ToDouble(diem[i].vido), Convert.ToDouble(diem[i].kinhdo));
+                        PointLatLng point2_ = new PointLatLng(Convert.ToDouble(diem[i + 1].vido), Convert.ToDouble(diem[i + 1].kinhdo));
 
                         _points2.Add(point1_);
                         _points2.Add(point2_);
@@ -661,7 +649,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Security
                     for (int i = 0; i < _points_Tam.Length; i++)
                     {
                         List<PointLatLng> _points2 = new List<PointLatLng>();
-                        PointLatLng point1_ = new PointLatLng(Convert.ToDouble(listDoiTuongChonTrackings[i].vido), Convert.ToDouble(listDoiTuongChonTrackings[i].kinhdo));
+                        PointLatLng point1_ = new PointLatLng(Convert.ToDouble(diem[i].vido), Convert.ToDouble(diem[i].kinhdo));
                         PointLatLng point2_ = _points_Tam[i];
 
                         _points2.Add(point1_);
@@ -677,7 +665,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Security
                     }
 
                     map.Overlays.Add(markers);
-                    if (listDoiTuongChonTrackings.Count - count_TrungLap + 1 >= 3)
+                    if (diem.Count - count_TrungLap + 1 >= 3)
                     {
                         try
                         {
@@ -701,26 +689,30 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Security
 
         private void Tracking2(PointLatLng point_last, int stt)
         {
-            if (useWebMap) { ShowWebTrack(listDoiTuongChonTrackings[stt - 1].stt); return; }
+            if (useWebMap) { ShowWebTrack(stt.ToString()); return; }
+            // stt là số thứ tự dòng trong bảng, không phải vị trí trong danh sách (bỏ tích bớt thì hai số này lệch nhau)
+            var diem = PointsWithLocation();
+            var chon = diem.Find(x => x.stt == stt.ToString());
+            if (chon == null) { Tracking(); return; }
             try
             {
                 map.Overlays.Clear();
                 markers.Clear();
 
-                if (listDoiTuongChonTrackings.Count > 0)
+                if (diem.Count > 0)
                 {
 
-                    PointLatLng[] _points_Tam = new PointLatLng[listDoiTuongChonTrackings.Count - 1];
-                    for (int i = 0; i < listDoiTuongChonTrackings.Count; i++)
+                    PointLatLng[] _points_Tam = new PointLatLng[diem.Count - 1];
+                    for (int i = 0; i < diem.Count; i++)
                     {
-                        PointLatLng point = new PointLatLng(Convert.ToDouble(listDoiTuongChonTrackings[i].vido), Convert.ToDouble(listDoiTuongChonTrackings[i].kinhdo));
+                        PointLatLng point = new PointLatLng(Convert.ToDouble(diem[i].vido), Convert.ToDouble(diem[i].kinhdo));
 
-                        AddMarker2(point, listDoiTuongChonTrackings[i].stt, listDoiTuongChonTrackings[i].ngaygio.ToString("dd/MM/yyyy HH:mm:ss"), listDoiTuongChonTrackings[i].vitri, i + 1);
+                        AddMarker2(point, diem[i].stt, diem[i].ngaygio.ToString("dd/MM/yyyy HH:mm:ss"), diem[i].vitri, i + 1);
 
                         if (i > 0)
                         {
-                            PointLatLng point1_ = new PointLatLng(Convert.ToDouble(listDoiTuongChonTrackings[i - 1].vido), Convert.ToDouble(listDoiTuongChonTrackings[i - 1].kinhdo));
-                            PointLatLng point2_ = new PointLatLng(Convert.ToDouble(listDoiTuongChonTrackings[i].vido), Convert.ToDouble(listDoiTuongChonTrackings[i].kinhdo));
+                            PointLatLng point1_ = new PointLatLng(Convert.ToDouble(diem[i - 1].vido), Convert.ToDouble(diem[i - 1].kinhdo));
+                            PointLatLng point2_ = new PointLatLng(Convert.ToDouble(diem[i].vido), Convert.ToDouble(diem[i].kinhdo));
 
                             _points_Tam[i - 1] = new PointLatLng((point1_.Lat + point2_.Lat) / 2, (point1_.Lng + point2_.Lng) / 2);
                         }
@@ -769,7 +761,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Security
                         }
                     }
 
-                    AddMarker2_KichRow(point_last, listDoiTuongChonTrackings[stt - 1].stt, listDoiTuongChonTrackings[stt - 1].ngaygio.ToString("dd/MM/yyyy HH:mm:ss"), listDoiTuongChonTrackings[stt - 1].vitri, stt);
+                    AddMarker2_KichRow(point_last, chon.stt, chon.ngaygio.ToString("dd/MM/yyyy HH:mm:ss"), chon.vitri, stt);
 
                     #region ve mui ten
                     var pen_muiten = new Pen(Color.DarkBlue, 5);
@@ -782,8 +774,8 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Security
                     for (int i = 0; i < _points_Tam.Length; i++)
                     {
                         List<PointLatLng> _points2 = new List<PointLatLng>();
-                        PointLatLng point1_ = new PointLatLng(Convert.ToDouble(listDoiTuongChonTrackings[i].vido), Convert.ToDouble(listDoiTuongChonTrackings[i].kinhdo));
-                        PointLatLng point2_ = new PointLatLng(Convert.ToDouble(listDoiTuongChonTrackings[i + 1].vido), Convert.ToDouble(listDoiTuongChonTrackings[i + 1].kinhdo));
+                        PointLatLng point1_ = new PointLatLng(Convert.ToDouble(diem[i].vido), Convert.ToDouble(diem[i].kinhdo));
+                        PointLatLng point2_ = new PointLatLng(Convert.ToDouble(diem[i + 1].vido), Convert.ToDouble(diem[i + 1].kinhdo));
 
                         _points2.Add(point1_);
                         _points2.Add(point2_);
@@ -801,7 +793,7 @@ namespace STM_KhaiThac_AnNinh.Forms.Reports.Security
                     for (int i = 0; i < _points_Tam.Length; i++)
                     {
                         List<PointLatLng> _points2 = new List<PointLatLng>();
-                        PointLatLng point1_ = new PointLatLng(Convert.ToDouble(listDoiTuongChonTrackings[i].vido), Convert.ToDouble(listDoiTuongChonTrackings[i].kinhdo));
+                        PointLatLng point1_ = new PointLatLng(Convert.ToDouble(diem[i].vido), Convert.ToDouble(diem[i].kinhdo));
                         PointLatLng point2_ = _points_Tam[i];
 
                         _points2.Add(point1_);
