@@ -21,6 +21,7 @@ namespace STM_AnNinh.Forms.Maps
         private void InitializeComponent()
         {
             this.map = new GMap.NET.WindowsForms.GMapControl();
+            this.browser = new CefSharp.WinForms.ChromiumWebBrowser();
             this.panelBottom = new System.Windows.Forms.Panel();
             this.lblCoordinates = new System.Windows.Forms.Label();
             this.lblAttribution = new System.Windows.Forms.Label();
@@ -52,6 +53,13 @@ namespace STM_AnNinh.Forms.Maps
             this.map.ShowTileGridLines = false;
             this.map.TabIndex = 0;
             this.map.Zoom = 16D;
+            //
+            // browser
+            //
+            this.browser.ActivateBrowserOnCreation = false;
+            this.browser.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.browser.Name = "browser";
+            this.browser.TabIndex = 2;
             //
             // panelBottom
             //
@@ -85,6 +93,7 @@ namespace STM_AnNinh.Forms.Maps
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.None;
             this.ClientSize = new System.Drawing.Size(900, 620);
             this.Controls.Add(this.map);
+            this.Controls.Add(this.browser);
             this.Controls.Add(this.panelBottom);
             this.Font = new System.Drawing.Font("Segoe UI", 9F);
             this.KeyPreview = true;
@@ -95,6 +104,7 @@ namespace STM_AnNinh.Forms.Maps
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterParent;
             this.Text = "Bản đồ";
             this.KeyDown += new System.Windows.Forms.KeyEventHandler(this.LocationMapForm_KeyDown);
+            this.Shown += new System.EventHandler(this.LocationMapForm_Shown);
             this.panelBottom.ResumeLayout(false);
             this.panelBottom.PerformLayout();
             this.ResumeLayout(false);
@@ -104,6 +114,7 @@ namespace STM_AnNinh.Forms.Maps
         #endregion
 
         private GMap.NET.WindowsForms.GMapControl map;
+        private CefSharp.WinForms.ChromiumWebBrowser browser;
         private System.Windows.Forms.Panel panelBottom;
         private System.Windows.Forms.Label lblCoordinates;
         private System.Windows.Forms.Label lblAttribution;
