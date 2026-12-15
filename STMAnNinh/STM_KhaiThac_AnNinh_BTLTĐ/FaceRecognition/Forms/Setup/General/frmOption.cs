@@ -20,6 +20,7 @@ using STM_KhaiThac_AnNinh.Core.Common;
 using STM_KhaiThac_AnNinh.Core.Security;
 using STM_KhaiThac_AnNinh.Core.Storage;
 using STM_KhaiThac_AnNinh.Core.Imaging;
+using STM_KhaiThac_AnNinh.Core.Maps;
 
 namespace STM_KhaiThac_AnNinh.Forms.Setup.General
 {
@@ -43,6 +44,10 @@ namespace STM_KhaiThac_AnNinh.Forms.Setup.General
                 lblSvcFace.Text = "Face recognition";
                 toolTip1.SetToolTip(btnFaceKey, "Get key from the service");
                 chkZalo.Text = "Send alerts via Zalo";
+                hdr_grpMap.Text = "Map";
+                lblMapServerUrl.Text = "Map server URL";
+                btnTestMapServer.Text = "Test";
+                lblMapTestResult.Text = "Example: http://192.168.1.115:15020. Leave empty to hide maps.";
             }
         }
         #endregion
@@ -139,6 +144,8 @@ namespace STM_KhaiThac_AnNinh.Forms.Setup.General
                 StaticPool.SetValue(numAPIFacePort, AppState.configs.apiFacePort);
                 txtAPIFaceKey.Text = AppState.configs.apiFaceKey;
                 txtDuongDanVLC.Text = AppState.configs.vlcLink;
+                txtMapServerUrl.Text = AppState.configs.mapServerUrl;
+                txtMapServerUrl.Text = AppState.configs.mapServerUrl;
                 chkMayNoiBoCATP.Checked = AppState.configs.isMayNoiBoCATP;
                 trackBar1_Scroll(null, null);
                 trackBar2_Scroll(null, null);
@@ -154,6 +161,19 @@ namespace STM_KhaiThac_AnNinh.Forms.Setup.General
             }
         }
         #endregion
+
+        private async void btnTestMapServer_Click(object sender, EventArgs e)
+        {
+            bool en = StaticPool.language == "en-US";
+            btnTestMapServer.Enabled = false;
+            lblMapTestResult.ForeColor = Color.Black;
+            lblMapTestResult.Text = en ? "Checking..." : "Đang kiểm tra...";
+            string error = await MapServer.CheckAsync(txtMapServerUrl.Text);
+            if (IsDisposed) return;
+            lblMapTestResult.ForeColor = error == null ? Color.Green : Color.Firebrick;
+            lblMapTestResult.Text = error == null ? (en ? "Map server is reachable." : "Lấy được bản đồ.") : (en ? "Failed: " : "Không được: ") + error;
+            btnTestMapServer.Enabled = true;
+        }
 
         #region form closing
         private void frmOption_FormClosing(object sender, FormClosingEventArgs e)
@@ -188,6 +208,8 @@ namespace STM_KhaiThac_AnNinh.Forms.Setup.General
             AppState.configs.apiFaceKey = txtAPIFaceKey.Text;
 
             AppState.configs.vlcLink = txtDuongDanVLC.Text;
+            AppState.configs.mapServerUrl = txtMapServerUrl.Text.Trim();
+            AppState.configs.mapServerUrl = txtMapServerUrl.Text.Trim();
             AppState.configs.isMayNoiBoCATP = chkMayNoiBoCATP.Checked;
             #endregion
 

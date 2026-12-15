@@ -77,6 +77,13 @@
             this.chkEmail = new System.Windows.Forms.CheckBox();
             this.hdr_groupBox2 = new System.Windows.Forms.Label();
             this.line_groupBox2 = new System.Windows.Forms.Panel();
+            this.grpMap = new System.Windows.Forms.Panel();
+            this.hdr_grpMap = new System.Windows.Forms.Label();
+            this.line_grpMap = new System.Windows.Forms.Panel();
+            this.lblMapServerUrl = new System.Windows.Forms.Label();
+            this.txtMapServerUrl = new System.Windows.Forms.TextBox();
+            this.btnTestMapServer = new System.Windows.Forms.Button();
+            this.lblMapTestResult = new System.Windows.Forms.Label();
             this.groupBox6 = new System.Windows.Forms.Panel();
             this.radKhongXoa = new System.Windows.Forms.RadioButton();
             this.radXoaTheoNgay = new System.Windows.Forms.RadioButton();
@@ -418,8 +425,60 @@
             this.tabPageSetting1.Controls.Add(this.groupBox4);
             this.tabPageSetting1.Controls.Add(this.groupBox2);
             this.tabPageSetting1.Controls.Add(this.groupBox6);
+            this.tabPageSetting1.Controls.Add(this.grpMap);
             this.tabPageSetting1.Name = "tabPageSetting1";
             this.toolTip1.SetToolTip(this.tabPageSetting1, resources.GetString("tabPageSetting1.ToolTip"));
+            //
+            // grpMap: máy chủ bản đồ trong mạng LAN
+            //
+            this.grpMap.Controls.Add(this.lblMapServerUrl);
+            this.grpMap.Controls.Add(this.txtMapServerUrl);
+            this.grpMap.Controls.Add(this.btnTestMapServer);
+            this.grpMap.Controls.Add(this.lblMapTestResult);
+            this.grpMap.Controls.Add(this.hdr_grpMap);
+            this.grpMap.Controls.Add(this.line_grpMap);
+            this.grpMap.Font = new System.Drawing.Font("Segoe UI", 9F);
+            resources.ApplyResources(this.grpMap, "grpMap");
+            this.grpMap.Name = "grpMap";
+            //
+            // hdr_grpMap
+            //
+            this.hdr_grpMap.AutoSize = true;
+            this.hdr_grpMap.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
+            this.hdr_grpMap.ForeColor = System.Drawing.Color.FromArgb(0, 79, 159);
+            resources.ApplyResources(this.hdr_grpMap, "hdr_grpMap");
+            this.hdr_grpMap.Name = "hdr_grpMap";
+            //
+            // line_grpMap
+            //
+            this.line_grpMap.BackColor = System.Drawing.Color.FromArgb(213, 216, 222);
+            resources.ApplyResources(this.line_grpMap, "line_grpMap");
+            this.line_grpMap.Name = "line_grpMap";
+            //
+            // lblMapServerUrl
+            //
+            this.lblMapServerUrl.AutoSize = true;
+            this.lblMapServerUrl.ForeColor = System.Drawing.Color.Black;
+            resources.ApplyResources(this.lblMapServerUrl, "lblMapServerUrl");
+            this.lblMapServerUrl.Name = "lblMapServerUrl";
+            //
+            // txtMapServerUrl
+            //
+            resources.ApplyResources(this.txtMapServerUrl, "txtMapServerUrl");
+            this.txtMapServerUrl.Name = "txtMapServerUrl";
+            //
+            // btnTestMapServer
+            //
+            resources.ApplyResources(this.btnTestMapServer, "btnTestMapServer");
+            this.btnTestMapServer.Name = "btnTestMapServer";
+            this.btnTestMapServer.UseVisualStyleBackColor = true;
+            this.btnTestMapServer.Click += new System.EventHandler(this.btnTestMapServer_Click);
+            //
+            // lblMapTestResult
+            //
+            this.lblMapTestResult.AutoSize = true;
+            resources.ApplyResources(this.lblMapTestResult, "lblMapTestResult");
+            this.lblMapTestResult.Name = "lblMapTestResult";
             // 
             // groupBox4
             // 
@@ -1357,6 +1416,13 @@
 
         #endregion
         private System.Windows.Forms.Panel groupBox6;
+        private System.Windows.Forms.Panel grpMap;
+        private System.Windows.Forms.Label hdr_grpMap;
+        private System.Windows.Forms.Panel line_grpMap;
+        private System.Windows.Forms.Label lblMapServerUrl;
+        private System.Windows.Forms.TextBox txtMapServerUrl;
+        private System.Windows.Forms.Button btnTestMapServer;
+        private System.Windows.Forms.Label lblMapTestResult;
         private System.Windows.Forms.RadioButton radKhongXoa;
         private System.Windows.Forms.RadioButton radXoaTheoNgay;
         private System.Windows.Forms.NumericUpDown numSoNgayXoaDuLieuTuDong;

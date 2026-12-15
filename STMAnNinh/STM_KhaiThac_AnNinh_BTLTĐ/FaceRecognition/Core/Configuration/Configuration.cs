@@ -183,6 +183,8 @@ namespace STM_KhaiThac_AnNinh.Core
         public string apiFaceKey = "";
 
         public string vlcLink = "C:\\Program Files (x86)\\VideoLAN\\VLC\\vlc.exe";
+        /// <summary>Máy chủ bản đồ trong mạng LAN ("http://máy:cổng"); trống thì không hiện bản đồ.</summary>
+        public string mapServerUrl = "";
         public bool isMayNoiBoCATP = false;
 
         // Tài khoản VMS để lấy token xem lại video (POST /vms/get_token, cổng 10243). Mật khẩu lưu mã hóa DPAPI trong file cấu hình.

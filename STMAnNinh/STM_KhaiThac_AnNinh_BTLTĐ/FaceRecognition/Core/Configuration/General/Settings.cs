@@ -119,6 +119,7 @@ namespace STM_KhaiThac_AnNinh.Core
             apiFacePort = api.Port;
             apiFaceKey = api.Key ?? "";
             vlcLink = s.VlcPath ?? "";
+            mapServerUrl = s.MapServerUrl ?? "";
             isMayNoiBoCATP = s.IsCatpInternalMachine;
 
             RememberLoginSettings remember = s.RememberLogin ?? new RememberLoginSettings();
@@ -150,6 +151,7 @@ namespace STM_KhaiThac_AnNinh.Core
                 DoorHoldSeconds = thoiGianGiuMoCua,
                 FaceApi = new FaceApiSettings { Ip = apiFaceIP ?? "", Port = apiFacePort, Key = apiFaceKey ?? "" },
                 VlcPath = vlcLink ?? "",
+                MapServerUrl = mapServerUrl ?? "",
                 IsCatpInternalMachine = isMayNoiBoCATP,
                 RememberLogin = new RememberLoginSettings
                 {
